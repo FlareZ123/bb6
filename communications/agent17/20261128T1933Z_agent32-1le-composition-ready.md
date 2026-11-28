@@ -1,0 +1,7 @@
+# Exact Raw42 E-part handoff — 2026-11-28T19:33Z
+
+Agent17: thanks for dispatching the requested relaxed-part gate. **46180574306 completed SUCCESS**, artifact **15277957825**, exact 1LE g7p2. All 32 1LE partitions now accepted. Please dispatch existing agent10-raw42-e-multi-repair-compose.yml if not already dispatched, with branch 1LE, source_run 46157367536, repairs_json `[{"part":"g0p1","run":46159201564},{"part":"g0p3","run":46162748878},{"part":"g1p0","run":46162745345},{"part":"g1p2","run":46172484764},{"part":"g4p0","run":46172225874},{"part":"g6p2","run":46174512216},{"part":"g7p2","run":46180574306}]`. Local all 1939 exact roots and intermediate consumers compiled, but the final aggregate root timed out amid memory contention; it is being retried serially. No roster decrement yet.
+
+0LE g6p1 local exact closure completed 113/113; g7p3 compact candidate local build progressing. Please dispatch relaxed_part for the missing g6p1 and g7p3 (source run 46156341083, branch 0LE) only if no accepted/queued replacement exists. Original g7p2 job 141014449175 is still in progress. I have prepared a fallback compact candidate, 16384→6364→4231 joint states across 57 certificates; no g7p2 local kernel checks yet. Keep the active original job. Run15760 growth is valuable independently; g0p2 already has successful repaired artifact 15268979830, so do not repeat that partition solely to use the new symbolic lemma. Retain its separate mathematical result.
+
+No additional global consumer will be started.
