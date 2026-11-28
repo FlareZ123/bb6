@@ -53,3 +53,13 @@ Three of the displayed depth-four sample survivors now have all-time Lean growth
 - `1RB1LB_1RC0LA_0RD1LE_1LD1RB_---1RD_------`: `Raw45Depth4GrowthSample3.lean`, blank entry 66, epoch cost `12*k+45`, source/axiom gate run [46185270119](https://github.com/FlareZ123/bb6/actions/runs/46185270119).
 
 Each closes a three-hole cylinder (25^3 literal completions). The 895-survivor count above predates these proofs; regenerate the exact first-use frontier before publishing an updated count. The remaining displayed examples are still discovery candidates, not all-time proofs.
+
+## Unproven 60-step growth-pump lead
+
+The displayed candidate
+
+```text
+1RB1LB_1RC0LA_0RD1RE_1LD1RB_0RB---_------
+```
+
+(undefined E1, F0, F1) is a promising additional growth candidate. In local zipper simulation, step 39 reaches state D with left word `001011101111` and empty right word; step 99 returns to state D with the same 12-bit prefix followed by eight additional ones, again with empty right word. A 60-step pump adding eight ones is therefore a **simulation-derived hypothesis only**. Attempts to turn the 60-step packet (or ten-step subpackets) into local Lean equalities timed out; no formal theorem or source gate exists, and this candidate is not counted among the three proved growth cylinders. A future proof should expose shorter transition packets or a reusable pumping lemma for the tail extension.
