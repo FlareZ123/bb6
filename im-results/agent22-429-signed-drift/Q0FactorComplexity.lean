@@ -207,6 +207,47 @@ theorem initial_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
       simpa [lengthFactor] using hh.symm
     exact no_early_repeat h k hk hp0 j.val i.val i.isLt hji hrepeat
 
+
+private theorem pow16_mono (a b : Nat) (hab : a ≤ b) : 16^a ≤ 16^b := by
+  induction b with
+  | zero =>
+      have ha : a = 0 := by omega
+      subst a
+      exact Nat.le_refl _
+  | succ b ih =>
+      by_cases hab' : a ≤ b
+      · have hp := ih hab'
+        rw [Nat.pow_succ]
+        omega
+      · have ha : a = b+1 := by omega
+        subst a
+        exact Nat.le_refl _
+
+/-- The rank-window hypothesis is eventually automatic, with an explicit
+threshold k₀=4p₀+3. Hence every infinite strict-interior q0 path has the
+quadratic factor lower bound at every sufficiently large power-of-four
+length, not merely along an unspecified subsequence. -/
+theorem initial_factor_injective_eventually {p y : Nat → Nat} {d : Nat → Digit}
+    (h : InfiniteStrictPath p y d) :
+    ∃ k₀, ∀ k, k₀ ≤ k →
+      Function.Injective
+        (fun i : Fin (2*4^(2*k-3)) => lengthFactor d (4^k) i.val) := by
+  let k₀ := 4*p 0+3
+  have hk₀ : 3 ≤ k₀ := by omega
+  have hpow₀ : 4*p 0 < 16^k₀ := by
+    have hlt : k₀ < 16^k₀ :=
+      Nat.lt_pow_self (a := 16) (n := k₀) (by decide)
+    dsimp [k₀] at hlt
+    omega
+  refine ⟨k₀, ?_⟩
+  intro k hk
+  have hk3 : 3 ≤ k := by omega
+  have hpow : 4*p 0 < 16^k :=
+    lt_of_lt_of_le hpow₀ (pow16_mono k₀ k hk)
+  exact initial_factor_injective h k hk3 hpow
+
+#print axioms initial_factor_injective_eventually
+
 #print axioms no_early_repeat
 #print axioms initial_factor_injective
 
