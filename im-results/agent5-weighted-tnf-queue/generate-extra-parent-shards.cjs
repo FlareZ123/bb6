@@ -52,9 +52,24 @@ if(process.env.RAW11_EXTENDED_AUTOMATA==='1'){
 }
 const unresolved=r.opens.filter(t=>!ext.has(norm(t))&&!known.has(norm(t)));
 if(unresolved.length)throw Error('unresolved '+JSON.stringify(unresolved));
-const census=new WeakMap(),external=new WeakMap();
-function count(t){let n=1,x=t[0]==='u'&&ext.has(t[1]);if(t[0]==='h')for(const k of t[3]){n+=count(k);x=x||external.get(k)}census.set(t,n);external.set(t,x);return n}
-if(count(r.tree)!==r.n)throw Error('tree count');
+const census=new WeakMap(),external=new WeakMap(),maxAuto=new WeakMap();
+const AUTO_THRESHOLD=Number(process.env.RAW11_AUTOMATA_ROW_THRESHOLD||1000);
+if(!Number.isSafeInteger(AUTO_THRESHOLD)||AUTO_THRESHOLD<1)throw Error('bad automata row threshold');
+function autoCert(t,a){
+ const key=a.join('');
+ const c=t[0]==='p'?sourceMitmCert(key,bank[t[1]],bank[t[2]]):t[0]==='o'?r.openBank[key]:known.get(key);
+ if(!c||c.table!==key)throw Error('exact cert missing '+key);
+ return c
+}
+function count(t,a,f){
+ let n=1,x=t[0]==='u'&&ext.has(t[1]),m=0;
+ if(process.env.RAW11_CACHED_TREE==='1'&&!x&&['o','u'].includes(t[0]))m=autoCert(t,a).rows.length;
+ if(t[0]==='h'&&t[3].length)for(const [k,b,g] of split(t,a,f)){
+  n+=count(k,b,g);x=x||external.get(k);m=Math.max(m,maxAuto.get(k))
+ }
+ census.set(t,n);external.set(t,x);maxAuto.set(t,m);return n
+}
+if(count(r.tree,a,f)!==r.n)throw Error('tree count');
 const prefix='Agent5Raw11Extra'+id,modules=[];
 const cached=process.env.RAW11_CACHED_TREE==='1';
 const checker=cached?'BB6.Agent5CachedPhaseTree.rootCheck':'check',sound=cached?'BB6.Agent5CachedPhaseTree.sound':'sound',splitSound=cached?'BB6.Agent5FastPhaseTree.splitFast':'split_safe';
@@ -62,7 +77,7 @@ const header=imports=>[...new Set(['PhaseTree','PhaseFrontier',...(cached?['Cach
 const ns=n=>`namespace BB6.${n}\nopen BB6Coverage BB6.Agent13BlankDelay BB6.Agent5PhaseTree\n`;
 function emit(t,a,f){switch(t[0]){
  case 's':return `(.side ${t[2]} ${t[3]} ${bit(t[1]==='R')} (${head(a,t[2])+(t[1]==='R'?-t[4]:t[4])}))`;
- case 'p':case 'o':case 'u':{const c=t[0]==='p'?sourceMitmCert(a.join(''),bank[t[1]],bank[t[2]]):t[0]==='o'?r.openBank[a.join('')]:known.get(a.join(''));if(!c||c.table!==a.join(''))throw Error('exact cert missing '+a.join(''));return `(.automata ${cert(c)})`}
+ case 'p':case 'o':case 'u':{const c=autoCert(t,a);return `(.automata ${cert(c)})`}
  case 'h':return t[3].length?`(split ${t[1]} ${slot(t[2])} ${f} #[\n${split(t,a,f).map(k=>emit(...k)).join(',\n')}])`:`(.last ${t[1]} ${slot(t[2])})`;
  default:throw Error('bad node');
 }}
@@ -91,7 +106,7 @@ function local(t,a,f,p,name,lines,imports,allowSplit=false){
  if(!Number.isInteger(configuredCertThreshold) || configuredCertThreshold < 1)
    throw Error('bad RAW11_REPAIR_CERT_THRESHOLD');
  const certThreshold = repair ? configuredCertThreshold : CERT_THRESHOLD;
- if(allowSplit&&census.get(t)>threshold){
+ if(allowSplit&&(census.get(t)>threshold||(cached&&maxAuto.get(t)>AUTO_THRESHOLD))){
   const moduleName=prefix+'Sub'+name.replace(/[^A-Za-z0-9_]/g,'_');
   const subLines=[ns(moduleName),parent(a)];
   const subImports=new Set();
@@ -112,7 +127,7 @@ end BB6.${moduleName}
    intro m hm
    ${eq(p,e.table)}  exact Cover.sound (${proof}) m hm
  `);return safe}
- if(census.get(t)<=certThreshold&&!external.get(t)){const c='cert'+name,h='checked'+name;lines.push(`def ${c} : Tree := ${emit(t,a,f)}
+ if(census.get(t)<=certThreshold&&!external.get(t)&&(!cached||maxAuto.get(t)<=AUTO_THRESHOLD||census.get(t)===1)){const c='cert'+name,h='checked'+name;lines.push(`def ${c} : Tree := ${emit(t,a,f)}
  theorem ${h} : ${checker} ${B} ${p} ${c} = true := by decide +kernel
  theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := ${sound} ${B} _ ${c} (by decide) ${h}
  `);return safe}
