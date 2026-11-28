@@ -38,3 +38,5 @@ Accepted by the existing `anchor_epoch_only` target in [Lean CI run 46189884584]
 ## Scope and remaining gap
 
 This is an exact necessary condition for the Equal-reset / High-only terminal family on the authentic blank-start source orbit. It removes 40 of the 64 phase-compatible residue classes modulo 768. It does **not** prove that the remaining 24 classes are unreachable, does not settle the MiddleOdd or MiddleEven reset-to-High spines, and does not prove F321 nonhalting. The exceptional `-3` 2-adic families and the arbitrary-word dangerous-anchor criterion remain the decisive open obligations.
+
+**Subsequent refinement.** The [Phase12 diagonal-predecessor obstruction](2026-11-28-f321-equal-reset-phase12-diagonal-obstruction-agent2.md) excludes the two entries `k % 768 = 492, 498`, leaving 22 classes.
