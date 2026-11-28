@@ -58,6 +58,10 @@ on:
         description: Internal compile deadline in seconds for recover-batches (keep below runner interruption window)
         type: string
         default: '120'
+      root_filter:
+        description: Optional JSON array of exact generated root module names to compile in recover-batches
+        type: string
+        default: '[]'
       indices:
         description: JSON array of q0 target indices to scan, or shard IDs for recover-shards/recover-batches
         required: true
@@ -873,6 +877,7 @@ jobs:
           ID: ${{ inputs.parent_id }}
           INDICES: ${{ inputs.indices }}
           BATCH_SIZE: ${{ inputs.batch_size }}
+          ROOT_FILTER: ${{ inputs.root_filter }}
         run: |
           set -euo pipefail
           EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
@@ -884,12 +889,17 @@ jobs:
           parent = int(os.environ['ID'])
           shards = json.loads(os.environ['INDICES'])
           batch_size = int(os.environ['BATCH_SIZE'])
+          root_filter = set(json.loads(os.environ['ROOT_FILTER']))
           if batch_size < 1 or batch_size > 16:
               raise SystemExit('batch_size must be between 1 and 16')
           include = []
+          matched = set()
           for shard in shards:
               shard = int(shard)
               roots = [line.strip() for line in pathlib.Path(f'/tmp/coarse-generated/shard-{shard}.txt').read_text().splitlines() if line.strip()]
+              if root_filter:
+                  roots = [root for root in roots if root in root_filter]
+                  matched.update(roots)
               for offset in range(0, len(roots), batch_size):
                   batch = roots[offset:offset + batch_size]
                   include.append({
@@ -897,8 +907,10 @@ jobs:
                       'batch': offset // 2,
                       'roots_json': json.dumps(batch, separators=(',', ':')),
                   })
+          if root_filter - matched:
+              raise SystemExit(f'root_filter names not found in requested shards: {sorted(root_filter - matched)}')
           if not include:
-              raise SystemExit('no root modules found for requested shard IDs')
+              raise SystemExit('no root modules found for requested shard IDs/root_filter')
           matrix = {'include': include}
           encoded = json.dumps(matrix, separators=(',', ':'))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
