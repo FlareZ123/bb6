@@ -126,6 +126,15 @@ For each target, start from Agent 47's `raw0_path` and `raw0_knownRun_two`. The 
 
 The path list is deterministic computational evidence, not yet a Lean theorem. It should be checked in the original imported Lean source before being used in a parent frontier. The two targeted composed-QF_BV FAR searches completed in the existing `agent7-far-hard-root.yml` workflow (DFA sizes 6–7, both orientations, 120 s per instance); their zero-hit results are below.
 
+## Exact first-hole paths
+
+The source path module replays the deterministic first-hole refinements from the Raw0 root:
+
+- **F344**: A1@2, C0@3, D0@4, E0@5, F1@6, F0@8, E1@14, C1@33, B1@87. After 87 executed transitions the configuration queries D1, i.e. the unassigned transition would be step 88.
+- **F368**: A1@2, C0@3, D0@4, E0@5, F0@6, B1@8, F1@17, E1@19, C1@35. After 35 executed transitions the configuration queries D1, i.e. the unassigned transition would be step 36.
+
+These are exact first-hole path claims, not nonhalting proofs. The formal replay is in `RootZeroFARPaths.lean`; the current pinned source-gate run is 46200608702.
+
 ## FAR search outcome (28 November 2026)
 
 Both exact-table composed-QF_BV searches completed without a candidate. The artifact audit inspected the actual ZIP members, not job-step status:
