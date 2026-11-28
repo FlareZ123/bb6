@@ -3864,6 +3864,11 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
+          if [ "$TARGET" = weighted-tnf-canonical38-root-sibling ]; then
+            # Raw112's accepted Canonical38 consumer imports Raw39LAComplete,
+            # which is a deterministic generated Lean source, not a checked-in file.
+            python im-results/agent11-raw39/prepare_raw39la_frontier.py
+          fi
           target=im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
           if [ "$TARGET" = weighted-tnf-canonical38-root-sibling ]; then
             target=im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean
