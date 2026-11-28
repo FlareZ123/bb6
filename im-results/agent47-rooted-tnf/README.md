@@ -60,6 +60,20 @@ Conditional on the proposed 106-roster composition, the 19 ten-hole siblings acc
 
 The smaller concrete example `RootZeroRefinement.lean` builds a `RootedFrontier` for B0=0LA, closing seven ordinary children and the halt child while retaining 17 children. Its first audit [45518681714](https://github.com/FlareZ123/bb6/actions/runs/45518681714) failed on root unfolding, residuals namespace, and unavailable norm_num tactic. The repair rerun [45521974375](https://github.com/FlareZ123/bb6/actions/runs/45521974375) also failed: the post-A0 known-run simplification and generic root-preservation proof remain incomplete, and the residual-membership proof needs an explicit list change. Do not treat RootZero as source-accepted.
 
+### Canonical38 quotient-aware graft (new, pending source audit)
+
+`Canonical38RootSiblingRefinement.lean` composes the 19-parent first-hole cut with the source-accepted Canonical38 roster using `CanonicalRosterRefinement.graftRoster_sound`. This is quotient-aware: the local 7014 parent cut is lifted to the existing 6,766,859 frontier floor, and the original exactness condition is preserved with a refined residual roster.
+
+The canonical40 manifest crosswalk identifies seven exact root-sibling parents in the current Canonical38 roster (Raw0, Raw2, Raw4, Raw6, Raw8, Raw9, Raw10). The consumer checks that these are the only matches, replaces them by 133 open nine-hole children, and retains the other 31 entries. Its intended kernel accounting is:
+- 35 ordinary children closed by the 92-witness catalogue, restricted to these seven parents;
+- 7 immediate-halt children discharged by the first-hole delay bound;
+- 133 ordinary children retained, giving 164 roster entries overall;
+- representative-roster completion mass `703210449218750` → `542993164062500`, a decrease of exactly `42 * 25^9 = 160217285156250` (22.783689%).
+
+This is a weighted completion-mass measure over the chosen roster representatives, not a count of distinct quotient classes. It is an exhaustive conditional frontier refinement, not a complete parent Cover or a BB(6) upper bound. The only remaining exactness inputs are Covers for all 164 refined residual entries at the target bound.
+
+The first CI attempt, [run 46197855899](https://github.com/FlareZ123/bb6/actions/runs/46197855899), stopped before Lean checking because the transitive Canonical38 source import `Raw39LAComplete` is deterministically generated rather than checked in. The workflow now regenerates it with `im-results/agent11-raw39/prepare_raw39la_frontier.py` before compiling the consumer. The corrected source audit is queued as [run 46198056784](https://github.com/FlareZ123/bb6/actions/runs/46198056784). Treat all new counts and mass theorems as pending until that run passes.
+
 ### Other audit status
 
 The rooted R1/R4 shard and its 388 side-witness integration compiled in [run 45514421095](https://github.com/FlareZ123/bb6/actions/runs/45514421095). That workflow failed later in `BB6Agent42/ExceptionalPumps.lean:20:9` with the blank/emptyAt mismatch and `sorryAx` in the ExceptionalPumps nonhalting theorems. Do not treat that unrelated pump module as accepted; the R1/R4 compile itself succeeded.
