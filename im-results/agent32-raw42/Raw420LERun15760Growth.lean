@@ -9,7 +9,7 @@ Unlike the original 78×67-state BiDFA proof, this uses six finite local
 symbolic transfer laws and two block sweeps. Source verification is required
 before claiming an accepted Cover or replacing original DFA artifacts.
 -/
-open BB6Coverage BB6Coverage.Agent31Pump
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay BB6Coverage.Agent10ZipAudit
 set_option maxRecDepth 4096
 set_option maxHeartbeats 0
 namespace BB6.Agent32Raw42Run15760Growth
