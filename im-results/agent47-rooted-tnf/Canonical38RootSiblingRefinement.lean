@@ -118,6 +118,17 @@ def matchedParentEntries : List Entry :=
 
 def liveRootParents : List Move := rootLevelMoves.take 7
 
+def liveParentMatches : List Move :=
+  rootLevelMoves.filter fun parent =>
+    baseRoster.any fun e => sameTable e.2 (rootSiblingParent parent)
+
+theorem liveParentMatches_eq : liveParentMatches = liveRootParents := by decide
+
+theorem matchedParentAddress_exact (e : Entry) (he : e ∈ matchedParentEntries) :
+    ∃ parent ∈ liveRootParents,
+      e.1 = [parent] ∧ sameTable e.2 (rootSiblingParent parent) = true := by
+  decide
+
 def liveOpenChildCount : Nat :=
   (liveRootParents.map fun parent => (rootSiblingOpenMoves parent).length).sum
 
