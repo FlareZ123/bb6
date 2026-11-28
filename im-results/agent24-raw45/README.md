@@ -1,5 +1,7 @@
 # Raw45: six unbounded growth cylinders from a shallow first-hole cut
 
+**Current depth-two Cover expansion:** [Depth2Auto.md](Depth2Auto.md) records four additional disjoint five-hole parent candidates with complete generated weighted decision trees. Source acceptance is tracked there; the historical shallow-cut counts below are not a current unresolved-parent count.
+
 ## Mathematical claim and source boundary
 
 The seven-hole Raw45 quotient representative is
