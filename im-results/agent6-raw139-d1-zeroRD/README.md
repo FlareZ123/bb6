@@ -111,7 +111,7 @@ The formerly multi-hole table [7,24,11,24,14,16,8,13,20,1,23,3] first queries B1
 
 The late D0=8 set is 28 hole cases (including this two-hole parent) and 16 cycles; D0=9 has 20 last-hole cases and 21 cycles. The maximum checked arrival is 2782. The unresolved proof edge is full census certificate transport: 4225 ngram and 3102 block candidates for D0=8; 1688 ngram and 2134 block candidates for D0=9, besides the original 250-step census leaves. No parent or global roster cut claimed.
 
-The sole D0=6 stage-2 open leaf is solved below. Both remaining two-hole late first-query leaves now have exact local Lean Covers at weighted 20,000; see the [D0=6 late closure dossier](d6-pipeline/README.md). The complete child tree integrations remain outstanding. D0=2 has source-checked Covers for all eleven former stage-2 open leaves.
+D0=6/C1=4 and 9 now have complete locally kernel-checked Covers at weighted 3000 (213,993 terminal TNF leaves total). The exact 100-obligation residual interface and the factored 87-obligation interface (assuming the earlier D8 and five D9 child proofs) both compile. Both remaining two-hole late first-query leaves have exact local Lean Covers at weighted 20,000. See the [D0=6 child closure dossier](d6-pipeline/README.md). Eight D0=6 child tree integrations remain outstanding; the 96-residual CI-accepted interface is unchanged. D0=2 has source-checked Covers for all eleven former stage-2 open leaves.
 
 ## D0=2: all eleven source-checked hard-leaf Covers
 
