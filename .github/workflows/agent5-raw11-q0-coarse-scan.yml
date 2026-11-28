@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Legacy shallow scan, complete normalized discovery, or six-pump source preflight
+        description: Research scans, source preflight, or resumable sharded-Cover recovery
         required: true
         default: legacy
         type: choice
@@ -839,7 +839,7 @@ jobs:
           name: raw11-q0-sharded-core-${{ inputs.parent_id }}
           path: /tmp
       - uses: actions/download-artifact@v4
-        if: inputs.prior_recovery_run != ''
+        if: inputs.prior_recovery_run != '' && inputs.prior_recovery_artifact != ''
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.prior_recovery_run }}
