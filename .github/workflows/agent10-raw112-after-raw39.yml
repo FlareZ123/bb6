@@ -121,6 +121,10 @@ jobs:
           #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound
           #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound
           #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCounts
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.unmatchedBaseRoster_count
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAll_retains_unmatched
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.unmatchedBaseRoster_retained
           #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count
           #print axioms BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction
           #print axioms BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score
@@ -152,6 +156,10 @@ jobs:
             BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound \
             BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound \
             BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCounts \
+            BB6.Agent50Canonical38SiblingQuotient.unmatchedBaseRoster_count \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAll_retains_unmatched \
+            BB6.Agent50Canonical38SiblingQuotient.unmatchedBaseRoster_retained \
             BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count \
             BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction \
             BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score
@@ -189,6 +197,10 @@ jobs:
               "BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound",
               "BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound",
               "BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCounts",
+              "BB6.Agent50Canonical38SiblingQuotient.unmatchedBaseRoster_count",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAll_retains_unmatched",
+              "BB6.Agent50Canonical38SiblingQuotient.unmatchedBaseRoster_retained",
               "BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count",
               "BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction",
               "BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score",
@@ -208,6 +220,9 @@ jobs:
               "base_roster_entries": 38,
               "raw_grafted_roster_entries": 164,
               "canonical_roster_entries": 92,
+              "canonical_sibling_children_per_parent": [5, 9, 5, 7, 12, 8, 15],
+              "unmatched_base_roster_entries": 31,
+              "unmatched_base_entries_retained": true,
               "matched_parent_entries": 7,
               "raw_open_ordinary_children": 133,
               "canonical_open_children": 61,
@@ -223,7 +238,7 @@ jobs:
           (out / "root-sibling-refinement.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(json.dumps({k: report[k] for k in [
               "status","source_revision","base_roster_entries","raw_grafted_roster_entries",
-              "canonical_roster_entries","matched_parent_entries","raw_open_ordinary_children",
+              "canonical_roster_entries","canonical_sibling_children_per_parent","unmatched_base_roster_entries","unmatched_base_entries_retained","matched_parent_entries","raw_open_ordinary_children",
               "canonical_open_children","noncanonical_open_children_quotiented",
               "closed_ordinary_children","halt_children","raw_completion_mass_delta"
           ]}, indent=2))
