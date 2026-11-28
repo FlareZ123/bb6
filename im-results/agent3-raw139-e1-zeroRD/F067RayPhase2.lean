@@ -47,7 +47,7 @@ theorem runOpenSubCalls_sound (n fuel : Nat) (s t : RLEStack) (c : Nat)
         rcases h with ⟨rfl,rfl⟩
         have h1 := towerStep ks hne (runSubSim_sound_open U hs)
         rw [shift_eq] at h1
-        have h2 := ih s' t e hr (shift 2 ks) (shift_ne_nil 2 hne)
+        have h2 := ih s' t' e hr (shift 2 ks) (shift_ne_nil 2 hne)
         rw [shift_add,show 2*n+2=2*(n+1) by omega] at h2
         simp only [overhead]
         exact_counted (ReachesIn.trans h1 h2)
