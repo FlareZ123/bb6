@@ -49,7 +49,7 @@ theorem runOpenSubCalls_sound (n fuel : Nat) (s t : RLEStack) (c : Nat)
         rw [shift_eq] at h1
         have h2 := ih s' t' e hr (shift 2 ks) (shift_ne_nil 2 hne)
         rw [shift_add,show 2*n+2=2*(n+1) by omega] at h2
-        simp only [overhead]
+        simp only [overhead,tick]
         exact_counted (ReachesIn.trans h1 h2)
 
 def calls1to10ZeroIn : RLEStack := [(0,1),(3,1),(0,9),(6,1)]
