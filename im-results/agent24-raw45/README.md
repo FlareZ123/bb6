@@ -366,7 +366,7 @@ This classifies all 25^5 = 9,765,625 completions of that parent as either haltin
 
 ## Additional four-hole complete cover
 
-`Raw45Depth3FullResidual0.lean` now passes the original-source/axiom gate in run 46184777986. It proves `Cover (WeightedBound 21) parent` for the four-hole table
+`Raw45Depth3FullResidual0.lean` was already source-accepted in run 46125938641 and was rechecked successfully in run 46184777986. It proves `Cover (WeightedBound 21) parent` for the four-hole table
 
 ```text
 1RB---_1RC0RE_0RD---_1LD1RB_---0LF_0LB---
