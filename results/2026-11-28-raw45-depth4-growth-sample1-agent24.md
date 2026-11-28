@@ -41,7 +41,7 @@ Each epoch adds two alternating (10) blocks to the right word and has strictly p
 
 The proof uses the generic `sweepR`, `sweepL`, and `never_of_growth` theorems from `SweepPumping`; it is not a finite simulation extrapolation.
 
-<badge color="success">Source and axiom gate passed</badge>
+**Source and axiom gate passed.**
 
 - Workflow: [46183703854](https://github.com/FlareZ123/bb6/actions/runs/46183703854)
 - Lean source: `Raw45Depth4GrowthSample1.lean`
