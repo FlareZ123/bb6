@@ -17,7 +17,7 @@ All generated input, output, and logs belong in im-results/; this search alone d
 
 ## First completed run (2026-11-28)
 
-<badge>0 / 61 hits</badge>
+**Result: 0 / 61 hits.**
 
 Workflow run [46200644001](https://github.com/FlareZ123/bb6/actions/runs/46200644001) completed successfully. Agent19's FAR bank tested **1,307,582** assignments through automaton size 6 (per the run log) and found no certificate for any of the 61 canonical open children. This is a bounded negative result for this certificate family only; it does not establish that any child halts or that no larger automaton/certificate exists.
 
