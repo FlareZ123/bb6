@@ -3,7 +3,7 @@
 No FAR or graph discovery is repeated; every supplied witness is re-encoded
 and kernel checked. Special residuals use exact periodic-sweep proofs.
 """
-import hashlib,json,os,re,subprocess,sys
+import hashlib,json,os,re,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'agent32-raw59'))
@@ -114,4 +114,12 @@ if late:
     (out/'imports.txt').write_text(' '.join(mods))
 env=dict(os.environ,RAW40_PROOF_IMPORTS=' '.join(mods),RAW40_ACCELERATED_LAST_JSON=json.dumps(accelerated) if accelerated else '')
 subprocess.run([sys.executable,str(ROOT/'certify_modular.py'),str(out),str(out/'shards'),p,str(B),'Raw40C1LC'+c,'96','600'],env=env,check=True)
-print(c,'opens',len(opens),'FAR',len(far),'proven',len(proven),'bound',B,flush=True)
+# certify_modular emits a dependency-split Lean closure under shards/.  Promote
+# the manifest-listed modules to ROOT so repository imports and CI roots resolve.
+manifest=json.loads((out/'shards'/'manifest.json').read_text())
+for module,_deps in manifest:
+    source=out/'shards'/(module+'.lean')
+    assert source.is_file(),source
+    shutil.copy2(source,ROOT/(module+'.lean'))
+print(c,'opens',len(opens),'FAR',len(far),'proven',len(proven),'bound',B,
+      'modules',len(manifest),flush=True)
