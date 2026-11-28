@@ -54,6 +54,10 @@ on:
         description: Number of generated root modules per recover-batches job (1 for slow modules, 2 default)
         type: string
         default: '2'
+      compile_timeout:
+        description: Internal compile deadline in seconds for recover-batches (keep below runner interruption window)
+        type: string
+        default: '120'
       indices:
         description: JSON array of q0 target indices to scan, or shard IDs for recover-shards/recover-batches
         required: true
@@ -949,6 +953,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           BATCH: ${{ matrix.batch }}
           ROOTS_JSON: ${{ matrix.roots_json }}
+          COMPILE_TIMEOUT: ${{ inputs.compile_timeout }}
           PRIOR_RECOVERY_RUN: ${{ inputs.prior_recovery_run }}
           PRIOR_RECOVERY_ARTIFACT: ${{ inputs.prior_recovery_artifact }}
         run: |
@@ -969,9 +974,11 @@ jobs:
           test "${#MODS[@]}" -gt 0
           ROOTS=()
           for mod in "${MODS[@]}"; do ROOTS+=("/tmp/coarse-generated/$mod.lean"); done
+          COMPILE_TIMEOUT="${COMPILE_TIMEOUT:-120}"
+          if [ "$COMPILE_TIMEOUT" -lt 30 ] || [ "$COMPILE_TIMEOUT" -gt 150 ]; then echo 'compile_timeout must be 30..150 seconds' >&2; exit 2; fi
           mkdir -p /tmp/coarse-recovery
           set +e
-          timeout --signal=TERM --kill-after=20s 3m python tools/lean_compile_closure.py "${ROOTS[@]}" \
+          timeout --signal=TERM --kill-after=5s "${COMPILE_TIMEOUT}s" python tools/lean_compile_closure.py "${ROOTS[@]}" \
             --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
             --manifest /tmp/coarse-recovery/manifest.json --jobs 2 --lean lean \
             --precompiled-manifest "$PRECOMPILED/manifest.json" --precompiled-dir "$PRECOMPILED" \
