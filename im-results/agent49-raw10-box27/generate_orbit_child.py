@@ -106,6 +106,15 @@ def rescue(row):
 def rename(v):return v+4 if 17<=v<=20 else v-4 if 21<=v<=24 else v
 def sym(row,s):return s<8 and all(row[i]==rename(row[i^2 if i>=8 else i]) for i in range(12))
 HARD=(8,17,11,2,13,13,14,18,23,-1,3,21)
+COUNTER_ROWS=(
+    (8,-1,11,15,13,13,2,20,9,24,11,4),
+    (8,16,11,-1,13,13,12,20,23,4,18,21),
+    (8,20,11,13,13,13,3,23,4,-1,2,13),
+)
+def ef_conjugate(row):
+    return tuple(rename(row[i ^ 2 if i >= 8 else i]) for i in range(12))
+KNOWN_ROWS=tuple(x for row in (*COUNTER_ROWS,HARD) for x in (row,ef_conjugate(row)))
+KNOWN_INDEX={row:i for i,row in enumerate(KNOWN_ROWS)}
 
 def discover(d,s,v):
     root=ROOT.copy();root[6]=d;root[s]=v
@@ -116,7 +125,8 @@ def discover(d,s,v):
         w=simulate(row,120)
         if w[0]=='timeout':
             key=tuple(row)
-            if key==HARD: w=['known',0]
+            known_index=KNOWN_INDEX.get(key)
+            if known_index is not None: w=['known',known_index]
             else:
                 _,c=solve(key)
                 if c is not None:w=['far',c]
@@ -152,17 +162,11 @@ def emit(d,s,v,tree,B,out,limit=251,partlimit=600):
         if tag=='known':return f'.terminal (.cert {a[0]})'
         if tag=='far':return '.automata '+cert(a[0])
         i,k=a;return f'.{tag} {i} ['+',\n'.join(f'({j}, {term(u)})' for j,u in enumerate(k))+']'
-    core=prefix+'Core';imports='import Box27OrbitTree\nimport Box27EarlyTerminal\n'
-    known='def known : Array PartialMachine := #[]\ntheorem knownGood (i : Nat) (q : PartialMachine) (h : known[i]? = some q) : Good '+str(B)+' q := by simp [known] at h\n'
-    if (d,v)==(14,18):
-        imports+='import Box27D14V18Alternating\n';known=f'''def known : Array PartialMachine := #[BB6.Agent49.Box27D14V18Alternating.p]
-theorem knownGood (i : Nat) (q : PartialMachine) (h : known[i]? = some q) : Good {B} q := by
-  cases i with
-  | zero =>
-    have he : BB6.Agent49.Box27D14V18Alternating.p = q := by simpa [known] using h
-    rw [← he]
-    exact BB6.Agent49.Box27D14V18Alternating.bound {B}
-  | succ i => simp [known] at h
+    core=prefix+'Core';imports='import Box27OrbitTree\\nimport Box27EarlyTerminal\\nimport Box27ReturnBank\\n'
+    known=f'''def known : Array PartialMachine := BB6.Agent49.Box27ReturnBank.known {B}
+theorem knownGood (i : Nat) (q : PartialMachine)
+    (h : known[i]? = some q) : Good {B} q :=
+  BB6.Agent49.Box27ReturnBank.knownGood {B} i q h
 '''
     (out/(core+'.lean')).write_text(imports+head+f'def base : PartialMachine := refine (BB6.Agent49.Box27EarlyTerminal.base {d}) (slot {s}) (decode {v})\n'+known+f'end {ns}\n')
     parts=[];buf=[];count=0;serial=0;joins=[]
