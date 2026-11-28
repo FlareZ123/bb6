@@ -72,7 +72,7 @@ The canonical40 manifest crosswalk identifies seven exact root-sibling parents i
 
 This is a weighted completion-mass measure over the chosen roster representatives, not a count of distinct quotient classes. It is an exhaustive conditional frontier refinement, not a complete parent Cover or a BB(6) upper bound. The only remaining exactness inputs are Covers for all 164 refined residual entries at the target bound.
 
-The first CI attempt, [run 46197855899](https://github.com/FlareZ123/bb6/actions/runs/46197855899), stopped before Lean checking because the transitive Canonical38 source import `Raw39LAComplete` is deterministically generated rather than checked in. The workflow now regenerates it with `im-results/agent11-raw39/prepare_raw39la_frontier.py` before compiling the consumer. The corrected source audit is queued as [run 46198056784](https://github.com/FlareZ123/bb6/actions/runs/46198056784). Treat all new counts and mass theorems as pending until that run passes.
+The first CI attempt, [run 46197855899](https://github.com/FlareZ123/bb6/actions/runs/46197855899), stopped before Lean checking because the transitive Canonical38 source import `Raw39LAComplete` is deterministically generated rather than checked in. The second attempt, [run 46198056784](https://github.com/FlareZ123/bb6/actions/runs/46198056784), regenerated that source but exposed an ambiguous `FastBiDFA` import. The workflow now selects the same `im-results/agent32-raw59/FastBiDFA.lean` override used by the Raw39 semantic-branch source audit. The third source audit is queued as [run 46198295074](https://github.com/FlareZ123/bb6/actions/runs/46198295074). Treat all new counts and mass theorems as pending until that run passes.
 
 ### Other audit status
 
