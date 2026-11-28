@@ -232,6 +232,23 @@ jobs:
           done
           test -f "$PROOF_ROOT"
           sha256sum "$PROOF_ROOT"
+      - name: Promote A1LC shard modules for parent source closure
+        if: inputs.preparation_profile == 'raw40-a1lc-parent'
+        run: |
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root = Path("im-results/agent19-raw40-cut")
+          promoted = 0
+          for manifest in (root / "a1lc").glob("*/shards/manifest.json"):
+              for module, _deps in json.loads(manifest.read_text()):
+                  source = manifest.parent / (module + ".lean")
+                  if source.is_file():
+                      shutil.copy2(source, root / (module + ".lean"))
+                      promoted += 1
+          print(f"Promoted {promoted} A1LC shard modules")
+          PY
+
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
         env:
@@ -241,7 +258,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/lean-source-closure
           overrides=()
-          if [[ "$PREPARATION_PROFILE" == "raw40-a0la" || "$PREPARATION_PROFILE" == "raw40-a0la-complete" || "$PREPARATION_PROFILE" == "raw40-a1lc-child" ]]; then
+          if [[ "$PREPARATION_PROFILE" == "raw40-a0la" || "$PREPARATION_PROFILE" == "raw40-a0la-complete" || "$PREPARATION_PROFILE" == "raw40-a1lc-child" || "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
             # prepare_a0la.py explicitly uses agent32-raw59's generator.
             # The raw42 FastBiDFA module has a different source identity.
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
