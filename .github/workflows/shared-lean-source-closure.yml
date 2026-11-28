@@ -216,21 +216,40 @@ jobs:
           test -s Raw40Round4Pump.lean
           test -s Raw40Round5Pump.lean
           sha256sum Raw40Round4Pump.lean Raw40Round5Pump.lean
-      - name: Generate all source-pinned Raw TNF data dependencies
-        if: ${{ inputs.preparation_profile == 'raw40-a1lc-parent' }}
+      - name: Generate the complete source-pinned TNF roster dependency set
+        if: ${{ startsWith(inputs.preparation_profile, 'raw40-') }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import json, pathlib, subprocess
-          root = pathlib.Path("im-results/agent10-tnf-multipump")
-          keys = sorted(json.loads((root / "specs.json").read_text()), key=int)
-          subprocess.run(["python3", str(root / "generate.py"), *keys], check=True)
-          for key in keys:
-              path = root / f"Raw{key}Data.lean"
-              assert path.is_file() and path.stat().st_size > 0, path
-          print("generated Raw TNF data modules:", ", ".join(keys))
-          PY
-          sha256sum im-results/agent10-tnf-multipump/Raw*Data.lean
+          python im-results/agent10-tnf-raw87/generate.py
+          python im-results/agent10-tnf-raw91/generate.py
+          python im-results/agent10-tnf-multipump/generate.py 66 70 80
+          python im-results/agent10-tnf-multipump/generate.py 68 72 82
+          python im-results/agent10-tnf-multipump/generate.py 86 88 92 93 97 98 100 101 102 104
+          for required in \
+            im-results/agent10-tnf-raw87/Raw87Data.lean \
+            im-results/agent10-tnf-raw91/Raw91Data.lean \
+            im-results/agent10-tnf-multipump/Raw66Data.lean \
+            im-results/agent10-tnf-multipump/Raw68Data.lean \
+            im-results/agent10-tnf-multipump/Raw70Data.lean \
+            im-results/agent10-tnf-multipump/Raw72Data.lean \
+            im-results/agent10-tnf-multipump/Raw80Data.lean \
+            im-results/agent10-tnf-multipump/Raw82Data.lean \
+            im-results/agent10-tnf-multipump/Raw86Data.lean \
+            im-results/agent10-tnf-multipump/Raw88Data.lean \
+            im-results/agent10-tnf-multipump/Raw92Data.lean \
+            im-results/agent10-tnf-multipump/Raw93Data.lean \
+            im-results/agent10-tnf-multipump/Raw97Data.lean \
+            im-results/agent10-tnf-multipump/Raw98Data.lean \
+            im-results/agent10-tnf-multipump/Raw100Data.lean \
+            im-results/agent10-tnf-multipump/Raw101Data.lean \
+            im-results/agent10-tnf-multipump/Raw102Data.lean \
+            im-results/agent10-tnf-multipump/Raw104Data.lean; do
+            test -s "$required"
+          done
+          sha256sum \
+            im-results/agent10-tnf-raw87/Raw87Data.lean \
+            im-results/agent10-tnf-raw91/Raw91Data.lean \
+            im-results/agent10-tnf-multipump/Raw{66,68,70,72,80,82,86,88,92,93,97,98,100,101,102,104}Data.lean
       - name: Generate authentic Raw40 A0LA source family from frozen banks
         if: ${{ inputs.preparation_profile == 'raw40-a0la' }}
         env:
