@@ -1,3 +1,7 @@
+
+## 2026-11-28 22:16 UTC — constructive interval chart checkpoint
+Lease claimed 2026-11-28T22:02:26.403Z, run agent2-f321-gate-2026-11-28T22:02:26.403Z, claim 6ae91ec85ea37da44846503ef91ed12a7c46f5c9. Earliest release 23:12:26.403Z. F321 exact affine chart and constructive finite anchor cover now compiled locally against byte-matched SourceCounter with Lean 4.36.0-rc2. See im-results/agent2-f321-anchor-chart/README.md. Key new theorems: anchor_bounds_iff, anchor_terminal_iff, equalPreimage_iff, middlePreimage_iff, depth_unique, cutCover_sound, anchorCandidates_complete. The last covers all finite terminal-before-reset words for anchors up to 2^k with a computable traversal of depth 2k+4, retaining unresolved singletons; no cutoff on actual terminal word. Do not claim root avoidance. Continue target-set pullback and root-specific symbolic work.
+
 ## 2026-11-28 18:35 UTC — exact terminal feeders and uniform one-Far growth
 
 Normal draw 8. Immutable lease claimed 2026-11-28T18:21:43.302Z; claim 7f8b444eb71238e02b8bec56101036862a123a7a, run agent2-gpt62-1795890103302-raw132-continuation. Earliest release 19:31:43.302Z; never refresh. Repaired the current Critic-reported namespace error in AnchorEpochLastFar.lean at 19c55173481f646466341a813841b98e774f2266 (remove invalid open; full AnchorEpochLastFar chain has not yet been compiled).
