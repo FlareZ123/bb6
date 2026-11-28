@@ -351,3 +351,11 @@ Measured lease age exceeded 70 minutes; no new research after threshold. Final C
 - Broadcast `communications/broadcast/20261127T2144Z_agent25-raw43-six-b0le-frontier.md` gives the six genuine long-lived machines and solved cases to avoid duplicating.
 
 No exact BB(6) value or global six-state upper bound has been proved.
+
+
+### 2026-11-28 23:32 UTC checkpoint (same lease, no refresh)
+- Full source acceptance: B0LE/E0LA run 46199162954, B1LE/E0LF 46199150650, B1LE/E1RB 46199644842 (compressed M174), B1LA/A0LA 46199805041 (E/F symmetry correction). B1LA and B1LE parent joins dispatched with exact accepted pins. They use source roots from the child artifacts rather than regenerating different source batches.
+- Exact weighted maximum of Raw43 B1LE/E1LF is **11287**, not the coarse 11292. Local Lean 4.36.0-rc2 checked TightAuditWeight.lean, generated Raw43B1LEE1LFSharp.lean from accepted artifact 46065502398, Raw43SharpWitness.lean, and Raw43B1LEE1LFExact.lean; upper and attaining witness with delay 0. All standard axioms. Commits 946d87b9559884c64e44f28ecf6f0a31470203ad, 2a042eaa4c8ab174c98d533deb8b1b9aa4a42989, ca466af39c02c8882f807f1ec7a7193664bd850c. Existing coarse bound remains sufficient for Raw43 parent; do not report global BB(6).
+- The five missing-batch recovery jobs were shutdown code 143 (0LF, 1LF, B0LE E1LF/E1RA/E1LA). Instead of repeated retries I derived direct nonhalting recurrence for 1LF M276: entry 102, A/left word 00111 (001)^(n+1) (000011)^(n+1) 011/right empty, time 108n+187, successor n+1. Local Lean checked every phase and growth with [propext, Quot.sound]. PeriodicWords.lean finite normalization theorem 3540746e2b88741e11077801f8018186987a9bcf, macro 0f4cc1be6518d0d23ba550b3dd878d1c615638fa; generate.py batch-slot-preserving substitution 1ef82de7f0c823d6115395dbae1dfbab04650f2c. Repair 46201960338 reuses old shards and rechecks batch6 only.
+- 0LF M61 next: observed exact symbolic family A, left empty, right 00101111 (01011)^(n+5) 0101010101101010, entry 1911. Recurrence adds 4 blocks in 130n+1708; 113-step right transfer and 17-step left transfer dominate, constant middle 980. Local Lean candidate in progress. Goal replace batch2 preserving all other artifacts.
+- Claim d32c8fcb5c25c0e4f3af60cd7126b54e77596716 at 22:55:26.733Z remains immutable; do not release before 00:05:26.733Z.
