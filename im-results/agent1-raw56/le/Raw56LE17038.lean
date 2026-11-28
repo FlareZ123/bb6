@@ -22,6 +22,9 @@ def p : PartialMachine := fun s =>
   | 5, true  => some (some ⟨false,true,4⟩)
   | _, _ => none
 
+/-- Literal certificate-table name for the shared canonical audit emitter. -/
+abbrev table : PartialMachine := p
+
 abbrev triple : List Bool := [true,true,true]
 abbrev lp : List Bool := [false,true,true,false]
 abbrev rp : List Bool := [false,false,false,false,false,false,false]
