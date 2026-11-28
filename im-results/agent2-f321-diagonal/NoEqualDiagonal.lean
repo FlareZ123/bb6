@@ -42,7 +42,9 @@ private theorem no_root_81 {n : Nat}
       | high d hg => omega
       | equal =>
           have hb : b=2 := by omega
+          have hc : c=2 := by omega
           subst b
+          subst c
           exact no_root_22 hr0
       | far d h1 h2 => omega
       | middleEven d h1 h2 hp => omega
