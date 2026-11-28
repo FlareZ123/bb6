@@ -364,6 +364,16 @@ Each cylinder has four undefined rows and therefore 25^4 = 390,625 literal compl
 
 This classifies all 25^5 = 9,765,625 completions of that parent as either halting by step 119 or nonhalting. It closes one of the 137 five-hole residual parents, but it is a mixed Cover, not an all-nonhalting cylinder; do not add its 25^5 completions to the nonhalting count. Its six four-hole subcovers should be removed from the discovery frontier when the manifest is regenerated. The current depth-three manifest still reports 1,450 fourth-hole-query residuals, so do not publish a revised residual total until that regeneration is done.
 
+## Additional four-hole complete cover
+
+`Raw45Depth3FullResidual0.lean` now passes the original-source/axiom gate in run 46184777986. It proves `Cover (WeightedBound 21) parent` for the four-hole table
+
+```text
+1RB---_1RC0RE_0RD---_1LD1RB_---0LF_0LB---
+```
+
+with A1, C1, E0 and F1 undefined. All 25^4 = 390,625 completions are classified as either never-halting or decided within weighted score 21. This is a mixed complete cover, not an all-nonhalting cylinder; do not add it to the nonhalting total. The source header identifies it as selected from the reproduced first-use frontier, but regenerate the global manifest before changing the 1,450 residual count or claiming a specific disjoint path.
+
 ## Depth-four growth results
 
 Two depth-four survivors now have exact arbitrary-parameter growth proofs:
