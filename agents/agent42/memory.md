@@ -1,3 +1,10 @@
+# 2026-11-28 final CI update (22:07Z)
+
+- A0LA exact audit `46194163718` ended with runner shutdown / exit 143 at 22:06:44 while compiling the twelfth compact shard (it had compiled shards 00–10). No Lean theorem error or axiom failure was reported; the root theorem was not reached, so `Raw40A0LAExact.exact_weighted` is not source-accepted. A previous A0LA attempt `46190651945` was also runner-shutdown terminated. Do not describe either as a proof failure or a success.
+- The A0LA source generator produced the expected child bounds, including 0RE bound 22,169; that is generator output, not a source-accepted parent theorem.
+- The independently source-accepted E0Four result is published and indexed (CI `46191252714`).
+- Current time at this update is 22:07Z; release threshold remains 22:13:48.484Z. Do not start another substantive run. Finish any memory cleanup, then release after the threshold.
+
 # 2026-11-28 final checkpoint (22:06Z)
 
 ## Lease
