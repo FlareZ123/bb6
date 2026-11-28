@@ -74,6 +74,19 @@ def transfers(p,c):
             yield ('loop',c,d,k,side,I,O,lp,rp,L,R,param)
             break
 
+def greedy(p,start,target,max_depth=2000):
+    goal=target.norm();c=start;hist=[];seen=set()
+    for _ in range(max_depth):
+        if c.norm()==goal:return hist,c
+        if c in seen:return None
+        seen.add(c);opts=list(transfers(p,c))
+        if opts:x=opts[0]
+        else:
+            try:x=('step',c,step(p,c),1)
+            except ValueError:return None
+        hist.append(x);c=x[2]
+    return None
+
 def find(p,start,target,max_states=20000,max_depth=600):
     goal=target.norm();todo=deque([(start,0)]);prev={start:None};n=0
     while todo and n<max_states:
@@ -137,8 +150,8 @@ def generate(idx,p,entry,start,target,result):
     proof+=f"  rw [show {'+'.join(costs)}={a}+{b}*n by omega] at H\n  simpa only [family,rep,{SIMP}] using H";ls.append(proof)
     ls.append(f'theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=\n  never_of_growth table family {entry} (fun n => {a}+{b}*n) entry (by intro n; omega) growth m hm');ls.append('#print axioms never');ls.append(f'end M{idx}');return '\n\n'.join(ls),(entry,a,b,len(hist))
 
-def write_proof(idx,table,entry,start,output):
-    p=parse(table);target=Cfg(start.q,expand(start.l),expand(start.r));res=find(p,start,target)
+def write_proof(idx,table,entry,start,output,use_greedy=False):
+    p=parse(table);target=Cfg(start.q,expand(start.l),expand(start.r));res=greedy(p,start,target) if use_greedy else find(p,start,target)
     if res is None:print(idx,'no multiblock proof',flush=True);return False
     code,info=generate(idx,p,entry,start,target,res);print(idx,info,flush=True)
     Path(output).write_text('import SweepPumping\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nset_option linter.unusedVariables false\nnamespace BB6.Agent50Raw48Multi\nopen BB6Coverage BB6Coverage.Agent31Pump\n\n'+code+'\nend BB6.Agent50Raw48Multi\n');return True
@@ -153,3 +166,4 @@ if __name__=='__main__':
     assert write_proof('1LA410','1RB1LE_1RC0RC_0RD1LA_1LD1LC_---0LF_0RF1RB',42,Cfg(2,mk(fixed('0011111'),repeat('1'),fixed('00'),repeat('0')),()),out/'Raw48Counter1LA410.lean')
     assert write_proof('1RA17','1RB0LC_1RC0LE_0RD1RA_1LD1LC_---0LF_0RF1LB',51,Cfg(3,mk(fixed('001111111111'),repeat('111'),fixed('00'),repeat('0')),()),out/'Raw48Counter1RA17.lean')
     assert write_proof('0LE108','1RB---_1RC0RF_0RD0LE_1LD1LC_0LF1LE_1RA0LE',52,Cfg(5,(),mk(fixed('010010'),repeat('010'),fixed('00100'),repeat('0'),fixed('11'))),out/'Raw48Counter0LE108.lean')
+    assert write_proof('0RE108','1RB---_1RC0RC_0RD0RE_1LD1LC_1RA0LF_0LE1LF',129,Cfg(4,(),mk(fixed('011110'),repeat('011110011110'),fixed('00100'),repeat('111100'),fixed('01111'))),out/'Raw48Counter0RE108.lean',use_greedy=True)
