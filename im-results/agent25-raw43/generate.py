@@ -78,6 +78,8 @@ def emit_bidfa_batch(name, entries, symmetry_entries=()):
     # with a compact direct proof: unchanged batches keep their exact hashes.
     if any("BB6.Agent25Raw43E1LFM276." in body for _, body in entries):
         imports += ["Raw43E1LFM276Macro"]
+    if any("BB6.Agent25Raw43E0LFM61." in body for _, body in entries):
+        imports += ["Raw43E0LFM61Macro"]
     if symmetry_entries:
         imports += ["WeightedSymmetry", "WeightedTNF"]
     parts = ["".join("import "+x+"\n" for x in imports)
@@ -276,6 +278,13 @@ abbrev table : PartialMachine := BB6.Agent25Raw43E1LFM276.table
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   BB6.Agent25Raw43E1LFM276.never m hm
 end M276"""
+            elif VARIANT == "0lf" and rep == 61:
+                assert rows[rep] == "1RB0RA_1RC0RE_0RD0LA_1LD0RB_0LC0LF_1LE---"
+                body = """namespace M61
+abbrev table : PartialMachine := BB6.Agent25Raw43E0LFM61.table
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent25Raw43E0LFM61.never m hm
+end M61"""
             else:
                 body=emit_bidfa(rep,rows[rep],*leaf["dfa"],[leaf["states"],leaf["edges"]])
             cert[rep]=f".proven {namespace}.M{rep}.table {namespace}.M{rep}.never"
