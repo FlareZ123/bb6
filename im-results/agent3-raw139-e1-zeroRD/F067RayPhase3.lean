@@ -70,7 +70,9 @@ theorem runPhase3Count_sound (fuel : Nat) (s : RLEStack) (ks : List Nat)
         subst c
         exact towerHalt (ps++ks) hne' (runSubSim_sound_halt hs)
       | stepped d t =>
-        rw [hs,← summarize_tick] at hc
+        rw [hs] at hc
+        dsimp only at hc
+        rw [← summarize_tick] at hc
         cases hr : runPhase3Count fuel t (summarize (tick (ps++ks))) with
         | none => rw [hr] at hc; contradiction
         | some e =>
