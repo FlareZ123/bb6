@@ -8,7 +8,7 @@ Consider the partial six-state, two-symbol transition table
 
 The only undefined instruction is F1. Every one of its 25 possible completions (including a halting completion) is nonhalting from the blank tape. Equivalently, for every natural number (B), the original-source Lean theorem proves `Cover (WeightedBound B) p`.
 
-The source module is [`Raw420LERun15760Growth.lean`](../im-results/agent32-raw42/Raw420LERun15760Growth.lean). Its author labels this table as the Raw42 / 0LE / Run15760 leaf. The exact equality with the frozen generated g0p2 root has **not yet been established**, so this theorem is not yet counted as a completed split root or as a whole 0LE child Cover.
+The source module is [`Raw420LERun15760Growth.lean`](../im-results/agent32-raw42/Raw420LERun15760Growth.lean). Its author labels this table as the Raw42 / 0LE / Run15760 leaf, and the frozen generated Run15760 source carries the identical table string. The g0p2 partition was already source-accepted independently in [CI 46158197180](https://github.com/FlareZ123/bb6/actions/runs/46158197180), artifact 15268979830. This recurrence is an independent mathematical proof for the explicit table; it does not add another split-root count or replace the accepted partition artifact. A separate Lean table-equality bridge has not been produced.
 
 ## Explicit recurrence
 
