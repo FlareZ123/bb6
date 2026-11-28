@@ -38,6 +38,10 @@ on:
           - depth2-i
           - depth2-j
           - depth2-k
+          - depth2-l
+          - depth2-m
+          - depth2-n
+          - depth2-o
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -96,7 +100,7 @@ jobs:
                 GEN="im-results/agent24-raw45/generate_depth2_extended.py"
                 WEIGHT=10000
               fi
-              if [[ "$KEY" =~ ^[h-k]$ ]]; then
+              if [[ "$KEY" =~ ^[h-o]$ ]]; then
                 GEN="im-results/agent24-raw45/generate_depth2_synth.py"
                 WEIGHT=10000
               fi
@@ -113,6 +117,10 @@ jobs:
                 i) EXPECTED="b4ffa9fc0e4bca09536cd0a48011e168c5f68b8ab815e7be4a74ae9f84e3bb05"; PARENT="1RB---_1RC0RC_0RD0LE_1LD1RB_------_------" ;;
                 j) EXPECTED="de1389f7d6ce0899faf48531abcd8760e2d454f5e4bfa3fa5a55201e84322e78"; PARENT="1RB---_1RC0RC_0RD1RE_1LD1RB_------_------" ;;
                 k) EXPECTED="860bbb7e6e3eccdb95afa0b34bfd902ef6eab70bbbc106717805104746b989e2"; PARENT="1RB---_1RC0RE_0RD---_1LD1RB_---1LB_------" ;;
+                l) EXPECTED="315bf9e1b4c1bd3642c29d201fbf5e0891001382179e258b805ed168dd8a402d"; PARENT="1RB---_1RC0RC_0RD1LE_1LD1RB_------_------" ;;
+                m) EXPECTED="5f25ab77145accbee7378986570a23a8fbff0f5675450b34aa05510c2dd68d06"; PARENT="1RB---_1RC0RC_0RD0RE_1LD1RB_------_------" ;;
+                n) EXPECTED="0bc1c504e948f1a0bb8f3cbca5bc85b8920ceffc8ca0aaebf40c6c1e8345c0fc"; PARENT="1RB0RE_1RC0LA_0RD---_1LD1RB_------_------" ;;
+                o) EXPECTED="a24c08d1e7ab70b27228f851fb5f0792b904bf1ef47845a5661fcf03a18556eb"; PARENT="1RB0RE_1RC1LA_0RD---_1LD1RB_------_------" ;;
                 *) exit 2 ;;
               esac
               ACTUAL="$(cd "$OUT"; sha256sum Raw45D2Auto"$UP"*.lean | sha256sum | cut -d' ' -f1)"
