@@ -41,6 +41,13 @@ class Tests(unittest.TestCase):
   r=build_receipt(F368,log,"",None)
   self.assertEqual(r["target"],F368)
   self.assertEqual([x["status"] for x in r["orientation_results"]],["unknown","unknown"])
+ def test_implications_encoding_is_recorded(self):
+  log=(f"SMT target line=1 code={F344} encoding=implications\\n"
+       "trying dfa=8 reflected=0 timeout_ms=300000\\nUNSAT dfa=8 reflected=0\\n"
+       "NO_SMT_CERTIFICATE\\n")
+  r=build_receipt(F344,log,"",None)
+  self.assertEqual(r["encoding"],"implications")
+  self.assertEqual(r["orientation_results"][0]["dfa_size"],8)
  def test_actual_hit_needs_axiom_report(self):
   log=f"SMT target line=1 code={CODE} encoding=compose\ntrying dfa=4 reflected=0 timeout_ms=60000\n"
   proof="'hard_1_d4_r0_h1' depends on axioms: [propext, Classical.choice, Quot.sound]\n"

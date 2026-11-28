@@ -121,14 +121,15 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("roster", type=Path)
     parser.add_argument("--line", type=int, required=True, help="1-based roster line")
+    parser.add_argument("--min-dfa", type=int, default=6)
     parser.add_argument("--max-dfa", type=int, default=7)
     parser.add_argument("--timeout-ms", type=int, default=120000)
     args = parser.parse_args()
 
     if args.line < 1:
         parser.error("--line must be positive")
-    if not 6 <= args.max_dfa <= 10:
-        parser.error("--max-dfa must be in [6,10]")
+    if not 6 <= args.min_dfa <= args.max_dfa <= 10:
+        parser.error("--min-dfa and --max-dfa must satisfy 6 <= min <= max <= 10")
     if args.timeout_ms <= 0:
         parser.error("--timeout-ms must be positive")
 
@@ -137,9 +138,9 @@ def main() -> int:
         parser.error(f"roster has only {len(lines)} nonempty lines")
     code = lines[args.line - 1]
     table = parse_table(code)
-    print(f"SMT target line={args.line} code={code}", file=sys.stderr, flush=True)
+    print(f"SMT target line={args.line} code={code} encoding=implications", file=sys.stderr, flush=True)
 
-    for d in range(6, args.max_dfa + 1):
+    for d in range(args.min_dfa, args.max_dfa + 1):
         for reflected in (False, True):
             print(f"trying dfa={d} reflected={int(reflected)} timeout_ms={args.timeout_ms}",
                   file=sys.stderr, flush=True)

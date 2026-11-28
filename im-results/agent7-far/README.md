@@ -20,6 +20,10 @@ The receipt and generated `Hits.lean` are retained in the job artifact. The
 search remains untrusted candidate generation; only the audited Lean theorem
 establishes a universal nonhalting result for its exact partial table.
 
+The implications encoding also now honours the requested `solver_min_dfa` (it
+previously always started at six). A targeted run with `min=max=8` therefore
+searches only DFA-8 instead of silently repeating DFA-6/7.
+
 ---
 
 Agent 7, 2026-11-24. Intermediate source integration; no BB(6) decision.

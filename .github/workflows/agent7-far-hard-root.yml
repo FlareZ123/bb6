@@ -110,7 +110,7 @@ jobs:
           : > /tmp/hits.txt
           if [[ "$SOLVER_LINE" -gt 0 ]]; then
             if [[ "$SOLVER_ENCODING" == "implications" ]]; then
-              [[ "$SOLVER_MIN_DFA" -eq 6 && "$SOLVER_MAX_DFA" -ge 6 ]]
+              [[ "$SOLVER_MIN_DFA" -ge 6 && "$SOLVER_MIN_DFA" -le "$SOLVER_MAX_DFA" ]]
             fi
             TARGET_SHARD=$(( (SOLVER_LINE - 1) % 8 ))
             if [[ "${{ matrix.shard }}" -eq "$TARGET_SHARD" ]]; then
@@ -123,7 +123,7 @@ jobs:
               if [[ "$SOLVER_ENCODING" == "compose" ]]; then
                 python3 "$SMT_SCRIPT" "$SOLVER_ROSTER" --line "$SOLVER_LINE" --min-dfa "$SOLVER_MIN_DFA" --max-dfa "$SOLVER_MAX_DFA" --timeout-ms "$SOLVER_TIMEOUT" > /tmp/far-smt.out 2> /tmp/far-smt.log
               else
-                python3 "$SMT_SCRIPT" "$SOLVER_ROSTER" --line "$SOLVER_LINE" --max-dfa "$SOLVER_MAX_DFA" --timeout-ms "$SOLVER_TIMEOUT" > /tmp/far-smt.out 2> /tmp/far-smt.log
+                python3 "$SMT_SCRIPT" "$SOLVER_ROSTER" --line "$SOLVER_LINE" --min-dfa "$SOLVER_MIN_DFA" --max-dfa "$SOLVER_MAX_DFA" --timeout-ms "$SOLVER_TIMEOUT" > /tmp/far-smt.out 2> /tmp/far-smt.log
               fi
               cat /tmp/far-smt.log
               cat /tmp/far-smt.out | tee -a /tmp/hits.txt
