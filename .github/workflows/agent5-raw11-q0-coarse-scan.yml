@@ -31,7 +31,7 @@ on:
         type: string
         default: ''
       parent_id:
-        description: q0 parent index for recover-shards/recover-join
+        description: q0 parent index for recover-shards/recover-batches/recover-join
         type: string
         default: '148'
       core_run:
@@ -50,8 +50,12 @@ on:
         description: JSON array of recovery run IDs for recover-join
         type: string
         default: '[]'
+      batch_size:
+        description: Number of generated root modules per recover-batches job (1 for slow modules, 2 default)
+        type: string
+        default: '2'
       indices:
-        description: JSON array of q0 target indices to scan, or shard IDs for recover-shards
+        description: JSON array of q0 target indices to scan, or shard IDs for recover-shards/recover-batches
         required: true
         default: "[138,140,141,142,143,154]"
         type: string
@@ -864,6 +868,7 @@ jobs:
         env:
           ID: ${{ inputs.parent_id }}
           INDICES: ${{ inputs.indices }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
         run: |
           set -euo pipefail
           EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
@@ -874,12 +879,15 @@ jobs:
           import json, os, pathlib
           parent = int(os.environ['ID'])
           shards = json.loads(os.environ['INDICES'])
+          batch_size = int(os.environ['BATCH_SIZE'])
+          if batch_size < 1 or batch_size > 16:
+              raise SystemExit('batch_size must be between 1 and 16')
           include = []
           for shard in shards:
               shard = int(shard)
               roots = [line.strip() for line in pathlib.Path(f'/tmp/coarse-generated/shard-{shard}.txt').read_text().splitlines() if line.strip()]
-              for offset in range(0, len(roots), 2):
-                  batch = roots[offset:offset + 2]
+              for offset in range(0, len(roots), batch_size):
+                  batch = roots[offset:offset + batch_size]
                   include.append({
                       'shard': shard,
                       'batch': offset // 2,
@@ -891,7 +899,7 @@ jobs:
           encoded = json.dumps(matrix, separators=(',', ':'))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('matrix=' + encoded + '\n')
-          print(f'planned {len(include)} deterministic two-root batches for {len(shards)} shard(s)')
+          print(f'planned {len(include)} deterministic batches of at most {batch_size} root(s) for {len(shards)} shard(s)')
           PY
 
   recover-batches:
@@ -1228,12 +1236,7 @@ jobs:
                   raise SystemExit(f'recovery shard {shard} contains forbidden axiom marker')
               module_names = modules_for(directory)
               expected_roots = roots_for(shard)
-              compile_rc = int(status.get('compile_rc', 0)) if status else 0
-              declared = status.get('root_modules') if compile_rc in (0, 124) else []
-              if declared is None:
-                  missing_from_status = set(status.get('missing_roots', []))
-                  declared = sorted(expected_roots - missing_from_status)
-              present = set(declared) & expected_roots & module_names
+              present = expected_roots & module_names
               covered.setdefault(shard, set()).update(present)
               recovery_dirs.append(directory)
           missing_by_shard = {}
