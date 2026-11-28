@@ -114,7 +114,7 @@ for(let ix=0;ix<24;ix++){
 const summary={b1,bound:B,root,first_slot:first,nodes,queries,splits,mass,kidStats,ngramStats:stats,hard};
 fs.writeFileSync(path.join(out,'Raw44TopB1Probe.json'),JSON.stringify(summary,null,2)+'\n');
 if(hard.length){
-  process.stdout.write(JSON.stringify({out,b1,root,first_slot:first,nodes,queries,splits,mass,kidStats,hard:hard.length,lean_emitted:false})+'\n');
+  process.stdout.write(JSON.stringify({out,b1,root,first_slot:first,nodes,queries,splits,mass,kidStats,hard:hard.map(x=>({first_action:x.first_action,table:x.table,holes_remaining:x.holes_remaining})),lean_emitted:false})+'\n');
   process.exit(0);
 }
 
