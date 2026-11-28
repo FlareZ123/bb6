@@ -16,7 +16,7 @@ python3 emit_parametric.py > Raw40A1LC1RBParametric.lean
 check Raw40A1LC1RBParametric.lean
 check Raw40A1LC0RELeaf388.lean
 dirs=()
-for c in 0LC 0RC 1LB 1RC 1LE 0LE 0RD 1LC 1RD 0RE 1RB 1RE; do
+for c in 0LC 0RC 1LB 1RC 1LE 0LE 0RD 1LC 1RD 0RE 1RA 1RB 1RE; do
   python3 prepare_a1lc_0lc.py "$c"
   for f in Raw40A1LC"${c}"Pumps.lean Raw40A1LC"${c}"Late.lean; do [[ ! -f "$f" ]] || check "$f"; done
   for f in Raw40A1LC"${c}"Compact*.lean; do check "$f"; done
