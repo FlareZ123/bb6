@@ -79,6 +79,14 @@ def run_direct(args):
     late_fixed={}
     known_specs={}
     if (d,v)==(17,12):
+        # Restore the two hash-pinned macro-language proofs before source discovery.
+        call(sys.executable,HERE/'unpack_i_relay.py')
+        call(sys.executable,HERE/'unpack_i_invariant.py')
+        call(sys.executable,HERE/'unpack_d_macro.py')
+        known[(8,24,11,18,1,13,17,3,12,0,4,21)]='v12macroI'
+        known_specs['v12macroI']=('Box33D17V12ISource','BB6.Agent13.Box33D17V12I','')
+        known[(8,24,11,8,1,13,17,18,12,5,2,0)]='v12macroD'
+        known_specs['v12macroD']=('Box33D17V12DSource','BB6.Agent13.Box33D17V12D','')
         for file,mod in [('d17v12-bank.json','Box33D17V12Bank'),('d17v12-bank-extra.json','Box33D17V12BankExtra')]:
             for i,record in json.loads((HERE/file).read_text()).items():
                 nm=f'v12bank{i}';known[tuple(record['machine'])]=nm
