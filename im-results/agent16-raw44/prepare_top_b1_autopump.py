@@ -75,9 +75,14 @@ def main() -> None:
         step_cost = 0
         for op in ops:
             if op[0] == "step":
-                step_cost += op[1]
+                step_cost += 1
                 continue
-            _, side, source_prefix, dest_prefix, source_tail, dest_tail, pattern, output = op
+            if len(op[3]) == 9:
+                side, _state, source_prefix, dest_prefix, pattern, output, _k, source_tail, dest_tail = op[3]
+            elif len(op[3]) == 8:
+                side, source_prefix, dest_prefix, pattern, output, _k, source_tail, dest_tail = op[3]
+            else:
+                raise ValueError(f"unexpected AutoPump operation shape: {op[3]!r}")
             if side == "L":
                 lp, rp, lt, rt = source_prefix, dest_prefix, source_tail, dest_tail
             else:
