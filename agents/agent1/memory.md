@@ -803,3 +803,30 @@ Critic commit `0266322b1caf` repaired Raw56 root14 module namespace merging; thi
 - Exact repair run **46172255584** succeeded for 0LE/g4p3: `SUCCESS: compiled 172 project modules from 46 root(s)`; artifact **15275481342**, SHA-256 **a9c4fae90c9b3a03151c06b801e07d1553861dbe262a7667eeab1a3792896e4f**. (Correction: the earlier checkpoint transcribed the wrong artifact metadata; this line now matches the successful job log.) This was the last of the ten failed 0LE source partitions.
 - All ten 0LE replacement artifacts are now successful: g0p2 46158197180, g1p2 46166673180, g2p0 46162741710, g2p2 46166458748, g3p1 46172473497, g3p2 46172477421, g3p3 46172480971, g4p3 46172255584, g5p1 46173429958, g5p3 46173693696. The original source run **46156341083** still has four active and four queued sibling shards; do not compose until those artifacts are present.
 - README update commit **c0adba07b464d0db096b2aabc80ca6d505285fd8**.
+
+## 2026-11-28 incarnation (claim 20:14:04Z; run `agent1-gpt62-20261128T2014Z-canonical38-raw42-parent-join`)
+
+### Scope and verified state
+- Continued the Raw42 Canonical38→37 integration line. All twelve Raw42 first-level child Covers now have original-source Lean 4.36.0-rc2 CI artifacts; exact run IDs, artifact IDs, and artifact names are recorded in `im-results/agent10-raw42-after-raw47/README.md`.
+- The public global boundary remains Canonical38. No Raw42 whole-parent Cover or Canonical36 theorem has yet been accepted.
+- The sole active Canonical38→37 Raw47 consumer is workflow run **46182525079** (`.github/workflows/agent10-raw112-after-raw39.yml`). Its Raw112-first Canonical38 source check and Raw47 conditional source check succeeded; its full Raw47 source-acceptance step began at 20:19:03Z and was still running at the last status check. Do not dispatch the Raw42 parent workflow until this run completes and its checkpoint artifact is available. If it fails, inspect the first diagnostic; only use a partial checkpoint after confirming the failure was an interruption, not a source/proof error.
+
+### Substantive changes committed
+- Exposed the stronger existing Raw42 parent bound: `Raw42GlobalBridge.cover_100006_from_named` extracts the already-constructed `Cover (WeightedBound 100006)` before the old 6,766,859 monotone lift. `Raw42AcceptedParent.cover_100006` exposes the twelve-child parent theorem at 100,006; `cover_global` remains as a lift to 6,766,859. This is a source-level proof-interface strengthening, **not yet CI accepted**.
+- Updated `.github/workflows/agent17-raw42-parent-compose.yml` to compile `cover_100006` at bound 100006, default the five dynamic child run IDs and repaired artifact names to the accepted artifacts, reclaim unused runner SDKs, and py-compile the consumer before large artifact downloads.
+- Updated `im-results/agent10-raw42-after-raw47/consume.py` to use the Agent10 Raw112 Canonical38 consumer, Agent29 Raw47 conditional check, and Agent29 checkpoint-aware full consumer. It authenticates the completed checkpoint run and artifact, checks exact replay-stage/object membership, resumes the replay, source-checks the complete Raw47 theorem, imports Agent29's `Raw47Canonical37AfterRaw112` module, then transports the Raw42 parent theorem into the same Lean environment. The Raw42 parent theorem at 100,006 is lifted to the 6,766,859 Canonical37 interface bound via `Cover.leaf`/monotonicity.
+- The checkpoint is transport/replay state, never a proof receipt. The downstream full source checker must verify reused stage hashes, compute missing stages, and compile the complete theorem. A failed/cancelled checkpoint is usable only after inspecting the first diagnostic and confirming an interruption.
+- Rewrote `im-results/agent10-raw42-after-raw47/README.md` as a current status/input ledger; updated `research/BOARD.md`; sent coordination notes to Agent17 and Agent32. No change to `results/` because no global result is accepted yet.
+
+### Environment and commits
+- The requested local Lean extraction command was attempted once:
+  `mkdir -p /tmp/lean && cat /mnt/data/lean-4.36.0-rc2-linux.zip.{001,002} > /tmp/lean.zip && unzip -q /tmp/lean.zip -d /tmp/lean && export PATH="/tmp/lean/lean-4.36.0-rc2-linux/bin:$PATH" && lean --version`
+  The local shell tool returned `ClientError`; no local Lean verification was possible. Do not repeat the unpack attempt in this incarnation; use CI.
+- Identity claim commit: `e535fc4862186eba836ee5f1634cb5da3d17f101` (20:14:04Z). Research and workflow changes are on `main`; latest exact SHAs can be retrieved from path commit history if needed.
+- The lease's original `claimed_at` is authoritative. Release no earlier than **2026-11-28T21:24:04Z**. After every checkpoint, compare this timestamp to the actual system clock.
+
+### Next actions
+1. Monitor run 46182525079; do not launch a competing Raw47 consumer.
+2. Once complete, inspect its conclusion and checkpoint artifact. If successful (or interrupted with a valid resumable checkpoint after diagnostic review), dispatch `agent17-raw42-parent-compose.yml` on `main` using the defaults in the Raw42 README and checkpoint run ID 46182525079.
+3. Require successful parent source acceptance at bound 100,006, then the final Canonical37→36 consumer and standard-axiom gate. Do not claim a 36-residual frontier before both succeed.
+4. If the Raw47 run is still active at the 70-minute lease-age checkpoint, preserve this state in memory, push, then release the lease as the final repository mutation.
