@@ -53,6 +53,14 @@ This retains only objects whose sources are copied exactly and whose project-imp
 
 Each artifact is named `raw11-q0-sharded-recovery-148-SHARD` and contains `manifest.json`, `recovery-status.json`, and logs. Only `recovery-status.json.complete=true` artifacts are eligible for final joining.
 
+### `recover-batches` (preferred under runner interruptions)
+
+The first whole-shard pilot demonstrated that runners can be shut down before a long compile reaches its post-compile export step. The preferred recovery mode now plans deterministic two-root batches from the frozen shard files. A plan job caches the original core, generated sources, and Lean 4.36.0-rc2 toolchain; each matrix job restores those exact inputs, compiles only two root modules with a 3-minute internal deadline, emits a dependency-closed manifest with `--manifest-only --allow-missing-objects`, thins core objects, records root coverage and the axiom-marker check, and uploads a separate artifact. The join accepts multiple batch artifacts per shard and verifies every expected root module is present before merging.
+
+Current all-missing-shards run: `46190374838`, covering `0,1,2,3,6,7,15,17,19,42,50,54`; planner emitted 68 batches. The first successful batch (shard 0, batch 4) compiled two root modules, reused 61 exact core modules, retained 63 dependency-closed objects, and uploaded artifact `15281625616` (3,013,259 bytes; SHA-256 `19bbceb69aa799cb07989d90dbdc342adb84c0185e308e7d8f85d8634db00c75`). Its axiom profile was `[propext, Classical.choice, Quot.sound]`; no forbidden axiom marker appeared.
+
+The earlier whole-shard pilot `46188349238` may still yield a partial cut. The single-shard retry `46188747675` was interrupted by runner shutdown after compiling 11 modules and produced no artifact. An initial batch test `46190058505` compiled roots but its manifest step used an unsupported `--require-source-copy` flag; its artifacts are superseded by the corrected run `46190374838`.
+
 ### `recover-join`
 
 Dispatch with:
