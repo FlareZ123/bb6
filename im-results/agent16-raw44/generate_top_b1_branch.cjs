@@ -69,7 +69,7 @@ function move(m){return '⟨'+Boolean(m&1)+','+Boolean(m&2)+','+(m>>2)+'⟩'}
 const root=run(ps,short,64);
 if(!root||root.kind!=='hole')throw new Error('No root hole: '+JSON.stringify(root));
 const first=root.j;
-const children=[],childTrees=[],kidStats=[];
+const children=[],childTrees=[],kidStats=[],ngCasesByKid=[];
 for(let ix=0;ix<24;ix++){
   const m=(ix%6)*4+((Math.floor(ix/6)%2)*2)+Math.floor(ix/12);
   ps[first]=m;
@@ -104,7 +104,7 @@ for(let ix=0;ix<24;ix++){
   }
   const tree=visit(5);
   ps[first]=-1;
-  childTrees.push(tree);children.push(String(ix).padStart(2,'0'));
+  childTrees.push(tree);ngCasesByKid.push(ngCases);children.push(String(ix).padStart(2,'0'));
   kidStats.push({ix,ng:ngCases.length,hard:hardCount});
   stats.push(...ngCases.map(x=>({ix,ng:x.i,k:x.ng.k,states:x.ng.states})));
   if(mass.hard===0){
@@ -127,22 +127,8 @@ baseLean+='theorem parent_root : parent initialSlot = some (some ⟨true,true,1�
 baseLean+='theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by\n  intro slot\n  rcases slot with ⟨q,b⟩\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide\nend BB6.Agent16Raw44TopB1Cut\n';
 fs.writeFileSync(path.join(out,firstName+'Base.lean'),baseLean);
 for(let ix=0;ix<24;ix++){
-  const tag=String(ix).padStart(2,'0'),ngCases=childTrees[ix].ngCases||[];
-  // ngCases are reconstructed in the second pass below to keep the search output small.
+  const tag=String(ix).padStart(2,'0'),localNg=ngCasesByKid[ix];
   const m=(ix%6)*4+((Math.floor(ix/6)%2)*2)+Math.floor(ix/12);
-  ps[first]=m;
-  const localNg=[];
-  function gather(holes){
-    let z=run(ps,short,64);if(!z||z.kind==='open')z=run(ps,long,W);
-    if(z&&z.kind==='hole'){
-      if(holes===1)return;
-      for(let j=0;j<24;j++){const a=(j%6)*4+((Math.floor(j/6)%2)*2)+Math.floor(j/12);ps[z.j]=a;gather(holes-1)}
-      ps[z.j]=-1;return;
-    }
-    if(z&&z.kind==='cycle')return;
-    for(let k=1;k<=8;k++){const ng=ngram(ps,k);if(ng.ok){localNg.push({i:localNg.length,p:ps.slice(),ng});return}if(ng.over)break}
-  }
-  gather(5);ps[first]=-1;
   let ngText='import NGramCertificate\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\nnamespace BB6.Agent16Raw44TopB1Cut.NG'+tag+'\nopen BB6Coverage BB6.Agent1NGram\n';
   for(const {i,p,ng} of localNg){
     const K=2**ng.k,rows=Array.from({length:12},()=>[]);
