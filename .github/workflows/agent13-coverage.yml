@@ -173,6 +173,7 @@ jobs:
       && inputs.target != 'weighted-tnf-raw47-cut'
       && inputs.target != 'weighted-tnf-raw47-far5'
        && inputs.target != 'weighted-tnf-raw47-depth3-far6'
+      && inputs.target != 'weighted-tnf-raw55-siblings'
       && inputs.target != 'weighted-tnf-raw55-re-complete'
       && inputs.target != 'weighted-tnf-raw55-cut'
        && inputs.target != 'weighted-tnf-raw55-progress'
@@ -8611,5 +8612,59 @@ jobs:
         with:
           name: raw55-re-complete-proof
           path: /tmp/a9-raw55-re/
+          if-no-files-found: error
+          retention-days: 30
+
+  raw55_siblings:
+    if: inputs.target == 'weighted-tnf-raw55-siblings'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: LC
+            dir: lc
+            bound: 7014
+          - tag: RD1
+            dir: rd1
+            bound: 13000
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct and source-check complete branch
+        env:
+          TAG: ${{ matrix.tag }}
+          DIR: ${{ matrix.dir }}
+          BOUND: ${{ matrix.bound }}
+        run: |
+          set -euo pipefail
+          root=im-results/agent9-raw55-re
+          work=/tmp/a9-raw55-sibling
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent25-raw55/generate.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          python "$root/generate_siblings.py" "$TAG"
+          python tools/lean_compile_closure.py --workdir "$work" --jobs 4 \
+            --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
+            --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
+            --artifact-name "raw55-$DIR-complete-proof" \
+            --provenance-input "$root/generate_siblings.py" \
+            --provenance-input "$root/siblings.json" \
+            --provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp \
+            --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
+            "$root/generated-$DIR/Raw55${TAG}Data.lean" 2>&1 | tee /tmp/a9-raw55-sibling.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a9-raw55-sibling.log "BB6.Agent9Raw55${TAG}Audit.all_branch"
+          cp /tmp/a9-raw55-sibling.log "$work/audit.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw55-${{ matrix.dir }}-complete-proof
+          path: /tmp/a9-raw55-sibling/
           if-no-files-found: error
           retention-days: 30
