@@ -54,7 +54,6 @@ private theorem pow2_even_mod384 (k : Nat)
         have hexp : 8 + 2*(u+1) = (8+2*u)+2 := by omega
         rw [hexp, Nat.pow_add]
         rw [show 2^2 = 4 by decide, Nat.mul_mod, ih]
-        decide
   rw [hk']
   exact hpow u
 
