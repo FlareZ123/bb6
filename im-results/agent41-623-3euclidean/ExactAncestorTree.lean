@@ -81,12 +81,12 @@ theorem blocked_row_has_no_branch {x y a d : Nat}
   have hstep : highLevelNext (.D a d) = some (.D x y) := by
     apply (exact_parent_candidates hy hx heven).mpr
     cases left with
-  | true =>
-      left
-      simpa [branchCandidate] using hc
-  | false =>
-      right
-      simpa [branchCandidate] using hc
+    | true =>
+        left
+        simpa [branchCandidate] using hc
+    | false =>
+        right
+        simpa [branchCandidate] using hc
   exact (blocked_row_has_no_parent hy hx heven hb) a d hstep
 
 #print axioms branchCandidate_complete
