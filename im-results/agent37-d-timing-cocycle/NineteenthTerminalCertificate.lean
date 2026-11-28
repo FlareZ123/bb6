@@ -7,21 +7,30 @@ namespace BB6.Agent2NineteenthRoot
 
 open DRegular BB6.DRegularFast BB6.DRegularFastSmall
 
-/-- Exact 9,780-step terminal certificate using the already compiled
-    16-block prefix and the independently checked 1,588-step tail.
-
-    The axiom profiles of the only nontrivial dependencies are carried in
-    the predecessor audit log: `run_blockedWith` in NineteenthFastBlock,
-    `fast512_16_seed19` in NineteenthFastPrefix, and
-    `terminal1588_exact`/`t19_mod27` in NineteenthBlock3. This theorem is
-    their composition and introduces no additional axioms. -/
+/-- Exact 9,780-step terminal certificate.  Reuse the checked 16-block
+    prefix, then compose three more 512-blocks and a 52-step tail.  This
+    avoids the expensive 16-block/1,588-step residual composition that
+    repeatedly caused runner shutdown. -/
 theorem terminal9780_exact :
     run 9780 seed19 = some ⟨9*t19+10,9,1⟩ := by
-  have hlen : 9780 = 512*16+1588 := by decide
-  rw [hlen]
-  rw [run_blockedWith 512 16 1588 seed19 seed19_canon]
-  rw [fast512_16_seed19]
-  exact terminal1588_exact
+  have htail := terminal1588_exact
+  rw [run_blockedWith 512 3 52 block19_2 block19_2_canon] at htail
+  have hblocks :
+      ∃ x, fastRunBlocksWith 512 3 block19_2 = some x ∧
+        run 52 x = some ⟨9*t19+10,9,1⟩ := by
+    cases hfast : fastRunBlocksWith 512 3 block19_2 with
+    | none =>
+        simp [hfast] at htail
+    | some x =>
+        simp [hfast] at htail
+        exact ⟨x,hfast,htail⟩
+  obtain ⟨x,hfast3,htail52⟩ := hblocks
+  have hfast19 : fastRunBlocksWith 512 19 seed19 = some x := by
+    rw [show 19 = 16+3 by decide, fastRunBlocksWith_add]
+    simp [fast512_16_seed19,hfast3]
+  have hlen : 9780 = 512*19+52 := by decide
+  rw [hlen, run_blockedWith 512 19 52 seed19 seed19_canon]
+  simp [hfast19,htail52]
 
 theorem t19_mod27_exact : t19 % 27 = 12 :=
   t19_mod27
