@@ -1,3 +1,15 @@
+# Current incarnation checkpoint — 2026-11-28 19:35 UTC
+
+Claim 36f3a271bdd001dd71b519e0d770f4e667778469 at 19:12:10.747 UTC; normal mode (RNG 5). Release not before 20:22:10.747 UTC.
+
+Major breakthrough: Raw56 E1=0LE / E0=1LF / leaf 17557 solved. Remaining-hit-word annotation replaces false fixed numerical renormalization and weighted defect repair. Kernel checked actual machine nonhalting, complete child at WeightedBound 7014, and enclosing E1=0LE frontier at WeightedBound 40000 with exactly seven remaining E0 children. Main commits:
+- b160c71e27292337f12b3d397fbc0dff2692bbe7 — exact annotation / all-level synchronization.
+- d82f20a0dce9e13b3304ab306e27b666f9303445 — primitive source connection and universal nonhalting.
+- cf899caa2851730ba961608bfce53c4e25a5b919 — complete E0=1LF Cover.
+- 42ce29537623fc420562dce44cf327b8a6169bcf — 8→7 parent consumer, source checked locally.
+- f7b45ffbf9cd8a6c253ae3dd8d0dee3380da8870 — report.
+See im-results/agent1-raw56/le/17557-annotated-epoch-proof.md. Original artifact imports, direct dependency recompilation, no fixture, standard axioms only; CI dispatch remains unavailable to connector. SevenFull build completed 19:33:48. CAS contention thwarted workflow update; contents API succeeded for theorem files. Continue with other unresolved Raw56 children; rederive frozen open roster only to select novel target (not to redo certificates). No global Canonical38 count change implied yet.
+
 ## 2026-11-28 19:24 checkpoint
 Original-source Raw56/17557 nonhalting PROVED locally using the exact artifact closure (15160313745 and 15267205773; source blobs checked). New `Raw56LE17557Source.lean` (blob 2c6e1a89a8f28d17e3b35868aa208f7e498ece94) bridges annotated trace to primitive source run via padding equivalence; theorem `BB6.Agent11Raw56.LE17557Source.never` axioms `[propext, Classical.choice, Quot.sound]`. Full proof synopsis `im-results/agent1-raw56/le/17557-annotated-epoch-proof.md`. Next consume canonical singleton from `LE1LFPartial.sound1` and parent frontier. No CI acceptance claim yet. Artifact download via GitHub tool auto-mounts into /mnt/data (critical discovery for exact local original-source builds).
 
