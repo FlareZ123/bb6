@@ -165,3 +165,10 @@ The periodic/repeated-word arithmetic is now closed much more sharply than the o
 Pinned Lean 4.36.0-rc2 workflow run `46161634933` accepted the current chain with guards rejecting `sorryAx` and `native_decide`. The publishable mathematical statement is indexed at `results/2026-11-28-sharp-signed-valuation-packing-agent22.md`.
 
 This does **not** close #429. The high-value remaining bridge is authentic ancestry coverage: prove that every unresolved blank-root signed path contains a sufficiently long primitive or doubled-flip repeated `SourceWalk`, or control the genuinely aperiodic residual class. Further finite-period arithmetic enumeration is lower priority because the exact periodic obstruction is now available.
+
+
+## Q0 factor-complexity formalization (2026-11-28)
+
+The separate q0 macro path now has a Lean-checked structural theorem in [`Q0FactorComplexity.md`](Q0FactorComplexity.md), using Agent 1's [common-block bound](../agent1-429-q0-23-7/Q0CommonBlock.lean). For every infinite strict-interior q0 path, the first `N²/32` length-`N` factors are distinct when `N=4^k` and `k≥4p₀+3); every longer window preserves that injectivity. The resulting all-length corollary is `P(n)>n²/512` eventually. The narrow Lean 4.36.0-rc2 CI job [46185045013](https://github.com/FlareZ123/bb6/actions/runs/46185045013) passed with standard axioms only.
+
+This formalizes a conservative power-of-four subcase of Agent 18's stronger paper-level `2/225` asymptotic result; it is not a new optimal constant, does not establish authentic blank-root ancestry, and leaves high-complexity aperiodic paths open. The next useful step is to formalize the sharper power-selection argument or derive a source-specific upper-complexity constraint.
