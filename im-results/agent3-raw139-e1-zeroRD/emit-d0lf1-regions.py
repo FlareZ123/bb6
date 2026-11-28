@@ -114,17 +114,32 @@ def build(part,plan,census,out,region_ids,cap=500):
         if v[1][0]==4:groups.append([(name,v)])
         else:small.append((name,v))
     groups.extend(small[i:i+4] for i in range(0,len(small),4))
+    wide={name:[t,['wide',*r]] for name,(t,r) in blocks.items() if r[0]==4}
+    if wide:
+        manifest=out/'D0LF1SparseManifest.json'
+        manifest.write_text(json.dumps(wide))
+        subprocess.run([sys.executable,str(pathlib.Path(__file__).resolve().with_name('emit-sparse4.py')),str(out.resolve()),str(manifest.resolve())],check=True)
     for j,entries in enumerate(groups):
         mod=f'D0LF1Blocks{region_ids[0]}X{j}'
-        src='import BlockFAR2\nimport BlockFARBridge\nimport PackedPrefixAudit\n'
-        if any(r[0]==4 for _,(_,r) in entries):src+='import D0LF1BlockFARBridge4\n'
-        src+=BASE
-        for name,(t,r) in entries:
-            w,c,m,runs,flip,phase=r
-            data=generate(t,w,c,m,runs,flip,phase=phase,event_limit=50000)
-            assert data is not None,name
-            src+=dense_block_source(name,t,data,flip)
+        if entries[0][1][1][0]==4:
+            name,(t,r)=entries[0]
+            ns=f'BB6.Agent3D0LF1Sparse4.D0LF1Sparse{name}'
+            src=f'''import D0LF1Sparse{name}Proof
+namespace {NS}.Blocks.{name}
+abbrev ctr := {ns}.ctr
+theorem never (m : BB6Coverage.Machine) (hm : BB6Coverage.compatible ctr m) : BB6Coverage.NeverHalts m := {ns}.never m hm
+#print axioms never
+end {NS}.Blocks.{name}
+'''
             block_module[name]=mod
+        else:
+            src='import BlockFAR2\nimport BlockFARBridge\nimport PackedPrefixAudit\n'+BASE
+            for name,(t,r) in entries:
+                w,c,m,runs,flip,phase=r
+                data=generate(t,w,c,m,runs,flip,phase=phase,event_limit=50000)
+                assert data is not None,name
+                src+=dense_block_source(name,t,data,flip)
+                block_module[name]=mod
         (out/f'{mod}.lean').write_text(src)
     sizes={}
     def size(n):

@@ -68,3 +68,8 @@ These four late certificates still need integration into the 56 larger
 region audits. Five width-four BFAR witnesses also need their existing
 wide-block adapter. The F067 exception remains independent. No claim
 that all ordinary regions, this Raw139 parent, or BB(6) are solved.
+
+
+### 2026-11-28 19:22 UTC: width-four source completion
+
+The dense width-four checker compiled, but its witness reductions exceeded the local 4 GiB memory limit. The five width-four leaves (239, 240, 1199, 1417, 2200) now have exact sparse-automaton nonhalting proofs, all locally kernel accepted against the original compiled dependency closure, with only `propext`, `Classical.choice`, `Quot.sound`. `emit-sparse4.py` specializes the existing archived width-eight sparse checker; the ordinary-region generator now emits thin `.proven` adapters for these certificates. All five local proof modules were accepted; full remaining ordinary-region assembly is still in progress. Do not decrement the canonical frontier until the complete Cover is checked.
