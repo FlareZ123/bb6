@@ -9,7 +9,7 @@ on:
         required: true
         default: legacy
         type: choice
-        options: [legacy, full, full-prefix, resume, roster, pumps, cover, counter, pair143, roster143, ten143, cached, cover-sharded, frame150, linear151, sweep150, double150, glider151, glider148, far-hard, far-hard-alt, mitm-synth, grammar-sweep, grammar-epoch, short150-pilot, short150-batch, exact-one-hole, long-sweep, cycle149, block149]
+        options: [legacy, full, full-prefix, resume, roster, pumps, cover, counter, pair143, roster143, ten143, cached, cover-sharded, recover-shards, recover-join, frame150, linear151, sweep150, double150, glider151, glider148, far-hard, far-hard-alt, mitm-synth, grammar-sweep, grammar-epoch, short150-pilot, short150-batch, exact-one-hole, long-sweep, cycle149, block149]
       generation_run:
         description: Retained full-scan run with candidate tree artifacts
         type: string
@@ -30,8 +30,28 @@ on:
         description: Exact source revision (empty uses dispatch SHA)
         type: string
         default: ''
+      parent_id:
+        description: q0 parent index for recover-shards/recover-join
+        type: string
+        default: '148'
+      core_run:
+        description: Completed cover-sharded run containing the core and successful shard artifacts
+        type: string
+        default: ''
+      prior_recovery_run:
+        description: Optional run ID containing a partial recovery artifact to resume
+        type: string
+        default: ''
+      prior_recovery_artifact:
+        description: Exact raw11-q0-sharded-recovery artifact name to resume
+        type: string
+        default: ''
+      recovery_runs:
+        description: JSON array of recovery run IDs for recover-join
+        type: string
+        default: '[]'
       indices:
-        description: JSON array of q0 target indices to scan
+        description: JSON array of q0 target indices to scan, or shard IDs for recover-shards
         required: true
         default: "[138,140,141,142,143,154]"
         type: string
@@ -796,6 +816,233 @@ jobs:
         with:
           name: raw11-q0-sharded-part-${{ needs.sharded-core.outputs.id }}-${{ matrix.shard }}
           path: /tmp/coarse-shard/
+          if-no-files-found: error
+          retention-days: 30
+
+  recover-shards:
+    if: inputs.mode == 'recover-shards'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: ${{ fromJSON(inputs.indices) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          name: raw11-q0-sharded-core-${{ inputs.parent_id }}
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        if: inputs.prior_recovery_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.prior_recovery_run }}
+          name: ${{ inputs.prior_recovery_artifact }}
+          path: /tmp/prior-recovery
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile frozen shard with resumable dependency-closed cuts
+        env:
+          ID: ${{ inputs.parent_id }}
+          SHARD: ${{ matrix.shard }}
+          PRIOR_RECOVERY_RUN: ${{ inputs.prior_recovery_run }}
+          PRIOR_RECOVERY_ARTIFACT: ${{ inputs.prior_recovery_artifact }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          if [ "$ID" = "151" ]; then
+            python im-results/agent5-weighted-tnf-queue/generate_q151_finite.py im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
+          fi
+          PRECOMPILED=/tmp/coarse-core
+          if [ -n "$PRIOR_RECOVERY_RUN" ]; then
+            test -n "$PRIOR_RECOVERY_ARTIFACT"
+            python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-precompiled-union /tmp/prior-recovery
+            PRECOMPILED=/tmp/coarse-precompiled-union
+          else
+            test -z "$PRIOR_RECOVERY_ARTIFACT"
+          fi
+          mapfile -t MODS < "/tmp/coarse-generated/shard-$SHARD.txt"
+          test "${#MODS[@]}" -gt 0
+          ROOTS=()
+          for mod in "${MODS[@]}"; do ROOTS+=("/tmp/coarse-generated/$mod.lean"); done
+          mkdir -p /tmp/coarse-recovery
+          set +e
+          timeout --signal=TERM --kill-after=30s 35m python tools/lean_compile_closure.py "${ROOTS[@]}" \
+            --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
+            --manifest /tmp/coarse-recovery/manifest.json --jobs 2 --lean lean \
+            --precompiled-manifest "$PRECOMPILED/manifest.json" --precompiled-dir "$PRECOMPILED" \
+            --label "q0 subroot shard $SHARD resumable recovery" 2>&1 | tee /tmp/coarse-recovery/compile.log
+          COMPILE_RC=$?
+          set -e
+          echo "compile exit code: $COMPILE_RC"
+          python tools/lean_compile_closure.py "${ROOTS[@]}" \
+            --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
+            --manifest /tmp/coarse-recovery/manifest.json --manifest-only \
+            --allow-missing-objects --require-source-copy --artifact-dir /tmp/coarse-recovery \
+            --jobs 2 --lean lean --label "q0 shard $SHARD dependency-closed recovery cut" \
+            2>&1 | tee /tmp/coarse-recovery/manifest.log
+          python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py thin /tmp/coarse-core /tmp/coarse-recovery
+          COMPILE_RC="$COMPILE_RC" ID="$ID" SHARD="$SHARD" python - <<'PY'
+          import json, os, pathlib, sys
+          root = pathlib.Path('/tmp/coarse-generated')
+          manifest = json.loads(pathlib.Path('/tmp/coarse-recovery/manifest.json').read_text())
+          modules = {entry['module'] for entry in manifest['modules']}
+          roots = [line.strip() for line in (root / f"shard-{os.environ['SHARD']}.txt").read_text().splitlines() if line.strip()]
+          missing = [name for name in roots if name not in modules]
+          rc = int(os.environ['COMPILE_RC'])
+          status = {
+              'parent_id': int(os.environ['ID']),
+              'shard': int(os.environ['SHARD']),
+              'compile_rc': rc,
+              'complete': rc == 0 and not missing,
+              'root_count': len(roots),
+              'compiled_root_count': len(roots) - len(missing),
+              'missing_roots': missing,
+              'dependency_closed_module_count': manifest['module_count'],
+              'proof_source_revision': manifest['proof_source_revision'],
+              'lean_version': manifest['lean_version'],
+          }
+          pathlib.Path('/tmp/coarse-recovery/recovery-status.json').write_text(json.dumps(status, indent=2) + '\n')
+          print(json.dumps(status, indent=2))
+          if rc not in (0, 124) or (rc == 0 and missing):
+              sys.exit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw11-q0-sharded-recovery-${{ inputs.parent_id }}-${{ matrix.shard }}
+          path: /tmp/coarse-recovery/
+          if-no-files-found: warn
+          retention-days: 30
+
+  recover-join:
+    if: inputs.mode == 'recover-join'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          name: raw11-q0-sharded-core-${{ inputs.parent_id }}
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          pattern: raw11-q0-sharded-part-${{ inputs.parent_id }}-*
+          path: /tmp/coarse-existing
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.generation_run }}
+          name: raw11-coarse-full-${{ inputs.parent_id }}
+          path: /tmp/coarse-candidate
+      - name: Download recovery cuts from the listed runs
+        env:
+          RECOVERY_RUNS: ${{ inputs.recovery_runs }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/recoveries
+          python - <<'PY'
+          import json, os, pathlib
+          runs = json.loads(os.environ['RECOVERY_RUNS'])
+          if not isinstance(runs, list) or not runs:
+              raise SystemExit('recovery_runs must be a nonempty JSON array of run IDs')
+          if any(not str(run).isdigit() for run in runs):
+              raise SystemExit('recovery_runs contains a nonnumeric run ID')
+          pathlib.Path('/tmp/recovery-runs.txt').write_text(''.join(str(run) + '\n' for run in runs))
+          PY
+          while IFS= read -r run_id; do
+            gh run download "$run_id" --dir "/tmp/recoveries/$run_id"
+          done < /tmp/recovery-runs.txt
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Validate the exact 64-shard set and merge
+        env:
+          ID: ${{ inputs.parent_id }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          ID="$ID" python - <<'PY'
+          import json, os, pathlib
+          parent = int(os.environ['ID'])
+          existing_root = pathlib.Path('/tmp/coarse-existing')
+          existing = {}
+          for directory in existing_root.glob(f'raw11-q0-sharded-part-{parent}-*'):
+              if not directory.is_dir() or not (directory / 'manifest.json').is_file():
+                  continue
+              shard = int(directory.name.rsplit('-', 1)[1])
+              if shard in existing:
+                  raise SystemExit(f'duplicate original shard {shard}')
+              existing[shard] = directory
+          recovered = {}
+          for status_path in pathlib.Path('/tmp/recoveries').rglob('recovery-status.json'):
+              status = json.loads(status_path.read_text())
+              if status.get('parent_id') != parent or not status.get('complete'):
+                  continue
+              shard = int(status['shard'])
+              directory = status_path.parent
+              if not (directory / 'manifest.json').is_file():
+                  raise SystemExit(f'recovery shard {shard} has no manifest')
+              if shard in recovered:
+                  raise SystemExit(f'multiple complete recovery cuts for shard {shard}; select one run per shard')
+              recovered[shard] = directory
+          overlap = sorted(set(existing) & set(recovered))
+          missing = sorted(set(range(64)) - set(existing) - set(recovered))
+          if overlap or missing:
+              raise SystemExit(f'inexact shard coverage: overlap={overlap}, missing={missing}')
+          directories = [existing[i] for i in sorted(existing)] + [recovered[i] for i in sorted(recovered)]
+          pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\n' for d in directories))
+          print(f'validated {len(existing)} original and {len(recovered)} recovered shard artifacts')
+          PY
+          mapfile -t PARTS < /tmp/recovery-part-dirs.txt
+          python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-union "${PARTS[@]}"
+      - name: Compile the exact original-source parent Cover
+        env:
+          ID: ${{ inputs.parent_id }}
+        run: |
+          set -euo pipefail
+          THEOREM="$(python -c 'import json;print(json.load(open("/tmp/coarse-generated/manifest.json"))["theorem"])')"
+          TABLE="$(python -c 'import json;print(json.load(open("/tmp/coarse-generated/manifest.json"))["table"])')"
+          BOUND="$(python -c 'import json;print(json.load(open("/tmp/coarse-generated/manifest.json"))["bound"])')"
+          python tools/lean_compile_closure.py "/tmp/coarse-generated/Agent5Q0Coarse$ID.lean" \
+            --source-root /tmp/coarse-generated --workdir /tmp/coarse-certified \
+            --manifest /tmp/coarse-certified/manifest.json --jobs 2 --lean lean \
+            --precompiled-manifest /tmp/coarse-union/manifest.json --precompiled-dir /tmp/coarse-union \
+            --label "Raw11 q0 coarse $ID recovered sharded" --theorem "$THEOREM" --parent-table "$TABLE" --weighted-bound "$BOUND" \
+            --provenance-input /tmp/coarse-candidate/summary.json \
+            --provenance-input /tmp/coarse-candidate/tree.json \
+            --provenance-input im-results/agent5-weighted-tnf-queue/generate-coarse-parent-shards.cjs \
+            --provenance-input im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py \
+            2>&1 | tee /tmp/coarse-cover.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/coarse-cover.log; then exit 1; fi
+          grep -F "$THEOREM' depends on axioms:" /tmp/coarse-cover.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw11-coarse-cover-${{ inputs.parent_id }}
+          path: |
+            /tmp/coarse-generated/
+            /tmp/coarse-certified/
+            /tmp/coarse-cover.log
           if-no-files-found: error
           retention-days: 30
 
