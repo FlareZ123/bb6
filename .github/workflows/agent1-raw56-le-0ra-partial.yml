@@ -2,6 +2,11 @@ name: Agent1 Raw56 E0=0RA exact conditional 3881-to-15 theorem
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [partial, complete]
+        default: partial
 
 permissions:
   contents: read
@@ -9,6 +14,7 @@ permissions:
 
 jobs:
   source_partial:
+    if: inputs.target == 'partial'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -71,5 +77,54 @@ jobs:
         with:
           name: raw56-le0RA-partial15-source-accepted
           path: /tmp/raw56-le0ra-closure/**
+          retention-days: 30
+          if-no-files-found: error
+  source_complete:
+    if: inputs.target == 'complete'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0RA-partial15-source-accepted
+          path: /tmp/raw56-le0ra-parent
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46111431165'
+      - name: Close all fifteen exact residual tables
+        run: |
+          set -euo pipefail
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/raw56-le0ra-final --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le0ra-parent/manifest.json \
+            --precompiled-dir /tmp/raw56-le0ra-parent \
+            --source-root /tmp/raw56-le0ra-parent \
+            --manifest /tmp/raw56-le0ra-final/manifest.json \
+            --label raw56-le0ra-complete \
+            --theorem BB6.Agent4Raw56LE0RA.cover \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_0RA0LE_------' \
+            --artifact-name raw56-le0RA-complete-source-accepted \
+            im-results/agent4-raw56-le0ra/Raw56LE0RAComplete.lean 2>&1 | tee /tmp/raw56-le0ra-final.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le0ra-final.log --require BB6.Agent4Raw56LE0RA.cover
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le0ra-final.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le0RA-complete-progress
+          path: /tmp/raw56-le0ra-final.log
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le0RA-complete-source-accepted
+          path: /tmp/raw56-le0ra-final/**
           retention-days: 30
           if-no-files-found: error
