@@ -497,7 +497,7 @@ theorem nonzeroOutputWeight_eq_count (out : Int)
   by_cases h0 : out = 0
   · simp [h0]
   · have h12 : out = 1 ∨ out = 2 := by omega
-    rcases h12 with h1 | h2 <;> simp [h0, h1, h2]
+    rcases h12 with h | h <;> simp [h0, h]
 
 theorem drainNineRun_count (n b : Nat) (s : DrainState) (rho : Nat) :
     (drainNineRun n b (s, rho)).2 =
@@ -530,12 +530,13 @@ theorem drainNineRun_finalState (n b : Nat) (s : DrainState) (rho : Nat) :
 theorem drainNineRun_phase_lt_three (n b : Nat) (s : DrainState) (rho : Nat)
     (hrho : rho < 3) : (drainNineRun n b (s, rho)).2 < 3 := by
   induction n generalizing b s rho with
-  | zero => simpa [drainNineRun] using hrho
+  | zero => simpa [drainNineRun] using Nat.mod_lt rho (by decide)
   | succ n ih =>
       cases hst : step s (b % 3) with
       | mk s' out =>
-          apply ih
-          simp [drainNineStep, hst]
+          simpa [drainNineRun, drainNineStep, hst] using
+            (ih (b / 3) s' ((rho + nonzeroOutputWeight out) % 3)
+              (Nat.mod_lt _ (by decide)))
 
 theorem drainNineRun_count_mod3 (n b : Nat) (s : DrainState) :
     (drainNineRun n b (s, 0)).2 =
