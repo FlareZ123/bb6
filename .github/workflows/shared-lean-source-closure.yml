@@ -240,12 +240,9 @@ jobs:
           from pathlib import Path
           root = Path("im-results/agent19-raw40-cut")
           promoted = 0
-          for manifest in (root / "a1lc").glob("*/shards/manifest.json"):
-              for module, _deps in json.loads(manifest.read_text()):
-                  source = manifest.parent / (module + ".lean")
-                  if source.is_file():
-                      shutil.copy2(source, root / (module + ".lean"))
-                      promoted += 1
+          for source in (root / "a1lc").glob("*/shards/*.lean"):
+              shutil.copy2(source, root / source.name)
+              promoted += 1
           print(f"Promoted {promoted} A1LC shard modules")
           PY
 
