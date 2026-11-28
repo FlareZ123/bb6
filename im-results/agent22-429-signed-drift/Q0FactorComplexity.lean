@@ -208,6 +208,22 @@ theorem initial_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
     exact no_early_repeat h k hk hp0 j.val i.val i.isLt hji hrepeat
 
 
+
+/-- Once a length-4^k prefix distinguishes two starting positions, every
+longer factor at those positions is distinguished as well. -/
+theorem longer_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
+    (h : InfiniteStrictPath p y d) (k n : Nat) (hk : 3 ≤ k)
+    (hp0 : 4*p 0 < 16^k) (hn : 4^k ≤ n) :
+    Function.Injective
+      (fun i : Fin (2*4^(2*k-3)) => lengthFactor d n i.val) := by
+  intro i j heq
+  have hprefix : lengthFactor d (4^k) i.val = lengthFactor d (4^k) j.val := by
+    funext r
+    have hrn : r.val < n := by omega
+    have hh := congrFun heq ⟨r.val,hrn⟩
+    simpa [lengthFactor] using hh
+  exact initial_factor_injective h k hk hp0 hprefix
+
 private theorem pow16_mono (a b : Nat) (hab : a ≤ b) : 16^a ≤ 16^b := by
   induction b with
   | zero =>
