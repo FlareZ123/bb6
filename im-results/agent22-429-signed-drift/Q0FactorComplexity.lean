@@ -225,46 +225,45 @@ theorem longer_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
   exact initial_factor_injective h k hk hp0 hprefix
 
 
-/-- Choose a power of 16 at the sharp factor-four scale around L/12.
-This is proved by strong induction, avoiding a non-core least-witness operator. -/
+/-- Computably select a power of 16 at the sharp factor-four scale
+around L/12. The recursion divides L by 16 at each step. -/
+private def pow16Bracket (L : Nat) (hL : 0 < L) :
+    {h : Nat // L < 12*16^h ∧ 3*16^h ≤ 4*L} :=
+  if hsmall : L < 12 then
+    ⟨0, by simp; omega⟩
+  else if hmid : L < 16 then
+    ⟨1, by simp; omega⟩
+  else
+    let h' := pow16Bracket (L/16) (by omega)
+    ⟨h'.val+1, by
+      have hdiv : 16*(L/16) ≤ L := by
+        have hd := Nat.div_mul_le_self L 16
+        simpa [Nat.mul_comm] using hd
+      have hquot : L/16+1 ≤ 12*16^h'.val := by omega
+      have hdivup : L < 16*(L/16+1) := by omega
+      constructor
+      · calc
+          L < 16*(L/16+1) := hdivup
+          _ ≤ 16*(12*16^h'.val) := Nat.mul_le_mul_left 16 hquot
+          _ = 12*16^(h'.val+1) := by rw [Nat.pow_succ]; ac_rfl
+      · calc
+          3*16^(h'.val+1) = 16*(3*16^h'.val) := by rw [Nat.pow_succ]; ac_rfl
+          _ ≤ 16*(4*(L/16)) := Nat.mul_le_mul_left 16 h'.property.2
+          _ = 4*(16*(L/16)) := by ac_rfl
+          _ ≤ 4*L := Nat.mul_le_mul_left 4 hdiv
+    ⟩
+termination_by L
+decreasing_by omega
+
+/-- There is always a power 16 at the sharp factor-four scale around L/12. -/
 private theorem pow16_bracket (L : Nat) (hL : 0 < L) :
     ∃ h, L < 12*16^h ∧ 3*16^h ≤ 4*L := by
-  induction L using Nat.strong_induction_on generalizing hL with
-  | h L ih =>
-      by_cases hsmall : L < 12
-      · refine ⟨0, ?_, ?_⟩
-        · simp
-          omega
-        · simp
-          omega
-      · by_cases hmid : L < 16
-        · refine ⟨1, ?_, ?_⟩
-          · simp
-            omega
-          · simp
-            omega
-        · have hdivpos : 0 < L/16 := by omega
-          have hdivlt : L/16 < L := by omega
-          obtain ⟨h, hh1, hh2⟩ := ih (L/16) hdivlt hdivpos
-          have hdiv : 16*(L/16) ≤ L := by
-            have := Nat.div_mul_le_self L 16
-            simpa [Nat.mul_comm] using this
-          have hquot : L/16+1 ≤ 12*16^h := by omega
-          have hmul : 16*(L/16+1) ≤ 16*(12*16^h) :=
-            Nat.mul_le_mul_left 16 hquot
-          have hdivup : L < 16*(L/16+1) := by omega
-          refine ⟨h+1, ?_, ?_⟩
-          · calc
-              L < 16*(L/16+1) := hdivup
-              _ ≤ 16*(12*16^h) := hmul
-              _ = 12*16^(h+1) := by rw [Nat.pow_succ]; ac_rfl
-          · calc
-              3*16^(h+1) = 16*(3*16^h) := by rw [Nat.pow_succ]; ac_rfl
-              _ ≤ 16*(4*(L/16)) := Nat.mul_le_mul_left 16 hh2
-              _ = 4*(16*(L/16)) := by ac_rfl
-              _ ≤ 4*L := Nat.mul_le_mul_left 4 hdiv
+  let h := pow16Bracket L hL
+  exact ⟨h.val, h.property⟩
 
 #print axioms pow16_bracket
+
+
 
 
 
