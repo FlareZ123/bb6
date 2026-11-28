@@ -76,6 +76,17 @@ jobs:
             : > "$root/alt.jsonl"
           fi
           python3 "$pipe/gen_tree_general.py" "$root/tree-9-$CODE.txt" "$root/src" 384 9 "$CODE" "$BANK_BATCH" "$root/late.json"
+          if [[ "$CODE" == 17 ]]; then
+            dossier=im-results/agent6-raw139-d1-zeroRD/d9-pipeline
+            archive="$work/mask-source.tar.xz"
+            base64 -d "$dossier/mask-source.tar.xz.b64" > "$archive"
+            echo "b0ce3d5a708f510b55510bf4f3d4e106e0153ea4288d75899e17f01b2e62b8ab  $archive" | sha256sum -c -
+            tar -xJf "$archive" -C "$pipe"
+            python3 "$pipe/emit_mask_bank.py" "$root" "$ns" "$BANK_BATCH" 138 362 385
+            python3 "$dossier/specialize_sparse.py" im-results/agent13-block-far "$root/src"
+            python3 "$pipe/specialize_mask.py" "$pipe/MaskActiveFAR.lean" "$root/src"
+            cp "$dossier/D1RangeCheck.lean" "$root/src/"
+          fi
           python3 "$pipe/group_chunks.py" "$root/src" "$ns" 4
           cp "$pipe/D1PackedTree.lean" "$pipe/D1QuickTree.lean" "$pipe/D1TreeTools.lean" "$root/src/"
       - name: Diagnose generated C17 bank pressure
@@ -105,6 +116,14 @@ jobs:
           export JOBS=1
           root_abs="$(realpath "$work")"
           core_abs="$(realpath "$work/core")"
+          if [[ "$CODE" == 17 ]]; then
+            src="$root_abs/d9c17/src"
+            export LEAN_PATH="$src:$core_abs"
+            for m in SparseBlockFAR SparseBlockFAR2 SparseBlockFAR4 ActiveSparseFAR ActiveSparseFAR2 ActiveSparseFAR4 D1RangeCheck MaskActiveFAR MaskActiveFAR2 MaskActiveFAR4; do
+              (cd "$src" && "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$src/$m.source.log"
+            done
+            ! grep -Eq 'sorryAx|ofReduceBool' "$src/"*.source.log
+          fi
           python3 "$work/pipeline/compile_groups.py" "$root_abs" "$core_abs" "D9C$CODE" | tee "$work/d9c$CODE/compile.log"
           grep -F "FINAL" "$work/d9c$CODE/compile.log"
           grep -F " 0 []" "$work/d9c$CODE/compile.log"
