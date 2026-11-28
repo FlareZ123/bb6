@@ -1,3 +1,7 @@
+## 2026-11-28T23:10Z — final D9 C17 child closed
+
+D9C17.cover at B=3000 fully kernel compiled at 23:07 UTC; 121579 leaves, 507 bank modules, 150 groups, final parent, standard axioms. Prior OOM banks repaired by active-mask checks; Direct packed checker used in tree groups. Exact reproducibility hashes in d9-pipeline README; manual workflow updated to compile Direct adapters. All six D9 children checked, D8 whole-parent recompiled; D9 parent and 85-residual composition running. Not fresh CI source acceptance. Lease threshold unchanged 23:22:21.451Z.
+
 ## 2026-11-28T22:50Z — D6 C6 complete, direct checker
 
 D6C6.cover at B=3000 locally compiled with standard axioms; 138,142 terminal leaves, 223 ordinary bank witnesses, 231 groups. D1SecondLevel86OfParents consumes it, actual frontier_length=86 with earlier D8/five D9 child hypotheses. D1PackedTable and D1Direct original-source equivalence theorems committed under d6-pipeline, matching benchmark C6Group0197 9.36→7.63s, 2026456→1956900 KiB. Exact original tree proofs regenerated; no fresh CI source acceptance. D9C17 full bank/tree compilation underway with Direct, prior mask fixes; five accepted D9 sibling artifacts downloaded. Continue D9 parent join and D6 remaining. Immutable lease threshold 23:22:21.451Z.

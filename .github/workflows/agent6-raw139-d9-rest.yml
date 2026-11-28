@@ -89,6 +89,9 @@ jobs:
           fi
           python3 "$pipe/group_chunks.py" "$root/src" "$ns" 4
           cp "$pipe/D1PackedTree.lean" "$pipe/D1QuickTree.lean" "$pipe/D1TreeTools.lean" "$root/src/"
+          fast=im-results/agent6-raw139-d1-zeroRD/d6-pipeline
+          cp "$fast/D1PackedTable.lean" "$fast/D1Direct.lean" "$work/core/"
+          python3 "$fast/patch_packed.py" Direct "$root/src/${ns}Group"*.lean
       - name: Diagnose generated C17 bank pressure
         if: ${{ inputs.diagnostic_only }}
         run: |
@@ -116,6 +119,7 @@ jobs:
           export JOBS=1
           root_abs="$(realpath "$work")"
           core_abs="$(realpath "$work/core")"
+          (cd "$core_abs" && export LEAN_PATH="$core_abs" && "$LEAN" -j1 -o D1PackedTable.olean D1PackedTable.lean && "$LEAN" -j1 -o D1Direct.olean D1Direct.lean)
           if [[ "$CODE" == 17 ]]; then
             src="$root_abs/d9c17/src"
             export LEAN_PATH="$src:$core_abs"
