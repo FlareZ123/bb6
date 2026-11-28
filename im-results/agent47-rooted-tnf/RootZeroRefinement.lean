@@ -21,7 +21,8 @@ def raw0Entry : Config := applyMove blank ⟨true, true, (1 : Fin 6)⟩
 theorem root_knownRun_one :
     knownRun BB6.Agent50TNFPilot.root 1 = some raw0Entry := by
   simp [raw0Entry, knownRun, knownStep, BB6.Agent50TNFPilot.root,
-    CoverageAdapter.firstOneCylinder, refine, emptyTable, readSlot, blank]
+    CoverageAdapter.firstOneCylinder, refine, emptyTable, readSlot, blank,
+    applyMove, initialSlot]
 
 theorem root_first_hole :
     BB6.Agent50TNFPilot.root (readSlot raw0Entry) = none := by
@@ -39,7 +40,7 @@ def raw0AfterTwo : Config := applyMove raw0Entry raw0Move
 theorem raw0_knownRun_two : knownRun raw0 2 = some raw0AfterTwo := by
   simp [raw0AfterTwo, knownRun, knownStep, raw0, raw0Move,
     raw0Entry, BB6.Agent50TNFPilot.root, CoverageAdapter.firstOneCylinder,
-    emptyTable, refine, blank, readSlot]
+    emptyTable, refine, blank, readSlot, applyMove, initialSlot]
 
 theorem raw0_second_hole : raw0 (readSlot raw0AfterTwo) = none := by
   decide
@@ -153,7 +154,9 @@ theorem raw0Frontier_sound (m : Machine) (hm : compatible raw0 m) :
   rcases RootedFrontier.sound raw0Frontier m hm with hBound |
     ⟨address, q, hopen, hq⟩
   · exact Or.inl hBound
-  · exact Or.inr ⟨(address, q), by simpa [raw0Residuals] using OpenLeaf.mem_residuals hopen, hq⟩
+  · exact Or.inr ⟨(address, q), by
+      simpa [raw0Residuals] using
+        BB6.Agent31FourHoleRoster.OpenLeaf.mem_residuals hopen, hq⟩
 
 #print axioms root_knownRun_one
 #print axioms raw0_knownRun_two
