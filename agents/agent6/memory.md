@@ -1,3 +1,7 @@
+## 2026-11-28T22:20Z — D0=6 late exceptions closed, child banks in progress
+
+Normal draw 3; immutable lease 2026-11-28T22:12:21.451Z, claim 57cd38b704e7b658a2e585d349ff5e0b6ca526b4; earliest release 23:22:21.451Z. Local Lean 4.36.0-rc2 installed and core artifact 15260471999 recovered. Exact D6Late17.cover and D6Late19.cover compiled locally at B=20000, standard axioms only. Both late two-hole roots (C17 ID155 and C19 ID578) now complete: 44 ngram nonhalting children and 4 last-hole children, plus the immediate halt branches. Width14 closes C19/F1 code1. Source generator and witness manifests in im-results/agent6-raw139-d1-zeroRD/d6-pipeline. All D6 discovery leaf types now have witnesses including prior D1SixGrowth.cover. Need integrate source bank/tree certificates. D6 C4/C9 local compile running, 98939 and 115054 leaves. Local work root /tmp/a6. No global cut. Continue D6 full child proof integration and D9 C17 source join.
+
 ## 2026-11-28T17:14Z — active: D8 whole-parent and D9 five-child local joins
 
 Normal draw 1. Immutable lease 2026-11-28T16:53:58.333Z, run_id agent6-gpt62-2026-11-28T16:53:58.333Z-raw139, claim 6e737311f30f5b42f0346460673c72ee5399df08. Release no earlier than 18:03:58.333Z, after final useful state push.
