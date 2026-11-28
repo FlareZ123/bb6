@@ -74,6 +74,10 @@ def emit(name, imports, body, namespace=NS, opens=None):
 def emit_bidfa_batch(name, entries, symmetry_entries=()):
     opens = "BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA"
     imports = ["FastBiDFA"]
+    # Preserve batch slots and theorem namespaces when replacing an automaton
+    # with a compact direct proof: unchanged batches keep their exact hashes.
+    if any("BB6.Agent25Raw43E1LFM276." in body for _, body in entries):
+        imports += ["Raw43E1LFM276Macro"]
     if symmetry_entries:
         imports += ["WeightedSymmetry", "WeightedTNF"]
     parts = ["".join("import "+x+"\n" for x in imports)
@@ -265,7 +269,15 @@ def generate():
 
             name=PREFIX+"BiDFA"+str(rep)
             namespace=NS+"BiDFA"+str(rep)
-            body=emit_bidfa(rep,rows[rep],*leaf["dfa"],[leaf["states"],leaf["edges"]])
+            if VARIANT == "1lf" and rep == 276:
+                assert rows[rep] == "1RB---_1RC0RE_0RD1RE_1LD0RB_0RA1LF_1LB0LF"
+                body = """namespace M276
+abbrev table : PartialMachine := BB6.Agent25Raw43E1LFM276.table
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent25Raw43E1LFM276.never m hm
+end M276"""
+            else:
+                body=emit_bidfa(rep,rows[rep],*leaf["dfa"],[leaf["states"],leaf["edges"]])
             cert[rep]=f".proven {namespace}.M{rep}.table {namespace}.M{rep}.never"
             sym_entry=None
             if partner is not None:
