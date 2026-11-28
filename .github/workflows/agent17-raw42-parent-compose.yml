@@ -93,7 +93,7 @@ jobs:
           ! grep -Eq 'sorryAx|native_decide' /tmp/raw42-parent/audit.log
           python im-results/agent32-raw59/check_axioms.py \
             /tmp/raw42-parent/audit.log \
-            BB6.Agent17Raw42AcceptedParent.cover_global
+            BB6.Agent17Raw42AcceptedParent.cover_100006
       - uses: actions/upload-artifact@v4
         if: always()
         with:
