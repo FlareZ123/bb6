@@ -71,7 +71,7 @@ jobs:
           test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
           cat /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
       - name: Source-check Canonical38 root-sibling refinement
-        if: \${{ inputs.root_sibling_refinement }}
+        if: ${{ inputs.root_sibling_refinement }}
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
@@ -150,7 +150,7 @@ jobs:
               return hashlib.sha256(path.read_bytes()).hexdigest()
           log = (out / "axioms.log").read_text()
           profiles = {}
-          for name, deps in re.findall(r"'([^']+)' depends on axioms: \\[([^\\]]*)\\]", log):
+          for name, deps in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log):
               profiles[name] = sorted(x.strip() for x in deps.split(",") if x.strip())
           for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
               profiles[name] = []
@@ -184,7 +184,7 @@ jobs:
               "completion_mass_delta_factorization": "42 * 25^9",
               "interpretation": "Seven exact Canonical38 parent tables are replaced by their 133 open nine-hole children; 35 ordinary children are certified nonhalting and seven halt children are covered by the weighted delay bound. The 31 unmatched roster entries are retained. This is a strict conditional frontier refinement, not a Canonical37 decrement or a BB(6) upper bound."
           }
-          (out / "root-sibling-refinement.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+          (out / "root-sibling-refinement.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(json.dumps({k: report[k] for k in [
               "status","source_revision","base_roster_entries","refined_roster_entries",
               "matched_parent_entries","open_ordinary_children","closed_ordinary_children",
