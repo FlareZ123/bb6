@@ -17,6 +17,7 @@ necessary cone is empty.
 namespace BB6.Agent41ExactAncestorTree
 
 open BB6.Agent41ExactParentRays
+open BB6.Agent41DrainImageDecoder
 open BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
 
 /-- Select one of the two exact source parents of a large-first even output. -/
