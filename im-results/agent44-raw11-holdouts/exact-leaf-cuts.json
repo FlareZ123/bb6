@@ -441,5 +441,125 @@
       "steps": 4270,
       "slot": 7
     }
+  },
+  {
+    "id": 4,
+    "index": 6,
+    "table": "1RB1LA_1RC0LC_0LA0LD_1LC0RE_0RF---_0RC0RD",
+    "module": "Agent44Extra4Side",
+    "namespace": "BB6.Agent44Extra4Side.L6",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 1967,
+      "period": 1458,
+      "right": true,
+      "boundary": -10
+    }
+  },
+  {
+    "id": 65,
+    "index": 30,
+    "table": "1RB1LB_1RC1LC_0LA0RD_---1RE_1RA0LF_1LB1LF",
+    "module": "Agent44Extra65Side",
+    "namespace": "BB6.Agent44Extra65Side.L30",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 5362,
+      "period": 821,
+      "right": true,
+      "boundary": 2
+    }
+  },
+  {
+    "id": 67,
+    "index": 91,
+    "table": "1RB1LB_1RC1LC_0LA1RD_1RF0RE_1RD0LC_0RA---",
+    "module": "Agent44Extra67Side",
+    "namespace": "BB6.Agent44Extra67Side.L91",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 1392,
+      "period": 329,
+      "right": false,
+      "boundary": 0
+    }
+  },
+  {
+    "id": 7,
+    "index": 20,
+    "table": "1RB1LA_1RC0LC_0LA1RD_1RC0RE_0RF0LC_0RC---",
+    "module": "Agent44Extra7Side",
+    "namespace": "BB6.Agent44Extra7Side.L20",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2033,
+      "period": 1058,
+      "right": false,
+      "boundary": 24
+    }
+  },
+  {
+    "id": 25,
+    "index": 15,
+    "table": "1RB0LB_1RC1LB_0LA0RD_1LE0RC_0LF---_1LA1LD",
+    "module": "Agent44Extra25Side",
+    "namespace": "BB6.Agent44Extra25Side.L15",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 1644,
+      "period": 284,
+      "right": true,
+      "boundary": -14
+    }
+  },
+  {
+    "id": 3,
+    "index": 1,
+    "table": "1RB1LA_1RC1LB_0LA1RD_1LE0RC_1LF0LE_---1LC",
+    "module": "Agent44Extra3Side",
+    "namespace": "BB6.Agent44Extra3Side.L1",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2768,
+      "period": 103,
+      "right": false,
+      "boundary": -41
+    }
+  },
+  {
+    "id": 19,
+    "index": 6,
+    "table": "1RB1LA_1RC1RC_0LA1RD_1RA0RE_0RF0LC_0RB---",
+    "module": "Agent44Extra19Side",
+    "namespace": "BB6.Agent44Extra19Side.L6",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2514,
+      "period": 43,
+      "right": true,
+      "boundary": 42
+    }
+  },
+  {
+    "id": 19,
+    "index": 76,
+    "table": "1RB1LA_1RC1RC_0LA1RD_1RC0RE_0RF0LC_0RC---",
+    "module": "Agent44Extra19Side",
+    "namespace": "BB6.Agent44Extra19Side.L76",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 1727,
+      "period": 900,
+      "right": false,
+      "boundary": 24
+    }
   }
 ]
