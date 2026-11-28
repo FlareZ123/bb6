@@ -37,7 +37,7 @@ def main():
     assert len(encoded)==width*len(opens)==width*len(set(opens))
     indices=[sum(chars.index(c)*62**(width-1-j) for j,c in enumerate(encoded[i:i+width])) for i in range(0,len(encoded),width)]
     FAR={s:spec['bank'][k] for s,k in zip(opens,indices)}
-    HARD={s:int(i) for i,s in spec['hard'].items()}
+    HARD={s:int(i) for i,s in spec['hard'].items()} if 'hard' in spec else {s:i for i,s in enumerate(opens) if FAR[s]=='-'}
     assert set(HARD)=={s for s,a in FAR.items() if a=='-'}
     assert all(opens[i]==s for s,i in HARD.items())
     ns=NS+'Pumps';pumpmod=STEM+'Pumps'
