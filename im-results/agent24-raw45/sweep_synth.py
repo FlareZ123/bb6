@@ -154,7 +154,20 @@ def insertions(a,b):
     for i in range(len(a)+1):
         if b[:i]==a[:i] and b[i+d:]==a[i:]:yield word(a[:i],rep(b[i:i+d]),a[i:])
 
-def candidates(p,cap=4000):
+def insertions2(a,b):
+    # Two independent block insertions, in source-coordinate order.
+    d=len(b)-len(a)
+    if not 2<=d<=64:return
+    for i in range(len(a)+1):
+        if a[:i]!=b[:i]:break
+        for k in range(1,d):
+            block=b[i:i+k]
+            for j in range(i,len(a)+1):
+                if a[i:j]!=b[i+k:j+k]:break
+                if a[j:]==b[j+d:]:
+                    yield word(a[:i],rep(block),a[i:j],rep(b[j+k:j+d]),a[j:])
+
+def candidates(p,cap=4000,multi=False):
     c=(0,'','');events=[];by=defaultdict(list);times={}
     for t in range(cap+1):
         q,l,r=c
@@ -169,8 +182,8 @@ def candidates(p,cap=4000):
         ix=next(i for i,(u,x) in enumerate(seq) if u==t)
         for u,d in seq[ix+1:ix+8]:
             if len(d[1])+len(d[2])<=len(l)+len(r):continue
-            for L in insertions(l,d[1]):
-                for R in insertions(r,d[2]):
+            for L in (insertions2(l,d[1]) if multi and l else insertions(l,d[1])):
+                for R in (insertions2(r,d[2]) if multi and r else insertions(r,d[2])):
                     fam=q,L,R
                     if fam in seen:continue
                     seen.add(fam)
@@ -178,13 +191,13 @@ def candidates(p,cap=4000):
                     if times.get(third,0)<=u:continue
                     yield t,fam,u-t,times[third]-u
 
-def discover(p,cap=4000,limit=150):
-    for i,(entry,fam,dt0,dt1) in enumerate(candidates(p,cap)):
+def discover(p,cap=4000,limit=150,multi=False):
+    for i,(entry,fam,dt0,dt1) in enumerate(candidates(p,cap,multi)):
         if i>=limit:return None
         result=trace_symbolic(p,fam)
         if result:
             steps,a,b=result
-            if a+b!=dt1 and b!=dt0:pass # other exact returns are allowed
+            if b<=0:continue # positivity must hold at n=0
             return entry,fam,steps,a,b
     return None
 
