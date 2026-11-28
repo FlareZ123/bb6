@@ -34,6 +34,10 @@ on:
           - depth2-e
           - depth2-f
           - depth2-g
+          - depth2-h
+          - depth2-i
+          - depth2-j
+          - depth2-k
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -92,6 +96,10 @@ jobs:
                 GEN="im-results/agent24-raw45/generate_depth2_extended.py"
                 WEIGHT=10000
               fi
+              if [[ "$KEY" =~ ^[h-k]$ ]]; then
+                GEN="im-results/agent24-raw45/generate_depth2_synth.py"
+                WEIGHT=10000
+              fi
               python "$GEN" "$KEY" "$OUT"
               case "$KEY" in
                 a) EXPECTED="5daffafc1273dbf58fa10363a612070fb87db855635392df8beb125abbc66a66"; PARENT="1RB---_1RC0LC_0RD1LA_1LD1RB_------_------" ;;
@@ -101,6 +109,10 @@ jobs:
                 e) EXPECTED="0748e9d5efe854fc71c8260eb7a3823f45417dfbe53c64cab843fcbdc04ff69d"; PARENT="1RB---_1RC0LC_0RD0RE_1LD1RB_------_------" ;;
                 f) EXPECTED="e0141210b19af5bf37433bf0e7d72d8d47c6ec98cb46dfcbbd80e9cf0f45f8de"; PARENT="1RB---_1RC0LD_0RD0LE_1LD1RB_------_------" ;;
                 g) EXPECTED="cdd97ce4475055b1eb224e121ca258af236df4a98cc43d759f44b8169c768a5b"; PARENT="1RB---_1RC0LE_0RD---_1LD1RB_---0LC_------" ;;
+                h) EXPECTED="eb5b5a295291ec26162b416005eeb351b3c72967789dce89eb6cc399f12060da"; PARENT="1RB---_1RC0LE_0RD---_1LD1RB_---1RB_------" ;;
+                i) EXPECTED="b4ffa9fc0e4bca09536cd0a48011e168c5f68b8ab815e7be4a74ae9f84e3bb05"; PARENT="1RB---_1RC0RC_0RD0LE_1LD1RB_------_------" ;;
+                j) EXPECTED="de1389f7d6ce0899faf48531abcd8760e2d454f5e4bfa3fa5a55201e84322e78"; PARENT="1RB---_1RC0RC_0RD1RE_1LD1RB_------_------" ;;
+                k) EXPECTED="860bbb7e6e3eccdb95afa0b34bfd902ef6eab70bbbc106717805104746b989e2"; PARENT="1RB---_1RC0RE_0RD---_1LD1RB_---1LB_------" ;;
                 *) exit 2 ;;
               esac
               ACTUAL="$(cd "$OUT"; sha256sum Raw45D2Auto"$UP"*.lean | sha256sum | cut -d' ' -f1)"
