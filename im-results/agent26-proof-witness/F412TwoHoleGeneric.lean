@@ -48,24 +48,16 @@ theorem pF0E1_rest (fm em : Move) (slot : Slot) (hs : slot ≠ (1,true)) :
       simpa [pF0E1,pF0,fChild,fParent,fHole,refine,hF,hE] using hv
 
 theorem pF0B1_root (fm bm : Move) :
-    pF0B1 fm bm initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pF0B1,pF0,fChild,fParent,fHole,refine, fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,initialSlot]
+    pF0B1 fm bm initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
 theorem pF0E1_root (fm em : Move) :
-    pF0E1 fm em initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pF0E1,pF0,fChild,fParent,fHole,refine, fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,initialSlot]
+    pF0E1 fm em initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
 theorem pF0B1_E1_unknown (fm bm : Move) :
-    pF0B1 fm bm (4,true) = none := by
-  simp [pF0B1,pF0,fChild,fParent,fHole,refine,fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,emptyTable] <;> decide
+    pF0B1 fm bm (4,true) = none := by rfl
 
 theorem pF0E1_B1_unknown (fm em : Move) :
-    pF0E1 fm em (1,true) = none := by
-  simp [pF0E1,pF0,fChild,fParent,fHole,refine,fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,emptyTable]
+    pF0E1 fm em (1,true) = none := by rfl
 
 /-- Fully generic one-hole certificate. The only dynamic proof obligation
     is a bounded sparse run reaching the final hole. All ordinary table
@@ -154,17 +146,11 @@ theorem split_at_hole
 
 /-- The initial A0 remains assigned along every depth-seven alternative. -/
 theorem pF0_root (fm : Move) :
-    pF0 fm initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pF0,fChild,fParent,fHole,refine,fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,initialSlot] <;> decide
+    pF0 fm initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
-theorem pF0_B1_unknown (fm : Move) : pF0 fm (1,true) = none := by
-  simp [pF0,fChild,fParent,fHole,refine,fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,emptyTable] <;> decide
+theorem pF0_B1_unknown (fm : Move) : pF0 fm (1,true) = none := by rfl
 
-theorem pF0_E1_unknown (fm : Move) : pF0 fm (4,true) = none := by
-  simp [pF0,fChild,fParent,fHole,refine,fP7,fP6,fP5,
-    fP4,fP3,fP2,fP1,fResidual,fRoot,emptyTable] <;> decide
+theorem pF0_E1_unknown (fm : Move) : pF0 fm (4,true) = none := by rfl
 
 #print axioms bounded_last_hole
 #print axioms pF0B1_short

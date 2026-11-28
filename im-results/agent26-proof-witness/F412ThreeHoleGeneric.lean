@@ -60,35 +60,24 @@ theorem pA1F0E1_rest (am fm em : Move)
           using hv
 
 theorem pA1_root (am : Move) :
-    pA1 am initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pA1,fChild,fParent,fHole,refine,fP6,fP5,fP4,fP3,fP2,
-    fP1,fResidual,fRoot,initialSlot] <;> decide
+    pA1 am initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
 theorem pA1F0_root (am fm : Move) :
-    pA1F0 am fm initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pA1F0,refine,pA1_root,initialSlot] <;> decide
+    pA1F0 am fm initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
 theorem pA1F0B1_root (am fm bm : Move) :
-    pA1F0B1 am fm bm initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pA1F0B1,refine,pA1F0_root,initialSlot] <;> decide
+    pA1F0B1 am fm bm initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
 theorem pA1F0E1_root (am fm em : Move) :
-    pA1F0E1 am fm em initialSlot = some (some ⟨true,true,1⟩) := by
-  simp [pA1F0E1,refine,pA1F0_root,initialSlot] <;> decide
+    pA1F0E1 am fm em initialSlot = some (some ⟨true,true,1⟩) := by rfl
 
-theorem pA1_F0_unknown (am : Move) : pA1 am (5,false) = none := by
-  simp [pA1,fChild,fParent,fHole,refine,fP6,fP5,fP4,fP3,fP2,
-    fP1,fResidual,fRoot,emptyTable] <;> decide
+theorem pA1_F0_unknown (am : Move) : pA1 am (5,false) = none := by rfl
 
 theorem pA1F0_B1_unknown (am fm : Move) :
-    pA1F0 am fm (1,true) = none := by
-  simp [pA1F0,pA1,fChild,fParent,fHole,refine,fP6,fP5,fP4,fP3,
-    fP2,fP1,fResidual,fRoot,emptyTable] <;> decide
+    pA1F0 am fm (1,true) = none := by rfl
 
 theorem pA1F0_E1_unknown (am fm : Move) :
-    pA1F0 am fm (4,true) = none := by
-  simp [pA1F0,pA1,fChild,fParent,fHole,refine,fP6,fP5,fP4,fP3,
-    fP2,fP1,fResidual,fRoot,emptyTable] <;> decide
+    pA1F0 am fm (4,true) = none := by rfl
 
 theorem pA1F0B1_short (B : Nat) (hB : 128 ≤ B)
     (am fm bm : Move) (n : Nat) (hn : n ≤ 120)
