@@ -5,10 +5,17 @@ from collections import Counter
 from pathlib import Path
 import generate_depth2_covers as base
 
-PARENTS = {'e':'1RB---_1RC0LC_0RD0RE_1LD1RB_------_------'}
+PARENTS = {
+    'e':'1RB---_1RC0LC_0RD0RE_1LD1RB_------_------',
+    'f':'1RB---_1RC0LD_0RD0LE_1LD1RB_------_------',
+}
 EXTERNAL = {
     '1RB1LF_1RC0LC_0RD0RE_1LD1RB_0LF---_0LA0LB': 'Raw45D2ERGrowthDouble',
     '1RB1LB_1RC0LC_0RD0RE_1LD1RB_1RF0RC_---1LA': 'Raw45D2ERGrowthSimple',
+    '1RB0RE_1RC0LD_0RD0LE_1LD1RB_1RF1LE_---1RA': 'Raw45D2DLGrowth:0',
+    '1RB1RF_1RC0LD_0RD0LE_1LD1RB_1RF1LE_---1RA': 'Raw45D2DLGrowth:1',
+    '1RB1RA_1RC0LD_0RD0LE_1LD1RB_---1LF_1RA1LE': 'Raw45D2DLGrowth:2',
+    '1RB1RF_1RC0LD_0RD0LE_1LD1RB_1LF1LC_1RA---': 'Raw45D2DLGrowth:3',
 }
 BOUND = 10000
 
@@ -59,7 +66,11 @@ old_emit_child=base.emit_child
 def emit_tree(t,bank):
     if t[0]=='external':
         # Source modules use BB6.Agent24Raw45D2... verbatim.
-        ns='BB6.Agent24'+t[1]
+        mod,sep,v=t[1].partition(':')
+        ns='BB6.Agent24'+mod
+        if sep:
+            proof=f'{ns}.neverAlt' if v=='3' else f'({ns}.never {v} (by decide))'
+            return f'.proven ({ns}.table {v}) {proof}'
         return f'.proven {ns}.table {ns}.never'
     return old_emit_tree(t,bank)
 
@@ -68,7 +79,7 @@ def emit_child(out,prefix,i,p,t):
     path=out/(mod+'.lean')
     text=path.read_text(encoding='utf-8')
     # Only import the growth modules actually referenced by this child.
-    imports=''.join(f'import {m}\n' for m in sorted(set(EXTERNAL.values())) if f'BB6.Agent24{m}.table' in text)
+    imports=''.join(f'import {m}\n' for m in sorted({v.split(':')[0] for v in EXTERNAL.values()}) if f'BB6.Agent24{m}.table' in text)
     if imports:path.write_text(imports+text,encoding='utf-8')
     return mod,ns
 
