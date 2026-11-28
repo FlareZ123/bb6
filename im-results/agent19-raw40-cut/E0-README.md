@@ -1,8 +1,8 @@
-# Four exact E0 child maxima (2026-11-28, Agent 19)
+# Raw40 E0 child maxima and complete candidate audits
 
 ## Results
 
-All four partial tables have the fixed entries A0=1RB, B0=1RC, C0=0RD,
+All five partial tables have the fixed entries A0=1RB, B0=1RC, C0=0RD,
 D0=1LD, D1=1LA. A1 and E0 identify the particular five-hole child.
 
 | A1 | E0 | Exact weighted bound | Open leaves | FAR | compact | cycle | symbolic | late first-hole |
@@ -33,6 +33,12 @@ delay zero:
 
 The 5090/5642 move witnesses use the zipper simulation and its proved
 transport to the ordinary machine semantics, reducing kernel normalization.
+
+## Fifth child: A1=0LE, E0=0RF
+
+The complete candidate audit has 4,080 open canonical leaves: 3,974 FAR, 100 compact, five translated cycles, and one symbolic nonhalting proof (leaf 811, previously locally kernel-checked). The ordinary 899-move witness `1RB0LE_1RC0RA_0RD0RE_1LD1LA_0RF0LA_1RAHHH` reaches its first halt at step 900 with zero blank delay. A fresh local replay independently confirmed the exact first halt and each of the five translated-cycle records. The full enumeration and all compact assignments were reproduced; the frozen recipe covers all open IDs exactly once. Candidate weighted maximum 900; universal Lean audit and exactness theorem are pending, so this child is not included in the four accepted local bounds above.
+
+`prepare_e0rf_recipe.py` reconstructs the exact recipe using pinned enumeration and FAR-assignment hashes, frozen compact parameters and the checksum-restored leaf-811 proof. Then `prepare_e0_child.py 0LE 0RF` produces the same kind of original-source audit as the four preceding children. `Raw40A0LEE00RFExact.lean` supplies the explicit attainment witness and exactness theorem candidate. Use the existing shared source-closure workflow with this root and `.exact_weighted`, minimum 1. No new workflow or global roster decrement.
 
 ## Reproduction
 
