@@ -6,11 +6,15 @@ on:
         description: Compile only new signed finite-power modules
         type: boolean
         default: false
+      q0_complexity_only:
+        description: Compile the formal quadratic q0 factor-complexity theorem
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ !inputs.finite_power_only }}
+    if: ${{ !inputs.finite_power_only && !inputs.q0_complexity_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -87,3 +91,30 @@ jobs:
           ! grep -q 'native_decide' /tmp/agent22-finite-power-axioms.log
       - name: Check exact four-adic capacity and 136-case proof base
         run: node im-results/agent22-429-signed-drift/sharp_packing_small.cjs
+
+  q0_complexity:
+    if: ${{ inputs.q0_complexity_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_PATH: im-results/agent1-429-q0-23-7:im-results/agent22-429-signed-drift
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact q0 dependencies and factor-complexity theorem
+        run: |
+          set -euo pipefail
+          q=im-results/agent1-429-q0-23-7
+          p=im-results/agent22-429-signed-drift
+          for name in Q0MacroCore Q0SlopePacking Q0Aperiodic Q0DifferencePacking Q0FinitePeriod Q0CommonBlock; do
+            echo "::group::Lean $name"
+            lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$q/$name.olean" "$q/$name.lean"
+            echo "::endgroup::"
+          done
+          lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$p/Q0FactorComplexity.olean" "$p/Q0FactorComplexity.lean" 2>&1 | tee /tmp/agent22-q0-factor-axioms.log
+          ! grep -q 'sorryAx' /tmp/agent22-q0-factor-axioms.log
+          ! grep -q 'native_decide' /tmp/agent22-q0-factor-axioms.log
