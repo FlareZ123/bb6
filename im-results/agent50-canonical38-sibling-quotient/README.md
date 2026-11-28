@@ -13,3 +13,18 @@ The input builder reads the committed canonical-124.json and root-sibling-first-
 The FAR bank output is **untrusted candidate evidence**, not a theorem. Any hit must be translated into a Lean-checkable certificate and independently verified before it can close a residual. A zero-hit result excludes only this finite-automaton family through six states.
 
 All generated input, output, and logs belong in im-results/; this search alone does not establish a BB(6) upper bound or change the exact residual count.
+
+
+## First completed run (2026-11-28)
+
+<badge>0 / 61 hits</badge>
+
+Workflow run [46200644001](https://github.com/FlareZ123/bb6/actions/runs/46200644001) completed successfully. Agent19's FAR bank tested **1,307,582** assignments through automaton size 6 (per the run log) and found no certificate for any of the 61 canonical open children. This is a bounded negative result for this certificate family only; it does not establish that any child halts or that no larger automaton/certificate exists.
+
+Reproduction input hashes:
+
+- Canonical open table list: `e4ad2b5a35a9ef7b3d746a04b4374b98c1d61645669188afb3d50e10b006b9e0`
+- FAR bank input: `4f8244c1eddfbb3e9368126cb9e599827c53061baaf77243dd52decbea4e0f5c`
+- Empty candidate output SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+
+The complete run artifact is `canonical38-sibling-far6` (artifact ID `15284509685`, 30-day retention); the committed builder and runner reproduce its input and search.
