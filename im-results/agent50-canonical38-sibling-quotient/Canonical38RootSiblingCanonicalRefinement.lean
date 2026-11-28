@@ -265,11 +265,74 @@ theorem exact_at_champion_score
     canonicalRoster_sound hLeaves
     BB6Coverage.Agent48DirectRoot.champion_raw_witness
 
+
+/-- Per-parent counts of quotient-canonical open children, in liveRootParents order. -/
+theorem canonicalSiblingReplacementCounts :
+    (liveRootParents.map fun parent =>
+      (canonicalSiblingReplacement parent).length) = [5, 9, 5, 7, 12, 8, 15] := by
+  decide
+
+/-- Base-roster entries which match none of the 19 root-sibling parent tables. -/
+def unmatchedBaseRoster : List Entry :=
+  baseRoster.filter fun e =>
+    rootLevelMoves.all fun parent =>
+      sameTable e.2 (rootSiblingParent parent) == false
+
+theorem unmatchedBaseRoster_count : unmatchedBaseRoster.length = 31 := by
+  decide
+
+/-- A roster entry unmatched by every parent is preserved by every graft. -/
+theorem canonicalGraftAll_retains_unmatched
+    (parents : List Move) (roster : List Entry) (e : Entry)
+    (he : e ∈ roster)
+    (hnever : ∀ p ∈ parents,
+      sameTable e.2 (rootSiblingParent p) = false) :
+    e ∈ canonicalGraftAll parents roster := by
+  induction parents generalizing roster he hnever with
+  | nil =>
+      simpa [canonicalGraftAll] using he
+  | cons parent rest ih =>
+      have hparent : sameTable e.2 (rootSiblingParent parent) = false :=
+        hnever parent (by simp)
+      have hrest : ∀ p ∈ rest,
+          sameTable e.2 (rootSiblingParent p) = false := by
+        intro p hp
+        exact hnever p (by simp [hp])
+      have he' : e ∈ graftRoster (rootSiblingParent parent)
+          (canonicalSiblingReplacement parent) roster := by
+        unfold graftRoster
+        apply List.mem_flatMap.mpr
+        refine ⟨e, he, ?_⟩
+        simp [graftEntry, hparent]
+      exact ih _ he' hrest
+
+/-- Exactly 31 unmatched base entries survive unchanged in the 92-entry roster. -/
+theorem unmatchedBaseRoster_retained :
+    ∀ e ∈ unmatchedBaseRoster, e ∈ canonicalRoster := by
+  intro e he
+  have hmem := List.mem_filter.mp he
+  have hbase : e ∈ baseRoster := hmem.1
+  have hall :
+      rootLevelMoves.all
+        (fun parent => sameTable e.2 (rootSiblingParent parent) == false) = true := by
+    simpa [unmatchedBaseRoster] using hmem.2
+  have hnever : ∀ p ∈ rootLevelMoves,
+      sameTable e.2 (rootSiblingParent p) = false := by
+    intro p hp
+    have h := List.all_eq_true.mp hall p hp
+    simpa using h
+  simpa [canonicalRoster] using
+    canonicalGraftAll_retains_unmatched rootLevelMoves baseRoster e hbase hnever
+
 #print axioms rootSiblingFrontier_residuals_eq
 #print axioms canonicalSiblingLocalSound
 #print axioms graftRoster_quotient_sound
 #print axioms canonicalGraftAllSound
 #print axioms canonicalRoster_sound
+#print axioms canonicalSiblingReplacementCounts
+#print axioms unmatchedBaseRoster_count
+#print axioms canonicalGraftAll_retains_unmatched
+#print axioms unmatchedBaseRoster_retained
 #print axioms canonicalSiblingReplacementCount
 #print axioms canonicalRoster_count
 #print axioms rawToCanonicalRoster_reduction
