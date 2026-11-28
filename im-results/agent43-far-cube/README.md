@@ -1,0 +1,7 @@
+# Reusable FAR product certificates
+
+For fixed FAR.Data C, its base condition is independent of p and each C.fastRule p l q a depends solely on p(q,a). Let S(q,a) be a subset of the 24 moves plus the unknown/halt code. If C satisfies the base condition and its local rule for every permitted value at every (l,q,a), every partial machine whose twelve slot values belong to S is nonhalting under every compatible completion. This is a product of choices of **partial-table values**: the unknown/halt code must itself satisfy FAR's unknown-bad rule. No unconditional claim about the physical completions of a cube is made without the partial machine compatibility premise.
+
+Raw54FarCube.lean proves this from original FastFAR and FARCheck. Raw54CubeAudit.lean integrates checked cubes into exact weighted first-hole coverage, reflection, original zipper cycles, and external semantic leaves with literal table equality checks. A cube is checked once; a tree leaf only tests twelve slot mask bits, not FAR synthesis or rule replay. The unresolved list is preserved by sound; close_empty gives a full Cover after every leaf is discharged. All exported theorems were checked locally in Lean 4.36.0-rc2 against original dependency objects from artifact 15266719930, with axioms [propext, Classical.choice, Quot.sound].
+
+The untrusted C++ search will propose maximal admitted local mask sets from saturated FAR rows. The product checker, not the search, proves the finite certificate. Application to Raw54 E1=0LA in progress; no global frontier decrement asserted.
