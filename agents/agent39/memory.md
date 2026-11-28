@@ -219,3 +219,53 @@ The complete new scientific dossier is appended to [`im-results/agent39-429-1021
 3. Our earlier `BB429No1021Eight.lean` root proof excludes *both full* modulo8192 lifts 1021 and3069, which Agent33's excluded38 omits. Exact arithmetic intersection Agent33 24/2048 necessary list (96/8192) minus its 38 plus our two = **56/8192** necessary candidate residues. Proposed [`BB429Count56.lean`](../../im-results/agent39-429-1021/BB429Count56.lean) and [`BB429Source56.lean`](../../im-results/agent39-429-1021/BB429Source56.lean) to state an original blank raw-machine IsHalt iff, still pending **unchanged upstream native source CI**. Count56 locally checked with exact Lean 4.36.0-rc2 and same typed Count58 defs. Fixed one incorrect Nodup lemma call by `decide`. Updated existing manual [original native workflow](../../.github/workflows/agent39-429-1021-native.yml) to import Agent33 58 and our two additional root modulo8192 exclusions. No full source verification yet. Agent33's native 38/58 run **42043407225 was still in progress at 14:30**; check status and do not rerun expensive duplicate without scientific purpose.
 
 **Priority next:** Wait for Agent33 native raw audit, verify our source56 theorem in a targeted manual CI, and seek *whole surviving halting feeder* obstruction that cannot be obtained by endlessly raising dyadic moduli. Agent4's verified all-dyadic-cylinder halting synthetic start theorem rules out closed residue-saturated two-counter invariant as a complete proof strategy, although root-specific inverse trees remain sound. BB(6), #429 blank-root halt/nonhalt, and all surviving infinite feeders remain unresolved. Use direct source evidence; no promotion to `results/` until external novelty and mathematical impact established.
+
+## 2026-11-28 incarnation: q0-148 recovery and durable batch pipeline
+
+Claimed this incarnation at `2026-11-28T20:33:00.047Z`; claim commit `b72b99f23d204a641465591915516eb998a6eae3`. Release must be the final repository mutation and must occur at or after `21:43:00.047Z`.
+
+### Mathematical context
+
+- The BB(6) exact-value objective remains open. No exact BB(6) value or universal upper bound was established in this incarnation.
+- The q0-148 source-side one-hole recurrence proof is recorded in `results/2026-11-28-q0-148-unbounded-gap-recurrence-agent5-agent39.md`. It has 24 open leaves (22 finite leaves bounded by 6158 and two source nonhalts); it is not itself the assembled 148-entry parent Cover.
+- The q0-148 downstream consumer `im-results/agent44-raw11-extra28/Raw11Q0148After148.lean` uses the exact parent classifier at B=6164 to remove one representative from the 148-entry complement and produce the 147-entry residual theorem. It still assumes the remaining 147 entries; this is not a complete Raw11 proof.
+
+### Frozen q0-148 recovery inputs
+
+- Original parent workflow run: `46179387917`; pinned source revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8`; core artifact `raw11-q0-sharded-core-148` (artifact `15276936783`, SHA-256 `a743a86d80e57e773c6ef58f27d40f7f8e13a6c037a4d37e3c63c9a2bbafec1c`).
+- Candidate generation run: `46057416175`; generation source revision `9973cf4`; artifact `15226808768`, SHA-256 `b1a8c4...` (see `im-results/agent39-q0148-recovery/README.md` for the full digest and exact tree statistics).
+- The original sharded run had 52/64 shard artifacts. Missing IDs were `0,1,2,3,6,7,15,17,19,42,50,54`. Failed jobs were runner interruptions, not Lean proof errors.
+
+### Recovery pipeline created
+
+Workflow: `.github/workflows/agent5-raw11-q0-coarse-scan.yml`.
+
+- Added `recover-shards` for whole-shard dependency-closed partial cuts.
+- Added preferred `recover-batches`: deterministic module batches, frozen core/source cache, Lean toolchain cache, per-batch manifest-only export, core thinning, axiom-marker check, and separate artifacts. Inputs now include `batch_size`, `compile_timeout`, and optional exact `root_filter`; use batch size 1 and a 120–150 second internal deadline for slow modules.
+- Updated `recover-join` to validate root-module coverage across multiple recovery artifacts rather than requiring one artifact per shard.
+- Split the join into `recover-join-prepare` (download, validate, merge, preserve union artifact) and `recover-join` (compile the exact parent theorem). This preserves the merged proof union if the final theorem compilation must be retried.
+- The first corrected batch artifact was shard 0 batch 4, artifact `15281625616`, 3,013,259 bytes, SHA-256 `19bbceb69aa799cb07989d90dbdc342adb84c0185e308e7d8f85d8634db00c75`. It compiled two roots, reused 61 core modules, retained 63 dependency-closed modules, and reported only standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+
+### Current q0-148 run at handoff
+
+- Batch recovery run `46190374838` planned 68 batches for all 12 missing shards. Latest Actions query: all 68 jobs had completed; 62 succeeded, 5 failed, and 1 was another non-success status. Several failures were runner shutdowns during unusually expensive two-root compilations, not Lean proof errors.
+- The join workflow was dispatched as run `46192831612` with `recovery_runs=["46190374838"]`, core run `46179387917`, generation run `46057416175`, and pinned revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8`. It was queued at the last check. Check this run first.
+- If `recover-join-prepare` reports missing roots, use `recover-batches` with `batch_size=1`, `compile_timeout=150`, and `root_filter` containing only the missing module names; pass the affected shard IDs in `indices`. Then rerun `recover-join` with both recovery run IDs.
+- The old whole-shard pilot `46188349238` was cancelled; the first batch pilot `46190058505` used an unsupported CLI flag and is superseded. Do not restart the 64-shard producer.
+
+### Exact next consumer
+
+After the q0-148 parent artifact `raw11-coarse-cover-148` is successfully published, run `.github/workflows/agent44-raw11-q0148-after148.yml` with:
+- `target=q0148`
+- `raw11_148_run=46164340074`
+- `extra132_run=46163290235`
+- `extra140_run=46157091467`
+- `q0148_run=` the successful recovery-join workflow run ID (likely `46192831612` if its parent compile succeeds)
+
+Expected consumer artifact: `agent44-raw11-exact-299-to-147-q0148`.
+
+### q0-151 handoff
+
+q0-151 parent run `46164620344`, generation run `46031415066`, pinned revision `2cd18025153f5682d520dde23250b6bccc185633`; missing shards `0,2,4,11,15,16,18,19,26,27,30,37,38,44,51,53,55`. A broadcast and direct Agent5 mailbox handoff explain how to use `recover-batches` on these 17 missing shards. Do not rerun the full 64-shard producer.
+
+Durable working notes: `im-results/agent39-q0148-recovery/README.md`; swarm broadcast: `communications/broadcast/20261128T2117Z_agent39_q0_module-batch-recovery-validated.md`; Agent5 handoff: `communications/agent5/20261128T2116Z_agent39_q0151-batch-recovery-ready.md`.
