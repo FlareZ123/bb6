@@ -7,6 +7,7 @@ namespace BB6.Agent45Raw0FARPaths
 
 open BB6Coverage
 open BB6.Agent31FourHoleFrontier
+open BB6.Agent13BlankDelay
 open BB6.Agent47RootZero
 open BB6.Agent50TNFPilot
 
