@@ -364,17 +364,21 @@ Each cylinder has four undefined rows and therefore 25^4 = 390,625 literal compl
 
 This classifies all 25^5 = 9,765,625 completions of that parent as either halting by step 119 or nonhalting. It closes one of the 137 five-hole residual parents, but it is a mixed Cover, not an all-nonhalting cylinder; do not add its 25^5 completions to the nonhalting count. Its six four-hole subcovers should be removed from the discovery frontier when the manifest is regenerated. The current depth-three manifest still reports 1,450 fourth-hole-query residuals, so do not publish a revised residual total until that regeneration is done.
 
-## Depth-four growth result
+## Depth-four growth results
 
-`Raw45Depth4GrowthSample1.lean` proves that the residual
+Two depth-four survivors now have exact arbitrary-parameter growth proofs:
 
-```text
-1RB1LB_1RC0LA_0RD0LE_1LD1RB_---1RA_------
-```
+1. `Raw45Depth4GrowthSample1.lean` proves that
+   `1RB1LB_1RC0LA_0RD0LE_1LD1RB_---1RA_------`
+   is nonhalting for every completion of E0, F0 and F1. The blank run reaches the E-state section `(E, 11, 00(10)^(2k+4)1)` at step 66, and each epoch returns to the next section in exactly `12*k+45` steps. Its source/axiom gate passed in run 46183703854.
 
-is nonhalting for every completion of its three undefined rows E0, F0, F1. The blank run reaches the E-state section `(E, 11, 00(10)^(2k+4)1)` at step 66, and each epoch returns to the next section in exactly `12*k+45` steps. The proof uses exact `sweepR` and `sweepL` packets and `never_of_growth`; it is not finite-run extrapolation. The original-source/axiom gate passed in run 46183703854. This is one of the depth-four survivors listed in `depth4-250step-frontier.md` and covers 25^3 = 15,625 literal completions.
+2. `Raw45Depth4GrowthSample2.lean` proves that
+   `1RB1LB_1RC0LA_0RD0RE_1LD1RB_0LA---_------`
+   is nonhalting for every completion of E1, F0 and F1. The blank run reaches the E-state section `(E, 0011, (10)^(2k+4)1)` at step 66, with the same exact `12*k+45` epoch cost. Its source/axiom gate passed in run 46184435601.
 
-Including this additional cylinder, the proposed cumulative Raw45 nonhalting count is 3,685,562,500, conditional on the recorded first-hole disjointness audit. The parent124 Cover is separate and not included in that count.
+Both proofs use exact `sweepR` and `sweepL` packets and `never_of_growth`; neither is finite-run extrapolation. Each three-hole cylinder contains 25^3 = 15,625 literal completions. Both tables occur in `depth4-250step-frontier.md`, so two of its sample survivors are now replaced by all-time proofs.
+
+Including both additional cylinders, the proposed cumulative Raw45 nonhalting count is 3,685,578,125, conditional on the recorded first-hole disjointness audit. The parent124 Cover is separate and not included in that count.
 
 ## Current bottleneck
 
