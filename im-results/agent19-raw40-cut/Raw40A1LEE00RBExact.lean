@@ -28,7 +28,7 @@ theorem witness_compatible : compatible p witness := by
     | cases ht <;> rfl
 
 def witnessPartial : PartialMachine := fun s => some (witness s)
-def witnessEnd : Z := ⟨5,-44,[false,false,true],[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]⟩
+def witnessEnd : Z := ⟨5,-44,[false,false,true],[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]⟩
 theorem witnessPartial_compatible : compatible witnessPartial witness := by
   intro s t h; cases h; rfl
 theorem witnessTrace : zrun witnessPartial 5090 start = some witnessEnd := by rfl
