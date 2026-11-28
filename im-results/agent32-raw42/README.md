@@ -59,15 +59,18 @@ Exact repair runs [46165303934](https://github.com/FlareZ123/bb6/actions/runs/46
 
 [relaxed_quotient.py](relaxed_quotient.py) extends equality-labelled observed-edge congruence by permitting unequal invariant rows to merge. It propagates observed-push congruence, re-saturates the candidate from blank, prunes unreachable states and accepts only safe candidates with strictly decreasing lexicographic (joint-state, observed-edge, DFA-state) cost. The search is not a trusted proof step: every replacement is checked by the unchanged FastBiDFA soundness theorem, with the same literal partial machine and exported live theorem. [repair_relaxed_part.py](repair_relaxed_part.py) rewrites only dependencies private to the selected exact split partition, including comparatively small list witnesses whose kernel evaluation is expensive. It also applies the existing prefix-sharing checker to root modules. No original split root is discarded.
 
-| Exact partition | Private Run/NGram certificates | Original joint states | Equal-row quotient | Relaxed quotient |
-|---|---:|---:|---:|---:|
-| 1LE g7p2 | 65 | 11627 | 7204 | 4928 |
-| 0LE g6p1 | 57 | 18231 | 6992 | 4891 |
-| 0LE g7p3 | 53 | 10376 | 6282 | 4449 |
+| Exact partition | Private Run/NGram certificates | Original joint states | Equal-row quotient | Relaxed quotient | Proof status |
+|---|---:|---:|---:|---:|---|
+| 1LE g7p2 | 65 | 11627 | 7204 | 4928 | Original-source CI [46180574306](https://github.com/FlareZ123/bb6/actions/runs/46180574306), artifact 15277957825; local 126/126 modules |
+| 0LE g6p1 | 57 | 18231 | 6992 | 4891 | Local 113/113 modules; remote gate requested |
+| 0LE g7p3 | 53 | 10376 | 6282 | 4449 | Local partial compile; remote gate requested |
+| 0LE g7p2 | 57 | 16384 | 6364 | 4231 | Fallback candidate only; original shard job 141014449175 still active at 19:30Z |
 
-The table is candidate-generation output. For 1LE g7p2, all **126** generated modules in the exact local dependency closure (including 60 original root modules) subsequently compiled with Lean 4.36.0-rc2; each rewritten leaf's printed axioms are only propext, Classical.choice, Quot.sound. The 31 other exact 1LE partitions already have successful CI artifacts. The local union matches 1,939 frozen root modules, with strict identity equality of shared accepted objects; final whole-child assembly is in progress. Local search helper was reconstructed from repository algorithms, rather than checked out byte-identically; the committed selector still requires original-source CI acceptance. The 0LE candidates have not yet completed their full local checks. No new child Cover is claimed on the strength of the table alone.
+The state counts are local candidate-generation output. The 1LE g7p2 closure includes 60 original root modules, and its successful committed-selector remote gate proves the exact same partition. All **32** 1LE partitions now have accepted CI artifacts. The next required edge is the complete original-source child Cover using the existing multi-repair compose workflow. The local 1LE union matches all 1,939 frozen root modules with strict shared identity equality; its final aggregate timed out after 240 seconds amid 4-GiB local memory contention and is being retried serially. Local helper reconstruction is not byte-identical to the repository helper, so original-source CI (rather than the local candidate table) is decisive for acceptance. No whole 1LE or 0LE child Cover, full parent, or roster decrement is claimed yet.
 
-Frozen source/core artifacts: 1LE 15267739493/15267729511 (source run 46157367536); 0LE 15266749914/15268240115 (source run 46156341083). Exact FastBiDFA checker artifact 15271941448; source blob 9cc8be5b1b4afcd3c9cd87865b8a1e94095f1a2f. Existing manual recovery workflow now accepts proof_kind=relaxed_part, branch, source_run and part. Preserve successful original and repaired partitions. No fresh search or duplicate successful CI is needed.
+Frozen source/core artifacts: 1LE 15267739493/15267729511 (source run 46157367536); 0LE 15266749914/15268240115 (source run 46156341083). Exact FastBiDFA checker artifact 15271941448; source blob 9cc8be5b1b4afcd3c9cd87865b8a1e94095f1a2f. Existing manual recovery workflow accepts proof_kind=relaxed_part, branch, source_run and part. Preserve successful original and repaired partitions. No fresh search or duplicate successful CI is needed.
+
+The exact 1LE composition repair run map is g0p1:46159201564, g0p3:46162748878, g1p0:46162745345, g1p2:46172484764, g4p0:46172225874, g6p2:46174512216, g7p2:46180574306. All other partitions come from original source run 46157367536. The accepted original/repaired partition objects remain reusable even when the final aggregation requires a larger memory budget.
 
 ## Relation-labelled DFA quotient for 1LA/1RA assembly bottlenecks
 
