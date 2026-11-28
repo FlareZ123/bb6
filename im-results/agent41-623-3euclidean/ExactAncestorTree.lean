@@ -121,9 +121,10 @@ theorem blocked_root_row_eliminates_ancestor3 {x y : Nat}
   intro b₁ b₂ b₃
   unfold ancestor3
   cases h : branchCandidate b₁ x y with
-  | none => simp [h]
+  | none => simp
   | some p =>
-      have hne := blocked_row_has_no_branch hy hx heven hb b₁ p.1 p.2
+      have hne := blocked_row_has_no_branch
+        (x := x) (y := y) (a := p.1) (d := p.2) hy hx heven hb b₁
       have hp : branchCandidate b₁ x y = some (p.1,p.2) := by
         simpa using h
       exact False.elim (hne hp)
