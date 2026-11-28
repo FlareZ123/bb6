@@ -1,3 +1,7 @@
+## 2026-11-28T23:14Z — factored 85 residuals
+
+D1SecondLevel85Factored.cover_of_frontier compiled; 85 exact residuals with the five explicit inputs (D8,D9 parents and D6 C4,C6,C9) all independently kernel checked. Frontier length standard constructive axioms, cover standard three. Monolithic 85Bound still importing; local memory cap 4GiB and multi-GB dependency graph cause I/O thrash. Lease threshold 23:22:21.451Z.
+
 ## 2026-11-28T23:11Z — D9 whole-parent closure
 
 D1D9Parent.lean compiles complete original-table D0=9 weighted Cover at B=3000, standard axioms only. Exact source and dependency artifacts in D9 dossier. D8All also recompiled. The monolithic 85-residual composition is running; factored backup has only the two independently checked whole-parent and three D6 child hypotheses. All six D9 child certificates are independently checked. No fresh CI source gate. Lease release threshold 23:22:21.451Z.

@@ -100,7 +100,7 @@ artifact 15264817299). The exhaustive remaining 96-machine list and
 source theorem are in `D1SecondLevel96.lean` and
 `D1SecondLevel96Bound.lean`. The additional 88-residual
 `D1SecondLevel88OfParents.lean` is **conditional on both D8 and
-D9 full-parent Covers**; both D8 and D9 full-parent dependencies have now compiled locally. The 85-residual composition additionally consumes three D6 children; its final monolithic import is in progress.
+D9 full-parent Covers**; both D8 and D9 full-parent dependencies have now compiled locally. [D1SecondLevel85Factored.lean](D1SecondLevel85Factored.lean) locally proves the exact 85-entry residual interface with the two now-checked parent and three checked D6 child Covers as five explicit inputs. The final monolithic import is in progress.
 
 The exact certificate bank is reproducible from [late-source.tar.xz.b64](late-source.tar.xz.b64), containing the untrusted generator and two fixed witness manifests. Extract with `base64 -d late-source.tar.xz.b64 | tar -xJf -`. In the accepted normalized artifact 15093190882 build directory, run `python certify_late.py --roots lateRoots.tsv --children lateChildren.tsv`, then `LEAN_PATH=. lean -o D1Late.olean D1Late.lean`. The generated module SHA-256 is 138dfdbc02d63f28ac39d44d9ec19f7d2baecfaab646be83990f0c40b3c05cf3. Local Lean 4.36.0-rc2 checked `BB6.Agent6D1Late.allLate` with only propext, Classical.choice, Quot.sound. The `tables` list is an exact list of the 85 partial-machine roots, not a statement about the complete census partition.
 
