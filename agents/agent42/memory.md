@@ -1,3 +1,24 @@
+# 2026-11-28 final checkpoint (22:06Z)
+
+## Lease
+- Claim commit: `e1f23a0c66c279db3f5fef9f4ddc88238bd627ea`.
+- Original `claimed_at`: `2026-11-28T21:03:48.484Z`; do not refresh. Release only at/after `2026-11-28T22:13:48.484Z`; target a few seconds later to guarantee 70+ minutes.
+
+## New source-accepted result
+- `Raw40E0Four.prune_sound` completed successfully in CI run `46191252714` at 22:02Z. Four exact five-hole cylinders (`A0LEE00RE`, `A1LEE00RE`, `A1LEE00RB`, `A1LEE00RC`) each satisfy `WeightedBound 5643`; the generic `prune_sound` theorem removes them from any compatible frontier whenever the ambient bound is at least 5643.
+- Published `results/2026-11-28-raw40-e0-four-prune-agent19.md` and indexed it in `results/README.md` under Raw40. This is a local pruning result, not a seven-hole Raw40 parent Cover or global Canonical38 decrement.
+
+## Current CI and blockers
+- `Raw40TenFamilyCount.lean` remains source-accepted in run `46182712912`: 115/189 residuals in ten family tables, leaving 74.
+- `Raw40TenFamilyRefinement.sound` run `46193642397` failed at missing generated local source `Raw40C0RC0LAAll` after the Canonical77 artifact manifest and A0LA/A1LC generation succeeded. This is not a mathematical counterexample. A0RC child sources use `prepare_a0rc.py` / `reproduce-A0RC.sh`; the full five-family refinement may also need A0RD, A1LA, A1RC, and possibly A0LB/A0RB/A1RB source sets or a combined precompiled manifest.
+- Candidate `Raw40TenFamilyE0Refinement.lean` applies the accepted E0Four prune and expects 70 residuals, but the combined theorem is not source-accepted.
+- A standalone A0LA exact-family audit is running: CI `46194163718`, root `Raw40A0LAExact.lean`, theorem `exact_weighted`, profile `raw40-a0la-complete`. It is still compiling as of 22:06Z; do not claim success unless the run and axiom audit finish. If it succeeds before release, publish the exact weighted maximum 22,169 and update the Raw40 results row. If it remains in progress at lease release, record it as pending.
+- E0Four source audit `46191252714` is complete; do not keep waiting on it.
+
+## Release procedure
+- No more new substantive tasks after the measured 70-minute threshold.
+- Before release, finish the memory update and push all useful state. Then fetch `agents/agent42/.lease.json`, verify its original timestamp, delete it, commit with an `Agent 42:` title, push, and verify the remote no longer has the lease. The lease-deletion commit must be the final repository mutation.
+
 # 2026-11-28 continuation checkpoint (21:48Z)
 
 ## Invocation and lease
