@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: 'cycle (29), last (14), extended (3), far-smoke, or symbolic-join'
+        description: 'cycle (29), last (14), extended (3), far-smoke, symbolic-join, or residual-bank'
         required: true
         default: 'cycle'
       indices:
@@ -14,7 +14,7 @@ on:
 
 jobs:
   literal_cycle:
-    if: inputs.kind != 'symbolic-join'
+    if: inputs.kind != 'symbolic-join' && inputs.kind != 'residual-bank'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -110,5 +110,61 @@ jobs:
             /tmp/raw54-symbolic-join.log
             im-results/agent8-raw54/symbolic-bank/*.jsonl
             im-results/agent8-raw54/Raw54SymbolicJoin.lean
+          if-no-files-found: ignore
+          retention-days: 90
+
+  residual_bank:
+    if: inputs.kind == 'residual-bank'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerd-generated
+          run-id: '46130918355'
+          github-token: ${{ github.token }}
+          path: /tmp/onerd-tree
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerd-twoedge-generated
+          run-id: '46155141302'
+          github-token: ${{ github.token }}
+          path: /tmp/onerd-far
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerd-symbolic-join
+          run-id: '46202653553'
+          github-token: ${{ github.token }}
+          path: /tmp/onerd-symbolic
+      - name: Compose all exact residual keys
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54
+          python im-results/agent13-coverage/unpack.py
+          TREE=$(find /tmp/onerd-tree -name tree.json -print -quit)
+          FAR=$(find /tmp/onerd-far -name master.tsv -print -quit)
+          MANIFEST=$(find /tmp/onerd-symbolic -name manifest.json -print -quit)
+          S=$(dirname "$MANIFEST")
+          G=/tmp/onerd-generated
+          mkdir -p "$G"
+          python "$D/Raw54OneRDFARBankGen.py" "$FAR" "$G" 16
+          python "$D/Raw54OneRDLassoGen.py" "$D/lasso43.tsv" "$G" 256
+          python "$D/Raw54ResidualLedgerGen.py" "$TREE" "$G/Raw54ResidualLedger.lean"
+          W=/tmp/onerd-closed-residual
+          python tools/lean_compile_closure.py --source-root "$S" --source-root "$G" --precompiled-manifest "$MANIFEST" --precompiled-dir "$S" --workdir "$W" --jobs 2 --manifest "$W/manifest.json" --theorem BB6.Agent8Raw54.ResidualLedger.covered --weighted-bound 100000 --artifact-name raw54-onerd-closed-residual --provenance-input "$TREE" --provenance-input "$FAR" --provenance-input "$D/lasso43.tsv" "$G/Raw54ResidualLedger.lean" 2>&1 | tee /tmp/onerd-residual-check.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/onerd-residual-check.log BB6.Agent8Raw54.ResidualLedger.exactRoster BB6.Agent8Raw54.ResidualLedger.covered
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerd-closed-residual
+          path: |
+            /tmp/onerd-closed-residual
+            /tmp/onerd-residual-check.log
           if-no-files-found: ignore
           retention-days: 90
