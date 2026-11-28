@@ -9,7 +9,7 @@ structure InfiniteStrictPath (p y : Nat → Nat) (d : Nat → Digit) : Prop wher
   ystep : ∀ i, 16*y (i+1) = y i + digit (d i)*p i + offset (d i)
   interior : ∀ i, 0 < y i ∧ 3*y i < p i
 
-private def finiteOfInfinite {p y : Nat → Nat} {d : Nat → Digit}
+private theorem finiteOfInfinite {p y : Nat → Nat} {d : Nat → Digit}
     (h : InfiniteStrictPath p y d) (N : Nat) : FiniteInterior p y d N :=
   ⟨fun i _ => h.pstep i, fun i _ => h.ystep i, fun i _ => h.interior i⟩
 
@@ -113,8 +113,7 @@ periodic block too long for the finite-period obstruction. -/
 theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
     (h : InfiniteStrictPath p y d) (k : Nat) (hk : 3 ≤ k)
     (hp0 : 4*p 0 < 16^k) (i j : Nat)
-    (hi : i < 2*4^(2*k-3)) (hj : j < 2*4^(2*k-3))
-    (hij : i < j)
+    (hj : j < 2*4^(2*k-3)) (hij : i < j)
     (heq : ∀ r, r < 4^k → d (i+r) = d (j+r)) : False := by
   let n := 4^k
   let m := 2*4^(2*k-3)
@@ -144,7 +143,6 @@ theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
   have hshift := finite_shift hfin i (j-i) hshiftBound
   have hupperL := finite_rank_upper hshift (j-i) (Nat.le_refl _)
   rw [hsum] at hupperL
-  simp [Nat.zero_add] at hupperL
   have hL : p j-p i ≤ 6*(m-1) := by omega
   have hpow16 : 16^(k-1) = 4^(2*k-3)*4 := by
     calc
@@ -200,13 +198,13 @@ theorem initial_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
       intro r hr
       have hh := congrFun heq ⟨r,hr⟩
       simpa [lengthFactor] using hh
-    exact no_early_repeat h k hk hp0 i.val j.val i.isLt j.isLt hij hrepeat
+    exact no_early_repeat h k hk hp0 i.val j.val j.isLt hij hrepeat
   · have hji : j.val < i.val := by omega
     have hrepeat : ∀ r, r < 4^k → d (j.val+r) = d (i.val+r) := by
       intro r hr
       have hh := congrFun heq ⟨r,hr⟩
       simpa [lengthFactor] using hh.symm
-    exact no_early_repeat h k hk hp0 j.val i.val j.isLt i.isLt hji hrepeat
+    exact no_early_repeat h k hk hp0 j.val i.val i.isLt hji hrepeat
 
 #print axioms no_early_repeat
 #print axioms initial_factor_injective
