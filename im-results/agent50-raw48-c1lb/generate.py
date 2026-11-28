@@ -30,13 +30,27 @@ def main():
     assert hashlib.sha256((tree_dir/'open.txt').read_bytes()).hexdigest()==spec['canonical_open_sha256']
     TREE=json.loads((tree_dir/'tree.json').read_text()); opens=(tree_dir/'open.txt').read_text().splitlines()
     chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-    width=spec.get('index_width',1)
-    encoded=spec['index']
-    if spec.get('index_encoding')=='zlib-base64':
-        encoded=zlib.decompress(base64.b64decode(encoded,validate=True)).decode('ascii')
-    assert len(encoded)==width*len(opens)==width*len(set(opens))
-    indices=[sum(chars.index(c)*62**(width-1-j) for j,c in enumerate(encoded[i:i+width])) for i in range(0,len(encoded),width)]
-    FAR={s:spec['bank'][k] for s,k in zip(opens,indices)}
+    if 'index' not in spec:
+        # Reconstruct witness assignments from the supplied small exact DFA bank.
+        # Every subsequent FAR certificate is checked by the Lean kernel.
+        excluded=set(spec['pumps']) | {int(i) for i in spec.get('proofs',{})}
+        bankfile=O/(STEM+'.bank');bankfile.write_text('\n'.join(spec['bank'])+'\n')
+        exe=O/'farbank'
+        subprocess.run(['g++','-std=c++17','-O3',str(ROOT/'farbank.cpp'),'-o',str(exe)],check=True)
+        inp=''.join(f'{i} {t}\n' for i,t in enumerate(opens) if i not in excluded)
+        res=subprocess.run([str(exe),str(bankfile)],input=inp,text=True,capture_output=True,check=True)
+        ids={int(i):v for i,v in map(str.split,res.stdout.splitlines())}
+        assert set(ids)==set(range(len(opens)))-excluded
+        assert all(v!='-' for v in ids.values())
+        FAR={s:ids.get(i,'-') for i,s in enumerate(opens)}
+    else:
+        width=spec.get('index_width',1)
+        encoded=spec['index']
+        if spec.get('index_encoding')=='zlib-base64':
+            encoded=zlib.decompress(base64.b64decode(encoded,validate=True)).decode('ascii')
+        assert len(encoded)==width*len(opens)==width*len(set(opens))
+        indices=[sum(chars.index(c)*62**(width-1-j) for j,c in enumerate(encoded[i:i+width])) for i in range(0,len(encoded),width)]
+        FAR={s:spec['bank'][k] for s,k in zip(opens,indices)}
     HARD={s:int(i) for i,s in spec['hard'].items()} if 'hard' in spec else {s:i for i,s in enumerate(opens) if FAR[s]=='-'}
     assert set(HARD)=={s for s,a in FAR.items() if a=='-'}
     assert all(opens[i]==s for s,i in HARD.items())
