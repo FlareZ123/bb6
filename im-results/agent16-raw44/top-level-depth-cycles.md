@@ -30,11 +30,19 @@ The bounded two-stack search is untrusted. Each emitted witness is checked by th
 
 Original-source Lean 4.36.0-rc2 compilation and the repository axiom audit passed in [CI run 46187573733](https://github.com/FlareZ123/bb6/actions/runs/46187573733). The exact generated Lean sources and manifest are retained in artifact **15279944028**, SHA-256 `cb1b9b585c666b5b5dfe8c36ec3c4e57b6952bd71c3350450f51cb1d410c5791`.
 
+### 48,994 depth-four cylinders
+
+`generate_top_depth4_cycles.cjs` extends the same first-query search by one further assigned transition. Each resulting partial table fixes B1 and the next three transitions queried by the deterministic run, leaving three transitions free. The generator emits 18 Lean shards, an aggregate import root, and a JSON manifest. It excludes the five immediate B1 cycles and B1=0RC.
+
+Original-source Lean 4.36.0-rc2 compilation and the repository axiom audit passed in [CI run 46188177516](https://github.com/FlareZ123/bb6/actions/runs/46188177516). The exact generated source and witness manifest are retained in artifact **15280593293**, SHA-256 `cee98640696201ac104f561d5611b759edb719ce5e1d95b1e9b62bb8f0e78119` (2,031,991 bytes).
+
+The depth-two, depth-three, and depth-four source families therefore contain **51,834 individually checked universal nonhalting theorems** in total. The generated theorem files are reproducible from the committed generator; the depth-four artifact is retained for inspection.
+
 ## What this establishes—and what it does not
 
-The 132 and 2,708 results are individual universal nonhalting theorems for their compatible completions. Their construction follows the first queried undefined transition, so the corresponding assignment cylinders are distinct. The current Lean files do not yet contain an aggregate theorem proving the full disjoint cardinality sum, nor do these cylinders cover every completion of Raw44.
+The 132, 2,708, and 48,994 results are individual universal nonhalting theorems for their compatible completions. Their construction follows the first queried undefined transition, so the corresponding assignment cylinders are distinct. The current Lean files do not yet contain an aggregate theorem proving the full disjoint cardinality sum, nor do these cylinders cover every completion of Raw44.
 
-The depth-two and depth-three results therefore do **not** establish a complete seven-hole Raw44 parent Cover, do not remove Raw44 from Canonical38, and do not determine BB(6). The remaining task is to classify the uncovered first-query branches and deeper residuals, then build an exact parent join and a source-checked global consumer.
+The depth-two through depth-four results therefore do **not** establish a complete seven-hole Raw44 parent Cover, do not remove Raw44 from Canonical38, and do not determine BB(6). The remaining task is to classify the uncovered first-query branches and deeper residuals, then build an exact parent join and a source-checked global consumer.
 
 ## Reproduction
 
@@ -46,4 +54,4 @@ The depth-three source and manifest are reproduced by:
 node im-results/agent16-raw44/generate_top_depth3_cycles.cjs /tmp/raw44-generated-depth3
 ```
 
-The manual Lean gate is workflow target `raw44-top-depth3-cycles` in `.github/workflows/agent38-m62-kernel.yml`.
+The manual Lean gates are workflow targets `raw44-top-depth3-cycles` and `raw44-top-depth4-cycles` in `.github/workflows/agent38-m62-kernel.yml`.
