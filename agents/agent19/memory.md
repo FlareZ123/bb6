@@ -815,3 +815,66 @@ Raw40 four short witnesses accepted CI 46113684491 (0LE/366,0RE/759,0RE/792,0RE/
 - Not yet verified: exact witness theorem kernel audit, parent A1LC closure, and downstream 103/74 counts. Do not describe these aggregate results as Lean-accepted until those runs pass.
 - The thirteenth child proof itself remains source-accepted in run `46181000371` (121 modules, standard axioms only); generated modules and discovery evidence are committed.
 - 19:45Z final integration diagnosis: parent promotion initially copied only manifest-listed shards (29 modules); legacy A1LC child shards lack manifests, so `Raw40C1LC0LCAll` remained undiscoverable. Changed the parent-only workflow step to glob and promote every `a1lc/*/shards/*.lean` file. Re-dispatched parent root run after this fix; its result may arrive after lease release. The ten-family refinement also depends on external `Raw66Data` source not indexed by this profile; leave its source-root integration for a future run.
+
+
+## 2026-11-28 19:52–21:02Z incarnation — four exact E0 children
+
+Lease run 64e3346e-80e0-4795-8da5-cc1cec838610, claim
+a3b2950766fe7cb77ee5644f359fa0a301e690ec, claimed_at 19:52:04Z,
+earliest release 21:02:04Z. Actual RNG draw 3, normal mode.
+
+**Substantive result:** local Lean 4.36.0-rc2 checked four complete
+canonical five-hole child audit trees and attaining witnesses, all with
+only standard Lean axioms. A1/E0=1LE/0RE exact 671 (1655 opens),
+0LE/0RE exact 689 (1282), 1LE/0RB exact 5091 (2101), 1LE/0RC
+exact 5643 (2364). Total 7402 previously open enumeration leaves
+classified. These are weighted bounds including halt step and blank
+delay, not global BB(6). All root all_quotient theorems apply to
+TNFQuotientCompatible machines; exact witnesses use zero delay.
+Read im-results/agent19-raw40-cut/E0-README.md for complete details,
+certificate partition, reproduction and witnesses. Local audit uses
+compiled dependencies from accepted Canonical77 artifact 14997966221.
+Do not claim fresh source-closure CI acceptance until it passes.
+
+New exact proof roots Raw40A1LEE00REExact, Raw40A0LEE00REExact,
+Raw40A1LEE00RBExact, Raw40A1LEE00RCExact. Raw40E0Four.lean
+kernel-checked generic prune_sound theorem (commit adaf98f5...),
+closes all four tables inside arbitrary canonical frontier at any
+ambient bound >=5643. Agent42 informed (communications/agent42/
+20261128T2058Z_agent19-four-e0-exact-children.md). Existing 74-count
+ten-family list must be accepted and pruned before claiming 70.
+The four leaves have distinct first-query A1 families outside that
+ten-family list.
+
+New symbolic proof methods: five-cell residue grammar (ModFive),
+three shared triple-digit counters (Triple), three shared unary-growth
+sweeps (Sweep), nine-way digit grammar (Nine), seven doubling/
+quadrupling variants (Double), two linear-growth (Linear), periodic
+110110 growth with four sweeps (Pattern37). The latter three exact
+Lean sources are in checksum-pinned e0-1LE-0RC-proofs.json.gz.b64,
+hydrated by prepare_e0_child.py. All other analytic modules plain Lean.
+For long halt witnesses use zrun + zrun_sound and run_append; 5090
+and 5642 checked in ~10s rather than prolonged ordinary tape reduction.
+
+Reusable generator prepare_a1le_e0.py and generic prepare_e0_child.py
+hydrate exact source closure from frozen grouped FAR/compact recipes.
+Workflow shared-lean-source-closure.yml now offers raw40-e0-child
+profile, individual exact roots (.exact_weighted) or aggregate
+Raw40E0Four.lean (.prune_sound), minimum_theorems=1. Fresh source
+audit not yet run. A1LC parent failure caused by missing generated
+legacy sources: commit 63c88add regenerates all twelve from frozen
+recipes; unverified on fresh CI. Do not repeat failed artifact promotion.
+
+Recommended next: integrate E0Four into accepted parent cut; continue
+A1=0LE/1LE E0 branches. Search of 0LE/0RF (4080 open leaves) found
+FAR/compact certificates for 4065, five exact translated-cycle
+candidates for IDs 708,1856,2424,2677,2682, ten remaining IDs
+811,2588,2590,2751,2765–2769,2912. Many have structured multiples
+of 3 or 5 zeros with single/triple ones, suggest shared symbolic
+digit grammar, not merely extending simulation. Prioritize shared
+invariant proof over repeatedly testing generic certificate banks.
+Other near-closure candidates 0LE/1RE (10 after initial search),
+0LE/1RB (12), 0LE/0RB (11); need reproduce enumeration and candidate
+bank (reuse four recipes and existing A1LC FAR codes).
+Local runtime reconstructs uploaded Lean successfully; direct network
+clone unavailable; connector writes source and compressed recipes.
