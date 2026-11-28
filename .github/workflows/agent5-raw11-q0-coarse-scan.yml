@@ -943,7 +943,7 @@ jobs:
           else
             test -z "$PRIOR_RECOVERY_ARTIFACT"
           fi
-          mapfile -t MODS < <(ROOTS_JSON="$ROOTS_JSON" python -c 'import json,os; print("\\n".join(json.loads(os.environ["ROOTS_JSON"])))')
+          mapfile -t MODS < <(ROOTS_JSON="$ROOTS_JSON" python -c 'import json,os; print("\n".join(json.loads(os.environ["ROOTS_JSON"])))')
           test "${#MODS[@]}" -gt 0
           ROOTS=()
           for mod in "${MODS[@]}"; do ROOTS+=("/tmp/coarse-generated/$mod.lean"); done
@@ -978,7 +978,7 @@ jobs:
               'batch': int(os.environ['BATCH']),
               'root_modules': roots,
               'compile_rc': rc,
-              'complete': not missing and not forbidden,
+              'complete': rc in (0, 124) and not missing and not forbidden,
               'forbidden_axiom_marker': forbidden,
               'missing_roots': missing,
               'dependency_closed_module_count': manifest['module_count'],
@@ -1214,7 +1214,8 @@ jobs:
                   raise SystemExit(f'recovery shard {shard} contains forbidden axiom marker')
               module_names = modules_for(directory)
               expected_roots = roots_for(shard)
-              declared = status.get('root_modules')
+              compile_rc = int(status.get('compile_rc', 0)) if status else 0
+              declared = status.get('root_modules') if compile_rc in (0, 124) else []
               if declared is None:
                   missing_from_status = set(status.get('missing_roots', []))
                   declared = sorted(expected_roots - missing_from_status)
