@@ -561,5 +561,23 @@
       "right": false,
       "boundary": 24
     }
+  },
+  {
+    "id": 54,
+    "index": 6,
+    "table": "1RB1LB_1RC0RB_0LA1LD_---1LE_0LF1RF_1LC1RB",
+    "module": "Agent44Extra54Packed",
+    "namespace": "BB6.Agent44Extra54Packed",
+    "tableName": "table",
+    "bound": null,
+    "prepare": "packed-far",
+    "witness": {
+      "k": 2,
+      "kind": "blk6",
+      "mirror": true,
+      "cap": 1,
+      "depth": 3,
+      "rows": 3449
+    }
   }
 ]

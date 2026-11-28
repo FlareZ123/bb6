@@ -23,7 +23,7 @@ ext.set('1RB1RD1RC0RC0LA0RE1LA1LD0RD0RF---1LC',{module:'Raw11Extra137Coverage',t
 for(const e of require('../agent44-raw11-holdouts/exact-leaf-cuts.json')){
  const k=norm(e.table);
  if(!/^(?:(?:[01][LR][A-F])|---){12}$/.test(k)||k.match(/---/g)?.length!==1||ext.has(k))throw Error('bad exact external cut '+k);
- ext.set(k,{module:e.module,table:e.namespace+'.'+e.tableName,proof:e.namespace+'.cover',bound:e.bound,id:e.id});
+ ext.set(k,{module:e.module,table:e.namespace+'.'+e.tableName,proof:e.namespace+'.cover',bound:e.bound,id:e.id,prepare:e.prepare});
 }
 const known=new Map();
 function add(c){if(known.has(c.table))throw Error('duplicate automaton '+c.table);known.set(c.table,c)}
@@ -39,6 +39,13 @@ const r=search(route.extra[id],{retain:true,cap:400000});
 if(!r.tree)throw Error('incomplete '+id);
 const usedCuts=r.opens.map(t=>ext.get(norm(t))).filter(Boolean);
 for(const e of usedCuts)if(e.id!==undefined&&e.id!==id)throw Error('wrong parent for exact leaf cut');
+const preparations=new Set(usedCuts.map(e=>e.prepare).filter(Boolean));
+for(const prep of preparations){
+ const {execFileSync}=require('node:child_process'),home=path.join(__dirname,'../agent44-raw11-holdouts');
+ if(prep==='packed-far')execFileSync(process.execPath,[path.join(home,'replay_packed_far.cjs'),String(id),outdir],{stdio:'inherit'});
+ else if(prep==='finite-trace')execFileSync('python',[path.join(home,'emit_finite_trace.py'),String(id),outdir],{stdio:'inherit'});
+ else throw Error('unknown exact-cut preparation '+prep);
+}
 const B=Math.max(r.bound,...usedCuts.map(e=>e.bound??0)),a=parse(r.table),f=Math.max(...a.filter(x=>x!=='---').map(x=>x.charCodeAt(2)-64));
 const extendedAutomata=[];
 if(process.env.RAW11_EXTENDED_AUTOMATA==='1'){
