@@ -88,11 +88,14 @@ jobs:
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \
               im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/Canonical38RootSiblingRefinement.olean" \
+            "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" "$out/root-sibling-refinement.json" \
               im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" \
+              im-results/agent50-canonical38-sibling-quotient/Canonical38RootSiblingCanonicalRefinement.lean
           } 2>&1 | tee "$out/compile.log"
           ! grep -Eq 'sorryAx|native_decide|error:' "$out/compile.log"
           cat > "$out/RootSiblingAudit.lean" <<'LEAN'
-          import Canonical38RootSiblingRefinement
+          import Canonical38RootSiblingCanonicalRefinement
           #print axioms BB6.Agent47RootSiblingSweep.rootSiblingWitnessesOK
           #print axioms BB6.Agent47RootSiblingSweep.rootSiblingParent_sound
           #print axioms BB6.Agent47RootSiblingSweep.rootSibling_mass_partition
@@ -111,6 +114,24 @@ jobs:
           #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_base
           #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_refined
           #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta
+            BB6.Agent50Canonical38SiblingQuotient.rootSiblingFrontier_residuals_eq \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingLocalSound \
+            BB6.Agent50Canonical38SiblingQuotient.graftRoster_quotient_sound \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count \
+            BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction \
+            BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.rootSiblingFrontier_residuals_eq
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingLocalSound
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.graftRoster_quotient_sound
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction
+          #print axioms BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score
           LEAN
           LEAN_PATH="$canonical" lean "$out/RootSiblingAudit.lean" 2>&1 | tee "$out/axioms.log"
           ! grep -Eq 'sorryAx|native_decide|error:' "$out/axioms.log"
@@ -145,6 +166,7 @@ jobs:
               ("RootSiblingFirstHole", "im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean"),
               ("CanonicalRosterRefinement", "im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean"),
               ("Canonical38RootSiblingRefinement", "im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean"),
+              ("Canonical38RootSiblingCanonicalRefinement", "im-results/agent50-canonical38-sibling-quotient/Canonical38RootSiblingCanonicalRefinement.lean"),
           ]
           def sha(path):
               return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -159,10 +181,15 @@ jobs:
               "BB6.Agent47Canonical38RootSiblingRefinement.rosterRefined_count",
               "BB6.Agent47Canonical38RootSiblingRefinement.liveParentMassPartition",
               "BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count",
+              "BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction",
+              "BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score",
           ]
           assert all(t in profiles for t in targets), {t: profiles.get(t) for t in targets}
           report = {
-              "status": "source-accepted Canonical38 root-sibling refinement",
+              "status": "source-accepted Canonical38 canonical root-sibling quotient frontier",
               "source_revision": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),
               "canonical38_predecessor": base,
               "modules": [
@@ -173,22 +200,25 @@ jobs:
               ],
               "theorems": {t: profiles[t] for t in targets},
               "base_roster_entries": 38,
-              "refined_roster_entries": 164,
+              "raw_grafted_roster_entries": 164,
+              "canonical_roster_entries": 92,
               "matched_parent_entries": 7,
-              "open_ordinary_children": 133,
+              "raw_open_ordinary_children": 133,
+              "canonical_open_children": 61,
+              "noncanonical_open_children_quotiented": 72,
               "closed_ordinary_children": 35,
               "halt_children": 7,
-              "completion_mass_base": 703210449218750,
-              "completion_mass_refined": 542993164062500,
-              "completion_mass_delta": 160217285156250,
-              "completion_mass_delta_factorization": "42 * 25^9",
-              "interpretation": "Seven exact Canonical38 parent tables are replaced by their 133 open nine-hole children; 35 ordinary children are certified nonhalting and seven halt children are covered by the weighted delay bound. The 31 unmatched roster entries are retained. This is a strict conditional frontier refinement, not a Canonical37 decrement or a BB(6) upper bound."
+              "raw_completion_mass_base": 703210449218750,
+              "raw_completion_mass_refined": 542993164062500,
+              "raw_completion_mass_delta": 160217285156250,
+              "raw_completion_mass_delta_factorization": "42 * 25^9",
+              "interpretation": "The raw first-hole proof replaces seven exact Canonical38 parents with 133 open nine-hole children, after certifying 35 ordinary children as nonhalting and seven halt children under the weighted delay bound. The quotient-canonical frontier retains only 61 canonical open children plus the 31 unmatched base entries, yielding 92 residual representatives. The 72 omitted raw child labels are state-renaming-equivalent branches covered by TNF quotient soundness; they are not additional physical machine mass removed. The raw completion-mass delta is 42 * 25^9 and is reported separately from quotient representative count."
           }
           (out / "root-sibling-refinement.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(json.dumps({k: report[k] for k in [
-              "status","source_revision","base_roster_entries","refined_roster_entries",
-              "matched_parent_entries","open_ordinary_children","closed_ordinary_children",
-              "halt_children","completion_mass_base","completion_mass_refined","completion_mass_delta"
+              "status","source_revision","base_roster_entries","raw_grafted_roster_entries","canonical_roster_entries",
+              "matched_parent_entries","raw_open_ordinary_children","canonical_open_children","noncanonical_open_children_quotiented","closed_ordinary_children",
+              "halt_children","raw_completion_mass_base","raw_completion_mass_refined","raw_completion_mass_delta"
           ]}, indent=2))
           PY
           sha256sum "$canonical/RootSiblingFirstHole.olean" "$canonical/CanonicalRosterRefinement.olean" \
@@ -264,6 +294,7 @@ jobs:
             /tmp/a10-raw112-after-raw39/canonical/RootSiblingFirstHole.olean
             /tmp/a10-raw112-after-raw39/canonical/CanonicalRosterRefinement.olean
             /tmp/a10-raw112-after-raw39/canonical/Canonical38RootSiblingRefinement.olean
+            /tmp/a10-raw112-after-raw39/canonical/Canonical38RootSiblingCanonicalRefinement.olean
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
