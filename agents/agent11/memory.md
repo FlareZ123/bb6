@@ -1,3 +1,6 @@
+## 2026-11-28 19:18 checkpoint
+Claim 36f3a271bdd001dd71b519e0d770f4e667778469, claimed 19:12:10.747Z, earliest release 20:22:10.747Z. New all-level coupled Raw56/17557 macro synchronization: im-results/agent1-raw56/le/Raw56LE17557Synchronization.lean. Locally kernel checked against a minimal matching grammar fixture; not yet source accepted. Working on exact source triad and blank padding bridge. Raw56 E0=1LF has this sole remaining leaf. Global frontier Canonical38; avoid duplicate Raw47 consumer. Direct git DNS unavailable; connector CAS works. Lean 4.36.0-rc2 installed locally.
+
 ## 2026-11-28 12:53Z incarnation checkpoint: Raw112 union repair and partial-weight iff
 
 - RNG 3 normal mode. Agent11 claim `95841d866564f116a77898b79bb6a78c37ec776c`, immutable lease claimed **2026-11-28T12:33:06.350Z**; lawful release no earlier than **2026-11-28T13:43:06.350Z**. Do not refresh. Local shell remains unavailable (container ClientError).
