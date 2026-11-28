@@ -16,12 +16,12 @@ open BB6.Agent50TNFPilot
     choose B0 = 0LA. -/
 def raw0Move : Move := ⟨false, false, 0⟩
 
-def raw0Entry : Config := (knownRun BB6.Agent50TNFPilot.root 1).getD blank
+def raw0Entry : Config := applyMove blank ⟨true, true, (1 : Fin 6)⟩
 
 theorem root_knownRun_one :
     knownRun BB6.Agent50TNFPilot.root 1 = some raw0Entry := by
   simp [raw0Entry, knownRun, knownStep, BB6.Agent50TNFPilot.root,
-    CoverageAdapter.firstOneCylinder, emptyTable, blank, readSlot, applyMove]
+    CoverageAdapter.firstOneCylinder, refine, emptyTable, readSlot, blank]
 
 theorem root_first_hole :
     BB6.Agent50TNFPilot.root (readSlot raw0Entry) = none := by
@@ -34,11 +34,12 @@ theorem raw0_path : RawRootPath raw0 :=
   RawRootPath.step RawRootPath.root root_knownRun_one root_first_hole
 
 /-- The raw0 cylinder reaches A1 after exactly two known steps. -/
-def raw0AfterTwo : Config := (knownRun raw0 2).getD blank
+def raw0AfterTwo : Config := applyMove raw0Entry raw0Move
 
 theorem raw0_knownRun_two : knownRun raw0 2 = some raw0AfterTwo := by
   simp [raw0AfterTwo, knownRun, knownStep, raw0, raw0Move,
-    raw0Entry, BB6.Agent50TNFPilot.root, CoverageAdapter.firstOneCylinder, emptyTable, refine, blank, readSlot]
+    raw0Entry, BB6.Agent50TNFPilot.root, CoverageAdapter.firstOneCylinder,
+    emptyTable, refine, blank, readSlot]
 
 theorem raw0_second_hole : raw0 (readSlot raw0AfterTwo) = none := by
   decide
@@ -57,11 +58,16 @@ def raw0HaltChild : PartialMachine :=
 theorem raw0Child_path (mv : Move) : RawRootPath (raw0Child mv) := by
   exact RawRootPath.step raw0_path raw0_knownRun_two raw0_second_hole
 
+theorem raw0_root :
+    raw0 initialSlot = some (some ⟨true, true, (1 : Fin 6)⟩) := by
+  exact refine_preserves_firstOne BB6.Agent50TNFPilot.root
+    (readSlot raw0Entry) (some raw0Move) root_first_hole
+    firstOneCylinder_root_action
+
 theorem raw0Child_root (mv : Move) :
-    raw0Child mv initialSlot = some (some ⟨true, true, 1⟩) := by
-  simp [raw0Child, raw0, raw0Entry, raw0AfterTwo, refine,
-    knownRun, knownStep, BB6.Agent50TNFPilot.root, CoverageAdapter.firstOneCylinder,
-    emptyTable, blank, readSlot, initialSlot]
+    raw0Child mv initialSlot = some (some ⟨true, true, (1 : Fin 6)⟩) := by
+  exact refine_preserves_firstOne raw0
+    (readSlot raw0AfterTwo) (some mv) raw0_second_hole raw0_root
 
 theorem raw0Child_noAssignedHalt (mv : Move) :
     weightedTNFNoAssignedHalt (raw0Child mv) := by
@@ -95,9 +101,10 @@ def raw0Witness (mv : Move) : ResidualNonhaltWitness :=
 
 theorem raw0WitnessOK (mv : Move) (h : mv ∈ raw0ClosedMoves) :
     residualWitnessOK (raw0Child mv) (raw0Witness mv) = true := by
-  simp [raw0ClosedMoves] at h
-  rcases h with h | h | h | h | h | h | h
-  all_goals subst mv <;> decide
+  have h' : mv = move0RB ∨ mv = move1RB ∨ mv = move0LA ∨
+      mv = move0RA ∨ mv = move1RA ∨ mv = move0LB ∨ mv = move1LB := by
+    simpa [raw0ClosedMoves] using h
+  rcases h' with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 theorem raw0ChildNever (mv : Move) (h : mv ∈ raw0ClosedMoves) :
     ∀ m, compatible (raw0Child mv) m → NeverHalts m :=
@@ -137,7 +144,6 @@ theorem raw0_mass_partition :
     raw0Residuals.length * 25^9 +
       raw0ClosedMoves.length * 25^9 + 25^9 = 25^10 := by
   rw [raw0Residuals_count, raw0ClosedMoves_count]
-  decide
 
 /-- Every completion of raw0 is bounded by 7014 or lies in one of the
     seventeen explicit nine-hole residual cylinders. -/
@@ -147,7 +153,7 @@ theorem raw0Frontier_sound (m : Machine) (hm : compatible raw0 m) :
   rcases RootedFrontier.sound raw0Frontier m hm with hBound |
     ⟨address, q, hopen, hq⟩
   · exact Or.inl hBound
-  · exact Or.inr ⟨(address, q), OpenLeaf.mem_residuals hopen, hq⟩
+  · exact Or.inr ⟨(address, q), by simpa [raw0Residuals] using OpenLeaf.mem_residuals hopen, hq⟩
 
 #print axioms root_knownRun_one
 #print axioms raw0_knownRun_two
