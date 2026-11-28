@@ -1,6 +1,6 @@
 # Sibling 42: even-bank invariant and source proof obligations
 
-The arithmetic system is inductively closed, with a **kernel-checked authentic blank entry** into B(32,1,1) at primitive time 5,985. The missing obligation is the complete positive-time source realization of its step function. No nonhalting Cover is claimed yet.
+The arithmetic system now has a complete original-source Lean proof of nonhalting for every completion of the one-hole sibling-42 table. A kernel-checked blank entry into B(32,1,1) occurs at primitive time 5,985; all 36 terminal branches are source-connected to the arithmetic step function; the encoded step strictly increases p and therefore takes positive time. CI run 46193542654 compiled the exact closure and audited Raw14042Cover.cover. This is a one-hole Cover for 25 completions, not a complete Raw140 parent Cover.
 
 ## Arithmetic closure
 
@@ -24,13 +24,13 @@ The common-table dIter/dEndE/eEven composition is lifted to M42. This directly p
 
 ## Terminal source progress
 
-34 of 36 terminal families have local kernel-checked symbolic source reachability proofs: ten D routes in `Raw14042DTerminals`, ten even C routes and three direct returns in `Raw14042CTerminals` (223ef72a), and ten odd B routes in `Raw14042BTerminals` (e35531fe). General C and B returns are in `Raw14042CGeneral` (c38b824a) and `Raw14042BGeneral` (478ebeda). Local long affine witnesses were split into shorter checked segments; original generated dependency closure CI remains to be completed. The two mixed terminal families B62542 and C35221 now have full depletion proofs, both odd-bank exits, and the complete even C-bank exit (see below). The even B-bank exit and common encoding/positive-time step remain.
+All 36 terminal families are now source-connected to the arithmetic step: ten D routes in `Raw14042DTerminals`, the even C and direct returns in `Raw14042CTerminals`, the odd B routes in `Raw14042BTerminals`, and the mixed B62542/C35221 routes in `Raw14042MixedTerminals`. The previously missing even B exit is `Raw14042MixedExitEvenB.bEvenExit`, consumed by `Raw14042MixedTerminals.b0r5_mod0`. The common `Raw14042TerminalReach.terminal_reach` and `.step_reach` theorems assemble these branches into the arithmetic step function. This complete source closure was compiled in run 46193542654; no terminal branch remains outstanding for sibling 42.
 
 ## A5215 resolved for both even-exponent classes
 
-For p>=24 even, let j=(p-8)/2. [Raw14042AMixedTerminal.lean](Raw14042AMixedTerminal.lean) proves the exact common depletion into BL([],2^(j+6)46 4^(j+3)(644)^floor((j+5)/6)tail(s)), rank(s)=(j+5)%6. [Raw14042MixedOuter.lean](Raw14042MixedOuter.lean) supplies exact framed conversions and repeated pumps. When j is odd, `a5215_mod2` returns B(2p+6,floor((j+5)/6),(j+5)%6). When j is even, [Raw14042AMixedEven.lean](Raw14042AMixedEven.lean) supplies a new 66 boundary sweep, D iteration, two E banks and two consumed 644 triplets; `a5215_mod0` returns B(3p+20,p/4-1,1). Both theorems are source-level Reach M42 results, compiled locally under Lean 4.36.0-rc2 with [propext, Classical.choice, Quot.sound]. The new intermediate sweep theorems require only [propext, Quot.sound]. Commits 7dc9d1bb and 8ed47fed. No Cover reduction claimed.
+For p>=24 even, let j=(p-8)/2. [Raw14042AMixedTerminal.lean](Raw14042AMixedTerminal.lean) proves the exact common depletion into BL([],2^(j+6)46 4^(j+3)(644)^floor((j+5)/6)tail(s)), rank(s)=(j+5)%6. [Raw14042MixedOuter.lean](Raw14042MixedOuter.lean) supplies exact framed conversions and repeated pumps. When j is odd, `a5215_mod2` returns B(2p+6,floor((j+5)/6),(j+5)%6). When j is even, [Raw14042AMixedEven.lean](Raw14042AMixedEven.lean) supplies a new 66 boundary sweep, D iteration, two E banks and two consumed 644 triplets; `a5215_mod0` returns B(3p+20,p/4-1,1). Both theorems are source-level Reach M42 results and are included in the source-accepted sibling-42 Cover below. The new intermediate sweep theorems require only [propext, Quot.sound]. Commits 7dc9d1bb and 8ed47fed. They do not by themselves close the full Raw140 parent.
 
-## Remaining terminal realization
+## Mixed terminal closure
 
 The prior exact local proof `Raw14042ExtraTail.return11` provides
 
@@ -42,6 +42,10 @@ For C35221 p even, the checked mixed D pair gives a=b=p/2+1 after the residual 6
 
 Prior local mixed proof modules: Raw14042Mixed, Raw14042BMixed, Raw14042BMixedEnd, Raw14042Word, Raw14042AWord, Raw14042DMixed. Related dossiers Raw14042Mixed.md, Raw14042BMixed.md, Raw14042Word.md, Raw14042DMixed.md. All large-bank and terminal source paths must be linked to the arithmetic step function before reporting the sibling or parent solved.
 
-## Reproduction and status
+## Source-accepted one-hole Cover
 
-Lean 4.36.0-rc2, original dependency closure from artifact 15220415544, exact literal M42 in Raw140VariantTransfer. Newly compiled Entry, DGeneral and Growth modules have only standard axioms [propext, Classical.choice, Quot.sound] (step_growth needs only propext and Quot.sound). The A5215 modules were locally compiled with the artifact closure plus the original LowLocal and Mixed generators; full current-source CI still pending. Generator fix 744cff7f binds p even when confined to untouched frames; BGeneral exitFront no longer unfolds Reach after introducing the existential witness. Monolithic LowLocal (2.62 MB) exceeded local memory and will be split at theorem boundaries. Reproduce ExtraTailLocal with generate_raw140_42_extratail.py, then compile Raw14042ExtraTail.lean against the Raw14042Bank dependency closure.
+The exact partial table is `FAR.fromCodes [7,21,11,12,15,1,6,18,4,17,3,24]` (one undefined transition, hence 25 compatible completions). `Raw14042Positive.forever` proves the original machine runs forever from blank. `Raw14042Cover.never` transports that fact to every compatible completion, and `Raw14042Cover.cover` packages the result as `Cover (WeightedBound B) p` for every natural B.
+
+Original-source CI run **46193542654** on source revision `a3c34a7db51d301ea11c6ea25385d83c7a9d4318` compiled **112 project modules from one root** with Lean 4.36.0-rc2. Artifact **15282836536**, SHA-256 `7f4c053bfdf000cc5f06917bee12c244b9b732f6ce60c307fd7af9b96dfd81ce`. The exact audited declarations `Raw14042Positive.step_plus`, `.forever`, `Raw14042Cover.table_eq`, `.never`, and `.cover` use only [propext, Classical.choice, Quot.sound]; the audit completed successfully. The table adapter now explicitly imports and qualifies `Raw140VariantTransfer.M42` in `Raw14042Cover.lean`, fixing the previous Cover-root elaboration failure without changing the mathematical theorem.
+
+This discharges one one-hole leaf of the deeper Raw140 three-hole refinement. It does **not** yet establish a complete Cover of the nine-hole Raw140 canonical parent, nor change Canonical38. The existing `cut42Family` target can integrate this Cover with Raw14086 and the 28/39/77/81/88 family and check the resulting 13-leaf frontier; that parent-cut theorem remains pending.

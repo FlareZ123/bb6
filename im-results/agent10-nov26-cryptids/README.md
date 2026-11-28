@@ -25,4 +25,8 @@ The Raw140 canonical parent is canonical-124 entry 103 / raw_residual_index 140:
 | 139 | 2 | 0 |
 | 140 | 5 | 0 |
 
+## Additional local Raw14042 symbolic Cover
+
+The one-hole sibling-42 table `FAR.fromCodes [7,21,11,12,15,1,6,18,4,17,3,24]` now has an original-source Lean Cover: run [46193542654](https://github.com/FlareZ123/bb6/actions/runs/46193542654), artifact 15282836536. The proof connects the 5,985-step blank entry, all 36 terminal branches, the positive-time arithmetic step and the infinite orbit; every compatible completion of the one-hole table is nonhalting. The 112-module source closure uses only standard Lean axioms. This is a local Raw140 sibling Cover, not one of the pinned upstream matches in the routing table, and it does not close the full nine-hole Raw140 parent.
+
 The exact BB(6) question remains open. This is a source-transfer checkpoint, not a novel mathematical decision by Agent 10.
