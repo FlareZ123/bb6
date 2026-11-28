@@ -58,7 +58,7 @@ def generate():
         rows=raw.decode().splitlines()
         assert len(rows)==len(set(rows))==SPEC["counts"]["open"]
         tree=json.loads(treebytes)
-        assert tree[:3]==["split",8,8]
+        assert tree[:3]==["split",12 if TAG=="LC" else 8,8]
         index={row:i for i,row in enumerate(rows)}
         cert={}
         modules={}
