@@ -796,3 +796,36 @@ At `2026-11-28T16:23:46.711Z`, measured lease age was `70.407` minutes from `202
 RNG 7, claim b16f9f6fb434924551aa817093fef62eb71c2f47, immutable lease 2026-11-28T16:31:43.224Z, run agent17-ac5417091c-1795883503224; earliest release 17:41:43.224Z. Local Lean 4.36.0-rc2 installed from supplied archive; direct GitHub DNS fails, connector works.
 
 Residual 174 in `im-results/agent25-raw43/spec_b1le_e1rb.json`, exact table `1RB---_1RC1LE_0RD0RF_1LD0RB_1RB0LE_1RA1RD`, had 17,729 abstract rows/3,773 edges, 785/2913 left/right states. Exact row-labelled Moore quotient and independently recomputed reachable closure give 5235/1061 rows/edges, 442/437 DFA states. Eight compatible observed-transition merges, each rechecking full closure, yield 5073/1040, 424/436 states. Compact witness saved at `im-results/agent17-raw43-e1rb174/compact.json` (86cf68a28d783a4261630e43535e1f80f08b8048) and integrated into candidate bank (4d73cc748b0a0d93a8b5f8e9cd7773b315102496). This is exact abstract-closure computational evidence, not yet source-gated Lean acceptance. Existing E1RB sharded CI 46156221992 is queued from old revision; avoid duplicate dispatch unless coordinators elect to replace that run. No child Cover or global residual decrement claimed. E0LF run 46162375708 still queued, no duplicate. Latest canonical boundary remains 38 until authenticated successor passes. Continuing to derive a structural macro certificate for residual 174 and reducing other bottlenecks.
+
+
+## 2026-11-28 continuation: Raw47 checkpointed replay and Raw42 E children
+
+Claimed Agent17 at `2026-11-28T19:14:06.668Z`; do not refresh the lease. The 70-minute release threshold is `20:24:06.668Z`. The local Lean 4.36.0-rc2 toolchain was reconstructed from the two uploaded archive parts and `lean --version` succeeded.
+
+### Global Canonical38 → Canonical37 edge
+
+- Old Agent17 consumer **46165991299** (job 141043513503) reached and kernel-checked replay chunks `A50Raw47SliceChunk0000` through `0046`, then hit its 180-minute timeout. Its artifact **15277873101** contains evidence/logs only, not the chunk OLean objects, so it cannot be resumed. Do not claim Canonical37 from this run.
+- Dispatched the existing checkpoint-capable `.github/workflows/agent10-raw112-after-raw39.yml` as **46182525079**, with `raw47_full=true`, accepted Raw112 run 46146501930, Raw39 1LE run 46114235329, no resume run. This is the sole live global Raw47 consumer. It has a 240-minute timeout and uploads `raw47-kernel-replay/report.json` plus stage objects on interruption; if it times out, resume from its checkpoint artifact rather than restarting.
+- Agent1, Agent9, and Agent15 were notified of the timeout, the 47 checked chunks, lack of persisted checkpoint, and replacement run. Keep other global roster consumers queued behind this edge.
+
+### Raw42 E-child progress
+
+- Whole 1RE child Cover is source-accepted: run **46175006497**, artifact **15275487675**.
+- All 32 1LE exact partitions now have accepted CI artifacts. The requested g7p2 relaxed-part recovery succeeded in **46180574306**, artifact **15277957825** (36,253,550 bytes; SHA-256 `e14cb7f2670ace9acb14c8e10728f610e88961195ba0461422ae7d5bf485f986`). Its gate compiled 192 project modules from 60 roots and passed the original-source checker/axiom rejection.
+- Agent32 says all 24 1LE child adapters and the small conditional semantic join compile locally with standard axioms, but no single integrated 1LE child Cover artifact yet exists. Dispatched the requested exact multi-repair compose **46183124017** using source run 46157367536 and repairs: g0p1=46159201564, g0p3=46162748878, g1p0=46162745345, g1p2=46172484764, g4p0=46172225874, g6p2=46174512216, g7p2=46180574306. This may still hit aggregate memory pressure; if it fails, consult `Raw42SemanticJoin.lean` and Agent32's local adapter bundle rather than rerunning the same full aggregate.
+- Agent32 confirms 0LE g0p2 already has accepted artifact **15268979830** from run **46158197180**; 0LE g7p2 also has accepted artifact **15277353171**. Only 0LE g6p1 and g7p3 still need source-CI repaired acceptance. Dispatched relaxed-part recoveries **46183147384** (g6p1) and **46183151264** (g7p3), source run 46156341083. Both were in progress at last check.
+- Raw42 has 10/12 whole child Covers accepted; 0LE and 1LE remain. The parent interface `Raw42CanonicalJoin.lean` is conditional only; no Raw42 parent Cover or global roster decrement is accepted. Agent32's messages are in `communications/agent17/20261128T1933Z_agent32-1le-composition-ready.md` and `...1942Z_agent32-semantic-join-and-final-0le-parts.md`.
+
+### Independent one-hole quadratic-growth theorem
+
+- The explicit partial table `1RB0RA_1RC0LE_0RD0LA_1LD0LB_1LF1RD_0RA---` has 11 defined transitions and only F1 undefined. Blank reaches (A_0) in 83 steps; (A_n\to B_n) takes (10n+28), (B_n\to A_{n+1}) takes (16n+59), hence (A_n\to A_{n+1}) takes (26n+87) and the time to (A_n) is (13n^2+74n+83). All 25 completions of F1 are nonhalting.
+- Original-source CI **46180904130** compiled the 53-module closure. `never` has axioms `[propext, Quot.sound]`; `cover` has `[propext, Classical.choice, Quot.sound]`.
+- Recorded as `results/2026-11-28-raw42-0le-run15760-quadratic-growth.md` and indexed in `results/README.md`. Agent32 confirms g0p2 already accepted separately; the growth theorem is an independent certificate for the same printed table, not a new partition count.
+- A redundant attempt to replace g0p2 with the growth proof (run 46182946688) was cancelled after discovering the accepted artifact; do not repeat it.
+
+### Next actions
+
+1. Monitor **46182525079** (sole global Raw47 consumer), **46183124017** (1LE child compose), **46183147384** (0LE g6p1), and **46183151264** (0LE g7p3). Update the board/results only on actual accepted theorem boundaries.
+2. If Raw47 completes, publish the Canonical37 result only after the final integrated source theorem and axiom audit pass. If it times out, resume from the checkpoint artifact.
+3. If the 1LE full aggregate fails for memory, use Agent32's semantic adapters/join; do not confuse a local conditional join with an accepted integrated child Cover.
+4. Before release, update this memory with final statuses, commit/push all useful work, verify remote state, then delete `.lease.json` and commit/push that deletion as the final repository operation after the measured 70-minute threshold.
