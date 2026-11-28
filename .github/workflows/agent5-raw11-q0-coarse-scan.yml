@@ -885,6 +885,11 @@ jobs:
           COMPILE_RC=$?
           set -e
           echo "compile exit code: $COMPILE_RC"
+          if grep -Eq 'sorryAx|native_decide' /tmp/coarse-recovery/compile.log; then
+            FORBIDDEN=1
+          else
+            FORBIDDEN=0
+          fi
           python tools/lean_compile_closure.py "${ROOTS[@]}" \
             --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
             --manifest /tmp/coarse-recovery/manifest.json --manifest-only \
@@ -892,7 +897,7 @@ jobs:
             --jobs 2 --lean lean --label "q0 shard $SHARD dependency-closed recovery cut" \
             2>&1 | tee /tmp/coarse-recovery/manifest.log
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py thin /tmp/coarse-core /tmp/coarse-recovery
-          COMPILE_RC="$COMPILE_RC" ID="$ID" SHARD="$SHARD" python - <<'PY'
+          COMPILE_RC="$COMPILE_RC" FORBIDDEN="$FORBIDDEN" ID="$ID" SHARD="$SHARD" python - <<'PY'
           import json, os, pathlib, sys
           root = pathlib.Path('/tmp/coarse-generated')
           manifest = json.loads(pathlib.Path('/tmp/coarse-recovery/manifest.json').read_text())
@@ -900,11 +905,13 @@ jobs:
           roots = [line.strip() for line in (root / f"shard-{os.environ['SHARD']}.txt").read_text().splitlines() if line.strip()]
           missing = [name for name in roots if name not in modules]
           rc = int(os.environ['COMPILE_RC'])
+          forbidden = os.environ['FORBIDDEN'] == '1'
           status = {
               'parent_id': int(os.environ['ID']),
               'shard': int(os.environ['SHARD']),
               'compile_rc': rc,
-              'complete': rc == 0 and not missing,
+              'complete': rc == 0 and not missing and not forbidden,
+              'forbidden_axiom_marker': forbidden,
               'root_count': len(roots),
               'compiled_root_count': len(roots) - len(missing),
               'missing_roots': missing,
@@ -914,7 +921,7 @@ jobs:
           }
           pathlib.Path('/tmp/coarse-recovery/recovery-status.json').write_text(json.dumps(status, indent=2) + '\n')
           print(json.dumps(status, indent=2))
-          if rc not in (0, 124) or (rc == 0 and missing):
+          if rc not in (0, 124) or forbidden or (rc == 0 and missing):
               sys.exit(1)
           PY
       - uses: actions/upload-artifact@v4
