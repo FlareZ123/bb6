@@ -85,7 +85,7 @@ C1=2 and C1=6 have fully checked child Covers (artifacts
 15260522869, 15260548085). The source-accepted `D1NineFour.cover`
 leaves **[16,17,18,19]**. Three of these four have independently
 accepted whole-child certificates in the D9 rest bank (C16,C18,C19).
-The final C17 child has now compiled in full locally (121,579 terminal TNF leaves, 507 bank modules and 150 grouped tree modules), with the standard axiom audit. See [D9 pipeline](d9-pipeline/README.md). All six exact C1 child Covers are now established. Whole-parent composition is the next distinct integration step.
+The final C17 child has now compiled in full locally (121,579 terminal TNF leaves, 507 bank modules and 150 grouped tree modules), with the standard axiom audit. See [D9 pipeline](d9-pipeline/README.md). All six exact C1 child Covers are now established and [D1D9Parent.lean](d9-pipeline/D1D9Parent.lean) locally compiles the complete D0=9 parent at weighted 3000, standard axioms only.
 
 The exact **102-grandchild** conditional reduction for `B≥14` was
 accepted at [CI 46138720868](https://github.com/FlareZ123/bb6/actions/runs/46138720868).
@@ -100,13 +100,13 @@ artifact 15264817299). The exhaustive remaining 96-machine list and
 source theorem are in `D1SecondLevel96.lean` and
 `D1SecondLevel96Bound.lean`. The additional 88-residual
 `D1SecondLevel88OfParents.lean` is **conditional on both D8 and
-D9 full-parent Covers**; the D8 dependency is locally discharged; the six D9 children are individually checked and whole-parent composition is in progress.
+D9 full-parent Covers**; both D8 and D9 full-parent dependencies have now compiled locally. The 85-residual composition additionally consumes three D6 children; its final monolithic import is in progress.
 
 The exact certificate bank is reproducible from [late-source.tar.xz.b64](late-source.tar.xz.b64), containing the untrusted generator and two fixed witness manifests. Extract with `base64 -d late-source.tar.xz.b64 | tar -xJf -`. In the accepted normalized artifact 15093190882 build directory, run `python certify_late.py --roots lateRoots.tsv --children lateChildren.tsv`, then `LEAN_PATH=. lean -o D1Late.olean D1Late.lean`. The generated module SHA-256 is 138dfdbc02d63f28ac39d44d9ec19f7d2baecfaab646be83990f0c40b3c05cf3. Local Lean 4.36.0-rc2 checked `BB6.Agent6D1Late.allLate` with only propext, Classical.choice, Quot.sound. The `tables` list is an exact list of the 85 partial-machine roots, not a statement about the complete census partition.
 
 The formerly multi-hole table [7,24,11,24,14,16,8,13,20,1,23,3] first queries B1 at 295 ordinary moves. Its 24 ordinary children partition into four last-hole arrivals at 296 or 297, six translated cycles, and 14 ngram certificates (13 width-2 and one width-5). The exact source `zipCheck` checks the split, every child's table identity, the weighted halt allowance, and the leaf certificate. It needs no remaining hypotheses. Ngram certificates use a compact trie constructor from sorted row keys, with every closure equality reduced by the kernel. No new axiom or trusted discovery algorithm.
 
-The late D0=8 set is 28 hole cases (including this two-hole parent) and 16 cycles; D0=9 has 20 last-hole cases and 21 cycles. The maximum checked arrival is 2782. The unresolved proof edge is full census certificate transport: 4225 ngram and 3102 block candidates for D0=8; 1688 ngram and 2134 block candidates for D0=9, besides the original 250-step census leaves. No parent or global roster cut claimed.
+The late D0=8 set is 28 hole cases (including this two-hole parent) and 16 cycles; D0=9 has 20 last-hole cases and 21 cycles. The maximum checked arrival is 2782. The full census certificate transports for D0=8 and D0=9 are now locally complete, as above; the global normalized root and canonical roster remain open.
 
 D0=6/C1=4, 6 and 9 now have complete locally kernel-checked Covers at weighted 3000 (352,135 terminal TNF leaves total). The exact 100-obligation residual interface and the factored 86-obligation interface (assuming the earlier D8 and five D9 child proofs) compile. Both remaining two-hole late first-query leaves have exact local Lean Covers at weighted 20,000. See the [D0=6 child closure dossier](d6-pipeline/README.md). Seven D0=6 child tree integrations remain outstanding; the 96-residual CI-accepted interface is unchanged. D0=2 has source-checked Covers for all eleven former stage-2 open leaves.
 

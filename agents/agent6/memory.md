@@ -1,3 +1,7 @@
+## 2026-11-28T23:11Z — D9 whole-parent closure
+
+D1D9Parent.lean compiles complete original-table D0=9 weighted Cover at B=3000, standard axioms only. Exact source and dependency artifacts in D9 dossier. D8All also recompiled. The monolithic 85-residual composition is running; factored backup has only the two independently checked whole-parent and three D6 child hypotheses. All six D9 child certificates are independently checked. No fresh CI source gate. Lease release threshold 23:22:21.451Z.
+
 ## 2026-11-28T23:10Z — final D9 C17 child closed
 
 D9C17.cover at B=3000 fully kernel compiled at 23:07 UTC; 121579 leaves, 507 bank modules, 150 groups, final parent, standard axioms. Prior OOM banks repaired by active-mask checks; Direct packed checker used in tree groups. Exact reproducibility hashes in d9-pipeline README; manual workflow updated to compile Direct adapters. All six D9 children checked, D8 whole-parent recompiled; D9 parent and 85-residual composition running. Not fresh CI source acceptance. Lease threshold unchanged 23:22:21.451Z.
