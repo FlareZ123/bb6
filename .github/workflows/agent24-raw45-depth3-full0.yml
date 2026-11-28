@@ -42,6 +42,7 @@ on:
           - depth2-m
           - depth2-n
           - depth2-o
+          - depth1-rc
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -89,6 +90,15 @@ jobs:
             residual15) TARGET="im-results/agent24-raw45/Raw45Depth3FullResidual15.lean" ;;
             parent124) TARGET="im-results/agent24-raw45/Raw45Depth2Parent124.lean" ;;
             connections) TARGET="im-results/agent24-raw45/Raw45Depth2Connections.lean" ;;
+            depth1-rc)
+              GEN="im-results/agent24-raw45/generate_depth2_synth.py"
+              OUT="im-results/agent24-raw45/generated"
+              for K in i j l m; do python "$GEN" "$K" "$OUT"; done
+              TARGET="im-results/agent24-raw45/Raw45D1RC.lean"
+              NS="BB6.Agent24Raw45D1RC"
+              AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "BB6.Agent24Raw45SwapWeighted.swapCover")
+              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0RC" --theorem "$NS.cover" --parent-table "1RB---_1RC0RC_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth1-rc" --provenance-input "$GEN")
+              ;;
             depth2-*)
               KEY="${{ inputs.target }}"
               KEY="${KEY#depth2-}"
@@ -135,7 +145,7 @@ jobs:
           python tools/lean_compile_closure.py --workdir /tmp/agent24-d3-full0 --jobs 4 "${EXTRA_ARGS[@]}" "$TARGET" 2>&1 | tee /tmp/agent24-d3-full0.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/agent24-d3-full0.log "${AXIOM_TARGETS[@]}"
       - name: Preserve generated proof closure
-        if: always() && startsWith(inputs.target, 'depth2-')
+        if: always() && (startsWith(inputs.target, 'depth2-') || startsWith(inputs.target, 'depth1-'))
         uses: actions/upload-artifact@v4
         with:
           name: raw45-${{ inputs.target }}
