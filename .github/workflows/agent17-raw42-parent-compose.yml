@@ -89,6 +89,7 @@ jobs:
             --theorem BB6.Agent17Raw42AcceptedParent.cover_100006 \
             --parent-table '1RB---_1RC---_0RD---_1LD0LB_------_------' \
             --weighted-bound 100006 \
+            --override FastBiDFA=im-results/agent32-raw42/FastBiDFA.lean \
             im-results/agent32-raw42/Raw42AcceptedParent.lean \
             | tee /tmp/raw42-parent/audit.log
           ! grep -Eq 'sorryAx|native_decide' /tmp/raw42-parent/audit.log
