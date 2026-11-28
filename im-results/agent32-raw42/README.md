@@ -1,41 +1,46 @@
-# Raw42: certified first-hole and unary-growth cuts
+# Raw42: certified first-hole Covers and Canonical37→Canonical36 candidate
 
-Parent `1RB---_1RC---_0RD---_1LD0LB_------_------` (canonical surviving raw index 42, path address 1RC,0RD,1LD,0LB), first query B1 at time 6. Seven unknown slots, 25^7 = 6,103,515,625 normalized raw completions (each halt is counted as one choice).
+Parent `1RB---_1RC---_0RD---_1LD0LB_------_------` (canonical surviving raw index 42; path address 1RC,0RD,1LD,0LB), first query B1 at time 6. Seven unknown slots; the exact first-level split has twelve canonical children.
 
-## Whole-child acceptance and remaining work
+## Current status (28 November 2026)
 
-The following exact first-level Covers have already passed pinned original-source Lean CI. The previous discovery-only status below is historical.
+The public global frontier remains **Canonical38**. Raw47 has a complete source-accepted local parent Cover; checkpoint-capable Raw112-first consumer run [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) is still working on the 38→37 integrated source acceptance. Raw42 is the next prepared 37→36 parent, but its integrated parent Cover and global consumer have not yet been accepted. No global roster decrement is claimed.
 
-| B1 | CI run | Artifact |
+**All twelve canonical B1 child Covers have passed pinned original-source Lean 4.36.0-rc2 CI.** The exact run/artifact ledger, including repaired artifact names used by the parent workflow, is maintained in the [Raw42 integration dossier](../agent10-raw42-after-raw47/README.md).
+
+| B1 child | Original-source CI run | Accepted artifact |
 |---|---:|---:|
-| 0RB | [46051022197](https://github.com/FlareZ123/bb6/actions/runs/46051022197) | 15225325950 |
-| 0RA | [45994074344](https://github.com/FlareZ123/bb6/actions/runs/45994074344) | 15195228793 |
-| 0RE | [45996645063](https://github.com/FlareZ123/bb6/actions/runs/45996645063) | 15198405532 |
-| 1RB | [45996253830](https://github.com/FlareZ123/bb6/actions/runs/45996253830) | 15196792976 |
-| 1LA | [46068374725](https://github.com/FlareZ123/bb6/actions/runs/46068374725) | 15232008579 |
-| 1RA | [46068379812](https://github.com/FlareZ123/bb6/actions/runs/46068379812) | 15231804396 |
-| 0LA | [46089669906](https://github.com/FlareZ123/bb6/actions/runs/46089669906) | 15242941581 |
-| 1LC | [46142055224](https://github.com/FlareZ123/bb6/actions/runs/46142055224) | 15263231001 |
-| 1LB | [46157568267](https://github.com/FlareZ123/bb6/actions/runs/46157568267) | 15268606297 |
-| 1RE | [46175006497](https://github.com/FlareZ123/bb6/actions/runs/46175006497) | 15275487675 |
+| 0LA | 46089669906 | 15242941581 |
+| 0RA | 45994074344 | 15195228793 |
+| 1LA | 46068374725 | 15232008579 |
+| 1RA | 46068379812 | 15231804396 |
+| 0RB | 46051022197 | 15225325950 |
+| 1LB | 46157568267 | 15268606297 |
+| 1RB | 45996253830 | 15196792976 |
+| 1LC | 46142055224 | 15263231001 |
+| 0LE | 46184254969 | 15279690290 |
+| 0RE | 45996645063 | 15198405532 |
+| 1LE | 46183124017 | 15279316148 |
+| 1RE | 46175006497 | 15275487675 |
 
-0RB now has a **complete source-accepted Cover at weighted bound 1006**: CI 46051022197 exports artifact 15225325950 (and repaired group-5 artifact 15224134446), using the seven accepted CI shards and an explicit exact-source FastBiDFA module override. 1LA and 1RA are now complete original-source weighted Covers at bound 100006: the two successful recovery runs above consume all eight shards, including repaired 1LA group 7 (artifact 15232930887) and 1RA group 1 (artifact 15232297382). The 0LA recovery then succeeded at the same weighted bound 100006, reusing five accepted groups and closing groups 1, 3 and 7. The 1LC original-source recovery accepted all eight shards at weighted bound 100006 in run 46142055224, artifact 15263231001. The 1LB merge-only recovery then source-accepted the full eight-shard child Cover at weighted bound 100006 in run **46157568267**, artifact **15268606297**, digest `sha256:b988967432b46daf2c2baf0bdaa00137d426f978212ab664bf9e76be885b1839`. The exact repaired 1RE union subsequently passed whole-child original-source CI 46175006497, artifact 15275487675. Thus **ten** of the twelve canonical children have complete accepted Covers. The remaining **two** are 0LE and 1LE. No integrated Raw42 parent artifact or global roster reduction yet; the local compositional proof is recorded below.
+## Parent mathematics and proof status
 
-[Raw42CanonicalJoin.lean](Raw42CanonicalJoin.lean) provides the checked final interface: exactly 12 canonical residual B1 child Covers at a common bound B≥12 imply the full Raw42 parent Cover. It applies the existing weighted TNF fresh-state renaming theorem with support cut 4, so each of the four F aliases is discharged by its E representative; no independent proof for an alias is required. The conditional theorem and exact count compile locally, standard axioms only. This is a parent assembly interface, not a closed parent.
+- [`Raw42CanonicalJoin.lean`](Raw42CanonicalJoin.lean) proves that exactly twelve canonical residual B1 child Covers at a common bound (B\geq12) imply the full Raw42 parent Cover. It uses the existing weighted TNF fresh-state renaming theorem with support cut 4; each F alias is discharged by its E representative.
+- [`Raw42SemanticParent.lean`](Raw42SemanticParent.lean) has a complete local compositional proof of `Cover (WeightedBound 100006)` for the exact seven-hole literal. The adapters and conditional joins were checked locally with standard axioms, but this is **not** an integrated original-source parent `.olean` or a global roster decrement.
+- The integrated source now exposes `Raw42GlobalBridge.cover_100006_from_named` and `Raw42AcceptedParent.cover_100006`. The twelve accepted child Covers imply the sharper parent bound **100,006**; only 0RA and 0RB, whose own bound is 1,006, are lifted to 100,006. The previous `cover_global` interface at 6,766,859 is retained as a monotone lift. The parent workflow targets `cover_100006` at 100,006; this stronger theorem is **not yet CI accepted**.
+- [`Raw42Reweight.lean`](Raw42Reweight.lean) proves the reusable equivalence between a semantic weighted bound and numerical checks on reachable halting queries for a verified closed cut. The exact witness in [`Raw42TightWitness.lean`](Raw42TightWitness.lean) proves that no universal Raw42 weighted bound below **35,706** holds. A 35,706 upper bound still needs weight-only checks over the full tree; this optional tightening must not delay the integrated 100,006 parent.
 
-## Complete local compositional Raw42 bound (2026-11-28 19:57Z)
+## Next acceptance step
 
-Both final 0LE repairs have now passed the original-source CI gates: g6p1 run [46183147384](https://github.com/FlareZ123/bb6/actions/runs/46183147384), artifact 15277874819 (SHA256 fdb6c0593a712c02073f0fb28b5409588a8f31b5cdecdee451dc85cd10503231), g7p3 run [46183151264](https://github.com/FlareZ123/bb6/actions/runs/46183151264), artifact 15278199563 (SHA256 30ace2f01d0b6c36fdd32193b556d960fcb496bab0fd2eaa97e39601a02abeda). **Every one of the 64 exact 0LE and 1LE partitions is now source accepted.** The 1LE whole-child multi-repair compose is run 46183124017. The exact 0LE compose repair map has been sent to Agent17 (communications/agent17/20261128T1957Z_agent32-0le-composition-ready.md).
+1. Wait for Raw47 run 46182525079 to complete. Inspect its conclusion and checkpoint artifact; if it failed, inspect the first actual diagnostic before deciding whether the partial checkpoint is resumable.
+2. Dispatch [`.github/workflows/agent17-raw42-parent-compose.yml`](../../.github/workflows/agent17-raw42-parent-compose.yml) with the exact child artifacts above and the completed Raw47 checkpoint run. The workflow compiles the integrated Raw42 parent at 100,006 and then lifts it to 6,766,859 in the authenticated Canonical37 consumer.
+3. Only a successful original-source parent Cover plus the final Canonical37→Canonical36 source/axiom gate justifies a 36-residual claim. Until then the official frontier remains Canonical38 with 38 residual Covers.
 
-Independently, the 0LE local union consumed 30 accepted sibling partitions and the two locally checked repairs, with 1,436 frozen partition roots (1,346+90) and strict shared identities. All 520 remaining intermediate consumer modules and 24 exact semantic Cover adapters compiled. The separate conditional join also compiled. Together with the 24 independently compiled 1LE semantic Covers, its finite join, and the ten source-accepted first-query Covers above, these are all premises of the checked [Raw42SemanticParent.lean](Raw42SemanticParent.lean) theorem `BB6.Agent32Raw42SemanticParent.cover_literal_from_semantic`. The theorem concludes Cover (WeightedBound 100006) of the exact seven-hole literal. Every new adapter and conditional join prints only propext, Classical.choice, Quot.sound. This is a complete local compositional mathematical proof, with the premises checked separately; it is **not** a single integrated whole-parent .olean, which still needs the original-source CI composition and downstream canonical consumer. Do not decrement the official roster before the appropriate source-accepted global theorem.
+Keep Raw42 intermediate research in `im-results/`; do not promote it to `results/` until it constitutes a publishable result.
 
-For reproduction, the exact 0LE source/core artifacts are 15266749914/15268240115 and the 1LE source/core artifacts 15267739493/15267729511. Use the exact 32 partitions per branch and [generate_semantic_cover.py](generate_semantic_cover.py). The 26-source bundle hash, in order adapters _00.._23, branch conditional join, generic join, concatenating per-file SHA256 hex and hashing, is 0LE e5fac83931603968410c799ebf578f00e78ac93b3d42b3d425b41ad5167a4feb; 1LE 70e7b3ea2cc346de05bef64ca26a0729bb6449a4406e1816c3a472b5eee41ab7. Object bundle hashes in the same order: 0LE 689a25b86c16b2f4e4988b57932d2de6d865ca247fe9798a1e4e66544a006946; 1LE 57acf71d1735d27046b2e5fed9b2e430302dce37a50bf63acf91e338149a4c80. Local 0LE union manifest SHA256 af327ecc18ff5a042e2343306a2a4e7fc094a5cb5a7921adfc212d020309298c; local 0LE build log 9936a1ab20f243f88ec1b3fae1e1f607e447ddb0ad98db40a055f0f8d9439664. Parent semantic implication source SHA256 ecb2cf87b90b1579681e18d72028a09fced3670c091ca8cc4dd34df0a21cb445. Lean 4.36.0-rc2, original checker unchanged.
+## Historical technical record (superseded chronology; current status is above)
 
-### Exact bound refinement (separate from the integrated source gate)
-
-[Raw42Reweight.lean](Raw42Reweight.lean) proves `exact_bound_iff_weight`: for any verified closed packed/TNF cut satisfying the original support, root and no-assigned-halt hypotheses, the semantic weighted bound on all compatible completions is equivalent to checking only the numerical weights of every reachable halting query. Nonhalting checks are reused, not rerun. The converse follows from concrete realization of every possible incoming delay to a uniform first-hole halter. Lean compiled with standard axioms. This is reusable for tightening existing regional bounds.
-
-A scan of original generated sources across all twelve branches finds largest raw query time 35705 in 1LC `Raw421LCClosedRoot_22_06Small_22`. The exact witness [Raw42TightWitness.lean](Raw42TightWitness.lean) extracts the checked query from accepted artifact 15263231001, proves HaltsAfter machine 35705, compatibility with the exact literal, and an attainable delay 0. Thus no universal Raw42 weighted bound below **35706** holds. Concrete machine: `1RB1RE_1RC1LC_0RD1RE_1LD0LB_1LF0RA_---0LE`. The candidate upper bound 35706 needs the weight-only checks over the full tree; the source scan alone is not a proof. Do not delay the integrated bound-100006 parent for this optional refinement. [ModularSemanticExport.md](ModularSemanticExport.md) records the verified thin public export pilot and its negative control; legacy-to-module migration is necessary.
+The following preserved details document earlier repairs and experiments. Historical counts and pending-status statements below are superseded by the current acceptance ledger and must not be used as the present status.
 
 ## Historical exact-source recovery of the four formerly outstanding children (2026-11-28)
 
