@@ -29,4 +29,8 @@ The Raw140 canonical parent is canonical-124 entry 103 / raw_residual_index 140:
 
 The one-hole sibling-42 table `FAR.fromCodes [7,21,11,12,15,1,6,18,4,17,3,24]` now has an original-source Lean Cover: run [46193542654](https://github.com/FlareZ123/bb6/actions/runs/46193542654), artifact 15282836536. The proof connects the 5,985-step blank entry, all 36 terminal branches, the positive-time arithmetic step and the infinite orbit; every compatible completion of the one-hole table is nonhalting. The 112-module source closure uses only standard Lean axioms. This is a local Raw140 sibling Cover, not one of the pinned upstream matches in the routing table, and it does not close the full nine-hole Raw140 parent.
 
+## Source-accepted Raw140 three-hole refinement
+
+The stronger parent-level refinement is already source-accepted in run [46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347), artifact 15260398094 (SHA-256 `0f27ca1194296474a22db03e3581c7ef9f1b9e02e9a4713bcac849a52e5d581d`). The original-source Lean closure compiled 212 project modules and proved `BB6.Agent10Raw140ThreeHole.remaining_count` and `.cover` with **12** exact one-hole residuals, auditing Raw14036, Raw14086, Raw14042 and siblings 28/39/77/81/88 with only standard axioms. Run [46193542654](https://github.com/FlareZ123/bb6/actions/runs/46193542654) separately revalidates the current Raw14042 Cover source. This is a three-hole subparent refinement, not a complete Cover of the nine-hole Raw140 parent; the root cut still has 807 proposed residuals and Canonical38 is unchanged.
+
 The exact BB(6) question remains open. This is a source-transfer checkpoint, not a novel mathematical decision by Agent 10.
