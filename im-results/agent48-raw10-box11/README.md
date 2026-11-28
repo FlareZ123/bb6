@@ -4,7 +4,16 @@ The exact source domain is matched by [Box11Core.lean](Box11Core.lean), checked 
 
 Fixed codes: [8,25,11,25,17,13,11,25,25,25,25,25], with holes denoted by 25. B1 has the 20 values [0,1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24]; E0 has 11 values [0,2,3,4,12,18,20,21,22,23,24]. All other holes have 25 choices. Total mass 20*11*25^5 = 2,148,437,500.
 
-**Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed.
+**Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed as whole branches, but the E0=3 branch now has two unconditional source-connected subrectangle theorems (see below).
+
+## E0=3: exact two-sided sweep and halt subrectangles
+
+The earlier sibling's E0=3 ray uses B1=11, which is excluded from Box11; its lift certifies none of this branch. [Box11E3B2.lean](Box11E3B2.lean) instead closes two allowed B1 choices, each with five arbitrary holes and mass 25^5 = 9,765,625.
+
+- B1=2: the original table `[8,25,11,2,17,13,11,25,3,25,25,25]` reaches state A with empty left/current list and right word `(10)^2 1` after six ordinary moves. For every n ≥ 1 the complete alternating two-sided sweep sends `A([], (10)^n 1)` to `A([], (10)^(n+3) 1)` in exactly 4n+10 moves. The proof composes arbitrary-tail two-step sweeps and explicit turns, so no free slot is queried. Starting with n=2 gives n=3k+2 and positive costs 12k+18 for all k. The authentic blank-root theorem `source_never` and all-B `source_weighted` apply to every compatible original source completion.
+- B1=0: a halt query occurs after seven ordinary moves; `source_b1halt` proves weighted bound 13.
+
+Both source-index adapters and the growth/never proof passed Lean 4.36.0-rc2 locally against the exact accepted Box6 artifact 15158192432 and Box12 common artifact 15250836225 (SHA-256 values recorded in the [recovery script](../agent48-raw10-box12/recover-join.py)). The new source blob is `9c4cc73086c692f4c0be2f26627c3eca0b777679`. The growth and nonhalting theorem depend only on propext and Quot.sound; weighted theorems additionally use Classical.choice. There is no hosted acceptance of this new module yet. These are disjoint new source-connected local proofs, not a complete E0=3 or Box11 bound.
 
 ## Certificate lifting from the complete Box12 sibling
 
@@ -29,6 +38,6 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The computed complement has mass 1,282,412,950, about 59.7% of Box11. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The two E0=3 subrectangles above are disjoint from that complement and add 19,531,250 certified tables. Combining this arithmetic census with the new proofs would leave 846,493,300 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
