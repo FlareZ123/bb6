@@ -148,3 +148,8 @@ if __name__=='__main__':
     assert write_proof(478,'1RB1LE_1RC1RB_0RD0RA_1LD1LC_1LA0LF_---1LB',43,Cfg(1,mk(fixed('01111111'),repeat('11'),fixed('01'),repeat('1')),()),out/'Raw48Counter0RA478.lean')
     assert write_proof(33,'1RB0LE_1RC0LF_0RD0RA_1LD1LC_1LA1RE_---1LB',231,Cfg(4,(),mk(fixed('010111111'),repeat('11'),fixed('0110'),repeat('0'),fixed('1101100'))),out/'Raw48Counter0RA33.lean')
     assert write_proof(410,'1RB1LA_1RC1RE_0RD0LA_1LD1LC_0RF1RD_---1RE',44,Cfg(0,(),mk(fixed('111111'),repeat('11'),fixed('01'),repeat('1'))),out/'Raw48Counter0LA410.lean')
+    assert write_proof('0RE123','1RB1LE_1RC1RB_0RD0RE_1LD1LC_---0LF_1LA1LF',31,Cfg(0,(),mk(fixed('111'),repeat('1'),fixed('01100'),repeat('0'))),out/'Raw48Counter0RE123.lean')
+    assert write_proof('0LE36','1RB0RE_1RC---_0RD0LE_1LD1LC_0LF1RF_0RA0LE',20,Cfg(3,mk(fixed('001101'),repeat('001'),fixed('00110'),repeat('10')),()),out/'Raw48Counter0LE36.lean')
+    assert write_proof('1LA410','1RB1LE_1RC0RC_0RD1LA_1LD1LC_---0LF_0RF1RB',42,Cfg(2,mk(fixed('0011111'),repeat('1'),fixed('00'),repeat('0')),()),out/'Raw48Counter1LA410.lean')
+    assert write_proof('1RA17','1RB0LC_1RC0LE_0RD1RA_1LD1LC_---0LF_0RF1LB',51,Cfg(3,mk(fixed('001111111111'),repeat('111'),fixed('00'),repeat('0')),()),out/'Raw48Counter1RA17.lean')
+    assert write_proof('0LE108','1RB---_1RC0RF_0RD0LE_1LD1LC_0LF1LE_1RA0LE',52,Cfg(5,(),mk(fixed('010010'),repeat('010'),fixed('00100'),repeat('0'),fixed('11'))),out/'Raw48Counter0LE108.lean')
