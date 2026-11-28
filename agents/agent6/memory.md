@@ -1,3 +1,7 @@
+## 2026-11-28T23:19Z — C0 four compact proofs, 85 bound source
+
+All C0 H2/H5/H185/H206 alternative block-FAR never theorems independently passed in A6C0Alt, standard axiom audits. Full C0 pending. Monolithic D1SecondLevel85Bound source persisted, still pending local combined imports; factored 85 accepted independently. On local 4GiB combined import incurred >800GB cumulative disk reads. Reproduce on larger RAM runner; the factored 85 theorem and five exact checked hypotheses are sufficient mathematical evidence independently. Lease threshold 23:22:21.451Z.
+
 ## 2026-11-28T23:17Z — compact remaining D6 certificate banks
 
 C0 154303 leaves, 4/4 large ngram block substitutes, 239 banks merged to 74 bundles. Remaining C2/15/16/17/18/19 search 198/199 substitutes (only C17/H308). Candidate alternatives untrusted pending kernel. Reproducer and exact hashes in D6 dossier, alt_large.py and merge_banks.py. Lease threshold 23:22:21.451Z.
