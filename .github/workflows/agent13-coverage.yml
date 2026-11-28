@@ -2222,8 +2222,8 @@ jobs:
         if: inputs.target == 'weighted-tnf-f412-drift-triple'
         run: |
           set -euo pipefail
-          python tools/lean_compile_closure.py --workdir /tmp/a26-f412-drift-triple --jobs 4 im-results/agent26-proof-witness/F412Drift.lean im-results/agent26-proof-witness/F412TripleSweep.lean | tee /tmp/a26-f412-drift-triple.log
-          python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-drift-triple.log BB6.Agent26F412Drift.entry BB6.Agent26F412Drift.growth BB6.Agent26F412Drift.never BB6.Agent26F412Drift.cover BB6.Agent26F412TripleSweep.entrySlow BB6.Agent26F412TripleSweep.entryFast BB6.Agent26F412TripleSweep.growth BB6.Agent26F412TripleSweep.never BB6.Agent26F412TripleSweep.cover
+          python tools/lean_compile_closure.py --workdir /tmp/a26-f412-drift-triple --jobs 4 im-results/agent26-proof-witness/F412Drift.lean im-results/agent26-proof-witness/F412TripleSweep.lean im-results/agent26-proof-witness/F412ThreePhase.lean | tee /tmp/a26-f412-drift-triple.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-drift-triple.log BB6.Agent26F412Drift.entry BB6.Agent26F412Drift.growth BB6.Agent26F412Drift.never BB6.Agent26F412Drift.cover BB6.Agent26F412TripleSweep.entrySlow BB6.Agent26F412TripleSweep.entryFast BB6.Agent26F412TripleSweep.growth BB6.Agent26F412TripleSweep.never BB6.Agent26F412TripleSweep.cover BB6.Agent26F412ThreePhase.entry BB6.Agent26F412ThreePhase.phase0 BB6.Agent26F412ThreePhase.phase1 BB6.Agent26F412ThreePhase.phase2 BB6.Agent26F412ThreePhase.growth BB6.Agent26F412ThreePhase.never BB6.Agent26F412ThreePhase.cover
       - name: F412 two alternating-sweep nonhalters
         if: inputs.target == 'weighted-tnf-f412-alternating-sweep'
         run: |

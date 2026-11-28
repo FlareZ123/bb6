@@ -94,8 +94,7 @@ theorem never (slow : Bool) (m : Machine) (hm : compatible (p slow) m) :
       (fun n => 24*(n+1)+89) entryFast _ _ m hm
     · intro n; omega
     · intro n
-      have h := growth false (n+1)
-      simpa only [rCost,lCost,tCost,fCost,Nat.reduceAdd,Nat.reduceMul] using h
+      exact growth false (n+1)
   · apply never_of_growth (p true) (C true) 168
       (fun n => 30*n+167) entrySlow _ _ m hm
     · intro n; omega
