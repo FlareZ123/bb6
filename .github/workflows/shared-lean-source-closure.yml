@@ -107,7 +107,7 @@ jobs:
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LCBase.lean|im-results/agent19-raw40-cut/Raw40A1LC.lean|im-results/agent19-raw40-cut/Raw40A1LC1RAExact.lean|im-results/agent42-raw40-crossing-splice/Raw40SevenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyCount.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyRefinement.lean) ;;
+              im-results/agent19-raw40-cut/Raw40A1LCBase.lean|im-results/agent19-raw40-cut/Raw40A1LC.lean|im-results/agent19-raw40-cut/Raw40A1LC1RAExact.lean|im-results/agent42-raw40-crossing-splice/Raw40SevenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyCount.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean) ;;
               *) exit 1 ;;
             esac
             test -f im-results/agent19-raw40-cut/Raw40C1LC1RAAll.lean
@@ -326,7 +326,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$PROOF_ROOT" in
-            */Raw40A1LC.lean|*/Raw40SevenFamilyRefinement.lean|*/Raw40TenFamilyRefinement.lean)
+            */Raw40A1LC.lean|*/Raw40SevenFamilyRefinement.lean|*/Raw40TenFamilyRefinement.lean|*/Raw40TenFamilyE0Refinement.lean)
               cd im-results/agent19-raw40-cut
               python3 emit_parametric.py > Raw40A1LC1RBParametric.lean
               for child in 0LC 0RC 1LB 1RC 1LE 0LE 0RD 1LC 1RD 0RE 1RB 1RE; do
@@ -339,7 +339,7 @@ jobs:
           esac
 
       - name: Rebuild frozen E0 child proofs
-        if: inputs.preparation_profile == 'raw40-e0-child'
+        if: ${{ inputs.preparation_profile == 'raw40-e0-child' || (inputs.preparation_profile == 'raw40-a1lc-parent' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
         run: |
@@ -353,7 +353,7 @@ jobs:
             */Raw40A0LEE00RFExact.lean) python3 prepare_e0rf_recipe.py; python3 prepare_e0_child.py 0LE 0RF ;;
             */Raw40A0LEE01REExact.lean) python3 prepare_e0re_recipe.py; python3 prepare_e0_child.py 0LE 1RE ;;
             */Raw40A0LEE01RBExact.lean) python3 prepare_e01rb_recipe.py; python3 prepare_e0_child.py 0LE 1RB ;;
-            */Raw40E0Four.lean)
+            */Raw40E0Four.lean|*/Raw40TenFamilyE0Refinement.lean)
               python3 prepare_a1le_e0.py
               python3 prepare_e0_child.py 0LE 0RE
               python3 prepare_e0_child.py 1LE 0RB
