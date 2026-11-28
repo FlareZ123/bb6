@@ -3,7 +3,7 @@
 **Exact Raw11 extra-roster index 29 parent:**
 `1RB0LB_1RC1LC_0LA0RD_------_------_------`.
 
-**Current status:** the parent Cover is a candidate, not yet source accepted. The exact consumer source is staged in `Raw11Extra29After148.lean`; it does not establish a residual decrement until both the parent Cover and consumer compile with the required axiom audit.
+**Current status:** the complete original-source parent Cover is locally kernel-checked against the frozen CI checkpoint. Independent successful source CI is pending. The exact consumer still requires its own check.
 
 ## Discovery evidence (not a proof)
 
@@ -18,7 +18,9 @@ RAW11_PARENT_KIND=extra node im-results/agent5-weighted-tnf-queue/generate-coars
 
 ## Source proof route
 
-The existing manual dispatcher `.github/workflows/agent5-raw11-parent-covers.yml` accepts extra-parent indices. Run **46176117900** (job **141075087618**, `cover (29)`) was dispatched for `parents=[29]` with the frozen six-hole artifacts and extended automata enabled. The exact child-proof generation step succeeded; the complete generated original-source DAG is still compiling against the accepted core. The run uses the generic `generate-extra-parent-shards.cjs` route and will audit `BB6.Agent5Raw11Extra29.cover`. It was dispatched before the dispatcher gained the alternate `generator=coarse-extra` input. That retained-candidate mode now runs `scan.cjs` followed by `RAW11_PARENT_KIND=extra generate-coarse-parent-shards.cjs` with chunk 200/module 500, reusing the prepared CachedPhaseTree/splitFast route. Do not launch a duplicate while run 46176117900 is live; if it fails, retry through the same dispatcher with `generator=coarse-extra`. Its own manifest, generated sources, compiler result and transitive axiom profile determine acceptance; the separate `scan.cjs` node count is not substituted for them.
+The existing manual dispatcher `.github/workflows/agent5-raw11-parent-covers.yml` accepts extra-parent indices. Run **46176117900** (job **141075087618**, `cover (29)`) was dispatched for `parents=[29]` with the frozen six-hole artifacts and extended automata enabled. The job was cancelled after exact source generation and compilation of 118/149 source-closure modules. Artifact **15277377720**, SHA-256 `2f1501becbe7696c11e5b9153b9bd6c42d3eb1ac545ae67cae17c426560e64e2`, retains all 149 source copies and 118 compiled objects. The remaining 31 modules were compiled locally against those exact objects, including the 1.21 MB final subtree. All completed successfully on Lean 4.36.0-rc2 (commit b35cb10). The final `BB6.Agent5Raw11Extra29.cover` reports exactly `[propext, Classical.choice, Quot.sound]`.
+
+Use the same dispatcher with `parents=[29]`, `generation_run=46176117900`, `resume_checkpoint=true`, `generator=generic` to finish the source checkpoint on CI without repeating discovery. The source-copy-checked dependency-closed resume option is available. The original theorem source SHA-256 is `22f4b0b92a9a68c979f773ab1598c95d552beae15ccbe364737a6c50a2f7e9dc`. Local compiled parent SHA-256 is `baf199298fbc54adbfc0c13d1673882a995350bad3d03be02da32799d1c6054c`; object bytes can differ across workdir paths. This is an artifact-backed local kernel result, not a claim that the cancelled GitHub run succeeded.
 
 ## Exact global-consumer interface
 

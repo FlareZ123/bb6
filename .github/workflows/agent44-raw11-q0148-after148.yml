@@ -101,6 +101,26 @@ jobs:
           name: agent47-raw11-exact-299-to-150-extra28
           path: /tmp/raw11-150
 
+      - name: Download accepted Extra28 child proof-object bundles
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: 46105742866
+          pattern: agent44-raw11-extra28-confirmed-*
+          merge-multiple: true
+          path: /tmp/extra28-eight
+
+      - name: Download accepted Extra28 four-child proof-object bundles
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: 46105738773
+          pattern: agent44-raw11-extra28-child-*
+          merge-multiple: true
+          path: /tmp/extra28-four
+
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -184,7 +204,7 @@ jobs:
               *) LEAN_PATH="$LEAN_PATH:$dir" ;;
             esac
           done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
-            /tmp/raw11-150 /tmp/raw11-148 /tmp/extra132 /tmp/extra140 \
+            /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
             /tmp/q0148 /tmp/extra29 -type f -name '*.olean' | sort)
           export LEAN_PATH
 
