@@ -9,7 +9,7 @@ on:
         required: true
         default: legacy
         type: choice
-        options: [legacy, full, full-prefix, resume, roster, pumps, cover, counter, pair143, roster143, ten143, cached, cover-sharded, recover-shards, recover-join, frame150, linear151, sweep150, double150, glider151, glider148, far-hard, far-hard-alt, mitm-synth, grammar-sweep, grammar-epoch, short150-pilot, short150-batch, exact-one-hole, long-sweep, cycle149, block149]
+        options: [legacy, full, full-prefix, resume, roster, pumps, cover, counter, pair143, roster143, ten143, cached, cover-sharded, recover-shards, recover-batches, recover-join, frame150, linear151, sweep150, double150, glider151, glider148, far-hard, far-hard-alt, mitm-synth, grammar-sweep, grammar-epoch, short150-pilot, short150-batch, exact-one-hole, long-sweep, cycle149, block149]
       generation_run:
         description: Retained full-scan run with candidate tree artifacts
         type: string
@@ -820,6 +820,182 @@ jobs:
           name: raw11-q0-sharded-part-${{ needs.sharded-core.outputs.id }}-${{ matrix.shard }}
           path: /tmp/coarse-shard/
           if-no-files-found: error
+          retention-days: 30
+
+  recover-plan:
+    if: inputs.mode == 'recover-batches'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/cache@v4
+        id: core-cache
+        with:
+          path: |
+            /tmp/coarse-core
+            /tmp/coarse-generated
+          key: raw11-q0-core-${{ inputs.parent_id }}-${{ inputs.core_run }}-${{ inputs.revision }}
+      - uses: actions/download-artifact@v4
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          name: raw11-q0-sharded-core-${{ inputs.parent_id }}
+          path: /tmp
+      - name: Validate frozen inputs and plan deterministic module batches
+        id: plan
+        env:
+          ID: ${{ inputs.parent_id }}
+          INDICES: ${{ inputs.indices }}
+        run: |
+          set -euo pipefail
+          EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
+          ACTUAL_REVISION="$(git rev-parse HEAD)"
+          test "$ACTUAL_REVISION" = "$EXPECTED_REVISION"
+          python im-results/agent13-coverage/unpack.py
+          python - <<'PY'
+          import json, os, pathlib
+          parent = int(os.environ['ID'])
+          shards = json.loads(os.environ['INDICES'])
+          include = []
+          for shard in shards:
+              shard = int(shard)
+              roots = [line.strip() for line in pathlib.Path(f'/tmp/coarse-generated/shard-{shard}.txt').read_text().splitlines() if line.strip()]
+              for offset in range(0, len(roots), 2):
+                  batch = roots[offset:offset + 2]
+                  include.append({
+                      'shard': shard,
+                      'batch': offset // 2,
+                      'roots_json': json.dumps(batch, separators=(',', ':')),
+                  })
+          if not include:
+              raise SystemExit('no root modules found for requested shard IDs')
+          matrix = {'include': include}
+          encoded = json.dumps(matrix, separators=(',', ':'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + encoded + '\n')
+          print(f'planned {len(include)} deterministic two-root batches for {len(shards)} shard(s)')
+          PY
+
+  recover-batches:
+    needs: recover-plan
+    if: inputs.mode == 'recover-batches'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.recover-plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/cache@v4
+        id: core-cache
+        with:
+          path: |
+            /tmp/coarse-core
+            /tmp/coarse-generated
+          key: raw11-q0-core-${{ inputs.parent_id }}-${{ inputs.core_run }}-${{ inputs.revision }}
+      - uses: actions/download-artifact@v4
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          name: raw11-q0-sharded-core-${{ inputs.parent_id }}
+          path: /tmp
+      - uses: actions/download-artifact@v4
+        if: inputs.prior_recovery_run != '' && inputs.prior_recovery_artifact != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.prior_recovery_run }}
+          name: ${{ inputs.prior_recovery_artifact }}
+          path: /tmp/prior-recovery
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and export one deterministic root batch
+        env:
+          ID: ${{ inputs.parent_id }}
+          SHARD: ${{ matrix.shard }}
+          BATCH: ${{ matrix.batch }}
+          ROOTS_JSON: ${{ matrix.roots_json }}
+          PRIOR_RECOVERY_RUN: ${{ inputs.prior_recovery_run }}
+          PRIOR_RECOVERY_ARTIFACT: ${{ inputs.prior_recovery_artifact }}
+        run: |
+          set -euo pipefail
+          EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
+          ACTUAL_REVISION="$(git rev-parse HEAD)"
+          test "$ACTUAL_REVISION" = "$EXPECTED_REVISION"
+          python im-results/agent13-coverage/unpack.py
+          PRECOMPILED=/tmp/coarse-core
+          if [ -n "$PRIOR_RECOVERY_RUN" ]; then
+            test -n "$PRIOR_RECOVERY_ARTIFACT"
+            python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-precompiled-union /tmp/prior-recovery
+            PRECOMPILED=/tmp/coarse-precompiled-union
+          else
+            test -z "$PRIOR_RECOVERY_ARTIFACT"
+          fi
+          mapfile -t MODS < <(ROOTS_JSON="$ROOTS_JSON" python -c 'import json,os; print("\\n".join(json.loads(os.environ["ROOTS_JSON"])))')
+          test "${#MODS[@]}" -gt 0
+          ROOTS=()
+          for mod in "${MODS[@]}"; do ROOTS+=("/tmp/coarse-generated/$mod.lean"); done
+          mkdir -p /tmp/coarse-recovery
+          set +e
+          timeout --signal=TERM --kill-after=20s 3m python tools/lean_compile_closure.py "${ROOTS[@]}" \
+            --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
+            --manifest /tmp/coarse-recovery/manifest.json --jobs 2 --lean lean \
+            --precompiled-manifest "$PRECOMPILED/manifest.json" --precompiled-dir "$PRECOMPILED" \
+            --label "q0 shard $SHARD batch $BATCH recovery" 2>&1 | tee /tmp/coarse-recovery/compile.log
+          COMPILE_RC=$?
+          set -e
+          if grep -Eq 'sorryAx|native_decide' /tmp/coarse-recovery/compile.log; then FORBIDDEN=1; else FORBIDDEN=0; fi
+          python tools/lean_compile_closure.py "${ROOTS[@]}" \
+            --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
+            --manifest /tmp/coarse-recovery/manifest.json --manifest-only \
+            --allow-missing-objects --require-source-copy --artifact-dir /tmp/coarse-recovery \
+            --jobs 2 --lean lean --label "q0 shard $SHARD batch $BATCH dependency-closed cut" \
+            2>&1 | tee /tmp/coarse-recovery/manifest.log
+          python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py thin /tmp/coarse-core /tmp/coarse-recovery
+          COMPILE_RC="$COMPILE_RC" FORBIDDEN="$FORBIDDEN" ID="$ID" SHARD="$SHARD" BATCH="$BATCH" ROOTS_JSON="$ROOTS_JSON" python - <<'PY'
+          import json, os, pathlib, sys
+          manifest = json.loads(pathlib.Path('/tmp/coarse-recovery/manifest.json').read_text())
+          modules = {entry['module'] for entry in manifest['modules']}
+          roots = json.loads(os.environ['ROOTS_JSON'])
+          missing = [name for name in roots if name not in modules]
+          rc = int(os.environ['COMPILE_RC'])
+          forbidden = os.environ['FORBIDDEN'] == '1'
+          status = {
+              'parent_id': int(os.environ['ID']),
+              'shard': int(os.environ['SHARD']),
+              'batch': int(os.environ['BATCH']),
+              'root_modules': roots,
+              'compile_rc': rc,
+              'complete': not missing and not forbidden,
+              'forbidden_axiom_marker': forbidden,
+              'missing_roots': missing,
+              'dependency_closed_module_count': manifest['module_count'],
+              'proof_source_revision': manifest['proof_source_revision'],
+              'lean_version': manifest['lean_version'],
+          }
+          pathlib.Path('/tmp/coarse-recovery/recovery-status.json').write_text(json.dumps(status, indent=2) + '\n')
+          print(json.dumps(status, indent=2))
+          if rc not in (0, 124) or forbidden or (rc == 0 and missing):
+              sys.exit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw11-q0-sharded-recovery-${{ inputs.parent_id }}-${{ matrix.shard }}-batch-${{ matrix.batch }}
+          path: /tmp/coarse-recovery/
+          if-no-files-found: warn
           retention-days: 30
 
   recover-shards:
