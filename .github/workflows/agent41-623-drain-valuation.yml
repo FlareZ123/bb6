@@ -57,9 +57,11 @@ jobs:
         working-directory: /tmp/cryptids
         run: |
           set -euo pipefail
+          log=/tmp/exact-ancestor-tree.log
+          : > "$log"
           compile() {
             cp "$GITHUB_WORKSPACE/$1" "$2.lean"
-            lake env lean -o ".lake/build/lib/lean/$2.olean" "$2.lean"
+            lake env lean -o ".lake/build/lib/lean/$2.olean" "$2.lean" 2>&1 | tee -a "$log"
           }
           p=im-results/agent49-parity623
           q=im-results/agent41-623-3euclidean
@@ -72,7 +74,11 @@ jobs:
           compile "$q/ExactParentRays.lean" ExactParentRays
           compile "$q/ExactAncestorTree.lean" ExactAncestorTree
           printf 'import ExactAncestorTree\\n#print axioms BB6.Agent41ExactAncestorTree.three_step_chain_has_branch\\n#print axioms BB6.Agent41ExactAncestorTree.blocked_row_has_no_branch\\n' > ExactAncestorTreeAxiomAudit.lean
-          lake env lean ExactAncestorTreeAxiomAudit.lean
+          lake env lean ExactAncestorTreeAxiomAudit.lean 2>&1 | tee -a "$log"
+          if grep -Eq 'sorryAx|native_decide' "$log"; then
+            echo "Unapproved trust dependency in exact ancestor-tree source closure" >&2
+            exit 1
+          fi
 
       - name: Compile the fatal-family source exclusion and audit axioms
         if: ${{ inputs.check == 'fatal-family' || inputs.check == 'general-corpus' }}
