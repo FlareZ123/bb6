@@ -6,10 +6,12 @@ For the exact F321 source-counter relation `CounterReach`, every post-seed root-
 
 ```lean
 theorem no_root_diagonal_mod384_two
-    (hr : CounterReach 1 1 n a a) (0<n) (a%384=2) : False
+    {n a : Nat} (hr : CounterReach 1 1 n a a)
+    (hn : 0 < n) (ha : a % 384 = 2) : False
 
 theorem no_root_diagonal_mod384_five
-    (hr : CounterReach 1 1 n a a) (0<n) (a%384=5) : False
+    {n a : Nat} (hr : CounterReach 1 1 n a a)
+    (hn : 0 < n) (ha : a % 384 = 5) : False
 ```
 
 The Lean proofs are in [`NoEqualDiagonal.lean`](../im-results/agent2-f321-diagonal/NoEqualDiagonal.lean). They use the exact five source-move output forms and the established root Phase12 invariant; no simulator or cutoff is involved.
