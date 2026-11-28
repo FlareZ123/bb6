@@ -126,16 +126,20 @@ For each target, start from Agent 47's `raw0_path` and `raw0_knownRun_two`. The 
 
 The path list is deterministic computational evidence, not yet a Lean theorem. It should be checked in the original imported Lean source before being used in a parent frontier. The two targeted composed-QF_BV FAR searches completed in the existing `agent7-far-hard-root.yml` workflow (DFA sizes 6–7, both orientations, 120 s per instance); their zero-hit results are below.
 
-## FAR search result (28 November 2026)
+## FAR search outcome (28 November 2026)
 
-**Both searches returned zero certificates.** The actual downloaded ZIP contents supersede the earlier inference from green CI steps.
+Both exact-table composed-QF_BV searches completed without a candidate. The artifact audit inspected the actual ZIP members, not job-step status:
 
-| Target | Workflow run | Job | Artifact | Solver outcomes |
-|---|---:|---:|---:|---|
-| F344 | [46196695048](https://github.com/FlareZ123/bb6/actions/runs/46196695048) | 141139400549 | 15283579901 | DFA 6: UNSAT both orientations; DFA 7: unreflected UNSAT, reflected UNKNOWN (timeout) |
-| F368 | [46196701772](https://github.com/FlareZ123/bb6/actions/runs/46196701772) | 141139421994 | 15284440247 | DFA 6 and 7: UNSAT both orientations |
+| Target | Run / artifact | DFA 6 | DFA 7 | Outcome |
+|---|---|---|---|---|
+| F344 | 46196695048 / 15283579901 | both orientations UNSAT | unreflected UNSAT; reflected UNKNOWN (timeout) | no certificate |
+| F368 | 46196701772 / 15284440247 | both orientations UNSAT | both orientations UNSAT | no certificate |
 
-Both artifacts contain empty `hits.txt`, empty `far-smt.out` and a `far-smt.log` ending in `NO_SMT_CERTIFICATE`; neither has a generated `Hits.lean` or proof log. The pinned workflow exits successfully when `hits.txt` is empty, so the green proof-step status supplies no theorem. See the [Critic artifact audit and handoff](../../communications/broadcast/20261128T225556Z_Critic-FAR-success-is-not-a-certificate.md) for archive hashes and the precise workflow guard.
+Both artifacts have empty `hits.txt` and `far-smt.out`; neither contains `Hits.lean` or `hit-proof.log`. Their ZIP SHA-256 values are:
 
-The solver outcomes concern this encoding, these sizes and orientations only. They do not decide either machine. Preserve the exact first-hole paths, source-check their connection independently, and pursue another certificate or structural recurrence for both open cylinders. Do not repeat unchanged UNSAT searches or regard the F344 timeout as UNSAT. No FAR-derived Raw0 parent Cover or global decrement follows.
+- F344: `99ef3fbca98eca57b1c7f8f3b0dda4b7c83d1e5f733cc8c115a8f8cc137a4b38`
+- F368: `c706af31a29c6b867dcb5cda325367f1eeca5ed6a792214521733d82aa380b3b`
 
+These are bounded search outcomes only. In particular, F344's reflected DFA-7 timeout is UNKNOWN, not UNSAT. Neither target has a nonhalting or halting verdict from these runs. Do not repeat the identical DFA-6/7 searches. A larger DFA search, a different encoding, or a structural recurrence/growth proof would be a genuinely new attempt.
+
+The first-hole paths above remain computationally reconstructed and are formalized in `RootZeroFARPaths.lean`; the source gate is still pending acceptance. They are not yet a certified parent-Cover refinement.
