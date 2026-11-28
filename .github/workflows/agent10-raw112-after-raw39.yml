@@ -78,11 +78,13 @@ jobs:
           canonical="$work/canonical"
           out="$work/root-sibling-refinement"
           mkdir -p "$out"
-          for dep in Raw112Canonical38AfterRaw39 FourHoleResidualRoster WeightedTNF CanonicalFrontier; do
+          for dep in Raw112ClosedCover FourHoleResidualRoster WeightedTNF CanonicalFrontier; do
             test -s "$canonical/$dep.olean" || { echo "Missing authenticated prerequisite object: $dep" >&2; exit 1; }
           done
           lean --version | tee "$out/lean-version.txt"
           {
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw112Canonical38AfterRaw39.olean" \
+              im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/RootSiblingFirstHole.olean" \
               im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \
@@ -162,6 +164,7 @@ jobs:
           canonical = work / "canonical"
           base = json.loads((work / "evidence/raw112-after-raw39-canonical38.json").read_text())
           modules = [
+              ("Raw112Canonical38AfterRaw39", "im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean"),
               ("RootSiblingFirstHole", "im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean"),
               ("CanonicalRosterRefinement", "im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean"),
               ("Canonical38RootSiblingRefinement", "im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean"),
@@ -225,7 +228,8 @@ jobs:
               "closed_ordinary_children","halt_children","raw_completion_mass_delta"
           ]}, indent=2))
           PY
-          sha256sum "$canonical/RootSiblingFirstHole.olean" "$canonical/CanonicalRosterRefinement.olean" \
+          sha256sum "$canonical/Raw112Canonical38AfterRaw39.olean" \
+            "$canonical/RootSiblingFirstHole.olean" "$canonical/CanonicalRosterRefinement.olean" \
             "$canonical/Canonical38RootSiblingRefinement.olean" \
             "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" \
             "$out/root-sibling-refinement.json" | tee "$out/object-hashes.txt"
@@ -296,6 +300,7 @@ jobs:
           name: canonical38-root-sibling-refinement
           path: |
             /tmp/a10-raw112-after-raw39/root-sibling-refinement/
+            /tmp/a10-raw112-after-raw39/canonical/Raw112Canonical38AfterRaw39.olean
             /tmp/a10-raw112-after-raw39/canonical/RootSiblingFirstHole.olean
             /tmp/a10-raw112-after-raw39/canonical/CanonicalRosterRefinement.olean
             /tmp/a10-raw112-after-raw39/canonical/Canonical38RootSiblingRefinement.olean
