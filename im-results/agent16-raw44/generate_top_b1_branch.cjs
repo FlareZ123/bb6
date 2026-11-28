@@ -12,6 +12,15 @@ const enc=s=>s===null||s==='---'?-1:(s.charCodeAt(2)-65)*4+(s[1]==='R'?2:0)+Numb
 const fmt=v=>v<0?'---':String(v&1)+(v&2?'R':'L')+String.fromCharCode(65+(v>>2));
 const tab=p=>Array.from({length:6},(_,i)=>fmt(p[2*i])+fmt(p[2*i+1])).join('_');
 const ps=base.map(enc);
+const certFile=process.argv[6]||null;
+const fixedForHard=certFile
+  ? Object.fromEntries(fs.readFileSync(certFile,'utf8').trim().split(/\r?\n/).filter(Boolean).map(line=>{
+      const row=JSON.parse(line),chunks=row[1].match(/.{6}/g);
+      if(!chunks||chunks.length!==6)throw new Error('bad compact AutoPump table '+row[0]);
+      const leaf='BB6.Agent16Raw44TopB1.Auto.Leaf'+row[0];
+      return [chunks.join('_'),[leaf+'.table',leaf+'.never']];
+    }))
+  : {};
 const mass={last:0,cycle:0,ngram:0,hard:0};
 let nodes=0,queries=0,splits=0;
 const hard=[],stats=[];
@@ -97,7 +106,8 @@ for(let ix=0;ix<24;ix++){
           ' BB6.Agent16Raw44TopB1Cut.NG'+String(ix).padStart(2,'0')+'.never'+i}
       if(ng.over)break;
     }
-    const key=tab(ps);
+    const key=tab(ps),fixed=fixedForHard[key];
+    if(fixed)return '.proven '+fixed[0]+' '+fixed[1];
     hard.push({first_action:m,table:key,holes_remaining:holes});
     mass.hard++;hardCount++;
     return '.empty';
@@ -139,7 +149,8 @@ for(let ix=0;ix<24;ix++){
   }
   ngText+='end BB6.Agent16Raw44TopB1Cut.NG'+tag+'\n';
   fs.writeFileSync(path.join(out,firstName+'NG'+tag+'.lean'),ngText);
-  const kid='import Raw44TopB1CutBase\nimport Raw44TopB1CutNG'+tag+'\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace BB6.Agent16Raw44TopB1Cut\nopen BB6Coverage BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent13BlankDelay\ndef kid'+tag+' : Audit :=\n'+childTrees[ix]+'\ntheorem kid'+tag+'_checked : zipCheck '+B+' (refine parent '+slot(first)+' (some '+move(m)+')) kid'+tag+' = true := by decide +kernel\n#print axioms kid'+tag+'_checked\nend BB6.Agent16Raw44TopB1Cut\n';
+  const autoImport=certFile?'import Raw44TopB1AutoPump\n':'';
+  const kid='import Raw44TopB1CutBase\n'+autoImport+'import Raw44TopB1CutNG'+tag+'\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace BB6.Agent16Raw44TopB1Cut\nopen BB6Coverage BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent13BlankDelay\ndef kid'+tag+' : Audit :=\n'+childTrees[ix]+'\ntheorem kid'+tag+'_checked : zipCheck '+B+' (refine parent '+slot(first)+' (some '+move(m)+')) kid'+tag+' = true := by decide +kernel\n#print axioms kid'+tag+'_checked\nend BB6.Agent16Raw44TopB1Cut\n';
   fs.writeFileSync(path.join(out,firstName+'Kid'+tag+'.lean'),kid);
 }
 const proofOrder=Array.from({length:6},(_,q)=>[q,q+6,q+12,q+18]).flat().map(x=>String(x).padStart(2,'0'));
