@@ -50,8 +50,12 @@ Combining the two disjoint first-hole portfolios gives the proposed cumulative t
 
 physical Raw45 completions with source-certified nonhalting implications. This addition is conditional on the stated disjoint first-hole path accounting; it is not a kernel-certified cardinality theorem.
 
-## Remaining frontier
+## Subsequent exact-cover and depth-four results
 
-The depth-three expansion still has **1,450 fourth-hole-query residuals**. These have not been closed by this result. The subsequent 250-step depth-four frontier is discovery data, not an all-time proof. The exact Raw45 parent therefore remains open, as does its possible use as a Canonical38 representative reduction.
+The five-hole residual `parent124` now has a source-accepted complete `Cover (WeightedBound 119)`. Its proof composes 18 cycle children and six four-hole `Raw45Depth3FullResidual` covers; the remaining query action halts. The source gate passed in [run 46182887946](https://github.com/FlareZ123/bb6/actions/runs/46182887946). [Run 46183031178](https://github.com/FlareZ123/bb6/actions/runs/46183031178) source-checks the exact connection of this parent to Raw45 (B1=1RE, E1=0RE). This classifies all (25^5=9,765,625) completions of that five-hole residual as halting by 119 steps or nonhalting; it is **not** an all-nonhalting cylinder and is not added to the count above.
 
-The separate four-hole `Raw45Depth3FullResidual0..15` source modules and the five-hole `Raw45Depth2Parent124` assembly are a further local-cover route. They are not counted above; parent124 still requires a successful source/axiom gate. No BB(6) upper-bound or exact-value claim follows from this partial classification.
+One of the six four-hole children is now closed through this parent-level cover, together with its five siblings. The discovery manifest still reports 1,450 fourth-hole-query residuals; regenerate that manifest before publishing a revised aggregate count. In particular, do not count parent124's six subcovers again as additional disjoint nonhalting cylinders.
+
+Separately, [a depth-four growth cylinder](2026-11-28-raw45-depth4-growth-sample1-agent24.md) now proves another three-hole Raw45 residual nonhalting, covering 15,625 literal completions. Its original-source gate passed in [run 46183703854](https://github.com/FlareZ123/bb6/actions/runs/46183703854).
+
+The remaining depth-four frontier and the exact Raw45 parent are still open, as is any Canonical38 representative reduction. The depth-four 250-step frontier remains discovery data except where individual source proofs now close specific residuals. No BB(6) upper-bound or exact-value claim follows from these partial classifications.
