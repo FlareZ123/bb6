@@ -18,10 +18,10 @@ set_option maxHeartbeats 0
 namespace BB6.Agent17Raw42AcceptedParent
 open BB6Coverage
 
-theorem cover_global :
-    Cover (BB6.Agent13BlankDelay.WeightedBound 6766859)
+theorem cover_100006 :
+    Cover (BB6.Agent13BlankDelay.WeightedBound 100006)
       BB6.Agent17Raw42GlobalBridge.literal :=
-  BB6.Agent17Raw42GlobalBridge.global_cover_from_named
+  BB6.Agent17Raw42GlobalBridge.cover_100006_from_named
     BB6.Agent32Raw420LA.Closed.cover
     BB6.Agent32Raw420RA.Closed.cover
     BB6.Agent32Raw421LA.Closed.cover
@@ -35,5 +35,11 @@ theorem cover_global :
     BB6.Agent32Raw421LE.Closed.cover
     BB6.Agent32Raw421RE.Closed.cover
 
+theorem cover_global :
+    Cover (BB6.Agent13BlankDelay.WeightedBound 6766859)
+      BB6.Agent17Raw42GlobalBridge.literal :=
+  BB6.Agent32Raw42NamedJoin.lift_cover (by decide) cover_100006
+
+#print axioms cover_100006
 #print axioms cover_global
 end BB6.Agent17Raw42AcceptedParent

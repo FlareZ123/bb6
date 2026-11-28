@@ -6,7 +6,7 @@ Raw42 is the exact seven-hole table:
 
 `1RB---_1RC---_0RD---_1LD0LB_------_------`
 
-Its parent target is `Cover (WeightedBound 6766859) p42`. The final conditional roster theorem removes exactly one Raw42 representative from an authenticated 37-member roster, leaving 36.
+The twelve-child join gives the sharper parent target `Cover (WeightedBound 100006) p42`: 0RA and 0RB are lifted from 1006, and the other ten child Covers are already at 100006. The final global consumer lifts this accepted parent Cover to the Canonical37 interface bound 6,766,859, removes exactly one Raw42 representative, and leaves 36.
 
 ## Source-accepted first-level Covers
 
@@ -27,12 +27,12 @@ All twelve canonical B1 child Covers now have successful original-source Lean 4.
 | 1LE | 46183124017 | 15279316148 | `raw42-certified-1LE-repaired` |
 | 1RE | 46175006497 | 15275487675 | `raw42-certified-1RE-repaired` |
 
-These are twelve child theorems, not a parent theorem. The parent compiler must authenticate their exact union and compile `BB6.Agent17Raw42AcceptedParent.cover_global` before any global roster change.
+These are twelve child theorems, not a parent theorem. The parent compiler must authenticate their exact union and compile `BB6.Agent17Raw42AcceptedParent.cover_100006` before any global roster change.
 
 ## Parent Cover construction
 
 - `../agent32-raw42/Raw42CanonicalJoin.lean` proves the exact twelve-child TNF join interface: child Covers at any common `B ≥ 12` imply the parent Cover.
-- `../agent32-raw42/Raw42AcceptedParent.lean` is the literal twelve-child parent wrapper at weighted bound 6,766,859.
+- `../agent32-raw42/Raw42AcceptedParent.lean` now exposes the integrated twelve-child theorem at weighted bound 100,006; the older 6,766,859 interface is retained as a monotone lift.
 - `../agent32-raw42/README.md` records the exact-source partition repairs and the separate local semantic proof. Its local composition is useful evidence but is not a substitute for the integrated original-source parent CI artifact.
 - The parent workflow downloads the five dynamic child artifacts listed above, merges them with the seven pinned accepted siblings, checks the exact module/source/object union, and compiles only the parent wrapper.
 
@@ -50,7 +50,7 @@ The module now imports `Raw47Canonical37AfterRaw112` from Agent29's source-check
 
 The active Raw47 consumer is run **46182525079** in `.github/workflows/agent10-raw112-after-raw39.yml`. Its workflow uploads the authenticated `raw47-after-raw112-checkpoint` artifact containing the exact replay report and completed kernel chunks.
 
-The Raw42 consumer now follows the same source chain without repeating the expensive Raw47 replay:
+The Raw42 consumer now follows the same source chain without repeating the expensive Raw47 replay. It imports the stronger parent theorem at 100,006 and lifts it to the required 6,766,859 Canonical37 interface bound using the elementary Cover monotonicity lemma:
 
 1. reconstruct the accepted Raw39→Raw112 Canonical38 environment with `agent10-raw112-canonical38/consume.py`;
 2. source-check the exact Raw47 conditional complement with `agent29-raw47-after-raw112/check.py`;

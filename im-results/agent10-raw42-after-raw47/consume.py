@@ -32,10 +32,10 @@ sys.path.insert(0, str(A11))
 from chunked_kernel_replay import relocate_chunked
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-PARENT_THEOREM = "BB6.Agent17Raw42AcceptedParent.cover_global"
+PARENT_THEOREM = "BB6.Agent17Raw42AcceptedParent.cover_100006"
 PARENT_LITERAL = "BB6.Agent17Raw42GlobalBridge.literal"
 PARENT_TABLE = "1RB---_1RC---_0RD---_1LD0LB_------_------"
-PARENT_BOUND = 6766859
+PARENT_BOUND = 100006
 COND_NS = "BB6.Agent10Raw42AfterCanonical37Conditional"
 COND_TARGETS = [
     COND_NS + ".parent_count37",
@@ -304,7 +304,10 @@ namespace BB6.Agent10Raw42KernelBridge
 open BB6Coverage BB6.Agent13BlankDelay
 abbrev parent : PartialMachine := {parent_name}
 theorem cover : Cover (WeightedBound 6766859) parent := by
-  simpa only [parent] using ({cover_name})
+  have hSmall : Cover (WeightedBound {PARENT_BOUND}) parent := {cover_name}
+  refine Cover.leaf parent ?_
+  intro m hm k d hk hd
+  exact Nat.le_trans (hSmall.sound m hm k d hk hd) (by decide)
 #print axioms cover
 end BB6.Agent10Raw42KernelBridge
 """,
