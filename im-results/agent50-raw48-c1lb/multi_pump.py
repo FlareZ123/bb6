@@ -147,3 +147,4 @@ if __name__=='__main__':
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
     assert write_proof(478,'1RB1LE_1RC1RB_0RD0RA_1LD1LC_1LA0LF_---1LB',43,Cfg(1,mk(fixed('01111111'),repeat('11'),fixed('01'),repeat('1')),()),out/'Raw48Counter0RA478.lean')
     assert write_proof(33,'1RB0LE_1RC0LF_0RD0RA_1LD1LC_1LA1RE_---1LB',231,Cfg(4,(),mk(fixed('010111111'),repeat('11'),fixed('0110'),repeat('0'),fixed('1101100'))),out/'Raw48Counter0RA33.lean')
+    assert write_proof(410,'1RB1LA_1RC1RE_0RD0LA_1LD1LC_0RF1RD_---1RE',44,Cfg(0,(),mk(fixed('111111'),repeat('11'),fixed('01'),repeat('1'))),out/'Raw48Counter0LA410.lean')
