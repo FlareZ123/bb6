@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Rebuild a Raw40 E0 child from a compressed, frozen certificate recipe.
+
+Recipe assignments partition every open canonical enumeration leaf. All
+certificate generation is untrusted; the Lean audit establishes the bound.
+"""
+import base64
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / 'agent32-raw59'))
+from emit_rungram import emit
+from compact_ngram import compact, compact_run, compact_lag
+
+def expand(s):
+    for part in s.split(','):
+        bounds = list(map(int, part.split('-')))
+        yield from range(bounds[0], bounds[-1] + 1)
+
+def prepare(family, child):
+    assert family in ('0LE', '1LE') and re.fullmatch('[01][LR][A-F]', child)
+    stem = 'Raw40A' + family + 'E0' + child
+    spec = json.loads(gzip.decompress(base64.b64decode(
+        (ROOT / f'e0-{family}-{child}-recipe.json.gz.b64').read_text())))
+    assert spec['parent'] == f'1RB{family}_1RC---_0RD---_1LD1LA_{child}---_------'
+    out = ROOT / 'e0' / family / child
+    out.mkdir(parents=True, exist_ok=True)
+    exe = out / 'enumerate_canon'
+    subprocess.run(['g++', '-std=c++20', '-O3', str(ROOT / 'enumerate_canon.cpp'),
+                    '-o', str(exe)], check=True)
+    run = subprocess.run([str(exe), spec['parent']], cwd=out, check=True,
+                         text=True, capture_output=True)
+    (out / 'enum.log').write_text(run.stdout)
+    assert int(re.search(r'maxscore=(\d+)', run.stdout)[1]) <= spec['bound']
+    for name, key in [('open.txt', 'open_sha256'), ('tree.json', 'tree_sha256')]:
+        assert hashlib.sha256((out / name).read_bytes()).hexdigest() == spec[key]
+    opens = (out / 'open.txt').read_text().splitlines()
+    assert len(opens) == len(set(opens)) == spec['opens']
+    ids, far, proven, cycles, mods = set(), {}, {}, [], []
+    def claim(i, table=None):
+        assert 0 <= i < len(opens) and i not in ids, i
+        assert table is None or table == opens[i], i
+        ids.add(i)
+        return opens[i]
+    for line in spec['farGroups'].splitlines():
+        code, ranges = line.split()
+        for i in expand(ranges):
+            claim(i)
+            far[i] = code
+    ns = 'BB6.Agent19Raw40.' + stem + 'Compact'
+    for (kind, left, right), ranges in spec['compactGroups']:
+        for i in expand(ranges):
+            table = claim(i)
+            if kind == 'n':
+                record = compact(table, [left[0], right[0]])
+            elif kind == 'r':
+                record = compact_run(table, left, right)
+            elif kind == 'l':
+                record = compact_lag(table, left, right)
+            else:
+                raise ValueError(kind)
+            mod = stem + 'CompactM' + str(i)
+            body = emit(i, table, *record['dfa'], [record['states'], record['edges']])
+            (ROOT / (mod + '.lean')).write_text(
+                'import FastBiDFA\nset_option maxRecDepth 100000\n'
+                'set_option maxHeartbeats 0\nnamespace ' + ns + '\n'
+                'open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA\n'
+                + body + '\nend ' + ns + '\n')
+            mods.append((i, mod))
+            proven[table] = ns + '.M' + str(i)
+    imports = list(spec.get('modules', []))
+    if mods:
+        mod = stem + 'Compact'
+        (ROOT / (mod + '.lean')).write_text(
+            ''.join('import ' + m + '\n' for _, m in sorted(mods)))
+        imports.append(mod)
+    for v in spec.get('proofs', []):
+        proven[claim(v['id'], v['table'])] = v['namespace']
+    for v in spec.get('cycles', []):
+        table = claim(v['id'], v['table'])
+        direction = 'R' if v['right'] else 'L'
+        cycles.append(f"{table} {v['entry']} {v['period']} {direction} {v['boundary']}\n")
+    late = []
+    for v in spec.get('late', []):
+        table = claim(v['id'], v['table'])
+        assert table.count('---') == 1 and table.replace('_', '')[3*v['slot']:3*v['slot']+3] == '---'
+        assert v['n'] + 1 + v['delay'] <= spec['bound']
+        late.append(f"{table} {v['n']} {v['slot']}\n")
+    assert ids == set(range(len(opens))), sorted(set(range(len(opens))) - ids)
+    (out / 'far5.txt').write_text(''.join(f'{i} {code}\n' for i, code in sorted(far.items())))
+    (out / 'proven.txt').write_text(''.join(f'{t} {ns}\n' for t, ns in proven.items()))
+    (out / 'cycles.txt').write_text(''.join(cycles))
+    (out / 'late.txt').write_text(''.join(late))
+    env = dict(os.environ, RAW40_PROOF_IMPORTS=' '.join(imports))
+    subprocess.run([sys.executable, str(ROOT / 'certify_modular.py'), str(out),
+                    str(out / 'shards'), spec['parent'], str(spec['bound']),
+                    stem, '96', '400'], env=env, check=True)
+    manifest = json.loads((out / 'shards' / 'manifest.json').read_text())
+    for module, _deps in manifest:
+        shutil.copy2(out / 'shards' / (module + '.lean'), ROOT / (module + '.lean'))
+    print(family, child, 'open', len(opens), 'FAR', len(far), 'compact', len(mods),
+          'analytic', len(spec.get('proofs', [])), 'cycles', len(cycles),
+          'late', len(late), 'modules', len(manifest))
+
+if __name__ == '__main__':
+    prepare(*sys.argv[1:])
