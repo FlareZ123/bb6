@@ -26,3 +26,13 @@ Generator commit [1a036888](https://github.com/FlareZ123/bb6/commit/1a03688807ed
 | c | [46194044256](https://github.com/FlareZ123/bb6/actions/runs/46194044256) | 15282284242 | `4d9c4aca32f479e89663b7a0d950cb914a32121f51de600f7b2c884509e0a60c` |
 
 Next: consume each accepted parent by literal equality in the Raw45 first-hole partition. Do not decrement the top-level residual count until the entire Raw45 parent and its canonical consumption theorem are accepted.
+
+## Two inductive sweep extensions
+
+Target e (`1RB---_1RC0LC_0RD0RE_1LD1RB_------_------`) is **source-accepted** at weighted bound 10000 in [run 46194797951](https://github.com/FlareZ123/bb6/actions/runs/46194797951), pinned source [2a330fee](https://github.com/FlareZ123/bb6/commit/2a330feee7e8c73859e5b95116bb91035478d1b9), artifact 15282903417, digest `sha256:27e057d02fdb26960a7030005dbafe4a00886a24c6a9e64bb3443645f4c710e5`. The complete exact audit has 692 splits, 13,786 translated cycles, 1,901 last-hole checks, 228 n-grams, two external induction grafts, and latest query 3128. It uses [generate_depth2_extended.py](generate_depth2_extended.py).
+
+The two indefinitely growing one-hole cylinders are established by [Raw45D2ERGrowthSimple.lean](Raw45D2ERGrowthSimple.lean) (C phase `0^(2n+1)11`, cost 4n+12) and [Raw45D2ERGrowthDouble.lean](Raw45D2ERGrowthDouble.lean) (D phase `00111101101(1101101)^n`, cost 56n+111). The latter uses two alternating-direction framed sweeps, rotating `0101001` to `1010010` between them; finite packet identities hold for arbitrary untouched tails. The original proof bridge establishes nonhalting for all 25 completions of each missing row.
+
+Target f (`1RB---_1RC0LD_0RD0LE_1LD1RB_------_------`) has a complete generated candidate audit: 677 splits, 12,920 cycles, 1,990 last-hole checks, 658 n-grams, four external induction grafts, latest query 143. [Raw45D2DLGrowth.lean](Raw45D2DLGrowth.lean) proves three homogeneous sweep recurrences (costs 12n+19, 8n+17, 8n+17) and one alternating sweep recurrence (12n+30), parameterizing literal table variants. Its original-source gate is dispatched on [af3b7d77](https://github.com/FlareZ123/bb6/commit/af3b7d7756bf56734b13a6760c3c917c3fffa45e); pending acceptance.
+
+The five source-accepted parents a–e cover 48,828,125 distinct literal completions; f, if accepted, increases the count to 58,593,750. These remain local Raw45 results; no global roster decrement is claimed.
