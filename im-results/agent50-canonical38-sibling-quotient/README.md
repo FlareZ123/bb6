@@ -28,3 +28,20 @@ Reproduction input hashes:
 - Empty candidate output SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
 
 The complete run artifact is `canonical38-sibling-far6` (artifact ID `15284509685`, 30-day retention); the committed builder and runner reproduce its input and search.
+
+
+## Lean quotient refinement (CI pending)
+
+The accompanying Lean module, `Canonical38RootSiblingCanonicalRefinement.lean`, attempts to turn the existing seven-parent first-hole sweep into a `RootedFrontier`. It converts the already checked lasso/side witnesses into `WeightedTNFCertificate` leaves, then uses `quotientFrontier_sound` to identify child branches that differ only by fresh-state renaming.
+
+The intended kernel-checked deliverables are:
+
+- `canonicalSiblingReplacementCount`: 61 canonical open children across the seven matched parents;
+- `canonicalRoster_count`: 92 total quotient-canonical residual entries (31 unchanged base entries plus 61 replacements);
+- `rawToCanonicalRoster_reduction`: a 72-entry reduction from the 164-entry raw graft;
+- `canonicalRoster_sound`: the integrated quotient-valued root-cover theorem;
+- `exact_at_champion_score`: a conditional reduction of the BB(6) upper-bound proof to 92 remaining weighted Covers.
+
+The 72 omitted labels are not claimed to be physical machine mass eliminated: they are covered by state-renaming quotient soundness. Exact BB(6) is **not** proved until the 92 residual Covers are established.
+
+The first source-check attempt failed because the source-checked Raw112 root module was not materialized in the import directory. The workflow now compiles that root module explicitly before the sibling modules. Updated CI run: [46201199315](https://github.com/FlareZ123/bb6/actions/runs/46201199315).
