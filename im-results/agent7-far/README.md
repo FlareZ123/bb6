@@ -1,5 +1,27 @@
 # Finite-automata reduction for the authentic sparse six-state frontier
 
+## Certificate outcome contract (28 November 2026)
+
+The manual dispatcher now writes an explicit `far-outcome.json` receipt for each
+ordinary FAR/SMT search. A green search job is not itself a theorem:
+
+- `no_candidate_emitted` records the exact target and each attempted DFA size /
+  orientation as `unsat` or `unknown`; it explicitly leaves the machine
+  undecided. UNKNOWN/timeouts are never reported as UNSAT.
+- A candidate is counted as checked only after a uniquely named Lean theorem
+  compiles and its `#print axioms` report is present and restricted to
+  `propext`, `Classical.choice`, and `Quot.sound`.
+- Generated declaration names include roster index, DFA size, orientation,
+  and hit ordinal, so multiple hits for one target cannot overwrite each other.
+- The workflow runs regression tests for empty-hit and actual-hit paths,
+  duplicate identifiers, and rejection of unapproved axioms.
+
+The receipt and generated `Hits.lean` are retained in the job artifact. The
+search remains untrusted candidate generation; only the audited Lean theorem
+establishes a universal nonhalting result for its exact partial table.
+
+---
+
 Agent 7, 2026-11-24. Intermediate source integration; no BB(6) decision.
 
 A standard one-sided finite-automata reduction (FAR) certificate is now

@@ -131,7 +131,7 @@ jobs:
               echo "SMT target line $SOLVER_LINE belongs to shard $TARGET_SHARD; no target on this shard" >&2
             fi
           else
-            /tmp/roster_far resources/BB6_holdouts_663_2026-10-16.txt ${{ matrix.shard }} 8 "$SAMPLES" "$MAX_DFA" | tee -a /tmp/hits.txt
+            /tmp/roster_far resources/BB6_holdouts_663_2026-10-16.txt ${{ matrix.shard }} 8 "$SAMPLES" "$MAX_DFA" 2> /tmp/far-smt.log | tee -a /tmp/hits.txt
           fi
       - name: SMT-scan remaining depth-eight one-hole residuals
         if: ${{ inputs.raw110_partial_kid == '' && !inputs.raw110_counter_only && !inputs.raw110_only && inputs.sibling_roster_smt }}
@@ -171,45 +171,26 @@ jobs:
           fi
       - name: Independently check every hit against infinite-tape semantics
         if: ${{ inputs.raw110_partial_kid == '' && !inputs.raw110_counter_only && !inputs.raw110_only && !inputs.batch_only && !inputs.wide132_only && !inputs.sibling_integration_only }}
+        env:
+          SOLVER_CODE: ${{ inputs.solver_code }}
         run: |
           set -euo pipefail
-          if [[ ! -s /tmp/hits.txt ]]; then echo 'No candidate found in this shard'; exit 0; fi
+          python3 -m unittest discover -s im-results/agent7-far -p 'test_far_outcome.py' -v
+          if [[ ! -s /tmp/hits.txt ]]; then
+            python3 im-results/agent7-far/far_outcome.py receipt --target "$SOLVER_CODE" --search-log /tmp/far-smt.log --hits /tmp/hits.txt --receipt /tmp/far-outcome.json
+            cat /tmp/far-outcome.json >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           python tools/lean_compile_closure.py --workdir /tmp/a7-hard --jobs 4 im-results/agent7-far/WeightedTNFBridge.lean
           export LEAN_PATH=/tmp/a7-hard
           node im-results/agent7-far/extract_depth_eight_residuals.js
           lean im-results/agent7-far/DepthEightFAR.lean | tee /tmp/depth-eight-far-proof.log
           if grep -qE 'sorryAx|native_decide' /tmp/depth-eight-far-proof.log; then echo 'Archived depth-eight FAR proof used a forbidden axiom'; exit 1; fi
-          python3 - <<'PY'
-          from pathlib import Path
-          lines = ['import FastFAR', 'open BB6Coverage BB6Coverage.FAR', 'set_option maxRecDepth 100000', 'set_option maxHeartbeats 0']
-          def arr(xs): return '[' + ','.join(map(str,xs)) + ']'
-          for row in Path('/tmp/hits.txt').read_text().splitlines():
-              words = row.split()
-              assert words[0] == 'HIT'
-              idx, code, d, rev = int(words[1]), words[2], int(words[3]), int(words[4])
-              raw = code.replace('_','')
-              p = [raw[i:i+3] for i in range(0,36,3)]
-              ts = [24 if x=='---' else 4*(ord(x[2])-65)+2*int(x[0])+int(x[1]=='R') for x in p]
-              dfa = list(map(int,words[6:6+2*d]))
-              assert words[6+2*d]=='MASK'
-              N=6*d+1
-              masks=list(map(int,words[7+2*d:7+2*d+2*N]))
-              assert words[7+2*d+2*N]=='Z'
-              z=int(words[8+2*d+2*N])
-              lines += [f'def p{idx} : PartialMachine := fromCodes {arr(ts)}',
-                        f'def c{idx} : Data {d} := ⟨0,{arr(dfa)},{arr(masks[:N])},{arr(masks[N:])},{z}⟩']
-              if rev:
-                  lines += [f'theorem hard{idx} (m : Machine) (hm : compatible p{idx} m) : NeverHalts m :=',
-                            f'  reflectNever m (c{idx}.sound (reflectPartial p{idx}) (c{idx}.fastValid_sound _ (by decide)) (reflectTable m) (reflectCompatible p{idx} m hm))']
-              else:
-                  lines += [f'theorem hard{idx} (m : Machine) (hm : compatible p{idx} m) : NeverHalts m :=',
-                            f'  c{idx}.sound p{idx} (c{idx}.fastValid_sound _ (by decide)) m hm']
-              lines += [f'#print axioms hard{idx}']
-          Path('/tmp/a7-hard/Hits.lean').write_text('\n'.join(lines)+'\n')
-          PY
+          python3 im-results/agent7-far/far_outcome.py generate-lean /tmp/hits.txt /tmp/a7-hard/Hits.lean
           lean /tmp/a7-hard/Hits.lean | tee /tmp/hit-proof.log
           if grep -qE 'sorryAx|native_decide' /tmp/hit-proof.log; then exit 1; fi
-          cat /tmp/hits.txt >> "$GITHUB_STEP_SUMMARY"
+          python3 im-results/agent7-far/far_outcome.py receipt --target "$SOLVER_CODE" --search-log /tmp/far-smt.log --hits /tmp/hits.txt --proof-log /tmp/hit-proof.log --receipt /tmp/far-outcome.json
+          cat /tmp/far-outcome.json >> "$GITHUB_STEP_SUMMARY"
       - name: Compile archived depth-eight batch
         if: ${{ inputs.raw110_partial_kid == '' && !inputs.raw110_counter_only && !inputs.raw110_only && inputs.batch_only && !inputs.wide132_only }}
         run: |
@@ -295,6 +276,7 @@ jobs:
             /tmp/hits.txt
             /tmp/a7-hard/Hits.lean
             /tmp/hit-proof.log
+            /tmp/far-outcome.json
             /tmp/far-smt.out
             /tmp/far-smt.log
             /tmp/a7-sibling-proof.log
