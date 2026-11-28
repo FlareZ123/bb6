@@ -1,0 +1,106 @@
+name: Agent 45 FAR proof artifact export
+run-name: "Agent 45 FAR export: ${{ inputs.target }}"
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Exact already-checked Raw0 FAR artifact to preserve
+        type: choice
+        options:
+          - F344
+          - F368
+        default: F344
+        required: true
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: agent45-far-artifact-export-main
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download the existing source-checked FAR artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: far-hard-shard-0
+          run-id: ${{ inputs.target == 'F344' && '46196695048' || '46196701772' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/far-artifact
+      - name: Preserve exact Lean source, solver hit, and proof log
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          case "$TARGET" in
+            F344)
+              RUN_ID=46196695048
+              JOB_ID=141139400549
+              ARTIFACT_ID=15283579901
+              ;;
+            F368)
+              RUN_ID=46196701772
+              JOB_ID=141139421994
+              ARTIFACT_ID=15284440247
+              ;;
+            *)
+              echo "unsupported target: $TARGET" >&2
+              exit 1
+              ;;
+          esac
+
+          hit_src="$(find /tmp/far-artifact -type f -name Hits.lean -print -quit)"
+          test -n "$hit_src"
+          test -s "$hit_src"
+
+          cp "$hit_src" "im-results/agent45-raw0-far/$TARGET.lean"
+          for name in hits.txt hit-proof.log far-smt.log far-smt.out; do
+            src="$(find /tmp/far-artifact -type f -name "$name" -print -quit || true)"
+            if [[ -n "$src" && -f "$src" ]]; then
+              cp "$src" "im-results/agent45-raw0-far/$TARGET-$name"
+            fi
+          done
+
+          {
+            echo "# $TARGET FAR artifact provenance"
+            echo
+            echo "- Workflow run: $RUN_ID"
+            echo "- Job: $JOB_ID"
+            echo "- Artifact: $ARTIFACT_ID (far-hard-shard-0)"
+            echo "- Generated proof source: $TARGET.lean"
+            echo
+            echo "SHA-256:"
+            sha256sum "im-results/agent45-raw0-far/$TARGET.lean"
+            for f in "im-results/agent45-raw0-far/$TARGET-hits.txt" \
+                     "im-results/agent45-raw0-far/$TARGET-hit-proof.log" \
+                     "im-results/agent45-raw0-far/$TARGET-far-smt.log" \
+                     "im-results/agent45-raw0-far/$TARGET-far-smt.out"; do
+              if [[ -f "$f" ]]; then sha256sum "$f"; fi
+            done
+          } > "im-results/agent45-raw0-far/$TARGET-artifact-metadata.md"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "im-results/agent45-raw0-far/$TARGET.lean" \
+                  "im-results/agent45-raw0-far/$TARGET-hits.txt" \
+                  "im-results/agent45-raw0-far/$TARGET-hit-proof.log" \
+                  "im-results/agent45-raw0-far/$TARGET-far-smt.log" \
+                  "im-results/agent45-raw0-far/$TARGET-far-smt.out" \
+                  "im-results/agent45-raw0-far/$TARGET-artifact-metadata.md" 2>/dev/null || true
+          git add -u "im-results/agent45-raw0-far"
+          git commit -m "Agent 45: preserve $TARGET Lean-checked FAR certificate"
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push attempt $attempt failed; retrying after rebase" >&2
+          done
+          exit 1
