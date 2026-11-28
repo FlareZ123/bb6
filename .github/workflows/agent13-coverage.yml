@@ -78,8 +78,7 @@ permissions:
 jobs:
   check:
     if: >-
-      inputs.target != 'weighted-tnf-canonical38-root-sibling'
-      && inputs.target != 'weighted-tnf-raw61-prefix-sharded'
+      inputs.target != 'weighted-tnf-raw61-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw63-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw10-box28-saved-banks'
@@ -3766,7 +3765,7 @@ jobs:
           PY
 
   rootsibling:
-    if: inputs.target == 'weighted-tnf-root-sibling-first-hole' || inputs.target == 'weighted-tnf-canonical38-root-sibling' || inputs.target == 'weighted-tnf-canonical-frontier' || inputs.target == 'weighted-tnf-raw114-cut' || inputs.target == 'weighted-tnf-raw47-cut' || inputs.target == 'weighted-tnf-raw47-far5' || inputs.target == 'weighted-tnf-raw47-depth3-far6' || inputs.target == 'weighted-tnf-raw55-cut' || inputs.target == 'weighted-tnf-raw55-progress' || inputs.target == 'weighted-tnf-raw49-progress'
+    if: inputs.target == 'weighted-tnf-root-sibling-first-hole' || inputs.target == 'weighted-tnf-canonical-frontier' || inputs.target == 'weighted-tnf-raw114-cut' || inputs.target == 'weighted-tnf-raw47-cut' || inputs.target == 'weighted-tnf-raw47-far5' || inputs.target == 'weighted-tnf-raw47-depth3-far6' || inputs.target == 'weighted-tnf-raw55-cut' || inputs.target == 'weighted-tnf-raw55-progress' || inputs.target == 'weighted-tnf-raw49-progress'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -3864,17 +3863,8 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
-          if [ "$TARGET" = weighted-tnf-canonical38-root-sibling ]; then
-            # Raw112's accepted Canonical38 consumer imports Raw39LAComplete,
-            # which is a deterministic generated Lean source, not a checked-in file.
-            python im-results/agent11-raw39/prepare_raw39la_frontier.py
-            # Raw39AcceptedSeven also imports the 1LB semantic frontier.
-            python im-results/agent11-raw39/prepare_semantic_branch.py 1LB
-          fi
           target=im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
-          if [ "$TARGET" = weighted-tnf-canonical38-root-sibling ]; then
-            target=im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean
-          elif [ "$TARGET" = weighted-tnf-canonical-frontier ]; then
+          if [ "$TARGET" = weighted-tnf-canonical-frontier ]; then
             target=im-results/agent47-rooted-tnf/CanonicalFrontier.lean
           elif [ "$TARGET" = weighted-tnf-raw114-cut ]; then
             target=im-results/agent47-raw114-cut/Raw114CutData.lean
@@ -3891,11 +3881,7 @@ jobs:
           elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
             target=im-results/agent50-raw47-depth3/Raw47Depth3Cut.lean
           fi
-          if [ "$TARGET" = weighted-tnf-canonical38-root-sibling ]; then
-            python tools/lean_compile_closure.py --workdir /tmp/a47-rootsibling --jobs 4 \
-              --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
-              "$target" | tee /tmp/a47-rootsibling.log
-          elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
+          if [ "$TARGET" = weighted-tnf-raw49-progress ]; then
             python tools/lean_compile_closure.py \
               --source-root /tmp/raw49-generated/child0 \
               --source-root /tmp/raw49-generated/child1 \
