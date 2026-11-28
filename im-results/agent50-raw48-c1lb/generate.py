@@ -5,7 +5,7 @@ Usage: python generate.py OUTPUT_DIR [--tree-dir cached-enumeration-dir]
 from pathlib import Path
 from itertools import product
 from collections import Counter
-import argparse, json, sys, hashlib, subprocess
+import argparse, json, sys, hashlib, subprocess, base64, zlib
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'agent31-three-hole-tnf'))
 from generate_four_hole import masks,slot,move
@@ -32,6 +32,8 @@ def main():
     chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
     width=spec.get('index_width',1)
     encoded=spec['index']
+    if spec.get('index_encoding')=='zlib-base64':
+        encoded=zlib.decompress(base64.b64decode(encoded,validate=True)).decode('ascii')
     assert len(encoded)==width*len(opens)==width*len(set(opens))
     indices=[sum(chars.index(c)*62**(width-1-j) for j,c in enumerate(encoded[i:i+width])) for i in range(0,len(encoded),width)]
     FAR={s:spec['bank'][k] for s,k in zip(opens,indices)}
