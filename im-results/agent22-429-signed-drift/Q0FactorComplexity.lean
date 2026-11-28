@@ -224,6 +224,48 @@ theorem longer_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
     simpa [lengthFactor] using hh
   exact initial_factor_injective h k hk hp0 hprefix
 
+
+/-- Choose a power of 16 at the sharp factor-four scale around L/12. -/
+private theorem pow16_bracket (L : Nat) (hL : 0 < L) :
+    ∃ h, L < 12*16^h ∧ 3*16^h ≤ 4*L := by
+  classical
+  let P : Nat → Prop := fun h => L < 12*16^h
+  have hP : ∃ h, P h := by
+    refine ⟨L, ?_⟩
+    have hlt : L < 16^L := Nat.lt_pow_self (a := 16) (n := L) (by decide)
+    dsimp [P]
+    omega
+  let h := Nat.find hP
+  have hs : P h := Nat.find_spec hP
+  by_cases hzero : h = 0
+  · subst h
+    refine ⟨0, ?_, ?_⟩
+    · simpa [P] using hs
+    · simp
+      omega
+  · have hpos : 0 < h := by omega
+    have hprev : ¬ P (h-1) :=
+      Nat.find_min hP (Nat.sub_lt hpos (by decide))
+    have hprevle : 12*16^(h-1) ≤ L := by
+      dsimp [P] at hprev
+      omega
+    have hpow : 16^h = 16^(h-1)*16 := by
+      calc
+        16^h = 16^((h-1)+1) := by congr 1 <;> omega
+        _ = 16^(h-1)*16 := by rw [Nat.pow_succ]
+    have hcoeff : 3*(16^(h-1)*16) = 4*(12*16^(h-1)) := by
+      calc
+        3*(16^(h-1)*16) = (3*16)*(16^(h-1)) := by ac_rfl
+        _ = (4*12)*(16^(h-1)) := by norm_num
+        _ = 4*(12*16^(h-1)) := by ac_rfl
+    refine ⟨h, hs, ?_⟩
+    rw [hpow]
+    calc
+      3*(16^(h-1)*16) = 4*(12*16^(h-1)) := hcoeff
+      _ ≤ 4*L := Nat.mul_le_mul_left 4 hprevle
+
+#print axioms pow16_bracket
+
 private theorem pow16_mono (a b : Nat) (hab : a ≤ b) : 16^a ≤ 16^b := by
   induction b with
   | zero =>
