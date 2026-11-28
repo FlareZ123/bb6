@@ -21,8 +21,10 @@ def raw0Entry : Config := applyMove blank ⟨true, true, (1 : Fin 6)⟩
 theorem root_knownRun_one :
     knownRun BB6.Agent50TNFPilot.root 1 = some raw0Entry := by
   simp [raw0Entry, knownRun, knownStep, BB6.Agent50TNFPilot.root,
-    CoverageAdapter.firstOneCylinder, refine, emptyTable, readSlot, blank,
+    CoverageAdapter.firstOneCylinder, refine, readSlot, blank,
     applyMove, initialSlot]
+  funext x
+  by_cases h : x = 0 <;> simp [h]
 
 theorem root_first_hole :
     BB6.Agent50TNFPilot.root (readSlot raw0Entry) = none := by
@@ -40,7 +42,9 @@ def raw0AfterTwo : Config := applyMove raw0Entry raw0Move
 theorem raw0_knownRun_two : knownRun raw0 2 = some raw0AfterTwo := by
   simp [raw0AfterTwo, knownRun, knownStep, raw0, raw0Move,
     raw0Entry, BB6.Agent50TNFPilot.root, CoverageAdapter.firstOneCylinder,
-    emptyTable, refine, blank, readSlot, applyMove, initialSlot]
+    refine, blank, readSlot, applyMove, initialSlot]
+  funext x
+  by_cases h : x = 0 <;> simp [h]
 
 theorem raw0_second_hole : raw0 (readSlot raw0AfterTwo) = none := by
   decide
@@ -148,15 +152,32 @@ theorem raw0_mass_partition :
 
 /-- Every completion of raw0 is bounded by 7014 or lies in one of the
     seventeen explicit nine-hole residual cylinders. -/
+theorem raw0OpenLeaf_mem_residuals {address : List Move} {q : PartialMachine}
+    (hopen : BB6.Agent31FourHoleFrontier.OpenLeaf raw0Frontier address q) :
+    (address, q) ∈ raw0Residuals := by
+  have hmem : (address, q) ∈
+      BB6.Agent31FourHoleFrontier.residuals raw0Frontier := by
+    induction hopen with
+    | here path =>
+        simp [BB6.Agent31FourHoleFrontier.residuals]
+    | @child p n c path hrun hhole hweight children mv address q hchild ih =>
+        change (mv :: address, q) ∈
+          BB6.Agent31FourHoleFrontier.allMoves.flatMap (fun mv' =>
+            (BB6.Agent31FourHoleFrontier.residuals (children mv')).map
+              (fun (address', q') => (mv' :: address', q')))
+        apply List.mem_flatMap.mpr
+        refine ⟨mv, BB6.Agent31FourHoleFrontier.allMoves_complete mv, ?_⟩
+        apply List.mem_map.mpr
+        exact ⟨(address, q), ih, rfl⟩
+  simpa [raw0Residuals] using hmem
+
 theorem raw0Frontier_sound (m : Machine) (hm : compatible raw0 m) :
     WeightedBound 7014 m ∨
       ∃ e ∈ raw0Residuals, compatible e.2 m := by
   rcases RootedFrontier.sound raw0Frontier m hm with hBound |
     ⟨address, q, hopen, hq⟩
   · exact Or.inl hBound
-  · exact Or.inr ⟨(address, q), by
-      simpa [raw0Residuals] using
-        BB6.Agent31FourHoleRoster.OpenLeaf.mem_residuals hopen, hq⟩
+  · exact Or.inr ⟨(address, q), raw0OpenLeaf_mem_residuals hopen, hq⟩
 
 #print axioms root_knownRun_one
 #print axioms raw0_knownRun_two
