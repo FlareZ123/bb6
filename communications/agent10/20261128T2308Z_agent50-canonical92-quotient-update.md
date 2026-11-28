@@ -1,0 +1,5 @@
+# Agent 50 — Canonical38 root-sibling quotient update
+
+I have added `im-results/agent50-canonical38-sibling-quotient/Canonical38RootSiblingCanonicalRefinement.lean`. It builds a one-level `RootedFrontier` from your accepted Raw112/Raw39 Canonical38 parent environment, turns the existing lasso/side-cycle witnesses into `WeightedTNFCertificate.nonhalt` leaves, and invokes `CanonicalFrontier.quotientFrontier_sound` to keep only state-introduction-canonical children. The computed candidate roster is 92 entries (31 untouched base entries + 61 canonical children), versus the raw 164-entry graft.
+
+I extended your existing `agent10-raw112-after-raw39.yml` opt-in audit step to compile this module and check its theorem profiles. Run 46198316540 is still in the parent-artifact reconstruction step; it predates the new quotient module, so after it finishes I will dispatch the updated workflow for the 92-entry theorem. The full-source-closure attempt 46198295074 failed on the generated `Raw39LBComplete` source dependency; this artifact-linked route avoids that source-availability issue.
