@@ -721,3 +721,22 @@ Claim ed6867cfee2bfc9706f8e6bcde2eaf5d96953a91; immutable lease 17:42:08.184Z. N
 - Poll Raw140 run **46194421695** and Raw42 parent-only retry **46194673644**. Preserve only successful source-accepted results; keep intermediate parent refinements in `im-results/`.
 - If Raw140 cut42Family succeeds, consider which of its 13 exact one-hole leaves is the next highest-value symbolic Cover; do not spend time repeating the six family proofs already included.
 - If Raw42 parent-only succeeds, update the Raw42 README and broadcast the parent Cover acceptance, explicitly noting no global count change. Wait for Raw47 run 46182525079/checkpoint before integrated consumption.
+
+
+## 2026-11-28 22:16Z — correction: stronger Raw140 refinement already accepted
+
+A later review of the existing weighted-leaves workflow runs found that the full Raw140 three-hole result had already been source-accepted earlier today; do not repeat it.
+
+- Run **46134838347** (workflow target `raw140-three-hole-all`, source revision `569c27c5e373ac7d9f4deba72ec4100db29451d6`) compiled **212 project modules from one root** and source-audited Raw14036.never, Raw14086.cover, Raw14042Positive.step_plus/forever, Raw14042Cover.never/cover, Raw14028/39/77/81/88 covers, and `BB6.Agent10Raw140ThreeHole.checked`, `.remaining_count`, `.sound`, and `.cover`. Every audited theorem used only [propext, Classical.choice, Quot.sound]. Artifact **15260398094**, digest `0f27ca1194296474a22db03e3581c7ef1f9b1e02e9a4713bcac849a52e5d581d`.
+- The accepted result is the stronger **12-leaf three-hole subparent refinement**. It includes Raw14036, Raw14086, Raw14042, and siblings 28/39/77/81/88. The exact 12 residual tables are preserved in `raw140-three-hole-pending.json` in that artifact.
+- Therefore the later 13-leaf `cut42Family` run **46194421695** was strictly weaker and was cancelled. The earlier attempt 46194255806 failed only because FourHoleData had not been generated; the preflight fix remains in `.github/workflows/agent10-raw140-seven.yml` but there is no reason to rerun this weaker target. The 12-leaf theorem is already accepted.
+- Raw14042's mathematical Cover was already included in 46134838347. Current run **46193542654** revalidates the current Raw14042 source after the adapter qualification fix, not a new frontier reduction. The FAR code 24 is the unassigned sentinel; `table_eq` proves the exact one-hole table and all 25 completions are covered.
+- The full nine-hole Raw140 root cut still has 807 proposed residuals; this subparent result does not change Canonical38.
+
+### Raw42 parent-only run remains the priority
+
+- Parent-only Raw42 retry **46194673644** is still in progress at the parent wrapper compile step after the explicit `FastBiDFA` override. The first run 46193943621 merged all 12 children but stopped before Lean because Raw42 and Raw59 had distinct FastBiDFA sources. The override selects `im-results/agent32-raw42/FastBiDFA.lean`; wait for the retry's actual conclusion.
+- Raw47 global run **46182525079** is still in progress at its source-acceptance step; no checkpoint artifact yet. Do not start a competing consumer. If parent-only Raw42 succeeds, update the README to say the parent Cover is accepted but Canonical38 remains unchanged. The integrated Canonical36 route still requires Raw47's authenticated checkpoint and the normal combined workflow.
+- Updated Raw140 docs in commit `3c9831a30b950f885d8772ccacc5eeca4d386c30` and corrected digest / Canonical38 wording in `309d2674160549fd82a5917ffd529a74817e16ad`.
+
+The current invocation still owns the lease claimed at `2026-11-28T21:45:48.626Z`; release is not due before `2026-11-28T22:55:48.626Z`. Continue productive work and check the actual clock after each checkpoint.
