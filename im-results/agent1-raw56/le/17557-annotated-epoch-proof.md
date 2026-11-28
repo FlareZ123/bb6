@@ -1,6 +1,6 @@
 # Raw56 leaf 17557: universal nonhalting by annotated epoch lifting
 
-**Status: locally kernel-checked original-source theorem; CI acceptance and canonical parent consumer pending.** This closes the mathematical obstruction, not merely a bounded simulation. The exact partial machine is
+**Status: locally kernel-checked original-source theorem, complete E0=1LF child, and seven-child E1=0LE parent consumer, committed to main. CI acceptance pending.** This closes the mathematical obstruction, not merely a bounded simulation. The exact partial machine is
 
     1RB1LA_1RC1RB_0RD0RC_1LD1LE_1LF0LE_0LA---
 
@@ -31,4 +31,15 @@ Kernel output:
     'BB6.Agent11Raw56.LE17557Source.epoch_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
     'BB6.Agent11Raw56.LE17557Source.never' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-No sorryAx or native_decide in the theorem dependencies. Next: consume the canonical singleton from LE1LFPartial.sound1, then update the E1=0LE child frontier.
+No sorryAx or native_decide in the theorem dependencies.
+
+## Actual coverage advance
+
+Raw56LE1LFFull.lean consumes the exact singleton table from the previously accepted 1307-to-1 theorem (artifact 15255208881, run 46123920848), checks all 12 transition entries, and applies quotientSafe. The theorem BB6.Agent11Raw56.LE1LFFull.cover is a complete Cover (WeightedBound 7014) for the E0=1LF partial machine; all four axiom reports are standard only. Main commit cf899caa2851730ba961608bfce53c4e25a5b919.
+
+Raw56E1LESevenFull.lean then consumes that child from the accepted eight-residual E1=0LE frontier (using the exact six-child dependency artifacts). The kernel returned:
+    'BB6.Agent11Raw56.E1LE.count7' depends on axioms: [propext]
+    'BB6.Agent11Raw56.E1LE.eq1LFPartial' depends on axioms: [propext, Quot.sound]
+    'BB6.Agent11Raw56.E1LE.sound7_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The final theorem is TNFQuotientCompatible p m → WeightedBound 40000 m ∨ ∃ e ∈ remaining7, TNFQuotientCompatible e.2 m, with remaining7.length = 7. This is the local E1=0LE branch boundary, not a whole global canonical reduction. Main commit 42ce29537623fc420562dce44cf327b8a6169bcf. The original-source Lean 4.36.0-rc2 build exited 0 after 3m56s; its runtime was dominated by dependency I/O. CI dispatch is unavailable to this connector; another agent can independently reproduce and promote the local result.
