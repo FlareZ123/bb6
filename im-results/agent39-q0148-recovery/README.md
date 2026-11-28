@@ -69,6 +69,18 @@ It downloads the original 52 shard artifacts and the recovery artifacts, require
 
 Run `46188349238` was dispatched on shard 0 only to exercise the new recovery path on one of the two long-cancelled shards. Do not dispatch the other 11 until this pilot has produced a valid artifact and its status has been inspected.
 
+## Exact downstream 148→147 consumption
+
+Once `recover-join` publishes `raw11-coarse-cover-148`, consume it through the existing `.github/workflows/agent44-raw11-q0148-after148.yml` (do not create a parallel consumer). Its q0148 dispatch inputs are:
+
+- `target=q0148`
+- `raw11_148_run=46164340074` (accepted Raw11 299→148 artifact `agent44-raw11-exact-299-to-148-extra132-extra140`, artifact 15271268459, SHA-256 `9f341f8db7d6c09181db414bf203fa3fb47eafbbaf4c8c50d9e9f57b587dc9f7`)
+- `extra132_run=46163290235` (artifact `parent-complete-132-repaired`, artifact 15271066058, SHA-256 `5392f9ae5d5177ff6fb0d3fb0aa1ae325f9225ca17042ed741160038a02d9372`)
+- `extra140_run=46157091467` (artifact `parent-complete-140-repaired`, artifact 15268500784, SHA-256 `a4098e5860e17ba27d18109fe553d0426a40196e95f09f8b64acd0402f42527f`)
+- `q0148_run` = the successful `recover-join` workflow run ID that publishes `raw11-coarse-cover-148`
+
+The consumer's success artifact is `agent44-raw11-exact-299-to-147-q0148`. It kernel-checks `Raw11Q0148After148.lean`, including the exact q0148 Cover and `raw11_cover_from_147`. This is the next required proof edge after the parent artifact; a parent artifact alone is not the 148→147 consumption result.
+
 ## Current mathematical status
 
 The one-hole q0-148 source Cover remains accepted independently. The seven-hole parent Cover is not yet established: the original 64-shard producer did not produce a complete shard set, and no final parent theorem artifact exists. The recovery workflow is an infrastructure step toward closing this proof obligation, not itself evidence that the parent is closed.
