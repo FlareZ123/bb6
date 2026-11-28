@@ -125,3 +125,17 @@ for (const code of tables)
 For each target, start from Agent 47's `raw0_path` and `raw0_knownRun_two`. The `n=2` entry is the existing `raw0Child move0RC` edge. Each subsequent row gives one `RawRootPath.step`: prove `knownRun p n = some c` and that `p (readSlot c) = none`, then refine with the listed action. The resulting partial table has exactly the eleven listed assignments and the single `D1` hole.
 
 The path list is deterministic computational evidence, not yet a Lean theorem. It should be checked in the original imported Lean source before being used in a parent frontier. The two targeted composed-QF_BV FAR searches have been queued separately in the existing `agent7-far-hard-root.yml` workflow (DFA sizes 6–7, both orientations, 120 s per instance). No FAR hit, nonhalting conclusion, parent Cover, or BB(6) bound is claimed here.
+
+## FAR search result (28 November 2026)
+
+The two exact-table composed-QF_BV searches completed and both produced at least one candidate accepted by the workflow's independent Lean proof stage:
+
+| Target | Workflow run | Job | Artifact |
+|---|---:|---:|---:|
+| F344 | 46196695048 | 141139400549 | 15283579901 |
+| F368 | 46196701772 | 141139421994 | 15284440247 |
+
+For each job, both candidate-dependent steps — “Install Lean if there is a candidate” and “Independently check every hit against infinite-tape semantics” — completed successfully. The workflow checks the generated FAR data with Lean and rejects any hit proof whose axiom report contains `sorryAx` or `native_decide`. Thus these are two Lean-checked nonhalting-certificate synthesis successes, not merely solver satisfiability claims.
+
+The generated `far-hard-shard-0` ZIP artifacts have not yet been extracted into the repository, so their exact `Data` arrays, generated theorem names, and source modules remain pending. Do not claim that either certificate is already integrated into the Raw0 frontier. The source-checked path module is being compiled by the existing rootzero gate.
+
