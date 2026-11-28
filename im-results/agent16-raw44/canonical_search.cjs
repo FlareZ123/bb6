@@ -93,3 +93,4 @@ function discover(opt={}) {
 }
 if(require.main===module){const opt=JSON.parse(process.argv[2]||'{}');let r=discover(opt);console.log(JSON.stringify(r));}
 module.exports=discover;
+Object.assign(module.exports,{run,ngram,enc,str});
