@@ -30,6 +30,19 @@ def prepare(family, child):
     stem = 'Raw40A' + family + 'E0' + child
     spec = json.loads(gzip.decompress(base64.b64decode(
         (ROOT / f'e0-{family}-{child}-recipe.json.gz.b64').read_text())))
+    bundle = ROOT / f'e0-{family}-{child}-proofs.json.gz.b64'
+    if bundle.exists():
+        expected = {
+            'Raw40E0Double.lean': 'aee3642b3d5a325c2c9cb1d2a5e6d1155f78a7cc3d6ca9db3c1de372234cffd1',
+            'Raw40E0Linear.lean': 'e6e3c67e03e3c4ee911f54d968280a8aead59f8fb18d597fb1388e52d287789f',
+            'Raw40E0Pattern37.lean': 'fdfc5f458974aaa0a6a07e66fc6d4a92240e8f0b8799cb27a7cc5e196fb7de3f',
+        }
+        sources = json.loads(gzip.decompress(base64.b64decode(bundle.read_text())))
+        assert set(sources) == set(expected)
+        for name, source in sources.items():
+            data = source.encode('utf-8')
+            assert hashlib.sha256(data).hexdigest() == expected[name], name
+            (ROOT / name).write_bytes(data)
     assert spec['parent'] == f'1RB{family}_1RC---_0RD---_1LD1LA_{child}---_------'
     out = ROOT / 'e0' / family / child
     out.mkdir(parents=True, exist_ok=True)
