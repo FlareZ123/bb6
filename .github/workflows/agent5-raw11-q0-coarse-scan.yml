@@ -1172,36 +1172,65 @@ jobs:
           test "$ACTUAL_REVISION" = "$EXPECTED_REVISION"
           python im-results/agent13-coverage/unpack.py
           ID="$ID" python - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, re
           parent = int(os.environ['ID'])
+          generated = pathlib.Path('/tmp/coarse-generated')
           existing_root = pathlib.Path('/tmp/coarse-existing')
           existing = {}
+          def roots_for(shard):
+              return {line.strip() for line in (generated / f'shard-{shard}.txt').read_text().splitlines() if line.strip()}
+          def modules_for(directory):
+              manifest = json.loads((directory / 'manifest.json').read_text())
+              return {entry['module'] for entry in manifest['modules']}
           for directory in existing_root.glob(f'raw11-q0-sharded-part-{parent}-*'):
               if not directory.is_dir() or not (directory / 'manifest.json').is_file():
                   continue
               shard = int(directory.name.rsplit('-', 1)[1])
               if shard in existing:
                   raise SystemExit(f'duplicate original shard {shard}')
+              missing_roots = sorted(roots_for(shard) - modules_for(directory))
+              if missing_roots:
+                  raise SystemExit(f'original shard {shard} artifact omits roots: {missing_roots}')
               existing[shard] = directory
-          recovered = {}
-          for status_path in pathlib.Path('/tmp/recoveries').rglob('recovery-status.json'):
-              status = json.loads(status_path.read_text())
-              if status.get('parent_id') != parent or not status.get('complete'):
+          recovery_dirs = []
+          covered = {}
+          recovery_root = pathlib.Path('/tmp/recoveries')
+          for manifest_path in recovery_root.rglob('manifest.json'):
+              directory = manifest_path.parent
+              status_path = directory / 'recovery-status.json'
+              status = json.loads(status_path.read_text()) if status_path.is_file() else {}
+              if status and status.get('parent_id') != parent:
                   continue
-              shard = int(status['shard'])
-              directory = status_path.parent
-              if not (directory / 'manifest.json').is_file():
-                  raise SystemExit(f'recovery shard {shard} has no manifest')
-              if shard in recovered:
-                  raise SystemExit(f'multiple complete recovery cuts for shard {shard}; select one run per shard')
-              recovered[shard] = directory
-          overlap = sorted(set(existing) & set(recovered))
-          missing = sorted(set(range(64)) - set(existing) - set(recovered))
-          if overlap or missing:
-              raise SystemExit(f'inexact shard coverage: overlap={overlap}, missing={missing}')
-          directories = [existing[i] for i in sorted(existing)] + [recovered[i] for i in sorted(recovered)]
-          pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\n' for d in directories))
-          print(f'validated {len(existing)} original and {len(recovered)} recovered shard artifacts')
+              if status:
+                  shard = int(status['shard'])
+              else:
+                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\\d+)', directory.name)
+                  if not match:
+                      continue
+                  shard = int(match.group(1))
+              if shard < 0 or shard >= 64:
+                  raise SystemExit(f'recovery artifact has out-of-range shard ID {shard}')
+              if status.get('forbidden_axiom_marker'):
+                  raise SystemExit(f'recovery shard {shard} contains forbidden axiom marker')
+              module_names = modules_for(directory)
+              expected_roots = roots_for(shard)
+              declared = status.get('root_modules')
+              if declared is None:
+                  missing_from_status = set(status.get('missing_roots', []))
+                  declared = sorted(expected_roots - missing_from_status)
+              present = set(declared) & expected_roots & module_names
+              covered.setdefault(shard, set()).update(present)
+              recovery_dirs.append(directory)
+          missing_by_shard = {}
+          for shard in sorted(set(range(64)) - set(existing)):
+              missing_roots = sorted(roots_for(shard) - covered.get(shard, set()))
+              if missing_roots:
+                  missing_by_shard[shard] = missing_roots
+          if missing_by_shard:
+              raise SystemExit(f'recovery does not yet cover all root modules: {missing_by_shard}')
+          directories = [existing[i] for i in sorted(existing)] + sorted(set(recovery_dirs))
+          pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\\n' for d in directories))
+          print(f'validated {len(existing)} original shard artifacts and {len(recovery_dirs)} recovery batch artifacts')
           PY
           mapfile -t PARTS < /tmp/recovery-part-dirs.txt
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-union "${PARTS[@]}"
