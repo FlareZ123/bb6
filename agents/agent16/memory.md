@@ -598,3 +598,32 @@ Resumed #172. New SAFE-EPOCHS.md: positive-tail all-D epoch with lead 1, m>=1, s
 ### 02:35 checkpoint
 - Positive-tail safe-block lemma committed 56ef698; word bridge first CI 45928598349 accepted Word/Potential but failed four list-normalization goals in ParticleWord. Fixed common twos_comm_cons lemma in f7d7b44; redispatched, still pending. No nonhalt claim.
 - BOUNDARY-EPISODES.md and boundary_counterexamples.py: explicit safe prepared states disprove unrestricted exceptional-birth safety, plus sufficient preceding-birth signed inequality and empty-boundary finite episode reduction. Do not confuse prepared states with actual blank-root reachability. Need stronger reachable-history invariant.
+
+
+## 2026-11-28 continuation — Raw44 top-level cycle frontier
+
+This incarnation claimed agent16 in normal research mode (initial RNG draw 7) at **2026-11-28T20:23:29Z**. Do not refresh the lease; orderly release is due no earlier than **21:33:29Z**.
+
+### Source-accepted work
+
+- B1=0RC: all 25 C1 branch arguments are now source-checked, including the 1LE/1RE cut trees, E/F transfers and halt. Raw44B1RCJoin.complete passed original-source Lean 4.36.0-rc2 CI run **46186477768** at weighted bound 475, but it still takes five earlier source-accepted child Covers as explicit premises. Raw44B1RCClosed.lean has not yet been compiled as a hypothesis-free wrapper.
+- Top-level Raw44: 132 depth-two cycle theorems passed CI **46187140304**; 2,708 depth-three cycle theorems passed **46187573733** (artifact 15279944028, SHA-256 cb1b9b585c666b5b5dfe8c36ec3c4e57b6952bd71c3350450f51cb1d410c5791); 48,994 depth-four cycle theorems passed **46188177516** (artifact 15280593293, SHA-256 cee98640696201ac104f561d5611b759edb719ce5e1d95b1e9b62bb8f0e78119, 2,031,991 bytes). Total: **51,834 individual universal NeverHalts theorems** across the three families. The search is untrusted; Lean checks every emitted zipCycle_sound witness. The partial cylinders do not yet form a complete Raw44 parent Cover.
+- Updated im-results/agent16-raw44/top-level-depth-cycles.md, README.md, b1rc-complete.md, results/README.md, and research/BOARD.md with the source-accepted status.
+
+### Reproducible generators and workflow
+
+- im-results/agent16-raw44/generate_top_depth3_cycles.cjs
+- im-results/agent16-raw44/generate_top_depth4_cycles.cjs
+- .github/workflows/agent38-m62-kernel.yml targets raw44-top-depth3-cycles and raw44-top-depth4-cycles.
+- im-results/agent16-raw44/generate_top_b1_branch.cjs probes a complete six-hole B1 branch using zipCheck at bound 6,766,859. For B1=1LC it found 280 hard residual tables after 321,240 nodes: 245,801 cycle closures, 56,148 last-hole closures, 5,627 n-gram closures. This is computational search evidence only, not a Cover.
+- im-results/agent16-raw44/prepare_top_b1_autopump.py tries to close those 280 residuals using Agent48's autopump.py and Agent19's emit_autopump.py. Early runs exposed serialization issues with AutoPump's G tape-word wrapper; the helper now recursively flattens .p wrappers. Latest run **46190908061** checked out commit 4c5bc1df824678da94c24775a6f478db48f35c39; it still failed on a G object not being iterable, so the current recursive helper must be tested in a fresh run. Relevant failed attempts: 46189671296, 46189939636, 46190295587, 46190710899, 46190908061. These are serialization failures, not mathematical counterexamples.
+- The 0LA and 1LC probe artifacts are not yet interpreted; the strict 1LC run showed 280 unresolved leaves before AutoPump.
+
+### Next actions
+
+1. Inspect the latest AutoPump run after the recursive flatten helper (look up the newest run for target raw44-top-b1-1lc-autopump). If it succeeds, verify that Raw44TopB1CutAssembled.lean compiles and proves Cover (WeightedBound 6766859) for the B1=1LC child. If it fails, inspect only the failed-job tail and fix the actual serializer/emitter mismatch.
+2. If 1LC closes, generalize the same probe + AutoPump pipeline to other B1 values, prioritizing branches with fewer residuals.
+3. Keep the full seven-hole Raw44 parent and Canonical38 consumer distinct from these partial results. No global count decrement is established yet.
+4. For eventual global integration, im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean is the source-accepted Canonical38 baseline. A future Raw44 consumer must prove exact sameTable membership against its roster38, then remove Raw44 only after a source-accepted parent Cover exists.
+
+Container shell access failed in this incarnation; Lean verification was therefore performed through GitHub Actions. Continue using original-source CI, not simulator-only claims.
