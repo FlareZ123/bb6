@@ -41,8 +41,7 @@ theorem rootAfterOne_slot :
 
 theorem rootAfterOne_hole :
     BB6.Agent50TNFPilot.root (readSlot rootAfterOne) = none := by
-  rw [rootAfterOne_slot]
-  simp [BB6.Agent50TNFPilot.root, CoverageAdapter.firstOneCylinder, emptyTable]
+  decide
 
 /-- The root-sibling parent is an authentic one-step descendant of the
     first-one root, so it can be used by RootedFrontier. -/
@@ -136,7 +135,7 @@ noncomputable def rootSiblingFrontier (parent : Move)
 theorem rootSiblingFrontier_residuals_eq (parent : Move)
     (hp : parent ∈ rootLevelMoves) :
     residuals (rootSiblingFrontier parent hp) = siblingReplacement parent := by
-  simp [rootSiblingFrontier, RootedFrontier.residuals, siblingReplacement,
+  simp [rootSiblingFrontier, residuals, siblingReplacement,
     rootSiblingOpenMoves, rootSiblingChild]
 
 /-- Keep only child addresses canonical under state-introduction renaming.
@@ -155,8 +154,9 @@ theorem canonicalSiblingLocalSound (parent : Move)
         ∃ r ∈ canonicalSiblingReplacement parent,
           TNFQuotientCompatible r.2 m := by
   intro m hm
-  rcases quotientFrontier_sound (rootSiblingFrontier parent hp)
-      (siblingCut parent) (by omega) (rootSiblingParent_support parent) m
+  rcases quotientFrontier_sound 6766859 (siblingCut parent)
+      (rootSiblingParent parent) (rootSiblingFrontier parent hp)
+      (by omega) (rootSiblingParent_support parent) m
       (compatible_quotient hm) with hb | ⟨address, q, hopen, hcan, hq⟩
   · exact Or.inl hb
   · have hmem : (address, q) ∈ residuals (rootSiblingFrontier parent hp) :=
