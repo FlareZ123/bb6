@@ -37,6 +37,7 @@ theorem runOpenSubCalls_sound (n fuel : Nat) (s t : RLEStack) (c : Nat)
     | halted => rw [hs] at h; contradiction
     | stepped d s' =>
       rw [hs] at h
+      dsimp only at h
       cases hr : runOpenSubCalls n fuel s' with
       | none => rw [hr] at h; contradiction
       | some p =>
@@ -48,6 +49,7 @@ theorem runOpenSubCalls_sound (n fuel : Nat) (s t : RLEStack) (c : Nat)
         rw [shift_eq] at h1
         have h2 := ih s' t e hr (shift 2 ks) (shift_ne_nil 2 hne)
         rw [shift_add,show 2*n+2=2*(n+1) by omega] at h2
+        simp only [overhead]
         exact_counted (ReachesIn.trans h1 h2)
 
 def calls1to10ZeroIn : RLEStack := [(0,1),(3,1),(0,9),(6,1)]
@@ -92,6 +94,7 @@ theorem body_cycle_step (m k : Nat) (ks : List Nat) (hne : ks ≠ []) :
   have h12 := ReachesIn.trans h1 h2
   have h123 := ReachesIn.trans h12 h3
   rw [overhead_ten,show (20:Nat)=2*10 by decide,g_shift,absorb_after_eleven ks hne] at h123
+  change TopStep (13*g ks+78*d ks+160*m+28*k+1283154) _ _
   exact_counted h123
 
 theorem body_cycles_all (n m k : Nat) (ks : List Nat) (hne : ks ≠ []) :
