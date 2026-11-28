@@ -1,5 +1,9 @@
 # Six-bank conversion for Raw140 siblings 37/40/44/83
 
+## Current frontier
+
+All three high-bank drains and all twelve low B-bank routes now have locally kernel-checked common-table reachability laws. The remaining problem is the closed return invariant (including insufficient-bank cases, the exceptional B-to-C counter exit and subsequent section returns), followed by authentic-root composition for the four siblings. No Cover or canonical-roster reduction is established by these lemmas.
+
 ## Proved transition
 
 In the common partial table (A1,F0,F1 undefined), write F(u,v,w,s;X) for ER with left list 1 (133)^u 22 6^v 7 3^w X, right list tail(s), and arbitrary left suffix X. The six cyclic tails have ranks 0..5 in the order 542, 152, 1121, 5215, 1155, 11511; rho advances the rank, and e(s)=1 exactly at rank 5.
@@ -64,4 +68,28 @@ For the 542 branch, Raw14037GBank.seed542 consumes twelve 3-blocks and creates P
 
 ## Third arithmetic drain: B-right to mixed 3/5 bank
 
-Raw14037BRight.start proves for each of M37/M40/M44/M83 that B(p+1,n+2,s) = BR(5^(p+1),(644)^(n+2)tailB(s)) reaches K(7,p,n+carry(s),rho(s);[]), where K(p,k,n,s;X)=AR(3^p 5^k X,(644)^n tailB(s)). The only variant-sensitive part is the bounded framed entry, independently kernel-decided for all four tables. The common-table advance law is K(p,k+3,n+2,s;X) -> K(p+9,k,n+carry(s),rho(s);X). The collect/drop4/large steps use arbitrary unchanged frames. The exact rank z=6n+rank(s) falls by eleven per pass; thus with j=floor(max(z-1,0)/11), k>=3j, drain reaches K(p+9j,k-3j,n',s';X) with n'<2 and 6n'+rank(s')=z-11j. All exported theorems checked locally (advance/drain [propext, Quot.sound], start also Classical.choice). This complements both earlier rank-decreasing drains. Low B-tail exit classification remains outstanding. No new Cover closure is claimed.
+Raw14037BRight.start proves for each of M37/M40/M44/M83 that B(p+1,n+2,s) = BR(5^(p+1),(644)^(n+2)tailB(s)) reaches K(7,p,n+carry(s),rho(s);[]), where K(p,k,n,s;X)=AR(3^p 5^k X,(644)^n tailB(s)). The only variant-sensitive part is the bounded framed entry, independently kernel-decided for all four tables. The common-table advance law is K(p,k+3,n+2,s;X) -> K(p+9,k,n+carry(s),rho(s);X). The collect/drop4/large steps use arbitrary unchanged frames. The exact rank z=6n+rank(s) falls by eleven per pass; thus with j=floor(max(z-1,0)/11), k>=3j, drain reaches K(p+9j,k-3j,n',s';X) with n'<2 and 6n'+rank(s')=z-11j. All exported theorems checked locally (advance/drain [propext, Quot.sound], start also Classical.choice). This complements both earlier rank-decreasing drains. The low-tail cases with sufficient remaining 5-bank are handled below. No new Cover closure is claimed.
+
+
+## Complete low B-bank routes with sufficient left bank
+
+The generator [generate_raw140_37_blow.py](generate_raw140_37_blow.py) emits `Raw14037BLowLocal.lean` (40 elementary affine laws) and `Raw14037BLow.lean` (12 composed routes). Both compiled locally with Lean 4.36.0-rc2 against the restored original dependencies from artifact 15220415544; every exported theorem prints only [propext, Quot.sound]. Reproduce with the generator's `local` and `routes` arguments, compile the first module before the second.
+
+For an arbitrary left suffix X and p natural, each input AR(3^p 5^j X,R) reaches EL(X,1^(p+d) 5 T) unless marked exceptional. The cost is exact primitive transitions.
+
+| R | j | d | T | cost |
+|---|---:|---:|---|---|
+| 62 | 2 | 1 | 215 | 47p+105 |
+| 64 | 3 | 4 | 42 | 69p+228 |
+| 6221 | 2 | 1 | 2222 | 47p+127 |
+| 6421 | 4 | 7 | 42 | 91p+445 |
+| 6405 | 4 | 7 | 42 | 91p+435 |
+| 62542 | 4 | — | exceptional | 66p+886 |
+| 64462 | 4 | — | exceptional | 66p+868 |
+| 64464 | 4 | 7 | 215 | 91p+487 |
+| 6446221 | 4 | 9 | 42 | 91p+499 |
+| 6446421 | 6 | 11 | 215 | 135p+1063 |
+| 6446405 | 6 | 11 | 215 | 135p+1051 |
+| 64462542 | 5 | 10 | 215 | 113p+784 |
+
+Both exceptional rows reach BL(3^(p+2)5X,23 2^7 31). The symbolic generator uses only common partial-table transitions, homogeneous sweeps, and the previously established ER one-bank iteration. Its generated proof terms establish each formula for all p, including zero, rather than extrapolating from samples. Source commit 43eead3381e579cde796f7ceee030969eb997c96 pins the generator. These routes cover the twelve residual B-counter tail shapes when their remaining left 5-bank contains at least j symbols; no claim about shorter banks follows. The exceptional route opens a C-counter phase; the ordinary EL exits require their onward composition.
