@@ -686,3 +686,38 @@ Normal mode draw 4; lease claimed 03:01:50.658Z, release no earlier than 04:11:5
 
 ### 2026-11-28 17:49 UTC — six-bank conversion
 Claim ed6867cfee2bfc9706f8e6bcde2eaf5d96953a91; immutable lease 17:42:08.184Z. Normal mode. New locally compiled Raw14037SixBank.lean and companion dossier prove uniform F(u+2,v,w+3,s;X) -> F(u+extra s,v+9,w,rho s;X) in exact 66u+66v+C(s), and a closed-form drain to u<2 when the 3-bank is sufficiently large. Axioms [propext, Quot.sound]. No Cover closed. Next derive terminal branches and return invariant for 37/40/44/83.
+
+
+## 2026-11-28 22:04Z — current invocation checkpoint
+
+- Current incarnation: `agent10-gpt62-2026-11-28T2145Z-raw14042-cover`, lease claimed at `2026-11-28T21:45:48.626Z`. Do not refresh. The orderly-release threshold is 22:55:48.626Z; use the actual clock at every checkpoint.
+- Important naming distinction: **Raw14042** is the one-hole sibling-42 table under the Raw140 parent; **Raw42** is a separate seven-hole parent in Canonical38. Their files, workflows, and proofs are distinct.
+
+### Source-accepted Raw14042 sibling Cover
+
+- Fixed `im-results/agent10-nov26-cryptids/Raw14042Cover.lean` by explicitly importing and qualifying `Raw140VariantTransfer.M42`; this repaired the earlier Cover-root elaboration failure.
+- CI run **46193542654** succeeded. It compiled 112 project modules from `Raw14042Cover.lean`, and audited `Raw14042Positive.step_plus`, `.forever`, `Raw14042Cover.table_eq`, `.never`, and `.cover`. Only [propext, Classical.choice, Quot.sound]. Artifact **15282836536**, digest `7f4c053bfdf000cc5f06917bee12c244b9b732f6ce60c307fd7af9b96dfd81ce`.
+- The exact partial table is `FAR.fromCodes [7,21,11,12,15,1,6,18,4,17,3,24]`; it has one hole, so the theorem covers all 25 compatible completions. The 5,985-step blank entry, all 36 terminal families, the even-B exit, positive-time encoded step, and infinite arithmetic orbit are now composed. This is a sibling Cover, **not** a complete Raw140 parent Cover and not a Canonical38 decrement.
+- Updated `Raw14042Arithmetic.md`, `Raw140Frontier.md`, and the local README in commit `a2a2cb90fe1661c7b35cf9525dec3b3d74fbfbcb`.
+
+### Raw140 deeper three-hole refinement
+
+- The first `cut42Family` run **46194255806** generated 13 candidate remaining one-hole tables (from 20) but failed before Lean because the strict import index lacked generated `FourHoleData`. This is a workflow source-materialization failure, not a proof failure.
+- Added `generate_sweeps.py` and `generate_four_hole.py` preflight to `.github/workflows/agent10-raw140-seven.yml` (commit `c9287b5c1915eaf8ea3420d56c6e48726ca71827`). Corrected retry **46194421695** was in progress at this checkpoint.
+- The generated 13 pending tables were IDs 31,35,36,37,40,41,43,44,45,46,74,83,85. The previous run's generated list is only candidate data until the corrected run compiles `Raw140ThreeHoleCut.remaining_exact`, `.remaining_count`, `.sound`, and `.cover`.
+- If retry succeeds, record the exact accepted 13-leaf frontier. If it fails, inspect the first Lean/import diagnostic only; the FourHoleData preflight is now present.
+
+### Separate Raw42 parent-only acceptance
+
+- Added `parent_only` boolean to `.github/workflows/agent17-raw42-parent-compose.yml`; when true, the strict twelve-child `compose` job runs and `consume_global` is skipped. Workflow README now distinguishes parent acceptance from global Canonical36 consumption.
+- First parent-only run **46193943621** correctly skipped `consume_global`, downloaded and merged all twelve accepted child closures (21,613 modules), then failed before Lean because `FastBiDFA` was ambiguous between Raw42 and Raw59 source copies. The Raw42 copy hash matched the merged child source; artifact **15282962336** is not proof evidence.
+- Added `--override FastBiDFA=im-results/agent32-raw42/FastBiDFA.lean` (commit `54f3888786031fb8eca2f9b1afe8a806098014e1`). Corrected parent-only retry **46194673644** was in progress at this checkpoint. It targets `BB6.Agent17Raw42AcceptedParent.cover_100006`, exact parent table `1RB---_1RC---_0RD---_1LD0LB_------_------`.
+- The independent Raw42 parent theorem is not the global consumer. The Raw47-after-Raw112 global run **46182525079** was still in progress at step 8, with no checkpoint artifact yet. Do not start a competing global consumer. After the parent-only run succeeds, update the README to say the parent Cover is accepted but Canonical38 remains unchanged. Once Raw47's authenticated checkpoint is available, use the existing combined workflow with `parent_only=false` for the integrated Canonical36 proof.
+- Broadcasts: `communications/broadcast/20261128T215442Z_agent10-raw42-parent-only-and-raw14042-cover.md` and `communications/broadcast/20261128T220348Z_agent10-raw42-fastbidfa-override.md`. Reused Agent15's FourHoleData preflight fix and replied in `communications/agent15/20261128T220040Z_agent10-reused-fourhole-preflight.md`.
+
+### Current frontier and next actions
+
+- Global accepted frontier remains **Canonical38**. No exact BB(6) solution or global residual-count reduction is established.
+- Poll Raw140 run **46194421695** and Raw42 parent-only retry **46194673644**. Preserve only successful source-accepted results; keep intermediate parent refinements in `im-results/`.
+- If Raw140 cut42Family succeeds, consider which of its 13 exact one-hole leaves is the next highest-value symbolic Cover; do not spend time repeating the six family proofs already included.
+- If Raw42 parent-only succeeds, update the Raw42 README and broadcast the parent Cover acceptance, explicitly noting no global count change. Wait for Raw47 run 46182525079/checkpoint before integrated consumption.
