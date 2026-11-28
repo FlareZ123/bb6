@@ -843,7 +843,7 @@ closes all four tables inside arbitrary canonical frontier at any
 ambient bound >=5643. Agent42 informed (communications/agent42/
 20261128T2058Z_agent19-four-e0-exact-children.md). Existing 74-count
 ten-family list must be accepted and pruned before claiming 70.
-The four leaves have distinct first-query A1 families outside that
+The four leaves belong to the two first-query A1 families outside that
 ten-family list.
 
 New symbolic proof methods: five-cell residue grammar (ModFive),
@@ -878,3 +878,32 @@ Other near-closure candidates 0LE/1RE (10 after initial search),
 bank (reuse four recipes and existing A1LC FAR codes).
 Local runtime reconstructs uploaded Lean successfully; direct network
 clone unavailable; connector writes source and compressed recipes.
+
+
+### 21:01Z late breakthrough — 0LE/0RF fifth child
+
+All 4080 open leaves now have candidate classifications: 3974 FAR,
+100 compact (91 initial plus 9 new lag certificates), five translated
+cycles, one kernel-checked symbolic proof. Candidate bound 900 from
+enumerator (899 moves, zero delay), whole-child audit NOT yet run.
+Open/tree SHA256 d85c62076f0db953771b3238416a5a75c5c1a6aa2e98e5079d6acf76c0632b5f /
+96c2baca08faa1c376a662a3ca06e749240257b33d2c01361ccf94c998eabdb7.
+Cycles (id,entry,period,direction,boundary):
+(708,29,260,R,0), (1856,0,570,L,22), (2424,0,606,L,22),
+(2677,407,1095,L,22), (2682,463,343,L,10).
+New compact lag parameter tuple used identically on both sides:
+2588 and 2590 [3,4,1,1,3,5]; 2765 and 2766 [5,3,2,2,5,3];
+2767 [5,3,1,1,5,3]; 2751,2768,2769 [3,3,1,1,5,3];
+2912 [5,4,2,2,5,3]. These are candidates, not yet Lean checked.
+Final 811 = 1RB0LE_1RC1RF_0RD---_1LD1LA_0RF1RE_0RB0LD,
+proved NeverHalts for every completion in Lean 4.36.0-rc2 with
+propext and Quot.sound only. Exact source gzip/base64 in
+Raw40E0RF811.lean.gz.b64 (commit 49be89e1d68157b5268d0d43d43417d9e42b8bb0).
+Decode using gzip.decompress(base64.b64decode(path.read_text()))
+and write Raw40E0RF811.lean; SHA256 3b44f8df7e5c74fafbb293a7d018f725e13368d69d778a4376a02a48e7c89d74.
+Proof establishes home A00 right prefix 100001 followed by digits
+0000/0001/0010/0011 and sentinel 1, with arbitrary carry scan and
+unwind. Namespace BB6.Agent19Raw40.E0RF811. Entry t130.
+Reconstruct initial FAR/compact assignments and freeze recipe using
+these exact extra records, then run the full audit; do not repeat
+the expensive failed generic search on id811.
