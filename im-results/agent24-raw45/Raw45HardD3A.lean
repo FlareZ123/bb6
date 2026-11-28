@@ -50,6 +50,13 @@ private theorem commute_one (n : Nat) :
       _ = [true,true] ++ ([true] ++ rep [true,true] n) := by rw [ih]
       _ = [true] ++ rep [true,true] (n+1) := by rfl
 
+private theorem rep_add (P : List Bool) (m n : Nat) :
+    rep P (m+n) = rep P m ++ rep P n := by
+  induction m with
+  | zero => simp [rep]
+  | succ m ih =>
+    simp only [Nat.succ_add, rep, ih, List.append_assoc]
+
 /-- Genuine blank entrance, at 10 original machine steps. -/
 theorem entry : run0 table 10 ⟨0,[],[]⟩ = some (phase 0) := by rfl
 
@@ -60,7 +67,7 @@ theorem growth (n : Nat) :
       some ⟨1,[true,true],rightWord n⟩ := by
     exact start (rightWord n)
   have h2 : run0 table (2*(2*n+1))
-      ⟨1,[true,true],rightWord n⟩ =
+      ⟨1,[true]++[true],rightWord n⟩ =
       some ⟨1,[true]++rep [true,true] (2*n+1)++[true],[false]⟩ := by
     simpa only [rightWord,List.nil_append,List.append_nil,
                 List.append_assoc,List.cons_append] using
@@ -72,14 +79,21 @@ theorem growth (n : Nat) :
       [true,true]++rep [true,true] (2*n) := by
       rw [show 2*n+1=(2*n)+1 by omega]
       rfl
-    rw [hh]
     have hc := commute_one (2*n)
-    simpa only [List.append_assoc,List.cons_append,List.nil_append] using
-      congrArg (fun v : List Bool => [true,true,true]++v) hc
+    calc
+      [true] ++ rep [true,true] (2*n+1) ++ [true] =
+          [true,true,true] ++ (rep [true,true] (2*n) ++ [true]) := by
+            rw [hh]
+            simp only [List.append_assoc,List.cons_append,List.nil_append]
+      _ = [true,true,true] ++ ([true] ++ rep [true,true] (2*n)) := by
+            rw [hc]
+      _ = [true,true,true,true] ++ rep [true,true] (2*n) := by
+            simp only [List.append_assoc,List.cons_append,List.nil_append]
   have hright : [true]++rep [true,true] (2*n+3) =
       [true,true,true,true,true,true,true]++rep [true,true] (2*n) := by
-    rw [show 2*n+3=(2*n)+3 by omega]
-    rfl
+    rw [show 2*n+3 = 3+(2*n) by omega]
+    rw [rep_add [true,true] 3 (2*n)]
+    simp [rep, List.append_assoc]
   have h3 : run0 table 9
       ⟨1,[true]++rep [true,true] (2*n+1)++[true],[false]⟩ =
       some ⟨4,[true]++rep [true,true] (2*n+3),[false]⟩ := by
