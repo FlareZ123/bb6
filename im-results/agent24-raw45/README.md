@@ -347,3 +347,35 @@ until the other 137 residuals have upper/nonhalting
 certificates, the six M1–M6 growth proofs pass, and an
 entire source-sound parent assembly is built. No global BB(6)
 claim follows from counting these canonical leaves.
+
+## Depth-three expansion: 1,710 source-accepted nonhalting cylinders
+
+The original-source Lean gates now accept all 1,710 four-hole nonhalting cylinders from the depth-three expansion of the 137 unresolved five-hole residuals:
+
+- 1,645 translated `zipCycle` certificates in `Raw45Depth3Cycles00.lean` through `Raw45Depth3Cycles16.lean` (17-shard matrix run 46093644994).
+- 63 sparse n-gram certificates in `Raw45Depth3NGram63.lean` (run 46094252660; widths 1/2/3/4 have counts 43/4/6/10).
+- Two arbitrary-parameter growth recurrences in `Raw45HardD3A.lean` and `Raw45HardD3B.lean` (runs 46181596346 and 46181600313).
+
+Each cylinder has four undefined rows and therefore 25^4 = 390,625 literal completions. The local universal nonhalting implications cover 1,710 such cylinders. Their recorded first-hole paths give the intended disjointness; the full path-disjointness/cardinality calculation is not a separate Lean theorem. The proposed physical-table contribution is 667,968,750.
+
+## Parent124: one complete five-hole residual cover
+
+`Raw45Depth2Parent124.lean` now proves `Cover (WeightedBound 119) parent124`. Its source gate passed in run 46182887946. The proof combines 18 cycle children and six four-hole `Raw45Depth3FullResidual` Covers; the remaining query outcome halts. `Raw45Depth2Connections.lean` passed in run 46183031178 and establishes that this exact five-hole parent is the Raw45 refinement with B1=1RE and E1=0RE.
+
+This classifies all 25^5 = 9,765,625 completions of that parent as either halting by step 119 or nonhalting. It closes one of the 137 five-hole residual parents, but it is a mixed Cover, not an all-nonhalting cylinder; do not add its 25^5 completions to the nonhalting count. Its six four-hole subcovers should be removed from the discovery frontier when the manifest is regenerated. The current depth-three manifest still reports 1,450 fourth-hole-query residuals, so do not publish a revised residual total until that regeneration is done.
+
+## Depth-four growth result
+
+`Raw45Depth4GrowthSample1.lean` proves that the residual
+
+```text
+1RB1LB_1RC0LA_0RD0LE_1LD1RB_---1RA_------
+```
+
+is nonhalting for every completion of its three undefined rows E0, F0, F1. The blank run reaches the E-state section `(E, 11, 00(10)^(2k+4)1)` at step 66, and each epoch returns to the next section in exactly `12*k+45` steps. The proof uses exact `sweepR` and `sweepL` packets and `never_of_growth`; it is not finite-run extrapolation. The original-source/axiom gate passed in run 46183703854. This is one of the depth-four survivors listed in `depth4-250step-frontier.md` and covers 25^3 = 15,625 literal completions.
+
+Including this additional cylinder, the proposed cumulative Raw45 nonhalting count is 3,685,562,500, conditional on the recorded first-hole disjointness audit. The parent124 Cover is separate and not included in that count.
+
+## Current bottleneck
+
+The Raw45 parent is still not closed. The 1,450 fourth-hole-query count is a discovery-manifest count and must be regenerated after incorporating parent124's six subcovers. The depth-four 250-step frontier remains exploratory except for individual residuals now supported by all-time Lean proofs. No Canonical38 representative reduction has yet been established from this work.
