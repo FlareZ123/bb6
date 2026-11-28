@@ -20,6 +20,10 @@ on:
         required: true
         default: 23
 
+      preserve_compiled:
+        description: "Export compiled objects and source copies for local proof continuation"
+        type: boolean
+        default: false
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
@@ -384,3 +388,14 @@ jobs:
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Export optional compiled objects for local proof continuation
+        if: ${{ always() && inputs.preserve_compiled && inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-lean-source-closure
+          path: |
+            /tmp/lean-source-closure/compiled/
+            /tmp/lean-source-closure/manifest.json
+          if-no-files-found: ignore
+          retention-days: 14
