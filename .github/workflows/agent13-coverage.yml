@@ -3868,6 +3868,8 @@ jobs:
             # Raw112's accepted Canonical38 consumer imports Raw39LAComplete,
             # which is a deterministic generated Lean source, not a checked-in file.
             python im-results/agent11-raw39/prepare_raw39la_frontier.py
+            # Raw39AcceptedSeven also imports the 1LB semantic frontier.
+            python im-results/agent11-raw39/prepare_semantic_branch.py 1LB
           fi
           target=im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
           if [ "$TARGET" = weighted-tnf-canonical38-root-sibling ]; then
