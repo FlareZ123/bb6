@@ -579,5 +579,51 @@
       "depth": 3,
       "rows": 3449
     }
+  },
+  {
+    "id": 3,
+    "index": 2,
+    "table": "1RB1LA_1RC1LB_0LA1RD_1RF0LE_0RB1LD_---1RE",
+    "module": "Agent44Extra3Finite",
+    "namespace": "BB6.Agent44Extra3Finite.L2",
+    "tableName": "table",
+    "bound": 37161,
+    "prepare": "finite-trace",
+    "witness": {
+      "steps": 37155,
+      "slot": 10
+    }
+  },
+  {
+    "id": 3,
+    "index": 24,
+    "table": "1RB1LA_1RC1LB_0LA1RD_0RB1LE_1RF0LD_---1RE",
+    "module": "Agent44Extra3Finite",
+    "namespace": "BB6.Agent44Extra3Finite.L24",
+    "tableName": "table",
+    "bound": 37233,
+    "prepare": "finite-trace",
+    "witness": {
+      "steps": 37227,
+      "slot": 10
+    }
+  },
+  {
+    "id": 9,
+    "index": 6,
+    "table": "1RB1LA_1RC0RC_0LA0RD_0RB0LE_0LD0LF_---1LB",
+    "module": "Agent44Extra9Packed",
+    "namespace": "BB6.Agent44Extra9Packed",
+    "tableName": "table",
+    "bound": null,
+    "prepare": "packed-far",
+    "witness": {
+      "k": 8,
+      "kind": "lag6",
+      "mirror": false,
+      "cap": 2,
+      "depth": 3,
+      "rows": 22614
+    }
   }
 ]
