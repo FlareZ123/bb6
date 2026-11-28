@@ -46,7 +46,10 @@ private theorem two_mul_lt_pow4_pred (k : Nat) (hk : 3 ≤ k) :
         have hp := ih hk'
         have hpow : 4^((k+1)-1) = 4^(k-1)*4 := by
           have hsub : (k+1)-1 = k := by omega
-          rw [hsub, show k = (k-1)+1 by omega, Nat.pow_succ]
+          rw [hsub]
+          calc
+            4^k = 4^((k-1)+1) := by congr 1 <;> omega
+            _ = 4^(k-1)*4 := by rw [Nat.pow_succ]
         have hpos : 0 < 4^(k-1) := Nat.pow_pos (by decide)
         rw [hpow]
         omega
@@ -117,8 +120,9 @@ theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
   let m := 2*4^(2*k-3)
   have hpow := rank_window (p 0) k hk hp0
   have hfin : FiniteInterior p y d (j+n) := finiteOfInfinite h (j+n)
-  have h1 := finite_shift hfin i n (by omega)
-  have h2 := finite_shift hfin j n (by omega)
+  have hjN : j ≤ j+n := Nat.le_add_right j n
+  have h1 := finite_shift hfin i n (Nat.add_le_add_right (Nat.le_of_lt hij) n)
+  have h2 := finite_shift hfin j n (Nat.le_refl _)
   have h2' : FiniteInterior (fun r => p (j+r)) (fun r => y (j+r))
       (fun r => d (i+r)) n := by
     constructor
@@ -132,12 +136,13 @@ theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
       exact hs
     · intro r hr
       exact h2.interior r hr
-  have hgap : p i < p j := finite_rank_strict hfin i j hij (by omega)
-  have hupper := finite_rank_upper hfin (j+n) (by omega)
+  have hgap : p i < p j := finite_rank_strict hfin i j hij hjN
+  have hupper := finite_rank_upper hfin (j+n) (Nat.le_refl _)
   have hP : p (j+n) ≤ p 0 + 6*(m+n) := by omega
-  have hshift := finite_shift hfin i (j-i) (by omega)
-  have hupperL := finite_rank_upper hshift (j-i) (by omega)
   have hsum : i+(j-i)=j := by omega
+  have hshiftBound : i+(j-i) ≤ j+n := by rw [hsum]; exact hjN
+  have hshift := finite_shift hfin i (j-i) hshiftBound
+  have hupperL := finite_rank_upper hshift (j-i) (Nat.le_refl _)
   rw [hsum] at hupperL
   simp [Nat.zero_add] at hupperL
   have hL : p j-p i ≤ 6*(m-1) := by omega
