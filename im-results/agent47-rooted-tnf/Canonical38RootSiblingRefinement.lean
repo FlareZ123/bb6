@@ -11,7 +11,7 @@ open BB6.Agent47CanonicalRefinement BB6.Agent47CanonicalFrontier
 open BB6.Agent50TNFPilot
 
 abbrev Entry := List Move × PartialMachine
-abbrev baseRoster : List Entry :=
+noncomputable abbrev baseRoster : List Entry :=
   BB6.Agent10Raw112Canonical38AfterRaw39.roster38
 
 /-- Replacement entries are relative to the matched root-sibling parent;
