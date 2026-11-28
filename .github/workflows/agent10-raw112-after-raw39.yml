@@ -24,7 +24,7 @@ on:
         type: boolean
         default: false
       root_sibling_refinement:
-        description: 'Source-check the exact Canonical38 root-sibling refinement against the authenticated Raw112/Raw39 lineage'
+        description: 'Source-check the raw and quotient-canonical Canonical38 root-sibling refinements against the authenticated Raw112/Raw39 lineage'
         required: false
         type: boolean
         default: false
