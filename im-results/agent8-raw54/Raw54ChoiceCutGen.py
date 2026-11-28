@@ -94,7 +94,7 @@ def load_cut(tree_path,path):
         assert t[0]=='split'; p[t[2]]=v; t=t[3][v]
     return t,p
 
-def make_envs(t,p,bank):
+def make_envs(t,p,bank,greedy_limit=None):
     tables=collections.defaultdict(list); residual=[]
     def collect(t,p):
         if t[0]=='far': tables[t[1]].append(p)
@@ -114,7 +114,7 @@ def make_envs(t,p,bank):
         while rem:
             i=(rem&-rem).bit_length()-1; p=ps[i]
             dom=[1<<v for v in p]; r0,r1,z=masks(p,raw,rev)
-            for s,v in order:
+            for s,v in (order if greedy_limit is None or d<=greedy_limit else []):
                 if dom[s]>>v&1 or not bits[s][v]&rem: continue
                 new=dom.copy(); new[s]|=1<<v
                 cert=saturate(new,raw,rev)
@@ -129,6 +129,17 @@ def make_envs(t,p,bank):
             while cov:
                 b=cov&-cov; cov-=b; mapping[(idx,tuple(ps[b.bit_length()-1]))]=env_id
         print('dfa',idx,'leaves',n,'envelopes',len(envs)-start,flush=True)
+    residual=[]
+    def ordered(t,p):
+        if t[0]=='open': residual.append(p)
+        elif t[0]=='split':
+            s=t[2]
+            for q in range(6):
+                for w in range(2):
+                    for r in range(2):
+                        v=12*w+6*r+q
+                        ordered(t[3][v],p[:s]+[v]+p[s+1:])
+    ordered(t,p)
     return envs,mapping,residual
 
 def emit(tree_path,bank_path,path,out):
