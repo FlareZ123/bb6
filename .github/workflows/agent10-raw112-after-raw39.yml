@@ -23,6 +23,11 @@ on:
         required: false
         type: boolean
         default: false
+      root_sibling_refinement:
+        description: 'Source-check the exact Canonical38 root-sibling refinement against the authenticated Raw112/Raw39 lineage'
+        required: false
+        type: boolean
+        default: false
       resume_run_id:
         description: 'Optional prior run containing a raw47-after-raw112-checkpoint artifact'
         required: false
@@ -65,6 +70,130 @@ jobs:
             | tee /tmp/a10-raw112-after-raw39.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
           cat /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
+      - name: Source-check Canonical38 root-sibling refinement
+        if: \${{ inputs.root_sibling_refinement }}
+        run: |
+          set -euo pipefail
+          work=/tmp/a10-raw112-after-raw39
+          canonical="$work/canonical"
+          out="$work/root-sibling-refinement"
+          mkdir -p "$out"
+          for dep in Raw112Canonical38AfterRaw39 FourHoleResidualRoster WeightedTNF CanonicalFrontier; do
+            test -s "$canonical/$dep.olean" || { echo "Missing authenticated prerequisite object: $dep" >&2; exit 1; }
+          done
+          lean --version | tee "$out/lean-version.txt"
+          {
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/RootSiblingFirstHole.olean" \
+              im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \
+              im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/Canonical38RootSiblingRefinement.olean" \
+              im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean
+          } 2>&1 | tee "$out/compile.log"
+          ! grep -Eq 'sorryAx|native_decide|error:' "$out/compile.log"
+          cat > "$out/RootSiblingAudit.lean" <<'LEAN'
+          import Canonical38RootSiblingRefinement
+          #print axioms BB6.Agent47RootSiblingSweep.rootSiblingWitnessesOK
+          #print axioms BB6.Agent47RootSiblingSweep.rootSiblingParent_sound
+          #print axioms BB6.Agent47RootSiblingSweep.rootSibling_mass_partition
+          #print axioms BB6.Agent47RootSiblingSweep.refineSiblingRoster_sound
+          #print axioms BB6.Agent47CanonicalRefinement.graftRoster_sound
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.siblingLocalSound
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.graftStepSound
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.graftAllSound
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.sound_integrated
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.liveRootParents_count
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.liveOpenChildCount_eq
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.liveClosedOrdinaryCount_eq
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.matchedParentEntries_count
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.rosterRefined_count
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.liveParentMassPartition
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_base
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_refined
+          #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta
+          LEAN
+          LEAN_PATH="$canonical" lean "$out/RootSiblingAudit.lean" 2>&1 | tee "$out/axioms.log"
+          ! grep -Eq 'sorryAx|native_decide|error:' "$out/axioms.log"
+          for theorem in \
+            BB6.Agent47RootSiblingSweep.rootSiblingWitnessesOK \
+            BB6.Agent47RootSiblingSweep.rootSiblingParent_sound \
+            BB6.Agent47RootSiblingSweep.rootSibling_mass_partition \
+            BB6.Agent47RootSiblingSweep.refineSiblingRoster_sound \
+            BB6.Agent47CanonicalRefinement.graftRoster_sound \
+            BB6.Agent47Canonical38RootSiblingRefinement.siblingLocalSound \
+            BB6.Agent47Canonical38RootSiblingRefinement.graftStepSound \
+            BB6.Agent47Canonical38RootSiblingRefinement.graftAllSound \
+            BB6.Agent47Canonical38RootSiblingRefinement.sound_integrated \
+            BB6.Agent47Canonical38RootSiblingRefinement.liveRootParents_count \
+            BB6.Agent47Canonical38RootSiblingRefinement.liveOpenChildCount_eq \
+            BB6.Agent47Canonical38RootSiblingRefinement.liveClosedOrdinaryCount_eq \
+            BB6.Agent47Canonical38RootSiblingRefinement.matchedParentEntries_count \
+            BB6.Agent47Canonical38RootSiblingRefinement.rosterRefined_count \
+            BB6.Agent47Canonical38RootSiblingRefinement.liveParentMassPartition \
+            BB6.Agent47Canonical38RootSiblingRefinement.completionMass_base \
+            BB6.Agent47Canonical38RootSiblingRefinement.completionMass_refined \
+            BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta
+          do
+            python im-results/agent32-raw59/check_axioms.py "$out/axioms.log" "$theorem"
+          done
+          python3 - "$work" "$out" <<'PY'
+          import hashlib, json, pathlib, re, subprocess, sys
+          work, out = map(pathlib.Path, sys.argv[1:])
+          canonical = work / "canonical"
+          base = json.loads((work / "evidence/raw112-after-raw39-canonical38.json").read_text())
+          modules = [
+              ("RootSiblingFirstHole", "im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean"),
+              ("CanonicalRosterRefinement", "im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean"),
+              ("Canonical38RootSiblingRefinement", "im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean"),
+          ]
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          log = (out / "axioms.log").read_text()
+          profiles = {}
+          for name, deps in re.findall(r"'([^']+)' depends on axioms: \\[([^\\]]*)\\]", log):
+              profiles[name] = sorted(x.strip() for x in deps.split(",") if x.strip())
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", log):
+              profiles[name] = []
+          targets = [
+              "BB6.Agent47Canonical38RootSiblingRefinement.sound_integrated",
+              "BB6.Agent47Canonical38RootSiblingRefinement.rosterRefined_count",
+              "BB6.Agent47Canonical38RootSiblingRefinement.liveParentMassPartition",
+              "BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta",
+          ]
+          assert all(t in profiles for t in targets), {t: profiles.get(t) for t in targets}
+          report = {
+              "status": "source-accepted Canonical38 root-sibling refinement",
+              "source_revision": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),
+              "canonical38_predecessor": base,
+              "modules": [
+                  {"module": module, "source_path": source,
+                   "source_sha256": sha(pathlib.Path(source)),
+                   "olean_sha256": sha(canonical / (module + ".olean"))}
+                  for module, source in modules
+              ],
+              "theorems": {t: profiles[t] for t in targets},
+              "base_roster_entries": 38,
+              "refined_roster_entries": 164,
+              "matched_parent_entries": 7,
+              "open_ordinary_children": 133,
+              "closed_ordinary_children": 35,
+              "halt_children": 7,
+              "completion_mass_base": 703210449218750,
+              "completion_mass_refined": 542993164062500,
+              "completion_mass_delta": 160217285156250,
+              "completion_mass_delta_factorization": "42 * 25^9",
+              "interpretation": "Seven exact Canonical38 parent tables are replaced by their 133 open nine-hole children; 35 ordinary children are certified nonhalting and seven halt children are covered by the weighted delay bound. The 31 unmatched roster entries are retained. This is a strict conditional frontier refinement, not a Canonical37 decrement or a BB(6) upper bound."
+          }
+          (out / "root-sibling-refinement.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+          print(json.dumps({k: report[k] for k in [
+              "status","source_revision","base_roster_entries","refined_roster_entries",
+              "matched_parent_entries","open_ordinary_children","closed_ordinary_children",
+              "halt_children","completion_mass_base","completion_mass_refined","completion_mass_delta"
+          ]}, indent=2))
+          PY
+          sha256sum "$canonical/RootSiblingFirstHole.olean" "$canonical/CanonicalRosterRefinement.olean" \
+            "$canonical/Canonical38RootSiblingRefinement.olean" "$out/root-sibling-refinement.json" \
+            | tee "$out/object-hashes.txt"
       - name: Source-check Raw47 conditional complement after accepted Raw112
         if: ${{ inputs.raw47_conditional || inputs.raw47_full }}
         run: |
@@ -123,6 +252,18 @@ jobs:
           path: |
             /tmp/a10-raw112-after-raw39/raw47-kernel-replay/report.json
             /tmp/a10-raw112-after-raw39/raw47-kernel-replay/objects/A50Raw47SliceChunk*.olean
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.root_sibling_refinement
+        with:
+          name: canonical38-root-sibling-refinement
+          path: |
+            /tmp/a10-raw112-after-raw39/root-sibling-refinement/
+            /tmp/a10-raw112-after-raw39/canonical/RootSiblingFirstHole.olean
+            /tmp/a10-raw112-after-raw39/canonical/CanonicalRosterRefinement.olean
+            /tmp/a10-raw112-after-raw39/canonical/Canonical38RootSiblingRefinement.olean
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
