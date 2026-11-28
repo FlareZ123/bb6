@@ -45,6 +45,10 @@ def word(xs):
             return []
         if hasattr(value, "p"):
             return flatten(value.p)
+        if isinstance(value, str):
+            if any(ch not in "01" for ch in value):
+                raise ValueError(f"invalid bit word {value!r}")
+            return [int(ch) for ch in value]
         if isinstance(value, (tuple, list)):
             return [item for part in value for item in flatten(part)]
         return [int(value)]
