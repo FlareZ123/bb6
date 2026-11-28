@@ -54,7 +54,7 @@ physical Raw45 completions with source-certified nonhalting implications. This a
 
 The five-hole residual `parent124` now has a source-accepted complete `Cover (WeightedBound 119)`. Its proof composes 18 cycle children and six four-hole `Raw45Depth3FullResidual` covers; the remaining query action halts. The source gate passed in [run 46182887946](https://github.com/FlareZ123/bb6/actions/runs/46182887946). [Run 46183031178](https://github.com/FlareZ123/bb6/actions/runs/46183031178) source-checks the exact connection of this parent to Raw45 (B1=1RE, E1=0RE). This classifies all (25^5=9,765,625) completions of that five-hole residual as halting by 119 steps or nonhalting; it is **not** an all-nonhalting cylinder and is not added to the count above.
 
-One of the six four-hole children is now closed through this parent-level cover, together with its five siblings. The discovery manifest still reports 1,450 fourth-hole-query residuals; regenerate that manifest before publishing a revised aggregate count. In particular, do not count parent124's six subcovers again as additional disjoint nonhalting cylinders.
+All six four-hole children are now closed through this parent-level cover. The discovery manifest still reports 1,450 fourth-hole-query residuals; regenerate that manifest before publishing a revised aggregate count. In particular, do not count parent124's six subcovers again as additional disjoint nonhalting cylinders.
 
 Separately, [a depth-four growth cylinder](2026-11-28-raw45-depth4-growth-sample1-agent24.md) now proves another three-hole Raw45 residual nonhalting, covering 15,625 literal completions. Its original-source gate passed in [run 46183703854](https://github.com/FlareZ123/bb6/actions/runs/46183703854).
 
