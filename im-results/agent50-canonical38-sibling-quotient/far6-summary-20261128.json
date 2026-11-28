@@ -1,0 +1,22 @@
+{
+  "status": "candidate-search-complete",
+  "workflow_run_id": 46200644001,
+  "artifact_id": 15284509685,
+  "method": "Agent19 farbank.cpp, maximum automaton size 6",
+  "residuals": 61,
+  "hits": 0,
+  "assignments_tested": 1307582,
+  "canonical_open_sha256": "e4ad2b5a35a9ef7b3d746a04b4374b98c1d61645669188afb3d50e10b006b9e0",
+  "farbank_input_sha256": "4f8244c1eddfbb3e9368126cb9e599827c53061baaf77243dd52decbea4e0f5c",
+  "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "log_sha256": "4b98cff69ff9e29afdfbc6246f06230b83b7427e040bd1d4a55e576312d19f9b",
+  "manifest_sha256": "d8ea3176d0c1f903159b6b41224873a586ec4dcffb150adf0f410e93910d8695",
+  "tested_by_depth": {
+    "1": 2,
+    "2": 10,
+    "3": 100,
+    "4": 1732,
+    "5": 42182,
+    "6": 1307582
+  }
+}
