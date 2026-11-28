@@ -58,7 +58,7 @@ def generate():
         rows=raw.decode().splitlines()
         assert len(rows)==len(set(rows))==SPEC["counts"]["open"]
         tree=json.loads(treebytes)
-        assert tree[:3]==["split",12 if TAG=="LC" else 8,8]
+        assert tree[:3]==["split",*SPEC.get("root",[12 if TAG=="LC" else 8,8])]
         index={row:i for i,row in enumerate(rows)}
         cert={}
         modules={}
@@ -83,7 +83,12 @@ def generate():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
             ns="BB6.Agent9"+PREFIX
-            if kind=="BlockCounter":
+            if kind=="M747":
+                cert[i]=f".proven {ns}.M747.table {ns}.M747.never"
+            elif kind in ("Block3False","Block3True"):
+                k=str(kind=="Block3True").lower()
+                cert[i]=f".proven ({ns}.Block3.table {k}) ({ns}.Block3.never {k})"
+            elif kind=="BlockCounter":
                 cert[i]=f".proven {ns}.BlockCounter.table {ns}.BlockCounter.never"
             else:
                 cert[i]=f".proven ({ns}.table .{kind}) ({ns}.never .{kind})"
@@ -93,6 +98,10 @@ def generate():
             assert rows[i].replace("_","")==table and i not in cert
             assert table.count("---")==1 and table[3*s:3*s+3]=="---"
             cert[i]=f".last {steps} {slot(s)}"
+        for key,(table,e,k,r,b) in SPEC.get("lateCycles",{}).items():
+            i=int(key)
+            assert rows[i].replace("_","")==table and i not in cert
+            cert[i]=f".cycle {e} {k} {str(bool(r)).lower()} ({b})"
         assert set(cert)==set(range(len(rows)))
         stats=Counter()
         sizes={}
