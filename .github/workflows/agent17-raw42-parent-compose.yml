@@ -10,7 +10,7 @@ on:
       artifact_0LE: {description: '0LE certified artifact name', required: true, type: string, default: 'raw42-certified-0LE-repaired'}
       artifact_1LE: {description: '1LE certified artifact name', required: true, type: string, default: 'raw42-certified-1LE-repaired'}
       artifact_1RE: {description: '1RE certified artifact name', required: true, type: string, default: 'raw42-certified-1RE-repaired'}
-      raw47_checkpoint_run_id: {description: 'Successful Raw47-after-Raw112 run with replay checkpoint', required: true, type: string, default: '46182525079'}
+      raw47_checkpoint_run_id: {description: 'Completed Raw47-after-Raw112 run with replay checkpoint; inspect failed attempts before reuse', required: true, type: string, default: '46182525079'}
 permissions:
   contents: read
   actions: read

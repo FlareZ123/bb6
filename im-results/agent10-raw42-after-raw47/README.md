@@ -58,7 +58,7 @@ The Raw42 consumer now follows the same source chain without repeating the expen
 4. source-check the Raw42 conditional geometry and transport the accepted Raw42 parent objects into that same kernel environment;
 5. compile the final `Raw42Canonical36AfterRaw47` theorem and audit its transitive axioms.
 
-The parent workflow defaults its child run IDs and repaired artifact names to the accepted inputs above. It also accepts `raw47_checkpoint_run_id`, currently defaulting to **46182525079**. Dispatch only after that Raw47 run has completed successfully and its checkpoint artifact is available. A checkpoint is only a replay aid: source hashes, exact stage membership, the complete Raw47 theorem, the Raw42 parent Cover, and the final standard-axiom gate are still checked.
+The parent workflow defaults its child run IDs and repaired artifact names to the accepted inputs above. It also accepts `raw47_checkpoint_run_id`, currently defaulting to **46182525079**. Dispatch only after that run has completed and the checkpoint artifact is available. A successful Raw47 run is preferred; a failed or cancelled run may be used only after inspecting its first actual diagnostic and confirming that the failure was an interruption rather than a source/proof error. The resumed `full.py` revalidates every reused stage, computes any missing stages, and source-checks the complete Raw47 theorem. A checkpoint is only a replay aid: source hashes, exact stage membership, the complete Raw47 theorem, the Raw42 parent Cover, and the final standard-axiom gate are still checked.
 
 ## Acceptance boundary
 

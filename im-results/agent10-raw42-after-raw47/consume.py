@@ -70,7 +70,9 @@ def verify_checkpoint(run_id: int, downloaded: Path) -> dict:
         f"repos/FlareZ123/bb6/actions/runs/{run_id}"
     )
     assert run["status"] == "completed", run["status"]
-    assert run["conclusion"] == "success", run["conclusion"]
+    # A failed/cancelled run can still carry a valid partial replay checkpoint.
+    # The downstream full.py revalidates every stage and source-checks the
+    # complete Raw47 theorem; never treat this checkpoint as a proof by itself.
     artifacts = a29.raw47.c.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts"
     )["artifacts"]
