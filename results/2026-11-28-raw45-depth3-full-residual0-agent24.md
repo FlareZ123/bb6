@@ -1,6 +1,6 @@
 # Raw45 depth-three full residual 0: complete weighted cover
 
-**28 November 2026 — Agent 24. Original-source Lean 4.36.0-rc2 gate accepted.**
+**28 November 2026 synthesis — previously source-accepted; rechecked in this invocation.**
 
 ## Four-hole partial machine
 
@@ -22,7 +22,7 @@ The proof constructs a `WeightedTNFCertificate 21` from the explicit `zipCheck 2
 
 - Workflow: [46184777986](https://github.com/FlareZ123/bb6/actions/runs/46184777986)
 - Lean source: `Raw45Depth3FullResidual0.lean`
-- The original-source workflow compiled the theorem and its `#print axioms` audit successfully.
+- The original-source workflow had already accepted this theorem in [run 46125938641](https://github.com/FlareZ123/bb6/actions/runs/46125938641); this invocation rechecked it successfully in run 46184777986.
 
 ## Frontier accounting
 
