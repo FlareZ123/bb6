@@ -7,6 +7,7 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent2F321EqualHighMod384
 
+open BB6.Agent31F321Density
 open BB6.Agent2F321Diagonal
 open BB6.Agent2F321Bulk
 open BB6.Agent2F321EqualHigh
@@ -35,15 +36,28 @@ theorem equalHighAllowedK768_table :
 private theorem pow2_even_mod384 (k : Nat)
     (hk : 8 ≤ k) (heven : k % 2 = 0) :
     2^k % 384 = 256 := by
-  obtain ⟨u, hu⟩ : ∃ u : Nat, k = 8 + 2*u := by omega
-  subst k
+  have hdiv : k = 2*(k/2) := by
+    have h := Nat.mod_add_div k 2
+    rw [heven] at h
+    omega
+  have hhalf : 4 ≤ k/2 := by omega
+  obtain ⟨u, hu⟩ : ∃ u : Nat, k/2 = 4+u :=
+    Nat.exists_eq_add_of_le hhalf
+  have hk' : k = 8+2*u := by
+    rw [hdiv, hu]
+    omega
+  rw [hk']
   induction u with
   | zero => decide
   | succ u ih =>
       have hexp : 8 + 2*(u+1) = (8+2*u)+2 := by omega
       rw [hexp, Nat.pow_add]
       have htwo : 2^2 = 4 := by decide
-      rw [htwo, Nat.mul_mod, ih]
+      rw [htwo, Nat.mul_mod]
+      have hbase : 2^(8+2*u) % 384 = 256 :=
+        ih (by omega) (by omega)
+      rw [hbase]
+      norm_num
 
 private theorem half_mod768 (k : Nat) (heven : k % 2 = 0) :
     ((k+10)/2) % 384 = (((k%768)+10)/2) % 384 := by
@@ -71,7 +85,6 @@ theorem equalHigh_root_k_mod768
   have hpow := pow2_even_mod384 k hk8 hkeven
   have hpow4 : (4*2^k) % 384 = 256 := by
     rw [Nat.mul_mod, hpow]
-    decide
   have hmodsum : (a + (k+10)/2) % 384 = 256 := by
     calc
       _ = (4*2^k) % 384 := by rw [hsum]
@@ -93,7 +106,11 @@ theorem equalHigh_root_k_mod768
     have hdiag :
         hit (equalHighTargetResidue (k%768))
           (equalHighTargetResidue (k%768)) = true :=
-      hit_of_mods hmods hmods hhit
+      hit_of_mods
+        (a:=a) (d:=a)
+        (b:=equalHighTargetResidue (k%768))
+        (c:=equalHighTargetResidue (k%768))
+        hmods hmods hhit
     let r : Fin 768 := ⟨k%768, Nat.mod_lt _ (by decide)⟩
     have hrphase : r.val % 24 = 12 ∨ r.val % 24 = 18 := by
       simpa [r] using hphase
