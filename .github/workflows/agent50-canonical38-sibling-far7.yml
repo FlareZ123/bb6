@@ -1,0 +1,19 @@
+name: Agent50 Canonical38 sibling FAR7
+
+on:
+  workflow_dispatch:
+
+jobs:
+  far7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run FAR7 on the 61 canonical root-sibling children
+        run: bash im-results/agent50-canonical38-sibling-quotient/run_far6.sh "$RUNNER_TEMP/canonical38-sibling-far7" 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canonical38-sibling-far7
+          path: ${{ runner.temp }}/canonical38-sibling-far7/
+          if-no-files-found: error
+          retention-days: 30
