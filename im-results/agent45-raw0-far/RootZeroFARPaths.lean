@@ -1,3 +1,4 @@
+import Mathlib.Tactic.FinCases
 import RootZeroRefinement
 
 set_option maxRecDepth 100000
