@@ -2198,6 +2198,12 @@ jobs:
             im-results/agent16-raw118/Raw118Late*.lean
             im-results/agent16-raw118/Raw118TreeBank.lean
             im-results/agent16-raw118/Raw118TreeBank.json
+      - name: F412 two alternating-sweep nonhalters
+        if: inputs.target == 'weighted-tnf-f412-alternating-sweep'
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py --workdir /tmp/a26-f412-alternating-sweep --jobs 4 im-results/agent26-proof-witness/F412AlternatingSweep.lean | tee /tmp/a26-f412-alternating-sweep.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-alternating-sweep.log BB6.Agent26F412AlternatingSweep.entry BB6.Agent26F412AlternatingSweep.growth BB6.Agent26F412AlternatingSweep.never BB6.Agent26F412AlternatingSweep.cover
       - name: Audit parametric unary-sweep proof for hard F412 A1=0LE
         if: inputs.target == 'weighted-tnf-f412-unary-sweep'
         run: |
