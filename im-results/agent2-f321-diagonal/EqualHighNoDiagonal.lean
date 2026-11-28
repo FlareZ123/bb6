@@ -23,7 +23,8 @@ theorem equalHigh_root_k_not_492_498
     (hh : HighRun k (2*a+4) 1 A D)
     (ht : A=D+1) :
     k%768≠492 ∧ k%768≠498 := by
-  have hpred := equalHigh_root_predecessor_mod384 hn hr hh ht
+  have hpred := equalHigh_root_predecessor_mod384
+    (n:=n) (k:=k) (a:=a) (A:=A) (D:=D) hn hr hh ht
   constructor
   · intro hk
     have ha384 : a%384=5 := by
