@@ -240,12 +240,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.revision || github.sha }}
-      - name: Install Lean 4.36.0-rc2
+      - name: Use cached Lean 4.36.0-rc2
         run: |
           set -euo pipefail
-          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          if [ ! -x "$HOME/.elan/bin/lean" ]; then
+            curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
       - name: Check exact six-pump source closure
         run: |
           set -euo pipefail
@@ -838,6 +841,7 @@ jobs:
           path: |
             /tmp/coarse-core
             /tmp/coarse-generated
+            ~/.elan
           key: raw11-q0-core-${{ inputs.parent_id }}-${{ inputs.core_run }}-${{ inputs.revision }}
       - uses: actions/download-artifact@v4
         if: steps.core-cache.outputs.cache-hit != 'true'
@@ -846,6 +850,15 @@ jobs:
           run-id: ${{ inputs.core_run }}
           name: raw11-q0-sharded-core-${{ inputs.parent_id }}
           path: /tmp
+      - name: Install Lean 4.36.0-rc2 for batch workers
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.elan/bin/lean" ]; then
+            curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
       - name: Validate frozen inputs and plan deterministic module batches
         id: plan
         env:
@@ -888,7 +901,7 @@ jobs:
     timeout-minutes: 8
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix: ${{ fromJSON(needs.recover-plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
