@@ -2,14 +2,15 @@
 
 ## Complete second-level child Covers
 
-The D0=6 normalized cylinder has ten hard C1 actions. **C1=4 and C1=9 are completely closed at weighted bound 3000**, using the original-source TNF first-hole, translated-cycle, graph-closure, exact last-hole and FAR certificate checkers. The complete generated Lean banks and tree joins compiled in Lean 4.36.0-rc2 against accepted core artifact 15260471999 (run 46137436779); the 191-module build completed with zero errors and both exported theorems depend only on propext, Classical.choice, Quot.sound. This is local kernel acceptance of the newly generated source, not a fresh CI dependency rebuild.
+The D0=6 normalized cylinder has ten hard C1 actions. **C1=4, C1=6 and C1=9 are completely closed at weighted bound 3000**, using the original-source TNF first-hole, translated-cycle, graph-closure, exact last-hole and FAR certificate checkers. The complete generated Lean banks and tree joins compiled in Lean 4.36.0-rc2 against accepted core artifact 15260471999 (run 46137436779); all three builds completed with zero errors and the exported theorems depend only on propext, Classical.choice, Quot.sound. This is local kernel acceptance of the newly generated source, not a fresh CI dependency rebuild.
 
 | C1 | Terminal TNF leaves | Initially open | Final theorem |
 |---:|---:|---:|---|
 | 4 | 98,939 | 149 | `D6C4.cover : Cover (WeightedBound 3000) (FAR.fromCodes [7,24,11,24,14,4,6,13,24,24,24,24])` |
+| 6 | 138,142 | 223 | `D6C6.cover : Cover (WeightedBound 3000) (FAR.fromCodes [7,24,11,24,14,6,6,13,24,24,24,24])` |
 | 9 | 115,054 | 199 | `D6C9.cover : Cover (WeightedBound 3000) (FAR.fromCodes [7,24,11,24,14,9,6,13,24,24,24,24])` |
 
-The discovery counts partition the generated tree; the formal covers are established by exact source checks rather than the counts. [D1ResidualFilter.lean](../D1ResidualFilter.lean) defines an exact finite-table equality subtraction and proves its soundness; its `cover_of_frontier` removes these two obligations from the original 102-element list, with a kernel-computed length of 100. [D1SecondLevel87OfParents.lean](../D1SecondLevel87OfParents.lean) composes the same two checked covers with the previous factored 89-obligation interface. Its length is 87, conditional on the D0=8 parent and five D0=9 child covers listed in that theorem, which earlier work already checked separately. Both new interfaces compiled locally using artifacts 15260946325, 15093190882 and 15260471999, and the exact repository source D1SecondLevel89OfParents.lean (blob 6a1516fd186858327531adf2b3ae46339ddfc81f). No global roster decrement or new CI source acceptance claimed.
+The discovery counts partition the generated tree; the formal covers are established by exact source checks rather than the counts. [D1ResidualFilter.lean](../D1ResidualFilter.lean) defines an exact finite-table equality subtraction and proves its soundness; its `cover_of_frontier` removes these two obligations from the original 102-element list, with a kernel-computed length of 100. [D1SecondLevel87OfParents.lean](../D1SecondLevel87OfParents.lean) composes the same two checked covers with the previous factored 89-obligation interface. Its length is 87, conditional on the D0=8 parent and five D0=9 child covers listed in that theorem, which earlier work already checked separately. [D1SecondLevel86OfParents.lean](../D1SecondLevel86OfParents.lean) additionally consumes C6, with kernel-computed length 86 and the same hypotheses. All three interfaces compiled locally using artifacts 15260946325, 15093190882 and 15260471999, and the exact repository source D1SecondLevel89OfParents.lean (blob 6a1516fd186858327531adf2b3ae46339ddfc81f). No global roster decrement or new CI source acceptance claimed.
 
 To reproduce the complete C4/C9 proof banks from the core archive (working directory is its extracted root; LEAN must point to Lean 4.36.0-rc2):
 
@@ -31,6 +32,20 @@ Expected SHA-256 of the generated source inputs:
 |4|ab90f6a0ad355357807020f433efeab97ee41dbc22728ee60971b82d76bb8c24|b50094416c43d7467a0eca959969c3cba0ab358047c325fa26349488fefb8a51|288255472e27513dec2dbbc54a0ff881574975f0cd214d17406c0985b82671b5|
 |9|c21fce39b9ee09b21028e66a3a195454534ba147d1804330a60eb0999742f4d9|ef2c526ab4a41e9403360581b5cd4ca62d2361af7362587b4f10d011b805ee61|5920cbdd99db2678d006b0d64a5d94ce820ac083d5b3123461891bb05fa13acf|
 
+## Exact packed-table acceleration and C6 reproduction
+
+[D1PackedTable.lean](D1PackedTable.lean) proves that replacing a transition slot in a five-bit field preserves the exact function-valued partial table. Its tree checker is equal to the original packed-tape checker for every tree, table and prefix, with a kernel-checked root equality. [D1Direct.lean](D1Direct.lean) further replaces the primitive step with direct integer arithmetic and proves step, iteration, window, and full tree checker equivalence. Both Cover theorems have the standard axiom profile only. On the identical C6 Group0197, single-worker local Lean 4.36.0-rc2 compilation took 9.36 s / 2,026,456 KiB for PackedTable and 7.63 s / 1,956,900 KiB for Direct; this one matched observation is not a universal performance claim.
+
+Copy the two Lean sources into the extracted core directory; compile them in order with LEAN_PATH=core from that directory. Copy [prepare_d6.py](prepare_d6.py) and [patch_packed.py](patch_packed.py) into pipeline/. Create gen_tree_bound.py from gen_tree_general.py by replacing the assignment B=3000 with B=int(sys.argv[8]) and the literal WeightedBound 3000 in the final parent-source f-string with WeightedBound {B}. Run:
+
+```sh
+python pipeline/discover.py 6 6 "$PWD/d6c6"
+python pipeline/prepare_d6.py "$PWD" 6
+JOBS=2 python pipeline/compile_groups.py "$PWD" "$PWD/core" D6C6
+```
+
+The C6 build uses PackedTable, bank batch 2 and four chunks per group. It contains 112 banks, 231 groups, and one parent. C6 generated recipes SHA-256 231a29372acabe79e8ead8e43fbb50740b0745f6ce50e4993ad500d13e5d49f4; tree and tree-proof SHA-256 4054e804e5fc4c3523fc9294f903bf17a685c69f044a22f532d65cd981458221; parent source SHA-256 813c59230007ba123e181cffd9fabaf57ad336fa5ee3c998348eda2e1c9ad462. All 138,142 terminal leaves are consumed.
+
 ## Late two-hole closure
 
 
@@ -43,7 +58,7 @@ The two late first-query leaves with two unassigned slots in the D1=0RD, D0=1LB 
 
 The action-code 1 child of the second table, left open by stage 1, has a width-14 n-gram closure with 2,190 reachable abstract states; the actual kernel checks the full certificate. The two covers use the existing packed exact first-hole TNF checker, including each immediate halt branch, all 24 ordinary actions, exact child table identities and the weighted bound. Both exported theorems print exactly `[propext, Classical.choice, Quot.sound]`. The bound 20,000 is chosen for integration with the rest of D0=6 (largest discovered late last-hole arrival 11,886), not as a sharp bound for these two leaves.
 
-Together with the previously checked `D1SixGrowth.cover` for C1=17 leaf 99, this resolves every former late exceptional D0=6 leaf at the mathematical witness level. The remaining eight D0=6 child bank and tree compositions are still missing. The C4/C9 covers above have been consumed locally. The 96-residual source-accepted D1=0RD interface remains unchanged until a new pinned-source gate.
+Together with the previously checked `D1SixGrowth.cover` for C1=17 leaf 99, this resolves every former late exceptional D0=6 leaf at the mathematical witness level. The remaining seven D0=6 child bank and tree compositions are still missing. C4/C6/C9 have been consumed locally. The 96-residual source-accepted D1=0RD interface remains unchanged until a new pinned-source gate.
 
 ## Reproduction
 

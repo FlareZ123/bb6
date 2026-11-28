@@ -1,3 +1,7 @@
+## 2026-11-28T22:50Z — D6 C6 complete, direct checker
+
+D6C6.cover at B=3000 locally compiled with standard axioms; 138,142 terminal leaves, 223 ordinary bank witnesses, 231 groups. D1SecondLevel86OfParents consumes it, actual frontier_length=86 with earlier D8/five D9 child hypotheses. D1PackedTable and D1Direct original-source equivalence theorems committed under d6-pipeline, matching benchmark C6Group0197 9.36→7.63s, 2026456→1956900 KiB. Exact original tree proofs regenerated; no fresh CI source acceptance. D9C17 full bank/tree compilation underway with Direct, prior mask fixes; five accepted D9 sibling artifacts downloaded. Continue D9 parent join and D6 remaining. Immutable lease threshold 23:22:21.451Z.
+
 ## 2026-11-28T22:36Z — two complete D6 children and exact subtraction
 
 D6C4.cover and D6C9.cover fully compiled at B=3000 from regenerated source (98,939 + 115,054 TNF terminal leaves, 191 module build zero errors). New D1ResidualFilter.cover_of_frontier (100 residuals from original 102) and D1SecondLevel87OfParents.cover_of_frontier (87 from previous factored 89) compiled locally, standard axioms only; latter assumes earlier D8 parent and D9 C2/6/16/18/19 proofs. No CI source gate or global decrement. Reproducer and SHA256 in d6-pipeline/README.md. D1PackedTable optimization compiled locally, C6 proof running. Continue integrating D6 remaining and C17 D9. Lease remains immutable; release not before 23:22:21.451Z.
