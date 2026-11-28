@@ -61,6 +61,38 @@ private theorem half_mod768 (k : Nat) (heven : k % 2 = 0) :
     ((k+10)/2) % 384 = (((k%768)+10)/2) % 384 := by
   omega
 
+/-- Exact predecessor residue forced by an Equal-reset terminal
+High run, before intersecting with the source graph. -/
+theorem equalHigh_root_predecessor_mod384
+    {n k a A D : Nat}
+    (hn : 0 < n)
+    (hr : CounterReach 1 1 n a a)
+    (hh : HighRun k (2*a+4) 1 A D)
+    (ht : A = D + 1) :
+    a % 384 = equalHighTargetResidue (k%768) := by
+  have hphase := equal_high_terminal_length_mod24 hn hr hh ht
+  have hk8 : 8 ≤ k := by
+    rcases hphase with h | h <;> omega
+  have hkeven : k % 2 = 0 := by
+    rcases hphase with h | h <;> omega
+  have hcoord := high_run_terminal_equation hh ht
+  unfold X Y at hcoord
+  have hformula : 2*a + k + 10 = 8 * 2^k := by omega
+  have hsum : a + (k+10)/2 = 4 * 2^k := by omega
+  have hpow := pow2_even_mod384 k hk8 hkeven
+  have hpow4 : (4*2^k) % 384 = 256 := by
+    rw [Nat.mul_mod, hpow]
+  have hmodsum : (a + (k+10)/2) % 384 = 256 := by
+    calc
+      _ = (4*2^k) % 384 := by rw [hsum]
+      _ = 256 := hpow4
+  have hpred0 : a % 384 =
+      (256 + 384 - (((k+10)/2) % 384)) % 384 := by omega
+  have hhalf := half_mod768 k hkeven
+  unfold equalHighTargetResidue
+  rw [← hhalf]
+  exact hpred0
+
 /-- Any root-reachable Equal predecessor that launches a terminal High run
 must have its High length in these 24 classes modulo 768.  This refines the
 coarser k mod 24 phase using the source-certified 384 quotient. -/
