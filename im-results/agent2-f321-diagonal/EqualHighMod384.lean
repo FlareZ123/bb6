@@ -46,20 +46,17 @@ private theorem pow2_even_mod384 (k : Nat)
   have hk' : k = 8+2*u := by
     rw [hdiv, hu]
     omega
+  have hpow : ∀ u : Nat, 2^(8+2*u) % 384 = 256 := by
+    intro u
+    induction u with
+    | zero => decide
+    | succ u ih =>
+        have hexp : 8 + 2*(u+1) = (8+2*u)+2 := by omega
+        rw [hexp, Nat.pow_add]
+        rw [show 2^2 = 4 by decide, Nat.mul_mod, ih]
+        decide
   rw [hk']
-  induction u with
-  | zero => decide
-  | succ u ih =>
-      have hexp : 8 + 2*(u+1) = (8+2*u)+2 := by omega
-      rw [hexp, Nat.pow_add]
-      have htwo : 2^2 = 4 := by decide
-      rw [htwo, Nat.mul_mod]
-      have hbase : 2^(8+2*u) % 384 = 256 := by
-        apply ih
-        · exact Nat.le_add_right 8 (2*u)
-        · simp [Nat.add_mod, Nat.mul_mod]
-      rw [hbase]
-      decide
+  exact hpow u
 
 private theorem half_mod768 (k : Nat) (heven : k % 2 = 0) :
     ((k+10)/2) % 384 = (((k%768)+10)/2) % 384 := by
