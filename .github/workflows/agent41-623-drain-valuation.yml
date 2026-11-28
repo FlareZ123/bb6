@@ -73,7 +73,7 @@ jobs:
           compile "$q/DrainImageSource.lean" DrainImageSource
           compile "$q/ExactParentRays.lean" ExactParentRays
           compile "$q/ExactAncestorTree.lean" ExactAncestorTree
-          printf 'import ExactAncestorTree\\n#print axioms BB6.Agent41ExactAncestorTree.three_step_chain_has_branch\\n#print axioms BB6.Agent41ExactAncestorTree.blocked_row_has_no_branch\\n' > ExactAncestorTreeAxiomAudit.lean
+          printf 'import ExactAncestorTree\\n#print axioms BB6.Agent41ExactAncestorTree.three_step_chain_has_branch\\n#print axioms BB6.Agent41ExactAncestorTree.three_step_chain_rows_unblocked\\n#print axioms BB6.Agent41ExactAncestorTree.blocked_root_row_eliminates_ancestor3\\n' > ExactAncestorTreeAxiomAudit.lean
           lake env lean ExactAncestorTreeAxiomAudit.lean 2>&1 | tee -a "$log"
           if grep -Eq 'sorryAx|native_decide' "$log"; then
             echo "Unapproved trust dependency in exact ancestor-tree source closure" >&2
