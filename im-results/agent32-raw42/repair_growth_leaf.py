@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Replace only the expensive Raw42 0LE/g0p2 Run15760 leaf proof with its checked growth invariant.
+"""Replace the expensive Raw42 0LE/g0p2 Run15760 DFA certificate by its checked growth invariant.
 
-The original generated p remains the source of truth.  The replacement proof first
-proves its table function equal to the independently checked growth table; the
-partition roots then recompile against that exact module.
+The generated leaf's explicit transition table is preserved.  A Lean function
+extensionality proof checks that table against the independently source-accepted
+growth table before the original leaf theorem name is reintroduced.
 """
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ import hashlib
 import shutil
 import sys
 from pathlib import Path
+
+TABLE = "1RB0RA1RC0LE0RD0LA1LD0LB1LF1RD0RA---"
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -30,57 +32,53 @@ def main() -> None:
 
     original = target.read_text()
     original_sha = sha(original.encode())
-    if "theorem live" not in original or "#print axioms" not in original:
-        raise SystemExit("unexpected generated Run15760 source shape")
-    if "Leaf15760" not in original:
+    lines = original.splitlines()
+    table_comments = [line.strip()[3:] for line in lines if line.strip().startswith("-- ")]
+    if TABLE not in table_comments:
+        raise SystemExit("frozen generated Run15760 table comment does not match growth theorem")
+    if "namespace Leaf15760" not in original or "def table : PartialMachine" not in original:
         raise SystemExit("generated source is not the expected Run15760 leaf")
-    print("Run15760 generated source head:")
-    for line in original.splitlines()[:16]:
-        print(line)
-    print("Run15760 generated source tail:")
-    for line in original.splitlines()[-16:]:
-        print(line)
-    if "p" not in original:
-        raise SystemExit("generated source has no p table")
 
-    # Compile the growth module from the same generated source root, using the
-    # already-authenticated Raw42 core objects supplied by the recovery workflow.
-    shutil.copy2(growth_source, generated / "Raw420LERun15760Growth.lean")
-
-    start = original.find("theorem live")
-    assign = original.find(":= by", start)
-    audit = original.find("#print axioms", assign)
-    if start < 0 or assign < 0 or audit < 0:
-        raise SystemExit("could not isolate generated live proof")
-    signature = original[start:assign + len(":= by")]
-    if "compatible" not in signature or "NeverHalts" not in signature:
+    start_cert = original.find("def cert : Cert :=")
+    start_live = original.find("theorem live", start_cert)
+    audit = original.find("#print axioms", start_live)
+    if start_cert < 0 or start_live < 0 or audit < 0:
+        raise SystemExit("could not isolate generated certificate and live theorem")
+    signature = original[start_live:original.find("\\n", start_live)]
+    if "compatible table m" not in signature or "NeverHalts m" not in signature:
         raise SystemExit("generated live theorem has an unexpected type")
 
-    proof = """
-  have hp : BB6.Agent32Raw420LE.Run.Leaf15760.p =
-      BB6.Agent32Raw42Run15760Growth.p := by
-    funext s
-    rcases s with ⟨q, b⟩
-    have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by
-      omega
-    rcases hq with h | h | h | h | h | h <;>
-      subst q <;> cases b <;> decide
-  intro m hm
-  exact BB6.Agent32Raw42Run15760Growth.never m (hp ▸ hm)
+    # The table definition and its original namespace are retained verbatim;
+    # only the large DFA certificate and its checker theorem are removed.
+    shutil.copy2(growth_source, generated / "Raw420LERun15760Growth.lean")
+    prefix = original[:start_cert]
+    tail = original[audit:]
+    adapter = """
+theorem table_eq_growth : table = BB6.Agent32Raw42Run15760Growth.p := by
+  funext s
+  rcases s with ⟨q, b⟩
+  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by
+    omega
+  rcases hq with h | h | h | h | h | h <;>
+    subst q <;> cases b <;> decide
+
+theorem live (m : Machine) (hm : compatible table m) : NeverHalts m := by
+  exact BB6.Agent32Raw42Run15760Growth.never m (table_eq_growth ▸ hm)
+
+#print axioms table_eq_growth
 """
     rewritten = (
-        "import Lean.Elab.Tactic.Omega\n"
-        "import Raw420LERun15760Growth\n"
-        + original[:start]
-        + signature
-        + proof
-        + "\n"
-        + original[audit:]
+        "import Lean.Elab.Tactic.Omega\\n"
+        "import Raw420LERun15760Growth\\n"
+        + prefix
+        + adapter
+        + tail
     )
     target.write_text(rewritten)
-    print(f"Run15760 original source SHA-256: {original_sha}")
-    print(f"Run15760 replacement source SHA-256: {sha(rewritten.encode())}")
-    print("Replacement is table-guarded by a Lean equality proof against the frozen generated p.")
+    print(f"Frozen Run15760 table: {TABLE}")
+    print(f"Original source SHA-256: {original_sha}")
+    print(f"Growth replacement SHA-256: {sha(rewritten.encode())}")
+    print("The original table is preserved and Lean proves its function equality to the growth table.")
 
 if __name__ == "__main__":
     main()
