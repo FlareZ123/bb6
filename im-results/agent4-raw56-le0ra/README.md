@@ -1,6 +1,8 @@
 # Raw56 E1=0LE / E0=0RA: leaf 8552 nonhalting
 
-**Established locally against original-source accepted dependencies:** `BB6.Agent4Raw56LE0RA.M8552.never` proves `NeverHalts m` for every full machine compatible with the exact partial table
+**Locally kernel-checked against the source-accepted 15-way parent: `sound14` and `count14` establish the exact 15→14 reduction at weighted bound 7014.** The remaining fourteen machines are still open; CI promotion of this new consumer is pending.
+
+The underlying leaf theorem, `BB6.Agent4Raw56LE0RA.M8552.never` proves `NeverHalts m` for every full machine compatible with the exact partial table
 
     1RB---_1RC1RF_0RD0RC_1LD1LE_0RA0LE_1LC1RB
 
@@ -8,7 +10,7 @@ The hole is A1. The blank-saturated two-stack invariant includes 146 joint confi
 
 ## Relation to the exact residual frontier
 
-The accepted original-source Raw56 E0=0RA partial theorem (run [46111431165](https://github.com/FlareZ123/bb6/actions/runs/46111431165), artifact 15250695939) leaves fifteen exact global leaf IDs. The pinned classifier source blob 88d5dfc4994f8bd203fe3f3def5ea90efda86037 was rebuilt with `g++ -std=c++20 -O3`, then run on `1RB---_1RC---_0RD---_1LD1LE_0RA0LE_------ 1000 32 6`. It produced 3,881 open leaves, 42,236 cycles, 20,055 last-hole branches, 2,877 splits; the local open-list SHA256 is f5c1615a70f567ec7e8ddbd788ff4986a2fc3e5670e00083c0913648c1782745. Its row 8552−4811=3741 is exactly the table above. The new local theorem can discharge that leaf after a checked exact-table join to the parent theorem. Until that join passes, the accepted 15-way frontier is unchanged; fourteen other leaves still require resolution.
+The accepted original-source Raw56 E0=0RA partial theorem (run [46111431165](https://github.com/FlareZ123/bb6/actions/runs/46111431165), artifact 15250695939) leaves fifteen exact global leaf IDs. The pinned classifier source blob 88d5dfc4994f8bd203fe3f3def5ea90efda86037 was rebuilt with `g++ -std=c++20 -O3`, then run on `1RB---_1RC---_0RD---_1LD1LE_0RA0LE_------ 1000 32 6`. It produced 3,881 open leaves, 42,236 cycles, 20,055 last-hole branches, 2,877 splits; the local open-list SHA256 is f5c1615a70f567ec7e8ddbd788ff4986a2fc3e5670e00083c0913648c1782745. Its row 8552−4811=3741 is exactly the table above. The new [exact-table consumer](Raw56LE0RAFourteen.lean) imports the accepted `Raw56LE0RAPartialAll` and leaf theorem, filters precisely by `sameTable`, and proves `remaining14.length = 14` by kernel reduction, and `sound14` by `quotientSafe`/`weighted_never`. All three new theorems (`count14`, `leaf8552_cover`, `sound14`) compiled locally with `[propext, Classical.choice, Quot.sound]` against the downloaded accepted parent artifact 15250695939 (SHA256 d10aec442cd605a585a600708020c9bd153d09278d331262a177fe84d7825da2). The source-accepted CI boundary remains 15 until this local join is promoted; fourteen other leaves require resolution.
 
 ## Discovery and reproduction
 
@@ -19,4 +21,4 @@ Both stack summaries normalize runs of either symbol by replacing nine consecuti
 'BB6.Agent4Raw56LE0RA.M8552.never' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BB6.Agent4Raw56LE0RA.M8552.live_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
-No `sorryAx` or `native_decide`. No new workflow was created. CI promotion and the exact residual consumer are still needed. This proves one leaf, not the whole E0 child, Raw56 or BB(6).
+No `sorryAx` or `native_decide`. No new workflow was created. CI promotion of the locally checked exact residual consumer is still needed. This proves one leaf, not the whole E0 child, Raw56 or BB(6).
