@@ -15,9 +15,13 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('output',type=Path)
     ap.add_argument('--tree-dir',type=Path)
+    ap.add_argument('--spec',type=Path,default=ROOT/'spec.json')
     ap.add_argument('--node-limit',type=int,default=350)
     args=ap.parse_args(); O=args.output.resolve();O.mkdir(parents=True,exist_ok=True)
-    spec=json.loads((ROOT/'spec.json').read_text()); B=spec['bound']; CUT=spec['cut']; N=args.node_limit
+    spec=json.loads(args.spec.read_text()); B=spec['bound']; CUT=spec['cut']; N=args.node_limit
+    STEM=spec.get('stem','Raw48C1LB'); NS='BB6.Agent50'+STEM; child_move=spec.get('move','1LB')
+    assert spec['parent']=='1RB---_1RC---_0RD'+child_move+'_1LD1LC_------_------'
+    assert CUT==4+(child_move[2]=='E')
     MOVES=[w+d+q for w,d,q in product('01','LR','ABCDEF')]
     tree_dir=args.tree_dir.resolve() if args.tree_dir else O
     if not args.tree_dir:
@@ -26,21 +30,30 @@ def main():
     assert hashlib.sha256((tree_dir/'open.txt').read_bytes()).hexdigest()==spec['canonical_open_sha256']
     TREE=json.loads((tree_dir/'tree.json').read_text()); opens=(tree_dir/'open.txt').read_text().splitlines()
     chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-    assert len(opens)==len(spec['index'])==len(set(opens))
-    FAR={s:spec['bank'][chars.index(c)] for s,c in zip(opens,spec['index'])}
+    width=spec.get('index_width',1)
+    encoded=spec['index']
+    assert len(encoded)==width*len(opens)==width*len(set(opens))
+    indices=[sum(chars.index(c)*62**(width-1-j) for j,c in enumerate(encoded[i:i+width])) for i in range(0,len(encoded),width)]
+    FAR={s:spec['bank'][k] for s,k in zip(opens,indices)}
     HARD={s:int(i) for i,s in spec['hard'].items()}
     assert set(HARD)=={s for s,a in FAR.items() if a=='-'}
     assert all(opens[i]==s for s,i in HARD.items())
-    ns='BB6.Agent50Raw48C1LBPumps';pumpmod='Raw48C1LBPumps'
-    PUMP=[305,317,470,478,556]
+    ns=NS+'Pumps';pumpmod=STEM+'Pumps'
+    PUMP=spec.get('pumps',[305,317,470,478,556])
     PROOF={355:('BB6.Agent50Raw48CounterPair.table false','BB6.Agent50Raw48CounterPair.never false'),395:('BB6.Agent50Raw48CounterPair.table true','BB6.Agent50Raw48CounterPair.never true'),900:('BB6.Agent50Raw48Counter900.table','BB6.Agent50Raw48Counter900.never')}
+    if 'proofs' in spec: PROOF={int(k):tuple(v) for k,v in spec['proofs'].items()}
+    if spec.get('wide_sweep'):
+        from wide_sweep import candidate as discover
+    else:
+        discover=one.candidate
     pumpcode=['import SweepPumping','set_option maxRecDepth 100000','set_option maxHeartbeats 0','set_option linter.unusedVariables false',f'namespace {ns}','open BB6Coverage BB6Coverage.Agent31Pump']
     for i in PUMP:
-        s=opens[i]; p=one.parse(s); ans=one.candidate(p,one.concrete_events(p,3000));assert ans is not None,s
+        s=opens[i]; p=one.parse(s); ans=discover(p,one.concrete_events(p,spec.get('sweep_steps',3000)));assert ans is not None,s
         code,info=one.generate(i,p,ans);pumpcode.append(code);print('pump',i,info,flush=True)
         PROOF[i]=(f'{ns}.M{i}.table',f'{ns}.M{i}.never')
     pumpcode.append(f'end {ns}');(O/(pumpmod+'.lean')).write_text('\n\n'.join(pumpcode)+'\n')
-    NS='BB6.Agent50Raw48C1LB'; STEM='Raw48C1LB';base=STEM+'Base';out=STEM+'Data'
+    assert set(PROOF)==set(HARD.values())
+    base=STEM+'Base';out=STEM+'Data'
     mods={};count=0;stats=Counter();sizes={}
     HEAD=f'''set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -74,7 +87,7 @@ open BB6.Agent50TNFPilot BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent10Can
         a='parent'
         for s,j in path:a=f'(refine {a} {slot(s)} (some {move(MOVES[j])}))'
         return a
-    emit(base,['Raw48SemanticCut',pumpmod,'Raw48CounterPair','Raw48Counter900'],'''def route : List PathEntry := (path.take 3) ++ [(5,(3,true),⟨true,false,2⟩),(6,(2,true),⟨true,false,1⟩)]
+    base_body='''def route : List PathEntry := (path.take 3) ++ [(5,(3,true),⟨true,false,2⟩),(6,(2,true),⟨true,false,1⟩)]
 abbrev parent : PartialMachine := (pathEnd root 2 route).1
 theorem parent_path : FirstHolePath parent 4 := by
   have h := pathOK_sound root 2 route FirstHolePath.root (by decide)
@@ -89,7 +102,9 @@ theorem parent_support : TNFSupport parent 4 := by
   have h3 := refine_support _ (3,false) ⟨true,false,3⟩ 4 4 h2 (by decide) (by decide) (by decide)
   have h4 := refine_support _ (3,true) ⟨true,false,2⟩ 4 4 h3 (by decide) (by decide) (by decide)
   exact refine_support _ (2,true) ⟨true,false,1⟩ 4 4 h4 (by decide) (by decide) (by decide)
-''')
+'''
+    base_body=base_body.replace('⟨true,false,1⟩',move(child_move)).replace('FirstHolePath parent 4','FirstHolePath parent '+str(CUT)).replace('TNFSupport parent 4','TNFSupport parent '+str(CUT)).replace(' 4 4 h4',' 4 '+str(CUT)+' h4')
+    emit(base,['Raw48SemanticCut',pumpmod]+spec.get('proof_modules',['Raw48CounterPair','Raw48Counter900']),base_body)
     size(TREE,CUT)
     def generate(t,cut,path):
         nonlocal count
@@ -137,6 +152,6 @@ theorem cover : Cover (WeightedBound {B}) parent := .leaf parent all_completions
         name=f'{STEM}Group{i:04}';deps=sorted({base}|{mapto[y] for x in g for y in mods[x][0] if y!=base and mapto[y]!=name})
         names[name]=deps;write(name,deps,'\n'.join(mods[x][1] for x in g))
     write(out,[mapto[root]],mods[out][1]);names[out]=[mapto[root]]
-    (O/'raw48-c1lb-groups.json').write_text(json.dumps(names,indent=2)+'\n')
+    (O/spec.get('manifest','raw48-c1lb-groups.json')).write_text(json.dumps(names,indent=2)+'\n')
     print(stats,count,len(groups),flush=True)
 if __name__=='__main__':main()
