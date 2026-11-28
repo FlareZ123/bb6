@@ -14,7 +14,7 @@ The undefined rows are A1, C1, E0 and F1. The source theorem in `im-results/agen
 \operatorname{Cover}(\operatorname{WeightedBound}(21),\text{parent}).
 ]
 
-Thus all (25^4=390,625) literal completions are classified: each completion either never halts or is decided within weighted score 21. This is a complete mixed cover, not an all-nonhalting cylinder; its 390,625 completions must not be added to the nonhalting portfolio.
+Thus all (25^4=390,625) literal completions are classified: each completion either never halts or is decided below the theorem's `WeightedBound 21` criterion. This is a complete mixed cover, not an all-nonhalting cylinder; its 390,625 completions must not be added to the nonhalting portfolio.
 
 The proof constructs a `WeightedTNFCertificate 21` from the explicit `zipCheck 21` tree, with `parent_root`, `parent_nohalt`, and the kernel-checked tree predicate. The source's header identifies this table as a depth-three residual selected from the reproduced first-use frontier.
 
