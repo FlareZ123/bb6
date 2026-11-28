@@ -1140,7 +1140,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  recover-join:
+  recover-join-prepare:
     if: inputs.mode == 'recover-join'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -1303,6 +1303,37 @@ jobs:
           }
           pathlib.Path('/tmp/recovery-inputs.json').write_text(json.dumps(data, indent=2) + '\n')
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw11-q0-coarse-union-${{ inputs.parent_id }}
+          path: |
+            /tmp/coarse-generated/
+            /tmp/coarse-core/
+            /tmp/coarse-candidate/
+            /tmp/coarse-union/
+            /tmp/recovery-inputs.json
+          if-no-files-found: error
+          retention-days: 30
+
+  recover-join:
+    needs: recover-join-prepare
+    if: inputs.mode == 'recover-join'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw11-q0-coarse-union-${{ inputs.parent_id }}
+          path: /tmp
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compile the exact original-source parent Cover
         env:
           ID: ${{ inputs.parent_id }}
