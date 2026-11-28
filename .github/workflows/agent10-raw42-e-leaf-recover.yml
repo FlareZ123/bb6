@@ -16,10 +16,10 @@ on:
         required: true
         type: string
       proof_kind:
-        description: 'Heavy certificate representation to row-split'
+        description: 'Heavy certificate representation to row-split or exact growth-proof replacement'
         required: true
         type: choice
-        options: [run, ngram, compact_ngram, compact_run, compact_part, relaxed_part, diagnose]
+        options: [run, ngram, compact_ngram, compact_run, compact_part, relaxed_part, growth, diagnose]
         default: run
       leaf:
         description: 'Exact generated leaf number(s), comma-separated for NGram repair, or 0 in diagnose mode'
@@ -48,8 +48,10 @@ jobs:
           set -euo pipefail
           [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
           [[ "$PART" =~ ^g[0-7]p[0-3]$ ]]
-          [[ "$PROOF_KIND" =~ ^(run|ngram|compact_ngram|compact_run|compact_part|relaxed_part|diagnose)$ ]]
-          if [[ "$PROOF_KIND" == "diagnose" || "$PROOF_KIND" == "compact_part" || "$PROOF_KIND" == "relaxed_part" ]]; then
+          [[ "$PROOF_KIND" =~ ^(run|ngram|compact_ngram|compact_run|compact_part|relaxed_part|growth|diagnose)$ ]]
+          if [[ "$PROOF_KIND" == "growth" ]]; then
+            [[ "$BRANCH" == "0LE" && "$PART" == "g0p2" && "$LEAF" == "15760" ]]
+          elif [[ "$PROOF_KIND" == "diagnose" || "$PROOF_KIND" == "compact_part" || "$PROOF_KIND" == "relaxed_part" ]]; then
             [[ "$LEAF" == "0" ]]
           else
             [[ "$LEAF" =~ ^[0-9]+(,[0-9]+)*$ ]]
@@ -94,7 +96,9 @@ jobs:
           set -euo pipefail
           d=im-results/agent32-raw42
           g="$d/generated-assembly"
-          if [[ "$PROOF_KIND" == "relaxed_part" ]]; then
+          if [[ "$PROOF_KIND" == "growth" ]]; then
+            python "$d/repair_growth_leaf.py" "$g" "$BRANCH" "$PART" "$LEAF"
+          elif [[ "$PROOF_KIND" == "relaxed_part" ]]; then
             python "$d/repair_relaxed_part.py" "$g" "$BRANCH" "$PART"
           elif [[ "$PROOF_KIND" == "compact_part" ]]; then
             python "$d/repair_exact_part.py" "$g" "$BRANCH" "$PART"
