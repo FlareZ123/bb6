@@ -44,7 +44,7 @@ def main() -> None:
     audit = original.find("#print axioms", start_live)
     if start_cert < 0 or start_live < 0 or audit < 0:
         raise SystemExit("could not isolate generated certificate and live theorem")
-    signature = original[start_live:original.find("\\n", start_live)]
+    signature = original[start_live:original.find("\n", start_live)]
     if "compatible table m" not in signature or "NeverHalts m" not in signature:
         raise SystemExit("generated live theorem has an unexpected type")
 
@@ -68,8 +68,8 @@ theorem live (m : Machine) (hm : compatible table m) : NeverHalts m := by
 #print axioms table_eq_growth
 """
     rewritten = (
-        "import Lean.Elab.Tactic.Omega\\n"
-        "import Raw420LERun15760Growth\\n"
+        "import Lean.Elab.Tactic.Omega\n"
+        "import Raw420LERun15760Growth\n"
         + prefix
         + adapter
         + tail
