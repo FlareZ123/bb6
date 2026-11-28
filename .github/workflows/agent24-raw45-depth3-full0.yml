@@ -1,5 +1,5 @@
 name: Agent24 Raw45 depth-three full residual 0
-run-name: "Agent24 Raw45 D3 full residual 0 source check"
+run-name: "Agent24 Raw45 source check - ${{ inputs.target }}"
 on:
   workflow_dispatch:
     inputs:
@@ -31,6 +31,7 @@ on:
           - depth2-b
           - depth2-c
           - depth2-d
+          - depth2-e
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -84,12 +85,18 @@ jobs:
               UP="${KEY^^}"
               GEN="im-results/agent24-raw45/generate_depth2_covers.py"
               OUT="im-results/agent24-raw45/generated"
+              WEIGHT=1000
+              if [[ "$KEY" == e ]]; then
+                GEN="im-results/agent24-raw45/generate_depth2_extended.py"
+                WEIGHT=10000
+              fi
               python "$GEN" "$KEY" "$OUT"
               case "$KEY" in
                 a) EXPECTED="5daffafc1273dbf58fa10363a612070fb87db855635392df8beb125abbc66a66"; PARENT="1RB---_1RC0LC_0RD1LA_1LD1RB_------_------" ;;
                 b) EXPECTED="e17df100a90676727740924f39ea0be392c15ee64152736686d9e6634067206d"; PARENT="1RB---_1RC0LD_0RD0LA_1LD1RB_------_------" ;;
                 c) EXPECTED="74bb8db9deb8d5fd603040f50cc1b50bd35f81135d35af2904502f067eda9d8e"; PARENT="1RB---_1RC0LE_0RD---_1LD1RB_---0RB_------" ;;
                 d) EXPECTED="1066ae471f35ad87671494362054c78e5bac75fbca806e2d672ee7fdf6f53409"; PARENT="1RB1LC_1RC1LA_0RD---_1LD1RB_------_------" ;;
+                e) EXPECTED="0748e9d5efe854fc71c8260eb7a3823f45417dfbe53c64cab843fcbdc04ff69d"; PARENT="1RB---_1RC0LC_0RD0RE_1LD1RB_------_------" ;;
                 *) exit 2 ;;
               esac
               ACTUAL="$(cd "$OUT"; sha256sum Raw45D2Auto"$UP"*.lean | sha256sum | cut -d' ' -f1)"
@@ -97,7 +104,7 @@ jobs:
               TARGET="$OUT/Raw45D2Auto$UP.lean"
               NS="BB6.Agent24Raw45D2Auto$UP"
               AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "$NS.first_query" "$NS.second_query")
-              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 depth-two $KEY" --theorem "$NS.cover" --parent-table "$PARENT" --weighted-bound 1000 --artifact-name "raw45-depth2-$KEY" --provenance-input "$GEN")
+              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 depth-two $KEY" --theorem "$NS.cover" --parent-table "$PARENT" --weighted-bound "$WEIGHT" --artifact-name "raw45-depth2-$KEY" --provenance-input "$GEN")
               ;;
             *) TARGET="im-results/agent24-raw45/Raw45Depth3FullResidual0.lean" ;;
           esac
