@@ -1,6 +1,6 @@
 # Raw42: prepared Canonical37 → Canonical36 reduction
 
-**Status (28 November 2026): intermediate research.** The accepted global boundary remains Canonical38. The Raw47 38→37 consumer is still a prerequisite; Raw42 has not yet been accepted as a complete parent Cover, and no global 36-residual theorem is claimed.
+**Status (28 November 2026): intermediate research.** The accepted global boundary remains Canonical38. The Raw47 38→37 consumer is still in progress (run [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079)). The twelve Raw42 child Covers are source-accepted; independent parent-only composition is in progress (run [46193943621](https://github.com/FlareZ123/bb6/actions/runs/46193943621)). No Canonical36 global theorem or residual-count change is claimed.
 
 Raw42 is the exact seven-hole table:
 
@@ -66,4 +66,4 @@ The parent workflow defaults its child run IDs and repaired artifact names to th
 
 ## Acceptance boundary
 
-No Raw42 parent Cover, Canonical36 roster, or unconditional global reduction is claimed until the integrated parent workflow produces a successful `canonical36-raw42-after-raw47` receipt. Until then, the accepted public frontier remains Canonical38 with 38 residual Covers. Keep all Raw42 material in `im-results/`; it is not a publishable global result yet.
+The parent-only run [46193943621](https://github.com/FlareZ123/bb6/actions/runs/46193943621) is the independent acceptance gate for `BB6.Agent17Raw42AcceptedParent.cover_100006`. If it succeeds, it establishes the complete Raw42 parent Cover and exports `raw42-parent-compose`, but does **not** change the global roster. A Canonical36 roster or unconditional global reduction still requires a successful integrated `canonical36-raw42-after-raw47` receipt on the authenticated Raw47-after-Raw112 lineage. Until that integrated consumer passes, the accepted public frontier remains Canonical38 with 38 residual Covers. Keep all Raw42 material in `im-results/`; the parent theorem alone is not yet the global result.
