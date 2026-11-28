@@ -66,12 +66,12 @@ def sha(path: Path) -> str:
 
 def verify_checkpoint(run_id: int, downloaded: Path) -> dict:
     """Authenticate a completed Raw47 replay checkpoint before reuse."""
-    run = a29.raw47.a68.api_json(
+    run = a29.raw47.c.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}"
     )
     assert run["status"] == "completed", run["status"]
     assert run["conclusion"] == "success", run["conclusion"]
-    artifacts = a29.raw47.a68.api_json(
+    artifacts = a29.raw47.c.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts"
     )["artifacts"]
     matches = [
@@ -109,7 +109,7 @@ def verify_checkpoint(run_id: int, downloaded: Path) -> dict:
 def verify_parent(
     run_id: int, downloaded: Path, allow_in_progress: bool = False
 ) -> tuple[dict, dict, list[Path]]:
-    run = a29.raw47.a68.api_json(
+    run = a29.raw47.c.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}"
     )
     if allow_in_progress:
@@ -119,7 +119,7 @@ def verify_parent(
     else:
         assert run["conclusion"] == "success", run["conclusion"]
 
-    artifacts = a29.raw47.a68.api_json(
+    artifacts = a29.raw47.c.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts"
     )["artifacts"]
     matches = [
