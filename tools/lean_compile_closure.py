@@ -162,6 +162,7 @@ def build_manifest(
     artifact_name: str | None,
     precompiled_metadata: dict | None = None,
     allow_missing_objects: bool = False,
+    require_source_copy: bool = False,
 ) -> dict:
     if not artifact_dir.is_dir():
         raise FileNotFoundError(f"compiled artifact directory does not exist: {artifact_dir}")
@@ -192,6 +193,11 @@ def build_manifest(
         available = {
             module for module in sources
             if (artifact_dir / (module.replace(".", "/") + ".olean")).is_file()
+            and (not require_source_copy or (
+                (artifact_dir / (module.replace(".", "/") + ".lean")).is_file()
+                and sha256_file(artifact_dir / (module.replace(".", "/") + ".lean"))
+                    == sha256_file(sources[module])
+            ))
         }
         changed = True
         while changed:
@@ -403,6 +409,7 @@ def compile_closure(
     precompiled_dir: Path | None = None,
     absolute_source_path: bool = False,
     allow_missing_objects: bool = False,
+    require_source_copy: bool = False,
 ) -> None:
     index = module_index(extra_source_roots)
     sources: dict[str, Path] = {}
@@ -629,6 +636,7 @@ def compile_closure(
             artifact_name,
             precompiled_metadata,
             allow_missing_objects,
+            require_source_copy,
         )
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
         manifest_path.write_text(
@@ -665,6 +673,10 @@ def main() -> int:
         "--allow-missing-objects",
         action="store_true",
         help="in manifest-only mode, emit only objects with a complete precompiled import closure",
+    )
+    parser.add_argument(
+        "--require-source-copy", action="store_true",
+        help="in partial-manifest mode, retain only objects paired with identical copied Lean sources",
     )
     parser.add_argument(
         "--artifact-dir",
@@ -711,6 +723,8 @@ def main() -> int:
         parser.error("--compare-manifest requires --manifest")
     if args.manifest_only and not args.artifact_dir:
         parser.error("--manifest-only requires --artifact-dir")
+    if args.require_source_copy and not args.allow_missing_objects:
+        parser.error("--require-source-copy requires --allow-missing-objects")
     if args.allow_missing_objects and not args.manifest_only:
         parser.error("--allow-missing-objects requires --manifest-only")
     if bool(args.precompiled_manifest) != bool(args.precompiled_dir):
@@ -758,6 +772,7 @@ def main() -> int:
             Path(args.precompiled_dir).resolve() if args.precompiled_dir else None,
             args.absolute_source_path,
             args.allow_missing_objects,
+            args.require_source_copy,
         )
     except Exception as exc:
         print(f"[lean-closure] ERROR: {exc}", file=sys.stderr, flush=True)

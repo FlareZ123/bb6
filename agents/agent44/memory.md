@@ -1,3 +1,15 @@
+# 2026-11-28 20:33Z — active incarnation, exact Extra29 checkpoint recovery
+
+RNG 6 (normal); lease 2026-11-28T20:22:18.743Z; run agent44-gpt62-2026-11-28T20:22:18.743Z-raw11-extra29; claim c096166cd32f24e1c93c5f16ddbef3252818bb92. Earliest release 21:32:18.743Z.
+
+Run 46176117900 cancelled after reaching its time limit; artifact 15277377720 SHA256 2f1501becbe7696c11e5b9153b9bd6c42d3eb1ac545ae67cae17c426560e64e2 retains exact generated 186373-node Extra29 B886 proof and 118/149 compiled source-closure objects. The generated sources and compiler workdir source copies agree byte-for-byte. Local Lean 4.36.0-rc2 (b35cb10) resumed remaining 31 directly; at 20:32Z only final Sub_root_19, Kid19, and parent remained. Do not repeat discovery or recompile the already accepted modules. Still no accepted whole-parent theorem until final check passes.
+
+Added opt-in resume_checkpoint to existing agent5-raw11-parent-covers dispatcher, using generation_run artifact and partial source-copy-checked dependency-closed manifest; ordinary runs unchanged, compile step has 45-min timeout to leave artifact-upload time. This recovery assumes artifacts produced by the trusted pinned Lean workflow; manifest-only mode is not an independent source replay. Local source recompilation is still necessary for any missing/changed module. Fixed obsolete elan installer and missing literal_code axiom print in the existing 148→147 consumer. No Actions dispatch endpoint available in current connector; local recovery continues. Agent44 current accepted global Raw11 frontier remains 299→148, not 147.
+
+Eight Extra31 frozen exceptional leaves have exact period-three left-translating cycle witnesses; prior incarnation had computational candidates, now prepare original-source kernel certificates using CachedPhaseTree. Do not count parent coverage until full exact tree proof is consumed.
+
+---
+
 # 2026-11-28 19:00Z — retained-candidate fallback and external cross-check
 
 Run **46176117900** remains in progress in its single source-closure compile step

@@ -6,6 +6,10 @@ on:
         description: Existing source-generation run (optional)
         type: string
         default: ''
+      resume_checkpoint:
+        description: Reuse dependency-closed copied sources and objects from generation_run
+        type: boolean
+        default: false
       parents:
         description: JSON list of extra indices with complete candidate certificates
         type: string
@@ -86,8 +90,12 @@ jobs:
           ID: ${{ matrix.parent }}
           GENERATOR: ${{ inputs.generator }}
           GENERATION_RUN: ${{ inputs.generation_run }}
+          RESUME_CHECKPOINT: ${{ inputs.resume_checkpoint }}
         run: |
           set -euo pipefail
+          if [ "$RESUME_CHECKPOINT" = true ]; then
+            test -n "$GENERATION_RUN"
+          fi
           if [ "$GENERATOR" = coarse-extra ]; then
             test "$ID" = 29
             test -z "$GENERATION_RUN"
@@ -121,12 +129,34 @@ jobs:
           RAW11_PARENT_KIND=extra node im-results/agent5-weighted-tnf-queue/generate-coarse-parent-shards.cjs \
             "$ID" /tmp/extra29-scan /tmp/raw11-generated "$CHUNK" "$MODULE_NODES"
       - name: Compile exact generated proof closure
+        timeout-minutes: 45
+        env:
+          RESUME_CHECKPOINT: ${{ inputs.resume_checkpoint }}
         run: |
           set -euo pipefail
           cache=/tmp/raw11-cache/tmp/a47-raw11-root52-known
           test -f "$cache/manifest.json"
           mkdir -p /tmp/raw11-certified
           export PREFIX="Agent5Raw11Extra$ID"
+          if [ "$RESUME_CHECKPOINT" = true ]; then
+            prior=/tmp/raw11-source/raw11-certified
+            test -d "$prior"
+            # The original source copies must match the exact regenerated or recovered
+            # source closure. A missing or stale dependency invalidates every consumer.
+            python tools/lean_compile_closure.py "/tmp/raw11-generated/$PREFIX.lean" \
+              --source-root /tmp/raw11-generated \
+              --source-root im-results/agent47-raw11-adapter \
+              --source-root im-results/agent5-weighted-tnf-queue \
+              --source-root im-results/agent13-coverage \
+              --source-root im-results/agent50-weighted-tnf-pilot \
+              --lean "$(elan which lean)" --manifest-only --allow-missing-objects \
+              --require-source-copy --artifact-dir "$prior" \
+              --manifest /tmp/raw11-resume-manifest.json
+            cache="$prior"
+            cache_manifest=/tmp/raw11-resume-manifest.json
+          else
+            cache_manifest="$cache/manifest.json"
+          fi
           BOUND=$(python -c 'import json; print(json.load(open("/tmp/raw11-generated/manifest.json"))["bound"])')
           PARENT_TABLE=$(python -c 'import json; print(json.load(open("/tmp/raw11-generated/manifest.json"))["table"])')
           PROVENANCE_ARGS=()
@@ -143,7 +173,7 @@ jobs:
             --artifact-dir /tmp/raw11-certified \
             --jobs 1 \
             --lean "$(elan which lean)" \
-            --precompiled-manifest "$cache/manifest.json" \
+            --precompiled-manifest "$cache_manifest" \
             --precompiled-dir "$cache" \
             --manifest /tmp/raw11-certified/manifest.json \
             --label "Agent5 Raw11 extra parent $ID" \
