@@ -139,6 +139,7 @@ theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
   have hupperL := finite_rank_upper hshift (j-i) (by omega)
   have hsum : i+(j-i)=j := by omega
   rw [hsum] at hupperL
+  simp [Nat.zero_add] at hupperL
   have hL : p j-p i ≤ 6*(m-1) := by omega
   have hpow16 : 16^(k-1) = 4^(2*k-3)*4 := by
     calc
@@ -157,15 +158,19 @@ theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
     simpa [n, Nat.zero_add, hdiv] using hcommon
   have hsmall := two_mul_lt_pow4_pred k hk
   have hpow4 : 4^k = 4^(k-1)*4 := by
-    rw [show k = (k-1)+1 by omega, Nat.pow_succ]
+    calc
+      4^k = 4^((k-1)+1) := by congr 1 <;> omega
+      _ = 4^(k-1)*4 := by rw [Nat.pow_succ]
   have hfirst : k+(k-1)+4^(k-1) < 4^k := by
     rw [hpow4]
     omega
   have hsecond : 2*k+3*4^(k-1) < 4^k := by
     rw [hpow4]
     omega
-  have hmax : max (k+(k-1)+4^(k-1)) (2*k+3*4^(k-1)) < 4^k :=
-    max_lt hfirst hsecond
+  have hab : k+(k-1)+4^(k-1) ≤ 2*k+3*4^(k-1) := by omega
+  have hmax : max (k+(k-1)+4^(k-1)) (2*k+3*4^(k-1)) < 4^k := by
+    rw [Nat.max_eq_right hab]
+    exact hsecond
   change 4^k < max (k+(k-1)+4^(k-1)) (2*k+3*4^(k-1)) at hcommon'
   omega
 
@@ -183,8 +188,8 @@ theorem initial_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
       (fun i : Fin (2*4^(2*k-3)) => lengthFactor d (4^k) i.val) := by
   intro i j heq
   apply Fin.ext
-  by_contra hne
-  have hneVal : i.val ≠ j.val := hne
+  apply Classical.byContradiction
+  intro hneVal
   by_cases hij : i.val < j.val
   · have hrepeat : ∀ r, r < 4^k → d (i.val+r) = d (j.val+r) := by
       intro r hr
