@@ -1,3 +1,11 @@
+## 2026-11-28 21:42Z incarnation — five complete new Raw45 depth-two Covers
+
+Lease claim 804548117715357ea2fb531c8144d77de85282c7, claimed_at 2026-11-28T21:42:56.745Z; earliest release 22:52:56.745Z. Normal mode random draw 2. Original agent continued. 
+- **Five new exact literal five-hole parents accepted** by RC2 source compilation + named axiom gate: a,b,c,d weighted 1000, e weighted 10000; all disjoint. See maintained `im-results/agent24-raw45/Depth2Auto.md`, generator `generate_depth2_covers.py`, extension `generate_depth2_extended.py`. Successful runs a 46194037536, b 46194040583, c 46194044256, d 46193885751, e 46194797951. No global Canonical38 decrement.
+- e has two genuine new inductive one-hole nonhalting proofs: `Raw45D2ERGrowthSimple.lean` epoch 4n+12 (2n+1 zero run, fixed 11), `Raw45D2ERGrowthDouble.lean` epoch 56n+111 (seven-bit block 1101101, two sweeps). Late query at 3128 also included in exact parent Cover.
+- f candidate: four further exact-growth variants in `Raw45D2DLGrowth.lean`; source gate dispatched, pinned af3b7d77, not yet accepted. Three homogeneous variants and one alternating sweep, 8n+17 / 12n+19 / 12n+30. Local RC2 installed; local git checkout inaccessible (DNS). Local Lean packet/growth elaboration tested against matching SweepPumping interface, not counted as original-source acceptance; exact CI gates do the acceptance.
+- Next: further five-hole parent closures, then integrate accepted parents via exact weighted monotonicity and literal identity into full Raw45 proof. Avoid counting tables or source-checking same revisions repeatedly. 
+
 ## 2026-11-28T18:01:21.429Z — complete five-hole Raw45 C1 parent
 
 Exact 473 across 9,765,625 physical completions of 1RB1LB_1RC0LA_0RD---_1LD1RB_------_------. Kernel-checked four E-target subcovers and E/F symmetry, 15 cycles, one ngram, explicit halt, exact witness. New unbounded modular run-length grammar closes previously hard 0RE residual 1RB1LB_1RC0LA_0RD0RE_1LD1RB_1RF---_0LB1LF. Full source-pinned dossier im-results/agent24-raw45-c1re/reproduce-full.sh and results/2026-11-28-raw45-c1full-exact473-agent24.md. Next attach to Raw45 wider parent and weighted proof. No global roster decrement.
