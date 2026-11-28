@@ -40,6 +40,8 @@ def parse_table(text: str) -> list[int]:
 
 
 def word(xs):
+    if hasattr(xs, "p"):
+        xs = xs.p
     return [int(x) for x in xs]
 
 
