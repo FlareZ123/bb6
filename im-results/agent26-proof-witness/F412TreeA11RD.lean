@@ -389,7 +389,7 @@ def t22 : Tree := .localWindow ⟨2,0xc4b5,0x55,#[.leaf,(.branch (.branch (.bran
 theorem checked22 : BB6.Agent26F412Tree.check ext (branch ⟨true,true,4⟩) t22 3 = true := by decide
 def t23 : Tree := .localWindow ⟨2,0xc4b5,0x55,#[.leaf,(.branch (.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .empty) .empty),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .leaf),.empty,(.branch (.branch (.branch (.branch .empty (.branch (.branch .empty .leaf) .empty)) .empty) .empty) (.branch .empty .leaf)),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .leaf),(.branch (.branch (.branch (.branch .empty (.branch (.branch .empty .leaf) .empty)) .empty) .leaf) .empty),.leaf,(.branch (.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .empty) .leaf),.empty,(.branch (.branch (.branch (.branch .empty (.branch .empty (.branch .leaf .leaf))) .empty) .empty) .empty),(.branch .empty (.branch (.branch (.branch .empty .leaf) .empty) .empty))]⟩
 theorem checked23 : BB6.Agent26F412Tree.check ext (branch ⟨true,true,5⟩) t23 3 = true := by decide
-theorem all_children (B : Nat) (hB : 128 ≤ B)  (mv : Move) (m : Machine)
+theorem all_children (B : Nat) (hB : 10008 ≤ B)  (mv : Move) (m : Machine)
     (hm : compatible (branch mv) m) : WeightedBound B m := by
   rcases mv with ⟨w,d,q⟩
   have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
@@ -419,8 +419,8 @@ theorem all_children (B : Nat) (hB : 128 ≤ B)  (mv : Move) (m : Machine)
     | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ) _ t21 3 checked21 m hm
     | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ) _ t22 3 checked22 m hm
     | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ) _ t23 3 checked23 m hm
-theorem parent_sound (B : Nat) (hB : 128 ≤ B)  (m : Machine) (hm : compatible parent m) : WeightedBound B m := by
-  apply split_at_hole B hB parent (5,false) 14 (by decide) (by decide) (by decide) (by decide) (by decide)
+theorem parent_sound (B : Nat) (hB : 10008 ≤ B)  (m : Machine) (hm : compatible parent m) : WeightedBound B m := by
+  apply split_at_hole_at B parent (5,false) 14 (by omega) (by decide) (by decide) (by decide) (by decide)
   · intro mv m' hc
     exact all_children B hB  mv m' hc
   · exact hm

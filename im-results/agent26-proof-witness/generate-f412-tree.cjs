@@ -14,7 +14,7 @@ function generator(aids){
  {a:3,f:15,b:17,s:3,mod:"F412Drift",ns:"BB6.Agent26F412Drift",p:"p",never:"never"}
  ];
  for(const x of known){const t=base.slice();t[1]=move(x.a);t[10]=move(x.f);t[x.s]=move(x.b);x.key=t.join("")}
- const sim=(t,max=120)=>{let h=0,q=0,o=new Set();for(let n=0;n<=max;n++){let s=q*2+Number(o.has(h)),m=t[s];if(m==="---")return {n,s};if(n===max)return null;if(m[0]==="1")o.add(h);else o.delete(h);h+=m[1]==="R"?1:-1;q=m.charCodeAt(2)-65;}return null};
+ const sim=(t,max=10000)=>{let h=0,q=0,o=new Set();for(let n=0;n<=max;n++){let s=q*2+Number(o.has(h)),m=t[s];if(m==="---")return {n,s};if(n===max)return null;if(m[0]==="1")o.add(h);else o.delete(h);h+=m[1]==="R"?1:-1;q=m.charCodeAt(2)-65;}return null};
  function ngram(t,k,cap=120000){const M=1<<k,mask=M-1,MM=M*M,tr=t.map(m=>m==="---"?-1:12*Number(m[0])+6*(m[1]==="R")+m.charCodeAt(2)-65), edges=[new Uint8Array(M),new Uint8Array(M)], waits=[[],[]], seen=new Set(),todo=[];edges[0][0]=edges[1][0]=1;let fail=false;
  const add=(s,l,r)=>{let id=s*MM+l*M+r;if(seen.has(id))return;seen.add(id);todo.push(id);if(tr[s]<0||todo.length>cap)fail=true;};
  const pop=(id,e)=>{let r=id&mask,l=(id>>k)&mask,s=Math.floor(id/MM),m=tr[s],q=m%6,w=Math.floor(m/12),R=m%12>=6;if(R)add(2*q+(r&1),((l<<1)|w)&mask,(r>>1)|(e<<(k-1)));else add(2*q+(l&1),(l>>1)|(e<<(k-1)),((r<<1)|w)&mask);};
@@ -39,12 +39,12 @@ function generator(aids){
  const opens=externals.map((x,i)=>x.open?i:null).filter(x=>x!==null),args=opens.map(i=>`(h${i} : ∀ m, compatible e${i} m → WeightedBound B m)`).join("\n    "),vars=opens.map(i=>"h"+i).join(" ");
  src+=`theorem ext_sound (B : Nat) ${args} :\n    ∀ p ∈ ext, ∀ m, compatible p m → WeightedBound B m := by\n  intro p hp m hm\n`;
  if(externals.length===0)src+=`  simp [ext] at hp\n`;else{src+=`  have he : ${externals.map((_,i)=>`p = e${i}`).join(" ∨ ")} := by simpa [ext] using hp\n`;if(externals.length>1)src+=`  rcases he with ${externals.map(()=>"h").join(" | ")}\n`;else src+=`  have h := he\n`;
- externals.forEach((x,i)=>{src+=`${externals.length>1?"  ·":"  "} subst p\n    ${x.open?`exact h${i} m hm`:`exact weighted_never B m (${x.ns}.${x.never} m hm)`}\n`});}
- if(rootExpr!==null){src+=`def tree : Tree := ${rootExpr}\ntheorem checked : BB6.Agent26F412Tree.check ext parent tree 4 = true := by decide\ntheorem parent_sound (B : Nat) (hB : 128 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m :=\n  BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) parent tree 4 checked m hm\n`;}else{
+ externals.forEach((x,i)=>{src+=`${externals.length>1?"  ·":"  "} subst p\n${externals.length>1?"    ":"  "}${x.open?`exact h${i} m hm`:`exact weighted_never B m (${x.ns}.${x.never} m hm)`}\n`});}
+ if(rootExpr!==null){src+=`def tree : Tree := ${rootExpr}\ntheorem checked : BB6.Agent26F412Tree.check ext parent tree 4 = true := by decide\ntheorem parent_sound (B : Nat) (hB : 10008 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m :=\n  BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) parent tree 4 checked m hm\n`;}else{
  src+=`def branch (mv : Move) : PartialMachine := refine parent ${slot(root.s)} (some mv)\n`;
  children.forEach((d,i)=>{src+=`def t${i} : Tree := ${d}\ntheorem checked${i} : BB6.Agent26F412Tree.check ext (branch ${leanMove(i)}) t${i} 3 = true := by decide\n`;});
- src+=`theorem all_children (B : Nat) (hB : 128 ≤ B) ${args} (mv : Move) (m : Machine)\n    (hm : compatible (branch mv) m) : WeightedBound B m := by\n  rcases mv with ⟨w,d,q⟩\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> cases w <;> cases d <;>\n    first\n${moves.map((_,i)=>`    | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) _ t${i} 3 checked${i} m hm`).join("\n")}\n`;
- src+=`theorem parent_sound (B : Nat) (hB : 128 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m := by\n  apply split_at_hole B hB parent ${slot(root.s)} ${root.n} (by decide) (by decide) (by decide) (by decide) (by decide)\n  · intro mv m' hc\n    exact all_children B hB ${vars} mv m' hc\n  · exact hm\n`;}
+ src+=`theorem all_children (B : Nat) (hB : 10008 ≤ B) ${args} (mv : Move) (m : Machine)\n    (hm : compatible (branch mv) m) : WeightedBound B m := by\n  rcases mv with ⟨w,d,q⟩\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> cases w <;> cases d <;>\n    first\n${moves.map((_,i)=>`    | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) _ t${i} 3 checked${i} m hm`).join("\n")}\n`;
+ src+=`theorem parent_sound (B : Nat) (hB : 10008 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m := by\n  apply split_at_hole_at B parent ${slot(root.s)} ${root.n} (by omega) (by decide) (by decide) (by decide) (by decide)\n  · intro mv m' hc\n    exact all_children B hB ${vars} mv m' hc\n  · exact hm\n`;}
  src+=`#print axioms ext_sound\n#print axioms parent_sound\nend ${ns}\n`;
  output.push({fname,src,stats,open:externals.filter(x=>x.open).map(x=>x.key),external:externals.filter(x=>!x.open).map(x=>x.key)});
  }

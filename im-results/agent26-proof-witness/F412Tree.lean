@@ -56,11 +56,72 @@ theorem tableEq_sound {p q : PartialMachine} (h : tableEq p q = true) : p = q :=
   funext s
   exact of_decide_eq_true (List.all_eq_true.mp h s (slot_mem s))
 
+theorem bounded_last_hole_at
+    (B : Nat)
+    (p : PartialMachine) (s : Slot) (n : Nat) (hB : n+6 ≤ B)
+    (hroot : p initialSlot = some (some ⟨true,true,1⟩))
+    (hunknown : p s = none)
+    (hrest : ∀ slot, slot ≠ s → ∃ mv, p slot = some (some mv))
+    (hknown : (knownRun p n).isSome = true)
+    (hslot : readSlot ((knownRun p n).getD blank) = s) :
+    ∀ m, compatible p m → WeightedBound B m := by
+  let c : Config := (knownRun p n).getD blank
+  have hr : knownRun p n = some c := by
+    cases h : knownRun p n with
+    | none => simp [h] at hknown
+    | some cfg => simp [c,h]
+  have hu : p (readSlot c) = none := by
+    rw [hslot]
+    exact hunknown
+  apply last_hole_sound B p n c hroot hr hu
+  · intro slot hs
+    have hcslot : readSlot c = s := hslot
+    rw [hcslot] at hs
+    exact hrest slot hs
+  · intro d hd
+    have hd6 : d < 6 := by
+      unfold possibleDelays at hd
+      exact List.mem_range.mp (List.mem_filter.mp hd).1
+    omega
+
+theorem split_at_hole_at
+    (B : Nat)
+    (p : PartialMachine) (slot : Slot) (n : Nat) (hB : n+6 ≤ B)
+    (hroot : p initialSlot = some (some ⟨true,true,1⟩))
+    (hunknown : p slot = none)
+    (hknown : (knownRun p n).isSome = true)
+    (hslot : readSlot ((knownRun p n).getD blank) = slot)
+    (hchildren : ∀ mv : Move, ∀ m : Machine,
+      compatible (refine p slot (some mv)) m → WeightedBound B m) :
+    ∀ m, compatible p m → WeightedBound B m := by
+  intro m hm
+  let c : Config := (knownRun p n).getD blank
+  have hr : knownRun p n = some c := by
+    cases h : knownRun p n with
+    | none => simp [h] at hknown
+    | some cfg => simp [c,h]
+  have hu : p (readSlot c) = none := by
+    rw [hslot]
+    exact hunknown
+  have href := compatible_refine p m slot hm
+  cases ht : m slot with
+  | none =>
+    apply first_hole_weighted_halt B p n c hroot hr hu
+    · intro d hd
+      have hd6 : d < 6 := by
+        unfold possibleDelays at hd
+        exact List.mem_range.mp (List.mem_filter.mp hd).1
+      omega
+    · rw [hslot]
+      simpa [ht] using href
+  | some mv =>
+    exact hchildren mv m (by simpa [ht] using href)
+
 def rootOK (p : PartialMachine) : Bool :=
   decide (p initialSlot = some (some ⟨true,true,1⟩))
 
 def reachOK (p : PartialMachine) (n : Nat) (s : Slot) : Bool :=
-  decide (n ≤ 120) && rootOK p && decide (p s = none) &&
+  decide (n ≤ 10000) && rootOK p && decide (p s = none) &&
   (knownRun p n).isSome && decide (readSlot ((knownRun p n).getD blank) = s)
 
 def moveIndex (mv : Move) : Nat :=
@@ -85,7 +146,7 @@ def check (external : List PartialMachine) (p : PartialMachine) (t : Tree) :
 /-- All successful checks are sound for every compatible machine.
     No external leaf can be accepted without an explicit theorem for
     that exact partial transition table. -/
-theorem sound (B : Nat) (hB : 128 ≤ B)
+theorem sound (B : Nat) (hB : 10008 ≤ B)
     (external : List PartialMachine)
     (hext : ∀ p ∈ external, ∀ m, compatible p m → WeightedBound B m)
     (p : PartialMachine) (t : Tree) (fuel : Nat)
@@ -103,13 +164,15 @@ theorem sound (B : Nat) (hB : 128 ≤ B)
       simp only [check,Bool.and_eq_true] at h
       have hr := h.1
       simp only [reachOK,rootOK,Bool.and_eq_true,decide_eq_true_eq] at hr
-      exact bounded_last_hole B hB p s n hr.1.1.1.1
+      have hn : n ≤ 10000 := hr.1.1.1.1
+      exact bounded_last_hole_at B p s n (by omega)
         hr.1.1.1.2 hr.1.1.2 (restOK_sound h.2) hr.1.2 hr.2
     | split n s children =>
       simp only [check,Bool.and_eq_true] at h
       have hr := h.1
       simp only [reachOK,rootOK,Bool.and_eq_true,decide_eq_true_eq] at hr
-      apply split_at_hole B hB p s n hr.1.1.1.1 hr.1.1.1.2
+      have hn : n ≤ 10000 := hr.1.1.1.1
+      apply split_at_hole_at B p s n (by omega) hr.1.1.1.2
         hr.1.1.2 hr.1.2 hr.2
       intro mv
       exact ih _ _ (List.all_eq_true.mp h.2 mv (fAllMoves_complete mv))
