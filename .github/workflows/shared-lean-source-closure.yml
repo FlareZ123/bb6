@@ -308,7 +308,7 @@ jobs:
           test -f "$PROOF_ROOT"
           sha256sum "$PROOF_ROOT"
       - name: Regenerate all twelve Raw40 A0LA child sources
-        if: ${{ inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' }}
+        if: ${{ inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
         run: |
