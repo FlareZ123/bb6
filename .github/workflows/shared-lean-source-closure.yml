@@ -232,19 +232,24 @@ jobs:
           done
           test -f "$PROOF_ROOT"
           sha256sum "$PROOF_ROOT"
-      - name: Promote A1LC shard modules for parent source closure
+      - name: Regenerate A1LC child proof sources from frozen certificates
         if: inputs.preparation_profile == 'raw40-a1lc-parent'
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
         run: |
-          python - <<'PY'
-          import json, shutil
-          from pathlib import Path
-          root = Path("im-results/agent19-raw40-cut")
-          promoted = 0
-          for source in (root / "a1lc").glob("*/shards/*.lean"):
-              shutil.copy2(source, root / source.name)
-              promoted += 1
-          print(f"Promoted {promoted} A1LC shard modules")
-          PY
+          set -euo pipefail
+          case "$PROOF_ROOT" in
+            */Raw40A1LC.lean|*/Raw40SevenFamilyRefinement.lean|*/Raw40TenFamilyRefinement.lean)
+              cd im-results/agent19-raw40-cut
+              python3 emit_parametric.py > Raw40A1LC1RBParametric.lean
+              for child in 0LC 0RC 1LB 1RC 1LE 0LE 0RD 1LC 1RD 0RE 1RB 1RE; do
+                python3 prepare_a1lc_0lc.py "$child"
+              done
+              for child in 0LC 0RC 1LB 1RC 1LE 0LE 0RD 1LC 1RD 0RE 1RA 1RB 1RE; do
+                test -s "Raw40C1LC${child}All.lean"
+              done
+              ;;
+          esac
 
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
