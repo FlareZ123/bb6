@@ -1,3 +1,7 @@
+## 2026-11-28T23:17Z — compact remaining D6 certificate banks
+
+C0 154303 leaves, 4/4 large ngram block substitutes, 239 banks merged to 74 bundles. Remaining C2/15/16/17/18/19 search 198/199 substitutes (only C17/H308). Candidate alternatives untrusted pending kernel. Reproducer and exact hashes in D6 dossier, alt_large.py and merge_banks.py. Lease threshold 23:22:21.451Z.
+
 ## 2026-11-28T23:14Z — factored 85 residuals
 
 D1SecondLevel85Factored.cover_of_frontier compiled; 85 exact residuals with the five explicit inputs (D8,D9 parents and D6 C4,C6,C9) all independently kernel checked. Frontier length standard constructive axioms, cover standard three. Monolithic 85Bound still importing; local memory cap 4GiB and multi-GB dependency graph cause I/O thrash. Lease threshold 23:22:21.451Z.

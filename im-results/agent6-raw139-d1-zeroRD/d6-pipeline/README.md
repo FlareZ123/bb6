@@ -80,3 +80,21 @@ The untrusted manifests specify deterministic discovery witnesses and the Lean c
 
 - D6Late17.lean: `61fb3b405c1e8f0e4b6ac7eadb6eec07a070970fec8c7c18bf9dd21d63fb2d44`
 - D6Late19.lean: `e917550a4a9597ae47821f77134d56187de5b00d084e9d687e752e4aa747a9c1`
+
+
+## Remaining D6 banks: compact block-FAR substitutions (discovery)
+
+For C0, all four original n-gram certificates larger than 1,000 states have deterministic block-FAR alternatives. [merge_banks.py](merge_banks.py) groups the generated two-certificate banks by 24,000 source bytes and at most six banks per bundle; C0's 239 banks become 74 bundles (222 groups and parent, 297 modules). This changes only module boundaries and imports. Reproduce C0 with prepare_d6.py, replace_alt.py from the D9 pipeline and the alt_large.py helper, then patch_packed.py Direct and merge_banks.py ROOT/d6c0/src D6C0 24000 6 before compile_groups.py. C0's complete tree has 154,303 terminal leaves. Full C0 kernel closure is not claimed here. C0 alt.out SHA256: 5c256fa89dfb06a5ce14b7cf892a34d88b398d0f81b7a84ae7dbf2a7ec8bf12c.
+
+The same search on the six other unresolved C1 branches found block-FAR alternatives for 198/199 large n-gram witnesses:
+
+| C1 | Alternatives / attempted | SHA-256 alt.out |
+|---:|---:|---|
+|2|4/4|b2e650cad349b201c9ddd299d4455b5ef0b60599605d14aa14250deccea7d836|
+|15|66/66|54af8b3343e17efddb5b8c989092ce9281addd4f48fb4ea841b932688f910a75|
+|16|7/7|2d67a0da14d6a863606a5422cf75f3b30692502df3f26298b5a18c571d84865b|
+|17|25/26|a68aa07e450fecfa59f191b55f007e9e662ea2764d3b8925ddd7fa5336dfdc7c|
+|18|10/10|cc6b4714cafa1b253f87005fed5e3d586def718ba1f269f374f8a1c79f35a4ab|
+|19|86/86|e19baecbd6789507c8ac9459b1e2a2ff8b764884b98a3be48c7f3b241fb7cfc6|
+
+The remaining C17/H308 table is [7,24,11,23,14,17,6,13,14,20,1,16] with a width-8 n-gram witness of 18,838 states. No new block-FAR certificate found. These substitutions are untrusted candidate certificates, not newly checked Covers. The original exact certificate bank and tree checker independently check every substitute. The C15/H314 largest n-gram witness (81,816 states) now has a width-2 block alternative, but the block checker may still require range splitting.
