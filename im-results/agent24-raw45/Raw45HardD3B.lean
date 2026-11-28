@@ -50,12 +50,30 @@ private theorem commute_zero (n : Nat) :
       _ = [false,false]++(rep [false,false] n++[false]) := by rw [ih]
       _ = rep [false,false] (n+1)++[false] := by rfl
 
+private theorem rep_add (P : List Bool) (m n : Nat) :
+    rep P (m+n) = rep P m ++ rep P n := by
+  induction m with
+  | zero => simp [rep]
+  | succ m ih =>
+    simp only [Nat.succ_add, rep, ih, List.append_assoc]
+
 /-- Moving the last zero through a pair-block makes two more blocks. -/
 private theorem finish_shape (n : Nat) :
     [false,false,false]++rep [false,false] (n+1)++[false,true,true] =
       rep [false,false] ((n+1)+2)++[true,true] := by
   have hc := commute_zero (n+1)
   have hs := rep_snoc [false,false] (n+1)
+  have hr :
+      [false,false] ++ ([false,false] ++ rep [false,false] (n+1)) =
+        rep [false,false] ((n+1)+2) := by
+    calc
+      [false,false] ++ ([false,false] ++ rep [false,false] (n+1)) =
+          rep [false,false] 2 ++ rep [false,false] (n+1) := by
+            simp [rep, List.append_assoc]
+      _ = rep [false,false] (2+(n+1)) :=
+          (rep_add [false,false] 2 (n+1)).symm
+      _ = rep [false,false] ((n+1)+2) := by
+            rw [show 2+(n+1)=(n+1)+2 by omega]
   calc
     [false,false,false]++rep [false,false] (n+1)++[false,true,true] =
       [false,false]++([false]++rep [false,false] (n+1))++[false]++[true,true] := by
@@ -65,7 +83,7 @@ private theorem finish_shape (n : Nat) :
       simp only [List.append_assoc,List.cons_append,List.nil_append]
     _ = [false,false]++([false,false]++rep [false,false] (n+1))++[true,true] := by rw [hs]
     _ = rep [false,false] ((n+1)+2)++[true,true] := by
-      rfl
+      rw [hr]
 
 theorem entry : run0 table 9 ⟨0,[],[]⟩ = some (phase 0) := by rfl
 
@@ -83,6 +101,7 @@ theorem growth (n : Nat) :
       some ⟨4,[true,false,true,true],rep [true,true] (n+1)⟩ := by
     have hp : rep [true,true] (n+2) =
         [true,true]++rep [true,true] (n+1) := by
+      rw [show n+2=(n+1)+1 by omega]
       rfl
     simpa only [hp] using turn (rep [true,true] (n+1))
   have h3 : run0 table (2*(n+1))
