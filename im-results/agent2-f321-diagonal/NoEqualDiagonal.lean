@@ -5,11 +5,16 @@ import Lean.Elab.Tactic.Omega
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-namespace BB6.Agent31F321Density
+namespace BB6.Agent2F321NoEqualDiagonal
 
-/-- Expose the five possible output shapes of one source-counter move
-without dependent elimination on the arithmetic output indices. -/
-theorem CounterMove.outcomes {a d A D : Nat} (h : CounterMove a d A D) :
+open BB6.Agent31F321Density
+open BB6.Agent2F321Phase12
+open BB6.Agent2F321Phase6Bridge
+
+/-- Expose the five possible output shapes without dependent elimination
+on the arithmetic output indices. -/
+private theorem counterMove_outcomes {a d A D : Nat}
+    (h : CounterMove a d A D) :
     (A=a-d-2 ∧ D=2*d+3) ∨
     (A=2*a+4 ∧ d=a ∧ D=1) ∨
     (A=4*a+6 ∧ D=d-3*a) ∨
@@ -24,14 +29,6 @@ theorem CounterMove.outcomes {a d A D : Nat} (h : CounterMove a d A D) :
   | middleOdd d h1 h2 hp =>
       exact Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl,rfl⟩)))
 
-end BB6.Agent31F321Density
-
-namespace BB6.Agent2F321NoEqualDiagonal
-
-open BB6.Agent31F321Density
-open BB6.Agent2F321Phase12
-open BB6.Agent2F321Phase6Bridge
-
 private theorem counterReach_phase12 {n a d : Nat}
     (hr : CounterReach 1 1 n a d) :
     (n=0 ∧ a=1 ∧ d=1) ∨ Phase12 a d :=
@@ -41,7 +38,7 @@ private theorem no_root_22 {n : Nat}
     (hr : CounterReach 1 1 n 2 2) : False := by
   cases hr with
   | @step n b c A D hr0 hm =>
-      rcases CounterMove.outcomes hm with hhigh | hequal | hfar | hme | hmo
+      rcases counterMove_outcomes hm with hhigh | hequal | hfar | hme | hmo
       · omega
       · omega
       · omega
@@ -52,7 +49,7 @@ private theorem no_root_81 {n : Nat}
     (hr : CounterReach 1 1 n 8 1) : False := by
   cases hr with
   | @step n b c A D hr0 hm =>
-      rcases CounterMove.outcomes hm with hhigh | hequal | hfar | hme | hmo
+      rcases counterMove_outcomes hm with hhigh | hequal | hfar | hme | hmo
       · omega
       · have hb : b=2 := by omega
         have hc : c=2 := by omega
@@ -72,7 +69,7 @@ theorem no_root_diagonal_mod384_two
   cases hr with
   | nil => omega
   | @step n b c A D hr0 hm =>
-      rcases CounterMove.outcomes hm with hhigh | hequal | hfar | hme | hmo
+      rcases counterMove_outcomes hm with hhigh | hequal | hfar | hme | hmo
       · omega
       · omega
       · have hdecomp : a=2+384*(a/384) := by
@@ -105,7 +102,7 @@ theorem no_root_diagonal_mod384_five
   cases hr with
   | nil => omega
   | @step n0 b c A D hr0 hm =>
-      rcases CounterMove.outcomes hm with hhigh | hequal | hfar | hme | hmo
+      rcases counterMove_outcomes hm with hhigh | hequal | hfar | hme | hmo
       · rcases hhigh with ⟨hA,hD⟩
         have hdecomp : a=5+384*(a/384) := by
           have h := Nat.mod_add_div a 384
@@ -124,7 +121,7 @@ theorem no_root_diagonal_mod384_five
           cases hr0 with
           | nil => omega
           | @step n1 e f A1 D1 hr1 hm1 =>
-              rcases CounterMove.outcomes hm1 with hhigh1 | hequal1 | hfar1 | hme1 | hmo1
+              rcases counterMove_outcomes hm1 with hhigh1 | hequal1 | hfar1 | hme1 | hmo1
               · have hfEq : f=96*(a/384)-1 := by omega
                 have heEq : e=9+672*(a/384) := by omega
                 have hf12 : f%12=11 := by omega
