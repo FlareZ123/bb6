@@ -152,24 +152,18 @@ theorem raw0_mass_partition :
 
 /-- Every completion of raw0 is bounded by 7014 or lies in one of the
     seventeen explicit nine-hole residual cylinders. -/
-theorem raw0OpenLeaf_mem_residuals {address : List Move} {q : PartialMachine}
-    (hopen : BB6.Agent31FourHoleFrontier.OpenLeaf raw0Frontier address q) :
-    (address, q) ∈ raw0Residuals := by
-  have hmem : (address, q) ∈
-      BB6.Agent31FourHoleFrontier.residuals raw0Frontier := by
-    induction hopen with
-    | here path =>
-        simp [BB6.Agent31FourHoleFrontier.residuals]
-    | @child p n c path hrun hhole hweight children mv address q hchild ih =>
-        change (mv :: address, q) ∈
-          BB6.Agent31FourHoleFrontier.allMoves.flatMap (fun mv' =>
-            (BB6.Agent31FourHoleFrontier.residuals (children mv')).map
-              (fun (address', q') => (mv' :: address', q')))
-        apply List.mem_flatMap.mpr
-        refine ⟨mv, BB6.Agent31FourHoleFrontier.allMoves_complete mv, ?_⟩
-        apply List.mem_map.mpr
-        exact ⟨(address, q), ih, rfl⟩
-  simpa [raw0Residuals] using hmem
+theorem raw0OpenLeaf_mem_residuals {B : Nat} {p : PartialMachine}
+    {f : RootedFrontier B p} {address : List Move} {q : PartialMachine}
+    (h : OpenLeaf f address q) :
+    (address, q) ∈ BB6.Agent31FourHoleFrontier.residuals f := by
+  induction h with
+  | here path =>
+      simp [BB6.Agent31FourHoleFrontier.residuals]
+  | @child p n c path hrun hhole hweight children mv address q hchild ih =>
+      apply List.mem_flatMap.mpr
+      refine ⟨mv, BB6.Agent31FourHoleFrontier.allMoves_complete mv, ?_⟩
+      apply List.mem_map.mpr
+      exact ⟨(address, q), ih, rfl⟩
 
 theorem raw0Frontier_sound (m : Machine) (hm : compatible raw0 m) :
     WeightedBound 7014 m ∨
@@ -177,7 +171,8 @@ theorem raw0Frontier_sound (m : Machine) (hm : compatible raw0 m) :
   rcases RootedFrontier.sound raw0Frontier m hm with hBound |
     ⟨address, q, hopen, hq⟩
   · exact Or.inl hBound
-  · exact Or.inr ⟨(address, q), raw0OpenLeaf_mem_residuals hopen, hq⟩
+  · exact Or.inr ⟨(address, q), by
+      simpa [raw0Residuals] using raw0OpenLeaf_mem_residuals hopen, hq⟩
 
 #print axioms root_knownRun_one
 #print axioms raw0_knownRun_two
