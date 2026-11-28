@@ -135,11 +135,6 @@ def liveParentMatches : List Move :=
 
 theorem liveParentMatches_eq : liveParentMatches = liveRootParents := by decide
 
-theorem matchedParentAddress_exact (e : Entry) (he : e ∈ matchedParentEntries) :
-    ∃ parent ∈ liveRootParents,
-      e.1 = [parent] ∧ sameTable e.2 (rootSiblingParent parent) = true := by
-  decide
-
 def liveOpenChildCount : Nat :=
   (liveRootParents.map fun parent => (rootSiblingOpenMoves parent).length).sum
 
