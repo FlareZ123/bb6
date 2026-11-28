@@ -11,6 +11,7 @@ on:
       artifact_1LE: {description: '1LE certified artifact name', required: true, type: string, default: 'raw42-certified-1LE-repaired'}
       artifact_1RE: {description: '1RE certified artifact name', required: true, type: string, default: 'raw42-certified-1RE-repaired'}
       raw47_checkpoint_run_id: {description: 'Completed Raw47-after-Raw112 run with replay checkpoint; inspect failed attempts before reuse', required: true, type: string, default: '46182525079'}
+      parent_only: {description: 'Accept and upload the twelve-child parent Cover without running the global Raw47 consumer', required: false, type: boolean, default: false}
 permissions:
   contents: read
   actions: read
@@ -106,6 +107,7 @@ jobs:
 
 
   consume_global:
+    if: ${{ !inputs.parent_only }}
     needs: compose
     runs-on: ubuntu-latest
     timeout-minutes: 180
