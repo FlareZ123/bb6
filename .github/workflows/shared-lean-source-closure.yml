@@ -82,7 +82,7 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-enumerate" ]]; then
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40A1LC1REExact.lean"
             test -f im-results/agent19-raw40-cut/enumerate_canon.cpp
-          elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-child" || "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
+          elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-child" ]]; then
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40C1LC1RAAll.lean"
             test -f im-results/agent19-raw40-cut/prepare_a1lc_1ra_discovery.py
             test -f im-results/agent19-raw40-cut/prepare_a1lc_0lc.py
