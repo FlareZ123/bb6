@@ -88,7 +88,6 @@ jobs:
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \
               im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/Canonical38RootSiblingRefinement.olean" \
-            "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" "$out/root-sibling-refinement.json" \
               im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean
             LEAN_PATH="$canonical" lean -j1 -o "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" \
               im-results/agent50-canonical38-sibling-quotient/Canonical38RootSiblingCanonicalRefinement.lean
@@ -114,15 +113,6 @@ jobs:
           #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_base
           #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_refined
           #print axioms BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta
-            BB6.Agent50Canonical38SiblingQuotient.rootSiblingFrontier_residuals_eq \
-            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingLocalSound \
-            BB6.Agent50Canonical38SiblingQuotient.graftRoster_quotient_sound \
-            BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound \
-            BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound \
-            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount \
-            BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count \
-            BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction \
-            BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score
           #print axioms BB6.Agent50Canonical38SiblingQuotient.rootSiblingFrontier_residuals_eq
           #print axioms BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingLocalSound
           #print axioms BB6.Agent50Canonical38SiblingQuotient.graftRoster_quotient_sound
@@ -153,7 +143,16 @@ jobs:
             BB6.Agent47Canonical38RootSiblingRefinement.liveParentMassPartition \
             BB6.Agent47Canonical38RootSiblingRefinement.completionMass_base \
             BB6.Agent47Canonical38RootSiblingRefinement.completionMass_refined \
-            BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta
+            BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta \
+            BB6.Agent50Canonical38SiblingQuotient.rootSiblingFrontier_residuals_eq \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingLocalSound \
+            BB6.Agent50Canonical38SiblingQuotient.graftRoster_quotient_sound \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount \
+            BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count \
+            BB6.Agent50Canonical38SiblingQuotient.rawToCanonicalRoster_reduction \
+            BB6.Agent50Canonical38SiblingQuotient.exact_at_champion_score
           do
             python im-results/agent32-raw59/check_axioms.py "$out/axioms.log" "$theorem"
           done
@@ -181,6 +180,10 @@ jobs:
               "BB6.Agent47Canonical38RootSiblingRefinement.rosterRefined_count",
               "BB6.Agent47Canonical38RootSiblingRefinement.liveParentMassPartition",
               "BB6.Agent47Canonical38RootSiblingRefinement.completionMass_delta",
+              "BB6.Agent50Canonical38SiblingQuotient.rootSiblingFrontier_residuals_eq",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingLocalSound",
+              "BB6.Agent50Canonical38SiblingQuotient.graftRoster_quotient_sound",
+              "BB6.Agent50Canonical38SiblingQuotient.canonicalGraftAllSound",
               "BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_sound",
               "BB6.Agent50Canonical38SiblingQuotient.canonicalSiblingReplacementCount",
               "BB6.Agent50Canonical38SiblingQuotient.canonicalRoster_count",
@@ -216,14 +219,16 @@ jobs:
           }
           (out / "root-sibling-refinement.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(json.dumps({k: report[k] for k in [
-              "status","source_revision","base_roster_entries","raw_grafted_roster_entries","canonical_roster_entries",
-              "matched_parent_entries","raw_open_ordinary_children","canonical_open_children","noncanonical_open_children_quotiented","closed_ordinary_children",
-              "halt_children","raw_completion_mass_base","raw_completion_mass_refined","raw_completion_mass_delta"
+              "status","source_revision","base_roster_entries","raw_grafted_roster_entries",
+              "canonical_roster_entries","matched_parent_entries","raw_open_ordinary_children",
+              "canonical_open_children","noncanonical_open_children_quotiented",
+              "closed_ordinary_children","halt_children","raw_completion_mass_delta"
           ]}, indent=2))
           PY
           sha256sum "$canonical/RootSiblingFirstHole.olean" "$canonical/CanonicalRosterRefinement.olean" \
-            "$canonical/Canonical38RootSiblingRefinement.olean" "$out/root-sibling-refinement.json" \
-            | tee "$out/object-hashes.txt"
+            "$canonical/Canonical38RootSiblingRefinement.olean" \
+            "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" \
+            "$out/root-sibling-refinement.json" | tee "$out/object-hashes.txt"
       - name: Source-check Raw47 conditional complement after accepted Raw112
         if: ${{ inputs.raw47_conditional || inputs.raw47_full }}
         run: |
