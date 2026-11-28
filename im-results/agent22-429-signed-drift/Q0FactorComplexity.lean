@@ -237,13 +237,14 @@ theorem initial_factor_injective_eventually {p y : Nat → Nat} {d : Nat → Dig
   have hpow₀ : 4*p 0 < 16^k₀ := by
     have hlt : k₀ < 16^k₀ :=
       Nat.lt_pow_self (a := 16) (n := k₀) (by decide)
-    dsimp [k₀] at hlt
+    dsimp [k₀] at hlt ⊢
     omega
   refine ⟨k₀, ?_⟩
   intro k hk
   have hk3 : 3 ≤ k := by omega
-  have hpow : 4*p 0 < 16^k :=
-    lt_of_lt_of_le hpow₀ (pow16_mono k₀ k hk)
+  have hpow : 4*p 0 < 16^k := by
+    have hle := pow16_mono k₀ k hk
+    omega
   exact initial_factor_injective h k hk3 hpow
 
 #print axioms initial_factor_injective_eventually
