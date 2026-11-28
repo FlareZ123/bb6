@@ -80,6 +80,8 @@ def emit_bidfa_batch(name, entries, symmetry_entries=()):
         imports += ["Raw43E1LFM276Macro"]
     if any("BB6.Agent25Raw43E0LFM61." in body for _, body in entries):
         imports += ["Raw43E0LFM61Macro"]
+    if any("BB6.Agent25Raw43TwinUnary." in body for _, body in entries):
+        imports += ["Raw43TwinUnary"]
     if symmetry_entries:
         imports += ["WeightedSymmetry", "WeightedTNF"]
     parts = ["".join("import "+x+"\n" for x in imports)
@@ -285,6 +287,16 @@ abbrev table : PartialMachine := BB6.Agent25Raw43E0LFM61.table
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   BB6.Agent25Raw43E0LFM61.never m hm
 end M61"""
+            elif (VARIANT, rep) in {("b0le_e1la", 82), ("b0le_e1lf", 366)}:
+                v = "true" if rep == 366 else "false"
+                expected = ("1RB---_1RC0LE_0RD0RC_1LD0RB_1LF0LA_1RB0LB" if rep == 366
+                            else "1RB0LB_1RC0LE_0RD0RC_1LD0RB_1LA0LF_1RB---")
+                assert rows[rep] == expected
+                body = f"""namespace M{rep}
+abbrev table : PartialMachine := BB6.Agent25Raw43TwinUnary.table {v}
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent25Raw43TwinUnary.never {v} m hm
+end M{rep}"""
             else:
                 body=emit_bidfa(rep,rows[rep],*leaf["dfa"],[leaf["states"],leaf["edges"]])
             cert[rep]=f".proven {namespace}.M{rep}.table {namespace}.M{rep}.never"
