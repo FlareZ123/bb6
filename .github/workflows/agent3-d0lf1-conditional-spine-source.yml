@@ -1,10 +1,17 @@
 name: Agent 3 Raw139 D0=1LF conditional 206-region source audit
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Conditional spine or complete ordinary-region bank'
+        type: choice
+        options: [spine, ordinary]
+        default: spine
 permissions:
   contents: read
 jobs:
   source-conditional-spine:
+    if: inputs.mode == 'spine'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -61,5 +68,52 @@ jobs:
             im-results/agent3-raw139-e1-zeroRD/Raw139D0LF1ConditionalSpine.lean
             /tmp/d0lf1-conditional-compile.log
             /tmp/d0lf1-conditional-manifest.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  source-ordinary-regions:
+    if: inputs.mode == 'ordinary'
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Hydrate checksum-pinned original coverage source
+        run: python3 im-results/agent13-coverage/unpack.py
+      - name: Build original ordinary certificate shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          P=im-results/agent3-raw139-e1-zeroRD
+          mkdir -p /tmp/d0lf1-bank/generated /tmp/d0lf1-bank/compiled
+          g++ -O3 -std=c++17 im-results/agent48-raw139-e0-0re/replay.cpp -o /tmp/d0lf1-replay
+          /tmp/d0lf1-replay 100 2 7 24 11 24 14 24 22 16 24 13 24 24 > /tmp/d0lf1-partition.json
+          python3 "$P/plan-two-exception-spine.py" --out /tmp/d0lf1-plan.json
+          IDS=$(python3 "$P/ordinary-bank.py" select /tmp/d0lf1-plan.json "$SHARD")
+          PYTHONPATH=im-results/agent48-raw139-f1-oneRA python3 "$P/emit-d0lf1-regions.py" /tmp/d0lf1-partition.json /tmp/d0lf1-plan.json "$P/census-d0lf1.json" /tmp/d0lf1-bank/generated --regions "$IDS" --cap 600
+          python3 "$P/emit-d0lf1-late.py" /tmp/d0lf1-bank/generated
+          python3 "$P/ordinary-bank.py" coalesce /tmp/d0lf1-bank/generated "$IDS"
+          python3 "$P/ordinary-bank.py" root /tmp/d0lf1-bank/generated "$SHARD" "$IDS"
+          python3 tools/lean_compile_closure.py --workdir /tmp/d0lf1-bank/compiled --jobs 2 --manifest /tmp/d0lf1-bank/manifest.json --source-root /tmp/d0lf1-bank/generated /tmp/d0lf1-bank/generated/D0LF1OrdinaryShard${SHARD}.lean 2>&1 | tee /tmp/d0lf1-bank/compile.log
+          python3 "$P/ordinary-bank.py" audit /tmp/d0lf1-bank/compile.log "$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d0lf1-ordinary-shard-${{ matrix.shard }}
+          path: |
+            /tmp/d0lf1-bank/compiled/
+            /tmp/d0lf1-bank/manifest.json
+            /tmp/d0lf1-bank/compile.log
           if-no-files-found: ignore
           retention-days: 30

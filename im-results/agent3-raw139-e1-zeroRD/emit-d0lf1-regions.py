@@ -10,6 +10,8 @@ import hashlib
 import json
 import pathlib
 import re
+import subprocess
+import sys
 from blockcert import generate
 
 B=148142
