@@ -19,6 +19,12 @@ for(const id of [126,127]){
  for(const [,v,t] of rows)ext.set(norm(t),{module:`Raw11Extra${id}Coverage`,table:`Raw11Extra${id}Coverage.table ${v}`,proof:`Raw11Extra${id}Coverage.weighted ${v}`});
 }
 ext.set('1RB1RD1RC0RC0LA0RE1LA1LD0RD0RF---1LC',{module:'Raw11Extra137Coverage',table:'Raw11Extra137Coverage.table',proof:'Raw11Extra137Coverage.weighted'});
+// Exact original-source cuts, proved independently; the emitted consumer also checks table equality.
+for(const e of require('../agent44-raw11-holdouts/exact-leaf-cuts.json')){
+ const k=norm(e.table);
+ if(!/^(?:(?:[01][LR][A-F])|---){12}$/.test(k)||k.match(/---/g)?.length!==1||ext.has(k))throw Error('bad exact external cut '+k);
+ ext.set(k,{module:e.module,table:e.namespace+'.'+e.tableName,proof:e.namespace+'.cover',bound:e.bound,id:e.id});
+}
 const known=new Map();
 function add(c){if(known.has(c.table))throw Error('duplicate automaton '+c.table);known.set(c.table,c)}
 for(const f of ['raw11-capped-extra-automata.json','raw11-capped-extra-automata-more.json'])for(const x of require('./'+f))add(x.result);
@@ -31,7 +37,9 @@ if(!Number.isInteger(id)||!route.extra[id]||!outdir)throw Error('usage: id outpu
 fs.mkdirSync(outdir,{recursive:true});
 const r=search(route.extra[id],{retain:true,cap:400000});
 if(!r.tree)throw Error('incomplete '+id);
-const B=r.bound,a=parse(r.table),f=Math.max(...a.filter(x=>x!=='---').map(x=>x.charCodeAt(2)-64));
+const usedCuts=r.opens.map(t=>ext.get(norm(t))).filter(Boolean);
+for(const e of usedCuts)if(e.id!==undefined&&e.id!==id)throw Error('wrong parent for exact leaf cut');
+const B=Math.max(r.bound,...usedCuts.map(e=>e.bound??0)),a=parse(r.table),f=Math.max(...a.filter(x=>x!=='---').map(x=>x.charCodeAt(2)-64));
 const extendedAutomata=[];
 if(process.env.RAW11_EXTENDED_AUTOMATA==='1'){
  for(const t of r.opens){
@@ -48,7 +56,9 @@ const census=new WeakMap(),external=new WeakMap();
 function count(t){let n=1,x=t[0]==='u'&&ext.has(t[1]);if(t[0]==='h')for(const k of t[3]){n+=count(k);x=x||external.get(k)}census.set(t,n);external.set(t,x);return n}
 if(count(r.tree)!==r.n)throw Error('tree count');
 const prefix='Agent5Raw11Extra'+id,modules=[];
-const header=imports=>[...new Set(['PhaseTree','PhaseFrontier',...imports])].map(x=>'import '+x).join('\n')+'\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n';
+const cached=process.env.RAW11_CACHED_TREE==='1';
+const checker=cached?'BB6.Agent5CachedPhaseTree.rootCheck':'check',sound=cached?'BB6.Agent5CachedPhaseTree.sound':'sound',splitSound=cached?'BB6.Agent5FastPhaseTree.splitFast':'split_safe';
+const header=imports=>[...new Set(['PhaseTree','PhaseFrontier',...(cached?['CachedPhaseTree']:[]),...imports])].map(x=>'import '+x).join('\n')+'\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n';
 const ns=n=>`namespace BB6.${n}\nopen BB6Coverage BB6.Agent13BlankDelay BB6.Agent5PhaseTree\n`;
 function emit(t,a,f){switch(t[0]){
  case 's':return `(.side ${t[2]} ${t[3]} ${bit(t[1]==='R')} (${head(a,t[2])+(t[1]==='R'?-t[4]:t[4])}))`;
@@ -58,14 +68,16 @@ function emit(t,a,f){switch(t[0]){
 }}
 const eq=(p,q)=>`have hEq : ${p} = ${q} := BB6.Agent47PhaseFrontier.sameTable_sound (by decide +kernel)\n  rw [hEq] at hm\n`;
 function branch(t,f,p,safe,children){return `theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := by
-  apply split_safe ${B} ${p} ${t[1]} ${slot(t[2])} ${f} (by decide) (by decide +kernel) (by decide) (by decide)
+  apply ${splitSound} ${B} ${p} ${t[1]} ${slot(t[2])} ${f} (by decide) (by decide +kernel) (by decide) (by decide)
   intro mv h
   rcases mv with ⟨w,r,q⟩
   have hcut : q.val ≤ ${f} := by simpa using h
   rcases statesCases q with hq|hq|hq|hq|hq|hq <;> subst q <;> cases w <;> cases r <;> first | ${children.map(n=>'exact '+n).join(' | ')} | omega
 `}
 function write(name,s){fs.writeFileSync(path.join(outdir,name+'.lean'),s);modules.push(name)}
-const MODULE_SPLIT_THRESHOLD=1000;
+const MODULE_SPLIT_THRESHOLD=cached?Number(process.env.RAW11_MODULE_THRESHOLD||500):1000;
+const CERT_THRESHOLD=cached?Number(process.env.RAW11_CERT_THRESHOLD||200):49;
+if(!Number.isSafeInteger(MODULE_SPLIT_THRESHOLD)||!Number.isSafeInteger(CERT_THRESHOLD)||CERT_THRESHOLD<1||MODULE_SPLIT_THRESHOLD<CERT_THRESHOLD)throw Error('bad cached chunk/module limits');
 function local(t,a,f,p,name,lines,imports,allowSplit=false){
  const safe='safe'+name;
  const repair = (process.env.RAW11_REPAIR_SPLIT==='1' &&
@@ -78,7 +90,7 @@ function local(t,a,f,p,name,lines,imports,allowSplit=false){
  const configuredCertThreshold = Number(process.env.RAW11_REPAIR_CERT_THRESHOLD || 8);
  if(!Number.isInteger(configuredCertThreshold) || configuredCertThreshold < 1)
    throw Error('bad RAW11_REPAIR_CERT_THRESHOLD');
- const certThreshold = repair ? configuredCertThreshold : 49;
+ const certThreshold = repair ? configuredCertThreshold : CERT_THRESHOLD;
  if(allowSplit&&census.get(t)>threshold){
   const moduleName=prefix+'Sub'+name.replace(/[^A-Za-z0-9_]/g,'_');
   const subLines=[ns(moduleName),parent(a)];
@@ -96,13 +108,13 @@ end BB6.${moduleName}
 `);
   return safe;
  }
- if(t[0]==='u'&&ext.has(t[1])){const e=ext.get(t[1]);imports.add(e.module);lines.push(`theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := by
+ if(t[0]==='u'&&ext.has(t[1])){const e=ext.get(t[1]);imports.add(e.module);const proof=e.bound==null?`${e.proof} ${B}`:`Q0RosterConsume.liftCover (by decide) ${e.proof}`;if(e.bound!=null)imports.add('Q0RosterConsume');lines.push(`theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := by
    intro m hm
-   ${eq(p,e.table)}  exact Cover.sound (${e.proof} ${B}) m hm
+   ${eq(p,e.table)}  exact Cover.sound (${proof}) m hm
  `);return safe}
  if(census.get(t)<=certThreshold&&!external.get(t)){const c='cert'+name,h='checked'+name;lines.push(`def ${c} : Tree := ${emit(t,a,f)}
- theorem ${h} : check ${B} ${p} ${c} = true := by decide +kernel
- theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := sound ${B} _ ${c} (by decide) ${h}
+ theorem ${h} : ${checker} ${B} ${p} ${c} = true := by decide +kernel
+ theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := ${sound} ${B} _ ${c} (by decide) ${h}
  `);return safe}
  if(t[0]!=='h'||!t[3].length)throw Error('not split');
  const names=[];
@@ -129,5 +141,5 @@ for(const [j,name] of names.entries()){
 lines.push(branch(r.tree,f,'parent','safe',names.map((_,j)=>'child'+j)));
 lines.push(`theorem cover : Cover (WeightedBound ${B}) parent := .leaf _ safe\n#print axioms cover\nend BB6.${prefix}\n`);
 write(prefix,header(names)+lines.join('\n'));
-fs.writeFileSync(path.join(outdir,'manifest.json'),JSON.stringify({id,table:r.table,nodes:r.n,bound:B,stats:r.stats,opens:r.opens,extendedAutomata,modules},null,2)+'\n');
+fs.writeFileSync(path.join(outdir,'manifest.json'),JSON.stringify({id,table:r.table,nodes:r.n,bound:B,stats:r.stats,opens:r.opens,extendedAutomata,externalCuts:usedCuts,cached,modules},null,2)+'\n');
 console.log(JSON.stringify({id,nodes:r.n,bound:B,opens:r.opens.length,modules:modules.length}));

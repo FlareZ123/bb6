@@ -1,0 +1,185 @@
+[
+  {
+    "id": 13,
+    "index": 8,
+    "table": "1RB1LA_1RC1LC_0LA0RD_0RB0LE_1LD0LF_---0RD",
+    "module": "Agent44Extra13Hole00",
+    "namespace": "BB6.Agent44Extra13Hole00",
+    "tableName": "p",
+    "bound": 15943
+  },
+  {
+    "id": 14,
+    "index": 3,
+    "table": "1RB1LA_1RC1LC_0LA1LD_1RE0LC_---1RF_0RC1RD",
+    "module": "Agent44Extra14Hole00",
+    "namespace": "BB6.Agent44Extra14Hole00",
+    "tableName": "p",
+    "bound": 20796
+  },
+  {
+    "id": 37,
+    "index": 7,
+    "table": "1RB1LB_1RC0LA_0LA0RD_1RE0RF_1LF1RD_---0LB",
+    "module": "Agent44Extra37Growth",
+    "namespace": "BB6.Agent44Extra37Growth",
+    "tableName": "p",
+    "bound": null
+  },
+  {
+    "id": 45,
+    "index": 0,
+    "table": "1RB1LB_1RC1LA_0LA0RD_1RE0LC_1RF---_0RA0RF",
+    "module": "Agent44Extra45Side",
+    "namespace": "BB6.Agent44Extra45Side",
+    "tableName": "p",
+    "bound": null
+  },
+  {
+    "id": 48,
+    "index": 10,
+    "table": "1RB1LB_1RC0LB_0LA0LD_1LB1RE_0RF---_1RD1LB",
+    "module": "Agent44Extra48Hole00",
+    "namespace": "BB6.Agent44Extra48Hole00",
+    "tableName": "p",
+    "bound": 4875
+  },
+  {
+    "id": 59,
+    "index": 3,
+    "table": "1RB1LB_1RC1LB_0LA1RD_1LE0RC_---0LF_1RD0LD",
+    "module": "Agent44Extra59Hole00",
+    "namespace": "BB6.Agent44Extra59Hole00",
+    "tableName": "p",
+    "bound": 2490
+  },
+  {
+    "id": 66,
+    "index": 3,
+    "table": "1RB1LB_1RC1LC_0LA1LD_0LF1RE_1RA0RE_0LA---",
+    "module": "Agent44Extra66Hole00",
+    "namespace": "BB6.Agent44Extra66Hole00",
+    "tableName": "p",
+    "bound": 2436
+  },
+  {
+    "id": 31,
+    "index": 21,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB0RF_---0LD",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L21",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2277,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  },
+  {
+    "id": 31,
+    "index": 22,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB0RF_---0RD",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L22",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2217,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  },
+  {
+    "id": 31,
+    "index": 23,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB1RF_---1LB",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L23",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2257,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  },
+  {
+    "id": 31,
+    "index": 24,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB1RF_---0LC",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L24",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 4319,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  },
+  {
+    "id": 31,
+    "index": 25,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB1RF_---0RC",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L25",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 3309,
+      "period": 3,
+      "right": false,
+      "boundary": -13
+    }
+  },
+  {
+    "id": 31,
+    "index": 26,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB1RF_---1LD",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L26",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2237,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  },
+  {
+    "id": 31,
+    "index": 27,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LB1RF_---1RE",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L27",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 4105,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  },
+  {
+    "id": 31,
+    "index": 28,
+    "table": "1RB0LB_1RC1LC_0LA1RD_1RE0RD_1LE1RF_---1LB",
+    "module": "Agent44Extra31",
+    "namespace": "BB6.Agent44Extra31.L28",
+    "tableName": "table",
+    "bound": null,
+    "witness": {
+      "entry": 2647,
+      "period": 3,
+      "right": false,
+      "boundary": -15
+    }
+  }
+]
