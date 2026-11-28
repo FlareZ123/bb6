@@ -396,4 +396,4 @@ Including all three additional cylinders, the proposed cumulative Raw45 nonhalti
 
 ## Current bottleneck
 
-The Raw45 parent is still not closed. The 1,450 fourth-hole-query count is a discovery-manifest count and must be regenerated after incorporating parent124's six subcovers. The depth-four 250-step frontier remains exploratory except for individual residuals now supported by all-time Lean proofs. No Canonical38 representative reduction has yet been established from this work.
+The Raw45 parent is still not closed. The 1,450 fourth-hole-query count is a discovery-manifest count and must be regenerated after incorporating parent124's six subcovers and the FullResidual0 complete cover. The three growth theorems are descendants at depth four: they reduce the separate 895-survivor 250-step frontier, which must also be regenerated. The remaining entries are exploratory except for individual residuals now supported by all-time Lean proofs. No Canonical38 representative reduction has yet been established from this work.
