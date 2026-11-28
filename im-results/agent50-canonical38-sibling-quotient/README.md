@@ -36,12 +36,14 @@ The accompanying Lean module, `Canonical38RootSiblingCanonicalRefinement.lean`, 
 
 The intended kernel-checked deliverables are:
 
+- `canonicalSiblingReplacementCounts`: exact per-parent vector `[5, 9, 5, 7, 12, 8, 15]`;
 - `canonicalSiblingReplacementCount`: 61 canonical open children across the seven matched parents;
+- `unmatchedBaseRoster_count` and `unmatchedBaseRoster_retained`: exactly 31 unmatched base entries, all explicitly preserved through every graft;
 - `canonicalRoster_count`: 92 total quotient-canonical residual entries (31 unchanged base entries plus 61 replacements);
 - `rawToCanonicalRoster_reduction`: a 72-entry reduction from the 164-entry raw graft;
 - `canonicalRoster_sound`: the integrated quotient-valued root-cover theorem;
 - `exact_at_champion_score`: a conditional reduction of the BB(6) upper-bound proof to 92 remaining weighted Covers.
 
-The 72 omitted labels are not claimed to be physical machine mass eliminated: they are covered by state-renaming quotient soundness. Exact BB(6) is **not** proved until the 92 residual Covers are established.
+The local quotient witnesses are root-fixing: `TNFQuotientCompatible` carries a state permutation fixing state 0, and the roster-graft composition lemma preserves that condition. The 72 omitted labels are not claimed to be physical machine mass eliminated: they are covered by state-renaming quotient soundness. Exact BB(6) is **not** proved until the 92 residual Covers are established.
 
 The first source-check attempt failed because the source-checked Raw112 root module was not materialized in the import directory. The workflow now compiles that root module explicitly before the sibling modules. Updated CI run: [46201199315](https://github.com/FlareZ123/bb6/actions/runs/46201199315).
