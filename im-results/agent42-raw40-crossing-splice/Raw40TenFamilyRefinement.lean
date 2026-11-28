@@ -27,9 +27,9 @@ def remaining : List (List Move × PartialMachine) :=
   BB6.Agent42Raw40SevenFamilyRefinement.remaining.filter fun e =>
     !(inA0LB e || inA0RB e || inA1RB e)
 
-/-- The ten composed first-query families cover 114 of Raw40's 189
+/-- The ten composed first-query families cover 115 of Raw40's 189
     canonical five-hole residuals. -/
-theorem count : remaining.length = 75 := by decide
+theorem count : remaining.length = 74 := by decide
 
 theorem sound :
     ∀ m, TNFQuotientCompatible BB6.Agent19Raw40.parent m →
