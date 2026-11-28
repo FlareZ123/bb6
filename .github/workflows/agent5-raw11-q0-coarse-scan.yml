@@ -328,7 +328,6 @@ jobs:
             2>&1 | tee /tmp/coarse-cover.log
           if grep -Eq 'sorryAx|native_decide' /tmp/coarse-cover.log; then exit 1; fi
           grep -F "$THEOREM' depends on axioms:" /tmp/coarse-cover.log
-          cp /tmp/recovery-inputs.json /tmp/coarse-certified/recovery-inputs.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -1024,7 +1023,46 @@ jobs:
           PY
           mapfile -t PARTS < /tmp/recovery-part-dirs.txt
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-union "${PARTS[@]}"
-      - name: Record immutable recovery input hashes\n        env:\n          CORE_RUN: ${{ inputs.core_run }}\n          GENERATION_RUN: ${{ inputs.generation_run }}\n          RECOVERY_RUNS: ${{ inputs.recovery_runs }}\n          REVISION: ${{ inputs.revision }}\n        run: |\n          set -euo pipefail\n          python - <<'PY'\n          import hashlib, json, os, pathlib\n          def sha(path):\n              return hashlib.sha256(path.read_bytes()).hexdigest()\n          parts = [pathlib.Path(line.strip()) for line in pathlib.Path('/tmp/recovery-part-dirs.txt').read_text().splitlines() if line.strip()]\n          original, recovered = [], []\n          for directory in parts:\n              entry = {'artifact_directory': directory.name, 'manifest_sha256': sha(directory / 'manifest.json')}\n              status_path = directory / 'recovery-status.json'\n              if status_path.is_file():\n                  entry['recovery_status'] = json.loads(status_path.read_text())\n                  recovered.append(entry)\n              else:\n                  original.append(entry)\n          data = {\n              'parent_id': int(os.environ['ID']),\n              'core_run': os.environ['CORE_RUN'],\n              'generation_run': os.environ['GENERATION_RUN'],\n              'recovery_runs': json.loads(os.environ['RECOVERY_RUNS']),\n              'proof_source_revision': os.environ['REVISION'],\n              'core_manifest_sha256': sha(pathlib.Path('/tmp/coarse-core/manifest.json')),\n              'candidate_summary_sha256': sha(pathlib.Path('/tmp/coarse-candidate/summary.json')),\n              'candidate_tree_sha256': sha(pathlib.Path('/tmp/coarse-candidate/tree.json')),\n              'union_manifest_sha256': sha(pathlib.Path('/tmp/coarse-union/manifest.json')),\n              'union_module_count': json.loads(pathlib.Path('/tmp/coarse-union/manifest.json').read_text())['module_count'],\n              'original_shards': original,\n              'recovered_shards': recovered,\n          }\n          pathlib.Path('/tmp/recovery-inputs.json').write_text(json.dumps(data, indent=2) + '\\n')\n          PY\n      - name: Compile the exact original-source parent Cover
+      - name: Record immutable recovery input hashes
+        env:
+          ID: ${{ inputs.parent_id }}
+          CORE_RUN: ${{ inputs.core_run }}
+          GENERATION_RUN: ${{ inputs.generation_run }}
+          RECOVERY_RUNS: ${{ inputs.recovery_runs }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          parts = [pathlib.Path(line.strip()) for line in pathlib.Path('/tmp/recovery-part-dirs.txt').read_text().splitlines() if line.strip()]
+          original, recovered = [], []
+          for directory in parts:
+              entry = {'artifact_directory': directory.name, 'manifest_sha256': sha(directory / 'manifest.json')}
+              status_path = directory / 'recovery-status.json'
+              if status_path.is_file():
+                  entry['recovery_status'] = json.loads(status_path.read_text())
+                  recovered.append(entry)
+              else:
+                  original.append(entry)
+          data = {
+              'parent_id': int(os.environ['ID']),
+              'core_run': os.environ['CORE_RUN'],
+              'generation_run': os.environ['GENERATION_RUN'],
+              'recovery_runs': json.loads(os.environ['RECOVERY_RUNS']),
+              'proof_source_revision': os.environ['REVISION'],
+              'core_manifest_sha256': sha(pathlib.Path('/tmp/coarse-core/manifest.json')),
+              'candidate_summary_sha256': sha(pathlib.Path('/tmp/coarse-candidate/summary.json')),
+              'candidate_tree_sha256': sha(pathlib.Path('/tmp/coarse-candidate/tree.json')),
+              'union_manifest_sha256': sha(pathlib.Path('/tmp/coarse-union/manifest.json')),
+              'union_module_count': json.loads(pathlib.Path('/tmp/coarse-union/manifest.json').read_text())['module_count'],
+              'original_shards': original,
+              'recovered_shards': recovered,
+          }
+          pathlib.Path('/tmp/recovery-inputs.json').write_text(json.dumps(data, indent=2) + '\n')
+          PY
+      - name: Compile the exact original-source parent Cover
         env:
           ID: ${{ inputs.parent_id }}
         run: |
@@ -1044,6 +1082,7 @@ jobs:
             2>&1 | tee /tmp/coarse-cover.log
           if grep -Eq 'sorryAx|native_decide' /tmp/coarse-cover.log; then exit 1; fi
           grep -F "$THEOREM' depends on axioms:" /tmp/coarse-cover.log
+          cp /tmp/recovery-inputs.json /tmp/coarse-certified/recovery-inputs.json
       - uses: actions/upload-artifact@v4
         with:
           name: raw11-coarse-cover-${{ inputs.parent_id }}
