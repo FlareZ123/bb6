@@ -1,4 +1,4 @@
-import Raw47AfterRaw112Integrated
+import Raw47Canonical37AfterRaw112
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -30,7 +30,7 @@ def p42 : PartialMachine := fun s =>
   | _, _ => none
 
 noncomputable abbrev baseRoster :=
-  BB6.Agent17Raw47AfterRaw112Integrated.roster37
+  BB6.Agent29Raw47AfterRaw112.roster37
 abbrev removedParents : List PartialMachine := [p42]
 
 theorem parent_count37 :
@@ -73,7 +73,7 @@ theorem conditional_sound
         ∃ e ∈ roster36, TNFQuotientCompatible e.2 m := by
   apply removeParents_sound (parents := removedParents)
     (roster := baseRoster)
-    BB6.Agent17Raw47AfterRaw112Integrated.sound_integrated
+    BB6.Agent29Raw47AfterRaw112.sound_integrated
     parents_root (parents_cover hp)
 
 theorem conditional_exact_at_champion

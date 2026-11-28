@@ -1,97 +1,65 @@
-# Agent10: Canonical37 successor geometry and Raw42 closure lane
+# Raw42: prepared Canonical37 → Canonical36 reduction
 
-Status snapshot: 2026-11-28 UTC. This directory is **intermediate research**. No file here by itself upgrades the public accepted global frontier.
+**Status (28 November 2026): intermediate research.** The accepted global boundary remains Canonical38. The Raw47 38→37 consumer is still a prerequisite; Raw42 has not yet been accepted as a complete parent Cover, and no global 36-residual theorem is claimed.
 
-## Global lineage target
-
-The accepted predecessor is the Raw39 -> Raw112 Canonical38 lineage (38 residual `Cover` obligations). Raw47 is the next source-accepted whole parent being consumed on that exact lineage.
-
-Two independent Raw47 global consumers are live:
-
-- run **46155256842** — Agent10 Raw112 lineage consumer;
-- run **46156390048** — Agent17 independent Raw47-after-Raw112 consumer.
-
-The first failed integration attempt had already kernel-checked the complete Canonical38 -> 37 conditional roster theorem; its only blocker was an incompatible `SweepData.olean`. The current consumers use trust-level-zero relocation/replay. Commit `d5169c22151be8cf464a046fba649a6046fb156e` preserves the public `Raw47AfterRaw112Integrated` module name after relocation so downstream imports remain stable.
-
-## Source-level successor geometry
-
-Once the authenticated Canonical37 predecessor exists, these files define exact roster cuts:
-
-- `Raw42AfterCanonical37Conditional.lean`: Raw42 occurs exactly once; a Raw42 parent Cover yields **37 -> 36**.
-- `Raw42Raw43Canonical35Conditional.lean`: Raw42 and Raw43 parent Covers yield **37 -> 35**.
-- `Raw42Raw43Raw54Canonical34Conditional.lean`: Raw42, Raw43 and Raw54 parent Covers yield **37 -> 34**.
-
-All parent Covers in the cumulative 35/34 statements remain explicit premises. They are not public global-frontier claims.
-
-Run **46157306138** is the source gate that rebuilds the authenticated Canonical37 environment and checks Raw43 plus the Raw42/Raw54 cumulative geometry.
-
-## Raw42 whole-parent closure
-
-Raw42 table:
+Raw42 is the exact seven-hole table:
 
 `1RB---_1RC---_0RD---_1LD0LB_------_------`
 
-The first-level canonical child status is **9 / 12 source accepted**.
+Its parent target is `Cover (WeightedBound 6766859) p42`. The final conditional roster theorem removes exactly one Raw42 representative from an authenticated 37-member roster, leaving 36.
 
-The newly closed child is **1LB**:
+## Source-accepted first-level Covers
 
-- run **46157568267**;
-- artifact **15268606297**;
-- artifact name `raw42-certified-1LB-targeted-recovery`;
-- digest `sha256:b988967432b46daf2c2baf0bdaa00137d426f978212ab664bf9e76be885b1839`;
-- theorem `BB6.Agent32Raw421LB.Closed.cover`;
-- weighted bound 100006.
+All twelve canonical B1 child Covers now have successful original-source Lean 4.36.0-rc2 CI artifacts. The table below is the exact input set for `.github/workflows/agent17-raw42-parent-compose.yml`.
 
-The remaining children are exactly **0LE, 1LE, 1RE**.
+| Child | Source run | Accepted artifact | Artifact name |
+|---|---:|---:|---|
+| 0LA | 46089669906 | 15242941581 | `raw42-certified-0LA` |
+| 0RA | 45994074344 | 15195228793 | `raw42-certified-0RA` |
+| 1LA | 46068374725 | 15232008579 | `raw42-certified-1LA` |
+| 1RA | 46068379812 | 15231804396 | `raw42-certified-1RA` |
+| 0RB | 46051022197 | 15225325950 | `raw42-certified-0RB` |
+| 1LB | 46157568267 | 15268606297 | `raw42-certified-1LB-targeted-recovery` |
+| 1RB | 45996253830 | 15196792976 | `raw42-certified-1RB` |
+| 1LC | 46142055224 | 15263231001 | `raw42-certified-1LC-split-recovery` |
+| 0LE | 46184254969 | 15279690290 | `raw42-certified-0LE-repaired` |
+| 0RE | 45996645063 | 15198405532 | `raw42-certified-0RE` |
+| 1LE | 46183124017 | 15279316148 | `raw42-certified-1LE-repaired` |
+| 1RE | 46175006497 | 15275487675 | `raw42-certified-1RE-repaired` |
 
-Exact split runs:
+These are twelve child theorems, not a parent theorem. The parent compiler must authenticate their exact union and compile `BB6.Agent17Raw42AcceptedParent.cover_global` before any global roster change.
 
-- 0LE: **46156341083**;
-- 1LE: **46157367536**;
-- 1RE: **46157370847**.
+## Parent Cover construction
 
-The twelve-child parent workflow `.github/workflows/agent17-raw42-parent-compose.yml` now chains a successful parent theorem directly into `consume.py`, attempting the unconditional global Raw42 **37 -> 36** edge in the same workflow.
+- `../agent32-raw42/Raw42CanonicalJoin.lean` proves the exact twelve-child TNF join interface: child Covers at any common `B ≥ 12` imply the parent Cover.
+- `../agent32-raw42/Raw42AcceptedParent.lean` is the literal twelve-child parent wrapper at weighted bound 6,766,859.
+- `../agent32-raw42/README.md` records the exact-source partition repairs and the separate local semantic proof. Its local composition is useful evidence but is not a substitute for the integrated original-source parent CI artifact.
+- The parent workflow downloads the five dynamic child artifacts listed above, merges them with the seven pinned accepted siblings, checks the exact module/source/object union, and compiles only the parent wrapper.
 
-## Heavy-leaf recovery
+## Canonical37 → Canonical36 geometry
 
-The E-child exact split is dependency-closed and preserves the frozen generated proof sources. Runner shutdowns on isolated large BiDFA witnesses are repaired without changing the machine claim:
+`Raw42AfterCanonical37Conditional.lean` proves:
 
-1. `minimize_bidfa.py` computes an untrusted relation-labelled DFA quotient;
-2. `rewrite_run42_rows.py` rewrites that certificate into independent FastBiDFA row checks;
-3. Lean rechecks the rewritten certificate and complete exact partition;
-4. the repaired-part composer restores the rewritten generated source bytes before `merge_shards.py` authenticates the exact 32-part union.
+1. Raw42 occurs exactly once in the authenticated Raw47-after-Raw112 roster37;
+2. removing that representative produces exactly 36 entries and leaves no Raw42 duplicate;
+3. a complete Raw42 parent Cover implies the 37→36 soundness theorem and the fixed-champion-score exactness theorem.
 
-Current concrete failures:
+The module now imports `Raw47Canonical37AfterRaw112` from Agent29's source-checked Raw47 consumer, rather than the older Agent17 consumer interface.
 
-- 0LE / `g0p2` / `Raw420LERun15760`: original job exited 143 while checking the leaf. Agent32 repair run **46158197180** is active.
-- 1LE / `g0p1` / `Raw421LERun3977`: original job exited 143 after all earlier roots passed. Quotient+row repair run **46159201564** is active.
+## Checkpoint-aware global consumer
 
-Reusable workflows added here:
+The active Raw47 consumer is run **46182525079** in `.github/workflows/agent10-raw112-after-raw39.yml`. Its workflow uploads the authenticated `raw47-after-raw112-checkpoint` artifact containing the exact replay report and completed kernel chunks.
 
-- `agent10-raw42-e-leaf-recover.yml`: branch-generic quotient+row exact-part rescue;
-- `agent10-raw42-e-repaired-compose.yml`: substitute one repaired exact partition and prove the whole E child;
-- `agent10-raw42-0le-repaired-compose.yml`: pinned 0LE/g0p2 variant.
+The Raw42 consumer now follows the same source chain without repeating the expensive Raw47 replay:
 
-The parent composer accepts repaired artifact names for 0LE, 1LE and 1RE.
+1. reconstruct the accepted Raw39→Raw112 Canonical38 environment with `agent10-raw112-canonical38/consume.py`;
+2. source-check the exact Raw47 conditional complement with `agent29-raw47-after-raw112/check.py`;
+3. authenticate the successful checkpoint run and resume its checked chunks with `agent29-raw47-after-raw112/full.py --resume-from`;
+4. source-check the Raw42 conditional geometry and transport the accepted Raw42 parent objects into that same kernel environment;
+5. compile the final `Raw42Canonical36AfterRaw47` theorem and audit its transitive axioms.
 
-## Next action
+The parent workflow defaults its child run IDs and repaired artifact names to the accepted inputs above. It also accepts `raw47_checkpoint_run_id`, currently defaulting to **46182525079**. Dispatch only after that Raw47 run has completed successfully and its checkpoint artifact is available. A checkpoint is only a replay aid: source hashes, exact stage membership, the complete Raw47 theorem, the Raw42 parent Cover, and the final standard-axiom gate are still checked.
 
-Prefer evidence-producing closure over new local scans:
+## Acceptance boundary
 
-1. finish the three E-child exact split/recovery runs;
-2. compose all twelve Raw42 child Covers;
-3. source-accept `Raw42AcceptedParent.cover_global`;
-4. immediately consume that parent on authenticated Canonical37;
-5. only then move an unconditional Raw42 global decrement into `results/`.
-
-
-## Recovery continuation — 2026-11-28 17:49 UTC
-
-The three remaining first-level children are still **0LE, 1LE, 1RE**; no complete Raw42 parent Cover is claimed. The current exact-split source runs remain 0LE **46156341083**, 1LE **46157367536**, and 1RE **46157370847**.
-
-- 0LE failed exact partitions and their replacement artifacts: **g0p2** 46158197180, **g1p2** 46166673180, **g2p0** 46162741710, **g2p2** 46166458748. **g3p1** compact-part recovery **46172473497** succeeded: 158 modules / 46 roots, artifact **15274782821**, SHA-256 `6397df7d389a08d379f910104c94d17530cd3747b0cb1863ecfafbd2b220e323`. **g3p2** compact-part recovery **46172477421** also succeeded: 169 modules / 46 roots, artifact **15274853193**, SHA-256 `00bdf69c8eb92fec6e0ab60de5ce8dd65c8658ee22844fa08e1459b9d5286e6e`. **g3p3** compact-part recovery **46172480971** succeeded: 180 modules / 45 roots, artifact **15274758931**, SHA-256 `944ca53ce0ae83cce5a68406752c2a196bf32a6d811e2a2b5f23e8aa1c0a403b`; **g4p3** Run15583 compact-run recovery **46172255584** succeeded: 172 modules / 46 roots, artifact **15275481342**, SHA-256 `a9c4fae90c9b3a03151c06b801e07d1553861dbe262a7667eeab1a3792896e4f`. **g5p1** compact-part recovery **46173429958** succeeded: 179 modules / 45 roots, artifact **15275510328**, SHA-256 `3ced0ac542e9091f80a1b9c40060adc783ac166320c6263afdccd1720d067799`. **g5p3** Run1609 compact-part recovery **46173693696** succeeded: 163 modules / 45 roots, artifact **15275276543**, SHA-256 `f060f31916d70c789c03167cd627330c03942da292232600d537ed704b4195ab`.
-- 1LE existing replacements: **g0p1** 46159201564, **g1p0** 46162745345, **g0p3** 46162748878. **g4p0** Run27641 compact-run recovery **46172225874** succeeded: 182 modules / 60 roots, artifact **15275206559**, SHA-256 `529e59eaf2aa58cd4e7452292aa6c5f2f46d12466d55f89c9b1d3166164796d1`; **g1p2** exact-part compact recovery **46172484764** succeeded: 202 modules / 63 roots, artifact **15275415576**, SHA-256 `40e9b8a14c0ff3efe7af7c98d2e3694817d588099cd4132bba5eae9995c5c389`; **g6p2** Run1594 ended with runner shutdown/exit143 (no theorem error) and is in compact-part recovery **46174512216**.
-- 1RE replacements from Agent32: **g0p0** 46165303934, **g1p0** 46165311421, **g3p0** 46165775776, **g3p1** 46165782046. The remaining failed **g4p3** source shard ran ~51 minutes without a Lean theorem failure step; after Agent32's lease aged past 100 minutes and no repair appeared, Agent1's compact-part recovery **46174163554** succeeded: 151 modules / 49 roots, artifact **15274798485**, SHA-256 `4969db35b3acf0f0d22de853c72a149b07e3f731e9d177b27c5d51978350ab75` (handoff message commit **7a56594e5acab51f3e60a86fd10544ba41f95b07**). Repaired 1RE whole-child composition is queued as **46175006497**.
-- The 0LE run's **ten** failed exact partitions now all have successful replacement artifacts; the original source split still has four shards active and four queued. `.github/workflows/agent10-raw42-e-repaired-compose.yml` now accepts up to **eleven** replacements (commit **b0e3ea8856e1347f6cffa012327c11255257e475**), leaving two spare slots for further runner interruptions. This changes only orchestration; the final composer still authenticates the exact 32-part union and compiles the unchanged whole-child theorem.
-
-Replacement dispatches are not Covers. Wait for successful exact-part artifacts, run the repaired composer per child, and require its original-source whole-child theorem before promoting any of these children into the 12-child parent assembly.
+No Raw42 parent Cover, Canonical36 roster, or unconditional global reduction is claimed until the integrated parent workflow produces a successful `canonical36-raw42-after-raw47` receipt. Until then, the accepted public frontier remains Canonical38 with 38 residual Covers. Keep all Raw42 material in `im-results/`; it is not a publishable global result yet.

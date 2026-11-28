@@ -2,14 +2,15 @@ name: Agent17 Raw42 twelve-child parent compose
 on:
   workflow_dispatch:
     inputs:
-      run_0LE: {description: 'Successful 0LE assembly run', required: true, type: string}
-      run_1LB: {description: 'Successful 1LB recovery run', required: true, type: string}
-      run_1LC: {description: 'Successful 1LC recovery run', required: true, type: string}
-      run_1LE: {description: 'Successful 1LE assembly run', required: true, type: string}
-      run_1RE: {description: 'Successful 1RE assembly run', required: true, type: string}
-      artifact_0LE: {description: '0LE certified artifact name', required: true, type: string, default: 'raw42-certified-0LE'}
-      artifact_1LE: {description: '1LE certified artifact name', required: true, type: string, default: 'raw42-certified-1LE'}
-      artifact_1RE: {description: '1RE certified artifact name', required: true, type: string, default: 'raw42-certified-1RE'}
+      run_0LE: {description: 'Successful 0LE assembly run', required: true, type: string, default: '46184254969'}
+      run_1LB: {description: 'Successful 1LB recovery run', required: true, type: string, default: '46157568267'}
+      run_1LC: {description: 'Successful 1LC recovery run', required: true, type: string, default: '46142055224'}
+      run_1LE: {description: 'Successful 1LE assembly run', required: true, type: string, default: '46183124017'}
+      run_1RE: {description: 'Successful 1RE assembly run', required: true, type: string, default: '46175006497'}
+      artifact_0LE: {description: '0LE certified artifact name', required: true, type: string, default: 'raw42-certified-0LE-repaired'}
+      artifact_1LE: {description: '1LE certified artifact name', required: true, type: string, default: 'raw42-certified-1LE-repaired'}
+      artifact_1RE: {description: '1RE certified artifact name', required: true, type: string, default: 'raw42-certified-1RE-repaired'}
+      raw47_checkpoint_run_id: {description: 'Successful Raw47-after-Raw112 run with replay checkpoint', required: true, type: string, default: '46182525079'}
 permissions:
   contents: read
   actions: read
@@ -20,6 +21,15 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Reclaim unrelated hosted SDKs and check Python source
+        run: |
+          set -euo pipefail
+          python -m py_compile im-results/agent10-raw42-after-raw47/consume.py
+          df -h /
+          for folder in /usr/local/lib/android /usr/share/dotnet /usr/local/share/powershell; do
+            if [[ -d "$folder" ]]; then sudo rm -rf "$folder"; fi
+          done
+          df -h /
       - name: Install Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -29,7 +39,7 @@ jobs:
       - name: Validate dynamic run IDs
         run: |
           set -euo pipefail
-          for x in "${{ inputs.run_0LE }}" "${{ inputs.run_1LB }}" "${{ inputs.run_1LC }}" "${{ inputs.run_1LE }}" "${{ inputs.run_1RE }}"; do
+          for x in "${{ inputs.run_0LE }}" "${{ inputs.run_1LB }}" "${{ inputs.run_1LC }}" "${{ inputs.run_1LE }}" "${{ inputs.run_1RE }}" "${{ inputs.raw47_checkpoint_run_id }}"; do
             [[ "$x" =~ ^[0-9]+$ ]]
           done
       - uses: actions/download-artifact@v4
@@ -123,9 +133,18 @@ jobs:
           name: raw42-parent-compose
           path: /tmp/raw42-parent-artifact
 
+      - name: Restore the accepted Raw47 kernel replay checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          name: raw47-after-raw112-checkpoint
+          run-id: ${{ inputs.raw47_checkpoint_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/raw47-resume
+
       - name: Consume same-run Raw42 parent on authenticated Canonical37
         env:
           GH_TOKEN: ${{ github.token }}
+          RAW47_CHECKPOINT_RUN_ID: ${{ inputs.raw47_checkpoint_run_id }}
         run: |
           set -euo pipefail
           lean --version | grep -F '4.36.0-rc2'
@@ -136,6 +155,8 @@ jobs:
             --raw42-run-id "$GITHUB_RUN_ID" \
             --raw42-artifact-dir /tmp/raw42-parent-artifact \
             --raw47-run-id 46068688341 \
+            --raw47-checkpoint-run-id "$RAW47_CHECKPOINT_RUN_ID" \
+            --raw47-resume-from /tmp/raw47-resume \
             --raw112-run-id 46146501930 \
             --onele-run 46114235329 \
             --allow-in-progress-parent \

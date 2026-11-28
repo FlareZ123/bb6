@@ -16,16 +16,17 @@ import sys
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SIBLINGS = HERE.parent
-A17 = SIBLINGS / "agent17-raw47-after-raw112"
+A10 = SIBLINGS / "agent10-raw112-canonical38"
+A29 = SIBLINGS / "agent29-raw47-after-raw112"
 A11 = SIBLINGS / "agent11-raw39"
 
 _spec = importlib.util.spec_from_file_location(
-    "a17_raw47_after_raw112",
-    A17 / "consume.py",
+    "a29_raw47_after_raw112_full",
+    A29 / "full.py",
 )
-a17 = importlib.util.module_from_spec(_spec)
+a29 = importlib.util.module_from_spec(_spec)
 assert _spec.loader is not None
-_spec.loader.exec_module(a17)
+_spec.loader.exec_module(a29)
 
 sys.path.insert(0, str(A11))
 from chunked_kernel_replay import relocate_chunked
@@ -62,10 +63,53 @@ def sha(path: Path) -> str:
     return h.hexdigest()
 
 
+
+def verify_checkpoint(run_id: int, downloaded: Path) -> dict:
+    """Authenticate a completed Raw47 replay checkpoint before reuse."""
+    run = a29.raw47.a68.api_json(
+        f"repos/FlareZ123/bb6/actions/runs/{run_id}"
+    )
+    assert run["status"] == "completed", run["status"]
+    assert run["conclusion"] == "success", run["conclusion"]
+    artifacts = a29.raw47.a68.api_json(
+        f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts"
+    )["artifacts"]
+    matches = [
+        item for item in artifacts
+        if item["name"] == "raw47-after-raw112-checkpoint"
+        and not item["expired"]
+    ]
+    assert len(matches) == 1, matches
+    item = matches[0]
+
+    report_path = downloaded / "report.json"
+    objects = downloaded / "objects"
+    assert report_path.is_file(), report_path
+    assert objects.is_dir(), objects
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    chunks = report.get("chunks", [])
+    stages = [chunk["stage"] for chunk in chunks]
+    stage_files = list(objects.glob("A50Raw47SliceChunk*.olean"))
+    assert chunks and len(stages) == len(set(stages))
+    assert set(stages) == {path.stem for path in stage_files}
+    assert all((objects / (stage + ".olean")).is_file() for stage in stages)
+
+    return {
+        "run_id": run_id,
+        "head_sha": run["head_sha"],
+        "conclusion": run["conclusion"],
+        "artifact_id": item["id"],
+        "artifact_name": item["name"],
+        "artifact_digest": item.get("digest"),
+        "chunk_count": len(chunks),
+        "affected_modules": report.get("affected_modules"),
+    }
+
+
 def verify_parent(
     run_id: int, downloaded: Path, allow_in_progress: bool = False
 ) -> tuple[dict, dict, list[Path]]:
-    run = a17.raw47.a68.api_json(
+    run = a29.raw47.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}"
     )
     if allow_in_progress:
@@ -75,7 +119,7 @@ def verify_parent(
     else:
         assert run["conclusion"] == "success", run["conclusion"]
 
-    artifacts = a17.raw47.a68.api_json(
+    artifacts = a29.raw47.a68.api_json(
         f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts"
     )["artifacts"]
     matches = [
@@ -142,6 +186,8 @@ def main() -> int:
     ap.add_argument("--raw42-run-id", type=int, required=True)
     ap.add_argument("--raw42-artifact-dir", type=Path, required=True)
     ap.add_argument("--raw47-run-id", type=int, default=46068688341)
+    ap.add_argument("--raw47-checkpoint-run-id", type=int, required=True)
+    ap.add_argument("--raw47-resume-from", type=Path, required=True)
     ap.add_argument("--raw112-run-id", type=int, default=46146501930)
     ap.add_argument("--onele-run", type=int, default=46114235329)
     ap.add_argument("--chunk-size", type=int, default=64)
@@ -153,6 +199,9 @@ def main() -> int:
     evidence = work / "evidence"
     evidence.mkdir()
 
+    checkpoint_receipt = verify_checkpoint(
+        args.raw47_checkpoint_run_id, args.raw47_resume_from.resolve()
+    )
     parent_receipt, parent_manifest, producer_objects = verify_parent(
         args.raw42_run_id,
         args.raw42_artifact_dir.resolve(),
@@ -166,27 +215,44 @@ def main() -> int:
     canonical37 = work / "canonical37"
     subprocess.run(
         [
-            "python", str(A17 / "consume.py"),
+            "python", str(A10 / "consume.py"),
             "--work", str(canonical37),
-            "--raw47-run-id", str(args.raw47_run_id),
             "--raw112-run-id", str(args.raw112_run_id),
             "--onele-run", str(args.onele_run),
         ],
         cwd=REPO,
         check=True,
     )
+    subprocess.run(
+        ["python", str(A29 / "check.py"), "--work", str(canonical37)],
+        cwd=REPO,
+        check=True,
+    )
+    subprocess.run(
+        [
+            "python", str(A29 / "full.py"),
+            "--work", str(canonical37),
+            "--raw47-run-id", str(args.raw47_run_id),
+            "--resume-from", str(args.raw47_resume_from.resolve()),
+        ],
+        cwd=REPO,
+        check=True,
+    )
     predecessor = json.loads(
-        (canonical37 / "evidence" / "canonical37-raw47-after-raw112.json")
+        (canonical37 / "evidence" / "raw47-after-raw112-canonical37.json")
         .read_text(encoding="utf-8")
     )
     assert predecessor["remaining_residual_count"] == 37
     assert predecessor["exact_at_champion_score"] == (
-        "BB6.Agent17Raw47AfterRaw112Integrated.exact_at_champion_score"
+        "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score"
     )
-    linked = canonical37 / "canonical"
-    assert (linked / "Raw47AfterRaw112Integrated.olean").is_file()
+    for theorem, axioms in predecessor["theorems"].items():
+        assert set(axioms) <= ALLOWED, (theorem, axioms)
+    raw47_roots = list(canonical37.rglob("Raw47Canonical37AfterRaw112.olean"))
+    assert len(raw47_roots) == 1, [str(path) for path in raw47_roots]
+    linked = raw47_roots[0].parent
 
-    cond_root, cond_profiles = a17.raw39.source_check(
+    cond_root, cond_profiles = a29.raw39.source_check(
         HERE / "Raw42AfterCanonical37Conditional.lean",
         linked,
         evidence,
@@ -194,7 +260,7 @@ def main() -> int:
     )
     assert all(set(ax) <= ALLOWED for ax in cond_profiles.values())
 
-    tool = a17.raw39.compile_stage_kernel(work, linked)
+    tool = a29.raw39.compile_stage_kernel(work, linked)
     report, staged_objects, names = relocate_chunked(
         producer_files=producer_objects,
         base=linked,
@@ -242,7 +308,7 @@ end BB6.Agent10Raw42KernelBridge
 """,
         encoding="utf-8",
     )
-    bridge_root, bridge_profiles = a17.raw39.source_check(
+    bridge_root, bridge_profiles = a29.raw39.source_check(
         bridge_source,
         linked,
         evidence,
@@ -267,7 +333,7 @@ end BB6.Agent10Raw42KernelBridge
         PARENT_THEOREM, "BB6.Agent10Raw42KernelBridge.cover"
     )
     final_source.write_text(text, encoding="utf-8")
-    final_root, final_profiles = a17.raw39.source_check(
+    final_root, final_profiles = a29.raw39.source_check(
         final_source,
         linked,
         evidence,
@@ -286,6 +352,7 @@ end BB6.Agent10Raw42KernelBridge
         "previous_residual_count": 37,
         "remaining_residual_count": 36,
         "predecessor": predecessor,
+        "raw47_checkpoint": checkpoint_receipt,
         "raw42_parent": parent_receipt,
         "raw42_parent_manifest_revision": parent_manifest[
             "proof_source_revision"
