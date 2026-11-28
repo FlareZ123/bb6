@@ -54,10 +54,12 @@ private theorem pow2_even_mod384 (k : Nat)
       rw [hexp, Nat.pow_add]
       have htwo : 2^2 = 4 := by decide
       rw [htwo, Nat.mul_mod]
-      have hbase : 2^(8+2*u) % 384 = 256 :=
-        ih (by omega) (by omega)
+      have hbase : 2^(8+2*u) % 384 = 256 := by
+        apply ih
+        · exact Nat.le_add_right 8 (2*u)
+        · simp [Nat.add_mod, Nat.mul_mod]
       rw [hbase]
-      norm_num
+      decide
 
 private theorem half_mod768 (k : Nat) (heven : k % 2 = 0) :
     ((k+10)/2) % 384 = (((k%768)+10)/2) % 384 := by
@@ -105,12 +107,8 @@ theorem equalHigh_root_k_mod768
       simpa [equalHighTargetResidue, Nat.mod_mod] using hpred
     have hdiag :
         hit (equalHighTargetResidue (k%768))
-          (equalHighTargetResidue (k%768)) = true :=
-      hit_of_mods
-        (a:=a) (d:=a)
-        (b:=equalHighTargetResidue (k%768))
-        (c:=equalHighTargetResidue (k%768))
-        hmods hmods hhit
+          (equalHighTargetResidue (k%768)) = true := by
+      simpa only [hit, hmods] using hhit
     let r : Fin 768 := ⟨k%768, Nat.mod_lt _ (by decide)⟩
     have hrphase : r.val % 24 = 12 ∨ r.val % 24 = 18 := by
       simpa [r] using hphase
