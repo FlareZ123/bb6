@@ -143,6 +143,7 @@ theorem no_early_repeat {p y : Nat → Nat} {d : Nat → Digit}
   have hshift := finite_shift hfin i (j-i) hshiftBound
   have hupperL := finite_rank_upper hshift (j-i) (Nat.le_refl _)
   rw [hsum] at hupperL
+  simp [Nat.add_zero] at hupperL
   have hL : p j-p i ≤ 6*(m-1) := by omega
   have hpow16 : 16^(k-1) = 4^(2*k-3)*4 := by
     calc
