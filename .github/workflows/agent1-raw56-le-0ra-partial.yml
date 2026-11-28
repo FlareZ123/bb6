@@ -102,7 +102,8 @@ jobs:
         run: |
           set -euo pipefail
           export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
-          python tools/lean_compile_closure.py \
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le0ra-parent/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le0ra-parent/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
             --workdir /tmp/raw56-le0ra-final --jobs 2 \
             --precompiled-manifest /tmp/raw56-le0ra-parent/manifest.json \
             --precompiled-dir /tmp/raw56-le0ra-parent \
