@@ -15,6 +15,16 @@ The earlier sibling's E0=3 ray uses B1=11, which is excluded from Box11; its lif
 
 Both source-index adapters and the growth/never proof passed Lean 4.36.0-rc2 locally against the exact accepted Box6 artifact 15158192432 and Box12 common artifact 15250836225 (SHA-256 values recorded in the [recovery script](../agent48-raw10-box12/recover-join.py)). The new source blob is `9c4cc73086c692f4c0be2f26627c3eca0b777679`. The growth and nonhalting theorem depend only on propext and Quot.sound; weighted theorems additionally use Classical.choice. There is no hosted acceptance of this new module yet. These are disjoint new source-connected local proofs, not a complete E0=3 or Box11 bound.
 
+## E0=3: reusable alternating sweep certificate bank
+
+[BankCore.lean](BankCore.lean) generalizes the first sweep proof to variable costs u,r,v,t,l,f and intermediate alternating pair Q=(b,1). The seven exact arbitrary-tail run identities compose to A(n+1) → A(n+4) in u+rn+v+t+l(n+2)+f steps. Cert.never requires positive aggregate cost; Cert.weighted gives every weighted bound. bankCheck_sound accepts any partial-table refinement of a certified row.
+
+The compressed [sweep data](sweeps.json.zlib.b64) contains 606 literal partial tables and their seven parameters. The [emitter](emit-bank.py) expands the exact dependent certificate values (each identity checked by kernel rfl). All 26 generated BankChunk modules, BankRows and BankCore compiled locally with the same accepted source dependencies; BankRows depends only on propext, Cert.never and bankCheck_sound on propext/Quot.sound, and Cert.weighted also on Classical.choice. No hosted gate yet.
+
+Computed disjoint union across the five free slots: 11,122,350 completions, of which 9,765,625 are the already-proved B1=2 family; thus 1,356,725 additional completions. The B1=0 halt family is disjoint, giving 20,887,975 total certified completions in E0=3. The count is an arithmetic enumeration, not itself a Lean count theorem. The row-wise soundness is kernel checked.
+
+Reproduce by copying BankCore.lean, Box11E3B2.lean and the data/emitter into the recovered dependency work directory; compile Box11Core, Box11E3B2, BankCore, run python emit-bank.py sweeps.json.zlib.b64, compile BankChunk0 through BankChunk25 independently, then BankRows. The exact raw JSON SHA256 is 47a8425b8148adb8525c8e7035652e205e8c131376b5dca61abf24122ef75909. No trust in the emitter's mathematical correctness is required.
+
 ## Certificate lifting from the complete Box12 sibling
 
 Instead of rediscovering all certificates, free the fixed B1 row in the existing Box12 tree. Its partition remains valid as a decomposition by the other slots. At every leaf recheck its witness under the weaker assignment; if that fails, recheck it under each permitted B1 assignment. Retain only failed subchecks. A missing child or exhausted recursion fuel is retained rather than dropped.
@@ -38,6 +48,6 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The two E0=3 subrectangles above are disjoint from that complement and add 19,531,250 certified tables. Combining this arithmetic census with the new proofs would leave 846,493,300 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 halt family and sweep bank are disjoint from that complement and add 20,887,975 certified tables. Combining this arithmetic census with the new proofs would leave 845,136,575 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
