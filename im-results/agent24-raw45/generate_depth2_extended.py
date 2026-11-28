@@ -8,6 +8,7 @@ import generate_depth2_covers as base
 PARENTS = {
     'e':'1RB---_1RC0LC_0RD0RE_1LD1RB_------_------',
     'f':'1RB---_1RC0LD_0RD0LE_1LD1RB_------_------',
+    'g':'1RB---_1RC0LE_0RD---_1LD1RB_---0LC_------',
 }
 EXTERNAL = {
     '1RB1LF_1RC0LC_0RD0RE_1LD1RB_0LF---_0LA0LB': 'Raw45D2ERGrowthDouble',
@@ -16,6 +17,8 @@ EXTERNAL = {
     '1RB1RF_1RC0LD_0RD0LE_1LD1RB_1RF1LE_---1RA': 'Raw45D2DLGrowth:1',
     '1RB1RA_1RC0LD_0RD0LE_1LD1RB_---1LF_1RA1LE': 'Raw45D2DLGrowth:2',
     '1RB1RF_1RC0LD_0RD0LE_1LD1RB_1LF1LC_1RA---': 'Raw45D2DLGrowth:3',
+    '1RB---_1RC0LE_0RD0LE_1LD1RB_0LF0LC_1RF1RA': 'Raw45D2ELCGrowth:false:neverL',
+    '1RB---_1RC0LE_0RD0LE_1LD1RB_0RF0LC_1RF1RA': 'Raw45D2ELCGrowth:true:neverR',
 }
 BOUND = 10000
 
@@ -66,9 +69,12 @@ old_emit_child=base.emit_child
 def emit_tree(t,bank):
     if t[0]=='external':
         # Source modules use BB6.Agent24Raw45D2... verbatim.
-        mod,sep,v=t[1].partition(':')
+        mod,*args=t[1].split(':')
         ns='BB6.Agent24'+mod
-        if sep:
+        if len(args)==2:
+            return f'.proven ({ns}.table {args[0]}) {ns}.{args[1]}'
+        if args:
+            v=args[0]
             proof=f'{ns}.neverAlt' if v=='3' else f'({ns}.never {v} (by decide))'
             return f'.proven ({ns}.table {v}) {proof}'
         return f'.proven {ns}.table {ns}.never'
