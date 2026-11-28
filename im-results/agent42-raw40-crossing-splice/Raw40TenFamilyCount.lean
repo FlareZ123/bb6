@@ -54,16 +54,16 @@ def solved (e : List Move × PartialMachine) : Bool :=
 def remaining : List (List Move × PartialMachine) :=
   BB6.Agent19Raw40.canonicalRemaining.filter fun e => ! solved e
 
-/-- Exactly 114 of Raw40's 189 two-level canonical residuals belong to
+/-- Exactly 115 of Raw40's 189 two-level canonical residuals belong to
     the ten deeply-developed six-hole first-query families; 75 remain
     outside their union. This theorem depends only on the canonical
     partial-machine tables, not on any child nonhalting certificate. -/
-theorem count : remaining.length = 75 := by decide
+theorem count : remaining.length = 74 := by decide
 
 /-- Equivalent cardinality statement for the ten-family union inside
     the canonical Raw40 frontier. -/
 theorem solved_count :
-    (BB6.Agent19Raw40.canonicalRemaining.filter solved).length = 114 := by decide
+    (BB6.Agent19Raw40.canonicalRemaining.filter solved).length = 115 := by decide
 
 #print axioms count
 #print axioms solved_count
