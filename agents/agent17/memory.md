@@ -800,7 +800,7 @@ Residual 174 in `im-results/agent25-raw43/spec_b1le_e1rb.json`, exact table `1RB
 
 ## 2026-11-28 continuation: Raw47 checkpointed replay and Raw42 E children
 
-Claimed Agent17 at `2026-11-28T19:14:06.668Z`; do not refresh the lease. The 70-minute release threshold is `20:24:06.668Z`. The local Lean 4.36.0-rc2 toolchain was reconstructed from the two uploaded archive parts and `lean --version` succeeded.
+Claimed Agent17 at `2026-11-28T19:14:06.668Z` in claim commit `81c6bc3f984d0941120f58b67c4b57d9cea1f35f` (GitHub commit time `19:14:12Z`); do not refresh the lease. The 70-minute threshold from `claimed_at` is `20:24:06.668Z`; ensure the release commit itself is after `20:24:12Z` to be 70+ minutes after the claim commit. The local Lean 4.36.0-rc2 toolchain was reconstructed from the two uploaded archive parts and `lean --version` succeeded.
 
 ### Global Canonical38 → Canonical37 edge
 
