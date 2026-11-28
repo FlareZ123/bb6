@@ -67,7 +67,7 @@ theorem decode_length (B prev : Nat) (ts : List Tag) : (decode B prev ts).length
     output of any sound physical-coordinate checker. -/
 theorem firstPhysicalEndpoint (ts : List Tag)
     (he : physicalIterate 4 32750 (physical 4 firstTags)=ts) :
-    let ds:=decode 4 0 ts
+    let ds:=F421PhysicalSource.decode 4 0 ts
     sIter 32750 (2047,3071,firstPrimary) =
       (2*2^(ds.length+2)-1,3*2^(ds.length+2)-1,⟨2818045,131073⟩::⟨6946811,2883586⟩::ds) := by
   obtain ⟨a,b,cs,hs,hp,hq,ha,hb⟩:=firstCreditEndpoint
@@ -90,8 +90,8 @@ theorem blankFirstPhysicalEndpoint (m : Machine) (hm : compatible table m) (ts :
     (he : physicalIterate 4 32750 (physical 4 firstTags)=ts) :
     ∃ n pos, 24+seedBound+32750≤n ∧
       run m n blank = some (embed ⟨3,pos,
-        sbody (2*2^((decode 4 0 ts).length+2)-1) (3*2^((decode 4 0 ts).length+2)-1)
-          1671166 229374 (⟨2818045,131073⟩::⟨6946811,2883586⟩::decode 4 0 ts)
+        sbody (2*2^((F421PhysicalSource.decode 4 0 ts).length+2)-1) (3*2^((F421PhysicalSource.decode 4 0 ts).length+2)-1)
+          1671166 229374 (⟨2818045,131073⟩::⟨6946811,2883586⟩::F421PhysicalSource.decode 4 0 ts)
           (sTailFinal firstTail) (spell firstSuffix),[true]⟩) := by
   obtain ⟨n,pos,hn,hr⟩:=blankFirstSecondaryZero m hm
   have h:=firstPhysicalEndpoint ts he
