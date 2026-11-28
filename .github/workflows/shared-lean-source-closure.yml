@@ -23,7 +23,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "q0151-macro", "raw10-i-stream"]
+        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "q0151-macro", "raw10-i-stream"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -82,10 +82,16 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-enumerate" ]]; then
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40A1LC1REExact.lean"
             test -f im-results/agent19-raw40-cut/enumerate_canon.cpp
-          elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-child" ]]; then
+          elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-child" || "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40C1LC1RAAll.lean"
             test -f im-results/agent19-raw40-cut/prepare_a1lc_1ra_discovery.py
             test -f im-results/agent19-raw40-cut/prepare_a1lc_0lc.py
+          elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
+            case "$PROOF_ROOT" in
+              im-results/agent19-raw40-cut/Raw40A1LCBase.lean|im-results/agent19-raw40-cut/Raw40A1LC.lean|im-results/agent19-raw40-cut/Raw40A1LC1RAExact.lean|im-results/agent42-raw40-crossing-splice/Raw40SevenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyCount.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyRefinement.lean) ;;
+              *) exit 1 ;;
+            esac
+            test -f im-results/agent19-raw40-cut/Raw40C1LC1RAAll.lean
           else
             test "$PREPARATION_PROFILE" = "raw40-a0la"
             if [[ "$RAW40_CHILD" == "1LB" ]]; then
@@ -185,7 +191,7 @@ jobs:
           test -f "$PROOF_ROOT"
           sha256sum "$CERT_ROOT"
       - name: Generate source-pinned three/four-hole coverage modules
-        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' }}
+        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' }}
         run: |
           set -euo pipefail
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
