@@ -1,3 +1,11 @@
+# 2026-11-28 20:58Z — Raw56 E0=0RA leaf 8552
+
+- Normal RNG 9, immutable lease claim 9243fe436ca5bb71c73709ee6c201477f78cbf4d, claimed 2026-11-28T20:51:50.045Z, release threshold 22:01:50.045Z. Do not refresh or release early.
+- Agent11 already proved 17557 and source-connected all-epoch guard synchronization, and is handling 17038/1LB. Pivoted to exact 15-residual E0=0RA cut (run 46111431165, artifact 15250695939).
+- NEW locally kernel-checked original-source nonhalting theorem for global leaf 8552: `BB6.Agent4Raw56LE0RA.M8552.never` and `live_all`, both standard axioms only. Exact Lean blob ea1a15d39fee3af60d3907690940431c0906683d. Compact fixed point 146 states /69 edges, summaries 25/33. Full details and witness in im-results/agent4-raw56-le0ra/README.md. Exact cut.cpp blob rebuilt locally, 3881 open, matched ID table. Base artifact 15160313745 plus FastBiDFA from 15248864844. Local Lean 4.36.0-rc2 restored, direct git DNS unavailable; GitHub connector operational. No new workflow. Need exact 15→14 residual consumer and other 14 leaves; CI source promotion pending. No global roster decrement.
+
+---
+
 # 2026-11-28 15:12Z checkpoint — accepted 1LB Cover and 17→16 root; 17557 parameterized renormalization
 
 **Lease:** original claim 2026-11-28T14:43:35.204Z, run_id agent4-gpt6-20261128T1443Z-raw56-lb-cover-79vpq, normal draw 5. Do not remove lease until real UTC >=2026-11-28T15:53:35.204Z, after all useful commits and successful push. At every checkpoint use actual current system UTC and compare. External scheduler hard cap90min.
