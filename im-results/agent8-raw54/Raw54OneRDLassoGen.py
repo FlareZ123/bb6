@@ -62,7 +62,7 @@ def emit(ledger,out,size=256):
                 if acc is None: lines.append(f'theorem {total} : {fn} {k} {origin} = some {v} := {step}\n')
                 else:
                     join='BB6Coverage.Agent50Zipper.join' if window is None else 'window_join'
-                    lines.append(f'theorem {total} : {fn} {done+k} {origin} = some {v} := {join} {acc} {step}\n')
+                    lines.append(f'theorem {total} : {fn} {done+k} {origin} = some {v} := by\n  have h := {join} {acc} {step}\n  simpa only [show {done}+{k} = {done+k} by decide] using h\n')
                 prev=v; done+=k; acc=total
             lines.append(f'theorem {tag} : {fn} {n} {origin} = some {prev} := {acc}\n')
         if data[0]=='cycle':
