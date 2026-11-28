@@ -804,3 +804,13 @@ Raw40 four short witnesses accepted CI 46113684491 (0LE/366,0RE/759,0RE/792,0RE/
 - Fixed `prepare_a1lc_0lc.py` to copy all manifest-listed Lean modules from `shards/` to the importable repository root after generation. Added `raw40-a1lc-parent` source-closure profile for the parent and downstream Raw40 family consumers.
 - Current retry: workflow run `46181000371` (head includes the module-promotion fix and validated discovery script), profile `raw40-a1lc-child`, job `141090284484`; in progress at this checkpoint.
 - Once accepted, integrate B1=1RA into `Raw40A1LCBase.lean` (13 children, bound 89), `Raw40A1LC.lean` (child theorem), and create `Raw40A1LC1RAExact.lean` using the 88-step zero-delay witness. Then verify/update Raw40SevenFamilyRefinement, Raw40TenFamilyCount, and Raw40TenFamilyRefinement counts (expected 103 and 74, but let Lean decide rather than assume).
+
+### 19:44Z checkpoint: parent integration and aggregate CI
+
+- Created `Raw40A1LC1RAExact.lean`: witness table `1RB1LC_1RC1RA_0RD0LE_1LD1LA_HHH1LF_0RB1RD`; direct simulation halts after exactly 88 ordinary steps, zero delay, score 89. The exact theorem is written but its dedicated source-closure audit is still pending.
+- Integrated B1=1RA into `Raw40A1LCBase.lean` (13 children, bound 89) and `Raw40A1LC.lean` (new `all_quotient` branch and exact-file import). Updated family consumer claims to seven-family residual 103 and ten-family 115 solved / 74 remaining.
+- Parent profile run `46182549658` failed before Lean compilation because the workflow's FastBiDFA override omitted `raw40-a1lc-parent` and the source index could not find legacy A1LC child modules kept under `a1lc/*/shards`. This is an integration/source-root issue, not a theorem failure.
+- Fixed the workflow: parent is now included in the FastBiDFA override, and a parent-only promotion step copies manifest-listed A1LC shard modules to the root before source closure. Also corrected the profile validation branch so parent roots are not mistaken for the child root.
+- Re-dispatched parent, ten-family refinement, and ten-family count checks after the fix. They are in progress/queued; none of these parent-profile runs commits files.
+- Not yet verified: exact witness theorem kernel audit, parent A1LC closure, and downstream 103/74 counts. Do not describe these aggregate results as Lean-accepted until those runs pass.
+- The thirteenth child proof itself remains source-accepted in run `46181000371` (121 modules, standard axioms only); generated modules and discovery evidence are committed.
