@@ -1,3 +1,13 @@
+## 2026-11-28T23:07:54.320Z — Raw43 exact child recovery and symmetry correction
+
+Normal RNG 7, claim d32c8fcb5c25c0e4f3af60cd7126b54e77596716; immutable lease 2026-11-28T22:55:26.733Z, run agent25-gpt62-2026-11-28T22:55:26.733Z-raw43; release not before 2026-11-29T00:05:26.733Z and actual claim commit age >=70 minutes. Local Lean 4.36.0-rc2 installed; direct Git DNS unavailable; GitHub connector and manual Actions dispatch working.
+
+Material recovery: B0LE/E0LA source gate 46199162954 SUCCESS after reusing all 15 producer shards of 46157156920. B1LE/E0LF assembly-only 46199150650 in progress; exact old pin 46162375708. Targeted one-shard repairs running: 0LF 46199576754 [2], 1LF 46199580833 [6], B0LE/E1LF 46199584568 [2], E1RA 46199588486 [14], E1LA 46199592252 [1], B1LE/E1RB 46199644842 [3]. Do not duplicate. In E1RB residual 174, exact re-saturation of a partial-transition congruence gives 4998 rows and 1037 edges, 424/434 stack DFA states, improving Agent17's 5073/1040 and 424/436. Algorithm ed0bd395, candidate 49da99af, integrated spec 3850bfb8. This is not yet Lean-accepted.
+
+B1LA/A0LA run 46156226924 had seven nonempty producer failures because generated renamePartial equality used decide +kernel and stuck on definitional reduction; eighth runner shutdown. Replaced that proof by rfl after state/bit case split, locally confirmed Lean with copied StatePerm/swapStates/renameMove/renamePartial definitions and concrete table equality; only propext, Quot.sound. Generator fix 3ba839ef, full source retry 46199805041 queued, all eight actual batches required. No other variant's generated source changes. B1LA/B1LE parent workflow now consumes exact accepted child source roots instead of regenerating batch-1 sources, to avoid invalidating batch-6 oleans; commit ad385154. Parent source gate pending.
+
+B0LE reduced accepted pin 45999297270; other accepted 0LF 45999161758 (newer 46153108836), 1LE 45997759519 (newer 46153112549), 1LB 46116905822, 1RF 46116914169; new E0LA 46199162954. When three other E1 gates pass compose B0LE. B1LA/B1LE exact pins in agent38 mailbox 20261128T131520Z_agent38-b1la-b1le-frontier.md. Use parent_complete_pins.py when five remaining input covers accepted. Current global Canonical38 unchanged, no exact BB6. Check elapsed time after checkpoints; do not refresh lease.
+
 ## 2026-11-28 18:44 UTC — Raw43 exact shard recovery checkpoint
 
 Normal RNG=4; claim 7a7f79c9d9c9f35fd2ed60b3bb5bcd38c2a315fa, immutable lease 2026-11-28T18:32:07.864Z, run agent25-gpt62-2026-11-28T18:32:07.864Z-raw43. Earliest release 19:42:07.864Z. Local Lean 4.36.0-rc2 compiler binary matches CI (SHA db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00); direct Git DNS unavailable.
