@@ -46,9 +46,10 @@ The accepted source theorem in `results/2026-11-28-raw45-159-cycles-six-growth-a
 
 ## Source-closed sample survivors (28 November 2026)
 
-Two of the displayed depth-four sample survivors now have all-time Lean growth proofs:
+Three of the displayed depth-four sample survivors now have all-time Lean growth proofs:
 
 - `1RB1LB_1RC0LA_0RD0LE_1LD1RB_---1RA_------`: `Raw45Depth4GrowthSample1.lean`, blank entry 66, epoch cost `12*k+45`, source/axiom gate run [46183703854](https://github.com/FlareZ123/bb6/actions/runs/46183703854).
 - `1RB1LB_1RC0LA_0RD0RE_1LD1RB_0LA---_------`: `Raw45Depth4GrowthSample2.lean`, blank entry 66, epoch cost `12*k+45`, source/axiom gate run [46184435601](https://github.com/FlareZ123/bb6/actions/runs/46184435601).
+- `1RB1LB_1RC0LA_0RD1LE_1LD1RB_---1RD_------`: `Raw45Depth4GrowthSample3.lean`, blank entry 66, epoch cost `12*k+45`, source/axiom gate run [46185270119](https://github.com/FlareZ123/bb6/actions/runs/46185270119).
 
 Each closes a three-hole cylinder (25^3 literal completions). The 895-survivor count above predates these proofs; regenerate the exact first-use frontier before publishing an updated count. The remaining displayed examples are still discovery candidates, not all-time proofs.
