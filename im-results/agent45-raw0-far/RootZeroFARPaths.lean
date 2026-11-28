@@ -1,4 +1,3 @@
-import Mathlib.Tactic.FinCases
 import RootZeroRefinement
 
 set_option maxRecDepth 100000
@@ -101,10 +100,9 @@ theorem f344_hole87 : f344_p8 (readSlot (knownConfig f344_p8 87)) = none := by d
 theorem f344_final_path : RawRootPath f344_final :=
   stepAt_path f344_path8 87 f344_b1 f344_run87 f344_hole87
 
-theorem f344_final_only_hole (s : Slot) :
-    f344_final s = none ↔ s = ((3 : Fin 6), true) := by
-  rcases s with ⟨q, b⟩
-  fin_cases q <;> cases b <;> decide
+theorem f344_final_only_hole :
+    ∀ s : Slot, f344_final s = none ↔ s = ((3 : Fin 6), true) := by
+  decide
 
 /-! F368: 1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD -/
 
@@ -169,10 +167,9 @@ theorem f368_hole35 : f368_p8 (readSlot (knownConfig f368_p8 35)) = none := by d
 theorem f368_final_path : RawRootPath f368_final :=
   stepAt_path f368_path8 35 f368_c1 f368_run35 f368_hole35
 
-theorem f368_final_only_hole (s : Slot) :
-    f368_final s = none ↔ s = ((3 : Fin 6), true) := by
-  rcases s with ⟨q, b⟩
-  fin_cases q <;> cases b <;> decide
+theorem f368_final_only_hole :
+    ∀ s : Slot, f368_final s = none ↔ s = ((3 : Fin 6), true) := by
+  decide
 
 #print axioms f344_final_path
 #print axioms f344_final_only_hole
