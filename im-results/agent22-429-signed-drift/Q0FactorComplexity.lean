@@ -264,6 +264,7 @@ theorem initial_factor_injective_eventually {p y : Nat → Nat} {d : Nat → Dig
   exact initial_factor_injective h k hk3 hpow
 
 #print axioms initial_factor_injective_eventually
+#print axioms longer_factor_injective
 
 #print axioms no_early_repeat
 #print axioms initial_factor_injective
