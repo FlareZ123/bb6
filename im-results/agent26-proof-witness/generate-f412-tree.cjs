@@ -1,0 +1,53 @@
+function generator(aids){
+ const move=i=>`${+(i>=12)}${i%12>=6?"R":"L"}${"ABCDEF"[i%6]}`, moves=Array.from({length:24},(_,i)=>move(i)), leanMove=i=>`⟨${i>=12},${i%12>=6},${i%6}⟩`, slot=s=>`(${s>>1},${!!(s&1)})`, base=["1RB","---","1LC","---","1RF","0LD","0RE","1LB","1RC","---","---","0RA"];
+ const known=[
+ {a:10,f:18,b:1,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p0",never:"never0"},
+ {a:18,f:22,b:20,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p1",never:"never1"},
+ {a:22,f:7,b:14,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p2",never:"never2"},
+ {a:22,f:14,b:5,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p3",never:"never3"},
+ {a:4,f:3,b:15,s:3,mod:"F412UnarySweepA10LE",ns:"BB6.Agent26F412UnarySweep",p:"p",never:"never"},
+ {a:21,f:6,b:23,s:9,mod:"F412AlternatingSweep",ns:"BB6.Agent26F412AlternatingSweep",p:"p false",never:"never false"},
+ {a:21,f:16,b:23,s:9,mod:"F412AlternatingSweep",ns:"BB6.Agent26F412AlternatingSweep",p:"p true",never:"never true"},
+ {a:22,f:18,b:14,s:3,mod:"F412TripleSweep",ns:"BB6.Agent26F412TripleSweep",p:"p false",never:"never false"},
+ {a:22,f:7,b:9,s:3,mod:"F412TripleSweep",ns:"BB6.Agent26F412TripleSweep",p:"p true",never:"never true"},
+ {a:22,f:18,b:9,s:3,mod:"F412ThreePhase",ns:"BB6.Agent26F412ThreePhase",p:"p",never:"never"},
+ {a:3,f:15,b:17,s:3,mod:"F412Drift",ns:"BB6.Agent26F412Drift",p:"p",never:"never"}
+ ];
+ for(const x of known){const t=base.slice();t[1]=move(x.a);t[10]=move(x.f);t[x.s]=move(x.b);x.key=t.join("")}
+ const sim=(t,max=120)=>{let h=0,q=0,o=new Set();for(let n=0;n<=max;n++){let s=q*2+Number(o.has(h)),m=t[s];if(m==="---")return {n,s};if(n===max)return null;if(m[0]==="1")o.add(h);else o.delete(h);h+=m[1]==="R"?1:-1;q=m.charCodeAt(2)-65;}return null};
+ function ngram(t,k,cap=120000){const M=1<<k,mask=M-1,MM=M*M,tr=t.map(m=>m==="---"?-1:12*Number(m[0])+6*(m[1]==="R")+m.charCodeAt(2)-65), edges=[new Uint8Array(M),new Uint8Array(M)], waits=[[],[]], seen=new Set(),todo=[];edges[0][0]=edges[1][0]=1;let fail=false;
+ const add=(s,l,r)=>{let id=s*MM+l*M+r;if(seen.has(id))return;seen.add(id);todo.push(id);if(tr[s]<0||todo.length>cap)fail=true;};
+ const pop=(id,e)=>{let r=id&mask,l=(id>>k)&mask,s=Math.floor(id/MM),m=tr[s],q=m%6,w=Math.floor(m/12),R=m%12>=6;if(R)add(2*q+(r&1),((l<<1)|w)&mask,(r>>1)|(e<<(k-1)));else add(2*q+(l&1),(l>>1)|(e<<(k-1)),((r<<1)|w)&mask);};
+ function edge(d,x,e){if(edges[d][x]&(1<<e))return;edges[d][x]|=1<<e;for(const id of waits[d][x]||[]) {pop(id,e);if(fail)return;}}
+ add(0,0,0);for(let i=0;i<todo.length&&!fail;i++){let id=todo[i],r=id&mask,l=(id>>k)&mask,s=Math.floor(id/MM),m=tr[s],R=m%12>=6,w=Math.floor(m/12),d=R?0:1,push=R?l:r,popx=R?r:l;edge(d,((push<<1)|w)&mask,push>>(k-1));if(fail)break;d=1-d;(waits[d][popx]??=[]).push(id);let v=edges[d][popx];for(let e=0;e<2;e++)if(v&(1<<e)){pop(id,e);if(fail)break}}
+ if(fail)return null;
+ const rows=Array.from({length:12},()=>[]);for(const id of todo)rows[Math.floor(id/MM)].push(id%MM);
+ function trie(xs){if(xs.length===0)return ".empty";if(xs.length===1&&xs[0]===0)return ".leaf";const ev=[],od=[];for(const x of xs)(x&1?od:ev).push(x>>1);return `(.branch ${trie(ev)} ${trie(od)})`;}
+ const bitset=es=>"0x"+es.reduce((v,x,j)=>v|(BigInt(x)<<BigInt(2*j)),0n).toString(16);
+ return {data:`⟨${k-1},${bitset(edges[0])},${bitset(edges[1])},#[${rows.map(trie).join(",")}]⟩`,states:todo.length,k};}
+ const output=[];
+ for(const a of aids){const externals=[],stats={window:0,last:0,split:0,external:0,open:0,maxWidth:0,maxSteps:0,states:0};const p0=base.slice();p0[1]=move(a);const label=move(a),ns=`BB6.Agent26F412TreeA1${label}`, fname=`F412TreeA1${label}.lean`, pexpr=t=>{let s=`fChild (6 : Fin 9) ${leanMove(a)}`;for(const j of [10,3,9])if(t[j]!=="---")s=`refine (${s}) ${slot(j)} (some ${leanMove(moves.indexOf(t[j]))})`;return s;};
+ function visit(t){const key=t.join(""),x=known.find(v=>v.key===key);if(x){const i=externals.length;externals.push({...x,key,expr:`${x.ns}.${x.p}`});stats.external++;return `.external ${i}`;}
+ const h=sim(t);if(h){stats.maxSteps=Math.max(stats.maxSteps,h.n);if(t.filter(x=>x==="---").length===1){stats.last++;return `.last ${h.n} ${slot(h.s)}`;}stats.split++;let children=moves.map(m=>{const u=t.slice();u[h.s]=m;return visit(u)});return `.split ${h.n} ${slot(h.s)} [${children.join(",\n")}]`;}
+ for(let k=1;k<=9;k++){const c=ngram(t,k);if(c){stats.window++;stats.maxWidth=Math.max(stats.maxWidth,k);stats.states+=c.states;return `.localWindow ${c.data}`;}}
+ const i=externals.length;externals.push({key,expr:pexpr(t),open:true});stats.open++;return `.external ${i}`;}
+ let root=sim(p0);let children=[],rootExpr=null;if(root&&p0.filter(x=>x==="---").length>1){stats.split++;stats.maxSteps=Math.max(stats.maxSteps,root.n);children=moves.map(m=>{const t=p0.slice();t[root.s]=m;return visit(t)});}else rootExpr=visit(p0);
+ let imports=["F412Tree",...new Set(externals.filter(x=>!x.open).map(x=>x.mod))];
+ let src=imports.map(x=>`import ${x}`).join("\n")+`\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace ${ns}\nopen BB6Coverage BB6.Agent13BlankDelay BB6.Agent26F412Graft BB6.Agent26F412Tree BB6.Agent26F412TwoHole\n\ndef parent : PartialMachine := fChild (6 : Fin 9) ${leanMove(a)}\n`;
+ externals.forEach((x,i)=>{src+=`def e${i} : PartialMachine := ${x.expr}\n`;});
+ src+=`def ext : List PartialMachine := [${externals.map((_,i)=>"e"+i).join(",")}]\n`;
+ const opens=externals.map((x,i)=>x.open?i:null).filter(x=>x!==null),args=opens.map(i=>`(h${i} : ∀ m, compatible e${i} m → WeightedBound B m)`).join("\n    "),vars=opens.map(i=>"h"+i).join(" ");
+ src+=`theorem ext_sound (B : Nat) ${args} :\n    ∀ p ∈ ext, ∀ m, compatible p m → WeightedBound B m := by\n  intro p hp m hm\n`;
+ if(externals.length===0)src+=`  simp [ext] at hp\n`;else{src+=`  have he : ${externals.map((_,i)=>`p = e${i}`).join(" ∨ ")} := by simpa [ext] using hp\n`;if(externals.length>1)src+=`  rcases he with ${externals.map(()=>"h").join(" | ")}\n`;else src+=`  have h := he\n`;
+ externals.forEach((x,i)=>{src+=`${externals.length>1?"  ·":"  "} subst p\n    ${x.open?`exact h${i} m hm`:`exact weighted_never B m (${x.ns}.${x.never} m hm)`}\n`});}
+ if(rootExpr!==null){src+=`def tree : Tree := ${rootExpr}\ntheorem checked : BB6.Agent26F412Tree.check ext parent tree 4 = true := by decide\ntheorem parent_sound (B : Nat) (hB : 128 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m :=\n  BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) parent tree 4 checked m hm\n`;}else{
+ src+=`def branch (mv : Move) : PartialMachine := refine parent ${slot(root.s)} (some mv)\n`;
+ children.forEach((d,i)=>{src+=`def t${i} : Tree := ${d}\ntheorem checked${i} : BB6.Agent26F412Tree.check ext (branch ${leanMove(i)}) t${i} 3 = true := by decide\n`;});
+ src+=`theorem all_children (B : Nat) (hB : 128 ≤ B) ${args} (mv : Move) (m : Machine)\n    (hm : compatible (branch mv) m) : WeightedBound B m := by\n  rcases mv with ⟨w,d,q⟩\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> cases w <;> cases d <;>\n    first\n${moves.map((_,i)=>`    | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) _ t${i} 3 checked${i} m hm`).join("\n")}\n`;
+ src+=`theorem parent_sound (B : Nat) (hB : 128 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m := by\n  apply split_at_hole B hB parent ${slot(root.s)} ${root.n} (by decide) (by decide) (by decide) (by decide) (by decide)\n  · intro mv m' hc\n    exact all_children B hB ${vars} mv m' hc\n  · exact hm\n`;}
+ src+=`#print axioms ext_sound\n#print axioms parent_sound\nend ${ns}\n`;
+ output.push({fname,src,stats,open:externals.filter(x=>x.open).map(x=>x.key),external:externals.filter(x=>!x.open).map(x=>x.key)});
+ }
+ return output;
+}
+if (typeof module !== "undefined") { module.exports = generator; if (require.main === module) {const fs=require("node:fs");const ids=process.argv.slice(2).map(Number); for(const o of generator(ids)){fs.writeFileSync(o.fname,o.src);console.log(JSON.stringify({file:o.fname,stats:o.stats,open:o.open}));}}}
