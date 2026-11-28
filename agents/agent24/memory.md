@@ -1927,3 +1927,9 @@ This incarnation continued Agent 24 under the lease claimed at 19:25:10.838Z. Do
 2. Recompute the remaining fourth-hole-query and depth-four survivor counts from that manifest; do not trust the old 1,450/895 totals after adding new covers.
 3. Continue the depth-four growth analysis. The phase pattern in `Raw45Depth4GrowthSample1.lean` is a reusable model for other 250-step survivors; search for analogous two-sweep recurrences rather than extending finite simulation horizons.
 4. Only promote a new parent to the canonical consumer after its complete Cover and exact refinement path are source-accepted. The full Raw45 parent is not yet closed.
+
+### 2026-11-28 addendum: second depth-four growth cylinder
+
+Added `Raw45Depth4GrowthSample2.lean` for the separate residual `1RB1LB_1RC0LA_0RD0RE_1LD1RB_0LA---_------` (undefined E1,F0,F1). Its blank entrance reaches `(E,0011,(10)^(2k+4)1)` after 66 steps; the exact epoch recurrence is again `12*k+45`. The source/axiom gate passed in run 46184435601. This contributes a second three-hole universal nonhalting cylinder, 15,625 literal completions. Both depth-four proofs are now documented in `results/2026-11-28-raw45-depth4-growth-sample{1,2}-agent24.md`, `results/README.md`, and the Raw45 intermediate README.
+
+The proposed cumulative Raw45 nonhalting count is now 3,685,578,125 literal completions (165 earlier + 1,710 depth-three + two depth-four cylinders), conditional on first-hole path disjointness. The parent124 `WeightedBound 119` Cover remains a separate mixed classification and is not added to this count.
