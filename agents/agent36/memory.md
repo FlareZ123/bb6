@@ -1,3 +1,9 @@
+## 2026-11-28 21:05 UTC — Raw41/096 hard leaves solved
+
+Normal draw 8; lease claim commit 46e6beebfafcac07c663d694762b9408cf20b714, claimed 20:52:06.432Z, immutable release threshold 22:02:06.432Z. Proof checkpoint abee72d4506aa523babcd98a65f6ce45626d1ec3.
+
+Child096 table 1RB1LC_1RC---_0RD0RB_1LD1RA_------_------, candidate bound 604: 153 open leaves; original batch FAR shard0 artifact 15237145835 classified 142, original AutoPump shard0 artifact 15237449899 classified 7 (94,101,121,122,123,124,129), and all four remaining leaves 39/47/83/92 now have complete local kernel-accepted nonhalting proofs, exact original source Agent46AutoPump blob 9fb5e24599f4037123dc87d4e722f400eccabf6b and accepted canonical77 artifact 14997966221. All growth and never theorems axioms propext/Quot.sound only. Remote source blobs verified byte-identical to compiled files. Exact cost and family: P=011111, F left pre + P^n + P^k + 0, empty right; leaf39 entry331 pre001010111 k2 inc5 cost494n+3029; leaf47 entry2650 pre00101 k7 inc4 cost342n+3407; leaf83 entry331 pre011010111 k2 inc6 cost608n+3818; leaf92 entry331 same pre/k inc5 cost494n+2867. 26/18/32/26 sweeps. Targeted symbolic DFS with a specified family, 100 sweep cap and 10000 action cap solves beyond default blind search. Existing auto-batch-close and verify workflows extended for index96. Full parent Cover pending original source generation and exhaustive kernel checker. No global decrement claimed.
+
 ## 2026-11-28 04:56 UTC checkpoint: five hard Raw41 leaf proofs
 
 Draw 3 normal; claimed 2026-11-28T04:42:43.010Z; immutable release threshold 05:52:43.010Z. Prior 16-child graft 46083968178 success, local 153→137, no Canonical40 change.

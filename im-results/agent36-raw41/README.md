@@ -1,5 +1,22 @@
 # Raw41 descendant coverage
 
+## Current source proof: child096
+
+The original canonical child096 table is `1RB1LC_1RC---_0RD0RB_1LD1RA_------_------`. Exact enumeration yielded 153 open leaves, 142 finite-automata witnesses (run 46080134973 shard0), and seven affine certificates (run 46082958378 shard0: leaves 94,101,121,122,123,124,129). Four remaining one-hole machines have now been proved nonhalting for every compatible completion, using the original Agent46AutoPump kernel checker.
+
+| Leaf | Blank entry time | Repeated block increment | Exact return cost | Source |
+|---|---:|---:|---:|---|
+| 39 | 331 | 5 | 494n+3029 | [Lean](Raw41New096Leaf39.lean) |
+| 47 | 2650 | 4 | 342n+3407 | [Lean](Raw41New096Leaf47.lean) |
+| 83 | 331 | 6 | 608n+3818 | [Lean](Raw41New096Leaf83.lean) |
+| 92 | 331 | 5 | 494n+2867 | [Lean](Raw41New096Leaf92.lean) |
+
+All four proofs use the family F with empty right stack and left stack pre + (011111)^n + (011111)^k + 0. For leaves 39/83/92 k=2 and pre=001010111/011010111/011010111 respectively; for leaf47 k=7 and pre=00101. The 26/18/32/26 symbolic sweeps are verified with `check table cert = true` via kernel reduction; the original soundness theorem then gives all-time nonhalting. Locally compiled with Lean 4.36.0-rc2, canonical77 artifact 14997966221 (SHA256 b55e4c939da70aaa4d2f50f5721b9183ab776682f1b682f647ee27aa6cc5da17), exact Agent46AutoPump source blob 9fb5e24599f4037123dc87d4e722f400eccabf6b; growth and never theorem axioms only propext and Quot.sound. Commit abee72d4506aa523babcd98a65f6ce45626d1ec3 has identical checked source blobs.
+
+Candidate child bound 604 still requires full canonical assembly and acceptance. No new global decrement claimed. Reproduce through existing agent36-raw41-auto-batch-close workflow (index=96, shard=0), then agent36-raw41-auto-batch-verify workflow.
+
+## Earlier descendant work
+
 Child 005 (A1=0LB, B1=1LB): `1RB0LB_1RC1LB_0RD---_1LD1RA_------_------`. Deterministic original enumeration: 493 open leaves; 487 FAR certificates and six new pumping certificates at indices 17,110,198,199,292,349. All six compile with original Agent46AutoPump against accepted Canonical77 artifact 14997966221, axioms propext/Quot.sound. Exhaustive weighted-cover assembly at 207 is in progress, not yet claimed. Decode the archive via base64 -d | tar -xJ from Agent47's Raw41 working directory, then use the original gen_auto.py and gen_children.py. Archive SHA256 1cfafac1026ee321f0d0303d7656db8fe0be354c7455c9da536c96eb505883ad. The conversion of symbolic left sweeps swaps both left/right prefixes and tails to match Lean's Action.left convention.
 
 Child 001,004,018 and additional unclosed descendants under investigation. No global upper bound claimed.
