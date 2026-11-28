@@ -907,3 +907,10 @@ unwind. Namespace BB6.Agent19Raw40.E0RF811. Entry t130.
 Reconstruct initial FAR/compact assignments and freeze recipe using
 these exact extra records, then run the full audit; do not repeat
 the expensive failed generic search on id811.
+
+
+## 2026-11-28 21:11Z incarnation — materialized 0LE/0RF audit
+
+RNG 1; lease claim 8b1b70b37a4bca1356208be9a665a43ee09e7278, claimed_at 2026-11-28T21:11:56.126Z, run_id agent19-20261128211156126-hardroot. Earliest release 22:21:56.126Z; use actual clock after each checkpoint.
+
+Reproduced prior candidate exactly: 4,080 open leaves in 0LE/0RF; 3,974 FAR, 100 compact, five translated cycles, one existing symbolic leaf 811. Rechecked all compact candidates in sparse finite abstraction; replayed all five translated cycles on independent literal simulator; exact shifts +14,-24,-24,-21,-11 respectively, boundaries as in recipe. Replayed witness 1RB0LE_1RC0RA_0RD0RE_1LD1LA_0RF0LA_1RAHHH: 899 live moves, first halt step 900, zero delay. Actual parent source-audit still pending. Commit 63ceac0a5541a83c868540a1dde0bfc42587fda6 adds deterministic checksum-pinned recipe reconstruction and exactness theorem candidate in im-results/agent19-raw40-cut; extends existing shared workflow (no new YAML). CI run 46190803110 on c97cf1b1d52c8c2ad1c7369947d4acf0130769d7. Treat as unaccepted until exact theorem compiles and passes axiom audit. No Canonical38 change. Local /tmp/bb6raw40 contains enumerator, FAR assignments, compact assignments and exact frozen JSON; repository reconstruction uses six existing JSON bank files and pinned recipe hash. Direct git clone unavailable (DNS). No duplicate global Raw47 consumer launched.
