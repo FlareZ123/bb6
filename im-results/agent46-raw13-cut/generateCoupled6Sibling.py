@@ -88,6 +88,9 @@ def main(mv):
             t="1RB1LD1RC0RB1LA1RE1LF0LA1LA"+mv+f0+"---"
             assert t in data["unresolved"], t
             manual[t]=f".closed (.proven ({ns_q}.p {e} {f}) ({ns_sk}.never {e} {f}))"
+    if mv=="1RC":
+        extra_imports.append("Raw13Sk26Stutter")
+        manual["1RB1LD1RC0RB1LA1RE1LF0LA0LE1RC1LC---"]=".closed (.proven BB6.Agent46Raw13Sk26Stutter.p BB6.Agent46Raw13Sk26Stutter.never)"
     if mv=="1RF":
         extra_imports += ["Raw13Coupled6OneRFPrefix", "Raw13Coupled6OneRFAlternating"]
         manual["1RB1LD1RC0LD1LA1RE0RE0LA1RB1RF0LB---"]=".closed (.proven BB6.Agent46Raw13Coupled6OneRFAlternating.p BB6.Agent46Raw13Coupled6OneRFAlternating.never)"
