@@ -33,6 +33,7 @@ on:
           - depth2-d
           - depth2-e
           - depth2-f
+          - depth2-g
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -87,7 +88,7 @@ jobs:
               GEN="im-results/agent24-raw45/generate_depth2_covers.py"
               OUT="im-results/agent24-raw45/generated"
               WEIGHT=1000
-              if [[ "$KEY" == e || "$KEY" == f ]]; then
+              if [[ "$KEY" == e || "$KEY" == f || "$KEY" == g ]]; then
                 GEN="im-results/agent24-raw45/generate_depth2_extended.py"
                 WEIGHT=10000
               fi
@@ -99,6 +100,7 @@ jobs:
                 d) EXPECTED="1066ae471f35ad87671494362054c78e5bac75fbca806e2d672ee7fdf6f53409"; PARENT="1RB1LC_1RC1LA_0RD---_1LD1RB_------_------" ;;
                 e) EXPECTED="0748e9d5efe854fc71c8260eb7a3823f45417dfbe53c64cab843fcbdc04ff69d"; PARENT="1RB---_1RC0LC_0RD0RE_1LD1RB_------_------" ;;
                 f) EXPECTED="e0141210b19af5bf37433bf0e7d72d8d47c6ec98cb46dfcbbd80e9cf0f45f8de"; PARENT="1RB---_1RC0LD_0RD0LE_1LD1RB_------_------" ;;
+                g) EXPECTED="cdd97ce4475055b1eb224e121ca258af236df4a98cc43d759f44b8169c768a5b"; PARENT="1RB---_1RC0LE_0RD---_1LD1RB_---0LC_------" ;;
                 *) exit 2 ;;
               esac
               ACTUAL="$(cd "$OUT"; sha256sum Raw45D2Auto"$UP"*.lean | sha256sum | cut -d' ' -f1)"
