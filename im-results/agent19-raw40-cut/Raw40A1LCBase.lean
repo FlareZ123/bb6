@@ -51,7 +51,7 @@ theorem checked : canonicalCheck 7863 p 4 tree = true := by decide
 
 def remaining := canonicalResiduals p 4 tree
 
-theorem count : remaining.length = 12 := by decide
+theorem count : remaining.length = 13 := by decide
 
 def equalTable (p q : PartialMachine) : Bool :=
   (List.finRange 6).all fun s => [false,true].all fun b => decide (p (s,b)=q (s,b))
@@ -64,7 +64,7 @@ theorem equalTable_sound (p q : PartialMachine) (h : equalTable p q = true) : p 
 
 def child (mv : Move) : PartialMachine := refine p (1,true) (some mv)
 
-/-- Each of the twelve canonical unresolved children, paired with its bound. -/
+/-- Each of the thirteen canonical unresolved children, paired with its bound. -/
 def bounds : List (Move × Nat) := [
   (⟨false,false,2⟩,106),
   (⟨false,false,4⟩,794),
@@ -74,6 +74,7 @@ def bounds : List (Move × Nat) := [
   (⟨true,false,1⟩,118),
   (⟨true,false,2⟩,107),
   (⟨true,false,4⟩,872),
+  (⟨true,true,0⟩,89),
   (⟨true,true,1⟩,386),
   (⟨true,true,2⟩,298),
   (⟨true,true,3⟩,150),
@@ -82,7 +83,7 @@ def bounds : List (Move × Nat) := [
 theorem partition : remaining.all (fun e => bounds.any (fun x => equalTable e.2 (child x.1))) = true := by decide
 theorem boundOK : bounds.all (fun x => decide (x.2 ≤ 7863)) = true := by decide
 
-/-- A complete consumer of the twelve five-hole child theorems. -/
+/-- A complete consumer of the thirteen five-hole child theorems. -/
 theorem close (h : ∀ e ∈ bounds, ∀ m, TNFQuotientCompatible (child e.1) m → WeightedBound e.2 m) :
     ∀ m, TNFQuotientCompatible p m → WeightedBound 7863 m := by
   intro m hm
