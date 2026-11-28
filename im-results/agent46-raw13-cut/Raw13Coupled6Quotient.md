@@ -1,0 +1,28 @@
+# Raw13 C/E state quotient: four gap cylinders reduce to Skelet #26
+
+## Exact original-semantics result
+
+The four literal one-hole tables
+
+```
+1RB1LD_1RC0RB_1LA1RE_1LF0LA_1LA1RC_1LC---
+1RB1LD_1RC0RB_1LA1RE_1LF0LA_1LA1RC_1LE---
+1RB1LD_1RC0RB_1LA1RE_1LF0LA_1LA1RE_1LC---
+1RB1LD_1RC0RB_1LA1RE_1LF0LA_1LA1RE_1LE---
+```
+
+have identical halting times for every common F/1 completion. Merge E into C, leaving head position and tape unchanged. The two merged states have identical write/direction behavior on both symbols, and their successor states agree after merging. All 25 fillings of F/1, including halt, are covered by the quotient map. The zero-delay functions of the four completions agree, so the transfer holds at every weighted threshold.
+
+The source module [Raw13Coupled6Quotient.lean](Raw13Coupled6Quotient.lean) proves `literal`, `run_quotient`, `same_halting`, `same_weight`, and `cover_transfer` with no semantic-model duplication. Lean 4.36.0-rc2 compiled the file against the accepted original-source dependency objects in artifact 15248054208 (run 46103800697). Axiom audit: `same_halting` [propext, Quot.sound]; `cover_transfer` and `cover_of_sk26` [propext, Classical.choice, Quot.sound].
+
+## Known five-state target, and remaining formal dependency
+
+The common halt-filled quotient has only A,B,C,D,F reachable. Rename F to E. The table is exactly Skelet #26:
+
+```
+1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LC---
+```
+
+The nonhalting theorem for this exact five-state machine already exists in Coq-BB5, [Skelet26.v](https://github.com/ccz181078/Coq-BB5/blob/main/BusyCoq/Skelet26.v) (source blob 4e5b4f4029efa30024568b0ad9597d6f2206b129, theorem `nonhalt`). The [published proof synopsis](https://wiki.bbchallenge.org/wiki/Skelet_26) identifies the shift-overflow counters and reset invariant. Thus the four six-state cylinders, comprising 100 concrete completions, are mathematically nonhalting via the published theorem and the checked quotient transport. The Lean bridge `never_of_sk26` proves all completions nonhalting assuming `NeverHalts sk26`; `cover_of_sk26` gives the corresponding Covers at any N. No Coq theorem is silently installed as a Lean axiom. For unconditional original-source Lean closure, port the existing Skelet26 counter proof to the repository semantics; then attach the four literal covers. Do not independently rediscover the known shift-overflow counter or count an accepted source-CI closure yet.
+
+Even without that port, the four weighted cover obligations are equivalent to a single representative obligation by the unconditional Lean theorem `cover_transfer`. The fifth related table with E0=0LE is outside this exact step-preserving family and requires a separate stuttering simulation.
