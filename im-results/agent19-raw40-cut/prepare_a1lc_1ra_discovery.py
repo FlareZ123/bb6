@@ -146,31 +146,8 @@ if any(i < 0 or i >= len(opens) for i in far_codes):
 invalid_far = filter_invalid_far(far_codes)
 far5_valid_count = len(far_codes)
 
-# One residual can require a six-state FAR summary even when the other 187
-# close at five.  Search only the remaining ids so the larger bank stays cheap.
-remaining_for_far6 = sorted(set(range(len(opens))) - set(far_codes))
-far6_stats = []
-if remaining_for_far6:
-    far6_input = "".join(
-        f"{i} {opens[i].replace('_', '')}\\n" for i in remaining_for_far6
-    )
-    far6 = run([str(OUT / "farbank"), "6", str(OUT / "far-bank.txt")],
-               cwd=OUT, input=far6_input, capture_output=True)
-    (OUT / "far6.txt").write_text(far6.stdout)
-    (OUT / "far6.log").write_text(far6.stderr)
-    far6_ids = []
-    for line in far6.stdout.splitlines():
-        fields = line.split()
-        if len(fields) == 2:
-            i = int(fields[0])
-            far_codes[i] = fields[1]
-            far6_ids.append(i)
-    invalid_far.update(filter_invalid_far(far_codes))
-    far6_stats = [line for line in far6.stderr.splitlines() if line.startswith("n=")]
-else:
-    far6_ids = []
-    far6_stats = []
-
+# The C++ FAR search is a candidate producer only; every returned code is
+# independently replayed above before it can enter the proof specification.
 # Remaining residuals need stronger finite summaries.  Try the already-
 # established A1LC n-gram, run-length and lag-XOR families.  Each accepted
 # record is independently reconstructed by emit_rungram.py and checked by
@@ -257,7 +234,7 @@ for i in sorted(set(range(len(opens))) - set(far_codes)):
 enum_stats = {}
 for key, value in re.findall(r"(cycle|last|open|split):(\d+)", enum.stdout):
     enum_stats[key] = int(value)
-far_stats = [line for line in far.stderr.splitlines() if line.startswith("n=")] + far6_stats
+far_stats = [line for line in far.stderr.splitlines() if line.startswith("n=")]
 summary = {
     "parent": PARENT,
     "opens": len(opens),
@@ -286,7 +263,7 @@ if unresolved:
     (ROOT / "a1lc-1RA-unresolved.json").write_text(json.dumps(summary, indent=2) + "\n")
     print("A1LC_1RA_UNRESOLVED", json.dumps(unresolved, separators=(",", ":")))
     print("FAR", len(far_codes), "/", len(opens), "COMPACT", len(compact_records))
-    print("FAR_DIAG", "far5_valid", far5_valid_count, "far6_output_ids", far6_ids,
+    print("FAR_DIAG", "far5_valid", far5_valid_count,
           "invalid", sorted(invalid_far.items()))
     print("FAR_STATS", far_stats)
     raise SystemExit(2)
@@ -297,7 +274,7 @@ if unresolved:
 print("A1LC_1RA_DISCOVERY_JSON_BEGIN")
 print(json.dumps(summary, separators=(",", ":")))
 print("A1LC_1RA_DISCOVERY_JSON_END")
-print("FAR_DIAG", "far5_valid", far5_valid_count, "far6_output_ids", far6_ids,
+print("FAR_DIAG", "far5_valid", far5_valid_count,
       "invalid", sorted(invalid_far.items()))
 print("A1LC_1RA_CLOSED", "FAR", len(far_codes), "COMPACT", len(compact_records),
       "BOUND", bound, "WITNESS", witness_table)
