@@ -13,6 +13,20 @@ This directory records an execution/recovery path for the existing seven-hole q0
 
 The original run completed with failure. Ten shard jobs ended with exit 143 and the explicit GitHub runner-shutdown message after compiling Lean modules; no Lean proof counterexample was present in the inspected tails. Shards 0 and 3 were cancelled after long runtimes. The 52 successful shard artifacts and the core artifact remain available (artifact retention through 2026-12-28).
 
+## Durable candidate-tree regeneration route
+
+The final frozen candidate artifact is reproducible from committed scan/resume scripts; the artifact chain is not the only record of its construction:
+
+| Stage | Run / artifact | Checked-out source revision | Output |
+|---|---|---|---|
+| Initial full scan | run `46026170202`, artifact `15211034220` | `ec0769d8c5888c01263db0be7d12b6c918ff221b` | 2,000,049 nodes; 49 caps |
+| Resume capped nodes | run `46028015821`, artifact `15213790905` | `9973cf4fa6af425d8bfe711e1f8ffa6234107c3c` | 4,000,065 nodes; 65 caps |
+| Final resume | run `46057416175`, artifact `15226808768` | `9973cf4fa6af425d8bfe711e1f8ffa6234107c3c` | 4,789,377 nodes; 24 opens; zero caps |
+
+The initial stage invokes `im-results/agent5-weighted-tnf-queue/scan-q0-coarse-full.cjs`; the two resume stages invoke `resume-q0-prefix.cjs` and consume only the prior retained artifact's capped nodes. The exact final artifact digest is `sha256:b1a28ba658b8501884244ba58d364c8116d06f972f19da35d36141235fd61647` (22,737,261 bytes; expires 2026-12-27 19:34:25Z). Its preceding artifacts have digests `sha256:495f15695c995abae907f700ffdd464da1b07e7fae8b14d8abff878b3ff401bf` and `sha256:addd6af998df99167bc45d684ef98112f4895c93e446e87c10fd239cc900372b`. Reproduction: run the initial full scan at the first pinned revision, then resume from each prior artifact at the pinned resume revision until the cap count is zero. The candidate is deterministic from the exact table and these scripts; no manually edited tree is required.
+
+The original parent assembly run `46179387917` checked out source revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8` and produced core artifact `15276936783` (`sha256:a743faa37c046f893ef1b091e4a5ccfac8280b93f38f2a403dfe3e8181df0ddf`, 44,173,598 bytes; expires 2026-12-28 19:08:42Z) plus the 52 successful shard artifacts. The final join must use this same source revision and compiler/object identities, not the current main HEAD.
+
 ## Recovery workflow
 
 The existing `.github/workflows/agent5-raw11-q0-coarse-scan.yml` now has two modes:
