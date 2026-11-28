@@ -16,8 +16,8 @@ def inA1LC (e : List Move × PartialMachine) : Bool :=
 def remaining : List (List Move × PartialMachine) :=
   BB6.Agent42Raw40SixFamilyRefinement.remaining.filter fun e => ! inA1LC e
 
-/-- A1=1LC removes twelve additional canonical five-hole residuals. -/
-theorem count : remaining.length = 104 := by decide
+/-- A1=1LC removes thirteen additional canonical five-hole residuals. -/
+theorem count : remaining.length = 103 := by decide
 
 theorem sound :
     ∀ m, TNFQuotientCompatible BB6.Agent19Raw40.parent m →
