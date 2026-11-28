@@ -12,12 +12,6 @@ set_option maxHeartbeats 0
 namespace BB6.Agent24Raw45Depth2Parent124
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole BB6.Agent10ZipAudit
 open BB6.Agent24Raw45ZipHybrid
-namespace R2 := BB6.Agent24Raw45Depth3Full2
-namespace R11 := BB6.Agent24Raw45Depth3Full11
-namespace R12 := BB6.Agent24Raw45Depth3Full12
-namespace R13 := BB6.Agent24Raw45Depth3Full13
-namespace R14 := BB6.Agent24Raw45Depth3Full14
-namespace R15 := BB6.Agent24Raw45Depth3Full15
 
 /-- Raw45 depth-two residual 124. Five rows A1,C1,E0,F0,F1 remain open. -/
 def parent : PartialMachine := fun s => match s with
@@ -42,15 +36,15 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
   have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide
 
-theorem cover2_119 : Cover (WeightedBound 119) R2.parent :=
+theorem cover2_119 : Cover (WeightedBound 119) BB6.Agent24Raw45Depth3Full2.parent :=
   Cover.leaf _ (by
     intro m hm k d hk hd
-    exact Nat.le_trans (R2.all_completions_weighted m hm k d hk hd) (by omega))
+    exact Nat.le_trans (BB6.Agent24Raw45Depth3Full2.all_completions_weighted m hm k d hk hd) (by omega))
 
-theorem cover11_119 : Cover (WeightedBound 119) R11.parent :=
+theorem cover11_119 : Cover (WeightedBound 119) BB6.Agent24Raw45Depth3Full11.parent :=
   Cover.leaf _ (by
     intro m hm k d hk hd
-    exact Nat.le_trans (R11.all_completions_weighted m hm k d hk hd) (by omega))
+    exact Nat.le_trans (BB6.Agent24Raw45Depth3Full11.all_completions_weighted m hm k d hk hd) (by omega))
 
 /-- E0 is first queried at step 11. Eighteen ordinary E0 moves close by
     translated side cycles; the six remaining moves are complete four-hole
@@ -62,25 +56,25 @@ def tree : Hybrid 119 :=
     .closed (.cycle 13 1 false (-1)),
     .closed (.cycle 12 1 false (-2)),
     .closed (.cycle 11 1 false (-1)),
-    .covered R11.parent cover11_119,
+    .covered BB6.Agent24Raw45Depth3Full11.parent cover11_119,
     .closed (.cycle 0 12 true (-1)),
     .closed (.cycle 8 10 true (-1)),
     .closed (.cycle 13 1 false (1)),
     .closed (.cycle 12 1 false (0)),
     .closed (.cycle 11 1 true (-1)),
-    .covered R2.parent cover2_119,
-    .covered R13.parent R13.cover,
-    .covered R12.parent R12.cover,
+    .covered BB6.Agent24Raw45Depth3Full2.parent cover2_119,
+    .covered BB6.Agent24Raw45Depth3Full13.parent BB6.Agent24Raw45Depth3Full13.cover,
+    .covered BB6.Agent24Raw45Depth3Full12.parent BB6.Agent24Raw45Depth3Full12.cover,
     .closed (.cycle 1 13 false (3)),
     .closed (.cycle 12 1 false (-2)),
     .closed (.cycle 11 1 false (-1)),
-    .covered R14.parent R14.cover,
+    .covered BB6.Agent24Raw45Depth3Full14.parent BB6.Agent24Raw45Depth3Full14.cover,
     .closed (.cycle 7 13 false (3)),
     .closed (.cycle 1 11 false (3)),
     .closed (.cycle 8 9 false (2)),
     .closed (.cycle 11 4 true (-1)),
     .closed (.cycle 11 1 true (-1)),
-    .covered R15.parent R15.cover
+    .covered BB6.Agent24Raw45Depth3Full15.parent BB6.Agent24Raw45Depth3Full15.cover
   ])
 
 theorem checked : check 119 parent tree = true := by decide +kernel
