@@ -1,6 +1,6 @@
 # Machine I: complete blank-orbit nonhalting via an inductive payload grammar
 
-**Status (2026-11-28):** complete, locally kernel-checked nonhalting theorem `MacroI.neverBlank_I` in the literal six-state stream model under Lean 4.36.0-rc2. The original repository-model bridge and parent-cover consumption are separate outstanding steps. This closes the mathematical blank-orbit problem for this exact table; it does not establish a new global BB(6) bound.
+**Status (2026-11-28):** complete, locally kernel-checked nonhalting theorem `MacroI.neverBlank_I` in the literal six-state stream model under Lean 4.36.0-rc2. The original repository-model bridge was subsequently kernel-checked against the exact Frontier source (blob 115438c4f244b5416a91be4dd7a3f12103d5448d), and registered in direct replay; parent-cover consumption remains outstanding. This closes the mathematical blank-orbit problem for this exact table; it does not establish a new global BB(6) bound.
 
 ## Exact machine and return boundary
 
@@ -55,7 +55,7 @@ lean -o Box33D17V12IClosed.olean Box33D17V12IClosed.lean
 lean Box33D17V12IInvariant.lean
 ```
 
-The new archive extractor checks SHA-256 for both sources. All three audited theorems (`complete_carry`, `payload_return`, `neverBlank_I`) have axiom profile [propext, Classical.choice, Quot.sound], with neither sorryAx nor native_decide. The proof source is in the original literal stream model, pending an independently checked source-model transfer.
+The new archive extractor checks SHA-256 for both sources. All three audited theorems (`complete_carry`, `payload_return`, `neverBlank_I`) have axiom profile [propext, Classical.choice, Quot.sound], with neither sorryAx nor native_decide. The proof source is in the original literal stream model, now transferred by `Box33D17V12ISource.lean` (both `source_never` and `compatible_never` locally checked with standard axioms).
 
 ## Earlier partial results and their limits
 
@@ -63,4 +63,4 @@ The previous odd/even packet proofs have costs 108+32j and 110+32j. The relay li
 
 Synthetic phase(0,0x195) (nearest-bit-first encoding) halts after 29 steps, so blanket claims for every tail congruent to 21 mod 32 are false. Likewise, payload prefixes 0011 and 010011 can halt. The language invariant is essential: the earlier 100,000-return experiment and finite prefix search did not prove it.
 
-The other outstanding hard table in D17/E0=12 is [8,24,11,8,1,13,17,18,12,5,2,0]. Neither that table nor the complete cylinder is closed by this proof alone.
+The other outstanding hard table in D17/E0=12, [8,24,11,8,1,13,17,18,12,5,2,0], has now been separately resolved by [the six-phase language invariant](D17V12DInvariant.md). The entire cylinder still requires its direct coverage-tree replay.
