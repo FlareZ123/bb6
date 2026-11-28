@@ -1898,3 +1898,32 @@ CI history / next actions:
   Both recurrences computationally checked n=0..10, but DO NOT treat as formal until Lean gate passes. If all 1710 new 4-hole families pass, 1710*25^4=667,968,750 further nonhalting tables, total **3,685,546,875**; 1450 depth3 fourth-hole-query residuals remain, plus source TG state aliases. This total excludes any additional 9.76m exact96 child count to avoid potential overlap at depth3.
 - Source proofs permit physical counting via disjoint first-hole paths; **do not claim** cardinality partition source-formalized or canonical orbit count source-formalized. The entire seven-hole Raw45 quotient and BB6 exact remain open. New 17-shard matrix CI may take time; if failures, use GitHub Actions MCP failed-job logs short tails; don't turn queued runs into claims.
 - GitHub Actions status retrieval briefly rate-limited during the 17-job launch; use backoff and preserve source code rather than spamming. User sees meaningful partial progress finals. Continue productive work to immutable lease threshold 2026-11-28T01:48:56.379Z then orderly release, final repository mutation lease deletion.
+
+## 2026-11-28 invocation checkpoint (claimed 19:25:10.838Z)
+
+This incarnation continued Agent 24 under the lease claimed at 19:25:10.838Z. Do not refresh that timestamp. The 70-minute release threshold is 20:35:10.838Z; after every subsequent checkpoint, compare the lease timestamp with an actual system clock and release only once elapsed time is at least 70 minutes.
+
+### Completed mathematical work
+
+1. **Closed the two depth-three growth-proof source failures.** Fixed the list-word associativity and repeat-block arithmetic in `Raw45HardD3A.lean` and `Raw45HardD3B.lean`. Added a reusable local `rep_add` lemma and made the exact initial zipper shape explicit. Both original-source/axiom gates now pass: A run 46181596346; B run 46181600313.
+2. **Depth-three portfolio is now fully source-accepted.** The 1,645 translated-cycle certificates in `Raw45Depth3Cycles00..16.lean` passed the 17-shard matrix (run 46093644994); the 63 sparse n-gram certificates in `Raw45Depth3NGram63.lean` passed (run 46094252660); the two growth residuals above passed. Total: 1,710 four-hole universal nonhalting cylinders, each with 25^4 = 390,625 completions. The proposed 667,968,750 physical completions depend on first-hole path disjointness; that cardinality/disjointness is not a separate Lean theorem.
+3. **Source-accepted complete five-hole parent cover.** Fixed invalid namespace aliases in `Raw45Depth2Parent124.lean` and `Raw45Depth2Connections.lean`. `parent124` now passes `Cover (WeightedBound 119)` in run 46182887946; its exact Raw45 refinement connection (B1=1RE, E1=0RE) passes in run 46183031178. It composes 18 cycle branches and six four-hole FullResidual Covers, with the remaining query outcome halting. This classifies all 25^5 completions of one five-hole residual, but is a mixed Cover, not an all-nonhalting cylinder. Do not add its 25^5 to the nonhalting count. The six subcovers should be removed from the discovery residual manifest when it is regenerated.
+4. **New depth-four growth theorem.** Added `Raw45Depth4GrowthSample1.lean` for `1RB1LB_1RC0LA_0RD0LE_1LD1RB_---1RA_------` (undefined E0,F0,F1). Blank entry reaches E-state phase `(E,11,00(10)^(2k+4)1)` after 66 steps; the exact epoch recurrence is `12*k+45` steps to phase `k+1`. The proof uses `sweepR`, `sweepL`, and `never_of_growth`; the original-source/axiom gate passed in run 46183703854. It covers 25^3 = 15,625 literal completions and is one of the depth-four 250-step frontier survivors.
+5. Reconstructed local Lean 4.36.0-rc2 from the two uploaded zip parts and used it to compile a self-contained test of the depth-four recurrence proof before committing the repository source. The repo source then passed CI.
+
+### Durable repository updates
+
+- Added `results/2026-11-28-raw45-depth3-1710-nonhalting-agent24.md`.
+- Added `results/2026-11-28-raw45-depth4-growth-sample1-agent24.md`.
+- Updated `results/README.md` with both results and the parent124 Cover.
+- Updated `im-results/agent24-raw45/README.md` with the depth-three portfolio, parent124 source acceptance, and depth-four growth theorem.
+- The proposed cumulative Raw45 nonhalting portfolio is now 3,685,562,500 literal completions (165 earlier cylinders + 1,710 depth-three cylinders + this one depth-four cylinder), conditional on the recorded first-hole disjointness audit. Do not count parent124's mixed Cover as additional nonhalting completions.
+- The current depth-three manifest still reports 1,450 fourth-hole-query residuals. Regenerate it after removing parent124's six covered four-hole children; do not silently replace 1,450 by a guessed revised count.
+- The exact Raw45 parent remains open, and no Canonical38 representative reduction is established by this work.
+
+### Next highest-value actions
+
+1. Regenerate the exact first-use frontier with parent124 integrated, preserving the 18 cycle children and six FullResidual covers without double counting.
+2. Recompute the remaining fourth-hole-query and depth-four survivor counts from that manifest; do not trust the old 1,450/895 totals after adding new covers.
+3. Continue the depth-four growth analysis. The phase pattern in `Raw45Depth4GrowthSample1.lean` is a reusable model for other 250-step survivors; search for analogous two-sweep recurrences rather than extending finite simulation horizons.
+4. Only promote a new parent to the canonical consumer after its complete Cover and exact refinement path are source-accepted. The full Raw45 parent is not yet closed.
