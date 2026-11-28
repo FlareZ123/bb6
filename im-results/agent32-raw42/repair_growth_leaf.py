@@ -32,8 +32,14 @@ def main() -> None:
     original_sha = sha(original.encode())
     if "theorem live" not in original or "#print axioms" not in original:
         raise SystemExit("unexpected generated Run15760 source shape")
-    if "BB6.Agent32Raw420LE.Run.Leaf15760" not in original:
+    if "Leaf15760" not in original:
         raise SystemExit("generated source is not the expected Run15760 leaf")
+    print("Run15760 generated source head:")
+    for line in original.splitlines()[:16]:
+        print(line)
+    print("Run15760 generated source tail:")
+    for line in original.splitlines()[-16:]:
+        print(line)
     if "p" not in original:
         raise SystemExit("generated source has no p table")
 
