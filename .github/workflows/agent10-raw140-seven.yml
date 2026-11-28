@@ -196,6 +196,9 @@ jobs:
               python im-results/agent4-raw109/audit_axioms.py /tmp/raw140-proof.log "Raw140ERSweep.$t"
             done
           elif [ "$TARGET" = threeHoleCut ] || [ "$TARGET" = cut86 ] || [ "$TARGET" = cutFamily ] || [ "$TARGET" = cut42Family ]; then
+            # The strict source index reaches the generated TNF FourHoleData module.
+            python im-results/agent31-three-hole-tnf/generate_sweeps.py
+            python im-results/agent31-three-hole-tnf/generate_four_hole.py
             python im-results/agent10-nov26-cryptids/generate_raw140_extra.py
             python im-results/agent10-nov26-cryptids/generate_raw140_long.py
             node im-results/agent10-nov26-cryptids/generate_raw140_double.js
