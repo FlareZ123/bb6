@@ -1,0 +1,2098 @@
+{
+  "parent": "1RB1LC_1RC1RA_0RD---_1LD1LA_------_------",
+  "opens": 188,
+  "initialBound": 89,
+  "bound": 89,
+  "witness": {
+    "n": 88,
+    "slot": 8,
+    "delay": 0,
+    "delayPath": [],
+    "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_HHH1LF_0RB1RD"
+  },
+  "far": [
+    {
+      "id": 0,
+      "table": "1RB1LC_1RC1RA_0RD0LA_1LD1LA_------_------",
+      "code": "000"
+    },
+    {
+      "id": 1,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---0LF_1RB0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 2,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0LF0RE_1LC---",
+      "code": "001213333"
+    },
+    {
+      "id": 3,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_1LC0RF_0LE---",
+      "code": "000"
+    },
+    {
+      "id": 4,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0LA0RF_1RA---",
+      "code": "000"
+    },
+    {
+      "id": 5,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_1LB0RF_1RA---",
+      "code": "000"
+    },
+    {
+      "id": 6,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_1LC0RF_1RA---",
+      "code": "000"
+    },
+    {
+      "id": 7,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LC_------",
+      "code": "001232201"
+    },
+    {
+      "id": 8,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0RB1LE_------",
+      "code": "000"
+    },
+    {
+      "id": 9,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0RF1LE_---1RB",
+      "code": "001232201"
+    },
+    {
+      "id": 10,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RA0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 11,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RA0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 12,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RA1RA",
+      "code": "001232201"
+    },
+    {
+      "id": 14,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RD0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 15,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RD0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 16,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RD1RA",
+      "code": "001232201"
+    },
+    {
+      "id": 17,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_0RF0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 18,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_1RB0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 19,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_1RB0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 20,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_1RB1RA",
+      "code": "001232201"
+    },
+    {
+      "id": 21,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1LF_1RF1RA",
+      "code": "001232201"
+    },
+    {
+      "id": 22,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0LA1RE_------",
+      "code": "000"
+    },
+    {
+      "id": 23,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0LF1RE_---1LC",
+      "code": "001232201"
+    },
+    {
+      "id": 24,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1RF_0LA---",
+      "code": "001232201"
+    },
+    {
+      "id": 25,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1RF_0LF1LC",
+      "code": "001232201"
+    },
+    {
+      "id": 26,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_1LA1RF_0RB---",
+      "code": "000"
+    },
+    {
+      "id": 27,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_1LB1RF_0RB---",
+      "code": "000"
+    },
+    {
+      "id": 28,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_1LD1RF_0RB---",
+      "code": "000"
+    },
+    {
+      "id": 29,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_0RF1RF_0RC---",
+      "code": "000"
+    },
+    {
+      "id": 30,
+      "table": "1RB1LC_1RC1RA_0RD0LE_1LD1LA_---1RF_1LE0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 31,
+      "table": "1RB1LC_1RC1RA_0RD0RC_1LD1LA_------_------",
+      "code": "000"
+    },
+    {
+      "id": 32,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0LA_0LD---",
+      "code": "00101"
+    },
+    {
+      "id": 33,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0LE_0RC---",
+      "code": "00100"
+    },
+    {
+      "id": 34,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LA0LF_0LD---",
+      "code": "00101"
+    },
+    {
+      "id": 35,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LC0LF_0LD---",
+      "code": "00101"
+    },
+    {
+      "id": 37,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RC0LF_0RE---",
+      "code": "00101"
+    },
+    {
+      "id": 38,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RC0LF_1LB---",
+      "code": "00101"
+    },
+    {
+      "id": 39,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LC0RC_------",
+      "code": "000"
+    },
+    {
+      "id": 40,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LD0RC_------",
+      "code": "000"
+    },
+    {
+      "id": 41,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RC_0LC---",
+      "code": "00101"
+    },
+    {
+      "id": 42,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RC_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 43,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RC_0RD---",
+      "code": "00101"
+    },
+    {
+      "id": 44,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RC_1LB---",
+      "code": "00101"
+    },
+    {
+      "id": 45,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RC_1LD---",
+      "code": "00101"
+    },
+    {
+      "id": 46,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RC0RC_------",
+      "code": "000"
+    },
+    {
+      "id": 47,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RD0RC_------",
+      "code": "000"
+    },
+    {
+      "id": 48,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RC_0LC---",
+      "code": "000"
+    },
+    {
+      "id": 49,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RC_0LD---",
+      "code": "000"
+    },
+    {
+      "id": 50,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RC_0RC---",
+      "code": "000"
+    },
+    {
+      "id": 51,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RC_0RD---",
+      "code": "000"
+    },
+    {
+      "id": 52,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RC_1LD---",
+      "code": "000"
+    },
+    {
+      "id": 53,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LD0RC_------",
+      "code": "000"
+    },
+    {
+      "id": 54,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0RC_0LC---",
+      "code": "00101"
+    },
+    {
+      "id": 55,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0RC_0RE---",
+      "code": "00101"
+    },
+    {
+      "id": 56,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0RC_1LD---",
+      "code": "00101"
+    },
+    {
+      "id": 57,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0RC_1RA---",
+      "code": "00101"
+    },
+    {
+      "id": 58,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1RF0RC_0LE---",
+      "code": "000"
+    },
+    {
+      "id": 59,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1RF0RC_1LB---",
+      "code": "000"
+    },
+    {
+      "id": 60,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1RF0RC_1LC---",
+      "code": "000"
+    },
+    {
+      "id": 61,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LC0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 62,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LD0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 63,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RE_0LC---",
+      "code": "00101"
+    },
+    {
+      "id": 64,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RE_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 65,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RE_0RD---",
+      "code": "00101"
+    },
+    {
+      "id": 66,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF0RE_1LD---",
+      "code": "00101"
+    },
+    {
+      "id": 67,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RC0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 68,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RD0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 69,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RE_0LC---",
+      "code": "000"
+    },
+    {
+      "id": 70,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RE_0LD---",
+      "code": "000"
+    },
+    {
+      "id": 71,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RE_0RC---",
+      "code": "000"
+    },
+    {
+      "id": 72,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RE_0RD---",
+      "code": "000"
+    },
+    {
+      "id": 73,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF0RE_1LD---",
+      "code": "000"
+    },
+    {
+      "id": 74,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LD0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 75,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0RE_0LC---",
+      "code": "00101"
+    },
+    {
+      "id": 76,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF0RE_1LD---",
+      "code": "00101"
+    },
+    {
+      "id": 77,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0LC0RB",
+      "code": "00101"
+    },
+    {
+      "id": 78,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0RD0RB",
+      "code": "000"
+    },
+    {
+      "id": 79,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_1LD0RB",
+      "code": "000"
+    },
+    {
+      "id": 86,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0LC0RE",
+      "code": "101232221"
+    },
+    {
+      "id": 87,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0RC0RE",
+      "code": "101232221"
+    },
+    {
+      "id": 88,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_1LD0RE",
+      "code": "101232221"
+    },
+    {
+      "id": 89,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0LC0RF",
+      "code": "00101"
+    },
+    {
+      "id": 90,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 91,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0RC0RF",
+      "code": "000"
+    },
+    {
+      "id": 92,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0RD0RF",
+      "code": "000"
+    },
+    {
+      "id": 93,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_1LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 94,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0RC1LF",
+      "code": "101232221"
+    },
+    {
+      "id": 95,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0LC1RA",
+      "code": "00101"
+    },
+    {
+      "id": 96,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_0RC1RA",
+      "code": "000"
+    },
+    {
+      "id": 97,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---0RF_1LD1RA",
+      "code": "000"
+    },
+    {
+      "id": 98,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LF1LB_0LA---",
+      "code": "00101"
+    },
+    {
+      "id": 99,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LA1LE_------",
+      "code": "000"
+    },
+    {
+      "id": 100,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF1LE_---1LC",
+      "code": "00123440144"
+    },
+    {
+      "id": 101,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RC1LE_------",
+      "code": "000"
+    },
+    {
+      "id": 102,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---1LF_0LA---",
+      "code": "00123440144"
+    },
+    {
+      "id": 103,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---1LF_0LF1LC",
+      "code": "00120343444"
+    },
+    {
+      "id": 104,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LC1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 105,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LD1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 106,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0LF1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 107,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RC1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 108,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RD1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 109,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_0RF1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 110,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_1LD1LF_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 111,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---1LF_1RE0LA",
+      "code": "00123440144"
+    },
+    {
+      "id": 112,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---1RF_0LB0LF",
+      "code": "00123042323"
+    },
+    {
+      "id": 113,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---1RF_0RC0RF",
+      "code": "000"
+    },
+    {
+      "id": 114,
+      "table": "1RB1LC_1RC1RA_0RD0RE_1LD1LA_---1RF_0RD0RF",
+      "code": "000"
+    },
+    {
+      "id": 115,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---0LF_0LA1LE",
+      "code": "00123224122"
+    },
+    {
+      "id": 116,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---0LF_1LA1LE",
+      "code": "00123224122"
+    },
+    {
+      "id": 117,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---0LF_1LC1LE",
+      "code": "001232201"
+    },
+    {
+      "id": 118,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_1RF0RB_---0LA",
+      "code": "000"
+    },
+    {
+      "id": 119,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_1RF0RC_---0LA",
+      "code": "000"
+    },
+    {
+      "id": 120,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_1LC0RF_---0LE",
+      "code": "00101"
+    },
+    {
+      "id": 121,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---0RF_1LC0LF",
+      "code": "001232201"
+    },
+    {
+      "id": 122,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_1RF1LE_---0RC",
+      "code": "000"
+    },
+    {
+      "id": 123,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_1RF1RA_---0RC",
+      "code": "000"
+    },
+    {
+      "id": 124,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_---0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 125,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_0LA0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 126,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_0LA1RF_---0RB",
+      "code": "000"
+    },
+    {
+      "id": 127,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_0LA1RF_---0RC",
+      "code": "000"
+    },
+    {
+      "id": 128,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_0RF1RF_---0RC",
+      "code": "000"
+    },
+    {
+      "id": 129,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_0LC0RF",
+      "code": "1012122"
+    },
+    {
+      "id": 130,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_0LD0RF",
+      "code": "101121313"
+    },
+    {
+      "id": 131,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_0RC0RF",
+      "code": "1012122"
+    },
+    {
+      "id": 132,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_0RD0RF",
+      "code": "1012122"
+    },
+    {
+      "id": 133,
+      "table": "1RB1LC_1RC1RA_0RD1LE_1LD1LA_---1RF_1LD0RF",
+      "code": "101121313"
+    },
+    {
+      "id": 134,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1LF0LC_---0LA",
+      "code": "00101"
+    },
+    {
+      "id": 135,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RF0LE_1RA---",
+      "code": "00102034001"
+    },
+    {
+      "id": 136,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LB0LF_---0LD",
+      "code": "00101"
+    },
+    {
+      "id": 137,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1RA0LF_---0LD",
+      "code": "00101"
+    },
+    {
+      "id": 138,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1RB0LF_---0LD",
+      "code": "00101"
+    },
+    {
+      "id": 139,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0LF_0LA1LE",
+      "code": "00123224122"
+    },
+    {
+      "id": 140,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0LF_0RA1LE",
+      "code": "001232201"
+    },
+    {
+      "id": 141,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0LF_0RC1LE",
+      "code": "001232201"
+    },
+    {
+      "id": 142,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0LF_1LA1LE",
+      "code": "00123224122"
+    },
+    {
+      "id": 143,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0LF_1LC1LE",
+      "code": "00123224122"
+    },
+    {
+      "id": 145,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LC0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 146,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LD0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 147,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LF0RE_0LC---",
+      "code": "0012101"
+    },
+    {
+      "id": 148,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LF0RE_0RC---",
+      "code": "00101"
+    },
+    {
+      "id": 149,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LF0RE_0RD---",
+      "code": "00101"
+    },
+    {
+      "id": 150,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LF0RE_1LD---",
+      "code": "00101"
+    },
+    {
+      "id": 151,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RC0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 152,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RD0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 153,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RF0RE_0LC---",
+      "code": "000"
+    },
+    {
+      "id": 154,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RF0RE_0LD---",
+      "code": "000"
+    },
+    {
+      "id": 155,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RF0RE_0RC---",
+      "code": "000"
+    },
+    {
+      "id": 156,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RF0RE_0RD---",
+      "code": "000"
+    },
+    {
+      "id": 157,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0RF0RE_1LD---",
+      "code": "000"
+    },
+    {
+      "id": 158,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1LD0RE_------",
+      "code": "000"
+    },
+    {
+      "id": 159,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1LF0RE_0LC---",
+      "code": "0012101"
+    },
+    {
+      "id": 160,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1LF0RE_1LD---",
+      "code": "00101"
+    },
+    {
+      "id": 161,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_0LC0RE",
+      "code": "101232221"
+    },
+    {
+      "id": 162,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_0RC0RE",
+      "code": "101232221"
+    },
+    {
+      "id": 163,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_1LD0RE",
+      "code": "101232221"
+    },
+    {
+      "id": 164,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_0LC0RF",
+      "code": "00101"
+    },
+    {
+      "id": 165,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_0LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 166,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_0RC0RF",
+      "code": "000"
+    },
+    {
+      "id": 167,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_0RD0RF",
+      "code": "000"
+    },
+    {
+      "id": 168,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---0RF_1LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 169,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_---0LA",
+      "code": "001232201"
+    },
+    {
+      "id": 170,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LA1LF_---0LC",
+      "code": "00101"
+    },
+    {
+      "id": 171,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0RA0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 172,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0RD0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 173,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_1RB0LE",
+      "code": "001232201"
+    },
+    {
+      "id": 174,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_0LF1LF_---0RC",
+      "code": "00101"
+    },
+    {
+      "id": 175,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0LA0RE",
+      "code": "00123440144"
+    },
+    {
+      "id": 176,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0LC0RF",
+      "code": "00101"
+    },
+    {
+      "id": 177,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 178,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0RC0RF",
+      "code": "00101"
+    },
+    {
+      "id": 179,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_0RD0RF",
+      "code": "000"
+    },
+    {
+      "id": 180,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1LF_1LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 181,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1LF1RC_---0LD",
+      "code": "00101"
+    },
+    {
+      "id": 182,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_1LF1RE_---0LA",
+      "code": "00101"
+    },
+    {
+      "id": 183,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1RF_0LC0RF",
+      "code": "00101"
+    },
+    {
+      "id": 184,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1RF_0LD0RF",
+      "code": "000"
+    },
+    {
+      "id": 185,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1RF_0RC0RF",
+      "code": "000"
+    },
+    {
+      "id": 186,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1RF_0RD0RF",
+      "code": "000"
+    },
+    {
+      "id": 187,
+      "table": "1RB1LC_1RC1RA_0RD1RE_1LD1LA_---1RF_1LD0RF",
+      "code": "000"
+    }
+  ],
+  "compact": [
+    {
+      "id": 13,
+      "table": "1RB1LC1RC1RA0RD0LE1LD1LA---1LF0RB0LF",
+      "dfa": [
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          0,
+          4,
+          5,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "states": 422,
+      "edges": 41,
+      "method": [
+        "compact-ngram",
+        4,
+        4
+      ],
+      "summary_counts": [
+        8,
+        16
+      ],
+      "edge_counts": [
+        9,
+        32
+      ]
+    },
+    {
+      "id": 36,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA1RF0LF0LD---",
+      "dfa": [
+        [
+          0,
+          1,
+          2,
+          3,
+          0,
+          0,
+          6,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          7,
+          12,
+          8,
+          13,
+          9,
+          11,
+          10,
+          11
+        ],
+        [
+          0,
+          28,
+          0,
+          29,
+          0,
+          30,
+          0,
+          31,
+          0,
+          31,
+          0,
+          31,
+          0,
+          31,
+          1,
+          32,
+          1,
+          33,
+          1,
+          34,
+          2,
+          35,
+          2,
+          36,
+          2,
+          37,
+          3,
+          38,
+          4,
+          39,
+          4,
+          40,
+          5,
+          41,
+          5,
+          42,
+          6,
+          43,
+          6,
+          44,
+          47,
+          53,
+          48,
+          54,
+          49,
+          54,
+          50,
+          54,
+          51,
+          54,
+          52,
+          55,
+          45,
+          56,
+          46,
+          56,
+          45,
+          57,
+          46,
+          58,
+          46,
+          59,
+          46,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          61,
+          88,
+          62,
+          88,
+          63,
+          89,
+          64,
+          90,
+          65,
+          90,
+          66,
+          90,
+          67,
+          90,
+          68,
+          91,
+          92,
+          113,
+          92,
+          114,
+          92,
+          115,
+          0,
+          116,
+          93,
+          117,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26,
+          0,
+          27,
+          7,
+          20,
+          8,
+          21,
+          8,
+          22,
+          8,
+          23,
+          8,
+          24,
+          9,
+          25,
+          10,
+          20,
+          11,
+          20,
+          13,
+          21,
+          14,
+          22,
+          15,
+          22,
+          16,
+          23,
+          17,
+          23,
+          18,
+          24,
+          19,
+          24,
+          10,
+          25,
+          11,
+          25,
+          12,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          69,
+          86,
+          70,
+          87,
+          72,
+          81,
+          73,
+          81,
+          74,
+          82,
+          75,
+          82,
+          76,
+          83,
+          77,
+          83,
+          78,
+          84,
+          79,
+          84,
+          80,
+          84,
+          71,
+          85,
+          94,
+          107,
+          0,
+          108,
+          95,
+          109,
+          96,
+          110,
+          0,
+          111,
+          97,
+          112,
+          98,
+          104,
+          0,
+          105,
+          99,
+          106,
+          100,
+          104,
+          101,
+          104,
+          102,
+          104,
+          0,
+          105,
+          103,
+          106
+        ]
+      ],
+      "states": 1622,
+      "edges": 185,
+      "method": [
+        "compact-lag",
+        [
+          3,
+          3,
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        15,
+        118
+      ],
+      "edge_counts": [
+        16,
+        169
+      ]
+    },
+    {
+      "id": 80,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA0LB0RF---0RC",
+      "dfa": [
+        [
+          0,
+          16,
+          6,
+          17,
+          7,
+          0,
+          8,
+          0,
+          9,
+          0,
+          10,
+          0,
+          11,
+          18,
+          12,
+          0,
+          13,
+          0,
+          14,
+          0,
+          15,
+          0,
+          1,
+          19,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          0,
+          1,
+          20,
+          2,
+          21,
+          3,
+          22,
+          4,
+          23,
+          5,
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          0,
+          3
+        ]
+      ],
+      "states": 116,
+      "edges": 37,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          3,
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        25,
+        6
+      ],
+      "edge_counts": [
+        30,
+        7
+      ]
+    },
+    {
+      "id": 81,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA0LC0RF---0RC",
+      "dfa": [
+        [
+          0,
+          4,
+          2,
+          0,
+          3,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          2
+        ]
+      ],
+      "states": 39,
+      "edges": 14,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        6,
+        5
+      ],
+      "edge_counts": [
+        8,
+        6
+      ]
+    },
+    {
+      "id": 82,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA0RB0RF---0RC",
+      "dfa": [
+        [
+          0,
+          16,
+          6,
+          17,
+          7,
+          0,
+          8,
+          0,
+          9,
+          0,
+          10,
+          0,
+          11,
+          18,
+          12,
+          0,
+          13,
+          0,
+          14,
+          0,
+          15,
+          0,
+          1,
+          19,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          0,
+          1,
+          20,
+          2,
+          21,
+          3,
+          22,
+          4,
+          23,
+          5,
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          0,
+          3
+        ]
+      ],
+      "states": 116,
+      "edges": 37,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          3,
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        25,
+        6
+      ],
+      "edge_counts": [
+        30,
+        7
+      ]
+    },
+    {
+      "id": 83,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA0RD0RF---0RC",
+      "dfa": [
+        [
+          0,
+          5,
+          3,
+          0,
+          0,
+          0,
+          4,
+          0,
+          1,
+          0,
+          1,
+          6,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          2
+        ]
+      ],
+      "states": 25,
+      "edges": 14,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          2,
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        7,
+        5
+      ],
+      "edge_counts": [
+        8,
+        6
+      ]
+    },
+    {
+      "id": 84,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA1LD0RF---0RC",
+      "dfa": [
+        [
+          0,
+          4,
+          2,
+          0,
+          3,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          2
+        ]
+      ],
+      "states": 38,
+      "edges": 14,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ],
+        [
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        6,
+        5
+      ],
+      "edge_counts": [
+        8,
+        6
+      ]
+    },
+    {
+      "id": 85,
+      "table": "1RB1LC1RC1RA0RD0RE1LD1LA1RC0RF---0RC",
+      "dfa": [
+        [
+          0,
+          16,
+          6,
+          17,
+          7,
+          0,
+          8,
+          0,
+          9,
+          0,
+          10,
+          0,
+          11,
+          18,
+          12,
+          0,
+          13,
+          0,
+          14,
+          0,
+          15,
+          0,
+          1,
+          19,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          0,
+          1,
+          20,
+          2,
+          21,
+          3,
+          22,
+          4,
+          23,
+          5,
+          24,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          0,
+          3
+        ]
+      ],
+      "states": 115,
+      "edges": 37,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          3,
+          1,
+          3,
+          3,
+          3
+        ],
+        [
+          0,
+          3,
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "summary_counts": [
+        25,
+        6
+      ],
+      "edge_counts": [
+        30,
+        7
+      ]
+    },
+    {
+      "id": 144,
+      "table": "1RB1LC1RC1RA0RD1RE1LD1LA---0LF0RB1LF",
+      "dfa": [
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          1,
+          5,
+          2,
+          6,
+          0,
+          5
+        ],
+        [
+          0,
+          19,
+          0,
+          20,
+          0,
+          20,
+          0,
+          20,
+          13,
+          21,
+          14,
+          21,
+          15,
+          21,
+          0,
+          22,
+          0,
+          22,
+          0,
+          22,
+          16,
+          23,
+          17,
+          23,
+          18,
+          23,
+          4,
+          24,
+          5,
+          24,
+          6,
+          24,
+          10,
+          25,
+          11,
+          25,
+          12,
+          25,
+          1,
+          26,
+          2,
+          27,
+          2,
+          28,
+          2,
+          29,
+          2,
+          30,
+          3,
+          31,
+          3,
+          32,
+          4,
+          33,
+          0,
+          34,
+          5,
+          35,
+          0,
+          36,
+          5,
+          37,
+          6,
+          38,
+          6,
+          39,
+          7,
+          40,
+          8,
+          41,
+          8,
+          42,
+          8,
+          43,
+          8,
+          44,
+          9,
+          45,
+          9,
+          46,
+          10,
+          33,
+          0,
+          34,
+          11,
+          35,
+          0,
+          36,
+          11,
+          37,
+          12,
+          38,
+          12,
+          39
+        ]
+      ],
+      "states": 789,
+      "edges": 92,
+      "method": [
+        "compact-lag",
+        [
+          0,
+          3,
+          1,
+          3,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1,
+          3,
+          2,
+          2
+        ]
+      ],
+      "summary_counts": [
+        7,
+        47
+      ],
+      "edge_counts": [
+        8,
+        84
+      ]
+    }
+  ],
+  "unresolved": [],
+  "late": [],
+  "open_sha256": "812da1275e4ad3ca688b04c4d32982045691c34e9fc600f298b7b5531769273c",
+  "tree_sha256": "32989d52013224cb269125458b8c834876844f65323e3469f27e8a8a8d134fab",
+  "enum_stats": {
+    "cycle": 6845450,
+    "last": 2131,
+    "open": 815300,
+    "split": 388
+  },
+  "far_stats": [
+    "n=1 tested=155 solved=177/188",
+    "n=2 tested=163 solved=177/188",
+    "n=3 tested=253 solved=177/188",
+    "n=4 tested=1885 solved=177/188",
+    "n=5 tested=42335 solved=179/188"
+  ],
+  "invalid_far": [],
+  "compact_methods": {
+    "13": [
+      "ngram",
+      4,
+      4
+    ],
+    "36": [
+      "find-lag",
+      [
+        0,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        2,
+        3,
+        3
+      ]
+    ],
+    "80": [
+      "compact-lag",
+      [
+        0,
+        3,
+        1,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        3,
+        3,
+        3
+      ]
+    ],
+    "81": [
+      "compact-lag",
+      [
+        0,
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        2,
+        3,
+        3
+      ]
+    ],
+    "82": [
+      "compact-lag",
+      [
+        0,
+        3,
+        1,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        3,
+        3,
+        3
+      ]
+    ],
+    "83": [
+      "compact-lag",
+      [
+        0,
+        2,
+        1,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        2,
+        3,
+        3
+      ]
+    ],
+    "84": [
+      "compact-lag",
+      [
+        0,
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        1,
+        1,
+        2,
+        3,
+        3
+      ]
+    ],
+    "85": [
+      "compact-lag",
+      [
+        0,
+        3,
+        1,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        3,
+        3,
+        3
+      ]
+    ],
+    "144": [
+      "compact-lag",
+      [
+        0,
+        3,
+        1,
+        3,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        1,
+        3,
+        2,
+        2
+      ]
+    ]
+  }
+}
