@@ -3631,7 +3631,7 @@ jobs:
       - name: Check the raw0 B0=0LA first-hole refinement
         run: |
           set -euo pipefail
-          python tools/lean_compile_closure.py --workdir /tmp/a47-rootzero --jobs 4 im-results/agent47-rooted-tnf/RootZeroRefinement.lean | tee /tmp/a47-rootzero.log
+          python tools/lean_compile_closure.py --workdir /tmp/a47-rootzero --jobs 4 im-results/agent47-rooted-tnf/RootZeroRefinement.lean im-results/agent45-raw0-far/RootZeroFARPaths.lean | tee /tmp/a47-rootzero.log
           if grep -Eq 'sorryAx|native_decide' /tmp/a47-rootzero.log; then
             echo "Forbidden proof placeholder or native_decide found in raw0 refinement closure" >&2
             exit 1
