@@ -2218,6 +2218,12 @@ jobs:
             im-results/agent16-raw118/Raw118Late*.lean
             im-results/agent16-raw118/Raw118TreeBank.lean
             im-results/agent16-raw118/Raw118TreeBank.json
+      - name: Verify F412 recursive finite certificate checker
+        if: inputs.target == 'weighted-tnf-f412-tree'
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py --workdir /tmp/a26-f412-tree --jobs 4 im-results/agent26-proof-witness/F412Tree.lean | tee /tmp/a26-f412-tree.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-tree.log BB6.Agent26F412Tree.sound
       - name: F412 drift and triple-sweep nonhalters
         if: inputs.target == 'weighted-tnf-f412-drift-triple'
         run: |
