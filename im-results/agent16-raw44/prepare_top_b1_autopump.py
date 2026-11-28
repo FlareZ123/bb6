@@ -41,6 +41,8 @@ def parse_table(text: str) -> list[int]:
 
 def word(xs):
     def flatten(value):
+        if value is None or value == "":
+            return []
         if hasattr(value, "p"):
             return flatten(value.p)
         if isinstance(value, (tuple, list)):
