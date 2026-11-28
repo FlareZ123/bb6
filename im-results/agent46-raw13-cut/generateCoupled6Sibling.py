@@ -79,6 +79,15 @@ def main(mv):
             manual["1RB1LD1RC1RA1LA1RE0LC0LA0RF1RB---0RB"]=f".closed (.proven ({ns_rb}.p .rb) {ns_rb}.never4)"
         else:
             manual["1RB1LD1RC1RA1LA1RE0LC0LA0RF1RC---0RB"]=f".closed (.proven ({ns_rb}.p .rc) {ns_rb}.never8)"
+    if mv in ("1RC","1RE"):
+        extra_imports.append("Raw13Sk26Invariant")
+        ns_q="BB6.Agent46Raw13Coupled6Quotient"
+        ns_sk="BB6.Agent46Raw13Sk26"
+        e="true" if mv=="1RE" else "false"
+        for f,f0 in [("false","1LC"),("true","1LE")]:
+            t="1RB1LD1RC0RB1LA1RE1LF0LA1LA"+mv+f0+"---"
+            assert t in data["unresolved"], t
+            manual[t]=f".closed (.proven ({ns_q}.p {e} {f}) ({ns_sk}.never {e} {f}))"
     if mv=="1RF":
         extra_imports += ["Raw13Coupled6OneRFPrefix", "Raw13Coupled6OneRFAlternating"]
         manual["1RB1LD1RC0LD1LA1RE0RE0LA1RB1RF0LB---"]=".closed (.proven BB6.Agent46Raw13Coupled6OneRFAlternating.p BB6.Agent46Raw13Coupled6OneRFAlternating.never)"
