@@ -5,8 +5,6 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent24Raw45Depth2Connections
 open BB6Coverage BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent13BlankDelay
-namespace P124 := BB6.Agent24Raw45Depth2Parent124
-namespace P96 := BB6.Agent24Raw45FullChild
 
 def raw45 : PartialMachine := fun s => match s with
   | (0,false) => some (some ⟨true,true,1⟩)
@@ -22,7 +20,7 @@ def b1_1RE := refine raw45 (1,true) (some ⟨true,true,4⟩)
 theorem b1_1RE_query_E1 : zipQueryOK 119 b1_1RE 7 (4,true) = true := by decide +kernel
 
 theorem parent124_is_depth2 :
-    P124.parent =
+    BB6.Agent24Raw45Depth2Parent124.parent =
       refine b1_1RE (4,true) (some ⟨false,false,4⟩) := by
   funext s
   rcases s with ⟨q,b⟩
@@ -33,7 +31,7 @@ def b1_0LA := refine raw45 (1,true) (some ⟨false,false,0⟩)
 theorem b1_0LA_query_A1 : zipQueryOK 119 b1_0LA 7 (0,true) = true := by decide +kernel
 
 theorem exact96_parent_is_depth2 :
-    P96.parent =
+    BB6.Agent24Raw45FullChild.parent =
       refine b1_0LA (0,true) (some ⟨false,false,2⟩) := by
   funext s
   rcases s with ⟨q,b⟩
