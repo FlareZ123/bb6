@@ -8,7 +8,7 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent26F412Graft
 open BB6.Agent26F412TwoHole
 
 /-- Three-hole A1 siblings of F412 after the first eight fixed rows. -/
-def pA1 (am : Move) : PartialMachine := fChild (6 : Fin 9) am
+def pA1 (am : Move) : PartialMachine := refine fP6 (0,true) (some am)
 def pA1F0 (am fm : Move) : PartialMachine :=
   refine (pA1 am) (5,false) (some fm)
 def pA1F0B1 (am fm bm : Move) : PartialMachine :=

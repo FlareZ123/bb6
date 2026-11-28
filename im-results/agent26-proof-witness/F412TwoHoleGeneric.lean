@@ -8,7 +8,7 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent26F412Graft
 
 /-- Arbitrary alternative at F0, followed by either of the two remaining
     holes (B1/E1). The second refinement leaves exactly one hole. -/
-def pF0 (fm : Move) : PartialMachine := fChild (7 : Fin 9) fm
+def pF0 (fm : Move) : PartialMachine := refine fP7 (5,false) (some fm)
 def pF0B1 (fm bm : Move) : PartialMachine :=
   refine (pF0 fm) (1,true) (some bm)
 def pF0E1 (fm em : Move) : PartialMachine :=
