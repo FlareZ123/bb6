@@ -913,6 +913,7 @@ jobs:
           path: |
             /tmp/coarse-core
             /tmp/coarse-generated
+            ~/.elan
           key: raw11-q0-core-${{ inputs.parent_id }}-${{ inputs.core_run }}-${{ inputs.revision }}
       - uses: actions/download-artifact@v4
         if: steps.core-cache.outputs.cache-hit != 'true'
