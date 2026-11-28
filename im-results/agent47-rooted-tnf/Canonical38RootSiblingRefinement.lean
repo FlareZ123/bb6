@@ -101,6 +101,17 @@ theorem sound_at {B : Nat} (hB : 6766859 ≤ B) :
   · exact Or.inl (weightedBound_mono_local hB hb)
   · exact Or.inr h
 
+/-- The refined Canonical38 frontier remains a sufficient exactness condition:
+    only weighted covers for its 164 residual entries remain to be supplied. -/
+theorem exact_at_champion_score
+    (hLeaves : ∀ e ∈ rosterRefined,
+      Cover (WeightedBound (proposedTM63Moves + 7)) e.2) :
+    ExactBB6 (proposedTM63Moves + 7) :=
+  exact_from_quotient_roster (by omega)
+    BB6.Agent38ChampionThreshold.champion_score_ge_6766859
+    sound_integrated hLeaves
+    BB6Coverage.Agent48DirectRoot.champion_raw_witness
+
 /-- Exact finite slot enumeration used for completion-mass accounting. -/
 def allSlots : List (State × Bool) :=
   [(0,false),(0,true),(1,false),(1,true),(2,false),(2,true),
