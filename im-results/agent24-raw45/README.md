@@ -386,9 +386,13 @@ Two depth-four survivors now have exact arbitrary-parameter growth proofs:
    `1RB1LB_1RC0LA_0RD0RE_1LD1RB_0LA---_------`
    is nonhalting for every completion of E1, F0 and F1. The blank run reaches the E-state section `(E, 0011, (10)^(2k+4)1)` at step 66, with the same exact `12*k+45` epoch cost. Its source/axiom gate passed in run 46184435601.
 
-Both proofs use exact `sweepR` and `sweepL` packets and `never_of_growth`; neither is finite-run extrapolation. Each three-hole cylinder contains 25^3 = 15,625 literal completions. Both tables occur in `depth4-250step-frontier.md`, so two of its sample survivors are now replaced by all-time proofs.
+3. `Raw45Depth4GrowthSample3.lean` proves that
+   `1RB1LB_1RC0LA_0RD1LE_1LD1RB_---1RD_------`
+   is nonhalting for every completion of E0, F0 and F1. The blank run reaches the E-state section `(E, 11, 1(01)^(2k+5))` at step 66, again with epoch cost `12*k+45`. Its source/axiom gate passed in run 46185270119.
 
-Including both additional cylinders, the proposed cumulative Raw45 nonhalting count is 3,685,578,125, conditional on the recorded first-hole disjointness audit. The parent124 Cover is separate and not included in that count.
+All three proofs use exact `sweepR` and `sweepL` packets and `never_of_growth`; none is finite-run extrapolation. Each three-hole cylinder contains 25^3 = 15,625 literal completions. All three tables occur in `depth4-250step-frontier.md`, so three of its sample survivors are now replaced by all-time proofs.
+
+Including all three additional cylinders, the proposed cumulative Raw45 nonhalting count is 3,685,593,750, conditional on the recorded first-hole disjointness audit. The parent124 and FullResidual0 Covers are separate mixed classifications and are not included in that count.
 
 ## Current bottleneck
 
