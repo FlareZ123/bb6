@@ -24,6 +24,12 @@ The implications encoding also now honours the requested `solver_min_dfa` (it
 previously always started at six). A targeted run with `min=max=8` therefore
 searches only DFA-8 instead of silently repeating DFA-6/7.
 
+The two DFA-8 implication runs (F344 46202832626; F368 46202835862) both
+returned UNKNOWN timeouts in both orientations, with no candidates. Their exact
+receipts are in `raw0-dfa8-implications/`. The Actions jobs failed only because a
+regression fixture contained escaped literal newlines; this was corrected in
+commit `a2d3e35fc988cb74c51510299d3da5c50a0c28e6`.
+
 ---
 
 Agent 7, 2026-11-24. Intermediate source integration; no BB(6) decision.
