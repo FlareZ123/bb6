@@ -10,6 +10,7 @@ on:
           - drain-valuation
           - fatal-family
           - general-corpus
+          - ancestor-tree
         default: drain-valuation
 
 permissions:
@@ -50,6 +51,28 @@ jobs:
         run: |
           cp "$GITHUB_WORKSPACE/im-results/agent49-parity623/Parity623Source.lean" Agent49ParitySource.lean
           lake env lean -o .lake/build/lib/lean/Agent49ParitySource.olean Agent49ParitySource.lean
+
+      - name: Compile exact three-level drain inverse tree
+        if: ${{ inputs.check == 'ancestor-tree' }}
+        working-directory: /tmp/cryptids
+        run: |
+          set -euo pipefail
+          compile() {
+            cp "$GITHUB_WORKSPACE/$1" "$2.lean"
+            lake env lean -o ".lake/build/lib/lean/$2.olean" "$2.lean"
+          }
+          p=im-results/agent49-parity623
+          q=im-results/agent41-623-3euclidean
+          compile "$p/FlatDrainSource.lean" Agent49FlatDrainSource
+          compile "$p/DrainCorrectionGrowth.lean" Agent49DrainCorrectionGrowth
+          compile "$p/InverseWindowSource.lean" Agent49InverseWindowSource
+          compile "$q/DrainImageDecoder.lean" DrainImageDecoder
+          compile "$q/DrainImageGates.lean" DrainImageGates
+          compile "$q/DrainImageSource.lean" DrainImageSource
+          compile "$q/ExactParentRays.lean" ExactParentRays
+          compile "$q/ExactAncestorTree.lean" ExactAncestorTree
+          printf 'import ExactAncestorTree\\n#print axioms BB6.Agent41ExactAncestorTree.three_step_chain_has_branch\\n#print axioms BB6.Agent41ExactAncestorTree.blocked_row_has_no_branch\\n' > ExactAncestorTreeAxiomAudit.lean
+          lake env lean ExactAncestorTreeAxiomAudit.lean
 
       - name: Compile the fatal-family source exclusion and audit axioms
         if: ${{ inputs.check == 'fatal-family' || inputs.check == 'general-corpus' }}
