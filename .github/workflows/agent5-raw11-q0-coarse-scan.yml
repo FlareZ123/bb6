@@ -1204,7 +1204,7 @@ jobs:
               if status:
                   shard = int(status['shard'])
               else:
-                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\\d+)', directory.name)
+                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\d+)', directory.name)
                   if not match:
                       continue
                   shard = int(match.group(1))
@@ -1229,7 +1229,7 @@ jobs:
           if missing_by_shard:
               raise SystemExit(f'recovery does not yet cover all root modules: {missing_by_shard}')
           directories = [existing[i] for i in sorted(existing)] + sorted(set(recovery_dirs))
-          pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\\n' for d in directories))
+          pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\n' for d in directories))
           print(f'validated {len(existing)} original shard artifacts and {len(recovery_dirs)} recovery batch artifacts')
           PY
           mapfile -t PARTS < /tmp/recovery-part-dirs.txt
