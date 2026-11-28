@@ -360,7 +360,7 @@ Each cylinder has four undefined rows and therefore 25^4 = 390,625 literal compl
 
 ## Parent124: one complete five-hole residual cover
 
-`Raw45Depth2Parent124.lean` now proves `Cover (WeightedBound 119) parent124`. Its source gate passed in run 46182887946. The proof combines 18 cycle children and six four-hole `Raw45Depth3FullResidual` Covers; the remaining query outcome halts. `Raw45Depth2Connections.lean` passed in run 46183031178 and establishes that this exact five-hole parent is the Raw45 refinement with B1=1RE and E1=0RE.
+`Raw45Depth2Parent124.lean` now proves `Cover (WeightedBound 119) parent124` ([standalone result report](../../results/2026-11-28-raw45-depth2-parent124-weighted-cover-agent24.md)). Its source gate passed in run 46182887946. The proof combines 18 cycle children and six four-hole `Raw45Depth3FullResidual` Covers; the remaining query outcome halts. `Raw45Depth2Connections.lean` passed in run 46183031178 and establishes that this exact five-hole parent is the Raw45 refinement with B1=1RE and E1=0RE.
 
 This classifies all 25^5 = 9,765,625 completions of that parent as either halting by step 119 or nonhalting. It closes one of the 137 five-hole residual parents, but it is a mixed Cover, not an all-nonhalting cylinder; do not add its 25^5 completions to the nonhalting count. Its six four-hole subcovers should be removed from the discovery frontier when the manifest is regenerated. The current depth-three manifest still reports 1,450 fourth-hole-query residuals, so do not publish a revised residual total until that regeneration is done.
 
