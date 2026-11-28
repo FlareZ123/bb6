@@ -14,6 +14,7 @@ sys.path[:0] = [str(IM/x) for x in (
     "agent31-three-hole-tnf", "agent10-tnf-multipump", "agent1-ngram",
     "agent32-raw59")]
 from generate_four_hole import masks, move, slot
+from emit_ngram import emit as emit_ngram
 
 B = SPEC["bound"]
 MOVES = [w+d+q for w,d,q in product("01","LR","ABCDEF")]
@@ -83,8 +84,8 @@ def generate():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
             ns="BB6.Agent9"+PREFIX
-            if kind=="M747":
-                cert[i]=f".proven {ns}.M747.table {ns}.M747.never"
+            if kind.startswith("M"):
+                cert[i]=f".proven {ns}.{kind}.table {ns}.{kind}.never"
             elif kind in ("Block3False","Block3True"):
                 k=str(kind=="Block3True").lower()
                 cert[i]=f".proven ({ns}.Block3.table {k}) ({ns}.Block3.never {k})"
@@ -98,6 +99,23 @@ def generate():
             assert rows[i].replace("_","")==table and i not in cert
             assert table.count("---")==1 and table[3*s:3*s+3]=="---"
             cert[i]=f".last {steps} {slot(s)}"
+        if SPEC.get("ngrams"):
+            compile_cpp(IM/"agent1-ngram/ngram.cpp",work/"ngram")
+        for key,(table,width,count) in SPEC.get("ngrams",{}).items():
+            i=int(key)
+            assert rows[i].replace("_","")==table and i not in cert
+            run=subprocess.run([str(work/"ngram"),str(width)],input=f"{i} {table}\n",
+                               capture_output=True,text=True,check=True)
+            line=run.stdout.strip()
+            assert line, (i,run.stderr)
+            found,proof=line.split(maxsplit=1)
+            assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
+            mod=f"{PREFIX}NGram{i}"
+            namespace=NS+f"NGram{i}"
+            emit(mod,["NGramCertificate"],emit_ngram(str(i),rows[i],proof),
+                 namespace,"BB6Coverage BB6.Agent1NGram")
+            cert[i]=f".proven {namespace}.p{i} {namespace}.never{i}"
+            modules[i]=mod
         for key,(table,e,k,r,b) in SPEC.get("lateCycles",{}).items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
