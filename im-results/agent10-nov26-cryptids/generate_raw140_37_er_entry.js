@@ -3,10 +3,12 @@ const { rule } = require("./generate_raw140_variant_transfer.js");
 
 let out = `import Raw140VariantTransfer
 import Raw140ERSuffix
+import Raw140DoubleCore
 
 namespace Raw14037EREntry
 open BB6BlockFAR Raw140Orbit Raw140Extra Raw140VariantTransfer
 open Raw140ERSweep Raw140ERSuffix
+open Raw140Double (Reach)
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 attribute [local irreducible] run boundary
@@ -39,15 +41,22 @@ theorem toERBank (p : Nat) (X : List Sym) :
     (S 1 :: (U 3 (p+1) ++ X)) [S 1,S 1,S 5,S 5] (by rfl)
   have h := join (join (join (join h0 h1) h2) h3) h4
   simpa only [U, List.replicate_succ, List.cons_append, List.append_assoc,
-    List.append_nil, List.nil_append,
+    List.append_nil, List.nil_append, if_pos,
     show (1+7+1+1+7+3+3+3+3+3+3+1+1+7) + 3*(p+1) + 1 + 19*(p+1) + 7 =
       22*p+74 by omega] using h
 
 def bankWord (p : Nat) : List Bool := false :: List.replicate (p+1) true
 
+theorem oddword_replicate_true (n : Nat) :
+    oddword (List.replicate n true) = U 3 n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp only [U, List.replicate_succ, oddword, ite_true, ih]
+
 theorem oddword_bankWord (p : Nat) :
     oddword (bankWord p) = S 1 :: U 3 (p+1) := by
-  simp [bankWord, oddword, U]
+  simp only [bankWord, oddword, ite_false, oddword_replicate_true]
 
 theorem drainBank (p n : Nat) (X : List Sym) :
     Reach M37
