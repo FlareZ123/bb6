@@ -216,15 +216,21 @@ jobs:
           test -s Raw40Round4Pump.lean
           test -s Raw40Round5Pump.lean
           sha256sum Raw40Round4Pump.lean Raw40Round5Pump.lean
-      - name: Generate source-pinned Raw66 Raw70 and Raw80 dependencies
+      - name: Generate all source-pinned Raw TNF data dependencies
         if: ${{ inputs.preparation_profile == 'raw40-a1lc-parent' }}
         run: |
           set -euo pipefail
-          python3 im-results/agent10-tnf-multipump/generate.py 66 70 80
-          test -s im-results/agent10-tnf-multipump/Raw66Data.lean
-          test -s im-results/agent10-tnf-multipump/Raw70Data.lean
-          test -s im-results/agent10-tnf-multipump/Raw80Data.lean
-          sha256sum im-results/agent10-tnf-multipump/Raw66Data.lean im-results/agent10-tnf-multipump/Raw70Data.lean im-results/agent10-tnf-multipump/Raw80Data.lean
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          root = pathlib.Path("im-results/agent10-tnf-multipump")
+          keys = sorted(json.loads((root / "specs.json").read_text()), key=int)
+          subprocess.run(["python3", str(root / "generate.py"), *keys], check=True)
+          for key in keys:
+              path = root / f"Raw{key}Data.lean"
+              assert path.is_file() and path.stat().st_size > 0, path
+          print("generated Raw TNF data modules:", ", ".join(keys))
+          PY
+          sha256sum im-results/agent10-tnf-multipump/Raw*Data.lean
       - name: Generate authentic Raw40 A0LA source family from frozen banks
         if: ${{ inputs.preparation_profile == 'raw40-a0la' }}
         env:
