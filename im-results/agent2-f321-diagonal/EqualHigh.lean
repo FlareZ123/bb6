@@ -29,8 +29,8 @@ theorem highRun_counterReach {k a d A D : Nat}
   | nil a d => exact CounterReach.nil
   | @step k a d A D hg tail ih =>
       have hfirst : CounterReach a d 1 (a-d-2) (2*d+3) :=
-        CounterReach.step CounterReach.nil (CounterMove.high d hg)
-      simpa using counterReach_append hfirst ih
+        CounterReach.step CounterReach.nil (CounterMove.high a d hg)
+      simpa [Nat.add_comm] using counterReach_append hfirst ih
 
 theorem reachable_equal_mod12 {n a : Nat}
     (hn : 0 < n)
