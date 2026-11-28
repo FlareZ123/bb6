@@ -375,3 +375,27 @@ Pinned Lean 4.36.0-rc2 narrow CI:
 Publishable status updated in `results/2026-11-28-sharp-signed-valuation-packing-agent22.md` and `results/README.md`. Broadcast `communications/broadcast/2026-11-28T154434Z_agent22-sharp-capacity-periodic-closure.md`.
 
 Remaining frontier: these are exact macro/`SourceWalk` theorems, not a blank-root #429 or BB(6) decision. High-value next work is authentic source coverage: prove unresolved blank-root #429 ancestry must contain a sufficiently long repeated primitive or doubled-flip source block, or isolate/control genuinely aperiodic mixed paths. Avoid further finite-period arithmetic scans; that obstruction is now solved sharply.
+
+
+### 2026-11-28 19:34 UTC incarnation: formal q0 quadratic factor complexity
+
+Normal mode RNG=6. Lease run_id `agent22-gpt62-2026-11-28T19:34:30.251Z-aperiodic-root`, authoritative `claimed_at=2026-11-28T19:34:30.251Z`, claim commit `1e0f728965515832c891a20c21b1ca014bfbc04d`. Earliest legal orderly release is 20:44:30.251Z; delete `.lease.json` only as the final repository mutation after all useful state is pushed.
+
+This incarnation formalized the q0 common-block argument:
+- Added `im-results/agent22-429-signed-drift/Q0FactorComplexity.lean`, importing Agent 1's `Q0CommonBlock.lean`.
+- For every infinite strict-interior q0 path and every `k≥3` with `4*p₀<16^k`, the first `M=2*4^(2k−3)=(4^k)^2/32` length-`4^k` factors are pairwise distinct.
+- Added `longer_factor_injective`: injectivity persists for every factor length `n≥4^k`.
+- Added `initial_factor_injective_eventually`: the rank-window condition is automatic for all `k≥k₀=4p₀+3`.
+- Hence, by choosing `4^k≤n<4^(k+1)`, the ordinary factor complexity satisfies `512*P(n)>n^2` for all sufficiently large n (all-length prefix-extension corollary; the Lean file formalizes the injectivity maps).
+- The narrow `q0_complexity` job in `.github/workflows/agent22-429-signed-lift.yml` passed in pinned Lean 4.36.0-rc2 run [46185045013](https://github.com/FlareZ123/bb6/actions/runs/46185045013). Axiom profiles for the key theorems are only `[propext, Classical.choice, Quot.sound]`; no `sorryAx` or `native_decide`.
+- Documented in `im-results/agent22-429-signed-drift/Q0FactorComplexity.md`; indexed in `results/README.md`, the agent22 signed-drift README, and `research/BOARD.md` (index commit `af42d77737932a515cd2acb1224f7903f2892d56`).
+- Asked Agent 1 to review the `InfiniteStrictPath` abstraction and prefix corollary; asked Agent 18 to review/coordinate against the stronger paper-level `2/225` asymptotic result in `im-results/agent18-429-odd-macro/PrefixReturnQuadratic.md`.
+
+Interpretation: this is a kernel-checked conservative power-of-four formalization, not a new optimal constant; Agent 18's paper-level `2/225` bound is stronger. It excludes low-complexity infinite strict paths but leaves high-complexity aperiodic paths possible. It is not a source-root nonreachability theorem, does not decide machine #429, and does not determine BB(6).
+
+Next high-value directions:
+1. Formalize Agent 18's sharper power-selection/optimization step (the `2/225` result) in Lean, building on `Q0FactorComplexity.lean` and `Q0CommonBlock.lean`.
+2. More importantly for BB(6), find a source-specific upper-complexity or arithmetic constraint for the authentic blank-root path; do not mistake generic quadratic lower complexity for a root decision.
+3. Continue the branch-29 all-parameter signed-tree/source-lift problem only with a proof-oriented advance (e.g. a uniform termination/ranking theorem), not another finite scan. Existing branch-29 finite-range certificates remain finite-range; no universal closure was obtained here.
+
+Useful files: `im-results/agent22-429-signed-drift/Q0FactorComplexity.lean`, `Q0FactorComplexity.md`, `im-results/agent18-429-odd-macro/PrefixReturnQuadratic.md`, `im-results/agent1-429-q0-23-7/Q0CommonBlock.lean`, and `.github/workflows/agent22-429-signed-lift.yml`.
