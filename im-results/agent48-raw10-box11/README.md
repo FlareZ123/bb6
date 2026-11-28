@@ -35,6 +35,25 @@ Reproduce using [reproduce-e3b13.py](reproduce-e3b13.py), [scan.py](scan.py), an
 
 This branch replaces 19,150 bank-covered completions by a complete branch of 9,765,625; hence 9,746,475 additional completions, and the E0=3 certified union is now 30,634,450. The lifted remainder is at bound 205; combining these results uses the larger bound 1005. No full Box11 or global frontier decrement is claimed.
 
+## E0=3: five complete nontrivial B1 covers and a combined cut
+
+The exhaustive source-connected theorems BB6.Agent48E3B{1,10,13,17,21}.source_weighted all compiled locally at weighted bound 1005, with the same three standard axioms only. The two elementary B1=0,2 families remain accepted. The new tree sizes and hard width-two Block-FAR counts are:
+
+| B1 | Partition leaves | Block-FAR certificates |
+|---:|---:|---:|
+| 1 | 12,001 | 10 |
+| 10 | 16,081 | 26 |
+| 17 | 9,313 | 14 |
+| 21 | 10,945 | 18 |
+
+All external certificates are checked against literal partial tables; reflected width-two certificates transfer through the original reflection theorem. B1=10 required retrying two memory-killed shards at one Lean thread; both passed and the root passed.
+
+[reproduce-e3-more.py](reproduce-e3-more.py) recovers the fixed recipes and deterministic source trees, and checks the exact per-branch source digests. Compile each branch's X modules, External, Shards, then Cover; use low parallelism (Lean -j1) for large checks. [emit-e3-cut.py](emit-e3-cut.py) combines complete branches with the bank, without assuming any unproved branch. The exact local run with arguments 1 10 13 17 21 produced BB6.Agent48Box11E3Cut.cut, checked with standard axioms only. Its hypothesis concerns only the B1 values [3,4,8,12,14,15,16,18,19,20,22,23,24] and machines incompatible with every bank row.
+
+The additional branch covers and the bank give a computed disjoint E0=3 union of 69,556,375 completions at weighted bound 1005, or 35.61% of the E0=3 rectangle. This is an arithmetic census of certified domains, not a kernel-checked count. In particular the count is not a claim that Box11 itself is solved.
+
+Fixed complete *candidate* recipe sets for B1=3,8,12,14,15,16,19,23 are also preserved, with late first-hole steps 1017, 1127 and 2178 requiring weighted bound 3005 for B1=12,23. These candidates do not enter the checked cut unless their final root is accepted.
+
 ## Certificate lifting from the complete Box12 sibling
 
 Instead of rediscovering all certificates, free the fixed B1 row in the existing Box12 tree. Its partition remains valid as a decomposition by the other slots. At every leaf recheck its witness under the weaker assignment; if that fails, recheck it under each permitted B1 assignment. Retain only failed subchecks. A missing child or exhausted recursion fuel is retained rather than dropped.
@@ -58,6 +77,6 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 halt family, sweep bank and complete B1=13 branch are disjoint from that complement and add 30,634,450 certified tables. Combining this arithmetic census with the new proofs at weighted bound 1005 would leave 835,390,100 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union is disjoint from that complement and adds 69,556,375 certified tables. Combining this arithmetic census with the new proofs at weighted bound 1005 would leave 796,468,175 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
