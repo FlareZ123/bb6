@@ -10,6 +10,7 @@ on:
           - certify
           - f421-far-search
           - f421-frontier-proof
+          - f421-interval-proof
         default: certify
 permissions:
   contents: read
@@ -193,4 +194,50 @@ jobs:
           path: |
             /tmp/a41-f421-frontier.log
             /tmp/a41-f421-frontier
+          retention-days: 14
+
+  f421-interval-proof:
+    if: ${{ inputs.task == 'f421-interval-proof' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate original and interval certificates
+        run: |
+          python3 im-results/agent13-coverage/unpack.py
+          cd im-results/agent41-f421
+          python3 compressed_trace.py F421SeedTrace.lean
+          python3 pending_generate.py --chunk 512 --out pending-data
+          python3 compose.py pending-data 32750 512
+      - name: Compile exact source closure and audit endpoint
+        run: |
+          set -euo pipefail
+          python3 tools/lean_compile_closure.py \
+            --workdir /tmp/a41-interval \
+            --jobs 2 \
+            --theorem F421PendingData.exact_endpoint \
+            --theorem F421PendingData.exact_count \
+            --theorem F421PendingData.source_endpoint \
+            --theorem BB6Coverage.Agent41F421.Compressed.blankFirstInterval \
+            --provenance-input im-results/agent41-f421/pending_generate.py \
+            --provenance-input im-results/agent41-f421/compose.py \
+            --provenance-input im-results/agent41-f421/interval_certificate.py \
+            im-results/agent41-f421/F421PendingSource.lean \
+            2>&1 | tee /tmp/a41-interval.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/a41-interval.log; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f421-interval-proof
+          path: |
+            /tmp/a41-interval.log
+            /tmp/a41-interval
           retention-days: 14
