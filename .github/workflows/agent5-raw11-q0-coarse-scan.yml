@@ -742,6 +742,9 @@ jobs:
           ID: ${{ steps.prepare.outputs.id }}
         run: |
           set -euo pipefail
+          EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
+          ACTUAL_REVISION="$(git rev-parse HEAD)"
+          test "$ACTUAL_REVISION" = "$EXPECTED_REVISION"
           python im-results/agent13-coverage/unpack.py
           if [ "$ID" = "151" ]; then
             python im-results/agent5-weighted-tnf-queue/generate_q151_finite.py im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
@@ -988,6 +991,9 @@ jobs:
           ID: ${{ inputs.parent_id }}
         run: |
           set -euo pipefail
+          EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
+          ACTUAL_REVISION="$(git rev-parse HEAD)"
+          test "$ACTUAL_REVISION" = "$EXPECTED_REVISION"
           python im-results/agent13-coverage/unpack.py
           ID="$ID" python - <<'PY'
           import json, os, pathlib
@@ -1046,12 +1052,15 @@ jobs:
                   recovered.append(entry)
               else:
                   original.append(entry)
+          core_revision = json.loads(pathlib.Path('/tmp/coarse-core/manifest.json').read_text())['proof_source_revision']
+          if os.environ['REVISION'] != core_revision:
+              raise SystemExit(f"revision input {os.environ['REVISION']} differs from core revision {core_revision}")
           data = {
               'parent_id': int(os.environ['ID']),
               'core_run': os.environ['CORE_RUN'],
               'generation_run': os.environ['GENERATION_RUN'],
               'recovery_runs': json.loads(os.environ['RECOVERY_RUNS']),
-              'proof_source_revision': os.environ['REVISION'],
+              'proof_source_revision': core_revision,
               'core_manifest_sha256': sha(pathlib.Path('/tmp/coarse-core/manifest.json')),
               'candidate_summary_sha256': sha(pathlib.Path('/tmp/coarse-candidate/summary.json')),
               'candidate_tree_sha256': sha(pathlib.Path('/tmp/coarse-candidate/tree.json')),
