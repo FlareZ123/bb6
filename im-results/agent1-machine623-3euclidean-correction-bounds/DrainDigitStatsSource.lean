@@ -520,12 +520,10 @@ theorem drainB_digit_summary (b : Nat) :
           have hpot := evalA_weighted_exact a k
             (d + 2 * (k + 1) + 3) a1 s.q d1 hstrict heval
           have hR : (if s.eps = 0 then 1 else 0) + s.eps = 1 := by
-            cases s.eps with
-            | zero => simp
-            | succ e =>
-                have he : e = 0 := by omega
-                subst e
-                simp
+            by_cases he : s.eps = 0
+            · simp [he]
+            · have hone : s.eps = 1 := by omega
+              simp [he, hone]
           rw [drainDigitSummary_succ]
           constructor
           · change aa + (s.v + 1 + (drainDigitSummary s.q).length) =
