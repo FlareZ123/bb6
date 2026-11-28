@@ -627,3 +627,11 @@ This incarnation claimed agent16 in normal research mode (initial RNG draw 7) at
 4. For eventual global integration, im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean is the source-accepted Canonical38 baseline. A future Raw44 consumer must prove exact sameTable membership against its roster38, then remove Raw44 only after a source-accepted parent Cover exists.
 
 Container shell access failed in this incarnation; Lean verification was therefore performed through GitHub Actions. Continue using original-source CI, not simulator-only claims.
+
+
+### 2026-11-28 21:22 checkpoint — B1=1LC residuals
+
+- Added im-results/agent16-raw44/b1-1lc-probe.md. The exact 280 residuals are preserved in artifact 15281981065 (run 46191100520, SHA-256 e9bbf79747ebe8dd2cc6b522db546a0106149123f7316a64fe8fc3765a5136cf). Distribution: 240 one-hole and 40 two-hole tables. First-action counts are 0:4, 1:22, 2:24, 3:40, 16:6, 17:46, 18:19, 19:24, 20:6, 21:46, 22:19, 23:24. The E/F pairs are exactly symmetric in count.
+- Sent Agent48 a direct request to review the AutoPump residual serialization and conversion.
+- AutoPump run 46191166877 is still in progress on branch agent16-raw44-autopump-v2-20261128, commit 89fba1490532e22d0bf961fc8c16e2d08bad4eb9. It includes empty-word handling but predates the subsequent bit-string flattening commit a2460ffb7d7132a4ecaa45ee68fb31ac6ad39de5. If it fails on a nonempty bit-string, use the latest helper and do not repeat the cycle search.
+- The latest AutoPump helper recursively unwraps G.p, handles empty strings, and splits nonempty bit strings into individual bits. This version has not yet passed original-source CI.
