@@ -3,8 +3,8 @@ import EChainDoubleBReentry
 import PacketP2ResetSource
 import PacketEZeroAnyTail
 
-set_option maxHeartbeats 40000000
-set_option maxRecDepth 16384
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 55000
 
 namespace BB6.Agent37EChain169Split
 
@@ -155,7 +155,7 @@ theorem prefix729_412 (s Q : Nat) :
     BB6.Agent31PacketSource.b_packet
       (98304*s+55645) 1 (2*Q) BB6.Agent35K4Shapes.marker
   unfold time729_412
-  rw [run_add,hreset,run_add,h1,run_add,hb1,h2,
+  rw [run_add,hreset,run_add,h1,hb1,h2,
     run_add,hb2,h3,run_add,he,h4,hb3,h5]
 
 /-- A new infinite source-connected regular reentry cylinder inside the
@@ -238,7 +238,7 @@ theorem prefix243_169 (t Q : Nat) :
     BB6.Agent31PacketSource.b_packet
       (32768*t+22877) 1 (2*Q) BB6.Agent35K4Shapes.marker
   unfold time243_169
-  rw [run_add,hreset,run_add,h1,run_add,hb1,h2,
+  rw [run_add,hreset,run_add,h1,hb1,h2,
     run_add,hb2,h3,run_add,he,h4,hb3,h5]
 
 /-- The t ≡ 3 (mod 9) child of k=243*t+169 reaches A after one
@@ -260,7 +260,8 @@ theorem reset2187_898_source_reentry (v Q : Nat) :
   have hin :
       262144*(9*v+3)+183026 =
         3*(786432*v+323152)+2 := by omega
-  rw [hp,hin]
+  have hk : 2187*v+898 = 243*(9*v+3)+169 := by omega
+  rw [hk,hp,hin]
   have hb :=
     BB6.Agent31PacketSource.b_packet
       (786432*v+323152) 0 (2*Q) BB6.Agent35K4Shapes.marker
@@ -288,19 +289,17 @@ theorem reset2187_1627_source_reentry (v Q : Nat) :
   have hin :
       262144*(9*v+6)+183026 =
         3*(786432*v+585296)+2 := by omega
+  have hout :
+      8*(786432*v+585296)+10 =
+        3*(2097152*v+1560792)+2 := by omega
   have hb1 :
       run t1
         (packet (3*(786432*v+585296)+2) 1 (2*Q)
           BB6.Agent35K4Shapes.marker) =
       packet (3*k6+2) 0 (2*Q) BB6.Agent35K4Shapes.marker := by
-    dsimp [t1,k6]
-    have hb :=
-      BB6.Agent31PacketSource.b_packet
-        (786432*v+585296) 0 (2*Q) BB6.Agent35K4Shapes.marker
-    have hout :
-        8*(786432*v+585296)+10 =
-          3*(2097152*v+1560792)+2 := by omega
-    rw [hb,hout]
+    simpa [t1,k6,bTime,hout] using
+      (BB6.Agent31PacketSource.b_packet
+        (786432*v+585296) 0 (2*Q) BB6.Agent35K4Shapes.marker)
   have hb0 :
       run t2 (packet (3*k6+2) 0 (2*Q)
         BB6.Agent35K4Shapes.marker) =
@@ -328,7 +327,7 @@ theorem reset2187_1627_source_reentry (v Q : Nat) :
       BB6.Agent2BoundaryBZero.regularSection aOut 3 2 := by
     rw [run_add]
     rw [run_add]
-    dsimp [t0]
+    simp only [t0]
     have hk :
         2187*v+1627 = 243*(9*v+6)+169 := by omega
     rw [hk,hp,hin,hb1,hb0]
@@ -337,7 +336,8 @@ theorem reset2187_1627_source_reentry (v Q : Nat) :
   constructor
   · dsimp [aOut,k6]
     omega
-  · exact Or.inl (by decide)
+  · change 3 ≠ 0 ∨ 2 = 0
+    exact Or.inl (by decide)
 
 
 /-- The first child of the t ≡ 2 (mod 3) residual closes for Q≥2:
@@ -360,7 +360,8 @@ theorem reset2187_655_source_reentry (v Q : Nat) (hQ : 2 ≤ Q) :
   have hin :
       262144*(9*v+2)+183026 =
         3*(786432*v+235770)+4 := by omega
-  rw [hp,hin]
+  have hk : 2187*v+655 = 243*(9*v+2)+169 := by omega
+  rw [hk,hp,hin]
   have he :
       run (eTime (786432*v+235770) 1)
         (packet (3*(786432*v+235770)+4) 1 (2*Q)
@@ -404,6 +405,9 @@ theorem external169_call24_prefix (v : Nat) :
       262144*(9*v+5)+183026 =
         3*(786432*v+497914)+4 := by omega
   rw [hin]
+  have hout :
+      8*(786432*v+497914)+5 =
+        6291456*v+3983317 := by omega
   have hmarker :
       BB6.Agent35K4Shapes.marker =
         false :: true :: externalU6 := by decide
@@ -411,9 +415,6 @@ theorem external169_call24_prefix (v : Nat) :
   have he :=
     BB6.Agent37PacketBoundary.e_zero_drop_any
       (786432*v+497914) 1 externalU6
-  have hout :
-      8*(786432*v+497914)+5 =
-        6291456*v+3983317 := by omega
   simpa [hout] using he
 
 
@@ -477,7 +478,7 @@ theorem external_call24_to32 (r : Nat) :
       run (eTime k25 0)
         (packet (3*k25+4) 0 9 externalU6) =
       packet (8*k25+9) 2 6 externalU6 := by
-    simpa using
+    simpa [eTime] using
       (BB6.Agent31PacketSource.e_packet k25 0 6 externalU6)
   have hb26 :
       run (bTime k26)
@@ -493,7 +494,7 @@ theorem external_call24_to32 (r : Nat) :
       run (eTime k28 0)
         (packet (3*k28+4) 0 6 externalU6) =
       packet (8*k28+9) 2 3 externalU6 := by
-    simpa using
+    simpa [eTime] using
       (BB6.Agent31PacketSource.e_packet k28 0 3 externalU6)
   have hb29 :
       run (bTime k29)
@@ -509,7 +510,7 @@ theorem external_call24_to32 (r : Nat) :
       run (eTime k31 0)
         (packet (3*k31+4) 0 3 externalU6) =
       packet (8*k31+9) 2 0 externalU6 := by
-    simpa using
+    simpa [eTime] using
       (BB6.Agent31PacketSource.e_packet k31 0 0 externalU6)
   have htail : externalU6 = false :: true :: externalU4 := by decide
   have he32 :
@@ -553,10 +554,13 @@ theorem external169_call32_prefix (r : Nat) :
       6291456*v+3983317 =
         13759414272*r+11045488597 := by
     dsimp [v]; omega
-  dsimp [t0]
-  rw [hk] at h0
-  rw [ha] at h0
-  rw [h0]
+  have h0' :
+      run t0
+        (packet (3*(4782969*r+3839569)+4) 0 2
+          (false :: List.replicate 6 true)) =
+      packet (13759414272*r+11045488597) 0 9 externalU6 := by
+    simpa [t0,hk,ha] using h0
+  rw [h0']
   exact external_call24_to32 r
 
 #print axioms prefix729_412
