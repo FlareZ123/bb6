@@ -543,8 +543,9 @@ jobs:
           W=/tmp/raw54-root-cut
           mkdir -p "$W"
           python im-results/agent13-coverage/unpack.py
-          python tools/lean_compile_closure.py --source-root "$D" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --label "Raw54 common-bound root cut" --theorem BB6.Agent8Raw54.root_cover_of_eight_and_remaining12_at --weighted-bound 100000 --artifact-name raw54-root-cut-bound-param --provenance-input "$D/Raw54RootEightCut.lean" "$D/Raw54RootEightCut.lean" 2>&1 | tee "$W/compile.log"
+          python tools/lean_compile_closure.py --source-root "$D" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --label "Raw54 root cut with E1=0LB and E1=1RB Covers" --theorem BB6.Agent8Raw54.root_cover_of_eight_and_remaining10_at --weighted-bound 2000000 --artifact-name raw54-root-cut-bound-param --provenance-input "$D/Raw54RootEightCut.lean" "$D/Raw54RootEightCut.lean" 2>&1 | tee "$W/compile.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining12_at"
+          python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining10_at"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
