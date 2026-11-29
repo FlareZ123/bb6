@@ -350,9 +350,13 @@ jobs:
             test "$PROOF_ROOT" = "im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean"
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw40-e1-child" ]]; then
-            [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A[01]REE1[01][LR][A-F]Exact\.lean$ || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1Eighteen.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1EighteenCount.lean" ]]
+            [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A[01]REE1[01][LR][A-F]Exact\.lean$ || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1Eighteen.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1EighteenCount.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean" ]]
             test -f "$PROOF_ROOT"
             test -f im-results/agent42-raw40-crossing-splice/prepare_e1_child.py
+            if [[ "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean" ]]; then
+              test -f im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
+              test -f im-results/agent42-raw40-crossing-splice/prepare_e1_twenty.py
+            fi
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|*/Raw40A0LEE01RDExact.lean|*/Raw40A0LEE01RCExact.lean|*/Raw40A0LEE01LAExact.lean|*/Raw40A0LEE01RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RAExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean) ;;
@@ -929,8 +933,21 @@ jobs:
           name=$(basename "$PROOF_ROOT")
           if [[ "$name" == Raw40E1Eighteen.lean ]]; then
             RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
+          elif [[ "$name" == Raw40E1EighteenCount.le- name: Rebuild frozen E1 child proofs
+        if: ${{ inputs.preparation_profile == 'raw40-e1-child' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          name=$(basename "$PROOF_ROOT")
+          if [[ "$name" == Raw40E1Eighteen.lean ]]; then
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
           elif [[ "$name" == Raw40E1EighteenCount.lean ]]; then
             : # Structural roster count, independent of child proof generation.
+          elif [[ "$name" == Raw40E1ThirtyEight.lean ]]; then
+            # Rebuild both disjoint rosters at their exact mathematical join.
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_twenty.py
           else
             [[ "$name" =~ ^Raw40A([01]RE)E1([01][LR][A-F])Exact\.lean$ ]]
             family=${BASH_REMATCH[1]}
