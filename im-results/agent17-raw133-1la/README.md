@@ -18,12 +18,20 @@ An independent exact partial-machine simulation reaches the first undefined read
 - auto late-state FAR generation enabled, including block-RLE mode
 - empty pre-certified target list; all generated targets must be source-checked
 
-## Current CI
+## Residual closure and current CI
 
-- Existing dispatcher: `.github/workflows/agent46-raw13-cut.yml`, target `multiParentCut`, parent `raw133_0rd_1la`
-- Run: [46277184449](https://github.com/FlareZ123/bb6/actions/runs/46277184449)
-- Source revision: `4690a22d9651bbcd7738695a0dd3bff149e88850`
-- Status at dispatch: queued (2026-11-29 15:13 UTC)
+Agent1's reproduced 1LA bank has 9,930 open leaves: the ordinary bank closes 9,919 and the extended block-RLE bank closes 10. The sole residual is:
+
+```
+1RB---1RC0RF0RD1LD1LE1LA0RD1LC0LD0RF
+```
+
+Agent1 supplied the original-source module `im-results/agent1-multiparent-cut/Raw133LeftOdo.lean` (commit `0057bed2aa32bae61138e87fbf502b06ee4d73dc`). Its leftward radix-four invariant proves the residual's universal `WeightedBound 1000` property through `BB6Generated.Raw133LeftOdo.safe`. The `raw133_0rd_1la` config now imports this static target.
+
+- Initial run [46277184449](https://github.com/FlareZ123/bb6/actions/runs/46277184449) was cancelled while queued because it lacked the residual target.
+- Corrected run [46277530743](https://github.com/FlareZ123/bb6/actions/runs/46277530743) was dispatched with the source-bound target.
+- Corrected source revision: `cb61f612ecfb0f9a54ae5457fa98758ca3a8b668`
+- Status at dispatch: queued (2026-11-29 15:17 UTC)
 
 No Cover or global residual decrement is claimed until the exact source closure compiles and the workflow's axiom gate passes. If the run fails, inspect only the failed-job tail and repair the actual diagnostic. If it succeeds, preserve the artifact and exact source hashes before integrating the child into a larger Raw133 parent audit.
 
