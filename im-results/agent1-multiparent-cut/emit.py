@@ -22,7 +22,7 @@ def read(lines, expected=None, targets=()):
     if typ == 5:
         target = targets[n]
         assert table == target["table"].replace("_", "")
-        return f".bounded BB6Generated.{target['module']}.{target.get('source_table','sourceTable')} 1000 {target['safe']}"
+        return f".bounded BB6Generated.{target['module']}.{target.get('source_table','sourceTable')} {B} {target['safe']}"
     slot_term = f"({slot//2},{str(bool(slot%2)).lower()})"
     if typ == 1:
         return f".closed (.last {n} {slot_term})"
