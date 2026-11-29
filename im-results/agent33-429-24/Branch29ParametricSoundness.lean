@@ -582,6 +582,7 @@ theorem familyCert_closed :
               have huBase : g.uB % 2 = 0 := by omega
               have hFcert : familyCert fuel (fChild g) = true := by
                 apply hchild
+                change fChild g ∈ children g
                 simp [children,huBase]
               have hFclosed := ih (fChild g) hFcert Q
               have hFmap := fChild_raw_eq g Q hUA huBase
@@ -590,7 +591,7 @@ theorem familyCert_closed :
               have hFchild : Signed429.Closed (2*fuel)
                   (rawF (rawA u) (rawB u d)).1
                   (rawF (rawA u) (rawB u d)).2 := by
-                simpa [hFmap] using hFclosed
+                simpa [u,d,hFmap] using hFclosed
               rw [hxF,hyF]
               have hmono := closed_mono (2*fuel) _ _ hFchild
               simpa [rawF] using hmono
@@ -607,6 +608,7 @@ theorem familyCert_closed :
                 have hdBase : g.dB % 8 = 0 := by omega
                 have hEFcert : familyCert fuel (efChild g) = true := by
                   apply hchild
+                  change efChild g ∈ children g
                   simp [children,huBase,hdBase]
                 have hEFclosed := ih (efChild g) hEFcert Q
                 have hEFmap := efChild_raw_eq g Q hUA hDA hdBase huBase
@@ -617,9 +619,9 @@ theorem familyCert_closed :
                       (rawE (rawA u) (rawB u d)).2).1
                     (rawF (rawE (rawA u) (rawB u d)).1
                       (rawE (rawA u) (rawB u d)).2).2 := by
-                  simpa [hEFmap] using hEFclosed
+                  simpa [u,d,hEFmap] using hEFclosed
                 have hEFchild' : Signed429.Closed (2*fuel)
-                    ((rawE (rawA u) (rawB u d)).1-3)/2
+                    (((rawE (rawA u) (rawB u d)).1-3)/2)
                     ((rawE (rawA u) (rawB u d)).2+
                       (rawE (rawA u) (rawB u d)).1) := by
                   simpa [rawF] using hEFchild
@@ -659,6 +661,7 @@ theorem familyCert_closed :
                 have hdBase : g.dB % 8 = 4 := by omega
                 have hSFcert : familyCert fuel (sfChild g) = true := by
                   apply hchild
+                  change sfChild g ∈ children g
                   simp [children,huBase,hdBase]
                 have hSFclosed := ih (sfChild g) hSFcert Q
                 have hSFmap := sfChild_raw_eq g Q hUA hDA hdBase huBase
@@ -669,9 +672,9 @@ theorem familyCert_closed :
                       (rawS (rawA u) (rawB u d)).2).1
                     (rawF (rawS (rawA u) (rawB u d)).1
                       (rawS (rawA u) (rawB u d)).2).2 := by
-                  simpa [hSFmap] using hSFclosed
+                  simpa [u,d,hSFmap] using hSFclosed
                 have hSFchild' : Signed429.Closed (2*fuel)
-                    ((rawS (rawA u) (rawB u d)).1-3)/2
+                    (((rawS (rawA u) (rawB u d)).1-3)/2)
                     ((rawS (rawA u) (rawB u d)).2+
                       (rawS (rawA u) (rawB u d)).1) := by
                   simpa [rawF] using hSFchild
@@ -682,6 +685,6 @@ theorem familyCert_closed :
                   hforced.1 hforced.2 hSFchild'
                 rw [hxS,hyS]
                 simpa [rawS] using hSclosed
-        simpa [Nat.mul_add,huEq,hdEq] using hroot
+        simpa [Nat.mul_add,u,d,huEq,hdEq] using hroot
 
 end BB429Branch29Parametric
