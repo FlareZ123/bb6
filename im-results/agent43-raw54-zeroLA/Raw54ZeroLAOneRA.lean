@@ -194,68 +194,68 @@ def qpCostA (n : Nat) : Nat := 14*n+48
 def qpCostB (n : Nat) : Nat := 16*n+50
 
 /-- The common 41-step seed from blank to P(0). -/
-theorem seedA : runO .va 41 (A [] []) = some (P 0) := by native_decide
-theorem seedB : runO .vb 41 (A [] []) = some (P 0) := by native_decide
+theorem seedA : runO .va 41 (A [] []) = some (P 0) := by decide
+theorem seedB : runO .vb 41 (A [] []) = some (P 0) := by decide
 
 /-- Exact finite macro checks. These are not yet the quantified induction. -/
-theorem p0A : runO .va 43 (P 0) = some (I 0) := by native_decide
-theorem i0A : runO .va 7 (I 0) = some (Q 0) := by native_decide
-theorem q0A : runO .va 48 (Q 0) = some (P 1) := by native_decide
-theorem p0B : runO .vb 45 (P 0) = some (I 0) := by native_decide
-theorem i0B : runO .vb 7 (I 0) = some (Q 0) := by native_decide
-theorem q0B : runO .vb 50 (Q 0) = some (P 1) := by native_decide
+theorem p0A : runO .va 43 (P 0) = some (I 0) := by decide
+theorem i0A : runO .va 7 (I 0) = some (Q 0) := by decide
+theorem q0A : runO .va 48 (Q 0) = some (P 1) := by decide
+theorem p0B : runO .vb 45 (P 0) = some (I 0) := by decide
+theorem i0B : runO .vb 7 (I 0) = some (Q 0) := by decide
+theorem q0B : runO .vb 50 (Q 0) = some (P 1) := by decide
 
-theorem p1A : runO .va 71 (P 1) = some (I 1) := by native_decide
-theorem i1A : runO .va 7 (I 1) = some (Q 1) := by native_decide
-theorem q1A : runO .va 62 (Q 1) = some (P 2) := by native_decide
-theorem p1B : runO .vb 77 (P 1) = some (I 1) := by native_decide
-theorem i1B : runO .vb 7 (I 1) = some (Q 1) := by native_decide
-theorem q1B : runO .vb 66 (Q 1) = some (P 2) := by native_decide
+theorem p1A : runO .va 71 (P 1) = some (I 1) := by decide
+theorem i1A : runO .va 7 (I 1) = some (Q 1) := by decide
+theorem q1A : runO .va 62 (Q 1) = some (P 2) := by decide
+theorem p1B : runO .vb 77 (P 1) = some (I 1) := by decide
+theorem i1B : runO .vb 7 (I 1) = some (Q 1) := by decide
+theorem q1B : runO .vb 66 (Q 1) = some (P 2) := by decide
 
 /-- The second sweep factors through J(n), followed by a fixed seven-step
     prefix rewrite back to the P family. -/
-theorem q0jA : runO .va 41 (Q 0) = some (J 0) := by native_decide
-theorem j0pA : runO .va 7 (J 0) = some (P 1) := by native_decide
-theorem q1jA : runO .va 55 (Q 1) = some (J 1) := by native_decide
-theorem j1pA : runO .va 7 (J 1) = some (P 2) := by native_decide
-theorem q0jB : runO .vb 43 (Q 0) = some (J 0) := by native_decide
-theorem j0pB : runO .vb 7 (J 0) = some (P 1) := by native_decide
-theorem q1jB : runO .vb 59 (Q 1) = some (J 1) := by native_decide
-theorem j1pB : runO .vb 7 (J 1) = some (P 2) := by native_decide
+theorem q0jA : runO .va 41 (Q 0) = some (J 0) := by decide
+theorem j0pA : runO .va 7 (J 0) = some (P 1) := by decide
+theorem q1jA : runO .va 55 (Q 1) = some (J 1) := by decide
+theorem j1pA : runO .va 7 (J 1) = some (P 2) := by decide
+theorem q0jB : runO .vb 43 (Q 0) = some (J 0) := by decide
+theorem j0pB : runO .vb 7 (J 0) = some (P 1) := by decide
+theorem q1jB : runO .vb 59 (Q 1) = some (J 1) := by decide
+theorem j1pB : runO .vb 7 (J 1) = some (P 2) := by decide
 
 /-- The P-to-D prefix is shared structurally; B has a two-step-per-block
     longer entry sweep. -/
-theorem p1dA : runO .va 21 (P 1) = some (D 1) := by native_decide
-theorem p2dA : runO .va 25 (P 2) = some (D 2) := by native_decide
-theorem p3dA : runO .va 29 (P 3) = some (D 3) := by native_decide
-theorem p1dB : runO .vb 25 (P 1) = some (D 1) := by native_decide
-theorem p2dB : runO .vb 31 (P 2) = some (D 2) := by native_decide
-theorem p3dB : runO .vb 37 (P 3) = some (D 3) := by native_decide
+theorem p1dA : runO .va 21 (P 1) = some (D 1) := by decide
+theorem p2dA : runO .va 25 (P 2) = some (D 2) := by decide
+theorem p3dA : runO .va 29 (P 3) = some (D 3) := by decide
+theorem p1dB : runO .vb 25 (P 1) = some (D 1) := by decide
+theorem p2dB : runO .vb 31 (P 2) = some (D 2) := by decide
+theorem p3dB : runO .vb 37 (P 3) = some (D 3) := by decide
 
 /-- The remaining D-to-I counter routine has the same linear part for both
     tables; only the recursive carry constant differs. -/
-theorem d1iA : runO .va 50 (D 1) = some (I 1) := by native_decide
-theorem d2iA : runO .va 46 (D 2) = some (I 2) := by native_decide
-theorem d3iA : runO .va 76 (D 3) = some (I 3) := by native_decide
-theorem d1iB : runO .vb 52 (D 1) = some (I 1) := by native_decide
-theorem d2iB : runO .vb 46 (D 2) = some (I 2) := by native_decide
-theorem d3iB : runO .vb 78 (D 3) = some (I 3) := by native_decide
+theorem d1iA : runO .va 50 (D 1) = some (I 1) := by decide
+theorem d2iA : runO .va 46 (D 2) = some (I 2) := by decide
+theorem d3iA : runO .va 76 (D 3) = some (I 3) := by decide
+theorem d1iB : runO .vb 52 (D 1) = some (I 1) := by decide
+theorem d2iB : runO .vb 46 (D 2) = some (I 2) := by decide
+theorem d3iB : runO .vb 78 (D 3) = some (I 3) := by decide
 
 /-- The counter/carry subroutine ends at the common C(n) boundary; the
     following 10-step unwind is independent of the table variant. -/
-theorem d1cA : runO .va 40 (D 1) = some (C 1) := by native_decide
-theorem d2cA : runO .va 26 (D 2) = some (C 2) := by native_decide
-theorem d3cA : runO .va 46 (D 3) = some (C 3) := by native_decide
-theorem d1cB : runO .vb 42 (D 1) = some (C 1) := by native_decide
-theorem d2cB : runO .vb 26 (D 2) = some (C 2) := by native_decide
-theorem d3cB : runO .vb 48 (D 3) = some (C 3) := by native_decide
+theorem d1cA : runO .va 40 (D 1) = some (C 1) := by decide
+theorem d2cA : runO .va 26 (D 2) = some (C 2) := by decide
+theorem d3cA : runO .va 46 (D 3) = some (C 3) := by decide
+theorem d1cB : runO .vb 42 (D 1) = some (C 1) := by decide
+theorem d2cB : runO .vb 26 (D 2) = some (C 2) := by decide
+theorem d3cB : runO .vb 48 (D 3) = some (C 3) := by decide
 
-theorem c1iA : runO .va 10 (C 1) = some (I 1) := by native_decide
-theorem c2iA : runO .va 20 (C 2) = some (I 2) := by native_decide
-theorem c3iA : runO .va 30 (C 3) = some (I 3) := by native_decide
-theorem c1iB : runO .vb 10 (C 1) = some (I 1) := by native_decide
-theorem c2iB : runO .vb 20 (C 2) = some (I 2) := by native_decide
-theorem c3iB : runO .vb 30 (C 3) = some (I 3) := by native_decide
+theorem c1iA : runO .va 10 (C 1) = some (I 1) := by decide
+theorem c2iA : runO .va 20 (C 2) = some (I 2) := by decide
+theorem c3iA : runO .va 30 (C 3) = some (I 3) := by decide
+theorem c1iB : runO .vb 10 (C 1) = some (I 1) := by decide
+theorem c2iB : runO .vb 20 (C 2) = some (I 2) := by decide
+theorem c3iB : runO .vb 30 (C 3) = some (I 3) := by decide
 
 
 /-! ## Universal linear phases
@@ -280,6 +280,15 @@ theorem rep_eq_flatten (P : List Bool) (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih => simp [rep, List.replicate_succ, ih]
+
+theorem rep_snoc_flatten (P : List Bool) (n : Nat) :
+    (List.replicate n P).flatten ++ P =
+      (List.replicate (n+1) P).flatten := by
+  calc
+    (List.replicate n P).flatten ++ P = rep P n ++ P := by rw [rep_eq_flatten]
+    _ = P ++ rep P n := rep_snoc P n
+    _ = rep P (n+1) := rfl
+    _ = (List.replicate (n+1) P).flatten := by rw [rep_eq_flatten]
 
 theorem gapWord_append (xs ys : List Nat) :
     gapWord (xs ++ ys) = gapWord xs ++ gapWord ys := by
@@ -385,7 +394,7 @@ theorem p_to_dA (n : Nat) :
     simp [midA,rep_snoc,List.append_assoc]
   have hf : runO .va 7 (midA n) = some (D (n+1)) := by
     rw [hm]
-    simpa [D,leftD,rep_eq_flatten,rep_snoc,List.append_assoc] using
+    simpa [D,leftD,rep_eq_flatten,rep_snoc,rep_snoc_flatten,List.append_assoc] using
       (p_suffixA (rep [o,o,o,z] n++[o,o,o,z]++List.replicate 4 o)
         (gapWord (E (n+1))))
   have h := joinO .va 14 (4*n) (P (n+1)) (stageA n) (midA n) hp hs'
@@ -403,7 +412,7 @@ theorem p_to_dB (n : Nat) :
   have hs' : runO .vb (6*n) (stageB n) = some (midB n) := by
     simpa [stageB,midB,List.append_assoc] using hs
   have hf : runO .vb 11 (midB n) = some (D (n+1)) := by
-    simpa [D,leftD,rep_eq_flatten,rep_snoc,List.append_assoc,midB] using
+    simpa [D,leftD,rep_eq_flatten,rep_snoc,rep_snoc_flatten,List.append_assoc,midB] using
       (p_suffixB (rep [o,o,o,z] n++[o,o,o,z]++List.replicate 4 o)
         (gapWord (E (n+1))))
   have h := joinO .vb 14 (6*n) (P (n+1)) (stageB n) (midB n) hp hs'
@@ -421,7 +430,7 @@ theorem c_blockB (L R : List Bool) :
       some ⟨1,[o,o,o,o]++L,[z,z,z,z,z,o,o]++[z,z,o,o]++R⟩ := by rfl
 
 theorem c_baseA (R : List Bool) :
-    runO .va 10 ⟨1,List.replicate 5 o,[z,z,z,z,z,o,o]++R⟩ =
+    runO .va 10 ⟨1,[o,o,o,o,o],[z,z,z,z,z,o,o]++R⟩ =
       some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by rfl
 
 theorem c_baseB (R : List Bool) :
@@ -446,7 +455,10 @@ theorem c_to_i (v : V)
   have hs' : runO v (10*n) (C (n+1)) = some (cMid n) := by
     simpa [C,leftC,cMid,rep_eq_flatten,gapWord_append,gapWord,List.append_assoc] using hs
   have hb := base (rep [z,z,o,o] n++gapWord (addFirst 4 (E (n+2))))
-  have h := joinO v (10*n) 10 (C (n+1)) (cMid n) (I (n+1)) hs' hb
+  have hb' : runO v 10 (cMid n) = some (I (n+1)) := by
+    simpa [cMid,I,cfg,gapWord_append,gapWord_rep2,rep,List.append_assoc,
+      List.replicate_succ] using hb
+  have h := joinO v (10*n) 10 (C (n+1)) (cMid n) (I (n+1)) hs' hb'
   have ht : 10*n+10 = 10*(n+1) := by omega
   rw [ht] at h
   simpa [I,cfg,gapWord_append,gapWord_rep2,rep,List.append_assoc] using h
