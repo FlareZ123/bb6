@@ -1,6 +1,16 @@
 # Raw17 / Raw133 first-hole classification pilots
 
-Status: intermediate computational research; no whole-parent Cover or Canonical38 membership theorem has been established here.
+Status: this README preserves the original classification history. Current synthesis is in `im-results/agent1-multiparent-cut/Raw17-133.md`. The Raw17 B1=0LC/C1=0RD/D0=0RD six-hole subparent now has a complete source-accepted Cover (run 46243194908); the earlier D1=0LE/E0=0RF/F0=1LE inner investigation is subsumed and must not be rerun. Raw17 as a whole, Raw133, and Canonical38 membership remain open. The current disjoint sibling is D0=0RE (run 46246460565).
+
+
+## Current status update (2026-11-29 09:20 UTC)
+
+- Accepted nested Cover: `1RB---1RC0LC1LB0RD0RD---------------` (Raw17 B1=0LC, C1=0RD, D0=0RD). CI run [46243194908](https://github.com/FlareZ123/bb6/actions/runs/46243194908), artifact 15303585862. The exact root theorem is `BB6.Agent1Raw17_0Lc_0Rd_0Rd.parent_cover`; frontier count and weighted open mass are both zero, with 24 root declarations and only standard Lean axioms. It covers all 25^6 labelled completions of this partial table.
+- This complete parent Cover subsumes the historical D1=0LE/E0=0RF/F0=1LE subpath and its F1 experiment. The older F1 cut run 46239736362 and composition attempt 46241054043 do not need to be repeated; no additional parent Cover should be counted from them.
+- Current sibling D0=0RE is `1RB---1RC0LC1LB0RD0RE---------------`. It has 1,946 ordinary FAR and seven width-two BlockFAR search leaves in the saved recipes. Base/config/workflow support is added; the correct first query is E1 (slot 9) after six steps. Source-acceptance run [46246460565](https://github.com/FlareZ123/bb6/actions/runs/46246460565) is in progress. This remains unproven until the complete root Cover and axiom audit pass.
+- No whole Raw17 parent Cover or Canonical38 decrement is established. The global Raw17 membership check still depends on a dependency-closed Canonical37 kernel artifact; do not run the membership workflow without it.
+
+---
 
 ## Reusable proof path
 
