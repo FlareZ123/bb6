@@ -51,7 +51,7 @@ The scanner summary is `counts 24 0 46 0 3 0` and `masses 600 0 0 0 0 0`:
 The next exact parent is:
 
 ```text
-1RB---1RC0LC1LB0RD0RD0RE0RF1LE--------
+1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---
 ```
 
 After F0=1LE, the head returns to the E0 cell written as 0 by E0=0RF; the next query is E0 after 9 steps (slot 8). The next targeted cut should therefore use `query_steps=9`, `query_slot=8`, `cut=6`, and `holes=3`.
