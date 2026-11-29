@@ -187,7 +187,7 @@ theorem wordRun (v : Variant) (w : Word) (L : List Bool) :
   | short => exact ⟨mergeCost v,stopShort v L⟩
   | low n w ih =>
     refine ⟨stopCost v,?_⟩
-    simpa only [encode,next,z2,z4,z5,z7,z12,ones4,List.append_assoc] using
+    simpa [encode,next,z2,z4,z5,z7,z12,ones4,List.append_assoc] using
       stop v L (z7 ++ triple ++ rep triple n ++ encode w)
   | bridge n w ih =>
     refine ⟨mergeCost v,?_⟩
