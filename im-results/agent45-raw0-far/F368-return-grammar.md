@@ -125,7 +125,33 @@ For completeness, the one-child anomaly estimates follow directly: D(Uw), D(Vw) 
 
 Hence every child evaluation is finite by the induction hypothesis, and every row has finitely many local transitions and finitely many children. This proves totality and the anomaly bounds. The b-leading normalization is defined because the same induction includes section 4's leading properties. The table is thus a total exact return-or-halt transducer on all finite grammar words. It is not a nonhalting invariant: the halting case remains real.
 
-## 6. Root consequences and limitations
+## 6. Exact low-anomaly safety and first halting layer
+
+The rank proof also yields a sharp unbounded safety region. Simultaneously by the same well-founded induction:
+
+- Every D or P call with S(w)<=2 returns safely.
+- Every E call with S(w)<=1 returns safely.
+- Every M_k call with S(w)=0 returns safely.
+
+For D, the only anomaly-recursive case requiring care is B, which invokes E on at most one anomaly. For E, C invokes M on zero anomalies and b invokes P on zero anomalies. For P(Cw), the first E child has at most one anomaly, hence returns safely with no anomaly increase; the second D child also has at most one anomaly. Other single-child cases stay within the corresponding bounds. An M call with no anomalies only scans U/V and then Z. This proves all three assertions without any restriction on the lengths of U/V runs.
+
+The thresholds are exact. D(B C C Z), E(C C Z), P(C C C Z), M_0(C Z) halt. For D/P with **exactly three anomalies**, there is a complete classification:
+
+Strip the leading U/V run, toggling the pending phase on each V and retaining it on U (D is phase 0, P phase 1). If the resulting phase is clean, the call halts iff its anomaly sequence is B,C,C. If the resulting phase is pending, it halts iff its anomaly sequence is C,C,C. The intermediate U/V words and final U/V run are arbitrary.
+
+Proof: E with exactly two anomalies halts iff both are C. Its leading U/V scan preserves E, then B is a direct return and b invokes P on one anomaly; C invokes M with one anomaly. In that M call, U/V merely scan until the sole anomaly. C halts directly; B/b invoke one child on zero anomalies, then E on at most one anomaly, all safe. Thus E's claimed characterization is exact. In D with three anomalies, a leading B is the only relevant recursive case after stripping U/V: it calls E on two anomalies. In P with three anomalies, B/b call D on two anomalies and are safe. P(Cw) calls E on two anomalies; if that returns, its output has at most two anomalies and the second D child is safe. Hence the classification follows.
+
+The pending triple-C family is additionally valid with *arbitrary unread tails* and no restriction on further anomalies, as source lemma pendingCCC_fatal in [F368GrammarLocal.lean](F368GrammarLocal.lean) shows. It is the natural complement of clean BCC_fatal.
+
+## 7. Marked-buffer elimination for output and halting
+
+For all k>=0, M_k(w) halts iff M_0(w) halts. If both return, the output of M_k(w) is V^k followed by the output of M_0(w), and its successful primitive cost is exactly 22k greater.
+
+This is structural induction on w using the now-total table. In U case use M_(k+1)(tail) and M_1(tail), with the induction hypothesis. V case restores V^(k+1) instead of V, with local successful cost 30+22k instead of 30. B/b cases have identical first and second child calls for every k (the unread right buffer is arbitrary); only the final V restoration and local costs differ. C halts for every k, and the terminal row has the stated difference. Halting *times* need not differ by 22k; restoration is skipped on halt.
+
+In particular for successful-output or halt-only calculations, replace M_k by one state M=M_0, with both M(Uw)=V M(w) and M(Vw)=V M(w). The remaining marked rows are M(Bw)=V E(P(w)), M(bw)=V E(E(w)), M(Cw)=HALT, M(Z)=V V C Z. This makes the exact grammar evaluator a four-state memoized symbolic transducer, with no unbounded auxiliary buffer parameter. It is suitable for compressed backward/forward searches of actual dangerous suffixes.
+
+## 8. Root consequences and limitations
 
 The source blank D returns to A(Z,blank) in 7 ticks; the initial A-to-D entry on a blank right tape takes four ticks and preserves the left tape. Iterate the D evaluation on the G output. Either a source halt occurs, or there is an infinite sequence of successful A-boundary returns whose finite left-support lengths grow by at least one cell per return. No third alternative of an infinite individual grammar call remains. Each grammar word ends in 1 immediately before its infinite zero tail, so L measures actual support length, not padded representation.
 
