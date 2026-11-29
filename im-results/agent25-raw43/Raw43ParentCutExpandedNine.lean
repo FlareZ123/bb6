@@ -23,7 +23,7 @@ theorem root_entries : remaining.all (fun e =>
 theorem residual_is_b0le : remaining.all (fun e =>
     equalTable e.2 BB6.Agent25Raw43B0LE.p) = true := by decide
 
-theorem sound (m : Machine) (hm : TNFQuotientCompatible parent m) :
+theorem sound (m : Machine) (hm : TNFQuotientCompatible BB6.Agent25Raw43Parent.parent m) :
     WeightedBound 11292 m ∨ ∃ e ∈ remaining, TNFQuotientCompatible e.2 m := by
   rcases BB6.Agent25Raw43ParentExpandedFive.sound m hm with hb | ⟨e,he,hq⟩
   · exact Or.inl (fun k d hk hd => Nat.le_trans (hb k d hk hd) (by decide))
@@ -47,7 +47,7 @@ theorem sound (m : Machine) (hm : TNFQuotientCompatible parent m) :
 
 theorem cover {B : Nat} (hB : 11292 ≤ B)
     (hRest : ∀ e ∈ remaining, Cover (WeightedBound B) e.2) :
-    Cover (WeightedBound B) parent := by
+    Cover (WeightedBound B) BB6.Agent25Raw43Parent.parent := by
   apply Cover.leaf
   intro m hm
   rcases sound m (compatible_quotient hm) with hb | ⟨e,he,hq⟩
@@ -58,7 +58,7 @@ theorem cover {B : Nat} (hB : 11292 ≤ B)
 
 theorem cover_from_b0le {B : Nat} (hB : 11292 ≤ B)
     (h0 : Cover (WeightedBound B) BB6.Agent25Raw43B0LE.p) :
-    Cover (WeightedBound B) parent := by
+    Cover (WeightedBound B) BB6.Agent25Raw43Parent.parent := by
   apply cover hB
   intro e he
   have ht := List.all_eq_true.mp residual_is_b0le e he
