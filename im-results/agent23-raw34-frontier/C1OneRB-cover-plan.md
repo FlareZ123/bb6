@@ -1,5 +1,8 @@
 # Raw34 D1=1RD C1=1RB: complete candidate Cover
 
+> **2026-11-29 update:** original-source prepare accepted all four counter variants in run 46277567085; representative gate failed on discovery/Lean serialization mismatch. Fixed rightward frame/tail order and coefficient/constant order in 6c787ee1fe5e2fd6e8c5af9cc038869065a72a39. Corrected incremental run [46281174962](https://github.com/FlareZ123/bb6/actions/runs/46281174962) reuses exact source-matched objects. Full Cover still candidate until gate succeeds.
+
+
 Parent codes [21,0,22,0,11,21,16,23,0,0,0,0], 25^6 completions. B1 first queried at ordinary step 8. Proposed WeightedBound 431.
 
 | B1 code | Plan nodes | Cap-300 residuals | Maximum ordinary finite halt bound |
