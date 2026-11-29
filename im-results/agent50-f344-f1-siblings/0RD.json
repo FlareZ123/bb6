@@ -1,0 +1,26 @@
+{
+  "move": "0RD",
+  "name": "ZeroRD",
+  "hard": 1772,
+  "nodes": 49369,
+  "direct": {
+    "577": [
+      "F1ZeroRD577",
+      "BB6.Agent50F344F1.ZeroRD577.never",
+      "1RB0RC0LA---1LD1LE1LE1RA1RF0LE0LA0RD"
+    ],
+    "582": [
+      "F1ZeroRD582",
+      "BB6.Agent50F344F1.ZeroRD582.never",
+      "1RB0RC0LA---1LD1LE1LE1RA1RF0LE1LC0RD"
+    ]
+  },
+  "sha256": {
+    "0RD.tsv": "7449f8c05091da95434ab1e517f5eb9f44347d586205bf4dcd08eda5bbef6239",
+    "unknown.tsv": "1569b613405f7221d8876b8bd2d31b91211bbb5403910ee84593ca503a834cc4",
+    "ngram.tsv": "9e5b4d27584ba0e2275ae003fe6938d67a8c9ecf6d76b50bb715b5d45690ac7a",
+    "run.tsv": "b69af2d5ece2647691522bcb2df6f1b2852d2749695727a1dae6226d6034d8f6",
+    "runmiss.tsv": "8b30691fc9c302718fdf415e05750adf91e4d53b9f9069a31f0ca1470d3a6b00"
+  },
+  "root_sha256": "e051b1956fd98b9a208af096b74e0c55fc84ed82a874235a75e3a99e8c439bd4"
+}
