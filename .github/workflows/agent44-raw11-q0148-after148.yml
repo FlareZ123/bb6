@@ -559,12 +559,15 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH=/tmp/build
-          for root in /tmp/deps /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52; do
-            while IFS= read -r olean; do
-              dir="$(dirname "$olean")"
-              LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$dir"
-            done < <(find "$root" -type f -name '*.olean' | sort)
-          done
+          while IFS= read -r obj; do
+            dir="$(dirname "$obj")"
+            case ":$LEAN_PATH:" in
+              *":$dir:"*) ;;
+              *) LEAN_PATH="$LEAN_PATH:$dir" ;;
+            esac
+          done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
+            /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 -type f -name '*.olean' | sort)
           export LEAN_PATH
           src=im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52Q0148Q0151After140.lean
           out=/tmp/build/Raw11Extra24_40_41_52Q0148Q0151After140.olean
