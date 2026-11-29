@@ -56,9 +56,10 @@ theorem normalizeFuel_correct :
       intro c hc
       cases hA : BB6.Agent31PacketRank.advance c with
       | none =>
-          simp only [normalizeFuel, hA]
+          simp only [normalizeFuel]
           rw [BB6.Agent31PacketRank.normalizeWithCount]
-          simp only [hA]
+          cases hA
+          rfl
       | some d =>
           have hr := BB6.Agent31PacketRank.advance_rank hA
           omega
@@ -66,17 +67,19 @@ theorem normalizeFuel_correct :
       intro c hc
       cases hA : BB6.Agent31PacketRank.advance c with
       | none =>
-          simp only [normalizeFuel, hA]
+          simp only [normalizeFuel]
           rw [BB6.Agent31PacketRank.normalizeWithCount]
-          simp only [hA]
+          cases hA
+          rfl
       | some d =>
           have hr := BB6.Agent31PacketRank.advance_rank hA
           have hd : BB6.Agent31PacketRank.rank d ≤ n := by omega
           have hsub := ih d hd
-          simp only [normalizeFuel, hA]
+          simp only [normalizeFuel]
           rw [BB6.Agent31PacketRank.normalizeWithCount]
-          simp only [hA]
+          cases hA
           rw [hsub]
+          rfl
 
 def d12 : BB6.Agent31PacketRank.Packet :=
   (normalizeFuel (BB6.Agent31PacketRank.rank c12) c12).2
