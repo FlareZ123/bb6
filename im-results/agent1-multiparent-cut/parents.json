@@ -5116,5 +5116,21 @@
     "native_late_state": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw46_1rb": {
+    "table": "1RB---1RC---0RD1RB1LD0LC------------",
+    "cut": 4,
+    "holes": 6,
+    "query_steps": 9,
+    "query_slot": 3,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 7014,
+    "certified": [],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "native_late_state": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
