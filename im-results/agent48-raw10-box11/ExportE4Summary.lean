@@ -3,7 +3,7 @@ import Box11E4Lift
 open BB6.Agent48Box11E4Lift
 
 def e4ResidualMass (xs : List (Array Nat)) : Nat :=
-  (xs.map BB6.Agent48Box11.mass).sum
+  (xs.map BB6.Agent48Box11Lift.mass).sum
 
 #eval do
   let before := residualE4BaseAt4261
