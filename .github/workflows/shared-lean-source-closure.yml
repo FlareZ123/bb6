@@ -1159,6 +1159,7 @@ jobs:
             *ExtraB.lean) tags=(LA10LA LA10LE LA10RA LA10RF);;
             *ExtraC.lean) tags=(LA10LF LA11LA LA11RE);;
             *ExtraD.lean) tags=(LA11LB);;
+            *ExtraE.lean) tags=(LA11RA LA11RF);;
             *) exit 1;;
           esac
           for tag in "${tags[@]}"; do
@@ -2219,7 +2220,12 @@ jobs:
           fi
           if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55LA1Extra*.lean ]]; then
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
-            provenance+=(--provenance-input im-results/agent9-raw55-re/la1_extra_compact.json.gz.b64)
+            if [[ "$PROOF_ROOT" == *Raw55LA1ExtraE.lean ]]; then
+              provenance+=(--provenance-input im-results/agent9-raw55-re/la1_ra_rf.json.gz.b64)
+              provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LA11RACounter.lean)
+            else
+              provenance+=(--provenance-input im-results/agent9-raw55-re/la1_extra_compact.json.gz.b64)
+            fi
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent9-raw55-re/emit_long_last.py)
             provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
