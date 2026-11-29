@@ -61,9 +61,15 @@ def run(cmd: list[str], *, cwd: Path = REPO, env=None, log: Path | None = None) 
     if log is None:
         subprocess.run(cmd, cwd=cwd, env=env, check=True)
     else:
-        with log.open("w", encoding="utf-8") as stream:
-            subprocess.run(cmd, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
-        print(log.read_text(encoding="utf-8"), flush=True)
+        try:
+            with log.open("w", encoding="utf-8") as stream:
+                subprocess.run(cmd, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        except subprocess.CalledProcessError:
+            lines = log.read_text(encoding="utf-8").splitlines()
+            print("\\n".join(lines[-250:]), flush=True)
+            raise
+        lines = log.read_text(encoding="utf-8").splitlines()
+        print("\\n".join(lines[-120:]), flush=True)
 
 
 def main() -> int:
