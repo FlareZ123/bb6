@@ -1,6 +1,6 @@
-# Raw140 three-hole subparent: exact residual frontier and root integration obligation
+# Raw140 nine-hole root: source-accepted local refinement and remaining Cover frontier
 
-Agent15, 2026-11-28; scope correction 2026-11-29. **The 12-leaf three-hole subparent refinement is source accepted; the proposed direct global Canonical48 refinement is not validly routed.** The nine-hole Raw140 parent remains open.
+Agent15, 2026-11-28 onward; updated 2026-11-29. **The exact root-to-subparent composition is source-accepted.** It retains the authentic nine-hole root, replaces its 47 descendants of the accepted three-hole subparent by its 12 residuals, and leaves 767 outside cylinders: 779 conditional root obligations at weighted bound 10010. This is not a whole-parent Cover; Raw140 remains open.
 
 ## Parent and exact source-cut remainder
 
@@ -53,7 +53,7 @@ The retained canonical Raw140 literal in the [advisory global manifest](../agent
 
 The three-hole subparent above fixes six additional transitions. The historical draft [Raw140Canonical48.lean](Raw140Canonical48.lean) sets its p140 to the three-hole parent and attempts direct sameTable membership in the global roster; the proposed 37−1+12=48 direct replacement is unsupported. Preserve the draft for its local refinement ideas, but do not rerun it unchanged or claim that only twelve leaves remain in all Raw140.
 
-### Exact inclusion route (candidate original-source refinement)
+### Exact inclusion route (source-accepted root refinement)
 
 [Raw140RootSubparent.lean](Raw140RootSubparent.lean) now implements the
 correct local composition. The actual nine-hole root audit reaches the
@@ -81,19 +81,30 @@ witness; it never filters by a raw ID or assumes exact subparent membership.
 Its generic `graft_sound` composes any stronger root roster at bound
 B≥10010; `refined_cover_at` turns the 779 leaf Covers into a Cover of
 the **nine-hole** root. The selected/outside count, containment, root
-row, and quotient soundness are separate Lean theorems. Local RC2 checked
-the generic proof bodies against matching interface stubs; the finite census
-was reproduced from the original Lean tree. Original-source compilation
-of the new module is still required.
+row, and quotient soundness are separate Lean theorems.
+
+This exact module was source-accepted in [run 46265384361](https://github.com/FlareZ123/bb6/actions/runs/46265384361), pinned to repository source
+`d5391bb8ef413af805883228c3894b77c88e6186`. The job compiled 251 project
+modules from one root, including `Raw140ThreeHoleCut` and
+`Raw140RootSubparent`. The audit reports only
+`[propext, Classical.choice, Quot.sound]` (the two finite count theorems
+need only `[propext, Quot.sound]`); no `sorryAx` or `native_decide`
+appears. Artifact 15313427250 has SHA-256
+`98dd166281b03822e7a126d0adc0c8d0bf631ff8faa08564995ad96c76b6c4e0`.
+This is a source-accepted conditional root Cover, not an unconditional
+machine result.
 
 The [seven-source graft](../agent10-nov26-cryptids/Raw140SourceGraft.lean)
 and [685-leaf deep cut](../agent10-nov26-cryptids/Raw140RootDeep.lean) are
-separate candidate refinements. To combine them, apply the generic graft to
-their accepted complement and use the same existing inclusion-based filter
-against certified closed tables (including newly appended children). Do not
-add disjoint reduction counts without measuring overlap. The 779 count refers
-only to the 814-leaf root audit and is not claimed to supersede stronger
-candidate cuts or decrease Canonical37.
+independent root-level covers. The new
+[Raw140RootCombined.lean](Raw140RootCombined.lean) composes these with the
+accepted three-hole subparent using exact inclusion and source-table
+membership, then selects the candidate only when its computed list is
+strictly smaller than 685; otherwise it falls back to the deep cut. Thus its
+formal `refined_count_le_685` theorem never worsens the accepted frontier.
+The source-acceptance run for this three-way composition is pending; its
+exact candidate count must be taken from the Lean evaluation and kernel
+audit, not by adding the separate reductions.
 
 The existing manual workflow `agent10-nov26-weighted-leaves.yml` target
 `raw140-root-subparent` checks this source closure without re-running the
@@ -122,4 +133,4 @@ unfold `BState.prim`; fresh CI is pending.
 
 ## Verification status
 
-The earlier 12-leaf subparent source acceptance is recorded in [run 46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347) (source 569c27c5e373ac7d9f4deba72ec4100db29451d6, artifact 15260398094). The later combined gate `raw140-canonical48`, [run 46166732845](https://github.com/FlareZ123/bb6/actions/runs/46166732845), **failed** before theorem compilation because the project import FourHoleData had no indexed source. Fixing that setup issue does not establish the draft's global membership premise. The new exact-key and root-inclusion composition work remains intermediate pending its own source acceptance. No new global refinement count, unconditional whole-parent Cover, or BB(6) value follows.
+The 12-leaf three-hole subparent was source-accepted in [run 46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347) (source 569c27c5e373ac7d9f4deba72ec4100db29451d6, artifact 15260398094). The nine-hole root composition was then source-accepted in [run 46265384361](https://github.com/FlareZ123/bb6/actions/runs/46265384361): 251 modules, exact 47/767 census, 779 conditional obligations, and standard axioms. The historical `raw140-canonical48` run [46166732845](https://github.com/FlareZ123/bb6/actions/runs/46166732845) failed before theorem compilation at missing `FourHoleData`; independently, its proposed 37→48 replacement remains mathematically misrouted because it equates the three-hole subparent with the nine-hole root. The follow-on three-way composition is pending. No unconditional Raw140 Cover, Canonical37 decrement, or BB(6) value follows.

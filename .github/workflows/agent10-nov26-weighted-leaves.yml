@@ -150,7 +150,11 @@ jobs:
               python im-results/agent10-nov26-cryptids/generate_raw140_three_hole_cut.py "${cutargs[@]}"
               target=im-results/agent10-nov26-cryptids/Raw140ThreeHoleCut.lean
               if [[ "${{ inputs.audit }}" == "raw140-root-subparent" ]]; then
-                target=im-results/agent15-raw140-canonical37/Raw140RootSubparent.lean
+                # Compose the accepted subparent refinement with the independent
+                # 685-leaf deep cut and the seven exact source leaves. The Lean
+                # module chooses the smaller valid frontier, never exceeding 685.
+                python im-results/agent10-nov26-cryptids/generate_raw140_deep.py
+                target=im-results/agent15-raw140-canonical37/Raw140RootCombined.lean
               fi
               python tools/lean_compile_closure.py --workdir /tmp/raw140-three-hole-source --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean "$target" 2>&1 | tee /tmp/nov26-axioms/Raw140ThreeHoleCut.log
               if [[ "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" ]]; then
@@ -174,7 +178,14 @@ jobs:
                 for t in selected_count outside_count new_children_contained refined_count graft_sound refined_sound refined_root_entries refined_cover_at; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log "BB6.Agent15Raw140RootSubparent.$t"
                 done
+                for t in candidate_sound refined_count_le_685 refined_root_entries refined_sound refined_cover_at; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log "BB6.Agent15Raw140RootCombined.$t"
+                done
+                python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log BB6.Agent10Raw140.cover_after_deep
+                python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log BB6.Agent10Raw140Deep.matches_sound
                 cp im-results/agent15-raw140-canonical37/Raw140RootSubparent.lean /tmp/nov26-axioms/
+                cp im-results/agent15-raw140-canonical37/Raw140RootCombined.lean /tmp/nov26-axioms/
+                cp im-results/agent10-nov26-cryptids/raw140-deep-summary.json /tmp/nov26-axioms/
               fi
               if [[ "${{ inputs.audit }}" == "raw140-canonical37" ]]; then
                 python tools/lean_compile_closure.py --workdir /tmp/raw140-canonical37 --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean im-results/agent15-raw140-canonical37/Raw140Canonical37Refined.lean 2>&1 | tee /tmp/nov26-axioms/Raw140Canonical37Refined.log
