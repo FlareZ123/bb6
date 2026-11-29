@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Reconstruct and extract exact Raw56 E1=0LE open-table rows for 1RC/1RF triage.
+
+This is an inventory tool, not a proof. It compiles the pinned canonical cut
+program and authenticates the complete 26,493-row open list before extracting
+the selected frozen indices.
+"""
+from pathlib import Path
+import hashlib
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+CUT = ROOT / "im-results/agent7-raw49/cut.cpp"
+CUT_SHA256 = "88d5dfc4994f8bd203fe3f3def5ea90efda86037"
+PARENT = "1RB---_1RC---_0RD---_1LD1LE_---0LE_------"
+OPEN_SHA256 = "aba63f28439c707c3343fd4ff53f66717d5924b88b1aa8012947f6039e0da7ef"
+COUNT = 26493
+IDS = list(range(22923, 22937)) + [23828]
+
+
+def main() -> None:
+    out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("/tmp/raw56-1rf-triage")
+    out.mkdir(parents=True, exist_ok=True)
+    got_cut = hashlib.sha256(CUT.read_bytes()).hexdigest()
+    if got_cut != CUT_SHA256:
+        raise SystemExit(f"cut.cpp SHA256 mismatch: {got_cut}")
+    exe = out / "cut"
+    subprocess.run(["g++", "-std=c++20", "-O3", str(CUT), "-o", str(exe)], check=True)
+    prefix = out / "global-le"
+    subprocess.run([str(exe), PARENT, "1000", "32", "7", str(prefix)], check=True)
+    opened = prefix.with_suffix(".open")
+    digest = hashlib.sha256(opened.read_bytes()).hexdigest()
+    if digest != OPEN_SHA256:
+        raise SystemExit(f"canonical open-list SHA256 mismatch: {digest}")
+    rows = opened.read_text().splitlines()
+    if len(rows) != COUNT:
+        raise SystemExit(f"expected {COUNT} open rows, found {len(rows)}")
+    if any(i < 0 or i >= len(rows) for i in IDS):
+        raise SystemExit("selected frozen index outside canonical open list")
+
+    lines = [
+        "# Exact Raw56 E1=0LE inventory rows for 1RC/1RF follow-up",
+        "",
+        "**Status:** deterministic inventory extraction only; no halting or nonhalting claim.",
+        "",
+        f"- Canonical parent: `{PARENT}`",
+        f"- Open rows: {COUNT}",
+        f"- Open-list SHA-256: `{digest}`",
+        f"- Pinned cut.cpp SHA-256: `{got_cut}`",
+        "- Extracted frozen indices: " + ", ".join(map(str, IDS)),
+        "",
+        "| Frozen index | Exact partial table | B1 slot | E0/E1 slot |",
+        "|---:|---|---|---|",
+    ]
+    for i in IDS:
+        table = rows[i]
+        fields = table.split("_")
+        if len(fields) != 6:
+            raise SystemExit(f"malformed table at {i}: {table}")
+        lines.append(f"| {i} | `{table}` | `{fields[1][3:]}` | `{fields[4]}` |")
+    text = "\n".join(lines) + "\n"
+    (out / "triage.md").write_text(text)
+    print(f"OPEN_SHA256 {digest}")
+    for i in IDS:
+        print(f"{i} {rows[i]}")
+    print(f"TRIAGE_FILE {out / 'triage.md'}")
+
+
+if __name__ == "__main__":
+    main()
