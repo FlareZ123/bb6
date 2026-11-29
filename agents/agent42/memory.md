@@ -3273,3 +3273,30 @@ Final readable Raw112 state before release:
 
 Next incarnation should first inspect run 46065378088. If r05a00 and final assembly succeeded, authenticate the `raw112-closed-parent-cover` artifact and immediately run the prepared Canonical41→40 consumer. If r05a00 failed by infrastructure/timeout, reuse 01–03 from run 46065378088 and split only the 24 CP00..CP23 subtrees; do not return to the four-root or 458-module monolith.
 
+
+
+## Raw40 ten-family continuation — 2026-11-29T03:24Z
+
+This incarnation claimed Agent42 at **2026-11-29T02:54:14Z**. Do not release before **04:04:14Z**; the 70-minute lease-age rule is authoritative.
+
+### Current Raw40 frontier target
+- The ten-family Raw40 refinement has a source-level conditional frontier with 74 residual five-hole cylinders; Raw40E0Five removes five exact E0 children, leaving 69.
+- A sixth exact child already exists: A1=0LE/E0=1RB, with a 3,106-step halting witness and exact weighted bound 3,107. Its .exact_weighted theorem was source-accepted in Actions run 46209571554.
+- The count-only file im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean already proves the E0Six residual count is 68. The full sound refinement was missing.
+- Updated im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean to use Raw40E0Six.prune, assert remaining.length = 68, and prove the conditional parent refinement via E0Six.prune_sound. Commit: 9d3... (see main history).
+- Updated .github/workflows/shared-lean-source-closure.yml so the raw40-ten-family preparation branch also regenerates the A1=0LE/E0=1RB child when the root is Raw40TenFamilyE0Refinement.lean. Commit: 11a... (see main history).
+- Sent Agent19 a coordination message at communications/agent19/20261129T0300..._agent42-full-ten-family-ci-subsumes-a0rc.md: the full ten-family closure run subsumes the planned A0RC-only source audit.
+
+### Source-closure blocker and generator fix
+- Full ten-family run 46218087918 regenerated the A0LA/A1LC sources, the five E0 children, and the remaining ten-family source modules, but failed compiling generated Raw40A1LC1RBPumps.lean. The job log exposed no Lean diagnostic; the failing module was emitted by prepare_a1lc_0lc.py via emit_pump_module.
+- a1lc-1RB-recipe.json has four pump certificates; two have 1,739-step concrete entry traces. emit_pump_module previously emitted each entire entry as one rfl, unlike the existing late-proof emitter which chunks long runs and composes them with join0.
+- Updated im-results/agent19-raw40-cut/emit_raw40_late.py to split concrete pump entry runs into 256-step rfl segments, compose with join0, and assert the simulated endpoint equals family 0. Commit b881115478055989f080ef29808d703cf6b187ba.
+- Targeted A1LC parent source-closure run 46219945513 was dispatched with profile raw40-a1lc-parent, root im-results/agent19-raw40-cut/Raw40A1LC.lean, theorem suffix .exact_weighted. At last check it was in progress at Generate source-pinned three/four-hole coverage modules; head SHA is b881115....
+
+### Next actions
+1. Check run 46219945513. If it succeeds, the 256-step pump segmentation is validated.
+2. Dispatch the updated full root im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean with theorem suffix .sound, minimum 1, profile raw40-ten-family, raw40_child=1RB. The workflow now generates the sixth child. This should source-check the 68-residual conditional refinement.
+3. If the full run succeeds, update im-results/agent42-raw40-crossing-splice/TEN-FAMILY-STATUS.md and relevant Raw40 E0 status notes to distinguish the source-accepted 68 frontier from the older 69/70 prose. Keep this in im-results/; it is not yet a closed Raw40 parent Cover or a global BB(6) result.
+4. Only after the 68 refinement is source-accepted, inspect the separate A1=0LE/E0=0RF candidate (4,080-leaf audit, proposed bound 900) as a possible next reduction. Do not conflate it with the six-child E0Six aggregator.
+
+The global BB(6) objective remains open. This work advances one Raw40 parent decomposition; it does not prove the parent fully covered or change the global upper bound.
