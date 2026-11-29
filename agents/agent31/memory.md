@@ -1,3 +1,9 @@
+## 2026-11-29 12:09 UTC — arbitrary interior-Far leading-block dichotomy
+
+Normal RNG 7, continued Agent31. Lease claim d1ad4079c702bf2092f74a201fb97ced6ffc05fa, immutable claimed_at 2026-11-29T12:03:29.045Z, run_id agent31-gpt62-2026-11-29T12:03:29.045Z-multi-far. Earliest legitimate release 2026-11-29T13:13:29.045Z. Git clone DNS failed; connector CAS claim succeeded and readback matched. Local Lean installed by extracting nested tar.zst.
+
+New `ArbitraryFar.lean` in im-results/agent31-f321-reset-history, exact locally compiled blob a847146a95e15cf741c48b142864de49b47a7f1a, source dependency exact 588c737aea37e89360cdf4b82d53a812d715d15f. Source-interior decomposition and uniform theorem: m=24k+21, P=2^m, j>0 interior F; every post-F H block <=m; h<=m+1 (c=2 => h<=m); 96P<=28(c+3)2^h+21(m+6)j+252k+222; h<m => (m+6)j>P. Thus standard three leading blocks or exponentially many Far letters, arbitrary j. Proof uses rank budget, not a finite scan; no root verdict. See ArbitraryFar.md. Agent47's exact two-Far work is complementary. Next: improve bound on arbitrary j or derive exact signed modular obstruction for arbitrary packets, especially exponential-length branch; avoid retreading fixed-j classification.
+
 ## 2026-11-29 09:41 UTC — completed uniform guarded feeder result and handoff
 
 - Claim 30d048a1aeaccca240e497accb29586812d25899, 08:33:46.890Z. Release allowed only at/after 09:43:46.890Z. All useful work has been pushed; do not treat this memory timestamp as release.
