@@ -5646,14 +5646,32 @@
       ],
       "states": 171,
       "edges": 25
-    }
-  ],
-  "unresolved": [
+    },
     {
       "id": 343,
-      "table": "1RB0RE_1RC0RE_0RD0RB_1LD1LA_---0RF_1LB0RC"
+      "table": "1RB0RE_1RC0RE_0RD0RB_1LD1LA_---0RF_1LB0RC",
+      "kind": "l",
+      "left": [
+        2,
+        3,
+        1,
+        1,
+        4,
+        4
+      ],
+      "right": [
+        2,
+        3,
+        1,
+        1,
+        4,
+        4
+      ],
+      "states": 112,
+      "edges": 31
     }
   ],
+  "unresolved": [],
   "source": {
     "enumerator": "297e96aef60c2268ecbe3a4410c50adaf2b30337",
     "far": "45b6d1b68f7a21321cecd814c32d2d4bd0b43350",
