@@ -19,12 +19,19 @@ const growth=new Map([
  [[21,12,22,18,11,8,16,23,14,19,3,0].join(','),'growth1'],
  [[21,12,22,0,11,8,16,23,18,19,4,2].join(','),'growth33']
 ]);
+for(const [s,e,f] of [[false,6,7],[true,7,6]]){
+ for(const [v,c] of [['lc',4],['oneLC',16],['oneRD',23]]){
+  const p=[21,14,22,e,11,8,16,23,c,7,15,0];
+  if(s){p[8]=15;p[9]=0;p[10]=c;p[11]=6;}
+  growth.set(key(p),['m14',v,s]);
+ }
+}
 const fixedSide=new Map([[[21,12,22,3,11,8,16,23,19,14,6,0].join(','),[73,304,true,-2]]]);
 const certs=new Map();
 let pending=[];
 for(const [i,p] of b.rows.entries()){
  const k=key(p);
- if(growth.has(k))certs.set(i,[growth.get(k)]);
+ if(growth.has(k))certs.set(i,Array.isArray(growth.get(k))?growth.get(k):[growth.get(k)]);
  else if(fixedSide.has(k))certs.set(i,['side',...fixedSide.get(k)]);
  else pending.push({i,p});
 }
@@ -51,17 +58,20 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan`;
 const write=(name,s)=>writeFileSync(join(out,name+'.lean'),s+'\n');
 write(stem+'Core',`import Raw34CompactPlan
 import Raw34D1RDC1RAGrowth
+import Raw34D1RDC1RAM14
 ${pre}
 namespace ${ns}
 inductive ExtraCert where
   | base (c : CompactCert)
   | growth1
   | growth33
+  | m14 (v : BB6.Agent23Raw34C1RA.M14.Variant) (s : Bool)
 
 def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
   | .base c => compactCheck B p c
   | .growth1 => sameTable p BB6.Agent23Raw34C1RA.M1.p
   | .growth33 => sameTable p BB6.Agent23Raw34C1RA.M33.p
+  | .m14 v s => sameTable p (BB6.Agent23Raw34C1RA.M14.p v s)
 
 theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     (h : extraCheck B p c = true) : Cover (WeightedBound B) p := by
@@ -77,6 +87,11 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     rw [he]
     exact .leaf _ (fun m hm => weighted_of_never B m
       (BB6.Agent23Raw34C1RA.M33.never m hm))
+  | m14 v s =>
+    have he : p = BB6.Agent23Raw34C1RA.M14.p v s := sameTable_sound _ _ h
+    rw [he]
+    exact .leaf _ (fun m hm => weighted_of_never B m
+      (BB6.Agent23Raw34C1RA.M14.never v s m hm))
 #print axioms extraSound
 end ${ns}`);
 const arr=JSON.stringify,slot=s=>`(${s>>1},${!!(s&1)})`,base=c=>`.leaf (.base (${c}))`;
@@ -88,6 +103,7 @@ function emit([k,...a]){
   case 'closed':return base(`.basic (.closed ${a[0]} ${arr(a[1])})`);
   case 'last':return base(`.last ${slot(a[0])} ${a[1]}`);
   case 'far':{const c=a[0];return base(`.far ${c.d} ${c.reflect} ⟨0,${arr(c.dfa)},${arr(c.m0)},${arr(c.m1)},${c.z}⟩`);}
+  case 'm14':return `.leaf (.m14 .${a[0]} ${a[1]})`;
   case 'growth1':case 'growth33':return `.leaf .${k}`;
   default:throw Error(k);
  }
