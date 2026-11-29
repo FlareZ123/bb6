@@ -178,7 +178,7 @@ theorem refined (m : Machine)
     · exact Or.inr ⟨e, List.mem_filter.mpr ⟨he, by simp [hmatch]⟩, hq⟩
 
 theorem residual_mass_identity :
-    235 * 25^5 + 390 * 25^5 = 25^7 := by norm_num
+    235 * 25^5 + 390 * 25^5 = 25^7 := by decide
 
 #print axioms remaining_count
 #print axioms ra_branch_match_count
