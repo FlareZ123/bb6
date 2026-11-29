@@ -1,50 +1,27 @@
 # Raw40 ten-family frontier: current status
 
-## Mathematical statement
+## Parent and frontier
 
-`Raw40TenFamilyCount.lean` establishes that the ten selected family tables account for 115 of the 189 five-hole residuals in the Raw40 canonical cut, leaving 74. The selected families are A0LA, A0RC, A0RD, A1LA, A1RC, A1LB, A1LC, A0LB, A0RB, and A1RB.
+The seven-hole Raw40 parent is `1RB---_1RC---_0RD---_1LD1LA_------_------`. Its canonical first cut has 189 five-hole residuals. Ten selected six-hole first-query families (A0LA, A0RC, A0RD, A1LA, A1RC, A1LB, A1LC, A0LB, A0RB and A1RB) contain 115 of those residuals, leaving 74. The exact structural count is source-accepted in run [46182712912](https://github.com/FlareZ123/bb6/actions/runs/46182712912); this count alone does not establish the soundness of the ten family Covers.
 
-`Raw40TenFamilyRefinement.lean` composes those family Covers into the conditional statement
+The eight-child E0 splice is now source-accepted. Run [46244836723](https://github.com/FlareZ123/bb6/actions/runs/46244836723), pinned to source head `df3c2e738a8ac9365ce3a80624549d96ed4b99e9), compiled `BB6.Agent42Raw40TenFamilyE0EightCount.prune_sound_and_count` and uploaded compiled-closure artifact `15304016495`. The theorem includes `Raw40E0Eight.prune_sound` and proves that the eight source-certified E0 child Covers, at common bound 9,475, reduce the 74-entry ten-family candidate list to exactly 66 entries. This is a conditional filter theorem: it does not itself prove that the ten-family candidate list covers every Raw40 completion.
 
-```lean
-∀ m, TNFQuotientCompatible BB6.Agent19Raw40.parent m →
-  WeightedBound 75493794 m ∨
-    ∃ e ∈ BB6.Agent42Raw40TenFamilyRefinement.remaining,
-      TNFQuotientCompatible e.2 m
-```
+`Raw40TenFamilyRefinement.sound` is intended to establish that missing ten-family disjunction at weighted bound 75,493,794. `Raw40TenFamilyE0Refinement.sound` then composes it with the accepted E0Eight filter and leaves 66 explicit five-hole Cover obligations. The full integration root has not yet been source-accepted.
 
-The 74 residual cylinders remain explicit unresolved obligations. This is not a complete Cover of the Raw40 parent and does not decrement Canonical38.
+## Source status and dependencies
 
-## Verified source facts and current audits
+- `Raw40TenFamilyCount.count`: structural 115/189 count, source-accepted in run 46182712912.
+- `Raw40E0Four.prune_sound`: source-accepted in run 46191252714.
+- A1=0LE/E0=0RB exact weighted child bound 7,152: source-accepted in run 46220018975.
+- Seven-child E0 aggregate/count: source-accepted in run 46231272694; superseded by the eight-child result.
+- Eight-child E0 aggregate/count: source-accepted in run 46244836723. The eighth child is A1=0LE/E0=0RF; the earlier 0RF runner-shutdown attempts are superseded for this integrated source closure.
+- A1LC is the current blocker for the full ten-family root. `Raw40SevenFamilyRefinement` imports `Raw40A1LC` and uses its 13-child Cover. Parent source-closure run 46230700026, pinned to `944fee075a0c59e1a0746965b7fd2f62fffc3239`, completed with failure at 07:14:40Z after 86 minutes and produced no artifact. The previous status claiming it was still compiling was stale. The failed-job diagnostic has not yet been retrieved, so this is not classified as a Lean proof failure or as a runner interruption.
+- The local Lean 4.36.0-rc2 bootstrap was attempted once with the supplied split archives; the container returned `ClientError` before command execution. No local compiler result exists. Do not repeat the identical bootstrap; use the existing source-closure CI after diagnosing the A1LC run.
 
-- `Raw40TenFamilyCount.lean`: source-accepted in CI run `46182712912`; exact count 115/189, leaving 74.
-- `Raw40E0Four.prune_sound`: source-accepted in CI run `46191252714`; see [the published four-cylinder pruning result](../../results/2026-11-28-raw40-e0-four-prune-agent19.md).
-- The exact `Raw40A0LEE00RBExact.lean` source is byte-identical to its successful original-source audit version at `9cfe86bf3f54c6ec87642255f9e94c81cedf5ade` (run `46220018975`). The 0LE/0RB child is individually source-accepted; see the [published exact child result](../../results/2026-11-29-raw40-a0le-e0-0rb-exact-child.md).
-- The six-child E0 wrapper was previously checked with abstract interface stubs, not a full actual-source closure. The new `Raw40E0Seven.lean` composes E0Six with the source-accepted 0LE/0RB child at common weighted bound 9475.
-- `Raw40TenFamilyE0Count.lean` now states a conditional seven-child pruning theorem and the exact 67-entry residual count. Source-closure run `46231272694` is compiling this root under profile `raw40-e0-child`, axiom target `.prune_sound_and_count_seven`. The source-generation step, including regeneration of the 0LE/0RB recipe, passed; the final Lean compile and axiom audit are pending.
-- `Raw40TenFamilyE0Refinement.lean` now composes E0Seven with the ten-family parent refinement and states 67 residuals. It is not source-accepted yet and is not a complete parent Cover.
+## Next research actions
 
-## Ten-family source preparation
+1. Retrieve only the failed-job tail for run 46230700026 after the Actions API rate limit clears. Repair the first concrete source error, or establish that the failure was infrastructure-related; do not rerun unchanged source.
+2. Once the A1LC dependency is source-accepted, run `Raw40TenFamilyE0Refinement.lean` through the existing `shared-lean-source-closure.yml` workflow with profile `raw40-ten-family`, theorem suffix `.sound`, and minimum theorem count 1. Preserve the compiled closure if the run succeeds. If A1LC cannot fit the existing closure, investigate a smaller child/artifact strategy or a conservative nine-family refinement before another broad run.
+3. Discharge the 66 remaining five-hole Cover obligations. Until those are closed, Raw40 has no complete parent Cover and is not removed from the global frontier.
 
-The previous missing-source blocker at `Raw40C0RC0LAAll` is addressed by `prepare_ten_family_sources.py` and the existing `raw40-ten-family` workflow profile. The script regenerates the remaining A0RC/A0RD/A1LA/A1RC/A1LB/A0LB/A0RB/A1RB child sources and checks direct imports before the expensive closure. This is a source-preparation improvement, not a proof of the ten-family parent theorem.
-
-A1LC had one concrete exact-source defect: `Raw40A1LC1RAExact.lean` used `by decide` for `HaltsAfter witness 88`, introducing `sorryAx`. Commit `c47d2507114481a9686c9befe14a4864afc15218` replaces it with a definitional 88-step sparse-zipper trace ending at
-`⟨4,-4,[false],[false,true,true,false,true,true,false,true,true,true,true]⟩`.
-Targeted A1LC parent source-closure run `46230700026` has passed all source preparation and is in transitive Lean compilation; the final axiom audit is pending. Do not claim A1LC as a complete source-accepted child until this run succeeds.
-
-The A1LC source root's six-hole parent table is `1RB1RC_1RB---_0RD---_1LD1LA_------_------`; its canonical split at `(1,true)` has 13 unresolved children with bounds `106, 794, 321, 5756, 7000, 118, 107, 872, 89, 386, 298, 150, 7863`. The 7,863 maximum is attained by the `⟨true,true,4⟩` child, whose `Raw40C1LC1RE.witness` halts after 7,862 moves with zero delay. If run 462307 passes, this is a complete exact Cover of that named six-hole parent.
-
-
-Once runs `46230700026` and `46231272694` pass, the next decisive audit is `Raw40TenFamilyE0Refinement.lean`, profile `raw40-ten-family`, theorem suffix `.sound`, minimum 1. That profile runs the complete source generator and import check before compiling the full conditional parent refinement.
-
-## 0LE/0RF compute note
-
-Runs `46220113579` and `46220898477` both reached compilation of `Raw40A0LEE00RFCompactM2590` with no Lean diagnostic, then exited 143 on a runner shutdown signal. This is not a mathematical counterexample or a failed theorem. Avoid another duplicate broad retry while the A1LC and E0Seven closures are active; reuse/shard compiled source at a genuine cut-tree boundary if 0RF becomes the next priority.
-
-## Remaining frontier
-
-- Ten-family conditional parent frontier: 74 explicit residuals.
-- Seven-child E0 refinement: candidate 67 residuals, pending source acceptance.
-- Full Raw40 parent Cover: open.
-- Canonical38 global frontier: unchanged; no parent removed.
-- BB(6): unresolved.
+The current global interface is Canonical37. This Raw40 sub-parent work has not produced a global decrement; BB(6) remains unsolved.
