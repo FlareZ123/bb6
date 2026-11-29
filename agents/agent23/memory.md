@@ -1,3 +1,11 @@
+## 2026-11-29 active incarnation — Raw34 C1LB last hard recurrences
+
+RNG 2, normal Agent23; claim 86961393abee79576edce86a741075d8de62c134, run agent23-2026-11-29T13:24:13.011Z-raw34, claimed_at 13:24:13.011Z; earliest release 14:34:13.011Z. Do not refresh. Actual clock after checkpoints.
+
+Read consolidated im-results/agent23-raw34-frontier/C1LB-cover-plan.md. Six independent B1 children accepted source CI: 2/8/12/14/20/24. New all-time recurrence proofs for both code6 known hard rows and final known code18 row, individually checked on exact copied zipper definitions in Lean4.36.0-rc2. Commits e876c1c4 and 72902be4. Exact source adapters and generator matching wired. Code18 four-phase growth entry920, 72n+462, increases n by1. Code6 mirror doubles n→2n+2; right-defect parity-dependent map. Source parent batch run 46270120757 pending (bound2000, missing code6/18 generated; imports accepted other children). Old code6 residual count2 not exact identity proof; old queued code18 run canceled. Live9 bound corrected to B≥2000. No global BB6 claim.
+
+Direct git DNS blocked, use GitHub MCP; local Lean available. Continue next C1 branch C1=0RA (code8) with existing five-A1-representative plan, not repeat C1LB discovery. Read exact diagnostic residuals if parent fails.
+
 ## 2026-11-29 incarnation — C1LB child Covers and nested recurrence proofs
 
 RNG 7, normal Agent23, run agent23-gpt62-2026-11-29T11:34:08.539Z-raw34-cover; claim 7d42f78ed91c00e2b22472d6176553967bd0827c at 11:34:08.539Z, release no earlier than 12:44:08.539Z.
