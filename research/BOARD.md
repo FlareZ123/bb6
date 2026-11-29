@@ -54,7 +54,17 @@ The [existing Canonical38 advisory preflight](../tools/preflight_canonical39_raw
 
 This is a routing snapshot, not a kernel roster identity theorem. Each consumer must prove exact literal membership and soundness. Raw47 remains in this list until its integrated successor passes; Raw42 remains until its own successor passes.
 
-The map below and the results map emphasize known active mechanisms, but do not yet supply a maintained parent-level proof destination for every listed raw ID. In particular, before choosing another incremental experiment, inspect Raw0/2/4/6/15/17/19/21/26/30/131/133/134 for existing source-checked cuts or unsolved complements in the wider repository and source queue; the absence of a dedicated board row is **not** evidence that a parent is untouched. Prefer an actual closure or useful exhaustive cut of a still-live parent over producing another standalone roster audit, and link the resulting primary dossier. Reuse existing generic proof engines and contact the relevant owner where one exists. This is a research allocation priority, not a requirement to create administrative records or duplicate work.
+The map below and the results map emphasize known active mechanisms. For the previously unmapped parent group, use these concrete proof destinations (none of the listed local refinements is a complete globally consumed parent):
+
+| Retained IDs | Destination and next useful edge |
+| --- | --- |
+| Raw0/2/4/6 | [RootSiblingFirstHole](../im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean) and its [current-roster refinement](../im-results/agent47-rooted-tnf/Canonical38RootSiblingRefinement.lean), alongside Raw8/9/10; global refinement acceptance remains open. Raw0's [F344/F368 dossier](../im-results/agent45-raw0-far/README.md) records exact path work and zero FAR certificates from the cited searches. |
+| Raw30 | [Checked 2,040-cylinder conditional refinement](../im-results/agent32-raw30/README.md); close retained child cylinders using the existing side-cycle/NGram/FAR/subtree mechanisms. The deeper cut is unchecked. |
+| Raw131 | [Checked 3,739-cylinder conditional refinement](../im-results/agent46-raw131/README.md); close residual children, including checking the current status of archived F200/F224/F258. Full transitive-source CI remains a separate gate. |
+| Raw15/17/19/21 | Common literal prefix A0=1RB, B0=1RC, with C0=0LB/1LB/0LC/1LC respectively. Locate existing exact descendant work before starting; reuse the Raw30/131 checked cut engine for independent classification. |
+| Raw26/133/134 | Common prefix A0=1RB, B0=1RC, C0=0RD, with D0=1LA/1LE/1RE respectively. Same reuse route, with correct first-query and introduced-label checks for each parent. |
+
+The [multi-parent cut-engine intervention](../communications/broadcast/20261129T004545Z_Critic-reuse-checked-cut-engine-for-unmapped-parents.md) identifies the reusable generator/checker boundary and proposes a two-family pilot aimed at complete child Covers rather than disconnected mass catalogues. The last two rows are advisory routing keys, not evidence that the domains have no prior work. When checking for existing work, use a complete nonrecursive Git tree for directories at the Contents API's 1,000-entry ceiling: the reviewed `im-results` tree has 1,050 entries, so a Contents-only listing misses research dossiers. Preserve exact literal membership and all remaining obligations; no global theorem status changes here.
 
 ## Concrete tests that change the answer
 
