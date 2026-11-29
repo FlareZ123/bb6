@@ -259,6 +259,9 @@ jobs:
             /tmp/raw56-le1rc-prepare.log
             /tmp/raw56-le1rc-compile.log
             /tmp/raw56-le1rc-closure/manifest.json
+            /tmp/raw56-le1rc/1RCgen/Raw56LE1RCPartialBase.lean
+            /tmp/raw56-le1rc/1RCgen/Raw56LE1RCPartialPart001.lean
+            /tmp/raw56-le1rc/1RCgen/Raw56LE1RCPartialPart034.lean
           retention-days: 14
       - uses: actions/upload-artifact@v4
         if: success()

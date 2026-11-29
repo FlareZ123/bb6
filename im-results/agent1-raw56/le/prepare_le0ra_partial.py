@@ -209,7 +209,8 @@ open BB6.Agent48PrefixAudit BB6.Agent47PartialAudit BB6.Agent19CanonicalPartial 
             for i,k in enumerate(kids))+'])'
 
     def cases(self):
-        return '''  rcases m with ⟨w,r,q⟩
+        return '''  cases m
+  rename_i w r q
   have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
   all_goals cases w <;> cases r
