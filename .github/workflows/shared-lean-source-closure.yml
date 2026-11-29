@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay"]
+        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -1587,6 +1587,12 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
+            overrides+=(--source-root im-results/agent29-raw36)
+            overrides+=(--source-root im-results/agent31-three-hole-tnf)
+            provenance+=(--provenance-input im-results/agent29-raw36/ClosedGrowth.lean)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/SweepPumping.lean)
+          fi
           if [[ "$PREPARATION_PROFILE" == "raw133-one-rf-macro" ]]; then
             python im-results/agent1-multiparent-cut/generate_raw133_one_rf_macro.py /tmp/raw133-one-rf-macro
             overrides+=(--source-root /tmp/raw133-one-rf-macro)
