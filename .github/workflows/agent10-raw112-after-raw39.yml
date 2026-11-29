@@ -75,13 +75,54 @@ on:
         required: false
         type: string
         default: ''
+      inspect_inventory_run_id:
+        description: 'Inspect the source-graph report from a prior Canonical37 producer run without rerunning proof work'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  inspect_canonical37_inventory:
+    if: ${{ inputs.inspect_inventory_run_id != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download prior Canonical37 source-graph report
+        uses: actions/download-artifact@v4
+        with:
+          name: canonical38-raw39-raw112-accepted-delta
+          run-id: ${{ inputs.inspect_inventory_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/canonical37-inventory
+      - name: Print exact source-graph blockers
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          matches = sorted(Path("/tmp/canonical37-inventory").rglob("canonical37-source-inventory.json"))
+          if len(matches) != 1:
+              raise SystemExit(f"expected one source inventory, found {len(matches)}: {matches}")
+          report = json.loads(matches[0].read_text(encoding="utf-8"))
+          summary = {
+              "status": report.get("status"),
+              "root_module": report.get("root_module"),
+              "resolved_module_count": report.get("resolved_module_count"),
+              "import_edge_count": report.get("import_edge_count"),
+              "missing_count": len(report.get("missing", [])),
+              "ambiguous_count": len(report.get("ambiguous", [])),
+              "cycle_count": len(report.get("cycles", [])),
+              "missing": report.get("missing", []),
+              "ambiguous": report.get("ambiguous", []),
+              "cycles": report.get("cycles", []),
+          }
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          PY
+
   consume:
+    if: ${{ inputs.inspect_inventory_run_id == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
