@@ -9027,6 +9027,8 @@ jobs:
           run-id: '46086104902'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46086104902
+      - name: Reconstruct hash-pinned Agent13 coverage sources
+        run: python im-results/agent13-coverage/unpack.py
       - name: Compose and kernel-check the nine-child partial parent
         run: |
           set -euo pipefail
