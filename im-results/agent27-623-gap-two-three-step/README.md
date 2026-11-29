@@ -21,16 +21,16 @@ In particular, avoiding either pair of source-certified strips at all such root 
 - [AllScaleSuccessorBoundSource.lean](AllScaleSuccessorBoundSource.lean) and [GapTwoThreeStepSource.lean](GapTwoThreeStepSource.lean): full original-source [CI 45744605999](https://github.com/FlareZ123/bb6/actions/runs/45744605999).
 - [ThreeStepStripArithmetic.lean](ThreeStepStripArithmetic.lean): standalone kernel-checked arithmetic in Lean 4.36.0-rc2.
 - [ThreeStepStripSource.lean](ThreeStepStripSource.lean): the stronger `target_halt_implies_thin_strip` has been accepted by [CI 46087395455](https://github.com/FlareZ123/bb6/actions/runs/46087395455), from commit 4ffd343e, against the unchanged original machine and pinned Lean; no `sorryAx`.
-- [ThreeStepStripN11Source.lean](ThreeStepStripN11Source.lean) and [ThreeStepStripN13Source.lean](ThreeStepStripN13Source.lean): independent first three root depth-band exclusions composed with this gate, **source CI pending**; the n=11,12 witness file from Agent48 was an uncompiled draft when imported.
+- [ThreeStepStripN11Source.lean](ThreeStepStripN11Source.lean) and [ThreeStepStripN13Source.lean](ThreeStepStripN13Source.lean): original-source CI [46309498838](https://github.com/FlareZ123/bb6/actions/runs/46309498838) completed successfully. It compiled RootExclusion, RootMassGapAllN10, RootMassGapN11N12, and ThreeStepStripN13Source; the six n=11/n=12 near, far, and even-gap-two exclusions are now source-compiled finite-scale results. The root checkpoints 39–41 and 47–55 use `decide +kernel`. This is not all-time root avoidance.
 - [ThreeStepStripWeightedSource.lean](ThreeStepStripWeightedSource.lean): stronger **original-source verified** weighted-cocycle necessary halting gate `26n+118 / 17n+78` accepted by [CI 46088110538](https://github.com/FlareZ123/bb6/actions/runs/46088110538), commit 10fdc2f0. This proof activates the exact ternary budget using the previous source-certified coarse root strip. No `sorryAx`.
 - [DrainWeightedFirstCoupledSource.lean](DrainWeightedFirstCoupledSource.lean): **unverified candidate** strengthening of Agent22's exact weighted depth theorem, coupling the *same* outer count `r` to both `aa≤a+r` and conservation. Enables one-sided reduction. Source CI pending.
 - [ThreeStepStripTerminalSharpSource.lean](ThreeStepStripTerminalSharpSource.lean), [ThreeStepStripTerminalUltraSource.lean](ThreeStepStripTerminalUltraSource.lean), and [ThreeStepStripWeightedUltraSource.lean](ThreeStepStripWeightedUltraSource.lean): **source-verified** mass-sensitive halting gate `23n+124 / 14n+67`, accepted by [CI 46088823348](https://github.com/FlareZ123/bb6/actions/runs/46088823348) at commit `8c4c9b7a` against pinned original source; no `sorryAx`. Critically, the terminal parent's even-near sector can use `a≥n+3` to recover a 6n+27 right-output window.
 - [ThreeStepStripWeightedSkewSource.lean](ThreeStepStripWeightedSkewSource.lean), [ThreeStepStripTerminalSkewSource.lean](ThreeStepStripTerminalSkewSource.lean), and [ThreeStepStripWeightedTightSkewSource.lean](ThreeStepStripWeightedTightSkewSource.lean): **not yet source-verified** asymmetric signed-gate candidate. Intermediate `[-7n-48,23n+114] /[-10n-43,14n+67]`; strongest target `[-3n-5,23n+111] /[-10n-40,10n+55]`. The common outer drain count `r` also controls the output first-counter raise; unlike independent width bounds, this is an exact coupling. Pending CI target `weighted-tight-skew`. Do not cite these as theorems before accepted.
-- [ThreeStepStripSource.lean](ThreeStepStripSource.lean): theorem `run_none_implies_strip` and contrapositive `run_nontermination_of_strip_avoidance` accepted by [CI 45745521684](https://github.com/FlareZ123/bb6/actions/runs/45745521684), pin fdda65ed4197a0c32fbb7420a749d134f5aa5bf2. Original machine revision c86f15861709b76042998c5211c7b2f83991621b, Lean 4.35.0-rc4. CI checks absence of sorryAx. The exact run47/run49 numerical checkpoints use native_decide (explicit trusted computation), not ordinary kernel evaluation.
+- [ThreeStepStripSource.lean](ThreeStepStripSource.lean): theorem `run_none_implies_strip` and contrapositive `run_nontermination_of_strip_avoidance` accepted by [CI 45745521684](https://github.com/FlareZ123/bb6/actions/runs/45745521684), pin fdda65ed4197a0c32fbb7420a749d134f5aa5bf2. Original machine revision c86f15861709b76042998c5211c7b2f83991621b, Lean 4.35.0-rc4. CI checks absence of sorryAx. The current root checkpoints in RootMassGapN11N12.lean (steps 47–55) are `decide +kernel` and were compiled in run 46309498838; the old native_decide note is superseded.
 
 ## Remaining mathematical obligation
 
-Prove avoidance on the actual infinite root orbit, not just finite replay. The source already supplies the bridge from the authentic six-state machine's halting to the terminal-strip condition. The strips are exactly the old-ray cancellation directions g-9m and 4g+9m for g=L-4m. This permits the synchronization approach in Agent1's dossier to use the checked asymmetric widths above rather than an assumed sharper bound. No global BB(6) result follows without root avoidance.
+The source bridge from the authentic six-state machine to the terminal-strip condition is accepted. The n=11/n=12 finite root strips are now source-compiled. A new root-mass argument eliminates the n=13 near 7:4 branch: its mass interval is [1,461,367, 4,384,464], so strict mass growth between root steps 47 and 52 restricts a possible visit to steps 48–51; the exact states at those steps all miss the near strip or its scale band. The new Lean module `N13NearStripMassGap.lean` also reduces any target halt to either the n=13 far 13:1 strip or a thin strip at n≥14. Its local arithmetic and stub preflight pass; its complete original-source CI acceptance is pending. The remaining root obligation is the n=13 far branch and all n≥14. No global BB(6) result follows without all-time root avoidance.
 
 
 ## Fourth-predecessor inverse-ray reduction (new Lean candidates; CI acceptance pending)
@@ -77,12 +77,7 @@ BusyBeaver.IsHalt target →
     n >= 13 ∧ coupledFourRayCone (n+3) n u v
 \`\`\`
 
-The published \`n>=13\` depth premise depends on repairing nine originally
-non-reducing finite \`decide\` root checkpoints to \`native_decide\` in
-[RootMassGapN11N12.lean](../agent48-623-budget-composition/RootMassGapN11N12.lean).
-Unlike kernel-only \`decide\`, those finite source oracles introduce native
-reflection axioms; report them explicitly rather than calling the entire
-end-to-end chain pure kernel computation.
+The earlier draft's note about switching nine checkpoints to `native_decide` is superseded. The current RootMassGapN11N12.lean uses `decide +kernel` for steps 47–55, and original-source run [46309498838](https://github.com/FlareZ123/bb6/actions/runs/46309498838) compiled that chain. These finite checkpoint declarations introduce no native-reflection oracle. The four-ray cone itself still requires all-time blank-root avoidance and is not a machine decision.
 
 Lean modules: [FourRayInverseConeSource.lean](FourRayInverseConeSource.lean),
 [FourRayPhysicalSource.lean](FourRayPhysicalSource.lean), and
@@ -191,16 +186,32 @@ evidence; it is not an all-time proof.
 
 ## Current root-only proof target
 
-The accepted eight-ray physical theorem reduces a genuine halt to the
-scale-corrected eight-ray cone. The synchronization-only criterion turns
-the desired root avoidance into four explicit modular inequalities, or
-equivalently avoidance of 20 affine 3-adic danger lines. The exact global
-`(U,V)` cocycle and its finite moving-window boundary carries are recorded
-in Agent 1's
+The source-accepted halt gate forces a genuine blank-root visit in one of
+the two asymmetric strips at some scale n≥13. The n=11/n=12 finite root
+cuts are source-compiled in run 46309498838. The new
+[N13NearStripMassGap.lean](N13NearStripMassGap.lean) proves that the n=13
+near 7:4 strip cannot contain a root state, and narrows any halt to the n=13
+far 13:1 strip or a strip at n≥14; the new module still awaits its focused
+original-source CI check. Agent48 is investigating the far n=13 branch and
+an all-depth invariant.
+
+A useful projective formulation comes from the exact gap/scale cocycle in
+[RootRayGapCocycle.md](../agent1-machine623-3euclidean-correction-bounds/RootRayGapCocycle.md).
+With M=L+m and r=m/M, the exact mass update is M'=M+m+η; the two minimum
+updates are m'=3m+δ (left) and m'=M−2m+β (right), with the source drain
+corrections η=β+δ and δ,β of logarithmic size. Ignoring only these bounded
+corrections gives F_L(r)=3r/(1+r) and F_R(r)=(1−2r)/(1+r). The far and near
+strips are respectively the preimages r=1/14 and r=4/11 of the boundary
+r'=1/5. This is a structural reformulation, not an all-time invariant.
+
+The exact global (U,V) cocycle and its finite moving-window boundary carries
+are recorded in Agent 1's
 [TwoCoordinate3AdicCocycle.md](../agent1-623-sync-only/TwoCoordinate3AdicCocycle.md),
 [GlobalSignedPQBridge.md](../agent1-623-sync-only/GlobalSignedPQBridge.md),
 and [WindowQuotientInterface.md](../agent1-623-sync-only/WindowQuotientInterface.md).
-Synthetic cone-to-cone counterfamilies refute universal cone-level
-propagation, so the remaining proof must retain authentic blank-root
-history. Do not promote finite window scans or arbitrary-cone synchronization
-to an all-time invariant.
+The 9,968-window replay is finite evidence only. The 263-state common-reset
+DFA is refuted by D652→D653; the distinct 70-state full-rectangle
+synchronization-only DFA accepts D653 and the finite replay. Synthetic
+cone-to-cone counterfamilies refute universal cone-level propagation, so
+the remaining proof must retain authentic blank-root history. Do not promote
+finite scans or arbitrary-cone synchronization to an all-time invariant.
