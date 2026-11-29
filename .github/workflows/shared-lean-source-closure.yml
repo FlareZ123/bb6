@@ -97,7 +97,7 @@ permissions:
 jobs:
   source-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: ${{ startsWith(inputs.preparation_profile, 'raw36-d112') && 360 || 120 }}
     steps:
       - uses: actions/checkout@v4
       - name: Download accepted B1=0LA parent closure for B1=0RA join
