@@ -77,7 +77,7 @@ theorem raw139_p0_from_47_native (B : Nat) (hb : 187672026 ≤ B)
     (hC1ZeroLA : Cover (WeightedBound 266) BB6.Agent14Raw139NormalizedPostTwelve51.c1ZeroLA)
     (hC1ZeroLC : Cover (WeightedBound 321) BB6.Agent14Raw139NormalizedPostTwelve50.c1ZeroLC)
     (hOneLA : Cover (WeightedBound 881057) BB6.Agent14Raw139NormalizedPostTwelve49.e0OneLA)
-    (hE0ZeroLC : Cover (WeightedBound 80377) e0ZeroLC)
+    (hE0ZeroLC : Cover (WeightedBound 80377) BB6.Agent14Raw139NormalizedPostTwelve48.e0ZeroLC)
     (hC1ZeroRA : Cover (WeightedBound 14876970) BB6.Agent14Raw139NormalizedCertified19Finite.c1ZeroRA)
     (hZeroLF : Cover (WeightedBound 19007) e0ZeroLF)
     (ha : ∀ r ∈ acceptedRows,
