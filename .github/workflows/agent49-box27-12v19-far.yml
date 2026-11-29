@@ -736,12 +736,12 @@ jobs:
           run-id: 46291205524
           name: raw10-box27-d14v19-residual-roster
           path: /tmp/box27-d14v19/residuals
-      - name: Download the source-accepted D0=12 dependency closure
+      - name: Download the accepted Box27 source dependency closure
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46291313091
-          name: raw10-box27-d12-complete-parent
+          run-id: 46227514879
+          name: raw10-box27-child12v20
           path: /tmp/box27-d14v19/old
       - name: Prepare the original BB6 source modules
         run: |
@@ -776,7 +776,7 @@ jobs:
           if [[ "$(cat "$W/generated/all_closed.txt")" == "true" ]]; then
             parent+=(--parent-table "8,-1,11,-1,13,13,14,19,-1,-1,-1,-1" --weighted-bound 455)
           fi
-          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$D" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" "${parent[@]}" "${args[@]}" --artifact-name raw10-box27-d14v19-far --provenance-input "$D/generate_14v19_far.py" --provenance-input "$D/generate_12v19_first_far.py" --provenance-input "$D/generate_orbit_child.py" --provenance-input "$W/generated/unresolved_rows.json" "${ROOTS[@]}" 2>&1 | tee "$W/lean.log"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --source-root "$D" --source-root im-results/agent48-box27-nested-counter --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" "${parent[@]}" "${args[@]}" --artifact-name raw10-box27-d14v19-far --provenance-input "$D/generate_14v19_far.py" --provenance-input "$D/generate_12v19_first_far.py" --provenance-input "$D/generate_orbit_child.py" --provenance-input "$W/generated/unresolved_rows.json" "${ROOTS[@]}" 2>&1 | tee "$W/lean.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" "${THEOREMS[@]}"
       - name: Upload D14/D19 automata and source-check results
         uses: actions/upload-artifact@v4
