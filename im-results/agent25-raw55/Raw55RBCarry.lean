@@ -96,8 +96,8 @@ theorem growth (v : Variant) (n : Nat) : run0 (table v) (cost v n) (family n) = 
 
 theorem positive (v : Variant) (n : Nat) : 0 < cost v n := by unfold cost; omega
 
-theorem never (v : Variant) : NeverHalts (table v) :=
-  never_of_growth (entry v) (growth v) (positive v)
+theorem never (v : Variant) (m : Machine) (hm : compatible (table v) m) : NeverHalts m :=
+  never_of_growth (table v) family (startTime v) (cost v) (entry v) (positive v) (growth v) m hm
 
 #print axioms growth
 #print axioms never
