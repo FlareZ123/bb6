@@ -22,9 +22,8 @@ blocks = [
     for i, match in enumerate(matches)
 ]
 
-# Recover the exact transition lengths and endpoints from the checked source
-# theorem types. These facts let each join be declared as an opaque theorem
-# with a closed ReachesIn type, rather than a reducible proof-valued definition.
+# Recover exact lengths/endpoints from source theorem types. This validates
+# contiguity and the phase total without expanding any transition proof.
 records = []
 for index, block in enumerate(blocks, 1):
     match = re.search(
@@ -53,6 +52,16 @@ def compose(names):
     return f"(ReachesIn.trans {compose(names[:mid])} {compose(names[mid:])})"
 
 
+def compose_steps(steps):
+    """Mirror compose's tree exactly, avoiding huge Nat-add normalization."""
+    if not steps:
+        raise ValueError("cannot compose an empty step-count chain")
+    if len(steps) == 1:
+        return str(steps[0])
+    mid = len(steps) // 2
+    return f"({compose_steps(steps[:mid])} + {compose_steps(steps[mid:])})"
+
+
 (HERE / "F067RayStartupBase.lean").write_text(
     prefix + "\n\nend BB6.Agent3F067\n", encoding="utf-8"
 )
@@ -74,7 +83,7 @@ for group_index, offset in enumerate(range(0, len(blocks), 5)):
         encoding="utf-8",
     )
     names = [f"startupChunk{i}" for i in range(offset + 1, end + 1)]
-    total = sum(record[0] for record in records[offset:end])
+    step_expression = compose_steps([record[0] for record in records[offset:end]])
     start = records[offset][1]
     finish = records[end - 1][2]
     (HERE / f"{group_name}.lean").write_text(
@@ -86,7 +95,7 @@ for group_index, offset in enumerate(range(0, len(blocks), 5)):
         "set_option maxHeartbeats 0\n"
         "namespace BB6.Agent3F067\n"
         + f"theorem startupGroup{group_index:02d} : "
-        + f"ReachesIn target_tm {total} "
+        + f"ReachesIn target_tm {step_expression} "
         + f"(evalStartup startupC{start}) (evalStartup startupC{finish}) := by\n"
         + f"  exact {compose(names)}\n"
         "end BB6.Agent3F067\n",
@@ -106,6 +115,8 @@ if header_steps and int(header_steps.group(1)) != expected_steps:
         f"phase1 step count {header_steps.group(1)} != transition sum {expected_steps}"
     )
 phase_header = phase_header.rstrip()
+# The outer countedCast lets omega certify the large natural-number sum.
+# This avoids reducing billions/trillions of successors in definitional equality.
 wrapper = (
     "/- Exact startup reachability assembled through opaque kernel-sized joins. -/\n"
     "import F067RayStartupBase\n"
@@ -116,7 +127,8 @@ wrapper = (
     + "set_option linter.defProp false\n"
     + "namespace BB6.Agent3F067\n"
     + phase_header + " := by\n"
-    + "  exact " + compose([f"startupGroup{i:02d}" for i in range(len(group_names))]) + "\n"
+    + "  refine countedCast " + compose([f"startupGroup{i:02d}" for i in range(len(group_names))]) + " ?_\n"
+    + "  omega\n"
     + "end BB6.Agent3F067\n"
 )
 (HERE / "F067RayStartupChunks.lean").write_text(wrapper, encoding="utf-8")
