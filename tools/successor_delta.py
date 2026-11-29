@@ -281,6 +281,9 @@ def export(args):
     exact_sources = {cond: cond_source,
                      bridge: work / (bridge + ".lean"),
                      final: (work / (final + ".lean") if raw == 42 else repo / "im-results" / folder / (final + ".lean"))}
+    if raw == 49:
+        exact_sources["Raw49Canonical37Membership"] = (
+            repo / "im-results" / "agent19-raw49-c80" / "Raw49Canonical37Membership.lean")
     entries = []
     for rel in added:
         module = Path(rel).with_suffix("").as_posix().replace("/", ".")
