@@ -24,10 +24,14 @@ on:
         description: "Export compiled objects and source copies for local proof continuation"
         type: boolean
         default: false
+      raw44_parent_run_id:
+        description: "Successful B1=0RA parent run exporting a compiled closure for the B1=0LB join"
+        type: string
+        default: "46272721506"
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw44-b10ra-sparse", "raw44-b10ra-parent"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw44-b10ra-sparse", "raw44-b10ra-parent", "raw44-b10lb-parent"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -73,6 +77,10 @@ on:
         type: boolean
         required: false
         default: false
+      raw44_parent_run_id:
+        type: string
+        required: false
+        default: "46272721506"
 
 permissions:
   actions: read
@@ -84,6 +92,14 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Download accepted B1=0RA compiled closure for B1=0LB parent
+        if: ${{ inputs.preparation_profile == 'raw44-b10lb-parent' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw44_parent_run_id }}
+          name: compiled-lean-source-closure
+          path: /tmp/raw44-b10ra-precompiled
       - name: Download accepted Canonical77 dependency bundle for Raw40 source closures
         if: ${{ startsWith(inputs.preparation_profile, 'raw40-') && inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw40-e0-manifest' }}
         uses: actions/download-artifact@v4
@@ -239,6 +255,14 @@ jobs:
             test -f im-results/agent16-raw44/reproduce_b1lc.py
             test -f im-results/agent16-raw44/canonical_search.cjs
             test -f im-results/agent16-raw44/b1-0RA-frontier-witnesses.json
+          elif [[ "$PREPARATION_PROFILE" == "raw44-b10lb-parent" ]]; then
+            [[ "$PROOF_ROOT" == "im-results/agent16-raw44/Raw44TopJoinB10LB.lean" ]]
+            test -f "$PROOF_ROOT"
+            test -f im-results/agent16-raw44/prepare_b10ra_sparse.py
+            test -f im-results/agent16-raw44/reproduce_b1lc.py
+            test -f im-results/agent16-raw44/canonical_search.cjs
+            test -f im-results/agent16-raw44/b1-0RA-frontier-witnesses.json
+            test -f im-results/agent16-raw44/b1-0LB-frontier-witnesses.json
           elif [[ "$PREPARATION_PROFILE" == "f412-f1-tree" ]]; then
             [[ "$F412_TREE_MOVE" =~ ^[0-9]+$ ]]
             [[ "$F412_TREE_VISIT_BUDGET" =~ ^[0-9]+$ ]]
@@ -587,6 +611,44 @@ jobs:
           test -s "$out/Raw44B10RAClosedAssembled.lean"
           sha256sum "$PROOF_ROOT" "$out/Raw44B10RAClosedAssembled.lean" \
             im-results/agent16-raw44/b1-0RA-frontier-witnesses.json
+
+      - name: Generate exact Raw44 B1=0LB frontier and seven-premise parent join
+        if: ${{ inputs.preparation_profile == 'raw44-b10lb-parent' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+          RAW44_PARENT_RUN_ID: ${{ inputs.raw44_parent_run_id }}
+        run: |
+          set -euo pipefail
+          test "$PROOF_ROOT" = "im-results/agent16-raw44/Raw44TopJoinB10LB.lean"
+          [[ "$RAW44_PARENT_RUN_ID" =~ ^[0-9]+$ ]]
+          test -s /tmp/raw44-b10ra-precompiled/manifest.json
+          test -s /tmp/raw44-b10ra-precompiled/compiled/Raw44TopJoinB10RA.olean
+          for id in 133 136; do
+            python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
+          done
+          out_ra=im-results/agent16-raw44/generated-b10ra-parent
+          rm -rf "$out_ra"
+          mkdir -p "$out_ra"
+          node im-results/agent16-raw44/canonical_search.cjs '{"b1":"0RA"}' > "$RUNNER_TEMP/raw44-b10ra-tree.json"
+          python3 im-results/agent16-raw44/reproduce_b1lc.py "$out_ra" \
+            --b1 0RA --tree "$RUNNER_TEMP/raw44-b10ra-tree.json" \
+            --witnesses im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \
+            --module-nodes 3000 --threshold 145 --ngram-group-size 32 --ngram-max-bytes 0
+          test -s "$out_ra/Raw44B10RAClosedAssembled.lean"
+          out_lb=im-results/agent16-raw44/generated-b10lb-parent
+          rm -rf "$out_lb"
+          mkdir -p "$out_lb"
+          node im-results/agent16-raw44/canonical_search.cjs '{"b1":"0LB"}' > "$RUNNER_TEMP/raw44-b10lb-tree.json"
+          python3 im-results/agent16-raw44/reproduce_b1lc.py "$out_lb" \
+            --b1 0LB --tree "$RUNNER_TEMP/raw44-b10lb-tree.json" \
+            --witnesses im-results/agent16-raw44/b1-0LB-frontier-witnesses.json \
+            --module-nodes 3000 --threshold 145 --ngram-group-size 32 --ngram-max-bytes 0
+          test -s "$out_lb/Raw44B10LBClosedAssembled.lean"
+          sha256sum "$PROOF_ROOT" "$out_ra/Raw44B10RAClosedAssembled.lean" \
+            "$out_lb/Raw44B10LBClosedAssembled.lean" \
+            im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \
+            im-results/agent16-raw44/b1-0LB-frontier-witnesses.json \
+            /tmp/raw44-b10ra-precompiled/manifest.json
 
       - name: Generate source-pinned three/four-hole coverage modules
         if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-e1-child' || inputs.preparation_profile == 'raw40-a0rc-parent' || inputs.preparation_profile == 'raw40-ten-family' || inputs.preparation_profile == 'raw46-onelb-full' || inputs.preparation_profile == 'raw46-after1lb0rb' || inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-source-closure' }}
@@ -953,6 +1015,21 @@ jobs:
             provenance+=(--provenance-input im-results/agent16-raw44/canonical_search.cjs)
             provenance+=(--provenance-input im-results/agent16-raw44/reproduce_b1lc.py)
             provenance+=(--provenance-input im-results/agent16-raw44/b1-0RA-frontier-witnesses.json)
+            provenance+=(--provenance-input im-results/agent47-raw111-cut/ngram_sparse.cpp)
+            provenance+=(--provenance-input im-results/agent47-raw111-cut/emit_sparse.py)
+          fi
+          if [[ "$PREPARATION_PROFILE" == "raw44-b10lb-parent" ]]; then
+            overrides+=(--source-root im-results/agent16-raw44/generated-b10ra-parent)
+            overrides+=(--source-root im-results/agent16-raw44/generated-b10lb-parent)
+            overrides+=(--precompiled-manifest /tmp/raw44-b10ra-precompiled/manifest.json)
+            overrides+=(--precompiled-dir /tmp/raw44-b10ra-precompiled/compiled)
+            provenance+=(--provenance-input im-results/agent16-raw44/prepare_b10ra_sparse.py)
+            provenance+=(--provenance-input im-results/agent16-raw44/canonical_search.cjs)
+            provenance+=(--provenance-input im-results/agent16-raw44/reproduce_b1lc.py)
+            provenance+=(--provenance-input im-results/agent16-raw44/b1-0RA-frontier-witnesses.json)
+            provenance+=(--provenance-input im-results/agent16-raw44/b1-0LB-frontier-witnesses.json)
+            provenance+=(--provenance-input im-results/agent38-raw43-pair/raw44-agent38-external-candidates.json)
+            provenance+=(--provenance-input im-results/agent16-raw44/Raw44TopJoinB10RA.lean)
             provenance+=(--provenance-input im-results/agent47-raw111-cut/ngram_sparse.cpp)
             provenance+=(--provenance-input im-results/agent47-raw111-cut/emit_sparse.py)
           fi
