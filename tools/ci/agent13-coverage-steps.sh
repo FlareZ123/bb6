@@ -1538,7 +1538,46 @@ if [ "$TARGET" = weighted-tnf-f412-f1-growth-source ]; then
     BB6.Agent26F412F1Graft.growthTables_source_sound \
     BB6.Agent26F412F1Graft.raw10F1GrowthRemainder_disjoint \
     BB6.Agent26F412F1Graft.raw10F1GrowthRemainder_exact \
-    BB6.Agent26F412F1Graft.raw10CoverWithF412F1Growth
+    BB6.Agent26F412F1Graft.raw10CoverWithF412F1Growth \
+    BB6.Agent26F412F1Unary.never \
+    BB6.Agent26F412F1Auto.Case101.never \
+    BB6.Agent26F412F1Auto.Case103.never \
+    BB6.Agent26F412F1Auto.Case104.never \
+    BB6.Agent26F412F1Auto.Case105.never \
+    BB6.Agent26F412F1Auto.Case102.never \
+    BB6.Agent26F412F1Auto.Case106.never \
+    BB6.Agent26F412F1Auto.Case201.never \
+    BB6.Agent26F412F1Auto.Case202.never \
+    BB6.Agent26F412F1Auto.Case203.never \
+    BB6.Agent26F412F1Auto.Case204.never \
+    BB6.Agent26F412F1Auto.Case205.never \
+    BB6.Agent26F412F1Auto.Case206.never \
+    BB6.Agent26F412F1Auto.Case207.never \
+    BB6.Agent26F412F1Auto.Case208.never \
+    BB6.Agent26F412F1Auto.Case209.never \
+    BB6.Agent26F412F1Auto.Case210.never \
+    BB6.Agent26F412F1Auto.Case211.never \
+    BB6.Agent26F412F1Auto.Case212.never \
+    BB6.Agent26F412F1Auto.Case213.never \
+    BB6.Agent26F412F1Auto.Case214.never \
+    BB6.Agent26F412F1Auto.Case215.never \
+    BB6.Agent26F412F1Auto.Case216.never \
+    BB6.Agent26F412F1Auto.Case217.never \
+    BB6.Agent26F412F1Auto.Case218.never \
+    BB6.Agent26F412F1Auto.Case219.never \
+    BB6.Agent26F412F1Auto.Case220.never \
+    BB6.Agent26F412F1Auto.Case221.never \
+    BB6.Agent26F412F1Auto.Case222.never \
+    BB6.Agent26F412F1Auto.Case224.never \
+    BB6.Agent26F412F1Auto.Case225.never \
+    BB6.Agent26F412F1Auto.Case226.never \
+    BB6.Agent26F412F1TwoCounter.A.never \
+    BB6.Agent26F412F1TwoCounter.B.never \
+    BB6.Agent26F412F1AlternatingCounter.never \
+    BB6.Agent26F412F1Doubling.never \
+    BB6.Agent26F412F1BudgetCounter.never \
+    BB6.Agent26F412F1BudgetBinary.never \
+    BB6.Agent26F412F1Late.bound
   exit 0
 fi
 if [ "$TARGET" = weighted-tnf-f412-tree-f1 ]; then
