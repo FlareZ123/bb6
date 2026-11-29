@@ -8,7 +8,7 @@ on:
         required: true
         default: q0148
         type: choice
-        options: [q0148, extra29, extra66, q0148-after-extra66, extra55-61-68-69-77-79-after-extra66, q0148-q0151-after-six-parent, extra24-40-41-52-after140, extra24-40-41-52-q0148-q0151-after140]
+        options: [q0148, extra29, extra66, q0148-after-extra66, extra55-61-68-69-77-79-after-extra66, q0148-q0151-after-six-parent, extra24-40-41-52-after140, extra24-40-41-52-q0148-q0151-after140, additional-after124]
       raw11_148_run:
         description: Successful exact Raw11 150-to-148 integration run ID
         required: true
@@ -58,7 +58,7 @@ on:
         type: string
 
       additional_extra_run:
-        description: Optional run publishing selected-root-accepted Extra artifacts for exact 136 successor
+        description: Run publishing selected-root-accepted Extra artifacts for the exact successor stage
         required: false
         default: ''
         type: string
@@ -66,6 +66,11 @@ on:
         description: JSON array of exact Extra IDs to consume from additional_extra_run
         required: false
         default: '[]'
+        type: string
+      additional_base_run:
+        description: Successful Raw11 136-to-124 consumer run ID (additional-after124 target)
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -89,6 +94,9 @@ jobs:
           EXTRA61_69_RUN: ${{ inputs.extra61_69_run }}
           EXTRA55_68_77_79_RUN: ${{ inputs.extra55_68_77_79_run }}
           EXTRA24_40_41_52_RUN: ${{ inputs.extra24_40_41_52_run }}
+          ADDITIONAL_BASE_RUN: ${{ inputs.additional_base_run }}
+          ADDITIONAL_EXTRA_RUN: ${{ inputs.additional_extra_run }}
+          ADDITIONAL_EXTRA_IDS: ${{ inputs.additional_extra_ids }}
         run: |
           set -euo pipefail
           case "$TARGET" in
@@ -108,6 +116,11 @@ jobs:
               test -n "$EXTRA61_69_RUN"
               test -n "$EXTRA55_68_77_79_RUN"
               if [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then test -n "$EXTRA24_40_41_52_RUN"; fi
+              ;;
+            additional-after124)
+              test -n "$ADDITIONAL_BASE_RUN"
+              test -n "$ADDITIONAL_EXTRA_RUN"
+              test "$ADDITIONAL_EXTRA_IDS" != '[]'
               ;;
             *) echo "unsupported target: $TARGET" >&2; exit 2 ;;
           esac
@@ -269,6 +282,16 @@ jobs:
           name: raw11-extra-parent-52
           path: /tmp/extra52
 
+      - name: Download accepted 136-to-124 Raw11 predecessor
+        if: inputs.target == 'additional-after124'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: ${{ inputs.additional_base_run }}
+          name: agent44-raw11-additional-after136
+          path: /tmp/additional-base
+
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -351,7 +374,7 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
-          mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52
+          mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-base
           for id in 15144626755 15159003899 15161045625 15159257293 15154832729 15154568902 15154569169 15154663882 15158958272 15271118488 15017647753 15014940132 15166284252 15163134847 15161467291 15162658933 15162722191 15154391048 15154376160 15154141733 15154077531 15153517718 15153424731 15153309663 15153179832; do
             mkdir -p "/tmp/deps/$id"
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
@@ -365,6 +388,8 @@ jobs:
             test -n "$(find /tmp/q0148 -name Agent5Q0Coarse148.olean -print -quit)"
           elif [ "$TARGET" = extra29 ]; then
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
+          elif [ "$TARGET" = additional-after124 ]; then
+            test -n "$(find /tmp/additional-base -name Raw11AdditionalAfter136.olean -print -quit)"
           else
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
@@ -386,7 +411,7 @@ jobs:
           fi
 
       - name: Kernel-check exact 148-to-147 successor
-        if: inputs.target != 'q0148-after-extra66'
+        if: inputs.target != 'q0148-after-extra66' && inputs.target != 'additional-after124'
         env:
           TARGET: ${{ inputs.target }}
         run: |
@@ -701,7 +726,7 @@ jobs:
           lean --version > /tmp/build/toolchain.txt
 
       - name: Consume additional selected-root-accepted Extra parents
-        if: inputs.target == 'extra24-40-41-52-after140' && inputs.additional_extra_run != ''
+        if: (inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'additional-after124') && inputs.additional_extra_run != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ inputs.additional_extra_run }}
@@ -719,22 +744,31 @@ jobs:
               "https://api.github.com/repos/FlareZ123/bb6/actions/artifacts/$artifact/zip" -o "/tmp/additional-extra/$id.zip"
             unzip -q "/tmp/additional-extra/$id.zip" -d "/tmp/additional-extra/$id"
           done
-          src=/tmp/build/Raw11AdditionalAfter136.lean
-          python im-results/agent44-raw11-community-frontier/generate-additional-consumer.py /tmp/additional-extra "$IDS" "$RUN_ID" "$src"
+          if [ "$TARGET" = additional-after124 ]; then
+            src=/tmp/build/Raw11AdditionalAfter124.lean
+            out=/tmp/build/Raw11AdditionalAfter124.olean
+            prefix=BB6.Agent44Raw11AdditionalAfter124
+            python im-results/agent44-raw11-community-frontier/generate-additional-consumer.py /tmp/additional-extra "$IDS" "$RUN_ID" "$src" Raw11AdditionalAfter136 BB6.Agent44Raw11AdditionalAfter136 124 BB6.Agent44Raw11AdditionalAfter124 BB6.Agent44Raw11AdditionalAfter136.cover_from_remaining
+          else
+            src=/tmp/build/Raw11AdditionalAfter136.lean
+            out=/tmp/build/Raw11AdditionalAfter136.olean
+            prefix=BB6.Agent44Raw11AdditionalAfter136
+            python im-results/agent44-raw11-community-frontier/generate-additional-consumer.py /tmp/additional-extra "$IDS" "$RUN_ID" "$src"
+          fi
           export LEAN_PATH=/tmp/build
           while IFS= read -r obj; do
             dir="$(dirname "$obj")"
             case ":$LEAN_PATH:" in *":$dir:"*) ;; *) LEAN_PATH="$LEAN_PATH:$dir" ;; esac
           done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
             /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
-            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-extra -type f -name '*.olean' | sort)
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-base /tmp/additional-extra -type f -name '*.olean' | sort)
           export LEAN_PATH
-          lean --root=/tmp/build -j1 -o /tmp/build/Raw11AdditionalAfter136.olean "$src" | tee /tmp/build/additional-extra-consumer.log
+          lean --root=/tmp/build -j1 -o "$out" "$src" | tee /tmp/build/additional-extra-consumer.log
           if grep -Eq 'sorryAx|native_decide' /tmp/build/additional-extra-consumer.log; then exit 1; fi
-          python - "$IDS" <<'PY'
+          python - "$IDS" "$prefix" <<'PY'
           import json,re,sys,pathlib
           ids=json.loads(sys.argv[1])
-          prefix="BB6.Agent44Raw11AdditionalAfter136."
+          prefix=sys.argv[2]+"."
           log=pathlib.Path("/tmp/build/additional-extra-consumer.log").read_text()
           reports={}
           for name,raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log,re.M):
@@ -754,6 +788,13 @@ jobs:
           printf '%s\n' "$RUN_ID" "$IDS" > /tmp/build/additional-inputs.txt
 
       - uses: actions/upload-artifact@v4
+        if: success() && inputs.target == 'additional-after124' && inputs.additional_extra_run != ''
+        with:
+          name: agent44-raw11-additional-after124
+          path: /tmp/build
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
         if: success() && inputs.target == 'extra24-40-41-52-after140' && inputs.additional_extra_run != ''
         with:
           name: agent44-raw11-additional-after136
@@ -761,7 +802,7 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra55-61-68-69-77-79-after-extra66' && inputs.target != 'q0148-q0151-after-six-parent' && inputs.target != 'extra24-40-41-52-after140' && inputs.target != 'extra24-40-41-52-q0148-q0151-after140'
+        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra55-61-68-69-77-79-after-extra66' && inputs.target != 'q0148-q0151-after-six-parent' && inputs.target != 'extra24-40-41-52-after140' && inputs.target != 'extra24-40-41-52-q0148-q0151-after140' && inputs.target != 'additional-after124'
         with:
           name: agent44-raw11-exact-299-to-147-${{ inputs.target }}
           path: |
