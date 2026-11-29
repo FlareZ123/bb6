@@ -56,7 +56,7 @@ theorem push (l : List Bool) (h : l.headD false = false) (j : Nat) :
   have h1 := sweepR table 2 [true] [] I O 2 sweep_one j (true::l.tail) four
   have h1' : run0 table (2*j) ⟨2,[true,true]++l.tail,rep I j++four⟩ =
       some ⟨2,[true]++rep O j++true::l.tail,four⟩ := by
-    simpa only [List.nil_append,List.append_assoc] using h1
+    simpa only [List.nil_append,List.cons_append,List.append_assoc] using h1
   exact join0 (join0 h0 h1') (finish (rep O j++true::l.tail))
 
 theorem pop_pair (L : List Bool) (j : Nat) :
@@ -70,7 +70,7 @@ theorem zeros_digits (j : Nat) (bs : List Bool) (e : Bool) :
   induction j with
   | zero => rfl
   | succ j ih =>
-      simpa only [rep,List.replicate_succ,List.cons_append,digits,List.append_assoc,O] using
+      simpa only [rep,List.replicate_succ,List.cons_append,List.nil_append,digits,List.append_assoc,O] using
         congrArg (fun x => O ++ x) ih
 
 inductive Safe : Z0 → Prop
