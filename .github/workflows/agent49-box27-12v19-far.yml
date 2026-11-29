@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "child14v04", "child14v03", "child14v20"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "child14v04", "child14v03", "child14v20"]
         default: "proofs"
 permissions:
   contents: read
@@ -396,4 +396,121 @@ jobs:
             /tmp/box27-child14v20/generated/
             /tmp/box27-child14v20/discovery.log
             /tmp/box27-child14v20/lean.log
+          if-no-files-found: error
+
+  complete-d12-parent:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'complete-d12-parent' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted D0=12 child 12/3 closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255451581
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-complete/inputs/r46255451581
+      - name: Download accepted D0=12 child 12/17 closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255486154
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-complete/inputs/r46255486154
+      - name: Download accepted D0=12 child 12/20 closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255490957
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-complete/inputs/r46255490957
+      - name: Download accepted D0=12 child 12/19 closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255495511
+          name: raw10-box27-child12v19-complete
+          path: /tmp/box27-d12-complete/inputs/r46255495511
+      - name: Download accepted D0=12 child 12/4 closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-complete/inputs/r46227514879
+      - name: Download accepted D0=12 child 12/18 closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227517978
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-complete/inputs/r46227517978
+      - name: Validate six child roots and merge the four recent closures
+        run: |
+          set -euo pipefail
+          W=/tmp/box27-d12-complete
+          python - "$W/inputs" <<'PY'
+          import json, sys
+          from pathlib import Path
+          expected = {
+              "Box27Orbit12V03Source", "Box27Orbit12V17Source",
+              "Box27Orbit12V19Source", "Box27Orbit12V20Source",
+              "Box27Orbit12V04Source", "Box27Orbit12V18Source",
+          }
+          roots = {}
+          for path in sorted(Path(sys.argv[1]).rglob("manifest.json")):
+              data = json.loads(path.read_text())
+              modules = {x["module"] for x in data["modules"]}
+              hits = sorted(modules & expected)
+              if len(hits) != 1 or hits[0] in roots:
+                  raise SystemExit(f"wrong or duplicate child closure {path}: {hits}")
+              roots[hits[0]] = str(path.parent)
+          if set(roots) != expected:
+              raise SystemExit(f"expected six exact child closures, got {roots}")
+          print(json.dumps(roots, indent=2))
+          PY
+          mkdir -p "$W/newer"
+          for id in 46255451581 46255486154 46255490957 46255495511; do
+            cp -a "$W/inputs/r$id" "$W/newer/"
+          done
+          python tools/merge_lean_closure_manifests.py "$W/newer" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 4
+      - name: Regenerate the complete 12/2 child from its deterministic six-hole search
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-d12-complete
+          mkdir -p "$W/child02/generated"
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+          python "$D/generate_sixhole_child.py" 12 7 2 "$W/child02/generated" 2>&1 | tee "$W/child02/discovery.log"
+          python "$D/compact_join.py" "$W/child02/generated/Box27Child12V02Source.lean"
+      - name: Compile the hypothesis-free complete D0=12 parent bound
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-d12-complete
+          sources=()
+          for id in 46255451581 46255486154 46255490957 46255495511 46227514879 46227517978; do
+            sources+=(--source-root "$W/inputs/r$id/generated")
+          done
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/child02/generated" "${sources[@]}" --source-root im-results/agent13-coverage --source-root im-results/agent49-raw10-box27 --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27D12CompleteParent.source_bound --artifact-name raw10-box27-d12-complete-parent --provenance-input "$D/generate_sixhole_child.py" --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27Child12V02Bound.lean" --provenance-input "$D/Box27D12AcceptedJoin.lean" --provenance-input "$D/Box27D12CompleteParent.lean" --provenance-input "im-results/agent48-box27-nested-counter/Box27D12V19Canonical120.lean" "$W/child02/generated/Box27Child12V02Source.lean" "$D/Box27Child12V02Bound.lean" "$D/Box27D12AcceptedJoin.lean" "$D/Box27D12CompleteParent.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27D12CompleteParent.source_bound
+      - name: Upload complete D0=12 parent source closure
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-d12-complete-parent
+          path: |
+            /tmp/box27-d12-complete/closure/
+            /tmp/box27-d12-complete/child02/generated/
+            /tmp/box27-d12-complete/child02/discovery.log
+            /tmp/box27-d12-complete/lean.log
           if-no-files-found: error
