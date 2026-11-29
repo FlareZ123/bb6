@@ -7,6 +7,8 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent14Raw139NormalizedCertified20Native
 
+set_option autoImplicit false
+
 open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent14Raw139Core
@@ -18,6 +20,7 @@ open BB6.Agent14Raw139NormalizedCertified19Finite
 open BB6.Agent14Raw139NormalizedCertified18Native
 open BB6.Agent14Raw139NormalizedCertified19Native
 open BB6.Agent14Raw139NormalizedCertified20Finite
+open BB6.Agent14Raw139NormalizedE0TenNativeBounds
 
 /-- All twenty exact normalized parent cylinders have Covers at the common
     cutoff 187,672,026.  The first nineteen are transported by the previously
@@ -34,12 +37,12 @@ theorem native_twenty_to_B (B : Nat) (hb : 187672026 ≤ B)
       (leaf (4, ⟨true, false, 2⟩)))
     (hF1ZeroLD : Cover (WeightedBound 124)
       (leaf (5, ⟨false, false, 3⟩)))
-    (hOneLF : Cover (WeightedBound 90794) e0OneLF)
-    (hC1ZeroLA : Cover (WeightedBound 266) c1ZeroLA)
-    (hC1ZeroLC : Cover (WeightedBound 321) c1ZeroLC)
-    (hOneLA : Cover (WeightedBound 881057) e0OneLA)
+    (hOneLF : Cover (WeightedBound 90794) BB6.Agent14Raw139NormalizedPostTwelve52.e0OneLF)
+    (hC1ZeroLA : Cover (WeightedBound 266) BB6.Agent14Raw139NormalizedPostTwelve51.c1ZeroLA)
+    (hC1ZeroLC : Cover (WeightedBound 321) BB6.Agent14Raw139NormalizedPostTwelve50.c1ZeroLC)
+    (hOneLA : Cover (WeightedBound 881057) BB6.Agent14Raw139NormalizedPostTwelve49.e0OneLA)
     (hE0ZeroLC : Cover (WeightedBound 80377) BB6.Agent14Raw139NormalizedPostTwelve48.e0ZeroLC)
-    (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA)
+    (hC1ZeroRA : Cover (WeightedBound 14876970) BB6.Agent14Raw139NormalizedCertified19Finite.c1ZeroRA)
     (hZeroLF : Cover (WeightedBound 19007) e0ZeroLF) :
     ∀ q ∈ sourceAcceptedTwenty, Cover (WeightedBound B) q := by
   have hNineteen : ∀ q ∈ sourceAcceptedNineteen,
@@ -70,12 +73,12 @@ theorem raw139_p0_from_47_native (B : Nat) (hb : 187672026 ≤ B)
       (leaf (4, ⟨true, false, 2⟩)))
     (hF1ZeroLD : Cover (WeightedBound 124)
       (leaf (5, ⟨false, false, 3⟩)))
-    (hOneLF : Cover (WeightedBound 90794) e0OneLF)
-    (hC1ZeroLA : Cover (WeightedBound 266) c1ZeroLA)
-    (hC1ZeroLC : Cover (WeightedBound 321) c1ZeroLC)
-    (hOneLA : Cover (WeightedBound 881057) e0OneLA)
+    (hOneLF : Cover (WeightedBound 90794) BB6.Agent14Raw139NormalizedPostTwelve52.e0OneLF)
+    (hC1ZeroLA : Cover (WeightedBound 266) BB6.Agent14Raw139NormalizedPostTwelve51.c1ZeroLA)
+    (hC1ZeroLC : Cover (WeightedBound 321) BB6.Agent14Raw139NormalizedPostTwelve50.c1ZeroLC)
+    (hOneLA : Cover (WeightedBound 881057) BB6.Agent14Raw139NormalizedPostTwelve49.e0OneLA)
     (hE0ZeroLC : Cover (WeightedBound 80377) e0ZeroLC)
-    (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA)
+    (hC1ZeroRA : Cover (WeightedBound 14876970) BB6.Agent14Raw139NormalizedCertified19Finite.c1ZeroRA)
     (hZeroLF : Cover (WeightedBound 19007) e0ZeroLF)
     (ha : ∀ r ∈ acceptedRows,
       Cover (WeightedBound B) (child r.1 r.2))
