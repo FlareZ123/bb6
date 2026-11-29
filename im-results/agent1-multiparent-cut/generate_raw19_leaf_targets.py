@@ -129,7 +129,8 @@ def render_module(module: str, entries: list[dict]) -> str:
         )
         parts.append(
             f"theorem {safe_name} : ∀ m, compatible {table_name} m → WeightedBound {B} m :=\n"
-            f"  audit_sound {B} {FUEL} {table_name} {tree_name} {check_name}\n\n"
+            f"  audit_sound {B} {FUEL} {table_name} {tree_name} {check_name}\n"
+            f"#print axioms {safe_name}\n\n"
         )
     parts.append(f"end BB6Generated.{module}\n")
     return "".join(parts)
