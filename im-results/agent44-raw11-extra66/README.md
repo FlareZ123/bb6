@@ -14,7 +14,7 @@ The six-hole parent inferred from its fixed first three states is:
 1RB1LB_1RC1LC_0LA1LD_------_------_------
 ```
 
-Its proposed `tableCode` is `26601231118770050`. This is a candidate identity only until the consumer theorem `parent_matches_source` succeeds against the generated `BB6.Agent5Raw11Extra66.parent`.
+Using `BB6.Agent47PhaseFrontier.tableCode` (where an undefined slot has code 24), its exact `tableCode` is `26601231415329190`. This is a candidate identity only until the consumer theorem `parent_matches_source` succeeds against the generated `BB6.Agent5Raw11Extra66.parent`.
 
 ## Parent proof run
 
@@ -27,7 +27,7 @@ The existing `.github/workflows/agent5-raw11-parent-covers.yml` was dispatched w
 - `chunk=200`
 - `module_nodes=500`
 
-The dispatch returned HTTP 204 / queued at approximately 06:24Z on 29 November. The Actions run-list endpoint was rate-limited (retry-after 18m15s at approximately 06:20Z), so the run ID still needs to be retrieved after the rate-limit window. Expected artifact name: `raw11-extra-parent-66`.
+The dispatch returned HTTP 204 and is now identified as [run 46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715), job 141253800273, started at 06:27:27Z on 29 November. The generic generator completed successfully at 06:28:22Z; exact generated source-closure compilation is in progress. Expected artifact name: `raw11-extra-parent-66`.
 
 The generator imports the exact-leaf registry and computes its parent bound as the maximum of the scan bound and imported finite-cut bounds. The leaf's 2436 bound suggests the parent bound will be 2436, but inspect the generated manifest before relying on that value.
 
