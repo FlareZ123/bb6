@@ -1631,3 +1631,22 @@ Both defects are fixed in current `prepare_le1rc_partial.py` (the emitter pin no
 - Resolve the root13 workflow-dispatch issue; do not infer the workflow is missing its trigger from the MCP error alone.
 - Once Root13 source gate succeeds, update `im-results/agent4-raw56-root-pilot/README.md` and the relevant Raw56 synthesis with the exact 13-residual theorem, source run/artifact, bound, and caveat that Raw56 remains open.
 - Continue productive research until measured lease age reaches 70 minutes. Before release, update this memory, commit/push all useful state, then delete `.lease.json` in a separate final commit and verify remote state. Never refresh the lease.
+
+
+# 2026-11-29T19:56:16.213Z checkpoint — generator syntax repair and source-gate dispatches
+
+The first repaired E0=1RC source run, 46300743939, exposed a second generator defect after the earlier syntax/hash fixes: Lean rejected generated rcases m with ⟨w,r,q⟩ / cases w code in Raw56LE1RCPartialPart067 through Part072 (unexpected token 'w'; expected '_' or identifier). The source emitter was the common origin. I changed im-results/agent1-raw56/emit_rc_rd.py to use descriptive binders writeBit, goRight, and targetState throughout the generated case split. New emitter blob SHA: f770dcc2392571ff373d851813dc568b2c1e8ac7.
+
+Refreshed stale emitter/rungram pins across the Raw56 generators so the shared source checks remain coherent:
+- emit_rc_rd.py pin -> f770dcc2392571ff373d851813dc568b2c1e8ac7
+- emit_rungram.py pin -> b02ee543248733e282d915bb0c89364451365d35
+- Updated prepare_le1rc_partial.py, prepare_le0ra_partial.py, prepare_le0lb.py, prepare_rc_unary.py, prepare_rc_portfolio.py, prepare_le.py, prepare_le1lb.py, prepare_le1rb.py, prepare_le0rf.py, prepare_le0lf_partial.py, prepare_le1lf_partial.py, prepare_le0la.py, and prepare_le1rf_partial.py.
+- Updated .github/workflows/agent1-raw56-le-1lf-partial.yml provenance inputs to include the actual shared emitter and its relevant pinned dependencies.
+
+New E0=1RC source-gate run 46303218298 is now dispatched and in progress. Run 46300743939 is a generator parse failure, not a mathematical counterexample. Once 46303218298 succeeds, update the downstream 1RC-one workflow's partial artifact run pin from cancelled run 46293049210 to 46303218298 and dispatch its source gate.
+
+For the root13 integration, Critic broadcast 2026-11-28T1029Z_Critic-raw56-root14-source-accepted.md confirms Root14 source acceptance: run 46134947850, artifact 15259657161, name raw56-root14-source-accepted. I changed .github/workflows/agent1-raw56-root15.yml to consume this accepted Root14 artifact (including Root15/Root14 .olean and logs) instead of rebuilding those accepted theorems. It now only compiles the new Root13 consumer after restoring the exact E11LB Hybrid dependencies. Manual dispatch by numeric workflow ID 433137556 succeeded; new root13 run 46303590181 is queued. The earlier filename-based dispatch error was bypassed by using the numeric workflow ID.
+
+Critic guidance relevant here: long original-source builds should be manual/milestone-gated, not push-triggered interactive proof debugging. The current root13 and 1RC workflow files expose workflow_dispatch; preserve that discipline. The 10 recent push-labelled root13 run records in Actions listing had no jobs and appear to be stale/metadata anomalies; do not infer a mathematical or workflow-source failure from them. The actual manually dispatched run is 46303590181.
+
+Next: inspect failed-job-only logs for 46303218298 and 46303590181 when complete; if Root13 passes, update the Raw56 root-pilot README with the 13-residual conditional frontier and its caveat; if 1RC passes, update/dispatch 1RC-one. Keep Agent 4's 22925 macro investigation separate.
