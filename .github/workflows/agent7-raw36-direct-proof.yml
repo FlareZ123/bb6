@@ -6,7 +6,7 @@ on:
       recipe:
         description: 'Standard direct proof or reusable D112 source preparation/semantic acceptance'
         type: choice
-        options: ['standard','d112-prepare','d112-accept','d100-prepare','d100-accept']
+        options: ['standard','d112-prepare','d112-accept','d100-prepare','d100-accept','recent-prepare','recent-accept']
         default: 'standard'
       d100_prepare_run:
         description: 'Successful exact D100 generation run for d100-accept'
@@ -586,4 +586,182 @@ jobs:
         with:
           name: raw36-d100-accept-diagnostic-${{ matrix.target }}
           path: /tmp/d100-audit.log
+          if-no-files-found: warn
+
+  recent-prepare:
+    if: inputs.recipe == 'recent-prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-census
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-census
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-recent-transfer
+          run-id: ${{ inputs.structured_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-transfer
+      - uses: actions/download-artifact@v4
+        if: inputs.stack_run_id != ''
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-recent-residual
+          run-id: ${{ inputs.stack_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-residual
+      - name: Generate exactly the closed original-machine children
+        env:
+          INDEX: ${{ inputs.index }}
+          TARGET: ${{ inputs.child }}
+        run: |
+          set -euo pipefail
+          [[ "$INDEX" =~ ^(4|16|22)$ ]]
+          [[ "$TARGET" =~ ^(all|covered|[0-9]|1[0-9]|2[0-3])$ ]]
+          printf -v pad '%02d' "$INDEX"
+          opt=()
+          if [[ -f /tmp/recent-residual/residual.json ]]; then opt+=(--residual /tmp/recent-residual); fi
+          python im-results/agent7-raw36-direct/generate_recent_cover.py \
+            --index "$INDEX" --census "/tmp/recent-census/direct$pad.json.gz" \
+            --recent /tmp/recent-transfer "${opt[@]}" \
+            --target "$TARGET" --out /tmp/recent-source 2>&1 | tee /tmp/recent-generation.log
+          (
+            cd /tmp/recent-source
+            printf '%s\n' "$GITHUB_SHA" > source-revision.txt
+            find . -maxdepth 1 -name '*.lean' -type f -print0 | sort -z | xargs -0 sha256sum > source-manifest.sha256
+            test -s source-manifest.sha256
+          )
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw36-recent-${{ inputs.index }}-semantic-source
+          path: /tmp/recent-source/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: raw36-recent-${{ inputs.index }}-generation-diagnostic
+          path: /tmp/recent-generation.log
+          if-no-files-found: warn
+  recent-accept:
+    if: inputs.recipe == 'recent-accept'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Resolve successful source preparation revision
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.d100_prepare_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" \
+            --jq '[.conclusion,.path,.head_sha] | @tsv' > /tmp/recent-run.tsv
+          IFS=$'\t' read -r conclusion workflow head < /tmp/recent-run.tsv
+          [[ "$conclusion" == success && "$workflow" == '.github/workflows/agent7-raw36-direct-proof.yml' ]]
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+          printf 'head=%s\n' "$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve.outputs.head }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-recent-${{ inputs.index }}-semantic-source
+          run-id: ${{ inputs.d100_prepare_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-source
+      - uses: actions/download-artifact@v4
+        if: inputs.d100_core_run != ''
+        with:
+          name: raw36-d100-checked-${{ inputs.d100_core_target }}
+          run-id: ${{ inputs.d100_core_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-core
+      - name: Install exact Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Accept exact weighted direct child or conditional parent
+        env:
+          INDEX: ${{ inputs.index }}
+          TARGET: ${{ inputs.child }}
+          EXPECTED: ${{ steps.resolve.outputs.head }}
+        run: |
+          set -euo pipefail
+          [[ "$(cat /tmp/recent-source/source-revision.txt)" == "$EXPECTED" ]]
+          (cd /tmp/recent-source && sha256sum --strict --check source-manifest.sha256)
+          lean --version | grep -F '4.36.0-rc2'
+          [[ "$INDEX" =~ ^(4|16|22)$ ]]
+          printf -v pad '%02d' "$INDEX"
+          stem="Raw36D1${pad}Semantic"
+          ns="BB6.Agent7Raw36D1${pad}"
+          report="/tmp/recent-source/d1${pad}-generation.json"
+          if [[ "$TARGET" == covered ]]; then
+            if [[ -f "/tmp/recent-source/${stem}Cover.lean" ]]; then
+              root="${stem}Cover"; theorem="$ns.cover"
+            else
+              root="${stem}Partial"; theorem="$ns.conditional"
+            fi
+          elif [[ "$TARGET" == all ]]; then
+            root="${stem}Cover"; theorem="$ns.cover"
+          else
+            [[ "$TARGET" =~ ^([0-9]|1[0-9]|2[0-3])$ ]]
+            printf -v kid '%02d' "$TARGET"
+            root="${stem}Kid$kid"; theorem="$ns.kid${kid}_bound"
+          fi
+          test -s "/tmp/recent-source/$root.lean"
+          read -r B table < <(python - "$report" "$TARGET" "$stem" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          from itertools import product
+          r=json.load(open(sys.argv[1]));t=sys.argv[2];p=r['parent']
+          if t not in ('all','covered'):
+              i=int(t);assert i in r['generated_indices']
+              src=(Path(sys.argv[1]).parent/(sys.argv[3]+'Base.lean')).read_text()
+              m=re.search(r'refine rootTable \((\d+),(true|false)\) \(some mv\)',src);assert m
+              s=2*int(m[1])+int(m[2]=='true');assert p[3*s:3*s+3]=='---'
+              moves=[''.join(x) for x in product('01','LR','ABCDEF')]
+              p=p[:3*s]+moves[i]+p[3*s+3:]
+          print(r['bound'],'_'.join(p[i:i+6] for i in range(0,36,6)))
+          PY
+          )
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          mkdir -p /tmp/recent-checked
+          reuse=()
+          if [[ -d /tmp/recent-core ]]; then
+            reuse=(--precompiled-manifest /tmp/recent-core/manifest.json --precompiled-dir /tmp/recent-core)
+          fi
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/recent-checked --source-root /tmp/recent-source --jobs 3 \
+            --manifest /tmp/recent-checked/manifest.json --theorem "$theorem" \
+            --weighted-bound "$B" --parent-table "$table" \
+            --artifact-name "raw36-recent-$INDEX-checked-$TARGET" \
+            --provenance-input "$report" --provenance-input /tmp/recent-source/source-manifest.sha256 \
+            "${reuse[@]}" "/tmp/recent-source/$root.lean" 2>&1 | tee /tmp/recent-audit.log
+          printf 'import %s\n#print axioms %s\n' "$root" "$theorem" > /tmp/RecentImportedAudit.lean
+          LEAN_PATH=/tmp/recent-checked lean /tmp/RecentImportedAudit.lean | tee -a /tmp/recent-audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/recent-audit.log "$theorem"
+          cp /tmp/recent-audit.log /tmp/recent-checked/audit.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw36-recent-${{ inputs.index }}-checked-${{ inputs.child }}
+          path: /tmp/recent-checked/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: raw36-recent-${{ inputs.index }}-diagnostic-${{ inputs.child }}
+          path: /tmp/recent-audit.log
           if-no-files-found: warn
