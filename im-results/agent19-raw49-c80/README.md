@@ -29,7 +29,7 @@ The second identity is a finite, definitional Lean computation with the untouche
 
 The original-source Lean statements are:
 - `BB6.Agent19Raw49C80.onlyHole` and `never` in [Raw49C80.lean](Raw49C80.lean), with `never` using `never_of_growth`;
-- `BB6.Agent19Raw49C80.opaqueTail` and `weighted` in [Raw49C80Weighted.lean](Raw49C80Weighted.lean).
+- `BB6.Agent19Raw49C80.opaqueTail` and `weighted`, `root`, and `quotientSafe` in [Raw49C80Weighted.lean](Raw49C80Weighted.lean). The latter transfers the exact-table weighted bound to `TNFQuotientCompatible` completions, matching the consumer pattern in `Raw49Cut.parent_cut`.
 
 ## Exact Canonical37 parent link
 
