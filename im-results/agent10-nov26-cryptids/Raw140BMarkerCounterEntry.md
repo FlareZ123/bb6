@@ -27,6 +27,19 @@ For all four cases, the proof stops exactly before reading the first symbol of t
 
 This prefix theorem is valid for every `X : List Sym`; it is the general frontier reduction. The next transition would inspect the head of `X`, so the continuation into the C-counter below is currently specialized to the blank frame `X=[]`.
 
+### Composition with the existing BGeneral exit
+
+The frame-preserving boundary also composes with `Raw14042BGeneral.exitFront`. For any `j,n` and suffix `X`, when the left frame has the form
+
+```
+U 3 (j+1) ++ AB (n+1) ++ X
+```
+
+the four frontiers reach the BGeneral output boundary `boundary 4 true (3::3::3::X) ...`. The right tail is prepended by `1 ++ TA n ++ U 1 j`, followed by the explicit frontier-specific word from the table above. The Lean module contains all four parameterized compositions.
+
+This is the more reusable continuation: it turns the low B-marker frontier into an input accepted by the existing BGeneral bank machinery without assuming that the left frame is empty. The remaining task is to show that the actual blank-start/root frame has the required `U3 ++ AB ++ X` shape and then close the resulting BGeneral outer return.
+
+
 
 ## Continuation through the existing C-counter
 
@@ -42,7 +55,7 @@ These are concrete entry/exit states in the already-developed counter network. I
 
 ## Limitations and next mathematical obligation
 
-- The frame-preserving prefix is valid for arbitrary `X`, but the C-counter continuation and BL depletion are currently proved only for the stated fixed parameters with **empty** frame. Neither part establishes the same transition for arbitrary `p,q,k`.
+- The frame-preserving prefix and BGeneral composition are valid for arbitrary suffixes of the stated form. The C-counter continuation and BL depletion are currently proved only for the stated fixed parameters with **empty** frame. None of these results establishes the same transition for arbitrary `p,q,k`.
 - It covers four of the ordinary low suffixes, not all twelve frontier cases and not the exceptional frontier.
 - The C-counter iteration and `depleteC` transition are formalized, but the subsequent odd-parity outer return from these BL states is still an open obligation. Therefore this is **not** a nonhalting proof for M43/M74 and does not close their `Cover` leaves.
 - The high-phase `high43_post`/`high74_post` theorems can specialize to these frontiers when their residual parameters are exactly `(1,0,7,n,s)`. The frame-preserving prefix then applies for arbitrary `X`; the blank-start connection to those B-seed states remains a separate obligation.
