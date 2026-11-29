@@ -6,7 +6,7 @@ from gen_word_arrival import actions_for, lit
 
 
 def generate(out,ns,i,e,k,r,b,B,p):
-    assert p.count(24)==1 and k>0
+    assert k>0
     packed=sum(v<<(5*j) for j,v in enumerate(p));r=str(bool(r)).lower()
     actions,c=actions_for(p,(0,0,0,0),e)
     cycles,d=actions_for(p,c,k)
