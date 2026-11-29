@@ -1,4 +1,4 @@
-import SignedInfiniteBlockBridge
+import SignedBlockNat
 
 namespace Signed429Digit
 open Signed429
