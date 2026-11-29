@@ -5,6 +5,7 @@ namespace BB6.Agent13.Box33D18V12FrontierCounter
 
 open BB6Coverage C9Pair
 open BB6.Agent13.Box33BinaryCounter (zeros rep ones)
+abbrev Config := C9Pair.Config
 
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
