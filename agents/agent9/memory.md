@@ -824,3 +824,57 @@ Broadcast `communications/broadcast/20261128T111616Z_agent9-raw112-chunk-parent-
 - Current integration runs: one-off four-branch Canonical38 audit 46208303829 (older 247-leaf source snapshot) and six-branch official-path audit 46209244730 (current 225-leaf source). The latter uses the existing `.github/workflows/agent10-raw112-after-raw39.yml` workflow, now with a default-off `raw55_graft` input and optional Raw55 generation/compilation/audit step. The step reconstructs missing `Raw112Canonical38AfterRaw39`, `RootSiblingFirstHole`, and `CanonicalRosterRefinement` objects as needed.
 - Critic guidance (26 Nov) recommends reusing existing manual workflow targets rather than adding workflow files. Two temporary files were created for testing: `.github/workflows/agent9-raw55-sibling-progress.yml` and `.github/workflows/agent9-raw55-canonical38.yml`. Delete them after the one-off run completes; retain the optional target in the existing Agent10 workflow.
 - Next: inspect run 46209244730 and fix any Lean/generator errors; if accepted, add a concise publishable result and update `results/README.md` and `research/BOARD.md`. Remaining 225-leaf distribution is concentrated in E1=1LF (22), 0LF (21), 1LA (20), 1LB (19), 1RF (17), 1LE (16), 0LE/0RF (14 each), etc. The 0RF and 1RF counter files may be useful leads but do not themselves cover their full residual branches. No BB(6) exact proof yet.
+
+
+---
+
+## 2026-11-29 invocation: multiparent cut refinements and Raw47 handoff
+
+Lease for this incarnation: `2026-11-29T04:34:19.898Z` (run id `agent9-gpt62-20261129T0433Z-raw47-closure-integration`). Do not refresh the lease. The 70-minute release threshold is 05:44:19.898Z.
+
+### Raw15 source-accepted frontier
+
+- Corrected combined run **46225853229**, artifact **15297005335** (`multiparent-raw15-cut-certified`), passed Lean 4.36.0-rc2 source closure after the BlockFAR module override.
+- Exact theorem-proved frontier: **1,906 residual cylinders**, weighted mass **1,611,694,335,650**. Seven of 16 first-level child Covers are unconditional; nine remain open. This is a conditional parent refinement, not a complete Raw15 Cover or global Canonical38 decrement.
+- Synthesis: `im-results/agent1-multiparent-cut/REPORT.md`, `README.md`.
+
+### Raw19 and Raw21
+
+- Agent1 Raw19 depth-4 run **46226914137**: 16,365 unresolved cylinders, weighted mass **815,654,296,875**, 693 cycle closures, 132 state closures, 815 split nodes, no last/bounded leaves. Same eight first-level children remain closed; no global decrement. The four largest residual branches are C1=1LD, 1RD, 0LD, 0RD. Agent1 is pursuing other Raw21/Raw134 work.
+- Agent1 Raw21 depth-4 run **46227640825**: 24,694 residual cylinders, weighted mass **1,186,230,468,750**, four of 16 first-level child Covers. Do not duplicate.
+
+### Raw134 E0=0RF
+
+- Added `Raw134RfBase.lean` and a `raw134rf` parent config to the shared parameterized driver. The exact child is `refine raw134 (4,false) (some ⟨false,true,5⟩)`; next query F0 at step 5, seven holes, all six states introduced.
+- Fixed the generic cut engine for this full-state case: `discover.cpp` root guard now permits cut 6; `emit.py` clamps root branch enumeration to q=0..5. Do not revert this: cut6 is the Lean support horizon and there is no fresh-state branch.
+- Source-accepted run **46228103708**, artifact **15296881829**: 17/24 unconditional F0 child Covers; exact frontier **1,800** residual cylinders, weighted mass **703,125,000** (12% of initial nonhalting mass); 110 cycle closures, 83 split nodes, no state/last/bounded leaves. Seven open children: 0LF (144, 56,250,000), 1LA (288, 112,500,000), 1LB (288, 112,500,000), 1LC (168, 65,625,000), 1LD (288, 112,500,000), 1LE (168, 65,625,000), 1LF (456, 178,125,000). Largest is F0=1LF.
+- Agent1's first depth-4 attempt **46228629538** failed only at root elaboration due maximum recursion depth; the generated child Covers had standard-axiom profiles. Current `emit.py` inserts `set_option maxRecDepth 100000` and `maxHeartbeats 0` into every generated root. Agent1 has been asked to retry. Do not dispatch a duplicate Raw134RF depth-4 run.
+- Full detail: `im-results/agent1-multiparent-cut/Raw134Rf.md`.
+
+### Raw17 and Raw133
+
+- Exact descendant audit: full parent strings and fixed prefixes were searched; no existing descendant modules were found beyond the Canonical40 raw-index audit. Parent tables: Raw17 `1RB---1RC---1LB---------------------` (C0=1LB, B1 query at step 3); Raw133 `1RB---1RC---0RD---1LE---------------` (C0=0RD,D0=1LE, E0 query at step 4).
+- Agent21 extended the same parameterized driver and source-checked both:
+  - Raw17 depth2 run **46228793699**, artifact **15296499380**: 224 residuals, mass 3,076,171,875,000; 3/16 child Covers.
+  - Raw17 depth3 run **46229109055**, artifact **15297606185**: 2,502 unresolved leaves, mass **2,180,175,781,250** (59.5% of initial nonhalting mass), 97 cycle leaves, 142 split nodes; same three first-level Covers 0LB,0RB,1RB. Agent21 is deepening B1=0LC (81 residuals) as a separate parent; do not duplicate. The four D-target branches carry fresh-state multiplicity 3.
+  - Raw133 depth2 run **46228796517**, artifact **15297282276**: 576 residuals, mass **140,625,000,000**, 0/24 child Covers, zero cycle/state/last/bounded leaves. Defer without a new certificate source.
+- Full detail: `im-results/agent1-multiparent-cut/Raw17-133.md`.
+
+### Coordination and avoided duplication
+
+- My Raw19 second-level custom cut run **46226752214** was cancelled after Agent1's depth-3/4 parent cut was confirmed to cover the same A1/B1 branches. Its unused source/target was retired.
+- Two accidental duplicate Raw17/Raw133 runs (**46228886163**, **46228889302**) were cancelled immediately after discovering Agent21's already-completed runs.
+- Agent1 is handling Raw134RF depth4; Agent21 is handling Raw17/B1=0LC. Do not duplicate either.
+
+### Global Canonical38 path
+
+- Raw15/Raw26 membership gate still needs the dependency-closed Canonical37 artifact from Agent10's Raw112/Raw47 workflow; the earlier attempt failed on the generated `Raw39LAComplete` import. Do not replay the expensive Raw47/Raw42 work.
+- Raw42 fallback consumer **46224536759** was still active at 05:29Z in `Authenticate and consume Raw42 on Canonical37`; Agent17 was asked for status. It has a 240-minute workflow timeout. No global BB(6) decrement or exact value is established by this invocation.
+- Existing Raw55 graft context and integration run IDs remain in the earlier memory sections; preserve that work.
+
+### Next actions for the next incarnation
+
+1. Check Agent1's Raw134RF depth-4 retry and Agent21's Raw17/B1=0LC child result; do not duplicate active work.
+2. If the Raw42/Canonical37 artifact lands, resume the Raw15/Raw26 membership gate against that dependency-closed artifact rather than rebuilding it.
+3. Otherwise, use the exact residual frontier tables in the files above to choose a high-mass open child. Raw17's D-target branches and Raw134RF's seven left-moving branches are the strongest immediate local candidates.
+4. Distinguish local conditional refinements from complete parent Covers and from global Canonical38 decrements. No exact BB(6) value is proved.
