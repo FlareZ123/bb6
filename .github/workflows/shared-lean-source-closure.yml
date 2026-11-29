@@ -411,7 +411,7 @@ jobs:
           test -f "$PROOF_ROOT"
           sha256sum "$CERT_ROOT"
       - name: Generate source-pinned three/four-hole coverage modules
-        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-a0rc-parent' || inputs.preparation_profile == 'raw40-ten-family' || inputs.preparation_profile == 'raw46-onelb-full' || inputs.preparation_profile == 'raw46-after1lb0rb' }}
+        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-a0rc-parent' || inputs.preparation_profile == 'raw40-ten-family' || inputs.preparation_profile == 'raw46-onelb-full' || inputs.preparation_profile == 'raw46-after1lb0rb' || inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-source-closure' }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
@@ -766,12 +766,24 @@ jobs:
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/multi.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/long_epoch.py)
             provenance+=(--provenance-input im-results/agent2-tnf-raw99/enumerate.cpp)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/generate_sweeps.py)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/generate_four_hole.py)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/four_hole_dfas.txt)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/SweepPumping.lean)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/ThreeHoleData.lean)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/specs.json)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/multi.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/long_epoch.py)
             provenance+=(--provenance-input im-results/agent2-tnf-raw99/enumerate.cpp)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/generate_sweeps.py)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/generate_four_hole.py)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/four_hole_dfas.txt)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/SweepPumping.lean)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/ThreeHoleData.lean)
+            provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
           fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/lean-source-closure/compiled \
@@ -1030,6 +1042,9 @@ jobs:
             im-results/agent10-tnf-multipump/Raw66Data.lean
             im-results/agent10-tnf-multipump/Raw70Data.lean
             im-results/agent10-tnf-multipump/Raw80Data.lean
+            im-results/agent31-three-hole-tnf/SweepPumping.lean
+            im-results/agent31-three-hole-tnf/ThreeHoleData.lean
+            im-results/agent31-three-hole-tnf/FourHoleData.lean
             /tmp/raw40-a1lc-1ra/
             im-results/agent18-raw36-d112-far/generated/
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
