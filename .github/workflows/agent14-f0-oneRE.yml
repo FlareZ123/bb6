@@ -22,27 +22,35 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check exact Raw139 F0 OneRE growing counter and parent
+      - name: Check exact Raw139 F0 OneRE counter, return times and normalized graft
         run: |
           set -euo pipefail
           python3 im-results/agent13-coverage/unpack.py
           work=.tmp/agent14-f0-oneRE
           mkdir -p "$work"
           python3 tools/lean_compile_closure.py \
-            im-results/agent14-f0-oneRE/OneREParent.lean \
+            im-results/agent14-f0-oneRE/OneRENormalized.lean \
+            im-results/agent14-f0-oneRE/OneREExactTime.lean \
             --workdir "$work/build" --jobs 2 \
             --manifest "$work/manifest.json" --label agent14-f0-oneRE \
             --theorem BB6.Agent14F0OneRE.never \
             --theorem BB6.Agent14F0OneREParent.parent_cover \
+            --theorem BB6.Agent14F0OneRE.family_exact \
+            --theorem BB6.Agent14F0OneRENormalized.raw139_from_47 \
+            --theorem BB6.Agent14F0OneRENormalized.afterOneRE_count \
             --override FastFAR=im-results/agent7-far/FastFAR.lean \
             --override SideCycle=im-results/agent50-weighted-tnf-pilot/SideCycle.lean \
             --override TNFPilot=im-results/agent50-weighted-tnf-pilot/TNFPilot.lean \
+            --override CanonicalFrontier=im-results/agent47-rooted-tnf/CanonicalFrontier.lean \
+            --override WeightedTNFQueueOrbit=im-results/agent13-weighted-first-one/WeightedTNFQueueOrbit.lean \
+            --override FirstHolePath=im-results/agent8-cryptids-tnf-paths/FirstHolePath.lean \
+            --override FourHoleResidualRoster=im-results/agent31-three-hole-tnf/FourHoleResidualRoster.lean \
             | tee "$work/log"
           python3 - "$work/log" <<'PY'
           import re,sys
           s=open(sys.argv[1]).read()
           assert not re.search(r'sorryAx|native_decide|Lean\.ofReduceBool',s)
-          for thm in ('BB6.Agent14F0OneRE.never','BB6.Agent14F0OneREParent.parent_cover'):
+          for thm in ('BB6.Agent14F0OneRE.never','BB6.Agent14F0OneREParent.parent_cover','BB6.Agent14F0OneRE.family_exact','BB6.Agent14F0OneRENormalized.raw139_from_47','BB6.Agent14F0OneRENormalized.afterOneRE_count'):
               m=re.search(re.escape("'"+thm+"' depends on axioms:")+r'\s*\[([^\]]*)\]',s)
               assert m,thm
               assert {a.strip() for a in m.group(1).split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},m.group(0)
