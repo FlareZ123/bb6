@@ -936,4 +936,10 @@ Reproduced prior candidate exactly: 4,080 open leaves in 0LE/0RF; 3,974 FAR, 100
 - Extended the existing shared-lean-source-closure workflow (no new YAML): raw40-e0-child now regenerates the 0LE/1RE recipe for E0Five/count targets; added raw40-a0rc-parent to regenerate all 13 A0RC child modules from frozen banks and audit Raw40A0RC.all_quotient.
 - Local Lean bootstrap attempted once using the supplied split archive and exact README command; container.exec returned ClientError before command execution. No local Lean/compiler result exists. Do not repeat identical unpack attempt; use the targeted existing shared CI workflow as the constrained fallback.
 - Next actions: run Raw40TenFamilyE0Count.lean with raw40-e0-child, theorem_suffix=.prune_sound_and_count, minimum_theorems=1; if accepted, reconcile E0-README.md. Then run Raw40A0RC.lean with raw40-a0rc-parent, theorem_suffix=.all_quotient, minimum_theorems=1; if accepted, update the 0RC status row. Do not claim the full ten-family E0 refinement until its full dependency closure compiles and its theorem is axiom-audited.
-- Current commit will be recorded after the source and workflow edits; preserve the 70-minute release threshold above.
+- Workflow/research checkpoint commit `4339ecc68abbc65d4c755a816f30ffa366459c20` is pushed. Preserve the 70-minute release threshold above.
+
+
+### 00:49Z preflight correction
+
+- Manual type review caught a function-level monotonicity error in the first Raw40E0Five draft: `WeightedBound 5643 m` is a function over halt/delay witnesses, so its proof must apply the bound to each `n,d,hn,hd` before using `Nat.le_trans`. Fixed in the follow-up commit before allowing source acceptance.
+- Shared workflow run 46208119880 was dispatched against the draft and cancelled while in progress, before a Lean result, to avoid spending runner time on the known source defect. It is not a failed proof result. Rerun the corrected `Raw40TenFamilyE0Count.lean` target once.

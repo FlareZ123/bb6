@@ -17,7 +17,8 @@ theorem all_quotient : ∀ p ∈ closed, ∀ m,
   intro p hp m hm
   rcases List.mem_append.mp hp with h | h
   · have hb := Raw40E0Four.all_quotient p h m hm
-    exact Nat.le_trans hb (by decide)
+    intro n d hn hd
+    exact Nat.le_trans (hb n d hn hd) (by decide)
   · have hp' : p = Raw40A0LEE01RE.p := by simpa using h
     subst p
     exact Raw40A0LEE01RE.all_quotient m hm
