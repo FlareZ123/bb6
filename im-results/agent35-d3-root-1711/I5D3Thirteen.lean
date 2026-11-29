@@ -62,7 +62,6 @@ theorem c13_A_boundary : c13.a = 3*k13+3 := by
     omega
   have hge : 3 ≤ c13.a := by
     simp [c13]
-    omega
   dsimp [k13]
   omega
 
