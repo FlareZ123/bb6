@@ -105,7 +105,7 @@ def main():
                     "closed": residual_count == 0
                 })
                 mv = f"⟨{str(bool(w)).lower()},{str(bool(r)).lower()},{q}⟩"
-                target_imports = "".join(f"import BB6Generated.{targets[i]['module']}\n" for i in bounded_ids(tree, targets))
+                target_imports = "".join("import " + targets[i].get("import_module", "BB6Generated." + targets[i]["module"]) + "\n" for i in bounded_ids(tree, targets))
                 source = target_imports + (
                     f"import {name.title()}Base\n"
                     "set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n"
