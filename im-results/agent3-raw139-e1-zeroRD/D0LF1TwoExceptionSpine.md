@@ -95,3 +95,12 @@ academic result.
 The label `D0=1LF` is not an exact parent identity. Agent14's source-accepted `Raw139D0OneLFCover` artifact (run 45728113457) has parent table `[7,24,11,24,14,24,22,16,12,11,24,24]`. This dossier's E1=0RD parent is `[7,24,11,24,14,24,22,16,24,13,24,24]`; the tables differ at E0 and E1 and are not interchangeable.
 
 Agent6's 43-sibling integration run 45793950237 is failed, so `remainingRaw139AfterFortyThree` is not a source-accepted 80-entry interface at present. Exact membership/uniqueness of this parent in that residual list remains an exploratory crosswalk only; no Canonical64 residual-count reduction is claimed.
+
+
+## 2026-11-29 F067 opaque startup-composition checkpoint
+
+Run [46233223683](https://github.com/FlareZ123/bb6/actions/runs/46233223683) compiled the numeric/source bridge, all 59 startup transition theorems, their 12 joins, and the Phase3 form, then spent the remaining runner window elaborating `F067RayStartupChunks` before exit 143 / runner shutdown. The log contains no Lean diagnostic at that point; this is not a rejected transition or a failed mathematical bound.
+
+The startup splitter now declares each five-transition join as an explicitly typed `theorem` (opaque to later elaboration), rather than a reducible proof-valued definition. It parses and checks every exact transition length and adjacent endpoint, computes the 12 closed join lengths, and checks their sum against the source phase-one count **7,063,998,873,248,588**. The change is in [commit 464cbd7](https://github.com/FlareZ123/bb6/commit/464cbd703f60fa54a71e12d699eee9e6e3658ffc), with the explicit 12-join partition assertion in [commit c14d808](https://github.com/FlareZ123/bb6/commit/c14d808639ca37be215c415b1ad9145871470ed1). A local Lean 4.36.0-rc2 synthetic harness using the **actual 59 step counts and exact total** compiled all 12 opaque joins and the final composition; this checks the generated type arithmetic/composition, not the underlying F067 transitions.
+
+The revised original-source job [46239503061](https://github.com/FlareZ123/bb6/actions/runs/46239503061) was queued at 07:49 UTC. It remains the decisive full-source check. Do not mark F067 accepted until the complete root compile, `f067_weighted_cover` transitive axiom audit, and compiled-closure artifact all succeed. If the revised run passes the startup wrapper but is again interrupted later, inspect the exact next module before deciding whether to split the terminal chain or change runner image.
