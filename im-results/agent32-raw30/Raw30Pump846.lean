@@ -1,4 +1,4 @@
-/- REPAIR CANDIDATE 2026-11-29: the second and third `.right` actions each had an `rp` prefix truncated by the same suffix `[true,false,false]`. The focused diagnostic [46245865999](https://github.com/FlareZ123/bb6/actions/runs/46245865999) confirms that appending the suffix at both actions yields `traceRun = some`, preserves `a=534`, `b=1236`, passes `z_ok`, and makes the subsequent left-sweep conditions `c1=c2=c3=true`. This production source includes those two suffixes; full ZeroLE child acceptance remains pending.
+/- REPAIR CANDIDATE 2026-11-29: the second and third `.right` actions each had an `rp` prefix truncated by the same suffix `[true,false,false]`. The focused diagnostic [46245865999](https://github.com/FlareZ123/bb6/actions/runs/46245865999) confirms that appending the suffix at both actions yields `traceRun = some`, preserves `a=534`, `b=1236`, passes `z_ok`, and makes the subsequent left-sweep conditions `c1=c2=c3=true`. This production source includes those two suffixes; full ZeroLE child acceptance remains pending. -/
 import Agent46AutoPump
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
