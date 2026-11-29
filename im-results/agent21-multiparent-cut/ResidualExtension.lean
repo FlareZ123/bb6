@@ -40,7 +40,7 @@ theorem residuals_extend (B : Nat) (p : PartialMachine) (cut : Nat) (t : Cut)
       have hchild := BB6.Agent31ThreeHole.allMoves_sound _ hv.2 mv
       rw [if_pos hle] at hchild
       have hp' : (refine p s (some mv)) slot = some tr := by
-        by_cases hs : slot = s
+        by_cases hs : s = slot
         · subst slot
           rw [hhole] at hp
           cases hp
