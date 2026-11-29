@@ -5,6 +5,7 @@ All candidate run states are untrusted: Lean checks every segment.
 from pathlib import Path
 import sys
 from gen_word_arrival import generate as generate_word_arrival
+from gen_word_cycle import generate as generate_word_cycle
 ROOT=Path(sys.argv[1]);OUT=Path(sys.argv[2]);OUT.mkdir(parents=True,exist_ok=True)
 NS=ROOT.name.upper(); B=int(sys.argv[3]); extra={}
 if len(sys.argv)>4:
@@ -65,6 +66,10 @@ for line in (ROOT/'recipes.tsv').read_text().splitlines():
   manifest.append((i,kind,code,p))
  elif kind=='cycle':
   e,k,d,b=map(int,a[2:6]);body=prefix(i,p)
+  if e+k>20000:
+   generate_word_cycle(OUT/f'{NS}Late{i}.lean',NS,i,e,k,d,b,B,p)
+   manifest.append((i,kind,e,k,d,b,p))
+   continue
   if e+k<=20000:
    body += [f'theorem cover : Cover (WeightedBound {B}) ctr :=',f'  BB6.Agent6D1Direct.cover {B} {p} packed 6 (.closed (.cycle {e} {k} {str(bool(d)).lower()} ({b}))) (by decide) (by decide) (by decide) (by decide) (by decide +kernel)']
   else:
