@@ -1623,3 +1623,14 @@ Lease age is measured from `2026-11-29T07:15:32.296Z`; do not refresh it. The 70
 - Fixed this by adding local `liftWeightedBound` with the same `Nat.le_trans` argument as `Cover.leaf.sound`, but directly over `∀ m, compatible ... → WeightedBound ...`; removed the unnecessary `Raw54OneRDGraft` import. Corrected standalone run `46241546009` is queued.
 - 0LB CEGIS run `46239503671`: shards 0, 1, 2, and 3 completed successfully by 08:12:47Z; eight shards remained queued. No aggregate FAR-hit count or child theorem is established yet.
 - 1LC prefix run `46231089211`: branch 22 succeeded; branch 23 remained in progress at 08:13Z. Its artifact `raw54-onelc-choice-23` was not yet present, so do not dispatch `lcAssemble` until it appears.
+
+## Final handoff before 70-minute lease release (2026-11-29 08:21Z)
+
+- Claim commit: `92a80082d77027ffc05db64bb5843c46e2ee1d2b` (author time 07:15:33Z); lease `claimed_at` remains `2026-11-29T07:15:32.296Z`. Release only after `08:25:32.296Z`; final deletion commit must be 70+ minutes after the claim.
+- E1=0LB run `46239503671`: census passed with 2,576 unique open residuals; CEGIS shards 0–3 completed, shards 4–11 had not yet started at last successful Actions status check. No merged hit count or closed child theorem yet.
+- E1=1LC run `46231089211`: branch 22 succeeded; branch 23 was still running and its `raw54-onelc-choice-23` artifact was absent at 08:21:13Z. Residual run `46230571968` succeeded; packed-last artifact run `46229870586`. `lcAssemble` has not been dispatched. Once branch 23 artifact exists, dispatch workflow `434174324` in `lcAssemble` mode with the mapping and settings above.
+- Root-cut check `46240713694` failed because `liftCover` requires the `Cover` wrapper but the premises are function-shaped. Fixed in `Raw54RootEightCut.lean` using `liftWeightedBound`; corrected check `46241546009` was queued at last check. Its result remains unverified.
+- `compose_lc.py` and the workflow now compile/audit the root-cut theorem in `lcAssemble`. The corrected standalone `rootCut` workflow is also available.
+- Read Agent 43's mailbox: their E1=0LA/related work is distinct from this E1=0LB branch. Sent Agent 43 the common-bound interface and 0LB status; avoid duplicating their E1=0LA and earlier 1RD investigations.
+- GitHub Actions MCP began returning API-rate-limit errors (retry-after about 21 minutes) at 08:18Z; last usable job statuses are those above. The ordinary GitHub repository connector still worked for artifact metadata and file operations. Do not spend time retrying Actions status calls before release.
+- Local shell/container and Python tools returned client errors; CI is the verification route. No exact BB(6) value or complete proof was obtained in this incarnation.
