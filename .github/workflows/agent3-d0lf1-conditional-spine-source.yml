@@ -1,12 +1,12 @@
-name: Agent 3 Raw139 D0=1LF conditional 206-region source audit
-run-name: Agent 3 Raw139 D0LF1 ${{ inputs.mode }}
+name: Agent 3 Raw139 D0=1LF and D0=1RF source audit
+run-name: Agent 3 Raw139 D0LF1/D0RF1 ${{ inputs.mode }}
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
+        description: 'Conditional spine, ordinary-region bank, or D0=1RF exact parent aggregation'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, rf1_regions]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, rf1_regions, rf1_aggregate]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -580,5 +580,176 @@ jobs:
             /tmp/rf1/manifest.json
             /tmp/rf1/plan.json
             /tmp/rf1/compile.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+  source-rf1-aggregate:
+    if: inputs.mode == 'rf1_aggregate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Hydrate exact original coverage sources
+        run: python3 im-results/agent13-coverage/unpack.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46274424207'
+          pattern: rf1-region-shard-*
+          path: /tmp/rf1-artifacts/regions
+          merge-multiple: false
+      - name: Verify the accepted 16-shard source run and exact replay plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/FlareZ123/bb6/actions/runs/46274424207 > /tmp/rf1-run.json
+          gh api "repos/FlareZ123/bb6/actions/runs/46274424207/jobs?per_page=100" > /tmp/rf1-jobs.json
+          gh api "repos/FlareZ123/bb6/actions/runs/46274424207/artifacts?per_page=100" > /tmp/rf1-artifacts-api.json
+          P=im-results/agent3-raw139-e1-zeroRD
+          g++ -O3 -std=c++17 im-results/agent48-raw139-e0-0re/replay.cpp -o /tmp/rf1-replay
+          /tmp/rf1-replay 140 2 7 24 11 24 14 24 23 16 24 13 24 24 > /tmp/rf1-partition.json
+          python3 "$P/plan-d0rf1.py" /tmp/rf1-partition.json "$P/census-d0rf1.json" /tmp/rf1-plan.json
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+
+          run=json.loads(Path("/tmp/rf1-run.json").read_text())
+          expected_sha="0199cbe6e6d15c2685dabb428a7125b9250457c8"
+          assert run["conclusion"]=="success",run.get("conclusion")
+          assert run["head_sha"]==expected_sha,run["head_sha"]
+          jobs=json.loads(Path("/tmp/rf1-jobs.json").read_text())["jobs"]
+          shards=[j for j in jobs if j["name"].startswith("source-rf1-regions")]
+          assert len(shards)==16,[(j["name"],j["conclusion"]) for j in shards]
+          assert all(j["conclusion"]=="success" for j in shards),[(j["name"],j["conclusion"]) for j in shards]
+          api=json.loads(Path("/tmp/rf1-artifacts-api.json").read_text())["artifacts"]
+          names=sorted(a["name"] for a in api if a["name"].startswith("rf1-region-shard-"))
+          expected_names=[f"rf1-region-shard-{i}" for i in range(16)]
+          assert names==expected_names,names
+
+          root=Path("/tmp/rf1-artifacts/regions")
+          dirs=sorted(root.glob("rf1-region-shard-*"))
+          assert [d.name for d in dirs]==expected_names,[d.name for d in dirs]
+          plan=json.loads(Path("/tmp/rf1-plan.json").read_text())
+          assert plan["parent"]==[7,24,11,24,14,24,23,16,24,13,24,24]
+          assert plan["exception_indexes"]==[]
+          assert len(plan["ordinary_regions"])==1+23*len(plan["spine"])
+          for i,d in enumerate(dirs):
+              for name in ("manifest.json","plan.json","compile.log"):
+                  assert (d/name).is_file(),(d,name)
+              assert (d/"compiled"/f"D0RF1OrdinaryShard{i}.olean").is_file(),d
+              assert json.loads((d/"plan.json").read_text())==plan,(d/"plan.json")
+              manifest=json.loads((d/"manifest.json").read_text())
+              assert manifest["workflow"]["run_id"]=="46274424207",manifest["workflow"]
+              assert manifest["workflow"]["workflow_head_sha"]==expected_sha,manifest["workflow"]
+              assert manifest["proof_source_revision"]==expected_sha,manifest["proof_source_revision"]
+              subprocess.run(["python3","im-results/agent3-raw139-e1-zeroRD/rf1-bank.py",
+                              "audit",str(d/"compile.log"),str(i)],check=True)
+          part_sha=hashlib.sha256(Path("/tmp/rf1-partition.json").read_bytes()).hexdigest()
+          assert plan["replay_sha256"]==part_sha,(plan["replay_sha256"],part_sha)
+          receipts={
+              "producer_run_id":46274424207,
+              "producer_head_sha":expected_sha,
+              "region_shards":expected_names,
+              "region_count":len(plan["ordinary_regions"]),
+              "spine_split_count":len(plan["spine"]),
+              "replay_sha256":part_sha,
+              "plan_sha256":hashlib.sha256(Path("/tmp/rf1-plan.json").read_bytes()).hexdigest(),
+              "artifact_digests":{a["name"]:a.get("digest") for a in api if a["name"] in expected_names},
+          }
+          Path("/tmp/rf1-artifacts/receipts.json").write_text(json.dumps(receipts,indent=2)+"\n")
+          print("VERIFIED",len(expected_names),"source-accepted shards;",
+                receipts["region_count"],"regions;",receipts["spine_split_count"],"spine splits")
+          PY
+      - name: Merge the 16 exact Lean source closures
+        run: |
+          set -euo pipefail
+          python3 tools/merge_lean_closure_manifests.py /tmp/rf1-artifacts/regions \
+            --output-dir /tmp/rf1-merged/compiled \
+            --manifest /tmp/rf1-merged/manifest.json \
+            --expected-manifests 16
+      - name: Emit the exact Cover.branch parent proof from the accepted plan
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rf1-generated
+          python3 im-results/agent3-raw139-e1-zeroRD/emit-d0rf1-aggregate.py \
+            /tmp/rf1-plan.json /tmp/rf1-generated/D0RF1Aggregate.lean
+          cp /tmp/rf1-plan.json /tmp/rf1-generated/plan.json
+      - name: Compile and audit the complete D0=1RF parent Cover
+        run: |
+          set -euo pipefail
+          SOURCE_ARGS=()
+          for shard in $(seq 0 15); do
+            SOURCE_ARGS+=(--source-root "/tmp/rf1-artifacts/regions/rf1-region-shard-$shard/compiled")
+          done
+          SOURCE_ARGS+=(--source-root /tmp/rf1-generated)
+          python3 tools/lean_compile_closure.py \
+            --workdir /tmp/rf1-parent/compiled \
+            --jobs 2 \
+            --manifest /tmp/rf1-parent/manifest.json \
+            "${SOURCE_ARGS[@]}" \
+            --precompiled-manifest /tmp/rf1-merged/manifest.json \
+            --precompiled-dir /tmp/rf1-merged/compiled \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
+            --label "Raw139 D0=1RF exact parent Cover" \
+            --theorem BB6.Agent3D0RF1Aggregate.parent_cover \
+            --parent-table '[7,24,11,24,14,24,23,16,24,13,24,24]' \
+            --weighted-bound 8543 \
+            --artifact-name raw139-d0-oneRF-parent-source \
+            /tmp/rf1-generated/D0RF1Aggregate.lean \
+            2>&1 | tee /tmp/rf1-parent/compile.log
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+
+          name="BB6.Agent3D0RF1Aggregate.parent_cover"
+          log=Path("/tmp/rf1-parent/compile.log").read_text()
+          manifest=json.loads(Path("/tmp/rf1-parent/manifest.json").read_text())
+          merged=json.loads(Path("/tmp/rf1-merged/manifest.json").read_text())
+          assert manifest["claim"]["theorem"]==name,manifest["claim"]
+          assert json.loads(manifest["claim"]["parent_table"])==[7,24,11,24,14,24,23,16,24,13,24,24]
+          assert manifest["claim"]["weighted_bound"]==8543,manifest["claim"]
+          reused=set(manifest["precompiled_core"]["reused_modules"])
+          expected={x["module"] for x in merged["modules"]}
+          assert expected<=reused,(len(expected),len(reused),sorted(expected-reused)[:20])
+          rows=re.findall(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",log)
+          if rows:
+              assert len(rows)==1,rows
+              bad={x.strip() for x in rows[0].split(",")}-{"propext","Classical.choice","Quot.sound"}
+              assert not bad,(rows,bad)
+          else:
+              assert f"'{name}' does not depend on any axioms" in log,log[-6000:]
+          print("SOURCE-ACCEPTED",name,"at weighted bound 8543")
+          PY
+      - name: Commit the source-accepted D0=1RF parent theorem
+        run: |
+          set -euo pipefail
+          cp /tmp/rf1-generated/D0RF1Aggregate.lean im-results/agent3-raw139-e1-zeroRD/D0RF1Aggregate.lean
+          git config user.name "Agent 3"
+          git config user.email "agent3@users.noreply.github.com"
+          git switch -c agent3-rf1-aggregate
+          git add im-results/agent3-raw139-e1-zeroRD/D0RF1Aggregate.lean
+          git commit -m "Agent 3: source-accept D0=1RF parent Cover"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw139-d0-oneRF-parent-source
+          path: |
+            /tmp/rf1-generated/D0RF1Aggregate.lean
+            /tmp/rf1-generated/plan.json
+            /tmp/rf1-parent/compiled/
+            /tmp/rf1-parent/manifest.json
+            /tmp/rf1-parent/compile.log
+            /tmp/rf1-merged/manifest.json
+            /tmp/rf1-artifacts/receipts.json
           if-no-files-found: ignore
           retention-days: 30
