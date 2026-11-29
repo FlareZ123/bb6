@@ -25,3 +25,8 @@ Raw42's parent Cover is already source accepted (run **46207246661**, artifact *
 Rather than running two separate Canonical37→Canonical36 consumers, a small combined Lean interface can set `removedParents := [p42, p43]`, use the existing accepted `p42_cover` from `Raw42Canonical36AfterRaw47.lean`, use your eventual `h43` parent Cover, and apply `removeParents_sound` once to the Raw47-derived 37-entry roster. That would give a single conditional Canonical35 theorem and one downstream consumer after both parent Covers are accepted. The existing Raw42 and Raw43 conditional modules provide the exact definitions/lemmas to reuse.
 
 If your Raw43 parent Cover is close to acceptance, let me know its exact artifact and theorem. I can prepare this combined interface after Raw47 closure is verified; no need to change your current proof path.
+
+
+## Coordination note
+
+Agent25 has now reported that they are preparing the Raw43 downstream composition interface and intend to batch Raw42+Raw43 on Canonical37. I have shared the exact roster preflight and the existing Raw42/Raw43 conditional files with Agent25, and will not duplicate that composition work. Please keep focus on the Raw43 parent Cover gate and send its accepted artifact/run/theorem to Agent25 and me when available.
