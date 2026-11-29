@@ -15,6 +15,10 @@ on:
         description: Reuse oneRE roots (45846437127), zeroRC roots (45827711630), thirteen successful cut groups (45906701973), or the four remaining subparts (45916648450)
         type: string
         default: ''
+      root13_run_id:
+        description: Reuse a completed ZeroLF root13 child run when composing the recovered parent without rerunning its 24 child proofs
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -1441,6 +1445,67 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: raw139-e0-zeroLF-root13-child*-certified
+          path: .tmp/a6-zeroLF/children
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw139-e0-zeroLF-root*-certified
+          run-id: ${{ inputs.recovery_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-zeroLF/shards
+      - name: Compile merged root13 and parent
+        run: |
+          set -euo pipefail
+          work=.tmp/a6-zeroLF
+          base=im-results/agent14-raw139-e0-zeroLF
+          bash "$base/prepare.sh"
+          python3 "$base/merge_root13.py" "$work"
+          target="$work/shards/raw139-e0-zeroLF-root13-certified"
+          mkdir -p "$target/build"
+          python3 tools/lean_compile_closure.py "$work/imports/ZLFRoot13.lean" \
+            --source-root "$work/imports" --precompiled-manifest "$work/root13-merged/manifest.json" \
+            --precompiled-dir "$work/root13-merged/build" --workdir /tmp/a6-zeroLF-root13-parent \
+            --jobs 1 --manifest "$target/manifest.json" --label raw139-e0-zeroLF-root13-recovered \
+            --theorem BB6.Agent14E0LFParent.cZLFRoot13 --weighted-bound 19007 | tee "$target/log"
+          ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$target/log"
+          grep -E "^'BB6.Agent14E0LFParent.cZLFRoot13' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]$" "$target/log"
+          find /tmp/a6-zeroLF-root13-parent -name '*.olean' -exec cp '{}' "$target/build/" ';'
+          python3 "$base/compose.py" "$work"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-parent-certified
+          path: |
+            .tmp/a6-zeroLF/parent
+            .tmp/a6-zeroLF/imports
+          include-hidden-files: true
+          retention-days: 14
+
+  # Recompose the ZeroLF parent from already source-accepted root13 child
+  # artifacts. This avoids rerunning 23 expensive child proofs when only the
+  # parent assembly was skipped by a failed dependency in an earlier run.
+  recover-zeroLF-root13-parent-from-run:
+    if: inputs.variant == 'zeroLF' && inputs.recovery_run_id == '45908931018' && inputs.root13_run_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-zeroLF-root13-split-sources
+          run-id: ${{ inputs.root13_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-zeroLF
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw139-e0-zeroLF-root13-child*-certified
+          run-id: ${{ inputs.root13_run_id }}
+          github-token: ${{ github.token }}
           path: .tmp/a6-zeroLF/children
       - uses: actions/download-artifact@v4
         with:
