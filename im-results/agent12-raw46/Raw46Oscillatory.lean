@@ -156,27 +156,25 @@ theorem yGrowth (n : Nat) :
   have h3 : run0 sourceY 3
       ⟨4,[],rep V (n+1)++[false,false]++rep V (n+2)⟩ =
       some ⟨0,[true,false,true],rep V n++[true,false,false]++rep V (n+2)⟩ := by
-    rw [show rep V (n+1) = [true,true] ++ rep V n by rfl]
     have H := yLeftCap ([true] ++ rep V n ++ [false,false] ++ rep V (n+2))
-    have hr :
-        [true] ++ rep V n ++ [false,false] ++ rep V (n+2)
-          = rep V n ++ [true,false,false] ++ rep V (n+2) := by
-      calc
-        [true] ++ rep V n ++ [false,false] ++ rep V (n+2)
-            = ([true] ++ rep V n) ++ ([false,false] ++ rep V (n+2)) := by
-                simp only [List.append_assoc]
-        _ = (rep V n ++ [true]) ++ ([false,false] ++ rep V (n+2)) := by
-              rw [yRotateV n]
-        _ = rep V n ++ [true,false,false] ++ rep V (n+2) := by
-              simp only [List.append_assoc]
-    rw [← hr]
+    have hc :
+        (⟨4,[],[true] ++ ([true] ++ rep V n ++ [false,false] ++ rep V (n+2))⟩ : Z0) =
+        ⟨4,[],rep V (n+1) ++ [false,false] ++ rep V (n+2)⟩ := by
+      simp [rep,V,List.append_assoc]
+    have hd :
+        (⟨0,[true,false,true],[true] ++ rep V n ++ [false,false] ++ rep V (n+2)⟩ : Z0) =
+        ⟨0,[true,false,true],rep V n ++ [true,false,false] ++ rep V (n+2)⟩ := by
+      apply congrArg (fun r => (⟨0,[true,false,true],r⟩ : Z0))
+      simpa [List.append_assoc] using
+        congrArg (fun r => r ++ [false,false] ++ rep V (n+2)) (yRotateV n)
+    rw [← hc, ← hd]
     exact H
   have h4 : run0 sourceY (2*n)
       ⟨0,[true,false,true],rep V n++[true,false,false]++rep V (n+2)⟩ =
       some ⟨0,[true]++rep U (n+1),[true,false,false]++rep V (n+2)⟩ := by
     have H := sweepR sourceY 0 [true] [] V U 2 yRight n U
       ([true,false,false]++rep V (n+2))
-    simpa only [List.nil_append,List.append_assoc,List.cons_append,rep_snoc U n,rep] using H
+    simpa only [List.nil_append,List.append_assoc,List.cons_append,rep_snoc U n,rep,U] using H
   have h5 : run0 sourceY 2
       ⟨0,[true]++rep U (n+1),[true,false,false]++rep V (n+2)⟩ =
       some ⟨0,[false]++rep U (n+2),[false]++rep V (n+2)⟩ := by
@@ -209,7 +207,7 @@ theorem yGrowth (n : Nat) :
       some ⟨2,[false,true,true]++rep U (n+2),[false]++rep V (n+2)⟩ := by
     have H := sweepL sourceY 2 [false] [false] W V 4 yBack (n+1)
       ([true,true]++rep U (n+2)) V
-    simpa only [List.append_assoc,List.cons_append,rep_snoc V (n+1),rep] using H
+    simpa only [List.nil_append,List.append_assoc,List.cons_append,rep_snoc V n,rep] using H
   have h10 : run0 sourceY 5
       ⟨2,[false,true,true]++rep U (n+2),[false]++rep V (n+2)⟩ =
       some (familyY (n+1)) := by
@@ -282,7 +280,7 @@ theorem gGrowth (n : Nat) :
   have h1 : run0 sourceG 1 (familyG n) =
       some ⟨1,[true,true]++L,rep V n++[true]⟩ := by
     rw [← yRotateV n]
-    simpa only [familyG,L,rep,V,List.append_assoc,List.cons_append] using
+    simpa only [familyG,L,rep,V,List.nil_append,List.append_assoc,List.cons_append] using
       gBegin ([false]++rep [false] n) ([true]++rep V n)
   have h2 : run0 sourceG (2*n)
       ⟨1,[true,true]++L,rep V n++[true]⟩ =
@@ -300,16 +298,16 @@ theorem gGrowth (n : Nat) :
         [false]++W++rep W n++[true,true]++L := by
       calc
         _ = [false]++W++([true]++rep U n)++[true]++L := by
-          simp only [W,List.append_assoc,List.cons_append]
-        _ = _ := by rw [ht]; simp only [List.append_assoc,List.cons_append]
+          simp only [W,List.nil_append,List.append_assoc,List.cons_append]
+        _ = _ := by rw [ht]; simp only [List.nil_append,List.append_assoc,List.cons_append]
     rw [he] at H
-    simpa only [List.append_assoc,List.cons_append] using H
+    simpa only [List.nil_append,List.append_assoc,List.cons_append] using H
   have h4 := gBackStart (rep W n++[true,true]++L)
   have h5 : run0 sourceG (4*n)
       ⟨2,[false]++rep W n++[true,true]++L,[false]++V⟩ =
       some ⟨2,[false,true,true]++L,[false]++rep V (n+1)⟩ := by
     have H := sweepL sourceG 2 [false] [false] W V 4 gBack n ([true,true]++L) V
-    simpa only [List.append_assoc,List.cons_append,rep_snoc V n,rep] using H
+    simpa only [List.nil_append,List.append_assoc,List.cons_append,rep_snoc V n,rep] using H
   have h6 : run0 sourceG 5
       ⟨2,[false,true,true]++L,[false]++rep V (n+1)⟩ =
       some (familyG (n+1)) := by
