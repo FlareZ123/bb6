@@ -18,14 +18,17 @@ def exception19Time : Nat :=
 theorem blank_nineteenth_exception :
     ObsEq (run exception19Time blank)
       (DRegularSource.sourceSection ⟨9*t19+10,9,1⟩) := by
-  simpa only [exception19Time] using
-    (source_chain
-      BB6.Agent2EighteenthRoot.reentry18Time
-      (DRegular.accumulated 9780 seed19)
-      blank
-      (DRegularSource.sourceSection seed19)
-      (DRegularSource.sourceSection ⟨9*t19+10,9,1⟩)
-      BB6.Agent2EighteenthRoot.blank_eighteenth_reentry
-      blank_nineteenth_segment)
+  change ObsEq
+    (run (BB6.Agent2EighteenthRoot.reentry18Time +
+      DRegular.accumulated 9780 seed19) blank)
+    (DRegularSource.sourceSection ⟨9*t19+10,9,1⟩)
+  exact source_chain
+    BB6.Agent2EighteenthRoot.reentry18Time
+    (DRegular.accumulated 9780 seed19)
+    blank
+    (DRegularSource.sourceSection seed19)
+    (DRegularSource.sourceSection ⟨9*t19+10,9,1⟩)
+    BB6.Agent2EighteenthRoot.blank_eighteenth_reentry
+    blank_nineteenth_segment
 
 end BB6.Agent2NineteenthRoot
