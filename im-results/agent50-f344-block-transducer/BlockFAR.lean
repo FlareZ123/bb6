@@ -38,17 +38,17 @@ def atCell {A : Nat} (blank : Fin A) : List (Fin A) → Nat → Fin A
   | _::r, n+1 => atCell blank r n
 
 theorem atCell_zero {A : Nat} (blank : Fin A) (xs : List (Fin A)) :
-    at blank xs 0 = xs.headD blank := by
+    atCell blank xs 0 = xs.headD blank := by
   cases xs <;> rfl
 
 theorem atCell_tail {A : Nat} (blank : Fin A) (xs : List (Fin A)) (i : Nat) :
-    at blank xs.tail i = at blank xs (i+1) := by
+    atCell blank xs.tail i = atCell blank xs (i+1) := by
   cases xs <;> rfl
 
 def Represents {Q A : Nat} (blank : Fin A) (c : Config Q A)
     (l r : List (Fin A)) : Prop :=
-  (∀ i : Nat, c.tape (c.h - (i : Int) - 1) = at blank l i) ∧
-  (∀ i : Nat, c.tape (c.h + (i : Int)) = at blank r i)
+  (∀ i : Nat, c.tape (c.h - (i : Int) - 1) = atCell blank l i) ∧
+  (∀ i : Nat, c.tape (c.h + (i : Int)) = atCell blank r i)
 
 theorem rep_blank {Q A : Nat} (blank : Fin A) (q : Fin Q) :
     Represents blank (blankConfig blank q) [] [] := by
@@ -57,7 +57,7 @@ theorem rep_blank {Q A : Nat} (blank : Fin A) (q : Fin Q) :
 theorem rep_read {Q A : Nat} {blank : Fin A} {c : Config Q A}
     {l r : List (Fin A)} (h : Represents blank c l r) :
     c.tape c.h = r.headD blank := by
-  simpa [at_zero] using h.2 0
+  simpa [atCell_zero] using h.2 0
 
 theorem rep_right {Q A : Nat} {blank : Fin A} {c : Config Q A}
     {l r : List (Fin A)} (h : Represents blank c l r)
@@ -73,11 +73,11 @@ theorem rep_right {Q A : Nat} {blank : Fin A} {c : Config Q A}
     | succ i =>
       have hc : c.h + 1 - (↑(i+1) : Int) - 1 = c.h - (i : Int) - 1 := by omega
       rw [hc, if_neg (by omega)]
-      simpa only [at] using hl i
+      simpa only [atCell] using hl i
   · intro i
     simp only [applyMove, ht, ite_true]
     have hc : c.h + 1 + (i : Int) = c.h + (↑(i+1) : Int) := by omega
-    rw [hc, if_neg (by omega), at_tail]
+    rw [hc, if_neg (by omega), atCell_tail]
     exact hr (i+1)
 
 theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
@@ -89,7 +89,7 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
   · intro i
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
     have hc : c.h + (-1) - (i : Int) - 1 = c.h - (↑(i+1) : Int) - 1 := by omega
-    rw [hc, if_neg (by omega), at_tail]
+    rw [hc, if_neg (by omega), atCell_tail]
     exact hl (i+1)
   · intro i
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
@@ -97,18 +97,18 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
     | zero =>
       have hc : c.h - 1 + (0 : Int) = c.h - 1 := by omega
       rw [hc, if_neg (by omega)]
-      simpa [at_zero] using hl 0
+      simpa [atCell_zero] using hl 0
     | succ i =>
       cases i with
       | zero =>
         have hc : c.h - 1 + (↑(0+1) : Int) = c.h := by omega
         rw [hc, if_pos rfl]
-        simp [at]
+        simp [atCell]
       | succ i =>
         have hc : c.h - 1 + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
         rw [hc, if_neg (by omega)]
         have h' := hr (i+1)
-        simpa only [at_tail] using h'
+        simpa only [atCell_tail] using h'
 
 structure Certificate {Q A : Nat} (D : Type) (p : PartialMachine Q A)
     (blank : Fin A) (startQ : Fin Q) where
@@ -326,10 +326,10 @@ def cert {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
   unknown_bad := by
     intro l q a hp
     have hr := h.2.2.2.2.2 l q a
-    unfold rule at hr
+    unfold rule atCell hr
     cases hh : p (q,a) with
     | none => simpa [hh] using hr
-    | some mv => simp [hh] at hp
+    | some mv => simp [hh] atCell hp
   right_closed := by
     intro l q a mv hp hd
     have hr := h.2.2.2.2.2 l q a
@@ -337,7 +337,7 @@ def cert {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
   left_closed := by
     intro l q a mv j b v t hp hd hl hv ht
     have hr := h.2.2.2.2.2 l q a
-    simp [rule,hp,hd] at hr
+    simp [rule,hp,hd] atCell hr
     exact hr j b v t hl hv ht
 
 theorem sound {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
