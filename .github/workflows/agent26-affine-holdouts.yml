@@ -1,0 +1,66 @@
+name: Agent26 residue-closed affine holdout search
+on:
+  workflow_dispatch:
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generator and search exact live roster shard
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=im-results/agent26-affine-sweep
+          python -m py_compile "$D/affine_sweep.py"
+          python "$D/affine_sweep.py" --shard "$SHARD" --seconds 15
+          python - "$D/HoldoutAffineShard$SHARD.json" <<'PY'
+          import json,sys
+          rows=json.load(open(sys.argv[1]))
+          print("Candidates:",sum(x["status"]=="symbolically closed" for x in rows))
+          PY
+      - name: Install pinned Lean and hydrate coverage sources
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+      - name: Kernel check exact symbolic candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=im-results/agent26-affine-sweep
+          ROOT="$D/HoldoutAffineShard$SHARD.lean"
+          python tools/lean_compile_closure.py --workdir /tmp/affine-compiled --jobs 3 --manifest /tmp/affine-manifest.json --label "affine holdout shard $SHARD" "$ROOT" 2>&1 | tee /tmp/affine-lean.log
+          python - "$D/HoldoutAffineShard$SHARD.json" /tmp/affine-lean.log <<'PY'
+          import json,re,sys
+          rows=json.load(open(sys.argv[1]))
+          expected={f'M{x["index"]:03d}.never' for x in rows if x["status"]=="symbolically closed"}
+          log=open(sys.argv[2]).read()
+          accepted=set()
+          for name,axioms in re.findall(r"'([^']+\.never)' depends on axioms: \[([^\]]*)\]",log):
+              if 'BB6.Agent26AffineSweep.HoldoutAffineShard' not in name: continue
+              assert set(x.strip() for x in axioms.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+              accepted.add('.'.join(name.split('.')[-2:]))
+          assert accepted==expected,(accepted,expected)
+          print("Accepted exact holdouts:",sorted(accepted))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: affine-holdouts-${{ matrix.shard }}
+          path: |
+            im-results/agent26-affine-sweep/HoldoutAffineShard*.lean
+            im-results/agent26-affine-sweep/HoldoutAffineShard*.json
+            /tmp/affine-manifest.json
+            /tmp/affine-lean.log
