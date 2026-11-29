@@ -1,3 +1,44 @@
+# Current status — 2026-11-29 17:05Z
+
+The Raw55 parent is **not yet completely covered**, and no exact BB(6) upper bound follows. The currently source-accepted Raw55 local complement remains the original 274 five-hole cylinders until the pending combined source gate passes.
+
+## Current branch evidence
+
+| Branch / component | Status | Residual matches |
+|---|---|---:|
+| Three uniform sweep cylinders | Locally kernel-checked; original-source consumer pending | 3 cylinders |
+| E1=0RA, E1=0RE, E1=1LC, E1=1RD | Combined original-source gate pending in run 46283630999 | 30 |
+| E1=0RF | Independently source-accepted in run 46190856366; all_branch axiom audit passed | 14 |
+| E1=0RB | Not accepted: runs 46272341244 and 46285220153 were terminated before final audit while BiDFA leaves 158/160 were still compiling | 12 |
+| E1=0RD | Raw55RDData.all_rd is a candidate source proof; not yet accepted | 6 |
+| E1=0LB | Not accepted: run 46190856366 hit maxRecDepth in Raw55LBShard_root_11_17.lean:37 | 8 |
+
+The old LB/RF batch therefore has a mixed outcome: **RF passed; LB did not**. Do not describe the entire batch as accepted, and do not count LB as covered.
+
+## Current combined candidate (not yet kernel-checked)
+
+Raw55Canonical37GraftRBRDRF.lean composes the accepted RF branch with the proposed RB and RD Covers and the RA/RE/LC/1RD base subset. Its exact finite-list targets are:
+
+- 32 additional residuals removed from the 241-entry base subset (RB 12, RD 6, RF 14);
+- 209 remaining five-hole residuals;
+- 245 Canonical37 roster entries (36 unchanged representatives plus the 209 Raw55 residuals);
+- Raw55 literal completion mass 209·25^5 = 2,041,015,625, versus 25^7 = 6,103,515,625 initially, a conditional 66.56% reduction.
+
+These are candidate counts and arithmetic identities, **not accepted theorems** until the combined Lean source gate passes.
+
+The two large RB BiDFA certificates (158 and 160) caused repeat runner terminations when compiled in a monolithic module. im-results/agent32-raw59/emit_rungram.py now supports sharded emission: one data module, twelve row-proof modules, and a small root module. im-results/agent9-raw55-re/generate_siblings.py uses this only for RB certificates 158/160, preserving the root module names consumed by Raw55RBData.
+
+The shared dispatcher target weighted-tnf-raw55-sibling-progress now regenerates RB/RF/RD, compiles the combined candidate with two workers, audits the new theorems, and attempts to reuse source-accepted precompiled closures from:
+- base subset run 46283630999 (pending);
+- RF run 46190856366 (accepted);
+- Canonical37/Raw112 delta run 46246553619 (accepted).
+
+Artifact reuse is optional: unavailable or incompatible artifacts fall back to source compilation. The combined target has not yet been dispatched against this updated workflow. The queued standalone RB retry was cancelled to avoid duplicating the combined compile.
+
+Next useful actions: allow run 46283630999 to finish; dispatch the updated combined target; inspect the RB row-sharded modules if compilation still fails; separately lower LB shard size before another LB attempt. Preserve the distinction between individual branch acceptance, the combined Raw55 theorem, the Canonical37 graft, and a complete BB(6) proof.
+
+---
+
 # Raw55 D1 sibling: source-checked first-hole refinement
 
 **Parent:** `1RB---_1RC---_0RD---_1LD0RE_------_------`, the D1=0RE sibling of the authentic first-one cylinder. The parent has seven undefined transitions.
