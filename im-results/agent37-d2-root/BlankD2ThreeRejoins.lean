@@ -30,7 +30,7 @@ private theorem close3 (t : Nat) :
     so elaboration never has to compare unfolded primitive executions. -/
 private theorem obs_of_eq {c d : Cfg} (h : c = d) : ObsEq c d := by
   subst d
-  exact cfgEq_refl (represent c)
+  exact ⟨BB6.Padding.tapeEq_refl _, rfl, BB6.Padding.tapeEq_refl _, rfl⟩
 
 private theorem append_regular (n k : Nat) (c : Cfg) (s t : DRegular.L)
     (hs : ObsEq (run n c) (DRegularSource.sourceSection s))
