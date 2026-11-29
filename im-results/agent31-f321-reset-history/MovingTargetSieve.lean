@@ -38,7 +38,7 @@ theorem sieve_sound (B fuel n r k : Nat)
     (hc : sieve B fuel n r=true) :
     ∃ L, L≤24*k+18 ∧ farTest L k=false := by
   obtain ⟨j,hj⟩ := hclass
-  rw [sieve] at hc
+  rw [sieve.eq_def] at hc
   split at hc
   · omega
   · split at hc
