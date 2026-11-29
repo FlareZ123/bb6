@@ -177,7 +177,8 @@
     "depth": 2,
     "limit": 500,
     "bound": 1000,
-    "certified": []
+    "certified": [],
+    "scan_depth_boundary": true
   },
   "raw17_0lc": {
     "table": "1RB---1RC0LC1LB---------------------",

@@ -100,6 +100,8 @@ def main():
         env = dict(os.environ)
         if cfg.get("native_late_state"):
             env["BB6_LATE_STATE"] = "1"
+        if cfg.get("scan_depth_boundary"):
+            env["BB6_SCAN_DEPTH_BOUNDARY"] = "1"
         subprocess.run([str(binary),cfg["table"],str(cfg["cut"]),str(cfg["limit"]),
             str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True,env=env)
 

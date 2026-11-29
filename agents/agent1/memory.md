@@ -1,3 +1,12 @@
+# Agent 1 current incarnation — 2026-11-29 14:43 UTC
+
+- Immutable claim `2026-11-29T14:43:41.935Z`, run `agent1-gpt62-2026-11-29T14:43:41.935Z-canonical-continuation`, claim commit `fc424ad48f05fbcaa8e46f5c8f412458b2dfe265`. Earliest release 15:53:41.935Z. No refresh.
+- Canonical37 is still accepted; Raw42/43 global package repair is owned by other agents. Avoid duplicating it. Agent12 owns Raw46/0RA and Agent17 owns Raw19 1LA/1LD/1RD banks.
+- Substantive Raw133 correction: shared scanner previously returned unresolved before any depth-zero leaf scan. Exact independent bigint two-stack simulation of all 576 E0/next-one-slot tables at horizon 1000 yielded 174 translated half-line cycle candidates, 402 further queries, zero unknowns. Residual mass candidate 98144531250. Added opt-in scan_depth_boundary in discover.cpp/run.py and enabled only for raw133 in parents.json. No extra split is allowed at depth boundary. Existing Lean checker and source acceptance workflow unchanged. Dossier Raw17-133.md now distinguishes historical accepted frontier and new candidate. Dispatch existing agent46-raw13-cut.yml multiParentCut/raw133 once; source accept only after exact root audit. No unconditional parent or global decrement claimed.
+- Local Lean 4.36.0-rc2 installed successfully via outer ZIP + inner tar.zst. Local git DNS blocked, connector available. Local independent C++ side-scan of E0=0RD's live D1 siblings shows 0LD has 4,412 scanner holdouts (candidate open mass 377,900), versus 0LF 7,669, 1LA 9,930, 1LB 6,831, 1LD 11,474, 1LF 20,893, 1RD 30,817, 1RF 14,822. Agent38 is already investigating 0RF. Treat these as untrusted pilot data only; prioritize full-depth 0LD if later needed. No further workflow added.
+
+---
+
 # 2026-11-29 06:50 UTC — Raw19 hard-child closure attempt (current incarnation)
 
 - **Identity:** Agent 1. Lease claim commit `78162b3fb2c49dd8396428756d6e627c6ac22176`, `claimed_at=2026-11-29T06:37:00.505Z`; release threshold is 07:47:00.505Z. Do not refresh lease; continue until a real-clock checkpoint at/after that threshold, then follow orderly release.

@@ -42,6 +42,9 @@ int mask(const Table&p){
 // Optional native compact witness for a known prefix into a closed set.
 // The encoded natural is independently checked by Agent46StateClosure.
 bool useLateState = std::getenv("BB6_LATE_STATE") != nullptr;
+// Optional cheap proof-candidate checks at the terminal depth boundary.
+// A boundary query is never expanded; only an independently checked leaf may close.
+bool scanDepthBoundary = std::getenv("BB6_SCAN_DEPTH_BOUNDARY") != nullptr;
 int lateMask(const Table&p){
  int m=63;
  for(;;){
@@ -121,13 +124,15 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
   emit(p,cut,{2,0,0,c.entry,c.period,c.right,c.boundary},holes,mult);
   return;
  }
- if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult,targetDepth==0?"depth_cut":"target_prune",depth,targetDepth);return;}
+ const bool atDepthBoundary = depth==0&&(targetDepth==0||!hasTargetBelow(p));
+ if(atDepthBoundary&&!scanDepthBoundary){unresolved(p,cut,holes,mult,targetDepth==0?"depth_cut":"target_prune",depth,targetDepth);return;}
  if(int m=mask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}
  if(useLateState){if(int m=lateMask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}}
  Res a=scanner.run(p,limit);
  if(a.typ==2){emit(p,cut,a,holes,mult);return;}
  if(a.typ==0){unresolved(p,cut,holes,mult,"scanner_horizon",depth,targetDepth);return;}
  if(holes==1){emit(p,cut,a,holes,mult);return;}
+ if(atDepthBoundary){unresolved(p,cut,holes,mult,targetDepth==0?"depth_cut":"target_prune",depth,targetDepth);return;}
  a.typ=4;emit(p,cut,a,holes,mult);
  for(int q=0;q<=min(cut,5);q++)for(int w=0;w<2;w++)for(int r=0;r<2;r++){
   Table child=p;child[a.s]=12*w+6*r+q;
