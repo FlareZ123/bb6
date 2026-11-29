@@ -21,4 +21,4 @@ Kernel output:
 - `BB6.Agent11RadixBiDFA.never`, `inv_step`, `live`: propext, Classical.choice, Quot.sound.
 - `BB6.Agent11Raw56.Radix16169.never` and `live_all`: propext, Classical.choice, Quot.sound.
 
-No sorry or native_decide. This is a locally source-checked leaf proof, not yet a source-accepted CI child closure. The existing 1LB recovery run 46238664279 is independently in progress; this is a faster fallback and reusable mechanism for other hard BiDFA witnesses.
+No sorry or native_decide. The checker is now also used in the complete 1LB child Cover, source accepted in CI run 46240946767 (artifact 15302402240). The superseded array-based recovery run 46238664279 was cancelled. See [complete 1LB result](../../results/2026-11-29-raw56-e0-1lb-complete-agent11.md). The radix checker is a reusable mechanism for other hard BiDFA witnesses.
