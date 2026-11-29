@@ -660,6 +660,7 @@ jobs:
           python im-results/agent25-raw43/overlay_manifest.py \
             "$work/evidence/raw47-kernel-replay-report.json" "$generated" \
             --source-root "$generated" \
+            --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \
             --workdir "$work/canonical37-manifest-work" \
             --manifest-only --allow-missing-objects \
             --artifact-dir "$canonical" \

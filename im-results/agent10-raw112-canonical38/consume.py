@@ -175,6 +175,8 @@ def main():
         "accepted_predecessor": predecessor,
         "raw39_parent": parent,
         "raw39_transport_mode": transport["mode"],
+        # The source-checked generated bridge differs from the tracked proposal.
+        "raw39_bridge_source_sha256": raw39.sha(bridge),
         "raw39_transport_affected_modules": transport["affected_modules"],
         "previous_residual_count": 39,
         "remaining_residual_count": 38,

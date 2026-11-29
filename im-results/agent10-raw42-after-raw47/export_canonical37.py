@@ -274,6 +274,12 @@ def prepare(args: argparse.Namespace) -> int:
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, destination)
 
+    # Bind the explicit generated bridge override to the actual source-check
+    # receipt, not to source-root precedence or a tracked proposal.
+    raw112 = json.loads((evidence / EVIDENCE_FILES[0]).read_text(encoding="utf-8"))
+    bridge = output / "Raw39Canonical40Bridge.lean"
+    assert bridge.is_file() and sha(bridge) == raw112["raw39_bridge_source_sha256"]
+
     stage_entries = []
     replay_specs = (
         ("raw39", "raw39-replay-metadata", "kernel-tool", "raw39-replay-report.json"),
@@ -456,6 +462,9 @@ def package(args: argparse.Namespace) -> int:
     module_map = {entry["module"]: entry for entry in modules}
     assert len(module_map) == len(modules)
     validate_overlay_evidence(evidence_dir, raw47_replay, module_map)
+    bridge_entry = module_map["Raw39Canonical40Bridge"]
+    assert bridge_entry["source_sha256"] == raw112["raw39_bridge_source_sha256"]
+    assert bridge_entry["olean_sha256"] == raw112["roots"]["Raw39Canonical40Bridge.olean"]
     canonical40_pin = validate_canonical40_source_pin(evidence_dir, raw112, module_map)
     stage_map = {item["module"]: item for item in stage_index["stage_modules"]}
     assert len(stage_map) == len(stage_index["stage_modules"])
