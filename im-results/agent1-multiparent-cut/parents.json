@@ -282,7 +282,13 @@
     "depth": 4,
     "limit": 1000,
     "bound": 1000,
-    "certified": []
+    "certified": [],
+    "auto_certify_open": {
+      "branch": "1LA",
+      "max_certified": 1,
+      "max_attempts": 100,
+      "node_budget": 10000
+    }
   },
   "raw19_0lb": {
     "table": "1RB---1RC---0LC0LB------------------",
