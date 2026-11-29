@@ -86,7 +86,7 @@ theorem remove_comm (frontier a b : List PartialMachine) :
     simp only [Q0RosterConsume.removeCovered, List.filter_cons, List.any_append] at *
     cases ha : a.any (Q0ExhaustiveTree.sameTable p) <;>
       cases hb : b.any (Q0ExhaustiveTree.sameTable p) <;>
-      simp [ha,hb,ih]
+      simp [ha,hb,ih, Bool.and_comm]
 
 theorem after148_then151 :
     Q0RosterConsume.removeCovered rem148 [q0151] = remBoth := by
