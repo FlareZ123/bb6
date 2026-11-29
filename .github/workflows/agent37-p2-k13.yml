@@ -1,9 +1,9 @@
-name: Agent 37 Cryptid k13 mod81 source proof (manual)
+name: Agent 37 D source proof suite (manual)
 on:
   workflow_dispatch:
     inputs:
       target:
-        description: Select the conditional source certificate suite
+        description: Select the D source-certificate suite
         type: choice
         required: true
         default: packet_boundary
@@ -12,12 +12,13 @@ on:
           - k13
           - safe_e
           - second_reentry
+          - regular_bound
   workflow_call:
 permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ inputs.target != 'packet_boundary' && inputs.target != 'safe_e' && inputs.target != 'second_reentry' && !contains(github.event.head_commit.message, 'retire one-shot') }}
+    if: ${{ inputs.target != 'packet_boundary' && inputs.target != 'safe_e' && inputs.target != 'second_reentry' && inputs.target != 'regular_bound' && !contains(github.event.head_commit.message, 'retire one-shot') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
@@ -203,3 +204,20 @@ jobs:
           set -euo pipefail
           lean --version
           python3 -u im-results/agent37-echain/reproduce-safe-e.py Seed24956SecondReentry OddDepthAffineAlignment OddDepthSecondReturn D5SecondReturn EChain169Split ExternalCall42Prefix ExternalCall54Prefix ExternalCall61Prefix ExternalCall67Prefix ExternalCall75Prefix ExternalCall85Prefix ExternalCall91Prefix ExternalCall99Prefix ExternalCall107Prefix ExternalTerminalHalt
+
+  regular_bound:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'regular_bound' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Independently reproduce the exact-source regular/NFA invariant bound
+        run: |
+          set -euo pipefail
+          bash im-results/agent26-d-halting-density/reproduce-automata.sh
