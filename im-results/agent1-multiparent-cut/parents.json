@@ -1,0 +1,22 @@
+{
+  "raw15": {
+    "table": "1RB---1RC---0LB---------------------",
+    "cut": 3,
+    "holes": 9,
+    "query_steps": 3,
+    "query_slot": 3,
+    "depth": 3,
+    "limit": 500,
+    "bound": 1000
+  },
+  "raw26": {
+    "table": "1RB---1RC---0RD---1LA---------------",
+    "cut": 4,
+    "holes": 8,
+    "query_steps": 5,
+    "query_slot": 3,
+    "depth": 3,
+    "limit": 500,
+    "bound": 1000
+  }
+}
