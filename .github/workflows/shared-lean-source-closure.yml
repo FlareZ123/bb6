@@ -1945,6 +1945,10 @@ jobs:
                   raise SystemExit('Raw46 root join does not export the exact seven-child Cover')
               if not checked_cover('BB6.Agent1Raw46_0Ra.parent_cover',7014):
                   raise SystemExit('Raw46 C1=0RA child Cover has the wrong bound or type')
+              if 'BB6.Agent1Raw46_0Ra.frontier_count : frontier.length = 0' not in log:
+                  raise SystemExit('Raw46 C1=0RA frontier is not proven empty')
+              if 'BB6.Agent1Raw46_0Ra.frontier_mass : openMass 6 4 parentCut = 0' not in log:
+                  raise SystemExit('Raw46 C1=0RA open frontier mass is not proven zero')
               if 'BB6.Agent12Raw46OneLB.cover : Cover (WeightedBound 2135)' not in log:
                   raise SystemExit('Raw46 C1=1LB child Cover has the wrong bound or type')
               if not checked_cover('BB6.Agent10Raw46C1RB.cover',179):
@@ -2012,6 +2016,10 @@ jobs:
                   raise SystemExit('Raw46 C1=0RA child Cover has the wrong bound or type')
               if not checked_cover('BB6.Agent1Raw46_1Rb.parent_cover',7014):
                   raise SystemExit('Raw46 C1=1RB child Cover has the wrong bound or type')
+              if 'BB6.Agent1Raw46_1Rb.frontier_count : frontier.length = 0' not in log:
+                  raise SystemExit('Raw46 C1=1RB frontier is not proven empty')
+              if 'BB6.Agent1Raw46_1Rb.frontier_mass : openMass 6 4 parentCut = 0' not in log:
+                  raise SystemExit('Raw46 C1=1RB open frontier mass is not proven zero')
               if 'BB6.Agent12Raw46OneLB.cover : Cover (WeightedBound 2135)' not in log:
                   raise SystemExit('Raw46 C1=1LB child Cover has the wrong bound or type')
               if not checked_cover('BB6.Agent10Raw46C1RB.cover',179):
