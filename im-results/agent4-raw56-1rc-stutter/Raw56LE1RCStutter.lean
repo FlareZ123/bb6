@@ -44,30 +44,14 @@ private theorem q_cases (q : Fin 6) :
 theorem safe_root : Safe root := by
   simp [Safe,root]
 
-private theorem incomingB (b : Bool) (q : Fin 6) (a : Bool) (mv : Move)
-    (h : table b (q,a) = some (some mv)) (hn : mv.next = 1) :
-    mv.write = true ∧ mv.right = true := by
-  rcases q_cases q with rfl|rfl|rfl|rfl|rfl|rfl
-  all_goals
-    cases a <;> cases b <;> simp_all [table]
-
 theorem safe_step (b : Bool) (z w : Z0)
     (h : step0 (table b) z = some w) : Safe w := by
   rcases z with ⟨q,l,r⟩
-  cases ht : table b (q,l.headD false) with
-  | none => simp [step0,ht] at h
-  | some x =>
-      cases x with
-      | none => simp [step0,ht] at h
-      | some mv =>
-          have hmove : move0 mv ⟨q,l,r⟩ = w := by
-            simpa [step0,ht] using h
-          by_cases hn : mv.next = 1
-          · have hw := incomingB b q (l.headD false) mv ht hn
-            rw [hmove]
-            simp [Safe,move0,hw.1,hw.2,hn]
-          · rw [hmove]
-            simp [Safe,move0,hn]
+  rcases q_cases q with rfl|rfl|rfl|rfl|rfl|rfl <;>
+    cases b <;>
+    cases l with
+    | nil => simp [step0,table,move0,Safe] at h ⊢ <;> rfl
+    | cons a l => cases a <;> simp [step0,table,move0,Safe] at h ⊢ <;> rfl
 
 theorem safe_run (b : Bool) (n : Nat) (z w : Z0)
     (hz : Safe z) (h : run0 (table b) n z = some w) : Safe w := by
@@ -90,9 +74,11 @@ def block (b : Bool) (z : Z0) : Option Z0 :=
 
 theorem cost_pos (b : Bool) (z : Z0) : 0 < cost b z := by
   unfold cost
-  split
-  · cases b <;> simp
-  · simp
+  by_cases h : z.q = 1 ∧ z.l.headD false = true
+  · rw [if_pos h]
+    cases b <;> decide
+  · rw [if_neg h]
+    decide
 
 private theorem step_eq_of_not_B1 (z : Z0)
     (hB : ¬ (z.q = 1 ∧ z.l.headD false = true)) :
