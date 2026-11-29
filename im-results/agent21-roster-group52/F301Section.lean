@@ -64,7 +64,7 @@ def clearPush : Nat → List Bool → List Bool
   | k+1,l => clearPush k (push false l)
 
 /-- B's unbounded clearing sweep, with the exact zipper output. -/
-theorem sweepB (k : Nat) (l s : List Bool) :
+theorem sweepB_f301 (k : Nat) (l s : List Bool) :
     runR machine k (cfg 1 l (List.replicate k true ++ s)) =
       cfg 1 (clearPush k l) s := by
   induction k generalizing l with
@@ -143,7 +143,7 @@ def nextSection (l r : List Bool) : Section :=
     let result := rightCase (clearPush k (push true l)) s
     ⟨1+k+result.clock,result.next⟩
 
-theorem section_run (l r : List Bool) :
+theorem section_run_f301 (l r : List Bool) :
     runR machine (nextSection l r).clock (cfg 0 l r) = (nextSection l r).next := by
   unfold nextSection
   split <;> rename_i hr
@@ -152,7 +152,7 @@ theorem section_run (l r : List Bool) :
     let k := (splitOnes r.tail).1
     let s := (splitOnes r.tail).2
     have hsplit := splitOnes_spec r.tail
-    have hb := sweepB k (push true l) s
+    have hb := sweepB_f301 k (push true l) s
     change r.tail = List.replicate k true ++ s ∧ get s 0 = false at hsplit
     rw [← hsplit.1] at hb
     change runR machine (1+k+(rightCase (clearPush k (push true l)) s).clock) (cfg 0 l r) =
@@ -207,9 +207,9 @@ theorem rightCase_terminal (l s : List Bool) (hs : get s 0 = false)
         · simp [runR,step,move,machine,hs,h1',h2']
       · split at hn <;> cases hn
 
-theorem section_terminal (l r : List Bool) (hn : (nextSection l r).next = none) :
+theorem section_terminal_f301 (l r : List Bool) (hn : (nextSection l r).next = none) :
     RHalt machine (cfg 0 l r) (nextSection l r).clock := by
-  have dead := section_run l r
+  have dead := section_run_f301 l r
   rw [hn] at dead
   refine ⟨by rw [dead]; rfl, ?_⟩
   unfold nextSection at hn ⊢
@@ -224,7 +224,7 @@ theorem section_terminal (l r : List Bool) (hn : (nextSection l r).next = none) 
     change (rightCase L s).next = none at hn
     have hsplit := splitOnes_spec r.tail
     change r.tail = List.replicate k true ++ s ∧ get s 0 = false at hsplit
-    have hb := sweepB k (push true l) s
+    have hb := sweepB_f301 k (push true l) s
     rw [← hsplit.1] at hb
     have ht := rightCase_terminal L s hsplit.2 hn
     simp only [ite_eq_right hr]
@@ -245,7 +245,7 @@ theorem rightCase_none_iff (l s : List Bool) : (rightCase l s).next = none ↔
   cases e1 : get s 1 <;> cases e2 : get s 2 <;> cases e3 : get s 3 <;>
     cases e4 : get s 4 <;> simp
 
-theorem section_none_iff (l r : List Bool) : (nextSection l r).next = none ↔
+theorem section_none_iff_f301 (l r : List Bool) : (nextSection l r).next = none ↔
     get r 0 = false ∧
     get (splitOnes r.tail).2 1 = true ∧
     get (splitOnes r.tail).2 2 = true ∧
@@ -269,9 +269,9 @@ inductive SectionHalt : List Bool → List Bool → Nat → Prop where
 theorem sectionHalt_sound {l r : List Bool} {n : Nat} (h : SectionHalt l r n) :
     RHalt machine (cfg 0 l r) n := by
   induction h with
-  | terminal l r h => exact section_terminal l r h
+  | terminal l r h => exact section_terminal_f301 l r h
   | advance l r l' r' n h ht ih =>
-    have hr := section_run l r
+    have hr := section_run_f301 l r
     rw [h] at hr
     exact (halt_after_prefix _ _ _ _ hr n).mpr ih
 
@@ -280,7 +280,7 @@ theorem sectionHalt_complete (n : Nat) (l r : List Bool)
   induction n using Nat.strongRecOn generalizing l r with
   | ind n ih =>
     rcases section_cases l r with he | ⟨l',r',he⟩
-    · have ht := section_terminal l r he
+    · have ht := section_terminal_f301 l r he
       have eq : n = (nextSection l r).clock := by
         by_cases hlt : n < (nextSection l r).clock
         · have hlive := ht.2 n hlt
@@ -293,7 +293,7 @@ theorem sectionHalt_complete (n : Nat) (l r : List Bool)
           · omega
       rw [eq]
       exact .terminal l r he
-    · have hr := section_run l r
+    · have hr := section_run_f301 l r
       rw [he] at hr
       have hlt : (nextSection l r).clock < n := by
         by_cases hlt : (nextSection l r).clock < n
@@ -310,19 +310,21 @@ theorem sectionHalt_complete (n : Nat) (l r : List Bool)
       rw [hsum]
       exact .advance l r l' r' _ he (ih _ hsmaller _ _ htail)
 
-theorem sectionHalt_iff (n : Nat) (l r : List Bool) :
+theorem sectionHalt_iff_f301 (n : Nat) (l r : List Bool) :
     SectionHalt l r n ↔ RHalt machine (cfg 0 l r) n :=
   ⟨sectionHalt_sound,sectionHalt_complete n l r⟩
 
 /-- Literal source identity, checked on the twelve table entries. -/
-theorem exact_machine : conjugates (literal BB6.Agent21Group52.member0)
-    machine (fun q => q) false := by decide
+theorem exact_machine_f301 : conjugates (literal BB6.Agent21Group52.member0)
+    machine (fun q => q) false := by
+  unfold conjugates
+  decide
 
 /-- Exact original blank-root halting equivalence at the primitive clock. -/
-theorem blank_section_halt_iff (n : Nat) :
+theorem blank_section_halt_iff_f301 (n : Nat) :
     SectionHalt [] [] n ↔ HaltsAt (tick (literal BB6.Agent21Group52.member0)) n :=
-  (sectionHalt_iff n [] []).trans
-    ((source_halt_iff _ _ _ _ exact_machine n).symm)
+  (sectionHalt_iff_f301 n [] []).trans
+    ((source_halt_iff _ _ _ _ exact_machine_f301 n).symm)
 
 /-- Any all-time exclusion of the fatal section supplies all four literal
     bounds in the already accepted rooted group-52 forest. -/
@@ -331,21 +333,17 @@ theorem member0_weighted_of_no_section_halt (B : Nat)
     WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member0)) := by
   intro n d hn hd
   have ht := (BB6.CoverageAdapter.halts_agree (literal BB6.Agent21Group52.member0) n).mpr hn
-  exact False.elim (h (n+1) ((blank_section_halt_iff _).mpr ht))
+  exact False.elim (h (n+1) ((blank_section_halt_iff_f301 _).mpr ht))
 
 /-- Complete weighted transport for all four group-52 literals. -/
-theorem all_group52_weighted_f301 (B : Nat) (h : ∀ n, ¬ SectionHalt [] [] n) :=
+theorem all_group52_weighted_f301 (B : Nat) (h : ∀ n, ¬ SectionHalt [] [] n) :
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member0)) ∧
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member1)) ∧
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member2)) ∧
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member3)) :=
   BB6.Agent21Group52.all_weighted_bounds_group52 B (member0_weighted_of_no_section_halt B h)
 
--- The shared source-closure audit selects the eight uniquely suffixed receipts.
-theorem sweep_f301 := sweepB
-theorem section_run_f301 := section_run
-theorem section_terminal_f301 := section_terminal
-theorem section_none_iff_f301 := section_none_iff
-theorem sectionHalt_iff_f301 := sectionHalt_iff
-theorem exact_machine_f301 := exact_machine
-theorem blank_section_halt_iff_f301 := blank_section_halt_iff
-#print axioms sweep_f301
+#print axioms sweepB_f301
 #print axioms section_run_f301
 #print axioms section_terminal_f301
 #print axioms section_none_iff_f301
