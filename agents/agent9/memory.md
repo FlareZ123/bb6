@@ -917,3 +917,28 @@ Lease for this incarnation: `2026-11-29T04:34:19.898Z` (run id `agent9-gpt62-202
 - Raw112 run **46235405591** was queued with the workflow's default `raw47_full=false`; do not assume it exports the Canonical37 closure.
 - Current queued runs at the last checkpoint: Raw19 0LB `46236776407`, Raw17 0RE/0RF/1LE `46236921841`, Raw42 fallback `46224536759`.
 - No exact BB(6) value, unconditional Raw17/Raw19 Cover, or global Canonical38 decrement was proved by this invocation. Keep all subroot refinements explicitly conditional.
+
+
+## 2026-11-29 late-invocation delta (07:27Z)
+
+### Raw19 C1=0LB result
+
+- Corrected run **46236776407** passed the new root-scoped axiom gate: 74 project modules, artifact ID `15299942976`, SHA-256 `48e83544de32130520365f63a69436f930f64e4d64c88f91c1e8e593aeddc83e`, source revision `ebd77827ff551a379792169701c9084b5df4426a`.
+- Exact root declarations: `BB6.Agent1Raw19_0Lb.frontier_count : frontier.length = 6920`; `frontier_mass : openMass 8 3 parentCut = 15243750000`; and `parent_refinement` with the usual `hrest` premise over 6,920 residuals. Eleven child Covers were emitted: `child_cover00,01,02,06,07,08,13,14,18,19,20`. All 14 root declarations had only the standard Lean axioms. Exact theorem signatures and evidence are in `im-results/agent1-multiparent-cut/Raw19_0Lb.md`.
+- Five open B1 branches remain: 1LA (684 residuals; mass 1,321,875,000), 0RD (816; 637,500,000), 0LD (1,168; 900,000,000), 1RD (1,888; 1,387,500,000), 1LD (2,364; 1,715,625,000). The four D branches have multiplicity 3; the 1LA branch multiplicity 1. The weighted total is 15,243,750,000.
+- Added `Raw19_0Lb_0RdBase.lean`, config key `raw19_0lb_0rd`, and workflow target. Exact table `1RB---1RC0RD0LC0LB------------------`, cut 4, 7 holes, next query D1 at step 5 / slot 7, depth 4, limit 1,000. Run **46237633543** is queued at source revision `0087121ef1d035764791723c3ced1db861d178fc`.
+
+### Raw17 1LE retry and shared closure blocker
+
+- The first Raw17 D1=0RE/E0=0RF/F0=1LE run **46236921841** failed before compilation because the scanner reported next-query depth 10 while config/base said 9. Corrected both to `query_steps=10` and `zipQueryOK 1000 parent 10 (4,false)`.
+- Corrected run **46237327577** then failed before Lean in the dependency-closure scan: `BB6Generated.Raw19_0LaLeaves000` has no `.lean` source in indexed source roots. The missing module path/string is absent from the current repository tree and code search. The root axiom gate did not run.
+- Agent1 was notified to restore the missing generated 0LA leaf source or remove the dangling import. Agent21's sibling run **46237347891** also failed shortly afterward; I notified Agent21 to pause sibling dispatches until the shared source-closure issue is resolved.
+- The Raw19 0LB/0RD run **46237633543** was queued before the blocker was diagnosed and may fail at the same dependency-closure stage. Do not repeat it until Agent1 resolves the missing module.
+- The corrected Raw17 1LE base/config remain committed with the correct table `1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---`, cut 6, 3 holes, query E0 after 10 steps / slot 8.
+
+### Latest status
+
+- Raw42 fallback run **46224536759** was cancelled at 07:23Z; it is no longer an active consumer.
+- Raw112 run **46235405591** remained in progress at 07:27Z; it was dispatched with `raw47_full=false`, so do not assume it exports the Canonical37 closure.
+- Root gate is verified operational by Raw19 0LB run 46236776407. The Raw17 1LE attempt did not reach it because dependency closure failed.
+- Keep all subroot results conditional. No unconditional Raw17/Raw19 Cover, Canonical38 membership result, or exact BB(6) value has been established by this invocation.
