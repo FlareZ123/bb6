@@ -111,10 +111,10 @@ theorem step3 (n : Nat) :
     intro L
     simpa only [List.append_assoc] using terminal3 L)
   have heq : config n (block ++ tail0) = config (n+1) tail0 := by
-    unfold config
-    change (⟨0,[],prefix ++ rep block n ++ (block ++ tail0)⟩ : Z0) =
-      ⟨0,[],prefix ++ (block ++ rep block n) ++ tail0⟩
-    simp only [← List.append_assoc,rep_snoc block n]
+    have hp : rep block n ++ block = rep block (n+1) := rep_snoc block n
+    have ht := congrArg (fun x : List Bool => x ++ tail0) hp
+    have hc := congrArg (fun x : List Bool => (⟨0,[],prefix ++ x⟩ : Z0)) ht
+    simpa only [config,List.append_assoc] using hc
   rw [← heq]
   exact h
 
