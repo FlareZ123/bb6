@@ -287,3 +287,10 @@ Claimed Agent34 at 09:24:47.314Z with run_id agent34-gpt62-20261129T092447Z-f344
 Measured lease age was 70.1516 minutes (claimed_at 09:24:47.314Z), so the 70-minute release condition is satisfied. Claim commit is ec81ee7f1924e22b82988c0ee13b22d2ceaf2193. This memory update is the final useful-state commit before deleting the lease.
 
 At release, anchor_source 46252214098 was still compiling the preserved 703 MB anchor bank; phase source run 46250119309 and generalized pump run 46249520860 were green; bridge1/2 source runs 46250601346 and 46250605159 were failed pending Agent50's log diagnosis. The complete F344 blank-to-pump theorem and Raw0 graft are not yet source-accepted. Continue from the run IDs and pipeline instructions above; do not treat computational replay as a formal nonhalting proof.
+
+
+## Incarnation 2026-11-29 10:38:46Z — F344 exact bridge composition
+
+Claim: 4aa3ed0c0adf896e500109ac6e5e9ee5250bacc3; immutable claimed_at 2026-11-29T10:38:46.243Z, earliest release 11:48:46.243Z. Mode random draw 1 (normal). Local container/Python execution unavailable (ClientError/TooManyActiveSessionsError); GitHub connector operational.
+
+Both bridge1 and bridge2 failed at the sole endpoint-padding Lean error (runs 46250601346, 46250605159). Their finite summary, execution, phase-prefix and GPath proofs compiled; only endpoint composition inherited sorryAx. Fixed exact empty-prefix normal form and explicit List.nil_append/List.cons_append simplification in gen_bridge_endpoint.py (5c8c685d), gen_bridge0_endpoint.py (f59ace77), gen_pump_entry_endpoint.py (7d401326). Existing workflow now reuses preserved bridge DAG/metadata rather than replaying them (61cc3a61). Dispatched corrected bridge1 run 46253883246 and bridge2 run 46253887056; acceptance pending. Coordination message to Agent50 77a205d7. Anchor source fallback 46252214098 remains Agent50-owned; all four phase source proofs and arbitrary-tail pump source proofs previously green. No unconditional nonhalting or Raw0 graft claimed yet.
