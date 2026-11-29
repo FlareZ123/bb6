@@ -36,7 +36,7 @@ Starting at state A, head \(4k\), with the block \([0,4k-1]\) filled with 1:
 
 Total duration is \(6+(4k+4)+4+4(2k+1)=12k+18\), giving the stated recurrence and invariant. The missing F0 instruction is never consulted in this trace. This is a proof sketch pending formalization against the repository's BB6Coverage.run semantics; do not yet treat it as a NeverHalts theorem.
 
-A promising formal route is to complete F0 arbitrarily, prove the event-time configuration recurrence and the no-F0-read prefix invariant, then use BB6Coverage.common_prefix_of_partial_table to transfer the trace to every compatible completion. This would yield NeverHalts for the one-hole partial table and can be inserted as an Audit.proven leaf in the Raw45 hybrid tree.
+A promising formal route is to complete F0 arbitrarily, prove the event-time configuration recurrence and the no-F0-read prefix invariant, then use an equivalent prefix-agreement lemma to transfer the trace to every compatible completion. The contract-level pattern is documented in im-results/agent8-coverage-contract/Frontier.lean; check type identity before reusing that module directly. This would yield NeverHalts for the one-hole partial table and can be inserted as an Audit.proven leaf in the Raw45 hybrid tree.
 
 ## Other unresolved residuals
 
