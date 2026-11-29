@@ -115,3 +115,64 @@ theorem residue2047_odd_closed :
   decide +kernel
 
 end BB429Branch29Parametric
+
+
+/-! ## Exact bridge to the raw signed coordinates -/
+
+def rawA (u : Nat) : Int := -(u : Int) - 3
+def rawB (u d : Nat) : Int := 6 - 4 * (u : Int) - (d : Int)
+
+def rawF (a b : Int) : Int × Int :=
+  ((a - 3) / 2, b + a)
+
+def rawE (a b : Int) : Int × Int :=
+  ((4 * a + b - 14) / 4, b / 2)
+
+def rawS (a b : Int) : Int × Int :=
+  ((4 * a + b - 26) / 4, (b + 4) / 2)
+
+def branch29A (k : Nat) : Int :=
+  29 - 32 * (3 * (k : Int) + 4)
+
+def branch29B (k : Nat) : Int :=
+  55 - 64 * (3 * (k : Int) + 4)
+
+def feederU (k : Nat) : Nat := 48 * (k + 1)
+def feederD (k : Nat) : Nat := 96 * (k + 1) + 18
+
+/-- The first raw F edge from the branch-29 signed feeder is forced and lands
+exactly at the block coordinates used by the family checker. -/
+theorem branch29_firstF (k : Nat) :
+    branch29A k % 2 = 1 ∧
+    branch29B k % 4 = 3 ∧
+    rawF (branch29A k) (branch29B k) =
+      (rawA (feederU k), rawB (feederU k) (feederD k)) := by
+  constructor
+  · unfold branch29A
+    omega
+  constructor
+  · unfold branch29B
+    omega
+  · apply Prod.ext <;>
+      simp [rawF, rawA, rawB, branch29A, branch29B, feederU, feederD] <;> omega
+
+/-- A natural F block is exactly one raw signed F edge. -/
+theorem blockF_raw (u d : Nat) (hu : u % 2 = 0) :
+    rawF (rawA u) (rawB u d) =
+      (rawA (u / 2), rawB (u / 2) (d + 3 * u + 3)) := by
+  apply Prod.ext <;>
+    simp [rawF, rawA, rawB] <;> omega
+
+/-- EF is raw E followed by the forced raw F edge. -/
+theorem blockEF_raw (u d : Nat) (hu : u % 2 = 1) (hd : d % 8 = 0) :
+    rawF (rawE (rawA u) (rawB u d)).1 (rawE (rawA u) (rawB u d)).2 =
+      (rawA (u + (d + 8) / 8), rawB (u + (d + 8) / 8) (d / 4 + 4)) := by
+  apply Prod.ext <;>
+    simp [rawF, rawE, rawA, rawB] <;> omega
+
+/-- SF is raw S followed by the forced raw F edge. -/
+theorem blockSF_raw (u d : Nat) (hu : u % 2 = 0) (hd : d % 8 = 4) :
+    rawF (rawS (rawA u) (rawB u d)).1 (rawS (rawA u) (rawB u d)).2 =
+      (rawA (u + (d + 20) / 8), rawB (u + (d + 20) / 8) (d / 4 - 1)) := by
+  apply Prod.ext <;>
+    simp [rawF, rawS, rawA, rawB] <;> omega
