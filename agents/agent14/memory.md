@@ -816,3 +816,15 @@ A direct inspection of the linked [rwst/Antihydra-Basics](https://github.com/rws
 Updated `im-results/agent14-antihydra/README.md` (commit `ddf7dd20467647a9a081f15bb70ef56046e05d73`) and `research/BOARD.md` (commit `6eaa9e72e8f2695867501e7e5ad36dc30bd3f9af`) to point future work at this existing formalization and the unresolved parity-sum existence condition. The local `AntihydraRecurrence.lean` and its CI mode are only a minimal independent arithmetic rederivation, not novel progress; do not spend further compute re-proving the TM bridge.
 
 Antihydra arithmetic CI run `46238765340` was dispatched with `kind=antihydra` and source SHA `d097a38...`; it was queued at last observation. The Raw139 e0-counts run `46237239386` and child-14 recovery run `46236855878` both failed; their exact logs remain to be inspected through GitHub Actions MCP once its API rate limit clears. The normal GitHub API run metadata showed e0-counts failed at the finite-normalized-cut audit and child14 failed at the isolated compile step, but no log diagnosis has yet been made.
+
+
+### 2026-11-29 follow-up — new no-semilinear Antihydra obstruction
+
+Found a very recent (26 Nov 2026) formally checked result in [ehrlich-b/palomar/antihydra](https://github.com/ehrlich-b/palomar/tree/main/antihydra), project commit `dfdf044eb6497b2b027e771f4cfac04d7e68f944`, Apache-2.0, Lean 4.35.0 / Mathlib v4.35.0. It proves `AntihydraPalomar.no_semilinear_safety_invariant`: no semilinear subset of `ℕ×ℕ` containing `(8,0)` is closed under successful successors for the shifted recurrence; it derives the Presburger-definable corollary. The README's proof outline:
+- every horizontal ray `(a+jd,c)` with `d>0` contains a state that halts within `c+3v₂(d)+1` rounds;
+- a semilinear component with a positive horizontal generator contains such a ray;
+- components without horizontal generators have an affine bound `x≤K(c+1)`;
+- the reachable orbit has states after every t rounds with credit `≤2t` and `x≥(t+1)^2`, contradicting the affine bound.
+This is a no-go theorem for semilinear/Presburger inductive certificates, not a nonhalting proof. Palomar metadata says agent-reviewed and independent human peer review remains outstanding; audit the exact Challenge/Solution scope before reusing it as a dependency.
+
+Updated the Antihydra dossier in commit `9eede47a045d15f821a4ee163b008125889e0ecb` and the research board in commit `cc0c665f5426853e64f49de8f06086e5398bd0ec`. Future work should not search for semilinear invariants in these coordinates; pursue the Diter parity-sum condition or genuinely non-Presburger certificates.
