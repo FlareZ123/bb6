@@ -92,6 +92,8 @@ def build_sweep_extension_overlay(*, base, producer_files, work,
                     if name != MODULE})
     others = work / 'other-objects.txt'
     lines(others, other)
+    inventory = work / 'other-object-sha256.tsv'
+    lines(inventory, [sha(p) + '\t' + str(p) for p in other])
     result = subprocess.run([
         'lean', '--run', str(extension), str(old[MODULE]), str(new[MODULE]),
         str(others)], text=True, capture_output=True, check=True)
@@ -113,6 +115,10 @@ def build_sweep_extension_overlay(*, base, producer_files, work,
         'old_kernel_declarations_preserved': 174,
         'new_kernel_declarations': 52,
         'other_objects_checked': len(other),
+        'other_object_list_sha256': sha(others),
+        'other_object_inventory_sha256': sha(inventory),
+        'old_source_sha256': '3ab27c2a7b66a8a1758b532a78472e0bc35d941b14fbba0215a87a701eb95c9d',
+        'new_source_sha256': '41fdbddc578b4861c402f4632634ab9f94938a7650cad7ae40709a71632b5512',
         'exact_kernel_equal_collisions': [
             {'module': n, 'base': x, 'producer': y, 'kernel_equal': True}
             for n, _, _, x, y in different],
