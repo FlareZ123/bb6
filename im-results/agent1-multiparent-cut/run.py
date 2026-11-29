@@ -34,9 +34,7 @@ def main():
     name, out = sys.argv[1], Path(sys.argv[2]).resolve()
     cfg = CONFIG[name]
     out.mkdir(parents=True,exist_ok=True)
-    generate_certified_sources(cfg, out)
     targets_file = out / "targets.txt"
-    targets_file.write_text("".join(t["table"] + "\n" for t in cfg.get("certified", [])))
     cycles_file = out / "external-cycles.txt"
     compact = cfg["table"].replace("_", "")
     cycle_lines = []
@@ -52,8 +50,30 @@ def main():
     subprocess.run(["g++","-std=c++17","-O3","-I",str(side),
         str(HERE/"discover.cpp"),"-o",str(binary)],check=True)
     prefix = out / "root"
-    subprocess.run([str(binary),cfg["table"],str(cfg["cut"]),str(cfg["limit"]),
-        str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True)
+
+    def run_discover():
+        subprocess.run([str(binary),cfg["table"],str(cfg["cut"]),str(cfg["limit"]),
+            str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True)
+
+    auto = cfg.get("auto_certify_open")
+    if auto:
+        targets_file.write_text("")
+        run_discover()
+        subprocess.run([
+            sys.executable, str(HERE/"generate_raw19_leaf_targets.py"),
+            str(prefix)+".open", str(out), auto["branch"],
+            str(auto["max_certified"]), str(auto["max_attempts"]),
+            str(auto.get("node_budget", 10000))
+        ],check=True)
+        targets = json.loads((out/"targets.json").read_text())
+        targets_file.write_text("".join(t["table"] + "\n" for t in targets))
+        if targets:
+            run_discover()
+    else:
+        generate_certified_sources(cfg, out)
+        targets_file.write_text("".join(t["table"] + "\n" for t in cfg.get("certified", [])))
+        run_discover()
+
     subprocess.run([sys.executable,str(HERE/"emit.py"),name,str(prefix)+".tsv",
         str(out/"generated")],check=True)
     diagnostics_file = Path(str(prefix) + ".diagnostics.tsv")
@@ -67,7 +87,9 @@ def main():
     (out/"run.json").write_text(json.dumps({
         "parent":name,"configuration":cfg,"targets_file":str(targets_file),
         "cycles_file":str(cycles_file),"tsv":str(prefix)+".tsv","open":str(prefix)+".open",
-        "diagnostics":str(diagnostics_file),"diagnostic_reason_counts":reason_counts
+        "diagnostics":str(diagnostics_file),"diagnostic_reason_counts":reason_counts,
+        "leaf_generator_summary":json.loads((out/"leaf_generator_summary.json").read_text())
+            if (out/"leaf_generator_summary.json").exists() else None
     },indent=2)+"\n")
 if __name__ == "__main__":
     main()
