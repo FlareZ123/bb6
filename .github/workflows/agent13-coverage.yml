@@ -9020,6 +9020,13 @@ jobs:
           run-id: '46101806594'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46101806594
+      - name: Download D17V22 generated source
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-generated-UNACCEPTED
+          run-id: '46232804035'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46232804035
       - name: Download accepted D17V21 compiled closure
         uses: actions/download-artifact@v4
         with:
@@ -9035,7 +9042,7 @@ jobs:
           python im-results/agent13-raw10-box33/unpack_i_relay.py
           python im-results/agent13-raw10-box33/unpack_i_invariant.py
           python im-results/agent13-raw10-box33/unpack_d_macro.py
-      - name: Compose and kernel-check the nine-child partial parent
+      - name: Compose and kernel-check the ten-child partial parent
         run: |
           set -euo pipefail
           python im-results/agent13-raw10-box33/compile_accepted_partial.py \
