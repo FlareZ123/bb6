@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [partial, complete, complete0RF]
+        options: [partial, complete, complete0RF, complete1RB]
         default: partial
 
 permissions:
@@ -187,5 +187,65 @@ jobs:
         with:
           name: raw56-le0RF-complete-source-accepted
           path: /tmp/raw56-le0rf-final/**
+          retention-days: 30
+          if-no-files-found: error
+  source_complete1rb:
+    if: inputs.target == 'complete1RB'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0RA-complete-source-accepted
+          path: /tmp/raw56-le1rb-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46203664861'
+      - name: Reconstruct full 1221-residual canonical certificate
+        run: |
+          set -euo pipefail
+          python im-results/agent1-raw56/le/prepare_le1rb.py /tmp/raw56-le1rb | tee /tmp/raw56-le1rb-prepare.log
+      - name: Verify original source closure and zero unresolved residuals
+        run: |
+          set -euo pipefail
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le1rb-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le1rb-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le1rb-final --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le1rb-base/manifest.json \
+            --precompiled-dir /tmp/raw56-le1rb-base \
+            --source-root /tmp/raw56-le1rb/1RBgen \
+            --source-root /tmp/raw56-le1rb-base \
+            --manifest /tmp/raw56-le1rb-final/manifest.json \
+            --label raw56-le1rb-complete \
+            --theorem BB6.Agent4Raw56.LE1RB.cover \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_1RB0LE_------' \
+            --artifact-name raw56-le1RB-complete-source-accepted \
+            --provenance-input im-results/agent1-raw56/le/prepare_le1rb.py \
+            --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
+            /tmp/raw56-le1rb/1RBgen/Raw56LE1RBFull.lean 2>&1 | tee /tmp/raw56-le1rb-final.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rb-final.log --require BB6.Agent4Raw56.LE1RB.cover
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rb-final.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le1RB-complete-progress
+          path: |
+            /tmp/raw56-le1rb-prepare.log
+            /tmp/raw56-le1rb-final.log
+            /tmp/raw56-le1rb-final/manifest.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1RB-complete-source-accepted
+          path: /tmp/raw56-le1rb-final/**
           retention-days: 30
           if-no-files-found: error
