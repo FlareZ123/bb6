@@ -163,6 +163,103 @@ def oneLE_cover (B : Nat) : Cover (WeightedBound B) oneLE :=
 def oneRA_cover (B : Nat) : Cover (WeightedBound B) oneRA :=
   coverOfNever B oneRA oneRA_never
 
+/-- E1=1RF: an eight-step rightward pump grows the left word by
+    the two-cell block 01. -/
+def rightFFamily (n : Nat) : Z0 :=
+  ⟨4, true :: rep [false,true] n, [false,true,true]⟩
+
+theorem rightFPump (p : PartialMachine)
+    (hE : p (4,true) = some (some ⟨true,true,5⟩))
+    (hF : p (5,false) = some (some ⟨false,true,0⟩))
+    (hA : p (0,true) = some (some ⟨true,true,1⟩))
+    (hB : p (1,true) = some (some ⟨true,true,2⟩))
+    (hC : p (2,false) = some (some ⟨false,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (L : List Bool) :
+    run0 p 8 ⟨4,true :: L,[false,true,true]⟩ =
+      some ⟨4,true :: false :: true :: L,[false,true,true]⟩ := by
+  simp [run0, step0, move0, hE, hF, hA, hB, hC, hD0, hD1]
+
+theorem rightFGrowth (p : PartialMachine)
+    (hE : p (4,true) = some (some ⟨true,true,5⟩))
+    (hF : p (5,false) = some (some ⟨false,true,0⟩))
+    (hA : p (0,true) = some (some ⟨true,true,1⟩))
+    (hB : p (1,true) = some (some ⟨true,true,2⟩))
+    (hC : p (2,false) = some (some ⟨false,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩)) :
+    ∀ n, run0 p 8 (rightFFamily n) = some (rightFFamily (n+1)) := by
+  intro n
+  have h := rightFPump p hE hF hA hB hC hD0 hD1 (rep [false,true] n)
+  simpa [rightFFamily, rep, List.append_assoc] using h
+
+/-- E1=1RD: a nine-step pump grows a right-hand unary block. -/
+def rightDFamily (n : Nat) : Z0 :=
+  ⟨4,[true],[false,true] ++ List.replicate (n+1) true⟩
+
+theorem rightDPump (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨true,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (hE0 : p (4,false) = some (some ⟨true,true,0⟩))
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB1 : p (1,true) = some (some ⟨false,false,4⟩))
+    (R : List Bool) :
+    run0 p 9 ⟨4,[true],[false,true,true] ++ R⟩ =
+      some ⟨4,[true],[false,true,true,true] ++ R⟩ := by
+  simp [run0, step0, move0, hE1, hD0, hD1, hE0, hA0, hB1]
+
+theorem rightDGrowth (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨true,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (hE0 : p (4,false) = some (some ⟨true,true,0⟩))
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB1 : p (1,true) = some (some ⟨false,false,4⟩)) :
+    ∀ n, run0 p 9 (rightDFamily n) = some (rightDFamily (n+1)) := by
+  intro n
+  have h := rightDPump p hE1 hD0 hD1 hE0 hA0 hB1 (List.replicate n true)
+  simpa [rightDFamily, List.replicate_succ, List.append_assoc] using h
+
+/-- E1=1RF, F0=0RA, A1=1RB and B1=1RC: three other slots remain free. -/
+abbrev oneRF : PartialMachine :=
+  refine (refine (refine (rootChild ⟨true,true,5⟩) (5,false) (some ⟨false,true,0⟩))
+    (0,true) (some ⟨true,true,1⟩)) (1,true) (some ⟨true,true,2⟩)
+
+/-- E1=1RD, E0=1RA and B1=0LE: four other slots remain free. -/
+abbrev oneRD : PartialMachine :=
+  refine (refine (rootChild ⟨true,true,3⟩) (4,false) (some ⟨true,true,0⟩))
+    (1,true) (some ⟨false,false,4⟩)
+
+theorem oneRF_never (m : Machine) (hm : compatible oneRF m) : NeverHalts m := by
+  apply never_of_growth oneRF rightFFamily 6 (fun _ => 8)
+  · simpa [rightFFamily] using
+      blankSeed oneRF (by decide) (by decide) (by decide) (by decide) (by decide)
+  · intro n
+    omega
+  · exact rightFGrowth oneRF (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide)
+  · exact m
+  · exact hm
+
+theorem oneRD_never (m : Machine) (hm : compatible oneRD m) : NeverHalts m := by
+  apply never_of_growth oneRD rightDFamily 6 (fun _ => 9)
+  · simpa [rightDFamily] using
+      blankSeed oneRD (by decide) (by decide) (by decide) (by decide) (by decide)
+  · intro n
+    omega
+  · exact rightDGrowth oneRD (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide)
+  · exact m
+  · exact hm
+
+def oneRF_cover (B : Nat) : Cover (WeightedBound B) oneRF :=
+  coverOfNever B oneRF oneRF_never
+
+def oneRD_cover (B : Nat) : Cover (WeightedBound B) oneRD :=
+  coverOfNever B oneRD oneRD_never
+
 #print axioms leftPump
 #print axioms rightPump
 #print axioms oneLA_never
