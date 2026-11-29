@@ -17,10 +17,18 @@ BOUND=40000
 NS='BB6.Agent11Raw56.LE1RCPartial'
 MOD='Raw56LE1RCPartial'
 SOLVED={
+  22924: ('1RB0RF_1RC0RA_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22924'),
+  22928: ('1RB0RF_1RC1LB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22928'),
+  22935: ('1RB0RF_1RC1RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22935'),
   22923: ('1RB0RF_1RC0LC_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22923'),
   22934: ('1RB0RF_1RC1RB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22934'),
   22926: ('1RB0RF_1RC0RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22926'),
   22936: ('1RB0RF_1RC1RF_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22936'),
+}
+NEW_SOURCE_SHA={
+  22924: '46da8468a182fdeae0a57d41b69afba3fd2b68e3c147446a625c5c9b761191c6',
+  22928: 'a595cf1fee2a03087238a08a506e6afca62efb5bf33159c75a1de32a8f8bab70',
+  22935: '469d77a26f2105115e725556237097e5d801398af0548490ec56e9e350b13c25',
 }
 OVERRIDES={
   # Strengthen two already-classified 1RC leaves from finite bounds to all-time proofs.
@@ -74,6 +82,14 @@ def main():
             bank[i-off]=code
     gen=out/'1RCgen'
     gen.mkdir(exist_ok=True)
+    # New proofs are stored compressed; materialize exact, locally checked bytes.
+    newmods=[]
+    for i,digest in NEW_SOURCE_SHA.items():
+        mod=f'Raw56LE{i}'
+        data=gzip.decompress(base64.b64decode((H/(mod+'.lean.gz.b64')).read_text()))
+        p.sha(data,digest)
+        (gen/(mod+'.lean')).write_bytes(data)
+        newmods.append(mod)
     sys.path.insert(0,str(p.BIDFA))
     from motif_quotient import minimize
     sys.path.insert(0,str(ROOT/'im-results/agent11-raw56-radix'))
@@ -127,7 +143,7 @@ def main():
     p.MOD=MOD
     p.BOUND=BOUND
     maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
-                           unresolved,gen,mods+['Raw56LE22936','Raw56LE22923',
+                           unresolved,gen,mods+newmods+['Raw56LE22936','Raw56LE22923',
                            'Raw56LE23040','Raw56LE24607','Raw56LE23042Adapter'])
     maker.write()
     n=len(unresolved)
@@ -146,6 +162,7 @@ end {NS}
     manifest=gen/'manifest.json'
     records=json.loads(manifest.read_text())
     records=[[name, ['RadixBiDFA'] if name in mods else
+              ['Raw56LEStutterCover'] if name in newmods else
               ['Raw56LE1RCTransfer'] if name=='Raw56LE22936' else
               ['Raw56LE22934'] if name=='Raw56LE22923' else
               ['Raw56LEStutter'] if name in ('Raw56LE23040','Raw56LE24607') else
