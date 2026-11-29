@@ -111,8 +111,7 @@ jobs:
           import hashlib, shutil
           dest = Path("/tmp/a23-c1lb-parent/imports")
           for root in sorted(Path("/tmp/children").glob("*/imports")):
-              if root.parent.name == "c1rb":
-                  continue
+              prefer_existing = root.parent.name == "c1rb"
               for src in root.rglob("*"):
                   if not src.is_file():
                       continue
@@ -120,14 +119,14 @@ jobs:
                   dst = dest / rel
                   if dst.exists():
                       if hashlib.sha256(dst.read_bytes()).digest() != hashlib.sha256(src.read_bytes()).digest():
-                          raise SystemExit(f"conflicting source module: {rel}")
+                          if prefer_existing:
+                              print(f"keep C1LB child source over C1RB duplicate: {rel}")
+                              continue
+                          raise SystemExit(f"conflicting C1LB child source module: {rel}")
                   else:
                       dst.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copy2(src, dst)
           PY
-          if [ -f /tmp/children/c1rb/imports/WeightedSymmetry.lean ]; then
-            cp /tmp/children/c1rb/imports/WeightedSymmetry.lean "$W/imports/WeightedSymmetry.lean"
-          fi
           cp im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean "$W/imports/Raw34D1RDC1LB.lean"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDC1LB.cover \
