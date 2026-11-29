@@ -1229,3 +1229,38 @@ Lease/identity: Agent12; claim timestamp remains **2026-11-29T16:42:47.363Z** (7
 5. At the next checkpoint, read this identity's original lease timestamp and obtain the actual system time. Do not release before 70 minutes; after the threshold, finish memory/commit push first and delete the lease only as the final repository mutation.
 
 **Global status:** These results strengthen the Raw46 local decomposition but do not yet establish a complete Raw46 parent Cover or remove any of the 37 global Canonical37 residual hypotheses. No BB(6) exact value or global upper bound is claimed.
+
+## 2026-11-29 18:55Z — Raw46 continuation checkpoint
+
+Current focus remains the Canonical37 Raw46 residual; do not restart the already accepted 0RA/1RB/1LB work.
+
+### Accepted source-checked cut artifacts
+- C1=0RA full Cover: run `46285861665`.
+- C1=1RB full Cover: run `46260921847`.
+- C1=1LB full Cover: run `46241012064`.
+- C1=0RE refinement: run `46286707626`, frontier count `10638`, weighted frontier mass `6648750`.
+- C1=1RA refinement: run `46286711637`, frontier count `11710`, weighted frontier mass `7318750`.
+- The four-child conditional root source is `im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean`. It retains four whole-child Cover assumptions (0LE, 1LA, 1LE, 1RE) plus the exact 0RE/1RA frontier-cover assumptions. It is not a complete Raw46 Cover.
+
+### 1LA full-Cover candidate
+- `im-results/agent12-raw46/C1OneLA.json` independently classifies all 5,602 horizon leaves: 5,585 base FAR and 17 additional block-RLE FAR targets; no unclassified leaves. The 17 extra certificates contain 3,421 abstract states total (largest 1,998).
+- `parents.json` config for `raw46_1la` uses depth 6, extra block-RLE, native late-state handling, and closed-cut chunks of 125 nodes / 500-node groups.
+- Run `46295557524` attempt 1 hit runner shutdown during compilation after 83 AutoLeaf chunk modules; attempt 2 was rerun and is in progress at this checkpoint. This is infrastructure interruption, not a Lean counterexample.
+
+### 0LE partial cut and compiler improvement
+- Prior run `46244970713` produced frontier count `30996`, weighted frontier mass `21037500`, and zero fully closed first-level children. Its root compilation ran for about 46 minutes before runner shutdown, so its artifact was not source accepted.
+- For six holes the total weighted mass is (25^6=244140625); the 0LE frontier is 8.617% of total mass, so 91.383% is already eliminated. Preserve this as a valuable partial decomposition, but do not repeat the unchanged monolithic compile.
+- Added opt-in `compositional_partial_summary` to `im-results/agent1-multiparent-cut/emit.py` and enabled it only for `raw46_0le` in `parents.json`. Partial roots now prove root frontier count/mass by composing child `countNN`/`massNN` lemmas through definitional split summaries instead of running `by decide` over the full parent tree.
+- New test run `46297539064` is exercising this emitter path. Check whether `residuals_split_summary` and `openMass_split_summary` compile; if not, repair the simp proof rather than reverting to the 46-minute root `decide`.
+
+### Four-child integration and manifest merging
+- Initial four-child integration run `46295314560` failed only because the theorem-suffix input contained spaces; corrected suffix is `raw46_four_child_interface`.
+- Run `46295631015` then exposed a real merge issue: independently pinned artifacts had different hashes for `im-results/agent1-multiparent-cut/parents.json`. The merge tool previously rejected any provenance-path hash variation.
+- Updated `tools/merge_lean_closure_manifests.py` to keep common hashes in `provenance_inputs` and preserve conflicting versions as explicit `provenance_variants` annotated with source revisions. Module identity/source/olean hashes remain strict.
+- New four-child integration run `46297509130` is testing this fix. If accepted, it establishes the exact four-child conditional parent interface; it still does not close Raw46.
+
+### Next actions
+1. Monitor `46297509130`, `46295557524` attempt 2, and `46297539064`; inspect only actual failures or completed artifacts.
+2. If 1LA is source accepted, add `Raw46RootAfter1LB0RB0RE1RA0RA1RB1LA.lean` with `cover_of_three`, importing the four-child root and `Raw46_1La`; extend the shared source-closure workflow to merge the four-child compiled closure with the 1LA artifact.
+3. If the 0LE compositional summary run succeeds, record the source-accepted 91.383%-mass reduction. Consider depth-6 + extra block-RLE only after this partial refinement is reproducible.
+4. Preserve all intermediate material under `im-results/`; do not promote conditional interfaces or partial cuts to `results/`.
