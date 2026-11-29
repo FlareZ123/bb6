@@ -25,11 +25,11 @@ theorem prune_sound_and_count (B : Nat) (hB : 9475 ≤ B) (m : Machine)
 
 /-- Joint exact child maximum and conditional nine-child frontier reduction. -/
 theorem exact_weighted_count :
-    Raw40A0LEE00LF.exact_weighted ∧
+    BB6.Agent19Raw40.Raw40A0LEE00LF.exact_weighted ∧
     (∀ B, 9475 ≤ B → ∀ m,
       WeightedBound B m ∨ ∃ e ∈ remaining, TNFQuotientCompatible e.2 m) ∧
     remaining.length = 65 := by
-  refine ⟨Raw40A0LEE00LF.exact_weighted, ?_, count⟩
+  refine ⟨BB6.Agent19Raw40.Raw40A0LEE00LF.exact_weighted, ?_, count⟩
   intro B hB m h
   exact (prune_sound_and_count B hB m h).1
 
