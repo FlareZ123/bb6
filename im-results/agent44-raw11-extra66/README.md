@@ -27,9 +27,7 @@ The existing `.github/workflows/agent5-raw11-parent-covers.yml` was dispatched w
 - `chunk=200`
 - `module_nodes=500`
 
-The dispatch returned HTTP 204 and is now identified as [run 46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715), job 141253800273, started at 06:27:27Z on 29 November. The generic generator completed successfully at 06:28:22Z; exact generated source-closure compilation is in progress. Expected artifact name: `raw11-extra-parent-66`.
-
-The generator imports the exact-leaf registry and computes its parent bound as the maximum of the scan bound and imported finite-cut bounds. The leaf's 2436 bound suggests the parent bound will be 2436, but inspect the generated manifest before relying on that value.
+The original [run 46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715), job 141253800273, generated the exact 258,557-node tree with 160 generated Lean modules and bound **2436**. Its 45-minute compilation limit expired at 07:13:35Z on 29 November, without a reported Lean proof error. Partial artifact 15300760768 (118,513,688 bytes, SHA256 `ec2a4f8f6b5bfd491af75ee5c9520ce84e4cc6dfae1f6d97bda3d02849a24345`) preserves the generated sources and compiled checkpoint. All 160 generated source copies match byte-for-byte; 36 generated modules remained to be compiled locally. Recovery uses the existing workflow's `generation_run=46233332715`, `resume_checkpoint=true`, `parents=[66]`, rather than repeating discovery. Concurrent recovery runs 46237152109 and 46237156631 were observed. Local sequential Lean 4.36.0-rc2 compilation has already passed the previously missing root-16 through root-18 subtrees. This is a compilation checkpoint, not yet a complete parent proof.
 
 ## Chained consumer
 
