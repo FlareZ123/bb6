@@ -68,7 +68,7 @@ theorem carry (b : Bool) (n : Nat) (R : List Bool) :
     (fun L R => left3 b [false] L R (Or.inl rfl))
     n [false,true,true] (oneDigit++R)
   have h4 := finishZero b (rep zeroDigit n++oneDigit++R)
-  simp only [List.nil_append,List.append_assoc] at h1 h2 h3
+  simp only [List.nil_append,List.append_assoc] at h1 h2 h3 h4
   have H := join0 (join0 (join0 h1 h2) h3) h4
   rw [show 6*n+2+fin b = 3*n+2+3*n+fin b by omega]
   simpa only [E,List.append_assoc] using H
@@ -102,6 +102,7 @@ theorem fill (b : Bool) (n : Nat) (R : List Bool) :
     have h1 := ih (zeroDigit++R)
     have h2 := carry b n R
     have h3 := ih (oneDigit++R)
+    simp only [List.append_assoc] at h2
     have H := join0 (join0 h1 h2) h3
     have hzero : rep zeroDigit n++(zeroDigit++R) = rep zeroDigit (n+1)++R := by
       rw [← List.append_assoc,rep_snoc]
