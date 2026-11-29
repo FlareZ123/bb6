@@ -1,0 +1,23 @@
+{
+  "tag": "F0-1LB",
+  "prefix": "Raw132RFLB",
+  "table": "1RB---1RC---0RD---0RE---0RF---1LB---",
+  "bound": 10000,
+  "rootSlot": 5,
+  "counts": {
+    "0": 6504,
+    "1": 63402,
+    "2": 281144,
+    "4": 15263
+  },
+  "ngram": 5986,
+  "ordinaryRun": 511,
+  "bitsetIds": [
+    1538,
+    1539,
+    1555,
+    3108,
+    6363
+  ],
+  "lateQueries": []
+}

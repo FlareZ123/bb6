@@ -841,6 +841,7 @@ jobs:
             im-results/agent47-raw132-rfla/Raw132RFLA.lean) bash im-results/agent47-raw132-rfla/prepare_rfla.sh ;;
             im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) bash im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
             im-results/agent47-raw132-rfld/Raw132RFLD.lean) bash im-results/agent47-raw132-rfld/prepare_rfld.sh ;;
+            im-results/agent47-raw132-rflb/Raw132RFLB.lean) bash im-results/agent47-raw132-rf-common/prepare_branch.sh im-results/agent47-raw132-rflb ;;
             *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
           esac
       - name: Compile exact transitive Lean source, reject compiler errors
