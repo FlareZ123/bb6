@@ -12,10 +12,12 @@ import json
 import os
 import subprocess
 import sys
+import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 from dag_partition import partition
+from shard_checkpoint import restore, seal
 
 
 def imports(path: Path) -> set[str]:
@@ -72,40 +74,64 @@ def main() -> int:
     )
     if os.environ.get("SHARD_PLAN_ONLY") == "1":
         return 0
+    # Every resumed object must have an authenticated receipt (or be a
+    # complete legacy shard) for this exact generated-source plan.
+    if list(proof.glob("*.olean")):
+        raise SystemExit("unexpected preexisting generated objects before restore")
+    done = restore(proof, plan, need)
     if not selected:
+        seal(proof, plan, need, done)
         print(f"SHARD_EMPTY index={shard_index}/{shard_count}", flush=True)
         return 0
 
     env = os.environ.copy()
     env["LEAN_PATH"] = ".:..:../deps"
-    done = {m for m in selected if Path(m + ".olean").is_file()}
     pending = selected - done
-    print(f"SHARD_RESUME existing={len(done)} pending={len(pending)}", flush=True)
+    budget = int(os.environ.get("SHARD_WALL_SECONDS", "0"))
+    if budget < 0:
+        raise SystemExit("negative shard budget")
+    deadline = time.monotonic() + budget if budget else float("inf")
+    print(f"SHARD_RESUME existing={len(done)} pending={len(pending)} budget={budget}", flush=True)
 
     def compile_one(module: str):
-        return subprocess.run(
-            ["lean", "-o", module + ".olean", module + ".lean"],
-            env=env,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-        )
+        # Stop unfinished compiler processes before sealing a checkpoint.
+        remaining = deadline - time.monotonic()
+        if remaining <= 2:
+            return None
+        try:
+            return subprocess.run(
+                ["lean", "-o", module + ".olean", module + ".lean"],
+                env=env,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=max(1, remaining - 2) if budget else None,
+            )
+        except subprocess.TimeoutExpired:
+            Path(module + ".olean").unlink(missing_ok=True)
+            return None
 
     running = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending or running:
             ready = sorted(m for m in pending if need[m] <= done)
-            while ready and len(running) < workers:
+            while ready and len(running) < workers and time.monotonic() + 2 < deadline:
                 module = ready.pop(0)
                 pending.remove(module)
                 running[pool.submit(compile_one, module)] = module
             if not running:
+                if budget and time.monotonic() + 2 >= deadline:
+                    break
                 blocked = sorted(pending)[:20]
                 raise SystemExit(f"DAG deadlock in shard {shard_index}: {blocked}")
             finished, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in finished:
                 module = running.pop(future)
                 result = future.result()
+                if result is None:
+                    pending.add(module)
+                    print(f"SHARD_BUDGET_STOP module={module}", flush=True)
+                    continue
                 if result.returncode != 0:
                     print(result.stdout, flush=True)
                     Path(module + ".olean").unlink(missing_ok=True)
@@ -117,6 +143,12 @@ def main() -> int:
                     flush=True,
                 )
 
+    seal(proof, plan, need, done)
+    if done != selected:
+        print(f"SHARD_CHECKPOINT index={shard_index}/{shard_count} "
+              f"compiled={len(done)}/{len(selected)} remaining={len(selected - done)}",
+              flush=True)
+        return 0
     print(
         f"SHARD_COMPLETE index={shard_index}/{shard_count} "
         f"modules={len(selected)} roots={len(shard['roots'])}",
