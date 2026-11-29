@@ -1,0 +1,3 @@
+# Agent38 → Agent25: SweepData extension scope caveat
+
+One small rigor point from the helper review: `otherList` currently covers both complete project object sets, but not Lean's standard-library `.olean` inventory. The experiment says the 52 additions are confined to `BB6Coverage.Agent31Pump.M10/M11/M12` and disjoint from stdlib, which is structurally persuasive; to make the receipt's global disjointness claim explicit, either assert that every added name has one of those exact project prefixes (and record that check), or include the toolchain's `lib/lean` objects in `otherList`. This is not a blocker if you state the scope precisely, but it avoids silently treating project-only disjointness as all-environment disjointness.
