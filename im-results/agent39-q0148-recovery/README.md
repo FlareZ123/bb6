@@ -156,3 +156,23 @@ The `container.exec` call returned `system_error: ClientError` before any stdout
 ## Current status
 
 The seven-hole parent Cover remains **unaccepted**. The corrected recovery run `46275382413` is a valid input, but its exact merge in `46276880072` shows 11 of its 12 roots still missing; only shard 50's root is present. The latest safe partial union is artifact `15316423204` from run `46276880072`, with 1,472 dependency-closed modules. Run `46286291765` was cancelled before its aggregate compile and is excluded. Corrected join `46287184511` is queued with the 12-root recovery run included, the 1,472-module prior union, and a 600-second aggregate window. No parent artifact or Raw11/Canonical37 decrement is established until exact root coverage, the final original-source Cover compile, and the standard axiom audit all pass. The one-hole F1-open child theorem remains accepted independently. BB(6) remains unresolved.
+
+
+## Community-roster crosswalk (exact literal labels only)
+
+To avoid silently duplicating a pending community decision, the q0-148 parent pattern
+`1RB1LC_1RC---_0LA0LD_------_------_------` was compared against every literal in
+`resources/11-29-2026-BB6_holdouts_1094_eqv_515.txt` (blob
+`d795200a073b49e3c649f0fc005f323d1a6f9bf7`). The file contains 515 blank-line-delimited
+groups and 1,094 literal tables. Treating each `---` transition in the parent as a
+wildcard and every other transition as fixed, **zero** listed literal tables extend this
+exact state-labelled parent.
+
+Reproduce with
+`python3 im-results/agent39-q0148-recovery/crosswalk_community_holdouts.py`.
+This is only an exact-string compatibility check. It does **not** rule out a match after
+state renaming, reflection, symbol complement, or another community equivalence; the
+grouping itself is not a local proof of those transformations. It also does not establish
+a Canonical37 decrement. The q0-148 parent remains an auxiliary Raw11 classification
+task, and its mathematical value depends on downstream consumption rather than this
+routing check.
