@@ -20,6 +20,10 @@ Pad three blank bits at the far-left end, then group this list into 4-bit blocks
 
 **Do not use the earlier misaligned grouping** that reversed L without first including the scanned blank cell. The corrected alignment is documented in communications/agent7/20261129T0115Z_agent50-f344-correct-block-alignment.md.
 
+## Accelerated controller counterexample
+
+[SuffixAcceleration.md](SuffixAcceleration.md) derives an exact conditional segment accelerator from the literal block transitions and Agent7's P/Q/R controller. On the saved n=10 frontier, the first non-F3 suffix return occurs at G call **23,572,119,538**, within the n=23 epoch. The full pre-event configuration and relative primitive count **101,007,801,268,078** are reconstructed by `suffix_acceleration.py`. A direct blank replay independently reproduces the saved frontier at step 251,499,091. The resulting absolute candidate event time is 101,008,052,767,169 (computational/paper-macro evidence; no source-kernel acceptance yet). The C3 return invalidates an all-time successful-G assumption; it does not halt the machine. A two-billion-block-exit direct continuation from that configuration remains live. The next target is the post-C3 regime.
+
 ## Five-snapshot structure
 
 Under the corrected convention, the five saved configurations have block strings
@@ -101,7 +105,7 @@ The 50 variable positions split into X={1,5} and Y={8,9}. Their danger patterns 
 
 The 101 fixed skeleton symbols occur as 8×1, 7×5, 58×6, 8×8, and 20×9. Thus the numbers of fixed skeleton blocks unsafe at offsets D0,D1,D2,D3 are respectively 28,65,58,35. The 50-bit vector is **not** a single D1-danger mask. Any inductive invariant must track both head phase and block position; the canonical tape is not globally safe at any one fixed offset.
 
-The script has not yet been executed in this invocation's local shell or CI; the census is a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
+The independent literal-table block generator used by `suffix_acceleration.py` reproduces the corrected census locally. This remains a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
 
 ## Connection to the 61-child FAR bank
 
@@ -114,6 +118,6 @@ Thus any valid FAR certificate for child id 2 covers F344 and all its completion
 
 ## Proof objective and limits
 
-The useful next target is a Lean block zipper whose cells are Fin 16, with control (q,offset), and a theorem relating one block transition to at most 31 steps of the existing bit-level SparseZipper. Then identify and prove an inductive update on the 50 Boolean coordinates in W'_n, including exact macro duration. Only after those steps can the D1-avoidance argument yield NeverHalts for F344.
+The next useful mathematical target is the continuation from the exact pre-C3 configuration in [SuffixAcceleration.md](SuffixAcceleration.md). The original 50-bit skeleton and the all-time successful-G hypothesis have both been falsified. A Lean bridge for the 4-cell transducer (at most 13 primitive transitions per block exit), the segment identities, and the authentic finite frontier entry would establish a source-checked long trajectory. The continuation still needs a halt or all-time safety certificate.
 
-The five snapshots, near-tripling periods, fixed skeleton, and transducer census do **not** prove nonhalting or a BB(6) bound.
+Neither the five snapshots, the segment accelerator, nor the bounded post-event replay establishes nonhalting or a BB(6) upper bound.
