@@ -86,8 +86,25 @@ the six `Raw14042CounterLocal` prep inputs. For sample frames
 `prep3242` read into it and are not directly frame-generalizable by the same
 argument. This suggests first deriving right-frame versions of the three
 preserving prep lemmas by replaying their step proofs with a symbolic suffix.
-The ordinary route62/route64 simulations reach a `332` prefix with extra
-right context, so they do not yet match the exact `prep32` theorem.
+For `p=1,q=0,k=7`, both M43 and M74 block simulations give the following
+first prep-shaped hits (all empirical; block exits / primitive cost):
+
+| Route | First hit | Block exits / cost | Right word at hit |
+|---|---|---:|---|
+| `6221` | `prep32` prefix | 163 / 535 | `332215` |
+| `6421`, `6405` | exact `prep31` | 879 / 2719 | `331` |
+| `64464` | exact `prep31` | 1111 / 3439 | `331` |
+| `6446221` | exact `prep31` | 927 / 2887 | `331` |
+| `62` | `prep32` prefix | 8153 / 26861 (M43) | `3325215` |
+| `64` | `prep32` prefix | 8099 / 26661 (M43) | `3325215` |
+| `6446421`, `6446405` | `prep32` prefix | 9937 / 32775 (M43) | `332115152` |
+| `64462542` | no hit found | 50,000-block search | — |
+
+The exact `prep31` hits can use a right-frame generalization of the existing
+theorem (though the first hits above have empty suffix). The `prep32` hits
+carry nonempty suffixes and cannot use the exact theorem without a stronger
+framed/extended transition. These data prioritize the ordinary cases but do
+not establish any infinite run.
 
 ## Highest-value next work
 
