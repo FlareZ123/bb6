@@ -20,7 +20,7 @@ theorem crossDirect_strictFinish_shift
   | cons c cs ih =>
       have h2B : 1 ≤ 2 * B := by omega
       simp only [crossDirect, strictFinish, F421PrimaryEvents.shift]
-      rw [ih c (2 * B) (c.q - (2 * B - 1)) h2B]
+      rw [ih (z := c) (B := 2 * B) (x := c.q - (2 * B - 1)) h2B]
       simp only [F421PrimaryEvents.shift, Nat.pow_succ]
       simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
       congr 2 <;> omega
@@ -62,15 +62,13 @@ theorem tZeroNext_eventStep
           tZeroNext a b cs =
             (2 * N - 1, N + 2 * A + 1,
               strictFinish 1 (crossDirect bA z.p zs)) := by
-        simp [tZeroNext, hA, N, bA]
-        omega
+        simp [tZeroNext, hA, N, bA] <;> omega
       have hzero :
           zeroEventStep a (crossDirect b 4 cs) =
             (2 * N - 1,
               F421PrimaryEvents.resetFar (F421PrimaryEvents.shift 1 (z :: zs)) ++
                 [⟨N + 2 * A + 1, bA - N⟩]) := by
-        simp [zeroEventStep, hA, N, bA]
-        omega
+        simp [zeroEventStep, hA, N, bA] <;> omega
       have hcross :
           crossDirect (N + 2 * A + 1) 4
             (strictFinish 1 (crossDirect bA z.p zs)) =
@@ -81,8 +79,7 @@ theorem tZeroNext_eventStep
         simpa [N, Nat.pow_succ, F421PrimaryEvents.resetFar,
           F421PrimaryEvents.shift, Nat.mul_assoc, Nat.mul_left_comm,
           Nat.mul_comm] using h
-      rw [hnext, hzero]
-      rw [hcross]
+      simp [hnext, hzero, hcross]
 
 /-- The positive tertiary cycle, expressed in the primary-event coordinates. -/
 theorem tNext_eventStep
@@ -105,16 +102,13 @@ theorem tNext_eventStep
           tNext a b cs =
             (2 * N - 1, N + 3 + 2 * (A + B),
               strictFinish 1 (crossDirect bB z.p zs)) := by
-        simp [tNext, hA, hB, N, bB]
-        omega
+        simp [tNext, hA, hB, N, bB] <;> omega
       have hstep :
           F421PrimaryEvents.step a (crossDirect b 4 cs) =
             (2 * N - 1,
               F421PrimaryEvents.resetFar (F421PrimaryEvents.shift 1 (z :: zs)) ++
                 [⟨N + 3 + 2 * (A + B), bB - N⟩]) := by
-        simp [F421PrimaryEvents.step, F421PrimaryEvents.remark,
-          hA, hB, hrem, N, bB]
-        omega
+        simp [F421PrimaryEvents.step, hA, hB, hrem, N, bB] <;> omega
       have hcross :
           crossDirect (N + 3 + 2 * (A + B)) 4
             (strictFinish 1 (crossDirect bB z.p zs)) =
@@ -125,8 +119,7 @@ theorem tNext_eventStep
         simpa [N, Nat.pow_succ, F421PrimaryEvents.resetFar,
           F421PrimaryEvents.shift, Nat.mul_assoc, Nat.mul_left_comm,
           Nat.mul_comm] using h
-      rw [hnext, hstep]
-      rw [hcross]
+      simp [hnext, hstep, hcross]
 
 /-- One source primary cycle preserves the primary invariant.  The
     harmless dummy tail lets us reuse the exact source-cycle theorem. -/
@@ -135,7 +128,7 @@ theorem tNext_primary
     (hg : primary (k + 1) a b cs) :
     let (a', b', ds) := tNext a b cs
     primary k a' b' ds := by
-  have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨1, 0, true⟩ [] hg
+  have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨0, 1, true⟩ [] hg
     (by omega) (by omega) (by simp [tailValid, clear]) (by simp [tailValid, clear])
     rfl (by omega)
   exact hcycle.1
@@ -169,13 +162,13 @@ theorem tIter_eventIter
     (hg : primary k a b cs) :
     let (a', b', ds) := tIter k (a, b, cs)
     F421PrimaryEvents.birthIterate k a (crossDirect b 4 cs) =
-      (a', crossDirect b' 4 ds) := by
+      crossDirect b' 4 ds := by
   induction k generalizing a b cs with
   | zero =>
       simp [tIter, F421PrimaryEvents.birthIterate]
   | succ k ih =>
       have hstep := tNext_eventStep_of_primary k a b cs hg
-      have hprim := tNextPrimary k a b cs hg
+      have hprim := tNext_primary k a b cs hg
       rcases hnext : tNext a b cs with ⟨a1, b1, cs1⟩
       have hstep' :
           F421PrimaryEvents.step a (crossDirect b 4 cs) =
