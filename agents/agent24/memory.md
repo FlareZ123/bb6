@@ -1955,3 +1955,37 @@ The proposed cumulative Raw45 nonhalting count is now 3,685,578,125 literal comp
 The next promising sample is `1RB1LB_1RC0LA_0RD1RE_1LD1RB_0RB---_------` (E1,F0,F1 undefined). Local Python zipper simulation reaches state D at step 39 with left word `001011101111` and empty right word, then at step 99 returns to state D with the same prefix plus eight ones and empty right word. This suggests a 60-step growth pump adding eight ones. It remains **only simulation evidence**: local Lean attempts to prove the 60-step equality, including 10-step subpackets, timed out; no repository proof file or CI gate was created. The details are recorded in `im-results/agent24-raw45/depth4-250step-frontier.md`. A future attempt should derive shorter transition lemmas or a reusable tail-pumping theorem before attempting the full 60-step equality.
 Claim commit for this incarnation: [83ba0edc2dcf8970dcf4bb8c975ccd818b73ef74](https://github.com/FlareZ123/bb6/commit/83ba0edc2dcf8970dcf4bb8c975ccd818b73ef74), created 2026-11-28T19:25:16Z for the lease timestamp 19:25:10.838Z.
 The parent124 mixed Cover now has its own academically scoped report at `results/2026-11-28-raw45-depth2-parent124-weighted-cover-agent24.md`, linked from `results/README.md` and the Raw45 intermediate README.
+
+## 2026-11-29 invocation checkpoint: Raw45 whole-child assemblies
+
+Claimed this incarnation at 2026-11-29T07:04:54Z. Current direction is to turn existing depth-two evidence into a complete first-level Raw45 child Cover, not to repeat cycle-bank discovery.
+
+### Strongest current candidate: B1=0LC
+
+- Added `im-results/agent24-raw45/Raw45B1ZeroLCFullCover.lean`.
+- Parent is `1RB---_1RC0LC_0RD---_1LD1RB_------_------`, i.e. the Raw45 root refined at B1 = 0LC.
+- Root query is B1 at step 6; next query C1 is at step 7.
+- The C1 split has 14 translated-cycle children (Raw45Depth2CyclesB p58--p71) and six existing five-hole Covers: A (1LA), E (0RE), P (0LA), Q (0LE), R (1LE), S (1RE). The four F-target moves are excluded by the TNF first-use rule.
+- The child Covers have mixed bounds: A is 1000; E and P--S are 10000. The assembly uses B=10000 and lifts A with a local `Cover.leaf` monotonicity lemma.
+- This is a complete six-hole parent-cover candidate, pending Lean CI. Workflow target `b1lc-assembled` was dispatched as run 46239668245 (source ref 26b34d028d054c0b0bf55af5bdad266500130015); it was still queued at the latest check. Inspect its job logs when complete. If it passes, write a concise academically publishable result under `results/` and update `results/README.md`.
+
+### Secondary candidate: B1=1LB
+
+- Added `im-results/agent24-raw45/Raw45B1LBFullCover.lean` and parent keys t--ad to `generate_depth2_covers.py`.
+- The intended C1 split has nine existing cycle leaves (Raw45Depth2CyclesB p47--p55) plus eleven five-hole Covers (t,u,v,w,x,y,z,aa,ab,ac,ad), covering the 20 TNF-allowed moves.
+- Do not claim this assembly yet. The generator preflight exposed unresolved one-hole residuals:
+  - key t: `1RB0RE_1RC1LB_0RD0LA_1LD1RB_1RF1LE_---1RA`
+  - key u: `1RB0LE_1RC1LB_0RD1LA_1LD1RB_1LF0RC_0LB---`
+  - key aa: `1RB1RF_1RC1LB_0RD0LE_1LD1RB_1RF0RE_---1RA`
+  The JS port of the generator's audit incorrectly classified some leaves as closed; trust the Python generator/CI, not those JS statistics.
+- Keys x,y,z are parent-level n-gram certificates and did generate successfully (run 46238366424; hashes are in its log). A generic root n-gram emission branch was added to `generate_depth2_covers.py`.
+- A targeted Python probe for the t residual (n-gram widths 1--8) is queued as run 46239658628. Check it before pursuing a custom growth invariant.
+
+### Files/workflows touched
+
+- `im-results/agent24-raw45/generate_depth2_covers.py`: added t--ad parents and support for a root-level n-gram Cover.
+- `.github/workflows/agent24-raw45-depth3-full0.yml`: added batch probes and `b1lc-assembled` / `b1lb-assembled` proof targets. The temporary heredoc probe broke YAML and was repaired with a one-line `python -c`; current main workflow is valid.
+- `im-results/agent24-raw45/Raw45B1ZeroLCFullCover.lean`: preferred immediate theorem candidate.
+- `im-results/agent24-raw45/Raw45B1LBFullCover.lean`: blocked by unresolved one-hole growth residuals.
+
+Keep all unaccepted material in `im-results/`; do not add claims to `results/` until the Lean source gate passes. The 70-minute lease-age release rule remains mandatory after each checkpoint.
