@@ -2,7 +2,7 @@
 Uses the same block encoding and allMoves composition as Agent48 package6.py,
 with PackedPrefixAudit for repeated prefix checks. Every leaf remains checked.
 """
-import json,pathlib,sys,re
+import json,pathlib,sys,re,subprocess
 from blockcert import generate
 from collections import Counter
 ORDER=[4*q+2*w+r for w in range(2) for r in range(2) for q in range(6)]
@@ -71,6 +71,23 @@ def main(part,recipes,out,cap):
  B=max(MIN_BOUND,max([p['counts']['maxquery']]+[v[1][0] for v in solved.values() if v[0]=='last'])+6)
  base='set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'
  blocks={};bi=[i for i,v in solved.items() if v[0]=='block']
+ wide=[i for i in bi if solved[i][1][0]==4]
+ if wide:
+  prefix=PREFIX+'Sparse'
+  manifest=out/(PREFIX+'WideManifest.json')
+  manifest.write_text(json.dumps({f'H{i}':[opens[i],['wide',*solved[i][1]]] for i in wide}))
+  subprocess.run([sys.executable,str(pathlib.Path(__file__).resolve().with_name('emit-sparse4.py')),str(out.resolve()),str(manifest.resolve()),prefix],check=True)
+  for i in wide:
+   mod=f'{PREFIX}Wide{i}';ns=f'BB6.Agent3{prefix}4.{prefix}H{i}'
+   src=f"""import {prefix}H{i}Proof
+namespace {NS}Blocks.H{i}
+abbrev ctr := {ns}.ctr
+theorem never (m : BB6Coverage.Machine) (hm : BB6Coverage.compatible ctr m) : BB6Coverage.NeverHalts m := {ns}.never m hm
+#print axioms never
+end {NS}Blocks.H{i}
+"""
+   (out/(mod+'.lean')).write_text(src);blocks[i]=mod
+ bi=[i for i in bi if i not in wide]
  for k in range(0,len(bi),8):
   mod=f'{PREFIX}Block{k//8:02d}';src='import BlockFAR2\nimport BlockFARBridge\nimport FastThreeHoleAudit\n'+base
   if any(solved[i][1][-2] for i in bi[k:k+8]):src='import UnaryGrowReflect\n'+src

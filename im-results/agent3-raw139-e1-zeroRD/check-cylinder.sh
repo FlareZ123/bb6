@@ -64,6 +64,9 @@ PY
 fi
 limit=450
 case "$kind" in
+E1D0OneRA) d=3; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=OneRA; B=3971; limit=140;;
+E1D0ZeroLB) d=4; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=ZeroLB; B=16788; limit=180;;
+E1D0ZeroLF) d=20; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=ZeroLF; B=4011; limit=180;;
 E1D0OneLA) d=2; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=OneLA; B=13621; limit=140;;
 E1D0OneRE) d=19; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=OneRE; B=2188; limit=180;;
 E1D0ZeroRB) d=5; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=ZeroRB; B=1064; limit=140;;

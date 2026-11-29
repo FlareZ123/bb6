@@ -15,8 +15,11 @@ with tarfile.open(archive) as a:
     files={n:a.extractfile(n).read().decode() for n in ('WideBlock.lean','WideSparse.lean','widegraph.py','emit_wide.py')}
 manifest=json.loads(Path(sys.argv[2]).read_text())
 ids=sorted(manifest)
+prefix=sys.argv[3] if len(sys.argv)>3 else 'D0LF1Sparse'
+assert re.fullmatch(r'[A-Za-z][A-Za-z0-9]*',prefix)
+base_ns='BB6.Agent3'+prefix
 def make_block(w):
-    A=2**w;N=f'BB6.Agent3D0LF1Sparse{w}';src=files['WideBlock.lean']
+    A=2**w;N=f'{base_ns}{w}';src=files['WideBlock.lean']
     s=src.split('structure Sym where')[0]
     s+='structure Sym where\n'+''.join(f'  b{i} : Bool\n' for i in range(w))+'  deriving DecidableEq, Repr\n\n'
     s+='def Sym.zero : Sym := ⟨'+','.join(['false']*w)+'⟩\n\n'
@@ -58,11 +61,11 @@ def make_block(w):
     assert len(cases)==16
     body=a+'        simp [Sym.read] at hm\n'+''.join('      · '+x for x in cases[:2*w-1]+cases[-1:])+'\ntheorem macro_sound'+rest
     body=body.replace('12289',str(6*w*A+1))
-    (out/f'D0LF1SparseBlock{w}.lean').write_text((s+'\n'+body).replace('BB6.Agent1WideBlock',N))
-    sparse=files['WideSparse.lean'].replace('BB6.Agent1WideBlock',N).replace('import WideBlock',f'import D0LF1SparseBlock{w}')
+    (out/f'{prefix}Block{w}.lean').write_text((s+'\n'+body).replace('BB6.Agent1WideBlock',N))
+    sparse=files['WideSparse.lean'].replace('BB6.Agent1WideBlock',N).replace('import WideBlock',f'import {prefix}Block{w}')
     sparse=re.sub(r'\b1536\b',str(6*A),sparse)
     sparse=re.sub(r'\b256\b',str(A),sparse)
-    (out/f'D0LF1Sparse{w}.lean').write_text(sparse)
+    (out/f'{prefix}{w}.lean').write_text(sparse)
 
 for w in sorted({manifest[k][1][1] for k in ids}):make_block(w)
 # Generate each witness with the original sparse emitter, making explicit only
@@ -72,13 +75,13 @@ os.chdir(out)
 sys.path.insert(0,str(out))
 for k in ids:
     T,(_,w,cap,mod,runs,flip,phase)=manifest[k]
-    A=2**w;name='D0LF1Sparse'+k
+    A=2**w;name=prefix+k
     e=files['emit_wide.py']
     e=re.sub(r'^T=.*$',f'T={T}',e,flags=re.M)
     e=e.replace('generate(T,8,1,2,3,True,100000,True)',f'generate(T,{w},{cap},{mod},{runs},{flip},100000,{phase})')
-    e=e.replace('BB6.Agent1WideBlock.',f'BB6.Agent3D0LF1Sparse{w}.')
+    e=e.replace('BB6.Agent1WideBlock.',f'{base_ns}{w}.')
     e=e.replace("name='E0OneRD4267'",f"name='{name}'")
-    e=e.replace('import WideSparse',f'import D0LF1Sparse{w}')
+    e=e.replace('import WideSparse',f'import {prefix}{w}')
     e=re.sub(r'\b256\b',str(A),e)
     # Push/auxiliary keys fit A, but control keys are 2*q+d (0..11).
     # Use an independent pair radix K >= 12; otherwise w=2,3
