@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, multiParentHardFirstHoleSearch]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch]
         default: core
       branches:
         description: Space-separated catalogue keys for branchBatch (max 4)
@@ -167,8 +167,6 @@ jobs:
             ROOT="im-results/agent1-multiparent-cut/Raw15Raw26Canonical38Membership.lean"
           elif [ "$TARGET" = multiParentHardCycleSearch ]; then
             ROOT="im-results/agent46-multiparent/Raw19HardCycleSearch.lean"
-          elif [ "$TARGET" = multiParentHardFirstHoleSearch ]; then
-            ROOT="im-results/agent46-multiparent/Raw19HardChildFirstHoleSearch.lean"
           elif [ "$TARGET" = coupled5Hard ]; then
             ROOT="$D/Raw13Coupled5Hard1LCrd.lean"
           elif [ "$TARGET" = coupledNested ]; then
@@ -417,17 +415,6 @@ jobs:
             /tmp/a46-raw13/proof-targets.txt
           if-no-files-found: error
           retention-days: 30
-      - name: Preserve Raw19 hard-child first-hole search output
-        if: success() && inputs.target == 'multiParentHardFirstHoleSearch'
-        uses: actions/upload-artifact@v4
-        with:
-          name: raw19-hard-child-first-hole-search
-          path: |
-            im-results/agent46-multiparent/Raw19HardChildFirstHoleSearch.lean
-            /tmp/a46-raw13.log
-            /tmp/a46-raw13/proof-targets.txt
-          if-no-files-found: error
-          retention-days: 30
       - name: Preserve raw13 phase-BiDFA sample and proof sources
         if: always() && inputs.target == 'phase'
         uses: actions/upload-artifact@v4
@@ -467,7 +454,7 @@ jobs:
               content: content.toString('base64'), branch: 'main'
             });
       - name: Record exact proof targets and source audit
-        if: inputs.target == 'branchBatch' || inputs.target == 'branch1420' || inputs.target == 'branch484' || inputs.target == 'branch540' || inputs.target == 'cut' || inputs.target == 'corridor' || inputs.target == 'ingest77' || inputs.target == 'd3frontier' || inputs.target == 'phase' || inputs.target == 'zeroLE5' || inputs.target == 'oneLE' || inputs.target == 'coupledEntry' || inputs.target == 'coupledLive' || inputs.target == 'coupledParent' || inputs.target == 'coupled3' || inputs.target == 'coupled4' || inputs.target == 'coupledNested' || inputs.target == 'coupled5Sibling' || inputs.target == 'coupled6Sibling' || inputs.target == 'coupled6Late' || inputs.target == 'coupled6Nested' || inputs.target == 'coupled6Extended' || inputs.target == 'coupled6RDSweep' || inputs.target == 'coupled6RBPattern' || inputs.target == 'coupled6Nested0RB' || inputs.target == 'coupled6Odd0RB' || inputs.target == 'coupled6MirroredCounter' || inputs.target == 'coupled6PhasedCounter' || inputs.target == 'coupled6GrowRadix' || inputs.target == 'coupled6UnaryRecursion' || inputs.target == 'multiParentCut' || inputs.target == 'multiParentMembership' || inputs.target == 'multiParentHardCycleSearch' || inputs.target == 'multiParentHardFirstHoleSearch'
+        if: inputs.target == 'branchBatch' || inputs.target == 'branch1420' || inputs.target == 'branch484' || inputs.target == 'branch540' || inputs.target == 'cut' || inputs.target == 'corridor' || inputs.target == 'ingest77' || inputs.target == 'd3frontier' || inputs.target == 'phase' || inputs.target == 'zeroLE5' || inputs.target == 'oneLE' || inputs.target == 'coupledEntry' || inputs.target == 'coupledLive' || inputs.target == 'coupledParent' || inputs.target == 'coupled3' || inputs.target == 'coupled4' || inputs.target == 'coupledNested' || inputs.target == 'coupled5Sibling' || inputs.target == 'coupled6Sibling' || inputs.target == 'coupled6Late' || inputs.target == 'coupled6Nested' || inputs.target == 'coupled6Extended' || inputs.target == 'coupled6RDSweep' || inputs.target == 'coupled6RBPattern' || inputs.target == 'coupled6Nested0RB' || inputs.target == 'coupled6Odd0RB' || inputs.target == 'coupled6MirroredCounter' || inputs.target == 'coupled6PhasedCounter' || inputs.target == 'coupled6GrowRadix' || inputs.target == 'coupled6UnaryRecursion' || inputs.target == 'multiParentCut' || inputs.target == 'multiParentMembership' || inputs.target == 'multiParentHardCycleSearch'
         env:
           TARGET: ${{ inputs.target }}
           BRANCHES: ${{ inputs.branches }}
