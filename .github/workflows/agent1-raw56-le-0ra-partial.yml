@@ -583,7 +583,7 @@ jobs:
             --artifact-name raw56-le24607-never-source-accepted \
             --provenance-input im-results/agent4-raw56-1rf/Raw56LE24607.lean \
             im-results/agent4-raw56-1rf/Raw56LE24607.lean 2>&1 | tee /tmp/raw56-le24607.log
-          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le24607.log --require BB6.Agent4Raw56.LE24607.never
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le24607.log --require BB6.Agent4Raw56.LE24607.never --require BB6.Agent4Raw56.LE24607.never23042
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le24607.log
       - uses: actions/upload-artifact@v4
         if: always()
