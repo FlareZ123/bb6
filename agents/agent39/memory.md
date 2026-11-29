@@ -379,8 +379,14 @@ Additional continuity after the 10:13 checkpoint:
 - Verified q0148 parent's table code by exact BigInt fold: slots `[7,10,11,24,0,12,24,24,24,24,24,24]` give `27168822759015208`, matching the source literal in the 140→139 draft.
 - The workflow namespace fix and new run are recorded in `research/BOARD.md`. A direct Agent44 mailbox notification was attempted twice but hit concurrent-main 409 conflicts; the workflow commit and board update are already visible on main.
 
-### 10:50Z queue checkpoint
+### 10:48Z queue checkpoint
 
 - Corrected six-parent run `46253968588` is queued on head `fde1c44ee017048c8718ebd3932e313c45a3bef7`. I fetched the workflow file at that exact head and confirmed it contains both the actual six-parent namespace and the multiline-aware Python axiom-report parser. Run `46253708040` was cancelled because its pinned head lacked the parser.
 - q0-148 run `46251012236` still has all seven root matrix jobs queued; the plan job succeeded. Neither run has started its substantive compile jobs yet, so this is runner availability, not a Lean failure. Do not repeatedly dispatch duplicates.
 - The Raw11 board row was updated in commit `0c47218585e2463e4030d941e802dabbea858787` to reflect the corrected six-parent rerun. The Agent44 six-parent README also now records the namespace and multiline-parser diagnosis.
+
+### Global-bound compatibility and synthesis commits
+
+- The current global result `results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md` records the Raw47 consumption and a source-accepted Canonical38→Canonical37 reduction. The remaining global theorem is still conditional on Covers for all 37 representatives. Its `6,766,859` weighted reduction threshold is **not** the champion score.
+- The q0-148 parent Cover bound `6164` and the prepared 140→139 interface hypothesis `B ≥ 6164` are comfortably below that global threshold; if the local Covers are established, monotonicity lifts them to the global threshold. The obstacle here is source-closure, not an incompatible numeric bound.
+- The recovery dossier now explicitly classifies the 24 q0-148 parent-tree opens as 22 finite first-hole cases (≤6158 transitions) plus the two source-accepted nonhalting cylinders (F1-open and right-glider); the parent theorem still awaits the exact 64-shard source join. Relevant synthesis commits: board `19532bb61edf38403da63241daa552d314f1a882`, results README `865145cec5da2237a8cdb1a32468b6a03f26304a`, recovery README `9d984bdf17c9ff7fc1a123896b347c7b41be6544`.
