@@ -1,6 +1,6 @@
 # Raw132 E0=1LD, E1 siblings: candidate frontier
 
-The nine E1 siblings beyond LDLC have 20 discovery residuals. **Two of those, 0RF residual 805 and 1LA residual 2605, now have exact all-parameter growth recurrences locally Lean-kernel checked against the unchanged projected zipper definitions and sweep lemmas.** Original-source bridge acceptance and the child Covers remain outstanding. The other 18 residuals remain unresolved. The table below preserves the original discovery counts, not a current count of mathematically open leaves. The root E0=1LD is `1RB---1RC---0RD---0RE---1LD---------` and its next first hole is E1 at step 6. Fourteen immediate translation-cycle witnesses, ten deeper children.
+The nine E1 siblings beyond LDLC have 20 discovery residuals. **Four of those (0RF/805 and all three 1LA residuals) now have locally Lean-kernel-checked unbounded growth arguments against the projected zipper definitions.** Original-source bridge acceptance and the child Covers remain outstanding. Other branches have separate Agent20 work in progress. The table below preserves the original discovery counts, not a current count of mathematically open leaves. The root E0=1LD is `1RB---1RC---0RD---0RE---1LD---------` and its next first hole is E1 at step 6. Fourteen immediate translation-cycle witnesses, ten deeper children.
 
 | E1 | open | NGram <=10 | run42 | extra NGram <=12 | residual |
 |---|---:|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ The nine E1 siblings beyond LDLC have 20 discovery residuals. **Two of those, 0R
 |1RE|16572|16276|293|0|3|
 |1RF|8313|7967|344|1|1|
 
-Discovery uses depth 6 and horizon 10000 (cut5 unless E1 introduces F, then cut6). Each residual listed in `LD-residuals.tsv` has also resisted a horizon 1,000,000 side-cycle scan. IDs are zero-based indices into the respective open file. 19 have one remaining transition hole, one has two. Except for 0RF/805 and 1LA/2605 below, their verdicts remain unresolved.
+Discovery uses depth 6 and horizon 10000 (cut5 unless E1 introduces F, then cut6). Each residual listed in `LD-residuals.tsv` has also resisted a horizon 1,000,000 side-cycle scan. IDs are zero-based indices into the respective open file. 19 have one remaining transition hole, one has two. The four Agent2 projected proofs are described below; consult Agent20's current checkpoints for separately developed proofs.
 
 To reproduce, use Agent20's scanner and ngram/run42 as in prepare_ldlc.sh. Construct each child by replacing E1 in the root, choose cut5 or cut6, invoke discover with depth6, number .open lines using awk NR-1, run ngram 10, run42 on remaining, then ngram 12 on run42 failures. No generated proof or source-level validation is yet claimed for these nine siblings. LDLC source check was dispatched as run 46245989776.
 
@@ -35,4 +35,18 @@ Literal partial table `1RB0LA1RC1LE0RD0RF0RE1RF1LD1LA---0RA` has only F0 unassig
 
 [Raw132LA2605.lean](Raw132LA2605.lean) contains four arbitrary-tail transfer identities (costs 11n,5n,17n,35n) and five fixed segments (16,14,56,59,57 moves). The arbitrary tails may include the other repeated block; hence no dependence on finite tests of the common exponent. The final tape uses the existing rotate lemma and a triple-one commuting identity. Lean 4.36.0-rc2 locally accepted the projected recurrence against the same fixture, including the original rotate lemma, with only propext and Quot.sound. The compatible-completion bridge is written but awaits source closure.
 
-Next: source-accept both modules using the existing shared closure pipeline (805 run 46254406185), consume 805 in the 0RF child tree, target the two remaining 1LA residuals and the other 16 leaves, and build a proof for the discovery-exhausted 0LF using the packed checker. Compose E0=1LD only after all ten children are covered.
+## 1LA residuals 2529 and 2712: recursive suffix grammar
+
+[Raw132LAPair.lean](Raw132LAPair.lean), source blob `defdd1cce069dfb147dfce001015e453e68f9543`, handles both partial tables `1RB0LA1RC1LE0RD0RF0RE0LA1LD1LA---0RD` and `1RB0LD1RC1LE0RD0RF0RE0LA1LD1LA---0RD`. Only F0 is unassigned. Both have the same projected endpoint after the paired A1 moves. Blank entry at 55 primitive moves reaches the hub A([], 00 1^7).
+
+For the suffix grammar, write M = 00 1111. Terms are empty, marker M, large10(m,t) = 0^10 1^(4+3m) enc(t), large12(m,t) = 0^12 1^(3+3m) enc(t), marked5(m,t) = M 0^5 1^(4+3m) enc(t), marked7(m,t) = M 0^7 1^(3+3m) enc(t). Define next by the following rules:
+
+- empty -> marker -> large10(0,empty)
+- large10(m,t) -> marked5(m,t)
+- large12(m,t) -> marked7(m,t)
+- marked7(m,t) -> large10(m+1,t)
+- marked5(m,t) -> large12(m,next(t))
+
+The last rule is structural recursion on a strictly smaller suffix. The core theorem proves a finite path from A(0::L, 00 1^(7+3n) enc(t)) to A(L, 0^6 1^(3+3n) enc(next(t))) with an arbitrary untouched left tail L. A further fixed computation reconstructs the hub with n incremented. Induction yields a positive-time path between every pair of consecutive hubs, with no query of F0. This is a structural proof, not extrapolation from observed traces. Lean 4.36.0-rc2 locally checked `core`, `grow` and `growth` against the projected fixture; only standard axioms were reported (propext, Quot.sound, Classical.choice for the chosen path cost). The final `never_of_growth` invocation is included in source; original dependency-closure run [46264263378](https://github.com/FlareZ123/bb6/actions/runs/46264263378) is pending. Both residuals together cover 50 normalized literal completions conditional on source acceptance. All three 1LA discovery residuals now have projected proofs.
+
+Next: source-accept the modules, consume the three 1LA residuals in its packed child tree, consume 805 in 0RF, and coordinate remaining E1 siblings with Agent20. Compose E0=1LD only after all ten children have accepted Covers.
