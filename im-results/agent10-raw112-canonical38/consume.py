@@ -48,6 +48,9 @@ def main():
     # Reconstruct and source-elaborate the exact accepted Raw39 Canonical39
     # lineage rather than assuming a roster count from a receipt.
     canonical, predecessor = raw39.canonical_source(work / "canonical")
+    canonical40_delta = work / "canonical" / "evidence" / "canonical40-raw57-delta.json"
+    assert canonical40_delta.is_file(), canonical40_delta
+    shutil.copy2(canonical40_delta, evidence / "canonical40-raw57-delta.json")
     parent_linked, parent = raw39.accepted_parent(work / "raw39-parent", a.onele_run)
     assert parent["bound"] == 28311 and len(parent["producers"]) == 11
 
