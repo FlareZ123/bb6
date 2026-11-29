@@ -24,7 +24,9 @@ MOVES = [w+d+q for w,d,q in product("01","LR","ABCDEF")]
 SUFFIX = VARIANT.upper() if B1C1 else {"default":"", "0rd":"RD", "1rd":"RD1"}.get(VARIANT, "E"+VARIANT.upper())
 NS = "BB6.Agent25Raw43" + SUFFIX
 PREFIX = "Raw43" + SUFFIX
-CHUNK = 240
+CHUNK = int(os.environ.get("RAW43_CHUNK", "240"))
+if CHUNK < 1:
+    raise ValueError("RAW43_CHUNK must be a positive integer")
 SHARD = 5000
 BIDFA_BATCH = max(1, int(os.environ.get("RAW43_BIDFA_BATCH", "1")))
 
