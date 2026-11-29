@@ -79,7 +79,7 @@ void emit(const Table&p,int cut,Res a,int holes,uint64_t mult){
 }
 void unresolved(const Table&p,int cut,int holes,uint64_t mult,const string&reason,int depth,int targetDepth){
  emit(p,cut,{0,0,0,0,0,0,0},holes,mult);
- diagnostics_out<<reason<<'\\t'<<show(p)<<'\\t'<<cut<<'\\t'<<holes<<'\\t'<<limit<<'\\t'<<depth<<'\\t'<<targetDepth<<'\\n';
+ diagnostics_out<<reason<<'\t'<<show(p)<<'\t'<<cut<<'\t'<<holes<<'\t'<<limit<<'\t'<<depth<<'\t'<<targetDepth<<'\n';
 }
 void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
  int target=exactTarget(p);
@@ -116,7 +116,7 @@ int main(int argc,char**argv){
   if(cut<1||cut>6||limit<1||depth<0||holes<1)throw runtime_error("invalid cut, limit, depth, or hole count");
   out.open(prefix+".tsv");open_out.open(prefix+".open");diagnostics_out.open(prefix+".diagnostics.tsv");
   if(!out||!open_out||!diagnostics_out)throw runtime_error("cannot open output files");
-  diagnostics_out<<"reason\\ttable\\tcut\\tholes\\tsearch_limit\\tdepth_remaining\\ttarget_depth_remaining\\n";
+  diagnostics_out<<"reason\ttable\tcut\tholes\tsearch_limit\tdepth_remaining\ttarget_depth_remaining\n";
   build(p,cut,holes,depth,targets.empty()?0:20,1);out.close();open_out.close();diagnostics_out.close();
   cout<<"parent "<<show(p)<<"\ncut "<<cut<<" holes "<<holes<<"\ncounts";
   for(auto x:counts)cout<<' '<<x;cout<<"\nmasses";for(auto x:masses)cout<<' '<<x;cout<<"\n";
