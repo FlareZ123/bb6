@@ -77,3 +77,6 @@ Reproduce hard proofs by extracting hard-core.tar.xz into a scratch directory al
 - Artifact [15303998658](https://github.com/FlareZ123/bb6/actions/runs/46246400037/artifacts/15303998658), 209,254 bytes, SHA-256 `73e5dfd3014964bf15967748bbb390f2caa5839d33d7115e18c149b568d7f472`.
 - This is a source-accepted **conditional** weighted-2000 Cover of the 0LB parent, with exactly four child Covers as hypotheses. It is not a complete 0LB parent Cover and does not yet remove Raw30 from Canonical38.
 - The stronger `Raw30ZeroLBFourRefine.lean` exact-frontier/mass proof (four residual children, mass 1,464,843,750 = 24%) is pending integrated run [46246840793](https://github.com/FlareZ123/bb6/actions/runs/46246840793).
+
+
+- Structural audit of `Raw30ZeroLBFourRefine.lean`: its 24-entry `parentCutFour` is identical to the original `parentCut` except exactly raw indices 10 and 11 are bounded by ZeroRE, index 21 by OneRD, and indices 22 and 23 by OneRE. The other 19 entries are byte-for-byte the same after top-level list parsing. These are the expected fresh-state twins: 0RE and 1RE each discharge two literal branches, while 1RD discharges one. The intended four canonical residual moves are exactly 0LA, 1LA, 0LE, 1LE. The Lean `frontier_exact_four` and `frontier_mass_four` proofs still await run 46246840793.
