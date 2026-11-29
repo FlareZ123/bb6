@@ -669,6 +669,11 @@ jobs:
           printf -v pad '%02d' "$INDEX"
           opt=()
           if [[ -f /tmp/recent-residual/residual.json ]]; then opt+=(--residual /tmp/recent-residual); fi
+          if [[ "$INDEX" == "22" ]]; then
+            EXTRA=im-results/agent29-raw36-d122-counter/manual-extra-d122.json
+            test -s "$EXTRA"
+            opt+=(--extra "$EXTRA")
+          fi
           python im-results/agent7-raw36-direct/generate_recent_cover.py \
             --index "$INDEX" --census "/tmp/recent-census/direct$pad.json.gz" \
             --recent /tmp/recent-transfer "${opt[@]}" \
