@@ -14,6 +14,8 @@ import sweep_synth as synth
 KEYS = ('t','u','v','w','x','y','z','aa','ab','ac','ad')
 PARENTS = {'lb'+k:base.PARENTS[k] for k in KEYS}
 EXTERNAL = {
+    '1RB0RA_1RC1LB_0RD0LE_1LD1RB_1RA1LF_1LE---': 'Raw45LBZeroCounter',
+    '1RB---_1RC1LB_0RD1LE_1LD1RB_1RD0LF_0LA0LC': 'Raw45LBStack',
     '1RB0RE_1RC1LB_0RD0LA_1LD1RB_1RF1LE_---1RA': 'Raw45D2LBGrowthTA:false',
     '1RB0LE_1RC1LB_0RD1LA_1LD1RB_1LF0RC_0LB---': 'Raw45D2LBGrowthU',
     '1RB0LF_1RC1LB_0RD1LA_1LD1RB_0LB---_1LE0RC': 'Raw45D2LBGrowthUSwap',
