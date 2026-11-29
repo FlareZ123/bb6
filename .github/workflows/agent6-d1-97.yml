@@ -22,6 +22,10 @@ on:
         description: Also integrate the accepted D10 C6 child proof
         type: boolean
         default: false
+      full_80_frontier:
+        description: Also integrate accepted D10 C19 child proof
+        type: boolean
+        default: false
       d6c2_run_id:
         description: Run uploading the certified D6 C2 artifact
         type: string
@@ -228,6 +232,13 @@ jobs:
           run-id: 46260505441
           github-token: ${{ github.token }}
           path: .tmp/d10c6
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_80_frontier }}
+        with:
+          name: agent6-raw139-d10-c19-certified
+          run-id: 46267179074
+          github-token: ${{ github.token }}
+          path: .tmp/d10c19
       - name: Install Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
@@ -332,6 +343,17 @@ jobs:
             grep -F "'BB6.Agent6D1SecondLevel81Closed.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d81closed.log
             ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d81closed.log
           fi
+          if [[ "${{ inputs.full_80_frontier }}" == "true" ]]; then
+            test "${{ inputs.full_81_frontier }}" = "true"
+            grep -F "FINAL" .tmp/d10c19/compile.log
+            grep -F " 0 []" .tmp/d10c19/compile.log
+            grep -F "'D10C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d10c19/src/logs/D10C19Parent.log
+            ! grep -REq 'sorryAx|ofReduceBool' .tmp/d10c19/src/logs .tmp/d10c19/extra
+            lp="$lp:$(realpath .tmp/d10c19/src):$(realpath .tmp/d10c19/extra)"
+            LEAN_PATH="$lp" lean -o "$map/D1SecondLevel80Closed.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel80Closed.lean | tee .tmp/d80closed.log
+            grep -F "'BB6.Agent6D1SecondLevel80Closed.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d80closed.log
+            ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d80closed.log
+          fi
           grep -F "'BB6.Agent6D1SecondLevel97.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d97.log
           grep -F "'BB6.Agent6D1EightFour.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d8four.log
           grep -F "'BB6.Agent6D1SecondLevel96.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d96.log
@@ -404,6 +426,8 @@ jobs:
             .tmp/d1sparse.log
             .tmp/d82closed.log
             .tmp/d81closed.log
+            .tmp/d80closed.log
+            .tmp/map/a6-reductions/build/D1SecondLevel80Closed.olean
             .tmp/map/a6-reductions/build/D1SecondLevel81Closed.olean
             .tmp/map/a6-reductions/build/NGramSparseEdges.olean
             .tmp/map/a6-reductions/build/D1SecondLevel82Closed.olean
