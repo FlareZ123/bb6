@@ -11,4 +11,13 @@ The two machine-code tuples (code 0 is the halting transition; code (1+4q+2w+r) 
 
 Both are exact completions of child `(18,12)`; their E0 row is code 12. The direct source generator previously did not dispatch this child through its known-hard-leaf integration, so the two already-proved leaves were not consumed by the replay. This is now repaired in `replay_cylinder.py` and `replay_direct.py`: the child uses the direct all-completion tree, and the two exact tuples are mapped to `BB6.Agent13.Box33D18V12QuadCounter.compatible_never` with the corresponding Boolean argument.
 
-The other eight hard residuals are still open. The direct generator's existing `auto_run_summary.js` fallback will now be applied to those residuals; no full child `sourceBound` or parent-Cover claim is made until the complete source tree and axiom audit pass. The next useful action is to run the source generator once, inspect its exact unresolved set if the AutoPump/block summary cannot close all eight, and derive new source certificates for those tables.
+The two base-four leaves are mapped into the direct generator. Run [46283104282](https://github.com/FlareZ123/bb6/actions/runs/46283104282) then applied the existing run-summary fallback to the other eight hard leaves: two additional candidate certificates were found, leaving the six exact tables below. The run stopped before Lean compilation because six obligations remained; the two run-summary candidates are not yet kernel-accepted.
+
+- [8,24,11,17,1,13,18,13,12,15,4,0]
+- [8,24,11,17,1,13,18,13,12,11,4,0]
+- [8,15,11,20,1,13,18,13,12,24,8,0]
+- [8,15,11,20,1,13,18,13,12,24,4,0]
+- [8,24,11,18,1,13,18,3,12,0,4,21]
+- [8,9,11,14,1,13,18,3,12,24,4,0]
+
+AutoPump was then integrated into the direct generator. The first search [46284429764](https://github.com/FlareZ123/bb6/actions/runs/46284429764) used trace limit 5,000 and found no certificates for these six. The search now scans ten overlapping 400-state windows across the first 4,000 trace states, with up to 250 candidate solves per window and a 200-step solve limit. Extended search run [46285694567](https://github.com/FlareZ123/bb6/actions/runs/46285694567) is queued. The generator records both AutoPump and emitter scripts as provenance inputs. No full child sourceBound or parent-Cover claim is made until the complete source tree and axiom audit pass.
