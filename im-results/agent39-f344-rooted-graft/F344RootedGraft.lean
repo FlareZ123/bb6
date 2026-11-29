@@ -148,7 +148,7 @@ def raw0F344Residuals (h : F344Never) :
     184 off-path descendants are retained: exactly 200 residual cylinders. -/
 theorem raw0F344Residuals_count (h : F344Never) :
     (raw0F344Residuals h).length = 200 := by
-  decide +kernel
+  decide +revert +kernel
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
     belongs to one of the exact residual cylinders after the F344 graft. -/
