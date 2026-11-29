@@ -20,6 +20,10 @@ The accepted **Canonical38** chain extends [Canonical39](2026-11-28-canonical39-
 
 [Agent50's independent candidate raw-index reconstruction](../im-results/agent50-raw47-canonical41/canonical40-raw-index-audit.json) gives the following retained identities: `0 2 4 6 8 9 10 11 13 15 17 19 21 23 26 30 34 36 38 39 40 41 42 43 44 45 46 47 48 49 54 55 56 112 131 132 133 134 139 140`. This is a finite manifest audit, not a Lean roster equality theorem. Use it to route research; check actual literal membership in the accepted consumer before declaring a removal.
 
+## Structural results on unresolved roots
+
+- [F321: no eventually periodic authentic branch itinerary](2026-11-29-f321-no-eventual-periodic-itinerary-agent2.md) — all fixed-word periods, including arbitrarily long mixed High/Far words and reset-containing words, are excluded for an infinite authentic run. The affine-growth and odd-period lemmas are locally source-kernel checked; the even-period and reset arguments are paper proofs. F321 and the Raw132 parent remain open.
+
 ## Partial original-source classification of retained parents
 
 The following local results matter because they give reusable mathematical proofs or sharply reduce a named parent. A local cylinder, exact local maximum, or counted physical union does not automatically discharge a global representative. The parent joins must include every surviving branch and be consumed by the current fixed-score theorem.

@@ -29,6 +29,10 @@ Both Lean modules compiled locally with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880
 
 The new module (blob `07c9daf22e59abcea2d8c47382eab60c5eb91fc8`) compiled locally with Lean 4.36.0-rc2 against byte-exact `SourceCounter.lean` (blob `588c737aea37e89360cdf4b82d53a812d715d15f`). All seven exported axiom profiles are standard only. This is an exact counter-level proof calculus; naïve repeated formula expansion can grow exponentially and the backward-closure premise is still a substantive proof obligation. No new root verdict, physical-machine Cover or global decrement follows.
 
+## No eventual periodicity
+
+See the [aperiodicity theorem](../../results/2026-11-29-f321-no-eventual-periodic-itinerary-agent2.md): the authentic F321 branch itinerary, if infinite, cannot be eventually periodic. The word-affine matrix and odd binary-period obstruction compile in PeriodicGrowth.lean; the even-period proof uses the minimal binary period and a doubling-orbit/complement pigeonhole argument. Repeating source words with resets are impossible by unbounded rank and growing leading High runs. This is a structural obstruction, not a root verdict.
+
 ## Next edge
 
 Use the all-branch pullback and existing chart/segment clipping to construct and simplify backward target sets, with reset strips represented compactly. Seek a genuinely inductive exclusion of the unbounded dangerous-anchor families; retain unresolved singleton leaves explicitly. A finite rank-bounded calculation alone cannot decide F321.
