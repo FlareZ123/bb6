@@ -113,11 +113,16 @@ jobs:
             /tmp/a50-f344/manifest.json
             /tmp/a50-f344/audit.log
             /tmp/a50-f344/replay.log
+            im-results/agent50-f344-block-transducer/HierPump*.lean
+            im-results/agent50-f344-block-transducer/HierPumpEndpoint.lean
+            im-results/agent50-f344-block-transducer/HierPumpGrowth.lean
+            im-results/agent50-f344-block-transducer/HierPumpAccepted.lean
+            im-results/agent50-f344-block-transducer/PumpWitness.lean
           retention-days: 60
           if-no-files-found: warn
 
   anchor:
-    if: inputs.target == 'anchor' || inputs.target == 'entry0'
+    if: inputs.target == 'anchor'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -167,7 +172,6 @@ jobs:
           if-no-files-found: warn
 
   phase0:
-    needs: anchor
     if: inputs.target == 'entry0'
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -187,6 +191,8 @@ jobs:
         with:
           name: f344-blank-anchor
           path: /tmp/a50-f344/artifact
+          run-id: 46244101134
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate phase-zero GPath and compose with blank anchor
         run: |
           set -euo pipefail
@@ -313,6 +319,11 @@ jobs:
           path: |
             /tmp/a50-f344/manifest.json
             /tmp/a50-f344/audit.log
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/Phase0Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/BlankPhase0.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
             im-results/agent50-f344-block-transducer/Phase1Calls.lean
             im-results/agent50-f344-block-transducer/Bridge0Endpoint.lean
             im-results/agent50-f344-block-transducer/HierBridge0*.lean
@@ -348,6 +359,8 @@ jobs:
           python3 "$d/verify_bridge_dag.py" /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.json
           python3 "$d/gen_hier.py" /tmp/a50-f344/bridge.dag "$d" --tag "Bridge$PHASE" --chunk 64 --group 8 --max-width 4096
           python3 "$d/gen_finite_calls.py" "$d" "$PHASE"
+          NEXT_PHASE=$((PHASE + 1))
+          python3 "$d/gen_finite_calls.py" "$d" "$NEXT_PHASE"
           python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
           python3 "$d/gen_bridge_endpoint.py" "$PHASE" /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.json "$d/Phase${PHASE}Calls.lean" "$d/Bridge${PHASE}Endpoint.lean"
       - name: Compile original-source bridge and audit all exact interfaces
@@ -378,6 +391,7 @@ jobs:
             /tmp/a50-f344/bridge.json
             /tmp/a50-f344/bridge.dag
             im-results/agent50-f344-block-transducer/Phase${{ inputs.target == 'bridge1' && '1' || '2' }}Calls.lean
+            im-results/agent50-f344-block-transducer/Phase${{ inputs.target == 'bridge1' && '2' || '3' }}Calls.lean
             im-results/agent50-f344-block-transducer/PhasePrefixes.lean
             im-results/agent50-f344-block-transducer/Bridge${{ inputs.target == 'bridge1' && '1' || '2' }}Endpoint.lean
             im-results/agent50-f344-block-transducer/HierBridge${{ inputs.target == 'bridge1' && '1' || '2' }}*.lean
