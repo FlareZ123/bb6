@@ -1,6 +1,6 @@
 # D0=10 exact child census and new growth certificates
 
-All eleven C1 children of Raw139 D1=0RD/D0=10 were searched by the existing pinned two-stage certificate census (core artifact from CI 46137436779). This is a candidate classification, not an accepted parent proof.
+All eleven C1 children of Raw139 D1=0RD/D0=10 were searched by the existing pinned two-stage certificate census (core artifact from CI 46137436779). The table records the initial candidate census; C6 and C19 now have independent complete source-gated Covers. All initially open leaves have explicit mathematical resolutions.
 
 | C1 | Exceptional candidates | block | n-gram | first hole | cycle | open |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -40,10 +40,26 @@ Requires D1DirectTraceCycle.olean (source here) and its direct packed checker de
 
 C3 H1182 [7,19,11,3,14,3,10,13,23,16,1,24] has a candidate left-translated cycle, entry 15374, period 7440, boundary 30. This is not yet an accepted proof. The C3 resolution manifest and source-gate workflow integrate all three.
 
-## Remaining finite-replay obligations
+## Periodic binary-word sweeps: all nine long first arrivals kernel-checked
 
-Nine candidate exact first arrivals after longer replay (not yet kernel checked in the full child DAG):
-C0 H283 at 38776, slot 8; C16 H592 at 315494, slot 10; C18 H1031 at 56842, H1935 at 32065, H3060 at 30614, all slot 10; C2 H1587 at 30622, H2903 at 30566, H2905 at 30614, H2907 at 33166, all slot 10.
+D1WordSweep.lean and gen_word_arrival.py implement exact packed replay of any repeated binary word whose scan returns to the same state and has uniform direction. The scan determines every emitted bit; the geometric sum gives the exact packed tape and cost. Lean proves scan_sound and repeat_sound by induction, then checks every selected action and every intermediate state. This does not rely on heuristic compression or native evaluation as a trusted oracle. The checker and generator are pinned at [7ce87814](https://github.com/FlareZ123/bb6/commit/7ce878140c86db0037c3d836b21f81b52d6ca91f) (source blobs f75622408322e0fe9d7829d1f33d21c441c0d755 and cc81673a5412698df0a5d67cadeb3c863e27f29f).
+
+All nine formerly open finite-arrival cases have locally checked Cover proofs using Lean 4.36.0-rc2 and the accepted core 15260471999 plus D10C6 extra checker sources. Every Cover has exactly [propext, Classical.choice, Quot.sound]. H283 also has a checked sharp weighted bound 38777. The table records the primitive steps, compressed actions, and primitive steps left in raw replay.
+
+| C1 | ID | Arrival | Hole | Bound | Actions | Raw |
+|---:|---:|---:|---:|---:|---:|---:|
+|0|283|38776|8|40000|1238|3054|
+|2|1587|30622|10|40000|557|1420|
+|2|2903|30566|10|40000|533|1460|
+|2|2905|30614|10|40000|557|1412|
+|2|2907|33166|10|40000|613|1495|
+|16|592|315494|10|320000|1428|321|
+|18|1031|56842|10|60000|799|1938|
+|18|1935|32065|10|60000|613|645|
+|18|3060|30614|10|60000|557|1412|
+
+Exact tables are in the C0, C2, C16, and C18 resolution manifests. The source gate now uses this generator for arrivals at 20000 steps or longer. The H592 proof took about 4.39 s on the local container, rather than replaying 315494 primitive steps. These are individual leaf Covers; branch closure still requires all prefix-tree leaves and the exact parent proof.
+
 ## C19 H1381: recursive gap doubling proves nonhalting
 
 The last genuinely unclassified initial D10 leaf, H1381, is the partial table
@@ -59,10 +75,10 @@ Let B(L,R) be the state-B configuration, L nearest-first excluding the head, R n
 For m=1, these are exactly three B returns, with raw costs 4l+6a+2b+61 and 3l+4a+50 respectively. The key simultaneous induction is
 `G_(2m)=G_m;P_m;G_m` and `P_(2m)=G_m;P_m;P_m` with the explicitly transformed arguments in the source. After the first two macros, the right prefix is Z(10m-3) O(4m), contiguous with the original suffix; the third macro absorbs that generated run. Consequently both macros hold at m=2^k with live length at least 3^k. The padded blank configurations are proved equal to the actual blank under the original embedding. One A0 transition enters the growing-gap macro at every k, giving arbitrarily long original computation prefixes. B1 is never reached.
 
-[D1H1381.lean](D1H1381.lean), source commit [95cb5bb5](https://github.com/FlareZ123/bb6/commit/95cb5bb5ecdf57ea59bea4965e0fcfd6a005be61), was compiled locally with Lean 4.36.0-rc2 against core artifact 15260471999 (source gate 46137436779). Source SHA256: 143381387989482de38490c248584a2aa01a680a95173cdf94f0b279dec48fa0. The theorems `BB6.Agent6H1381.never` and `cover` have axiom profiles [propext, Quot.sound] and [propext, Classical.choice, Quot.sound] respectively. The C19 generator now consumes that proof via the exact-table resolution manifest. The complete C19 source gate is a separate pending obligation.
+[D1H1381.lean](D1H1381.lean), source commit [95cb5bb5](https://github.com/FlareZ123/bb6/commit/95cb5bb5ecdf57ea59bea4965e0fcfd6a005be61), was compiled locally with Lean 4.36.0-rc2 against core artifact 15260471999 (source gate 46137436779). Source SHA256: 143381387989482de38490c248584a2aa01a680a95173cdf94f0b279dec48fa0. The theorems `BB6.Agent6H1381.never` and `cover` have axiom profiles [propext, Quot.sound] and [propext, Classical.choice, Quot.sound] respectively. The C19 generator now consumes that proof via the exact-table resolution manifest. The complete C19 source gate passed in [46267179074](https://github.com/FlareZ123/bb6/actions/runs/46267179074), retained artifact 15314409010. It establishes the full D10C19.cover at weighted bound 40000.
 
 ## Source gates
 
-The manual agent6-raw139-d10.yml workflow takes a pinned source SHA, accepted core run ID, C1 code, and weighted bound. It reconstructs complete prefix-tree proof modules, independently checks every finite certificate and exact root, and rejects sorryAx/ofReduceBool. C0 and C6 source gates 46260509623 and 46260505441 dispatched; C3 source gate dispatched after the growth certificates. Await full acceptance before claiming any D10 child closure. C16 requires a bound exceeding 315500; C18 at least 56848. The 40000 gates suffice for C0, C2, C3, C6, C19. The C19 gate is dispatched at pinned source 88d3efe10baa034ffc7bebd75abc42e1201e1224.
+The manual agent6-raw139-d10.yml workflow takes a pinned source SHA, accepted core run ID, C1 code, and weighted bound. It reconstructs complete prefix-tree proof modules, independently checks every finite certificate and exact root, and rejects sorryAx/ofReduceBool.
 
-Long concrete packed traces can be expensive on 4GiB local memory. D1UnarySweep.lean proves generic unary-sweep macro checking, but the H283 concrete macro replay was interrupted for runtime; no accepted H283 proof is claimed. Kernel segmentation and exact guarded runs are significantly more efficient for small-list configurations.
+Accepted complete child Covers: C6 (CI [46260505441](https://github.com/FlareZ123/bb6/actions/runs/46260505441), artifact 15311051197) and C19 (CI [46267179074](https://github.com/FlareZ123/bb6/actions/runs/46267179074), artifact 15314409010), both at 40000. C6 is integrated into the source-accepted 81-frontier; C19 is independently accepted and awaits composition. Previous C0 and C3 gates were interrupted by runner shutdown, not a mathematical counterexample. Fresh C0, C16, and C18 gates were dispatched with the exact periodic-word checker at source 7ce878140c86db0037c3d836b21f81b52d6ca91f and bounds 40000, 320000, 60000 respectively. Await full acceptance before claiming their parent closure. The 40000 gates suffice for C0, C2, C3, C6, C19; C16 and C18 need the larger listed bounds.
