@@ -373,3 +373,129 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
     (ThreeCell.positive ThreeCell.s194) (ThreeCell.growth ThreeCell.s194) m hm
 #print axioms never
 end BB6.Agent9Raw55OLF0LC.M194
+
+namespace BB6.Agent9Raw55OLF0LC.M8
+open BB6Coverage BB6Coverage.Agent31Pump StackCounter FourCell
+def table : PartialMachine := fun s =>
+  match s.1.val,s.2 with
+  | 0,false => some (some ⟨true,true,1⟩)
+  | 1,false => some (some ⟨true,true,2⟩)
+  | 1,true => some (some ⟨false,false,5⟩)
+  | 2,false => some (some ⟨false,true,3⟩)
+  | 2,true => some (some ⟨true,false,0⟩)
+  | 3,false => some (some ⟨true,false,3⟩)
+  | 3,true => some (some ⟨false,true,4⟩)
+  | 4,false => some (some ⟨false,true,1⟩)
+  | 4,true => some (some ⟨false,false,5⟩)
+  | 5,false => some (some ⟨false,false,2⟩)
+  | 5,true => some (some ⟨false,true,0⟩)
+  | _,_ => none
+def code (ds : List Digit) := ds.flatMap fourDigit ++ [true]
+def inc : List Digit → List Digit
+  | [] => [.z]
+  | d::ds => match fourNext d with | some e => e::ds | none => .z::inc ds
+theorem turn0 (L R : List Bool) : Live table ⟨C,false::true::L,d0++R⟩ ⟨C,L,pre++d1++R⟩ := ⟨10,by decide,rfl⟩
+theorem turn1 (L R : List Bool) : Live table ⟨C,false::true::L,d1++R⟩ ⟨C,L,pre++d2++R⟩ := ⟨12,by decide,rfl⟩
+theorem turn2 (L R : List Bool) : Live table ⟨C,false::true::L,d2++R⟩ ⟨C,L,pre++d3++R⟩ := ⟨10,by decide,rfl⟩
+theorem carry (L R : List Bool) : Live table ⟨C,false::true::L,d3++R⟩ ⟨C,false::true::(record++L),R⟩ := ⟨4,by decide,rfl⟩
+theorem finish (L : List Bool) : Live table ⟨C,false::true::L,[true]⟩ ⟨C,L,pre++d0++[true]⟩ := ⟨18,by decide,rfl⟩
+theorem returnRecord (L R : List Bool) : Live table ⟨C,record++L,pre++R⟩ ⟨C,L,pre++d0++R⟩ := ⟨8,by decide,rfl⟩
+theorem advanceAux (ds : List Digit) (L : List Bool) : Live table ⟨C,false::true::L,code ds⟩ ⟨C,L,pre++code (inc ds)⟩ := by
+  induction ds generalizing L with
+  | nil => exact finish L
+  | cons d ds ih =>
+    cases d with
+    | z => simpa only [code,inc,fourNext,fourDigit,List.flatMap_cons,List.append_assoc] using turn0 L (code ds)
+    | a => simpa only [code,inc,fourNext,fourDigit,List.flatMap_cons,List.append_assoc] using turn1 L (code ds)
+    | b => simpa only [code,inc,fourNext,fourDigit,List.flatMap_cons,List.append_assoc] using turn2 L (code ds)
+    | c =>
+      have H := liveJoin (liveJoin (carry L (code ds)) (ih (record++L))) (returnRecord L (code (inc ds)))
+      simpa only [code,inc,fourNext,fourDigit,List.flatMap_cons,List.append_assoc] using H
+def frame (ds : List Digit) : Z0 := ⟨0,[false,false],pre++code ds⟩
+theorem enter (R : List Bool) : Live table ⟨0,[false,false],pre++R⟩ ⟨C,[false,true,true,false],R⟩ := ⟨2,by decide,rfl⟩
+theorem leave (R : List Bool) : Live table ⟨C,[true,false],pre++R⟩ ⟨0,[false,false],pre++R⟩ := ⟨4,by decide,rfl⟩
+theorem advance (ds : List Digit) : Live table (frame ds) (frame (inc ds)) := liveJoin (liveJoin (enter (code ds)) (advanceAux ds [true,false])) (leave (code (inc ds)))
+def word : Nat → List Digit | 0 => [] | n+1 => inc (word n)
+noncomputable def cost (n : Nat) := Classical.choose (advance (word n))
+theorem positive (n : Nat) : 0 < cost n := (Classical.choose_spec (advance (word n))).1
+theorem growth (n : Nat) : run0 table (cost n) (frame (word n)) = some (frame (word (n+1))) := (Classical.choose_spec (advance (word n))).2
+theorem first : run0 table 12 ⟨0,[],[]⟩ = some (frame (word 0)) := by rfl
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  never_of_growth table (fun n => frame (word n)) 12 cost first positive growth m hm
+#print axioms growth
+#print axioms never
+end BB6.Agent9Raw55OLF0LC.M8
+
+namespace BB6.Agent9Raw55OLF0LC.M110
+open BB6Coverage BB6Coverage.Agent31Pump StackCounter
+def table : PartialMachine := fun s =>
+  match s.1.val,s.2 with
+  | 0,false => some (some ⟨true,true,1⟩)
+  | 1,false => some (some ⟨true,true,2⟩)
+  | 1,true => some (some ⟨true,true,4⟩)
+  | 2,false => some (some ⟨false,true,3⟩)
+  | 2,true => some (some ⟨true,false,1⟩)
+  | 3,false => some (some ⟨true,false,3⟩)
+  | 3,true => some (some ⟨false,true,4⟩)
+  | 4,false => some (some ⟨false,true,1⟩)
+  | 4,true => some (some ⟨false,false,5⟩)
+  | 5,false => some (some ⟨false,false,2⟩)
+  | 5,true => some (some ⟨true,false,0⟩)
+  | _,_ => none
+abbrev x : List Bool := [false,true]
+abbrev y : List Bool := [true,false]
+abbrev a : List Bool := [true,false,false,false,true,false,true,true,true]
+abbrev b : List Bool := [false,false,false,true,false,true,true]
+abbrev c : List Bool := [false,true,false,true,true]
+abbrev d : List Bool := [true,false,false,false,true]
+abbrev l2 : List Bool := [true,false,false,true,false,true,true]
+abbrev l3 : List Bool := [false,false,false,true,false,true,true,true,false,true,true]
+theorem flip (n : Nat) : rep y n++[true] = true::rep x n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [rep,List.append_assoc,ih]; rfl
+theorem start (L R : List Bool) : run0 table 10 ⟨0,false::L,a++R⟩ = some ⟨0,b++L,true::false::true::R⟩ := by rfl
+theorem enter2 (L R : List Bool) : run0 table 1 ⟨0,b++L,true::R⟩ = some ⟨1,true::l2++L,R⟩ := by rfl
+theorem scanR (L R : List Bool) : run0 table 2 ⟨1,[true]++L,[]++x++R⟩ = some ⟨1,[true]++x++L,[]++R⟩ := by rfl
+theorem turn (L : List Bool) : run0 table 9 ⟨1,true::L,[]⟩ = some ⟨2,x++L,[false,false,true]⟩ := by rfl
+theorem scanL (L R : List Bool) : run0 table 6 ⟨2,[]++x++L,pre++R⟩ = some ⟨2,[]++L,pre++y++R⟩ := by rfl
+theorem sweep (n : Nat) (L : List Bool) : run0 table (8*n+15) ⟨1,true::L,rep x n⟩ = some ⟨2,L,pre++rep y (n+1)++[true]⟩ := by
+  have h1 := sweepR table 1 [true] [] x x 2 scanR n L []
+  simp only [List.nil_append,List.append_nil,List.cons_append] at h1
+  have h2 := turn (rep x n++L)
+  have h3 := sweepL table 2 [] pre x y 6 scanL (n+1) L [true]
+  simp only [List.nil_append] at h3
+  have H := join0 (join0 h1 h2) h3
+  rw [show 2*n+9+6*(n+1)=8*n+15 by omega] at H
+  exact H
+theorem exit2 (L R : List Bool) : run0 table 6 ⟨2,l2++L,pre++R⟩ = some ⟨0,c++L,[true,false,false,false]++R⟩ := by rfl
+theorem enter3 (L R : List Bool) : run0 table 7 ⟨0,c++L,d++x++R⟩ = some ⟨1,true::l3++L,R⟩ := by rfl
+theorem exit3 (L R : List Bool) : run0 table 18 ⟨2,l3++L,pre++R⟩ = some ⟨0,[false,true,true]++L,a++false::R⟩ := by rfl
+def frame (n : Nat) (L : List Bool) : Z0 := ⟨0,false::L,a++rep x n⟩
+theorem growthAux (n : Nat) (L : List Bool) : run0 table (16*n+88) (frame n L) = some (frame (n+3) (true::true::L)) := by
+  have h1 := start L (rep x n)
+  have h2 := enter2 L (rep x (n+1))
+  have h3 := sweep (n+1) (l2++L)
+  have h4 := exit2 L (rep y (n+2)++[true])
+  have H := join0 (join0 (join0 h1 h2) h3) h4
+  rw [flip] at H
+  have h5 := enter3 L (rep x (n+1))
+  have h6 := sweep (n+1) (l3++L)
+  have h7 := exit3 L (rep y (n+2)++[true])
+  have G := join0 (join0 h5 h6) h7
+  rw [flip] at G
+  have J := join0 H G
+  rw [show 10+1+(8*(n+1)+15)+6+(7+(8*(n+1)+15)+18)=16*n+88 by omega] at J
+  simpa only [frame,rep,List.cons_append,List.append_assoc,List.nil_append] using J
+def family (n : Nat) : Z0 := frame (3*n+4) (rep [true,true] (n+1))
+def cost (n : Nat) := 16*(3*n+4)+88
+theorem first : run0 table 152 ⟨0,[],[]⟩ = some (family 0) := by rfl
+theorem growth (n : Nat) : run0 table (cost n) (family n) = some (family (n+1)) := by
+  have H := growthAux (3*n+4) (rep [true,true] (n+1))
+  rw [show 3*n+4+3=3*(n+1)+4 by omega] at H
+  exact H
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  never_of_growth table family 152 cost first (by intro n; unfold cost; omega) growth m hm
+#print axioms growth
+#print axioms never
+end BB6.Agent9Raw55OLF0LC.M110
