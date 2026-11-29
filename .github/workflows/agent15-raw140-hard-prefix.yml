@@ -16,6 +16,7 @@ on:
           - second-return
           - g55-bridge
           - b2222-counter
+          - third-front
 permissions:
   contents: read
 jobs:
@@ -77,7 +78,7 @@ jobs:
               ns=Raw14037ATailBridge
               names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
               ;;
-            symbolic-deep|second-return|g55-bridge|b2222-counter)
+            symbolic-deep|second-return|g55-bridge|b2222-counter|third-front)
               node "$generator_dir/generate_raw140_double.js"
               node "$generator_dir/generate_raw140_42_counter.js"
               node "$generator_dir/generate_raw140_er_suffix.js"
@@ -102,6 +103,11 @@ jobs:
                 root="$source_dir/Raw14037B2222Counter.lean"
                 ns=Raw14037B2222Counter
                 names=(seedCounter pair iterate)
+              fi
+              if [ "$TARGET" = third-front ]; then
+                root="$source_dir/Raw14037ThirdFront.lean"
+                ns=Raw14037ThirdFront
+                names=(second_to_g55 g55_to_b2222 b2222_to_depleted depleted_to_d215 blank_to_d215 blank_to_d215_ext)
               fi
               ;;
             *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
