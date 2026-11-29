@@ -129,6 +129,8 @@ including the exceptional m=0 boundary cases D=0 and D=4.
 
 **Polynomial frontier.** `DigitFrontier.lean` proves unique safe predecessors, nonmerging of equal-depth histories, and at most `(4*N+1)*2^h*(floor((R+7*N)/(3*4^h))+1)` distinct depth-N typed itineraries from fixed rank R for every h≤N. Optimizing h gives O(N sqrt(R+N)) search width. Local kernel check passed with standard axioms only. Unlike all-factor complexity this bounds fixed-rank prefixes, so the upper and lower bounds do not yield a contradiction. See the quantitative dossier for proof and scope.
 
+**Branch-29 survival sieve.** `DigitFeederCongruence.lean` connects the initial exact raw feeder digit clock to `(u,r)=(16t,64t+9)`, `t=c-1`. Identical length-(n+2) binary words force equal parameters modulo 4^n; thus at most 2^(n+2) distinct parameters in any interval of width 4^n admit a safe depth-(n+2) path. Local kernel check passed with standard axioms. This proves zero density of hypothetical infinite-path parameters, but does not prove their absence. See the same quantitative dossier.
+
 ## New source-rooted branch29 theorems (27 November 2026)
 
 **Accepted:** The true blank-start #429 accelerated orbit cannot reach branch29 states with `q\bmod1024` in eight new entire residue classes; 29 more `q\bmod2048` classes are also wholly excluded. Composing with Agent18's existing sound 38/1024 necessary restriction yields the new **31/2048 necessary roster**. The three complete kernel/source checks passed: [45919337704](https://github.com/FlareZ123/bb6/actions/runs/45919337704), [45919753140](https://github.com/FlareZ123/bb6/actions/runs/45919753140), and [45919871438](https://github.com/FlareZ123/bb6/actions/runs/45919871438).
