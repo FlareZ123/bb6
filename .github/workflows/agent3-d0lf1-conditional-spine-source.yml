@@ -5,7 +5,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -135,7 +135,7 @@ jobs:
           retention-days: 30
 
   source-f067-bundle:
-    if: inputs.mode == 'bundle'
+    if: inputs.mode == 'bundle' || inputs.mode == 'spine_bundle'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -145,19 +145,27 @@ jobs:
       - name: Prepare exact source modules
         run: |
           set -euo pipefail
-          python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
-          if [[ "${{ inputs.terminal_mode }}" == "direct" ]]; then
-            cp im-results/agent3-raw139-e1-zeroRD/F067RayTerminalDirect.source im-results/agent3-raw139-e1-zeroRD/F067RayTerminalTrace.lean
+          P=im-results/agent3-raw139-e1-zeroRD
+          if [[ "${{ inputs.mode }}" == "spine_bundle" ]]; then
+            python3 "$P/plan-two-exception-spine.py" --out /tmp/raw139-d0lf1-spine.json
+            python3 "$P/emit-two-bound-spine.py" /tmp/raw139-d0lf1-spine.json "$P/Raw139D0LF1ConditionalSpine.lean"
           else
-            python3 im-results/agent3-raw139-e1-zeroRD/split-f067-terminal.py
+            python3 "$P/split-f067-startup.py"
+            if [[ "${{ inputs.terminal_mode }}" == "direct" ]]; then
+              cp "$P/F067RayTerminalDirect.source" "$P/F067RayTerminalTrace.lean"
+            else
+              python3 "$P/split-f067-terminal.py"
+            fi
           fi
       - name: Preserve exact transitive source closure for local kernel diagnostics
+        env:
+          BUNDLE_MODE: ${{ inputs.mode }}
         run: |
           set -euo pipefail
           PYTHONPATH=tools python3 - <<'PY'
           import lean_compile_closure as c
           from pathlib import Path
-          import shutil, json
+          import shutil, json, os
           c.OVERRIDES['BlockFAR']='im-results/agent13-block-far/BlockFAR.lean'
           index=c.module_index()
           out=Path('/tmp/f067-source-bundle')
@@ -171,13 +179,14 @@ jobs:
               shutil.copy2(source,dest)
               rows[module]={'source_path':c.display_source(source),'sha256':c.sha256_file(source),'imports':deps}
               for dep in deps: visit(dep)
-          visit('F067RayComplete',c.ROOT/'im-results/agent3-raw139-e1-zeroRD/F067RayComplete.lean')
+          root = 'Raw139D0LF1ConditionalSpine' if os.environ['BUNDLE_MODE'] == 'spine_bundle' else 'F067RayComplete'
+          visit(root,c.ROOT/('im-results/agent3-raw139-e1-zeroRD/'+root+'.lean'))
           (out/'source-manifest.json').write_text(json.dumps({'revision':c.git_revision(c.ROOT),'modules':rows},indent=2))
           print('Exact source modules:',len(rows))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: f067-exact-source-bundle
+          name: ${{ inputs.mode == 'spine_bundle' && 'd0lf1-spine-exact-source-bundle' || 'f067-exact-source-bundle' }}
           path: /tmp/f067-source-bundle/
           if-no-files-found: error
           retention-days: 14
