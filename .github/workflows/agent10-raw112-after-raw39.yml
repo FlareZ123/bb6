@@ -318,6 +318,18 @@ jobs:
             BB6.Agent9Raw55RFAudit.all_branch \
             BB6.Agent9Raw55RD1Audit.all_branch \
             BB6.Agent9Raw55SiblingProgress.remaining_count \
+            BB6.Agent9Raw55SiblingProgress.rd_branch_match_count \
+            BB6.Agent9Raw55SiblingProgress.re_branch_match_count \
+            BB6.Agent9Raw55SiblingProgress.lc_branch_match_count \
+            BB6.Agent9Raw55SiblingProgress.rd1_branch_match_count \
+            BB6.Agent9Raw55SiblingProgress.lb_branch_match_count \
+            BB6.Agent9Raw55SiblingProgress.rf_branch_match_count \
+            BB6.Agent9Raw55SiblingProgress.sibling_removed_count \
+            BB6.Agent9Raw55SiblingProgress.raw55_parent_hole_count \
+            BB6.Agent9Raw55SiblingProgress.all_residuals_five_hole \
+            BB6.Agent9Raw55SiblingProgress.residual_holes \
+            BB6.Agent9Raw55SiblingProgress.raw55_parent_completion_mass \
+            BB6.Agent9Raw55SiblingProgress.residual_completion_mass \
             BB6.Agent9Raw55SiblingProgress.refined \
             BB6.Agent9Raw55SiblingProgress.residual_mass_identity
           LEAN_PATH="$canonical:$work/raw55-compiled" lean -j1 \
