@@ -195,7 +195,7 @@ theorem wordRun (v : Variant) (w : Word) (L : List Bool) :
       merge v L (triple ++ rep triple n ++ encode w)
   | long n w ih =>
     refine ⟨stopCost v,?_⟩
-    simpa only [encode,next,z2,z4,z5,z10,ones4,List.append_assoc,List.cons_append] using
+    simpa [encode,next,z2,z4,z5,z10,ones4,List.append_assoc] using
       stop v L (z5 ++ ones4 ++ rep triple n ++ encode w)
   | carry n w ih =>
     obtain ⟨k,hk⟩ := ih (rep block (n+1) ++ ones12 ++ L)
