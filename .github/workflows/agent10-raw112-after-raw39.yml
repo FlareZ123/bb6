@@ -199,6 +199,8 @@ jobs:
           python im-results/agent11-raw39/test_canonical40_source_inventory.py
           python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
           python tools/test_audit_lean_source_graph.py
+          python -m py_compile tools/canonical37_export_checkpoint.py tools/test_canonical37_export_checkpoint.py
+          python tools/test_canonical37_export_checkpoint.py
       - name: Authenticate accepted parents and source-check Canonical38 successor
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1006,9 +1008,45 @@ jobs:
           for branch in 1LA 1RE 0LE 1LE; do
             python "$root/prepare_raw39_semantic_children.py" "$branch"
           done
-      - name: Export dependency-closed Canonical37 kernel environment
-        id: export_canonical37
+      - name: Prepare Canonical37 export sources
+        id: prepare_canonical37
         if: ${{ always() && inputs.raw47_full && steps.raw47_full.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          work=/tmp/a10-raw112-after-raw39
+          generated="$work/canonical37-generated-sources"
+          mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one Canonical37 import root under work" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
+          echo "Canonical37 import root: $canonical"
+          mkdir -p "$work/canonical37-closure"
+          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
+          python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
+            --work "$work" --output "$generated"
+      - name: Build authenticated sweep-extension export checkpoint
+        id: checkpoint_canonical37
+        if: ${{ always() && inputs.raw47_transport == 'sweep-extension' && steps.prepare_canonical37.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          work=/tmp/a10-raw112-after-raw39
+          python tools/canonical37_export_checkpoint.py create \
+            --work "$work" \
+            --output "$work/canonical37-export-checkpoint" \
+            --run-id "$GITHUB_RUN_ID" \
+            --source-revision "$GITHUB_SHA"
+          du -sh "$work/canonical37-export-checkpoint"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.checkpoint_canonical37.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: canonical37-sweep-extension-export-checkpoint
+          path: /tmp/a10-raw112-after-raw39/canonical37-export-checkpoint/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 7
+      - name: Audit and package dependency-closed Canonical37 kernel environment
+        id: export_canonical37
+        if: ${{ always() && inputs.raw47_full && steps.raw47_full.outcome == 'success' && steps.prepare_canonical37.outcome == 'success' }}
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
@@ -1017,11 +1055,6 @@ jobs:
           mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
           test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one Canonical37 import root under work" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
-          echo "Canonical37 import root: $canonical"
-          mkdir -p "$closure"
-          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
-          python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
-            --work "$work" --output "$generated"
           python tools/audit_lean_source_graph.py \
             --root im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean \
             --source-root "$generated" \
