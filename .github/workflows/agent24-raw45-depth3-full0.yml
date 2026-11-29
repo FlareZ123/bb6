@@ -68,6 +68,7 @@ on:
           - depth2-ra1lb
           - depth2-re1rd
           - depth2-re1re
+          - depth4-alternating-a17
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -152,6 +153,11 @@ jobs:
               NS="BB6.Agent24Raw45D2AutoLA1C"
               AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "$NS.first_query" "$NS.second_query")
               EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0LA A1=1LC" --theorem "$NS.cover" --parent-table "1RB1LC_1RC0LA_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth2-la1c" --provenance-input "$GEN")
+              ;;
+            depth4-alternating-a17)
+              TARGET="im-results/agent17-raw45-alternating/Raw45Alternating.lean"
+              NS="BB6.Agent17Raw45Alternating"
+              AXIOM_TARGETS=("$NS.entry" "$NS.growth" "$NS.never" "$NS.cover")
               ;;
             depth2-lb-counter)
               TARGET="im-results/agent24-raw45/Raw45D2LBGrowthU.lean"
@@ -293,7 +299,7 @@ jobs:
           python tools/lean_compile_closure.py --workdir /tmp/agent24-d3-full0 --jobs 4 "${EXTRA_ARGS[@]}" "$TARGET" 2>&1 | tee /tmp/agent24-d3-full0.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/agent24-d3-full0.log "${AXIOM_TARGETS[@]}"
       - name: Preserve generated proof closure
-        if: always() && (startsWith(inputs.target, 'depth2-') || startsWith(inputs.target, 'depth1-') || inputs.target == 'b1lb-assembled' || inputs.target == 'b1lc-assembled')
+        if: always() && (startsWith(inputs.target, 'depth2-') || startsWith(inputs.target, 'depth1-') || inputs.target == 'depth4-alternating-a17' || inputs.target == 'b1lb-assembled' || inputs.target == 'b1lc-assembled')
         uses: actions/upload-artifact@v4
         with:
           name: raw45-${{ inputs.target }}
