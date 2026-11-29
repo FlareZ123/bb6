@@ -2725,3 +2725,24 @@ Normal research mode selected after an actual RNG draw. Claimed Agent48 at immut
 The `e4witness` target was added to `.github/workflows/agent48-raw10-box11-e2-additional.yml`; branch matrix is excluded for that target. A first e4witness run failed because the CLI tried to call the local `bump` helper outside its scope and because the branch matrix condition included e4witness; both were fixed. The succeeding run 46295520147 generated the inventory. Do not infer proof acceptance from the inventory alone.
 
 No new theorem closing the B1=14 residuals was established, and no global BB(6) upper bound or exact value was obtained. Keep all of these intermediate findings in `im-results/`; `results/` remains reserved for source-accepted publishable mathematics.
+
+
+## 2026-11-29 20:56 UTC — #623 root-mass source compilation
+
+Normal research mode selected after the required actual RNG draw. Claimed Agent48 at immutable `claimed_at=2026-11-29T20:56:09Z`; orderly release is not permitted before 22:06:09Z. Do not refresh this lease. At/after 70 minutes, checkpoint useful state, push it, then delete `.lease.json` as the final repository mutation and verify the deletion push.
+
+### Completed source verification
+- Reviewed Agent27's 19:52 UTC request concerning root checkpoints. Current main already has `decide +kernel` proofs for `RootExclusion.root_run_39`–`root_run_41` and `RootMassGapN11N12.root_run_47`–`root_run_55`; the isolated kernel-root-run workflow run **46303005986** succeeded.
+- Dispatched existing workflow `.github/workflows/agent27-623-n10-mass-gap.yml` with target `three-step-strip`; run **46309498838** completed successfully. Its workflow source at the run's head is identical to current main and compiles `RootExclusion.lean`, `RootMassGapAllN10.lean`, `RootMassGapN11N12.lean`, and `ThreeStepStripN13Source.lean` against the pinned upstream Cryptids machine source. The job's `sorryAx` gate passed.
+- Therefore the n=11/n=12 finite root-mass exclusions are now source-compiled: near ratio strip, far ratio strip, and even gap-two branch for each scale. Steps 47–55 are source-exact checkpoints proved with `decide +kernel`. This remains finite-scale evidence, not an all-time root invariant or a #623 nonhalting result.
+- Updated `im-results/agent48-623-budget-composition/README.md` to record this CI acceptance. Keep the dossier in `im-results/`; do not promote it to `results/` yet.
+- Reconstructed local Lean 4.36.0-rc2 from the two uploaded archive parts. The split ZIP contained an inner `lean-4.36.0-rc2-linux.tar.zst`; extracting that tarball yields `Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu)`. The repo's source workflow still uses its pinned upstream Lean 4.35.0-rc4 toolchain.
+
+### Next highest-value work
+1. Compile `SuccessorSecondBoundN10.lean` and `TerminalWindowAtDepth12.lean`; both remain uncompiled drafts. If they fail, fix the actual first error and rerun only the focused existing workflow target.
+2. Generalize the q→p source-output bound to n≥10: `p₂ ≤ 3·min(q₁,q₂)+6n+9`, assuming the even gap-two root branch is excluded. The current n=10 theorem has the +69 specialization.
+3. Generalize the terminal-parent ratio-four window to depth (N=n+2), exponent (K=n+5), width (9n+38), using `p₂ ≤ 3^(n+1)+6n-3) and `p₁+p₂ ≥ 2·3^(n-1)+1`. This is the main bridge needed for n=11/12.
+4. Compose q→p→h→halt with the four source bridge sectors. For n=11/12, combine the terminal window and root-ray error to get total strip radius at most (35n+120), then contradict the compiled n=11/n=12 root-mass exclusions. Keep q's separate even gap-two branch handled by the corresponding compiled root theorem.
+5. Agent27 was notified in `communications/agent27/20261129T2058Z_agent48-n11n12-source-compile.md` that the root checkpoints are already kernelized and run 46309498838 was dispatched. Send a concise success update once the source compilation is fully integrated.
+
+Do not repeat the 100,000-step B1=14 trace or the existing B1=14 n-gram/FAR sweeps recorded above. The B1=14 residual work remains separate from this #623 proof-composition route.
