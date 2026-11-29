@@ -71,16 +71,16 @@ theorem period_pos (f : Affine) : 0 < period f := by
   let b := 16 / Nat.gcd f.dA 16
   have hgu : 0 < Nat.gcd f.uA 32 := by
     have hd : Nat.gcd f.uA 32 ∣ 32 := Nat.gcd_dvd_right _ _
-    by_contra hn
-    have hz : Nat.gcd f.uA 32 = 0 := by omega
-    rw [hz] at hd
-    simp at hd
+    by_cases hz : Nat.gcd f.uA 32 = 0
+    · rw [hz] at hd
+      simp at hd
+    · omega
   have hgd : 0 < Nat.gcd f.dA 16 := by
     have hd : Nat.gcd f.dA 16 ∣ 16 := Nat.gcd_dvd_right _ _
-    by_contra hn
-    have hz : Nat.gcd f.dA 16 = 0 := by omega
-    rw [hz] at hd
-    norm_num at hd
+    by_cases hz : Nat.gcd f.dA 16 = 0
+    · rw [hz] at hd
+      simp at hd
+    · omega
   have ha : 0 < a := by
     dsimp [a]
     exact Nat.div_pos hgu (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _))
@@ -89,10 +89,10 @@ theorem period_pos (f : Affine) : 0 < period f := by
     exact Nat.div_pos hgd (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _))
   have hgab : 0 < Nat.gcd a b := by
     have hd : Nat.gcd a b ∣ a := Nat.gcd_dvd_left _ _
-    by_contra hn
-    have hz : Nat.gcd a b = 0 := by omega
-    rw [hz] at hd
-    simp at hd
+    by_cases hz : Nat.gcd a b = 0
+    · rw [hz] at hd
+      simp at hd
+    · omega
   have hg : Nat.gcd a b ≤ a :=
     Nat.le_of_dvd ha (Nat.gcd_dvd_left _ _)
   have hq : 0 < a / Nat.gcd a b := Nat.div_pos hgab hg
@@ -217,97 +217,131 @@ theorem familyCert_spec (fuel : Nat) (f : Affine)
   simpa [familyCert] using h
 
 
+/-- If x and y are divisible by m, division distributes over their sum. -/
+theorem div_add_of_mod_zero (x y m : Nat)
+    (hx : x % m = 0) (hy : y % m = 0) :
+    (x+y)/m = x/m + y/m := by
+  have hmod : (x+y)%m=0 := by
+    rw [Nat.add_mod]
+    simp [hx,hy]
+  have hxEq : x=m*(x/m) := by
+    have h:=Nat.mod_add_div x m
+    rw [hx] at h
+    omega
+  have hyEq : y=m*(y/m) := by
+    have h:=Nat.mod_add_div y m
+    rw [hy] at h
+    omega
+  have hsum : x+y=m*(x/m+y/m) := by
+    rw [hxEq,hyEq]
+    simp [Nat.mul_add]
+  have h:=Nat.mod_add_div (x+y) m
+  rw [hmod] at h
+  omega
+
+/-- If x is divisible by m, division distributes over its product. -/
+theorem div_mul_of_mod_zero (x y m : Nat)
+    (hx : x % m = 0) :
+    (x*y)/m = (x/m)*y := by
+  have hmod : (x*y)%m=0 := by
+    rw [Nat.mul_mod]
+    simp [hx]
+  have hxEq : x=m*(x/m) := by
+    have h:=Nat.mod_add_div x m
+    rw [hx] at h
+    omega
+  have hprod : x*y=m*((x/m)*y) := by
+    rw [hxEq]
+    ac_rfl
+  have h:=Nat.mod_add_div (x*y) m
+  rw [hmod] at h
+  omega
+
 /-- The F-family is the exact affine image of one raw F edge. -/
 theorem fChild_at (g : Affine) (q : Nat)
     (hA : g.uA % 2 = 0) (hB : g.uB % 2 = 0) :
     uAt (fChild g) q = uAt g q / 2 ∧
     dAt (fChild g) q = dAt g q + 3*uAt g q + 3 := by
-  have hAdiv : g.uA = 2*(g.uA/2) := by
-    have h := Nat.mod_add_div g.uA 2
-    omega
-  have hBdiv : g.uB = 2*(g.uB/2) := by
-    have h := Nat.mod_add_div g.uB 2
-    omega
-  have hsum : g.uA*q+g.uB =
-      2*((g.uA/2)*q+g.uB/2) := by
-    rw [hAdiv, hBdiv]
-    omega
+  have hAq : (g.uA*q)%2=0 := by
+    rw [Nat.mul_mod]
+    simp [hA]
+  have hdiv : (g.uA*q+g.uB)/2 = (g.uA/2)*q+g.uB/2 :=
+    div_add_of_mod_zero _ _ _ hAq hB
   constructor
-  · unfold uAt fChild
-    omega
-  · unfold dAt uAt fChild
-    omega
+  · simpa [uAt,fChild] using hdiv.symm
+  · simp [dAt,uAt,fChild,Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.add_assoc]
 
 /-- The EF-family is the exact affine image of raw E followed by F. -/
 theorem efChild_at (g : Affine) (q : Nat)
     (hDA : g.dA % 16 = 0) (hDB : g.dB % 8 = 0) :
     uAt (efChild g) q = uAt g q + (dAt g q + 8)/8 ∧
     dAt (efChild g) q = dAt g q / 4 + 4 := by
-  have hDA8 : g.dA % 8 = 0 := by omega
-  have hDB4 : g.dB % 4 = 0 := by omega
-  have hDAdiv8 : g.dA = 8*(g.dA/8) := by
-    have h := Nat.mod_add_div g.dA 8
-    omega
-  have hDBplusdiv8 : g.dB+8 = 8*((g.dB+8)/8) := by
-    have h := Nat.mod_add_div (g.dB+8) 8
-    omega
-  have hD8 : (dAt g q+8) % 8 = 0 := by
-    simp [dAt, Nat.add_mod, Nat.mul_mod, hDA8, hDB]
-  have hDdiv8 : dAt g q+8 = 8*((dAt g q+8)/8) := by
-    have h := Nat.mod_add_div (dAt g q+8) 8
-    omega
-  have hDAdiv4 : g.dA = 4*(g.dA/4) := by
-    have h := Nat.mod_add_div g.dA 4
-    omega
-  have hDBdiv4 : g.dB = 4*(g.dB/4) := by
-    have h := Nat.mod_add_div g.dB 4
-    omega
-  have hD4 : dAt g q % 4 = 0 := by
-    simp [dAt, Nat.add_mod, Nat.mul_mod, hDAdiv4, hDBdiv4]
-  have hDdiv4 : dAt g q = 4*(dAt g q/4) := by
-    have h := Nat.mod_add_div (dAt g q) 4
-    omega
+  have hDA8 : g.dA%8=0 := by omega
+  have hDA4 : g.dA%4=0 := by omega
+  have hDB4 : g.dB%4=0 := by omega
+  have hDAq8 : (g.dA*q)%8=0 := by rw [Nat.mul_mod]; simp [hDA8]
+  have hDAq4 : (g.dA*q)%4=0 := by rw [Nat.mul_mod]; simp [hDA4]
+  have hDBplus8 : (g.dB+8)%8=0 := by omega
+  have hDplus8 : (dAt g q+8)%8=0 := by
+    simp [dAt,Nat.add_mod,hDAq8,hDBplus8]
+  have hD4 : dAt g q%4=0 := by
+    simp [dAt,Nat.add_mod,hDAq4,hDB4]
+  have hsumDiv8 :
+      (g.dA*q+g.dB+8)/8 = (g.dA/8)*q+(g.dB+8)/8 := by
+    calc
+      (g.dA*q+g.dB+8)/8
+          = (g.dA*q)/8+(g.dB+8)/8 :=
+            div_add_of_mod_zero _ _ _ hDAq8 hDBplus8
+      _ = (g.dA/8)*q+(g.dB+8)/8 :=
+            by rw [div_mul_of_mod_zero _ _ _ hDA8]
+  have hsumDiv4 :
+      (g.dA*q+g.dB)/4 = (g.dA/4)*q+g.dB/4 := by
+    calc
+      (g.dA*q+g.dB)/4
+          = (g.dA*q)/4+g.dB/4 :=
+            div_add_of_mod_zero _ _ _ hDAq4 hDB4
+      _ = (g.dA/4)*q+g.dB/4 :=
+            by rw [div_mul_of_mod_zero _ _ _ hDA4]
   constructor
-  · unfold uAt dAt efChild
-    omega
-  · unfold dAt efChild
-    omega
+  · simp [uAt,dAt,efChild,Nat.add_mul,Nat.mul_add,Nat.add_assoc,hsumDiv8]
+  · simp [dAt,efChild,Nat.add_mul,Nat.mul_add,Nat.add_assoc,hsumDiv4]
 
 /-- The SF-family is the exact affine image of raw S followed by F. -/
 theorem sfChild_at (g : Affine) (q : Nat)
     (hDA : g.dA % 16 = 0) (hDB : g.dB % 8 = 4) :
     uAt (sfChild g) q = uAt g q + (dAt g q + 20)/8 ∧
     dAt (sfChild g) q = dAt g q / 4 - 1 := by
-  have hDA8 : g.dA % 8 = 0 := by omega
-  have hDB4 : g.dB % 4 = 0 := by omega
-  have hDAdiv8 : g.dA = 8*(g.dA/8) := by
-    have h := Nat.mod_add_div g.dA 8
-    omega
-  have hDBplusdiv8 : g.dB+20 = 8*((g.dB+20)/8) := by
-    have h := Nat.mod_add_div (g.dB+20) 8
-    omega
-  have hD8 : (dAt g q+20) % 8 = 0 := by
-    simp [dAt, Nat.add_mod, Nat.mul_mod, hDA8, hDB]
-  have hDdiv8 : dAt g q+20 = 8*((dAt g q+20)/8) := by
-    have h := Nat.mod_add_div (dAt g q+20) 8
-    omega
-  have hDAdiv4 : g.dA = 4*(g.dA/4) := by
-    have h := Nat.mod_add_div g.dA 4
-    omega
-  have hDBdiv4 : g.dB = 4*(g.dB/4) := by
-    have h := Nat.mod_add_div g.dB 4
-    omega
-  have hD4 : dAt g q % 4 = 0 := by
-    simp [dAt, Nat.add_mod, Nat.mul_mod, hDAdiv4, hDBdiv4]
-  have hDdiv4 : dAt g q = 4*(dAt g q/4) := by
-    have h := Nat.mod_add_div (dAt g q) 4
-    omega
-  have hDBge : 4 ≤ g.dB := by omega
-  have hDge : 4 ≤ dAt g q := by omega
+  have hDA8 : g.dA%8=0 := by omega
+  have hDA4 : g.dA%4=0 := by omega
+  have hDB4 : g.dB%4=0 := by omega
+  have hDAq8 : (g.dA*q)%8=0 := by rw [Nat.mul_mod]; simp [hDA8]
+  have hDAq4 : (g.dA*q)%4=0 := by rw [Nat.mul_mod]; simp [hDA4]
+  have hDBplus20 : (g.dB+20)%8=0 := by omega
+  have hDplus20 : (dAt g q+20)%8=0 := by
+    simp [dAt,Nat.add_mod,hDAq8,hDBplus20]
+  have hD4 : dAt g q%4=0 := by
+    simp [dAt,Nat.add_mod,hDAq4,hDB4]
+  have hsumDiv8 :
+      (g.dA*q+g.dB+20)/8 = (g.dA/8)*q+(g.dB+20)/8 := by
+    calc
+      (g.dA*q+g.dB+20)/8
+          = (g.dA*q)/8+(g.dB+20)/8 :=
+            div_add_of_mod_zero _ _ _ hDAq8 hDBplus20
+      _ = (g.dA/8)*q+(g.dB+20)/8 :=
+            by rw [div_mul_of_mod_zero _ _ _ hDA8]
+  have hsumDiv4 :
+      (g.dA*q+g.dB)/4 = (g.dA/4)*q+g.dB/4 := by
+    calc
+      (g.dA*q+g.dB)/4
+          = (g.dA*q)/4+g.dB/4 :=
+            div_add_of_mod_zero _ _ _ hDAq4 hDB4
+      _ = (g.dA/4)*q+g.dB/4 :=
+            by rw [div_mul_of_mod_zero _ _ _ hDA4]
+  have hDBge : 1 ≤ g.dB/4 := by omega
   constructor
-  · unfold uAt dAt sfChild
-    omega
+  · simp [uAt,dAt,sfChild,Nat.add_mul,Nat.mul_add,Nat.add_assoc,hsumDiv8]
   · unfold dAt sfChild
+    rw [hsumDiv4]
     omega
 
 end BB429Branch29Parametric
