@@ -18,10 +18,11 @@ theorem I_obs_sect (n : Nat) (hn : 2 ≤ n) :
     calc
       List.replicate n true =
           List.replicate (2 + (n - 2)) true := by rw [hlen]
-      _ = List.replicate 2 true ++ List.replicate (n - 2) true :=
-        List.replicate_append_replicate
+      _ = List.replicate 2 true ++ List.replicate (n - 2) true := by
+        symm
+        exact List.replicate_append_replicate
   simpa [BB6.BoundaryPortfolio.I, BB6.Agent32Route.sect,
-    CryptidBoundary.init, hrep, List.append_assoc] using
+    CryptidBoundary.init, CryptidBoundary.run, hrep, List.append_assoc] using
     (BB6.BoundaryPadding.source_init_pad 0 1
       (List.replicate (n - 2) true))
 
@@ -129,7 +130,7 @@ theorem D0_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 9 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D0 0 := by
-  apply (BB6.Portfolio.D0_root_halts).mpr
+  apply (BB6.BoundaryPortfolio.D0_root_halts).mpr
   exact blank_A_halts_iff_I9.mp
     ⟨36 + p.c + 1, (d0_counted_root_exact plan d p hr).1⟩
 
@@ -140,7 +141,7 @@ theorem D3_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 5 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D3 0 := by
-  apply (BB6.Portfolio.D3_root_halts).mpr
+  apply (BB6.BoundaryPortfolio.D3_root_halts).mpr
   exact blank_B_halts_iff_I5.mp
     ⟨15 + p.c + 1, (d3_counted_root_exact plan d p hr).1⟩
 
@@ -151,7 +152,7 @@ theorem D2_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 15 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D2 0 := by
-  apply (BB6.Portfolio.D2_root_halts).mpr
+  apply (BB6.BoundaryPortfolio.D2_root_halts).mpr
   exact blank_C_halts_iff_I15.mp
     ⟨92 + p.c + 1, (d2_counted_root_exact plan d p hr).1⟩
 
@@ -162,7 +163,7 @@ theorem D1_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 39 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D1 0 := by
-  apply (BB6.Portfolio.D1_root_halts).mpr
+  apply (BB6.BoundaryPortfolio.D1_root_halts).mpr
   exact blank_F_halts_iff_I39.mp
     ⟨403 + p.c + 1, (d1_counted_root_exact plan d p hr).1⟩
 
