@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Source-check the two 12/19 row proofs"
+        description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete"]
+        options: ["proofs", "complete", "canonical120"]
         default: "proofs"
 permissions:
   contents: read
@@ -109,4 +109,40 @@ jobs:
             /tmp/raw10-box27-child12v19-complete/generated/
             /tmp/raw10-box27-child12v19-complete/discovery.log
             /tmp/raw10-box27-child12v19-complete/lean.log
+          if-no-files-found: error
+
+  canonical120:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'canonical120' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted Box27 source dependency closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/raw10-box27-12v19-canonical120/old
+      - name: Compile the exact 121-to-120 conditional parent reduction
+        run: |
+          set -euo pipefail
+          D=im-results/agent48-box27-nested-counter
+          W=/tmp/raw10-box27-12v19-canonical120
+          mkdir -p "$W/generated"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root im-results/agent49-raw10-box27 --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --provenance-input "$D/Box27D12V19Canonical120.lean" --theorem BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120 "$D/Box27D12V19Canonical120.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent48.Box27D12V19Canonical120.twelveNineteenWasResidual BB6.Agent48.Box27D12V19Canonical120.remainingCount120 BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120
+      - name: Upload Canonical120 source closure
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-12v19-canonical120-adapter
+          path: |
+            /tmp/raw10-box27-12v19-canonical120/closure/
+            /tmp/raw10-box27-12v19-canonical120/lean.log
           if-no-files-found: error
