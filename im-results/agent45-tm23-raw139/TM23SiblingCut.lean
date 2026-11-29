@@ -15,6 +15,16 @@ def b1Leaf : PartialMachine := refine f0Leaf (1,true) (some ⟨false,true,1⟩)
 def c1Leaf : PartialMachine := refine b1Leaf (2,true) (some ⟨true,true,1⟩)
 def f1Leaf : PartialMachine := refine c1Leaf (5,true) (some ⟨true,false,2⟩)
 def terminalParent : PartialMachine := refine f1Leaf (3,false) (some ⟨false,false,0⟩)
+theorem f0Leaf_nohalt : weightedTNFNoAssignedHalt f0Leaf :=
+  weightedTNFNoAssignedHalt_refine row (5,false) ⟨true,false,0⟩
+    BB6.Agent41Raw139Small.parent_nohalt
+
+theorem terminalParent_nohalt : weightedTNFNoAssignedHalt terminalParent :=
+  weightedTNFNoAssignedHalt_refine f1Leaf (3,false) ⟨false,false,0⟩
+    (weightedTNFNoAssignedHalt_refine c1Leaf (5,true) ⟨true,false,2⟩
+      (weightedTNFNoAssignedHalt_refine b1Leaf (2,true) ⟨true,true,1⟩
+        (weightedTNFNoAssignedHalt_refine f0Leaf (1,true) ⟨false,true,1⟩ f0Leaf_nohalt)))
+
 def zeroLA : Move := ⟨false,false,0⟩
 def tm23Final : PartialMachine := refine terminalParent (0,true) (some zeroLA)
 
@@ -58,7 +68,7 @@ theorem terminal_contract :
       WeightedBound 512 m ∨ compatible tm23Final m := by
   intro m hm
   rcases BB6.Agent41Raw139Small.sound 512 terminalParent terminalAudit
-    (by decide) (by decide) terminal_valid m hm with h | ⟨e,he,hc⟩
+    (by decide) terminalParent_nohalt terminal_valid m hm with h | ⟨e,he,hc⟩
   · exact Or.inl h
   · rw [terminal_remaining] at he
     have hEq : e = ([zeroLA],tm23Final) := List.mem_singleton.mp he
@@ -193,7 +203,7 @@ theorem tail_contract :
     ∀ m, compatible f0Leaf m →
       WeightedBound 512 m ∨ ∃ e ∈ tailRemaining, compatible e.2 m :=
   BB6.Agent41Raw139Small.sound 512 f0Leaf tailAudit
-    (by decide) (by decide) tail_valid
+    (by decide) f0Leaf_nohalt tail_valid
 
 /-- Source-authenticated refinement of the existing 78-cylinder Raw139 complement.
     Retains TM23 unconditionally; makes no use of its currently disputed upstream axiom audit. -/
