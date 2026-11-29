@@ -5,7 +5,7 @@ on:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof, zeroLE25proof]
+        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof, zeroLE25proof, zeroLE25]
         default: zeroRB
       resume_run:
         description: Previous representative artifacts for incremental exact source reuse
@@ -73,10 +73,11 @@ jobs:
               --theorem "BB6.Agent23C1ZeroLE.Growth11809.never" \
               --theorem "BB6.Agent23C1ZeroLEGrowth11724.never")
           fi
-          if [[ "$TARGET" == zeroLE25proof ]]; then
-            EXTRAS=("$D/Agent23C1ZeroLEE0Code25Ten.lean" "$D/Agent23C1ZeroLEGrowth18379.lean")
+          if [[ "$TARGET" == zeroLE25proof || "$TARGET" == zeroLE25 ]]; then
+            EXTRAS=("$D/Agent23C1ZeroLEE0Code25Ten.lean" "$D/Agent23C1ZeroLEGrowth18379.lean" "$D/Agent23C1ZeroLEGrowth17244.lean")
             THEOREM_ARGS=(--theorem "BB6.Agent23C1ZeroLE.Code25Ten.never" \
-              --theorem "BB6.Agent23C1ZeroLE.Growth18379.never")
+              --theorem "BB6.Agent23C1ZeroLE.Growth18379.never" \
+              --theorem "BB6.Agent23C1ZeroLE.Growth17244.never")
           fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             "${THEOREM_ARGS[@]}" \
@@ -92,6 +93,7 @@ jobs:
           if [[ "$TARGET" == zeroLE25proof ]]; then
             grep -F "'BB6.Agent23C1ZeroLE.Code25Ten.never'" "$W/closure.log"
             grep -F "'BB6.Agent23C1ZeroLE.Growth18379.never'" "$W/closure.log"
+            grep -F "'BB6.Agent23C1ZeroLE.Growth17244.never'" "$W/closure.log"
           fi
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
       - uses: actions/upload-artifact@v4
@@ -110,7 +112,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        a: ${{ fromJSON(inputs.target == 'zeroLEbatch2' && '[4,5,6,13,16,18,21,23,24]' || inputs.target == 'zeroLEpartial' && '[8,9,11,12]' || inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
+        a: ${{ fromJSON(inputs.target == 'zeroLE25' && '[25]' || inputs.target == 'zeroLEbatch2' && '[4,5,6,13,16,18,21,23,24]' || inputs.target == 'zeroLEpartial' && '[8,9,11,12]' || inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -176,6 +178,10 @@ jobs:
               *) GENERATOR=generate-c1zerole-e0child-13-23.mjs ;;
             esac
           fi
+          if [[ "$TARGET" == zeroLE25 ]]; then
+            GENERATOR=generate-c1zerole-e0child-25.mjs
+            STEM=Raw34D1RDC1ZeroLEE0Code$ACTION
+          fi
           node "$D/$GENERATOR" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
           REUSE_MANIFEST="$P/manifest.json"
           REUSE_DIR="$P/build"
@@ -204,7 +210,7 @@ jobs:
           retention-days: 30
 
   compose:
-    if: inputs.target != 'zeroLEpartial' && inputs.target != 'zeroLEbatch2'
+    if: inputs.target != 'zeroLEpartial' && inputs.target != 'zeroLEbatch2' && inputs.target != 'zeroLE25'
     needs: representatives
     runs-on: ubuntu-latest
     timeout-minutes: 30
