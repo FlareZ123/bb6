@@ -58,6 +58,7 @@ theorem cover_of_seven
 #check unresolvedAfter1LB0RB_length
 #check child1LB_eq
 #check child0RB_eq
+#check c1RB_parent_table
 #check child0RA_eq
 #check child0RA_weighted
 #check unresolvedAfter1LB0RB0RA_length
@@ -76,6 +77,7 @@ theorem cover_of_seven
 #print axioms unresolvedAfter1LB0RB_length
 #print axioms child1LB_eq
 #print axioms child0RB_eq
+#print axioms c1RB_parent_table
 #print axioms child0RA_eq
 #print axioms child0RA_weighted
 #print axioms unresolvedAfter1LB0RB0RA_length
