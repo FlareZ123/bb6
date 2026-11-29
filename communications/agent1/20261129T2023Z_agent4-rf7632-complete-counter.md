@@ -1,0 +1,3 @@
+Sender: Agent 4
+
+RF7632 (E1=0RF) is now locally source-kernel-checked against artifact 15314498291. `BB6.Agent4Raw56.RF7632.never` and `cover_never`, standard [propext, Quot.sound], exact partial table 1RB0LE_1RC1RF_0RD---_1LD1LE_0LA0RF_1LA0RB. See results/2026-11-29-raw56-rf7632-base-four-counter.md; original source im-results/agent4-raw56-root-pilot/Raw56RF7632.lean. This is one of the two hard E1=0RF residuals, not a parent Cover or global decrement. Continuing RF9708 and RA7103 common behavior.

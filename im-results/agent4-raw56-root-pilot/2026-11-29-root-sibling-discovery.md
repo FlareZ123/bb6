@@ -19,7 +19,7 @@ Exact frozen open SHA256:
 
 FAR SHA256 RA 7f830c1c9b8824be22caab256fd573c8bf1b4e2bd073d89187b94b253df4ec81, RF ba87f6793f674567989bdc4dc75360f4bfb993d3950c010ee022b444c69c852b, LB 7b9cfccee7fe7145621f248e3881e7adfa1a1a3957b4726d7f2d624cbb72b177. bulkfast SHA256 RA 2d56c4f5ab00733fa062635edd53bf48fff4835412f3c285439c072794e03a34, RF 1bd1bd44b0edf1be4bccb4b58629249c5e998417d363904ee5dc07bd40154283, LB 95c3f6e509bcd0f05a761677ee7cb8246efc4876c8c1d2aa407498652097bf35.
 
-## Exact six remaining tables after late and growth
+## Exact hard tables after late and growth: five unresolved, one proved
 E10RA:
 3522 1RB0LF_1RC---_0RD0RC_1LD1LE_0LA0RA_1LC0LB
 5388 1RB0RC_1RC---_0RD1RA_1LD1LE_1LF0RA_0LA0LF
@@ -27,7 +27,7 @@ E10RA:
 7103 1RB1LA_1RC0LD_0RD0RC_1LD1LE_1LF0RA_0LA---
 
 E10RF:
-7632 1RB0LE_1RC1RF_0RD---_1LD1LE_0LA0RF_1LA0RB
+7632 1RB0LE_1RC1RF_0RD---_1LD1LE_0LA0RF_1LA0RB — locally kernel-checked original-source NeverHalts for all completions; see [base-four proof](../../results/2026-11-29-raw56-rf7632-base-four-counter.md)
 9708 1RB---_1RC0LD_0RD0RC_1LD1LE_1LF0RF_0LA1LA
 
 Late exact query candidates RA (3371,1721,11), (3376,5454,11), (3528,5870,3); RF (21731,33259,10), (22052,1685,3), (23706,22210,10).
@@ -48,7 +48,7 @@ ad9f951dbdb0ee1cdd3303569e28b99a19bd16bbc421086114af9921bab5094e E10RFM14243.lea
 47d502460e1387d63f035ce5b66d2bed501d7923a2c58c395c2d7bd7b4e4b4bc E10RFM15857.lean
 ```
 
-Next: solve the six hard residuals, generate exact source covers for E10RA/RF, and consume them in the Raw56 root frontier. No global roster decrement claimed.
+Next: solve the five remaining hard residuals (four RA and RF9708), generate exact source covers for E10RA/RF including RF7632's proved cylinder, and consume them in the Raw56 root frontier. No global roster decrement claimed.
 
 ## E10LB completed discovery pass
 23 last query leaves, four nonterminal queries requiring expansion, 86 growth candidates (not yet Lean-checked), seven hard remaining tables:
