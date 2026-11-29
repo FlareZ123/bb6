@@ -17,44 +17,44 @@ def gate (k : Nat) (V : List Bool) : Z0 :=
 
 -- The following are exact framed computations: U and V are arbitrary lists.
 theorem pop (U V : List Bool) :
-    run0 p 3 A ([true,false] ++ U) (V) =
-      some A ([true] ++ U) ([true] ++ V) := by rfl
+    run0 p 3 (A ([true,false] ++ U) (V)) =
+      some (A ([true] ++ U) ([true] ++ V)) := by rfl
 
 theorem drain3 (U V : List Bool) :
-    run0 p 15 A ([true,true,true,true,false] ++ U) (V) =
-      some A ([true,true] ++ U) ([true,false,true] ++ V) := by rfl
+    run0 p 15 (A ([true,true,true,true,false] ++ U) (V)) =
+      some (A ([true,true] ++ U) ([true,false,true] ++ V)) := by rfl
 
 theorem drain5 (U V : List Bool) :
-    run0 p 17 A ([true,true,true,true,true,true,false] ++ U) (V) =
-      some A ([true,true] ++ U) ([true,false,false,false,true] ++ V) := by rfl
+    run0 p 17 (A ([true,true,true,true,true,true,false] ++ U) (V)) =
+      some (A ([true,true] ++ U) ([true,false,false,false,true] ++ V)) := by rfl
 
 theorem drain7 (U V : List Bool) :
-    run0 p 19 A ([true,true,true,true,true,true,true,true,false] ++ U) (V) =
-      some A ([true,true] ++ U) ([true,false,false,false,false,false,true] ++ V) := by rfl
+    run0 p 19 (A ([true,true,true,true,true,true,true,true,false] ++ U) (V)) =
+      some (A ([true,true] ++ U) ([true,false,false,false,false,false,true] ++ V)) := by rfl
 
 theorem last (V : List Bool) :
-    run0 p 15 A ([true,true,true,true]) (V) =
-      some A ([true,true]) ([true,false,true] ++ V) := by rfl
+    run0 p 15 (A ([true,true,true,true]) (V)) =
+      some (A ([true,true]) ([true,false,true] ++ V)) := by rfl
 
 theorem transfer (V : List Bool) :
-    run0 p 35 A ([true,true]) ([true,false,true,true,false,false,false,false,false,true] ++ V) =
-      some A ([false,false,true,true,true,true]) ([false,false,false,false,false,false,true] ++ V) := by rfl
+    run0 p 35 (A ([true,true]) ([true,false,true,true,false,false,false,false,false,true] ++ V)) =
+      some (A ([false,false,true,true,true,true]) ([false,false,false,false,false,false,true] ++ V)) := by rfl
 
 theorem reset (V : List Bool) :
-    run0 p 101 A ([false,false,true,true,true,true]) ([false,false,false,false,false,false,true,true] ++ V) =
-      some A ([false,false,true,true,true,true,true,true,false,true,true]) ([false,false,false,true,true] ++ V) := by rfl
+    run0 p 101 (A ([false,false,true,true,true,true]) ([false,false,false,false,false,false,true,true] ++ V)) =
+      some (A ([false,false,true,true,true,true,true,true,false,true,true]) ([false,false,false,true,true] ++ V)) := by rfl
 
 theorem rebuild (U V : List Bool) :
-    run0 p 21 A ([false,false] ++ U) ([false,false,false,true,true,false,false,false,true,true] ++ V) =
-      some A ([false,false,true,true,true,true,false] ++ U) ([false,false,false,true,true] ++ V) := by rfl
+    run0 p 21 (A ([false,false] ++ U) ([false,false,false,true,true,false,false,false,true,true] ++ V)) =
+      some (A ([false,false,true,true,true,true,false] ++ U) ([false,false,false,true,true] ++ V)) := by rfl
 
 theorem middle (U V : List Bool) :
-    run0 p 31 A ([false,false] ++ U) ([false,false,false,true,true,false,false,false,false,false,true,true,false,true,true] ++ V) =
-      some A ([true,false,true,true,true,false,true,true,true,true,false] ++ U) ([false,true,true,false,true,true] ++ V) := by rfl
+    run0 p 31 (A ([false,false] ++ U) ([false,false,false,true,true,false,false,false,false,false,true,true,false,true,true] ++ V)) =
+      some (A ([true,false,true,true,true,false,true,true,true,true,false] ++ U) ([false,true,true,false,true,true] ++ V)) := by rfl
 
 theorem finish (U V : List Bool) :
-    run0 p 51 A ([false,false] ++ U) ([false,false,false,true,true,false,true,true,false,true,true,false,true,true] ++ V) =
-      some A ([true,false,true,true,true,false,true,true,true,true,true,true,false] ++ U) ([true,true,true] ++ V) := by rfl
+    run0 p 51 (A ([false,false] ++ U) ([false,false,false,true,true,false,true,true,false,true,true,false,true,true] ++ V)) =
+      some (A ([true,false,true,true,true,false,true,true,true,true,true,true,false] ++ U) ([true,true,true] ++ V)) := by rfl
 
 theorem rotateQ (k : Nat) (V : List Bool) :
     rep Q k ++ true :: V = true :: (rep I k ++ V) := by
