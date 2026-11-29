@@ -1510,6 +1510,7 @@ if [ "$TARGET" = weighted-tnf-f412-f1-growth-source ]; then
   [ "$LABEL" = source ] || exit 2
   root=im-results/agent26-proof-witness
   work=/tmp/a26-f412-f1-growth-source
+  python im-results/agent13-coverage/unpack.py
   python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412F1SourceGraft.lean" 2>&1 | tee "$work.log"
   python im-results/agent4-raw109/audit_axioms.py "$work.log" \
     BB6.Agent26F412F1FiveUnary.never \
@@ -1610,6 +1611,7 @@ else
 fi
 root=im-results/agent26-proof-witness
 work=/tmp/a26-f412-tree
+python im-results/agent13-coverage/unpack.py
 python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412Tree${prefix}$LABEL.lean" | tee "$work.log"
 theorem=parent_sound
 if grep -q 'theorem parent_disposition' "$root/F412Tree${prefix}$LABEL.lean"; then
