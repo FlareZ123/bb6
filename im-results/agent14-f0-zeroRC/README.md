@@ -1,0 +1,7 @@
+# Remaining Raw139 F0=0RC/A1=0RD child
+
+Partial table `[7,13,11,24,14,21,3,16,12,11,9,17]`, distinct from the solved F0=1RE/B1=0RD child. The missing transition is B1. The machine's actual blank execution has right-boundary F returns with leading 001(110101)^k, then a nested sequence of delimiters and three-bit binary digits. For example, at t=3260,3862,6312,16154,55564, the first six-bit queue has lengths 1,2,3,4,5 and the same inner delimiter prefix 111001111110101111. At t=160081 a new internal queue appears. This is finite trace evidence, not a proof.
+
+`ZeroRCScan.lean` establishes a genuine arbitrary-length primitive: D with left head-first 101(110101)^k L and right R reaches D with left 101 L and right (001100)^k R in 10k steps, for arbitrary tails L,R. It also checks that the **synthetic** configuration F with left 001(110101)^3 111001 111111001001111110111 and empty right reaches the undefined transition by 1742 steps. Thus a proposed language consisting of arbitrary queue lengths and arbitrary ordinary digit words followed by the apparent delimiter cannot be an invariant. The synthetic configuration is not established reachable from blank; this is not a halting result for the target.
+
+Both theorems were locally checked in Lean 4.36.0-rc2 using copied exact zipper/transition/pumping definitions. The next meaningful task is a seed-specific recursive grammar relating outer queue lengths to internal delimiters and counter widths, with exact carry and overflow rules. Do not re-run bounded FAR searches as a substitute for this.
