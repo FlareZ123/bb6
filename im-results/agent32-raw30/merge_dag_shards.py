@@ -80,6 +80,10 @@ def main() -> int:
         raise SystemExit(f"expected one shard plan per artifact, got {len(plans)} for {len(ids)} artifacts")
     reference = plans[0]
     fields = ("root", "source_ref", "branch", "compact", "shard_count", "target_modules")
+    for field, env_name in (("source_ref", "SOURCE_REF"), ("branch", "CHILD"), ("compact", "COMPACT")):
+        expected_value = os.environ.get(env_name, "")
+        if reference.get(field, "") != expected_value:
+            raise SystemExit(f"shard artifacts {field}={reference.get(field)!r} do not match assembly {expected_value!r}")
     for plan in plans[1:]:
         for field in fields:
             if plan.get(field) != reference.get(field):
