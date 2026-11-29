@@ -27,6 +27,8 @@ theorem aggregate :
         some ⟨0, [false,true], prefix ++ block ++ X⟩) ∧
     (∀ m, compatible table m → NeverHalts m) ∧
     (∀ m, compatible table m → WeightedBound 7014 m) ∧
+    (table initialSlot = some (some ⟨true,true,1⟩)) ∧
+    (∀ m, TNFQuotientCompatible table m → WeightedBound 7014 m) ∧
     (∀ s : Fin 6 × Bool, table s = none ↔ s = (0,true)) ∧
     (p49 = raw49Parent) ∧
     (∀ s, p49 s = none ∨ p49 s = table s) ∧
@@ -35,6 +37,8 @@ theorem aggregate :
   exact ⟨opaqueTail,
     (fun m hm => never m hm),
     (fun m hm => weighted m hm),
+    root,
+    (fun m hm => quotientSafe m hm),
     onlyHole,
     p49_literal,
     c80_extends_p49,
@@ -44,6 +48,8 @@ theorem aggregate :
 #print axioms c80_extends_p49
 #print axioms c80_weighted
 #print axioms onlyHole
+#print axioms root
+#print axioms quotientSafe
 #print axioms aggregate
 #print axioms BB6.Agent19Raw49C80.opaqueTail
 #print axioms BB6.Agent19Raw49C80.never
