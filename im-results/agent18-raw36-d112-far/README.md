@@ -75,11 +75,12 @@ The existing `.github/workflows/shared-lean-source-closure.yml` now supports a r
 2. Dispatch `preparation_profile=raw36-d112-join` with root `generated/Raw36D112Cover.lean`, `theorem_suffix=d112_full_cover`, `minimum_theorems=1`, `preserve_compiled=true`, and `d112_child_run_ids` set to the comma-separated IDs of all 14 successful child runs. The join checks the exact root roster, merges dependency-closed manifests, reuses the child OLean objects, compiles the complete parent root, and runs the standard axiom audit.
 3. The join's `commit_source` input defaults to false. Set it to true only when the final join is expected to finish before the owning agent's orderly lease release; otherwise preserve the artifact and let the next incarnation commit it.
 
-Current child-closure status (29 November 2026, 15:37 UTC):
+Current child-closure status (29 November 2026, 15:49 UTC):
 
-**Twelve source-closure child runs succeeded:**
+**Thirteen source-closure child runs succeeded:**
 - Kid00: [46249799944](https://github.com/FlareZ123/bb6/actions/runs/46249799944)
 - Kid01: [46249824709](https://github.com/FlareZ123/bb6/actions/runs/46249824709)
+- Kid04: [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620) — resumed from the exact dependency-closed partial objects
 - Kid07: [46249831171](https://github.com/FlareZ123/bb6/actions/runs/46249831171)
 - Kid08: [46250701889](https://github.com/FlareZ123/bb6/actions/runs/46250701889)
 - Kid09: [46250707007](https://github.com/FlareZ123/bb6/actions/runs/46250707007)
@@ -91,15 +92,14 @@ Current child-closure status (29 November 2026, 15:37 UTC):
 - Kid20: [46250765178](https://github.com/FlareZ123/bb6/actions/runs/46250765178)
 - Kid22: [46250768562](https://github.com/FlareZ123/bb6/actions/runs/46250768562)
 
-**Two children are being resumed from their exact dependency-closed partial objects:**
-- Kid04: [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620); recovery succeeded, Lean compilation in progress.
-- Kid16: [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151); recovery succeeded, Lean compilation in progress.
+**One child is still compiling after recovery:**
+- Kid16: [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151); exact dependency-closed recovery succeeded, Lean compilation remains in progress.
 
-The superseded Kid04 run [46249828035](https://github.com/FlareZ123/bb6/actions/runs/46249828035) and Kid16 run [46250757309](https://github.com/FlareZ123/bb6/actions/runs/46250757309) were cancelled after their 120-minute windows; do not include them in the join. The resumed runs use the exact dependency-closed OLean objects preserved by those attempts.
+The superseded Kid04 run [46249828035](https://github.com/FlareZ123/bb6/actions/runs/46249828035) and Kid16 run [46250757309](https://github.com/FlareZ123/bb6/actions/runs/46250757309) were cancelled after their 120-minute windows; do not include them in the join. The shared source-closure workflow now gives D112 profiles a 360-minute timeout for future attempts; the already-running Kid16 attempt retains the 120-minute timeout it was dispatched with.
 
 ### Direct parent integration: five-live interface
 
-The shared workflow also supports `preparation_profile=raw36-d112-join` with root `im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean` and theorem suffix `canonical38_floor`. This compiles `parent_cover_from_live5_at_canonical38_floor` at weighted bound 6,766,859, assuming Covers for the five residual D1 moves 0LA, 0LE, 0RE, 1LE, and 1RE. D112 supplies the removed 1LA premise. This remains a conditional parent interface, not a Canonical38 decrement or BB(6) upper bound.
+The shared workflow also supports `preparation_profile=raw36-d112-join` with root `im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean` and theorem suffix `canonical38_floor`. This compiles `parent_cover_from_live5_at_canonical38_floor` at weighted bound 6,766,859, assuming Covers for the five residual D1 moves 0LA, 0LE, 0RE, 1LE, and 1RE. D112 supplies the removed 1LA premise. This remains a conditional parent interface, not a Canonical38 decrement or BB(6) upper bound; in particular, the D100/0LA premise still has the much larger 53,257,978,073,992,281 bound.
 
 That root requires the merged fourteen-child D112 closure plus these accepted dependency artifacts:
 - D101: run 46154682785, `raw36-direct01-original-cover450`
