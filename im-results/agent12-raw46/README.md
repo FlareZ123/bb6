@@ -50,7 +50,7 @@ The four-child source is `Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean`. The source-clo
 ## Next proof steps
 
 1. Await 46305893637. If its exact source, 51-declaration axiom audit and claim receipt pass, record `cover_of_four` as the current accepted conditional interface.
-2. Await 46306360683. If 1LA is source accepted, add its exact full Cover to the four-child interface, leaving three whole-child Covers (0LE, 1LE, 1RE) plus the 0RE/1RA residual-frontier Covers.
+2. Await 46306360683. The downstream root is already prepared in `Raw46RootAfter1LB0RB0RE1RA0RA1RB1LA.lean`: it imports the four-child root and the 1LA child, and states `cover_of_three`. Once the 1LA and four-child artifacts are source accepted, add a shared-workflow profile that merges the four-child compiled closure with the 1LA artifact and audits this prepared theorem. It leaves three whole-child Covers (0LE, 1LE, 1RE) plus the 0RE/1RA residual-frontier Covers; do not recreate the existing root file.
 3. Attack the 0LE residual with its compositional partial summary and a reproducible source closure; do not repeat an unchanged full compile. Then resolve 1LE and 1RE.
 4. Discharge every remaining child and residual-frontier quantifier, source-accept the exact Raw46 parent Cover, and only then construct and verify the exact Canonical37 membership/removal edge.
 
