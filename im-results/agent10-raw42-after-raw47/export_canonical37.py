@@ -253,7 +253,10 @@ def prepare(args: argparse.Namespace) -> int:
     # Real generated bridges plus any actual Lean sources retained by the
     # Raw39/Raw47 transport steps.
     candidates = set(work.glob("*.lean"))
-    candidates.update((work / "canonical").glob("*.lean"))
+    # Accepted Canonical40/Raw57 artifacts are nested below canonical/ (for
+    # example canonical/canonical40-raw57/...). Their generated Raw57Data
+    # sources are required to close Raw57ParentCover's import graph.
+    candidates.update((work / "canonical").rglob("*.lean"))
     for relative in ("raw39-generated-sources", "raw39-replay-metadata", "raw47-kernel-replay"):
         folder = work / relative
         if folder.is_dir():
