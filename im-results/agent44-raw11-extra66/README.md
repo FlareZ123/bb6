@@ -14,7 +14,7 @@ The six-hole parent inferred from its fixed first three states is:
 1RB1LB_1RC1LC_0LA1LD_------_------_------
 ```
 
-The source consumer `Raw11Extra66AfterExtra29.lean` pins its literal `tableCode` to `26601231415329192` and proves exact equality with the generated `BB6.Agent5Raw11Extra66.parent`; the consumer CI below is the acceptance gate for this bridge.
+The source consumer `Raw11Extra66AfterExtra29.lean` pins its literal `tableCode` to `26601231415329192` and proves exact equality with the generated `BB6.Agent5Raw11Extra66.parent`. The Lean kernel proof and accepted consumer CI validate this exact integer; an earlier JavaScript floating-point recomputation rounded it incorrectly.
 
 ## Established parent Cover
 
@@ -36,7 +36,17 @@ The acceptance workflow compiles the exact generated dependency closure from byt
 
 The existing manual workflow `.github/workflows/agent44-raw11-q0148-after148.yml` was dispatched with target `extra66` as [run 46242956281](https://github.com/FlareZ123/bb6/actions/runs/46242956281). It consumes Extra29 parent run **46231504879**, Extra29 consumer run **46232449842**, Extra66 parent run **46237152109**, and the accepted Raw11 299→148 predecessor. Its selected-root consumer gate requires the standard axiom profile for both `parent_cover` and `raw11_cover_from_146`.
 
-**No 147→146 Raw11 decrement is claimed until run 46242956281 passes.** A successful parent Cover alone does not establish the chained roster theorem.
+The exact consumer [run 46242956281](https://github.com/FlareZ123/bb6/actions/runs/46242956281) **passed**, producing artifact **15302424214**, `agent44-raw11-exact-299-to-146-extra66`. It checks the exact source identity, unique membership, kernel-checked census, and standard transitive axiom profiles for both `parent_cover` and `raw11_cover_from_146`.
+
+This establishes a source-accepted local Raw11 **299 → 146** conditional Cover. The remaining 146 hypotheses are still obligations; the result does not close Raw11 or reduce the global Canonical38 residual count.
+
+## Three-parent batch: Extra61 + Extra66 + Extra69
+
+The next manual target in `.github/workflows/agent44-raw11-q0148-after148.yml` is `extra61-extra66-extra69`. It consumes the three distinct parents from the same accepted 147-entry predecessor in one explicit list, with a kernel-checked **147 → 144** census. Candidate inputs are the successful Extra61/Extra69 artifacts from run **46235074572** (artifact IDs **15300036283** and **15300491400**) and the accepted Extra66 artifact **15300034234** from run **46237152109**.
+
+The Extra61/Extra69 parent jobs succeeded, but their original matrix run predates the strict selected-root receipt. The batch consumer therefore rechecks their original source-closure manifests, source and object hashes, source revisions and Lean toolchain; it also audits cross-artifact module collisions, compiles in a fresh closure using `tools/lean_compile_closure.py`, and enforces the standard transitive axiom profile. It packages the resulting dependency closure when its measured compressed size is at most 250 MB; otherwise it preserves the deterministic module/hash manifest and artifact references without duplicating a large closure.
+
+Extra53's job in the same original matrix was interrupted by a runner shutdown during its final root compilation, not by a proof counterexample. Only Extra53 was retried as run **46243935361**; Extra61 and Extra69 generation/compile jobs are not being repeated.
 
 ## Next exact cut: q0-148 after Extra66
 
