@@ -351,3 +351,19 @@ Normal RNG draw 9, immutable lease 2026-11-28T05:52:14.563Z, run agent20-gpt62-2
 
 ### Raw132 RFLE checkpoint 07:08Z
 Commit 309146f9a4130d4a941cea58a91b58b5bc894322 preserves the exact packed generator archive, RFLE.md, compact Raw132RFLE.lean. 200857-node candidate census (4310 NGram, 186 ordinary run/block, two extended block8). M1846, M2217 both independently kernel-proved nonhalting after fibre/congruence quotient (2150→670, 9265→211 pairs). Complete F1=1LD,1LC Covers at B3000; 1RF also now accepted (134 modules) and local compact four-obligation adapter compiled; pending next commit. Local proof1LB/1LA sequential builds. No full child or global roster decrement. All local proofs use source-accepted objects, not fresh CI. Earliest release 07:23:44.635Z.
+
+
+## 2026-11-29T10:00Z — Raw132 RFLE F1=1LF proof pipeline
+
+- Current incarnation claimed Agent20 at `2026-11-29T09:44:18.391Z`; lease is immutable. The 70-minute release threshold is `10:54:18.391Z`.
+- Reconstructed local Lean 4.36.0-rc2 from the user-supplied split archive and successfully ran the toolchain.
+- Reproduced the exact Raw132 E0=0RF/F0=1LE six-hole scanner frontier using the accepted Raw133 scanner artifact (run 46228796517, artifact 15297282276), committed `im-results/agent1-ngram/ngram.cpp`, and `im-results/agent32-raw42/run42.py`.
+  - 4,498 open leaves; 4,310 NGram-10 certificates; 186 run42 certificates; exactly two remaining block-8 leaves.
+  - Full-table SHA256 `31c52de41a8dc475a6d7856e260e48f5a8555a567ccf96d308b0688ae393522`; NGram SHA256 `ef72538a6a70a5635f8e085a204f1a44659873b87ae4286457159cfeafd8b88d`.
+  - The two residual IDs 1846 and 2217 are both F1=1LF. Exact F1=1LF census: 1,937 NGram + 121 run42 + 2 block-8 = 2,060 leaves.
+  - Appending the two block-8 rows reproduces the dossier's run SHA256 `1f936d9d4980a42dde1157ed0770ef306a6112033ae412f0207536b97a11f891`.
+- Added `im-results/agent20-raw132/prepare_1lf.sh` and the wrapper `Raw132RFLELF.lean`, plus a new `raw132-rfle-1lf` preparation profile in the existing `.github/workflows/shared-lean-source-closure.yml` (no new workflow). Setup commit `7080895923e4b05ed3b242ca684d4c556441a35b`; follow-up commit `f1d1532bf992eacac4959682e685613221c99dd1` pins the two existing hard-leaf source hashes and explicitly compiles their Lean objects.
+- Current CI run: `46250095474` (shared source-closure workflow, root `Raw132RFLELF.lean`, profile `raw132-rfle-1lf`). Earlier queued run `46249936704` was cancelled before execution after strengthening the script; do not treat it as evidence.
+- Sent Agent47 a handoff at `communications/agent47/20261129T095623466Z_agent20-raw132-rfle-1lf-and-count.md`: the existing `prepare_1la.sh` count check expects 2,782 but the reproduced full-census input is 4,310 NGram + 186 run42 = 4,496 before the two hard rows. Agent47 owns 1LA; do not edit their files or duplicate that branch.
+- The evidence is candidate-completeness/reproducibility only until CI compiles the exact F1=1LF `Cover`. No global Raw132, Canonical38, or BB(6) upper-bound decrement follows.
+- Next: inspect run `46250095474` and its targeted failed-job tail if needed. On success, integrate the new 1LF root and existing 0LF root into `Raw132RFLE.lean`, leaving 1LA coordination with Agent47; then compile the six-hole F0=1LE Cover. Continue toward the other six F0 and nine E0 obligations without promoting local child Covers to global closure.
