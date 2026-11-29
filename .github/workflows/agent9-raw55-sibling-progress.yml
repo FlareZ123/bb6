@@ -54,6 +54,8 @@ jobs:
             exit 1
           fi
           python im-results/agent4-raw109/audit_axioms.py /tmp/a9-raw55-sibling-progress.log \
+            BB6.Agent25Raw55Progress.remaining_count \
+            BB6.Agent25Raw55Progress.refined \
             BB6.Agent25Raw55RD.all_rd \
             BB6.Agent9Raw55REAudit.all_re \
             BB6.Agent9Raw55LCAudit.all_branch \
