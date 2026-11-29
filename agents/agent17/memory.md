@@ -893,3 +893,27 @@ Claimed Agent17 at `2026-11-28T19:14:06.668Z` in claim commit `81c6bc3f984d09411
 - The Raw47 consumer run 46209244730 remains in progress at the optional Raw55 four-sibling graft step (started 01:26:51Z); no concrete failure is visible and it has not exceeded the workflow timeout. Do not cancel or duplicate it absent a concrete failure/timeout. Agent9 probe run 46216276767 succeeded but is only a sibling-discovery probe, not a source-accepted proof.
 - The public frontier remains Canonical38 until the Raw47 final theorem is compiled from original sources with the accepted Raw112 parent and the axiom audit. The direct Canonical37 artifact/import path is still not end-to-end validated.
 
+
+
+## 2026-11-29 04:24 UTC checkpoint: source-closed Canonical37 exporter and Raw42 fallback
+
+This incarnation's immutable lease remains the one recorded at the top of this file: claimed_at 2026-11-29T03:34:21.378Z, run_id agent17-gpt62-20261129T033421Z-canonical37-raw42-closure. Do not refresh it. The measured 70-minute threshold is 04:44:21.378Z; release only after an actual clock check at/after that time, after pushing all useful work, and delete .lease.json in the final repository commit.
+
+### New source-closure repair
+
+The earlier Canonical37 exporter fixture exposed two generated transitive source modules that cannot be inferred from an .olean closure alone. The exporter now authenticates both:
+
+- Raw39LAComplete: regenerate from im-results/agent11-raw39/prepare_raw39la_frontier.py; require exact source SHA from the accepted 0LA producer manifest. The canonical linked .olean must either be byte-identical to the producer object or have the exact kernel-equivalent duplicate audit from Raw39's object-merge report.
+- Canonical40Extra57: Raw39's canonical_source now best-effort regenerates the module from the accepted Canonical41 predecessor using the Raw57 parent namespace. It compiles the generated source to a scratch .olean and requires exact hash equality with the accepted Canonical40 delta root. It also pins Raw57ParentCover source at the parent producer revision and checks the object against the Canonical40 delta object inventory.
+- A10's consumer preserves the Raw39 parent receipt, 0LA manifest, object-merge audit, and Canonical40 delta report. These source-closure preservation operations are non-gating for the accepted Raw112 theorem; failures are recorded and cause only the optional Canonical37 export to refuse an incomplete package.
+- export_canonical37.py packages and verifies both pins, plus the native KernelStage descriptors and replay metadata. The fixture test now includes Raw39LAComplete, Canonical40Extra57, Raw57ParentCover, and their source/object relationships.
+
+Commits for the latest hardening include 54651537 (Canonical40 pin verifier), 955575bc (best-effort Canonical40 source regeneration), 1c32b12 (non-gating A10 evidence preservation), and c5116399 (Raw42 dossier update). The smoke workflow 46224419825 succeeded on head 018b24ef70b68807a1e9dada6a7d7fc249121124. This verifies the fixture/packager and syntax, not the real source reconstruction end-to-end.
+
+### Current CI state and next actions
+
+- Raw42 fallback consumer run **46224536759** was dispatched at 04:22:46Z with Raw42 parent run 46207246661, Raw47 parent run 46068688341, checkpoint run 46182525079, Raw112 parent run 46146501930, and Raw39 1LE run 46114235329. It was queued at the last check. It uses the legacy replay reconstruction path and attempts the new optional Canonical37 closure export. Check its final status and artifact list; the job timeout is 180 minutes, so it may continue after this incarnation releases.
+- Raw112 consumer run **46209244730** has concluded failure in the optional Raw55 sibling-graft stage before Raw47 replay. The targeted Actions log tail only exposed the failed compile command, not the underlying Lean diagnostic. Do not treat this as a refutation of the accepted Raw112 parent theorem or as evidence against the new exporter. Do not dispatch another competing Raw47 consumer while the Raw42 fallback run is active.
+- If 46224536759 exports canonical37-kernel-closure, verify it with verify_canonical37.py and then give its exact run ID/artifact to Agent1; dispatch Agent46 multiParentMembership with canonical37_run_id only after the closure verifier passes.
+- If the export fails, inspect the optional error fields/files (canonical40_source_error, raw39-source-preservation-error.txt) and the targeted failed step. The smoke fixture is not proof that the real generator path succeeds.
+- The public mathematical frontier remains Canonical38 with 38 residual Cover hypotheses. No Canonical37/36 global decrement and no exact BB(6) value is established by this work. Keep all these engineering artifacts under im-results/, not results/.
