@@ -48,7 +48,7 @@ def main():
             f'namespace {lean_ns}\n',
             'open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8Raw54.OneRDGraft\n',
             f'theorem subset : BB6.Agent8Raw54.CodeCovered.includedInCodes BB6.Agent8Raw54.RBChoiceBranches.{mod}.keys BB6.Agent8Raw54.RBCodeData.censusCodes = true := by decide +kernel\n',
-            f'theorem cover : Cover (WeightedBound 100000) BB6.Agent8Raw54.RBChoiceBranches.{mod}.p :=\n  BB6.Agent8Raw54.RBChoiceBranches.{mod}.coverWith (B := 100000) (by decide) (BB6.Agent8Raw54.CodeCovered.checkedSubset subset BB6.Agent8Raw54.RBResidualClosed.coveredCodes)\n',
+            f'theorem cover : Cover (WeightedBound 100000) BB6.Agent8Raw54.RBChoiceBranches.{mod}.p :=\n  BB6.Agent8Raw54.RBChoiceBranches.{mod}.coverWith (B := 100000) (by decide) (BB6.Agent8Raw54.CodeCovered.checkedSubset subset (BB6.Agent8Raw54.RBResidualClosed.coveredCodes 100000))\n',
             '#print axioms cover\n',
             f'end {lean_ns}\n'
         ]
