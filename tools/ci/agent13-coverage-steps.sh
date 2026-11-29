@@ -27,12 +27,27 @@ elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
   target=im-results/agent50-raw47-depth3/Raw47Depth3Cut.lean
 fi
 if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
+  # Add the independently generated 0RB and 0RD Covers to the accepted
+  # RA/RE/LC/1RD frontier, then kernel-check the 223-leaf Canonical37 graft.
+  python im-results/agent9-raw55-re/generate_siblings.py RB
+  python im-results/agent25-raw55/generate_rd.py
   python tools/lean_compile_closure.py \
     --source-root im-results/agent9-raw55-re/generated-ra \
     --source-root im-results/agent9-raw55-re/generated-re \
     --source-root im-results/agent9-raw55-re/generated-lc \
     --source-root im-results/agent9-raw55-re/generated-rd1 \
-    --workdir /tmp/a47-rootsibling --jobs 4 "$target" | tee /tmp/a47-rootsibling.log
+    --source-root im-results/agent9-raw55-re/generated-rb \
+    --source-root im-results/agent25-raw55/generated-rd \
+    --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
+    --provenance-input im-results/agent9-raw55-re/generate_siblings.py \
+    --provenance-input im-results/agent25-raw55/generate_rd.py \
+    --provenance-input im-results/agent25-raw55/Raw55RDGrowth.lean \
+    --provenance-input im-results/agent25-raw55/rb_candidate.json \
+    --provenance-input im-results/agent25-raw55/replay_bidfa.js \
+    --provenance-input im-results/agent25-raw43/discover_abstract.js \
+    --provenance-input im-results/agent32-raw59/emit_rungram.py \
+    --workdir /tmp/a47-rootsibling --jobs 2 "$target" \
+    im-results/agent25-raw55/Raw55Canonical37GraftRBRD.lean | tee /tmp/a47-rootsibling.log
 elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
   python tools/lean_compile_closure.py \
     --source-root /tmp/raw49-generated/child0 \
@@ -165,7 +180,25 @@ elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     BB6.Agent9Raw55SiblingProgressAccepted.extendsTable_sound \
     BB6.Agent9Raw55SiblingProgressAccepted.siblingMatch_sound \
     BB6.Agent9Raw55SiblingProgressAccepted.refined \
-    BB6.Agent9Raw55SiblingProgressAccepted.residual_mass_identity
+    BB6.Agent9Raw55SiblingProgressAccepted.residual_mass_identity \
+    BB6.Agent9Raw55Canonical37GraftAccepted.quotient_graft_sound \
+    BB6.Agent9Raw55RBAudit.all_branch \
+    BB6.Agent25Raw55RD.all_rd \
+    BB6.Agent25Raw55Canonical37GraftRBRD.rb_branch_match_count \
+    BB6.Agent25Raw55Canonical37GraftRBRD.rd_branch_match_count \
+    BB6.Agent25Raw55Canonical37GraftRBRD.sibling_removed_count \
+    BB6.Agent25Raw55Canonical37GraftRBRD.remaining_count \
+    BB6.Agent25Raw55Canonical37GraftRBRD.all_residuals_five_hole \
+    BB6.Agent25Raw55Canonical37GraftRBRD.residual_mass_identity \
+    BB6.Agent25Raw55Canonical37GraftRBRD.rbBound \
+    BB6.Agent25Raw55Canonical37GraftRBRD.rdBound \
+    BB6.Agent25Raw55Canonical37GraftRBRD.siblingMatch_sound \
+    BB6.Agent25Raw55Canonical37GraftRBRD.refined \
+    BB6.Agent25Raw55Canonical37GraftRBRD.raw55_parent_count37 \
+    BB6.Agent25Raw55Canonical37GraftRBRD.canonical37Refined_count \
+    BB6.Agent25Raw55Canonical37GraftRBRD.raw55_removed_absent \
+    BB6.Agent25Raw55Canonical37GraftRBRD.canonical37Refined_sound \
+    BB6.Agent25Raw55Canonical37GraftRBRD.raw55_completion_mass_delta
 elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
   python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
     BB6.Agent50Raw47Depth3Cut.canonical_checked \
