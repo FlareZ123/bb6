@@ -468,7 +468,8 @@ theorem t_word_congr {M m : Nat} (u : Int)
   rcases p with ⟨x, v⟩
   let A : Int := v + 3 * x - 24
   let c : Int := -6 * x + 54
-  have hmul : ZCong m (2 * u * A) A := zCong_scale A hcoef
+  have hmul : ZCong m (2 * u * A) A := by
+    simpa [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] using zCong_scale A hcoef
   have hsum := zCong_add_const hmul c
   have heq : hMap (gMap (hInvMap u (gInvMap (x, v)))) =
       (x, 2 * u * A + c) := by
@@ -504,7 +505,8 @@ theorem u_word_congr {M m : Nat} (u : Int)
   rcases p with ⟨x, v⟩
   let A : Int := v + 6 * x - 60
   let c : Int := -6 * x + 66
-  have hmul : ZCong m (2 * u * A) A := zCong_scale A hcoef
+  have hmul : ZCong m (2 * u * A) A := by
+    simpa [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] using zCong_scale A hcoef
   have hsum := zCong_add_const hmul c
   have heq : hMap (tMap (hInvMap u (tInv2Map (x, v)))) =
       (x, 2 * u * A + c) := by
@@ -552,6 +554,10 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
     have hrep := congrun_repeat hmM congrun_high (L - 1)
     have hcoeffNat := dvd_pow_shift hrpos hMpos hbase
     rcases hcoeffNat with ⟨a, ha⟩
+    have hpowle : 2 ^ (r - 1) ≤ 2 ^ (L - 1) := by
+      apply Nat.pow_le_pow_right
+      · decide
+      · omega
     have hcoeffNat' : 2 ^ (L - 1) = 2 ^ (r - 1) + m * a := by
       omega
     have hcoeffInt : (2 : Int) ^ (L - 1) =
