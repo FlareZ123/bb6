@@ -56,7 +56,8 @@ private theorem pairs (n : Nat) : rep I n = U (2*n) := by
   | zero => rfl
   | succ n ih =>
     rw [show 2*(n+1)=2*n+2 by omega]
-    simp only [rep,I,ih,U,List.cons_append,List.nil_append]
+    change true::true::rep I n = true::true::U (2*n)
+    rw [ih]
 
 private theorem ufront (n : Nat) : true::U n = U n++[true] := by
   have h := uadd n 1
@@ -153,10 +154,7 @@ private theorem overflowRaw (v : V) (n : Nat) :
 
 private theorem evenIn (v : V) (h : base v = 2) (n : Nat) :
     PE n = ⟨0,true::U (2*n+1+base v),[]⟩ := by
-  rw [h,PE,pairs]
-  congr 1
-  rw [show 2*(n+2)=(2*n+1+2)+1 by omega]
-  rfl
+  rw [h,PE,pairs] <;> rfl
 
 private theorem enterEven (v : V) (h : base v = 2) (n : Nat) :
     Reach (table v) (drainCost v (2*n+1)) (PE n)
@@ -173,7 +171,7 @@ private theorem overflowEven (v : V) (h : base v = 2) (n : Nat) :
   have e : B v = I := by rw [B,h];rfl
   have H := overflowRaw v n
   rw [e] at H
-  simpa only [PE,rep,List.append_assoc,rep_snoc] using H
+  simpa only [PE,rep,List.append_assoc,rep_snoc,List.nil_append] using H
 
 private theorem afterOdd (v : V) (h : base v = 2) (n : Nat) :
     Reach (table v) (resetCost v n+(countCost v n+7))
@@ -195,10 +193,7 @@ private theorem enterBaseEven (n : Nat) :
     Reach (table .fBase1) (drainCost .fBase1 (2*(n+1))) (PE n)
       (A .fBase1 0 (rep I (n+1)++[false])) := by
   have e : PE n = ⟨0,true::U (2*(n+1)+base .fBase1),[]⟩ := by
-    rw [PE,pairs]
-    congr 1
-    rw [show 2*(n+2)=(2*(n+1)+base .fBase1)+1 by simp [base];omega]
-    rfl
+    rw [PE,pairs] <;> rfl
   rw [e]
   simpa only [← pairs] using drain .fBase1 (2*(n+1)) []
 
@@ -208,7 +203,9 @@ private theorem overflowBase (n : Nat) :
   have H := overflowRaw .fBase1 (n+1)
   have e : rep I 2++(rep I (n+1)++B .fBase1) = true::rep I (n+3) := by
     change rep I (n+3)++[true] = true::rep I (n+3)
-    exact (by simpa only [I,List.cons_append,List.nil_append] using rotate true [true] (n+3)).symm
+    have hr : true::rep I (n+3) = rep I (n+3)++[true] := by
+      simpa only [I,List.cons_append,List.nil_append] using rotate true [true] (n+3)
+    exact hr.symm
   rw [e] at H
   exact H
 
@@ -216,10 +213,7 @@ private theorem enterBaseOdd (n : Nat) :
     Reach (table .fBase1) (drainCost .fBase1 (2*(n+2)+1)) (PO n)
       (A .fBase1 0 (rep I (n+2)++[true,false])) := by
   have e : PO n = ⟨0,true::U (2*(n+2)+1+base .fBase1),[]⟩ := by
-    rw [PO,pairs]
-    congr 1
-    congr 1
-    simp [base];omega
+    rw [PO,pairs] <;> rfl
   rw [e]
   have ew : U (2*(n+2)+1)++[false] = rep I (n+2)++[true,false] := by
     rw [uadd,← pairs]
@@ -232,10 +226,13 @@ private theorem finishBaseOdd (n : Nat) :
   apply outCongr (count .fBase1 (n+2) [true,false])
   refine ⟨rfl,?_,?_⟩
   · have e : true::(rep I (n+2)++B .fBase1) = rep I (n+3) := by
+      have hr : [true]++rep I (n+2) = rep I (n+2)++[true] := by
+        simpa only [I,List.cons_append,List.nil_append] using rotate true [true] (n+2)
       change [true]++(rep I (n+2)++[true]) = _
-      rw [← List.append_assoc,rotate true [true]]
-      simp only [I,rep,List.append_assoc]
-    rw [show (A .fBase1 (n+2) [true,false]).l = _ from rfl,e]
+      rw [← List.append_assoc,hr,List.append_assoc,rep_snoc]
+      rfl
+    change SideEq (true::(rep I (n+2)++B .fBase1)) (rep I (n+3))
+    rw [e]
     exact sideRefl _
   · exact sideSymm zeroEq
 
