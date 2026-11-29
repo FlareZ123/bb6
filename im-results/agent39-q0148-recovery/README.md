@@ -81,7 +81,7 @@ Exactly seven roots remain after those recovery artifacts:
 
 ## Current targeted split recovery
 
-Run **`46251012236`** was dispatched at 10:10:42Z for exactly the seven roots above. At the last Actions check (10:13:44Z) it was queued; it has not yet produced a parent artifact.
+Run **`46251012236`** was dispatched for exactly the seven roots above. It is a recovery-only run; no parent Cover artifact exists yet. Check the linked Actions run for live job status.
 
 The dispatch uses the existing manual workflow `.github/workflows/agent5-raw11-q0-coarse-scan.yml` with:
 
