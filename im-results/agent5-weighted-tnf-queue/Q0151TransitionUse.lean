@@ -251,3 +251,41 @@ theorem transitionAvoidanceObstructions :
   decide
 
 #print axioms transitionAvoidanceObstructions
+
+
+/-- The same finite blank-tape semantics, with one additional transition
+    deleted from the q0151 table. -/
+def q0151StepWithHole (hole : Q0151State × Bool) (z : Q0151Z) : Option Q0151Z :=
+  match z.l with
+  | [] => none
+  | a :: l =>
+    if (z.q, a) = hole then none else
+      match q0151Transition z.q a with
+      | none => none
+      | some mv =>
+        if mv.right then
+          match z.r with
+          | [] => none
+          | b :: r => some ⟨mv.next, b :: mv.write :: l, r⟩
+        else
+          some ⟨mv.next, l, mv.write :: z.r⟩
+
+def q0151TraceWithHole :
+    Nat → (Q0151State × Bool) → Q0151Z → Option (List (Q0151State × Bool))
+  | 0, _, _ => some []
+  | n + 1, hole, z =>
+    let b := z.l.headD false
+    match q0151StepWithHole hole z with
+    | none => none
+    | some z' =>
+      (q0151TraceWithHole n hole z').map (fun rest => (z.q, b) :: rest)
+
+def allAdditionalHolesHaltWithin50 : Bool :=
+  definedTransitions.all fun hole =>
+    (q0151TraceWithHole 50 hole blankStart).isNone
+
+theorem q0151OneHoleCylinderIsMaximalWithin50 :
+    allAdditionalHolesHaltWithin50 = true := by
+  decide
+
+#print axioms q0151OneHoleCylinderIsMaximalWithin50
