@@ -19,6 +19,10 @@ on:
         description: Reuse a completed ZeroLF root13 child run when composing the recovered parent without rerunning its 24 child proofs
         type: string
         default: ''
+      root13_child14_run_id:
+        description: Run containing the separately compiled ZeroLF root13 child 14 artifact
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -1347,7 +1351,7 @@ jobs:
           retention-days: 14
 
   recover-zeroLF-root13-prepare:
-    if: inputs.variant == 'zeroLF' && inputs.recovery_run_id == '45908931018'
+    if: inputs.variant == 'zeroLF' && inputs.recovery_run_id == '45908931018' && inputs.root13_run_id == '' && inputs.root13_child14_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -1482,8 +1486,52 @@ jobs:
   # Recompose the ZeroLF parent from already source-accepted root13 child
   # artifacts. This avoids rerunning 23 expensive child proofs when only the
   # parent assembly was skipped by a failed dependency in an earlier run.
+  # Compile only the child that was repeatedly interrupted in the original
+  # root13 recovery. It reuses the split-source artifact and changes runner image.
+  recover-zeroLF-root13-child14-from-run:
+    if: inputs.variant == 'zeroLF' && inputs.root13_run_id != '' && inputs.root13_child14_run_id == ''
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-zeroLF-root13-split-sources
+          run-id: ${{ inputs.root13_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-zeroLF
+      - name: Compile child 14 on Ubuntu 22.04
+        run: |
+          set -euo pipefail
+          work=.tmp/a6-zeroLF
+          bash im-results/agent14-raw139-e0-zeroLF/prepare.sh
+          mkdir -p "$work/child"
+          python3 tools/lean_compile_closure.py "$work/imports/ZLFRoot13_14.lean" \
+            --source-root "$work/imports" --precompiled-manifest "$work/core.json" \
+            --precompiled-dir "$work/core" --workdir /tmp/a6-zeroLF-root13-child14 \
+            --jobs 1 --manifest "$work/child/manifest.json" --label zeroLF-root13-child14 \
+            --theorem BB6.Agent14E0LFParent.cZLFRoot13_14 --weighted-bound 19007 \
+            | tee "$work/child/log"
+          ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$work/child/log"
+          grep -E "^'BB6.Agent14E0LFParent.cZLFRoot13_14' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]$" "$work/child/log"
+          mkdir -p "$work/child/build"
+          find /tmp/a6-zeroLF-root13-child14 -name '*.olean' -exec cp '{}' "$work/child/build/" ';'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-root13-child14-certified
+          path: .tmp/a6-zeroLF/child
+          include-hidden-files: true
+          retention-days: 14
+
   recover-zeroLF-root13-parent-from-run:
-    if: inputs.variant == 'zeroLF' && inputs.recovery_run_id == '45908931018' && inputs.root13_run_id != ''
+    if: inputs.variant == 'zeroLF' && inputs.recovery_run_id == '45908931018' && inputs.root13_run_id != '' && inputs.root13_child14_run_id != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -1505,6 +1553,12 @@ jobs:
         with:
           pattern: raw139-e0-zeroLF-root13-child*-certified
           run-id: ${{ inputs.root13_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-zeroLF/children
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-root13-child14-certified
+          run-id: ${{ inputs.root13_child14_run_id }}
           github-token: ${{ github.token }}
           path: .tmp/a6-zeroLF/children
       - uses: actions/download-artifact@v4
