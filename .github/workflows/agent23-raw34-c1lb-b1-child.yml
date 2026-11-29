@@ -69,7 +69,6 @@ jobs:
         if: failure()
         env:
           B1_CODE: ${{ inputs.b1_code }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           A="$B1_CODE"
@@ -87,7 +86,7 @@ jobs:
           done
           git add im-results/agent23-raw34-frontier/diagnostics/
           git commit -m "Agent 23: preserve C1LB B1 ${A} diagnostics"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          git push origin "$BRANCH"
           echo "Preserved diagnostics on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
