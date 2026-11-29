@@ -22,6 +22,7 @@ A19 = HERE.parent / "agent19-raw49-c80"
 A24 = HERE.parent / "agent24-raw49-canonical35"
 A25 = HERE.parent / "agent25-raw43"
 A7 = HERE.parent / "agent7-raw49-transfer"
+sys.path.insert(0, str(A7))
 
 RAW49_BASE_RUN = 46052879709
 RAW49_DELTA_RUN = 46065382754
@@ -271,7 +272,8 @@ def make_parent_union(work: Path, producer_map, closure, duplicate_versions,
     manifest = {
         "schema_version": 1,
         "artifact_name": "raw49-parent-source-union",
-        "source_revision": source_revision,
+        "artifact_union_revision": source_revision,
+        "source_revision_policy": "per-module source and object SHA256 pins; see module-origins.json",
         "modules": sorted(entries, key=lambda e: e["module"]),
         "module_count": len(entries),
     }
@@ -375,7 +377,7 @@ def main():
         int(m.group(1))
         for root in shard_roots
         for obj in root.rglob("Raw49C*All.olean")
-        if (m := re.fullmatch(r"Raw49C(\d+)All\\.olean", obj.name)))
+        if (m := re.fullmatch(r"Raw49C(\d+)All\.olean", obj.name)))
     from prepare_transfer import ALL
     assert child_ids == sorted(ALL) and len(child_ids) == 95, (child_ids, sorted(ALL))
 
