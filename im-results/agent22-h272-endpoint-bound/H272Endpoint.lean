@@ -125,4 +125,106 @@ theorem endpoint_bound {n r st : Int}
 #print axioms reach_cost
 #print axioms endpoint_bound
 
+
+theorem step_growth7_or_nonpos {a b a' b' r : Int} (ha : 6 ≤ a)
+    (h : aStep a b = some (a', b', r)) :
+    a+b+7 ≤ a'+b' ∨ r ≤ 0 := by
+  unfold aStep at h
+  repeat' first | split at h | (simp only [Option.some.injEq, Prod.mk.injEq] at h)
+  all_goals first | contradiction | omega
+
+theorem step_r_sharp {a b a' b' r : Int} (hi : Inv a b)
+    (h : aStep a b = some (a', b', r)) :
+    r ≤ 2*((a+b+40)*(a+b+40)) := by
+  rcases hi with ⟨ha2, ha, hb⟩
+  have hS : 0 ≤ a+b := by omega
+  have hSS : 0 ≤ (a+b)*(a+b) := Int.mul_nonneg hS hS
+  have hbb : 0 ≤ b*b := Int.mul_nonneg (by omega) (by omega)
+  have haa : a*a ≤ (a+b)*(a+b) :=
+    Int.le_trans (Int.mul_le_mul_of_nonneg_right (by omega) (by omega))
+      (Int.mul_le_mul_of_nonneg_left (by omega) hS)
+  have hU : b ≤ a+2 → 4*(b*(a+b)) ≤ 2*((a+b)*(a+b))+4*(a+b) := by
+    intro h
+    have hp := Int.mul_nonneg (show 0 ≤ a+2-b by omega) hS
+    grind
+  have hW : b ≤ a+2 → 2*(a*a)+6*(b*b) ≤ 2*((a+b)*(a+b))+8*b := by
+    intro h
+    have hp := Int.mul_nonneg (show 0 ≤ a+2-b by omega) (show 0 ≤ b by omega)
+    grind
+  have hT : b=a+1 → 8*(a*a) ≤ 2*((a+b)*(a+b)) := by
+    intro h
+    have hp := Int.mul_nonneg (show 0 ≤ a+b-2*a by omega) (show 0 ≤ a+b+2*a by omega)
+    grind
+  have hcap : 2*((a+b)*(a+b))+100*(a+b)+774 ≤ 2*((a+b+40)*(a+b+40)) := by
+    grind
+  unfold aStep at h
+  repeat' first | split at h | (simp only [Option.some.injEq, Prod.mk.injEq] at h)
+  all_goals try contradiction
+  all_goals try simp only [Int.mul_assoc] at h
+  all_goals try have hle : b ≤ a+2 := by omega
+  all_goals try have hu := hU hle
+  all_goals try have hw := hW hle
+  all_goals try have ht := hT (by omega)
+  all_goals omega
+
+def potential (s : Int) := (s+40)*(s+40)*(s+40)
+
+theorem cube_increment {x y d : Int} (hx : 0 ≤ x) (hd : 0 ≤ d) (hxy : x+d ≤ y) :
+    3*d*(x*x) ≤ y*y*y-x*x*x := by
+  have hy : 0 ≤ y := by omega
+  have h1 : 0 ≤ (y-x-d)*(y*y+y*x+x*x) :=
+    Int.mul_nonneg (by omega)
+      (by have := Int.mul_nonneg hy hy
+          have := Int.mul_nonneg hy hx
+          have := Int.mul_nonneg hx hx
+          omega)
+  have h2 : 0 ≤ d*(y-x)*(y+2*x) :=
+    Int.mul_nonneg (Int.mul_nonneg (by omega) (by omega)) (by omega)
+  have he : y*y*y-x*x*x-3*d*(x*x) =
+      (y-x-d)*(y*y+y*x+x*x)+d*(y-x)*(y+2*x) := by grind
+  omega
+
+theorem step_potential {a b a' b' r : Int} (hi : Inv a b)
+    (h : aStep a b = some (a', b', r)) :
+    21*r ≤ 2*(potential (a'+b')-potential (a+b)) := by
+  have h3 := step_growth h
+  have hx : 0 ≤ a+b+40 := by have := hi.2.1; have := hi.2.2; omega
+  rcases step_growth7_or_nonpos hi.2.1 h with hg | hr
+  · have hu := step_r_sharp hi h
+    have hp := cube_increment (x := a+b+40) (y := a'+b'+40) (d := 7) hx (by decide) (by omega)
+    unfold potential
+    omega
+  · have hp := cube_increment (x := a+b+40) (y := a'+b'+40) (d := 0) hx (by decide) (by omega)
+    unfold potential
+    omega
+
+theorem reach_potential {a b a' b' n r : Int}
+    (h : Reach a b a' b' n r) (hi : Inv a b) :
+    21*r ≤ 2*(potential (a'+b')-potential (a+b)) := by
+  induction h with
+  | refl => omega
+  | @step a b a₁ b₁ r a₂ b₂ n s hs ht ih =>
+    have h1 := step_potential hi hs
+    have h2 := ih (step_inv hi hs)
+    omega
+
+theorem endpoint_bound_sharp {n r st : Int}
+    (h : Reach 6 1 terminalA (terminalA+3) n r)
+    (clock : 6*st = 6*35 + 2*(terminalA*terminalA-36) + r
+               + 6*(terminalA*terminalA+7*terminalA+41)) :
+    st+2 ≤ 2^267 := by
+  have hp := reach_potential h (by unfold Inv; decide)
+  have hn : 21*(6*35 + 2*(terminalA*terminalA-36) +
+        6*(terminalA*terminalA+7*terminalA+41)+12) +
+        2*(potential (terminalA+(terminalA+3))-potential (6+1)) ≤
+        126*(2^267 : Int) := by decide
+  omega
+
+#print axioms step_growth7_or_nonpos
+#print axioms step_r_sharp
+#print axioms cube_increment
+#print axioms step_potential
+#print axioms reach_potential
+#print axioms endpoint_bound_sharp
+
 end H272Endpoint
