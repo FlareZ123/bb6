@@ -1275,7 +1275,6 @@ jobs:
       - name: Download recovery cuts from the listed runs
         env:
           RECOVERY_RUNS: ${{ inputs.recovery_runs }}
-          SPLIT_ROOTS: ${{ inputs.split_roots }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -1367,26 +1366,10 @@ jobs:
           test "$ACTUAL_REVISION" = "$EXPECTED_REVISION"
           python im-results/agent13-coverage/unpack.py
           ID="$ID" python - <<'PY'
-          import json, os, pathlib, re
+          import hashlib, json, os, pathlib, re
           parent = int(os.environ['ID'])
           generated = pathlib.Path('/tmp/coarse-generated')
           existing_root = pathlib.Path('/tmp/coarse-existing')
-          existing = {}
-          def roots_for(shard):
-              return {line.strip() for line in (generated / f'shard-{shard}.txt').read_text().splitlines() if line.strip()}
-          def modules_for(directory):
-              manifest = json.loads((directory / 'manifest.json').read_text())
-              return {entry['module'] for entry in manifest['modules']}
-          for directory in existing_root.glob(f'raw11-q0-sharded-part-{parent}-*'):
-              if not directory.is_dir() or not (directory / 'manifest.json').is_file():
-                  continue
-              shard = int(directory.name.rsplit('-', 1)[1])
-              if shard in existing:
-                  raise SystemExit(f'duplicate original shard {shard}')
-              missing_roots = sorted(roots_for(shard) - modules_for(directory))
-              if missing_roots:
-                  raise SystemExit(f'original shard {shard} artifact omits roots: {missing_roots}')
-              existing[shard] = directory
           split_roots = set(json.loads(os.environ['SPLIT_ROOTS']))
           existing = {}
           pruned_original = []
@@ -1455,7 +1438,7 @@ jobs:
               if status:
                   shard = int(status['shard'])
               else:
-                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\\d+)', directory.name)
+                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\d+)', directory.name)
                   if not match:
                       continue
                   shard = int(match.group(1))
@@ -1561,6 +1544,7 @@ jobs:
           CORE_RUN: ${{ inputs.core_run }}
           GENERATION_RUN: ${{ inputs.generation_run }}
           RECOVERY_RUNS: ${{ inputs.recovery_runs }}
+          SPLIT_ROOTS: ${{ inputs.split_roots }}
           REVISION: ${{ inputs.revision }}
           PRIOR_RECOVERY_RUN: ${{ inputs.prior_recovery_run }}
           PRIOR_RECOVERY_ARTIFACT: ${{ inputs.prior_recovery_artifact }}
