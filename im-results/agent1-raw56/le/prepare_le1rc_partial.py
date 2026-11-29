@@ -21,6 +21,8 @@ SOLVED={
   22934: ('1RB0RF_1RC1RB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22934'),
   22926: ('1RB0RF_1RC0RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22926'),
   22936: ('1RB0RF_1RC1RF_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22936'),
+  23040: ('1RB0RD_1RC---_0RD1RF_1LD1LE_1RC0LE_0LA0RA','BB6.Agent4Raw56.LE23040'),
+  23042: ('1RB0RD_1RC---_0RD1RF_1LD1LE_1RC0LE_0RD0RA','BB6.Agent11Raw56.LE23042'),
 }
 
 def main():
@@ -113,7 +115,8 @@ def main():
     p.MOD=MOD
     p.BOUND=BOUND
     maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
-                           unresolved,gen,mods+['Raw56LE22936','Raw56LE22923'])
+                           unresolved,gen,mods+['Raw56LE22936','Raw56LE22923',
+                           'Raw56LE23040','Raw56LE24607','Raw56LE23042Adapter'])
     maker.write()
     n=len(unresolved)
     (gen/'Raw56LE1RCPartialFrontier.lean').write_text(f"""import {MOD}All
@@ -130,7 +133,12 @@ end {NS}
 """)
     manifest=gen/'manifest.json'
     records=json.loads(manifest.read_text())
-    records=[[name, ['RadixBiDFA'] if name in mods else ['Raw56LE1RCTransfer'] if name=='Raw56LE22936' else ['Raw56LE22934'] if name=='Raw56LE22923' else imports] for name,imports in records]
+    records=[[name, ['RadixBiDFA'] if name in mods else
+              ['Raw56LE1RCTransfer'] if name=='Raw56LE22936' else
+              ['Raw56LE22934'] if name=='Raw56LE22923' else
+              ['Raw56LEStutter'] if name in ('Raw56LE23040','Raw56LE24607') else
+              ['Raw56LE24607'] if name=='Raw56LE23042Adapter' else imports]
+             for name,imports in records]
     records.append(['Raw56LE1RCPartialFrontier',[MOD+'All']])
     manifest.write_text(json.dumps(records,indent=2)+'\n')
 
