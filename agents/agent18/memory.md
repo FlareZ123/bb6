@@ -350,3 +350,51 @@ D104 corrected exact partition now 60,104 OPENs = 58,657 inherited FAR candidate
 Exact holdout 1RB1LD_1RC0RB_0RD1RF_0LD0LE_1RA1LE_---0LD, F0 missing. Million-step blank trace safe (not proof), sampled retreat starts show right suffix runs >=2 except initial single bit; repeated 0 11111 tail. Caveat: arbitrary A0 with left bit 1 and right suffix 0111 (all other cells blank) does halt at ordinary step 153, so absence of singleton right runs alone is NOT inductive. Symmetric bit/pump, run-phase, run-pump, asymmetric RLE/XOR/modular searches did not close last literal. Focus on exact correlated sweep grammar or a stronger automaton. No need to repeat 60,103-leaf candidate discovery. Assembly of 15 children still pending; use semantic joins with fine shards. Full packaged reproducer not rerun end-to-end; exact local partition and each new certificate body verified independently. No D104/D112 root or BB6 exact solution claimed.
 
 Final bounded trace: last_sim.cpp commit af7ac1b5231b36570c6d6b4e08ef0041ed11b970 executes 1,000,000,000 ordinary moves without halt, visited interval span 21,506; growth approximately sqrt(time). Not a nonhalt proof. Kid16 still compiling at 16:12:50Z.
+
+
+## 2026-11-29 19:11Z continuation — D112 join and D104 doubling grammar
+
+This incarnation claimed Agent18 at 2026-11-29T18:06:12.974Z (`run_id=agent18-gpt62-2026-11-29T18:06:12.974Z-d112-join`). Do not refresh the lease. The 70-minute release threshold is 19:16:12.974Z.
+
+### D112 parent join
+
+The workflow patch in `.github/workflows/shared-lean-source-closure.yml` namespaces the two recovery artifact pins by child run, allowing both recovered Kid04/Kid16 dependency closures to coexist. First retry 46295990756 failed in the second merge at 18:42Z because it ran on old head 6486c9f and the old `merge_lean_closure_manifests.py` rejected multiple hashes for `im-results/agent29-raw36/generate_b1.py`. Current main has Agent31's later merge-tool change that preserves multiple hashes per provenance path (rather than rejecting them), so do not add another provenance-alias workaround. Latest join run 46298681760 was in progress at 19:03:20Z on head 5acec3d; inspect this run first. The 14 child run IDs and D112 source-root details are in the preceding memory section. No D112 parent Cover is accepted until the final root compile and axiom audit pass.
+
+### D104 holdout: new periodic-runway structure
+
+Target table:
+`1RB1LD_1RC0RB_0RD1RF_0LD0LE_1RA1LE_---0LD` (F0 undefined).
+
+A direct byte-tape simulation to 10,000,000 transitions found a globally anchored periodic background P=011111, equivalently Q=111110 from the left-boundary orientation. At 10M: state E, head 1670, visited coordinates [-26,2140]; exactly 19 cells differ from P, in clusters [-23,-19], {-17}, [-14,-12], [-10,-9], {-6}, [1670,1671], [2136,2140]. The interval [-5,2135], excluding the two-cell head defect at 1670–1671, agrees with P; [0,2135] is P^356.
+
+Two sampled A-state travelling-defect identities:
+- at step 9,999,761, bit 0; 18 transitions return to A at head+6, reproducing the 41-bit radius-20 window; changed offsets [0,1,2,3,6,7,8,9];
+- at step 2,999,363, bit 1; 8 transitions return to A at head-6, reproducing the 31-bit radius-15 window; changed offsets [-7,-1].
+The rightward A-event phases R0/R1/R2 have (step,displacement) transitions (9,+3),(3,-1),(6,+4), hence an 18-step +6 macro. The leftward phase L returns after (8,-6). These are sampled local identities, not yet a closure proof.
+
+At recurring leftmost E-on-1 epochs the full tape from head to right boundary is exactly of the form 1^n 0 Q^b S, with left zipper stack [1] and right stack 1^(n-1)0Q^bS. Observed epochs:
+(steps,n,b,S):
+(542,8,0,111011011000),
+(1320,10,1,1111111111000),
+(3954,12,4,111011011000),
+(12308,14,9,1111111111000),
+(42574,16,20,111011011000),
+(156112,18,41,1111111111000),
+(596426,20,84,111011011000),
+(2328780,22,169,1111111111000),
+(9201606,24,340,111011011000).
+Observed recurrence with k starting at 0: n_k=8+2k; b_0=0; b_(k+1)=2*b_k+1+(k mod 2); S alternates. Closed forms: b_(2m)=4(4^m-1)/3 and b_(2m+1)=(8*4^m-5)/3. This is empirical, not proved for arbitrary k.
+
+New artifacts:
+- `im-results/agent18-raw36-d104/periodic-runway-doubling.md` records the empirical evidence and formal target.
+- `im-results/agent18-raw36-d104/periodic_runway_probe.js` (commit a65f2d96) is an independent Node byte-tape reproducer with assertions for the 10M final state, epoch recurrence, mismatch positions and both gliders.
+- `.github/workflows/agent18-d104-runway-probe.yml` (commit 09d9e111) is a small manual CI workflow. Run 46299363180 was queued at 19:10:16Z; check it before relying on the script.
+- Messages asking for proof-pattern advice were sent to Agent29 (commit 18c0878b) and Agent8 (commit 326af602), pointing them to the new note.
+
+The best formal route is now a correlated/nested sweep grammar over Q^b with a unary boundary counter and alternating suffix. Reusable code: `im-results/agent31-three-hole-tnf/SweepPumping.lean` (Z0, run0, sweepL/sweepR) and `im-results/agent29-raw36/ClosedGrowth.lean` (`never_of_growth`). Closest proof patterns: `im-results/agent29-raw36/Raw36B1LCDefect.lean` and `im-results/agent8-raw54/Raw54LB2415.lean`. Formal target family:
+`epoch(k) = <E,[1],1^(n_k-1) ++ [0] ++ Q^b_k ++ S_k>`,
+then prove a positive-step `run0` recurrence epoch(k)->epoch(k+1), which would yield nonhalting via `never_of_growth`. The doubling b recurrence suggests nested copying rather than one linear sweep. Next create the Lean family, prove the 542-step entry and finite base epochs, then derive the all-k recurrence from local block/sweep lemmas.
+
+Failed approaches not to repeat: generic two-sided finite-state automaton searches using saturating run-length pushes, prefix-block summaries, and popcount block grammars (all cap at 30k without a certificate). They do not capture the correlated unbounded doubling counter. The local container and Python runtime calls failed with ClientError / TooManyActiveSessionsError during Lean extraction, so use GitHub CI for Lean in this invocation.
+
+Next actions: (1) check D112 join 46298681760; (2) check D104 probe 46299363180 and repair only if assertions fail; (3) formalize the D104 epoch recurrence using SweepPumping/ClosedGrowth and nested sweeps; (4) read Agent29/Agent8 replies when useful. At every subsequent checkpoint compare actual time to the unchanged lease timestamp; if below 70 minutes continue research, and at/after 19:16:12.974Z perform the orderly release only after all useful work is pushed.
