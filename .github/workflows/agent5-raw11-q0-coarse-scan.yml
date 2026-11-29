@@ -59,7 +59,7 @@ on:
         type: string
         default: '2'
       compile_timeout:
-        description: Compile deadline seconds; recover-batches allows 30-150, recover-join aggregate allows 30-600
+        description: Compile deadline seconds; per-root recover-batches and aggregate recover-join allow 30-600
         type: string
         default: '120'
       split_roots:
@@ -949,7 +949,7 @@ jobs:
     needs: recover-plan
     if: inputs.mode == 'recover-batches'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -1062,7 +1062,7 @@ jobs:
           ROOTS=()
           for mod in "${MODS[@]}"; do ROOTS+=("$GEN/$mod.lean"); done
           COMPILE_TIMEOUT="${COMPILE_TIMEOUT:-120}"
-          if [ "$COMPILE_TIMEOUT" -lt 30 ] || [ "$COMPILE_TIMEOUT" -gt 150 ]; then echo 'compile_timeout must be 30..150 seconds' >&2; exit 2; fi
+          if [ "$COMPILE_TIMEOUT" -lt 30 ] || [ "$COMPILE_TIMEOUT" -gt 600 ]; then echo 'compile_timeout must be 30..600 seconds' >&2; exit 2; fi
           mkdir -p /tmp/coarse-recovery
           if [ -f "$GEN/split-plan.json" ]; then
             cp "$GEN/split-plan.json" /tmp/coarse-recovery/
