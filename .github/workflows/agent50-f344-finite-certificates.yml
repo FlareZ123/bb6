@@ -690,10 +690,29 @@ jobs:
             /tmp/a50-f344/audit.log
             /tmp/a50-f344/graft-manifest.json
             /tmp/a50-f344/graft-audit.log
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/Phase0Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/BlankPhase0.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
+            im-results/agent50-f344-block-transducer/Phase1Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge0Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge0*.lean
+            im-results/agent50-f344-block-transducer/Phase2Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge1Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge1*.lean
+            im-results/agent50-f344-block-transducer/Phase3Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge2Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge2*.lean
+            im-results/agent50-f344-block-transducer/BlankPhase2.lean
+            im-results/agent50-f344-block-transducer/BlankPhase3.lean
+            im-results/agent50-f344-block-transducer/HierPump*.lean
+            im-results/agent50-f344-block-transducer/HierPumpEndpoint.lean
+            im-results/agent50-f344-block-transducer/HierPumpGrowth.lean
+            im-results/agent50-f344-block-transducer/HierPumpAccepted.lean
+            im-results/agent50-f344-block-transducer/PumpWitness.lean
+            im-results/agent50-f344-block-transducer/HierEntryPumpW8192*.lean
             im-results/agent50-f344-block-transducer/F344Entry.lean
             im-results/agent50-f344-block-transducer/F344RootedGraftAccepted.lean
-            im-results/agent50-f344-block-transducer/BlankPhase3.lean
-            im-results/agent50-f344-block-transducer/BlankPhase2.lean
-            im-results/agent50-f344-block-transducer/HierEntryPumpW8192*.lean
           retention-days: 60
           if-no-files-found: warn
