@@ -222,8 +222,8 @@ jobs:
           target=BB6Coverage.Agent41F421.Compressed.blankFirstInterval
           root=im-results/agent41-f421/F421PendingSource.lean
           if [[ "${{ inputs.task }}" == "f421-crossing-proof" ]]; then
-            target=BB6Coverage.Agent41F421.Compressed.blankPostSecondaryO
-            root=im-results/agent41-f421/F421BulkOSeed.lean
+            target=BB6Coverage.Agent41F421.Compressed.blankTertiaryZero
+            root=im-results/agent41-f421/F421TertiaryBlankZero.lean
           fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
