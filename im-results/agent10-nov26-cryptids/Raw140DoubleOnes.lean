@@ -146,7 +146,10 @@ theorem drain (k a b n : Nat) (s : Tail) (X : List Sym) :
     have h0 := advance a b n s (U 5 k ++ X)
     have h1 := ih (a+1) (n+extra s) (rho s)
     have h0' : Reach base (K (k+1) a b n s X) (K k (a+1) b (n+extra s) (rho s) X) := by
-      simpa only [K,U,List.replicate_succ,List.replicate_zero,List.cons_append,List.nil_append] using h0
+      have hnil : U 5 0 = [] := rfl
+      have hone : U 5 1 = [S 5] := rfl
+      simp only [K,hnil,hone,List.nil_append,List.cons_append] at h0
+      simpa only [K,U,List.replicate_succ,List.cons_append] using h0
     simpa only [iterate,show a+1+k=a+(k+1) by omega] using Reach.trans h0' h1
 
 #print axioms collect
