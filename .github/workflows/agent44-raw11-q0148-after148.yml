@@ -142,7 +142,7 @@ jobs:
           path: /tmp/extra29-consumer
 
       - name: Download accepted Extra66 complete parent
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -162,7 +162,7 @@ jobs:
           path: /tmp/extra61
 
       - name: Download accepted Extra69 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -172,7 +172,7 @@ jobs:
           path: /tmp/extra69
 
       - name: Download accepted Extra55 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -182,7 +182,7 @@ jobs:
           path: /tmp/extra55
 
       - name: Download accepted Extra68 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -192,7 +192,7 @@ jobs:
           path: /tmp/extra68
 
       - name: Download accepted Extra77 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -202,7 +202,7 @@ jobs:
           path: /tmp/extra77
 
       - name: Download accepted Extra79 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
