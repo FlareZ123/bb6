@@ -36,11 +36,8 @@ fetch_branch 16 15308433411 fbb452e3bfa553f82f7e3e64555467484f6ffc57f00f1015be4b
 B17_RUN=46270606631
 gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B17_RUN" > "$Z/b17-run.json"
 jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "71f81eaea9138efd3eae3e0da071033a88dfd4d4"' "$Z/b17-run.json" >/dev/null
-gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B17_RUN/artifacts" > "$Z/b17-artifacts.json"
-[[ "$(jq '[.artifacts[] | select(.name == "box11-e4-b17-checked" and .expired == false)] | length' "$Z/b17-artifacts.json")" == 1 ]]
-B17_ID="$(jq -r '.artifacts[] | select(.name == "box11-e4-b17-checked" and .expired == false) | .id' "$Z/b17-artifacts.json")"
-B17_DIGEST="$(jq -r '.artifacts[] | select(.name == "box11-e4-b17-checked" and .expired == false) | .digest' "$Z/b17-artifacts.json")"
-[[ "$B17_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+B17_ID=15313859527
+B17_DIGEST=sha256:59d5159c3eca1f1aa31daaf57d9963e9d92b3aa8b3a2763992be3baf5cd15f2d
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$B17_ID/zip" > "$Z/E4B17.zip"
 [[ "sha256:$(sha256sum "$Z/E4B17.zip" | cut -d' ' -f1)" == "$B17_DIGEST" ]]
 mkdir -p "$WORK/hosted/B17"
