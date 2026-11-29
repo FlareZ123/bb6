@@ -51,8 +51,10 @@ For an affine family ((u,D)=(A n+B,C n+E)), split (n) modulo
 ]
 On each refined family, (u\bmod32) and (D\bmod16) are constant. Thus all guards and all
 five bad clauses are uniform for every remaining parameter value. The F/EF/SF maps preserve
-affine form and their divisibility follows from the corresponding guard. This is the
-finite symbolic procedure implemented in `branch29_parametric_signed_tree.js`.
+affine form and their divisibility follows from the corresponding guard. The checker also
+verifies that every non-bad family remains in the existing Safe region
+(\(u>0,D\ge2,D\ne4\)) for every residual parameter value. This is the finite symbolic
+procedure implemented in `branch29_parametric_signed_tree.js`.
 
 ## Certificate summary
 
