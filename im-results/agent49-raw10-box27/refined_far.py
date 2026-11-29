@@ -1,0 +1,43 @@
+"""Targeted global-factor and depth-residue FAR discoveries.
+
+The descriptors are untrusted heuristics. The same two-sided automaton
+certificate checker validates every returned certificate against its exact row.
+Keeping the successful descriptor per residual avoids repeating broad searches.
+"""
+HINTS = {
+    (8,1,11,17,13,13,14,3,4,22,20,-1): ("f",3,4),
+    (8,24,11,-1,13,13,14,19,4,11,12,20): ("gm",3,3),
+    (8,23,11,-1,13,13,14,19,22,17,4,24): ("r",7,2,3),
+    (8,20,11,8,13,13,14,19,4,21,-1,5): ("gm",3,4),
+    (8,-1,11,24,13,13,14,19,6,17,20,2): ("gm",4,3),
+    (8,20,11,6,13,13,14,19,4,21,-1,5): ("gm",3,4),
+    (8,7,11,18,13,13,14,19,24,1,-1,4): ("f",5,4),
+    (8,24,11,5,13,13,14,19,4,6,20,-1): ("gm",3,3),
+    (8,-1,11,24,13,13,14,19,22,9,4,17): ("f",3,3),
+    (8,24,11,-1,13,13,14,19,22,17,4,24): ("r",7,2,3),
+    (8,-1,11,16,13,13,14,20,21,17,3,23): ("r",2,1,5),
+}
+
+def grams_mod(k,m):
+    mask=(1<<k)-1
+    def push(x,b):
+        a,l=x
+        return (((a<<1)|b)&mask,(l+1)%m if a or l or b else 0)
+    return (0,0),push
+
+def factors(k,m):
+    mask=(1<<k)-1
+    def push(x,b):
+        a,S,l=x
+        n=((a<<1)|b)&mask
+        return n,S|(1<<n),(l+1)%m if a or S!=1 or l or b else 0
+    return (0,1,0),push
+
+def hinted(row,learn,rle):
+    hint=HINTS.get(tuple(row))
+    if hint is None:return None,None
+    kind,*args=hint
+    desc={"gm":grams_mod,"f":factors,"r":rle}[kind](*args)
+    c=learn(row,desc,120000)
+    if c is None:raise RuntimeError(("saved descriptor no longer closes",row,hint))
+    return ("far","hint:"+str(hint)),c
