@@ -7,7 +7,7 @@ rm -rf "$work"
 mkdir -p "$work"
 cd "$work"
 
-for a in route-proof route-block-lean counted-blocks counted-source; do
+for a in route-proof route-block-lean counted-blocks counted-source total-replay; do
   base64 -d "$repo/im-results/agent32-d-route-dag/$a.tar.xz.b64" > "$a.tar.xz"
 done
 cat <<'EOF' | sha256sum -c
@@ -15,8 +15,9 @@ cat <<'EOF' | sha256sum -c
 3b96983829a6da14cbdfd0db93216031d9891227b81467a84f742b3124cc7c3b  route-block-lean.tar.xz
 f789c7348e3b3e0a4a014c475b7d05ed92911c7e9da3ba568ff7bdc6beda9c7c  counted-blocks.tar.xz
 93b8a03168cb877bbc732c34230163433e4ca8f71ad87bd240c6888fd8a7f945  counted-source.tar.xz
+f699312fc82e65161d2084c15d7f8c72b093d006133da9d29a4363510e5b84ba  total-replay.tar.xz
 EOF
-for a in route-proof route-block-lean counted-blocks counted-source; do
+for a in route-proof route-block-lean counted-blocks counted-source total-replay; do
   tar -xJf "$a.tar.xz"
 done
 base64 -d "$repo/im-results/agent31-cryptid-boundary/Boundary.lean.xz.b64" | xz -d > Boundary.lean
@@ -46,4 +47,4 @@ PY
 test -s CountedSource.lean
 test -s DRootTransfer.lean
 test -s RouteMembership.lean
-echo "Prepared D four-root counted-replay source closure in $work"
+echo "Prepared D four-root total/count replay source closure in $work"
