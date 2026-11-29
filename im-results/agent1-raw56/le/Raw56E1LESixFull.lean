@@ -8,6 +8,7 @@ namespace BB6.Agent11Raw56.E1LE
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole BB6.Agent10ZipAudit
 open BB6.Agent48PrefixAudit BB6.Agent47PartialAudit BB6.Agent19CanonicalPartial
 open BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot BB6.Agent31FourHoleRoster
+open BB6.Agent1Raw56E1LE
 
 /-- The next exact E0 sibling is 1LB, inside the seven-member frontier
     remaining after the source-checked 1LF/17557 closure. -/
