@@ -271,7 +271,7 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           out="$work/root-sibling-second-hole"
           mkdir -p "$out"
-          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n')
           test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
           for dep in Raw112ClosedCover FourHoleResidualRoster WeightedTNF CanonicalFrontier RootSiblingFirstHole Canonical38RootSiblingCanonicalRefinement; do
@@ -308,7 +308,7 @@ jobs:
           cp "$canonical/RootSiblingSecondHole.olean" "$out/"
           sha256sum im-results/agent47-rooted-tnf/RootSiblingSecondHole.lean \
             "$canonical/RootSiblingSecondHole.olean" "$out/compile.log" | tee "$out/SHA256SUMS"
-          python3 - <<'PY' "$out/report.json" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$out/lean-version.txt"
+          python3 - "$out/report.json" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$out/lean-version.txt" <<'PY'
           import json, pathlib, sys
           out, revision, run_id, lean_version = sys.argv[1:]
           report = {
@@ -330,7 +330,7 @@ jobs:
             "nominal_subfrontier_mass_delta": "962 * 25^8",
             "exact_BB6_proved": False
           }
-          pathlib.Path(out).write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+          pathlib.Path(out).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
           print(json.dumps(report, indent=2))
           PY
       - name: Source-check Raw55 four-sibling Canonical38 graft
