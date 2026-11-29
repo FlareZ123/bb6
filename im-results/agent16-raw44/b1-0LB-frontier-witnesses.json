@@ -1,0 +1,172 @@
+{
+  "status": "Candidate-only B1=0LB frontier bank derived from Agent38's exact literal registry; all source modules must be checked in the strict parent source closure before any acceptance claim.",
+  "branch": "0LB",
+  "pump": [],
+  "far": [],
+  "deep": [],
+  "counter": [],
+  "cycle": [],
+  "miss": [],
+  "last": [],
+  "external": [
+    [
+      6,
+      "1RB1RE_1RC0LB_0RD0LA_1LD1LB_1LF0RF_---1RA",
+      "Raw44B10LB67",
+      "BB6.Agent38Raw44B10LB67.table false",
+      "BB6.Agent38Raw44B10LB67.never false"
+    ],
+    [
+      7,
+      "1RB1RE_1RC0LB_0RD0LA_1LD1LB_1RE0RF_---1RA",
+      "Raw44B10LB67",
+      "BB6.Agent38Raw44B10LB67.table true",
+      "BB6.Agent38Raw44B10LB67.never true"
+    ],
+    [
+      78,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LA_1RA---",
+      "Raw44B10LB7880",
+      "BB6.Agent38Raw44B10LB7880.table false",
+      "BB6.Agent38Raw44B10LB7880.never false"
+    ],
+    [
+      80,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LB_1RA---",
+      "Raw44B10LB7880",
+      "BB6.Agent38Raw44B10LB7880.table true",
+      "BB6.Agent38Raw44B10LB7880.never true"
+    ],
+    [
+      196,
+      "1RB1LD_1RC0LB_0RD0RE_1LD1LB_---1RA_------",
+      "Raw44B10LB196Family",
+      "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m196",
+      "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m196"
+    ],
+    [
+      173,
+      "1RB0LF_1RC0LB_0RD0RE_1LD1LB_---1RA_---1RD",
+      "Raw44B10LB196Family",
+      "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m173",
+      "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m173"
+    ],
+    [
+      199,
+      "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_---1LB",
+      "Raw44B10LB196Family",
+      "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m199",
+      "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m199"
+    ],
+    [
+      200,
+      "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_---1LC",
+      "Raw44B10LB196Family",
+      "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m200",
+      "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m200"
+    ],
+    [
+      97,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0RC_0LD---",
+      "Raw44B10LB97113",
+      "BB6.Agent38Raw44B10LB97113.table false",
+      "BB6.Agent38Raw44B10LB97113.never false"
+    ],
+    [
+      113,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0RE_0LD---",
+      "Raw44B10LB97113",
+      "BB6.Agent38Raw44B10LB97113.table true",
+      "BB6.Agent38Raw44B10LB97113.never true"
+    ],
+    [
+      197,
+      "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LB0RA",
+      "Raw44B10LB196Extension",
+      "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m197",
+      "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m197"
+    ],
+    [
+      198,
+      "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LC0RA",
+      "Raw44B10LB196Extension",
+      "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m198",
+      "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m198"
+    ],
+    [
+      201,
+      "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_0RD1LF",
+      "Raw44B10LB196Extension",
+      "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m201",
+      "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m201"
+    ],
+    [
+      202,
+      "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1RC1LF",
+      "Raw44B10LB196Extension",
+      "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m202",
+      "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m202"
+    ],
+    [
+      174,
+      "1RB0LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD1RF",
+      "Raw44B10LB196Extension",
+      "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m174",
+      "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m174"
+    ],
+    [
+      77,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LA_1LE1RA",
+      "Raw44B10LB7779",
+      "BB6.Agent38Raw44B10LB7779.table false",
+      "BB6.Agent38Raw44B10LB7779.never false"
+    ],
+    [
+      79,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LB_1LE1RA",
+      "Raw44B10LB7779",
+      "BB6.Agent38Raw44B10LB7779.table true",
+      "BB6.Agent38Raw44B10LB7779.never true"
+    ],
+    [
+      179,
+      "1RB0RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LD0LC",
+      "Raw44B10LB196Lookahead",
+      "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m179",
+      "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m179"
+    ],
+    [
+      180,
+      "1RB0RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LD0RF",
+      "Raw44B10LB196Lookahead",
+      "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m180",
+      "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m180"
+    ],
+    [
+      181,
+      "1RB0RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LD1LD",
+      "Raw44B10LB196Lookahead",
+      "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m181",
+      "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m181"
+    ],
+    [
+      209,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LF1LD",
+      "Raw44B10LB196Lookahead",
+      "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m209",
+      "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m209"
+    ],
+    [
+      127,
+      "1RB---_1RC0LB_0RD0RE_1LD1LB_1RA0RF_0RD0LE",
+      "Raw44B10LB127",
+      "BB6.Agent38Raw44B10LB127.table",
+      "BB6.Agent38Raw44B10LB127.never"
+    ]
+  ],
+  "source_bank": "im-results/agent38-raw43-pair/raw44-agent38-external-candidates.json",
+  "source_bank_sha": "c06fdad1bf87852ce9d1cd2370eb62f3301cf959",
+  "candidate_literal_count": 22,
+  "physical_completion_mass": 20350,
+  "note": "The 22 rows are exact table candidates, not accepted proofs. The strict canonical parent generator must establish that they cover the complete residual leaf set and compile every module."
+}
