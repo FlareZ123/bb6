@@ -55,7 +55,7 @@ jobs:
           mapfile -t canonical_roots < <(find /tmp/canonical37 -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n' | sort -u)
           test "${#canonical_roots[@]}" -eq 1 || { echo "Expected one Canonical37 import root, found ${#canonical_roots[@]}" >&2; exit 1; }
           canonical="${canonical_roots[0]}"
-          test -s "$canonical/Raw47Canonical37ConditionalAfterRaw112.olean"
+          test -s "$canonical/Canonical40Extra57.olean"
           mapfile -t raw58_roots < <(find /tmp/raw58 -type f -name Raw58Exact.olean -printf '%h\n' | sort -u)
           test "${#raw58_roots[@]}" -eq 1 || { echo "Expected one Raw58Exact import root, found ${#raw58_roots[@]}" >&2; exit 1; }
           raw58="${raw58_roots[0]}"
@@ -75,6 +75,8 @@ jobs:
           mkdir -p "$out"
           lean --version | tee "$out/lean-version.txt"
           export LEAN_PATH="$CANONICAL_ROOT:$RAW58_ROOT"
+          lean -j1 -o "$CANONICAL_ROOT/Raw47Canonical37ConditionalAfterRaw112.olean" \
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean 2>&1 | tee "$out/raw47-conditional.log"
           lean -j1 -o "$CANONICAL_ROOT/Raw58Canonical37Membership.olean" \
             im-results/agent28-raw58-canonical37/Raw58Canonical37Membership.lean 2>&1 | tee "$out/membership.log"
           lean -j1 -o "$CANONICAL_ROOT/Raw58Canonical36Conditional.olean" \
