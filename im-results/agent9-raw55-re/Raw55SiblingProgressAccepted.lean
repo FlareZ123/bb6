@@ -109,7 +109,8 @@ theorem siblingMatch_sound (p : PartialMachine)
     (h : siblingMatch p = true) (m : Machine)
     (hm : TNFQuotientCompatible p m) :
     WeightedBound 6766859 m := by
-  rcases of_decide_eq_true h with hRA | h
+  simp only [siblingMatch, decide_eq_true_eq] at h
+  rcases h with hRA | h
   · exact extendsTable_quotientSafe h BB6.Agent9Raw55RAAudit.raParent_root raBound m hm
   · rcases h with hRE | h
     · exact extendsTable_quotientSafe h BB6.Agent9Raw55REAudit.reParent_root reBound m hm
@@ -238,7 +239,7 @@ theorem refined (m : Machine)
     · exact Or.inr ⟨e, List.mem_filter.mpr ⟨he, by simp [hmatch]⟩, hq⟩
 
 theorem residual_mass_identity :
-    241 * 25^5 + 384 * 25^5 = 25^7 := by norm_num
+    241 * 25^5 + 384 * 25^5 = 25^7 := by decide
 
 #print axioms remaining_count
 #print axioms ra_branch_match_count
