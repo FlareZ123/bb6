@@ -61,14 +61,23 @@ theorem word (k : Nat) : rep T (k+1) ++ [false] = [true,true] ++ rep T k ++ [tru
 theorem init (b : Bool) : run0 (table b) 14 ⟨0,[],[]⟩ = some (counter [true] false) := by cases b <;> decide
 
 theorem startCount (b : Bool) (L : List Bool) : run0 (table b) 5 ⟨5,U++L,[]⟩ = some ⟨1,L,[false,false,false]⟩ := by cases b <;> rfl
+
 theorem carryOne (b : Bool) (L R : List Bool) : run0 (table b) 7 ⟨1,V++L,[false,false]++R⟩ = some ⟨1,L,[false,false]++T++R⟩ := by cases b <;> rfl
+
 theorem carryZero (b : Bool) (L R : List Bool) : run0 (table b) 5 ⟨1,U++L,[false,false]++R⟩ = some ⟨1,[false,true]++L,T++R⟩ := by cases b <;> rfl
+
 theorem enterPhase (b : Bool) (L R : List Bool) : run0 (table b) 2 ⟨1,[false,true]++L,[true,true]++R⟩ = some ⟨phase b,[true,false,true,true]++L,R⟩ := by cases b <;> rfl
+
 theorem phaseOne (b : Bool) (L R : List Bool) : run0 (table b) 3 ⟨phase b,[true]++L,T++R⟩ = some ⟨phase b,[true]++U++L,R⟩ := by cases b <;> rfl
+
 theorem phaseFinish (b : Bool) (L : List Bool) : run0 (table b) 2 ⟨phase b,[true]++L,[true,false]⟩ = some ⟨5,U++L,[]⟩ := by cases b <;> rfl
+
 theorem overflow0 (b : Bool) (R : List Bool) : run0 (table b) 5 ⟨1,[],[false,false]++R⟩ = some ⟨1,[],T++R⟩ := by cases b <;> rfl
+
 theorem overflow1 (b : Bool) (R : List Bool) : run0 (table b) 6 ⟨1,[false,true],[false,false]++R⟩ = some ⟨1,[],[false]++T++R⟩ := by cases b <;> rfl
+
 theorem front0 (b : Bool) (R : List Bool) : run0 (table b) 2 ⟨1,[],[true,true]++R⟩ = some ⟨phase b,[true,false,true],R⟩ := by cases b <;> rfl
+
 theorem front1 (b : Bool) (R : List Bool) : run0 (table b) 5 ⟨1,[],[false,true,true]++R⟩ = some ⟨phase b,[true,false,true,true],R⟩ := by cases b <;> rfl
 
 /-- The rightward phase turns triples of ones into zero digits and then returns to F. -/
