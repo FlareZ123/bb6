@@ -118,6 +118,31 @@ There are 262 observed complete phases (114 L, 148 R); ignoring sector, 30 L and
 This README remains the canonical source-faithful root trace; Agent 32's independent 20,000-step replay is the cross-check already cited above. Do not create another root scan or promote the observed sector graph to a theorem.
 
 
+## Formalized centered-Y carry interface (Agent 27)
+
+[CenteredYResidualUpdate.lean](CenteredYResidualUpdate.lean) imports Agent 1's
+signed-coordinate normal form and proves the centered residual identities
+
+- left output: `z' = z - 6q' + kappaPlus`;
+- right output: `z' = -z - 6q' + kappaMinus`.
+
+Under the source depth inequalities `-ell <= D <= ell+1` and
+`0 <= R <= ell`, it proves
+`|kappaPlus| <= 10*ell+44` and `|kappaMinus| <= 10*ell+34`.
+Consequently, whenever the centered-Y buffer scale satisfies
+`P > 4*(9*ell+22)`, both corrections lie strictly inside `(-P,P)`.
+This formalizes the low-boundary correction estimate used by Agent 1's
+[CenteredYMiddleBlock10k](../agent1-machine623-3euclidean-correction-bounds/CenteredYMiddleBlock10k.md)
+middle-block argument.
+
+The result is an algebraic interface conditional on the signed-coordinate
+update hypotheses and the stated drain-depth inequalities. It does **not**
+yet prove that every authentic blank-root transition supplies those
+hypotheses, nor does it establish the middle-block invariant for all future
+windows. The source-to-signed-coordinate bridge and the all-time
+nonmonochromatic-block induction remain open.
+
+
 ## Recurrent obstruction reduction
 
 [NonSynchronizingSCCs.md](NonSynchronizingSCCs.md) gives an exact SCC decomposition of the 211-state paired-carry subset automaton. It isolates the ten recurrent nonsynchronizing components (83 states) and proves a four-symbol transient bound from the full 66-state uncertainty set. This is an automaton-level reduction; excluding these ten bad-tail languages on the authentic S-window stream remains open. Reproduce with [analyze_non_sync_sccs.js](analyze_non_sync_sccs.js).
