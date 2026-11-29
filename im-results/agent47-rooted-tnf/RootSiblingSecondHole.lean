@@ -245,8 +245,8 @@ def secondHoleGrafts : List SecondHoleGraft := [
 theorem secondHoleGrafts_count : secondHoleGrafts.length = 61 := by decide
 
 theorem secondHoleGrafts_pairs :
-    secondHoleGrafts.map (fun g => (g.parent, g.child)) =
-      liveRootParents.flatMap (fun parent =>
+    List.Perm (secondHoleGrafts.map (fun g => (g.parent, g.child)))
+      (liveRootParents.flatMap (fun parent =>
         (canonicalSiblingReplacement parent).map
           (fun e => (parent, e.1.headD (⟨false, false, 0⟩ : Move)))) := by
   decide
@@ -880,10 +880,31 @@ theorem secondHasWitness_sound (parent child grandchild : Move)
 /-- All four A/B rows are assigned and point back into {A,B}. -/
 def twoStateClosed (p : PartialMachine) : Prop :=
   ∀ q : Fin 6, q.val < 2 → ∀ b : Bool,
-    ∃ mv, p (q, b) = some (some mv) ∧ mv.next.val < 2
+    ∃ mv ∈ allMoves, p (q, b) = some (some mv) ∧ mv.next.val < 2
 
 def twoStateClosedCheck (p : PartialMachine) : Bool :=
   decide (twoStateClosed p)
+
+/-- The four residuals whose four A/B transitions close a forward-invariant
+    two-state subsystem. -/
+structure SecondTwoStateBranch where
+  parent : Move
+  child : Move
+  grandchild : Move
+
+def secondTwoStateBranches : List SecondTwoStateBranch := [
+  { parent := ⟨false, false, 0⟩, child := ⟨true, false, 0⟩, grandchild := ⟨false, true, 1⟩ },
+  { parent := ⟨false, false, 0⟩, child := ⟨true, false, 0⟩, grandchild := ⟨true, true, 1⟩ },
+  { parent := ⟨true, false, 0⟩, child := ⟨true, false, 0⟩, grandchild := ⟨true, true, 1⟩ },
+  { parent := ⟨true, false, 0⟩, child := ⟨false, false, 1⟩, grandchild := ⟨false, true, 0⟩ }
+]
+
+theorem secondTwoStateBranches_count : secondTwoStateBranches.length = 4 := by decide
+
+theorem secondTwoStateBranchesOK :
+    secondTwoStateBranches.all (fun b =>
+      twoStateClosedCheck (secondGrandchild b.parent b.child b.grandchild)) = true := by
+  decide
 
 theorem twoStateKnownRunForever (p : PartialMachine) (h : twoStateClosed p) :
     weightedTNFKnownRunForever p := by
@@ -893,7 +914,7 @@ theorem twoStateKnownRunForever (p : PartialMachine) (h : twoStateClosed p) :
     | zero => exact ⟨blank, rfl, by decide⟩
     | succ n ih =>
         rcases ih with ⟨c, hc, hstate⟩
-        obtain ⟨mv, hmv, hnext⟩ := h c.state hstate (c.tape c.head)
+        obtain ⟨mv, _hmvMem, hmv, hnext⟩ := h c.state hstate (c.tape c.head)
         refine ⟨applyMove c mv, ?_, hnext⟩
         simp [knownRun, hc, knownStep, readSlot, hmv]
   intro n
@@ -926,6 +947,23 @@ def rootSiblingChildPath (parent child : Move) (hp : parent ∈ rootLevelMoves) 
 
 def secondCut (g : SecondHoleGraft) : Nat :=
   max (siblingCut g.parent) (g.child.next.val + 1)
+
+def secondCanonicalBranchCount : Nat :=
+  (secondHoleGrafts.map fun g =>
+    (allMoves.filter fun mv => canonicalAddress (secondCut g) [mv]).length).sum
+
+def secondClosedCanonicalBranchCount : Nat :=
+  (secondHoleGrafts.map fun g =>
+    (allMoves.filter fun mv =>
+      secondClosed g.parent g.child mv && canonicalAddress (secondCut g) [mv]).length).sum
+
+theorem secondCanonicalBranchCount_eq : secondCanonicalBranchCount = 984 := by decide
+
+theorem secondClosedCanonicalBranchCount_eq :
+    secondClosedCanonicalBranchCount = 421 := by decide
+
+theorem secondNoncanonicalBranchCount_eq :
+    allMoves.length * secondHoleGrafts.length - secondCanonicalBranchCount = 480 := by decide
 
 theorem rootSiblingChild_support (g : SecondHoleGraft) :
     TNFSupport (rootSiblingChild g.parent g.child) (secondCut g) := by
@@ -1032,6 +1070,11 @@ theorem secondLevelMassDelta :
 #print axioms secondHoleGrafts_pairs
 #print axioms secondWitnessesOK
 #print axioms secondWitnesses_count
+#print axioms secondTwoStateBranchesOK
+#print axioms secondTwoStateBranches_count
+#print axioms secondCanonicalBranchCount_eq
+#print axioms secondClosedCanonicalBranchCount_eq
+#print axioms secondNoncanonicalBranchCount_eq
 #print axioms secondCanonicalLocalSound
 #print axioms secondCanonicalRoster_sound
 #print axioms secondCanonicalReplacementCount
