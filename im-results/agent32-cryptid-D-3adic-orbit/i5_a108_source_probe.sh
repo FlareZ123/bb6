@@ -64,3 +64,7 @@ LEAN
 
 echo "=== evaluating source-certified I5 endpoints against the 108-layer route DAG ==="
 lean "$work/I5D3A108SourceProbe.lean" 2>&1 | tee /tmp/i5-a108-source-probe.log
+
+echo "=== compiling the source-to-blank D3 halting bridge ==="
+lean -o "$work/I5D3A108SourceBridge.olean" \\
+  "$here/I5D3A108SourceBridge.lean" 2>&1 | tee /tmp/i5-a108-source-bridge.log
