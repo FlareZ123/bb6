@@ -8,7 +8,7 @@ The seven-hole Raw55 parent is the exact partial table
 
 `1RB---_1RC---_0RD---_1LD0RE_------_------`.
 
-The source-checked first-query cut has 274 open residuals. `Raw55Progress` removes the three exact sweep cylinders, leaving 271 residual tables. The new combined module also asks Lean to verify explicitly that all 271 post-sweep tables have five holes (`all_progress_residuals_five_hole`); this extra mass-basis check was added after the first combined CI dispatch and awaits a rerun. The common target bound is the exact champion threshold 6,766,859.
+The source-checked first-query cut has 274 open residuals; the committed `Raw55-open.txt` list contains exactly 274 rows and every row has five undefined transition slots. The three exact sweep cylinders are present in that list and `Raw55Progress` removes them, leaving 271 five-hole residual tables. The new combined module additionally proves this fact inside Lean via `all_progress_residuals_five_hole`; the updated source gate is still pending. The common target bound is the exact champion threshold 6,766,859.
 
 ## Four independently source-accepted E1 branch Covers
 
