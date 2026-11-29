@@ -1,0 +1,65 @@
+name: Agent16 Raw44 scanner certificate audit
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: JSON list of scanner leaf IDs
+        type: string
+        default: '[234,271,612,619]'
+        required: true
+permissions:
+  contents: read
+jobs:
+  scanner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(inputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact original dependency chain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/scan-proof
+          export LEAN_PATH=/tmp/scan-proof
+          cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/scan-proof/
+          cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/scan-proof/
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/scan-proof/
+          cp im-results/agent35-raw44-b10lb/{ScanInvariant,ScanRules}.lean /tmp/scan-proof/
+          cd /tmp/scan-proof
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping ScanInvariant ScanRules; do
+            lean -o "$m.olean" "$m.lean"
+          done
+      - name: Generate and audit exact leaf certificate
+        shell: bash
+        env:
+          LEAF: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=/tmp/scan-proof
+          python im-results/agent16-raw44/generate_scanner_proofs.py "$LEAF" > "/tmp/scan-proof/Raw44Scan$LEAF.lean"
+          cd /tmp/scan-proof
+          lean -o "Raw44Scan$LEAF.olean" "Raw44Scan$LEAF.lean" 2>&1 | tee "Raw44Scan$LEAF.log"
+          python - "$LEAF" <<'PY'
+          import re,sys
+          i=sys.argv[1]
+          s=open(f'Raw44Scan{i}.log').read()
+          m=re.search(r"'BB6Coverage\.Agent16\.Raw44Scan"+i+r"\.never' depends on axioms: \[(.*?)\]",s,re.S)
+          assert m, s
+          axioms={v.strip() for v in m[1].split(',') if v.strip()}
+          assert axioms <= {'propext','Quot.sound','Classical.choice'}, axioms
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw44-scanner-${{ matrix.id }}
+          path: |
+            /tmp/scan-proof/Raw44Scan*.lean
+            /tmp/scan-proof/Raw44Scan*.olean
+            /tmp/scan-proof/Raw44Scan*.log
