@@ -171,8 +171,39 @@ def main():
         "  · simp [h, kids_checked mv h]\n"
         "  · simp [h]\n"
         "def frontier := residuals parent " + str(cfg["cut"]) + " parentCut\n"
-        f"theorem frontier_count : frontier.length = {count(root)} := by decide\n"
-        f"theorem frontier_mass : openMass {cfg['holes']} {cfg['cut']} parentCut = {mass(root,cfg['holes'],cfg['cut'])} := by decide\n"
+    )
+    if cfg.get("compositional_partial_summary") and count(root) > 0:
+        count_names = ", ".join(f"count{i:02}" for i in valid)
+        mass_names = ", ".join(f"mass{i:02}" for i in valid)
+        source += (
+            "theorem residuals_split_summary (p : PartialMachine) (cut n : Nat) (s : Slot) (kids : Move → Cut) :\n"
+            "    residuals p cut (.split n s kids) =\n"
+            "      (moves.filter (fun mv => decide (mv.next.val ≤ cut))).flatMap (fun mv =>\n"
+            "        (residuals (refine p s (some mv)) (nextCut cut mv) (kids mv)).map\n"
+            "          (fun e => (mv :: e.1,e.2))) := by rfl\n"
+            "theorem openMass_split_summary (holes cut n : Nat) (s : Slot) (kids : Move → Cut) :\n"
+            "    openMass holes cut (.split n s kids) =\n"
+            "      (moves.filter (fun mv => decide (mv.next.val ≤ cut))).foldl\n"
+            "        (fun acc mv => acc + (if mv.next.val = cut then 6-cut else 1) *\n"
+            "          openMass (holes-1) (nextCut cut mv) (kids mv)) 0 := by rfl\n"
+            f"theorem frontier_count : frontier.length = {count(root)} := by\n"
+            "  unfold frontier parentCut\n"
+            "  rw [residuals_split_summary]\n"
+            "  simp only [List.length_flatMap, List.length_map]\n"
+            f"  simp [moves, kids, byCutMove, {count_names}]\n"
+            "  norm_num\n"
+            f"theorem frontier_mass : openMass {cfg['holes']} {cfg['cut']} parentCut = {mass(root,cfg['holes'],cfg['cut'])} := by\n"
+            "  unfold parentCut\n"
+            "  rw [openMass_split_summary]\n"
+            f"  simp [moves, kids, byCutMove, nextCut, {mass_names}]\n"
+            "  norm_num\n"
+        )
+    else:
+        source += (
+            f"theorem frontier_count : frontier.length = {count(root)} := by decide\n"
+            f"theorem frontier_mass : openMass {cfg['holes']} {cfg['cut']} parentCut = {mass(root,cfg['holes'],cfg['cut'])} := by decide\n"
+        )
+    source += (
         f"theorem parent_refinement (T : Nat) (hT : {B} ≤ T)\n"
         "    (hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound T m)\n"
         "    (m : Machine) (hm : compatible parent m) : WeightedBound T m := by\n"
