@@ -6,7 +6,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or D0=1RF exact parent aggregation'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, rf1_regions, rf1_aggregate]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, rf1_regions, rf1_aggregate, rf1_commit]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -502,7 +502,7 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Consume seven authenticated child Covers
+      - name: Consume eight authenticated child Covers
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -737,9 +737,16 @@ jobs:
           git switch -c agent3-rf1-aggregate
           git add im-results/agent3-raw139-e1-zeroRD/D0RF1Aggregate.lean
           git commit -m "Agent 3: source-accept D0=1RF parent Cover"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "PUSHED source-accepted D0=1RF parent theorem"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -754,3 +761,92 @@ jobs:
             /tmp/rf1-artifacts/receipts.json
           if-no-files-found: ignore
           retention-days: 30
+
+  source-rf1-commit:
+    if: inputs.mode == 'rf1_commit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46283298504'
+          name: raw139-d0-oneRF-parent-source
+          path: /tmp/rf1-accepted
+      - name: Verify the compiled parent artifact and source before committing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/FlareZ123/bb6/actions/runs/46283298504 > /tmp/rf1-run.json
+          gh api "repos/FlareZ123/bb6/actions/runs/46283298504/jobs?per_page=100" > /tmp/rf1-jobs.json
+          gh api "repos/FlareZ123/bb6/actions/runs/46283298504/artifacts?per_page=100" > /tmp/rf1-artifacts-api.json
+          python3 - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+
+          def sha(p):
+              return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+          run=json.loads(Path("/tmp/rf1-run.json").read_text())
+          assert run["id"]==46283298504
+          jobs=json.loads(Path("/tmp/rf1-jobs.json").read_text())["jobs"]
+          job=next(j for j in jobs if j["name"]=="source-rf1-aggregate")
+          step=next(s for s in job["steps"] if s["name"]=="Compile and audit the complete D0=1RF parent Cover")
+          assert step["conclusion"]=="success",step
+          artifacts=json.loads(Path("/tmp/rf1-artifacts-api.json").read_text())["artifacts"]
+          artifact=next(a for a in artifacts if a["id"]==15318953019)
+          assert artifact["name"]=="raw139-d0-oneRF-parent-source",artifact
+          assert artifact["digest"].split(":")[-1]=="cbf68e8310e69c8f3c72385314a268fcd3dd5e614daa2f0a8f2ae0171842ccb",artifact
+
+          root=Path("/tmp/rf1-accepted")
+          source=root/"rf1-generated/D0RF1Aggregate.lean"
+          manifest_path=root/"rf1-parent/manifest.json"
+          log_path=root/"rf1-parent/compile.log"
+          manifest=json.loads(manifest_path.read_text())
+          name="BB6.Agent3D0RF1Aggregate.parent_cover"
+          assert manifest["claim"]["theorem"]==name
+          assert json.loads(manifest["claim"]["parent_table"])==[7,24,11,24,14,24,23,16,24,13,24,24]
+          assert manifest["claim"]["weighted_bound"]==8543
+          assert manifest["workflow"]["run_id"]=="46283298504"
+          assert manifest["workflow"]["workflow_head_sha"]==run["head_sha"]
+          row=next(m for m in manifest["modules"] if m["module"]=="D0RF1Aggregate")
+          assert sha(source)==row["source_sha256"],(sha(source),row["source_sha256"])
+          objects=list((root/"rf1-parent/compiled").rglob(Path(row["olean_path"]).name))
+          assert any(sha(p)==row["olean_sha256"] for p in objects),(row["olean_path"],objects)
+          log=log_path.read_text()
+          assert f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" in log
+          print("VERIFIED source-accepted",name,"weighted bound 8543")
+          PY
+      - name: Commit the verified parent theorem with concurrent-push retry
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 3"
+          git config user.email "agent3@users.noreply.github.com"
+          git switch -c agent3-rf1-aggregate-commit
+          git fetch origin main
+          git rebase origin/main
+          TARGET=im-results/agent3-raw139-e1-zeroRD/D0RF1Aggregate.lean
+          if git cat-file -e "origin/main:$TARGET" 2>/dev/null; then
+            git show "origin/main:$TARGET" > /tmp/rf1-main-existing.lean
+            if cmp -s /tmp/rf1-main-existing.lean /tmp/rf1-accepted/rf1-generated/D0RF1Aggregate.lean; then
+              echo "Exact accepted source is already on main"
+              exit 0
+            fi
+            echo "A different D0RF1Aggregate source is already on main"
+            exit 1
+          fi
+          cp /tmp/rf1-accepted/rf1-generated/D0RF1Aggregate.lean "$TARGET"
+          git add "$TARGET"
+          git commit -m "Agent 3: source-accept D0=1RF parent Cover"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "PUSHED source-accepted D0=1RF parent theorem"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
