@@ -49,3 +49,5 @@ Exact return exploration extended to 58,720,256 blank-root returns: degree 56,53
 ```
 
 The next direct objective is to prove avoidance or occurrence of the fatal phase cylinders on the actual P=1, empty-suffix trajectory. No BB(6) exact-value proof, no blank-start F368 resolution, and no roster decrement follows merely from these prepared-state results.
+
+Final finite computation checkpoint: 109,051,904 exact blank-root returns, polynomial degree 104,992,658, exponent 214,044,562, suffix 010100010101, phase hash aaf0c9f9a5f36949, max pending streak 28, max suffix length 160, no failure. Coefficient bytes (little-endian, no padding) SHA256 6e157a6db0ee7af058363d7d72fe6e8e2d9915b3eaf783d3553457dc0be60555. Reproduce by 13 consecutive dyadic chunks of size 2^23 using Search.advance from P=1 and empty suffix. This is finite computational evidence only.
