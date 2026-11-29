@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 from itertools import product
-import gzip, hashlib, json, subprocess, sys, tempfile
+import base64, gzip, hashlib, json, subprocess, sys, tempfile
 
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
@@ -13,6 +13,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
         else json.loads((ROOT/"lf_more_subparents.json").read_text())[TAG] if TAG in ("LF0LC","LF1LC","LF0RF","LF1RD")
+        else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_extra.json.gz.b64").read_text())))[TAG] if TAG in ("LF0LF","LF0RB","LF0RC","LF1LE","LF1LF","LF1RB","LF1RC","LF1RF")
         else json.loads((ROOT/"siblings.json").read_text())[TAG])
 OUT = ROOT / ("generated-"+TAG.lower())
 OUT.mkdir(exist_ok=True)
@@ -173,7 +174,7 @@ def generate():
             assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
             mod=f"{PREFIX}NGram{i}"
             namespace=NS+f"NGram{i}"
-            if TAG in ("LA","RB1") and count >= 3000:
+            if (TAG in ("LA","RB1") or F0 is not None) and count >= 3000:
                 # Large state sets are kernel-checked one state/symbol row at a time.
                 data_mod, data_ns = mod+"Data", namespace+"Data"
                 data = emit_ngram(str(i),rows[i],proof).split(f"\ntheorem ok{i} :",1)[0]
@@ -241,7 +242,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         # Exact long last-hole runs must not be reduced inside a monolithic
         # prefixCheck. Preserve the audit tree and split only their ancestors.
         long_lasts = {int(key): (steps, s) for key, (_, steps, s)
-                      in SPEC["late"].items() if TAG in ("LB","RB1") and steps >= 10000}
+                      in SPEC["late"].items() if (TAG in ("LB","RB1") or F0 is not None) and steps >= 10000}
         long_nodes = set()
         def inspect(t):
             tag=t[0];stats[tag]+=1
