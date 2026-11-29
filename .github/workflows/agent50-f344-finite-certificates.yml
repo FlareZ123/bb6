@@ -1324,6 +1324,7 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
           lean --version
       - name: Restore source-accepted Raw133 semantic closure
         uses: actions/download-artifact@v4
@@ -1356,11 +1357,13 @@ jobs:
         run: |
           set -euo pipefail
           root=/tmp/a34-f344-parent
-          mkdir -p "$root/tools" "$root/e1" "$root/f0data" "$root/f0"
+          mkdir -p "$root/tools" "$root/e1" "$root/f0data" "$root/f0" "$root/f1lf" "$root/f1lfdata" "$root/f1le" "$root/f1ledata"
           tool_script="$(find "$root/inputs/rfle" -type f -name emit_packed132.py -print -quit)"
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
-          test -f "$root/tools/discover"
+          discover_bin="$(find "$root/inputs/rfle" -type f -name discover -print -quit)"
+          test -n "$discover_bin"
+          cp "$discover_bin" "$root/tools/discover"
           chmod +x "$root/tools/discover"
           python3 im-results/agent34-f344-e1/generate.py "$root/e1"
           cp im-results/agent34-f344-e1/run.tsv "$root/e1/run.tsv"
@@ -1370,6 +1373,10 @@ jobs:
           python3 im-results/agent34-f344-e1/finish.py "$root/e1" "$root/tools"
           python3 im-results/agent34-f344-f0/discover.py "$root/f0data" "$root/tools"
           python3 im-results/agent34-f344-f0/emit.py "$root/f0" "$root/f0data" "$root/tools"
+          python3 im-results/agent34-f344-f1lf/discover.py "$root/f1lfdata" "$root/tools"
+          python3 im-results/agent34-f344-f1lf/emit.py "$root/f1lf" "$root/f1lfdata" "$root/tools"
+          cp im-results/agent34-f344-f1lf/F1LF140.lean "$root/f1lf/F1LF140.lean"
+          python3 im-results/agent34-f344-f1le/build.py "$root/f1le" "$root/f1ledata" "$root/tools"
       - name: Merge the two accepted F344 source closures
         run: |
           set -euo pipefail
@@ -1379,11 +1386,13 @@ jobs:
         run: |
           set -euo pipefail
           root=/tmp/a34-f344-parent
-          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 --source-root "$root/inputs/raw133" --source-root "$root/e1" --source-root "$root/f0" --source-root "$root/inputs/f344/entry" --source-root "$root/inputs/f344/deep" --precompiled-manifest "$root/f344-merged-manifest.json" --precompiled-dir "$root/f344-merged" --manifest "$root/manifest.json" --label f344-agent34-e1-f0-parent --theorem BB6.Agent34F344ParentIntegration.p5_bound --parent-table '1RB0RC_0LA---_1LD---_1LE---_1RF------0RF' --weighted-bound 7014 --artifact-name f344-agent34-parent-closure --provenance-input im-results/agent34-f344-e1/generate.py --provenance-input im-results/agent34-f344-e1/finish.py --provenance-input im-results/agent34-f344-e1/run.tsv --provenance-input im-results/agent34-f344-f0/discover.py --provenance-input im-results/agent34-f344-f0/emit.py --provenance-input im-results/agent34-f344-f0/phase_dfa.py --provenance-input im-results/agent34-f344-f0/F0Base4.lean --provenance-input im-results/agent34-f344-f0/F0CutBase.lean --provenance-input im-results/agent34-f344-e1/F344ParentBridge.lean --provenance-input im-results/agent39-f344-rooted-graft/F344RootedGraft.lean --provenance-input im-results/agent50-f344-block-transducer/F344RootedGraftExtension.lean --provenance-input "$root/e1/e1.json" --provenance-input "$root/e1/ngram.tsv" --provenance-input "$root/f0data/input.tsv" --provenance-input "$root/f0data/simple.tsv" --provenance-input "$root/f0data/unknown.tsv" --provenance-input "$root/f0data/ngram.tsv" --provenance-input "$root/f0data/run.tsv" --provenance-input "$root/f0data/extended.tsv" --provenance-input "$root/f0data/phase.tsv" --provenance-input "$root/tools/discover" --provenance-input "$root/tools/ngram" im-results/agent34-f344-e1/F344ParentBridge.lean 2>&1 | tee "$root/audit.log"
-          for theorem in p7_table_eq_e1 p7_bound_as_e1 p5_bound p5_table_eq_f344 f344_p5_weighted raw0F344ParentResiduals_count raw0F344ParentFrontier_sound; do
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 --source-root "$root/inputs/raw133" --source-root "$root/e1" --source-root "$root/f0" --source-root "$root/f1lf" --source-root "$root/f1le" --source-root "$root/inputs/f344/entry" --source-root "$root/inputs/f344/deep" --precompiled-manifest "$root/f344-merged-manifest.json" --precompiled-dir "$root/f344-merged" --manifest "$root/manifest.json" --label f344-agent34-e1-f0-parent --theorem BB6.Agent34F344ParentIntegration.p5_bound --parent-table '1RB0RC_0LA---_1LD---_1LE---_1RF------0RF' --weighted-bound 7014 --artifact-name f344-agent34-parent-closure --provenance-input im-results/agent34-f344-e1/generate.py --provenance-input im-results/agent34-f344-e1/finish.py --provenance-input im-results/agent34-f344-e1/run.tsv --provenance-input im-results/agent34-f344-f0/discover.py --provenance-input im-results/agent34-f344-f0/emit.py --provenance-input im-results/agent34-f344-f0/phase_dfa.py --provenance-input im-results/agent34-f344-f0/F0Base4.lean --provenance-input im-results/agent34-f344-f0/F0CutBase.lean --provenance-input im-results/agent34-f344-e1/F344ParentBridge.lean --provenance-input im-results/agent34-f344-f1lf/discover.py --provenance-input im-results/agent34-f344-f1lf/emit.py --provenance-input im-results/agent34-f344-f1lf/F1LF140.lean --provenance-input im-results/agent34-f344-f1le/build.py --provenance-input im-results/agent34-f344-f1le/F1LE410.lean --provenance-input im-results/agent45-raw0-far/RootZeroFARPaths.lean --provenance-input im-results/agent39-f344-rooted-graft/F344RootedGraft.lean --provenance-input im-results/agent50-f344-block-transducer/F344RootedGraftExtension.lean --provenance-input "$root/e1/e1.json" --provenance-input "$root/e1/ngram.tsv" --provenance-input "$root/f0data/input.tsv" --provenance-input "$root/f0data/simple.tsv" --provenance-input "$root/f0data/unknown.tsv" --provenance-input "$root/f0data/ngram.tsv" --provenance-input "$root/f0data/run.tsv" --provenance-input "$root/f0data/extended.tsv" --provenance-input "$root/f0data/phase.tsv" --provenance-input "$root/f1lfdata/0LF.tsv" --provenance-input "$root/f1lfdata/unknown.tsv" --provenance-input "$root/f1lfdata/ngram.tsv" --provenance-input "$root/f1lfdata/run.tsv" --provenance-input "$root/f1ledata/0LE.tsv" --provenance-input "$root/f1ledata/unknown.tsv" --provenance-input "$root/f1ledata/ngram.tsv" --provenance-input "$root/f1ledata/run.tsv" --provenance-input "$root/tools/discover" --provenance-input "$root/tools/ngram" im-results/agent34-f344-e1/F344ParentBridge.lean 2>&1 | tee "$root/audit.log"
+          for theorem in p7_table_eq_e1 p7_bound_as_e1 p5_bound p5_table_eq_f344 f344_p5_weighted f344_f1lf_table_eq f344_f1le_table_eq f344_f1lf_weighted f344_f1le_weighted raw0F344ParentResiduals_count raw0F344ParentFrontier_sound; do
             python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent34F344ParentIntegration.$theorem"
           done
           python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent34F344E1.Join.p6_bound
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent34F344F1.F1LF.closed
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent34F344F1.LE.F1LE.closed
           for theorem in p5_bound p5_of_p7; do
             python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent34F344F0.Join.$theorem"
           done
@@ -1400,6 +1409,10 @@ jobs:
             /tmp/a34-f344-parent/e1/
             /tmp/a34-f344-parent/f0/
             /tmp/a34-f344-parent/f0data/
+            /tmp/a34-f344-parent/f1lf/
+            /tmp/a34-f344-parent/f1lfdata/
+            /tmp/a34-f344-parent/f1le/
+            /tmp/a34-f344-parent/f1ledata/
             /tmp/a34-f344-parent/tools/discover
             /tmp/a34-f344-parent/tools/ngram
           retention-days: 60
