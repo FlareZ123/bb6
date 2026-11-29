@@ -34,7 +34,7 @@ theorem clean_total (s : List Tok) (hn : uvLead s = false) :
     | u => simp [uvLead] at hn
     | v => simp [uvLead] at hn
     | capB =>
-      exact lift_shaped (certify .E s) (fun r => pre Y r) (fun g => .v::g)
+      exact lift_shaped (p:=.D) (w:=.capB::s) (certify .E s) (fun r => pre Y r) (fun g => .v::g)
         (n:=10) (m:=6) (fun r => dB (gTape s) r)
         (fun g r => restoreV (gTape g) r) _
         (fun g => by simp [CleanShape,uvLead])
@@ -53,12 +53,12 @@ theorem pending_total (s : List Tok) (hn : uvLead s = false) :
     | u => simp [uvLead] at hn
     | v => simp [uvLead] at hn
     | capB =>
-      exact lift_shaped (certify .D s) (fun r => pre rawUB r) (fun g => .u::.capB::g)
+      exact lift_shaped (p:=.P) (w:=.capB::s) (certify .D s) (fun r => pre rawUB r) (fun g => .u::.capB::g)
         (n:=56) (m:=14) (fun r => pB (gTape s) r)
         (fun g r => restoreUB (gTape g) r) _
         (fun g => ⟨.capB::g,rfl,by simp [bHead]⟩)
     | b =>
-      exact lift_shaped (certify .D s) (fun r => pre rawUb r) (fun g => .u::.b::g)
+      exact lift_shaped (p:=.P) (w:=.b::s) (certify .D s) (fun r => pre rawUb r) (fun g => .u::.b::g)
         (n:=32) (m:=10) (fun r => pb (gTape s) r)
         (fun g r => restoreUb (gTape g) r) _
         (fun g => ⟨.b::g,rfl,by simp [bHead]⟩)
@@ -120,7 +120,7 @@ theorem total_source_step (w : List Bool) (s : List Tok) (hn : uvLead s = false)
     have hs := blockSuffixReturn w (gTape s)
       (word (splitBlocks g).1 (gTape (splitBlocks g).2)) blank n hr
     refine Or.inr ⟨4+((blockScan false w).ticks+n+2*(bitWords (blockScan false w).out).length),
-      (blockScan false w).out ++ (splitBlocks g).1,(splitBlocks g).2,by omega,⟨g,hg,rfl⟩,?_⟩
+      (blockScan false w).out ++ (splitBlocks g).1,(splitBlocks g).2,by omega,⟨g,by simpa only [p] using hg,rfl⟩,?_⟩
     have hc := run_comp (ValuationHazard.Ablank (word w (gTape s))) hs
     unfold atReturn word at *
     rw [bitWords_append,pairs_append]
