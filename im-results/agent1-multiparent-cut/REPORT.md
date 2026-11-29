@@ -68,3 +68,8 @@ A separate formal membership gate against Raw112Canonical38AfterRaw39.roster38 i
 2. Inspect the per-child residual frontiers in the two certified artifacts and prioritize the remaining children with the largest weighted mass or the strongest existing NGram/FAR/one-return certificates.
 3. Turn the seven/eight closed children into an explicit roster refinement only after proving the corresponding exact membership and list-partition theorems.
 4. Continue the same parameterized engine on the next retained parents only after the Raw15/Raw26 residual evidence has been integrated and the most productive child-closing policy is clear.
+
+
+## Raw134 E0=0RF
+
+See [Raw134Rf.md](Raw134Rf.md) for the exact source-checked F0 cut, including the seven open child tables, per-child residual counts/masses, proof-axiom profile, artifact digest, and depth-4 next action. Run 46228103708 proves a conditional parent refinement with 17/24 unconditional child Covers; it does not close the parent.
