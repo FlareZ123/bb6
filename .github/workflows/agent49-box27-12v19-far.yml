@@ -132,6 +132,13 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
+      - name: Generate the Box27 slice source dependencies
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
       - name: Generate the source-backed Canonical120 adapter
         run: |
           set -euo pipefail
