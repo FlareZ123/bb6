@@ -166,3 +166,61 @@ theorem transitionPathUseCounts :
 
 #print axioms transitionPathUseCounts
 
+
+
+/-- The 15 named macro families occupy consecutive blocks in paths:
+    b10,c10,b11,c11,e4,e2,e3,scan1,scan2,pop,bBlank,cBlank,eTurn,repairOne,repairEmpty. -/
+def familyPaths : Nat → List Q0151Path
+  | 0 => (paths.drop 0).take 2
+  | 1 => (paths.drop 2).take 2
+  | 2 => (paths.drop 4).take 2
+  | 3 => (paths.drop 6).take 2
+  | 4 => (paths.drop 8).take 2
+  | 5 => (paths.drop 10).take 2
+  | 6 => (paths.drop 12).take 2
+  | 7 => (paths.drop 14).take 2
+  | 8 => (paths.drop 16).take 2
+  | 9 => (paths.drop 18).take 2
+  | 10 => (paths.drop 20).take 2
+  | 11 => (paths.drop 22).take 2
+  | 12 => (paths.drop 24).take 2
+  | 13 => (paths.drop 26).take 2
+  | _ => (paths.drop 28).take 1
+
+def familyUses (family : Nat) (t : Q0151State × Bool) : Bool :=
+  (familyPaths family).any fun path => pathUses t path
+
+def familyCovers (families : List Nat) : Bool :=
+  definedTransitions.all fun t => families.any fun family => familyUses family t
+
+def allMacroFamilies : List Nat := List.range 15
+
+def familyPairs : List (List Nat) :=
+  allMacroFamilies.flatMap fun a =>
+    (allMacroFamilies.filter fun b => a < b).map fun b => [a, b]
+
+def familyTriples : List (List Nat) :=
+  allMacroFamilies.flatMap fun a =>
+    (allMacroFamilies.filter fun b => a < b).flatMap fun b =>
+      (allMacroFamilies.filter fun c => b < c).map fun c => [a, b, c]
+
+def noPairCoversAll : Bool :=
+  familyPairs.all fun fs => !(familyCovers fs)
+
+def coveringTriples : List (List Nat) :=
+  familyTriples.filter familyCovers
+
+theorem noTwoMacroFamiliesCoverAllTransitions : noPairCoversAll = true := by
+  decide
+
+theorem uniqueThreeFamilyTransitionCover :
+    coveringTriples = [[0, 5, 7]] := by
+  decide
+
+theorem b10_e2_scan1_cover_all_transitions :
+    familyCovers [0, 5, 7] = true := by
+  decide
+
+#print axioms noTwoMacroFamiliesCoverAllTransitions
+#print axioms uniqueThreeFamilyTransitionCover
+#print axioms b10_e2_scan1_cover_all_transitions
