@@ -151,6 +151,7 @@ jobs:
           lean -DmaxRecDepth=180000 -o "$R/DAllQK208.olean" "$R/DAllQK208.lean" 2>&1 | tee /tmp/d-k208-source.log
           ! grep -q 'sorryAx' /tmp/d-k208-arith.log /tmp/d-k208-source.log
           lean -DmaxRecDepth=180000 -o "$R/I5D3Thirteen.olean" "$R/I5D3Thirteen.lean" 2>&1 | tee /tmp/i5-d3-thirteen.log
+          lean -DmaxRecDepth=180000 -o "$R/I5D3FourteenProbe.olean" "$R/I5D3FourteenProbe.lean" 2>&1 | tee /tmp/i5-d3-probe14.log
           if grep -q 'sorryAx' /tmp/i5-d3-thirteen.log; then
             echo 'Unexpected sorryAx in thirteenth-event D3 source re-entry theorem' >&2
             exit 1
