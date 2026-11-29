@@ -7,7 +7,14 @@ import base64, gzip, hashlib, json, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
+COMPACT = None
+if TAG.startswith("LA1") and TAG not in ("LA10RD","LA10LD","LA11LC"):
+    COMPACT = json.loads(gzip.decompress(base64.b64decode((ROOT/"la1_extra_compact.json.gz.b64").read_text())))
+    c = COMPACT["branches"][TAG]
+    c.update(move="1LA", b1=TAG[3:], parent=f"1RB---_1RC{TAG[3:]}_0RD---_1LD0RE_---1LA_------")
+    c["seeds"] = [COMPACT["seeds"][i] for i in c["seeds"]]
 SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).read_bytes())) if TAG in ("LA","RB1")
+        else c if COMPACT is not None
         else json.loads((ROOT/"la1_subparents.json").read_text())[TAG] if TAG.startswith("LA1")
         else json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
@@ -85,6 +92,10 @@ def generate():
         assert len(rows)==len(set(rows))==SPEC["counts"]["open"]
         tree=json.loads(treebytes)
         assert tree[:3]==["split",*SPEC.get("root",[12 if TAG=="LC" else 8,8])]
+        if COMPACT is not None:
+            for key in ("ngrams","late","lateCycles"):
+                SPEC[key] = {i:[rows[int(i)].replace("_",""),*v] for i,v in SPEC[key].items()}
+            SPEC["bidfa"] = {i:[rows[int(i)].replace("_",""),COMPACT["params"][v[0]],v[1:]] for i,v in SPEC["bidfa"].items()}
         index={row:i for i,row in enumerate(rows)}
         cert={}
         modules={}
