@@ -606,7 +606,7 @@ jobs:
           node im-results/agent16-raw44/canonical_search.cjs '{"b1":"0RA"}' > "$RUNNER_TEMP/raw44-b10ra-tree.json"
           python3 im-results/agent16-raw44/reproduce_b1lc.py "$out" \
             --b1 0RA --tree "$RUNNER_TEMP/raw44-b10ra-tree.json" \
-            --witnesses im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \\
+            --witnesses im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \
             --module-nodes 3000 --threshold 145 --ngram-group-size 32 --ngram-max-bytes 0
           test -s "$out/Raw44B10RAClosedAssembled.lean"
           sha256sum "$PROOF_ROOT" "$out/Raw44B10RAClosedAssembled.lean" \
