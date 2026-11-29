@@ -90,6 +90,7 @@ jobs:
           lean -o "$D/DRegularDurationShift.olean" "$D/DRegularDurationShift.lean"
           lean -o "$D/DRegularTimedShift.olean" "$D/DRegularTimedShift.lean"
           lean -o "$D/DRegularSourceShift.olean" "$D/DRegularSourceShift.lean"
+          lean -o "$D/DRegularFast.olean" "$D/DRegularFast.lean"
           lean -o "$G/GrowthBands.olean" "$G/GrowthBands.lean"
           lean -o "$X/SectionBandSeparation.olean" "$X/SectionBandSeparation.lean"
           lean -o "$G/RegularBands.olean" "$G/RegularBands.lean"
