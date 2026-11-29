@@ -74,8 +74,13 @@ The exact product shows where the old phase/seed graph lost information:
 
 - edge phase + reset label: 8,890 distinct observed nodes, 914 branching nodes, maximum outdegree 6;
 - adding the exact final paired-carry state: 9,936 nodes, 32 branching nodes, maximum outdegree 2;
-- adding low-boundary outputs and low/high extension records: 9,968 nodes and no observed branching.
+- adding only low-boundary output codes: 9,964 nodes, 4 branching nodes;
+- adding only the low-extension record: 9,963 nodes, 5 branching nodes;
+- adding low-boundary codes + low-extension record: 9,968 nodes and no observed branching;
+- adding the high-extension record alone leaves all 32 branching nodes unchanged.
 
-The last graph is only a deterministic finite chain: all 9,968 product states are distinct, so it is not a closed finite-state invariant. Drain statistics modulo 9 also remove observed branching but produce 9,968 distinct states. The new data therefore resolves the authentic seed and narrows the missing transition information, but it does not establish future closure.
+The four residual collisions after adding low-boundary codes occur at source-index pairs (2835,6463), (4002,9891), (4154,9435), and (6401,8664); each pair has the same phase/label/exact-carry/low-boundary key but different low-extension records. See [ExactSeedEdgeProduct.md](ExactSeedEdgeProduct.md) for the exact records.
 
-Next, derive a root-history invariant or a smaller closed transition abstraction that controls the 63 windows with non-singleton active-branch projection. Preserve the exact seed and the active branch; do not promote universal rank>1 to an authentic-carry failure, and do not treat this finite replay as an all-time theorem.
+The deterministic 9,968-node graph is only a finite chain: all observed product states are distinct, so it is not a closed finite-state invariant. Drain statistics modulo 9 also remove observed branching but produce 9,968 distinct states. The new data resolves the authentic seed and pinpoints the low-boundary interface needed to make the observed transition deterministic, but it does not establish future closure.
+
+Next, derive a root-history invariant or a smaller closed transition abstraction that controls the 63 windows with non-singleton active-branch projection. Preserve the exact seed and active branch; do not promote universal rank>1 to an authentic-carry failure, and do not treat this finite replay as an all-time theorem.
