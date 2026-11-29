@@ -1,6 +1,6 @@
 # Raw133 E0=0RD/D1=1RF — full-depth candidate and macro invariant
 
-**Status:** exhaustive discovery route with a locally kernel-checked macro invariant. Original-source selected-root gate [46286384750](https://github.com/FlareZ123/bb6/actions/runs/46286384750) at commit `5b9eeef6263d42a58e5791b358073e9cf460bccb` is pending. No accepted child Cover or global decrement yet.
+**Status:** exhaustive discovery route with a locally kernel-checked macro invariant. Original-source gate attempt 3 [46295554268](https://github.com/FlareZ123/bb6/actions/runs/46295554268) is in progress with a targeted two-worker compile profile after attempts 1 and 2 of [46286384750](https://github.com/FlareZ123/bb6/actions/runs/46286384750) ended in runner shutdown. No accepted child Cover or global decrement yet.
 
 Exact parent: `1RB---1RC---0RD---1LE1RF0RD---------`; first F0 query at step 6, TNF support 6, 6 holes. Physical mass 25^6 = 244,140,625. At horizon 1000 the independent full-depth side scanner left 14,822 cylinders, mass 1,728,350. Late-state closure and standard FAR classified 14,793, extended RLE 26, leaving three. Two exact residuals first query C1 at steps 1034 and 1087:
 - `1RB1LB1RC0LB0RD---1LE1RF0RD1LF1LE1RA`
