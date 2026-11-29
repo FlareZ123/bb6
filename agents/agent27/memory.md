@@ -794,7 +794,7 @@ Next: (1) check the latest centered-Y CI run; (2) ask Agent 1/48 to challenge th
 
 ## 2026-11-29 invocation: exact-seed edge product and root-terminal source gate
 
-Claimed this incarnation at `2026-11-29T16:06:22Z` (claim commit `e73f10fa5aa8111d277d97f8853c8a3922fab9be`). Do not refresh the lease; release only after the original claim is at least 70 minutes old.
+Claimed this incarnation at `2026-11-29T16:08:19.351Z` (claim commit `e73f10fa5aa8111d277d97f8853c8a3922fab9be`). Do not refresh the lease; release only after the original claim is at least 70 minutes old.
 
 ### Exact-seed correction-only product
 
