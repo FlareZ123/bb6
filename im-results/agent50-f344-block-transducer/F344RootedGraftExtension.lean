@@ -92,6 +92,29 @@ theorem expandOnlyWithClosures_residual_count {p : PartialMachine} (hp : RawRoot
 
 /-- At step 3, C0 alternatives entering a closed blank-transition ray are
     certified by finite ray witnesses; C0=0LA is the four-step lasso. -/
+/-- As with the one-child case, count the open siblings structurally and
+    discharge the child count before any finite arithmetic is evaluated. -/
+theorem expandOnlyWithClosures_residual_count_add
+    {p : PartialMachine} (hp : RawRootPath p)
+    (n : Nat) (mv : Move)
+    (hRun : (knownRun p n).isSome = true)
+    (hHole : p (readSlot (knownConfig p n)) = none)
+    (hWeight :
+      ∀ d ∈ possibleDelays (refine p (readSlot (knownConfig p n)) none) 0,
+        d + n + 1 ≤ 7014)
+    (closedFor : (actual : Move) →
+      Option (WeightedTNFCertificate 7014 (stepAt p n actual) 6))
+    (child : RootedFrontier 7014 (stepAt p n mv))
+    (k r : Nat)
+    (hChild : (residuals child).length = k)
+    (hSelected : allMoves.countP (fun a => decide (a = mv)) = 1)
+    (hOther : allMoves.countP
+      (fun a => !decide (a = mv) && !(closedFor a).isSome) = r) :
+    (residuals (expandOnlyWithClosures hp n mv hRun hHole hWeight closedFor child)).length =
+      k + r := by
+  rw [expandOnlyWithClosures_residual_count, hChild, hSelected, hOther]
+  omega
+
 def f344_c0_closedFor (actual : Move) :
     Option (WeightedTNFCertificate 7014 (stepAt f344_p1 3 actual) 6) :=
   if h : actual = f344_c0_loop_move then
@@ -216,7 +239,7 @@ def f344_f0_closedFor (actual : Move) :
   else none
 
 /-- The F344 continuation closes one lasso and twenty blank-ray children. -/
-def f344FrontierImproved (h : F344Never) :
+def f344FrontierImprovedFromLeaf (leaf : RootedFrontier 7014 f344_final) :
     RootedFrontier 7014 f344_p1 :=
   expandOnlyWithClosures f344_path1 3 f344_c0 f344_run3 f344_hole3
     f344_halt_weight3 f344_c0_closedFor
@@ -230,7 +253,62 @@ def f344FrontierImproved (h : F344Never) :
             (expandOnly f344_path6 14 f344_e1 f344_run14 f344_hole14 f344_halt_weight14
               (expandOnly f344_path7 33 f344_c1 f344_run33 f344_hole33 f344_halt_weight33
                 (expandOnly f344_path8 87 f344_b1 f344_run87 f344_hole87 f344_halt_weight87
-                  (RootedFrontier.closed f344_final_path (f344Certificate h)))))))))
+                  leaf)))))))
+
+def f344FrontierImproved (h : F344Never) :
+    RootedFrontier 7014 f344_p1 :=
+  f344FrontierImprovedFromLeaf
+    (RootedFrontier.closed f344_final_path (f344Certificate h))
+
+/-- The improved path has 163 residuals, independent of the proof in its
+    terminal closed leaf: four closure-aware levels remove 21 siblings. -/
+theorem f344FrontierImprovedFromLeaf_count
+    (leaf : RootedFrontier 7014 f344_final)
+    (hLeaf : (residuals leaf).length = 0) :
+    (residuals (f344FrontierImprovedFromLeaf leaf)).length = 163 := by
+  let c87 := expandOnly f344_path8 87 f344_b1 f344_run87 f344_hole87 f344_halt_weight87 leaf
+  have hc87 : (residuals c87).length = 23 := by
+    exact expandOnly_residual_count_add f344_path8 87 f344_b1 f344_run87 f344_hole87
+      f344_halt_weight87 leaf 0 23 hLeaf (by decide +kernel) (by decide +kernel)
+  let c33 := expandOnly f344_path7 33 f344_c1 f344_run33 f344_hole33 f344_halt_weight33 c87
+  have hc33 : (residuals c33).length = 46 := by
+    exact expandOnly_residual_count_add f344_path7 33 f344_c1 f344_run33 f344_hole33
+      f344_halt_weight33 c87 23 23 hc87 (by decide +kernel) (by decide +kernel)
+  let c14 := expandOnly f344_path6 14 f344_e1 f344_run14 f344_hole14 f344_halt_weight14 c33
+  have hc14 : (residuals c14).length = 69 := by
+    exact expandOnly_residual_count_add f344_path6 14 f344_e1 f344_run14 f344_hole14
+      f344_halt_weight14 c33 46 23 hc33 (by decide +kernel) (by decide +kernel)
+  let c8 := expandOnlyWithClosures f344_path5 8 f344_f0 f344_run8 f344_hole8
+      f344_halt_weight8 f344_f0_closedFor c14
+  have hc8 : (residuals c8).length = 86 := by
+    exact expandOnlyWithClosures_residual_count_add f344_path5 8 f344_f0 f344_run8
+      f344_hole8 f344_halt_weight8 f344_f0_closedFor c14 69 17 hc14
+      (by decide +kernel) (by decide +kernel)
+  let c6 := expandOnly f344_path4 6 f344_f1 f344_run6 f344_hole6 f344_halt_weight6 c8
+  have hc6 : (residuals c6).length = 109 := by
+    exact expandOnly_residual_count_add f344_path4 6 f344_f1 f344_run6 f344_hole6
+      f344_halt_weight6 c8 86 23 hc8 (by decide +kernel) (by decide +kernel)
+  let c5 := expandOnlyWithClosures f344_path3 5 f344_e0 f344_run5 f344_hole5
+      f344_halt_weight5 f344_e0_closedFor c6
+  have hc5 : (residuals c5).length = 126 := by
+    exact expandOnlyWithClosures_residual_count_add f344_path3 5 f344_e0 f344_run5
+      f344_hole5 f344_halt_weight5 f344_e0_closedFor c6 109 17 hc6
+      (by decide +kernel) (by decide +kernel)
+  let c4 := expandOnlyWithClosures f344_path2 4 f344_d0 f344_run4 f344_hole4
+      f344_halt_weight4 f344_d0_closedFor c5
+  have hc4 : (residuals c4).length = 145 := by
+    exact expandOnlyWithClosures_residual_count_add f344_path2 4 f344_d0 f344_run4
+      f344_hole4 f344_halt_weight4 f344_d0_closedFor c5 126 19 hc5
+      (by decide +kernel) (by decide +kernel)
+  let c3 := expandOnlyWithClosures f344_path1 3 f344_c0 f344_run3 f344_hole3
+      f344_halt_weight3 f344_c0_closedFor c4
+  have hc3 : (residuals c3).length = 163 := by
+    exact expandOnlyWithClosures_residual_count_add f344_path1 3 f344_c0 f344_run3
+      f344_hole3 f344_halt_weight3 f344_c0_closedFor c4 145 18 hc4
+      (by decide +kernel) (by decide +kernel)
+  change (residuals c3).length = 163
+  exact hc3
+
 
 /-- Insert the improved F344 frontier into the authenticated Raw0 split. -/
 def raw0F344FrontierImproved (h : F344Never) :
@@ -255,12 +333,18 @@ def raw0F344ResidualsImproved (h : F344Never) :
     residuals, for 179 total. Each witness is independently checked by Lean. -/
 theorem raw0F344ResidualsImproved_count (h : F344Never) :
     (raw0F344ResidualsImproved h).length = 179 := by
-  change (residuals (raw0F344Graft (f344FrontierImproved h))).length = 179
-  rw [raw0F344Graft_count]
-  unfold f344FrontierImproved
-  repeat first | erw [expandOnlyWithClosures_residual_count] | erw [expandOnly_residual_count]
-  erw [closed_residual_count]
-  decide +kernel
+  change (residuals (raw0F344Graft
+    (f344FrontierImprovedFromLeaf
+      (RootedFrontier.closed f344_final_path (f344Certificate h))))).length = 179
+  have hLeaf :
+      (residuals (RootedFrontier.closed f344_final_path (f344Certificate h))).length = 0 :=
+    closed_residual_count _ _
+  have hFrontier :
+      (residuals (f344FrontierImprovedFromLeaf
+        (RootedFrontier.closed f344_final_path (f344Certificate h)))).length = 163 :=
+    f344FrontierImprovedFromLeaf_count _ hLeaf
+  rw [raw0F344Graft_count, hFrontier]
+  omega
 
 /-- Every Raw0 completion remains within the weighted bound or one of the
     179 residual cylinders after the lasso and ray refinements. -/
