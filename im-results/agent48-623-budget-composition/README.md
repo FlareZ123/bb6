@@ -53,7 +53,7 @@ It iterates the pinned source theorem `next_strict_mass` to prove that every sur
 
 Thus every synthetic predecessor with mass strictly between 213720 and 347700 is excluded from the blank-root orbit, except that mass alone leaves the unique step-40 state; the exact coordinate clause handles that exception. The three representative predecessors q1=(260178,20001), q2=(256010,19681), and q3=(272586,20951) are all excluded. q3 deliberately has the same mass as step 40 but different coordinates.
 
-These Lean proofs are source-level drafts pending focused Lean 4.36.0-rc2 compilation. The exact root checkpoints are proved by `decide`; monotonicity is proved by induction using `next_strict_mass`.
+These root-mass proofs are source-compiled against the pinned original machine source in GitHub Actions run [46309498838](https://github.com/FlareZ123/bb6/actions/runs/46309498838), which passed the workflow's `sorryAx` gate. The exact root checkpoints use `decide +kernel`; monotonicity is proved by induction using `next_strict_mass`.
 
 ## Finite family search
 
@@ -78,9 +78,9 @@ These are intermediate drafts only. The root-mass wrappers are not yet composed 
 
 ## n=11/12 finite root-mass extension
 
-- [RootMassGapN11N12.lean](RootMassGapN11N12.lean) adds `by decide` source-checkpoint candidates for steps 47–55 and draft exclusions of the n=11/n=12 near strips, far strips, and even gap-two branch. It reuses the existing run36–46 checkpoints from `RootMassGapAllN10.lean`.
+- [RootMassGapN11N12.lean](RootMassGapN11N12.lean) adds exact source checkpoints for steps 47–55 using `decide +kernel`, then proves the n=11/n=12 near-strip, far-strip, and even gap-two root exclusions from those checkpoints and the source `next_strict_mass` monotonicity argument. It reuses the source-compiled run36–46 checkpoints from `RootMassGapAllN10.lean`.
 
-This extension is uncompiled and depends on the n=10 root-mass source closure. The exact checkpoint declarations and finite mass brackets are candidates until Lean checks them against the original imports.
+The complete source dependency chain was compiled by the existing `agent27-623-n10-mass-gap.yml` `three-step-strip` target in [GitHub Actions run 46309498838](https://github.com/FlareZ123/bb6/actions/runs/46309498838); the job passed its `sorryAx` gate. This is a finite-scale source result, not an all-time root invariant or a #623 nonhalting conclusion.
 
 
 ## n=10 q→p source output bound
