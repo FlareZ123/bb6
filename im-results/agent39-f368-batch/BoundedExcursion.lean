@@ -42,6 +42,52 @@ theorem checkRow_sound {S : Type} [BEq S] [LawfulBEq S] (C : List S) (T : Rule S
       have := hh.1 b hb
       simpa using this
 
+/-- An indexed membership oracle avoids scanning the entire finite set per edge. -/
+def checkRowWith {S : Type} (accept : S → Bool) (T : Rule S) : Nat → S → Bool
+  | 0,s => (T s false).any fun x => accept x.1
+  | n+1,s => (T s false).any (fun x => accept x.1) &&
+      (T s true).any (fun x => x.2.all (! ·) && checkRowWith accept T n x.1)
+
+theorem checkRowWith_sound {S : Type} (C : List S) (accept : S → Bool)
+    (accept_sound : ∀ t, accept t = true → t ∈ C) (T : Rule S)
+    (n : Nat) (s : S) (h : checkRowWith accept T n s = true) : RowSafe C T n s := by
+  have clean : ∀ s, (T s false).any (fun x => accept x.1) = true →
+      ∃ t v, T s false = some (t,v) ∧ t ∈ C := by
+    intro s h
+    cases h' : T s false with
+    | none => simp [h'] at h
+    | some x => exact ⟨x.1,x.2,by cases x; rfl,accept_sound _ (by simpa [h'] using h)⟩
+  induction n generalizing s with
+  | zero => exact clean s h
+  | succ n ih =>
+    simp only [checkRowWith,Bool.and_eq_true] at h
+    refine ⟨clean s h.1,?_⟩
+    cases h' : T s true with
+    | none => simp [h'] at h
+    | some x =>
+      rcases x with ⟨t,v⟩
+      have hh := h.2
+      simp only [h',Option.any_some,Bool.and_eq_true,List.all_eq_true] at hh
+      refine ⟨t,v,rfl,?_,ih t hh.2⟩
+      intro b hb
+      have := hh.1 b hb
+      simpa using this
+
+/-- A length bucket is a proof-independent acceleration for finite-list membership. -/
+def bucketContains {S : Type} [BEq S] (key : S → Nat) (buckets : Array (List S)) (s : S) : Bool :=
+  (buckets[key s]?.getD []).contains s
+
+theorem bucketContains_sound {S : Type} [BEq S] [LawfulBEq S] (key : S → Nat)
+    (buckets : Array (List S)) (s : S) (h : bucketContains key buckets s = true) :
+    s ∈ buckets.toList.flatten := by
+  unfold bucketContains at h
+  cases e : buckets[key s]? with
+  | none => simp [e] at h
+  | some bucket =>
+    have hm : s ∈ bucket := by simpa [e] using h
+    obtain ⟨hi,he⟩ := Array.getElem?_eq_some_iff.mp e
+    exact List.mem_flatten.mpr ⟨bucket,Array.mem_toList_iff.mpr (he ▸ Array.getElem_mem hi),hm⟩
+
 theorem RowSafe.clean {S : Type} {C : List S} {T : Rule S} {n : Nat} {s : S}
     (h : RowSafe C T n s) : ∃ t v, T s false = some (t,v) ∧ t ∈ C := by
   cases n with
