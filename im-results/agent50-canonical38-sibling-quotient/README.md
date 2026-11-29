@@ -36,7 +36,7 @@ The complete run artifact is `canonical38-sibling-far6` (artifact ID `1528450968
 
 ## FAR7 status
 
-The earlier separate FAR7 run [46201053675](https://github.com/FlareZ123/bb6/actions/runs/46201053675) was cancelled before producing an artifact or a completed search result. It supplies no positive or negative conclusion. The consolidated workflow makes a new bounded FAR7 run reproducible without maintaining a duplicate workflow.
+The earlier separate FAR7 run [46201053675](https://github.com/FlareZ123/bb6/actions/runs/46201053675) was cancelled before producing an artifact or a completed search result. It supplies no positive or negative conclusion. The consolidated workflow makes a new bounded FAR7 run reproducible without maintaining a duplicate workflow. New FAR7 run [46210311759](https://github.com/FlareZ123/bb6/actions/runs/46210311759) is currently in progress with a 30-minute timeout.
 
 ## Lean quotient refinement (source check pending)
 
