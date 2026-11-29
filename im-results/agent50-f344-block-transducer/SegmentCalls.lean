@@ -192,6 +192,32 @@ theorem chain_batch (gs : List Segment) (n : Nat) (s t : List Bool)
   | cons g gs ih =>
     exact segment_batch g.x g.y g.r g.k n _ _ (ih (segCount g.x g.y g.r g.k n) h)
 
+theorem segPrefix_append (x y : Bool) (r k : Nat) (s L : List Bool) :
+    segPrefix x y r k (s++L) = segPrefix x y r k s ++ L := by
+  simp only [segPrefix,xPrefix,yPrefix,List.cons_append,List.append_assoc]
+
+theorem chainPrefix_append (gs : List Segment) (s L : List Bool) :
+    chainPrefix gs (s++L) = chainPrefix gs s ++ L := by
+  induction gs with
+  | nil => rfl
+  | cons g gs ih =>
+    change segPrefix g.x g.y g.r g.k (chainPrefix gs (s++L)) = _
+    rw [ih,segPrefix_append]; rfl
+
+/-- Closed finite word equalities keep costly definitional equality checks
+out of the symbolic arbitrary-tail proof. -/
+theorem chain_batch_closed (gs : List Segment) (n K : Nat) (a b s t : List Bool)
+    (hn : chainCount gs n=K) (ha : chainPrefix gs s=a)
+    (hb : chainPrefix (chainFlip gs n) t=b)
+    (h : ∀ L, GPath K (s++L) (t++L)) (L : List Bool) :
+    GPath n (a++L) (b++L) := by
+  have hp : GPath (chainCount gs n) (s++L) (t++L) := by rw [hn]; exact h L
+  have H := chain_batch gs n (s++L) (t++L) hp
+  rw [chainPrefix_append,chainPrefix_append,ha,hb] at H
+  exact H
+
+#print axioms chain_batch_closed
+
 #print axioms chain_batch
 
 #print axioms segment_batch
