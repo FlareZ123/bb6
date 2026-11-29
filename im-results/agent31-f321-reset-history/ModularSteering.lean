@@ -528,7 +528,9 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
       Cong (2 ^ k * m) m (runPair w (x, v)) (x, v + 6) := by
   have hmpos : 0 < m := by omega
   let M : Nat := 2 ^ k * m
-  have hMpos : 0 < M := by dsimp [M]; omega
+  have hMpos : 0 < M := by
+    dsimp [M]
+    exact Nat.mul_pos (Nat.pow_pos (by decide : 0 < 2)) hmpos
   have hmM : m ∣ M := by
     refine ⟨2 ^ k, ?_⟩
     dsimp [M]
@@ -539,6 +541,7 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
     omega
   let L : Nat := M * r
   let N : Nat := M * m
+  have hNpos : 0 < N := by dsimp [N]; exact Nat.mul_pos hMpos hmpos
   let u : Int := (2 : Int) ^ (r - 1)
   let wordH : List HF := repeatWord [.high] (L - 1)
   let wordG : List HF := wordH ++ wordH ++ [.far]
@@ -569,7 +572,7 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
     intro p
     have h1 : Cong M m (runPair wordGinv p) (iterMap gMap (N - 1) p) := by
       simpa [wordGinv, N] using hrep p
-    exact cong_trans h1 (iter_g_pred_congr (M := M) (m := m) (N := N) rfl (by dsimp [N, M]; omega) p)
+    exact cong_trans h1 (iter_g_pred_congr (M := M) (m := m) (N := N) rfl hNpos p)
   have hWordT : CongRun M m wordT tMap := by
     have h1 := congrun_append hmM hWordGinv hWordH
     have h2 := congrun_append hmM h1 hWordG
