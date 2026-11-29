@@ -27,6 +27,22 @@ def afterBoth : List PartialMachine :=
 
 theorem afterBoth_count : afterBoth.length = 45 := by decide
 
+-- Exact crosswalk probes for independently source-accepted Raw139 parents.
+def agent3D0LF1Table : PartialMachine :=
+  FAR.fromCodes [7,24,11,24,14,24,22,16,24,13,24,24]
+
+theorem agent3D0LF1_afterBoth_count :
+    (afterBoth.filter (fun p => sameTable p agent3D0LF1Table)).length = 1 := by
+  decide
+
+def agent14D0OneLFTable : PartialMachine :=
+  FAR.fromCodes [7,24,11,24,14,24,22,16,12,11,24,24]
+
+theorem agent14D0OneLF_afterBoth_count :
+    (afterBoth.filter (fun p => sameTable p agent14D0OneLFTable)).length = 1 := by
+  decide
+
+
 theorem remaining_from_45 (B : Nat) (hB : 1191389403583 ≤ B)
     (h20 : ∀ q ∈ sourceAcceptedTwenty, Cover (WeightedBound B) q)
     (h45 : ∀ p ∈ afterBoth, Cover (WeightedBound B) p) :
