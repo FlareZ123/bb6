@@ -537,12 +537,14 @@ jobs:
           pathlib.Path("F412F1OpenManifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           PY
           test -s "$GITHUB_WORKSPACE/$PROOF_ROOT"
-      - name: Generate Agent10 Raw66/70/80/86/87 dependencies for F412 closures
+      - name: Generate Agent10 Raw66/70/80/86/87/88/91/92/93/97/98/100/101/102/104 dependencies for F412 closures
         if: ${{ inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-source-closure' }}
         run: |
           set -euo pipefail
           python im-results/agent10-tnf-raw87/generate.py
-          python im-results/agent10-tnf-multipump/generate.py 66 70 80 86
+          python im-results/agent10-tnf-raw91/generate.py
+          python im-results/agent10-tnf-multipump/generate.py 66 70 80
+          python im-results/agent10-tnf-multipump/generate.py 86 88 92 93 97 98 100 101 102 104
           test -s im-results/agent10-tnf-multipump/Raw66Data.lean
           test -s im-results/agent10-tnf-multipump/Raw70Data.lean
           test -s im-results/agent10-tnf-multipump/Raw80Data.lean
@@ -1425,6 +1427,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1OpenManifest.json)
             provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1UnaryFamily.lean)
             provenance+=(--provenance-input im-results/agent10-tnf-raw87/generate.py)
+            provenance+=(--provenance-input im-results/agent10-tnf-raw91/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/specs.json)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/multi.py)
@@ -1438,6 +1441,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             provenance+=(--provenance-input im-results/agent10-tnf-raw87/generate.py)
+            provenance+=(--provenance-input im-results/agent10-tnf-raw91/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/specs.json)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/multi.py)
