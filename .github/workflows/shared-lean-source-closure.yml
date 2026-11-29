@@ -28,6 +28,10 @@ on:
         description: "Successful B1=0RA parent run exporting a compiled closure for the B1=0LB join"
         type: string
         default: "46274502528"
+      raw44_top_parent_run_id:
+        description: "Source-accepted B1=0LA top-level parent artifact needed by the B1=0RA join"
+        type: string
+        default: "46245520562"
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
@@ -81,6 +85,10 @@ on:
         type: string
         required: false
         default: "46274502528"
+      raw44_top_parent_run_id:
+        type: string
+        required: false
+        default: "46245520562"
 
 permissions:
   actions: read
@@ -92,6 +100,14 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Download accepted B1=0LA parent closure for B1=0RA join
+        if: ${{ inputs.preparation_profile == 'raw44-b10ra-parent' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw44_top_parent_run_id }}
+          name: raw44-b10la-parent-proof
+          path: /tmp/raw44-b10la-parent-precompiled
       - name: Download accepted B1=0RA compiled closure for B1=0LB parent
         if: ${{ inputs.preparation_profile == 'raw44-b10lb-parent' }}
         uses: actions/download-artifact@v4
@@ -597,6 +613,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$PROOF_ROOT" = "im-results/agent16-raw44/Raw44TopJoinB10RA.lean"
+          test -s /tmp/raw44-b10la-parent-precompiled/manifest.json
+          test -s /tmp/raw44-b10la-parent-precompiled/Raw44TopJoinB10LA.olean
           for id in 133 136; do
             python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
           done
@@ -1024,6 +1042,10 @@ jobs:
           fi
           if [[ "$PREPARATION_PROFILE" == "raw44-b10ra-parent" ]]; then
             overrides+=(--source-root im-results/agent16-raw44/generated-b10ra-parent)
+            overrides+=(--source-root /tmp/raw44-b10la-parent-precompiled)
+            precompiled+=(--precompiled-manifest /tmp/raw44-b10la-parent-precompiled/manifest.json --precompiled-dir /tmp/raw44-b10la-parent-precompiled)
+            provenance+=(--provenance-input /tmp/raw44-b10la-parent-precompiled/manifest.json)
+            provenance+=(--provenance-input im-results/agent16-raw44/Raw44TopJoinB10LA.lean)
             provenance+=(--provenance-input im-results/agent16-raw44/prepare_b10ra_sparse.py)
             provenance+=(--provenance-input im-results/agent16-raw44/canonical_search.cjs)
             provenance+=(--provenance-input im-results/agent16-raw44/reproduce_b1lc.py)
