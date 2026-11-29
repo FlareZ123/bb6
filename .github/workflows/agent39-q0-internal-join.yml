@@ -54,7 +54,7 @@ jobs:
           certified={x['module'] for x in m['modules']}
           seen=set()
           for i in range(64):
-              roots=(p/f'hard-{i}.txt').read_text().split()
+              roots=(p/f'shard-{i}.txt').read_text().split()
               assert len(roots)==len(set(roots)) and not seen.intersection(roots)
               seen.update(roots)
           assert seen<=certified
