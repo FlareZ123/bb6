@@ -682,5 +682,91 @@
     "limit": 1000,
     "bound": 7014,
     "certified": []
+  },
+  "raw17_0lc_0rd_1rd": {
+    "table": "1RB---1RC0LC1LB0RD1RD---------------",
+    "cut": 4,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 7,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [
+      {
+        "table": "1RB---1RC0LC1LB0RD1RD0RE1LC0RF1RA0RC",
+        "module": "Raw17D0OneRdBlock0",
+        "width": 2,
+        "cap": 1,
+        "mod": 1,
+        "runs": 2,
+        "left_mode": "suffix",
+        "flip": true,
+        "auto_bridge": true,
+        "import_module": "Raw17D0OneRdBlock0Consumer",
+        "safe": "BB6Generated.Raw17D0OneRdBlock0.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD1RD0RE1LC0RF1RA0RE",
+        "module": "Raw17D0OneRdBlock1",
+        "width": 2,
+        "cap": 1,
+        "mod": 1,
+        "runs": 2,
+        "left_mode": "suffix",
+        "flip": true,
+        "auto_bridge": true,
+        "import_module": "Raw17D0OneRdBlock1Consumer",
+        "safe": "BB6Generated.Raw17D0OneRdBlock1.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD1RD0RE1LC0RF1RA0RF",
+        "module": "Raw17D0OneRdBlock2",
+        "width": 2,
+        "cap": 1,
+        "mod": 2,
+        "runs": 2,
+        "left_mode": "runs",
+        "flip": true,
+        "auto_bridge": true,
+        "import_module": "Raw17D0OneRdBlock2Consumer",
+        "safe": "BB6Generated.Raw17D0OneRdBlock2.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD1RD0RE1LC0RF1RA1RF",
+        "module": "Raw17D0OneRdBlock3",
+        "width": 2,
+        "cap": 1,
+        "mod": 1,
+        "runs": 2,
+        "left_mode": "suffix",
+        "flip": true,
+        "auto_bridge": true,
+        "import_module": "Raw17D0OneRdBlock3Consumer",
+        "safe": "BB6Generated.Raw17D0OneRdBlock3.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD1RD0RE1LC1RF1RA0RF",
+        "module": "Raw17D0OneRdBlock4",
+        "width": 2,
+        "cap": 1,
+        "mod": 2,
+        "runs": 2,
+        "left_mode": "runs",
+        "flip": true,
+        "auto_bridge": true,
+        "import_module": "Raw17D0OneRdBlock4Consumer",
+        "safe": "BB6Generated.Raw17D0OneRdBlock4.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD1RD1RE1LF1RA0LB0LF",
+        "kind": "drift",
+        "module": "Raw17D0RdDrift",
+        "import_module": "Raw17D0RdDriftConsumer",
+        "safe": "BB6Generated.Raw17D0RdDrift.safe"
+      }
+    ],
+    "auto_late_state_far": true,
+    "native_late_state": true
   }
 }
