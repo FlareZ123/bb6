@@ -104,6 +104,8 @@ def main():
     p.add_argument('--raw43-run-id', type=int, required=True)
     p.add_argument('--raw43-artifact-dir', type=Path, required=True)
     p.add_argument('--work', type=Path, required=True)
+    p.add_argument('--linked-dir', type=Path,
+                   help='verified Canonical37 directory mutated by successful Raw42 gate')
     p.add_argument('--chunk-size', type=int, default=64)
     p.add_argument('--jobs', type=int, default=1)
     p.add_argument('--resume-from', type=Path)
@@ -128,14 +130,10 @@ def main():
     assert all(set(ax) <= ALLOWED for ax in predecessor['axioms'].values())
     # Raw42 direct predecessor mode stores the linked objects in the downloaded
     # canonical37 closure; fallback mode stores them beneath raw42-work.
-    linked_candidates = list(a.raw42_work.rglob('Raw42Canonical36AfterRaw47.olean'))
-    if not linked_candidates:
-        # Explicitly pass the verified linked directory via environment-independent
-        # marker written by the enclosing successful Raw42 gate.
-        marker = a.raw42_work / 'linked-path.txt'
-        if marker.is_file():
-            linked_candidates = [Path(marker.read_text().strip()) /
-                                 'Raw42Canonical36AfterRaw47.olean']
+    linked_candidates = (
+        [a.linked_dir.resolve() / 'Raw42Canonical36AfterRaw47.olean']
+        if a.linked_dir is not None else
+        list(a.raw42_work.rglob('Raw42Canonical36AfterRaw47.olean')))
     assert len(linked_candidates) == 1, linked_candidates
     linked_root = linked_candidates[0]
     assert linked_root.is_file() and sha(linked_root) == predecessor['root_sha256']
