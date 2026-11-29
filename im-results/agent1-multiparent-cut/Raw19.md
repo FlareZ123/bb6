@@ -43,4 +43,4 @@ Agent9's Lean search (run `46226123795`, artifact `15295933183`) tested only the
 
 ## Next work
 
-The current configuration has been raised to depth 4 for the next source-checked refinement. Highest residual counts are C1=0LE (336), C1=1LE (236), C1=0LD (256), and C1=1LA (160). Continue with the generated deeper Cut tree and inspect the new residual frontier before choosing any further specialization. Exact Canonical38 membership remains a separate gate.
+The current configuration has been raised to depth 4 for the next source-checked refinement. Highest residual counts are C1=1LD (336), C1=0LD (256), C1=1RD (236), and C1=1LA (160). Continue with the generated deeper Cut tree and inspect the new residual frontier before choosing any further specialization. Exact Canonical38 membership remains a separate gate.
