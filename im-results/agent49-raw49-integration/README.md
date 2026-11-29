@@ -43,4 +43,4 @@ The exact insertion is preserved in `workflow-step-fragment.yml`. A failed repla
 
 The Canonical37 producer run 46305454730 was still in progress at the time this README was updated; therefore the new Raw49 integration has not yet run. The intended result is a source-accepted conditional 35→34 successor and reusable `canonical34-kernel-delta`. It leaves **34 explicit residual Cover hypotheses**.
 
-Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is now source-accepted and an eight-child root assembly is queued, but no complete Raw54 parent Cover has yet been accepted. It is not yet a competing unconditional removal.
+Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is source-accepted, but the attempted eight-child root assembly run 46308117624 failed in preflight at `tools/test_lean_compile_module_index.py:46` before assembly; it uploaded no artifacts. No complete Raw54 parent Cover has been accepted, so it is not yet a competing unconditional removal.
