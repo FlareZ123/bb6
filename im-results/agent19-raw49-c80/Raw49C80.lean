@@ -33,9 +33,9 @@ def family (n : Nat) : Z0 :=
 /-- The authentic blank orbit reaches the base of the pump after 40 moves. -/
 theorem entry : run0 table 40 ⟨0,[],[]⟩ = some (family 0) := by rfl
 
-/-- An 84-step opaque-tail macro inserts one 0011 block into the
-    recurrent right-stack word.  The proof is definitional and therefore
-    applies to every suffix, not only to sampled repetition counts. -/
+/-- The 84-step family recurrence is a definitional finite computation,
+    uniform over every repetition count n; the repeated suffix remains
+    symbolic during reduction. The arbitrary-tail form is exported separately. -/
 theorem growth (n : Nat) :
     run0 table 84 (family n) = some (family (n+1)) := by rfl
 
