@@ -58,6 +58,8 @@ theorem complete (B : Nat) (hB : 7107 ≤ B)
   · have hv' : v ∈ pending := List.mem_erase.mpr ⟨h0,hv⟩
     exact h v hv'
 
+#eval BB6.Agent16Raw44B10RAClosed.bound
+#print axioms bound_le_parent
 #print axioms cover_0RA
 #print axioms complete
 
