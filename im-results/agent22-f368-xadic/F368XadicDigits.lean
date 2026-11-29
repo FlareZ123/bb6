@@ -16,7 +16,8 @@ theorem polyParity_polyValue_zero (v : List Bool) :
   | h0 => simp [polyValue, blockParity, polyParity_zero]
   | h v b ih =>
       rw [polyValue_append]
-      simp only [polyValue, List.foldl_cons, List.foldl_nil]
+      change polyParity ((polyValue 0 v <<< 1) ^^^ b.toNat) =
+        blockParity false (v ++ [b])
       rw [polyParity_xor, polyParity_shift, ih, polyParity_bit]
       simp [blockParity, List.foldl_append]
 
@@ -24,14 +25,15 @@ theorem polyParity_polyValue_zero (v : List Bool) :
     the first two X-adic digits. -/
 theorem divX_numerator_parity (P : Nat) :
     polyParity (divX (polyNumerator P)) = digit1 P ^^ digit0 P := by
-  unfold polyNumerator digit0 digit1 polyPhase
   cases h : polyParity P with
-  | false => simp [h]
+  | false => simp [polyNumerator, polyPhase, digit0, digit1, h]
   | true =>
-      have hn : (P <<< 1) ^^^ 1 = mulX P ^^^ (P ^^^ 1) := by
-        simp only [mulX]
-        ac_rfl
-      rw [hn, divX_xor, divX_mulX, polyParity_xor, h]
+      have hdiv1 : divX 1 = 0 := by decide
+      have hd : digit1 P = polyParity (divX P) := by
+        simp [digit1, digit0, h, divX_xor, hdiv1]
+      have hn : polyNumerator P = (P <<< 1) ^^^ 1 := by
+        simp [polyNumerator, polyPhase, h]
+      rw [hn, divX_xor, divX_shift, hdiv1, Nat.xor_zero, polyParity_xor, h, hd]
       simp [Bool.xor_comm]
 
 /-- Exact one-step X-adic phase update. If the suffix rule appends v,
@@ -39,8 +41,7 @@ theorem divX_numerator_parity (P : Nat) :
 theorem polyPhase_step_code (P : Nat) (v : List Bool) :
     polyPhase ((divX (polyNumerator P) <<< v.length) ^^^ polyValue 0 v) =
       polyPhase P ^^ digit1 P ^^ blockParity false v := by
-  change !(polyParity ((divX (polyNumerator P) <<< v.length) ^^^ polyValue 0 v)) =
-    (!polyParity P) ^^ digit1 P ^^ blockParity false v
+  unfold polyPhase
   rw [polyParity_xor, polyParity_shift, divX_numerator_parity, polyParity_polyValue_zero]
   cases h0 : polyParity P <;> cases h1 : digit1 P <;>
     cases hv : blockParity false v <;> simp [h0, h1, hv]
