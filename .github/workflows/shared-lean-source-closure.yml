@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-a1lb-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
+        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-a1lb-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw36-d104", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -74,6 +74,10 @@ on:
         description: "Exact source revision used by the Raw46 C1=1LA run"
         type: string
         default: "5f10485f1688adc258484e335bdc54133c6857aa"
+      d104_prepare_run_id:
+        description: "D104 generated-source artifact run; empty generates once and uploads it before child checking"
+        type: string
+        default: ""
       d112_child_run_ids:
         description: "Comma-separated run IDs for all 14 successful raw36-d112-child closures"
         type: string
@@ -133,7 +137,7 @@ permissions:
 jobs:
   source-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ startsWith(inputs.preparation_profile, 'raw36-d112') && 360 || 120 }}
+    timeout-minutes: ${{ (startsWith(inputs.preparation_profile, 'raw36-d112') || inputs.preparation_profile == 'raw36-d104') && 360 || 120 }}
     steps:
       - uses: actions/checkout@v4
       - name: Download accepted B1=0LA parent closure for B1=0RA join
@@ -184,6 +188,38 @@ jobs:
           run-id: 46231272694
           name: compiled-lean-source-closure
           path: /tmp/raw40-e0-seven
+      - name: Download D112 source-accepted base closure for D104
+        if: ${{ inputs.preparation_profile == 'raw36-d104' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46249824709
+          name: compiled-lean-source-closure
+          path: /tmp/d104-base
+      - name: Download exact D110 FAR seed bank for D104 generation
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_prepare_run_id == '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46153748009
+          name: raw36-direct-D1-10-recovered
+          path: /tmp/d104-far
+      - name: Download exact D110 structured seed bank for D104 generation
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_prepare_run_id == '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46154479283
+          name: raw36-direct-D1-10-structured-candidates
+          path: /tmp/d104-structured
+      - name: Download generated D104 source tree for additional child check
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_prepare_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.d104_prepare_run_id }}
+          name: raw36-d104-generated-source
+          path: im-results/agent18-raw36-d104/generated
       - name: Download accepted Raw36 D101 source dependency closure for D112
         if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         uses: actions/download-artifact@v4
@@ -569,6 +605,10 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "f412-f1-join" || "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "raw36-d104" ]]; then
+            [[ "$PROOF_ROOT" =~ ^im-results/agent18-raw36-d104/generated/Raw36D104(Kid(01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)|Cover)\.lean$ ]]
+            test -f im-results/agent18-raw36-d104/prepare_source.sh
+            test -f im-results/agent18-raw36-d104/prepare_cover.py
           elif [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
             [[ "$PROOF_ROOT" == "im-results/agent18-raw36-d104/Raw36D104RunGrammar.lean" || "$PROOF_ROOT" == "im-results/agent18-raw36-d104/Raw36D104BinaryCounter.lean" ]]
             test -f "$PROOF_ROOT"
@@ -1666,6 +1706,39 @@ jobs:
           set -euo pipefail
           python3 im-results/agent19-raw40-cut/prepare_ten_family_sources.py
 
+      - name: Generate D104 full source tree once
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_prepare_run_id == '' }}
+        run: |
+          set -euo pipefail
+          bash im-results/agent18-raw36-d104/prepare_source.sh /tmp/d104-far/found.tsv /tmp/d104-structured/structured.json
+      - name: Preserve generated D104 source before costly Lean child compilation
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_prepare_run_id == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw36-d104-generated-source
+          path: im-results/agent18-raw36-d104/generated/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify generated D104 source inventory
+        if: ${{ inputs.preparation_profile == 'raw36-d104' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          test -s "$PROOF_ROOT"
+          (cd im-results/agent18-raw36-d104/generated && sha256sum -c SHA256SUMS --quiet)
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("im-results/agent18-raw36-d104/generated/tree-summary.json")
+          d = json.loads(p.read_text())
+          assert d["parent"] == "1RB---_1RC---_0RD---_0LD0LE_------_------"
+          assert d["cut"] == 5 and d["weighted_bound"] == 2100
+          assert d["open"] == d["rendered"] == 60104
+          assert d["far"] == 58657 and d["proven"] == 1444 and d["cycle"] == 3 and d["last"] == 0
+          assert d["open_sha256"] == "584ea84f4f6594949996c04c132eead34de829d56a8e7ddba234385d10502630"
+          assert d["branches"] == [1,4,5,7,10,11,12,13,14,16,17,20,21,22,23]
+          print("PASS: exact D104 source inventory; Lean proof gate remains")
+          PY
       - name: Generate exact D112 3,841-leaf source tree and parent Cover
         if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         env:
@@ -1870,6 +1943,22 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PREPARATION_PROFILE" == "raw36-d104" ]]; then
+            overrides+=(--source-root /tmp/d104-base/compiled)
+            overrides+=(--source-root im-results/agent18-raw36-d104)
+            overrides+=(--source-root im-results/agent18-raw36-d104/generated)
+            overrides+=(--source-root im-results/agent18-raw36-d112-far)
+            overrides+=(--source-root im-results/agent29-raw36)
+            overrides+=(--source-root im-results/agent31-three-hole-tnf)
+            precompiled+=(--precompiled-manifest /tmp/d104-base/manifest.json --precompiled-dir /tmp/d104-base/compiled)
+            provenance+=(--provenance-input /tmp/d104-base/manifest.json)
+            provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/SHA256SUMS)
+            provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/tree-summary.json)
+            provenance+=(--provenance-input im-results/agent18-raw36-d104/prepare_source.sh)
+            provenance+=(--provenance-input im-results/agent18-raw36-d104/prepare_cover.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d104/generate_d104.py)
+            jobs=4
+          fi
           if [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
             overrides+=(--source-root im-results/agent29-raw36)
             overrides+=(--source-root im-results/agent31-three-hole-tnf)
@@ -2326,7 +2415,17 @@ jobs:
           for name in re.findall(r"'([^']+)' does not depend on any axioms",log):
               if name in declarations: raise SystemExit(f"duplicate theorem {name}")
               declarations[name]=set()
-          if profile == 'raw46-onelb-full':
+          if profile == 'raw36-d104':
+              root_name = pathlib.Path(os.environ['PROOF_ROOT']).stem
+              if root_name == 'Raw36D104Cover':
+                  expected = 'BB6.Agent18D104Cut.d104_full_cover'
+              else:
+                  child = root_name.removeprefix('Raw36D104Kid')
+                  expected = f'BB6.Agent18Raw36D104Kid{child}.kid{child}_cover'
+              if expected not in declarations:
+                  raise SystemExit(f'missing exact D104 root theorem report: {expected}')
+              targets = {expected: declarations[expected]}
+          elif profile == 'raw46-onelb-full':
               expected={'BB6.Agent12Raw46OneLB.parent_table','BB6.Agent12Raw46OneLB.all_completions','BB6.Agent12Raw46OneLB.cover'}
               missing=expected-set(declarations)
               if missing: raise SystemExit(f"missing Raw46 root theorem reports: {sorted(missing)}")
