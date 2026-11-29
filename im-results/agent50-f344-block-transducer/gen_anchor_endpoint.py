@@ -33,10 +33,10 @@ def main() -> None:
     end_word = int(W[::-1], 2)
     seed = [int(c, 16) for c in SEED]
     seed_literal = "[" + ", ".join(map(str, seed)) + "]"
-    target_left_len = 40 + 4 * len(seed)
+    target_left_len = 44 + 4 * len(seed)  # include the explicit trailing blank sentinel block
     left_padding = 894 - target_left_len
     right_padding = WIDTH - 894
-    if target_left_len != 684 or left_padding != 210 or right_padding != 130:
+    if target_left_len != 688 or left_padding != 206 or right_padding != 130:
         raise SystemExit(f"unexpected aligned anchor lengths: {(target_left_len, left_padding, right_padding)}")
     text = f"""import HierBlock
 import BlankPadding
@@ -59,7 +59,7 @@ theorem anchor_exec :
   ⟨anchorSummary.cost, by decide, anchorSummary_good [] []⟩
 
 def anchorSeedBlocks : List Nat := {seed_literal}
-def anchorSuffix : List Bool := (bits anchorSeedBlocks).tail
+def anchorSuffix : List Bool := (bits anchorSeedBlocks).tail ++ List.replicate 4 false
 
 theorem word_zero (n : Nat) : word n 0 = List.replicate n false := by
   induction n with
