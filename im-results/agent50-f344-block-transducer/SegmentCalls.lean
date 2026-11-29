@@ -164,5 +164,35 @@ theorem segment_batch (x y : Bool) (r k n : Nat) (s t : List Bool)
   exact x_batch n x _ _ (nines_batch r (halfCalls x n) _ _
     (y_batch k (3^r*halfCalls x n) y s t h))
 
+structure Segment where
+  x : Bool
+  y : Bool
+  r : Nat
+  k : Nat
+
+def chainPrefix : List Segment → List Bool → List Bool
+  | [], s => s
+  | g::gs, s => segPrefix g.x g.y g.r g.k (chainPrefix gs s)
+
+def chainCount : List Segment → Nat → Nat
+  | [], n => n
+  | g::gs, n => chainCount gs (segCount g.x g.y g.r g.k n)
+
+def chainFlip : List Segment → Nat → List Segment
+  | [], _ => []
+  | g::gs, n =>
+    ⟨flipN g.x n,flipN g.y (3^g.r*halfCalls g.x n),g.r,g.k⟩ ::
+      chainFlip gs (segCount g.x g.y g.r g.k n)
+
+theorem chain_batch (gs : List Segment) (n : Nat) (s t : List Bool)
+    (h : GPath (chainCount gs n) s t) :
+    GPath n (chainPrefix gs s) (chainPrefix (chainFlip gs n) t) := by
+  induction gs generalizing n with
+  | nil => exact h
+  | cons g gs ih =>
+    exact segment_batch g.x g.y g.r g.k n _ _ (ih (segCount g.x g.y g.r g.k n) h)
+
+#print axioms chain_batch
+
 #print axioms segment_batch
 end BB6.Agent50F344Finite
