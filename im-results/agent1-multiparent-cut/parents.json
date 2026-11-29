@@ -283,5 +283,16 @@
     "limit": 1000,
     "bound": 1000,
     "certified": []
+  },
+  "raw19_0lb": {
+    "table": "1RB---1RC---0LC0LB------------------",
+    "cut": 3,
+    "holes": 8,
+    "query_steps": 4,
+    "query_slot": 3,
+    "depth": 4,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": []
   }
 }
