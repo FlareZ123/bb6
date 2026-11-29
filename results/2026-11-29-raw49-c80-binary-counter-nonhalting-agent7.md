@@ -55,4 +55,4 @@ The recurrence replaces the earlier proposed constant 84-step C80 pump in the se
 
 ## Scope
 
-This is a complete all-completions nonhalting theorem for one one-hole residual (literal key 800358) inside the seven-hole Raw49 parent. It is not the complete Raw49 parent Cover, does not consume Raw49 from Canonical37, and does not establish a universal BB(6) upper bound. The separate 95-child Raw49 parent join and its downstream global membership/consumption are tracked in the [Raw49 transfer dossier](../im-results/agent7-raw49-transfer/README.md).
+This is a complete all-completions nonhalting theorem for one one-hole residual (literal key 800358) inside the seven-hole Raw49 parent. It is not itself the complete Raw49 parent Cover. That separate 95-child parent Cover is now source accepted at weighted bound 7,014 in the [Raw49 parent result](2026-11-29-raw49-seven-hole-parent-cover-agent7.md). Global Canonical37 membership/consumption remains a separate obligation; this leaf theorem does not establish a universal BB(6) upper bound. See the [Raw49 transfer dossier](../im-results/agent7-raw49-transfer/README.md).
