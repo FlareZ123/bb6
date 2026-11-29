@@ -56,7 +56,8 @@ theorem actual_double_range_return (s j I K k : Nat) (d P P2 : Int)
   have hs' : 27*value B=12*c*m+9*c^2-2*Q := by grind +ring
   change c*(delta-72)=(3*value B+1)*(81*value B-9*c*c+6*Q+c*(23-4*N+4*count 0 B))-75*c-c*(secondSum 0 B+12*count 0 B*value B) at hnum
   have hnum' : c*(delta-72)=numList c N Q (count 0 B) B := by
-    simpa [numList,numerator,ell,lowSum_eq] using hnum
+    simp only [numList,numerator,ell,lowSum_eq,Int.zero_add]
+    grind +ring
   have hthird : ∀ D : List Bool, delta≠72+216*value D := by
     intro D hd
     have hno := roster_no_third z hzr C B D k m hC hC' hfz hpz hms hs'
