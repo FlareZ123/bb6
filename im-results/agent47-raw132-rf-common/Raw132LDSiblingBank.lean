@@ -1,4 +1,5 @@
 import Raw132LDHardCovers
+import Raw132LDLEPair
 import Raw132LD1759Hub
 import Raw132RF805
 import Raw132LA2605
@@ -15,17 +16,17 @@ namespace BB6.Agent47Raw132LDSiblingBank
 
 open BB6Coverage BB6.Agent46CanonicalCut
 
-/-- The 14 exact residual cylinders from the Raw132 E0=1LD/E1 sibling
+/-- The 16 exact residual cylinders from the Raw132 E0=1LD/E1 sibling
     frontier which now have arbitrary-bound Cover certificates. -/
 def residualLabels : List String :=
   [ "0LE/3542", "0RF/805",
     "1LA/2529", "1LA/2605", "1LA/2712",
     "1LB/4929",
     "1LE/21", "1LE/44", "1LE/4516", "1LE/4517", "1LE/4518", "1LE/11861",
-    "1LF/7232", "1RF/2009" ]
+    "1LF/7232", "1RF/2009", "1LE/10147", "1LF/14341" ]
 
 theorem residualLabels_nodup_Bank : residualLabels.Nodup := by decide
-theorem residualLabels_length_Bank : residualLabels.length = 14 := by decide
+theorem residualLabels_length_Bank : residualLabels.length = 16 := by decide
 
 /-- Re-export the eight exact table Covers assembled in Agent20's hard-cover adapter. -/
 theorem cover_21Bank := BB6.Agent20Raw132LDHardCovers.cover_21
@@ -64,6 +65,10 @@ theorem cover_2712Bank (B : Nat) :
   intro m hm
   exact weighted_of_never B m (BB6.Agent2Raw132LAPair.never true m hm)
 
+/-- Agent20's two additional exact E1 sibling Covers. -/
+theorem cover_10147Bank := BB6.Agent20Raw132LDLEPair.cover10147
+theorem cover_14341Bank := BB6.Agent20Raw132LDLEPair.cover14341
+
 /-- Agent31's two additional exact residual Covers. -/
 theorem cover_3542Bank := BB6.Agent31Raw132LD0LE3542Cover.cover
 theorem cover_7232Bank := BB6.Agent31Raw132LDLF7232Cover.cover
@@ -88,7 +93,7 @@ theorem ld1759_hub2_to_hub3Bank :=
 theorem ld1759_hub3_to_hub4Bank :=
   BB6.Agent47Raw132LD1759Hub.hub3_to_hub4Hub
 
-/-- Reusable package of all 14 distinct LD sibling Covers at any weighted bound. -/
+/-- Reusable package of all 16 distinct LD sibling Covers at any weighted bound. -/
 structure Covers (B : Nat) : Prop where
   c21 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,21,17,0,14,18,24,13])
   c44 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,9,13,23,17,0,14,18,24,4])
@@ -104,12 +109,14 @@ structure Covers (B : Nat) : Prop where
   c4929 : Cover (WeightedBound B) (FAR.fromCodes [7,18,11,4,13,23,17,24,14,6,2,11])
   c7232 : Cover (WeightedBound B) (FAR.fromCodes [7,23,11,24,13,8,17,3,14,22,10,15])
   c11861 : Cover (WeightedBound B) (FAR.fromCodes [7,13,11,24,13,1,17,20,14,18,7,20])
+  c10147 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,0,17,20,14,19,5,0])
+  c14341 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,0,17,11,14,22,22,0])
 
 theorem covers_Bank (B : Nat) : Covers B :=
   ⟨ cover_21Bank B, cover_44Bank B, cover_805Bank B, cover_2009Bank B,
     cover_2529Bank B, cover_2605Bank B, cover_2712Bank B, cover_3542Bank B,
     cover_4516Bank B, cover_4517Bank B, cover_4518Bank B, cover_4929Bank B,
-    cover_7232Bank B, cover_11861Bank B ⟩
+    cover_7232Bank B, cover_11861Bank B, cover_10147Bank B, cover_14341Bank B ⟩
 
 #print axioms residualLabels_nodup_Bank
 #print axioms residualLabels_length_Bank
@@ -125,6 +132,8 @@ theorem covers_Bank (B : Nat) : Covers B :=
 #print axioms cover_2605Bank
 #print axioms cover_2529Bank
 #print axioms cover_2712Bank
+#print axioms cover_10147Bank
+#print axioms cover_14341Bank
 #print axioms cover_3542Bank
 #print axioms cover_7232Bank
 #print axioms independent_4517Bank
