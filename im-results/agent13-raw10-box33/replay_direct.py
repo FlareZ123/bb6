@@ -273,10 +273,10 @@ def run_direct(args):
         for t in list(unresolved):
             auto_table=[24 if c==0 else c-1 for c in t]
             trace=autopump.trace(auto_table,5000)
+            cs=[autopump.evaluate(c,0) for c in trace]
+            inds=autopump.defaultdict(list)
+            for ii,cc in enumerate(cs):inds[cc].append(ii)
             def candidates_window(start):
-                cs=[autopump.evaluate(c,0) for c in trace]
-                inds=autopump.defaultdict(list)
-                for ii,cc in enumerate(cs):inds[cc].append(ii)
                 for ii,cc in sorted(enumerate(cs[start:start+400],start),
                     key=lambda x:(min(map(len,x[1][1:])),sum(map(len,x[1][1:])),x[0])):
                     q0,l0,r0=cc
@@ -296,7 +296,7 @@ def run_direct(args):
                     key=(candidate[0],autopump.canonical(candidate[1]),autopump.canonical(candidate[2]))
                     if key in seen_candidates:continue
                     seen_candidates.add(key);attempts+=1
-                    if attempts>150:break
+                    if attempts>250:break
                     solution=autopump.solve(auto_table,candidate,autopump.targetnext(candidate),200)
                     if solution:
                         result=(ii,candidate,solution);break
