@@ -185,7 +185,7 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     assert len(raw39_replay.get("chunks", [])) == receipt["raw39_replay_chunk_count"]
     assert len(replay.get("chunks", [])) == receipt["checkpoint_chunk_count"]
     assert raw112["raw39_transport_mode"] == raw39_replay["mode"]
-    assert raw47["raw47_transport"]["relocation"]["report"] == replay
+    assert predecessor["raw47_transport"]["relocation"]["report"] == replay
     assert raw112["source_revision"] == run["head_sha"]
     assert raw112["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert raw112["remaining_residual_count"] == 38

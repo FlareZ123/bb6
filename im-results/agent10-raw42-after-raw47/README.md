@@ -72,7 +72,11 @@ The Raw112-after-Raw39 workflow now has an export step after a successful
 Raw47 full consumer. It packages the dependency-closed .olean import cone
 rooted at Raw47Canonical37AfterRaw112, together with its Lean/source/object
 identity manifest, exact Raw112/Raw47 receipts, and generated Raw39/Raw47
-bridge and replay-chunk sources. The package is named
+bridge sources and explicit synthetic import descriptors for native KernelStage
+replay chunks. These descriptors are not Lean source programs: each is bound
+to its replay report, per-stage imports/object list, output .olean hash, and
+KernelStage.lean/C/binary hashes. The full replay metadata and tool files are
+packaged and checked. The package is named
 canonical37-kernel-closure.
 
 The export uses tools/lean_compile_closure.py in manifest-only mode to retain
@@ -89,10 +93,12 @@ conditional and final theorems. This path bypasses reconstruction of Raw39 and
 Raw112 and bypasses Raw47 checkpoint replay. The original checkpoint/replay
 path remains available as a fallback.
 
-**Validation status:** Python syntax/import smoke and a fixture-based
-packaging test passed in [run 46214606973](https://github.com/FlareZ123/bb6/actions/runs/46214606973).
-The direct-import path has not yet been exercised end-to-end: no successful
-producer run has emitted this artifact. Run 46209244730 was dispatched before this
+**Validation status:** the earlier syntax/import and basic packager smoke
+[46214606973](https://github.com/FlareZ123/bb6/actions/runs/46214606973) passed,
+but it predates the replay-aware synthetic descriptor extension. The updated
+replay-aware fixture test and smoke run are pending. The direct-import path has
+not yet been exercised end-to-end: no successful producer run has emitted this
+artifact. Run 46209244730 was dispatched before this
 export change and cannot produce the new closure artifact; it remains the
 single selected Raw47 consumer. Do not dispatch a duplicate Raw47 consumer
 merely to test packaging. The first subsequent successful raw47_full run will attempt to produce the
@@ -106,4 +112,4 @@ The parent-only compose run [46207246661](https://github.com/FlareZ123/bb6/actio
 
 The earlier parser failure in [46194673644](https://github.com/FlareZ123/bb6/actions/runs/46194673644) and the path-ordering failure in [46205207167](https://github.com/FlareZ123/bb6/actions/runs/46205207167) are superseded historical attempts. The workflow now creates the audit directory before compilation, and the later parent-only run above passed the full compose gate. Do not rerun the twelve-child merge or parent compose.
 
-The remaining global dependency is a complete source-accepted Raw47 38→37 consumer on the authenticated Raw112-first Canonical38 lineage. Runs [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) and [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730) are currently active in the same Agent10 workflow; coordinate one full Raw47 source-consumption path and reuse its authenticated checkpoint. Once Canonical37 is accepted, invoke the existing Raw42 consumer with raw42_run_id=46207246661, the accepted Raw47 local-parent run 46068688341, and the authenticated checkpoint/run ID produced by the successful Raw47 consumer. The consumer must still prove the exact Canonical37→Canonical36 complement and fixed-score theorem with its full source/axiom gate. Until then, the public frontier remains **Canonical38 with 38 residual Covers**. Keep all Raw42 material in `im-results/`; do not promote a parent-only intermediate to `results/`.
+The remaining global dependency is a complete source-accepted Raw47 38→37 consumer on the authenticated Raw112-first Canonical38 lineage. Run [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) was cancelled before Raw47 replay; [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730) is the sole retained in-progress consumer. It predates the replay-aware closure export and cannot emit that artifact. Coordinate one full Raw47 source-consumption path and reuse its authenticated checkpoint. Once Canonical37 is accepted, invoke the existing Raw42 consumer with raw42_run_id=46207246661, the accepted Raw47 local-parent run 46068688341, and the authenticated checkpoint/run ID produced by the successful Raw47 consumer. The consumer must still prove the exact Canonical37→Canonical36 complement and fixed-score theorem with its full source/axiom gate. Until then, the public frontier remains **Canonical38 with 38 residual Covers**. Keep all Raw42 material in `im-results/`; do not promote a parent-only intermediate to `results/`.
