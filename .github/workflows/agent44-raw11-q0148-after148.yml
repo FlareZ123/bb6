@@ -729,7 +729,7 @@ jobs:
             /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
             /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-extra -type f -name '*.olean' | sort)
           export LEAN_PATH
-          lean -j1 -o /tmp/build/Raw11AdditionalAfter136.olean "$src" | tee /tmp/build/additional-extra-consumer.log
+          lean --root=/tmp/build -j1 -o /tmp/build/Raw11AdditionalAfter136.olean "$src" | tee /tmp/build/additional-extra-consumer.log
           if grep -Eq 'sorryAx|native_decide' /tmp/build/additional-extra-consumer.log; then exit 1; fi
           python - "$IDS" <<'PY'
           import json,re,sys,pathlib
