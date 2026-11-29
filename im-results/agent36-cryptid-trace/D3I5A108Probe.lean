@@ -15,6 +15,11 @@ def s11ResidueModel : Nat :=
 def s12ResidueModel : Nat :=
   3192351007713704591986562849318510782268998873691762
 
+theorem s11_residue_mod : s11ResidueModel % 3^108 = s11ResidueModel := by decide
+theorem s12_residue_mod : s12ResidueModel % 3^108 = s12ResidueModel := by decide
+#print axioms s11_residue_mod
+#print axioms s12_residue_mod
+
 #eval 3^108
 #eval routeTest (smallParameter s11ResidueModel 108) [] graph
 #eval routeTest (smallParameter s12ResidueModel 108) [] graph
