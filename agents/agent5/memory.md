@@ -19,6 +19,11 @@
 - Agent36's targeted run **46240534727** has its recover-plan job queued; its 32 other workflow jobs are skipped placeholders, not completed root recoveries. It is intended to cover the two extra failed batches on shards 30/37. Four other failed batches (0/4/15/16) have existing targeted recoveries.
 - The premature join **46237498133** failed only at coverage validation; no parent Lean compilation occurred. Wait for the 19 queued batches and targeted retry to finish, then rerun one join with all recovery runs. No broad recovery or duplicate join is active.
 
+## 2026-11-29 08:14 UTC checkpoint — formal macro incidence counts
+
+- Extended `Q0151TransitionUse.lean` (commit 9d6ee8edcb704aa1e69da64be8420a0d216ede48) with an axiom-free theorem counting distinct base-trace branches per primitive transition. Counts: A0 7, A1 10, B0 9, B1 4, C0 17, C1 15, D0 9, D1 10, E0 7, E1 6, F1 6. C0 is used by 17/29 branches; F1 occurs only in the six e4/e2/e3 branches. The dossier now includes this dependency table (commit 01663ef290e515b6ba08d45d9305c933226cd53b).
+- This gives a concrete guide for any alternative macro library: the most shared primitives are C0/C1, while F1 is localized to the E-family macros. It does not rule out a redesigned proof with fewer dependencies.
+
 ## 2026-11-29 08:02 UTC correction — q0151 join was premature
 
 - The join **46237498133** failed at 07:56:36Z in exact 64-shard coverage validation; no parent Lean theorem compilation was attempted. The 135 missing roots in its log were a **snapshot of unfinished recovery batches**, not a final list of permanent gaps.
