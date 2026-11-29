@@ -396,7 +396,7 @@ jobs:
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 --source-root /tmp/canonical37-predecessor/sources --precompiled-manifest /tmp/canonical37-predecessor/manifest.json --precompiled-dir /tmp/canonical37-predecessor "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentCut ] && [[ "$PARENT" == raw15 || "$PARENT" == raw17_0lc || "${PARENT}" == raw17_0lc_0rd || "$PARENT" == raw17_0lc_0rd_0rd || "$PARENT" == raw17_0lc_0rd_0re || "$PARENT" == raw17_0lc_0rd_0ra || "$PARENT" == raw17_0lc_0rd_1rd ]]; then
             # Q00400A/B and the Raw17_0Lc residual use Agent13's BlockFAR implementation.
-            python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 \
+            python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 8 \
               --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean "$ROOT" | tee /tmp/a46-raw13.log
           else
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 "$ROOT" | tee /tmp/a46-raw13.log
