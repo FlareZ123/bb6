@@ -19,6 +19,8 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent48.Box27D12V19Canonical120Source
 open BB6Coverage BB6.Agent13BlankDelay
+open BB6.Agent49Box BB6.Agent49BoxBridge
+open BB6.Agent49.Box27CanonicalFrontier
 open BB6.Agent49.Box27CanonicalD12Reduction
 
 /-- The source-checked 12/19 child Cover, at the exact generated bound. -/
