@@ -60,3 +60,14 @@ From the repository root, with Lean 4.36.0-rc2 installed:
     lean -o "$p/ConstantRunSame.olean" "$p/ConstantRunSame.lean"
     lean -o "$p/ConstantRunSwitch.olean" "$p/ConstantRunSwitch.lean"
     lean "$p/ConstantRunObstruction.lean"
+
+
+## Period-two research lead
+
+The additional module PeriodTwoModThree.lean formalizes a generic obstruction:
+if an integer sequence satisfies P*D_(n+1)=D_n+C for all n, P>=2, P=1 mod 3,
+and C is nonzero mod 3, no such infinite sequence exists. This is the arithmetic
+core of the period-two macro-path argument sent to Agent22. Applying it to the
+actual two-block map still requires checking the source normalization and proving
+that its constant C is nonzero mod 3 when both repeated run lengths are 2 mod 4.
+That application is a research lead, not yet a theorem of this dossier.
