@@ -502,6 +502,16 @@ end Group491
 #print axioms weightedTransfer_g313_i1
 #print axioms weightedTransfer_g322_i1
 #print axioms weightedTransfer_g491_i1
+#print axioms Group31.WeightedTransfer
+#print axioms Group49.WeightedTransfer
+#print axioms Group70A.WeightedTransfer
+#print axioms Group70B.WeightedTransfer
+#print axioms Group118.WeightedTransfer
+#print axioms Group177.WeightedTransfer
+#print axioms Group267.WeightedTransfer
+#print axioms Group313.WeightedTransfer
+#print axioms Group322.WeightedTransfer
+#print axioms Group491.WeightedTransfer
 #print axioms allChangedDominatorTransfers
 
 end BB6.RosterMerge
