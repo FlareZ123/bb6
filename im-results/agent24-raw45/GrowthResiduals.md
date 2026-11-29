@@ -57,3 +57,16 @@ Key aa first exposed:
 Here F0 is unassigned.
 
 These should be analyzed for analogous expanding-block or translated-growth invariants. The current generator's n-gram search only tries widths 1--6 and its 1,000-step cycle search; it correctly leaves these cases unresolved. The existing Raw45D2DLGrowth.lean proof is the best immediate template for a kernel-checked growth extension. A JS port used during exploration misclassified some leaves, so trust the Python generator and Lean source gates.
+
+### Lean target suggested by the existing growth framework
+
+For the existing SweepPumping list-tape semantics, use the phase
+phaseT k := ⟨0, rep P (4*k), []⟩, where P is the one symbol. The event at k=0 is the blank initial configuration, so the entry theorem should be the zero-step identity. The key lemma to prove is:
+
+~~~lean
+theorem growthT (k : Nat) :
+    run0 tableT (12*k + 18) (phaseT k) = some (phaseT (k+1)) := by
+  ...
+~~~
+
+Then instantiate the existing never_of_growth theorem with entry time 0. The proof can factor the macro into the six-step setup, a left sweep of length 4*k+4, four fixed turn moves, and 2*k+1 right-sweep packets of four moves each. This is a concrete Lean target, not yet implemented.
