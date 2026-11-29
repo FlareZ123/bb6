@@ -19,6 +19,7 @@ sys.path[:0] = [str(IM/x) for x in (
     "agent32-raw59")]
 from generate_four_hole import masks, move, slot
 from emit_ngram import emit as emit_ngram
+from emit_long_last import emit_long_last
 
 B = SPEC["bound"]
 # The Z family fixes both E1 and C1, unlike the six-hole E1 siblings.
@@ -191,9 +192,17 @@ def generate():
         assert set(cert)==set(range(len(rows)))
         stats=Counter()
         sizes={}
+        # Exact long last-hole runs must not be reduced inside a monolithic
+        # prefixCheck. Preserve the audit tree and split only their ancestors.
+        long_lasts = {int(key): (steps, s) for key, (_, steps, s)
+                      in SPEC["late"].items() if steps >= 10000}
+        long_nodes = set()
         def inspect(t):
             tag=t[0];stats[tag]+=1
             n=1+sum(inspect(k) for k in t[3]) if tag=="split" else 1
+            if ((tag == "open" and index[t[1]] in long_lasts) or
+                (tag == "split" and any(id(k) in long_nodes for k in t[3]))):
+                long_nodes.add(id(t))
             sizes[id(t)]=n
             return n
         inspect(tree)
@@ -213,7 +222,10 @@ def generate():
             return f".split {n} {slot(s)} (byMove [\n"+",\n".join(map(render,kids))+"])"
         def deps(t):
             if t[0]=="open":
-                return {modules[index[t[1]]]} if index[t[1]] in modules else set()
+                i = index[t[1]]
+                if i in long_lasts:
+                    return {"Raw55LongQuery"}
+                return {modules[i]} if i in modules else set()
             if t[0]=="split":
                 return set().union(*(deps(k) for k in t[3]))
             return set()
@@ -252,7 +264,13 @@ theorem c_{name} : zipCheck {B} {p} t_{name} = true :=
   split_checked {p} {n} {slot(s)} k_{name} q_{name} kcheck_{name}
 """
         def local(t,p,name):
-            if sizes[id(t)]<=CHUNK:
+            if t[0] == "open" and index[t[1]] in long_lasts:
+                i = index[t[1]]
+                steps, s = long_lasts[i]
+                assert i not in used
+                used.add(i)
+                return emit_long_last(p, name, rows[i], steps, s, B, slot(s), cert[i])
+            if sizes[id(t)]<=CHUNK and id(t) not in long_nodes:
                 return f"""def t_{name} : Audit := {render(t)}
 theorem c_{name} : zipCheck {B} {p} t_{name} = true := by
   rw [← BB6.Agent48PrefixAudit.prefixCheck_eq]
