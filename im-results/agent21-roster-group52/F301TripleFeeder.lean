@@ -95,7 +95,7 @@ def TripleFeeder (t : List Bool) : Prop :=
 
 /-- A triple-free tail cannot halt immediately. If the earlier feeder
     is absent, its next entire even step retains triple-freeness. -/
-theorem evenStep_tripleFree (l t : List Bool) (h : TripleFree t)
+theorem evenStep_tripleFree_triple301 (l t : List Bool) (h : TripleFree t)
     (hf : ¬ TripleFeeder t) :
     ∃ l' t', (evenStep l t).next = phaseCfg false l' t' ∧ TripleFree t' := by
   have hs := tripleFree_evenSuffix t h
@@ -135,33 +135,33 @@ inductive FeederHit : List Bool → List Bool → Prop where
       (h : (evenStep l t).next = phaseCfg false l' t') (ht : FeederHit l' t') :
       FeederHit l t
 
-theorem evenHalt_implies_feeder {l t : List Bool} {n : Nat}
+theorem evenHalt_implies_feeder_triple301 {l t : List Bool} {n : Nat}
     (hh : EvenHalt l t n) (h : TripleFree t) : FeederHit l t := by
   induction hh with
   | terminal l t ht =>
     by_cases hf : TripleFeeder t
     · exact .hit l t hf
-    · obtain ⟨l',t',he,_⟩ := evenStep_tripleFree l t h hf
+    · obtain ⟨l',t',he,_⟩ := evenStep_tripleFree_triple301 l t h hf
       rw [ht] at he
       contradiction
   | advance l t l' t' n ht _ ih =>
     by_cases hf : TripleFeeder t
     · exact .hit l t hf
-    · obtain ⟨l'',t'',he,hs⟩ := evenStep_tripleFree l t h hf
+    · obtain ⟨l'',t'',he,hs⟩ := evenStep_tripleFree_triple301 l t h hf
       rw [ht] at he
       simp [phaseCfg,cfg] at he
       rcases he with ⟨rfl,rfl⟩
       exact .advance _ _ _ _ ht (ih hs)
 
-theorem root_evenHalt_implies_feeder (n : Nat) (hh : EvenHalt [] [] n) :
+theorem root_evenHalt_implies_feeder_triple301 (n : Nat) (hh : EvenHalt [] [] n) :
     FeederHit [] [] := by
-  apply evenHalt_implies_feeder hh
+  apply evenHalt_implies_feeder_triple301 hh
   intro n
   exact Or.inl (by cases n <;> rfl)
 
-#print axioms evenStep_tripleFree
-#print axioms evenHalt_implies_feeder
-#print axioms root_evenHalt_implies_feeder
+#print axioms evenStep_tripleFree_triple301
+#print axioms evenHalt_implies_feeder_triple301
+#print axioms root_evenHalt_implies_feeder_triple301
 
 /-- Prefixing by a zero cannot erase an existing triple. -/
 theorem tripleFree_unpush_zero (t : List Bool) (h : TripleFree (push false t)) :
@@ -170,7 +170,7 @@ theorem tripleFree_unpush_zero (t : List Bool) (h : TripleFree (push false t)) :
   simpa only [get_push_succ, Nat.add_assoc] using h (n+1)
 
 /-- Left normalization never erases a triple already in the tail. -/
-theorem leftExit_input_tripleFree (l t : List Bool)
+theorem leftExit_input_tripleFree_triple301 (l t : List Bool)
     (h : TripleFree (leftExit l t).tail) : TripleFree t := by
   induction l,t using leftExit.induct with
   | case1 l t h0 l' t' h1 ih =>
@@ -217,7 +217,7 @@ theorem evenLeft_head_zero (l t : List Bool) : get (evenLeft l t) 0 = false :=
 
 /-- At every feeder the next even phase really contains a triple, independent
     of the entire left stack. This is not an abstract false-positive edge. -/
-theorem feeder_forces_triple (l t : List Bool) (hf : TripleFeeder t) :
+theorem feeder_forces_triple_triple301 (l t : List Bool) (hf : TripleFeeder t) :
     ∃ l' t', (evenStep l t).next = phaseCfg false l' t' ∧ ¬ TripleFree t' := by
   rcases hf with ⟨h1,h2,h3⟩
   let u := (evenSuffix t).tail.tail
@@ -232,7 +232,7 @@ theorem feeder_forces_triple (l t : List Bool) (hf : TripleFeeder t) :
     rw [leftExit]
     simp only [hz,ite_true]
     split
-    · exact fun h => hbad (leftExit_input_tripleFree _ _ h)
+    · exact fun h => hbad (leftExit_input_tripleFree_triple301 _ _ h)
     · exact hbad
   refine ⟨(leftExit L u).left,(leftExit L u).tail,?_,hbad'⟩
   unfold evenStep
@@ -240,7 +240,7 @@ theorem feeder_forces_triple (l t : List Bool) (hf : TripleFeeder t) :
 
 /-- A long feeder (k >= 2) halts after exactly one more even section,
     since its first left normalization exits immediately with 01 11. -/
-theorem long_feeder_halts_next (l t : List Bool) (hf : TripleFeeder t)
+theorem long_feeder_halts_next_triple301 (l t : List Bool) (hf : TripleFeeder t)
     (hk : 0 < (splitOnes t).1) :
     ∃ l' t', (evenStep l t).next = phaseCfg false l' t' ∧
       (evenStep l' t').next = none := by
@@ -265,8 +265,24 @@ theorem long_feeder_halts_next (l t : List Bool) (hf : TripleFeeder t)
     simp only [get_cons_succ_f301,get_cons_zero_f301, u,get_tail]
     simp [h2,h3]
 
-#print axioms leftExit_input_tripleFree
-#print axioms feeder_forces_triple
-#print axioms long_feeder_halts_next
+#print axioms leftExit_input_tripleFree_triple301
+#print axioms feeder_forces_triple_triple301
+#print axioms long_feeder_halts_next_triple301
+
+/-- Close the authentic blank-root obligation once the new feeder is excluded. -/
+theorem root_nohalt_of_no_feeder_triple301 (h : ¬ FeederHit [] []) :
+    ∀ n, ¬ SectionHalt [] [] n :=
+  root_nohalt_of_even_nohalt_phase301 (fun n hn => h (root_evenHalt_implies_feeder_triple301 n hn))
+
+open BB6.Coverage BB6.Agent13BlankDelay in
+theorem group52_weighted_of_no_feeder_triple301 (B : Nat) (h : ¬ FeederHit [] []) :
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member0)) ∧
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member1)) ∧
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member2)) ∧
+    WeightedBound B (BB6.CoverageAdapter.toAgent8Machine (literal BB6.Agent21Group52.member3)) :=
+  all_group52_weighted_f301 B (root_nohalt_of_no_feeder_triple301 h)
+
+#print axioms root_nohalt_of_no_feeder_triple301
+#print axioms group52_weighted_of_no_feeder_triple301
 
 end BB6.Agent21F301
