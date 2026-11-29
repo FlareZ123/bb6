@@ -2646,7 +2646,15 @@
     "depth": 6,
     "limit": 1000,
     "bound": 1000,
-    "certified": [],
+    "certified": [
+      {
+        "table": "1RB---1RC0RF0RD1LD1LE1LA0RD1LC0LD0RF",
+        "module": "Raw133LeftOdo",
+        "kind": "static",
+        "import_module": "Raw133LeftOdo",
+        "safe": "BB6Generated.Raw133LeftOdo.safe"
+      }
+    ],
     "scan_depth_boundary": true,
     "auto_late_state_far": true,
     "extra_far_block_rle": true,
