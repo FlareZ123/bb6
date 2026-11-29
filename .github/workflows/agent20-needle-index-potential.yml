@@ -17,6 +17,11 @@ on:
         type: string
         required: false
         default: ''
+      terminal_path:
+        description: 'Comma-separated predecessor valuation path from 2^K; use - for the terminal root'
+        type: string
+        required: false
+        default: '-'
       cancellation_r12:
         description: 'Run exact GMP initial cancellation-feeder r=12 parent scan, not Lean'
         type: boolean
@@ -213,11 +218,13 @@ jobs:
       - name: Exhaust all ordinary parent valuations and the unique large cancellation exception
         env:
           TERMINAL_K: ${{ inputs.terminal_k }}
+          TERMINAL_PATH: ${{ inputs.terminal_path }}
         run: |
           set -euo pipefail
           export OMP_NUM_THREADS=4
           [[ "$TERMINAL_K" =~ ^[0-9]+$ ]]
-          /tmp/terminal-sparse-scan "$TERMINAL_K" - all 1 0 10000000 2>&1 | tee /tmp/terminal-sparse.log
+          [[ -n "$TERMINAL_PATH" ]]
+          /tmp/terminal-sparse-scan "$TERMINAL_K" "$TERMINAL_PATH" all 1 0 10000000 2>&1 | tee /tmp/terminal-sparse.log
           python3 - <<'PY'
           import os,pathlib,re
           s=pathlib.Path('/tmp/terminal-sparse.log').read_text()
