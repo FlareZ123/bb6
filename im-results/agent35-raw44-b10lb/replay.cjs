@@ -33,13 +33,13 @@ function replay(tree,extra=[]){
  if(hash!=='c8db419a227c2d472a303998c440187d39b95d6a8585467956b7db19365aee41')throw Error('roster mismatch '+hash);
  const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8'),unzip=s=>JSON.parse(zlib.gunzipSync(Buffer.from(s,'base64')));
  const old=unzip(fs.readFileSync(path.join(base,'b1-0LB-partial-pump-bank.json.gz.b64'),'utf8')),ext=JSON.parse(fs.readFileSync(path.join(base,'b1-0LB-frontier-witnesses.json'),'utf8'));
- const rows=JSON.parse(read('long-descriptors.json')).concat(extra);
+ const rows=JSON.parse(read('long-descriptors.json')).concat(JSON.parse(read('multi-descriptors.json')),extra);
  const pump=[...old.pump,...unzip(read('pump-new.json.gz.b64')),...rows.map(([i,e,a,b,k,f])=>rebuild(i,hard[i][0],e,a,b,k,f))];
  const far=read('far-new.tsv').trim().split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>{let [i,t,r,d]=l.split(/\s+/);return [+i,t,Boolean(+r),[...d].map(Number)]});
  far.push([248,hard[248][0],false,[0,1,2,1,0,3,4,1,5,3,0,3]],[641,hard[641][0],false,[0,1,2,3,4,4,5,6,7,4,8,4,4,0,7,4,4,9,4,4]]);
  const last=[],cycle=[];for(let line of read('late.tsv').trim().split('\n')){let [i,k,...v]=line.split(' ');i=+i;v=v.map(Number);if(k==='h')last.push([i,hard[i][0],...v]);else cycle.push([i,hard[i][0],v[0],v[1],Boolean(v[2]),v[3]])}
  const deep=[[126,10],[153,10],[154,10],[253,12],[268,12],[273,12],[291,10],[615,12],[696,12],[697,12]].map(([i,k])=>[i,hard[i][0],k]);
- const external=ext.external, W={pump,far,deep,counter:[],cycle,last,external,miss:[]},seen=new Set();
+ const external=ext.external.filter(r=>[6,7,78,80,196,173,199,200,97,113,197,198,201,202,174,77,79,179,180,181,209,127].includes(r[0])), W={pump,far,deep,counter:[],cycle,last,external,miss:[]},seen=new Set();
  for(let kind of ['pump','far','deep','cycle','last','external'])for(let r of W[kind]){if(r[1]!==hard[r[0]][0]||seen.has(r[0]))throw Error('witness mismatch '+kind+' '+r[0]);seen.add(r[0])}
  W.miss=hard.flatMap((r,i)=>seen.has(i)?[]:[[i,r[0],r[1],r[2],r[3]]]);
  return W;
