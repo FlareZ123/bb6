@@ -80,4 +80,30 @@ def traceSummary : String :=
 #eval traceSummary
 #eval check table cert
 
+def opsWithSecondGap (n : Nat) : List Action :=
+  cert.ops.take 91 ++ List.replicate n Action.step ++ cert.ops.drop 381
+
+def secondRightPasses (n : Nat) : Bool :=
+  match stateAfter (91+n) (opsWithSecondGap n) cert.family,
+        actionAt (91+n) (opsWithSecondGap n) with
+  | some z, some op => (action table op z).isSome
+  | _, _ => false
+
+def wholeTracePasses (n : Nat) : Bool :=
+  (traceRun table (opsWithSecondGap n) cert.family).isSome
+
+def traceSummaryFor (n : Nat) : String :=
+  match traceRun table (opsWithSecondGap n) cert.family with
+  | none => s!"n={n}: traceRun = none"
+  | some out =>
+      s!"n={n}: a={out.a} (expected {cert.a}); b={out.b} (expected {cert.b}); z_ok={decide (out.z.norm = (cert.family.grow cert.increment).norm)}"
+
+#eval ((stateAfter 381 cert.ops cert.family).map (fun z => (z.l,z.r)))
+#eval (List.range 21).map (fun i => 280+i |>.toNat)
+#eval (List.range 21).filter (fun i => secondRightPasses (280+i))
+#eval (List.range 21).filter (fun i => wholeTracePasses (280+i))
+#eval traceSummaryFor 289
+#eval traceSummaryFor 290
+#eval traceSummaryFor 291
+
 end BB6.Agent32Raw30Pump846Debug
