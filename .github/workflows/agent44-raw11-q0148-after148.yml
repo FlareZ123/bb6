@@ -341,7 +341,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52
-          for id in 15144626755 15159003899 15161045625 15159257293 15154832729 15154568902 15154569169 15154663882 15158958272 15017647753 15014940132 15166284252 15163134847 15161467291 15162658933 15162722191; do
+          for id in 15144626755 15159003899 15161045625 15159257293 15154832729 15154568902 15154569169 15154663882 15158958272 15271118488 15017647753 15014940132 15166284252 15163134847 15161467291 15162658933 15162722191; do
             mkdir -p "/tmp/deps/$id"
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
@@ -599,6 +599,13 @@ jobs:
           PY
           sha256sum "$src" > /tmp/build/joint-source-sha256.txt
           lean --version > /tmp/build/joint-toolchain.txt
+
+          leaf_src=im-results/agent44-raw11-holdouts/Raw11LeafCutCrosswalkAfter138.lean
+          leaf_out=/tmp/build/Raw11LeafCutCrosswalkAfter138.olean
+          leaf_log=/tmp/build/raw11-leaf-cut-crosswalk.log
+          lean -j1 -o "$leaf_out" "$leaf_src" | tee "$leaf_log"
+          if grep -Eq 'sorryAx|native_decide' "$leaf_log"; then exit 1; fi
+          sha256sum "$leaf_src" > /tmp/build/leaf-crosswalk-source-sha256.txt
 
       - name: Kernel-check exact 146-to-145 successor after Extra66
         if: inputs.target == 'q0148-after-extra66'
