@@ -52,11 +52,15 @@ jobs:
           lean -o "$SRC/SparseZipper.olean" im-results/agent50-weighted-tnf-pilot/SparseZipper.lean 2>&1 | tee /tmp/a36-batch-zipper.log
           lean -o "$SRC/SweepPumping.olean" im-results/agent31-three-hole-tnf/SweepPumping.lean 2>&1 | tee /tmp/a36-batch-sweep.log
           lean -o "$SRC/Agent46AutoPump.olean" im-results/agent46-raw13-cut/Agent46AutoPump.lean 2>&1 | tee /tmp/a36-batch-pump.log
-          lean -o "$SRC/$MOD"Auto.olean "$SRC/$MOD"Auto.lean 2>&1 | tee /tmp/a36-batch-auto.log
+          if test -f "$SRC/${MOD}Auto.lean"; then
+            lean -o "$SRC/${MOD}Auto.olean" "$SRC/${MOD}Auto.lean" 2>&1 | tee /tmp/a36-batch-auto.log
+          fi
           lean -o "$SRC/Raw41LBLA.olean" "$D/Raw41LBLA.lean" 2>&1 | tee /tmp/a36-batch-lbla.log
           lean -o "$SRC/CanonicalPartial.olean" "$R/CanonicalPartial.lean" 2>&1 | tee /tmp/a36-batch-partial.log
           lean -o "$SRC/CanonicalEmpty.olean" "$D/CanonicalEmpty.lean" 2>&1 | tee /tmp/a36-batch-empty.log
-          if [ "$MOD" = Raw41New033 ]; then
+          if [ "$MOD" = Raw41New021 ]; then
+            lean -o "$SRC/Raw41New021UnaryPair.olean" im-results/agent36-raw41/Raw41New021UnaryPair.lean 2>&1 | tee /tmp/a36-batch-021-unary.log
+          elif [ "$MOD" = Raw41New033 ]; then
             for proof in Raw41New033Counter5 Raw41New033Counter6 Raw41New033PhasePair Raw41New033Leaf112 Raw41New033Leaf192; do
               lean -o "$SRC/$proof.olean" "im-results/agent36-raw41/$proof.lean" 2>&1 | tee "/tmp/a36-batch-$proof.log"
             done
