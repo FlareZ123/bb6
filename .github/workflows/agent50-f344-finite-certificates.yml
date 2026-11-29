@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor]
+        options: [phases, pump, anchor, entry0]
         default: phases
         required: true
 permissions:
@@ -114,7 +114,7 @@ jobs:
           if-no-files-found: warn
 
   anchor:
-    if: inputs.target == 'anchor'
+    if: inputs.target == 'anchor' || inputs.target == 'entry0'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -160,5 +160,61 @@ jobs:
             /tmp/a50-f344/anchor.input
             im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
             im-results/agent50-f344-block-transducer/HierAnchor*.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  phase0:
+    needs: anchor
+    if: inputs.target == 'entry0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore source-checked blank anchor artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-anchor
+          path: /tmp/a50-f344/artifact
+      - name: Generate phase-zero GPath and compose with blank anchor
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p "$d" /tmp/a50-f344
+          find /tmp/a50-f344/artifact -name 'AnchorEndpoint.lean' -exec cp {} "$d/" \;
+          find /tmp/a50-f344/artifact -name 'HierAnchor*.lean' -exec cp {} "$d/" \;
+          test -f "$d/AnchorEndpoint.lean"
+          test -f "$d/HierAnchorW1024.lean"
+          python3 "$d/gen_finite_calls.py" "$d" 0
+          python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
+          python3 "$d/gen_blank_phase0.py" "$d/Phase0Calls.lean" "$d/BlankPhase0.lean"
+      - name: Compile original-source blank-to-phase-zero prefix and audit
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-phase0 \
+            "$d/BlankPhase0.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.blank_to_phase0_preEvent
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-to-phase0
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
+            im-results/agent50-f344-block-transducer/Phase0Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/BlankPhase0.lean
           retention-days: 60
           if-no-files-found: warn
