@@ -47,11 +47,19 @@ jobs:
           logs = list(root.rglob("canonical37-source-inventory.log"))
           if not inventories:
               raise SystemExit("canonical37-source-inventory.json missing from artifact")
+          blocked = False
           for p in inventories:
               data = json.loads(p.read_text(encoding="utf-8"))
+              summary = {key: data.get(key) for key in (
+                  "status", "root_module", "resolved_module_count",
+                  "import_edge_count", "missing", "ambiguous", "cycles"
+              )}
               print("INVENTORY", p)
-              print(json.dumps(data, indent=2, sort_keys=True))
+              print(json.dumps(summary, indent=2, sort_keys=True))
+              blocked = blocked or data.get("status") != "pass"
           for p in logs:
               print("INVENTORY LOG", p)
-              print(p.read_text(encoding="utf-8")[-30000:])
+              print(p.read_text(encoding="utf-8")[-12000:])
+          if blocked:
+              raise SystemExit("Canonical37 source inventory is blocked; see missing/ambiguous/cycles above")
           PY
