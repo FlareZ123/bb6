@@ -13,6 +13,7 @@ open BB6.Agent41Raw139Small
 open BB6.Agent41Raw139SmallPlus
 open BB6.Agent41Raw139SmallPair
 open BB6.Agent14Raw139Core
+open BB6.Agent6Raw139Normalized
 open BB6.Agent14Raw139NormalizedCertified19Finite
 open BB6.Agent47WeightedHalt
 open BB6.Agent8TNFPath
@@ -66,14 +67,14 @@ def f1 : Move := ⟨true, false, 2⟩
 def zeroLA : Move := ⟨false, false, 0⟩
 
 /-- This is the D1=0LE / E1=1LF row in the normalized Raw139 frontier. -/
-def tm23Row : PartialMachine := parent
+def tm23Row : PartialMachine := BB6.Agent41Raw139Small.parent
 
 /-- The next first-use edge fixes F0=1LA. -/
 def f0Leaf : PartialMachine :=
   refine tm23Row (5, false) (some ⟨true, false, 0⟩)
 
 theorem tm23Row_eq_normalized_leaf :
-    sameTable tm23Row (leaf (1, ⟨true, false, 5⟩)) = true := by
+    sameTable tm23Row (BB6.Agent14Raw139Core.child 1 ⟨true, false, 5⟩) = true := by
   decide
 
 theorem tm23Row_occurs_once_in_48 :
