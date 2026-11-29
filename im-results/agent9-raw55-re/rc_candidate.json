@@ -1,6 +1,6 @@
 {
   "move": "1RC",
-  "status": "incomplete-discovery-candidate",
+  "status": "complete-discovery-candidate-awaiting-source-audit",
   "source": "im-results/agent2-tnf-raw124/fast_partition.cpp",
   "cap": 1000,
   "lookback": 32,
@@ -671,9 +671,21 @@
       100
     ]
   },
-  "unresolved": {
-    "556": "1RB0LB1RC1LB0RD0RF1LD0RE---1RC1LA1RF",
-    "1652": "1RB1LA1RC1LF0RD1RE1LD0RE0LF1RC---0LA"
+  "note": "Untrusted discovery input. Ordered open-list and partition hashes, disjoint certificate coverage, and n-gram row hashes are checked by the generator. Two nested sweep proofs compile in a copied zipper harness; the complete original-source Lean audit remains required.",
+  "root": [
+    7,
+    5
+  ],
+  "bound": 13000,
+  "counters": {
+    "556": [
+      "1RB0LB1RC1LB0RD0RF1LD0RE---1RC1LA1RF",
+      "M556"
+    ],
+    "1652": [
+      "1RB1LA1RC1LF0RD1RE1LD0RE0LF1RC---0LA",
+      "M1652"
+    ]
   },
-  "note": "All data are untrusted discovery candidates. Exact table identities are guarded by the ordered open-list hash; no Lean audit or parent Cover is claimed. The FAR code format is direction followed by 2n digits. The 81 n-gram entries are width/count replay guards, not certificates. Reconstruct with the existing generator/checker. Two late cycles end at 8030; choose a bound allowing their audit."
+  "late": {}
 }
