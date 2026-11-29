@@ -92,16 +92,9 @@ theorem b1Child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (b1Child mv) :=
                 k=raw(p);assert p==parse(x[0]) and k not in used;used.add(k);v=evidence[k]
                 if v[0]=='f':return farterm(p,v[1])
                 if v[0]=='h':
-                    manual = {
-                        '1RB1LF1RC0RE0RD1RA0LD0LB1LF---0LA1LC':
-                            ('Raw36D101Hard10','BB6.Agent7Raw36D101Hard10'),
-                        '1RB0LA1RC---0RD0LA0LD0RE0RF1RA1LF1LC':
-                            ('Raw36D110Hard11','BB6.Agent29Raw36D110Hard11'),
-                    }
-                    assert k in manual, k
-                    mod,ns=manual[k]
-                    imports.add(mod)
-                    return f'.proven {ns}.table {ns}.never'
+                    assert k=='1RB1LF1RC0RE0RD1RA0LD0LB1LF---0LA1LC'
+                    imports.add('Raw36D101Hard10')
+                    return '.proven BB6.Agent7Raw36D101Hard10.table BB6.Agent7Raw36D101Hard10.never'
                 if v[0]=='l':
                     assert len(v)==3 and isinstance(v[1],int) and 0<=v[2]<12
                     return f'.last {v[1]} {slot(v[2])}'

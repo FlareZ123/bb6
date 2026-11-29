@@ -15,7 +15,6 @@ import compose_accepted as base
 from compose_direct10_child04 import read_parent_banks,run_lean,check_axioms
 from emit_direct10_eight import MOVES
 LITERAL="1RB---_1RC1LC_0RD1RF_0LD0RE_1LB1RA_1RE0LF"
-HARD_RF="1RB0LA_1RC---_0RD0LA_0LD0RE_0RF1RA_1LF1LC"
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     for name in ("census","far","structured","archives","work"):
@@ -103,8 +102,7 @@ def main():
           "1RB1LD_1RC0LE_0RD---_0LD0RE_0RF1RA_1LF1LA",
           "1RB1LD_1RC1RB_0RD---_0LD0RE_0RF1RA_1LF1LA",
         }
-        assert len(report["results"])==6 and report["found"] in (5,6)
-        assert report["found"]==sum("params" in row for row in report["results"])
+        assert len(report["results"])==6 and report["found"]==6
         assert {x["table"] for x in report["results"]}==expected_zeroRF
         zeroRF_keys={t for t in keys if t[24:27]=="0RF"}
         expected_zeroRF_keys={t.replace("_","") for t in expected_zeroRF}
@@ -116,17 +114,10 @@ def main():
         for item in report["results"]:
             table=item["table"].replace("_","")
             assert table in expected_zeroRF_keys
-            idx=keys.index(table)
-            if item["table"]==HARD_RF:
-                # Exact source proof for an arbitrary untouched left tail.
-                # The archived automata search legitimately found only 5/6.
-                fixture["data"][idx]=["h"]
-                zeroRF_results.append({"table":item["table"],"certificate":["h"],
-                    "theorem":"BB6.Agent29Raw36D110Hard11.never"})
-                continue
             assert isinstance(item["params"],list) and item["params"]
             assert item["params"][0] in ("r","m","p")
             assert isinstance(item["reachable"],int) and item["reachable"]>0
+            idx=keys.index(table)
             fixture["data"][idx]=item["params"]+[item["reachable"]]
             zeroRF_results.append({"table":item["table"],"certificate":
                                    item["params"]+[item["reachable"]]})
@@ -154,12 +145,6 @@ def main():
     subprocess.run([sys.executable,str(generator),str(src),str(work),
        str(fixture_file),"300","10",selected_children],check=True)
     run_lean(work,"Raw36D110Base")
-    if p.zeroRF_search is not None:
-        manual=HERE/"Raw36D110Hard11.lean"
-        (work/manual.name).write_bytes(manual.read_bytes())
-        checked=run_lean(work,manual.stem)
-        check_axioms(checked,["BB6.Agent29Raw36D110Hard11.entry",
-            "BB6.Agent29Raw36D110Hard11.pump","BB6.Agent29Raw36D110Hard11.never"])
     for name in sorted(x.stem for x in work.glob("Raw36D110Automata*.lean")):
         run_lean(work,name)
     for name in sorted(x.stem for x in work.glob("Raw36D110Sweep*.lean")):

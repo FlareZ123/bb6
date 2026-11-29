@@ -415,7 +415,7 @@ jobs:
               python3 prepare_e0_child.py 1LE 0RB
               python3 prepare_e0_child.py 1LE 0RC
               ;;
-            */Raw40E0Five.lean|*/Raw40E0Six.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
+            */Raw40E0Five.lean|*/Raw40E0Six.lean|*/Raw40E0Seven.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
               python3 prepare_a1le_e0.py
               python3 prepare_e0_child.py 0LE 0RE
               python3 prepare_e0_child.py 1LE 0RB
@@ -423,9 +423,15 @@ jobs:
               python3 prepare_e0re_recipe.py
               python3 prepare_e0_child.py 0LE 1RE
               case "$PROOF_ROOT" in
-                */Raw40E0Six.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
+                */Raw40E0Six.lean|*/Raw40E0Seven.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
                   python3 prepare_e01rb_recipe.py
                   python3 prepare_e0_child.py 0LE 1RB
+                  ;;
+              esac
+              case "$PROOF_ROOT" in
+                */Raw40E0Seven.lean|*/Raw40TenFamilyE0Refinement.lean)
+                  python3 prepare_e00rb_recipe.py
+                  python3 prepare_e0_child.py 0LE 0RB
                   ;;
               esac
               ;;

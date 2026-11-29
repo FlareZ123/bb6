@@ -14,15 +14,15 @@ on:
         type: string
         default: "46156248678"
       include_zeroRF:
-        description: "Also source-check five E0=0RF automata leaves, one pump and one finite-halting leaf"
+        description: "Also source-check the six E0=0RF inverse-stack leaves and one finite-halting leaf"
         required: false
         type: boolean
         default: false
       zeroRF_search_run_id:
-        description: "Candidate-search run containing five E0=0RF automata certificates and the exact hard key"
+        description: "Successful candidate-search run containing all six E0=0RF nonhalting certificates"
         required: false
         type: string
-        default: "46170633597"
+        default: ""
       bound:
         description: "Common weighted threshold for the D110 parent and all selected child Covers"
         required: false
@@ -98,7 +98,7 @@ jobs:
             exit 2
           fi
           if [[ "${{ inputs.include_zeroRF }}" == "true" && -z "${{ inputs.zeroRF_search_run_id }}" ]]; then
-            echo "E0=0RF mode requires the exact candidate-search report run ID."
+            echo "E0=0RF mode requires a completed all-six candidate-search run ID."
             exit 2
           fi
           if [[ "${{ inputs.include_zeroRF }}" == "true" && "${{ inputs.bound }}" -lt 2635 ]]; then
@@ -148,7 +148,6 @@ jobs:
             /tmp/a29-d110-dual/Raw36D110Kid05.lean
             /tmp/a29-d110-dual/Raw36D110Kid13.lean
             /tmp/a29-d110-dual/Raw36D110Kid11.lean
-            /tmp/a29-d110-dual/Raw36D110Hard11.lean
             /tmp/a29-d110-dual/Raw36D110Live6AfterE0LE1LB.lean
             /tmp/a29-d110-dual/Raw36D110Live5AfterE0LE1LB0LF.lean
             /tmp/a29-d110-dual/Raw36D110Live4AfterE0LE1LB0LF0RF.lean
