@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: ''
+      preflight_only:
+        description: 'Run only the read-only accepted-Canonical37 parent membership preflight'
+        required: false
+        type: boolean
+        default: false
       raw112_run_id:
         description: 'Accepted Raw112 whole-parent run'
         required: true
@@ -43,7 +48,28 @@ permissions:
   contents: read
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preflight exact parents on accepted Canonical37
+        if: ${{ inputs.canonical37_run_id != '' }}
+        env:
+          RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
+        run: |
+          set -euo pipefail
+          ids=(42)
+          if [[ -n "$RAW43_RUN_ID" ]]; then ids+=(43); fi
+          python3 tools/preflight_canonical39_raw.py --accepted Canonical37 "${ids[@]}"
+      - name: Require Canonical37 mode for preflight-only invocation
+        if: ${{ inputs.preflight_only && inputs.canonical37_run_id == '' }}
+        run: |
+          echo 'preflight_only requires canonical37_run_id' >&2
+          exit 1
+
   consume:
+    if: ${{ inputs.preflight_only != true }}
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
