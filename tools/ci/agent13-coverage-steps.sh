@@ -152,6 +152,8 @@ elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     BB6.Agent9Raw55SiblingProgressAccepted.rd1_branch_match_count \
     BB6.Agent9Raw55SiblingProgressAccepted.sibling_removed_count \
     BB6.Agent9Raw55SiblingProgressAccepted.raw55_parent_hole_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.all_progress_residuals_five_hole \
+    BB6.Agent9Raw55SiblingProgressAccepted.progress_residual_holes \
     BB6.Agent9Raw55SiblingProgressAccepted.all_residuals_five_hole \
     BB6.Agent9Raw55SiblingProgressAccepted.residual_holes \
     BB6.Agent9Raw55SiblingProgressAccepted.raw55_parent_completion_mass \
