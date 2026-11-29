@@ -9,7 +9,7 @@ check Raw54RootOneRFChunk
 check CycleJoinExact
 check PaddedMacroCounter
 check MacroStack
-for m in SixCounter ThreeCounter Grammar Modulo; do check "Raw54RootOneRF$m"; done
+for m in SixCounter ThreeCounter Grammar Modulo RunLengthPump; do check "Raw54RootOneRF$m"; done
 python3 cycle_chunks.py
 echo 'Expected CycleA source blob: b8f59285388f5c96c36b0782dfd68b176f57afff'
 test "$(git hash-object Raw54RootOneRFCycleA.lean)" = b8f59285388f5c96c36b0782dfd68b176f57afff

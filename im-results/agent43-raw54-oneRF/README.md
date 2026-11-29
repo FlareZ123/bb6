@@ -12,7 +12,7 @@ Discovery only: horizon-500 first-hole scan 47060 open leaves, 265369 last holes
 
 The 11 exception tables were checked against all 1094 roster tables and nine pending reductions under all 24 A/B-fixing permutations; no matches. This does not establish novelty relative to all public deciders. They are needed as exact checked leaves for the repository's internal disjoint proof cut.
 
-## Six checked closures (2026-11-29)
+## Seven checked closures (2026-11-29)
 
 All of the following are kernel-checked using Lean 4.36.0-rc2 and the coherent original dependency closure reconstructed from the accepted zeroLA child receipts. No new axioms beyond propext, Classical.choice and Quot.sound.
 
@@ -24,10 +24,15 @@ All of the following are kernel-checked using Lean 4.36.0-rc2 and the coherent o
 | 1RB1LB1RC0LB0RD0RC1LD0LE0LF1RF1RA--- | Modulo: modulo-three run-length grammar, positive advance with 3 left and 2 right padding cells |
 | 1RB0LA1RC1RD0RD0RE1LD0LE1LA1RF0RB--- | CycleA: 34878 entry, 6910 period, retained left side boundary 22 |
 | 1RB1LC1RC---0RD0RE1LD0LE0LA1RF0RC--- | HardTwo: first F1 query at 591, 19 cycle children, 5 last-hole children, halt alternative accounted for by the canonical split |
+| 1RB0RD1RC0RE0RD---1LD0LE1RA1RF1LD0LF | RunLengthPump: three-phase expanding sweep, 4707-step blank entry, arbitrary block count |
 
-The first five each cover 25 ordinary completions by nonhalting. HardTwo proves WeightedBound 100000 for 625 completions. These are disjoint cylinders; total 750 physical completions. The other discovery certificates still need source replay and composition, so neither this E1 parent nor Raw54 nor the global bound is claimed closed.
+Six one-hole cylinders each cover 25 ordinary completions by nonhalting. HardTwo proves WeightedBound 100000 for 625 completions. These are disjoint cylinders; total 775 physical completions. The other discovery certificates still need source replay and composition, so neither this E1 parent nor Raw54 nor the global bound is claimed closed.
 
 For HardTwo the two longest cycle witnesses are 49727+49130 (0RD) and 44252+4163 (0RF). The direct check exceeded local 4 GiB memory. The bank generator checks 128-step segments, 32 segments per module. Generic CycleJoinExact.cycle_from_exact avoids reducing the long trace in final simplification. The 0RD and 0RF root replays took 0.85 and 0.72 seconds respectively after checked banks were imported. The final HardTwo bound and cover compiled in 13.95 seconds, peak RSS 2541564 KiB. Exact checked source blob for HardTwo: 82ba8fbd3e766c346105ce5cd78bd4e817077e1c. CycleA generator reproduces source blob b8f59285388f5c96c36b0782dfd68b176f57afff exactly.
+
+## C1-hole exact unbounded sweep
+
+[Raw54RootOneRFRunLengthPump.lean](Raw54RootOneRFRunLengthPump.lean), commit f99826820e32ce253fc0c9dfdc22f4455171064d, passed the original-source [Lean audit 46317966145](https://github.com/FlareZ123/bb6/actions/runs/46317966145). The table is `1RB0RD1RC0RE0RD---1LD0LE1RA1RF1LD0LF`; the only undefined row is C1. At the recurrent A0 section, the nearest-first left tail is H=11111 and the right tail is P U^5 V^m T0, where m>=1, P=1111100, U=111001100, V=11100111111001100, T0=1111001001. Exact blank entry is 4707 steps. Three phases cost 480+116m, 466+116m, 542+116m, giving epoch cost 1488+348m and increasing m by one. Arbitrary-tail equations require six left and eleven right blank cells per epoch; choosing enough initial zero padding yields arbitrarily long defined runs on the original infinite blank tape. The finite prefix has 48 rfl-checkable chunks. The uniform `BB6.Agent43.Raw54RootOneRF.RunLengthPump.cover B` theorem uses only standard Lean axioms and is valid for every B. This eliminates one of the three previous exceptional leaves, not the entire E1=1RF parent.
 
 ## Reproduction and remaining obligations
 
@@ -38,6 +43,5 @@ For explicit proof replay, use Lean 4.36.0-rc2 and the original coherent depende
 Remaining exceptional cylinders:
 - 1RB0LD1RC1LA0RD0RE1LD0LE1RA1RF0RA--- (F1). Eleven finite A-to-A prefix rewrites; a complex counter/sweep with repeated 0111 on left and 1000 on right.
 - 1RB1LF1RC---0RD0RE1LD0LE1RB1RF1RA0LF (B1). Repeated 1100011 right and 11110 left blocks, variable gaps; try paired inductive sweep grammar.
-- 1RB0RD1RC0RE0RD---1LD0LE1RA1RF1LD0LF (C1). Run-length sweeps: for n>=1, the observed A macro 0 1^n 0 | 111 R -> 01 | 1^(n+1)00 R takes 3n+8 steps. Derive grammar with coupled left/right block multiplicities.
 
-All three are one-hole tables. 75 physical completions remain among the exceptional set. The 482-bank FAR and periodic searches are untrusted until replayed. Integrate the six explicit closures via bounded leaves and the discovery certificates via the ordinary cut generator before claiming an E1=1RF parent theorem.
+Both remaining tables are one-hole tables. 50 physical completions remain among the exceptional set. The 482-bank FAR and periodic searches are untrusted until replayed. Integrate the seven explicit closures via bounded leaves and the discovery certificates via the ordinary cut generator before claiming an E1=1RF parent theorem.
