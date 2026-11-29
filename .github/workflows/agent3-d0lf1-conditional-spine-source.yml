@@ -6,7 +6,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or D0=1RF exact parent aggregation'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, e1_parent_five, rf1_regions, rf1_aggregate, rf1_commit]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, e1_parent_five, e1_parent_full, rf1_regions, rf1_aggregate, rf1_commit]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -492,9 +492,9 @@ jobs:
           retention-days: 30
 
   source-e1-parent-half:
-    if: inputs.mode == 'e1_parent_half' || inputs.mode == 'e1_parent_five'
+    if: inputs.mode == 'e1_parent_half' || inputs.mode == 'e1_parent_five' || inputs.mode == 'e1_parent_full'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: ${{ inputs.mode == 'e1_parent_full' && 180 || 45 }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -511,25 +511,58 @@ jobs:
           mkdir -p /tmp/e1-half
           args=()
           if [[ "$MODE" == e1_parent_five ]]; then args+=(--five); fi
+          if [[ "$MODE" == e1_parent_full ]]; then args+=(--full); fi
           python3 im-results/agent3-raw139-e1-zeroRD/consume-e1-d0-banks.py /tmp/e1-half "${args[@]}" 2>&1 | tee /tmp/e1-half/compile.log
           python3 - <<'PY'
-          import os, re
+          import json, os, re
           from pathlib import Path
-          suffix='Five' if os.environ['MODE']=='e1_parent_five' else 'Half'
-          name=f'BB6.Agent3Raw139E1ZeroRDD0{suffix}.champion_cover_of_residual'
           s=Path('/tmp/e1-half/compile.log').read_text()
-          rows=re.findall(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s)
-          assert len(rows)==1,rows
-          assert {a.strip() for a in rows[0].split(',')}-{'propext','Classical.choice','Quot.sound'}==set(),rows
-          print('SOURCE-ACCEPTED',name)
+          if os.environ['MODE']=='e1_parent_full':
+              manifest=json.loads(Path('/tmp/e1-half/manifest.json').read_text())
+              name='BB6.Agent3Raw139E1ZeroRDD0Full.champion_cover'
+              assert manifest['claim']['theorem']==name,manifest['claim']
+              assert json.loads(manifest['claim']['parent_table'])==[7,24,11,24,14,24,24,16,24,13,24,24]
+              assert manifest['precompiled_core']['reused_module_count']>0
+              names=[name,'BB6.Agent3Raw139E1ZeroRDD0Full.parent_cover']
+              for theorem in names:
+                  rows=re.findall(r"'"+re.escape(theorem)+r"' depends on axioms: \[([^\]]*)\]",s)
+                  if rows:
+                      assert len(rows)==1,rows
+                      assert {a.strip() for a in rows[0].split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},(theorem,rows)
+                  else:
+                      assert "'"+theorem+"' does not depend on any axioms" in s,theorem
+              assert manifest['module_count']==len(manifest['modules']) and manifest['module_count']>0
+              receipts=json.loads(Path('/tmp/e1-half/producer-receipts.json').read_text())
+              assert len(receipts)==19,len(receipts)
+              print('SOURCE-ACCEPTED exact E1=0RD parent Cover and champion-score theorem',names)
+          else:
+              suffix='Five' if os.environ['MODE']=='e1_parent_five' else 'Half'
+              theorem=f'BB6.Agent3Raw139E1ZeroRDD0{suffix}.champion_cover_of_residual'
+              rows=re.findall(r"'"+re.escape(theorem)+r"' depends on axioms: \[([^\]]*)\]",s)
+              assert len(rows)==1,rows
+              assert {a.strip() for a in rows[0].split(',')}-{'propext','Classical.choice','Quot.sound'}==set(),rows
+              print('SOURCE-ACCEPTED',theorem)
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.mode != 'e1_parent_full'
         with:
           name: raw139-e1-zeroRD-${{ inputs.mode }}-parent-source
           path: |
             /tmp/e1-half/*.lean
             /tmp/e1-half/*.olean
+            /tmp/e1-half/producer-receipts.json
+            /tmp/e1-half/compile.log
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.mode == 'e1_parent_full'
+        with:
+          name: raw139-e1-zeroRD-${{ inputs.mode }}-parent-source
+          path: |
+            /tmp/e1-half/compiled/
+            /tmp/e1-half/manifest.json
+            /tmp/e1-half/merged-manifest.json
+            /tmp/e1-half/banks/sources/
             /tmp/e1-half/producer-receipts.json
             /tmp/e1-half/compile.log
           if-no-files-found: error
