@@ -146,6 +146,8 @@ theorem twoCore (n : Nat) (l U V : List Bool) (hl : l.headD false = false)
     have h' := ih (false::true::l.tail) rfl
     have hh := join0 h h'
     rw [show 5+(5*n+11)=5*(n+1)+11 by omega] at hh
+    change run0 table (5*(n+1)+11) (E l (false::(T (n+2)++U))) =
+        some (E (false::(T (n+1)++true::l.tail)) V) at hh
     rw [Tsuffix] at hh
     exact hh
 
@@ -244,16 +246,14 @@ theorem entry7 : run0 table 7 ⟨0,[],[]⟩ = some (E [] [false,true,true,true])
 theorem neverFromRoot (n : Nat) (h : Reach ⟨0,[],[]⟩ (E [] (T n)))
     (m : Machine) (hm : compatible table m) : NeverHalts m := by
   obtain ⟨t,ht⟩ := h
-  apply never_of_growth table (fun k => E [] (T (n+4*k))) t
-    (fun k => 2*(n+4*k)+7)
+  refine never_of_growth table (fun k => E [] (T (n+4*k))) t
+    (fun k => 2*(n+4*k)+7) ?_ ?_ ?_ m hm
   · simpa only [Nat.mul_zero,Nat.add_zero] using ht
   · intro k; omega
   · intro k
     have hg := longEnd (n+4*k) [] rfl
     rw [show n+4*k+4=n+4*(k+1) by omega] at hg
     exact hg
-  · exact m
-  · exact hm
 
 #print axioms repeatFinite
 #print axioms repeatRoot
