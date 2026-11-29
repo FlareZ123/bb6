@@ -158,6 +158,21 @@ windows. The source-to-signed-coordinate bridge and the all-time
 nonmonochromatic-block induction remain open.
 
 
+
+### Remaining source bridge
+
+The next formal proof should connect the actual
+[`highLevelNext` source](../agent27-623-gap-two-three-step/GapTwoThreeStepSource.lean)
+to the signed-coordinate hypotheses. For each source sector, unfold the
+corresponding `drainB` call, apply Agent 1's
+[`drainB_digit_source_correction_interface`](../agent1-machine623-3euclidean-correction-bounds/DrainDigitStatsSource.lean)
+to obtain the exact first-counter drop and weighted output identity, then
+split on output orientation to derive the `corrC`/`corrF` equations used by
+`CenteredYResidualUpdate.lean`. The RE branch's initial `evalA` is bundled
+into its `drainB` argument and must be accounted for exactly. This is the
+current formal gap; the centered-Y module does not discharge it.
+
+
 ## Recurrent obstruction reduction
 
 [NonSynchronizingSCCs.md](NonSynchronizingSCCs.md) gives an exact SCC decomposition of the 211-state paired-carry subset automaton. It isolates the ten recurrent nonsynchronizing components (83 states) and proves a four-symbol transient bound from the full 66-state uncertainty set. This is an automaton-level reduction; excluding these ten bad-tail languages on the authentic S-window stream remains open. Reproduce with [analyze_non_sync_sccs.js](analyze_non_sync_sccs.js).
