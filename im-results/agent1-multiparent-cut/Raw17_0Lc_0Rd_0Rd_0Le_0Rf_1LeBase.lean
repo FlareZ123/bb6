@@ -6,20 +6,19 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6.Agent46CanonicalCut
-open BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf
 
 /-- Raw17 with D1=0LE, E0=0RF, F0=1LE; the next first query is F1. -/
-def parent : PartialMachine := child ⟨true,false,4⟩
+def parent : PartialMachine := BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child ⟨true,false,4⟩
 
 theorem parent_root :
     parent initialSlot = some (some ⟨true,true,1⟩) := by
-  simpa [parent] using (child_root (⟨true,false,4⟩ : Move))
+  simpa [parent] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child_root (⟨true,false,4⟩ : Move))
 
 theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
-  simpa [parent] using (child_nohalt (⟨true,false,4⟩ : Move))
+  simpa [parent] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child_nohalt (⟨true,false,4⟩ : Move))
 
 theorem parent_support : TNFSupport parent 6 := by
-  simpa [parent, nextCut] using (child_support (⟨true,false,4⟩ : Move))
+  simpa [parent, nextCut] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child_support (⟨true,false,4⟩ : Move))
 
 /-- After ten steps, the first unassigned query is F1. -/
 theorem parent_query :
