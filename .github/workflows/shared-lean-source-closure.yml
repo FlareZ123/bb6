@@ -690,6 +690,22 @@ jobs:
           pathlib.Path("F412F1OpenManifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           PY
           test -s "$GITHUB_WORKSPACE/$PROOF_ROOT"
+      - name: Restore missing F412 F1 parent source dependencies
+        if: ${{ inputs.preparation_profile == 'f412-f1-join' }}
+        run: |
+          set -euo pipefail
+          cd im-results/agent26-proof-witness
+          for pair in '1 0LB' '13 1LB' '19 1RB'; do
+            read -r id label <<< "$pair"
+            if test -s "F412TreeF1$label.lean"; then continue; fi
+            F412_TREE_VISIT_BUDGET=6000 node generate-f412-tree-f1.cjs "$id" | tee "/tmp/f412-restored-$label.jsonl"
+            python - "$label" <<'PY'
+          import json,sys,pathlib
+          label=sys.argv[1]
+          j=json.loads(pathlib.Path(f"/tmp/f412-restored-{label}.jsonl").read_text().splitlines()[-1])
+          assert j["file"]==f"F412TreeF1{label}.lean" and not j["open"], j
+          PY
+          done
       - name: Generate Agent10 Raw66/68/70/72/80/82/86/87/88/91/92/93/97/98/100/101/102/104 dependencies for F412 closures
         if: ${{ inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-f1-join' || inputs.preparation_profile == 'f412-source-closure' }}
         run: |
