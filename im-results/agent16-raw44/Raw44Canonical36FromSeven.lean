@@ -77,7 +77,7 @@ theorem conditional_sound
     (BB6.Agent29Raw47AfterRaw112Conditional.conditional_sound hp47)
     parents_root (parents_cover hPending7)
 
-/-- Conditional exactness with 36 global Canonical37 leaves and the eight
+/-- Conditional exactness with 36 global Canonical37 leaves and the seven
 remaining local Raw44 child Covers. This is a genuine 37-to-36 quotient
 graft, not a claim that those outstanding Covers have already been proved. -/
 theorem conditional_exact_at_champion
