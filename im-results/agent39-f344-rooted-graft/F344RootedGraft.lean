@@ -187,7 +187,7 @@ def f344FrontierFromLeaf (leaf : RootedFrontier 7014 f344_final) :
             (expandOnly f344_path6 14 f344_e1 f344_run14 f344_hole14 f344_halt_weight14
               (expandOnly f344_path7 33 f344_c1 f344_run33 f344_hole33 f344_halt_weight33
                 (expandOnly f344_path8 87 f344_b1 f344_run87 f344_hole87 f344_halt_weight87
-                  leaf))))))))
+                  leaf)))))))
 
 def f344Frontier (h : F344Never) : RootedFrontier 7014 f344_p1 :=
   f344FrontierFromLeaf (RootedFrontier.closed f344_final_path (f344Certificate h))
@@ -299,7 +299,6 @@ theorem raw0F344Residuals_count (h : F344Never) :
         (RootedFrontier.closed f344_final_path (f344Certificate h)))).length = 184 :=
     f344FrontierFromLeaf_count _ hLeaf
   rw [raw0F344Graft_count, hFrontier]
-  omega
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
     belongs to one of the exact residual cylinders after the F344 graft. -/
