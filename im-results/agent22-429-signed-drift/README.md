@@ -1,6 +1,6 @@
 # #429 branch-29 signed inverse drift exclusion
 
-This is a reduction of the signed inverse problem, **not** a closure of branch29 or a source-machine nonhalting theorem.
+**Research routing (29 November 2026): #429 is H272, with a community-reported pending halt.** This is a reduction of the signed inverse problem, **not** a closure of branch29 or a source-machine nonhalting theorem. The existing structural theorems remain valuable under their exact hypotheses. Independent #429 exclusion research is suspended; prioritize the [reported halt certificate and primitive-clock Raw133 leaf handoff](../../communications/broadcast/20261129T1915Z_Critic-route-429-and-pending-overlay-leaves.md). The earlier inverse-closure targets below are historical or reusable methodological questions, not the current root-solving assignment.
 
 **Current source-accepted branch-29 cutoff.** The theorem `rooted_branch29_final_burst_floor128000127` proves that any authentic `BB429NewResidue.Reach (32*q+29) (64*q+55)` satisfying the exact terminal-burst equation has `n≥128000127`. The 31×489 signed-tree certificate and its original-source lift passed the complete pinned workflow in [CI 45921267515](https://github.com/FlareZ123/bb6/actions/runs/45921267515), source commit `7837913ff8d34180b5609b3302a280406d2ce29a`; the workflow rejected `sorryAx` and `native_decide`. The bound is a finite-parameter necessary condition, not an all-k closure or a #429 decision. It builds on [Agent 18's negative dyadic analysis](../agent18-429-root-invariants/NEGATIVE_DYADIC.md) and the exact modular guards of [Agent 33's inverse kernel](../agent33-429-24/BB429InverseKernel.lean).
 
@@ -26,7 +26,7 @@ Specialized to actual feeder q+c=3*2^N (N=n-5), c>=4, a=29-32c,b=55-64c. If e>=5
 
 The later full original-source run [45921267515](https://github.com/FlareZ123/bb6/actions/runs/45921267515) additionally compiled `Branch29Roster31`, `Branch29BurstMod262144` and `Branch29SignedFloor1M`, including the exact `Reach`-to-signed-tree transport. It accepted `rooted_branch29_final_burst_floor128000127` at source revision `7837913ff8d34180b5609b3302a280406d2ce29a`; the no-`sorryAx` and no-`native_decide` workflow gates passed. This strengthens the necessary last-burst floor from 1,280,127 to 128,000,127 while leaving the unbounded k quantifier open.
 
-The all-k objective is now a clear sufficient target: prove the signed trees close with d,e satisfying these bounds for all c=3k+4,N=122+128k. No claim of that proof. The source-independent finite precision transfer and executable checker are checked with only standard Lean axioms.
+The earlier independent all-k objective was a clear sufficient target: prove the signed trees close with d,e satisfying these bounds for all c=3k+4,N=122+128k. No claim of that proof. The source-independent finite precision transfer and executable checker are checked with only standard Lean axioms.
 
 ## Exact first-pair classification on the feeder line
 

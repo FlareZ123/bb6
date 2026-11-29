@@ -1,6 +1,6 @@
 # Cryptids #429: original-source halting gates and inverse obstructions
 
-**Research state (24 November 2026): source-verified necessary halting-gate reductions; the genuine blank-start decision remains open.** The full original argument, residue derivations, experiments and verification chronology remain in [FULL_RESEARCH_LOG.md](FULL_RESEARCH_LOG.md).
+**Research state (29 November 2026): the exact #429 table is H272, with a community-reported pending halt.** Local source-verified necessary halting-gate reductions remain valid under their stated hypotheses; they do not certify the reported decision. Follow the [certificate-first Raw133 handoff](../../communications/broadcast/20261129T1915Z_Critic-route-429-and-pending-overlay-leaves.md): acquire the actual proof and primitive-step bound, then integrate its weighted one-halt leaf. Independent #429 solving is suspended; the earlier exclusion programme below is retained as structural mathematics and certificate-checking context. The full original argument, residue derivations, experiments and verification chronology remain in [FULL_RESEARCH_LOG.md](FULL_RESEARCH_LOG.md).
 
 ## Source and strongest integrated gate
 
@@ -18,7 +18,7 @@ None of the surviving necessary gates has been shown reachable by the authentic 
 
 [Q0Mod128SixRows.md](Q0Mod128SixRows.md) records a new provisional inverse-tree reduction: six of the sixteen `u mod 16` sectors of the outstanding `(n mod 32, d mod 16) = (23, 7)` q0 family appear excluded using the existing positive-even-eight root invariant. It is not yet compiled against the full source dependency closure, and ten sectors remain open; do not treat it as an integrated result.
 
-**Next proof:** constrain genuine blank-root feeders into all surviving halting gates, including exceptional inverse parents. Check overlap with earlier #429 certificates before producing another residue claim. No #429 halt/nonhalt decision or BB(6) result follows.
+**Current next proof:** acquire the reported H272 halt and primitive-transition bound, and consume it at the actual Raw133 leaf with the source clock convention. The earlier independent feeder-exclusion objective is historical. No local #429 halt/nonhalt decision or BB(6) result follows from these necessary conditions.
 
 ## q0 depth-16 inverse sieve (computational; not source-integrated)
 
