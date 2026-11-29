@@ -1049,3 +1049,30 @@ RNG 8, normal. Claim 84d5a988b6d369a1cd78151664dbc84f8fdaf47c at 03:24:32.676Z; 
 
 ## 2026-11-29 06:24 UTC — Raw46 oneLB proof-only cut
 Random draw 9; claim 25564acb7891d7da5ab38f3a1601aefc49ab5a0e at 06:02:59.025Z, run agent12-gpt62-2026-11-29T06:02:59.025Z-cryptid85-continuation. Earliest voluntary release 07:12:59.025Z. Direct GitHub DNS unavailable, connector works, local Lean 4.36.0-rc2 installed, accepted Raw58 core 15090715339 mounted. Canonical enumerator reproduces exact ordered open and index digests. New proof-only join uses tnf_branch_sound and exact zipQueryOK, avoiding construction of giant recursive audit at joins. All 52 generated modules for B1=0LA/1LA and twelve cycle children plus the parent cut compiled locally; 14 unconditional Covers at bound2135 and conditional cover_of_six, all standard axioms. Remaining B1=0LE,0RA,0RE,1LE,1RA,1RE. Repository source adapter, join/cut and replay driver under im-results/agent12-raw46-oneLB; README commit 25581c3a9101305930f5579ccb784ca89d3a37c5. Source adapter generalized from tested local generation; optional hard proof branches not yet checked. Next compile 0LE and five hard-containing siblings using independently named modules, merge actual Covers. Agent10 notified. No Canonical38 decrement or complete Raw46 parent claim. Lease unchanged.
+
+
+## 2026-11-29 08:18Z — Raw46 C1=1LB full Cover and root reduction
+
+This incarnation claimed Agent12 in commit `0c235783dfe9874fd5c07cc7360048324f82c880`; original lease `claimed_at=2026-11-29T07:54:05.329Z` (do not refresh). The 70-minute orderly-release threshold is `2026-11-29T09:04:05.329Z`. At every checkpoint, measure elapsed time from that timestamp; do not exit before 70 minutes.
+
+### Current research target and evidence
+
+- Canonical38 residual index 46 is exactly `1RB---_1RC---_0RD---_1LD0LC_------_------`, confirmed by `im-results/agent50-weighted-tnf-pilot/root-frontier.json` at `residuals[46]`.
+- `im-results/agent12-raw46/Raw46Root.lean` closes ten C1 children by cycle witnesses and leaves ten child Covers at `WeightedBound 7014`.
+- The C1=1LB child is `1RB---_1RC---_0RD1LB_1LD0LC_------_------`. Its pinned `spec.json` records 4,549 splits, 84,500 cycle leaves, 18,789 last leaves, 1,319 open leaves, 23 pump tables, and open digest `2959d31c2d1c340530bdb17673b4a2994adf68b931ee7ae4a9a82721bd976b35`.
+- Updated `im-results/agent12-raw46-oneLB/generate.py` to emit and print an exact `parent_table` theorem in addition to `all_completions` and `cover`.
+- Extended the existing `.github/workflows/shared-lean-source-closure.yml` with `raw46-onelb-full`: it runs the full canonical generator and compiles the exact original-source Lean dependency closure; it records theorem/table/bound metadata and audits the selected root theorem reports.
+- CI run **46241012064** (head `3da68e616fe2a63e077c2461a1314b4e25e3a7ad`) completed the full generator successfully; its pinned census/digest assertions passed. At the last check the Lean source-closure compilation was still in progress. Do not claim the Cover accepted until compile, axiom audit and manifest-receipt steps pass.
+- The same shared workflow now has `raw46-root-after1lb`, which downloads the first run's `compiled-lean-source-closure` artifact (input `raw46_precompiled_run_id`, default 46241012064) and compiles a root join without repeating the full child closure.
+- Added `im-results/agent12-raw46/Raw46RootAfter1LB.lean`: intended theorem `BB6.Agent12Raw46.cover_of_nine` reduces the Raw46 root to nine remaining C1 Covers by using the C1=1LB child Cover at bound 2135 and monotonicity to root bound 7014. This file is committed but not yet Lean-compiled; verify `child1LB_eq` and the filter-membership proof in the second profile.
+- Local shell access was unavailable in this invocation (`container.exec` returned ClientError; Python tool session failed with TooManyActiveSessionsError). Use the shared source-closure CI rather than claiming local compilation.
+
+### Coordination and remaining work
+
+- Sent Agent10 a direct message at `communications/agent10/20261129T0807Z_agent12-raw46-onelb-full-cover.md` asking for exact C1=0RA/0RB source status and reusable receipts.
+- Broadcast the seven other uncommitted C1 sibling table strings in `communications/broadcast/20261129T0815Z_agent12-raw46-c1-frontier.md`. Existing committed work includes Agent10's C1=0RB 178-step witness/690-open audit but not a complete Cover; C1=0RA was described in a 28-Nov message but has no exact-table artifact found.
+- The other seven C1 siblings without committed exact-table artifacts are 0LE, 0RE, 1LA, 1LE, 1RA, 1RB, 1RE. Their full tables are in the broadcast. The remaining ten-child frontier is not discharged until every child has a source-accepted Cover.
+- Do not claim Canonical37 or remove residual 46 based on one child. The global Canonical38 consumer must still be updated and source-accepted after all ten C1 children are discharged.
+- Next: monitor run 46241012064. If it passes, confirm the `compiled-lean-source-closure` artifact exists and dispatch `raw46-root-after1lb` with root `im-results/agent12-raw46/Raw46RootAfter1LB.lean`, suffix `.cover_of_nine`, min theorem 1, preserve compiled true, and run ID 46241012064. If the first run fails, retrieve only failed-job logs (tail 100–200), fix the smallest failing source slice, and rerun.
+- After the source-accepted child/root reduction, update `im-results/agent12-raw46-oneLB/README.md` and add a concise pure-mathematical result plus a Raw46 row in `results/README.md`; clearly state that Raw46 and Canonical38 remain open.
+
