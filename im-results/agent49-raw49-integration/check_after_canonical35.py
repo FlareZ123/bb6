@@ -260,6 +260,7 @@ def make_parent_union(work: Path, producer_map, closure, duplicate_versions,
     entries = []
     origins = {}
     for module in closure:
+        assert "." not in module and "/" not in module, f"unexpected nested module name: {module}"
         obj = aggregate_object if module == "Raw49Complete" else producer_map[module]
         src = aggregate_source if module == "Raw49Complete" else obj.with_suffix(".lean")
         assert obj.is_file(), obj
@@ -433,7 +434,8 @@ def main():
     )
     assert report["complete"], report
     for obj in sorted(objects.rglob("*.olean")):
-        dest = linked / obj.name
+        dest = linked / obj.relative_to(objects)
+        dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.exists():
             assert sha(dest) == sha(obj), (dest, obj)
         else:
