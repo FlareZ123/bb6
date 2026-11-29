@@ -577,7 +577,7 @@ jobs:
           git -C /tmp/f412-cryptids checkout --quiet 3647718b5df22e1a61462dec0376bd204526285a
           test "$(git -C /tmp/f412-cryptids rev-parse HEAD)" = 3647718b5df22e1a61462dec0376bd204526285a
           cd /tmp/f412-cryptids
-          printf '%s\\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+          printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
           sed -i 's/v4.35.0-rc4/v4.36.0-rc2/g' lakefile.toml
           rm -f lake-manifest.json
           lake update
