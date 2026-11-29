@@ -211,8 +211,7 @@ theorem familyCert_spec (fuel : Nat) (f : Affine)
     ∀ r ∈ List.range (period f),
       let g := refine f (period f) r
       bad g.uB g.dB = true ∨
-      (bad g.uB g.dB = false ∧ safeFamily g = true ∧
-        children g ≠ [] ∧
+      (safeFamily g = true ∧ children g ≠ [] ∧
         ∀ c ∈ children g, familyCert fuel c = true) := by
   simpa [familyCert] using h
 
