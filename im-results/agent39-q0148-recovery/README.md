@@ -2,7 +2,7 @@
 
 This is the operational recovery dossier for the existing seven-hole Raw11 q0-148 parent Cover. It records exact frozen inputs, recoverable source artifacts, and the current parent-assembly gate. It is not a new mathematical result and must remain in `im-results/`.
 
-## Mathematical scope and accepted child result
+## Mathematical scope and accepted leaf classification
 
 The target parent is the seven-hole partial table
 
@@ -10,18 +10,13 @@ The target parent is the seven-hole partial table
 1RB1LC_1RC---_0LA0LD_------_------_------
 ```
 
-at weighted bound **6164**. The deterministic candidate tree was completed in run `46057416175`: **4,789,377 nodes, 24 opens, zero caps**. The parent Cover is **not yet source accepted**.
+at weighted bound **6164**. The deterministic candidate tree was completed in run `46057416175`: **4,789,377 nodes, 24 open leaves, zero caps**. All 24 open leaves have been classified mathematically, but the complete parent Cover is **not yet source accepted**:
 
-One important child cylinder is already closed: the F1-open table
+1. **F1-open nonhalting cylinder:** table `1RB1LC_1RC0RE_0LA0LD_1LA0RF_1RB1RD_0RC---`; theorem `BB6.Agent5Q0148NeverCover.never_cover : Cover NeverHalts p`, accepted in Lean 4.36.0-rc2 source-closure CI `46178357131`, artifact `15276228192`, with axioms `[propext, Classical.choice, Quot.sound]`. Its all-threshold weighted adapter passed CI `46179174488` and is wired as an exact external region cut in the parent generator.
+2. **Right-glider nonhalting cylinder:** table `1RB1LC_1RC0RE_0LA0LD_1LA0RF_1RB1RD_0RC1RA`; theorem `BB6.Agent5Q0148RightGlider.never_cover : Cover NeverHalts p`, accepted in CI `46176265374`, artifact `15275782473`, with the same standard axiom profile. It is also registered as an exact external region cut in the parent generator.
+3. **Other 22 leaves:** each has a finite first-hole witness of at most **6158 transitions**, below the parent weighted bound 6164.
 
-```
-1RB1LC_1RC0RE_0LA0LD_1LA0RF_1RB1RD_0RC---
-```
-
-has the original-source theorem `BB6.Agent5Q0148NeverCover.never_cover : Cover NeverHalts p`, accepted in Lean 4.36.0-rc2 source-closure CI [46178357131](https://github.com/FlareZ123/bb6/actions/runs/46178357131), artifact `15276228192`, with axioms `[propext, Classical.choice, Quot.sound]`. Its weighted adapter `Q0148WeightedCover` passed source-closure CI [46179174488](https://github.com/FlareZ123/bb6/actions/runs/46179174488) and is wired as an exact external region cut in the parent generator. This closes one child cylinder only; it does not close the seven-hole parent.
-
-No q0-148 parent theorem artifact exists yet. No Raw11 or global Canonical37 residual has been consumed by this work, and no universal BB(6) upper bound follows.
-
+Thus the open leaves are classified as 22 bounded cases plus two nonhalting cylinders. This does not by itself produce the source-accepted Cover of the whole seven-hole parent: the exact original-source 64-shard join and its transitive-axiom audit remain open. No Raw11 or global Canonical37 residual has been consumed by this work, and no universal BB(6) upper bound follows.
 ## Frozen source and artifacts
 
 - **Parent proof-source revision:** `8aa64f70a33c32db7f795e9a438545bf8384e4c8`.
