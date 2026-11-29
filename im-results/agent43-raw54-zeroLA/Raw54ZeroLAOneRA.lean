@@ -2,6 +2,9 @@ import FARCheck
 import WeightedTNF
 import RootShift
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
 namespace BB6.Agent43Raw54ZeroLAOneRA
 open BB6Coverage
 
@@ -255,10 +258,215 @@ theorem c1iB : runO .vb 10 (C 1) = some (I 1) := by simp [runO, step, move, p, F
 theorem c2iB : runO .vb 20 (C 2) = some (I 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
 theorem c3iB : runO .vb 30 (C 3) = some (I 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
 
+
+/-! ## Universal linear phases
+
+The D-boundary's unary block sweeps and the C-boundary's return sweep are
+proved for arbitrary repetition counts and arbitrary untouched tape tails.
+Only the D-to-C counter carry remains non-linear.
+-/
+
+def rep (P : List Bool) : Nat → List Bool
+  | 0 => []
+  | n+1 => P ++ rep P n
+
+theorem rep_snoc (P : List Bool) (n : Nat) :
+    rep P n ++ P = P ++ rep P n := by
+  induction n with
+  | zero => simp [rep]
+  | succ n ih => simp [rep, List.append_assoc, ih]
+
+theorem rep_eq_flatten (P : List Bool) (n : Nat) :
+    rep P n = (List.replicate n P).flatten := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [rep, List.replicate_succ, ih]
+
+theorem gapWord_append (xs ys : List Nat) :
+    gapWord (xs ++ ys) = gapWord xs ++ gapWord ys := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [gapWord, ih, List.append_assoc]
+
+theorem gapWord_rep2 (n : Nat) :
+    gapWord (List.replicate n 2) = rep [z,z,o,o] n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [gapWord, rep, List.replicate_succ, ih, List.append_assoc]
+
+theorem sweepL (v : V) (q : Fin 6) (lp rp I O : List Bool) (k : Nat)
+    (one : ∀ L R, runO v k ⟨q,lp++I++L,rp++R⟩ =
+      some ⟨q,lp++L,rp++O++R⟩)
+    (n : Nat) (L R : List Bool) :
+    runO v (k*n) ⟨q,lp++rep I n++L,rp++R⟩ =
+      some ⟨q,lp++L,rp++rep O n++R⟩ := by
+  induction n generalizing R with
+  | zero => simp [rep,runO]
+  | succ n ih =>
+    have h1 := one (rep I n++L) R
+    have h2 := ih (O++R)
+    have h1' : runO v k ⟨q,lp++rep I (n+1)++L,rp++R⟩ =
+        some ⟨q,lp++rep I n++L,rp++(O++R)⟩ := by
+      simpa [rep,List.append_assoc] using h1
+    have H := joinO v k (k*n) _ _ _ h1' h2
+    rw [Nat.mul_succ,Nat.add_comm (k*n) k]
+    simpa [rep,List.append_assoc,rep_snoc] using H
+
+theorem sweepR (v : V) (q : Fin 6) (lp rp I O : List Bool) (k : Nat)
+    (one : ∀ L R, runO v k ⟨q,lp++L,rp++I++R⟩ =
+      some ⟨q,lp++O++L,rp++R⟩)
+    (n : Nat) (L R : List Bool) :
+    runO v (k*n) ⟨q,lp++L,rp++rep I n++R⟩ =
+      some ⟨q,lp++rep O n++L,rp++R⟩ := by
+  induction n generalizing L with
+  | zero => simp [rep,runO]
+  | succ n ih =>
+    have h1 := one L (rep I n++R)
+    have h2 := ih (O++L)
+    have h1' : runO v k ⟨q,lp++L,rp++rep I (n+1)++R⟩ =
+        some ⟨q,lp++(O++L),rp++rep I n++R⟩ := by
+      simpa [rep,List.append_assoc] using h1
+    have H := joinO v k (k*n) _ _ _ h1' h2
+    rw [Nat.mul_succ,Nat.add_comm (k*n) k]
+    simpa [rep,List.append_assoc,rep_snoc] using H
+
+def stageA (n : Nat) : O :=
+  ⟨2, [o,o,o,z]++[o,o,o,z]++List.replicate 4 o,
+    [o,o]++rep [z,z,o,o] n++[o,o]++gapWord (E (n+1))⟩
+
+def stageB (n : Nat) : O :=
+  ⟨0, [o,z]++[o,o,o,z]++List.replicate 4 o,
+    [z,z,o,o]++rep [z,z,o,o] n++[o,o]++gapWord (E (n+1))⟩
+
+def midA (n : Nat) : O :=
+  ⟨2, rep [o,o,o,z] n++[o,o,o,z]++[o,o,o,z]++List.replicate 4 o,
+    [o,o,o,o]++gapWord (E (n+1))⟩
+
+def midB (n : Nat) : O :=
+  ⟨0, [o,z]++rep [o,o,o,z] n++[o,o,o,z]++List.replicate 4 o,
+    [z,z,o,o,o,o]++gapWord (E (n+1))⟩
+
+theorem p_prefixA (n : Nat) :
+    runO .va 14 (P (n+1)) = some (stageA n) := by
+  simp [runO,step,move,p,FAR.fromCodes,P,cfg,gapWord,gapWord_append,
+    gapWord_rep2,stageA,List.replicate_succ,List.append_assoc]
+
+theorem p_prefixB (n : Nat) :
+    runO .vb 14 (P (n+1)) = some (stageB n) := by
+  simp [runO,step,move,p,FAR.fromCodes,P,cfg,gapWord,gapWord_append,
+    gapWord_rep2,stageB,List.replicate_succ,List.append_assoc]
+
+theorem p_blockA (L R : List Bool) :
+    runO .va 4 ⟨2,L,[o,o,z,z,o,o]++R⟩ =
+      some ⟨2,[o,o,o,z]++L,[o,o]++R⟩ := by rfl
+
+theorem p_blockB (L R : List Bool) :
+    runO .vb 6 ⟨0,[o,z]++L,[z,z,o,o,z,z,o,o]++R⟩ =
+      some ⟨0,[o,z]++[o,o,o,z]++L,[z,z,o,o]++R⟩ := by rfl
+
+theorem p_suffixA (L R : List Bool) :
+    runO .va 7 ⟨2,[o,o,o,z]++L,[o,o,o,o]++R⟩ =
+      some ⟨3,[z]++List.replicate 5 o++[z]++L,[o]++R⟩ := by rfl
+
+theorem p_suffixB (L R : List Bool) :
+    runO .vb 11 ⟨0,[o,z]++L,[z,z,o,o,o,o]++R⟩ =
+      some ⟨3,[z]++List.replicate 5 o++[z]++L,[o]++R⟩ := by rfl
+
+theorem p_to_dA (n : Nat) :
+    runO .va (4*n+21) (P (n+1)) = some (D (n+1)) := by
+  have hp := p_prefixA n
+  have hs := sweepR .va 2 [] [o,o] [z,z,o,o] [o,o,o,z] 4 p_blockA n
+    ([o,o,o,z]++[o,o,o,z]++List.replicate 4 o)
+    ([o,o]++gapWord (E (n+1)))
+  have hs' : runO .va (4*n) (stageA n) = some (midA n) := by
+    simpa [stageA,midA,List.append_assoc] using hs
+  have hm : midA n =
+      ⟨2,[o,o,o,z]++(rep [o,o,o,z] n++[o,o,o,z]++List.replicate 4 o),
+        [o,o,o,o]++gapWord (E (n+1))⟩ := by
+    simp [midA,rep_snoc,List.append_assoc]
+  have hf : runO .va 7 (midA n) = some (D (n+1)) := by
+    rw [hm]
+    simpa [D,leftD,rep_eq_flatten,rep_snoc,List.append_assoc] using
+      (p_suffixA (rep [o,o,o,z] n++[o,o,o,z]++List.replicate 4 o)
+        (gapWord (E (n+1))))
+  have h := joinO .va 14 (4*n) (P (n+1)) (stageA n) (midA n) hp hs'
+  have h' := joinO .va (14+4*n) 7 (P (n+1)) (midA n) (D (n+1)) h hf
+  have ht : 14+4*n+7 = 4*n+21 := by omega
+  rw [ht] at h'
+  exact h'
+
+theorem p_to_dB (n : Nat) :
+    runO .vb (6*n+25) (P (n+1)) = some (D (n+1)) := by
+  have hp := p_prefixB n
+  have hs := sweepR .vb 0 [o,z] [z,z,o,o] [z,z,o,o] [o,o,o,z] 6 p_blockB n
+    ([o,o,o,z]++List.replicate 4 o)
+    ([o,o]++gapWord (E (n+1)))
+  have hs' : runO .vb (6*n) (stageB n) = some (midB n) := by
+    simpa [stageB,midB,List.append_assoc] using hs
+  have hf : runO .vb 11 (midB n) = some (D (n+1)) := by
+    simpa [D,leftD,rep_eq_flatten,rep_snoc,List.append_assoc,midB] using
+      (p_suffixB (rep [o,o,o,z] n++[o,o,o,z]++List.replicate 4 o)
+        (gapWord (E (n+1))))
+  have h := joinO .vb 14 (6*n) (P (n+1)) (stageB n) (midB n) hp hs'
+  have h' := joinO .vb (14+6*n) 11 (P (n+1)) (midB n) (D (n+1)) h hf
+  have ht : 14+6*n+11 = 6*n+25 := by omega
+  rw [ht] at h'
+  exact h'
+
+theorem c_blockA (L R : List Bool) :
+    runO .va 10 ⟨1,[o,o,o,o]++[z,o,o,o]++L,[z,z,z,z,z,o,o]++R⟩ =
+      some ⟨1,[o,o,o,o]++L,[z,z,z,z,z,o,o]++[z,z,o,o]++R⟩ := by rfl
+
+theorem c_blockB (L R : List Bool) :
+    runO .vb 10 ⟨1,[o,o,o,o]++[z,o,o,o]++L,[z,z,z,z,z,o,o]++R⟩ =
+      some ⟨1,[o,o,o,o]++L,[z,z,z,z,z,o,o]++[z,z,o,o]++R⟩ := by rfl
+
+theorem c_baseA (R : List Bool) :
+    runO .va 10 ⟨1,List.replicate 5 o,[z,z,z,z,z,o,o]++R⟩ =
+      some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by rfl
+
+theorem c_baseB (R : List Bool) :
+    runO .vb 10 ⟨1,List.replicate 5 o,[z,z,z,z,z,o,o]++R⟩ =
+      some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by rfl
+
+def cMid (n : Nat) : O :=
+  ⟨1,List.replicate 5 o,
+    [z,z,z,z,z,o,o]++rep [z,z,o,o] n++gapWord (addFirst 4 (E (n+2)))⟩
+
+theorem c_to_i (v : V)
+    (one : ∀ L R, runO v 10
+      ⟨1,[o,o,o,o]++[z,o,o,o]++L,[z,z,z,z,z,o,o]++R⟩ =
+        some ⟨1,[o,o,o,o]++L,[z,z,z,z,z,o,o]++[z,z,o,o]++R⟩)
+    (base : ∀ R, runO v 10
+      ⟨1,List.replicate 5 o,[z,z,z,z,z,o,o]++R⟩ =
+        some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩)
+    (n : Nat) :
+    runO v (10*(n+1)) (C (n+1)) = some (I (n+1)) := by
+  have hs := sweepL v 1 [o,o,o,o] [z,z,z,z,z,o,o] [z,o,o,o] [z,z,o,o] 10
+    one n [o] (gapWord (addFirst 4 (E (n+2))))
+  have hs' : runO v (10*n) (C (n+1)) = some (cMid n) := by
+    simpa [C,leftC,cMid,rep_eq_flatten,gapWord_append,gapWord,List.append_assoc] using hs
+  have hb := base (rep [z,z,o,o] n++gapWord (addFirst 4 (E (n+2))))
+  have h := joinO v (10*n) 10 (C (n+1)) (cMid n) (I (n+1)) hs' hb
+  have ht : 10*n+10 = 10*(n+1) := by omega
+  rw [ht] at h
+  simpa [I,cfg,gapWord_append,gapWord_rep2,rep,List.append_assoc] using h
+
+theorem c_to_iA (n : Nat) : runO .va (10*(n+1)) (C (n+1)) = some (I (n+1)) :=
+  c_to_i .va c_blockA c_baseA n
+
+theorem c_to_iB (n : Nat) : runO .vb (10*(n+1)) (C (n+1)) = some (I (n+1)) :=
+  c_to_i .vb c_blockB c_baseB n
+
+
 #print axioms seedA
 #print axioms seedB
 #print axioms p0A
 #print axioms q0A
 #print axioms p1A
 #print axioms q1A
+#print axioms p_to_dA
+#print axioms p_to_dB
+#print axioms c_to_iA
+#print axioms c_to_iB
 end BB6.Agent43Raw54ZeroLAOneRA
