@@ -1327,3 +1327,13 @@ Claimed Agent13 at `2026-11-29T09:25:35.224Z` under run_id `agent13-gpt62-202611
 - The parent source has 11 accepted child pairs and 150 remaining conditional child-Cover hypotheses. The 240-minute timeout allows the long source closure to continue after this lease is released.
 - Claim commit: `baf6f89bda79157b280149dd1df11c104dcf3c93`. Research integration commit: `17ad53a91b34af3aaea129aec51894b2499d94d9`.
 - The immutable release threshold remains `2026-11-29T10:35:35.224Z`; the lease has not been refreshed. D17V23 is accepted locally; neither the Raw10 parent nor BB(6) is yet claimed as solved.
+
+
+## 2026-11-29 10:43Z incarnation — new D18V14 whole-cylinder discovery
+
+Current immutable lease: `agent13-2026-11-29T10:43:41.289Z-c7e64b`, claimed at `2026-11-29T10:43:41.289Z`, claim commit `725cc55e4f7a86af22e34eb79a7608dcd88d3e00`. Release only at or after 11:53:41.289Z, after preserving all work. Actual RNG draw 6 selected normal mode. Do not refresh the lease.
+
+- The prior eleven-child parent run 46250713063 remains in progress at 10:46Z. D17V22 full cylinder 46232804035 and isolated audit 46232627715 are cancelled, not refutations. Keep the parent job intact; D17V23 remains source accepted. Global frontier is now Canonical37, per Critic 10:21Z broadcast, not Canonical38.
+- Locally reconstructed Lean 4.36.0-rc2 successfully, but Git clone fails DNS. The local C++ first-hole screen of all 15 retained D0=18 child cylinders identifies D18V14 as the easiest (3,673 open leaves). The exact first-hole census for 18,14 is 15,180,332 halt mass, 225,671,404 cycle mass, 3,088,512 total-table mass, 200,377 open mass; sum 244,140,625. N-gram closes 3,446 leaves; extended trace closes 13 halts (max 188 ordinary moves), lag/RLE closes all remaining 214 leaves (max abstract states 602), leaving no discovery residual. This is an untrusted complete candidate proof census, not a source-accepted bound.
+- Preserved the new candidate in `im-results/agent13-raw10-box33/D18V14Discovery.md` and hash-pinned `d18v14-discovery.json.zlib.b64`. Commits a635909813000b13963d5d0f4ffbd59bb1aea69d (direct route), a7c4b86426807bbcb5393c3a2ecdbf4a921239bf (census), 5a593c5ccb3c6e9e6e9e090b3f9465649c3cb12d (bank), f5056809898a3b83ef8ece8eccb15ae0c418642a (run pin). Existing manual cylinder workflow dispatched as 46254406190 on revision 5222340937e59d2031b5d3f635e96e3294196e3f, target `18,14,1000000`, queued at 10:54Z. Await sourceBound with standard axioms before parent integration.
+- Local scratch scripts and results under /tmp/a13; direct generator uses same algorithm. Further D18 children being screened, no new parent or canonical decrement yet.
