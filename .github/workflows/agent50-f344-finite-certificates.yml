@@ -484,3 +484,207 @@ jobs:
             /tmp/a50-f344/pump-verify.log
           retention-days: 60
           if-no-files-found: warn
+
+
+  entry2:
+    if: inputs.target == 'entry2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore phase-one and bridge-one artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-to-phase1
+          path: /tmp/a50-f344/phase1
+          run-id: ${{ inputs.phase1_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore bridge-one artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-bridge1
+          path: /tmp/a50-f344/bridge1
+          run-id: ${{ inputs.bridge1_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compose and source-check blank-to-phase-two
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p "$d" /tmp/a50-f344/compiled
+          find /tmp/a50-f344/phase1 /tmp/a50-f344/bridge1 -type f -name '*.lean' -exec cp -f {} "$d/" \;
+          for f in AnchorEndpoint.lean Phase0Calls.lean PhasePrefixes.lean BlankPhase0.lean Phase1Calls.lean Bridge0Endpoint.lean Phase2Calls.lean Bridge1Endpoint.lean; do
+            test -f "$d/$f"
+          done
+          python3 "$d/gen_blank_phase2.py" "$d/Phase2Calls.lean" "$d/BlankPhase2.lean"
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-phase2 \
+            "$d/BlankPhase2.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.blank_to_phase2_preEvent"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-to-phase2
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/Phase0Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/BlankPhase0.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
+            im-results/agent50-f344-block-transducer/Phase1Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge0Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge0*.lean
+            im-results/agent50-f344-block-transducer/Phase2Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge1Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge1*.lean
+            im-results/agent50-f344-block-transducer/BlankPhase2.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  entry3:
+    if: inputs.target == 'entry3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore phase-two and bridge-two artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-to-phase2
+          path: /tmp/a50-f344/phase2
+          run-id: ${{ inputs.phase2_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore bridge-two artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-bridge2
+          path: /tmp/a50-f344/bridge2
+          run-id: ${{ inputs.bridge2_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compose and source-check blank-to-phase-three
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p "$d" /tmp/a50-f344/compiled
+          find /tmp/a50-f344/phase2 /tmp/a50-f344/bridge2 -type f -name '*.lean' -exec cp -f {} "$d/" \;
+          for f in AnchorEndpoint.lean Phase0Calls.lean PhasePrefixes.lean BlankPhase0.lean Phase1Calls.lean Bridge0Endpoint.lean Phase2Calls.lean Bridge1Endpoint.lean Phase3Calls.lean Bridge2Endpoint.lean BlankPhase2.lean; do
+            test -f "$d/$f"
+          done
+          python3 "$d/gen_blank_phase3.py" "$d/Phase3Calls.lean" "$d/BlankPhase3.lean"
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-phase3 \
+            "$d/BlankPhase3.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.blank_to_phase3_preEvent"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-to-phase3
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/Phase0Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/BlankPhase0.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
+            im-results/agent50-f344-block-transducer/Phase1Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge0Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge0*.lean
+            im-results/agent50-f344-block-transducer/Phase2Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge1Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge1*.lean
+            im-results/agent50-f344-block-transducer/Phase3Calls.lean
+            im-results/agent50-f344-block-transducer/Bridge2Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge2*.lean
+            im-results/agent50-f344-block-transducer/BlankPhase2.lean
+            im-results/agent50-f344-block-transducer/BlankPhase3.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  entry_pump:
+    if: inputs.target == 'entry_pump'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore blank-to-phase-three artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-to-phase3
+          path: /tmp/a50-f344/phase3
+          run-id: ${{ inputs.phase3_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore pump hierarchy and finite entry artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-hier-pump
+          path: /tmp/a50-f344/pump
+          run-id: ${{ inputs.pump_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore final pump-entry DAG
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-pump-entry-hierarchical-dag
+          path: /tmp/a50-f344/pump-entry
+          run-id: ${{ inputs.pump_entry_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate the final entry bank and F344 nonhalting theorem
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p "$d" /tmp/a50-f344/compiled
+          find /tmp/a50-f344/phase3 /tmp/a50-f344/pump -type f -name '*.lean' -exec cp -f {} "$d/" \;
+          find /tmp/a50-f344/pump-entry -type f -name 'pump-entry.dag' -exec cp {} /tmp/a50-f344/pump-entry.dag \;
+          find /tmp/a50-f344/pump-entry -type f -name 'pump-entry.json' -exec cp {} /tmp/a50-f344/pump-entry.json \;
+          for f in BlankPhase3.lean Phase3Calls.lean PhasePrefixes.lean HierPumpAccepted.lean HierPumpGrowth.lean HierPumpEndpoint.lean; do
+            test -f "$d/$f"
+          done
+          python3 "$d/gen_hier.py" /tmp/a50-f344/pump-entry.dag "$d" --tag EntryPump --chunk 64 --group 8 --max-width 8192
+          python3 "$d/gen_pump_entry_endpoint.py" /tmp/a50-f344/pump-entry.dag /tmp/a50-f344/pump-entry.json "$d/Phase3Calls.lean" "$d/F344Entry.lean"
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-pump \
+            "$d/F344Entry.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          for theorem in entryPumpSummary_good entryPump_exec entryPump_end_eq blank_to_pump f344_never; do
+            python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.$theorem"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-to-pump
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            im-results/agent50-f344-block-transducer/F344Entry.lean
+            im-results/agent50-f344-block-transducer/BlankPhase3.lean
+            im-results/agent50-f344-block-transducer/BlankPhase2.lean
+            im-results/agent50-f344-block-transducer/HierEntryPumpW8192*.lean
+          retention-days: 60
+          if-no-files-found: warn
