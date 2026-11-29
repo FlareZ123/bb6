@@ -42,6 +42,10 @@ on:
         description: "Comma-separated run IDs for all 14 successful raw36-d112-child closures"
         type: string
         default: ""
+      commit_source:
+        description: "Commit the D112 source tree after a successful final join"
+        type: boolean
+        default: false
       f412_tree_move:
         description: "F412 F1 tree move id (0..23) when preparation_profile=f412-f1-tree"
         type: number
@@ -1113,7 +1117,7 @@ jobs:
           git rebase origin/main
           git push origin HEAD:main
       - name: Commit source-checked Raw36 D112 whole-child Cover
-        if: ${{ success() && inputs.preparation_profile == 'raw36-d112-join' }}
+        if: ${{ success() && inputs.preparation_profile == 'raw36-d112-join' && inputs.commit_source }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
