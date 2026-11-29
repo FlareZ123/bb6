@@ -156,6 +156,12 @@ def initial_known_rows(d,v):
     if (d,v)==(16,1):known=(*known,(8,19,11,6,13,13,16,1,8,23,3,-1))
     return known
 
+LATE_QUERIES={
+    (8,22,11,19,13,13,16,4,24,9,-1,6):(10,12927),
+    (8,23,11,20,13,13,16,8,-1,4,10,21):(8,4281),
+    (8,23,11,20,13,13,16,8,-1,4,16,21):(8,4165),
+}
+
 def discover(d,s,v,dynamic_out=None):
     root=ROOT.copy();root[6]=d;root[s]=v
     known=initial_known_rows(d,v)
@@ -170,9 +176,10 @@ def discover(d,s,v,dynamic_out=None):
             key=tuple(row)
             known_index=known_index_by_row.get(key)
             if known_index is not None: w=['known',known_index]
-            elif key==(8,22,11,19,13,13,16,4,24,9,-1,6):
-                w=simulate_long(row,13000,64)
-                assert w==('last',10,12927),w
+            elif key in LATE_QUERIES:
+                i,t=LATE_QUERIES[key]
+                w=simulate_long(row,t,64)
+                assert w==('last',i,t),w
             else:
                 _,c=solve(key)
                 if c is not None:w=['far',c]
