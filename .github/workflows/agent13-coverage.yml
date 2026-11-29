@@ -8985,13 +8985,13 @@ jobs:
           run-id: '45957455604'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/45957455604
-      - name: Download accepted D14V12 closure
+      - name: Download D14V12 generated source
         uses: actions/download-artifact@v4
         with:
-          name: raw10-box33-cylinder
-          run-id: '45937911302'
+          name: raw10-box33-cylinder-generated-UNACCEPTED
+          run-id: '46231559465'
           github-token: ${{ github.token }}
-          path: /tmp/raw10-box33-accepted-artifacts/45937911302
+          path: /tmp/raw10-box33-accepted-artifacts/46231559465
       - name: Download accepted D14V17 closure
         uses: actions/download-artifact@v4
         with:
