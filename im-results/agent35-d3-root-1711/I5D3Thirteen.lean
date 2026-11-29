@@ -124,69 +124,61 @@ private theorem reg13_obs :
   exact BB6.Agent35I5Continuation.regular_source
     1897 BB6.Agent35I5Twelve.s12 e13 hc raw13_data.1
 
-noncomputable def sourceElapsedTwelve : Nat :=
-  Classical.choose BB6.Agent35I5Twelve.root_twelve_source
-
-theorem sourceElapsedTwelve_spec :
-    BB6.Agent35I5Eleven.sourceElapsedEleven ≤ sourceElapsedTwelve ∧
-      ObsEq
-        (run sourceElapsedTwelve (sourceUnary 5))
-        (DRegularSource.sourceSection BB6.Agent35I5Twelve.s12) :=
-  Classical.choose_spec BB6.Agent35I5Twelve.root_twelve_source
-
-noncomputable def sourceElapsedThirteen :=
-  sourceElapsedTwelve + regCost13 +
-    BB6.Agent35I5E7Escape.totalTime u13 7 +
-    BB6.Agent35APacketGeneral.duration k13 4 2
-
 /-- Full authentic blank-root source chain through the q=7 EEE/A re-entry. -/
 theorem root_thirteen_source :
-    ObsEq
-      (run sourceElapsedThirteen (sourceUnary 5))
-      (DRegularSource.sourceSection s13) := by
-  have h12 := sourceElapsedTwelve_spec.2
-  have hR := source_chain sourceElapsedTwelve regCost13
+    ∃ elapsed, BB6.Agent35I5Eleven.sourceElapsedEleven ≤ elapsed ∧
+      ObsEq
+        (run elapsed (sourceUnary 5))
+        (DRegularSource.sourceSection s13) := by
+  obtain ⟨elapsed,hbound,hRoot⟩ :=
+    BB6.Agent35I5Twelve.root_twelve_source
+  have hR := source_chain elapsed regCost13
     (sourceUnary 5)
     (DRegularSource.sourceSection BB6.Agent35I5Twelve.s12)
     (DRegularSource.sourceSection e13)
-    h12 reg13_obs
+    hRoot reg13_obs
   have hFull := source_chain
-    (sourceElapsedTwelve+regCost13)
+    (elapsed+regCost13)
     (BB6.Agent35I5E7Escape.totalTime u13 7 +
       BB6.Agent35APacketGeneral.duration k13 4 2)
     (sourceUnary 5)
     (DRegularSource.sourceSection e13)
     (DRegularSource.sourceSection s13)
     hR exceptional13_source
-  simpa [sourceElapsedThirteen,Nat.add_assoc] using hFull
+  exact ⟨elapsed+regCost13+
+      BB6.Agent35I5E7Escape.totalTime u13 7+
+      BB6.Agent35APacketGeneral.duration k13 4 2,
+    by omega, by simpa [Nat.add_assoc] using hFull⟩
 
 /-- The authentic parsed blank D3 execution remains unfrozen through the
     new q=7 EEE/A re-entry. -/
 theorem parsed_D3_no_halt_through_thirteen :
-    ∀ n : Nat, n ≤ 15+sourceElapsedThirteen →
-      ¬ BB6.Portfolio.haltsAt
-        (BB6.Portfolio.parseRLE BB6.Portfolio.rleD3)
-        (0 : BB6.Portfolio.State) n := by
-  have hRoot := root_thirteen_source
+    ∃ elapsed, BB6.Agent35I5Eleven.sourceElapsedEleven ≤ elapsed ∧
+      ∀ n : Nat, n ≤ 15+elapsed →
+        ¬ BB6.Portfolio.haltsAt
+          (BB6.Portfolio.parseRLE BB6.Portfolio.rleD3)
+          (0 : BB6.Portfolio.State) n := by
+  obtain ⟨elapsed,hbound,hRoot⟩ := root_thirteen_source
   have hObs := source_congr 1 hRoot
   have hstate := obs_state hObs
   have hrun :
-      run (sourceElapsedThirteen+1) (sourceUnary 5) =
-        run 1 (run sourceElapsedThirteen (sourceUnary 5)) := by
+      run (elapsed+1) (sourceUnary 5) =
+        run 1 (run elapsed (sourceUnary 5)) := by
     exact CryptidBoundary.run_add _ _ _
   have hRight :
       (run 1 (DRegularSource.sourceSection s13)).st ≠ 6 := by
     simp [CryptidBoundary.run,CryptidBoundary.step,
       DRegularSource.sourceSection,CryptidBoundary.init,goL,s13]
   have hLive :
-      (run (sourceElapsedThirteen+1) (sourceUnary 5)).st ≠ 6 := by
+      (run (elapsed+1) (sourceUnary 5)).st ≠ 6 := by
     rw [hrun]
     intro hbad
     exact hRight (hstate.symm.trans hbad)
-  have hAll (k : Nat) (hk : k ≤ sourceElapsedThirteen+1) :
+  have hAll (k : Nat) (hk : k ≤ elapsed+1) :
       (run k (sourceUnary 5)).st ≠ 6 :=
     no_frozen_before_live_endpoint
-      (sourceUnary 5) (sourceElapsedThirteen+1) k hk hLive
+      (sourceUnary 5) (elapsed+1) k hk hLive
+  refine ⟨elapsed,hbound,?_⟩
   intro n hn hh
   by_cases hlt : n < 15
   · have hh' : BB6.Portfolio.haltsAt BB6.Portfolio.D3
@@ -200,7 +192,7 @@ theorem parsed_D3_no_halt_through_thirteen :
     omega
   · have hge : 15 ≤ n := by omega
     let k := n-15
-    have hk : k ≤ sourceElapsedThirteen := by
+    have hk : k ≤ elapsed := by
       dsimp [k] at *
       omega
     have htime : 15+k=n := by omega
