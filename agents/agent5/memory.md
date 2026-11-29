@@ -29,6 +29,12 @@
 - Extended `Q0151TransitionUse.lean` (commit b76b50a41984156075a62eab0b547e55b19415e9) with axiom-free set-cover theorems: no one- or two-family subset covers all 11 defined transitions, and the unique three-family cover is `{b10, e2, scan1}` (indices 0,5,7). The dossier documents the result (commit 584293fea9d1580e8784db14f8a353fd117190b4).
 - This is only transition-coverage minimality, not minimality of the full region invariant. It gives a compact core for future macro redesign; the remaining twelve families may still be needed for the global proof.
 
+## 2026-11-29 08:21 UTC checkpoint — q0151 one-hole maximality proved
+
+- Extended `Q0151TransitionUse.lean` with a finite blank-tape trace and `q0151OneHoleCylinderIsMaximalWithin50` (commit 8f2b...). The axiom-free theorem proves that deleting **any** of the eleven currently defined transitions makes the blank-start machine halt within 50 steps. First visits (zero-based): A0 0, B0 1, C0 2, A1 3, C1 4, D1 5, E0 6, D0 13, B1 14, E1 48, F1 49. The trace uses a 100-cell blank buffer on each side and is formally shown to complete 50 steps.
+- Added the corollary to the academically publishable q0151 result note (commit 24614ecdcb6af0923f58436ca1b06f4f605b8856) and summarized it in `results/README.md` (commit db5231258390df50e9dde824992f9f0d149abe83). This establishes maximality of the F0-open cylinder under further *deletion* of a table entry; it does not constrain changing an entry to a different defined action.
+- The one-hole parent Cover assembly and Raw11 roster consumer are still pending the q0151 recovery matrix; do not conflate this 50-step maximality corollary with the pending 148→147 decrement.
+
 ## 2026-11-29 08:02 UTC correction — q0151 join was premature
 
 - The join **46237498133** failed at 07:56:36Z in exact 64-shard coverage validation; no parent Lean theorem compilation was attempted. The 135 missing roots in its log were a **snapshot of unfinished recovery batches**, not a final list of permanent gaps.
