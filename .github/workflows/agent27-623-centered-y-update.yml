@@ -3,6 +3,11 @@ name: Agent 27 #623 centered-Y residual update
 on:
   workflow_dispatch:
     inputs:
+      neutral_prefix:
+        description: 'Compile only the complete neutral-prefix theorem and original-source bridge'
+        type: boolean
+        default: false
+        required: false
       failure_decoder:
         description: 'Compile only the exact failure-budget and terminal-row decoder'
         type: boolean
@@ -91,6 +96,18 @@ jobs:
             cp "../im-results/$2.lean" "$1.lean"
             lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean"
           }
+          if [ "${{ inputs.neutral_prefix }}" = true ]; then
+            build_module Agent49ParitySource agent49-parity623/Parity623Source
+            build_module Agent49FlatDrainSource agent49-parity623/FlatDrainSource
+            build_module Agent8DigitChargeSource agent8-623-survival-density/DrainDigitChargeSource
+            build_module NeutralPrefixWalk agent27-623-root-scan/NeutralPrefixWalk
+            build_module NeutralPrefix agent27-623-root-scan/NeutralPrefix | tee neutral-prefix-axioms.log
+            build_module NeutralPrefixSource agent27-623-root-scan/NeutralPrefixSource | tee -a neutral-prefix-axioms.log
+            if grep -Eq 'sorryAx|native_decide|Lean.ofReduceBool|Lean.ofReduceNat' neutral-prefix-axioms.log; then
+              exit 1
+            fi
+            exit 0
+          fi
           if [ "${{ inputs.failure_decoder }}" = true ]; then
             build_module Agent49ParitySource agent49-parity623/Parity623Source
             build_module Agent49FlatDrainSource agent49-parity623/FlatDrainSource
