@@ -3,6 +3,7 @@ import Raw43B0LACompose
 import Raw43B1LACompose
 import Raw43B1LECompose
 import Raw43B1RECompose
+import Raw43B0LECut
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent25Raw43ParentExpandedNine
