@@ -19,9 +19,9 @@ EXPECTED_CUT_BLOB = "217dcab4430b8d2019e55b03feee699e5a3792a3"
 MAIN_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted"
 COUNT_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.remaining_count_accepted"
 
-# Pinned child runs. D14V12 and D17V12/V16/V18/V22 publish generated-source
-# artifacts. D17V23 is the precompiled source-accepted closure; D17V21 is
-# staged from its full source artifact and rechecked in the parent closure.
+# Pinned child runs. Generated-source artifacts are recompiled in the parent;
+# D17V23 supplies the reusable accepted core, while D17V21, D18V16 and D18V18
+# are staged from full source artifacts and rechecked in the parent closure.
 SPECS = [
     ("46024510916", "Box33D12V14", "full", "9919966c448bb5c10bb1fa4cb8de2c0a197df752", "raw10-box33-cylinder"),
     ("45937806096", "Box33D12V16", "full", "65562d88e4d4c3537a54d3d18551dc09e3430079", "raw10-box33-cylinder"),
@@ -35,6 +35,8 @@ SPECS = [
     ("46086104902", "Box33D17V21", "full", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
     ("46239697290", "Box33D17V23", "precompiled", "4b32383ea4af3652ac9c3dcbb6aaf14a189864d0", "raw10-box33-cylinder"),
     ("46254406190", "Box33D18V14", "generated", "5222340937e59d2031b5d3f635e96e3294196e3f", "raw10-box33-cylinder-generated-UNACCEPTED"),
+    ("46264389988", "Box33D18V16", "full", "68fc7adf4c3eb1e0f937c9eb570c425afa331245", "raw10-box33-cylinder"),
+    ("46263415136", "Box33D18V18", "full", "cac1a2ef94de5bc1f6089991fdbe1c1151f13cdb", "raw10-box33-cylinder"),
 ]
 
 def assert_child_specs_match_lean() -> None:
