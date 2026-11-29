@@ -1,4 +1,4 @@
-name: Agent 11 Raw56 E1=0LE eight-to-four source closure
+name: Agent 11 Raw56 E1=0LE eight-to-three source closure
 
 on:
   workflow_dispatch:
@@ -118,7 +118,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: '46203664861'
-      - name: Merge accepted closures and check the exact eight-to-four child frontier
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0RF-complete-source-accepted
+          path: /tmp/le-seven/zeroRF
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46232795655'
+      - name: Merge accepted closures and check the exact eight-to-three child frontier
         run: |
           set -euo pipefail
           mkdir -p /tmp/le-seven/union
@@ -126,7 +133,7 @@ jobs:
           from pathlib import Path
           import shutil
           root=Path('/tmp/le-seven'); dst=root/'union'; counts={}
-          for name in ('base','rb','rc','two','lb','la','ra','five','lfbase','lf','oneLF','oneLB','oneRB','zeroRA'):
+          for name in ('base','rb','rc','two','lb','la','ra','five','lfbase','lf','oneLF','oneLB','oneRB','zeroRA','zeroRF'):
               files=list((root/name).rglob('*.olean'))
               assert files,(name,root/name)
               counts[name]=len(files)
@@ -135,7 +142,7 @@ jobs:
                   if not q.exists(): shutil.copy2(p,q)
           needed=['Raw56RootConsumer','Raw56E1LECut',
                   'Raw56LE0RBAll','Raw56LE0RCAll','Raw56LE0LBAll','Raw56LE1LAAll','Raw56LE1RAAll',
-                  'Raw56LE0LFPartialAll','Raw56LE1LFPartialAll','Raw56LE1LBFull','Raw56LE1LBAll','Raw56LE1RBFull','Raw56LE1RBAll','Raw56LE0RAPartialAll','Raw56LE0RAAllCounters','Raw56LE0RAComplete']
+                  'Raw56LE0LFPartialAll','Raw56LE1LFPartialAll','Raw56LE1LBFull','Raw56LE1LBAll','Raw56LE1RBFull','Raw56LE1RBAll','Raw56LE0RAPartialAll','Raw56LE0RAAllCounters','Raw56LE0RAComplete','Raw56LE0RFAll','Raw56LE0RFFull']
           assert all((dst/(n+'.olean')).exists() for n in needed),[n for n in needed if not (dst/(n+'.olean')).exists()]
           print('accepted union',counts,'total',len(list(dst.glob('*.olean'))))
           PY
@@ -148,7 +155,7 @@ jobs:
           cp im-results/agent1-raw56/le/Raw56LE17557{Base,RhoArithmetic,DefectStack,FrameSchedule,EpisodeWord,ActionGrammar,FrameMachine,RightLevel,AbstractEpoch,LocalSweeps,RankedTriads,Synchronization,Source}.lean /tmp/le-seven/union/
           cp im-results/agent1-raw56/le/Raw56LE1LFFull.lean /tmp/le-seven/union/
           cp im-results/agent4-raw56-le0ra/Raw56LE0RAComplete.lean /tmp/le-seven/union/
-          cp im-results/agent1-raw56/le/Raw56E1LE{FourCut,FiveCut,FiveClosed,SixCut,SixClosed,SevenFull,SixFull,FiveFull,FourFull}.lean /tmp/le-seven/union/
+          cp im-results/agent1-raw56/le/Raw56E1LE{FourCut,FiveCut,FiveClosed,SixCut,SixClosed,SevenFull,SixFull,FiveFull,FourFull,ThreeFull}.lean /tmp/le-seven/union/
           export LEAN_PATH=/tmp/le-seven/union
           cd /tmp/le-seven/union
           lean -o FastBiDFA.olean FastBiDFA.lean 2>&1 | tee checker.log
@@ -173,7 +180,8 @@ jobs:
           lean -o Raw56E1LEFiveFull.olean Raw56E1LEFiveFull.lean 2>&1 | tee five-full.log
           lean -o Raw56LE0RAComplete.olean Raw56LE0RAComplete.lean 2>&1 | tee zeroRA.log
           lean -o Raw56E1LEFourFull.olean Raw56E1LEFourFull.lean 2>&1 | tee four-full.log
-          cat checker.log lf-leaf.log lf-full.log Raw56LE17557*.log oneLF-full.log four-cut.log five-cut.log five-closed.log six-cut.log six-closed.log seven-full.log six-full.log five-full.log zeroRA.log four-full.log > all.log
+          lean -o Raw56E1LEThreeFull.olean Raw56E1LEThreeFull.lean 2>&1 | tee three-full.log
+          cat checker.log lf-leaf.log lf-full.log Raw56LE17557*.log oneLF-full.log four-cut.log five-cut.log five-closed.log six-cut.log six-closed.log seven-full.log six-full.log five-full.log zeroRA.log four-full.log three-full.log > all.log
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' all.log
           python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" all.log \
             --require BB6.Agent11Raw56.LE17557Source.never \
@@ -193,17 +201,24 @@ jobs:
             --require BB6.Agent4Raw56LE0RA.cover \
             --require BB6.Agent11Raw56.E1LE.count4 \
             --require BB6.Agent11Raw56.E1LE.eq0RA \
-            --require BB6.Agent11Raw56.E1LE.sound4_closed
+            --require BB6.Agent11Raw56.E1LE.sound4_closed \
+            --require BB6.Agent4Raw56.LE0RF.all_quotient \
+            --require BB6.Agent4Raw56.LE0RF.cover \
+            --require BB6.Agent11Raw56.E1LE.count3 \
+            --require BB6.Agent11Raw56.E1LE.eq0RF \
+            --require BB6.Agent11Raw56.E1LE.remaining3_tables_perm \
+            --require BB6.Agent11Raw56.E1LE.sound3_closed
           mkdir -p /tmp/le-seven/output
           cp /tmp/le-seven/union/*.olean /tmp/le-seven/output/
-          cp Raw56E1LESevenFull.{lean,olean} Raw56E1LESixFull.{lean,olean} Raw56E1LEFiveFull.{lean,olean} Raw56E1LEFourFull.{lean,olean} all.log /tmp/le-seven/output/
+          cp Raw56E1LESevenFull.{lean,olean} Raw56E1LESixFull.{lean,olean} Raw56E1LEFiveFull.{lean,olean} Raw56E1LEFourFull.{lean,olean} Raw56E1LEThreeFull.{lean,olean} all.log /tmp/le-seven/output/
           cp -a /tmp/le-seven/oneLB /tmp/le-seven/output/
           cp -a /tmp/le-seven/oneRB /tmp/le-seven/output/
           cp -a /tmp/le-seven/zeroRA /tmp/le-seven/output/
+          cp -a /tmp/le-seven/zeroRF /tmp/le-seven/output/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: raw56-e1le-four-closed-source-accepted
+          name: raw56-e1le-three-closed-source-accepted
           path: /tmp/le-seven/output/**
           if-no-files-found: error
           retention-days: 30
