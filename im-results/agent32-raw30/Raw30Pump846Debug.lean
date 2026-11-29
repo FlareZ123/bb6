@@ -102,6 +102,12 @@ def traceSummaryForOps (ops : List Action) : String :=
 #eval traceSummaryForOps opsWithSecondRp
 #eval check table { cert with ops := opsWithSecondRp }
 
+#eval (actionAt 753 opsWithSecondRp)
+#eval ((stateAfter 753 opsWithSecondRp cert.family).map (fun z => (z.l,z.r)))
+#eval (match (stateAfter 753 opsWithSecondRp cert.family), (actionAt 753 opsWithSecondRp) with
+       | some z, some op => rightChecks op z
+       | _, _ => "state/action unavailable")
+
 def opsWithSecondGap (n : Nat) : List Action :=
   cert.ops.take 91 ++ List.replicate n Action.step ++ cert.ops.drop 381
 
