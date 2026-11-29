@@ -1,4 +1,5 @@
 import Raw54RootCompose
+import Raw54OneRDGraft
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option autoImplicit false
@@ -100,10 +101,7 @@ theorem root_cover_of_eight_and_remaining12_at
 
 #print axioms rootRemaining12_length
 #print axioms root_cover_of_eight_and_remaining12
-end BB6.Agent8Raw54
-
-namespace BB6.Agent8Raw54
-open BB6Coverage BB6.Agent8Raw54.OneRDGraft
+open BB6.Agent8Raw54.OneRDGraft
 
 /-- The ten remaining open Raw54 root children after E1=0LB and E1=1RB
     are supplied by exact child Covers. -/
