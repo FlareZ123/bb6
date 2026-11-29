@@ -1,22 +1,26 @@
-import Agent23C1LBNestedA
+import Agent23C1LBBinary
 import WeightedSymmetry
 
 namespace BB6.Agent23C1LBExtra
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan BB6.Agent16WeightedSymmetry
 
 inductive Kind where
-  | a | b | c
+  | a | b | c | d | e
 
 def target : Kind → PartialMachine
   | .a => BB6.Agent23C1LBNestedA.pA
   | .b => BB6.Agent23C1LBNested.p
   | .c => BB6.Agent23C1LBNested.pC
+  | .d => BB6.Agent23C1LBBinary.p false
+  | .e => BB6.Agent23C1LBBinary.p true
 
 theorem never (k : Kind) (m : Machine) (h : compatible (target k) m) : NeverHalts m := by
   cases k with
   | a => exact BB6.Agent23C1LBNestedA.neverA m h
   | b => exact BB6.Agent23C1LBNested.never m h
   | c => exact BB6.Agent23C1LBNested.neverC m h
+  | d => exact BB6.Agent23C1LBBinary.never false m h
+  | e => exact BB6.Agent23C1LBBinary.never true m h
 
 def ef : StatePerm := swapStates (4 : Fin 6) 5
 
@@ -47,4 +51,6 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
 example : extraCheck 431 (table [21,7,22,8,11,15,16,23,3,0,14,6]) (.nested .a true) = true := by decide +kernel
 example : extraCheck 431 (table [21,7,22,8,11,15,16,23,19,0,14,6]) (.nested .b true) = true := by decide +kernel
 example : extraCheck 431 (table [21,7,22,8,11,15,16,23,14,6,18,0]) (.nested .c true) = true := by decide +kernel
+example : extraCheck 431 (table [21,19,22,14,11,15,16,23,3,0,6,4]) (.nested .d true) = true := by decide +kernel
+example : extraCheck 431 (table [21,19,22,14,11,15,16,23,3,0,18,4]) (.nested .e true) = true := by decide +kernel
 end BB6.Agent23C1LBExtra
