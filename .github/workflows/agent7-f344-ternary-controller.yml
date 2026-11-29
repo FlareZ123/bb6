@@ -1,0 +1,44 @@
+name: Agent 7 F344 ternary frontier source check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and restore original coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Compile exact original-source conditional theorem
+        run: |
+          set -euo pipefail
+          lean --version
+          python tools/lean_compile_closure.py --workdir /tmp/a7-f344-proof --jobs 4 \
+            --manifest /tmp/a7-f344-proof/manifest.json \
+            --label f344-ternary-controller-conditional \
+            --theorem BB6.Agent7F344Controller.conditional_never \
+            --parent-table '1RB0RC_0LA0LC_1LD0RB_1LE---_1RF0LB_1RA0RF' \
+            im-results/agent7-far/raw0-macro/TernaryControllerSource.lean 2>&1 | tee /tmp/a7-f344-audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a7-f344-audit.log BB6.Agent7F344Controller.frontier
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a7-f344-audit.log BB6.Agent7F344Controller.literal_source
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a7-f344-audit.log BB6.Agent7F344Controller.conditional_never
+          python im-results/agent7-far/raw0-macro/ternary_controller.py
+          cp /tmp/a7-f344-audit.log /tmp/a7-f344-proof/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-ternary-controller-conditional
+          path: |
+            /tmp/a7-f344-proof/
+            /tmp/a7-f344-audit.log
+          if-no-files-found: warn
+          retention-days: 60
