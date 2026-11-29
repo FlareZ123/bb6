@@ -8,6 +8,10 @@ on:
         options: [OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE]
         default: OneRD
         required: true
+      prepare_only:
+        type: boolean
+        description: Export pinned generator and checker source inputs for local proof construction
+        default: false
       source_ref:
         type: string
         description: Exact source commit
@@ -47,7 +51,25 @@ jobs:
           tar -xJf "$d/hard-core.tar.xz" -C "$w/hard"
           cp "$w/hard/Raw30Counter2608.lean" "$w/"
           cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
+      - uses: actions/upload-artifact@v4
+        if: inputs.prepare_only
+        with:
+          name: raw30-generator-sources
+          path: |
+            /tmp/raw30/*.lean
+            /tmp/raw30/*.py
+            /tmp/raw30/*.cpp
+            /tmp/raw30/*.hpp
+            /tmp/raw30/*.h
+            /tmp/raw30/*.sh
+            /tmp/raw30/hard/
+            /tmp/raw30/*.tsv
+            /tmp/raw30/*.json
+            im-results/agent32-raw30/*.tar.xz
+            im-results/agent32-raw30/Raw30*.lean
+          retention-days: 7
       - name: Generate and kernel-check complete child Cover
+        if: '!inputs.prepare_only'
         env:
           CHILD: ${{ inputs.branch }}
         run: |
@@ -60,7 +82,7 @@ jobs:
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30${CHILD}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && !inputs.prepare_only
         with:
           name: raw30-packed-${{ inputs.branch }}
           path: |
