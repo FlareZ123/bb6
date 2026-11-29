@@ -136,8 +136,43 @@ def insertions(y,x,z):
                 f=Tape((y[:p],y[p:q],y[q:]),(A,B))
                 if f.at(2)==z:yield f
 
+def insertions_k(y,x,z,k,max_results=32):
+    """Infer k synchronized growing blocks from the 0/1/2-cycle tapes.
+
+    For each block i, the same word is inserted once in x and twice in z;
+    the fixed segments between insertions are copied from y.  The recursive
+    alignment search is exact and returns only tapes satisfying at(1)=x and
+    at(2)=z.
+    """
+    D=len(x)-len(y)
+    if k<1 or D<k or len(z)-len(y)!=2*D:return
+    seen=set();yielded=0
+    def rec(i,yp,xp,zp,fixed,blocks):
+        nonlocal yielded
+        if yielded>=max_results:return
+        if i==k:
+            suffix=y[yp:]
+            if x[xp:]==suffix and z[zp:]==suffix:
+                f=Tape(tuple(fixed+[suffix]),tuple(blocks))
+                if f.at(1)==x and f.at(2)==z and f not in seen:
+                    seen.add(f);yielded+=1;yield f
+            return
+        remaining=k-i;used=sum(len(b) for b in blocks)
+        for q in range(yp,len(y)+1):
+            F=y[yp:q]
+            if x[xp:xp+len(F)]!=F or z[zp:zp+len(F)]!=F:break
+            xq=xp+len(F);zq=zp+len(F)
+            maxd=D-used-(remaining-1)
+            for d in range(1,maxd+1):
+                B=x[xq:xq+d]
+                if len(B)!=d:break
+                if z[zq:zq+2*d]!=B*2:continue
+                yield from rec(i+1,q,xq+d,zq+2*d,fixed+[F],blocks+[B])
+    yield from rec(0,0,0,0,[],[])
+
+
 def candidates(tr,blocks,maxgap=2000):
-    maxbase=90 if blocks==1 else 64
+    maxbase=90 if blocks==1 else (48 if blocks>=3 else 64)
     seen=defaultdict(lambda:deque(maxlen=12 if blocks==1 else 20));out=[];dedup=set()
     for t,c in enumerate(tr):
         for side in (0,1):
@@ -147,7 +182,8 @@ def candidates(tr,blocks,maxgap=2000):
             key=(side,c.q,o);arr=seen[key]
             for t1,x in reversed(arr):
                 d=len(x0)-len(x)
-                if not blocks<=d<=(24 if blocks==1 else 32):continue
+                max_growth=24 if blocks in (1,3) else 32
+                if not blocks<=d<=max_growth:continue
                 for t0,y in reversed(arr):
                     if t0>=t1 or t1-t0>maxgap or len(x)-len(y)!=d or len(y)>maxbase:continue
                     slope=t-t1-(t1-t0)
@@ -155,7 +191,8 @@ def candidates(tr,blocks,maxgap=2000):
                     if blocks==1:
                         fs=(Tape((y[:p],y[p:]),(x[p:p+d],)) for p in range(len(y)+1)
                             if x==y[:p]+x[p:p+d]+y[p:] and x0==y[:p]+x[p:p+d]*2+y[p:])
-                    else:fs=insertions(y,x,x0)
+                    elif blocks==2:fs=insertions(y,x,x0)
+                    else:fs=insertions_k(y,x,x0,blocks,32)
                     for s in fs:
                         other=Tape.plain(o);f=Config(c.q,s,other) if side==0 else Config(c.q,other,s)
                         if f in dedup:continue
