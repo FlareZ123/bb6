@@ -24,6 +24,11 @@
 - Extended `Q0151TransitionUse.lean` (commit 9d6ee8edcb704aa1e69da64be8420a0d216ede48) with an axiom-free theorem counting distinct base-trace branches per primitive transition. Counts: A0 7, A1 10, B0 9, B1 4, C0 17, C1 15, D0 9, D1 10, E0 7, E1 6, F1 6. C0 is used by 17/29 branches; F1 occurs only in the six e4/e2/e3 branches. The dossier now includes this dependency table (commit 01663ef290e515b6ba08d45d9305c933226cd53b).
 - This gives a concrete guide for any alternative macro library: the most shared primitives are C0/C1, while F1 is localized to the E-family macros. It does not rule out a redesigned proof with fewer dependencies.
 
+## 2026-11-29 08:16 UTC checkpoint — minimal transition-cover core
+
+- Extended `Q0151TransitionUse.lean` (commit b76b50a41984156075a62eab0b547e55b19415e9) with axiom-free set-cover theorems: no one- or two-family subset covers all 11 defined transitions, and the unique three-family cover is `{b10, e2, scan1}` (indices 0,5,7). The dossier documents the result (commit 584293fea9d1580e8784db14f8a353fd117190b4).
+- This is only transition-coverage minimality, not minimality of the full region invariant. It gives a compact core for future macro redesign; the remaining twelve families may still be needed for the global proof.
+
 ## 2026-11-29 08:02 UTC correction — q0151 join was premature
 
 - The join **46237498133** failed at 07:56:36Z in exact 64-shard coverage validation; no parent Lean theorem compilation was attempted. The 135 missing roots in its log were a **snapshot of unfinished recovery batches**, not a final list of permanent gaps.
