@@ -64,6 +64,7 @@ on:
           - depth2-l1c-batch
           - depth2-l1c-holdouts
           - depth2-df-counter
+          - depth2-df
           - depth2-lb-growth
           - depth2-lb-counter
           - depth2-la1c
@@ -160,6 +161,15 @@ jobs:
               NS="BB6.Agent24Raw45D2AutoLA1C"
               AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "$NS.first_query" "$NS.second_query")
               EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0LA A1=1LC" --theorem "$NS.cover" --parent-table "1RB1LC_1RC0LA_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth2-la1c" --provenance-input "$GEN")
+              ;;
+            depth2-df)
+              GEN="im-results/agent24-raw45/generate_depth2_dynamic.py"
+              OUT="im-results/agent24-raw45/generated"
+              python "$GEN" df "$OUT"
+              TARGET="$OUT/Raw45D2AutoDF.lean"
+              NS="BB6.Agent24Raw45D2AutoDF"
+              AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "$NS.first_query" "$NS.second_query" "BB6.Agent24Raw45DFCounter.never" "BB6.Agent24Raw45DFBQ.neverB" "BB6.Agent24Raw45DFBQ.neverQ" "BB6.Agent24Raw45DFTernaryShift.never" "BB6.Agent24Raw45DFStack.never")
+              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=1LC C1=1LE" --theorem "$NS.cover" --parent-table "1RB---_1RC1LC_0RD1LE_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth2-df" --provenance-input "$GEN")
               ;;
             depth2-df-counter)
               TARGET="im-results/agent24-raw45/Raw45DFCounter.lean"
