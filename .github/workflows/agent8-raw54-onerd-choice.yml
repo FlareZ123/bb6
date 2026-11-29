@@ -169,6 +169,7 @@ jobs:
           W=/tmp/zero-la-generated
           mkdir -p "$W"
           cp "$D/"*.{cpp,hpp,py,sh,lean,txt} "$W/"
+          cp "$GITHUB_WORKSPACE/im-results/agent7-raw54-onera/"*.lean "$W/"
           cp "$GITHUB_WORKSPACE/im-results/agent4-two-sided-automata/quotient.py" "$W/"
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
