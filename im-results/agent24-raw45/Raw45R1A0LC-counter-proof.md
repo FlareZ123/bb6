@@ -8,7 +8,7 @@ Parent: `1RB0LC_1RC1RA_0RD---_1LD1RB_------_------`. The saved search reports 55
 
 Use ordinary tape semantics: the left word includes the scanned cell, words are infinitely zero-padded. Translation of the tape is immaterial. Write P(N) for state A on the rightmost of N contiguous ones, all other cells zero. For every table, the blank run enters P(4) after exactly seven moves: A0, B0, C0, D0, D0, D1, B1.
 
-Let b be the fixed number of ones to the left of the least-significant digit (b=2 except in the F0=0RB/F1=1LF case, b=1). The abstract counter state Q(k,W) is A scanning the first bit of W, preceded by b+2k contiguous ones, with blank cells further left. W is a concatenation of two-cell digits 11 (one) and 01 (zero), followed by an arbitrary physical suffix. The right digit is the least significant. We describe W in physical left-to-right order, i.e. least significant first.
+Let b be the fixed number of ones to the left of the least-significant digit (b=2 except in the F0=0RB/F1=1LF case, b=1). The abstract counter state Q(k,W) is A scanning the first bit of W, preceded by b+2k contiguous ones, with blank cells further left. W is a concatenation of two-cell digits 11 (one) and 01 (zero), followed by an arbitrary physical suffix. We describe W in physical left-to-right order, least significant first.
 
 * Put: Q(k,01R) -> Q(k+1,R) in two moves A0,B1.
 * Reset: Q(k,11R) -> Q(0,(11)^k 01R) in a k-dependent number r(k) of moves. The scanned one is changed to zero, the already consumed low digits remain ones, and the head returns to the first digit.
