@@ -42,3 +42,26 @@ The blank execution enters the region by `blank_seed`. The positive-return liven
 The frozen authenticated q0-151 parent witness has 4,135,397 proof-tree nodes and 27 one-hole frontier leaves. Exact regeneration after this theorem closes all 27 leaves: 24 are finite first-hole traces and the other three are the two previously source-certified glider/linear recurrences plus this theorem. Regeneration computes weighted bound **59,642** and zero residual hypotheses. The parent Lean assembly is a separate source-acceptance edge.
 
 Primary sources: [`Q0151FullCover.lean`](../im-results/agent5-weighted-tnf-queue/Q0151FullCover.lean), [`Q0151RegionLift.lean`](../im-results/agent5-weighted-tnf-queue/Q0151RegionLift.lean), and the [factorized certificate dossier](../im-results/agent5-weighted-tnf-queue/q0151-factorized-macro-certificate.md).
+
+
+## Maximality of the one-hole cylinder
+
+The one-hole table's blank-tape run visits **all eleven defined state/symbol entries within its first 50 steps**. The first-visit indices below are zero-based:
+
+| First-visit step | Transition |
+|---:|---|
+| 0 | A0 |
+| 1 | B0 |
+| 2 | C0 |
+| 3 | A1 |
+| 4 | C1 |
+| 5 | D1 |
+| 6 | E0 |
+| 13 | D0 |
+| 14 | B1 |
+| 48 | E1 |
+| 49 | F1 |
+
+The self-contained Lean audit [Q0151TransitionUse.lean](../im-results/agent5-weighted-tnf-queue/Q0151TransitionUse.lean) kernel-checks the 50-step blank-tape trace, its first-visit indices, and the following stronger statement: **deleting any one of the eleven currently defined transitions makes the blank-start machine halt within 50 steps**, with all other entries unchanged. The theorem `q0151OneHoleCylinderIsMaximalWithin50` has no axioms.
+
+Consequently, the established F0-open nonhalting cylinder is maximal under further transition deletion: there is no nonhalting two-hole completion obtained by leaving any second table entry undefined. This is a finite-prefix obstruction, independent of the 814-control global invariant. It does not constrain machines obtained by replacing a defined transition with a different defined action.
