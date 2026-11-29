@@ -30,7 +30,7 @@ def generate_certified_sources(cfg, out):
 
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in CONFIG:
-        raise SystemExit("usage: run.py raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw19|raw21|raw26|raw133|raw134rf OUTPUT_DIR")
+        raise SystemExit("usage: run.py raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0rd_0re|raw19|raw21|raw26|raw133|raw134rf OUTPUT_DIR")
     name, out = sys.argv[1], Path(sys.argv[2]).resolve()
     cfg = CONFIG[name]
     out.mkdir(parents=True,exist_ok=True)
