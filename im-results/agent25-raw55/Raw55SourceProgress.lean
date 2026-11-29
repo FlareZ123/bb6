@@ -97,7 +97,7 @@ theorem extendsTable_quotientSafe {p q : PartialMachine}
     exact hbound m (extendsTable_sound h m hm)
   exact quotientSafe hroot hq m hm
 
-/-- Four source-checked E1 branches: 0RA, 0RB, 0RE and 1LC. -/
+/-- Four E1 sibling branches: 0RA, 0RB, 0RE and 1LC; their original-source closures are jointly audited by the Canonical37 workflow. -/
 def siblingMatch (p : PartialMachine) : Bool :=
   decide (
     extendsTable raParent p = true ∨
@@ -117,8 +117,8 @@ theorem siblingMatch_sound (p : PartialMachine)
       · exact extendsTable_quotientSafe h BB6.Agent9Raw55REAudit.reParent_root reBound m hm
       · exact extendsTable_quotientSafe h BB6.Agent9Raw55LCAudit.lcParent_root lcBound m hm
 
-/-- The three sweep cylinders are removed by Raw55Progress; these four
-    independently source-checked E1 branches remove another 36 residuals. -/
+/-- The three sweep cylinders are removed by Raw55Progress; the four E1
+    branch Covers remove another 36 residuals when their source gate passes. -/
 def remaining :=
   BB6.Agent25Raw55Progress.remaining.filter (fun e => !siblingMatch e.2)
 
