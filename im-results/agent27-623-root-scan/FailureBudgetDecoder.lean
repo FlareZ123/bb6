@@ -272,14 +272,16 @@ theorem mem_terminalRow_iff (q a d : Nat) :
     · have hdq : d=q := by simpa [Nat.min_eq_right hleft] using hq
       rw [←hdq]
       by_cases ho : d%2=1 ∧ a≥d+5
-      · have hf : a-d-5 ∈ failureBudgets (d+3) := by
-          simpa [terminalTest,haz,ho,List.contains_iff_mem] using htest
+      · have hgap : d+4<a := by omega
+        have hf : a-d-5 ∈ failureBudgets (d+3) := by
+          simpa [terminalTest,haz,ho,hgap,List.contains_iff_mem] using htest
         simp only [List.mem_append,List.mem_map]
         left; left; left; left
         exact ⟨a-d-5,hf,by congr 1 <;> omega⟩
       · by_cases he : d%2=0 ∧ a≥d+3
-        · have hf : a-d-2 ∈ failureBudgets (d+2) := by
-            simpa [terminalTest,haz,ho,he,List.contains_iff_mem] using htest
+        · have hgap : d+2<a := by omega
+          have hf : a-d-2 ∈ failureBudgets (d+2) := by
+            simpa [terminalTest,haz,ho,he,hgap,List.contains_iff_mem] using htest
           simp only [List.mem_append,List.mem_map]
           left; left; left; right
           exact ⟨a-d-2,hf,by congr 1 <;> omega⟩
