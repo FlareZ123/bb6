@@ -23,7 +23,8 @@ def generate_certified_sources(cfg, out):
         target_out = out / ("q0-" + target["module"].lower())
         target_out.mkdir(parents=True, exist_ok=True)
         module.generate(
-            target["table"], target_out, width=3, cap=2, mod=4,
+            target["table"], target_out, width=target.get("width",3),
+            cap=target.get("cap",2), mod=target.get("mod",4),
             runs=target["runs"], flip=target["flip"], name=target["module"],
             minimize_left=False, sparse=False
         )
@@ -73,6 +74,15 @@ def main():
         generate_certified_sources(cfg, out)
         targets_file.write_text("".join(t["table"] + "\n" for t in cfg.get("certified", [])))
         run_discover()
+        if cfg.get("auto_late_state_far"):
+            subprocess.run([sys.executable, str(HERE/"generate_late_state_far.py"),
+                str(prefix)+".open", str(out), name, str(cfg["limit"])], check=True)
+            generated_targets = json.loads((out/"late_targets.json").read_text())
+            targets = cfg.get("certified", []) + generated_targets
+            (out/"targets.json").write_text(json.dumps(targets,indent=2)+"\n")
+            targets_file.write_text("".join(t["table"] + "\n" for t in targets))
+            if generated_targets:
+                run_discover()
 
     subprocess.run([sys.executable,str(HERE/"emit.py"),name,str(prefix)+".tsv",
         str(out/"generated")],check=True)
