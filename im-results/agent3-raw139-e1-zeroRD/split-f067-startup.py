@@ -85,7 +85,6 @@ wrapper = (
     + "namespace BB6.Agent3F067\n"
     + phase_header + " := by\n"
     + "  exact " + compose([f"startupGroup{i:02d}" for i in range(len(group_names))]) + "\n\n"
-    + "#print axioms phase1_raw_reach\n"
     + "end BB6.Agent3F067\n"
 )
 (HERE / "F067RayStartupChunks.lean").write_text(wrapper, encoding="utf-8")

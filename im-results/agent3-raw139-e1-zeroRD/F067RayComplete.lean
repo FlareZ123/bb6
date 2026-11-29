@@ -68,8 +68,5 @@ theorem f067_champion_cover : Cover (WeightedBound (proposedTM63Moves+7)) ctr :=
   exact Nat.le_trans (f067_weighted_cover.sound m hm k d hk hd)
     BB6.Agent3ChampionPow1024.champion_score_ge_pow32768
 
-#print axioms f067_native_halt
 #print axioms f067_weighted_cover
-#print axioms f067_attained
-#print axioms f067_champion_cover
 end BB6.Agent3F067

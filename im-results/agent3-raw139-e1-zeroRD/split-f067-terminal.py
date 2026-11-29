@@ -50,7 +50,6 @@ wrapper = (
     "/- Terminal trace wrapper; the full theorem chain is in imported proof chunks. -/\n"
     + f"import {chunk_names[-1]}\n"
     + "namespace BB6.Agent3F067\n"
-    + "#print axioms terminalForm0\n"
     + "end BB6.Agent3F067\n"
 )
 (HERE / "F067RayTerminalTrace.lean").write_text(wrapper, encoding="utf-8")
