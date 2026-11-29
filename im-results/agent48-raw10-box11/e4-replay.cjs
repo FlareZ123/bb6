@@ -1,5 +1,5 @@
 'use strict';
-// Raw10 Box11 E0=4 B1=16: exact integer replay and finite invariant checks.
+// Raw10 Box11 E0=4: parameterized exact integer B1 replay and finite invariant checks.
 function trace(p,lim=200){
   let q=0,x=0,l=0n,r=0n,c=0;const hist=[],seen=[new Map(),new Map()];
   for(let n=0;n<=lim;n++){
