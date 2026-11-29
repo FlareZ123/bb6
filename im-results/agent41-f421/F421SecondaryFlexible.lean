@@ -139,3 +139,216 @@ theorem secondaryFlexibleCycle (a b x y : Nat) (cs : List PC) (lo hi : List TC) 
 
 #print axioms secondaryFlexibleCycle
 end BB6Coverage.Agent41F421.EpochWords
+
+
+/-!
+## Exact P-only quotient for flexible secondary cycles
+
+The A-drain safety condition is not a property of the Q coordinates. Once
+QBudget 1 1 supplies the required Q lower bound, it is exactly a recursive
+condition on the P projection. The successor below is the exact P projection
+of sFlexNext, including its nonstandard terminal ghost.
+-/
+
+/-- P coordinates of a paired source list. -/
+def flexPValues (cs : List PC) : List Nat := cs.map Cell.p
+
+/-- The P-coordinate projection of the marked drain, with its final clock. -/
+def pOnlyDrain (h : Nat) : List Nat → List Nat × Nat
+  | [] => ([], h)
+  | p :: ps =>
+      if p ≤ 2*h+1 then
+        pOnlyDrain (h+(p+1)/2) ps
+      else
+        let (ys,H) := pOnlyDrain (2*h+1) ps
+        ((p-(2*h+1)) :: ys, H)
+
+/-- Exact one-drain safety: terminal rows are odd and surviving rows retain
+    the strict lower bound needed by the next source crossing. -/
+def pOnlyDrainSafe (h : Nat) : List Nat → Prop
+  | [] => True
+  | p :: ps =>
+      1 ≤ p ∧
+      (p ≤ 2*h+1 → p%2=1) ∧
+      (2*h+1 < p → 3 ≤ p-(2*h+1)) ∧
+      pOnlyDrainSafe (h+(min p (2*h+1)+1)/2) ps
+
+/-- The paired drain's P projection is exactly pOnlyDrain; Q affects only
+    the carry coordinate, not the P list or terminal clock. -/
+theorem pOnlyDrainProjection (h carry : Nat) (cs : List PC) :
+    (pOnlyDrain h (flexPValues cs)).1 =
+        (drain h carry cs).1.map Cell.p ∧
+    (pOnlyDrain h (flexPValues cs)).2 =
+        (drain h carry cs).2.1 := by
+  induction cs generalizing h carry with
+  | nil => simp [pOnlyDrain, flexPValues, drain]
+  | cons c cs ih =>
+    by_cases hd : c.p ≤ 2*h+1
+    · simpa [pOnlyDrain, flexPValues, drain, hd] using
+        ih (h+(c.p+1)/2) (carry+c.q+(c.p+1)/2)
+    · simpa [pOnlyDrain, flexPValues, drain, hd] using
+        ih (2*h+1) 0
+
+/-- P-only characterization of the marked-drain guard together with the
+    strict lower bound on every survivor. -/
+theorem pOnlyDrainSafe_iff (h carry : Nat) (cs : List PC)
+    (hq : ∀ c ∈ cs, 2 ≤ c.q) :
+    guarded h cs ∧ pLower 3 (drain h carry cs).1 ↔
+      pOnlyDrainSafe h (flexPValues cs) := by
+  induction cs generalizing h carry with
+  | nil => simp [guarded, pOnlyDrainSafe, pLower, drain]
+  | cons c cs ih =>
+    have hqc : 2 ≤ c.q := hq c (by simp)
+    have hqt : ∀ d ∈ cs, 2 ≤ d.q := by
+      intro d hd
+      exact hq d (by simp [hd])
+    by_cases hd : c.p ≤ 2*h+1
+    · have hm : min c.p (2*h+1)=c.p := Nat.min_eq_left hd
+      have hnext : h+(min c.p (2*h+1)+1)/2 =
+          h+(c.p+1)/2 := by simp [hm]
+      have hrec := ih (h+(min c.p (2*h+1)+1)/2)
+        (carry+c.q+(c.p+1)/2) hqt
+      constructor
+      · rintro ⟨⟨_, hp, hpar, htailG⟩, hlow⟩
+        have htailL :
+            pLower 3
+              (drain (h+(min c.p (2*h+1)+1)/2)
+                (carry+c.q+(c.p+1)/2) cs).1 := by
+          simpa [pLower, drain, hd, hnext] using hlow
+        have htail := hrec.mp ⟨htailG, htailL⟩
+        refine ⟨hp, hpar, ?_, htail⟩
+        intro hbad
+        omega
+      · rintro ⟨hp, hpar, hsurv, htail⟩
+        have htail' := hrec.mpr htail
+        refine ⟨⟨hqc, hp, hpar, htail'.1⟩, ?_⟩
+        simpa [pLower, drain, hd, hnext] using htail'.2
+    · have hm : min c.p (2*h+1)=2*h+1 :=
+        Nat.min_eq_right (Nat.le_of_not_ge hd)
+      have hnext : h+(min c.p (2*h+1)+1)/2=2*h+1 := by
+        rw [hm]
+        omega
+      have hrec := ih (h+(min c.p (2*h+1)+1)/2) 0 hqt
+      have hstrict : 2*h+1 < c.p := by omega
+      constructor
+      · rintro ⟨⟨_, hp, hpar, htailG⟩, hlow⟩
+        have hlow' :
+            3 ≤ c.p-(2*h+1) ∧
+              pLower 3
+                (drain (h+(min c.p (2*h+1)+1)/2) 0 cs).1 := by
+          simpa [pLower, drain, hd, hnext] using hlow
+        have htail := hrec.mp ⟨htailG, hlow'.2⟩
+        refine ⟨hp, ?_, ?_, htail⟩
+        · intro hle
+          omega
+        · intro _
+          exact hlow'.1
+      · rintro ⟨hp, hpar, hsurv, htail⟩
+        have htail' := hrec.mpr htail
+        refine ⟨⟨hqc, hp, ?_, htail'.1⟩, ?_⟩
+        · intro hle
+          omega
+        · simpa [pLower, drain, hd, hnext] using
+            And.intro (hsurv hstrict) htail'.2
+
+/-- Every cell of a Q-budgeted list has the advertised lower bound. -/
+theorem qBudget_allLower (k B : Nat) :
+    ∀ {cs : List PC}, QBudget k B cs →
+      ∀ c ∈ cs, 2+k*B ≤ c.q := by
+  intro cs hq
+  induction cs generalizing B with
+  | nil =>
+    intro c hc
+    simp at hc
+  | cons c cs ih =>
+    simp only [QBudget] at hq
+    rcases hq with ⟨hc, htail⟩
+    intro d hd
+    rcases List.mem_cons.mp hd with hEq | hMem
+    · subst d
+      exact hc
+    · have h := ih (2*B) htail d hMem
+      omega
+
+/-- Exact P-only form of sDrainSafe, using the Q budget only to discharge
+    the irrelevant Q-coordinate guard. -/
+theorem sDrainSafe_iff_pOnlyDrainSafe (cs : List PC)
+    (hq : QBudget 1 1 cs) :
+    sDrainSafe cs ↔
+      pOnlyDrainSafe 0 ((flexPValues cs).map (fun p => p-1)) := by
+  have hqd : QBudget 0 1 (dec cs) := decQBudget 1 1 cs hq
+  have hqdec : ∀ c ∈ dec cs, 2 ≤ c.q :=
+    qBudget_allLower 0 1 hqd
+  have hsafe := pOnlyDrainSafe_iff 0 0 (dec cs) hqdec
+  have hdec : flexPValues (dec cs) =
+      (flexPValues cs).map (fun p => p-1) := by
+    simp [flexPValues, dec, List.map_map, Function.comp_def]
+  simpa [sDrainSafe, hdec] using hsafe
+
+/-- P-only successor of a flexible secondary cycle. -/
+def pOnlyFlexStep (a : Nat) (ps : List Nat) : Nat × List Nat :=
+  let (ys,H) := pOnlyDrain 0 (ps.map (fun p => p-1))
+  (4*2^ys.length-1, ys ++ [a+3+2*H])
+
+/-- The exact finite-horizon safety certificate for iterating the flexible
+    cycle, expressed only in terms of P-run lengths. The canonical leading
+    counter is 2*2^|ps|-1, as supplied by sFrame. -/
+def pOnlyFlexSafeIter : Nat → List Nat → Prop
+  | 0, _ => True
+  | n+1, ps =>
+      pOnlyDrainSafe 0 (ps.map (fun p => p-1)) ∧
+        pOnlyFlexSafeIter n
+          (pOnlyFlexStep (2*2^ps.length-1) ps).2
+
+def pOnlyDrainSafeDecidable (h : Nat) :
+    (ps : List Nat) → Decidable (pOnlyDrainSafe h ps)
+  | [] => isTrue trivial
+  | p :: ps => by
+      let h' := h+(min p (2*h+1)+1)/2
+      letI : Decidable (pOnlyDrainSafe h' ps) :=
+        pOnlyDrainSafeDecidable h' ps
+      change Decidable
+        (1 ≤ p ∧
+          (p ≤ 2*h+1 → p%2=1) ∧
+          (2*h+1 < p → 3 ≤ p-(2*h+1)) ∧
+          pOnlyDrainSafe h' ps)
+      exact inferInstance
+
+instance (h : Nat) (ps : List Nat) :
+    Decidable (pOnlyDrainSafe h ps) :=
+  pOnlyDrainSafeDecidable h ps
+
+def pOnlyFlexSafeIterDecidable :
+    (n : Nat) → (ps : List Nat) → Decidable (pOnlyFlexSafeIter n ps)
+  | 0, _ => isTrue trivial
+  | Nat.succ n, ps => by
+      let ps' := (pOnlyFlexStep (2*2^ps.length-1) ps).2
+      letI : Decidable (pOnlyDrainSafe 0 (ps.map fun p => p-1)) :=
+        pOnlyDrainSafeDecidable 0 (ps.map fun p => p-1)
+      letI : Decidable (pOnlyFlexSafeIter n ps') :=
+        pOnlyFlexSafeIterDecidable n ps'
+      change Decidable
+        (pOnlyDrainSafe 0 (ps.map fun p => p-1) ∧ pOnlyFlexSafeIter n ps')
+      exact inferInstance
+
+instance (n : Nat) (ps : List Nat) :
+    Decidable (pOnlyFlexSafeIter n ps) :=
+  pOnlyFlexSafeIterDecidable n ps
+
+/-- The P-only successor exactly projects sFlexNext; no Q coordinate is
+    needed to compute its P list or the next leading counter. -/
+theorem sFlexNext_pOnlyProjection (a b : Nat) (cs : List PC) :
+    pOnlyFlexStep a (flexPValues cs) =
+      (let (a',b',ds) := sFlexNext a b cs; (a',flexPValues ds)) := by
+  unfold pOnlyFlexStep sFlexNext
+  rcases h : drain 0 0 (dec cs) with ⟨as,A,rA⟩
+  have hp := pOnlyDrainProjection 0 0 (dec cs)
+  rw [h] at hp
+  have hd : flexPValues (dec cs) =
+      (flexPValues cs).map (fun p => p-1) := by
+    simp [flexPValues, dec, List.map_map, Function.comp_def]
+  rw [← hd]
+  simp only [flexPValues] at hp
+  simp only [flexPValues]
+  rw [hp.1,hp.2]
+  simp [trimQ]
