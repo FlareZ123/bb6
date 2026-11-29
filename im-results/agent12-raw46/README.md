@@ -15,17 +15,25 @@ The ten unresolved moves are:
 | C1 move | Child table | Current evidence |
 |---|---|---|
 | 0LE | `1RB---_1RC---_0RD0LE_1LD0LC_------_------` | Agent1 source run 46244970713 ended with runner shutdown (exit 143) after all 24 child modules and root compilation began; no Lean error or Cover receipt |
-| 0RA | `1RB---_1RC---_0RD0RA_1LD0LC_------_------` | Full-depth canonical diagnostic now has a proposed certificate for every leaf; exact sweep and extended-period FAR source committed; pinned run 46260290007 queued, no kernel-accepted Cover yet |
+| 0RA | `1RB---_1RC---_0RD0RA_1LD0LC_------_------` | Full-depth diagnostic has a proposed certificate for every leaf. Source repair commits `1c3b165`, `7489efb`, `8b2922e`; runs 46260290007 and 46275907586 exposed Lean list-equality defects, run 46276367955 reduced these to one Y-sweep identity, and corrected pinned run 46276789119 is queued. No kernel-accepted Cover yet. |
 | 0RB | `1RB---_1RC---_0RD0RB_1LD0LC_------_------` | Source-accepted full Cover at bound 179 in run 46249603122; Agent10's 690 FAR/sweep-certified leaves and exact theorem axiom audit passed |
 | 0RE | `1RB---_1RC---_0RD0RE_1LD0LC_------_------` | Agent12 exact Lean adapter and parameterized cut; run 46249159379 failed on a generated `WeightedBound 1000`/`7014` type mismatch; emitter fixed, no accepted Cover yet |
 | 1LA | `1RB---_1RC---_0RD1LA_1LD0LC_------_------` | Candidate complete diagnostic classification: [C1=1LA dossier](C1OneLA.md), 5,602 horizon leaves classified, shared source checker configured; no accepted Cover |
 | 1LB | `1RB---_1RC---_0RD1LB_1LD0LC_------_------` | Source-accepted full Cover at `WeightedBound 2135`; run 46241012064 passed the full source closure, axiom audit, and claim receipt |
 | 1LE | `1RB---_1RC---_0RD1LE_1LD0LC_------_------` | no committed child artifact found |
 | 1RA | `1RB---_1RC---_0RD1RA_1LD0LC_------_------` | Agent12 exact adapter; first unresolved query B1 at step 8; run 46250458672 failed at dependency-closure compilation; same generated weighted-bound mismatch as 0RE; emitter fixed, no Cover accepted |
-| 1RB | `1RB---_1RC---_0RD1RB_1LD0LC_------_------` | no committed child artifact found |
+| 1RB | `1RB---_1RC---_0RD1RB_1LD0LC_------_------` | Source-accepted parameterized first-hole cut closure in run 46260921847, artifact 15312993700. It is not yet integrated into the Raw46 root join; verify frontier_count/frontier_mass before counting it as a complete child Cover. |
 | 1RE | `1RB---_1RC---_0RD1RE_1LD0LC_------_------` | no committed child artifact found |
 
 ## C1=0RA full-cut candidate (2026-11-29)
+
+### 0RA source-acceptance repair log (29 Nov 2026)
+
+- Run 46260290007 first reached Lean compilation and found list-equality failures in the X/Y/G recurrence module; the X-family issue was repaired using the repeated-block rotation identity.
+- Run 46275907586 confirmed X and G compile without `sorryAx`, while seven explicit Y/G list-normalization obligations remained.
+- Run 46276367955 reduced the source failure to one Y-family sweep equality: the sweep output retained `rep U n ++ U` instead of `U ++ rep U n`. The latest source makes `rep_snoc U n` an explicit rewrite in the theorem, commit `8b2922e6bc1671181805bf001c75d12faa1826b3`.
+- Pinned source-closure run **46276789119** checks that revision. Do not count the 0RA child as closed until the complete workflow passes, the exact parent Cover is emitted, and the frontier count and mass are both zero.
+
 
 Exact parent `1RB---1RC---0RD0RA1LD0LC------------`, first unresolved query B1 at step 8. Four known states give canonical cut 4 (only E is the representative of a fresh E/F state). Independent exact one-sided scan at depth 6 and limit 1000 found 4,743 splits, 78,199 cycle leaves, 11,268 late-state leaves, 18,478 last-hole leaves, one eight-slot growing-block leaf, and 1,116 horizon leaves. Maximum observed first-hole query was 207. The 1,116 horizon leaves were reduced to seven by the existing two-stack abstraction family (1,109 successful learners). Five of the seven have small extended-modulus-5 finite automata, and two have explicit inductive oscillatory returns.
 
