@@ -10,11 +10,15 @@ on:
         description: Compile the formal quadratic q0 factor-complexity theorem
         type: boolean
         default: false
+      rank_gap_order_only:
+        description: Compile rank-gap order theorems against both exact inverse systems
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ !inputs.finite_power_only && !inputs.q0_complexity_only }}
+    if: ${{ !inputs.finite_power_only && !inputs.q0_complexity_only && !inputs.rank_gap_order_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -119,3 +123,35 @@ jobs:
           lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$p/Q0FactorComplexity.olean" "$p/Q0FactorComplexity.lean" 2>&1 | tee /tmp/agent22-q0-factor-axioms.log
           ! grep -q 'sorryAx' /tmp/agent22-q0-factor-axioms.log
           ! grep -q 'native_decide' /tmp/agent22-q0-factor-axioms.log
+
+  rank_gap_order:
+    if: ${{ inputs.rank_gap_order_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_PATH: im-results/agent1-429-q0-23-7:im-results/agent22-429-signed-drift
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact inverse-system closures and rank-gap order theorems
+        run: |
+          set -euo pipefail
+          q=im-results/agent1-429-q0-23-7
+          p=im-results/agent22-429-signed-drift
+          python "$p/reconstruct.py"
+          for name in Q0MacroCore Q0SlopePacking Q0Aperiodic Q0DifferencePacking Q0FinitePeriod Q0CommonBlock; do
+            echo "::group::Lean $name"
+            lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$q/$name.olean" "$q/$name.lean"
+            echo "::endgroup::"
+          done
+          for name in SignedDrift SignedBlockNat PeriodExtraction PeriodicGridPacking SignedDigitClock DigitDifferencePacking DigitPeriodBound DigitCycle DigitFinitePeriod DigitComplexity RankGapOrder Q0RankGapOrder DigitRankGapOrder; do
+            echo "::group::Lean $name"
+            lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$p/$name.olean" "$p/$name.lean" 2>&1 | tee -a /tmp/agent22-rank-gap-order-axioms.log
+            echo "::endgroup::"
+          done
+          ! grep -q 'sorryAx' /tmp/agent22-rank-gap-order-axioms.log
+          ! grep -q 'native_decide' /tmp/agent22-rank-gap-order-axioms.log
