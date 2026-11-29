@@ -47,6 +47,7 @@ ALLOWED_AUDIT = [
     "BB6.Agent9Raw55Canonical37GraftAccepted.raw55_local_sound_6766859",
     "BB6.Agent9Raw55Canonical37GraftAccepted.canonical37Refined_sound",
     "BB6.Agent9Raw55Canonical37GraftAccepted.raw55_completion_mass_delta",
+    "BB6.Agent9Raw55Canonical37GraftAccepted.conditional_exact_at_champion",
 ]
 
 
