@@ -259,11 +259,10 @@ def explicitCost (v : Bool) (n : Nat) : Nat := coreCost (suffix n) n+55
 
 theorem explicitCost_positive (v : Bool) (n : Nat) : 0 < explicitCost v n := by
   simp [explicitCost]
-  omega
 
 theorem growth_explicit (v : Bool) (n : Nat) :
     run0 (table v) (explicitCost v n) (family n) = some (family (n+1)) := by
-  simpa [explicitCost,family] using hub_step_exact v n (suffix n)
+  simpa [explicitCost,family,suffix] using hub_step_exact v n (suffix n)
 
 theorem never_explicit (v : Bool) (m : Machine)
     (hm : compatible (table v) m) : NeverHalts m :=
