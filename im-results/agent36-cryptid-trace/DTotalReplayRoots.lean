@@ -1,3 +1,4 @@
+import CompleteReplay
 import CountedSource
 import DRootTransfer
 
@@ -167,6 +168,69 @@ theorem D1_halts_if_counted_terminal
   exact blank_F_halts_iff_I39.mp
     ⟨403 + p.c + 1, (d1_counted_root_exact plan d p hr).1⟩
 
+/-- Exact all-time decision interface for the four authenticated raw roots.
+    This is an iff: the original blank-root machine halts exactly when the
+    total source-faithful accelerated replay has a finite terminal plan. -/
+theorem D0_totalReplay_iff :
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D0 0 ↔
+      ∃ plan d p, BB6.Agent32Guard.totalReplay plan 9 [] =
+        BB6.Agent32Counted.Result.halt d p := by
+  calc
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D0 0
+        ↔ SourceHalts (sourceBlank (0 : Fin 6)) := by
+          exact BB6.BoundaryPortfolio.D0_root_halts.trans
+            BB6.Agent36.blank_A_halts_iff_I9.symm
+    _ ↔ ∃ plan d p, BB6.Agent32Guard.totalReplay plan 9 [] =
+          BB6.Agent32Counted.Result.halt d p := by
+          exact BB6.Agent32Guard.source_prefix_iff
+            (sourceBlank (0 : Fin 6)) 36 9 [] (by decide) d0_prefix_obs
+
+theorem D3_totalReplay_iff :
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D3 0 ↔
+      ∃ plan d p, BB6.Agent32Guard.totalReplay plan 5 [] =
+        BB6.Agent32Counted.Result.halt d p := by
+  calc
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D3 0
+        ↔ SourceHalts (sourceBlank (1 : Fin 6)) := by
+          exact BB6.BoundaryPortfolio.D3_root_halts.trans
+            BB6.Agent36.blank_B_halts_iff_I5.symm
+    _ ↔ ∃ plan d p, BB6.Agent32Guard.totalReplay plan 5 [] =
+          BB6.Agent32Counted.Result.halt d p := by
+          exact BB6.Agent32Guard.source_prefix_iff
+            (sourceBlank (1 : Fin 6)) 15 5 [] (by decide) d3_prefix_obs
+
+theorem D2_totalReplay_iff :
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D2 0 ↔
+      ∃ plan d p, BB6.Agent32Guard.totalReplay plan 15 [] =
+        BB6.Agent32Counted.Result.halt d p := by
+  calc
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D2 0
+        ↔ SourceHalts (sourceBlank (2 : Fin 6)) := by
+          exact BB6.BoundaryPortfolio.D2_root_halts.trans
+            BB6.Agent36.blank_C_halts_iff_I15.symm
+    _ ↔ ∃ plan d p, BB6.Agent32Guard.totalReplay plan 15 [] =
+          BB6.Agent32Counted.Result.halt d p := by
+          exact BB6.Agent32Guard.source_prefix_iff
+            (sourceBlank (2 : Fin 6)) 92 15 [] (by decide) d2_prefix_obs
+
+theorem D1_totalReplay_iff :
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D1 0 ↔
+      ∃ plan d p, BB6.Agent32Guard.totalReplay plan 39 [] =
+        BB6.Agent32Counted.Result.halt d p := by
+  calc
+    BB6.Portfolio.haltsFrom BB6.Portfolio.D1 0
+        ↔ SourceHalts (sourceBlank (5 : Fin 6)) := by
+          exact BB6.BoundaryPortfolio.D1_root_halts.trans
+            BB6.Agent36.blank_F_halts_iff_I39.symm
+    _ ↔ ∃ plan d p, BB6.Agent32Guard.totalReplay plan 39 [] =
+          BB6.Agent32Counted.Result.halt d p := by
+          exact BB6.Agent32Guard.source_prefix_iff
+            (sourceBlank (5 : Fin 6)) 403 39 [] (by decide) d1_prefix_obs
+
+#print axioms D0_totalReplay_iff
+#print axioms D3_totalReplay_iff
+#print axioms D2_totalReplay_iff
+#print axioms D1_totalReplay_iff
 #print axioms I_obs_sect
 #print axioms d0_prefix_obs
 #print axioms d3_prefix_obs
