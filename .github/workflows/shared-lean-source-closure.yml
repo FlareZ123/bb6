@@ -627,8 +627,31 @@ jobs:
             --witnesses im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \
             --module-nodes 3000 --threshold 145 --ngram-group-size 32 --ngram-max-bytes 0
           test -s "$out/Raw44B10RAClosedAssembled.lean"
+          python3 - <<'PY'
+          import json, pathlib
+          w=json.loads(pathlib.Path("im-results/agent16-raw44/b1-0LB-frontier-witnesses.json").read_text())
+          rows=w["external"]
+          assert len(rows)==22 and not w["miss"]
+          assert len({r[0] for r in rows})==22 and len({r[1] for r in rows})==22
+          for row in rows:
+              assert len(row)==5 and all(str(x) for x in row)
+              assert (pathlib.Path("im-results/agent38-raw43-pair") / (row[2]+".lean")).is_file(), row[2]
+          print("PASS: 22 unique B1=0LB literals and all source modules present")
+          PY
+          out_lb=im-results/agent16-raw44/generated-b10lb-parent
+          rm -rf "$out_lb"
+          mkdir -p "$out_lb"
+          node im-results/agent16-raw44/canonical_search.cjs '{"b1":"0LB"}' > "$RUNNER_TEMP/raw44-b10lb-tree.json"
+          python3 im-results/agent16-raw44/reproduce_b1lc.py "$out_lb" \
+            --b1 0LB --tree "$RUNNER_TEMP/raw44-b10lb-tree.json" \
+            --witnesses im-results/agent16-raw44/b1-0LB-frontier-witnesses.json \
+            --module-nodes 3000 --threshold 145 --ngram-group-size 32 --ngram-max-bytes 0
+          test -s "$out_lb/Raw44B10LBClosedAssembled.lean"
           sha256sum "$PROOF_ROOT" "$out/Raw44B10RAClosedAssembled.lean" \
-            im-results/agent16-raw44/b1-0RA-frontier-witnesses.json
+            "$out_lb/Raw44B10LBClosedAssembled.lean" \
+            im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \
+            im-results/agent16-raw44/b1-0LB-frontier-witnesses.json \
+            im-results/agent38-raw43-pair/raw44-agent38-external-candidates.json
 
       - name: Generate exact Raw44 B1=0LB frontier and seven-premise parent join
         if: ${{ inputs.preparation_profile == 'raw44-b10lb-parent' }}
@@ -1042,6 +1065,7 @@ jobs:
           fi
           if [[ "$PREPARATION_PROFILE" == "raw44-b10ra-parent" ]]; then
             overrides+=(--source-root im-results/agent16-raw44/generated-b10ra-parent)
+            overrides+=(--source-root im-results/agent16-raw44/generated-b10lb-parent)
             overrides+=(--source-root /tmp/raw44-b10la-parent-precompiled)
             precompiled+=(--precompiled-manifest /tmp/raw44-b10la-parent-precompiled/manifest.json --precompiled-dir /tmp/raw44-b10la-parent-precompiled)
             provenance+=(--provenance-input /tmp/raw44-b10la-parent-precompiled/manifest.json)
