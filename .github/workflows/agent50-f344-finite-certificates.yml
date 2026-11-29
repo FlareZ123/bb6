@@ -1365,6 +1365,7 @@ jobs:
           test -n "$discover_bin"
           cp "$discover_bin" "$root/tools/discover"
           chmod +x "$root/tools/discover"
+          test "$(sha256sum "$root/tools/discover" | cut -d" " -f1)" = 453f931a83f626d26757c219f626f838e6ed02cd2423009adc6e1983b2d21ac6
           python3 im-results/agent34-f344-e1/generate.py "$root/e1"
           cp im-results/agent34-f344-e1/run.tsv "$root/e1/run.tsv"
           g++ -std=c++17 -O3 im-results/agent1-ngram/ngram.cpp -o "$root/tools/ngram"
