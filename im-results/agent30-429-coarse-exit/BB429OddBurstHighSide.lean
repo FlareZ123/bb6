@@ -120,8 +120,11 @@ theorem eleven_high_return (m δ : Nat)
     dsimp [D]
     omega
   have hret0 := cycle_one_test 0 u1 D hD hDeven hphase hguard' hlo' hhi'
+  have hret1 : run 4 (phase u1 D)=some (0,3*u1+D+39) := by
+    simpa using hret0
   have hret : run 4 (phase u1 D)=some (0,84*X+δ+40) := by
-    simpa [u1,D,u,X] using hret0
+    rw [hC] at hret1
+    simpa using hret1
   rw [show 4*m+7=(4*m+1)+6 by omega,run_add,hburst]
   simp only [Option.bind_some]
   rw [show 6=2+4 by omega,run_add,hstep']
@@ -182,10 +185,16 @@ theorem eleven_high_overrun_return (m δ e : Nat)
     omega
   have hD : 6≤D := by dsimp [D]; omega
   have hDeven : D%2=0 := by dsimp [D]; omega
+  have hC : 3*u1+D=84*X+δ+1 := by
+    dsimp [u1,D,u]
+    omega
   have hret0 := odd_burst_overrun_return u1 D e hD hDeven hphase hu2
     hover heq heven hege hreset
+  have hret1 : run 6 (phase u1 D)=some (11,3*u1+D+41) := by
+    simpa using hret0
   have hret : run 6 (phase u1 D)=some (11,84*X+δ+42) := by
-    simpa [u1,D,u,X] using hret0
+    rw [hC] at hret1
+    simpa using hret1
   rw [show 4*m+9=(4*m+1)+8 by omega,run_add,hburst]
   simp only [Option.bind_some]
   rw [show 8=2+6 by omega,run_add,hstep']
