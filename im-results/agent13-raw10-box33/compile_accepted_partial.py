@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -32,6 +33,30 @@ SPECS = [
     ("46232804035", "Box33D17V22", "generated", "796cdfee5e32d28b01994ef38986ad5c1300b7ca", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46086104902", "Box33D17V21", "precompiled", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
 ]
+
+def assert_child_specs_match_lean() -> None:
+    """Keep downloaded child artifacts exactly aligned with the Lean predicate."""
+    spec_pairs = []
+    for _, family, _, _, _ in SPECS:
+        match = re.fullmatch(r"Box33D(\d+)V(\d+)", family)
+        if match is None:
+            raise RuntimeError(f"unexpected child family name: {family}")
+        spec_pairs.append((int(match.group(1)), int(match.group(2))))
+    if len(set(spec_pairs)) != len(spec_pairs):
+        raise RuntimeError("duplicate child pair in SPECS")
+
+    source = PARTIAL_SOURCE.read_text()
+    if "def acceptedChild" not in source or "def remainingAccepted" not in source:
+        raise RuntimeError("could not locate acceptedChild predicate in partial-parent source")
+    block = source.split("def acceptedChild", 1)[1].split("def remainingAccepted", 1)[0]
+    source_pairs = [
+        (int(d), int(v))
+        for d, v in re.findall(r"d\.val\s*=\s*(\d+)\s*∧\s*v\.val\s*=\s*(\d+)", block)
+    ]
+    if len(set(source_pairs)) != len(source_pairs) or set(source_pairs) != set(spec_pairs):
+        raise RuntimeError(
+            f"SPECS child pairs {sorted(spec_pairs)} do not match Lean acceptedChild pairs {sorted(source_pairs)}"
+        )
 
 
 def git_blob_sha1(path: Path) -> str:
@@ -143,6 +168,7 @@ def run_streaming(command: list[str], log_path: Path) -> None:
 
 
 def main() -> int:
+    assert_child_specs_match_lean()
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-root", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, required=True)
