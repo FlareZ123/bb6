@@ -1,0 +1,33 @@
+name: Agent 33 parametric branch-29 signed-tree certificate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all 30 affine residue families
+        run: |
+          set -euo pipefail
+          node --version
+          node im-results/agent33-429-24/branch29_parametric_signed_tree.js | tee /tmp/parametric-signed-tree.json
+          node -e '
+            const fs = require("fs");
+            const x = JSON.parse(fs.readFileSync("/tmp/parametric-signed-tree.json", "utf8"));
+            if (x.sourceRosterSize !== 31 ||
+                x.parametricClosedResidues !== 30 ||
+                x.openLeaves !== 0 ||
+                x.maxDepth !== 14 ||
+                x.maxParameterPeriod !== 16 ||
+                x.totalFamilies !== 230 ||
+                x.totalTerminalLeaves !== 70) {
+              throw new Error("parametric certificate summary mismatch: " + JSON.stringify(x));
+            }
+            console.log("PASS: 30 all-parameter affine families close; exceptional residue 2047 remains.");
+          '
