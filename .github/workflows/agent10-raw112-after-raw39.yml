@@ -583,15 +583,15 @@ jobs:
       - name: Export dependency-closed Canonical37 kernel environment
         id: export_canonical37
         if: ${{ success() && inputs.raw47_full }}
-        continue-on-error: true
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
           closure="$work/canonical37-closure"
           generated="$work/canonical37-generated-sources"
-          mapfile -t canonical_dirs < <(find "$work/canonical" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
-          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one linked Canonical37 import root" >&2; exit 1; }
+          mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one Canonical37 import root under work" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
+          echo "Canonical37 import root: $canonical"
           mkdir -p "$closure"
           python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
           python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
