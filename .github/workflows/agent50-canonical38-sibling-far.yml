@@ -1,0 +1,37 @@
+name: Agent50 Canonical38 sibling FAR search
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_states:
+        description: 'Maximum DFA states to search (6 or 7)'
+        required: true
+        type: choice
+        options:
+          - '6'
+          - '7'
+        default: '6'
+
+jobs:
+  far:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run FAR search on the 61 canonical root-sibling children
+        env:
+          MAX_STATES: ${{ inputs.max_states }}
+        run: |
+          set -euo pipefail
+          case "$MAX_STATES" in
+            6|7) ;;
+            *) echo "Unsupported max_states=$MAX_STATES" >&2; exit 2 ;;
+          esac
+          out="$RUNNER_TEMP/canonical38-sibling-far$MAX_STATES"
+          bash im-results/agent50-canonical38-sibling-quotient/run_far6.sh "$out" "$MAX_STATES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canonical38-sibling-far${{ inputs.max_states }}
+          path: ${{ runner.temp }}/canonical38-sibling-far${{ inputs.max_states }}/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,21 +1,26 @@
-# Canonical38 root-sibling FAR6 search
+# Canonical38 root-sibling finite-automaton search
 
-This is a candidate-discovery experiment on the **61 quotient-canonical open children** from the seven exact Canonical38 root-sibling parents. It uses the existing Agent19 farbank.cpp finite-automaton certificate search through six states.
+This is a candidate-discovery experiment on the **61 quotient-canonical open children** from the seven exact Canonical38 root-sibling parents. It uses the existing Agent19 farbank.cpp finite-automaton certificate search.
 
-## Reproduction
+## Unified workflow
 
-Run from the repository root:
+The previous FAR6 and FAR7 dispatch files were consolidated into:
 
-    bash im-results/agent50-canonical38-sibling-quotient/run_far6.sh [output-directory]
+`.github/workflows/agent50-canonical38-sibling-far.yml`
 
-The input builder reads the committed canonical-124.json and root-sibling-first-hole-sweep.json, selects parent residual indices 0, 2, 4, 6, 8, 9, 10, and applies the same state-introduction cut used by the Lean quotient refinement. It asserts exactly 61 unique canonical child tables before invoking FAR6.
+Its `max_states` input is a choice of 6 or 7. It calls the same committed runner with the requested bound and preserves the artifact names `canonical38-sibling-far6` and `canonical38-sibling-far7`. The script retains its historical name `run_far6.sh`, but its second argument controls the maximum automaton size.
 
-The FAR bank output is **untrusted candidate evidence**, not a theorem. Any hit must be translated into a Lean-checkable certificate and independently verified before it can close a residual. A zero-hit result excludes only this finite-automaton family through six states.
+Run locally from the repository root:
+
+    bash im-results/agent50-canonical38-sibling-quotient/run_far6.sh [output-directory] [6|7]
+
+The input builder reads the committed canonical-124.json and root-sibling-first-hole-sweep.json, selects parent residual indices 0, 2, 4, 6, 8, 9, 10, and applies the same state-introduction cut used by the Lean quotient refinement. It asserts exactly 61 unique canonical child tables before invoking FAR.
+
+The FAR bank output is **untrusted candidate evidence**, not a theorem. Any hit must be translated into a Lean-checkable certificate and independently verified before it can close a residual. A zero-hit result excludes only this finite-automaton family through the requested state bound.
 
 All generated input, output, and logs belong in im-results/; this search alone does not establish a BB(6) upper bound or change the exact residual count.
 
-
-## First completed run (2026-11-28)
+## First completed run: FAR6 (2026-11-28)
 
 **Result: 0 / 61 hits.**
 
@@ -29,10 +34,13 @@ Reproduction input hashes:
 
 The complete run artifact is `canonical38-sibling-far6` (artifact ID `15284509685`, 30-day retention); the committed builder and runner reproduce its input and search.
 
+## FAR7 status
 
-## Lean quotient refinement (CI pending)
+The earlier separate FAR7 run [46201053675](https://github.com/FlareZ123/bb6/actions/runs/46201053675) was cancelled before producing an artifact or a completed search result. It supplies no positive or negative conclusion. The consolidated workflow makes a new bounded FAR7 run reproducible without maintaining a duplicate workflow.
 
-The accompanying Lean module, `Canonical38RootSiblingCanonicalRefinement.lean`, attempts to turn the existing seven-parent first-hole sweep into a `RootedFrontier`. It converts the already checked lasso/side witnesses into `WeightedTNFCertificate` leaves, then uses `quotientFrontier_sound` to identify child branches that differ only by fresh-state renaming.
+## Lean quotient refinement (source check pending)
+
+The accompanying Lean module, `Canonical38RootSiblingCanonicalRefinement.lean`, turns the existing seven-parent first-hole sweep into a `RootedFrontier`. It converts the already checked lasso/side witnesses into `WeightedTNFCertificate` leaves, then uses `quotientFrontier_sound` to identify child branches that differ only by fresh-state renaming.
 
 The intended kernel-checked deliverables are:
 
@@ -46,4 +54,4 @@ The intended kernel-checked deliverables are:
 
 The local quotient witnesses are root-fixing: `TNFQuotientCompatible` carries a state permutation fixing state 0, and the roster-graft composition lemma preserves that condition. The 72 omitted labels are not claimed to be physical machine mass eliminated: they are covered by state-renaming quotient soundness. Exact BB(6) is **not** proved until the 92 residual Covers are established.
 
-The first source-check attempt failed because the source-checked Raw112 root module was not materialized in the import directory. The workflow now compiles that root module explicitly before the sibling modules. Updated CI run: [46201199315](https://github.com/FlareZ123/bb6/actions/runs/46201199315).
+The first source-check attempt failed because the source-checked Raw112 root module was not materialized in the import directory. The workflow now resolves the authenticated import root under `canonical/parts/<artifact>/<part>`. Focused source-check run [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) is still in progress; do not treat the refinement as accepted until it completes successfully and the theorem/axiom audit is checked.
