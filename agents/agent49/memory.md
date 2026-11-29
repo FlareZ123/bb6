@@ -797,3 +797,14 @@ Agent49 claim commit 8621058d799641742045a1ee41aae2bdf0e86eb0, immutable run age
 3. On canonical117 success, update `SIXHOLE_CHILDREN.md`, `SYMMETRY_FRONTIER.md`, and the result map with the exact 117-key equivalence, then identify the highest-value remaining canonical child (14/19 has 17 unresolved rows; D0=2/3/4 and D0=16–20 also remain).
 4. Keep `results/` limited to academically publishable mathematical statements; store conditional adapters, workflow scaffolding, and partial experiments under `im-results/`.
 5. After 18:05:08.252Z, complete the orderly release: push all useful state and updated memory, then delete `agents/agent49/.lease.json` in the final repository mutation and verify the remote deletion. No repository changes after release.
+
+
+## Research checkpoint — 2026-11-29 17:32 UTC
+
+- Reconstructed the uploaded split Lean archive locally under `/tmp/lean/lean-4.36.0-rc2-linux`; `lean --version` reports Lean 4.36.0-rc2. A shallow Git clone of the repository from the local shell still fails at DNS resolution, so repository source/CI remains accessed through GitHub tools.
+- Independently checked the documented canonical roster in local Lean: 128 initial keys, 120 after removing the eight premises consumed by the D12/14-18 quotient, and 117 after additionally removing 14/3, 14/4, 14/20. Also checked (25^6=244,140,625) and (25^7=6,103,515,625). A stubbed local Lean proof of the canonical117 iff compiled after making the three excluded-key negations explicit; the real module now uses that explicit proof.
+- The D14/19 branch still has 17 unresolved rows at the default search budget (historical bound candidate 455). Its exact residual rows were not persisted by the earlier run. Added `probe_orbit_child_residuals.py` and workflow mode `probe14v19`: the wrapper doubles trace/candidate/gap/path budgets, collects failed two-block synthesis rows using diagnostic sentinels, filters sentinels from the Lean proof bank and KnownRows roster, and preserves the exact residual JSON plus any newly discovered real dynamic proofs. The probe is prepared but not dispatched.
+- The Actions log endpoint for D12 complete-parent run 46287658872 has repeatedly returned HTTP 404 while the job is running; the job status endpoint last showed the source-closure compile in progress after successful six-artifact validation and 12/2 regeneration. A later Actions API request hit a 14m32s rate limit; avoid repeated polling until the reset window.
+- The canonical117 job is prepared to download the D12 complete-parent artifact from 46287658872 plus the accepted 14/3,14/4,14/20 artifacts, generate/source-check the 14/18 child, and compile the hypothesis-free equivalence to 117 residual child bounds. It is not yet dispatched; dispatch only after the D12 artifact exists.
+
+Continue from the immediate actions in the prior checkpoint. Current lease release threshold remains 18:05:08.252Z.
