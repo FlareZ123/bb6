@@ -21,6 +21,11 @@ CYCLES = {
     "1LD": ".closed (.cycle 10 7 false 2)",
     "0RC": ".closed (.proven BB6.Agent43Raw54ZeroLA.p BB6.Agent43Raw54ZeroLA.never)",
 }
+BASE_BOUNDS = {
+    "0LC": 1000,
+    "0LE": 1000,
+    "1RD": 1000,
+}
 PARENT = "1RB---_1RC---_0RD---_1LD0LE_---0LA_------"
 NS = "BB6.Agent43.Raw54ZeroLA."
 
@@ -96,6 +101,9 @@ def generate(runs, out):
     for m in MOVES:
         if m in CYCLES:
             rows.append(CYCLES[m])
+        elif m in BASE_BOUNDS:
+            name = NS + module(m)
+            rows.append(f".bounded {name}.table {BASE_BOUNDS[m]} {name}.bound")
         elif m in runs:
             name = NS + module(m)
             rows.append(f".bounded {name}.table 100000 {name}.bound")
