@@ -16,9 +16,14 @@ def table : PartialMachine := fun s =>
   | 3, true  => some (some ⟨false, false, 4⟩)
   | 4, false => some (some ⟨true, true, 0⟩)
   | 4, true  => some (some ⟨true, false, 4⟩)
-  | 5, false => some none
+  -- F0 is the only unspecified transition of this exact literal.
+  -- Use outer none so compatibility quantifies over every F0 completion.
+  | 5, false => none
   | 5, true  => some (some ⟨false, false, 3⟩)
   | _, _ => none
+
+/-- The exact D104 holdout leaves only F0 unassigned. -/
+theorem f0_unassigned : table (5,false) = none := rfl
 
 /-- Alternate zipper notation, with the scanned bit at the start of R. -/
 def cfg (q : Fin 6) (L R : List Bool) : Z0 := ⟨q,R.headD false::L,R.tail⟩
