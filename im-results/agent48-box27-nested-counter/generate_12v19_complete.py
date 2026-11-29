@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rebuild the Box27 12/19 child with both exact nonhalting rows discharged.
 
-The orbit search and finite certificate emitters remain untrusted.  The output
-is accepted only after the existing pinned Lean source-closure workflow checks
-the generated child and the Canonical120 adapter.
+The orbit search and finite certificate emitters remain untrusted. The output
+is accepted only after the pinned Lean source-closure workflow checks the
+generated child and Canonical120 adapter.
 """
 from pathlib import Path
 import shutil
@@ -12,6 +12,17 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "im-results/agent49-raw10-box27"))
 import generate_12v19_conditional as cond  # noqa: E402
+
+PROOF_DIR = None
+
+
+def copy_verified_proof(name, repository_path, output_path):
+    expected = (ROOT / repository_path).read_bytes()
+    candidate = (PROOF_DIR / name) if PROOF_DIR is not None else (ROOT / repository_path)
+    actual = candidate.read_bytes()
+    if actual != expected:
+        raise RuntimeError(f"audited proof artifact differs from current source: {name}")
+    shutil.copyfile(candidate, output_path)
 
 
 def complete_bank(prefix, proofs, out):
@@ -23,20 +34,20 @@ def complete_bank(prefix, proofs, out):
 
     proof_sources = (
         (
-            ROOT / "im-results/agent49-raw10-box27/Box27D12V19FirstFAR.lean",
-            out / "Box27D12V19FirstFAR.lean",
+            "Box27D12V19FirstFAR.lean",
+            "im-results/agent49-raw10-box27/Box27D12V19FirstFAR.lean",
         ),
         (
-            ROOT / "im-results/agent48-box27-nested-counter/Box27NestedCounter.lean",
-            out / "Box27NestedCounter.lean",
-        ),
-        (
-            ROOT / "im-results/agent49-raw10-box27/Box27CanonicalD12Reduction.lean",
-            out / "Box27CanonicalD12Reduction.lean",
+            "Box27NestedCounter.lean",
+            "im-results/agent48-box27-nested-counter/Box27NestedCounter.lean",
         ),
     )
-    for source, target in proof_sources:
-        shutil.copyfile(source, target)
+    for name, repository_path in proof_sources:
+        copy_verified_proof(name, repository_path, out / name)
+
+    for name in ("Box27CanonicalFrontier.lean", "Box27CanonicalD12Reduction.lean"):
+        source = ROOT / "im-results/agent49-raw10-box27" / name
+        shutil.copyfile(source, out / name)
 
     bank_path = out / (prefix + "Bank.lean")
     source = bank_path.read_text(encoding="utf-8")
@@ -104,7 +115,7 @@ namespace BB6.Agent48.Box27D12V19Canonical120
 open BB6Coverage BB6.Agent13BlankDelay
 open BB6.Agent49.Box27CanonicalD12Reduction
 
-/-- The 12/19 child is now discharged by its complete original-source Cover. -/
+/-- The 12/19 child is discharged by its complete original-source Cover. -/
 def remaining120 (d v : Fin 25) : Bool :=
   remaining121 d v && !decide (d = 12 ∧ v = 19)
 
@@ -148,9 +159,11 @@ end BB6.Agent48.Box27D12V19Canonical120
     (out / "Box27D12V19Canonical120.lean").write_text(source, encoding="utf-8")
 
 
-def main(output):
+def main(output, proof_dir=None):
+    global PROOF_DIR
     out = Path(output)
     out.mkdir(parents=True, exist_ok=True)
+    PROOF_DIR = Path(proof_dir) if proof_dir else None
     cond.orbit.KNOWN_ROWS = (
         *cond.orbit.KNOWN_ROWS,
         *cond.counters.ROWS,
@@ -167,6 +180,6 @@ def main(output):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: generate_12v19_complete.py OUTPUT_DIR")
-    main(sys.argv[1])
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("usage: generate_12v19_complete.py OUTPUT_DIR [AUDITED_PROOF_DIR]")
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else None)
