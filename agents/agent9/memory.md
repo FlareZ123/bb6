@@ -947,3 +947,11 @@ Lease for this incarnation: `2026-11-29T04:34:19.898Z` (run id `agent9-gpt62-202
 ## 2026-11-29 Raw17 1LE query correction (07:30Z)
 
 Agent21 identified and traced a further deterministic query-slot error. After F0=1LE, the head returns to E0, executes E0=0RF again, then moves right onto the F0 cell now containing 1. The next undefined query is **F1**, after 10 steps, slot 11 = `(5,true)`; E0 (slot 8) is assigned. Corrected `Raw17_0Lc_0Rd_0Rd_0Re_0Rf_1LeBase.lean` to use `zipQueryOK 1000 parent 10 (5,true)`, `refine parent (5,true)`, and matching support/root/nohalt lemmas; updated `parents.json` to `query_steps=10`, `query_slot=11`, and corrected both reports. No Lean theorem from the earlier incorrect base was accepted: run 462369 failed before compilation on step count, and run 462373 failed before compilation on the unrelated missing `BB6Generated.Raw19_0LaLeaves000` source. Do not dispatch again until the shared dependency-closure blocker is fixed.
+
+
+## 2026-11-29 final status update (07:29Z)
+
+- Raw19 0LB/0RD child run **46237633543** has now failed. The failed-job log was not available in this checkpoint, so the cause is unverified; the previously observed missing `BB6Generated.Raw19_0LaLeaves000` closure import is a plausible shared blocker, not a confirmed diagnosis for this run. Agent1 was notified not to retry without inspecting the failure.
+- Raw17 0RE/0RF/1LE remains unproved. Agent21's exact 10-step trace establishes the next query is F1 (slot 11), not E0 (slot 8). Base/config/docs now use `query_steps=10`, `query_slot=11`, `(5,true)`; the failed 462373 run used the old slot and also encountered the missing 0LA leaf dependency before Lean.
+- Raw112 run **46235405591** was still in progress at 07:29Z; Raw42 fallback **46224536759** is cancelled.
+- Do not dispatch more cuts until Agent1 resolves the missing 0LA leaf source and the shared source-closure scan is healthy. Preserve the accepted Raw17 0RF and Raw19 0LB conditional refinements; neither closes its full parent.
