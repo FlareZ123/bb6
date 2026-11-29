@@ -5,7 +5,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
         type: choice
-        options: [spine, ordinary, aggregate]
+        options: [spine, ordinary, f067, aggregate]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -16,7 +16,7 @@ on:
         description: 'Successful full-source F067 weighted-cover audit run'
         type: string
         required: false
-        default: '46210803490'
+        default: '0'
 permissions:
   actions: read
   contents: write
@@ -129,6 +129,75 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+  source-f067:
+    if: inputs.mode == 'f067'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Hydrate checksum-pinned original coverage source
+        run: python3 im-results/agent13-coverage/unpack.py
+      - name: Split the 59 startup transitions into kernel-sized modules
+        run: python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
+      - name: Compile complete F067 weighted-cover source closure
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/lean-source-closure
+          python3 tools/lean_compile_closure.py \
+            --workdir /tmp/lean-source-closure/compiled \
+            --jobs 2 \
+            --manifest /tmp/lean-source-closure/manifest.json \
+            --label "F067 complete original-source weighted Cover" \
+            im-results/agent3-raw139-e1-zeroRD/F067RayComplete.lean \
+            2>&1 | tee /tmp/lean-source-closure/compile.log
+      - name: Audit the F067 weighted Cover and transitive axioms
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          log=open('/tmp/lean-source-closure/compile.log').read()
+          name='BB6.Agent3F067.f067_weighted_cover'
+          matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+          rows=[axioms for theorem,axioms in matches if theorem==name]
+          if not rows:
+              if f"'{name}' does not depend on any axioms" not in log:
+                  raise SystemExit('Missing F067 weighted-cover axiom audit')
+              rows=['']
+          if len(rows)!=1:
+              raise SystemExit(f'Expected one F067 weighted-cover axiom record, got {len(rows)}')
+          deps={item.strip() for item in rows[0].split(',') if item.strip()}
+          bad=deps-{'propext','Classical.choice','Quot.sound'}
+          if bad:
+              raise SystemExit(f'Unexpected F067 weighted-cover axioms: {sorted(bad)}')
+          print('SOURCE-ACCEPTED BB6.Agent3F067.f067_weighted_cover')
+          print('Only standard Lean axioms:', sorted(deps))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: compiled-lean-source-closure
+          path: |
+            /tmp/lean-source-closure/compiled/
+            /tmp/lean-source-closure/manifest.json
+            /tmp/lean-source-closure/compile.log
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: f067-source-diagnostics
+          path: |
+            /tmp/lean-source-closure/compile.log
+            /tmp/lean-source-closure/manifest.json
+          if-no-files-found: ignore
+          retention-days: 14
+
   source-parent-aggregate:
     if: inputs.mode == 'aggregate'
     runs-on: ubuntu-latest
@@ -164,6 +233,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Hydrate checksum-pinned original coverage source
         run: python3 im-results/agent13-coverage/unpack.py
+      - name: Regenerate the split F067 startup modules used by the source closure
+        run: python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
       - name: Reconstruct the exact 16-shard generated source modules
         run: |
           set -euo pipefail
