@@ -121,14 +121,20 @@ theorem growth (v : V) (n : Nat) :
     run0 (table v) (epoch v n) (phase v n) = some (phase v (n+1)) := by
   have h1 : run0 (table v) 18 (phase v n) =
       some ⟨5,rep I (3*n+5)++marker v,[false,true]⟩ := by
-    simpa only [phase,rep,List.append_assoc,List.nil_append] using prelude v (rep I (3*n)++marker v)
+    change run0 (table v) 18
+      ⟨1,I++(I++(I++(rep I (3*n)++marker v))),[]⟩ =
+      some ⟨5,I++(I++(I++(I++(I++(rep I (3*n)++marker v))))),[false,true]⟩
+    exact prelude v (rep I (3*n)++marker v)
   have h2 : run0 (table v) (drainCost v (3*n+4))
       ⟨5,rep I (3*n+5)++marker v,[false,true]⟩ =
       some (A v 0 (rep [true] (3*n+4))) := by
     have H := drain v (3*n+4) [false,true]
     have hc := codeRep (3*n+4) []
     simp only [List.append_nil,tailCode] at hc
-    rw [A,hc]
+    change run0 (table v) (drainCost v (3*n+4))
+      ⟨5,rep I (3*n+5)++marker v,[false,true]⟩ =
+      some ⟨1,I++marker v,tailCode (rep [true] (3*n+4))⟩
+    rw [hc]
     exact H
   have h3 := countDown v (3*n+4)
   have h4 := overflow v (3*n+4)
