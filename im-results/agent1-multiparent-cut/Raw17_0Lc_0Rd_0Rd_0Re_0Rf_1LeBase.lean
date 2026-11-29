@@ -21,9 +21,9 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
 theorem parent_support : TNFSupport parent 6 := by
   simpa [parent, nextCut] using (child_support (⟨true,false,4⟩ : Move))
 
-/-- After nine steps, the first unassigned query is E0. -/
+/-- After ten steps, the first unassigned query is E0. -/
 theorem parent_query :
-    BB6.Agent10ZipAudit.zipQueryOK 1000 parent 9 (4,false) = true := by
+    BB6.Agent10ZipAudit.zipQueryOK 1000 parent 10 (4,false) = true := by
   decide
 
 /-- Split the isolated F0=1LE cylinder at its authentic next query E0. -/
