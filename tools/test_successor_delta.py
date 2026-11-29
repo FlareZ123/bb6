@@ -1,0 +1,123 @@
+"""Actual Lean import test with synthetic receipts; no BB6 source claim."""
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+from successor_delta import STAGES, export, materialize, sha, write
+
+HERE = Path(__file__).resolve().parent
+
+
+class SuccessorTest(unittest.TestCase):
+    def test_two_edges_and_tamper(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fixture = root / 'fixture-tool'
+            fixture.mkdir()
+            shutil.copy2(HERE / 'FixtureIndex.lean', fixture / 'FixtureIndex.lean')
+            subprocess.run(['lean', '-c', 'FixtureIndex.c', 'FixtureIndex.lean'], cwd=fixture, check=True)
+            subprocess.run(['leanc', '-O2', '-o', 'fixture-index', 'FixtureIndex.c'], cwd=fixture, check=True)
+            repo = root / 'repo'
+            linked = root / 'linked'
+            linked.mkdir()
+            repo.mkdir()
+            subprocess.run(['git', 'init', '-q', str(repo)], check=True)
+            subprocess.run(['git', '-C', str(repo), '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '-qm', 'fixture'], check=True)
+            rev = subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip()
+
+            def compile_src(path, module, text, dst=linked):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+                subprocess.run(['lean', '-o', str(dst / (module + '.olean')), path.name], cwd=path.parent,
+                               env={**os.environ, 'LEAN_PATH': str(linked)}, check=True)
+
+            compile_src(root / 'Base.lean', 'Base', 'def base : Nat := 37\n')
+            write(linked / 'manifest.json', {'module_count': 1, 'modules': [
+                {'module': 'Base', 'olean_path': 'Base.olean', 'olean_sha256': sha(linked / 'Base.olean')}]})
+            base_pin = sha(linked / 'manifest.json')
+            write(linked / 'closure_receipt.json', {'manifest_sha256': base_pin, 'remaining_residual_count': 37})
+            pristine = root / 'pristine'
+            shutil.copytree(linked, pristine)
+            deltas, pins = [], []
+            predecessor = 'Base'
+            prev_receipt = None
+            for raw in (42, 43):
+                before, after, folder, cond, bridge, final, receipt_name = STAGES[raw]
+                work = root / f'work{raw}'
+                (work / 'evidence').mkdir(parents=True)
+                (work / 'kernel-tool').mkdir()
+                for src, dst in [('FixtureIndex.lean','KernelStage.lean'), ('FixtureIndex.c','KernelStage.c'), ('fixture-index','kernelstage')]:
+                    shutil.copy2(fixture / src, work / 'kernel-tool' / dst)
+                producer = root / f'producer{raw}'
+                producer.mkdir()
+                ordinary = f'Original{raw}'
+                staged = f'Stage{raw}'
+                compile_src(producer / (ordinary + '.lean'), ordinary, f'def orig{raw} : Nat := {raw}\n', producer)
+                # Stage 42 simulates a native replay descriptor; Stage 43 direct copy.
+                src = producer / (ordinary + '.lean')
+                obj = producer / (ordinary + '.olean')
+                entry = {'module': ordinary, 'source_sha256': sha(src), 'olean_sha256': sha(obj)}
+                write(producer / 'manifest.json', {'module_count': 1, 'modules': [entry]})
+                replay = work / f'raw{raw}-kernel-replay'
+                replay.mkdir()
+                if raw == 42:
+                    compile_src(work / (staged + '.lean'), staged, 'import Base\ndef st42 : Nat := base\n')
+                    (replay / (staged + '.imports.txt')).write_text('Init\nInit\nBase\n')
+                    (replay / (staged + '.objects.txt')).write_text(str(obj) + '\n')
+                    stages = [{'stage': staged, 'source_modules': [ordinary], 'olean_sha256': sha(linked / (staged + '.olean'))}]
+                else:
+                    staged = ordinary
+                    shutil.copy2(obj, linked / obj.name)
+                    stages = []
+                write(replay / 'report.json', {'complete': True, 'staged_root': staged, 'chunks': stages})
+                compile_src(repo / 'im-results' / folder / (cond + '.lean'), cond, 'import ' + predecessor + '\n')
+                compile_src(work / (bridge + '.lean'), bridge, 'import ' + staged + '\n')
+                ns = 'BB6.' + ('Agent10' if raw == 42 else 'Agent25') + final
+                theorem = ns + '.exact_at_champion_score'
+                final_src = work / (final + '.lean') if raw == 42 else repo / 'im-results' / folder / (final + '.lean')
+                proof = 'True.intro' if raw == 42 else 'Classical.choice (show Nonempty True from ⟨True.intro⟩)'
+                compile_src(final_src, final, f'import {cond}\nimport {bridge}\nnamespace {ns}\ntheorem exact_at_champion_score : True := {proof}\nend {ns}\n')
+                receipt = {'previous_residual_count': before, 'remaining_residual_count': after,
+                           'source_revision': rev, 'exact_at_champion_score': theorem, 'axioms': {theorem: [] if raw == 42 else ['Classical.choice']},
+                           'root_sha256' if raw == 42 else 'root_olean_sha256': sha(linked / (final + '.olean')),
+                           f'raw{raw}_parent': {'manifest_sha256': sha(producer / 'manifest.json')},
+                           'transport': {'staged_root': staged}}
+                if raw == 42:
+                    receipt['canonical37_predecessor'] = {'manifest_sha256': base_pin}
+                else:
+                    receipt['raw42_predecessor_sha256'] = prev_receipt
+                path = work / 'evidence' / receipt_name
+                write(path, receipt)
+                prev_receipt = sha(path)
+                out = root / f'delta{raw}'
+                with patch.dict(os.environ, {'GITHUB_SHA': rev}):
+                    export(argparse.Namespace(raw=raw, repo=repo, linked=linked, work=work, output=out,
+                                              delta=deltas, delta_pin=pins, base_pin=base_pin, parent_artifact=producer))
+                deltas.append(out)
+                pins.append(sha(out / 'delta.json'))
+                predecessor = final
+            fresh = root / 'fresh'
+            chain = materialize(pristine, base_pin, deltas, pins, fresh)
+            self.assertEqual(chain[-1]['remaining_residual_count'], 35)
+            self.assertTrue((fresh / (predecessor + '.olean')).is_file())
+            with self.assertRaisesRegex(ValueError, 'delta pin mismatch'):
+                materialize(linked, base_pin, deltas, [pins[0], '0'*64], root / 'badpin')
+            with self.assertRaisesRegex(ValueError, 'wrong predecessor manifest'):
+                materialize(pristine, base_pin, list(reversed(deltas)), list(reversed(pins)), root / 'badorder')
+            copy_base = root / 'changed-base'
+            shutil.copytree(pristine, copy_base)
+            (copy_base / 'Base.olean').write_bytes(b'bad')
+            with self.assertRaisesRegex(ValueError, 'base object mismatch'):
+                materialize(copy_base, base_pin, deltas, pins, root / 'badbase')
+            # Break the archived delta; a fresh reimport must reject it.
+            (deltas[-1] / 'sources' / (predecessor + '.lean')).write_text('bad')
+            with self.assertRaisesRegex(ValueError, 'delta file inventory mismatch'):
+                materialize(linked, base_pin, deltas, pins, root / 'tamper')
+
+
+if __name__ == '__main__':
+    unittest.main()
