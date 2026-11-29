@@ -26,7 +26,7 @@ Exact disjoint partition of the 60,104 OPEN roster:
 - 75 newly discovered/replayed structured certificates, all locally
   independently kernel-checked under Lean 4.36.0-rc2; standard axioms only;
 - 3 late translated cycles, locally kernel-checked in Raw36D104Late.lean;
-- ONE unresolved literal: `1RB1LD_1RC0RB_0RD1RF_0LD0LE_1RA1LE_---0LD`.
+- The sole literal without a census-derived candidate certificate is `1RB1LD_1RC0RB_0RD1RF_0LD0LE_1RA1LE_---0LD`. A universal nonhalting proof candidate now exists in `Raw36D104BinaryCounter.lean`; it formalizes a six-phase runway coupled to a width-(k+3) binary counter. The corrected source leaves F0 unassigned (outer `none`), so its theorem quantifies over every F0 completion. Source acceptance is pending shared closure run 46310633317; do not count this leaf as accepted until that run passes.
 
 The 75 new structured rows reside in new-structured42.tsv (42), 
 new-structured25.tsv (25), compressed-hard16.tsv (2), compressed-hard6.tsv
@@ -56,17 +56,20 @@ acceptance or global frontier decrement is claimed.
    not the Python discovery implementation.
 
 ## Remaining research
-The holdout has F0 undefined and no observed halt in a million ordinary
-steps. At A0 after E0, B clears the immediately rightward 1-run, B0
-writes 1, C either reads 0 or 1, and F0 is reached precisely if that
-C1 is followed by 0. Thus a proof can target the absence of a singleton
-1-run at that position, not a general numerical score bound. Sampled
-retreat/sweep starts show right suffix runs all at least two except the
-initial one-bit case; recurrent right tails include `(0 11111)^k`. This
-observation is not yet an invariant. Symmetric run length / xor-run
-summaries, periodic suffix pumping, and run-phase refinements have
-failed on this exact last literal. Try macro induction on the run
-language or an automaton preserving correlation between left/right
-sweeps. Once the leaf is solved, assemble all 15 nontrivial E1 branches
-using the existing D112 semantic join architecture, with finer sharding
-for the large child trees, and consume Raw36D104Cut.cut2100.
+The former million-step/suffix-language investigation is superseded by the
+binary-counter proof candidate in `Raw36D104BinaryCounter.lean`. It defines
+the exact D104 partial table with only F0 unassigned, proves blank-root entry
+into epoch 0 at step 542, and proves a strictly positive transition from every
+epoch k to epoch k+1. The invariant is the existential family of epoch
+configurations; the six-phase runway and binary counter establish the
+induction without a finite simulation cutoff. The first source-closure
+attempt is run 46310633317 (root theorem suffix `.never`, Lean 4.36.0-rc2);
+acceptance remains pending.
+
+If run 46310633317 passes, the last discovery holdout has a source-accepted
+universal nonhalting proof. That still does not complete the D104 child or
+root: the other 60,103 census candidates and the full canonical audit tree
+need source compilation, then all 15 nontrivial E1 children must be assembled
+through the existing D112 semantic join architecture and
+`Raw36D104Cut.cut2100`. No D104 root acceptance or global frontier
+decrement is claimed.
