@@ -1,5 +1,7 @@
 # Raw0 F1=1LE: complete five-hole weighted bound (local kernel-checked)
 
+**Original-source acceptance, 17:50 UTC:** [CI 46290441579](https://github.com/FlareZ123/bb6/actions/runs/46290441579) completed successfully, including the exact source closure, root theorem and direct-leaf axiom audits. Artifact `f344-f1-onele`, ID **15322357410**, ZIP SHA256 `296af4fc8cfbaab8507ff24919c5a0973c3d082f750539c2a39ba1ff37511414`. This supersedes earlier local-only/pending-source descriptions. Rooted-parent and global consumption remain separate.
+
 Exact parent: `1RB0RC_0LA---_1LD---_1LE---_1RF---_---1LE`. The deterministic first-hole tree contains 31,417 nodes: 1,309 splits, 24,698 side cycles, 4,583 last-hole queries, 827 difficult leaves. NGram resolves 798 and block-stack resolves 27; two remaining one-hole tables have **local kernel-checked nonhalting theorems** on Lean 4.36.0-rc2:
 
 - ID 432: `1RB0RC_0LA---_1LD1RD_1LE1RA_1RF0LE_1LD1LE`. The exact seed is reached in 36 steps, five fewer than Agent 34's F1=0LE version. The entire binary carry invariant transfers verbatim; all symbolic macro equations reduce by rfl even with the changed F1 instruction. `BB6.Agent50F344F1.OneLE432.never`.
