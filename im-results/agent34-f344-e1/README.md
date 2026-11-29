@@ -23,3 +23,18 @@ Use exact Raw133 source/object artifact [15297282276](https://github.com/FlareZ1
 3. Place exact NGramCertificate.lean (im-results/agent1-ngram, Git blob 186254e4dd3ea22faf7008fae4fcd090b3ab1208) and FastBiDFA.lean (im-results/agent32-raw59, Git blob 6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f) in generated. Set LEAN_PATH to generated and the unpacked Raw133 dependency directory. Compile E1Base, NGramCertificate, FastBiDFA, the E1Hard*.lean modules, the fourteen sibling modules above, and E1Join, in that order. Compilation of sibling modules can run independently; do not confuse earlier partially checked E1* cuts with the FullE1* closed cuts.
 
 The direct consumer should prove equality between Agent50's p7 and e1Table ⟨false,false,1⟩, then pass the conditional p7_bound to Join.p6_bound. This handoff is strictly upstream of Agent50's existing F344 C1/B1 route. Independent full source CI and ingestion into the original Raw0 rooted frontier are still required for a global residual decrement.
+
+
+## Raw0 parent integration (source gate pending)
+
+`F344ParentBridge.lean` now composes the source-accepted F344 deep p7 bound with the E1/F0 conditional joins. The table equality `p7_table_eq_e1` identifies Agent50's selected p7 with the E1=0LB table; `p7_bound_as_e1` transports the p7 theorem to `E1Join.P7Bound`; `p5_bound` then closes the complete five-hole F0 parent at weighted bound 7014. Its table is checked equal to `f344_p5`, the Raw0 path table at step 8.
+
+The bridge also attaches the existing F1=0LF and F1=0LE root bounds to their exact step-6 sibling tables. The resulting `raw0F344ParentFrontier` closes the selected F1=0RF branch at p5 and those two siblings, while retaining the checked C0/D0/E0 off-path closures. The claimed residual count is 91 (16 untouched root A1 cylinders plus 75 off-path cylinders). This is a candidate structural count, **not yet source-accepted**.
+
+Source gate: existing workflow `.github/workflows/agent50-f344-finite-certificates.yml`, target `agent34_parent_joins`, current run 46291212529. It reconstructs E1/F0/F1LF/F1LE generated sources and the deterministic sweep/four-hole data, restores the exact Raw133/RFLE/F344 artifacts, then compiles the complete Lean closure and audits:
+- `BB6.Agent34F344ParentIntegration.p5_bound`
+- `BB6.Agent34F344ParentIntegration.raw0F344ParentResiduals_count`
+- `BB6.Agent34F344ParentIntegration.raw0F344ParentFrontier_sound`
+- the F1LF and F1LE root theorems and their table transports
+
+The source gate pins the Raw133 artifact's `Agent46StateClosure.lean` and Agent32 raw59's `FastBiDFA.lean` to avoid selecting different repository copies. It regenerates `SweepData.lean`, `FourHoleData.lean`, `FourHoleBase.lean`, and the `FourHoleKid*.lean` modules rather than relying on orphaned `.olean` files. Until run 46291212529 passes, treat the 91-cylinder result as pending.
