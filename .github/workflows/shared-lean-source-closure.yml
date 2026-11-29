@@ -1665,7 +1665,9 @@ jobs:
           import json, pathlib, shutil
           artifacts = {
               "d101": (pathlib.Path("/tmp/d112-deps"), "Raw36D101"),
-              "common": (pathlib.Path("/tmp/d112-common"), "Raw36Branch"),
+              # This artifact is a shared dependency closure with multiple generated D101Hard roots,
+              # not a single Raw36Branch root. Accept its unique common-manifest.json as a bundle.
+              "common": (pathlib.Path("/tmp/d112-common"), None),
               "d102": (pathlib.Path("/tmp/d112-d102"), "Raw36D102"),
               "d114": (pathlib.Path("/tmp/d112-d114"), "Raw36D114"),
               "b101": (pathlib.Path("/tmp/d112-b101"), "Raw36B101"),
@@ -1676,13 +1678,21 @@ jobs:
           base = pathlib.Path("/tmp/d112-precompiled")
           for name, (root, expected_root) in artifacts.items():
               matches = []
-              for candidate in root.rglob("manifest.json"):
-                  data = json.loads(candidate.read_text())
-                  roots = {entry.get("module") for entry in data.get("roots", [])}
-                  if expected_root in roots:
-                      matches.append((candidate, data))
+              if expected_root is None:
+                  candidate = root / "manifest.json"
+                  if candidate.is_file():
+                      data = json.loads(candidate.read_text())
+                      if data.get("roots"):
+                          matches.append((candidate, data))
+              else:
+                  for candidate in root.rglob("manifest.json"):
+                      data = json.loads(candidate.read_text())
+                      roots = {entry.get("module") for entry in data.get("roots", [])}
+                      if expected_root in roots:
+                          matches.append((candidate, data))
               if len(matches) != 1:
-                  raise SystemExit(f"{name}: expected one manifest rooted at {expected_root}, found {[str(x[0]) for x in matches]}")
+                  expected = "one bundle manifest" if expected_root is None else f"one manifest rooted at {expected_root}"
+                  raise SystemExit(f"{name}: expected {expected}, found {[str(x[0]) for x in matches]}")
               manifest_path, data = matches[0]
               source = manifest_path.parent / "compiled"
               if not source.is_dir():
