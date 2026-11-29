@@ -164,7 +164,7 @@ This is the current status of the original six-state blank-root chain for seed I
 
 ### Immediate next edge
 
-`BlankNineteenthRejoin.lean` states the next original-source E/A packet and reentry to `L(64*t19+113,0,0)`, with theorem `blank_nineteenth_reentry` and an explicit axiom audit. Stage 6 has been dispatched as run [46253982304](https://github.com/FlareZ123/bb6/actions/runs/46253982304), using the exact stage-5c artifact and source/extension pins above. At the time of this update the run is queued; do not treat the reentry as accepted until that run succeeds and its audit is inspected.
+`BlankNineteenthRejoin.lean` states the next original-source E/A packet and reentry to `L(64*t19+113,0,0)`, with theorem `blank_nineteenth_reentry` and an explicit axiom audit. Stage-6 run [46253982304](https://github.com/FlareZ123/bb6/actions/runs/46253982304) ended with runner shutdown (exit 143) after the pinned source/artifact checks and Lean installation, with no Lean diagnostic; this is an infrastructure failure, not a proof rejection. A pinned retry [46268566288](https://github.com/FlareZ123/bb6/actions/runs/46268566288) uses the same stage-5c artifact and exact source/extension pins and is queued. Do not treat the reentry as accepted until the retry succeeds and its axiom audit is inspected.
 
 ### Episode 20: model endpoint versus source proof
 
