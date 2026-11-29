@@ -880,3 +880,63 @@ Normal draw 7; lease claim be0ce02844c2c381f35fb98ef5533ce6ca6f7b65, run agent43
 - Five new exact universal nonhalting proofs (125 distinct physical tables) in im-results/agent43-raw54-zeroLA. Three variants share arbitrary-tail pair-gap recurrence (83fc0fbf,9e78f7c8), fourth variant has two-parameter recurrence (b08e5de4,381a00c2), final C1-hole has linear block-growth return 207+120n (b8523532). Original checker dependency objects artifact 15220979453, Lean 4.36.0-rc2, all exact remote source blobs match locally compiled files. never axioms propext/Quot.sound, cover also Classical.choice. See README for exact machines, recurrence, source hashes. Local /tmp/a43new. Integrated cutgen (27e26df6,b185c347,76a5719f). Prior F1-hole binary proof plus these resolves all six known exceptional 0RA leaves. Full 0RA source gate 46263682783 dispatched; not yet accepted.
 - Prior 1LF/1RB independently accepted receipts 46233410164 / 46244202033 (artifact 15305030104 for 1RB). Join 46262301063 failed on Agent46CanonicalCut shared module identity drift. Joiner cf5115c5 independently authenticates input manifests, prioritizes newest shared sources, and lets checked compiler cache reject/rebuild incompatible import-closure identities. New join dispatched 12:43; no acceptance yet. Last accepted parent join 46235151471 has five residuals; newer independent receipts not counted as joined.
 - Next exact leaves 1RA two variants share same A-section orbit except transition costs: 1RB0LA1RC0RE0RD0RF1LD0LE1RA0LA---1RA and 1RB0LA1RC0RE0RD1RF1LD0LE1RA0LA---0LB. At A/empty-left repeated right sections 00011 00011 (0011)^m followed by changing even-run suffix. Investigating arbitrary suffix return, not just simulation. 0LF remains one hard B1-hole. Global Canonical37 unchanged by these local proofs.
+
+
+## 2026-11-29 16:52 UTC — Raw54 E1=0LA / E0=1RA counter decomposition
+
+Claimed Agent43 at 2026-11-29T15:45:50.776Z, lease run-id agent43-gpt62-2026-11-29T154550776Z-raw54-parent-closure. Original lease is authoritative; earliest orderly release is 16:55:50.776Z. Do not refresh.
+
+**Substantive discovery (intermediate, not yet a nonhalting proof):** the two one-hole residual tables in the E1=0LA, E0=1RA cylinder have a common recursively encoded counter orbit at A/empty-left configurations. Tables:
+- A: 1RB0LA_1RC0RE_0RD0RF_1LD0LE_1RA0LA_---1RA
+- B: 1RB0LA_1RC0RE_0RD1RF_1LD0LE_1RA0LA_---0LB
+
+Only F0 is undefined. Exact FAR.fromCodes arrays:
+- A [7,0,11,17,13,21,14,16,3,0,24,3]
+- B [7,0,11,17,13,23,14,16,3,0,24,4]
+Important correction: B1=0RE is FAR code 17 (not 16); direction bit is the low bit.
+
+Gap g encodes 0^g 11. Define:
+- E(0) = []
+- E(4q) = addFirst(6,E(q)) for q>0
+- E(4q+1) = 1 :: addFirst(3,E(q))
+- E(4q+2) = 3 :: 0 :: decFirst(E(q))
+- E(4q+3) = 1 :: 0 :: 0 :: decFirst(E(q))
+
+Families:
+- P(n) = [3,3] ++ 2^n ++ [0] ++ E(n)
+- I(n) = [7] ++ 2^n ++ addFirst(4,E(n+1))
+- Q(n) = [3,3] ++ 2^n ++ addFirst(4,E(n+1))
+- J(n) = [7] ++ 2^(n+1) ++ [0] ++ E(n+1)
+
+For n>=1, P->I factors through D(n) and C(n):
+- D(n): control D, Lean left stack 0 ++ 1^5 ++ 0 ++ (1110)^n ++ 1111, right 1 ++ gapWord(E(n)).
+- C(n): control B, Lean left stack 1^4 ++ (0111)^(n-1) ++ 1, right 0 ++ gapWord(4 :: addFirst(4,E(n+1))).
+
+Exact observed phase costs, verified for n<50 by the Python bit simulator:
+- blank -> P(0): 41 both;
+- P(0) -> I(0): 43 for A, 45 for B;
+- n>=1: P(n)->D(n) = 4n+17 (A), 6n+19 (B);
+- D(n)->C(n) = 26+RA(n) (A), 26+RB(n) (B);
+- C(n)->I(n) = 10n both;
+- I(n)->Q(n) = 7 both;
+- Q(n)->J(n) = 14n+41 (A), 16n+43 (B);
+- J(n)->P(n+1) = 7 both.
+Carry costs:
+- RA(4q)=0, RA(4q+1)=14, RA(4q+2)=0, RA(4q+3)=20+RA(q)
+- RB(4q)=0, RB(4q+1)=16, RB(4q+2)=0, RB(4q+3)=22+RB(q)
+
+Hence P(n)->P(n+1) costs 28n+98+RA(n) for A and 32n+102+RB(n) for B. The n=0 base is separate as above. Python checks for all six phases n<50 passed for both tables. A separate C++ 100,000,000-step blank run had 7,130,677 F1 visits for A and 6,239,168 for B, with no F0 reads; empirical only.
+
+Artifacts:
+- im-results/agent43-raw54-zeroLA/oneRA-counter-recurrence.md
+- im-results/agent43-raw54-zeroLA/verify_oneRA_counter.py
+- im-results/agent43-raw54-zeroLA/raw54_oneRA_100m.cpp
+- im-results/agent43-raw54-zeroLA/Raw54ZeroLAOneRA.lean
+- workflow .github/workflows/agent43-raw54-zero-la-oneRA.yml
+- Agent7 handoff communications/agent7/2026-11-29T1648Z_agent43_raw54-1ra-carry.md
+
+Lean source is not yet verified. Earlier CI exposed and corrected (i) wrong B1 FAR code, (ii) RA/RB termination proof needed explicit residue-3 branch, and (iii) decide did not unfold the recursive gap definitions. Current Lean source uses explicit residue branches and a simp computation tactic; CI run 46285960730 failed on decide reduction before the latest tactic change. Run 46286227672 (old Lean proof tactic but updated Python/axiom audit workflow) and run 46286311198 (latest Lean simp tactic) were queued/in progress at this checkpoint. Run 6 is the relevant one to inspect. Do not report source verification until the updated run compiles and the full axiom audit passes.
+
+**Open proof obligation:** universal D(n)->C(n) carry recurrence, especially residue 3. In D(4q+3), the concrete trace reaches an A0 configuration after 16 steps with right tail gapWord(E(q)); its left stack begins with six ones, and a 26-step core consumes those six initial left bits. This suggests a context-parametric recursive carry lemma. Agent7 was asked to review whether PairGaps can express it. The linear sweeps P->D, C->I, Q->J and fixed rewrites I->Q/J->P should be handled by arbitrary-tail induction. Prior finite-window and PairDfa abstractions were too coarse; do not repeat unchanged. The recursive carry is not yet a theorem, so neither table is yet proved nonhalting.
+
+Keep all of this under im-results/; no academic results/ promotion, no Canonical38/37 decrement, and no BB(6) exact value claim. Next: inspect run 46286311198; if it fails, fix the first actual Lean reduction error; prove D->C with a context-parametric carry invariant; use Agent7 feedback. Release only after actual lease age >=70 minutes, with memory and all useful work pushed before deleting .lease.json as the final repository mutation.
