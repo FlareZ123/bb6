@@ -23,6 +23,13 @@ on:
         required: false
         type: boolean
         default: false
+      raw47_transport:
+        description: 'Checked Raw47 transport (default replay; opt-in exact SweepData extension)'
+        type: choice
+        options:
+          - replay
+          - sweep-extension
+        default: replay
       root_sibling_refinement:
         description: 'Source-check the raw and quotient-canonical Canonical38 root-sibling refinements against the authenticated Raw112/Raw39 lineage'
         required: false
@@ -52,6 +59,11 @@ jobs:
         if: ${{ inputs.raw47_full && (inputs.raw55_graft || inputs.root_sibling_refinement) }}
         run: |
           echo 'Dispatch raw47_full alone (raw47_conditional may also be enabled). Run Raw55/root-sibling refinement separately.' >&2
+          exit 1
+      - name: Reject incompatible Raw47 transport inputs
+        if: ${{ inputs.raw47_transport == 'sweep-extension' && (!inputs.raw47_full || inputs.resume_run_id != '') }}
+        run: |
+          echo 'SweepData extension requires raw47_full without a replay checkpoint' >&2
           exit 1
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -486,6 +498,9 @@ jobs:
           if [[ -d /tmp/raw47-resume ]]; then
             resume_args+=(--resume-from /tmp/raw47-resume)
           fi
+          if [[ "${{ inputs.raw47_transport }}" == sweep-extension ]]; then
+            resume_args+=(--sweep-extension)
+          fi
           timeout --kill-after=30s 240m python im-results/agent29-raw47-after-raw112/full.py \
             --work /tmp/a10-raw112-after-raw39 \
             --raw47-run-id 46068688341 \
@@ -496,7 +511,7 @@ jobs:
       # A soft deadline leaves time for the checkpoint upload even on failure.
       - name: Prepare resumable Raw47 checkpoint
         id: raw47_checkpoint
-        if: always() && inputs.raw47_full
+        if: always() && inputs.raw47_full && inputs.raw47_transport != 'sweep-extension'
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -529,7 +544,8 @@ jobs:
           python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
           python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
             --work "$work" --output "$generated"
-          python tools/lean_compile_closure.py \
+          python im-results/agent25-raw43/overlay_manifest.py \
+            "$work/evidence/raw47-kernel-replay-report.json" "$generated" \
             --source-root "$generated" \
             --workdir "$work/canonical37-manifest-work" \
             --manifest-only --allow-missing-objects \
