@@ -32,6 +32,24 @@ function generator(aids){
  children.forEach((d,i)=>{src+=`def t${i} : Tree := ${d}\ntheorem checked${i} : BB6.Agent26F412Tree.check ext (branch ${leanMove(i)}) t${i} 4 = true := by decide\n`;});
  src+=`theorem all_children (B : Nat) (hB : 10008 ≤ B) ${args} (mv : Move) (m : Machine)\n    (hm : compatible (branch mv) m) : WeightedBound B m := by\n  rcases mv with ⟨w,d,q⟩\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> cases w <;> cases d <;>\n    first\n${moves.map((_,i)=>`    | exact BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) _ t${i} 4 checked${i} m hm`).join("\n")}\n`;
  src+=`theorem parent_sound (B : Nat) (hB : 10008 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m := by\n  apply split_at_hole_at B parent ${slot(root.s)} ${root.n} (by omega) (by decide) (by decide) (by decide) (by decide)\n  · intro mv m' hc\n    exact all_children B hB ${vars} mv m' hc\n  · exact hm\n`;}
+ if(opens.length){
+  src=src.replace("import F412Tree\n","import F412TreePointwise\n");
+  src+="\ndef openTables : List PartialMachine := ["+opens.map(i=>"e"+i).join(",")+"]\n";
+  src+="theorem parent_disposition (B : Nat) (hB : 10008 ≤ B) (m : Machine) (hm : compatible parent m) :\n    WeightedBound B m ∨ ∃ p ∈ openTables, compatible p m := by\n  by_cases ho : ∃ p ∈ openTables, compatible p m\n  · exact Or.inr ho\n  · left\n    have hext : ∀ p ∈ ext, compatible p m → WeightedBound B m := by\n      intro p hp hc\n";
+  src+="      have he : "+externals.map((_,i)=>"p = e"+i).join(" ∨ ")+" := by simpa [ext] using hp\n";
+  if(externals.length>1)src+="      rcases he with "+externals.map(()=>"h").join(" | ")+"\n";
+  else src+="      have h := he\n";
+  externals.forEach((x,i)=>{
+    const indent=externals.length>1?"        ":"      ";
+    src+=(externals.length>1?"      · ":"      ")+"subst p\n"+indent+(x.open?"exact False.elim (ho ⟨e"+i+", by simp [openTables], hc⟩)":"exact weighted_never B m ("+x.ns+"."+x.never+" m hc)")+"\n";
+  });
+  if(rootExpr!==null)src+="    exact soundAt B hB ext m hext parent tree 5 checked hm\n";
+  else{
+    src+="    apply split_at_hole_fixed B parent "+slot(root.s)+" "+root.n+" (by omega) (by decide) (by decide) (by decide) (by decide) m hm\n    intro mv hc\n    rcases mv with ⟨w,d,q⟩\n    have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n    rcases hq with rfl | rfl | rfl | rfl | rfl | rfl <;> cases w <;> cases d <;>\n      first\n"+moves.map((_,i)=>"      | exact soundAt B hB ext m hext _ t"+i+" 4 checked"+i+" hc").join("\n")+"\n";
+  }
+  src+="#print axioms parent_disposition\n";
+ }
+
  src+=`#print axioms ext_sound\n#print axioms parent_sound\nend ${ns}\n`;
  output.push({fname,src,stats,open:externals.filter(x=>x.open).map(x=>x.key),external:externals.filter(x=>!x.open).map(x=>x.key)});
  }

@@ -8761,14 +8761,26 @@ jobs:
           set -euo pipefail
           if [ "$TARGET" = weighted-tnf-f412-tree-f1 ]; then
             prefix=F1
-            case "$LABEL" in 0LB|0LF|1LA|1LB|1LF|1RB) ;; *) exit 2 ;; esac
+            case "$LABEL" in 0LA|0LB|0LE|0LF|0RB|0RC|0RE|0RF|1LA|1LB|1LE|1LF|1RA|1RB|1RC|1RD|1RE|1RF) ;; *) exit 2 ;; esac
             case "$LABEL" in
+              0LA) code=0 ;;
               0LB) code=1 ;;
+              0LE) code=4 ;;
               0LF) code=5 ;;
+              0RB) code=7 ;;
+              0RC) code=8 ;;
+              0RE) code=10 ;;
+              0RF) code=11 ;;
               1LA) code=12 ;;
               1LB) code=13 ;;
+              1LE) code=16 ;;
               1LF) code=17 ;;
+              1RA) code=18 ;;
               1RB) code=19 ;;
+              1RC) code=20 ;;
+              1RD) code=21 ;;
+              1RE) code=22 ;;
+              1RF) code=23 ;;
             esac
             (cd im-results/agent26-proof-witness && node generate-f412-tree-f1.cjs "$code")
           else
@@ -8778,4 +8790,8 @@ jobs:
           root=im-results/agent26-proof-witness
           work=/tmp/a26-f412-tree
           python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412Tree${prefix}$LABEL.lean" | tee "$work.log"
-          python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent26F412Tree${prefix}${LABEL}.parent_sound"
+          theorem=parent_sound
+          if grep -q 'theorem parent_disposition' "$root/F412Tree${prefix}$LABEL.lean"; then
+            theorem=parent_disposition
+          fi
+          python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent26F412Tree${prefix}${LABEL}.$theorem"
