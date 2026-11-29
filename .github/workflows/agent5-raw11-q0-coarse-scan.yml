@@ -1610,7 +1610,22 @@ jobs:
             --provenance-input im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py \
             2>&1 | tee /tmp/coarse-cover.log
           if grep -Eq 'sorryAx|native_decide' /tmp/coarse-cover.log; then exit 1; fi
-          grep -F "$THEOREM' depends on axioms:" /tmp/coarse-cover.log
+          THEOREM="$THEOREM" python - <<'PY'
+          import os, pathlib, re
+          theorem = os.environ['THEOREM']
+          reports = {}
+          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", pathlib.Path('/tmp/coarse-cover.log').read_text(), re.M):
+              if name in reports:
+                  raise SystemExit(f'duplicate axiom report for {name}')
+              reports[name] = {x.strip() for x in raw.split(',') if x.strip()}
+          if theorem not in reports:
+              raise SystemExit(f'missing transitive axiom report for exact parent theorem {theorem}')
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          actual = reports[theorem]
+          if actual != allowed:
+              raise SystemExit(f'parent Cover axiom profile is not the standard profile: {sorted(actual)}')
+          print(f'{theorem}: exact standard axiom profile {sorted(actual)}')
+          PY
           cp /tmp/recovery-inputs.json /tmp/coarse-certified/recovery-inputs.json
       - uses: actions/upload-artifact@v4
         with:
