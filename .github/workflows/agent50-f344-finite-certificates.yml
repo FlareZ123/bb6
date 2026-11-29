@@ -136,7 +136,7 @@ jobs:
           python3 "$d/generate_anchor_input.py" /tmp/a50-f344/anchor.input
           g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/replay
           /tmp/a50-f344/replay /tmp/a50-f344/anchor.dag /tmp/a50-f344/anchor.input 2>&1 | tee /tmp/a50-f344/replay.log
-          python3 "$d/gen_hier.py" /tmp/a50-f344/anchor.dag "$d" --tag Anchor --chunk 64 --group 8 --max-width 1024
+          python3 "$d/gen_hier.py" /tmp/a50-f344/anchor.dag "$d" --tag Anchor --chunk 64 --group 8 --max-width 4096
           python3 "$d/gen_anchor_endpoint.py" /tmp/a50-f344/anchor.dag "$d/AnchorEndpoint.lean"
       - name: Compile original-source anchor and audit endpoint
         run: |
@@ -192,7 +192,7 @@ jobs:
           find /tmp/a50-f344/artifact -name 'AnchorEndpoint.lean' -exec cp {} "$d/" \;
           find /tmp/a50-f344/artifact -name 'HierAnchor*.lean' -exec cp {} "$d/" \;
           test -f "$d/AnchorEndpoint.lean"
-          test -f "$d/HierAnchorW1024.lean"
+          test -f "$d/HierAnchorW4096.lean"
           python3 "$d/gen_finite_calls.py" "$d" 0
           python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
           python3 "$d/gen_blank_phase0.py" "$d/Phase0Calls.lean" "$d/BlankPhase0.lean"
