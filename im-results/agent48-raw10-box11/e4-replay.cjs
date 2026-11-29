@@ -132,7 +132,7 @@ function main(b=16){
 if(require.main===module){
   const b=Number(process.argv[2]||16);
   const r=main(b);
-  const witnessCounts={};for(const [,w] of r.witnesses)bump(witnessCounts,w[0]);
+  const witnessCounts={};for(const [,w] of r.witnesses)witnessCounts[w[0]]=(witnessCounts[w[0]]||0)+1;
   const stats={...r,branch:b,ordinaryBound:r.maxOrdinaryBeforeHaltQuery+1,
     unresolvedCount:r.unresolved.length,detailCount:r.detail.length,witnessCount:r.witnesses.length,witnessCounts};
   delete stats.unresolved;
