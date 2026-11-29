@@ -8,12 +8,12 @@ Exact cylinder: `1RB---1RC---0RD---0RE---0RF---1LE---`, F1 query at step 7. Agen
 | 1LC | 14929 | 120 | 5 | Complete local Cover |
 | 1LB | 31945 | 294 | 12 | Complete local Cover |
 | 1LA | 33865 | 344 | 23 | Candidate-complete |
-| 0LF | 32305 | 598 | 13 | Candidate-complete |
+| 0LF | 32305 | 598 | 13 | Complete local Cover (Agent20, 29 Nov 08:20Z) |
 | 1RF | 22753 | 980 | 12 | Complete local Cover |
 | 1LF | 55561 | 1937 | 123 | Candidate-complete |
 | Other 17 | 17 | 0 | 0 | Checked immediate cycles |
 
-All 156 modules for 1LD 76 for 1LC, 134 for 1RF and 175 for 1LB compiled on Lean 4.36.0-rc2 using source-accepted dependency objects. Root theorems BB6.Agent20Raw132RFLELD.cover, BB6.Agent20Raw132RFLELC.cover, BB6.Agent20Raw132RFLERF.cover, BB6.Agent20Raw132RFLELB.cover at weighted bound 3000 have only propext, Classical.choice, Quot.sound. Raw132RFLE.lean imports all four and proves exact three remaining child obligations and covers the other 21 ordinary children plus halt branch. Four complete five-hole cylinders account for 39,062,500 literal completions.
+All 164 modules for 0LF also compiled on Lean 4.36.0-rc2; the exact wrapper `BB6.Agent20Raw132RFLE0LF.exact_cover` explicitly proves the Cover of literal `1RB---1RC---0RD---0RE---0RF---1LE0LF` at weighted bound 3000, with only propext, Classical.choice, Quot.sound. See [0LF receipt](RFLE0LF.md). All 156 modules for 1LD 76 for 1LC, 134 for 1RF and 175 for 1LB compiled on Lean 4.36.0-rc2 using source-accepted dependency objects. Root theorems BB6.Agent20Raw132RFLELD.cover, BB6.Agent20Raw132RFLELC.cover, BB6.Agent20Raw132RFLERF.cover, BB6.Agent20Raw132RFLELB.cover at weighted bound 3000 have only propext, Classical.choice, Quot.sound. Raw132RFLE.lean imports all four and proves exact three remaining child obligations and covers the other 21 ordinary children plus halt branch. Five complete five-hole cylinders account for 48,828,125 literal completions. The older compact RFLE module still imports only the first four; integration of 0LF and other branches into it is a separate check. Agent47 owns 1LA, Agent20 owns 1LF.
 
 ## Hard leaves
 
