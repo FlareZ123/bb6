@@ -66,3 +66,26 @@ There is a concrete resonant affine ray in the producing strip:
 The scaled virtual y(k) is identically zero, so the coefficient-controlled code consists of H forever. On the actual source, V=D+3=5*2^m with m=24k+21. The inverse path H^m ends at V=5 (second coordinate 2), with positive first coordinate. Every guard holds because reverse H increases the first actual coordinate and decreases the second, and the reconstructed forward H is legal. The target A is even, D=1 mod 6 and D is in the producing strip; Phase6 along the reversed path follows by alternating V parity and mod 3. Thus this is a genuine prepared pure-High feeder, matching the earlier single-feeder classification. The prepared starting anchor is not known to occur on the authentic root orbit.
 
 This example demonstrates that an all-affine-ray density-zero theorem without a resonance exception would be false at the local inverse level. The substantive reduction is to a finite rational resonance calculation instead of an assumption about the actual length of a feeder.
+
+## 4. Effective classification and unscaled phase constraints
+
+[affine_ray_resonance.cjs](affine_ray_resonance.cjs) implements the criterion without constructing B. The rational code is generated directly at letter boundaries: an even residual numerator consumes H; an odd numerator must have another odd residual after one digit, and consumes F. A map from residual numerator to letter index detects the preperiod and period. The k-coefficient of y is -7*2^g times the signed residual numerator, so repeated residual implies repeated coordinate coefficients.
+
+A simpler resonance computation avoids general rational arithmetic. After one period, with DeltaN=7qS and observed integer DeltaY, set E=(P-1)DeltaY-Q DeltaN. The next period gives E'=E/P. If E!=0, after floor(v2(E)/t)+1 divisions it cannot remain integral. Therefore the code cannot match a feasible word beyond a computable finite prefix. If E=0, boundary drift is fixed, and a second period tests integrality of drift at every intermediate position. Thus each periodic phase has an exact expression
+
+    x=x1*k+x0+dx*i, y=y1*k+y0+dy*i,
+
+where i is the cycle index; the preperiod has dx=dy=0.
+
+To recover actual source integrality and Phase6, let e=v2(q). Whenever the weight p is small enough that 24k+25-p>=e+1, the homogeneous B terms vanish modulo 2^(e+1). Since actual inverse coordinates have only dyadic denominators, they are integral iff 2^e divides both scaled virtual coordinates. Their parities then equal those of x/2^e and y/2^e. The remaining phase rule is that the reduced coordinates cannot both be odd. This uses initial actual Phase6 and the preserved mod-3 phase transition; it does not replace the required initial actual integrality or Phase6 check.
+
+For an indefinitely repeatable virtual code, every phase must have dx,dy divisible by 2^e, and x1*k+x0,y1*k+y0 divisible by 2^e. The latter linear congruences are individually solvable as dyadic residue classes and their intersection is either empty or a single dyadic class k=r0 mod M. On that class each reduced coordinate parity depends only on the parity of (k-r0)/M and of i. Thus testing i=0,1 and k=r0,r0+M at every phase suffices; the surviving classes have modulus 2M. Any incompatibility is witnessed within the preperiod and two periods. The implementation uses this compressed congruence method, not an exponential enumeration of residues.
+
+For a resonant allowed k class, if the initial actual point is integral, in the producing strip and in Phase6, the coefficient-controlled word supplies a genuine guarded local inverse crossing at all even L<=24k+18 for which 24k+25-(L+1)>=e+1. The maximum admissible threshold is therefore reduced by at most a fixed constant depending on q (round down to even). The guard barrier from MovingTargetInverse.md applies to every prefix. For off-class k, a finite forbidden prefix yields the original uniform valuation bound and density-zero count. These assertions classify the coefficient-controlled local mechanism, not the authentic root orbit.
+
+Example commands:
+
+    node affine_ray_resonance.cjs 16 35 210 242
+    node affine_ray_resonance.cjs 2 3 0 1
+
+The first reports period H and scaled drift (112,0), both parity classes allowed; the second reports a finite forbidden odd binary run. The code is exact BigInt, not independently Lean-verified. 
