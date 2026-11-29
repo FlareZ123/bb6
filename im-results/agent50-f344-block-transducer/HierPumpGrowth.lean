@@ -3,7 +3,7 @@ import SweepPumping
 import BlankPadding
 
 namespace BB6.Agent50F344Finite
-open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller BB6.Agent50HierBlock Agent50Zipper
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller BB6.Agent50HierBlock BB6Coverage.Agent50Zipper
 
 theorem padded_step_eq (cert : Good table 2048 pumpSummary) (L : List Bool) :
     EqExec ⟨1,pumpWindow++L,[]⟩ ⟨1,(pumpWindow++pumpWord)++L,[]⟩ := by
