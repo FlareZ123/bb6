@@ -46,17 +46,14 @@ theorem no_original_source_second_digit_wide_band_parent
     simpa [NeedleInverse.den,NeedleInverse.bias] using hparent
   have hy' :55*y=8*(2^(valuationA r))*P (2^(valuationA r)) r+25 := by
     simpa [y] using hy
-  have hparentEq' :
-      y=(2^(valuationA r+s-1+1)+3)*q+
-        3*2^(valuationA r+s-1)+(valuationA r+s-1)+3 := by
-    simpa only [w] using hparentEq
+  have hparentEq' := hparentEq
+  dsimp [w] at hparentEq'
   have hparentEq'' :
       y=(2^(valuationA r+s)+3)*q+
         3*2^(valuationA r+s-1)+valuationA r+s+2 := by
     have hsum :1≤valuationA r+s := by omega
-    rw [Nat.sub_add_cancel hsum,
-      show valuationA r+s-1+3=valuationA r+s+2 by omega] at hparentEq'
-    exact hparentEq'
+    rw [Nat.sub_add_cancel hsum] at hparentEq'
+    omega
   have hno :=
     no_second_digit_wide_band_parent r s y hr hy' hlo hhi
   exact hno ⟨q,hparentEq''⟩
