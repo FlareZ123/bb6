@@ -1,0 +1,42 @@
+name: Agent 3 excursion counter source proof
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact source commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile original semantic modules and proof
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/excursion
+          export LEAN_PATH="$PWD/.tmp/excursion"
+          lean --version
+          for file in im-results/agent8-coverage-contract/Frontier.lean im-results/agent7-far/FAR.lean im-results/agent7-far/FARCheck.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterCore.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterSource.lean; do
+            name="$(basename "$file" .lean)"
+            lean -o ".tmp/excursion/$name.olean" "$file" 2>&1 | tee ".tmp/excursion/$name.log"
+          done
+          grep -F "coverOne' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
+          grep -F "coverTwo' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
+          grep -F "coverThree' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
+          ! grep -E 'sorryAx|uses .sorry.' .tmp/excursion/ExcursionCounterSource.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: excursion-counter-source
+          path: .tmp/excursion/
+          include-hidden-files: true
