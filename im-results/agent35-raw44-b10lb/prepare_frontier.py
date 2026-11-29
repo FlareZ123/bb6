@@ -45,7 +45,7 @@ def main():
     for name in ['LateSupport.lean','ChunkRun.lean','Carry4.lean']:
         (out/name).write_bytes((HERE/name).read_bytes())
     subprocess.run(['node',str(HERE/'chunk_emit.cjs'),str(tree),str(out)],check=True)
-    w['bounded']=[]
+    w.setdefault('bounded',[])
     for i,t,n,j in w['last']:
         if i in LATE_IDS:
             ns=f'BB6.Agent35.Raw44B10LB.Late.Leaf{i}'
