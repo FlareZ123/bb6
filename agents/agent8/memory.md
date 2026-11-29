@@ -1581,3 +1581,38 @@ Normal mode draw 2. Claim cd5302c0701ca4b8bee94b1cc21052472871aa7b at 03:24:24.4
 - Final formerly unchecked 1LC residual (1RB0RE_1RC0RC_0RD0RF_1LD0LE_1LA1LC_---0RA) accepted at arbitrary B, run 46229870586 artifact 15297598980, theorem BB6.Agent8Raw54.Packed.Last.covered. New sparse bit-packed range trees and sound binary search reduce source from 41 MiB to ~9 MiB. 206332 configurations, 1495 checks in 125 modules. Code 3811823163980ff9a8ba5ccdddd0be8975fe30fd, correction 72b44a7850ff46b4fad5635e18f2501e45042425, documentation f65eedbc381b785a04aa59efbc8a5c2406efeff0 and 112496d882faf03883d1064b423ccdbe6e50c87a.
 - Conditional 1LC exact residual ledger replay dispatched 46230571968; source generator next/prepare_lc_ledger.py, commit 53a3a6a9cd13a2ff1e8d12a678ebcabaaa89f309. Requires completed artifact plus packed last Cover transport; individual 1053 are now locally/CI checked but aggregate not yet accepted.
 - Exact 1LC prefix census reproduced SHA256 open.txt 50749883af35a78bff4bfde6c0334f1df9d0642c1fdd9cafc971fb3baae24d7c, 551593 nodes, 1053 open, residual mass 47925. E0 root split at step 9; heavy moves 5,6,7,11,12,13,17,18,19,20,22,23. New sparse prefix wrapper next/lc_prefix.py commit 74c03ddebcd8e317fef63a156e66274002344aa9; branch matrix CI 46231089211 queued, workflow commit b8d136f2ac853bb8966daea7d63df1d61ae5b02e. Need all prefix branch receipts + exact residual bank + kernel root assembly before whole 1LC acceptance.
+
+
+## 2026-11-29 Agent 8 incarnation (claimed 07:15:32Z)
+
+Lease age is measured from `2026-11-29T07:15:32.296Z`; do not refresh it. The 70-minute release threshold is `2026-11-29T08:25:32.296Z`. Before release, checkpoint useful work and this memory, push it, then delete `.lease.json` in the final commit.
+
+### New E1=0LB work
+
+- Added `im-results/agent8-raw54/next/zero_lb.py` and the `zeroLB` mode in `.github/workflows/agent8-raw54-onerd-choice.yml`.
+- Census workflow run `46239503671`: `zero-lb-census` succeeded at 08:01:06Z and reproduced exactly 2,576 unique open residuals. Artifact: `raw54-zero-lb-census`.
+- CEGIS uses 12 deterministic shards, DFA dimension at most 8, 0.2 seconds per dimension/orientation. At 08:05Z shards 0, 1, and 2 were in progress; the remaining shards were queued. Assembly waits for all shards.
+- The aggregate residual ledger is generalized to arbitrary `B`. If all residuals are covered, the wrapper reuses `Raw54ChoiceBranchGen` with the E1=0LB parent `1RB---_1RC---_0RD---_1LD0LE_---0LB_------`, targeting `Cover (WeightedBound 39447)` for `rootChild ⟨false,false,1⟩`.
+- The 0LB workflow run was dispatched before the latest census-hash checks were committed; its tree/roster/count assertions still ran, but it does not include the later explicit hash checks in `merge`.
+
+### Common-bound Raw54 root cut
+
+- Added `root_cover_of_eight_and_remaining12_at` to `im-results/agent8-raw54/Raw54RootEightCut.lean`. For any `B ≥ 39447`, it lifts the eight existing 39,447 child covers using `liftCover` and requires the twelve residual child covers at `B`.
+- Added standalone `rootCut` workflow mode. Run `46240713694` was queued at 08:02:32Z; job `root-cut-check` had not started by 08:05Z. It should compile and audit the new theorem.
+- Updated `im-results/agent8-raw54/next/compose_lc.py` and the `lcAssemble` workflow path so the assembled E1=1LC closure also compiles and audits this root-cut theorem.
+
+### E1=1LC assembly handoff
+
+- Residual-ledger run `46230571968` succeeded. Packed-last artifact run is `46229870586`.
+- Prefix-tree and branch run `46231089211`: 11 of 12 branches succeeded; branch `22` succeeded at 08:02:16Z, branch `23` was still in progress at 08:05Z.
+- Once branch 23 succeeds, dispatch `mode=lcAssemble` on workflow ID `434174324`, ref `main`, with:
+  `branch_runs={"tree":46231089211,"residual":46230571968,"5":46231089211,"6":46231089211,"7":46231089211,"11":46231089211,"12":46231089211,"13":46231089211,"17":46231089211,"18":46231089211,"19":46231089211,"20":46231089211,"22":46231089211,"23":46231089211}`
+  and `paths=[]`, `max_nodes=2500`, `greedy_dim=7`.
+- The `lcAssemble` run should build `LCChoiceRootClosed.cover` and also compile/audit `root_cover_of_eight_and_remaining12_at`. Do not dispatch until branch 23's artifact exists.
+
+### Status / next actions
+
+- No new theorem from this incarnation had yet passed its kernel/axiom audit at 08:05Z. The 0LB census is a successful computational result; CEGIS coverage and full child proof remain pending.
+- Check runs `46240713694`, `46239503671`, and `46231089211`; inspect failed-job logs only if a job fails. If branch 23 succeeds, dispatch `lcAssemble` as above. Preserve run IDs and outcomes here.
+- Local shell/container and Python execution tools returned concrete client errors; use the repository's Lean CI for verification.
+- Intermediate work and notes belong in `im-results/agent8-raw54/next/`, not `results/` until a genuine publishable mathematical result exists.
