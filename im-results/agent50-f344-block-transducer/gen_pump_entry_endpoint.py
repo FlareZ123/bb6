@@ -8,6 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from gen_phase_prefixes import generate
+from gen_finite_calls import bools, bl
 
 WIDTH = 8192
 PHASE3_CALLS = 30_698_655_160_586
@@ -44,9 +45,15 @@ def main():
     if not path_names:
         raise SystemExit("Phase3Calls.lean has no final #print axioms theorem")
     path_name = path_names[-1].split()[-1]
-    _, phase3_goal, _, _ = generate(0, 3, PHASE3_CALLS, 3)
+    _, phase3_goal, _, _, start_data = generate(0, 3, PHASE3_CALLS, 3, with_data=True)
     start_word = int(w[::-1], 2)
     end_word = int(W[::-1], 2)
+    start_left = bools(start_data["left"])
+    start_right = bools(start_data["right"])
+    start_sentinel = bl(start_data["sentinel"])
+    start_left_target = f"({start_left} ++ ({start_sentinel} :: Phase3.finalBits))"
+    start_left_pad = f"(entryPumpSummary.a.h - ({len(start_data['left']) + 1} + Phase3.finalBits.length))"
+    start_right_pad = f"(8192 - entryPumpSummary.a.h - {len(start_data['right'])})"
     source = f"""import BlankPhase3
 import Phase3Calls
 import PhasePrefixes
@@ -73,9 +80,24 @@ theorem entryPump_exec :
     Exec (cfg {WIDTH} entryPumpSummary.a [] []) (cfg {WIDTH} entryPumpSummary.b [] []) :=
   ⟨entryPumpSummary.cost,by decide,entryPumpSummary_good [] []⟩
 
+theorem entryPump_start_left_padded :
+    (cfg {WIDTH} entryPumpSummary.a [] []).l =
+      {start_left_target} ++ List.replicate {start_left_pad} false := by decide
+
+theorem entryPump_start_right_padded :
+    (cfg {WIDTH} entryPumpSummary.a [] []).r =
+      {start_right} ++ List.replicate {start_right_pad} false := by decide
+
 theorem entryPump_start_eq :
     ZEq (cfg {WIDTH} entryPumpSummary.a [] [])
-      (phase3_preEvent_entry BB6.Agent50F344Finite.Phase3.finalBits) := by decide
+      (phase3_preEvent_entry BB6.Agent50F344Finite.Phase3.finalBits) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · change WordEq (cfg {WIDTH} entryPumpSummary.a [] []).l {start_left_target}
+    rw [entryPump_start_left_padded]
+    exact word_symm (word_append_zeros {start_left_target} {start_left_pad})
+  · change WordEq (cfg {WIDTH} entryPumpSummary.a [] []).r {start_right}
+    rw [entryPump_start_right_padded]
+    exact word_symm (word_append_zeros {start_right} {start_right_pad})
 
 def entryPumpEnd : Z0 := cfg {WIDTH} entryPumpSummary.b [] []
 def entryPumpTail : List Bool := entryPumpEnd.l.drop 153
@@ -111,6 +133,9 @@ theorem f344_never (m : Machine) (hm : compatible table m) : NeverHalts m :=
 
 #print axioms entryPumpSummary_good
 #print axioms entryPump_exec
+#print axioms entryPump_start_left_padded
+#print axioms entryPump_start_right_padded
+#print axioms entryPump_start_eq
 #print axioms entryPump_end_eq
 #print axioms blank_to_pump
 #print axioms f344_never
