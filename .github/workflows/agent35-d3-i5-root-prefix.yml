@@ -166,3 +166,12 @@ jobs:
       - name: Optional I5 A108 source-endpoint route probe
         if: ${{ inputs.run_a108_source_probe }}
         run: bash im-results/agent32-cryptid-D-3adic-orbit/i5_a108_source_probe.sh
+
+      - name: Upload exact I5 source route screen output
+        if: ${{ inputs.run_a108_source_probe }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: i5-a108-source-route-screen
+          path: |
+            /tmp/i5-a108-source-probe.log
+            /tmp/i5-a108-source-transport.log
