@@ -338,7 +338,7 @@ def prepare(args: argparse.Namespace) -> int:
         "Raw57RB1Data", "Raw57RC0Data", "Raw57RC1Data", "Raw57RE0Data",
         "Raw57RE1Data", "Raw57RF0Data", "Raw57RF1Data",
     )
-    missing_sources = [name for name in ("Raw112Data", *raw57_modules)
+    missing_sources = [name for name in ("Raw112Data", "Canonical46ReadyR106R79R83R85R69R73R78", *raw57_modules)
                        if not (output / f"{name}.lean").is_file()]
     assert not missing_sources, f"authenticated source archives incomplete: {missing_sources}"
 
