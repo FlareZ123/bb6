@@ -192,7 +192,7 @@ class Cert:
                 '#print axioms exact_trace','#print axioms exact_hole',
                 '#print axioms final_slot','#print axioms final_undefined',
                 'end BB6.Agent14F0ZeroRCRecursive']
-        Path(path).write_text('\\n'.join(out)+'\\n')
+        Path(path).write_text('\n'.join(out)+'\n')
         print('actions',len(self.edges),'bytes',Path(path).stat().st_size,'time',self.time,'final',self.z)
 
 if __name__=='__main__':
