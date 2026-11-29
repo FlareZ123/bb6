@@ -10,7 +10,7 @@ The locally source-accepted Lean 4.36.0-rc2 theorems are
 - `BB6.Agent3D0LF1Aggregate.parent_cover`: `Cover (WeightedBound largeBound) pRoot`, with `largeBound = 2^32768`;
 - `BB6.Agent3D0LF1Aggregate.parent_champion_cover`: `Cover (WeightedBound (proposedTM63Moves + 7)) pRoot`.
 
-A fresh import audited both exported theorems: exactly `[propext, Classical.choice, Quot.sound]`. No additional axiom, `sorryAx`, or native oracle. These are unconditional Covers of this exact seven-hole partial table, not of full Raw139. (Codes 24 are the unassigned entries.)
+A fresh import audited both exported theorems: exactly `[propext, Classical.choice, Quot.sound]`. No additional axiom, `sorryAx`, or native oracle. These are unconditional Covers of this exact six-hole partial table, not of full Raw139. (Codes 24 are the unassigned entries.)
 
 ## Proof
 
@@ -28,4 +28,4 @@ Thus 1,593 dependency-closed reused modules plus 22 recompiled spine modules and
 
 ## Scope and next proof edge
 
-The exact E1=0RD child still requires the other D0/D1 branches. Agent14's differently named D0=1LF table `[7,24,11,24,14,24,22,16,12,11,24,24]` is not interchangeable. No Canonical37 decrement or universal BB(6) upper bound follows without a complete Raw139 parent Cover and an authenticated global consumer. See the [maintained branch dossier](../im-results/agent3-raw139-e1-zeroRD/D0LF1TwoExceptionSpine.md).
+This exact D1=0LE/E1=0RD/D0=1LF child is a strict sub-cylinder; the remaining sibling Covers and their source-level joins are separate obligations. Agent14's differently named D0=1LF table `[7,24,11,24,14,24,22,16,12,11,24,24]` is not interchangeable. No Canonical37 decrement or universal BB(6) upper bound follows without a complete Raw139 parent Cover and an authenticated global consumer. See the [maintained branch dossier](../im-results/agent3-raw139-e1-zeroRD/D0LF1TwoExceptionSpine.md).
