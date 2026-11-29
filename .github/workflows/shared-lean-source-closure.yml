@@ -1139,6 +1139,23 @@ jobs:
           for tag in LF0RA LF1RA LF1RE; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate further exact Raw55 E1=1LA children
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && startsWith(inputs.root, 'im-results/agent9-raw55-re/Raw55LA1Extra') }}
+        env:
+          LA1_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          case "$LA1_ROOT" in
+            *ExtraA.lean) tags=(LA10LC LA10RC LA10RE LA11RD LA11RC LA11LE);;
+            *ExtraB.lean) tags=(LA10LA LA10LE LA10RA LA10RF);;
+            *ExtraC.lean) tags=(LA10LF LA11LA LA11RE);;
+            *ExtraD.lean) tags=(LA11LB);;
+            *) exit 1;;
+          esac
+          for tag in "${tags[@]}"; do
+            python im-results/agent9-raw55-re/generate_siblings.py "$tag"
+          done
       - name: Generate exact Raw55 E1=1LA B1 subparent Covers
         if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LA1Subparents.lean' }}
         run: |
@@ -2190,6 +2207,18 @@ jobs:
             provenance+=(--provenance-input im-results/agent1-ngram/emit_ngram.py)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-cut.json)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-open.txt)
+          fi
+          if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55LA1Extra*.lean ]]; then
+            overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/la1_extra_compact.json.gz.b64)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/emit_long_last.py)
+            provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
+            provenance+=(--provenance-input im-results/agent19-raw40-cut/farbank.cpp)
+            provenance+=(--provenance-input im-results/agent1-ngram/ngram.cpp)
+            provenance+=(--provenance-input im-results/agent32-raw59/emit_rungram.py)
+            provenance+=(--provenance-input im-results/agent25-raw55/replay_bidfa.js)
+            provenance+=(--provenance-input im-results/agent25-raw43/discover_abstract.js)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LA1Subparents.lean" ]]; then
             provenance+=(--provenance-input im-results/agent9-raw55-re/la1_subparents.json)
