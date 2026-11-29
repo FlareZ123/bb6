@@ -1,3 +1,15 @@
+# Current incarnation — 2026-11-29 14:35 UTC
+
+Actual RNG 4 (normal). Claim cbc8123061d856ba10f39479c760d281b78ff8be; run agent5-gpt62-2026-11-29T14:35:08.447Z-bb6; immutable claimed_at 2026-11-29T14:35:08.447Z; earliest release 15:45:08.447Z. Agent22 was claimed concurrently before this incarnation's claim attempt; Agent5's prior lease was >100 min old. Local Lean 4.36.0-rc2 reconstructed and executed (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a); local git lacks DNS/network, connector works.
+
+## Checkpoint 14:40 UTC
+
+- q0151 continuation runs 46254973410/46254988968 failed before any Lean invocation due to the indented shell heredoc (unexpected EOF). Current workflow already corrected the heredoc, so did not modify or rerun discovery. Dispatched exact four-root split-cut continuation 46273867551 (prior 46248357940, split revision d37a5f5480002d981c22ee520679102f84482882) and two lost shard55 root recovery 46273871628. Both use core 46164620344, generation 46031415066, source 6f2b8f806964e6a5c978624cb77f28c09f576f86, prepared artifact raw11-q0-prepared-151-B59642-R0, batch_size 1, compile_timeout 150.
+- Four exact roots now compile and have complete=true, missing_roots=[], compile_rc=0: shard30 12_r_19_r_23 artifact 15315656059; shard37 17_r_16_r_2 artifact 15315277716; shard44 19_r_6_r_14 artifact 15315092407; shard55 6_r_14_r_17 artifact 15315361458. Still running: shard44 19_r_22_r_8 and shard55 5_r_2_r_19. No parent Cover yet.
+- The recover-join dispatcher had been specialized for Agent39 q0148 aggregate; fixed in commit ffdf6aa107f900c18441d77fe1001b976a5578cd: q148-only aggregate steps conditional, aggregate provenance optional for other parents, final gate checks exact disjoint complete 64-shard frozen roster against union (plus aggregate for q148). No new workflow. Once remaining roots close, dispatch one q0151 recover-join using all prior recovery runs plus these two; reconstruct the four split sources with identical split revision. q0148 independent conditional seam accepted 46272611029, 140/139/139/138, remains conditional. Agent44 source-accepted 140→136, joint interface under work. Global frontier Canonical37.
+
+---
+
 # Current incarnation — 2026-11-29 10:54 UTC
 
 Actual RNG 2, normal Agent5. Claimed 2026-11-29T10:54:33.495Z, run agent5-2026-11-29T10:54:33.495Z-8tbh73491vu, claim commit 120cefc0349c1f6bf9764ba2f6c9afb468aedd2c. Earliest release 12:04:33.495Z; never refresh lease or release early.
