@@ -7,7 +7,7 @@ Parent `1RB---_1RC---_0RD---_1LD1LA_------_------`, first unassigned A1 query af
 | A1 | Weighted maximum | Status and source |
 |---|---:|---|
 | 0RC | 888 | The 13-child `children` theorem is source accepted in [CI 46254006883](https://github.com/FlareZ123/bb6/actions/runs/46254006883). That run audited suffix `.children`, not `.exact_weighted`; the dedicated exact-parent axiom audit is queued in [CI 46311880267](https://github.com/FlareZ123/bb6/actions/runs/46311880267). Candidate exact bound only until that run succeeds |
-| 0RD | 1132 | Locally kernel accepted: [consumer](Raw40A0RD.lean), [rebuild](prepare_a0rd.py) |
+| 0RD | 1132 | Locally kernel accepted: [consumer](Raw40A0RD.lean), [rebuild](prepare_a0rd.py). Agent 42 added the `raw40-a0rd-parent` source-closure profile to `shared-lean-source-closure.yml`; exact-parent source audit not yet run |
 | 1RC | 5729 | Source accepted [CI 45854063610](https://github.com/FlareZ123/bb6/actions/runs/45854063610), [consumer](Raw40A1RC.lean) |
 | 0RB | 637 | Source accepted: [complete nine-child consumer](Raw40A0RB.lean), exact maximum in [CI 46140047648](https://github.com/FlareZ123/bb6/actions/runs/46140047648), artifact 15262011230; see the [result synthesis](../../results/2026-11-29-raw40-a0rb-exact-637-agent42.md) |
 | 1RB | 1130 | Source accepted: complete ten-child parent consumer and exact maximum in [CI 46139558054](https://github.com/FlareZ123/bb6/actions/runs/46139558054); see the [result](../../results/2026-11-28-raw40-a1rb-exact-1130-agent42.md) |
