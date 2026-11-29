@@ -7,13 +7,15 @@ Exact cylinder: `1RB---1RC---0RD---0RE---0RF---1LE---`, F1 query at step 7. Agen
 | 1LD | 9481 | 37 | 0 | Complete local Cover |
 | 1LC | 14929 | 120 | 5 | Complete local Cover |
 | 1LB | 31945 | 294 | 12 | Complete local Cover |
-| 1LA | 33865 | 344 | 23 | Candidate-complete |
+| 1LA | 33865 | 344 | 23 | Source accepted; exact source bank restored in 46250538623 |
 | 0LF | 32305 | 598 | 13 | Complete local Cover (Agent20, 29 Nov 08:20Z) |
 | 1RF | 22753 | 980 | 12 | Complete local Cover |
-| 1LF | 55561 | 1937 | 123 | Candidate-complete |
+| 1LF | 55561 | 1937 | 123 | All 302 generated modules compiled; wrapper root-path failure in 46250634204 |
 | Other 17 | 17 | 0 | 0 | Checked immediate cycles |
 
-All 164 modules for 0LF also compiled on Lean 4.36.0-rc2; the exact wrapper `BB6.Agent20Raw132RFLE0LF.exact_cover` explicitly proves the Cover of literal `1RB---1RC---0RD---0RE---0RF---1LE0LF` at weighted bound 3000, with only propext, Classical.choice, Quot.sound. See [0LF receipt](RFLE0LF.md). All 156 modules for 1LD 76 for 1LC, 134 for 1RF and 175 for 1LB compiled on Lean 4.36.0-rc2 using source-accepted dependency objects. Root theorems BB6.Agent20Raw132RFLELD.cover, BB6.Agent20Raw132RFLELC.cover, BB6.Agent20Raw132RFLERF.cover, BB6.Agent20Raw132RFLELB.cover at weighted bound 3000 have only propext, Classical.choice, Quot.sound. Raw132RFLE.lean imports all four and proves exact three remaining child obligations and covers the other 21 ordinary children plus halt branch. Five complete five-hole cylinders account for 48,828,125 literal completions. The older compact RFLE module still imports only the first four; integration of 0LF and other branches into it is a separate check. Agent47 owns 1LA, Agent20 owns 1LF.
+All 164 modules for 0LF compiled on Lean 4.36.0-rc2; the exact wrapper `BB6.Agent20Raw132RFLE0LF.exact_cover` proves the Cover of literal `1RB---1RC---0RD---0RE---0RF---1LE0LF` at weighted bound 3000, with standard axioms only. See [0LF receipt](RFLE0LF.md). All 156 modules for 1LD, 76 for 1LC, 134 for 1RF and 175 for 1LB also compiled locally using source-accepted objects. The 1LA proof has durable source-accepted generated sources, restored by Agent47 in [run 46250538623](https://github.com/FlareZ123/bb6/actions/runs/46250538623). The 1LF generated root `BB6.Agent20Raw132RFLELF.cover` compiled all 302 modules and printed standard axioms in [run 46250634204](https://github.com/FlareZ123/bb6/actions/runs/46250634204), artifact 15307130898. Its final wrapper failed because Lean was invoked from a different source root. Treat the generated mathematical proof and failed wrapper separately.
+
+[Raw132RFLE.lean](Raw132RFLE.lean) is the compact conditional parent cut with the 1LA placement corrected; it leaves the exact two F1 alternatives 0LF and 1LF. That corrected consumer still needs compilation with all its generated imports. [RFLEFull.md](RFLEFull.md) describes the complete proposed join of all seven F1 Covers; it uses the exact preserved witness bank and leaves no F1 residual when accepted. Five earlier local child banks are not yet durably preserved as generated sources. The complete six-hole child and Raw132 parent are not yet accepted.
 
 ## Hard leaves
 
@@ -43,8 +45,8 @@ python build132.py proof1LC 3
 
 For 1RF use prefix Raw132RFLERF, chunk1200, and build proof1RF. Remaining moves use unique prefixes Raw132RFLELA, Raw132RFLELB, Raw132RFLE0LF, Raw132RFLELF, Raw132RFLERF, chunk1200. Compile compact RFLE module with LEAN_PATH including root proof folders, packed, deps, earlier Raw132 modules and Raw131Adapter.
 
-SHA256 full.tsv 31c52de41a8dc475a66d7856e260e48f5a8555a567ccf96d308b0688ae393522; ngram ef72538a6a70a5635f8e085a204f1a44659873b87ae4286457159cfeafd8b88d; run (extended) 1f936d9d4980a42dde1157ed0770ef306a6112033ae412f0207536b97a11f891; hard1846 Lean cf0ca4f1f3304a5f85dc622120ce3adefe0e2024dcbf27c165a2e80d6a983ab0; hard2217 Lean 16a4a1de764aa69f9dcf9f95513535d611e1da0058411f1c9dfbb538332ac717.
+SHA256 full.tsv 31c52de41a8dc475a6d7856e260e48f5a8555a567ccf96d308b0688ae393522; ngram ef72538a6a70a5635f8e085a204f1a44659873b87ae4286457159cfeafd8b88d; run (extended) 1f936d9d4980a42dde1157ed0770ef306a6112033ae412f0207536b97a11f891; hard1846 Lean cf0ca4f1f3304a5f85dc622120ce3adefe0e2024dcbf27c165a2e80d6a983ab0; hard2217 Lean 16a4a1de764aa69f9dcf9f95513535d611e1da0058411f1c9dfbb538332ac717.
 
-Local kernel checks against source-accepted objects, not fresh full-source CI. No full six-hole child/global roster claim yet.
+Local child checks use source-accepted objects; 1LA is source accepted and 1LF has the compiled generated root from the CI described above. The full consumer is pending and no global roster claim follows.
 
 The generic [fibre quotient closure theorem](FibreQuotient.md) gives a separate Lean proof of the invariant compression's mathematical basis. Both directions depend only on propext.

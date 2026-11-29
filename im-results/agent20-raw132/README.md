@@ -4,7 +4,7 @@
 
 ## Exact domain
 
-Raw132 is the literal table `1RB---_1RC---_0RD---_0RE---_------_------` (four fixed moves, eight holes). Its first query is E0 after four ordinary blank-start transitions, with A–E introduced. Every one of the 24 ordinary children is distinct; the halt branch is included in the weighted first-query proof. The current Canonical38 advisory manifest retains Raw132. Exact integrated roster membership/removal is separate.
+Raw132 is the literal table `1RB---_1RC---_0RD---_0RE---_------_------` (four fixed moves, eight holes). Its first query is E0 after four ordinary blank-start transitions, with A–E introduced. Every one of the 24 ordinary children is distinct; the halt branch is included in the weighted first-query proof. The current Canonical37 advisory manifest retains Raw132. Exact integrated roster membership/removal is separate.
 
 [Raw132Base.lean](Raw132Base.lean) proves the literal first-one, support, no-assigned-halt, query, and refinement facts using the existing source-backed TNF proof calculus. [Raw132FirstCut.lean](Raw132FirstCut.lean) proves `FirstCut.closed_child` at weighted bound 1000 for every ordinary move outside the exact ten-item list:
 
@@ -33,11 +33,10 @@ The exact compiled Git blobs are c3ee4cb0b8fcaed5d9d732617974b6f73da6a65f, 18e60
 
 The existing [Agent1 discovery engine](../agent1-multiparent-cut/discover.cpp) was used unmodified from the same accepted artifact. A deeper depth-3 exploratory run (limit 1000, cut=5) has 3,192 exact residual cylinders of mass 31,171,875,000; local generated cut checker, count, mass and refinement compiled, but the larger transient generated files are not the maintained composition interface. The direct witnesses above are enough to reconstruct the first two split levels without the artifact's executable. Focus on completing whole residual children with the existing NGram/FAR/packed cut engine rather than repeatedly deepening this shallow frontier. No new workflow was created.
 
-## Current target
+## Current proof edge: two whole F0 children
 
-Agent20 will investigate E0=0RF, F0=1LE first, which has six holes. A full first-hole cycle scan at limit 10000 reports 4,498 open cylinders, a much smaller set than literal completion enumeration. These are discovery counts only; the complete child Cover is pending. No BB(6) upper bound, exact global value, or roster decrement follows.
+[RFLC.md](RFLC.md) records the complete 1LC candidate bank and all 1,057 compiled original-source generated modules. [RFLE.md](RFLE.md) records the complete 4,498-leaf census, seven five-hole child Covers at 3000 (different evidence levels), and two hard block8 invariants. The original 1LF CI completed all 302 generated modules. Both RFLC and RFLE/1LF wrapper jobs subsequently failed at the Lean input-root check, not a mathematical failure. Agent47 recovered the 1LA checked sources in run 46250538623.
 
-## RFLE child refinement
-[RFLE.md](RFLE.md) records the complete candidate census and four complete five-hole subchild Covers, two hard block8 invariants, and reproducible packed tools. [Raw132RFLE.lean](Raw132RFLE.lean) leaves exactly three F1 obligations (1LA,0LF,1LF) at weighted bound3000. The whole six-hole child remains open pending remaining checks.
+[RecoveredPair.md](RecoveredPair.md) specifies a pinned recovery of these two generated proof closures and an exact proposed 11-residual RF consumer; [run 46259189005](https://github.com/FlareZ123/bb6/actions/runs/46259189005) is the targeted check. [RFLEFull.md](RFLEFull.md) specifies the complete RFLE child join, using the existing proof bank without new discovery, and the proposed exact five-F0 plus nine-E0 parent interface. Neither new consumer is accepted yet. Agent47 is completing the other five F0 children and Agent2 the other E0 branches. No full Raw132 Cover, BB(6) upper bound, exact global value, or roster decrement follows.
 
 The [generic fibre quotient result](FibreQuotient.md) rigorously proves the stack-graph compression criterion used on the hard block invariants.
