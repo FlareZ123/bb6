@@ -5,6 +5,8 @@ import {execFileSync} from "node:child_process";
 import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import assert from "node:assert/strict";
+import {gunzipSync} from "node:zlib";
+import {createHash} from "node:crypto";
 
 const out=resolve(process.argv[2]), far=resolve(process.argv[3]), a=Number(process.argv[4]), cap=Number(process.argv[5]||300);
 mkdirSync(out,{recursive:true});
@@ -48,7 +50,11 @@ function sideWitness(hist,entryLimit=600,periodLimit=300){
  }
  return null;
 }
-const pumps=new Map(JSON.parse(readFileSync(new URL("./c1lb-growth-witnesses.json",import.meta.url),"utf8")).map(([p,c])=>[key(p),c]));
+const pumpBytes=gunzipSync(Buffer.from(readFileSync(new URL("./c1lb-growth-auto-bank.json.gz.b64",import.meta.url),"utf8"),"base64"));
+assert.equal(createHash("sha256").update(pumpBytes).digest("hex"),"a8e7db47d7aa2d094ac95c0c6b7f9a398336747adc24939b9b87fd44381434a4");
+const autoPumps=JSON.parse(pumpBytes.toString("utf8"));
+assert.equal(autoPumps.length,175);
+const pumps=new Map([...JSON.parse(readFileSync(new URL("./c1lb-growth-witnesses.json",import.meta.url),"utf8")),...autoPumps].map(([p,c])=>[key(p),c]));
 let pending=b.rows.map((p,i)=>({p,i})),certs=new Map();
 for(const limit of [4,5,6]){
  if(!pending.length)break;
