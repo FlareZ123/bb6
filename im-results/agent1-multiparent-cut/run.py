@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce a parameterized Raw15/Raw26 cut and its existing BlockFAR leaf inputs."""
+"""Reproduce a parameterized first-hole cut for retained Raw15, Raw19, and Raw26 parents."""
 from __future__ import annotations
 import importlib.util
 import json
@@ -30,7 +30,7 @@ def generate_certified_sources(cfg, out):
 
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in CONFIG:
-        raise SystemExit("usage: run.py raw15|raw26 OUTPUT_DIR")
+        raise SystemExit("usage: run.py raw15|raw19|raw26 OUTPUT_DIR")
     name, out = sys.argv[1], Path(sys.argv[2]).resolve()
     cfg = CONFIG[name]
     out.mkdir(parents=True,exist_ok=True)

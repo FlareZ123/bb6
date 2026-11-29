@@ -34,5 +34,16 @@
     "depth": 3,
     "limit": 500,
     "bound": 1000
+  },
+  "raw19": {
+    "table": "1RB---1RC---0LC---------------------",
+    "cut": 3,
+    "holes": 9,
+    "query_steps": 3,
+    "query_slot": 5,
+    "depth": 3,
+    "limit": 500,
+    "bound": 1000,
+    "certified": []
   }
 }

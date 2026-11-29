@@ -19,7 +19,7 @@ on:
       parent:
         description: Retained parent for the parameterized first-hole cut
         type: choice
-        options: [raw15, raw26]
+        options: [raw15, raw26, raw19]
         default: raw15
       canonical37_run_id:
         description: Successful run carrying canonical37-kernel-closure for multiParentMembership
@@ -151,12 +151,16 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           D=im-results/agent46-raw13-cut
           if [ "$TARGET" = multiParentCut ]; then
-            case "$PARENT" in raw15|raw26) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
+            case "$PARENT" in raw15|raw26|raw19) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
             A1=im-results/agent1-multiparent-cut
             OUT="$A1/run-$PARENT"
             rm -rf "$OUT"
             python "$A1/run.py" "$PARENT" "$OUT"
-            if [ "$PARENT" = raw15 ]; then ROOT="$OUT/generated/Raw15.lean"; else ROOT="$OUT/generated/Raw26.lean"; fi
+            case "$PARENT" in
+              raw15) ROOT="$OUT/generated/Raw15.lean" ;;
+              raw26) ROOT="$OUT/generated/Raw26.lean" ;;
+              raw19) ROOT="$OUT/generated/Raw19.lean" ;;
+            esac
           elif [ "$TARGET" = multiParentMembership ]; then
             ROOT="im-results/agent1-multiparent-cut/Raw15Raw26Canonical38Membership.lean"
           elif [ "$TARGET" = multiParentHardCycleSearch ]; then
