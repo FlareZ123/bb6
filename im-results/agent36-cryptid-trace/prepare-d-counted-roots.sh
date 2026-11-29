@@ -46,19 +46,19 @@ cp "$repo/im-results/agent32-d-route-dag/RouteMembership.lean" RouteMembership.f
 if [[ "$route_mode" == "full" ]]; then
   cp RouteMembership.full.lean RouteMembership.lean
 elif [[ "$route_mode" == "minimal" ]]; then
-  python3 - <<'PY'
-  from pathlib import Path
-  g = Path("RouteGraphChunks.lean").read_text()
-  m = Path("RouteMembership.full.lean").read_text()
-  a = g.index("def Halts (")
-  b = g.index("\n", a)
-  x = m.index("theorem root_section_halts ")
-  y = m.index("\n#print axioms", x)
-  Path("RouteMembership.lean").write_text(
-      "import RouteFront\nnamespace BB6.Agent32Route\nopen CryptidBoundary BB6.Padding BB6.BoundaryPadding\n"
-      + g[a:b] + "\n\n" + m[x:y] + "\nend BB6.Agent32Route\n"
-  )
-  PY
+python3 - <<'PY'
+from pathlib import Path
+g = Path("RouteGraphChunks.lean").read_text()
+m = Path("RouteMembership.full.lean").read_text()
+a = g.index("def Halts (")
+b = g.index("\n", a)
+x = m.index("theorem root_section_halts ")
+y = m.index("\n#print axioms", x)
+Path("RouteMembership.lean").write_text(
+    "import RouteFront\nnamespace BB6.Agent32Route\nopen CryptidBoundary BB6.Padding BB6.BoundaryPadding\n"
+    + g[a:b] + "\n\n" + m[x:y] + "\nend BB6.Agent32Route\n"
+)
+PY
 else
   echo "Unknown route-membership mode: $route_mode" >&2
   exit 2
