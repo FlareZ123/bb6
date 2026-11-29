@@ -39,18 +39,18 @@ def main():
         root_source=(out/(mod+".lean")).read_text()
         assert "theorem coverWith " in root_source and "def keys :" in root_source
         lines=[
-            f'import {mod}\\n',
-            'import Raw54RBResidualClosed\\n',
-            'import Raw54CodeCovered\\n',
-            'set_option maxRecDepth 100000\\n',
-            'set_option maxHeartbeats 0\\n',
-            'set_option autoImplicit false\\n',
-            f'namespace {lean_ns}\\n',
-            'open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8Raw54.OneRDGraft\\n',
-            f'theorem subset : BB6.Agent8Raw54.CodeCovered.includedInCodes BB6.Agent8Raw54.RBChoiceBranches.{mod}.keys BB6.Agent8Raw54.RBResidualClosed.censusCodes = true := by decide +kernel\\n',
-            f'theorem cover : Cover (WeightedBound 100000) BB6.Agent8Raw54.RBChoiceBranches.{mod}.p :=\\n  BB6.Agent8Raw54.RBChoiceBranches.{mod}.coverWith (B := 100000) (by decide) (BB6.Agent8Raw54.CodeCovered.checkedSubset subset BB6.Agent8Raw54.RBResidualClosed.coveredCodes)\\n',
-            '#print axioms cover\\n',
-            f'end {lean_ns}\\n'
+            f'import {mod}\n',
+            'import Raw54RBResidualClosed\n',
+            'import Raw54CodeCovered\n',
+            'set_option maxRecDepth 100000\n',
+            'set_option maxHeartbeats 0\n',
+            'set_option autoImplicit false\n',
+            f'namespace {lean_ns}\n',
+            'open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8Raw54.OneRDGraft\n',
+            f'theorem subset : BB6.Agent8Raw54.CodeCovered.includedInCodes BB6.Agent8Raw54.RBChoiceBranches.{mod}.keys BB6.Agent8Raw54.RBResidualClosed.censusCodes = true := by decide +kernel\n',
+            f'theorem cover : Cover (WeightedBound 100000) BB6.Agent8Raw54.RBChoiceBranches.{mod}.p :=\n  BB6.Agent8Raw54.RBChoiceBranches.{mod}.coverWith (B := 100000) (by decide) (BB6.Agent8Raw54.CodeCovered.checkedSubset subset BB6.Agent8Raw54.RBResidualClosed.coveredCodes)\n',
+            '#print axioms cover\n',
+            f'end {lean_ns}\n'
         ]
         (out/(closed+".lean")).write_text("".join(lines))
     else:
