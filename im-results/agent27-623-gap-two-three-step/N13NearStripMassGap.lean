@@ -438,9 +438,8 @@ theorem target_halt_implies_far_n13_n14_n15_or_deeper
     · omega
     · rcases h14plus with h14far | h15plus
       · omega
-      · rcases h15plus with h15far | ⟨h16old,hs⟩
-        · omega
-        · exact ⟨t,u,v,n,hroot,hn,hlo,hhi,Or.inr (Or.inr (Or.inr ⟨h16,hs⟩))⟩
+      · rcases h15plus with ⟨h15,hs⟩
+        exact ⟨t,u,v,n,hroot,hn,hlo,hhi,Or.inr (Or.inr (Or.inr ⟨h16,hs⟩))⟩
   · have hn13or14or15 : n = 13 ∨ n = 14 ∨ n = 15 := by omega
     rcases hn13or14or15 with h13 | h14 | h15
     · subst n
@@ -458,13 +457,12 @@ theorem target_halt_implies_far_n13_n14_n15_or_deeper
       · omega
       · rcases h14plus with h14far | h15plus
         · omega
-        · rcases h15plus with hfar | h16plus
-          · have hfar' := no_n15_near_thin_strip_root t u v hroot hlo hhi hfar
-            have hgap : absDiff (max u v) (13*min u v) <= 614 := by
-              unfold absDiff
-              split <;> omega
-            exact ⟨t,u,v,15,hroot,by omega,hlo,hhi,Or.inr (Or.inr (Or.inl ⟨rfl,hgap⟩))⟩
-          · omega
+        · obtain ⟨_,hs⟩ := h15plus
+          have hfar := no_n15_near_thin_strip_root t u v hroot hlo hhi hs
+          have hgap : absDiff (max u v) (13*min u v) <= 614 := by
+            unfold absDiff
+            split <;> omega
+          exact ⟨t,u,v,15,hroot,by omega,hlo,hhi,Or.inr (Or.inr (Or.inl ⟨rfl,hgap⟩))⟩
 
 #print axioms root_run_60
 #print axioms root_run_61
