@@ -9,9 +9,9 @@ Parent `1RB---_1RC---_0RD---_1LD1LA_------_------`, first unassigned A1 query af
 | 0RC | 888 | Locally kernel accepted: [consumer](Raw40A0RC.lean), [rebuild](reproduce-A0RC.sh). Fresh pinned-source audit pending; local Lean bootstrap returned a container ClientError before command execution. The existing shared workflow now has a focused raw40-a0rc-parent profile to regenerate all thirteen frozen children and audit all_quotient. |
 | 0RD | 1132 | Locally kernel accepted: [consumer](Raw40A0RD.lean), [rebuild](prepare_a0rd.py) |
 | 1RC | 5729 | Source accepted [CI 45854063610](https://github.com/FlareZ123/bb6/actions/runs/45854063610), [consumer](Raw40A1RC.lean) |
-| 0RB | 637 | Candidate, several child proofs accepted; full consumer pending |
+| 0RB | 637 | Source accepted: [complete nine-child consumer](Raw40A0RB.lean), exact maximum in [CI 46140047648](https://github.com/FlareZ123/bb6/actions/runs/46140047648), artifact 15262011230; see the [result synthesis](../../results/2026-11-29-raw40-a0rb-exact-637-agent42.md) |
 | 1RB | 1130 | Candidate, full consumer pending |
-| 0LB | 75493794 | Complete certificate candidate, [CI 45939992957](https://github.com/FlareZ123/bb6/actions/runs/45939992957) failed on maxRecDepth in a 1LB audit shard |
+| 0LB | 75493794 | Complete certificate candidate with attaining 1LB561 witness; monolithic [CI 46256757746](https://github.com/FlareZ123/bb6/actions/runs/46256757746) ended in runner shutdown (exit 143) during shard compilation, with no Lean diagnostic. The per-child split source audit is queued as [CI 46309238185](https://github.com/FlareZ123/bb6/actions/runs/46309238185); parent source acceptance is still pending |
 | 1LA | 790 | Source accepted [aggregate CI 45943412131](https://github.com/FlareZ123/bb6/actions/runs/45943412131), [consumer](Raw40A1LA.lean) |
 | 1LC | 7863 | Complete discovery classification; direct proofs locally accepted; full universal audit pending, [consumer](Raw40A1LC.lean) |
 | 1LB | 19585 | Complete discovery classification; thirteen of sixteen children accepted; [consumer](Raw40A1LB.lean) |
