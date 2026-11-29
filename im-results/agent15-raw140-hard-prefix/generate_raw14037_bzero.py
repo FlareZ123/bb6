@@ -41,9 +41,9 @@ def derive(limit=3000):
             return str(ex), L, R, body, total
         l0,r0 = fmt(L),fmt(R)
         if sweep:
-            lemma = f'sweep{dr} M37 (S {a}) (S {b}) {k} {n.lean()} {l0} {r0} (by rfl)'
+            lemma = f'sweep{dr} M37 {q} (S {a}) (S {b}) {k} {n.lean()} {l0} {r0} (by rfl)'
         else:
-            lemma = f'step{dr} M37 {r} {str(bool(z)).lower()} (S {a}) (S {b}) {k} {l0} {r0} (by rfl)'
+            lemma = f'step{dr} M37 {q} {r} {str(bool(z)).lower()} (S {a}) (S {b}) {k} {l0} {r0} (by rfl)'
         q,d = r,z
         push(L if z else R,b,n)
         record(pre,n*k,lemma)
