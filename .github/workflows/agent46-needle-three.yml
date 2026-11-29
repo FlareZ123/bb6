@@ -54,6 +54,12 @@ jobs:
           # Compose the all-r exclusion with the complete original-source inverse.
           cp "$GITHUB_WORKSPACE/im-results/agent46-needle-midstrip/CancellationMidBandSource.lean" .
           lake env lean -o .lake/build/lib/lean/CancellationMidBandSource.olean CancellationMidBandSource.lean
+          # Formalize and source-lift the offset-one second-parent exclusion.
+          base="$GITHUB_WORKSPACE/im-results/agent46-needle-two-step"
+          cp "$base/OffsetOneSecondParentArithmetic.lean" .
+          lake env lean -o .lake/build/lib/lean/OffsetOneSecondParentArithmetic.olean OffsetOneSecondParentArithmetic.lean
+          cp "$base/OffsetOneSecondParentSource.lean" .
+          lake env lean OffsetOneSecondParentSource.lean
           cp "$GITHUB_WORKSPACE/im-results/agent47-needle-cancellation-parent4/NeedleCancelMod35.lean" .
           lake env lean -o .lake/build/lib/lean/NeedleCancelMod35.olean NeedleCancelMod35.lean
           cp "$GITHUB_WORKSPACE/im-results/agent47-needle-cancellation-parent4/NeedleCancellationFour.lean" .
