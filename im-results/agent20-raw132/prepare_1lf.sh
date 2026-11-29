@@ -150,7 +150,8 @@ fi
 
 export LEAN_PATH="$ROOT/proof1LF:$WORK:$TOOL_DIR:$TOOL_DIR/deps:$TOOL_DIR/packed:$RAW133_DIR:$DEPS_DIR:$PACKED_DIR:$ROOT:$REPO/im-results/agent13-coverage:$REPO/im-results/agent1-multiparent-cut"
 echo "== axiom-audit exact child theorem =="
-lean -o "$WORK/Raw132RFLELF.olean" "$ROOT/Raw132RFLELF.lean" 2>&1 | tee "$WORK/Raw132RFLELF.axioms.log"
+cd "$ROOT"
+lean -o "$WORK/Raw132RFLELF.olean" Raw132RFLELF.lean 2>&1 | tee "$WORK/Raw132RFLELF.axioms.log"
 python3 - "$WORK/Raw132RFLELF.axioms.log" <<'PY'
 import re, sys
 log = open(sys.argv[1]).read()
@@ -164,7 +165,7 @@ if bad:
     raise SystemExit(f"{name} uses unapproved axioms: {sorted(bad)}")
 if "sorryAx" in log or "native_decide" in log:
     raise SystemExit("unapproved trust dependency in source-check log")
-if "Cover (WeightedBound 3000)" not in log:
+if "WeightedBound 3000 m" not in log:
     raise SystemExit("missing the exact weighted-bound-3000 Cover type")
 print(f"PASS: {name}, axioms={sorted(axioms)}")
 PY

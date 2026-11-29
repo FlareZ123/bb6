@@ -43,7 +43,7 @@ export LEAN="$(command -v lean)"
 python emit_packed_general.py --tsv "$tag.tsv" --tables "$tag-input.txt" --ngram "$tag.ngram" --run "$tag.run" --move ALL --out proof --prefix "$prefix" --bound 3000 --chunk 1200
 python build132.py proof 4 | tee build.log
 export LEAN_PATH="$WORK/proof:$depsdir:$packdir"
-lean -o "$WORK/$prefix.olean" "$ROOT/$prefix.lean" 2>&1 | tee root.log
+(cd "$ROOT"; lean -o "$WORK/$prefix.olean" "$prefix.lean") 2>&1 | tee root.log
 python - "$prefix" <<'PY'
 import re,sys
 name=f'BB6.Agent20{sys.argv[1]}.exact_cover'

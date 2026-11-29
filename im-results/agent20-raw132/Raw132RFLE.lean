@@ -20,9 +20,9 @@ theorem p_nohalt : weightedTNFNoAssignedHalt p := RF.next_nohalt _
 
 def kids : Move → Cut := byCutMove [
   FirstCut.ray 0 8 0, FirstCut.ray 1 7 1, FirstCut.ray 2 6 2, FirstCut.ray 3 5 3, FirstCut.ray 4 4 4,
-  .bounded BB6.Agent20Raw132RFLELA.parent 3000 BB6.Agent20Raw132RFLELA.cover,
-  FirstCut.ray 0 8 0, FirstCut.ray 1 7 1, FirstCut.ray 2 6 2, FirstCut.ray 3 5 3, FirstCut.ray 4 4 4, FirstCut.ray 6 3 4,
   .unresolved,
+  FirstCut.ray 0 8 0, FirstCut.ray 1 7 1, FirstCut.ray 2 6 2, FirstCut.ray 3 5 3, FirstCut.ray 4 4 4, FirstCut.ray 6 3 4,
+  .bounded BB6.Agent20Raw132RFLELA.parent 3000 BB6.Agent20Raw132RFLELA.cover,
   .bounded BB6.Agent20Raw132RFLELB.parent 3000 BB6.Agent20Raw132RFLELB.cover,
   .bounded BB6.Agent20Raw132RFLELC.parent 3000 BB6.Agent20Raw132RFLELC.cover,
   .bounded BB6.Agent20Raw132RFLELD.parent 3000 BB6.Agent20Raw132RFLELD.cover,

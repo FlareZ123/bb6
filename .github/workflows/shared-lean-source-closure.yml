@@ -331,6 +331,7 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "raw132-branch" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent20-raw132/Raw132RFLC.lean) test -s im-results/agent20-raw132/prepare_branch.sh ;;
+              im-results/agent20-raw132/Raw132RecoveredPair.lean) test -s im-results/agent20-raw132/recover_pair.sh ;;
               im-results/agent47-raw132-rfla/Raw132RFLA.lean) test -s im-results/agent47-raw132-rfla/prepare_rfla.sh ;;
               im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) test -s im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
               im-results/agent2-raw132/Raw132LDLC.lean) test -s im-results/agent2-raw132/prepare_ldlc.sh ;;
@@ -835,6 +836,7 @@ jobs:
         if: ${{ inputs.preparation_profile == 'raw132-branch' }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           case "$PROOF_ROOT" in
@@ -843,6 +845,7 @@ jobs:
             im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) bash im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
             im-results/agent47-raw132-rfld/Raw132RFLD.lean) bash im-results/agent47-raw132-rfld/prepare_rfld.sh ;;
             im-results/agent47-raw132-rflb/Raw132RFLB.lean) bash im-results/agent47-raw132-rf-common/prepare_branch.sh im-results/agent47-raw132-rflb ;;
+            im-results/agent20-raw132/Raw132RecoveredPair.lean) bash im-results/agent20-raw132/recover_pair.sh ;;
             *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
           esac
       - name: Compile exact transitive Lean source, reject compiler errors
@@ -1318,6 +1321,7 @@ jobs:
             ${{ runner.temp }}/raw132-rfle-1la/
             ${{ runner.temp }}/raw132-rfle-1lf/
             ${{ runner.temp }}/raw132-branch/
+            ${{ runner.temp }}/raw132-pair-recover/
             im-results/agent20-raw132/proof1LA/
             im-results/agent20-raw132/proof1LF/
             im-results/agent12-raw46/Raw46RootAfter1LB.lean
