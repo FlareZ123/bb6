@@ -42,7 +42,7 @@ elif [[ "$label" == OneLBZeroLD ]]; then
 EOF
 fi
 cut -d' ' -f1 extra-child.manifest | sort > expected-final
-sort "$prefix.final" > actual-final
+awk '{print $2}' "$prefix.final" | sort > actual-final
 diff -u expected-final actual-final
 python3 extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra-child.manifest
 python3 build_dag.py proof "${JOBS:-2}"
