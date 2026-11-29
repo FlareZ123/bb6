@@ -99,6 +99,7 @@ def merge(receipts, out):
             obj = safe_path(path.parent, e["olean_path"])
             assert sha(src) == e["source_sha256"], (label, module, "source")
             assert sha(obj) == e["olean_sha256"], (label, module, "object")
+            assert lc.parse_imports(src) == e["project_imports"], (label, module, "imports")
             if module in entries:
                 assert entries[module]["module_identity_sha256"] == e["module_identity_sha256"], (
                     "incompatible shared module", label, module)
@@ -109,6 +110,7 @@ def merge(receipts, out):
                 os.link(a, b)
         assert expected in own
         print(label, "verified union modules:", len(entries), flush=True)
+        shutil.rmtree(receipt)
     for module, e in entries.items():
         deps = [{"module": d, "identity":
                  f"standard:{base['lean_version']}:{d}" if lc.is_standard(d)
@@ -131,44 +133,58 @@ def main():
     assert set(runs) == set(HEAVY), runs
     work.mkdir(parents=True, exist_ok=False)
     inputs = work / "inputs"
-    receipts = []
     provenance = []
-    for move in HEAVY:
-        label = f"raw54-onerd-choice-{move}"
-        dst = inputs / str(move)
-        meta, art = download(runs[move], label, dst, f"branch ({move})")
-        receipts.append((label, dst, meta, f"Raw54ChoiceBranch{move:02d}"))
-        provenance.append({"run": runs[move], "artifact": art["id"], "digest": art.get("digest"),
-                           "head_sha": meta["head_sha"], "move": move})
-    label = "raw54-onerd-closed-residual"
-    dst = inputs / "residual"
-    meta, art = download(RESIDUAL_RUN, label, dst, artifact_id=RESIDUAL_ART)
-    receipts.append((label, dst, meta, "Raw54ResidualLedger"))
-    provenance.append({"run": RESIDUAL_RUN, "artifact": art["id"], "digest": art.get("digest"),
-                       "head_sha": meta["head_sha"], "move": None})
+    def receipts():
+        for move in HEAVY:
+            label = f"raw54-onerd-choice-{move}"
+            dst = inputs / str(move)
+            meta, art = download(runs[move], label, dst, f"branch ({move})")
+            provenance.append({"run": runs[move], "artifact": art["id"], "digest": art.get("digest"),
+                               "head_sha": meta["head_sha"], "move": move})
+            yield label, dst, meta, f"Raw54ChoiceBranch{move:02d}"
+        label = "raw54-onerd-closed-residual"
+        dst = inputs / "residual"
+        meta, art = download(RESIDUAL_RUN, label, dst, artifact_id=RESIDUAL_ART)
+        provenance.append({"run": RESIDUAL_RUN, "artifact": art["id"], "digest": art.get("digest"),
+                           "head_sha": meta["head_sha"], "move": None})
+        yield label, dst, meta, "Raw54ResidualLedger"
+    # Assemble incrementally: the full branch downloads need not coexist on disk.
+    merged = work / "compiled"
+    union = merge(receipts(), merged)
     provenance_file = work / "accepted-inputs.json"
     provenance_file.write_text(json.dumps(provenance, indent=2) + "\n")
-    merged = work / "merged"
-    merge(receipts, merged)
-    # Hardlinks retain the accepted files while freeing the redundant downloads.
     shutil.rmtree(inputs)
     generated = work / "generated"
     emit(tree, bank, generated)
+    assert subprocess.check_output(["lean", "--version"], text=True).strip() == union["lean_version"]
+    prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+    assert sha(prefix / "bin" / "lean") == union["lean_binary"]["sha256"]
+    # New root modules are the only compilation targets. Verified immutable
+    # source/object pairs are already in the exact module-relative layout.
+    for src in (HERE / "Raw54SortedSubset.lean", generated / "Raw54ChoiceRoot.lean",
+                generated / "Raw54ChoiceRootClosed.lean"):
+        target = merged / src.name
+        assert not target.exists(), target
+        shutil.copy2(src, target)
+        subprocess.run(["lean", "-o", target.with_suffix(".olean").name, target.name],
+                       cwd=merged, env={**os.environ, "LEAN_PATH": str(merged)}, check=True)
     for src in merged.rglob("*.lean"):
         module = ".".join(src.relative_to(merged).with_suffix("").parts)
         lc.OVERRIDES[module] = str(src)
-    out = work / "compiled"
     lc.compile_closure(
-        roots=[generated / "Raw54ChoiceRootClosed.lean"], workdir=out,
-        jobs=2, lean="lean", extra_source_roots=[merged, generated],
-        manifest_path=out / "manifest.json",
+        roots=[merged / "Raw54ChoiceRootClosed.lean"], workdir=merged,
+        jobs=1, lean="lean", extra_source_roots=[merged],
+        manifest_path=merged / "manifest.json", manifest_only=True, artifact_dir=merged,
         label="Raw54 complete E1=1RD child",
         provenance_inputs=[tree, bank, HERE / "Raw54ChoiceRootGen.py", Path(__file__), provenance_file],
         theorem="BB6.Agent8Raw54.ChoiceRootClosed.cover",
         parent_table="1RB---_1RC---_0RD---_1LD0LE_---1RD_------", weighted_bound=100000,
         artifact_name="raw54-onerd-choice-closed",
-        precompiled_manifest_path=merged / "manifest.json", precompiled_dir=merged,
     )
+    manifest_path = merged / "manifest.json"
+    final = json.loads(manifest_path.read_text())
+    final["source_revisions"] = sorted(set(final["source_revisions"]) | set(union["source_revisions"]))
+    manifest_path.write_text(json.dumps(final, indent=2, sort_keys=True) + "\n")
 
 if __name__ == "__main__":
     main()
