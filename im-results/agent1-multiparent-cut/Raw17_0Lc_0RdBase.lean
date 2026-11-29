@@ -1,4 +1,5 @@
 import Raw17Base
+import Raw17_0Lc_0Rd_1RcFARSourceConsumer
 import Agent46CanonicalCut
 
 set_option maxRecDepth 100000
@@ -6,6 +7,12 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent1Raw17_0Lc_0Rd
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6.Agent46CanonicalCut
+
+theorem raw17_0lc_0rd_1rc_safe :
+    ∀ m, compatible BB6Generated.Raw17_0Lc_0Rd_1RcFAR.sourceTable m → WeightedBound 1000 m := by
+  intro m hm
+  exact weighted_never 1000 m (BB6Generated.Raw17_0Lc_0Rd_1RcFAR.source_never m hm)
+#print axioms raw17_0lc_0rd_1rc_safe
 
 /-- Raw17 with B1=0LC and C1=0RD; the next first query is D0. -/
 def afterB1 : PartialMachine :=

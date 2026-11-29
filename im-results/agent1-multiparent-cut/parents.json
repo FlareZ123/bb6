@@ -207,6 +207,14 @@
     "depth": 3,
     "limit": 1000,
     "bound": 1000,
-    "certified": []
+    "certified": [
+      {
+        "table": "1RB---1RC0LC1LB0RD1RC------------------",
+        "module": "Raw17_0Lc_0Rd_1RcFAR",
+        "runs": 2,
+        "flip": false,
+        "safe": "raw17_0lc_0rd_1rc_safe"
+      }
+    ]
   }
 }
