@@ -217,6 +217,8 @@ jobs:
             --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
             --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
             --provenance-input im-results/agent11-raw56-radix/emit_radix.py \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE22934.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE22923.lean \
             --provenance-input im-results/agent1-raw56/le/Raw56LE22936.lean \
             --provenance-input im-results/agent1-raw56/le/Raw56LE1RCTransfer.lean \
             --provenance-input im-results/agent1-raw56/le/motif_quotient.py \
@@ -226,6 +228,8 @@ jobs:
             --provenance-input im-results/agent32-raw59/emit_rungram.py \
             /tmp/raw56-le1rc/1RCgen/Raw56LE1RCPartialFrontier.lean 2>&1 | tee /tmp/raw56-le1rc-compile.log
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rc-compile.log \
+            --require BB6.Agent11Raw56.LE22934.never \
+            --require BB6.Agent11Raw56.LE22923.never \
             --require BB6.Agent11Raw56.LE22936.never \
             --require BB6.Agent11Raw56.LE22926.never \
             --require BB6.Agent11Raw56.LE1RCPartial.sound \
