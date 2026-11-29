@@ -2822,5 +2822,36 @@
     "extra_far_phase_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw133_0re_1lc": {
+    "table": "1RB---1RC---0RD---1LE---0RE1LC------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 7,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [
+      {
+        "table": "1RB---1RC0RF0RD1LD1LE1LA0RE1LC0LD0RF",
+        "module": "Raw133LeftOdoRE",
+        "kind": "static",
+        "import_module": "Raw133LeftOdoRE",
+        "safe": "BB6Generated.Raw133LeftOdoRE.safe"
+      },
+      {
+        "table": "1RB0RF1RC0LB0RD1LA1LE1RD0RE1LC---1RA",
+        "module": "Raw133C1GapBridge",
+        "kind": "static",
+        "import_module": "Raw133C1GapBridge",
+        "safe": "BB6Generated.Raw133C1GapBridge.safe"
+      }
+    ],
+    "scan_depth_boundary": true,
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
