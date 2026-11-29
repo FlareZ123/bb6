@@ -710,7 +710,7 @@ jobs:
           W=/tmp/box27-d14v19
           mapfile -t ROOTS < "$W/generated/roots.txt"
           mapfile -t THEOREMS < "$W/generated/theorems.txt"
-          if (('${#ROOTS[@]}' == 0)); then
+          if [ "${#ROOTS[@]}" -eq 0 ]; then
             echo "No finite stack certificate was generated; preserving the diagnostic roster."
             exit 0
           fi
