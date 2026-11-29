@@ -477,10 +477,20 @@ jobs:
           print(json.dumps(roots, indent=2))
           PY
           mkdir -p "$W/newer"
-          for id in 46255451581 46255486154 46255490957 46255495511; do
+          for id in 46255451581 46255486154 46255490957 46255495511 46227514879 46227517978; do
             cp -a "$W/inputs/r$id" "$W/newer/"
           done
-          python tools/merge_lean_closure_manifests.py "$W/newer" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 4
+          if python tools/merge_lean_closure_manifests.py "$W/newer" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 6; then
+            echo "Merged all six accepted D0=12 child closures"
+          else
+            echo "Older child manifests conflict with the current closure; retry with the four recent closures and compile 12/4,12/18 from source"
+            rm -rf "$W/newer" "$W/merged"
+            mkdir -p "$W/newer"
+            for id in 46255451581 46255486154 46255490957 46255495511; do
+              cp -a "$W/inputs/r$id" "$W/newer/"
+            done
+            python tools/merge_lean_closure_manifests.py "$W/newer" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 4
+          fi
       - name: Regenerate the complete 12/2 child from its deterministic six-hole search
         run: |
           set -euo pipefail
