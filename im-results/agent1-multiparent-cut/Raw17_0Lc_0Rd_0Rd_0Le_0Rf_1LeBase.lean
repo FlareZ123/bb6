@@ -41,6 +41,21 @@ theorem child_root (mv : Move) :
   refine_preserves_firstOne parent (5,true) (some mv) (by decide) parent_root
 
 theorem child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (child mv) :=
-  weightedTNFNoAssignedHalt_refine parent (5,true) mv parent_nohalt
+  weightedTNFNoAssignedHalt_refine parent (5,true) mv parent_nohalt 
+
+theorem compatible_quotient_of_compatible (p : PartialMachine) (m : Machine)
+    (hm : compatible p m) : TNFQuotientCompatible p m := by
+  let e : StatePerm := ⟨id,id,fun _ => rfl,fun _ => rfl⟩
+  refine ⟨e,rfl,?_⟩
+  have he : renameTable e m = m := by
+    funext s
+    rcases s with ⟨q,b⟩
+    unfold renameTable
+    change (m (q,b)).map (renameMove e) = m (q,b)
+    cases h : m (q,b) with
+    | none => rfl
+    | some mv => cases mv <;> rfl
+  rw [he]
+  exact hm
 
 end BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le
