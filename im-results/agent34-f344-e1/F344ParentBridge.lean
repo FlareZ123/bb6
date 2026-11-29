@@ -12,6 +12,8 @@ open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent31FourHoleFrontier
 open BB6.Agent31FourHoleRoster
+open BB6.Agent45Raw0FARPaths
+open BB6.Agent47RootZero
 open BB6.Agent39F344RootedGraft
 open BB6.Agent50F344GraftExtension
 open BB6.Agent50TNFPilot
