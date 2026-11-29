@@ -109,6 +109,13 @@ def run_direct(args):
             known_specs[nm]=('Box33D17V16Counters','BB6.Agent13.Box33D17V16Counters',f' {str(b).lower()}')
         known[(8,0,11,24,1,13,17,7,16,20,1,22)]='v16sweep'
         known_specs['v16sweep']=('Box33D17V16Sweep','BB6.Agent13.Box33D17V16Sweep','')
+    if (d,v)==(18,2):
+        for i,(t,mod,qual) in enumerate([
+            ((8,4,11,23,1,13,18,17,2,9,0,7),'Box33D18V2Prefix','BB6.Agent13.Box33D18V2Prefix'),
+            ((8,23,11,20,1,13,18,13,2,4,3,0),'Box33D18V2Block5','BB6.Agent13.Box33D18V2Block5.M1'),
+            ((8,24,11,6,1,13,18,19,2,9,4,0),'Box33D18V2Pump','BB6.Agent13.Box33D18V2Pump.M2'),
+        ]):
+            nm=f'v18v2m{i}';known[t]=nm;known_specs[nm]=(mod,qual,'')
     if (d,v)==(18,16):
         for i,t in enumerate([[8,18,11,7,1,13,18,4,16,22,0,10],[8,20,11,7,1,13,18,4,16,24,0,10],[8,22,11,7,1,13,18,4,16,10,0,18],[8,24,11,7,1,13,18,4,16,10,0,20],[8,7,11,9,1,13,18,22,16,0,4,14],[8,11,11,0,1,13,18,22,16,3,23,19]]):
             nm=f'v18v16m{i}';known[tuple(t)]=nm
