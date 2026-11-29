@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "agent49-raw10-box27"))
 import generate_slice as gs
+from far_phase_descriptors import phase_blocks, PHASE_SPECS
 
 
 def decode(table):
@@ -88,9 +89,14 @@ EXTRA_SPECS = [
 ]
 
 
-def far(row, extra=False):
-    for s in SPECS + (EXTRA_SPECS if extra else []):
-        desc = block_rle(*s[1:]) if s[0] == "block_rle" else getattr(gs,s[0])(*s[1:])
+def far(row, extra=False, phase=False):
+    for s in SPECS + (PHASE_SPECS if phase else []) + (EXTRA_SPECS if extra else []):
+        if s[0] == "block_rle":
+            desc = block_rle(*s[1:])
+        elif s[0] == "phase_blocks":
+            desc = phase_blocks(*s[1:])
+        else:
+            desc = getattr(gs,s[0])(*s[1:])
         cert = gs.learn(row, desc, limit=50000 if extra else 20000)
         if cert is not None:
             return s, cert
@@ -111,7 +117,9 @@ def table_source(name,row):
 def main():
     open_file, out, parent, limit = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], int(sys.argv[4])
     bound = int(sys.argv[5]) if len(sys.argv) > 5 else 1000
-    extra = len(sys.argv) > 6 and sys.argv[6] == "block-rle"
+    mode = sys.argv[6].split(",") if len(sys.argv) > 6 else []
+    extra = "block-rle" in mode
+    phase = "phase-rle" in mode
     generated = out / "generated"
     generated.mkdir(parents=True, exist_ok=True)
     targets, missing, stats = [], [], {"late_state":0,"far":0}
@@ -119,7 +127,7 @@ def main():
     for table in dict.fromkeys(open_file.read_text().split()):
         row = decode(table)
         state = enters(row,limit)
-        result = None if state else far(row, extra)
+        result = None if state else far(row, extra, phase)
         if state is None and result is None:
             missing.append(table)
             continue

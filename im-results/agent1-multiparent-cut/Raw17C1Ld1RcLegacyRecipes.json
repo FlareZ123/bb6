@@ -1,0 +1,54 @@
+[
+  {
+    "table": "1RB0RE1RC0LC1LB1LD1RC1RA1RF------0RD",
+    "module": "Raw17C1LdD0RcBlock0",
+    "width": 2,
+    "cap": 1,
+    "mod": 2,
+    "runs": 1,
+    "flip": false,
+    "left_mode": "runs",
+    "auto_bridge": true,
+    "import_module": "Raw17C1LdD0RcBlock0Consumer",
+    "safe": "BB6Generated.Raw17C1LdD0RcBlock0.safe"
+  },
+  {
+    "table": "1RB0RE1RC0LC1LB1LD1RC1RA1RF------0RB",
+    "module": "Raw17C1LdD0RcBlock1",
+    "width": 2,
+    "cap": 1,
+    "mod": 2,
+    "runs": 1,
+    "flip": false,
+    "left_mode": "runs",
+    "auto_bridge": true,
+    "import_module": "Raw17C1LdD0RcBlock1Consumer",
+    "safe": "BB6Generated.Raw17C1LdD0RcBlock1.safe"
+  },
+  {
+    "table": "1RB---1RC0LC1LB1LD1RC1RE1RF0RE---0RB",
+    "module": "Raw17C1LdD0RcBlock2",
+    "width": 2,
+    "cap": 1,
+    "mod": 2,
+    "runs": 1,
+    "flip": false,
+    "left_mode": "runs",
+    "auto_bridge": true,
+    "import_module": "Raw17C1LdD0RcBlock2Consumer",
+    "safe": "BB6Generated.Raw17C1LdD0RcBlock2.safe"
+  },
+  {
+    "table": "1RB---1RC0LC1LB1LD1RC1RE1RF0RE---0RD",
+    "module": "Raw17C1LdD0RcBlock3",
+    "width": 2,
+    "cap": 1,
+    "mod": 2,
+    "runs": 1,
+    "flip": false,
+    "left_mode": "runs",
+    "auto_bridge": true,
+    "import_module": "Raw17C1LdD0RcBlock3Consumer",
+    "safe": "BB6Generated.Raw17C1LdD0RcBlock3.safe"
+  }
+]

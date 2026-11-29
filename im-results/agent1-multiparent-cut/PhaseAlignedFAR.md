@@ -1,0 +1,7 @@
+# Phase-aligned primitive finite automata
+
+The ordinary two-stack FAR abstraction previously grouped fixed-width blocks from an outermost nonzero anchor. That grouping can lose the phase at the head. The new descriptor stores all head-relative alignments simultaneously: component r (0 <= r < width) retains r top bits and the capped/periodic block runs below them. On a primitive push, the previous component r-1 becomes component r; the previous width-1 component completes a block and updates component 0. The blank descriptor is stable under zero pushes. This is entirely untrusted discovery; the existing primitive TwoSidedAutomata.check and never theorem check the resulting finite inverse-edge certificate, without a macro-source bridge.
+
+Four exact residuals of C1=1LD/D0=1RC, previously needing width-two BlockFAR, all admit symmetric phase_blocks(2,1,1,2) certificates with 28 reachable joint configurations. The other 734 residuals have ordinary FAR witnesses. The new opt-in configuration uses the primitive generator for all 738; the four prior BlockFAR recipes are preserved in Raw17C1Ld1RcLegacyRecipes.json. Complete Cover is claimed only after the source root passes. This change introduces no trusted checker or axiom.
+
+Also enable the established chunked cut emitter for C1=0RD/D0=1LB, whose previous monolithic source run suffered runner shutdown. This is a separate exact six-hole sibling.
