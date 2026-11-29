@@ -537,13 +537,14 @@ jobs:
           pathlib.Path("F412F1OpenManifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           PY
           test -s "$GITHUB_WORKSPACE/$PROOF_ROOT"
-      - name: Generate Agent10 Raw66/70/80/86/87/88/91/92/93/97/98/100/101/102/104 dependencies for F412 closures
+      - name: Generate Agent10 Raw66/68/70/72/80/82/86/87/88/91/92/93/97/98/100/101/102/104 dependencies for F412 closures
         if: ${{ inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-source-closure' }}
         run: |
           set -euo pipefail
           python im-results/agent10-tnf-raw87/generate.py
           python im-results/agent10-tnf-raw91/generate.py
           python im-results/agent10-tnf-multipump/generate.py 66 70 80
+          python im-results/agent10-tnf-multipump/generate.py 68 72 82
           python im-results/agent10-tnf-multipump/generate.py 86 88 92 93 97 98 100 101 102 104
           test -s im-results/agent10-tnf-multipump/Raw66Data.lean
           test -s im-results/agent10-tnf-multipump/Raw70Data.lean
