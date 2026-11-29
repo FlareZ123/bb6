@@ -3,6 +3,12 @@ import hashlib,json,pathlib,re,sys
 root=pathlib.Path(sys.argv[1])
 ids=json.loads(sys.argv[2])
 run=sys.argv[3]
+prior_module=sys.argv[5] if len(sys.argv)>5 else "Raw11Extra24_40_41_52After140"
+prior_ns=sys.argv[6] if len(sys.argv)>6 else "BB6.Agent44Raw11Extra24_40_41_52After140"
+prior_count=int(sys.argv[7]) if len(sys.argv)>7 else 136
+target_ns=sys.argv[8] if len(sys.argv)>8 else "BB6.Agent44Raw11AdditionalAfter136"
+prior_cover=sys.argv[9] if len(sys.argv)>9 else prior_ns+".raw11_cover_from_136"
+assert prior_count>=len(ids)
 route=json.loads(pathlib.Path("im-results/agent47-raw11-adapter/raw11-route.json").read_text())
 assert isinstance(ids,list) and ids and all(type(i) is int and 0<=i<len(route["extra"]) for i in ids)
 assert len(set(ids))==len(ids)
@@ -42,22 +48,21 @@ for i in ids:
             "  exact (Q0ExhaustiveTree.sameTable_sound he) ▸ hq",
             f"#print axioms match{i}",f"#print axioms member{i}",f"#print axioms cover{i}"]
     proofs.extend(lines)
-prior="BB6.Agent44Raw11Extra24_40_41_52After140"
-source=["import Raw11Extra24_40_41_52After140","import Q0RosterConsume"]
+source=[f"import {prior_module}","import Q0RosterConsume"]
 source+=[f"import Agent5Raw11Extra{i}" for i in ids]
 source+=["set_option maxRecDepth 100000","set_option maxHeartbeats 0",
-         "namespace BB6.Agent44Raw11AdditionalAfter136","open BB6Coverage BB6.Agent13BlankDelay",
+         f"namespace {target_ns}","open BB6Coverage BB6.Agent13BlankDelay",
          "open BB6.Agent47PhaseFrontier (tableCode)",
-         f"def prior : List PartialMachine := {prior}.remaining"]
+         f"def prior : List PartialMachine := {prior_ns}.remaining"]
 source+=proofs
 source+=[f"def closed : List PartialMachine := [{', '.join(names)}]",
          "def remaining : List PartialMachine := Q0RosterConsume.removeCovered prior closed",
-         f"theorem census : (prior.length, remaining.length) = (136,{136-len(ids)}) := by decide +kernel",
+         f"theorem census : (prior.length, remaining.length) = ({prior_count},{prior_count-len(ids)}) := by decide +kernel",
          "theorem nodup : (closed.map tableCode).Nodup := by decide +kernel",
          "theorem cover_from_remaining (B : Nat) (hB : 4663 ≤ B)",
          "    (hRemaining : ∀ p ∈ remaining, ∀ m, compatible p m → WeightedBound B m) :",
          "    Cover (WeightedBound B) BB6.Agent47Raw11Route.parent :=",
-         f"  {prior}.raw11_cover_from_136 B hB",
+         f"  {prior_cover} B hB",
          "    (Q0RosterConsume.consume B prior closed (by",
          "      intro p hp",
          "      simp [closed] at hp"]
@@ -67,6 +72,6 @@ if len(ids)>1:
 else:
     source += ["      subst p",f"      exact cover{ids[0]} B hB"]
 source+=["    ) hRemaining)","#print axioms census","#print axioms nodup","#print axioms cover_from_remaining",
-         "end BB6.Agent44Raw11AdditionalAfter136"]
+         f"end {target_ns}"]
 pathlib.Path(sys.argv[4]).write_text("\n".join(source)+"\n")
-print(f"Generated exact conditional 136→{136-len(ids)} source for accepted roots {ids}")
+print(f"Generated exact conditional {prior_count}→{prior_count-len(ids)} source for accepted roots {ids}")
