@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 CUT = ROOT / "im-results/agent7-raw49/cut.cpp"
-CUT_SHA256 = "88d5dfc4994f8bd203fe3f3def5ea90efda86037"
+CUT_GIT_BLOB_SHA1 = "88d5dfc4994f8bd203fe3f3def5ea90efda86037"
 PARENT = "1RB---_1RC---_0RD---_1LD1LE_---0LE_------"
 OPEN_SHA256 = "aba63f28439c707c3343fd4ff53f66717d5924b88b1aa8012947f6039e0da7ef"
 COUNT = 26493
@@ -22,8 +22,9 @@ IDS = list(range(22923, 22937)) + [23828]
 def main() -> None:
     out = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path("/tmp/raw56-1rf-triage")
     out.mkdir(parents=True, exist_ok=True)
-    got_cut = hashlib.sha256(CUT.read_bytes()).hexdigest()
-    if got_cut != CUT_SHA256:
+    raw_cut = CUT.read_bytes()
+    got_cut = hashlib.sha1(b"blob " + str(len(raw_cut)).encode() + b"\0" + raw_cut).hexdigest()
+    if got_cut != CUT_GIT_BLOB_SHA1:
         raise SystemExit(f"cut.cpp Git blob SHA-1 mismatch: {got_cut}")
     exe = out / "cut"
     subprocess.run(["g++", "-std=c++20", "-O3", str(CUT), "-o", str(exe)], check=True)
@@ -47,7 +48,7 @@ def main() -> None:
         f"- Canonical parent: `{PARENT}`",
         f"- Open rows: {COUNT}",
         f"- Open-list SHA-256: `{digest}`",
-        f"- Pinned cut.cpp SHA-256: `{got_cut}`",
+        f"- Pinned cut.cpp Git blob SHA-1: `{got_cut}`",
         "- Extracted frozen indices: " + ", ".join(map(str, IDS)),
         "",
         "| Frozen index | Exact partial table | B1 slot | E0/E1 slot |",
