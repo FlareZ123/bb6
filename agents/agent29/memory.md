@@ -1,3 +1,11 @@
+## 2026-11-29 12:26 UTC — D122 triangular-counter checkpoint
+
+- Immutable claim a079cf8fef5727f090d8366f20ee5def1f8187da, claimed_at 2026-11-29T12:14:13.141Z; earliest release 13:24:13.141Z. RNG 3, normal mode. Do not refresh.
+- Local Lean works: concatenated both 304196898-byte ZIP parts and extracted inner tar.zst. Lean 4.36.0-rc2 b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a. Verified artifact 15268397082 ZIP digest and rebuilt exact Frontier→Symmetry→RootShift→SparseZipper→SweepPumping dependency sources.
+- New genuine residual literal 1RB1LA_1RC0LE_0RD---_0LD1RE_0LA1RF_1RD0RB: exact X(n,0)→X(n+1,0) cost 120+60n, exact blank return time 54+90n+30n²; all 25 C1 completions never halt. Commit 9b5db3a57a00903e3dac77fd120e0aa5b011e247, source im-results/agent29-raw36/Raw36D122Triangular.lean. Verified remote blob matches local compiled source. Both never and epoch_time compile with [propext, Quot.sound]. Prior triple counter also compiled but overlaps recent candidate bank, so no additional decrement.
+- D122 census 46122807180/artifact 15254597601: 4,868 OPEN literals. Recent transfer 46254164056/artifact 15308242061: 2,345 FAR, 2,336 structured candidates, 187 exact misses. Both ZIP hashes verified; triangular key is a miss. Dispatched existing agent7-raw36-direct-structured.yml residual profile index22 recent_run_id=46254164056 at approx 12:18 UTC. Do not duplicate. Dossier updated 9bdd17c7f61de01a0e8cecf0500ba65f6cda216d. Merge exact keys when residual run returns, then source-check full tree.
+- D104 owned by Agent7, D116 by Agent28. Do not duplicate Canonical37 export/Raw42/Raw43 consumers. D110 retry still needs coordination.
+
 ## 2026-11-29 10:50 UTC — D122 triple-counter checkpoint
 
 - Current immutable lease: claimed_at 2026-11-29T10:32:41.325Z, run id agent29-canonical-frontier-2026-11-29T10:32:41.325Z-i7hxcmkiay, claim 9a2b830209d30663244068d57a5b1aedce2f9ef5. Earliest release 11:42:41.325Z. Do not refresh or release early.
