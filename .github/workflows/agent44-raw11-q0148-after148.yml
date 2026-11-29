@@ -121,6 +121,12 @@ jobs:
               test -n "$ADDITIONAL_BASE_RUN"
               test -n "$ADDITIONAL_EXTRA_RUN"
               test "$ADDITIONAL_EXTRA_IDS" != '[]'
+              test -n "$EXTRA29_RUN"
+              test -n "$EXTRA29_CONSUMER_RUN"
+              test -n "$EXTRA66_RUN"
+              test -n "$EXTRA61_69_RUN"
+              test -n "$EXTRA55_68_77_79_RUN"
+              test -n "$EXTRA24_40_41_52_RUN"
               ;;
             *) echo "unsupported target: $TARGET" >&2; exit 2 ;;
           esac
@@ -153,7 +159,7 @@ jobs:
           path: /tmp/q0148
 
       - name: Download accepted Extra29 complete parent
-        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -163,7 +169,7 @@ jobs:
           path: /tmp/extra29
 
       - name: Download accepted Extra29 148-to-147 consumer
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -173,7 +179,7 @@ jobs:
           path: /tmp/extra29-consumer
 
       - name: Download accepted Extra66 complete parent
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -183,7 +189,7 @@ jobs:
           path: /tmp/extra66
 
       - name: Download accepted Extra61 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -193,7 +199,7 @@ jobs:
           path: /tmp/extra61
 
       - name: Download accepted Extra69 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -203,7 +209,7 @@ jobs:
           path: /tmp/extra69
 
       - name: Download accepted Extra55 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -213,7 +219,7 @@ jobs:
           path: /tmp/extra55
 
       - name: Download accepted Extra68 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -223,7 +229,7 @@ jobs:
           path: /tmp/extra68
 
       - name: Download accepted Extra77 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -233,7 +239,7 @@ jobs:
           path: /tmp/extra77
 
       - name: Download accepted Extra79 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -243,7 +249,7 @@ jobs:
           path: /tmp/extra79
 
       - name: Download accepted Extra24 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -253,7 +259,7 @@ jobs:
           path: /tmp/extra24
 
       - name: Download accepted Extra40 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -263,7 +269,7 @@ jobs:
           path: /tmp/extra40
 
       - name: Download accepted Extra41 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -273,7 +279,7 @@ jobs:
           path: /tmp/extra41
 
       - name: Download accepted Extra52 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140' || inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -302,15 +308,6 @@ jobs:
           name: agent44-raw11-exact-299-to-136-extra24-40-41-52-after140
           path: /tmp/extra24-consumer
 
-      - name: Download accepted 148-to-147 Raw11 predecessor consumer
-        if: inputs.target == 'additional-after124'
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: FlareZ123/bb6
-          run-id: 46232449842
-          name: agent44-raw11-exact-299-to-147-extra29
-          path: /tmp/extra29-consumer
 
       - uses: actions/download-artifact@v4
         with:
@@ -412,6 +409,18 @@ jobs:
             test -n "$(find /tmp/additional-base -name Raw11AdditionalAfter136.olean -print -quit)"
             test -n "$(find /tmp/extra24-consumer -name Raw11Extra24_40_41_52After140.olean -print -quit)"
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
+            test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
+            test -n "$(find /tmp/extra66 -name Agent5Raw11Extra66.olean -print -quit)"
+            test -n "$(find /tmp/extra61 -name Agent5Raw11Extra61.olean -print -quit)"
+            test -n "$(find /tmp/extra69 -name Agent5Raw11Extra69.olean -print -quit)"
+            test -n "$(find /tmp/extra55 -name Agent5Raw11Extra55.olean -print -quit)"
+            test -n "$(find /tmp/extra68 -name Agent5Raw11Extra68.olean -print -quit)"
+            test -n "$(find /tmp/extra77 -name Agent5Raw11Extra77.olean -print -quit)"
+            test -n "$(find /tmp/extra79 -name Agent5Raw11Extra79.olean -print -quit)"
+            test -n "$(find /tmp/extra24 -name Agent5Raw11Extra24.olean -print -quit)"
+            test -n "$(find /tmp/extra40 -name Agent5Raw11Extra40.olean -print -quit)"
+            test -n "$(find /tmp/extra41 -name Agent5Raw11Extra41.olean -print -quit)"
+            test -n "$(find /tmp/extra52 -name Agent5Raw11Extra52.olean -print -quit)"
           else
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
