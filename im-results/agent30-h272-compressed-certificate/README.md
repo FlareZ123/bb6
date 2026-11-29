@@ -1,6 +1,6 @@
-# H272: independently checked compressed final stretch
+# H272: independently checked compressed initial prefix and final stretch
 
-**Status:** concrete endpoint-to-endpoint reachability, not blank-to-halt. Uses Agent33's arithmetic map and affine word checker. No new global Cover or machine decision.
+**Status:** two concrete endpoint-to-endpoint reachability theorems, not a complete blank-to-halt proof. Uses Agent33's arithmetic map and affine word checker. No new global Cover or machine decision.
 
 The pinned upstream [final_stretch_J.sh](https://github.com/Yeyito777/bbchallenge-discoveries/blob/3b96086164e96262122e230006869938cc01b294/bb6-holdout/bb6-orbit/certs/final_stretch_J.sh) proposes merged reset state (22,2166395068749415480946728222). The exact Lean theorem `H272FinalStretch.checkedPath` proves `Rch (22,2166395068749415480946728222) (1083197534374707740536733690,1083197534374707740536733693)`. This is the actual published final stretch, not an invented test point. Its proof does not assume the upstream orbit result. Its start still needs to be reached from (6,1).
 
@@ -13,4 +13,18 @@ Reproduce: copy those two Agent33 files and the Lean sources here to one directo
 
 **Numeric checker:** H272PointRLE uses the actual aStep projection for non-D single-point moves; H272EndpointRLE evaluates branch tests and transformations numerically at two endpoints, proving interval soundness by affine interpolation and congruence preservation. H272NumericRoute combines these with the same RLE block format. All three soundness modules compiled locally with standard axioms only. On the first 1000 blocks of the published initial prefix, checker time decreased from 23.14s (flat RLE) to 15.57s (numeric). The generator now discards small-state repeat candidates whose affine slope fails to return rather than aborting; optional batch, part and checker arguments follow the output directory. The existing terminal defaults are unchanged.
 
-**Next decision edge:** use the same checker to certify a genuinely linked ordinary stretch from the initial orbit, then optimize region reuse and source-boundary intake. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
+## Checked initial prefix
+
+The upstream [RESULT.md](https://github.com/Yeyito777/bbchallenge-discoveries/blob/3b96086164e96262122e230006869938cc01b294/bb6-holdout/bb6-orbit/RESULT.md) prefix gate is independently kernel-checked here: H272InitialPrefix.checkedPath : Rch (6,1) (6,6440847205). The generator produces 24,166 RLE blocks and 1,780,810,218 macro applications (generator accounting, not a certified exact count). All 25 source modules and their final composition were compiled with Lean 4.36.0-rc2 and only standard axioms. Peak compiler RSS approximately 1.3GB per job. For compact storage, deterministic generation recipe and all 26 checked Git blob hashes are supplied; the bulky generated prefix part files are not checked into Git. The committed generator independently reproduced every local blob hash.
+
+Reproduce in the same dependency directory:
+```sh
+node generate.mjs 6 1 6 6440847205 H272InitialPrefix . 50 1000 H272NumericRoute
+while read -r hash file; do test "$(git hash-object "$file")" = "$hash" || exit 1; done < initial-prefix.blob-hashes
+for f in H272PointRLE H272EndpointRLE H272NumericRoute; do lean -o "$f.olean" "$f.lean" || exit 1; done
+for i in $(seq 0 24); do lean -o "H272InitialPrefix$i.olean" "H272InitialPrefix$i.lean" || exit 1; done
+lean H272InitialPrefix.lean
+```
+The theorem uses kernel reduction, not native_decide. The prefix and final stretch are disjoint: the route from (6,6440847205) to (22,2166395068749415480946728222) remains unproved in Lean.
+
+**Next decision edge:** optimize region reuse and source-boundary intake for the intervening orbit, not further disconnected finite scans. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
