@@ -130,13 +130,14 @@ function word(w){
  return !rest.length?`.lit ${bits(pre)}`:`.periodic ${bits(pre)} ${bits(rest[0].g)} (${word(rest.slice(1))})`;
 }
 function pump(c){
- const [entry,q,l,r,actions,a,b]=c;
+ const [entry,q,l,r,actions,constant,coefficient]=c;
  return `⟨${entry},⟨${q},${word(l)},${word(r)}⟩,1,(${actions.map(op=>{
  if(typeof op==="number")return `List.replicate ${op} .step`;
- const [side,lp,rp,I,O,L,R,k]=op;
+ const [side,sourcePre,destPre,I,O,sourceTail,destTail,k]=op;
+ const [lp,rp,L,R]=side==="L"?[sourcePre,destPre,sourceTail,destTail]:[destPre,sourcePre,destTail,sourceTail];
  assert(Number.isSafeInteger(k)&&k>0&&Array.isArray(L)&&Array.isArray(R), "invalid sweep witness tuple");
  return `[.${side==="L"?"left":"right"} ${bits(lp)} ${bits(rp)} ${bits(I)} ${bits(O)} (${word(L)}) (${word(R)}) ${k}]`;
- }).join(" ++ ")}),${a},${b}⟩`;
+ }).join(" ++ ")}),${coefficient},${constant}⟩`;
 }
 const arr=JSON.stringify,slot=s=>`(${s>>1},${!!(s&1)})`,base=c=>`.leaf (.base (${c}))`;
 function emit([k,...a]){
