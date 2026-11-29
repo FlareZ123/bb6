@@ -1,4 +1,14 @@
-# F344 frontier-aligned 4-cell block model (intermediate)
+# F344 frontier-aligned block model and certified nonhalting
+
+## Accepted result — 2026-11-29 17:44 UTC
+
+**F344 is now source-accepted nonhalting from the blank tape for every completion.** The authentic blank-to-pump composition is `BB6.Agent50F344Finite.f344_never` in [run 46278363408](https://github.com/FlareZ123/bb6/actions/runs/46278363408), artifact 15317271529, head `6746b51934d9ce1d882063fb88039b793501dbf2`. The conditional C1/B1 ancestor certificates passed [run 46278284442](https://github.com/FlareZ123/bb6/actions/runs/46278284442).
+
+The unconditional exact-table join is [F344DeepJoin.lean](F344DeepJoin.lean), commit `bf10a6a162f699718953760d4fb29d7e0d5b7dae`, source-accepted in [run 46286422278](https://github.com/FlareZ123/bb6/actions/runs/46286422278). Its theorem `BB6.Agent50F344DeepJoin.p7_bound` covers every completion of `1RB0RC_0LA---_1LD---_1LE---_1RF0LB_1RA0RF` with weighted bound 7014 (25³ = 15,625 literal completions). Artifact `f344-unconditional-deep-parent`, ID 15320124618, SHA256 `79b91d492063ad47a7937f8300217e651f9bcaa64ad0678ca5f8edbf573123b6`.
+
+The current obstacle is upstream coverage of the larger Raw0 frontier, not F344 itself. Agent34's parent join and Agent39's rooted integration are separate proof gates. New disjoint F1 sibling work is in [agent50-f344-f1-onele](../agent50-f344-f1-onele/) and [agent50-f344-f1-siblings](../agent50-f344-f1-siblings/). No global Canonical37 decrement is claimed here.
+
+The remaining sections are the historical development record; pre-acceptance statements about pending source checks describe their dates, and are superseded by this status.
 
 F344 is the one-hole partial machine
 
@@ -22,7 +32,7 @@ Pad three blank bits at the far-left end, then group this list into 4-bit blocks
 
 ## Translated pump candidate after four exceptional phases
 
-[MultiPhasePump.md](MultiPhasePump.md) gives a decisive finite certificate candidate: four accelerated exceptional returns, then a translating pump at computed blank-start step **421813365308294461**, period **22213032**, displacement **1540 cells rightward**. The same 156-bit local window recurs, and every primitive step in the period stays at or above its protected left boundary. The local pump is independently verified by `pump_verify.cpp`, so determinism proves indefinite repetition for any configuration satisfying its local predicate. The remaining obligation is to source-certify the finite trajectory from blank to this predicate; do not claim a global Canonical38 decrement yet.
+[MultiPhasePump.md](MultiPhasePump.md) gives a decisive finite certificate candidate: four accelerated exceptional returns, then a translating pump at computed blank-start step **421813365308294461**, period **22213032**, displacement **1540 cells rightward**. The same 156-bit local window recurs, and every primitive step in the period stays at or above its protected left boundary. The local pump is independently verified by `pump_verify.cpp`, so determinism proves indefinite repetition for any configuration satisfying its local predicate. That finite trajectory has since been source-certified (see accepted result above); a global residual decrement requires additional coverage.
 
 [SuffixAcceleration.md](SuffixAcceleration.md) derives the regular-segment accelerator. The first exceptional G return occurs at call 23572119538, not an all-time successful suffix orbit. The complete four-phase chain (including a shifted mode B controller) is reproduced by `multi_phase.py`. The n=10 initial frontier was independently replayed from blank at step 251499091 with `anchor_verify.cpp`. All three interphase bridges and the final pump replay are finite direct checks; the large prefix steps use conditional algebraic identities.
 
@@ -118,11 +128,11 @@ F344 is an exact completion of canonical FAR child **id 2** in the root-sibling 
 
 Thus any valid FAR certificate for child id 2 covers F344 and all its completions. The unified FAR7 run is [46210311759](https://github.com/FlareZ123/bb6/actions/runs/46210311759). This is a table-inclusion fact, not a certificate or nonhalting proof.
 
-## Proof objective and limits
+## Historical proof objective and limits (before acceptance)
 
 The old five-snapshot and all-time G-return invariant targets are superseded by the finite four-phase certificate and local translated pump. The useful next work is to source-certify the accelerated finite path (block-step soundness, conditional P/Q/R and segment identities, exact finite G batch certificate, mode B trace, anchor and bridges) and integrate the local pump in the repository's original-machine semantics. The local pump proof is unconditional for its window predicate; the blank-to-predicate path is currently paper-level mathematics plus executable checks, not a Lean-kernel-accepted theorem. BB(6) remains open.
 
-## Current source-certificate pipeline (2026-11-29)
+## Historical source-certificate pipeline (2026-11-29, before acceptance)
 
 The evidence levels below are deliberately separated. A successful C++ replay is not a Lean theorem, and a Lean theorem about a local pump is not a blank-start nonhalting proof.
 
