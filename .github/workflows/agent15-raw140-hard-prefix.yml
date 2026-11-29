@@ -18,6 +18,8 @@ on:
           - b2222-counter
           - third-front
           - d231-feedback
+          - g542-return
+          - bexception-return
 permissions:
   contents: read
 jobs:
@@ -79,7 +81,7 @@ jobs:
               ns=Raw14037ATailBridge
               names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
               ;;
-            symbolic-deep|second-return|g55-bridge|b2222-counter|third-front|d231-feedback)
+            symbolic-deep|second-return|g55-bridge|b2222-counter|third-front|d231-feedback|g542-return|bexception-return)
               node "$generator_dir/generate_raw140_double.js"
               node "$generator_dir/generate_raw140_42_counter.js"
               node "$generator_dir/generate_raw140_er_suffix.js"
@@ -109,6 +111,16 @@ jobs:
                 root="$source_dir/Raw14037D231Return.lean"
                 ns=Raw14037D231Return
                 names=(onesToBR dlToAR firstRound secondRound seed55 front feedback)
+              fi
+              if [ "$TARGET" = g542-return ]; then
+                root="$source_dir/Raw14037G542Return.lean"
+                ns=Raw14037G542Return
+                names=(odd46 odd5 even5 returnOdd46)
+              fi
+              if [ "$TARGET" = bexception-return ]; then
+                root="$source_dir/Raw14037BExceptionReturn.lean"
+                ns=Raw14037BExceptionReturn
+                names=(scanReturn seedThree lastSeven threes fives toH)
               fi
               if [ "$TARGET" = third-front ]; then
                 root="$source_dir/Raw14037ThirdFront.lean"
