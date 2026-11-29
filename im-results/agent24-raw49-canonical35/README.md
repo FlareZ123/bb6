@@ -8,7 +8,7 @@ The accepted local parent theorem is **BB6.Agent7Raw49Complete.cover**:
 \[
 \operatorname{Cover}(\operatorname{WeightedBound}(7014),P_{49}),
 \]
-for parent table \(\texttt{1RB---\_1RC---\_0RD1LE\_1LD1RC\_------\_------}\). Its accepted aggregate is run 46273928926, artifact 15317864175. The full dependency union is described in the [parent result](../../results/2026-11-29-raw49-seven-hole-parent-cover-agent7.md).
+for parent table \(\texttt{1RB---\_1RC---\_0RD---\_1LD1RC\_------\_------}\). Its accepted aggregate is run 46273928926, artifact 15317864175. The full dependency union is described in the [parent result](../../results/2026-11-29-raw49-seven-hole-parent-cover-agent7.md).
 
 The existing planned global path is:
 
