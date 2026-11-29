@@ -44,8 +44,6 @@ theorem alignedBoost (i s : Nat) (xs : List Nat) (hs : 2^(i-1) ∣ s) (h : align
     have hhead : 2^(i-1) ∣ x+s := Nat.dvd_add hx hs
     simpa [boost] using hhead
 
-/-- A drain preserves dyadic alignment while the survivor index advances.
-    Its terminal accumulator has the same divisibility as the next position. -/
 theorem drainAligned (i j h : Nat) (us : List Nat)
     (hji : j≤i) (hh : 2^(j-1) ∣ h) (ha : alignedFrom i us) :
     alignedFrom j (drain h us).1 ∧
@@ -81,7 +79,6 @@ theorem drainAligned (i j h : Nat) (us : List Nat)
       rw [hlenEq]
       exact hterm
 
-/-- Two drains, positional boost, and the terminal ghost all preserve alignment. -/
 theorem stepAligned (xs : List Nat) (h : alignedFrom 0 xs) :
     alignedFrom 0 (step xs) := by
   rcases hA : drain 2 xs with ⟨as,A⟩
@@ -106,6 +103,51 @@ theorem stepAligned (xs : List Nat) (h : alignedFrom 0 xs) :
     simpa [alignedFrom, Nat.zero_add] using hghost
   simpa [step,hA,hB] using alignedAppend 0 (boost 1 bs) [2^bs.length+A+B] hboost htail
 
+/-- Positivity of every normalized head value. -/
+def positiveHeadFrom : List Nat → Prop
+  | [] => True
+  | u::us => 0<u ∧ positiveHeadFrom us
+
+theorem drainPositive (h : Nat) (us : List Nat) (hp : positiveHeadFrom us) :
+    positiveHeadFrom (drain h us).1 := by
+  induction us generalizing h with
+  | nil => trivial
+  | cons u us ih =>
+    rcases hp with ⟨hu,ht⟩
+    by_cases hd : u≤h
+    · simpa [drain,hd] using ih (h+u) ht
+    · have hpos : 0<u-h := by omega
+      have htail := ih (2*h) ht
+      simpa [drain,hd] using (show positiveHeadFrom ((u-h)::(drain (2*h) us).1) from ⟨hpos,htail⟩)
+
+theorem boostPositive (s : Nat) (us : List Nat) (hp : positiveHeadFrom us) :
+    positiveHeadFrom (boost s us) := by
+  induction us generalizing s with
+  | nil => trivial
+  | cons u us ih =>
+    rcases hp with ⟨hu,ht⟩
+    exact ⟨by omega,ih (2*s) ht⟩
+
+theorem positiveAppend (xs ys : List Nat) (hx : positiveHeadFrom xs)
+    (hy : positiveHeadFrom ys) : positiveHeadFrom (xs++ys) := by
+  induction xs generalizing ys with
+  | nil => simpa using hy
+  | cons x xs ih =>
+    rcases hx with ⟨h1,h2⟩
+    exact ⟨h1,ih ys h2 hy⟩
+
+theorem stepPositive (us : List Nat) (h : positiveHeadFrom us) :
+    positiveHeadFrom (step us) := by
+  rcases hA : drain 2 us with ⟨as,A⟩
+  rcases hB : drain 2 as with ⟨bs,B⟩
+  have ha : positiveHeadFrom as := by simpa [hA] using drainPositive 2 us h
+  have hb : positiveHeadFrom bs := by simpa [hB] using drainPositive 2 as ha
+  have hboost : positiveHeadFrom (boost 1 bs) := boostPositive 1 bs hb
+  have hpow : 0<2^bs.length := Nat.pow_pos (by decide)
+  have hghost : 0<2^bs.length+A+B := by omega
+  have htail : positiveHeadFrom [2^bs.length+A+B] := ⟨hghost,trivial⟩
+  simpa [step,hA,hB] using positiveAppend (boost 1 bs) [2^bs.length+A+B] hboost htail
+
 /-- Repeated normalized tertiary head evolution. -/
 def iterateStep : Nat → List Nat → List Nat
   | 0, us => us
@@ -117,8 +159,16 @@ theorem iterateStepAligned (n : Nat) (us : List Nat) (h : alignedFrom 0 us) :
   | zero => simpa [iterateStep] using h
   | succ n ih => exact ih (step us) (stepAligned us h)
 
-/-- The P-run obtained by crossing a normalized Q-run `8*u-1` at
-    positional scale `B=2^i`. -/
+theorem iterateStepPositive (n : Nat) (us : List Nat) (h : positiveHeadFrom us) :
+    positiveHeadFrom (iterateStep n us) := by
+  induction n generalizing us with
+  | zero => simpa [iterateStep] using h
+  | succ n ih => exact ih (step us) (stepPositive us h)
+
+theorem initialAligned : alignedFrom 0 [5] := by simp [alignedFrom]
+theorem initialPositive : positiveHeadFrom [5] := by simp [positiveHeadFrom]
+
+/-- The P-run obtained by crossing a normalized Q-run 8*u-1 at positional scale B=2^i. -/
 def secondaryP (i u : Nat) : Nat := 8*u - 2^(i+1)
 
 theorem secondaryP_dvd (i u : Nat) (hu : 2^(i-1) ∣ u) :
@@ -151,7 +201,6 @@ theorem secondaryP_pos_multiple (i u : Nat) (hu : 2^(i-1) ∣ u)
     omega
   exact ⟨l,Nat.pos_of_ne_zero hne,by simpa [Nat.mul_comm] using hl⟩
 
-
 /-- Position-indexed P-runs produced from the normalized head values. -/
 def secondaryPList (i : Nat) : List Nat → List Nat
   | [] => []
@@ -168,7 +217,6 @@ theorem alignedSecondaryP (i : Nat) (us : List Nat) (h : alignedFrom i us) :
   | cons u us ih =>
     rcases h with ⟨hu,ht⟩
     exact ⟨secondaryP_dvd i u hu,ih (i+1) ht⟩
-
 
 def positiveFrom : List Nat → Prop
   | [] => True
@@ -199,11 +247,69 @@ theorem alignedSecondaryP_positiveMultiple (i : Nat) (us : List Nat)
     positiveMultipleFrom i (secondaryPList i us) :=
   divisiblePositiveToMultiple i _ (alignedSecondaryP i us h) hp
 
+theorem secondaryP_positive (i u : Nat) (hu : 2^(i-1) ∣ u) (hp : 0<u) :
+    0 < secondaryP i u := by
+  rcases hu with ⟨k,hk⟩
+  by_cases hi : i=0
+  · subst i
+    simp only [Nat.zero_sub, Nat.pow_zero] at hk
+    have hkpos : 0<k := by rw [hk] at hp; omega
+    have hlt : 2<8*u := by rw [hk]; omega
+    exact Nat.sub_pos_of_lt (by simpa [secondaryP] using hlt)
+  · have hkpos : 0<k := by
+      by_cases hk0 : k=0
+      · have hu0 : u=0 := by simpa [hk0] using hk
+        omega
+      · omega
+    have hpowdiv : 2^(i-1)≤u := by
+      rw [hk]
+      calc
+        2^(i-1) = 2^(i-1)*1 := by omega
+        _ ≤ 2^(i-1)*k := Nat.mul_le_mul_left _ (by omega)
+    have heq : 8*2^(i-1)=2^(i+2) := by
+      calc
+        8*2^(i-1) = 2^3*2^(i-1) := rfl
+        _ = 2^(3+(i-1)) := by rw [←Nat.pow_add]
+        _ = 2^(i+2) := by congr 1; omega
+    have hlt : 2^(i+1)<8*u := by
+      calc
+        2^(i+1)<2^(i+2) := by
+          have hpowpos : 0<2^(i+1) := Nat.pow_pos (by decide)
+          have hEq : 2^(i+2)=2^(i+1)*2 := by rw [Nat.pow_succ]
+          rw [hEq]
+          omega
+        _ = 8*2^(i-1) := heq.symm
+        _ ≤ 8*u := Nat.mul_le_mul_left 8 hpowdiv
+    exact Nat.sub_pos_of_lt hlt
+
+theorem positiveSecondaryPList (i : Nat) (us : List Nat)
+    (ha : alignedFrom i us) (hp : positiveHeadFrom us) :
+    positiveFrom (secondaryPList i us) := by
+  induction us generalizing i with
+  | nil => trivial
+  | cons u us ih =>
+    rcases ha with ⟨hu,ht⟩
+    rcases hp with ⟨hup,htp⟩
+    exact ⟨secondaryP_positive i u hu hup,ih (i+1) ht htp⟩
+
+theorem alignedSecondaryP_positiveMultiple_of_headPositive (i : Nat) (us : List Nat)
+    (ha : alignedFrom i us) (hp : positiveHeadFrom us) :
+    positiveMultipleFrom i (secondaryPList i us) := by
+  exact divisiblePositiveToMultiple i _ (alignedSecondaryP i us ha)
+    (positiveSecondaryPList i us ha hp)
+
+theorem iterateHeadPositiveMultiple (n : Nat) :
+    positiveMultipleFrom 0 (secondaryPList 0 (iterateStep n [5])) := by
+  apply alignedSecondaryP_positiveMultiple_of_headPositive
+  · exact iterateStepAligned n [5] initialAligned
+  · exact iterateStepPositive n [5] initialPositive
+
 #print axioms stepAligned
 #print axioms iterateStepAligned
 #print axioms secondaryP_dvd
 #print axioms secondaryP_pos_multiple
 #print axioms alignedSecondaryP
 #print axioms alignedSecondaryP_positiveMultiple
+#print axioms iterateHeadPositiveMultiple
 
 end F421TertiaryHead
