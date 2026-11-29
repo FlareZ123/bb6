@@ -228,14 +228,23 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []",
             ]
             (ready_dir / "extra_ready_union.py").write_text("\n".join(extra_ready_stub) + "\n")
-            # Raw112Data and FourHoleData arrive in the authenticated nested
-            # source archive, not as tracked repository files.
+            # Raw112Data arrives in the authenticated nested source archive.
+            # FourHoleData is also present there in this fixture, but the
+            # production exporter must independently include its deterministic
+            # generated producer source when the optional Raw55 branch is off.
             raw112_archive = canonical / "raw112-source-archive"
             raw112_archive.mkdir(parents=True)
-            for module in ("Raw112Data", "FourHoleData"):
-                (raw112_archive / (module + ".lean")).write_text(
-                    f"theorem {module} : True := True.intro\n"
-                )
+            (raw112_archive / "Raw112Data.lean").write_text(
+                "theorem Raw112Data : True := True.intro\n"
+            )
+            (raw112_archive / "FourHoleData.lean").write_text(
+                "theorem FourHoleData : True := True.intro\n"
+            )
+            tnf_source_root = repo / "im-results/agent31-three-hole-tnf"
+            tnf_source_root.mkdir(parents=True, exist_ok=True)
+            (tnf_source_root / "FourHoleData.lean").write_text(
+                "theorem FourHoleData : True := True.intro\n"
+            )
 
             # Tracked theorem root and real generated bridge sources.
             root_source = repo / exporter.ROOT_SOURCE
