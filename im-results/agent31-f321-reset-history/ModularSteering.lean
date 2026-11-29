@@ -105,11 +105,11 @@ theorem odd_power_period (m : Nat) (hmpos : 0 < m) (hodd : m % 2 = 1) :
     have hi' : i < m + 1 := by simpa [xs] using hi
     have hj' : j < m + 1 := by simpa [xs] using hj
     have hval : 2 ^ i % m = 2 ^ j % m := by simpa [xs] using heq
-    by_contra hne
-    have hlt : i < j ∨ j < i := by omega
-    rcases hlt with hlt | hlt
-    · exact (hno i j hlt hval).elim
-    · exact (hno j i hlt hval.symm).elim
+    by_cases hij : i < j
+    · exact False.elim (hno i j hij hval)
+    by_cases hji : j < i
+    · exact False.elim (hno j i hji hval.symm)
+    omega
   have hsub : xs ⊆ List.range m := by
     intro a ha
     rcases List.mem_map.mp ha with ⟨i, hi, rfl⟩
@@ -351,11 +351,10 @@ theorem dvd_pow_shift {m r M : Nat} (hr : 0 < r) (hM : 0 < M)
     m ∣ 2 ^ (M * r - 1) - 2 ^ (r - 1) := by
   have hMdecomp : M = (M - 1) + 1 := (Nat.sub_add_cancel (by omega : 1 ≤ M)).symm
   have hexp : M * r - 1 = r * (M - 1) + (r - 1) := by
-    calc
-      M * r - 1 = ((M - 1) + 1) * r - 1 := by rw [hMdecomp]
-      _ = (M - 1) * r + r - 1 := by rw [Nat.add_mul]; simp
-      _ = (M - 1) * r + (r - 1) := by omega
-      _ = r * (M - 1) + (r - 1) := by rw [Nat.mul_comm]
+    conv_lhs => rw [hMdecomp]
+    simp only [Nat.add_mul, Nat.one_mul]
+    rw [Nat.mul_comm (M - 1) r]
+    omega
   obtain ⟨q, hq⟩ := dvd_pow_sub_one hbase (M - 1)
   refine ⟨q * 2 ^ (r - 1), ?_⟩
   calc
@@ -382,9 +381,12 @@ theorem hcoef_from_period {m r q : Nat} (hr : 0 < r)
     exact_mod_cast hNat
   have hbase : 2 ^ r - 1 = m * q := by simpa [hq]
   have hbaseInt : (2 : Int) ^ r - 1 = (m : Int) * (q : Int) := by
-    have hcast : ((2 ^ r : Nat) : Int) - 1 = ((m * q : Nat) : Int) := by
-      exact_mod_cast hbase
-    simpa [Nat.cast_mul] using hcast
+    have hnat : 2 ^ r = m * q + 1 := by omega
+    have hpowInt : (2 : Int) ^ r = (m : Int) * (q : Int) + 1 := by
+      exact_mod_cast hnat
+    calc
+      (2 : Int) ^ r - 1 = ((m : Int) * (q : Int) + 1) - 1 := by rw [hpowInt]
+      _ = (m : Int) * (q : Int) := by omega
   refine ⟨(q : Int), ?_⟩
   rw [hInt]
   exact hbaseInt
@@ -454,7 +456,8 @@ theorem g_word_congr {M m : Nat} (u : Int)
       omega
   rw [heq]
   refine ⟨zCong_refl M (x + 4), ?_⟩
-  simpa [gMap, Int.add_assoc, Int.add_comm, Int.add_left_comm] using hsum
+  change ZCong m (-3 * x + (4 * u * u * v + 12)) (v + (-3 * x + 12))
+  exact hsum
 
 theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
     (hNpos : 0 < N) (p : Pair) :
@@ -465,7 +468,10 @@ theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
           p.2 + 3 * ((N - 1 : Nat) : Int) *
             (-p.1 - 2 * ((N - 1 : Nat) : Int) + 6)) := by
     change iterMap (fun p : Pair => (p.1 + 4, p.2 - 3 * p.1 + 12))
-        (N - 1) p = _
+        (N - 1) p =
+          (p.1 + 4 * ((N - 1 : Nat) : Int),
+            p.2 + 3 * ((N - 1 : Nat) : Int) *
+              (-p.1 - 2 * ((N - 1 : Nat) : Int) + 6))
       exact iter_g_formula (N - 1) p
   rw [hformula]
   rcases p with ⟨x, v⟩
