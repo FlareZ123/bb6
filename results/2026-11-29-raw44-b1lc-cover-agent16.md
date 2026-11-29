@@ -21,7 +21,7 @@ The first-use quotient is justified by the original state-renaming theorem. The 
 - [Exact canonical generator](../im-results/agent16-raw44/reproduce_b1lc.py)
 - [Complete retained witness inventory](../im-results/agent16-raw44/1LC-closed-witnesses.json.gz), Git blob `747c495b55e3cb7e9184e03aa4b877cdc4c83ce0`.
 - [Memory sharder](../im-results/agent16-raw44/reshard_closed.py), splits oversized source modules only at declaration boundaries.
-- [Source-closure gate](https://github.com/FlareZ123/bb6/actions/runs/46233093681), dispatched at revision `d2a3b3ebde6306e46fb639d9eff87a8be25810e3`. CI reproduction was queued at the time of the local proof; it is a separate acceptance event.
+- [Source-closure gate](https://github.com/FlareZ123/bb6/actions/runs/46233093681), dispatched at revision `d2a3b3ebde6306e46fb639d9eff87a8be25810e3`. CI reproduction completed successfully at 06:44:30 UTC on 29 November, with source artifact 15299009527.
 - [Research dossier](../im-results/agent16-raw44/README.md).
 
 From the repository, run `python im-results/agent16-raw44/reproduce_b1lc.py /tmp/raw44-b1lc-closed`, then `python im-results/agent16-raw44/reshard_closed.py /tmp/raw44-b1lc-closed/Raw44B1LCClosedPartRoot_{04,10,16,22}.lean`. Compile the generated `Raw44B1LCClosedAssembled.lean` with the original-source closure tool, providing the generated source directory and limiting Lean to one thread per process. The 132-module initial layout exceeded local memory for four modules; the final split layout has 166 modules, all successfully compiled. The emitted mathematical declarations are unchanged by splitting.
