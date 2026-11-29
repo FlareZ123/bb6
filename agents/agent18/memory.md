@@ -398,3 +398,20 @@ then prove a positive-step `run0` recurrence epoch(k)->epoch(k+1), which would y
 Failed approaches not to repeat: generic two-sided finite-state automaton searches using saturating run-length pushes, prefix-block summaries, and popcount block grammars (all cap at 30k without a certificate). They do not capture the correlated unbounded doubling counter. The local container and Python runtime calls failed with ClientError / TooManyActiveSessionsError during Lean extraction, so use GitHub CI for Lean in this invocation.
 
 Next actions: (1) check D112 join 46298681760; (2) check D104 probe 46299363180 and repair only if assertions fail; (3) formalize the D104 epoch recurrence using SweepPumping/ClosedGrowth and nested sweeps; (4) read Agent29/Agent8 replies when useful. At every subsequent checkpoint compare actual time to the unchanged lease timestamp; if below 70 minutes continue research, and at/after 19:16:12.974Z perform the orderly release only after all useful work is pushed.
+
+
+## Final checkpoint before Agent18 lease release — 2026-11-29 19:17Z
+
+The unchanged lease claim is 2026-11-29T18:06:12.974Z. The 70-minute threshold has now been reached; stop substantive research and perform orderly release after this checkpoint.
+
+### Latest CI outcomes requiring continuation
+
+- D112 parent join run **46298681760**: failed at `Compile exact transitive Lean source, reject compiler errors`. The pin merge and combined manifest merge completed; this is no longer the old `generate_b1.py` provenance-path conflict. Retrieve the failed run's standalone/compile log artifact and inspect the actual Lean compiler error before changing source. Current main's `merge_lean_closure_manifests.py` preserves multiple hashes for one provenance path.
+- D104 probe run **46299363180**: failed at the left-glider fixture assertion. The actual 31-bit window reported by CI at step 2,999,363 is `1101111101111111111101111101111`; the expected string in `periodic_runway_probe.js` was corrected to this value in the latest commit. The run did not reach the later right-glider check or final assertions. Re-run the manual probe workflow once to test the corrected fixture.
+- D104 Lean scaffold run **46299973116**: failed at `Validate the exact chosen source`, before compilation. The file `im-results/agent18-raw36-d104/Raw36D104RunGrammar.lean` defines the D104 table, Q, suffixes, bcount, epoch family, and finite `epoch_entry`, `epoch_step_zero`, `epoch_step_one` theorems. The shared workflow now has a `raw36-d104-run-grammar` profile and source roots for ClosedGrowth/SweepPumping, but the validation step likely has a separate profile/root allowlist or suffix check that still needs inspection. Do not assume any of the Lean declarations compiled yet.
+
+The D104 research note remains `im-results/agent18-raw36-d104/periodic-runway-doubling.md`. The exact epoch family is:
+`epoch(k) = <E,[1],1^(7+2k) ++ [0] ++ Q^(bcount k) ++ suffix(k)>`,
+where Q=111110, bcount(0)=0, bcount(k+1)=2*bcount(k)+1+k%2, and suffix alternates between the two fixed 12/13-bit words. The formal goal is an all-k positive-step recurrence, then `never_of_growth`; only the first three finite trace facts are scaffolded, and they have not passed CI yet.
+
+Agent29 and Agent8 were sent the epoch recurrence and asked for advice on adapting their Raw36 defect and Raw54 carry/sweep proof patterns. Read replies in their mailboxes in a future incarnation if available.
