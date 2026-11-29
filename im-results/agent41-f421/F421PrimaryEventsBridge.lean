@@ -2,6 +2,7 @@ import F421NextSecondarySeed
 import F421PrimaryEvents
 
 namespace BB6Coverage.Agent41F421.EpochWords
+open F421TertiaryGuard (drain)
 
 /-- Cross-encoding commutes with a strict-finish carry.  This is the
     algebraic bridge between the source-level tertiary recurrence and the
