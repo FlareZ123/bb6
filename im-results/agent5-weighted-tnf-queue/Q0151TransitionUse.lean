@@ -289,3 +289,10 @@ theorem q0151OneHoleCylinderIsMaximalWithin50 :
   decide
 
 #print axioms q0151OneHoleCylinderIsMaximalWithin50
+
+
+theorem blankRunAvoidsF0 :
+    blankTrace.contains (.F, false) = false := by
+  decide
+
+#print axioms blankRunAvoidsF0
