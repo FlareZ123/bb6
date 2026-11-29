@@ -9,6 +9,14 @@ open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller BB6.Agent50Hie
 theorem pump_hier_summary : Good table 2048 pumpSummary :=
   BB6.Agent50HierBlock.Pump.bankGood2048 0 pumpSummary (by decide)
 
+/-- Every completion of F344 is nonhalting once its authentic blank
+orbit is source-certified into the translated pump window. -/
+theorem f344_never_of_entry
+    (first : EqExec ⟨0,[],[]⟩ (pumpFamily 1 pumpWindow pumpWord [] 0))
+    (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  never_of_eq_growth (fun k => pumpFamily 1 pumpWindow pumpWord [] k)
+    first (fun k => pump_family_step pump_hier_summary [] k) m hm
+
 theorem padded_period (L : List Bool) :
     run0 table pumpPeriod ⟨1,pumpWindow++L,List.replicate 1895 false⟩ =
       some ⟨1,(pumpWindow++pumpWord)++L,List.replicate 355 false⟩ :=
