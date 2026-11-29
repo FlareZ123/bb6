@@ -41,6 +41,16 @@ on:
         description: Successful Extra66 147-to-146 consumer run ID publishing agent44-raw11-exact-299-to-146-extra66
         required: true
         type: string
+      q0148_proof_revision:
+        description: Expected proof_source_revision in the q0-148 parent manifest
+        required: true
+        default: '8aa64f70a33c32db7f795e9a438545bf8384e4c8'
+        type: string
+      extra66_proof_revision:
+        description: Expected proof_source_revision in the Extra66 parent manifest
+        required: true
+        default: 'd1cf284c3dffc212a4c84940c9d361de8141bd01'
+        type: string
 
 permissions:
   contents: read
@@ -63,11 +73,15 @@ jobs:
           EXTRA29_CONSUMER_RUN: ${{ inputs.extra29_consumer_run }}
           EXTRA66_RUN: ${{ inputs.extra66_run }}
           EXTRA66_CONSUMER_RUN: ${{ inputs.extra66_consumer_run }}
+          Q0148_REVISION: ${{ inputs.q0148_proof_revision }}
+          EXTRA66_REVISION: ${{ inputs.extra66_proof_revision }}
         run: |
           set -euo pipefail
           for value in "$RAW11_148_RUN" "$EXTRA132_RUN" "$EXTRA140_RUN" "$Q0148_RUN" "$EXTRA29_RUN" "$EXTRA29_CONSUMER_RUN" "$EXTRA66_RUN" "$EXTRA66_CONSUMER_RUN"; do
             [[ "$value" =~ ^[0-9]+$ ]]
           done
+          [[ "$Q0148_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$EXTRA66_REVISION" =~ ^[0-9a-f]{40}$ ]]
 
       - name: Install pinned Lean
         run: |
@@ -210,6 +224,8 @@ jobs:
       - name: Recover immutable transitive proof objects
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          Q0148_REVISION: ${{ inputs.q0148_proof_revision }}
+          EXTRA66_REVISION: ${{ inputs.extra66_proof_revision }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra66-consumer
@@ -227,6 +243,31 @@ jobs:
           test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
           test -n "$(find /tmp/extra66 -name Agent5Raw11Extra66.olean -print -quit)"
           test -n "$(find /tmp/extra66-consumer -name Raw11Extra66AfterExtra29.olean -print -quit)"
+          python - <<'PY'
+          import json, os, pathlib
+          checks = [
+              ("q0-148", pathlib.Path("/tmp/q0148"), os.environ["Q0148_REVISION"]),
+              ("Extra66", pathlib.Path("/tmp/extra66"), os.environ["EXTRA66_REVISION"]),
+          ]
+          for label, root, expected in checks:
+              manifests = list(root.rglob("manifest.json"))
+              revisions = []
+              for path in manifests:
+                  data = json.loads(path.read_text())
+                  revision = data.get("proof_source_revision")
+                  if revision:
+                      revisions.append((str(path), revision))
+              if not revisions:
+                  raise SystemExit(f"{label}: no proof_source_revision found in parent artifact manifests")
+              bad = [(path, revision) for path, revision in revisions if revision != expected]
+              if bad:
+                  raise SystemExit(f"{label}: expected {expected}, found {bad}")
+              print(f"{label} source revision verified: {expected} ({len(revisions)} manifests)")
+          PY
+          expected_consumer_sha="$(sha256sum im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean | awk '{print $1}')"
+          consumer_sha_file="$(find /tmp/extra66-consumer -name source-sha256.txt -print -quit)"
+          test -n "$consumer_sha_file"
+          grep -F "$expected_consumer_sha" "$consumer_sha_file"
 
       - name: Kernel-check q0-148 after the accepted Extra66 chain
         run: |
