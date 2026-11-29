@@ -15,7 +15,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "im-results/agent42-raw40-crossing-splice/E0Eight-66.tsv"
 COMMUNITY = ROOT / "im-results/agent19-hard-root-crosswalk/community-canonical37-advisory.json"
 OUTPUT = ROOT / "im-results/agent42-raw40-crossing-splice/E0Eight-66-community-crosswalk.json"
@@ -101,6 +101,9 @@ def main() -> None:
     total_matches = 0
     for index, residual in enumerate(rows, start=1):
         partial = parse_table(residual["table"])
+        unknown_slots = sum(token == "---" for row in partial for token in row)
+        if unknown_slots != 5:
+            raise SystemExit(f"residual {index} is not a five-hole table: {unknown_slots}")
         matches = []
         for literal in literals:
             full = parse_table(literal["table"])
@@ -118,15 +121,19 @@ def main() -> None:
                 "group_id": literal["group_id"],
                 "literal_index": literal["literal_index"],
                 "literal_status": literal["status"],
-                "permutation_witnesses": perms,
+                "permutation_witness_count": len(perms),
+                "permutation_witnesses": perms[:3],
                 "raw_parent_candidates": literal["parent_candidates"],
+                "address_matched_raw_ids": sorted({
+                    candidate["raw"] for candidate in literal["address_matched_candidates"]
+                }),
                 "pending_overlay": literal["pending_overlay"],
-                "address_matched_candidates": literal["address_matched_candidates"],
             })
         output_rows.append({
             "residual_index": index,
             "branch_address": residual["address"],
             "partial_table": residual["table"],
+            "unknown_slots": unknown_slots,
             "matching_literal_count": len(matches),
             "matching_group_ids": sorted({m["group_id"] for m in matches}),
             "matches": matches,
