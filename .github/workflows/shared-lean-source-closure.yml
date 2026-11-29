@@ -329,6 +329,7 @@ jobs:
             case "$PROOF_ROOT" in
               im-results/agent20-raw132/Raw132RFLC.lean) test -s im-results/agent20-raw132/prepare_branch.sh ;;
               im-results/agent47-raw132-rfla/Raw132RFLA.lean) test -s im-results/agent47-raw132-rfla/prepare_rfla.sh ;;
+              im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) test -s im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
               im-results/agent2-raw132/Raw132LDLC.lean) test -s im-results/agent2-raw132/prepare_ldlc.sh ;;
               *) exit 1 ;;
             esac
@@ -831,6 +832,7 @@ jobs:
           case "$PROOF_ROOT" in
             im-results/agent2-raw132/Raw132LDLC.lean) bash im-results/agent2-raw132/prepare_ldlc.sh ;;
             im-results/agent47-raw132-rfla/Raw132RFLA.lean) bash im-results/agent47-raw132-rfla/prepare_rfla.sh ;;
+            im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) bash im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
             *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
           esac
       - name: Compile exact transitive Lean source, reject compiler errors
