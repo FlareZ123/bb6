@@ -64,11 +64,17 @@ D1=0RD cylinder.  The exported theorem uses only `propext`, `Classical.choice`,
 and `Quot.sound`.  This is a conditional frontier theorem rather than a claim that all
 102 grandchildren are already decided.
 
-## Strongest checked frontier: 80 explicit obligations
+## Strongest checked frontier: 77 explicit obligations
 
-Source gate [46276284703](https://github.com/FlareZ123/bb6/actions/runs/46276284703), artifact 15316346937 (SHA-256 b63c1448d4228f15e54705479a82c47b7f996036122257ded71b9adfe63ac3b1), accepted [D1SecondLevel80Closed.lean](D1SecondLevel80Closed.lean), consuming D10 C19 at weighted bound 40000. This leaves 80 conditional Cover obligations for D1=0RD, not a global Canonical37 decrement.
+The source gate [46312917281](https://github.com/FlareZ123/bb6/actions/runs/46312917281), using the pinned join source `563f04f442386a141bf6956ff5fd6fb62d0c6bd0`, succeeded. Artifact **15330817271** (SHA-256 `fdccc900fb3f94c510ad60f735848c20f69be2a2c5bfcdd7be8fa06320ab1aa4`) contains the composition. [D1SecondLevel77Closed.lean](D1SecondLevel77Closed.lean) proves `F.frontier.length = 77` and `cover_of_frontier`: for B ≥ 40000, Covers at B for every exact residual suffice for a Cover of the normalized D1=0RD cylinder. It consumes D19 E0=21,9,16 through exact table equality and weighted-bound monotonicity. This is a local conditional theorem, not a full Raw139 or Canonical37 decrement.
 
-D19 E0=21 already has accepted child proof run 46270132773; [79-join gate 46311279974](https://github.com/FlareZ123/bb6/actions/runs/46311279974) is running. The E0=9 and E0=16 source certification runs 46309768805 and 46309773742 are also running; their prepared [77-join](D1SecondLevel77Closed.lean) is conditional on their successful certification and integration. See [D19 dossier](d19-pipeline/README.md) for the H1142 22-state regular relation, source-level Lean certificate theorem and unresolved invariant.
+| D19 child | Source-accepted child gate | Artifact |
+| --- | --- | --- |
+| E0=21 | [46270132773](https://github.com/FlareZ123/bb6/actions/runs/46270132773) | 15314397246 |
+| E0=9 | [46309768805](https://github.com/FlareZ123/bb6/actions/runs/46309768805) | 15329669297 |
+| E0=16 | [46309773742](https://github.com/FlareZ123/bb6/actions/runs/46309773742) | 15330357033 |
+
+The intermediate 79-join [46311279974](https://github.com/FlareZ123/bb6/actions/runs/46311279974) succeeded. The earlier 80-join [46276284703](https://github.com/FlareZ123/bb6/actions/runs/46276284703), artifact 15316346937, consumed D10 C19. Remaining second-level obligations: D0=2 (11), D0=6 (4), D0=10 (9), D0=16 (12), D0=17 (12), D0=18 (19), D0=19 (10). See the [D19 dossier](d19-pipeline/README.md) for the remaining exact candidates and H1142 return-map programme.
 
 ## Accepted 81-obligation predecessor
 
