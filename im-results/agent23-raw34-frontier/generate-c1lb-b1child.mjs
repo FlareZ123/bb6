@@ -30,27 +30,21 @@ function trace(codes,maxSteps=1200){
  return hist;
 }
 function sideWitness(hist,entryLimit=600,periodLimit=300){
- for(let j=1;j<hist.length;j++){
-  for(let i=Math.max(0,j-periodLimit);i<j&&i<entryLimit;i++){
-   if(hist[i].q!==hist[j].q)continue;
-   const delta=hist[j].h-hist[i].h;
-   const right=delta>0;
-   if(delta===0)continue;
-   const boundary=right?hist[j].h:hist[i].h;
-   let min=hist[i].h,max=hist[i].h;
-   for(let k=i+1;k<=j;k++){
-    min=Math.min(min,hist[k].h);max=Math.max(max,hist[k].h);
+ const max=Math.min(hist.length,entryLimit);
+ for(let entry=0;entry<max;entry++){
+  for(let j=entry+1;j<Math.min(hist.length,entry+periodLimit+1);j++){
+   const a=hist[entry],b=hist[j],delta=b.h-a.h;
+   if(a.q!==b.q)continue;
+   for(const right of [true,false]){
+    if(right?delta<0:delta>0)continue;
+    let boundary=right?Infinity:-Infinity;
+    for(let t=entry;t<j;t++){
+     boundary=right?Math.min(boundary,hist[t].h):Math.max(boundary,hist[t].h);
+    }
+    if([...a.ones].some(x=>(right?x>=boundary:x<=boundary)&&!b.ones.has(x+delta)))continue;
+    if([...b.ones].some(y=>(right?y-delta>=boundary:y-delta<=boundary)&&!a.ones.has(y-delta)))continue;
+    return {entry,period:j-entry,right,boundary};
    }
-   if(right&&min<hist[i].h)continue;
-   if(!right&&max>hist[i].h)continue;
-   const n=right?hist[j].h-boundary:boundary-hist[j].h+1;
-   const lo=right?boundary:hist[j].h,hi=right?hist[j].h:boundary;
-   let diff=0;
-   for(let k=0;k<n;k++){
-    const x=right?lo+k:hi-k;
-    if(hist[i].ones.has(x)!==hist[j].ones.has(x))diff++;
-   }
-   if(diff===0)return {entry:i,period:j-i,right,boundary};
   }
  }
  return null;
