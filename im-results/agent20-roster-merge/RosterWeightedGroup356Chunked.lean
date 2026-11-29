@@ -9,7 +9,7 @@ open BB6.Agent13BlankDelay
 open BB6.CoverageAdapter
 open BB6Coverage
 
-theorem runR_compose (t : SimpleMachine) (a b : Nat) (c : Option RelCfg)
+theorem runR_compose (t : BB6.Coverage.SimpleMachine) (a b : Nat) (c : Option RelCfg)
     (z₁ z₂ : RelCfg)
     (h₁ : runR t a c = some z₁)
     (h₂ : runR t b (some z₁) = some z₂) :
@@ -182,11 +182,22 @@ theorem group356ToRun :
     runR (table group356Witness.canon) 852 (some (root (perm group356Witness.f₂ 0))) = some group356Common := by
   exact group356_to_run852
 
-theorem group356Valid : Valid group356Witness := by
-  unfold Valid
-  refine ⟨by decide, by decide, ?_, ?_⟩
-  · simp [wrun₁, wrun₂, fastRun_eq, group356FromRun, group356ToRun]
-  · simp [wrun₁, fastRun_eq, group356FromRun]
+/-- Checked live-prefix collisions imply Valid without reducing the entire
+    long replay in a monolithic decision procedure. -/
+theorem validOfRootRuns (w : Witness) (z : RelCfg)
+    (h₁ : conjugates (literal w.first) (table w.canon) (perm w.f₁) w.flip₁)
+    (h₂ : conjugates (literal w.second) (table w.canon) (perm w.f₂) w.flip₂)
+    (hr₁ : runR (table w.canon) w.a (some (root (perm w.f₁ 0))) = some z)
+    (hr₂ : runR (table w.canon) w.b (some (root (perm w.f₂ 0))) = some z) :
+    Valid w := by
+  have e₁ : wrun₁ w = some z := (fastRun_eq _ _ _).trans hr₁
+  have e₂ : wrun₂ w = some z := (fastRun_eq _ _ _).trans hr₂
+  exact ⟨h₁, h₂, e₁.trans e₂.symm, by rw [e₁]⟩
+
+theorem group356Valid : Valid group356Witness :=
+  validOfRootRuns group356Witness group356Common
+    (by unfold conjugates; decide) (by unfold conjugates; decide)
+    group356FromRun group356ToRun
 
 theorem group356WeightedTransfer (B : Nat)
     (h : WeightedBound B m_g356_i0) :
