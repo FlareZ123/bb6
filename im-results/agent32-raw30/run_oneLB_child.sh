@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Reuse the packed proof pipeline with the faster candidate selector.
+set -euo pipefail
+label=${1:?branch label}
+case "$label" in
+  OneLBOneLC) root="1RB---1RC1LC0RD1LB1LB---------------"; nodes=87805; open=6806; ng=5931; runs=875 ;;
+  *) echo "unsupported child: $label" >&2; exit 1 ;;
+esac
+prefix="${label,}"
+export LEAN_PATH=.:deps
+: "${LEAN:=$(command -v lean)}"
+export LEAN
+"$LEAN" --version
+for mod in FastCut PackedZipper PackedCycle PackedCut; do
+  "$LEAN" -o "$mod.olean" "$mod.lean"
+done
+g++ -std=c++17 -O3 discover.cpp -o discover
+g++ -std=c++17 -O3 ngram.cpp -o ngram
+g++ -std=c++17 -O3 run_fast.cpp -o run_fast
+./discover "$root" 500 8 "$prefix"
+./ngram 8 10000 < "$prefix.open" > "$prefix.ngram" 2> "$prefix.remaining"
+./run_fast < "$prefix.remaining" > "$prefix.params" 2> "$prefix.final"
+python3 replay_run.py "$prefix.remaining" "$prefix.params" > "$prefix.run"
+test "$(wc -l < "$prefix.tsv")" = "$nodes"
+test "$(wc -l < "$prefix.open")" = "$open"
+test "$(wc -l < "$prefix.ngram")" = "$ng"
+test "$(wc -l < "$prefix.run")" = "$runs"
+test ! -s "$prefix.final"
+: > "$prefix-late.tsv"
+: > extra-child.manifest
+python3 extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra-child.manifest
+python3 build_dag.py proof "${JOBS:-2}"
+(cd proof; export LEAN_PATH=.:..:../deps; "$LEAN" -o "Raw30${label}Root.olean" "Raw30${label}Root.lean")
