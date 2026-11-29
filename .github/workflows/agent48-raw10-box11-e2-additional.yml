@@ -100,12 +100,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run E0=4 B1 replay census
         run: node im-results/agent48-raw10-box11/e4-replay.cjs "${{ inputs.b1 }}"
+      - name: Exhaust the 600 unresolved B1=14 completions
+        if: ${{ inputs.b1 == '14' }}
+        run: node im-results/agent48-raw10-box11/e4b14-exhaust.cjs
       - name: Commit replay census
         run: |
           set -euo pipefail
           git config user.name "Agent 48"
           git config user.email "agent48@users.noreply.github.com"
           git add "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json" "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json"
+          if [[ "${{ inputs.b1 }}" == "14" ]]; then
+            git add im-results/agent48-raw10-box11/e4b14-exhaust-stats.json im-results/agent48-raw10-box11/e4b14-exhaust-results.json
+          fi
           git commit -m "Agent 48: record E0=4 B1=${{ inputs.b1 }} replay census"
           git fetch origin main
           git rebase origin/main
@@ -123,5 +129,7 @@ jobs:
           path: |
             im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json
             im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json
+            im-results/agent48-raw10-box11/e4b14-exhaust-stats.json
+            im-results/agent48-raw10-box11/e4b14-exhaust-results.json
           retention-days: 90
           if-no-files-found: error
