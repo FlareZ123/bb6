@@ -7268,7 +7268,7 @@ jobs:
           retention-days: 30
 
   f412_tree_a1:
-    if: inputs.target == 'weighted-tnf-f412-tree-a1' || inputs.target == 'weighted-tnf-f412-tree-f1'
+    if: inputs.target == 'weighted-tnf-f412-tree-a1' || inputs.target == 'weighted-tnf-f412-tree-f1' || inputs.target == 'weighted-tnf-f412-f1-growth-source'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
