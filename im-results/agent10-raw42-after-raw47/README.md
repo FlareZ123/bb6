@@ -2,7 +2,7 @@
 
 **Status (29 November 2026): intermediate research.** The accepted global boundary remains **Canonical38**. Raw42's complete seven-hole parent Cover is now source accepted by parent-only run [46207246661](https://github.com/FlareZ123/bb6/actions/runs/46207246661), artifact **15289220212**. Its compose job strictly merged the twelve accepted B1 child closures and compiled `BB6.Agent17Raw42AcceptedParent.cover_100006` for the exact table `1RB---_1RC---_0RD---_1LD0LB_------_------` at weighted bound 100,006; the no-`sorryAx`/no-`native_decide` and standard-axiom gates passed. The global-consumer job was deliberately skipped: this is a parent Cover, not Canonical37 or Canonical36.
 
-Raw47's local parent Cover is source accepted, but its earlier global consumer [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) was cancelled during complete-parent consumption. The 45,193,400-byte checkpoint [15285918635](https://github.com/FlareZ123/bb6/actions/runs/46182525079/artifacts/15285918635) is recovery data, not a theorem. The earlier run [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) was cancelled before Raw47 replay. The single retained path is [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730), which has passed the Canonical38 predecessor stage and is checking the optional Raw55 sibling graft before Raw47 consumption. Do not dispatch a third Raw47 consumer.
+Raw47's local parent Cover is source accepted, but its earlier global consumer [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) was cancelled during complete-parent consumption. The 45,193,400-byte checkpoint [15285918635](https://github.com/FlareZ123/bb6/actions/runs/46182525079/artifacts/15285918635) is recovery data, not a theorem. The earlier run [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) was cancelled before Raw47 replay. Run [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730) later failed in the optional Raw55 sibling-graft stage, before Raw47 consumption; run [46225527021](https://github.com/FlareZ123/bb6/actions/runs/46225527021) was cancelled during predecessor authentication. The sole active recovery path is Raw42 fallback [46224536759](https://github.com/FlareZ123/bb6/actions/runs/46224536759), which has downloaded the accepted Raw42 parent and Raw47 checkpoint and is currently in the combined authentication/consumption step. Do not dispatch another Raw47 consumer.
 
 Raw42 is the exact seven-hole table:
 
@@ -54,7 +54,7 @@ The module now imports `Raw47Canonical37AfterRaw112` from Agent29's source-check
 
 ## Checkpoint-aware global consumer
 
-The earlier Raw47 consumer **46182525079** was cancelled, but its authenticated `raw47-after-raw112-checkpoint` artifact remains a replay aid. The selected current consumer is **46209244730**; it was dispatched before the closure-export change below, so it will not emit a reusable Canonical37 closure.
+The earlier Raw47 consumer **46182525079** was cancelled, but its authenticated `raw47-after-raw112-checkpoint` artifact remains a replay aid. The selected current consumer is **46224536759**, the Raw42 fallback. It reuses that checkpoint, imports the already accepted Raw42 parent, and includes the new best-effort Canonical37 closure export.
 
 The Raw42 consumer now follows the same source chain without repeating the expensive Raw47 replay. It imports the stronger parent theorem at 100,006 and lifts it to the required 6,766,859 Canonical37 interface bound using the elementary Cover monotonicity lemma:
 
@@ -107,16 +107,15 @@ for Raw39/Raw47 synthetic stage descriptors, metadata/tool packaging, object
 hashes, and provenance passed in
 [run 46216279723](https://github.com/FlareZ123/bb6/actions/runs/46216279723).
 The direct-import path and the new Raw42-fallback export have not yet been
-exercised end-to-end. Run 46209244730 is the sole selected in-progress Raw47
-consumer; it was dispatched before the Raw112 workflow's closure-export step
-and cannot emit that artifact. It is currently checking the optional Raw55
-sibling graft before its Raw47 stage. Do not dispatch a competing Raw47
-consumer. After this run completes, the Raw42 fallback consumer should reuse
-its checkpoint (or the authenticated earlier checkpoint 15285918635 if the
-current run produced none), finish the Raw42 37→36 integration, and attempt
-the Canonical37 export in the same run. The Raw47 replay helper verifies and
-reuses completed stages and computes only missing stages; checkpoint presence
-alone is never treated as proof or Canonical37 acceptance.
+exercised end-to-end. Run **46224536759** is the sole selected in-progress
+consumer. It entered `Authenticate and consume Raw42 on Canonical37` at
+**04:26:42Z** and remained there at **05:48Z**; no artifacts had been uploaded.
+The active job log endpoint returned HTTP 404, so metadata provides no
+credible ETA. Do not dispatch a competing Raw47/Raw42 consumer. This same run
+must finish the Raw42 37→36 integration and then attempt the Canonical37
+export. The Raw47 replay helper verifies and reuses completed stages and
+computes only missing stages; checkpoint presence alone is never treated as
+proof or Canonical37 acceptance.
 
 ## Current acceptance boundary
 
@@ -124,7 +123,7 @@ The parent-only compose run [46207246661](https://github.com/FlareZ123/bb6/actio
 
 The earlier parser failure in [46194673644](https://github.com/FlareZ123/bb6/actions/runs/46194673644) and the path-ordering failure in [46205207167](https://github.com/FlareZ123/bb6/actions/runs/46205207167) are superseded historical attempts. The workflow now creates the audit directory before compilation, and the later parent-only run above passed the full compose gate. Do not rerun the twelve-child merge or parent compose.
 
-The remaining global dependency is a complete source-accepted Raw47 38→37 consumer on the authenticated Raw112-first Canonical38 lineage. Run [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) was cancelled before Raw47 replay; [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730) is the sole retained in-progress consumer. It predates the replay-aware closure export and cannot emit that artifact. Coordinate one full Raw47 source-consumption path and reuse its authenticated checkpoint. Once Canonical37 is accepted, invoke the existing Raw42 consumer with raw42_run_id=46207246661, the accepted Raw47 local-parent run 46068688341, and the authenticated checkpoint/run ID produced by the successful Raw47 consumer. The consumer must still prove the exact Canonical37→Canonical36 complement and fixed-score theorem with its full source/axiom gate. Until then, the public frontier remains **Canonical38 with 38 residual Covers**. Keep all Raw42 material in `im-results/`; do not promote a parent-only intermediate to `results/`.
+The sole remaining global dependency is the in-progress Raw42 fallback [46224536759](https://github.com/FlareZ123/bb6/actions/runs/46224536759), which consumes the authenticated Raw112-first Canonical38 predecessor, resumes Raw47 from checkpoint artifact **15285918635**, then imports the accepted Raw42 parent artifact **15289220212**. It is already the combined Raw47→Raw42 consumer; do not dispatch a separate Raw47 or Raw42 job. On success it must prove the exact Canonical37→Canonical36 complement and fixed-score theorem with its full source/axiom gate. Until that gate passes, the public frontier remains **Canonical38 with 38 residual Covers**. Keep all Raw42 material in `im-results/`; do not promote a parent-only intermediate to `results/`.
 
 ## Source-closed Canonical37 export hardening (Agent 17, 29 November 2026)
 
