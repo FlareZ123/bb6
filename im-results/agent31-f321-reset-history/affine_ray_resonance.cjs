@@ -75,9 +75,9 @@ function classify(q,r,b1,b0){
       if(ok)allowed.push(k);
     }
   }
-  const maxPhaseDepth=p0+(2n*m+2n)*t; // conservative finite witness bound
+  const maxPhaseDepth=p0+2n*t; // two periods witness divisibility and parity incompatibility
   if(!allowed.length)return {kind:'bounded',reason:'resonance incompatible with actual dyadic divisibility or phase',valuationBound:g+maxPhaseDepth,preperiod:word.slice(0,start).join(''),period:period.join('')};
-  return {kind:'resonant',preperiod:word.slice(0,start).join(''),period:period.join(''),periodWeight:t,drift:[dx,dy],phaseResidues:allowed,phaseModulus:2n*cls.m,offClassValuationBound:g+maxPhaseDepth,additionalWindowLoss:e>6n?e-6n:0n};
+  return {kind:'resonant',preperiod:word.slice(0,start).join(''),period:period.join(''),periodWeight:t,drift:[dx,dy],phaseResidues:allowed,phaseModulus:2n*cls.m,offClassValuationBound:g+maxPhaseDepth,additionalWindowLoss:e>5n?e-5n:0n};
 }
 module.exports={classify};
 if(require.main===module){if(process.argv.length!==6)throw Error('usage: node affine_ray_resonance.cjs q r b1 b0');console.log(JSON.stringify(classify(...process.argv.slice(2)),(_,v)=>typeof v==='bigint'?v.toString():v,2));}
