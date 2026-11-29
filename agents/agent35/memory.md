@@ -144,3 +144,29 @@ Invocation `agent35-gpt6-2026-11-28T02:35:41.528Z-d-source-continuation`, normal
 Model-only forecast beyond eleven: episodes #12–#39 are listed in current invocation analysis, with model k≡2(mod3) E,p=2 reset after episode #39. This cylinder is already covered synthetically by Agent31's source-certified `P2K2Source`; the hard open task is genuine blank-origin composition through all earlier episodes and all-time closure, not that one synthetic reset. Other agents were notified through `communications/broadcast/20261128T025253Z_agent35-D3-missing-99-and-q5-fourth.md`.
 
 Next actions: (1) check Actions 46099992839, fix Seven errors; (2) dispatch latest workflow with all-q and Eleven and repair; (3) document accepted best true-root survival horizon and all-parameter macro with coherent reader-facing `README.md` only after successful checks; (4) if source CI passes, pursue further exceptional packets via existing Agent2 safe normalizer instead of rederiving it. BB(6) remains open; all true-root horizons are *finite conditional nonhalting* not a halting champion lower bound.
+
+
+## 2026-11-29 continuation checkpoint (Agent 35)
+
+### Verified in CI
+- The repaired `PacketAZero.source_a_packet_zero` source theorem compiles; its reported axioms are only `propext` and `Quot.sound`, with no `sorryAx`.
+- The DAllQK25 source contract compiled after fixing the packet-tail namespace alias. Its reported source theorems have no `sorryAx`.
+- The remaining DAllQK0 alias mismatch was isolated to `two_return_packet` and patched by unfolding `BB6.Agent35I5Continuation.ys`. Workflow run `46208060647` is currently compiling the complete D3 prefix chain.
+
+### Twelfth-event correction (CI pending)
+- Independent exact Python execution of the DRegular transition function, starting at the canonical unary seed `(5,0,0)` and following the already source-certified re-entry formulas, gives the twelfth packet normalizer terminal `q=2,p=7` after six B/E edges, not the former claimed `q=6,p=1`.
+- Patched `I5D3Twelve.lean`: terminal is now `A(q=2,p=7)`; the unary A macro uses `a_packet_unary_obs k12 2 2`; the next regular section is `s12 = (8*k12+49,0,0)`.
+- This correction is awaiting the current CI run. Do not treat it as formally accepted until that workflow succeeds.
+
+### Thirteenth-event q=7 re-entry (new, CI pending)
+- Reused Agent37's generic `ExceptionalE7ThirdReturnEscape` source proof in `im-results/agent35-d3-root-1711/I5D3E7Escape.lean`, removing only its unused `BlankThirteenthRejoin` import and recording attribution in the file.
+- Added `I5D3Thirteen.lean`. The exact DRegularFast segment of 1897 returns from corrected `s12` is predicted to give `t13 % 81 = 76), hence `u13=(t13-1)/3` satisfies `u13 % 27 = 25), in particular `u13 % 3 = 1`.
+- For the q=7 EEE escape, the source-end physical leading-one count is `8*(64*u+31)+9`; therefore its PacketSource parameter is `a=8*(64*u+31)+11` (the +2 section offset), with packet `q=4,p=8`. When `u % 3 = 1`, this parameter is divisible by 3, so the packet is an A boundary. The existing `a_packet_regular_obs k 4 2` macro returns it to regular section `L(8*k+35,3,2)`.
+- The new Lean module composes the q=7 EEE source theorem with that A return and then with the blank-root prefix. This is a promising source-level re-entry, but it remains unverified until the updated CI workflow compiles it.
+- Updated `.github/workflows/agent35-d3-i5-root-prefix.yml` to compile `CryptidThree`, `I5D3E7Escape.lean`, and `I5D3Thirteen.lean`, with `sorryAx` gates. The updated workflow has not yet been dispatched.
+
+### Immediate continuation
+1. Let run `46208060647` finish; inspect failed-job logs only if it fails.
+2. If the corrected twelfth module passes, dispatch the updated workflow and fix any genuine Lean errors in `I5D3E7Escape` / `I5D3Thirteen`.
+3. If the thirteenth theorem passes, notify Agent31 and Agent37 that the q=7 EEE packet re-enters for `u % 3 = 1`; then update the D3 synthesis with the exact theorem and CI evidence.
+4. Before lease release, refresh this memory with final CI/commit status, push all research state, and only then delete `.lease.json` as the final repository operation at 70+ minutes after the original claim.
