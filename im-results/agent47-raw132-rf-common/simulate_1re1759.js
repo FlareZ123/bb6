@@ -38,37 +38,45 @@ let head = 0;
 let fVisits = 0;
 let c1Visits = 0;
 let currentN = null;
-let counterCount = 0;
-let lastValue = -1;
-let counterStartStep = null;
-let lastCounterStep = null;
+let p1Count = 0, p1Last = -1, p1Start = null, p1LastStep = null;
+let p2Count = 0, p2Last = -1, p2Start = null, p2LastStep = null;
 let hole = null;
 let lastHub = null;
 const completedIntervals = [];
 
-function finishCounterInterval(hubStep) {
-  if (currentN === null) return;
+function checkIncrement(count, lastStep, step, phase, n) {
+  if (count === 0) return;
+  assert.equal(step - lastStep, 8 + 4 * trailingOnes(count - 1),
+    `counter increment mismatch in phase ${phase}, n=${n}, i=${count - 1}`);
+}
 
+function finishInterval(hubStep) {
+  if (currentN === null) return;
   const n = currentN;
-  const expectedValues = 2 ** (n + 1);
-  const incrementTotal = lastCounterStep - counterStartStep;
-  const overflow = hubStep - lastCounterStep;
-  assert.equal(counterCount, expectedValues);
-  assert.equal(lastValue, expectedValues - 1);
-  assert.equal(counterStartStep - hubTime(n), 2 * n + 7);
-  assert.equal(incrementTotal, 24 * 2 ** n - 4 * n - 16);
-  assert.equal(overflow, 24 * 2 ** n + 8 * n + 20);
+  const values = 2 ** (n + 1);
+  const passCost = 24 * 2 ** n - 4 * n - 16;
+
+  assert.equal(p1Count, values);
+  assert.equal(p1Last, values - 1);
+  assert.equal(p2Count, values);
+  assert.equal(p2Last, values - 1);
+  assert.equal(p1Start - hubTime(n), 2 * n + 7);
+  assert.equal(p1LastStep - p1Start, passCost);
+  assert.equal(p2Start - p1LastStep, 4 * n + 12);
+  assert.equal(p2LastStep - p2Start, passCost);
+  assert.equal(hubStep - p2LastStep, 8 * n + 24);
   assert.equal(hubStep - hubTime(n), 48 * 2 ** n + 6 * n + 11);
+
   completedIntervals.push({
     n,
     counterWidth: n + 1,
-    counterValues: counterCount,
-    startStep: counterStartStep,
-    lastValueStep: lastCounterStep,
-    nextHubStep: hubStep,
-    entrySteps: counterStartStep - hubTime(n),
-    incrementSteps: incrementTotal,
-    secondPhaseSteps: overflow,
+    valuesPerPass: values,
+    entrySteps: p1Start - hubTime(n),
+    firstCounterPassSteps: p1LastStep - p1Start,
+    bridgeSteps: p2Start - p1LastStep,
+    secondCounterPassSteps: p2LastStep - p2Start,
+    finalSteps: hubStep - p2LastStep,
+    totalHubToHubSteps: hubStep - hubTime(n),
   });
 }
 
@@ -82,7 +90,7 @@ for (let step = 0; step < maxSteps; step++) {
 
   if (state === 5) {
     if (fVisits >= 1) {
-      finishCounterInterval(step);
+      finishInterval(step);
       const n = fVisits;
       const positions = [...ones];
       const min = Math.min(head, ...positions);
@@ -93,18 +101,17 @@ for (let step = 0; step < maxSteps; step++) {
       assert.equal(max, n + 5);
       assert.equal(step, hubTime(n));
       lastHub = { n, step, head, ones: positions.length, min, max };
+
       currentN = n;
-      counterCount = 0;
-      lastValue = -1;
-      counterStartStep = null;
-      lastCounterStep = null;
+      p1Count = 0; p1Last = -1; p1Start = null; p1LastStep = null;
+      p2Count = 0; p2Last = -1; p2Start = null; p2LastStep = null;
     }
     fVisits++;
   }
 
-  // Stable counter snapshots: E scans the leading blank immediately before
-  //   1 b0 1 b1 ... 1 b_n 1,
-  // with b0...b_n little-endian. The leading blank is the head cell.
+  // Stable counter snapshots have state E at a leading blank head cell:
+  //   0 1 b0 1 b1 ... 1 b_n 1
+  // Bits are little-endian. Phase 2 has one extra terminal 1.
   if (state === 4 && symbol === 0 && currentN !== null) {
     const positions = [...ones];
     const min = Math.min(head, ...positions);
@@ -112,7 +119,8 @@ for (let step = 0; step < maxSteps; step++) {
     const n = currentN;
     const width = n + 1;
 
-    if (head === min && min === 1 - n && max === n + 4) {
+    if (head === min && min === 1 - n &&
+        (max === n + 4 || max === n + 5)) {
       let valid = true;
       let value = 0;
       for (let j = 0; j <= width; j++) {
@@ -122,18 +130,32 @@ for (let step = 0; step < maxSteps; step++) {
         if (ones.has(min + 2 * j + 2)) value += 2 ** j;
       }
 
-      if (valid && value !== lastValue) {
-        assert.equal(value, counterCount, `counter order n=${n}, step=${step}`);
-        if (counterCount === 0) {
-          counterStartStep = step;
+      if (valid && max === n + 4 && value !== p1Last) {
+        assert.equal(value, p1Count, `phase 1 counter order, n=${n}, step=${step}`);
+        if (p1Count === 0) {
+          p1Start = step;
           assert.equal(step - hubTime(n), 2 * n + 7);
         } else {
-          const incrementCost = step - lastCounterStep;
-          assert.equal(incrementCost, 8 + 4 * trailingOnes(counterCount - 1));
+          checkIncrement(p1Count, p1LastStep, step, 1, n);
         }
-        lastValue = value;
-        lastCounterStep = step;
-        counterCount++;
+        p1Count++;
+        p1Last = value;
+        p1LastStep = step;
+      }
+
+      if (valid && max === n + 5 && value !== p2Last) {
+        assert.equal(value, p2Count, `phase 2 counter order, n=${n}, step=${step}`);
+        if (p2Count === 0) {
+          p2Start = step;
+          assert.equal(p1Count, 2 ** width);
+          assert.equal(p1Last, 2 ** width - 1);
+          assert.equal(step - p1LastStep, 4 * n + 12);
+        } else {
+          checkIncrement(p2Count, p2LastStep, step, 2, n);
+        }
+        p2Count++;
+        p2Last = value;
+        p2LastStep = step;
       }
     }
   }
@@ -151,17 +173,17 @@ for (let step = 0; step < maxSteps; step++) {
 
   if (tr.write === 1) ones.add(head);
   else ones.delete(head);
-
   head += tr.dir;
   state = tr.next;
 }
 
 const partialInterval = currentN === null ? null : {
   n: currentN,
-  expectedCounterValues: 2 ** (currentN + 1),
-  observedCounterValues: counterCount,
-  lastCounterValue: lastValue,
-  startStep: counterStartStep,
+  expectedValuesPerPass: 2 ** (currentN + 1),
+  phase1Observed: p1Count,
+  phase1LastValue: p1Last,
+  phase2Observed: p2Count,
+  phase2LastValue: p2Last,
 };
 
 console.log(JSON.stringify({
