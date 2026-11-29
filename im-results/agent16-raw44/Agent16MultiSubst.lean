@@ -31,7 +31,7 @@ theorem W.subst_sound (w : W) (σ : Nat → Binding) (e : Nat → Nat) :
     cases h : σ v with
     | constant k =>
       simp only [W.subst,h,W.eval,W.push_sound,Binding.eval,ih,List.append_assoc]
-    | variable u k =>
+    | «variable» u k =>
       simp only [W.subst,h,W.eval,Binding.eval,ih]
       rw [← rep_add]
       simp only [List.append_assoc]
