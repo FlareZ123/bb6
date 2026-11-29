@@ -1,0 +1,78 @@
+# Raw140 B-marker: finite high/low frontier
+
+**Status:** intermediate result in `im-results/`; this is not a nonhalting proof and does not determine BB(6). The Lean statements below are the intended proof interface. The initial source gate was dispatched as run `46221937264`; that run checks the earlier low-frontier version. The later exceptional-post extension still needs its own CI source check.
+
+## The reduction
+
+The existing `Raw140BMarker.high43` and `high74` theorems drain the high B-counter. Their residual output has the form
+
+```lean
+K (1 + 6 * rounds n s) (3 * rounds n s)
+  (p - 3 * rounds n s) n' s' X
+```
+
+with `n' < 2` and the exact balance
+`6*n' + rank s' = 6*n + rank s - 11*rounds n s`.
+
+This contribution closes all twelve possible low residual tails when the remaining 5-bank has size at least seven. The generator `generate_raw140_marker_low.py` emits twelve explicit Lean block-run certificates; each route is checked against `base`, not trusted from the Python simulator.
+
+| Residual `(n,s)` | consumed 5s `j` | added exponents `(a,b)` | output suffix |
+|---|---:|---:|---|
+| `(0,s62)` | 2 | (3,0) | 215 |
+| `(0,s64)` | 3 | (4,2) | 42 |
+| `(0,s6221)` | 2 | (3,0) | 2222 |
+| `(0,s6421)` | 4 | (5,4) | 42 |
+| `(0,s6405)` | 4 | (5,4) | 42 |
+| `(0,s62542)` | 4 | exceptional | marked C-counter |
+| `(1,s62)` | 4 | exceptional | marked C-counter |
+| `(1,s64)` | 4 | (5,4) | 215 |
+| `(1,s6221)` | 4 | (5,6) | 42 |
+| `(1,s6421)` | 6 | (7,6) | 215 |
+| `(1,s6405)` | 6 | (7,6) | 215 |
+| `(1,s62542)` | 5 | (6,6) | 215 |
+
+Here `p` in `K` is the outer bank parameter; the low-route generator is called with `p-1`, because `K` starts with `U 3 (p+1)`. The ordinary exits first reach an EL configuration with right word
+`U 1 (q+a) ++ [5] ++ U 1 (p-1+b) ++ [5] ++ T`.
+`Raw140DoubleOnes.collect` consumes the leading spare 5 and yields the ER double-ones bank
+
+```lean
+boundary 4 true
+  (1 :: 1 :: (U 3 (p-1+b) ++ 1 :: (U 3 (q+a) ++ U 5 (k-j-1) ++ X)))
+  T
+```
+
+The two exceptional routes instead reach the BL marked C-counter
+`23 2^7 31`.
+
+## Exceptional normalization
+
+`generate_raw140_marker_exception.py` generates a fixed, frame-preserving 143-step proof:
+
+```lean
+boundary 1 false (3 :: X) (2 :: 3 :: 2^7 ++ 3 :: 1)
+  --> boundary 4 true (2 :: 6^7 ++ 7 :: X) (3 :: 3 :: 1)
+```
+
+The shared `Raw14042CounterLocal.prep31` theorem then gives
+
+```lean
+boundary 1 false (6^7 ++ 7 :: X) (2 :: 2 :: 3 :: 2)
+```
+
+The new `Raw140BMarkerCover.exceptionalPost` and `lowPost` compose this with the low routes. Consequently `high43_post` and `high74_post` target a normalized frontier: ten ER double-ones cases and two BL 6-bank cases.
+
+## Files and verification
+
+- `Raw140BMarkerCover.lean`: low-route table, `lowRaw`, `low`, `high43_frontier`, `high74_frontier`, and the exceptional normalization / `high*_post` statements.
+- `generate_raw140_marker_low.py`: exact twelve-route generator; imports the symbolic run helpers and emits Lean transition certificates.
+- `generate_raw140_marker_exception.py`: exact 143-step C-counter-to-prep31 generator.
+- `.github/workflows/agent10-nov26-weighted-leaves.yml`: the `raw140-three-hole-all` target source-compiles the cover and audits route / composition theorem axioms. It pins the Raw140 `BlockFAR` source to `im-results/agent13-block-far/BlockFAR.lean` to avoid the repository's duplicate module name.
+
+The run `46221937264` was dispatched before the exceptional extension was added and therefore cannot verify `exceptionalPost`, `lowPost`, or `high*_post`. A subsequent run must check the current workflow head before treating those declarations as kernel-verified.
+
+## Highest-value next work
+
+1. Run the current `raw140-three-hole-all` source gate and fix any Lean elaboration or dependency-resolution failures.
+2. Close the ten ordinary double-ones ER frontiers. The suffixes are exactly `215`, `42`, and `2222`; avoid restarting the already-closed low-route derivation.
+3. Investigate the normalized BL 6-bank frontier against the `prep31/prep32/prep315/prep325` suffix transducer in `Raw14042CounterLocal`. Small block-simulator experiments show recurring prep-shaped states (e.g. a `prep32` input after 70 block exits from the `prep31` output), but these observations are empirical only and are not a proof of a cycle.
+4. Keep the finite-frontier theorem separate from any claim of nonhalting. A genuine BB(6) upper bound still requires closing every reachable frontier and all other machine families.
