@@ -192,14 +192,7 @@ class ExportCanonical37Tests(unittest.TestCase):
             )
             for module in raw39_child_names:
                 (raw39_children / (module + ".lean")).write_text(
-                    f"theorem {module} : True := True.intro\\n"
-                )
-
-            raw39_repo = repo / "im-results/agent11-raw39"
-            raw39_repo.mkdir(parents=True, exist_ok=True)
-            for module in raw39_child_names:
-                (raw39_repo / (module + ".lean")).write_text(
-                    f"theorem {module} : True := True.intro\\n"
+                    f"theorem {module} : True := True.intro\n"
                 )
 
             # Stub the deterministic Canonical41 source generator used by the
@@ -231,17 +224,13 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "    source.write_text('import Canonical46ReadyR106R79R83R85R69R73R78\\n')\\n"
                 "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []\\n"
             )
-            four_hole = repo / "im-results/agent31-three-hole-tnf/FourHoleData.lean"
-            four_hole.parent.mkdir(parents=True, exist_ok=True)
-            four_hole.write_text("theorem FourHoleData : True := True.intro\\n")
-
             # Raw112Data and FourHoleData arrive in the authenticated nested
             # source archive, not as tracked repository files.
             raw112_archive = canonical / "raw112-source-archive"
             raw112_archive.mkdir(parents=True)
             for module in ("Raw112Data", "FourHoleData"):
                 (raw112_archive / (module + ".lean")).write_text(
-                    f"theorem {module} : True := True.intro\\n"
+                    f"theorem {module} : True := True.intro\n"
                 )
 
             # Tracked theorem root and real generated bridge sources.
@@ -316,7 +305,7 @@ class ExportCanonical37Tests(unittest.TestCase):
             )
             for module in raw57_modules:
                 (nested_raw57 / (module + ".lean")).write_text(
-                    f"theorem {module} : True := True.intro\\n"
+                    f"theorem {module} : True := True.intro\n"
                 )
             nested_raw39 = canonical / "raw39-source" / "complete"
             nested_raw39.mkdir(parents=True)
@@ -453,7 +442,7 @@ class ExportCanonical37Tests(unittest.TestCase):
                 for module in raw39_child_names + ("Raw112Data", "FourHoleData"):
                     self.assertEqual(
                         (generated / (module + ".lean")).read_text(),
-                        f"theorem {module} : True := True.intro\\n",
+                        f"theorem {module} : True := True.intro\n",
                     )
                 stage_index = json.loads((evidence / "replay-stage-index.json").read_text())
                 self.assertEqual(
