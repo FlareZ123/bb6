@@ -1,0 +1,2152 @@
+{
+  "0RE": {
+    "stats": {
+      "cycle": 13294,
+      "ngram": 500,
+      "last": 3735,
+      "split": 764,
+      "open": 44,
+      "max_query": 173
+    },
+    "solved": [
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LE0LF_0RA1LE",
+        "entry": 18,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11110",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 20
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LE0LF_1LA1LE",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 18
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LE1LF_1LC0LE",
+        "entry": 14,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "1010",
+              true
+            ],
+            [
+              "10100",
+              false
+            ]
+          ]
+        ],
+        "a": 8,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LE1LF_1RB0LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 17
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LE1LF_1RB1LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 19
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LF1LE_0LF1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 19
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LF1LF_0LF1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 19
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0LF1LE_1LA1LB",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 30,
+        "b": 28
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RA_1LD1RB_0LF0LA_1LE---",
+        "entry": 20,
+        "family": [
+          0,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "110",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 26
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RE_1LD1RB_0RC0RF_---0RC",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "000",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0RC0RF_---0RE",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 11
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RE_1LD1RB_0RC0RF_---1LE",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 13
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RF_1LD1RB_0RC1LE_---0RE",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 13
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RE_1LD1RB_0RC1RF_---0LA",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "000",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 27
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RE_1LD1RB_0RC1RF_---0LC",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "000",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 27
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RA_1LD1RB_0RC1RF_---1LC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "0",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 7
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_0RF1LF_0LF1LA",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 21
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0LF_1LD1RB_1LB---_0RA1LC",
+        "entry": 20,
+        "family": [
+          0,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11110",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 28
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0LF_1LD1RB_1LB---_1LA1LC",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 22
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RF_1LD1RB_1LE0LA_---0LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RF_1LD1RB_1LE0LA_---1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RF_1LD1RB_1LE0LA_---0LD",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RF_1LD1RB_1LE0LA_---1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 20,
+        "b": 27
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RF_1LD1RB_1LE0LA_---1LD",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RF_1LD1RB_1LE0LA_---1RA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 14,
+        "b": 21
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RF_1LD1RB_1LE0LA_---1RC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 19
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RF_1LD1RB_1LE0LA_---1RD",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 20,
+        "b": 21
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_1LE0LF_1RA1LB",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 28,
+        "b": 25
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_1LE0LF_1RD1LB",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 36,
+        "b": 33
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RE_1LD1RB_1LE0RF_---0RC",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "000000",
+              true
+            ],
+            [
+              "00111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 48,
+        "b": 48
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RE_1LD1RB_1LF0LD_0LA---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 20,
+        "b": 27
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RE_1LD1RB_1LF1LB_0LA---",
+        "entry": 7,
+        "family": [
+          0,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RE_1LD1RB_1LF1RC_0LA---",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 23
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0LB_1LD1RB_1LF0LA_0LE---",
+        "entry": 20,
+        "family": [
+          2,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1110",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 30
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RB_1LD1RB_1LF0LA_0LE---",
+        "entry": 20,
+        "family": [
+          2,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1110",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 26
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0LB_1LD1RB_1LF---_0LF0LA",
+        "entry": 20,
+        "family": [
+          2,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1110",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 30
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD1RB_1LD1RB_1LF---_0LF0LA",
+        "entry": 20,
+        "family": [
+          2,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1110",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 26
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD---_1LD1RB_1LF1LF_0LF1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 18,
+        "b": 21
+      },
+      {
+        "s": "1RB0RE_1RC1RA_0RD0RE_1LD1RB_1LF0RC_1LE---",
+        "entry": 8,
+        "family": [
+          4,
+          [
+            [
+              "0000",
+              true
+            ],
+            [
+              "00",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 24,
+        "b": 31
+      }
+    ],
+    "failed": [
+      "1RB0RE_1RC1RA_0RD---_1LD1RB_0LF1LE_0RC1LE",
+      "1RB0RE_1RC1RA_0RD---_1LD1RB_0RD1LF_0LE1LE",
+      "1RB0RE_1RC1RA_0RD1LC_1LD1RB_0RF1LF_0LC---",
+      "1RB0RE_1RC1RA_0RD0LE_1LD1RB_1LF1LC_1LC---",
+      "1RB0RE_1RC1RA_0RD0RC_1LD1RB_1LF0LA_1LE---"
+    ]
+  },
+  "0LC": {
+    "stats": {
+      "cycle": 9870,
+      "ngram": 262,
+      "last": 2650,
+      "split": 559,
+      "open": 76,
+      "max_query": 86
+    },
+    "solved": [
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_0LA0LF_---1LA",
+        "entry": 11,
+        "family": [
+          0,
+          [],
+          [
+            [
+              "1000",
+              true
+            ],
+            [
+              "1000",
+              false
+            ]
+          ]
+        ],
+        "a": 20,
+        "b": 27
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LC0LF_---1LA",
+        "entry": 15,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 40,
+        "b": 64
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1RB0LF_---1LA",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 40,
+        "b": 42
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1RD0LF_---1LA",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 40,
+        "b": 32
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LC0LF_---1LE",
+        "entry": 12,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "10",
+              true
+            ],
+            [
+              "1000",
+              false
+            ]
+          ]
+        ],
+        "a": 4,
+        "b": 17
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1RB0LF_---1LE",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 13
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_0LF1LC_1RD---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 18
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LF1LC_1LC---",
+        "entry": 12,
+        "family": [
+          5,
+          [],
+          [
+            [
+              "1010",
+              true
+            ],
+            [
+              "10100",
+              false
+            ]
+          ]
+        ],
+        "a": 8,
+        "b": 22
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LF1LC_1RB---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 16
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_0RA1LF_---0LE",
+        "entry": 15,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "11",
+              true
+            ],
+            [
+              "1110",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 18
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LA1LF_---0LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 16
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_---0LF_1LA0RB",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 19
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_---0LF_---1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 15
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LC0LF_---1LE",
+        "entry": 12,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "1010",
+              true
+            ],
+            [
+              "1010",
+              false
+            ]
+          ]
+        ],
+        "a": 8,
+        "b": 21
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1RB0LF_---1LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 15
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF0RC_---1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 10,
+        "b": 17
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LC1LF_---1RA",
+        "entry": 14,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "1010",
+              true
+            ],
+            [
+              "1010",
+              false
+            ]
+          ]
+        ],
+        "a": 12,
+        "b": 27
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1RB1LF_---1RA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 17
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1RF1LF_---1RA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 17
+      },
+      {
+        "s": "1RB0LC_1RC1RA_0RD1RE_1LD1RB_1LC0LF_---1LE",
+        "entry": 16,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "1010",
+              true
+            ],
+            [
+              "1010",
+              false
+            ]
+          ]
+        ],
+        "a": 8,
+        "b": 25
+      }
+    ],
+    "failed": [
+      "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LF0RE_1LC---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_0LB---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_0RA---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_0RB---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_0RC---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_1LA---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_1LB---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_1RD---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_0RD---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_0RE---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_1LA---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_1LB---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_1LC---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_1RB---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_1LF1LC_1RC---",
+      "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LE_0RC---",
+      "1RB0LC_1RC1RA_0RD1RE_1LD1RB_0LF---_0RB1LF",
+      "1RB0LC_1RC1RA_0RD1RE_1LD1RB_0LF---_0RD1LF"
+    ]
+  },
+  "1LC": {
+    "stats": {
+      "cycle": 12073,
+      "ngram": 335,
+      "last": 3420,
+      "split": 691,
+      "open": 66,
+      "max_query": 175
+    },
+    "solved": [
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LC0LF_---1LE",
+        "entry": 12,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "1010",
+              true
+            ],
+            [
+              "1001",
+              false
+            ]
+          ]
+        ],
+        "a": 16,
+        "b": 32
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1RB0LF_---1LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 16,
+        "b": 24
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_0LF1LB_1RD---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 18,
+        "b": 22
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LF1LB_1LC---",
+        "entry": 14,
+        "family": [
+          5,
+          [],
+          [
+            [
+              "101010",
+              true
+            ],
+            [
+              "10101",
+              false
+            ]
+          ]
+        ],
+        "a": 18,
+        "b": 34
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LF1LB_1RB---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 18,
+        "b": 20
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_0LF1LC_1RD---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 20
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LF1LC_1LC---",
+        "entry": 12,
+        "family": [
+          5,
+          [],
+          [
+            [
+              "101010",
+              true
+            ],
+            [
+              "10101",
+              false
+            ]
+          ]
+        ],
+        "a": 12,
+        "b": 26
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LF1LC_1RB---",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 18
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_0RA1LF_---0LE",
+        "entry": 15,
+        "family": [
+          1,
+          [
+            [
+              "1111",
+              true
+            ],
+            [
+              "11110",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 24
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LA1LF_---0LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 18
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_0RA1LF_---1RA",
+        "entry": 17,
+        "family": [
+          1,
+          [
+            [
+              "1111",
+              true
+            ],
+            [
+              "11110",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 30
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0LE_1LD1RB_1LA1LF_---1RA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 18,
+        "b": 20
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0LF_1LE1LA",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 10,
+        "b": 17
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RC_------",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 8
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0LC0RC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "000",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 19
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RC0RC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "000",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 9
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RD0RE",
+        "entry": 3,
+        "family": [
+          3,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "0011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 8
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_1LD0RC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "000",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 17
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_0RF1LE_---0RC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 10
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---1LF_0RF0RC",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 10
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1LE_1LD1RB_0LB0LF_---1LE",
+        "entry": 7,
+        "family": [
+          0,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1111",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 18
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RC0RF",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "011",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 6,
+        "b": 10
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_1LC0LF_---1LE",
+        "entry": 14,
+        "family": [
+          2,
+          [],
+          [
+            [
+              "1",
+              false
+            ],
+            [
+              "1010",
+              true
+            ],
+            [
+              "1010",
+              false
+            ]
+          ]
+        ],
+        "a": 8,
+        "b": 23
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_1RB0LF_---1LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "1111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 17
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0RF_0RC0RE",
+        "entry": 2,
+        "family": [
+          2,
+          [
+            [
+              "00",
+              true
+            ],
+            [
+              "0",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "11",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 9
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_0RA1LF_---0LE",
+        "entry": 17,
+        "family": [
+          1,
+          [
+            [
+              "1111",
+              true
+            ],
+            [
+              "11110",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 8,
+        "b": 26
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_1LA1LF_---0LE",
+        "entry": 1,
+        "family": [
+          1,
+          [
+            [
+              "0",
+              false
+            ],
+            [
+              "111111",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 12,
+        "b": 20
+      },
+      {
+        "s": "1RB1LC_1RC1RA_0RD1RE_1LD1RB_1RC1LF_---0LE",
+        "entry": 17,
+        "family": [
+          2,
+          [
+            [
+              "11",
+              true
+            ],
+            [
+              "1110",
+              false
+            ],
+            [
+              "1",
+              true
+            ],
+            [
+              "1",
+              false
+            ]
+          ],
+          []
+        ],
+        "a": 4,
+        "b": 21
+      }
+    ],
+    "failed": [
+      "1RB1LC_1RC1RA_0RD0LE_1LD1RB_0LF1LE_0RC---",
+      "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RC0LD",
+      "1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RA1LF",
+      "1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RB1LF",
+      "1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RD1LF"
+    ]
+  }
+}
