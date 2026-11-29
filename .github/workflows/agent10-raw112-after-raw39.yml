@@ -745,12 +745,20 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           out="$work/raw55-canonical37"
           mkdir -p "$out"
-          mapfile -t canonical37_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\\n')
+          mapfile -t canonical37_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
           test "${#canonical37_dirs[@]}" -eq 1 || { echo "Expected one source-accepted Canonical37 import root" >&2; exit 1; }
           canonical37="${canonical37_dirs[0]}"
-          for dep in Raw47Canonical37AfterRaw112 Raw112Canonical38AfterRaw39 CanonicalRosterRefinement; do
+          for dep in Raw47Canonical37AfterRaw112 Raw112Canonical38AfterRaw39; do
             test -s "$canonical37/$dep.olean" || { echo "Missing Canonical37 prerequisite object: $dep" >&2; exit 1; }
           done
+          if [[ ! -s "$canonical37/RootSiblingFirstHole.olean" ]]; then
+            LEAN_PATH="$canonical37" lean -j1 -o "$canonical37/RootSiblingFirstHole.olean" \
+              im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
+          fi
+          if [[ ! -s "$canonical37/CanonicalRosterRefinement.olean" ]]; then
+            LEAN_PATH="$canonical37" lean -j1 -o "$canonical37/CanonicalRosterRefinement.olean" \
+              im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean
+          fi
           python im-results/agent25-raw55/generate.py
           git diff --exit-code -- im-results/agent25-raw55/Raw55Cut.lean
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
