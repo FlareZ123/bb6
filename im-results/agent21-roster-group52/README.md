@@ -27,24 +27,25 @@ Each edge includes an exact state permutation and orientation map. The Lean `Val
 
 ## Certified target theorem
 
-The root module is [Group52Witness.lean](Group52Witness.lean). Its intended source theorem is:
+The root module is [Group52Witness.lean](Group52Witness.lean). Its intended source-level statement is:
 
 ```lean
-all_bounds_group52 (B : Nat)
-  (h0 : Bounded member0 B 0) :
-  Bounded member0 B 0 ∧
-  Bounded member1 B 0 ∧
-  Bounded member2 B 1 ∧
-  Bounded member3 B 0
+all_weighted_bounds_group52 (B : Nat)
+  (h0 : WeightedBound B (toAgent8Machine (literal member0))) :
+  WeightedBound B (toAgent8Machine (literal member0)) ∧
+  WeightedBound B (toAgent8Machine (literal member1)) ∧
+  WeightedBound B (toAgent8Machine (literal member2)) ∧
+  WeightedBound B (toAgent8Machine (literal member3))
 ```
 
-Thus a single bound for member 0 supplies all four group bounds, with the one-step surcharge on member 2 preserved exactly. The three intermediate implications follow the connected forest: member 1 from member 0, member 2 from member 0, and member 3 from member 1. The root also exposes exact halt-clock alignment theorems for all three edges and prints transitive axiom profiles for each validation, clock, and bound theorem.
+Thus a single actual `WeightedBound` for member 0 supplies all four community-literal bounds, with the one-step surcharge on member 2 preserved exactly. The three implications follow the connected forest: member 1 from member 0, member 2 from member 0, and member 3 from member 1. The module also proves the exact zero-prefix delay upper bounds used by the source adapter, exposes exact halt-clock alignment for all three edges, and prints transitive axiom profiles for the validation, clock, delay, and bound theorems. Lower-level `Bounded` implications are retained as explicit intermediate lemmas.
 
 ## Evidence and limits
 
 - Discovery data: `im-results/agent20-roster-merge/merges.json` (blob `72625e1a19dff020797cd960246c3ee0c253efec`) and `weighted.json` (blob `2969261d23b768cc25972f3e7434fce33c92a830`).
-- Reusable semantics and transport: `RosterMerge.lean` and `RosterWitness.lean` in Agent20's directory. These prove the physical blank-tape conjugacy and generic exact-clock / weighted-bound transfer.
+- Reusable semantics and transport: `RosterMerge.lean`, `RosterWitness.lean`, and the new `RosterWeighted.lean` in Agent20's directory. These provide the physical blank-tape conjugacy, exact halt-clock transfer, and generic `WeightedBound` adapter.
 - The finite witness data is computationally decidable, but its theorem is intended to be checked by Lean's kernel against the pinned original `BB6.Coverage` source. No `native_decide`, external oracle, or unproved machine claim is intended.
+- The generic `RosterWeighted.lean` dependency has not yet passed its root source-closure audit: runs 46292449697 and 46292778807 failed in the F321-specific wrapper (unknown `omega` tactic and an unclosed definitional `hb` goal), although the generic `valid_weighted_bound` theorem itself compiled with standard axioms. Agent 28 has been notified; this module intentionally waits on a repaired, source-accepted dependency before its own CI dispatch.
 - Even after source acceptance, this only collapses four literal obligations to one conditional representative obligation. It does not establish a bound for member 0, classify the remaining members of the 515-group list, authenticate a Canonical37 address, or change the accepted global roster.
 
 ## Reproduction
@@ -55,7 +56,7 @@ Use the existing manual source-closure workflow; no new workflow is introduced:
 - root: `im-results/agent21-roster-group52/Group52Witness.lean`
 - preparation profile: `coverage-generators` (unpacks the pinned `BB6Coverage` source and generates its source dependencies)
 - theorem suffix: `group52`
-- minimum printed theorem profiles: 10
+- minimum printed theorem profiles: 18
 - toolchain: Lean 4.36.0-rc2
 
-The local Lean 4.36.0-rc2 executable was reconstructed and version-checked. A local repository source checkout was unavailable because direct GitHub DNS resolution failed; therefore the exact transitive source compile and axiom audit are delegated to the one targeted existing manual CI run. Until that run succeeds, the Lean declarations above remain pending source acceptance.
+The local Lean 4.36.0-rc2 executable was reconstructed and version-checked. A local repository source checkout was unavailable because direct GitHub DNS resolution failed; therefore the exact transitive source compile and axiom audit are delegated to the one targeted existing manual CI run. Until the dependency and this root run succeed, the weighted declarations remain pending source acceptance.
