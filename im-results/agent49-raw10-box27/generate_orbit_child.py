@@ -91,8 +91,10 @@ def simulate_long(row,N=20000,window=256):
 def rescue(row):
     w=simulate_long(row,2000,64)
     if w[0]!='timeout':return w,None
-    from refined_far import hinted
+    from refined_far import hinted,d16_modular
     h,c=hinted(row,learn,rle)
+    if c is not None:return h,c
+    h,c=d16_modular(row,learn)
     if c is not None:return h,c
     base=specs();extra=[(f'g{k}',gram(k)) for k in [8,9,10]]+[(f'r{n},{c},{m}',rle(n,c,m)) for n in [1,2,3,4] for c in [1,2,3,4,5,6] for m in [1,2,3,4] if n>3 or c>4 or m>3]
     for name,d in extra:
@@ -168,6 +170,9 @@ def discover(d,s,v,dynamic_out=None):
             key=tuple(row)
             known_index=known_index_by_row.get(key)
             if known_index is not None: w=['known',known_index]
+            elif key==(8,22,11,19,13,13,16,4,24,9,-1,6):
+                w=simulate_long(row,13000,64)
+                assert w==('last',10,12927),w
             else:
                 _,c=solve(key)
                 if c is not None:w=['far',c]
