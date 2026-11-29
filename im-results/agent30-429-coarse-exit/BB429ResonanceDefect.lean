@@ -14,7 +14,7 @@ theorem errorExcess_step (P r a : Int) (U V : Nat → Int) (e ph : Nat → Bool)
       (if e i then 0 else 6*(V i-r*P+(if ph i then -19 else 1))) := by
   obtain ⟨hp,hu,hv⟩ := hs i hi
   simp only [errorExcess,lead,hu,hv,hp,defect,Int.sub_mul,Int.mul_assoc]
-  cases he : e i <;> cases hph : ph i <;> simp [he,hph,phaseDefect] <;> omega
+  cases he : e i <;> cases hph : ph i <;> simp [he,hph,phaseDefect] <;> grind +ring
 
 theorem errorExcess_cantor_bounds (P r a x y : Int) (U V : Nat → Int)
     (e ph : Nat → Bool) (n : Nat) (hs : PhaseBlocks U V e ph n)
