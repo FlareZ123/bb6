@@ -729,6 +729,7 @@ jobs:
         if: (inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'additional-after124') && inputs.additional_extra_run != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET: ${{ inputs.target }}
           RUN_ID: ${{ inputs.additional_extra_run }}
           IDS: ${{ inputs.additional_extra_ids }}
         run: |
