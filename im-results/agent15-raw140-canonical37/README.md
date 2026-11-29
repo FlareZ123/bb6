@@ -127,6 +127,12 @@ The existing manual workflow `agent10-nov26-weighted-leaves.yml` target
 invalid global Canonical48 draft. The [Critic routing correction](../../communications/broadcast/20261129T1248Z_Critic-raw140-distinguish-nine-hole-root-from-three-hole-subparent.md)
 records why the root/subparent distinction is essential.
 
+## Three-hole root cylinders: independent 44-Cover candidate
+
+The nine-hole root roster has 95 literal three-hole entries among its 814 residuals. These are **not** the earlier three-hole subparent with its own 12-leaf cut. The existing deep/plus decider only searches the 180 one-/two-hole entries. Agent15 extended the exact same cut and finite-automata certificate generator to all 95 three-hole entries: cutoff 10000, translated-cycle lookback 32, at most three split levels, automata through five states. The local C++ candidate run enumerated 1009 distinct open descendants, of which 775 have FAR certificates; 44 entire three-hole cylinders have all branches covered, while 51 remain open. No alias branches occurred. The exact closed IDs are [14,15,17,45,46,47,48,49,50,187,263,264,265,266,294,296,297,300,301,364,396,399,402,403,405,407,463,464,465,467,487,489,490,563,564,612,613,614,617,619,620,621,731,748].
+
+The reproducible [generator](generate_three_root.py) creates source audits checked by the original `ZipThreeHoleAudit` kernel interface, one proof-bearing table per fully closed cylinder, and a JSON complement. [Raw140RootThreeLocal.lean](Raw140RootThreeLocal.lean) checks exact membership in the genuine root roster and gives the proposed **814→770** conditional Cover at weighted bound 10000. [Raw140RootThreePlus.lean](Raw140RootThreePlus.lean) separately proposes **661→617** by filtering the existing plus roster by the new proof-bearing exact tables. The closed three-hole IDs are disjoint from the one-/two-hole plus input domain, but the Lean membership/count checks are still required. Both source gates are pending; do not call the local candidate census a source-accepted Cover. The existing manual dispatcher target `raw140-three-root-local` checks the independent root theorem first. A depth-six search was stopped after 25 seconds, so no depth-six conclusion is made. The 51 surviving three-hole entries and the other larger-hole obligations remain open.
+
 ## Raw37 structural work
 
 Residual 37 has a source-accepted blank entry and common section theorem.
