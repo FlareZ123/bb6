@@ -427,3 +427,8 @@ The stage-4b theorem is a source-accepted DRegular model endpoint, not yet a bla
 ## 2026-11-29 — exact I9 route-DAG exclusion
 
 See [I9RouteExclusion.md](I9RouteExclusion.md). The source-checked query `routeTest (smallParameter 9 108) [] graph` is false: I9 is outside the 1,057,916,215,296 terminal cylinders in this specific 108-layer DAG. This is a kernel-checked finite exclusion, not a nonhalting or machine-verdict theorem. Do not repeat the exact query; pursue later authentic itineraries or another terminal family.
+
+
+## 2026-11-29 — I9 first-return expansion potential
+
+See [I9GrowthInvariant.md](I9GrowthInvariant.md) and [I9GrowthInvariant.lean](I9GrowthInvariant.lean). The probe's affine update plus a proposed eight-symbol suffix-growth bound implies that `P(n,w)=n-4|w|-48` strictly more than doubles. The I9 seed reaches `P=27` after two steps. The arithmetic implication is formalized; the `firstExit/eStep` length bound and original-source bridge remain open. This is a conditional model-level no-cycle/escape result, not a nonhalting theorem.
