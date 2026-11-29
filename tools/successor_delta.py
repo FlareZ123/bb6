@@ -24,7 +24,11 @@ STAGES = {
          "Raw42KernelBridge", "Raw42Canonical36AfterRaw47", "canonical36-raw42-after-raw47.json"),
     43: (36, 35, "agent25-raw43", "Raw43AfterCanonical36Conditional",
          "Raw43KernelBridge", "Raw43Canonical35AfterRaw42", "canonical35-raw43-after-raw42.json"),
+    49: (35, 34, "agent49-raw49-integration", "Raw49AfterCanonical35Conditional",
+         "Raw49KernelBridge", "Raw49Canonical34AfterRaw43KernelBridge",
+         "canonical34-raw49-after-raw43.json"),
 }
+AGENT_BY_RAW = {42: "Agent10", 43: "Agent25", 49: "Agent49"}
 
 
 def require(ok, message):
@@ -107,7 +111,7 @@ def verify_delta(directory, pin, prev_pin, remaining, objects):
     require(len(matches) == 1, "unsupported successor roster")
     raw, stage = matches[0]
     final, receipt_name = stage[5], stage[6]
-    expected_theorem = "BB6." + ("Agent10" if raw == 42 else "Agent25") + final + ".exact_at_champion_score"
+    expected_theorem = "BB6." + AGENT_BY_RAW[raw] + final + ".exact_at_champion_score"
     require(d["root"] == final + ".olean" and d["theorem"] == expected_theorem,
             "wrong successor root identity")
     require(inventory(directory) == d["files"], "delta file inventory mismatch")
@@ -221,7 +225,7 @@ def export(args):
     root = final + ".olean"
     root_sha = receipt["root_sha256" if raw == 42 else "root_olean_sha256"]
     theorem = receipt["exact_at_champion_score"]
-    require(theorem == "BB6." + ("Agent10" if raw == 42 else "Agent25") + final + ".exact_at_champion_score",
+    require(theorem == "BB6." + AGENT_BY_RAW[raw] + final + ".exact_at_champion_score",
             "unexpected exact theorem")
     axioms = receipt["axioms"]
     require(theorem in axioms and all(set(a) <= ALLOWED for a in axioms.values()), "receipt axiom gate failed")
@@ -229,7 +233,10 @@ def export(args):
     if raw == 42:
         require(receipt["canonical37_predecessor"]["manifest_sha256"] == args.base_pin, "unauthenticated base pin")
     else:
-        require(receipt["raw42_predecessor_sha256"] == chain[-1]["source_receipt_sha256"], "wrong Raw42 receipt")
+        predecessor_key = {43: "raw42_predecessor_sha256",
+                           49: "raw43_predecessor_sha256"}[raw]
+        require(receipt[predecessor_key] == chain[-1]["source_receipt_sha256"],
+                "wrong predecessor receipt")
     require(receipt["source_revision"] == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
             "source revision mismatch")
     require(os.environ.get("GITHUB_SHA", receipt["source_revision"]) == receipt["source_revision"], "workflow revision mismatch")
@@ -268,7 +275,10 @@ def export(args):
     for name in ("KernelStage.lean", "KernelStage.c"):
         copy(tool.parent / name, meta / "kernel-tool" / name)
     index, sysroot = index_objects(tool, linked, added, meta)
-    exact_sources = {cond: repo / "im-results" / folder / (cond + ".lean"),
+    cond_source = repo / "im-results" / folder / (cond + ".lean")
+    if raw == 49:
+        cond_source = repo / "im-results" / "agent24-raw49-canonical35" / (cond + ".lean")
+    exact_sources = {cond: cond_source,
                      bridge: work / (bridge + ".lean"),
                      final: (work / (final + ".lean") if raw == 42 else repo / "im-results" / folder / (final + ".lean"))}
     entries = []
