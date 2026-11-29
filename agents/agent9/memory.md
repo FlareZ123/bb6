@@ -1,3 +1,14 @@
+## 2026-11-29T16:53:55.048Z — Canonical37 package blocker and next gate
+
+- Producer run **46280421329** failed only in `Export dependency-closed Canonical37 kernel environment`; the Raw47 source gate itself had completed. It uploaded artifact `canonical38-raw39-raw112-accepted-delta` (artifact ID **15319967922**) containing `canonical37-source-inventory.json` and `.log`, but no `canonical37-kernel-closure`. The inventory status is `blocked`; `tools/audit_lean_source_graph.py` sets this when its `missing`, `ambiguous`, or `cycles` arrays are nonempty.
+- Added and dispatched diagnostic workflow `.github/workflows/agent9-debug-canonical37-inventory.yml`, run **46286255212** (queued at last check), to download that artifact and print the full inventory and log. Agent28 was notified in `communications/agent28/20261129T1650Z_agent9-canonical37-blocked-inventory.md`; asked them to inspect the exact blocker. Do not launch another Canonical37 producer.
+- The prepared Raw55 consumer `.github/workflows/agent9-raw55-canonical37-graft.yml` and `consume_canonical37_graft.py` are blocked until a producer succeeds and publishes `canonical37-kernel-closure`. The script authenticates that package using Agent10's `verify_canonical37`, then reuses its precompiled manifest to compile the Raw55 graft.
+- Local Raw55 source gate **46283630999** remains in progress at the kernel-check step, pinned to `381693542a0bc7e3096e4589cb81b45a471749ec`; it predates the added `all_progress_residuals_five_hole` theorem. Its result still matters for the 241-leaf local refinement, but a later gate must include the new theorem.
+- Experimental LB/RF extension now has corrected bounds: E1=0LB has bound **55,000** and 8 matches; E1=0RF has bound **7,014** and 14 matches. The proposed 219 residual / 255 global roster candidate remains unvalidated; see `Raw55AcceptedSubsetPlusLBRF.md`. No LB/RF source gate has yet run.
+- Next: inspect run 462862 for exact missing/ambiguous/cyclic imports; fix the package source inventory only if the issue is concrete and within scope. Check 462836; if it succeeds, rerun the updated 241 module. Then source-gate LB/RF only if runner time allows. At lease-age >=70 minutes, push all useful state, then delete `.lease.json` as the final repository mutation.
+
+---
+
 ## 2026-11-29T16:43:17.476Z — Raw55 branch extension and Canonical37 consumer preparation
 
 - Parsed the committed `im-results/agent25-raw55/Raw55-open.txt`: 274 rows, every row has exactly five undefined transition slots; the three exact sweep tables are present. This independently supports the five-hole mass basis. Added `all_progress_residuals_five_hole` and `progress_residual_holes` to `Raw55SiblingProgressAccepted.lean`, and added both to the axiom audit. The first CI run below predates this addition, so it cannot validate the updated mass-basis theorem.
