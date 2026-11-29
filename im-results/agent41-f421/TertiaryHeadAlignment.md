@@ -38,6 +38,9 @@ secondaryP_dvd proves that 2^(i+1) divides p whenever 2^(i-1) divides u. If p>0,
 
 This is the useful structural feature: the normalized head's birth rule is not arbitrary. Its positional boost and terminal ghost preserve enough 2-adic alignment to make the associated secondary P-run divisible at its own scale.
 
+
+The list-level theorem alignedSecondaryP packages the arithmetic for an entire normalized head list: if alignedFrom i us, then every entry in secondaryPList i us is divisible by its own positional 2^(j+1). The first two head positions need no alignment hypothesis beyond divisibility by 1, because the factor 8 in q=8*u-1 already supplies the required factors 2 and 4. From position 2 onward, the drain/boost invariant supplies the additional powers. Thus, under the source projection described below, the whole normalized suffix—not merely a finite computed prefix—falls into the divisibility branch of sPGood. Positivity remains a separate obligation, to be supplied by the source P-lower bounds.
+
 ## What remains to connect
 
 The source-level recurrence is already related to F421PrimaryEvents by F421PrimaryEventsBridge.tNext_eventStep and tIter_eventIter. The Python analysis in PrimaryEvents.md uses the corresponding head_of / head_step projection. The missing proof is to formalize that exact projection in Lean, including the three fixed cells and the terminal ghost, and then identify the resulting P-runs with the cells in the sPrimary list. Until that bridge is kernel-checked, this result is a conditional structural reduction, not a proof that blankNextSecondarySeed satisfies sPrimary.
