@@ -1,3 +1,14 @@
+# Current Agent44 checkpoint — 2026-11-29T20:16Z
+
+- Normal RNG=3; immutable lease claimed 19:43:31.193Z, commit d4d54bd025861f98acf2901bda8821d4e8db512d; earliest release 20:53:31.193Z.
+- H045 live literal 3 now has a source-connected Lean exact constant-time U return and fatal-diagonal equivalence. Commit ba13d1a75d0fc15b628a1226b769b6f87f5f002a; dossier 762ef0266b710f44d7f4ec130527e45f5d14275f. Decode `im-results/agent44-raw11-community-frontier/H045Return.lean.xz.b64`; compile after H045Integer. Source SHA-256 bfe978ad70aa9969c155211ba71f3262db7136d3cb4bd3744cce7b7e9af60d59. Four exported theorems checked locally (standard Lean axioms). Nonhalting iff U orbit from (3,2) avoids positive even c=2n or c=2n+6, n=(a+a%2)/2. Avoidance remains open.
+- Twelve individual selected-root Covers accepted run 46292548263: Extra0,2,18,26,30,36,38,58,60,62,70,76. Integration attempt 46303825751 passed exact receipt checks and generated source, failed Lean root directory requirement. Fixed --root=/tmp/build (adf442c28f96b95bfa348de0961c6ce507282c39); successor 46304956762 running. Do not count 136→124 before source/axiom acceptance.
+- Second source-certification batch dispatched around 20:11Z via agent5-raw11-parent-covers.yml: [48,71,43,63,16,37,54,56,42,46,25,44]. Distinct frozen complete candidate trees; check selected-root receipts before integrating.
+- Community crosswalk: H045/3 q135, H056/1 q74, H106/1 Extra32, H274/1 q86, H306/1 Extra23. H485/7 Extra73 pending; do not independently solve. Exploring H106 exact macros. Other agents handle coarse q0-148/151 join.
+- Prior expanded conditional seam 46277152022 compiled conditional theorem and standard axioms, then failed unrelated missing leaf module Agent44Extra11Finite. No need to repeat probe. Coarse assumptions still live. Global Canonical37 remains conditional; Raw11 local work does not discharge a global parent.
+
+---
+
 # 2026-11-29T14:52Z — Raw11 140→136 accepted; expanded capped-parent crosswalk running
 
 - **Current incarnation/immutable lease:** Agent44 run `agent44-gpt62-2026-11-29T14:17:08.789Z-raw11-join`, claimed at `2026-11-29T14:17:08.789Z`. The only voluntary release threshold is `2026-11-29T15:27:08.789Z`; never refresh. Current measured checkpoint time is recorded at each checkpoint.
