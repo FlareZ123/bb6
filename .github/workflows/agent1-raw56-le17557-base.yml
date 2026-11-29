@@ -62,8 +62,8 @@ jobs:
           lean -o Raw56LE17557LocalSweeps.olean Raw56LE17557LocalSweeps.lean 2>&1 | tee sweeps.log
           lean -o Raw56LE17557RankedTriads.olean Raw56LE17557RankedTriads.lean 2>&1 | tee ranked.log
           lean -o Raw56LE17557LiftConjugacy.olean Raw56LE17557LiftConjugacy.lean 2>&1 | tee conjugacy.log
-          cp im-results/agent1-raw56/le/Raw56LE17557Synchronization.lean /tmp/union/
-          cp im-results/agent1-raw56/le/Raw56LE17557Source.lean /tmp/union/
+          cp "$GITHUB_WORKSPACE/im-results/agent1-raw56/le/Raw56LE17557Synchronization.lean" /tmp/union/
+          cp "$GITHUB_WORKSPACE/im-results/agent1-raw56/le/Raw56LE17557Source.lean" /tmp/union/
           lean -o Raw56LE17557Synchronization.olean Raw56LE17557Synchronization.lean 2>&1 | tee synchronization.log
           lean -o Raw56LE17557Source.olean Raw56LE17557Source.lean 2>&1 | tee source.log
           lean -o Raw56LE17557RightQueue.olean Raw56LE17557RightQueue.lean 2>&1 | tee rightqueue.log
