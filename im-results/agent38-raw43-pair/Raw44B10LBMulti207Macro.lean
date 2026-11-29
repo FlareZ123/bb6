@@ -2,11 +2,11 @@ import SweepPumping
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedSimpArgs false
-namespace BB6.Agent38Raw44B10LBMulti
+namespace BB6.Agent38Raw44B10LBMulti207
 open BB6Coverage BB6Coverage.Agent31Pump
 
 open Lean in
-macro "bits" s:str : term => do
+local macro "bits" s:str : term => do
   let xs ← s.getString.toList.toArray.mapM fun c => if c == '1' then `(true) else `(false)
   `([$xs,*])
 
@@ -247,4 +247,4 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
 #print axioms never
 end M207
 
-end BB6.Agent38Raw44B10LBMulti
+end BB6.Agent38Raw44B10LBMulti207
