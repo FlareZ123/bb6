@@ -26,6 +26,13 @@ sys.path.insert(0, str(KERNEL_SLICE))
 from stage_relocate import relocate, sha, write_lines
 
 
+def write_report(work, report):
+    """Publish a complete checkpoint report atomically after the object hash."""
+    tmp = work / "report.json.tmp"
+    tmp.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    os.replace(tmp, work / "report.json")
+
+
 def relocate_chunked(*, producer_files, base, work, root_module, root_names,
                      prefix, tool, comparator=None, comparator_batch=None,
                      allow_compatible=False, chunk_size=64, resume_from=None):
@@ -150,8 +157,7 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
         if groups:
             report["staged_root"] = groups[-1]["stage"]
             report["chunks"] = groups
-            (work / "report.json").write_text(
-                json.dumps(report, indent=2, sort_keys=True) + "\n")
+            write_report(work, report)
             print(
                 f"resumed {len(groups)} authenticated kernel chunks "
                 f"({start_offset}/{len(affected_order)} affected modules)",
@@ -195,16 +201,14 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
         old_stage = stage
         report["staged_root"] = stage
         report["chunks"] = groups
-        (work / "report.json").write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n")
+        write_report(work, report)
         print(stage, groups[-1]["log_tail"], flush=True)
 
     report["mode"] = "chunked-lean-replay"
     report["chunk_size"] = chunk_size
     report["unchanged_objects_copied"] = copied
     report["complete"] = True
-    (work / "report.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\n")
+    write_report(work, report)
     return report, output, names
 
 

@@ -115,7 +115,7 @@ jobs:
             for x in "$RAW47_RUN_ID" "$RAW47_CHECKPOINT_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
               [[ "$x" =~ ^[0-9]+$ ]]
             done
-            python im-results/agent10-raw42-after-raw47/consume.py \
+            timeout --kill-after=30s 145m python im-results/agent10-raw42-after-raw47/consume.py \
               --work /tmp/a10-raw42-canonical36 \
               --raw42-run-id "$RAW42_RUN_ID" \
               --raw42-artifact-dir /tmp/raw42-parent-artifact \
@@ -129,6 +129,27 @@ jobs:
           test -s /tmp/a10-raw42-canonical36/evidence/canonical36-raw42-after-raw47.json
           cat /tmp/a10-raw42-canonical36/evidence/canonical36-raw42-after-raw47.json
 
+      # Save the completed replay prefix before optional closure packaging.
+      # A soft deadline leaves time for the checkpoint upload even on failure.
+      - name: Prepare resumable Raw47 checkpoint
+        id: raw47_checkpoint
+        if: always() && inputs.canonical37_run_id == ''
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python tools/snapshot_raw47_checkpoint.py /tmp/a10-raw42-canonical36/canonical37/raw47-kernel-replay /tmp/raw47-checkpoint-export
+          if [[ -s /tmp/raw47-checkpoint-export/report.json ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.raw47_checkpoint.outputs.ready == 'true'
+        continue-on-error: true
+        with:
+          name: raw47-after-raw112-checkpoint
+          path: /tmp/raw47-checkpoint-export/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
       - name: Export reusable Canonical37 closure from fallback replay
         id: export_canonical37_from_fallback
         if: ${{ success() && inputs.canonical37_run_id == '' }}
