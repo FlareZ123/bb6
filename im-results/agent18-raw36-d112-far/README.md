@@ -1,4 +1,4 @@
-# Raw36 D1=1LA (D112): all fourteen child source gates accepted; parent join pending
+# Raw36 D1=1LA (D112): whole-parent source gate accepted
 
 ## Mathematical target and status
 
@@ -8,7 +8,7 @@ The exact partial machine is
 
 (the Raw36 parent’s direct D1=1LA child). Its canonical first-query census contains **3,841 OPEN one-hole literals**, with candidate weighted bound 1,015. The exact census is pinned by run **46122807180**, artifact **15254284649**, SHA-256 `cb699136a90a91f972542cdd62aa1340d42e58c39dfff867dce5e84444da7866`.
 
-**All 3,841 OPEN literals now have candidate evidence, and all 74 former discovery holdouts have local Lean kernel-checked nonhalting certificates.** All fourteen first-query child source closures have passed their original-source Lean gates. The remaining step is the exact parent join and axiom audit; this is not yet a source-accepted whole-parent Cover. The intended theorem is `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`.
+**All 3,841 OPEN literals now have candidate evidence, and all 74 former discovery holdouts have local Lean kernel-checked nonhalting certificates.** All fourteen first-query child source closures have passed their original-source Lean gates. The exact parent join and axiom audit passed in run 46320394998. The accepted theorem is `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`.
 
 The last former holdout, sorted-roster index 41,
 `1RB0LE_1RC1RC_0RD0RB_0LD1LA_1LF1LD_0LB---`,
@@ -48,7 +48,7 @@ The full generator is `prepare_cover.py`. It combines the pinned FAR/structured 
 
 ## Relation to the global Raw36 obligation
 
-`d112_root_eq` proves that D112 is exactly `BB6.Agent29Raw36.d1Child ⟨true,false,0⟩`, the 1LA member of the six live direct D1 premises in `../agent18-raw36-d101/Raw36ParentLive6D101.lean`. Once the D112 whole-child Cover is source-accepted, it can replace that one premise and yield a five-live conditional Raw36 parent theorem, leaving 0LA, 0LE, 0RE, 1LE, and 1RE. The Raw36 parent remains a retained Canonical37 root until all six direct D1 children are covered and the parent theorem is consumed. **No Canonical37 decrement or BB(6) upper bound is claimed here.**
+`d112_root_eq` proves that D112 is exactly `BB6.Agent29Raw36.d1Child ⟨true,false,0⟩`, the 1LA member of the six live direct D1 premises in `../agent18-raw36-d101/Raw36ParentLive6D101.lean`. The source-accepted D112 whole-child Cover can replace that one premise and yield a five-live conditional Raw36 parent theorem, leaving 0LA, 0LE, 0RE, 1LE, and 1RE. The Raw36 parent remains a retained Canonical37 root until all six direct D1 children are covered and the parent theorem is consumed. **No Canonical37 decrement or BB(6) upper bound is claimed here.**
 
 ## Reproduction
 
@@ -86,7 +86,7 @@ The monolithic attempt [46233921285](https://github.com/FlareZ123/bb6/actions/ru
 | Kid20 | [46250765178](https://github.com/FlareZ123/bb6/actions/runs/46250765178) |
 | Kid22 | [46250768562](https://github.com/FlareZ123/bb6/actions/runs/46250768562) |
 
-Run [46320394998](https://github.com/FlareZ123/bb6/actions/runs/46320394998) is the standalone parent source gate: shared-lean-source-closure.yml, profile raw36-d112-join, root generated/Raw36D112Cover.lean, suffix d112_full_cover, all fourteen run IDs in the table, preserve_compiled=true, commit_source=false. It separates the D112 mathematical proof from upstream Raw36 Live6 dependency assembly.
+Successful run [46320394998](https://github.com/FlareZ123/bb6/actions/runs/46320394998) is the standalone parent source gate: shared-lean-source-closure.yml, profile raw36-d112-join, root generated/Raw36D112Cover.lean, suffix d112_full_cover, all fourteen run IDs in the table, preserve_compiled=true, commit_source=false. It separates the D112 mathematical proof from upstream Raw36 Live6 dependency assembly. Source artifact 15333668351 (SHA256 2ca7cc8235dbf408fd7a878825273d8a272c4bfb6e4f671821655fc8557cb963), compiled artifact 15333609662 (SHA256 0057006e82d31c68041d88396a40091ca697be1692a0becd39129466f8092d41). Both were produced by the successful parent gate.
 
 ## Consuming D112 in Raw36
 
