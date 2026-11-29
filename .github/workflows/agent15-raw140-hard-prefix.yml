@@ -107,7 +107,7 @@ jobs:
               if [ "$TARGET" = third-front ]; then
                 root="$source_dir/Raw14037ThirdFront.lean"
                 ns=Raw14037ThirdFront
-                names=(second_to_g55 g55_to_b2222 b2222_to_depleted depleted_to_d215 blank_to_d215 blank_to_d215_ext)
+                names=(second_to_g55 g55_to_b2222 b2222_to_depleted depleted_to_d62 d62_to_bRight bRight_to_third blank_to_third blank_to_third_ext)
               fi
               ;;
             *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
