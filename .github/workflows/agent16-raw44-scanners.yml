@@ -64,7 +64,7 @@ jobs:
           i=sys.argv[1]
           p=os.environ['PREFIX']
           s=open(f'{p}{i}.log').read()
-          m=re.search(r"'BB6Coverage\\.Agent16\\."+p+i+r"\\.never' depends on axioms: \\[(.*?)\\]",s,re.S)
+          m=re.search(r"'BB6Coverage\.Agent16\."+p+i+r"\.never' depends on axioms: \[(.*?)\]",s,re.S)
           assert m, s
           axioms={v.strip() for v in m[1].split(',') if v.strip()}
           assert axioms <= {'propext','Quot.sound','Classical.choice'}, axioms
