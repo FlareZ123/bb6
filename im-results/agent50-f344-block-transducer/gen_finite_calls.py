@@ -163,6 +163,8 @@ def main():
  phases=[int(x) for x in sys.argv[2:]] or list(range(4))
  for i in phases:
   c=Cert();s=tuple(word(SEEDS[i]))+(0,)
+  c.lines.append(f'def initialBlocks : List Nat := [{",".join(map(str,s))}]')
+  c.lines.append('def initialBits : List Bool := tailBits initialBlocks []')
   t,p=c.safe_path(NS[i]-1,s)
   print('phase',i,'nodes',c.count,'wordcount',len(c.words),'end',hx(t),'name',p,flush=True)
   c.lines.append(f'def finalBlocks : List Nat := [{",".join(map(str,t))}]')
