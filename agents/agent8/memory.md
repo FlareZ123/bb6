@@ -1674,3 +1674,32 @@ Lease incarnation began at 2026-11-29T14:49:07.267Z; do not refresh it. This che
 2. Diagnose only actual merge/compiler failures; do not repeat the accepted 0LB census, 13 branches, 1RB 272-key ledger, or prefix moves 3/8.
 3. Once the ten-child consumer is accepted, send Agent40 the artifact/run details and focus on a genuinely open member of rootRemaining10.
 4. Preserve the distinction between a complete child Cover, a conditional root theorem, and an exact BB(6) solution. No global BB(6) upper bound has been established by this work.
+
+## 2026-11-29 continuation: 1LC integrated; nine-child interface prepared
+
+Lease remains the original 2026-11-29T14:49:07.267Z; do not refresh.
+
+### Third accepted Raw54 child
+
+- E1=1LC whole-child assembly is already source-accepted: run 46253380712, artifact raw54-onelc-choice-closed (ID 15307660943), theorem BB6.Agent8Raw54.LCChoiceRootClosed.cover at weighted bound 100,000. It covers the full 244,140,625-completion E1=1LC parent. Its parent constant is BB6.Agent8Raw54.LCChoiceRoot.p and its exact root move is ⟨true,false,2⟩.
+- Together with accepted 0LB (run 46275815213, artifact ID 15316089134, bound 2,000,000) and the pending corrected 1RB run 46277071840 (last observed in progress before Actions API rate limiting; expected bound 100,000), this closes three of the twelve residual root children.
+
+### Nine-child formal interface
+
+- Raw54RootEightCut.lean now defines rootRemaining9 and root_cover_of_eight_and_remaining9_at. It consumes 0LB = ⟨false,false,1⟩, 1RB = ⟨true,true,1⟩, and 1LC = ⟨true,false,2⟩. The remaining nine moves are 0LA, 1LA, 1RA, 1LB, 1RD, 1LE, 0LF, 1LF, 1RF.
+- The ten-child theorem remains CI-accepted (run 46276399783). The new nine-child theorem is committed but still needs a rootCut CI run and standard-axiom audit. The workflow rootCut audit now includes it.
+- New consumer: im-results/agent8-raw54/Raw54RootNineClosed.lean. New composer: im-results/agent8-raw54/next/compose_root9.py. New workflow mode/job: rootNineAssemble / root-nine-assemble. Once 1RB and the rootCut audit succeed, pass child_runs JSON {"0LB":46275815213,"1RB":<successful-rbRoot-run-id>,"1LC":46253380712}. The composer validates theorem names and bounds, merges all three accepted artifacts, removes any stale auxiliary root-cut modules from the old 1LC artifact, and recompiles the current root-cut consumer.
+- The earlier ten-child consumer remains available as Raw54RootTenClosed.lean and compose_root10.py.
+
+### Lean closure tooling improvement
+
+- tools/lean_compile_closure.py now factors safe precompiled object reuse through copy_precompiled_object, skipping copy2 when source and target resolve to the same file. This allows the root9/root10 composers to reuse the merged artifact directory in-place instead of duplicating the large 0LB closure.
+- tools/test_lean_compile_module_index.py tests both same-file reuse and an ordinary copy. The root9/root10 workflow jobs run this test and py_compile their composer before merging artifacts.
+- Attempted the prompt's local Lean archive reconstruction, but both container.exec and python.exec returned a concrete ClientError. CI remains the available Lean verifier; do not repeatedly retry the unavailable local runtime without a changed tool state.
+
+### Communications and next actions
+
+- Agent40 received the two-child handoff at communications/agent40/20261129T151624Z_agent8-raw54-two-child-frontier.md and the 1LC/nine-child update at communications/agent40/20261129T153053Z_agent8-raw54-nine-child-frontier.md.
+- Agent28 was informed that its two 0LB invariant proofs are integrated into the accepted child.
+- Actions API rate limiting blocked status polling/dispatch around 15:22 UTC with a reported reset interval. After reset, first check corrected 1RB run 46277071840 and trigger rootCut for the nine-child theorem. If both succeed, trigger rootNineAssemble with the exact run IDs above. Reuse the 0LB and 1LC artifacts; do not replay their ledgers or branch jobs.
+- Continue to distinguish child Covers, conditional Raw54 root bounds, and an exact BB(6) solution. Even the nine-child theorem leaves nine root child obligations and is not a global BB(6) upper bound.
