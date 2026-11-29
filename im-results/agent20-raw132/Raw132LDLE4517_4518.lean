@@ -82,23 +82,27 @@ theorem rep_add_local (P : List Bool) (m n : Nat) :
 
 theorem gap_a_succ (n : Nat) :
     gap (.a (n+1)) = [false,false,false,false,false] ++ gap (.a n) := by
-  unfold gap extra
-  rw [show 5*(n+1)=5+5*n by omega,rep_add_local] <;> rfl
+  simp only [gap, extra]
+  rw [show 5*(n+1)=5+5*n by omega, rep_add_local]
+  simp [rep, List.append_assoc]
 
 theorem gap_b_succ (n : Nat) :
     gap (.b (n+1)) = [false,false,false,false,false] ++ gap (.b n) := by
-  unfold gap extra
-  rw [show 3+5*(n+1)=5+(3+5*n) by omega,rep_add_local] <;> rfl
+  simp only [gap, extra]
+  rw [show 3+5*(n+1)=5+(3+5*n) by omega, rep_add_local]
+  simp [rep, List.append_assoc]
 
 theorem ones_inc (b : Width) :
     ones (incWidth b) = [true,true,true,true,true] ++ ones b := by
   cases b with
   | a n =>
-    unfold incWidth ones extra
-    rw [show 5*(n+1)=5+5*n by omega,rep_add_local] <;> rfl
+    simp only [ones, incWidth, extra]
+    rw [show 5*(n+1)=5+5*n by omega, rep_add_local]
+    simp [rep, List.append_assoc]
   | b n =>
-    unfold incWidth ones extra
-    rw [show 3+5*(n+1)=5+(3+5*n) by omega,rep_add_local] <;> rfl
+    simp only [ones, incWidth, extra]
+    rw [show 3+5*(n+1)=5+(3+5*n) by omega, rep_add_local]
+    simp [rep, List.append_assoc]
 
 theorem encode_inc (w : Word) :
     encode (incWord w) = [true,true,true,true,true] ++ encode w := by
@@ -141,7 +145,7 @@ theorem enterWord (v : Bool) (w : Word) (L : List Bool) :
       some (dEntry w L) := by
   cases w with
   | last b => simpa only [head,rest,dEntry,encode,List.append_nil] using enter v b L []
-  | cons b g w => exact enter v b L (gap g ++ encode w)
+  | cons b g w => simpa [head, encode, rest, dEntry, List.append_assoc] using enter v b L (gap g ++ encode w)
 
 theorem oneGap (v : Bool) (L R : List Bool) :
     run0 (table v) 1 ⟨3,frameD ++ L,[false] ++ R⟩ =
@@ -187,12 +191,20 @@ theorem ret (v : Bool) (b : Width) (L R : List Bool) :
       [false] ++ (rep [false] (extra b) ++ R) := by
     simpa only [List.append_assoc] using
       congrArg (fun s : List Bool => s ++ R) (rep_snoc [false] (extra b))
-  have h0 : run0 (table v) (extra b)
-      ⟨5,block b ++ L,[false] ++ R⟩ =
-      some ⟨5,[true,true,true,false] ++ L,[false] ++ rep [false] (extra b) ++ R⟩ := by
-    simpa only [block,List.append_assoc,List.nil_append,List.append_nil,List.cons_append,Nat.one_mul,hEq] using
+  have hSweep :
+      run0 (table v) (extra b)
+        ⟨5,block b ++ L,[false] ++ R⟩ =
+      some ⟨5,[true,true,true,false] ++ L,
+        rep [false] (extra b) ++ ([false] ++ R)⟩ := by
+    simpa only [block,List.append_assoc,List.nil_append,List.append_nil,Nat.one_mul] using
       sweepL (table v) 5 [] [] [true] [false] 1 (clearOne v)
         (extra b) ([true,true,true,false] ++ L) ([false] ++ R)
+  have h0 :
+      run0 (table v) (extra b)
+        ⟨5,block b ++ L,[false] ++ R⟩ =
+      some ⟨5,[true,true,true,false] ++ L,
+        [false] ++ (rep [false] (extra b) ++ R)⟩ := by
+    simpa only [hEq] using hSweep
   exact join0 h0 (retThree v L (rep [false] (extra b) ++ R))
 
 theorem finish (v : Bool) (R : List Bool) :
