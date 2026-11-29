@@ -165,4 +165,10 @@ theorem cover14341 (B : Nat) :
   exact weighted_of_never B m (never14341 m h)
 
 #print axioms cover14341
+theorem cover (B : Nat) :
+    Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,0,17,20,14,19,5,0]) ∧
+    Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,0,17,11,14,22,22,0]) := by
+  exact ⟨cover10147 B, cover14341 B⟩
+
+#print axioms cover
 end BB6.Agent20Raw132LDLEPair
