@@ -163,24 +163,42 @@ nonreachability theorem.
 
 The same source chain's already accepted sixth re-entry returns to regular
 suffix `(01)^3 11`, which is also the suffix at external checkpoint 2.
-An additional Lean extension has been committed to
-`Root13Divergence.lean` and is queued in run
-[46246394637](https://github.com/FlareZ123/bb6/actions/runs/46246394637).
-It derives (t_6\equiv77\pmod{81}), hence the root re-entry parameter is
-(0\pmod3), while every lift in the external checkpoint-2 residual
-cylinder is (2\pmod3). Treat this second exclusion as **pending CI**
-until that run completes.
+An additional Lean extension to `Root13Divergence.lean` derives
+(t_6\equiv77\pmod{81}), hence the root re-entry parameter is
+(0\pmod3), while the DRegular two-step residual family has base parameter
+(2\pmod3). The first attempt, run
+[46246394637](https://github.com/FlareZ123/bb6/actions/runs/46246394637),
+failed because the new block used tactics not imported by this file.
+Commit [36e8775](https://github.com/FlareZ123/bb6/commit/36e87755500a34dd2a61df15773fab36e3fa2f83)
+adds `import Mathlib`, simplifies the lifted Option result, and replaces
+the fragile mod-27 lemma. A fresh run was dispatched on `main`; its result
+is **pending**. Do not treat the second exclusion as CI-accepted yet.
 
-A separate exact-BigInt screen compared all 70,802 DRegular states in the
-source-accepted blank-root prefix through episode 18 against every one of the
-108 external checkpoint suffixes and the full parameter condition
-(a=C_j+3^{108-j}8^j k). It found no exact cylinder hit. Only regular suffixes
-at external checkpoint indices (j=0,1,2,3,4,7,8,9,10) occurred on the
-root's regular path; no regular root state matched a later external suffix.
-This is a reproducible finite model screen, not yet a Lean proof of the scan.
-It narrows the remaining search: any later hit of the external cylinder must
-occur during an exceptional packet path rather than at a DRegular regular
-section.
+The Lean theorem proves the DRegular two-transition source-prefix family.
+Its state agrees with external macro-trace checkpoint 2, but the separate
+`ARegular3AdicBridge` external-ASection wrapper still needs its own
+preflight; keep that identification distinct from the local theorem.
+
+A separate exact-BigInt screen traversed the source-accepted blank-root
+prefix through model index 70,802. It recorded 70,778 DRegular section
+boundaries (including the initial state); 25 packet-internal intermediate
+states were omitted. At each recorded boundary it compared the state against
+all 108 external checkpoint suffixes and the full parameter condition
+(a=C_j+3^{108-j}8^j k). It found no exact cylinder hit. Only suffixes at
+external checkpoint indices (j=0,1,2,3,4,7,8,9,10) occurred at these
+boundaries; no recorded boundary matched j>=11. This is an exact-integer
+model screen, not a Lean proof, and it does not cover packet interiors or
+episodes after 18.
+
+A second boundary screen checked the four conditional suffix-cylinder
+families from `ExternalTM62-Suffix-Cylinders.md`:
+(q,b)=(1,0): 170 states, max v3(a-C)=5;
+(1,1): 0 states;
+(3,1): 4 states, max v3(a-C)=1;
+(4,1): 5 states, max v3(a-C)=3.
+None satisfies the necessary 3^108 congruence in this prefix. These families
+remain conditional on the arbitrary-suffix prefix proof, and the screen
+again omits packet-internal states and later episodes.
 
 Episode 19 and later root continuations remain unaccepted by original-source
 CI. The queued episode-19 continuation was cancelled after the Critic's
