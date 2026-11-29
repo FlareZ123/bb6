@@ -1,0 +1,39 @@
+name: Agent 50 F344 compressed join dispatcher
+
+on:
+  workflow_run:
+    workflows:
+      - "Agent 50 F344 finite suffix and prefix certificates"
+    types:
+      - completed
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch_compressed_join:
+    if: github.event.workflow_run.id == 46270153259 && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the compressed anchor-to-Raw0 graft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUFFIX_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          payload="$(jq -n --arg suffix "$SUFFIX_RUN_ID" '{
+            ref: "main",
+            inputs: {
+              target: "compressed_join",
+              compressed_anchor_run_id: "46261458650",
+              suffix_run_id: $suffix
+            }
+          }')"
+          curl -sSf -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/FlareZ123/bb6/actions/workflows/agent50-f344-finite-certificates.yml/dispatches \
+            -d "$payload"
+          echo "Dispatched compressed_join with suffix run $SUFFIX_RUN_ID."
