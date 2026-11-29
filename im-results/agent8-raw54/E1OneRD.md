@@ -1,4 +1,4 @@
-# Raw54 E1=1RD: all branch covers proved; final aggregate acceptance pending
+# Raw54 E1=1RD: complete source-accepted child Cover
 
 Target: `1RB---_1RC---_0RD---_1LD0LE_---1RD_------`, six unassigned transition slots. The weighted bound used for the complete child is 100,000. This is one of the retained Raw54 parent cylinders, not a global roster removal.
 
@@ -6,7 +6,7 @@ Target: `1RB---_1RC---_0RD---_1LD0LE_---1RD_------`, six unassigned transition s
 
 All eleven heavy E0 children now have **unconditional original-source local Lean 4.36.0-rc2 Covers at weighted bound 100,000**. The local theorem names are `BB6.Agent8Raw54.ChoiceRootClosed.cover00`, `cover05`, `cover06`, `cover07`, `cover11`, `cover12`, `cover13`, `cover17`, `cover18`, `cover19`, `cover23`. Each proof uses the exact table-identity transport, kernel-checked sorted residual-key subset inclusion and the source-accepted residual-bank theorem. Each reported exactly `[propext, Classical.choice, Quot.sound]`. No native oracle or additional axiom was used.
 
-The thirteen non-heavy E0 children and the immediate halt are discharged by `BB6.Agent8Raw54.ChoiceRoot.root`, also compiled locally with standard axioms. That theorem takes precisely the eleven heavy Covers. Consequently the mathematical child partition is closed by the checked components. The aggregate theorem `BB6.Agent8Raw54.ChoiceRootClosed.cover` still requires a successful compilation importing their full source/object closure, so **do not label the whole child as source-accepted or subtract it from a formally accepted roster yet**.
+The thirteen non-heavy E0 children and the immediate halt are discharged by `BB6.Agent8Raw54.ChoiceRoot.root`, also compiled locally with standard axioms. That theorem takes precisely the eleven heavy Covers. Consequently the mathematical child partition is closed by the checked components. The aggregate theorem `BB6.Agent8Raw54.ChoiceRootClosed.cover` passed original-source Lean 4.36.0-rc2 and the standard-axiom gate in [run 46228050992](https://github.com/FlareZ123/bb6/actions/runs/46228050992), yielding [artifact 15297620000](https://github.com/FlareZ123/bb6/actions/runs/46228050992/artifacts/15297620000), SHA-256 `6f85d2bf2934f2ec402558edd55774c710bee9b39b18154a34a2d3cc8721873a`. The whole child is now source-accepted at weighted bound 100,000.
 
 The accepted eleven branch-receipt source jobs are:
 
@@ -32,7 +32,7 @@ Use the existing manual workflow `.github/workflows/agent8-raw54-onerd-choice.ym
 ```json
 {"0":46204349328,"5":46209709601,"6":46209709601,"7":46209709601,"11":46209709601,"12":46204349328,"13":46209709601,"17":46209709601,"18":46209709601,"19":46209709601,"23":46209709601}
 ```
-The revised [root generator](Raw54ChoiceRootGen.py) emits independent `Raw54ChoiceRootJoinNN.lean` modules before the final aggregate; [the receipt consumer](compose_onerd_choice.py) compiles each separately. Locally, all eleven joins took 5.52–23.43 seconds individually (maximum RSS 2,741,096 KiB). The all-import final process incurred extensive paging in a 4 GiB cgroup; use the existing larger runner for the last aggregate and export its audited manifest. No new branch discovery or residual-bank replay is needed. The final theorem is a single application of the already checked `ChoiceRoot.root` to the eleven separately checked Covers.
+The revised [root generator](Raw54ChoiceRootGen.py) emits independent `Raw54ChoiceRootJoinNN.lean` modules before the final aggregate; [the receipt consumer](compose_onerd_choice.py) compiles each separately. Locally, all eleven joins took 5.52–23.43 seconds individually (maximum RSS 2,741,096 KiB). The all-import final process incurred extensive paging in a 4 GiB cgroup; the larger runner successfully completed the last aggregate and exported its audited manifest in the run above. No new branch discovery or residual-bank replay is needed. The final theorem is a single application of the already checked `ChoiceRoot.root` to the eleven separately checked Covers.
 
 ## Historical research and mathematics
 
