@@ -139,3 +139,19 @@ In particular, `p≡2 mod3` A/E terminal exits and some deeper E-reset chains re
 [trace_four_starts.py](trace_four_starts.py) projects 30,000 symbolic return steps from each of four named original blank prefixes and records reproducible digests. Its long projected compositions have no global original-source Lean theorem. The actual-root effort elsewhere in the repository has reached difficult finite exceptional reentries but lacks a universal invariant covering all reachable branches. See [the full log](FULL_RESEARCH_LOG.md) for scope qualifications and exact trace provenance.
 
 **Complementary packet-language priority:** Apply `safeZ` / `safeYPlusK0` only to packet sections that are first shown to be reachable from an authentic blank root, and repair any reachable unsafe A/E p=2 tail with an original-machine return theorem. Rejected sufficient-criterion inputs remain unresolved. This line should support, not replace, the root-level section-return and phase-band programme above.
+
+
+## 2026-11-29: exact totalReplay equivalence for all four raw D roots
+
+`DTotalReplayRoots.lean` now proves, for each of the four authenticated raw blank-root machines D0, D3, D2, and D1, an exact equivalence:
+
+```
+raw blank root halts
+  ↔ ∃ plan d p, totalReplay plan seed [] = .halt d p
+```
+
+The respective empty-suffix seeds are 9, 5, 15, and 39. The proof composes the existing raw-root transfer, each exact blank-prefix observational bridge, and `CompleteReplay.source_prefix_iff`. This strengthens the earlier counted-terminal soundness result: it is now a complete iff decision interface, not merely a transport theorem for a terminal plan already found.
+
+**Source-closure verification passed:** [GitHub Actions run 46302663529](https://github.com/FlareZ123/bb6/actions/runs/46302663529), Lean 4.36.0-rc2. The preparation profile restores the Route/Counted modules together with the OneSided and Guard9 source closure needed by `CompleteReplay`; the four new iff theorems are included in the axiom audit. This is a proof of the interface only: no terminal plan has been exhibited and none of the four roots has been decided.
+
+The immediate next research question is whether a source-reachable pure-unary re-entry from one of the roots enters the certified 108-step halting-cylinder graph, or whether a stronger root-specific invariant can be established. The I5/D3 model residues in `D3I5A108Probe.lean` are screening inputs only until identified with the corresponding Lean source endpoints.
