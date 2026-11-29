@@ -46,6 +46,10 @@ on:
         description: Exact raw11-q0-sharded-recovery artifact name to resume
         type: string
         default: ''
+      prepared_artifact:
+        description: Exact frozen generated-source artifact for the parent (raw11-q0-prepared-<id>-B<bound>-R<residuals>)
+        type: string
+        default: 'raw11-q0-prepared-151-B59642-R0'
       recovery_runs:
         description: JSON array of recovery run IDs for recover-join
         type: string
@@ -862,6 +866,21 @@ jobs:
           run-id: ${{ inputs.core_run }}
           name: raw11-q0-sharded-core-${{ inputs.parent_id }}
           path: /tmp
+      - uses: actions/download-artifact@v4
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          name: ${{ inputs.prepared_artifact }}
+          path: /tmp/prepared
+      - name: Restore exact frozen generated parent sources
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/coarse-generated
+          cp -a /tmp/prepared/. /tmp/coarse-generated/
+          test -f /tmp/coarse-generated/manifest.json
+          test -f /tmp/coarse-generated/shard-0.txt
       - name: Install Lean 4.36.0-rc2 for batch workers
         run: |
           set -euo pipefail
@@ -1058,6 +1077,19 @@ jobs:
           run-id: ${{ inputs.core_run }}
           name: raw11-q0-sharded-core-${{ inputs.parent_id }}
           path: /tmp
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.core_run }}
+          name: ${{ inputs.prepared_artifact }}
+          path: /tmp/prepared
+      - name: Restore exact frozen generated parent sources
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/coarse-generated
+          cp -a /tmp/prepared/. /tmp/coarse-generated/
+          test -f /tmp/coarse-generated/manifest.json
+          test -f /tmp/coarse-generated/shard-0.txt
       - uses: actions/download-artifact@v4
         if: inputs.prior_recovery_run != '' && inputs.prior_recovery_artifact != ''
         with:
