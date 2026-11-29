@@ -3,7 +3,7 @@ const path = require('node:path');
 const route = JSON.parse(fs.readFileSync(path.join(__dirname,'../agent47-raw11-adapter/raw11-route.json')));
 const community = JSON.parse(fs.readFileSync(path.join(__dirname,'../agent19-hard-root-crosswalk/community-input-index.json')));
 const qr=new Set([26,34,39,44,46,48,52,33,49,51,136,137,139,144,145,146,147,152,153,155,...Array.from({length:25},(_,i)=>i),29,31,32,36,38,40,42,43,54,59,61,63,65,67,69,71,79,84,96,97,99,100,101,103,104,105,107,109,111,116,117,119,123,124,125,25,27,30,35,37,41,45,47,50,28,156,53]);
-const ex=new Set([...Array.from({length:41},(_,i)=>85+i),135,136,138,139,141,126,127,128,129,130,137,84,131,133,134,132,140,29,66,55,61,68,69,77,79,24,40,41,52,28]);
+const ex=new Set([...Array.from({length:41},(_,i)=>85+i),135,136,138,139,141,126,127,128,129,130,137,84,131,133,134,132,140,29,66,55,61,68,69,77,79,24,40,41,52,28,0,2,18,26,30,36,38,58,60,62,70,76]);
 const slots=t=>t.replaceAll('_','').match(/.{3}/g);
 const roots=[...route.targets.map((t,i)=>({kind:'q',i,t,s:slots(t),closed:qr.has(i)})),...route.extra.map((t,i)=>({kind:'e',i,t,s:slots(t),closed:ex.has(i)}))];
 const states='ABCDEF';
