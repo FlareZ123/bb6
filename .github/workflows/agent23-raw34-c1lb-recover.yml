@@ -33,24 +33,39 @@ jobs:
       - name: Preserve source-check diagnostics on a branch
         env:
           B1_CODE: ${{ inputs.b1_code }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          find /tmp/child-artifact -maxdepth 5 -type f -printf '%P\\n' | tee /tmp/artifact-files.txt
+          echo "### Recovered artifact files" >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/artifact-files.txt >> "$GITHUB_STEP_SUMMARY"
           BRANCH="agent23-c1lb-b1-${B1_CODE}-recovered-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          DEST="im-results/agent23-raw34-frontier/diagnostics"
-          mkdir -p "$DEST"
-          for FILE in generation.log closure.log unresolved.json manifest.json; do
-            if [ -f "/tmp/child-artifact/$FILE" ]; then
-              cp "/tmp/child-artifact/$FILE" "$DEST/b1-${B1_CODE}-${{ inputs.run_id }}-$FILE"
-            fi
-          done
-          if [ -f "/tmp/child-artifact/imports/Raw34D1RDC1LBB1Code${B1_CODE}.lean" ]; then
-            cp "/tmp/child-artifact/imports/Raw34D1RDC1LBB1Code${B1_CODE}.lean" "$DEST/b1-${B1_CODE}-${{ inputs.run_id }}-root.lean"
+          python - <<'PY'
+          from pathlib import Path
+          import os, shutil
+          src = Path("/tmp/child-artifact")
+          dest = Path("im-results/agent23-raw34-frontier/diagnostics") / (
+              f"b1-{os.environ['B1_CODE']}-{os.environ['GITHUB_RUN_ID']}"
+          )
+          copied = 0
+          for f in src.rglob("*"):
+              if f.is_file() and f.suffix in {".log", ".json", ".lean"}:
+                  rel = f.relative_to(src)
+                  out = dest / rel
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(f, out)
+                  copied += 1
+          print(f"copied {copied} diagnostic/source files")
+          if copied == 0:
+              raise SystemExit("artifact contains no log/json/Lean files")
+          PY
+          git add im-results/agent23-raw34-frontier/diagnostics/
+          if git diff --cached --quiet; then
+            echo "No new diagnostic files to commit" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
-          git add "$DEST/"
           git commit -m "Agent 23: recover C1LB B1 ${B1_CODE} diagnostics"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          git push origin "$BRANCH"
           echo "Recovered diagnostics on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
