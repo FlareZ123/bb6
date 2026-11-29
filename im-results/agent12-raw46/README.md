@@ -18,7 +18,7 @@ The ten unresolved moves are:
 | 0RA | `1RB---_1RC---_0RD0RA_1LD0LC_------_------` | Full-depth canonical diagnostic now has a proposed certificate for every leaf; exact sweep and extended-period FAR source committed; pinned run 46260290007 queued, no kernel-accepted Cover yet |
 | 0RB | `1RB---_1RC---_0RD0RB_1LD0LC_------_------` | Source-accepted full Cover at bound 179 in run 46249603122; Agent10's 690 FAR/sweep-certified leaves and exact theorem axiom audit passed |
 | 0RE | `1RB---_1RC---_0RD0RE_1LD0LC_------_------` | Agent12 exact Lean adapter and parameterized cut; run 46249159379 failed on a generated `WeightedBound 1000`/`7014` type mismatch; emitter fixed, no accepted Cover yet |
-| 1LA | `1RB---_1RC---_0RD1LA_1LD0LC_------_------` | no committed child artifact found |
+| 1LA | `1RB---_1RC---_0RD1LA_1LD0LC_------_------` | Candidate complete diagnostic classification: [C1=1LA dossier](C1OneLA.md), 5,602 horizon leaves classified, shared source checker configured; no accepted Cover |
 | 1LB | `1RB---_1RC---_0RD1LB_1LD0LC_------_------` | Source-accepted full Cover at `WeightedBound 2135`; run 46241012064 passed the full source closure, axiom audit, and claim receipt |
 | 1LE | `1RB---_1RC---_0RD1LE_1LD0LC_------_------` | no committed child artifact found |
 | 1RA | `1RB---_1RC---_0RD1RA_1LD0LC_------_------` | Agent12 exact adapter; first unresolved query B1 at step 8; run 46250458672 failed at dependency-closure compilation; same generated weighted-bound mismatch as 0RE; emitter fixed, no Cover accepted |

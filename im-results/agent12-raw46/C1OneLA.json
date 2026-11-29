@@ -1,0 +1,162 @@
+{
+  "status": "diagnostic only, no kernel-accepted Cover",
+  "parent": "1RB---1RC---0RD1LA1LD0LC------------",
+  "query": {
+    "step": 8,
+    "slot": 3
+  },
+  "cut": 4,
+  "holes": 6,
+  "depth": 6,
+  "limit": 1000,
+  "stats": {
+    "cycle": 136307,
+    "state": 19772,
+    "last": 58352,
+    "horizon": 5602,
+    "depth": 0,
+    "split": 9568,
+    "maxQuery": 465
+  },
+  "base_far": 5585,
+  "extra_far": 17,
+  "unclassified": 0,
+  "extra": [
+    {
+      "table": "1RB1RE1RC0RA0RD1LA1LD0LC1RF0LE1RD---",
+      "width": 4,
+      "runs": 1,
+      "cap": 1,
+      "mod": 1,
+      "states": 554
+    },
+    {
+      "table": "1RB0LE1RC1RA0RD1LA1LD0LC0RA0LF---1RD",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 52
+    },
+    {
+      "table": "1RB0LE1RC1RA0RD1LA1LD0LC0RA1LF---0LC",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 45
+    },
+    {
+      "table": "1RB0RF1RC0RE0RD1LA1LD0LC0LA1RA---0RC",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 57
+    },
+    {
+      "table": "1RB1RF1RC0RE0RD1LA1LD0LC1RC0RF---0RC",
+      "width": 6,
+      "runs": 1,
+      "cap": 1,
+      "mod": 1,
+      "states": 1998
+    },
+    {
+      "table": "1RB0RF1RC0RE0RD1LA1LD0LC0LE1RA---0RC",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 62
+    },
+    {
+      "table": "1RB1RF1RC1RE0RD1LA1LD0LC0RA0RA---0RB",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 34
+    },
+    {
+      "table": "1RB1RF1RC1RE0RD1LA1LD0LC0RA0LB---0RB",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 36
+    },
+    {
+      "table": "1RB1RF1RC1RE0RD1LA1LD0LC0RA1RD---0RB",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 43
+    },
+    {
+      "table": "1RB0RF1RC1RE0RD1LA1LD0LC1RA---1RD0LF",
+      "width": 6,
+      "runs": 1,
+      "cap": 1,
+      "mod": 1,
+      "states": 252
+    },
+    {
+      "table": "1RB0RF1RC1RE0RD1LA1LD0LC0RB1RA---1RD",
+      "width": 5,
+      "runs": 1,
+      "cap": 1,
+      "mod": 1,
+      "states": 74
+    },
+    {
+      "table": "1RB1RF1RC1RE0RD1LA1LD0LC1LB0RA---0RB",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 36
+    },
+    {
+      "table": "1RB0RB1RC1RE0RD1LA1LD0LC1LB0RF---1RA",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 36
+    },
+    {
+      "table": "1RB1RF1RC1RE0RD1LA1LD0LC1RD0RA---0RB",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 43
+    },
+    {
+      "table": "1RB0RB1RC1RE0RD1LA1LD0LC0RF0LB---1RA",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 36
+    },
+    {
+      "table": "1RB0RB1RC1RE0RD1LA1LD0LC0RF0RF---1RA",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 34
+    },
+    {
+      "table": "1RB0LF1RC1RE0RD1LA1LD0LC0RF---1LD1RA",
+      "width": 2,
+      "runs": 1,
+      "cap": 1,
+      "mod": 2,
+      "states": 29
+    }
+  ]
+}
