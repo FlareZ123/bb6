@@ -7192,40 +7192,8 @@
   ],
   "unresolved": [
     {
-      "id": 355,
-      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA0RD"
-    },
-    {
-      "id": 356,
-      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA1RA"
-    },
-    {
-      "id": 436,
-      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LF1RA"
-    },
-    {
       "id": 867,
       "table": "1RB1RE_1RC1LF_0RD0RC_1LD1LA_---0LD_0LA1LF"
-    },
-    {
-      "id": 887,
-      "table": "1RB1RE_1RC1RA_0RD0LE_1LD1LA_0RF0LD_0RC---"
-    },
-    {
-      "id": 888,
-      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_0RF0LD_0RC---"
-    },
-    {
-      "id": 889,
-      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_0RF0LD_1RA---"
-    },
-    {
-      "id": 896,
-      "table": "1RB1RE_1RC1RA_0RD---_1LD1LA_1LF0LD_0RC0RF"
-    },
-    {
-      "id": 901,
-      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_1RF0LD_1LC---"
     }
   ],
   "source": {
@@ -7431,5 +7399,50 @@
     "slot": 11,
     "delay": 0,
     "delayPath": []
-  }
+  },
+  "proofs": [
+    {
+      "id": 355,
+      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA0RD",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M355"
+    },
+    {
+      "id": 356,
+      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA1RA",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M356"
+    },
+    {
+      "id": 436,
+      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LF1RA",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M436"
+    },
+    {
+      "id": 887,
+      "table": "1RB1RE_1RC1RA_0RD0LE_1LD1LA_0RF0LD_0RC---",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M887"
+    },
+    {
+      "id": 888,
+      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_0RF0LD_0RC---",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M888"
+    },
+    {
+      "id": 889,
+      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_0RF0LD_1RA---",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M889"
+    },
+    {
+      "id": 896,
+      "table": "1RB1RE_1RC1RA_0RD---_1LD1LA_1LF0LD_0RC0RF",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M896"
+    },
+    {
+      "id": 901,
+      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_1RF0LD_1LC---",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LDSplice.M901"
+    }
+  ],
+  "modules": [
+    "Raw40A1REE10LDSplice"
+  ]
 }
