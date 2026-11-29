@@ -562,7 +562,7 @@ jobs:
             [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
-            [[ "$PROOF_ROOT" == "im-results/agent18-raw36-d104/Raw36D104RunGrammar.lean" ]]
+            [[ "$PROOF_ROOT" == "im-results/agent18-raw36-d104/Raw36D104RunGrammar.lean" || "$PROOF_ROOT" == "im-results/agent18-raw36-d104/Raw36D104BinaryCounter.lean" ]]
             test -f "$PROOF_ROOT"
             test -f im-results/agent29-raw36/ClosedGrowth.lean
             test -f im-results/agent31-three-hole-tnf/SweepPumping.lean
