@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut]
         default: core
       branches:
         description: Space-separated catalogue keys for branchBatch (max 4)
@@ -31,7 +31,7 @@ permissions:
   contents: write
 jobs:
   check:
-    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover'
+    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1001,3 +1001,69 @@ jobs:
           done
           exit 1
 
+
+  mixed-cut-shards:
+    if: inputs.target == 'mixedCut'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate exact partition and check disjoint proof shard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: bash im-results/agent1-multiparent-cut/raw19-0la-0rd/run_mixed.sh "$SHARD" 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw19-mixed-shard-${{ matrix.shard }}
+          path: |
+            /tmp/raw19-mixed/proof/R19LaRdP*.olean
+            /tmp/raw19-mixed/proof/shard-${{ matrix.shard }}.json
+          retention-days: 30
+          if-no-files-found: error
+  mixed-cut-assembly:
+    if: inputs.target == 'mixedCut'
+    needs: mixed-cut-shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw19-mixed-shard-*
+          merge-multiple: true
+          path: /tmp/raw19-mixed/proof
+      - name: Assemble exact child Cover and audit axiom profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent1-multiparent-cut/raw19-0la-0rd/run_mixed.sh assembly 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw19-mixed-complete
+          path: |
+            /tmp/raw19-mixed/proof/
+            /tmp/raw19-mixed/MixedListCut.lean
+            /tmp/raw19-mixed/MixedListCut.olean
+            /tmp/raw19-mixed/mixed.log
+            /tmp/raw19-mixed/hard.log
+          retention-days: 30
+          if-no-files-found: error
