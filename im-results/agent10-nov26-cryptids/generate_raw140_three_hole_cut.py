@@ -56,7 +56,6 @@ def main():
         far={opens[int(i)]:c for i,c in (l.split() for l in p.stdout.splitlines())}
         print("FAR hits",len(far),"known",len(PROVEN),flush=True)
     assert set(PROVEN)<=set(opens)
-    pending=[]
     def emit(t):
         k=t[0]
         if k=="cycle":
@@ -71,9 +70,27 @@ def main():
             n=PROVEN[p]
             return f".closed (.proven {n}.p {n}.never)"
         if p in far: return ".closed ("+far_data(p,far[p])+")"
-        pending.append(p)
         return ".unresolved"
     body=emit(tree)
+    # Lean's partialResiduals traverses auditMoves in (next,write,right)
+    # order, while byPartialMove stores the 24 children at
+    # 12*write + 6*right + next. Build the expected frontier in Lean's
+    # actual traversal order; keeping the tree's storage order here makes
+    # remainingCodes equality spuriously fail when a subtree has >1 split.
+    pending=[]
+    def collect(t):
+        kind=t[0]
+        if kind=="split":
+            assert len(t[3])==24
+            for q in range(6):
+                for w in range(2):
+                    for r in range(2):
+                        collect(t[3][12*w+6*r+q])
+        elif kind=="open":
+            p=t[1]
+            if p not in PROVEN and p not in far:
+                pending.append(p)
+    collect(tree)
     assert len(far)==54 and len(PROVEN)==15+int(SOURCE)+int(SOURCE86)+int(SOURCE42)+5*int(FAMILY) and len(pending)==20-int(SOURCE)-int(SOURCE86)-int(SOURCE42)-5*int(FAMILY), (len(far),len(PROVEN),len(pending))
     assert all(t.count("---")==1 for t in pending)
     codes=[24 if a=="---" else 4*(ord(a[2])-65)+2*int(a[0])+int(a[1]=="R") for a in parse(PARENT)]
