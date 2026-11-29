@@ -197,6 +197,7 @@ jobs:
               raw133_0rd_1ld) ROOT="$OUT/generated/Raw133_0Rd_1Ld.lean" ;;
               raw133_0rd_1lb) ROOT="$OUT/generated/Raw133_0Rd_1Lb.lean" ;;
               raw133_0rd_0lf) ROOT="$OUT/generated/Raw133_0Rd_0Lf.lean" ;;
+              raw133_0rd_1la) ROOT="$OUT/generated/Raw133_0Rd_1La.lean" ;;
               raw134rf) ROOT="$OUT/generated/Raw134Rf.lean" ;;
             esac
           elif [ "$TARGET" = multiParentMembership ]; then
