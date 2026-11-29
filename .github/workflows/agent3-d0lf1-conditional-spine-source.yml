@@ -5,7 +5,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
         type: choice
-        options: [spine, ordinary, f067, aggregate]
+        options: [spine, ordinary, f067, aggregate, bundle]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -133,6 +133,54 @@ jobs:
             /tmp/d0lf1-bank/compile.log
           if-no-files-found: ignore
           retention-days: 30
+
+  source-f067-bundle:
+    if: inputs.mode == 'bundle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hydrate checksum-pinned original coverage source
+        run: python3 im-results/agent13-coverage/unpack.py
+      - name: Prepare exact source modules
+        run: |
+          set -euo pipefail
+          python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
+          if [[ "${{ inputs.terminal_mode }}" == "direct" ]]; then
+            cp im-results/agent3-raw139-e1-zeroRD/F067RayTerminalDirect.source im-results/agent3-raw139-e1-zeroRD/F067RayTerminalTrace.lean
+          else
+            python3 im-results/agent3-raw139-e1-zeroRD/split-f067-terminal.py
+          fi
+      - name: Preserve exact transitive source closure for local kernel diagnostics
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools python3 - <<'PY'
+          import lean_compile_closure as c
+          from pathlib import Path
+          import shutil, json
+          c.OVERRIDES['BlockFAR']='im-results/agent13-block-far/BlockFAR.lean'
+          index=c.module_index()
+          out=Path('/tmp/f067-source-bundle')
+          rows={}
+          def visit(module, source=None):
+              if module in rows: return
+              source=source or c.resolve_source(module,index)
+              deps=c.parse_imports(source)
+              dest=out/'sources'/(module.replace('.','/')+'.lean')
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(source,dest)
+              rows[module]={'source_path':c.display_source(source),'sha256':c.sha256_file(source),'imports':deps}
+              for dep in deps: visit(dep)
+          visit('F067RayComplete',c.ROOT/'im-results/agent3-raw139-e1-zeroRD/F067RayComplete.lean')
+          (out/'source-manifest.json').write_text(json.dumps({'revision':c.git_revision(c.ROOT),'modules':rows},indent=2))
+          print('Exact source modules:',len(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f067-exact-source-bundle
+          path: /tmp/f067-source-bundle/
+          if-no-files-found: error
+          retention-days: 14
 
   source-f067:
     if: inputs.mode == 'f067'
