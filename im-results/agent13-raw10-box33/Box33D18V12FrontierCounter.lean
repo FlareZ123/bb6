@@ -108,7 +108,6 @@ theorem clearD_even (variant : Bool) (k : Nat) (r : Stream)
     have hr' : (rep false 2 r) 0 = false := by simp [rep]
     rw [ih (rep false 2 r) hr']
     rw [← Box33BinaryCounter.rep_add false (2*k) 2 r]
-    rw [show 2*k+2 = 2*(k+1) by omega]
 
 /-- Odd D sweeps; no condition on the untouched right suffix is required. -/
 theorem clearD_odd (variant : Bool) (k : Nat) (r : Stream) :
@@ -123,7 +122,6 @@ theorem clearD_odd (variant : Bool) (k : Nat) (r : Stream) :
     rw [clearD_pair variant (2*k+1) r, Option.bind_some]
     rw [ih (rep false 2 r)]
     rw [← Box33BinaryCounter.rep_add false (2*k+1) 2 r]
-    rw [show 2*k+1+2 = 2*(k+1)+1 by omega]
 
 /-- The first four steps of the zero-digit branch reach the D sweep. -/
 theorem enterZero (variant : Bool) (k : Nat) (ds : List Digit) :
