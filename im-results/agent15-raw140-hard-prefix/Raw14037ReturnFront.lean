@@ -31,13 +31,14 @@ theorem trip133_snoc (n : Nat) :
   | succ n ih =>
     change S 1::S 3::S 3::trip133 (n+1) = (S 1::S 3::S 3::trip133 n) ++ [S 1,S 3,S 3]
     rw [ih]
+    rfl
 
 theorem sym133_eq (n : Nat) : Raw140ERSuffixClosed.sym133 n = trip133 n := by
   induction n with
   | zero => rfl
   | succ n ih => rw [Raw140ERSuffixClosed.sym133,ih,trip133_snoc]
 
-theorem bank_eq (n : Nat) : bank n = trip133 n := by
+theorem bank_eq (n : Nat) : Raw140VariantTransfer.bank n = trip133 n := by
   induction n with
   | zero => rfl
   | succ n ih => rw [Raw140VariantTransfer.bank,ih,trip133_snoc]
@@ -60,6 +61,12 @@ theorem drain (p n : Nat) :
   simp only [oddword_append,Raw140ERSuffixClosed.oddword_trips133,
     Raw14037EREntry.oddword_bankWord,Raw140ERSuffixClosed.oddword_true,
     sym133_eq,List.append_assoc,List.append_nil,List.cons_append,merge] at h
+  have hmerge : S 3 :: (U 3 p ++ U 3 n) = U 3 (p+1+n) := by
+    rw [show p+1+n=(p+n)+1 by omega]
+    simp only [U,List.replicate_append_replicate,List.replicate_succ]
+  simp only [U] at hmerge
+  simp only [U] at h
+  rw [hmerge] at h
   simpa only [section3,u,s,U,List.replicate_succ,List.replicate_zero,List.cons_append,
     List.append_assoc,List.append_nil,List.nil_append] using h
 
@@ -71,7 +78,7 @@ theorem rotate (p n : Nat) :
   have h' : Reach base
       (boundary 4 true (S 1::(trip133 (u n) ++ S 1::U 3 (p+1+n))) (tailWord (s n)))
       (boundary 4 false (S 1::U 3 (p+1+n)) (S 1::Y n)) := by
-    simpa only [Y,U,List.replicate_zero,List.replicate_succ,List.nil_append,List.cons_append] using h
+    simpa only [Y,U,List.replicate_zero,List.replicate_succ,List.nil_append,List.append_nil,List.cons_append] using h
   exact Reach.trans (drain p n) (Reach.ext (fill_extends _ _) h')
 
 theorem even_front (p n m : Nat) (he : p+1+n = 2*m+2) :
