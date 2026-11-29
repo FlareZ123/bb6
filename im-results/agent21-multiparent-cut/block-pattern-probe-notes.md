@@ -74,3 +74,12 @@ C(k) --17 steps--> A(k+1)  (even k ≥ 2)
 ```
 
 Thus `A(k)` returns to `A(k+2)` after 36 steps, preserving odd `k`. The observed orbit is `A(1) → B(2) → C(2) → A(3) → B(4) → C(4) → A(5) → …`. If these transition lemmas hold on the stated domains, and the represented configurations never read the unassigned A1/E1 slots, then every completion of the F1=1LC partial table follows an infinite trajectory. This is a concrete target for a Lean fixed-arity pattern proof. The sampled base cases do not establish the quantified rules.
+### Base-case transition traces
+
+The finite traces from the sampled base configurations are:
+
+- `A(1) → B(2)` (11 transitions): `D1, E0, F0, E0, F1, C0, B1, C0, B0, C1, D0`.
+- `B(2) → C(2)` (8 transitions): `D1, E0, F0, E0, F1, C0, B0, C1`.
+- `C(2) → A(3)` (17 transitions): `D1, E0, F0, E0, F1, C0, B1, C1, D0, D1, E0, F0, E0, F1, C0, B0, C1`.
+
+These sequences are a useful finite proof skeleton: the same short transition words recur, while the tape-pattern exponents change. A formal proof must still show that the pattern family is preserved and that each trace is valid for every exponent in its stated parity domain.
