@@ -1,6 +1,6 @@
 # F368: weighted reset and asymptotically full prepared-prefix halting density
 
-Agent 45, 2026-11-29. **Unbounded mathematical result about the exact F368 return grammar, not the genuine blank-start verdict.** Uses [F368-return-grammar.md](F368-return-grammar.md), the exact source local transitions (CI 46291433324), [F368PhaseCylinder.lean](F368PhaseCylinder.lean), and the concrete 328-phase fatal word in [F368-short-hazard.md](F368-short-hazard.md).
+Agent 45, 2026-11-29. **Two-step negative drift, exponential prepared-prefix survival bound, and deterministic phase normality obstruction. One-step bounds are source-accepted; the stronger results below are paper proofs using the exact grammar. No genuine blank-start verdict.** Uses [F368-return-grammar.md](F368-return-grammar.md), the exact source local transitions (CI 46291433324), [F368PhaseCylinder.lean](F368PhaseCylinder.lean), and the concrete 328-phase fatal word in [F368-short-hazard.md](F368-short-hazard.md).
 
 ## 1. Weighted anomalies
 
@@ -26,78 +26,87 @@ Proof: induct on the finite evaluation tree (all trees are finite by the lexicog
 
 This completes the simultaneous proof. The choice of double weight for b, rather than merely counting anomalies, is crucial: b->C now has strictly negative drift under clean phase.
 
-## 2. Deterministic consequences
+## 2. Rise protection: consecutive increases are impossible
 
-Write s_j for normalized suffixes of successful phase decisions, p_j=0 clean, p_j=1 pending. If s_0 is nonempty, then until the first return to AA (the empty normalized suffix) or halt,
+Write D,P for the two phase calls. Define Q(g) to mean that every successful D(g) has weight <=W(g), and H(g) to mean the same for both D(g) and P(g). H is unchanged by adding or deleting a leading U/V word: each initial phase is either retained or swapped by scanning this word, a bijection on the two possible phases, and only zero-weight tokens are restored.
 
-    W(s_n) <= W(s_0) + (# pending decisions) - (# clean decisions).
+**Theorem.** If D(w) or P(w) succeeds with output g of weight W(w)+1, then H(g) holds and g=U^j x t for some x in {V,B,b} and Q(t). Here x is the first non-U token, possibly V.
 
-Consequently a clean surplus >=W(s_0) forces a return to AA or halt by that time. In particular W(s_0) consecutive clean decisions reset every normalized suffix to AA or halt. This is an exact unbounded synchronization result, independent of the lengths of all U/V runs.
+Proof by induction on the finite successful evaluation tree. First, if Q(t) and x=B or b, then H(U^j x t): D(x t) decreases weight by at least one, and P(x t) restores U x and D(t), which is nonincreasing. Also Q(empty) holds because D(empty)=V.
 
-Since the concrete AA suffix admits the fatal phase word h=1110 1^15 0 1^307 0 (length 328), every normalized suffix has some fatal unrestricted phase continuation of length <=W(s)+328: first use at most W(s) clean decisions until AA, then h, unless the reset already halted. Every such finite phase history is realizable by a nonzero polynomial prefix using the phase cylinder theorem. There can be no nonempty reachable suffix set closed under all phase decisions and excluding failure.
+- D(empty) cannot rise; D(Bw), D(Cw), D(bw) decrease. D(Uw)=V D(w) rises only if its child does. Its rising output g0 satisfies H and therefore V g0 satisfies H and Q(g0) after the first V. D(Vw)=P(w) inherits both assertions.
+- P(empty)=UB has H by the elementary lemma and Q(empty). P(Uw)=U P(w) inherits both assertions. P(Vw)=UV D(w) restores regular tokens; its tail after V satisfies Q by induction, and H survives the prefix.
+- P(Bw)=UB D(w), P(bw)=Ub D(w) rise only if the D child rises. Q of its output follows by induction, and the elementary lemma proves H of the restored output.
+- P(Cw)=F(g0), with h=E(w), g0=D(h), F=addFour. The inequalities W(h)<=W(w), W(g0)<=W(h)+1 and W(F(g0))<=W(g0)+1 must all be equalities for a total rise of one from W(Cw)=W(w)+1. Apply induction to the successful second child D(h). Its output is U^j x t with Q(t). F changes the first delimiter V->B, B->b, or b->V, with weight differences +1,+1,-2. Equality requires x=V or B, so F(g0) is a U run followed by B or b with the same Q(t). The elementary lemma proves H(F(g0)).
 
-## 3. Fair-phase absorption theorem
+All calls used in the induction are proper subtrees, including the second nested child with possibly longer input. E/M need only the earlier weight bound, not a rise assertion. This completes the proof.
 
-Consider independent fair phase bits and the deterministic normalized suffix transducer, stopping at the first halt. Starting from any nonempty normalized suffix with weight w, couple its weight with a simple symmetric integer walk starting at w, taking increment +1 for pending and -1 for clean. Until the first AA or halt, the actual weight is positive and <= the walk, by section 1. The simple symmetric walk hits zero almost surely. Therefore the suffix process reaches AA or halts almost surely, from every finite suffix.
+**Corollary.** In the normalized phase process (strip the leading U/V run after each output), a successful +1 weight transition prevents the next successful transition from raising weight, regardless of its phase. Any two consecutive successful decisions increase weight by at most one, including decisions crossing AA. In particular, an all-pending run of length k adds at most ceil(k/2) weight.
 
-At each AA visit, inspect the next 328 phase bits. They equal h with conditional probability q=2^(-328), so the probability of avoiding a halt during this attempt is at most 1-q. If the attempt survives, the suffix is finite and has weight <=328 (even from zero, each successful transition adds at most one). By the reset argument it returns to AA or halts almost surely. The next attempt begins at this stopping time, and future independent bits are fresh. The probability of surviving m completed attempts is <=(1-q)^m. A path surviving forever would almost surely complete infinitely many attempts, so its probability is zero.
+## 3. Deterministic pair drift and a necessary root condition
 
-**The fair-phase suffix process halts almost surely, starting from every finite grammar suffix.** This is not an assumption of random behavior of the genuine blank-start orbit; the theorem concerns an explicitly randomized phase input.
+For disjoint phase pairs away from AA, upper increments Y are DD:-2, DP:0, PD:0, PP:+1. The first three follow from the one-step bounds, and PP from section 2. A pair crossing AA is handled by adding one correction for each clean decision initiated at AA (the only exception to clean strict decrease). Thus for any successful sequence of 2N decisions,
 
-A finite quantitative version: from AA, allocate m attempts of length 328 and m-1 reset windows of length L. Let T_328 be the hitting time of zero of a symmetric walk started at 328. Then
+    W(s_2N) <= W(s_0) + N_PP - 2 N_DD + C_AA,
 
-    Pr(survive m*328 + (m-1)*L decisions)
-      <= (1-2^(-328))^m + (m-1) Pr(T_328 > L).
+where N_PP,N_DD count disjoint pairs, C_AA counts clean decisions initiated at AA. In particular any prefix of an infinite successful excursion avoiding AA satisfies N_PP >= 2 N_DD - W(s_0). The one-step clean surplus bound still holds: W(s) consecutive clean decisions force AA or halt. Following that reset by the established 328-phase fatal AA word yields a fatal unrestricted continuation of length <=W(s)+328 from any suffix.
 
-The bound is mathematically useful but not a practical numerical estimate for the authentic orbit. For fixed m, the second term tends to zero as L tends to infinity.
+**Normality obstruction:** no infinite successful phase stream can be binary-normal (all finite binary words have limiting frequency 2^(-length)). Apply the pair inequality to the even and odd pairings of the first n decisions, add, and use nonnegativity of terminal weights. Each clean AA decision is counted at most twice, and the summed pair counts are the overlapping counts up to O(1) endpoints. Hence
 
-## 4. Transfer to finite prepared tapes
+    2 C_AA(n) >= 2 #DD(n) - #PP(n) - O(1).
 
-The exact phase-cylinder identities imply that a successful length-n phase history, or a length-n history whose final decision halts, determines exactly one residue modulo X^n, X=1+z. Conversely each such residue gives precisely that history up to failure. This includes all arbitrary suffixes, since the grammar is total between returns.
+For a normal sequence, liminf C_AA(n)/n >=1/8. On the other hand for each fixed L, every AA visit on a surviving infinite orbit is followed by a word in Safe_L, the finite set of length-L phase words surviving from AA. Normality gives limiting occurrence frequency |Safe_L|/2^L for this set; therefore limsup C_AA(n)/n <= |Safe_L|/2^L. Section 5 proves this fraction tends to zero, a contradiction. It suffices to find a fixed L with |Safe_L|/2^L<1/8 and establish the corresponding frequency inequality for the authentic phase stream. This is a deterministic necessary condition, without any independence assumption for the authentic orbit.
 
-For a monic polynomial P of degree d in z, choosing its d lower coefficients uniformly is equivalent to choosing its d lower X-adic coefficients uniformly: substitution z=X+1 is an invertible triangular linear map preserving the leading coefficient. For n<=d, the residue mod X^n is uniform. Therefore the behavior through the first n decisions (or earlier halt) agrees in law with the fair-phase process above.
+## 4. Exponentially fast fair-phase reset
 
-For fixed starting suffix s, let H_d(s) be the proportion of monic degree-d prefix codes for which the actual F368 prepared tape A(word(P) s, blank) eventually queries D1. For d>=n,
+For independent fair phases, the pair increments Y are iid, with probabilities 1/4,1/2,1/4 at -2,0,+1, respectively. Their mean is -1/4. Start at normalized weight w>0. Let S_k be the unrestricted random walk from w with these increments, and tau its first entrance into (-infinity,0]. Until AA or halt, the grammar weight is positive and dominated by S_k at pair endpoints; the reset time T in decisions is <=2 tau, including resets in midpair.
 
-    H_d(s) >= Pr_fair(halts within n decisions starting from s).
+For t>1 set rho(t)=(t^(-2)+2+t)/4. For 1<t<(1+sqrt(5))/2, rho<1, since t^3-2t^2+1=(t-1)(t^2-t-1). Markov's inequality applied to t^S_k gives
 
-Every such code represents a finite physical U/V prefix (the leading 1 is the sentinel); no infinite tape is required. The right-hand side tends to 1 as n tends to infinity by section 3. Since H_d(s)<=1, we have
+    Pr(T>2k) <= Pr(tau>k) <= t^(w-1) rho(t)^k.
 
-    lim_{d -> infinity} H_d(s) = 1
+In particular resets finish almost surely. The nonnegative martingale t^S_k rho^(-k), stopped at tau or k, gives E[rho^(-tau)]<=t^(w+1): the overshoot S_tau is either -1 or 0, so restrict to tau<=k and take increasing limits. Thus
 
-for every finite grammar suffix s, including AA. Equivalently the subset of nonhalting monic degree-d prepared prefixes has asymptotic density zero. This is a genuine conclusion about finite F368 configurations, not a simulation or a heuristic randomness claim.
+    E[exp(theta T)] <= t^(w+1)  whenever exp(2 theta)<=1/rho(t).
 
-For a fixed grammar suffix that itself begins with a regular U/V word v, normalize it by absorbing v into the polynomial code, i.e. replace P by z^|v|P+code(v). Since z is invertible modulo every power of X, this is a bijection on X-adic residues. Thus the same density statement applies without requiring the initial suffix to be normalized.
+The minimizing t=2^(1/3) gives an explicit exponential single-reset tail. This supersedes the symmetric-walk polynomial-tail comparison.
 
-## 5. Explicit asymptotic rate
+## 5. Exponential fair-phase absorption
 
-The preceding renewal argument also gives a quantitative asymptotic bound. Set h=328 and q=2^(-h). Let G have the geometric distribution on 1,2,... with success probability q, and let T_i be independent hitting times of zero for fair symmetric walks started at h, also independent of G. The actual fair-phase halting time from AA is stochastically dominated by
+Set h=328 and q=2^(-h), the probability of the established AA fatal word. At every AA visit run a trial of up to h decisions. It halts in that trial with probability at least q. After failure, the weight is at most h/2=164 by section 2, even if AA was revisited within the trial. Reset to AA or halt, then repeat. Fresh independent bits at stopping times give almost-sure absorption, since resets are almost surely finite and survival of m completed trials has probability <=(1-q)^m.
 
-    Z = h G + sum_{i=1}^{G-1} T_i.
+For an explicit exponential moment bound set epsilon=q/(4h), t=1+epsilon, theta=epsilon/16=q/(64h). Since epsilon<=1/8,
 
-Indeed every h-bit attempt has conditional failure probability at most 1-q; a failed attempt that survives leaves weight <=h, and the reset time is dominated by T_h even conditional on the entire past. Fresh independent bits at each stopping time give the stated domination by coupling each failure and reset with independent uniform variables. Extra earlier halts only shorten the time.
+    1-rho(t) = (epsilon-epsilon^2-epsilon^3)/(4(1+epsilon)^2)
+             >= epsilon/8.
 
-For 0<r<1, the hitting-time generating function of a symmetric walk started at h is f(r)^h, where f(r)=(1-sqrt(1-r^2))/r. This follows by solving the bounded difference equation F_j=(r/2)(F_{j-1}+F_{j+1}), F_0=1. Summing the geometric series gives
+Hence exp(2theta)<=1/rho and each conditional reset moment is at most b=t^(h/2+1). Let a=exp(theta h). A bound M>=1 for the remaining halting time moment from AA is preserved by one trial plus reset if
 
-    E[r^Z] = q r^h / (1-(1-q)r^h f(r)^h).
+    M >= a [q + (1-q)b M].
 
-Since 1-r^Z >= (1-r^(n+1)) 1_{Z>n}, the probability of surviving n decisions is at most
+Indeed for trial halting probability p>=q the contribution is at most a[p+(1-p)bM], maximal at p=q, even when a reset itself halts (its future contribution is then 1<=M). Apply this recursively with a finite cap on trials (truncating after the final reset), then use monotone convergence. Since h>=3,
 
-    [1 - q r^h/(1-(1-q)r^h f(r)^h)] / (1-r^(n+1)).
+    ab <= exp(epsilon(h/16+h/2+1)) <= exp(q/4) <= 1+q/3,
+    a <= exp(q/64) <= 64/63.
 
-Taking r=1-1/n for n>=2 yields O(h/(q sqrt(n))). Hence for uniform degree-d monic prepared prefixes from AA, the nonhalting proportion is O(h 2^h / sqrt(d)), with h=328 fixed. This is an asymptotic upper bound, not a practical root prediction. An analogous estimate for a fixed nonempty suffix includes its initial walk reset from weight W(s).
+The last bounds use exp(x)<=1/(1-x) for 0<=x<1. Therefore 1-(1-q)ab>=2q/3 and M=aq/[1-(1-q)ab]<=32/21<2 is admissible. For every n>=0, with H the fair-phase halting time,
 
-## 6. Scope and next work
+    Pr(H>n | AA) <= 2 exp(-n/(64*328*2^328)).
 
-The actual blank-start machine is one fixed, highly correlated orbit. A density-zero exceptional set can still contain it; none of the probability or density statements supplies a blank-root halt, BB(6) upper bound, or Cover. This result shifts the nonhalting research target: any authentic infinite orbit must avoid a full-measure basin of prepared-state halts, while keeping exact constraints on phase surplus and resets. Prove or refute that exceptional orbit using actual polynomial arithmetic, rather than postulating independent bits.
+For any fixed normalized nonempty starting suffix of weight w, an initial reset contributes at most the factor t^(w+1). The scale is enormous and the constants conservative; the asymptotic bound is exponential, improving the earlier O(328*2^328/sqrt(n)) estimate.
 
-The weighted induction is a paper proof from the exact grammar; the separate Lean totality closure is being checked. The existing kernel-accepted local transition rules, exact phase-cylinder algebra, and source-level trace-perturbation theorem (CI 46292813276) are the building blocks. The finite 328-phase witness has been independently replayed, with its full uniform source-certificate instance submitted separately.
+## 6. Prepared finite tapes and X-adic survivor dimension
 
-**Source update:** `F368GrammarWeighted.lean`, theorems `F368.Grammar.weightedCertify` and `F368.Grammar.clean_decreases`, compiled successfully in [CI 46293994551](https://github.com/FlareZ123/bb6/actions/runs/46293994551), head `f3dcfff61291d35f997afcaad601195ec3b94faa`. The source-level weighted return inequalities are kernel-accepted; the random walk/density argument remains the paper proof above.
+The exact phase-cylinder theorem associates each surviving length-n phase word with one residue modulo X^n (X=1+z), and the same holds for histories ending in failure at the final decision. For uniform monic degree-d polynomial prefixes, the lower d coefficients in X are uniform by invertible triangular substitution z=X+1. The first n<=d decisions therefore have the fair-phase law. For each fixed grammar suffix s the nonhalting proportion among its monic degree-d prepared prefixes is at most
 
+    2 t^(W(s)+1) exp(-theta d),
 
-## 7. Local density in every X-adic cylinder
+with the extra factor omitted at AA. These are genuine finite physical tapes. A fixed regular prefix of s can be absorbed into P by a unit affine X-adic transform without changing the uniform low-coefficient argument.
 
-Fix any residue P mod X^m and any fixed grammar suffix. The first m phase decisions (or an earlier halt) are identical throughout this cylinder. If already fatal, every member halts. Otherwise the resulting normalized suffix is fixed, and the future code varies by the affine transport P_m ^ X^0 z^E H, with H the unspecified higher X-adic part. Since z^E is a unit in the X-adic topology, uniform independent higher coefficients give uniform future phase decisions. Applying the weighted reset argument to the resulting suffix proves that the limiting halting density is one **within every fixed nonempty residue cylinder**, not merely globally. For finite degree-d monic codes conditioned on the m low X-adic coefficients, this follows by the same triangular uniformity argument as before, for d sufficiently large.
+Condition on any fixed X-adic residue cylinder: its determined history either halts or ends at a fixed suffix, with the higher coefficients transported by a monomial unit. The same exponential conclusion holds with that suffix's fixed prefactor and remaining degree. In F2[[X]] the infinite survivor set is closed (failure has a finite witness), nowhere dense (every surviving cylinder has a fatal extension within W(current suffix)+328 decisions), and Haar-null. Its Hausdorff dimension in the standard ultrametric |X|=1/2 is at most 1-theta/log(2)<1: at depth n, at most 2 t^(W(s)+1) 2^n exp(-theta n) surviving cylinders of diameter <=2^(-n) cover it. The successful phase-history set has the same dimension bound via the cylinder correspondence.
 
-Equivalently, in the completion F2[[X]], the set of infinite input series whose phase process never halts is closed, nowhere dense, and Haar-null. Closedness follows since any halt is witnessed by finitely many decisions; empty interior follows because every surviving cylinder has a fatal extension in at most W(current suffix)+328 additional decisions. Haar-nullity is section 3. This topological observation is about formal input series, while the density conclusion applies to finite prepared tapes. It gives no proof that the fixed genuine blank-start code lies outside that exceptional closed set.
+## 7. Evidence and authentic-root boundary
+
+The one-step bounds in F368GrammarWeighted.lean (weightedCertify, clean_decreases) compiled in [CI 46293994551](https://github.com/FlareZ123/bb6/actions/runs/46293994551), head f3dcfff61291d35f997afcaad601195ec3b94faa. The total grammar and uniform 328-phase prepared hazard are source-accepted in [CI 46293633752](https://github.com/FlareZ123/bb6/actions/runs/46293633752). Sections 2–6 are unbounded paper proofs; no new Lean acceptance is asserted yet. Local exact finite tests found no consecutive rises for arbitrary full D/P compositions through grammar words of length <=7, but the induction supplies the unbounded result.
+
+The genuine blank-start polynomial code P=1 may still be exceptional; no normality assumption about its deterministic sequence is warranted. A new concrete route is to prove an appropriate deterministic frequency constraint on that sequence incompatible with section 3, or find a fatal cylinder hit. No F368 verdict, parent Cover, or global roster decrement follows here.
