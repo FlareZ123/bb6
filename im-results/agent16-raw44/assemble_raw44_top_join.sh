@@ -15,7 +15,8 @@ python - "$M" \
   /tmp/raw44-b1lc-proof \
   /tmp/raw44-b1rb-proof \
   /tmp/raw44-b1rd-proof \
-  /tmp/raw44-b1rc-proof <<'PY'
+  /tmp/raw44-b1rc-proof \
+  /tmp/raw44-b1rc-parent-proof <<'PY'
 import hashlib
 import json
 import shutil
