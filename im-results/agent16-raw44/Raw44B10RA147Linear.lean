@@ -45,7 +45,9 @@ theorem prepare (n : Nat) : run0 table 257 (stage n) = some (body n 11) := by
   simpa only [List.append_assoc,rep] using prep (rep X n)
 
 theorem leftX (L R : List Bool) : run0 table 2 ⟨4,X++L,R⟩ = some ⟨4,L,X++R⟩ := rfl
+
 theorem Astart (R : List Bool) : run0 table 3 ⟨4,[],X++R⟩ = some ⟨0,[false,false,true],[true]++R⟩ := rfl
+
 theorem rightY (L R : List Bool) : run0 table 2 ⟨0,[false,false]++L,Y++R⟩ = some ⟨0,[false,false]++Y++L,R⟩ := rfl
 
 theorem startSweep (j : Nat) (R : List Bool) :
