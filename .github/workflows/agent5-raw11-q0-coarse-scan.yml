@@ -1385,14 +1385,21 @@ jobs:
               missing_roots = sorted(roots_for(shard) - covered.get(shard, set()))
               if missing_roots:
                   missing_by_shard[shard] = missing_roots
-          if missing_by_shard:
-              raise SystemExit(f'recovery does not yet cover all root modules: {missing_by_shard}')
+          pathlib.Path('/tmp/missing-by-shard.json').write_text(json.dumps(missing_by_shard, indent=2) + '\n')
           directories = [existing[i] for i in sorted(existing)] + sorted(set(recovery_dirs))
           pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\n' for d in directories))
-          print(f'validated {len(existing)} original shard artifacts and {len(recovery_dirs)} recovery batch artifacts')
+          print(f'validated {len(existing)} original shard artifacts and {len(recovery_dirs)} recovery batch artifacts; missing roots: {missing_by_shard}')
           PY
           mapfile -t PARTS < /tmp/recovery-part-dirs.txt
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-union "${PARTS[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw11-q0-partial-union-${{ inputs.parent_id }}
+          path: /tmp/coarse-union/
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Record immutable recovery input hashes
         env:
           ID: ${{ inputs.parent_id }}
@@ -1436,6 +1443,16 @@ jobs:
               'recovered_shards': recovered,
           }
           pathlib.Path('/tmp/recovery-inputs.json').write_text(json.dumps(data, indent=2) + '\n')
+          PY
+      - name: Enforce exact root coverage before final parent join
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          missing = json.loads(pathlib.Path('/tmp/missing-by-shard.json').read_text())
+          if missing:
+              raise SystemExit(f'recovery does not yet cover all root modules: {missing}')
+          print('all expected root modules are present in dependency-closed manifests')
           PY
       - uses: actions/upload-artifact@v4
         with:
