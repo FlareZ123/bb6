@@ -2,7 +2,11 @@
 
 Parent: `1RB---_1RC---_0RD---_1LD1RC_------_------`.
 
-**Current accepted result.** The full Lean 4.36.0-rc2 source closure in [run 45908176789](https://github.com/FlareZ123/bb6/actions/runs/45908176789), artifact 15158569727, proves `BB6.Agent7Raw49Progress115.refined`: every machine TNF-quotient-compatible with this parent either satisfies `WeightedBound 7014` or belongs to an explicit list of **115 canonical residual cylinders**. Six child Covers (C0, C2, C3, C4, C5, C8) and four root sweeps are composed. The 115 residuals remain open at the accepted parent-level theorem. This is not a complete Raw49 parent Cover, not an accepted canonical-roster removal, and not a BB(6) upper bound.
+**Current accepted local parent interface.** [Progress95](Raw49Progress95.lean) passed [run 46065382754](https://github.com/FlareZ123/bb6/actions/runs/46065382754), artifact 15230409306, after the accepted Progress97 run 46052879709. It proves that every TNF-quotient-compatible machine either satisfies WeightedBound 7014 or belongs to the exact 95-entry residual roster.
+
+**Latest mathematical advance.** The [Raw49 transfer dossier](../agent7-raw49-transfer/README.md) is the maintained account of the final leaf bank: 48,119 FAR occurrences, 269 recovered sweep proofs, 80 two-sided finite automata, four late last-hole checks, and a general binary-counter/sweep proof of the exceptional C80 leaf. The witness bank passed the hosted gate in run 46273928926, artifact 15315447411. All 95 child compositions are undergoing a single sharded source gate in that run. No complete parent Cover or global roster removal is claimed until its final join succeeds.
+
+The following earlier derivations and cut structure are retained as historical evidence; their old residual counts are superseded by Progress95 and the transfer dossier.
 
 ## Universal sweep families
 
