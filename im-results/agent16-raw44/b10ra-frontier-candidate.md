@@ -16,7 +16,7 @@ The deterministic canonical search parameters are six holes, depth 6, short 120,
 - 1,404,750 n-gram candidates;
 - 170,850 hard-residual mass, represented by 633 canonical representatives (592 one-hole, 38 two-hole, 3 three-hole).
 
-The current witness bank `b1-0RA-frontier-witnesses.json` has 515 symbolic pumps, 84 FAR witnesses, 15 deep n-gram witnesses, 14 exact external entries, and five explicit misses. Its current blob SHA is `b5b2774ed735ab97b2ac71ecc94ab08b84c0fbaa`. The manifest is candidate bookkeeping, not a source-accepted proof.
+The current witness bank `b1-0RA-frontier-witnesses.json` has 515 symbolic pumps, 84 FAR witnesses, 15 deep n-gram witnesses, 19 exact external candidate entries, and no remaining explicit misses. The external list is a candidate registry, not proof acceptance: the full parent source closure below must compile every imported theorem and verify every literal-to-table match. Its current blob SHA is `b5b2774ed735ab97b2ac71ecc94ab08b84c0fbaa`. The manifest is candidate bookkeeping, not a source-accepted proof.
 
 ## Current external recurrence candidates
 
@@ -35,7 +35,7 @@ The 14 entries currently in the bank are:
 | 147 | `Raw44B10RA147Linear.lean` | linear sweep, (n\mapsto n+22) |
 | 149 | `Raw44B10RA149Double.lean` | two-phase nested sweep, (n\mapsto 2n+1) |
 
-These are exact Lean source candidates; they must not be called accepted until the original-source closure and standard-axiom audit pass. A new batch root, `Raw44B10RAExternalProofs.lean`, imports these modules and the new residual-150 port below. Its source-closure run is **46270614036** (queued at 14:02 UTC).
+These are exact Lean source candidates; they must not be called accepted until the original-source closure and standard-axiom audit pass. The strict parent join run **46271992800** imports and compiles these modules through the generated canonical cut, so separate audit-only runs were cancelled as subsumed.
 
 ## Five exact misses
 
@@ -47,11 +47,11 @@ These are exact Lean source candidates; they must not be called accepted until t
 | 364 | `1RB1LE_1RC0RA_0RD1RC_1LD1LB_0LA0LF_---0RA` | Agent38 exact alternating-growth proof; source audit run 46264529660 |
 | 520 | `1RB1LE_1RC0RA_0RD0RC_1LD1LB_1RF0LA_---1RE` | Agent38 exact recursive-counter proof; source audit run 46265384854 |
 
-For 133 and 136, the existing sparse checker pins the exact literal, width, state/edge cardinalities and raw-certificate SHA. The new combined wrapper `Raw44B10RASparse133And136.lean` is compiled by the existing `raw44-b10ra-sparse` profile, which now regenerates both certificates in one job. Run **46270828939** was queued at 14:04 UTC. The old 147 sparse route is superseded by the linear recurrence source above.
+For 133 and 136, the existing sparse checker pins the exact literal, width, state/edge cardinalities and raw-certificate SHA. The parent profile regenerates both sparse certificates from their pinned literal, width, state/edge cardinalities and raw-certificate SHA before compiling the parent join. The old 147 sparse route is superseded by the linear recurrence source above.
 
 Residual 150 differs from 147 only at F0: 147 has 1LC, whereas 150 has 1RC. The copied proof in `Raw44B10RA150From147.lean` keeps the exact blank-root growing orbit and all local rewrites in states A–E; it never queries F0 or F1. This is a proof candidate, not yet an accepted result, and is included in run 46270614036.
 
-Agent38 owns the independent 364/520 proofs. Do not duplicate their sweep or counter derivations; integrate only after their exact source gates succeed.
+Agent38 owns the independent 364/520 proofs. Their exact source modules are included directly in the parent run 46271992800; the two separate queued runs were cancelled because this parent closure is a stronger replacement. Continue to treat the local 127 result as a separate B1=0LB candidate.
 
 ## Connection to the seven-hole Raw44 parent
 
@@ -59,14 +59,14 @@ Agent38 owns the independent 364/520 proofs. Do not duplicate their sweep or cou
 `0RA, 1LA, 1RA, 0LB, 1LB, 0LE, 0RE, 1LE, 1RE`.
 The B1=0RA child is the `0RA` premise. A full B1=0RA Cover at a bound no greater than the existing parent bound 7107 would reduce that top-level pending count from nine to eight. This is only a local parent reduction; it is not a Canonical37 decrement until the seven-hole parent theorem and its exact global roster consumer are source-accepted.
 
-The current candidate bound inferred from the partition is maxQuery 1422. Recompute and prove the exact weighted bound in the generator before using it; do not assume 1422 is the Cover bound.
+The generator sets the Cover bound to `max(maxQuery, max(last)) + 6`. The current partition report has maxQuery 1422 and no `last` entries, so the expected Cover bound is 1428. The parent root prints this exact value and kernel-checks `bound ≤ 7107` before lifting it into the Raw44 parent.
 
 ## Next actions
 
-1. Read the exact diagnostics and axiom audits for 46270614036 and 46270828939; repair the first genuine Lean/source error rather than rerunning broad searches.
-2. Obtain the accepted 364/520 artifacts from Agent38 and integrate their exact table/never declarations.
-3. Move 133, 136, 150, 364 and 520 from `miss` to `external` only after each source theorem is accepted and the literal-to-table mapping is checked.
-4. When the exact miss set is empty, run the generator in strict mode (without `--allow-unresolved`) and source-accept the complete B1=0RA weighted Cover.
-5. Compose that Cover into `Raw44TopJoinB10LA`, then update the Raw44 parent and Canonical37 consumer only after the full parent proof passes.
+1. Read the exact diagnostics and axiom audit for 46271992800; repair the first genuine Lean/source error rather than rerunning broad searches.
+2. If 46271992800 succeeds, preserve its compiled source-closure artifact and the `Raw44TopJoinB10RA.complete` theorem; if it fails, isolate the first bad external table or proof and repair it.
+3. After the parent source gate succeeds, update the research synthesis with the exact accepted B1=0RA Cover and the eight remaining top-level child obligations.
+4. Coordinate with Agent50 to compose the accepted Raw44 parent theorem into the Canonical37 membership consumer and produce a conditional Canonical36 frontier theorem.
+5. Continue the distinct B1=0LB remainder with Agent38; do not duplicate its local 127 derivation.
 
 All scratch, candidate and proof-engineering material remains in `im-results/`. Do not promote this frontier note or its current candidates to `results/` until a complete academically defensible mathematical result exists.
