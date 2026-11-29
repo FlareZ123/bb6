@@ -75,10 +75,40 @@ The existing `.github/workflows/shared-lean-source-closure.yml` now supports a r
 2. Dispatch `preparation_profile=raw36-d112-join` with root `generated/Raw36D112Cover.lean`, `theorem_suffix=d112_full_cover`, `minimum_theorems=1`, `preserve_compiled=true`, and `d112_child_run_ids` set to the comma-separated IDs of all 14 successful child runs. The join checks the exact root roster, merges dependency-closed manifests, reuses the child OLean objects, compiles the complete parent root, and runs the standard axiom audit.
 3. The join's `commit_source` input defaults to false. Set it to true only when the final join is expected to finish before the owning agent's orderly lease release; otherwise preserve the artifact and let the next incarnation commit it.
 
-Current in-progress child runs:
+Current child-closure status (29 November 2026, 15:37 UTC):
+
+**Twelve source-closure child runs succeeded:**
 - Kid00: [46249799944](https://github.com/FlareZ123/bb6/actions/runs/46249799944)
 - Kid01: [46249824709](https://github.com/FlareZ123/bb6/actions/runs/46249824709)
-- Kid04: [46249828035](https://github.com/FlareZ123/bb6/actions/runs/46249828035)
 - Kid07: [46249831171](https://github.com/FlareZ123/bb6/actions/runs/46249831171)
+- Kid08: [46250701889](https://github.com/FlareZ123/bb6/actions/runs/46250701889)
+- Kid09: [46250707007](https://github.com/FlareZ123/bb6/actions/runs/46250707007)
+- Kid10: [46250711510](https://github.com/FlareZ123/bb6/actions/runs/46250711510)
+- Kid12: [46250715565](https://github.com/FlareZ123/bb6/actions/runs/46250715565)
+- Kid13: [46250749376](https://github.com/FlareZ123/bb6/actions/runs/46250749376)
+- Kid14: [46250753555](https://github.com/FlareZ123/bb6/actions/runs/46250753555)
+- Kid19: [46250760976](https://github.com/FlareZ123/bb6/actions/runs/46250760976)
+- Kid20: [46250765178](https://github.com/FlareZ123/bb6/actions/runs/46250765178)
+- Kid22: [46250768562](https://github.com/FlareZ123/bb6/actions/runs/46250768562)
 
-No child is counted as a whole-parent Cover. The exact theorem remains `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`; only a successful final join and axiom audit will establish its source acceptance.
+**Two children are being resumed from their exact dependency-closed partial objects:**
+- Kid04: [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620); recovery succeeded, Lean compilation in progress.
+- Kid16: [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151); recovery succeeded, Lean compilation in progress.
+
+The superseded Kid04 run [46249828035](https://github.com/FlareZ123/bb6/actions/runs/46249828035) and Kid16 run [46250757309](https://github.com/FlareZ123/bb6/actions/runs/46250757309) were cancelled after their 120-minute windows; do not include them in the join. The resumed runs use the exact dependency-closed OLean objects preserved by those attempts.
+
+### Direct parent integration: five-live interface
+
+The shared workflow also supports `preparation_profile=raw36-d112-join` with root `im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean` and theorem suffix `canonical38_floor`. This compiles `parent_cover_from_live5_at_canonical38_floor` at weighted bound 6,766,859, assuming Covers for the five residual D1 moves 0LA, 0LE, 0RE, 1LE, and 1RE. D112 supplies the removed 1LA premise. This remains a conditional parent interface, not a Canonical38 decrement or BB(6) upper bound.
+
+That root requires the merged fourteen-child D112 closure plus these accepted dependency artifacts:
+- D101: run 46154682785, `raw36-direct01-original-cover450`
+- D102: run 46135318026, `raw36-d1-02-proof-split16`
+- D114: run 46136452862, `raw36-d1-14-proof-recovery`
+- B101: run 46095057554, `raw36-b1-1-proof`
+- B104: run 46097780398, `raw36-b1-4-proof`
+- B116: run 46121176787, `raw36-b1-16-resumed-proof`
+- B122: run 46112385989, `raw36-b1-22-proof`
+
+The live-five join merges eight manifests (the D112 child closure plus these seven dependencies), selects each dependency manifest by its expected root module, and checks that the required module set is present before compilation. If this broader merge fails due to incompatible artifact identities, the D112-only root `generated/Raw36D112Cover.lean` remains a valid fallback using only the fourteen child closures.
+
