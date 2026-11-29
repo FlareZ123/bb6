@@ -44,14 +44,14 @@ theorem pair_ones (n : Nat) : rep TT n = o (2*n) := by
   | succ n ih =>
     calc
       rep TT (n+1) = TT ++ rep TT n := rfl
-      _ = o 2 ++ o (2*n) := by rw [ih]; rfl
+      _ = o 2 ++ o (2*n) := by rw [ih]
       _ = o (2*(n+1)) := by rw [ones_add]; congr 1; omega
 
 theorem rotword (j : Nat) : rep X (j+1) = [false]++rep Y j++[true] := by
   calc
     rep X (j+1) = rep X j ++ X := (rep_snoc X j).symm
-    _ = (rep X j ++ [false]) ++ [true] := by simp only [List.append_assoc]; rfl
-    _ = _ := by rw [← rotate false [true] j]; rfl
+    _ = (rep X j ++ [false]) ++ [true] := by simp only [List.append_assoc]
+    _ = _ := by rw [← rotate false [true] j]
 
 def stage (n : Nat) : Z0 := ⟨4,[],[false]++rep Y n++[true]⟩
 def body (j m : Nat) : Z0 := ⟨4,[],[false]++rep Y j++o (3*m+1)⟩
@@ -137,7 +137,6 @@ theorem phase2_step (j m : Nat) :
     simp only [List.append_assoc]
     change [false]++(rep Y (j+3)++(o 1++o (3*m))) = _
     rw [ones_add,show 1+3*m=3*m+1 by omega]
-    simp only [List.append_assoc]
   rw [show 4*j+17=3+2*j+6+2*(j+3)+2 by omega]
   change run0 table _ ⟨4,[],[false]++rep Y j++o (3*(m+1)+1)⟩ =
       some ⟨4,[],[false]++rep Y (j+3)++o (3*m+1)⟩
