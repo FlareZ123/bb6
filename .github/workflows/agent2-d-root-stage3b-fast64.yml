@@ -184,7 +184,27 @@ jobs:
 
           esac
           lean --version
-          lean -DmaxRecDepth=55000 -o "${source_file%.lean}.olean" "$source_file"
+          # Emit periodic progress while the kernel checks this silent, expensive proof.
+          lean -DmaxRecDepth=55000 -o "${source_file%.lean}.olean" "$source_file" &
+          lean_pid=$!
+          (
+            while kill -0 "$lean_pid" 2>/dev/null; do
+              sleep 20
+              if kill -0 "$lean_pid" 2>/dev/null; then
+                echo "Lean compilation still running at $(date -u +%FT%TZ) (pid $lean_pid)"
+              fi
+            done
+          ) &
+          heartbeat_pid=$!
+          set +e
+          wait "$lean_pid"
+          lean_status=$?
+          set -e
+          kill "$heartbeat_pid" 2>/dev/null || true
+          wait "$heartbeat_pid" 2>/dev/null || true
+          if [[ "$lean_status" -ne 0 ]]; then
+            exit "$lean_status"
+          fi
           if [[ -n "$audit_decl" ]] && ! grep -Eq "$audit_decl.*depends on axioms:" lean-audit.log; then
             echo "Missing #print axioms output for $audit_decl" >&2
             exit 1
