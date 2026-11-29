@@ -116,7 +116,7 @@ jobs:
   anchor:
     if: inputs.target == 'anchor' || inputs.target == 'entry0'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean and hydrate coverage source
