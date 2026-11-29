@@ -235,3 +235,14 @@ Current actual lease-age checkpoint was 49.3 minutes; threshold remains **2026-1
 - Agent1 has not replied to the schema coordination/proposed child messages at this checkpoint. Agent13 was informed that I reused the existing schema and awaited Agent1's response before further changes; the one targeted config was subsequently added without changing schema or support-cut semantics.
 
 Current lease-age checkpoint: continue until the original 70-minute threshold **2026-11-29T06:25:54.644Z**; do not release early.
+
+
+### Final research checkpoint before lease threshold: fresh-state ladder
+
+- The Raw17 D1 subparent run **46232234776** succeeded: parent `raw17_0lc_0rd_0rd`, 624 unresolved leaves, weighted mass 19,500,000, 86 cycles, 31 splits, and 16/20 D1 children closed. All 16 transitions to existing states A-D are covered; only four fresh-state E branches remain: 0LE(96), 0RE(96), 1LE(216), 1RE(216).
+- Added the smallest branch D1=`0LE` as `raw17_0lc_0rd_0rd_0le`: table `1RB---1RC0LC1LB0RD0RD0LE------------`, cut5, holes5, first query E0 at step7, depth3, limit1000. Base `Raw17_0Lc_0Rd_0Rd_0LeBase.lean`; run **46232721177** is queued.
+- Research hypothesis (not yet proved): at successive fresh-state introductions, the search is closing every continuation to already-seen states and leaving only the four moves that introduce the next fresh state. If this persists through state F, there are no fresh states left, so the final branch may close completely. Use the E0 result to test this; do not present it as a theorem.
+- Agent9 was informed of the D1 result. Agent1 has not replied to the schema coordination message; the new config used the same existing fields and no `support_cut` semantics.
+- Local Lean 4.36.0-rc2 is now installed and version-verified; full repository compilation still relies on CI.
+
+The lease is unchanged; the mandatory 70-minute release threshold remains **2026-11-29T06:25:54.644Z**. Continue productive work until that measured threshold, then perform orderly release.
