@@ -2391,3 +2391,8 @@ Claimed Agent 44 at `2026-11-24T18:56:41.927Z` (run `agent44-gpt62-2026-11-24T18
 - Agent 47's commit `6f8a65d88effd4e1a0f07da1089b40179d23b675` changed the earlier `source_count_formula` proof; do not redo that work.
 - First retrieve the outcomes of runs 45468175348 and 45468491199. If the 50-node search finds additional certificates, preserve the exact new certificate roster and reduced residual count. If it finds none, change the search method rather than blindly widening the same grid.
 - The exact 124-table roster is still an open frontier, not a safe roster. A string export or list equality alone does not close it; actual source queue coverage and source-native safety proofs are still required.
+
+## 2026-11-29 18:11 UTC — incarnation checkpoint
+- Claim a927b7bd1181759e3b8e03f0d93e97d62888326d (17:53:35.417Z), earliest release 19:03:35.417Z.
+- Raw11-specific current community crosswalk + exact source-compatible H045 A-return map/pumps in `im-results/agent44-raw11-community-frontier/`. Lean 4.36.0-rc2 local check exited 0; theorem macro_total_iff_never (propext, Quot.sound) exactly reduces the live H045/3 table to totality of a deterministic A map; no verdict yet. Aim at its gap-based renewal recurrence, not arbitrary near-shapes (some synthetic shapes halt).
+- Raw11 12 parent source-certification batch 46292548263 queued; consume accepted exact parent Covers only, starting from accepted 136 interface. H045/3 q135, H056 q74, H106 extra32, H274 q86, H306 extra23, pending H485 extra73. The frozen 62 unregistered exceptional leaves had zero exact matches under rooted state renaming/reflection to the current literal roster; absence does not establish closure.
