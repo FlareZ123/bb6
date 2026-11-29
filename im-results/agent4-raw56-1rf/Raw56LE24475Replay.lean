@@ -31,7 +31,7 @@ theorem decodePrepend (b : Bool) (n : Nat) (r : Runs) :
       obtain ⟨c,k⟩ := x
       by_cases h : b=c
       · subst c
-        simp only [prepend,Nat.succ_ne_zero,ite_false,ite_true,decode,repAdd,List.append_assoc]
+        simp only [prepend,Nat.succ_ne_zero,ite_false,if_pos rfl,decode,repAdd,List.append_assoc]
       · simp only [prepend,Nat.succ_ne_zero,ite_false,h,decode]
 
 def norm : Runs → Runs
