@@ -5,30 +5,30 @@ namespace BB6.Agent49.Box27D14V03Counter
 open BB6Coverage BB6Coverage.Agent31Pump
 
 /-!
-Four original Box27 14/3 partial machines implement a counter in
+Five original Box27 14/3 partial machines implement a counter in
 three-bit digits 100 and 101 with sentinel 101. Only even-indexed
 digits may be 101. All macros preserve arbitrary untouched tails.
 The grammar is closed under positive-time returns, proving infinite
 live execution for every completion of F1.
 -/
 inductive Variant
-  | eLeft | aLeft | eRight | dLeft
+  | eLeft | aLeft | eRight | dLeft | bLeft
   deriving DecidableEq, Repr
 
 def table (v : Variant) : PartialMachine := fun s => match s.1.val,s.2 with
   | 0,false => some (some ⟨true,true,1⟩)
   | 0,true => some (some ⟨false,false,2⟩)
   | 1,false => some (some ⟨true,false,2⟩)
-  | 1,true => some (some ⟨true,true,4⟩)
+  | 1,true => some (some ⟨v != .bLeft,v != .bLeft,4⟩)
   | 2,_ => some (some ⟨false,false,3⟩)
   | 3,false => some (some ⟨false,true,3⟩)
   | 3,true => some (some ⟨true,false,0⟩)
   | 4,false => some (some ⟨true,true,1⟩)
-  | 4,true => some (some ⟨v == .eRight,true,5⟩)
+  | 4,true => some (some ⟨v == .eRight || v == .bLeft,true,5⟩)
   | 5,false => some (some (match v with
       | .eLeft => ⟨true,false,4⟩
       | .aLeft => ⟨true,false,0⟩
-      | .eRight => ⟨true,true,4⟩
+      | .eRight | .bLeft => ⟨true,true,4⟩
       | .dLeft => ⟨true,false,3⟩))
   | _,_ => none
 
@@ -50,47 +50,53 @@ inductive Good : List Bool → Prop
 def pairCost : Variant → Nat
   | .eLeft | .aLeft => 8
   | .eRight => 6
-  | .dLeft => 10
+  | .dLeft | .bLeft => 10
 
 def sentinelCost : Variant → Nat
   | .eLeft | .aLeft => 13
   | .eRight => 9
   | .dLeft => 17
+  | .bLeft => 11
 
-theorem first (v : Variant) : run0 (table v) 18 ⟨0,[],[]⟩ = some (front []) := by
+def entryCost (v : Variant) : Nat := if v == .bLeft then 20 else 18
+def lowCost (v : Variant) : Nat := if v == .bLeft then 14 else 12
+def enterCost (v : Variant) : Nat := if v == .bLeft then 5 else 3
+def blankCost (v : Variant) : Nat := if v == .bLeft then 7 else 5
+
+theorem first (v : Variant) : run0 (table v) (entryCost v) ⟨0,[],[]⟩ = some (front []) := by
   cases v <;> rfl
 
 theorem low (v : Variant) (R : List Bool) :
-    run0 (table v) 12 ⟨0,[false,false,false],d0++R⟩ =
+    run0 (table v) (lowCost v) ⟨0,[false,false,false],d0++R⟩ =
       some ⟨0,[false,false,false],d1++R⟩ := by cases v <;> rfl
 
 theorem enter (v : Variant) (R : List Bool) :
-    run0 (table v) 3 ⟨0,[false,false,false],d1++R⟩ =
+    run0 (table v) (enterCost v) ⟨0,[false,false,false],d1++R⟩ =
       some ⟨1,[true,true,true,true,false,false],R⟩ := by cases v <;> rfl
 
 theorem pairAtom (v : Variant) (L R : List Bool) :
-    run0 (table v) (pairCost v) ⟨1,true::L,d0++d1++R⟩ =
-      some ⟨1,true::true::true::true::true::true::true::L,R⟩ := by
+    run0 (table v) (pairCost v) ⟨1,true::true::L,d0++d1++R⟩ =
+      some ⟨1,true::true::true::true::true::true::true::true::L,R⟩ := by
   cases v <;> rfl
 
 theorem stopAtom (v : Variant) (L R : List Bool) :
-    run0 (table v) (pairCost v + 3) ⟨1,true::L,d0++d0++R⟩ =
-      some ⟨0,true::true::true::true::L,d1++R⟩ := by cases v <;> rfl
+    run0 (table v) (pairCost v + 3) ⟨1,true::true::L,d0++d0++R⟩ =
+      some ⟨0,true::true::true::true::true::L,d1++R⟩ := by cases v <;> rfl
 
 theorem blankAtom (v : Variant) (L : List Bool) :
-    run0 (table v) 5 ⟨1,true::L,[]⟩ =
-      some ⟨0,L,d1⟩ := by cases v <;> rfl
+    run0 (table v) (blankCost v) ⟨1,true::true::L,[]⟩ =
+      some ⟨0,true::L,d1⟩ := by cases v <;> rfl
 
 theorem sentinelAtom (v : Variant) (L : List Bool) :
-    run0 (table v) (sentinelCost v) ⟨1,true::L,d1⟩ =
-      some ⟨0,true::true::true::true::L,d1⟩ := by cases v <;> rfl
+    run0 (table v) (sentinelCost v) ⟨1,true::true::L,d1⟩ =
+      some ⟨0,true::true::true::true::true::L,d1⟩ := by cases v <;> rfl
 
 theorem unwindAtom (v : Variant) (L R : List Bool) :
     run0 (table v) 3 ⟨0,ones++L,R⟩ =
       some ⟨0,L,d0++R⟩ := by cases v <;> rfl
 
 theorem norm2 (v : Variant) (R : List Bool) :
-    run0 (table v) 12 ⟨0,[false,false],d0++R⟩ =
+    run0 (table v) (lowCost v) ⟨0,[false,false],d0++R⟩ =
       some ⟨0,[false,false,false],d1++R⟩ := by cases v <;> rfl
 
 theorem norm3 (v : Variant) (R : List Bool) :
@@ -141,14 +147,14 @@ theorem pushPair (v : Variant) (k : Nat) (R : List Bool) :
   rw [stack_succ]
   unfold stack
   simpa only [rep,ones,List.append_assoc,List.cons_append,List.nil_append] using
-    pairAtom v (true::true::rep [true,true,true] (2*k)++[true,false,false]) R
+    pairAtom v (true::rep [true,true,true] (2*k)++[true,false,false]) R
 
 theorem stopPair (v : Variant) (k : Nat) (R : List Bool) :
     run0 (table v) (pairCost v+3) ⟨1,stack k,d0++d0++R⟩ =
       some ⟨0,rep ones (2*k+2)++[true,false,false],d1++R⟩ := by
   unfold stack
   simpa only [rep,ones,List.append_assoc,List.cons_append,List.nil_append] using
-    stopAtom v (true::true::rep [true,true,true] (2*k)++[true,false,false]) R
+    stopAtom v (true::rep [true,true,true] (2*k)++[true,false,false]) R
 
 theorem one_comm (n : Nat) (L : List Bool) :
     true::(rep ones n++L) = rep ones n++true::L := by
@@ -160,11 +166,14 @@ theorem one_comm (n : Nat) (L : List Bool) :
     rw [ih]
 
 theorem stopBlank (v : Variant) (k : Nat) :
-    run0 (table v) 5 ⟨1,stack k,[]⟩ =
+    run0 (table v) (blankCost v) ⟨1,stack k,[]⟩ =
       some ⟨0,rep ones (2*k+1)++[false,false],d1⟩ := by
   have hs : stack k = true::(rep ones (2*k+1)++[false,false]) :=
     (one_comm (2*k+1) [false,false]).symm
   rw [hs]
+  change run0 (table v) (blankCost v)
+    ⟨1,true::true::true::true::(rep ones (2*k)++[false,false]),[]⟩ =
+    some ⟨0,true::true::true::(rep ones (2*k)++[false,false]),d1⟩
   exact blankAtom v _
 
 theorem stopSentinel (v : Variant) (k : Nat) :
@@ -172,7 +181,7 @@ theorem stopSentinel (v : Variant) (k : Nat) :
       some ⟨0,rep ones (2*k+2)++[true,false,false],d1⟩ := by
   unfold stack
   simpa only [rep,ones,List.append_assoc,List.cons_append,List.nil_append] using
-    sentinelAtom v (true::true::rep [true,true,true] (2*k)++[true,false,false])
+    sentinelAtom v (true::rep [true,true,true] (2*k)++[true,false,false])
 
 theorem pad_zero_comm (k : Nat) (ds : List Bool) :
     false::pad k ds = pad k (false::ds) := by
@@ -196,7 +205,7 @@ theorem finishBlank (v : Variant) (k : Nat) :
   have h3 := norm2 v (rep d0 (2*k)++d1)
   have H := join0 (join0 h1 h2) (by
     simpa only [rep,List.append_assoc] using h3)
-  refine ⟨5+3*(2*k+1)+12,true::pad k [],by omega,good_true_pad k,?_⟩
+  refine ⟨blankCost v+3*(2*k+1)+lowCost v,true::pad k [],by omega,good_true_pad k,?_⟩
   simpa only [front,enc,enc_pad,Bool.true_eq,ite_true,List.append_assoc] using H
 
 theorem finishSentinel (v : Variant) (k : Nat) :
@@ -253,24 +262,24 @@ theorem next (v : Variant) (ds : List Bool) (hg : Good ds) :
   cases hg with
   | nil =>
     obtain ⟨t,ds',ht,hg,hr⟩ := finishBlank v 0
-    exact ⟨3+t,ds',by omega,hg,join0 (enter v []) hr⟩
+    exact ⟨enterCost v+t,ds',by omega,hg,join0 (enter v []) hr⟩
   | singleton b =>
     cases b with
-    | false => exact ⟨12,[true],by decide,Good.singleton true,low v d1⟩
+    | false => exact ⟨lowCost v,[true],by cases v <;> decide,Good.singleton true,low v d1⟩
     | true =>
       obtain ⟨t,ds',ht,hg,hr⟩ := finishSentinel v 0
-      exact ⟨3+t,ds',by omega,hg,join0 (enter v d1) hr⟩
+      exact ⟨enterCost v+t,ds',by omega,hg,join0 (enter v d1) hr⟩
   | pair b ds hg =>
     cases b with
-    | false => exact ⟨12,true::false::ds,by decide,Good.pair true ds hg,low v (d0++enc ds)⟩
+    | false => exact ⟨lowCost v,true::false::ds,by cases v <;> decide,Good.pair true ds hg,low v (d0++enc ds)⟩
     | true =>
       obtain ⟨t,ds',ht,hg',hr⟩ := carry v ds hg 0
-      exact ⟨3+t,ds',by omega,hg',join0 (enter v (d0++enc ds)) hr⟩
+      exact ⟨enterCost v+t,ds',by omega,hg',join0 (enter v (d0++enc ds)) hr⟩
 
 theorem arbitrary (v : Variant) (n : Nat) :
     ∃ t ds, n≤t ∧ Good ds ∧ run0 (table v) t ⟨0,[],[]⟩ = some (front ds) := by
   induction n with
-  | zero => exact ⟨18,[],by omega,Good.nil,first v⟩
+  | zero => exact ⟨entryCost v,[],by omega,Good.nil,first v⟩
   | succ n ih =>
     obtain ⟨t,ds,ht,hg,hr⟩ := ih
     obtain ⟨a,ds',ha,hg',hs⟩ := next v ds hg
