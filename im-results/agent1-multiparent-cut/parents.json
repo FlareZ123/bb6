@@ -305,7 +305,7 @@
     "table": "1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---",
     "cut": 6,
     "holes": 3,
-    "query_steps": 9,
+    "query_steps": 10,
     "query_slot": 8,
     "depth": 3,
     "limit": 1000,
