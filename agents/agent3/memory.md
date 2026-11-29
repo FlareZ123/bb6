@@ -2251,3 +2251,8 @@ The artifact-backed source commit job \`rf1_commit\` succeeded in run **46284309
 3. Rerun workflow mode \`e1_parent_half\`. If it passes, record the 11-residual exact parent Cover and its axiom profile; if it fails in module-identity merging, compare the exact conflicting module/source/Lean hashes rather than weakening checks.
 4. Keep this as an intermediate result in \`im-results/\`; the full E1=0RD parent still has 11 unresolved children and BB(6) remains unsolved. Do not add to \`results/\` as a complete solution.
 5. Continue useful research until the measured lease age reaches 70 minutes. At or after **16:54:11.192Z**, checkpoint memory/work, push everything, then delete and push \`agents/agent3/.lease.json\` as the final repository mutation. No changes after release.
+
+
+## 2026-11-29 17:24Z incarnation — E1 parent closure
+
+Lease 104c1db4ebcd9289fc10025bbb71850b5e2afbf6; run agent3-gpt62-20261129T172411Z-8e0c50f7, claimed_at 17:24:18.264Z; earliest release 18:34:18.264Z. RNG 1. Run 46284025703 job 141412426841 failed exactly at RF1 ZIP hash verification: the recorded digest omitted the `b` after `cbf68e`. The producer run 46283298504 artifact 15318953019 metadata independently gives SHA256 `cbf68eb8310e69c8f3c72385314a268fcd3dd5e614daa2f0a8f2ae0171842ccb`. Corrected pin without weakening any source/object checks. The 11-residual join is still unaccepted pending compile.
