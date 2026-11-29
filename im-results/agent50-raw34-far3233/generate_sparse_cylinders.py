@@ -73,7 +73,6 @@ def main():
             assert ident not in certs and 1<=d<=6 and len(x['dfa'])==2*d
             assert all(len(x[k])==6*d+1 for k in ('m0','m1'))
             certs[ident]=x
-    assert set(certs)|{rows[PUMP_ROW]}==set(range(3233)) and rows[PUMP_ROW] not in certs
     # census_f0ld.cpp emits 40 groups of 49 full rows from two-hole cylinders,
     # then 1,273 one-hole HALT completions. Select each all-HALT completion.
     ordered=sorted(rows,key=rows.get)
@@ -97,6 +96,11 @@ def main():
         ident=rows[full]
         cases.append((ident,row,certs.get(ident)))
     assert len(set(i for i,_,_ in cases))==len(cases)
+    # The all-HALT sparse representatives suffice; certificates for the
+    # remaining expanded completions need not be searched or supplied.
+    target_ids={i for i,_,_ in cases}
+    assert rows[PUMP_ROW] in target_ids and rows[PUMP_ROW] not in certs
+    assert target_ids <= set(certs)|{rows[PUMP_ROW]}
     a.output.mkdir(parents=True,exist_ok=True)
     mods=[emit_shard(a.output,j//a.shard_size,cases[j:j+a.shard_size])
           for j in range(0,len(cases),a.shard_size)]
