@@ -33,8 +33,7 @@ class Canonical37ExportCheckpointTests(unittest.TestCase):
         (work / "canonical" / "Raw47Canonical37AfterRaw112.olean").write_bytes(b"root-object")
         bridge = "import Raw39LAComplete\ntheorem bridge : True := True.intro\n"
         raw47_bridge = "import Raw39Canonical40Bridge\ntheorem raw47Bridge : True := True.intro\n"
-        (work / "Raw39Canonical40Bridge.lean").write_text(bridge)
-        (work / "Raw47KernelBridge.lean").write_text(raw47_bridge)
+        (work / "raw47-kernel-replay" / "Raw47KernelBridge.lean").write_text(raw47_bridge)
         (work / "canonical37-generated-sources" / "Raw39Canonical40Bridge.lean").write_text(bridge)
         (work / "canonical37-generated-sources" / "Raw47KernelBridge.lean").write_text(raw47_bridge)
         modules = (
@@ -71,7 +70,7 @@ class Canonical37ExportCheckpointTests(unittest.TestCase):
             "source_revision": revision,
             "remaining_residual_count": 38,
             "raw39_transport_mode": "chunked-kernel-replay",
-            "raw39_bridge_source_sha256": sha256_file(work / "Raw39Canonical40Bridge.lean"),
+            "raw39_bridge_source_sha256": sha256_file(work / "canonical37-generated-sources" / "Raw39Canonical40Bridge.lean"),
         }
         conditional = {"source_revision": revision, "predecessor_source_revision": revision}
         raw47 = {
