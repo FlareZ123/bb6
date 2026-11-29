@@ -87,8 +87,10 @@ echo "open=$(wc -l < 0RF-1LE-full.open) ngram=$(wc -l < 0RF-1LE.ngram) run=$(wc 
 sha256sum 0RF-1LE-full.open 0RF-1LE.ngram 0RF-1LE.run
 
 echo "== emit and compile the F1=1LA five-hole Cover =="
-python3 emit_packed132.py --move 1LA --out "$ROOT/proof1LA" --prefix Raw132RFLELA --chunk 1200
-python3 build132.py "$ROOT/proof1LA" 3
+python3 emit_packed132.py --move 1LA --out proof1LA --prefix Raw132RFLELA --chunk 1200
+python3 build132.py proof1LA 3
+mkdir -p "$ROOT/proof1LA"
+cp -a proof1LA/. "$ROOT/proof1LA/"
 ROOT_SOURCE="$(find "$ROOT/proof1LA" "$TOOL_DIR" -type f -name Raw132RFLELARoot.lean -print -quit)"
 test -n "$ROOT_SOURCE"
 if [[ "$ROOT_SOURCE" != "$ROOT/proof1LA/Raw132RFLELARoot.lean" ]]; then
