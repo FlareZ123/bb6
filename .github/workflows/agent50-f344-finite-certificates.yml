@@ -470,7 +470,24 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Download preserved bridge replay artifact (optional)
+        if: (inputs.target == 'bridge1' && inputs.bridge1_run_id != '') || (inputs.target == 'bridge2' && inputs.bridge2_run_id != '')
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-${{ inputs.target }}
+          path: /tmp/a50-f344/prior-bridge
+          run-id: ${{ inputs.target == 'bridge1' && inputs.bridge1_run_id || inputs.bridge2_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore preserved bridge DAG and exact metadata
+        if: (inputs.target == 'bridge1' && inputs.bridge1_run_id != '') || (inputs.target == 'bridge2' && inputs.bridge2_run_id != '')
+        run: |
+          set -euo pipefail
+          for f in bridge.in bridge.json bridge.dag replay.log; do
+            find /tmp/a50-f344/prior-bridge -type f -name "$f" -exec cp {} /tmp/a50-f344/ \;
+            test -s "/tmp/a50-f344/$f"
+          done
       - name: Generate exact phase bridge and replay hierarchical DAG
+        if: (inputs.target == 'bridge1' && inputs.bridge1_run_id == '') || (inputs.target == 'bridge2' && inputs.bridge2_run_id == '')
         env:
           PHASE: ${{ inputs.target == 'bridge1' && '1' || '2' }}
         run: |
@@ -480,6 +497,12 @@ jobs:
           python3 "$d/generate_bridge_input.py" "$PHASE" /tmp/a50-f344/bridge.in /tmp/a50-f344/bridge.json
           g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/replay
           /tmp/a50-f344/replay /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.in 2> /tmp/a50-f344/replay.log
+      - name: Check DAG metadata and regenerate source endpoint
+        env:
+          PHASE: ${{ inputs.target == 'bridge1' && '1' || '2' }}
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
           python3 "$d/verify_bridge_dag.py" /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.json
           python3 "$d/gen_hier.py" /tmp/a50-f344/bridge.dag "$d" --tag "Bridge$PHASE" --chunk 64 --group 8 --max-width 4096
           python3 "$d/gen_finite_calls.py" "$d" "$PHASE"
