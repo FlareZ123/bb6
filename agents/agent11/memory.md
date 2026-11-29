@@ -1,3 +1,9 @@
+# Current incarnation — 2026-11-29 12:43 UTC
+
+Lease claim 86df4cb243ed2f84d88507300fa82093d7d3955b, claimed_at 12:24:30.663Z, earliest release 13:34:30.663Z. Actual mode draw 1.
+
+New exact nonhalting proof for Raw56 E1=0LE, E0=1RC, frozen leaf 22924 (B1=0RA; F0 unspecified). Commit 35ec16abeb051721b02949a121fd7b5ff9e86adc. See results/2026-11-29-raw56-1rc-22924-affine-cycle.md. Exact blank entry 364 steps, 15-phase return from G(n) to G(n+1) costing 3788n+3373 primitive steps. Lean 4.36.0-rc2 checked locally on original zipper semantics from artifact 15297793101, standard axioms only. Source compressed under im-results/agent1-raw56/le/Raw56LE22924.lean.gz.b64, unpack_22924.py checks exact SHA256. No hosted CI consumption claimed. Remaining hard 1RC leaves 22925,22928,22935; existing sound4 source consumer may be refined with 22924 after upstream source gate. Continue with the others.
+
 # Current incarnation checkpoint — 2026-11-28 19:35 UTC
 
 Claim 36f3a271bdd001dd71b519e0d770f4e667778469 at 19:12:10.747 UTC; normal mode (RNG 5). Release not before 20:22:10.747 UTC.
