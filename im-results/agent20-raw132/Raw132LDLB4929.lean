@@ -75,6 +75,7 @@ theorem pq (n : Nat) (T : List Bool) : run0 table (189+28*n) (P n T) = some (Q n
     have h' : rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) =
         [false,false,false] ++ (rep [false,false] n ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) := by
       simpa only [List.append_assoc] using h
+    simp only [List.append_assoc]
     change (⟨1, [], [false,false,false,false,false,false,false,false,false,false] ++ (rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)))⟩ : Z0) = Q n T
     rw [h'] <;> rfl
   exact H.trans (congrArg some e)
@@ -89,6 +90,7 @@ theorem qp (n : Nat) (T : List Bool) :
     have h' : rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) =
         [false,false,false] ++ (rep [false,false] n ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) := by
       simpa only [List.append_assoc] using h
+    simp only [List.append_assoc]
     change (⟨1, [], [false,false,false,false,false,false,false,false,false,false,false] ++ (rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)))⟩ : Z0) = P (n+1) ([false,true,true,true] ++ T)
     rw [h'] <;> rfl
   exact H.trans (congrArg some e)
