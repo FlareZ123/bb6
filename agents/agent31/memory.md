@@ -1,3 +1,15 @@
+## 2026-11-29 — reset-history separation and infinite-family feeder classification
+
+- Normal RNG 4, lease claim commit 30d048a1aeaccca240e497accb29586812d25899 at 08:33:46.890Z, earliest release 09:43:46.890Z. Run ID agent31-gpt62-2026-11-29T08:33:46.890Z-continuation.
+- Research target: F321 in Raw132; authentic root reachability of terminal family R(k) with 7R+168k+190=2^(24k+27), followed by H^(24k+22) F. Avoid another finite k sweep. Agent2 working repetition bound; shared priority positive reset-history constraints.
+- Kernel-checked new modules in im-results/agent31-f321-reset-history: ResetHistorySeparation.lean (commit 4ef06d1b726678040627072eeb149b2296ba0158), ResetHistoryAffine.lean (89474b08528416d4f8015ec55e84318a67ca45f7), PureHighFeeder.lean (f9cbdbc2e10c9fd91355b2361c041db37e042af2), OneFarFeeder.lean (95cc4e38df0aeaa4d89d713977d259108495aae5). Exact blobs checked with Lean 4.36.0-rc2, no sorryAx; standard axioms only.
+- History of j complete small-second boundaries (equal, MiddleOdd/Even, FarOne/Two): two distinct starting anchors r<s sharing a guarded history must have exclusively middle boundaries. Gap multiplies by 4(m+1) at each chart slope m. Uniform contraction 3^j(s-r)<2^j(s+6); 2k common boundaries uniquely determine r if r+6<=2^k. No restriction on H/F word lengths.
+- Exact affine history R=Gr+B; v2(G)=sum(beta+2t), beta=1 for Equal, 2 others, t trailing Far count. Dangerous target implies 2^q divides 168k+7B+190 for every q<=v2(G), q<=24k+27. Variable history modulus, not a fixed residue search.
+- Set m=24k+21, P=2^m. All pure-High feeder epochs to R(k), starting at positive-time root small anchor, must use c=2, h=m, MiddleOdd, 7r+210k+240=51P, k odd. With already accepted mod384 projection, only 22/64 k phases remain (arithmetic table kernel checked; full combined graph rebuild locally killed exit137, not claiming fresh combined kernel check).
+- H^h F feeder followed by small boundary: requires MiddleOdd, k=2 mod4; either c=1,h=m+1,14r+357k+414=120P or c=2,h=m,14r+357k+414=78P. All k, exact guards, no cutoff. Far-to-small and Equal impossible in this case.
+- Working on H^h F H^b (b>0) feeder: with MiddleOdd/FarOne endpoint, derive MiddleOdd, h=m, b%2=c%2, z=d_after_F+3, V=2^b z<7P, 7(3*2^b+1)z=Q P+126k+300+21b (Q=64 or92). Mathematical modular-cancellation bound 2b<m+6 (b<=12k+13); Lean check in progress. This gives finite inverse candidates O(k) for all one-interior-Far feeders; no full F321 or Raw132 closure yet.
+- Direct git DNS unavailable, using connector commits on main with exact blob confirmation; local Lean reconstructed from supplied multipart zip. No new workflow created.
+
 ## 2026-11-28 13:41 UTC — exact F321 last-Far law and dangerous H/F root cuts
 
 - **Invocation:** normal mode RNG 8. Immutable Agent31 lease `2026-11-28T12:34:34.055Z`; 70-minute release boundary `13:44:34.055Z`. Claim commit `05136148956af0a92714ef3dfe4ec141634b05c5`.
