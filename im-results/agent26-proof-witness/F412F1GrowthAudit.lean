@@ -1,6 +1,8 @@
 import F412F1FiveUnary
 import F412F1Alternating
 import F412F1Auto
+import F412F1AutoExtra
+import F412F1Side
 
 #print axioms BB6.Agent26F412F1FiveUnary.never
 #print axioms BB6.Agent26F412F1Alternating.never
@@ -25,3 +27,13 @@ import F412F1Auto
 #print axioms BB6.Agent26F412F1Auto.Case39.never
 #print axioms BB6.Agent26F412F1Auto.Case40.never
 #print axioms BB6.Agent26F412F1Auto.Case41.never
+
+#print axioms BB6.Agent26F412F1Auto.Case0.never
+#print axioms BB6.Agent26F412F1Auto.Case6.never
+#print axioms BB6.Agent26F412F1Auto.Case5.never
+#print axioms BB6.Agent26F412F1Auto.Case12.never
+#print axioms BB6.Agent26F412F1Side.Case0.never
+#print axioms BB6.Agent26F412F1Side.Case1.never
+#print axioms BB6.Agent26F412F1Side.Case2.never
+#print axioms BB6.Agent26F412F1Side.Case3.never
+#print axioms BB6.Agent26F412F1Side.Case4.never
