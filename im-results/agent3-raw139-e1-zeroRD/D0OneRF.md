@@ -16,3 +16,12 @@ The initial width-two/three candidate pass left six tables. The decisive extra r
 The two width-four phase contexts (indices 570 and 571) close without any bounded-time assumption in the proposed finite-automata invariant. The untrusted graph saturation produced (33 left states, 130 right nodes, 248 events) and (86, 360, 769) respectively before minimization. This is a candidate nonhalting proof, not an accepted Lean theorem.
 
 Reproduce using `discover-d0.js` and the original C++ replay at cutoff 140; reconcile ordered open array and exact counts against `census-d0rf1.json`. Reuse the existing original-source width-four specialization and bridge for the two width-four leaves, and the common width-two/three emitter for the others. No new search is needed. No global roster reduction or BB(6) value is claimed.
+
+## Source-acceptance progress (2026-11-29)
+
+- Workflow run [46274424207](https://github.com/FlareZ123/bb6/actions/runs/46274424207) passed all 16 original-source region shards on source revision `0199cbe6e6d15c2685dabb428a7125b9250457c8`. Each shard's `shardN_checked` theorem was audited against the standard axiom profile at `WeightedBound 8543`.
+- The deterministic plan has no exception indexes. Its ordinary-region Covers and expanded split spine account for the complete D0=1RF census; the remaining step is to compose the spine into one unconditional Cover of this exact parent.
+- `emit-d0rf1-aggregate.py` emits that composition using `Cover.branch`, the exact replay query slots, and the 16 accepted shard theorem banks. The `rf1_aggregate` mode in `.github/workflows/agent3-d0lf1-conditional-spine-source.yml` performs the source-level join.
+- Do not substitute the superficially similar Agent14 D0=1RF source parent. Its table is `[7,24,11,24,14,24,23,16,12,11,24,24]`, whereas this parent is `[7,24,11,24,14,24,23,16,24,13,24,24]`; the two later transition slots differ, so its Cover does not establish this cylinder.
+
+Until the aggregate theorem is accepted, the full D0=1RF parent remains a candidate rather than a proved Cover.
