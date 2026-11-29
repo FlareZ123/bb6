@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompose nine source-accepted Raw10 rectangle-33 child Covers."""
+"""Compile ten pinned Raw10 rectangle-33 child proof inputs into a conditional parent Cover."""
 
 from __future__ import annotations
 
