@@ -24,8 +24,8 @@ noncomputable abbrev roster34 :=
 
 /-- The exact path-addressed Raw49 parent is the kernel-transported parent. -/
 theorem literal_eq_parent :
-    p49 = BB6.Agent49Raw49KernelBridge.parent := by
-  decide
+    p49 = BB6.Agent49Raw49KernelBridge.parent :=
+  sameTable_sound (by decide)
 
 /-- Lift the accepted local 7,014 Cover to the common Canonical35 floor. -/
 theorem p49_cover :
