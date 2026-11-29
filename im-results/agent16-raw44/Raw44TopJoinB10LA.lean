@@ -77,13 +77,13 @@ theorem complete (B : Nat) (hB : 7107 ≤ B)
       (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩).erase ⟨false,true,1⟩,
       Cover (WeightedBound B) (child (some v)) := by
     exact BB6.Agent16Raw44TopJoin.consume B
-      (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩)
-      ⟨false,true,1⟩ (cover_0RB B (by omega)) h
+      ((BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩).erase ⟨false,true,1⟩)
+      ⟨false,true,2⟩ (cover_0RC B hB) h
   have hWithout0LA : ∀ v ∈ BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩,
       Cover (WeightedBound B) (child (some v)) := by
     exact BB6.Agent16Raw44TopJoin.consume B
       (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩)
-      ⟨false,true,2⟩ (cover_0RC B hB) hWithout0LA0RB
+      ⟨false,true,1⟩ (cover_0RB B (by omega)) hWithout0LA0RB
   have hAll : ∀ v ∈ BB6.Agent16Raw44TopJoinFurther.pending,
       Cover (WeightedBound B) (child (some v)) := by
     exact BB6.Agent16Raw44TopJoin.consume B
