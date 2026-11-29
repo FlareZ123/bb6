@@ -77,18 +77,18 @@ theorem edge31_clock_group52 (n : Nat) :
 /-- Lower-level weighted blank-delay transport for member 1. -/
 theorem member1_bound_group52 (B : Nat)
     (h0 : Bounded member0 B 0) : Bounded member1 B 0 :=
-  valid_bound edge10 edge10_valid_group52 B 0 0 (by omega) h0
+  valid_bound edge10 edge10_valid_group52 B 0 0 (by decide) h0
 
 /-- Lower-level weighted blank-delay transport for member 2. -/
 theorem member2_bound_group52 (B : Nat)
     (h0 : Bounded member0 B 0) : Bounded member2 B 1 :=
-  valid_bound edge20 edge20_valid_group52 B 1 0 (by omega) h0
+  valid_bound edge20 edge20_valid_group52 B 1 0 (by decide) h0
 
 /-- Lower-level weighted blank-delay transport for member 3, composed
     through member 1. -/
 theorem member3_bound_group52 (B : Nat)
     (h0 : Bounded member0 B 0) : Bounded member3 B 0 :=
-  valid_bound edge31 edge31_valid_group52 B 0 0 (by omega)
+  valid_bound edge31 edge31_valid_group52 B 0 0 (by decide)
     (member1_bound_group52 B h0)
 
 /-- One lower-level bound on member 0 supplies all four bounds. -/
@@ -123,7 +123,7 @@ theorem member1_weighted_group52 (B : Nat)
     WeightedBound B (toAgent8Machine (literal member1)) :=
   valid_weighted_bound edge10 edge10_valid_group52 B 0 0
     member1_delay_bound_group52 member0_zero_delay_group52
-    (by omega) h0
+    (by decide) h0
 
 /-- Member 2's exact one-step surcharge is retained in the source bound. -/
 theorem member2_weighted_group52 (B : Nat)
@@ -131,7 +131,7 @@ theorem member2_weighted_group52 (B : Nat)
     WeightedBound B (toAgent8Machine (literal member2)) :=
   valid_weighted_bound edge20 edge20_valid_group52 B 1 0
     member2_delay_bound_group52 member0_zero_delay_group52
-    (by omega) h0
+    (by decide) h0
 
 /-- Member 3's source bound is composed through member 1. -/
 theorem member3_weighted_group52 (B : Nat)
@@ -140,7 +140,7 @@ theorem member3_weighted_group52 (B : Nat)
   valid_weighted_bound edge31 edge31_valid_group52 B 0 0
     member3_delay_bound_group52
     (by decide : 0 ∈ delays (zeroNext (toAgent8Machine (literal member1))) 0)
-    (by omega)
+    (by decide)
     (member1_weighted_group52 B h0)
 
 /-- One actual source WeightedBound for member 0 supplies the four
