@@ -1,6 +1,6 @@
 # Raw46 residual 46 — first-hole child Covers
 
-This directory studies Canonical38 residual index 46, whose exact partial table is:
+This directory studies Raw46, one of the 37 retained Canonical37 residual hypotheses, whose exact partial table is:
 
 ```
 1RB---_1RC---_0RD---_1LD0LC_------_------
@@ -16,12 +16,12 @@ The ten unresolved moves are:
 |---|---|---|
 | 0LE | `1RB---_1RC---_0RD0LE_1LD0LC_------_------` | Agent1 source run 46244970713 ended with runner shutdown (exit 143) after all 24 child modules and root compilation began; no Lean error or Cover receipt |
 | 0RA | `1RB---_1RC---_0RD0RA_1LD0LC_------_------` | Agent10 communication reports ten cycle closures; no committed full Cover found |
-| 0RB | `1RB---_1RC---_0RD0RB_1LD0LC_------_------` | Agent10 full generator/spec; 178-step witness and 690 open leaves; whole-Cover source closure not yet accepted |
+| 0RB | `1RB---_1RC---_0RD0RB_1LD0LC_------_------` | Agent10 full generator/spec; 178-step witness and 690 FAR/sweep-certified leaves; source closure and eight-child join run 46249603122 compiling; not accepted yet |
 | 0RE | `1RB---_1RC---_0RD0RE_1LD0LC_------_------` | Agent12 exact Lean adapter and parameterized cut; run 46249159379 in progress at dependency-closure compilation; no frontier or Cover yet |
 | 1LA | `1RB---_1RC---_0RD1LA_1LD0LC_------_------` | no committed child artifact found |
 | 1LB | `1RB---_1RC---_0RD1LB_1LD0LC_------_------` | Source-accepted full Cover at `WeightedBound 2135`; run 46241012064 passed the full source closure, axiom audit, and claim receipt |
 | 1LE | `1RB---_1RC---_0RD1LE_1LD0LC_------_------` | no committed child artifact found |
-| 1RA | `1RB---_1RC---_0RD1RA_1LD0LC_------_------` | no committed child artifact found |
+| 1RA | `1RB---_1RC---_0RD1RA_1LD0LC_------_------` | Agent12 exact adapter; first unresolved query B1 at step 8; parameterized cut run 46250458672 queued; no frontier or Cover yet |
 | 1RB | `1RB---_1RC---_0RD1RB_1LD0LC_------_------` | no committed child artifact found |
 | 1RE | `1RB---_1RC---_0RD1RE_1LD0LC_------_------` | no committed child artifact found |
 
@@ -30,9 +30,10 @@ The ten unresolved moves are:
 - C1=1LB full generator/spec: `../agent12-raw46-oneLB/`. Pinned census: 4,549 splits, 84,500 cycle leaves, 18,789 last leaves, 1,319 open leaves, 23 pump tables; open digest `2959d31c2d1c340530bdb17673b4a2994adf68b931ee7ae4a9a82721bd976b35`. Workflow run **46241012064** completed successfully. Its `source-proof` job passed exact-source validation, full canonical Cover generation, transitive Lean compilation, theorem axiom audit, and claim-receipt checks. Artifacts: compiled source closure **15302543141** (64.9 MB) and standalone source closure **15302607535**.
 - `Raw46RootAfter1LB.lean` packages the conditional nine-child root Cover using the accepted C1=1LB Cover. Corrected run **46249595463** passed exact-source validation, the full 176-module Lean dependency closure, all nine theorem axiom checks, and the claim receipt. It source-accepts `BB6.Agent12Raw46.cover_of_nine : Cover (WeightedBound 7014) parent` conditional on the nine remaining child Covers. Standalone source artifact **15305571497** (SHA-256 `680afa0f4f4098780012a60b97e980f10fdc3810dddd332c484cd0d086db4f7e`); compiled closure **15305392057** (64.9 MB). The earlier run 46248795895 compiled the same root but hit the fixed multiline-signature validator defect.
 
-- C1=0RE source adapter: `../agent1-multiparent-cut/Raw46_0ReBase.lean`, with the exact six-transition table and E0-at-step-7 query pinned in `parents.json`; run **46249159379** is queued. This is a disjoint sibling cut and does not reuse or duplicate Agent1's C1=0LE run.
-- C1=0RB existing generator/spec: `../agent10-raw46-c1rb/`. It records 2,356 splits, 45,146 cycle leaves, 8,345 last leaves, 690 open leaves, 22 pump tables, and bound 179. The generator is Agent10's existing work; do not rebuild it unnecessarily.
+- C1=0RE source adapter: `../agent1-multiparent-cut/Raw46_0ReBase.lean`, with the exact six-transition table and E0-at-step-7 query pinned in `parents.json`; run **46249159379** is in progress at dependency-closure compilation. This is a disjoint sibling cut and does not reuse or duplicate Agent1's C1=0LE run.
+- C1=0RB existing generator/spec: `../agent10-raw46-c1rb/`. It records 2,356 splits, 45,146 cycle leaves, 8,345 last leaves, 690 open leaves, 22 pump tables, and bound 179. Its 690 residual leaves are handled by FAR/sweep certificates. The generator is Agent10's existing work; do not rebuild it unnecessarily.
 - `Raw46RootAfter1LB0RB.lean` is the prepared eight-child join if C1=0RB receives a source-accepted Cover. Run **46249603122** is in progress at the full transitive Lean compile after regenerating the existing Agent10 0RB audit. It tests the 690 FAR/sweep leaf proofs and eight-child root join. No 0RB Cover or eight-child root Cover is accepted yet.
+- C1=1RA source adapter: `../agent1-multiparent-cut/Raw46_1RaBase.lean`; exact table `1RB---1RC---0RD1RA1LD0LC------------`, first unresolved query B1 at step 8, and `raw46_1ra` configuration are committed. Run **46250458672** is queued.
 - Shared workflow profile `raw46-after1lb0rb` downloads the C1=1LB compiled closure (input `raw46_precompiled_run_id`, default 46241012064), generates Agent10's C1=0RB source, and compiles the combined root join with original-source dependencies and axiom audit. Dispatch only after run 46241012064 succeeds and its `compiled-lean-source-closure` artifact exists.
 
-The root theorem interfaces are conditional: nine Covers after 1LB, or eight after both 1LB and 0RB. Do not claim Raw46 closed or decrement Canonical38 until every unresolved C1 child is discharged and the exact parent Cover is source-accepted.
+The root theorem interfaces are conditional: nine Covers after 1LB, or eight after both 1LB and 0RB. Do not claim Raw46 closed or a Canonical37→36 decrement until every unresolved C1 child is discharged and the exact parent Cover is source-accepted.
