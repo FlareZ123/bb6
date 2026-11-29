@@ -54,6 +54,23 @@ Consequently, for fixed initial suffix, the infinite itinerary map from n_0 in Z
 
 This does **not** show that the particular integer n_0=9 has a normal or dense itinerary. That point-specific normality/density question is the hard remaining step; almost-everywhere statements do not settle it.
 
+## Raw itinerary block-frequency diagnostic
+
+The updated `first_return_stats.js` also counts every overlapping ternary block of lengths 1 through 8 in the first 100,000 I9 branch residues. Every one of the (3^k) blocks occurs at least once. The chi-square statistic against the uniform block-count expectation is close to the degrees of freedom (3^k-1) at these lengths:
+
+| Block length k | Windows | Bins | Minimum count | Maximum count | Empty bins | Chi-square |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100,000 | 3 | 33,227 | 33,395 | 0 | 0.513 |
+| 2 | 99,999 | 9 | 11,044 | 11,198 | 0 | 1.890 |
+| 3 | 99,998 | 27 | 3,660 | 3,757 | 0 | 4.920 |
+| 4 | 99,997 | 81 | 1,151 | 1,313 | 0 | 55.628 |
+| 5 | 99,996 | 243 | 343 | 469 | 0 | 221.704 |
+| 6 | 99,995 | 729 | 106 | 183 | 0 | 726.511 |
+| 7 | 99,994 | 2,187 | 27 | 78 | 0 | 2,137.198 |
+| 8 | 99,993 | 6,561 | 3 | 34 | 0 | 6,505.849 |
+
+This is a descriptive finite-prefix normality diagnostic, not a statistical proof of normality and not an all-time density theorem. The full-branch coding explains why Haar-random parameters have uniform ternary block frequencies; the unresolved issue is whether the particular point 9 has that property.
+
 ## Normality caveat
 
 The point-specific density question resembles normality problems in rational-base numeration. Andrieu, Eliahou, and Vivion's 2025 paper *A Normality Conjecture on Rational Base Number Systems* conjectures normality for certain minimal/maximal words and supports it with extensive numerical evidence. See `resources/2025-rational-base-normality.md`.
