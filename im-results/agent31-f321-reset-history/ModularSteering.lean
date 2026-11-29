@@ -37,8 +37,12 @@ theorem dvd_pow_sub_one {m a : Nat} (h : m ∣ a - 1) (n : Nat) : m ∣ a ^ n - 
           _ = m * (a ^ n * q) := by ac_rfl
       have hsum : a ^ (n + 1) - 1 = a ^ n * (a - 1) + (a ^ n - 1) := by
         cases a with
-        | zero => simp
+        | zero =>
+            cases n with
+            | zero => simp
+            | succ n => simp
         | succ a =>
+            have hA : 0 < (Nat.succ a) ^ n := Nat.pow_pos (by omega)
             simp only [Nat.pow_succ, Nat.succ_sub_one, Nat.mul_succ]
             omega
       rw [hsum]
@@ -702,7 +706,9 @@ theorem positive_vertical_shift_multiple_uniform (k m t : Nat)
       refine ⟨[], ?_⟩
       intro p
       rcases p with ⟨x, v⟩
-      exact ⟨zCong_refl (2 ^ k * m) x, zCong_refl m v⟩
+      simpa [runPair] using
+        (show Cong (2 ^ k * m) m (x, v) (x, v) from
+          ⟨zCong_refl (2 ^ k * m) x, zCong_refl m v⟩)
   | succ t ih =>
       obtain ⟨w, hw⟩ := ih
       obtain ⟨z, hz⟩ := positive_vertical_shift_uniform k m hodd
