@@ -2636,5 +2636,21 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw133_0rd_1la": {
+    "table": "1RB---1RC---0RD---1LE1LA0RD---------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 3,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [],
+    "scan_depth_boundary": true,
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
