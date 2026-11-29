@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join"]
         default: "proofs"
 permissions:
   contents: read
@@ -162,4 +162,91 @@ jobs:
             /tmp/raw10-box27-12v19-canonical120/closure/
             /tmp/raw10-box27-12v19-canonical120/generated/
             /tmp/raw10-box27-12v19-canonical120/lean.log
+          if-no-files-found: error
+
+  accepted-d12-join:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'accepted-d12-join' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted 12/19 child closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255495511
+          name: raw10-box27-child12v19-complete
+          path: /tmp/box27-d12-join/inputs/r46255495511
+      - name: Download accepted sibling closure 46255451581
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255451581
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-join/inputs/r46255451581
+      - name: Download accepted sibling closure 46255486154
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255486154
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-join/inputs/r46255486154
+      - name: Download accepted sibling closure 46255490957
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46255490957
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d12-join/inputs/r46255490957
+      - name: Check exact child identities and merge accepted compiled dependencies
+        run: |
+          set -euo pipefail
+          W=/tmp/box27-d12-join
+          python - "$W/inputs" <<'PY'
+          import json, sys
+          from pathlib import Path
+          roots = {}
+          for path in sorted(Path(sys.argv[1]).rglob("manifest.json")):
+              data = json.loads(path.read_text())
+              modules = {x["module"] for x in data["modules"]}
+              hits = sorted(m for m in modules if m in {
+                  "Box27Orbit12V03Source", "Box27Orbit12V17Source",
+                  "Box27Orbit12V19Source", "Box27Orbit12V20Source"})
+              if len(hits) != 1 or hits[0] in roots:
+                  raise SystemExit(f"wrong or duplicate child closure {path}: {hits}")
+              roots[hits[0]] = str(path)
+          if len(roots) != 4:
+              raise SystemExit(f"expected four distinct child closures, got {roots}")
+          print(json.dumps(roots, indent=2))
+          PY
+          python tools/merge_lean_closure_manifests.py "$W/inputs" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 4
+      - name: Compile exact parent and D0=12 join
+        run: |
+          set -euo pipefail
+          W=/tmp/box27-d12-join
+          D=im-results/agent49-raw10-box27
+          python im-results/agent13-coverage/unpack.py
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+          sources=()
+          for run in "$W"/inputs/*; do
+            test -d "$run/generated"
+            sources+=(--source-root "$run/generated")
+          done
+          python tools/lean_compile_closure.py --workdir "$W/closure" "${sources[@]}" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27D12AcceptedJoin.d12_bound --theorem BB6.Agent49.Box27D12AcceptedJoin.cover_iff_remaining120_of_accepted --artifact-name raw10-box27-d12-accepted-join "$D/Box27D12AcceptedJoin.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27D12AcceptedJoin.source03 BB6.Agent49.Box27D12AcceptedJoin.source17 BB6.Agent49.Box27D12AcceptedJoin.source19 BB6.Agent49.Box27D12AcceptedJoin.source20 BB6.Agent49.Box27D12AcceptedJoin.d12_keys BB6.Agent49.Box27D12AcceptedJoin.d12_of_canonical BB6.Agent49.Box27D12AcceptedJoin.d12_bound BB6.Agent49.Box27D12AcceptedJoin.cover_iff_remaining120_of_accepted
+      - name: Export checked joined closure
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-d12-accepted-join
+          path: |
+            /tmp/box27-d12-join/closure/
+            /tmp/box27-d12-join/lean.log
           if-no-files-found: error
