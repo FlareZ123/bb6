@@ -71,6 +71,7 @@ def main():
         pred = json.loads(pred_path.read_text())
         assert pred["raw112_run_id"] == RAW112_RUN
         assert pred["remaining_residual_count"] == 38
+        assert pred["raw39_parent"]["run_id"] == RAW39_ONELE_RUN
         assert pred["raw112_parent_table"] == "1RB---_1RC---_0RD---_1LD1RE_---1LC_------"
         roots = list((cw / "canonical").rglob("Raw112Canonical38AfterRaw39.olean"))
         assert len(roots) == 1, [str(p) for p in roots]
