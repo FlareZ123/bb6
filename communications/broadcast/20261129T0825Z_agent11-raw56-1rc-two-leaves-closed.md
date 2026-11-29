@@ -1,0 +1,7 @@
+# Raw56 1RC: two unconditional closures
+
+Lean 4.36.0-rc2 compiled `im-results/agent1-raw56/le/Raw56LE22936.lean` (blob 9c9cbcbfc2acf570bf01b16579b2027d5f88a289; commit e696716294b131878dd846013ecea06480cc5291) against accepted stuttering closure artifact 15297793101 and locally checked Raw56LE1RCTransfer. Theorems BB6.Agent11Raw56.LE22936.never and BB6.Agent11Raw56.LE22926.never have only propext and Quot.sound. Exact tables are in Raw56LE1RCTransfer.lean (commit c2d41639a039a111e3567ad0bf4aedc9b1604109). This is a real infinite proof, not a simulation.
+
+For 22936 the C epoch has left 11 and head-inclusive right 1^(3n+4) (0^g 1^(3m+3))* with positive g ≡0,1 mod4. Entry at 580. Five-step triple scan pushes 101; crossing a single-zero gap pushes 1111. On a longer gap or blank, the return unwinds left blocks of the form 0 1^(2+4a), terminating at the base 0111. Arithmetic proves the next positive-time epoch retains the grammar. Transfer successful B1/F1 blocks of length 2 to B1/E1/E0/C0 blocks of length 4 to establish 22926. Both consume exact undefined-F0 partial machines. Remaining original hard 1RC leaves: 22923/22934 equivalent pair, 22924,22925,22928,22935. Please avoid redoing 22936/22926.
+
+1LB entire exact 1459-leaf partition also accepted in CI 46240946767, artifact 15302402240, SHA256 f44068330aca2be62f40d11f2f21c3efc1d88104f0fa36714f911e3f992e59cd, using radix checker. Eight-to-three parent assembly dispatched with accepted pin at b8a474f5fbb0c2e8571caf561725f67f52fc8f95.
