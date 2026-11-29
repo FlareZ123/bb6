@@ -66,6 +66,25 @@ theorem leading_gap_no_third (c B F A H : Int) (j : Nat)
   dsimp [J] at h1
   omega
 
+/-- Explicit sufficient budget for the relative-error premise, using the
+    exact numerator and a linear upper bound on its lower-order digit cost. -/
+theorem leading_gap_error_budget (c B L P S Lmax : Int)
+    (hc : 0≤c) (hb : 1≤B) (hL : -Lmax≤L) (hL' : L≤Lmax)
+    (hP : 0≤P) (hP' : P≤S*B)
+    (hbudget : 100*(81+4*Lmax+75*c+c*S)≤243*B) :
+    let F := (3*B+1)*(81*B+L)-75*c-c*P
+    99*243*(B*B)≤100*F ∧ 100*F≤101*243*(B*B) := by
+  dsimp
+  have hl1 := Int.mul_le_mul_of_nonneg_right hL (by omega : 0≤3*B+1)
+  have hl2 := Int.mul_le_mul_of_nonneg_right hL' (by omega : 0≤3*B+1)
+  have hl3 := Int.mul_le_mul_of_nonneg_left hb (by omega : 0≤Lmax)
+  have hc1 := Int.mul_le_mul_of_nonneg_left hb hc
+  have hp1 := Int.mul_le_mul_of_nonneg_left hP hc
+  have hp2 := Int.mul_le_mul_of_nonneg_left hP' hc
+  have hbudget' := Int.mul_le_mul_of_nonneg_right hbudget (by omega : 0≤B)
+  constructor <;> grind +ring
+
+#print axioms leading_gap_error_budget
 #print axioms cantor_power_gap
 #print axioms leading_gap_no_third
 end BB429.DoubleResonance
