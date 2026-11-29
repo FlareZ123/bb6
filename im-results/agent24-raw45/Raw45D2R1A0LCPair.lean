@@ -312,7 +312,7 @@ def delta : V → Nat
 
 private theorem finish (v : V) (n : Nat) :
     Reach (table v) (suffixCost v n) (A 0 (digitPrefix v++(rep I n++[false]))) (PE (n+delta v)) := by
-  cases v
+  cases v with
   | defect =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishZeroOdd .defect n
   | lb0 =>
