@@ -21,7 +21,7 @@ def blankConfig {Q A : Nat} (blank : Fin A) (q : Fin Q) : Config Q A :=
   ⟨q, 0, fun _ => blank⟩
 
 def applyMove {Q A : Nat} (c : Config Q A) (t : Move Q A) : Config Q A :=
-  ⟨t.next, c.h + (if t.right then 1 else -1),
+  ⟨t.next, (if t.right then c.h + 1 else c.h - 1),
     fun x => if x = c.h then t.write else c.tape x⟩
 
 def rawStep {Q A : Nat} (p : PartialMachine Q A) (c : Config Q A) :
@@ -95,23 +95,20 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
     cases i with
     | zero =>
-      have hc : c.h + (-1) + (0 : Int) = c.h - 1 := by omega
-      rw [hc]
-      simp only [if_neg (by omega)]
+      have hc : c.h - 1 + (↑0 : Int) = c.h - 1 := by omega
+      rw [hc, if_neg (by omega)]
       simpa [atCell_zero] using hl 0
     | succ i =>
       cases i with
       | zero =>
-        have hc : c.h + (-1) + (↑(0+1) : Int) = c.h := by omega
-        rw [hc]
-        simp only [if_pos rfl]
+        have hc : c.h - 1 + (↑(0+1) : Int) = c.h := by omega
+        rw [hc, if_pos rfl]
         simp [atCell]
       | succ i =>
-        have hc : c.h + (-1) + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
-        rw [hc]
-        simp only [if_neg (by omega)]
+        have hc : c.h - 1 + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
+        rw [hc, if_neg (by omega)]
         have h' := hr (i+1)
-        simpa [atCell, atCell_tail] using h'
+        simpa only [atCell_tail] using h'
 
 structure Certificate {Q A : Nat} (D : Type) (p : PartialMachine Q A)
     (blank : Fin A) (startQ : Fin Q) where
