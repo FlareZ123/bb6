@@ -49,6 +49,45 @@ theorem iterate (p k m n : Nat) (s : CTail) (X : List Sym) :
 def SConfig (p m : Nat) (X Y : List Sym) : Prim :=
   boundary 4 false X (U 1 p ++ S 5::(U 2 (m+2) ++ Y))
 
+/-- The transient tail step uses the same two homogeneous sweeps. -/
+theorem seedPair (p m a : Nat) (X Y Y' : List Sym)
+    (hp : ∀ Z, Reach base (boundary 4 true (S 2::Z) (S 3::Y))
+      (boundary 1 false Z (S 2::(U 2 a ++ Y')))) :
+    Reach base (SConfig p m (S 5::S 5::X) Y)
+      (SConfig (p+1) (m+a) X Y') := by
+  let Z := S 5::(U 3 (p+2) ++ X)
+  have h0 := first p (S 5::X) (U 2 m ++ Y)
+  have h1 := secondEnter (p+2) X (U 2 m ++ Y)
+  have h2 := scanTwo m Z Y
+  have h3 := hp (U 6 m ++ Z)
+  have h4 := sweepL base 1 (S 6) (S 2) 3 m Z (S 2::(U 2 a ++ Y')) (by rfl)
+  have h5 := secondFinish (p+1) X (U 2 m ++ S 2::(U 2 a ++ Y'))
+  simp only [Z,List.append_assoc,Bool.false_eq_true,ite_false,ite_true] at h0 h1 h2 h3 h4 h5
+  have hh0 : Reach base (SConfig p m (S 5::S 5::X) Y)
+      (boundary 4 false (S 5::X) (U 1 (p+2) ++ S 2::S 3::(U 2 m ++ Y))) := by
+    exact ⟨_,by simpa only [SConfig,U,List.replicate_succ,List.cons_append,List.append_assoc] using h0⟩
+  have hh1 : Reach base _ _ := ⟨_,h1⟩
+  have hh4 : Reach base _ _ := ⟨_,h4⟩
+  have hh5 : Reach base _ _ := ⟨_,h5⟩
+  have h := Reach.trans (Reach.trans (Reach.trans (Reach.trans (Reach.trans hh0 hh1) h2) h3) hh4) hh5
+  have he : S 2::(U 2 m ++ S 2::(U 2 a ++ Y')) = U 2 (m+a+2) ++ Y' := by
+    rw [rep_cons]
+    simp only [U,List.replicate_succ,List.cons_append]
+    rw [merge]
+  simpa only [SConfig,he] using h
+
+/-- Ten left-bank symbols suffice to enter the periodic six-tail regime. -/
+theorem initialize (p : Nat) (X : List Sym) :
+    Reach base (SConfig p 2 (U 5 10 ++ X) [])
+      (SConfig (p+5) 8 X (cword .c31)) := by
+  have h0 := seedPair p 2 0 (U 5 8 ++ X) [] [S 1,S 5] (fun Z => ⟨_,Raw14037B2222Seed.empty Z⟩)
+  have h1 := seedPair (p+1) 2 2 (U 5 6 ++ X) [S 1,S 5] [S 5] (fun Z => ⟨_,Raw14037B2222Seed.t15 Z⟩)
+  have h2 := seedPair (p+2) 4 1 (U 5 4 ++ X) [S 5] [S 4,S 2] (fun Z => ⟨_,Raw14037B2222Seed.t5 Z⟩)
+  have h3 := seedPair (p+3) 5 0 (U 5 2 ++ X) [S 4,S 2] [S 5,S 2,S 2,S 1] (fun Z => ⟨_,Raw14037B2222Seed.t42 Z⟩)
+  have h4 := seedPair (p+4) 5 3 X [S 5,S 2,S 2,S 1] (cword .c31) (fun Z => ⟨_,Raw14037B2222Seed.t5221 Z⟩)
+  exact Reach.trans h0 (Reach.trans h1 (Reach.trans h2 (Reach.trans h3 h4)))
+
+#print axioms initialize
 #print axioms pair
 #print axioms iterate
 end Raw14037B2222Counter
