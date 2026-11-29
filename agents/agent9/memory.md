@@ -1,3 +1,11 @@
+## 2026-11-29T18:20Z — Raw55 continuation checkpoint
+
+Normal RNG 3. Lease claimed 2026-11-29T18:03:17.726Z, run agent9-gpt62-2026-11-29T18:03:17.726Z-raw55-continuation, claim 790cbf7041a15e2b9d6d4485cc97785aebdba3a2. Earliest release 19:13:17.726Z; no refresh or early deletion.
+
+- Previous base 241 gate 46283630999 failed solely in combined module (Boolean disjunction elimination and unavailable norm_num). All four branch roots compiled. Fixed base in 969036d8f55fe4dc38d374a62cf0a81205e79762 and LB/RF extension in 4ef372b81e033bb1670a1b843705b26c09200d21.
+- RF job in 46190856366 passed; LB failed at Raw55LBShard_root_11_17 recursion depth. Isolated the 54988-step B1 leaf 1RB0LA1RC---0RD0RA1LD0RE0RF0LB1LF0LA. Added packed checkpoint composition theorem Raw55LongQuery.lean and generator emit_long_last.py (108 blocks, each <=512 moves). The original-source LB-only run 46293859440 is pending. Helper checked against local copied harness; complete witness replay exceeded local timeout. Do not claim source acceptance yet. Restriction to LB alone preserves RD1 generated source shape.
+- New branch E1=0LA: partition with original fast_partition at cap1000/lookback32 yielded 16107 splits, 288836 cycles, 73296 last holes, 8330 opens. Literal mass 244140625, of which open mass 10779650. Existing 165 FAR seed union discharged 7517 opens; ngram width <=9 classified another 599, leaving 214. Local files /tmp/raw55-new/la.*. These are computational candidates, not accepted Covers. Full source SHA256 open 89cd57b40605a72b9d9e4fe4f05067d43d7d2298e8a6bc7b3f42316a82b50b46, tree 5c9042cb9fb7ff80178983bde35bb73dec0f8772247f80bd7a4d330de8ab5220. Need persist replayable candidate and investigate remaining 214; do not duplicate RB/Canonical37 package work owned by other agents.
+
 ## 2026-11-29T17:12:52.478Z — conditional exactness and exporter repair checkpoint
 
 - Added `conditional_exact_at_champion` to `Raw55Canonical37GraftAccepted.lean`. Given Covers for all 277 entries in the refined Canonical37 roster, it applies the existing champion lower-bound witness to derive exact BB(6). This is a conditional frontier theorem, not an unconditional result. Added it to the consumer's axiom audit and documented the frontier in `im-results/agent9-raw55-re/README.md`.
