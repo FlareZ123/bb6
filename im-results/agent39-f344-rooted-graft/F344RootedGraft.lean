@@ -72,6 +72,45 @@ def expandOnly {p : PartialMachine} (hp : RawRootPath p)
       else
         RootedFrontier.residual (stepAt_path hp n actual hRun hHole))
 
+/-- Count the selected continuation and the unclosed siblings separately.
+    The proof-dependent certificates never occur in this arithmetic. -/
+theorem sumBranchCounts (xs : List Move) (pick closed : Move → Bool) (k : Nat) :
+    (xs.map (fun a => if pick a then k else if closed a then 0 else 1)).sum =
+      xs.countP pick * k + xs.countP (fun a => !pick a && !closed a) := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    cases hp : pick a <;> cases hc : closed a <;>
+      simp [hp, hc, ih, Nat.add_mul] <;> omega
+
+/-- Count a one-child refinement structurally, without unfolding or evaluating
+    the continuation's proof-carrying frontier. -/
+theorem expandOnly_residual_count {p : PartialMachine} (hp : RawRootPath p)
+    (n : Nat) (mv : Move)
+    (hRun : (knownRun p n).isSome = true)
+    (hHole : p (readSlot (knownConfig p n)) = none)
+    (hWeight :
+      ∀ d ∈ possibleDelays (refine p (readSlot (knownConfig p n)) none) 0,
+        d + n + 1 ≤ 7014)
+    (child : RootedFrontier 7014 (stepAt p n mv)) :
+    (residuals (expandOnly hp n mv hRun hHole hWeight child)).length =
+      allMoves.countP (fun a => decide (a = mv)) * (residuals child).length +
+      allMoves.countP (fun a => !decide (a = mv)) := by
+  calc
+    _ = (allMoves.map (fun a => if decide (a = mv) then
+      (residuals child).length else if false then 0 else 1)).sum := by
+      simp only [expandOnly, residuals, List.length_flatMap, List.length_map]
+      apply congrArg List.sum
+      apply List.map_congr_left
+      intro a _
+      by_cases h : a = mv
+      · subst a
+        simp
+      · simp [h, residuals]
+    _ = _ := by
+      rw [sumBranchCounts]
+      simp
+
 theorem f344_halt_weight3 :
     ∀ d ∈ possibleDelays (refine f344_p1
       (readSlot (knownConfig f344_p1 3)) none) 0, d + 3 + 1 ≤ 7014 :=
@@ -148,10 +187,23 @@ def raw0F344Residuals (h : F344Never) :
     184 off-path descendants are retained: exactly 200 residual cylinders. -/
 theorem raw0F344Residuals_count (h : F344Never) :
     (raw0F344Residuals h).length = 200 := by
-  classical
-  simp [raw0F344Residuals, raw0F344Frontier, f344Frontier, expandOnly,
-    residuals, allMoves, raw0ClosedMoves]
-  decide +kernel
+  calc
+    _ = (allMoves.map (fun mv => if decide (mv = f344_a1) then
+      (residuals (f344Frontier h)).length else
+      if decide (mv ∈ raw0ClosedMoves) then 0 else 1)).sum := by
+      simp only [raw0F344Residuals, raw0F344Frontier, residuals,
+        List.length_flatMap, List.length_map]
+      apply congrArg List.sum
+      apply List.map_congr_left
+      intro mv _
+      by_cases hF : mv = f344_a1
+      · subst mv
+        simp
+      · by_cases hC : mv ∈ raw0ClosedMoves <;> simp [hF, hC, residuals]
+    _ = 200 := by
+      rw [sumBranchCounts]
+      simp only [f344Frontier, expandOnly_residual_count, residuals,
+        List.length_nil] <;> decide +kernel
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
     belongs to one of the exact residual cylinders after the F344 graft. -/
