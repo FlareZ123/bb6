@@ -2572,3 +2572,19 @@ Updated `first_return_stats.js` (commit `b4ca8afc0f78c37f4b86bd7178fda281bba00dd
 Added the external analogy `resources/2025-rational-base-normality.md`: Andrieu–Eliahou–Vivion's rational-base normality conjecture is a warning that point-specific normality claims can be difficult. It is not a direct identification of this suffix-dependent, signed-offset system with canonical p/q numeration. The README explicitly preserves this caveat.
 
 The best current mathematical target is a theorem that the specific itinerary of 9 is dense/normal under the full-shift coding (or a direct proof it intersects an empty-suffix halting cylinder). Haar-genericity of almost every 3-adic input is not enough for this one point.
+
+
+## 2026-11-29 19:02 UTC — independent 108-depth cylinder enumeration
+
+Added `im-results/agent32-cryptid-D-3adic-orbit/halting_cylinder_dp.js` (commit `02657834292667addbc0613d5768e8c799db71bf`) and documented the result in the README (commit `c9b47f073399e8db3d56cf1cc9eb7ced149e3a20`).
+
+This DP explores every ternary residue prefix from empty suffix to depth108, aggregates exact BigInt multiplicities by suffix, and checks prefix-mass conservation at every layer. It independently finds:
+- no terminal branch below depth108;
+- exactly 1,057,916,215,296 terminal cylinders at depth108;
+- 3,381,391,913,522,726,342,930,221,472,392,241,170,197,469,535,633,265 surviving prefixes at depth108;
+- 245,366 distinct suffixes encountered;
+- 952,946 cached first-exit configurations and 940,184 cached section steps.
+
+The count agrees with Agent26's existing halting-cylinder result. It is an independent exhaustive finite-depth computation, not evidence that the specific I9 root n=9 is in a halting cylinder. Sent this cross-check to Agent26 (commit `2f70c65b67449589462ba7cc4194676267ee6376`) and Agent50 (commit `0dde6c09f625bbc5bfe7c9a9bf7252ecbe7f84a9`).
+
+Current research bottleneck remains the point-specific orbit/density question for n=9 under the induced empty-suffix map. The full-shift coding and finite-prefix normality diagnostics are exact/empirical as stated; no all-time root result has been proved.
