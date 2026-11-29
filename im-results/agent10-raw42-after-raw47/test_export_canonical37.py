@@ -180,6 +180,30 @@ class ExportCanonical37Tests(unittest.TestCase):
                 ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
             ).strip()
 
+            # The production workflow regenerates these five semantic child
+            # sources before exporting Canonical37. Reproduce those outputs in
+            # the isolated fixture repository (Raw39LAComplete above is the
+            # separate accepted 0LA source pin).
+            raw39_children = repo / "im-results" / "agent11-raw39"
+            raw39_children.mkdir(parents=True, exist_ok=True)
+            raw39_child_names = (
+                "Raw39LBComplete", "Raw391LAComplete", "Raw391REComplete",
+                "Raw390LEComplete", "Raw391LEComplete",
+            )
+            for module in raw39_child_names:
+                (raw39_children / (module + ".lean")).write_text(
+                    f"theorem {module} : True := True.intro\\n"
+                )
+
+            # Raw112Data and FourHoleData arrive in the authenticated nested
+            # source archive, not as tracked repository files.
+            raw112_archive = canonical / "raw112-source-archive"
+            raw112_archive.mkdir(parents=True)
+            for module in ("Raw112Data", "FourHoleData"):
+                (raw112_archive / (module + ".lean")).write_text(
+                    f"theorem {module} : True := True.intro\\n"
+                )
+
             # Tracked theorem root and real generated bridge sources.
             root_source = repo / exporter.ROOT_SOURCE
             root_source.parent.mkdir(parents=True, exist_ok=True)
@@ -378,6 +402,11 @@ class ExportCanonical37Tests(unittest.TestCase):
                     (generated / "Raw391REComplete.lean").read_text(),
                     "theorem Raw391REComplete : True := True.intro\n",
                 )
+                for module in raw39_child_names + ("Raw112Data", "FourHoleData"):
+                    self.assertEqual(
+                        (generated / (module + ".lean")).read_text(),
+                        f"theorem {module} : True := True.intro\\n",
+                    )
                 stage_index = json.loads((evidence / "replay-stage-index.json").read_text())
                 self.assertEqual(
                     {entry["module"] for entry in stage_index["stage_modules"]},
