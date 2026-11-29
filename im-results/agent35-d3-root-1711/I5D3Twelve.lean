@@ -66,21 +66,22 @@ theorem normalizeFuel_correct :
       intro c hc
       rw [BB6.Agent31PacketRank.normalizeWithCount]
       split
-      · rfl
+      · rename_i h
+        simp [normalizeFuel, h]
       · rename_i d h
         have hr := BB6.Agent31PacketRank.advance_rank h
         have hd : BB6.Agent31PacketRank.rank d ≤ n := by omega
         have hsub := ih d hd
-        simp [normalizeFuel, hsub]
+        simp [normalizeFuel, h, hsub]
 
-def d12 : BB6.Agent31PacketRank.Packet := (normalizeFuel 10 c12).2
+def d12 : BB6.Agent31PacketRank.Packet := (normalizeFuel 15 c12).2
 
 def k12 : Nat := (d12.a-3)/3
 def s12 : DRegular.L := ⟨8*k12+49,0,0⟩
 
 theorem d12_eq_normalized :
     d12 = (BB6.Agent31PacketRank.normalizeWithCount c12).2 := by
-  have h := normalizeFuel_correct 10 c12 (by omega)
+  have h := normalizeFuel_correct 15 c12 (by simp [BB6.Agent31PacketRank.rank,c12])
   simpa [d12] using congrArg Prod.snd h
 
 theorem normalized_terminal12 :
