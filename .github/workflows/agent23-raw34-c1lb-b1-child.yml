@@ -74,20 +74,21 @@ jobs:
           set -euo pipefail
           A="$B1_CODE"
           W="/tmp/a23-c1lb-b1-${A}"
-          if [ ! -f "$W/unresolved.json" ]; then exit 0; fi
-          BRANCH="agent23-c1lb-b1-${A}-unresolved-${GITHUB_RUN_ID}"
+          if [ ! -f "$W/unresolved.json" ] && [ ! -f "$W/generation.log" ] && [ ! -f "$W/closure.log" ]; then exit 0; fi
+          BRANCH="agent23-c1lb-b1-${A}-diagnostics-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          mkdir -p im-results/agent23-raw34-frontier/unresolved
-          cp "$W/unresolved.json" "im-results/agent23-raw34-frontier/unresolved/b1-${A}-${GITHUB_RUN_ID}.json"
-          if [ -f "$W/generation.log" ]; then
-            cp "$W/generation.log" "im-results/agent23-raw34-frontier/unresolved/b1-${A}-${GITHUB_RUN_ID}.log"
-          fi
-          git add im-results/agent23-raw34-frontier/unresolved/
-          git commit -m "Agent 23: preserve C1LB B1 ${A} unresolved leaves"
+          mkdir -p im-results/agent23-raw34-frontier/diagnostics
+          for FILE in unresolved.json generation.log closure.log; do
+            if [ -f "$W/$FILE" ]; then
+              cp "$W/$FILE" "im-results/agent23-raw34-frontier/diagnostics/b1-${A}-${GITHUB_RUN_ID}-$FILE"
+            fi
+          done
+          git add im-results/agent23-raw34-frontier/diagnostics/
+          git commit -m "Agent 23: preserve C1LB B1 ${A} diagnostics"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
-          echo "Preserved unresolved frontier on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
+          echo "Preserved diagnostics on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
