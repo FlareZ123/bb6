@@ -45,8 +45,8 @@ theorem eq_of_mod_eq_small (u x y X Y : Nat)
 immediate predecessor in the enlarged cancellation band. This is an
 arithmetic theorem about the exact Space Needle inverse equation. -/
 theorem no_second_digit_wide_band_parent
-    (r j s y : Nat)
-    (hr : r = 110*j+50)
+    (r s y : Nat)
+    (hr : r=50 ∨ 160≤r)
     (hy : 55*y = 8*(2^(valuationA r))*P (2^(valuationA r)) r + 25)
     (hlo : valuationA r ≤ (2*r-1)*s)
     (hhi : (2*r-3)*s + 2*cancellation_threshold r + 16 ≤
@@ -64,8 +64,8 @@ theorem no_second_digit_wide_band_parent
   let U := 2^E
   let S := geomSum u (2*r)
 
-  have hr2 : 2 ≤ r := by rw [hr]; omega
-  have hr3 : 3 ≤ r := by rw [hr]; omega
+  have hr2 : 2 ≤ r := by rcases hr with h|h <;> omega
+  have hr3 : 3 ≤ r := by rcases hr with h|h <;> omega
   have hr1 : 1 ≤ r := by omega
   have hval2 : 2*a = 9^r+5 := by
     dsimp [a]
@@ -112,7 +112,7 @@ theorem no_second_digit_wide_band_parent
   have hupper2 : (2*r-3)*s + 2*d + 16 ≤ 2*a := by
     simpa [a,d] using hhi
   have hstrict : (2*r-3)*s < 3*n := by omega
-  have hcoef97 : 97 ≤ 2*r-3 := by rw [hr]; omega
+  have hcoef97 : 97 ≤ 2*r-3 := by rcases hr with h|h <;> omega
   have h97s : 97*s ≤ (2*r-3)*s :=
     Nat.mul_le_mul_right s hcoef97
   have h97slt : 97*s < 3*n := lt_of_le_of_lt h97s hstrict
@@ -589,8 +589,8 @@ theorem no_second_digit_wide_band_parent
       apply hpCop5.dvd_of_dvd_mul_right
       simpa [Nat.mul_comm] using hp5x'
 
-    by_cases hj :j=0
-    · have hr50 :r=50 := by rw [hr,hj]; norm_num
+    by_cases h50 :r=50
+    · have hr50 :r=50 := h50
       have hxpos :0<22*s-10 := by omega
       have h97slt' :97*s<3*n := by
         have hcoef :97≤2*r-3 := by rw [hr50]; norm_num
@@ -622,8 +622,10 @@ theorem no_second_digit_wide_band_parent
         norm_num at hxmod
       · rw [ht2] at hxmod
         norm_num at hxmod
-    · have hjpos :1≤j := by omega
-      have hr160 :160≤r := by rw [hr]; nlinarith
+    · have hr160 :160≤r := by
+        rcases hr with h|h
+        · omega
+        · exact h
       have hcoef :317≤2*r-3 := by omega
       have hmul :317*s≤(2*r-3)*s := Nat.mul_le_mul_right s hcoef
       have h317slt :317*s<3*n := lt_of_le_of_lt hmul hstrict
