@@ -846,3 +846,9 @@ Antihydra local arithmetic CI:
 - New Antihydra run `46239516618` is queued at that source SHA. The local file is a small rederivation; the external `rwst/Antihydra-Basics` and Palomar no-semilinear theorem remain the substantive external foundations.
 
 At lease release, preserve all queued run IDs and do not claim any of these queued validations passed. Current main includes the source wrapper, Antihydra dossier/board updates, Raw139 type/import fixes, and child14 batch split.
+
+
+Queued validations after the last checkpoint:
+- e0-counts retry: `46239339508`, source SHA `6f6d5888659a15302bb1f5b57f511448b0f9399c`.
+- Antihydra arithmetic retry: `46239516618`, source SHA `6bc0109581451d826310784ebaf2c8d494ef8735`.
+- Smaller-batch child14 retry: `46239563874`, dispatched with `source_sha=f6f2ef18737477f06731457fd5f171e5ccd29413`, `recovery_run_id=46071771201`, `root13_run_id=46071771201`, empty `root13_child14_run_id`. All three remained queued at 07:48Z; no queued run is a successful validation.
