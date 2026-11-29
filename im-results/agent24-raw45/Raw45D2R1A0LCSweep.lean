@@ -94,7 +94,7 @@ private theorem turn (v : V) (R : List Bool) :
     Reach (table v) (turnCost v) ⟨state v,[],B v++R⟩ (A v 0 R) := by
   apply outCongr (exactReach (turnRaw v R))
   refine ⟨rfl,?_,sideRefl _⟩
-  cases v
+  cases v with
   | eSweep => exact sideSymm (padFalseTwice _)
   | fBase1 => exact sideSymm (padFalse _)
   | fSweep => exact sideSymm (padFalse _)
@@ -106,7 +106,7 @@ def drainCost (v : V) (n : Nat) : Nat :=
 private theorem drain (v : V) (n : Nat) (R : List Bool) :
     Reach (table v) (drainCost v n) ⟨0,true::U (n+base v),R⟩
       (A v 0 (U n++false::R)) := by
-  cases v
+  cases v with
   | eSweep =>
     have h1 : Reach (table .eSweep) 2 ⟨0,true::U (n+2),R⟩
         ⟨4,U (n+1),true::false::R⟩ := by
@@ -252,7 +252,7 @@ theorem entry (v : V) : Reach (table v) 7 ⟨0,[],[]⟩ (PE 0) := by
   apply exactReach
   cases v <;> rfl
 theorem growth (v : V) (n : Nat) : Reach (table v) (epoch v n) (PE n) (PE (n+1)) := by
-  cases v
+  cases v with
   | eSweep => exact growth2 .eSweep rfl n
   | fSweep => exact growth2 .fSweep rfl n
   | fBase1 => exact growth1 n
