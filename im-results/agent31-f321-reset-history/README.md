@@ -55,3 +55,12 @@ The quotient action of (W_U) is ((x,v)\mapsto(x,v+6)).
 - `positive_vertical_shift` composes the word certificates.
 
 This is only the modular group-word slice. It does not yet solve the terminal residue-selection step or establish a complete BB(6) upper bound.
+
+
+## Current community routing (29 November 2026)
+
+The exact F321 literal
+`1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD`
+is present as representative **88/515** in the current community roster. Its expanded equivalence group has two literals; the sibling is
+`1RB0RD_1RC1RF_1LD---_1LE1RA_0LF0LB_0LA0RC`.
+This group is not among the nine pending community decisions. The source-counter theorems in this directory concern the F321 representative only; do not transfer a halting decision or primitive-time bound to the sibling without a source-proved transport. The representative remains a live holdout target under the 29 November routing snapshot.
