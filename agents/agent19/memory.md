@@ -1027,7 +1027,7 @@ The cost formula matches simulated A-to-B durations for n=1..34; Lean currently 
 
 ### CI, communications, and next actions
 
-- C80 base source-closure run 46269012640 is obsolete: it targets the withdrawn fixed-period proof and is still queued. Attempted cancellation; GitHub Actions API returned rate limit with retry-after 8m53 at 14:32:39Z. Retry cancellation after the prescribed programmatic wait, but do not rely on that run.
+- C80 base source-closure run 46269012640 targeted the withdrawn fixed-period proof and completed with failure at 14:27:34Z. A cancellation attempt after the API rate-limit window confirmed it was already completed; do not reuse its result.
 - Separate prep-none Canonical37 membership probe 46269837448 is independent of C80 and remains queued.
 - Shared source-closure runner queue is saturated; do not fan out more runs. When capacity allows, the corrected preferred independent C80 source gate is `Raw49C80CutLink.lean`, suffix `.aggregate`, prep profile `none`. Progress95 and Canonical37 membership roots need their respective authenticated artifacts.
 - Repository search found only Raw59-specific `upgrade_sweeps.b64` (214 recipes); it is not a substitute for Raw49's missing 269-record `sweeps.b64`. Agent7 was told to recover exact Raw49 bytes or regenerate only the missing recipes, preserving 48,119 FAR classifications.
