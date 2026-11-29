@@ -529,7 +529,7 @@ jobs:
               print(f"{name} : {sorted(profiles[name])}")
           print("exact root declaration types:")
           for name in listed:
-              match = re.search(rf"(?ms)^theorem {re.escape(name)}\\b.*?:= by", root_source)
+              match = re.search(rf"(?ms)^theorem {re.escape(name)}\b.*?:= by", root_source)
               if not match:
                   raise SystemExit(f"root theorem signature missing for {name}")
               print(match.group(0).split(":= by", 1)[0].rstrip())
