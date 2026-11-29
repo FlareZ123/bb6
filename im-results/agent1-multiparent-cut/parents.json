@@ -310,7 +310,22 @@
     "depth": 3,
     "limit": 1000,
     "bound": 1000,
-    "certified": []
+    "certified": [
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0RF0LE1LE1RF",
+        "module": "Raw17Re0LeClosed",
+        "kind": "static",
+        "import_module": "Raw17ReLateState",
+        "safe": "BB6Generated.Raw17Re0LeClosed.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0RF1LE1LE1RF",
+        "module": "Raw17Re1LeClosed",
+        "kind": "static",
+        "import_module": "Raw17ReLateState",
+        "safe": "BB6Generated.Raw17Re1LeClosed.safe"
+      }
+    ]
   },
   "raw17_0lc_0rd_0rd_0le_0rf_1le": {
     "table": "1RB---1RC0LC1LB0RD0RD0LE0RF---1LE---",

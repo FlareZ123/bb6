@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
 
 def generate_certified_sources(cfg, out):
-    certified = cfg.get("certified", [])
+    certified = [target for target in cfg.get("certified", []) if target.get("kind") != "static"]
     if not certified:
         return
     generator = HERE.parent / "agent13-block-far" / "generate_multi.py"
