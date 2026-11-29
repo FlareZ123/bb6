@@ -5,7 +5,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB B1 child
-        options: [OneLC, OneLD, OneRD]
+        options: [OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE]
         default: OneRD
         required: true
       source_ref:
@@ -42,13 +42,21 @@ jobs:
           tar -xJf "$d/packed-tools.tar.xz" -C "$w"
           cp im-results/agent13-raw120-late1341/PackedZipper.lean "$w/"
           cp im-results/agent3-tnf-raw120/PackedCycle.lean "$w/"
+          tar -xJf "$d/extension-tools.tar.xz" -C "$w"
+          mkdir -p "$w/hard"
+          tar -xJf "$d/hard-core.tar.xz" -C "$w/hard"
+          cp "$w/hard/Raw30Counter2608.lean" "$w/"
+          cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
       - name: Generate and kernel-check complete child Cover
         env:
           CHILD: ${{ inputs.branch }}
         run: |
           set -euo pipefail
           cd /tmp/raw30
-          bash run_packed.sh "$CHILD" 2>&1 | tee check.log
+          case "$CHILD" in
+            OneLC|OneLD|OneRD) bash run_packed.sh "$CHILD" 2>&1 | tee check.log ;;
+            *) bash run_extended.sh "$CHILD" 2>&1 | tee check.log ;;
+          esac
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30${CHILD}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
       - uses: actions/upload-artifact@v4

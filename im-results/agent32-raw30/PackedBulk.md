@@ -1,12 +1,19 @@
 # Packed prefix canonical-cut composition
 
-**Scope:** three expanded Raw30/0LB first-hole children, with complete candidate cuts and an exact locally compiled proof bridge. A child is closed only when its final root Cover compiles.
+**Scope:** every expanded Raw30/0LB first-hole child now has a complete candidate classification, with an exact locally compiled proof bridge. A child is closed only when its final root Cover compiles.
 
 | B1 | Cut nodes | Initial open leaves | N-gram certificates | Run/block certificates | Late terminal |
 |---|---:|---:|---:|---:|---|
 | 1LC | 67,989 | 1,545 | 1,509 | 35 | final hole at step 713 |
 | 1LD | 115,037 | 1,012 | 935 | 77 | none |
 | 1RD | 110,029 | 1,691 | 1,621 | 70 | none |
+| 0LA | 143,049 | 2,842 | 2,666 | 175 | one late halt |
+| 1LA | 217,121 | 2,474 | 2,308 | 162 | two late halts, two previous hard proofs |
+| 0RE | 186,217 | 3,396 | 3,271 | 125 | none |
+| 0LE | 424,873 | 7,097 | 6,788 | 302 | three late terminals, two previous hard proofs, two FAR |
+| 1RE | 388,177 | 10,694 | 10,322 | 370 | two previous hard proofs |
+| 1LE | 854,761 | 20,189 | 19,102 | 1,072 | nine late terminals, five previous hard proofs, one FAR |
+| 0LD (already closed) | 70,933 | 434 | 423 | 11 | none |
 
 The 1LC late table is `1RB0RF1RC1LC0RD0LB1LB1RE0RA---1LF1LD`, E1 unassigned. Diagnostic halting scores fit weighted bound 1000. These are disjoint literal cylinders in the 0LB first-hole refinement.
 
@@ -18,4 +25,12 @@ Unpack [zeroLD-tools.tar.xz](zeroLD-tools.tar.xz) and [packed-tools.tar.xz](pack
 
 The single reusable manual workflow `.github/workflows/agent32-raw30-bulk.yml` covers all three generated source closures. Unlike the shared static-root source closure workflow, this uses exhaustive generated preorder cuts with hundreds of transient imports and a pinned existing source/object dependency artifact. The workflow is reusable and never triggered by a commit; no per-theorem workflows.
 
-Local builds 1LC and 1LD are underway; 1RD is intended for the reusable workflow. No full Cover is claimed for these three yet. The verified 0LD Cover and nine-child refinement are in [ZeroLD.md](ZeroLD.md).
+## Complete candidate census and extended pipeline
+
+The full 0LB cut has 2,578,197 nodes and 51,374 initially open leaves. Exact disjoint table-key accounting: 48,945 n-gram candidates, 2,399 run/block candidates, 16 late terminal witnesses, all 11 prior hard proofs, and three additional FAR witnesses; zero unclassified leaves. All extended proof-source trees emitted successfully. The three new FAR data objects are compiled locally via the original FastFAR checker, with precisely the standard axioms. The previous 817 pump, 1535 n-gram and 2606 FAR witnesses are re-emitted with the original pump data, exact widths and DFA respectively, and their Lean modules compiled. Their proof adapters and exact masks are in [extension-tools.tar.xz](extension-tools.tar.xz), SHA256 `da7b83b94a111d1f5f02b51b1412b6da9c345a8703108ccaf9d177af41f076ce`, Git blob `95ebb6696e341a1d387cf80d366035c78b2b16e7`.
+
+The larger six branches need weighted bound 2000 (0LA's late last-hole halter at step 1982 has diagnostic weighted score 1983; 1LE has scores up to 1048 among late terminals). Their generator imports exact hard theorems in the manifest, and `checkAt` checks table equality as usual. No claim of full closure before root verification. The complete generated trees have respectively 861, 1267, 1147, 2598, 2215 and 4734 modules for 0LA, 1LA, 0RE, 0LE, 1RE and 1LE.
+
+For any of these labels unpack the extension archive alongside the earlier tools, extract [hard-core.tar.xz](hard-core.tar.xz) into `hard/`, copy the seven existing hard proof source files and `hard/Raw30Counter2608.lean` into the scratch directory, and run `bash run_extended.sh ZeroLA` (replace label as appropriate). The dependency-aware build driver supports independent modules and resumes completed outputs. Use separate scratch directories. The workflow has been extended in place for the six additional labels; the largest children need substantial parallel build time, and may require runner sharding. Workflow [46227430444](https://github.com/FlareZ123/bb6/actions/runs/46227430444) runs OneRD against the original packed pipeline.
+
+The verified 0LD Cover is in [ZeroLD.md](ZeroLD.md). 1LC and 1LD local builds are near completion; root status will be recorded after acceptance. No unconditional 0LB or Raw30 parent Cover or global roster removal is asserted.

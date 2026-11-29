@@ -1,3 +1,6 @@
+## 2026-11-29 05:19 UTC — all 0LB open leaves classified and source trees emitted
+Exact census 51,374: 48,945 n-gram, 2399 run/block, 16 late terminals, 11 prior hard, 3 new FAR. All three extra FAR proofs checked with standard axioms; re-emitted 817/1535/2606 prior witnesses checked. Source extension archive SHA256 da7b83b94a111d1f5f02b51b1412b6da9c345a8703108ccaf9d177af41f076ce, Git blob 95ebb6696e341a1d387cf80d366035c78b2b16e7. PackedBulk.md records exact branch census and reusable workflow. OneRD run 46227430444 in progress. 1LC 430/453, 1LD 693/706 local accepted around 05:19, final roots pending. Extend the existing parent refinement when roots compile. No roster decrement yet.
+
 ## 2026-11-29 04:55 UTC — first full seven-hole subbranch integration
 All 452 proof modules and Raw30ZeroLDRoot.lean compiled. `BB6.Agent32Raw30ZeroLD.cover` has exactly propext, Classical.choice, Quot.sound. Raw30ZeroLBRefine.lean also compiled with same axiom profile: complete conditional refinement from 20 canonical ordinary branches to nine (10 cycles plus 0LD), bound 1000, exact residual mass 3173828125. See ZeroLD.md for reproduction. 1LC/1LD/1RD complete candidate banks; packed prefix checker compiled; 1LC and 1LD builds ongoing locally, not yet full Covers.
 
