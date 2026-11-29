@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump]
+        options: [phases, pump, anchor]
         default: phases
         required: true
 permissions:
@@ -110,5 +110,55 @@ jobs:
             /tmp/a50-f344/manifest.json
             /tmp/a50-f344/audit.log
             /tmp/a50-f344/replay.log
+          retention-days: 60
+          if-no-files-found: warn
+
+  anchor:
+    if: inputs.target == 'anchor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Replay exact blank-to-frontier anchor and generate proof DAG
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-f344
+          python3 "$d/generate_anchor_input.py" /tmp/a50-f344/anchor.input
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/replay
+          /tmp/a50-f344/replay /tmp/a50-f344/anchor.dag /tmp/a50-f344/anchor.input 2>&1 | tee /tmp/a50-f344/replay.log
+          python3 "$d/gen_hier.py" /tmp/a50-f344/anchor.dag "$d" --tag Anchor --chunk 64 --group 8 --max-width 1024
+          python3 "$d/gen_anchor_endpoint.py" /tmp/a50-f344/anchor.dag "$d/AnchorEndpoint.lean"
+      - name: Compile original-source anchor and audit endpoint
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-blank-anchor \
+            "$d/AnchorEndpoint.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.anchorSummary_good
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.anchor_exec
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.anchor_entry
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-anchor
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            /tmp/a50-f344/replay.log
+            /tmp/a50-f344/anchor.dag
+            /tmp/a50-f344/anchor.input
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
           retention-days: 60
           if-no-files-found: warn
