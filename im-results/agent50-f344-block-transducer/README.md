@@ -121,3 +121,13 @@ Thus any valid FAR certificate for child id 2 covers F344 and all its completion
 ## Proof objective and limits
 
 The old five-snapshot and all-time G-return invariant targets are superseded by the finite four-phase certificate and local translated pump. The useful next work is to source-certify the accelerated finite path (block-step soundness, conditional P/Q/R and segment identities, exact finite G batch certificate, mode B trace, anchor and bridges) and integrate the local pump in the repository's original-machine semantics. The local pump proof is unconditional for its window predicate; the blank-to-predicate path is currently paper-level mathematics plus executable checks, not a Lean-kernel-accepted theorem. BB(6) remains open.
+
+## Current source-certificate pipeline (2026-11-29)
+
+- **Pump:** the original-source Lean endpoint/period check passed in run [46241841837](https://github.com/FlareZ123/bb6/actions/runs/46241841837). A second run, [46244433458](https://github.com/FlareZ123/bb6/actions/runs/46244433458), is compiling the generic `EqExec` growth-to-nonhalting theorem and the exact conditional `f344_never_of_entry` interface. The first attempt exposed a missing zipper import and misplaced print command; both were corrected before this rerun.
+
+- **Blank anchor:** run [46244101134](https://github.com/FlareZ123/bb6/actions/runs/46244101134) completed the 251,499,091-step hierarchical replay and generated the 4096-cell Lean proof bank. Original-source compilation and axiom audit are in progress; phase-zero composition follows only if that job succeeds.
+
+- **Bridge zero:** run [46244974858](https://github.com/FlareZ123/bb6/actions/runs/46244974858) passed the 34,674,122-step hierarchical replay against the independent block-transducer endpoint, including the complete tape word and final head/state. The source-composition generator and `entry1` workflow are now available to combine this bridge with the phase-zero artifact and the phase-one GPath.
+
+These are distinct evidence levels: the pump and anchor/phase prefixes are intended for Lean source acceptance; bridge-zero currently has a successful independent computational cross-check but still awaits its Lean source certificate. The complete blank-to-pump `EqExec` remains open, as do the later inter-phase bridges and the final connection to the pump family.
