@@ -1,4 +1,6 @@
-# Three more hard leaves in Raw30/1LB/1RD
+# Raw30/1LB/1RD — complete candidate cut and three source-accepted growth theorems
+
+**Current status:** all three unary-growth nonhalting theorems are source accepted: [46270290594](https://github.com/FlareZ123/bb6/actions/runs/46270290594), artifact 15313829162, SHA-256 `51e5c9a42ff5620114eee176b14785f4a4f60660e3d40374450226f29053dd95`. The independent full candidate census below additionally resolves every open leaf using finite automata, with the whole-child Lean gate still outstanding.
 
 The following three literal partial tables have an unassigned A1 slot.
 They have exact inductive nonhalting arguments for every completion,
@@ -6,11 +8,17 @@ independent of the still-open whole 1LB/1RD Cover. The shared growth
 source is [Raw30OneLBOneRDGrowth.lean](Raw30OneLBOneRDGrowth.lean).
 Its focused source check is run
 [46269998520](https://github.com/FlareZ123/bb6/actions/runs/46269998520);
-initially failed on append association and a too-general rightward sweep frame. Corrected source commit 76cbbe13db508f218dac239ecfc9b7196106ac32; corrected run [46270290594](https://github.com/FlareZ123/bb6/actions/runs/46270290594) is pending.
+initially failed on append association and a too-general rightward sweep frame. Corrected source commit 76cbbe13db508f218dac239ecfc9b7196106ac32; corrected run [46270290594](https://github.com/FlareZ123/bb6/actions/runs/46270290594) succeeded.
 
 Use nearest-first, head-inclusive left word L and nearest-first
 right word R, implicit zeroes outside the finite words. O_k=1^k,
 Z_k=0^k.
+
+## Whole-cylinder candidate classification
+
+The exact root is `1RB---1RC1RD0RD1LB1LB---------------` with six unspecified slots and 25^6 literal completions. Local C++ enumeration with the repository's exact side scanner, horizon 500 and depth 8, gives 107,557 preorder nodes: 4,482 split, 78,763 translated-cycle, 3,352 closed-state, 19,544 final-hole, and 1,416 open nodes. The maximum discovered weighted halting score is 119 (this is a diagnostic, not an accepted upper bound). Asymmetric n-gram saturation for both widths at most 8 and cap 10,000 closes 1,343 open candidates. Symmetric run/block saturation using the existing Raw42 parameter order closes all remaining 73, with at most 156 joint states per certificate. No new hard leaf remains at discovery level; in particular the three growth tables below also admit finite run/block certificates. The exact cut remains untrusted until its source theorem is compiled.
+
+Reproduce using the pinned packed-tool archives and dependencies described in [PackedBulk.md](PackedBulk.md), then execute `bash run_oneLB_oneRD.sh OneLBOneRD`. The existing manual bulk workflow accepts this label and verifies the complete `BB6.Agent32Raw30OneLBOneRD.cover` axiom profile. No new workflow is needed. The script checks the candidate category counts and empty unresolved list before constructing the exact proof DAG. The source checker, rather than the census, must prove correct literal-table identity, branch coverage and every leaf proof.
 
 ## Single family
 
