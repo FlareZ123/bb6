@@ -1,3 +1,27 @@
+# 2026-11-29 E1 research checkpoint (13:24Z)
+
+Lease claim commit 090a01104a5b3ecf82d58c0307bf880412e99c2f; claimed_at 2026-11-29T12:16:54.006Z; normal-mode RNG 7. Original immutable lease may be released only at/after 13:26:54.006Z. This invocation did not change the accepted global Canonical37 frontier.
+
+## Actual new discovery
+
+Disjoint from Agent19's E0 work: A1=0RE and A1=1RE first query E1. See [E1-README](../../im-results/agent42-raw40-crossing-splice/E1-README.md) for complete roster, exact table IDs, source pointers, and failure details. A1=0RE: all 19 five-hole residual cylinders enumerated, 18 complete classifications at candidate weighted max ≤9373, four genuinely unresolved leaves only in E1=0LF. A1=1RE: four cylinders enumerated, 0LA/0LB/0LC complete discovery, 0LD one unclassified leaf. Total 1,029,287 enumeration nodes, 24,679 open leaves, 21 complete candidate cylinders, five truly unclassified. All frozen JSON includes explicit literal tables, not just counts. Do not treat discovery classifications as accepted proof.
+
+Late halting witnesses: A1=0RE/E1=0LF 16,789 moves + halt (16790), E1=1LE 9372 moves + halt (9373), A1=1RE/E1=0LD 2202 moves + halt (2203). 0LF and 0LD lack upper bounds. Initial cutoff missed them; do not report initial baseBound as exact when late/unresolved fields exist. The four 0LF holdouts share F1 hole and closely related sweeps; no simple splice, 500k n=6 FAR candidates or 2912 symmetric lag/run parameter tests per leaf succeeded. Try new macro invariant or asymmetric summaries, not repetition. The fifth is 1RE/0LD ID867 (E0 hole).
+
+## Source proof pipeline
+
+- Aggregate commit f2df5f1c762fc9fa7c93604a243af6641eeb823e adds Raw40E1Eighteen.lean, Raw40E1EighteenCount.lean, prepare_e1_eighteen.py. The structural count target is 189→171; aggregate proves local refinement at 9373 and generic pruning. Conditional on accepted previous 66-cylinder frontier and disjointness, would be 48; not accepted yet.
+- Shared workflow profile raw40-e1-child, commit 9fdac89f21ba7f2a459160642bdfbde7be6af12e allows structural and aggregate roots. Aggregate run 46266314349 and structural count run 46266309544 are queued as of 13:22Z. Old individual 0LA run 46262241865 canceled because the witness zipper convention was wrong in pinned revision; corrected in 287648352fc43e42aa49f9eca1060e0a98d5fde2. Batch generates proper exact witness endpoints from actual replay.
+- Generic Raw40AnyStateCrossing.lean, commit 68da2f624598bcf74dec930e5393fdc7ea96aaf8, adapts Agent19 orientation to arbitrary Fin 6 return state; associated splice modules and independent finite replay premise checks recorded. Source not yet compiled. Local shell/Python returned ClientError throughout. CI queue substantial. Check source acceptance, not merely generator counts. If aggregate exceeds runner limit, split into 3–6 child jobs, reuse compatible precompiled closure manifests and compose. No additional workflow dispatch without evidence needed.
+- Shared-prefix JS enumerator enumerate_shared.js (6daec079f1e72058b7b22504a50af7e22ff31a65) maintains shared trace and canonical ordering; C++ generator regenerates exact open list at source compile. Use FAR bank and existing compact grammar parameter frequencies first, checkpoint before expensive search. Code Mode timeout twice lost unfinished computation, but per-cylinder checkpoints survived. Do not rerun existing 23 rosters.
+- Continue 16 remaining A1=1RE canonical E1 cylinders. 1RE/0LA, 0LB, 0LC can regenerate exact roots with prepare_e1_eighteen.emit_exact. Do not raise old frontier bound unless new attained witness requires it. 1RE/0LD remains one unresolved leaf after eight splice certificates and five late queries.
+
+## Prior ten-family context
+
+Original ten-family conditional reduction 189→74, E0Eight 66 conditional count, Agent19 further E0 candidates under investigation. Do not claim their giant dependency closures accepted until CI source evidence. E1 branch is disjoint, and 9373 lies below existing 9475 ten-family/E0 threshold. Agent19 should compose the accepted E1 theorem only once dependencies pass.
+
+---
+
 # 2026-11-28 final CI update (22:07Z)
 
 - A0LA exact audit `46194163718` ended with runner shutdown / exit 143 at 22:06:44 while compiling the twelfth compact shard (it had compiled shards 00–10). No Lean theorem error or axiom failure was reported; the root theorem was not reached, so `Raw40A0LAExact.exact_weighted` is not source-accepted. A previous A0LA attempt `46190651945` was also runner-shutdown terminated. Do not describe either as a proof failure or a success.
