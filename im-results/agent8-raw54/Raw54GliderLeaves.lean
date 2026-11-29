@@ -1,5 +1,6 @@
 import Raw54RootCompose
 import SweepPumping
+import WeightedTNF
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -7,7 +8,7 @@ set_option autoImplicit false
 
 namespace BB6.Agent28Raw54Gliders
 
-open BB6Coverage BB6Coverage.Agent31Pump
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay
 open BB6.Agent8Raw54
 
 /-- The blank seed at the first unresolved E1 transition.  The right list
@@ -124,28 +125,24 @@ theorem oneLA_never (m : Machine) (hm : compatible oneLA m) : NeverHalts m := by
   apply leftNever oneLA (0 : Fin 6) (1 : Fin 6) (by decide) (by decide) (by decide)
   · simpa [leftFamily] using
       blankSeed oneLA (by decide) (by decide) (by decide) (by decide) (by decide)
-  · exact m
   · exact hm
 
 theorem oneLB_never (m : Machine) (hm : compatible oneLB m) : NeverHalts m := by
   apply leftNever oneLB (1 : Fin 6) (2 : Fin 6) (by decide) (by decide) (by decide)
   · simpa [leftFamily] using
       blankSeed oneLB (by decide) (by decide) (by decide) (by decide) (by decide)
-  · exact m
   · exact hm
 
 theorem oneLE_never (m : Machine) (hm : compatible oneLE m) : NeverHalts m := by
   apply leftNever oneLE (4 : Fin 6) (0 : Fin 6) (by decide) (by decide) (by decide)
   · simpa [leftFamily] using
       blankSeed oneLE (by decide) (by decide) (by decide) (by decide) (by decide)
-  · exact m
   · exact hm
 
 theorem oneRA_never (m : Machine) (hm : compatible oneRA m) : NeverHalts m := by
   apply rightNever oneRA (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
   · simpa [rightFamily] using
       blankSeed oneRA (by decide) (by decide) (by decide) (by decide) (by decide)
-  · exact m
   · exact hm
 
 /-- Turn any of these all-completion nonhalting proofs into a weighted Cover
@@ -161,7 +158,7 @@ def oneLB_cover (B : Nat) : Cover (WeightedBound B) oneLB :=
   coverOfNever B oneLB oneLB_never
 
 def oneLE_cover (B : Nat) : Cover (WeightedBound B) oneLE :=
-  coverOfNever B oneLE_never
+  coverOfNever B oneLE oneLE_never
 
 def oneRA_cover (B : Nat) : Cover (WeightedBound B) oneRA :=
   coverOfNever B oneRA oneRA_never
