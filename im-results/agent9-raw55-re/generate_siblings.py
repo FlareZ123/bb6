@@ -7,7 +7,8 @@ import hashlib, json, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
-SPEC = (json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
+SPEC = (json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
+        else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
         else json.loads((ROOT/"siblings.json").read_text())[TAG])
 OUT = ROOT / ("generated-"+TAG.lower())
 OUT.mkdir(exist_ok=True)
@@ -85,6 +86,13 @@ def generate():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
             ns="BB6.Agent9"+PREFIX
+            if TAG == "RA":
+                ns = "BB6Coverage.Agent25Raw55RA"
+                assert kind in ("M276", "M1563", "M1695", "M2331")
+                cert[i] = f".proven {ns}.{kind}.table {ns}.{kind}.never"
+                modules[i] = {"M276":"Raw55RACounters", "M1563":"Raw55RACounters",
+                              "M1695":"Raw55RA1695", "M2331":"Raw55RA2331"}[kind]
+                continue
             if kind.startswith("M"):
                 cert[i]=f".proven {ns}.{kind}.table {ns}.{kind}.never"
             elif kind in ("Block3False","Block3True"):
