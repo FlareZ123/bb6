@@ -341,7 +341,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52
-          for id in 15144626755 15159003899 15161045625 15159257293 15154832729 15154568902 15154569169 15154663882 15158958272 15271118488 15017647753 15014940132 15166284252 15163134847 15161467291 15162658933 15162722191; do
+          for id in 15144626755 15159003899 15161045625 15159257293 15154832729 15154568902 15154569169 15154663882 15158958272 15271118488 15017647753 15014940132 15166284252 15163134847 15161467291 15162658933 15162722191 15154391048 15154376160 15154141733 15154077531 15153517718 15153424731 15153309663 15153179832; do
             mkdir -p "/tmp/deps/$id"
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
@@ -611,18 +611,27 @@ jobs:
             lean -j1 -o "/tmp/build/$m.olean" "$src" | tee "$log"
             if grep -Eq 'sorryAx|native_decide' "$log"; then exit 1; fi
           done
+          # Two additional exact leaf modules are tracked under Agent5's
+          # weighted-TNF queue; compile them from their original sources too.
+          for spec in "Agent5Extra6Growth:im-results/agent5-weighted-tnf-queue/Agent5Extra6Growth.lean" "Agent5Extra134Finite:im-results/agent5-weighted-tnf-queue/Agent5Extra134Finite.lean"; do
+            m="${spec%%:*}"
+            src="${spec#*:}"
+            log="/tmp/build/leaf-$m.log"
+            lean -j1 -o "/tmp/build/$m.olean" "$src" | tee "$log"
+            if grep -Eq 'sorryAx|native_decide' "$log"; then exit 1; fi
+          done
           python3 - <<'PY'
           import re
           from pathlib import Path
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          logs = sorted(Path("/tmp/build").glob("leaf-Agent44*.log"))
-          if len(logs) != 22:
-              raise SystemExit(f"expected 22 source leaf logs, found {len(logs)}")
+          logs = sorted(Path("/tmp/build").glob("leaf-Agent*.log"))
+          if len(logs) != 24:
+              raise SystemExit(f"expected 24 source leaf logs, found {len(logs)}")
           count = 0
           for log in logs:
               reports = re.findall(r"^'([^']+)' depends on axioms: \[(.*?)\]", log.read_text(), re.M | re.S)
               covers = [(name, {x.strip() for x in raw.split(",") if x.strip()})
-                        for name, raw in reports if name.endswith(".cover")]
+                        for name, raw in reports if name.endswith(".cover") or name.endswith(".never")]
               if not covers:
                   raise SystemExit(f"no Cover axiom report in {log.name}")
               for name, axioms in covers:
