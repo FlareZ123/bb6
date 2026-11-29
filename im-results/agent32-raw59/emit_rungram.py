@@ -78,6 +78,12 @@ def emit(i,table,dl,dr,expected):
         f'end M{i}'])
     return '\n'.join(out)
 
+def nmap(xs):
+    """Encode a finite natural-key map, omitting default entries."""
+    if not xs:return '.empty'
+    if set(xs)=={0}:return f'(.leaf {xs[0]})'
+    return '(.branch '+nmap({k//2:v for k,v in xs.items() if k%2==0})+' '+nmap({k//2:v for k,v in xs.items() if k%2==1})+')'
+
 def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
     """Emit a large BiDFA as a data module, twelve row-proof modules, and a small root."""
     es,S=witness(table,dl,dr)
@@ -88,7 +94,10 @@ def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
     data_ns=ns+f"BiDFA{i}Data"
     root_mod=f"{prefix}BiDFA{i}"
     root_ns=ns+f"BiDFA{i}"
-    opens="BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA"
+    sparse = prefix == "Raw55RB" and i in (158,160)
+    checker = "SparseBiDFA" if sparse else "FastBiDFA"
+    checker_ns = "BB6.Agent25SparseBiDFA" if sparse else "BB6.Agent32FastBiDFA"
+    opens="BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram "+checker_ns
 
     data=["namespace M"+str(i),"def table : PartialMachine := fun s =>","  match s.1.val,s.2 with"]
     p=table.replace("_","")
@@ -98,48 +107,37 @@ def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
             data.append(f"  | {j//2},{bs(j%2)} => some (some ⟨{bs(m[0]=='1')},{bs(m[1]=='R')},{ord(m[2])-65}⟩)")
     data.append("  | _,_ => none")
     for name,d,esd in zip(["leftGraph","rightGraph"],[dl,dr],es):
-        pred=arr("["+",".join(f"({bs(b)},{y})" for b,y in sorted(esd[x]))+"]" for x in range(len(d)//2))
-        data.append(f"def {name} : Graph := ⟨{arr(map(str,d))},{pred}⟩")
+        if sparse:
+            delta=nmap({k:str(v) for k,v in enumerate(d) if v})
+            pred=nmap({k:"["+",".join(f"({bs(b)},{y})" for b,y in sorted(v))+"]" for k,v in esd.items() if v})
+            data.append(f"def {name} : {checker_ns}.Graph := ⟨{delta},{pred}⟩")
+        else:
+            pred=arr("["+",".join(f"({bs(b)},{y})" for b,y in sorted(esd[x]))+"]" for x in range(len(d)//2))
+            data.append(f"def {name} : Graph := ⟨{arr(map(str,d))},{pred}⟩")
     rs=defaultdict(set)
     for q,a,l,r in S:rs[q*2+a,l].add(r)
     for state in range(12):
-        data.append(f"def row{state} : Array Trie := "+arr(trie(rs[state,l]) for l in range(len(dl)//2)))
-    data.append("def cert : BB6.Agent32FastBiDFA.Cert := ⟨leftGraph,rightGraph,"+arr(f"row{state}" for state in range(12))+"⟩")
+        if sparse:
+            data.append(f"def row{state} : NMap Trie := "+nmap({l:trie(v) for (ss,l),v in rs.items() if ss==state}))
+        else:
+            data.append(f"def row{state} : Array Trie := "+arr(trie(rs[state,l]) for l in range(len(dl)//2)))
+    data.append(f"def cert : {checker_ns}.Cert := ⟨leftGraph,rightGraph,"+arr(f"row{state}" for state in range(12))+"⟩")
     data.append("end M"+str(i))
-    emit_module(data_mod,["FastBiDFA"],"\n".join(data),data_ns,opens)
+    emit_module(data_mod,[checker],"\n".join(data),data_ns,opens)
 
     row_modules=[]
     for state in range(12):
         row_mod=f"{prefix}BiDFA{i}Row{state}"
         row_ns=ns+f"BiDFA{i}Row{state}"
-        if prefix == "Raw55RB" and i in (158,160):
-            # The exact-label quotient remains large: check bounded blocks.
-            nblocks = (len(dl)//2 + 31)//32
-            table_ref, cert_ref = f"{data_ns}.M{i}.table", f"{data_ns}.M{i}.cert"
-            q, a = state//2, bs(state%2)
-            blocks = [f"theorem b{k} : blockCheck {table_ref} {cert_ref} {q} {a} {k} = true := by decide"
-                      for k in range(nblocks)]
-            blocks += [
-                f"theorem row_checked : rowCheck {table_ref} {cert_ref} {q} {a} = true := by",
-                "  apply rowCheck_of_blocks",
-                "  intro k hk",
-                f"  change k < {nblocks} at hk",
-                "  have casesK : " + " ∨ ".join(f"k = {k}" for k in range(nblocks)) + " := by omega",
-                "  rcases casesK with " + " | ".join("rfl" for _ in range(nblocks)),
-                *[f"  · exact b{k}" for k in range(nblocks)],
-            ]
-            emit_module(row_mod,[data_mod,"FastBiDFABlocks"],"\n".join(blocks),row_ns,
-                        opens+" BB6.Agent25FastBiDFABlocks")
-        else:
-            body=(f"theorem row_checked : rowCheck {data_ns}.M{i}.table "
-                  f"{data_ns}.M{i}.cert {state//2} {bs(state%2)} = true := by decide")
-            emit_module(row_mod,[data_mod],body,row_ns,opens)
+        body=(f"theorem row_checked : rowCheck {data_ns}.M{i}.table "
+              f"{data_ns}.M{i}.cert {state//2} {bs(state%2)} = true := by decide")
+        emit_module(row_mod,[data_mod],body,row_ns,opens)
         row_modules.append(row_mod)
 
     root=[
         f"namespace M{i}",
         f"abbrev table : PartialMachine := {data_ns}.M{i}.table",
-        f"abbrev cert : BB6.Agent32FastBiDFA.Cert := {data_ns}.M{i}.cert",
+        f"abbrev cert : {checker_ns}.Cert := {data_ns}.M{i}.cert",
         "theorem checked : check table cert = true := by",
         "  apply check_of_rows",
         "  · decide",
@@ -153,7 +151,7 @@ def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
         "  obtain ⟨z,hz,_⟩ := live checked (inv_start checked) n",
         "  exact ⟨z,hz⟩",
         "theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=",
-        "  BB6.Agent32FastBiDFA.never table cert checked m hm",
+        f"  {checker_ns}.never table cert checked m hm",
         "#print axioms never",
         "#print axioms live_all",
         f"end M{i}",
