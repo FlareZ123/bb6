@@ -7,6 +7,11 @@ on:
         type: string
         default: '[234,271,612,619]'
         required: true
+      commit_sources:
+        description: Commit generated Lean source modules into im-results/agent16-raw44
+        type: boolean
+        default: false
+        required: false
 permissions:
   contents: read
 jobs:
@@ -59,7 +64,7 @@ jobs:
           i=sys.argv[1]
           p=os.environ['PREFIX']
           s=open(f'{p}{i}.log').read()
-          m=re.search(r"'BB6Coverage\.Agent16\."+p+i+r"\.never' depends on axioms: \[(.*?)\]",s,re.S)
+          m=re.search(r"'BB6Coverage\\.Agent16\\."+p+i+r"\\.never' depends on axioms: \\[(.*?)\\]",s,re.S)
           assert m, s
           axioms={v.strip() for v in m[1].split(',') if v.strip()}
           assert axioms <= {'propext','Quot.sound','Classical.choice'}, axioms
@@ -71,3 +76,50 @@ jobs:
             /tmp/scan-proof/Raw44*.lean
             /tmp/scan-proof/Raw44*.olean
             /tmp/scan-proof/Raw44*.log
+
+  preserve-sources:
+    if: ${{ inputs.commit_sources }}
+    needs: scanner
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw44-scanner-*
+          path: /tmp/raw44-scanner-artifacts
+          merge-multiple: true
+      - name: Commit generated source modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(/tmp/raw44-scanner-artifacts/Raw44*.lean)
+          if (( ${#files[@]} == 0 )); then
+            echo "No generated Raw44 Lean source files found" >&2
+            exit 1
+          fi
+          mkdir -p im-results/agent16-raw44
+          cp "${files[@]}" im-results/agent16-raw44/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add im-results/agent16-raw44/Raw44*.lean
+          if git diff --cached --quiet; then
+            echo "All generated source modules are already present"
+            exit 0
+          fi
+          git commit -m "Agent 35: preserve source-accepted Raw44 scanner proofs"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
