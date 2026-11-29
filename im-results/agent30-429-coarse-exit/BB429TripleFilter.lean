@@ -207,11 +207,23 @@ theorem prefix_necessary (c N Q M inv : Int) (ds ts D : List Bool)
   rw [hrem,Int.mul_emod,show (27*c*inv)%R=1%R from hinv,←Int.mul_emod,Int.one_mul]
   exact value_take_mod D (ds.length-1)
 
+/-- Rejection of any low prefix rules out the entire next Cantor resonance. -/
+theorem no_third_of_prefix (c N Q M inv delta : Int) (ds ts : List Bool)
+    (hc : c%4=1) (hB : value ds%4=1) (hQ : Q%4=N%4) (hlen : 1≤ds.length)
+    (hinv : (27*c*inv)%4^(ds.length-1)=1%4^(ds.length-1))
+    (hdelta : c*(delta-72)=numList c N Q M (ds++ts))
+    (hbad : ∀ D : List Bool, ((numList c N Q M ds/8)*inv)%4^(ds.length-1)≠value D) :
+    ∀ D : List Bool, delta≠72+216*value D := by
+  intro D he
+  have hfull : numList c N Q M (ds++ts)=216*c*value D := by rw [←hdelta,he]; grind +ring
+  exact hbad (D.take (ds.length-1)) (prefix_necessary c N Q M inv ds ts D hc hB hQ hlen hinv hfull)
+
 #print axioms lowSum_eq
 #print axioms numerator_extension
 #print axioms bracket_mod_four
 #print axioms firstQ_mod_three
 #print axioms numList_append
 #print axioms prefix_necessary
+#print axioms no_third_of_prefix
 
 end BB429.DoubleResonance
