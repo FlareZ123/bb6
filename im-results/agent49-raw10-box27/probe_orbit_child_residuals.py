@@ -12,6 +12,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -27,6 +28,28 @@ def self_test_three_block_insertions() -> None:
     z = y[:1] + a * 2 + y[1:2] + b * 2 + y[2:3] + c * 2 + y[3:]
     assert any(t.at(1) == x and t.at(2) == z
                for t in sweep_synth.insertions_k(y, x, z, 3))
+
+    # Deterministic property test: every generated k-block insertion must be
+    # recovered as some exact Tape, including ambiguous segmentations.
+    rng = random.Random(49027)
+    for k in (3, 4):
+        for _ in range(100):
+            base = tuple(rng.randrange(2) for _ in range(rng.randrange(0, 9)))
+            cuts = sorted(rng.randrange(len(base) + 1) for _ in range(k))
+            blocks = tuple(
+                tuple(rng.randrange(2) for _ in range(rng.randrange(1, 4)))
+                for _ in range(k)
+            )
+            fixed = []
+            previous = 0
+            for cut in cuts:
+                fixed.append(base[previous:cut])
+                previous = cut
+            fixed.append(base[previous:])
+            x = sum((f + b for f, b in zip(fixed, blocks)), ()) + fixed[-1]
+            z = sum((f + b * 2 for f, b in zip(fixed, blocks)), ()) + fixed[-1]
+            assert any(t.at(1) == x and t.at(2) == z
+                       for t in sweep_synth.insertions_k(base, x, z, k))
 
 
 def search(row, blocks, N, max_gap, limit, max_steps):
