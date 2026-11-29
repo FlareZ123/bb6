@@ -1,12 +1,13 @@
 import Agent23C1LBLeftDefect
 import Agent23C1LBCode6Defects
+import Agent23C1LBCode18Growth
 import WeightedSymmetry
 
 namespace BB6.Agent23C1LBExtra
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan BB6.Agent16WeightedSymmetry
 
 inductive Kind where
-  | a | b | c | d | e | f | g | h | i | j | k | l | mirrorDefect | rightDefect
+  | a | b | c | d | e | f | g | h | i | j | k | l | mirrorDefect | rightDefect | code18Growth
 
 def target : Kind → PartialMachine
   | .a => BB6.Agent23C1LBNestedA.pA
@@ -23,6 +24,7 @@ def target : Kind → PartialMachine
   | .l => BB6.Agent23C1LBLeftDefect.p
   | .mirrorDefect => BB6.Agent23C1LBMirrorDefect.p
   | .rightDefect => BB6.Agent23C1LBRightDefect.p
+  | .code18Growth => BB6.Agent23C1LBCode18Growth.p
 
 theorem never (k : Kind) (m : Machine) (h : compatible (target k) m) : NeverHalts m := by
   cases k with
@@ -40,6 +42,7 @@ theorem never (k : Kind) (m : Machine) (h : compatible (target k) m) : NeverHalt
   | l => exact BB6.Agent23C1LBLeftDefect.never m h
   | mirrorDefect => exact BB6.Agent23C1LBMirrorDefect.never m h
   | rightDefect => exact BB6.Agent23C1LBRightDefect.never m h
+  | code18Growth => exact BB6.Agent23C1LBCode18Growth.never m h
 
 def ef : StatePerm := swapStates (4 : Fin 6) 5
 

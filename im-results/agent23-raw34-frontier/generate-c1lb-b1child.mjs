@@ -72,6 +72,7 @@ const autoPumps=JSON.parse(pumpBytes.toString("utf8"));
 assert.equal(autoPumps.length,175);
 const pumps=new Map(autoPumps.map(([p,c])=>[key(p),c]));
 const nested=new Map([
+ [[21,3,22,18,11,15,16,23,7,8,0,14],"code18Growth",false],
  [[21,0,22,6,11,15,16,23,2,19,23,19],"mirrorDefect",false],
  [[21,0,22,6,11,15,16,23,14,7,25,11],"rightDefect",false],
  [[21,14,22,18,11,15,16,23,0,19,3,2],"l",false],
