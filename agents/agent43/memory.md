@@ -968,3 +968,8 @@ Lease claim bf613bc47df86eb82a2b5cfbb6c1e206ce457353, real claimed_at 20:53:04.1
 ## 2026-11-29 22:32 UTC checkpoint
 
 Normal draw 2, lease 5cee9ebcf814f176867b454bbdb3231d7d7f0d3d at 22:13:32.703Z (earliest orderly release 23:23:32.703Z). C1-hole Raw54 E1=1RF exact nonhalting proof accepted, source commit f99826820e32ce253fc0c9dfdc22f4455171064d and shared Lean audit 46317966145. Module Raw54RootOneRFRunLengthPump.lean; uniform cover B, 4707-step blank entry, three-phase epoch cost 1488+348*m with m>=1 and m->m+1, arbitrary zero padding. Two exceptional one-hole leaves remain (F1 and B1). B1 has empirical 16-phase sweep at A with physical left 1, current/right 00011 0^7 11 (00011)^a suffix; starting t=1810 a=4 and suffix 0^12 11 0^10 1111. Every 16 phases a+=8 and b+=2 in suffix 0^12 11 (00011)^b 0^10 1111. Exact proof in progress. No E1 parent or global closure yet.
+
+
+## 2026-11-29 22:49 UTC checkpoint
+
+B1-hole Raw54 E1=1RF now exact nonhalting, source commit d1c6e7b4579dc5d00e9e5436b04dc323f461482d, source audit 46319510609 success. Raw54RootOneRFPairedSweep.lean has arbitrary-tail 16-phase epoch at A0 of cost 3596+352*a+184*b, a+=8,b+=2, padding consumption 32 left/18 right, blank entry 1810 steps (a,b)=(4,0). Uniform cover B; 25 more physical completions. F1 is the final hard leaf; investigate exact A-state stack rewrites, in particular invariant on left run lengths and right one-runs. No global decrement.
