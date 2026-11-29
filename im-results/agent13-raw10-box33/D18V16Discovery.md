@@ -1,6 +1,6 @@
 # Raw10 rectangle-33 child D18V16
 
-Exact source child: `Box33D0.child 18 16`, 25^6 = 244,140,625 compatible tables. Proposed weighted bound 1,000,000. The direct first-hole discovery closes all leaves, but the complete enclosing `sourceBound` theorem has not yet been accepted. Source run [46264389988](https://github.com/FlareZ123/bb6/actions/runs/46264389988), queued at 12:50:55Z, revision `68fc7adf4c3eb1e0f937c9eb570c425afa331245`.
+Exact source child: `Box33D0.child 18 16`, containing 25^6 = 244,140,625 compatible tables. The original-source theorem `BB6.Agent13.Box33D18V16.sourceBound` proves `WeightedBound 1000000` for every completion. Source run [46264389988](https://github.com/FlareZ123/bb6/actions/runs/46264389988) succeeded at 14:25:28Z on revision `68fc7adf4c3eb1e0f937c9eb570c425afa331245`; full source-accepted artifact **15315345125** (380,849,091 bytes; SHA-256 `2323f15e9e336ae7a06c7d9bca210a52241441a795daab369290d4022fd0290f`). The workflow's Lean kernel and standard-axiom audit passed. This closes the complete six-hole child, not the enclosing Raw10 parent or a global canonical representative.
 
 ## Local kernel-certified hard leaves
 
@@ -23,4 +23,4 @@ Local Lean 4.36.0-rc2 verification completed at 12:59Z. For the pumping proofs, 
 
 Short tree: 10465 open leaves; n-gram closes 9876, leaving 589. Extended deterministic first-hole tracing yields 518 final RLE leaves (completion mass 37358), 70 halt leaves (mass 94, maximum 485 ordinary moves), 24 one-sided cycles and 1 full cycle. RLE closes 512, leaving precisely the six tables above. This census is untrusted witness discovery. Only the full tree proof can close the child.
 
-The new six locally checked leaf lemmas are rigorous mathematical results; the child remains an enclosing proof obligation until the direct generated tree compiles. Do not decrement the canonical roster on the basis of these local leaves.
+The six hard-leaf lemmas feed the complete generated first-hole tree. The enclosing `sourceBound` is now accepted by run 46264389988; do not infer a Raw10 parent Cover or canonical roster decrement from this one child alone.
