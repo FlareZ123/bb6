@@ -178,3 +178,6 @@ See [the two-stack simulation and frontier-growth notes](raw0-macro/README.md) a
 
 
 Agent 45's earlier DFA-8 composed runs were also inspected: F344 original UNSAT/reflected UNKNOWN; F368 both UNKNOWN; neither emitted candidates. Receipts are in raw0-dfa8-compose/.
+
+
+Post-fix workflow smoke tests validated both receipt branches: run 46203539243 (F344, 1 ms implication timeout) emitted a zero-candidate receipt; run 46203536035 used a known non-Raw0 control fixture and produced one Lean-checked certificate with the expected axiom profile. Both Actions runs succeeded. These are pipeline tests, not new BB(6) results.

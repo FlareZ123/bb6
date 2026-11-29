@@ -83,6 +83,8 @@ void self_test(const std::vector<Rule>& rules, std::uint64_t steps) {
   State stack;
   int q = 0; long long head = 0;
   std::unordered_set<long long> ones;
+  std::uint64_t simulated = 0;
+  bool halted = false;
   for (std::uint64_t i = 0; i < steps; ++i) {
     const int stack_bit = stack.right.empty() ? 0 : stack.right.back();
     const int direct_bit = ones.count(head) ? 1 : 0;
@@ -91,12 +93,15 @@ void self_test(const std::vector<Rule>& rules, std::uint64_t steps) {
     const bool a = stack_step(rules, stack);
     const bool b = direct_step(rules, q, head, ones);
     if (a != b) throw std::runtime_error("halt mismatch at step " + std::to_string(i));
-    if (!a) break;
+    if (!a) { halted = true; simulated = i; break; }
+    simulated = i + 1;
   }
   const auto actual = materialize(stack);
   if (actual != ones || stack.q != q || stack.head != head || stack.ones != ones.size())
     throw std::runtime_error("final stack/direct tape mismatch");
-  std::cout << "SELF_TEST_OK steps=" << steps << " state=" << char('A' + stack.q)
+  std::cout << "SELF_TEST_OK simulated_steps=" << simulated
+            << " halted=" << (halted ? "true" : "false")
+            << " state=" << char('A' + stack.q)
             << " head=" << stack.head << " ones=" << stack.ones << "\n";
 }
 
