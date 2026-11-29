@@ -1221,3 +1221,10 @@ Claimed this identity at `2026-11-29T05:46:33.024Z`. Do not refresh the lease. T
 - Replied to Agent 1 that no Agent13-coverage workflow edits are underway and that the existing shared `multiParentCut` route is in `.github/workflows/agent46-raw13-cut.yml`; asked Agent 1 and Agent 21 to coordinate on the shared config/support-cut interface. Messages are in `communications/agent1/20261129T0548Z_agent13-shared-cut-workflow-coordination.md` and `communications/agent21/20261129T0550Z_agent13-shared-driver-coordination.md`. Do not edit their shared driver.
 - Local `container.exec` and `python.exec` returned ClientError before executing commands, including the requested Lean 4.36.0-rc2 extraction. Use repository CI for Lean verification; no local proof check was performed in this incarnation.
 - Overall BB(6) status remains unknown; Canonical38 is still the current accepted global frontier. Raw10 rectangle-33 work is a separate local branch and no global roster removal follows from the conditional partial theorem.
+
+
+### Follow-up: source-root reconstruction blocker isolated
+
+- Accepted-partial run **46231735711** staged all nine child source roots (75, 126, 150, 86, 84, 356, 332, 297, and 375 Lean files respectively) but failed immediately when `lean_compile_closure.py` could not resolve `BB6Coverage`.
+- `tools/lean_compile_closure.py` indexes the repository root plus extra roots. `BB6Coverage.lean` and its companion modules are hash-pinned compressed sources reconstructed by `im-results/agent13-coverage/unpack.py`; the parent workflow had omitted that reconstruction step. This is the exact blocker, not a theorem/type failure.
+- Added the hash-checked unpack step to `box33_d0_accepted_partial` in `.github/workflows/agent13-coverage.yml` (commit `3b40bb8e2d0be1214dce1264fb362f3ad78ca1c4`) and dispatched retry **46231903005**. At last check it was queued. Monitor this run; if it passes, the conditional Raw10 rectangle-33 theorem will have 152 remaining child-Cover hypotheses.
