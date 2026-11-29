@@ -141,13 +141,26 @@ theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
   have hp := BB6.Agent48Box11Lift.entry_compatible 4 m hb (by decide) he
   exact ordinary_weighted 4266 4261 (by decide) m (branch_sound_e4 tree m hb hp h)
 
+def residualE4BaseAt4261 : List (Array Nat) :=
+  residuals 4261 externalCheck BB6.Agent48Box11.baseBox (1,true) 8
+    BB6.Agent48Box11Lift.entry 4 BB6.Agent48Box11Lift.liftedE4
+
 def residualE4At4261 : List (Array Nat) :=
   branchResidualsE4 BB6.Agent48Box11Lift.liftedE4
 
-#eval (residualE4At4261.length, (residualE4At4261.map BB6.Agent48Box11Lift.mass).sum)
+#eval (residualE4BaseAt4261.length,
+  (residualE4BaseAt4261.map BB6.Agent48Box11Lift.mass).sum)
+#eval (residualE4At4261.length,
+  (residualE4At4261.map BB6.Agent48Box11Lift.mass).sum)
+#eval (residualE4BaseAt4261.length - residualE4At4261.length,
+  (residualE4BaseAt4261.map BB6.Agent48Box11Lift.mass).sum -
+    (residualE4At4261.map BB6.Agent48Box11Lift.mass).sum)
+#eval List.map (fun b =>
+  let xs := residualE4BaseAt4261.filter (fun cs => cs[3]! == b)
+  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [0,13,15,16,17]
 #eval List.map (fun b =>
   let xs := residualE4At4261.filter (fun cs => cs[3]! == b)
-  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [0,1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24]
+  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [0,13,15,16,17]
 
 #print axioms externalCheckE4_sound
 #print axioms source_branch_sound_e4
