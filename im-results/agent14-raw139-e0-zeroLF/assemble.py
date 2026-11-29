@@ -168,8 +168,12 @@ def batch(out,names,split_root13=False):
         if n.startswith('ZLFBlock'):
             flush();groups[n]=n;result.append(n);continue
         deps=set(re.findall(r'^import (\w+)$',s,re.M));s=re.sub(r'^import \w+\n','',s,flags=re.M)
-        max_pending = 4 if split_root13 else 12
-        max_weight = 12000 if split_root13 else 40000
+        # Root13 child 14 repeatedly hits hosted-runner shutdown while
+        # compiling its largest four-module batch. Split only this subtree
+        # more finely; the other 23 child artifacts retain stable module names.
+        root13_child14 = split_root13 and n.startswith("ZLFRoot13_14")
+        max_pending = 2 if root13_child14 else (4 if split_root13 else 12)
+        max_weight = 6000 if root13_child14 else (12000 if split_root13 else 40000)
         if len(pending)>=max_pending or weight+len(s)>max_weight:flush()
         pending.append((n,s,deps));weight+=len(s)
         if re.fullmatch(r'ZLFRoot\d\d',n) or (split_root13 and re.fullmatch(r'ZLFRoot13_\d+',n)):flush()
