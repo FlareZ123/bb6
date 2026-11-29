@@ -85,6 +85,12 @@ def replay(roster,out):
             table=tables[index]
             subprocess.run([str(exe),table,*map(str,params),str(cert)],check=True)
             c=json.loads(cert.read_text());minimize(c);check(c,table)
-            emit(table,c,out,f'Raw54ZeroLBStack{i:04d}')
+            if i in (137,147):
+                from emit_zero_lb_packed import emit as packed
+                packed(table,c,out,f'Raw54ZeroLBPacked{i:04d}')
+            else:
+                emit(table,c,out,f'Raw54ZeroLBStack{i:04d}')
+                if i==125:
+                    print('ID 125: apply split_large_stack.py before Lean compilation',flush=True)
             print(index,i,len(c['states']),flush=True)
 if __name__=='__main__':replay(Path(sys.argv[1]),Path(sys.argv[2]))
