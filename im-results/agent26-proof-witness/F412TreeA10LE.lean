@@ -13,7 +13,7 @@ theorem ext_sound (B : Nat)  :
   intro p hp m hm
   have he : p = e0 := by simpa [ext] using hp
   have h := he
-   subst p
+  subst p
   exact weighted_never B m (BB6.Agent26F412UnarySweep.never m hm)
 def branch (mv : Move) : PartialMachine := refine parent (5,false) (some mv)
 def t0 : Tree := .split 15 (4,true) [.localWindow ⟨1,0xd5,0x55,#[.leaf,(.branch (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) .empty) .empty),(.branch (.branch (.branch .empty .leaf) .empty) .leaf),.empty,(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) (.branch .empty .leaf)),(.branch (.branch (.branch .empty .leaf) .empty) .leaf),(.branch (.branch .empty .leaf) .empty),.leaf,(.branch (.branch (.branch .leaf .leaf) .empty) .leaf),(.branch (.branch (.branch .leaf (.branch .leaf .leaf)) .empty) .empty),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) .empty),(.branch .empty (.branch (.branch .empty .leaf) .empty))]⟩,

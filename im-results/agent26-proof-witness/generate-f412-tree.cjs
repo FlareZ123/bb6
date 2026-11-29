@@ -39,7 +39,7 @@ function generator(aids){
  const opens=externals.map((x,i)=>x.open?i:null).filter(x=>x!==null),args=opens.map(i=>`(h${i} : ∀ m, compatible e${i} m → WeightedBound B m)`).join("\n    "),vars=opens.map(i=>"h"+i).join(" ");
  src+=`theorem ext_sound (B : Nat) ${args} :\n    ∀ p ∈ ext, ∀ m, compatible p m → WeightedBound B m := by\n  intro p hp m hm\n`;
  if(externals.length===0)src+=`  simp [ext] at hp\n`;else{src+=`  have he : ${externals.map((_,i)=>`p = e${i}`).join(" ∨ ")} := by simpa [ext] using hp\n`;if(externals.length>1)src+=`  rcases he with ${externals.map(()=>"h").join(" | ")}\n`;else src+=`  have h := he\n`;
- externals.forEach((x,i)=>{src+=`${externals.length>1?"  ·":"  "} subst p\n${externals.length>1?"    ":"  "}${x.open?`exact h${i} m hm`:`exact weighted_never B m (${x.ns}.${x.never} m hm)`}\n`});}
+ externals.forEach((x,i)=>{src+=`${externals.length>1?"  · ":"  "}subst p\n${externals.length>1?"    ":"  "}${x.open?`exact h${i} m hm`:`exact weighted_never B m (${x.ns}.${x.never} m hm)`}\n`});}
  if(rootExpr!==null){src+=`def tree : Tree := ${rootExpr}\ntheorem checked : BB6.Agent26F412Tree.check ext parent tree 4 = true := by decide\ntheorem parent_sound (B : Nat) (hB : 10008 ≤ B) ${args} (m : Machine) (hm : compatible parent m) : WeightedBound B m :=\n  BB6.Agent26F412Tree.sound B hB ext (ext_sound B ${vars}) parent tree 4 checked m hm\n`;}else{
  src+=`def branch (mv : Move) : PartialMachine := refine parent ${slot(root.s)} (some mv)\n`;
  children.forEach((d,i)=>{src+=`def t${i} : Tree := ${d}\ntheorem checked${i} : BB6.Agent26F412Tree.check ext (branch ${leanMove(i)}) t${i} 3 = true := by decide\n`;});

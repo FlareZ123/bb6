@@ -13,7 +13,7 @@ theorem ext_sound (B : Nat)  :
   intro p hp m hm
   have he : p = e0 := by simpa [ext] using hp
   have h := he
-   subst p
+  subst p
   exact weighted_never B m (BB6.Agent26F412HardNGram.never1 m hm)
 def branch (mv : Move) : PartialMachine := refine parent (1,true) (some mv)
 def t0 : Tree := .localWindow ⟨1,0xdd,0xff,#[(.branch (.branch (.branch .leaf (.branch .leaf .leaf)) (.branch .leaf (.branch .leaf .leaf))) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .empty .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) (.branch (.branch (.branch .empty .leaf) (.branch .leaf .leaf)) (.branch (.branch .empty .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf))) (.branch (.branch .leaf (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf))) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch .empty (.branch .empty .leaf)))),(.branch .empty (.branch .empty .leaf)),(.branch (.branch (.branch .empty .leaf) (.branch .empty .leaf)) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch .empty (.branch .leaf .leaf)) .empty),(.branch (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) .empty),(.branch .empty (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),.empty,.empty,(.branch .empty (.branch (.branch .empty .leaf) (.branch .empty .leaf)))]⟩
