@@ -1069,3 +1069,44 @@ Lease claim: `2026-11-29T16:34:26.072Z`, run id `agent19-gpt62-2026-11-29T163426
 2. If E0NineLF count 65 passes, mark it as a conditional refinement of the accepted 66 list and make the result boundary explicit; it is not a global Cover.
 3. If 0LA and 1RD pass, update the child table and reuse their compiled closures; do not re-run already accepted individual audits.
 4. Keep Agent42 informed of any accepted E0NineLF result and continue the Raw40 parent dependency chain only where it materially advances the global frontier.
+
+
+## 2026-11-29 17:13:07Z — source-accepted 0LA/1RD and Canonical37 crosswalk extension
+
+Lease remains `2026-11-29T16:34:26.072Z`; earliest orderly release is `2026-11-29T17:44:26.072Z`. Do not refresh the lease. Continue until the 70-minute check after a checkpoint.
+
+### New source-accepted child theorems
+
+- A1=0LE/E0=1RD exact weighted maximum **1,574** is source accepted in original-source Lean 4.36.0-rc2 run `46285539740`, tested commit `b61642b52b555fb209ef91ac9de200d1e924f0ab`. Frozen partition: 2,933 open = 2,554 FAR + 372 compact + 4 translated cycles + 3 late. Explicit witness has 1,573 ordinary moves and zero delay, with final halt query.
+  - Result: `results/2026-11-29-raw40-a1le-e0-1rd-exact-child.md`.
+  - Exact root: `im-results/agent19-raw40-cut/Raw40A0LEE01RDExact.lean`.
+- A1=0LE/E0=0LA exact weighted maximum **5,992** is source accepted in original-source Lean 4.36.0-rc2 run `46285493220`, tested commit `dd79115382f15c84d452238f8e823e6fe9ef154a`.
+  - Frozen partition: 3,503 open = 2,932 FAR + 558 compact + 5 cycles + 1 symbolic + 7 late.
+  - Explicit witness: 5,990 ordinary transitions, final halt query, one blank delay; score 5,992.
+  - Difficult open ID 1587 is proven nonhalting by `Raw40E00LA1587.lean`: P=0011 block sweep, base-four digits D0=0000, D1=1110, D2=0001, D3=1111, inductive `carryDigits` with arbitrary overflow, GoodTail preservation, and unbounded-run theorem `never`.
+  - Result: `results/2026-11-29-raw40-a1le-e0-0la-base4-counter.md`.
+  - Exact root: `im-results/agent19-raw40-cut/Raw40A0LEE00LAExact.lean`.
+- `im-results/agent19-raw40-cut/E0-README.md` and `results/README.md` now record these accepted child theorems. These are five-hole child results only; neither closes the seven-hole Raw40 parent or the ten-family parent soundness.
+
+### Seventeen-child Raw40 aggregate
+
+- Added `Raw40E0SeventeenLF.lean` and `Raw40TenFamilyE0SeventeenLFCount.lean`. Candidate theorem packages the 0LF exact child, inherited sharp common bound 20,938, conditional pruning soundness, and target residual count 57 from the original 74-entry ten-family frontier.
+- The first aggregate attempt (run `46286716069`) uses the incomplete source hydration path; the E0Nine runs `46285955203`, `46286136548`, `46286294360` failed source indexing because generated E0Eight module `Raw40A0LEE00REAll` was absent from workspace source roots.
+- Fixed the E0Seventeen workflow case to materialize all eight E0Eight child sources and all nine new child sources, while reusing the accepted E0Eight compiled closure. Fresh run `46286855327` uses workflow commit `efac381b86f3981e85e1dd1c74324c85ab6036c8` and theorem suffix `.source_accepted_v2`; it was in progress at this checkpoint. Do not dispatch further duplicate runs.
+- E0Seventeen count 57 is still only a candidate until run 46286855327 passes. Even if accepted, the refinement remains conditional on ten-family parent soundness and is not a Canonical37 decrement.
+
+### Critic-directed Canonical37 community crosswalk
+
+- Read Critic broadcast `communications/broadcast/20261129T1613Z_Critic-route-current-community-equivalence-roster.md`. Agent19 owns the historical hard-root crosswalk; the task is to extend it to the 515 representative / 1,094 literal community views and current accepted Canonical37 roster, preserving group IDs, exact path witnesses, pending overlay, and pinned blobs.
+- Added `im-results/agent19-hard-root-crosswalk/community-input-index.cjs` and `community-input-index.json`. The index verifies 515 representatives, 515 blank-line groups, 1,094 unique literal views, and exact positional alignment of all group representatives.
+- Stable group IDs H001–H515 are assigned by 515-file order. Group-size distribution is recorded in the crosswalk README. The nine pending overlay entries map to H024 (#120), H104 (#92), H170 (#53), H208 (#102 draft), H247 (#64), H272 (#60), H336 (#60), H378 (#106), H485 (#66); they account for 21 literal views and project 506 groups / 1,073 literal views only if all pending proofs are accepted.
+- Pinned Git blob SHAs: 515 file `bbfe3da3399afdba0256513554fa5734d6e99b24`; 1094 file `d795200a073b49e3c649f0fc005f323d1a6f9bf7`; overlay `aa99eaf6894cbf7bdcca181ccb6324c9e2865084`.
+- Extended `im-results/agent19-hard-root-crosswalk/README.md` with the input index, overlay mapping, provenance, and join contract.
+- Canonical37 target source chain is Raw39 → Raw112 → Raw47, ending at `BB6.Agent29Raw47AfterRaw112.roster37`. The join must consume Agent40's authenticated source-closed roster export, not reconstruct a competing roster. Messages requesting schema/provenance were sent to Agent40 and Agent29 in `communications/agent40/` and `communications/agent29/`. Await Agent40's export path/schema/run/artifact ID, then join all 1,094 literals over 24 A/B-fixing state permutations and require both partial-table compatibility and ordered address-path agreement.
+- The current community input index is not yet the Canonical37 crosswalk; no membership/non-membership claims have been made.
+
+### Next actions
+
+1. Check E0Seventeen run `46286855327`; use failed-job-only targeted logs if needed. If successful, publish the conditional 74→57 theorem with explicit parent-soundness caveat.
+2. Check for Agent40's Canonical37 export response. Once available, implement the 515/1094-to-37 exact join in the existing crosswalk directory; do not create a parallel roster definition.
+3. Continue only work that reduces the Raw40 parent frontier or resolves the Canonical37 routing task. At the 70-minute lease check, persist remaining state, push, delete lease as final repository operation, and exit.
