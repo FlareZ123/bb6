@@ -169,10 +169,41 @@ theorem alignedSecondaryP (i : Nat) (us : List Nat) (h : alignedFrom i us) :
     rcases h with ⟨hu,ht⟩
     exact ⟨secondaryP_dvd i u hu,ih (i+1) ht⟩
 
+
+def positiveFrom : List Nat → Prop
+  | [] => True
+  | p::ps => 0<p ∧ positiveFrom ps
+
+def positiveMultipleFrom (i : Nat) : List Nat → Prop
+  | [] => True
+  | p::ps => (∃ l : Nat, 0<l ∧ p=l*(2^(i+1))) ∧ positiveMultipleFrom (i+1) ps
+
+theorem divisiblePositiveToMultiple (i : Nat) (ps : List Nat)
+    (hd : secondaryPDivisibleFrom i ps) (hp : positiveFrom ps) :
+    positiveMultipleFrom i ps := by
+  induction ps generalizing i with
+  | nil => trivial
+  | cons p ps ih =>
+    rcases hd with ⟨hdiv,ht⟩
+    rcases hp with ⟨hpos,hpt⟩
+    rcases hdiv with ⟨l,hl⟩
+    have hne : l≠0 := by
+      intro hz
+      rw [hz] at hl
+      simp at hl
+      omega
+    exact ⟨⟨l,Nat.pos_of_ne_zero hne,by simpa [Nat.mul_comm] using hl⟩,ih (i+1) ht hpt⟩
+
+theorem alignedSecondaryP_positiveMultiple (i : Nat) (us : List Nat)
+    (h : alignedFrom i us) (hp : positiveFrom (secondaryPList i us)) :
+    positiveMultipleFrom i (secondaryPList i us) :=
+  divisiblePositiveToMultiple i _ (alignedSecondaryP i us h) hp
+
 #print axioms stepAligned
 #print axioms iterateStepAligned
 #print axioms secondaryP_dvd
 #print axioms secondaryP_pos_multiple
 #print axioms alignedSecondaryP
+#print axioms alignedSecondaryP_positiveMultiple
 
 end F421TertiaryHead
