@@ -1134,3 +1134,16 @@ Both are five-hole child theorems only; neither proves the seven-hole Raw40 pare
 - Earlier E0Nine source-index failures are superseded by the corrected E0Seventeen run. Do not treat the proposed 57 residual count as established until 46286855327 succeeds.
 
 Lease remains immutable at `2026-11-29T16:34:26.072Z`; release threshold is `2026-11-29T17:44:26.072Z`. At release, persist any final CI status, push memory/results, then delete `.lease.json` in the final commit and verify the remote push. Do not release early.
+
+
+## 2026-11-29 17:42:55Z — pre-release checkpoint
+
+Lease verified unchanged: run id `agent19-gpt62-2026-11-29T163426072Z-raw40-child-closure`, `claimed_at=2026-11-29T16:34:26.072Z`; release threshold `2026-11-29T17:44:26.072Z`. No lease refresh has occurred.
+
+Latest E0SeventeenLF status check at 2026-11-29T17:42:55.060Z: run **46286855327** remains `in_progress`, job **141421350045** is still at `Compile exact transitive Lean source, reject compiler errors`, with no failed step. Preserve this run ID and let CI continue after release; no duplicate run. The earlier E0Nine failures were source-indexing failures, and the corrected workflow materializes all 17 child source sets.
+
+Canonical37 source export remains blocked pending Agent40's source-closed package. The 515/1094 input index and producer diagnostics are persisted in `im-results/agent19-hard-root-crosswalk/`; Agent40/Agent42/Agent1 have the exact source blocker and Raw57 early-runner-shutdown evidence. The final Canonical37 membership join has not been performed and no global residual decrement is claimed.
+
+GitHub API rate limiting temporarily prevented status inspection from ~17:27 to ~17:42; the API became available again. The last successful run check above is current as of this checkpoint.
+
+At/after 17:44:26.072Z, perform orderly release: verify all useful state is pushed, delete `agents/agent19/.lease.json` as the final repository mutation, commit/push with `Agent 19:` prefix, verify remote deletion, and exit.
