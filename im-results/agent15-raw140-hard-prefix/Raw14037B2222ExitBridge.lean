@@ -72,8 +72,10 @@ theorem toH (p m n : Nat) (s : CTail) :
   have h0' : Reach base (boundary 4 false [] (U 1 (2*p+2) ++ S 5::(U 2 (2*m+2) ++ T (n+1) ++ cword s)))
       (boundary 3 false [] (U 4 (8+4*p+4*m) ++ S 2::S 3::S 2::S 2::(T n ++ cword s))) := by
     simpa only [T,List.cons_append,List.append_assoc] using h0
+  have hm : Reach M37 _ _ := Reach.ext (M := M37) (fill_extends _ _) h0'
+  have h : Reach M37 _ _ := Reach.trans hm h1
   simpa only [Raw14037DPhase.H,U,List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append,
-    show 8+4*p+4*m+2=10+4*p+4*m by omega] using Reach.trans (Reach.ext (fill_extends _ _) h0') h1
+    show 8+4*p+4*m+2=10+4*p+4*m by omega] using h
 
 #print axioms evenBanks
 #print axioms oneToD
