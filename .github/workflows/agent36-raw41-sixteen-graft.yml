@@ -249,7 +249,10 @@ jobs:
           done
           lean -o "$SRC/Raw41BoundarySixGraft.olean" "$A/Raw41BoundarySixGraft.lean" 2>&1 | tee /tmp/a36-boundary-graft.log
           g++ -O3 -std=c++20 "$R/enumerate_canon.cpp" -o "$D/enumerate"
-          python3 "$D/materialize_evidence.py" 003 008 014 019 047
+          # 008 and 047 are already checked-in FAR witness files, not archive keys.
+          python3 "$D/materialize_evidence.py" 003 014 019
+          test -s "$D/survey/008/far.txt"
+          test -s "$D/survey/047/far.txt"
           base64 -d "$A/child005.tar.xz.b64" > /tmp/child005.tar.xz
           echo "1cfafac1026ee321f0d0303d7656db8fe0be354c7455c9da536c96eb505883ad  /tmp/child005.tar.xz" | sha256sum -c -
           tar -xJf /tmp/child005.tar.xz -C "$D"
