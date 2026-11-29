@@ -205,4 +205,52 @@ theorem root_cover_of_eight_and_remaining9_at
 #print axioms rootRemaining9_length
 #print axioms rootRemaining10_cases
 #print axioms root_cover_of_eight_and_remaining9_at
+
+/-- The eight root children still open after the 0LB, 1RB, 1LC, and 1RD Covers. -/
+def rootRemaining8 : List Move :=
+  [⟨false,false,0⟩, ⟨true,false,0⟩, ⟨true,true,0⟩,
+   ⟨true,false,1⟩,
+   ⟨true,false,4⟩,
+   ⟨false,false,5⟩, ⟨true,false,5⟩, ⟨true,true,5⟩]
+
+theorem rootRemaining8_length : rootRemaining8.length = 8 := by decide
+
+theorem rootRemaining9_cases (mv : Move) (hm : mv ∈ rootRemaining9) :
+    mv = ⟨true,true,3⟩ ∨ mv ∈ rootRemaining8 := by
+  rcases mv with ⟨w,r,q⟩
+  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
+  all_goals cases w <;> cases r <;> simp [rootRemaining9, rootRemaining8] at hm ⊢
+
+/-- Consume 0LB, 1RB, 1LC, and 1RD, leaving eight explicit root children. -/
+theorem root_cover_of_eight_and_remaining8_at
+    (B : Nat) (hB : 2000000 ≤ B)
+    (h0LE : ∀ m, compatible (rootChild ⟨false,false,4⟩) m → WeightedBound 39447 m)
+    (h0RA : ∀ m, compatible (rootChild ⟨false,true,0⟩) m → WeightedBound 39447 m)
+    (h0RB : ∀ m, compatible (rootChild ⟨false,true,1⟩) m → WeightedBound 39447 m)
+    (h0RC : ∀ m, compatible (rootChild ⟨false,true,2⟩) m → WeightedBound 39447 m)
+    (h0RE : ∀ m, compatible (rootChild ⟨false,true,4⟩) m → WeightedBound 39447 m)
+    (h0RF : ∀ m, compatible (rootChild ⟨false,true,5⟩) m → WeightedBound 39447 m)
+    (h1RC : ∀ m, compatible (rootChild ⟨true,true,2⟩) m → WeightedBound 39447 m)
+    (h1RE : ∀ m, compatible (rootChild ⟨true,true,4⟩) m → WeightedBound 39447 m)
+    (h0LB : Cover (WeightedBound 2000000) (rootChild ⟨false,false,1⟩))
+    (h1RB : Cover (WeightedBound 100000) (rootChild ⟨true,true,1⟩))
+    (h1LC : Cover (WeightedBound 100000) (rootChild ⟨true,false,2⟩))
+    (h1RD : Cover (WeightedBound 100000) (rootChild ⟨true,true,3⟩))
+    (hRemaining : ∀ mv, mv ∈ rootRemaining8 →
+       ∀ m, compatible (rootChild mv) m → WeightedBound B m) :
+    ∀ m, compatible raw54 m → WeightedBound B m := by
+  have h1RD' : Cover (WeightedBound B) (rootChild ⟨true,true,3⟩) :=
+    liftCover (by omega) h1RD
+  apply root_cover_of_eight_and_remaining9_at B hB
+    h0LE h0RA h0RB h0RC h0RE h0RF h1RC h1RE h0LB h1RB h1LC
+  intro mv hmv m hm
+  rcases rootRemaining9_cases mv hmv with h | h
+  · cases h
+    exact h1RD'.sound m hm
+  · exact hRemaining mv h m hm
+
+#print axioms rootRemaining8_length
+#print axioms rootRemaining9_cases
+#print axioms root_cover_of_eight_and_remaining8_at
 end BB6.Agent8Raw54
