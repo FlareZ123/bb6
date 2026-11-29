@@ -93,6 +93,9 @@ for group_index, offset in enumerate(range(0, len(blocks), 5)):
         encoding="utf-8",
     )
 
+if len(group_names) != 12:
+    raise SystemExit(f"expected 12 opaque joins, found {len(group_names)}")
+
 phase_header, separator, _ = tail.partition(":= by")
 if not separator:
     raise SystemExit("could not locate phase1_raw_reach proof body")
