@@ -36,23 +36,23 @@ theorem parent_support : TNFSupport parent 5 := by
     (by decide) (by decide) (by decide)
 
 theorem parent_query :
-    BB6.Agent10ZipAudit.zipQueryOK 1000 parent 6 (3,true) = true := by decide
+    BB6.Agent10ZipAudit.zipQueryOK 1000 parent 6 (4,true) = true := by decide
 
-def child (mv : Move) : PartialMachine := refine parent (3,true) (some mv)
+def child (mv : Move) : PartialMachine := refine parent (4,true) (some mv)
 
 theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 5 mv) := by
   change TNFSupport (child mv) (max 5 (mv.next.val+1))
-  exact refine_support parent (3,true) mv 5 (max 5 (mv.next.val+1)) parent_support
+  exact refine_support parent (4,true) mv 5 (max 5 (mv.next.val+1)) parent_support
     (Nat.le_max_left _ _)
     (Nat.lt_of_lt_of_le (by decide) (Nat.le_max_left _ _))
     (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _))
 
 theorem child_root (mv : Move) :
     child mv initialSlot = some (some ⟨true,true,1⟩) :=
-  refine_preserves_firstOne parent (3,true) (some mv) (by decide) parent_root
+  refine_preserves_firstOne parent (4,true) (some mv) (by decide) parent_root
 
 theorem child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (child mv) :=
-  weightedTNFNoAssignedHalt_refine parent (3,true) mv parent_nohalt
+  weightedTNFNoAssignedHalt_refine parent (4,true) mv parent_nohalt
 
 theorem compatible_quotient_of_compatible (p : PartialMachine) (m : Machine)
     (hm : compatible p m) : TNFQuotientCompatible p m := by
