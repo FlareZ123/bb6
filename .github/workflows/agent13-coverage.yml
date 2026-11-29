@@ -7291,7 +7291,7 @@ jobs:
   box33_d0_accepted_partial:
     if: inputs.target == 'weighted-tnf-raw10-box33-accepted-partial'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean 4.36.0-rc2
@@ -7363,13 +7363,20 @@ jobs:
           run-id: '46232804035'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46232804035
-      - name: Download accepted D17V21 compiled closure
+      - name: Download D17V21 source closure for parent recompilation
         uses: actions/download-artifact@v4
         with:
           name: raw10-box33-cylinder
           run-id: '46086104902'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46086104902
+      - name: Download accepted D17V23 compiled closure for precompiled reuse
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '46239697290'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46239697290
       - name: Reconstruct hash-pinned Agent13 coverage sources
         run: python im-results/agent13-coverage/unpack.py
       - name: Reconstruct hash-pinned D17V12 macro sources
@@ -7378,7 +7385,7 @@ jobs:
           python im-results/agent13-raw10-box33/unpack_i_relay.py
           python im-results/agent13-raw10-box33/unpack_i_invariant.py
           python im-results/agent13-raw10-box33/unpack_d_macro.py
-      - name: Compose and kernel-check the ten-child partial parent
+      - name: Compose and kernel-check the eleven-child partial parent
         run: |
           set -euo pipefail
           python im-results/agent13-raw10-box33/compile_accepted_partial.py \

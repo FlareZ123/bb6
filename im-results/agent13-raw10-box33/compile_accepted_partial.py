@@ -20,7 +20,8 @@ MAIN_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted"
 COUNT_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.remaining_count_accepted"
 
 # Pinned child runs. D14V12 and D17V12/V16/V18/V22 publish generated-source
-# artifacts; the other runs publish compiled closure workspaces with sources.
+# artifacts. D17V23 is the precompiled source-accepted closure; D17V21 is
+# staged from its full source artifact and rechecked in the parent closure.
 SPECS = [
     ("46024510916", "Box33D12V14", "full", "9919966c448bb5c10bb1fa4cb8de2c0a197df752", "raw10-box33-cylinder"),
     ("45937806096", "Box33D12V16", "full", "65562d88e4d4c3537a54d3d18551dc09e3430079", "raw10-box33-cylinder"),
@@ -31,7 +32,8 @@ SPECS = [
     ("46109144219", "Box33D17V16", "generated", "b64f12d2ce20056fefd17785d93dfa5499536f08", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46101806594", "Box33D17V18", "generated", "ac3917b11f3f04e3175adeee6acdf563af1f1634", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46232804035", "Box33D17V22", "generated", "796cdfee5e32d28b01994ef38986ad5c1300b7ca", "raw10-box33-cylinder-generated-UNACCEPTED"),
-    ("46086104902", "Box33D17V21", "precompiled", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
+    ("46086104902", "Box33D17V21", "full", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
+    ("46239697290", "Box33D17V23", "precompiled", "4b32383ea4af3652ac9c3dcbb6aaf14a189864d0", "raw10-box33-cylinder"),
 ]
 
 def assert_child_specs_match_lean() -> None:
@@ -250,15 +252,15 @@ def main() -> int:
         print(f"[raw10-box33-partial] staged {family}: {copied} Lean source file(s) from run {run_id}")
 
     if precompiled_manifest is None or precompiled_dir is None:
-        raise RuntimeError("the D17V21 compiled artifact was not selected as precompiled input")
+        raise RuntimeError("the D17V23 compiled artifact was not selected as precompiled input")
 
     provenance = {
         "parent": "Raw10 rectangle-33",
         "parent_source": str(CUT_SOURCE.relative_to(ROOT)),
         "parent_source_git_blob_sha1": EXPECTED_CUT_BLOB,
         "accepted_children": prepared,
-        "precompiled_family": "Box33D17V21",
-        "precompiled_run_id": "46086104902",
+        "precompiled_family": "Box33D17V23",
+        "precompiled_run_id": "46239697290",
         "precompiled_manifest": str(precompiled_manifest),
         "precompiled_directory": str(precompiled_dir),
         "remaining_child_obligations": 161 - len(SPECS),
@@ -288,7 +290,7 @@ def main() -> int:
     log_path = workdir / "compile.log"
     print(
         f"[raw10-box33-partial] compiling conditional parent theorem; "
-        f"{len(source_roots)} child source roots; precompiled from D17V21",
+        f"{len(source_roots)} child source roots; precompiled from D17V23",
         flush=True,
     )
     run_streaming(command, log_path)
@@ -304,7 +306,7 @@ def main() -> int:
     manifest = json.loads((workdir / "manifest.json").read_text(encoding="utf-8"))
     reused = manifest.get("precompiled_core", {}).get("reused_module_count", 0)
     if reused <= 0:
-        raise RuntimeError("no modules were reused from the source-accepted D17V21 artifact")
+        raise RuntimeError("no modules were reused from the source-accepted D17V23 artifact")
     report = {
         **provenance,
         "lean_version": manifest.get("lean_version"),

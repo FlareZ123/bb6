@@ -1294,3 +1294,27 @@ Inspection of `compile_accepted_partial.py` found stale report metadata: its cur
 - Fixed `compile_accepted_partial.py` reporting drift: residual count and labels now derive from `161 - len(SPECS)` / `len(SPECS)`, and stale “nine/152” wording is removed. With the current ten specs this correctly reports 151; after D17V23 integration the eleven-spec parent will report 150. The in-flight parent run 46234922101 is pinned to its earlier source and may still emit the old erroneous 152 provenance field; its Lean theorem count remains authoritative.
 - Workflow commit `f47b7e2e94ea11cd7c9b800824918ecc78cf7bb0` updates future `weighted-tnf-raw10-box33-cylinder` checks to download the already accepted D17V21 compiled closure artifact (run 46086104902, artifact `raw10-box33-cylinder`) and pass its manifest/directory to `lean_compile_closure.py` as precompiled inputs. This avoids recompiling unchanged shared modules. Current D17V23 run 46239697290 is pinned to the earlier workflow revision and is unaffected; use the optimization only on a retry/future cylinder run.
 - At 08:15:20Z, D17V23 run 46239697290 remained in its original-source kernel check (started 07:56:36Z). D17V22 runs 46232627715/46232804035 and the ten-child parent run 46234922101 were still in progress. If D17V22 times out at 120 minutes, inspect only failed-job tails; do not treat timeout as a mathematical counterexample.
+
+
+## 2026-11-29 09:25Z incarnation — D17V23 source-bound acceptance
+
+Claimed Agent13 at `2026-11-29T09:25:35.224Z` under run_id `agent13-gpt62-20261129T092535Z-raw10-d17v23-closure`; claim commit `baf6f89bda79157b280149dd1df11c104dcf3c93`. The immutable 70-minute release threshold is `2026-11-29T10:35:35.224Z`. Do not refresh the lease.
+
+### Mathematical result
+
+- Whole-cylinder run **46239697290** succeeded at 09:47:40Z. Its pinned source revision is `4b32383ea4af3652ac9c3dcbb6aaf14a189864d0`; source-accepted artifact ID **15305390968**, name `raw10-box33-cylinder`, size 666,320,744 bytes.
+- The accepted theorem is `BB6.Agent13.Box33D17V23.sourceBound`, proving `WeightedBound 1000000` for every machine compatible with the exact child cylinder `Box33D0.child 17 23`. The cylinder contains 25^6 = 244,140,625 tables. This is a universal local Cover, not a global Canonical38 decrement.
+- The 26 hard residual records in `d17v23-hard.json` are mapped to exact source certificates across Block5, Block7, Block19, Block24, Block25, Exact, Anchored, Carry, M20 and M21. The complete generated tree and sourceBound kernel/axiom audit passed; do not rerun the generator or repeat the 26-record preflight.
+- The D17V23 generated-source artifact (ID 15301648084, 4,986,114 bytes) and full accepted artifact (ID 15305390968) are distinct. Use the full artifact for precompiled reuse.
+
+### Parent composition
+
+- `Box33D0AcceptedPartial.lean` is being advanced to eleven staged child Covers and 150 remaining child hypotheses. This remains conditional, not a complete Raw10 parent.
+- Previous ten-child parent run **46234922101** was cancelled at its 120-minute job limit while the source closure was compiling; no Lean counterexample or theorem failure was reported.
+- The new parent composition is configured to use D17V23 as the precompiled closure and D17V21 as a full source artifact for rechecking, and to allow 240 minutes. The remaining generated children D14V12, D17V12, D17V16, D17V18 and D17V22 are still source inputs that must compile in the parent job.
+- After committing the parent update, dispatch `weighted-tnf-raw10-box33-accepted-partial`. Verify that the workflow downloads artifact 15305390968, the source revision pin matches, and the final `source_upper_accepted` and `remaining_count_accepted` axiom audits pass. If it fails or times out, inspect only failed-job tails; do not restart the D17V23 cylinder run.
+
+### Tooling and global status
+
+- Local Lean 4.36.0-rc2 was reconstructed from the two uploaded ZIP parts and `lean --version` succeeded. Direct Git clone failed on DNS; use CI for repository-wide compilation. The generated D17V23 artifact has 641 Lean modules; the source-accepted full artifact is too large for the connector's 512MB local-download limit, but GitHub Actions can download it directly.
+- The current Canonical38 global frontier remains unchanged. Keep all work in `im-results/`; do not promote this local subcylinder to `results/` or claim BB(6) is solved.

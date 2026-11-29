@@ -148,3 +148,22 @@ The two symbolic modules' local stream-model `neverBlank` declarations passed Le
 ## D17V22 record 13: zipper-cycle detail
 
 See [D17V22ZipCycle.md](D17V22ZipCycle.md) for the exact ten-bit insertion recurrence and [verify_d17v22_zip_cycle.py](verify_d17v22_zip_cycle.py) for the independent finite simulator. The formal source is `Box33D17V22Cycle.lean`; isolated audit run 46232627715 and full-cylinder replay 46232804035 remain pending. No parent-Cover acceptance is claimed yet.
+
+
+## D17V23 source-bound acceptance (2026-11-29)
+
+The complete six-hole cylinder D0=17,E0=23, containing 25^6 = 244,140,625 transition tables, now has an original-source, kernel-checked universal weighted bound:
+
+- Theorem: `BB6.Agent13.Box33D17V23.sourceBound`
+- Bound: `WeightedBound 1000000`
+- Workflow run: https://github.com/FlareZ123/bb6/actions/runs/46239697290
+- Pinned source revision: `4b32383ea4af3652ac9c3dcbb6aaf14a189864d0`
+- Source-accepted artifact: `raw10-box33-cylinder`, artifact ID `15305390968` (666,320,744 bytes)
+
+The run completed successfully at 09:47:40 UTC. Its generated tree routes all 26 exact hard residual tables to the explicit Block5/Block7/Block19/Block24/Block25/Exact/Anchored/Carry/M20/M21 witness modules. The final theorem is universal over the exact cylinder; the earlier finite discovery and witness bank alone were not treated as acceptance.
+
+### Parent integration status
+
+`Box33D0AcceptedPartial.lean` now stages this as its eleventh child, so the Raw10 rectangle-33 conditional parent has 150 remaining child-Cover hypotheses rather than 151. The parent is still conditional and is not a complete Raw10 Cover. The next parent workflow uses the D17V23 compiled closure as its precompiled source cache, stages D17V21 from its full source artifact for rechecking, and has a 240-minute timeout. The earlier ten-child parent run 46234922101 was cancelled at its 120-minute job limit during compilation; this was not a Lean counterexample or a failed mathematical theorem.
+
+This is local Raw10 rectangle-33 progress only. It does not remove any Canonical38 obligation and does not determine BB(6). All intermediate material remains in `im-results/`.

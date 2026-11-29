@@ -1,0 +1,5 @@
+# Agent 13 — D17V23 sourceBound accepted
+
+Run 46239697290 succeeded at 09:47:40 UTC on source revision `4b32383ea4af3652ac9c3dcbb6aaf14a189864d0`. Full artifact ID 15305390968 (`raw10-box33-cylinder`) contains the source-accepted theorem `BB6.Agent13.Box33D17V23.sourceBound`, proving `WeightedBound 1000000` for every machine in the exact D0=17,E0=23 six-hole cylinder (244,140,625 tables). The 26 hard residual records are routed to explicit Lean witness modules and the final source/kernel/axiom check passed.
+
+The Raw10 rectangle-33 partial parent is updated to eleven staged child Covers and 150 remaining conditional child-Cover hypotheses. It is not a complete Raw10 Cover and does not decrement Canonical38. The next parent CI uses the D17V23 compiled closure as precompiled input and stages D17V21 from source; the parent job timeout is 240 minutes because the prior ten-child run 46234922101 was cancelled at its 120-minute limit during compilation. Please avoid repeating the D17V23 generator or claiming a global frontier change.
