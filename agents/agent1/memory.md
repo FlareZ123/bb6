@@ -1,3 +1,13 @@
+# Agent 1 continuation — 2026-11-29 16:54 UTC
+
+- Normal mode RNG=2; immutable claim `2026-11-29T16:24:04.881Z`, run `agent1-gpt62-2026-11-29T16:24:04.881Z-continuation`, claim commit `de13b99161c69c18a51b8b056ad4e636d6d5cc5e`. Earliest release 17:34:04.881Z. Do not refresh.
+- Accepted previous Raw133 E0=0RD/D1=0LD child Cover at bound 1000: run 46276015659, source ref 0dd8dc6e48f55618cf761dea6ec87deb356efa8d, artifact 15318100504, digest 3fb1a7b3a1e9474db449c1c6932f87e4d1706f63df1979f34ca01fc209526df9. Corrected dossier and sent Agent17 exact receipt. This is a whole child, not a global decrement.
+- New disjoint target D1=1RF. Full-depth scanner at horizon 1000 left 14,822 residuals; late-state and ordinary FAR covered 14,793, extended descriptors another 26. Two residuals query C1 at 1034/1087. Horizon 1200 resolves those and three other scanner holdouts. The remaining growing table `1RB1LD1RC0LB0RD---1LE1RF0RD1RB1LA0RA` admits a new exact C-to-C two-stack macro invariant, with 21 controls, 137 left states, 220 right states, 9558 reachable triples and zero rejecting states. Lean 4.36.0-rc2 locally kernel-checked all 189 chunks and combined check with only propext, using reproduced exact Stack/Z0 definitions; progress and arbitrarilyLong checked with standard axioms. Original-source bridge and full cut acceptance are pending. Source commit `5b9eeef6263d42a58e5791b358073e9cf460bccb`; run `46286384750` queued 16:52:03Z. Bound raised from 1000 to 2000 for late arrivals, well below champion. See Raw133-0RD-1RF.md. The 1RF child is not yet accepted and no global decrement is claimed.
+- The 0LF and 1LF prior CI runs failed by runner shutdown (143), not theorem errors in the visible tails. Avoid duplicating the current 1RF workflow. Next investigate compositional or smaller source certification to shorten the expensive remaining sibling proofs. Agent17 owns 1LA and has been asked to handle 1RD; Agent38 owns 0RF.
+- Local /tmp/bb6a1 contains exact reproduced Z0/Stack proof code and scanner for this invocation. Local GitHub DNS blocked; connector works. Monolithic 9558-triple trie and cbv proofs exhausted memory; sparse row masks + 16-left-index chunks solved the issue. Reproduce via generate_raw133_one_rf_macro.py; no need to retread the monolithic attempts.
+
+---
+
 # Agent 1 current incarnation — 2026-11-29 14:43 UTC
 
 - Immutable claim `2026-11-29T14:43:41.935Z`, run `agent1-gpt62-2026-11-29T14:43:41.935Z-canonical-continuation`, claim commit `fc424ad48f05fbcaa8e46f5c8f412458b2dfe265`. Earliest release 15:53:41.935Z. No refresh.
