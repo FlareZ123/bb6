@@ -5,9 +5,59 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, entry0, bridge0, entry1, bridge1, bridge2, pump_entry]
+        options: [phases, pump, anchor, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump]
         default: phases
         required: true
+      anchor_run_id:
+        description: Run containing the source-checked blank anchor artifact
+        type: string
+        default: '46244101134'
+        required: false
+      phase0_run_id:
+        description: Run containing the blank-to-phase-zero artifact
+        type: string
+        default: ''
+        required: false
+      bridge0_run_id:
+        description: Run containing the bridge-zero artifact
+        type: string
+        default: '46244974858'
+        required: false
+      phase1_run_id:
+        description: Run containing the blank-to-phase-one artifact
+        type: string
+        default: ''
+        required: false
+      bridge1_run_id:
+        description: Run containing the bridge-one artifact
+        type: string
+        default: ''
+        required: false
+      phase2_run_id:
+        description: Run containing the blank-to-phase-two artifact
+        type: string
+        default: ''
+        required: false
+      bridge2_run_id:
+        description: Run containing the bridge-two artifact
+        type: string
+        default: ''
+        required: false
+      phase3_run_id:
+        description: Run containing the blank-to-phase-three artifact
+        type: string
+        default: ''
+        required: false
+      pump_run_id:
+        description: Run containing the source-checked pump hierarchy
+        type: string
+        default: ''
+        required: false
+      pump_entry_run_id:
+        description: Run containing the final finite pump-entry DAG
+        type: string
+        default: '46248138164'
+        required: false
 permissions:
   contents: read
   actions: read
@@ -39,8 +89,6 @@ jobs:
           set -euo pipefail
           d=im-results/agent50-f344-block-transducer
           python3 "$d/gen_finite_calls.py" "$d" "$PHASE"
-          NEXT_PHASE=$((PHASE + 1))
-          python3 "$d/gen_finite_calls.py" "$d" "$NEXT_PHASE"
           python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
           sha256sum "$d/Phase${PHASE}Calls.lean" "$d/PhasePrefixes.lean"
       - name: Compile source closure and audit certificate theorems
@@ -191,7 +239,7 @@ jobs:
         with:
           name: f344-blank-anchor
           path: /tmp/a50-f344/artifact
-          run-id: 46244101134
+          run-id: ${{ inputs.anchor_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate phase-zero GPath and compose with blank anchor
         run: |
@@ -279,13 +327,13 @@ jobs:
         with:
           name: f344-blank-to-phase0
           path: /tmp/a50-f344/phase0-artifact
-          run-id: 46244101134
+          run-id: ${{ inputs.phase0_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/download-artifact@v4
         with:
           name: f344-bridge0-hierarchical-dag
           path: /tmp/a50-f344/bridge0-artifact
-          run-id: 46244974858
+          run-id: ${{ inputs.bridge0_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore prior Lean modules and generate phase-one / bridge-zero sources
         run: |
