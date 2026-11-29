@@ -121,6 +121,47 @@ theorem complete
   · exact weighted_mono (by decide) (transport1LE new1LE m hm)
   · exact weighted_mono (by decide) (transport1RE new1RE m hm)
 
+/-- The same exact parent join at any larger weighted bound. This lets
+    the closed B1=0RC parent be consumed by a higher-bound seven-hole join
+    without changing any branch classification. -/
+theorem complete_at (B : Nat) (hB : 475 ≤ B)
+    (old0LA : ∀ m, compatible (child (some ⟨false,false,0⟩)) m → WeightedBound 126 m)
+    (old0LE : ∀ m, compatible (child (some ⟨false,false,4⟩)) m → WeightedBound 373 m)
+    (old0RA : ∀ m, compatible (child (some ⟨false,true,0⟩)) m → WeightedBound 375 m)
+    (old0RE : ∀ m, compatible (child (some ⟨false,true,4⟩)) m → WeightedBound 211 m)
+    (old1RA : ∀ m, compatible (child (some ⟨true,true,0⟩)) m → WeightedBound 211 m)
+    : Cover (WeightedBound B) parent := by
+  apply join B (by omega)
+  intro mv m hm
+  rcases mv with ⟨w,r,q⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
+  all_goals cases w <;> cases r
+  · exact weighted_mono (by omega) (old0LA m hm)
+  · exact weighted_mono (by omega) (old0RA m hm)
+  · exact weighted_mono (by omega) (cycle1LA m hm)
+  · exact weighted_mono (by omega) (old1RA m hm)
+  · exact weighted_mono (by omega) (cycle0LB m hm)
+  · exact weighted_mono (by omega) (cycle0RB m hm)
+  · exact weighted_mono (by omega) (cycle1LB m hm)
+  · exact weighted_mono (by omega) (cycle1RB m hm)
+  · exact weighted_mono (by omega) (cycle0LC m hm)
+  · exact weighted_mono (by omega) (cycle0RC m hm)
+  · exact weighted_mono (by omega) (cycle1LC m hm)
+  · exact weighted_mono (by omega) (cycle1RC m hm)
+  · exact weighted_mono (by omega) (cycle0LD m hm)
+  · exact weighted_mono (by omega) (cycle0RD m hm)
+  · exact weighted_mono (by omega) (cycle1LD m hm)
+  · exact weighted_mono (by omega) (cycle1RD m hm)
+  · exact weighted_mono (by omega) (old0LE m hm)
+  · exact weighted_mono (by omega) (old0RE m hm)
+  · exact weighted_mono (by omega) (new1LE m hm)
+  · exact weighted_mono (by omega) (new1RE m hm)
+  · exact weighted_mono (by omega) (transport0LE old0LE m hm)
+  · exact weighted_mono (by omega) (transport0RE old0RE m hm)
+  · exact weighted_mono (by omega) (transport1LE new1LE m hm)
+  · exact weighted_mono (by omega) (transport1RE new1RE m hm)
+
 theorem top_child_eq : BB6.Agent16Raw44Top.child (some ⟨false,true,2⟩) = parent :=
   tableOK_sound _ _ (by decide +kernel)
 
