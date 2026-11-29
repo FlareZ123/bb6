@@ -65,6 +65,8 @@ def main(prefix,selected,stem,limit):
     if n.t=="1RB1RF1RC---0RD1RA1LD0LE0LE0LA1LE0RC":return ".closed (.last 503 (1,true))"
     if n.t=="1RB---1RC0RB0RD0RF1LD0LE0LC0LA1RA0RC":
      imports.add("Raw54ZeroLAZeroLCGrowth");return ".closed (.proven BB6.Agent43Raw54ZeroLCGrowth.p BB6.Agent43Raw54ZeroLCGrowth.never)"
+    if n.t=="1RB1LE1RC1RA0RD0LD1LD0LE1LF0LA---0RB":
+     imports.add("Raw54ZeroLAOneLFGrowth");return ".closed (.proven BB6.Agent43Raw54OneLFGrowth.p BB6.Agent43Raw54OneLFGrowth.never)"
     if n.t in late:return late[n.t]
     if n.t in far:return far[n.t]
     if n.t in periodic:
