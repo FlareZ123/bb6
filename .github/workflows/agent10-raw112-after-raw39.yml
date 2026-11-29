@@ -266,22 +266,22 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           out="$work/raw55-canonical38"
           mkdir -p "$out"
-          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n')
           test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
           for dep in Raw112ClosedCover FourHoleResidualRoster WeightedTNF CanonicalFrontier; do
             test -s "$canonical/$dep.olean" || { echo "Missing authenticated prerequisite object: $dep" >&2; exit 1; }
           done
           if [[ ! -s "$canonical/Raw112Canonical38AfterRaw39.olean" ]]; then
-            LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw112Canonical38AfterRaw39.olean" \\
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw112Canonical38AfterRaw39.olean" \
               im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean
           fi
           if [[ ! -s "$canonical/RootSiblingFirstHole.olean" ]]; then
-            LEAN_PATH="$canonical" lean -j1 -o "$canonical/RootSiblingFirstHole.olean" \\
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/RootSiblingFirstHole.olean" \
               im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
           fi
           if [[ ! -s "$canonical/CanonicalRosterRefinement.olean" ]]; then
-            LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \\
+            LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \
               im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean
           fi
           python im-results/agent25-raw55/generate.py
@@ -292,43 +292,43 @@ jobs:
           python im-results/agent9-raw55-re/generate.py
           python im-results/agent9-raw55-re/generate_siblings.py LC
           python im-results/agent9-raw55-re/generate_siblings.py RD1
-          python tools/lean_compile_closure.py \\
-            --source-root im-results/agent25-raw55/generated-rd \\
-            --source-root im-results/agent9-raw55-re/generated-re \\
-            --source-root im-results/agent9-raw55-re/generated-lc \\
-            --source-root im-results/agent9-raw55-re/generated-rd1 \\
-            --workdir "$work/raw55-compiled" --jobs 4 \\
-            im-results/agent9-raw55-re/Raw55SiblingProgress.lean \\
+          python tools/lean_compile_closure.py \
+            --source-root im-results/agent25-raw55/generated-rd \
+            --source-root im-results/agent9-raw55-re/generated-re \
+            --source-root im-results/agent9-raw55-re/generated-lc \
+            --source-root im-results/agent9-raw55-re/generated-rd1 \
+            --workdir "$work/raw55-compiled" --jobs 4 \
+            im-results/agent9-raw55-re/Raw55SiblingProgress.lean \
             | tee "$out/sibling-progress.log"
           if grep -Eq 'sorryAx|native_decide|error:' "$out/sibling-progress.log"; then
             echo "Forbidden placeholder or source compilation error in Raw55 sibling progress" >&2
             exit 1
           fi
-          python im-results/agent4-raw109/audit_axioms.py "$out/sibling-progress.log" \\
-            BB6.Agent25Raw55Progress.remaining_count \\
-            BB6.Agent25Raw55Progress.refined \\
-            BB6.Agent25Raw55RD.all_rd \\
-            BB6.Agent9Raw55REAudit.all_re \\
-            BB6.Agent9Raw55LCAudit.all_branch \\
-            BB6.Agent9Raw55RD1Audit.all_branch \\
-            BB6.Agent9Raw55SiblingProgress.remaining_count \\
-            BB6.Agent9Raw55SiblingProgress.refined \\
+          python im-results/agent4-raw109/audit_axioms.py "$out/sibling-progress.log" \
+            BB6.Agent25Raw55Progress.remaining_count \
+            BB6.Agent25Raw55Progress.refined \
+            BB6.Agent25Raw55RD.all_rd \
+            BB6.Agent9Raw55REAudit.all_re \
+            BB6.Agent9Raw55LCAudit.all_branch \
+            BB6.Agent9Raw55RD1Audit.all_branch \
+            BB6.Agent9Raw55SiblingProgress.remaining_count \
+            BB6.Agent9Raw55SiblingProgress.refined \
             BB6.Agent9Raw55SiblingProgress.residual_mass_identity
-          LEAN_PATH="$canonical:$work/raw55-compiled" lean -j1 \\
-            -o "$work/raw55-compiled/Raw55Canonical38Graft.olean" \\
-            im-results/agent9-raw55-re/Raw55Canonical38Graft.lean \\
+          LEAN_PATH="$canonical:$work/raw55-compiled" lean -j1 \
+            -o "$work/raw55-compiled/Raw55Canonical38Graft.olean" \
+            im-results/agent9-raw55-re/Raw55Canonical38Graft.lean \
             | tee "$out/canonical38-graft.log"
           if grep -Eq 'sorryAx|native_decide|error:' "$out/canonical38-graft.log"; then
             echo "Forbidden placeholder or source compilation error in Raw55 Canonical38 graft" >&2
             exit 1
           fi
-          python im-results/agent4-raw109/audit_axioms.py "$out/canonical38-graft.log" \\
-            BB6.Agent9Raw55Canonical38Graft.raw55_parent_count38 \\
-            BB6.Agent9Raw55Canonical38Graft.canonical38Refined_count \\
-            BB6.Agent9Raw55Canonical38Graft.raw55_removed_absent \\
-            BB6.Agent9Raw55Canonical38Graft.raw55_local_sound_6766859 \\
-            BB6.Agent9Raw55Canonical38Graft.canonical38Refined_sound \\
-            BB6.Agent9Raw55Canonical38Graft.raw55_completion_mass_delta \\
+          python im-results/agent4-raw109/audit_axioms.py "$out/canonical38-graft.log" \
+            BB6.Agent9Raw55Canonical38Graft.raw55_parent_count38 \
+            BB6.Agent9Raw55Canonical38Graft.canonical38Refined_count \
+            BB6.Agent9Raw55Canonical38Graft.raw55_removed_absent \
+            BB6.Agent9Raw55Canonical38Graft.raw55_local_sound_6766859 \
+            BB6.Agent9Raw55Canonical38Graft.canonical38Refined_sound \
+            BB6.Agent9Raw55Canonical38Graft.raw55_completion_mass_delta \
             BB6.Agent9Raw55Canonical38Graft.exact_at_champion_score
           cat > "$out/report.json" <<'JSON'
           {
