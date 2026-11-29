@@ -12,8 +12,9 @@ def main():
  a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=True)
  batch=json.loads(a.batch.read_text())
- objs=[r for r in batch["successes"] if r["child"]==a.index]
- assert objs,len(batch["successes"])
+ rows=batch if isinstance(batch,list) else batch["successes"]
+ objs=[r for r in rows if r["child"]==a.index]
+ assert objs,len(rows)
  args=[sys.executable,str(HERE/"close_candidate.py"),"--index",str(a.index),
        "--dfa","5","--time","900","--out",str(a.out)]
  folder=a.out/"fixtures";folder.mkdir(exist_ok=True)

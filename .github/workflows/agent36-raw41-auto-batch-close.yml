@@ -44,8 +44,12 @@ jobs:
             extra+=(--manual "81:Raw41New112Pair:(BB6.Agent36Raw41Child112Pair.table false):(BB6.Agent36Raw41Child112Pair.never false)")
             extra+=(--manual "86:Raw41New112Pair:(BB6.Agent36Raw41Child112Pair.table true):(BB6.Agent36Raw41Child112Pair.never true)")
           fi
+          printf -v INDEX "%03d" "${{ inputs.index }}"
+          batch=".tmp/raw41-source-auto/a36-batch-auto-${{ inputs.shard }}.json"
+          boundary="im-results/agent36-raw41/certificates/boundary-pumps-$INDEX.json"
+          if [ -f "$boundary" ]; then batch="$boundary"; fi
           python3 im-results/agent36-raw41/close_auto_batch.py \
-            --batch .tmp/raw41-source-auto/a36-batch-auto-${{ inputs.shard }}.json \
+            --batch "$batch" \
             --index ${{ inputs.index }} \
             --out .tmp/raw41-target-${{ inputs.index }}-auto "${extra[@]}"
           ls -lh .tmp/raw41-target-${{ inputs.index }}-auto/lean/
