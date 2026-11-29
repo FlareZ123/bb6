@@ -600,6 +600,18 @@ jobs:
           sha256sum "$src" > /tmp/build/joint-source-sha256.txt
           lean --version > /tmp/build/joint-toolchain.txt
 
+          # This source leaf bank is tracked as Lean source, not included in the
+          # frozen proof-object bundles above. Compile it against the same pinned
+          # FastPhaseTree closure before importing its exact table identities.
+          leaf_dep_src=im-results/agent44-raw11-holdouts/Agent44Extra11Finite.lean
+          leaf_dep_out=/tmp/build/Agent44Extra11Finite.olean
+          leaf_dep_log=/tmp/build/agent44-extra11-finite.log
+          lean -j1 -o "$leaf_dep_out" "$leaf_dep_src" | tee "$leaf_dep_log"
+          if grep -Eq 'sorryAx|native_decide' "$leaf_dep_log"; then exit 1; fi
+          for theorem in L11.cover L12.cover L13.cover; do
+            grep -F "'BB6.Agent44Extra11Finite.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$leaf_dep_log"
+          done
+
           leaf_src=im-results/agent44-raw11-holdouts/Raw11LeafCutCrosswalkAfter138.lean
           leaf_out=/tmp/build/Raw11LeafCutCrosswalkAfter138.olean
           leaf_log=/tmp/build/raw11-leaf-cut-crosswalk.log
