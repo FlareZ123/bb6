@@ -109,7 +109,7 @@ def main():
             k = ",".join(map(str,spec))
             specs_used[k] = specs_used.get(k,0)+1
         body += (f"theorem {safe} (m : Machine) (hm : compatible {source} m) : WeightedBound {bound} m :=\n"
-                 f"  weighted_never 1000 m ({proof})\n#print axioms {safe}\n")
+                 f"  weighted_never {bound} m ({proof})\n#print axioms {safe}\n")
         with path.open("a") as f:
             f.write(body)
         targets.append({"table":table,"module":mod,"source_table":source,
