@@ -53,6 +53,7 @@ theorem period_from_duplicate {m i j : Nat} (hmpos : 0 < m)
     refine ⟨2 ^ i / m, ?_⟩
     have hrep : 2 ^ i / m * m + r = 2 ^ i := by
       simpa [r] using Nat.div_add_mod' (2 ^ i) m
+    rw [Nat.mul_comm (2 ^ i / m) m] at hrep
     omega
   have hrj : r = 2 ^ j % m := by
     dsimp [r]
@@ -62,6 +63,7 @@ theorem period_from_duplicate {m i j : Nat} (hmpos : 0 < m)
     have hrep : 2 ^ j / m * m + r = 2 ^ j := by
       rw [hrj]
       exact Nat.div_add_mod' (2 ^ j) m
+    rw [Nat.mul_comm (2 ^ j / m) m] at hrep
     omega
   have hpowle : 2 ^ i ≤ 2 ^ j := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_of_lt hij)
   have hsuble : 2 ^ i - r ≤ 2 ^ j - r := Nat.sub_le_sub_right hpowle r
@@ -351,10 +353,12 @@ theorem dvd_pow_shift {m r M : Nat} (hr : 0 < r) (hM : 0 < M)
     m ∣ 2 ^ (M * r - 1) - 2 ^ (r - 1) := by
   have hMdecomp : M = (M - 1) + 1 := (Nat.sub_add_cancel (by omega : 1 ≤ M)).symm
   have hexp : M * r - 1 = r * (M - 1) + (r - 1) := by
-    conv_lhs => rw [hMdecomp]
-    simp only [Nat.add_mul, Nat.one_mul]
-    rw [Nat.mul_comm (M - 1) r]
-    omega
+    calc
+      M * r - 1 = ((M - 1) + 1) * r - 1 :=
+        congrArg (fun n : Nat => n * r - 1) hMdecomp
+      _ = (M - 1) * r + r - 1 := by rw [Nat.add_mul]; simp
+      _ = (M - 1) * r + (r - 1) := by omega
+      _ = r * (M - 1) + (r - 1) := by rw [Nat.mul_comm (M - 1) r]
   obtain ⟨q, hq⟩ := dvd_pow_sub_one hbase (M - 1)
   refine ⟨q * 2 ^ (r - 1), ?_⟩
   calc
@@ -456,8 +460,9 @@ theorem g_word_congr {M m : Nat} (u : Int)
       omega
   rw [heq]
   refine ⟨zCong_refl M (x + 4), ?_⟩
-  change ZCong m (-3 * x + (4 * u * u * v + 12)) (v + (-3 * x + 12))
-  exact hsum
+  simp [gMap]
+  change ZCong m (4 * u * u * v - 3 * x + 12) (v - 3 * x + 12)
+  simpa [Int.sub_eq_add_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm] using hsum
 
 theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
     (hNpos : 0 < N) (p : Pair) :
@@ -472,7 +477,7 @@ theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
           (p.1 + 4 * ((N - 1 : Nat) : Int),
             p.2 + 3 * ((N - 1 : Nat) : Int) *
               (-p.1 - 2 * ((N - 1 : Nat) : Int) + 6))
-      exact iter_g_formula (N - 1) p
+    exact iter_g_formula (N - 1) p
   rw [hformula]
   rcases p with ⟨x, v⟩
   have hNsub : ((N - 1 : Nat) : Int) = (N : Int) - 1 := by
@@ -522,6 +527,7 @@ theorem t_word_congr {M m : Nat} (u : Int)
       omega
     · simp [A, c, hMap, gMap, hInvMap, gInvMap,
         Int.mul_assoc, Int.mul_sub, Int.mul_add]
+      omega
   have htarget : tMap (x, v) = (x, A + c) := by
     simp [A, c, tMap]
     omega
@@ -577,9 +583,9 @@ theorem u_word_congr {M m : Nat} (u : Int)
       (x, 2 * u * A + c) := by
     apply Prod.ext
     · simp [hMap, tMap, hInvMap, tInv2Map]
-      omega
     · simp [A, c, hMap, tMap, hInvMap, tInv2Map,
         Int.mul_assoc, Int.mul_sub, Int.mul_add]
+      omega
   have htarget : uMap (x, v) = (x, A + c) := by
     simp [A, c, uMap]
     omega
