@@ -4,26 +4,27 @@
 
 The older `parent_cover_from_nine` and `parent_cover_from_live7_after02And14` interfaces below are valid historical predecessors, but are superseded by the six-live theorem. D1=0LB is no longer an open direct premise: its full Cover is source-accepted in producer run [46154682785](https://github.com/FlareZ123/bb6/actions/runs/46154682785), artifact 15268397082.
 
-**Current D1=0RE / D110 investigation (discovery status only).** Source run [46169047318](https://github.com/FlareZ123/bb6/actions/runs/46169047318) is auditing the E0=0LE and E0=1LB whole-child reductions at B=2004; it was still in progress at the last check, so no acceptance is claimed. The E0=0LF search found candidates for all five residual literals, but these remain unverified until a shared Lean-kernel source audit succeeds. The E0=0RF search found five of six nonhalting candidates; one literal remains unresolved. Its separate 2634-step finite-halting simulation is not yet a Lean proof. The nested adapter `Raw36ParentLive5AfterD110.lean` is prepared to expose the D110 Live6 conditional reduction through Agent18's six-live Raw36 parent interface, but it is not source-checked. Critic has asked that further Raw36 source-consumer runs be queued behind the active Raw47→Canonical38→37 consumer, so no additional D110 source run is being dispatched meanwhile.
+**D1=0RE / D110: two whole E0 children source-compiled; the 0LF and 0RF candidate banks are now complete.** Run [46169047318](https://github.com/FlareZ123/bb6/actions/runs/46169047318), artifact 15276786268 (ZIP SHA-256 `46d1c86c07b7b65f25f900407fbd969d022f16a273f421e0c162e139381b9418`), compiled the exact E0=0LE and E0=1LB weighted child bounds and `BB6.Agent29Raw36D110Live6.parent_cover_from_live6` at B=2004 with standard axioms. Its uploaded source log records the final PASS for 154 OPEN literals; the artifact did not include the intended receipt or reusable object closure. The six remaining E0 premises are 0LF, 0RF, 1LA, 1LE, 1LF, 1RF. The prepared four-live adapter has not been source-checked as a whole.
 
-The predecessor `parent_cover_from_twelve` remains a dependency and records the earlier B1=0LB consumption. B1=0LE is source-accepted at weighted bound 1152 in [run 46097780398](https://github.com/FlareZ123/bb6/actions/runs/46097780398), artifact 15249355743; B1=1RE is source-accepted at weighted bound 332 in [run 46112385989](https://github.com/FlareZ123/bb6/actions/runs/46112385989), artifact 15252363171; B1=1LE is source-accepted at weighted bound 387 in [run 46121176787](https://github.com/FlareZ123/bb6/actions/runs/46121176787), artifact 15253439483. Their exact artifact digests and source revisions are pinned in [accepted_pins.json](accepted_pins.json).
+## D110 exact missing-leaf closure and next composition
 
-## D110 search ledger (candidate evidence, not yet source acceptance)
-
-The current D1=0RE subbranch has eight first-E0 child obligations. The source-census open set and the post-FAR/structured holdout set are different; the counts below distinguish them.
-
-| E0 move | Source-census OPEN leaves | Remaining after existing FAR/structured bank | Current candidate status |
+| E0 move | Source-census OPEN leaves | Remaining after inherited FAR/structured bank | Current evidence |
 |---|---:|---:|---|
-| 0LE | 13 | 0 | 12 FAR + 1 structured; whole child is included in source run 46169047318 |
-| 1LB | 40 | 1 | New `r` witness `["r",6,9,5,1318]`; whole child is included in source run 46169047318 |
-| 0LF | more than 5 | 5 | Five inverse-stack candidates found in run 46156248678; two `r`, three `m`; not yet Lean-kernel accepted |
-| 0RF | more than 7 | 7 | Run 46170633597 found five of six nonhalting candidates, all `r` with parameters `[12,15,12]`; one 2634-step halting simulation candidate is separate; one literal remains unresolved |
+| 0LE | 13 | 0 | Whole-child source compilation in 46169047318 |
+| 1LB | 141 | 1 | Whole-child source compilation in 46169047318, including new inverse-stack certificate |
+| 0LF | 326 | 5 | All five candidate automata found in 46156248678; full child audit pending |
+| 0RF | 72 | 7 | Five candidate automata from 46170633597; one **locally kernel-checked nonhalting pump**; one finite halt candidate at 2634 ordinary steps |
 
-The unresolved 0RF literal after the 3500-candidate search is
-`1RB0LA_1RC---_0RD0LA_0LD0RE_0RF1RA_1LF1LC`. The five found nonhalting literals have reported finite-automaton reachable counts 2794, 2730, 4672, 3741 and 3587. The separate halting simulation candidate is
-`1RB0LA_1RC---_0RD1RF_0LD0RE_0RF1RC_1LF1RA`, which reaches its B1 halt slot after 2634 ordinary transitions. Neither those candidate witnesses nor the simulation are source proofs.
+The last previously unresolved literal `1RB0LA_1RC---_0RD0LA_0LD0RE_0RF1RA_1LF1LC` is now proved nonhalting for **every** completion of its B1 hole. In the original zipper semantics (current cell at the left list's head), after exactly 900 steps from blank the configuration is state F with left `10 0011000110110110` and right `11111110011111111`. For every finite Boolean list L, the exact 295-step recurrence is
 
-The source consumer is parameterized to support a common B=5000 audit with the five 0LF candidates, six 0RF nonhalting candidates, and an `Audit.last` node for the 0RF halt. The 0RF search currently lacks its sixth nonhalting candidate, so the prepared four-live adapter is not ready to run. In accordance with Critic's serialization note, do not dispatch another Raw36 source consumer while the Raw47→Canonical38→37 consumer remains live.
+```text
+F(10 L, 11111110011111111)
+  -> F(10 11011 L, 11111110011111111).
+```
+
+Thus the actual orbit reaches the family with left `10 (11011)^n 0011000110110110` at time 900+295n and never queries B1. [Raw36D110Hard11.lean](Raw36D110Hard11.lean) proves the entry and arbitrary-tail recurrence by kernel reduction, then applies the existing original-source `never_of_growth` theorem. Lean 4.36.0-rc2 locally accepted `BB6.Agent29Raw36D110Hard11.never` with axioms `[propext, Quot.sound]`. Dependency artifact 15268397082 has verified ZIP SHA-256 `6a902934fd4a9632d76c45352a9d20934d021c9900c628e12dc2ef680079ff64`; the new source SHA-256 is `5e1f6dbf003a4c9644897d7e696a329372394dd1614104693a9783e713a0c3d0`. This is a source-linked literal theorem, not an accepted whole E0 Cover.
+
+The remaining 0RF halting candidate `1RB0LA_1RC---_0RD1RF_0LD0RE_0RF1RC_1LF1RA` reaches its B1 hole at 2634 ordinary transitions. The revised generator consumes the five exact automata candidates, the new manual theorem through `Audit.proven`, and the separate `Audit.last` leaf, with all keys authenticated against the original census. The selected-child source gate at common B=5000 should now be able to eliminate both 0LF and 0RF, leaving only 1LA, 1LE, 1LF, 1RF. Queue the heavy combined CI consumer behind the active Raw47/Raw42 global consumer; local source work can continue. No global roster decrement follows from this literal theorem.
 
 ## Historical intermediate: source-accepted seven-live direct D1 reduction (28 November, run 46153631874)
 
@@ -103,13 +104,13 @@ All twenty corrected child roots passed [46085477064](https://github.com/FlareZ1
 
 ## Direct D1=0LC candidate and exceptional theorem
 
-The direct seven-hole cylinder `1RB---_1RC---_0RD---_0LD0LC_------_------` has a new exact canonical discovery tree (773737 nodes, 32241 split nodes, 593100 cycles, 12497 FAR, 135774 last-hole nodes, 125 OPEN literals; weighted halt candidate threshold 172). The 125 sorted OPEN literals have SHA-256 `570f28e662feade63e755b77541f09dfeff21657eeb3028e887f0392009e06ee`. The compact exact-table candidate bank `direct-02-compact.json.xz.b64` supplies 103 FAR certificates, 21 regular-ray certificates and one manual theorem. The manual theorem `BB6.Agent29Raw36D1LCExceptional.never` is locally kernel checked against original `SweepPumping` objects, axiom profile `[propext, Quot.sound]`. It applies to every A1 completion of `1RB---_1RC1RF_0RD1RE_0LD0LC_1LF0RA_0LA0LE`; blank entry 11 reaches state A with empty left zipper and right `0 (1010)^n 10100` at n=0, exact recurrence cost `14*n+25` increments n. The other 124 certificates and whole direct parent still require source composition; no parent Cover is claimed here yet.
+The direct seven-hole cylinder `1RB---_1RC---_0RD---_0LD0LC_------_------` has a new exact canonical discovery tree (773737 nodes, 32241 split nodes, 593100 cycles, 12497 FAR, 135774 last-hole nodes, 125 OPEN literals; weighted halt candidate threshold 172). The 125 sorted OPEN literals have SHA-256 `570f28e662feade63e755b77541f09dfeff21657eeb3028e887f0392009e06ee`. The compact exact-table candidate bank `direct-02-compact.json.xz.b64` supplies 103 FAR certificates, 21 regular-ray certificates and one manual theorem. The manual theorem `BB6.Agent29Raw36D1LCExceptional.never` is locally kernel checked against original `SweepPumping` objects, axiom profile `[propext, Quot.sound]`. It applies to every A1 completion of `1RB---_1RC1RF_0RD1RE_0LD0LC_1LF0RA_0LA0LE`; blank entry 11 reaches state A with empty left zipper and right `0 (1010)^n 10100` at n=0, exact recurrence cost `14*n+25` increments n. This historical candidate bank was subsequently composed into the source-accepted full D1=0LC Cover (run 46135318026, see the seven-live predecessor above).
 
 ## New exact leaf closures and descendant certificates (28 November)
 
 The B1=0LB branch now has a source-accepted weighted Cover at 315 ([run 46095057554](https://github.com/FlareZ123/bb6/actions/runs/46095057554), artifact 15243776901). It is consumed by the locally compiled twelve-cylinder parent theorem.
 
-For direct D1=1LC, all 250 formerly OPEN literal tables are locally kernel-checked against the original TwoSidedAutomata semantics (184 ngram, 46 run-length, 20 modular active inverse-stack certificates). All 250 match the complete canonical discovery tree exactly; the proposed full weighted bound is 366. The full parent closure is dispatched, not yet accepted.
+For direct D1=1LC, all 250 formerly OPEN literal tables are locally kernel-checked against the original TwoSidedAutomata semantics (184 ngram, 46 run-length, 20 modular active inverse-stack certificates). All 250 match the complete canonical discovery tree exactly; the proposed full weighted bound is 366. This historical candidate bank was subsequently composed into the source-accepted full D1=1LC Cover (run 46136452862, see above).
 
 For D1=1LB/B1=1RE, the 187 OPEN leaves now have a complete exact-key certificate bank (126 FAR, 46 sweep, 8 active inverse-stack, 3 late-cycle, 2 regular-ray, 2 manual). The last two were solved symbolically, with local original-source Lean proofs:
 
@@ -137,6 +138,6 @@ The 313 emitted `NeverHalts` theorems are source-accepted by [run 46123293966](h
 
 ## Remaining research
 
-Discharge the six remaining direct D1 children: 0LA, 1LA, 0LE, 0RE, 1LE and 1RE. D1=0LB, 0LC and 1LC are already source-accepted; do not repeat their nested closures. Use `BB6.Agent18Raw36.parent_cover_from_live6_after01_02_14` as the current parent interface. The D110 subbranch is a promising local route for D1=0RE, but its current candidate searches are not source proofs. Queue further D110 source-consumer runs behind the active Raw47→Canonical38→37 edge, as requested by Critic. The global Canonical38 frontier remains unchanged until the full Raw36 parent is proved.
+Discharge the six remaining direct D1 children: 0LA, 1LA, 0LE, 0RE, 1LE and 1RE. D1=0LB, 0LC and 1LC are already source-accepted; do not repeat their nested closures. Use `BB6.Agent18Raw36.parent_cover_from_live6_after01_02_14` as the current parent interface. The D110 subbranch now has the two source-compiled E0 child Covers and the last 0RF literal proof; the complete 0LF/0RF parent audits remain to be compiled. Queue further D110 source-consumer runs behind the active Raw47→Canonical38→37 edge, as requested by Critic. The global Canonical38 frontier remains unchanged until the full Raw36 parent is proved.
 
 Historical corrected-census data and proof generators remain in this directory. `candidate.json` and old `d1-*.json` are experimental inputs, not proofs; no obsolete pre-correction claimed census should be read as a theorem.
