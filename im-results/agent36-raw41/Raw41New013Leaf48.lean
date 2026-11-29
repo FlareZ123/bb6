@@ -70,8 +70,8 @@ theorem zeros_digits (j : Nat) (bs : List Bool) (e : Bool) :
   induction j with
   | zero => rfl
   | succ j ih =>
-      simp only [rep,List.replicate_succ,List.cons_append,digits,← ih]
-      rfl
+      simpa only [rep,List.replicate_succ,List.cons_append,digits,List.append_assoc,O] using
+        congrArg (fun x => O ++ x) ih
 
 inductive Safe : Z0 → Prop
   | mk (bs : List Bool) (e : Bool) (j : Nat) : Safe (B (digits bs e) j)
