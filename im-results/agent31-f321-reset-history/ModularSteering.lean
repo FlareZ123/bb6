@@ -367,8 +367,12 @@ theorem dvd_pow_shift {m r M : Nat} (hr : 0 < r) (hM : 0 < M)
     _ = 2 ^ (r * (M - 1)) * 2 ^ (r - 1) - 2 ^ (r - 1) := by rw [Nat.pow_add]
     _ = (2 ^ r) ^ (M - 1) * 2 ^ (r - 1) - 2 ^ (r - 1) := by rw [Nat.pow_mul]
     _ = ((2 ^ r) ^ (M - 1) - 1) * 2 ^ (r - 1) := by
-      rw [Nat.mul_sub_right_distrib]
-      simp
+      calc
+        (2 ^ r) ^ (M - 1) * 2 ^ (r - 1) - 2 ^ (r - 1)
+            = (2 ^ r) ^ (M - 1) * 2 ^ (r - 1) -
+                1 * 2 ^ (r - 1) := by simp
+        _ = ((2 ^ r) ^ (M - 1) - 1) * 2 ^ (r - 1) := by
+              rw [← Nat.mul_sub_right_distrib]
     _ = (m * q) * 2 ^ (r - 1) := by rw [hq]
     _ = m * (q * 2 ^ (r - 1)) := by ac_rfl
 
