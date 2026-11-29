@@ -47,3 +47,11 @@ This extends the leading-length restriction of [Agent47's two-Far theorem](../ag
 ## Reproduction
 
 Compile exact SourceCounter.lean from im-results/agent31-f321-bulk, then run LEAN_PATH=. lean ArbitraryFar.lean. Local compiler output for source_feeder_dichotomy and arbitrary_far_feeder: [propext, Classical.choice, Quot.sound]; decompose is axiom-free. This is a source-counter result, not a full original-machine theorem.
+
+## Kernel-checked arithmetic certificate
+
+[FixedWord.lean](FixedWord.lean), exact locally compiled Git blob `a9449522577de6912d31fd67b264645e1786f120`, now supplies a bidirectional source-counter interpretation of the symbolic classifier. It covers arbitrary words, arbitrary leading High lengths, and all k, not merely the three standard leading choices. The two profile snoc theorems establish the forward Python coefficient updates; `run_iff_guards_affine` proves guarded word execution equivalent to the affine endpoint equations; `leading_iff` proves the leading-block endpoint test sufficient; `scaledGuards_iff` and `scaledFinal_iff` establish exact multiplication by the positive denominator, including final parity. `compiledCheck_iff` proves the full specified-anchor certificate, and `candidateCheck_iff` eliminates the unknown start anchor by divisibility and nonnegativity. `compiledCheck_unique` establishes uniqueness for fixed word, h,c,k. `run_source` and `source_run` connect the word relation to the original exact interior counter relation.
+
+Thus the arithmetic conditions checked by the Python classifier (without the optional root parity filter) are mathematically necessary and sufficient for a prepared non-Equal feeder, and the general source interpretation is now Lean-verified. The separate finite-exception/progression extraction algorithm, integer-factorization and order calculations remain paper-level plus implementation tests. No authentic root reachability is asserted.
+
+Reproduce with `LEAN_PATH=. lean -o SourceCounter.olean SourceCounter.lean`, `LEAN_PATH=. lean -o ArbitraryFar.olean ArbitraryFar.lean`, and `LEAN_PATH=. lean FixedWord.lean` in a directory containing the three exact sources. All twelve printed axiom profiles are standard only (propext, Classical.choice, Quot.sound or subsets).
