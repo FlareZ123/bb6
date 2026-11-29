@@ -36,7 +36,7 @@ permissions:
 jobs:
   consume:
     runs-on: ubuntu-latest
-    timeout-minutes: 115
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - name: Reclaim SDK disk for many authenticated source modules
@@ -127,8 +127,8 @@ jobs:
           python -u im-results/agent29-raw36/compose_direct10_dual04_13.py "${args[@]}" \
             | tee /tmp/a29-d110-dual-source.log
           if [[ "${{ inputs.include_zeroRF }}" == "true" ]]; then
-            test -s /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json
-            cat /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json
+            test -s /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json
+            cat /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json
           elif [[ "${{ inputs.include_zeroLF }}" == "true" ]]; then
             test -s /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-accepted.json
             cat /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-accepted.json
@@ -143,7 +143,7 @@ jobs:
           path: |
             /tmp/a29-d110-dual/raw36-d110-e0le-and-1lb-accepted.json
             /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-accepted.json
-            /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json
+            /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json
             /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-accepted.json
             /tmp/a29-d110-dual/Raw36D110Kid04.lean
             /tmp/a29-d110-dual/Raw36D110Kid05.lean
@@ -159,6 +159,10 @@ jobs:
             /tmp/a29-d110-dual/Raw36D110Live4AfterE0LE1LB0LF0RF.lean
             /tmp/a29-d110-dual/Raw36D110Live3AfterE0LE1LB0LF0RF1RF.lean
             /tmp/a29-d110-dual/Raw36D110Kid23.lean
+            /tmp/a29-d110-dual/Raw36D110Kid12.lean
+            /tmp/a29-d110-dual/Raw36D110Kid16.lean
+            /tmp/a29-d110-dual/Raw36D110Kid17.lean
+            /tmp/a29-d110-dual/Raw36D110Live0AfterE0LE1LB0LF0RF1RF1LA1LE1LF.lean
             /tmp/a29-d110-dual/direct10-source-build.log
             /tmp/a29-d110-dual-source.log
           if-no-files-found: warn
