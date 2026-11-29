@@ -7386,13 +7386,13 @@ jobs:
           run-id: '46266709184'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46266709184
-      - name: Download D18V14 generated source (locally kernel-checked)
+      - name: Download accepted D18V14 source closure
         uses: actions/download-artifact@v4
         with:
-          name: raw10-box33-cylinder-generated-UNACCEPTED
-          run-id: '46254406190'
+          name: raw10-box33-cylinder
+          run-id: '46263239717'
           github-token: ${{ github.token }}
-          path: /tmp/raw10-box33-accepted-artifacts/46254406190
+          path: /tmp/raw10-box33-accepted-artifacts/46263239717
       - name: Download accepted D18V16 source closure
         uses: actions/download-artifact@v4
         with:
