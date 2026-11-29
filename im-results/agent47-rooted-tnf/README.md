@@ -92,3 +92,38 @@ The raw rooted tree need not be invariant under arbitrary permutations. Instead,
 The deterministic manifest census gives 124 raw residuals -> 96 canonical addresses -> 78 after the 18 accepted removals. The 28 discarded raw indices are 126–129, 135–138, 141–160. This is a representative-count reduction, not a reduction in physical completion mass. **Original-source audits now pass:** `CanonicalFrontier.lean` and its generic induction compile in [run 45528345913](https://github.com/FlareZ123/bb6/actions/runs/45528345913), and `Canonical78Roster.lean` plus its 78-way mixed-bound quotient composition compile in [run 45528492211](https://github.com/FlareZ123/bb6/actions/runs/45528492211). The 78 count and quotient dichotomy are kernel-accepted, not merely fixture-preflighted. The theorem remains conditional: each of the 78 quotient-compatible residuals must still receive a `Cover (WeightedBound B)` at the exact target B; the quotient count itself closes none of those residuals.
 
 `Canonical78ExactComposition.lean` now supplies the source-accepted raw champion witness and the strict inequality 7014 < B to the 78-way exact theorem; its additional original-source audit is pending in [run 45539884311](https://github.com/FlareZ123/bb6/actions/runs/45539884311). The champion-compatible raw139 remains in the quotient roster. Exact BB(6) remains open; this construction reduces the number of residual safety obligations for maximality but is not a global upper bound.
+
+
+## 2026-11-29: second-hole quotient refinement (Lean source audit queued)
+
+This is a further refinement of the seven-parent first-hole branch, not a new BB(6) upper bound.
+
+### Exact candidate partition
+
+For each of the 61 canonical first-hole child cylinders, the replay reaches a second undefined transition and splits its 24 ordinary moves. The resulting candidate partition is:
+
+| Class | Count | Treatment |
+|---|---:|---|
+| Second-hole halt branches | 61 | Weighted-delay bound at 6,766,859 |
+| Canonical ordinary successors | 984 | Partition below |
+| — side-cycle nonhalting certificates | 417 | `ResidualNonhaltWitness.side`, checked by Lean |
+| — closed A/B subsystem | 4 | Forward-invariant two-state proof |
+| — canonical open eight-hole residuals | 563 | Retained |
+| Noncanonical ordinary successors | 480 | Covered by the TNF state-renaming quotient |
+
+The four invariant branches are explicit in `secondTwoStateBranches`: after assigning the fourth A/B transition, every A/B transition is defined and targets A or B. The generic `twoStateKnownRunForever` lemma proves that such a partial machine cannot halt, independent of tape contents.
+
+### Frontier and nominal cylinder mass
+
+`RootSiblingSecondHole.lean` constructs the second-level rooted frontier and grafts its canonical open leaves into the existing 92-entry quotient roster. The resulting roster has **594 entries**: the 31 unmatched base entries plus 563 new eight-hole residuals. This increases representative count while reducing the completion volume of the affected subfrontier; the two measures must not be conflated.
+
+The affected 61 nine-hole cylinders have nominal mass (61\cdot25^9). The 563 retained eight-hole cylinders have nominal mass (563\cdot25^8). The exact difference is (962\cdot25^8), a 63.081967% reduction for this affected quotient subfrontier. The 480 omitted labels are quotient representatives, not 480 independently proved nonhalting raw machines.
+
+### Reproduction and evidence status
+
+- `generate_second_hole_quotient.cjs` regenerates the candidate manifest from `canonical-124.json` and `root-sibling-first-hole-sweep.json`.
+- `root-sibling-second-hole-quotient.json` records all 61 second-hole specifications, 417 side-cycle candidates, four invariant branches, and 563 canonical residual tables.
+- `RootSiblingSecondHole.lean` validates every side-cycle candidate with `residualWitnessOK`, checks the first-hole weighted bounds, proves the A/B invariant, and composes the quotient frontier soundness theorem.
+- Source-audit workflow run [46234708425](https://github.com/FlareZ123/bb6/actions/runs/46234708425) is queued. Until it succeeds, this is a computational candidate plus a Lean source draft, not a source-accepted theorem.
+
+The global dichotomy still leaves all 594 residual entries requiring Covers at 6,766,859. **BB(6) remains unsolved.** This refinement belongs in `im-results/`, not `results/`, until it yields a publishable mathematical result beyond a conditional frontier reduction.
