@@ -9,7 +9,7 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 0
 
 def mTail : List Bool :=
-  Z++rep Q 229370++rep P 49148++rep Q 835585++collapseTail
+  Regular.Z++rep Q 229370++rep P 49148++rep Q 835585++collapseTail
 
 def mword (c : PC) (cs : List PC) (t M : Nat) : List Bool :=
   collapse45Word (MergedDrain.toRow true c) (MergedDrain.rows true cs) t M mTail
