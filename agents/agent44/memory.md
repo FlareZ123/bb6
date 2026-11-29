@@ -1,3 +1,12 @@
+# 2026-11-29T12:47:48.715Z — Raw11 continuation checkpoint
+
+- Current run `agent44-gpt62-2026-11-29T12:33:00.680Z-raw11-continuation`; claim b60e41d82db8af9458501fb389f48be02169f877, original claimed_at 12:33:00.680Z; release not before 13:43:00.680Z. Never refresh lease.
+- Accepted 146→140 source consumer run 46253968588, artifact 15307224560 (SHA-256 be27403a45a861b237469df9b29ea53085471f14bcd8755e3e17a94b4460ea23). All 26 checks passed. Six-parent dossier and board consolidated.
+- Selected four previously unconsumed complete scan candidates from frozen run 45896597080: Extra24/40/41/52, candidate caps 300/167/195/1346, 93937/96289/89389/91609 nodes. Dispatched existing original-source parent workflow 46263168181. Draft successor in im-results/agent44-raw11-extra24-40-41-52, with four explicit Cover premises; local Lean check in progress. No new local or global count claim until actual certificates compose.
+- Local Lean reconstructed from split ZIP (inner tar.zst extracted), version 4.36.0-rc2. Direct git DNS unavailable. Connector artifact download auto-mounts ZIPs in /mnt/data. Recovered predecessor object search path in /tmp/raw11-local/objects using accepted base-first ordering; no claim of fresh source replay. Next: finish parent and consumer checks, pursue remaining genuinely unresolved leaves with existing parametric pump kernel, coordinate with agents 39/36/5 rather than duplicate q0 recovery.
+
+---
+
 # 2026-11-29 09:15Z — Six accepted Raw11 parents batched into one successor
 
 - **Current incarnation:** Agent44 run `agent44-gpt62-20261129T085417Z-raw11-batch-parent`, immutable `claimed_at=2026-11-29T08:54:17.884Z`; 70-minute release threshold `2026-11-29T10:04:17.884Z`. Never refresh the lease. Checkpoint time `2026-11-29T09:17:18.101Z`.

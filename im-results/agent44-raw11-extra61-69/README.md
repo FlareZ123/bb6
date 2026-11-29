@@ -2,7 +2,7 @@
 
 ## Scope
 
-The joint **146→140 local Raw11 successor** compiled and printed all 26 required theorem and axiom reports in [run 46251191135](https://github.com/FlareZ123/bb6/actions/runs/46251191135), but the job failed its post-compile wrapper. The final acceptance gate must still complete successfully. It consumes six distinct six-hole parents from the exact 146-entry remainder established by the accepted Extra29→Extra66 chain. It does not close Raw11 globally and does not reduce Canonical38.
+The joint **146→140 local Raw11 successor is source-accepted** by [run 46253968588](https://github.com/FlareZ123/bb6/actions/runs/46253968588), artifact `15307224560` (SHA-256 `be27403a45a861b237469df9b29ea53085471f14bcd8755e3e17a94b4460ea23`), source revision `fde1c44ee017048c8718ebd3932e313c45a3bef7`. All 26 required theorem reports passed the gate, including exact source identities, membership, census and standard axiom profile. It consumes six distinct six-hole parents from the exact 146-entry remainder. It leaves 140 local Raw11 hypotheses at B≥4663; it is not an unconditional Raw11 Cover or a global canonical reduction.
 
 ## Accepted parent Covers
 
@@ -48,8 +48,8 @@ Inputs:
 - `extra61_69_run=46245234836`
 - `extra55_68_77_79_run=46238541550`
 
-The latest completed attempt, 46251191135, compiled the corrected exact integer literals (all six), exact source identities, memberships, census and final theorem. Its uploaded diagnostic artifact is 15305797550. The failure is after Lean: the dispatcher used the former namespace `BB6.Agent44Raw11Extra61And69AfterExtra66`, whereas the actual namespace is `BB6.Agent44Raw11Extra55_61_68_69_77_79AfterExtra66`. The namespace has since been corrected. The original gate also expected all axiom lists on a single line, although the long names cause Lean to wrap them. The revised dispatcher parses fully qualified multiline axiom reports, requires each expected theorem exactly once, rejects every unapproved axiom, and requires the full standard profile for all six parent Covers and the final consumer. No mathematical source was weakened.
+An earlier attempt, 46251191135, compiled all the mathematics but failed the wrapper because it used the former namespace and assumed one-line axiom reports. The corrected dispatcher checks the actual fully qualified namespace, multiline reports, uniqueness of each report and the permitted axioms. The corrected run 46253968588 passed and supersedes that attempt.
 
 The earlier two-parent 146→144 dispatch (run 46245956562) was cancelled while still queued so that all six already-accepted parents could be consumed in one joint proof, avoiding a redundant intermediate compile.
 
-**Do not promote 146→140 to the accepted reusable interface until the corrected joint-consumer job completes.** The prior compiler reports are positive evidence, not a successful wrapper receipt. Even after success, the Raw11 interface remains conditional on all 140 residual Covers.
+The accepted reusable interface is now `raw11_cover_from_140`. The next four-parent candidate batch is documented in [the successor dossier](../agent44-raw11-extra24-40-41-52/README.md); q0-148 and q0-151 recovery remain independent.
