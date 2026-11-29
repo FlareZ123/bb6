@@ -30764,6 +30764,13 @@
       "Raw44B10RA266TripleDoubling",
       "BB6.Agent16Raw44B10RA266.table",
       "BB6.Agent16Raw44B10RA266.never"
+    ],
+    [
+      147,
+      "1RB0LE_1RC0RA_0RD0RC_1LD1LB_1LA0LF_1LC---",
+      "Raw44B10RA147Linear",
+      "BB6.Agent16Raw44B10RA147.table",
+      "BB6.Agent16Raw44B10RA147.never"
     ]
   ],
   "miss": [
@@ -30777,13 +30784,6 @@
     [
       136,
       "1RB0LE_1RC0RA_0RD1RF_1LD1LB_1LA0LA_0RA---",
-      1,
-      6,
-      "2"
-    ],
-    [
-      147,
-      "1RB0LE_1RC0RA_0RD0RC_1LD1LB_1LA0LF_1LC---",
       1,
       6,
       "2"
