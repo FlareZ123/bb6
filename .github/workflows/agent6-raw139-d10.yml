@@ -56,6 +56,7 @@ jobs:
           chmod +x "$work/pipeline/"{cert_census,strong,strong_emit}
           cp "$fast/"{D1PackedTable,D1Direct,NGramSparseEdges}.lean "$work/core/"
           cp "$dossier/D1DirectTraceCycle.lean" "$work/core/"
+          cp "$dossier/D1WordSweep.lean" "$work/core/"
           cp "$dossier/D1TenPump.lean" "$work/core/"
           cp "$dossier/D1H1381.lean" "$work/core/"
           if [[ "$CODE" == 3 ]]; then
@@ -72,7 +73,7 @@ jobs:
           export LEAN="$HOME/.elan/bin/lean"
           export JOBS=2
           mkdir -p "$root/extra"
-          for m in D1PackedTable D1Direct NGramSparseEdges D1DirectTraceCycle; do
+          for m in D1PackedTable D1Direct NGramSparseEdges D1DirectTraceCycle D1WordSweep; do
             (cd "$core" && LEAN_PATH="$core" "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$root/extra/$m.log"
             cp "$core/$m.lean" "$core/$m.olean" "$root/extra/"
           done
