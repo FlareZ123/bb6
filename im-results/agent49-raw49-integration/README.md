@@ -21,7 +21,7 @@ Agent19's `Raw49Canonical37Membership.lean` proves the exact path/literal and un
 
 It:
 - authenticates the exact Raw49 source runs and artifact identities;
-- reconstructs the complete Raw49 import union from the original accepted artifacts;
+- reconstructs the complete Raw49 import union from the original accepted artifacts using symlinks for the temporary parent manifest, avoiding another multi-gigabyte copy;
 - checks that the 95 child roots are exactly the source-defined `prepare_transfer.ALL` roster and that the aggregate source is the deterministic 95-child join;
 - kernel-replays the complete Raw49 parent import cone into the authenticated Canonical35 environment with the existing DAG KernelStage transport, checking conflicting imports rather than overwriting them;
 - compiles Agent19's membership, Agent24's conditional successor, a generated Raw49 kernel bridge, and the final Canonical34 theorem with the original source checker;
