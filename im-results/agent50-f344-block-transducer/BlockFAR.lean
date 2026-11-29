@@ -95,20 +95,23 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
     cases i with
     | zero =>
-      have hc : c.h - 1 + (0 : Int) = c.h - 1 := by omega
-      rw [hc, if_neg (by omega)]
+      have hc : c.h + (-1) + (0 : Int) = c.h - 1 := by omega
+      rw [hc]
+      simp only [if_neg (by omega)]
       simpa [atCell_zero] using hl 0
     | succ i =>
       cases i with
       | zero =>
-        have hc : c.h - 1 + (↑(0+1) : Int) = c.h := by omega
-        rw [hc, if_pos rfl]
+        have hc : c.h + (-1) + (↑(0+1) : Int) = c.h := by omega
+        rw [hc]
+        simp only [if_pos rfl]
         simp [atCell]
       | succ i =>
-        have hc : c.h - 1 + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
-        rw [hc, if_neg (by omega)]
+        have hc : c.h + (-1) + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
+        rw [hc]
+        simp only [if_neg (by omega)]
         have h' := hr (i+1)
-        simpa only [atCell_tail] using h'
+        simpa [atCell, atCell_tail] using h'
 
 structure Certificate {Q A : Nat} (D : Type) (p : PartialMachine Q A)
     (blank : Fin A) (startQ : Fin Q) where
@@ -212,7 +215,8 @@ theorem never {Q A : Nat} {D : Type} {p : PartialMachine Q A}
     induction n with
     | zero =>
       refine ⟨blankConfig blank startQ, [], [], rfl, rep_blank blank startQ, ?_⟩
-      simpa [rightVal, leftVal, blankConfig] using C.blank_safe
+      change ¬ C.zero (some (C.start, startQ))
+      exact C.blank_safe
     | succ n ih =>
       obtain ⟨c, l, r, hc, hr, hs⟩ := ih
       obtain ⟨d, l', r', hstep, hrep, hs'⟩ := safe_step C c l r hr hs
@@ -326,10 +330,7 @@ def cert {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
   unknown_bad := by
     intro l q a hp
     have hr := h.2.2.2.2.2 l q a
-    unfold rule atCell hr
-    cases hh : p (q,a) with
-    | none => simpa [hh] using hr
-    | some mv => simp [hh] atCell hp
+    simpa [rule, hp] using hr
   right_closed := by
     intro l q a mv hp hd
     have hr := h.2.2.2.2.2 l q a
@@ -337,7 +338,7 @@ def cert {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
   left_closed := by
     intro l q a mv j b v t hp hd hl hv ht
     have hr := h.2.2.2.2.2 l q a
-    simp [rule,hp,hd] atCell hr
+    simp [rule,hp,hd] at hr
     exact hr j b v t hl hv ht
 
 theorem sound {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
