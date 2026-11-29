@@ -159,10 +159,11 @@ def emit():
     print("""import Raw140BMarkerCover
 import Raw14042Counter
 import Raw14042CGeneral
+import Raw14042BGeneral
 
 namespace Raw140BMarkerCounterEntry
 open BB6BlockFAR Raw140Orbit Raw140Extra Raw140Double Raw140VariantTransfer
-open Raw140BMarker Raw140BMarkerCover Raw14042Counter Raw14042CGeneral
+open Raw140BMarker Raw140BMarkerCover Raw14042Counter Raw14042CGeneral Raw14042BGeneral
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option linter.unusedSimpArgs false
@@ -199,6 +200,40 @@ theorem frontier6446221_to_frame (X : List Sym) :
       (""" + frames["6446221"][0] + """) := by
   refine ⟨789, ?_⟩
   simpa [frontier, exceptional, lowJ, lowA, lowB, lowTail] using raw_6446221_frame X
+
+theorem frontier6421_to_bGeneral (j n : Nat) (X : List Sym) :
+    Reach base (frontier 1 0 7 0 .s6421 (U 3 (j+1) ++ AB (n+1) ++ X))
+      (boundary 4 true (S 3::S 3::S 3::X)
+        (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 4 ++ S 5::S 2::S 1::S 5::[]))) := by
+  exact Reach.trans
+    (frontier6421_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
+    (Raw14042BGeneral.exitFront j n X
+      (U 1 8 ++ [S 5] ++ U 1 4 ++ [S 5, S 2, S 1, S 5]))
+
+theorem frontier6405_to_bGeneral (j n : Nat) (X : List Sym) :
+    Reach base (frontier 1 0 7 0 .s6405 (U 3 (j+1) ++ AB (n+1) ++ X))
+      (boundary 4 true (S 3::S 3::S 3::X)
+        (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 4 ++ S 5::S 2::S 1::S 5::[]))) := by
+  simpa [frontier, exceptional, lowJ, lowA, lowB, lowTail] using
+    frontier6421_to_bGeneral j n X
+
+theorem frontier64464_to_bGeneral (j n : Nat) (X : List Sym) :
+    Reach base (frontier 1 0 7 1 .s64 (U 3 (j+1) ++ AB (n+1) ++ X))
+      (boundary 4 true (S 3::S 3::S 3::X)
+        (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 6 ++ S 5::S 5::S 4::S 2::[]))) := by
+  exact Reach.trans
+    (frontier64464_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
+    (Raw14042BGeneral.exitFront j n X
+      (U 1 8 ++ [S 5] ++ U 1 6 ++ [S 5, S 5, S 4, S 2]))
+
+theorem frontier6446221_to_bGeneral (j n : Nat) (X : List Sym) :
+    Reach base (frontier 1 0 7 1 .s6221 (U 3 (j+1) ++ AB (n+1) ++ X))
+      (boundary 4 true (S 3::S 3::S 3::X)
+        (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 6 ++ S 5::S 2::S 1::S 5::[]))) := by
+  exact Reach.trans
+    (frontier6446221_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
+    (Raw14042BGeneral.exitFront j n X
+      (U 1 8 ++ [S 5] ++ U 1 6 ++ [S 5, S 2, S 1, S 5]))
 
 theorem frontier6421_to_counter :
     Reach base (frontier 1 0 7 0 .s6421 [])
@@ -287,6 +322,10 @@ theorem frontier6446221_to_depleted :
   exact Reach.trans frontier6446221_to_counter
     (Reach.trans frontier6446221_counter_iter frontier6446221_deplete)
 
+#print axioms frontier6421_to_bGeneral
+#print axioms frontier6405_to_bGeneral
+#print axioms frontier64464_to_bGeneral
+#print axioms frontier6446221_to_bGeneral
 #print axioms raw_6421_frame
 #print axioms raw_64464_frame
 #print axioms raw_6446221_frame
