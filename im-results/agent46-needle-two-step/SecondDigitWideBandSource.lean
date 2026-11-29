@@ -3,6 +3,9 @@ import SecondDigitWideBandArithmetic
 
 open BusyBeaver.M_1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_HHH0LD
 open BB6.Agent48.SpaceNeedle
+open CancellationNat
+open CancellationGap
+open CancellationMidBand
 open NeedleGeneralInverse
 open NeedleInverse
 
