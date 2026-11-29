@@ -47,7 +47,8 @@ mkdir -p "$WORK/hosted/B17"
 unzip -p "$Z/E4B17.zip" "E4B17.tar.gz" | tar xz -C "$WORK/hosted/B17"
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$WORK/hosted/B17/E4B17Cover.log"
 
-cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$WORK/"
+cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$D/Box11E4Lift.lean" \
+  "$D/TreeLift.lean" "$D/Box11Lift.lean" "$D/lift-box12.py" "$WORK/"
 export LEAN_PATH="$WORK:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
 cd "$WORK"
 lean --version
@@ -55,9 +56,21 @@ lean -j1 -o Box11E4Cut.olean Box11E4Cut.lean | tee Box11E4Cut.log
 grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Cut.log
 lean -j1 -o Box11E4HostedCut.olean Box11E4HostedCut.lean | tee Box11E4HostedCut.log
 grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4HostedCut.log
+
+# Rebuild the Box12 residual tree and inject the four E4 branch proofs as a
+# source-sound external check. This gives an exact post-E4 residual census.
+lean -j1 -o TreeLift.olean TreeLift.lean | tee TreeLift.log
+lean -j1 -o Box11Lift.olean Box11Lift.lean | tee Box11Lift.log
+python3 lift-box12.py --work "$WORK" --e 4
+lean -j1 -o LiftE4.olean LiftE4.lean | tee LiftE4.log
+lean -j1 -o Box11E4Lift.olean Box11E4Lift.lean | tee Box11E4Lift.log
+grep -F "source_branch_sound_e4' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Lift.log
+
 mkdir -p /tmp/box11-e4-output
 tar czf /tmp/box11-e4-output/Box11E4HostedCut.tar.gz \
-  Box11E4Cut.{lean,olean,log} Box11E4HostedCut.{lean,olean,log}
-cp Box11E4HostedCut.log /tmp/box11-e4-output/
+  Box11E4Cut.{lean,olean,log} Box11E4HostedCut.{lean,olean,log} \
+  TreeLift.{lean,olean,log} Box11Lift.{lean,olean,log} \
+  LiftE4.{lean,olean,log} Box11E4Lift.{lean,olean,log}
+cp Box11E4HostedCut.log LiftE4.log Box11E4Lift.log /tmp/box11-e4-output/
 printf 'Accepted E4 branch artifacts: B13, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
 printf 'B17 run=%s artifact=%s digest=%s\n' "$B17_RUN" "$B17_ID" "$B17_DIGEST" >> /tmp/box11-e4-output/README.txt
