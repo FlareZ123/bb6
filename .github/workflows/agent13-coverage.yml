@@ -84,6 +84,7 @@ jobs:
       && inputs.target != 'weighted-tnf-raw63-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw10-box28-saved-banks'
+      && inputs.target != 'weighted-tnf-raw10-box33-accepted-partial'
       && inputs.target != 'weighted-tnf-raw10-box28-d16-recover'
       && inputs.target != 'weighted-tnf-raw10-box28-d14-link'
       && inputs.target != 'weighted-tnf-raw10-family6-sharded'
@@ -8867,3 +8868,94 @@ jobs:
             theorem=parent_disposition
           fi
           python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent26F412Tree${prefix}${LABEL}.$theorem"
+
+  box33_d0_accepted_partial:
+    if: inputs.target == 'weighted-tnf-raw10-box33-accepted-partial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted D12V14 closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '46024510916'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46024510916
+      - name: Download accepted D12V16 closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '45937806096'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/45937806096
+      - name: Download accepted D14V6 closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '45957455604'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/45957455604
+      - name: Download accepted D14V12 closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '45937911302'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/45937911302
+      - name: Download accepted D14V17 closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '45937907252'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/45937907252
+      - name: Download accepted D17V12 generated source
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-generated-UNACCEPTED
+          run-id: '46204741888'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46204741888
+      - name: Download accepted D17V16 generated source
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-generated-UNACCEPTED
+          run-id: '46109144219'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46109144219
+      - name: Download accepted D17V18 generated source
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-generated-UNACCEPTED
+          run-id: '46101806594'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46101806594
+      - name: Download accepted D17V21 compiled closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '46086104902'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46086104902
+      - name: Compose and kernel-check the nine-child partial parent
+        run: |
+          set -euo pipefail
+          python im-results/agent13-raw10-box33/compile_accepted_partial.py \
+            --artifacts-root /tmp/raw10-box33-accepted-artifacts \
+            --workdir /tmp/raw10-box33-d0-accepted-partial
+      - name: Upload source-accepted partial parent proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box33-d0-accepted-partial
+          path: |
+            /tmp/raw10-box33-d0-accepted-partial
+            im-results/agent13-raw10-box33/Box33D0AcceptedPartial.lean
+            im-results/agent13-raw10-box33/compile_accepted_partial.py
+          if-no-files-found: error
