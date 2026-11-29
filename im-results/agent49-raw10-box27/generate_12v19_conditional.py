@@ -39,6 +39,7 @@ def conditional_bank(prefix,proofs,out):
     intro m hm
     exact BB6.Agent48Box27Nested.never m (by
       simpa [p1, BB6.Agent48Box27Nested.p] using hm))''')
+    # The final p0/p1 cylinders are discharged by source-checked all-time proofs.
     fixed='def fixedBank (B : Nat) : Array (Certified B) := BB6.Agent49.Box27ReturnBank.bank B ++ #[\n  '+',\n  '.join(entries)+'\n]\n'
     rest='''
 
