@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -160,7 +160,7 @@ jobs:
           name: compiled-lean-source-closure
           path: /tmp/raw46-oneLB-precompiled
       - name: Download accepted Raw13 semantic dependency closure for Raw132 RFLE
-        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') && inputs.preparation_profile != 'raw132-rfle-1la-recover' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -168,7 +168,7 @@ jobs:
           name: raw13-closure-certified
           path: /tmp/raw132-deps
       - name: Download source-accepted Raw133 multiparent scanner and closure
-        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') && inputs.preparation_profile != 'raw132-rfle-1la-recover' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -176,7 +176,7 @@ jobs:
           name: multiparent-raw133-cut-certified
           path: /tmp/raw132-raw133
       - name: Download source-accepted Raw30 packed checker objects for Raw132
-        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') && inputs.preparation_profile != 'raw132-rfle-1la-recover' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -308,6 +308,10 @@ jobs:
             test -d /tmp/raw132-deps
             test -d /tmp/raw132-raw133
             test -d /tmp/raw132-raw30
+          elif [[ "$PREPARATION_PROFILE" == "raw132-rfle-1la-recover" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLELA.lean"
+            test -s "$PROOF_ROOT"
+            test -s im-results/agent47-raw132-rfle/recover_1la.py
           elif [[ "$PREPARATION_PROFILE" == "raw132-rfle-1la" ]]; then
             test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLELA.lean"
             test -s im-results/agent47-raw132-rfle/prepare_1la.sh
@@ -741,6 +745,14 @@ jobs:
             --label raw36-d101-precompiled-dependencies \
             --jobs 4
           test -s /tmp/d112-deps/precompiled-manifest.json
+      - name: Restore the exact already-checked Raw132 RFLE F1=1LA sources
+        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la-recover' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/FlareZ123/bb6/actions/artifacts/15303569321/zip > "$RUNNER_TEMP/raw132-1la-checked.zip"
+          python3 im-results/agent47-raw132-rfle/recover_1la.py "$RUNNER_TEMP/raw132-1la-checked.zip"
       - name: Build and kernel-check Raw132 RFLE F1=1LA child
         if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
         run: |
@@ -1159,20 +1171,25 @@ jobs:
           git rebase origin/main
           git push origin HEAD:main
       - name: Commit source-checked Raw132 RFLE 1LA Cover
-        if: ${{ success() && inputs.preparation_profile == 'raw132-rfle-1la' }}
+        if: ${{ success() && (inputs.preparation_profile == 'raw132-rfle-1la' || inputs.preparation_profile == 'raw132-rfle-1la-recover') }}
         run: |
           set -euo pipefail
           git config user.name "Agent 47"
           git config user.email "agent47@users.noreply.github.com"
           find im-results/agent20-raw132/proof1LA -type f -name '*.lean' -print0 | xargs -0 -r git add
           if git diff --cached --quiet; then
-            echo "No generated Raw132 RFLE 1LA proof sources to commit"
-            exit 1
+            echo "Exact Raw132 RFLE 1LA proof sources already present"
+            exit 0
           fi
-          git commit -m "Agent 47: source-check Raw132 RFLE 1LA child Cover"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          git commit -m "Agent 47: preserve source-checked Raw132 RFLE 1LA child Cover"
+          for attempt in $(seq 1 15); do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during push, retry $attempt"
+            sleep 1
+          done
+          exit 1
       - name: Commit source-checked Raw132 RFLE 1LF Cover
         if: ${{ success() && inputs.preparation_profile == 'raw132-rfle-1lf' }}
         run: |
