@@ -152,6 +152,7 @@ def main():
     # original-source dependency closure before using it as an Audit.proven leaf.
     fused_meta = None
     if p.zeroRF_search is not None:
+        p.archives.mkdir(parents=True, exist_ok=True)
         dep_zip = p.archives.resolve() / "raw36-counter2-lean-proof.zip"
         if not dep_zip.exists():
             with dep_zip.open("wb") as f:
