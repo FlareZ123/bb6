@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, packedLC, lcLedger, lcPrefix]
+        options: [branches, assemble, zeroLA, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -324,5 +324,51 @@ jobs:
             /tmp/onelc-choice-compiled
             /tmp/onelc-choice-check.log
             /tmp/onelc-choice-generated
+          if-no-files-found: ignore
+          retention-days: 90
+
+  lc-join:
+    if: inputs.mode == 'lcJoin' || inputs.mode == 'lcAssemble'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Join accepted 1LC proof receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+          RUNS: ${{ inputs.branch_runs }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54
+          python im-results/agent13-coverage/unpack.py
+          W=/tmp/onelc-joined
+          if [[ "$MODE" == lcJoin ]]; then
+            python "$D/next/compose_lc.py" residual "$W" "$RUNS" 2>&1 | tee /tmp/onelc-join.log
+            NS=BB6.Agent8Raw54.LCResidualClosed.covered
+          else
+            TREE_RUN=$(python -c 'import json,sys; print(int(json.loads(sys.argv[1])["tree"]))' "$RUNS")
+            gh run download "$TREE_RUN" --repo FlareZ123/bb6 --name raw54-onelc-prefix-tree --dir /tmp/onelc-tree
+            python "$D/next/compose_lc.py" prefix "$W" "$RUNS" /tmp/onelc-tree/tree.json 2>&1 | tee /tmp/onelc-join.log
+            NS=BB6.Agent8Raw54.LCChoiceRootClosed.cover
+          fi
+          python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.mode == 'lcJoin' && 'raw54-onelc-closed-residual' || 'raw54-onelc-choice-closed' }}
+          path: |
+            /tmp/onelc-joined/compiled
+            /tmp/onelc-joined/accepted-inputs.json
+            /tmp/onelc-joined-generated
+            /tmp/onelc-join.log
           if-no-files-found: ignore
           retention-days: 90
