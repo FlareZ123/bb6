@@ -64,6 +64,7 @@ theorem cross_exact (g : Gap) (k : Nat) (odd : Bool) (L : List Bool)
     have h0 := atom g (rep pair k++true::L) (buffer (n::ns))
     have h1 := sweepF k (true::L) (ones g.base++g.suffix (buffer (n::ns)))
     rw [pair_ones,← List.append_assoc,← ones_add,← hb] at h1
+    rw [pair_ones] at h0
     have h2 := singleF L (buffer ((2*k+g.base)::(g.extra++n::ns)))
     simpa [leftConf,frame,List.append_assoc,pair_ones] using join0 (join0 h0 h1) h2
 
@@ -149,7 +150,7 @@ theorem normalize (q : Nat) (L : List Bool) :
 
 /-- Endpoint of one-gap short crossing after an even tip, then a four-zero turn. -/
 def out1 (k m : Nat) (L : List Bool) : List Bool :=
-  one3++zeros (2*k+1)++true::(ones (2*m+5)++one6++L)
+  one3++zeros (2*k+1)++true::(ones (2*m+5)++(one6++L))
 
 /-- Endpoint of three-gap short crossing after an even tip, then a four-zero turn. -/
 def out3 (k m : Nat) (L : List Bool) : List Bool :=
