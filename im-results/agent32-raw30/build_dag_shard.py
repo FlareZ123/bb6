@@ -15,6 +15,8 @@ import sys
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
+from dag_partition import partition
+
 
 def imports(path: Path) -> set[str]:
     out: set[str] = set()
@@ -51,90 +53,25 @@ def main() -> int:
         raise SystemExit(f"missing generated Lean sources: {missing[:10]}")
 
     need = {m: imports(Path(m + ".lean")) & known for m in modules}
-    root_file = Path(root + ".lean")
-    if not root_file.is_file():
-        raise SystemExit(f"missing root source: {root_file}")
-    root_deps = sorted(imports(root_file) & known)
-    if not root_deps:
-        raise SystemExit("root has no imports from the generated module DAG")
-
-    closure_cache: dict[str, set[str]] = {}
-
-    def closure(start: str) -> set[str]:
-        cached = closure_cache.get(start)
-        if cached is not None:
-            return cached
-        seen: set[str] = set()
-        stack = [start]
-        while stack:
-            current = stack.pop()
-            if current in seen:
-                continue
-            seen.add(current)
-            stack.extend(need[current] - seen)
-        closure_cache[start] = seen
-        return seen
-
-    def split_large(start: str) -> list[str]:
-        """Descend through oversized tree modules; leave ancestors for assembly."""
-        descendants = closure(start)
-        children = sorted(need[start])
-        if len(descendants) <= target or not children:
-            return [start]
-        out: list[str] = []
-        for child in children:
-            out.extend(split_large(child))
-        return out or [start]
-
-    frontier = sorted({r for top in root_deps for r in split_large(top)})
-    covered: set[str] = set()
-    for r in frontier:
-        covered |= closure(r)
-    orphans = known - covered
-
-    bins: list[list[str]] = [[] for _ in range(shard_count)]
-    loads = [0] * shard_count
-    for r in sorted(frontier, key=lambda m: (-len(closure(m)), m)):
-        slot = min(range(shard_count), key=lambda i: (loads[i], i))
-        bins[slot].append(r)
-        loads[slot] += len(closure(r))
-    if orphans:
-        bins[0].extend(sorted(orphans))
-        loads[0] += len(orphans)
-
-    selected: set[str] = set()
-    for r in bins[shard_index]:
-        selected |= closure(r)
-    if shard_index == 0:
-        selected |= orphans
-
-    plan = {
-        "root": root,
+    plan = partition(proof, shard_count, target)
+    shard = plan["shards"][shard_index]
+    selected = set(shard["selected_modules"])
+    plan.update({
         "source_ref": os.environ.get("SOURCE_REF", ""),
         "branch": os.environ.get("CHILD", ""),
         "compact": os.environ.get("COMPACT", ""),
         "shard_index": shard_index,
-        "shard_count": shard_count,
-        "target_modules": target,
-        "frontier_count": len(frontier),
-        "orphans": sorted(orphans),
-        "shards": [
-            {
-                "index": i,
-                "roots": bins[i],
-                "estimated_modules": loads[i],
-                "unique_modules": len(set().union(*(closure(r) for r in bins[i]))) if bins[i] else 0,
-            }
-            for i in range(shard_count)
-        ],
         "selected_modules": sorted(selected),
-    }
+    })
     Path("shard-plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     print(
         f"SHARD_PLAN index={shard_index}/{shard_count} target={target} "
-        f"frontier={len(frontier)} selected={len(selected)} roots={bins[shard_index]}",
+        f"frontier={plan['frontier_count']} selected={len(selected)} "
+        f"deferred={len(plan['deferred_modules'])} roots={shard['roots']}",
         flush=True,
     )
+    if os.environ.get("SHARD_PLAN_ONLY") == "1":
+        return 0
     if not selected:
         print(f"SHARD_EMPTY index={shard_index}/{shard_count}", flush=True)
         return 0
@@ -182,7 +119,7 @@ def main() -> int:
 
     print(
         f"SHARD_COMPLETE index={shard_index}/{shard_count} "
-        f"modules={len(selected)} roots={len(bins[shard_index])}",
+        f"modules={len(selected)} roots={len(shard['roots'])}",
         flush=True,
     )
     return 0
