@@ -1,0 +1,13 @@
+{
+  "move": "1LB",
+  "name": "OneLB",
+  "hard": 2128,
+  "nodes": 44545,
+  "sha256": {
+    "1LB.tsv": "b3152d3dae6f0efeaaec2ba18308062a3dc2c57e3fd474ff29e30e70bfa8ff34",
+    "unknown.tsv": "96888520e87430948f3af66ff004b2d513fe128924dd1580359939a6078a41f7",
+    "ngram.tsv": "5e7e19a451dd58b3d6638f42026ab98ee056da72efadbd17d0d0e76aed56d729",
+    "run.tsv": "b6667404c99114e2e1ca494f43dabb3115d090b730215292992917bab45f2e39",
+    "runmiss.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

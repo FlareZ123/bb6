@@ -1,0 +1,13 @@
+{
+  "move": "1LF",
+  "name": "OneLF",
+  "hard": 2705,
+  "nodes": 42385,
+  "sha256": {
+    "1LF.tsv": "19cf92446bd35ef1dd0c248f43d6261e4804668f9d8c273095a6c558b51b0c0f",
+    "unknown.tsv": "c5f6a330bba2c79499fbfb49a011284e6f6dcefc93008b65fe2112f1ac15a86f",
+    "ngram.tsv": "6b23674af5e8ee81ee7b7c5ae49a7e520dc251889eb8ed0a26cdf46a17327afd",
+    "run.tsv": "46532582d6d533d30016f24ad6a96a43aa2be4bafb7aa53174e0a5caad171205",
+    "runmiss.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

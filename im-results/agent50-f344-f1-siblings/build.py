@@ -28,4 +28,6 @@ assert {int(line.split()[0]) for line in (data/'runmiss.tsv').read_text().splitl
 for module,_,_ in config.get('direct',{}).values():shutil.copyfile(here/(module+'.lean'),out/(module+'.lean'))
 shutil.copyfile(here.parent/'agent50-f344-f1-onele/F1OneLEBase.lean',out/'F1OneLEBase.lean')
 subprocess.run([sys.executable,str(here/'emit.py'),str(out),str(data),str(tools),str(config_path)],check=True)
-pin(out/('F1'+name+'.lean'),config['root_sha256'])
+root=out/('F1'+name+'.lean')
+if 'root_sha256' in config:pin(root,config['root_sha256'])
+else:print('NEW ROOT SHA256',hashlib.sha256(root.read_bytes()).hexdigest(),root.name)

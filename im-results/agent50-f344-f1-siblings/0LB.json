@@ -1,0 +1,13 @@
+{
+  "move": "0LB",
+  "name": "ZeroLB",
+  "hard": 1496,
+  "nodes": 34681,
+  "sha256": {
+    "0LB.tsv": "a3be4f285cdb28daebb933385d074132863b95b9824a5b83752605c676b767bf",
+    "unknown.tsv": "6d1c34d86d6e151a3472790a2b29850e4d65a8a6bbc53b16d4cd54283862b86b",
+    "ngram.tsv": "4579012640fc9328e1fc424c5bcaf70b5d7d1cf0e26f89f52d09a03c64dfafad",
+    "run.tsv": "c3bf15aa94190d756b6bb869935ca65c2902437624ff3e4c1cf182e445bbf3a7",
+    "runmiss.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

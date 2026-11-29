@@ -1,0 +1,13 @@
+{
+  "move": "1LC",
+  "name": "OneLC",
+  "hard": 1977,
+  "nodes": 39769,
+  "sha256": {
+    "1LC.tsv": "14cfd2b5792465573f73d54423dc44cccbb6141f6be272d879cb0859d19a0f11",
+    "unknown.tsv": "727f822b39cbd5458fb9dccf9fd73b0fc722db3e497e2cf338ed61e935659ef4",
+    "ngram.tsv": "6593e65de63d76ac104a487cc8545c95d274d997f52985621c2e2b5b37f055b3",
+    "run.tsv": "7ab2d96de18d32adf256d19157d357814703d83a84f6734f7cca0632f685f65d",
+    "runmiss.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
