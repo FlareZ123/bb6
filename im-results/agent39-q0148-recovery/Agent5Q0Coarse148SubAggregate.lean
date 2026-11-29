@@ -1,4 +1,4 @@
-/-!
+/-
 A single compilation root for the twelve remaining q0-148 coarse-proof roots.
 
 The imported modules are generated from the frozen parent source and the recorded
