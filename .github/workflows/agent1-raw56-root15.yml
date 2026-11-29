@@ -290,19 +290,21 @@ jobs:
           export LEAN_PATH="/tmp/raw56-base/a1-raw56-root-consumer:/tmp/rootpilot-cuts:/tmp/rootpilot-cuts/E11LB:/tmp/rootpilot-certs:/tmp/raw56-pilot-prep:/tmp/raw56-pilot-prep/E11LB:/tmp/raw56-lb-defs/E11LB"
           (cd /tmp/raw56-pilot-prep && lean -j1 -o /tmp/raw56-lb-defs/E11LB/Raw56LBTopDefs.olean E11LB/Raw56LBTopDefs.lean)
           export LEAN_PATH="/tmp:/tmp/raw56-root14-accepted:/tmp/raw56-lb:/tmp/complete-hybrid:/tmp/raw56-lb-defs/E11LB:/tmp/accepted-top/E11LB:/tmp/raw56-lb-parent:/tmp/raw56-lb-parent/E11LB:/tmp/raw56-pilot-prep:/tmp/raw56-pilot-prep/E11LB:/tmp/rootpilot-cuts:/tmp/rootpilot-cuts/E11LB:/tmp/rootpilot-certs:/tmp/raw56-root14-union:/tmp/raw56-root17:/tmp/raw56-rc:/tmp/raw56-re:/tmp/raw56-base/a1-raw56-root-consumer"
-          # Lean commits to the first search root containing a dotted module's
-          # first component. An E11LB source-only finite directory can therefore
-          # shadow the accepted E10RD/E11LC/E10RB objects. Merge the exact
-          # certificate objects for this component into a single search root.
+          # A dotted Lean module resolves in the first root containing its
+          # first component, even if the selected root lacks that object.
+          # Merge all actual dotted certificate paths, not only finite, from
+          # the selected artifact search roots. Never traverse /tmp itself.
           python - <<'PY'
-          import os
+          import os, re
           from pathlib import Path
-          roots = [Path(x) for x in os.environ['LEAN_PATH'].split(':') if x]
+          roots = [Path(x) for x in os.environ['LEAN_PATH'].split(':') if x and x != '/tmp']
           out = Path('/tmp/raw56-dotted-union')
           out.mkdir(exist_ok=True)
           for root in roots:
-              for src in (root/'finite').rglob('*.olean'):
+              for src in root.rglob('*.olean'):
                   rel = src.relative_to(root)
+                  if len(rel.parts) < 2 or not all(re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', p) for p in rel.parts[:-1]):
+                      continue
                   dst = out/rel
                   dst.parent.mkdir(parents=True, exist_ok=True)
                   if dst.exists():
@@ -316,6 +318,7 @@ jobs:
               print('finite', tag, len(files), flush=True)
           PY
           export LEAN_PATH="/tmp/raw56-dotted-union:$LEAN_PATH"
+          printf '%s\n' "$LEAN_PATH" > /tmp/raw56-root13-path.txt
           test -s /tmp/raw56-root14-accepted/Raw56Root15.olean
           test -s /tmp/raw56-root14-accepted/Raw56Root14.olean
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-root14-accepted/raw56-root15.log --require BB6.Agent1Raw56Root.sound15RDLC
@@ -333,3 +336,32 @@ jobs:
             /tmp/Raw56Root13LB.olean
             /tmp/raw56-root13.log
           if-no-files-found: error
+
+      - name: Restore complete source-accepted E1=0LE child
+        uses: actions/download-artifact@v4
+        with:
+          name: raw56-e1le-complete-source-accepted
+          path: /tmp/raw56-le-complete
+          github-token: ${{ github.token }}
+          run-id: '46320796024'
+      - name: Compose root12 by eliminating complete E1=0LE child
+        run: |
+          set -euo pipefail
+          test -s /tmp/Raw56Root13LB.olean
+          test -s /tmp/raw56-le-complete/Raw56E1LEComplete.olean
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le-complete/after1rc.log --require BB6.Agent11Raw56.E1LEComplete.all_quotient --require BB6.Agent11Raw56.E1LEComplete.cover
+          export LEAN_PATH="$(cat /tmp/raw56-root13-path.txt):/tmp/raw56-le-complete"
+          lean --trust=0 -j1 -o /tmp/Raw56Root12LBLE.olean im-results/agent1-raw56/Raw56Root12LBLE.lean 2>&1 | tee /tmp/raw56-root12.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-root12.log --require BB6.Agent11Raw56Root12LBLE.count12LBLE --require BB6.Agent11Raw56Root12LBLE.sound12LBLE
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-root12.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-root12-source-accepted
+          path: |
+            /tmp/Raw56Root13LB.olean
+            /tmp/raw56-root13.log
+            /tmp/Raw56Root12LBLE.olean
+            /tmp/raw56-root12.log
+          if-no-files-found: error
+          retention-days: 30
