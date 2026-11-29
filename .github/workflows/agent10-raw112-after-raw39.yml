@@ -55,6 +55,11 @@ on:
         required: false
         type: boolean
         default: false
+      raw44_canonical36_seven:
+        description: 'Source-check the stronger conditional Canonical36 consumer using Raw44 seven-child parent Cover'
+        required: false
+        type: boolean
+        default: false
       raw44_parent_run_id:
         description: 'Successful Raw44 parent run exporting compiled-lean-source-closure'
         required: false
@@ -101,7 +106,7 @@ jobs:
           echo 'Dispatch Raw44 membership alone so the exact Canonical38 source gate remains isolated.' >&2
           exit 1
       - name: Reject Canonical36 consumer without Raw44 membership
-        if: ${{ inputs.raw44_canonical36 && !inputs.raw44_membership }}
+        if: ${{ (inputs.raw44_canonical36 || inputs.raw44_canonical36_seven) && !inputs.raw44_membership }}
         run: |
           echo 'The Canonical36 consumer requires the Raw44 membership gate in the same authenticated Canonical38 root.' >&2
           exit 1
@@ -184,7 +189,7 @@ jobs:
           retention-days: 60
           if-no-files-found: warn
       - name: Download source-accepted Raw44 parent closure
-        if: ${{ inputs.raw44_canonical36 }}
+        if: ${{ inputs.raw44_canonical36 || inputs.raw44_canonical36_seven }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -228,6 +233,50 @@ jobs:
             im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean \
             im-results/agent16-raw44/Raw44TopJoinB10RA.lean \
             /tmp/raw44-parent-compiled/manifest.json > "$out/source.sha256"
+      - name: Source-check conditional Canonical36 consumer with seven Raw44 children
+        if: ${{ inputs.raw44_canonical36_seven }}
+        env:
+          RAW44_PARENT_RUN_ID: ${{ inputs.raw44_parent_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW44_PARENT_RUN_ID" =~ ^[0-9]+$ ]]
+          work=/tmp/a10-raw112-after-raw39
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 root, found ${#canonical_dirs[@]}" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
+          mapfile -t raw44_dirs < <(find /tmp/raw44-parent-compiled -type f -name Raw44TopJoinB10LB.olean -printf '%h\n')
+          test "${#raw44_dirs[@]}" -eq 1 || { echo "Expected one compiled seven-premise Raw44 parent root, found ${#raw44_dirs[@]}" >&2; exit 1; }
+          raw44_root="${raw44_dirs[0]}"
+          test -s "$raw44_root/Raw44TopJoinB10LB.olean"
+          test -s /tmp/raw44-parent-compiled/manifest.json
+          out="$work/raw44-canonical36-seven"
+          mkdir -p "$out"
+          LEAN_PATH="$canonical:$raw44_root" lean -j1 -o "$canonical/Raw44Canonical36FromSeven.olean" \
+            im-results/agent16-raw44/Raw44Canonical36FromSeven.lean 2>&1 | tee "$out/compile.log"
+          ! grep -Eq 'sorryAx|native_decide|error:' "$out/compile.log"
+          for theorem in \
+            BB6.Agent16Raw44Canonical36FromSeven.raw44_occurs_once \
+            BB6.Agent16Raw44Canonical36FromSeven.count36 \
+            BB6.Agent16Raw44Canonical36FromSeven.raw44_removed \
+            BB6.Agent16Raw44Canonical36FromSeven.conditional_sound \
+            BB6.Agent16Raw44Canonical36FromSeven.conditional_exact_at_champion; do
+            python im-results/agent4-raw109/audit_axioms.py "$out/compile.log" "$theorem"
+          done
+          cp "$canonical/Raw44Canonical36FromSeven.olean" "$out/"
+          cp /tmp/raw44-parent-compiled/manifest.json "$out/raw44-parent-manifest.json"
+          sha256sum im-results/agent16-raw44/Raw44Canonical36FromSeven.lean \
+            im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean \
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean \
+            im-results/agent16-raw44/Raw44TopJoinB10LB.lean \
+            /tmp/raw44-parent-compiled/manifest.json > "$out/source.sha256"
+      - name: Upload conditional Canonical36 seven-child frontier evidence
+        if: always() && inputs.raw44_canonical36_seven
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw44-canonical36-seven-frontier
+          path: /tmp/a10-raw112-after-raw39/raw44-canonical36-seven/
+          retention-days: 60
+          if-no-files-found: warn
       - name: Upload conditional Canonical36 frontier evidence
         if: always() && inputs.raw44_canonical36
         uses: actions/upload-artifact@v4
