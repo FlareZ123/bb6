@@ -1,6 +1,6 @@
 # Raw11 live-root routing and H045 exact A macro
 
-This is a research checkpoint, not a proof of H045 nonhalting or a removal of Raw11 obligations.
+The source-connected H045 problem is reduced exactly to avoidance of two arithmetic diagonals. This is not a proof that the actual orbit avoids them. Raw11 coverage consumption is tracked separately below.
 
 ## Routing
 
@@ -26,12 +26,31 @@ The final theorem is an iff, with the reverse implication proved through complet
 
 ## Coverage in flight
 
-Existing manual parent workflow run [46292548263](https://github.com/FlareZ123/bb6/actions/runs/46292548263) dispatched 12 previously complete discovery trees: Extra0,2,18,26,30,36,38,58,60,62,70,76. Cached tree, chunk 200, module nodes 500. No acceptance or census change claimed until the source/axiom gate and exact consumer succeed.
+All twelve selected-root jobs in [46292548263](https://github.com/FlareZ123/bb6/actions/runs/46292548263) succeeded: Extra0,2,18,26,30,36,38,58,60,62,70,76. Their exact aggregate consumption against the accepted 136-parent complement has been dispatched through the existing manual consumer (`additional_extra_run=46292548263`). A 124-parent remainder is the expected target, not yet accepted.
 
-## Kernel-checked integer reduction (18:31 UTC)
+## Kernel-checked integer reduction
 
 The source package `H045Integer.tar.xz.b64` contains the six modules after `H045Macro`. Decode with `base64 -d H045Integer.tar.xz.b64 | tar -xJ`; unpack H045Macro as above. Compile in this order with Lean 4.36.0-rc2 and the coarse-core dependencies: H045Macro, H045Sections, H045Boundary, H045Canonical, H045Recurrence, H045Prep, H045Integer. Archive SHA256: cc5a17dec3263098073b2fa3b8339f392fb6a2eca3e9ae371717f5ec3afdda30. H045Integer.lean blob 88d5ff789d2974963f82a69d7e122fc46a14954b.
 
 **Exact reduction:** from blank in 11 primitive queries, reach integer section j(0). Eight section constructors encode at most three natural-number coordinates. The executable map `next` has positive exact costs, and its sole stopping edge is t(a,0). The universal theorem `next_sound` checks each edge against the original machine. `integer_total_iff_never` proves the arithmetic orbit is total iff every compatible source machine never halts (the source table is complete). Both use only propext and Quot.sound; next_stop is axiom-free. Padding is handled by pointwise getD equality, with the run compatibility theorem proved inductively. All six new modules checked locally with exit code 0.
 
 This is a complete finite-dimensional reduction of a live community holdout, not a decision of its orbit. Coordinates use offsets: p(n,c)/q(n,c) store physical tail c+1; s(a,n,c) stores odd zero-gap 2n+1 and tail c+1; t(a,c) stores tail c+1; u(a,c) stores left run a+1 and right run c. j(k) is J(k+1), p0(c) is P0(c+1), q0(c) is Q0(c). No Raw11 obligation removed yet.
+
+## Exact two-coordinate return and fatal diagonals
+
+Decode `H045Return.lean.xz.b64` with `base64 -d H045Return.lean.xz.b64 | xz -d > H045Return.lean`. Compile after H045Integer with the same dependencies. Source blob `007bab889a60fb4a502ae30b08f9aa1efc2fb42e`, SHA256 `bfe978ad70aa9969c155211ba71f3262db7136d3cb4bd3744cce7b7e9af60d59`. The full source chain and new file compiled locally on Lean 4.36.0-rc2. The exported `sReturn_sound`, `uReturn_sound`, `uOrbit_total_iff_never`, and `fatal_avoidance_iff_never` have only propext, Classical.choice, Quot.sound.
+
+Start at U(a,c)=(3,2), in the integer offsets above. Write e=a mod 2 and n=(a+e)/2. The full sweep and next U return are closed form:
+
+| Condition | Next (a,c) |
+|---|---|
+| c=0 | (3,a+2) |
+| c odd, n even | (3+e+3n,c) |
+| c odd, n odd, c=1 | halt |
+| c odd, n odd, c>1 | (5+e+3n,c-3) |
+| c positive even, c≤2n | (3c-1+e,2n-c+1) |
+| c=2n+2 | (6n+6+e,0) |
+| c=2n+4 | (6n+9+e,0) |
+| c≥2n+6 even | (6n+8+e,c-2n-5) |
+
+All reachable U states have a≥3. The map is not a heuristic speedup: every return is a nonempty finite path of the exact eight-section source-connected recurrence; a halt output is a finite path to its stopping edge. Every infinite return orbit is equivalent to NeverHalts, in both directions. For c=1 and n even, x=n+4 changes to 3x/2. An induction on the remaining even factor of x proves that eventually n is odd, hence c=1 is fatal even if several returns precede the halt. From any c≠1 the only way to enter c=1 is a positive even c=2n or c=2n+6. Therefore the exact decision problem is whether the orbit from (3,2) ever visits either of those two diagonals. This significantly simplifies the original tape dynamics without asserting nonhalting. A finite search cannot prove the diagonal avoidance.
