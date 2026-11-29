@@ -1,6 +1,7 @@
 import OneRDAlt
 import ZeroRE889
 import OneRF1312
+import OneRC3002
 
 namespace BB6.Agent34F344F1.OneRDAudit
 open BB6Coverage
@@ -26,4 +27,5 @@ end Leaf3008
 #print axioms Leaf3008.never
 #print axioms BB6.Agent34F344F1.ZeroRE889.never
 #print axioms BB6.Agent34F344F1.OneRF1312.never
+#print axioms BB6.Agent34F344F1.OneRC3002.never
 end BB6.Agent34F344F1.OneRDAudit
