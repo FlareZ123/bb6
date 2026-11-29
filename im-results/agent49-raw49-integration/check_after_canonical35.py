@@ -217,6 +217,7 @@ def unique_producer_files(ordered_roots):
     duplicate_versions = []
     for root in ordered_roots:
         for obj in sorted(Path(root).rglob("*.olean")):
+            assert obj.parent == Path(root), f"unexpected nested Lean object path: {obj}"
             module = obj.stem
             if module not in selected:
                 selected[module] = obj
