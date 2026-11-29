@@ -92,6 +92,14 @@ function refine(f, P, residue) {
   };
 }
 
+function safeFamily(f) {
+  if (f.uA < 0n || f.uB <= 0n || f.DA < 0n || f.DB < 2n) return false;
+  if (f.DA === 0n) return f.DB !== 4n;
+  if (f.DB === 4n) return false;
+  if (f.DB < 4n) return (4n - f.DB) % f.DA !== 0n;
+  return true;
+}
+
 function children(f) {
   const u = f.uB, D = f.DB;
   const uEven = u % 2n === 0n;
@@ -135,7 +143,7 @@ function children(f) {
 }
 
 function analyzeResidue(r, fuel = 32) {
-  let families = 0, leaves = 0, open = 0, maxDepth = 0;
+  let families = 0, leaves = 0, open = 0, maxDepth = 0, safeFamiliesChecked = 0;
   let maxPeriod = 1n, maxLocalSplit = 1n;
   const terminal = [];
 
@@ -148,6 +156,8 @@ function analyzeResidue(r, fuel = 32) {
     if (P > maxLocalSplit) maxLocalSplit = P;
     for (let residue = 0n; residue < P; residue++) {
       const g = refine(f, P, residue);
+      if (g.uA % 32n !== 0n || g.DA % 16n !== 0n)
+        throw new Error(`modular refinement failed at r=${r}, path=${path}`);
       const nextOffset = offset + step * residue;
       const nextStep = step * P;
       if (nextStep > maxPeriod) maxPeriod = nextStep;
@@ -175,6 +185,9 @@ function analyzeResidue(r, fuel = 32) {
         continue;
       }
       for (const child of cs) {
+        safeFamiliesChecked++;
+        if (!safeFamily(child.family))
+          throw new Error(`Safe invariant failed for r=${r}, path=${path + child.label}`);
         visit(child.family, depth + 1, path + child.label,
           nextOffset, nextStep, remaining - 1);
       }
@@ -197,6 +210,7 @@ function analyzeResidue(r, fuel = 32) {
     maxDepth,
     maxParameterPeriod: maxPeriod.toString(),
     maxSingleSplit: maxLocalSplit.toString(),
+    safeFamiliesChecked,
     terminal
   };
 }
@@ -209,8 +223,9 @@ if (failed.length !== 0) {
 }
 
 const summary = results.map(({residue, families, terminalLeaves, maxDepth,
-  maxParameterPeriod, maxSingleSplit}) => ({
-  residue, families, terminalLeaves, maxDepth, maxParameterPeriod, maxSingleSplit
+  maxParameterPeriod, maxSingleSplit, safeFamiliesChecked}) => ({
+  residue, families, terminalLeaves, maxDepth, maxParameterPeriod, maxSingleSplit,
+  safeFamiliesChecked
 }));
 console.log(JSON.stringify({
   sourceRosterSize: K31.length,
@@ -221,5 +236,6 @@ console.log(JSON.stringify({
   maxParameterPeriod: Math.max(...summary.map(x => Number(x.maxParameterPeriod))),
   totalFamilies: summary.reduce((n, x) => n + x.families, 0),
   totalTerminalLeaves: summary.reduce((n, x) => n + x.terminalLeaves, 0),
+  safeFamiliesChecked: summary.reduce((n, x) => n + x.safeFamiliesChecked, 0),
   summary
 }, null, 2));
