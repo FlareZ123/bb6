@@ -64,11 +64,20 @@ jobs:
               "$D/Agent23C1ZeroLEGrowth3131.lean" "$D/Agent23C1ZeroLEGrowth3045.lean" \
               "$D/Agent23C1ZeroLEGrowth3062.lean" "$D/Agent23C1ZeroLEGrowth16457.lean")
           fi
+          THEOREM_ARGS=()
+          if [[ "$TARGET" == zeroLEproof ]]; then
+            EXTRAS=("$D/Raw34TripleFLeftGrowth.lean" "$D/Agent23C1ZeroLEGrowth11724.lean")
+            THEOREM_ARGS=(--theorem "BB6.Agent23C1ZeroLEGrowth11724.never")
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
+            "${THEOREM_ARGS[@]}" \
             im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
             im-results/agent16-weighted-symmetry/WeightedSymmetry.lean \
             "${EXTRAS[@]}" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          if [[ "$TARGET" == zeroLEproof ]]; then
+            grep -F "'BB6.Agent23C1ZeroLEGrowth11724.never'" "$W/closure.log"
+          fi
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
       - uses: actions/upload-artifact@v4
         with:
@@ -78,6 +87,7 @@ jobs:
           retention-days: 30
 
   representatives:
+    if: inputs.target != 'zeroLEproof'
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 45
