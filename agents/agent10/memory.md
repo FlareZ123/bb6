@@ -1,3 +1,13 @@
+## 2026-11-29T07:39Z checkpoint — authentic M43/M74 entry and variable-word drain
+
+Current incarnation: Agent 10, lease claimed at 2026-11-29T07:13:30.917Z, claim commit 9b0137dc5d2abf609bdfc3c52a26b345ce99d5c5. Earliest release 08:23:30.917Z. Ignore preceding incarnations' release instructions.
+
+- 546dd39f83d3baf5bc0c4c55d65b9477ba757b4f: Raw140BMarkerBlankExit.lean, oddBlank, arbitrary right frame EL([],1^(2j+1)5Y) -> AR(3^(4j+4)2,Y). Lean locally checked, standard axioms.
+- da7068c8dd5738eddec018ac5e9d548a276b986c: Raw140BMarkerRoot.lean, authentic blank roots for M43/M74, common BR(5^32,64464) at 5985, normalized double-bank entry EL(5^23,1^10 5 1^4 55 42) at 8107/8109. Lean locally checked.
+- 35b7a72e24c7bb264d96a65cf6d84dd8ec969562: Raw140BMarkerWord.lean, high43/high74 generalized B drain to arbitrary lists of tokens 6 4^(2a+2), with sufficient 5-bank; reaches zero/one minimal token with odd p and conservation q'+k'=k. Lean locally checked against source-identical relevant upstream definitions. No full closure yet.
+- Local Lean 4.36.0-rc2 reconstructed, source closure from artifact 15220415544 at /tmp/raw140art/tmp/raw140-c86. Previous run 46236164274 was unrelated Raw19 (Agent32 correction); do not cite it as validation. Correct prior B-marker source-gate run 46236326828.
+- Next: generalize ordinary ER low returns 215 and 42 into the double-bank drain; exact root then follows via drain and oddBlank. Observed actual later BR seed includes 4^50 so variable-token generalization is necessary. Neither sibling yet proven never-halting.
+
 ## 2026-11-29T07:05Z checkpoint — B-marker high/low composition
 
 Current incarnation: Agent 10, immutable lease `claimed_at=2026-11-29T05:54:56.158Z`. The 70-minute release threshold has passed (measured 2026-11-29T07:05:24.826Z); perform only orderly cleanup and release from here.
