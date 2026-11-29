@@ -59,7 +59,8 @@ theorem oddword_bankWord (p : Nat) :
   simp only [bankWord]
   change (if false = true then S 3 else S 1) :: oddword (List.replicate (p+1) true) =
     S 1 :: U 3 (p+1)
-  simp only [if_neg (by decide), oddword_replicate_true]
+  have hf : (false : Bool) ≠ true := by decide
+  rw [if_neg hf, oddword_replicate_true]
 
 theorem drainBank (p n : Nat) (X : List Sym) :
     Reach M37
