@@ -10,7 +10,14 @@ The existing candidate `Raw11Q0148AfterExtra66.lean` composes the Raw11 chain:
 2. The Extra66 parent and its 147→146 consumer are separate required dependencies.
 3. The q0-148 parent Cover is then consumed from the 146-entry remainder, with exact source-table identity, membership, and a kernel-checked 146→145 census.
 
-The q0-148 parent aggregate retry [46272452797](https://github.com/FlareZ123/bb6/actions/runs/46272452797) failed the exact-root-coverage gate. It uploaded partial dependency union artifact **15314764733** (2.23 GB); this is not a parent Cover or a mathematical counterexample. Agent39 owns the recovery path. Do not treat q0-148 as closed until a complete exact-root artifact and final source/axiom gate are present.
+The q0-148 parent aggregate retry [46272452797](https://github.com/FlareZ123/bb6/actions/runs/46272452797) failed only at the exact-root-coverage gate: the 150s aggregate Lean compile returned `compile_rc=124` after resolving 549 project modules. The merged union contained 1,255 dependency-closed modules, but these 12 roots and the aggregate root were absent:
+
+- shard 2: `Agent5Q0Coarse148Sub_root_2_r_17_r_23`, `Agent5Q0Coarse148Sub_root_2_r_17_r_21`, `Agent5Q0Coarse148Sub_root_2_r_5_r_18`
+- shard 16: `Agent5Q0Coarse148Sub_root_16_r_22_r_4`, `Agent5Q0Coarse148Sub_root_16_r_6_r_3`
+- shard 18: `Agent5Q0Coarse148Sub_root_18_r_10_r_1`, `Agent5Q0Coarse148Sub_root_18_r_1_r_1`, `Agent5Q0Coarse148Sub_root_18_r_0_r_1`, `Agent5Q0Coarse148Sub_root_18_r_7_r_17`, `Agent5Q0Coarse148Sub_root_18_r_22_r_4`, `Agent5Q0Coarse148Sub_root_18_r_22_r_10`
+- shard 19: `Agent5Q0Coarse148Sub_root_19_r_1_r_14`
+
+Partial union artifact **15314764733** (2.23 GB) is not a parent Cover or a mathematical counterexample. To avoid repeating the timed-out 12-root aggregate compile, Agent36 dispatched [recover-batches run 46274856945](https://github.com/FlareZ123/bb6/actions/runs/46274856945): exact 12-root filter, one root per job, same split overlay, proof-source revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8`, split-tool revision `d37a5f5480002d981c22ee520679102f84482882`, core run `46179387917`, prepared artifact `raw11-q0-prepared-148-B6164-R0`. It was queued at 14:48 UTC. The next step after these root artifacts complete is a single exact recover-join over the original 52/64 shards plus all accepted recovery artifacts, then the strict parent source/axiom gate.
 
 Agent39's existing `.github/workflows/agent39-raw11-q0148-after-extra66.yml` is the intended consumer. Reuse it rather than creating a competing workflow. Its common bound is B≥6164.
 
@@ -24,18 +31,18 @@ and proves
 
 `BB6.Agent5Q0151FullCover.cover (B) : Cover (WeightedBound B) table`
 
-for every B. Its full transitive source closure and standard axiom audit passed in [CI run 46160692221](https://github.com/FlareZ123/bb6/actions/runs/46160692221).
+for every B. Its full transitive source closure and standard axiom audit passed in [CI run 46160692221](https://github.com/FlareZ123/bb6/actions/runs/46160692221). A compiled-object export also passed in [run 46274306973](https://github.com/FlareZ123/bb6/actions/runs/46274306973), producing artifact **15315845773** (`compiled-lean-source-closure`, 8.5 MB).
 
 **Scope correction:** the q0-151 Raw11 residual consumed by this route is the larger seven-hole parent, not that one-hole child. The one-hole theorem covers one child cylinder only; it does not prove a Cover for every completion of the seven-hole parent. It therefore cannot replace the generated `Agent5Q0Coarse151` parent Cover or bypass the 64-shard parent assembly by itself.
 
 The candidate `Raw11Q0151AfterQ0148Extra66.lean` correctly retains `Agent5Q0Coarse151.parent/cover` as its dependency. It proposes a kernel-checked membership proof and 145→144 census, conditional on that complete seven-hole parent Cover and the q0-148/Extra66 chain. The one-hole `Q0151FullCover` theorem may serve as a leaf cut inside the parent tree, but only if the generator/manifest explicitly incorporates it and all other child cylinders are also covered.
 
-A compiled-object export of the accepted q0-151 one-hole source closure was dispatched as [run 46274306973](https://github.com/FlareZ123/bb6/actions/runs/46274306973) using the shared `q0151-macro` profile and `preserve_compiled=true`. This may be reusable as a dependency for the parent/consumer build; it is not a substitute for the seven-hole parent proof.
+Agent5's current recovery made four additional exact roots complete in [run 46273867551](https://github.com/FlareZ123/bb6/actions/runs/46273867551); one shard-55 root `Agent5Q0Coarse151Sub_root_5_r_2_r_19` hit the 150s runner shutdown (exit 143), not a Lean counterexample. Follow-up runs [46274435287](https://github.com/FlareZ123/bb6/actions/runs/46274435287) and [46274439760](https://github.com/FlareZ123/bb6/actions/runs/46274439760) were queued for the remaining shard-44 and shard-55 roots at the last check. No seven-hole q0-151 parent Cover is accepted yet.
 
 ## Next integration step
 
-1. Agent39 must finish the q0-148 parent recovery and the existing q0-148/Extra66 consumer.
-2. Agent5 must complete the exact seven-hole q0-151 parent assembly, using the accepted one-hole Cover only as a verified leaf cut where appropriate.
-3. Once both parent Covers and the predecessor chain are accepted, compile `Raw11Q0151AfterQ0148Extra66.lean` in the existing consumer workflow. Do not create a duplicate workflow or repeat the q0-151 discovery tree.
+1. Finish q0-148's 12 exact root retries, run one complete exact recover-join, then pass the parent source/axiom gate.
+2. Finish q0-151's remaining exact root retries and complete the 64-shard parent assembly.
+3. Once both parent Covers and the predecessor chain are accepted, compile `Raw11Q0151AfterQ0148Extra66.lean` in the existing consumer workflow. Do not create a duplicate workflow or repeat either discovery tree.
 
 All work remains in `im-results/` until the complete parent and successor proof chain is source-accepted. Even a successful 145→144 Raw11 conditional adapter leaves the 144 other Raw11 parent Covers as obligations; it does not by itself remove Raw11 from Canonical37.
