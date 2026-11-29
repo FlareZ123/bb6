@@ -2267,6 +2267,13 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python tools/lean_compile_closure.py --workdir /tmp/a26-f412-a10rc --jobs 8 im-results/agent26-proof-witness/F412Depth6A10RC.lean | tee /tmp/a26-f412-a10rc.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-a10rc.log BB6.Agent26F412Depth6.A10RC.parent_sound
+      - name: Audit five F412 F1 unary-growth cylinders
+        if: inputs.target == 'weighted-tnf-f412-f1-unary'
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python tools/lean_compile_closure.py --workdir /tmp/a26-f412-f1-unary --jobs 4 im-results/agent26-proof-witness/F412F1UnaryFamily.lean | tee /tmp/a26-f412-f1-unary.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-f1-unary.log BB6.Agent26F412F1Unary.entry BB6.Agent26F412F1Unary.growth BB6.Agent26F412F1Unary.never BB6.Agent26F412F1Unary.cover
       - name: Audit pointwise F412 residual cylinder
         if: inputs.target == 'weighted-tnf-f412-pointwise'
         run: |
