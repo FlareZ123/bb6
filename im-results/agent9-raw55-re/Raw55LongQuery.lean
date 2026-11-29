@@ -27,7 +27,7 @@ theorem append {p : PartialMachine} {n k : Nat} {z x y : Packed}
 
 /-- A checkpointed packed run discharges exactly the existing last-hole check. -/
 theorem last_of_run (B : Nat) (p : PartialMachine) (n : Nat) (s : Slot)
-    (z : Packed) (hr : prun p n (pack Agent31Pump.start) = some z)
+    (z : Packed) (hr : prun p n (pack BB6Coverage.Agent31Pump.start) = some z)
     (hs : read z = s) (hh : p s = none)
     (hw : weightOK p s n B = true) (hrest : restOK p s = true) :
     zipCheck B p (.last n s) = true := by
