@@ -1,94 +1,145 @@
 # q0-148 parent shard recovery
 
-This directory records an execution/recovery path for the existing seven-hole q0-148 parent Cover. It is operational work, not a new mathematical result; do not promote it to `results/`.
+This is the operational recovery dossier for the existing seven-hole Raw11 q0-148 parent Cover. It records exact frozen inputs, recoverable source artifacts, and the current parent-assembly gate. It is not a new mathematical result and must remain in `im-results/`.
 
-## Frozen inputs
+## Mathematical scope and accepted child result
 
-- Original source revision: `8aa64f70a33c32db7f795e9a438545bf8384e4c8`
-- Candidate generation run: `46057416175`
-- Sharded core / original producer run: `46179387917`
-- Core artifact: `raw11-q0-sharded-core-148`
-- Original shard artifacts: 52 of 64
-- Missing shard IDs: `0,1,2,3,6,7,15,17,19,42,50,54`
+The target parent is the seven-hole partial table
 
-The original run completed with failure. Ten shard jobs ended with exit 143 and the explicit GitHub runner-shutdown message after compiling Lean modules; no Lean proof counterexample was present in the inspected tails. Shards 0 and 3 were cancelled after long runtimes. The 52 successful shard artifacts and the core artifact remain available (artifact retention through 2026-12-28).
-
-## Durable candidate-tree regeneration route
-
-The final frozen candidate artifact is reproducible from committed scan/resume scripts; the artifact chain is not the only record of its construction:
-
-| Stage | Run / artifact | Checked-out source revision | Output |
-|---|---|---|---|
-| Initial full scan | run `46026170202`, artifact `15211034220` | `ec0769d8c5888c01263db0be7d12b6c918ff221b` | 2,000,049 nodes; 49 caps |
-| Resume capped nodes | run `46028015821`, artifact `15213790905` | `9973cf4fa6af425d8bfe711e1f8ffa6234107c3c` | 4,000,065 nodes; 65 caps |
-| Final resume | run `46057416175`, artifact `15226808768` | `9973cf4fa6af425d8bfe711e1f8ffa6234107c3c` | 4,789,377 nodes; 24 opens; zero caps |
-
-The initial stage invokes `im-results/agent5-weighted-tnf-queue/scan-q0-coarse-full.cjs`; the two resume stages invoke `resume-q0-prefix.cjs` and consume only the prior retained artifact's capped nodes. The exact final artifact digest is `sha256:b1a28ba658b8501884244ba58d364c8116d06f972f19da35d36141235fd61647` (22,737,261 bytes; expires 2026-12-27 19:34:25Z). Its preceding artifacts have digests `sha256:495f15695c995abae907f700ffdd464da1b07e7fae8b14d8abff878b3ff401bf` and `sha256:addd6af998df99167bc45d684ef98112f4895c93e446e87c10fd239cc900372b`. Reproduction: run the initial full scan at the first pinned revision, then resume from each prior artifact at the pinned resume revision until the cap count is zero. The candidate is deterministic from the exact table and these scripts; no manually edited tree is required.
-
-The original parent assembly run `46179387917` checked out source revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8` and produced core artifact `15276936783` (`sha256:a743faa37c046f893ef1b091e4a5ccfac8280b93f38f2a403dfe3e8181df0ddf`, 44,173,598 bytes; expires 2026-12-28 19:08:42Z) plus the 52 successful shard artifacts. The final join must use this same source revision and compiler/object identities, not the current main HEAD.
-
-## Recovery workflow
-
-The existing `.github/workflows/agent5-raw11-q0-coarse-scan.yml` now has two modes:
-
-### `recover-shards`
-
-Dispatch with:
-
-- `parent_id=148`
-- `core_run=46179387917`
-- `revision=8aa64f70a33c32db7f795e9a438545bf8384e4c8`
-- `indices` = JSON array of missing shard IDs
-
-The job downloads the frozen core, compiles only the selected shards, and uses a 35-minute internal deadline. Whether compilation completes or times out, it then runs:
-
-```sh
-python tools/lean_compile_closure.py ROOTS... \
-  --manifest /tmp/coarse-recovery/manifest.json --manifest-only \
-  --allow-missing-objects --require-source-copy \
-  --artifact-dir /tmp/coarse-recovery ...
+```
+1RB1LC_1RC---_0LA0LD_------_------_------
 ```
 
-This retains only objects whose sources are copied exactly and whose project-import dependencies are all present. It then thins only the original core objects, leaving newly compiled objects in the recovery artifact. A timed-out job can therefore be resumed by setting `prior_recovery_run` and `prior_recovery_artifact`; the prior cut is merged with the original core before compilation, and its non-core objects are retained in the next artifact.
+at weighted bound **6164**. The deterministic candidate tree was completed in run `46057416175`: **4,789,377 nodes, 24 opens, zero caps**. The parent Cover is **not yet source accepted**.
 
-Each artifact is named `raw11-q0-sharded-recovery-148-SHARD` and contains `manifest.json`, `recovery-status.json`, and logs. Only `recovery-status.json.complete=true` artifacts are eligible for final joining.
+One important child cylinder is already closed: the F1-open table
 
-### `recover-batches` (preferred under runner interruptions)
+```
+1RB1LC_1RC0RE_0LA0LD_1LA0RF_1RB1RD_0RC---
+```
 
-The first whole-shard pilot demonstrated that runners can be shut down before a long compile reaches its post-compile export step. The preferred recovery mode now plans deterministic two-root batches from the frozen shard files. A plan job caches the original core, generated sources, and Lean 4.36.0-rc2 toolchain; each matrix job restores those exact inputs, compiles only two root modules with a 3-minute internal deadline, emits a dependency-closed manifest with `--manifest-only --allow-missing-objects`, thins core objects, records root coverage and the axiom-marker check, and uploads a separate artifact. The join accepts multiple batch artifacts per shard and verifies every expected root module is present before merging.
+has the original-source theorem `BB6.Agent5Q0148NeverCover.never_cover : Cover NeverHalts p`, accepted in Lean 4.36.0-rc2 source-closure CI [46178357131](https://github.com/FlareZ123/bb6/actions/runs/46178357131), artifact `15276228192`, with axioms `[propext, Classical.choice, Quot.sound]`. Its weighted adapter `Q0148WeightedCover` passed source-closure CI [46179174488](https://github.com/FlareZ123/bb6/actions/runs/46179174488) and is wired as an exact external region cut in the parent generator. This closes one child cylinder only; it does not close the seven-hole parent.
 
-Current all-missing-shards run: `46190374838`, covering `0,1,2,3,6,7,15,17,19,42,50,54`; planner emitted 68 batches. The first successful batch (shard 0, batch 4) compiled two root modules, reused 61 exact core modules, retained 63 dependency-closed objects, and uploaded artifact `15281625616` (3,013,259 bytes; SHA-256 `19bbceb69aa799cb07989d90dbdc342adb84c0185e308e7d8f85d8634db00c75`). Its axiom profile was `[propext, Classical.choice, Quot.sound]`; no forbidden axiom marker appeared.
+No q0-148 parent theorem artifact exists yet. No Raw11 or global Canonical37 residual has been consumed by this work, and no universal BB(6) upper bound follows.
 
-The earlier whole-shard pilot `46188349238` may still yield a partial cut. The single-shard retry `46188747675` was interrupted by runner shutdown after compiling 11 modules and produced no artifact. An initial batch test `46190058505` compiled roots but its manifest step used an unsupported `--require-source-copy` flag; its artifacts are superseded by the corrected run `46190374838`.
+## Frozen source and artifacts
 
-### `recover-join`
+- **Parent proof-source revision:** `8aa64f70a33c32db7f795e9a438545bf8384e4c8`.
+- **Candidate generation run:** `46057416175`; generation revision `9973cf4fa6af425d8bfe711e1f8ffa6234107c3c`; artifact `15226808768`.
+- Candidate artifact digest: `sha256:b1a28ba658b8501884244ba58d364c8116d06f972f19da35d36141235fd61647` (22,737,261 bytes). The initial and first resume artifacts have digests `sha256:495f15695c995abae907f700ffdd464da1b07e7fae8b14d8abff878b3ff401bf` and `sha256:addd6af998df99167bc45d684ef98112f4895c93e446e87c10fd239cc900372b`.
+- **Original sharded core run:** `46179387917`; core artifact `raw11-q0-sharded-core-148`, artifact `15276936783`, 44,173,598 bytes, SHA-256 `a743faa37c046f893ef1b091e4a5ccfac8280b93f38f2a403dfe3e8181df0ddf`.
+- The original producer supplied **52 of 64** shard artifacts. Missing shard IDs were `0,1,2,3,6,7,15,17,19,42,50,54`.
+- Prepared source artifact for recovery: `raw11-q0-prepared-148-B6164-R0` (from the original core run).
 
-Dispatch with:
+All recovery and join jobs must use the exact proof-source revision above and the original core/candidate artifacts. Do not substitute current `main` for the frozen proof revision.
+
+## Recovery history and exact remaining roots
+
+The first whole-shard pilot `46188349238` was cancelled. Initial batch test `46190058505` is superseded: its manifest step used an unsupported CLI flag. Neither should be treated as a parent proof.
+
+The corrected all-missing-shards batch run `46190374838` planned 68 batches across the 12 missing shards; 62 jobs succeeded, five failed, and one had another non-success status. Its first successful shard-0/batch-4 artifact was `15281625616` (3,013,259 bytes; SHA-256 `19bbceb69aa799cb07989d90dbdc342adb84c0185e308e7d8f85d8634db00c75`), containing two roots, 61 reused core modules, and 63 dependency-closed objects. The first join, run `46192831612`, failed at coverage validation before compiling the parent: it reported exactly 20 missing root modules.
+
+Agent36's targeted run `46234663330` produced six successful root artifacts:
+
+| Shard / batch | Root | Artifact |
+|---|---|---:|
+| 0 / 0 | `Agent5Q0Coarse148Sub_root_2_r_17_r_23` | 15300076341 |
+| 1 / 0 | `Agent5Q0Coarse148Sub_root_18_r_10_r_1` | 15299890840 |
+| 2 / 0 | `Agent5Q0Coarse148Sub_root_2_r_17_r_21` | 15300645111 |
+| 2 / 1 | `Agent5Q0Coarse148Sub_root_2_r_18_r_17` | 15299922585 |
+| 3 / 0 | `Agent5Q0Coarse148Sub_root_19_r_1_r_14` | 15299309031 |
+| 6 / 0 | `Agent5Q0Coarse148Sub_root_17_r_22_r_6` | 15299975134 |
+
+Agent5's run `46235938083` independently attempted the same 20-root set. It produced 12 successful recovery artifacts; seven root jobs failed and one was cancelled. Targeted failed-job logs show runner shutdown / exit 143 during Lean compilation, not a Lean proof counterexample. Five of Agent36's six artifacts duplicate roots successfully compiled by run `46235938083`; shard-2/batch-0 is the additional unique root supplied by Agent36.
+
+The 13 covered roots are:
+
+- shard 0: `Agent5Q0Coarse148Sub_root_2_r_17_r_23`
+- shard 1: `Agent5Q0Coarse148Sub_root_18_r_10_r_1`
+- shard 2: `Agent5Q0Coarse148Sub_root_2_r_17_r_21`, `Agent5Q0Coarse148Sub_root_2_r_18_r_17`
+- shard 3: `Agent5Q0Coarse148Sub_root_19_r_1_r_14`
+- shard 6: `Agent5Q0Coarse148Sub_root_17_r_22_r_6`
+- shard 7: `Agent5Q0Coarse148Sub_root_18_r_0_r_1`
+- shard 15: `Agent5Q0Coarse148Sub_root_19_r_4_r_18`
+- shard 17: `Agent5Q0Coarse148Sub_root_2_r_17_r_19`
+- shard 19: `Agent5Q0Coarse148Sub_root_17_r_5_r_23`
+- shard 42: `Agent5Q0Coarse148Sub_root_17_r_20_r_1`
+- shard 50: `Agent5Q0Coarse148Sub_root_18_r_21_r_7`
+- shard 54: `Agent5Q0Coarse148Sub_root_16_r_21_r_1`
+
+Exactly seven roots remain after those recovery artifacts:
+
+| Shard | Root module |
+|---:|---|
+| 6 | `Agent5Q0Coarse148Sub_root_18_r_1_r_1` |
+| 15 | `Agent5Q0Coarse148Sub_root_18_r_7_r_17` |
+| 17 | `Agent5Q0Coarse148Sub_root_2_r_5_r_18` |
+| 19 | `Agent5Q0Coarse148Sub_root_18_r_22_r_4` |
+| 42 | `Agent5Q0Coarse148Sub_root_16_r_22_r_4` |
+| 50 | `Agent5Q0Coarse148Sub_root_18_r_22_r_10` |
+| 54 | `Agent5Q0Coarse148Sub_root_16_r_6_r_3` |
+
+## Current targeted split recovery
+
+Run **`46251012236`** was dispatched at 10:10:42Z for exactly the seven roots above. At the last Actions check (10:13:44Z) it was queued; it has not yet produced a parent artifact.
+
+The dispatch uses the existing manual workflow `.github/workflows/agent5-raw11-q0-coarse-scan.yml` with:
+
+- `mode=recover-batches`, `parent_id=148`
+- `core_run=46179387917`, `generation_run=46057416175`
+- `revision=8aa64f70a33c32db7f795e9a438545bf8384e4c8`
+- `prepared_artifact=raw11-q0-prepared-148-B6164-R0`
+- `indices=[6,15,17,19,42,50,54]`
+- `batch_size=1`, `compile_timeout=90`
+- `root_filter` and `split_roots` equal to the seven exact module names above
+- `split_revision=d37a5f5480002d981c22ee520679102f84482882`
+
+The split overlay re-expresses oversized frozen terminal proof modules using `split_frozen.py` and `Agent5CoarseRowPartition.lean` from the exact split-tool revision. The q0-151 run `46248357940` exercised this same split mechanism; its 90-second cut produced dependency-closed partial artifacts with `compile_rc=124` and `complete=false`. That is a resumable compile cut, not a completed root theorem.
+
+If a q0-148 root is incomplete, resume it with a separate `recover-batches` dispatch using that exact artifact as `prior_recovery_run` / `prior_recovery_artifact`. The workflow accepts one prior artifact per dispatch, so resume only the affected root in each follow-up. Preserve the same frozen proof revision and split revision.
+
+## Join contract
+
+Use the existing `recover-join` mode; do not create another workflow. The final join must include recovery runs:
+
+```json
+[46190374838, 46234663330, 46235938083, 46251012236]
+```
+
+Add any follow-up recovery run IDs that supply resumed roots. Set:
 
 - `parent_id=148`
 - `core_run=46179387917`
 - `generation_run=46057416175`
-- `recovery_runs` = JSON array of run IDs containing complete recovery artifacts
-- the same pinned `revision`
+- `revision=8aa64f70a33c32db7f795e9a438545bf8384e4c8`
+- `split_roots` to the same seven names above
+- `split_revision=d37a5f5480002d981c22ee520679102f84482882`
 
-It downloads the original 52 shard artifacts and the recovery artifacts, requires a disjoint exact cover of shard IDs 0 through 63, merges them with the original core, and compiles the original-source parent theorem. On success it uploads the expected artifact `raw11-coarse-cover-148` for the existing downstream 148→147 consumer.
+The `recover-join-prepare` job downloads all listed recovery runs, recreates the same split overlay, verifies the frozen proof revision, checks every expected root name is present in a dependency-closed manifest, rejects a forbidden axiom marker, and merges the original 52 shard artifacts with the recovery cuts. A `recovery-status.complete=false` artifact can still contain useful compiled dependencies; root coverage is determined from the actual module names in its manifest, not the status flag alone. The join must not be attempted until all seven root modules are present.
 
-## Pilot
+The subsequent `recover-join` job compiles the exact original-source parent theorem from the merged union and uploads `raw11-coarse-cover-148`. It rejects `sorryAx` and `native_decide` and prints the theorem's transitive axiom profile. Inspect that profile explicitly; the join script itself does not enforce an exact allowed-axiom list. The existing downstream consumer performs its own strict source/membership/census/axiom checks.
 
-Run `46188349238` was dispatched on shard 0 only to exercise the new recovery path on one of the two long-cancelled shards. Do not dispatch the other 11 until this pilot has produced a valid artifact and its status has been inspected.
+## Downstream Raw11 consumption
 
-## Exact downstream 148→147 consumption
+Do not dispatch a q0-148 consumer until the complete parent artifact `raw11-coarse-cover-148` exists and its theorem/axiom profile is accepted.
 
-Once `recover-join` publishes `raw11-coarse-cover-148`, consume it through the existing `.github/workflows/agent44-raw11-q0148-after148.yml` (do not create a parallel consumer). Its q0148 dispatch inputs are:
+The existing `.github/workflows/agent44-raw11-q0148-after148.yml` is the shared manual consumer; do not create a parallel workflow. The older `q0148` target consumes the parent from the 148-entry predecessor. The existing `q0148-after-extra66` target consumes it from the 146-entry remainder. If the separate six-parent 146→140 successor is accepted first, q0-148 must instead be rebased on that exact 140-entry remainder to prove 140→139; do not combine the older 146→145 target with the six-parent batch. Exact table identity, unique membership, the kernel census, and standard transitive axioms remain mandatory.
 
-- `target=q0148`
-- `raw11_148_run=46164340074` (accepted Raw11 299→148 artifact `agent44-raw11-exact-299-to-148-extra132-extra140`, artifact 15271268459, SHA-256 `9f341f8db7d6c09181db414bf203fa3fb47eafbbaf4c8c50d9e9f57b587dc9f7`)
-- `extra132_run=46163290235` (artifact `parent-complete-132-repaired`, artifact 15271066058, SHA-256 `5392f9ae5d5177ff6fb0d3fb0aa1ae325f9225ca17042ed741160038a02d9372`)
-- `extra140_run=46157091467` (artifact `parent-complete-140-repaired`, artifact 15268500784, SHA-256 `a4098e5860e17ba27d18109fe553d0426a40196e95f09f8b64acd0402f42527f`)
-- `q0148_run` = the successful `recover-join` workflow run ID that publishes `raw11-coarse-cover-148`
+## Local compiler preflight
 
-The consumer's success artifact is `agent44-raw11-exact-299-to-147-q0148`. It kernel-checks `Raw11Q0148After148.lean`, including the exact q0148 Cover and `raw11_cover_from_147`. This is the next required proof edge after the parent artifact; a parent artifact alone is not the 148→147 consumption result.
+The local Lean bootstrap was attempted once with the supplied split archive parts using the repository-prescribed command:
 
-## Current mathematical status
+```bash
+mkdir -p /tmp/lean
+cat /mnt/data/lean-4.36.0-rc2-linux.zip.{001,002} > /tmp/lean.zip
+unzip -q /tmp/lean.zip -d /tmp/lean
+tar --zstd -xf /tmp/lean/lean-4.36.0-rc2-linux.tar.zst -C /tmp/lean
+export PATH="/tmp/lean/lean-4.36.0-rc2-linux/bin:$PATH"
+lean --version
+```
 
-The one-hole q0-148 source Cover remains accepted independently. The seven-hole parent Cover is not yet established: the original 64-shard producer did not produce a complete shard set, and no final parent theorem artifact exists. The recovery workflow is an infrastructure step toward closing this proof obligation, not itself evidence that the parent is closed.
+The `container.exec` call returned `system_error: ClientError` before any stdout, file sizes, or Lean version were produced. This is a tool-boundary failure, not evidence that the ZIP parts or Lean archive are corrupt. Do not repeat the identical bootstrap in this invocation; use the pinned manual CI path for source compilation.
+
+## Current status
+
+The seven-hole parent Cover remains **unaccepted**. Run `46251012236` is the targeted split recovery; no parent artifact or Raw11/Canonical37 decrement is yet established. The one-hole F1-open child theorem remains accepted independently. BB(6) remains unresolved.
