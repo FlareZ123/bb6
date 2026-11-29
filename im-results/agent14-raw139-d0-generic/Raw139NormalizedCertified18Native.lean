@@ -105,12 +105,12 @@ theorem native_eighteen_to_B (B : Nat) (hb : 187672026 ≤ B)
   rw [sourceAcceptedEighteen_decompose]
   intro q hq
   simp only [List.mem_append] at hq
-  rcases hq with h11 | hrest
-  · exact native_eleven_to_B B hb hSix hRF hRA hLB hLD hZeroRC q h11
-  · rcases hrest with h2 | h5
-    · exact native_extra_two_to_B B hb hOneLC hF1ZeroLD q h2
-    · exact native_post_twelve_five_to_B B hb
-        hOneLF hC1ZeroLA hC1ZeroLC hOneLA hE0ZeroLC q h5
+  rcases hq with hElevenOrTwo | hFive
+  · rcases hElevenOrTwo with hEleven | hTwo
+    · exact native_eleven_to_B B hb hSix hRF hRA hLB hLD hZeroRC q hEleven
+    · exact native_extra_two_to_B B hb hOneLC hF1ZeroLD q hTwo
+  · exact native_post_twelve_five_to_B B hb
+      hOneLF hC1ZeroLA hC1ZeroLC hOneLA hE0ZeroLC q hFive
 
 /-- Exact Raw139 p0 reduction with all eighteen accepted parent cylinders
     wired at their native bounds.  Only 49 normalized residual Covers and the
