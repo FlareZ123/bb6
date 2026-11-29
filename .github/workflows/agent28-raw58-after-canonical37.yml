@@ -1,6 +1,6 @@
 name: Agent28 Raw58 Canonical37 to Canonical36 consumer
 
-on:
+'on':
   workflow_dispatch:
     inputs:
       canonical37_run_id:
