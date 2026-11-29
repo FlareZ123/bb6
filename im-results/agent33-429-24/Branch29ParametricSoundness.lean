@@ -447,6 +447,7 @@ theorem efChild_at (g : Affine) (q : Nat)
             by rw [div_mul_of_mod_zero _ _ _ hDA4]
   constructor
   · unfold uAt dAt efChild
+    simp only [Nat.add_mul]
     rw [hsumDiv8]
     omega
   · unfold dAt efChild
@@ -483,6 +484,7 @@ theorem sfChild_at (g : Affine) (q : Nat)
   have hDBge : 1 ≤ g.dB/4 := by omega
   constructor
   · unfold uAt dAt sfChild
+    simp only [Nat.add_mul]
     rw [hsumDiv8]
     omega
   · unfold dAt sfChild
