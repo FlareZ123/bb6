@@ -772,6 +772,8 @@
     "native_late_state": true
   },
   "raw17_0lc_0rd_0re": {
+    "closed_cut_chunk_nodes": 500,
+    "closed_cut_group_nodes": 1500,
     "table": "1RB---1RC0LC1LB0RD0RE---------------",
     "cut": 5,
     "holes": 6,
