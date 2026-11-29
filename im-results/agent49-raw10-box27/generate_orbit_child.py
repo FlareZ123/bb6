@@ -1,7 +1,7 @@
 """Untrusted discovery/emission for exact E/F-quotiented six-hole certificates."""
 from pathlib import Path
 from collections import Counter,defaultdict,deque
-import sys
+import sys,json
 from generate_slice import simulate,cert,boolean
 ROOT=[8,-1,11,-1,13,13,-1,-1,-1,-1,-1,-1]
 
@@ -122,12 +122,16 @@ def ef_conjugate(row):
 KNOWN_ROWS=tuple(x for row in (*COUNTER_ROWS,HARD,*SWEEP_ROWS) for x in (row,ef_conjugate(row)))
 KNOWN_INDEX={row:i for i,row in enumerate(KNOWN_ROWS)}
 
-def discover(d,s,v,dynamic_out=None):
-    root=ROOT.copy();root[6]=d;root[s]=v
+def initial_known_rows(d,v):
     known=KNOWN_ROWS
     if (d,v)==(12,17):
         from generate_sweep_bank import ROWS
         known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
+    return known
+
+def discover(d,s,v,dynamic_out=None):
+    root=ROOT.copy();root[6]=d;root[s]=v
+    known=initial_known_rows(d,v)
     known_index_by_row={row:i for i,row in enumerate(known)}
     stats=Counter();maxhalt=0
     dynamic_proofs=[]
@@ -172,16 +176,19 @@ def discover(d,s,v,dynamic_out=None):
     t=visit(root,1);assert sum(stats[k] for k in ('halt_mass','cycle_mass','last_mass','far_mass','known_mass'))==25**6
     if dynamic_out is not None:
         from dynamic_sweep_bank import write_bank
-        write_bank(f'Box27Orbit{d:02d}V{v:02d}',dynamic_proofs,dynamic_out)
+        prefix=f'Box27Orbit{d:02d}V{v:02d}'
+        write_bank(prefix,dynamic_proofs,dynamic_out)
+        # Persist the exact discovery index order, including fixed and synthesized rows.
+        (Path(dynamic_out)/(prefix+'KnownRows.json')).write_text(
+            json.dumps([*known,*(row for row,_ in dynamic_proofs)],separators=(',',':'))+'\n')
     print(d,s,v,dict(stats),'max live halt',maxhalt,flush=True);return t,max(255,maxhalt+6)
 
 def emit(d,s,v,tree,B,out,limit=251,partlimit=600,dynamic=False):
     prefix=f'Box27Orbit{d:02d}V{v:02d}';ns=f'BB6.Agent49.{prefix}';out=Path(out);out.mkdir(parents=True,exist_ok=True)
     head=f'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace {ns}\nopen BB6Coverage BB6.Agent13BlankDelay\nopen BB6.Agent49.Box27Slice (Good split_good)\nopen BB6.Agent49.Box27OrbitTree (Tree audit audit_sound split_ef_good representative)\nopen BB6.Agent13.Box17 (decode slot)\n'
     def size(t):return 1+sum(size(c) for c in t[2]) if t[0] in ('branch','orbit') else 1
-    # The proof-bearing Array.map/append bank does not reduce under the default
-    # decide tactic's transparency. Only certificate-dependent subtrees need
-    # the trusted Lean kernel evaluator; keep ordinary finite checks unchanged.
+    # Ordinary decide can reduce literal rows, but not an opaque proof-bearing
+    # Array.map/append. The kernel checks the ordered bank equality once in Core.
     def uses_known(t):
         return t[0]=='known' or (t[0] in ('branch','orbit') and any(uses_known(c) for c in t[2]))
     def term(t):
@@ -203,6 +210,22 @@ theorem knownGood (i : Nat) (q : PartialMachine)
     elif dynamic:
         imports=imports.replace('Box27ReturnBank',prefix+'Bank')
         known=known.replace('Box27ReturnBank',prefix+'Bank')
+    if uses_known(tree):
+        bank_module='Box27D12V17Bank' if (d,v)==(12,17) else prefix+'Bank' if dynamic else 'Box27ReturnBank'
+        bank_ns='BB6.Agent49.'+bank_module
+        rows=json.loads((out/(prefix+'KnownRows.json')).read_text()) if dynamic else initial_known_rows(d,v)
+        assert all(len(row)==12 and all(-1<=x<=24 for x in row) for row in rows)
+        literal='#[\n  '+',\n  '.join(
+            'BB6.Agent49.Box27LiteralBank.literalRow ['+
+            ', '.join('none' if x<0 else f'some {x}' for x in row)+']' for row in rows)+'\n]'
+        imports+='import Box27LiteralBank\n'
+        known=f'''def proofBank : Array PartialMachine := {bank_ns}.known {B}
+def known : Array PartialMachine := {literal}
+theorem bankChecked : BB6.Agent49.Box27LiteralBank.check proofBank known = true := by decide +kernel
+theorem knownGood (i : Nat) (q : PartialMachine) (h : known[i]? = some q) : Good {B} q :=
+  BB6.Agent49.Box27LiteralBank.checked_good {B} proofBank known ({bank_ns}.knownGood {B}) bankChecked i q h
+#print axioms knownGood
+'''
     (out/(core+'.lean')).write_text(imports+head+f'def base : PartialMachine := refine (BB6.Agent49.Box27EarlyTerminal.base {d}) (slot {s}) (decode {v})\n'+known+f'end {ns}\n')
     parts=[];buf=[];count=0;serial=0;joins=[]
     def flush():
@@ -215,8 +238,7 @@ theorem knownGood (i : Nat) (q : PartialMachine)
         i=serial;serial+=1;n=f'g{i}';z=size(t)
         if z<=limit:
             if count+z>partlimit:flush()
-            tactic='decide +kernel' if uses_known(t) else 'decide'
-            buf.append(f'def p{i} : PartialMachine := {p}\ndef t{i} : Tree := {term(t)}\ntheorem c{i} : audit {B} known 6 p{i} t{i} = true := by {tactic}\ntheorem {n} : Good {B} p{i} := audit_sound {B} known knownGood 6 p{i} t{i} c{i}\n');count+=z;return n
+            buf.append(f'def p{i} : PartialMachine := {p}\ndef t{i} : Tree := {term(t)}\ntheorem c{i} : audit {B} known 6 p{i} t{i} = true := by decide\ntheorem {n} : Good {B} p{i} := audit_sound {B} known knownGood 6 p{i} t{i} c{i}\n');count+=z;return n
         tag,sl,k=t;names=[go(c,f'(refine {p} (slot {sl}) (decode {j}))') for j,c in enumerate(k)];orbit=tag=='orbit'
         intro=f'  apply split_ef_good {B} {p} {sl} (by decide)\n  intro v hr\n  have hle : v.val ≤ 20 := of_decide_eq_true hr\n' if orbit else f'  apply split_good {B} {p} {sl}\n  intro v\n'
         joins.append(f'theorem {n} : Good {B} {p} := by\n'+intro+'  have hv : '+' ∨ '.join(f'v = {j}' for j in range(len(k)))+' := by omega\n  rcases hv with '+'|'.join(['rfl']*len(k))+'\n'+''.join('  · exact '+x+'\n' for x in names));return n
