@@ -91,6 +91,14 @@ theorem parent_path : FirstHolePath parent 4 := by
   have h := pathOK_sound root 2 route FirstHolePath.root (by decide)
   exact h
 theorem parent_root : parent initialSlot = some (some ⟨true,true,1⟩) := by decide
+theorem parent_table : tableOK parent (fun s => match s.1.val,s.2 with
+  | 0,false => some (some ⟨true,true,1⟩)
+  | 1,false => some (some ⟨true,true,2⟩)
+  | 2,false => some (some ⟨false,true,3⟩)
+  | 2,true => some (some ⟨true,false,1⟩)
+  | 3,false => some (some ⟨true,false,3⟩)
+  | 3,true => some (some ⟨false,false,2⟩)
+  | _,_ => none) = true := by decide
 theorem parent_nohalt : weightedTNFNoAssignedHalt parent :=
   pathEnd_nohalt root 2 route firstOneCylinder_no_assigned_halt
 theorem parent_support : TNFSupport parent 4 := by
@@ -136,6 +144,11 @@ emit(out,[root],f"""noncomputable def certificate : WeightedTNFCertificate {B} p
   certifiedCanonical {B} parent 4 {tn} parent_root parent_nohalt parent_support (by decide) {hn}
 theorem all_completions : ∀ m, compatible parent m → WeightedBound {B} m := certificate.sound
 theorem cover : Cover (WeightedBound {B}) parent := certificate.toCover
+#check parent
+#check parent_table
+#check all_completions
+#check cover
+#print axioms parent_table
 #print axioms all_completions
 #print axioms cover
 """)
