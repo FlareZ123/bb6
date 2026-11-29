@@ -19,6 +19,10 @@ cd "$ROOT"
 for name in Raw132Base Raw132FirstCut Raw132RF; do
   lean -o "$WORK/$name.olean" "$name.lean"
 done
+# Allow the full RFLE join to reuse this exact restored context without another scan.
+if [[ "${1:-}" == "prepare-only" ]]; then
+  exit 0
+fi
 # Exact literal table check for LC, and direct generated cover audit for LF.
 lean -o "$WORK/Raw132RFLC.olean" Raw132RFLC.lean 2>&1 | tee "$WORK/lc-audit.log"
 lean -o "$WORK/Raw132RFLELF.olean" Raw132RFLELF.lean 2>&1 | tee "$WORK/lf-audit.log"
