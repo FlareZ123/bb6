@@ -125,12 +125,7 @@ theorem group${n}_checked : checkSlice roster302 row302 ${j} rows${n} = true := 
 end F368.Grammar.RunPacked
 `;
   }
-  let proof="";
-  for(let i=0;i<names.length;i++){
-    const n=names[i],offset=i*16;
-    proof+=`  change (checkSlice roster302 row302 ${offset} rows${n} && checkChunks roster302 row302 (${offset}+rows${n}.length) [${names.slice(i+1).map(x=>"rows"+x).join(",")}]) = true\n  rw [group${n}_checked]\n  simp only [Bool.true_and]\n`;
-  }
-  // Last simplification closes the empty checkChunks by definitional equality.
+  const proof=names.reduceRight((tail,n)=>`checkChunks_cons group${n}_checked (${tail})`,"rfl");
   files["F368Packed302.lean"]=`${names.map(n=>`import F368Packed302Group${n}`).join("\n")}
 namespace F368.Grammar.RunPacked
 open F368.IndexedRows
@@ -139,8 +134,8 @@ set_option maxHeartbeats 0
 
 def chunks302 : List (List Nat) := [${names.map(x=>"rows"+x).join(",")}]
 
-theorem chunks302_checked : checkChunks roster302 row302 0 chunks302 = true := by
-${proof}  rfl
+theorem chunks302_checked : checkChunks roster302 row302 0 chunks302 = true :=
+  ${proof}
 
 theorem chunks302_size : roster302.size = chunks302.flatten.length := by decide +kernel
 

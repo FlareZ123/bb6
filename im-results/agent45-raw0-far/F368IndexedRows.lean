@@ -49,6 +49,13 @@ def checkChunks (a : Array S) (row : S → Nat → Bool) : Nat → List (List Na
   | _,[] => true
   | i,c::cs => checkSlice a row i c && checkChunks a row (i+c.length) cs
 
+theorem checkChunks_cons {a : Array S} {row : S → Nat → Bool}
+    {i : Nat} {c : List Nat} {cs : List (List Nat)}
+    (h1 : checkSlice a row i c = true)
+    (h2 : checkChunks a row (i+c.length) cs = true) :
+    checkChunks a row i (c::cs) = true := by
+  simp [checkChunks,h1,h2]
+
 theorem checkChunks_flatten (a : Array S) (row : S → Nat → Bool)
     (cs : List (List Nat)) (i : Nat) :
     checkChunks a row i cs = checkSlice a row i cs.flatten := by
