@@ -25,24 +25,39 @@ def run(*args):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[13,15,16,17],default=16)
+    ap.add_argument('--branch',type=int,choices=[13,14,15,16,17],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={13:(402,26785,1040,1006,7,6,21),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
     leaves=json.loads(P(stem+'.json').read_text())
     recipe={tuple(t):w for t,w in json.loads((HERE/(stem+'-witnesses.json')).read_text())}
+    if b==14:
+        replacements={
+          (8,21,11,14,17,13,11,1,4,20,25,10):['far',2,2,1,2,False],
+          (8,21,11,14,17,13,11,1,4,20,25,4):['far',2,2,1,2,False],
+          (8,6,11,14,17,13,11,24,4,13,18,25):['far',3,2,2,3,False],
+        }
+        assert {t for t,w in recipe.items() if w[0]=='ngramx'}==replacements.keys()
+        recipe.update(replacements)
+        residual=json.loads((HERE/'e4b14-unresolved.json').read_text())
+        assert len(residual)==24 and all(t.count(25)==1 for t in residual)
+        assert not (set(map(tuple,residual)) & recipe.keys())
+        recipe.update((tuple(t),['sweep']) for t in residual)
+        if args.compile:
+            run('lean','-j1','-o','E4B14Sweep.olean','E4B14Sweep.lean')
+            run('lean','-j1','-o','E4B14MultiSweep.olean','E4B14MultiSweep.lean')
     opened={tuple(t) for t,w in leaves if w[0]=='open'}
     assert len(leaves)==nleaf and len(recipe)==nopen
     assert opened==recipe.keys(), (len(opened),len(opened-recipe.keys()),len(recipe.keys()-opened))
     counts=Counter(w[0] for w in recipe.values())
-    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar},counts
+    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':24} if b==14 else {})},counts
     wide=load('e4wide',P('e2-wide.py'))
     solved=[];left=[]
     for t,w in leaves:
@@ -63,8 +78,14 @@ def main():
             s=s.replace('import GenericSparseBlock\nimport FARBi',imports).replace('open BB6.GenericBlock',f'open BB6.Agent48Sparse{k}').replace(f'ActiveData {k-1} ','ActiveData ')
             P(name+'.lean').write_text(s)
             print(name,d,n,len(s),flush=True)
+        elif w[0]=='sweep':
+            assert b==14
+            solved.append((t,['external']))
         else:
             if w[0]=='ray': w[1]=bool(w[1])
+            if w[0]=='last' and len(w)==3:
+                assert t[w[1]]==25 and t.count(25)==1
+                w=['last',w[2]]
             solved.append((t,w))
     assert len(left)==nfar and len(solved)==nopen-nfar
     P(stem+'-solve.json').write_text(json.dumps({'solved':solved,'left':left},separators=(',',':')))
@@ -85,6 +106,11 @@ def main():
         src=src.replace(old,new)
     P('emit_e4.py').write_text(src)
     run(sys.executable,'emit_e4.py',b)
+    if b==14:
+        ep=P(prefix+'External.lean')
+        body=ep.read_text().replace('import Box11Join\n','import Box11Join\nimport E4B14MultiSweep\n',1)
+        line=next(x for x in body.splitlines() if x.startswith('def rows : List NeverRow := ['))
+        ep.write_text(body.replace(line,line+' ++ BB6.Agent48E4B14MultiSweep.bank'))
     pack=P('pack-e2.py').read_text()
     assert 'E2B' in pack
     P('pack-e4.py').write_text(pack.replace('E2B','E4B'))
