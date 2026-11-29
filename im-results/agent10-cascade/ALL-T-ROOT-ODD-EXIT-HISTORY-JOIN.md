@@ -133,7 +133,7 @@ and (P=8p+K+(5-D)/2), every even-parent fatal candidate must satisfy
 }
 \tag{7}
 \]
-Thus, once the entry parent is known to be even, the generic ([6p+1,8p-1]) source band can be replaced by this narrow (K,m)-dependent interval. The child value (x=3(3/2)^tP) must then intersect the direct or one-even-exit fatal equation. This remains valid for every (t\ge0). The interval width is exactly \((K+1)/2^{m+1}\). Hence, whenever \(2^{m+1}>K+1\), it contains at most one integer \(P\); for fixed \((K,m)\), the even-parent source parameter is then unique if it exists, Equivalently, \(D_0=2^mD\) with \(D\) odd forces \(D_0\equiv2^m\pmod{2^{m+1}}\); since the admissible \(D_0\)-interval has width \(K+1\), this congruence gives at most one possible entry deficit whenever \(2^{m+1}>K+1\). and its 2-adic valuation fixes \(t\).
+Thus, once the entry parent is known to be even, the generic ([6p+1,8p-1]) source band can be replaced by this narrow (K,m)-dependent interval. The child value (x=3(3/2)^tP) must then intersect the direct or one-even-exit fatal equation. This remains valid for every (t\ge0). The interval width is exactly \((K+1)/2^{m+1}\). Hence, whenever \(2^{m+1}>K+1\), it contains at most one integer \(P\); for fixed \((K,m)\), the even-parent source parameter is then unique if it exists, and its 2-adic valuation fixes \(t\). Equivalently, \(D_0=2^mD\) with \(D\) odd forces \(D_0\equiv2^m\pmod{2^{m+1}}\); since the admissible \(D_0\)-interval has width \(K+1\), this congruence gives at most one possible entry deficit whenever \(2^{m+1}>K+1\).
 
 If (m_0\ge0) same-level even resets precede the final even exit at level (K-1), the actual level-((K-1)) entry deficit must equal (2^{m_0+1}r_0). In particular it lies in
 [
