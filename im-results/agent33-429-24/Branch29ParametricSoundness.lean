@@ -416,17 +416,17 @@ theorem sfChild_at (g : Affine) (q : Nat)
     calc
       (g.dA*q+g.dB+20)/8
           = (g.dA*q)/8+(g.dB+20)/8 :=
-            div_add_of_mod_zero _ _ _ hDAq8 hDBplus20
+            div_add_of_mod_zero _ _ _ (by decide) hDAq8 hDBplus20
       _ = (g.dA/8)*q+(g.dB+20)/8 :=
-            by rw [div_mul_of_mod_zero _ _ _ hDA8]
+            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA8]
   have hsumDiv4 :
       (g.dA*q+g.dB)/4 = (g.dA/4)*q+g.dB/4 := by
     calc
       (g.dA*q+g.dB)/4
           = (g.dA*q)/4+g.dB/4 :=
-            div_add_of_mod_zero _ _ _ hDAq4 hDB4
+            div_add_of_mod_zero _ _ _ (by decide) hDAq4 hDB4
       _ = (g.dA/4)*q+g.dB/4 :=
-            by rw [div_mul_of_mod_zero _ _ _ hDA4]
+            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA4]
   have hDBge : 1 ≤ g.dB/4 := by omega
   constructor
   · unfold uAt dAt sfChild
