@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins, f1_onele]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1402,5 +1402,69 @@ jobs:
             /tmp/a34-f344-parent/f0data/
             /tmp/a34-f344-parent/tools/discover
             /tmp/a34-f344-parent/tools/ngram
+          retention-days: 60
+          if-no-files-found: warn
+
+  f1_onele:
+    if: inputs.target == 'f1_onele'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiparent-raw133-cut-certified
+          path: /tmp/a50-onele/inputs/raw133
+          run-id: '46228796517'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: standalone-lean-source-closure
+          path: /tmp/a50-onele/inputs/rfle
+          run-id: '46250634204'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate pinned source certificates
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-onele
+          d=im-results/agent50-f344-f1-onele
+          mkdir -p "$root/tools"
+          tool_script="$(find "$root/inputs/rfle" -name emit_packed132.py -type f -print -quit)"
+          test -n "$tool_script"
+          cp -a "$(dirname "$tool_script")/." "$root/tools/"
+          chmod +x "$root/tools/discover" "$root/tools/ngram"
+          python "$d/build.py" "$root/generated" "$root/data" "$root/tools"
+      - name: Compile source closure and audit full sibling bound
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-onele
+          d=im-results/agent50-f344-f1-onele
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 \
+            --source-root "$root/inputs/raw133" --source-root "$root/generated" \
+            --manifest "$root/manifest.json" --label f344-f1-onele \
+            --theorem BB6.Agent50F344F1.F1OneLE.closed \
+            --parent-table '1RB0RC_0LA---_1LD---_1LE---_1RF---_---1LE' --weighted-bound 7014 \
+            --artifact-name f344-f1-onele --provenance-input "$d/build.py" --provenance-input "$d/emit.py" \
+            --provenance-input "$root/data/1LE.tsv" --provenance-input "$root/data/ngram.tsv" \
+            --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
+            --provenance-input "$root/tools/ngram" "$root/generated/F1OneLE.lean" 2>&1 | tee "$root/audit.log"
+          for t in F1OneLE.closed OneLE414.never OneLE432.never; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-f1-onele
+          path: |
+            /tmp/a50-onele/manifest.json
+            /tmp/a50-onele/audit.log
+            /tmp/a50-onele/compiled/
+            /tmp/a50-onele/data/
           retention-days: 60
           if-no-files-found: warn
