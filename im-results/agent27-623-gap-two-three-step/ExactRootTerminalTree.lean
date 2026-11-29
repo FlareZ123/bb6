@@ -124,7 +124,7 @@ theorem target_halt_implies_exact_tree (hh : BusyBeaver.IsHalt target) :
   have hsumP : px+py=max px py+min px py := by
     rcases le_total px py with hxy | hyx
     · simp only [Nat.max_eq_right hxy,Nat.min_eq_left hxy]; omega
-    · simp only [Nat.max_eq_left hyx,Nat.min_eq_right hyx]; omega
+    · simp only [Nat.max_eq_left hyx,Nat.min_eq_right hyx]
   have hscale := scale_growth n (by omega)
   have hpow : 3^(n+3)=27*3^n := by rw [Nat.pow_add]; omega
   have hpMass : px+py<3^(n+3) := by omega
@@ -135,10 +135,12 @@ theorem target_halt_implies_exact_tree (hh : BusyBeaver.IsHalt target) :
     simpa [run,hp] using hstepP
   have heX := run_preserves_even (tp+1) x y hxRun
   have heA := next_preserves_even x y a d heX hstepX
-  have hxMass := even_step_mass_upper (n+3) px py x y (by omega)
-    hpMass heP hstepP
-  have haMass := even_step_mass_upper (n+5) x y a d (by omega)
-    hxMass heX hstepX
+  have hxMass : x+y<3^(n+5) := by
+    simpa only [show n+3+2=n+5 by omega] using
+      even_step_mass_upper (n+3) px py x y (by omega) hpMass heP hstepP
+  have haMass : a+d<3^(n+7) := by
+    simpa only [show n+5+2=n+7 by omega] using
+      even_step_mass_upper (n+5) x y a d (by omega) hxMass heX hstepX
   have hylower := even_step_second_lower px py x y heP hstepP
   obtain ⟨hx,hodd,heven,_⟩ :=
     blank_root_two_step_terminal_parent_corridor (tp+1) x y a d
@@ -255,10 +257,10 @@ theorem target_halt_implies_exact_terminal_tree
     (hh : BusyBeaver.IsHalt target) :
     ∃ (t ru rv qx qy px py x y a d n : Nat)
       (b₁ b₂ b₃ b₄ : Bool),
+      run t = some (.D ru rv) ∧ 13≤n ∧
       3^(n-4) ≤ min ru rv ∧
       min ru rv + 3 < 3^(n+3) ∧
       eightRayCone (n+3) n ru rv ∧
-      run t = .D ru rv ∧
       highLevelNext (.D ru rv) = some (.D qx qy) ∧
       highLevelNext (.D qx qy) = some (.D px py) ∧
       highLevelNext (.D px py) = some (.D x y) ∧
@@ -272,14 +274,16 @@ theorem target_halt_implies_exact_terminal_tree
       (a,d) ∈ BB6.Agent27FailureBudgetDecoder.terminalRow (min a d) ∧
       ancestor4 a d b₁ b₂ b₃ b₄ = some (ru,rv) := by
   obtain ⟨t,ru,rv,qx,qy,px,py,x,y,a,d,n,b₁,b₂,b₃,b₄,
-    hscale,hupper,hray,hroot,hstepR,hstepQ,hstepP,hstepX,hstop,
+    hroot,hn,hscale,hupper,hray,hstepR,hstepQ,hstepP,hstepX,hstop,
     hreadyQ,hreadyP,hreadyX,hreadyA,hMass,hword⟩ :=
       target_halt_implies_exact_tree hh
   have hrow : (a,d) ∈ BB6.Agent27FailureBudgetDecoder.terminalRow (min a d) :=
     (BB6.Agent27FailureBudgetDecoder.mem_terminalRow_iff (min a d) a d).2
       ⟨hreadyA.2.2, rfl, hstop⟩
   exact ⟨t,ru,rv,qx,qy,px,py,x,y,a,d,n,b₁,b₂,b₃,b₄,
-    hscale,hupper,hray,hroot,hstepR,hstepQ,hstepP,hstepX,hstop,
+    hroot,hn,hscale,hupper,hray,hstepR,hstepQ,hstepP,hstepX,hstop,
     hreadyQ,hreadyP,hreadyX,hreadyA,hMass,hrow,hword⟩
+
+#print axioms target_halt_implies_exact_terminal_tree
 
 end BB6.Agent27ExactRootTerminalTree
