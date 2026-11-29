@@ -116,10 +116,10 @@ def main():
         if cut==6 or t[0]!='split':return f'.closed ({ordinary(t,p)})'
         n,s,kids=t[1:];assert len(kids)==24 and p[s]=='---'
         return f'.split {n} {slot(s)} (byPartialMove [\n'+',\n'.join(gen(k,p[:s]+[move(i)]+p[s+1:],max(cut,i%6+1)) for i,k in enumerate(kids))+'])'
-    cases='''  rcases m with ⟨w,r,q⟩
-  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
+    cases='''  rcases m with ⟨writeBit, goRight, targetState⟩
+  have hq : targetState = 0 ∨ targetState = 1 ∨ targetState = 2 ∨ targetState = 3 ∨ targetState = 4 ∨ targetState = 5 := by omega
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
-  all_goals cases w <;> cases r
+  all_goals cases writeBit <;> cases goRight
 '''
     def combine(name,n,s,cut,names):
         assert cut>=5
