@@ -14,8 +14,14 @@ def balance(prep):
    if y in seen or y not in D or y==base:continue
    seen.add(y);todo.extend(D[y])
   return len(seen)
- top=m[-1][1];assert len(top)==24
- order=sorted(top,key=size,reverse=True);m[-1][1]=order[:12]+list(reversed(order[12:]));p.write_text(json.dumps(m,indent=2)+'\n')
+ top=m[-1][1];assert 1<=len(top)<=24
+ order=sorted(top,key=size,reverse=True);loads=[0]*12;bins=[[] for _ in loads]
+ for x in order:
+  j=min(range(12),key=lambda j:loads[j]);bins[j].append(x);loads[j]+=size(x)
+ # Round-robin scheduling consumes this list; sort the bins by occupancy
+ # and interleave to keep every import exactly once.
+ bins.sort(key=len,reverse=True);m[-1][1]=[b[k] for k in range(max(map(len,bins))) for b in bins if k<len(b)]
+ p.write_text(json.dumps(m,indent=2)+'\n')
  meta=prep/TAG/'accept-meta.json';a=json.loads(meta.read_text());a['top_roots']=m[-1][1];a['long_modules']=[x for x in a['growth_modules'] if 'Long' in x];a['growth_modules']=[x for x in a['growth_modules'] if 'Long' not in x];meta.write_text(json.dumps(a,indent=2)+'\n')
  print('Balanced cut loads',[sum(map(size,m[-1][1][i::12])) for i in range(12)])
 def main():
