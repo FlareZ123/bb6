@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Fail-fast advisory preflight for the *accepted Canonical39* BB(6) roster.
+"""Fail-fast advisory preflight for the *accepted Canonical37* BB(6) roster.
 
 Prevents re-launching expensive global-consumer CI for raw representatives
 already removed on the accepted lineage. This is NOT a Lean theorem, a
 machine-decision certificate, or a proof of source/roster correspondence.
 The underlying canonical40 JSON is explicitly a reconstructed manifest.
-The Canonical39 decrement is separately source-accepted (run 46129131784).
+The Canonical39, Canonical38 and Canonical37 decrements are separately
+source-accepted (runs 46129131784, 46150267242 and 46246553619).
 
 Use before writing or dispatching a consumer, then verify exact table identity,
 membership/removal and all transitive axioms in the actual Lean consumer.
 
-  python3 tools/preflight_canonical39_raw.py --accepted Canonical39 47 112
-  python3 tools/preflight_canonical39_raw.py --accepted Canonical39 83 85 106 79
-  python3 tools/preflight_canonical39_raw.py --accepted Canonical39 47 \
+  python3 tools/preflight_canonical39_raw.py --accepted Canonical37 47 112
+  python3 tools/preflight_canonical39_raw.py --accepted Canonical37 83 85 106 79
+  python3 tools/preflight_canonical39_raw.py --accepted Canonical37 47 \
     --table '1RB---_1RC---_0RD---_1LD0RC_------_------'
 
 Exit 0: all requested raw IDs retained (with optional table match).
@@ -20,7 +21,7 @@ Exit 2: at least one absent or mismatched (do not launch consumer as written).
 Exit 3: the pinned snapshot assumptions changed or input was invalid.
 
 This snapshot must be updated or superseded when a NEW accepted global
-successor replaces Canonical39. It does not infer acceptance from proposals.
+successor replaces Canonical37. It does not infer acceptance from proposals.
 """
 import argparse
 import json
@@ -29,7 +30,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "im-results/agent50-raw47-canonical41/canonical40-raw-index-audit.json"
-ACCEPTED_CONSUMERS = {"Canonical39": "46129131784", "Canonical38": "46150267242"}
+ACCEPTED_CONSUMERS = {"Canonical39": "46129131784", "Canonical38": "46150267242",
+                      "Canonical37": "46246553619"}
+RAW47_TABLE = "1RB---_1RC---_0RD---_1LD0RC_------_------"
 RAW112_TABLE = "1RB---_1RC---_0RD---_1LD1RE_---1LC_------"
 
 
@@ -43,7 +46,7 @@ def load_snapshot(stage):
     if len(entries) != 40:
         raise ValueError("expected 40 canonical40 rows")
     raw_map = {row["raw"]: row["table"] for row in entries}
-    if len(raw_map) != 40 or 39 not in raw_map or 112 not in raw_map:
+    if len(raw_map) != 40 or 39 not in raw_map or 112 not in raw_map or 47 not in raw_map:
         raise ValueError("canonical40 rows changed or necessary parent absent")
     if not data.get("history") or data["history"][-1].get("stage") != "Canonical40":
         raise ValueError("expected canonical40 to be last recorded base stage")
@@ -51,12 +54,16 @@ def load_snapshot(stage):
         raise ValueError("canonical40 historical count changed")
     if normalized_table(raw_map[112]) != normalized_table(RAW112_TABLE):
         raise ValueError("Raw112 literal table differs from source-accepted parent")
+    if normalized_table(raw_map[47]) != normalized_table(RAW47_TABLE):
+        raise ValueError("Raw47 literal table differs from source-accepted parent")
     after39 = {r: t for r, t in raw_map.items() if r != 39}
     if len(after39) != 39:
         raise ValueError("canonical39 reconstructed complement count != 39")
     retained = (after39 if stage == "Canonical39"
                 else {r: t for r, t in after39.items() if r != 112})
-    if len(retained) != (39 if stage == "Canonical39" else 38):
+    if stage == "Canonical37":
+        retained = {r: t for r, t in retained.items() if r != 47}
+    if len(retained) != int(stage.removeprefix("Canonical")):
         raise ValueError("selected reconstructed complement count is wrong")
     removed_at = {
         raw: item["stage"]
@@ -64,8 +71,10 @@ def load_snapshot(stage):
         for raw in item["removed"]
     }
     removed_at[39] = "Canonical39"
-    if stage == "Canonical38":
+    if stage in ("Canonical38", "Canonical37"):
         removed_at[112] = "Canonical38"
+    if stage == "Canonical37":
+        removed_at[47] = "Canonical37"
     return retained, removed_at
 
 def normalized_table(value):
@@ -84,7 +93,7 @@ def normalized_table(value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--accepted", required=True, choices=["Canonical39", "Canonical38"],
+    parser.add_argument("--accepted", required=True, choices=list(ACCEPTED_CONSUMERS),
                         help="explicit source-accepted roster snapshot (not a live query)")
     parser.add_argument("--table", help="exact 12-transition table; requires one raw ID")
     parser.add_argument("raw_ids", type=int, nargs="+", metavar="RAW")
