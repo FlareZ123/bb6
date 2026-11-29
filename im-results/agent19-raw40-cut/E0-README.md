@@ -11,11 +11,11 @@ the ten-family parent source integration.
 
 The table below distinguishes accepted universal child bounds from
 complete *discovery-level* candidates awaiting original-source closure.
-The candidate bank of fifteen children has common bound 20,938 and
-proposed conditional residual count 59. Its two new composition modules
-`Raw40E0Fourteen.lean` and `Raw40E0Fifteen.lean` include a sharpness
-theorem candidate based on the 1LA attaining witness. None of the
-seven new candidate children or aggregate counts is yet source accepted.
+The sixteen-child bank has common bound 20,938 and proposed conditional
+residual count 58 (`Raw40E0Sixteen.lean`, `Raw40TenFamilyE0SixteenCount.lean`).
+Five further individual exact child audits have passed since E0Eight;
+the aggregate residual theorem still requires source acceptance. The 1LA
+attaining witness proves sharpness of the candidate common bound.
 
 All tables have fixed entries A0=1RB, B0=1RC, C0=0RD, D0=1LD, D1=1LA;
 A1 and E0 identify the child.
@@ -30,18 +30,43 @@ A1 and E0 identify the child.
 | 0LE | 1RB | 3107 | 2724 | 2419 | 298 | 0 | 5 | 2 | accepted 46209571554 |
 | 0LE | 0RB | 7152 | 2655 | 2442 | 207 | 0 | 4 | 2 | accepted 46220018975 |
 | 0LE | 0RF | 900 | 4080 | 3974 | 91 | 5 | 10 | 0 | universal contribution accepted 46244836723; exact witness separate |
-| 0LE | 0RC | 3131 | 2831 | 2455 | 372 | 0 | 3 | 1 | candidate 46254297064 |
-| 0LE | 1LB | 20041 | 2337 | 1907 | 425 | 2 | 0 | 3 | candidate 46254907125 |
-| 0LE | 0LB | 6253 | 2694 | 2148 | 538 | 0 | 0 | 8 | candidate 46255786319 |
-| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 | candidate 46256699533 |
-| 0LE | 1RC | 9465 | 2866 | 2475 | 384 | 0 | 0 | 7 | candidate 46257280062 |
-| 0LE | 1LA | 20938 | 3499 | 2959 | 531 | 0 | 0 | 9 | candidate 46258031869 |
+| 0LE | 0RC | 3131 | 2831 | 2455 | 372 | 0 | 3 | 1 | accepted 46254297064 |
+| 0LE | 1LB | 20041 | 2337 | 1907 | 425 | 2 | 0 | 3 | accepted 46254907125 |
+| 0LE | 0LB | 6253 | 2694 | 2148 | 538 | 0 | 0 | 8 | accepted 46255786319 |
+| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 | failed witness literal; repaired, re-audit needed 46256699533 |
+| 0LE | 1RC | 9465 | 2866 | 2475 | 384 | 0 | 0 | 7 | accepted 46257280062 |
+| 0LE | 1LA | 20938 | 3499 | 2959 | 531 | 0 | 0 | 9 | accepted 46258031869 |
 | 0LE | 1RF | 718 | 5723 | 5546 | 173 | 4 | 0 | 0 | candidate exact root prepared |
+| 0LE | 0LA | 5992 | 3503 | 2932 | 558 | 5 | 1 | 7 | candidate audit 46276325011 |
 
 E0Four was accepted in [46191252714](https://github.com/FlareZ123/bb6/actions/runs/46191252714).
-All seven pending candidates cover every canonical open ID in their
-frozen recipes, totaling 22,883 open leaves. Those are proof-data
-candidates, not a source-accepted change in the local or global frontier.
+All sixteen children have complete frozen open-ID partitions; individual
+source acceptance is recorded in the table. No unaccepted aggregate
+count is treated as an established frontier reduction.
+
+## 0LE / 0LA: arbitrary-carry proof and exact weighted candidate
+
+The remaining open ID 1587, `1RB0LE_1RC0RF_0RD---_1LD1LA_0LA1RD_1LE1RB`,
+is resolved by [Raw40E00LA1587.lean](Raw40E00LA1587.lean). At blank-left
+A configurations the right word is (0011)^(n+1) followed by a GoodTail.
+An arbitrary right sweep transfers each repeated block to 0111; the
+base-four digits 0000, 1110, 0001, 1111 are incremented by a two-cell
+carry. The inductive `carryDigits` theorem handles arbitrarily many
+overflow digits, including the implicit-zero terminal digit. The return
+sweep restores the block prefix, increasing its count on even-to-odd
+transitions. Every GoodTail has a positive-cost successor and the blank
+entry occurs after eight moves. Hence every compatible completion is
+nonhalting. Local Lean 4.36.0-rc2 preflight using hash-identical
+SparseZipper and SweepPumping sources with a minimal equivalent raw
+semantics core reported only propext and Quot.sound for carryDigits,
+stepGood and never. The original-source closure is run 46276325011.
+
+The 3,503 canonical open IDs are partitioned exactly once in
+[e0-0LE-0LA-recipe.json](e0-0LE-0LA-recipe.json). The largest late witness
+is ID 1985: `1RB0LE_1RC1LF_0RD0RC_1LD1LA_0LA0LB_HHH0LA`,
+5,990 ordinary moves, final halt query and one blank delay. Its weighted
+score is 5,992. The exact witness trace passed local Lean; the candidate
+upper bound awaits original-source closure.
 
 ## New 1RF child: complete candidate and exact witness
 
@@ -82,11 +107,9 @@ every mathematical certificate. A long trace alone is not a proof.
 
 ## Other candidates and reproduction
 
-The six earlier unaccepted candidates use original-source exact root
-modules and frozen recipes. The 0RC symbolic leaf proofs locally
-kernel-checked on zipper definitions (1940 binary counter, 2257 unary
-recurrence, 2622 digit grammar), but their full source audit has not
-passed. The 1LA witness `1RB0LE_1RC1RC_0RD0RF_1LD1LA_1LA1RE_HHH0RE`
+The earlier candidates use original-source exact roots and frozen
+recipes. The 0RC symbolic proofs (1940 binary counter, 2257 unary
+recurrence, 2622 digit grammar) now passed source audit 46254297064. The 1LA witness `1RB0LE_1RC1RC_0RD0RF_1LD1LA_1LA1RE_HHH0RE`
 has 20,937 ordinary moves, zero delay; the 1LA upper-bound candidate is
 20,938. The sharpness claim for the bank depends on it.
 
@@ -98,7 +121,7 @@ closure. For local generation:
 `RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1RF`.
 No new workflow; accepted child artifacts should later be combined
 without replaying already accepted dependency closures. Do not claim
-59 residuals until the complete aggregate and count theorem compile,
+58 residuals until the complete aggregate and count theorem compile,
 and do not claim a Raw40 or global Cover until all other residual
 branches and the parent soundness are discharged.
 
