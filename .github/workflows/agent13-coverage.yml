@@ -2694,6 +2694,18 @@ jobs:
           python tools/lean_compile_closure.py --workdir /tmp/raw107-witnesses --jobs 4 im-results/agent1-raw107/Raw107LAUnary.lean im-results/agent11-raw107/Raw107LAPairCounter.lean im-results/agent11-raw107/Raw107LA385.lean im-results/agent11-raw107/Raw107LF180.lean im-results/agent11-raw107/Raw107LF1424.lean im-results/agent11-raw107/Raw107LF1655.lean | tee /tmp/raw107-witnesses.log
           if grep -Eq 'sorryAx|native_decide' /tmp/raw107-witnesses.log; then exit 1; fi
 
+      - name: Compile and kernel-audit the D18V12 sparse binary-counter residuals
+        if: inputs.target == 'weighted-tnf-raw10-box33-d18v12-sparse-counter'
+        run: bash -e "$GITHUB_WORKSPACE/tools/ci/agent13-coverage-steps.sh" check-d18v12-sparse-binary-counter
+      - uses: actions/upload-artifact@v4
+        if: inputs.target == 'weighted-tnf-raw10-box33-d18v12-sparse-counter'
+        with:
+          name: raw10-box33-d18v12-sparse-counter
+          path: |
+            /tmp/raw10-box33-d18v12-sparse-counter
+            /tmp/raw10-box33-d18v12-sparse-counter.log
+          if-no-files-found: error
+
   raw54_lf:
     if: inputs.target == 'weighted-tnf-agent8-raw54-lf'
     runs-on: ubuntu-latest
