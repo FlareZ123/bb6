@@ -661,6 +661,8 @@ def main() -> int:
                         help="use legacy absolute source arguments when reproducing old object identities")
     parser.add_argument("--source-root", action="append", default=[], metavar="DIR",
                         help="additional directory containing reconstructed Lean source files")
+    parser.add_argument("--override", action="append", default=[], metavar="MODULE=PATH",
+                        help="resolve one ambiguous flat Lean module to this source path; repeatable")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--manifest", help="write a JSON source/import/olean hash manifest")
@@ -717,6 +719,11 @@ def main() -> int:
         help="resolve an ambiguous project module to a repository-relative source path",
     )
     args = parser.parse_args()
+    for item in args.override:
+        module, sep, source_path = item.partition("=")
+        if not sep or not module or not source_path:
+            parser.error(f"invalid --override {item!r}; expected MODULE=PATH")
+        OVERRIDES[module] = source_path
     if args.manifest_only and not args.manifest:
         parser.error("--manifest-only requires --manifest")
     if args.compare_manifest and not args.manifest:
