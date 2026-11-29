@@ -20,7 +20,7 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 /-- Four successive exact inverse choices, starting at the terminal target. -/
-def ancestor4 (a d b₁ b₂ b₃ b₄ : Nat) : Option (Nat × Nat) :=
+def ancestor4 (a d : Nat) (b₁ b₂ b₃ b₄ : Bool) : Option (Nat × Nat) :=
   (branchCandidate b₁ a d).bind (fun p =>
     (branchCandidate b₂ p.1 p.2).bind (fun q =>
       (branchCandidate b₃ q.1 q.2).bind (fun r =>
@@ -39,13 +39,13 @@ theorem four_step_chain_has_branch
     (h₂ : highLevelNext (.D p₁ p₂) = some (.D x y))
     (h₃ : highLevelNext (.D q₁ q₂) = some (.D p₁ p₂))
     (h₄ : highLevelNext (.D r₁ r₂) = some (.D q₁ q₂)) :
-    ∃ b₁ b₂ b₃ b₄, ancestor4 a d b₁ b₂ b₃ b₄ = some (r₁,r₂) := by
+    ∃ b₁ b₂ b₃ b₄ : Bool, ancestor4 a d b₁ b₂ b₃ b₄ = some (r₁,r₂) := by
   obtain ⟨b₁,hb₁⟩ := branchCandidate_complete hy₀ hx₀ he₀ h₁
   obtain ⟨b₂,hb₂⟩ := branchCandidate_complete hy₁ hx₁ he₁ h₂
   obtain ⟨b₃,hb₃⟩ := branchCandidate_complete hy₂ hx₂ he₂ h₃
   obtain ⟨b₄,hb₄⟩ := branchCandidate_complete hy₃ hx₃ he₃ h₄
   refine ⟨b₁,b₂,b₃,b₄,?_⟩
-  simp [ancestor4,hb₁,hb₂,hb₃,hb₄]
+  simpa [ancestor4,hb₁,hb₂,hb₃,hb₄]
 
 /-- All four rows in an authentic chain are outside the exact drain-image
 blocker.  This is the branch-independent form of the 16-word tree. -/
