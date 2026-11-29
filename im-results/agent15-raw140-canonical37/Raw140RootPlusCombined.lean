@@ -20,7 +20,7 @@ namespace BB6.Agent15Raw140RootPlusCombined
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole
 open BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot
 open BB6.Agent19Raw40.FamilyFilter
-open BB6.Agent10Nov26
+open BB6.Agent10Nov26 BB6.Agent19CanonicalPartial
 
 abbrev root9 : PartialMachine := BB6.Agent10Raw140.parent
 abbrev sub3 : PartialMachine := BB6.Agent10Raw140ThreeHole.parent
@@ -81,9 +81,10 @@ theorem candidate_root_entries :
   · have he' : e ∈ BB6.Agent10Raw140.afterPlus :=
       (List.mem_filter.mp h).1
     exact List.all_eq_true.mp afterPlus_root_entries e he'
-  · have he' : e ∈ BB6.Agent10Raw140ThreeHole.before :=
-      (List.mem_filter.mp h).1
-    exact List.all_eq_true.mp BB6.Agent10Raw140ThreeHole.root_entries e he'
+  · have he' : e ∈ BB6.Agent15Raw140RootSubparent.refined :=
+      List.mem_append.mpr (Or.inr h)
+    exact List.all_eq_true.mp
+      BB6.Agent15Raw140RootSubparent.refined_root_entries e he'
 
 theorem refined_count_le_661 : refined.length ≤ 661 := by
   by_cases h : candidate.length < 661
