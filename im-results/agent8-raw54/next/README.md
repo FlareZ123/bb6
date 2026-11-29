@@ -71,3 +71,10 @@ The `lcAssemble` path now includes this root-cut source in its Lean closure
 and audits its axiom profile alongside the assembled E1=1LC child cover. The
 new interface is source-written but remains pending the next successful
 `lcAssemble` kernel run; it is not yet reported as an accepted theorem.
+
+The first standalone check (`46240713694`) exposed an interface mismatch:
+the eight root-cut premises are function-shaped `∀ m, compatible ... →
+WeightedBound ...`, whereas `liftCover` consumes the inductive `Cover`
+wrapper. The root lemma now uses a local `liftWeightedBound` proof that
+lifts those exact function-shaped premises by `Nat.le_trans`. The corrected
+standalone check is run `46241546009`; its kernel/axiom result is pending.
