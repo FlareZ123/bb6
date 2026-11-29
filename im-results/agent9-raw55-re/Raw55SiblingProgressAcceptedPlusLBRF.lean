@@ -54,7 +54,13 @@ theorem sibling_removed_count :
 
 theorem all_residuals_five_hole :
     remaining.all (fun e =>
-      decide (BB6.Agent9Raw55SiblingProgressAccepted.holeCount e.2 = 5)) = true := by decide
+      decide (BB6.Agent9Raw55SiblingProgressAccepted.holeCount e.2 = 5)) = true := by
+  apply List.all_eq_true.mpr
+  intro e he
+  have he0 : e ∈ BB6.Agent9Raw55SiblingProgressAccepted.remaining :=
+    (List.mem_filter.mp he).1
+  exact List.all_eq_true.mp
+    BB6.Agent9Raw55SiblingProgressAccepted.all_residuals_five_hole e he0
 
 theorem residual_holes (e : List Move × PartialMachine) (he : e ∈ remaining) :
     BB6.Agent9Raw55SiblingProgressAccepted.holeCount e.2 = 5 := by
