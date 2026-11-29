@@ -53,12 +53,34 @@ The module also composes the existing `Raw14042Counter.counterIter` and `Raw1404
 
 These are concrete entry/exit states in the already-developed counter network. In particular, the low frontier does not merely reach a prep-shaped configuration: it reaches the C-counter, consumes its entire leading 3-bank, and reaches the next BL boundary.
 
+
+## High-phase composition for both siblings
+
+`Raw140BMarkerHighComposition.lean` specializes the existing `high43_post` and
+`high74_post` theorems to the four zero-drain cases above. Thus, for each
+sibling, the exact seeds
+
+- `boundary 1 true (U 5 7) (counter 1 s6421)`,
+- `boundary 1 true (U 5 7) (counter 1 s6405)`,
+- `boundary 1 true (U 5 7) (counter 2 s64)`, and
+- `boundary 1 true (U 5 7) (counter 2 s6221)`
+
+reach their corresponding normalized low frontiers for arbitrary left frame
+`X`. The module then composes these high-phase results with the BGeneral exit
+for frames of the form `U3(j+1) ++ AB(m+1) ++ X`. In the empty-frame
+specialization, both M43 and M74 reach the explicit BL states in the preceding
+table after the C-counter iteration and depletion.
+
+This is a genuine high-to-low composition for eight sibling/case combinations,
+but it is not yet a BB(6) root proof: the actual blank-start connection to these
+seeds and the final continuation from the BGeneral/BL boundaries remain open.
+
 ## Limitations and next mathematical obligation
 
 - The frame-preserving prefix and BGeneral composition are valid for arbitrary suffixes of the stated form. The C-counter continuation and BL depletion are currently proved only for the stated fixed parameters with **empty** frame. None of these results establishes the same transition for arbitrary `p,q,k`.
 - It covers four of the ordinary low suffixes, not all twelve frontier cases and not the exceptional frontier.
 - The C-counter iteration and `depleteC` transition are formalized, but the subsequent odd-parity outer return from these BL states is still an open obligation. Therefore this is **not** a nonhalting proof for M43/M74 and does not close their `Cover` leaves.
-- The high-phase `high43_post`/`high74_post` theorems can specialize to these frontiers when their residual parameters are exactly `(1,0,7,n,s)`. The frame-preserving prefix then applies for arbitrary `X`; the blank-start connection to those B-seed states remains a separate obligation.
+- The high-phase specializations are now formalized for the four zero-drain residuals in both M43 and M74. The remaining root obligation is to connect the blank tape to these exact B-seed states and to close the BGeneral/BL continuation.
 
 ## Reproduction
 
