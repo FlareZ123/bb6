@@ -239,6 +239,11 @@ theorem target_halt_implies_exact_tree (hh : BusyBeaver.IsHalt target) :
                     hstepP,hstepX,hstop,hreadyQ,hreadyP,hreadyX,
                     hreadyA,haMass,hword⟩
 
+#print axioms decoder_ready_of_scale
+#print axioms actual_predecessor_coupled_four_ray
+#print axioms root_big_first_forces_ordinary_separated
+#print axioms ordinary_four_to_eight
+#print axioms four_step_chain_has_branch
 #print axioms halt_retains_n13_chain
 #print axioms target_halt_implies_exact_tree
 
@@ -259,10 +264,10 @@ theorem target_halt_implies_exact_terminal_tree
       highLevelNext (.D px py) = some (.D x y) ∧
       highLevelNext (.D x y) = some (.D a d) ∧
       highLevelNext (.D a d) = none ∧
-      decoderReady qx qy (n+3) ∧
-      decoderReady px py (n+2) ∧
-      decoderReady x y (n+1) ∧
-      decoderReady a d n ∧
+      decoderReady qx qy ∧
+      decoderReady px py ∧
+      decoderReady x y ∧
+      decoderReady a d ∧
       a+d < 3^(n+7) ∧
       (a,d) ∈ BB6.Agent27FailureBudgetDecoder.terminalRow (min a d) ∧
       ancestor4 a d b₁ b₂ b₃ b₄ = some (ru,rv) := by
