@@ -1,5 +1,5 @@
 import Raw49Progress95
-import Raw49C80Weighted
+import Raw49C80CutLink
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -17,5 +17,14 @@ def c80Extends (e : Nat × PartialMachine) : Bool :=
 theorem c80_progress95_count :
     (BB6.Agent7Raw49Progress95.residuals.filter c80Extends).length = 1 := by decide
 
+/-- One artifact-backed aggregate source target: the exact Raw49Cut ancestry,
+    C80 nonhalting/quotient-safe weighted certificate, and Progress95 roster
+    membership all travel together. -/
+theorem aggregate :
+    BB6.Agent19Raw49C80CutLink.aggregate ∧
+    (BB6.Agent7Raw49Progress95.residuals.filter c80Extends).length = 1 := by
+  exact ⟨BB6.Agent19Raw49C80CutLink.aggregate, c80_progress95_count⟩
+
 #print axioms c80_progress95_count
+#print axioms aggregate
 end BB6.Agent19Raw49C80Progress95Membership
