@@ -116,7 +116,7 @@ theorem aStep (n k : Nat) (hk : 3 ≤ k) :
   have h5 := aFinish n k hk
   have h := join0 h1 (join0 h2 (join0 h3 (join0 h4 h5)))
   have hc : 6 + (k+1+(22+(9*(k-1)+8))) = 10*k+28 := by omega
-  rw [hc]
+  rw [← hc]
   simpa [Nat.add_assoc] using h
 
 theorem aFinal (n : Nat) :
@@ -197,7 +197,7 @@ theorem cycle (k : Nat) (hk : 2 ≤ k) :
   have hcost : aCost k + 27 + 9*(4*k) + 8 = cycleCost k := by
     simp [cycleCost]
     omega
-  rw [hcost]
+  rw [← hcost]
   simpa [hA, hB, Nat.mul_assoc] using h
 
 def family (n : Nat) : Z0 := A 0 (8*4^n)
