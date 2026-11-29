@@ -4,7 +4,7 @@ This is an intermediate, finite reachability result for the **ordinary** low fro
 
 ## Exact scope
 
-The generated Lean module `Raw140BMarkerCounterEntry.lean` starts from the exact `Raw140BMarkerCover.frontier` configurations with empty left frame and parameters `p=1, q=0, k=7`. It covers these four ordinary cases:
+The generated Lean module `Raw140BMarkerCounterEntry.lean` covers four ordinary `Raw140BMarkerCover.frontier` cases at `p=1, q=0, k=7`. It first proves a frame-preserving prefix for arbitrary left frame `X`, then (only when `X=[]`) continues into the C-counter and its next BL boundary.
 
 | Frontier parameters | Low suffix | Reachability cost | C-counter entry |
 |---|---:|---:|---|
@@ -14,6 +14,19 @@ The generated Lean module `Raw140BMarkerCounterEntry.lean` starts from the exact
 | `n=1, s=s6221` | `42` | 2,983 | `counterCfg 8 0 (3^21 2) c32` |
 
 The raw routes are block-exit certificates replayed by Lean using `stepR`, `stepL`, `sweepR`, `sweepL`, and `join`. The reported costs are primitive machine steps, not block exits.
+
+### Frame-preserving prefix for arbitrary X
+
+For all four cases, the proof stops exactly before reading the first symbol of the left frame. The resulting boundary is `boundary 4 false X ...`:
+
+| Frontier | Prefix cost | Right word at the frame boundary |
+|---|---:|---|
+| `(n=0,s6421)` and `(n=0,s6405)` | 695 | `1^8 5 1^4 5 2 1 5` |
+| `(n=1,s64)` | 797 | `1^8 5 1^6 5^2 4 2` |
+| `(n=1,s6221)` | 789 | `1^8 5 1^6 5 2 1 5` |
+
+This prefix theorem is valid for every `X : List Sym`; it is the general frontier reduction. The next transition would inspect the head of `X`, so the continuation into the C-counter below is currently specialized to the blank frame `X=[]`.
+
 
 ## Continuation through the existing C-counter
 
@@ -29,10 +42,10 @@ These are concrete entry/exit states in the already-developed counter network. I
 
 ## Limitations and next mathematical obligation
 
-- This certificate is for the stated fixed parameters and **empty** frame. It does not establish the same transition for arbitrary `p,q,k` or a nonempty frame.
+- The frame-preserving prefix is valid for arbitrary `X`, but the C-counter continuation and BL depletion are currently proved only for the stated fixed parameters with **empty** frame. Neither part establishes the same transition for arbitrary `p,q,k`.
 - It covers four of the ordinary low suffixes, not all twelve frontier cases and not the exceptional frontier.
 - The C-counter iteration and `depleteC` transition are formalized, but the subsequent odd-parity outer return from these BL states is still an open obligation. Therefore this is **not** a nonhalting proof for M43/M74 and does not close their `Cover` leaves.
-- The high-phase `high43_post`/`high74_post` theorems can specialize to these frontiers when their residual parameters are exactly `(1,0,7,n,s)`; the blank-start connection to those B-seed states remains a separate obligation.
+- The high-phase `high43_post`/`high74_post` theorems can specialize to these frontiers when their residual parameters are exactly `(1,0,7,n,s)`. The frame-preserving prefix then applies for arbitrary `X`; the blank-start connection to those B-seed states remains a separate obligation.
 
 ## Reproduction
 
