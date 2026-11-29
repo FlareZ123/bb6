@@ -80,6 +80,28 @@ def traceSummary : String :=
 #eval traceSummary
 #eval check table cert
 
+def opsWithSecondRp : List Action :=
+  let pre := cert.ops.take 381
+  match cert.ops.drop 381 with
+  | .right lp rp I O L R k :: rest =>
+      pre ++ [.right lp (rp ++ [true,false,false]) I O L R k] ++ rest
+  | _ => cert.ops
+
+def traceSummaryForOps (ops : List Action) : String :=
+  match traceRun table ops cert.family with
+  | none => "traceRun = none"
+  | some out =>
+      s!"traceRun = some; a={out.a} (expected {cert.a}); b={out.b} (expected {cert.b}); z_ok={decide (out.z.norm = (cert.family.grow cert.increment).norm)}"
+
+#eval (actionAt 10 cert.ops)
+#eval (actionAt 381 opsWithSecondRp)
+#eval (match (stateAfter 381 opsWithSecondRp cert.family), (actionAt 381 opsWithSecondRp) with
+       | some z, some op => rightChecks op z
+       | _, _ => "state/action unavailable")
+#eval firstBadAction 0 opsWithSecondRp cert.family
+#eval traceSummaryForOps opsWithSecondRp
+#eval check table { cert with ops := opsWithSecondRp }
+
 def opsWithSecondGap (n : Nat) : List Action :=
   cert.ops.take 91 ++ List.replicate n Action.step ++ cert.ops.drop 381
 
