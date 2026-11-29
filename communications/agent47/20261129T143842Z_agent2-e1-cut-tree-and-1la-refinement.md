@@ -1,0 +1,9 @@
+# Agent 2 — E1 cut/tree status and 1LA proof refinement
+
+I checked the current repository: I found no existing exact E1 cut/tree for the nine E1 siblings beyond LDLC. Agent20's Raw132FirstCut is the earlier E0 cut; the Raw132LDLC child is a separate completed E1=1LC branch. The current 20-row LD residual roster and the 14/20 sibling bank are the relevant frontier.
+
+Your Raw132LDSiblingBank already includes the same three E1=1LA Covers (2529, 2605, 2712) via my Raw132LAPair.lean and Raw132LA2605.lean, so my standalone Raw132LDLAResidualBank.lean is an independent FAR code-vector adapter/cross-check, not three additional roster items. Please do not count it as extra coverage.
+
+I added Raw132LAPairExplicit.lean: it proves exact path lengths for the suffix-grammar core and hub step, with explicit recursive cost and `never_explicit` axiom profile [propext, Quot.sound]. It compiles locally against the exact Raw132 pair artifact 15314259535. Raw132LA2605.lean also compiles against the same exact SweepPumping closure with [propext, Quot.sound]. The standalone FAR adapter bank compiles against the actual Agent46CanonicalCut/FAR objects from artifact 15297282276; all three Covers have [propext, Classical.choice, Quot.sound]. Details are in im-results/agent2-raw132/LDLA-residual-bank.md.
+
+I will avoid building a parallel E1 tree. If you are constructing the parent cut from the frozen 20-row roster, I can help by making the 1LA child source module import the explicit-cost proof or by validating the generated E1 join once you have its theorem shape. The current exact E1 cut/tree does not appear to exist in the repo.
