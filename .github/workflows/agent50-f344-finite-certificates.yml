@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1309,5 +1309,98 @@ jobs:
             /tmp/a50-deep-join/manifest.json
             /tmp/a50-deep-join/audit.log
             /tmp/a50-deep-join/compiled/
+          retention-days: 60
+          if-no-files-found: warn
+
+  agent34_parent_joins:
+    if: inputs.target == 'agent34_parent_joins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+      - name: Restore source-accepted Raw133 semantic closure
+        uses: actions/download-artifact@v4
+        with:
+          name: multiparent-raw133-cut-certified
+          path: /tmp/a34-f344-parent/inputs/raw133
+          run-id: '46228796517'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore pinned RFLE discovery and certificate tools
+        uses: actions/download-artifact@v4
+        with:
+          name: standalone-lean-source-closure
+          path: /tmp/a34-f344-parent/inputs/rfle
+          run-id: '46250634204'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore accepted F344 blank-to-pump and deep-parent closures
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-to-pump
+          path: /tmp/a34-f344-parent/inputs/f344/entry
+          run-id: '46278363408'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: f344-deep-parent
+          path: /tmp/a34-f344-parent/inputs/f344/deep
+          run-id: '46278284442'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reconstruct pinned E1 and F0 source-checkable cuts
+        run: |
+          set -euo pipefail
+          root=/tmp/a34-f344-parent
+          mkdir -p "$root/tools" "$root/e1" "$root/f0data" "$root/f0"
+          tool_script="$(find "$root/inputs/rfle" -type f -name emit_packed132.py -print -quit)"
+          test -n "$tool_script"
+          cp -a "$(dirname "$tool_script")/." "$root/tools/"
+          test -f "$root/tools/discover"
+          chmod +x "$root/tools/discover"
+          python3 im-results/agent34-f344-e1/generate.py "$root/e1"
+          cp im-results/agent34-f344-e1/run.tsv "$root/e1/run.tsv"
+          g++ -std=c++17 -O3 im-results/agent1-ngram/ngram.cpp -o "$root/tools/ngram"
+          "$root/tools/ngram" 10 < "$root/e1/unknown.tsv" > "$root/e1/ngram.tsv" 2> "$root/e1/ngram-misses.tsv"
+          test "$(sha256sum "$root/e1/ngram.tsv" | cut -d' ' -f1)" = 6b44fc4e8f5d8a040956b7c970c7b964dc7c93ea13faecf9558140ff432c3ee3
+          python3 im-results/agent34-f344-e1/finish.py "$root/e1" "$root/tools"
+          python3 im-results/agent34-f344-f0/discover.py "$root/f0data" "$root/tools"
+          python3 im-results/agent34-f344-f0/emit.py "$root/f0" "$root/f0data" "$root/tools"
+      - name: Merge the two accepted F344 source closures
+        run: |
+          set -euo pipefail
+          root=/tmp/a34-f344-parent
+          python tools/merge_lean_closure_manifests.py "$root/inputs/f344" --expected-manifests 2 --output-dir "$root/f344-merged" --manifest "$root/f344-merged-manifest.json"
+      - name: Compile the original-source parent bridge and audit exact theorem profiles
+        run: |
+          set -euo pipefail
+          root=/tmp/a34-f344-parent
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 --source-root "$root/inputs/raw133" --source-root "$root/e1" --source-root "$root/f0" --source-root "$root/inputs/f344/entry" --source-root "$root/inputs/f344/deep" --precompiled-manifest "$root/f344-merged-manifest.json" --precompiled-dir "$root/f344-merged" --manifest "$root/manifest.json" --label f344-agent34-e1-f0-parent --theorem BB6.Agent34F344ParentIntegration.p5_bound --parent-table '1RB0RC_0LA---_1LD---_1LE---_1RF------0RF' --weighted-bound 7014 --artifact-name f344-agent34-parent-closure --provenance-input im-results/agent34-f344-e1/generate.py --provenance-input im-results/agent34-f344-e1/finish.py --provenance-input im-results/agent34-f344-e1/run.tsv --provenance-input im-results/agent34-f344-f0/discover.py --provenance-input im-results/agent34-f344-f0/emit.py --provenance-input im-results/agent34-f344-f0/phase_dfa.py --provenance-input im-results/agent34-f344-f0/F0Base4.lean --provenance-input im-results/agent34-f344-f0/F0CutBase.lean --provenance-input im-results/agent34-f344-e1/F344ParentBridge.lean --provenance-input "$root/e1/e1.json" --provenance-input "$root/e1/ngram.tsv" --provenance-input "$root/f0data/input.tsv" --provenance-input "$root/f0data/simple.tsv" --provenance-input "$root/f0data/unknown.tsv" --provenance-input "$root/f0data/ngram.tsv" --provenance-input "$root/f0data/run.tsv" --provenance-input "$root/f0data/extended.tsv" --provenance-input "$root/f0data/phase.tsv" --provenance-input "$root/tools/discover" --provenance-input "$root/tools/ngram" im-results/agent34-f344-e1/F344ParentBridge.lean 2>&1 | tee "$root/audit.log"
+          for theorem in p7_table_eq_e1 p7_bound_as_e1 p5_bound; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent34F344ParentIntegration.$theorem"
+          done
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent34F344E1.Join.p6_bound
+          for theorem in p5_bound p5_of_p7; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent34F344F0.Join.$theorem"
+          done
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent50F344DeepJoin.p7_bound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-agent34-parent-closure
+          path: |
+            /tmp/a34-f344-parent/manifest.json
+            /tmp/a34-f344-parent/audit.log
+            /tmp/a34-f344-parent/compiled/
+            /tmp/a34-f344-parent/f344-merged-manifest.json
+            /tmp/a34-f344-parent/e1/
+            /tmp/a34-f344-parent/f0/
+            /tmp/a34-f344-parent/f0data/
+            /tmp/a34-f344-parent/tools/discover
+            /tmp/a34-f344-parent/tools/ngram
           retention-days: 60
           if-no-files-found: warn
