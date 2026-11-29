@@ -3270,5 +3270,104 @@
         1950
       ]
     }
+  },
+  "LF0RD": {
+    "move": "1LF",
+    "f0": "0RD",
+    "parent": "1RB---_1RC---_0RD---_1LD0RE_---1LF_0RD---",
+    "bound": 7014,
+    "openSha": "8e8d5f1709b22867e0a7b7a5fbb90e33a4fa3979475f24a1eddda06a724f96c9",
+    "treeSha": "d99ef0eaaba785d2b76e163c9138a1292cae1ab90e4e890770383f68710c831f",
+    "counts": {
+      "split": 112,
+      "cycle": 2195,
+      "last": 364,
+      "open": 18
+    },
+    "root": [
+      12,
+      8
+    ],
+    "far": 18,
+    "seeds": [
+      "000",
+      "00101"
+    ],
+    "ngrams": {},
+    "recipes": [],
+    "counters": {},
+    "late": {}
+  },
+  "LF0LD": {
+    "move": "1LF",
+    "f0": "0LD",
+    "parent": "1RB---_1RC---_0RD---_1LD0RE_---1LF_0LD---",
+    "bound": 7014,
+    "openSha": "b997259b549a3689fffc765c2bf225a6943445e5ad299654bb3a64e23860898e",
+    "treeSha": "3127e78c1e2d9becf378d1b39b9d0282093616b09c3b22622966686196532bb8",
+    "counts": {
+      "split": 1034,
+      "cycle": 20166,
+      "last": 3405,
+      "open": 212
+    },
+    "root": [
+      9,
+      8
+    ],
+    "far": 206,
+    "seeds": [
+      "000",
+      "00100",
+      "00101",
+      "0010202",
+      "001122333",
+      "00112343444",
+      "001210321",
+      "00121333444",
+      "00123014141",
+      "001230145635555",
+      "0012323453555",
+      "0012341352355",
+      "10101",
+      "101230103",
+      "10123224122",
+      "1012345214422"
+    ],
+    "ngrams": {
+      "8": [
+        "1RB0RB1RC---0RD0RA1LD0RE0LA1LF0LD---",
+        4,
+        73
+      ],
+      "25": [
+        "1RB0RB1RC1RE0RD0RB1LD0RE0LA1LF0LD---",
+        4,
+        83
+      ],
+      "30": [
+        "1RB---1RC---0RD0RF1LD0RE0LA1LF0LD0RB",
+        4,
+        73
+      ],
+      "52": [
+        "1RB0RB1RC---0RD1RE1LD0RE0LA1LF0LD0RA",
+        4,
+        83
+      ],
+      "54": [
+        "1RB---1RC0RB0RD1RE1LD0RE0LA1LF0LD0RB",
+        3,
+        116
+      ],
+      "182": [
+        "1RB0RB1RC---0RD0RA1LD0RE1RE1LF0LD0LA",
+        5,
+        65
+      ]
+    },
+    "recipes": [],
+    "counters": {},
+    "late": {}
   }
 }
