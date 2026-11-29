@@ -184,7 +184,7 @@ A 19-bit shift-register two-sided stack certificate for the first
 remaining Raw10 Box27 12/19 row. The untrusted generator closes exactly
 119 left-stack states, 213 right-stack states, and 2,856 joint states.
 The joint relation has no F1 query. Lean independently checks every
-push/pop edge and every abstract transition with \`check\`.
+push/pop edge and every abstract transition with `check`.
 -/
 namespace BB6.Agent49.Box27D12V19FirstFAR
 open BB6Coverage
