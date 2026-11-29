@@ -13,7 +13,7 @@ on:
           - '1LB'
           - '1RC'
           - '1RC-23125'
-          - '1RC-one'
+          - '1RC-full'
 
 permissions:
   contents: read
@@ -370,10 +370,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  source_1rc_one:
-    if: ${{ github.event.inputs.target == '1RC-one' }}
+  source_1rc_full:
+    if: ${{ github.event.inputs.target == '1RC-full' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -383,76 +385,22 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
-        with:
-          name: raw56-le1RC-partial-source-accepted
-          path: /tmp/le1rc-one/partial
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: '46293049210'
-      - uses: actions/download-artifact@v4
-        with:
-          name: raw56-le1rc-23125-source-accepted
-          path: /tmp/le1rc-one/late
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: '46249094631'
-      - uses: actions/download-artifact@v4
-        with:
-          name: raw56-le23011-source-accepted
-          path: /tmp/le1rc-one/23011
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: '46093709293'
-      - uses: actions/download-artifact@v4
-        with:
-          name: raw56-root-frontier-source-accepted
-          path: /tmp/le1rc-one/base
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: '45912699461'
-      - name: Consume accepted covers and prove the single remaining residual
+      - name: Consume exact accepted 11-residual closure and all leaf proofs
         run: |
           set -euo pipefail
-          mkdir -p /tmp/le1rc-one/union
-          python - <<'PY'
-          from pathlib import Path
-          import shutil
-          root=Path('/tmp/le1rc-one')
-          dst=root/'union'
-          for name in ('partial','late','23011','base'):
-              src=root/name
-              assert src.is_dir(),src
-              for p in src.rglob('*.olean'):
-                  q=dst/p.name
-                  if not q.exists(): shutil.copy2(p,q)
-          for name in ('Raw56LE1RCPartialFrontier','Raw56LE23011Cover','Raw56LE23125Bound',
-                       'FourHoleRootFrontier','TNFPilot','SideCycle','AlternatingResidualSweep'):
-              assert (dst/(name+'.olean')).is_file(),name
-          PY
-          cp im-results/agent31-three-hole-tnf/FourHoleResidualRoster.lean /tmp/le1rc-one/union/
-          cp im-results/agent1-raw56/le/Raw56LE1RCOne.lean /tmp/le1rc-one/union/
-          export LEAN_PATH=/tmp/le1rc-one/union
-          cd /tmp/le1rc-one/union
-          lean -o FourHoleResidualRoster.olean FourHoleResidualRoster.lean 2>&1 | tee roster.log
-          lean -o Raw56LE1RCOne.olean Raw56LE1RCOne.lean 2>&1 | tee one.log
-          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" one.log \
-            --require BB6.Agent11Raw56.LE1RCOne.count1 \
-            --require BB6.Agent11Raw56.LE1RCOne.sound1
-          ! grep -Eq 'sorryAx|native_decide|(^| )error:' one.log
+          python im-results/agent1-raw56/le/finish_le1rc.py /tmp/le1rc-full 2>&1 | tee /tmp/le1rc-full-run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le1rc-complete-progress
+          path: |
+            /tmp/le1rc-full-run.log
+            /tmp/le1rc-full/compile.log
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: raw56-le1rc-one-source-accepted
-          path: |
-            /tmp/le1rc-one/union/FourHoleResidualRoster.lean
-            /tmp/le1rc-one/union/FourHoleResidualRoster.olean
-            /tmp/le1rc-one/union/roster.log
-            /tmp/le1rc-one/union/Raw56LE1RCPartialFrontier.olean
-            /tmp/le1rc-one/union/Raw56LE23011Cover.olean
-            /tmp/le1rc-one/union/Raw56LE23125Bound.olean
-            /tmp/le1rc-one/union/Raw56LE1RCOne.lean
-            /tmp/le1rc-one/union/Raw56LE1RCOne.olean
-            /tmp/le1rc-one/union/one.log
+          name: raw56-le1rc-complete-source-accepted
+          path: /tmp/le1rc-full/union/**
           retention-days: 30
           if-no-files-found: error
