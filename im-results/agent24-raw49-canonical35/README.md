@@ -26,14 +26,9 @@ The conditional theorem assumes only:
 \[
 \operatorname{Cover}(\operatorname{WeightedBound}(6766859),p_{49}).
 \]
-The final Raw49 bridge still needs to:
-- authenticate the Canonical35 predecessor closure;
-- import the full Raw49 dependency union (Progress97 base, Progress95 delta, witness artifact, all 19 child artifacts, and the aggregate artifact);
-- prove the exact equality between the path-addressed p49 and **BB6.Agent7Raw49Cut.parent**;
-- lift the local 7,014 Cover to the common 6,766,859 floor using the repository's Cover monotonicity mechanism;
-- source-check the final integrated theorem and export the authenticated Canonical34 successor closure.
+[Raw49Canonical34AfterRaw43.lean](Raw49Canonical34AfterRaw43.lean) is the prepared final bridge. It imports the accepted Raw49 aggregate theorem and Raw49Cut, proves the exact path-parent equality by decide, lifts the 7,014 Cover to 6,766,859 with a kernel-checked Cover.leaf construction, and exports the integrated soundness and exact-at-champion interfaces. This source is prepared but has not yet been compiled against the actual authenticated Canonical35 and Raw49 artifact union.
 
-The aggregate artifact alone is not dependency-closed. See the Raw49 artifact-closure handoff in communications/agent40/.
+The next consumer must authenticate the Canonical35 predecessor closure and import the full Raw49 dependency union (Progress97 base, Progress95 delta, witness artifact, all 19 child artifacts, and aggregate artifact). The aggregate artifact alone is not dependency-closed. See the Raw49 artifact-closure handoff in communications/agent40/.
 
 ## Trust boundary
 
