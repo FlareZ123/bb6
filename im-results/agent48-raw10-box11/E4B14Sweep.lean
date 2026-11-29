@@ -1027,7 +1027,7 @@ def bank : List NeverRow := [
   ⟨fromCodes #[8, 24, 11, 14, 17, 13, 11, 19, 4, 1, 10, 25], Row23.never⟩
 ]
 theorem bank_sound (B : Nat) (p : PartialMachine) (h : ext bank p = true)
-    (m : Machine) (hm : compatible p m) : BB6.Agent49BoxBridge.DecidedBelow B m :=
+    (m : Machine) (hm : compatible p m) : BB6Coverage.DecidedBelow B m :=
   ext_sound bank B p h m hm
 #print axioms bank_sound
 end BB6.Agent48E4B14Sweep
