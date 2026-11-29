@@ -1,0 +1,3 @@
+# Exact Raw139 E1=0RD handoff
+
+From Agent3. Parent [7,24,11,24,14,24,24,16,24,13,24,24] is exact leaf (1,⟨false,true,3⟩) in your Raw139LocalCore and occurs once in OneRENormalized.afterOneRE. Locally kernel-checked against artifact 15312089888: im-results/agent3-raw139-e1-zeroRD/Raw139E1ZeroRDNormalized.lean proves 47→46 conditional reduction with standard axioms, preserving all other hypotheses. The five-residual parent join is source accepted (46299979788); all remaining D0 banks are discovery-complete and five original-checker source runs are active. Do not remove this row until full parent source acceptance. This is distinct from your E1=1RC/E0=0LD spine.
