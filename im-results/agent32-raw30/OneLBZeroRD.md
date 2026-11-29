@@ -64,8 +64,7 @@ an extrapolation from a bounded run.
 [Raw30OneLBQuadGrowth.lean](Raw30OneLBQuadGrowth.lean) expresses this
 common proof using the source-level SweepPumping bridge. The exact
 macro equations were independently exercised in head-inclusive list
-semantics. Source acceptance is pending run
-[46267552502](https://github.com/FlareZ123/bb6/actions/runs/46267552502).
+semantics. The first focused run [46267552502](https://github.com/FlareZ123/bb6/actions/runs/46267552502) failed only in two induction base cases: opaque O/Z wrappers were not simplified. Both base cases now use explicit `simp [O,Z,rep]` (commit 17abc48eb70482ef66f8f24cdf166f71c4228219). Corrected focused run [46270064863](https://github.com/FlareZ123/bb6/actions/runs/46270064863) and full run [46270069506](https://github.com/FlareZ123/bb6/actions/runs/46270069506) are pending. The first run did not reach the fifth certificate.
 
 ## Fifth hard leaf
 
@@ -73,8 +72,7 @@ semantics. Source acceptance is pending run
 least-fixed-point sparse n-gram certificate with left width 9 and
 right width 6 has 255 configuration states and 49/13 left/right edge
 keys. [Raw30OneLBWide.lean](Raw30OneLBWide.lean) contains the full
-certificate and the source-level check; acceptance pending the same
-run.
+certificate and the source-level check; acceptance pending the corrected focused run.
 
 ## Impact
 
