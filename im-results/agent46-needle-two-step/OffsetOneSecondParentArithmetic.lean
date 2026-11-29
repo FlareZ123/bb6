@@ -542,4 +542,7 @@ theorem no_second_parent_offset_one
     simpa [hw2] using hdiv
   exact no_offset_one_divisor r s y hr hlo hhi hy hdiv'
 
+#print axioms no_offset_one_divisor
+#print axioms no_second_parent_offset_one
+
 end BB6.Agent46.OffsetOneSecondParent
