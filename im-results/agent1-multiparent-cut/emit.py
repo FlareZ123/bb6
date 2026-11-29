@@ -89,7 +89,7 @@ def main():
     assert cfg["holes"] == cfg["table"].count("---")
     valid = []
     branch_rows = []
-    for q in range(cfg["cut"]+1):
+    for q in range(min(cfg["cut"],5)+1):
         for w in range(2):
             for r in range(2):
                 index = 12*w + 6*r + q
@@ -129,7 +129,7 @@ def main():
         + ",".join(f"kid{i:02}" if i in valid else ".unresolved" for i in range(24))
         + "]\n"
     )
-    q_values = list(range(cfg["cut"]+1))
+    q_values = list(range(min(cfg["cut"],5)+1))
     source += (
         f"theorem kids_checked (mv : Move) (hv : mv.next.val ≤ {cfg['cut']}) :\n"
         f"    check {B} (child mv) (nextCut {cfg['cut']} mv) (kids mv) = true := by\n"

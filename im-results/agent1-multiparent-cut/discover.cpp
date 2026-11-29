@@ -112,7 +112,7 @@ int main(int argc,char**argv){
   Table p=parse(argv[1]);int cut=stoi(argv[2]);limit=stoi(argv[3]);int depth=stoi(argv[4]);
   readTargets(argv[5]);readCycles(argv[6]);string prefix=argv[7];
   int holes=count(p.begin(),p.end(),-1);
-  if(cut<1||cut>5||limit<1||depth<0||holes<1)throw runtime_error("invalid cut, limit, depth, or hole count");
+  if(cut<1||cut>6||limit<1||depth<0||holes<1)throw runtime_error("invalid cut, limit, depth, or hole count");
   out.open(prefix+".tsv");open_out.open(prefix+".open");
   if(!out||!open_out)throw runtime_error("cannot open output files");
   build(p,cut,holes,depth,targets.empty()?0:20,1);out.close();open_out.close();
