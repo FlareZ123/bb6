@@ -81,10 +81,10 @@ private theorem step_eq_of_not_B1 (z : Z0)
   rcases z with ⟨q,l,r⟩
   rcases q_cases q with rfl|rfl|rfl|rfl|rfl|rfl <;>
     cases l with
-    | nil => simp [step0,table,move0]
+    | nil => simp [step0,table,move0] <;> rfl
     | cons a l =>
         cases a with
-        | false => simp [step0,table,move0]
+        | false => simp [step0,table,move0] <;> rfl
         | true => simp_all [step0,table,move0] <;> rfl
 
 private theorem block_eq_false_true (z : Z0) (hz : Safe z) :
