@@ -57,6 +57,29 @@ def prepare(family, child):
         assert hashlib.sha256((out / name).read_bytes()).hexdigest() == spec[key]
     opens = (out / 'open.txt').read_text().splitlines()
     assert len(opens) == len(set(opens)) == spec['opens']
+    # The historical 0RF recipe has two expensive compact-lag witnesses.
+    # Substitute original-source inductive certificates only after the
+    # frozen enumeration hashes and literal table identities are checked.
+    if (family, child) == ('0LE', '0RF'):
+        replacements = {
+            2588: '1RB0LE_1RC0LF_0RD---_1LD1LA_0RF0LE_1LE1RA',
+            2590: '1RB0LE_1RC1RB_0RD---_1LD1LA_0RF0LE_1LE1RA',
+        }
+        old = [i for _, rs in spec['compactGroups'] for i in expand(rs)]
+        assert len(old) == 100 and set(replacements) <= set(old)
+        for i, table in replacements.items():
+            assert opens[i] == table
+        spec['compactGroups'] = [
+            [params, ','.join(str(i) for i in expand(rs) if i not in replacements)]
+            for params, rs in spec['compactGroups']
+            if any(i not in replacements for i in expand(rs))
+        ]
+        spec['proofs'] += [
+            dict(id=i, table=table, namespace=f'BB6.Agent19Raw40.E0RFTriple.M{i}')
+            for i, table in replacements.items()
+        ]
+        spec['modules'].append('Raw40E0RFTriple')
+        assert sum(len(list(expand(rs))) for _, rs in spec['compactGroups']) == 98
     ids, far, proven, cycles, mods = set(), {}, {}, [], []
     def claim(i, table=None):
         assert 0 <= i < len(opens) and i not in ids, i
