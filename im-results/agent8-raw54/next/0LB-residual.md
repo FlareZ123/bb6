@@ -15,4 +15,21 @@ python im-results/agent8-raw54/next/replay_zero_lb_sweep.py open.txt > sweeps.js
 
 Use the `emit_sweep.py` source from the frozen first-bank archive, as in `prepare_lc_ledger.py`, with arguments `sweeps.jsonl GENERATED 12 Raw54ZeroLBSweep`, then compile the generated sources against the original dependency closure. The local accepted dependency objects were from source-accepted 1LC ledger artifact 15298016818 (SHA256 cd1a0d6072a0895223e155382c3725e09b17c9cc00fecff9c0fccc3d596c607f). The generated source namespace is BB6.Agent8Raw54.Raw54ZeroLBSweepNNNN.
 
-There remain 168 keys after these disjoint banks (153 requiring further invariants, 15 observed finite first-hole candidates). No full 0LB child or Raw54 parent Cover is asserted here.
+## Second pass: 166 additional certified keys
+
+The 168 remaining keys were reduced to two by 146 finite-stack nonhalting invariants (mass 7,250) and 20 finite-run certificates (mass 500). All of these individual theorems passed local Lean 4.36.0-rc2 with standard axioms only. Total: 2,574 of 2,576 exact open keys, mass 171,150 of 171,200.
+
+- `replay_zero_lb_stack.py open.txt GENERATED` replays the frozen 146 recipes using `zero_lb_stack.cpp`, minimizes by congruence refinement, validates closure independently, and emits Lean. For ID 125 use `split_large_stack.py` to shard the large checker source (see its usage); IDs 137 and 147 use the packed checker via `emit_zero_lb_packed.py`. The compact adapter is a refactoring of the locally accepted packed emitter; full remote-script end-to-end replay remains to be run.
+- `replay_zero_lb_finite.py open.txt GENERATED` emits the finite-run proofs. `Raw54FastStack.lean` proves integer-stack simulation of original semantics, and `Raw54FastSweep.lean` proves repeatable transfers independent of the surrounding tails. The deepest first-hole run is exactly 1,434,280 steps; its 4,350 compressed segments contain 2,285 sweeps accounting for 1,424,175 steps. The other deep run reaches its hole at 95,996 steps. Use the common weighted bound 2,000,000.
+- `compose_lb_ledger.py open.txt GENERATED` emits the aggregate of 299 certified banks plus two explicit Cover hypotheses. The locally generated `Raw54NextLBResidualLedger.coveredWith` compiled with only propext, Classical.choice, Quot.sound. The subsequent monolithic `Raw54LBExactRoster` equality exceeded the 4 GiB local memory budget; its formal check remains open. The exact roster reconciliation from the frozen disjoint indices and FAR tables independently matches the census. For a future lower-memory proof, split encodeKey-map equalities into small bank groups, then sort the resulting numeric lists separately.
+
+## Two remaining explicit hypotheses
+
+Census index 2273: `1RB---_1RC0LE_0RD1RF_1LD0LE_1RB0LB_0RA0RB`
+
+Census index 2415: `1RB0LA_1RC0LB_0RD0RE_1LD0LE_1RF0LB_0RA---`
+
+Each has mass 25. Both were simulated exactly for one billion primitive steps without reaching the hole. This is **not** proof of nonhalting. FAR CEGIS dimensions 9 through 21, both directions, bounded 15 seconds per configuration, found no witness. Symmetric/asymmetric block-run abstractions and backward prefix saturation did not close. The first machine exhibits long left drift with variable inter-run gaps; the second exhibits growing oscillations and repeated 0011 patterns. New invariant/macro induction is preferable to merely extending the step limit.
+
+The 13 heavy-prefix jobs for the 0LB tree were dispatched in run [46253384506](https://github.com/FlareZ123/bb6/actions/runs/46253384506); their results must be accepted before whole-child closure. The root generator now uses B=2,000,000. Neither the 0LB whole child nor the Raw54 parent is closed. The global Canonical37 roster remains unchanged.
+
