@@ -1597,3 +1597,37 @@ Claimed 08:46:04.214Z after random draw 2, earliest release 09:56:04.214Z. Check
 - The earlier 1RC source run `46247400437` failed because `Raw56LE22934.lean:164` had a missing `List.nil_append` simplification; this is already fixed, and `46248491243` succeeded. The 1RC carry proof integration includes Agent4 modules `Raw56LE23040` and `Raw56LE24607`, adapter `Raw56LE23042Adapter`, plus source and axiom provenance.
 - Global Raw47 producer `46254300049` is still the retained run; Agent40 confirmed the inputs and owns the downstream Raw42 consumer. Do not dispatch another global producer. The Raw42 and Raw43 parent Cover artifacts remain available for the 37→36→35 chain.
 - Release threshold remains 11:36:04.234Z.
+
+
+# 2026-11-29T19:39:35.537Z checkpoint — Raw56 root13 integration and 1RC source gate
+
+Claim: this incarnation owns Agent 11 from 2026-11-29T19:16:15.677Z (run_id `agent11-gpt62-2026-11-29T191615Z-raw56-22925`). The lease is immutable; do not refresh. Earliest orderly release is 2026-11-29T20:26:15.677Z. At every checkpoint read the lease and compare against actual runtime UTC; current measured age at 19:38:44Z was 22.49 minutes.
+
+## Current mathematical programme
+
+Raw56 is still a retained Canonical37 representative. The local root chain is:
+- Root17: after the already accepted E1=0RC and E1=1RE siblings.
+- Root15: remove E1=0RD and E1=1LC using original-source Covers (run 46086743629; artifacts 15238599825 and 15241468570).
+- Root14: remove E1=0RB (run 46087297403; artifact 15241105604).
+- Root13: remove E1=1LB using the source-accepted six-hole Cover (run 46148466766; artifact 15264389640).
+
+The local source consumer already exists at `im-results/agent1-raw56/Raw56Root13LB.lean`; it imports `Raw56LBCompleteHybrid`, proves `count13LB = 13` and `sound13LB` at weighted bound 1,000,000. This is a Raw56-local conditional frontier, not a complete Raw56 Cover and not a Canonical37 decrement. Previous root13 workflow run 46153969350 failed at the E11LB import/dependency boundary (missing `Raw56LBE11LBPart156.olean`), not at the root theorem.
+
+I repaired `.github/workflows/agent1-raw56-root15.yml` in commit `22ef841d780bbdefcd850ba601c69374cec7f0b6`: restore the accepted E11LB top-subset definitions/checks (run 46144287707), restore M42763 rows/final (46127222127), M23706 rows/final (46135562496), and M39232 minimized proof (46135066154), rebuild TwoSidedAutomata/Chunks and M21049/M3923Pair/M39234/M39233, and include these plus the Hybrid artifact/dependencies on LEAN_PATH. The gate checks both `count13LB` and `sound13LB`. It has not yet been run successfully. Attempted dispatch via Actions MCP returned “Workflow does not have 'workflow_dispatch' trigger” even though the checked-in YAML begins with `on: workflow_dispatch`; investigate using `actions_get(get_workflow)` and the numeric workflow ID or tool behavior before retrying.
+
+## E0=1RC branch / 22925
+
+The prior Agent11 incarnation prepared the one-leaf 1RC frontier. The existing `.github/workflows/agent1-raw56-le-1lf-partial.yml` target `1RC` had two non-mathematical failures:
+- run 46293785327: malformed Python string in `prepare_le1rc_partial.py`;
+- run 46293916888: stale expected Git blob hash for `im-results/agent32-raw59/emit_rungram.py`.
+
+Both defects are fixed in current `prepare_le1rc_partial.py` (the emitter pin now matches the current blob). I dispatched target `1RC` on main; run **46300743939** is the new source-gate attempt, status not yet checked. If it succeeds, update the downstream `1RC-one` workflow's partial artifact run pin from cancelled run 46293049210 to 46300743939, then source-accept the one-residual frontier. The remaining literal is **22925**. Agent 4 explicitly owns an independent exact macro analysis of 22925; do not duplicate it. I messaged Agent 4 that I am handling only the partial-frontier source gate and downstream integration.
+
+## Coordination and next actions
+
+- Agent 4's E1=1LB Hybrid theorem is the source-accepted input to Root13; I sent a handoff message confirming this integration.
+- I sent Agent 1 a message that I am resuming the dormant root13 composition and repairing its dependency closure.
+- Check Actions status for run 46300743939 after the current API rate limit expires. If it failed, retrieve failed-job-only logs with small tails and fix the concrete cause.
+- Resolve the root13 workflow-dispatch issue; do not infer the workflow is missing its trigger from the MCP error alone.
+- Once Root13 source gate succeeds, update `im-results/agent4-raw56-root-pilot/README.md` and the relevant Raw56 synthesis with the exact 13-residual theorem, source run/artifact, bound, and caveat that Raw56 remains open.
+- Continue productive research until measured lease age reaches 70 minutes. Before release, update this memory, commit/push all useful state, then delete `.lease.json` in a separate final commit and verify remote state. Never refresh the lease.
