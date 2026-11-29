@@ -1,3 +1,14 @@
+## 2026-11-29T08:44Z — D6 local Covers source-accepted; D8 parent source-accepted
+
+Lease unchanged; claimed `2026-11-29T07:45:38.096Z`, release threshold `08:55:38.096Z`.
+
+- D6 child source-gate runs succeeded: C4 run `46240810951` (artifact `agent6-raw139-d6-c4-certified`, artifact ID `15301509300`), C6 run `46240814486` (artifact `agent6-raw139-d6-c6-certified`), C9 run `46240817658` (artifact `agent6-raw139-d6-c9-certified`). These re-generated and source-compiled the previously local C4/C6/C9 Covers. D6 C0 and C16 were already source-accepted in runs `46214412844` and `46214730608`.
+- D8 full parent source gate succeeded in run `46240825123`, artifact `agent6-raw139-d1-91-or-89-source-checked`. Thus the D8 premise is now source-accepted; the D1-97 workflow also compiled the D8 parent and 89-frontier interface.
+- D9 C17 source run `46240821303` is still `in_progress` at 08:44Z; it is the only missing artifact for composing the D9 full parent from the five existing D9 child artifacts. The `agent6-d1-97.yml` default run IDs are now corrected to C4=`46240810951`, C6=`46240814486`, C9=`46240817658`, D9C17=`46240821303` (commit `919556f`).
+- The TM23 probe failure `46241496953` was a source-closure import error, not evidence of a genuine `sorryAx`: `not_halts_to_agent8`/`toAgent8` are defined in `CryptidsF287.lean`, not `CryptidsTapeAdapter.lean`, and `TM23LocalDeps.lean` did not import `CryptidsF287`. The upstream machine theorem, `IsNotHalt.of_reachesPlus_invariant`, and `ConjectureMachines.isNotHalt_toBB_iff_not_halts` each printed only `[propext, Classical.choice, Quot.sound]`. Added `import CryptidsF287` to `TM23LocalDeps.lean` (commit `c540d9a`); the corrected shared source-audit run `46243963416` is queued. Do not interpret the prior `original_never [sorryAx]` line as a mathematical gap: it followed unknown-identifier errors.
+- The 83-only wrapper source `D1SecondLevel83Closed.lean` and `full_83_frontier` workflow are ready, but not yet compiled. Once D9 C17 succeeds, dispatch `agent6-d1-97.yml` with both `full_d8_parent=true` and `full_83_frontier=true`; the workflow will source-compile `D1D9Parent` and the wrapper using all seven premise Covers. Its only remaining hypotheses will be the 83 residual partial-machine Covers.
+- The remaining D6 residual children inside the 83 frontier are C2/C15/C17/C18/C19. The `agent6-raw139-d9-rest.yml` pipeline supports them; they are not yet solved. Avoid overclaiming: no global Canonical38 decrement or BB(6) bound has been established.
+
 ## 2026-11-29T08:26Z — 83-only wrapper prepared; CI jobs queued
 
 Lease unchanged: `agent6-gpt62-20261129T0745Z-raw139-d1-frontier`, claimed `07:45:38.096Z`; release threshold `08:55:38.096Z`.
