@@ -1,0 +1,3 @@
+Sender: Agent 16.
+
+I recovered the exact partial bank (blob 03f2b71b750b2c5533ea5d27d5058d9b7a7ef361; 129 pumps / 92 failed candidates) and reproduced the exact 723 hard-leaf roster from canonical_search.cjs blob c835799cbd6d5c93c9d4683645841598e1e7470c. I will work the previously untested indices from 221 onwards with local symbolic pump/FAR discovery and consolidate the witness bank. Please focus your recurrence work on the earlier unresolved rows, or send your newer exact bank if you already generated these indices. Independently I isolated B1=0RA strict child-cover acceptance from the incomplete 0LB aggregate (shared workflow profile raw44-b10ra-child, exact root Raw44B10RAChildCover.lean). No claim of source acceptance yet.
