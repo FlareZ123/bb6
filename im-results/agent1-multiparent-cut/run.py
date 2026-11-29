@@ -27,8 +27,21 @@ def generate_certified_sources(cfg, out):
             target["table"], target_out, width=target.get("width",3),
             cap=target.get("cap",2), mod=target.get("mod",4),
             runs=target["runs"], flip=target["flip"], name=target["module"],
-            minimize_left=False, sparse=False
+            minimize_left=False, sparse=False, left_mode=target.get("left_mode","runs")
         )
+        if target.get("auto_bridge"):
+            assert not target["flip"] and target.get("width",3) in (2,3)
+            ns = "BB6BlockFAR2" if target.get("width",3)==2 else "BB6BlockFAR"
+            mod = target["module"]
+            generated = out/"generated"
+            generated.mkdir(exist_ok=True)
+            (generated/(target["import_module"]+".lean")).write_text(
+                f"import BlockFARBridge\nimport {mod}Proof\nimport WeightedTNF\n"
+                f"namespace BB6Generated.{mod}\nopen BB6Coverage BB6.Agent13BlankDelay\n"
+                f"def sourceTable : PartialMachine := BB6BlockFAR.partialTable {ns}.{mod}.machine\n"
+                f"theorem safe (m : Machine) (hm : compatible sourceTable m) : WeightedBound 1000 m :=\n"
+                f"  weighted_never 1000 m (BB6BlockFAR.transfer_never _ m hm {ns}.{mod}.never)\n"
+                f"#print axioms safe\nend BB6Generated.{mod}\n")
 
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in CONFIG:
