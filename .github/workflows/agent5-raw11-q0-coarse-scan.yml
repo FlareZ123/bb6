@@ -1050,7 +1050,11 @@ jobs:
               raise SystemExit('prior artifact contains forbidden axiom marker')
           PY
             fi
-            python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-precompiled-union /tmp/prior-recovery
+            PRIOR_DIR=/tmp/prior-recovery
+            if [ -f /tmp/prior-recovery/coarse-union/manifest.json ]; then
+              PRIOR_DIR=/tmp/prior-recovery/coarse-union
+            fi
+            python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-precompiled-union "$PRIOR_DIR"
             PRECOMPILED=/tmp/coarse-precompiled-union
           else
             test -z "$PRIOR_RECOVERY_ARTIFACT"
@@ -1724,6 +1728,33 @@ jobs:
               raise SystemExit(f'final manifest does not contain every exact shard root: {by_shard}')
           print(f'all {len(seen)} exact roots across 64 shards present in dependency-closed manifest')
           PY
+      - name: Print compact recovery-selection diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for name in ('recovery-inputs.json', 'missing-by-shard.json', 'skipped-recovery-artifacts.json'):
+              path = pathlib.Path('/tmp') / name
+              if not path.is_file():
+                  continue
+              data = json.loads(path.read_text())
+              if name == 'recovery-inputs.json':
+                  print('RECOVERED_SHARDS=' + json.dumps(data.get('recovered_shards', []), separators=(',', ':')))
+                  print('SKIPPED_RECOVERY_ARTIFACTS=' + json.dumps(data.get('skipped_recovery_artifacts', []), separators=(',', ':')))
+              else:
+                  print(name.upper().replace('-', '_') + '=' + json.dumps(data, separators=(',', ':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: raw11-q0-join-diagnostics-${{ inputs.parent_id }}
+          path: |
+            /tmp/recovery-inputs.json
+            /tmp/missing-by-shard.json
+            /tmp/skipped-recovery-artifacts.json
+            /tmp/coarse-union-preflight.json
+          if-no-files-found: warn
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: failure() || cancelled()
         with:
