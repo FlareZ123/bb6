@@ -23,14 +23,16 @@ theorem phase_error_bounds
         (-2*y+54)*word4 e i := by
   intro i hi
   induction i with
-  | zero =>
-      simp [hU,hV,lead,word4]
+  | zero => simp [hU,hV,lead,word4]; omega
   | succ i ih =>
-      have hp := ih (by omega)
-      obtain ⟨hph,hu,hv⟩ := hs i (by omega)
-      simp only [lead,word4,hu,hv]
+      obtain ⟨hvl,hvh,hul,huh⟩ := ih (by omega)
+      obtain ⟨_,hu,hv⟩ := hs i (by omega)
+      have hb := (word4_bound e i).1
+      have hmono := Int.mul_le_mul_of_nonneg_right
+        (show -2*(y+42*((i+1:Nat):Int))+6≤-2*(y+42*(i:Int))+6 by omega) hb
+      simp only [lead,word4,hu,hv,Int.natCast_succ]
       cases he : e i <;> cases hh : ph i <;>
-        simp [he,hh] at hp ⊢ <;> grind +ring
+        simp [he,hh] <;> grind +ring
 
 /-- A base-four 0/1 word whose first temporal digit is true has the
     expected leading-place lower bound. -/
@@ -44,12 +46,17 @@ theorem word4_first_true (e : Nat → Bool) (i : Nat)
       · subst i
         simp [word4,h0]
       · have hi' : 1≤i := by omega
-        have hh := ih hi' h0
+        have hh := ih hi'
         simp only [word4,Int.pow_succ]
         have hb : 0≤(if e i then (1:Int) else 0) := by
           cases e i <;> simp
         have heq : (i+1-1)=i := by omega
         rw [heq]
+        have hp : (4:Int)^i=4*(4:Int)^(i-1) := by
+          calc
+            (4:Int)^i = 4^((i-1)+1) := by congr; omega
+            _ = 4*(4:Int)^(i-1) := by rw [Int.pow_succ,Int.mul_comm]
+        rw [hp]
         have hm := Int.mul_le_mul_of_nonneg_left hh (by decide : (0:Int)≤4)
         omega
 
