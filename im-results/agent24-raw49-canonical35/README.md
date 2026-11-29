@@ -18,6 +18,8 @@ The existing planned global path is:
 
 The first two edges are being source-checked by the existing consumer path. Do not assume Canonical35 exists until the Raw43 integrated theorem and authenticated successor package have actually passed.
 
+Before compiling the prepared modules, compile `im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean` against the authenticated Canonical37 closure; that source module is not itself part of the precompiled Canonical37 package. Then compile `Raw49AfterCanonical35Conditional.lean` against the authenticated Raw43/Canonical35 module and finally `Raw49Canonical34AfterRaw43.lean` against the full Raw49 artifact union.
+
 ## Prepared theorem
 
 [Raw49AfterCanonical35Conditional.lean](Raw49AfterCanonical35Conditional.lean) imports the existing Raw43 integrated module and Agent19's path-based Raw49 membership module. It recomputes, by Lean decide, that Raw49 occurs exactly once in the actual Canonical35 roster and retains raw identifier 49. It then defines the 34-entry roster and proves the conditional complement theorem using the already accepted Raw42/Raw43 soundness theorem.
