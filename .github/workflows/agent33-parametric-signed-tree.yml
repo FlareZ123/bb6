@@ -26,7 +26,8 @@ jobs:
                 x.maxDepth !== 14 ||
                 x.maxParameterPeriod !== 16 ||
                 x.totalFamilies !== 230 ||
-                x.totalTerminalLeaves !== 70) {
+                x.totalTerminalLeaves !== 70 ||
+                x.safeFamiliesChecked <= 0) {
               throw new Error("parametric certificate summary mismatch: " + JSON.stringify(x));
             }
             console.log("PASS: 30 all-parameter affine families close; exceptional residue 2047 remains.");
