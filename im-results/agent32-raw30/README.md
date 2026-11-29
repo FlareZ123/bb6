@@ -32,3 +32,7 @@ Exact depth-three TSV SHA256: 6dc20fb9e37baf761b90a729e0f0ba04359962ff19d62fd818
 ## Open proof obligations
 
 A deeper candidate cut (four decisions) has 2217 splits, 18920 side cycles, 4608 state-closure leaves and 26016 residual four-hole cylinders, literal mass 20,912,890,625 (13.705472%). **Not yet checked.** The largest monolithic generated child exceeds the local per-command time cap; shard the second-level children and compose their proof terms instead of repeating that evaluation. Prioritize actual complete child Covers or a further proof-carrying reduction, not raw mass alone. The present result does not change Canonical38, determine BB(6), or prove any undisposed completion nonhalting.
+
+## Further progress
+
+The [second certified refinement and hard leaf proofs](Next.md) reduce the exact conditional frontier to 2028 cylinders and prove four previously difficult 0LB leaves nonhalting. The full Raw30 Cover is still open.
