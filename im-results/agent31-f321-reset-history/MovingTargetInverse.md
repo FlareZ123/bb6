@@ -135,3 +135,65 @@ proved root-specific forward/anchor restrictions. The residual
 sparse parameters still require exclusion; density zero alone
 does not prove the root avoids them. A successful root-specific
 exclusion would advance the conditional upper-bound interface.
+
+## Theorem 4: polynomial-state membership without the astronomical target
+
+There is an exact alternative to enumerating crossing words. For fixed
+k,s,L as above, start a virtual positive-integer system at
+  x=42k+44, y=126k+146+14s, p=0, S=0.
+Use two inverse letters:
+  H: if 2|y, then (x,y,p,S)->(x+y/2+7,y/2,p+1,S+1).
+  F: if 4|x, then (x,y,p,S)->(x/4,y+3x/4+42,p+2,S+6).
+Reject states having even p and odd y. Accept on reaching p>=L.
+This accepts iff the original target has a guarded Phase6 inverse
+suffix crossing L. In particular rejection excludes the actual
+root's producing state, without any bound on its forward history.
+
+Proof: let B=2^(m+4). Initially 7U=B-x, 7V=3B-y. Evolve the B
+coefficients by the homogeneous part of the inverse equations and
+evolve x,y by the displayed affine maps. After weighted depth p, the
+B coefficients have denominator dividing 2^p. For p<=L+1<=m-2
+their B multiples are even integers. Since the original rational
+coordinates have dyadic denominators and 7 is odd, their integrality
+is equivalent to integrality of the virtual coordinates. Their
+parities agree with the virtual coordinates. The required mod-3
+Phase6 condition follows as before, and at even p the parity
+condition is exactly even y. The guard/positivity barrier of
+Theorem 1 applies to every such inverse word. The virtual system
+is therefore exact up to the crossing, both directions.
+
+Now x+y=N+7S, where N=168k+190+14s, and p<=S<=3p. The virtual
+coordinates remain positive. The continuation depends only on
+x,y and the parity of p, which equals the parity of S. Thus if
+two paths give the same state (x,S), keep only the larger p:
+it can follow every continuation of the smaller p and reaches
+the threshold at least as soon. Process S in increasing order,
+with one map x -> maximum p per layer. H advances S by 1 and F
+by 6, so only seven layers need be kept. Before acceptance,
+S<=3(L-1). Each layer has at most N+21L possible values of x.
+This yields O(L*(N+L)) state updates and O(N+L) stored states.
+All integer sizes are O(log(N+L)) bits. At maximal depth
+L=24k+18 the state bound is O((k+1)*(k+s+1)); FarOne membership
+is therefore polynomial in the numeric parameter k, rather than
+exponential in k or requiring a representation of 2^(24k+25).
+
+Implementation: moving_target_virtual.cjs (exact BigInt arithmetic).
+The caller must supply s in [0,A(k)] divisible by 3; the CLI checks
+this bound with a bit-length/power-of-two test. The exported function
+does not construct A. The seven-layer dynamic program was compared
+with independent literal actual-counter inverse DFS on 5,400
+(k,s,L) cases, including strip endpoints, with no mismatches.
+For an illustrative independent finite application, running the
+virtual check at maximal L for each 0<=k<=100000 and s=0 rejected
+all 100001 cases, with 560848 total processed states. Maximum
+visited weight over this range was 51 (at k=14054). Reproduce:
+    const {virtual}=require('./moving_target_virtual.cjs');
+    for(let k=0n;k<=100000n;k++)
+      if(virtual(k,0n,24n*k+18n).ok) throw Error(String(k));
+This is a new exact local-predecessor exclusion of the FarOne
+branch across that range (computational, not Lean-certified); it
+does NOT exclude the MiddleOdd branch, prove the full root avoids
+these anchors, or establish an all-k cutoff. In particular do not
+extrapolate the observed small inverse depths. The new finite
+virtual system is a candidate for a separate uniform termination
+argument, which would be stronger than the density-zero theorem.
