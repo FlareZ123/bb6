@@ -38,3 +38,8 @@ The earlier candidate-only status above has since been partially superseded by s
 The combined candidate in [Raw55AcceptedSubset.md](Raw55AcceptedSubset.md) uses only these four accepted branches and leaves 241 five-hole residual Covers. Its combined Lean source gate is run [46283630999](https://github.com/FlareZ123/bb6/actions/runs/46283630999) (pending at the time of this update). This is an intermediate conditional refinement, not a complete Raw55 Cover or a global maximality proof.
 
 Do not count E1=0RB: its source audit [run 46272341244](https://github.com/FlareZ123/bb6/actions/runs/46272341244) ended with runner shutdown before the final theorem audit. Likewise, the 225-residual six-sibling candidate in `Raw55SiblingProgress.lean` uses additional 0RD/LB/RF branches and remains a separate unaccepted candidate.
+
+
+## Experimental extension
+
+A stronger but unvalidated candidate adds E1=0LB and E1=0RF to the accepted RA/RE/LC/RD1 composition, with proposed 219 residuals and a 255-entry Canonical37 graft. See [Raw55AcceptedSubsetPlusLBRF.md](Raw55AcceptedSubsetPlusLBRF.md). The LB/RF Covers have not yet passed an original-source gate; do not count the 219/255 figures as accepted.
