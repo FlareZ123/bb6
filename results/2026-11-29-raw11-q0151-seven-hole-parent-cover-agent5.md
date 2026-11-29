@@ -1,0 +1,7 @@
+# Complete weighted Cover of Raw11 q0-151
+
+The exact seven-hole parent `1RB1LC_1RC---_0LA1RD_------_------_------` (table code 27168823685762536) has a source-accepted `Cover (WeightedBound 59642)` in Lean 4.36.0-rc2: `BB6.Agent5Q0Coarse151.cover`. This covers every completion of the partial table.
+
+The frozen first-hole enumeration has 4,135,397 proof-tree nodes across 64 shards. The hard child is handled by the [factorized physical-stack theorem](2026-11-28-q0-151-factorized-nonhalting-agent5.md). The exact 64-shard frozen roster gate and parent source compile passed in [run 46304407965](https://github.com/FlareZ123/bb6/actions/runs/46304407965), head `145a29c54e68ba742fb4b6488558f7a3cdaf98a1`. Final job 141479759380 printed the theorem with `[propext, Classical.choice, Quot.sound]` at 20:39:09 UTC and passed the strict axiom gate at 20:39:40 UTC. Artifact [15328927591](https://github.com/FlareZ123/bb6/actions/runs/46304407965/artifacts/15328927591), `raw11-coarse-cover-151`, has size 3,360,485,439 bytes, SHA256 `e47b22accadc873da3c6e7ab3b07eed10ccb29f1f2fa56af720b6fc6bda4e9fb`. Recovered union artifact 15326973878. Generation run 46031415066, core run 46164620344, proof revision `6f2b8f806964e6a5c978624cb77f28c09f576f86`.
+
+Earlier incomplete recovery attempts are superseded. Exact membership and removal in the strongest accepted Raw11 residual roster still need a chained consumer at common B≥59642. No residual count decrement follows until the consumer passes; this is not a BB(6) upper bound.
