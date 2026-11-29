@@ -115,7 +115,7 @@ The earlier mis-mapped single-root attempt **46274856945** failed in `recover-pl
 
 ## Join contract
 
-The next aggregate `recover-join` should use `recovery_runs=[46190374838,46234663330,46235938083,46251012236,46275382413,46289626304]`, `prior_recovery_run=46287184511`, `prior_recovery_artifact=raw11-q0-partial-union-148`, and `compile_timeout=600`. The prior-union run itself must not be included in `recovery_runs`. This assumes the ten one-root jobs in 46289626304 complete and their artifacts are accepted; if not, use their partial artifacts for another targeted recovery cycle.
+The next aggregate `recover-join` should use `recovery_runs=[46190374838,46234663330,46235938083,46251012236,46275382413,46289626304]`, `prior_recovery_run=46287184511`, `prior_recovery_artifact=raw11-q0-partial-union-148`, and `compile_timeout=600`. Pass `split_roots=["Agent5Q0Coarse148Sub_root_2_r_17_r_23","Agent5Q0Coarse148Sub_root_18_r_10_r_1","Agent5Q0Coarse148Sub_root_2_r_17_r_21","Agent5Q0Coarse148Sub_root_19_r_1_r_14","Agent5Q0Coarse148Sub_root_18_r_1_r_1","Agent5Q0Coarse148Sub_root_18_r_0_r_1","Agent5Q0Coarse148Sub_root_18_r_7_r_17","Agent5Q0Coarse148Sub_root_2_r_5_r_18","Agent5Q0Coarse148Sub_root_18_r_22_r_4","Agent5Q0Coarse148Sub_root_16_r_22_r_4","Agent5Q0Coarse148Sub_root_18_r_22_r_10","Agent5Q0Coarse148Sub_root_16_r_6_r_3"]` (all 12 roots, including the already-present shard50 and shard54 roots) with split revision `d37a5f5480002d981c22ee520679102f84482882`. The prior-union run itself must not be included in `recovery_runs`. This assumes the ten one-root jobs in 46289626304 complete and their artifacts are accepted; if not, use their partial artifacts for another targeted recovery cycle.
 
 Set:
 
