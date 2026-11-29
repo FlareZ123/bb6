@@ -36,6 +36,7 @@ EVIDENCE_FILES = (
     "raw39-parent-accepted.json",
     "raw39-la-source-manifest.json",
     "raw39-object-merge.json",
+    "canonical40-raw57-delta.json",
 )
 
 
@@ -139,6 +140,30 @@ def raw39_la_source_pin(evidence: Path, source: Path, object_path: Path) -> dict
         "object_merge_mode": merge_mode,
         "kernel_equivalence_audit": audit,
     }
+
+
+def validate_canonical40_source_pin(evidence: Path, raw112: dict, module_map: dict) -> dict:
+    predecessor = raw112["accepted_predecessor"]
+    pin = predecessor["canonical40_source_pin"]
+    canonical40_parent = predecessor["canonical40"]
+    delta_path = evidence / "canonical40-raw57-delta.json"
+    delta = json.loads(delta_path.read_text(encoding="utf-8"))
+    assert sha(delta_path) == pin["canonical40_delta_report_sha256"]
+    assert pin["canonical40_delta_run_id"] == canonical40_parent["run_id"]
+    assert pin["canonical40_delta_artifact_id"] == canonical40_parent["artifact_id"]
+    assert pin["canonical40_delta_artifact_sha256"] == canonical40_parent["artifact_sha256"]
+    assert delta["source_revision"] == pin["canonical40_delta_source_revision"]
+    assert delta["parent"] == pin["raw57_parent"]
+    assert delta["root_sha256"] == pin["accepted_olean_sha256"]
+    assert pin["recompiled_olean_sha256"] == pin["accepted_olean_sha256"]
+    assert delta["delta_objects"]["Raw57ParentCover.olean"] == pin["raw57_parent_object_sha256"]
+    raw57_source = REPO / pin["raw57_parent_source_path"]
+    assert raw57_source.is_file() and sha(raw57_source) == pin["raw57_parent_source_sha256"]
+    assert module_map["Raw57ParentCover"]["source_sha256"] == pin["raw57_parent_source_sha256"]
+    assert module_map["Raw57ParentCover"]["olean_sha256"] == pin["raw57_parent_object_sha256"]
+    assert module_map["Canonical40Extra57"]["source_sha256"] == pin["source_sha256"]
+    assert module_map["Canonical40Extra57"]["olean_sha256"] == pin["accepted_olean_sha256"]
+    return pin
 
 
 def copy_replay_tree(source: Path, destination: Path) -> None:
@@ -358,6 +383,7 @@ def package(args: argparse.Namespace) -> int:
     modules = manifest["modules"]
     module_map = {entry["module"]: entry for entry in modules}
     assert len(module_map) == len(modules)
+    canonical40_pin = validate_canonical40_source_pin(evidence_dir, raw112, module_map)
     stage_map = {item["module"]: item for item in stage_index["stage_modules"]}
     assert len(stage_map) == len(stage_index["stage_modules"])
     assert set(stage_map) <= set(module_map)
@@ -486,6 +512,7 @@ def package(args: argparse.Namespace) -> int:
         "remaining_residual_count": 37,
         "raw47_parent_run_id": RAW47_RUN_ID,
         "raw39_la_source_pin": raw39_pin,
+        "canonical40_source_pin": canonical40_pin,
         "module_count": len(modules),
         "object_count": len(modules),
         "total_object_bytes": total_object_bytes,
