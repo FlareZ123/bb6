@@ -36,7 +36,7 @@ Starting at state A, head \(4k\), with the block \([0,4k-1]\) filled with 1:
 
 Total duration is \(6+(4k+4)+4+4(2k+1)=12k+18\), giving the stated recurrence and invariant. The missing F0 instruction is never consulted in this trace. This is a proof sketch pending formalization against the repository's BB6Coverage.run semantics; do not yet treat it as a NeverHalts theorem.
 
-A promising formal route is to complete F0 arbitrarily, prove the event-time configuration recurrence and the no-F0-read prefix invariant, then use an equivalent prefix-agreement lemma to transfer the trace to every compatible completion. The contract-level pattern is documented in im-results/agent8-coverage-contract/Frontier.lean; check type identity before reusing that module directly. This would yield NeverHalts for the one-hole partial table and can be inserted as an Audit.proven leaf in the Raw45 hybrid tree.
+A promising formal route is to adapt the already source-accepted sweep proof skeleton in Raw45D2DLGrowth.lean: it uses SweepPumping's Z0, run0, sweepL, sweepR, and never_of_growth. For this residual, the natural phase is state A with a left list of 4k ones and an empty right list, and the macro length is 12k+18. The existing DL-growth table differs in its B1/C1 transitions, so the sweep lemmas must be re-instantiated rather than reusing its theorem unchanged. This would yield NeverHalts for the one-hole partial table and can be inserted as an Audit.proven leaf in the Raw45 hybrid tree.
 
 ## Other unresolved residuals
 
@@ -56,4 +56,4 @@ Key aa first exposed:
 
 Here F0 is unassigned.
 
-These should be analyzed for analogous expanding-block or translated-growth invariants. The current generator's n-gram search only tries widths 1--6 and its 1,000-step cycle search; it correctly leaves these cases unresolved. A JS port used during exploration misclassified some leaves, so trust the Python generator and Lean source gates.
+These should be analyzed for analogous expanding-block or translated-growth invariants. The current generator's n-gram search only tries widths 1--6 and its 1,000-step cycle search; it correctly leaves these cases unresolved. The existing Raw45D2DLGrowth.lean proof is the best immediate template for a kernel-checked growth extension. A JS port used during exploration misclassified some leaves, so trust the Python generator and Lean source gates.
