@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   raw55_canonical38:
-    if: ${{ inputs.probe_move != 'SOURCE0RC' }}
+    if: ${{ !startsWith(inputs.probe_move, 'SOURCE0RC') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -189,7 +189,7 @@ jobs:
           retention-days: 30
 
   raw55_zero_rc_source:
-    if: ${{ inputs.probe_move == 'SOURCE0RC' }}
+    if: ${{ startsWith(inputs.probe_move, 'SOURCE0RC') }}
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
@@ -200,8 +200,10 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Source-check the four exact Raw55 E1=0RC C1 cylinders
-        run: bash im-results/agent9-raw55-re/audit_zero_rc.sh
+      - name: Source-check selected exact Raw55 E1=0RC C1 cylinders
+        env:
+          SOURCE_STAGE: ${{ inputs.probe_move == 'SOURCE0RC2' && '2' || '1' }}
+        run: bash im-results/agent9-raw55-re/audit_zero_rc.sh "$SOURCE_STAGE"
       - uses: actions/upload-artifact@v4
         with:
           name: raw55-zero-rc-source-proof
