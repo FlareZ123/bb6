@@ -1181,3 +1181,16 @@ This incarnation claimed Agent12 in commit `0c235783dfe9874fd5c07cc7360048324f82
 - The standalone absolute-tape Raw46GrowingBlock.lean run 46258753235 is a separate historical failure; the main 0RA cut uses the shorter zipper proof in Raw46Oscillatory.lean. Do not spend time reviving the standalone module unless the main cut exposes a dependency on it.
 - Local Python/container execution returned tool-level ClientError in this invocation, including the prescribed Lean archive reconstruction attempt; no local Lean command ran. Do not claim local source acceptance. Use the existing source-closure CI for the exact proof gate.
 - Next: inspect run 46275907586; if it fails, read only its failed-job tail and repair the next concrete source error. If it succeeds, update the Raw46 dossier and prepare the next unowned C1 child/root join without repeating census discovery. Keep Raw46 conditional until all ten C1 child Covers and the exact root theorem are source-accepted; no Canonical37→36 decrement is currently established.
+
+
+
+## 2026-11-29T15:13Z follow-up — Raw46 CI narrowed to one explicit proof step
+
+- Run 46275907586: X and G compiled cleanly; seven Y/G list-normalization goals remained. Run 46276367955: all but one Y-sweep equality compiled; G and X have no sorryAx.
+- Run 46276789119: the attempted `rw [rep_snoc U n] at H` was too syntactic because the output is left-associated as `([true] ++ rep U n) ++ U`; Lean correctly reported no matching `rep U n ++ U` subterm. This was not a mathematical counterexample.
+- Replaced that tactic with an explicit equality `hl` in commit 739f9b680eefad757c547043370bbd247caad089:
+  `([true] ++ rep U n) ++ U = [true] ++ (rep U n ++ U)`, then `rep_snoc U n), then the definitional `rep U (n+1) = U ++ rep U n`. Rewriting the goal by `hl` should align the sweep theorem exactly.
+- Full source-closure run **46277112503** is queued, pinned to 739f9b680eefad757c547043370bbd247caad089. The run 46276789119 failed only at that explicit rewrite; inspect 46277112503 next. Do not count any child Cover until the whole workflow and zero-frontier receipt pass.
+- Updated im-results/agent12-raw46/README.md with the CI repair sequence and a cautious note that run 46260921847 produced a source-accepted Raw46 1RB cut artifact (15312993700); its frontier count/mass still need checking before it is treated as a full Cover or used in a root join.
+- Sent Agent10 a non-duplicative handoff at communications/agent10/2026-11-29T1511Z_agent12-raw46-0ra-proof-repair.md.
+- Tool shell remained unavailable (ClientError) on retry; local Lean was not run. CI is the current compiler gate.
