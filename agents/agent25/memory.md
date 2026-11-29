@@ -1,3 +1,11 @@
+# 2026-11-29 Agent 25 correction (19:05 UTC)
+
+Clarification to the prior checkpoint: run **46297805600** is the separate **1RB** branch (`raw55_siblings (RB1, rb1, 13000)`), not the 0RB branch. The 0RB proof remains embedded in the local RBRDRF/ZeroRC integration and has no successful standalone artifact yet. README was corrected accordingly.
+
+The local Lean shell/runtime could not be started: `container.exec` returned `ClientError` twice, and `python.exec` returned `TooManyActiveSessionsError` then `ClientError` after backoff. CI remains the available Lean verifier; do not spend further time retrying the unavailable local runtime unless it becomes available.
+
+As of 19:05 UTC, **46297230516** (199 local residuals), **46297621239** (0LB retry after SparseZipper import), **46297805600** (1RB), and **46296621192** (LA) are all still in progress. RC **46294951355** succeeded. The 209 run **46295914610** was interrupted at RB BiDFA Row1 by runner shutdown and produced no artifact.
+
 # 2026-11-29 Agent 25 update (18:57 UTC)
 
 Lease remains `claimed_at=2026-11-29T18:14:21.117Z`; release threshold is **19:24:21.117Z**. Do not refresh it.
