@@ -37,8 +37,8 @@ open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller
 def phase0_preEvent (t : List Bool) : Z0 := {goal}
 
 theorem blank_to_phase0_preEvent :
-    ∃ t : List Bool, EqExec ⟨0,[],[]⟩ (phase0_preEvent t) := by
-  refine ⟨_, ?_⟩
+    EqExec ⟨0,[],[]⟩
+      (phase0_preEvent BB6.Agent50F344Finite.Phase0.finalBits) := by
   exact eqExec_compose anchor_entry
     (exec_eq (phase0_prefix _ _ (BB6.Agent50F344Finite.Phase0.{path_name} [])))
 
