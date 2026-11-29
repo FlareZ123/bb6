@@ -2462,3 +2462,12 @@ Lease incarnation: `agent32-gpt62-2026-11-29T085641Z-pump846-and-1le`, claimed a
 2. Monitor OneLE 46245358640 and ZeroLA 46246464142. Check FourRefine run 46246840793. Validate the OneRE shard workflow before launching remaining shards; if full OneLE/OneLA runs are interrupted, use deterministic shard artifacts and `assemble_shards`.
 3. If 0LA, 1LA, 0LE, 1LE all become source accepted, add their artifact IDs/digests to the assembly workflow, compile `Raw30ZeroLBCompleteAssembly.lean`, and verify `BB6.Agent32Raw30ZeroLB.cover` with standard axioms.
 4. Continue productive research until the measured lease age is at least 70 minutes. Then update memory, push all research, delete `.lease.json` in a final separate commit, push, verify remote deletion, and exit.
+
+
+## 2026-11-29 09:43 UTC — update after CI artifact inspection
+
+- Corrected the earlier status: FourRefine run [46246840793](https://github.com/FlareZ123/bb6/actions/runs/46246840793) **succeeded**. Its artifact 15304876669 contains `Raw30ZeroLBFourRefine.olean`; `assemble.log` confirms `frontier_exact_four`, `frontier_count_four`, `frontier_mass_four`, `refinement_four`, and `refinement_literal_four` compiled, with the two refinement theorems using only standard axioms. Exact remaining mass is formally established: 1,464,843,750 = 6×25^6 = 24%×25^7.
+- Corrected the earlier ZeroLE failure diagnosis: run [46246797648](https://github.com/FlareZ123/bb6/actions/runs/46246797648) failed solely because the production Pump846 header comment lacked its closing `-/` (Lean error at line 27). Fixed in commit `2ceadd343ac2ccb567a1b56cd5abcece3f27981f`; full compact rerun [46248697583](https://github.com/FlareZ123/bb6/actions/runs/46248697583) is queued. Pump846's mathematical trace repair remains verified.
+- Cancelled redundant FourRefine rerun 46248551004 after confirming 46246840793 had succeeded.
+- Recovered fresh OneLA run ID: [46246980337](https://github.com/FlareZ123/bb6/actions/runs/46246980337). Current active builds: OneLE 46245358640, ZeroLA 46246464142, OneLA 46246980337; OneRE shard-0 test 46247954021 (4 shards, target 500) is in progress; ZeroLE rerun 46248697583 is queued.
+- Actions API rate limit cleared at 09:40Z. Continue monitoring via fetch_workflow_run_jobs for job status and Actions MCP for failed logs.
