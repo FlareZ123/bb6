@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "far14v19", "residual14v19", "child14v04", "child14v03", "child14v20"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "far14v19", "residual14v19", "child14v04", "child14v03", "child14v20", "child16v01"]
         default: "proofs"
 permissions:
   contents: read
@@ -784,4 +784,58 @@ jobs:
             /tmp/box27-d14v19-residual/preflight.log
             /tmp/box27-d14v19-residual/generation.log
             /tmp/box27-d14v19-residual/lean.log
+          if-no-files-found: error
+
+  child16v01:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'child16v01' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted Box27 source dependency closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/box27-child16v01/old
+      - name: Generate exact child 16/1
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-child16v01
+          mkdir -p "$W/generated"
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+          python tools/lean_compile_closure.py --workdir "$W/preflight" --source-root "$W/old/generated" --source-root "$D" --source-root im-results/agent13-coverage --jobs 4 --manifest "$W/preflight/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" "$D/Box27D16V01Counter.lean" 2>&1 | tee "$W/preflight.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/preflight.log" BB6.Agent49.Box27D16V01Counter.never
+          python "$D/generate_orbit_child.py" 16 7 1 "$W/generated" --synthesize 2>&1 | tee "$W/discovery.log"
+          grep -q "WeightedBound 255 m" "$W/generated/Box27Orbit16V01Source.lean"
+          python "$D/compact_join.py" "$W/generated/Box27Orbit16V01Source.lean"
+      - name: Compile and audit source child Cover
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-child16v01
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root im-results/agent13-coverage --source-root "$D" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/preflight/manifest.json" --precompiled-dir "$W/preflight" --theorem BB6.Agent49.Box27Orbit16V01.source_bound --parent-table "8,-1,11,-1,13,13,16,1,-1,-1,-1,-1" --weighted-bound 255 --artifact-name raw10-box27-child16v01 --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27D16V01Counter.lean" --provenance-input "$D/refined_far.py" --provenance-input "$D/dynamic_sweep_bank.py" "$W/generated/Box27Orbit16V01Source.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit16V01.bound BB6.Agent49.Box27Orbit16V01.source_bound BB6.Agent49.Box27D16V01Counter.never
+      - name: Upload checked child closure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-child16v01
+          path: |
+            /tmp/box27-child16v01/closure/
+            /tmp/box27-child16v01/generated/
+            /tmp/box27-child16v01/preflight.log
+            /tmp/box27-child16v01/discovery.log
+            /tmp/box27-child16v01/lean.log
           if-no-files-found: error
