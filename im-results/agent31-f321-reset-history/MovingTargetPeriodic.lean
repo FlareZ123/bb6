@@ -75,7 +75,7 @@ theorem accept_shift (n x y u v : Nat) :
       have hhph := phase_shift 2 (x+y/2+7) (y/2) (2*u+v) v
       have hfph := phase_shift 1 (x/4) (y+3*(x/4)+42) u (4*v+3*u)
       simp only [accept]
-      rw [hph,hg,fg,hh.1,hh.2,hhph,hf.1,hf.2,hfph]
+      rw [hph,hg,fg,hh.1,hh.2,hhph,hf.2,hf.1,hfph]
     | succ n =>
       have hp : 2^(n+2+2)=2*2^(n+1+2) := by
         rw [show n+2+2=(n+1+2)+1 by omega,pd]
@@ -109,16 +109,21 @@ theorem producer_shift (L k s u v : Nat) :
     accept L (42*(k+2^(L+1)*u)+44)
       (126*(k+2^(L+1)*u)+146+14*(s+2^(L+1)*v)) =
     accept L (42*k+44) (126*k+146+14*s) := by
+  have hp : 2^(L+2)=2*2^(L+1) := pd (L+1)
+  have hmul (a m b : Nat) : (2*a)*(m*b)=(2*m)*(a*b) := by ac_rfl
+  have h42 : 42*(2^(L+1)*u)=2*2^(L+1)*(21*u) :=
+    hmul 21 (2^(L+1)) u
+  have h126 : 126*(2^(L+1)*u)=2*2^(L+1)*(63*u) :=
+    hmul 63 (2^(L+1)) u
+  have h14 : 14*(2^(L+1)*v)=2*2^(L+1)*(7*v) :=
+    hmul 7 (2^(L+1)) v
   have hx : 42*(k+2^(L+1)*u)+44 =
       42*k+44+2^(L+2)*(21*u) := by
-    rw [Nat.mul_add,pd]
-    rw [show 42*(2^(L+1)*u)=2*2^(L+1)*(21*u) by ac_rfl]
+    rw [Nat.mul_add,hp,h42]
     omega
   have hy : 126*(k+2^(L+1)*u)+146+14*(s+2^(L+1)*v) =
       126*k+146+14*s+2^(L+2)*(63*u+7*v) := by
-    rw [Nat.mul_add,Nat.mul_add,pd,Nat.mul_add]
-    rw [show 126*(2^(L+1)*u)=2*2^(L+1)*(63*u) by ac_rfl,
-      show 14*(2^(L+1)*v)=2*2^(L+1)*(7*v) by ac_rfl]
+    rw [Nat.mul_add,Nat.mul_add,hp,Nat.mul_add,h126,h14]
     omega
   rw [hx,hy]
   exact accept_shift L _ _ _ _
