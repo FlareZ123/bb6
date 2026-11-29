@@ -17,19 +17,19 @@ on:
       d6c4_run_id:
         description: Run uploading the certified D6 C4 artifact
         type: string
-        default: ""
+        default: "46240810951"
       d6c6_run_id:
         description: Run uploading the certified D6 C6 artifact
         type: string
-        default: ""
+        default: "46240814486"
       d6c9_run_id:
         description: Run uploading the certified D6 C9 artifact
         type: string
-        default: ""
+        default: "46240817658"
       d9c17_run_id:
         description: Run uploading the certified D9 C17 artifact
         type: string
-        default: ""
+        default: "46240821303"
 permissions:
   contents: read
   actions: read
