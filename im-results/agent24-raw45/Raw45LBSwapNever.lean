@@ -27,12 +27,10 @@ theorem swapNever {p : PartialMachine}
   have hr := rename_run swapEF m blank n
   rw [hb] at hr
   rw [hr] at h
-  -- The source bridge yields the same blank configuration as emptyAt 0;
-  -- normalize before case-splitting so the contradiction is kernel-visible.
-  have hblank : blank = emptyAt 0 := rfl
-  rw [← hblank] at h
   cases he : run m n blank with
-  | none => simp [he] at h
+  | none =>
+      have hfalse : False := by simpa [he] using h
+      exact False.elim hfalse
   | some c => rfl
 
 #print axioms swapNever
