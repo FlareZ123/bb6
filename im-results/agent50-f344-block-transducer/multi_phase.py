@@ -56,7 +56,7 @@ def fullpre(mode,n0,N,success_cost,pre):
         q,d,b[i],c=t;i+=d;cost+=c
     raise RuntimeError('prefix cap')
 
-def bridge(b,q,i,steps,mode,n):
+def bridge(b,q,i,steps,mode,n,return_state=False):
     a=dict(enumerate(b));remaining=steps
     while remaining:
         t=T[q,a.get(i,0)];assert t is not None
@@ -76,7 +76,8 @@ def bridge(b,q,i,steps,mode,n):
     top=h+mode;bottom=min(ones)
     out=[sum(int(p-o in ones)<<(3-o) for o in range(4)) for p in range(top,bottom-1,-4)]
     assert out[:3*mode+n]==([3,3,0] if mode else [])+[6]*n
-    return out[3*mode+n:]
+    suffix=out[3*mode+n:]
+    return (suffix,q,i,a) if return_state else suffix
 
 def main():
     data=[
