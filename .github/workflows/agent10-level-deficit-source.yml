@@ -2,6 +2,12 @@ name: Agent 10 #746 level-deficit original-source audit (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Git ref containing the exact source closure to audit"
+        required: false
+        default: "main"
+        type: string
 
 permissions:
   contents: read
@@ -12,6 +18,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
       - name: Install Lean 4.36.0-rc2
         run: |
           set -eu
