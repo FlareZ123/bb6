@@ -170,7 +170,7 @@ function helperBlock(parentName,slot,childNs){
       body+=indent+`intro ${v}\n`;
       if(k<5){
         body+=indent+`refine Fin.cases (by exact ${childNs[ids[k]]}.cover) ?_ ${v}\n`;
-        indent+="  ";
+        // Fin.cases leaves one goal; keep subsequent tactics at this indentation.
       }else{
         body+=indent+`exact Fin.cases (by exact ${childNs[ids[k]]}.cover) (fun z => Fin.elim0 z) ${v}\n`;
       }
