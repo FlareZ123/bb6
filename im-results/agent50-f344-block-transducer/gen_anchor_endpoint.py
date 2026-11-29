@@ -8,9 +8,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from suffix_acceleration import SEED
 
-WIDTH = 1024
+WIDTH = 4096
 STEPS = 251_499_091
-HEAD = 256
+HEAD = 1024
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -25,7 +25,7 @@ def main() -> None:
     n, q, h, Q, H, cost, child_count = map(int, (n, q, h, Q, H, cost, child_count))
     if n != WIDTH or h != HEAD or q != 0 or cost != STEPS or child_count != len(children):
         raise SystemExit(f"unexpected anchor root: {fields[:9]}")
-    if Q != 1 or H != 893:
+    if Q != 1 or H != 1661:
         raise SystemExit(f"unexpected frontier endpoint q/head: {(Q, H)}")
     if any(c not in "01" for c in w + W) or len(w) != WIDTH or len(W) != WIDTH:
         raise SystemExit("malformed root tape words")
@@ -34,9 +34,9 @@ def main() -> None:
     seed = [int(c, 16) for c in SEED]
     seed_literal = "[" + ", ".join(map(str, seed)) + "]"
     target_left_len = 44 + 4 * len(seed)  # include the explicit trailing blank sentinel block
-    left_padding = 894 - target_left_len
-    right_padding = WIDTH - 894
-    if target_left_len != 688 or left_padding != 206 or right_padding != 130:
+    left_padding = 1662 - target_left_len
+    right_padding = WIDTH - 1662
+    if target_left_len != 688 or left_padding != 974 or right_padding != 2434:
         raise SystemExit(f"unexpected aligned anchor lengths: {(target_left_len, left_padding, right_padding)}")
     text = f"""import HierBlock
 import BlankPadding
