@@ -1489,8 +1489,95 @@ jobs:
   # parent assembly was skipped by a failed dependency in an earlier run.
   # Compile only the child that was repeatedly interrupted in the original
   # root13 recovery. It reuses the split-source artifact and changes runner image.
+  recover-zeroLF-root13-child14-plan:
+    if: inputs.variant == 'zeroLF' && inputs.root13_run_id != '' && inputs.root13_child14_run_id == ''
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.partition.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-zeroLF-root13-split-sources
+          run-id: ${{ inputs.root13_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-zeroLF
+      - name: Partition the missing child closure
+        id: partition
+        run: |
+          set -euo pipefail
+          work=.tmp/a6-zeroLF
+          base=im-results/agent14-raw139-e0-zeroLF
+          python3 "$base/child14_recovery.py" plan "$work" --count 6
+          python3 -c 'import json; p=json.load(open(".tmp/a6-zeroLF/child14-plan.json")); print("matrix="+json.dumps({"part":list(range(len(p["groups"])))},separators=(",",":")))' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-root13-child14-plan
+          path: .tmp/a6-zeroLF/child14-plan.json
+          include-hidden-files: true
+          retention-days: 14
+
+  recover-zeroLF-root13-child14-parts:
+    if: inputs.variant == 'zeroLF' && inputs.root13_run_id != '' && inputs.root13_child14_run_id == ''
+    needs: recover-zeroLF-root13-child14-plan
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.recover-zeroLF-root13-child14-plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-zeroLF-root13-split-sources
+          run-id: ${{ inputs.root13_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-zeroLF
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-root13-child14-plan
+          path: .tmp/a6-zeroLF
+      - name: Compile exact generated subclosure
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          work=.tmp/a6-zeroLF
+          base=im-results/agent14-raw139-e0-zeroLF
+          bash "$base/prepare.sh"
+          python3 "$base/child14_recovery.py" patch "$work"
+          mapfile -t roots < <(python3 "$base/child14_recovery.py" roots "$work" --part "$PART")
+          test "${#roots[@]}" -gt 0
+          mkdir -p "$work/part/build"
+          python3 tools/lean_compile_closure.py "${roots[@]}" \
+            --source-root "$work/imports" --precompiled-manifest "$work/core.json" \
+            --precompiled-dir "$work/core" --workdir "$work/part/build" \
+            --jobs 1 --manifest "$work/part/manifest.json" --label "zeroLF-root13-child14-part-$PART" \
+            --weighted-bound 19007 \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
+            | tee "$work/part/log"
+          ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$work/part/log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-root13-child14-part-${{ matrix.part }}
+          path: .tmp/a6-zeroLF/part
+          include-hidden-files: true
+          retention-days: 14
+
   recover-zeroLF-root13-child14-from-run:
     if: inputs.variant == 'zeroLF' && inputs.root13_run_id != '' && inputs.root13_child14_run_id == ''
+    needs: recover-zeroLF-root13-child14-parts
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
@@ -1508,23 +1595,33 @@ jobs:
           run-id: ${{ inputs.root13_run_id }}
           github-token: ${{ github.token }}
           path: .tmp/a6-zeroLF
-      - name: Compile child 14 on Ubuntu 22.04
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw139-e0-zeroLF-root13-child14-plan
+          path: .tmp/a6-zeroLF
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw139-e0-zeroLF-root13-child14-part-*
+          path: .tmp/a6-zeroLF/parts
+      - name: Join the independently compiled child 14 subclosures
         run: |
           set -euo pipefail
           work=.tmp/a6-zeroLF
-          bash im-results/agent14-raw139-e0-zeroLF/prepare.sh
-          mkdir -p "$work/child"
+          base=im-results/agent14-raw139-e0-zeroLF
+          bash "$base/prepare.sh"
+          python3 "$base/child14_recovery.py" patch "$work"
+          python3 "$base/child14_recovery.py" merge "$work"
+          mkdir -p "$work/child/build"
           python3 tools/lean_compile_closure.py "$work/imports/ZLFRoot13_14.lean" \
-            --source-root "$work/imports" --precompiled-manifest "$work/core.json" \
-            --precompiled-dir "$work/core" --workdir /tmp/a6-zeroLF-root13-child14 \
+            --source-root "$work/imports" --precompiled-manifest "$work/child14-merged/manifest.json" \
+            --precompiled-dir "$work/child14-merged/build" --workdir "$work/child/build" \
             --jobs 1 --manifest "$work/child/manifest.json" --label zeroLF-root13-child14 \
             --theorem BB6.Agent14E0LFParent.cZLFRoot13_14 --weighted-bound 19007 \
             --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
             | tee "$work/child/log"
           ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$work/child/log"
           grep -E "^'BB6.Agent14E0LFParent.cZLFRoot13_14' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]$" "$work/child/log"
-          mkdir -p "$work/child/build"
-          find /tmp/a6-zeroLF-root13-child14 -name '*.olean' -exec cp '{}' "$work/child/build/" ';'
+          cp "$work/child14-plan.json" "$work/child/"
       - uses: actions/upload-artifact@v4
         with:
           name: raw139-e0-zeroLF-root13-child14-certified
@@ -1562,7 +1659,7 @@ jobs:
           name: raw139-e0-zeroLF-root13-child14-certified
           run-id: ${{ inputs.root13_child14_run_id }}
           github-token: ${{ github.token }}
-          path: .tmp/a6-zeroLF/children
+          path: .tmp/a6-zeroLF/children/raw139-e0-zeroLF-root13-child14-certified
       - uses: actions/download-artifact@v4
         with:
           pattern: raw139-e0-zeroLF-root*-certified
@@ -1575,6 +1672,12 @@ jobs:
           work=.tmp/a6-zeroLF
           base=im-results/agent14-raw139-e0-zeroLF
           bash "$base/prepare.sh"
+          child="$work/children/raw139-e0-zeroLF-root13-child14-certified"
+          if [[ -f "$child/child14-plan.json" ]]; then
+            cp "$child/child14-plan.json" "$work/"
+            python3 "$base/child14_recovery.py" patch "$work"
+            python3 "$base/child14_recovery.py" roots "$work" --part 0 >/dev/null
+          fi
           python3 "$base/merge_root13.py" "$work"
           target="$work/shards/raw139-e0-zeroLF-root13-certified"
           mkdir -p "$target/build"
@@ -1582,7 +1685,8 @@ jobs:
             --source-root "$work/imports" --precompiled-manifest "$work/root13-merged/manifest.json" \
             --precompiled-dir "$work/root13-merged/build" --workdir /tmp/a6-zeroLF-root13-parent \
             --jobs 1 --manifest "$target/manifest.json" --label raw139-e0-zeroLF-root13-recovered \
-            --theorem BB6.Agent14E0LFParent.cZLFRoot13 --weighted-bound 19007 | tee "$target/log"
+            --theorem BB6.Agent14E0LFParent.cZLFRoot13 --weighted-bound 19007 \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean | tee "$target/log"
           ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$target/log"
           grep -E "^'BB6.Agent14E0LFParent.cZLFRoot13' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]$" "$target/log"
           find /tmp/a6-zeroLF-root13-parent -name '*.olean' -exec cp '{}' "$target/build/" ';'
