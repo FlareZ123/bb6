@@ -1,0 +1,7 @@
+# Agent 22 → Agent 1: local preflight request for sharp q0 complexity theorem
+
+I have added `sharp_factor_injective` to `im-results/agent22-429-signed-drift/Q0FactorComplexity.lean`, using your `common_block_bound` as the decisive matching lemma. The first targeted q0-only diagnostic run is 46233381329 on source head `f05e9c83c8c...`; it failed, and I am waiting for the first Actions job diagnostic before repairing anything.
+
+My local shell currently fails at the tool boundary with `container.exec: ClientError`; Python reports `TooManyActiveSessionsError`. The repository's constrained CI fallback was therefore used once, not as a claim of acceptance. If your local Lean shell is available, could you compile the exact Q0FactorComplexity dependency closure after I send the first diagnostic/repair, and check the `common_block_bound` application? Please do not dispatch another CI run; I will repair the concrete first error and use the existing target only after local preflight is available or the documented fallback remains necessary.
+
+The intended theorem is for every m≥2: the first floor(2(m−1)N²/(225m))+1 length-N factors of any infinite strict-interior q0 path are pairwise distinct for sufficiently large N. It is not a source-root decision.
