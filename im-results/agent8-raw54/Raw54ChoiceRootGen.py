@@ -48,9 +48,14 @@ namespace BB6.Agent8Raw54.ChoiceRootClosed
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole BB6.Agent8Raw54.OneRDGraft BB6.Agent8Raw54.KeyJoin
 open BB6.Agent8Raw54.ChoiceBranches BB6.Agent8Raw54.ChoiceRoot BB6.Agent8Raw54.ResidualLedger
 '''
+    def has_open(t):
+        return t[0]=='open' or (t[0]=='split' and any(map(has_open,t[3])))
     for i in heavy:
         b=f'Raw54ChoiceBranch{i:02d}'
-        s+=f'theorem subset{i:02d} : included {b}.keys ResidualLedger.keys = true := by decide +kernel\ntheorem cover{i:02d} : Cover (WeightedBound 100000) ChoiceRoot.p{i:02d} :=\n  transportCover (by decide) (by decide +kernel) ({b}.coverWith (by decide) (checkedSubset subset{i:02d} ResidualLedger.covered))\n'
+        if has_open(t[3][i]):
+            s+=f'theorem subset{i:02d} : included {b}.keys ResidualLedger.keys = true := by decide +kernel\ntheorem cover{i:02d} : Cover (WeightedBound 100000) ChoiceRoot.p{i:02d} :=\n  transportCover (q := {b}.p) (Nat.le_refl 100000) (by decide +kernel) ({b}.coverWith (by decide) (checkedSubset subset{i:02d} ResidualLedger.covered))\n'
+        else:
+            s+=f'theorem cover{i:02d} : Cover (WeightedBound 100000) ChoiceRoot.p{i:02d} :=\n  transportCover (q := {b}.p) (a := 1006) (by decide) (by decide +kernel) {b}.cover\n'
     s+='theorem cover : Cover (WeightedBound 100000) ChoiceRoot.p :=\n  ChoiceRoot.root '+' '.join(f'cover{i:02d}' for i in heavy)+'\n#print axioms cover\nend BB6.Agent8Raw54.ChoiceRootClosed\n'
     (out/'Raw54ChoiceRootClosed.lean').write_text(s)
 if __name__=='__main__': emit(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))
