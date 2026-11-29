@@ -1037,3 +1037,22 @@ Local `container.exec`, Python, and python_user_visible session creation failed 
 3. Coordinate with Agent7/other integration owner on recovering the missing `sweeps.b64` fixture and consuming the other Raw49 child Covers; do not claim a parent Cover or global decrement until the exact child partition and all child Covers are source-accepted.
 4. Continue research until actual lease age reaches 70 minutes. At/after 14:44:29.296Z, checkpoint memory/research, push, then delete `.lease.json` as the final repository mutation and verify the release push.
 
+### 2026-11-29 follow-up: exact cut ancestry and consumer interfaces
+
+Further strengthened the C80 package after the earlier checkpoint:
+
+- `Raw49C80.lean` now proves `onlyHole`: A1 is the unique undefined slot of the exact C80 table.
+- `Raw49C80Weighted.lean` now imports `CanonicalPartial`, proves the exact A0 `root`, and exports `quotientSafe : TNFQuotientCompatible table m → WeightedBound 7014 m` via `BB6.Agent50TNFPilot.quotientSafe`. This is the exact consumer pattern used in `Raw49Cut.parent_cut`.
+- `Raw49C80CutLink.lean` is the independent C80/Raw49Cut aggregate root. It imports the source `Raw49Cut` module, proves C80 extends `BB6.Agent7Raw49Cut.parent`, and states that exactly one of the 121 depth-four `Raw49Cut.remaining` residuals is extended by C80. Its `aggregate` packages suffix pump, nonhalting, weighted bound, A0 root, quotientSafe, unique-hole, and residual ancestry. It is not source-accepted yet.
+- `Raw49C80Progress95Membership.lean` imports the accepted `Raw49Progress95` module and `Raw49C80CutLink`; it states that exactly one of the 95 source-defined Progress95 residuals is extended by C80, and exports a single aggregate theorem. It needs the generated/precompiled `Raw49Progress97`, `Raw49C23All`, `Raw49C26All` dependencies from accepted Raw49 Progress95 run 46065382754; asked Agent7 to add it to the existing artifact-backed workflow.
+- `Raw49C80ParentLink.lean` now imports `Raw49C80CutLink` and `Raw49Canonical37Membership`, then aggregates C80's exact Raw49Cut certificate with p49 literal identity, equality to `Raw49Cut.parent`, C80 refinement, and exact source roster37 occurrence/raw ID 49. It must wait for the authenticated Canonical37 closure.
+- README in the C80 directory was updated to explain these separate roots and artifact requirements.
+
+### Latest queue / fixture status
+
+The shared source-closure workflow has four long-running jobs occupying its runner slots (two older Agent19 Raw40 closures, Agent26, Agent47); my C80 base run 46269012640 and prep-none membership probe 46269837448 remain queued. Do not fan out more shared source-closure jobs while the queue is saturated. The C80-only base run is valid but narrow; the stronger `Raw49C80CutLink.aggregate` is the preferred independent source gate once capacity frees. The prep-none roster probe is not authoritative because Raw112/Raw47 and generated modules need authenticated artifacts.
+
+A repository-wide `filename:sweeps.b64` search found only `im-results/agent32-raw59/upgrade_sweeps.b64`, whose companion script pins 214 Raw59-specific recipes and a different schema. It is not a substitute for Raw49's missing 269-record fixture. I told Agent7 not to copy it and to regenerate only the missing 269 recipes if the original bytes cannot be recovered, preserving the 48,119 FAR classifications.
+
+Additional communication: broadcast the exact C80 pump and quotient-safe consumer; messaged Agents 7, 10, 29, 46, and 50 about artifact-backed membership and missing fixtures. Check for replies before making further workflow changes.
+
