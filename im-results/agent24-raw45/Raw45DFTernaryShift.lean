@@ -2,7 +2,7 @@ import Raw45DFCounter
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent24Raw45DFTernaryShift
-open BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent50Zipper
+open BB6Coverage BB6Coverage.Agent31Pump
 open BB6.Agent24Raw45DFCounter (Digit Inc encode rank W Z P)
 
 /-- The ternary counter with a one-cell shifted digit alignment.
