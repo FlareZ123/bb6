@@ -137,23 +137,23 @@ theorem capStop (k : Nat) :
 theorem carry (L : List Bool) (h : Good L) (k : Nat) :
     ∃ t L', 0<t ∧ Good L' ∧ run0 table t (phase k L) = some (front L') := by
   induction h generalizing k with
-  | nil => exact ⟨_,_,by omega,pad_good k _ Good.cap1,emptyStop k⟩
-  | cap1 => exact ⟨_,_,by omega,pad_good k _ (Good.cap2 false),capStop k⟩
+  | nil => exact ⟨1+(3*k+8),_,by omega,pad_good k _ Good.cap1,emptyStop k⟩
+  | cap1 => exact ⟨2+(3*k+9),_,by omega,pad_good k _ (Good.cap2 false),capStop k⟩
   | cap2 b =>
     cases b with
-    | false => exact ⟨_,_,by omega,pad_good k _ (Good.cap2 true),zeroStop k [true]⟩
+    | false => exact ⟨1+(3*k+8),_,by omega,pad_good k _ (Good.cap2 true),zeroStop k [true]⟩
     | true =>
       exact ⟨3+(1+(3*(k+1)+8)),_,by omega,pad_good (k+1) _ Good.cap1,
         join0 (carryCap k) (emptyStop (k+1))⟩
   | digit a b L hg ih =>
     cases a with
     | false =>
-      exact ⟨_,_,by omega,pad_good k _ (Good.digit true b L hg),
+      exact ⟨1+(3*k+8),_,by omega,pad_good k _ (Good.digit true b L hg),
         zeroStop k (b::false::L)⟩
     | true =>
       cases b with
       | false =>
-        exact ⟨_,_,by omega,pad_good k _ (Good.digit false true L hg),
+        exact ⟨2+(3*k+9),_,by omega,pad_good k _ (Good.digit false true L hg),
           oneStop k (false::L)⟩
       | true =>
         obtain ⟨t,L',ht,hg',hr⟩ := ih (k+1)

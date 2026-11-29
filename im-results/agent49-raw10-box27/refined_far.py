@@ -5,6 +5,13 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # D16/D1=1: exact independently discovered closure dimensions
+    # (53,81,689), (5,12,68), (13,12,227), (8,12,50), (8,10,42).
+    (8,18,11,7,13,13,16,1,4,24,-1,4): ("r",7,3,6),
+    (8,18,11,21,13,13,16,1,4,-1,7,7): ("gm",3,2),
+    (8,18,11,21,13,13,16,1,4,-1,24,7): ("gm",3,2),
+    (8,20,11,7,13,13,16,1,4,22,-1,10): ("gm",3,5),
+    (8,20,11,7,13,13,16,1,4,24,-1,10): ("gm",2,5),
     (8,1,11,17,13,13,14,3,4,22,20,-1): ("f",3,4),
     (8,24,11,-1,13,13,14,19,4,11,12,20): ("gm",3,3),
     (8,23,11,-1,13,13,14,19,22,17,4,24): ("r",7,2,3),

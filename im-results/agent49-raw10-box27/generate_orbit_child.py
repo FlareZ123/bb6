@@ -151,6 +151,7 @@ def initial_known_rows(d,v):
         known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
     if (d,v)==(14,3):known=(*known,*COUNTER14_ROWS)
     if (d,v)==(14,20):known=(*known,*COUNTER20_ROWS)
+    if (d,v)==(16,1):known=(*known,(8,19,11,6,13,13,16,1,8,23,3,-1))
     return known
 
 def discover(d,s,v,dynamic_out=None):
