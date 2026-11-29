@@ -34,6 +34,9 @@ jobs:
           if [ -f "$s/EvenParentFatalDecomposition.lean" ]; then
             lean -o "$s/EvenParentFatalDecomposition.olean" "$s/EvenParentFatalDecomposition.lean" | tee -a /tmp/axioms
           fi
+          if [ -f "$s/OddStreakBudget.lean" ]; then
+            lean -o "$s/OddStreakBudget.olean" "$s/OddStreakBudget.lean" | tee -a /tmp/axioms
+          fi
           if grep -E 'sorryAx|native_decide|uses sorry' /tmp/axioms; then exit 1; fi
           echo "PASS: new arithmetic at pinned source"
       - name: Compile exact original-source dependency closure
