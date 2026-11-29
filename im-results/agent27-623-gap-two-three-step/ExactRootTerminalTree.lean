@@ -287,3 +287,194 @@ theorem target_halt_implies_exact_terminal_tree
 #print axioms target_halt_implies_exact_terminal_tree
 
 end BB6.Agent27ExactRootTerminalTree
+
+
+namespace BB6.Agent27GuardedForest
+
+variable {α : Type} (guard : α → Bool) (candidate : Bool → α → Option α)
+
+def parents (p : α) : List α :=
+  if guard p then (candidate true p).toList ++ (candidate false p).toList else []
+
+def frontier : Nat → α → List α
+  | 0, p => [p]
+  | k+1, p => (parents guard candidate p).flatMap (frontier k)
+
+def Path (next : α → Option α) : Nat → α → α → Prop
+  | 0, s, p => s=p
+  | k+1, s, p => guard p=true ∧ ∃ q, next q=some p ∧ Path next k s q
+
+variable (next : α → Option α)
+variable (exactParent : ∀ p q, guard p=true →
+  (next q=some p ↔ candidate true p=some q ∨ candidate false p=some q))
+
+include exactParent in
+theorem mem_parents (p q : α) : q ∈ parents guard candidate p ↔
+    guard p=true ∧ next q=some p := by
+  cases h : guard p with
+  | false => simp [parents,h]
+  | true => simpa [parents,h,Option.mem_toList] using (exactParent p q h).symm
+
+include exactParent in
+theorem mem_frontier (k : Nat) (s p : α) :
+    s ∈ frontier guard candidate k p ↔ Path guard next k s p := by
+  induction k generalizing p with
+  | zero => simp [frontier,Path]
+  | succ k ih =>
+    simp only [frontier,List.mem_flatMap,Path,mem_parents guard candidate next exactParent,ih]
+    constructor
+    · rintro ⟨q,⟨hg,hq⟩,hs⟩
+      exact ⟨hg,q,hq,hs⟩
+    · rintro ⟨hg,q,hq,hs⟩
+      exact ⟨q,⟨hg,hq⟩,hs⟩
+
+theorem parents_length (p : α) : (parents guard candidate p).length ≤ 2 := by
+  unfold parents
+  cases h : guard p <;> cases h1 : candidate true p <;> cases h2 : candidate false p <;> simp [h,h1,h2]
+
+theorem flatMap_length_le {β γ : Type} (f : β → List γ) (C : Nat)
+    (hf : ∀ p, (f p).length ≤ C) (l : List β) :
+    (l.flatMap f).length ≤ l.length*C := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.flatMap_cons,List.length_append,List.length_cons,Nat.add_mul,Nat.one_mul]
+    have h := hf a
+    omega
+
+theorem frontier_length (k : Nat) (p : α) :
+    (frontier guard candidate k p).length ≤ 2^k := by
+  induction k generalizing p with
+  | zero => simp [frontier]
+  | succ k ih =>
+    rw [frontier,Nat.pow_succ]
+    calc
+      _ ≤ (parents guard candidate p).length*2^k := flatMap_length_le _ _ ih _
+      _ ≤ 2*2^k := Nat.mul_le_mul_right _ (parents_length guard candidate p)
+      _ = _ := Nat.mul_comm _ _
+
+def iter (next : α → Option α) : Nat → Option α → Option α
+  | 0, p => p
+  | k+1, p => (iter next k p).bind next
+
+theorem path_iter (k : Nat) (s p : α) (h : Path guard next k s p) :
+    iter next k (some s)=some p := by
+  induction k generalizing p with
+  | zero => simpa [Path,iter] using congrArg some h
+  | succ k ih =>
+    obtain ⟨_,q,hq,hs⟩ := h
+    simp [iter,ih q hs,hq]
+
+#print axioms mem_frontier
+#print axioms frontier_length
+#print axioms path_iter
+end BB6.Agent27GuardedForest
+
+namespace BB6.Agent27ExactRootTerminalTree
+open BB6.Agent27GuardedForest
+open BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+open BB6.Agent49ParitySource
+open BB6.Agent49InverseWindowSource
+open BB6.Agent41ExactAncestorTree
+open BB6.Agent41ExactParentRays
+open BB6.Agent27FailureBudgetDecoder
+
+def ready (p : Nat × Nat) : Bool :=
+  decide (20<p.2 ∧ 2*inverseBudget p.2≤p.1 ∧ p.1%2=0)
+
+theorem ready_iff (p : Nat × Nat) : ready p=true ↔ decoderReady p.1 p.2 := by
+  simp [ready,decoderReady]
+
+def pairNext (p : Nat × Nat) : Option (Nat × Nat) :=
+  (highLevelNext (.D p.1 p.2)).map fun | .D a d => (a,d)
+
+theorem pairNext_iff (p q : Nat × Nat) : pairNext p=some q ↔
+    highLevelNext (.D p.1 p.2)=some (.D q.1 q.2) := by
+  rcases p with ⟨a,d⟩
+  rcases q with ⟨x,y⟩
+  unfold pairNext
+  cases h : highLevelNext (.D a d) with
+  | none => simp
+  | some s => cases s; simp
+
+def candidate (b : Bool) (p : Nat × Nat) : Option (Nat × Nat) :=
+  branchCandidate b p.1 p.2
+
+theorem pair_exact_parent (p q : Nat × Nat) (h : ready p=true) :
+    pairNext q=some p ↔ candidate true p=some q ∨ candidate false p=some q := by
+  rcases p with ⟨x,y⟩
+  rcases q with ⟨a,d⟩
+  have hg := (ready_iff _).mp h
+  rw [pairNext_iff]
+  simpa [candidate,branchCandidate] using exact_parent_candidates hg.1 hg.2.1 hg.2.2
+
+/-- All exact guarded fifth-preterminal states for a terminal minimum q.
+    Invalid decoder rows are rejected at every level. -/
+def rootForest (q : Nat) : List (Nat × Nat) :=
+  (terminalRow q).flatMap (frontier ready candidate 4)
+
+theorem mem_rootForest (q : Nat) (s : Nat × Nat) : s ∈ rootForest q ↔
+    ∃ p : Nat × Nat, p ∈ terminalRow q ∧ Path ready pairNext 4 s p := by
+  simp only [rootForest,List.mem_flatMap,mem_frontier ready candidate pairNext pair_exact_parent]
+
+theorem rootForest_length_le (q ell : Nat) (h : 2*(q+3)≤3^ell) :
+    (rootForest q).length≤16*(4*ell+5) := by
+  unfold rootForest
+  have hrows := terminalRow_length_le q ell h
+  calc
+    _ ≤ (terminalRow q).length*16 := flatMap_length_le _ _ (frontier_length ready candidate 4) _
+    _ ≤ (4*ell+5)*16 := Nat.mul_le_mul_right _ hrows
+    _ = _ := Nat.mul_comm _ _
+
+theorem path_run {k : Nat} {s p : Nat × Nat} {t : Nat}
+    (hroot : run t=some (.D s.1 s.2)) (h : Path ready pairNext k s p) :
+    run (t+k)=some (.D p.1 p.2) := by
+  induction k generalizing p with
+  | zero =>
+    have hs : s=p := h
+    subst p
+    simpa using hroot
+  | succ k ih =>
+    obtain ⟨_,q,hq,hs⟩ := h
+    have hprev := ih hs
+    have hnext := (pairNext_iff q p).mp hq
+    change (run (t+k)).bind highLevelNext=some (.D p.1 p.2)
+    rw [hprev,Option.bind_some]
+    exact hnext
+
+theorem rootForest_hit (q t u v : Nat) (hr : run t=some (.D u v))
+    (hm : (u,v) ∈ rootForest q) : run (t+5)=none := by
+  obtain ⟨p,hp,hs⟩ := (mem_rootForest q (u,v)).mp hm
+  have hrun := path_run hr hs
+  have hstop := ((mem_terminalRow_iff q p.1 p.2).mp (by simpa using hp)).2.2
+  change (run (t+4)).bind highLevelNext=none
+  rw [hrun,Option.bind_some,hstop]
+
+theorem halt_implies_rootForest_hit (hh : BusyBeaver.IsHalt target) :
+    ∃ q t u v, run t=some (.D u v) ∧ (u,v) ∈ rootForest q := by
+  obtain ⟨t,ru,rv,qx,qy,px,py,x,y,a,d,n,b₁,b₂,b₃,b₄,
+    hr,hn,hscale,hupper,hray,hR,hQ,hP,hX,hstop,hreadyQ,hreadyP,
+    hreadyX,hreadyA,hMass,hrow,hword⟩ := target_halt_implies_exact_terminal_tree hh
+  refine ⟨min a d,t,ru,rv,hr,(mem_rootForest _ _).mpr ⟨(a,d),hrow,?_⟩⟩
+  refine ⟨(ready_iff _).mpr hreadyA,(x,y),(pairNext_iff _ _).mpr hX,?_⟩
+  refine ⟨(ready_iff _).mpr hreadyX,(px,py),(pairNext_iff _ _).mpr hP,?_⟩
+  refine ⟨(ready_iff _).mpr hreadyP,(qx,qy),(pairNext_iff _ _).mpr hQ,?_⟩
+  exact ⟨(ready_iff _).mpr hreadyQ,(ru,rv),(pairNext_iff _ _).mpr hR,rfl⟩
+
+theorem halt_iff_rootForest_hit : BusyBeaver.IsHalt target ↔
+    ∃ q t u v, run t=some (.D u v) ∧ (u,v) ∈ rootForest q := by
+  constructor
+  · exact halt_implies_rootForest_hit
+  · rintro ⟨q,t,u,v,hr,hm⟩
+    apply isHalt_iff_highLevel_acceleration.mpr
+    refine ⟨t+5,?_⟩
+    have h := rootForest_hit q t u v hr hm
+    have hn := Option.isNone_iff_eq_none.mpr h
+    rw [run_eq_highLevel_iterate] at hn
+    simpa only [highLevelStart] using hn
+
+#print axioms rootForest_length_le
+#print axioms mem_rootForest
+#print axioms rootForest_hit
+#print axioms halt_iff_rootForest_hit
+end BB6.Agent27ExactRootTerminalTree
