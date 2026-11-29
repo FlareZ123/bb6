@@ -18,4 +18,21 @@ Reusable previous source proof artifacts: producer run 46153814806, nonempty sha
 'BB6.Agent25Raw43E0LF.all43child' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-This is a local source-checked child bound. The hosted workflow artifact still needs to be generated for authenticated parent composition. Use existing repair pin `{"shard_run_id":46153814806,"shard_revision":"e1c85b137b9f65312a308f00599388f7518ab687","repair_indices":[2]}` with current macro-routing generator. Do not rerun six good batches or claim global frontier removal from a local child gate alone. E1LF and B0LE remain to finish. No change to Canonical38 until full Raw43 parent is authenticated.
+This is a local source-checked child bound. The hosted workflow artifact still needs to be generated for authenticated parent composition. Use existing repair pin `{"shard_run_id":46153814806,"shard_revision":"e1c85b137b9f65312a308f00599388f7518ab687","repair_indices":[2]}` with current macro-routing generator. Do not rerun six good batches or claim global frontier removal from a local child gate alone. B0LE remains to finish. No change to Canonical38 until full Raw43 parent is authenticated.
+
+# E1=1LF second five-hole child: exact local closure
+
+```lean
+BB6.Agent25Raw43E1LF.all43child :
+  ∀ m, compatible p43child m → WeightedBound 433 m
+```
+
+Table `1RB---_1RC0RE_0RD---_1LD0RB_---1LF_------`. All 25^5 = 9,765,625 completions are covered. Exact tree: 28,774 cycles, 6,075 last queries, 1,536 splits, 480 residuals; 426 FAR, 52 BiDFA/direct-growth, 2 additional growth. Discovery physical masses 8,713,150 cycle, 972,675 finite query, 79,800 residual; max final query 427.
+
+Source `spec_1lf.json` blob 23e37f4eeec1aa69dc18ed51067773ce5af329ec. Regenerated tree SHA256 b31a59a3f5efc511d8499ef0fc9cb77926b268b2b5d6365d1208c60eb4820ccb, open list 7333e5fc8c789b5ed5cf1bd296226af088ea6b9d5071e7d6052e8a4e7ebe357a. Exact original M276 macro blob b631facd60b1c721d56ceb9d9b7f75034d8bda7c compiled, proving 108n+187 move growth with only propext/Quot.sound. Exact LF1Growth blob af0f7129ace1b24f31f7f28006a3ad1cbeb64992 compiled for M71 and M82, using RD1Growth blob 3d573561d75f173470f64c44d684062709ca75ee. All companion leaves M292/301/302/305/312 of missing batch 6 compiled. Reused accepted producer 46153818408 shards 0,1,2,3,4,5,7,8, artifact IDs 15267076247,15267480301,15267227052,15266658466,15266908367,15267082423,15267626371,15267627347. All 24 root shards, root composition and final Data module successfully compiled locally on the same Lean binary as above.
+
+```
+'BB6.Agent25Raw43E1LF.all43child' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Hosted acceptance requires the existing repair pin `{"shard_run_id":46153818408,"shard_revision":"412ca264aecc107ae3c27b05a2027f7e6a0f364a","repair_indices":[6]}`. Both LF child bounds are now locally proved and only artifact transport/hosted producer gates remain. B0LE's E1LA and E1RA gates remain separate problems. No global frontier deletion yet.
