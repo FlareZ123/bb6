@@ -71,16 +71,22 @@ Res classify(const Table& p,Cfg&c){
 }
 long long pow25(int k){long long r=1;while(k--)r*=25;return r;}
 int maxDelay(const Table& p,int state=0,int seen=1){int out=0;for(int q=0;q<6;q++)if(!(seen>>q&1)){int a=p[2*q];if(a==-1||(a>=0&&a/12==0&&a%6==state))out=max(out,1+maxDelay(p,q,seen|(1<<q)));}return out;}
+bool simulateFirst=false;
 map<string,long long> stats,mass;long long maxscore=-1;string maxcode;int maxn,maxd;ofstream tree,op;
-void build(Table p,Cfg c){size_t prefix=tr.size();int holes=count(p.begin(),p.end(),-1);for(size_t bi=0;bi<dfaBank.size();bi++){auto& [dfa,rev]=dfaBank[bi];if(far(p,dfa,rev)){
+void build(Table p,Cfg c){size_t prefix=tr.size();int holes=count(p.begin(),p.end(),-1);if(!simulateFirst){for(size_t bi=0;bi<dfaBank.size();bi++){auto& [dfa,rev]=dfaBank[bi];if(far(p,dfa,rev)){
  stats["far"]++;mass["far"]+=pow25(holes);tree<<"[\"far\","<<bi<<","<<holes<<"]";restore(prefix);return;}}
+}
  Res a=classify(p,c);
- if(a.typ==0){stats["open"]++;mass["open"]+=pow25(holes);string s=show(p);op<<s<<'\n';tree<<"[\"open\",\""<<s<<"\"]";restore(prefix);return;}
+ if(a.typ==0){if(simulateFirst){for(size_t bi=0;bi<dfaBank.size();bi++){auto& [dfa,rev]=dfaBank[bi];if(far(p,dfa,rev)){
+ stats["far"]++;mass["far"]+=pow25(holes);tree<<"[\"far\","<<bi<<","<<holes<<"]";restore(prefix);return;}}
+}
+stats["open"]++;mass["open"]+=pow25(holes);string s=show(p);op<<s<<'\n';tree<<"[\"open\",\""<<s<<"\"]";restore(prefix);return;}
  if(a.typ==2){stats["cycle"]++;mass["cycle"]+=pow25(holes);tree<<"[\"cycle\","<<a.e<<','<<a.k<<','<<(a.dir?"true":"false")<<','<<a.b<<']';restore(prefix);return;}
  p[a.s]=-2;int d=maxDelay(p),score=a.n+1+d;if(score>maxscore){maxscore=score;maxcode=show(p);maxn=a.n;maxd=d;}mass["halt"]+=pow25(holes-1);
  if(holes==1){stats["last"]++;mass["total"]+=24;tree<<"[\"last\","<<a.n<<','<<a.s<<']';restore(prefix);return;}
  stats["split"]++;tree<<"[\"split\","<<a.n<<','<<a.s<<",[";for(int i=0;i<24;i++){if(i)tree<<',';p[a.s]=i;build(p,c);}tree<<"]]";restore(prefix);
 }
-int main(int argc,char**argv){if(argc!=3)return 2;
+int main(int argc,char**argv){if(argc!=3 && argc!=4)return 2;
+ if(argc==4){if(string(argv[3])!="--simulate-first")return 2;simulateFirst=true;}
  {ifstream in(argv[2]);string s;while(in>>s){D d;for(int i=1;i<(int)s.size();i++){char c=s[i];d.push_back(c>='a'?c-'a'+10:c-'0');}dfaBank.push_back({d,s[0]=='1'});}}
  tr.reserve(L+1);tree.open("tree.json");op.open("open.txt");build(parse(argv[1]),Cfg{0,O,{}});tree<<'\n';assert(tr.empty());for(auto [s,n]:stats)cout<<s<<":"<<n<<' ';cout<<'\n';long long tot=0;for(auto [s,n]:mass){cout<<s<<":"<<n<<' ';tot+=n;}cout<<" total="<<tot<<"\nmaxscore="<<maxscore<<" n="<<maxn<<" delay="<<maxd<<" table="<<maxcode<<endl;}
