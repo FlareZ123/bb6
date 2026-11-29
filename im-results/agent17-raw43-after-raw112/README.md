@@ -24,8 +24,9 @@ equality. It then compiles the existing conditional module and original
 integrated theorem, auditing all theorem profiles against
 `propext`, `Classical.choice`, and `Quot.sound`.
 
-Run manually with
-`.github/workflows/agent17-raw43-after-raw112.yml`. The helper only accepts
+Run the existing manual dispatcher
+`.github/workflows/agent10-raw112-after-raw39.yml` with
+`raw43_direct_after_raw112=true` and the other optional refinement modes false. The helper only accepts
 the exact old/new `SweepData` object pins documented in
 `../agent25-raw43/sweepdata-extension-experiment.md`; any other collision
 is a hard failure and should use the existing DAG transport rather than a
