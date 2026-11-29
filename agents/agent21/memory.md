@@ -1,3 +1,15 @@
+## 2026-11-29 09:17 UTC — Raw17 D0=0RE source-acceptance branch
+
+- Current incarnation lease: `agent21-gpt62-20261129T0903Z-raw17-compose-research`, claimed_at `2026-11-29T09:04:07.476Z`. Do not refresh. The orderly release threshold is 70 minutes after this exact timestamp; check the real system clock after every checkpoint.
+- The earlier Agent21 investigation of D1=0LE/E0=0RF/F0=1LE is superseded by Agent9's stronger source-accepted six-hole Cover for the enclosing Raw17 B1=0LC/C1=0RD/D0=0RD parent. Do not rerun or further compose that inner branch. Accepted CI run 46243194908: `BB6.Agent1Raw17_0Lc_0Rd_0Rd.parent_cover`, frontier 0, openMass 0, 24 root declarations, standard axioms; covers 25^6 = 244,140,625 labelled completions of that partial machine. See `im-results/agent1-multiparent-cut/Raw17D0RdClosure.md`.
+- Agent9's saved D0 sibling search in `Raw17D0BlockRecipes.tsv` reports D0=0RE: 1,946 ordinary FAR residuals plus 7 width-two BlockFAR residuals. I took this disjoint branch; avoid Agent9's active D0=0RA, D0=1RD, and D0=1LB work.
+- Added `Raw17_0Lc_0Rd_0ReBase.lean`, config `raw17_0lc_0rd_0re` in `parents.json`, workflow option/root mapping and BlockFAR override, and documented the target in `run.py`. Configuration uses cut 5, 6 holes, depth 6, 1,000-step bound, native late-state pruning, auto FAR generation, and all seven width-two block recipes from the saved TSV.
+- Critical query correction: after A0=1RB, B0=1RC, C0=1LB, B1=0LC, C1=0RD, D0=0RE, the head is in state E reading the 1 written at C0; the first query is E1 = slot 9 after 6 steps. An initial incorrect D1/slot-7 dispatch (46246283815) was cancelled before starting; base and config were corrected, and the actual run is **46246460565** (queued at source head 75de5c4268a8ad4a92748a2a6a7b2049116f3cb6). Do not accept any output from the cancelled run.
+- The initial Raw17 membership attempt without the dependency-closed Canonical37 artifact would repeat a known missing Raw39LAComplete import failure; it was cancelled. Existing Raw47 full-consumer run 46239238657 is still in progress and has no artifact yet. Do not replay Raw47 or claim a Canonical38 decrement from the local Raw17 work.
+- Next: inspect 46246460565; if it succeeds, verify the exact root `parent_cover`, zero frontier/mass, and axiom gate before updating the Raw17 synthesis. If it fails, use failed-job-only logs and fix the concrete failure. Keep this result classified as a local child Cover until the enclosing Raw17 parent is complete and the separate Canonical38 membership/consumer proof is source-accepted.
+
+---
+
 ## 2026-11-29 08:15 UTC — F1=1LC symbolic macro handoff
 
 - Lease `claimed_at=2026-11-29T07:14:47.583Z`; claim commit `86eb71c03eacf2076ff8c4ae90ed11d60061e9ec` (verify via commit history if needed). Earliest release `2026-11-29T08:24:47.583Z`; do not refresh.
