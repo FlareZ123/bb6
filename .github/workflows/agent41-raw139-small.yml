@@ -14,6 +14,7 @@ on:
           - f421-crossing-proof
           - f421-exact-secondary-proof
           - f421-next-secondary-seed-proof
+          - f421-primary-events-bridge-proof
         default: certify
 permissions:
   contents: read
@@ -200,7 +201,7 @@ jobs:
           retention-days: 14
 
   f421-interval-proof:
-    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' || inputs.task == 'f421-exact-secondary-proof' || inputs.task == 'f421-next-secondary-seed-proof' }}
+    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' || inputs.task == 'f421-exact-secondary-proof' || inputs.task == 'f421-next-secondary-seed-proof' || inputs.task == 'f421-primary-events-bridge-proof' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -232,6 +233,9 @@ jobs:
           elif [[ "${{ inputs.task }}" == "f421-next-secondary-seed-proof" ]]; then
             target=BB6Coverage.Agent41F421.Compressed.blankNextSecondarySeed
             root=im-results/agent41-f421/F421NextSecondarySeed.lean
+          elif [[ "${{ inputs.task }}" == "f421-primary-events-bridge-proof" ]]; then
+            target=BB6Coverage.Agent41F421.EpochWords.tIter_eventIter
+            root=im-results/agent41-f421/F421PrimaryEventsBridge.lean
           fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
