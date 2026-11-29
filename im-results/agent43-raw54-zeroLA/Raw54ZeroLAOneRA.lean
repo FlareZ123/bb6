@@ -3,7 +3,6 @@ import WeightedTNF
 import RootShift
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 0
 
 namespace BB6.Agent43Raw54ZeroLAOneRA
 open BB6Coverage
@@ -195,68 +194,68 @@ def qpCostA (n : Nat) : Nat := 14*n+48
 def qpCostB (n : Nat) : Nat := 16*n+50
 
 /-- The common 41-step seed from blank to P(0). -/
-theorem seedA : runO .va 41 (A [] []) = some (P 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem seedB : runO .vb 41 (A [] []) = some (P 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem seedA : runO .va 41 (A [] []) = some (P 0) := by native_decide
+theorem seedB : runO .vb 41 (A [] []) = some (P 0) := by native_decide
 
 /-- Exact finite macro checks. These are not yet the quantified induction. -/
-theorem p0A : runO .va 43 (P 0) = some (I 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem i0A : runO .va 7 (I 0) = some (Q 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q0A : runO .va 48 (Q 0) = some (P 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p0B : runO .vb 45 (P 0) = some (I 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem i0B : runO .vb 7 (I 0) = some (Q 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q0B : runO .vb 50 (Q 0) = some (P 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem p0A : runO .va 43 (P 0) = some (I 0) := by native_decide
+theorem i0A : runO .va 7 (I 0) = some (Q 0) := by native_decide
+theorem q0A : runO .va 48 (Q 0) = some (P 1) := by native_decide
+theorem p0B : runO .vb 45 (P 0) = some (I 0) := by native_decide
+theorem i0B : runO .vb 7 (I 0) = some (Q 0) := by native_decide
+theorem q0B : runO .vb 50 (Q 0) = some (P 1) := by native_decide
 
-theorem p1A : runO .va 71 (P 1) = some (I 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem i1A : runO .va 7 (I 1) = some (Q 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q1A : runO .va 62 (Q 1) = some (P 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p1B : runO .vb 77 (P 1) = some (I 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem i1B : runO .vb 7 (I 1) = some (Q 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q1B : runO .vb 66 (Q 1) = some (P 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem p1A : runO .va 71 (P 1) = some (I 1) := by native_decide
+theorem i1A : runO .va 7 (I 1) = some (Q 1) := by native_decide
+theorem q1A : runO .va 62 (Q 1) = some (P 2) := by native_decide
+theorem p1B : runO .vb 77 (P 1) = some (I 1) := by native_decide
+theorem i1B : runO .vb 7 (I 1) = some (Q 1) := by native_decide
+theorem q1B : runO .vb 66 (Q 1) = some (P 2) := by native_decide
 
 /-- The second sweep factors through J(n), followed by a fixed seven-step
     prefix rewrite back to the P family. -/
-theorem q0jA : runO .va 41 (Q 0) = some (J 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem j0pA : runO .va 7 (J 0) = some (P 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q1jA : runO .va 55 (Q 1) = some (J 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem j1pA : runO .va 7 (J 1) = some (P 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q0jB : runO .vb 43 (Q 0) = some (J 0) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem j0pB : runO .vb 7 (J 0) = some (P 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem q1jB : runO .vb 59 (Q 1) = some (J 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem j1pB : runO .vb 7 (J 1) = some (P 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem q0jA : runO .va 41 (Q 0) = some (J 0) := by native_decide
+theorem j0pA : runO .va 7 (J 0) = some (P 1) := by native_decide
+theorem q1jA : runO .va 55 (Q 1) = some (J 1) := by native_decide
+theorem j1pA : runO .va 7 (J 1) = some (P 2) := by native_decide
+theorem q0jB : runO .vb 43 (Q 0) = some (J 0) := by native_decide
+theorem j0pB : runO .vb 7 (J 0) = some (P 1) := by native_decide
+theorem q1jB : runO .vb 59 (Q 1) = some (J 1) := by native_decide
+theorem j1pB : runO .vb 7 (J 1) = some (P 2) := by native_decide
 
 /-- The P-to-D prefix is shared structurally; B has a two-step-per-block
     longer entry sweep. -/
-theorem p1dA : runO .va 21 (P 1) = some (D 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p2dA : runO .va 25 (P 2) = some (D 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p3dA : runO .va 29 (P 3) = some (D 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p1dB : runO .vb 25 (P 1) = some (D 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p2dB : runO .vb 31 (P 2) = some (D 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem p3dB : runO .vb 37 (P 3) = some (D 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem p1dA : runO .va 21 (P 1) = some (D 1) := by native_decide
+theorem p2dA : runO .va 25 (P 2) = some (D 2) := by native_decide
+theorem p3dA : runO .va 29 (P 3) = some (D 3) := by native_decide
+theorem p1dB : runO .vb 25 (P 1) = some (D 1) := by native_decide
+theorem p2dB : runO .vb 31 (P 2) = some (D 2) := by native_decide
+theorem p3dB : runO .vb 37 (P 3) = some (D 3) := by native_decide
 
 /-- The remaining D-to-I counter routine has the same linear part for both
     tables; only the recursive carry constant differs. -/
-theorem d1iA : runO .va 50 (D 1) = some (I 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d2iA : runO .va 46 (D 2) = some (I 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d3iA : runO .va 76 (D 3) = some (I 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d1iB : runO .vb 52 (D 1) = some (I 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d2iB : runO .vb 46 (D 2) = some (I 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d3iB : runO .vb 78 (D 3) = some (I 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem d1iA : runO .va 50 (D 1) = some (I 1) := by native_decide
+theorem d2iA : runO .va 46 (D 2) = some (I 2) := by native_decide
+theorem d3iA : runO .va 76 (D 3) = some (I 3) := by native_decide
+theorem d1iB : runO .vb 52 (D 1) = some (I 1) := by native_decide
+theorem d2iB : runO .vb 46 (D 2) = some (I 2) := by native_decide
+theorem d3iB : runO .vb 78 (D 3) = some (I 3) := by native_decide
 
 /-- The counter/carry subroutine ends at the common C(n) boundary; the
     following 10-step unwind is independent of the table variant. -/
-theorem d1cA : runO .va 40 (D 1) = some (C 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d2cA : runO .va 26 (D 2) = some (C 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d3cA : runO .va 46 (D 3) = some (C 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d1cB : runO .vb 42 (D 1) = some (C 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d2cB : runO .vb 26 (D 2) = some (C 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem d3cB : runO .vb 48 (D 3) = some (C 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem d1cA : runO .va 40 (D 1) = some (C 1) := by native_decide
+theorem d2cA : runO .va 26 (D 2) = some (C 2) := by native_decide
+theorem d3cA : runO .va 46 (D 3) = some (C 3) := by native_decide
+theorem d1cB : runO .vb 42 (D 1) = some (C 1) := by native_decide
+theorem d2cB : runO .vb 26 (D 2) = some (C 2) := by native_decide
+theorem d3cB : runO .vb 48 (D 3) = some (C 3) := by native_decide
 
-theorem c1iA : runO .va 10 (C 1) = some (I 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem c2iA : runO .va 20 (C 2) = some (I 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem c3iA : runO .va 30 (C 3) = some (I 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem c1iB : runO .vb 10 (C 1) = some (I 1) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem c2iB : runO .vb 20 (C 2) = some (I 2) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
-theorem c3iB : runO .vb 30 (C 3) = some (I 3) := by simp [runO, step, move, p, FAR.fromCodes, P, I, Q, J, cfg, gapWord, E, addFirst, D, leftD, C, leftC]
+theorem c1iA : runO .va 10 (C 1) = some (I 1) := by native_decide
+theorem c2iA : runO .va 20 (C 2) = some (I 2) := by native_decide
+theorem c3iA : runO .va 30 (C 3) = some (I 3) := by native_decide
+theorem c1iB : runO .vb 10 (C 1) = some (I 1) := by native_decide
+theorem c2iB : runO .vb 20 (C 2) = some (I 2) := by native_decide
+theorem c3iB : runO .vb 30 (C 3) = some (I 3) := by native_decide
 
 
 /-! ## Universal linear phases
