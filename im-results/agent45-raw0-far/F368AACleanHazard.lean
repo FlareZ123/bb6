@@ -21,7 +21,7 @@ theorem aaD_divisible (n P K : Nat) (h : aaD P = mulXPow n K) :
       rw [← aaD_parity P,h,mulXPow,polyParity_mulX]
     have hP : mulX (divX P) = P := by
       rw [mulX_divX,hp]
-      rfl
+      simp only [Bool.toNat_false,Nat.xor_zero]
     have hG : aaD (divX P) = mulXPow n K := by
       apply mulX_injective
       calc
