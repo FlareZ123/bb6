@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Consume the accepted 11-residual frontier without rebuilding the canonical cut."""
 import argparse
+import base64
+import gzip
 import hashlib
 import json
 import os
@@ -74,8 +76,15 @@ def main():
             assert sha((union / f"{mod}.lean").read_bytes()) == e["source_sha256"], mod
             assert sha((union / f"{mod}.olean").read_bytes()) == e["olean_sha256"], mod
     # Reconstruct the four previously checked all-time leaf proofs.
-    for i in (22924, 22928, 22935):
-        run(["python", H / f"unpack_{i}.py", union])
+    for i, digest in {
+        22924: "46da8468a182fdeae0a57d41b69afba3fd2b68e3c147446a625c5c9b761191c6",
+        22928: "a595cf1fee2a03087238a08a506e6afca62efb5bf33159c75a1de32a8f8bab70",
+        22935: "469d77a26f2105115e725556237097e5d801398af0548490ec56e9e350b13c25",
+    }.items():
+        mod = f"Raw56LE{i}.lean"
+        data = gzip.decompress(base64.b64decode((H / (mod + ".gz.b64")).read_bytes()))
+        assert sha(data) == digest, mod
+        add(union, mod, data)
     run(["python", ROOT / "im-results/agent4-raw56-22925/unpack_22925.py", union])
     for p in [
         H / "Raw56LE22934.lean", H / "Raw56LE22923.lean",
