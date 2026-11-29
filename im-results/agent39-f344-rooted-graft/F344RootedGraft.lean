@@ -164,6 +164,40 @@ def f344Frontier (h : F344Never) : RootedFrontier 7014 f344_p1 :=
                 (expandOnly f344_path8 87 f344_b1 f344_run87 f344_hole87 f344_halt_weight87
                   (RootedFrontier.closed f344_final_path (f344Certificate h)))))))))
 
+/-- Shared count lemma for any replacement of the authenticated Raw0 A1 child.
+    Its count is the selected child's count plus the sixteen open siblings. -/
+def raw0F344Graft (child : RootedFrontier 7014 f344_p1) : RootedFrontier 7014 raw0 :=
+  RootedFrontier.expand raw0_path raw0_knownRun_two raw0_second_hole
+    raw0_halt_weight
+    (fun mv =>
+      if hF344 : mv = f344_a1 then by
+        subst mv
+        exact child
+      else if hClosed : mv ∈ raw0ClosedMoves then
+        RootedFrontier.closed (raw0Child_path mv) (raw0ClosedCertificate mv hClosed)
+      else
+        RootedFrontier.residual (raw0Child_path mv))
+
+theorem raw0F344Graft_count (child : RootedFrontier 7014 f344_p1) :
+    (residuals (raw0F344Graft child)).length = (residuals child).length + 16 := by
+  calc
+    _ = (allMoves.map (fun mv => if decide (mv = f344_a1) then
+      (residuals child).length else
+      if decide (mv ∈ raw0ClosedMoves) then 0 else 1)).sum := by
+      simp only [raw0F344Graft, residuals, List.length_flatMap, List.length_map]
+      apply congrArg List.sum
+      apply List.map_congr_left
+      intro mv _
+      by_cases hF : mv = f344_a1
+      · subst mv
+        simp
+      · by_cases hC : mv ∈ raw0ClosedMoves <;> simp [hF, hC, residuals]
+    _ = _ := by
+      rw [sumBranchCounts]
+      have h1 : allMoves.countP (fun a => decide (a = f344_a1)) = 1 := by decide +kernel
+      have h2 : allMoves.countP (fun a => !decide (a = f344_a1) && !decide (a ∈ raw0ClosedMoves)) = 16 := by decide +kernel
+      rw [h1, h2, Nat.one_mul]
+
 /-- The F344 graft is inserted into the existing Raw0 split. The seven
     previously certified children stay closed; the other sixteen off-path
     A1 children stay residual, and F344 is replaced by its deeper frontier. -/
@@ -187,23 +221,10 @@ def raw0F344Residuals (h : F344Never) :
     184 off-path descendants are retained: exactly 200 residual cylinders. -/
 theorem raw0F344Residuals_count (h : F344Never) :
     (raw0F344Residuals h).length = 200 := by
-  calc
-    _ = (allMoves.map (fun mv => if decide (mv = f344_a1) then
-      (residuals (f344Frontier h)).length else
-      if decide (mv ∈ raw0ClosedMoves) then 0 else 1)).sum := by
-      simp only [raw0F344Residuals, raw0F344Frontier, residuals,
-        List.length_flatMap, List.length_map]
-      apply congrArg List.sum
-      apply List.map_congr_left
-      intro mv _
-      by_cases hF : mv = f344_a1
-      · subst mv
-        simp
-      · by_cases hC : mv ∈ raw0ClosedMoves <;> simp [hF, hC, residuals]
-    _ = 200 := by
-      rw [sumBranchCounts]
-      simp only [f344Frontier, expandOnly_residual_count, residuals,
-        List.length_nil] <;> decide +kernel
+  change (residuals (raw0F344Graft (f344Frontier h))).length = 200
+  rw [raw0F344Graft_count]
+  simp only [f344Frontier, expandOnly_residual_count, residuals, List.length_nil]
+  decide +kernel
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
     belongs to one of the exact residual cylinders after the F344 graft. -/

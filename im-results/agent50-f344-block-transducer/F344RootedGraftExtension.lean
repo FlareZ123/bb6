@@ -62,6 +62,34 @@ def expandOnlyWithClosures {p : PartialMachine} (hp : RawRootPath p)
         | none =>
             RootedFrontier.residual (stepAt_path hp n actual hRun hHole))
 
+/-- Structural residual count: the proof-bearing continuation contributes
+    its length, and each unclosed off-path sibling contributes exactly one. -/
+theorem expandOnlyWithClosures_residual_count {p : PartialMachine} (hp : RawRootPath p)
+    (n : Nat) (mv : Move)
+    (hRun : (knownRun p n).isSome = true)
+    (hHole : p (readSlot (knownConfig p n)) = none)
+    (hWeight :
+      ∀ d ∈ possibleDelays (refine p (readSlot (knownConfig p n)) none) 0,
+        d + n + 1 ≤ 7014)
+    (closedFor : (actual : Move) →
+      Option (WeightedTNFCertificate 7014 (stepAt p n actual) 6))
+    (child : RootedFrontier 7014 (stepAt p n mv)) :
+    (residuals (expandOnlyWithClosures hp n mv hRun hHole hWeight closedFor child)).length =
+      allMoves.countP (fun a => decide (a = mv)) * (residuals child).length +
+      allMoves.countP (fun a => !decide (a = mv) && !(closedFor a).isSome) := by
+  calc
+    _ = (allMoves.map (fun a => if decide (a = mv) then (residuals child).length
+          else if (closedFor a).isSome then 0 else 1)).sum := by
+      simp only [expandOnlyWithClosures, residuals, List.length_flatMap, List.length_map]
+      apply congrArg List.sum
+      apply List.map_congr_left
+      intro a _
+      by_cases h : a = mv
+      · subst a
+        simp
+      · cases hC : closedFor a <;> simp [h, hC, residuals]
+    _ = _ := sumBranchCounts _ _ _ _
+
 /-- At step 3, C0 alternatives entering a closed blank-transition ray are
     certified by finite ray witnesses; C0=0LA is the four-step lasso. -/
 def f344_c0_closedFor (actual : Move) :
@@ -227,11 +255,11 @@ def raw0F344ResidualsImproved (h : F344Never) :
     residuals, for 179 total. Each witness is independently checked by Lean. -/
 theorem raw0F344ResidualsImproved_count (h : F344Never) :
     (raw0F344ResidualsImproved h).length = 179 := by
-  simp [raw0F344ResidualsImproved, raw0F344FrontierImproved,
-    f344FrontierImproved, expandOnlyWithClosures, expandOnly,
-    f344_c0_closedFor, f344_d0_closedFor, f344_e0_closedFor, f344_f0_closedFor,
-    residuals, allMoves, raw0ClosedMoves,
-    f344_c0_loop_move]
+  change (residuals (raw0F344Graft (f344FrontierImproved h))).length = 179
+  rw [raw0F344Graft_count]
+  simp only [f344FrontierImproved, expandOnlyWithClosures_residual_count,
+    expandOnly_residual_count, residuals, List.length_nil]
+  decide +kernel
 
 /-- Every Raw0 completion remains within the weighted bound or one of the
     179 residual cylinders after the lasso and ray refinements. -/

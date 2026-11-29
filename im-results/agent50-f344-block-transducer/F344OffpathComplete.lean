@@ -403,12 +403,11 @@ def raw0CompleteResiduals (h : F344Never) : List (List Move × PartialMachine) :
 
 theorem raw0CompleteResiduals_count (h : F344Never) :
     (raw0CompleteResiduals h).length = 118 := by
-  simp [raw0CompleteResiduals, raw0CompleteFrontier, completeF344Frontier,
-    expandOnlyWithClosures, close_c0, close_d0, close_e0, close_f1, close_f0,
-    close_e1, close_c1, close_b1, f344_c0_closedFor, f344_d0_closedFor,
-    f344_e0_closedFor, f344_f0_closedFor, f344_c0_loop_move,
-    residuals, allMoves, raw0ClosedMoves, f344_a1, f344_c0, f344_d0, f344_e0,
-    f344_f1, f344_f0, f344_e1, f344_c1, f344_b1]
+  change (residuals (raw0F344Graft (completeF344Frontier h))).length = 118
+  rw [raw0F344Graft_count]
+  simp only [completeF344Frontier, expandOnlyWithClosures_residual_count,
+    residuals, List.length_nil]
+  decide +kernel
 
 theorem raw0CompleteFrontier_sound (h : F344Never) :
     ∀ m, compatible raw0 m →
