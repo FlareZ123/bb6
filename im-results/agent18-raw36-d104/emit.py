@@ -6,7 +6,7 @@ The source generator does not constitute an accepted proof; compile each emitted
 module against the original repository dependency closure.
 """
 from pathlib import Path
-import sys,json
+import sys,json,re
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"agent7-raw36-b1le"))
 from stack_candidates import replay
 A='BB6.Agent4Automata'
@@ -32,8 +32,11 @@ def emit(i,t,v):
     lines.append(f'theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := {A}.never table cert checked m hm\n#print axioms never\nend M{i}')
     return '\n'.join(lines),n,tuple(map(len,T))
 def main():
+    stem=Path(sys.argv[2]).name
+    assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',stem),stem
+    ns=f'BB6.Agent18D104.{stem}'
     rows=[(t,json.loads(v)) for t,v in (x.split('\t') for x in Path(sys.argv[1]).read_text().splitlines())]
     for i,(t,v) in enumerate(rows):
         source,n,shape=emit(i,t,v);print(i,t,n,shape,flush=True)
-        Path(sys.argv[2]+f'{i:02}.lean').write_text('import TwoSidedAutomata\nimport FARCheck\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace BB6.Agent18D104\nopen BB6Coverage\n'+source+'\nend BB6.Agent18D104\n')
+        Path(sys.argv[2]+f'{i:02}.lean').write_text('import TwoSidedAutomata\nimport FARCheck\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace '+ns+'\nopen BB6Coverage\n'+source+'\nend '+ns+'\n')
 if __name__=='__main__':main()
