@@ -16,6 +16,7 @@ PARENTS = {
                          ("0LA", "0LE", "0RA", "0RE", "1LA", "1RA", "1LE", "1RE"))
 }
 extended.EXTERNAL.update({
+    "1RB---_1RC1LC_0RD1RE_1LD1RB_1RA1LF_1LC0LF": "Raw45DHOctal",
     "1RB---_1RC1LC_0RD1LE_1LD1RB_1RD0LF_0LA0LC": "Raw45DFStack",
     "1RB1RA_1RC1LC_0RD1LE_1LD1RB_0RF0LE_1RA---": "Raw45DFTernaryShift",
     "1RB1RA_1RC1LC_0RD1LE_1LD1RB_---1LF_0RA0LE": "Raw45DFBQ:true:neverQ",
