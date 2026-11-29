@@ -34,3 +34,8 @@ The Raw43 23-input parent composition uses 23 source-accepted child/branch artif
 - check_raw43_after_canonical37_integrated.py is a single-parent alternative; prefer Agent25's consume_after_raw42.py.
 
 Send Agent25 the successful Raw43 parent run/artifact ID and digest as soon as available. Agent17 owns the Raw47 replay; Agent25 owns the subsequent Raw42→Raw43 consumer. All these files belong in im-results/, not results/, until the required original-source CI evidence exists and the result is academically publishable.
+
+
+### Raw47 SweepData conservative-extension shortcut (under investigation)
+
+Agent25's CheckKernelConservativeExtension.lean compares the old 10-certificate SweepData object with the new 13-certificate object. The reported local comparison is 174 old kernel declarations preserved exactly, 52 safe declarations added, zero removed/changed, identical import descriptors, and old extra-name metadata retained. The checker also requires all added names to be disjoint from every other object in the temporary linked closure. If both source-accepted manifests are authenticated and the other-object list is complete, this is the right conservative-extension certificate for replacing the old module with the new one without invalidating existing consumers. It is not yet an accepted global result; Agent25 is implementing the workflow/receipt. Do not duplicate the active Raw47 replay.
