@@ -1,4 +1,5 @@
 name: Agent23 Raw34 D1=1RD C1LB/C1RA child Cover
+run-name: "Agent23 Raw34 ${{ inputs.target }} child ${{ inputs.b1_code }} cap ${{ inputs.cap }} @ ${{ github.sha }}"
 on:
   workflow_dispatch:
     inputs:
@@ -55,6 +56,7 @@ jobs:
           ACTIONS=("" "HALT" "0LA" "0LB" "0LC" "0LD" "0LE" "0LF" "0RA" "0RB" "0RC" "0RD" "0RE" "0RF" "1LA" "1LB" "1LC" "1LD" "1LE" "1LF" "1RA" "1RB" "1RC" "1RD" "1RE" "1RF")
           ACTION="${ACTIONS[$A]}"
           D=im-results/agent23-raw34-frontier
+          EXTRA_PROVENANCE=()
           if [ "$TARGET" = C1RA ]; then
             TABLE="1RB${ACTION}_1RC---_0RD0RA_1LC1RD_------_------"
             STEM="Raw34D1RDC1RAA1Code${A}"
@@ -65,19 +67,21 @@ jobs:
             STEM="Raw34D1RDC1LBB1Code${A}"
             ARTIFACT="a23-c1lb-b1-${A}"
             GENERATOR="$D/generate-c1lb-b1child.mjs"
+            EXTRA_PROVENANCE+=(--provenance-input "$D/c1lb-growth-witnesses.json")
           fi
           W="/tmp/$ARTIFACT"
           mkdir -p "$W/imports"
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
-          node "$GENERATOR" "$W/imports" "$W/far" "$A" "$CAP" | tee "$W/generation.log"
+          node "$GENERATOR" "$W/imports" "$W/far" "$A" "$CAP" 2>&1 | tee "$W/generation.log"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem "BB6.Agent23${STEM}.cover" \
             --parent-table "$TABLE" --weighted-bound 431 --artifact-name "$ARTIFACT" \
             --provenance-input "$GENERATOR" \
             --provenance-input "$D/select-whole-slices.mjs" \
             --provenance-input im-results/agent50-raw34-plan/far.cpp \
+            "${EXTRA_PROVENANCE[@]}" \
             "$W/imports/${STEM}.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           grep -F "'BB6.Agent23${STEM}.cover'" "$W/closure.log"
@@ -91,15 +95,15 @@ jobs:
           A="$B1_CODE"
           if [ "$TARGET" = C1RA ]; then ARTIFACT="a23-c1ra-a1-${A}"; else ARTIFACT="a23-c1lb-b1-${A}"; fi
           W="/tmp/$ARTIFACT"
-          if [ ! -f "$W/unresolved.json" ] && [ ! -f "$W/generation.log" ] && [ ! -f "$W/closure.log" ]; then exit 0; fi
+          if [ ! -f "$W/imports/unresolved.json" ] && [ ! -f "$W/generation.log" ] && [ ! -f "$W/closure.log" ]; then exit 0; fi
           BRANCH="agent23-${ARTIFACT}-diagnostics-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           mkdir -p im-results/agent23-raw34-frontier/diagnostics
-          for FILE in unresolved.json generation.log closure.log; do
+          for FILE in imports/unresolved.json generation.log closure.log; do
             if [ -f "$W/$FILE" ]; then
-              cp "$W/$FILE" "im-results/agent23-raw34-frontier/diagnostics/${ARTIFACT}-${GITHUB_RUN_ID}-$FILE"
+              cp "$W/$FILE" "im-results/agent23-raw34-frontier/diagnostics/${ARTIFACT}-${GITHUB_RUN_ID}-${FILE##*/}"
             fi
           done
           git add im-results/agent23-raw34-frontier/diagnostics/
