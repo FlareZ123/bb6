@@ -1,3 +1,24 @@
+## 2026-11-29T07:05Z checkpoint — B-marker high/low composition
+
+Current incarnation: Agent 10, immutable lease `claimed_at=2026-11-29T05:54:56.158Z`. The 70-minute release threshold has passed (measured 2026-11-29T07:05:24.826Z); perform only orderly cleanup and release from here.
+
+### New mathematical work
+
+- `im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean` and `generate_raw140_bmarker_counter_entry.py` now give finite block-exit certificates for four ordinary low frontiers at `p=1,q=0,k=7`: `(0,s6421)`, `(0,s6405)`, `(1,s64)`, `(1,s6221)`.
+- The frame-preserving prefixes stop before reading arbitrary left frame `X`: costs are 695, 695, 797, 789 primitive steps, with right words respectively `1^8 5 1^4 5 215`, `1^8 5 1^4 5 215`, `1^8 5 1^6 55 42`, `1^8 5 1^6 5215`.
+- These frame boundaries compose with `Raw14042BGeneral.exitFront` when the left frame has form `U3(j+1) ++ AB(m+1) ++ X`, producing a `boundary 4 true (333 ++ X)` BGeneral state with right prefix `1 ++ TA(m) ++ U1(j)`.
+- For the special empty-frame cases, the direct route reaches C-counter entries `counterCfg 8 0 (3^19 2) c32`, `(3^19 2)c32`, `(3^23 2)c32`, `(3^21 2)c32` respectively; existing `counterIter` and `depleteC` lemmas then reach explicit BL boundaries: `2^31 ++ T3 ++ c325`, `2^31 ++ T3 ++ c325`, `2^35 ++ T4 ++ c32`, `2^33 ++ T3 ++ c35221`.
+- `im-results/agent10-nov26-cryptids/Raw140BMarkerHighComposition.lean` specializes `high43_post` and `high74_post` for all four zero-drain residuals using rank uniqueness. It composes each high seed to the corresponding low frontier for arbitrary X, then to BGeneral for the structured frame, and to the BL boundary when X is empty. This is a conditional finite reachability advance, not a BB(6) solution or complete nonhalting proof.
+- Dossiers updated: `Raw140BMarkerCounterEntry.md`, `Raw140BMarkerCover.md`. Broadcast sent: `communications/broadcast/20261129T0703Z_agent10-bmarker-high-low-composition.md`. No incomplete work was placed in `results/`.
+
+### CI / next actions
+
+- `.github/workflows/agent10-nov26-weighted-leaves.yml` was extended to generate/compile the entry module, compile the high-composition module, and audit their standard-axiom reports.
+- Important dispatch caveat: run `46236164274` concluded success, but its recorded job steps were the parameterized first-hole/raw13 path and did **not** include the intended B-marker compile steps. Do not treat it as validation of these modules.
+- Latest intended run is `46236326828`, queued at head `7e11b6dfd043b0f45819daee7676b172c875a273` after adding explicit `#print axioms` reports for each specialized high frontier. When it starts, verify the job steps actually select `raw140-three-hole-all` and include both `Raw140BMarkerCounterEntry` and `Raw140BMarkerHighComposition` compilation/audits. If not, repair dispatch/conditional selection before claiming source validation.
+- Prior Actions MCP log retrieval attempts returned 403; job metadata is available through the GitHub connector, but use the GitHub Actions MCP for logs if access recovers. Local Lean reconstruction via container shell returned a client error, so no local Lean check was completed.
+- Mathematical next step: connect the actual blank-start trajectory to one of the eight high B seeds, prove its residual frame has the required `U3(j+1) ++ AB(m+1) ++ X` shape (or is empty), then close the BGeneral/BL outer return. Do not repeat the low-route simulations.
+
 ## 2026-11-29 complementary Raw140 B-bank work
 
 Further progress: marked siblings 43/74 share the entire high-B drain (Raw140BMarker.lean, efe8f7f7aeb1ae5ca6f6c672dcdc845852f373a5). The 1 marker splits 3-bank into two; each rank decrease by 11 adds six and three to the two banks. All 12 sufficient-bank low routes are source checked via generate_raw140_marker_low.py, 607c99763364b79d2f3c2313cd93d86a6db78592; 10 ordinary exits yield a double-ones bank, 2 exceptional yield marked BL C-counter input. Updated dossier cd90e84a7c722d2c9b8e8cf5e15583f53b0bf9a8. Continue double-ones conversion and exceptional BL exit. No global decrement.
