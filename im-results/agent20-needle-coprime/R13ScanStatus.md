@@ -57,6 +57,6 @@ The terminal exponent associated with this feeder is
 [
 K_{13}=13(9^{13}+5)-1=33,044,255,768,341.
 ]
-A separate complete scan of all ordinary immediate predecessors of $2^{K_{13}}$, together with its unique large cancellation exception, is running as [CI 46220523542](https://github.com/FlareZ123/bb6/actions/runs/46220523542). The original-source gate for the all-depth affine inverse theorem is running as [CI 46220498664](https://github.com/FlareZ123/bb6/actions/runs/46220498664).
+The original-source gate for the all-depth affine inverse theorem passed as [CI 46220498664](https://github.com/FlareZ123/bb6/actions/runs/46220498664). The first terminal scan attempt [46220523542](https://github.com/FlareZ123/bb6/actions/runs/46220523542) was cancelled because it used an extra 8/5-based cutoff not included in the cited Lean theorem. `terminal-sparse-scan.cpp` now uses only the kernel-checked ordinary bound $m < H+2\lfloor n/m\rfloor+2$; its 8/5 rotation remains only a sufficient rejection inside the scanned range. The corrected complete scan, including the unique large cancellation exception, is running as [CI 46220906661](https://github.com/FlareZ123/bb6/actions/runs/46220906661).
 
 Even if the terminal scan finds only this cancellation feeder, the conclusion would exclude this one terminal exponent, not all terminal powers or BB(6) maximality.
