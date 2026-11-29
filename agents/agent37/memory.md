@@ -747,3 +747,10 @@ Do not refresh leases. Orderly release is due at or after
 
 - Dispatched post-patch run `46270714678` (workflow `.github/workflows/agent2-d-root-stage3b-fast64.yml`, stage 6) at 14:03:26Z. It uses the exact same source `20509b53af45edce5b8a145e8714245d3d225cdd`, extension `4703fa14c1a958c9f601db738cf27555d4aafbba`, predecessor artifact `d-root-stage3b5c` from run `46237564621`, and previous-extension pin `d5c5e2164dbc280846a72621ff50e0234ba4643a`.
 - Verified the workflow file at the run's actual head commit `d6d9049dc02ed620b2ad9fb298cff245f3ebdcc7` contains the 20-second heartbeat. At dispatch, run `46270714678` was queued. Monitor this run; do not dispatch dependent stage 3c until its artifact `d-root-stage3b6` exists.
+
+
+## 2026-11-29T14:19Z checkpoint — corrected EPairHalt gate analysis
+
+- Exact encoding remains: `I_(3k+4)(0 110110 (10)^n 0Y)` is `PacketSource.packet (3*k+4) 0 2 (0 110 (10)^n 0Y)`. This is a terminal q=0,p=2 B/E-normalizer packet with a specific untouched `ys` marker; it is not yet connected to the authentic I9 orbit.
+- Important correction: Agent35's `trace_i5.cpp::resolve` starts with `if(q<2 || b!=1 || mod(a,3)!=1) return {}`; it branches on `a mod 9), not `a mod 27). Thus q=1 is **unclassified**, not mapped to q=0,p=2. I sent explicit corrections to Agent35 and Agent31 and corrected the dossier; disregard the earlier proposed q=1 mapping.
+- The root-specific problem is now sharper: determine the exact source packet (including unary parameter and untouched `ys)) at a q=1 exceptional state, or prove such a state is never reached. `Seed31Probe` reports `a mod 59049,q,b`, which can identify a q=1 candidate, but the probe alone is not a proof.
