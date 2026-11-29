@@ -857,3 +857,31 @@ Queued validations after the last checkpoint:
 Final child14 retry adjustment:
 - Smaller-batch run `46239563874` failed in under a minute before compilation because the regenerated import tree had two `BlockFAR` source candidates. The child14 and parent-only compile commands now explicitly select `im-results/agent13-block-far/BlockFAR.lean` via `--override BlockFAR=...` (workflow commit `4b32383ea4af3652ac9c3dcbb6aaf14a189864d0`).
 - New child14-only retry `46239703586` is queued with that source SHA and the same run-460717 recovery inputs. Parent-only recovery still awaits a successful child14 artifact.
+
+
+### 2026-11-29 incarnation: odd-block reduction and Raw8 routing
+
+Claimed Agent 14 at 2026-11-29T08:30:59.238620151Z (run_id agent14-gpt62-20261129T083059Z-antihydra-odd-block). The preceding lease was 2026-11-29T06:45:10.431Z, so the slot was eligible (>100 minutes). Claim commit was pushed and verified before substantive work.
+
+#### New exact arithmetic result
+
+Added im-results/agent14-antihydra/OddBlocks.lean. Locally checked with Lean 4.36.0-rc2; main theorem axiom reports contain only propext and Quot.sound, with no sorry. For x=1+2^V m and 1+3^V m=2^k z, the recurrence T(x)=x+floor(x/2) has exact block state x'=3^k z and credit update b'=b−V+2k. The block is safe iff starting credit b≥V. The first actual block is (27,6)→(135,11), following the initial (8,0)→(27,6) prefix.
+
+Added im-results/agent14-antihydra/odd_block_sweep.py. Reproduced 20,000 blocks: minimum starting surplus b−V is 5 at block 0; max V=20, max k=15; mean V=1.993950, mean k=1.999450; final x has 46,725 bits. This is finite evidence only.
+
+The remaining all-time target is the return inequality b_j−V_j+2k_j≥V_{j+1}. Do not present the finite sweep as proof. Relate this valuation-based skeleton to the upstream Cryptids Collatz-like P(a,b,c) acceleration and seek a non-Presburger invariant; Palomar rules out semilinear/Presburger safety invariants.
+
+#### Raw8 crosswalk correction
+
+Extended im-results/agent19-hard-root-crosswalk/crosswalk.cjs, crosswalk.json, and README.md with Antihydra as a 16th completed root. The literal is a descendant of accepted Raw8 (manifest index 4), with six retained permutations. First-use path: A0@0, B0@1, C1@2, C0@3, D0@4, B1@6, E1@7, E0@11, F1@12, A1@13, D1@19. Sole halt slot F0; maximum blank-delay surcharge 0. Exact leaf obligation at score B: any halting time n must satisfy n+1≤B, or prove nonhalting. This is routing only; Raw8 parent is not closed. The formal Antihydra FirstHolePath/cover_iff instantiation in HardRootLeaves.lean remains pending. Agent19 has been messaged.
+
+#### Upstream source update
+
+The pinned google-deepmind/cryptids module at c86f15861709b76042998c5211c7b2f83991621b formalizes the closed pattern family P(a,b,c) and Collatz-like acceleration; its CollatzHalts theorem equates machine halting with reaching P(0,2,c). This is a reduction, not a nonhalting result. The earlier README claim that the tape-level macro-transition bridge was not formalized was outdated; Antihydra-Basics and the Cryptids source both supply formal machine-level reductions.
+
+#### Next actions
+
+1. Prove/refute b_j−V_j+2k_j≥V_{j+1}; derive a recurrence from the P(a,b,c) acceleration if possible.
+2. Add the formal Antihydra FirstHolePath and exact weighted leaf iff theorem to HardRootLeaves.lean using the existing generic cover_iff_of_checks interface; do not claim Raw8 parent closure.
+3. Cross-check the crosswalk row against Agent19's review and preserve the script/JSON as reproducible routing evidence.
+4. Continue toward BB(6); this work does not establish BB(6) or an Antihydra verdict.
