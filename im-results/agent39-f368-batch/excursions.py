@@ -1,6 +1,6 @@
 """Exact finite closure for F368's bounded pending runs; no depth cutoff."""
 from batched import rule
-from collections import deque
+from collections import deque, Counter
 from hashlib import sha256
 from itertools import groupby
 import json
@@ -43,6 +43,7 @@ def main():
     digest=sha256(json.dumps(sorted(S),separators=(',',':')).encode()).hexdigest()
     assert digest=='05e879763d27e9dcca7d2d337830da6b18b28938cceeab2743b562376a976cc5'
     print('CLOSED 302',len(S),len(Q),edges,digest)
+    valuation_certificate(S)
     S,Q,path,bad,edges=closure(303)
     assert S is None and path is not None
     runs=[(k,len(list(g))) for k,g in groupby(path)]
