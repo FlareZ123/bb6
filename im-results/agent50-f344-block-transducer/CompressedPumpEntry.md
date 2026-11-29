@@ -61,3 +61,18 @@ python gen_compressed_pump_entry.py /tmp/hybrid.json /tmp/hybrid-roots.json .
 ```
 
 The workflow target `compressed_suffix` (734b07ae, c61eabf3) now builds both smaller certificates plus the accepted phases, bridge1/2 and pump, then checks the complete exact frontier-to-pump theorem `F344Suffix.lean`. It emits the same `f344-frontier-suffix` artifact expected by `compressed_join`; the join restore whitelist includes all new modules. The new target does not change the original suffix_source route or Agent50's separate compressed_suffix_source. The original queued 46267056650 pump-only run was cancelled in favor of the dispatched full compressed_suffix target. Pending until the full Lean and graft audits succeed.
+
+
+### Local source acceptance — 2026-11-29 14:00 UTC
+
+**The complete 94-interval finite hybrid pump-entry theorem and its exact literal phase-3-to-pump interface are locally Lean-accepted.** All 67 retained macro certificates, the 205 hierarchy modules, all 27 gap occurrences in 4 modules, all 6 joined groups, the final raw theorem, and the literal endpoint composition passed. The literal endpoint test uses the exact finalBlocks definition extracted from the accepted Phase3Calls artifact 15306502691 and checks both padded zipper equalities via `zeq_of_pad_eq`. This is an independent source-checked finite execution proof from the phase-3 literal event, not an assumption that the full blank-start theorem has been accepted.
+
+```
+'BB6.Agent50HierBlock.HybridGap.bankGood512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50F344Finite.compressed_pump_entry_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50F344Finite.compressed_pump_entry_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Exact hybrid DAG SHA256 ac7dd0006518b7754bc0ae3a6f1fb4116d661e6bbee171d3ec13f087c61cef5e; roots JSON d801a3ced0958dcd46071b376cf905873369e9d11c9e0e5d479ff2eff6cb2d66. Local generated source SHA256 f32db7ebb21bd9305a5948561dc97ef1b779770a87843160ec9334b88d16833c (CompressedPumpEntryRoot), 55680096f0f1e2071e83127cb897d5933d5f50e1d0241bd0f9313a28f35f6c40 (CompressedPumpEntryLiteral). Local generator used namespace HybridGap, preserved original full-plan macro indices for reuse of already checked modules, and named groups HybridEntryJoin; the repository fresh generator uses SuffixGap and fresh indices. The exact mathematical interval/endpoints and DAG are the same. Five already accepted original uncropped macro objects and later cropped objects were available; the retained hybrid macro subset is entirely checked. The independent literal interface can be regenerated with `python gen_literal_pump_interface.py .` after standard source generation. Pinned Lean binary SHA256 db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00.
+
+The actual `compressed_pump_entry` imports Phase3Calls (already source-accepted by earlier CI) rather than literal copying. Its original-source integration and the complete F344Suffix / blank anchor / Raw0 graft remain pending in run 46270153259 and subsequent compressed_join. No global residual count change is claimed.
