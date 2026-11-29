@@ -1,4 +1,4 @@
-# Raw54 E1=1LC residual certificates: all individual recipes checked
+# Raw54 E1=1LC residual bank: source-accepted unconditional exact roster
 
 The full frozen ledger in LC-complete-ledger.md reconstructs all 1053 witness recipes. Local replay of replay_lc.py regenerated all 660 sweep witnesses successfully (no search). The stored remote ledger blob 0d78642f280ceebfba20618209d46b7d90e01f60 matches the local file.
 
@@ -16,4 +16,8 @@ The first 1052 were checked on local Lean 4.36.0-rc2 against the accepted Raw54 
 
 The last large residual `1RB0RE_1RC0RC_0RD0RF_1LD0LE_1LA1LC_---0RA` is now source-accepted at arbitrary B in run 46229870586, artifact 15297598980. The new sparse packed tree checker replaces the oversized array/trie certificate and proves an invariant for every compatible completion. Its original-source acceptance is documented in [packed/README.md](packed/README.md).
 
-The 551593-node prefix tree still needs factored original-source assembly. The `lcLedger` workflow mode replays the frozen 1052 other recipes and checks exact 1053-key roster equality with one explicit premise for the final packed Cover. Do not equate individual local proofs with source acceptance of that aggregate. E1=1RD is now source-accepted at B=100000 (see [the child dossier](../E1OneRD.md)). No global roster decrement follows yet.
+## Accepted exact-key aggregate
+
+The `lcLedger` workflow run [46230571968](https://github.com/FlareZ123/bb6/actions/runs/46230571968) successfully source-checked the 1052 other recipes and exact 1053-key roster equality with one explicit Cover premise, artifact 15298016818 (`sha256:cd1a0d6072a0895223e155382c3725e09b17c9cc00fecff9c0fccc3d596c607f`). The subsequent exact-table join `lcJoin` [46231299769](https://github.com/FlareZ123/bb6/actions/runs/46231299769) discharged that premise using the accepted packed theorem. Its artifact [15298042337](https://github.com/FlareZ123/bb6/actions/runs/46231299769/artifacts/15298042337), SHA-256 `aa170164f6608b6f7538335b965fc35e4138fe3a6b759e4d605470c2355c7cc3`, contains **unconditional** `BB6.Agent8Raw54.LCResidualClosed.covered : CoveredKeys 100000 NextLCResidualLedger.keys` (standard axiom gate passed). The exact 1053-key roster covers 47925 physical completions. Source join: `Raw54LCResidualClosed.lean` and `compose_lc.py`.
+
+The 551593-node prefix tree still needs factored original-source assembly. The exact census artifact is being consumed by the twelve branch jobs in [run 46231089211](https://github.com/FlareZ123/bb6/actions/runs/46231089211), with E0 move codes 5,6,7,11,12,13,17,18,19,20,22,23. After those succeed, use `lcAssemble` mode with `branch_runs` mapping these codes to successful job run IDs, plus `tree:46231089211` and `residual:46231299769`. The final checked theorem must be `BB6.Agent8Raw54.LCChoiceRootClosed.cover`; only then is whole-child acceptance warranted. E1=1RD is now source-accepted at B=100000 (see [the child dossier](../E1OneRD.md)). No global roster decrement follows yet.
