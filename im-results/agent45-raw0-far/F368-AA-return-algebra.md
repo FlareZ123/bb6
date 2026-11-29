@@ -89,3 +89,7 @@ The minimizing prepared code is obtained by applying P=(XQ+1)/z^2 three times to
 ## Next mathematical edge
 
 At every authentic AA boundary, replace naive repeated clean steps by the exact valuation and composed polynomial identity in section 2. The next useful question is whether this root-specific sequence can hit the disjoint cylinder union above or any analogous cylinder for another independently established inner hazard. A proof of avoidance of these cylinders alone is not a complete nonhalting argument: other suffix failures must also be excluded. The periodic-itinerary theorem rules out any proof strategy that proposes a periodic phase/suffix word with a growing prefix and provides an exact check for candidate cycles. No more bounded local-factor search or larger arbitrary-prefix simulation is needed to establish these identities.
+
+## Source acceptance and stronger follow-up
+
+`F368AAClean.lean` and `F368AACleanHazard.lean` compiled in [CI 46291756030](https://github.com/FlareZ123/bb6/actions/runs/46291756030); the arbitrary-source trace perturbation theorem `F368.TraceChecker.check_sound_perturb` passed [CI 46292813276](https://github.com/FlareZ123/bb6/actions/runs/46292813276). The subsequent [328-phase hazard](F368-short-hazard.md) is a much shorter prepared-state fatal cylinder than the valuation-4666 example and now has a complete source proof (CI 46293633752). The [weighted reset theorem](F368-weighted-reset.md) uses it to prove density-one halting among large finite prepared prefixes; no claim about the genuine blank orbit follows.
