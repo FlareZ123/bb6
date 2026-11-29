@@ -5,6 +5,7 @@ P=/tmp/raw44-canonical38-proof
 O=/tmp/raw44-canonical38-membership
 mkdir -p "$O"
 
+python im-results/agent11-raw39/prepare_raw39la_frontier.py
 python im-results/agent13-coverage/unpack.py
 python - "$P" <<'PY'
 import sys
