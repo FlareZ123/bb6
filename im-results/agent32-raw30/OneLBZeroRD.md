@@ -1,10 +1,12 @@
-# Raw30 / C1=1LB / B1=0RD: five hard leaves
+# Raw30 / C1=1LB / B1=0RD: complete source-accepted Cover
+
+**Source accepted:** [full run 46270069506](https://github.com/FlareZ123/bb6/actions/runs/46270069506) succeeded at source `7f7d41d2515825352e90d3b507d077a3fcbe1241`. The existing workflow requires the exact `BB6.Agent32Raw30OneLBZeroRD.cover` theorem with the standard axiom profile. Complete artifact **15314359394**, SHA-256 `5f260438f50981acd7b175598eb9627e0f0d6c4fa87223f11b29be258733f236`. Thus this six-hole cylinder has a weighted-2000 Cover over all 25^6 = 244,140,625 literal completions. The five focused hard-leaf checks separately succeeded in run 46270064863, artifact 15314351647, SHA-256 `390148c222a9e2cb0861d05f17cb4e48fd7ea00235ec9ee07c856297a3e73993`. The full 1LB and Raw30 parents remain open.
 
 Independent of the ongoing 0LB child assembly, this six-hole cylinder is
 `1RB---1RC0RD0RD1LB1LB---------------`.  The first six transitions
 are fixed and each remaining slot has 25 choices.
 
-## Discovery, not yet a Cover
+## Exact cut and candidate certificate census
 
 Exact blank-start canonical first-hole enumeration (500-step horizon,
 state-subset and translated side-cycle detection, sparse asymmetric
@@ -24,8 +26,7 @@ n-gram closure with widths at most 8 and cap 10000, late simulation cap
 Maximum query time among terminal last-hole leaves: 167. All five hard
 leaves have exactly one unspecified transition. Four are related growth
 machines, and the fifth has a 9-by-6 n-gram certificate (255 states).
-This census is untrusted discovery; it must be linked to an exact
-canonical-cut checker and kernel-accepted original-source proof.
+The census was initially untrusted discovery; the successful full source run now checks the exact cut and all leaf proof obligations.
 
 ## Four simultaneous growth proofs
 
@@ -64,7 +65,7 @@ an extrapolation from a bounded run.
 [Raw30OneLBQuadGrowth.lean](Raw30OneLBQuadGrowth.lean) expresses this
 common proof using the source-level SweepPumping bridge. The exact
 macro equations were independently exercised in head-inclusive list
-semantics. The first focused run [46267552502](https://github.com/FlareZ123/bb6/actions/runs/46267552502) failed only in two induction base cases: opaque O/Z wrappers were not simplified. Both base cases now use explicit `simp [O,Z,rep]` (commit 17abc48eb70482ef66f8f24cdf166f71c4228219). Corrected focused run [46270064863](https://github.com/FlareZ123/bb6/actions/runs/46270064863) and full run [46270069506](https://github.com/FlareZ123/bb6/actions/runs/46270069506) are pending. The first run did not reach the fifth certificate.
+semantics. The first focused run [46267552502](https://github.com/FlareZ123/bb6/actions/runs/46267552502) failed only in two induction base cases: opaque O/Z wrappers were not simplified. Both base cases now use explicit `simp [O,Z,rep]` (commit 17abc48eb70482ef66f8f24cdf166f71c4228219). Corrected focused run [46270064863](https://github.com/FlareZ123/bb6/actions/runs/46270064863) and full run [46270069506](https://github.com/FlareZ123/bb6/actions/runs/46270069506) both succeeded. The first run did not reach the fifth certificate.
 
 ## Fifth hard leaf
 
@@ -72,13 +73,12 @@ semantics. The first focused run [46267552502](https://github.com/FlareZ123/bb6/
 least-fixed-point sparse n-gram certificate with left width 9 and
 right width 6 has 255 configuration states and 49/13 left/right edge
 keys. [Raw30OneLBWide.lean](Raw30OneLBWide.lean) contains the full
-certificate and the source-level check; acceptance pending the corrected focused run.
+certificate and the source-level check; accepted by the corrected focused run.
 
 ## Impact
 
-A complete exact Cover would discharge the literal mass 25^6 =
-244,140,625 of Raw30 (0.16% of its 25^8 cylinder). No global roster
-removal or complete Cover is asserted at this checkpoint.
+The complete exact Cover discharges the literal mass 25^6 =
+244,140,625 of Raw30 (0.16% of its 25^8 cylinder). This is a local six-hole Cover; no global roster removal or complete 1LB parent Cover is asserted.
 
 ## Independent exact symbolic macro validation
 
