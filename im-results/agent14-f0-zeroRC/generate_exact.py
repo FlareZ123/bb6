@@ -183,7 +183,7 @@ class Cert:
              "def bits (s : String) : List Bool := s.toList.map (· == '1')",
              'def cfg (q : Fin 6) (l r : String) : Z0 := ⟨q,bits l,bits r⟩',
              'def actions : List Action := [']
-        out += [f'  {e[4]}' for e in self.edges]
+        out += [f'  {e[4]},' for e in self.edges]
         out += [']',f'def c{n} : Z0 := {cfg(self.z)}',
                 f'theorem exact_trace : evalTrace actions ⟨0,[],[]⟩ = some ({self.time}, c{n}) := by decide',
                 f'theorem exact_hole : run0 ctr {self.time} ⟨0,[],[]⟩ = some c{n} := evalTrace_sound actions ⟨0,[],[]⟩ c{n} {self.time} exact_trace',
