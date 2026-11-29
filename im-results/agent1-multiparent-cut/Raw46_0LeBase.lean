@@ -1,9 +1,10 @@
+import Agent46CanonicalCut
 import Raw46Root
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent1Raw46_0Le
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8TNFPath
-open BB6.Agent50TNFPilot BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6Coverage.Agent10ZipAudit
+open BB6.Agent50TNFPilot BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6Coverage.Agent10ZipAudit BB6.Agent46CanonicalCut
 open BB6.Agent12Raw46
 /-- Exact C1=0LE first-level cylinder of the Canonical38 Raw46 residual. -/
 def parent : PartialMachine := BB6.Agent12Raw46.child ⟨false,false,4⟩
