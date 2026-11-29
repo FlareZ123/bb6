@@ -79,6 +79,7 @@ jobs:
   check:
     if: >-
       inputs.target != 'weighted-tnf-f412-tree-a1'
+      && inputs.target != 'weighted-tnf-f412-tree-f1'
       && inputs.target != 'weighted-tnf-raw61-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw63-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
@@ -8720,7 +8721,7 @@ jobs:
           retention-days: 30
 
   f412_tree_a1:
-    if: inputs.target == 'weighted-tnf-f412-tree-a1'
+    if: inputs.target == 'weighted-tnf-f412-tree-a1' || inputs.target == 'weighted-tnf-f412-tree-f1'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -8736,13 +8737,20 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Verify complete or explicitly conditional F412 A1 subtree
+      - name: Verify complete or explicitly conditional F412 subtree
         env:
           LABEL: ${{ matrix.label }}
+          TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
-          case "$LABEL" in 0LC|0LD|0LE|0LF|0RD|0RE|1LA|1LC|1LD|1LE|1LF|1RA|1RD|1RE|1RF) ;; *) exit 2 ;; esac
+          if [ "$TARGET" = weighted-tnf-f412-tree-f1 ]; then
+            prefix=F1
+            case "$LABEL" in 0LF|1LA|1LF) ;; *) exit 2 ;; esac
+          else
+            prefix=A1
+            case "$LABEL" in 0LC|0LD|0LE|0LF|0RD|0RE|1LA|1LC|1LD|1LE|1LF|1RA|1RD|1RE|1RF) ;; *) exit 2 ;; esac
+          fi
           root=im-results/agent26-proof-witness
-          work=/tmp/a26-f412-tree-a1
-          python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412TreeA1$LABEL.lean" | tee "$work.log"
-          python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent26F412TreeA1${LABEL}.parent_sound"
+          work=/tmp/a26-f412-tree
+          python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412Tree${prefix}$LABEL.lean" | tee "$work.log"
+          python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent26F412Tree${prefix}${LABEL}.parent_sound"
