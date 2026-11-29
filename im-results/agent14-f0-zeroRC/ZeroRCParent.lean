@@ -26,8 +26,11 @@ theorem reaches_hole :
     ∃ c, knownRun ctr 1191389403577 = some c ∧ readSlot c = (1,true) := by
   have hx : (zrun ctr 1191389403577 start).map project = some c402 :=
     (run_project ctr 1191389403577 start).trans exact_hole
+  have hsome : zrun ctr 1191389403577 start ≠ none := by
+    intro hnone
+    simp [hnone] at hx
   cases hz : zrun ctr 1191389403577 start with
-  | none => simp only [hz, Option.map_none, Option.none_eq_some] at hx
+  | none => exact (hsome hz).elim
   | some z =>
     have hp : project z = c402 := by
       simpa only [hz, Option.map_some, Option.some.injEq] using hx
