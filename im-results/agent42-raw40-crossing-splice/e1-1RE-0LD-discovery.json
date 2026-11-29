@@ -7192,18 +7192,6 @@
   ],
   "unresolved": [
     {
-      "id": 326,
-      "table": "1RB1RE_1RC0RE_0RD1RF_1LD1LA_1RB0LD_1RA---"
-    },
-    {
-      "id": 328,
-      "table": "1RB1RE_1RC0RE_0RD1RF_1LD1LA_1RB0LD_1RE---"
-    },
-    {
-      "id": 351,
-      "table": "1RB1RE_1RC0RF_0RD0RD_1LD1LA_---0LD_0LA0RA"
-    },
-    {
       "id": 355,
       "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA0RD"
     },
@@ -7212,16 +7200,8 @@
       "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA1RA"
     },
     {
-      "id": 365,
-      "table": "1RB1RE_1RC0RF_0RD1RB_1LD1LA_---0LD_0LA0RA"
-    },
-    {
       "id": 436,
       "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LF1RA"
-    },
-    {
-      "id": 673,
-      "table": "1RB1RE_1RC0RF_0RD0LF_1LD1LA_---0LD_1RA0LF"
     },
     {
       "id": 867,
@@ -7262,5 +7242,194 @@
       "b16ddc9da8c9b8c4cb10dc8f9677ed3b1335c9e8"
     ],
     "tests": 5000
+  },
+  "spliceEvidence": {
+    "355": {
+      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA0RD",
+      "entry": 879,
+      "entryHead": -19,
+      "period": 426,
+      "shift": -4,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          11,
+          14
+        ],
+        [
+          23,
+          28
+        ]
+      ],
+      "increment": 100
+    },
+    "356": {
+      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LA1RA",
+      "entry": 55,
+      "entryHead": -3,
+      "period": 80,
+      "shift": -2,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          2,
+          6
+        ]
+      ],
+      "increment": 34
+    },
+    "436": {
+      "table": "1RB1RE_1RC0RF_0RD0RE_1LD1LA_---0LD_0LF1RA",
+      "entry": 113,
+      "entryHead": 5,
+      "period": 112,
+      "shift": 2,
+      "side": "R",
+      "state": 5,
+      "cuts": [
+        [
+          2,
+          6
+        ]
+      ],
+      "increment": 36
+    },
+    "887": {
+      "table": "1RB1RE_1RC1RA_0RD0LE_1LD1LA_0RF0LD_0RC---",
+      "entry": 1338,
+      "entryHead": -20,
+      "period": 208,
+      "shift": -2,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          7,
+          11
+        ]
+      ],
+      "increment": 16
+    },
+    "888": {
+      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_0RF0LD_0RC---",
+      "entry": 1152,
+      "entryHead": -20,
+      "period": 126,
+      "shift": -2,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          7,
+          11
+        ]
+      ],
+      "increment": 8
+    },
+    "889": {
+      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_0RF0LD_1RA---",
+      "entry": 122,
+      "entryHead": 14,
+      "period": 94,
+      "shift": 2,
+      "side": "R",
+      "state": 2,
+      "cuts": [
+        [
+          1,
+          5
+        ]
+      ],
+      "increment": 8
+    },
+    "896": {
+      "table": "1RB1RE_1RC1RA_0RD---_1LD1LA_1LF0LD_0RC0RF",
+      "entry": 319,
+      "entryHead": -9,
+      "period": 86,
+      "shift": -2,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          6,
+          11
+        ]
+      ],
+      "increment": 10
+    },
+    "901": {
+      "table": "1RB1RE_1RC1RA_0RD0RC_1LD1LA_1RF0LD_1LC---",
+      "entry": 1186,
+      "entryHead": -20,
+      "period": 128,
+      "shift": -2,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          7,
+          11
+        ]
+      ],
+      "increment": 8
+    }
+  },
+  "late": [
+    {
+      "id": 326,
+      "table": "1RB1RE_1RC0RE_0RD1RF_1LD1LA_1RB0LD_1RA---",
+      "n": 2202,
+      "slot": 11,
+      "delay": 0,
+      "delayPath": []
+    },
+    {
+      "id": 328,
+      "table": "1RB1RE_1RC0RE_0RD1RF_1LD1LA_1RB0LD_1RE---",
+      "n": 2202,
+      "slot": 11,
+      "delay": 0,
+      "delayPath": []
+    },
+    {
+      "id": 351,
+      "table": "1RB1RE_1RC0RF_0RD0RD_1LD1LA_---0LD_0LA0RA",
+      "n": 1116,
+      "slot": 8,
+      "delay": 1,
+      "delayPath": [
+        5
+      ]
+    },
+    {
+      "id": 365,
+      "table": "1RB1RE_1RC0RF_0RD1RB_1LD1LA_---0LD_0LA0RA",
+      "n": 1094,
+      "slot": 8,
+      "delay": 1,
+      "delayPath": [
+        5
+      ]
+    },
+    {
+      "id": 673,
+      "table": "1RB1RE_1RC0RF_0RD0LF_1LD1LA_---0LD_1RA0LF",
+      "n": 2112,
+      "slot": 8,
+      "delay": 0,
+      "delayPath": []
+    }
+  ],
+  "bound": 2203,
+  "attainment": {
+    "id": 326,
+    "table": "1RB1RE_1RC0RE_0RD1RF_1LD1LA_1RB0LD_1RAHHH",
+    "n": 2202,
+    "slot": 11,
+    "delay": 0,
+    "delayPath": []
   }
 }
