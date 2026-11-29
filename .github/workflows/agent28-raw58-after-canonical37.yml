@@ -1,0 +1,146 @@
+name: Agent28 Raw58 Canonical37 to Canonical36 consumer
+
+on:
+  workflow_dispatch:
+    inputs:
+      canonical37_run_id:
+        description: 'Successful run exporting the authenticated canonical37-kernel-closure artifact'
+        required: true
+        type: string
+      raw58_run_id:
+        description: 'Source-accepted Raw58 whole-parent run exporting raw58-parent-proof'
+        required: true
+        type: string
+        default: '45762057732'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  source_check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+
+      - name: Download accepted Canonical37 kernel closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.canonical37_run_id }}
+          name: canonical37-kernel-closure
+          path: /tmp/canonical37
+
+      - name: Download source-accepted Raw58 parent proof
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw58_run_id }}
+          name: raw58-parent-proof
+          path: /tmp/raw58
+
+      - name: Locate authenticated import roots
+        id: roots
+        run: |
+          set -euo pipefail
+          mapfile -t canonical_roots < <(find /tmp/canonical37 -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n' | sort -u)
+          test "${#canonical_roots[@]}" -eq 1 || { echo "Expected one Canonical37 import root, found ${#canonical_roots[@]}" >&2; exit 1; }
+          canonical="${canonical_roots[0]}"
+          test -s "$canonical/Raw47Canonical37ConditionalAfterRaw112.olean"
+          mapfile -t raw58_roots < <(find /tmp/raw58 -type f -name Raw58Exact.olean -printf '%h\n' | sort -u)
+          test "${#raw58_roots[@]}" -eq 1 || { echo "Expected one Raw58Exact import root, found ${#raw58_roots[@]}" >&2; exit 1; }
+          raw58="${raw58_roots[0]}"
+          echo "canonical=$canonical" >> "$GITHUB_OUTPUT"
+          echo "raw58=$raw58" >> "$GITHUB_OUTPUT"
+          printf 'Canonical37 root: %s\nRaw58 root: %s\n' "$canonical" "$raw58"
+
+      - name: Compile exact Raw58 membership and Canonical36 conditional successor
+        env:
+          CANONICAL_ROOT: ${{ steps.roots.outputs.canonical }}
+          RAW58_ROOT: ${{ steps.roots.outputs.raw58 }}
+        run: |
+          set -euo pipefail
+          out=/tmp/raw58-canonical36
+          mkdir -p "$out"
+          lean --version | tee "$out/lean-version.txt"
+          export LEAN_PATH="$CANONICAL_ROOT:$RAW58_ROOT"
+          lean -j1 -o "$CANONICAL_ROOT/Raw58Canonical37Membership.olean" \
+            im-results/agent28-raw58-canonical37/Raw58Canonical37Membership.lean 2>&1 | tee "$out/membership.log"
+          lean -j1 -o "$CANONICAL_ROOT/Raw58Canonical36Conditional.olean" \
+            im-results/agent28-raw58-canonical37/Raw58Canonical36Conditional.lean 2>&1 | tee "$out/conditional.log"
+          cat > "$out/Raw58Canonical36Audit.lean" <<'LEAN'
+          import Raw58Canonical36Conditional
+          #print axioms BB6.Agent28Raw58Canonical37Membership.p58_root
+          #print axioms BB6.Agent28Raw58Canonical37Membership.p58_count40
+          #print axioms BB6.Agent28Raw58Canonical37Membership.p58_count38
+          #print axioms BB6.Agent28Raw58Canonical37Membership.p58_count37
+          #print axioms BB6.Agent28Raw58Canonical37Membership.p58_distinct_raw47
+          #print axioms BB6.Agent28Raw58Canonical36Conditional.count36
+          #print axioms BB6.Agent28Raw58Canonical36Conditional.raw58_removed
+          #print axioms BB6.Agent28Raw58Canonical36Conditional.conditional_sound
+          #print axioms BB6.Agent28Raw58Canonical36Conditional.conditional_exact_at_champion
+          LEAN
+          lean "$out/Raw58Canonical36Audit.lean" 2>&1 | tee "$out/axioms.log"
+          ! grep -Eq 'sorryAx|native_decide|error:' "$out/membership.log" "$out/conditional.log" "$out/axioms.log"
+          python im-results/agent4-raw109/audit_axioms.py "$out/axioms.log" \
+            BB6.Agent28Raw58Canonical37Membership.p58_root \
+            BB6.Agent28Raw58Canonical37Membership.p58_count40 \
+            BB6.Agent28Raw58Canonical37Membership.p58_count38 \
+            BB6.Agent28Raw58Canonical37Membership.p58_count37 \
+            BB6.Agent28Raw58Canonical37Membership.p58_distinct_raw47 \
+            BB6.Agent28Raw58Canonical36Conditional.count36 \
+            BB6.Agent28Raw58Canonical36Conditional.raw58_removed \
+            BB6.Agent28Raw58Canonical36Conditional.conditional_sound \
+            BB6.Agent28Raw58Canonical36Conditional.conditional_exact_at_champion
+          cp im-results/agent28-raw58-canonical37/Raw58Canonical37Membership.lean "$out/"
+          cp im-results/agent28-raw58-canonical37/Raw58Canonical36Conditional.lean "$out/"
+          sha256sum \
+            im-results/agent28-raw58-canonical37/Raw58Canonical37Membership.lean \
+            im-results/agent28-raw58-canonical37/Raw58Canonical36Conditional.lean \
+            "$CANONICAL_ROOT/Raw58Canonical37Membership.olean" \
+            "$CANONICAL_ROOT/Raw58Canonical36Conditional.olean" > "$out/source-and-object.sha256"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          out = Path("/tmp/raw58-canonical36")
+          data = {
+              "status": "source-accepted Raw58 Canonical37-to-Canonical36 conditional successor",
+              "canonical37_run_id": os.environ["CANONICAL37_RUN_ID"],
+              "raw58_run_id": os.environ["RAW58_RUN_ID"],
+              "canonical37_artifact": "canonical37-kernel-closure",
+              "raw58_artifact": "raw58-parent-proof",
+              "raw58_parent": "1RB---_1RC---_0RD---_1LD1RE_---0RA_------",
+              "raw58_weighted_bound": 3055746,
+              "global_weighted_threshold": 6766859,
+              "residual_count": 36,
+              "membership": "Lean decide checks in Raw58Canonical37Membership",
+              "conditional_theorem": "BB6.Agent28Raw58Canonical36Conditional.conditional_sound",
+              "exactness_interface": "BB6.Agent28Raw58Canonical36Conditional.conditional_exact_at_champion",
+              "source_revision": subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(),
+          }
+          (out / "evidence.json").write_text(json.dumps(data, indent=2) + "\n")
+          PY
+          cat "$out/evidence.json"
+        env:
+          CANONICAL_ROOT: ${{ steps.roots.outputs.canonical }}
+          RAW58_ROOT: ${{ steps.roots.outputs.raw58 }}
+          CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
+          RAW58_RUN_ID: ${{ inputs.raw58_run_id }}
+
+      - name: Upload Raw58 Canonical36 frontier evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw58-canonical36-frontier
+          path: /tmp/raw58-canonical36/
+          retention-days: 60
+          if-no-files-found: warn
