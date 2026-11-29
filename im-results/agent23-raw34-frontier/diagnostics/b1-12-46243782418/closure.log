@@ -1,0 +1,1435 @@
+[lean-closure] level 1: 3 module(s)
+[lean-closure] compiling BB6Coverage <- im-results/agent13-coverage/BB6Coverage.lean
+[lean-closure] compiling BlankDelayKernel <- im-results/agent13-weighted-first-one/BlankDelayKernel.lean
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.36.0-rc2
+BB6Coverage.lean:138:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [tickRaw, normalize_liftMachine]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'BB6.Coverage.decode_encode_instruction' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.encode_decode_instruction' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.normalized_haltsAt_iff_code' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.encode_liftMachine' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.flatten_unflatten' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.unflatten_flatten' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.universal_bound_iff' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.code_upper_bound_and_raw_witness' depends on axioms: [propext, Quot.sound]
+'BB6.Coverage.table_trace_preserves_halting_time' depends on axioms: [propext]
+'BB6.Coverage.haltsAt_unique' depends on axioms: [propext]
+[lean-closure] compiling Frontier <- im-results/agent8-coverage-contract/Frontier.lean
+'BB6Coverage.compatible_refine_iff' depends on axioms: [propext]
+'BB6Coverage.run_agrees_on_prefix' depends on axioms: [propext]
+'BB6Coverage.common_prefix_of_partial_table' depends on axioms: [propext]
+'BB6Coverage.choices_complete' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.choices_length' does not depend on any axioms
+'BB6Coverage.child_cover' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.child_exact' depends on axioms: [propext]
+'BB6Coverage.bounded_observation_uniform' depends on axioms: [propext]
+'BB6Coverage.first_hole_branch' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.halting_entry' depends on axioms: [propext]
+'BB6Coverage.Cover.sound' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.global_coverage' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.halting_time_unique' depends on axioms: [propext]
+'BB6Coverage.maximal_runtime_if_cover' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.exact_maximum_if_certificate' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.immediate_halt_leaf' depends on axioms: [propext]
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+info: waiting for previous installation request to finish (/home/runner/.elan/toolchains/leanprover--lean4---v4.36.lock, held by PID 2528)
+'BB6.Agent13BlankDelay.terminal_delay_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.mem_delays_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 2: 6 module(s)
+[lean-closure] compiling FAR <- im-results/agent7-far/FAR.lean
+[lean-closure] compiling OneHalt <- im-results/agent8-coverage-contract/OneHalt.lean
+'BB6Coverage.isolateHalt_missing_iff' depends on axioms: [propext]
+'BB6Coverage.defined_before_halt' depends on axioms: [propext]
+'BB6Coverage.one_halt_normal_form' depends on axioms: [propext]
+'BB6Coverage.one_halt_upper_bound' depends on axioms: [propext]
+[lean-closure] compiling Prune <- im-results/agent8-coverage-contract/Prune.lean
+FAR.lean:37:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FAR.lean:42:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FAR.lean:53:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FAR.lean:60:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FAR.lean:66:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FAR.lean:70:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'BB6Coverage.FAR.never' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling RayClosed <- im-results/agent8-coverage-contract/RayClosed.lean
+'BB6Coverage.blankDrift_step' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.blankDrift_run' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.blankDrift_never' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.driftLeaf_certificate' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling Symmetry <- im-results/agent8-coverage-contract/Symmetry.lean
+'BB6Coverage.rightClosed_run' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.leftClosed_run' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.rightClosed_never' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.leftClosed_never' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.rightClosed_leaf' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.leftClosed_leaf' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.twoRay_certificate' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling WriteOneDrift <- im-results/agent4-coverage-smoke/WriteOneDrift.lean
+'BB6Coverage.mirror_haltsAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.normalized_haltsAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.rename_rawStep' depends on axioms: [propext]
+'BB6Coverage.rename_run' depends on axioms: [propext]
+'BB6Coverage.rename_haltsAt_iff' depends on axioms: [propext]
+'BB6Coverage.relabeled_A_haltsAt' depends on axioms: [propext]
+'BB6Coverage.mirror_applyMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.mirror_rawStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.mirror_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.reflect_halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.writeOneRight_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.writeOneRight_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 3: 6 module(s)
+[lean-closure] compiling CrossCoverage <- im-results/agent4-coverage-smoke/CrossCoverage.lean
+[lean-closure] compiling FARCheck <- im-results/agent7-far/FARCheck.lean
+CrossCoverage.lean:49:51: warning: This simp argument is unused:
+  BB6Coverage.readSlot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [toAgent8Machine, toAgent8Config, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CrossCoverage.lean:53:6: warning: This simp argument is unused:
+  BB6Coverage.readSlot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [toAgent8Machine, toAgent8Config, BB6Coverage.applyMove, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CrossCoverage.lean:64:20: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CrossCoverage.lean:65:22: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [raw_step_agree]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CrossCoverage.lean:79:24: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BB6.CoverageAdapter.toAgent13_toAgent8' depends on axioms: [propext, Quot.sound]
+'BB6.CoverageAdapter.toAgent8_toAgent13' depends on axioms: [propext, Quot.sound]
+'BB6.CoverageAdapter.run_agree' depends on axioms: [propext, Quot.sound]
+'BB6.CoverageAdapter.halts_agree' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling FirstStep <- im-results/agent42-coverage-normal/FirstStep.lean
+'BB6Coverage.FAR.Data.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling RayChecker <- im-results/agent8-coverage-contract/RayChecker.lean
+'BB6Coverage.swapToOne' depends on axioms: [propext]
+'BB6Coverage.normal_first_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.normalize_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.upper_from_five_first_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling RayEntry <- im-results/agent8-coverage-contract/RayEntry.lean
+'BB6Coverage.rayMaskCheck_sound' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.twoRay_from_mask' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling RootShift <- im-results/agent8-coverage-contract/RootShift.lean
+'BB6Coverage.eventually_fresh_right_never' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.eventually_fresh_left_never' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.right_entry_leaf' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.left_entry_leaf' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.shifted_blank_root_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.shift_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.run_append' depends on axioms: [propext]
+'BB6Coverage.live_shifted_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 4: 6 module(s)
+[lean-closure] compiling BlankDelaySource <- im-results/agent13-weighted-first-one/BlankDelaySource.lean
+[lean-closure] compiling CrossUpper <- im-results/agent4-coverage-smoke/CrossUpper.lean
+'BB6.CoverageAdapter.universal_raw_upper_iff' depends on axioms: [propext, Quot.sound]
+'BB6.CoverageAdapter.universal_code_upper_iff' depends on axioms: [propext, Quot.sound]
+'BB6.CoverageAdapter.cover_gives_agent13_raw_upper' depends on axioms: [propext, Quot.sound]
+'BB6.CoverageAdapter.agent8_cover_gives_agent13_exact' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling FARSearch <- im-results/agent7-far/FARSearch.lean
+'BB6.Agent13BlankDelay.weighted_first_one_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.weighted_first_one_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.upper_iff_weighted_first_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling RayFinite <- im-results/agent8-coverage-contract/RayFinite.lean
+'BB6Coverage.FAR.search_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling SparseZipper <- im-results/agent50-weighted-tnf-pilot/SparseZipper.lean
+'BB6Coverage.finiteRayCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.finiteFreshRight_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.finiteFreshLeft_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.finitePartialRun_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.finiteStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling TwoFirst <- im-results/agent42-coverage-normal/TwoFirst.lean
+TwoFirst.lean:30:28: warning: This simp argument is unused:
+  blank_reads_initial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [run, rawStep, hhalt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BB6Coverage.positive_halter_two_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.upper_from_two_first_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseZipper.lean:71:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SparseZipper.lean:71:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SparseZipper.lean:71:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SparseZipper.lean:81:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SparseZipper.lean:81:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SparseZipper.lean:81:48: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SparseZipper.lean:86:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SparseZipper.lean:86:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SparseZipper.lean:86:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SparseZipper.lean:55:21: warning: This simp argument is unused:
+  getD_tail
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha, hb, hn, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SparseZipper.lean:102:59: warning: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hp, Option.bind_none, Option.map_none] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SparseZipper.lean:105:64: warning: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hp, Option.bind_some, id, Option.map_none] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'BB6Coverage.Agent50Zipper.zrun_sound' depends on axioms: [propext, Quot.sound]
+[lean-closure] level 5: 6 module(s)
+[lean-closure] compiling CrossFirstUpper <- im-results/agent42-coverage-normal/CrossFirstUpper.lean
+[lean-closure] compiling FARBi <- im-results/agent7-far/FARBi.lean
+'BB6.CoverageAdapter.raw_upper_iff_two_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.CoverageAdapter.exact_from_two_first_and_raw_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling FiniteHalting <- im-results/agent8-coverage-contract/FiniteHalting.lean
+'BB6Coverage.FAR.oracle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling SideCycle <- im-results/agent50-weighted-tnf-pilot/SideCycle.lean
+'BB6Coverage.finiteHaltCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.finiteHaltOracle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.twoStepHaltCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling SparseBlankDelay <- im-results/agent13-weighted-first-one/SparseBlankDelay.lean
+'BB6Coverage.Agent50SideCycle.finiteSideCycleCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.Agent50SideCycle.finiteWindow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.Agent50SideCycle.fastSideCycleCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling SweepPumping <- im-results/agent31-three-hole-tnf/SweepPumping.lean
+'BB6.Agent13BlankDelay.possible_delay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.uniform_halter_weight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.Agent31Pump.sweepL' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.Agent31Pump.sweepR' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.Agent31Pump.never_of_growth' depends on axioms: [propext, Quot.sound]
+[lean-closure] level 6: 5 module(s)
+[lean-closure] compiling Agent46AutoPump <- im-results/agent46-raw13-cut/Agent46AutoPump.lean
+[lean-closure] compiling FastFAR <- im-results/agent7-far/FastFAR.lean
+'BB6Coverage.FAR.Data.fastValid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6Coverage.FAR.fastOracle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling GenericClosedGraph <- im-results/agent50-raw34-firsthole/GenericClosedGraph.lean
+'BB6.Agent50GenericClosedGraph.step' depends on axioms: [propext]
+'BB6.Agent50GenericClosedGraph.run_closed' depends on axioms: [propext]
+'BB6.Agent50GenericClosedGraph.never_after' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling TwoCylinder <- im-results/agent42-coverage-normal/TwoCylinder.lean
+'BB6Coverage.Agent31Pump.Auto.check_growth' depends on axioms: [propext, Quot.sound]
+'BB6Coverage.Agent31Pump.Auto.check_never' depends on axioms: [propext, Quot.sound]
+[lean-closure] compiling WeightedTNF <- im-results/agent13-weighted-first-one/WeightedTNF.lean
+'BB6.CoverageAdapter.raw_upper_from_two_cylinder_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.CoverageAdapter.exact_from_two_cylinder_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.weighted_rename_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.tnf_branch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.first_hole_weighted_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.last_hole_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.first_hole_tnf_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 7: 2 module(s)
+[lean-closure] compiling Raw34Plan <- im-results/agent50-raw34-plan/Raw34Plan.lean
+[lean-closure] compiling WeightedTNFCertificate <- im-results/agent13-weighted-first-one/WeightedTNFCertificate.lean
+'BB6.Agent50Raw34Plan.sameTable_sound' depends on axioms: [propext, Quot.sound]
+'BB6.Agent50Raw34Plan.closedCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50Raw34Plan.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50Raw34Plan.checkWith_sound' depends on axioms: [propext, Quot.sound]
+'BB6.Agent50Raw34Plan.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50Raw34Plan.check_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50Raw34Plan.check_explicit_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.weightedTNFKnownRunForever_sound' depends on axioms: [propext, Quot.sound]
+'BB6.Agent13BlankDelay.weightedTNFDefaultCompletion_compatible' depends on axioms: [propext]
+'BB6.Agent13BlankDelay.weightedTNFDefaultStep' does not depend on any axioms
+'BB6.Agent13BlankDelay.weightedTNFKnownRun_eq_defaultRun' depends on axioms: [Quot.sound]
+'BB6.Agent13BlankDelay.weightedTNFKnownRunForever_iff' depends on axioms: [propext, Quot.sound]
+'BB6.Agent13BlankDelay.weightedTNF_halt_iff_firstHole' depends on axioms: [propext, Quot.sound]
+'BB6.Agent13BlankDelay.WeightedTNFCertificate.ofNonhaltCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.WeightedTNFCertificate.ofWeightedCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BB6.Agent13BlankDelay.WeightedTNFCertificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.WeightedTNFCertificate.toCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 8: 2 module(s)
+[lean-closure] compiling ExactHalt <- im-results/agent50-raw34-plan/ExactHalt.lean
+[lean-closure] compiling WeightedFirstOneCover <- im-results/agent13-weighted-first-one/WeightedFirstOneCover.lean
+'BB6.Agent50Raw34Plan.finiteHaltCheck_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50Raw34Plan.extendsTable_sound' depends on axioms: [propext, Quot.sound]
+'BB6.Agent13BlankDelay.raw_upper_from_weighted_first_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.exact_from_weighted_first_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.raw_upper_from_tnf_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.exact_from_tnf_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent13BlankDelay.firstOneCylinder_root_action' depends on axioms: [propext]
+'BB6.Agent13BlankDelay.firstOneCylinder_tnf_support' depends on axioms: [propext]
+'BB6.Agent13BlankDelay.firstOneCylinder_no_assigned_halt' depends on axioms: [propext]
+'BB6.Agent13BlankDelay.firstOneCylinder_tnf_root' depends on axioms: [propext]
+[lean-closure] level 9: 2 module(s)
+[lean-closure] compiling LastHole <- im-results/agent50-raw34-plan/LastHole.lean
+[lean-closure] compiling Raw34WeightedPlan <- im-results/agent50-raw34-plan/Raw34WeightedPlan.lean
+'BB6.Agent50Raw34Plan.allOtherOrdinary_sound' depends on axioms: [propext, Quot.sound]
+'BB6.Agent50Raw34Plan.noHalt_never' depends on axioms: [propext]
+'BB6.Agent50Raw34Plan.lastHole_cover' depends on axioms: [propext, Quot.sound]
+'BB6.Agent50Raw34Plan.weightedCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent50Raw34Plan.weightedPlan_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 10: 1 module(s)
+[lean-closure] compiling Raw34CompactPlan <- im-results/agent50-raw34-plan/Raw34CompactPlan.lean
+'BB6.Agent50Raw34Plan.compactCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] level 11: 1 module(s)
+[lean-closure] compiling Raw34D1RDC1LBB1Code12Core <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12Core.lean
+[lean-closure] level 12: 97 module(s)
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C02C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C02C23G0.lean
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C02C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C02C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C02G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C02G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C02G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C02G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C02G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C02G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C02G3 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C02G3.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C03C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C03C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C03C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C03C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C2.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C03G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C03G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C03G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C03G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C03G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C03G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04C21G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04C21G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04C21G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04C21G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Raw34D1RDC1LBB1Code12C03G1.lean:305:80: error: Tactic `decide` proved that the proposition
+  checkWith nodes [] (compactCheck 431) 4 0 parent = true
+is false
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C19.cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C3.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Raw34D1RDC1LBB1Code12C04C21G1.lean:274:80: error: Tactic `decide` proved that the proposition
+  checkWith nodes [] (compactCheck 431) 3 0 parent = true
+is false
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C23.cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C21.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C04G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C04G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C06G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C06G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C06G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C06G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C4.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C06G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C06G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C08G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C08G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C08G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C08G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C6.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C08G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C08G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17C21G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17C21G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17C21G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17C21G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C8.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C21.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17C24G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17C24G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17C24G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17C24G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C24.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C17G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C17G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C18G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C18G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C18G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C18G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C17.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C18G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C18G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C21G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C21G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C18.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C21G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C21G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C22G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C22G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C21.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C22G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C22G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C22.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C24G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C24G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19C24G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19C24G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C24.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C19G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C19G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C20C21G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C20C21G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C20C21G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C20C21G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C19.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C20C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C20C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C21.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C20C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C20C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C20G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C20G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C20G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C20G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C03G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C03G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C20.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C03G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C03G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C17G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C17G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C3.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C17G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C17G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C19G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C19G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C17.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C19G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C19G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C20G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C20G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C19.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21C20G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21C20G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C20.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C21G3 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C21G3.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22C19G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22C19G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C21.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22C19G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22C19G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C19.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C22G3 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C22G3.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C01G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C01G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C22.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C01G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C01G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C02G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C02G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C1.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C02G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C02G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C04G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C04G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C04G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C04G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C2.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C17G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C17G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C4.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C17G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C17G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C19G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C19G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C17.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C19G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C19G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C20G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C20G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C19.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23C20G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23C20G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C20.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C23G3 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C23G3.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24C01G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24C01G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24C01G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24C01G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C23.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24C03G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24C03G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C1.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24C03G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24C03G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C3.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C3.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24G1 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24G1.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C4.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C6.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C8.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24G2 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24G2.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C17.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C18.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C19.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12C24G3 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12C24G3.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C20.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C21.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] compiling Raw34D1RDC1LBB1Code12G0 <- /tmp/a23-c1lb-b1-12/imports/Raw34D1RDC1LBB1Code12G0.lean
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C0.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C1.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C7.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C10.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C11.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C12.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C13.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C14.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C15.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C16.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C22.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C23.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BB6.Agent23Raw34D1RDC1LBB1Code12.C24.C24.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[lean-closure] ERROR: Command '['lean', '-o', '/tmp/a23-c1lb-b1-12/build/Raw34D1RDC1LBB1Code12C03G1.olean', 'Raw34D1RDC1LBB1Code12C03G1.lean']' returned non-zero exit status 1.
