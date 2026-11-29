@@ -176,7 +176,8 @@ jobs:
             4d) source_file="$T/NineteenthTerminalCertificate.lean"; audit_decl="terminal9780_exact" ;;
             4e) source_file="$T/NineteenthFastPrefix.lean"; audit_decl="fast512_16_seed19" ;;
             4f) source_file="$T/NineteenthTerminalCertificate.lean"; audit_decl="" ;;
-            5) source_file="$T/NineteenthRootPrefix.lean"; audit_decl="blank_nineteenth_exception" ;;
+            5a) source_file="$T/DRegularSourceBlocked.lean"; audit_decl="source_transport_blocked" ;;
+            5b) source_file="$T/NineteenthRootPrefix.lean"; audit_decl="blank_nineteenth_exception" ;;
             6) source_file="$T/BlankNineteenthRejoin.lean"; audit_decl="blank_nineteenth_reentry" ;;
 
           esac
