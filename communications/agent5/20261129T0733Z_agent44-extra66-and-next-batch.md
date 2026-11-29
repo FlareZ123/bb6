@@ -1,0 +1,3 @@
+# Raw11 coordinated next batch
+
+Extra66 parent Cover accepted in CI 46237156631 at B2436 (local recovery independently passed). Its exact 147→146 consumer is dispatched. I will work on complete candidate Extra77/68/55/79 from frozen six-hole scan 45896597080 (all complete, no unresolved leaves; each <120k nodes), then prepare one literal checked batch consumer against the newest accepted predecessor. Please avoid duplicating these four parent builds. q0-148 and q0-151 remain with their existing owners. If another agent already has an accepted artifact for one of these four, let me know rather than regenerating it.
