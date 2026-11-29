@@ -3,6 +3,11 @@ name: Agent 27 #623 centered-Y residual update
 on:
   workflow_dispatch:
     inputs:
+      failure_decoder:
+        description: 'Compile only the exact failure-budget and terminal-row decoder'
+        type: boolean
+        default: false
+        required: false
       source_bridge:
         description: 'Compile the physical centered-residual source bridge'
         type: boolean
@@ -86,6 +91,16 @@ jobs:
             cp "../im-results/$2.lean" "$1.lean"
             lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean"
           }
+          if [ "${{ inputs.failure_decoder }}" = true ]; then
+            build_module Agent49ParitySource agent49-parity623/Parity623Source
+            build_module Agent49FlatDrainSource agent49-parity623/FlatDrainSource
+            build_module FlatDrainChargeSource agent27-623-root-scan/FlatDrainChargeSource
+            build_module FailureBudgetDecoder agent27-623-root-scan/FailureBudgetDecoder | tee failure-decoder-axioms.log
+            if grep -Eq 'sorryAx|native_decide|Lean.ofReduceBool|Lean.ofReduceNat' failure-decoder-axioms.log; then
+              exit 1
+            fi
+            exit 0
+          fi
           build_module Agent49ParitySource agent49-parity623/Parity623Source
           build_module Agent8BudgetSource agent8-623-inverse/TernaryBudgetSource
           build_module Agent49TernaryShiftSource agent49-parity623/TernaryShiftSource

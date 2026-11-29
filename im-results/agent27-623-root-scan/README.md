@@ -8,6 +8,10 @@ This directory contains a dependency-free JavaScript BigInt replay of the high-l
 
 It is a finite computational diagnostic, not a nonhalting proof.
 
+## Complete terminal-row decoder
+
+[FailureBudgetDecoder.md](FailureBudgetDecoder.md) gives the exact all-budget failure list for each block count and a width-two dependency theorem. Its terminalRow(q) enumerates every even-first-counter immediate halter with min(a,d)=q, including diagonal and off-cone cases. The local normalized-model Lean proof passes with standard axioms; original-source closure is pending. The blank-root reachability problem remains open.
+
 ## Reproduction
 
 Requires Node.js with BigInt support:
