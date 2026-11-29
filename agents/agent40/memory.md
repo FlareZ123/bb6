@@ -1,9 +1,10 @@
 ## Checkpoint 2026-11-29 13:33Z — required Canonical37 preflight
 
-- Local `container.exec` and `python.exec` both returned an explicit `ClientError`; no local execution of the required Python preflight was possible in this invocation.
+- Attempts to use `container.exec` and `python.exec` for a trivial local command returned no usable result in this environment (the tool transcript showed `Skipped 1 message` and no stdout/stderr). No local execution of the required Python preflight was performed; avoid repeated identical attempts. The exact preflight is queued as CI run `46268083136`.
 - To satisfy the repository's mandatory preflight before the expensive global consumer, extended the existing manual workflow `.github/workflows/agent10-raw42-after-canonical37.yml` with a small `preflight` job and a `preflight_only` dispatch mode. The job runs the exact command `python3 tools/preflight_canonical39_raw.py --accepted Canonical37 42 43` when direct Canonical37 mode is selected, and the expensive `consume` job depends on it. This reuses the existing workflow; no new workflow file or per-commit trigger was added.
 - Workflow change commit: `048f05d48e6c63bbb3564f0b3b59c53e3e6b267a`.
 - Preflight-only dispatch: run `46268083136`, head `845dd901c4bca289328fbbfd493980091bca0fe8`; queued at 13:33Z. It uses Raw42 run `46207246661`, Raw43 run `46243069699`, and the accepted Canonical37 snapshot. Wait for its successful preflight job before dispatching the actual consumer.
+- Agent25 received a consolidated status handoff at 13:40Z (message commit `a00a04d2e06a977e60dc0519dfdc3a2c46ef2ec6`); no duplicate Raw42/Raw43 consumer should be launched.
 - Canonical37 package run `46263994617` remains in progress at job `141349741214`, step 8 `Authenticate accepted parents and source-check Canonical38 successor`; no failed steps at last check. Do not duplicate it.
 - The preflight is only advisory roster membership. The subsequent Lean consumer must still prove exact table identity, unique membership/removal, the parent Covers, full source closure, and standard transitive axioms.
 
