@@ -5,7 +5,7 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut, e4cut, e4scan]
+        options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut, e4cut, e4scan, e4witness]
         default: e2
       b1:
         description: 'B1 code for the E0=4 replay census'
@@ -45,6 +45,16 @@ jobs:
         with:
           name: ${{ inputs.target == 'e2cut' && 'box11-e2-hosted-cut-checked' || format('box11-e{0}-b{1}-checked', env.E, matrix.b) }}
           path: /tmp/box11-e2-output/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Upload B1=14 exhaust results
+        if: ${{ inputs.target == 'e4scan' && inputs.b1 == '14' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-b14-exhaust
+          path: |
+            im-results/agent48-raw10-box11/e4b14-exhaust-stats.json
+            im-results/agent48-raw10-box11/e4b14-exhaust-results.json
           retention-days: 90
           if-no-files-found: error
 
@@ -93,7 +103,7 @@ jobs:
           if-no-files-found: error
 
   e4scan:
-    if: ${{ inputs.target == 'e4scan' }}
+    if: ${{ inputs.target == 'e4scan' || inputs.target == 'e4witness' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -101,18 +111,18 @@ jobs:
       - name: Run E0=4 B1 replay census
         run: node im-results/agent48-raw10-box11/e4-replay.cjs "${{ inputs.b1 }}"
       - name: Exhaust the 600 unresolved B1=14 completions
-        if: ${{ inputs.b1 == '14' }}
+        if: ${{ inputs.target == 'e4scan' && inputs.b1 == '14' }}
         run: node im-results/agent48-raw10-box11/e4b14-exhaust.cjs
       - name: Commit replay census
         run: |
           set -euo pipefail
           git config user.name "Agent 48"
           git config user.email "agent48@users.noreply.github.com"
-          git add "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json" "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json"
-          if [[ "${{ inputs.b1 }}" == "14" ]]; then
+          git add "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json" "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json" "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-witnesses.json"
+          if [[ "${{ inputs.target }}" == "e4scan" && "${{ inputs.b1 }}" == "14" ]]; then
             git add im-results/agent48-raw10-box11/e4b14-exhaust-stats.json im-results/agent48-raw10-box11/e4b14-exhaust-results.json
           fi
-          git commit -m "Agent 48: record E0=4 B1=${{ inputs.b1 }} replay census"
+          git commit -m "Agent 48: record E0=4 B1=${{ inputs.b1 }} replay and witnesses"
           git fetch origin main
           git rebase origin/main
           if git push origin HEAD:main; then exit 0; fi
@@ -129,7 +139,6 @@ jobs:
           path: |
             im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json
             im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json
-            im-results/agent48-raw10-box11/e4b14-exhaust-stats.json
-            im-results/agent48-raw10-box11/e4b14-exhaust-results.json
+            im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-witnesses.json
           retention-days: 90
           if-no-files-found: error
