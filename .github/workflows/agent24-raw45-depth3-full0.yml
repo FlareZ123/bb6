@@ -46,6 +46,7 @@ on:
           - depth2-q
           - depth2-r
           - depth2-s
+          - depth2-t-probe
           - depth1-rc
           - depth1-lc
           - depth1-ld
@@ -120,6 +121,15 @@ jobs:
               ;;
             depth2-l1c-batch)
               source im-results/agent24-raw45/prepare_l1c_batch.sh
+              ;;
+            depth2-t-probe)
+              GEN="im-results/agent24-raw45/generate_depth2_covers.py"
+              OUT="/tmp/agent24-d3-full0/generated"
+              python "$GEN" t "$OUT"
+              ACTUAL="$(cd "$OUT"; sha256sum Raw45D2AutoT*.lean | sha256sum | cut -d' ' -f1)"
+              echo "RAW45_D2_T_GENERATED_SHA256=$ACTUAL"
+              echo "RAW45_D2_T_SOURCE_COUNT=$(find "$OUT" -name 'Raw45D2AutoT*.lean' | wc -l)"
+              exit 0
               ;;
             depth2-*)
               KEY="${{ inputs.target }}"
