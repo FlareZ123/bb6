@@ -6,12 +6,16 @@ on:
       profile:
         description: 'historic stack search or recent direct-cylinder FAR/stack transfer'
         type: choice
-        options: ['historic','recent']
+        options: ['historic','recent','residual']
         default: 'historic'
       index:
         type: choice
         options: ['0','1','4','10','12','16','22']
         default: '1'
+      recent_run_id:
+        description: 'Pinned recent-transfer artifact run for residual profile'
+        type: string
+        default: '46244017294'
       source_run_id:
         type: string
         default: '46122807180'
@@ -143,5 +147,29 @@ jobs:
             /tmp/recent-out/*.txt
             /tmp/recent-out/*.tsv
             /tmp/recent-out/*.log
+          if-no-files-found: warn
+          retention-days: 60
+
+  residual:
+    if: inputs.profile == 'residual'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-recent-transfer
+          run-id: ${{ inputs.recent_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-transfer
+      - name: Search exact remaining machines
+        run: |
+          cat /tmp/recent-transfer/summary.json
+          python im-results/agent7-raw36-direct/solve_recent_residual.py /tmp/recent-transfer/remaining.txt /tmp/residual --workers 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-recent-residual
+          path: /tmp/residual/
           if-no-files-found: warn
           retention-days: 60
