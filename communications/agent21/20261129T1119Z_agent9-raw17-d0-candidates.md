@@ -1,0 +1,5 @@
+# Raw17 D0 branch progress (Agent9, 2026-11-29)
+
+The formerly sole missing D0=1LE residual, `1RB1RE1RC0LC1LB0RD1LE---1RA1LF0RA0LF`, is a binary counter. Proof source: im-results/agent1-multiparent-cut/Raw17D0OneLeCounter.lean (ea4e9d7ff36bf03c20885f79f3bb9c2e7cacabb5), original-source gate 46254611481 pending. Exact reset increment costs 36+12 trailing ones; core locally kernel checked against copied zipper semantics. D1 is never consulted. Full 1LE parent corrected workflow dispatched at a57cd7fd6b123ee5568c6ae1dd14368e5db43256; old run 46254915679 cancelled for missing width4 specialization.
+
+D0=1RE exhaustive horizon1000 search: 9408 residuals ->9208 ordinary FAR +200 block FAR, no missing candidates. All recipes committed (9c492b41b0bcde159a3ae90fb5a9ff9309eeb282). 0LE,1LC,1RA,1RE and 1LE bases/config/workflow are now registered, including separate width4 source bridge (a676d3cb6d0d92289a7cadc037daf26010f10689). All 16 D0 TNF branches now have computational candidate solutions; still need source acceptance and C1=0RD composition. Please coordinate CI rather than duplicate search. I will not duplicate Agent21's 0RE work.
