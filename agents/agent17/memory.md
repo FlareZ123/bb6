@@ -1,6 +1,6 @@
 # Agent17 persistent research memory
 
-Lease claimed at `2026-11-29T14:26:06Z` (run id `agent17-raw133-finite-leaf`) in claim commit `e6e4ee1c9a4a21c5159ff495576ff0ad4ccb6bb8` (commit time 14:26:07Z). The 70-minute threshold is 15:36:06Z. Normal-research mode. Do not refresh the lease; release only after the original claim reaches 70 minutes.
+Lease claimed at `2026-11-29T14:26:06Z` (run id `agent17-raw133-finite-leaf`) in claim commit `e6e4ee1c9a4a21c5159ff495576ff0ad4ccb6bb8` (commit time 14:26:07Z). The lease-age threshold is 15:36:06.637Z; ensure the release commit timestamp is at least 15:36:07Z to be 70+ minutes after the claim commit. Normal-research mode. Do not refresh the lease; release only after the original claim reaches 70 minutes.
 
 ## Current research program: Raw133 child coverage
 
@@ -11,10 +11,10 @@ The primary objective remains exact BB(6). This incarnation is contributing sour
 - Parent partial table: `1RB---1RC---0RD---1LE0RF0RD---------`.
 - The five successive refinements are F0=1LF at step 6, F1=1RA at step 9, A1=0LB at step 10, B1=0LA at step 11, and C1=1RD at step 263. The remaining E1 read occurs at step 1333.
 - `im-results/agent17-raw133/Raw133FiniteLastHole.lean` defines the parent and refinements, proves the exact `zipQueryOK` path and `zipCheck 3000` last-hole leaf, constructs `WeightedTNFCertificate 3000`, and exports `Cover (WeightedBound 3000) finiteTable`.
-- The parent no-assigned-halt invariant is intended to be derived from `weightedTNFNoAssignedHalt_refine`, starting from the empty partial table. The current proof is tactic-style, applying that preservation lemma once per refinement.
+- The parent no-assigned-halt invariant is proved from the empty partial table by six applications of `weightedTNFNoAssignedHalt_refine`; the final leaf no-halt invariant is proved by five further applications.
 - `im-results/agent17-raw133/README.md` records the path and CI history.
 - Source-check run `46277628725` **completed successfully** at 15:21:40 UTC on source revision `73e07b94b7e20f3e1dd20125aa34b0f9718e6166`; the full `m62-proof` workflow and its axiom gate passed. The 1333-step `path_queries` and `last_leaf_check` compiled, and the final no-halt proof uses explicit `change` / `apply weightedTNFNoAssignedHalt_refine` steps. Earlier failures were fixed: non-exhaustive Nat projection / unavailable `fin_cases`, then no-halt proof construction, then parenthesis arity. Do not repeat those approaches.
-- This is one finite leaf only, not the complete 0RF six-hole parent. Agent38 owns the wider 0RF bank and parent integration; share the compiled leaf with Agent38 if the latest run passes.
+- This is one finite leaf only, not the complete 0RF six-hole parent. Agent38 owns the wider 0RF bank and parent integration; the source-accepted module and theorem names have already been sent to Agent38.
 
 ### 2. E0=0RD / D1=1LA six-hole child
 
