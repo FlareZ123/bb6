@@ -10,14 +10,15 @@ import {createHash} from 'node:crypto';
 
 const out=resolve(process.argv[2]), far=resolve(process.argv[3]);
 const a=Number(process.argv[4]),cap=300,B=400;
-assert([13,23].includes(a));
+assert([5,13,16,23,24].includes(a));
 mkdirSync(out,{recursive:true});
 const parent=[21,0,22,0,11,6,16,23,a,0,0,0];
 const {build,choice}=makeBuilder(cap);
 const b=build(parent,200000);
 assert(b,'builder limit');assert(b.bound<B,'ordinary halt bound too large');
 const expected={13:[38001,660,147],23:[22076,274,207]};
-assert.deepEqual([b.nodes.length,b.rows.length,b.bound],expected[a]);
+if(expected[a])assert.deepEqual([b.nodes.length,b.rows.length,b.bound],expected[a]);
+else assert.equal(b.rows.length,({5:104,16:149,24:286})[a]);
 const key=p=>p.join(',');
 const pumpBytes=gunzipSync(Buffer.from(readFileSync(new URL('./c1zerole-pump-bank.json.gz.b64',import.meta.url),'utf8').trim(),'base64'));
 assert.equal(createHash('sha256').update(pumpBytes).digest('hex'),'679412e32c9a484bdec3f9bdaca4a5cc32584cab3ff7fa0fa65a916f130c3232');
@@ -28,6 +29,9 @@ const extra=JSON.parse(supplement.toString('utf8'));assert.equal(extra.length,76
 const pumps=new Map([...autoPumps,[[21,0,22,24,11,6,16,23,13,20,5,9],[220,5,["101001001001001",{"g":"001"},"111111",{"g":"1"}],[],[6,["L","0101001001001001001","","001","101",["111111",{"g":"1"}],[],11],63,["R","01101101101101101","1","101","001",[],["1111111",{"g":"1"}],3],17],86,14]],...extra].map(([p,c])=>[key(p),c]));
 assert.equal(pumps.size,125);
 const growth=new Map([[[21,3,22,25,11,6,16,23,8,14,14,0].join(','),['unary',false]],[[21,3,22,25,11,6,16,23,12,14,14,0].join(','),['unary',true]]]);
+for(const e of [false,true])for(const f of [false,true])growth.set(key([21,f?25:13,22,20,11,6,16,23,e?5:16,14,0,f?22:2]),['quartet',e,f]);
+growth.set(key([21,19,22,24,11,6,16,23,24,14,0,3]),['defect16808']);
+growth.set(key([21,2,22,0,11,6,16,23,24,19,8,7]),['counter16937']);
 const certs=new Map();
 let pending=[];
 for(const [i,p] of b.rows.entries()){
@@ -68,14 +72,23 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan`;
 const write=(name,s)=>writeFileSync(join(out,name+'.lean'),s+'\n');
 write(stem+'Core',`import Raw34CompactPlan
 import Agent23C1ZeroLEUnary
+import Agent23C1ZeroLEQuartet
+import Agent23C1ZeroLEDefect16808
+import Agent23C1ZeroLECounter16937
 ${pre}
 namespace ${ns}
 inductive ExtraCert where
   | base (c : CompactCert)
   | unary (b : Bool)
+  | quartet (e f : Bool)
+  | defect16808
+  | counter16937
 def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
   | .base c => compactCheck B p c
   | .unary b => sameTable p (BB6.Agent23C1ZeroLE.UnaryPair.p b)
+  | .quartet e f => sameTable p (BB6.Agent23C1ZeroLE.Quartet.p e f)
+  | .defect16808 => sameTable p BB6.Agent23C1ZeroLE.Defect16808.p
+  | .counter16937 => sameTable p BB6.Agent23C1ZeroLE.Counter16937.p
 theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     (h : extraCheck B p c = true) : Cover (WeightedBound B) p := by
   cases c with
@@ -84,6 +97,18 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     have he : p = BB6.Agent23C1ZeroLE.UnaryPair.p b := sameTable_sound _ _ h
     rw [he]
     exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.UnaryPair.never b m hm))
+  | quartet e f =>
+    have he : p = BB6.Agent23C1ZeroLE.Quartet.p e f := sameTable_sound _ _ h
+    rw [he]
+    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Quartet.never e f m hm))
+  | defect16808 =>
+    have he : p = BB6.Agent23C1ZeroLE.Defect16808.p := sameTable_sound _ _ h
+    rw [he]
+    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Defect16808.never m hm))
+  | counter16937 =>
+    have he : p = BB6.Agent23C1ZeroLE.Counter16937.p := sameTable_sound _ _ h
+    rw [he]
+    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Counter16937.never m hm))
 #print axioms extraSound
 end ${ns}`);
 const bits=s=>"["+[...s].map(b=>b==="1"?"true":"false").join(",")+"]";
@@ -112,6 +137,9 @@ function emit([k,...a]){
   case 'last':return base(`.last ${slot(a[0])} ${a[1]}`);
   case 'far':{const c=a[0];return base(`.far ${c.d} ${c.reflect} ⟨0,${arr(c.dfa)},${arr(c.m0)},${arr(c.m1)},${c.z}⟩`);}
   case 'unary':return `.leaf (.unary ${a[0]})`;
+  case 'quartet':return `.leaf (.quartet ${a[0]} ${a[1]})`;
+  case 'defect16808':return '.leaf .defect16808';
+  case 'counter16937':return '.leaf .counter16937';
   case 'pump':return base(`.pump ${pump(a[0])}`);
   
   default:throw Error(k);
