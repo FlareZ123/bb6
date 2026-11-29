@@ -222,6 +222,90 @@ For each forest edge `{group, from, to}`, resolve the source as `members[j=to]`,
 
 Core proof files: `MacroCertificate.lean` (finite certificate checker), `MacroPotential.lean` (all-time potential transport), `MacroWeighted.lean` (weighted-bound adapter), `MacroForestCore.lean` (kernel-decidable membership coverage), `MacroRosterReduction.lean`, `PrimitiveRosterReduction.lean`, and `CombinedRosterReduction.lean`.
 
+## Advisory Canonical37 parent mapping of the macro edges
+
+A second, per-literal join was run for all **308 distinct endpoint tables** in the 181-edge forest. It uses the existing `community-canonical37-advisory.cjs` method: compare each literal against the reconstructed Canonical37 partial tables under all 24 permutations of C/D/E/F (A and B fixed), then require an exact blank-root first-use address-path match. Source blobs: `canonical-124.json` `3a131a18edd89b56bf7f8cf9cd6229961652829f`, `canonical40-raw-index-audit.json` `cff29b7847e7c45174af54e08fb31b864e989261`, and `community-input-index.json` `907d23fc05411817eaa80a60fe53a8577eb37d53`. All 308 endpoints received exactly one parent candidate; each candidate had six agreeing permutation witnesses. This is **advisory reconstruction**, not an authenticated source export or a Lean membership theorem.
+
+Of the 181 weighted edges, **32 cross parent rows** and 149 stay within one parent. The 32 cross-parent edges form 17 directed parent pairs:
+
+| Directed parent pair (bound premise → transferred conclusion) | Edges |
+|---|---:|
+| Raw10 → Raw8 | 6 |
+| Raw8 → Raw10 | 6 |
+| Raw0 → Raw8 | 4 |
+| Raw0 → Raw10 | 3 |
+| Raw11 → Raw8 | 1 |
+| Raw8 → Raw9 | 1 |
+| Raw8 → Raw139 | 1 |
+| Raw10 → Raw2 | 1 |
+| Raw6 → Raw13 | 1 |
+| Raw10 → Raw4 | 1 |
+| Raw4 → Raw9 | 1 |
+| Raw8 → Raw6 | 1 |
+| Raw8 → Raw140 | 1 |
+| Raw140 → Raw10 | 1 |
+| Raw10 → Raw140 | 1 |
+| Raw2 → Raw10 | 1 |
+| Raw10 → Raw13 | 1 |
+
+| Community group | Kind | Known-bound source parent/address | Transferred target parent/address | Lean theorem |
+|---|---|---|---|---|
+| H031 | pointwise | Raw10 (B0=1LC) | Raw8 (B0=0LC) | `BB6.RosterMacro.G31_1_7.WeightedTransfer` |
+| H031 | potential | Raw8 (B0=0LC) | Raw10 (B0=1LC) | `BB6.RosterMacro.G31_17_5.WeightedTransfer` |
+| H045 | pointwise | Raw11 (B0=1RC,0LA) | Raw8 (B0=0LC) | `BB6.RosterMacro.G45_0_2.WeightedTransfer` |
+| H045 | pointwise | Raw8 (B0=0LC) | Raw9 (B0=0RC) | `BB6.RosterMacro.G45_1_0.WeightedTransfer` |
+| H070 | pointwise | Raw10 (B0=1LC) | Raw8 (B0=0LC) | `BB6.RosterMacro.G70_8_19.WeightedTransfer` |
+| H070 | pointwise | Raw0 (B0=0LA) | Raw10 (B0=1LC) | `BB6.RosterMacro.G70_24_14.WeightedTransfer` |
+| H070 | pointwise | Raw0 (B0=0LA) | Raw8 (B0=0LC) | `BB6.RosterMacro.G70_27_14.WeightedTransfer` |
+| H070 | pointwise | Raw0 (B0=0LA) | Raw10 (B0=1LC) | `BB6.RosterMacro.G70_33_14.WeightedTransfer` |
+| H070 | pointwise | Raw8 (B0=0LC) | Raw10 (B0=1LC) | `BB6.RosterMacro.G70_37_8.WeightedTransfer` |
+| H070 | pointwise | Raw0 (B0=0LA) | Raw10 (B0=1LC) | `BB6.RosterMacro.G70_16_41.WeightedTransfer` |
+| H070 | pointwise | Raw10 (B0=1LC) | Raw8 (B0=0LC) | `BB6.RosterMacro.G70_44_15.WeightedTransfer` |
+| H070 | pointwise | Raw8 (B0=0LC) | Raw10 (B0=1LC) | `BB6.RosterMacro.G70_9_8.WeightedTransfer` |
+| H103 | pointwise | Raw8 (B0=0LC) | Raw139 (B0=1RC,1LD) | `BB6.RosterMacro.G103_1_0.WeightedTransfer` |
+| H131 | pointwise | Raw10 (B0=1LC) | Raw2 (B0=1LA) | `BB6.RosterMacro.G131_1_0.WeightedTransfer` |
+| H133 | pointwise | Raw6 (B0=1LB) | Raw13 (B0=1RC,1LA) | `BB6.RosterMacro.G133_0_1.WeightedTransfer` |
+| H139 | pointwise | Raw8 (B0=0LC) | Raw10 (B0=1LC) | `BB6.RosterMacro.G139_18_3.WeightedTransfer` |
+| H139 | pointwise | Raw10 (B0=1LC) | Raw4 (B0=0LB) | `BB6.RosterMacro.G139_21_11.WeightedTransfer` |
+| H172 | pointwise | Raw4 (B0=0LB) | Raw9 (B0=0RC) | `BB6.RosterMacro.G172_1_0.WeightedTransfer` |
+| H177 | pointwise | Raw8 (B0=0LC) | Raw10 (B0=1LC) | `BB6.RosterMacro.G177_8_0.WeightedTransfer` |
+| H192 | pointwise | Raw10 (B0=1LC) | Raw8 (B0=0LC) | `BB6.RosterMacro.G192_11_3.WeightedTransfer` |
+| H192 | pointwise | Raw10 (B0=1LC) | Raw8 (B0=0LC) | `BB6.RosterMacro.G192_9_13.WeightedTransfer` |
+| H192 | pointwise | Raw10 (B0=1LC) | Raw8 (B0=0LC) | `BB6.RosterMacro.G192_19_6.WeightedTransfer` |
+| H192 | pointwise | Raw8 (B0=0LC) | Raw10 (B0=1LC) | `BB6.RosterMacro.G192_8_22.WeightedTransfer` |
+| H226 | pointwise | Raw8 (B0=0LC) | Raw6 (B0=1LB) | `BB6.RosterMacro.G226_2_1.WeightedTransfer` |
+| H265 | pointwise | Raw0 (B0=0LA) | Raw8 (B0=0LC) | `BB6.RosterMacro.G265_1_0.WeightedTransfer` |
+| H265 | pointwise | Raw0 (B0=0LA) | Raw8 (B0=0LC) | `BB6.RosterMacro.G265_2_0.WeightedTransfer` |
+| H265 | potential | Raw0 (B0=0LA) | Raw8 (B0=0LC) | `BB6.RosterMacro.G265_8_0.WeightedTransfer` |
+| H354 | potential | Raw8 (B0=0LC) | Raw140 (B0=1RC,1RD) | `BB6.RosterMacro.G354_5_3.WeightedTransfer` |
+| H368 | pointwise | Raw140 (B0=1RC,1RD) | Raw10 (B0=1LC) | `BB6.RosterMacro.G368_1_0.WeightedTransfer` |
+| H386 | pointwise | Raw10 (B0=1LC) | Raw140 (B0=1RC,1RD) | `BB6.RosterMacro.G386_1_0.WeightedTransfer` |
+| H414 | pointwise | Raw2 (B0=1LA) | Raw10 (B0=1LC) | `BB6.RosterMacro.G414_0_1.WeightedTransfer` |
+| H493 | pointwise | Raw10 (B0=1LC) | Raw13 (B0=1RC,1LA) | `BB6.RosterMacro.G493_1_0.WeightedTransfer` |
+
+### Raw8 ↔ Raw10 two-parent candidate
+
+Twelve of the 32 cross-parent edges connect Raw8 and Raw10: six transfer Raw8 → Raw10 and six transfer Raw10 → Raw8. These are additional macro edges, distinct from the two primitive rooted edges already used in Agent49's Raw8/Raw10 pilot. The common root prefix is `A0=1RB`; the Raw8 address is `B0=0LC`, and the Raw10 address is `B0=1LC`.
+
+| Group | Kind | Known-bound source parent | Source literal index | Source literal | Transferred target parent | Target literal index | Target literal | Lean theorem |
+|---|---|---|---:|---|---|---:|---|---|
+| H031 | pointwise | Raw10 | 8 | `1RB1RD_1LC0RD_1RE0LD_0RE0LF_0LF0RA_1LC---` | Raw8 | 2 | `1RB0LB_0LC0RE_0RE0LD_1LA1LB_1RF---_1LC0RB` | `BB6.RosterMacro.G31_1_7.WeightedTransfer` |
+| H031 | potential | Raw8 | 6 | `1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1RF_0RB---` | Raw10 | 18 | `1RB---_1LC0RF_0RA0LD_1LE1LF_1RB0LF_0LC0RA` | `BB6.RosterMacro.G31_17_5.WeightedTransfer` |
+| H070 | pointwise | Raw10 | 20 | `1RB---_1LC0RF_0RA0LD_1LE1LA_0RD0LF_0LC0RF` | Raw8 | 9 | `1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1LD---` | `BB6.RosterMacro.G70_8_19.WeightedTransfer` |
+| H070 | pointwise | Raw8 | 9 | `1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1LD---` | Raw10 | 38 | `1RB---_1LC0RF_0RA0LD_1LE1LA_1RB0LF_0LC0RF` | `BB6.RosterMacro.G70_37_8.WeightedTransfer` |
+| H070 | pointwise | Raw10 | 16 | `1RB1RF_1LC0RD_1RE0LD_0RE0LB_0LB0RA_1LC---` | Raw8 | 45 | `1RB---_0LC0RE_0RE0LD_1LE1LA_1RF0LB_1LC0RB` | `BB6.RosterMacro.G70_44_15.WeightedTransfer` |
+| H070 | pointwise | Raw8 | 9 | `1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1LD---` | Raw10 | 10 | `1RB---_1LC0RF_0RA0LD_1LE1LA_1RF0LF_0LC0RF` | `BB6.RosterMacro.G70_9_8.WeightedTransfer` |
+| H139 | pointwise | Raw8 | 4 | `1RB0LD_0LC1RE_1LA0RD_0RB0LC_0LE0RF_1RC---` | Raw10 | 19 | `1RB0LE_1LC0RE_0RC0LD_1LA---_0LF0RA_0RA1LC` | `BB6.RosterMacro.G139_18_3.WeightedTransfer` |
+| H177 | pointwise | Raw8 | 1 | `1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RB---` | Raw10 | 9 | `1RB---_1LC0RF_0RA0LD_1LE1RB_1RB0LF_0LC0RA` | `BB6.RosterMacro.G177_8_0.WeightedTransfer` |
+| H192 | pointwise | Raw10 | 4 | `1RB---_1LC0LA_1RF0LD_0LE0RD_0RC0LB_1LE0RD` | Raw8 | 12 | `1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_0RD---` | `BB6.RosterMacro.G192_11_3.WeightedTransfer` |
+| H192 | pointwise | Raw10 | 14 | `1RB1RF_1LC0LA_1RE0LD_0RE0LB_1LF0RA_0RD---` | Raw8 | 10 | `1RB0LE_0LC0RD_1LA0LD_1RC1RF_0RB0LC_0RE---` | `BB6.RosterMacro.G192_9_13.WeightedTransfer` |
+| H192 | pointwise | Raw10 | 7 | `1RB---_1LC0LA_1RF0LD_0LE0RC_0RC0LB_1LE0RD` | Raw8 | 20 | `1RB0LD_0LC0RE_1LA0RD_0RB0LC_1RC1RF_0RD---` | `BB6.RosterMacro.G192_19_6.WeightedTransfer` |
+| H192 | pointwise | Raw8 | 23 | `1RB0LF_0LC---_0LA0RD_1RE0RF_1LA0RC_1LD1LB` | Raw10 | 9 | `1RB0RD_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LE---` | `BB6.RosterMacro.G192_8_22.WeightedTransfer` |
+
+The parent-level Raw8/Raw10 graph is bidirectional. Do **not** infer that both parent obligations can be removed: choose a one-way cut or retain an independent premise per strongly connected component. The source-bound direction in every row is explicit; a parent-level edge is not a leaf-level consumer.
+
+**Residual leaf destinations remain pending.** These addresses identify parent candidates, not current residual boxes. Agent49 should test the 12 Raw8/Raw10 endpoint literals against the current `raw8Remainder` and Raw10 remainder consumer, report the exact residual-box signature or existing checked cylinder for each endpoint, and choose a one-way subcut. Agent19 should replace these advisory parent candidates with the authenticated Agent40 export and join each literal to its exact current leaf path. Until that is done, no target leaf is claimed discharged.
+
 ## Limitations
 
 - The 181 macro edges are within the 506 retained community groups; they are not the separate cross-group search.
