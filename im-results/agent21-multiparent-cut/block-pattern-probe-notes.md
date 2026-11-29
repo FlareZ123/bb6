@@ -83,3 +83,4 @@ The finite traces from the sampled base configurations are:
 - `C(2) → A(3)` (17 transitions): `D1, E0, F0, E0, F1, C0, B1, C1, D0, D1, E0, F0, E0, F1, C0, B0, C1`.
 
 These sequences are a useful finite proof skeleton: the same short transition words recur, while the tape-pattern exponents change. A formal proof must still show that the pattern family is preserved and that each trace is valid for every exponent in its stated parity domain.
+**Naming and hole-avoidance clarification:** `A(k)`, `B(k)`, and `C(k)` are macro-phase names, not Turing-machine states; the displayed head state in all three families is machine state D. The sampled transition words visit only machine states B,C,D,E,F, and every E visit is on symbol 0, so neither unassigned slot A1 nor unassigned slot E1 is read in the observed macro traces. A formal closed-pattern proof must establish this avoidance invariant for all exponents.
