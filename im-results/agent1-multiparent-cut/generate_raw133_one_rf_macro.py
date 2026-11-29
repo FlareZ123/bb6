@@ -91,11 +91,59 @@ def discover():
             for e in edges[d][idx]:
                 pop(s, d, e)
 
+    assert (len(tab[0]), len(tab[1]), len(seen)) == (137, 220, 9558)
+    # Quotient each stack by equality of its complete safety context.
+    # A context is (control, opposite-stack index).  The quotient safety
+    # relation is rectangular on each pair of equivalence classes.
+    maps = []
+    for d in (0, 1):
+        signatures = [set() for _ in tab[d]]
+        for pc, l, r in seen:
+            i, other = (l, r) if d == 0 else (r, l)
+            signatures[i].add((pc, other))
+        classes, mapping = {}, []
+        for signature in signatures:
+            mapping.append(classes.setdefault(frozenset(signature), len(classes)))
+        maps.append(mapping)
+    sizes = [len(set(mapping)) for mapping in maps]
+    qe = [defaultdict(set), defaultdict(set)]
+    qp = [{}, {}]
+    for d, mapping in enumerate(maps):
+        # Keep all inverse edges; choose one existing push per merged key.
+        # Class 0 contains the original blank state and retains its loop.
+        for k, es in edges[d].items():
+            qe[d][mapping[k]].update((b, mapping[i]) for b, i in es)
+        for (i, b), j in cache[d].items():
+            qp[d].setdefault((mapping[i], b), mapping[j])
+    qs = {(pc, maps[0][l], maps[1][r]) for pc, l, r in seen}
+
+    # Independently validate the proposed compressed graph, including the
+    # exact designated initial pushes. Lean repeats the checks from the
+    # emitted certificate; the quotient construction is not trusted.
+    for d in (0, 1):
+        assert (0, 0) in qe[d][0]
+    j = qp[0][0, 1]
+    k = qp[0][j, 1]
+    assert (1, 0) in qe[0][j] and (1, j) in qe[0][k]
+    assert (0, k, 0) in qs
+    for pc, l, r in qs:
+        assert PROGRAM[pc] is not None
+        op, d, b, nxt = PROGRAM[pc]
+        idx = (l, r)[d]
+        if op == "push":
+            j = qp[d][idx, b]
+            assert (b, idx) in qe[d][j]
+            assert ((nxt, j, r) if d == 0 else (nxt, l, j)) in qs
+        else:
+            for bit, pre in qe[d][idx]:
+                dest = PROGRAM[pc][2 + bit]
+                assert ((dest, pre, r) if d == 0 else (dest, l, pre)) in qs
+
     return (
-        [[sorted(edges[d][k]) for k in range(len(tab[d]))] for d in (0, 1)],
-        [[[cache[d].get((k, b), 0) for b in (0, 1)]
-          for k in range(len(tab[d]))] for d in (0, 1)],
-        sorted(seen),
+        [[sorted(qe[d][k]) for k in range(sizes[d])] for d in (0, 1)],
+        [[[qp[d].get((k, b), 0) for b in (0, 1)]
+          for k in range(sizes[d])] for d in (0, 1)],
+        sorted(qs),
     )
 
 
@@ -105,7 +153,7 @@ def emit(out):
     nl, nr = map(len, edges)
     chunks = (nl+15)//16
     print(f"macro invariant: left={nl}, right={nr}, triples={len(seen)}, chunks={chunks}")
-    assert (nl, nr, len(seen), chunks) == (137, 220, 9558, 9)
+    assert (nl, nr, len(seen), chunks) == (50, 79, 1216, 4)
 
     def stack(d):
         es = ",".join("[" + ",".join(

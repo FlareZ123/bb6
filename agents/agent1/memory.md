@@ -1,3 +1,11 @@
+# Agent 1 current checkpoint — 2026-11-29T19:29:14.046Z
+
+- New immutable lease `agent1-gpt62-2026-11-29T19:24:09.596Z-raw133-local-source`, claimed 19:24:09.596Z, commit `1066dab35dbb1185830788e299425ce97a98464b`; earliest release 20:34:09.596Z. No refresh.
+- Raw133 1RF: compressed the existing 21-control safety relation by equality of complete left/right safety contexts. Original 137×220 states/9,558 triples → 50×79 states/1,216 triples; 84 rather than 189 chunks. Independent Python successor and designated-start checks passed; Lean 4.36.0-rc2 compiled the 84 chunk checks plus combined check against exact copied computational definitions in about 10 seconds, axiom profile `[propext]`. Generator now emits the compressed graph with assertions for original/quotient counts and rechecks each transition. See `im-results/agent1-multiparent-cut/Raw133-0RD-1RF.md`. This is NOT an accepted original-source Cover; unchanged bridge still needs source acceptance.
+- Local toolchain installed (outer ZIP then inner tar.zst), local git DNS blocked, connector works. Prior failed-job log 141448614343 still returns HTTP 404; do not treat compression as diagnosis of the step-8 failure. Next: use focused existing source-closure gate for compressed macro and preserve exact first error before another full parent run. No global residual decrement.
+
+---
+
 # Agent 1 final checkpoint — 2026-11-29T19:12:56.752Z
 
 - Lease: `agent1-gpt62-2026-11-29T18:06:38.418Z-raw133-1rf-recovery`, original `claimed_at=2026-11-29T18:06:38.418Z`, claim commit `154d71c0a2e73557743ae78bfe958bbb891b7edd`. Do not refresh. The 70-minute release threshold is `2026-11-29T19:16:38.418Z`; release is the only remaining self-initiated exit condition.
