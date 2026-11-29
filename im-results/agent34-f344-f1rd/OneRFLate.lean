@@ -32,7 +32,11 @@ theorem checked : zipCheck 13293 (table 3) (.last 13291 (1,true)) = true := by d
 theorem bound : ∀ m, compatible (table 3) m → WeightedBound 13293 m :=
   (certifiedZip 13293 (table 3) (.last 13291 (1,true)) (root 3) (nohalt 3) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 3)) 13291 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M1646
 #print axioms M1646.bound
 #print axioms M1646.halt
@@ -42,7 +46,11 @@ theorem checked : zipCheck 14413 (table 5) (.last 14410 (1,true)) = true := by d
 theorem bound : ∀ m, compatible (table 5) m → WeightedBound 14413 m :=
   (certifiedZip 14413 (table 5) (.last 14410 (1,true)) (root 5) (nohalt 5) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 5)) 14410 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M2894
 #print axioms M2894.bound
 #print axioms M2894.halt
@@ -52,7 +60,11 @@ theorem checked : zipCheck 14394 (table 7) (.last 14392 (1,true)) = true := by d
 theorem bound : ∀ m, compatible (table 7) m → WeightedBound 14394 m :=
   (certifiedZip 14394 (table 7) (.last 14392 (1,true)) (root 7) (nohalt 7) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 7)) 14392 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M4374
 #print axioms M4374.bound
 #print axioms M4374.halt
@@ -62,7 +74,11 @@ theorem checked : zipCheck 14412 (table 8) (.last 14410 (1,true)) = true := by d
 theorem bound : ∀ m, compatible (table 8) m → WeightedBound 14412 m :=
   (certifiedZip 14412 (table 8) (.last 14410 (1,true)) (root 8) (nohalt 8) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 8)) 14410 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M4652
 #print axioms M4652.bound
 #print axioms M4652.halt
@@ -72,7 +88,11 @@ theorem checked : zipCheck 14376 (table 9) (.last 14374 (1,true)) = true := by d
 theorem bound : ∀ m, compatible (table 9) m → WeightedBound 14376 m :=
   (certifiedZip 14376 (table 9) (.last 14374 (1,true)) (root 9) (nohalt 9) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 9)) 14374 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M5743
 #print axioms M5743.bound
 #print axioms M5743.halt
@@ -82,7 +102,11 @@ theorem checked : zipCheck 14394 (table 10) (.last 14392 (1,true)) = true := by 
 theorem bound : ∀ m, compatible (table 10) m → WeightedBound 14394 m :=
   (certifiedZip 14394 (table 10) (.last 14392 (1,true)) (root 10) (nohalt 10) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 10)) 14392 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M6049
 #print axioms M6049.bound
 #print axioms M6049.halt
@@ -92,7 +116,11 @@ theorem checked : zipCheck 13277 (table 15) (.last 13275 (1,true)) = true := by 
 theorem bound : ∀ m, compatible (table 15) m → WeightedBound 13277 m :=
   (certifiedZip 13277 (table 15) (.last 13275 (1,true)) (root 15) (nohalt 15) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 15)) 13275 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M9238
 #print axioms M9238.bound
 #print axioms M9238.halt
@@ -102,7 +130,11 @@ theorem checked : zipCheck 14376 (table 18) (.last 14374 (1,true)) = true := by 
 theorem bound : ∀ m, compatible (table 18) m → WeightedBound 14376 m :=
   (certifiedZip 14376 (table 18) (.last 14374 (1,true)) (root 18) (nohalt 18) checked).sound
 theorem halt : HaltsAfter (weightedTNFDefaultCompletion (table 18)) 14374 :=
-  halt_at (Bool.and_eq_true.mp checked).1
+  by
+    apply halt_at
+    have h := checked
+    simp only [zipCheck, Bool.and_eq_true] at h
+    exact h.1
 end M10152
 #print axioms M10152.bound
 #print axioms M10152.halt
