@@ -272,7 +272,35 @@ def run_direct(args):
         rows=[]
         for t in list(unresolved):
             auto_table=[24 if c==0 else c-1 for c in t]
-            result=autopump.find(auto_table,lim=5000)
+            trace=autopump.trace(auto_table,5000)
+            def candidates_window(start):
+                cs=[autopump.evaluate(c,0) for c in trace]
+                inds=autopump.defaultdict(list)
+                for ii,cc in enumerate(cs):inds[cc].append(ii)
+                for ii,cc in sorted(enumerate(cs[start:start+400],start),
+                    key=lambda x:(min(map(len,x[1][1:])),sum(map(len,x[1][1:])),x[0])):
+                    q0,l0,r0=cc
+                    for jj in range(ii+1,min(len(cs),ii+500)):
+                        q1,l1,r1=cs[jj]
+                        if q1!=q0 or len(l1)+len(r1)<=len(l0)+len(r0):continue
+                        ls=autopump.insertions(l0,l1);rs=autopump.insertions(r0,r1)
+                        if not ls or not rs:continue
+                        for il,ir in autopump.product(ls,rs):
+                            candidate=(q0,autopump.form(l0,il),autopump.form(r0,ir))
+                            e=autopump.evaluate(candidate,2);ks=inds.get(e,[])
+                            if any(k>jj for k in ks):yield ii,jj,candidate
+            result=None;seen_candidates=set()
+            for start in range(0,min(len(trace)-1,4000),400):
+                attempts=0
+                for ii,jj,candidate in candidates_window(start):
+                    key=(candidate[0],autopump.canonical(candidate[1]),autopump.canonical(candidate[2]))
+                    if key in seen_candidates:continue
+                    seen_candidates.add(key);attempts+=1
+                    if attempts>150:break
+                    solution=autopump.solve(auto_table,candidate,autopump.targetnext(candidate),200)
+                    if solution:
+                        result=(ii,candidate,solution);break
+                if result:break
             if result is None:
                 continue
             entry,family,solution=result
