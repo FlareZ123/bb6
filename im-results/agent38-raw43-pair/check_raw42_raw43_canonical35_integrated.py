@@ -118,7 +118,7 @@ def authenticate_parent(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
     assert manifest["artifact_name"] == manifest_artifact_name
-    assert manifest["workflow"]["run_id"] == run_id
+    assert str(manifest["workflow"]["run_id"]) == str(run_id)
     assert manifest["workflow"]["workflow_head_sha"] == meta["head_sha"]
     assert manifest["proof_source_revision"] == meta["head_sha"]
     assert manifest["claim"]["theorem"] == theorem
