@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [full, sharp_defect]
+        options: [full, sharp_defect, triple_resonance]
         default: full
 
 permissions:
@@ -41,6 +41,28 @@ jobs:
           grep -F "'BB429.CoarseExit.first_half_defect_envelope' depends on axioms:" "$LOG"
           grep -F "'BB429.CoarseExit.sharp_envelope_linear' depends on axioms:" "$LOG"
           if grep -q sorryAx "$LOG"; then exit 1; fi
+      - name: Compile exact double and third resonance transfer
+        if: inputs.target == 'triple_resonance'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="im-results/agent5-429-rank:im-results/agent6-harmonic429:im-results/agent30-429-coarse-exit"
+          LOG=/tmp/agent30-triple.log
+          : > "$LOG"
+          lean --version
+          git rev-parse HEAD
+          lean -o im-results/agent5-429-rank/BB429Rank.olean im-results/agent5-429-rank/BB429Rank.lean 2>&1 | tee -a "$LOG"
+          lean -o im-results/agent6-harmonic429/BB429LowReturnBand.olean im-results/agent6-harmonic429/BB429LowReturnBand.lean 2>&1 | tee -a "$LOG"
+          cd im-results/agent30-429-coarse-exit
+          export LEAN_PATH=".:../agent5-429-rank:../agent6-harmonic429"
+          for mod in BB429CoarseExit BB429CoarseExitSource BB429CoarseExitExtended BB429Resonance BB429ResonanceDefect BB429DoubleResonance BB429DoubleResonanceSource BB429TripleFilter BB429TripleReturn; do
+            echo "Compiling $mod"
+            lean -o "$mod.olean" "$mod.lean" 2>&1 | tee -a "$LOG"
+          done
+          for thm in BB429.DoubleResonance.prefix_necessary BB429.DoubleResonance.no_third_of_prefix BB429.CoarseExit.actual_double_resonance BB429.CoarseExit.return_nonresonant_mod8 BB429.CoarseExit.third_return_of_prefix; do
+            grep -F "'$thm' depends on axioms:" "$LOG"
+          done
+          if grep -Eq 'sorryAx|Lean.ofReduceBool|native_decide' "$LOG"; then exit 1; fi
       - name: Compile exact d234 resonance transfer
         if: inputs.target == 'full'
         shell: bash
