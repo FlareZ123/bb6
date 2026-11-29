@@ -36,32 +36,34 @@ for mod in Boundary Generic BoundaryPadding EQ1TerminalBlank RouteFront RouteGra
   fi
 done
 
-echo "=== compiling model-only route probe ==="
-lean -o "$work/D3I5A108Probe.olean" \
-  "$root/im-results/agent36-cryptid-trace/D3I5A108Probe.lean" 2>&1 | tee /tmp/i5-a108-model.log
-
 cat > "$work/I5D3A108SourceProbe.lean" <<'LEAN'
-import I5D3Twelve
-import D3I5A108Probe
+import I5D3Tail
 import RouteMembership
 
 namespace BB6.Agent32I5A108SourceProbe
+open BB6.Agent35I5Continuation
 open BB6.Agent35I5Eleven BB6.Agent35I5Twelve
-open BB6.Agent36D3I5A108Probe BB6.Agent32Route
+open BB6.Agent35I5Thirteen BB6.Agent35I5Tail
+open BB6.Agent32Route
 
-#eval IO.println s!"S11_SOURCE_RESIDUE={BB6.Agent35I5Eleven.s11.a % 3^108}"
-#eval IO.println s!"S11_MODEL_RESIDUE={s11ResidueModel}"
-#eval IO.println s!"S11_MODEL_MATCH={BB6.Agent35I5Eleven.s11.a % 3^108 == s11ResidueModel}"
-#eval IO.println s!"S11_SOURCE_ROUTE={routeTest (smallParameter BB6.Agent35I5Eleven.s11.a 108) [] graph}"
+def sourceSuffix (s : DRegular.L) : List Bool :=
+  DRegularSource.oppairs s.q ++ List.replicate s.b true
 
-#eval IO.println s!"S12_SOURCE_RESIDUE={BB6.Agent35I5Twelve.s12.a % 3^108}"
-#eval IO.println s!"S12_MODEL_RESIDUE={s12ResidueModel}"
-#eval IO.println s!"S12_MODEL_MATCH={BB6.Agent35I5Twelve.s12.a % 3^108 == s12ResidueModel}"
-#eval IO.println s!"S12_SOURCE_ROUTE={routeTest (smallParameter BB6.Agent35I5Twelve.s12.a 108) [] graph}"
+#eval IO.println s!"S11: residue={s11.a % 3^108}, q={s11.q}, b={s11.b}, suffix={sourceSuffix s11}, route={routeTest (smallParameter s11.a 108) (sourceSuffix s11) graph}"
+#eval IO.println s!"S12: residue={s12.a % 3^108}, q={s12.q}, b={s12.b}, suffix={sourceSuffix s12}, route={routeTest (smallParameter s12.a 108) (sourceSuffix s12) graph}"
+#eval IO.println s!"S13: residue={s13.a % 3^108}, q={s13.q}, b={s13.b}, suffix={sourceSuffix s13}, route={routeTest (smallParameter s13.a 108) (sourceSuffix s13) graph}"
+#eval IO.println s!"S14: residue={s14.a % 3^108}, q={s14.q}, b={s14.b}, suffix={sourceSuffix s14}, route={routeTest (smallParameter s14.a 108) (sourceSuffix s14) graph}"
+#eval IO.println s!"S15: residue={s15.a % 3^108}, q={s15.q}, b={s15.b}, suffix={sourceSuffix s15}, route={routeTest (smallParameter s15.a 108) (sourceSuffix s15) graph}"
 
 end BB6.Agent32I5A108SourceProbe
 LEAN
 
+echo "=== evaluating exact source-certified I5 endpoints with their actual suffixes ==="
+lean "$work/I5D3A108SourceProbe.lean" 2>&1 | tee /tmp/i5-a108-source-probe.log
+
+echo "=== compiling generic source-to-route transport ==="
+lean -o "$work/I5D3A108SourceBridge.olean" \
+  "$here/I5D3A108SourceBridge.lean" 2>&1 | tee /tmp/i5-a108-source-transport.log
 echo "=== evaluating source-certified I5 endpoints against the 108-layer route DAG ==="
 lean "$work/I5D3A108SourceProbe.lean" 2>&1 | tee /tmp/i5-a108-source-probe.log
 
