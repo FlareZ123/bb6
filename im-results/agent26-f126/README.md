@@ -26,6 +26,11 @@ Add 8k+odd steps for the remainder. The scan stops at A or F with at least four 
 
 Right phase processes buffer nearest first. A preserves the next n ones; B consumes n>=2, adds one to the prior left base, and prepends three ones with a zero gap of length n-2 (merge if zero). Alternate A/B; the terminal blank is handled exactly. See `section_exact.py` for the clock and normalization formulas.
 
+## Additional accelerated rules
+
+- `F126EvenBatch.lean` (f708ff2, [audit 46305017495](https://github.com/FlareZ123/bb6/actions/runs/46305017495)): q four-zero drains at even y=4+2k produce y+6q and consume 4q zeros, with exact clock q(10k+28)+15q(q−1). Local interface typecheck passed; source audit pending at writing.
+- `F126OddReset.lean` (3cb24f3): for any untouched tail, top 1^3 followed by eight zeros becomes 1^20 in 151 raw steps. Local literal reduction passed; source audit dispatched.
+
 ## Reproduction and remaining obstacle
 
 Run `python im-results/agent26-f126/section_exact.py --sections 10000 --check 1000` (Python 3.11+). 1,000 independent literal zipper checks matched both raw clock and tape. The 10,000 batched sections from root gave:
