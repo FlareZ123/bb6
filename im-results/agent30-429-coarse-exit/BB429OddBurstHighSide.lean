@@ -1,4 +1,5 @@
 import BB429OddBurstPump
+import BB429OddBurstRoot
 
 namespace BB429.OddBurstHighSide
 open BB429.OddBurstPump LowBoundary
@@ -190,6 +191,82 @@ theorem eleven_high_overrun_return (m δ e : Nat)
   rw [show 8=2+6 by omega,run_add,hstep']
   simp only [Option.bind_some]
   exact hret
+
+
+/-- Three complete high-side zero/eleven cycles at the actual BB(6) root
+    checkpoint. Each cycle is a composition of the symbolic return lemmas. -/
+theorem highside_cycle_3438 :
+    run 32 (prepared 2 3438)=some (prepared 2 3586) := by
+  rw [show 32=17+15 by decide,run_add,
+    zero_to_eleven_overrun_return 2 3438 10744
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)]
+  simp only [Option.bind_some]
+  simpa [prepared] using
+    (eleven_high_return 2 444
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide))
+
+theorem highside_cycle_3586 :
+    run 32 (prepared 2 3586)=some (prepared 2 3734) := by
+  rw [show 32=17+15 by decide,run_add,
+    zero_to_eleven_overrun_return 2 3586 9486
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)]
+  simp only [Option.bind_some]
+  simpa [prepared] using
+    (eleven_high_return 2 592
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide))
+
+theorem highside_cycle_3734 :
+    run 32 (prepared 2 3734)=some (prepared 2 3882) := by
+  rw [show 32=17+15 by decide,run_add,
+    zero_to_eleven_overrun_return 2 3734 8228
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)]
+  simp only [Option.bind_some]
+  simpa [prepared] using
+    (eleven_high_return 2 740
+      (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide))
+
+/-- The root's high-side path is now symbolically closed through time 5218.
+    The last two returns remain on section 11, rather than being mistaken
+    for zero-section returns. -/
+theorem root_highside_extension :
+    run 5218 (0,0)=some (11,22522) := by
+  have h23 : run 64 (prepared 2 3586)=some (prepared 2 3882) := by
+    rw [show 64=32+32 by decide,run_add,highside_cycle_3586]
+    simp only [Option.bind_some]
+    exact highside_cycle_3734
+  have h96 : run 96 (prepared 2 3438)=some (prepared 2 3882) := by
+    rw [show 96=32+64 by decide,run_add,highside_cycle_3438]
+    simp only [Option.bind_some]
+    exact h23
+  have h113 : run 113 (prepared 2 3438)=some (11,22346) := by
+    rw [show 113=96+17 by decide,run_add,h96]
+    simp only [Option.bind_some]
+    exact zero_to_eleven_overrun_return 2 3882 6970
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)
+  have h130 : run 130 (prepared 2 3438)=some (11,22434) := by
+    rw [show 130=113+17 by decide,run_add,h113]
+    simp only [Option.bind_some]
+    exact eleven_high_overrun_return 2 888 10510
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+  have h147 : run 147 (prepared 2 3438)=some (11,22522) := by
+    rw [show 147=130+17 by decide,run_add,h130]
+    simp only [Option.bind_some]
+    exact eleven_high_overrun_return 2 976 6946
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide) (by decide)
+  rw [show 5218=5071+147 by decide,run_add,root_second_exit]
+  simp only [Option.bind_some]
+  exact h147
+
+#print axioms root_highside_extension
 
 #print axioms zero_to_eleven_overrun_return
 #print axioms eleven_high_return
