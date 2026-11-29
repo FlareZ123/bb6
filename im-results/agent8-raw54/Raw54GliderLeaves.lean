@@ -240,7 +240,6 @@ theorem oneRF_never (m : Machine) (hm : compatible oneRF m) : NeverHalts m := by
     omega
   · exact rightFGrowth oneRF (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide) (by decide)
-  · exact m
   · exact hm
 
 theorem oneRD_never (m : Machine) (hm : compatible oneRD m) : NeverHalts m := by
@@ -251,7 +250,6 @@ theorem oneRD_never (m : Machine) (hm : compatible oneRD m) : NeverHalts m := by
     omega
   · exact rightDGrowth oneRD (by decide) (by decide) (by decide) (by decide)
       (by decide) (by decide)
-  · exact m
   · exact hm
 
 def oneRF_cover (B : Nat) : Cover (WeightedBound B) oneRF :=
