@@ -1,6 +1,6 @@
 # Raw56 E1=0LE / E0=0RA: complete parent coverage
 
-**Status:** locally kernel checked against the exact original-source accepted closure; CI acceptance pending. All 15 residual tables are closed.
+**Status:** original-source Lean accepted in [CI run 46203664861](https://github.com/FlareZ123/bb6/actions/runs/46203664861), artifact [15286019949](https://github.com/FlareZ123/bb6/actions/runs/46203664861/artifacts/15286019949). All 15 residual tables are closed.
 
 Parent: `1RB---_1RC---_0RD---_1LD1LE_0RA0LE_------`. The theorem `BB6.Agent4Raw56LE0RA.cover` proves `Cover (WeightedBound 7014) p` with no residual hypothesis. The earlier exact 3881-to-15 cut was accepted in run [46111431165](https://github.com/FlareZ123/bb6/actions/runs/46111431165), artifact 15250695939 (ZIP SHA256 d10aec442cd605a585a600708020c9bd153d09278d331262a177fe84d7825da2).
 
