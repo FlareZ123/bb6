@@ -13,9 +13,21 @@ on:
         type: string
         default: ''
       d100_target:
-        description: 'all for whole D100, or one canonical first-child index'
+        description: 'all for whole D100, matrix for all canonical children, or one child index'
         type: string
         default: 'all'
+      d100_core_run:
+        description: 'Optional successful D100 child gate to reuse as precompiled dependency core'
+        type: string
+        default: ''
+      d100_core_target:
+        description: 'Child index of the reusable D100 core artifact'
+        type: string
+        default: '0'
+      d100_matrix_run:
+        description: 'Optional successful 20-child D100 matrix to join at target all'
+        type: string
+        default: ''
       d112_prepare_run:
         description: 'Successful d112-prepare run ID, required for d112-accept'
         type: string
@@ -392,6 +404,11 @@ jobs:
     if: inputs.recipe == 'd100-accept'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        target: ${{ fromJSON(inputs.d100_target == 'matrix' && '["0","1","2","3","4","6","7","8","9","10","12","13","14","15","16","18","19","20","21","22"]' || format('["{0}"]', inputs.d100_target)) }}
     steps:
       - name: Resolve exact successful generation source revision
         id: resolve
@@ -416,6 +433,20 @@ jobs:
           run-id: ${{ inputs.d100_prepare_run }}
           github-token: ${{ github.token }}
           path: /tmp/d100-source
+      - uses: actions/download-artifact@v4
+        if: inputs.d100_core_run != ''
+        with:
+          name: raw36-d100-checked-${{ inputs.d100_core_target }}
+          run-id: ${{ inputs.d100_core_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/d100-core
+      - uses: actions/download-artifact@v4
+        if: inputs.d100_matrix_run != '' && matrix.target == 'all'
+        with:
+          pattern: raw36-d100-checked-*
+          run-id: ${{ inputs.d100_matrix_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/d100-matrix
       - name: Install exact Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -425,7 +456,7 @@ jobs:
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
       - name: Accept original source weighted Cover or exact child
         env:
-          D100_TARGET: ${{ inputs.d100_target }}
+          D100_TARGET: ${{ matrix.target }}
           EXPECTED_REVISION: ${{ steps.resolve.outputs.head }}
         run: |
           set -euo pipefail
@@ -442,6 +473,72 @@ jobs:
             theorem="BB6.Agent7Raw36D100.kid${pad}_bound"
           fi
           test -s "/tmp/d100-source/$root.lean"
+          # The prepared artifact determines the literal split slot. Derive the
+          # exact child table instead of labelling a child as the whole parent.
+          table=$(python - "$D100_TARGET" <<'PY'
+          import json,re,sys
+          from itertools import product
+          from pathlib import Path
+          root=Path('/tmp/d100-source')
+          report=json.loads((root/'d100-generation.json').read_text())
+          p=report['parent']
+          assert p=='1RB---1RC---0RD---0LD0LA------------'
+          assert report['bound']==53257978073992281
+          target=sys.argv[1]
+          if target!='all':
+              i=int(target)
+              assert i in report['indices']
+              src=(root/'Raw36D100SemanticBase.lean').read_text()
+              m=re.search(r'refine rootTable \((\d+),(true|false)\) \(some mv\)',src)
+              assert m
+              s=2*int(m[1])+int(m[2]=='true')
+              assert p[3*s:3*s+3]=='---'
+              moves=[''.join(x) for x in product('01','LR','ABCDEF')]
+              p=p[:3*s]+moves[i]+p[3*s+3:]
+          print('_'.join(p[i:i+6] for i in range(0,36,6)))
+          PY
+          )
+          reuse=()
+          if [[ -d /tmp/d100-core ]]; then
+            # Source and imported object identities are independently rechecked
+            # by the closure compiler before any reuse.
+            reuse=(--precompiled-manifest /tmp/d100-core/manifest.json --precompiled-dir /tmp/d100-core)
+          fi
+          if [[ -d /tmp/d100-matrix ]]; then
+            # A matrix join must contain exactly the canonical 20 child claims
+            # from this preparation revision; verify every claim before merging.
+            python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from itertools import product
+          src=Path('/tmp/d100-source')
+          report=json.loads((src/'d100-generation.json').read_text())
+          p=report['parent']
+          assert report['target']=='all' and report['covered_keys']==2255
+          m=re.search(r'refine rootTable \((\d+),(true|false)\) \(some mv\)',(src/'Raw36D100SemanticBase.lean').read_text())
+          assert m
+          s=2*int(m[1])+int(m[2]=='true')
+          moves=[''.join(x) for x in product('01','LR','ABCDEF')]
+          seen=set()
+          for mf in Path('/tmp/d100-matrix').rglob('manifest.json'):
+              d=json.loads(mf.read_text())
+              assert d['proof_source_revision']==(src/'source-revision.txt').read_text().strip()
+              claim=d['claim']
+              match=re.fullmatch(r'BB6\.Agent7Raw36D100\.kid(\d\d)_bound',claim['theorem'])
+              assert match,mf
+              i=int(match[1])
+              assert i in report['indices'] and i not in seen
+              q=p[:3*s]+moves[i]+p[3*s+3:]
+              assert claim['parent_table']=='_'.join(q[j:j+6] for j in range(0,36,6)),(mf,claim)
+              assert claim['weighted_bound']==report['bound']
+              seen.add(i)
+          assert seen==set(report['indices']),(seen,report['indices'])
+          PY
+            python tools/merge_lean_closure_manifests.py /tmp/d100-matrix \
+              --output-dir /tmp/d100-merged --manifest /tmp/d100-merged/manifest.json \
+              --expected-manifests 20
+            reuse=(--precompiled-manifest /tmp/d100-merged/manifest.json --precompiled-dir /tmp/d100-merged)
+          fi
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent31-three-hole-tnf/generate_four_hole.py
@@ -450,24 +547,24 @@ jobs:
             --workdir /tmp/d100-checked --source-root /tmp/d100-source --jobs 3 \
             --manifest /tmp/d100-checked/manifest.json \
             --theorem "$theorem" --weighted-bound 53257978073992281 \
-            --parent-table '1RB---_1RC---_0RD---_0LD0LA_------_------' \
+            --parent-table "$table" \
             --artifact-name "raw36-d100-checked-$D100_TARGET" \
             --provenance-input /tmp/d100-source/source-manifest.sha256 \
             --provenance-input /tmp/d100-source/source-revision.txt \
             --provenance-input /tmp/d100-source/d100-generation.json \
-            "/tmp/d100-source/$root.lean" 2>&1 | tee /tmp/d100-audit.log
+            "${reuse[@]}" "/tmp/d100-source/$root.lean" 2>&1 | tee /tmp/d100-audit.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/d100-audit.log "$theorem"
           cp /tmp/d100-audit.log /tmp/d100-checked/audit.log
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: raw36-d100-checked-${{ inputs.d100_target }}
+          name: raw36-d100-checked-${{ matrix.target }}
           path: /tmp/d100-checked/
           if-no-files-found: error
           retention-days: 60
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: raw36-d100-accept-diagnostic-${{ inputs.d100_target }}
+          name: raw36-d100-accept-diagnostic-${{ matrix.target }}
           path: /tmp/d100-audit.log
           if-no-files-found: warn
