@@ -1058,13 +1058,23 @@ jobs:
           python - "$ROOT_SOURCE" "$ROOT_GENERATED/Raw54RBChoiceBranchClosed.lean" <<'PY'
           from pathlib import Path
           import sys
-          old = "BB6.Agent8Raw54.RBResidualClosed.censusCodes"
-          new = "BB6.Agent8Raw54.RBCodeData.censusCodes"
+          replacements = [
+              ("BB6.Agent8Raw54.RBResidualClosed.censusCodes",
+               "BB6.Agent8Raw54.RBCodeData.censusCodes"),
+              ("BB6.Agent8Raw54.RBResidualClosed.coveredCodes)",
+               "(BB6.Agent8Raw54.RBResidualClosed.coveredCodes 100000))"),
+          ]
           for name in sys.argv[1:]:
               p = Path(name)
               s = p.read_text()
-              assert s.count(old) == 1, f"expected one stale namespace reference, found {s.count(old)}"
-              p.write_text(s.replace(old, new))
+              for old, new in replacements:
+                  count = s.count(old)
+                  assert count in (0, 1), f"expected at most one {old!r}, found {count}"
+                  if count:
+                      s = s.replace(old, new)
+              assert "BB6.Agent8Raw54.RBCodeData.censusCodes" in s
+              assert "(BB6.Agent8Raw54.RBResidualClosed.coveredCodes 100000)" in s
+              p.write_text(s)
           PY
           # Never reuse the failed final module, even if an object was left behind.
           rm -f "$ROOT_COMPILED/Raw54RBChoiceBranchClosed.olean" "$ROOT_COMPILED/Raw54RBChoiceBranchClosed.ilean"
