@@ -419,7 +419,9 @@ jobs:
             | tee /tmp/a29-raw47-after-raw112.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw47-after-raw112-canonical37.json
       - name: Export dependency-closed Canonical37 kernel environment
+        id: export_canonical37
         if: ${{ success() && inputs.raw47_full }}
+        continue-on-error: true
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
@@ -456,7 +458,7 @@ jobs:
             --output-dir "$closure"
           du -sh "$closure"
       - uses: actions/upload-artifact@v4
-        if: ${{ success() && inputs.raw47_full }}
+        if: ${{ steps.export_canonical37.outcome == 'success' && inputs.raw47_full }}
         with:
           name: canonical37-kernel-closure
           path: /tmp/a10-raw112-after-raw39/canonical37-closure/

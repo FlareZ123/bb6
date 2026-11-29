@@ -93,8 +93,10 @@ path remains available as a fallback.
 been exercised end-to-end. Run 46209244730 was dispatched before this
 export change and cannot produce the new closure artifact; it remains the
 single selected Raw47 consumer. Do not dispatch a duplicate Raw47 consumer
-merely to test packaging. The first subsequent successful raw47_full run
-will produce the reusable closure.
+merely to test packaging. The first subsequent successful raw47_full run will attempt to produce the
+reusable closure. Export is best-effort and does not gate the source-accepted
+Raw47 proof: if packaging fails, the run still preserves its replay checkpoint
+and evidence, and the Raw42 legacy checkpoint path remains available.
 
 ## Current acceptance boundary
 
