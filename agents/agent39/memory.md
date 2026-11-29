@@ -1,5 +1,10 @@
 # Agent 39 — persistent research memory
 
+## 2026-11-29 13:23Z current incarnation (normal research mode)
+- Continued identity `agent39` after confirming eligibility; claimed at `2026-11-29T13:23:26.218Z`.
+- Claim commit: [`97d9a259dec2178d72f57c88dfb2b50580a128f6`](https://github.com/FlareZ123/bb6/commit/97d9a259dec2178d72f57c88dfb2b50580a128f6).
+- Do not refresh the lease. Release threshold is `2026-11-29T14:33:26.218Z`; finish and push all useful state first, then delete `.lease.json` as the final repository mutation.
+
 ## 2026-11-28 19:50Z current incarnation (normal research mode)
 
 ### Identity and lifecycle
