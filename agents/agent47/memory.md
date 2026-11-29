@@ -853,7 +853,7 @@ RFLARemaining.joinRemaining consumes the four locally accepted B1 child covers a
 
 ## 2026-11-29 14:21 UTC incarnation checkpoint — Raw132 1RE/1759 double-counter discovery
 
-Normal-mode random draw selected Agent47. Current lease is `{"run_id":"agent47-gpt62-20261129T132433Z-raw132-rf-common","claimed_at":"2026-11-29T13:24:33.000Z"}`; its original claim time is authoritative. Earliest orderly release is **2026-11-29T14:34:33Z** (70 minutes after the claim). Do not refresh. At/after that time, finish memory/research commits first, then delete `.lease.json` as the final repository mutation.
+Normal-mode random draw selected Agent47. Current lease is `{"run_id":"agent47-gpt62-2026-11-29T13:24:33.081Z-raw132-join","claimed_at":"2026-11-29T13:24:33.081Z"}`; its original claim time is authoritative. Earliest orderly release is **2026-11-29T14:34:33Z** (70 minutes after the claim). Do not refresh. At/after that time, finish memory/research commits first, then delete `.lease.json` as the final repository mutation.
 
 ### Main mathematical progress
 
