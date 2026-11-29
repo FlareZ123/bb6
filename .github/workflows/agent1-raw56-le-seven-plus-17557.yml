@@ -6,7 +6,7 @@ on:
       target:
         description: 'Compose source-accepted E0 sibling Covers'
         type: choice
-        options: ['three', 'after-1rf', 'after-0la']
+        options: ['three', 'after-1rf', 'after-0la', 'after-1rc']
         default: 'three'
 
 permissions:
@@ -362,5 +362,72 @@ jobs:
         with:
           name: raw56-e1le-one-closed-source-accepted
           path: /tmp/after0la/union/**
+          if-no-files-found: error
+          retention-days: 30
+
+  after-1rc:
+    if: ${{ inputs.target == 'after-1rc' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-e1le-one-closed-source-accepted
+          path: /tmp/after1rc/union
+          github-token: ${{ github.token }}
+          run-id: '46304518519'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1rc-complete-source-accepted
+          path: /tmp/after1rc/rc
+          github-token: ${{ github.token }}
+          run-id: '46310682368'
+      - name: Consume exact last 1RC child
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, shutil
+          root = Path('/tmp/after1rc')
+          dst, src = root/'union', root/'rc'
+          manifest = json.loads((src/'manifest.json').read_text())
+          for e in manifest['modules']:
+              p = src/e['olean_path']
+              assert p.is_file(), p
+              assert hashlib.sha256(p.read_bytes()).hexdigest() == e['olean_sha256'], p
+              source = src/(e['module'] + '.lean')
+              assert hashlib.sha256(source.read_bytes()).hexdigest() == e['source_sha256'], source
+              q = dst/p.name
+              if q.exists():
+                  if hashlib.sha256(q.read_bytes()).hexdigest() != e['olean_sha256']:
+                      print('overlap (accepted one-child version retained):', p.name)
+              else:
+                  shutil.copy2(p, q)
+                  shutil.copy2(source, dst/source.name)
+          assert (dst/'Raw56E1LEAfter0LA.olean').is_file()
+          assert (dst/'Raw56LE1RCFull.olean').is_file()
+          PY
+          cp im-results/agent1-raw56/le/Raw56E1LEComplete.lean /tmp/after1rc/union/
+          export LEAN_PATH=/tmp/after1rc/union
+          cd /tmp/after1rc/union
+          lean --trust=0 -j1 -o Raw56E1LEComplete.olean Raw56E1LEComplete.lean 2>&1 | tee after1rc.log
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' after1rc.log
+          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" after1rc.log \
+            --require BB6.Agent11Raw56.E1LEComplete.eq1RC \
+            --require BB6.Agent11Raw56.E1LEComplete.all_quotient \
+            --require BB6.Agent11Raw56.E1LEComplete.cover
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-e1le-complete-source-accepted
+          path: /tmp/after1rc/union/**
           if-no-files-found: error
           retention-days: 30
