@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: ""
+      probe_max_states:
+        description: "Maximum FAR automaton state count for a discovery-only run"
+        required: false
+        type: number
+        default: 6
 
 permissions:
   contents: read
@@ -44,15 +49,16 @@ jobs:
         if: ${{ inputs.probe_move != '' }}
         env:
           PROBE_MOVE: ${{ inputs.probe_move }}
+          PROBE_MAX_STATES: ${{ inputs.probe_max_states }}
         run: |
           set -euo pipefail
-          python im-results/agent9-raw55-re/probe_sibling.py "$PROBE_MOVE" --max-states 6 --out /tmp/a9-raw55-probe
+          python im-results/agent9-raw55-re/probe_sibling.py "$PROBE_MOVE" --max-states "$PROBE_MAX_STATES" --out /tmp/a9-raw55-probe
 
       - name: Preserve Raw55 sibling discovery
         if: ${{ inputs.probe_move != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: raw55-sibling-probe-${{ inputs.probe_move }}
+          name: raw55-sibling-probe-${{ inputs.probe_move }}-far${{ inputs.probe_max_states }}
           path: /tmp/a9-raw55-probe/
           if-no-files-found: error
           compression-level: 1
