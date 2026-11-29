@@ -37,6 +37,8 @@ The earlier candidate-only status above has since been partially superseded by s
 
 The combined candidate in [Raw55AcceptedSubset.md](Raw55AcceptedSubset.md) uses only these four accepted branches and leaves 241 five-hole residual Covers. Its combined Lean source gate is run [46283630999](https://github.com/FlareZ123/bb6/actions/runs/46283630999) (pending at the time of this update). This is an intermediate conditional refinement, not a complete Raw55 Cover or a global maximality proof.
 
+A separate prepared module, [Raw55Canonical37GraftAccepted.lean](Raw55Canonical37GraftAccepted.lean), replaces the single Raw55 representative in Canonical37 with those 241 residuals, giving a 277-entry roster. It contains a conditional exactness theorem: if all 277 Covers are discharged, the champion lower bound yields exact BB(6). This global graft has not yet passed its source gate because the Canonical37 package export is blocked by generated Raw57/Raw39 source indexing; the recursive source-copy and bridge-fixture fixes are now on main, but a fresh package run is still required.
+
 Do not count E1=0RB: its source audit [run 46272341244](https://github.com/FlareZ123/bb6/actions/runs/46272341244) ended with runner shutdown before the final theorem audit. Likewise, the 225-residual six-sibling candidate in `Raw55SiblingProgress.lean` uses additional 0RD/LB/RF branches and remains a separate unaccepted candidate.
 
 
