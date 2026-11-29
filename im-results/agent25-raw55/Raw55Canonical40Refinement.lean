@@ -28,7 +28,7 @@ noncomputable abbrev baseRoster := BB6.Agent31Canonical40Extra57.roster40
 
 theorem raw55_parent_count :
     (baseRoster.filter (fun e => sameTable e.2 raw55Parent)).length = 1 :=
-  BB6.Agent25Raw55Canonical40Membership.parent_present
+  by decide
 
 noncomputable def canonical40RefinedRoster :=
   graftRoster raw55Parent raw55Replacement baseRoster
