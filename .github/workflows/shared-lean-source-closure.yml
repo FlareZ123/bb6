@@ -316,6 +316,9 @@ jobs:
           if new_volume >= old_volume:
               raise SystemExit(f"F412 F1 search did not reduce open-machine volume: {old_volume} -> {new_volume}")
           print(f"PASS: {root_name} frontier volume {old_volume} -> {new_volume}; open leaves {len(baseline['open'])} -> {len(generated['open'])}; stats={generated['stats']}")
+          baseline["stats"] = generated["stats"]
+          baseline["open"] = generated["open"]
+          pathlib.Path("F412F1OpenManifest.json").write_text(json.dumps(manifest, indent=2) + "\\n")
           PY
           test -s "$PROOF_ROOT"
       - name: Generate Agent10 Raw66/70/80 dependencies for F412 closures
@@ -954,7 +957,7 @@ jobs:
           set -euo pipefail
           git config user.name "Agent 26"
           git config user.email "agent26@users.noreply.github.com"
-          git add "$PROOF_ROOT"
+          git add "$PROOF_ROOT" im-results/agent26-proof-witness/F412F1OpenManifest.json
           if git diff --cached --quiet; then
             echo "No improved F412 F1 tree source to commit"
             exit 1
@@ -1039,6 +1042,7 @@ jobs:
             /tmp/lean-source-closure/axioms.log
             /tmp/f412-f1-tree.jsonl
             ${{ inputs.root }}
+            im-results/agent26-proof-witness/F412F1OpenManifest.json
             im-results/agent10-tnf-multipump/Raw66Data.lean
             im-results/agent10-tnf-multipump/Raw70Data.lean
             im-results/agent10-tnf-multipump/Raw80Data.lean
