@@ -41,8 +41,24 @@ def cert_asym(i,t,row):
         assert table==t and kind==l[0] and tuple(params)==tuple(l[1])
         return run42.discover(table,kind,params,right=(r[0],tuple(r[1])))
     ep.discover=asymmetric
-    try:return ep.cert_run(i,t,[l[0],*l[1],n])
+    try:src=ep.cert_run(i,t,[l[0],*l[1],n])
     finally:ep.discover=orig
+    if n >= 3000:
+        # Bound peak kernel reduction memory by checking individual rows.
+        marker='theorem checked : BB6.Agent32FastBiDFA.check table cert = true := by decide'
+        rows='\n'.join(f'theorem row_checked{j} : BB6.Agent32FastBiDFA.rowCheck table cert {j//2} {str(bool(j%2)).lower()} = true := by decide' for j in range(12))
+        proof='\n'.join([
+            rows,
+            'theorem checked : BB6.Agent32FastBiDFA.check table cert = true := by',
+            '  apply BB6.Agent32FastBiDFA.check_of_rows (by decide) (by decide) (by decide)',
+            '  intro q a',
+            '  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega',
+            '  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases a',
+            *[f'  · exact row_checked{j}' for j in range(12)],
+        ])+'\n'
+        assert marker in src
+        src=src.replace(marker,proof,1)
+    return src
 
 chunk=[]; nbytes=0; group=0
 def flush():
