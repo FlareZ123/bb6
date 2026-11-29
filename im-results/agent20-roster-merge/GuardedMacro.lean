@@ -39,8 +39,7 @@ theorem compatible_actual (r : Nat) (base : Int) (outside : Int → Bool) (x : W
   unfold lift
   dsimp only
   have e : base+x.h-(r:Int)+(i.val:Int)-base=(i.val:Int)+x.h-(r:Int) := by omega
-  rw [e]
-  simp [hi,BB6.RosterMerge.get]
+  simp only [e,hi,if_true,BB6.RosterMerge.get]
 
 def Outcome (m t : SimpleMachine) (G : Guard) (r : Nat)
     (q p : Fin 6) (w : List Bool) (a b : Nat) : Prop :=
