@@ -1,0 +1,195 @@
+import PackedCut
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace BB6.Agent20Raw132RFLELA
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent32FastCut BB6.Agent32PackedCut BB6.Agent3PackedCycle
+namespace M303
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 24, 17, 2, 21, 4, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,255,245,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty .leaf) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),.empty,(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .empty),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) (.branch (.branch (.branch .empty .leaf) .empty) (.branch (.branch .empty .leaf) .empty))),(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) .empty)),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf))))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M303
+namespace M324
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 24, 17, 14, 21, 12, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,239,255,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty .leaf) (.branch .empty .leaf)) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf))) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf))) (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf)))),.empty,(.branch (.branch (.branch (.branch .leaf .leaf) (.branch .empty .leaf)) (.branch (.branch .leaf .leaf) (.branch .empty .leaf))) (.branch (.branch (.branch .leaf .leaf) (.branch .empty .leaf)) (.branch (.branch .leaf .leaf) (.branch .empty .leaf)))),(.branch (.branch (.branch (.branch .empty .leaf) .empty) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty)) (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),(.branch (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty)) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) (.branch .leaf (.branch .empty .leaf))) (.branch (.branch .leaf (.branch .empty .leaf)) (.branch .leaf (.branch .empty .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) (.branch .leaf (.branch .empty .leaf))) (.branch (.branch .leaf (.branch .empty .leaf)) (.branch .leaf (.branch .empty .leaf))))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M324
+namespace M310
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 24, 17, 18, 21, 4, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,255,245,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty .leaf) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),.empty,(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .empty),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) (.branch (.branch (.branch .empty .leaf) .empty) (.branch (.branch .empty .leaf) .empty))),(.branch .leaf (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .leaf .leaf) (.branch .empty .leaf)) .empty) (.branch (.branch (.branch .empty .leaf) (.branch .empty .leaf)) (.branch (.branch .empty .leaf) (.branch .empty .leaf))))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M310
+namespace M333
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 24, 17, 18, 21, 14, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .empty .leaf) .empty),.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch .leaf (.branch .leaf .leaf)),(.branch .leaf (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M333
+namespace M329
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 24, 17, 22, 21, 13, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .empty .leaf) .empty),.empty,.leaf,(.branch .leaf .leaf),(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M329
+namespace M326
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 24, 17, 23, 21, 12, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,239,245,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty .leaf) .empty) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) .empty),.empty,(.branch (.branch (.branch (.branch .empty .leaf) .empty) (.branch (.branch .leaf .leaf) (.branch .empty .leaf))) .empty),(.branch (.branch .empty (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) .empty),(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) .empty) (.branch (.branch .leaf (.branch .empty .leaf)) (.branch .leaf (.branch .empty .leaf))))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M326
+namespace M318
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 18, 17, 24, 21, 10, 18, 2]
+def graph0 : BB6.Agent32FastBiDFA.Graph := ⟨#[0,1,0,2,3,1,4,1,3,1],#[[(false,0)],[(true,0),(true,2),(true,3),(true,4)],[(true,1)],[(false,2),(false,4)],[(false,3)]]⟩
+def graph1 : BB6.Agent32FastBiDFA.Graph := ⟨#[0,1,0,2,0,1],#[[(false,0)],[(true,0),(true,2)],[(true,1)]]⟩
+def row0 : Array BB6.Agent1NGram.Trie := #[(.branch .leaf .leaf),.empty,(.branch .empty .leaf),(.branch .empty .leaf),(.branch .empty .leaf)]
+def row1 : Array BB6.Agent1NGram.Trie := #[(.branch .empty .leaf),(.branch (.branch .empty .leaf) .empty),(.branch .empty .leaf),(.branch .empty .leaf),(.branch .empty .leaf)]
+def row2 : Array BB6.Agent1NGram.Trie := #[.empty,.leaf]
+def row3 : Array BB6.Agent1NGram.Trie := #[.empty,(.branch (.branch .leaf .leaf) .empty),(.branch .empty .leaf)]
+def row4 : Array BB6.Agent1NGram.Trie := #[.empty,.empty,.leaf]
+def row5 : Array BB6.Agent1NGram.Trie := #[(.branch (.branch .empty .leaf) .empty),.empty,(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) .empty)]
+def row6 : Array BB6.Agent1NGram.Trie := #[.empty,.empty,.empty,.leaf]
+def row7 : Array BB6.Agent1NGram.Trie := #[]
+def row8 : Array BB6.Agent1NGram.Trie := #[(.branch .empty .leaf),.empty,(.branch .empty .leaf),(.branch .empty .leaf),(.branch .leaf .leaf)]
+def row9 : Array BB6.Agent1NGram.Trie := #[.empty,(.branch .empty .leaf)]
+def row10 : Array BB6.Agent1NGram.Trie := #[.empty,.empty,.leaf,.leaf]
+def row11 : Array BB6.Agent1NGram.Trie := #[(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) .empty),(.branch .empty .leaf),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) .empty)]
+def cert : BB6.Agent32FastBiDFA.Cert := ⟨graph0,graph1,#[row0,row1,row2,row3,row4,row5,row6,row7,row8,row9,row10,row11]⟩
+theorem checked : BB6.Agent32FastBiDFA.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent32FastBiDFA.never table cert checked m hm)
+end M318
+namespace M316
+def table : PartialMachine := FAR.fromCodes [7, 7, 11, 23, 13, 22, 17, 24, 21, 9, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch .leaf .leaf),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M316
+namespace M116
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 8, 13, 23, 17, 24, 21, 6, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,239,229,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) .empty)),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty .leaf) .empty) (.branch .empty (.branch (.branch .leaf .leaf) (.branch .empty .leaf)))),(.branch (.branch (.branch .empty .leaf) .empty) (.branch .empty (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) (.branch (.branch .leaf .leaf) (.branch .empty .leaf))) .empty),(.branch (.branch (.branch (.branch .leaf .leaf) (.branch .empty .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) (.branch .empty (.branch (.branch .leaf .leaf) .empty))),.empty,(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) .empty)),(.branch .empty (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .leaf .leaf)) .empty) (.branch .empty (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .leaf (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .empty .leaf)) (.branch .empty (.branch .empty .leaf))))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M116
+namespace M195
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 20, 13, 10, 17, 4, 21, 24, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,255,245,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) .empty)),(.branch .empty (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) .empty)),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) .empty),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) .empty),(.branch (.branch (.branch (.branch .empty .leaf) .empty) .empty) (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) .empty)),.empty,.leaf,(.branch (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) .empty) .empty)]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M195
+namespace M196
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 20, 13, 10, 17, 15, 21, 24, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,239,197,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) (.branch .empty .leaf)) .empty)),(.branch .empty (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) .empty)),(.branch (.branch (.branch .empty .leaf) .empty) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) .empty),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) (.branch .empty (.branch (.branch .leaf .leaf) (.branch .empty .leaf)))),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .empty .leaf) (.branch .empty .leaf)) .empty) .empty),(.branch (.branch (.branch .empty (.branch .leaf .leaf)) .empty) (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .leaf .leaf) .empty) .empty) (.branch (.branch (.branch .leaf .leaf) .empty) .empty)),.empty,.leaf,(.branch (.branch (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)) .empty) .empty)]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M196
+namespace M15
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 2, 13, 23, 17, 24, 21, 18, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M15
+namespace M87
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 19, 17, 24, 21, 2, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,(.branch .leaf .leaf)]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M87
+namespace M92
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 19, 17, 24, 21, 23, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M92
+namespace M105
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 23, 17, 24, 21, 21, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M105
+namespace M101
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 23, 17, 24, 21, 6, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M101
+namespace M103
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 23, 17, 24, 21, 18, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M103
+namespace M102
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 23, 17, 24, 21, 7, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M102
+namespace M104
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 6, 13, 23, 17, 24, 21, 19, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M104
+namespace M147
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 10, 13, 23, 17, 24, 21, 18, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M147
+namespace M149
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 14, 13, 9, 17, 2, 21, 24, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),.leaf,(.branch .empty (.branch .leaf .leaf)),(.branch .leaf (.branch .leaf .leaf)),.empty,.leaf,(.branch .leaf .leaf)]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M149
+namespace M180
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 18, 13, 9, 17, 24, 21, 2, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),.leaf,(.branch .leaf .leaf)]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M180
+namespace M183
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 18, 13, 23, 17, 24, 21, 6, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M183
+namespace M246
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 22, 13, 0, 17, 13, 21, 24, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨1,255,245,#[(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch .empty (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))) (.branch .empty (.branch (.branch .leaf .leaf) (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty .leaf) .empty) .empty),(.branch (.branch (.branch .empty .leaf) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch .empty (.branch .empty .leaf)) .empty) (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch .empty (.branch (.branch .empty (.branch .leaf .leaf)) (.branch .empty (.branch .leaf .leaf)))),(.branch (.branch (.branch (.branch .leaf .leaf) .empty) .empty) .empty),(.branch (.branch (.branch (.branch .leaf .leaf) .empty) .empty) (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) .empty))),(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) .empty)),.empty,.leaf,(.branch .leaf (.branch (.branch (.branch .leaf .leaf) .empty) (.branch (.branch .leaf .leaf) (.branch .leaf .leaf))))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M246
+namespace M247
+def table : PartialMachine := FAR.fromCodes [7, 11, 11, 22, 13, 9, 17, 24, 21, 24, 18, 2]
+def cert : BB6.Agent1NGram.Cert := ⟨0,15,13,#[(.branch .leaf (.branch .leaf .leaf)),(.branch .empty (.branch .leaf .leaf)),(.branch (.branch .empty .leaf) .empty),(.branch (.branch .empty .leaf) (.branch .empty .leaf)),(.branch (.branch .leaf .leaf) .empty),(.branch (.branch .leaf .leaf) (.branch .leaf .leaf)),.leaf,.empty,(.branch .leaf (.branch .leaf .leaf)),.empty,.leaf,(.branch .leaf (.branch .leaf .leaf))]⟩
+theorem checked : BB6.Agent1NGram.check table cert = true := by decide
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 0 m :=
+  weighted_never 0 m (BB6.Agent1NGram.never table cert checked m hm)
+end M247
+end BB6.Agent20Raw132RFLELA

@@ -1,0 +1,85 @@
+import PackedCut
+import Raw132RFLELACert008
+import Raw132RFLELACert011
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace BB6.Agent20Raw132RFLELA
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent32FastCut BB6.Agent32PackedCut BB6.Agent3PackedCycle
+namespace Raw132RFLELATree0156
+def tree : Cut := .split 12 (3,true) (byCutMove [
+.closed (.cycle 0 13 true (0)),
+.closed (.cycle 1 12 true (1)),
+.closed (.cycle 2 11 true (2)),
+.closed (.cycle 3 10 true (3)),
+.closed (.cycle 4 9 true (4)),
+.closed (.cycle 38 11 false (2)),
+.closed (.cycle 0 13 true (0)),
+.closed (.cycle 1 12 true (1)),
+.closed (.cycle 2 11 true (2)),
+.closed (.cycle 3 10 true (3)),
+.closed (.cycle 4 9 true (4)),
+.closed (.cycle 6 8 true (4)),
+.closed (.cycle 8 5 true (4)),
+.split 14 (2,true) (byCutMove [
+.closed (.last 15 (0,true)),
+.closed (.cycle 9 6 true (5)),
+.closed (.cycle 2 15 true (2)),
+.closed (.last 18 (0,true)),
+.closed (.cycle 3 13 true (3)),
+.closed (.last 16 (0,true)),
+.closed (.cycle 0 15 true (0)),
+.closed (.cycle 1 14 true (1)),
+.closed (.cycle 2 13 true (2)),
+.closed (.cycle 3 12 true (3)),
+.closed (.cycle 4 11 true (4)),
+.closed (.cycle 6 10 true (4)),
+.closed (.last 15 (0,true)),
+.closed (.last 17 (0,true)),
+.closed (.cycle 27 5 false (1)),
+.closed (.last 18 (0,true)),
+.closed (.cycle 11 4 true (5)),
+.closed (.last 16 (0,true)),
+.closed (.cycle 0 15 true (0)),
+.closed (.cycle 1 14 true (1)),
+.closed (.cycle 2 13 true (2)),
+.closed (.cycle 3 12 true (3)),
+.closed (.cycle 4 11 true (4)),
+.closed (.cycle 11 5 true (5))]),
+.closed (.cycle 12 2 false (6)),
+.closed (.cycle 3 12 true (3)),
+.closed (.cycle 6 7 true (4)),
+.split 22 (0,true) (byCutMove [
+.closed (.cycle 33 18 false (3)),
+.closed (.cycle 41 11 false (1)),
+.closed (.last 23 (2,true)),
+.closed (.cycle 29 8 false (1)),
+.closed (.cycle 3 34 true (3)),
+.closed (.cycle 32 16 false (2)),
+.closed (.cycle 0 25 true (0)),
+.closed (.cycle 23 11 true (5)),
+.closed (.last 23 (2,true)),
+.closed (.cycle 40 11 false (2)),
+.closed (.cycle 3 30 true (3)),
+.bounded M330.table 0 M330.safe,
+.closed (.cycle 29 5 false (1)),
+.closed (.last 27 (2,true)),
+.closed (.last 23 (2,true)),
+.closed (.cycle 29 8 false (1)),
+.closed (.cycle 39 9 false (1)),
+.closed (.cycle 28 5 false (2)),
+.closed (.cycle 0 25 true (0)),
+.bounded M329.table 0 M329.safe,
+.closed (.last 23 (2,true)),
+.closed (.cycle 36 9 false (2)),
+.closed (.cycle 45 15 false (3)),
+.closed (.cycle 21 2 false (5))]),
+.closed (.cycle 0 13 true (0)),
+.closed (.cycle 1 12 true (1)),
+.closed (.cycle 2 11 true (2)),
+.closed (.cycle 3 10 true (3)),
+.closed (.cycle 4 9 true (4)),
+.closed (.cycle 11 3 true (5))])
+theorem checked : BB6.Agent32PackedCut.checkAt 3000 [7, 24, 11, 23, 13, 24, 17, 24, 21, 13, 18, 2] 6 11 (⟨⟨4,51,1⟩,(5)⟩ : H) tree = true := by
+  decide
+end Raw132RFLELATree0156
+end BB6.Agent20Raw132RFLELA
