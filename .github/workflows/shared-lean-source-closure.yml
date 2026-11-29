@@ -293,7 +293,7 @@ jobs:
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean) ;;
+              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|*/Raw40A0LEE01RDExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
@@ -742,6 +742,7 @@ jobs:
             */Raw40A0LEE00RCExact.lean) python3 prepare_e0_child.py 0LE 0RC ;;
             */Raw40A0LEE01LBExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1LB ;;
             */Raw40A0LEE00LBExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LB ;;
+            */Raw40A0LEE01RDExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1RD ;;
             */Raw40E0Four.lean)
               python3 prepare_a1le_e0.py
               python3 prepare_e0_child.py 0LE 0RE
