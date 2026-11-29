@@ -227,7 +227,7 @@ jobs:
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw44-b10ra-sparse" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent16-raw44/Raw44B10RASparse133Cover.lean|im-results/agent16-raw44/Raw44B10RASparse136Cover.lean|im-results/agent16-raw44/Raw44B10RASparse147Cover.lean) ;;
+              im-results/agent16-raw44/Raw44B10RASparse133Cover.lean|im-results/agent16-raw44/Raw44B10RASparse136Cover.lean|im-results/agent16-raw44/Raw44B10RASparse147Cover.lean|im-results/agent16-raw44/Raw44B10RASparse133And136.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
@@ -547,11 +547,18 @@ jobs:
         run: |
           set -euo pipefail
           name=$(basename "$PROOF_ROOT")
-          id=${name#Raw44B10RASparse}
-          id=${id%Cover.lean}
-          case "$id" in 133|136|147) ;; *) exit 1 ;; esac
-          python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
-          test -s "im-results/agent16-raw44/Raw44B10RASparse${id}.lean"
+          if [[ "$name" == "Raw44B10RASparse133And136.lean" ]]; then
+            ids=(133 136)
+          else
+            id=${name#Raw44B10RASparse}
+            id=${id%Cover.lean}
+            case "$id" in 133|136|147) ;; *) exit 1 ;; esac
+            ids=("$id")
+          fi
+          for id in "${ids[@]}"; do
+            python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
+            test -s "im-results/agent16-raw44/Raw44B10RASparse${id}.lean"
+          done
       - name: Generate source-pinned three/four-hole coverage modules
         if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-e1-child' || inputs.preparation_profile == 'raw40-a0rc-parent' || inputs.preparation_profile == 'raw40-ten-family' || inputs.preparation_profile == 'raw46-onelb-full' || inputs.preparation_profile == 'raw46-after1lb0rb' || inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-source-closure' }}
         run: |
