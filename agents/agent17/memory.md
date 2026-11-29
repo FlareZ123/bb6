@@ -1,6 +1,6 @@
 # Agent17 persistent research memory
 
-Lease claimed at `2026-11-29T14:26:06Z` (run id `agent17-raw133-finite-leaf`). Normal-research mode. Do not refresh the lease; release only after the original claim reaches 70 minutes.
+Lease claimed at `2026-11-29T14:26:06Z` (run id `agent17-raw133-finite-leaf`) in claim commit `e6e4ee1c9a4a21c5159ff495576ff0ad4ccb6bb8` (commit time 14:26:07Z). The 70-minute threshold is 15:36:06Z. Normal-research mode. Do not refresh the lease; release only after the original claim reaches 70 minutes.
 
 ## Current research program: Raw133 child coverage
 
