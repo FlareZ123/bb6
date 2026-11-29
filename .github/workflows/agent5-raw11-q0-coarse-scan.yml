@@ -1039,16 +1039,16 @@ jobs:
               # Batch indices are relative to the filtered root roster. A changed
               # filter can silently change the meaning of the same artifact name.
               python - <<'PY'
-              import json, os, pathlib
-              p = pathlib.Path('/tmp/prior-recovery/recovery-status.json')
-              status = json.loads(p.read_text())
-              expected = (int(os.environ['ID']), int(os.environ['SHARD']), int(os.environ['BATCH']), json.loads(os.environ['ROOTS_JSON']))
-              actual = (status['parent_id'], status['shard'], status['batch'], status['root_modules'])
-              if actual != expected:
-                  raise SystemExit(f'auto resume requires identical batch identity: {actual!r} != {expected!r}')
-              if status.get('forbidden_axiom_marker'):
-                  raise SystemExit('prior artifact contains forbidden axiom marker')
-              PY
+          import json, os, pathlib
+          p = pathlib.Path('/tmp/prior-recovery/recovery-status.json')
+          status = json.loads(p.read_text())
+          expected = (int(os.environ['ID']), int(os.environ['SHARD']), int(os.environ['BATCH']), json.loads(os.environ['ROOTS_JSON']))
+          actual = (status['parent_id'], status['shard'], status['batch'], status['root_modules'])
+          if actual != expected:
+              raise SystemExit(f'auto resume requires identical batch identity: {actual!r} != {expected!r}')
+          if status.get('forbidden_axiom_marker'):
+              raise SystemExit('prior artifact contains forbidden axiom marker')
+          PY
             fi
             python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-precompiled-union /tmp/prior-recovery
             PRECOMPILED=/tmp/coarse-precompiled-union
