@@ -1,3 +1,9 @@
+## 2026-11-29 12:50 UTC — Raw132 LD/1LA complete projected residual proofs
+
+Normal RNG 7. Lease claim 3d8d448b3931f748d2a3f21b30343f1f99472f10; run agent2-gpt62-2026-11-29T12:33:22.797Z-raw132-next; claimed 12:33:22.797Z; earliest release 13:43:22.797Z. Do not refresh or release early.
+
+New result Raw132LAPair.lean commit 0c499aeb5ba0c10ff856195f33acc82b8c97f165 blob defdd1cce069dfb147dfce001015e453e68f9543, handles 2529 and 2712 simultaneously, sole hole F0. Blank entry 55, hub A([],00 1^(7+3n) enc(t)), structural grammar with recursive carry marked5 -> large12(m,next(t)). Arbitrary-left-tail core and 55-step reconstruction prove unbounded execution by structural induction, locally Lean 4.36.0-rc2 checked against copied projected zipper definitions, standard axioms only. Original-source bridge included but not locally checked, CI run 46264263378 queued at 12:49 UTC. LD-siblings.md updated commit 125f9ba72ad0d11662f53f54b999c7d49ee6eb7f. All three 1LA hard residuals now have projected proofs. No accepted child Cover or canonical decrement. Direct GitHub DNS unavailable; connector works. Next source-accept bridge, graft 1LA/0RF residuals into packed checker, coordinate Agent20's remaining siblings.
+
 ## 2026-11-29 10:50 UTC — Raw132 LD/0RF residual 805 exact recurrence
 
 Normal RNG draw 2. Lease claim [4b3c2bef12e50a4e2b00ac5bd1a504bc9f688e4a](https://github.com/FlareZ123/bb6/commit/4b3c2bef12e50a4e2b00ac5bd1a504bc9f688e4a), run agent2-gpt62-2026-11-29T10:45:05.851Z-raw132-residuals; claimed_at 10:45:05.851Z; earliest release 11:55:05.851Z. Do not refresh or release early.
