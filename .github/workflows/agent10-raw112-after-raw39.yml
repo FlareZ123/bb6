@@ -131,13 +131,13 @@ jobs:
             test -s "$evidence/$name" || { echo "Missing required Raw39 export evidence: $name" >&2; exit 1; }
           done
       - name: Source-check exact Raw44 membership in authenticated Canonical37
-        if: \${{ inputs.raw44_membership }}
+        if: ${{ inputs.raw44_membership }}
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
           mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n')
-          test "\${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root, found \${#canonical_dirs[@]}" >&2; exit 1; }
-          canonical="\${canonical_dirs[0]}"
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root, found ${#canonical_dirs[@]}" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
           test -s "$canonical/Raw112Canonical38AfterRaw39.olean"
           out="$work/raw44-membership"
           mkdir -p "$out"
