@@ -1,0 +1,85 @@
+name: Agent 21 Raw17 Cover Composition
+
+on:
+  workflow_dispatch:
+    inputs:
+      outer_run_id:
+        description: Successful outer Raw17 0LE/0RF cut run
+        required: true
+        type: string
+        default: "46233013464"
+      inner_run_id:
+        description: Successful inner Raw17 0LE/0RF/1LE cut run
+        required: true
+        type: string
+        default: "46237771896"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    container:
+      image: leanprover/lean4:v4.36.0-rc2
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download outer cut artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: multiparent-raw17_0lc_0rd_0rd_0le_0rf-cut-certified
+          run-id: ${{ inputs.outer_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/outer-artifact
+
+      - name: Download inner cut artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: multiparent-raw17_0lc_0rd_0rd_0le_0rf_1le-cut-certified
+          run-id: ${{ inputs.inner_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/inner-artifact
+
+      - name: Compile compositional Cover proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUTER_GEN="$(find /tmp/outer-artifact -type d -name generated -print -quit)"
+          INNER_GEN="$(find /tmp/inner-artifact -type d -name generated -print -quit)"
+          test -n "$OUTER_GEN"
+          test -n "$INNER_GEN"
+          test -f "$OUTER_GEN/Raw17_0Lc_0Rd_0Rd_0Le_0Rf.lean"
+          test -f "$INNER_GEN/Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le.lean"
+          if ! grep -q 'theorem parent_cover' "$INNER_GEN/Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le.lean"; then
+            echo "Inner cut has no complete parent_cover theorem; it still has residuals." >&2
+            exit 3
+          fi
+          mkdir -p /tmp/a21-raw17-sources/outer /tmp/a21-raw17-sources/inner
+          cp "$OUTER_GEN"/*.lean /tmp/a21-raw17-sources/outer/
+          cp "$INNER_GEN"/*.lean /tmp/a21-raw17-sources/inner/
+          mkdir -p /tmp/a21-raw17-compose
+          python3 tools/lean_compile_closure.py \
+            --workdir /tmp/a21-raw17-compose \
+            --jobs 4 \
+            --source-root /tmp/a21-raw17-sources/outer \
+            --source-root /tmp/a21-raw17-sources/inner \
+            im-results/agent21-multiparent-cut/Raw17_0Lc_0Rd_0Rd_0Le_0RfCompose.lean \
+            | tee /tmp/a21-raw17-compose.log
+          grep -q 'outer_parent_cover' /tmp/a21-raw17-compose.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/a21-raw17-compose.log; then
+            echo "Forbidden axiom dependency in composed Cover proof" >&2
+            exit 1
+          fi
+
+      - name: Upload composed Cover and source-check log
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw17-0le-0rf-complete-cover
+          path: |
+            /tmp/a21-raw17-compose
+            /tmp/a21-raw17-compose.log
+            im-results/agent21-multiparent-cut/Raw17_0Lc_0Rd_0Rd_0Le_0RfCompose.lean
+          if-no-files-found: error
