@@ -279,7 +279,7 @@ jobs:
             exit 1
           fi
           echo "Any native-reflection dependencies are listed explicitly below:"
-          grep -E 'Lean\\.ofReduce(Bool|Nat)|native_decide' exact-root-tree-axioms.log || true
+          grep -E 'Lean\.ofReduce(Bool|Nat)|native_decide' exact-root-tree-axioms.log || true
 
 
   retained-parent-source:
