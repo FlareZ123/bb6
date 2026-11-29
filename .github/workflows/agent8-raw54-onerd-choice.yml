@@ -7,13 +7,13 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble]
+        options: [branches, assemble, zeroLA]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
         default: '{}'
       paths:
-        description: 'JSON list of ordinary move-code paths, e.g. ["0","12","12,0"]'
+        description: 'JSON list of ordinary move-code paths; zeroLA uses E0 moves such as ["0RB","0RF"]'
         required: true
         default: '["0"]'
       max_nodes:
@@ -118,5 +118,56 @@ jobs:
             /tmp/onerd-choice-joined/generated
             /tmp/onerd-choice-joined/accepted-inputs.json
             /tmp/onerd-choice-join.log
+          if-no-files-found: ignore
+          retention-days: 90
+
+  # Reuse this family's manual workflow for Agent43's distinct E1=0LA child.
+  # Each matrix job proves an entire disjoint E0 cylinder.
+  zero-la-branch:
+    if: inputs.mode == 'zeroLA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        move: ${{ fromJSON(inputs.paths) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Discover and check exact E1=0LA branch
+        env:
+          MOVE: ${{ matrix.move }}
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/im-results/agent43-raw54-zeroLA"
+          W=/tmp/zero-la-generated
+          mkdir -p "$W"
+          cp "$D/"*.{cpp,hpp,py,sh,lean,txt} "$W/"
+          cp "$GITHUB_WORKSPACE/im-results/agent4-two-sided-automata/quotient.py" "$W/"
+          python im-results/agent13-coverage/unpack.py
+          cd "$W"
+          bash prepare_branch.sh "$MOVE" 100000 2>&1 | tee /tmp/zero-la-generate.log
+          if [[ ${MOVE:0:1} == 1 ]]; then stem=One${MOVE:1}; else stem=Zero${MOVE:1}; fi
+          MOD=Raw54ZeroLA${stem}CutRoot
+          ROOT="$W/cut$stem/$MOD.lean"
+          grep -q 'theorem bound ' "$ROOT"
+          NS=BB6.Agent43.Raw54ZeroLA.$MOD.bound
+          cd "$GITHUB_WORKSPACE"
+          python tools/lean_compile_closure.py --source-root "$W" --workdir /tmp/zero-la-compiled --jobs 2 --manifest /tmp/zero-la-compiled/manifest.json --theorem "$NS" --weighted-bound 100000 --provenance-input "$W/bank.txt" --provenance-input "$W/first.tsv" --provenance-input "$W/${stem,}.far" "$ROOT" 2>&1 | tee /tmp/zero-la-check.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/zero-la-check.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-zero-la-${{ matrix.move }}
+          path: |
+            /tmp/zero-la-compiled
+            /tmp/zero-la-check.log
+            /tmp/zero-la-generate.log
+            /tmp/zero-la-generated
           if-no-files-found: ignore
           retention-days: 90
