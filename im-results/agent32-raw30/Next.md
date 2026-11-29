@@ -80,3 +80,10 @@ Reproduce hard proofs by extracting hard-core.tar.xz into a scratch directory al
 
 
 - Structural audit of `Raw30ZeroLBFourRefine.lean`: its 24-entry `parentCutFour` is identical to the original `parentCut` except exactly raw indices 10 and 11 are bounded by ZeroRE, index 21 by OneRD, and indices 22 and 23 by OneRE. The other 19 entries are byte-for-byte the same after top-level list parsing. These are the expected fresh-state twins: 0RE and 1RE each discharge two literal branches, while 1RD discharges one. The intended four canonical residual moves are exactly 0LA, 1LA, 0LE, 1LE. The Lean `frontier_exact_four` and `frontier_mass_four` proofs still await run 46246840793.
+
+
+## 2026-11-29T09:33:27.990Z — ZeroLE full build did not pass; shard infrastructure added
+
+- The compact full ZeroLE run [46246797648](https://github.com/FlareZ123/bb6/actions/runs/46246797648) **failed** in `Generate and kernel-check complete child Cover`, despite the focused Pump846 combined diagnostic passing and the production suffix repair being present in its pinned source. Failure reason is not yet known; do not infer that Pump846 is the cause or that the repair closes ZeroLE.
+- The run uploaded diagnostic artifact [15304897084](https://github.com/FlareZ123/bb6/actions/runs/46246797648/artifacts/15304897084), 3,292,471 bytes, SHA-256 `f90caaf39b19a6a2af8c33ba290bb9bfc90659c0ff42ec6e71e587f67b014a21`. Retrieve the failed-job tail and inspect the artifact's `check.log` after GitHub Actions API rate limiting clears.
+- Added `build_dag_shard.py`, `merge_dag_shards.py`, and workflow inputs for deterministic dependency-closed shard builds and immutable artifact assembly. Shards record the exact source ref, branch, compact mode, count, and target; the merger checks matching plans, complete shard indices, artifact ZIP digests, and duplicate `.olean` hashes. A first OneRE shard-0 test was dispatched at 09:32 UTC (4 shards, target 500); recover its run ID after Actions listing resets and verify before launching more shards.
