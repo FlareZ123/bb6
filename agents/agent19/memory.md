@@ -943,3 +943,10 @@ Reproduced prior candidate exactly: 4,080 open leaves in 0LE/0RF; 3,974 FAR, 100
 
 - Manual type review caught a function-level monotonicity error in the first Raw40E0Five draft: `WeightedBound 5643 m` is a function over halt/delay witnesses, so its proof must apply the bound to each `n,d,hn,hd` before using `Nat.le_trans`. Fixed in the follow-up commit before allowing source acceptance.
 - Shared workflow run 46208119880 was dispatched against the draft and cancelled while in progress, before a Lean result, to avoid spending runner time on the known source defect. It is not a failed proof result. Rerun the corrected `Raw40TenFamilyE0Count.lean` target once.
+
+
+### 00:56Z — full ten-family source-closure route
+
+- The focused E0 five-child count/source audit is running as workflow run 46208206224 on commit 450a184196b9b4364094ef39eea0fa28907937b. It passed the pinned Canonical77 download, profile validation, generator hydration, and E0 recipe rebuild; the exact Lean source closure is in progress.
+- Avoid a redundant standalone A0RC run if the full ten-family consumer can be source-compiled: added a dedicated `raw40-ten-family` profile and `prepare_ten_family_sources.py` to regenerate the missing A0RC/A0RD/A1LA/A1RC/A1LB/A0LB/A0RB/A1RB children, while reusing existing A0LA, A1LC, and E0 generation steps. The script checks all direct imports before the expensive closure.
+- Planned decisive run: `Raw40TenFamilyE0Refinement.lean`, profile `raw40-ten-family`, theorem suffix `.sound`, minimum 1. This is the route to a source-accepted 74-to-69 Raw40 residual refinement; no Canonical38 decrement unless the root theorem and axiom audit pass.
