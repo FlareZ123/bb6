@@ -24,6 +24,7 @@ def main() -> int:
     repository = os.environ.get("GITHUB_REPOSITORY", "FlareZ123/bb6")
     merged: dict[str, str] = {}
     artifact_rows = []
+    plans = []
 
     for artifact_id, expected in zip(ids, digests):
         if len(expected) != 64:
@@ -44,6 +45,9 @@ def main() -> int:
         count = 0
         with zipfile.ZipFile(zip_path) as archive:
             for member in archive.namelist():
+                if member.endswith("shard-plan.json"):
+                    plans.append(json.loads(archive.read(member)))
+                    continue
                 if not member.endswith(".olean"):
                     continue
                 name = Path(member).name
@@ -72,8 +76,22 @@ def main() -> int:
         )
         print(f"MERGED_SHARD_ARTIFACT id={artifact_id} modules={count} sha256={actual}", flush=True)
 
+    if len(plans) != len(ids):
+        raise SystemExit(f"expected one shard plan per artifact, got {len(plans)} for {len(ids)} artifacts")
+    reference = plans[0]
+    fields = ("root", "source_ref", "branch", "compact", "shard_count", "target_modules")
+    for plan in plans[1:]:
+        for field in fields:
+            if plan.get(field) != reference.get(field):
+                raise SystemExit(f"incompatible shard plans: {field} differs ({reference.get(field)!r} != {plan.get(field)!r})")
+    shard_indices = [int(plan["shard_index"]) for plan in plans]
+    expected_indices = list(range(int(reference["shard_count"])))
+    if sorted(shard_indices) != expected_indices:
+        raise SystemExit(f"shard set incomplete or duplicated: got {sorted(shard_indices)}, expected {expected_indices}")
     manifest = {
         "repository": repository,
+        "shard_plan": {field: reference.get(field) for field in fields},
+        "shard_indices": sorted(shard_indices),
         "artifacts": artifact_rows,
         "module_count": len(merged),
         "modules": merged,
