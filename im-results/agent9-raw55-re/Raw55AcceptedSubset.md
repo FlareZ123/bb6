@@ -41,7 +41,7 @@ The current Lean source now makes the mass basis explicit:
 Thus the exact parent-mass partition is
 `25^7 = (351 + 3 + 30 + 241) * 25^5 = 625 * 25^5`: 351 units are covered by the original cut, 3 by the sweep cylinders, 30 by the four accepted sibling Covers, and 241 remain as open Cover obligations. The conditional refinement retains 38.56% of the parent completion mass and removes 61.44%.
 
-This strengthened mass-accounting source has not yet passed its combined CI gate. Run 46283630999 is still checking the earlier four-branch version and predates the explicit cut/sweep theorems above; the authenticated Canonical37 consumer would compile the current source, but is blocked until a valid `canonical37-kernel-closure` package is produced. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. A conditional Canonical37 graft source module is prepared, but no global roster decrement is accepted.
+This strengthened mass-accounting source has not yet passed its combined CI gate. Run 46283630999 is still checking the earlier four-branch version and predates the explicit cut/sweep theorems above; the authenticated Canonical37 consumer would compile the current source, but is blocked until a valid `canonical37-kernel-closure` package is produced. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. The conditional global module `Raw55Canonical37GraftAccepted.lean` now includes `conditional_exact_at_champion`: if all 277 residual Covers are discharged, it derives exact BB(6) at the champion score. The theorem is conditional; no global roster decrement or unconditional exact value is accepted yet.
 
 ## Why this route is separate
 
