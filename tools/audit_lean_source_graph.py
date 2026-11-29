@@ -153,11 +153,31 @@ def main() -> int:
     parser.add_argument("--repo-root", type=Path, default=TOOLS.parent)
     parser.add_argument("--source-root", type=Path, action="append", default=[])
     parser.add_argument("--override", action="append", type=parse_override, default=[])
+    parser.add_argument(
+        "--selected-producer-report",
+        type=Path,
+        help="apply the exact generated-source overrides recorded by an authenticated replay report",
+    )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     overrides = dict(args.override)
     if len(overrides) != len(args.override):
         parser.error("duplicate module override")
+    if args.selected_producer_report:
+        if not args.source_root:
+            parser.error("--selected-producer-report requires --source-root")
+        producer_report = json.loads(args.selected_producer_report.read_text(encoding="utf-8"))
+        for name, entry in sorted(producer_report.get("selected_producer_modules", {}).items()):
+            if not name or not name.replace("_", "").isalnum():
+                parser.error(f"invalid selected producer module name: {name!r}")
+            source = (args.source_root[0] / (name + ".lean")).resolve()
+            if not source.is_file():
+                parser.error(f"selected producer source is missing: {source}")
+            if closure.sha256_file(source) != entry["source_sha256"]:
+                parser.error(f"selected producer source hash mismatch: {name}")
+            if name in overrides and Path(overrides[name]).resolve() != source:
+                parser.error(f"conflicting source overrides for {name}")
+            overrides[name] = str(source)
     report = audit_source_graph(
         args.root, args.source_root, overrides, args.repo_root
     )
