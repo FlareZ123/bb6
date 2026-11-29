@@ -86,8 +86,10 @@ the six `Raw14042CounterLocal` prep inputs. For sample frames
 `prep3242` read into it and are not directly frame-generalizable by the same
 argument. This suggests first deriving right-frame versions of the three
 preserving prep lemmas by replaying their step proofs with a symbolic suffix.
-For `p=1,q=0,k=7`, both M43 and M74 block simulations give the following
-first prep-shaped hits (all empirical; block exits / primitive cost):
+For `p=1,q=0,k=7`, M43 block simulation gives the following first
+prep-shaped hits (all empirical; block exits / M43 primitive cost). M74 had
+the same block-exit counts in these samples, with small primitive-cost
+differences in some cases (e.g. +2 for routes 62 and 64):
 
 | Route | First hit | Block exits / cost | Right word at hit |
 |---|---|---:|---|
