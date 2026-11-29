@@ -155,7 +155,7 @@ def main():
     p.MOD=MOD
     p.BOUND=BOUND
     maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
-                           unresolved,gen,mods+newmods+motifmods+['Raw56LE22936,'Raw56LE22923',
+                           unresolved,gen,mods+newmods+motifmods+['Raw56LE22936','Raw56LE22923',
                            'Raw56LE23040','Raw56LE24607','Raw56LE23042Adapter'])
     maker.write()
     n=len(unresolved)
