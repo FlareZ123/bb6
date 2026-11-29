@@ -138,8 +138,7 @@ theorem checkN_eq (B c cut t : Nat) (z : PZ) (a : Audit) : checkN B c cut t z a 
 
 def digitCheck (B : Nat) (p : PartialMachine) (cut : Nat) (a : Audit) : Bool := checkN B (encodeN p) cut 0 pstart a
 
-theorem digitCheck_eq (B : Nat) (p : PartialMachine) (cut : Nat) (a : Audit) :
-    digitCheck B p cut a = BB6.Agent29CanonicalFast.check B p cut a := by
+theorem digitCheck_eq (B : Nat) (p : PartialMachine) (cut : Nat) (a : Audit) : digitCheck B p cut a = BB6.Agent29CanonicalFast.check B p cut a := by
   unfold digitCheck
   rw [checkN_eq,decode_encodeN]
   exact packedCheck_eq B p cut a
