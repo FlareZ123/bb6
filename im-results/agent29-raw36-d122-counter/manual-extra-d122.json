@@ -110,5 +110,21 @@
       "Raw36D122EarlierAdapters",
       "BB6.Agent29D122EarlierAdapters.ALE"
     ]
+  ],
+  [
+    "1RB1LD_1RC0LB_0RD---_0LD1RE_1LA1RF_0RB0RF",
+    [
+      "h",
+      "Raw36D122Ternary",
+      "BB6.Agent29D122Ternary"
+    ]
+  ],
+  [
+    "1RB1LD_1RC0RF_0RD---_0LD1RE_1LA1RF_1LF0RB",
+    [
+      "h",
+      "Raw36D122TernarySeven",
+      "BB6.Agent29D122TernarySeven"
+    ]
   ]
 ]
