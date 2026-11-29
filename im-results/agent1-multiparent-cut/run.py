@@ -37,18 +37,28 @@ def main():
     generate_certified_sources(cfg, out)
     targets_file = out / "targets.txt"
     targets_file.write_text("".join(t["table"] + "\n" for t in cfg.get("certified", [])))
+    cycles_file = out / "external-cycles.txt"
+    compact = cfg["table"].replace("_", "")
+    cycle_lines = []
+    for cycle in cfg.get("external_cycles", []):
+        slot = cfg["query_slot"]
+        child = compact[:3*slot] + cycle["move"] + compact[3*slot+3:]
+        cycle_lines.append(
+            f"{child} {cycle['entry']} {cycle['period']} {int(cycle['right'])} {cycle['boundary']}\n"
+        )
+    cycles_file.write_text("".join(cycle_lines))
     binary = out / "discover"
     side = HERE.parent / "agent32-linear-side-cycle"
     subprocess.run(["g++","-std=c++17","-O3","-I",str(side),
         str(HERE/"discover.cpp"),"-o",str(binary)],check=True)
     prefix = out / "root"
     subprocess.run([str(binary),cfg["table"],str(cfg["cut"]),str(cfg["limit"]),
-        str(cfg["depth"]),str(targets_file),str(prefix)],check=True)
+        str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True)
     subprocess.run([sys.executable,str(HERE/"emit.py"),name,str(prefix)+".tsv",
         str(out/"generated")],check=True)
     (out/"run.json").write_text(json.dumps({
         "parent":name,"configuration":cfg,"targets_file":str(targets_file),
-        "tsv":str(prefix)+".tsv","open":str(prefix)+".open"
+        "cycles_file":str(cycles_file),"tsv":str(prefix)+".tsv","open":str(prefix)+".open"
     },indent=2)+"\n")
 if __name__ == "__main__":
     main()

@@ -15,7 +15,9 @@ using Table = array<int,12>;
 using Res = side_scan::Result;
 side_scan::Scanner scanner;
 int limit = 500;
+struct ExternalCycle { Table table; int entry; int period; int right; int boundary; };
 vector<Table> targets;
+vector<ExternalCycle> externalCycles;
 array<uint64_t,6> counts{};
 array<uint64_t,6> masses{};
 int encode(char w,char r,char q){return (w-'0')*12+(r=='R')*6+(q-'A');}
@@ -52,6 +54,19 @@ void readTargets(const string&path){
  ifstream in(path);if(!in)throw runtime_error("cannot open target table file");
  string line;while(getline(in,line)){if(line.find_first_not_of(" \t\r\n")==string::npos)continue;targets.push_back(parse(line));}
 }
+int exactExternalCycle(const Table&p){
+ for(int i=0;i<(int)externalCycles.size();i++)if(p==externalCycles[i].table)return i;
+ return -1;
+}
+void readCycles(const string&path){
+ if(path=="-")return;
+ ifstream in(path);if(!in)throw runtime_error("cannot open external cycle file");
+ string table;int entry,period,right,boundary;
+ while(in>>table>>entry>>period>>right>>boundary){
+  if(period<=0||(right!=0&&right!=1))throw runtime_error("invalid external cycle witness");
+  externalCycles.push_back({parse(table),entry,period,right,boundary});
+ }
+}
 uint64_t pow25(int n){uint64_t p=1;while(n--)p*=25;return p;}
 ofstream out,open_out;
 void emit(const Table&p,int cut,Res a,int holes,uint64_t mult){
@@ -68,6 +83,12 @@ void unresolved(const Table&p,int cut,int holes,uint64_t mult){
 void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
  int target=exactTarget(p);
  if(target>=0){emit(p,cut,{5,target,0,0,0,0,0},holes,mult);return;}
+ int cycle=exactExternalCycle(p);
+ if(cycle>=0){
+  const auto&c=externalCycles[cycle];
+  emit(p,cut,{2,0,0,c.entry,c.period,c.right,c.boundary},holes,mult);
+  return;
+ }
  if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult);return;}
  if(int m=mask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}
  Res a=scanner.run(p,limit);
@@ -86,10 +107,10 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
  }
 }
 int main(int argc,char**argv){
- if(argc!=7){cerr<<"usage: discover TABLE CUT LIMIT DEPTH TARGETS_FILE PREFIX\n";return 2;}
+ if(argc!=8){cerr<<"usage: discover TABLE CUT LIMIT DEPTH TARGETS_FILE CYCLES_FILE PREFIX\n";return 2;}
  try{
   Table p=parse(argv[1]);int cut=stoi(argv[2]);limit=stoi(argv[3]);int depth=stoi(argv[4]);
-  readTargets(argv[5]);string prefix=argv[6];
+  readTargets(argv[5]);readCycles(argv[6]);string prefix=argv[7];
   int holes=count(p.begin(),p.end(),-1);
   if(cut<1||cut>5||limit<1||depth<0||holes<1)throw runtime_error("invalid cut, limit, depth, or hole count");
   out.open(prefix+".tsv");open_out.open(prefix+".open");

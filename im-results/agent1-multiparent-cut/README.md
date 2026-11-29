@@ -1,6 +1,6 @@
 # Parameterized first-hole cut engine: Raw15, Raw19, and Raw26
 
-This pilot reuses the exact persistent side scanner from Agent32's Raw30 work and the generic Agent46CanonicalCut.bound_of_residuals proof adapter. It does not introduce a new proof calculus or a new workflow. The C++ generator is untrusted discovery; every split, cycle, state-mask closure, residual count, and weighted completion mass is rechecked by Lean 4.36.0-rc2.
+This pilot reuses the exact persistent side scanner from Agent32's Raw30 work and the generic Agent46CanonicalCut.bound_of_residuals proof adapter. It does not introduce a new proof calculus or a new workflow. The C++ generator is untrusted discovery; every split, cycle, state-mask closure, residual count, and weighted completion mass is rechecked by Lean 4.36.0-rc2. Existing Raw19/Raw21 first-level cycle Covers are supplied as explicit external witnesses, so the scanner skips those already-closed regions while Lean rechecks each witness.
 
 ## Exact retained parents and first queries
 

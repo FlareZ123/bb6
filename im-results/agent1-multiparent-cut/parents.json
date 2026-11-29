@@ -44,7 +44,65 @@
     "depth": 4,
     "limit": 500,
     "bound": 1000,
-    "certified": []
+    "certified": [],
+    "external_cycles": [
+      {
+        "move": "0RA",
+        "entry": 0,
+        "period": 4,
+        "right": true,
+        "boundary": 0
+      },
+      {
+        "move": "1RA",
+        "entry": 0,
+        "period": 4,
+        "right": true,
+        "boundary": 0
+      },
+      {
+        "move": "0RB",
+        "entry": 1,
+        "period": 3,
+        "right": true,
+        "boundary": 1
+      },
+      {
+        "move": "1RB",
+        "entry": 1,
+        "period": 3,
+        "right": true,
+        "boundary": 1
+      },
+      {
+        "move": "0LC",
+        "entry": 5,
+        "period": 1,
+        "right": false,
+        "boundary": -1
+      },
+      {
+        "move": "0RC",
+        "entry": 7,
+        "period": 1,
+        "right": false,
+        "boundary": 1
+      },
+      {
+        "move": "1LC",
+        "entry": 5,
+        "period": 1,
+        "right": false,
+        "boundary": -1
+      },
+      {
+        "move": "1RC",
+        "entry": 2,
+        "period": 2,
+        "right": true,
+        "boundary": 1
+      }
+    ]
   },
   "raw134rf": {
     "table": "1RB---1RC---0RD---1RE---0RF---------",
@@ -66,6 +124,36 @@
     "depth": 4,
     "limit": 500,
     "bound": 1000,
-    "certified": []
+    "certified": [],
+    "external_cycles": [
+      {
+        "move": "0LC",
+        "entry": 5,
+        "period": 1,
+        "right": false,
+        "boundary": -1
+      },
+      {
+        "move": "0RC",
+        "entry": 12,
+        "period": 1,
+        "right": false,
+        "boundary": 4
+      },
+      {
+        "move": "1LC",
+        "entry": 5,
+        "period": 1,
+        "right": false,
+        "boundary": -1
+      },
+      {
+        "move": "1RC",
+        "entry": 2,
+        "period": 3,
+        "right": true,
+        "boundary": 1
+      }
+    ]
   }
 }
