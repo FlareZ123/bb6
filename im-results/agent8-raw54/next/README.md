@@ -56,3 +56,18 @@ This is exactly the 0LB premise required by
 that the complete Raw54 root is closed. If any residual remains, only the
 partial FAR bank is compiled and preserved. **No 0LB acceptance is claimed
 until the workflow artifact and Lean audit log confirm the relevant theorem.**
+
+
+## Common-bound root-cut interface
+
+`Raw54RootEightCut.lean` now also defines
+`root_cover_of_eight_and_remaining12_at`: for any `B ≥ 39447`, it lifts
+the eight already-certified child covers from 39,447 to `B` using
+`liftCover`, while asking for the twelve residual child covers directly at
+`B`. This preserves the original fixed-39,447 conditional theorem and gives
+the swarm a usable common-bound interface for 100,000-bound child results.
+
+The `lcAssemble` path now includes this root-cut source in its Lean closure
+and audits its axiom profile alongside the assembled E1=1LC child cover. The
+new interface is source-written but remains pending the next successful
+`lcAssemble` kernel run; it is not yet reported as an accepted theorem.
