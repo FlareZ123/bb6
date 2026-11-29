@@ -1,8 +1,9 @@
 import HierPumpEndpoint
+import SweepPumping
 import BlankPadding
 
 namespace BB6.Agent50F344Finite
-open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller BB6.Agent50HierBlock
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller BB6.Agent50HierBlock Agent50Zipper
 
 theorem padded_step_eq (cert : Good table 2048 pumpSummary) (L : List Bool) :
     EqExec ⟨1,pumpWindow++L,[]⟩ ⟨1,(pumpWindow++pumpWord)++L,[]⟩ := by
@@ -57,5 +58,4 @@ theorem never_of_eq_growth (family : Nat → Z0)
 #print axioms pump_family_step
 #print axioms eq_growth_live
 #print axioms never_of_eq_growth
-#print axioms f344_never_of_entry
 end BB6.Agent50F344Finite
