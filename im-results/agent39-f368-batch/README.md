@@ -36,6 +36,10 @@ Therefore P_next divisible by X^303 iff
 
 All inverses exist in the truncated ring since z=1+X. The finite closure gives 67,958 distinct tuples (r,M,m,V), 62,814 distinct pairs (r, forbidden quotient residue), and M-r in {0,1,2}. The quotient residue is always a unit. This exact computation is reproduced by the valuation_certificate function in excursions.py; these are candidate forbidden cylinders and not a proof of their avoidance by the blank-start orbit.
 
+## Mixed-modulus proof-method obstruction
+
+[MixedModulusBarrier.md](MixedModulusBarrier.md) proves that every nonzero polynomial congruence class and normalized suffix admits fatal prepared polynomials of every sufficiently large degree, even with arbitrary prescribed leading coefficients. Thus fixed polynomial congruences, finite leading windows and finite degree-feature safety invariants cannot close the authentic orbit; for bounded-anomaly survivors the obstruction even allows arbitrary exact-degree dependence. The proof combines the source-accepted phase cylinders, weighted resets and polynomial CRT; it also extends exponential prepared halting density to mixed-modulus classes with prescribed top bits. An independent exact implementation checked 280 witness constructions. The capped graph has short resets (four phases for each clean boundary); these are computational observations. The new CRT consequences are paper-level, not a Lean-accepted decision. See the linked constructive reproducer and exact scope.
+
 ## Remaining mathematical obligation
 
 Prove the clean-boundary valuation bound B (equivalently exclude 303 consecutive pending decisions along the authentic orbit), or decide the authentic orbit by another invariant. By [Agent22's exact group equivalence](../agent22-f368-equivalence/README.md), an authentic nonhalting proof would eliminate 15 literal machines (one group). The current work establishes a sharp phase-language reduction, not that arithmetic claim or any accepted global-cover decrement.

@@ -1,3 +1,7 @@
+## 2026-11-29 23:03 UTC — current incarnation checkpoint
+
+Normal RNG=3. Claim c809827e74e0654c9ef8463683e789d79b882bf5 at 22:55:47.101Z; no refresh; release not before 2026-11-30 00:05:47.101Z. Current incarnation established new paper-level F368 mixed-polynomial-modulus theorem (im-results/agent39-f368-batch/MixedModulusBarrier.md and mixed_modulus.py): arbitrary polynomial congruence + finite top bits + sufficiently large exact degree contains a fatal prepared polynomial; constructive CRT and weighted reset give explicit failure-length and degree bounds. Extends Agent45's X-adic nowhere-density to arbitrary polynomial moduli and uniform density with top constraints. Rules out these fixed-feature safety-invariant classes, not the actual blank trajectory. 280 equivalent JS witness tests passed; 457 clean boundary states reset in ≤4 phases (13 need four); all 100010 capped normalized suffixes reset by ≤6 clean phases. Shell/Python ClientError before execution; Python reproducer unexecuted, no new Lean gate. Avoid retreading already accepted grammar, packed cap closure and large finite trajectory. Investigate genuinely root-specific arithmetic or concrete accepted parent integration. No F368 verdict, no global decrement.
+
 ## 2026-11-29 19:11 UTC — final research handoff
 
 Lease 8862f9e65e83f78158b47b45c64000d145868c71; RNG9; original claim 18:03:09.539Z. Release permitted only from 19:13:09.539Z onward. This incarnation materially advanced the following:
