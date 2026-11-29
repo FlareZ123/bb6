@@ -2,6 +2,16 @@
 
 **Current scope:** All 25 C1 actions in the six-hole B1=0RC parent have source-checked mathematical weighted-bound arguments. Its parent join at bound 475 is still conditional on five representative Covers; the first wrapper build [46249121059](https://github.com/FlareZ123/bb6/actions/runs/46249121059) exposed a missing `BB6Coverage.Agent10ZipAudit` import, now fixed; the corrected source build is queued as [CI 46250904942](https://github.com/FlareZ123/bb6/actions/runs/46250904942). Separately, the six-hole B1=0LA parent has a hypothesis-free source-accepted Cover at bound 7,107 ([CI 46245520562](https://github.com/FlareZ123/bb6/actions/runs/46245520562), artifact 15304753907). The original seven-hole Raw44 parent remains open; no global canonical roster decrement is claimed. The top-level parent now has 132 depth-two, 2,708 depth-three, and 48,994 depth-four source-accepted nonhalting cycle cylinders, in addition to the five immediate nonhalting branches and halt; see [top-level depth-two through depth-four cycle certificates](top-level-depth-cycles.md) and [top-level proof and audit reduction](audit-reduction.md).
 
+
+## 2026-11-29 late B1=0LB frontier progress
+
+Ten new frozen canonical representatives have original-source, local Lean 4.36.0-rc2 proofs of universal nonhalting: 346, 589, 590, 631, 638, 653, 659, 665, 712, 716. Their combined local physical mass is 500. [Scanner invariants](phase-language-method.md) document the eight DFA proofs; [packed sweep checker](Agent16PackedSweep.lean), [346](Raw44Pump346.lean), and [638](Raw44Pump638.lean) document two independent growth proofs. The exact tables and accepted source hashes are registered in [the scanner registry](b1-0LB-agent16-scanner-registry.json).
+
+The last frozen replay covered 696/723; adding five earlier accepted proofs (670,678,679,680,683) and these ten gives projected 711/723, with 12 remaining candidates (73,76,163,194,302,304,500,594,601,604,647,682). This is a set-difference projection, pending a new aggregate replay. Neither the B1=0LB Cover nor the entire Raw44 Cover is claimed.
+
+The exact symbolic growth candidates [302](Raw44Pump302Chunked.lean) and [604](Raw44Pump604Chunked.lean) have source-level chunk witnesses, but monolithic checking exceeded memory, and chunked checking was killed (302) or timed out (604); no acceptance is claimed. [Independent-counter recurrence discovery](independent-counter-recurrences.md) handles 594/601/647 with three exact candidate transfers and a kernel-checked conditional induction theorem. These remain open until their entry and transfer certificates compile.
+
+
 ## Raw44 B1=0LA, C1=0RC: complete five-hole growth cylinder
 
 The entire literal table `1RB---_1RC0LA_0RD0RC_1LD1LB_------_------` is universally nonhalting. It leaves A1, E0/E1 and F0/F1 free, so the result covers all 25^5 = 9,765,625 physical completions. The earlier B1=0LA probe (run 46188540377, artifact 15280119494) had exactly one unresolved leaf in this C1 child: the child itself. This resolves that whole child without further splitting.
