@@ -318,6 +318,108 @@ theorem zeroLF_never (m : Machine) (hm : compatible zeroLF m) : NeverHalts m := 
 def zeroLF_cover (B : Nat) : Cover (WeightedBound B) zeroLF :=
   coverOfNever B zeroLF zeroLF_never
 
+/-- E1=1LF and F0=0RE: after an eight-step blank prefix, a two-step
+    exact cycle remains.  Five other slots are free. -/
+def oneLFFamily (_n : Nat) : Z0 :=
+  ⟨4,[true,false],[false,true,true]⟩
+
+theorem oneLFEntry (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨true,false,5⟩))
+    (hF0 : p (5,false) = some (some ⟨false,true,4⟩)) :
+    run0 p 2 ⟨4,[true],[false,true,true]⟩ =
+      some ⟨4,[true,false],[false,true,true]⟩ := by
+  simp [run0, step0, move0, hE1, hF0]
+
+theorem oneLFPump (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨true,false,5⟩))
+    (hF0 : p (5,false) = some (some ⟨false,true,4⟩)) :
+    run0 p 2 (oneLFFamily 0) = some (oneLFFamily 0) := by
+  simp [run0, step0, move0, oneLFFamily, hE1, hF0]
+
+theorem oneLFSeed (p : PartialMachine)
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB0 : p (1,false) = some (some ⟨true,true,2⟩))
+    (hC0 : p (2,false) = some (some ⟨false,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (hE1 : p (4,true) = some (some ⟨true,false,5⟩))
+    (hF0 : p (5,false) = some (some ⟨false,true,4⟩)) :
+    run0 p 8 ⟨0,[],[]⟩ = some (oneLFFamily 0) := by
+  rw [show 8 = 6 + 2 by omega, run0_add]
+  rw [blankSeed p hA0 hB0 hC0 hD0 hD1]
+  simpa [oneLFFamily] using oneLFEntry p hE1 hF0
+
+/-- E1=1LF, F0=0RE: five other slots remain free. -/
+abbrev oneLF : PartialMachine :=
+  refine (rootChild ⟨true,false,5⟩) (5,false) (some ⟨false,true,4⟩)
+
+theorem oneLF_never (m : Machine) (hm : compatible oneLF m) : NeverHalts m := by
+  apply never_of_growth oneLF oneLFFamily 8 (fun _ => 2)
+  · simpa [oneLFFamily] using
+      oneLFSeed oneLF (by decide) (by decide) (by decide) (by decide)
+        (by decide) (by decide) (by decide)
+  · intro n
+    omega
+  · intro n
+    simpa [oneLFFamily] using oneLFPump oneLF (by decide) (by decide)
+  · exact hm
+
+/-- E1=1LC, E0=0RA and C1=1RE: four other slots remain free. -/
+abbrev oneLC : PartialMachine :=
+  refine (refine (rootChild ⟨true,false,2⟩) (4,false) (some ⟨false,true,0⟩))
+    (2,true) (some ⟨true,true,4⟩)
+
+def oneLCFamily (_n : Nat) : Z0 :=
+  ⟨2,[true,true,true,false],[true]⟩
+
+theorem oneLCEntry (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨true,false,2⟩))
+    (hC0 : p (2,false) = some (some ⟨false,true,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (hE0 : p (4,false) = some (some ⟨false,true,0⟩))
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB0 : p (1,false) = some (some ⟨true,true,2⟩)) :
+    run0 p 6 ⟨4,[true],[false,true,true]⟩ =
+      some (oneLCFamily 0) := by
+  simp [run0, step0, move0, oneLCFamily, hE1, hC0, hD1, hE0, hA0, hB0]
+
+theorem oneLCPump (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨true,false,2⟩))
+    (hC1 : p (2,true) = some (some ⟨true,true,4⟩)) :
+    run0 p 2 (oneLCFamily 0) = some (oneLCFamily 0) := by
+  simp [run0, step0, move0, oneLCFamily, hE1, hC1]
+
+theorem oneLCSeed (p : PartialMachine)
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB0 : p (1,false) = some (some ⟨true,true,2⟩))
+    (hC0 : p (2,false) = some (some ⟨false,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (hE1 : p (4,true) = some (some ⟨true,false,2⟩))
+    (hC1 : p (2,true) = some (some ⟨true,true,4⟩))
+    (hE0 : p (4,false) = some (some ⟨false,true,0⟩)) :
+    run0 p 12 ⟨0,[],[]⟩ = some (oneLCFamily 0) := by
+  rw [show 12 = 6 + 6 by omega, run0_add]
+  rw [blankSeed p hA0 hB0 hC0 hD0 hD1]
+  simpa [oneLCFamily] using oneLCEntry p hE1 hC0 hD1 hE0 hA0 hB0
+
+theorem oneLC_never (m : Machine) (hm : compatible oneLC m) : NeverHalts m := by
+  apply never_of_growth oneLC oneLCFamily 12 (fun _ => 2)
+  · simpa [oneLCFamily] using
+      oneLCSeed oneLC (by decide) (by decide) (by decide) (by decide)
+        (by decide) (by decide) (by decide) (by decide)
+  · intro n
+    omega
+  · intro n
+    simpa [oneLCFamily] using oneLCPump oneLC (by decide) (by decide)
+  · exact hm
+
+def oneLF_cover (B : Nat) : Cover (WeightedBound B) oneLF :=
+  coverOfNever B oneLF oneLF_never
+
+def oneLC_cover (B : Nat) : Cover (WeightedBound B) oneLC :=
+  coverOfNever B oneLC oneLC_never
+
 #print axioms leftPump
 #print axioms rightPump
 #print axioms oneLA_never
@@ -330,5 +432,9 @@ def zeroLF_cover (B : Nat) : Cover (WeightedBound B) zeroLF :=
 #print axioms oneRA_cover
 #print axioms zeroLF_never
 #print axioms zeroLF_cover
+#print axioms oneLF_never
+#print axioms oneLF_cover
+#print axioms oneLC_never
+#print axioms oneLC_cover
 
 end BB6.Agent28Raw54Gliders
