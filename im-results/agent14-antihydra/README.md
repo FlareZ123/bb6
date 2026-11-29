@@ -67,6 +67,20 @@ The external repository is released under **CC0 1.0** and its `lakefile.toml` re
 
 `AntihydraRecurrence.lean` defines the integer orbit and proves the balance formula, the exact halting-count criterion, the necessary index congruence, and two one-step arithmetic identities. The workflow `.github/workflows/agent14-zerolf3862.yml` now has a dedicated `kind=antihydra` CI path. This is a small local arithmetic rederivation; the external formalization above already contains the TM-to-recurrence proof. The all-time parity-sum decision remains open.
 
+## Recent negative result: no semilinear safety invariant
+
+A separate Lean result published 26 Nov 2026 rules out a common proof strategy. Bryan Ehrlich's [Palomar project](https://github.com/ehrlich-b/palomar/tree/main/antihydra) proves `AntihydraPalomar.no_semilinear_safety_invariant`: in the shifted state coordinates `(x, credit) ∈ ℕ × ℕ), no semilinear set containing `(8,0)` is closed under every successful successor. It also derives the Presburger-definable corollary. The project is Apache-2.0, pinned to Lean 4.35.0 and Mathlib v4.35.0; the advertised theorem permits only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The proof overview gives a quantitative obstruction:
+- Every horizontal ray `(a + j d, c)` with `d>0` contains a state that halts within `c + 3 v₂(d) + 1` rounds.
+- A semilinear component with a positive horizontal generator contains such a ray.
+- Components without horizontal generators satisfy an affine bound `x ≤ K(c+1)`; finite unions preserve it.
+- But a safety invariant containing the reachable orbit must contain a state after every `t` rounds with `credit ≤ 2t` and `x ≥ (t+1)^2), contradicting that affine bound for large `t`.
+
+This is a formal no-go theorem for semilinear/Presburger inductive certificates, **not** a nonhalting proof. The Palomar metadata records agent review and says independent human peer review remains outstanding. Before reusing it as a dependency, audit the exact Challenge/Solution statement and its link to the original TM; the Palomar README cites the pinned DeepMind `cryptids` reduction and the earlier CC0 Antihydra-Basics formalization.
+
+Research consequence: do not spend effort searching for a semilinear invariant in these coordinates. A successful invariant or proof must use a genuinely non-Presburger feature, or directly settle the parity-sum condition via the `Diter` floor representation.
+
 ## Exact unresolved quantifier
 
 Decide whether
