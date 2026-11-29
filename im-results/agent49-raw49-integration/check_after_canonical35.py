@@ -24,17 +24,7 @@ A25 = HERE.parent / "agent25-raw43"
 A7 = HERE.parent / "agent7-raw49-transfer"
 sys.path.insert(0, str(A7))
 
-RAW49_BASE_RUN = 46052879709
-RAW49_DELTA_RUN = 46065382754
 RAW49_TRANSFER_RUN = 46273928926
-RAW49_BASE_ARTIFACT = ("raw49-progress-proof-97", 15227592839,
-                       "sha256:fa3a5d7d8f9188df82d9e0a9482f79f9e6f6c5cf75ac8c9b2bf7c8e7d997a78a")
-RAW49_DELTA_ARTIFACT = ("raw49-progress-95-delta", 15230409306,
-                        "sha256:370d70ff915e5cb8be595f559e8ba1f60473576ab8248dc3b0c31d78666e7f96")
-RAW49_WITNESS_ARTIFACT = ("raw49-transfer-witnesses", 15315447411,
-                          "sha256:54f76f88d3e53b839b5a8fbf227637fd7b6682943573df41d6f74c2335067410")
-RAW49_AGGREGATE_ARTIFACT = ("raw49-transfer-aggregate", 15317864175,
-                            "sha256:928ff75f3a945e44cb5ce607738cec0489aa07f76e71d08ff027d888010d1e1f")
 RAW49_TRANSFER_HEAD = "3258817fa41ac69bc21342a23eb832dd7ff2ea36"
 RAW49_PARENT_TABLE = "1RB---_1RC---_0RD---_1LD1RC_------_------"
 PARENT_THEOREM = "BB6.Agent7Raw49Complete.cover"
@@ -143,8 +133,29 @@ def authenticate_run_artifact(api_json, run_id: int, name: str,
 
 
 def authenticate_raw49_artifacts(api_json):
-    base = authenticate_run_artifact(api_json, RAW49_BASE_RUN, *RAW49_BASE_ARTIFACT)
-    delta = authenticate_run_artifact(api_json, RAW49_DELTA_RUN, *RAW49_DELTA_ARTIFACT)
+    pinned_path = A24 / "raw49-artifact-manifest.json"
+    pinned = read(pinned_path)
+    assert pinned["source_revision"] == RAW49_TRANSFER_HEAD
+    parent = pinned["parent_cover"]
+    assert parent["run_id"] == RAW49_TRANSFER_RUN
+    assert parent["conclusion"] == "success"
+    assert parent["theorem"] == PARENT_THEOREM
+    assert parent["weighted_bound"] == 7014
+    deps = pinned["dependencies"]
+
+    base_spec = deps["progress97_base"]
+    delta_spec = deps["progress95_delta"]
+    witness_spec = deps["common_witnesses"]
+    aggregate_spec = deps["aggregate"]
+    base = authenticate_run_artifact(
+        api_json, base_spec["run_id"], base_spec["name"],
+        base_spec["artifact_id"], base_spec["sha256"])
+    delta = authenticate_run_artifact(
+        api_json, delta_spec["run_id"], delta_spec["name"],
+        delta_spec["artifact_id"], delta_spec["sha256"])
+    assert base["size_in_bytes"] == base_spec["size_bytes"]
+    assert delta["size_in_bytes"] == delta_spec["size_bytes"]
+
     transfer_run = api_json(f"repos/FlareZ123/bb6/actions/runs/{RAW49_TRANSFER_RUN}")
     assert transfer_run["status"] == "completed" and transfer_run["conclusion"] == "success"
     assert transfer_run["path"] == ".github/workflows/agent7-raw49-transfer.yml"
@@ -152,19 +163,18 @@ def authenticate_raw49_artifacts(api_json):
     artifacts = api_json(
         f"repos/FlareZ123/bb6/actions/runs/{RAW49_TRANSFER_RUN}/artifacts")["artifacts"]
     live = {a["name"]: a for a in artifacts if not a["expired"]}
-    expected_children = {f"raw49-transfer-child-{i}" for i in range(19)}
-    expected = expected_children | {
-        RAW49_WITNESS_ARTIFACT[0], RAW49_AGGREGATE_ARTIFACT[0]}
-    assert set(live) == expected, (set(live) - expected, expected - set(live))
-    witness = live[RAW49_WITNESS_ARTIFACT[0]]
-    aggregate = live[RAW49_AGGREGATE_ARTIFACT[0]]
-    assert int(witness["id"]) == RAW49_WITNESS_ARTIFACT[1]
-    assert witness.get("digest") == RAW49_WITNESS_ARTIFACT[2]
-    assert int(aggregate["id"]) == RAW49_AGGREGATE_ARTIFACT[1]
-    assert aggregate.get("digest") == RAW49_AGGREGATE_ARTIFACT[2]
+    child_specs = deps["child_shards"]
+    expected_children = {item["name"]: item for item in child_specs}
+    expected = set(expected_children) | {witness_spec["name"], aggregate_spec["name"]}
+    assert len(child_specs) == 19 and set(live) == expected, (
+        set(live) - expected, expected - set(live))
     children = []
-    for name in sorted(expected_children):
+    for name, spec in sorted(expected_children.items()):
         item = live[name]
+        assert int(item["id"]) == int(spec["artifact_id"]), (name, item["id"], spec["artifact_id"])
+        assert item.get("digest") == spec["sha256"], (name, item.get("digest"), spec["sha256"])
+        assert item["size_in_bytes"] == spec["size_bytes"], (name, item["size_in_bytes"], spec["size_bytes"])
+        assert spec["run_id"] == RAW49_TRANSFER_RUN and not spec["expired"]
         children.append({
             "run_id": RAW49_TRANSFER_RUN,
             "run_head_sha": transfer_run["head_sha"],
@@ -174,30 +184,33 @@ def authenticate_raw49_artifacts(api_json):
             "size_in_bytes": item.get("size_in_bytes"),
             "expires_at": item.get("expires_at"),
         })
+
+    def transfer_artifact(spec):
+        item = live[spec["name"]]
+        assert int(item["id"]) == int(spec["artifact_id"])
+        assert item.get("digest") == spec["sha256"]
+        assert item["size_in_bytes"] == spec["size_bytes"]
+        assert spec["run_id"] == RAW49_TRANSFER_RUN and not spec["expired"]
+        return {
+            "run_id": RAW49_TRANSFER_RUN,
+            "run_head_sha": transfer_run["head_sha"],
+            "artifact_id": item["id"],
+            "artifact_name": item["name"],
+            "artifact_digest": item.get("digest"),
+            "size_in_bytes": item.get("size_in_bytes"),
+            "expires_at": item.get("expires_at"),
+        }
+
     return {
+        "pinned_manifest_path": str(pinned_path.relative_to(REPO)),
+        "pinned_manifest_sha256": sha(pinned_path),
+        "parent_cover": parent,
         "base": base,
         "delta": delta,
-        "witness": {
-            "run_id": RAW49_TRANSFER_RUN,
-            "run_head_sha": transfer_run["head_sha"],
-            "artifact_id": witness["id"],
-            "artifact_name": witness["name"],
-            "artifact_digest": witness.get("digest"),
-            "size_in_bytes": witness.get("size_in_bytes"),
-            "expires_at": witness.get("expires_at"),
-        },
+        "witness": transfer_artifact(witness_spec),
         "children": children,
-        "aggregate": {
-            "run_id": RAW49_TRANSFER_RUN,
-            "run_head_sha": transfer_run["head_sha"],
-            "artifact_id": aggregate["id"],
-            "artifact_name": aggregate["name"],
-            "artifact_digest": aggregate.get("digest"),
-            "size_in_bytes": aggregate.get("size_in_bytes"),
-            "expires_at": aggregate.get("expires_at"),
-        },
+        "aggregate": transfer_artifact(aggregate_spec),
     }
-
 
 def unique_producer_files(ordered_roots):
     selected = {}
