@@ -84,7 +84,7 @@ No claim in this note belongs in `results/` yet.
 
 ## Induced first-return map to the empty suffix
 
-A second exact enumeration treats the suffix evaluator as a ternary prefix tree. Starting from the empty suffix, each residue digit (r\in\{0,1,2\}) determines the next suffix. Stop a branch at its first return to the empty suffix or at a terminal event. The first-return residue words form a prefix code.
+A second exact enumeration treats the suffix evaluator as a ternary prefix tree. Starting from the empty suffix, each residue digit r in {0,1,2} determines the next suffix. Stop a branch at its first return to the empty suffix or at a terminal event. The first-return residue words form a prefix code.
 
 The new script
 
@@ -92,7 +92,7 @@ The new script
 node im-results/agent32-cryptid-D-3adic-orbit/first_return_stats.js
 ```
 
-does two independent calculations:
+does two calculations:
 
 1. Dynamic programming over all residue prefixes, aggregating paths that reach the same suffix. It enumerates the first-return code through depth 80.
 2. The actual I9 trajectory for 100,000 returns, recording the consecutive residue word between successive empty-suffix visits.
@@ -101,11 +101,11 @@ Exact depth-80 suffix-tree observations:
 
 - 59,570 nonempty suffix states in the frontier;
 - 38,371,285,641,420,304,251,859 active residue prefixes;
-- active-prefix count is below (2^{80});
-- the fraction of all (3^{80}) prefixes that have not returned to empty suffix by depth 80 is approximately (2.5960\times10^{-16});
-- no terminal branch occurs before a first return to empty suffix in this depth-80 tree.
+- active-prefix count is below 2^80;
+- the fraction of all 3^80 prefixes that have not returned to empty suffix by depth 80 is approximately 2.5960e-16;
+- no terminal branch occurs before a first return to empty suffix in this tree.
 
-The last item is only about paths stopped at their *first* empty-suffix return; it does not rule out a terminal event after one or more such returns. The mass accounting is exact: at each depth, all (3^d) residue words partition into first-return cylinders, first-terminal cylinders, and prefixes still in the frontier.
+The last item is only about paths stopped at their first empty-suffix return; it does not rule out a terminal event after one or more such returns. The mass accounting is exact: at each depth d, all 3^d residue words partition into first-return cylinders, first-terminal cylinders, and prefixes still in the frontier.
 
 For the I9 trajectory, 100,000 original returns contain 61,002 completed empty-suffix first-return blocks. Their length frequencies closely match the Haar probabilities predicted by the exact code counts. For example:
 
@@ -120,16 +120,15 @@ For the I9 trajectory, 100,000 original returns contain 61,002 completed empty-s
 | 7 | 17 | 0.007773 | 0.007393 |
 | 8 | 18 | 0.002743 | 0.003000 |
 
-This is strong finite-sample evidence that the I9 induced orbit behaves like Haar measure for short first-return blocks. It is **not** a proof of ergodicity, normality, or density for the particular point (9\).
+This is strong finite-sample evidence that the I9 induced orbit behaves like Haar measure for short first-return blocks. It is **not** a proof of ergodicity, normality, or density for the particular point 9.
 
-For a first-return word (R=(r_0,\ldots,r_{m-1})), the offsets determine a constant
-[
-C_R=\sum_{j=0}^{m-1}3^j8^{m-1-j}\delta_j,
-]
-and the induced affine branch is
-[
-F_R(n)=\frac{8^m n+C_R}{3^m}.
-]
-The domain is the residue cylinder modulo (3^m) specified by (R). Since (8^m) is a 3-adic unit, each such branch maps its domain bijectively onto (\mathbb Z_3). Thus the empty-suffix first-return system is a countable full-branch 3-adic map wherever its first-return code is complete.
+For a first-return word W of length m, with offsets delta_j along that path, define
 
-This sharpens the research target: establish completeness/ergodicity of the induced map and, crucially, prove that the specific initial point (9) has a dense orbit under it. If so, it must hit a positive-measure terminal cylinder for the empty suffix. The empirical codeword-frequency match is motivation for that theorem, not a substitute for it.
+```
+C_W = sum_{j=0}^{m-1} 3^j * 8^(m-1-j) * delta_j
+F_W(n) = (8^m * n + C_W) / 3^m
+```
+
+The domain of F_W is the residue cylinder modulo 3^m specified by W. Since 8^m is a 3-adic unit, each such branch maps its domain bijectively onto Z_3. Thus the empty-suffix first-return system is a countable full-branch 3-adic map wherever its first-return code is complete.
+
+This sharpens the research target: establish completeness/ergodicity of the induced map and, crucially, prove that the specific initial point 9 has a dense orbit under it. If so, it must hit a positive-measure terminal cylinder for the empty suffix. The empirical codeword-frequency match is motivation for that theorem, not a substitute for it.
