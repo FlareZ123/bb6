@@ -147,20 +147,20 @@ theorem oneRA_never (m : Machine) (hm : compatible oneRA m) : NeverHalts m := by
 
 /-- Turn any of these all-completion nonhalting proofs into a weighted Cover
     at an arbitrary bound. -/
-def coverOfNever (B : Nat) (p : PartialMachine)
+theorem coverOfNever (B : Nat) (p : PartialMachine)
     (h : ∀ m, compatible p m → NeverHalts m) : Cover (WeightedBound B) p :=
   .leaf p (fun m hm => weighted_never B m (h m hm))
 
-def oneLA_cover (B : Nat) : Cover (WeightedBound B) oneLA :=
+theorem oneLA_cover (B : Nat) : Cover (WeightedBound B) oneLA :=
   coverOfNever B oneLA oneLA_never
 
-def oneLB_cover (B : Nat) : Cover (WeightedBound B) oneLB :=
+theorem oneLB_cover (B : Nat) : Cover (WeightedBound B) oneLB :=
   coverOfNever B oneLB oneLB_never
 
-def oneLE_cover (B : Nat) : Cover (WeightedBound B) oneLE :=
+theorem oneLE_cover (B : Nat) : Cover (WeightedBound B) oneLE :=
   coverOfNever B oneLE oneLE_never
 
-def oneRA_cover (B : Nat) : Cover (WeightedBound B) oneRA :=
+theorem oneRA_cover (B : Nat) : Cover (WeightedBound B) oneRA :=
   coverOfNever B oneRA oneRA_never
 
 /-- E1=1RF: an eight-step rightward pump grows the left word by
@@ -234,7 +234,7 @@ abbrev oneRD : PartialMachine :=
 
 theorem oneRF_never (m : Machine) (hm : compatible oneRF m) : NeverHalts m := by
   apply never_of_growth oneRF rightFFamily 6 (fun _ => 8)
-  · simpa [rightFFamily] using
+  · simpa [rightFFamily, rep] using
       blankSeed oneRF (by decide) (by decide) (by decide) (by decide) (by decide)
   · intro n
     omega
@@ -252,10 +252,10 @@ theorem oneRD_never (m : Machine) (hm : compatible oneRD m) : NeverHalts m := by
       (by decide) (by decide)
   · exact hm
 
-def oneRF_cover (B : Nat) : Cover (WeightedBound B) oneRF :=
+theorem oneRF_cover (B : Nat) : Cover (WeightedBound B) oneRF :=
   coverOfNever B oneRF oneRF_never
 
-def oneRD_cover (B : Nat) : Cover (WeightedBound B) oneRD :=
+theorem oneRD_cover (B : Nat) : Cover (WeightedBound B) oneRD :=
   coverOfNever B oneRD oneRD_never
 
 /-- E1=0LF reaches a stable six-step cycle after a six-step transient.
@@ -315,7 +315,7 @@ theorem zeroLF_never (m : Machine) (hm : compatible zeroLF m) : NeverHalts m := 
       zeroLFPump zeroLF (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
   · exact hm
 
-def zeroLF_cover (B : Nat) : Cover (WeightedBound B) zeroLF :=
+theorem zeroLF_cover (B : Nat) : Cover (WeightedBound B) zeroLF :=
   coverOfNever B zeroLF zeroLF_never
 
 /-- E1=1LF and F0=0RE: after an eight-step blank prefix, a two-step
@@ -396,7 +396,6 @@ theorem oneLCSeed (p : PartialMachine)
     (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
     (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
     (hE1 : p (4,true) = some (some ⟨true,false,2⟩))
-    (hC1 : p (2,true) = some (some ⟨true,true,4⟩))
     (hE0 : p (4,false) = some (some ⟨false,true,0⟩)) :
     run0 p 12 ⟨0,[],[]⟩ = some (oneLCFamily 0) := by
   rw [show 12 = 6 + 6 by omega, run0_add]
@@ -407,17 +406,17 @@ theorem oneLC_never (m : Machine) (hm : compatible oneLC m) : NeverHalts m := by
   apply never_of_growth oneLC oneLCFamily 12 (fun _ => 2)
   · simpa [oneLCFamily] using
       oneLCSeed oneLC (by decide) (by decide) (by decide) (by decide)
-        (by decide) (by decide) (by decide) (by decide)
+        (by decide) (by decide) (by decide)
   · intro n
     omega
   · intro n
     simpa [oneLCFamily] using oneLCPump oneLC (by decide) (by decide)
   · exact hm
 
-def oneLF_cover (B : Nat) : Cover (WeightedBound B) oneLF :=
+theorem oneLF_cover (B : Nat) : Cover (WeightedBound B) oneLF :=
   coverOfNever B oneLF oneLF_never
 
-def oneLC_cover (B : Nat) : Cover (WeightedBound B) oneLC :=
+theorem oneLC_cover (B : Nat) : Cover (WeightedBound B) oneLC :=
   coverOfNever B oneLC oneLC_never
 
 #print axioms leftPump
@@ -430,6 +429,8 @@ def oneLC_cover (B : Nat) : Cover (WeightedBound B) oneLC :=
 #print axioms oneLB_cover
 #print axioms oneLE_cover
 #print axioms oneRA_cover
+#print axioms oneRF_never
+#print axioms oneRD_never
 #print axioms zeroLF_never
 #print axioms zeroLF_cover
 #print axioms oneLF_never
