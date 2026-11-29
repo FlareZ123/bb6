@@ -629,12 +629,12 @@ jobs:
           assert len(shards)==16,[(j["name"],j["conclusion"]) for j in shards]
           assert all(j["conclusion"]=="success" for j in shards),[(j["name"],j["conclusion"]) for j in shards]
           api=json.loads(Path("/tmp/rf1-artifacts-api.json").read_text())["artifacts"]
-          names=sorted(a["name"] for a in api if a["name"].startswith("rf1-region-shard-"))
+          names=sorted((a["name"] for a in api if a["name"].startswith("rf1-region-shard-")), key=lambda n:int(n.rsplit("-",1)[1]))
           expected_names=[f"rf1-region-shard-{i}" for i in range(16)]
           assert names==expected_names,names
 
           root=Path("/tmp/rf1-artifacts/regions")
-          dirs=sorted(root.glob("rf1-region-shard-*"))
+          dirs=sorted(root.glob("rf1-region-shard-*"), key=lambda p:int(p.name.rsplit("-",1)[1]))
           assert [d.name for d in dirs]==expected_names,[d.name for d in dirs]
           plan=json.loads(Path("/tmp/rf1-plan.json").read_text())
           assert plan["parent"]==[7,24,11,24,14,24,23,16,24,13,24,24]
