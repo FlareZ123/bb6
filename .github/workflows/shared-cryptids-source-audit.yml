@@ -770,6 +770,8 @@ jobs:
             "$DEPENDENCY_PATH" 2>&1 | tee /tmp/cryptids-source-audit/TM23LocalDeps.log
           cd /tmp/cryptids
           export LEAN_PATH="$work"
+          cp "$GITHUB_WORKSPACE/im-results/agent6-tm23-probe/TM23AxiomProbe.lean" TM23AxiomProbe.lean
+          lake env lean -o ".lake/build/lib/lean/TM23AxiomProbe.olean" TM23AxiomProbe.lean 2>&1 | tee /tmp/cryptids-source-audit/TM23AxiomProbe.log
           bridge_base="$(basename "$BRIDGE_PATH")"
           cp "$GITHUB_WORKSPACE/$BRIDGE_PATH" "$bridge_base"
           bridge_log="/tmp/cryptids-source-audit/${bridge_base%.lean}.log"
