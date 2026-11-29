@@ -53,12 +53,14 @@ The raw replay verifies the update sequence through macro 13. Since p is not div
 
 - The root index is the section/return index used by `check_root17.py`, not a primitive-step count.
 - The arithmetic chain uses `check_eighth_root.py`'s exact integer DRegular transition and exceptional-reentry functions.
-- `Root13Section.lean` extracts the 4,484-step prefix from `Agent25SixthRoot.seed`, ten DRegular transitions before the sixth exceptional endpoint. It attempts to prove the exact shape and modular certificate, the first-ten affine lift, and source reachability using `Agent25RootChain.extend_regular`. This file is **uncompiled**.
-- Transition 11 is covered by `BlankSixthExceptional.first_nonregular_original` and `Agent32EAll.all_e_double_implicit_blank`.
-- Transitions 11–13 are independently replayed by the sparse raw-machine simulator, but this replay is not a kernel-checked proof. The remaining formal task is to certify these raw macro replays (including the lifted K values) in Lean and compose the raw-machine/CryptidBoundary conjugacy.
-- A scan through the episode-20 arithmetic lookahead found no exact hit of the external cylinder `a ≡ C (mod 3^108)`. Among DRegular states with `q=b=0`, the maximum observed `v3(a-C)` was 13, uniquely at index 31,777. This finite scan covers DRegular states and explicit reentry endpoints, not every primitive configuration inside exceptional packets.
-- This does not establish halting or the exact value of BB(6).
-
+- `Root13Section.lean` is **source-verified** by pinned original-source Lean 4.36.0-rc2 CI [45130375240](https://github.com/FlareZ123/bb6/actions/runs/45130375240). It extracts the 4,484-step prefix from the already source-certified fifth reentry seed, proves the exact shape and 3-adic certificate, and uses `Agent25RootChain.extend_regular` to establish that the authentic blank root reaches the exact section index 31,777. It also source-lifts the next ten DRegular transitions to the sixth exceptional input.
+- `Root13TwoReturn.lean` is **source-verified** by CI [45131667374](https://github.com/FlareZ123/bb6/actions/runs/45131667374), composing the authentic-root lift with Agent31's arbitrary-parameter two-return source packet.
+- `Root13Divergence.lean` is **source-verified** by original-source CI [46244627050](https://github.com/FlareZ123/bb6/actions/runs/46244627050). It proves the root's E/E/B continuation after the first ten regular transitions, proves the corresponding external-cylinder continuation, and establishes `root_not_in_external_residual_cylinder` for every natural lift parameter. The root and external residual parameters differ by (8^{13}p), with (p\equiv1\pmod3), while the external 108-step residual increments have a further factor (3^{95}). The printed transitive axiom profile is `[propext, Classical.choice, Quot.sound]`; no `sorryAx` or `native_decide`.
+- Consequently, the authentic blank root is source-certified through the section-31,777 near-shadow and its 13-macro E/E/B packet endpoint, and is excluded from this **specific external 108-step halting cylinder along that prefix**. This is not a global nonhalting theorem; it does not exclude later resets or other halting itineraries.
+- The later macro-14/15 detour to suffix `(01)^3 11` remains a raw-simulator decomposition. Its physical q4-to-(q,b)=(3,2) endpoint is independently source-certified by Agent36's `blank_sixth_reentry` (CI [42139587484](https://github.com/FlareZ123/bb6/actions/runs/42139587484)); do not cite the cancelled `BlankSixthQ4Rejoin` alternative.
+- The 82,605-state episode-20 cylinder screen below remains a finite arithmetic-model scan over DRegular sections and explicit reentry endpoints. It does not cover every primitive configuration inside exceptional packets and proves no all-time exclusion.
+- The additional later exclusion at the external checkpoint-2 suffix coincidence is still pending its own successful audit; do not treat it as accepted.
+- This does not establish the exact value of BB(6).
 ## Reproduction
 
 - `python3 root13_shadow_check.py`: root congruence and first-ten affine lift.
