@@ -207,6 +207,11 @@ jobs:
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCounterEntry.log "Raw140BMarkerCounterEntry.$t"
                 done
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean /tmp/nov26-axioms/
+                python tools/lean_compile_closure.py --workdir /tmp/raw140-bmarker-cover --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean im-results/agent10-nov26-cryptids/Raw140BMarkerHighComposition.lean 2>&1 | tee /tmp/nov26-axioms/Raw140BMarkerHighComposition.log
+                for t in high43_frontier high74_frontier high43_frontier6421 high43_frontier6405 high43_frontier64 high43_frontier6221 high74_frontier6421 high74_frontier6405 high74_frontier64 high74_frontier6221 high43_6421_to_bGeneral high43_6405_to_bGeneral high43_64_to_bGeneral high43_6221_to_bGeneral high74_6421_to_bGeneral high74_6405_to_bGeneral high74_64_to_bGeneral high74_6221_to_bGeneral high43_6421_to_depleted high43_6405_to_depleted high43_64_to_depleted high43_6221_to_depleted high74_6421_to_depleted high74_6405_to_depleted high74_64_to_depleted high74_6221_to_depleted; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerHighComposition.log "Raw140BMarkerHighComposition.$t"
+                done
+                cp im-results/agent10-nov26-cryptids/Raw140BMarkerHighComposition.lean /tmp/nov26-axioms/
               fi
               exit 0
             fi
