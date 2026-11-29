@@ -1,3 +1,12 @@
+## 2026-11-29T22:19Z checkpoint — Extra29 closure resume added
+
+- Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:19:57.890Z`.
+- Full-artifact retry `46316704490` reached the dependency checks but failed because `raw11-extra-parent-29` contains the 149-source `raw11-certified` closure, not a prebuilt `Agent5Raw11Extra29.olean`. Its existing tracked resume script `im-results/agent44-raw11-extra29/resume_checkpoint.py` verifies the pinned Lean 4.36.0-rc2 toolchain and compiles the missing 31 objects from that frozen source closure, with no discovery replay.
+- Added a pre-recovery step invoking that script on `/tmp/extra29` (commit `3c2c83bce3ec4a58fc6fbbbb4d11563e5fc05aaf`). Full-closure retry is queued as `46317159834`, with all parent/consumer run inputs: Extra29 `46231504879`, Extra29 consumer `46232449842`, Extra66 `46233332715`, Extra61/69 `46245234836`, Extra55/68/77/79 `46238541550`, Extra24/40/41/52 `46263168181`, base `46304956762`, and eight new accepted parents from `46305075648`.
+- The exact global connection is established: Raw11 route root equals Canonical40 raw ID 11, which survives into Canonical37. The accepted 299→124 child decomposition therefore advances one of the 37 global obligations. Eight more child Covers are source-accepted; 124→116 is not yet accepted. The proposed Canonical36 conditional bridge has been sent to Agent29.
+- Next: monitor `46317159834`. If it passes, report 116 residual child Covers and update docs; if it fails, do not claim that reduction. Preserve 299→124 as the accepted state. Complete the final memory checkpoint and release only after the measured 70-minute lease age.
+---
+
 ## 2026-11-29T22:15Z checkpoint — full Raw11 predecessor parent artifacts wired
 
 - Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:15:07.517Z`.
