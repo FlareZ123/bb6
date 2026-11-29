@@ -6,7 +6,7 @@ F344 is the one-hole partial machine
 1RB0RC_0LA0LC_1LD0RB_1LE---_1RF0LB_1RA0RF
 ```
 
-with only D1 undefined. Agent7's raw0 dossier contains five empirical canonical configurations at B with a blank scanned cell and a growing left tape. This directory develops a 4-cell block model to make a symbolic macro easier to state.
+with only D1 undefined. Its exact blank-tape path and the uniqueness of D1 as the sole undefined slot are source-accepted in `im-results/agent45-raw0-far/RootZeroFARPaths.lean` (Actions run [46209521640](https://github.com/FlareZ123/bb6/actions/runs/46209521640)). Agent7's raw0 dossier contains five empirical canonical configurations at B with a blank scanned cell and a growing left tape. This directory develops a 4-cell block model to make a symbolic macro easier to state.
 
 ## Correct block convention
 
