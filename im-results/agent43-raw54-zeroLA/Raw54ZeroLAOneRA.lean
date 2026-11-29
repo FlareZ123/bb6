@@ -302,6 +302,18 @@ theorem gapWord_rep2 (n : Nat) :
   | zero => rfl
   | succ n ih => simp [gapWord, rep, List.replicate_succ, ih, List.append_assoc]
 
+theorem gapWord_7_2_rep (n : Nat) (xs : List Nat) :
+    gapWord ([7,2] ++ List.replicate n 2 ++ xs) =
+      [z,z,z,z,z,z,z,o,o,z,z] ++ rep [z,z,o,o] n ++ gapWord xs := by
+  calc
+    gapWord ([7,2] ++ List.replicate n 2 ++ xs) =
+        gapWord [7,2] ++ gapWord (List.replicate n 2 ++ xs) := by
+          rw [gapWord_append]
+    _ = gapWord [7,2] ++ (gapWord (List.replicate n 2) ++ gapWord xs) := by
+          rw [gapWord_append]
+    _ = [z,z,z,z,z,z,z,o,o,z,z] ++ rep [z,z,o,o] n ++ gapWord xs := by
+          simp [gapWord, gapWord_rep2, List.append_assoc]
+
 theorem sweepL (v : V) (q : Fin 6) (lp rp I O : List Bool) (k : Nat)
     (one : ∀ L R, runO v k ⟨q,lp++I++L,rp++R⟩ =
       some ⟨q,lp++L,rp++O++R⟩)
@@ -362,7 +374,7 @@ theorem p_prefixA (n : Nat) :
 theorem p_prefixB (n : Nat) :
     runO .vb 14 (P (n+1)) = some (stageB n) := by
   simp [runO,step,move,p,FAR.fromCodes,P,cfg,gapWord,gapWord_append,
-    gapWord_rep2,stageB,List.replicate_succ,List.append_assoc]
+    gapWord_rep2,stageB,List.replicate_succ,List.append_assoc] <;> norm_num
 
 theorem p_blockA (L R : List Bool) :
     runO .va 4 ⟨2,L,[o,o,z,z,o,o]++R⟩ =
@@ -431,10 +443,10 @@ theorem c_blockB (L R : List Bool) :
 
 theorem c_baseA (R : List Bool) :
     runO .va 10 ⟨1,[o,o,o,o,o],[z,z,z,z,z,o,o]++R⟩ =
-      some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by rfl
+      some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by simp [runO,step,move,p,FAR.fromCodes]
 
 theorem c_baseB (R : List Bool) :
-    runO .vb 10 ⟨1,List.replicate 5 o,[z,z,z,z,z,o,o]++R⟩ =
+    runO .vb 10 ⟨1,[o,o,o,o,o],[z,z,z,z,z,o,o]++R⟩ =
       some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by rfl
 
 def cMid (n : Nat) : O :=
@@ -456,8 +468,7 @@ theorem c_to_i (v : V)
     simpa [C,leftC,cMid,rep_eq_flatten,gapWord_append,gapWord,List.append_assoc] using hs
   have hb := base (rep [z,z,o,o] n++gapWord (addFirst 4 (E (n+2))))
   have hb' : runO v 10 (cMid n) = some (I (n+1)) := by
-    simpa [cMid,I,cfg,gapWord_append,gapWord_rep2,rep,List.append_assoc,
-      List.replicate_succ] using hb
+    simpa [cMid,I,cfg,List.append_assoc,List.replicate_succ,gapWord_7_2_rep] using hb
   have h := joinO v (10*n) 10 (C (n+1)) (cMid n) (I (n+1)) hs' hb'
   have ht : 10*n+10 = 10*(n+1) := by omega
   rw [ht] at h
