@@ -12,6 +12,7 @@ on:
           - '1LF'
           - '1LB'
           - '1RC'
+          - '1RC-23125'
 
 permissions:
   contents: read
@@ -249,5 +250,77 @@ jobs:
         with:
           name: raw56-le1RC-partial-source-accepted
           path: /tmp/raw56-le1rc-closure/**
+          if-no-files-found: error
+          retention-days: 30
+
+  source_late23125:
+    if: ${{ github.event.inputs.target == '1RC-23125' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-root-frontier-source-accepted
+          path: /tmp/raw56-23125-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '45912699461'
+      - name: Reconstruct the exact packed trace shards
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          python im-results/agent1-raw56/le/prepare_le23125.py /tmp/raw56-23125-gen | tee /tmp/raw56-23125-prepare.log
+      - name: Kernel check all exact sweeps, trace shards and weighted bound
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/raw56-23125-closure --jobs 2 \
+            --precompiled-manifest /tmp/raw56-23125-base/a1-raw56-root-consumer/manifest.json \
+            --precompiled-dir /tmp/raw56-23125-base/a1-raw56-root-consumer \
+            --source-root /tmp/raw56-23125-gen \
+            --manifest /tmp/raw56-23125-closure/manifest.json \
+            --label raw56-le1rc-23125-exact \
+            --weighted-bound 1000000 \
+            --theorem BB6.Agent11Raw56.LE1RC23125.all_quotient \
+            --parent-table '1RB0RC_1RC---_0RD1RF_1LD1LE_1RC0LE_1RC1RA' \
+            --artifact-name raw56-le1rc-23125-source-accepted \
+            --provenance-input im-results/agent1-raw56/le/prepare_le23125.py \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEPackedZipper.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE23125Replay.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE23125Bound.lean \
+            im-results/agent1-raw56/le/Raw56LE23125Bound.lean 2>&1 | tee /tmp/raw56-23125-compile.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-23125-compile.log \
+            --require BB6.Agent11Raw56.Packed.pack_run \
+            --require BB6.Agent11Raw56.LE1RC23125.sweep \
+            --require BB6.Agent11Raw56.LE1RC23125.replay_packed \
+            --require BB6.Agent11Raw56.LE1RC23125.exactRun \
+            --require BB6.Agent11Raw56.LE1RC23125.bound \
+            --require BB6.Agent11Raw56.LE1RC23125.all_quotient \
+            --require BB6.Agent11Raw56.LE1RC23125.cover
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-23125-compile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le1rc-23125-progress
+          path: |
+            /tmp/raw56-23125-prepare.log
+            /tmp/raw56-23125-compile.log
+            /tmp/raw56-23125-closure/manifest.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1rc-23125-source-accepted
+          path: /tmp/raw56-23125-closure/**
           if-no-files-found: error
           retention-days: 30
