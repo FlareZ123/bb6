@@ -9,7 +9,7 @@ namespace BB6.Agent21Raw17Compose
 open BB6Coverage BB6.Agent46CanonicalCut BB6.Agent21ResidualExtension
 open BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf
 
-private def target : Move := ⟨true,false,4⟩
+def target : Move := ⟨true,false,4⟩
 
 /-- The only unresolved outer-cut branch is the F0=1LE child. -/
 theorem child_residuals_empty (mv : Move) (h : mv ≠ target) :
@@ -22,7 +22,7 @@ theorem child_residuals_empty (mv : Move) (h : mv ≠ target) :
 theorem frontier_first_move (e : List Move × PartialMachine)
     (he : e ∈ frontier) : e.1.head? = some target := by
   change e ∈ residuals parent 6 parentCut at he
-  simp only [residuals] at he
+  simp only [parentCut, residuals] at he
   obtain ⟨mv, hmv, he'⟩ := List.mem_flatMap.mp he
   obtain ⟨e', he'', heq⟩ := List.mem_map.mp he'
   by_contra h
@@ -41,7 +41,7 @@ theorem residual_compatible_inner (e : List Move × PartialMachine)
     compatible BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le.parent m := by
   have hfirst := frontier_first_move e he
   change e ∈ residuals parent 6 parentCut at he
-  simp only [residuals] at he
+  simp only [parentCut, residuals] at he
   obtain ⟨mv, hmv, he'⟩ := List.mem_flatMap.mp he
   obtain ⟨e', he'', heq⟩ := List.mem_map.mp he'
   have hmv_eq : mv = target := by simpa [heq] using hfirst
