@@ -228,7 +228,9 @@ theorem positive (n : Nat) : 0 < cost n := by
 
 theorem growth (n : Nat) :
     run0 p (cost n) (family n) = some (family (n+1)) := by
-  have h := cycle (8*4^n) (by omega)
+  have hp : 0 < 4^n := Nat.pow_pos (by decide)
+  have hk : 2 ≤ 8*4^n := by omega
+  have h := cycle (8*4^n) hk
   simpa [family, cost, Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm,
     Nat.mul_left_comm] using h
 
