@@ -1,0 +1,5 @@
+artifact_id=15286666702
+producer_run_id=46182525079
+artifact_name=canonical38-raw39-raw112-accepted-delta
+sha256=df741c9f0c859c493fa9c6d6a29d26d1307a134994cbd937b5621e6ff4683d55
+expires_at=2026-12-28T23:42:18Z
