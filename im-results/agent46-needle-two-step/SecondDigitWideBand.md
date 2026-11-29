@@ -1,10 +1,10 @@
 # Two-digit exclusion of the complete second-level wide band
 
-**Status:** paper-level arithmetic proof, not Lean accepted. It excludes every immediate-parent valuation in a larger interval than Agent 20's [wide-residue-cut theorem](../agent20-needle-coprime/SecondLevelWideResidueCut.md), including all exceptional residues and both odd/even ancestry types. Other valuation intervals, blank-root reachability and BB(6) remain open.
+**Status:** the arithmetic proof has been translated into `SecondDigitWideBandArithmetic.lean`, and its original-source lift is `SecondDigitWideBandSource.lean`; targeted Lean 4.36.0-rc2 CI is pending. Until that run passes, treat the formalization as unverified. It excludes every immediate-parent valuation in a larger interval than Agent 20's [wide-residue-cut theorem](../agent20-needle-coprime/SecondLevelWideResidueCut.md), including all exceptional residues and both odd/even ancestry types. Other valuation intervals, blank-root reachability and BB(6) remain open.
 
 ## Theorem
 
-Let \(r=110j+50,\ j\ge0\), \(n=3^{2r-1}\), \(d=1+\lfloor\log_2 n\rfloor\), \(a=(3n+5)/2\), \(A=2^a\), and \(P_r(A)=\sum_{i=0}^{2r-1}(-3)^iA^{2r-1-i}\). Let \(55y=8AP_r(A)+25\). If
+Let \(r=50\) or \(r\ge160\), \(n=3^{2r-1}\), \(d=1+\lfloor\log_2 n\rfloor\), \(a=(3n+5)/2\), \(A=2^a\), and \(P_r(A)=\sum_{i=0}^{2r-1}(-3)^iA^{2r-1-i}\). Let \(55y=8AP_r(A)+25\). If
 \[
 (2r-1)s\ge a,\qquad (2r-3)s\le2a-2d-16,
 \]
@@ -21,7 +21,7 @@ Dz=C2^{2rs-4}-3nS. \tag{1}
 \]
 Positivity follows from \(C>48n\) and \(S<u^{2r}\).
 
-Elementary bounds: \(s\ge16r,\ d\le4r-2,\ s<n/2,\ C<2^{d+8},\ C<2^{a-2}\). Indeed \(9^r\ge64r^2\) for \(r\ge3\) by induction, so \(a\ge32r^2\), and the lower band gives \(s\ge16r\). The bit-length bound follows from \(n<2^{4r-2}\). The upper band gives \(s<(3n+5)/(2r-3)\le(3n+5)/97<n/2\); hence \(C<220n<2^{d+8}\). Finally \(a>d+10\) by the first two bounds.
+Elementary bounds: \(s\ge16r,\ d\le4r-3,\ s<n/2,\ C<2^{d+8},\ C<2^{a-2}\). Indeed \(9^r\ge64r^2\) for \(r\ge3\) by induction, so \(a\ge32r^2\), and the lower band gives \(s\ge16r\). The bit-length bound follows from \(n<2^{4r-2}\). The upper band gives \(s<(3n+5)/(2r-3)\le(3n+5)/97<n/2\); hence \(C<220n<2^{d+8}\). Finally \(a>d+10\) by the first two bounds.
 
 ### Adaptive first digit
 
@@ -57,8 +57,8 @@ The right side has magnitude \(<3u/8\). The left side has magnitude \(<u/8\): \(
 
 ### Coefficient contradiction
 
-Because \(C=165n+5(22s-10)\), coprimality with 5 gives \(n/3\mid22s-10\). If \(j\ge1\), \(r\ge160\), hence \(0<22s-10<22(3n+5)/317<n/3\), impossible. If \(j=0\), \(r=50\), then \(0<22s-10<22(3n+5)/97<n\). Its only possible positive multiples of \(n/3\) are \(n/3\) and \(2n/3\). But \(n/3=3^{98}\equiv5\pmod{22}\) (since \(3^5\equiv1\)); those two multiples have residues 5 and 10, while \(22s-10\equiv12\). Contradiction.
+Because \(C=165n+5(22s-10)\), coprimality with 5 gives \(n/3\mid22s-10\). If \(r\ge160\), then \(0<22s-10<3n\cdot22/317<n/3\), impossible. If \(r=50\), then \(0<22s-10<3n\cdot22/97<n\). Its only possible positive multiples of \(n/3\) are \(n/3\) and \(2n/3\). But \(n/3=3^{98}\equiv5\pmod{22}\) (since \(3^5\equiv1\)); those two multiples have residues 5 and 10, while \(22s-10\equiv12\). Contradiction.
 
 ## Scope
 
-No finite prime enumeration or second-parent assumption is required. Every previous wide-band exception is excluded at the immediate-parent level. This is not a source-compiled theorem or a blank-root decision. Formalize the integer quotient, adaptive cut, and second-digit equality using the existing parent-equation bridge. The local container and Python failed with ClientError before executing; no Lean validation is claimed.
+No finite prime enumeration or second-parent assumption is required. Every previous wide-band exception is excluded at the immediate-parent level. The arithmetic file formalizes the integer quotient, adaptive cut, and second-digit equality; the source file lifts the result through the exact inverse of the pinned original high-level transition. This does not decide blank-root reachability or BB(6). Local Lean 4.36.0-rc2 has been bootstrapped; the repository-dependent kernel check is pending in the targeted CI workflow.
