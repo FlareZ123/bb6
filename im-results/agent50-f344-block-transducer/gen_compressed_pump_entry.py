@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Emit a kernel-checkable pump-entry proof from the compressed finite plan."""
-import argparse,json,tempfile
+import argparse,json
 from pathlib import Path
 from gen_anchor_gaps import bits,cfg,unpack,header,chain,write
 
@@ -54,15 +54,12 @@ def gaps(plan,roots,out):
     return intervals
 
 def macros(plan,out):
-    from gen_compressed_anchor import macro
-    intervals=[]
-    with tempfile.TemporaryDirectory() as td:
-        d=Path(td)
-        for i,r in enumerate(plan['macros']):
-            a,b=macro(i,r,d);old=f'AnchorMacro{i:03d}';new=f'PumpEntryMacro{i:03d}'
-            src=(d/(old+'.lean')).read_text();assert src.count(old)==2
-            (out/(new+'.lean')).write_text(src.replace(old,new))
-            intervals.append((r['start'],r['end'],new,new,a,b))
+    from gen_cropped_pump_macros import macro
+    intervals=[];spans=[]
+    for i,r in enumerate(plan["macros"]):
+        a,b,span,full=macro(i,r,out);nm=f'PumpEntryMacro{i:03d}'
+        intervals.append((r['start'],r['end'],nm,nm,a,b));spans.append((span,full))
+    print('active macro blocks',sum(s for s,f in spans),'of',sum(f for s,f in spans),'max',max((s for s,f in spans),default=0))
     return intervals
 
 def main():
@@ -74,10 +71,27 @@ def main():
     start,finish=unpack(p['start']),unpack(p['finish'])
     assert intervals[0][0]==0 and intervals[-1][1]==p['limit'] and intervals[0][4]==start and intervals[-1][5]==finish
     for x,y in zip(intervals,intervals[1:]):assert x[1]==y[0] and x[5]==y[4],(x[:4],y[:4])
-    names=list(dict.fromkeys(x[2] for x in intervals))
-    lines=header(names,NS)+[f'def compressedEntryInput : Z0 := {cfg(start)}',f'def compressedEntryOutput : Z0 := {cfg(finish)}',
-        'theorem compressed_pump_entry_raw : EqExec compressedEntryInput compressedEntryOutput :=',
-        '  '+chain([x[3]+'.reached' for x in intervals],'eqExec_compose'),'#print axioms compressed_pump_entry_raw']
+    # Explicitly typed, bounded joins avoid the expensive implicit endpoint
+    # unification of one giant nested term.
+    parts=[]
+    for i in range(0,len(intervals),16):
+        v=intervals[i:i+16];nm=f'PumpEntryJoin{i//16:03d}'
+        lines=header(list(dict.fromkeys(x[2] for x in v)),NS)
+        for k in range(len(v)):
+            if k==0:
+                lines.append(f'theorem {nm}_0 : EqExec {v[0][3]}.input {v[0][3]}.output := {v[0][3]}.reached')
+            else:
+                lines.append(f'theorem {nm}_{k} : EqExec {v[0][3]}.input {v[k][3]}.output := eqExec_compose {nm}_{k-1} {v[k][3]}.reached')
+        write(a.out,nm,NS,lines);parts.append((nm,f'{nm}_{len(v)-1}',v[0][3],v[-1][3]))
+    lines=header([x[0] for x in parts],NS)
+    for i,x in enumerate(parts):
+        if i==0:
+            lines.append(f'theorem compressedJoin0 : EqExec {x[2]}.input {x[3]}.output := {x[1]}')
+        else:
+            lines.append(f'theorem compressedJoin{i} : EqExec {parts[0][2]}.input {x[3]}.output := eqExec_compose compressedJoin{i-1} {x[1]}')
+    lines.extend([f'def compressedEntryInput : Z0 := {cfg(start)}',f'def compressedEntryOutput : Z0 := {cfg(finish)}',
+        f'theorem compressed_pump_entry_raw : EqExec compressedEntryInput compressedEntryOutput := compressedJoin{len(parts)-1}',
+        '#print axioms compressed_pump_entry_raw'])
     write(a.out,'CompressedPumpEntryRoot',NS,lines)
     from gen_phase_prefixes import generate
     _,goal,_,_,_=generate(0,3,30698655160586,3,True)
