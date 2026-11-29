@@ -206,6 +206,15 @@ corrections gives F_L(r)=3r/(1+r) and F_R(r)=(1−2r)/(1+r). The far and near
 strips are respectively the preimages r=1/14 and r=4/11 of the boundary
 r'=1/5. This is a structural reformulation, not an all-time invariant.
 
+A more direct branch-gap coordinate is g=M−5m and x=g/m (m>0). The exact
+cocycle gives g'=g−9m+β−4δ, m'=3m+δ on the left, and
+g'=−4g−9m+δ−4β, m'=g+3m+β on the right. Ignoring the explicit drain
+corrections, the induced maps are x'=(x−9)/3 and
+x'=(-4x−9)/(x+3). The far and near strips are x≈9 and x≈−9/4, the two
+inverse images of x'=0. This recasts all-time avoidance as a Diophantine
+lower bound on the integer root gap g, with the exact correction terms
+retained in RootRayGapCocycle.md.
+
 The exact global (U,V) cocycle and its finite moving-window boundary carries
 are recorded in Agent 1's
 [TwoCoordinate3AdicCocycle.md](../agent1-623-sync-only/TwoCoordinate3AdicCocycle.md),
