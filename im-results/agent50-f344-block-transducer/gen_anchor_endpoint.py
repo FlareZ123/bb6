@@ -97,10 +97,10 @@ theorem anchor_end_eq :
   · change WordEq ((word {WIDTH} anchorSummary.b.w).take anchorSummary.b.h).reverse
       (digit 6 ++ sixes 9 ++ false::anchorSuffix)
     rw [anchor_end_left]
-    exact word_symm (word_append_zeros _ {894-680})
+    exact word_symm (word_append_zeros _ {left_padding})
   · change WordEq (word {WIDTH} anchorSummary.b.w).drop anchorSummary.b.h []
     rw [anchor_end_right]
-    exact word_symm (word_append_zeros [] {WIDTH-894})
+    exact word_symm (word_append_zeros [] {right_padding})
 
 theorem anchor_entry :
     EqExec ⟨0,[],[]⟩ (ent B 6 (sixes 9 ++ false::anchorSuffix) []) :=
