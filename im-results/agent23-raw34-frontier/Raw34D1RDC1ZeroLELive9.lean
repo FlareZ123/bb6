@@ -114,5 +114,5 @@ theorem cover_from_live9 (B : Nat) (hB : 2374 ≤ B)
   · exact lift h400 BB6.Agent23Raw34D1RDC1ZeroLEE0Code23.cover
   · exact lift h400 BB6.Agent23Raw34D1RDC1ZeroLEE0Code24.cover
   · exact h 25 (by decide)
-#print axioms cover_from_live10
+#print axioms cover_from_live9
 end BB6.Agent23Raw34D1RDC1ZeroLELive9
