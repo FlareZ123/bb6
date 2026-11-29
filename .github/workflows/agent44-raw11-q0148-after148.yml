@@ -57,6 +57,17 @@ on:
         default: ''
         type: string
 
+      additional_extra_run:
+        description: Optional run publishing selected-root-accepted Extra artifacts for exact 136 successor
+        required: false
+        default: ''
+        type: string
+      additional_extra_ids:
+        description: JSON array of exact Extra IDs to consume from additional_extra_run
+        required: false
+        default: '[]'
+        type: string
+
 permissions:
   contents: read
   actions: read
@@ -688,6 +699,66 @@ jobs:
           done
           sha256sum "$extra_src" "$q_src" > /tmp/build/source-sha256.txt
           lean --version > /tmp/build/toolchain.txt
+
+      - name: Consume additional selected-root-accepted Extra parents
+        if: inputs.target == 'extra24-40-41-52-after140' && inputs.additional_extra_run != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.additional_extra_run }}
+          IDS: ${{ inputs.additional_extra_ids }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/additional-extra
+          python -c 'import json,os; a=json.loads(os.environ["IDS"]); assert isinstance(a,list) and a and all(type(x) is int and 0<=x<142 for x in a) and len(a)==len(set(a))'
+          gh api "repos/FlareZ123/bb6/actions/runs/$RUN_ID/artifacts" --paginate --jq '.artifacts[] | [.name,.id] | @tsv' > /tmp/additional-artifacts.tsv
+          for id in $(python -c 'import json,os; print(*json.loads(os.environ["IDS"]))'); do
+            artifact=$(awk -v n="raw11-extra-parent-$id" '$1==n { print $2 }' /tmp/additional-artifacts.tsv)
+            test -n "$artifact"
+            mkdir -p "/tmp/additional-extra/$id"
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/FlareZ123/bb6/actions/artifacts/$artifact/zip" -o "/tmp/additional-extra/$id.zip"
+            unzip -q "/tmp/additional-extra/$id.zip" -d "/tmp/additional-extra/$id"
+          done
+          src=/tmp/build/Raw11AdditionalAfter136.lean
+          python im-results/agent44-raw11-community-frontier/generate-additional-consumer.py /tmp/additional-extra "$IDS" "$RUN_ID" "$src"
+          export LEAN_PATH=/tmp/build
+          while IFS= read -r obj; do
+            dir="$(dirname "$obj")"
+            case ":$LEAN_PATH:" in *":$dir:"*) ;; *) LEAN_PATH="$LEAN_PATH:$dir" ;; esac
+          done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
+            /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-extra -type f -name '*.olean' | sort)
+          export LEAN_PATH
+          lean -j1 -o /tmp/build/Raw11AdditionalAfter136.olean "$src" | tee /tmp/build/additional-extra-consumer.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/build/additional-extra-consumer.log; then exit 1; fi
+          python - "$IDS" <<'PY'
+          import json,re,sys,pathlib
+          ids=json.loads(sys.argv[1])
+          prefix="BB6.Agent44Raw11AdditionalAfter136."
+          log=pathlib.Path("/tmp/build/additional-extra-consumer.log").read_text()
+          reports={}
+          for name,raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log,re.M):
+              assert name not in reports
+              reports[name]={x.strip() for x in raw.split(",") if x.strip()}
+          for name in re.findall(r"^'([^']+)' does not depend on any axioms",log,re.M):
+              assert name not in reports
+              reports[name]=set()
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for short in ["census","nodup","cover_from_remaining"]+[f"{kind}{i}" for i in ids for kind in ("match","member","cover")]:
+              assert prefix+short in reports,short
+              assert reports[prefix+short]<=allowed,short
+          assert reports[prefix+"cover_from_remaining"]==allowed
+          print("Exact retained roster and all source-connected Covers accepted",ids)
+          PY
+          sha256sum "$src" > /tmp/build/additional-source-sha256.txt
+          printf '%s\n' "$RUN_ID" "$IDS" > /tmp/build/additional-inputs.txt
+
+      - uses: actions/upload-artifact@v4
+        if: success() && inputs.target == 'extra24-40-41-52-after140' && inputs.additional_extra_run != ''
+        with:
+          name: agent44-raw11-additional-after136
+          path: /tmp/build
+          retention-days: 30
 
       - uses: actions/upload-artifact@v4
         if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra55-61-68-69-77-79-after-extra66' && inputs.target != 'q0148-q0151-after-six-parent' && inputs.target != 'extra24-40-41-52-after140' && inputs.target != 'extra24-40-41-52-q0148-q0151-after140'
