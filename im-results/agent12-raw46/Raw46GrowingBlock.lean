@@ -299,6 +299,13 @@ theorem safeE (m : Machine) (hm : compatible sourceTableE m) : WeightedBound 701
 theorem safeF (m : Machine) (hm : compatible sourceTableF m) : WeightedBound 7014 m :=
   weighted_never 7014 m (never (e:=5) (Or.inr rfl) m hm)
 
+/-- Joint source-cylinder verdict for the axiom audit. -/
+theorem both_safe :
+    (∀ m, compatible sourceTableE m → WeightedBound 7014 m) ∧
+    (∀ m, compatible sourceTableF m → WeightedBound 7014 m) :=
+  ⟨safeE, safeF⟩
+
+#print axioms both_safe
 #print axioms return_block
 #print axioms blank_returns
 #print axioms safeE
