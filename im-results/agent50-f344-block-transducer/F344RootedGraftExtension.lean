@@ -90,8 +90,6 @@ theorem expandOnlyWithClosures_residual_count {p : PartialMachine} (hp : RawRoot
       · cases hC : closedFor a <;> simp [h, hC, residuals]
     _ = _ := sumBranchCounts _ _ _ _
 
-/-- At step 3, C0 alternatives entering a closed blank-transition ray are
-    certified by finite ray witnesses; C0=0LA is the four-step lasso. -/
 /-- As with the one-child case, count the open siblings structurally and
     discharge the child count before any finite arithmetic is evaluated. -/
 theorem expandOnlyWithClosures_residual_count_add
@@ -115,6 +113,8 @@ theorem expandOnlyWithClosures_residual_count_add
   rw [expandOnlyWithClosures_residual_count, hChild, hSelected, hOther]
   omega
 
+/-- At step 3, C0 alternatives entering a closed blank-transition ray are
+    certified by finite ray witnesses; C0=0LA is the four-step lasso. -/
 def f344_c0_closedFor (actual : Move) :
     Option (WeightedTNFCertificate 7014 (stepAt f344_p1 3 actual) 6) :=
   if h : actual = f344_c0_loop_move then
@@ -344,7 +344,6 @@ theorem raw0F344ResidualsImproved_count (h : F344Never) :
         (RootedFrontier.closed f344_final_path (f344Certificate h)))).length = 163 :=
     f344FrontierImprovedFromLeaf_count _ hLeaf
   rw [raw0F344Graft_count, hFrontier]
-  omega
 
 /-- Every Raw0 completion remains within the weighted bound or one of the
     179 residual cylinders after the lasso and ray refinements. -/
