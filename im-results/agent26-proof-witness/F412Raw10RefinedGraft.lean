@@ -14,10 +14,10 @@ open BB6.Agent26F412F1Box BB6.Agent26F412TreeReduction
 
 abbrev RBox := Box Slot Transition
 
-/-- Add the 112 F412 partial-machine certificates to the *current* Agent49
+/-- Add the 111 F412 partial-machine certificates to the *current* Agent49
     Raw10 refined cut, rather than to the older Agent17 rectangle decomposition. -/
 def cutsWithF412 : List PartialMachine :=
-  BB6.Agent49Raw10RefinedCut.cuts ++ fShort112Tables
+  BB6.Agent49Raw10RefinedCut.cuts ++ fShort111Tables
 
 def refinedWithF412 : List RBox :=
   BB6.Agent49BoxBridge.remainder firstOneB0_1LC cutsWithF412
@@ -52,17 +52,15 @@ theorem acceptedWith6_bounds (B : Nat) (hB : 10008 ≤ B) :
         (BB6.Agent49Raw10RefinedCut.accepted_bounds B (by omega))))
 
 /-- Conditional Cover of the actual Agent49 Raw10 B0=1LC parent, with the
-    F412 112-table certificate family subtracted before residual rectangles
+    F412 111-table certificate family subtracted before residual rectangles
     are enumerated. The only remaining obligations are hLeaf and hOpen. -/
 def parentCoverWithF412 (B : Nat) (hB : 10008 ≤ B)
-    (hLeaf : ∀ m : Machine,
-      compatible BB6.Agent26F412TreeReduction.fOpenLeaf m → WeightedBound B m)
     (hOpen : ∀ r ∈ openBoxesWithF412, ∀ m : Machine,
       Fits r m → WeightedBound B m) :
     Cover (WeightedBound B) firstOneB0_1LC := by
   apply BB6.Agent49BoxBridge.coverFromRemainder B firstOneB0_1LC cutsWithF412
   · intro q hq m hm
-    change q ∈ BB6.Agent49Raw10RefinedCut.cuts ++ fShort112Tables at hq
+    change q ∈ BB6.Agent49Raw10RefinedCut.cuts ++ fShort111Tables at hq
     rcases List.mem_append.mp hq with hbase | hF412
     · change q ∈ sideTables ++
         [held, BB6.Agent13Raw10FixedLeaves.cycleTable,
@@ -77,7 +75,7 @@ def parentCoverWithF412 (B : Nat) (hB : 10008 ≤ B)
         · exact (BB6.Agent13Raw10FixedLeaves.cycle_cover B).sound m hm
         · exact liftBound (by omega : 8 ≤ B) m
             (BB6.Agent13Raw10FixedLeaves.halt_cover.sound m hm)
-    · exact fShort112Tables_sound B hB hLeaf q hF412 m hm
+    · exact fShort111Tables_sound B hB q hF412 m hm
   · intro r hr m hm
     change ∀ r ∈ refinedWithF412, ∀ m : Machine,
       Fits r m → WeightedBound B m
@@ -102,6 +100,13 @@ def openVolumeBaseline : Nat :=
 def openVolumeWithF412 : Nat :=
   (openBoxesWithF412.map boxVolume).sum
 
+#eval BB6.RectCover.covered slots BB6.Agent49Raw10RefinedBox6.acceptedWith6
+  (BB6.Agent49BoxBridge.cubeOf BB6.Agent26F412TreeReduction.fOpenLeaf)
+#eval BB6.RectCover.covered slots
+  (BB6.Agent49Raw10RefinedCut.openBoxes BB6.Agent49Raw10RefinedBox6.acceptedWith6)
+  (BB6.Agent49BoxBridge.cubeOf BB6.Agent26F412TreeReduction.fOpenLeaf)
+#eval BB6.RectCover.covered slots openBoxesWithF412
+  (BB6.Agent49BoxBridge.cubeOf BB6.Agent26F412TreeReduction.fOpenLeaf)
 #eval (BB6.Agent49Raw10RefinedCut.openBoxes
   BB6.Agent49Raw10RefinedBox6.acceptedWith6).length
 #eval openBoxesWithF412.length
