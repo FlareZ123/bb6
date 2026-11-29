@@ -85,7 +85,6 @@ jobs:
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw10-box28-saved-banks'
       && inputs.target != 'weighted-tnf-raw10-box33-accepted-partial'
-      && inputs.target != 'weighted-tnf-raw10-box33-d17v22-cycle-audit'
       && inputs.target != 'weighted-tnf-raw10-box28-d16-recover'
       && inputs.target != 'weighted-tnf-raw10-box28-d14-link'
       && inputs.target != 'weighted-tnf-raw10-family6-sharded'
@@ -9050,41 +9049,4 @@ jobs:
             /tmp/raw10-box33-d0-accepted-partial
             im-results/agent13-raw10-box33/Box33D0AcceptedPartial.lean
             im-results/agent13-raw10-box33/compile_accepted_partial.py
-          if-no-files-found: error
-
-  box33_d17v22_cycle_audit:
-    if: inputs.target == 'weighted-tnf-raw10-box33-d17v22-cycle-audit'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Lean 4.36.0-rc2
-        run: |
-          set -euo pipefail
-          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Reconstruct hash-pinned Agent13 coverage sources
-        run: python im-results/agent13-coverage/unpack.py
-      - name: Compile and audit D17V22 record 13 translated-cycle theorem
-        run: |
-          set -euo pipefail
-          work=/tmp/raw10-box33-d17v22-cycle
-          python tools/lean_compile_closure.py \
-            --workdir "$work" \
-            --jobs 4 \
-            --manifest "$work/manifest.json" \
-            --theorem BB6.Agent13.Box33D17V22Cycle.compatible_never \
-            --label "D17V22 record 13 translated-cycle nonhalting" \
-            --artifact-name raw10-box33-d17v22-cycle \
-            --provenance-input im-results/agent13-raw10-box33/Box33D17V22Cycle.lean \
-            im-results/agent13-raw10-box33/Box33D17V22Cycle.lean | tee "$work.log"
-          python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent13.Box33D17V22Cycle.compatible_never"
-      - name: Upload source-accepted D17V22 record 13 proof
-        uses: actions/upload-artifact@v4
-        with:
-          name: raw10-box33-d17v22-cycle
-          path: |
-            /tmp/raw10-box33-d17v22-cycle
-            im-results/agent13-raw10-box33/Box33D17V22Cycle.lean
           if-no-files-found: error
