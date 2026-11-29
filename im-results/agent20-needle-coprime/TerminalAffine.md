@@ -47,3 +47,19 @@ Next: exploit the coefficient-size dependence and normalized correction to contr
 ## Scanner completeness note
 
 The current `terminal-sparse-scan.cpp` computes its ordinary cutoff using only the kernel-checked condition $m < H+2\lfloor n/m\rfloor+2$ from `two_term_cancellation`. The $8/5$ estimate remains only inside the per-candidate two-term rotation rejection, where it is a sufficient size bound and cannot shrink the enumerated range. An earlier scanner revision intersected the $8/5$ estimate into the global cutoff without a matching source theorem; its terminal scan was cancelled and must not be cited. The corrected fixed-terminal scan uses the conservative cutoff and separately checks the unique large cancellation exception.
+
+## Sharper kernel-checked bit-budget cutoff
+
+[TerminalRationalCutoff.lean](TerminalRationalCutoff.lean) is a standalone Lean 4.36.0-rc2 arithmetic module. With odd C, |C|<2^H, m>0, H>0, write k=floor(n/m). If 3^(k+1)≤2^B and H+B≤m, divisibility by 2^m+3 forces n mod m=0 and C=-(-3)^k. Indeed 3^k≤2^(B-1); split t=n mod m at H. For t≤H the two original reduced terms each have magnitude at most 2^(m-1) (the C term strictly less); for t>H rotate by m-t, where the same bounds hold and the sum is odd. Divisibility forces zero, then parity forces the exact cancellation in the first case.
+
+Since 3^5<2^8, the checked lemma three_pow_bound proves 3^k≤2^ceil(8k/5) for all k. Consequently every legal parent at every affine node satisfies either
+
+    m < H + ceil(8(floor(n/m)+1)/5)
+
+or the unchanged exact cancellation equation. The ordinary branch implies
+
+    5m² < (5H+8)m + 8n.
+
+This reduces the leading ordinary-candidate cutoff from sqrt(2n) to sqrt(8n/5), about 10.56% fewer indices when H=o(sqrt(n)). At the r=13 terminal with H=46 the cutoff would be 7,271,255 rather than 8,129,507. The new result is a source-equation theorem (parent_rational_cutoff), with all five exported audit targets locally compiling under Lean 4.36.0-rc2 and standard axioms only. Exact source Git blob 95051af4616cbd2dc1a47096c2d566e817d3f793, SHA256 f8ac22d1e2b01ad4c0c3e32d6d1a5285998f3096f0f412c9f72d2ad92c5b257e. A new original-machine import adapter is still pending; the completed r=13 exclusion uses the already accepted conservative cutoff instead.
+
+The [complete r=13 terminal inverse tree](R13ScanStatus.md) has three vertices, none equal to blank. The finite scan excludes that single power, not all K.
