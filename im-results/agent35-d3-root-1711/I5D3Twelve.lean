@@ -36,61 +36,18 @@ private theorem reg12_obs :
 /-- Rank-decreasing packet normalizer: its 6 literal B/E source events
     stop at A(q=2,p=7), not at the exceptional E,p=2 reset. -/
 def c12 : BB6.Agent31PacketRank.Packet := ⟨64*t12+33,2,13⟩
-def normalizeFuel : Nat → BB6.Agent31PacketRank.Packet →
-    Nat × BB6.Agent31PacketRank.Packet
-  | 0, c => (0, c)
-  | n+1, c =>
-      match BB6.Agent31PacketRank.advance c with
-      | none => (0, c)
-      | some d =>
-          let (m, endpoint) := normalizeFuel n d
-          (m+1, endpoint)
-
-/-- Structural fuel computes the well-founded packet normalizer. -/
-theorem normalizeFuel_correct :
-    ∀ n c, BB6.Agent31PacketRank.rank c ≤ n →
-      normalizeFuel n c = BB6.Agent31PacketRank.normalizeWithCount c := by
-  intro n
-  induction n with
-  | zero =>
-      intro c hc
-      cases hA : BB6.Agent31PacketRank.advance c with
-      | none =>
-          simp only [normalizeFuel]
-          rw [BB6.Agent31PacketRank.normalizeWithCount]
-          cases hA
-          rfl
-      | some d =>
-          have hr := BB6.Agent31PacketRank.advance_rank hA
-          omega
-  | succ n ih =>
-      intro c hc
-      cases hA : BB6.Agent31PacketRank.advance c with
-      | none =>
-          simp only [normalizeFuel]
-          rw [BB6.Agent31PacketRank.normalizeWithCount]
-          cases hA
-          rfl
-      | some d =>
-          have hr := BB6.Agent31PacketRank.advance_rank hA
-          have hd : BB6.Agent31PacketRank.rank d ≤ n := by omega
-          have hsub := ih d hd
-          simp only [normalizeFuel]
-          rw [BB6.Agent31PacketRank.normalizeWithCount]
-          cases hA
-          rw [hsub]
-          rfl
-
+/-- Use the well-founded packet normalizer directly on this concrete
+    six-step packet.  The generic fuel correspondence is unnecessary here;
+    the concrete normalizer is computationally reducible. -/
 def d12 : BB6.Agent31PacketRank.Packet :=
-  (normalizeFuel (BB6.Agent31PacketRank.rank c12) c12).2
+  (BB6.Agent31PacketRank.normalizeWithCount c12).2
+
 def k12 : Nat := (d12.a-3)/3
 def s12 : DRegular.L := ⟨8*k12+49,0,0⟩
 
 theorem d12_eq_normalized :
     d12 = (BB6.Agent31PacketRank.normalizeWithCount c12).2 := by
-  have h := normalizeFuel_correct (BB6.Agent31PacketRank.rank c12)
-    c12 (Nat.le_refl _)
-  simpa [d12] using congrArg Prod.snd h
+  rfl
 
 theorem normalized_terminal12 :
     d12.a = 3*k12+3 ∧ d12.q=2 ∧ d12.p=7 := by decide
