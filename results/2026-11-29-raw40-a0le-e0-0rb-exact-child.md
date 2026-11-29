@@ -30,6 +30,7 @@ The frozen child recipe enumerates 2,655 distinct open canonical leaves. Its exa
 The recipe checks the open-set, tree, FAR-assignment, bank, and final recipe SHA-256 values, and asserts that these assignments partition every leaf ID exactly once. The relevant frozen hashes are:
 - open set: `9c50a31f3796b93ad6032d0340783b02d6b5ca7515dc372b07443bc8db91d296`;
 - tree: `da71262b2c3814d8b9749165026f1ca112d488a2fc9357b2004c037680661b51`;
+- bank: `bb66068437cd60faf2c7988cc14171a35a2cbc898885c531178544f11a089ec0`;
 - FAR assignment: `565a2f6ceeec50e0e1e3500473b123dc3052d51313fc6a8bebc5925a97d24df3`;
 - recipe: `44c5df99da646042c938a40fc0cf853bc4aebdec7e5c55f56e0171a7428385a8`.
 
