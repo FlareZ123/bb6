@@ -1,3 +1,12 @@
+# Follow-up correction — 2026-11-29 18:56 UTC (targeted recovery configuration fixed)
+
+- The first targeted run **46297762752** was cancelled after two jobs exposed a configuration mistake: I had added the nine non-oversized missing roots to `split_roots`, causing `split_frozen.py` to raise `ValueError('no oversized tree found')`. These roots should be compiled directly, not split. The run was cancelled; do not include it in recovery_runs.
+- Corrected run **46297978038** was dispatched at 18:55:48 with the **original 18 oversized split roots unchanged**, `root_filter` equal to the ten missing root module names listed above, and `indices=[2,11,18,19,26,27,38,44,51,53]` (the actual original shard IDs). Thus the ten ordinary roots are selected from their frozen shard assignments and compiled without asking the splitter to split them. `compile_timeout=600`, batch size 1, core 46164620344, prepared artifact `raw11-q0-prepared-151-B59642-R0`, proof revision 6f2b8f..., split revision d37a5f..., no prior recovery union.
+- **The next exact join must retain the original 18-entry `split_roots` list**, not 27. Add run 46297978038 to the existing recovery_runs list. The previous run46295573849 failed only the root-coverage gate after preflight/merge; it should not be included as a recovery run. The current workflow also prints compact selection diagnostics and uploads a small `raw11-q0-join-diagnostics-151` artifact on failure.
+- The ten missing roots from the failed join are not evidence of a conflict: the manifest-first preflight passed. They are ten distinct modules in the frozen 64-shard root roster that were not in the union; the targeted run now compiles exactly those roots. The 13 earlier split-root recovery artifacts remain useful and should stay in the join set.
+
+---
+
 # Correction/update — 2026-11-29 18:53 UTC (first join exposed 10 further roots)
 
 - The first exact join **46295573849** completed the manifest-first preflight and merged the available objects, but failed the final 64-shard root-coverage gate. This was not an identity conflict: the preflight passed, the union had 2,699 modules, and the gate found exactly ten root modules still absent from the union. The earlier "13/13 recovery roots accounted for" statement referred only to the 13-root split-recovery set, not the entire frozen 64-shard root roster.
