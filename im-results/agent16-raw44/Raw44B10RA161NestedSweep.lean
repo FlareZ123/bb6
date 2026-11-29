@@ -153,9 +153,10 @@ theorem finish (k : Nat) :
     congrArg (fun xs => [false]++xs) (alt p)
   rw [ha] at h3
   have H := join0 (join0 h1 h2) h3
-  unfold mid stage
-  simp only [rep,List.append_nil,hr]
-  rw [show 4*k+15=2+2*p+9 by dsimp [p]; omega]
+  have h0 : mid k 0 = ⟨4,[],rep [false,true] p++[false]⟩ := by
+    unfold mid
+    rw [show rep [true,true] 0 = [] by rfl,List.append_nil,hr]
+  rw [h0,show 4*k+15=2+2*p+9 by dsimp [p]; omega]
   rw [show 2*k+3=p+1 by dsimp [p]; omega]
   exact H
 
