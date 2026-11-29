@@ -14,11 +14,15 @@ on:
         description: Compile rank-gap order theorems against both exact inverse systems
         type: boolean
         default: false
+      rank_barrier_repair_only:
+        description: Compile counterexample, strengthened crossing and adaptive chain
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ !inputs.finite_power_only && !inputs.q0_complexity_only && !inputs.rank_gap_order_only }}
+    if: ${{ !inputs.finite_power_only && !inputs.q0_complexity_only && !inputs.rank_gap_order_only && !inputs.rank_barrier_repair_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -155,3 +159,41 @@ jobs:
           done
           ! grep -q 'sorryAx' /tmp/agent22-rank-gap-order-axioms.log
           ! grep -q 'native_decide' /tmp/agent22-rank-gap-order-axioms.log
+
+  rank_barrier_repair:
+    if: ${{ inputs.rank_barrier_repair_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_PATH: im-results/agent1-429-q0-23-7:im-results/agent22-429-signed-drift
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile source-connected counterexample and barrier repair
+        run: |
+          set -euo pipefail
+          q=im-results/agent1-429-q0-23-7
+          p=im-results/agent22-429-signed-drift
+          for name in Q0MacroCore Q0RankBarrier Q0DoubleBarrier Q0FastBarrier; do
+            lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$q/$name.olean" "$q/$name.lean"
+          done
+          for name in Q0BarrierCounterFamily StreamingCone Q0StreamingCone Q0PlusCore Q0PlusBarrier Q0AdaptiveChain Q0AdaptiveChainSource RankGapOrder; do
+            echo "::group::Lean $name"
+            lean -DmaxRecDepth=30000 -DmaxHeartbeats=8000000 -o "$p/$name.olean" "$p/$name.lean" 2>&1 | tee -a /tmp/agent22-rank-barrier-axioms.log
+            echo "::endgroup::"
+          done
+          ! grep -q 'sorryAx' /tmp/agent22-rank-barrier-axioms.log
+          ! grep -q 'native_decide' /tmp/agent22-rank-barrier-axioms.log
+      - name: Replay the exact exceptional scale and its stronger repair
+        run: |
+          set -euo pipefail
+          p=im-results/agent22-429-signed-drift
+          g++ -std=c++20 -O3 "$p/q0_paired_search.cpp" -o /tmp/q0_paired_search
+          /tmp/q0_paired_search 23 117 117 --all | tee /tmp/q0-short.log
+          test "$(grep -c '^CROSSING' /tmp/q0-short.log)" -eq 2
+          /tmp/q0_paired_search 23 117 117 --plus --all | tee /tmp/q0-plus.log
+          ! grep -q '^CROSSING' /tmp/q0-plus.log
