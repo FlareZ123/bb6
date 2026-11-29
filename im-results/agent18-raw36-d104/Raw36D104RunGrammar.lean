@@ -39,9 +39,9 @@ def epoch (k : Nat) : Z0 :=
 
 def start : Z0 := ⟨0, [], []⟩
 
-theorem epoch_entry : run0 table 542 start = some (epoch 0) := by decide
-theorem epoch_step_zero : run0 table 778 (epoch 0) = some (epoch 1) := by decide
-theorem epoch_step_one : run0 table 2634 (epoch 1) = some (epoch 2) := by decide
+theorem epoch_entry : run0 table 542 start = some (epoch 0) := by rfl
+theorem epoch_step_zero : run0 table 778 (epoch 0) = some (epoch 1) := by rfl
+theorem epoch_step_one : run0 table 2634 (epoch 1) = some (epoch 2) := by rfl
 
 /-
 The D104 trajectory has two exact six-cell gliders on the period-6 runway.
