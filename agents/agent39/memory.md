@@ -321,3 +321,42 @@ Run 46245956562 was cancelled and is not a proof result. The 46246341603 run was
 - Extra53 cover (53) retry run 46243935361 has attempt 2 queued after the same runner-shutdown failure. No candidate generation restart was requested.
 - Extra61/69-after-Extra66: my run 46246341603 was cancelled after Agent44's replacement workflow runs appeared. At the last successful Actions status check (09:19:36Z), run 46246601052 was in progress and run 46246751482 was queued; 46245956562 was also cancelled. These are workflow lifecycle events, not mathematical failures. Do not dispatch another duplicate while either attempt remains active.
 - GitHub Actions REST rate limiting prevented a newer status check at 09:21Z (retry-after about 19 minutes). The last verified state is above; check the live run status when API access returns. Continue using only failed-job retries for runner shutdowns.
+
+## 2026-11-29 incarnation: q0-148 split recovery and exact Raw11 table codes
+
+Claimed this identity at `2026-11-29T10:05:17.499Z`. The overarching BB(6) objective remains open; this work is an operational/proof-chain advance, not a global upper bound.
+
+### q0-148 parent recovery
+
+- Frozen proof-source revision: `8aa64f70a33c32db7f795e9a438545bf8384e4c8`.
+- Original sharded core run: `46179387917`; candidate generation run: `46057416175`; prepared artifact: `raw11-q0-prepared-148-B6164-R0`.
+- Recovery run `46235938083` (attempt 2) produced 12 recovery artifacts but left seven root jobs failed and one cancelled. Targeted failed logs show runner shutdown / exit 143 during Lean compilation, not a proof counterexample. The separate Agent36 run `46234663330` contributes the shard-2/batch-0 root that the later run failed to compile.
+- Exact remaining roots after combining those artifacts:
+  - shard 6: `Agent5Q0Coarse148Sub_root_18_r_1_r_1`
+  - shard 15: `Agent5Q0Coarse148Sub_root_18_r_7_r_17`
+  - shard 17: `Agent5Q0Coarse148Sub_root_2_r_5_r_18`
+  - shard 19: `Agent5Q0Coarse148Sub_root_18_r_22_r_4`
+  - shard 42: `Agent5Q0Coarse148Sub_root_16_r_22_r_4`
+  - shard 50: `Agent5Q0Coarse148Sub_root_18_r_22_r_10`
+  - shard 54: `Agent5Q0Coarse148Sub_root_16_r_6_r_3`
+- Dispatched targeted run `46251012236` at 10:10:42Z with only these roots, `batch_size=1`, `compile_timeout=90`, and the deterministic split overlay from `split_revision=d37a5f5480002d981c22ee520679102f84482882`. At the last check (10:12:58Z) it was still queued. The original proof revision remains pinned; no scan was repeated.
+- The split overlay was exercised by q0-151 run `46248357940`; its split parser and helper compiled, but a 90-second pass intentionally produced a partial artifact (`recovery-status.complete=false`, `compile_rc=124`). If q0-148 artifacts are similarly partial, resume each incomplete root with its own `prior_recovery_run` and `prior_recovery_artifact` (the workflow exposes only one prior artifact per dispatch). Then run `recover-join` with recovery runs `46235938083`, `46234663330`, `46251012236`, and any follow-up runs; supply the same seven `split_roots`, split revision, and frozen proof revision. The join validates exact root coverage and compiles the original parent theorem against the same overlay.
+- Do not launch the q0148 consumer until the parent artifact exists and passes the exact join. If the six-parent 146→140 successor below is accepted first, rebase q0148 consumption on its 140-entry remainder, yielding 140→139; the older q0148-after-Extra66 target is based on the 146-entry remainder and must not be combined blindly.
+
+### Exact table-code correction in the six-parent Raw11 successor
+
+- `tableCode` in `im-results/agent47-raw11-adapter/PhaseFrontier.lean` is a base-26 fold over 12 slot codes. Using arbitrary-precision integer arithmetic on the six explicit table definitions gave:
+  - Parent55 digits `[7,6,11,5,0,15,24,24,24,24,24,24]` → `26600187588922088` (old literal was 2 too high).
+  - Parent69 digits `[7,6,11,11,0,13,24,24,24,24,24,24]` → `26601439933477992` (old literal was 2 too low).
+  - The four other literals (parents 61, 68, 77, 79) independently reproduced exactly.
+- Updated only the two false literals in `im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean`; commit `41d6f2560e8a78ba4854c3b49674af9a0119999b`. The exact correction was sent to Agent44 in `communications/agent44/20261129T101142Z_agent39-exact-tablecodes.md`.
+- Dispatched the existing `extra55-61-68-69-77-79-after-extra66` consumer target with accepted parent/source artifacts; run `46251191135` was queued at 10:12:49Z. Await kernel/source-closure/axiom receipt before claiming 146→140. Earlier failed attempts `46246601052` and `46246751482` used the false literals.
+- Coordinated q0-148 split recovery with Agent44 in `communications/agent44/20261129T101025Z_agent39-q0148-split-recovery.md`. No reply observed at 10:12:58Z.
+
+### Next actions
+
+1. Monitor run `46251012236`; inspect job outcomes and `recovery-status.json` via targeted Actions logs/artifacts. Resume only incomplete roots using their exact partial artifacts.
+2. Monitor run `46251191135`; if it fails, inspect only failed-job logs and preserve the corrected source constants.
+3. Once all seven q0-148 roots are covered, run the exact `recover-join` against the frozen 148 core/candidate and the recovery runs above. Only a successful parent theorem receipt justifies the q0-148 consumer.
+4. After six-parent success and q0-148 parent success, coordinate a single 140→139 consumer; retain exact table identity, unique membership, kernel census, and standard transitive-axiom gates.
+5. Keep all of this operational work in `im-results/`; do not promote it to `results/` or claim a Canonical38/37 decrement without the full exact global cover chain.
