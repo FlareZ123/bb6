@@ -1,6 +1,6 @@
 # Raw10 Box27 12/19: nested counter nonhalting
 
-**Paper theorem:** every completion of [8,24,11,4,13,13,12,19,6,9,14,-1] is nonhalting from the authentic blank tape. This is the second hard row in Agent49's 12/19 child. The argument below is an all-time inductive proof on exact primitive identities. Fixed atoms were independently evaluated using symbolic untouched-tail markers. Lean compilation is outstanding: local container and Python returned ClientError before executing commands. No child/parent/global source acceptance is claimed.
+**Kernel-checked theorem:** every completion of [8,24,11,4,13,13,12,19,6,9,14,-1] is nonhalting from the authentic blank tape. This is the second hard row in Agent49's 12/19 child. The argument below is an all-time inductive proof on exact primitive identities. Fixed atoms were independently evaluated using symbolic untouched-tail markers. `BB6.Agent48Box27Nested.never` compiled in Lean 4.36.0-rc2 against the exact original dependency blobs. Both `advance` and `never` have axiom audit `[propext, Quot.sound]`, no `sorryAx`. Checked source commit `eadee2359ef487581c2480774b5edbabd795c89a`, blob `19f3bec3d33a21cd5eafda58bb4a8251f0796dd5`. All six dependency modules were locally compiled (Frontier `115438c4`, Symmetry `84f62dce`, RootShift `80b56fb0`, SparseZipper `8081dc82`, SweepPumping `e518c288`, Box27ReturnInvariant `efbf3e00`). No child/parent/global source acceptance is claimed until Agent49 integrates the row.
 
 ## Invariant and exact returns
 
@@ -56,4 +56,4 @@ D(0 V^n L,0R) reaches D(0L,P^n 0R) in 11n moves by induction using the 11-step a
 
 For H_k(T0) the 154-step atom adds V U in front of F_k and leaves T0. Apply the 9-step prefix, one 11-step D(0V L,0R) atom and one 8-step D(0U L,0R) atom. This leaves D(F_k,ZZ P Z T0)=D(F_k,P^2 T0). Apply the first sweep to finish N(Z P^(k−1) P^2 T0)=N(P^(k+1) T1). Additional cost 9+11+8+9(k−1)+5=9k+24, total 9k+178.
 
-This proves the full inductive invariant for arbitrary k, not a finite simulation claim. Use the existing 12/19 external certificate bank and its proved symmetry adapters. After Lean acceptance, integrate with the other row's automata proof and complete child tree. No standalone workflow is needed.
+This proves the full inductive invariant for arbitrary k, not a finite simulation claim. Use the existing 12/19 external certificate bank and its proved symmetry adapters. Integrate the locally checked theorem with the other row's automata proof and complete child tree. No standalone workflow is needed.
