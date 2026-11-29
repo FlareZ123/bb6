@@ -286,8 +286,8 @@
     "auto_certify_open": {
       "branch": "1LA",
       "max_certified": 1,
-      "max_attempts": 100,
-      "node_budget": 10000
+      "max_attempts": 20,
+      "node_budget": 5000
     }
   },
   "raw19_0lb": {
