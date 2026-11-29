@@ -10,9 +10,10 @@ import sys
 
 DEFAULT_TABLE = '1RB0RD_1LC1LB_0LE1RA_0LC0RA_1LF1LD_1RD---'
 
-def generate(table, out, width=3, cap=2, mod=4, runs=2, flip=False, name="HeldBlock", minimize_left=False, sparse=False, offset=0, left_mode='runs', data_only=False):
+def generate(table, out, width=3, cap=2, mod=4, runs=2, flip=False, name="HeldBlock", minimize_left=False, sparse=False, offset=0, left_mode='runs', data_only=False, seed_steps=0):
     assert left_mode in ('runs','suffix')
     assert 0 <= offset < width
+    assert seed_steps >= 0 and (not seed_steps or (offset == 0 and not sparse)), 'seeded proof uses packed aligned blocks'
     assert offset == 0 or (width == 4 and not sparse and not flip), "offset proof backend currently supports unreflected width four"
     alphabet=2**width
     suffix="" if width==3 else str(width)
@@ -69,7 +70,38 @@ def generate(table, out, width=3, cap=2, mod=4, runs=2, flip=False, name="HeldBl
         for q,w,v in pending[j]: applyleft(l,a,q,w,v)
         return j
     push(0,0); add(0,0,0)
-    if offset == 0:
+    if seed_steps:
+        # Exact finite block walk from blank; the emitted Lean source
+        # independently checks this prefix and its endpoint.
+        sq,sd,sl,sr=0,True,[],[]
+        sn,sk=0,0
+        while sk <= seed_steps:
+            a=sr[0] if sr else 0
+            h=0 if sd else width-1
+            seen=set()
+            while 0 <= h < width:
+                key=sq,h,a
+                assert key not in seen, "seed prefix block cycle"
+                seen.add(key)
+                mv=moves[2*sq+(a>>h&1)]
+                assert mv is not None, "seed prefix queries undefined row"
+                w,sd,sq=mv
+                a=(a&~(1<<h))|(w<<h)
+                h+=1 if sd else -1
+                sk+=1
+            sn+=1
+            if sd:
+                sl=[a]+sl; sr=sr[1:]
+            else:
+                sr=[sl[0] if sl else 0,a]+sr[1:]; sl=sl[1:]
+        l=0
+        for a in reversed(sl): l=push(l,a)
+        v=0
+        for j,a in reversed(list(enumerate(sr))):
+            u=node(('seed',j)); add(u,a,v); v=u
+        copy(ctrl(l,sq,sd),v)
+        seed_entry=(sn,sk,sq,sd,sl,sr)
+    elif offset == 0:
         copy(ctrl(0,0,True),0)
     else:
         q,h,a,steps = 0,offset,0,0
@@ -157,7 +189,7 @@ def generate(table, out, width=3, cap=2, mod=4, runs=2, flip=False, name="HeldBl
     pred = defaultdict(list)
     for (l,a),j in sorted(delta.items()): pred[j].append((l,a))
     assert delta[0,0] == 0
-    if offset == 0: assert ctr[0,0,1] in z2
+    if offset == 0 and not seed_steps: assert ctr[0,0,1] in z2
     zeroNext = [min(r2[s,0]&z2) if s in z2 else dead for s in range(C)]
     checkcount = 0
     for l in range(D):
@@ -249,6 +281,9 @@ namespace BB6BlockFAR.Held
 
 theorem base_ok : cert.baseCheck = true := by decide +kernel
 '''
+    if seed_steps:
+        s = s.replace("import RangeCheck\n", "import RangeCheck\nimport SeededBlockFAR"+suffix+"\n")
+        s = s.replace("cert.baseCheck", "cert.seedBaseCheck")
     if offset:
         s = s.replace("import RangeCheck\n", "import RangeCheck\nimport OffsetBlockFAR4\n")
         s = s.replace("cert.baseCheck", "cert.coreCheck")
@@ -283,6 +318,19 @@ theorem initial_run : run machine {steps} primBlank = some entry.render := by
 theorem entry_ok : cert.entryCheck entry = true := by decide +kernel
 theorem never : ∀ k, ∃ c, run machine k primBlank = some c :=
   cert.soundFrom machine valid entry entry_ok {steps} initial_run
+#print axioms never
+end BB6BlockFAR.Held
+"""
+    if seed_steps:
+        sn,sk,sq,sd,sl,sr=seed_entry
+        symword=lambda xs:"["+",".join(f"Sym.ofCode {a}" for a in xs)+"]"
+        s=s[:s.index("theorem valid :")]
+        s+=f"""theorem valid : cert.SeedValid machine := ⟨base_ok,pred_ok,rows_ok⟩
+def entry : BlockConfig := ⟨{sq},{str(sd).lower()},{symword(sl)},{symword(sr)}⟩
+theorem walked : seedWalk machine {sn} blockBlank = some ({sk},entry) := by decide +kernel
+theorem entry_ok : cert.entryCheck entry = true := by decide +kernel
+theorem never : ∀ k, ∃ c, run machine k primBlank = some c :=
+  cert.seedSound machine valid {sn} {sk} entry walked entry_ok
 #print axioms never
 end BB6BlockFAR.Held
 """
