@@ -75,9 +75,10 @@ The observed exact phase decomposition is:
 | Macro | Table A | Table B |
 |---|---:|---:|
 | blank -> P(0) | 41 | 41 |
-| P(n) -> D(n) | 4n+17 | 6n+19 |
-| D(n) -> C(n) | 26+RA(n) | 26+RB(n) |
-| C(n) -> I(n) | 10n | 10n |
+| P(0) -> I(0) (base case) | 43 | 45 |
+| P(n) -> D(n), n >= 1 | 4n+17 | 6n+19 |
+| D(n) -> C(n), n >= 1 | 26+RA(n) | 26+RB(n) |
+| C(n) -> I(n), n >= 1 | 10n | 10n |
 | I(n) -> Q(n) | 7 | 7 |
 | Q(n) -> J(n) | 14n+41 | 16n+43 |
 | J(n) -> P(n+1) | 7 | 7 |
