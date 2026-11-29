@@ -401,6 +401,8 @@ jobs:
             im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified18Native.lean \
             im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified19Finite.lean \
             im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified19Native.lean \
+            im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified20Finite.lean \
+            im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified20Native.lean \
             --workdir "$work/build" \
             --jobs 4 \
             --manifest "$work/manifest.json" \
@@ -458,6 +460,12 @@ jobs:
           grep -F "'BB6.Agent14Raw139NormalizedCertified19Finite.normalizedAfterProspectiveTwenty_count' depends on axioms: [propext," "$work/log"
           grep -F "'BB6.Agent14Raw139NormalizedCertified19Native.native_nineteen_to_B' depends on axioms: [propext," "$work/log"
           grep -F "'BB6.Agent14Raw139NormalizedCertified19Native.raw139_p0_from_48_native' depends on axioms: [propext," "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.sourceAcceptedTwenty_count' depends on axioms: [propext," "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.sourceAcceptedTwenty_each_once' depends on axioms: [propext," "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.normalizedAfterSourceAcceptedTwenty_count' depends on axioms: [propext," "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.remainingTables_cover_from_47_certified' depends on axioms: [propext," "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Native.native_twenty_to_B' depends on axioms: [propext," "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Native.raw139_p0_from_47_native' depends on axioms: [propext," "$work/log"
           python3 tools/lean_compile_closure.py \
             im-results/agent14-raw139-d0-generic/Raw139NormalizedE0CutsProspective.lean \
             --workdir "$work/prospective-build" \
@@ -495,6 +503,8 @@ jobs:
             /tmp/agent14-e0-counts/build/Raw139NormalizedCertified18Finite.olean
             /tmp/agent14-e0-counts/build/Raw139NormalizedCertified19Finite.olean
             /tmp/agent14-e0-counts/build/Raw139NormalizedCertified19Native.olean
+            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified20Finite.olean
+            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified20Native.olean
             /tmp/agent14-e0-counts/build/Raw139NormalizedCertified18Native.olean
             /tmp/agent14-e0-counts/prospective-log
             /tmp/agent14-e0-counts/prospective-manifest.json
