@@ -45,26 +45,28 @@ theorem sourceMatch_complete (b : Box Slot Transition)
   exact (of_decide_eq_true ht).mpr (hm s)
 
 theorem first_failure_from_none (m : Machine) (t : Nat)
-    (h : run m t blank = none) : ∃ n, HaltsAfter m n := by
+    (h : BB6Coverage.run m t BB6Coverage.blank = none) :
+    ∃ n, BB6Coverage.HaltsAfter m n := by
   induction t with
-  | zero => simp [run] at h
+  | zero => simp [BB6Coverage.run] at h
   | succ t ih =>
-    cases hprev : run m t blank with
+    cases hprev : BB6Coverage.run m t BB6Coverage.blank with
     | none => exact ih hprev
     | some d => exact ⟨t, ⟨by simp [hprev], h⟩⟩
 
 theorem exists_haltsAfter_of_not_never (m : Machine)
-    (h : ¬ NeverHalts m) : ∃ n, HaltsAfter m n := by
+    (h : ¬ BB6Coverage.NeverHalts m) :
+    ∃ n, BB6Coverage.HaltsAfter m n := by
   classical
-  unfold NeverHalts at h
+  unfold BB6Coverage.NeverHalts at h
   obtain ⟨t, ht⟩ := Classical.not_forall.mp h
   apply first_failure_from_none m t
-  cases hr : run m t blank <;> simp_all
+  cases hr : BB6Coverage.run m t BB6Coverage.blank <;> simp_all
 
 theorem weighted_to_decided (B : Nat) (m : Machine)
     (hfirst : m (0,false) = some ⟨true,true,1⟩)
-    (h : WeightedBound B m) : DecidedBelow B m := by
-  by_cases hn : NeverHalts m
+    (h : WeightedBound B m) : BB6Coverage.DecidedBelow B m := by
+  by_cases hn : BB6Coverage.NeverHalts m
   · exact Or.inl hn
   · obtain ⟨n, hh⟩ := exists_haltsAfter_of_not_never m hn
     have hzero : zeroNext m 0 = none := by
@@ -138,7 +140,7 @@ theorem externalCheckE4_sound (p : PartialMachine)
       exact weighted_to_decided 4261 m hfirst hw
 
 def branchResidualsE4 (tree : Tree) : List (Array Nat) :=
-  residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 8
+  residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 100
     (BB6.Agent48Box11Lift.entry 4) tree
 
 theorem branch_sound_e4 (tree : Tree) (m : Machine)
@@ -148,7 +150,7 @@ theorem branch_sound_e4 (tree : Tree) (m : Machine)
       compatible (fromCodes ds) m → DecidedBelow 4261 m) :
     DecidedBelow 4261 m :=
   residuals_sound 4261 externalCheckE4 externalCheckE4_sound
-    BB6.Agent48Box11.baseBox (1,true) 8
+    BB6.Agent48Box11.baseBox (1,true) 100
     (BB6.Agent48Box11Lift.entry 4) tree (by rfl) m hm hp h
 
 theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
@@ -162,7 +164,7 @@ theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
   exact ordinary_weighted 4266 4261 (by decide) m (branch_sound_e4 tree m hb hp h)
 
 def residualE4BaseAt4261 : List (Array Nat) :=
-  residuals 4261 externalCheck BB6.Agent48Box11.baseBox (1,true) 8
+  residuals 4261 externalCheck BB6.Agent48Box11.baseBox (1,true) 100
     (BB6.Agent48Box11Lift.entry 4) BB6.Agent48Box11Lift.liftedE4
 
 def residualE4At4261 : List (Array Nat) :=
@@ -177,10 +179,10 @@ def residualE4At4261 : List (Array Nat) :=
     (residualE4At4261.map BB6.Agent48Box11Lift.mass).sum)
 #eval List.map (fun b =>
   let xs := residualE4BaseAt4261.filter (fun cs => cs[3]! == b)
-  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [0,13,15,16,17]
+  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) BB6.Agent48Box11.b1Codes
 #eval List.map (fun b =>
   let xs := residualE4At4261.filter (fun cs => cs[3]! == b)
-  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [0,13,15,16,17]
+  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) BB6.Agent48Box11.b1Codes
 
 #print axioms externalCheckE4_sound
 #print axioms source_branch_sound_e4
