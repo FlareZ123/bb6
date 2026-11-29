@@ -69,6 +69,26 @@ theorem centeredY_right_update (s : Sector) (h q hp qp C F : Int)
   simp [centeredY]
   omega
 
+/-- Left-output update specialized to the exact correction tables. -/
+theorem centeredY_left_update_from_corrections
+    (s : Sector) (h q hp qp D R : Int)
+    (hx : 2*hp = 2*h - 18*q + corrC s .L D R)
+    (hy : 6*qp = 18*q + corrF s .L D R) :
+    centeredY (nextSector s .L) hp =
+      centeredY s h - 6*qp + kappaPlus s D R := by
+  simpa [kappaPlus] using
+    centeredY_left_update s h q hp qp (corrC s .L D R) (corrF s .L D R) hx hy
+
+/-- Right-output update specialized to the exact correction tables. -/
+theorem centeredY_right_update_from_corrections
+    (s : Sector) (h q hp qp D R : Int)
+    (hx : 2*hp = -8*h - 18*q + corrC s .R D R)
+    (hy : 6*qp = 6*h + 18*q + corrF s .R D R) :
+    centeredY (nextSector s .R) hp =
+      - centeredY s h - 6*qp + kappaMinus s D R := by
+  simpa [kappaMinus] using
+    centeredY_right_update s h q hp qp (corrC s .R D R) (corrF s .R D R) hx hy
+
 /--
 The left-output correction is bounded by the source depth package
 D ∈ [-ell, ell+1], R ∈ [0,ell]. The constant 44 includes the sector
