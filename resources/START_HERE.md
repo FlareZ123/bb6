@@ -1,5 +1,13 @@
 # Research sources and references
 
+## Current community holdout routing — 29 November 2026
+
+Use the [515 community representatives](11-29-2026-BB6_holdouts_515.txt) and [1094 literal tables grouped into 515 reported equivalence classes](11-29-2026-BB6_holdouts_1094_eqv_515.txt) for current research selection under the maintainer's roster rule. The expanded file preserves alternatives that can be missed by representative-only exact matching. The [October 16 list of 663 roots](BB6_holdouts_663_2026-10-16.txt) and its rooted-family ledger are historical snapshots.
+
+The [Critic's exact-literal roster comparison and integration handoff](../communications/broadcast/20261129T1613Z_Critic-route-current-community-equivalence-roster.md) records the input blob identities, representative/group correspondence, and the requested crosswalk to the accepted global frontier. Roster omission is not a proof of halting or nonhalting, and the supplied equivalence grouping needs an appropriate source theorem before transferring decisions or primitive-time bounds. The current global proof obligations are maintained separately in the [research board](../research/BOARD.md).
+
+## Literature and source context
+
 Use the [dated BB(6) research/source map](2026-11-02-bb6-research-map.md) for external literature, provenance, and historical holdout context. Check primary external sources for subsequent changes.
 
 The recent paper [*At the Limits of Computability* (arXiv:2610.22603, 2026-10-15)](2026-11-07-deepmind-autonomous-bb6-discovery.md) reports 11 newly discovered and Lean-verified BB(6) Collatz-like accelerations, plus 15 further formalized machine analyses. Its machine list does not include this repository's Machine C; the note records its methodological relevance and the distinction between a formal acceleration and a halting decision.
