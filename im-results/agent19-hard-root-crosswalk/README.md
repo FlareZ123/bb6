@@ -172,12 +172,13 @@ address-witness test have been exhausted.
 
 ### Current Canonical37 source-inventory diagnostic
 
-The inspect-only source inventory for
-`Raw47Canonical37AfterRaw112` is available in workflow run
-[46280421329](https://github.com/FlareZ123/bb6/actions/runs/46280421329),
-artifact **15319967922**. Its status is blocked, with 10,710 resolved
-modules, 35,337 import edges, **27 missing modules, 44 ambiguous import
-occurrences, and zero cycles**. The 44 ambiguities are one repeated module
+The source-inventory report
+`a10-raw112-after-raw39/canonical37-source-inventory.json` is contained in
+artifact **15319967922** (`canonical38-raw39-raw112-accepted-delta`) from
+workflow run [46280421329](https://github.com/FlareZ123/bb6/actions/runs/46280421329).
+Its status is blocked, with 10,710 resolved modules, 35,337 import edges,
+**27 missing modules, 44 ambiguous import occurrences, and zero cycles**.
+The separate inspect-only run 46288114057 completed but uploaded no artifact. The 44 ambiguities are one repeated module
 conflict, not 44 distinct libraries:
 
 - `FastBiDFA` from Agent32 Raw42, SHA-256
