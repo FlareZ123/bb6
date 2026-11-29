@@ -56,6 +56,10 @@ jobs:
           chmod +x "$work/pipeline/"{cert_census,strong,strong_emit}
           cp "$fast/"{D1PackedTable,D1Direct,NGramSparseEdges}.lean "$work/core/"
           cp "$dossier/D1DirectTraceCycle.lean" "$work/core/"
+          cp "$dossier/D1TenPump.lean" "$work/core/"
+          if [[ "$CODE" == 3 ]]; then
+            python3 "$dossier/gen_d10_pump.py" "$work/core"
+          fi
           python3 "$dossier/prepare_d10.py" "$work" "$CODE" "$BOUND" "$dossier"
       - name: Kernel-check all certificate modules and parent
         run: |
@@ -71,6 +75,12 @@ jobs:
             (cd "$core" && LEAN_PATH="$core" "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$root/extra/$m.log"
             cp "$core/$m.lean" "$core/$m.olean" "$root/extra/"
           done
+          if [[ "$CODE" == 3 ]]; then
+            for m in D1TenPump D1TenPump7 D1TenPump8; do
+              (cd "$core" && LEAN_PATH="$core" "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$root/extra/$m.log"
+              cp "$core/$m.lean" "$core/$m.olean" "$root/extra/"
+            done
+          fi
           python3 "$work/pipeline/compile_groups.py" "$work" "$core" "$ns" | tee "$root/compile.log"
           grep -F "FINAL" "$root/compile.log"
           grep -F " 0 []" "$root/compile.log"
