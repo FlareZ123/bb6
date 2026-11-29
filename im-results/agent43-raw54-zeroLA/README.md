@@ -28,8 +28,25 @@ Axioms on the parent reduction, conditional bound and residual address theorem: 
 
 The three complete children are generated using `scan.cpp`, `far_scan.cpp`, `far_mut.cpp`, `periodic.py`, and `cutgen.py`. See `reproduce.sh` for the initial exact recipe and `prepare_branch.sh` for the extended branch generator. The independent prefix checker `ZeroLAPrefix.lean` proves equivalence to the original canonical cut checker; `ZeroLAConditional.lean` proves the generic residual implication. Search and generation code are untrusted. The first full scan at horizon 500 has 981577 nodes and 39369 residual leaves. Exact input bank and scan hashes are in `prepare_branch.sh`. The three initial child proofs use bound 1000 and the original uncompressed periodic certificates. To compile the parent, include the three generated cut directories and their certificate directories on LEAN_PATH, together with the original source dependency closure.
 
-Local dependency objects were obtained from artifacts 15220979453 and 15266719930. Original 169 DFA bank recovered from artifact 15257790728. The existing manual Raw54 workflow has mode `zeroLA` for independent full-source branch recompilation (run [46211668344](https://github.com/FlareZ123/bb6/actions/runs/46211668344) is underway for 0RB, 0RF, 1LA). Additional candidate branches are not counted as closed until Lean accepts their complete root.
+Local dependency objects were obtained from artifacts 15220979453 and 15266719930. Original 169 DFA bank recovered from artifact 15257790728. The existing manual Raw54 workflow has mode `zeroLA` for independent full-source branch recompilation. The initial run 46211668344 failed before compilation; corrected run [46212976979](https://github.com/FlareZ123/bb6/actions/runs/46212976979) accepted six complete child roots at bound 100000. New run [46230430795](https://github.com/FlareZ123/bb6/actions/runs/46230430795) has accepted four additional roots; 1RF remains in progress at this checkpoint.
+
+## Independently source-accepted children
+
+| E0 | Source-gated run | Artifact |
+|---|---|---|
+| 0LA | 46212976979 | 15290984485 |
+| 0RB | 46212976979 | 15291361414 |
+| 0RF | 46212976979 | 15291083900 |
+| 1LA | 46212976979 | 15291497767 |
+| 1LB | 46212976979 | 15292711456 |
+| 1RE | 46212976979 | 15291288072 |
+| 0LB | 46230430795 | 15298530114 |
+| 1LC | 46230430795 | 15297104769 |
+| 1RC | 46230430795 | 15297902557 |
+| 1LE | 46230430795 | 15298277326 |
+
+The ten independently accepted children can be substituted into the checked sixteen-residual parent reduction. The six unaccepted residuals are now 0RA, 1RA, 1RB, 0LF, 1LF, 1RF. The new combined parent theorem is a separate obligation, not claimed here.
 
 ## Next obligations
 
-The global proof remains Canonical38; complete all sixteen five-hole children and use the conditional theorem to construct the E1=0LA Cover. Prioritize the exceptional hard residuals under 0LF, 1RB, 0RA, 1LF and 1RA. The new scan, finite-automata search, and extended block-gram search have resolved many other candidates computationally; candidate counts are not accepted theorem coverage. Do not repeat the previously closed E1=1RD residual bank.
+The global proof remains Canonical38; assemble the accepted children, finish the remaining six five-hole children and construct the E1=0LA Cover. Prioritize the exceptional hard residuals under 0LF, 1RB, 0RA, 1LF and 1RA. The new scan, finite-automata search, and extended block-gram search have resolved many other candidates computationally; candidate counts are not accepted theorem coverage. Do not repeat the previously closed E1=1RD residual bank.
