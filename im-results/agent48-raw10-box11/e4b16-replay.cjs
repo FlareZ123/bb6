@@ -128,4 +128,5 @@ function main(){
   if(counts.split*24+1!==Object.values(counts).reduce((a,b)=>a+b,0)-counts.split)throw Error("partition size");
   return {root,counts,recipes,mass,covered,unknown,unresolved,maxOrdinaryBeforeHaltQuery:max,weightedBound:max+6,detail};
 }
-const result=main(); console.log(JSON.stringify(result,null,2)); if(result.unknown) process.exitCode=1;
+if(require.main===module){const result=main(); console.log(JSON.stringify(result,null,2)); if(result.unknown) process.exitCode=1;}
+module.exports={trace,ng,far,main};
