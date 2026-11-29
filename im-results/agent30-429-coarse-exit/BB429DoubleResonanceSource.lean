@@ -199,7 +199,7 @@ theorem lead_zero_mod_eight (s : Nat) (d : Int) (e : Nat → Bool) (hd : d%8=0)
 /-- Exact arithmetic of a source ordinary double resonance, using the
     genuine phase-block traces and the intermediate half-step coordinates.
     No word-length or separation approximation enters the conclusion. -/
-theorem actual_double_resonance (s j I K : Nat) (d P P2 : Int)
+theorem actual_double_resonance_full (s j I K : Nat) (d P P2 : Int)
     (U V U2 V2 : Nat → Int) (e ph e2 ph2 : Nat → Bool) (q p : State)
     (hres : d=18+216*word4 (fun k=> !e k) (2*s))
     (hz : lead (lowR s) (lowA s d) e (2*s+2)=0)
@@ -224,7 +224,9 @@ theorem actual_double_resonance (s j I K : Nat) (d P P2 : Int)
     let delta := (p.2:Int)-(p.1:Int)-12
     27*value B=12*c*((j:Int)+(s:Int))+9*c*c-2*Q ∧
     c*(delta-72)=(3*value B+1)*(81*value B-9*c*c+6*Q+c*(23-4*N+4*M))-75*c-c*(secondSum 0 B+12*M*value B) ∧
-    delta%8=0 := by
+    delta%8=0 ∧
+    Vc p-(27*(4:Int)^I)*P2=3*(36*((j:Int)+(s:Int))+18*c+23-4*N)+12*M ∧
+    delta=(3*value B+1)*(36*((j:Int)+(s:Int))+18*c+23-4*N)+4*M-3-secondSum 0 B := by
   let C := digits (fun k=> !e k) (2*s)
   let B := digits e2 I
   let c := 1+12*value C
@@ -264,11 +266,48 @@ theorem actual_double_resonance (s j I K : Nat) (d P P2 : Int)
         cases h : e2 i <;> simp [h] at hB ⊢ <;> omega
       simp [B,digits,hh]
   obtain ⟨bs,hbs⟩ := hlast
-  refine ⟨hscale,eliminate_scale c m N Q (value B) M (secondSum 0 B) delta hscale hdelta,?_⟩
-  dsimp [M] at hdelta
-  rw [hbs] at hdelta
-  exact second_deviation_mod_eight bs m c N delta hc hdelta
+  have hd8 : delta%8=0 := by
+    have hh := hdelta
+    dsimp [M] at hh
+    rw [hbs] at hh
+    exact second_deviation_mod_eight bs m c N delta hc hh
+  refine ⟨hscale,eliminate_scale c m N Q (value B) M (secondSum 0 B) delta hscale hdelta,hd8,?_,hdelta⟩
+  rw [hpV]
+  change V2 I-r*P2=3*(36*m+18*c+23-4*N)+12*M
+  omega
 
+/-- Preserve the original scale-free interface. -/
+theorem actual_double_resonance (s j I K : Nat) (d P P2 : Int)
+    (U V U2 V2 : Nat → Int) (e ph e2 ph2 : Nat → Bool) (q p : State)
+    (hres : d=18+216*word4 (fun k=> !e k) (2*s))
+    (hz : lead (lowR s) (lowA s d) e (2*s+2)=0)
+    (ht : e (2*s)=true) (hf : e (2*s+1)=false)
+    (hU : U 0=lowA s d*P+2*d+48*(j:Int))
+    (hV : V 0=lowR s*P+3*d+9+72*(j:Int))
+    (hs : PhaseBlocks U V e ph (2*s+2)) (hstart : ph 0=true)
+    (hUq : Uc q=2*U (2*s)-V (2*s)+27)
+    (hVq : Vc q=V (2*s)+33)
+    (hres2 : Uc q=18+54*word4 e2 I) (ha : Uc q%24=0)
+    (hK : K+2*I=4*(j+s)+3)
+    (hU2 : U2 0=Uc q*P2)
+    (hV2 : V2 0=(27*(4:Int)^I)*P2+(Vc q-lowR s*P)+9*(K:Int))
+    (hs2 : PhaseBlocks U2 V2 e2 ph2 I) (hstart2 : ph2 0=decide (I%2=0))
+    (hpU : Uc p=U2 I) (hpV : Vc p=V2 I) :
+    let C := digits (fun k=> !e k) (2*s)
+    let B := digits e2 I
+    let c := 1+12*value C
+    let N := count 0 C
+    let Q := N+firstSum 0 C
+    let M := count 0 B
+    let delta := (p.2:Int)-(p.1:Int)-12
+    27*value B=12*c*((j:Int)+(s:Int))+9*c*c-2*Q ∧
+    c*(delta-72)=(3*value B+1)*(81*value B-9*c*c+6*Q+c*(23-4*N+4*M))-75*c-c*(secondSum 0 B+12*M*value B) ∧
+    delta%8=0 := by
+  obtain ⟨h1,h2,h3,_,_⟩ := actual_double_resonance_full s j I K d P P2 U V U2 V2 e ph e2 ph2 q p
+    hres hz ht hf hU hV hs hstart hUq hVq hres2 ha hK hU2 hV2 hs2 hstart2 hpU hpV
+  exact ⟨h1,h2,h3⟩
+
+#print axioms actual_double_resonance_full
 #print axioms actual_double_resonance
 #print axioms digits_word4
 #print axioms first_half_exact_midpoint
