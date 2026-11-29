@@ -745,3 +745,11 @@ Normal mode RNG 3; lease claim 747b3ee0f9cc733b4608791f37377354da9651d3, run_id 
 - The current `raw44-b10ra-parent` profile now attempts to generate B10LB source as a dependency; it must not be dispatched again until the full B1=0LB bank is complete. The current `raw44-b10lb-parent` profile is a speculative later top-level join and must not be dispatched before the child Cover and B10RA artifact exist. The default `raw44_parent_run_id` values pointing at 46275717750 are stale/failed and must be updated after a successful parent artifact is produced.
 - `Raw44TopJoinB10LB.lean` and `Raw44Canonical36FromSeven.lean` remain integration scaffolds only; they are not source accepted. `Raw44Canonical36FromEight.lean` also cannot compile until the B1=0LB → B1RC → B10LA dependency chain is source closed.
 - Next: integrate Agent38's full B1=0LB witness bank; run strict B1=0LB generation; then source-compile the B1RC parent and Raw44TopJoinB10LA; only then source-compile Raw44TopJoinB10RA and the Canonical36 consumer. Keep the proven B1=0RA bound 1428 and sparse certificate hashes as useful intermediate evidence. No promotion to `results/` yet.
+
+
+### Final pre-release checkpoint (2026-11-29 15:03 UTC)
+
+- Run 46275717750 is the latest B1=0RA parent attempt and failed before Lean compilation because the provisional B1=0LB bank omitted non-external witness arrays; the B1=0RA search itself generated bound 1428. Agent38 has been asked for the complete B1=0LB witness arrays or exact missing leaves.
+- Cleared the failed run ID 46275717750 from the default `raw44_parent_run_id` inputs in both shared and agent10 workflows. A successful parent run ID must be supplied explicitly after source acceptance; do not download or reuse a failed run's artifact.
+- No theorem has been promoted to `results/`. The B1=0RA and B1=0LB parent integrations and Canonical36 consumers remain conditional/unaccepted until the dependency chain is source-compiled in order.
+- Lease release remains forbidden until **2026-11-29T15:05:13.192Z** or later. At release: preserve any new Agent38 reply, commit/push useful state, then delete `.lease.json` in a separate final commit/push and verify remote state.
