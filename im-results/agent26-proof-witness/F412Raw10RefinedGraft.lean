@@ -28,6 +28,18 @@ def openBoxesWithF412 : List RBox :=
   refinedWithF412.filter fun r =>
     !BB6.RectCover.covered slots BB6.Agent49Raw10RefinedBox6.acceptedWith6 r
 
+/-- Add the 112th A10LD parent, whose sole remaining leaf is discharged by
+    the translating eight-step cycle below. -/
+def cutsWithF412112 : List PartialMachine :=
+  BB6.Agent49Raw10RefinedCut.cuts ++ fShort112Tables
+
+def refinedWithF412112 : List RBox :=
+  BB6.Agent49BoxBridge.remainder BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC cutsWithF412112
+
+def openBoxesWithF412112 : List RBox :=
+  refinedWithF412112.filter fun r =>
+    !BB6.RectCover.covered slots BB6.Agent49Raw10RefinedBox6.acceptedWith6 r
+
 theorem refinedWithF412_exact (m : Machine) :
     (∃ r ∈ refinedWithF412, Fits r m) ↔
       compatible BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC m ∧
@@ -50,6 +62,27 @@ theorem acceptedWith6_bounds (B : Nat) (hB : 10008 ≤ B) :
       (BB6.Agent49Raw10RefinedBox5.add5_bounds B (by omega)
         BB6.Agent49Raw10RefinedCut.accepted
         (BB6.Agent49Raw10RefinedCut.accepted_bounds B (by omega))))
+
+/-- The final F412 leaf is a translating cycle: every compatible completion
+    returns to D0 two cells to the right after eight steps, while the retained
+    right half-line is unchanged. In particular, the unassigned E1 transition
+    is never queried. -/
+theorem fOpenLeaf_zipCycle :
+    BB6Coverage.Agent10ZipAudit.zipCycle
+      BB6.Agent26F412TreeReduction.fOpenLeaf 8 8 true 0 = true := by
+  decide +kernel
+
+theorem fOpenLeaf_never (m : Machine)
+    (hm : compatible BB6.Agent26F412TreeReduction.fOpenLeaf m) : NeverHalts m :=
+  BB6Coverage.Agent10ZipAudit.zipCycle_sound
+    BB6.Agent26F412TreeReduction.fOpenLeaf 8 8 true 0 (by decide)
+    fOpenLeaf_zipCycle m hm
+
+theorem fOpenLeaf_weighted (B : Nat) :
+    ∀ m : Machine, compatible BB6.Agent26F412TreeReduction.fOpenLeaf m →
+      WeightedBound B m := by
+  intro m hm
+  exact weighted_never B m (fOpenLeaf_never m hm)
 
 /-- Conditional Cover of the actual Agent49 Raw10 B0=1LC parent, with the
     F412 111-table certificate family subtracted before residual rectangles
@@ -115,6 +148,55 @@ def openVolumeWithF412 : Nat :=
 
 #print axioms refinedWithF412_exact
 #print axioms acceptedWith6_bounds
+/-- The 112-table F412 family closes the formerly open leaf by the
+    eight-step translating-cycle certificate; only the new residual boxes
+    remain as hypotheses. -/
+def parentCoverWithF412112 (B : Nat) (hB : 10008 ≤ B)
+    (hOpen : ∀ r ∈ openBoxesWithF412112, ∀ m : Machine,
+      Fits r m → WeightedBound B m) :
+    Cover (WeightedBound B) BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC := by
+  apply BB6.Agent49BoxBridge.coverFromRemainder B
+    BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC cutsWithF412112
+  · intro q hq m hm
+    change q ∈ BB6.Agent49Raw10RefinedCut.cuts ++ fShort112Tables at hq
+    rcases List.mem_append.mp hq with hbase | hF412
+    · change q ∈ sideTables ++
+        [held, BB6.Agent13Raw10FixedLeaves.cycleTable,
+          BB6.Agent13Raw10FixedLeaves.haltTable] at hbase
+      rcases List.mem_append.mp hbase with hs | ht
+      · obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hs
+        exact liftBound (by omega : 7014 ≤ B) m
+          (b0_1lcSideWitnesses_safe w hw m hm)
+      · simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+        rcases ht with rfl | rfl | rfl
+        · exact held_weighted B m hm
+        · exact (BB6.Agent13Raw10FixedLeaves.cycle_cover B).sound m hm
+        · exact liftBound (by omega : 8 ≤ B) m
+            (BB6.Agent13Raw10FixedLeaves.halt_cover.sound m hm)
+    · exact fShort112Tables_sound B hB fOpenLeaf_weighted q hF412 m hm
+  · intro r hr m hm
+    change ∀ r ∈ refinedWithF412112, ∀ m : Machine,
+      Fits r m → WeightedBound B m
+    apply BB6.RectCover.consume slots slots_complete
+      BB6.Agent49Raw10RefinedBox6.acceptedWith6 refinedWithF412112
+      (WeightedBound B) (acceptedWith6_bounds B hB)
+    intro r hr hfalse m hm
+    have hmem : r ∈ openBoxesWithF412112 := by
+      apply List.mem_filter.mpr
+      exact ⟨hr, by simp [openBoxesWithF412112, hfalse]⟩
+    exact hOpen r hmem m hm
+
+/-- Cardinality and weighted-volume comparison after closing the final leaf. -/
+def openVolumeWithF412112 : Nat :=
+  (openBoxesWithF412112.map boxVolume).sum
+
+#eval BB6Coverage.Agent10ZipAudit.zipCycle
+  BB6.Agent26F412TreeReduction.fOpenLeaf 8 8 true 0
+#eval openBoxesWithF412112.length
+#eval openVolumeWithF412112
+
 #print axioms parentCoverWithF412
+#print axioms fOpenLeaf_never
+#print axioms parentCoverWithF412112
 
 end BB6.Agent26F412Raw10RefinedGraft
