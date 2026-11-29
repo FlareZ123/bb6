@@ -1,0 +1,199 @@
+{
+  "Z0LE": {
+    "move": "0RC",
+    "c1": "0LE",
+    "parent": "1RB---_1RC---_0RD0LE_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "62b2636d728d31f33d0a8bf14a274cda0890847e3f11f73f8ddea794fbd591da",
+    "treeSha": "565567512c278563551959ce0489485b4fd9a7f1a6790a5f9871065a4c656d3f",
+    "counts": {
+      "split": 237,
+      "cycle": 4465,
+      "last": 951,
+      "open": 36
+    },
+    "root": [
+      8,
+      8
+    ],
+    "far": 36,
+    "seeds": [
+      "000",
+      "00101",
+      "001122333",
+      "00112343444",
+      "00112344444",
+      "0012101",
+      "001234156666666"
+    ],
+    "ngrams": {},
+    "recipes": [],
+    "counters": {},
+    "late": {},
+    "maxQuery": 457,
+    "maxCycleEnd": 924
+  },
+  "Z1LE": {
+    "move": "0RC",
+    "c1": "1LE",
+    "parent": "1RB---_1RC---_0RD1LE_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "52493ae4a206fdbce1f866a770bd586215d50f6ec4270395d35bd6080b61a7c4",
+    "treeSha": "471f8ff1e6f68595679f952d22fa9ff12f12bffbefc800f5349831b6998e96d3",
+    "counts": {
+      "split": 783,
+      "cycle": 14470,
+      "last": 3349,
+      "open": 191
+    },
+    "root": [
+      8,
+      8
+    ],
+    "far": 183,
+    "seeds": [
+      "000",
+      "00101",
+      "001122333",
+      "00112343444",
+      "0012101",
+      "001230123",
+      "0012311453555",
+      "001234567888889238888",
+      "1012101",
+      "10121034121",
+      "10121034123",
+      "101230123",
+      "10123212411",
+      "1012345555155"
+    ],
+    "ngrams": {
+      "0": [
+        "1RB0LF1RC---0RD1LE1LD0RE0LA0RC0RB0LB",
+        4,
+        123
+      ],
+      "43": [
+        "1RB1LB1RC0RE0RD1LE1LD0RE0LF0RC0LA---",
+        5,
+        451
+      ],
+      "55": [
+        "1RB0LE1RC0RB0RD1LE1LD0RE0LF0RC1LA---",
+        5,
+        126
+      ],
+      "56": [
+        "1RB0LE1RC1RD0RD1LE1LD0RE0LF0RC1LA---",
+        6,
+        77
+      ],
+      "58": [
+        "1RB0LF1RC0RC0RD1LE1LD0RE0LF0RC1LA---",
+        6,
+        179
+      ],
+      "60": [
+        "1RB0RC1RC0RC0RD1LE1LD0RE0LF0RC1LA---",
+        6,
+        205
+      ],
+      "65": [
+        "1RB1RC1RC0RC0RD1LE1LD0RE0LF0RC1LA---",
+        6,
+        231
+      ],
+      "108": [
+        "1RB---1RC0LE0RD1LE1LD0RE1LF0RC0LB---",
+        5,
+        221
+      ]
+    },
+    "recipes": [],
+    "counters": {},
+    "late": {},
+    "maxQuery": 354,
+    "maxCycleEnd": 952
+  },
+  "Z1RE": {
+    "move": "0RC",
+    "c1": "1RE",
+    "parent": "1RB---_1RC---_0RD1RE_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "88e39a8fc9ebc855d739942071f873d6ed6fc4aae17aca92f48dda28b7e5fd58",
+    "treeSha": "a5747fe7a8abcb67ff3ebcf2ad63b4728d1cbd554f944230119b153b17a74741",
+    "counts": {
+      "split": 480,
+      "cycle": 9087,
+      "last": 1909,
+      "open": 45
+    },
+    "root": [
+      8,
+      8
+    ],
+    "far": 45,
+    "seeds": [
+      "000",
+      "00100",
+      "00101",
+      "00102343444",
+      "10123214444"
+    ],
+    "ngrams": {},
+    "recipes": [],
+    "counters": {},
+    "late": {},
+    "maxQuery": 97,
+    "maxCycleEnd": 224
+  },
+  "Z1RF": {
+    "move": "0RC",
+    "c1": "1RF",
+    "parent": "1RB---_1RC---_0RD1RF_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "5ea1c15e8cb0f2d55689076066ba29ab278141a46c0e255e24801a4c6d2ddd18",
+    "treeSha": "d599d7b4182539c3621dc4f20df42ece9ae1699978a102249d88fdd5376f0ff9",
+    "counts": {
+      "split": 1592,
+      "cycle": 30144,
+      "last": 6154,
+      "open": 319
+    },
+    "root": [
+      8,
+      10
+    ],
+    "far": 317,
+    "seeds": [
+      "000",
+      "00100",
+      "00101",
+      "0012101",
+      "001210321",
+      "001213111",
+      "00123014301",
+      "00123412301",
+      "10121342144",
+      "10123212424",
+      "10123222421"
+    ],
+    "ngrams": {
+      "43": [
+        "1RB0LF1RC1LA0RD1RF1LD0RE---0RC0LB1RC",
+        4,
+        76
+      ],
+      "163": [
+        "1RB0LA1RC1LD0RD1RF1LD0RE---0RC1LA0RF",
+        4,
+        236
+      ]
+    },
+    "recipes": [],
+    "counters": {},
+    "late": {},
+    "maxQuery": 162,
+    "maxCycleEnd": 910
+  }
+}

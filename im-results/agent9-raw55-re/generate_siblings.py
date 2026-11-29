@@ -7,7 +7,8 @@ import hashlib, json, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
-SPEC = (json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
+SPEC = (json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
+        else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
         else json.loads((ROOT/"siblings.json").read_text())[TAG])
@@ -20,6 +21,9 @@ from generate_four_hole import masks, move, slot
 from emit_ngram import emit as emit_ngram
 
 B = SPEC["bound"]
+# The Z family fixes both E1 and C1, unlike the six-hole E1 siblings.
+C1 = SPEC.get("c1")
+PARENT_TEXT = SPEC.get("parent", f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------")
 MOVES = [w+d+q for w,d,q in product("01","LR","ABCDEF")]
 PREFIX = "Raw55"+TAG
 NS = "BB6.Agent9"+PREFIX+"Audit"
@@ -54,7 +58,7 @@ def generate():
         subprocess.run([sys.executable,str(IM/"agent7-raw49/emit_sweep_recipes.py"),str(recipes),SWEEPS,str(OUT/(PREFIX+"Sweeps.lean"))],check=True)
         compile_cpp(IM/"agent2-tnf-raw124/fast_partition.cpp",work/"enumerate")
         prefix=work/"tree"
-        subprocess.run([str(work/"enumerate"),f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------","1000","32",str(prefix)],check=True)
+        subprocess.run([str(work/"enumerate"),PARENT_TEXT,"1000","32",str(prefix)],check=True)
         raw=prefix.with_suffix(".open").read_bytes()
         treebytes=prefix.with_suffix(".json").read_bytes()
         assert digest(raw)==SPEC["openSha"]
@@ -205,12 +209,17 @@ def generate():
             if t[0]=="split":
                 return set().union(*(deps(k) for k in t[3]))
             return set()
+        parent_expr = f"refine BB6.Agent25Raw55Cut.parent (4,true) (some {move(SPEC['move'])})"
+        nohalt_expr = "weightedTNFNoAssignedHalt_refine _ _ _ BB6.Agent25Raw55Cut.parent_nohalt"
+        if C1 is not None:
+            parent_expr = f"refine ({parent_expr}) (2,true) (some {move(C1)})"
+            nohalt_expr = f"weightedTNFNoAssignedHalt_refine _ _ _ ({nohalt_expr})"
         emit(PREFIX+"Base",["Raw55Progress"],f"""
 abbrev {PARENT} : PartialMachine :=
-  refine BB6.Agent25Raw55Cut.parent (4,true) (some {move(SPEC['move'])})
+  {parent_expr}
 theorem {PARENT}_root : {PARENT} initialSlot = some (some ⟨true,true,1⟩) := by decide
 theorem {PARENT}_nohalt : weightedTNFNoAssignedHalt {PARENT} :=
-  weightedTNFNoAssignedHalt_refine _ _ _ BB6.Agent25Raw55Cut.parent_nohalt
+  {nohalt_expr}
 theorem split_checked (p : PartialMachine) (n : Nat) (s : Slot) (kids : Move → Audit)
     (hq : zipQueryOK {B} p n s = true)
     (hk : ∀ mv, zipCheck {B} (refine p s (some mv)) (kids mv) = true) :
