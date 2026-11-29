@@ -205,25 +205,29 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "theorem count46 : roster46.length = 46 := by omega\n"
                 "def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\n"
             )
-            (ready_dir / "resume_ready_union.py").write_text(
-                "from pathlib import Path\n"
-                "def subset_source(raws, output):\n"
-                "    assert raws == ['106', '79', '83', '85', '69', '73', '78']\n"
-                "    source = Path(output) / 'Canonical46ReadyR106R79R83R85R69R73R78.lean'\n"
-                "    source.write_text('namespace BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78\\n')\n"
-                "    return source, 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78', []\n"
-            )
-            (ready_dir / "extra_ready_union.py").write_text(
-                "from pathlib import Path\n"
-                "def generate(raws, prior, prior_ns, output):\n"
-                "    assert raws == ['63', '61', '67', '59', '122']\n"
-                "    assert prior['remaining_residual_count'] == 46\n"
-                "    assert prior['root'] == 'Canonical46ReadyR106R79R83R85R69R73R78.olean'\n"
-                "    assert prior_ns == 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78'\n"
-                "    source = Path(output) / 'Canonical41Extra63R61R67R59R122.lean'\n"
-                "    source.write_text('import Canonical46ReadyR106R79R83R85R69R73R78\\n')\n"
-                "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []\n"
-            )
+            resume_ready_stub = [
+                "from pathlib import Path",
+                "",
+                "def subset_source(raws, output):",
+                "    assert raws == ['106', '79', '83', '85', '69', '73', '78']",
+                "    source = Path(output) / 'Canonical46ReadyR106R79R83R85R69R73R78.lean'",
+                "    source.write_text('namespace BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78\\n')",
+                "    return source, 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78', []",
+            ]
+            (ready_dir / "resume_ready_union.py").write_text("\n".join(resume_ready_stub) + "\n")
+            extra_ready_stub = [
+                "from pathlib import Path",
+                "",
+                "def generate(raws, prior, prior_ns, output):",
+                "    assert raws == ['63', '61', '67', '59', '122']",
+                "    assert prior['remaining_residual_count'] == 46",
+                "    assert prior['root'] == 'Canonical46ReadyR106R79R83R85R69R73R78.olean'",
+                "    assert prior_ns == 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78'",
+                "    source = Path(output) / 'Canonical41Extra63R61R67R59R122.lean'",
+                "    source.write_text('import Canonical46ReadyR106R79R83R85R69R73R78\\n')",
+                "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []",
+            ]
+            (ready_dir / "extra_ready_union.py").write_text("\n".join(extra_ready_stub) + "\n")
             # Raw112Data and FourHoleData arrive in the authenticated nested
             # source archive, not as tracked repository files.
             raw112_archive = canonical / "raw112-source-archive"
