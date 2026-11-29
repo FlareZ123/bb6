@@ -17,15 +17,15 @@ theorem pumpB_right : (word 2048 pumpB.w).drop 1693 = List.replicate 355 false :
 
 theorem pumpA_cfg (L : List Bool) : cfg 2048 pumpA L [] = ⟨1,pumpWindow++L,List.replicate 1895 false⟩ := by
   unfold cfg loc
-  rw [word_length]
-  rw [ite_eq_left (by decide : pumpA.h≤2048)]
+  rw [BB6.Agent50HierBlock.word_length 2048 pumpA.w]
+  rw [if_pos (by decide : pumpA.h≤2048)]
   change (⟨1,((word 2048 pumpA.w).take 153).reverse++L,(word 2048 pumpA.w).drop 153++[]⟩ : Z0) = _
   rw [pumpA_left,pumpA_right,List.append_nil]
 
 theorem pumpB_cfg (L : List Bool) : cfg 2048 pumpB L [] = ⟨1,(pumpWindow++pumpWord)++L,List.replicate 355 false⟩ := by
   unfold cfg loc
-  rw [word_length]
-  rw [ite_eq_left (by decide : pumpB.h≤2048)]
+  rw [BB6.Agent50HierBlock.word_length 2048 pumpB.w]
+  rw [if_pos (by decide : pumpB.h≤2048)]
   change (⟨1,((word 2048 pumpB.w).take 1693).reverse++L,(word 2048 pumpB.w).drop 1693++[]⟩ : Z0) = _
   rw [pumpB_left,pumpB_right,List.append_nil]
 
