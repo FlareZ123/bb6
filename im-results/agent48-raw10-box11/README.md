@@ -4,7 +4,21 @@ The exact source domain is matched by [Box11Core.lean](Box11Core.lean), checked 
 
 Fixed codes: [8,25,11,25,17,13,11,25,25,25,25,25], with holes denoted by 25. B1 has the 20 values [0,1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24]; E0 has 11 values [0,2,3,4,12,18,20,21,22,23,24]. All other holes have 25 choices. Total mass 20*11*25^5 = 2,148,437,500.
 
-**Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed as whole branches, but the E0=3 branch now has two unconditional source-connected subrectangle theorems (see below).
+**Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed as whole branches. E0=2 and E0=3 have new unconditional source-connected subrectangle theorems (see below).
+
+## E0=2: two uniform growth families and one halt branch
+
+[Box11E2Sweep.lean](Box11E2Sweep.lean) proves the two complete B1=2 and B1=10 subrectangles, and B1=0 at weighted bound 13. Each has five free slots, hence exactly 25^5=9,765,625 completions. All three are disjoint from the earlier Box12 lift, which did not contain E0=2, and from the E0=3 coverage.
+
+The authentic six-step seed in both growing branches is `A(n=1)`, where A(n) has state A, head-facing left list 00 and right word (10)^n 1. The right sweep consumes each 10 pair in s moves, with s=2 for B1=2 and s=4 for B1=10. It adds the same pair to the left list. The end of the right word, the two-step turn, the two-step-per-pair C sweep and the two-step E return compose to the uniform exact transition
+
+    A(n) -> A(n+2) in (s+2)n+s+8 ordinary steps.
+
+The original SweepPumping.never_of_growth theorem transports this unbounded live family to every compatible raw machine completion. No free transition is queried. The exported `BB6.Agent48Box11E2Sweep.source_weighted` holds for every bound B and either growth branch; `source_b1halt` handles the third branch using the exact seven ordinary moves and halt query, with the weighted blank-delay allowance.
+
+Local Lean 4.36.0-rc2 compiled the new module against the recovered original Box6/Box12 objects and exact Git blobs of Box11Core and Box11BranchCore. Both growth and never use only propext and Quot.sound; the two source weighted theorems additionally use Classical.choice. No sorryAx or native_decide. New module Git blob 840f2aadab08f9ed7b49260d98a81d2ebab63ce9. The dependency ZIP SHA256s are 783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9 (15158192432) and bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706 (15250836225). No hosted acceptance yet.
+
+The three new source-certified local domains have combined mass 29,296,875. The other 17 B1 values at E0=2 remain unproved as whole branches.
 
 ## E0=3: exact two-sided sweep and halt subrectangles
 
@@ -77,6 +91,6 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union is disjoint from that complement and adds 69,556,375 certified tables. Combining this arithmetic census with the new proofs at weighted bound 1005 would leave 796,468,175 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 29,296,875. Combining this arithmetic census with the new proofs at weighted bound 1005 leaves 767,171,300 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
