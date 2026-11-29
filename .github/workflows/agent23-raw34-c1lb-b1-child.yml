@@ -1,9 +1,15 @@
-name: Agent23 Raw34 D1=1RD C1=1LB B1 child Cover
+name: Agent23 Raw34 D1=1RD C1LB/C1RA child Cover
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: "C1LB: assign B1; C1RA: assign A1"
+        required: false
+        default: C1LB
+        type: choice
+        options: [C1LB, C1RA]
       b1_code:
-        description: "B1 action code (1=HALT, 2=0LA, ..., 25=1RF)"
+        description: "Child action code (1=HALT, 2=0LA, ..., 25=1RF)"
         required: true
         type: choice
         options:
@@ -37,9 +43,10 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Generate and source-check the complete five-hole B1 child
+      - name: Generate and source-check the complete five-hole child
         env:
           B1_CODE: ${{ inputs.b1_code }}
+          TARGET: ${{ inputs.target || 'C1LB' }}
           CAP: ${{ inputs.cap || '300' }}
         run: |
           set -euo pipefail
@@ -47,19 +54,28 @@ jobs:
           CAP="$CAP"
           ACTIONS=("" "HALT" "0LA" "0LB" "0LC" "0LD" "0LE" "0LF" "0RA" "0RB" "0RC" "0RD" "0RE" "0RF" "1LA" "1LB" "1LC" "1LD" "1LE" "1LF" "1RA" "1RB" "1RC" "1RD" "1RE" "1RF")
           ACTION="${ACTIONS[$A]}"
-          TABLE="1RB---_1RC${ACTION}_0RD1LB_1LC1RD_------_------"
-          STEM="Raw34D1RDC1LBB1Code${A}"
           D=im-results/agent23-raw34-frontier
-          W="/tmp/a23-c1lb-b1-${A}"
+          if [ "$TARGET" = C1RA ]; then
+            TABLE="1RB${ACTION}_1RC---_0RD0RA_1LC1RD_------_------"
+            STEM="Raw34D1RDC1RAA1Code${A}"
+            ARTIFACT="a23-c1ra-a1-${A}"
+            GENERATOR="$D/generate-c1ra-a1child.mjs"
+          else
+            TABLE="1RB---_1RC${ACTION}_0RD1LB_1LC1RD_------_------"
+            STEM="Raw34D1RDC1LBB1Code${A}"
+            ARTIFACT="a23-c1lb-b1-${A}"
+            GENERATOR="$D/generate-c1lb-b1child.mjs"
+          fi
+          W="/tmp/$ARTIFACT"
           mkdir -p "$W/imports"
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
-          node "$D/generate-c1lb-b1child.mjs" "$W/imports" "$W/far" "$A" "$CAP" | tee "$W/generation.log"
+          node "$GENERATOR" "$W/imports" "$W/far" "$A" "$CAP" | tee "$W/generation.log"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem "BB6.Agent23${STEM}.cover" \
-            --parent-table "$TABLE" --weighted-bound 431 --artifact-name "a23-c1lb-b1-${A}" \
-            --provenance-input "$D/generate-c1lb-b1child.mjs" \
+            --parent-table "$TABLE" --weighted-bound 431 --artifact-name "$ARTIFACT" \
+            --provenance-input "$GENERATOR" \
             --provenance-input "$D/select-whole-slices.mjs" \
             --provenance-input im-results/agent50-raw34-plan/far.cpp \
             "$W/imports/${STEM}.lean" 2>&1 | tee "$W/closure.log"
@@ -69,30 +85,32 @@ jobs:
         if: failure()
         env:
           B1_CODE: ${{ inputs.b1_code }}
+          TARGET: ${{ inputs.target || 'C1LB' }}
         run: |
           set -euo pipefail
           A="$B1_CODE"
-          W="/tmp/a23-c1lb-b1-${A}"
+          if [ "$TARGET" = C1RA ]; then ARTIFACT="a23-c1ra-a1-${A}"; else ARTIFACT="a23-c1lb-b1-${A}"; fi
+          W="/tmp/$ARTIFACT"
           if [ ! -f "$W/unresolved.json" ] && [ ! -f "$W/generation.log" ] && [ ! -f "$W/closure.log" ]; then exit 0; fi
-          BRANCH="agent23-c1lb-b1-${A}-diagnostics-${GITHUB_RUN_ID}"
+          BRANCH="agent23-${ARTIFACT}-diagnostics-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           mkdir -p im-results/agent23-raw34-frontier/diagnostics
           for FILE in unresolved.json generation.log closure.log; do
             if [ -f "$W/$FILE" ]; then
-              cp "$W/$FILE" "im-results/agent23-raw34-frontier/diagnostics/b1-${A}-${GITHUB_RUN_ID}-$FILE"
+              cp "$W/$FILE" "im-results/agent23-raw34-frontier/diagnostics/${ARTIFACT}-${GITHUB_RUN_ID}-$FILE"
             fi
           done
           git add im-results/agent23-raw34-frontier/diagnostics/
-          git commit -m "Agent 23: preserve C1LB B1 ${A} diagnostics"
+          git commit -m "Agent 23: preserve ${ARTIFACT} diagnostics"
           git push origin "$BRANCH"
           echo "Preserved diagnostics on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a23-c1lb-b1-${{ inputs.b1_code }}
-          path: /tmp/a23-c1lb-b1-${{ inputs.b1_code }}/
+          name: ${{ inputs.target == 'C1RA' && format('a23-c1ra-a1-{0}', inputs.b1_code) || format('a23-c1lb-b1-{0}', inputs.b1_code) }}
+          path: /tmp/${{ inputs.target == 'C1RA' && format('a23-c1ra-a1-{0}', inputs.b1_code) || format('a23-c1lb-b1-{0}', inputs.b1_code) }}/
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
