@@ -1,13 +1,14 @@
 import Raw56LE1RCPartialFrontier
 import Raw56LE23011Cover
 import Raw56LE23125Bound
+import FourHoleResidualRoster
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent11Raw56.LE1RCFour
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47CanonicalFrontier
 open BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent48PrefixAudit
-open BB6.Agent47PartialAudit BB6.Agent19CanonicalPartial
+open BB6.Agent47PartialAudit BB6.Agent19CanonicalPartial BB6.Agent31FourHoleRoster
 
 abbrev q23011 := BB6.Agent1Raw56.LE23011Cover.p
 abbrev q23125 := BB6.Agent11Raw56.LE1RC23125.p
