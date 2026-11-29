@@ -2,7 +2,7 @@
 
 ## Current status (2026-11-29)
 
-The full **206-region ordinary bank is now source accepted** in 16 independently compiled Lean 4.36.0-rc2 shards: [CI run 46191524626](https://github.com/FlareZ123/bb6/actions/runs/46191524626). This discharges every ordinary obligation in the nine-node partition; the previous "206 ordinary subtree proofs remain" statement below is superseded. Leaf 2265 is source accepted. The only exceptional proof gate is F067/leaf 3506: full-root source closure was dispatched as [run 46210803490](https://github.com/FlareZ123/bb6/actions/runs/46210803490), pending at last observation.
+The full **206-region ordinary bank is now source accepted** in 16 independently compiled Lean 4.36.0-rc2 shards: [CI run 46191524626](https://github.com/FlareZ123/bb6/actions/runs/46191524626). This discharges every ordinary obligation in the nine-node partition; the previous "206 ordinary subtree proofs remain" statement below is superseded. Leaf 2265 is source accepted. The only exceptional proof gate is F067/leaf 3506. The first full-root source run [46210803490](https://github.com/FlareZ123/bb6/actions/runs/46210803490) was interrupted by runner shutdown (exit 143), not a Lean theorem error; the monolithic 59-chunk startup proof has since been split into 12 kernel-checked modules. The dedicated split-source run [46212811692](https://github.com/FlareZ123/bb6/actions/runs/46212811692) is in progress.
 
 The exact integration path is now implemented in .github/workflows/agent3-d0lf1-conditional-spine-source.yml mode aggregate:
 - download all 16 ordinary-shard artifacts and the source-accepted F067 compiled closure;
