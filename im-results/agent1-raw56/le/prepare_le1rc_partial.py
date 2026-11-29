@@ -53,7 +53,7 @@ def main():
       (H/'motif_spec.json','90519ff818d4ae5f3bf93a9569da09460a6f6ee8'),
       (H/'motif_replay.cjs','0eddadec1bb0de0daae404485e050d788bae502f'),
       (p.BIDFA/'FastBiDFA.lean','6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f'),
-      (H.parent/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a'),
+      (H.parent/'emit_rc_rd.py','f770dcc2392571ff373d851813dc568b2c1e8ac7'),
     ]: p.pre.blob(path,h)
     for name,path in [('cut',p.CUT),('farbank',p.FAR)]:
         subprocess.run(['g++','-std=c++20','-O3',str(path),'-o',str(out/name)],check=True)
