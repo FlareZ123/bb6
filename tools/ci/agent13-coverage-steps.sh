@@ -1790,6 +1790,7 @@ python im-results/agent31-three-hole-tnf/generate_four_hole.py
 python "$root/generate_siblings.py" "$TAG"
 spec="$root/siblings.json"
 if [ "$TAG" = RC ]; then spec="$root/rc_candidate.json"; fi
+if [ "$TAG" = RA ]; then spec="im-results/agent25-raw55/ra_candidate.json"; fi
 python tools/lean_compile_closure.py --workdir "$work" --jobs 4 \
   --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
   --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
