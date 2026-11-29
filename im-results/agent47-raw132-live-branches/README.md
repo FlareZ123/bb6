@@ -1,6 +1,6 @@
 # H081 literal 2: whole-run dynamics and one-hole Cover target
 
-**Status: intermediate research.** [Whole-run reduction](WHOLE_RUN.md) gives exact run-length transitions, a locally kernel-checked combined unbounded numerical induction, and a 2,534,065,761,683-step finite trajectory. The prepared H081SpacingBridge.never_of_avoidSpacingThreat theorem reduces nonhalting of all 25 compatible completions to the phase-one spacing guard, with an exact reset predecessor proved in H081SpacingPredecessor. The last reachability exclusion, original-source acceptance and global Cover remain open.
+**Status: intermediate research.** [Whole-run reduction](WHOLE_RUN.md) gives exact run-length transitions, a locally kernel-checked combined unbounded numerical induction, and a 2,534,065,761,683-step finite trajectory. The prepared H081SpacingBridge.never_of_avoidSpacingThreat theorem reduces nonhalting of all 25 compatible completions to the phase-one spacing guard, with an exact reset predecessor proved in H081SpacingPredecessor. The [marked-zero dynamics](MARKED_ZERO.md) gives a new paper-level classification of marker births and exact suffix-independent parity reductions, including two-run residual stacks and exclusion of blank-right primary births. The last reachability exclusion, original-source acceptance and global Cover remain open.
 
 ## Exact target and routing
 
@@ -78,7 +78,7 @@ A head-centred finite-window abstraction was also explored through radius 11. It
 
 ## Current research boundary and next work
 
-1. Continue from the [strongest whole-run reduction](WHOLE_RUN.md#strongest-current-reduction-phase-one-spacing-guard). Exclude ResetSpacingThreat (positive leading reset digit, second digit 0, third digit 1, then violation of AfterTwo). The combined numerical induction already discharges the previous 201/11101/short-continuation obligations. The four-gap fallback is also formalized. No finite simulation or failed abstraction establishes nonhalting.
+1. Continue from the [marked-zero reduction](MARKED_ZERO.md): constrain right stacks at authentic primary births and exclude marker exposure/copy events. Two exact reachable marker births refute global marker absence; the new parity formulas distinguish exposure from erasure. The prior numerical conditional induction and four-gap fallback remain available. No finite simulation or failed abstraction establishes nonhalting.
 2. A targeted composed-SMT FAR extension at DFA sizes 7–10 is reasonable if it does not duplicate another active search. Preserve per-size SAT/UNSAT/UNKNOWN outcomes.
 3. Confirm the exact H081 literal-2 embedding in the authenticated Canonical37 roster and the Raw132 E0=1LE parent refinement before claiming global impact. Use Agent 19's existing crosswalk; do not build a competing inventory.
 4. Group H088 / E0=1LF is already being handled by Agents 31 and 2; do not duplicate it.
