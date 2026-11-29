@@ -43,3 +43,21 @@ Generate the 636 mode-A/B or prefix certificates using the already source-accept
 ### Further source compression, 2026-11-29 13:46 UTC
 
 `gen_cropped_pump_macros.py` traces each of the 6,450 successful G calls, retaining the union of the visited blocks and one genuine lookahead block. It verifies the suffix is unchanged and generates the existing arbitrary-tail GPath certificate on the cropped prefix. The untouched suffix is then instantiated as a single exterior list. All 636 generated macros reproduced their exact full endpoints; the total local active prefixes contain 6,156 blocks (maximum 77) instead of 365,363 full input blocks. Generated source shrinks from 47,345,864 to 25,706,444 bytes. No new mathematical assumption: the existing finite_call proofs are universal in the tail, and the concrete endpoint padding checks are unchanged. The interval composition now uses 61 groups of at most 16 explicitly typed joins, followed by explicit group joins, instead of one huge inferred term. The full source acceptance remains pending; local compilation of the original and cropped macro modules is underway.
+
+
+### Hybrid certificate: 94 intervals, 2026-11-29 13:57 UTC
+
+Maximizing macro coverage was not the right optimization objective for actual source compilation. `hybrid_plan.py` retains only macro intervals of at least 10,000 transitions and merges consecutive literal work (up to 250,000 transitions, width capped at 512). Exact full endpoint reproduction is mandatory. The new plan has 67 macros and 27 literal gaps (16 distinct), with 2,549,592 literal transitions (7.14% of the total). The merged bank has 68,412 nodes, 141,753 references, and 7 width512 roots. For comparison: threshold 1000 -> 120 macros/67 gaps/60,022 nodes; 5000 -> 81/35/65,348; 20000 -> 47/23/72,628. Chosen threshold 10000 balances source elaboration cost and literal hierarchy size; no optimality claim.
+
+`gen_segmented_level.py` generalizes the accepted first-bridge root splitting to multiple roots while preserving every original leaf lookup index. At width512, the hybrid bank has 92 checked segments in 23 modules (128 references per segment, 4 segments per module). The entire hybrid hierarchy (all 205 generated source modules, including segmented width512 root) passed the local Lean check at 13:57 UTC; the first two joined groups passed as well. The earlier 39,722-node gap bank itself also passed local Lean checking; its 636-macro composition was superseded for efficiency.
+
+Reproduce the hybrid route after the full plan:
+```
+python hybrid_plan.py /tmp/pump.in /tmp/pump.end /tmp/compressed.json /tmp/hybrid.json
+python merge_gap_banks.py /tmp/hybrid.json /tmp/replay /tmp/hybrid.dag /tmp/hybrid-roots.json
+python gen_hier.py /tmp/hybrid.dag . --tag SuffixGap --chunk 64 --group 8 --max-width 256
+python gen_segmented_level.py /tmp/hybrid.dag . --tag SuffixGap --width 512 --chunk 128 --group 4
+python gen_compressed_pump_entry.py /tmp/hybrid.json /tmp/hybrid-roots.json .
+```
+
+The workflow target `compressed_suffix` (734b07ae, c61eabf3) now builds both smaller certificates plus the accepted phases, bridge1/2 and pump, then checks the complete exact frontier-to-pump theorem `F344Suffix.lean`. It emits the same `f344-frontier-suffix` artifact expected by `compressed_join`; the join restore whitelist includes all new modules. The new target does not change the original suffix_source route or Agent50's separate compressed_suffix_source. The original queued 46267056650 pump-only run was cancelled in favor of the dispatched full compressed_suffix target. Pending until the full Lean and graft audits succeed.
