@@ -18,6 +18,13 @@ PARENTS = {
     'u': '1RB---_1RC1LB_0RD1LA_1LD1RB_------_------',
     'v': '1RB---_1RC1LB_0RD0RA_1LD1RB_------_------',
     'w': '1RB---_1RC1LB_0RD1RA_1LD1RB_------_------',
+    'x': '1RB---_1RC1LB_0RD0RC_1LD1RB_------_------',
+    'y': '1RB---_1RC1LB_0RD1RC_1LD1RB_------_------',
+    'z': '1RB---_1RC1LB_0RD0LD_1LD1RB_------_------',
+    'aa': '1RB---_1RC1LB_0RD0LE_1LD1RB_------_------',
+    'ab': '1RB---_1RC1LB_0RD1LE_1LD1RB_------_------',
+    'ac': '1RB---_1RC1LB_0RD0RE_1LD1RB_------_------',
+    'ad': '1RB---_1RC1LB_0RD1RE_1LD1RB_------_------',
 }
 BOUND = 1000
 MOVES = [(w, r, q) for w in (0, 1) for r in (0, 1) for q in range(6)]
