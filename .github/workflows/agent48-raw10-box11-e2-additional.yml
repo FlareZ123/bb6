@@ -5,14 +5,19 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut, e4cut]
+        options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut, e4cut, e4scan]
         default: e2
+      b1:
+        description: 'B1 code for the E0=4 replay census'
+        type: choice
+        options: ['1','2','3','4','8','10','12','14','18','19','20','21','22','23','24']
+        default: '14'
 permissions:
   contents: write
   actions: read
 jobs:
   branch:
-    if: ${{ inputs.target != 'e4cut' }}
+    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4scan' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -77,5 +82,32 @@ jobs:
         with:
           name: box11-e4-hosted-cut-checked
           path: /tmp/box11-e4-output/
+          retention-days: 90
+          if-no-files-found: error
+
+  e4scan:
+    if: ${{ inputs.target == 'e4scan' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run E0=4 B1 replay census
+        run: node im-results/agent48-raw10-box11/e4-replay.cjs "${{ inputs.b1 }}"
+      - name: Commit replay census
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 48"
+          git config user.email "agent48@users.noreply.github.com"
+          git add "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json" "im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json"
+          git commit -m "Agent 48: record E0=4 B1=${{ inputs.b1 }} replay census"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ format('box11-e4-b1-{0}-replay', inputs.b1) }}
+          path: |
+            im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-replay-stats.json
+            im-results/agent48-raw10-box11/e4b${{ inputs.b1 }}-unresolved.json
           retention-days: 90
           if-no-files-found: error
