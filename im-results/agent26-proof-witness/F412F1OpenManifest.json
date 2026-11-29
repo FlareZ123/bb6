@@ -60,24 +60,19 @@
   },
   {
     "file": "F412TreeF10RE.lean",
-    "open": [
-      "1RB1RE1LC1LD1RF0LD0RE1LB1RC1RA---0RE",
-      "1RB---1LC0LF1RF0LD0RE1LB1RC1RD1RA0RE",
-      "1RB---1LC0RD1RF0LD0RE1LB1RC1RE1RA0RE",
-      "1RB---1LC1LC1RF0LD0RE1LB1RC1RE1RA0RE",
-      "1RB0RB1LC---1RF0LD0RE1LB1RC1RF0RA0RE",
-      "1RB0RD1LC---1RF0LD0RE1LB1RC1RF0RA0RE",
-      "1RB1RD1LC---1RF0LD0RE1LB1RC1RF0RA0RE"
-    ],
+    "open": [],
     "stats": {
       "window": 3357,
       "last": 915,
       "split": 186,
-      "external": 0,
-      "open": 7,
+      "external": 7,
+      "open": 0,
       "maxWidth": 11,
       "maxSteps": 243,
-      "states": 171222
+      "states": 171222,
+      "visitBudget": 6000,
+      "maxK": 12,
+      "ngramCap": 120000
     }
   },
   {
