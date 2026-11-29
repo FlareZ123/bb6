@@ -70,5 +70,45 @@
       "Raw36D122Octal",
       "BB6.Agent29D122Octal"
     ]
+  ],
+  [
+    "1RB1LD_1RC0RB_0RD---_0LD1RE_1LA0RF_1RC1LA",
+    [
+      "h",
+      "Raw36D122EarlierAdapters",
+      "BB6.Agent29D122EarlierAdapters.Variable"
+    ]
+  ],
+  [
+    "1RB0RB_1RC0RA_0RD---_0LD1RE_1LF0RE_1LA1LD",
+    [
+      "h",
+      "Raw36D122EarlierAdapters",
+      "BB6.Agent29D122EarlierAdapters.BRA"
+    ]
+  ],
+  [
+    "1RB0RB_1RC0RB_0RD---_0LD1RE_1LF0RE_1LA1LD",
+    [
+      "h",
+      "Raw36D122EarlierAdapters",
+      "BB6.Agent29D122EarlierAdapters.BRB"
+    ]
+  ],
+  [
+    "1RB1LD_1RC0RB_0RD---_0LD1RE_1LF0RE_1LA1LD",
+    [
+      "h",
+      "Raw36D122EarlierAdapters",
+      "BB6.Agent29D122EarlierAdapters.ALD"
+    ]
+  ],
+  [
+    "1RB1LE_1RC0RB_0RD---_0LD1RE_1LF0RE_1LA1LD",
+    [
+      "h",
+      "Raw36D122EarlierAdapters",
+      "BB6.Agent29D122EarlierAdapters.ALE"
+    ]
   ]
 ]
