@@ -1487,7 +1487,7 @@ jobs:
           import json, pathlib, shutil
           artifacts = {
               "d101": (pathlib.Path("/tmp/d112-deps"), "Raw36D101"),
-              "common": (pathlib.Path("/tmp/d112-common"), "Raw36Kid00"),
+              "common": (pathlib.Path("/tmp/d112-common"), "Raw36Branch"),
               "d102": (pathlib.Path("/tmp/d112-d102"), "Raw36D102"),
               "d114": (pathlib.Path("/tmp/d112-d114"), "Raw36D114"),
               "b101": (pathlib.Path("/tmp/d112-b101"), "Raw36B101"),
