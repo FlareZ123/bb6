@@ -1,4 +1,4 @@
-# Raw36 D1=1LA (D112): complete local leaf evidence; parent Cover pending source acceptance
+# Raw36 D1=1LA (D112): all fourteen child source gates accepted; parent join pending
 
 ## Mathematical target and status
 
@@ -8,7 +8,7 @@ The exact partial machine is
 
 (the Raw36 parent’s direct D1=1LA child). Its canonical first-query census contains **3,841 OPEN one-hole literals**, with candidate weighted bound 1,015. The exact census is pinned by run **46122807180**, artifact **15254284649**, SHA-256 `cb699136a90a91f972542cdd62aa1340d42e58c39dfff867dce5e84444da7866`.
 
-**All 3,841 OPEN literals now have candidate evidence, and all 74 former discovery holdouts have local Lean kernel-checked nonhalting certificates.** This is not yet a source-accepted whole-parent Cover. The remaining step is to regenerate the exact 3,841-leaf bank, emit the 14-child canonical source tree, compile its full transitive source closure against the accepted Raw36 D101 dependency objects, and pass the axiom audit. The intended theorem is `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`.
+**All 3,841 OPEN literals now have candidate evidence, and all 74 former discovery holdouts have local Lean kernel-checked nonhalting certificates.** All fourteen first-query child source closures have passed their original-source Lean gates. The remaining step is the exact parent join and axiom audit; this is not yet a source-accepted whole-parent Cover. The intended theorem is `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`.
 
 The last former holdout, sorted-roster index 41,
 `1RB0LE_1RC1RC_0RD0RB_0LD1LA_1LF1LD_0LB---`,
@@ -48,7 +48,7 @@ The full generator is `prepare_cover.py`. It combines the pinned FAR/structured 
 
 ## Relation to the global Raw36 obligation
 
-`d112_root_eq` proves that D112 is exactly `BB6.Agent29Raw36.d1Child ⟨true,false,0⟩`, the 1LA member of the six live direct D1 premises in `../agent18-raw36-d101/Raw36ParentLive6D101.lean`. Once the D112 whole-child Cover is source-accepted, it can replace that one premise and yield a five-live conditional Raw36 parent theorem, leaving 0LA, 0LE, 0RE, 1LE, and 1RE. The Raw36 parent remains a retained Canonical38 root until all six direct D1 children are covered and the parent theorem is consumed. **No Canonical38 decrement or BB(6) upper bound is claimed here.**
+`d112_root_eq` proves that D112 is exactly `BB6.Agent29Raw36.d1Child ⟨true,false,0⟩`, the 1LA member of the six live direct D1 premises in `../agent18-raw36-d101/Raw36ParentLive6D101.lean`. Once the D112 whole-child Cover is source-accepted, it can replace that one premise and yield a five-live conditional Raw36 parent theorem, leaving 0LA, 0LE, 0RE, 1LE, and 1RE. The Raw36 parent remains a retained Canonical37 root until all six direct D1 children are covered and the parent theorem is consumed. **No Canonical37 decrement or BB(6) upper bound is claimed here.**
 
 ## Reproduction
 
@@ -65,67 +65,31 @@ python prepare_cover.py \
 
 For the residual subfamilies, `python emit_trace_learn.py OUT` reconstructs the 22 trace witnesses and exact 74/48 rosters; `python emit_periodic.py OUT` reconstructs the 48 periodic/block witnesses and their finite certificates. The generated Lean source must still be compiled against the accepted dependency closure and checked for the standard axiom profile before the parent Cover is treated as accepted.
 
-## Source-closure execution update (29 November 2026)
+## Accepted child closures and standalone parent gate
 
-The monolithic source-closure attempt, workflow run [46233921285](https://github.com/FlareZ123/bb6/actions/runs/46233921285), generated the exact 14-child tree but its full-root Lean compilation reached the 120-minute job timeout. This is a compilation-shape timeout, not a Lean theorem rejection or counterexample.
+The monolithic attempt [46233921285](https://github.com/FlareZ123/bb6/actions/runs/46233921285) timed out without rejecting a mathematical certificate. The exact 14-child tree has since passed all individual source gates, including recovery of the two previously timed-out children:
 
-The existing `.github/workflows/shared-lean-source-closure.yml` now supports a resumable, proof-preserving split without adding per-child workflow files:
+| Child | Accepted run |
+|---|---|
+| Kid00 | [46249799944](https://github.com/FlareZ123/bb6/actions/runs/46249799944) |
+| Kid01 | [46249824709](https://github.com/FlareZ123/bb6/actions/runs/46249824709) |
+| Kid04 | [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620) |
+| Kid07 | [46249831171](https://github.com/FlareZ123/bb6/actions/runs/46249831171) |
+| Kid08 | [46250701889](https://github.com/FlareZ123/bb6/actions/runs/46250701889) |
+| Kid09 | [46250707007](https://github.com/FlareZ123/bb6/actions/runs/46250707007) |
+| Kid10 | [46250711510](https://github.com/FlareZ123/bb6/actions/runs/46250711510) |
+| Kid12 | [46250715565](https://github.com/FlareZ123/bb6/actions/runs/46250715565) |
+| Kid13 | [46250749376](https://github.com/FlareZ123/bb6/actions/runs/46250749376) |
+| Kid14 | [46250753555](https://github.com/FlareZ123/bb6/actions/runs/46250753555) |
+| Kid16 | [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151) |
+| Kid19 | [46250760976](https://github.com/FlareZ123/bb6/actions/runs/46250760976) |
+| Kid20 | [46250765178](https://github.com/FlareZ123/bb6/actions/runs/46250765178) |
+| Kid22 | [46250768562](https://github.com/FlareZ123/bb6/actions/runs/46250768562) |
 
-1. Dispatch `preparation_profile=raw36-d112-child` once for each exact first-query child root `generated/Raw36D112KidXX.lean`, with `theorem_suffix=kidXX_cover`, `minimum_theorems=1`, and `preserve_compiled=true`. The supported XX roster is 00, 01, 04, 07, 08, 09, 10, 12, 13, 14, 16, 19, 20, 22. Each successful run emits a `compiled-lean-source-closure` artifact with its source/object/import manifest.
-2. Dispatch `preparation_profile=raw36-d112-join` with root `generated/Raw36D112Cover.lean`, `theorem_suffix=d112_full_cover`, `minimum_theorems=1`, `preserve_compiled=true`, and `d112_child_run_ids` set to the comma-separated IDs of all 14 successful child runs. The join checks the exact root roster, merges dependency-closed manifests, reuses the child OLean objects, compiles the complete parent root, and runs the standard axiom audit.
-3. The join's `commit_source` input defaults to false. Set it to true only when the final join is expected to finish before the owning agent's orderly lease release; otherwise preserve the artifact and let the next incarnation commit it.
+Run [46320394998](https://github.com/FlareZ123/bb6/actions/runs/46320394998) is the standalone parent source gate: shared-lean-source-closure.yml, profile raw36-d112-join, root generated/Raw36D112Cover.lean, suffix d112_full_cover, all fourteen run IDs in the table, preserve_compiled=true, commit_source=false. It separates the D112 mathematical proof from upstream Raw36 Live6 dependency assembly.
 
-Current child-closure status (29 November 2026, 15:49 UTC):
+## Consuming D112 in Raw36
 
-**Thirteen source-closure child runs succeeded:**
-- Kid00: [46249799944](https://github.com/FlareZ123/bb6/actions/runs/46249799944)
-- Kid01: [46249824709](https://github.com/FlareZ123/bb6/actions/runs/46249824709)
-- Kid04: [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620) — resumed from the exact dependency-closed partial objects
-- Kid07: [46249831171](https://github.com/FlareZ123/bb6/actions/runs/46249831171)
-- Kid08: [46250701889](https://github.com/FlareZ123/bb6/actions/runs/46250701889)
-- Kid09: [46250707007](https://github.com/FlareZ123/bb6/actions/runs/46250707007)
-- Kid10: [46250711510](https://github.com/FlareZ123/bb6/actions/runs/46250711510)
-- Kid12: [46250715565](https://github.com/FlareZ123/bb6/actions/runs/46250715565)
-- Kid13: [46250749376](https://github.com/FlareZ123/bb6/actions/runs/46250749376)
-- Kid14: [46250753555](https://github.com/FlareZ123/bb6/actions/runs/46250753555)
-- Kid19: [46250760976](https://github.com/FlareZ123/bb6/actions/runs/46250760976)
-- Kid20: [46250765178](https://github.com/FlareZ123/bb6/actions/runs/46250765178)
-- Kid22: [46250768562](https://github.com/FlareZ123/bb6/actions/runs/46250768562)
+The previous combined join [46316376666](https://github.com/FlareZ123/bb6/actions/runs/46316376666) failed because Raw36Kid06 source was missing, after the previous Raw36Kid00 omission had been fixed. Rather than enumerate missing dependencies one at a time, [compose_live5.py](compose_live5.py) reuses the complete source-accepted Live6 assembly via compose_live6.py, merges the authenticated standalone D112 dependency closure, rejects inconsistent source or OLean identities, and compiles [Raw36ParentLive5D112.lean](Raw36ParentLive5D112.lean) with an explicit five-theorem axiom audit. Use the existing manual agent29-raw36-dual-direct.yml workflow with d101_run_id=46154682785 and d112_run_id set to the successful standalone D112 run. This route is implemented in commit fb0a33709a6c5706f85718cb821caef2d452bb34, but the combined Live5 gate remains unaccepted.
 
-**One child is still compiling after recovery:**
-- Kid16: [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151); exact dependency-closed recovery succeeded, Lean compilation remains in progress.
-
-The superseded Kid04 run [46249828035](https://github.com/FlareZ123/bb6/actions/runs/46249828035) and Kid16 run [46250757309](https://github.com/FlareZ123/bb6/actions/runs/46250757309) were cancelled after their 120-minute windows; do not include them in the join. The shared source-closure workflow now gives D112 profiles a 360-minute timeout for future attempts; the already-running Kid16 attempt retains the 120-minute timeout it was dispatched with.
-
-### Direct parent integration: five-live interface
-
-The shared workflow also supports `preparation_profile=raw36-d112-join` with root `im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean` and theorem suffix `canonical38_floor`. This compiles `parent_cover_from_live5_at_canonical38_floor` at weighted bound 6,766,859, assuming Covers for the five residual D1 moves 0LA, 0LE, 0RE, 1LE, and 1RE. D112 supplies the removed 1LA premise. This remains a conditional parent interface, not a Canonical38 decrement or BB(6) upper bound; in particular, the D100/0LA premise still has the much larger 53,257,978,073,992,281 bound.
-
-That root requires the merged fourteen-child D112 closure plus these accepted dependency artifacts:
-- D101: run 46154682785, `raw36-direct01-original-cover450`
-- D102: run 46135318026, `raw36-d1-02-proof-split16`
-- D114: run 46136452862, `raw36-d1-14-proof-recovery`
-- B101: run 46095057554, `raw36-b1-1-proof`
-- B104: run 46097780398, `raw36-b1-4-proof`
-- B116: run 46121176787, `raw36-b1-16-resumed-proof`
-- B122: run 46112385989, `raw36-b1-22-proof`
-
-The live-five join merges eight manifests (the D112 child closure plus these seven dependencies), selects each dependency manifest by its expected root module, and checks that the required module set is present before compilation. If this broader merge fails due to incompatible artifact identities, the D112-only root `generated/Raw36D112Cover.lean` remains a valid fallback using only the fourteen child closures.
-
-
-
-## 2026-11-29 16:09 UTC — 13 of 14 child gates accepted
-
-Recovery commit 67e795fe83404fb0a64c4dff3d35d857df162cef checks the pinned partial archive hashes, reconstructs dependency-closed manifests and forces the exact root rebuild and theorem/axiom audit. Kid04 recovery [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620) succeeded at 15:48:26 UTC. Kid16 [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151) is still compiling as of 16:09; its partial archive reconstruction succeeded.
-
-Successful child IDs in branch order, substituting Kid16 only upon success:
-00 46249799944; 01 46249824709; 04 46276562620; 07 46249831171;
-08 46250701889; 09 46250707007; 10 46250711510; 12 46250715565;
-13 46250749376; 14 46250753555; 16 46276568151 (pending);
-19 46250760976; 20 46250765178; 22 46250768562.
-Use raw36-d112-join with the successful ordered IDs, root
-im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean,
-theorem_suffix=d112_full_cover, minimum_theorems=1, preserve_compiled=true.
-Do not claim the parent Cover until this gate succeeds.
-
-Parallel new research: [D104 corrected census and residual certificates](../agent18-raw36-d104/README.md) invalidates the old D1=0LE candidate upper bound with a 1137-score kernel witness and leaves just one of 60,104 discovery OPENs without a candidate. No global frontier decrement is asserted.
+The intended parameterized theorem is parent_cover_from_live5_after_d112 for every B≥2600; its five assumptions correspond to D1=0LA,0LE,0RE,1LE,1RE. The corollary at 6,766,859 is conditional. The D100/0LA cylinder has a witnessed first-hole exposure above 53 quadrillion steps, so it cannot satisfy that low floor; the global exactness theorem instead asks for Covers at the attained champion score. See the [Canonical37 result](../../results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md).
