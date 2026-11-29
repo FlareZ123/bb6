@@ -147,9 +147,11 @@ theorem no_second_digit_wide_band_parent
     omega
   have hCbound : C < 220*n := by
     nlinarith [hsn,hCeq]
-  have h256pow : 256*2^d = 2^(d+8) := by
-    rw [Nat.pow_add]
-    norm_num
+  have h256pow :256*2^d=2^(d+8) := by
+    calc
+      256*2^d=2^d*256 := by ring
+      _=2^d*2^8 := by norm_num
+      _=2^(d+8) := by rw [Nat.pow_add]
   have h256n : 256*n < 2^(d+8) := by
     have h := Nat.mul_lt_mul_of_pos_left hnlt (by decide : 0<256)
     nlinarith [h,h256pow]
@@ -222,9 +224,12 @@ theorem no_second_digit_wide_band_parent
     exact geomSum_lt_two_mul_pow u L hu2
   have hnpos : 0<n := by positivity
   have h2n : 2*n < 2^c := by
-    have hsmall : 2*n < 2^(d+1) := by
-      have h := Nat.mul_lt_mul_of_pos_left hnlt (by decide : 0<2)
-      simpa [Nat.pow_succ,Nat.mul_comm] using h
+    have hsmall :2*n<2^(d+1) := by
+      have h := Nat.mul_lt_mul_of_pos_left hnlt (by decide :0<2)
+      calc
+        2*n<2*2^d := h
+        _=2^d*2 := by ring
+        _=2^(d+1) := by rw [Nat.pow_succ]
     exact lt_of_lt_of_le hsmall (pow_two_mono (d+1) c (by omega))
   have hnRlt : n*R < M := by
     calc
@@ -407,7 +412,12 @@ theorem no_second_digit_wide_band_parent
   have h8n :8*n<2^c := by
     have hsmall :8*n<2^(d+3) := by
       have h := Nat.mul_lt_mul_of_pos_left hnlt (by decide :0<8)
-      simpa [Nat.pow_succ,Nat.mul_comm] using h
+      calc
+        8*n<8*2^d := h
+        _=2^d*8 := by ring
+        _=2^(d+3) := by
+          rw [Nat.pow_add]
+          norm_num
     exact lt_of_lt_of_le hsmall (pow_two_mono (d+3) c (by omega))
   have h4nR :4*n*R<M := by
     calc
