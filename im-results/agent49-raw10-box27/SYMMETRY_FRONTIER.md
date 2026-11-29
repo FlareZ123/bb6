@@ -17,7 +17,7 @@ Exact projected counts (coordinate order D0,D1,E0,B1,F0; 20×25^4 = 7,812,500). 
 
 The last union covers 68.952%, a gain of 346,250 projected keys / 5,410,156,250 physical tables. No cylinder multiplicities are summed: enumeration marks the Boolean union. The exact source checker must accept both the prior bank and the new lemmas before this percentage can be reported as theorem-backed.
 
-The six fast D0 values are separate. Of 350 first-query children of the remaining 14 D0 codes, the union exhausts 139 whole children (137 direct, plus D0=14/D1=17 and its conjugate 21), leaving 211. The next target is a complete exact source-backed residual child, not more unstructured global percentages.
+The six fast D0 values are separate. At the initial-bank stage, of 350 first-query children of the remaining 14 D0 codes, the union exhausted 139 whole children (137 direct, plus D0=14/D1=17 and its conjugate 21), leaving 211 before the later child-specific work documented below. Subsequent exact source-backed child Covers are tracked in the current frontier section.
 
 ## Acceptance plan
 
@@ -31,7 +31,7 @@ The old D17 parent join failed locally only because `Fits` is an opaque universa
 
 The kernel checks `closedCount=139`, `pendingCount=211`, `canonicalCount=128`, finite orbit representative coverage, the exact source D0 list, machine conjugation, and `cover_iff_canonical`. Axiom audit for all exported proofs: propext, Classical.choice, Quot.sound only. The local Lean build used original .olean modules from artifacts 15251217019, 15241458628, 15243267878, 15243002975, 15243102794, 15242400417; these correspond to the cited successful CI runs. No global raw10 Cover decrement is claimed.
 
-Remaining canonical obligation values (D0, slot, allowed next codes):
+Original 128 canonical obligation values before the later child-specific reductions (D0, slot, allowed next codes):
 - 2, B1: 1 3 4 6 8 12 13 15 17 18 19 20
 - 3, B1: 1 2 3 4 6 8 10 12 13 14 15 16 17 18 19 20
 - 4, B1: 1 3 4 6 8 9 10 11 12 13 14 15 16 17 18 19 20
@@ -44,3 +44,14 @@ Remaining canonical obligation values (D0, slot, allowed next codes):
 - 20, E0: 1 2 3 4 5 6 7 8 12 13 14 15 16 17 18 19 20 21 22 23 24
 
 These are the actual source proof obligations. Close representative children with reusable proof-generating searches rather than adding percentages without parent join.
+
+## Current child-consumption frontier (29 November 2026)
+
+The 128-key quotient above is the baseline roster. Later complete-child proofs now support a sharper conditional reduction:
+
+- [Run 46278234571](https://github.com/FlareZ123/bb6/actions/runs/46278234571) source-accepts `Box27D12AcceptedJoin.cover_iff_remaining120_of_accepted`. It consumes the four D0=12 child bounds 12/3, 12/17, 12/19, and 12/20, while retaining 12/2, 12/4, 12/18, and 14/18 as explicit `ChildBound` premises. Thus the exact source-accepted theorem is a **conditional 120-key equivalence**, not an unconditional 120-key parent Cover.
+- The D0=12-only theorem `Box27D12AcceptedJoin.d12_bound` at weighted bound **1687** needs only 12/2, 12/4, and 12/18. The 12/2 120,851-node complete partition has a local kernel-accepted proof; 12/4 and 12/18 have hosted source closures in runs [46227514879](https://github.com/FlareZ123/bb6/actions/runs/46227514879) and [46227517978](https://github.com/FlareZ123/bb6/actions/runs/46227517978). `Box27D12CompleteParent.lean` now packages the hypothesis-free parent theorem, and workflow run [46287658872](https://github.com/FlareZ123/bb6/actions/runs/46287658872) is queued to regenerate 12/2 and compile the full source closure. Until it succeeds, do not describe the D0=12 parent as hosted source-accepted.
+- Three further canonical D0=14 children are source-accepted but not yet consumed by the 120-key adapter: 14/3 at bound **879** ([CI 46280993584](https://github.com/FlareZ123/bb6/actions/runs/46280993584)), 14/4 at bound **255** ([CI 46278629487](https://github.com/FlareZ123/bb6/actions/runs/46278629487)), and 14/20 at bound **262** ([CI 46281912654](https://github.com/FlareZ123/bb6/actions/runs/46281912654)). Adding these three exact child Covers to the 120-key equivalence would leave **117** canonical obligations; no 117-key source theorem has yet been compiled.
+- The 14/18 child is a locally kernel-checked complete candidate, but remains an explicit premise in the hosted 120-key theorem; its dependency-closed hosted source artifact is still required for an unconditional composition. The 14/19 child remains the active D0=14 holdout with 17 unresolved rows.
+
+The D0=12 complete-parent run and a future 117-key adapter are separate proof edges. Neither establishes the full Box27 parent, the Raw10 parent, or a global BB(6) upper bound. Do not sum projected union percentages or count a child as consumed by the parent until the exact Lean adapter has been checked.
