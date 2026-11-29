@@ -28,8 +28,9 @@ def expand(s):
 def prepare(family, child):
     assert family in ('0LE', '1LE') and re.fullmatch('[01][LR][A-F]', child)
     stem = 'Raw40A' + family + 'E0' + child
-    spec = json.loads(gzip.decompress(base64.b64decode(
-        (ROOT / f'e0-{family}-{child}-recipe.json.gz.b64').read_text())))
+    compressed = ROOT / f'e0-{family}-{child}-recipe.json.gz.b64'
+    plain = ROOT / f'e0-{family}-{child}-recipe.json'
+    spec = json.loads(gzip.decompress(base64.b64decode(compressed.read_text()))) if compressed.exists() else json.loads(plain.read_text())
     bundle = ROOT / f'e0-{family}-{child}-proofs.json.gz.b64'
     if bundle.exists():
         expected = {
