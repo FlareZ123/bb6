@@ -75,7 +75,7 @@ The new `Raw140BMarkerCover.exceptionalPost` and `lowPost` compose this with the
 - `generate_raw140_marker_exception.py`: exact 143-step C-counter-to-prep31 generator.
 - `.github/workflows/agent10-nov26-weighted-leaves.yml`: the `raw140-three-hole-all` target source-compiles the cover and audits route / composition theorem axioms. It pins the Raw140 `BlockFAR` source to `im-results/agent13-block-far/BlockFAR.lean` to avoid the repository's duplicate module name.
 
-The run `46221937264` was dispatched before the exceptional extension was added and therefore cannot verify `exceptionalPost`, `lowPost`, or `high*_post`. A subsequent run must check the current workflow head before treating those declarations as kernel-verified.
+The run `46221937264` failed before reaching the B-marker step: the preceding `Raw140ThreeHoleCut` closure found the repository's duplicate `BlockFAR` module. The workflow now pins that closure as well as the B-marker closure to `im-results/agent13-block-far/BlockFAR.lean`. Run `46222680847` was dispatched on the code containing the exceptional extension, but its source gate is still in progress; treat `exceptionalPost`, `lowPost`, and `high*_post` as pending until its result is inspected.
 
 ## Prep-frame probe (simulation only)
 
