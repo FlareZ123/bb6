@@ -26,7 +26,7 @@ Exact disjoint partition of the 60,104 OPEN roster:
 - 75 newly discovered/replayed structured certificates, all locally
   independently kernel-checked under Lean 4.36.0-rc2; standard axioms only;
 - 3 late translated cycles, locally kernel-checked in Raw36D104Late.lean;
-- The sole literal without a census-derived candidate certificate is `1RB1LD_1RC0RB_0RD1RF_0LD0LE_1RA1LE_---0LD`. A universal nonhalting proof candidate now exists in `Raw36D104BinaryCounter.lean`; it formalizes a six-phase runway coupled to a width-(k+3) binary counter. The corrected source leaves F0 unassigned (outer `none`), so its theorem quantifies over every F0 completion. Source acceptance is pending shared closure run 46310633317; do not count this leaf as accepted until that run passes.
+- The sole literal without a census-derived candidate certificate was `1RB1LD_1RC0RB_0RD1RF_0LD0LE_1RA1LE_---0LD`. It now has a source-accepted universal nonhalting proof in `Raw36D104BinaryCounter.lean`: a six-phase runway coupled to a width-(k+3) binary counter, with F0 left genuinely unassigned (outer `none`). Lean 4.36.0-rc2 source closure and the printed-axiom audit passed in [CI 46310633317](https://github.com/FlareZ123/bb6/actions/runs/46310633317), compiled artifact 15330146385.
 
 The 75 new structured rows reside in new-structured42.tsv (42), 
 new-structured25.tsv (25), compressed-hard16.tsv (2), compressed-hard6.tsv
@@ -57,19 +57,17 @@ acceptance or global frontier decrement is claimed.
 
 ## Remaining research
 The former million-step/suffix-language investigation is superseded by the
-binary-counter proof candidate in `Raw36D104BinaryCounter.lean`. It defines
-the exact D104 partial table with only F0 unassigned, proves blank-root entry
-into epoch 0 at step 542, and proves a strictly positive transition from every
-epoch k to epoch k+1. The invariant is the existential family of epoch
+source-accepted binary-counter proof in `Raw36D104BinaryCounter.lean`. It
+defines the exact D104 partial table with only F0 unassigned, proves blank-root
+entry into epoch 0 at step 542, and proves a strictly positive transition from
+every epoch k to epoch k+1. The invariant is the existential family of epoch
 configurations; the six-phase runway and binary counter establish the
-induction without a finite simulation cutoff. The first source-closure
-attempt is run 46310633317 (root theorem suffix `.never`, Lean 4.36.0-rc2);
-acceptance remains pending.
+induction without a finite simulation cutoff. The transitive Lean 4.36.0-rc2
+source compile and printed-axiom audit passed in CI 46310633317.
 
-If run 46310633317 passes, the last discovery holdout has a source-accepted
-universal nonhalting proof. That still does not complete the D104 child or
-root: the other 60,103 census candidates and the full canonical audit tree
-need source compilation, then all 15 nontrivial E1 children must be assembled
-through the existing D112 semantic join architecture and
-`Raw36D104Cut.cut2100`. No D104 root acceptance or global frontier
-decrement is claimed.
+The last discovery holdout therefore has a source-accepted universal
+nonhalting proof. That still does not complete the D104 child or root: the
+other 60,103 census candidates and the full canonical audit tree need source
+compilation, then all 15 nontrivial E1 children must be assembled through the
+existing D112 semantic join architecture and `Raw36D104Cut.cut2100`. No D104
+root acceptance or global frontier decrement is claimed.
