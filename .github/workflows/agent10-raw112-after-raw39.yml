@@ -75,7 +75,13 @@ jobs:
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
-          canonical="$work/canonical"
+          # Accepted proof objects are extracted under parts/<artifact>/<part>,
+          # not directly into the artifact work directory.  Resolve the exact
+          # import root from the source-checked Raw112 successor produced above.
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { printf 'Expected one authenticated Canonical38 import root, found %s\\n' "${#canonical_dirs[@]}" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
+          echo "Authenticated Canonical38 import root: $canonical"
           out="$work/root-sibling-refinement"
           mkdir -p "$out"
           for dep in Raw112ClosedCover FourHoleResidualRoster WeightedTNF CanonicalFrontier; do
