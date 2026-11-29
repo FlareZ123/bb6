@@ -9,8 +9,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from gen_phase_prefixes import generate
+from gen_finite_calls import bools, bl
 
 WIDTH = 4096
+PHASE0_CALLS = 23_572_119_538
 PHASE1_CALLS = 1_654_991_712
 
 def main() -> None:
@@ -44,12 +46,22 @@ def main() -> None:
     if not names:
         raise SystemExit("Phase1Calls.lean has no final #print axioms theorem")
     path_name = names[-1]
+    _, phase0_goal, _, _, phase0_data = generate(0, 10, PHASE0_CALLS, 0, with_data=True)
     _, phase1_goal, phase1_n, phase1_macro_count = generate(1, 2, PHASE1_CALLS, 1)
     if phase1_n < 2 or phase1_macro_count <= 0:
         raise SystemExit(f"unexpected phase-one prefix generation: {(phase1_n, phase1_macro_count)}")
 
     start_word = int(w[::-1], 2)
     end_word = int(W[::-1], 2)
+    start_left = bools(phase0_data["left"])
+    start_right = bools(phase0_data["right"])
+    start_sentinel = bl(phase0_data["sentinel"])
+    start_left_target = f"({start_left} ++ ({start_sentinel} :: Phase0.finalBits))"
+    start_left_pad = f"(bridge0Summary.a.h - ({len(phase0_data['left']) + 1} + Phase0.finalBits.length))"
+    start_right_pad = f"(4096 - bridge0Summary.a.h - {len(phase0_data['right'])})"
+    end_left_target = "(bridge0NextPrefix.l ++ BB6.Agent50F344Finite.Phase1.initialBits)"
+    end_left_pad = "(bridge0Summary.b.h - (bridge0NextPrefix.l.length + BB6.Agent50F344Finite.Phase1.initialBits.length))"
+    end_right_pad = "(4096 - bridge0Summary.b.h)"
     text = f"""import BlankPhase0
 import Phase1Calls
 import PhasePrefixes
@@ -63,6 +75,7 @@ set_option maxHeartbeats 0
 namespace BB6.Agent50F344Finite
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller BB6.Agent50HierBlock
 
+def bridge0NextPrefix : Z0 := frontB 1 []
 def bridge0Summary : Summary :=
   ⟨⟨{q}, {h+1}, {start_word}⟩, ⟨{Q}, {H+1}, {end_word}⟩, {cost}⟩
 
@@ -73,15 +86,43 @@ theorem bridge0_exec :
     Exec (cfg {WIDTH} bridge0Summary.a [] []) (cfg {WIDTH} bridge0Summary.b [] []) :=
   ⟨bridge0Summary.cost, by decide, bridge0Summary_good [] []⟩
 
+theorem bridge0_start_left_padded :
+    (cfg {WIDTH} bridge0Summary.a [] []).l =
+      {start_left_target} ++ List.replicate {start_left_pad} false := by decide
+
+theorem bridge0_start_right_padded :
+    (cfg {WIDTH} bridge0Summary.a [] []).r =
+      {start_right} ++ List.replicate {start_right_pad} false := by decide
+
 theorem bridge0_start_eq :
     ZEq (cfg {WIDTH} bridge0Summary.a [] [])
       (phase0_preEvent BB6.Agent50F344Finite.Phase0.finalBits) := by
-  decide
+  refine ⟨rfl, ?_, ?_⟩
+  · change WordEq (cfg {WIDTH} bridge0Summary.a [] []).l {start_left_target}
+    rw [bridge0_start_left_padded]
+    exact word_symm (word_append_zeros {start_left_target} {start_left_pad})
+  · change WordEq (cfg {WIDTH} bridge0Summary.a [] []).r {start_right}
+    rw [bridge0_start_right_padded]
+    exact word_symm (word_append_zeros {start_right} {start_right_pad})
+
+theorem bridge0_end_left_padded :
+    (cfg {WIDTH} bridge0Summary.b [] []).l =
+      {end_left_target} ++ List.replicate {end_left_pad} false := by decide
+
+theorem bridge0_end_right_padded :
+    (cfg {WIDTH} bridge0Summary.b [] []).r =
+      List.replicate {end_right_pad} false := by decide
 
 theorem bridge0_end_eq :
     ZEq (cfg {WIDTH} bridge0Summary.b [] [])
       (frontB 1 BB6.Agent50F344Finite.Phase1.initialBits) := by
-  decide
+  refine ⟨rfl, ?_, ?_⟩
+  · change WordEq (cfg {WIDTH} bridge0Summary.b [] []).l {end_left_target}
+    rw [bridge0_end_left_padded]
+    exact word_symm (word_append_zeros {end_left_target} {end_left_pad})
+  · change WordEq (cfg {WIDTH} bridge0Summary.b [] []).r []
+    rw [bridge0_end_right_padded]
+    exact word_symm (word_append_zeros [] {end_right_pad})
 
 theorem bridge0_entry :
     EqExec (phase0_preEvent BB6.Agent50F344Finite.Phase0.finalBits)
@@ -99,6 +140,10 @@ theorem blank_to_phase1_preEvent :
 
 #print axioms bridge0Summary_good
 #print axioms bridge0_exec
+#print axioms bridge0_start_left_padded
+#print axioms bridge0_start_right_padded
+#print axioms bridge0_end_left_padded
+#print axioms bridge0_end_right_padded
 #print axioms bridge0_entry
 #print axioms blank_to_phase1_preEvent
 
