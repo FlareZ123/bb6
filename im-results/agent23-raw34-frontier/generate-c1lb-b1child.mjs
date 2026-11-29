@@ -11,9 +11,25 @@ import {createHash} from "node:crypto";
 const out=resolve(process.argv[2]), far=resolve(process.argv[3]), a=Number(process.argv[4]), cap=Number(process.argv[5]||300);
 mkdirSync(out,{recursive:true});
 assert([2,6,8,12,14,18,24].includes(a), 'unsupported B1 code '+a);
-const parent=[21,0,22,a,11,15,16,23,0,0,0,0], B=431;
+const parent=[21,0,22,a,11,15,16,23,0,0,0,0], B=[6,18].includes(a)?2000:431;
 const {build,choice}=makeBuilder(cap);
-const b=build(parent,200000);
+// A bounded exact query is an untrusted proposed split/last/halt; Lean checks it.
+function lateQuery(p){
+ if(![6,18].includes(a))return null;
+ const holes=p.filter(x=>!x).length;
+ if(holes!==1&&!(a===6&&holes===2&&p[1]===0&&p[11]===0&&p[8]===7&&((p[9]===4&&p[10]===9)||(p[9]===16&&p[10]===22))))return null;
+ let q=0,h=0,ones=new Set();
+ for(let t=0;t<=B-10;t++){
+  const slot=2*q+Number(ones.has(h)),code=p[slot];
+  if(!code)return ["split",slot,t];
+  if(code===1)return ["halt",t];
+  const c=code-2;
+  if(c>=12)ones.add(h);else ones.delete(h);
+  h+=c%12>=6?1:-1;q=c%6;
+ }
+ return null;
+}
+const b=build(parent,200000,lateQuery);
 if(!b) throw new Error('builder exceeded 200000 nodes');
 const nr=b.rows.length;
 assert(b.bound < B, 'finite halt bound exceeds weighted bound');
@@ -65,7 +81,11 @@ const nested=new Map([
  [[21,18,22,14,11,15,16,23,7,4,3,0],"d",false],
  [[21,18,22,14,11,15,16,23,19,4,3,0],"e",false],
  [[21,19,22,14,11,15,16,23,3,0,6,4],"d",true],
- [[21,19,22,14,11,15,16,23,3,0,18,4],"e",true]
+ [[21,19,22,14,11,15,16,23,3,0,18,4],"e",true],
+ [[21,0,22,6,11,15,16,23,2,13,19,4],"f",false],
+ [[21,0,22,18,11,15,16,23,2,19,6,4],"g",false],
+ [[21,0,22,18,11,15,16,23,7,19,20,4],"h",false],
+ [[21,2,22,18,11,15,16,23,20,19,0,4],"i",false]
 ].map(([p,k,s])=>[key(p),[k,s]]));
 let pending=b.rows.map((p,i)=>({p,i})),certs=new Map();
 for(const limit of [4,5,6]){
