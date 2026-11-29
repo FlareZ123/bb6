@@ -101,9 +101,9 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0-rc4
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch and build pinned original Cryptids source
+      - name: Build pinned original Cryptids source with its locked toolchain
         working-directory: /tmp
         run: |
           set -euo pipefail
@@ -112,7 +112,7 @@ jobs:
           test "$(git -C /tmp/cryptids rev-parse HEAD)" = ced8f9f44f67a167d5ecc03e687b048c67926371
           sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache /usr/share/dotnet /usr/share/swift /usr/local/share/powershell
           cd /tmp/cryptids
-          elan override set leanprover/lean4:v4.36.0-rc2
+          elan override set leanprover/lean4:v4.35.0-rc4
           lake exe cache get
           lake build BusyBeaver.BB6.M_1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_HHH0LD
       - name: Compile exact inverse, cancellation certificate, and wide-band proofs
