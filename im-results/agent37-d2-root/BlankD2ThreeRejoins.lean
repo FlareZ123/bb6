@@ -105,6 +105,32 @@ theorem root_D2_halts_iff_rejoin3 :
   exact (BB6.Agent36.halts_after_exact_prefix time3 root (run time3 root) rfl).trans
     (BB6.Agent36.source_halts_iff_obsEq root_D2_third_reentry)
 
+/-- The time of the third reentry includes the final B macro. -/
+theorem time3_ge_last_b : BB6.Agent25BGeneral.bCost t3 ≤ time3 := by
+  unfold time3 cost3
+  omega
+
+/-- A live third reentry excludes all earlier halting times by absorption. -/
+private theorem no_early_halt (T k : Nat) (c : Cfg)
+    (hk : k ≤ T) (hT : (run T c).st = 5) :
+    (run k c).st ≠ 6 := by
+  intro hh
+  have hsplit : k+(T-k)=T := by omega
+  have he : (run (k+(T-k)) c).st = 6 := by
+    rw [run_add, BB6.Agent36.run_terminal _ _ hh]
+    exact hh
+  rw [hsplit,hT] at he
+  contradiction
+
+theorem root_D2_no_halt_before_time3 (k : Nat) (hk : k ≤ time3) :
+    (run k (BB6.Agent36.sourceBlank (2 : Fin 6))).st ≠ 6 := by
+  have hs := root_D2_third_reentry.2.2.2
+  change (run time3 root).st = 5 at hs
+  exact no_early_halt time3 k root hk hs
+
+#print axioms time3_ge_last_b
+#print axioms root_D2_no_halt_before_time3
+
 #print axioms root_D2_first_reentry
 #print axioms root_D2_second_reentry
 #print axioms root_D2_third_reentry
