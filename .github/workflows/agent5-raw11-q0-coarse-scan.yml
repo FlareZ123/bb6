@@ -1474,14 +1474,6 @@ jobs:
               raise SystemExit('aggregate compile failed outside the resumable timeout case or used a forbidden axiom marker')
           PY
 
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: raw11-q0-partial-union-${{ inputs.parent_id }}
-          path: /tmp/coarse-union/
-          if-no-files-found: ignore
-          retention-days: 30
-
       - name: Record immutable recovery input hashes
         env:
           ID: ${{ inputs.parent_id }}
@@ -1560,6 +1552,14 @@ jobs:
               raise SystemExit(f'aggregate recovery does not yet cover every exact root module: {missing}')
           print(f'all {len(expected)} exact root modules and the aggregate module are present in the dependency-closed manifest')
           PY
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: raw11-q0-partial-union-${{ inputs.parent_id }}
+          path: /tmp/coarse-union/
+          if-no-files-found: ignore
+          retention-days: 30
+
       - uses: actions/upload-artifact@v4
         with:
           name: raw11-q0-coarse-union-${{ inputs.parent_id }}
