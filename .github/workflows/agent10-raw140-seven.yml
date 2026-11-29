@@ -5,7 +5,7 @@ on:
       target:
         description: Independently checked growth family
         type: choice
-        options: [seven, extra, long4, long79, doubleLocal, doubleCore, double, variantLoops, variantTransfer, threeHoleCut, erSweep, erSuffix, erExit, bank42, counter42, right42, counter42full, low42, dterms42, source42, mixedTerms42, sourceReach42, cover42, cbank42, d86, c86, cover86, cut86, cutFamily, cut42Family, section37, clusterEntry, erEntry37, erClosed, rootBridge37, sectionEntries]
+        options: [seven, extra, long4, long79, doubleLocal, doubleCore, double, variantLoops, variantTransfer, threeHoleCut, erSweep, erSuffix, erExit, bank42, counter42, right42, counter42full, low42, dterms42, source42, mixedTerms42, sourceReach42, cover42, cbank42, d86, c86, cover86, cut86, cutFamily, cut42Family, section37, clusterEntry, erEntry37, erClosed, rootBridge37, sectionEntries, siblings4374]
         default: extra
 permissions:
   contents: read
@@ -40,6 +40,18 @@ jobs:
             done
             mkdir -p /tmp/raw140-source42
             cp Raw140*.lean generate_raw140_42*.py generate_raw140_42*.js /tmp/raw140-source42/
+          elif [ "$TARGET" = siblings4374 ]; then
+            cd im-results/agent10-nov26-cryptids
+            for g in double variant_transfer 42_counter er_suffix; do
+              node "generate_raw140_${g}.js"
+            done
+            python generate_raw140_marker_low.py > Raw140BMarkerLow.lean
+            python generate_raw140_marker_exception.py > Raw140BMarkerExceptional.lean
+            cd ../..
+            python tools/lean_compile_closure.py --workdir /tmp/raw140-siblings4374 --jobs 3 --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean im-results/agent10-nov26-cryptids/Raw140SiblingReturn.lean 2>&1 | tee /tmp/raw140-proof.log
+            for t in firstBR43 firstBR74 secondBR43 secondBR74 iterateA; do
+              python im-results/agent4-raw109/audit_axioms.py /tmp/raw140-proof.log "Raw140SiblingReturn.$t"
+            done
           elif [ "$TARGET" = mixedTerms42 ]; then
             node im-results/agent10-nov26-cryptids/generate_raw140_double.js
             node im-results/agent10-nov26-cryptids/generate_raw140_variant_transfer.js
@@ -348,6 +360,7 @@ jobs:
           path: |
             /tmp/raw140-proof.log
             /tmp/raw140-c86/*.lean
+            /tmp/raw140-siblings4374/*.lean
             /tmp/raw140-source42/
             /tmp/raw140-cut/Raw140*.lean
             im-results/agent10-nov26-cryptids/raw140-three-hole-pending.json
