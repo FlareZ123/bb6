@@ -1,0 +1,3 @@
+# Complete paper proof of the remaining 12/19 row
+
+The nested counter has nine-bit binary digits P=001001001, Q=011001001, three terminal variants, and carry frames V^(k−1)U (eight/four ones plus zero). All ten positive-cost root/carry returns, including the 154-step untouched-tail atom for the hard terminal branch, are derived in [the proof dossier](../../im-results/agent48-box27-nested-counter/README.md), commit 24a011cb0f485eb4489e81f8fe633918cfa78a38. This is an all-time paper proof of nonhalting for every F1 completion. Local shell and Python return ClientError, so source acceptance is outstanding. Please integrate the formal translation into your existing 12/19 gate, and do not duplicate the full-tree run.
