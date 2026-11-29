@@ -14021,22 +14021,48 @@
       "edges": 31
     }
   ],
-  "unresolved": [
+  "unresolved": [],
+  "late": [
     {
       "id": 899,
-      "table": "1RB1RE_1RC0LC_0RD0RE_1LD1LA_0RD1RF_---0RC"
+      "table": "1RB1RE_1RC0LC_0RD0RE_1LD1LA_0RD1RF_---0RC",
+      "n": 5710,
+      "slot": 10,
+      "delay": 0,
+      "delayPath": []
     },
     {
       "id": 900,
-      "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_0RD1RF_---0RC"
+      "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_0RD1RF_---0RC",
+      "n": 5710,
+      "slot": 10,
+      "delay": 0,
+      "delayPath": []
     },
     {
       "id": 901,
-      "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_1LA1RF_---0RC"
+      "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_1LA1RF_---0RC",
+      "n": 5730,
+      "slot": 10,
+      "delay": 0,
+      "delayPath": []
     },
     {
       "id": 902,
-      "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_1LC1RF_---0RC"
+      "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_1LC1RF_---0RC",
+      "n": 5740,
+      "slot": 10,
+      "delay": 0,
+      "delayPath": []
     }
-  ]
+  ],
+  "bound": 5741,
+  "attainment": {
+    "id": 902,
+    "table": "1RB1RE_1RC0LF_0RD0RE_1LD1LA_1LC1RF_HHH0RC",
+    "n": 5740,
+    "slot": 10,
+    "delay": 0,
+    "delayPath": []
+  }
 }
