@@ -116,10 +116,47 @@ carry nonempty suffixes and cannot use the exact theorem without a stronger
 framed/extended transition. These data prioritize the ordinary cases but do
 not establish any infinite run.
 
+
+## New frame-preserving continuation into BGeneral (certificate added; CI pending)
+
+A separate generated Lean certificate now covers the four ordinary residual frontiers
+`(n,s)=(0,s6421),(0,s6405),(1,s64),(1,s6221)` at `p=1,q=0,k=7`.
+Unlike the older first-hit `prep31` table above, this route stops before reading
+the left frame and therefore works for arbitrary `X`:
+
+| Residual | Primitive steps | Right word at `boundary 4 false X` |
+|---|---:|---|
+| `s6421`, `s6405` | 695 | `1^8 5 1^4 5 2 1 5` |
+| `s64` | 797 | `1^8 5 1^6 5^2 4 2` |
+| `s6221` | 789 | `1^8 5 1^6 5 2 1 5` |
+
+More importantly, each frame theorem composes with
+`Raw14042BGeneral.exitFront`: if the left frame is
+`U 3 (j+1) ++ AB (n+1) ++ X'`, the frontier reaches
+`boundary 4 true (3::3::3::X')` with right side
+`1 ++ TA n ++ U 1 j ++ Y`, where `Y` is the corresponding word in the table.
+This is a parameterized bridge into the existing BGeneral bank machinery and
+does not require an empty frame.
+
+For the special case `X=[]`, a second finite certificate continues through the
+C-counter: `s6421/s6405` reach `counterCfg 8 0 (3^19 2) c32`,
+`s64` reaches `counterCfg 8 0 (3^23 2) c32`, and `s6221` reaches
+`counterCfg 8 0 (3^21 2) c32`. Applying the existing `counterIter` and
+`depleteC` theorems reaches the next BL boundaries. This empty-frame
+continuation is distinct from the arbitrary-frame BGeneral bridge.
+
+The source and generator are `Raw140BMarkerCounterEntry.lean`,
+`generate_raw140_bmarker_counter_entry.py`, and
+`Raw140BMarkerCounterEntry.md`. The workflow now compiles the generated module
+and audits the frame, BGeneral, and C-counter composition theorems. Treat the
+mathematical claims as certificate candidates until that source gate completes;
+the prior empirical first-hit table remains a separate experiment.
+
+
 ## Highest-value next work
 
 1. Run the current `raw140-three-hole-all` source gate and fix any Lean elaboration or dependency-resolution failures.
-2. Close the ten ordinary double-ones ER frontiers. The suffixes are exactly `215`, `42`, and `2222`; avoid restarting the already-closed low-route derivation.
+2. Specialize the new frame-preserving BGeneral bridge to the actual blank-start left frame. In particular, establish whether the residual frame has the required `U3(j+1) ++ AB(n+1) ++ X` shape; then close the remaining ordinary double-ones ER frontiers without repeating the low-route derivation.
 3. Investigate the normalized BL 6-bank frontier against the `prep31/prep32/prep315/prep325` suffix transducer in `Raw14042CounterLocal`. For the exceptional post-frontier with `j=0,1,2` and `k=7`, the block simulator finds an exact right suffix `332` after 70 block exits (194 primitive steps), so the existing `prep32` theorem applies at that sample point. The corresponding left outputs are `2 6^8 5 3^3 5^4` for `j=0`, and `2 6^8 7 3^(6j-1) 1 3^(3j+3) 5^4` for `j=1,2`. This 70-step parameterized bridge is not yet Lean-generated or proved.
 
 For `j=1,2`, continuing the same simulation from the exceptional post-frontier
