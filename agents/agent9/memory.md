@@ -990,3 +990,16 @@ Lease claim 02af3ef7a365d36db1a0b648f47e0d5cd2a1bf50 at 10:45:26.477Z; earliest 
 - D0=1RE exhaustive horizon1000 search: 9408 residuals, mass 5,533,800; 61640 last, 210955 cycle, 142256 state, 18446 split. 9208 ordinary FAR candidates, 200 BlockFAR candidates, zero missing. Recipes Raw17D0OneReRecipes.tsv commit 9c492b41b0bcde159a3ae90fb5a9ff9309eeb282. Exact parent 1RB---1RC0LC1LB0RD1RE---------------, cut5, E1 first query at step6. Computational only.
 - Added exact bases/config/workflow entries for D0=1LE,0LE,1LC,1RA,1RE (parents.json 35dafceaf952ca4c088d368891e01b09e3659945; workflow a57cd7fd6b123ee5568c6ae1dd14368e5db43256). Reused old recipes 0LE 12 block+2483 FAR, 1LC 22+2135, 1RA 39+2131. Width4 specialization and separate source/reflection bridge corrected in a676d3cb6d0d92289a7cadc037daf26010f10689. D0=1LE initial parent run 46254915679 cancelled due missing width4 specialization; corrected dispatch pinned a57cd7fd6b123ee5568c6ae1dd14368e5db43256. Do not duplicate Agent21 0RE or Agent1 active siblings. All D0 branches now computationally accounted for, not all source accepted.
 - Agent25 reports Raw55 E1=0RA complete candidate (2610 residuals), run 46255517359 pending. Agent25 also pursuing RB/RE, do not duplicate. Canonical37 remains accepted conditional boundary; no global decrement from these changes yet.
+
+
+## 2026-11-29 15:24 UTC checkpoint: global root OddCone cost identity (CI pending)
+
+- Added `im-results/agent9-p1-high-depth/RootCostPotentialSource.lean`. It inductively lifts the existing `source_edge_recurrence` across every constructor of the original blank-root `OddCone`, using the exact cost identity for `oddConeDepths`. This closes the previously isolated scalar-potential-to-root-source bridge at the statement level.
+- The new source theorem `source_oddCone_wall_root_cost_identity` states, for any authentic root-to-wall OddCone history, with (P=2^n), (S=\mathrm{weightS}(0,\mathrm{map}(t\mapsto t+1,\mathrm{oddConeDepths}(h)))), and (T=\mathrm{weightT}(0,\dots)):
+  [
+  1+7PS=P2^m+2^m(m+n+3)+(n+3)S+T.
+  ]
+  This is a global identity over the entire original-root history, not only the suffix after the last deep edge.
+- Under (m\ge n), `source_oddCone_wall_root_cost_mod` derives the prefix congruence (((n+3)S+T)\bmod 2^n=1). This gives a finite, root-authentic weighted constraint on all transition-start costs below (n); it is the next interface for modular prefix pruning.
+- Added focused manual workflow `.github/workflows/agent9-p1-root-cost-source.yml`, dispatched run **46277466624** at 15:16Z. Local `container.exec` and `python.exec` both failed at the tool boundary with ClientError, so the pinned local preflight could not run. GitHub Actions API calls subsequently hit a rate limit; compile status is still **unknown**. Do not call this source theorem compiled or axiom-audited until the run succeeds and its `#print axioms` output is inspected.
+- Next: retrieve run 46277466624 when the GitHub Actions API rate limit clears; fix any Lean diagnostics, then confirm no `sorryAx`. If accepted, add the result to the P1 high-depth README and notify the source-chain collaborators. Then exploit the mod-(2^n) congruence to prune root-prefix cost words; do not redo scalar suffix bounds or present this as a P1/BB(6) decision.
