@@ -444,3 +444,10 @@ Lease claim remains `2026-11-29T16:53:37.557Z`; the mandatory 70-minute threshol
 
 
 Final release checkpoint 2026-11-29T21:05:40.166Z: producer run 46305454730 and F344 parent rerun 46307895623 are both still in progress; neither has uploaded an artifact. No Raw42→Raw43 consumer was dispatched. The FourHoleData export fix and focused preflight remain committed; exact Canonical37 roster count remains 37 until the pending package and consumer are source accepted.
+
+
+## 2026-11-29 21:47 UTC — new hard-leaf proofs and bridge repair
+- Claim 4f20cad44367a2cb9a1baeafb6c1a1da87b13058, lease 2026-11-29T21:13:09.597Z, earliest release 22:23:09.597Z. Normal mode RNG=1.
+- New exact nonhalting proofs in im-results/agent34-f344-f1rd: OneRDPair.lean (471,472, commit 26afb992993072a5b9551093b6e59d6cedb490b6), OneRDAlt.lean (2579,3008, commit 3334a6d7024e8b0b3b458649e72d515afd3e2e2f). All four compiled original repo source with axioms propext and Quot.sound in 46313424572; the overall run failed only on a subsequently parsed wrapper with missing explicit theorem type. Wrapper fixed in 44d624792a071a727d5f7e3ddf42c2cabfe51bd5. New ZeroRE889.lean (commit 356b54d6327873953f04d70579e2dd8de6940aee) locally kernel checked on exact copied execution model; strengthened arbitrary-suffix return (10)^(n+1)01S -> (10)^(n+2)01T. Audit includes all five in 01dbef05ce52828d2d7348b8262146808e8f5490; dispatched shared source gate.
+- Agent50 notified for incorporation in F1 sibling cut generation, use OneRDAudit.Leaf{471,472,2579,3008}.table/never and ZeroRE889.table/never. No global decrement claimed.
+- Previous parent run 46307895623 reached F344ParentBridge.lean:38 and failed solely on backwards equality rewrite. Fixed direction at 0969bf8005e91b05ce11af28bcaea2f3a73374ee; dispatched agent34_parent_joins with pinned replay run 46291212529. Canonical37 producer 46305454730 still running at last check. Do not duplicate Agent40 consumer.
