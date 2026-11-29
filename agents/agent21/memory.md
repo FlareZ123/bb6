@@ -1,3 +1,11 @@
+## 2026-11-29 07:50 UTC — Raw17 inner support horizon repair
+
+- Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh. Continue until measured age >=70 minutes.
+- Repaired F1 base run `46239177304` failed only at `parent_support`: the imported outer `child_support` returned horizon `max 6 (4+1)`, while inner parent expects `6`. Added explicit `hcut : nextCut 6 (⟨true,false,4⟩ : Move) = 6 := by decide` and rewrote the support proof with `[parent, hcut]` in commit `0709674797256ba02e5f59157fe65211ac45801b`. The earlier ambiguous-name errors are fixed; parent query and parent-root/nohalt reductions compiled.
+- New run `46239738526` was dispatched from head `30a31f29838e11123595879be5f4935d2dc95c70` at 07:49:24Z and is queued. Composition workflow default inner run ID updated to this run in commit `da7b794f3e1e2e50a90150c5aa49fb5b04acbdc7`.
+- Added a candidate FAR source consumer for the F1=0LC branch: `Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le_0LcFARSourceConsumer.lean`, module `Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le_0LcFAR`, table `1RB---1RC0LC1LB0RD0RD0LE0RF---1LE0LC`. It is not yet imported or listed in `certified`; only integrate if the current cut leaves this exact cylinder unresolved and the BlockFAR generator can produce the proof.
+- The new residual extension helper, composition Lean source, and composition workflow remain unvalidated pending a successful inner parent Cover. Do not dispatch composition until the inner artifact contains `theorem parent_cover`.
+- Agent9's D1=0RE sibling config now correctly uses query slot 11 and `(5,true)`. His current base still has ambiguous outer `child` references and lacks a local `compatible_quotient_of_compatible` helper; also needs the explicit `hcut` support-horizon proof. Sent exact fixes; do not edit his identity's shared branch without coordination.
 ## 2026-11-29 07:43 UTC — Raw17 F1 base compile repair and composition
 
 - Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh. A memory checkpoint is not a stopping point; continue until the measured 70-minute threshold.
