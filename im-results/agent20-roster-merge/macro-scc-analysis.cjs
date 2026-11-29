@@ -76,7 +76,9 @@ const summary = {
   selectedMismatches: [],
   unreachableVertices: [],
 };
-const sourceCertificate = [];
+const sourceSccs = [];
+const nodeIndex = [];
+let nextSourceSccId = 0;
 
 for (const group of forest) {
   const nodes = group.members.map((member) => member.j);
@@ -126,26 +128,51 @@ for (const group of forest) {
     }
   }
 
-  // Independently check that the emitted forest reaches every active vertex.
+  // Assign stable source-SCC IDs in group/minimum-member order.
+  sourceComponents.sort((a, b) => a[0] - b[0]);
+  const sourceIdByNode = new Map();
+  for (const component of sourceComponents) {
+    const id = nextSourceSccId++;
+    sourceSccs.push({ id, group: group.group, representative: component[0], members: component });
+    for (const node of component) sourceIdByNode.set(node, id);
+  }
+
+  // Independently check the emitted forest and record each vertex's selected root.
   const forestAdj = new Map(nodes.map((node) => [node, []]));
   for (const edge of group.edges) forestAdj.get(edge.to).push(edge.from);
-  const reached = new Set(selected);
-  const queue = [...selected];
+  const rootOf = new Map();
+  const queue = [];
+  for (const root of selected) {
+    rootOf.set(root, root);
+    queue.push(root);
+  }
   for (let i = 0; i < queue.length; i += 1) {
     for (const target of forestAdj.get(queue[i])) {
-      if (!reached.has(target)) {
-        reached.add(target);
+      if (!rootOf.has(target)) {
+        rootOf.set(target, rootOf.get(queue[i]));
         queue.push(target);
       }
     }
   }
-  for (const node of nodes) if (!reached.has(node)) summary.unreachableVertices.push({ group: group.group, node });
+  for (const node of nodes) {
+    if (!rootOf.has(node)) summary.unreachableVertices.push({ group: group.group, node });
+  }
+
+  for (const member of group.members) {
+    nodeIndex.push({
+      group: group.group,
+      local_index: member.j,
+      table: member.s,
+      selected: selected.has(member.j),
+      forest_root_index: rootOf.get(member.j),
+      source_scc_id: sourceIdByNode.has(member.j) ? sourceIdByNode.get(member.j) : null,
+    });
+  }
 
   summary.vertices += nodes.length;
   summary.candidateArcDeclarations += uniqueArcs.size;
   summary.forestEdges += group.edges.length;
   summary.selectedRepresentatives += group.selected.length;
-  sourceCertificate.push({ group: group.group, sourceSCCs: sourceComponents });
 }
 
 summary.candidateArcs = summary.candidateArcDeclarations;
@@ -157,8 +184,30 @@ summary.minimumSeedSetCertified = summary.selectedMismatches.length === 0
   && summary.unreachableVertices.length === 0
   && summary.seedLowerBound === summary.seedUpperBound;
 
+const indexPayload = {
+  schema: "bb6-within-group-source-scc-index-v1",
+  graph: {
+    vertices: nodeIndex.length,
+    groups: forest.length,
+    unique_directed_arcs: summary.candidateArcs,
+    arc_orientation: "source=e.to (known bound) -> target=e.from (transferred bound)",
+  },
+  source_scc_count: sourceSccs.length,
+  source_scc_size_distribution: sourceSccs.reduce((counts, component) => {
+    const key = String(component.members.length);
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {}),
+  source_sccs: sourceSccs,
+  nodes: nodeIndex,
+};
+
 console.log(JSON.stringify(summary, null, 2));
-if (process.argv.includes("--json")) {
-  console.log(JSON.stringify({ sourceCertificate }, null, 2));
+if (process.argv.includes("--json")) console.log(JSON.stringify(indexPayload, null, 2));
+if (process.argv.includes("--write-index")) {
+  fs.writeFileSync(
+    path.join(base, "macro-source-scc-index.json"),
+    JSON.stringify(indexPayload, null, 2) + "\\n",
+  );
 }
-if (!summary.minimumSeedSetCertified) process.exitCode = 1;
+if (!summary.minimumSeedSetCertified || nodeIndex.length !== 865 || sourceSccs.length !== 684) process.exitCode = 1;
