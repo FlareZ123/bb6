@@ -822,3 +822,15 @@ Pinned inputs: Raw13 dependency run 46037817669 / artifact `raw13-closure-certif
 CI run 46241656205 failed before discovery because Lean requires source inputs to be under its current root directory. The exact fix is committed: `cd "$ROOT"` before compiling Raw132 source modules and the audit root. The failed run also exposed artifact symlink traversal; the script and workflow now remove `tools/deps` and `tools/packed` before upload. Corrected an unverified artifact-hash annotation: only the Raw13 digest above is sourced; Raw133/Raw30 are pinned by run and artifact name.
 
 Retry run 46244116489 is queued as of this checkpoint. On success, integrate the 1LA Cover into `Raw132RFLE.lean` by replacing its first unresolved F1 child with `.bounded BB6.Agent20Raw132RFLELA.parent 3000 BB6.Agent20Raw132RFLELA.cover` and remove 1LA from `openMoves`; then update `RFLE.md` and `README.md`. The remaining F1 children are 0LF and 1LF. Do not claim Raw132 closed: the two F1 children and Agent2's nine other E0 children remain. No Canonical38 global decrement has been established.
+
+
+## 2026-11-29 08:55:35 UTC — Raw132 RFLE 1LA kernel build result
+
+The first corrected-CWD CI build, run 46244116489, completed the entire 0RF/1LE discovery and 1LA proof generation:
+- exact frontier: 4,498 open leaves, 4,310 NGram leaves, 188 run/block entries;
+- F1=1LA child table `1RB---1RC---0RD---0RE---0RF---1LE1LA`, 33,865 search nodes;
+- 182 generated Lean modules compiled successfully (182/182);
+- `BB6.Agent20Raw132RFLELA.cover` compiled with axioms exactly `[propext, Classical.choice, Quot.sound]`;
+- Lean prints its unfolded type as `(m : Machine) -> compatible parent m -> WeightedBound 3000 m`, which is the `Cover (WeightedBound 3000)` definition.
+
+That run exited nonzero only because my audit script incorrectly searched the pretty-printer output for the unreduced alias text `Cover (WeightedBound 3000)`. The theorem itself and axiom audit succeeded. Corrected the check to require the exact theorem declaration and unfolded `WeightedBound 3000 m` type in commit `ab4eb5724ccdb0701925d06c5ba1a843e6029acb`. Retry run 46244870851 was queued at this checkpoint. The generated sources from the failed run were preserved in artifact 15303193899 (57,494,014 bytes); the second run regenerates and should commit the source files after the corrected gate.
