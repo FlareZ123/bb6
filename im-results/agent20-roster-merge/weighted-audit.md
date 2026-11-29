@@ -82,3 +82,10 @@ The source-closure axiom audit reports only `Classical.choice`, `Quot.sound`, an
 ## Root-edge validation in progress
 
 `RosterWeightedShortEdges.lean` adds 188 remaining edge witnesses and weighted transfers, all with both root prefixes at most 117 steps. It excludes the 13 already accepted edges and Agent 21's three-edge group-52 batch. If accepted, this will leave only four longer edges for chunked replay: group 23 (maximum prefix 5,744), two group-200 edges (maximum prefixes 3,149 and 3,135), and group 356 (maximum prefix 852). The short-edge source-closure run has not yet been dispatched.
+
+
+## 188-edge source-closure batch accepted
+
+Run **46295338688** accepted `RosterWeightedShortEdges.lean`: **188 distinct root-edge `WeightedTransfer` theorems**, each with an exact `Valid` witness and weighted-delay comparison. Every prefix in this batch is at most 117 steps. All 188 axiom reports contain only `Classical.choice`, `Quot.sound`, and `propext`; the workflow concludes: `PASS: 188 distinct root WeightedTransfer theorems, only standard Lean axioms`.
+
+Combined with the earlier 13 accepted transfers, **201 of the 208 rooted-merge edges are now kernel checked**. The three group-52 edges are excluded for Agent 21's parallel batch. Four longer edges remain for chunked replay: group 23 (5,744 maximum prefix), two group-200 edges (3,149 and 3,135), and group 356 (852). A chunked group-356 proof has been prepared in `RosterWeightedGroup356Chunked.lean`, but is not yet source accepted.
