@@ -99,7 +99,13 @@ theorem q_mod1_source (v u : Nat) :
     (DRegularSource.sourceSection ⟨9*t v+7,3*u+6,1⟩)
     (P (3*ka v+3) 4 (3*(2*u+1)))
     (DRegularSource.sourceSection (outZero v u)) h
-    (by change ObsEq (run _ _) _; rw [hA]; exact BB6.Padding.cfgEq_refl _)
+    (by
+      change ObsEq (run (BB6.Agent35PacketAZero.duration (ka v) 4 (2*u+1))
+        (BB6.Agent31PacketSource.packet (3*ka v+3) 4 (3*(2*u+1))
+          BB6.Agent35APacketGeneral.ys))
+        (DRegularSource.sourceSection (outZero v u))
+      rw [hA]
+      exact BB6.Padding.cfgEq_refl _)
 
 /-- All q=3u+7: seventh return restores L(.,3,2). -/
 theorem q_mod2_source (v u : Nat) :
