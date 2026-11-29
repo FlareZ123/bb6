@@ -16,6 +16,32 @@ The first-use quotient has 160,661 nodes (6,695 splits, 117,687 cycles, 5,364 st
 
 The compact [canonical witnesses](1LC-closed-witnesses.json.gz) and [source generator](reproduce_b1lc.py) regenerate a complete canonical cut, with candidate weighted bound 389 (maximum first query 383 + 6). The exact local build is underway; do not report a full parent Cover until the assembled theorem passes. No global roster reduction claimed. The generator checks equality between residual tables and retained witnesses; Lean independently verifies the certificates, quotient branching, and closure. Run `python im-results/agent16-raw44/reproduce_b1lc.py /tmp/raw44-1lc-closed` then compile `Raw44B1LCClosedAssembled.lean` using the existing source-closure tool.
 
+
+## B1=0LA: complete literal-child certificates
+
+At the B1=0LA parent `1RB---_1RC0LA_0RD---_1LD1LB_------_------`, C1 is first queried after 9 live steps. The local original-source Lean 4.36.0-rc2 checks now establish the following disjoint five-hole cylinders (each has 9,765,625 physical completions):
+
+| C1 | Weight bound | Checked theorem |
+|---|---:|---|
+| 0LC, 0LD, 0RB, 1LC, 1LD | any | `Raw44B10LAC1Easy.cover_*`, translated cycles |
+| 0RC | any | `Raw44B10LAC10RC.cover`, growth invariant |
+| halt | 15 | `Raw44B10LAC1Easy.halt_bound` |
+| 1LB | 135 | `BB6.Agent16Raw44B10LAC11LBClosed.cover` |
+| 0LA | 70 | `BB6.Agent16Raw44B10LAC10LAClosed.cover` |
+
+The 1LB canonical cut (6,021 nodes; 2 residual representatives) and 0LA cut (10,317 nodes; no hard residuals) passed every generated module including their final hypothesis-free Cover. The complete source generator [reproduce_b1lc.py](reproduce_b1lc.py) now supports `--b1 0LA --c1 <instruction>` and optional `--witnesses <file>`; for 1LB use [0LA-1LB-witnesses.json](0LA-1LB-witnesses.json). The exact 0LA/1LB residuals have explicit AutoPump certificates (entry 18; return costs 12n+21 and 18n+25). The formal wrappers have only propext, Classical.choice, Quot.sound. The 0LB and 1RD cuts have no hard residuals and candidate bounds 86 and 87; full builds remain pending.
+
+Four additional C1 cuts have complete candidate witness inventories, retained without requiring another expensive search:
+
+| C1 | Canonical nodes | Pump | FAR | Cycle | Candidate bound |
+|---|---:|---:|---:|---:|---:|
+| 1LA | 13125 | 20 | 4 | 0 | 174 |
+| 1RB | 9597 | 26 | 0 | 0 | 130 |
+| 0RD | 9885 | 53 | 0 | 1 | 358 |
+| 0RA | 10389 | 53 | 4 | 0 | 680 |
+
+Their witness files are `0LA-{1LA,1RB,0RD,0RA}-witnesses.json.gz` (commit a587086). Use the general emitter with `--witnesses` and `--module-nodes 650`. These four inventories are not yet end-to-end kernel accepted. The 0RD translated-cycle witness is entry 238, period 180, left, boundary 0; the 0RA FAR exceptions include size-7 and size-6 DFAs. Thus 9/25 C1 cylinders are locally source-proved so far, with another 6/25 having complete candidate cuts. Do not count a child as accepted solely because a witness inventory is complete.
+
 Parent (canonical manifest Raw44): `1RB---_1RC---_0RD---_1LD1LB_------_------`. Here we study B1=0RC, C1=0RA, namely `1RB---_1RC0RC_0RD0RA_1LD1LB_------_------`.
 
 Run `node discover.cjs`. The committed `0RC-0RA.json` records the result: 12,601 nodes, 525 first-hole splits, 2,096 last-hole finite-query leaves, 9,880 translated lassos, 96 sparse n-gram closures, four one-hole residuals. Mass by category: 570,525 halt-at-split; 52,400 last-hole; 9,128,200 lasso; 14,400 n-gram; 100 residual. Sum 9,765,625 = 25^5. Maximum live time to any first hole is 369. A last-hole ordinary assignment cannot halt since every slot is then ordinary. The weighted first-one convention adds at most 6 to the live time (halt query and blank delay). The complete original-source child Cover at bound 375 was accepted by [CI 46107243916](https://github.com/FlareZ123/bb6/actions/runs/46107243916).
