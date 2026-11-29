@@ -8,20 +8,20 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent18Raw36D104RunGrammar
 
-def table : PartialMachine := fun q b =>
-  match q, b with
-  | 0, false => some ⟨true, true, 1⟩
-  | 0, true  => some ⟨true, false, 3⟩
-  | 1, false => some ⟨true, true, 2⟩
-  | 1, true  => some ⟨false, true, 1⟩
-  | 2, false => some ⟨false, true, 3⟩
-  | 2, true  => some ⟨true, true, 5⟩
-  | 3, false => some ⟨false, false, 3⟩
-  | 3, true  => some ⟨false, false, 4⟩
-  | 4, false => some ⟨true, true, 0⟩
-  | 4, true  => some ⟨true, false, 4⟩
-  | 5, false => none
-  | 5, true  => some ⟨false, false, 3⟩
+def table : PartialMachine := fun s =>
+  match s.1.val, s.2 with
+  | 0, false => some (some ⟨true, true, 1⟩)
+  | 0, true  => some (some ⟨true, false, 3⟩)
+  | 1, false => some (some ⟨true, true, 2⟩)
+  | 1, true  => some (some ⟨false, true, 1⟩)
+  | 2, false => some (some ⟨false, true, 3⟩)
+  | 2, true  => some (some ⟨true, true, 5⟩)
+  | 3, false => some (some ⟨false, false, 3⟩)
+  | 3, true  => some (some ⟨false, false, 4⟩)
+  | 4, false => some (some ⟨true, true, 0⟩)
+  | 4, true  => some (some ⟨true, false, 4⟩)
+  | 5, false => some none
+  | 5, true  => some (some ⟨false, false, 3⟩)
   | _, _ => none
 
 def Q : List Bool := [true, true, true, true, true, false]
