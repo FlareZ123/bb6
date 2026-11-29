@@ -15,8 +15,8 @@ namespace BB6.Agent13.Box33D0AcceptedPartial
 open BB6Coverage
 open BB6.Agent13.Box33D0
 
-/-- The ten residual six-hole cylinders already covered by independent
-    source-accepted Lean certificates. -/
+/-- Ten residual six-hole cylinders with pinned source-proof inputs;
+    the parent CI job compiles and audits these dependencies together. -/
 def acceptedChild (d v : Fin 25) : Prop :=
   (d.val = 12 ∧ v.val = 14) ∨
   (d.val = 12 ∧ v.val = 16) ∨
@@ -29,7 +29,7 @@ def acceptedChild (d v : Fin 25) : Prop :=
   (d.val = 17 ∧ v.val = 21) ∨
   (d.val = 17 ∧ v.val = 22)
 
-/-- The original 161-child residual list with the nine certified cylinders removed. -/
+/-- The original 161-child residual list with the ten staged cylinders removed. -/
 def remainingAccepted (d : Fin 25) : List (Fin 25) :=
   (remaining d).filter (fun v => !(decide (acceptedChild d v)))
 
@@ -103,7 +103,7 @@ theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     exact BB6.Agent13.Box33D17V22.sourceBound m hm
 
 /-- Raw10 rectangle-33 is now conditional on 151, rather than 161,
-    six-hole child Covers; the ten accepted children are discharged here. -/
+    six-hole child Covers; the ten staged child certificates are discharged here. -/
 theorem source_upper_accepted
     (hOpen : ∀ d ∈ retained, ∀ v ∈ remainingAccepted d, ∀ m,
       compatible (child d v) m → WeightedBound 1000000 m) :
