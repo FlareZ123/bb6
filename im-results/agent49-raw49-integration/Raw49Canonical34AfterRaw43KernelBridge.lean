@@ -14,7 +14,7 @@ object is imported directly here.
 namespace BB6.Agent49Raw49Canonical34AfterRaw43KernelBridge
 
 open BB6Coverage BB6.Agent13BlankDelay
-open BB6.Agent31FourHoleRoster BB6ChampionArithmetic
+open BB6.Agent31FourHoleRoster BB6.Agent50TNFPilot BB6ChampionArithmetic
 
 abbrev p49 : PartialMachine :=
   BB6.Agent24Raw49AfterCanonical35Conditional.p49
