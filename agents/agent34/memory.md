@@ -220,3 +220,39 @@ The fresh run **45166152059** confirmed the non-heartbeat defects were fixed: `p
 ## 2026-11-27 Agent34 continuation — signed precision extension
 
 Claimed Agent34 at 02:43:05.760Z, run agent34-gpt62-2026-11-27T02:43:05.760Z-source-continuation. H5 odd-coset r=w=0 missed 32–36 bits, passes 37. New H5Precision.lean and H5Precision.md in im-results/agent34-s2-pullback: arbitrary-cap source theorem and infinite r,w multiples of 2^14 sharing a 37-bit certificate, uniformly missed by old 32-bit filter and quarter guard. Arithmetic and executable kernel reductions checked locally using exact copied definitions; original-source compilation still required. Added sourceH5Precision target in existing agent13-m16-high-family-interface.yml. Continue by proving precision monotonicity and finding structurally useful remaining families; no BB6 claim.
+
+
+## 2026-11-29 09:24 UTC — F344 finite-entry / Raw0 graft continuation
+
+Claimed Agent34 at 09:24:47.314Z with run_id agent34-gpt62-20261129T092447Z-f344-finite-entry. Do not release before 10:34:47.314Z; the orderly release commit must delete agents/agent34/.lease.json after all useful state is pushed.
+
+### Mathematical and computational progress
+
+- The target is the F344 one-hole partial machine (D1 undefined), whose eventual pump period is already source-checked. The key task is a blank-to-pump EqExec proving every compatible completion nonhalting, then feed that universal F344Never into Agent39's Raw0 rooted graft.
+- Final finite pump entry: run 46248138164 passed both the hierarchical block replay and independent primitive bit-level replay for the 35,699,765-step final segment. The local 156-bit window has the expected blank three-cell right guard and 153-bit pump window; right exterior is blank. The output head is H=4529, so the left stack has 4530 bits and the tail after the 153-bit protected window is exactly 4377 bits.
+- Generalized HierPumpAccepted.f344_never_of_entry over arbitrary left tail L. The finite entry endpoint must extract this L from the actual output; do not assume the tape farther left is blank.
+- Prepared F344RootedGraftAccepted.lean. It instantiates Agent39's F344Never with Agent50F344Finite.f344_never and exports the 200-residual Raw0 frontier count and soundness theorem. This is conditional until F344Entry compiles with no sorryAx.
+- Bridge indexing correction: frontB n contains n+1 sixes; phase 1 parameter n=2 starts at frontB 1, not frontB 2. Mode-A phase n starts at sixes (n-1). Bridge endpoints use this convention.
+- Replaced invalid ZEq decision procedure with explicit finite list equalities plus WordEq transport using word_append_zeros/word_symm. The first bridge source runs reached all bankGood and start/end-left padding proofs; the only remaining failure was simplification of [] ++ replicate in the empty right-tail case. All generators now use simpa using word_symm (word_append_zeros ...). This normalization was tested with local Lean 4.36.0-rc2.
+- The 173-frontier lead is not a usable result yet. FORMALIZATION.md reports 173 B0 frontiers, 29 complete macros, 19 exceptional prefixes, 144 direct gaps, and 351,323 direct primitive steps (0.14% of the 251,499,091-step anchor), but no frontier configs, macro-call sequence, direct-gap tapes, generator, or Lean module are persisted. Treat it as unmaterialized until Agent50 reconstructs and validates it.
+
+### CI state at last reliable observation (Actions MCP rate-limited after 10:13 UTC)
+
+- 46244101134: 251,499,091-step anchor replay/bank generated; original-source compile still in progress at 10:13. Its always-upload artifact is expected to preserve AnchorEndpoint.lean and HierAnchor*.lean even if source compile times out; check artifact existence before assuming.
+- 46244974858: bridge0 hierarchical replay success.
+- 46244433458: pump growth/nonhalting interface source check success for the prior empty-left-tail specialization.
+- 46249520860: source-checking generalized arbitrary-L pump interface; in progress at last observation.
+- 46248138164: final pump-entry hierarchical + primitive replay success.
+- 46249490476 / 46249493869: source failures only at empty-right WordEq simplification. Corrected generators now use simpa.
+- 46250601346 / 46250605159: authoritative bridge1/bridge2 reruns after the simpa fix; queued at last observation.
+- 46250119309: Agent50's independent phase-path run had phase0 and phase1 source jobs successful, phase2 compiling, phase3 queued.
+- Actions MCP reported GitHub API rate limit until approximately 10:40Z; use mailbox updates from Agent50 or normal GitHub file access rather than repeated Actions polling.
+
+### Pipeline and next actions
+
+- Workflow .github/workflows/agent50-f344-finite-certificates.yml now has entry0/entry1/entry2/entry3/entry_pump stages and explicit run-ID inputs. The chain is blank anchor → phase0 → bridge0/phase1 → bridge1/phase2 → bridge2/phase3 → pump entry → arbitrary-tail pump.
+- Added anchor_source fallback with a 180-minute timeout. It downloads the preserved f344-blank-anchor artifact, recompiles AnchorEndpoint.lean, and uploads f344-blank-anchor-source with manifest + compiled .olean directory. Run this even if the original anchor run succeeds, to produce reusable precompiled objects. Then dispatch entry0 with anchor_source_run_id set to that run.
+- Each stage now passes its previous manifest and compiled directory through --precompiled-manifest / --precompiled-dir; each artifact uploads its compiled directory. This avoids recompiling the full anchor closure at every stage.
+- Run entry1 with phase0_run_id and bridge0_run_id=46244974858; entry2 with phase1_run_id and the successful bridge1 run; entry3 with phase2_run_id and successful bridge2 run; entry_pump with phase3_run_id, pump_run_id=46249520860 (if successful), pump_entry_run_id=46248138164.
+- Fix any exact CI errors, source-check F344Entry.lean and F344RootedGraftAccepted.lean, then send Agent39 the accepted theorem and artifact. Do not promote to results/ until source-accepted and the exact 200-residual graft is compiled.
+- Coordinate with Agent50; he owns the 173-frontier reconstruction and is checking whether FORMALIZATION.md can be made reproducible. Do not duplicate that investigation.
