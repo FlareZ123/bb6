@@ -52,7 +52,13 @@ theorem first_failure_from_none (m : Machine) (t : Nat)
   | succ t ih =>
     cases hprev : BB6Coverage.run m t BB6Coverage.blank with
     | none => exact ih hprev
-    | some d => exact ⟨t, ⟨by simp [hprev], h⟩⟩
+    | some d =>
+      have hblank : BB6Coverage.blank = BB6Coverage.emptyAt 0 := rfl
+      have hsome : (BB6Coverage.run m t (BB6Coverage.emptyAt 0)).isSome = true := by
+        simpa [hblank] using congrArg Option.isSome hprev
+      have hhalt : BB6Coverage.run m (t+1) (BB6Coverage.emptyAt 0) = none := by
+        simpa [hblank] using h
+      exact ⟨t, ⟨hsome, hhalt⟩⟩
 
 theorem exists_haltsAfter_of_not_never (m : Machine)
     (h : ¬ BB6Coverage.NeverHalts m) :
@@ -140,7 +146,7 @@ theorem externalCheckE4_sound (p : PartialMachine)
       exact weighted_to_decided 4261 m hfirst hw
 
 def branchResidualsE4 (tree : Tree) : List (Array Nat) :=
-  residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 100
+  residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 8
     (BB6.Agent48Box11Lift.entry 4) tree
 
 theorem branch_sound_e4 (tree : Tree) (m : Machine)
@@ -150,7 +156,7 @@ theorem branch_sound_e4 (tree : Tree) (m : Machine)
       compatible (fromCodes ds) m → DecidedBelow 4261 m) :
     DecidedBelow 4261 m :=
   residuals_sound 4261 externalCheckE4 externalCheckE4_sound
-    BB6.Agent48Box11.baseBox (1,true) 100
+    BB6.Agent48Box11.baseBox (1,true) 8
     (BB6.Agent48Box11Lift.entry 4) tree (by rfl) m hm hp h
 
 theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
@@ -164,7 +170,7 @@ theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
   exact ordinary_weighted 4266 4261 (by decide) m (branch_sound_e4 tree m hb hp h)
 
 def residualE4BaseAt4261 : List (Array Nat) :=
-  residuals 4261 externalCheck BB6.Agent48Box11.baseBox (1,true) 100
+  residuals 4261 externalCheck BB6.Agent48Box11.baseBox (1,true) 8
     (BB6.Agent48Box11Lift.entry 4) BB6.Agent48Box11Lift.liftedE4
 
 def residualE4At4261 : List (Array Nat) :=
