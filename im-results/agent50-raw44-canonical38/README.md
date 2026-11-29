@@ -18,3 +18,10 @@ The second theorem is the relevant global crosswalk: if accepted, it establishes
 Workflow run `46251107994` was dispatched with `raw44_membership=true`. It reconstructs the authenticated Raw112-after-Raw39 Canonical38 source root, compiles `Raw47Canonical37ConditionalAfterRaw112.lean` into that root, then compiles this module and audits both theorem axiom profiles. The run was in progress at the time this README was written.
 
 This is an intermediate research artifact, not a claim of a completed BB(6) upper bound.
+
+
+## Integration path after a complete Raw44 Cover
+
+The literal table was compared against `im-results/agent16-raw44/Raw44Top.lean`; all five defined transitions and the default undefined case match exactly.
+
+If Agent16 completes `Cover (WeightedBound 7107) Raw44Top.parent`, then `7107 ≤ 6766859) lets `BB6.Agent47CanonicalRefinement.weightedBound_mono_local` lift it to the current champion threshold. Applying the existing `removeParents_sound` construction to Raw47's `conditional_sound` with the singleton parent list `[Raw44Top.parent]` yields a conditional Canonical36 frontier. This is an integration plan only; the second consumer has not yet been written or source-checked, and Raw44 is not yet a complete Cover.
