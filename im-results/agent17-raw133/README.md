@@ -1,6 +1,6 @@
 # Raw133 finite E1 last-hole leaf
 
-<badge>intermediate / awaiting clean source CI</badge>
+<badge color="success">source CI accepted</badge>
 
 This is a finite leaf of the six-hole parent
 
@@ -32,6 +32,6 @@ The module is dispatched through the existing `.github/workflows/agent38-m62-ker
 - Earlier runs exposed and fixed: a non-exhaustive Nat-projection match, unavailable `fin_cases`, the no-assigned-halt proof construction, and parenthesis arity.
 - In run [46277373123](https://github.com/FlareZ123/bb6/actions/runs/46277373123), the 1333-step `path_queries` and `last_leaf_check` compiled; the only remaining failure was a parser error at the parent refinement chain.
 - The final parenthesis correction is commit `ccd8fbaaab8ddb53d28403b0f0a1b7b37a99b052`.
-- Latest retry: [46277628725](https://github.com/FlareZ123/bb6/actions/runs/46277628725), source revision `73e07b94b7e20f3e1dd20125aa34b0f9718e6166`, queued at 2026-11-29 15:18 UTC.
+- Source-check run [46277628725](https://github.com/FlareZ123/bb6/actions/runs/46277628725) **completed successfully** at 2026-11-29 15:21:40 UTC on source revision `73e07b94b7e20f3e1dd20125aa34b0f9718e6166`. The full `m62-proof` workflow, including its source/axiom gate, passed.
 
-Do not promote this to `results/` until the latest CI run succeeds and its axiom gate confirms no `sorryAx` or other prohibited assumptions.
+The source CI gate has passed, so this leaf is now reproducibly source-accepted. Keep it in `im-results/`: it is still only one leaf of the 0RF six-hole parent, not a complete parent theorem or a BB(6) bound improvement.
