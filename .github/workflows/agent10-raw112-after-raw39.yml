@@ -984,6 +984,28 @@ jobs:
           if-no-files-found: error
           compression-level: 1
           retention-days: 30
+      - name: Restore exact Raw57 and Raw112 generated source archives
+        uses: actions/download-artifact@v4
+        with:
+          name: raw57-rc2-sources
+          run-id: '46035478679'
+          github-token: ${{ github.token }}
+          path: /tmp/a10-raw112-after-raw39/canonical/raw57-source-archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw112-generated-sources
+          run-id: '45751911115'
+          github-token: ${{ github.token }}
+          path: /tmp/a10-raw112-after-raw39/canonical/raw112-source-archive
+      - name: Regenerate accepted Raw39 semantic child sources
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          root=im-results/agent11-raw39
+          python "$root/prepare_semantic_branch.py" 1LB
+          for branch in 1LA 1RE 0LE 1LE; do
+            python "$root/prepare_raw39_semantic_children.py" "$branch"
+          done
       - name: Export dependency-closed Canonical37 kernel environment
         id: export_canonical37
         if: ${{ always() && inputs.raw47_full && steps.raw47_full.outcome == 'success' }}
