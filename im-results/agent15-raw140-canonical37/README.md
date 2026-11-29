@@ -114,8 +114,12 @@ Cover. The proposed root integration has a kernel-computed 661-leaf residual
 count and composes it with the same subparent/source graft, with a formal
 fallback bound of 661. The first local compile exposed an ambiguous
 `BlockFAR` import; the dispatcher now supplies an explicit override. The
-local plus and root-plus source gates are pending. Do not infer an exact
-candidate count by adding the separate reductions; use the Lean evaluation.
+local block-augmented Lean closure passed in
+[run 46278161532](https://github.com/FlareZ123/bb6/actions/runs/46278161532).
+The root-plus source gate is still pending; its first queued run predates a
+small audit-block correction, so a fresh source run is required before
+claiming source acceptance. Do not infer an exact candidate count by adding
+the separate reductions; use the Lean evaluation.
 
 The existing manual workflow `agent10-nov26-weighted-leaves.yml` target
 `raw140-root-subparent` checks this source closure without re-running the
