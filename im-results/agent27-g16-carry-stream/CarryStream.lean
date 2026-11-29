@@ -193,7 +193,7 @@ theorem traceTop_free (s : List Nat) (w : List Signal)
     have ht : CarryFree es := by
       intro a ha
       exact h a (by simp [ha])
-    simp [traceTop, drive_noCarry e s he, ih _ ht]
+    simp [traceTop, drive_noCarry e s he, ih _ ht, List.replicate_succ]
 
 theorem repeat_free (w : List Signal) (h : CarryFree w) (n : Nat) :
     CarryFree (repeatWord w n) := by
