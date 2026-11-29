@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607]
+        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040]
         default: partial
 
 permissions:
@@ -596,5 +596,57 @@ jobs:
         with:
           name: raw56-le24607-never-source-accepted
           path: /tmp/raw56-le24607/**
+          retention-days: 30
+          if-no-files-found: error
+
+  source_23040:
+    if: inputs.target == 'prove23040'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1rf-stutter-equivalence-source-accepted
+          path: /tmp/raw56-le23040-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46222536502'
+      - name: Compile 23040 terminal-alternating carry grammar against accepted source
+        run: |
+          set -euo pipefail
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le23040-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le23040-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le23040 --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le23040-base/manifest.json \
+            --precompiled-dir /tmp/raw56-le23040-base \
+            --source-root im-results/agent4-raw56-1rf \
+            --source-root /tmp/raw56-le23040-base \
+            --manifest /tmp/raw56-le23040/manifest.json \
+            --label raw56-le23040-never \
+            --theorem BB6.Agent4Raw56.LE23040.never \
+            --artifact-name raw56-le23040-never-source-accepted \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE23040.lean \
+            im-results/agent4-raw56-1rf/Raw56LE23040.lean 2>&1 | tee /tmp/raw56-le23040.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le23040.log --require BB6.Agent4Raw56.LE23040.never
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le23040.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le23040-never-progress
+          path: /tmp/raw56-le23040.log
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le23040-never-source-accepted
+          path: /tmp/raw56-le23040/**
           retention-days: 30
           if-no-files-found: error
