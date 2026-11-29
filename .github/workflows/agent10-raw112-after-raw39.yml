@@ -118,6 +118,15 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Test Canonical37 source recovery and graph audit
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            im-results/agent11-raw39/canonical40_source_inventory.py \
+            im-results/agent11-raw39/test_canonical40_source_inventory.py \
+            tools/audit_lean_source_graph.py tools/test_audit_lean_source_graph.py
+          python im-results/agent11-raw39/test_canonical40_source_inventory.py
+          python tools/test_audit_lean_source_graph.py
       - name: Authenticate accepted parents and source-check Canonical38 successor
         env:
           GH_TOKEN: ${{ github.token }}
@@ -150,6 +159,32 @@ jobs:
           for name in raw39-parent-accepted.json raw39-la-source-manifest.json raw39-object-merge.json; do
             test -s "$evidence/$name" || { echo "Missing required Raw39 export evidence: $name" >&2; exit 1; }
           done
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          work = Path("/tmp/a10-raw112-after-raw39")
+          evidence = work / "evidence"
+          receipt = json.loads((evidence / "raw112-after-raw39-canonical38.json").read_text())
+          predecessor = receipt["accepted_predecessor"]
+          pin = predecessor.get("canonical40_source_pin")
+          if not pin:
+              raise SystemExit("Canonical40Extra57 source was not reconstructed: " +
+                               str(predecessor.get("canonical40_source_error")))
+          assert predecessor.get("canonical40_source_error") is None
+          assert pin["module"] == "Canonical40Extra57"
+          source = work / "canonical" / pin["source_path"]
+          assert source.is_file(), source
+          source_sha = hashlib.sha256(source.read_bytes()).hexdigest()
+          assert source_sha == pin["source_sha256"], "Canonical40Extra57 source pin mismatch"
+          delta = evidence / "canonical40-raw57-delta.json"
+          assert delta.is_file() and hashlib.sha256(delta.read_bytes()).hexdigest() == pin["canonical40_delta_report_sha256"]
+          objects = list(work.rglob("Canonical40Extra57.olean"))
+          assert len(objects) == 1, objects
+          object_sha = hashlib.sha256(objects[0].read_bytes()).hexdigest()
+          assert object_sha == pin["accepted_olean_sha256"] == pin["recompiled_olean_sha256"]
+          print(f"PASS: authenticated Canonical40Extra57 source/object pair ({source_sha}, {object_sha})")
+          PY
       - name: Source-check exact Raw44 membership in authenticated Canonical37
         if: ${{ inputs.raw44_membership }}
         run: |
@@ -888,6 +923,13 @@ jobs:
           python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
           python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
             --work "$work" --output "$generated"
+          python tools/audit_lean_source_graph.py \
+            --root im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean \
+            --source-root "$generated" \
+            --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \
+            --selected-producer-report "$work/evidence/raw47-kernel-replay-report.json" \
+            --output "$work/canonical37-source-inventory.json" \
+            | tee "$work/canonical37-source-inventory.log"
           python im-results/agent25-raw43/overlay_manifest.py \
             "$work/evidence/raw47-kernel-replay-report.json" "$generated" \
             --source-root "$generated" \
@@ -918,6 +960,7 @@ jobs:
             --evidence-dir "$work/evidence" \
             --checkpoint-report "$work/evidence/raw47-kernel-replay-report.json" \
             --output-dir "$closure"
+          cp "$work/canonical37-source-inventory.json" "$closure/canonical37-source-inventory.json"
           du -sh "$closure"
       - uses: actions/upload-artifact@v4
         if: ${{ steps.export_canonical37.outcome == 'success' && inputs.raw47_full }}
