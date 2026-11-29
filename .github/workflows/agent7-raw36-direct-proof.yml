@@ -774,16 +774,16 @@ jobs:
             echo "D122 exact residual leaves:"
             cat /tmp/recent-source/missing.txt
             cat > /tmp/recent-source/Raw36D122BaseFourAudit.lean <<'LEAN'
-import Raw36D122BaseFour
-import Raw36D122BaseFourSpecializations
-#print axioms BB6.Agent29D122BaseFour.never
-#print axioms BB6.Agent29D122BaseFourVariants.never
-#print axioms BB6.Agent29D122BaseFourSpecializations.LC.never
-#print axioms BB6.Agent29D122BaseFourSpecializations.LD.never
-#print axioms BB6.Agent29D122BaseFourSpecializations.LE.never
-#print axioms BB6.Agent29D122BaseFourSpecializations.RD.never
-#print axioms BB6.Agent29D122BaseFourSpecializations.RE.never
-LEAN
+          import Raw36D122BaseFour
+          import Raw36D122BaseFourSpecializations
+          #print axioms BB6.Agent29D122BaseFour.never
+          #print axioms BB6.Agent29D122BaseFourVariants.never
+          #print axioms BB6.Agent29D122BaseFourSpecializations.LC.never
+          #print axioms BB6.Agent29D122BaseFourSpecializations.LD.never
+          #print axioms BB6.Agent29D122BaseFourSpecializations.LE.never
+          #print axioms BB6.Agent29D122BaseFourSpecializations.RD.never
+          #print axioms BB6.Agent29D122BaseFourSpecializations.RE.never
+          LEAN
             roots+=("/tmp/recent-source/Raw36D122BaseFourAudit.lean")
             provenance+=(--provenance-input im-results/agent29-raw36-d122-counter/manual-extra-d122.json)
           fi
