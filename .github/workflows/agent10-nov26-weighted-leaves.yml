@@ -178,6 +178,24 @@ jobs:
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140Canonical48.log "BB6.Agent15Raw140Canonical48.$t"
                 done
               fi
+              if [[ "${{ inputs.audit }}" == "raw140-three-hole-all" ]]; then
+                # Source-check the 43/74 B-marker continuation as part of the
+                # same pinned Raw140 environment: twelve exact low exits,
+                # followed by the double-ones/marked-BL frontier composition.
+                python im-results/agent10-nov26-cryptids/generate_raw140_marker_low.py > im-results/agent10-nov26-cryptids/Raw140BMarkerLow.lean
+                python tools/lean_compile_closure.py --workdir /tmp/raw140-bmarker-cover --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean im-results/agent10-nov26-cryptids/Raw140BMarkerCover.lean 2>&1 | tee /tmp/nov26-axioms/Raw140BMarkerCover.log
+                for t in route62 route64 route6221 route6421 route6405 route62542 route64462 route64464 route6446221 route6446421 route6446405 route64462542; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarkerLow.$t"
+                done
+                for t in high43 high74; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarker.$t"
+                done
+                for t in lowRaw low high43_frontier high74_frontier; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarkerCover.$t"
+                done
+                cp im-results/agent10-nov26-cryptids/Raw140BMarkerLow.lean /tmp/nov26-axioms/
+                cp im-results/agent10-nov26-cryptids/Raw140BMarkerCover.lean /tmp/nov26-axioms/
+              fi
               exit 0
             fi
             if [[ "${{ inputs.audit }}" == "raw140-n20-source" ]]; then
