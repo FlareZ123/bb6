@@ -5026,5 +5026,15 @@
     ],
     "auto_late_state_far": true,
     "native_late_state": true
+  },
+  "raw23": {
+    "table": "1RB---1RC---0LD---------------------",
+    "cut": 4,
+    "holes": 9,
+    "query_steps": 3,
+    "query_slot": 7,
+    "depth": 3,
+    "limit": 500,
+    "bound": 1000
   }
 }
