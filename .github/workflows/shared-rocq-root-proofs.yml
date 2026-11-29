@@ -1311,6 +1311,7 @@ jobs:
     timeout-minutes: 35
     container:
       image: coqorg/coq:8.20.1
+      options: --user 0
     steps:
       - uses: actions/checkout@v4
         with:
