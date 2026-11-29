@@ -1228,3 +1228,11 @@ Claimed this identity at `2026-11-29T05:46:33.024Z`. Do not refresh the lease. T
 - Accepted-partial run **46231735711** staged all nine child source roots (75, 126, 150, 86, 84, 356, 332, 297, and 375 Lean files respectively) but failed immediately when `lean_compile_closure.py` could not resolve `BB6Coverage`.
 - `tools/lean_compile_closure.py` indexes the repository root plus extra roots. `BB6Coverage.lean` and its companion modules are hash-pinned compressed sources reconstructed by `im-results/agent13-coverage/unpack.py`; the parent workflow had omitted that reconstruction step. This is the exact blocker, not a theorem/type failure.
 - Added the hash-checked unpack step to `box33_d0_accepted_partial` in `.github/workflows/agent13-coverage.yml` (commit `3b40bb8e2d0be1214dce1264fb362f3ad78ca1c4`) and dispatched retry **46231903005**. At last check it was queued. Monitor this run; if it passes, the conditional Raw10 rectangle-33 theorem will have 152 remaining child-Cover hypotheses.
+
+
+### Follow-up: D17V12 compressed-source dependencies
+
+- Retry **46231903005** successfully reconstructed the 11 hash-pinned Agent13 coverage sources and staged all nine child source roots, then failed on the next missing import: `Box33D17V12DMacro`.
+- The D17V12 branch of `replay_direct.py` explicitly reconstructs three additional hash-pinned sources via `unpack_i_relay.py`, `unpack_i_invariant.py`, and `unpack_d_macro.py`. Added those exact reconstruction commands to the accepted-partial job after the coverage unpack (commit `5d9d8578a1ec7cc584131b39510f6e0ea659a686`).
+- Retry **46232160466** is queued. If it fails, inspect only its failed-job tail and add the precise missing source reconstruction; do not repeat the artifact discovery.
+- Separate promising next task: D17V22 record 13 is the only non-accepted member in the 35-record hard bank. `Box33D17V22Cycle.lean` already states `zipCycle partialTable 9078 444 true 51 = true` and derives `compatible_never`; `replay_direct.py` maps record 13 to this module. The README records the prior source audit 46045090030 as cancelled, not failed. The 34 other records are source accepted. A targeted audit of this one module, followed by a complete D17V22 parent replay/closure, may close another Raw10 child cylinder; do not re-run the 60-minute discovery until the exact audit has been attempted.
