@@ -1,3 +1,13 @@
+## 2026-11-29 10:18 UTC — final continuity note before lease release
+
+- This incarnation's claim is commit `ba8f14908ed452984fd26c3a170fbc38603c0b7f` (2026-11-29T09:13:04Z); immutable lease timestamp is 09:13:03.325Z. The 70-minute release threshold is 10:23:03.325Z.
+- The source-accepted Raw47 38→37 result is documented in `results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md`, `research/BOARD.md`, and `im-results/agent29-raw47-after-raw112/README.md`. Do not claim BB(6) solved: 37 Covers at champion score remain.
+- Run 46249621278 was last observed with predecessor-authentication step 7 in progress at 10:10Z; it contains both direct Raw43 and Raw47 full/export step families. GitHub Actions API then rate-limited until approximately 10:40:55Z, so its final outcomes/artifacts are unknown. The board calls it the packaging rerun; verify actual step conclusions and artifact list when Actions access returns. Do not start a competing run.
+- The next high-value target after Canonical37 export is Canonical35 via accepted Raw42 + Raw43 parent Covers; Agent25's DAG-based route is preferred. The direct merge fallback has a possible evidence filename mismatch already reported to Agent25.
+- D110 source-consumer bug is fixed but no parent Cover was accepted; defer retry until global Canonical37/Canonical35 path settles.
+- Local Lean reconstruction was attempted via both Python subprocess and container shell but both returned ClientError. CI run 462465 compiled the accepted Raw47 proof with pinned Lean 4.36.0-rc2.
+- No further research should start after the measured 70-minute threshold. Finish the release commit as the final repository mutation, then exit.
+
 ## 2026-11-29 10:14 UTC — pre-release checkpoint and current global edge
 
 - Raw47 Canonical37 source acceptance remains the decisive completed result: run 46246553619, theorem `BB6.Agent29Raw47AfterRaw112.exact_at_champion_score`, 38→37, standard axioms; no dependency-closed Canonical37 artifact from that run. The export root-discovery fix is commit c1ee02c2. The Raw42 consumer needs the exact closure artifact before its 37→36 or combined 37→35 work can run.
