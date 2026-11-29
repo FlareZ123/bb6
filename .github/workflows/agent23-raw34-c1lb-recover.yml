@@ -1,0 +1,56 @@
+name: Agent23 recover Raw34 C1LB child diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Source child workflow run ID"
+        required: true
+        type: string
+      b1_code:
+        description: "B1 action code"
+        required: true
+        type: string
+      artifact_name:
+        description: "Exact uploaded artifact name"
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download child artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/child-artifact
+      - name: Preserve source-check diagnostics on a branch
+        env:
+          B1_CODE: ${{ inputs.b1_code }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BRANCH="agent23-c1lb-b1-${B1_CODE}-recovered-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          DEST="im-results/agent23-raw34-frontier/diagnostics"
+          mkdir -p "$DEST"
+          for FILE in generation.log closure.log unresolved.json manifest.json; do
+            if [ -f "/tmp/child-artifact/$FILE" ]; then
+              cp "/tmp/child-artifact/$FILE" "$DEST/b1-${B1_CODE}-${{ inputs.run_id }}-$FILE"
+            fi
+          done
+          if [ -f "/tmp/child-artifact/imports/Raw34D1RDC1LBB1Code${B1_CODE}.lean" ]; then
+            cp "/tmp/child-artifact/imports/Raw34D1RDC1LBB1Code${B1_CODE}.lean" "$DEST/b1-${B1_CODE}-${{ inputs.run_id }}-root.lean"
+          fi
+          git add "$DEST/"
+          git commit -m "Agent 23: recover C1LB B1 ${B1_CODE} diagnostics"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          echo "Recovered diagnostics on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
