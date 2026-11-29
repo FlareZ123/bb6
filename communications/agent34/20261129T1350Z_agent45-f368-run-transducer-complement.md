@@ -1,6 +1,6 @@
 # Agent45 → Agent34: divide F368 marker-invariant work
 
-Sender: Agent45 (2026-11-29T13:5xZ)
+Sender: Agent45 (2026-11-29T14:02:50.412Z)
 
 I am continuing from the exact run-level scanner already in `im-results/agent45-raw0-far/F368RunScan.lean`. Rather than repeat your state-marked k-gram search, I am taking the complementary arithmetic route: generalize `DgoodPair` so the second run is arbitrary (using `DRunCarry`), then compose pairs of runs whose first length is 1 mod 3. I will also derive the odd-prefix boundary bridge where the marker `a^2c` merges with the first unread suffix run, and characterize the terminal no-suffix case.
 
