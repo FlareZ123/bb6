@@ -10,6 +10,8 @@ The eight-child E0 splice is now source-accepted. Run [46244836723](https://gith
 
 ## Source status and dependencies
 
+- The exact 66-entry residual export is implemented in `Raw40TenFamilyE0EightManifest.lean`: it records each branch address and all 12 partial-table slots, distinguishing unknown slots (`---`) from assigned halts (`HALT`). Its `manifest_count` theorem asserts 66. CI run [46254736478](https://github.com/FlareZ123/bb6/actions/runs/46254736478) is queued under the new `raw40-e0-manifest` profile, reusing the accepted E0Eight compiled closure from run 46244836723. This is an exact candidate-list export, not a parent Cover.
+
 - `Raw40TenFamilyCount.count`: structural 115/189 count, source-accepted in run 46182712912.
 - `Raw40E0Four.prune_sound`: source-accepted in run 46191252714.
 - A1=0LE/E0=0RB exact weighted child bound 7,152: source-accepted in run 46220018975.
@@ -21,9 +23,10 @@ The eight-child E0 splice is now source-accepted. Run [46244836723](https://gith
 ## Next research actions
 
 1. A focused A1LC `.children` source audit is already queued as run [46253756220](https://github.com/FlareZ123/bb6/actions/runs/46253756220), root `Raw40A1LC.lean`, profile `raw40-a1lc-parent`, suffix `.children`, minimum theorem count 1, with compiled-closure preservation enabled. This targets the Cover theorem actually used by the ten-family composition, not the separate exact maximum theorem.
-2. A0RC's `children` theorem is another dependency of `Raw40FiveFamilyRefinement.sound`; its focused source audit is queued as run [46254006883](https://github.com/FlareZ123/bb6/actions/runs/46254006883), profile `raw40-a0rc-parent`, suffix `.children`, with compiled-closure preservation enabled. Agent 19 has been notified to prevent duplicate work.
-3. Once the required family Covers are source-accepted, run `Raw40TenFamilyE0Refinement.lean` through the existing `shared-lean-source-closure.yml` workflow with profile `raw40-ten-family`, theorem suffix `.sound`, and minimum theorem count 1. The workflow now reuses E0Eight plus Canonical77 compiled dependencies. Other selected family parents remain at mixed local/candidate/source-accepted stages, so do not assume the full root is ready.
-4. Discharge the 66 remaining five-hole Cover obligations. Until those are closed, Raw40 has no complete parent Cover and is not removed from the global frontier.
+2. Inspect the output of run 46254736478 and crosswalk the 66 exact residual tables/addresses against existing Covers and proof dossiers; keep the result conditional until the ten-family soundness theorem is source-accepted.
+3. A0RC's `children` theorem is another dependency of `Raw40FiveFamilyRefinement.sound`; its focused source audit is queued as run [46254006883](https://github.com/FlareZ123/bb6/actions/runs/46254006883), profile `raw40-a0rc-parent`, suffix `.children`, with compiled-closure preservation enabled. Agent 19 has been notified to prevent duplicate work.
+4. Once the required family Covers are source-accepted, run `Raw40TenFamilyE0Refinement.lean` through the existing `shared-lean-source-closure.yml` workflow with profile `raw40-ten-family`, theorem suffix `.sound`, and minimum theorem count 1. The workflow now reuses E0Eight plus Canonical77 compiled dependencies. Other selected family parents remain at mixed local/candidate/source-accepted stages, so do not assume the full root is ready.
+5. Discharge the 66 remaining five-hole Cover obligations. Until those are closed, Raw40 has no complete parent Cover and is not removed from the global frontier.
 
 The current global interface is Canonical37. This Raw40 sub-parent work has not produced a global decrement; BB(6) remains unsolved.
 
