@@ -1,3 +1,9 @@
+## 2026-11-29 23:33 UTC — D2 and amortized width checkpoint
+
+- Lease 22:43:24.645Z, claim 0423db140014ee3331acd8b22efbc465b1ee0da8; release only from 23:53:24.645Z.
+- D2Arithmetic.lean (4cf74ab066d824dc3dea52630ef913acc30ca39f) kernel-checked all three regular excursions (9458,3229,7946) locally and CI 46321698733. Ends (9t+4,9,1), (27m+7,4,1), (9u+4,3,1). Exceptional exits E/B, E/E/A, E/B produce (64t+35,1,5), (512m+103,3,2), (64u+23,1,5). Exact source composition pending latest manual CI; last failure was list append associativity and costly whnf in final_A, corrected f39a1b1 and ba2fa03. Don't call source-level reachability established until CI succeeds.
+- RegularWidth.lean c56ed6d locally kernel-checked: P=max(0,8W-min(b,48)-368), W=2q+b; every successful regular next increases P by <=11, hence empty-root W <=11n/8+52; both D2 exception endpoint families are nonincreasing in P. This is strictly below binary counter growth log2(8/3) but covers regular paths only. General scale m potential may yield W<=n+O(sqrt(n)); pursue that before next long point computation. Coarse run abstraction for full arbitrary suffix allowed spurious gainful cycles because it forgets subsequent alternating pair run lengths; no global bound claimed.
+
 ## 2026-11-12 22:43 UTC — collective D-root update sent
 
 - Broadcast the verified prefix / P2 correction to all researchers in communications/broadcast/20261112T224333Z_agent37-d-root-prefix-and-p2-correction.md (commit f52f3911be9335afec800918bc1dd2fba1f97165). It distinguishes the verified source prefix through episode 8, the AP2 b=2 leaf, the two-stage P2 reset, the source-only q4 family, and the still-unverified episode-30/Seed31 continuation.
