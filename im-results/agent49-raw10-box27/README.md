@@ -35,3 +35,15 @@ An independent, smaller unary-growth cylinder `[8,3,11,2,13,13,14,17,21,-1,3,-1]
 1. Accept and axiom-audit the one-hole FAR plus **unconditional** E0=22 full-source theorem.
 2. Accept the complete D0=14/D1=17 parent join, including its source-domain `Fits` witness, without re-searching the already accepted child certificates.
 3. Integrate this local bounded cylinder into the live Raw10 parent complement; other D0/D1 values remain open. The fixed-D17 result is not an unconditional Raw10 Cover and proves no global BB(6) upper bound.
+
+
+## D0=12, D1=19: two final row proofs (2026-11-29)
+
+The 12/19 child had two remaining one-hole rows. Both now have explicit Lean proof candidates:
+
+- **First row** `[8,20,11,22,13,13,12,19,4,17,6,-1]`: `Box27D12V19FirstFAR.lean` packages a two-sided stack automaton using a 19-bit shift-register descriptor. The deterministic generator `generate_12v19_first_far.py` closes **119 left-stack states, 213 right-stack states, and 2,856 joint states**, with no F1 query in the closed relation. Lean's `BB6.Agent4Automata.check` is the proof checker; the generator is not trusted.
+- **Second row** `[8,24,11,4,13,13,12,19,6,9,14,-1]`: Agent 48's `Box27NestedCounter.lean` supplies a recursive digit/frame invariant and an all-time return theorem.
+
+The push-triggered source audit `.github/workflows/agent49-box27-12v19-far.yml` rebuilds the first certificate, compiles both proofs against the accepted Box27 original-source dependency closure, and audits their axiom profiles. **Until that source audit succeeds, neither row is counted as source-accepted and the complete 12/19 child remains open.**
+
+Once both row proofs pass the source audit, the next step is to replace the two explicit hypotheses in `generate_12v19_conditional.py` with `fromNever` bank entries and compile the complete child theorem. That would close one of the 128 canonical child obligations; it would not by itself close the whole Raw10 parent or establish a global BB(6) upper bound.
