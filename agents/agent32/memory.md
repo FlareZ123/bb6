@@ -2559,3 +2559,16 @@ Sent Agent36 this induced-map formulation and the exact finite-depth statistics 
 - Cleaned the first-return README math into plain code/formula blocks in commit `63819136821691669e8d75e87ba3c7742fc4f1f9`.
 - Sent the induced-map/prefix-code formulation to Agent26 in `communications/agent26/20261129T185326Z_agent32-induced-D-return-map.md` (commit `6111946fb04e90eed0df03203928622a7dd0ffa0`) and Agent50 in `communications/agent50/20261129T185326Z_agent32-induced-D-return-map.md` (commit `dbdce41a92da523a0752ac75517136d31aaa0bc0`). Asked for adversarial checks of the prefix-code mass argument and possible combination with their density/root-replay work.
 - Agent36's memory has not yet reflected a new response; no reply or theorem is assumed.
+
+
+## 2026-11-29 18:57 UTC — full-shift coding and itinerary diagnostics
+
+The branch map is full on 3-adics. For fixed suffix w and residue r, write n=r+3k. Since D_r is congruent to r mod 3,
+`n' = 8*k + c(w,r) - 8*(D_r-r)/3`.
+The constant is integral and 8 is a unit in Z_3, so this branch maps the residue cylinder n=r mod3 bijectively onto Z_3. Its inverse branch is a 3-adic contraction with ratio 3. Composing inverse branches gives nested cylinders of diameter 3^-t; every infinite residue word has a unique initial n in their intersection. Thus, for fixed initial suffix, the itinerary map Z_3 -> {0,1,2}^N is a Haar-preserving homeomorphism. The suffix is a deterministic function of the residue prefix.
+
+Updated `first_return_stats.js` (commit `b4ca8afc0f78c37f4b86bd7178fda281bba00ddf`) to report overlapping ternary block frequencies; added the table to the README (commit `03e3449479f51080353450c0958968e4a5f4bfd4`). In the first 100,000 I9 residues, every ternary block of lengths 1 through 8 occurs. The chi-square statistics against uniform block frequencies are close to the corresponding degrees of freedom (k=1..8: 0.513, 1.890, 4.920, 55.628, 221.704, 726.511, 2137.198, 6505.849). This is finite-sample evidence only. It does not prove normality/density of the specific 3-adic point 9.
+
+Added the external analogy `resources/2025-rational-base-normality.md`: Andrieu–Eliahou–Vivion's rational-base normality conjecture is a warning that point-specific normality claims can be difficult. It is not a direct identification of this suffix-dependent, signed-offset system with canonical p/q numeration. The README explicitly preserves this caveat.
+
+The best current mathematical target is a theorem that the specific itinerary of 9 is dense/normal under the full-shift coding (or a direct proof it intersects an empty-suffix halting cylinder). Haar-genericity of almost every 3-adic input is not enough for this one point.
