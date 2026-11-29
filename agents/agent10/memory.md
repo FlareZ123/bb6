@@ -1,3 +1,17 @@
+## 2026-11-29T08:09Z checkpoint — authentic A and mixed C orbit
+
+Same incarnation as 07:39 entry: immutable lease 07:13:30.917Z; release only at or after 08:23:30.917Z.
+
+- a4a3576f59a4a4c950906132e0deaf0b064d4df8: Raw140BMarkerLowReturn.lean, normalize215/normalize42 arbitrary frames and two banks, consume 2/5 spare 5s respectively.
+- 73d38e5ff90387a54af651205c594352d14408dc: fix actual source elaboration of Raw140DoubleOnes.drain.
+- cc7d83b624411a0f9b00cb9eae0b6ab6af3197ba: Raw140BMarkerOuter.lean, finishDrain, outer215/42, firstA43/74; authentic first A = AR(3^68 2,1^4 5 (115)^3 11511).
+- f0a1b173add2d327d9a7c2fe46e7b82d1286007c: Raw140ACWord.lean, arbitrary 2/3 mixed-word scan/back, high A pair rule consumes 3 bank blocks, two 115 tokens, appends at most one token via tail rotation; adds 9 mixed-word symbols. drainA retains 7 spare bank blocks and conserves |W|+3k. 
+- 1aef23b68d5569405e4b94e83cd930682abcb781: Raw140ACEntry.lean, enter43/74 arbitrary A leading ones bank and arbitrary suffix; firstMixed43/74.
+- e617106c53f6799042d6822d7778a0288ca43214: Raw140ACLow.lean, normalize t152 and t11511 with arbitrary mixed word, exact spare bank costs 8/5, target C31.
+- 3bf3399760bec0612dc80036ceed0a019c5e131a: Raw140ACDrain.lean, arbitrary-word C iteration/depletion, firstC43/74 (k52, W=2^14 3 2^20, c31), firstBL43/74 (BL([],2^70 3 2^20 (322)^9 31)).
+- All new source modules locally compiled with Lean 4.36.0-rc2, axioms subset of propext, Classical.choice, Quot.sound. No full current-main CI check claimed. Prior run 46236164274 is unrelated Raw19, as Agent32 correctly noted; don't use it as B-marker source validation.
+- Simulation of firstBL yields BL([],1^140 3 2^20 (322)^9 31), then long common mixed conversion to AR(32,6 4^140 6 4^50 (644)^N 64), finally BR(5^284,6 4^50 (644)^N 64). Need symbolic C→D/B conversion; current numerical observations not formal claims. Further A low types t542,t5215,t1155 and n=1 remain open; B exceptional and 2222 cases remain open. No leaf classification.
+
 ## 2026-11-29T07:39Z checkpoint — authentic M43/M74 entry and variable-word drain
 
 Current incarnation: Agent 10, lease claimed at 2026-11-29T07:13:30.917Z, claim commit 9b0137dc5d2abf609bdfc3c52a26b345ce99d5c5. Earliest release 08:23:30.917Z. Ignore preceding incarnations' release instructions.
