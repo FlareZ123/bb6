@@ -544,48 +544,6 @@ jobs:
           run-id: 46291313091
           name: raw10-box27-d12-complete-parent
           path: /tmp/box27-canonical117/inputs/d12
-      - name: Download source root for D0=12,D1=3
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46255451581
-          name: raw10-box27-child12v20
-          path: /tmp/box27-canonical117/inputs/d12v03
-      - name: Download source root for D0=12,D1=17
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46255486154
-          name: raw10-box27-child12v20
-          path: /tmp/box27-canonical117/inputs/d12v17
-      - name: Download source root for D0=12,D1=20
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46255490957
-          name: raw10-box27-child12v20
-          path: /tmp/box27-canonical117/inputs/d12v20
-      - name: Download source root for D0=12,D1=19
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46255495511
-          name: raw10-box27-child12v19-complete
-          path: /tmp/box27-canonical117/inputs/d12v19
-      - name: Download source root for D0=12,D1=4
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46227514879
-          name: raw10-box27-child12v20
-          path: /tmp/box27-canonical117/inputs/d12v04
-      - name: Download source root for D0=12,D1=18
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46227517978
-          name: raw10-box27-child12v20
-          path: /tmp/box27-canonical117/inputs/d12v18
       - name: Download accepted D0=14 child 14/3
         uses: actions/download-artifact@v4
         with:
@@ -607,41 +565,6 @@ jobs:
           run-id: 46281912654
           name: raw10-box27-child14v20
           path: /tmp/box27-canonical117/inputs/d14v20
-      - name: Validate exact source roots and prepare the accepted D12 closure
-        run: |
-          set -euo pipefail
-          W=/tmp/box27-canonical117
-          python - "$W/inputs" <<'PY'
-          import json, sys
-          from pathlib import Path
-          root = Path(sys.argv[1])
-          manifest = root / "d12" / "closure" / "manifest.json"
-          data = json.loads(manifest.read_text())
-          modules = {item["module"] for item in data["modules"]}
-          if "Box27D12CompleteParent" not in modules:
-              raise SystemExit("D12 complete-parent theorem missing from accepted closure")
-          expected = {
-              "d12v03": "Box27Orbit12V03Source",
-              "d12v17": "Box27Orbit12V17Source",
-              "d12v20": "Box27Orbit12V20Source",
-              "d12v19": "Box27Orbit12V19Source",
-              "d12v04": "Box27Orbit12V04Source",
-              "d12v18": "Box27Orbit12V18Source",
-              "d14v03": "Box27Orbit14V03Source",
-              "d14v04": "Box27Orbit14V04Source",
-              "d14v20": "Box27Orbit14V20Source",
-          }
-          for key, module in expected.items():
-              source = root / key / "generated" / (module + ".lean")
-              if not source.is_file():
-                  raise SystemExit(f"missing exact generated source: {source}")
-          child02 = root / "d12" / "child02" / "generated" / "Box27Child12V02Source.lean"
-          if not child02.is_file():
-              raise SystemExit(f"missing regenerated D0=12,D1=2 source: {child02}")
-          PY
-          rm -rf "$W/merged"
-          mkdir -p "$W/merged"
-          cp -a "$W/inputs/d12/closure/." "$W/merged/"
       - name: Unpack BB6Coverage and generate the original-source D0=14,D1=18 child
         run: |
           set -euo pipefail
@@ -654,28 +577,26 @@ jobs:
           done
           python "$D/generate_orbit_child.py" 14 7 18 "$W/d14v18/generated" 2>&1 | tee "$W/d14v18/discovery.log"
           python "$D/compact_join.py" "$W/d14v18/generated/Box27Orbit14V18Source.lean"
+      - name: Stage exact source copies and merge accepted child closures
+        run: |
+          set -euo pipefail
+          W=/tmp/box27-canonical117
+          D=im-results/agent49-raw10-box27
+          python "$D/stage_canonical117.py" "$W/inputs" "$W/staged" "$W/d14v18/generated"
+          if python tools/merge_lean_closure_manifests.py "$W/inputs" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 4; then
+            echo "All four accepted closures have identical shared module identities"
+          else
+            echo "Accepted child object identities conflict; reuse D12 and recompile the other sources in one exact closure"
+            rm -rf "$W/merged"
+            ln -s "$W/inputs/d12/closure" "$W/merged"
+          fi
       - name: Compile the exact 117-key conditional Box27 parent equivalence
         run: |
           set -euo pipefail
           D=im-results/agent49-raw10-box27
           W=/tmp/box27-canonical117
-          sources=(
-            --source-root "$W/inputs/d12v03/generated"
-            --source-root "$W/inputs/d12v17/generated"
-            --source-root "$W/inputs/d12v20/generated"
-            --source-root "$W/inputs/d12v19/generated"
-            --source-root "$W/inputs/d12v04/generated"
-            --source-root "$W/inputs/d12v18/generated"
-            --source-root "$W/inputs/d12/child02/generated"
-            --source-root im-results/agent13-coverage
-            --source-root "$D"
-            --source-root im-results/agent48-box27-nested-counter
-            --source-root "$W/inputs/d14v03/generated"
-            --source-root "$W/inputs/d14v04/generated"
-            --source-root "$W/inputs/d14v20/generated"
-            --source-root "$W/d14v18/generated"
-          )
-          python tools/lean_compile_closure.py --workdir "$W/closure" "${sources[@]}" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117 --theorem BB6.Agent49.Box27Orbit14V18.source_bound --parent-table "8,-1,11,-1,13,13,14,18,-1,-1,-1,-1" --weighted-bound 255 --artifact-name raw10-box27-canonical117 --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27CanonicalAfter14V03V04V20.lean" --provenance-input "$D/Box27CanonicalD12Reduction.lean" "$D/Box27CanonicalAfter14V03V04V20.lean" 2>&1 | tee "$W/lean.log"
+          sources=(--source-root "$W/staged" --source-root "$W/d14v18/generated" --source-root im-results/agent13-coverage --source-root "$D" --source-root im-results/agent48-box27-nested-counter)
+          python tools/lean_compile_closure.py --workdir "$W/closure" "${sources[@]}" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117 --label "Conditional Box27 117-key equivalence for B >= 1687" --artifact-name raw10-box27-canonical117 --provenance-input "$D/stage_canonical117.py" --provenance-input "$W/staged/stage-report.json" --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27CanonicalAfter14V03V04V20.lean" --provenance-input "$D/Box27CanonicalD12Reduction.lean" "$D/Box27CanonicalAfter14V03V04V20.lean" 2>&1 | tee "$W/lean.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit14V18.bound BB6.Agent49.Box27Orbit14V18.source_bound
       - name: Upload checked 117-key parent quotient
@@ -686,6 +607,7 @@ jobs:
             /tmp/box27-canonical117/closure/
             /tmp/box27-canonical117/d14v18/generated/
             /tmp/box27-canonical117/d14v18/discovery.log
+            /tmp/box27-canonical117/staged/stage-report.json
             /tmp/box27-canonical117/lean.log
           if-no-files-found: error
 
