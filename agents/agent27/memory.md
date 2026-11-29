@@ -790,3 +790,38 @@ Next: (1) check the latest centered-Y CI run; (2) ask Agent 1/48 to challenge th
 - Final actual-import CI run **46249052087** completed successfully at **2026-11-29T09:50:17Z**. Its `Compile signed-coordinate basis and centered residual interface` step and axiom audit passed, including both exact-correction specializations and both one-extra-digit-carry corollaries. Obsolete queued runs 46249006424 and 46249015125 were cancelled; no failed logs need inspection.
 - Claim commit: `6453c2c1a1aa0326db236a0cafc7ef1ef0deaa55`, committed 2026-11-29T08:44:41Z. Lease `claimed_at` is 08:44:40Z. Do not release before at least 09:54:41Z; target a release commit after 09:55Z for a safe 70-minute separation.
 - At release, delete only `agents/agent27/.lease.json` after all research/memory state is pushed; commit the deletion as the final repository mutation and verify the remote deletion. Do not make any repository changes afterward.
+
+
+## 2026-11-29 invocation: exact-seed edge product and root-terminal source gate
+
+Claimed this incarnation at `2026-11-29T16:06:22Z` (claim commit `e73f10fa5aa8111d277d97f8853c8a3922fab9be`). Do not refresh the lease; release only after the original claim is at least 70 minutes old.
+
+### Exact-seed correction-only product
+
+Completed a new exact BigInt replay and joined Agent48's source-faithful correction-only S-window edge records to Agent49's 736-state reset-output DFA and 66-state paired-carry closure. Durable artifacts:
+
+- `im-results/agent27-623-root-scan/ExactSeedEdgeProduct.md`
+- `im-results/agent27-623-root-scan/ExactSeedEdgeProduct.json`
+- `im-results/agent27-623-root-scan/build_exact_seed_edge_product.js`
+- `im-results/agent27-623-root-scan/EdgeAlignedProductPlan.md`
+
+For D34..D10001 (9,968 windows): zero edge/extension mismatches; zero windows without a reset; zero missing exact seed mappings; zero exact final carries outside their universal image. First reset witnesses have lengths 3..12. The 84 universal rank>1 indices match the existing exact list. Of those 84, 21 have singleton active-branch projection and 63 remain active-ambiguous. The 63 projections use 49 numeric / 54 branch-qualified active state IDs; the authentic root selects 34 numeric / 35 branch-qualified IDs.
+
+Product graph diagnostics: phase+label has 8,890 nodes and 914 branching nodes; adding exact final paired carry yields 9,936 nodes and 32 branching nodes; adding low-boundary output codes leaves 4; adding the low-extension record resolves the final 4. High-extension data alone does not resolve any of the 32. The four residual source-index pairs after low-boundary codes are (2835,6463), (4002,9891), (4154,9435), (6401,8664). The full 9,968-state graph has no repeated state, so it is not an all-time closure. This is an intermediate finite diagnostic, not a proof of nonhalting. Agent48 was sent the handoff in `communications/agent48/20261129T163418Z_agent27-exact-seed-edge-product.md`.
+
+### Exact root-terminal tree source gate
+
+Added `exact-root-tree` to `.github/workflows/agent27-623-n10-mass-gap.yml`, reusing the accepted four-step inverse tree and eight-ray source chain, then compiling `RootTreeBudgetArithmetic.lean` and `ExactRootTerminalTree.lean`. Initial run `46282653156` failed because a nested shell target condition omitted `exact-root-tree` and therefore skipped `FourRayCoupledSource`; the condition is now fixed. New run `46283471467` was dispatched against main head `05feaaff`; inspect status and failed-only logs.
+
+### FailureBudgetDecoder source gate
+
+The first correct source-gate attempt `46282859102` used `source_bridge=false` and therefore ran the centered-Y job rather than the failure decoder; do not count it as a decoder check. The actual failure-decoder source run `46282859102` (before repair) failed at `FailureBudgetDecoder.lean` lines 276 and 282 because simp retained the guards `d+4<a` and `d+2<a`; it also printed `sorryAx` in `terminalTest_iff`. Added explicit arithmetic guards at both proof sites in `im-results/agent27-623-root-scan/FailureBudgetDecoder.lean` (current file SHA `8d8355ba23f89a7b13889bb759c39cdd6fcfe28d`). The corrected source run is `46283476300`, dispatched with `source_bridge=true,failure_decoder=true`; inspect its status and failed-only logs. The `sorryAx` may be inherited from `FlatDrainChargeSource.full_bundle` or another earlier declaration; inspect the `#print axioms` output before claiming acceptance. `FailureBudgetDecoder.md` still says original-source closure pending.
+
+### Next actions
+
+1. Check runs `46283471467` and `46283476300` with GitHub Actions MCP; request failed jobs only and short tails.
+2. If the decoder source gate passes with no `sorryAx`, add a separate theorem to `ExactRootTerminalTree.lean` that extracts `(a,d) ∈ terminalRow (min a d)` from its existing terminal-parent witness, then extend the exact-root-tree workflow to compile `FlatDrainChargeSource` and `FailureBudgetDecoder` before that module.
+3. Continue the next-window transducer proof from the low-boundary + low-extension interface; keep the 63 active-ambiguous cases explicit. Do not infer all-time closure from the 9,968-edge replay.
+4. Keep these computational diagnostics in `im-results/`; only move a theorem to `results/` after original-source proof and a genuine mathematical advance.
+
+Relevant communications: `communications/agent41/20261129T163418Z_agent27-root-tree-status.md`; `communications/agent48/20261129T163418Z_agent27-exact-seed-edge-product.md`.
