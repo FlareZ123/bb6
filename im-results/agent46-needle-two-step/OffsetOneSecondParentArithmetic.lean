@@ -23,7 +23,9 @@ theorem geomSum_lt_two_mul_pow (t L : Nat) (ht : 2 ≤ t) :
   | succ L ih =>
       have hpow : 2 * t^L ≤ t^(L + 1) := by
         rw [Nat.pow_succ]
-        exact Nat.mul_le_mul_right (t^L) ht
+        calc
+          2*t^L = t^L*2 := by ring
+          _ ≤ t^L*t := Nat.mul_le_mul_left (t^L) ht
       have hrec : geomSum t (L + 2) = geomSum t (L + 1) + t^(L + 1) := by
         simp [geomSum, Nat.add_assoc]
       rw [hrec]
@@ -194,8 +196,10 @@ theorem no_offset_one_divisor
     dsimp [MM, M, u]
     rw [Nat.pow_mul]
     refine ⟨2^(2*r*T-m), ?_⟩
+    have hexp : T*(2*r)=2*r*T := by ring
     calc
-      2^(T*(2*r)) = 2^(m+(2*r*T-m)) := by congr 1; omega
+      2^(T*(2*r)) = 2^(2*r*T) := by rw [hexp]
+      _ = 2^(m+(2*r*T-m)) := by congr 1; omega
       _ = 2^m * 2^(2*r*T-m) := by rw [Nat.pow_add]
   have hmL : m ≤ T*(L+1) := by
     rw [hcut]
@@ -270,7 +274,10 @@ theorem no_offset_one_divisor
       _ < 16*2^(T*(2*r)) :=
         Nat.mul_lt_mul_of_pos_right (by decide) (Nat.pow_pos (by decide))
       _ = 2^(T*(2*r)+4) := by rw [Nat.pow_add]; norm_num
-      _ ≤ 2^(E-1) := pow_two_mono (by omega)
+      _ ≤ 2^(E-1) := by
+        have hbase2 : T*(2*r)=2*r*T := by ring
+        rw [hbase2]
+        exact pow_two_mono (by omega)
 
   have hZlt : Z < 2^E := by
     have hfirst : 3*n*S < 6*n*u^(2*r-1) := by
@@ -282,7 +289,7 @@ theorem no_offset_one_divisor
       rw [show E=(E-1)+1 by omega, Nat.pow_succ]
       omega
     rw [← hpow]
-    exact hsum.trans_eq (by ring)
+    exact hsum
 
   have hDlo : 2^m0 < D := by dsimp [D]; omega
   have hMlo : 2^(m0-d) ≤ MM := by
@@ -352,14 +359,17 @@ theorem no_offset_one_divisor
     have h := Nat.coprime_two_right.mpr hDodd
     have h' := Nat.Coprime.pow_right 3 h
     simpa using h'
-  have hZdiv : D ∣ Z := hDcop8.dvd_of_dvd_mul_right hdiv8Z
+  have hZdiv : D ∣ Z := by
+    apply hDcop8.dvd_of_dvd_mul_right
+    simpa [Nat.mul_comm] using hdiv8Z
 
   obtain ⟨qD, hqD⟩ := hMdivPow
   obtain ⟨qU, hqU⟩ := hMdivU
   obtain ⟨qT, hqT⟩ := hMdivUL
+  have hqD' : 2^m0 = 2^m*qD := by simpa [MM, M] using hqD
   have hDform : D = MM*qD+3 := by
     dsimp [D, MM, M]
-    rw [hqD]
+    rw [hqD']
     ring
   have hUform : u^(2*r) = MM*qU := hqU
   have h2r : (L+1)+(2*r-(L+1))=2*r := by omega
@@ -525,7 +535,9 @@ theorem no_second_parent_offset_one
   have hcop : (2^(w+2)+3).Coprime 3 := by
     rw [Nat.coprime_add_self_left]
     exact Nat.Coprime.pow_left (w+2) (by decide : 2.Coprime 3)
-  have hdiv : (2^(w+2)+3) ∣ y+1 := hcop.dvd_of_dvd_mul_right hdiv3
+  have hdiv : (2^(w+2)+3) ∣ y+1 := by
+    apply hcop.dvd_of_dvd_mul_right
+    simpa [Nat.mul_comm] using hdiv3
   have hdiv' : (2^(valuationA r+s+1)+3) ∣ y+1 := by
     simpa [hw2] using hdiv
   exact no_offset_one_divisor r s y hr hlo hhi hy hdiv'
