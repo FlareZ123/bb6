@@ -51,7 +51,7 @@ theorem n13_near_ratio_root_excluded (n a d : Nat)
     omega
   have hnotHi : ¬ 52 <= n := by
     intro hn
-    have hm := run_mass_mono 52 n 365000 4425473
+    have hm := run_mass_mono 52 n 365000 4425473 a d
       hn root_run_52 hseen
     omega
   have hcases : n = 48 ∨ n = 49 ∨ n = 50 ∨ n = 51 := by omega
