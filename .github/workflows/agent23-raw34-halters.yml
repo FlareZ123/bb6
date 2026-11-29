@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [pilot, full, depth2, highmass, union, third, far, complete-slices, erase-slice, final-eight, f-depth3, f-depth4, cycle-rank, f-long, left-pumps, left-shells, left-rank]
+        options: [pilot, full, depth2, highmass, union, third, far, complete-slices, erase-slice, final-eight, f-depth3, f-depth4, cycle-rank, f-long, left-pumps, left-shells, left-rank, five-hole-c1rb-b1re]
         default: pilot
 
 permissions:
@@ -114,6 +114,20 @@ jobs:
           ! grep -Eq 'sorryAx|native_decide' /tmp/agent23-raw34-halters/audit.log
           grep -F "'BB6.Agent23Raw34CompleteSlice.Slice0.cover'" /tmp/agent23-raw34-halters/audit.log
           grep -F "'BB6.Agent23Raw34CompleteSlice.Slice1.cover'" /tmp/agent23-raw34-halters/audit.log
+      - name: Generate and certify complete Raw34 five-hole subtree
+        if: inputs.mode == 'five-hole-c1rb-b1re'
+        run: |
+          set -euo pipefail
+          W=/tmp/agent23-raw34-halters
+          mkdir -p "$W/generated" "$W/build"
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
+          node im-results/agent23-raw34-frontier/generate-five-hole-c1rb-b1re.mjs "$W/generated" "$W/far"
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/generated" --jobs 2 \
+            "$W/generated/Raw34D1RDC1RBB1RE.lean" 2>&1 | tee "$W/audit.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/audit.log"
+          ! grep -Eq 'sorryAx|native_decide' "$W/audit.log"
+          grep -F "'BB6.Agent23Raw34D1RDC1RBB1RE.cover'" "$W/audit.log"
       - name: Source-check exact erase-fill recurrence and complete four-hole Cover
         if: inputs.mode == 'erase-slice'
         run: |
@@ -248,6 +262,7 @@ jobs:
           name: agent23-raw34-halters-source-audit
           path: |
             /tmp/agent23-raw34-halters/audit.log
+            /tmp/agent23-raw34-halters/generated/summary.json
             /tmp/agent23-raw34-halters/rank-*.json
             /tmp/agent23-raw34-halters/left-growth-rank.json
             /tmp/agent23-raw34-halters/generate-f*.log
