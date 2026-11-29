@@ -7,6 +7,7 @@ from pathlib import Path
 from itertools import product
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'agent7-raw36-b1le'))
 from stack_candidates import generate
+from emit_d110_pump import generate as generate_pumps
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'agent7-raw36-transfer'))
 from emit import masks
@@ -46,6 +47,11 @@ def main(treefile,out,fixture_file,limit=300,index=1,child=None):
         assert set(direct)<=set(keys)
         assert all(v is None or v==direct[t] for t,v in rows if t in direct)
         rows=[(t,direct.get(t,v)) for t,v in rows]
+    if index==10:
+        direct=dict(json.loads(lzma.decompress(base64.b64decode((ROOT/'d110-later-bank.json.xz.b64').read_text()))))
+        assert set(direct)<=set(keys)
+        assert all(v is None or v==direct[t] for t,v in rows if t in direct)
+        rows=[(t,direct.get(t,v)) for t,v in rows]
     evidence=dict(rows);B=fixture['bound'];assert B>=got['stats']['score'];P=parse(got['parent']);cut=got['cut'];assert raw(P)=='1RB---1RC---0RD---0LD'+MOVES[index]+'------------' and cut==max(4,index%6+1)
     tag,n,s,kids=got['tree'];assert tag=='split' and len(kids)==24
     if child is not None:
@@ -61,7 +67,8 @@ def main(treefile,out,fixture_file,limit=300,index=1,child=None):
     automata_suffix=os.environ.get('RAW36_AUTOMATA_SUFFIX','')
     automata_stem=STEM+automata_suffix
     automata_ns='BB6.Agent7'+automata_stem+'Automata'
-    external=generate([(t,v) for t,v in rows if v[0] not in ('h','l')],out,automata_stem,automata_ns)
+    external=generate([(t,v) for t,v in rows if v[0] not in ('h','l','g')],out,automata_stem,automata_ns)
+    external.update(generate_pumps(rows,out,STEM,'BB6.Agent29'+STEM+'Pump'))
     sw=[(i,t,v) for i,(t,v) in enumerate(rows) if v[0]=='s']
     for j in range(0,len(sw),4):
         name=f'{STEM}Sweep{j//4:02d}';ns=f'{SWEEP}{j//4:02d}';body=[]
