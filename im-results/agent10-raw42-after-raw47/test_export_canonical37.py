@@ -195,6 +195,31 @@ class ExportCanonical37Tests(unittest.TestCase):
                     f"theorem {module} : True := True.intro\\n"
                 )
 
+            # Stub the deterministic Canonical41 source generator used by the
+            # production exporter, keeping this fixture independent of artifacts.
+            ready_dir = repo / "im-results/agent2-ready-union"
+            ready_dir.mkdir(parents=True, exist_ok=True)
+            (ready_dir / "Canonical46SevenReadyAfterSharp.lean").write_text(
+                "namespace BB6.Agent2Canonical46SevenReady\\n"
+                "noncomputable def roster46 := []\\n"
+                "theorem count46 : roster46.length = 46 := by omega\\n"
+                "def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\\n"
+            )
+            (ready_dir / "extra_ready_union.py").write_text(
+                "from pathlib import Path\\n"
+                "def generate(raws, prior, prior_ns, output):\\n"
+                "    assert raws == ['63', '61', '67', '59', '122']\\n"
+                "    assert prior['remaining_residual_count'] == 46\\n"
+                "    assert prior['root'] == 'Canonical46SevenReady'\\n"
+                "    assert prior_ns == 'BB6.Agent2Canonical46SevenReady'\\n"
+                "    source = Path(output) / 'Canonical41Extra63R61R67R59R122.lean'\\n"
+                "    source.write_text('import Canonical46SevenReady\\n')\\n"
+                "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []\\n"
+            )
+            four_hole = repo / "im-results/agent31-three-hole-tnf/FourHoleData.lean"
+            four_hole.parent.mkdir(parents=True, exist_ok=True)
+            four_hole.write_text("theorem FourHoleData : True := True.intro\\n")
+
             # Raw112Data and FourHoleData arrive in the authenticated nested
             # source archive, not as tracked repository files.
             raw112_archive = canonical / "raw112-source-archive"
@@ -267,9 +292,17 @@ class ExportCanonical37Tests(unittest.TestCase):
             # modules live below nested artifact directories. Preserve them.
             nested_raw57 = canonical / "canonical40-raw57" / "sources"
             nested_raw57.mkdir(parents=True)
-            (nested_raw57 / "Raw57LB1Data.lean").write_text(
-                "theorem Raw57LB1Data : True := True.intro\n"
+            raw57_modules = (
+                "Raw57LA1Data", "Raw57LB0Data", "Raw57LB1Data", "Raw57LC0Data",
+                "Raw57LC1Data", "Raw57LD0Data", "Raw57LE1Data", "Raw57LF0Data",
+                "Raw57LF1Data", "Raw57RAData", "Raw57RA1Data", "Raw57RB0Data",
+                "Raw57RB1Data", "Raw57RC0Data", "Raw57RC1Data", "Raw57RE0Data",
+                "Raw57RE1Data", "Raw57RF0Data", "Raw57RF1Data",
             )
+            for module in raw57_modules:
+                (nested_raw57 / (module + ".lean")).write_text(
+                    f"theorem {module} : True := True.intro\\n"
+                )
             nested_raw39 = canonical / "raw39-source" / "complete"
             nested_raw39.mkdir(parents=True)
             (nested_raw39 / "Raw391REComplete.lean").write_text(
