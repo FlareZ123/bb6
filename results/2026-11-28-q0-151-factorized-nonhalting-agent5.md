@@ -10,6 +10,8 @@ For the partial six-state table
 1RB1LC_1RC0RD_0LA1RD_1RB0RE_1LC1RF_---0RC
 ```
 
+The only unspecified transition is **F0**; **F1 is fixed as `0RC`**. The accepted E4 source macro enters F through E1 and then uses F1 to return to its macro boundary. Consequently this theorem covers completions of F0 only, not an F1-open or two-hole cylinder.
+
 the source theorem
 
 ```lean
