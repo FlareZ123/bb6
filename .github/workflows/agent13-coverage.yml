@@ -1378,6 +1378,7 @@ jobs:
             python "$D/generate_slice${part}.py"
           done
           python "$D/generate_orbit_child.py" 12 7 20 "$W/generated" 2>&1 | tee "$W/discovery.log"
+          python "$D/compact_join.py" "$W/generated/Box27Orbit12V20Source.lean"
           python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --theorem BB6.Agent49.Box27Orbit12V20.source_bound --parent-table "8,-1,11,-1,13,13,12,20,-1,-1,-1,-1" --artifact-name raw10-box27-child12v20 --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/Box27ReturnBank.lean" --provenance-input "$D/PUMP-ROWS.txt" "$W/generated/Box27Orbit12V20Source.lean" 2>&1 | tee "$W/lean.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit12V20.bound BB6.Agent49.Box27Orbit12V20.source_bound BB6.Agent49.Box27ReturnBank.knownGood BB6Coverage.Agent31Pump.Counter0011.never BB6Coverage.Agent31Pump.Counter0178.never BB6Coverage.Agent31Pump.Counter0383.never BB6.Agent49.Box27D14V18Alternating.never
       - uses: actions/upload-artifact@v4

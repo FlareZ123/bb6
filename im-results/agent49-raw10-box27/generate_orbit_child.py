@@ -111,9 +111,15 @@ COUNTER_ROWS=(
     (8,16,11,-1,13,13,12,20,23,4,18,21),
     (8,20,11,13,13,13,3,23,4,-1,2,13),
 )
+SWEEP_ROWS=(
+    (8,17,11,22,13,13,12,20,3,2,20,-1),
+    (8,21,11,4,13,13,12,20,17,3,-1,11),
+    (8,17,11,4,13,13,12,20,21,11,-1,3),
+    (8,19,11,16,13,13,12,20,4,23,-1,17),
+)
 def ef_conjugate(row):
     return tuple(rename(row[i ^ 2 if i >= 8 else i]) for i in range(12))
-KNOWN_ROWS=tuple(x for row in (*COUNTER_ROWS,HARD) for x in (row,ef_conjugate(row)))
+KNOWN_ROWS=tuple(x for row in (*COUNTER_ROWS,HARD,*SWEEP_ROWS) for x in (row,ef_conjugate(row)))
 KNOWN_INDEX={row:i for i,row in enumerate(KNOWN_ROWS)}
 
 def discover(d,s,v):
@@ -162,7 +168,7 @@ def emit(d,s,v,tree,B,out,limit=251,partlimit=600):
         if tag=='known':return f'.terminal (.cert {a[0]})'
         if tag=='far':return '.automata '+cert(a[0])
         i,k=a;return f'.{tag} {i} ['+',\n'.join(f'({j}, {term(u)})' for j,u in enumerate(k))+']'
-    core=prefix+'Core';imports='import Box27OrbitTree\\nimport Box27EarlyTerminal\\nimport Box27ReturnBank\\n'
+    core=prefix+'Core';imports='import Box27OrbitTree\nimport Box27EarlyTerminal\nimport Box27ReturnBank\n'
     known=f'''def known : Array PartialMachine := BB6.Agent49.Box27ReturnBank.known {B}
 theorem knownGood (i : Nat) (q : PartialMachine)
     (h : known[i]? = some q) : Good {B} q :=
