@@ -107,7 +107,7 @@ def main():
         run_discover()
         if cfg.get("auto_late_state_far"):
             subprocess.run([sys.executable, str(HERE/"generate_late_state_far.py"),
-                str(prefix)+".open", str(out), name, str(cfg["limit"])], check=True)
+                str(prefix)+".open", str(out), name, str(cfg["limit"]), str(cfg.get("bound", 1000))], check=True)
             generated_targets = json.loads((out/"late_targets.json").read_text())
             targets = cfg.get("certified", []) + generated_targets
             (out/"targets.json").write_text(json.dumps(targets,indent=2)+"\n")
