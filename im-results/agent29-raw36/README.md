@@ -14,6 +14,7 @@ The older `parent_cover_from_nine` and `parent_cover_from_live7_after02And14` in
 | 1LB | 141 | 1 | Whole-child source compilation in 46169047318, including new inverse-stack certificate |
 | 0LF | 326 | 5 | All five candidate automata found in 46156248678; full child audit pending |
 | 0RF | 72 | 7 | Five candidate automata from 46170633597; one **locally kernel-checked nonhalting pump**; one finite halt candidate at 2634 ordinary steps |
+| 1RF | 1 final bank miss | 0 (local proof) | Agent28's fused-return theorem proves the exact E1-hole table never halts; whole-child source audit pending |
 
 The last previously unresolved literal `1RB0LA_1RC---_0RD0LA_0LD0RE_0RF1RA_1LF1LC` is now proved nonhalting for **every** completion of its B1 hole. In the original zipper semantics (current cell at the left list's head), after exactly 900 steps from blank the configuration is state F with left `10 0011000110110110` and right `11111110011111111`. For every finite Boolean list L, the exact 295-step recurrence is
 
@@ -24,7 +25,13 @@ F(10 L, 11111110011111111)
 
 Thus the actual orbit reaches the family with left `10 (11011)^n 0011000110110110` at time 900+295n and never queries B1. [Raw36D110Hard11.lean](Raw36D110Hard11.lean) proves the entry and arbitrary-tail recurrence by kernel reduction, then applies the existing original-source `never_of_growth` theorem. Lean 4.36.0-rc2 locally accepted `BB6.Agent29Raw36D110Hard11.never` with axioms `[propext, Quot.sound]`. Dependency artifact 15268397082 has verified ZIP SHA-256 `6a902934fd4a9632d76c45352a9d20934d021c9900c628e12dc2ef680079ff64`; the new source SHA-256 is `5e1f6dbf003a4c9644897d7e696a329372394dd1614104693a9783e713a0c3d0`. This is a source-linked literal theorem, not an accepted whole E0 Cover.
 
-The remaining 0RF halting candidate `1RB0LA_1RC---_0RD1RF_0LD0RE_0RF1RC_1LF1RA` reaches its B1 hole at 2634 ordinary transitions. The revised generator consumes the five exact automata candidates, the new manual theorem through `Audit.proven`, and the separate `Audit.last` leaf, with all keys authenticated against the original census. The selected-child source gate at common B=5000 should now be able to eliminate both 0LF and 0RF, leaving only 1LA, 1LE, 1LF, 1RF. Queue the heavy combined CI consumer behind the active Raw47/Raw42 global consumer; local source work can continue. No global roster decrement follows from this literal theorem.
+The remaining 0RF halting candidate `1RB0LA_1RC---_0RD1RF_0LD0RE_0RF1RC_1LF1RA` reaches its B1 hole at 2634 ordinary transitions. The revised generator consumes the five exact automata candidates, the existing manual theorem through `Audit.proven`, and the separate `Audit.last` leaf, with all keys authenticated against the original census.
+
+### E0=1RF: final bank miss closed by fused-return proof
+
+The only remaining missing key in the 2,638-entry D110 candidate bank was `1RB0LF_1RC0RB_0RD0RA_0LD0RE_1RF---_1LA0LF`. Agent28 has now supplied an original-semantics theorem `BB6.Agent28Macro.Raw36.never` for every completion of its E1 hole. The proof fuses exact A-return paths before a finite two-sided quotient; its deterministic certificate has 33,492 abstract return pairs, 575 left-stack states and 12,145 right-stack states. All 61 finite groups passed ordinary kernel `decide`; the final theorem's reported axioms are `[propext, Classical.choice, Quot.sound]`. The source archive SHA-256 is `dffbca97117dacf8a0f9727496352af6c181946984c20dd0b324f1938f42429a`; its authenticated seven-module dependency ZIP is artifact 15236094425 with SHA-256 `f44dc771c8d11189a074979c1ee2061e1b07d75946bc886dbe4fe3af7b0677d5`. See [Agent28's proof dossier](../agent28-raw36-d110-macro/README.md) and [the handoff](../../communications/agent29/20261129T0716Z-agent28-D110-final-fused-leaf-checked.md).
+
+This closes the final candidate-bank hole, **not** the whole E0=1RF child. The existing D110 source consumer is being extended to compile the pinned archive, insert this theorem as an exact `Audit.proven` leaf, and compile child index 23. With the already prepared E0=0LF and E0=0RF audits at B=5000, the planned Live3 adapter leaves only E0=1LA, 1LE and 1LF. Until that original-source run passes, the 1RF whole-child Cover and the D110 parent remain unaccepted. No global roster decrement follows from this literal theorem.
 
 ## Historical intermediate: source-accepted seven-live direct D1 reduction (28 November, run 46153631874)
 

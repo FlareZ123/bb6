@@ -6,7 +6,7 @@ avoiding identity collisions between the E0=0LE, E0=1LB and optional
 E0=0LF candidate families. Every generated witness is rechecked by Lean.
 All producer modules are checked by Lean; no candidate result is trusted.
 """
-import argparse,base64,hashlib,json,lzma,os,subprocess,sys
+import argparse,base64,hashlib,io,json,lzma,os,shutil,subprocess,sys,tarfile,zipfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
@@ -146,10 +146,86 @@ def main():
        check=True)
     predecessor=json.loads((work/"manifest.json").read_text())
     assert predecessor["claim"]["theorem"]=="BB6.Agent29Raw36.parent_cover_from_nine"
+
+    # Compile Agent28's pinned fused-return theorem against its authenticated
+    # original-source dependency closure before using it as an Audit.proven leaf.
+    fused_meta = None
+    if p.zeroRF_search is not None:
+        dep_zip = p.archives.resolve() / "raw36-counter2-lean-proof.zip"
+        if not dep_zip.exists():
+            with dep_zip.open("wb") as f:
+                subprocess.run(["gh","api","repos/FlareZ123/bb6/actions/artifacts/15236094425/zip"],stdout=f,check=True)
+        dep_sha = base.file_sha(dep_zip)
+        assert dep_sha == "f44dc771c8d11189a074979c1ee2061e1b07d75946bc886dbe4fe3af7b0677d5"
+        version = subprocess.check_output(["lean","--version"],text=True).strip()
+        compiler = Path(subprocess.check_output(["lean","--print-prefix"],text=True).strip()) / "bin/lean"
+        compiler_sha = base.file_sha(compiler)
+        assert compiler_sha == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+        with zipfile.ZipFile(dep_zip) as z:
+            dm = json.loads(z.read("manifest.json"))
+            assert dm["schema_version"] == 1 and dm["lean_version"] == version
+            assert dm["lean_binary"]["sha256"] == compiler_sha
+            assert "SweepPumping" in {e["module"] for e in dm["modules"]}
+            for entry in dm["modules"]:
+                rel = Path(*entry["module"].split("."))
+                for ext,field in ((".lean","source_sha256"),(".olean","olean_sha256")):
+                    data = z.read(str(rel.with_suffix(ext)))
+                    assert base.sha(data) == entry[field], (entry["module"],ext)
+                    dest = work / rel.with_suffix(ext)
+                    dest.parent.mkdir(parents=True,exist_ok=True)
+                    if dest.exists():
+                        assert base.file_sha(dest) == entry[field], (entry["module"],ext)
+                    else:
+                        dest.write_bytes(data)
+        fused_b64 = REPO / "im-results/agent28-raw36-d110-macro/fused-source.tar.xz.b64"
+        archive = base64.b64decode(fused_b64.read_bytes())
+        archive_sha = hashlib.sha256(archive).hexdigest()
+        assert archive_sha == "dffbca97117dacf8a0f9727496352af6c181946984c20dd0b324f1938f42429a"
+        fused_dir = work / "agent28-d110-fused"
+        fused_dir.mkdir(parents=True,exist_ok=False)
+        with tarfile.open(fileobj=io.BytesIO(archive),mode="r:xz") as tf:
+            for member in tf.getmembers():
+                target = (fused_dir/member.name).resolve()
+                assert target == fused_dir.resolve() or fused_dir.resolve() in target.parents
+            tf.extractall(fused_dir)
+        build_script = next(fused_dir.rglob("build.sh"),None)
+        assert build_script is not None
+        build_root = build_script.parent
+        build = subprocess.run(["bash","build.sh"],cwd=build_root,
+            env=dict(os.environ,LEAN_PATH=str(work)),text=True,capture_output=True)
+        build_log = build.stdout + build.stderr
+        (work/"agent28-d110-fused-build.log").write_text(build_log)
+        if build.returncode:
+            print(build_log[-20000:],file=sys.stderr)
+            raise RuntimeError("Agent28 fused D110 proof build failed")
+        assert "sorryAx" not in build_log and "native_decide" not in build_log
+        for ext in (".olean",".lean"):
+            for src in build_root.rglob("*"+ext):
+                rel = src.relative_to(build_root)
+                dst = work/rel
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                if dst.exists():
+                    assert base.file_sha(dst) == base.file_sha(src), str(rel)
+                else:
+                    shutil.copy2(src,dst)
+        fused_source = work/"Raw36D110Fused.lean"
+        fused_olean = work/"Raw36D110Fused.olean"
+        assert fused_source.is_file() and fused_olean.is_file()
+        (work/"Raw36D110FusedAudit.lean").write_text(
+            "import Raw36D110Fused\n#print axioms BB6.Agent28Macro.Raw36.never\n")
+        fused_profile = check_axioms(run_lean(work,"Raw36D110FusedAudit"),
+            ["BB6.Agent28Macro.Raw36.never"])
+        fused_meta = {"source_archive_sha256":archive_sha,
+            "dependency_artifact_id":15236094425,"dependency_artifact_zip_sha256":dep_sha,
+            "dependency_workflow_run_id":dm["workflow"]["run_id"],
+            "module_source_sha256":base.file_sha(fused_source),
+            "module_olean_sha256":base.file_sha(fused_olean),"axioms":fused_profile}
     generator=HERE/"generate_direct10_multi.py"
     selected=[4,13]
     if p.zeroLF_search is not None: selected.append(5)
-    if p.zeroRF_search is not None: selected.append(11)
+    if p.zeroRF_search is not None:
+        selected.append(11)
+        selected.append(23)
     selected_children=",".join(map(str,sorted(selected)))
     subprocess.run([sys.executable,str(generator),str(src),str(work),
        str(fixture_file),"300","10",selected_children],check=True)
@@ -166,7 +242,9 @@ def main():
         run_lean(work,name)
     kids=["04","13"]
     if p.zeroLF_search is not None: kids.append("05")
-    if p.zeroRF_search is not None: kids.append("11")
+    if p.zeroRF_search is not None:
+        kids.append("11")
+        kids.append("23")
     for kid in sorted(kids):
         r=run_lean(work,"Raw36D110Kid"+kid)
         check_axioms(r,["BB6.Agent29Raw36D110.kid"+kid+"_bound"])
@@ -197,6 +275,9 @@ def main():
         names.append(("Raw36D110Live4AfterE0LE1LB0LF0RF","BB6.Agent29Raw36D110Live4.",(
             "child11_identity","child11_cover","live5_from_live4",
             "parent_cover_from_live4","live4_count")))
+        names.append(("Raw36D110Live3AfterE0LE1LB0LF0RF1RF","BB6.Agent29Raw36D110Live3.",(
+            "child23_identity","child23_cover","live4_from_live3",
+            "parent_cover_from_live3","live3_count")))
     profiles={}
     for name,ns,required in names:
         file=HERE/(name+".lean")
@@ -206,10 +287,13 @@ def main():
     last=work/(names[-1][0]+".olean")
     include_zeroLF=p.zeroLF_search is not None
     include_zeroRF=p.zeroRF_search is not None
-    closed=["0LE","1LB"]+ (["0LF"] if include_zeroLF else []) + (["0RF"] if include_zeroRF else [])
+    include_oneRF=include_zeroRF
+    oneRF_keys={t for t in keys if t[24:27]=="1RF"} if include_oneRF else set()
+    closed=["0LE","1LB"]+ (["0LF"] if include_zeroLF else []) + (["0RF"] if include_zeroRF else []) + (["1RF"] if include_oneRF else [])
     all_live=["0LF","0RF","1LA","1LB","1LE","1LF","1RF"]
     remaining=[x for x in all_live if x not in closed]
-    parent_theorem=("BB6.Agent29Raw36D110Live4.parent_cover_from_live4" if include_zeroRF
+    parent_theorem=("BB6.Agent29Raw36D110Live3.parent_cover_from_live3" if include_oneRF
+                    else "BB6.Agent29Raw36D110Live4.parent_cover_from_live4" if include_zeroRF
                     else "BB6.Agent29Raw36D110Live5.parent_cover_from_live5" if include_zeroLF
                     else "BB6.Agent29Raw36D110Live6.parent_cover_from_live6")
     receipt={
@@ -227,6 +311,7 @@ def main():
       "whole_E0_1LB_child_proof":"BB6.Agent29Raw36D110Live6.child13_cover",
       "whole_E0_0LF_child_proof":("BB6.Agent29Raw36D110Live5.child05_cover" if include_zeroLF else None),
       "whole_E0_0RF_child_proof":("BB6.Agent29Raw36D110Live4.child11_cover" if include_zeroRF else None),
+      "whole_E0_1RF_child_proof":("BB6.Agent29Raw36D110Live3.child23_cover" if include_oneRF else None),
       "parent_theorem":parent_theorem,
       "one_new_machine":LITERAL,"new_machine_certificate":["r",6,9,5,1318],
       "candidate_0LE":{"original_open":13,"far":12,"structured":1},
@@ -242,16 +327,26 @@ def main():
                         "halting_ordinary_steps":2634,
                         "halting_slot_index":3,
                         "certificates":zeroRF_results} if include_zeroRF else None),
+      "candidate_1RF":({"source_open_tables":len(oneRF_keys),
+                        "fused_literal":"1RB0LF_1RC0RB_0RD0RA_0LD0RE_1RF---_1LA0LF",
+                        "theorem":"BB6.Agent28Macro.Raw36.never",
+                        "source_archive_sha256":fused_meta["source_archive_sha256"],
+                        "dependency_artifact_id":fused_meta["dependency_artifact_id"],
+                        "dependency_artifact_zip_sha256":fused_meta["dependency_artifact_zip_sha256"],
+                        "module_source_sha256":fused_meta["module_source_sha256"],
+                        "module_olean_sha256":fused_meta["module_olean_sha256"],
+                        "axioms":fused_meta["axioms"]} if include_oneRF else None),
       "predecessor_source":predecessor["claim"],
       "root_olean_sha256":base.file_sha(last),
       "source_sha256":base.file_sha(HERE/(names[-1][0]+".lean")),
       "axioms":profiles,
     }
-    outname=("raw36-d110-e0le-1lb-0lf-0rf-accepted.json" if include_zeroRF
+    outname=("raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json" if include_oneRF
+             else "raw36-d110-e0le-1lb-0lf-0rf-accepted.json" if include_zeroRF
              else "raw36-d110-e0le-1lb-0lf-accepted.json" if include_zeroLF
              else "raw36-d110-e0le-and-1lb-accepted.json")
     (work/outname).write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
-    print("PASS: all "+str(len(child04)+len(keys13)+len(zeroLF_keys)+len(zeroRF_keys))
+    print("PASS: all "+str(len(child04)+len(keys13)+len(zeroLF_keys)+len(zeroRF_keys)+len(oneRF_keys))
           +" literal OPEN descendants in selected E0 branches Lean checked; "
           +str(len(closed))+" whole E0 children closed, "+str(len(remaining))
           +" conditional E0 Covers left",flush=True)

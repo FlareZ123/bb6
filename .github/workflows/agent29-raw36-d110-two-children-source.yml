@@ -14,7 +14,7 @@ on:
         type: string
         default: "46156248678"
       include_zeroRF:
-        description: "Also source-check five E0=0RF automata leaves, one pump and one finite-halting leaf"
+        description: "Also source-check E0=0RF and the final fused E0=1RF literal; requires include_zeroLF"
         required: false
         type: boolean
         default: false
@@ -127,8 +127,8 @@ jobs:
           python -u im-results/agent29-raw36/compose_direct10_dual04_13.py "${args[@]}" \
             | tee /tmp/a29-d110-dual-source.log
           if [[ "${{ inputs.include_zeroRF }}" == "true" ]]; then
-            test -s /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-accepted.json
-            cat /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-accepted.json
+            test -s /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json
+            cat /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json
           elif [[ "${{ inputs.include_zeroLF }}" == "true" ]]; then
             test -s /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-accepted.json
             cat /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-accepted.json
@@ -149,9 +149,15 @@ jobs:
             /tmp/a29-d110-dual/Raw36D110Kid13.lean
             /tmp/a29-d110-dual/Raw36D110Kid11.lean
             /tmp/a29-d110-dual/Raw36D110Hard11.lean
+            /tmp/a29-d110-dual/Raw36D110Fused.lean
+            /tmp/a29-d110-dual/Raw36D110Fused.olean
+            /tmp/a29-d110-dual/Raw36D110FusedAudit.lean
+            /tmp/a29-d110-dual/agent28-d110-fused-build.log
             /tmp/a29-d110-dual/Raw36D110Live6AfterE0LE1LB.lean
             /tmp/a29-d110-dual/Raw36D110Live5AfterE0LE1LB0LF.lean
             /tmp/a29-d110-dual/Raw36D110Live4AfterE0LE1LB0LF0RF.lean
+            /tmp/a29-d110-dual/Raw36D110Live3AfterE0LE1LB0LF0RF1RF.lean
+            /tmp/a29-d110-dual/Raw36D110Kid23.lean
             /tmp/a29-d110-dual/direct10-source-build.log
             /tmp/a29-d110-dual-source.log
           if-no-files-found: warn

@@ -112,6 +112,8 @@ theorem b1Child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (b1Child mv) :=
                             ('Raw36D110SweepHard6','BB6.Agent29Raw36D110SweepHard6'),
                         '1RB0LA1RC---0RD0LA0LD0RE0RF1RA1LF1LC':
                             ('Raw36D110Hard11','BB6.Agent29Raw36D110Hard11'),
+                        '1RB0LF1RC0RB0RD0RA0LD0RE1RF---1LA0LF':
+                            ('Raw36D110Fused','BB6.Agent28Macro.Raw36'),
                     }
                     assert k in manual, k
                     mod,ns=manual[k]
