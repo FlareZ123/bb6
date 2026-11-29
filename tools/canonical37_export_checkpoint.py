@@ -49,6 +49,8 @@ REQUIRED_GENERATED = (
     "Canonical40Extra57",
     "Canonical46ReadyR106R79R83R85R69R73R78",
     "Canonical41Extra63R61R67R59R122",
+    "Raw39Canonical40Bridge",
+    "Raw47KernelBridge",
     *RAW57_DATA,
 )
 REQUIRED_ROOTS = (
@@ -56,8 +58,6 @@ REQUIRED_ROOTS = (
     "evidence",
     "raw47-kernel-replay",
     "canonical37-generated-sources",
-    "Raw39Canonical40Bridge.lean",
-    "Raw47KernelBridge.lean",
 )
 OPTIONAL_ROOTS = (
     "raw39-replay-metadata",
@@ -133,15 +133,16 @@ def validate_payload(root: Path, run_id: str, source_revision: str) -> dict:
     require(raw47.get("raw47_accepted_parent", {}).get("table") == RAW47_TABLE, "Raw47 parent table differs")
     require(raw112.get("raw39_transport_mode") == raw39_report.get("mode"), "Raw39 transport report mismatch")
 
-    bridge = root / "Raw39Canonical40Bridge.lean"
     generated = root / "canonical37-generated-sources"
-    raw47_bridge = root / "Raw47KernelBridge.lean"
-    require(sha256_file(bridge) == raw112.get("raw39_bridge_source_sha256"), "Raw39 bridge differs from accepted source receipt")
-    require((generated / bridge.name).is_file(), "generated Raw39 bridge is missing")
-    require(sha256_file(generated / bridge.name) == sha256_file(bridge), "generated Raw39 bridge differs from source receipt")
-    require(raw47_bridge.is_file(), "Raw47 kernel bridge source is missing")
-    require((generated / raw47_bridge.name).is_file(), "generated Raw47 kernel bridge is missing")
-    require(sha256_file(generated / raw47_bridge.name) == sha256_file(raw47_bridge), "generated Raw47 kernel bridge differs")
+    raw39_bridge = generated / "Raw39Canonical40Bridge.lean"
+    raw47_bridge = root / "raw47-kernel-replay" / "Raw47KernelBridge.lean"
+    require(raw39_bridge.is_file(), "generated Raw39 bridge is missing")
+    require(sha256_file(raw39_bridge) == raw112.get("raw39_bridge_source_sha256"),
+            "generated Raw39 bridge differs from accepted source receipt")
+    require(raw47_bridge.is_file(), "Raw47 kernel bridge source is missing from transport metadata")
+    generated_raw47_bridge = generated / "Raw47KernelBridge.lean"
+    require(generated_raw47_bridge.is_file() and sha256_file(generated_raw47_bridge) == sha256_file(raw47_bridge),
+            "generated Raw47 kernel bridge differs from transport metadata")
 
     missing_generated = [name for name in REQUIRED_GENERATED if not (generated / f"{name}.lean").is_file()]
     require(not missing_generated, f"generated Canonical37 source set is incomplete: {missing_generated}")
