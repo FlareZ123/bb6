@@ -2,6 +2,11 @@ name: Agent16 Raw44 scanner certificate audit
 on:
   workflow_dispatch:
     inputs:
+      replay_frontier:
+        description: Replay the frozen B1=0LB witness bank instead of scanner discovery
+        type: boolean
+        default: false
+        required: false
       ids:
         description: JSON list of scanner leaf IDs
         type: string
@@ -41,6 +46,7 @@ permissions:
   contents: read
 jobs:
   scanner:
+    if: ${{ !inputs.replay_frontier }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -111,7 +117,7 @@ jobs:
             /tmp/scan-proof/Raw44*.log
 
   preserve-sources:
-    if: ${{ inputs.commit_sources }}
+    if: ${{ inputs.commit_sources && !inputs.replay_frontier }}
     needs: scanner
     runs-on: ubuntu-latest
     permissions:
@@ -156,3 +162,39 @@ jobs:
             sleep 5
           done
           exit 1
+
+  frontier-replay:
+    if: ${{ inputs.replay_frontier }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild exact frozen cut and consume source registries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/raw44-replay
+          node im-results/agent16-raw44/canonical_search.cjs '{"b1":"0LB"}' > /tmp/raw44-replay/tree.json
+          node im-results/agent35-raw44-b10lb/replay.cjs /tmp/raw44-replay/tree.json /tmp/raw44-replay/witnesses.json
+          python - <<'PY'
+          import hashlib, json, pathlib
+          d=pathlib.Path('/tmp/raw44-replay')
+          t=json.loads((d/'tree.json').read_text())
+          w=json.loads((d/'witnesses.json').read_text())
+          ids={r[0] for k in ('pump','far','deep','counter','cycle','last','external') for r in w[k]}
+          miss=[r[0] for r in w['miss']]
+          assert len(t['hard'])==723
+          assert ids.isdisjoint(miss) and ids|set(miss)==set(range(723))
+          assert {155,214,215,217,218,234,271,612,619} <= ids
+          report={'head':__import__('subprocess').check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                  'hard_count':len(t['hard']),'covered_candidates':len(ids),'miss':miss,
+                  'hard_sha256':hashlib.sha256(json.dumps(t['hard'],separators=(',',':')).encode()).hexdigest(),
+                  'unresolved_mass':sum(25**t['hard'][i][1]*int(t['hard'][i][3]) for i in miss)}
+          (d/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+          gzip /tmp/raw44-replay/tree.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw44-b10lb-exact-replay
+          path: /tmp/raw44-replay/
