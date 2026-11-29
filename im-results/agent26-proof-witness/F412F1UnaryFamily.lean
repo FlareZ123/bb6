@@ -5,7 +5,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 namespace BB6.Agent26F412F1Unary
-open BB6Coverage BB6.Agent26F412Graft BB6Coverage.Agent31Pump
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent26F412Graft BB6Coverage.Agent31Pump
 
 inductive Variant where
   | zeroLB | zeroLE | oneLB | oneLE | oneRB
