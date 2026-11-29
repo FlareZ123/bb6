@@ -1660,6 +1660,17 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "d-four-root-total-replay" ]]; then
             bash im-results/agent36-cryptid-trace/prepare-d-counted-roots.sh /tmp/d-four-root-total-replay
             overrides+=(--source-root /tmp/d-four-root-total-replay)
+            overrides+=(--override Boundary=/tmp/d-four-root-total-replay/Boundary.lean)
+            overrides+=(--override Generic=/tmp/d-four-root-total-replay/Generic.lean)
+            overrides+=(--override BoundaryPadding=/tmp/d-four-root-total-replay/BoundaryPadding.lean)
+            overrides+=(--override BoundaryExtra=/tmp/d-four-root-total-replay/BoundaryExtra.lean)
+            overrides+=(--override MachineConjugacy=/tmp/d-four-root-total-replay/MachineConjugacy.lean)
+            overrides+=(--override DTableWitness=/tmp/d-four-root-total-replay/DTableWitness.lean)
+            overrides+=(--override DAllBlankSource=/tmp/d-four-root-total-replay/DAllBlankSource.lean)
+            overrides+=(--override DAllBlankHalting=/tmp/d-four-root-total-replay/DAllBlankHalting.lean)
+            overrides+=(--override BoundaryPortfolio=/tmp/d-four-root-total-replay/BoundaryPortfolio.lean)
+            overrides+=(--override DRootTransfer=/tmp/d-four-root-total-replay/DRootTransfer.lean)
+            overrides+=(--override RouteMembership=/tmp/d-four-root-total-replay/RouteMembership.lean)
             provenance+=(--provenance-input im-results/agent36-cryptid-trace/prepare-d-counted-roots.sh)
             provenance+=(--provenance-input im-results/agent32-d-route-dag/reproduce-counted.sh)
             provenance+=(--provenance-input im-results/agent32-d-route-dag/CountedReplay.md)
