@@ -38,7 +38,7 @@ It subsequently returns to configurations of the same shape (state E, current 0,
 
 `0, 15, 137, 186, 434, 607, 997, 1156, 1672, 2003, 2661, 2930, 3714, 4203, 5129, 5508, 6560, 7207, 8401, 8890`.
 
-The complete left words at the first twenty such returns were:
+The left words at the first ten such returns were:
 
 | Step | Left word |
 |---:|---|
