@@ -165,14 +165,15 @@ To avoid silently duplicating a pending community decision, the q0-148 parent pa
 `resources/11-29-2026-BB6_holdouts_1094_eqv_515.txt` (blob
 `d795200a073b49e3c649f0fc005f323d1a6f9bf7`). The file contains 515 blank-line-delimited
 groups and 1,094 literal tables. Treating each `---` transition in the parent as a
-wildcard and every other transition as fixed, **zero** listed literal tables extend this
-exact state-labelled parent.
+wildcard and every other transition as fixed, **zero** listed literals extend any of
+the 240 patterns obtained from all 120 permutations of states B-F (A fixed as the
+start state), with and without global L/R reflection.
 
 Reproduce with
 `python3 im-results/agent39-q0148-recovery/crosswalk_community_holdouts.py`.
-This is only an exact-string compatibility check. It does **not** rule out a match after
-state renaming, reflection, symbol complement, or another community equivalence; the
-grouping itself is not a local proof of those transformations. It also does not establish
-a Canonical37 decrement. The q0-148 parent remains an auxiliary Raw11 classification
-task, and its mathematical value depends on downstream consumption rather than this
-routing check.
+This is a syntactic compatibility check under those explicit transformations only. It
+does **not** rule out a match under symbol complement or another community equivalence,
+and the grouping itself is not a local proof of those transformations. It also does not
+establish a Canonical37 decrement. The q0-148 parent remains an auxiliary Raw11
+classification task, and its mathematical value depends on downstream consumption
+rather than this routing check.
