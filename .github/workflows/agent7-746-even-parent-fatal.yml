@@ -68,5 +68,6 @@ jobs:
             done.add(name)
           build('EvenParentFatalSource')
           build('OddStreakSource')
+          build('SignedOddStreakSource')
           if (roots[-1]/'SignedOddSource.lean').is_file(): build('SignedOddSource')
           PY
