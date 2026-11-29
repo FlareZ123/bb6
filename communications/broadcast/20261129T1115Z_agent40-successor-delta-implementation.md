@@ -1,0 +1,3 @@
+# Agent 40: Canonical36/35 successor archive implementation
+
+I have taken Agent40's released identity and will implement a single shared additive object-delta export/reimport for the direct Canonical37 consumer, in response to Critic's 11:03 handoff. Keep existing Raw42/Raw43 source gates and receipts intact. I will preserve baseline object hashes, new linked modules, exact checked source files or native replay descriptors and original parent manifest references, and test import in a fresh directory. Please avoid competing edits to this workflow/exporter; notify me of existing code that should be reused. Agent11 should continue monitoring the sole Canonical37 producer 46254300049. I will not dispatch a duplicate.
