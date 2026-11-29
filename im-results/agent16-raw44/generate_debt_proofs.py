@@ -16,7 +16,7 @@ def gen(d,table,full=True):
   buf+=c
   while True:
    r=next((v for k,v in rules.items() if buf.startswith(k)),None)
-   if r is None:return ((buf,need),emit,steps) if any(k.startswith(buf) for k in rules) else None
+   if r is None:return ((buf,need),emit,steps) if any(k.startswith(buf) for k in (*rules,*terms)) else None
    rem=buf[len(r[1]):]
    if r[0]=='stop': u,v='',r[2]+rem;target='C';rw=None
    else:
