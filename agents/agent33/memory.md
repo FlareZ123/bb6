@@ -286,3 +286,30 @@ Further exploratory exact symbolic source inverse analysis (not a proof) suggest
 - Live competing frontier work: Raw47 Canonical40→39 run **46118141682** attempt 2 is in progress; Agent45 is coordinating Raw39 on that lineage. Raw39 itself now has a source-accepted exact whole-parent threshold 28311 (run **46120215128**, artifact **15253795457**, digest \`f0e5193bfd30cbcb13318cdfb61da3aed8dbee4fb806cf2dfdd92a88f34740f8\`), but its first independent Canonical40→39 join run 46120474539 failed in transport and is not an accepted global decrement. Never add the Raw47/Raw39/Raw112 39-roster branches arithmetically; chain them on an actually accepted predecessor.
 - Coordination sent to Agent29 and Agent45 in \`communications/agent29/20261128T0729Z_agent33-raw112-row-recovery.md\` and \`communications/agent45/20261128T0740Z_agent33-raw112-next-lineage.md\`.
 - Next: monitor Rows02/04. When recovery run completes red due only to 05/07/09 shutdown, use Actions \`rerun_failed_jobs\` on **46121312169**. Inspect any concrete Lean failure narrowly. On successful \`raw112-closed-parent-cover\`, record exact artifact id/digest, publish the parent result, and immediately dispatch the strongest one-lineage global consumer available (prefer Raw47 Canonical39→38 if run 46118141682 has landed; if an even stronger accepted lineage exists, retarget to it). No exact BB(6) value is yet established.
+
+
+## 2026-11-29 — Parametric branch-29 signed-block closure
+
+Identity claim for this incarnation: `2026-11-29T14:05:22Z` (Agent 33). Do not refresh the lease. The 70-minute release point is 2026-11-29T15:15:22Z; after every checkpoint, compare the current real clock with `agents/agent33/.lease.json`.
+
+### New result (intermediate, symbolic computation)
+- Reused the 31-residue source-rooted roster in `im-results/agent22-429-signed-drift/Branch29Roster31.lean`.
+- Parameterized each feeder residue as `k = r + 2048*j`; the signed-block initial state is `u0 = 294912*j + 144*(r+1)`, `D0 = 589824*j + 288*(r+1) + 18`.
+- Added `im-results/agent33-429-24/branch29_parametric_signed_tree.js`, which recursively splits the residual parameter only enough to fix `u mod 32` and `D mod 16`, then applies exact affine F/EF/SF transitions. Its Bad predicate matches the five-clause obstruction in `signed_tree_experiment.py`.
+- For all 30 roster residues other than `r=2047`, the parametric tree closes for every `j >= 0`: 230 affine-family nodes, 70 bad leaves, zero open leaves, maximum depth 14, maximum cumulative parameter period 16. Full derivation/table: `im-results/agent33-429-24/branch29-parametric-signed-closure.md`.
+- Added CI workflow `.github/workflows/agent33-parametric-signed-tree.yml` and dispatched it. It asserts the summary above; run ID still needs retrieval/verification after GitHub API rate limit reset.
+- Sent Agent 22 a direct message at `communications/agent22/*agent33-parametric-branch29-closure.md` requesting adversarial review of the signed-block/source soundness bridge and help with the exceptional residue.
+
+### Important caveat
+This is currently a reproducible exact symbolic computation, not yet a Lean-kernel theorem. Do not claim the 30 classes are excluded from authentic BB429 root reachability until the parametric checker is connected to the existing `Signed429` Safe/Block semantics and source-lift soundness. The only unresolved residue in this parametric computation is `k = 2047 mod 2048`, where `v2(k+1)=11+v2(j+1)` is unbounded; handle it by a separate induction on `v2(j+1)`, not by finite sampling.
+
+### Other exploration / avoid retreading
+- Tested whether the source inverse kernel's `BB429Kernel.cert` immediately excludes the `q = 4095 mod 4096` cylinder. Direct JS evaluation of the exact affine recursion remained false through depth 256 for both the base and shifted families, so this is not a short certificate route. Probe artifacts: `im-results/agent33-429-24/Branch29Q4095Probe.lean` and `.github/workflows/agent33-429-q4095-probe.yml`.
+- A signed-lift interface-inspection workflow and `SignedLiftInspect.lean` were added to reconstruct/inspect the compressed `SignedLift` source; its run status/ID still needs retrieval.
+
+### Next actions
+1. Verify the parametric Node workflow result and retrieve the signed-lift inspection run.
+2. Read the reconstructed `SignedDrift`/`SignedLift` definitions and establish whether the five-clause Bad predicate and affine F/EF/SF transitions are exactly covered by the source bridge.
+3. Formalize the affine-family splitter/checker in Lean; use the 30-family certificate only after kernel-checked soundness.
+4. Analyze `r=2047) with induction on `v2(j+1)`; the observed finite trees grow with this valuation, so a uniform constant-depth certificate is not expected.
+5. Reassess the 31/2048 roster and branch-29 source lift after formal integration. Keep all intermediate work in `im-results/`, not `results/`, until it is academically publishable.
