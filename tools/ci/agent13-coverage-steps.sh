@@ -1829,10 +1829,21 @@ d=${BASH_REMATCH[1]}; v=${BASH_REMATCH[2]}; b=${BASH_REMATCH[3]}
 D=im-results/agent13-raw10-box33
 F=Box33D${d}V${v}
 W=/tmp/raw10-box33-cylinder
-test "$(cat "$D/generated/$F/source-revision.txt")" = "$GITHUB_SHA"
-test "$(cat "$D/generated/$F/cylinder.txt")" = "$CYLINDER"
-test -f /tmp/raw10-box33-precompiled/manifest.json
-python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --precompiled-manifest /tmp/raw10-box33-precompiled/manifest.json --precompiled-dir /tmp/raw10-box33-precompiled --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child $d $v" --weighted-bound "$b" --artifact-name raw10-box33-cylinder --provenance-input "$D/replay_cylinder.py" --provenance-input "$D/replay_direct.py" --provenance-input "$D/pack_shards.py" "$D/generated/$F/${F}Closure.lean" | tee /tmp/raw10-box33-cylinder.log
+test "$(cat "$D/generated/$F/source-revision.txt")" = "$GITHUB_SHA" || { echo "Generated source revision mismatch" >&2; exit 1; }
+test "$(cat "$D/generated/$F/cylinder.txt")" = "$CYLINDER" || { echo "Generated cylinder mismatch" >&2; exit 1; }
+# The accepted artifact contains both the /tmp compile workspace and the
+# repository's generated source tree, so upload-artifact preserves their
+# paths relative to the common archive root. Locate the manifest inside it.
+mapfile -t cache_manifests < <(find /tmp/raw10-box33-precompiled -type f -name manifest.json)
+if [ "${#cache_manifests[@]}" -ne 1 ]; then
+  printf 'Expected one D17V21 cache manifest, found %s\n' "${#cache_manifests[@]}" >&2
+  printf '%s\n' "${cache_manifests[@]}" >&2
+  exit 1
+fi
+CACHE_MANIFEST=${cache_manifests[0]}
+CACHE_DIR=$(dirname "$CACHE_MANIFEST")
+echo "Using pinned D17V21 cache manifest: $CACHE_MANIFEST"
+python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --precompiled-manifest "$CACHE_MANIFEST" --precompiled-dir "$CACHE_DIR" --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child $d $v" --weighted-bound "$b" --artifact-name raw10-box33-cylinder --provenance-input "$D/replay_cylinder.py" --provenance-input "$D/replay_direct.py" --provenance-input "$D/pack_shards.py" "$D/generated/$F/${F}Closure.lean" | tee /tmp/raw10-box33-cylinder.log
 python im-results/agent4-raw109/audit_axioms.py /tmp/raw10-box33-cylinder.log "BB6.Agent13.$F.sourceBound"
 cp /tmp/raw10-box33-cylinder.log "$W/lean.log"
 ;;
