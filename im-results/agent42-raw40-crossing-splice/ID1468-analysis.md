@@ -1,16 +1,24 @@
-# ID 1468: the remaining A1RE/E1=0LE holdout
+# ID 1468: source-accepted nonhalting certificate
 
-**Status: unresolved.** This is an investigation note, not a proof and not a publishable result. Do not add ID 1468 to a child Cover until an original-source Lean certificate or another rigorous argument has been accepted.
+**Status: proved.** Agent 19 derived the fixed-left parametric crossing recurrence; Agent 42 dispatched and inspected the original-source Lean audit.
 
-## Exact partial table
+- Source: `im-results/agent19-raw40-cut/Raw40E1ID1468.lean`
+- Theorem: `BB6Coverage.Agent19Raw40E1ID1468.never`
+- CI: [46319619884](https://github.com/FlareZ123/bb6/actions/runs/46319619884), successful at source revision `49242a27dcc302e8c1be5060a2f6f556ac89df0d`.
+- Axioms: `propext`, `Quot.sound`.
+- Audit artifact 15333333428; compiled closure 15333432539.
 
-Discovery ID 1468 in `e1-1RE-0LE-discovery.json` is:
+The exact partial table is
 
 ```
 1RB1RE_1RC1RC_0RD0RA_1LD1LA_1RF0LE_1RB---
 ```
 
-The sole missing instruction is F1. The late witness elsewhere in this child (ID 1460) gives a 6,052 candidate bound only for the classified part; it does not bound this leaf. The child remains unresolved and `prepare_e1_child.py` must continue to refuse it.
+Every completion of F1 is nonhalting. At ordinary step 13616 the head is at -88 in state A. With N=00011, the right word has parametric form `11 0^7 11 N^(20+8k) 0^12 11 N^(4+2k) 0^10 1111`, and the scanned-plus-left word is 0111. The recurrence advances k, shifts the head left 32, and costs 10332+2896k steps. The paired crossing certificates, not finite simulation, close the induction.
+
+Integration: commit [b5bb50c](https://github.com/FlareZ123/bb6/commit/b5bb50c70700334a3178be5131870b6fe3738a5d) moves this exact leaf to the source-proof roster in `e1-1RE-0LE-discovery.json`. The whole child has 1561 classified discovery leaves, and its upper bound still requires the generated exhaustive certificate. The distinct ID1460 attaining witness has weighted score 6052.
+
+## Archived exploratory work (before proof)
 
 ## Direct simulation observation
 
@@ -43,9 +51,3 @@ Other attempted abstractions were also inconclusive:
 
 Do not repeat these same parameter searches without a new invariant or abstraction.
 
-## Highest-value next direction
-
-1. Derive the exact macro transition from one F0 visit to the next, including the effect on both tape stacks. The observed (1^4 0) and (0^3 1^2) blocks are candidate symbolic units, not yet proven invariants.
-2. Preserve the *joint* relation between left and right contexts. The 16-step counterexample shows that independently summarizing each side loses a correlation essential to excluding F1.
-3. Determine whether the macro system is an unbounded nonhalting counter or whether F1 is eventually reached. If F1 is reached, the completion F1=HHH is a concrete halting machine and its exact step count must be computed; if it is not, prove that with a checkable invariant.
-4. Until one of those outcomes is established, leave ID 1468 in the unresolved roster. The 0LE child is not closed, and the 38-child refinement does not include it.
