@@ -172,7 +172,7 @@ theorem aReduce (n k : Nat) (hk : 2 ≤ k) :
     | zero => omega
     | succ k =>
       cases k with
-      | zero => simp [aCost, A]
+      | zero => rfl
       | succ k =>
         have hk3 : 3 ≤ k+3 := by omega
         have hs := aStep n (k+3) hk3
@@ -180,8 +180,8 @@ theorem aReduce (n k : Nat) (hk : 2 ≤ k) :
         have hc := aCost_eq (k+3) hk3
         have h := join0 hs hr
         rw [hc]
-        have ht : n+1+((k+2)-2) = n+((k+3)-2) := by omega
-        simpa [Nat.add_assoc, ht] using h
+        have ht : n+(1+k) = n+(k+1) := by omega
+        simpa [ht] using h
 
 theorem bReduce (m k : Nat) (hk : 1 ≤ k) :
     run0 p (9*m) (B m k) = some (B 0 (k+m)) := by
@@ -201,13 +201,15 @@ theorem cycle (k : Nat) (hk : 2 ≤ k) :
     run0 p (cycleCost k) (A 0 k) = some (A 0 (4*k)) := by
   have h1 := aReduce 0 k hk
   have h2 := aFinal (k-2)
+  have hA : 4*(k-2)+8 = 4*k := by omega
+  have h2' : run0 p 27 (A (0+(k-2)) 2) = some (B (4*k) 1) := by
+    simpa [hA] using h2
   have h3 := bReduce (4*k) 1 (by omega)
   have h4 := bReset (4*k+1) (by omega)
-  have hA : 4*(k-2)+8 = 4*k := by omega
   have hB : 1+4*k = 4*k+1 := by omega
   have h4' : run0 p 8 (B 0 (1+4*k)) = some (A 0 (4*k)) := by
     simpa [hB] using h4
-  have h := join0 h1 (join0 h2 (join0 h3 h4'))
+  have h := join0 h1 (join0 h2' (join0 h3 h4'))
   have hcost : aCost k + 27 + 9*(4*k) + 8 = cycleCost k := by
     simp [cycleCost]
     omega
@@ -224,7 +226,6 @@ theorem first :
 
 theorem positive (n : Nat) : 0 < cost n := by
   simp [cost, cycleCost]
-  omega
 
 theorem growth (n : Nat) :
     run0 p (cost n) (family n) = some (family (n+1)) := by
