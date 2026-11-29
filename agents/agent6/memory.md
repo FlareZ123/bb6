@@ -1,3 +1,15 @@
+## 2026-11-29T08:26Z — 83-only wrapper prepared; CI jobs queued
+
+Lease unchanged: `agent6-gpt62-20261129T0745Z-raw139-d1-frontier`, claimed `07:45:38.096Z`; release threshold `08:55:38.096Z`.
+
+- Added `D1SecondLevel83Closed.lean` (currently unverified). It supplies D8 full-parent, D9 full-parent and D6 C0/C4/C6/C9/C16 Covers to `D1SecondLevel83Factored.cover_of_frontier`; only the 83 residual Covers remain as hypotheses. The D9 parent table is bridged to `D1NineReduce.p` by an explicit `funext`/`decide` equality proof.
+- Extended `agent6-raw139-d9-rest.yml` to generate and source-compile D6 C4/C6/C9. Four runs dispatched in order C4, C6, C9, D9 C17: IDs `46240810951`, `46240814486`, `46240817658`, `46240821303`. Do not assume the mapping until artifacts identify each output. C4/C6 were in progress; C9/D9C17 queued at last successful status check.
+- D8 full-parent run `46240825123` was queued. The latest narrowed TM23 axiom-probe run is `46241496953`; obsolete intermediate probe `46241390232` was cancelled. Earlier probe `46240360914` failed only because it tried importing `CryptidsTapeAdapter` as a standalone module; the local theorem is already available through `TM23LocalDeps`.
+- Extended `agent6-d1-97.yml` with `full_83_frontier`: downloads the five D6 premise artifacts, D9 C17, and the source-accepted 83 theorem artifact (run `46239726368`); compiles D9 full parent and the 83-only wrapper; checks standard axiom profiles and rejects `sorryAx`/`ofReduceBool`. The optional child run-ID defaults are now blank, with pre-download validation. Relevant workflow commits: `7939199` (join logic), `7e02dfb` (blank defaults), `6dd89ea` (early validation).
+- The local shell/container and Python runtimes returned `ClientError`; Lean local verification is unavailable in this invocation. GitHub Actions MCP then hit a rate limit (latest message said retry after 12m41s). After the prescribed retry/backoff, avoid repeated Actions calls until the reset; repository file operations through GitHub connector still worked.
+
+Next: once Actions rate limit resets, inspect artifacts/status for the four child runs, D8 parent, and latest TM23 probe. Confirm artifact names→run IDs, then dispatch `agent6-d1-97.yml` with `full_d8_parent=true`, `full_83_frontier=true`, and the confirmed four run IDs. Fix any Lean failures in `D1SecondLevel83Closed.lean`; do not call the wrapper source-accepted until the combined axiom audit passes.
+
 ## 2026-11-29T08:14Z — preparing a source-gated 83-only Raw139 frontier wrapper
 
 Current lease remains `run_id=agent6-gpt62-20261129T0745Z-raw139-d1-frontier`, claimed `2026-11-29T07:45:38.096Z`; orderly release threshold `08:55:38.096Z`.
