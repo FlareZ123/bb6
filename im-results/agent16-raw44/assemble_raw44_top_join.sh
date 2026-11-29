@@ -11,12 +11,12 @@ mkdir -p "$M" "$O"
 python im-results/agent13-coverage/unpack.py
 
 python - "$M" \
+  /tmp/raw44-b1rc-parent-proof \
   /tmp/raw44-b10la-parent-proof \
   /tmp/raw44-b1lc-proof \
   /tmp/raw44-b1rb-proof \
   /tmp/raw44-b1rd-proof \
-  /tmp/raw44-b1rc-proof \
-  /tmp/raw44-b1rc-parent-proof <<'PY'
+  /tmp/raw44-b1rc-proof <<'PY'
 import hashlib
 import json
 import shutil
@@ -96,6 +96,8 @@ python tools/lean_compile_closure.py --workdir "$O" --jobs 3 --lean /tmp/raw44-t
   --artifact-name raw44-top-b10la-join-proof \
   --provenance-input "$D/Raw44TopJoinB10LA.lean" \
   --provenance-input "$D/Raw44B10LAClosed.lean" \
+  --provenance-input "$D/Raw44B1RCClosed.lean" \
+  --provenance-input "$D/Raw44B1RCComplete.lean" \
   "$D/Raw44TopJoinB10LA.lean" 2>&1 | tee "$O/audit.log"
 python im-results/agent4-raw109/audit_axioms.py "$O/audit.log" \
   BB6.Agent16Raw44TopJoinB10LA.complete
