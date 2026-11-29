@@ -61,7 +61,7 @@ A substantial external formalization already exists in [rwst/Antihydra-Basics](h
   `sum_{j < i+1} (Diter j 7 % 2) = (i+1)/3`.
 - [`Constant.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Constant.lean) proves `Diter'_asymptotic` and `Diter'_eq_floor`: for the q=3 orbit there is a real constant K with `Diter k 7 = floor(K * (3/2)^k)`. This gives an analytic representation, but does not decide the parity-sum condition.
 
-The next research should exploit this exact floor representation to decide the parity-sum existence condition. Avoid rebuilding the already-proved TM-to-recurrence bridge unless an independent audit finds a defect.
+The external repository is released under **CC0 1.0** and its `lakefile.toml` requires Mathlib plus `checkdecls`; a vendored integration should preserve those dependency versions and independently audit the transition table and theorem assumptions. The next research should exploit this exact floor representation to decide the parity-sum existence condition. Avoid rebuilding the already-proved TM-to-recurrence bridge unless an independent audit finds a defect.
 
 ## Repository formalization status
 
