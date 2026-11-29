@@ -15,7 +15,8 @@ from compose_onerd_choice import download, merge, lc
 THEOREM = "BB6.Agent8Raw54.root_eight_complete_of_eight_at"
 PARENT = "Raw54 root parent"
 STALE_ROOT_MODULES = {"Raw54RootEightCut", "Raw54RootEightClosed",
-                      "Raw54RootTenClosed", "Raw54RootNineClosed"}
+                      "Raw54RootTenClosed", "Raw54RootNineClosed",
+                      "Raw54GliderLeaves", "Raw54OneRDGraft"}
 
 def main():
     work = Path(sys.argv[1]).resolve()
