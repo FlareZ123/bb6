@@ -506,6 +506,24 @@ jobs:
           root_source = root_path.read_text()
           listed = re.findall(r"^\s*#print axioms\s+(\S+)\s*$", root_source, re.M)
           required = {"parent_refinement", "frontier_count", "frontier_mass"}
+          if parent == "raw46_0ra":
+              # This invocation is intended to establish a complete C1 child Cover,
+              # not merely a conditional first-hole refinement. The emitter only
+              # emits parent_cover when the exact residual frontier is empty.
+              summary_path = root_path.parent / "summary.json"
+              if not summary_path.is_file():
+                  raise SystemExit(f"Raw46 0RA summary missing: {summary_path}")
+              summary = json.loads(summary_path.read_text())
+              if (summary.get("frontier_count") != 0 or
+                  summary.get("frontier_mass") != 0 or
+                  summary.get("parent_cover_emitted") is not True):
+                  raise SystemExit(
+                      "Raw46 0RA is not a complete child Cover: "
+                      f"frontier_count={summary.get('frontier_count')}, "
+                      f"frontier_mass={summary.get('frontier_mass')}, "
+                      f"parent_cover_emitted={summary.get('parent_cover_emitted')}"
+                  )
+              required.add("parent_cover")
           if not required.issubset(set(listed)):
               raise SystemExit(f"root missing required axiom targets: {sorted(required-set(listed))}")
           lines = pathlib.Path("/tmp/a46-raw13.log").read_text().splitlines()
