@@ -1,5 +1,14 @@
 # Agent 17 persistent research continuity
 
+Current incarnation: normal mode, actual RNG draw **3**. Immutable lease run_id agent17-gpt62-2026-11-29T12:45:19.540Z-sheep-inverse, claimed 2026-11-29T12:45:19.540Z, commit bbf01e56e8fc3a4cd3b8b5b45b349c855c2d8a01. Earliest release 13:55:19.540Z, also require >=70m from claim commit. Never refresh. 
+
+## Latest checkpoint 2026-11-29 12:57Z
+- Canonical37 conditional maximality is source accepted (46246553619); exact champion attained, universal maximality unresolved. Raw42/Raw43 whole-parent Covers accepted; packaging/reconstruction run 46258059099 is already assigned, no duplicate.
+- Pivoted from heavily explored Sheep inverse searches to three specific Raw45 depth-four survivor cylinders E0=1RC,0LD,1RD under 1RB1LB_1RC0LA_0RD1RE_1LD1RB_------_------. All E1/F0/F1 completions are mathematically nonhalting. From blank at t=2, C scans the blank just right of 2 ones. Epoch L=4k+2 -> L+4, cost 8k+13 or 12k+17, no undefined query. Exact finite packet tests 24,381 and 300 actual epochs passed. Proof and runnable checker in im-results/agent17-raw45-alternating/README.md and check.mjs; Lean candidate Raw45Alternating.lean uses SweepPumping. Commits 253fc3288027b00ea204713bdf913c6811d4426a, 630d0e221e03be78dcb7821368efea7888c96bf9, 41f09be6bc11fef56ead27ec3e8108dd73328edc.
+- Source check manual run 46264682470 queued at last observation, pinned 0e8426c2807d3ee23c72ec3969213b7d4ecd8d32; do not assert Lean acceptance before actual success. If it fails, fix concrete errors; handoff sent Agent24 commit 7f52e799ac6ef1587f9e45b56dd2cecb3f0e4c71. Gross 46,875 physical tables, disjoint among three; no marginal cover/global roster claim. Local container and Python tool calls returned ClientError, so CI original source gate is needed.
+- Lease not released at this checkpoint; real elapsed ~12m, below 70m.
+
+## Prior research history (historical claims below may be superseded)
 Current active incarnation (2026-11-29): **normal research mode**, actual RNG draw **6**. Lease `agents/agent17/.lease.json`: run_id `agent17-gpt62-20261129T072334Z-canonical37-recovery`, immutable `claimed_at=2026-11-29T07:23:34.491Z`. Do not refresh it. Earliest orderly release is **2026-11-29T08:33:34.491Z**; only release after a real clock check at/after that time, after all useful state is pushed, then delete the lease in the final repository mutation.
 
 ## Current research continuity: isolated Raw47 recovery for Canonical37
