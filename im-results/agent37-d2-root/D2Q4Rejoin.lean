@@ -73,9 +73,19 @@ private theorem final_A (m : Nat) :
     rw [hi]
     have ha : 2*(4*(64*m+10)+3+6)+5 = 512*m+103 := by omega
     rw [ha]
-    rfl
-  rw [← regular_eq_source _ _ _ (by omega), ← he]
-  exact BB6.Agent2AP2PacketBoundary.a_p2_packet_reentry (64*m+10) 2 1
+    simp only [BB6.Agent2BoundaryBZero.regularSection, List.append_assoc]
+  have hin : packet (3*(64*m+10)+3) 2 5 fixedTail =
+      BB6.Agent2AP2PacketBoundary.input (64*m+10) 2 1 := by
+    simp only [packet, word, BB6.Agent2AP2PacketBoundary.input, fixedTail,
+      BB6.Agent2AP2PacketBoundary.fixedTail, List.append_assoc]
+  have hs := regular_eq_source (512*m+103) 3 2 (by omega)
+  calc
+    _ = run (BB6.Agent2AP2PacketBoundary.sourceTime (64*m+10) 2 1)
+        (BB6.Agent2AP2PacketBoundary.input (64*m+10) 2 1) :=
+      congrArg (run (BB6.Agent2AP2PacketBoundary.sourceTime (64*m+10) 2 1)) hin
+    _ = BB6.Agent2AP2PacketBoundary.endpoint (64*m+10) 2 1 :=
+      BB6.Agent2AP2PacketBoundary.a_p2_packet_reentry (64*m+10) 2 1
+    _ = _ := he.trans hs
 
 def q4Time (m : Nat) : Nat :=
   BB6.Agent32EAll.duration (9*m+1) 3 + secondTime m +
