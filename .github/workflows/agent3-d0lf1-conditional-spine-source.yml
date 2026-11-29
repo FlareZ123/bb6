@@ -6,7 +6,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or D0=1RF exact parent aggregation'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, e1_parent_five, e1_parent_full, rf1_regions, rf1_aggregate, rf1_commit]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, e1_parent_five, e1_parent_full, e1_parent_crosswalk, rf1_regions, rf1_aggregate, rf1_commit]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -565,6 +565,56 @@ jobs:
             /tmp/e1-half/banks/sources/
             /tmp/e1-half/producer-receipts.json
             /tmp/e1-half/compile.log
+          if-no-files-found: error
+          retention-days: 30
+
+  source-e1-parent-crosswalk:
+    if: inputs.mode == 'e1_parent_crosswalk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compose E1=0RD parent into active Raw139 rows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT_RUN_ID: "46310206166"
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/e1-crosswalk
+          python3 im-results/agent3-raw139-e1-zeroRD/consume-e1-d0-crosswalk.py /tmp/e1-crosswalk 2>&1 | tee /tmp/e1-crosswalk/compile.log
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          manifest=json.loads(Path('/tmp/e1-crosswalk/manifest.json').read_text())
+          theorem='BB6.Agent3Raw139E1ZeroRDActiveCrosswalk.exact_at_target_with_e1ZeroRD_parent_and_complement'
+          assert manifest['claim']['theorem']==theorem,manifest['claim']
+          assert json.loads(manifest['claim']['parent_table'])==[7,24,11,24,14,24,24,16,24,13,24,24]
+          assert manifest['precompiled_core']['reused_module_count']>0
+          assert manifest['module_count']==len(manifest['modules'])
+          s=Path('/tmp/e1-crosswalk/compile.log').read_text()
+          for name in [theorem,'BB6.Agent3Raw139E1ZeroRDActiveCrosswalk.e1ZeroRD_cover_at_champion']:
+              rows=re.findall(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s)
+              if rows:
+                  assert len(rows)==1,rows
+                  assert {a.strip() for a in rows[0].split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},(name,rows)
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in s,name
+          print('SOURCE-ACCEPTED active Raw139 crosswalk theorem',theorem)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw139-e1-zeroRD-active-crosswalk
+          path: |
+            /tmp/e1-crosswalk/compiled/
+            /tmp/e1-crosswalk/manifest.json
+            /tmp/e1-crosswalk/parent-artifact-receipt.json
+            /tmp/e1-crosswalk/compile.log
           if-no-files-found: error
           retention-days: 30
 
