@@ -11,9 +11,9 @@ RAW30_ARTIFACT=/tmp/raw132-raw30
 
 mkdir -p "$WORK" "$TOOLS" "$ROOT/proof1LA"
 echo "== immutable inputs =="
-echo "raw13 run=46037817669 artifact=raw13-closure-certified sha256=834d12300be226cdbcd3d47df636423bb07678cf40b0557b03b5efc2c6d992cf"
-echo "raw133 run=46228796517 artifact=multiparent-raw133-cut-certified sha256=0fabc57b4c75b5e2cdf49c37b6c6a4c2e3a8adeb373e0786d69565e98e909819"
-echo "raw30 run=46227430444 artifact=raw30-packed-OneRD sha256=048da5765560fcc69f48c4ef82e2e5d99e52d1ccd2f30f10ba95afe223a95da3"
+echo "raw13 run=46037817669 artifact=raw13-closure-certified sha256=834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2"
+echo "raw133 run=46228796517 artifact=multiparent-raw133-cut-certified"
+echo "raw30 run=46227430444 artifact=raw30-packed-OneRD"
 echo "raw132 tools:"
 echo "21ba040da6d75dcf9742e63df636423bb07678cf40b0557b03b5efc2c6d992cf  $ROOT/raw132-packed-tools.tar.gz" | sha256sum -c -
 tar -xzf "$ROOT/raw132-packed-tools.tar.gz" -C "$TOOLS"
@@ -30,7 +30,10 @@ test -d "$RAW13_ARTIFACT"
 test -d "$RAW133_ARTIFACT"
 test -d "$RAW30_ARTIFACT"
 
-DEPS_DIR="$(find "$RAW13_ARTIFACT" -type f -name 'Raw131Adapter.olean' -printf '%h\n' | head -n 1)"
+DEPS_DIR="$(find "$RAW13_ARTIFACT" -type f -name 'Agent46CanonicalCut.olean' -printf '%h\n' | head -n 1)"
+if [[ -z "$DEPS_DIR" ]]; then
+  DEPS_DIR="$(find "$RAW13_ARTIFACT" -type f -name 'Raw131Adapter.olean' -printf '%h\n' | head -n 1)"
+fi
 if [[ -z "$DEPS_DIR" ]]; then
   DEPS_DIR="$(find "$RAW13_ARTIFACT" -type f -name 'BB6Coverage.olean' -printf '%h\n' | head -n 1)"
 fi
@@ -69,12 +72,13 @@ export LEAN_PATH="$WORK:$TOOL_DIR:$TOOL_DIR/deps:$TOOL_DIR/packed:$RAW133_DIR:$D
 ln -sfn "$DEPS_DIR" "$TOOL_DIR/deps"
 ln -sfn "$PACKED_DIR" "$TOOL_DIR/packed"
 
-cd "$TOOL_DIR"
+cd "$ROOT"
 echo "== compile exact Raw132 source interfaces =="
-lean -o "$WORK/Raw132Base.olean" "$ROOT/Raw132Base.lean"
-lean -o "$WORK/Raw132FirstCut.olean" "$ROOT/Raw132FirstCut.lean"
-lean -o "$WORK/Raw132RF.olean" "$ROOT/Raw132RF.lean"
+lean -o "$WORK/Raw132Base.olean" Raw132Base.lean
+lean -o "$WORK/Raw132FirstCut.olean" Raw132FirstCut.lean
+lean -o "$WORK/Raw132RF.olean" Raw132RF.lean
 
+cd "$TOOL_DIR"
 echo "== reconstruct the authentic 0RF/1LE search frontier =="
 ./discover 1RB---1RC---0RD---0RE---0RF---1LE--- 6 10000 6 - - 0RF-1LE-full
 test -s 0RF-1LE-full.open
@@ -100,7 +104,8 @@ fi
 
 export LEAN_PATH="$ROOT/proof1LA:$WORK:$TOOL_DIR:$TOOL_DIR/deps:$TOOL_DIR/packed:$RAW133_DIR:$DEPS_DIR:$PACKED_DIR:$ROOT:$REPO/im-results/agent13-coverage:$REPO/im-results/agent1-multiparent-cut"
 echo "== axiom-audit exact child theorem =="
-lean -o "$WORK/Raw132RFLELA.olean" "$ROOT/Raw132RFLELA.lean" 2>&1 | tee "$WORK/Raw132RFLELA.axioms.log"
+cd "$ROOT"
+lean -o "$WORK/Raw132RFLELA.olean" Raw132RFLELA.lean 2>&1 | tee "$WORK/Raw132RFLELA.axioms.log"
 python3 - "$WORK/Raw132RFLELA.axioms.log" <<'PY'
 import re, sys
 log = open(sys.argv[1]).read()
@@ -122,3 +127,6 @@ PY
 find "$ROOT/proof1LA" -type f -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > "$WORK/proof1LA-sources.sha256"
 echo "== generated Lean source inventory =="
 cat "$WORK/proof1LA-sources.sha256"
+# Do not let the uploaded continuation artifact duplicate the 260MB pinned
+# dependency bundles through symlink traversal.
+rm -f "$TOOL_DIR/deps" "$TOOL_DIR/packed"
