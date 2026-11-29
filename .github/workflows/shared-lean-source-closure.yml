@@ -27,7 +27,7 @@ on:
       raw44_parent_run_id:
         description: "Successful B1=0RA parent run exporting a compiled closure for the B1=0LB join"
         type: string
-        default: "46274502528"
+        default: "46275108808"
       raw44_top_parent_run_id:
         description: "Source-accepted B1=0LA top-level parent artifact needed by the B1=0RA join"
         type: string
