@@ -112,9 +112,28 @@ def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
     for state in range(12):
         row_mod=f"{prefix}BiDFA{i}Row{state}"
         row_ns=ns+f"BiDFA{i}Row{state}"
-        body=(f"theorem row_checked : rowCheck {data_ns}.M{i}.table "
-              f"{data_ns}.M{i}.cert {state//2} {bs(state%2)} = true := by decide")
-        emit_module(row_mod,[data_mod],body,row_ns,opens)
+        if prefix == "Raw55RB" and i in (158,160):
+            # The exact-label quotient remains large: check bounded blocks.
+            nblocks = (len(dl)//2 + 31)//32
+            table_ref, cert_ref = f"{data_ns}.M{i}.table", f"{data_ns}.M{i}.cert"
+            q, a = state//2, bs(state%2)
+            blocks = [f"theorem b{k} : blockCheck {table_ref} {cert_ref} {q} {a} {k} = true := by decide"
+                      for k in range(nblocks)]
+            blocks += [
+                f"theorem row_checked : rowCheck {table_ref} {cert_ref} {q} {a} = true := by",
+                "  apply rowCheck_of_blocks",
+                "  intro k hk",
+                f"  change k < {nblocks} at hk",
+                "  have casesK : " + " ∨ ".join(f"k = {k}" for k in range(nblocks)) + " := by omega",
+                "  rcases casesK with " + " | ".join("rfl" for _ in range(nblocks)),
+                *[f"  · exact b{k}" for k in range(nblocks)],
+            ]
+            emit_module(row_mod,[data_mod,"FastBiDFABlocks"],"\n".join(blocks),row_ns,
+                        opens+" BB6.Agent25FastBiDFABlocks")
+        else:
+            body=(f"theorem row_checked : rowCheck {data_ns}.M{i}.table "
+                  f"{data_ns}.M{i}.cert {state//2} {bs(state%2)} = true := by decide")
+            emit_module(row_mod,[data_mod],body,row_ns,opens)
         row_modules.append(row_mod)
 
     root=[

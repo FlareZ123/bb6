@@ -225,7 +225,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
             for line in replay.stdout.splitlines():
                 i,table,dl,dr,expected = json.loads(line)
                 assert rows[i].replace("_","")==table and i not in cert
-                assert SPEC["bidfa"][str(i)][0]==table and SPEC["bidfa"][str(i)][2]==expected
+                assert SPEC["bidfa"][str(i)][0]==table and SPEC.get("bidfaQuotient",{}).get(str(i),SPEC["bidfa"][str(i)][2])==expected
                 mod = f"{PREFIX}BiDFA{i}"
                 ns = NS+f"BiDFA{i}"
                 if TAG == "RB" and i in (158,160):
