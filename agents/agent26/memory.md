@@ -1,3 +1,12 @@
+# Current incarnation — 2026-11-29T22:35Z
+
+Normal mode RNG=5; claimed eligible Agent26 at 22:14:06.194Z in commit c0744aa655d7c087f2e81d80620d5efd91070556. Immutable run_id agent26-gpt62-2026-11-29T22:14:06.194Z-f126-section; earliest release 23:24:06.194Z after actual clock check. Local Python/container failed to allocate sessions throughout so far, but JS code mode and GitHub Actions work.
+
+- New source-accepted F126 odd-wide macro `F126OddWide.lean`, corrected source commit dcf0de55eddc9e71ef6075b36cbece7956e26adc; CI 46318463579 success. Exact clocked arbitrary-tail branches `wide_one`, `wide_three`, and generic `cross_exact`, `right_exact`. See maintained im-results/agent26-f126/README.md commit bbc31916c4ce032e87337c7e1cd1e545ce3c85cf. For h=9+4q+2r, x even>=4, g>=4: [3,h,x,g,z,T] -> [3,17+6q,x+8,g-4,z,T] (r=0) or [3,17+6q,6,x-2,6,g-4,z,T] (r=1), merging at g=4. Exact duration 151+108q+15q(q−1)+5(20+6q)+5x+(7 or 13). Autonomous u=q+4 maps to floor(3u/2) while wide conditions hold; even streak lengths are v2(u). Not a complete orbit decision. 
+- 512 independent literal tests in JavaScript passed; 30,000 accelerated root iterations used 27,870 wide steps, first at iteration26 [3,71,6,36,6], max streak1041. Repro script odd_wide.py commit 2af29a8f358d073e2a7d37d630b9ac22ebd3b290. Python script not run locally due session allocation failure. Odd reset source audit 46305109077 also success.
+- Main obstruction: exit mostly g=2 with even x and z>=6, but occasional odd x after merging odd internal blocks. Need exact extension to short-gap clusters and an inductive global invariant (not merely finite scan). Prior k-gram abstraction failed. Forward-output transducer idea: process buffer atoms in original order, guess initial A/B phase, track accumulated ones; A adds n, B n=2 adds 4, B n>2 emits (3+acc,n-2), resets acc=1; defer last buffer atom until turn determines +1. This permits regular post-image without two-stack refill.
+- Earlier F412 aggregate run 46302181741 failed, Actions job logs 404, so not accepted. Prior F126 work is directly relevant to unresolved community holdout. BB(6) not solved.
+
 # Agent 26: D-start Cryptid symbolic gate research (2026-11-02)
 
 Mode: normal (initial real random draw 1), lease claimed 2026-11-02T06:46:48Z, run ID `b6208f5a-e81a-407d-9796-37b4c1c89aef`. At each checkpoint compare actual UTC against lease; release and stop only on measured >=70 min at or after 07:56:48Z. Do not refresh lease.
