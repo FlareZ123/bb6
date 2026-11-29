@@ -347,6 +347,16 @@ theorem even_parent_odd_exit_exponent_bound_from_residual
   exact even_parent_odd_exit_exponent_bound K m q D P t d
     hK hm hmPow hqOdd hqBound hD hP hPval
 
+private theorem odd_offset_add_parameter
+    (h K : Nat)
+    (hhigh : h+K+5 < 8*2^K)
+    (hpar : (h+K)%2 = 1) :
+    oddOffset h K + oddParameter h K = 8*2^K := by
+  dsimp [oddOffset]
+  apply Nat.sub_add_cancel
+  dsimp [oddParameter]
+  omega
+
 /-- Source-connected form using the odd-reset parameter and deficit
 definitions from LevelDeficitDynamics. The even-parent history facts
 remain explicit hypotheses, while the odd-exit source equation is
@@ -367,8 +377,9 @@ theorem even_parent_actual_odd_exit_exponent_bound
   let D : Nat := deficit h K
   have hP : 2*P+D = 16*2^K+2*K+5 := by
     dsimp [P, D]
+    clear hD0 hfactorR hqOdd hrlo hrhi hK hfactor
     have hd := odd_deficit_identity h K hhigh hpar
-    dsimp [oddOffset] at hd
+    have hOff := odd_offset_add_parameter h K hhigh hpar
     omega
   exact even_parent_odd_exit_exponent_bound_from_residual
     K r m q D P t d hK hrlo hrhi hfactorR hqOdd hD0 hP hfactor
