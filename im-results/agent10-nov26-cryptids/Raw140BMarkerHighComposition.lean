@@ -213,6 +213,14 @@ theorem high74_6221_to_depleted :
   simpa using Reach.trans (high74_frontier6221 [])
     (Reach.ext (fill_extends _ _) frontier6446221_to_depleted)
 
+#print axioms high43_frontier6421
+#print axioms high43_frontier6405
+#print axioms high43_frontier64
+#print axioms high43_frontier6221
+#print axioms high74_frontier6421
+#print axioms high74_frontier6405
+#print axioms high74_frontier64
+#print axioms high74_frontier6221
 #print axioms high43_frontier
 #print axioms high74_frontier
 #print axioms high43_6421_to_bGeneral
