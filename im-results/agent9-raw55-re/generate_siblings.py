@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
 SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).read_bytes())) if TAG in ("LA","RB1")
+        else json.loads((ROOT/"la1_subparents.json").read_text())[TAG] if TAG.startswith("LA1")
         else json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
@@ -30,8 +31,9 @@ B = SPEC["bound"]
 # Five-hole subparents refine the E1 sibling at one additional slot.
 C1 = SPEC.get("c1")
 F0 = SPEC.get("f0")
-assert C1 is None or F0 is None
-PARENT_TEXT = SPEC["parent"] if C1 is not None or F0 is not None else f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------"
+B1 = SPEC.get("b1")
+assert sum(x is not None for x in (C1, F0, B1)) <= 1
+PARENT_TEXT = SPEC["parent"] if any(x is not None for x in (C1, F0, B1)) else f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------"
 MOVES = [w+d+q for w,d,q in product("01","LR","ABCDEF")]
 PREFIX = "Raw55"+TAG
 NS = "BB6.Agent9"+PREFIX+"Audit"
@@ -176,7 +178,7 @@ def generate():
             assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
             mod=f"{PREFIX}NGram{i}"
             namespace=NS+f"NGram{i}"
-            if (TAG in ("LA","RB1") or F0 is not None) and count >= 3000:
+            if (TAG in ("LA","RB1") or F0 is not None or B1 is not None) and count >= 3000:
                 # Large state sets are kernel-checked one state/symbol row at a time.
                 data_mod, data_ns = mod+"Data", namespace+"Data"
                 data = emit_ngram(str(i),rows[i],proof).split(f"\ntheorem ok{i} :",1)[0]
@@ -244,7 +246,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         # Exact long last-hole runs must not be reduced inside a monolithic
         # prefixCheck. Preserve the audit tree and split only their ancestors.
         long_lasts = {int(key): (steps, s) for key, (_, steps, s)
-                      in SPEC["late"].items() if (TAG in ("LB","RB1") or F0 is not None) and steps >= 10000}
+                      in SPEC["late"].items() if (TAG in ("LB","RB1") or F0 is not None or B1 is not None) and steps >= 10000}
         long_nodes = set()
         def inspect(t):
             tag=t[0];stats[tag]+=1
@@ -285,6 +287,9 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
             nohalt_expr = f"weightedTNFNoAssignedHalt_refine _ _ _ ({nohalt_expr})"
         if F0 is not None:
             parent_expr = f"refine ({parent_expr}) (5,false) (some {move(F0)})"
+            nohalt_expr = f"weightedTNFNoAssignedHalt_refine _ _ _ ({nohalt_expr})"
+        if B1 is not None:
+            parent_expr = f"refine ({parent_expr}) (1,true) (some {move(B1)})"
             nohalt_expr = f"weightedTNFNoAssignedHalt_refine _ _ _ ({nohalt_expr})"
         emit(PREFIX+"Base",["Raw55Progress"],f"""
 abbrev {PARENT} : PartialMachine :=
