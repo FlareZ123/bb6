@@ -238,9 +238,11 @@ theorem balance_nonnegative_of_no_halt
           change balance (n + 1) = -1 ∧ w n = 0
           constructor
           · rw [hs, hz]
-            norm_num
-          · have hw := w_eq_a_complement n
             omega
+          · have hw := w_eq_a_complement n
+            rw [ho] at hw
+            omega
+        have hpos : 1 ≤ balance n := by omega
         rw [hs]
         omega
 
@@ -254,12 +256,16 @@ theorem no_halt_iff_prefix_weight :
   · intro h n
     have hb := balance_nonnegative_of_no_halt h n
     rw [balance_as_minimal_word] at hb
+    have hb' : 0 ≤ (3 : Int) * (ones n : Int) - (n : Int) := by
+      simpa using hb
     omega
   · intro h n hn
     change balance (n + 1) = -1 ∧ w n = 0 at hn
     have hneg : balance (n + 1) = -1 := hn.1
     have hprefix := h (n + 1)
     rw [balance_as_minimal_word] at hneg
+    have hneg' : (3 : Int) * (ones (n + 1) : Int) - (n + 1 : Int) = -1 := by
+      simpa using hneg
     omega
 
 /-- The four possible halt indices below 13 are excluded exactly. -/
