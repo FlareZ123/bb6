@@ -482,6 +482,11 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
+            [[ "$PROOF_ROOT" == "im-results/agent18-raw36-d104/Raw36D104RunGrammar.lean" ]]
+            test -f "$PROOF_ROOT"
+            test -f im-results/agent29-raw36/ClosedGrowth.lean
+            test -f im-results/agent31-three-hole-tnf/SweepPumping.lean
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
             case "$PREPARATION_PROFILE:$PROOF_ROOT" in
               raw36-d112:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112:im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean|raw36-d112-join:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112-join:im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid00.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid01.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid04.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid07.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid08.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid09.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid10.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid12.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid13.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid14.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid16.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid19.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid20.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid22.lean) ;;
@@ -1667,7 +1672,7 @@ jobs:
             fi
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
             if [[ "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
-              if [[ "$ROOT" == "im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean" ]]; then
+              if [[ "$PROOF_ROOT" == "im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean" ]]; then
                 precompiled+=(--precompiled-manifest /tmp/d112-combined/manifest.json --precompiled-dir /tmp/d112-combined/compiled)
                 provenance+=(--provenance-input /tmp/d112-combined/manifest.json)
                 overrides+=(--source-root /tmp/d112-d102)
