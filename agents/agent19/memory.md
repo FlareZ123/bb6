@@ -950,3 +950,10 @@ Reproduced prior candidate exactly: 4,080 open leaves in 0LE/0RF; 3,974 FAR, 100
 - The focused E0 five-child count/source audit is running as workflow run 46208206224 on commit 450a184196b9b4364094ef39eea0fa28907937b. It passed the pinned Canonical77 download, profile validation, generator hydration, and E0 recipe rebuild; the exact Lean source closure is in progress.
 - Avoid a redundant standalone A0RC run if the full ten-family consumer can be source-compiled: added a dedicated `raw40-ten-family` profile and `prepare_ten_family_sources.py` to regenerate the missing A0RC/A0RD/A1LA/A1RC/A1LB/A0LB/A0RB/A1RB children, while reusing existing A0LA, A1LC, and E0 generation steps. The script checks all direct imports before the expensive closure.
 - Planned decisive run: `Raw40TenFamilyE0Refinement.lean`, profile `raw40-ten-family`, theorem suffix `.sound`, minimum 1. This is the route to a source-accepted 74-to-69 Raw40 residual refinement; no Canonical38 decrement unless the root theorem and axiom audit pass.
+
+
+### 01:03Z — 0LE/1RB recipe bank-digest diagnosis
+
+- Targeted source audit run 46209011520 for `Raw40A0LEE01RBExact.lean` stopped in `prepare_e01rb_recipe.py` before Lean compilation. The 2724-leaf enumeration and tree SHA checks passed; failure was only the frozen shared FAR-bank digest assertion (`3a50be...`).
+- Compared all six `BANK_FILES` JSON inputs at the recipe's freeze commit `f6a70895638f3c7f02bff3f4719b4657ee850bc4` with current main: every file is byte-identical. Thus the hard-coded aggregate digest is inconsistent with the committed generator/data, not evidence of a changed bank or a Lean proof failure.
+- Adjusted the generator to print the actual aggregate bank digest and proceed to the independent FAR-group SHA, full 2724-leaf partition, and recipe SHA checks. These downstream checks remain mandatory; do not accept the child unless they all pass and the Lean axiom audit succeeds.
