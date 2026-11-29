@@ -22,6 +22,19 @@ The two added programs are generalized to any finite literal F344 input with the
 - 328 positive direct gaps, 119 unique translated local summaries, maximum width 512, largest distinct gap 771,810 transitions.
 - Exact hashes of standard-format input and endpoint: `f86a294e40ae772ace4d69e7c6f1b4de865969835aa90aa2fa3c5236bbe40737` and `ec592041996d4d863d76032a99cd7422c2464318c7f04492c7673a56e0b43937`. Frontier TSV SHA256 `ba60493b69b7c5efeb5a09ba18cd6e040a88809380d5e88363d20394cfdad1e2`.
 
+## Shared hierarchical DAG
+
+`merge_gap_banks.py` independently replays each of the 119 distinct local roots and interns exact `(width, entry, exit, cost)` summaries across gaps. It retains their transitive child closure and reports the bank-level root indices. The local check retained 39,722 nodes out of 71,688 separately generated nodes, with widths 1 through 512. The full 35,699,765-step fixed-window replay produced 636,948 nodes: the shared gap bank is 16.0 times smaller in node count. The DAG SHA256 is `cfa2537414f45d2058dae67f2f242f0207c8259709858121f8f3512614097d8d`, and roots JSON SHA256 is `9b099c8e458b4cf40cfa8807c9fff5a729678b0087dd246a32165eea41fdd010`.
+
+```sh
+g++ -O3 -std=c++17 hierarchical_replay.cpp -o /tmp/replay
+python3 merge_gap_banks.py /tmp/compressed.json /tmp/replay /tmp/gaps.dag /tmp/roots.json
+python3 gen_hier.py /tmp/gaps.dag . --tag SuffixGap --chunk 64 --group 8 --max-width 512
+python3 gen_compressed_pump_entry.py /tmp/compressed.json /tmp/roots.json .
+```
+
+The final generator was locally exercised through all 328 exterior-tail instantiations (`--gaps-only`). It checks unchanged exterior cells and padded zipper equality computationally, then emits corresponding kernel-checkable statements. Full macro generation and Lean acceptance remain pending. The final proof root is `CompressedPumpEntryInterface.lean`; its theorem `compressed_pump_entry` starts at the exact original phase-3 event and ends in the arbitrary-tail pump family.
+
 ## Source proof destination
 
 Generate the 636 mode-A/B or prefix certificates using the already source-accepted compressed-anchor macro mechanism (separate namespace to avoid the original AnchorMacro names). For the 119 gap summaries, replay each only on its small power-of-two word, merge identical authenticated child summaries into a common hierarchical bank, and instantiate `Good table n summary` with the exact unchanged exterior left and right tails for each occurrence. Join via `AnchorPadding.zeq_of_pad_eq` and `eqExec_compose`. The terminal target is the actual full zipper with `pumpWindow ++ entryTail` on the left, empty right; no empty-left-tail assumption. Compose with the existing four-phase suffix and the accepted translated pump. The existing monolithic suffix-source run 46254461948 remains an independent route; the compressed anchor run 46261458650 and bridges 46253883246/46253887056 already completed successfully. Do not re-run those accepted proof targets merely to produce another receipt.
