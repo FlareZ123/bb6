@@ -12,3 +12,9 @@ The complete 671-entry open-leaf ledger of original tree artifact 15257790728 is
 This closes the **residual bank**, not the entire E1=1RD cylinder. The factored first-hole tree audit still needs the other large closed cuts and exact subset joins. Cut [12,0], 1369 nodes / 923 FAR leaves / 155 envelopes / one residual, has also been checked locally and closed by the bank with a literal key inclusion proof at weighted bound 100000. Cut [12,12] previously closed at 1006.
 
 The choice cut generator now emits residual keys in the actual auditMoves order (q,w,r); this corrects its previous nonempty residual order bug and leaves the zero-residual receipt unaffected.
+
+## Source-accepted reusable artifact
+
+Workflow [46203978826](https://github.com/FlareZ123/bb6/actions/runs/46203978826), dispatched on commit 66232b9fc7565b130305301397a83696d5f67bc7, completed successfully. Artifact **15286763097** (`raw54-onerd-closed-residual`, SHA256 27eb240cf6565670a6b4a69c0b5153a207860cce3a3a50d977f773adf948763e) contains the original-source Lean closure, objects, manifest and axiom audit for exactRoster and covered. Use the manifest as precompiled input to tools/lean_compile_closure.py; no need to rediscover or independently rebuild the residual bank for each consumer.
+
+The remaining E1=1RD work is the eleven heavy branch conditionals; the first three are running in [46204349328](https://github.com/FlareZ123/bb6/actions/runs/46204349328). The top-level root consumer generator is Raw54ChoiceRootGen.py; its conditional root has already source-compiled locally. The global raw54/canonical frontier has not yet been reduced by this work.
