@@ -134,6 +134,9 @@ jobs:
       VERIFY_F289_RLE_COST: ${{ inputs.verify_f289_rle_cost }}
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack compressed local coverage modules for dependency manifests
+        if: ${{ inputs.dependency_manifest != '' }}
+        run: python3 im-results/agent13-coverage/unpack.py
       - name: Validate manual inputs
         shell: bash
         run: |
