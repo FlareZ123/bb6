@@ -1,5 +1,7 @@
 import F344DeepJoin
 import F0Join
+import F1LF
+import F1LE
 import F344RootedGraft
 import F344RootedGraftExtension
 
@@ -59,9 +61,59 @@ def f344_p5_certificate : WeightedTNFCertificate 7014 f344_p5 6 :=
     (RawRootPath.noAssignedHalt f344_path5)
     f344_p5_weighted
 
-/-- Keep the checked C0/D0/E0 off-path ray closures, expand the selected
-    F1=0RF branch, and close its entire F0 parent instead of descending to
-    the one-hole F344 table. -/
+/-- Exact first-hole children F1=0LF and F1=0LE on the authenticated Raw0 path. -/
+def f344_f1lf_move : Move := ⟨false, false, (5 : Fin 6)⟩
+def f344_f1le_move : Move := ⟨false, false, (4 : Fin 6)⟩
+def f344_f1lf_table : PartialMachine := stepAt f344_p4 6 f344_f1lf_move
+def f344_f1le_table : PartialMachine := stepAt f344_p4 6 f344_f1le_move
+theorem f344_f1lf_path : RawRootPath f344_f1lf_table :=
+  stepAt_path f344_path4 6 f344_f1lf_move f344_run6 f344_hole6
+theorem f344_f1le_path : RawRootPath f344_f1le_table :=
+  stepAt_path f344_path4 6 f344_f1le_move f344_run6 f344_hole6
+
+theorem f344_f1lf_table_eq :
+    BB6.Agent34F344F1.F1LF.table = f344_f1lf_table := by
+  apply BB6.Agent31FourHoleRoster.sameTable_sound
+  decide +kernel
+theorem f344_f1le_table_eq :
+    BB6.Agent34F344F1.LE.F1LE.table = f344_f1le_table := by
+  apply BB6.Agent31FourHoleRoster.sameTable_sound
+  decide +kernel
+
+theorem f344_f1lf_weighted :
+    ∀ m, compatible f344_f1lf_table m → WeightedBound 7014 m := by
+  intro m hm
+  exact BB6.Agent34F344F1.F1LF.closed m
+    (by simpa [f344_f1lf_table_eq] using hm)
+theorem f344_f1le_weighted :
+    ∀ m, compatible f344_f1le_table m → WeightedBound 7014 m := by
+  intro m hm
+  exact BB6.Agent34F344F1.LE.F1LE.closed m
+    (by simpa [f344_f1le_table_eq] using hm)
+
+def f344_f1lf_certificate : WeightedTNFCertificate 7014 f344_f1lf_table 6 :=
+  WeightedTNFCertificate.weightedLeaf
+    (RawRootPath.rootRow f344_f1lf_path)
+    (support6 f344_f1lf_table)
+    (RawRootPath.noAssignedHalt f344_f1lf_path)
+    f344_f1lf_weighted
+def f344_f1le_certificate : WeightedTNFCertificate 7014 f344_f1le_table 6 :=
+  WeightedTNFCertificate.weightedLeaf
+    (RawRootPath.rootRow f344_f1le_path)
+    (support6 f344_f1le_table)
+    (RawRootPath.noAssignedHalt f344_f1le_path)
+    f344_f1le_weighted
+
+def f344_f1_closedFor (actual : Move) :
+    Option (WeightedTNFCertificate 7014 (stepAt f344_p4 6 actual) 6) :=
+  if h : actual = f344_f1lf_move then
+    some (by subst actual; exact f344_f1lf_certificate)
+  else if h : actual = f344_f1le_move then
+    some (by subst actual; exact f344_f1le_certificate)
+  else none
+
+/-- Keep checked C0/D0/E0 off-path closures, close F1=0LF/0LE, and close
+    the selected F1=0RF branch at its complete five-hole F0 parent. -/
 def f344ParentFrontier : RootedFrontier 7014 f344_p1 :=
   expandOnlyWithClosures f344_path1 3 f344_c0 f344_run3 f344_hole3
     f344_halt_weight3 f344_c0_closedFor
@@ -69,8 +121,8 @@ def f344ParentFrontier : RootedFrontier 7014 f344_p1 :=
       f344_halt_weight4 f344_d0_closedFor
       (expandOnlyWithClosures f344_path3 5 f344_e0 f344_run5 f344_hole5
         f344_halt_weight5 f344_e0_closedFor
-        (expandOnly f344_path4 6 f344_f1 f344_run6 f344_hole6
-          f344_halt_weight6
+        (expandOnlyWithClosures f344_path4 6 f344_f1 f344_run6 f344_hole6
+          f344_halt_weight6 f344_f1_closedFor
           (RootedFrontier.closed f344_path5 f344_p5_certificate))))
 
 /-- Replace the entire selected F344 branch of the Raw0 split with the
@@ -90,17 +142,17 @@ def raw0F344ParentFrontier : RootedFrontier 7014 raw0 :=
 def raw0F344ParentResiduals : List (List Move × PartialMachine) :=
   residuals raw0F344ParentFrontier
 
-/-- The parent closure leaves 16 untouched A1 cylinders and 77 off-path
-    cylinders from the four required refinements: 93 in total. -/
+/-- The parent closure leaves 16 untouched A1 cylinders and 75 off-path
+    cylinders from the four refinements: 91 in total. -/
 theorem raw0F344ParentResiduals_count :
-    raw0F344ParentResiduals.length = 93 := by
+    raw0F344ParentResiduals.length = 91 := by
   simp [raw0F344ParentResiduals, raw0F344ParentFrontier, f344ParentFrontier,
     expandOnlyWithClosures, expandOnly, f344_c0_closedFor,
-    f344_d0_closedFor, f344_e0_closedFor, residuals, allMoves,
-    raw0ClosedMoves]
+    f344_d0_closedFor, f344_e0_closedFor, f344_f1_closedFor, residuals,
+    allMoves, raw0ClosedMoves]
 
 /-- Every completion of Raw0 is weighted-good or lies in one of the exact
-    93 residual cylinders after the p5 parent graft. -/
+    91 residual cylinders after the p5/F1 sibling grafts. -/
 theorem raw0F344ParentFrontier_sound :
     ∀ m, compatible raw0 m →
       WeightedBound 7014 m ∨
@@ -117,11 +169,17 @@ theorem raw0F344ParentFrontier_sound :
 #print axioms BB6.Agent34F344F0.Join.p5_bound
 #print axioms BB6.Agent34F344F0.Join.p5_of_p7
 #print axioms BB6.Agent50F344DeepJoin.p7_bound
+#print axioms BB6.Agent34F344F1.F1LF.closed
+#print axioms BB6.Agent34F344F1.LE.F1LE.closed
 #print axioms p7_table_eq_e1
 #print axioms p7_bound_as_e1
 #print axioms p5_bound
 #print axioms p5_table_eq_f344
 #print axioms f344_p5_weighted
+#print axioms f344_f1lf_table_eq
+#print axioms f344_f1le_table_eq
+#print axioms f344_f1lf_weighted
+#print axioms f344_f1le_weighted
 #print axioms raw0F344ParentResiduals_count
 #print axioms raw0F344ParentFrontier_sound
 
