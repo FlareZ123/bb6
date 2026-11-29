@@ -433,8 +433,8 @@ jobs:
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 8 \
               --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentCut ] && { [ "$PARENT" = raw46_1la ] || [ "$PARENT" = raw46_0le ]; }; then
-            # The large Raw46 0LE/1LA closures were preempted during four-way
-            # compilation; cap parallelism to reduce per-runner memory pressure.
+            # The Raw46 0LE/1LA runs ended with runner shutdown under four-way
+            # compilation; two workers leave more headroom for large modules.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw133_0rd_1rf ]; then
             # This generated Raw133 macro/cut closure is large; keep CPU headroom for the runner agent.
