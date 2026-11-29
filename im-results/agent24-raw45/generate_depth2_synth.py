@@ -130,6 +130,25 @@ MACHINES["p"] = [
     "1RB1RF_1RC0LC_0RD0LA_1LD1RB_1LA1LE_1LE---",
 ]
 
+
+PARENTS["s"] = "1RB---_1RC0LC_0RD1RE_1LD1RB_------_------"
+MACHINES["s"] = [
+    "1RB0RF_1RC0LC_0RD1RE_1LD1RB_0RF1LA_---0RC",
+    "1RB0LF_1RC0LC_0RD1RE_1LD1RB_1LC1RA_---1LA",
+    "1RB1RD_1RC0LC_0RD1RE_1LD1RB_1LF0RF_---0LA",
+    "1RB1RE_1RC0LC_0RD1RE_1LD1RB_1LF0RF_---0LA",
+    "1RB0LF_1RC0LC_0RD1RE_1LD1RB_1RA---_---1LA",
+    "1RB1LF_1RC0LC_0RD1RE_1LD1RB_1RA0LA_---1LC",
+    "1RB1LF_1RC0LC_0RD1RE_1LD1RB_1RF---_0RC0LA",
+    "1RB---_1RC0LC_0RD1RE_1LD1RB_1RF0LD_0LA1LF",
+    "1RB---_1RC0LC_0RD1RE_1LD1RB_1RF1RC_0LA1LF",
+]
+extended.EXTERNAL.update({
+    "1RB---_1RC0LC_0RD1RE_1LD1RB_1LF1RA_0RA0LF":"Raw45D2LCRECounterA",
+    "1RB0LF_1RC0LC_0RD1RE_1LD1RB_1RA---_0RA1LF":"Raw45D2LCRECounterBC:false:neverA",
+    "1RB0LF_1RC0LC_0RD1RE_1LD1RB_1RA---_0RD1LF":"Raw45D2LCRECounterBC:true:neverD",
+})
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('key',choices=list(PARENTS));ap.add_argument('out',type=Path);args=ap.parse_args()
     key,out=args.key,args.out;out.mkdir(parents=True,exist_ok=True)
