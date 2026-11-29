@@ -122,3 +122,81 @@ So a fixed shallow modulus is not the missing uniform proof.  The data instead
 supports looking for an *adaptive* 2-adic phase invariant or a recurrence on
 the crossing epoch.  This is exploratory evidence only; it does not weaken
 the individually kernel-certified k=0..6 root exclusions.
+
+
+## Extended exact sweep through k=3000
+
+I extended the source-orbit window scan from the earlier k<=60 experiment to
+**all k=0..3000**. The reproducible implementation is
+[danger_window_v2_sweep.cjs](danger_window_v2_sweep.cjs).
+
+For this family,
+\[
+n=24k+22,\quad T_k=(2^{n+4}+3)/7,\quad
+R_k=2T_k-(n+6),
+\]
+and
+\[
+a_k=(R_k-6)/4=(2^{24k+25}-42k-58)/7.
+\]
+A MiddleOdd predecessor with first counter a_k necessarily lies in the
+complete sum band \(2a_k+1\le a+d\le4a_k\). The sweep follows the exact
+source map from (1,1), locates each band by exact run jumps, and inspects
+every state in the band. No floating point or probabilistic sampling is used.
+
+**Exact computational outcome for k=0..3000:**
+
+- No band contains a root state with first counter exactly a_k.
+- No exact hit was found (exactHits is empty).
+- The maximum observed \(v_2(a-a_k)\), over every state in every complete
+  band, is **31**, attained at k=2263 (band width 163003).
+- The first window whose maximum valuation exceeds 24 is k=1202, where the
+  maximum is 25 (band width 86619).
+- No valuation reached the implementation's cap of 64, so all reported
+  maxima are exact.
+
+Selected high-valuation windows:
+
+| k | maximum \(v_2(a-a_k)\) | complete band width |
+|---:|---:|---:|
+| 305 | 23 | 14684 |
+| 587 | 22 | 14118 |
+| 702 | 22 | 33740 |
+| 760 | 23 | 54788 |
+| 1190 | 22 | 28582 |
+| 1202 | 25 | 86619 |
+| 1209 | 24 | 87119 |
+| 1484 | 23 | 71278 |
+| 1695 | 23 | 162815 |
+| 1815 | 22 | 174335 |
+| 2017 | 23 | 96860 |
+| 2263 | **31** | 163003 |
+| 2284 | 24 | 109675 |
+| 2406 | 24 | 115536 |
+| 2615 | 23 | 188350 |
+| 2686 | 22 | 322433 |
+| 2774 | 24 | 133205 |
+| 2999 | 24 | 143997 |
+
+The run-level 2-adic calculation uses the exact high-run formula
+\[
+A_j-a_k=(A_0+D_0+3-a_k)+j-(D_0+3)2^j.
+\]
+For \(j\ge r\), the last term vanishes modulo \(2^r\), reducing a possible
+collision to an interval-multiple test for the consecutive integers
+\(C+j\), where \(C=A_0+D_0+3-a_k\). Far runs are handled similarly because
+their first coordinate is \((A_0+2)4^j-2\). The implementation validates
+the compressed scanner against direct state-by-state enumeration for
+k<=100 and for k=305,1202,2263,2999; all checks agree exactly.
+
+**Research implication.** The small-modulus separation seen in the first
+windows does not stabilize: a 2-adic near-collision of depth 25 appears by
+k=1202, and depth 31 by k=2263. This points away from a fixed shallow
+congruence argument and toward a recurrence controlling the high-run offset
+C_k along the reset-to-reset orbit.
+
+This is still a finite computational exclusion, not an all-k theorem and not
+a Lean proof for k>7. Keep it in im-results; do not promote it to results.
+The next useful mathematical step is to derive a symbolic reset-to-reset
+recurrence or a provable bound on \(v_2(C_k+j)\), rather than extending the
+table without a structural argument.
