@@ -76,7 +76,8 @@ The observed exact phase decomposition is:
 |---|---:|---:|
 | blank -> P(0) | 41 | 41 |
 | P(n) -> D(n) | 4n+17 | 6n+19 |
-| D(n) -> I(n) | 10n+26+RA(n) | 10n+26+RB(n) |
+| D(n) -> C(n) | 26+RA(n) | 26+RB(n) |
+| C(n) -> I(n) | 10n | 10n |
 | I(n) -> Q(n) | 7 | 7 |
 | Q(n) -> J(n) | 14n+41 | 16n+43 |
 | J(n) -> P(n+1) | 7 | 7 |
@@ -102,6 +103,19 @@ RB(4q + 3)  = 22 + RB(q)
 
 The carry term recursively counts the exceptional base-4 residue-3 cases. The two tables share the D(n) configuration and the D-to-I linear term; their differences are isolated in the P-to-D sweep and the carry constants.
 
+The C(n) boundary has control state B, left stack
+`1^4 ++ (0111)^(n-1) ++ 1`, and right stack
+`0 ++ gapWord(4 :: addFirst(4,E(n+1)))` in the Lean zipper convention.
+In the Python raw-step convention the current 0 is included at the start of
+the left string, giving
+`0 1111 (0111)^(n-1) 1`, with right tail
+`gapWord(4 :: addFirst(4,E(n+1)))`.
+
+This isolates the genuinely recursive carry work in D(n)->C(n); C(n)->I(n)
+is a fixed 10-step-per-block unwind. The D-to-C costs are 40,26,46 for A and
+42,26,48 for B at n=1,2,3 respectively; the corresponding C-to-I costs are
+10,20,30 for both tables.
+
 The Python verifier checks the seed and all six phases for n<50 against the bit-level simulator. The recursive formulas remain conjectural as universal identities.
 
 ## Proof target
@@ -122,6 +136,6 @@ The simple periodic/block-push searches and the existing exact-side-cycle scanne
 
 ## Reproduction
 
-- `verify_oneRA_counter.py`: checks E(n), P/D/I/Q/J configurations, the seed, and all six phases for n<50.
+- `verify_oneRA_counter.py`: checks E(n), P/D/C/I/Q/J configurations, the seed, and all six phases for n<50.
 - `raw54_oneRA_100m.cpp`: reproduces the two 100-million-step blank runs and F1 visit counts.
 - Local Lean archive reconstruction from the two uploaded ZIP segments produced a member-size mismatch (50,244,742 bytes short). Do not repeatedly retry that damaged local archive; use repository CI for Lean verification.
