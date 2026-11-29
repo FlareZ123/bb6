@@ -165,6 +165,8 @@ def main():
   c=Cert();s=tuple(word(SEEDS[i]))+(0,)
   t,p=c.safe_path(NS[i]-1,s)
   print('phase',i,'nodes',c.count,'wordcount',len(c.words),'end',hx(t),'name',p,flush=True)
+  c.lines.append(f'def finalBlocks : List Nat := [{",".join(map(str,t))}]')
+  c.lines.append('def finalBits : List Bool := tailBits finalBlocks []')
   c.lines.append(f'#print axioms {p}')
   c.file(out/f'Phase{i}Calls.lean',f'Phase{i}')
 if __name__=='__main__':main()
