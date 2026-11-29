@@ -141,7 +141,10 @@ Under the source depth inequalities `-ell <= D <= ell+1` and
 `|kappaPlus| <= 10*ell+44` and `|kappaMinus| <= 10*ell+34`.
 Consequently, whenever the centered-Y buffer scale satisfies
 `P > 4*(9*ell+22)`, both corrections lie strictly inside `(-P,P)`.
-This formalizes the low-boundary correction estimate used by Agent 1's
+The file then applies Agent 1's existing `one_extra_digit_carry_bound` to
+show that the quotient carry in `r + kappa = 3*P*carry + rem` is in
+`{-1,0,1}` for both output orientations. This formalizes the low-boundary
+correction/carry interface used by Agent 1's
 [CenteredYMiddleBlock10k](../agent1-machine623-3euclidean-correction-bounds/CenteredYMiddleBlock10k.md)
 middle-block argument.
 
