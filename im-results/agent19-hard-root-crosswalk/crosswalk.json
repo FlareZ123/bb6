@@ -3901,6 +3901,263 @@
         }
       ],
       "maxDelay": 0
+    },
+    {
+      "name": "Antihydra",
+      "table": "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA",
+      "haltSlot": "F0",
+      "parent": {
+        "raw": 8,
+        "index": 4,
+        "table": [
+          "1RB",
+          null,
+          "0LC",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "path": [
+        {
+          "t": 0,
+          "slot": "A0",
+          "move": "1RB"
+        },
+        {
+          "t": 1,
+          "slot": "B0",
+          "move": "0LC"
+        },
+        {
+          "t": 2,
+          "slot": "C1",
+          "move": "1LC"
+        },
+        {
+          "t": 3,
+          "slot": "C0",
+          "move": "1LD"
+        },
+        {
+          "t": 4,
+          "slot": "D0",
+          "move": "1LA"
+        },
+        {
+          "t": 6,
+          "slot": "B1",
+          "move": "1LE"
+        },
+        {
+          "t": 7,
+          "slot": "E1",
+          "move": "1RE"
+        },
+        {
+          "t": 11,
+          "slot": "E0",
+          "move": "1LF"
+        },
+        {
+          "t": 12,
+          "slot": "F1",
+          "move": "0RA"
+        },
+        {
+          "t": 13,
+          "slot": "A1",
+          "move": "1RA"
+        },
+        {
+          "t": 19,
+          "slot": "D1",
+          "move": "0LB"
+        }
+      ],
+      "matches": [
+        {
+          "raw": 8,
+          "index": 4,
+          "permutation": "ABCDEF",
+          "canonical": true,
+          "retained": true
+        },
+        {
+          "raw": 8,
+          "index": 4,
+          "permutation": "ABCDFE",
+          "canonical": true,
+          "retained": true
+        },
+        {
+          "raw": 8,
+          "index": 4,
+          "permutation": "ABCEDF",
+          "canonical": true,
+          "retained": true
+        },
+        {
+          "raw": 8,
+          "index": 4,
+          "permutation": "ABCEFD",
+          "canonical": true,
+          "retained": true
+        },
+        {
+          "raw": 8,
+          "index": 4,
+          "permutation": "ABCFDE",
+          "canonical": true,
+          "retained": true
+        },
+        {
+          "raw": 8,
+          "index": 4,
+          "permutation": "ABCFED",
+          "canonical": true,
+          "retained": true
+        },
+        {
+          "raw": 149,
+          "index": 112,
+          "permutation": "ABDCEF",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 149,
+          "index": 112,
+          "permutation": "ABDCFE",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 149,
+          "index": 112,
+          "permutation": "ABDECF",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 149,
+          "index": 112,
+          "permutation": "ABDEFC",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 149,
+          "index": 112,
+          "permutation": "ABDFCE",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 149,
+          "index": 112,
+          "permutation": "ABDFEC",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 153,
+          "index": 116,
+          "permutation": "ABECDF",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 153,
+          "index": 116,
+          "permutation": "ABECFD",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 153,
+          "index": 116,
+          "permutation": "ABEDCF",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 153,
+          "index": 116,
+          "permutation": "ABEDFC",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 153,
+          "index": 116,
+          "permutation": "ABEFCD",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 153,
+          "index": 116,
+          "permutation": "ABEFDC",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 157,
+          "index": 120,
+          "permutation": "ABFCDE",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 157,
+          "index": 120,
+          "permutation": "ABFCED",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 157,
+          "index": 120,
+          "permutation": "ABFDCE",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 157,
+          "index": 120,
+          "permutation": "ABFDEC",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 157,
+          "index": 120,
+          "permutation": "ABFECD",
+          "canonical": false,
+          "retained": false
+        },
+        {
+          "raw": 157,
+          "index": 120,
+          "permutation": "ABFEDC",
+          "canonical": false,
+          "retained": false
+        }
+      ],
+      "delays": [
+        {
+          "start": "A",
+          "delay": 0
+        }
+      ],
+      "maxDelay": 0
     }
   ]
 }
