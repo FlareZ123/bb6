@@ -768,3 +768,17 @@ Current incarnation: `agent14-gpt62-20261129T0645Z-sheep-root-bridge`, lease cla
 5. Update `im-results/agent14-raw139-d0-generic/README.md` only after the relevant Lean runs pass. Keep all these intermediate Raw139 results in `im-results/`, not `results/`.
 
 The D0=1LF/E1=0RD Canonical64 membership crosswalk is a separate Agent3 task and remains unproven here; do not conflate it with the 20/47 normalized Raw139 cut.
+
+
+### 2026-11-29 follow-up — repairing the complete finite/native dependency chain
+
+The corrected e0-counts run `46236729577` got past `Raw139NormalizedCertified18Finite` with the missing E0-cut import fixed, and exposed the next actual source errors:
+- `Raw139NormalizedCertified18Native.native_eighteen_to_B` incorrectly destructured `acceptedElevenCertified ++ sourceAcceptedExtraTwo ++ sourceAcceptedPostTwelveFive`; `List.mem_append` simplification made the first branch a disjunction of the first two lists. Fixed the nested disjunction split in commit `451d263e453f47e039bdc059199b2efd093b677d`.
+- `Raw139NormalizedCertified19Finite` independently lacked imports/opens for `Raw139NormalizedE0CutsFinite` (`matchesAny`, `e0ZeroLF`) and `Raw139NormalizedE0OneRFConditional` (`remainingTables_cover_from_filter`). Fixed in commit `cc04bebb57b7bc07df3f8303c9655c732b5ce3c0`.
+- `Raw139NormalizedCertified20Finite` needed those namespaces opened as well; fixed in commit `8cf3c566e5178aca63e0c6330e63fb45c03c2502`.
+
+Do not treat the previous 19/48 or prospective 20/47 native chain as source-accepted until the whole dependency closure passes without `sorryAx`. The 18Finite component itself now prints only standard Lean axioms after its imports were repaired.
+
+Fresh validation:
+- e0-counts run `46237239386` is queued with source SHA `418dbe874fbebdb65ad902973e4861cb2f5f0dd9`; it includes the 20Finite/20Native targets.
+- Child-14-only recovery run `46236855878` is now in progress on Ubuntu 22.04. If successful, use its run ID as `root13_child14_run_id` in the parent-only composition dispatch described above.
