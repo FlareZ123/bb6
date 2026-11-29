@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream"]
+        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -101,10 +101,14 @@ jobs:
             test -f im-results/agent19-raw40-cut/prepare_a1lc_0lc.py
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean) ;;
+              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "raw40-a0rc-parent" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40A0RC.lean"
+            test -f im-results/agent19-raw40-cut/prepare_a0rc.py
+            test -f im-results/agent19-raw40-cut/a0rc-specs.json
           elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent19-raw40-cut/Raw40A1LCBase.lean|im-results/agent19-raw40-cut/Raw40A1LC.lean|im-results/agent19-raw40-cut/Raw40A1LC1RAExact.lean|im-results/agent42-raw40-crossing-splice/Raw40SevenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyCount.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean) ;;
@@ -210,7 +214,7 @@ jobs:
           test -f "$PROOF_ROOT"
           sha256sum "$CERT_ROOT"
       - name: Generate source-pinned three/four-hole coverage modules
-        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' }}
+        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-a0rc-parent' }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
@@ -293,6 +297,17 @@ jobs:
           python im-results/agent19-raw40-cut/prepare_a0la.py "$RAW40_CHILD"
           test -f "$PROOF_ROOT"
           sha256sum "$PROOF_ROOT"
+      - name: Regenerate all Raw40 A0RC child sources from frozen banks
+        if: ${{ inputs.preparation_profile == 'raw40-a0rc-parent' }}
+        run: |
+          set -euo pipefail
+          cd im-results/agent19-raw40-cut
+          for child in 0LA 0LB 0LE 0RB 0RD 0RE 1LA 1LB 1LC 1LE 1RB 1RD 1RE; do
+            python3 prepare_a0rc.py "$child"
+            test -s "a0rc/$child/shards/Raw40C0RC${child}All.lean"
+          done
+          test -s Raw40A0RC.lean
+          sha256sum Raw40A0RC.lean
       - name: Regenerate source-pinned Raw40 historical exact child
         if: ${{ inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' }}
         env:
@@ -353,11 +368,19 @@ jobs:
             */Raw40A0LEE00RFExact.lean) python3 prepare_e0rf_recipe.py; python3 prepare_e0_child.py 0LE 0RF ;;
             */Raw40A0LEE01REExact.lean) python3 prepare_e0re_recipe.py; python3 prepare_e0_child.py 0LE 1RE ;;
             */Raw40A0LEE01RBExact.lean) python3 prepare_e01rb_recipe.py; python3 prepare_e0_child.py 0LE 1RB ;;
-            */Raw40E0Four.lean|*/Raw40TenFamilyE0Refinement.lean)
+            */Raw40E0Four.lean)
               python3 prepare_a1le_e0.py
               python3 prepare_e0_child.py 0LE 0RE
               python3 prepare_e0_child.py 1LE 0RB
               python3 prepare_e0_child.py 1LE 0RC
+              ;;
+            */Raw40E0Five.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
+              python3 prepare_a1le_e0.py
+              python3 prepare_e0_child.py 0LE 0RE
+              python3 prepare_e0_child.py 1LE 0RB
+              python3 prepare_e0_child.py 1LE 0RC
+              python3 prepare_e0re_recipe.py
+              python3 prepare_e0_child.py 0LE 1RE
               ;;
             *) exit 1 ;;
           esac

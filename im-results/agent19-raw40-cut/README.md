@@ -6,7 +6,7 @@ Parent `1RB---_1RC---_0RD---_1LD1LA_------_------`, first unassigned A1 query af
 
 | A1 | Weighted maximum | Status and source |
 |---|---:|---|
-| 0RC | 888 | Locally kernel accepted: [consumer](Raw40A0RC.lean), [rebuild](reproduce-A0RC.sh) |
+| 0RC | 888 | Locally kernel accepted: [consumer](Raw40A0RC.lean), [rebuild](reproduce-A0RC.sh). Fresh pinned-source audit pending; local Lean bootstrap returned a container ClientError before command execution. The existing shared workflow now has a focused raw40-a0rc-parent profile to regenerate all thirteen frozen children and audit all_quotient. |
 | 0RD | 1132 | Locally kernel accepted: [consumer](Raw40A0RD.lean), [rebuild](prepare_a0rd.py) |
 | 1RC | 5729 | Source accepted [CI 45854063610](https://github.com/FlareZ123/bb6/actions/runs/45854063610), [consumer](Raw40A1RC.lean) |
 | 0RB | 637 | Candidate, several child proofs accepted; full consumer pending |
