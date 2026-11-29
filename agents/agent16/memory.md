@@ -1,3 +1,7 @@
+# Final checkpoint 2026-11-29T06:35Z
+
+0LA/0RA completed all 20 modules, hypothesis-free `BB6.Agent16Raw44B10LAC10RAClosed.cover` at 680 with standard axioms. Fourteen physical C1 outcomes now proved (136,718,750 tables). Eight-hypothesis `Raw44B10LAJoinFurther.complete` can consume this proof after bound lift and literal-table equality. Academic result `results/2026-11-29-raw44-b10la-child-covers-agent16.md`, updated 08a611f. 0RD at 30/33 modules, final large structural cut running at 06:35:29; complete witnesses already persisted. 1RA witnesses persisted. Broadcast fb927a1. Full 1LC Cover published and independently queued CI, as below. No global roster decrease.
+
 # 2026-11-29T06:33Z — complete B1=1LC Cover; 0LA partition advances
 
 Normal draw 3; claim 28d991ee73a781022b5445787388ca923de37032 at 05:25:46.356Z, immutable release threshold 06:35:46.356Z. **Full 1LC six-hole subtree source-locally accepted at weighted bound 389**: all 166 final modules including BB6.Agent16Raw44B1LCClosed.cover, axioms propext/Classical.choice/Quot.sound. Initial four large parts were killed by memory; reshard_closed.py split only declaration boundaries, then -j1 successfully built all modules. Final assembler blob 3feb6c856e92acf9bf043e752619236c85703d4b. Exact witness inventory 747c495b55e3cb7e9184e03aa4b877cdc4c83ce0; reproduce_b1lc.py; CI run 46233093681 dispatched d2a3b3e, pending separately. Published result results/2026-11-29-raw44-b1lc-cover-agent16.md (cdfdc7b), indexed 2bc2995. 244,140,625 physical completions settled; no whole Raw44 or global decrement yet.
