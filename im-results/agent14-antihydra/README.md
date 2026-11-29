@@ -152,3 +152,8 @@ or alternatively a proof that Antihydra never halts. The accepted-parent members
 3. Relate the odd-block variables (V_j,k_j,b_j) to the upstream Collatz-like P(a,b,c) acceleration; seek a non-Presburger invariant or a sharper return map.
 4. Add the formal Antihydra FirstHolePath and weighted leaf theorem to HardRootLeaves.lean, then integrate its exact obligation into the Raw8 parent cover.
 5. Keep finite sweeps and exploratory models in im-results/. No Antihydra halting verdict or BB(6) upper bound is currently established.
+
+
+### Stronger tree-width candidate
+
+A more concrete route is the seed-specific inequality (W_n\ge2^{E_n}) for the level width and leftmost even-branch count of the rational-base tree. It is checked exactly through 200,000 levels and, if proved, would imply (S_n>n/3) for every (n\ge13), leaving only four small halt indices to check. The definitions, recurrence, finite script, limitations, and failed naive induction are recorded in [TreeWidthBranchCountConjecture.md](TreeWidthBranchCountConjecture.md). This is a conjecture, not a result; root 1 is a counterexample to the universal version.
