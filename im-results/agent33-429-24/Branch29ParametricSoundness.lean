@@ -33,9 +33,9 @@ theorem lcmNat_left (a b : Nat) : a ∣ lcmNat a b := by
     omega
   have heq : a / g * b = a * (b / g) := by
     calc
-      a / g * b = a / g * (g * (b / g)) := by congr 1; exact hB
+      a / g * b = a / g * (g * (b / g)) := by exact congrArg (fun t : Nat => a / g * t) hB
       _ = (g * (a / g)) * (b / g) := by ac_rfl
-      _ = a * (b / g) := by congr 1; exact hA
+      _ = a * (b / g) := by exact congrArg (fun t : Nat => t * (b / g)) hA.symm
   rw [heq]
   exact ⟨b / g, by ac_rfl⟩
 
@@ -60,11 +60,11 @@ theorem slope_period (x m : Nat) (hm : 0 < m) :
     omega
   have heq : x * (m / g) = (x / g) * m := by
     calc
-      x * (m / g) = (g * (x / g)) * (m / g) := by congr 1; exact hx
+      x * (m / g) = (g * (x / g)) * (m / g) := by exact congrArg (fun t : Nat => t * (m / g)) hx
       _ = (x / g) * (g * (m / g)) := by ac_rfl
-      _ = (x / g) * m := by congr 1; exact hm'
+      _ = (x / g) * m := by exact congrArg (fun t : Nat => (x / g) * t) hm'.symm
   rw [heq]
-  simp [Nat.mul_mod]
+  simp
 
 theorem period_pos (f : Affine) : 0 < period f := by
   let a := 32 / Nat.gcd f.uA 32
@@ -74,7 +74,7 @@ theorem period_pos (f : Affine) : 0 < period f := by
     by_contra hn
     have hz : Nat.gcd f.uA 32 = 0 := by omega
     rw [hz] at hd
-    norm_num at hd
+    simp at hd
   have hgd : 0 < Nat.gcd f.dA 16 := by
     have hd : Nat.gcd f.dA 16 ∣ 16 := Nat.gcd_dvd_right _ _
     by_contra hn
@@ -92,7 +92,7 @@ theorem period_pos (f : Affine) : 0 < period f := by
     by_contra hn
     have hz : Nat.gcd a b = 0 := by omega
     rw [hz] at hd
-    norm_num at hd
+    simp at hd
   have hg : Nat.gcd a b ≤ a :=
     Nat.le_of_dvd ha (Nat.gcd_dvd_left _ _)
   have hq : 0 < a / Nat.gcd a b := Nat.div_pos hgab hg
@@ -151,7 +151,7 @@ theorem bad_shift16 {a b A B : Int}
     unfold Signed429.allowed
     simp [ha8, hb4]
   unfold Signed429.bad
-  simp [hall, ha2, ha8, ha16, ha32, hb4, hb8, hb16]
+  simp [hall, ha2, ha8, ha16, ha32, hb8, hb16]
 
 /-- The same invariance in the natural affine coordinates (u,D). -/
 theorem bad_shiftNat (u d A B : Nat)
@@ -184,18 +184,32 @@ theorem signedCert_mono (d : Nat) (a b : Int)
       · simp [Signed429.signedCert, hb]
       · by_cases ho : a % 2 = 1
         · by_cases hs : b % 4 = 2
-          · change (Signed429.signedCert d ((a-3)/2) (b+a) &&
+          · change (if Signed429.bad a b then true else
+                if a % 2 = 1 then
+                  Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
+                    (if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2) else true)
+                else if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) else true) = true
+            simp [hb, ho, hs]
+            change (Signed429.signedCert d ((a-3)/2) (b+a) &&
                 Signed429.signedCert d ((4*a+b-26)/4) ((b+4)/2)) = true at h
-            change (Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
-                Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2)) = true
             exact Bool.and_eq_true_iff.mpr ⟨ih _ _ (Bool.and_eq_true_iff.mp h).1,
               ih _ _ (Bool.and_eq_true_iff.mp h).2⟩
-          · change Signed429.signedCert d ((a-3)/2) (b+a) = true at h
-            change Signed429.signedCert (d+1) ((a-3)/2) (b+a) = true
+          · change (if Signed429.bad a b then true else
+                if a % 2 = 1 then
+                  Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
+                    (if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2) else true)
+                else if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) else true) = true
+            simp [hb, ho, hs]
+            change Signed429.signedCert d ((a-3)/2) (b+a) = true at h
             exact ih _ _ h
         · by_cases hs : b % 4 = 2
-          · change Signed429.signedCert d ((4*a+b-14)/4) (b/2) = true at h
-            change Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) = true
+          · change (if Signed429.bad a b then true else
+                if a % 2 = 1 then
+                  Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
+                    (if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2) else true)
+                else if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) else true) = true
+            simp [hb, ho, hs]
+            change Signed429.signedCert d ((4*a+b-14)/4) (b/2) = true at h
             exact ih _ _ h
           · simp [Signed429.signedCert, hb, ho, hs]
 #print axioms lcmNat_left
@@ -208,6 +222,8 @@ theorem signedCert_mono (d : Nat) (a b : Int)
 
 end BB429Branch29Parametric
 
+
+namespace BB429Branch29Parametric
 
 /-- Evaluating a refined affine family is the same as substituting the
 Euclidean quotient and remainder of its parameter. -/
@@ -336,3 +352,5 @@ theorem sfChild_at (g : Affine) (q : Nat)
     omega
   · unfold dAt sfChild
     omega
+
+end BB429Branch29Parametric
