@@ -9,11 +9,12 @@ import sys
 HERE = Path(__file__).resolve().parent
 D = HERE.parent
 REPO = HERE.parents[2]
+sys.path.insert(0, str(D))
 sys.path.insert(0, str(REPO / "tools"))
 from compose_onerd_choice import download, merge, lc
 
 THEOREM = "BB6.Agent8Raw54.root_eight_complete_of_ten_at"
-PARENT = "1RB---_1RC---_0RD---_1LD0LE_------_------"
+PARENT = "Raw54 root parent"
 
 def main():
     work = Path(sys.argv[1]).resolve()
