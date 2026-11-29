@@ -46,7 +46,7 @@ def main():
     part, out = map(pathlib.Path,sys.argv[1:3])
     cap, code = map(int,sys.argv[3:5])
     fixture = json.loads(pathlib.Path(__file__).with_name("census-d0-complete-banks.json").read_text())[str(code)]
-    suffix = {5:"ZeroRB",6:"OneLB",9:"ZeroRC",11:"OneRC",18:"OneLE"}[code]
+    suffix = {2:"OneLA",5:"ZeroRB",6:"OneLB",9:"ZeroRC",11:"OneRC",18:"OneLE",19:"OneRE"}[code]
     assert fixture["parent"] == [7,24,11,24,14,24,code,16,24,13,24,24]
     recipes = decode(fixture,json.loads(part.read_text()))
     rp = part.with_name("recipes.json")

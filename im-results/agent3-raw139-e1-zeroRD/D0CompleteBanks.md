@@ -15,4 +15,13 @@ The proposed [five-residual join](Raw139E1ZeroRDD0Five.lean) consumes exactly th
 
 The existing manual dispatcher mode `e1_parent_five` authenticates the fourteen producer ZIPs, original theorem claims, exact Lean binary and module identities, then compiles the join and audits the transitive axioms. It discards duplicate extraction space after merging each bank. See [consumer](consume-e1-d0-banks.py).
 
-The complete recipe fixture `census-d0-complete-banks.json` and [decoder](emit-d0-complete.py) preserve the original candidate partitions for codes 5, 6, 9, 11, 18. Code 1 has its separate fixture and decoder; see [D0ZeroRA](D0ZeroRA.md). The independent original replay and source checkers, not candidate recipe bytes, establish each accepted Cover.
+## New complete candidate banks for two of the remaining codes
+
+| Code | Cutoff | Splits | Cycle | Last | FAR | Additional | Candidate bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 (OneLA) | 140 | 29453 | 505354 | 151230 | 15656 | 5180 | 13621 |
+| 19 (OneRE) | 180 | 11393 | 200195 | 53541 | 6698 | 1606 | 2188 |
+
+Both complete independent candidate banks match the original C++ replay's exact count vector and ordered open list (replay blob `6246cc5516f3e90e5f04e0e00c5bb2b71416f36b`). Code 2 has 5014 block recipes and 166 last-hole queries; the largest is index 813 at 13615 primitive steps. Code 19 has 1561 block recipes, 41 last-hole queries, and four translated cycles. Some recipes require context parameters outside the original QUICK list; these are stored losslessly as exception recipes and are still passed through the same source checker. Both banks are **untrusted pending source compilation**. The existing manual `agent3-onelb-compose.yml` accepts child_code E1D0OneLA or E1D0OneRE, with exact source_sha. Codes 3, 4, 20 remain unresolved (one hard leaf each after the expanded discovery).
+
+The complete recipe fixture `census-d0-complete-banks.json` and [decoder](emit-d0-complete.py) preserve the original candidate partitions for codes 2, 5, 6, 9, 11, 18, 19. Code 1 has its separate fixture and decoder; see [D0ZeroRA](D0ZeroRA.md). The independent original replay and source checkers, not candidate recipe bytes, establish each accepted Cover.
