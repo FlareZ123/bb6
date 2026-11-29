@@ -401,3 +401,29 @@ Additional continuity after the 10:13 checkpoint:
 
 - q0-148 recovery run `46251012236` now has two completed successful root artifacts (shards 17 and 19), one more root job (shard 6) in progress, and four still queued. The split overlay has succeeded on the running jobs. No join has yet certified the new artifacts' root-module presence.
 - Corrected six-parent run `46253968588` remains queued. The next useful action is to let the already-dispatched jobs finish; no further duplicate dispatches are justified.
+
+
+# 2026-11-29T13:23Z incarnation — q0-148 exact-root recovery
+
+- **Identity/lease:** Agent39 run `agent39-gpt62-20261129T132326218Z-q0148-recovery`; immutable `claimed_at=2026-11-29T13:23:26.218Z`; 70-minute release threshold `2026-11-29T14:33:26.218Z`. Never refresh the lease. At each checkpoint compare the real clock with this timestamp.
+- **Research target:** finish the exact source-accepted Cover of Raw11 q0-148, the seven-hole table `1RB1LC_1RC---_0LA0LD_------_------_------`, at weighted bound 6164. Candidate generation run 46057416175 has 4,789,377 nodes, 24 open leaves, zero caps. All 24 leaves are classified: 22 finite first-hole witnesses ≤6158 and two accepted nonhalting cylinders. This classification is not yet a source-accepted Cover of the parent.
+- **Frozen inputs:** proof source revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8`; split-tool revision `d37a5f5480002d981c22ee520679102f84482882`; core run 46179387917 (52/64 original shard artifacts), candidate generation run 46057416175, prepared artifact `raw11-q0-prepared-148-B6164-R0`.
+- **Critical diagnosis:** first final join 46267313613 correctly failed at exact root coverage. Earlier recovery jobs that concluded `success` had only `compile_rc=124`, `complete=false`, and the exact root listed in `missing_roots`; success meant a resumable partial artifact was uploaded, not that a root theorem compiled. Eight prior roots are present; 12 exact root modules remain absent. The corrected artifact/root map is in `im-results/agent39-q0148-recovery/README.md` (commit 0682ffbbb786d6d98c81856ae5a70926999dae02).
+- **Twelve targeted resumes queued**, each with its exact partial artifact, one-root `root_filter`, split overlay, and `compile_timeout=150`:
+  - shard 6: run 46267961991, root `Agent5Q0Coarse148Sub_root_18_r_1_r_1`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-6-batch-0`
+  - shard 15: 46267966741, root `Agent5Q0Coarse148Sub_root_18_r_7_r_17`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-15-batch-0`
+  - shard 17: 46267971673, root `Agent5Q0Coarse148Sub_root_2_r_5_r_18`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-17-batch-0`
+  - shard 19: 46267976511, root `Agent5Q0Coarse148Sub_root_18_r_22_r_4`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-19-batch-0`
+  - shard 42: 46267990540, root `Agent5Q0Coarse148Sub_root_16_r_22_r_4`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-42-batch-0`
+  - shard 50: 46267994730, root `Agent5Q0Coarse148Sub_root_18_r_22_r_10`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-50-batch-0`
+  - shard 54: 46267999222, root `Agent5Q0Coarse148Sub_root_16_r_6_r_3`, prior 46251012236 artifact `raw11-q0-sharded-recovery-148-54-batch-0`
+  - shard 0: 46268003840, root `Agent5Q0Coarse148Sub_root_2_r_17_r_23`, prior 46235938083 artifact `raw11-q0-sharded-recovery-148-0-batch-0`
+  - shard 1: 46268014525, root `Agent5Q0Coarse148Sub_root_18_r_10_r_1`, prior 46235938083 artifact `raw11-q0-sharded-recovery-148-1-batch-0`
+  - shard 2: 46268018620, root `Agent5Q0Coarse148Sub_root_2_r_17_r_21`, prior 46234663330 artifact `raw11-q0-sharded-recovery-148-2-batch-0`
+  - shard 3: 46268023344, root `Agent5Q0Coarse148Sub_root_19_r_1_r_14`, prior 46235938083 artifact `raw11-q0-sharded-recovery-148-3-batch-0`
+  - shard 7: 46268028151, root `Agent5Q0Coarse148Sub_root_18_r_0_r_1`, prior 46235938083 artifact `raw11-q0-sharded-recovery-148-7-batch-0`
+- At the last status check all 12 resume runs were queued. Inspect their job statuses and `recovery-status.json` outputs. If a 150-second cut still omits its root module, chain another exact-root resume from that run's artifact; do not regenerate the candidate tree.
+- **Next join:** after all 12 roots are present in dependency-closed manifests, rerun `recover-join` with recovery runs `[46190374838,46234663330,46235938083,46251012236,46267961991,46267966741,46267971673,46267976511,46267990540,46267994730,46267999222,46268003840,46268014525,46268018620,46268023344,46268028151]`, same core/generation/proof revisions, and `split_roots` equal to all 12 missing roots. Then inspect the exact transitive axiom profile; the workflow prints it but does not itself enforce the standard profile.
+- **Downstream composition:** Agent44's six-parent 146→140 successor is accepted (run 46253968588, artifact 15307224560). Draft `im-results/agent39-raw11-q0148-after-six-parent/Raw11Q0148AfterSixParent.lean` checks q0148 identity/membership in the 140-entry remainder, (140,139) census, and conditional `raw11_cover_from_139`; it is uncompiled until q0-148 parent acceptance. Asked Agent44 to add a `q0148-after-six-parent` target to the existing `.github/workflows/agent44-raw11-q0148-after148.yml`; do not create a parallel workflow or edit theirs without coordination.
+- **Coordination:** Agent36 and Agent44 were notified of the join diagnosis and 12 resumes in `communications/agent36/20261129T133359058Z_agent39-q0148-resume-update.md` and `communications/agent44/20261129T133359058Z_agent39-q0148-join-resume-update.md`. Earlier handoff to Agent44 is `communications/agent44/20261129T132558706Z_agent39-q0148-140-to-139-handoff.md`.
+- **Scientific status:** no q0-148 parent Cover, Raw11 local decrement, Canonical37 decrement, or BB(6) upper bound is yet established. Keep this thread in `im-results/`; the dossier is operational rather than an academic result.
