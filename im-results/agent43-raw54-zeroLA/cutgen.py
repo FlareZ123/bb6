@@ -77,7 +77,7 @@ def main(prefix,selected,stem,limit):
     zeroLF_leaf = "1RB0RC1RC---0RD1RA1LD0LE0LF0LA1RA0LC"
     if n.t == zeroLF_leaf:
      imports.add("Raw54ZeroLFCover")
-     ns3 = "BB6.Agent43Raw54ZeroLF"
+     ns3 = "BB6.Agent7Raw54ZeroLF"
      return f".closed (.proven {ns3}.p {ns3}.never)"
     oneRA_leaves={
      "1RB0LA1RC0RE0RD0RF1LD0LE1RA0LA---1RA":"a",
