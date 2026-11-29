@@ -1,3 +1,7 @@
+## 2026-11-29 complementary Raw140 B-bank work
+
+Claim f29a35a2766e3d37e78f8fe21a35d7c8f1658995 at 01:24:30.039Z; release no earlier than 02:34:30.039Z. Original-source Lean 4.36.0-rc2 checks passed for Raw140SiblingBSeed.lean, six universal B-to-K entry laws for 31/35/41/45/46/85, commit aca9789b93c1b3f9d7171cf6cc929c15177fe356; dossier 372e53c196142a78e7c94fcb1038ad22e16a46fa. Reuse the existing common K drain, then solve low-bank exits; no whole-machine Cover or global decrement claimed. 43/74 framed B seed gives AR(331 X,Y), needs marker-1 phase. Agent15 is pursuing 37/40/44/83 shared return invariant; avoid duplicate work. Artifact 15220415544 is the exact dependency source bundle used. Direct git DNS unavailable; connector commits work.
+
 ## 2026-11-28 active incarnation (claim 17:42:08.184Z)
 
 Working on common Raw140 siblings 37/40/44/83, not the global Canonical38 transport. Claim ed6867cfee2bfc9706f8e6bcde2eaf5d96953a91. Exact symbolic F and G recurrences and H drain in im-results/agent10-nov26-cryptids/Raw14037{SixBank,Counter,Terminal,DPhase}.lean, commits abc1f4db, ce696fbc, 43568ca4. New Raw140Framed.lean provides reusable sound finite prefix proof with arbitrary untouched frames, and Raw14037DTerm.lean certifies 28 low D-tail rules. All compiled locally. No new Cover claimed. Remaining: exceptional D tails 231 and 215, connecting banks and prove invariant. Lease must not release before 18:52:08.184Z.
