@@ -127,6 +127,8 @@ jobs:
                       dst.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copy2(src, dst)
           PY
+          cp im-results/agent23-raw34-frontier/Raw34D1RDLive10.lean "$W/imports/Raw34D1RDLive10.lean"
+          cp im-results/agent23-raw34-frontier/Raw34D1RDLive9.lean "$W/imports/Raw34D1RDLive9.lean"
           cp im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean "$W/imports/Raw34D1RDC1LB.lean"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDC1LB.cover \
@@ -137,11 +139,11 @@ jobs:
             --provenance-input im-results/agent23-raw34-frontier/select-whole-slices.mjs \
             "$W/imports/Raw34D1RDC1LB.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
-          grep -F "'BB6.Agent23Raw34D1RDC1LB.cover'" "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDLive9.cover_from_live9'" "$W/closure.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a23-c1lb-parent
+          name: a23-c1lb-live9
           path: /tmp/a23-c1lb-parent/
           if-no-files-found: warn
           compression-level: 1
