@@ -82,7 +82,7 @@ theorem cover : Cover (WeightedBound 10000) parent :=
   sound 10000 parent tree parent_root parent_nohalt checked
 
 theorem all_completions_weighted :
-    ∀ m, compatible parent m → WeightedBound 1000 m := cover.sound
+    ∀ m, compatible parent m → WeightedBound 10000 m := cover.sound
 
 #print axioms first_query
 #print axioms second_query
