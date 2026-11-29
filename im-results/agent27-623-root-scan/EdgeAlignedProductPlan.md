@@ -54,8 +54,28 @@ The 84 source transition indices are: 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44
 These are scattered, not a finite initial prefix. The next product must retain their 41-state rejection state and 211-state residual subset, rather than assuming eventual universal synchronization.
 
 
-## 7. Exact-seed replay on the correction-only 84 cases is the immediate next check
+## 7. Exact-seed replay on the correction-only windows is complete
 
-Agent 12 confirms the 84 rank>1 suffixes are universal-set failures, not automatically authentic-carry failures: after the reset output label identifies one seed ID, the exact suffix path is a single deterministic 66-state trajectory. The B1/B2 SCCs are components of the universal image subset; they are not authentic-carry obstructions unless the exact seed trajectory enters the corresponding projection.
+[ExactSeedEdgeProduct.md](ExactSeedEdgeProduct.md) and [ExactSeedEdgeProduct.json](ExactSeedEdgeProduct.json) now join Agent 48's 9,968 source-faithful edge records to the 736-state reset-output DFA and the exact 66-state paired-carry closure. The product was reconstructed with BigInt arithmetic from the blank-root recurrence, and all low-boundary and low/high extension records match the edge data exactly.
 
-Therefore, before pursuing B1 left-strip residual bounds, rerun the 736-output-label -> exact 66-state seed -> suffix transition on the **correction-only B_corr=34 ell_S+122** windows at the 84 listed indices. Record the exact end state and active-branch projection for each. Preserve the 84 universal exceptions as audit metadata regardless of the exact-seed outcome. The conservative Agent 1 replay cannot answer this corrected-window question.
+Across all 9,968 correction-only target windows D34..D10001:
+
+- every window resets; first reset witnesses have length 3..12;
+- every reset label maps to one exact seed, and every exact suffix reaches one exact final paired-carry state;
+- the exact final state belongs to the universal image in every case;
+- the 84 universal rank>1 cases match the previously recorded 84 source indices exactly;
+- 21 of those 84 have singleton active-branch projection, while 63 still have multiple active-branch states.
+
+The rank histogram is 9,884 rank-one, 61 rank-two, 10 rank-three, 5 rank-four, 1 rank-five, 1 rank-seven, 3 rank-eight, and 3 rank-66. This corrects the earlier conservative 82-case diagnostic for the sharper correction-only buffer; do not substitute the two lists.
+
+## 8. Remaining product obstruction
+
+The exact product shows where the old phase/seed graph lost information:
+
+- edge phase + reset label: 8,890 distinct observed nodes, 914 branching nodes, maximum outdegree 6;
+- adding the exact final paired-carry state: 9,936 nodes, 32 branching nodes, maximum outdegree 2;
+- adding low-boundary outputs and low/high extension records: 9,968 nodes and no observed branching.
+
+The last graph is only a deterministic finite chain: all 9,968 product states are distinct, so it is not a closed finite-state invariant. Drain statistics modulo 9 also remove observed branching but produce 9,968 distinct states. The new data therefore resolves the authentic seed and narrows the missing transition information, but it does not establish future closure.
+
+Next, derive a root-history invariant or a smaller closed transition abstraction that controls the 63 windows with non-singleton active-branch projection. Preserve the exact seed and the active branch; do not promote universal rank>1 to an authentic-carry failure, and do not treat this finite replay as an all-time theorem.
