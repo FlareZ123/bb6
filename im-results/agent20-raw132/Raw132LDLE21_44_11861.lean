@@ -195,7 +195,7 @@ theorem wordRun (v : Variant) (w : Word) (L : List Bool) :
       merge v L (triple ++ rep triple n ++ encode w)
   | long n w ih =>
     refine ⟨stopCost v,?_⟩
-    simpa only [encode,next,z2,z4,z5,z10,ones4,List.append_assoc] using
+    simpa only [encode,next,z2,z4,z5,z10,ones4,List.append_assoc,List.cons_append] using
       stop v L (z5 ++ ones4 ++ rep triple n ++ encode w)
   | carry n w ih =>
     obtain ⟨k,hk⟩ := ih (rep block (n+1) ++ ones12 ++ L)
@@ -225,7 +225,7 @@ theorem macroRun (v : Variant) (n : Nat) (w : Word) :
   simp only [List.append_assoc] at h0 h1 hk h2 h3 h4
   have h := join0 (join0 (join0 (join0 (join0 h0 h1) hk) h2) h3) h4
   refine ⟨entryCost v + pushCost v*n + k + 15*n + 15 + 4,by omega,?_⟩
-  simpa only [config,rep,z6,z4,z2,List.nil_append,List.append_nil,List.append_assoc] using h
+  simpa only [config,rep,z6,z4,z2,List.nil_append,List.append_nil,List.append_assoc,List.cons_append] using h
 
 theorem first (v : Variant) :
     run0 (table v) (firstCost v) ⟨0,[],[]⟩ =
