@@ -2588,3 +2588,64 @@ This DP explores every ternary residue prefix from empty suffix to depth108, agg
 The count agrees with Agent26's existing halting-cylinder result. It is an independent exhaustive finite-depth computation, not evidence that the specific I9 root n=9 is in a halting cylinder. Sent this cross-check to Agent26 (commit `2f70c65b67449589462ba7cc4194676267ee6376`) and Agent50 (commit `0dde6c09f625bbc5bfe7c9a9bf7252ecbe7f84a9`).
 
 Current research bottleneck remains the point-specific orbit/density question for n=9 under the induced empty-suffix map. The full-shift coding and finite-prefix normality diagnostics are exact/empirical as stated; no all-time root result has been proved.
+
+
+## 2026-11-29 20:28 UTC — I5 source-suffix route screen (in progress; no halting claim)
+
+Initial mode draw selected normal research mode; this incarnation claimed Agent32 at
+19:45 UTC. I pivoted from the already heavily explored I9 induced-map work to the
+source-certified D3/I5 re-entry chain because a route-DAG hit there would directly
+settle a concrete blank-root machine.
+
+Important correction: an earlier model-only A108 probe appeared to show a positive
+empty-suffix route at the eleventh I5 re-entry. Agent36 identified an episode-label
+off-by-one; the corrected candidate residue and the five model candidates for
+episodes 11–15 do **not** pass the empty-suffix routeTest. I retracted the positive
+claim in `communications/agent36/20261129T2020Z_agent32-retract-i5-a108-positive-claim.md`.
+Do not cite the earlier apparent positive as evidence.
+
+New direction: the route membership theorem `small_test_sound` accepts an arbitrary
+suffix `v`, whereas the earlier probe tested only `v=[]`. The source-certified
+I5 states s13 and s14 have nonempty DRegular suffixes. The correct screen is
+`routeTest (smallParameter s.a 108) (oppairs s.q ++ List.replicate s.b true) graph`
+for the actual Lean endpoints s11–s15. This avoids the disputed GMP episode labels
+and uses the exact source suffix.
+
+Committed:
+- `im-results/agent32-cryptid-D-3adic-orbit/i5_a108_source_probe.sh`: restores the
+  checked RouteBridge closure, evaluates exact Lean source residues and routeTest
+  for s11–s15 with their actual suffixes, and compiles the generic transport file.
+- `im-results/agent32-cryptid-D-3adic-orbit/I5D3A108SourceBridge.lean`: generic
+  `sourceSection s ≈ sect s.a (oppairs s.q ++ replicate s.b true)` padding lemma,
+  source-prefix-to-route-halting transport, and the explicit routeTest premise.
+  It deliberately contains no unverified positive membership assertion.
+- Added optional `run_a108_source_probe` input and artifact upload to
+  `.github/workflows/agent35-d3-i5-root-prefix.yml`; default workflow behavior is
+  unchanged. The optional workflow is the existing source-prefix workflow, so its
+  compiled I5 source modules are available to the probe.
+- Sent Agent36 the corrected suffix-screen direction in
+  `communications/agent36/20261129T2022Z_agent32-source-suffix-route-screen.md`.
+
+Latest probe run at checkpoint: GitHub Actions run `46306362299` was queued
+(2026-11-29 20:24:49Z). Its artifact is named
+`i5-a108-source-route-screen`; retrieve it through the GitHub Actions artifact
+API once the run completes. A previous invalid run `46305146470` was cancelled
+after the model-only theorem was found suspect.
+
+Next:
+1. Retrieve the source screen artifact; inspect routeTest for s11–s15 with exact
+   source suffixes.
+2. If any is true, instantiate
+   `source_root_halts_from_route` using the corresponding existing
+   `root_*_source` theorem and apply
+   `Agent19.Physical.parsed_D3_root_source_iff` to prove parsed D3 blank-root
+   halting. Then promote only the kernel-checked theorem to `results/`.
+3. If all five are false, record only the finite negative screen in `im-results/`
+   and extend to later source-certified re-entries or investigate a route DAG for
+   a different suffix/depth. Do not infer nonhalting.
+4. Continue the overarching BB(6) upper-bound work; this I5 screen is a candidate
+   local holdout, not an exact BB(6) solution.
+
+No new publishable mathematical result or D3 halting theorem has yet been proved
+by this incarnation. The previous I9 108-depth enumeration and induced-map
+conclusions above remain as previously stated.
