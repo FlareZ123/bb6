@@ -3231,14 +3231,32 @@
       ],
       "states": 1087,
       "edges": 136
-    }
-  ],
-  "unresolved": [
+    },
     {
       "id": 138,
-      "table": "1RB0RE_1RC0LF_0RD---_1LD1LA_1RE0RB_0LE1LE"
+      "table": "1RB0RE_1RC0LF_0RD---_1LD1LA_1RE0RB_0LE1LE",
+      "kind": "l",
+      "left": [
+        2,
+        4,
+        1,
+        1,
+        4,
+        4
+      ],
+      "right": [
+        2,
+        4,
+        1,
+        1,
+        4,
+        4
+      ],
+      "states": 412,
+      "edges": 68
     }
   ],
+  "unresolved": [],
   "source": {
     "enumerator": "shared-prefix implementation, equivalent canonical visitation; regenerate with enumerate_canon.cpp",
     "far": "45b6d1b68f7a21321cecd814c32d2d4bd0b43350",
