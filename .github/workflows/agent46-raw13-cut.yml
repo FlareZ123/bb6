@@ -1,5 +1,5 @@
 name: Agent 46 canonical raw13 source cut
-run-name: "Agent 46 cut ${{ inputs.target }} parent=${{ inputs.parent }} branches=${{ inputs.branches }} source=${{ inputs.source_ref || github.sha }}"
+run-name: "Agent 46 cut ${{ inputs.target }} parent=${{ inputs.parent }} membership=${{ inputs.membership_root }} branches=${{ inputs.branches }} source=${{ inputs.source_ref || github.sha }}"
 on:
   workflow_dispatch:
     inputs:
@@ -26,6 +26,11 @@ on:
         type: string
         required: false
         default: ''
+      membership_root:
+        description: Root module to compile against the authenticated Canonical37 closure
+        type: choice
+        options: [raw15raw26, raw49]
+        default: raw15raw26
 permissions:
   actions: read
   contents: write
@@ -107,7 +112,7 @@ jobs:
             --provenance-input im-results/agent47-raw114-cut/long_sweep.py \
             --provenance-input im-results/agent47-raw114-cut/Raw114CompleteData.lean \
             --provenance-input .tmp/a46/canonical-generator-arguments.txt
-      - name: Download Canonical37 closure for Raw15/Raw26 membership
+      - name: Download Canonical37 closure for selected membership root
         if: inputs.target == 'multiParentMembership' && inputs.canonical37_run_id != ''
         uses: actions/download-artifact@v4
         with:
@@ -146,6 +151,7 @@ jobs:
           BRANCHES: ${{ inputs.branches }}
           PARENT: ${{ inputs.parent }}
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
+          MEMBERSHIP_ROOT: ${{ inputs.membership_root }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
@@ -208,7 +214,11 @@ jobs:
               raw134rf) ROOT="$OUT/generated/Raw134Rf.lean" ;;
             esac
           elif [ "$TARGET" = multiParentMembership ]; then
-            ROOT="im-results/agent1-multiparent-cut/Raw15Raw26Canonical38Membership.lean"
+            case "$MEMBERSHIP_ROOT" in
+              raw15raw26) ROOT="im-results/agent1-multiparent-cut/Raw15Raw26Canonical38Membership.lean" ;;
+              raw49) ROOT="im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean" ;;
+              *) echo "Unsupported membership root: $MEMBERSHIP_ROOT" >&2; exit 2 ;;
+            esac
           elif [ "$TARGET" = multiParentHardCycleSearch ]; then
             ROOT="im-results/agent46-multiparent/Raw19HardCycleSearch.lean"
           elif [ "$TARGET" = coupled5Hard ]; then
@@ -426,7 +436,7 @@ jobs:
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 "$ROOT" | tee /tmp/a46-raw13.log
           fi
           if grep -Eq 'sorryAx|native_decide' /tmp/a46-raw13.log; then exit 1; fi
-      - name: Preserve Raw15/Raw26 Canonical38 membership proof closure
+      - name: Preserve selected Canonical37 membership proof closure
         if: success() && inputs.target == 'multiParentMembership'
         uses: actions/upload-artifact@v4
         with:
@@ -492,9 +502,10 @@ jobs:
           TARGET: ${{ inputs.target }}
           BRANCHES: ${{ inputs.branches }}
           PARENT: ${{ inputs.parent }}
+          MEMBERSHIP_ROOT: ${{ inputs.membership_root }}
         run: |
           set -euo pipefail
-          printf 'target=%s\nparent=%s\nbranches=%s\nsource=%s\n' "$TARGET" "$PARENT" "$BRANCHES" "$(git rev-parse HEAD)" > /tmp/a46-raw13/proof-targets.txt
+          printf 'target=%s\nparent=%s\nmembership_root=%s\nbranches=%s\nsource=%s\n' "$TARGET" "$PARENT" "$MEMBERSHIP_ROOT" "$BRANCHES" "$(git rev-parse HEAD)" > /tmp/a46-raw13/proof-targets.txt
           lean --version >> /tmp/a46-raw13/proof-targets.txt
           cp /tmp/a46-raw13.log /tmp/a46-raw13/proof-audit.log
       - name: Audit exact multiParentCut root axiom dependencies
