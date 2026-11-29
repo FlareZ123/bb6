@@ -100,10 +100,10 @@ theorem bridge0_start_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} bridge0Summary.a [] []).l {start_left_target}
     rw [bridge0_start_left_padded]
-    exact word_symm (word_append_zeros {start_left_target} {start_left_pad})
+    simpa using word_symm (word_append_zeros {start_left_target} {start_left_pad})
   · change WordEq (cfg {WIDTH} bridge0Summary.a [] []).r {start_right}
     rw [bridge0_start_right_padded]
-    exact word_symm (word_append_zeros {start_right} {start_right_pad})
+    simpa using word_symm (word_append_zeros {start_right} {start_right_pad})
 
 theorem bridge0_end_left_padded :
     (cfg {WIDTH} bridge0Summary.b [] []).l =
@@ -119,10 +119,10 @@ theorem bridge0_end_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} bridge0Summary.b [] []).l {end_left_target}
     rw [bridge0_end_left_padded]
-    exact word_symm (word_append_zeros {end_left_target} {end_left_pad})
+    simpa using word_symm (word_append_zeros {end_left_target} {end_left_pad})
   · change WordEq (cfg {WIDTH} bridge0Summary.b [] []).r []
     rw [bridge0_end_right_padded]
-    exact word_symm (word_append_zeros [] {end_right_pad})
+    simpa using word_symm (word_append_zeros [] {end_right_pad})
 
 theorem bridge0_entry :
     EqExec (phase0_preEvent BB6.Agent50F344Finite.Phase0.finalBits)
