@@ -224,8 +224,7 @@ def main():
     selected=[4,13]
     if p.zeroLF_search is not None: selected.append(5)
     if p.zeroRF_search is not None:
-        selected.append(11)
-        selected.append(23)
+        selected.extend([11,23,12,16,17])
     selected_children=",".join(map(str,sorted(selected)))
     subprocess.run([sys.executable,str(generator),str(src),str(work),
        str(fixture_file),"300","10",selected_children],check=True)
@@ -243,8 +242,7 @@ def main():
     kids=["04","13"]
     if p.zeroLF_search is not None: kids.append("05")
     if p.zeroRF_search is not None:
-        kids.append("11")
-        kids.append("23")
+        kids.extend(["11","23","12","16","17"])
     for kid in sorted(kids):
         r=run_lean(work,"Raw36D110Kid"+kid)
         check_axioms(r,["BB6.Agent29Raw36D110.kid"+kid+"_bound"])
@@ -278,6 +276,10 @@ def main():
         names.append(("Raw36D110Live3AfterE0LE1LB0LF0RF1RF","BB6.Agent29Raw36D110Live3.",(
             "child23_identity","child23_cover","live4_from_live3",
             "parent_cover_from_live3","live3_count")))
+        names.append(("Raw36D110Live0AfterE0LE1LB0LF0RF1RF1LA1LE1LF","BB6.Agent29Raw36D110Live0.",(
+            "child12_identity","child12_cover","child16_identity","child16_cover",
+            "child17_identity","child17_cover","live3_from_live0",
+            "parent_cover_from_live0","live0_count")))
     profiles={}
     for name,ns,required in names:
         file=HERE/(name+".lean")
@@ -289,11 +291,14 @@ def main():
     include_zeroRF=p.zeroRF_search is not None
     include_oneRF=include_zeroRF
     oneRF_keys={t for t in keys if t[24:27]=="1RF"} if include_oneRF else set()
-    closed=["0LE","1LB"]+ (["0LF"] if include_zeroLF else []) + (["0RF"] if include_zeroRF else []) + (["1RF"] if include_oneRF else [])
+    oneLA_keys={t for t in keys if t[24:27]=="1LA"} if include_oneRF else set()
+    oneLE_keys={t for t in keys if t[24:27]=="1LE"} if include_oneRF else set()
+    oneLF_keys={t for t in keys if t[24:27]=="1LF"} if include_oneRF else set()
+    closed=["0LE","1LB"]+ (["0LF"] if include_zeroLF else []) + (["0RF"] if include_zeroRF else []) + (["1RF","1LA","1LE","1LF"] if include_oneRF else [])
     all_live=["0LF","0RF","1LA","1LB","1LE","1LF","1RF"]
     remaining=[x for x in all_live if x not in closed]
-    parent_theorem=("BB6.Agent29Raw36D110Live3.parent_cover_from_live3" if include_oneRF
-                    else "BB6.Agent29Raw36D110Live4.parent_cover_from_live4" if include_zeroRF
+    parent_theorem=("BB6.Agent29Raw36D110Live0.parent_cover_from_live0" if include_oneRF
+                    else "BB6.Agent29Raw36D110Live3.parent_cover_from_live3" if include_zeroRF
                     else "BB6.Agent29Raw36D110Live5.parent_cover_from_live5" if include_zeroLF
                     else "BB6.Agent29Raw36D110Live6.parent_cover_from_live6")
     receipt={
@@ -312,6 +317,9 @@ def main():
       "whole_E0_0LF_child_proof":("BB6.Agent29Raw36D110Live5.child05_cover" if include_zeroLF else None),
       "whole_E0_0RF_child_proof":("BB6.Agent29Raw36D110Live4.child11_cover" if include_zeroRF else None),
       "whole_E0_1RF_child_proof":("BB6.Agent29Raw36D110Live3.child23_cover" if include_oneRF else None),
+      "whole_E0_1LA_child_proof":("BB6.Agent29Raw36D110Live0.child12_cover" if include_oneRF else None),
+      "whole_E0_1LE_child_proof":("BB6.Agent29Raw36D110Live0.child16_cover" if include_oneRF else None),
+      "whole_E0_1LF_child_proof":("BB6.Agent29Raw36D110Live0.child17_cover" if include_oneRF else None),
       "parent_theorem":parent_theorem,
       "one_new_machine":LITERAL,"new_machine_certificate":["r",6,9,5,1318],
       "candidate_0LE":{"original_open":13,"far":12,"structured":1},
@@ -327,6 +335,9 @@ def main():
                         "halting_ordinary_steps":2634,
                         "halting_slot_index":3,
                         "certificates":zeroRF_results} if include_zeroRF else None),
+      "candidate_1LA":({"source_open_tables":len(oneLA_keys)} if include_oneRF else None),
+      "candidate_1LE":({"source_open_tables":len(oneLE_keys)} if include_oneRF else None),
+      "candidate_1LF":({"source_open_tables":len(oneLF_keys)} if include_oneRF else None),
       "candidate_1RF":({"source_open_tables":len(oneRF_keys),
                         "fused_literal":"1RB0LF_1RC0RB_0RD0RA_0LD0RE_1RF---_1LA0LF",
                         "theorem":"BB6.Agent28Macro.Raw36.never",
@@ -341,12 +352,12 @@ def main():
       "source_sha256":base.file_sha(HERE/(names[-1][0]+".lean")),
       "axioms":profiles,
     }
-    outname=("raw36-d110-e0le-1lb-0lf-0rf-1rf-accepted.json" if include_oneRF
+    outname=("raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json" if include_oneRF
              else "raw36-d110-e0le-1lb-0lf-0rf-accepted.json" if include_zeroRF
              else "raw36-d110-e0le-1lb-0lf-accepted.json" if include_zeroLF
              else "raw36-d110-e0le-and-1lb-accepted.json")
     (work/outname).write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
-    print("PASS: all "+str(len(child04)+len(keys13)+len(zeroLF_keys)+len(zeroRF_keys)+len(oneRF_keys))
+    print("PASS: all "+str(len(child04)+len(keys13)+len(zeroLF_keys)+len(zeroRF_keys)+len(oneRF_keys)+len(oneLA_keys)+len(oneLE_keys)+len(oneLF_keys))
           +" literal OPEN descendants in selected E0 branches Lean checked; "
           +str(len(closed))+" whole E0 children closed, "+str(len(remaining))
           +" conditional E0 Covers left",flush=True)
