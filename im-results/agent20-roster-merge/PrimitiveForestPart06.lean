@@ -12,7 +12,7 @@ open BB6.ProofRosterReduction
 def group245 : GroupReduction weightedP := identity weightedP ["1RB0LA_1RC---_1RD1RA_0RE1LC_1LF0RF_1LD0RC"]
 
 def group246 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LB---", "1RB0LE_1RC1RB_1RD0RA_1RE1LC_0LA0RF_1LE---"]
     ["1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LB---"]
     [
@@ -28,7 +28,7 @@ def group250 : GroupReduction weightedP := identity weightedP ["1RB1LA_1LA0RC_1R
 def group251 : GroupReduction weightedP := identity weightedP ["1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD"]
 
 def group252 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RB---", "1RB---_0RC1RA_1RD0RE_1LE0RF_0LF0LE_1RB0LC"]
     ["1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RB---"]
     [
@@ -40,7 +40,7 @@ def group253 : GroupReduction weightedP := identity weightedP ["1RB0LF_0RC1RD_0L
 def group254 : GroupReduction weightedP := identity weightedP ["1RB1RA_0LC0RF_1LD1LC_1RE1LB_---0RA_1RF0RD"]
 
 def group255 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD", "1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1RB---"]
     ["1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD"]
     [
@@ -54,7 +54,7 @@ def group257 : GroupReduction weightedP := identity weightedP ["1RB0LF_1LC1RC_0R
 def group258 : GroupReduction weightedP := identity weightedP ["1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD1RF"]
 
 def group259 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB---_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD", "1RB1RE_1LC1RF_1LA0LD_1LE1LE_0RA0LC_1RA---"]
     ["1RB---_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD"]
     [
@@ -62,7 +62,7 @@ def group259 : GroupReduction weightedP :=
     ] (by decide)
 
 def group260 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RB---", "1RB0LC_1LC1RF_1LE0LD_1LC0RE_1RD0RA_0RD---"]
     ["1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RB---"]
     [
@@ -78,7 +78,7 @@ def group263 : GroupReduction weightedP := identity weightedP ["1RB0RB_1LB0LC_1R
 def group264 : GroupReduction weightedP := identity weightedP ["1RB0RF_1LC0RD_1LA0LD_1LE0RA_0LB---_0LB1RB"]
 
 def group265 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD", "1RB0RB_0LC0RA_1LD1LD_0LE1LB_1LA1LF_1LD---", "1RB0RB_0LC0RA_1LD0RB_0LE1LB_1LA1LF_1LD---", "1RB---_0RC1RE_1RD1RA_1LE0LF_0RD0LD_0RA0LD", "1RB1LF_0RC1RE_1RD1RA_1LE0LE_0RA0LD_0RD---", "1RB---_0RC1RE_1RD1RA_1LE0LE_0RF0LD_1LE1RB", "1RB0RB_0LC0RA_1LE1RD_0LA---_0LF1LB_1LA1LC", "1RB1LC_0LA0RE_0LD1LB_1LE1LF_1RB0RB_1LC---", "1RB0RB_0LC0RA_1LE0RD_0LC---_0LF1LB_1LA1LC", "1RB---_0RC1RE_1RD1RA_1LE0LE_0RF0LD_1RB1RB", "1RB0LF_0RC1RE_1RD1RA_1LE0LE_0RA0LD_0RA---", "1RB1RB_0RC1RE_1RD1RF_1LE0LE_0RA0LD_1RB---", "1RB---_0RC1RE_1RD1RA_1LE0LE_0RF0LD_1RB0LE", "1RB0LE_0RC1RE_1RD1RF_1LE0LE_0RA0LD_1RB---", "1RB0RB_0LC0RA_1RB1LD_0LE1LB_1LA1LF_1LD---"]
     ["1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD", "1RB0RB_0LC0RA_1LD1LD_0LE1LB_1LA1LF_1LD---", "1RB0RB_0LC0RA_1LD0RB_0LE1LB_1LA1LF_1LD---", "1RB0RB_0LC0RA_1LE1RD_0LA---_0LF1LB_1LA1LC", "1RB1LC_0LA0RE_0LD1LB_1LE1LF_1RB0RB_1LC---", "1RB0RB_0LC0RA_1LE0RD_0LC---_0LF1LB_1LA1LC"]
     [
@@ -96,7 +96,7 @@ def group265 : GroupReduction weightedP :=
 def group266 : GroupReduction weightedP := identity weightedP ["1RB1RE_1LC0RA_1RD0LB_1LB1RC_1LF0RD_---0LE"]
 
 def group267 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB---_0RC1RA_1RD1RF_1LE0LF_1RB0LD_0RE0LC", "1RB0LD_0RC1RE_1RD1RF_1LA0LF_1RB---_0RA0LC"]
     ["1RB0LD_0RC1RE_1RD1RF_1LA0LF_1RB---_0RA0LC"]
     [
@@ -110,7 +110,7 @@ def group269 : GroupReduction weightedP := identity weightedP ["1RB1LE_0LC0LB_1R
 def group270 : GroupReduction weightedP := identity weightedP ["1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD"]
 
 def group271 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB1RF_1LC0LF_1RD0LB_0RA1RE_1RD---_0RC0LA", "1RB0RF_1LC0RA_0LE1LD_1LC---_1LA1LF_0LB0RE"]
     ["1RB0RF_1LC0RA_0LE1LD_1LC---_1LA1LF_0LB0RE"]
     [
@@ -124,7 +124,7 @@ def group274 : GroupReduction weightedP := identity weightedP ["1RB1LD_1RC1RE_0L
 def group275 : GroupReduction weightedP := identity weightedP ["1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC"]
 
 def group276 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD---", "1RB1RE_1RC0RF_1RD0RE_1LE1LC_1RA0LD_1RE---"]
     ["1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD---"]
     [
@@ -156,7 +156,7 @@ def group287 : GroupReduction weightedP := identity weightedP ["1RB0RC_1LC0RD_0L
 def group288 : GroupReduction weightedP := identity weightedP ["1RB0LE_0RC0RD_1LC0RB_0RE1RD_1LF1LE_0LA---"]
 
 def group289 : GroupReduction weightedP :=
-  byEdges weightedP
+  byEdgesChecked weightedP
     ["1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC---", "1RB1RF_1RC0RE_1LD0RB_1LB0LC_1RA0LD_0RC---"]
     ["1RB1RF_1RC0RE_1LD0RB_1LB0LC_1RA0LD_0RC---"]
     [
