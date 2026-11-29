@@ -120,7 +120,7 @@ The child (H) must also lie in the level-(K) entry band (4p-K-4\\le H\\le8p-K-6)
 2K+4\le2^{m_0+1}r_0\le2p+2K+2.
 ]
 
-These two parent types are exhaustive for (K\ge2): an even reset can raise the first-failure level by at most one, so an even reset that enters a new level (K) must come from (K-1); whereas an odd reset may enter any higher level.
+These two parent types are exhaustive for (K\ge2): an even reset can raise the first-failure level by at most one, so an even reset that enters a new level (K) must come from (K-1), while an odd reset may enter any higher level.
 
 ## Why this is useful
 
