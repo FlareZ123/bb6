@@ -63,6 +63,7 @@ theorem normalize (w a n : Nat) (s : Tail) :
   have h3 := flip s (revword (n+1) ++ U 5 k)
   have h4 := backward n k (r s) (suffix s)
   rw [tail_next] at h4
+  simp only [List.append_assoc] at h4
   have h5 : Reach base
       (boundary 3 false [] (U 4 (k+2) ++ (bword (n+1) ++ (word (trips (carry s)) ++ tailWord (rho s)))))
       (Raw14037BRight.B (w+a+13) (n+carry s) (rho s)) := by
