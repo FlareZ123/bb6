@@ -2747,5 +2747,46 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw133_0re_0rf": {
+    "table": "1RB---1RC---0RD---1LE---0RE0RF------",
+    "cut": 6,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 10,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 4000,
+    "certified": [
+      {
+        "table": "1RB0LA1RC---0RD1RC1LE1RA0RE0RF1LF0LA",
+        "module": "Raw133RunBlockBridge",
+        "source_table": "sourceRC",
+        "kind": "static",
+        "import_module": "Raw133RunBlockBridge",
+        "safe": "BB6Generated.Raw133RunBlockBridge.safeRC"
+      },
+      {
+        "table": "1RB0LA1RC---0RD1LE1LE1RA0RE0RF1LF0LA",
+        "module": "Raw133RunBlockBridge",
+        "source_table": "sourceLE",
+        "kind": "static",
+        "import_module": "Raw133RunBlockBridge",
+        "safe": "BB6Generated.Raw133RunBlockBridge.safeLE"
+      },
+      {
+        "table": "1RB0LA1RC---0RD0RA1LE1RA0RE0RF1LD1LF",
+        "module": "Raw133E0RE0RFFinite",
+        "kind": "static",
+        "import_module": "Raw133E0RE0RFFinite",
+        "safe": "BB6Generated.Raw133E0RE0RFFinite.safe"
+      }
+    ],
+    "generate_runblock": true,
+    "scan_depth_boundary": true,
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
