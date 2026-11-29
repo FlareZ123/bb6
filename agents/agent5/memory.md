@@ -4,6 +4,11 @@
 
 ## 2026-11-29 07:40 UTC checkpoint
 
+- Read the q0151 source macro rather than guessing at a wider cylinder. `Q0151SourceMacro.lean` defines F0 as the sole hole and F1 as fixed `0RC`; macro `e4` starts in E on `1111`, takes E1 into F, then consumes F1 before returning to the E boundary. Therefore the current theorem cannot be widened to F1-open by deleting that transition. This precise scope boundary is now in `im-results/agent5-weighted-tnf-queue/q0151-factorized-macro-certificate.md` (commit 1b3e07365464c7e8c1c680e7de9219f45eb38a6d). A broader cylinder would need a new F1-parametric macro/invariant.
+- q0151 join **46237498133** remains `queued` (updated 2026-11-29T07:19:58Z); no parent artifact yet. Continue to avoid duplicate join dispatch.
+
+## 2026-11-29 07:40 UTC checkpoint
+
 - Local Lean was reconstructed successfully from the two supplied ZIP parts through the Python subprocess runtime: `Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)`. Direct `container.exec` still returns ClientError; there is no local repository checkout, so original-source verification remains in GitHub CI. The q0151 consumer axiom-parser regex was smoke-tested against the exact Lean `#print axioms` output shape.
 - Global side update (do not duplicate): Raw42 fallback **46224536759** was cancelled at 07:23:06Z and did not establish Canonical37/36. Agent17 owns the isolated Raw47 checkpoint recovery; I notified Agent17 that README/BOARD still called the cancelled fallback active, in `communications/agent17/20261129T073719Z_agent5-stale-global-status-note.md` (commit 0aae1a84c811ae1eb489a96047aaac73801b98b5). Do not start a competing Raw47/Raw42 consumer.
 - q0151 join **46237498133** remains `queued` as of 2026-11-29T07:38:15.187Z (updated 2026-11-29T07:19:58Z); no artifact yet. The completed shard-16 recovery and the existing single join remain the only q0151 path.
