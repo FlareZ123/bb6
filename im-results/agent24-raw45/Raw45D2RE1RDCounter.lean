@@ -4,8 +4,8 @@ set_option maxHeartbeats 0
 namespace BB6.Agent24Raw45D2RE1RDCounter
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent24Raw45CounterPump
 
-/-- Four live one-hole residuals of B1=0RE, E1=1RD. -/
-inductive V where | rf | lc | rb | re
+/-- Six live one-hole residuals of B1=0RE, E1=1RD or 1RE. -/
+inductive V where | rf | lc | rb | re | lcre | rbre
 
 def table (v : V) : PartialMachine := fun s => match s with
   | (0,false) => some (some ⟨true,true,1⟩)
@@ -16,19 +16,20 @@ def table (v : V) : PartialMachine := fun s => match s with
   | (3,false) => some (some ⟨true,false,3⟩)
   | (3,true) => some (some ⟨true,true,1⟩)
   | (4,false) => some (some ⟨true,false,5⟩)
-  | (4,true) => some (some ⟨true,true,3⟩)
+  | (4,true) => some (some (match v with
+    | .lcre | .rbre => ⟨true,true,4⟩ | _ => ⟨true,true,3⟩))
   | (5,false) => some (some ⟨false,false,0⟩)
   | (5,true) => some (some (match v with
-    | .rf => ⟨false,true,5⟩ | .lc => ⟨true,false,2⟩
-    | .rb => ⟨true,true,1⟩ | .re => ⟨true,true,4⟩))
+    | .rf => ⟨false,true,5⟩ | .lc | .lcre => ⟨true,false,2⟩
+    | .rb | .rbre => ⟨true,true,1⟩ | .re => ⟨true,true,4⟩))
   | _ => none
 
 def Z : List Bool := [false,false]
 def I : List Bool := [true,false]
 def P : List Bool := [false,true]
 def shift : V → Nat | .re => 0 | _ => 2
-def marker : V → List Bool | .lc => [true,false] | _ => [true]
-def preCost : V → Nat | .rf => 13 | .lc => 13 | .rb => 11 | .re => 1
+def marker : V → List Bool | .lc | .lcre => [true,false] | _ => [true]
+def preCost : V → Nat | .rf => 13 | .lc => 13 | .rb | .rbre => 11 | .re => 1 | .lcre => 15
 def initial : V → Nat | .re => 2 | _ => 0
 /-- E scans the next bit; the n carry bits and shift fixed low bits lie to its left. -/
 def A (v : V) (n : Nat) (R : List Bool) : Z0 :=
@@ -54,17 +55,19 @@ private theorem erase (v : V) (n : Nat) (R : List Bool) :
   simpa only [List.nil_append] using
     sweepL (table v) 5 [] [] P Z 2 (packet v) (n+shift v) (marker v) R
 
+def putCost : V → Nat | .lcre => 6 | _ => 4
+
 private theorem put1 (v : V) (n : Nat) (R : List Bool) :
-    run0 (table v) 4 (A v n (I++R)) = some (A v (n+1) R) := by
-  have h : run0 (table v) 4 (A v n (I++R)) =
+    run0 (table v) (putCost v) (A v n (I++R)) = some (A v (n+1) R) := by
+  have h : run0 (table v) (putCost v) (A v n (I++R)) =
       some ⟨4,R.headD false :: false :: true :: (rep P (n+shift v)++marker v),R.tail⟩ := by
     cases v <;> rfl
   have e : n+1+shift v=n+shift v+1 := by omega
   simpa only [A,e,rep,P,List.append_assoc,List.cons_append,List.nil_append] using h
 
 private theorem putTop (v : V) (n : Nat) :
-    run0 (table v) 4 (A v n [true]) = some (A v (n+1) []) := by
-  have h : run0 (table v) 4 (A v n [true]) =
+    run0 (table v) (putCost v) (A v n [true]) = some (A v (n+1) []) := by
+  have h : run0 (table v) (putCost v) (A v n [true]) =
       some ⟨4,false :: false :: true :: (rep P (n+shift v)++marker v),[]⟩ := by
     cases v <;> rfl
   have e : n+1+shift v=n+shift v+1 := by omega
@@ -95,15 +98,15 @@ private theorem resetBlank (v : V) (n : Nat) :
   exact join0 (join0 h1 h2) h3
 
 def phase (v : V) (n : Nat) : Z0 := A v 0 (rep Z (n+initial v)++[true])
-def entryTime : V → Nat | .rf => 29 | .lc => 29 | .rb => 27 | .re => 17
-def epoch (v : V) (n : Nat) : Nat := cost (resetCost v) 4 (n+initial v)+4+resetCost v (n+initial v+1)
+def entryTime : V → Nat | .rf => 29 | .lc => 29 | .rb => 27 | .re => 17 | .lcre => 33 | .rbre => 27
+def epoch (v : V) (n : Nat) : Nat := cost (resetCost v) (putCost v) (n+initial v)+putCost v+resetCost v (n+initial v+1)
 
 theorem entry (v : V) : run0 (table v) (entryTime v) ⟨0,[],[]⟩ = some (phase v 0) := by
   cases v <;> rfl
 
 theorem growth (v : V) (n : Nat) :
     run0 (table v) (epoch v n) (phase v n) = some (phase v (n+1)) := by
-  have h1 := counter (table v) (A v) Z I (resetCost v) 4 (reset v) (put1 v) (n+initial v) [true]
+  have h1 := counter (table v) (A v) Z I (resetCost v) (putCost v) (reset v) (put1 v) (n+initial v) [true]
   have h2 := putTop v (n+initial v)
   have h3 := resetBlank v (n+initial v+1)
   have H := join0 (join0 h1 h2) h3
