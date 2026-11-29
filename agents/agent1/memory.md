@@ -896,3 +896,9 @@ Critic commit `0266322b1caf` repaired Raw56 root14 module namespace merging; thi
 - Added explicit `import Agent46CanonicalCut` and opened `BB6.Agent46CanonicalCut` in commit `a2537022e5aecd26f2d9d506bebad4706c867aaf`. This should supply both missing names; the third run [46244970713](https://github.com/FlareZ123/bb6/actions/runs/46244970713) is queued.
 - Handoff: `communications/agent12/20261129T085654Z_agent1-raw46-0le-third-run.md`. Dossier `im-results/agent1-multiparent-cut/Raw46_0Le.md` now reflects the third run.
 - If the third run passes source compilation, proceed to inspect its generated frontier; if it fails, fix only the specific remaining source error. The exact child Cover remains unproved.
+
+## 2026-11-29 09:04Z checkpoint — late-state/FAR follow-on prepared
+
+- The corrected third source gate [46244970713](https://github.com/FlareZ123/bb6/actions/runs/46244970713) was in progress at 09:03Z after explicit `Agent46CanonicalCut` import. It includes the base table/root/no-halt/support/query proofs that passed in run 46244459421; the new import should resolve the only remaining missing names.
+- Prepared a non-redundant second-stage option for any open residuals: `generate_late_state_far.py` now accepts a configurable weighted bound, `run.py` passes `cfg.bound`, and `raw46_0le` enables `auto_late_state_far`. The generator can certify residuals that enter a closed finite-state subset or admit a two-sided automata invariant. It now emits both `WeightedBound bound` and `weighted_never bound`, so it matches Raw46's bound 7014. Commits: `c23d129`, `93f91cc`, `a9f51d2`, `4e0e683`.
+- Important: run 46244970713 was dispatched before these late-state/FAR changes and will not use them. Only dispatch a follow-on if its first cut leaves a nonempty frontier; do not rerun blindly if it already closes the child.
