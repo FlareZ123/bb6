@@ -230,6 +230,124 @@ theorem scaled_band (m j d : Nat) (hm : 1≤m) (hj : j≤m)
   unfold inBand center
   omega
 
+
+/-- The complementary two-step block: a false-phase odd state, followed by
+    its even F successor, returns to a true-phase odd state. -/
+theorem two_step_false (u d : Nat) (hd : 6≤d) (he : d%2=0)
+    (hp : (u+1)%4 ≠ d%4) (hu : d+29≤u) :
+    run 2 (phase u d) = some (u-d-2,u+3*d+26) := by
+  have huodd : u%2=1 := by omega
+  have hstep1 : next (phase u d) =
+      some ((u-d-5)/2,2*u+2*d+24) := by
+    simp [next,phase]
+    omega
+  have hstep2 : next ((u-d-5)/2,2*u+2*d+24) =
+      some (u-d-2,u+3*d+26) := by
+    simp [next]
+    omega
+  rw [show 2=1+1 by omega,run_add]
+  simp [run,hstep1,hstep2]
+
+/-- When the one-F terminal burst overshoots the even reset boundary, one
+    further F step and the odd/even exits land exactly on section 11. -/
+theorem odd_burst_overrun_return (u d e : Nat)
+    (hd : 6≤d) (he : d%2=0) (hp : (u+1)%4=d%4)
+    (hu : d+19≤u)
+    (hover : 5*u+36≤9*d)
+    (heq : 2*e+17*d=13*u+101)
+    (heven : e%2=0) (hege : 4≤e)
+    (hreset : 35*d<23*u+187) :
+    run 6 (phase u d) = some (11,3*u+d+41) := by
+  let R := 3*u+d+29
+  let v := 2*(u+9-d)-3
+  let w := R-2*v
+  let ru := 2*v+3
+  let rw := w-2*v-3
+  let su := e+7
+  let sw := 2*rw-4
+  have hpair := two_step u d hd he hp hu
+  have hv : v+3=2*(u+9-d) := by
+    dsimp [v]
+    omega
+  have hvR : 2*v+w=R := by
+    dsimp [w]
+    omega
+  have hburst : run 1 (u+6-d,u+14+3*d)=some (v,w) := by
+    apply section_burst
+    · rw [hv,Nat.mul_comm]
+      congr 1
+      omega
+    · rw [hvR]
+      dsimp [R]
+      omega
+  have hru : ru=4*u+33-4*d := by
+    dsimp [ru,v]
+    omega
+  have hw : w=5*d-u-1 := by
+    dsimp [w,R,v]
+    omega
+  have hrw : rw=9*d-5*u-34 := by
+    dsimp [rw]
+    rw [hw,hru]
+    omega
+  have hrwOdd : rw%2=1 := by
+    rw [hrw]
+    omega
+  have hrw3 : 3≤rw := by
+    rw [hrw]
+    omega
+  have hstep1 : next (v,w)=some (ru,rw) := by
+    have hge : 2*v+3≤w := by
+      rw [hrw]
+      dsimp [ru]
+      omega
+    simp [next,hge,ru,rw]
+  have heq' : 2*e=2*ru-rw+1 := by
+    rw [hru,hrw]
+    omega
+  have hdiv : 2*(rw/2)=rw-1 := by omega
+  have hlow : ru-rw/2=e := by omega
+  have hfirst : rw<2*ru+3 := by
+    rw [hru,hrw]
+    omega
+  have hstep2 : next (ru,rw)=some (su,sw) := by
+    simp [next,hfirst,hrwOdd,hlow,heven,hege,hrw3,su,sw]
+  have hsw : sw=18*d-10*u-72 := by
+    dsimp [sw]
+    rw [hrw]
+    omega
+  have hsu2 : 2*su=13*u+115-17*d := by
+    dsimp [su]
+    omega
+  have hsEven : sw%2=0 := by
+    rw [hsw]
+    omega
+  have hsLess : sw<2*su := by
+    rw [hsw,hsu2]
+    omega
+  have hrank : 2*su+sw=3*u+d+43 := by
+    rw [hsu2,hsw]
+    omega
+  have hsMod : (2*su+sw)%4≠2 := by
+    rw [hrank]
+    omega
+  have hreset' : next (su,sw)=some (11,3*u+d+41) := by
+    rw [even_exit su sw hsEven hsLess]
+    simp [hsMod,hrank]
+    omega
+  have htail : run 4 (u+6-d,u+14+3*d)=some (11,3*u+d+41) := by
+    rw [show 4=1+3 by omega,run_add,hburst]
+    simp only [Option.bind_some]
+    rw [show 3=1+2 by omega,run_add,hstep1]
+    simp only [Option.bind_some]
+    rw [show 2=1+1 by omega,run_add,hstep2]
+    simp only [Option.bind_some,run,hreset']
+  rw [show 6=2+4 by omega,run_add,hpair]
+  simpa using htail
+
+#print axioms two_step_false
+#print axioms odd_burst_overrun_return
+
 #print axioms inBand_between
 #print axioms repeat_pump
 #print axioms scaled_band
