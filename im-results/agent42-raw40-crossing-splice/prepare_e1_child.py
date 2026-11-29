@@ -9,7 +9,7 @@ SHARED = ROOT.parent / 'agent19-raw40-cut'
 sys.path.insert(0, str(SHARED))
 sys.path.insert(0, str(ROOT.parent / 'agent32-raw59'))
 from compact_ngram import compact, compact_run, compact_lag
-from emit_rungram import emit
+from emit_rungram import emit, witness
 
 def prepare(family, child):
     assert family in ('0RE', '1RE') and re.fullmatch('[01][LR][A-F]', child)
@@ -50,6 +50,15 @@ def prepare(family, child):
             rec = compact_run(table, left, right)
         elif kind == 'l':
             rec = compact_lag(table, left, right)
+        elif kind == 'd':
+            assert len(left) % 2 == len(right) % 2 == 0
+            assert left[0] == right[0] == 0
+            assert all(0 <= x < len(left)//2 for x in left)
+            assert all(0 <= x < len(right)//2 for x in right)
+            es, ss = witness(table, left, right)
+            rec = dict(dfa=[left,right], states=len(ss),
+                       edges=sum(len(e) for side in es for e in side.values()))
+            assert (rec['states'],rec['edges']) == (v['states'],v['edges'])
         else:
             raise ValueError(kind)
         mod = stem + 'CompactM' + str(i)
