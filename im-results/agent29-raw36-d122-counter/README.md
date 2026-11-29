@@ -1,8 +1,8 @@
 # D122 counter certificates
 
-**Status (29 November 2026, 17:41 UTC): nine of the 57 exact residual keys have registered original-source proofs. The candidate/proof union leaves at most 48 of 4,868 OPEN keys. D122 and Raw36 remain open; parent source acceptance remains outstanding.**
+**Status (29 November 2026, 17:58 UTC): fifteen of the 57 exact residual keys have registered original-source proofs. The candidate/proof union leaves at most 42 of 4,868 OPEN keys. D122 and Raw36 remain open; parent source acceptance remains outstanding.**
 
-The D1=1RE parent is `1RB---_1RC---_0RD---_0LD1RE_------_------`. Its authenticated scout census (run 46122807180, artifact 15254597601, ZIP SHA256 dc9b58c67c17f8531d73a770748995a92e203f2710c5d0e1ce1f0e5f328563f4) contains 5,085,721 tree nodes and 4,868 OPEN literal tables. Recent transfer [run 46254164056](https://github.com/FlareZ123/bb6/actions/runs/46254164056), artifact 15308242061 (ZIP SHA256 a868b0b75d1fe58ab342c71560b30660ad05f0eb2bdb24a5e5b86aa086a9ef8b), finds 2,345 FAR and 2,336 structured candidates and leaves exactly 187 keys. These are candidate certificates, not a source-accepted parent Cover. The triangular counter is in that exact remaining.txt; the triple counter is already in the covered portion. Residual solver [run 46261632364](https://github.com/FlareZ123/bb6/actions/runs/46261632364), artifact 15310797834, ZIP SHA256 aabf312799e876fb425c88b869130d92ea2077af18d7eb81cf22965edb4b10dc, found 130 candidates (9 late-hole, 89 periodic-transfer, 20 adaptive-suffix, 12 opaque-pump); 57 keys remain. The job deliberately exited 1 because the remaining set is nonempty; artifact uploaded successfully. Six new source-certified counters are in those 57; five overlap its candidate bank. Including the three additional checked proofs below, the registered exact union leaves 48 keys; do not subtract overlapping proofs again. Candidate rows still require source acceptance.
+The D1=1RE parent is `1RB---_1RC---_0RD---_0LD1RE_------_------`. Its authenticated scout census (run 46122807180, artifact 15254597601, ZIP SHA256 dc9b58c67c17f8531d73a770748995a92e203f2710c5d0e1ce1f0e5f328563f4) contains 5,085,721 tree nodes and 4,868 OPEN literal tables. Recent transfer [run 46254164056](https://github.com/FlareZ123/bb6/actions/runs/46254164056), artifact 15308242061 (ZIP SHA256 a868b0b75d1fe58ab342c71560b30660ad05f0eb2bdb24a5e5b86aa086a9ef8b), finds 2,345 FAR and 2,336 structured candidates and leaves exactly 187 keys. These are candidate certificates, not a source-accepted parent Cover. The triangular counter is in that exact remaining.txt; the triple counter is already in the covered portion. Residual solver [run 46261632364](https://github.com/FlareZ123/bb6/actions/runs/46261632364), artifact 15310797834, ZIP SHA256 aabf312799e876fb425c88b869130d92ea2077af18d7eb81cf22965edb4b10dc, found 130 candidates (9 late-hole, 89 periodic-transfer, 20 adaptive-suffix, 12 opaque-pump); 57 keys remain. The job deliberately exited 1 because the remaining set is nonempty; artifact uploaded successfully. Six new source-certified counters are in those 57; five overlap its candidate bank. Including the nine additional checked proofs below, the registered exact union leaves 42 keys; do not subtract overlapping proofs again. Candidate rows still require source acceptance.
 
 ## Triangular counter: new exact source theorem
 
@@ -46,11 +46,30 @@ A0 right 1 followed by encoding, blank entry step 27. Width-w blocks 0^w, 11 0^(
 
 ## E-root variable counter (two genuine misses)
 
-[Raw36D122EVariable.lean](Raw36D122EVariable.lean), commit `6ad80125334e8c975d021961ffab9871caf65765`, blob `170ba41cd87332eb7b9d92b48a7565e02df1e0fe`, proves both tables `1RB1LD_1RC0RB_0RD---_0LD1RE_1LA1RF_0LB0RB` and `1RB1LD_1RC0RB_0RD---_0LD1RE_1LA1RF_0LF0RB` never halt for all C1 completions. The common two-phase counter reaches its E-root at step 20, uses finite carry rules followed by an inductive arbitrary-tail reset, and returns to the alternate phase for every finite digit list. The two tables differ in F0, which is handled in the uniform proof. Both namespaces are registered in the manual-extra bank.
+[Raw36D122EVariable.lean](../agent29-raw36/Raw36D122EVariable.lean), commit `6ad80125334e8c975d021961ffab9871caf65765`, blob `170ba41cd87332eb7b9d92b48a7565e02df1e0fe`, proves both tables `1RB1LD_1RC0RB_0RD---_0LD1RE_1LA1RF_0LB0RB` and `1RB1LD_1RC0RB_0RD---_0LD1RE_1LA1RF_0LF0RB` never halt for all C1 completions. The common two-phase counter reaches its E-root at step 20, uses finite carry rules followed by an inductive arbitrary-tail reset, and returns to the alternate phase for every finite digit list. The two tables differ in F0, which is handled in the uniform proof. Both namespaces are registered in the manual-extra bank.
 
 ## Octal counter (one genuine miss)
 
 [Raw36D122Octal.lean](Raw36D122Octal.lean), commit `575b9d079bc7e9631248627b8ddd9435b5cf315d`, blob `848320ae972dc85a8b4ee732bcb4e9e7b23b9fb5`, proves `1RB1LC_1RC---_0RD1RF_0LD1RE_1LA1RA_1RD0LA` never halts for all B1 completions. Blank entry is step 32, A-root left list `0110`, right list `0`. Eight low-digit codes are 000000, 010000, 000100, 010100, 000010, 010010, 000110, 010110, with shortened terminal digits. Each carry consumes six cells and pushes six ones onto the left in six steps; a three-step sweep per left one and fixed eight-step tail restore zeros. The step theorem inducts on the octal syntax, covering arbitrary carry depth and overflow. Its never theorem transports arbitrarily long exact partial runs to the original machine. Both new sources compiled with the pinned Lean and original dependency sources below, with exactly `[propext, Quot.sound]`.
+
+## Two ternary counters (two genuine misses)
+
+[Raw36D122Ternary.lean](Raw36D122Ternary.lean), commit 0684e7b5bfcce71bda8b77e20a59e05ccad7fd55, proves the literal `1RB1LD_1RC0LB_0RD---_0LD1RE_1LA1RF_0RB0RF`. Low digits are 0000, 0110, 1111; the four-step carry adds four zeros to the left and a D reset restores them. [Raw36D122TernarySeven.lean](Raw36D122TernarySeven.lean), commit 57d8bb3be4396ce2ee153b9cf20b47529d61be64, proves `1RB1LD_1RC0RF_0RD---_0LD1RE_1LA1RF_1LF0RB`. Digits are 0000000, 1100000, 0011000 with short terminal forms 110, 00110; the 27-step carry adds seven zeros. Both reach the E root at step six. Structural induction on digit lists gives arbitrary-depth carry and overflow.
+
+## Unary-run record calculus (four genuine misses)
+
+[Raw36D122RunRecords.lean](Raw36D122RunRecords.lean), commit 3b8191057f9a4eff3079671d1c06a01c3942ab67, blob f146875daba0dfcb071eb235339bbed2432343c9, handles four literal partial tables:
+
+- `1RB0LF_1RC0LB_0RD---_0LD1RE_1LB0RF_1RA1RB`
+- `1RB1LE_1RC0LB_0RD---_0LD1RE_1LB0RF_1RA0LA`
+- `1RB1RC_1RC0LB_0RD---_0LD1RE_1LB0RF_1RA---`
+- `1RB1RC_1RC0LB_0RD---_0LD1RE_1LF0RF_1RA0LB`
+
+Use E1 left words 110 U(a0) (010 U(ai))* with all runs at least two; right records rec(k)=0^k1 grouped as (1,k≥2) or (1,1,j≥1), terminating in an explicit zero. An exact left sweep decrements each unary run and emits rec(n+1); paired delimiter scans emit rec(1) before the record. Structural induction on left runs proves flush; the finite read rules handle normal, short and boundary cases and return to the same grammar. Entry is step 24. The closed and never theorems compile with [propext, Quot.sound]. This proves nonhalting for all compatible completions, even the two-hole third variant.
+
+## Registration of prior results
+
+[Raw36D122EarlierAdapters.lean](Raw36D122EarlierAdapters.lean), commit 7ecab59a8ffdcb6024770d15c1741672942e9d7a, adapts five earlier source proofs (variable counter and four E-frame counters) to the semantic generator. These are registered but not independently recompiled in this invocation; their source acceptance would reduce the remaining count from 42 to 37. The manual bank has 20 exact rows (six prior locally checked, nine newly checked, five pending source acceptance).
 
 ## Triple-cell binary counter (already in recent candidate bank)
 
@@ -80,4 +99,4 @@ Recompiled all five dependency sources extracted from accepted original-source a
 | Raw36D122TripleCounter.lean | b94b8523be2d5447e2d31ec5d897b59960f509275f5fdec56b7eced51b99eba7 |
 | Raw36D122Triangular.lean | 5fdf263bf9cdb84c2970520468b7565c89328cb57d2f067f382d076bb759c79d |
 
-Next: resolve the 48 exact misses outside the authenticated candidate/proof union and source-check the complete 4,868-key bank against the exhaustive tree. No global roster decrement is claimed. The existing semantic generator supports manual-extra rows; insert a theorem only if its key is otherwise missing, and prove definitional table equality at the original source gate.
+Next: resolve the 42 exact misses outside the authenticated candidate/proof union and source-check the complete 4,868-key bank against the exhaustive tree. No global roster decrement is claimed. The existing semantic generator supports manual-extra rows; insert a theorem only if its key is otherwise missing, and prove definitional table equality at the original source gate.
