@@ -460,7 +460,7 @@ theorem g_word_congr {M m : Nat} (u : Int)
       omega
   rw [heq]
   refine ⟨zCong_refl M (x + 4), ?_⟩
-  simp [gMap]
+  dsimp [gMap]
   change ZCong m (4 * u * u * v - 3 * x + 12) (v - 3 * x + 12)
   simpa [Int.sub_eq_add_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm] using hsum
 
