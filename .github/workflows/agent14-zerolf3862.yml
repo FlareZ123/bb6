@@ -428,6 +428,7 @@ jobs:
             im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified19Native.lean \
             im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified20Finite.lean \
             im-results/agent14-raw139-d0-generic/Raw139NormalizedCertified20Native.lean \
+            im-results/agent14-raw139-d0-generic/Raw139NormalizedE0CutsProspective.lean \
             --workdir "$work/build" \
             --jobs 4 \
             --manifest "$work/manifest.json" \
@@ -450,62 +451,58 @@ jobs:
             --override M0EvenEightValuationEncoding=im-results/agent48-counted-inc0/M0EvenEightValuationEncoding.lean \
             --override M2EvenResidueTwo=im-results/agent42-champion-terminal/M2EvenResidueTwo.lean \
             | tee "$work/log"
-          ! grep -Eq 'sorryAx|native_decide|Lean\.ofReduceBool' "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0CutsFinite.normalizedAfterAcceptedE0Six_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0CutsFinite.normalizedAfterAcceptedE0Seven_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFFinite.normalizedAfterSixPlusOneRF_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFFinite.normalizedAfterEight_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFConditional.remainingTables_cover_from_60_oneRF' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFConditional.remainingTables_cover_from_59_eight' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedFinite.normalizedAfterTen_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedFinite.normalizedAfterEleven_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.remainingTables_cover_from_57' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.remainingTables_cover_from_56' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.raw139_p0_cover_from_57' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.raw139_p0_cover_from_56' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenNativeBounds.native_ten_to_B' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenNativeBounds.raw139_p0_from_57_native' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0TenNativeBounds.raw139_p0_from_56_native' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve53.normalizedAfterTwelvePlusTwo_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve53.raw139_p0_cover_from_53' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve52.normalizedAfterTwelvePlusThree_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve52.raw139_p0_cover_from_52' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve51.normalizedAfterTwelvePlusFour_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve50.normalizedAfterTwelvePlusFive_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve49.normalizedAfterTwelvePlusSix_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve49.raw139_p0_cover_from_49' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve48.normalizedAfterTwelvePlusSeven_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve48.raw139_p0_cover_from_48' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified18Finite.normalizedAfterSourceAcceptedEighteen_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified18Finite.normalizedAfterProspectiveNineteen_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified18Finite.remainingTables_cover_from_49_certified' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified18Native.native_eighteen_to_B' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified18Native.raw139_p0_from_49_native' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified19Finite.normalizedAfterSourceAcceptedNineteen_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified19Finite.normalizedAfterProspectiveTwenty_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified19Native.native_nineteen_to_B' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified19Native.raw139_p0_from_48_native' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.sourceAcceptedTwenty_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.sourceAcceptedTwenty_each_once' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.normalizedAfterSourceAcceptedTwenty_count' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.remainingTables_cover_from_47_certified' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified20Native.native_twenty_to_B' depends on axioms: [propext," "$work/log"
-          grep -F "'BB6.Agent14Raw139NormalizedCertified20Native.raw139_p0_from_47_native' depends on axioms: [propext," "$work/log"
-          python3 tools/lean_compile_closure.py \
-            im-results/agent14-raw139-d0-generic/Raw139NormalizedE0CutsProspective.lean \
-            --workdir "$work/prospective-build" \
-            --jobs 4 \
-            --manifest "$work/prospective-manifest.json" \
-            --label agent14-raw139-e0-prospective-counts \
-            --override TNFPilot=im-results/agent50-weighted-tnf-pilot/TNFPilot.lean \
-            --override FastFAR=im-results/agent7-far/FastFAR.lean \
-            --override SideCycle=im-results/agent50-weighted-tnf-pilot/SideCycle.lean \
-            --override WeightedTNFQueueOrbit=im-results/agent13-weighted-first-one/WeightedTNFQueueOrbit.lean \
-            --override FirstHolePath=im-results/agent8-cryptids-tnf-paths/FirstHolePath.lean \
-            | tee "$work/prospective-log"
-          ! grep -Eq 'sorryAx|native_decide|Lean\.ofReduceBool' "$work/prospective-log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0CutsProspective.normalizedAfterSixPlusZeroRC_count' depends on axioms: [propext," "$work/prospective-log"
-          grep -F "'BB6.Agent14Raw139NormalizedE0CutsProspective.normalizedAfterSixPlusZeroRCPlusZeroLF_count' depends on axioms: [propext," "$work/prospective-log"
+          python3 - "$work/log" <<'PY'
+          import re, sys
+          text=open(sys.argv[1]).read()
+          assert not re.search(r'sorryAx|native_decide|Lean\.ofReduceBool', text)
+          allowed={"propext","Classical.choice","Quot.sound"}
+          reports=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",text)
+          assert reports
+          for report in reports:
+              assert {a.strip() for a in report.split(",") if a.strip()} <= allowed, report
+          PY
+          grep -F "'BB6.Agent14Raw139NormalizedE0CutsFinite.normalizedAfterAcceptedE0Six_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0CutsFinite.normalizedAfterAcceptedE0Seven_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFFinite.normalizedAfterSixPlusOneRF_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFFinite.normalizedAfterEight_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFConditional.remainingTables_cover_from_60_oneRF' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0OneRFConditional.remainingTables_cover_from_59_eight' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedFinite.normalizedAfterTen_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedFinite.normalizedAfterEleven_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.remainingTables_cover_from_57' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.remainingTables_cover_from_56' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.raw139_p0_cover_from_57' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenAcceptedConditional.raw139_p0_cover_from_56' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenNativeBounds.native_ten_to_B' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenNativeBounds.raw139_p0_from_57_native' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0TenNativeBounds.raw139_p0_from_56_native' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve53.normalizedAfterTwelvePlusTwo_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve53.raw139_p0_cover_from_53' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve52.normalizedAfterTwelvePlusThree_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve52.raw139_p0_cover_from_52' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve51.normalizedAfterTwelvePlusFour_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve50.normalizedAfterTwelvePlusFive_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve49.normalizedAfterTwelvePlusSix_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve49.raw139_p0_cover_from_49' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve48.normalizedAfterTwelvePlusSeven_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedPostTwelve48.raw139_p0_cover_from_48' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified18Finite.normalizedAfterSourceAcceptedEighteen_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified18Finite.normalizedAfterProspectiveNineteen_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified18Finite.remainingTables_cover_from_49_certified' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified18Native.native_eighteen_to_B' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified18Native.raw139_p0_from_49_native' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified19Finite.normalizedAfterSourceAcceptedNineteen_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified19Finite.normalizedAfterProspectiveTwenty_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified19Native.native_nineteen_to_B' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified19Native.raw139_p0_from_48_native' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.sourceAcceptedTwenty_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.sourceAcceptedTwenty_each_once' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.normalizedAfterSourceAcceptedTwenty_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Finite.remainingTables_cover_from_47_certified' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Native.native_twenty_to_B' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedCertified20Native.raw139_p0_from_47_native' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0CutsProspective.normalizedAfterSixPlusZeroRC_count' depends on axioms: [propext" "$work/log"
+          grep -F "'BB6.Agent14Raw139NormalizedE0CutsProspective.normalizedAfterSixPlusZeroRCPlusZeroLF_count' depends on axioms: [propext" "$work/log"
       - uses: actions/upload-artifact@v4
         if: inputs.kind == 'e0-counts'
         with:
@@ -513,27 +510,7 @@ jobs:
           path: |
             /tmp/agent14-e0-counts/log
             /tmp/agent14-e0-counts/manifest.json
-            /tmp/agent14-e0-counts/build/Raw139NormalizedE0CutsFinite.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedE0OneRFFinite.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedE0OneRFConditional.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedE0TenAcceptedFinite.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedE0TenAcceptedConditional.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedE0TenNativeBounds.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedPostTwelve53.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedPostTwelve52.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedPostTwelve51.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedPostTwelve50.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedPostTwelve49.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedPostTwelve48.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified18Finite.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified19Finite.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified19Native.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified20Finite.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified20Native.olean
-            /tmp/agent14-e0-counts/build/Raw139NormalizedCertified18Native.olean
-            /tmp/agent14-e0-counts/prospective-log
-            /tmp/agent14-e0-counts/prospective-manifest.json
-            /tmp/agent14-e0-counts/prospective-build/Raw139NormalizedE0CutsProspective.olean
+            /tmp/agent14-e0-counts/build
           if-no-files-found: error
           retention-days: 14
 
