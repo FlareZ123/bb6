@@ -1,0 +1,108 @@
+name: Agent 36 six new Raw41 local Covers (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36 original checker
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 45554648116
+          name: canonical77-certified
+          path: /tmp/canonical77
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46210066636
+          name: raw41-target-49-auto
+          path: /tmp/raw41-boundary/049
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46210070619
+          name: raw41-target-54-auto
+          path: /tmp/raw41-boundary/054
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46210073770
+          name: raw41-target-55-auto
+          path: /tmp/raw41-boundary/055
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46109360478
+          name: raw41-target-94-auto
+          path: /tmp/raw41-boundary/094
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46189804142
+          name: raw41-target-96-auto
+          path: /tmp/raw41-boundary/096
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46109774799
+          name: raw41-target-112-auto
+          path: /tmp/raw41-boundary/112
+      - name: Compile new Covers and exact local complement
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          SRC=.tmp/agent36-raw41-boundary
+          D=im-results/agent47-raw41-cut
+          R=im-results/agent19-raw40-cut
+          A=im-results/agent36-raw41
+          mkdir -p "$SRC"
+          for t in 049 054 055 094 096 112; do
+            test "$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["remaining_after_manual"])' /tmp/raw41-boundary/$t/summary.json)" = 0
+            cp /tmp/raw41-boundary/$t/lean/*.lean "$SRC/"
+          done
+          export LEAN_PATH="$SRC:/tmp/canonical77:$D:$R:im-results/agent47-rooted-tnf:im-results/agent13-coverage:im-results/agent8-coverage-contract:im-results/agent50-weighted-tnf-pilot:im-results/agent31-three-hole-tnf:im-results/agent46-raw13-cut"
+          lean -o "$SRC/RootShift.olean" im-results/agent8-coverage-contract/RootShift.lean 2>&1 | tee /tmp/a36-rootshift.log
+          lean -o "$SRC/SparseZipper.olean" im-results/agent50-weighted-tnf-pilot/SparseZipper.lean 2>&1 | tee /tmp/a36-zipper.log
+          lean -o "$SRC/SweepPumping.olean" im-results/agent31-three-hole-tnf/SweepPumping.lean 2>&1 | tee /tmp/a36-sweep.log
+          lean -o "$SRC/Agent46AutoPump.olean" im-results/agent46-raw13-cut/Agent46AutoPump.lean 2>&1 | tee /tmp/a36-autopump.log
+          for proof in Raw41New094Leaf66 Raw41New096Leaf39 Raw41New096Leaf47 Raw41New096Leaf83 Raw41New096Leaf92 Raw41New112Single Raw41New112Pair; do
+            lean -o "$SRC/$proof.olean" "$A/$proof.lean" 2>&1 | tee "/tmp/a36-$proof.log"
+          done
+          lean -o "$SRC/Raw41LBLA.olean" "$D/Raw41LBLA.lean" 2>&1 | tee /tmp/a36-lbla.log
+          lean -o "$SRC/CanonicalPartial.olean" "$R/CanonicalPartial.lean" 2>&1 | tee /tmp/a36-canonical.log
+          lean -o "$SRC/CanonicalEmpty.olean" "$D/CanonicalEmpty.lean" 2>&1 | tee /tmp/a36-empty.log
+          (cd "$D" && python3 generate_two.py)
+          lean -o "$SRC/Raw41TwoCut.olean" "$D/Raw41TwoCut.lean" 2>&1 | tee /tmp/a36-two.log
+          lean -o "$SRC/Raw41CanonicalCut.olean" "$D/Raw41CanonicalCut.lean" 2>&1 | tee /tmp/a36-canoncut.log
+          for t in 049 054 055 094 096 112; do
+            MOD=Raw41New$t
+            lean -o "$SRC/${MOD}Auto.olean" "$SRC/${MOD}Auto.lean" 2>&1 | tee /tmp/a36-$t-auto.log
+            lean -o "$SRC/${MOD}Base.olean" "$SRC/${MOD}Base.lean" 2>&1 | tee /tmp/a36-$t-base.log
+            for n in $(seq -w 0 23); do
+              lean -o "$SRC/${MOD}Branch$n.olean" "$SRC/${MOD}Branch$n.lean" 2>&1 | tee /tmp/a36-$t-branch$n.log
+            done
+            lean -o "$SRC/${MOD}Closed.olean" "$SRC/${MOD}Closed.lean" 2>&1 | tee /tmp/a36-$t-closed.log
+            grep -F "${MOD}_bound" /tmp/a36-$t-closed.log
+          done
+          lean -o "$SRC/Raw41BoundarySixGraft.olean" "$A/Raw41BoundarySixGraft.lean" 2>&1 | tee /tmp/a36-boundary-graft.log
+          grep -F 'boundarySix_count' /tmp/a36-boundary-graft.log
+          grep -F 'boundarySix_sound' /tmp/a36-boundary-graft.log
+          if grep -ER 'sorryAx|native_decide' /tmp/a36-*.log; then exit 1; fi
+          echo 'CERTIFIED: six complete five-hole children; exact local 153->147 complement'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw41-boundary-six-audit
+          path: /tmp/a36-*.log
+          retention-days: 45
