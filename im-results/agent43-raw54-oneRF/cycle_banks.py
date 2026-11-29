@@ -41,10 +41,10 @@ def emit(name,t,e,k,r,b,chunk=128,bank=32):
    for i in range(a,z):
     dt=c[i+1][0]-c[i][0];src.append(f'private theorem s{i} : {run} {dt} c{i} = some c{i+1} := by rfl');ss.append((i,i+1,f's{i}'))
    _,_,jn=join(src,ss,w);dt=c[z][0]-c[a][0];src.append(f'theorem segment : {run} {dt} c{a} = some c{z} := {jn}');src.append(f'end {ns}.{bn}');save(mod,src);segments[w].append((a,z,f'{bn}.segment'))
- src=[*(f'import {m}' for m in modules[1:]),HEADER,f'namespace {ns}'];boundaries=sorted(set(i for ss in segments for a,z,_ in ss for i in (a,z)))
+ src=['import CycleJoinExact',*(f'import {m}' for m in modules[1:]),HEADER,f'namespace {ns}'];boundaries=sorted(set(i for ss in segments for a,z,_ in ss for i in (a,z)))
  names=[]
  for w,ss in enumerate(segments):names.append(join(src,ss,w)[2] if ss else 'rfl')
- src.extend([f'theorem run_exact : zrun table {e} start = some c{ei} := {names[0]}',f'theorem window_exact : zipWindow table {rstr} ({b}) {k} c{ei} = some c{last} := {names[1]}',f'theorem cycle_exact : zipCycle table {e} {k} {rstr} ({b}) = true := by\n  unfold zipCycle\n  simp only [run_exact,window_exact]\n  exact tail_exact',f'theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := zipCycle_sound table {e} {k} {rstr} ({b}) (by decide) cycle_exact m hm','#print axioms never',f'end {ns}']);save(name,src);modules.append(name);print(' '.join(modules))
+ src.extend([f'theorem run_exact : zrun table {e} start = some c{ei} := {names[0]}',f'theorem window_exact : zipWindow table {rstr} ({b}) {k} c{ei} = some c{last} := {names[1]}',f'theorem cycle_exact : zipCycle table {e} {k} {rstr} ({b}) = true  := cycle_from_exact table {e} {k} {rstr} ({b}) c{ei} c{last} run_exact window_exact tail_exact',f'theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := zipCycle_sound table {e} {k} {rstr} ({b}) (by decide) cycle_exact m hm','#print axioms never',f'end {ns}']);save(name,src);modules.append(name);print(' '.join(modules))
 if __name__=='__main__':
  import sys
  for line in Path('hard2.tsv').read_text().splitlines():
