@@ -39,6 +39,8 @@ jobs:
           set -euo pipefail
           d=im-results/agent50-f344-block-transducer
           python3 "$d/gen_finite_calls.py" "$d" "$PHASE"
+          NEXT_PHASE=$((PHASE + 1))
+          python3 "$d/gen_finite_calls.py" "$d" "$NEXT_PHASE"
           python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
           sha256sum "$d/Phase${PHASE}Calls.lean" "$d/PhasePrefixes.lean"
       - name: Compile source closure and audit certificate theorems

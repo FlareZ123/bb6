@@ -59,6 +59,7 @@ def main():
     else:
         next_frontier = f"ent B 6 (sixes {next_n-1} ++ false::BB6.Agent50F344Finite.{next_phase}.initialBits) []"
     source = f"""import {phase_name}Calls
+import {next_phase}Calls
 import PhasePrefixes
 import BlankPadding
 import HierBlock
