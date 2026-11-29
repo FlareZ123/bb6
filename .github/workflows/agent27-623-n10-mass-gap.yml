@@ -165,6 +165,12 @@ jobs:
           compile ThreeStepStripN11Source agent27-623-gap-two-three-step/ThreeStepStripN11Source
           compile RootMassGapN11N12 agent48-623-budget-composition/RootMassGapN11N12
           compile ThreeStepStripN13Source agent27-623-gap-two-three-step/ThreeStepStripN13Source
+          cp "../im-results/agent27-623-gap-two-three-step/N13NearStripMassGap.lean" N13NearStripMassGap.lean
+          lake env lean -o .lake/build/lib/lean/N13NearStripMassGap.olean N13NearStripMassGap.lean 2>&1 | tee n13-near-mass-gap.log
+          if grep -Eq 'sorryAx|native_decide|Lean\\.ofReduce(Bool|Nat)' n13-near-mass-gap.log; then
+            echo "Unexpected non-kernel trust dependency in the n=13 near-strip exclusion" >&2
+            exit 1
+          fi
           if grep -q 'sorryAx' three-step-strip-axioms.log; then exit 1; fi
 
 
