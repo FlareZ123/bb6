@@ -79,3 +79,12 @@ Local dependency objects were obtained from artifacts 15220979453 and 1526671993
 ## Next obligations
 
 Finish the refreshed join of accepted 1LF and 1RB receipts, await full 0RA gate, and solve the remaining hard 0LF and 1RA leaves (one and two). If 0RA is accepted, join its receipt too. The new scan, finite-automata search, and extended block-gram search have resolved many other candidates computationally; candidate counts are not accepted theorem coverage. Do not repeat the previously closed E1=1RD residual bank.
+
+
+## 2026-11-29 carry-proof integration checkpoint
+
+The two exact one-hole leaves in the E1=0LA / E0=1RA child now have quantified nonhalting proofs in `im-results/agent7-raw54-onera/Raw54OneRACarry.lean` and `Raw54OneRACover.lean`. The proof establishes the recursive base-four carry for arbitrary depth and lifts it through the original FAR table decoder. The exact B leaf is `1RB0LA1RC0RE0RD1RF1LD0LE1RA0LA---0LB` (the proof's code 23 is `1RF`; do not use `0RF`). The cut generator maps both leaves to these Covers. Source-gate run **46300689735** is still in progress.
+
+A second one-hole leaf under E1=0LA / E0=0LF is `1RB0RC1RC---0RD1RA1LD0LE0LF0LA1RA0LC`. Its local trajectory has a 13-step blank entry and a 10-step epoch appending one `10` block to the left stack. The new Lean core/adapter are `Raw54ZeroLFCounter.lean` and `Raw54ZeroLFCover.lean`; the cut generator maps the exact table to the original-semantics Cover. Source-gate run **46302548196** is still in progress.
+
+The parent composer now preserves the three original bound-1000 child Covers (0LC, 0LE, 1RD) instead of dropping them. A join was dispatched with the 11 previously joined child artifacts plus the successful 0RA, 1LF, and 1RB receipts; run **46302681068** is queued. If accepted, this parent has exactly two remaining E0 cylinders, 1RA and 0LF. Once runs 46300689735 and 46302548196 succeed, rerun the join with those two artifacts to close E1=0LA completely. This reduces one of Raw54's residual E1 hypotheses; it does not by itself close the whole Raw54 root.
