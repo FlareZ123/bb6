@@ -1,8 +1,8 @@
 import CancellationMidBand
 
-open BB6.Agent20.CancellationNat
-open BB6.Agent20.CancellationGap
-open BB6.Agent20.CancellationMidBand
+open CancellationNat
+open CancellationGap
+open CancellationMidBand
 
 namespace BB6.Agent46.OffsetOneSecondParent
 
@@ -506,6 +506,9 @@ theorem no_second_parent_offset_one
     have hstep1 : D1*(2*q'+3)+2*w = 2*(2^w*(2*q+3))+1 := by
       rw [hsecond']
       dsimp [D1]
+      have hp : 2^(w+2)=2*2^(w+1) := by
+        rw [show w+2=(w+1)+1 by omega, Nat.pow_succ]
+      rw [hp]
       ring
     have hDdiff : D1 = D0+2^(w+1) := by
       dsimp [D0, D1]
