@@ -309,6 +309,7 @@ jobs:
           #print axioms BB6.Agent27ExactRootTerminalTree.halt_retains_n13_chain
           #print axioms BB6.Agent27ExactRootTerminalTree.target_halt_implies_exact_tree
           #print axioms BB6.Agent27ExactRootTerminalTree.target_halt_implies_exact_terminal_tree
+          #print axioms BB6.Agent27ExactRootTerminalTree.halt_iff_rootForest_hit
           #print axioms BB6.Agent27FailureBudgetDecoder.mem_terminalRow_iff
           LEAN
           lake env lean ExactRootTerminalTreeAxiomAudit.lean 2>&1 | tee -a exact-root-tree-axioms.log
@@ -316,8 +317,15 @@ jobs:
             echo "sorryAx detected in the exact blank-root terminal-tree theorem" >&2
             exit 1
           fi
-          echo "Any native-reflection dependencies are listed explicitly below:"
-          grep -E 'Lean\.ofReduce(Bool|Nat)|native_decide' exact-root-tree-axioms.log || true
+          cat > RootForestKernelAxiomAudit.lean <<'LEAN'
+          import ExactRootTerminalTree
+          #print axioms BB6.Agent27ExactRootTerminalTree.halt_iff_rootForest_hit
+          LEAN
+          lake env lean RootForestKernelAxiomAudit.lean 2>&1 | tee root-forest-axioms.log
+          if grep -Eq 'sorryAx|native_decide|Lean\.ofReduce(Bool|Nat)' root-forest-axioms.log; then
+            echo "The exact blank-root forest theorem still has a non-kernel trust dependency" >&2
+            exit 1
+          fi
 
 
   retained-parent-source:
