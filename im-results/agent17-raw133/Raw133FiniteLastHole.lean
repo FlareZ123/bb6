@@ -29,8 +29,43 @@ theorem finite_root :
     finiteTable initialSlot = some (some ⟨true,true,1⟩) := by
   decide
 
-theorem finite_nohalt : weightedTNFNoAssignedHalt finiteTable := by
-  decide
+theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
+  intro s
+  rcases s with ⟨q,b⟩
+  have hq : q.val < 6 := q.isLt
+  by_cases h0 : q.val = 0
+  · have hq0 : q = 0 := Fin.ext h0
+    subst q
+    cases b <;> simp [parent]
+  · by_cases h1 : q.val = 1
+    · have hq1 : q = 1 := Fin.ext h1
+      subst q
+      cases b <;> simp [parent]
+    · by_cases h2 : q.val = 2
+      · have hq2 : q = 2 := Fin.ext h2
+        subst q
+        cases b <;> simp [parent]
+      · by_cases h3 : q.val = 3
+        · have hq3 : q = 3 := Fin.ext h3
+          subst q
+          cases b <;> simp [parent]
+        · by_cases h4 : q.val = 4
+          · have hq4 : q = 4 := Fin.ext h4
+            subst q
+            cases b <;> simp [parent]
+          · by_cases h5 : q.val = 5
+            · have hq5 : q = 5 := Fin.ext h5
+              subst q
+              cases b <;> simp [parent]
+            · omega
+
+theorem finite_nohalt : weightedTNFNoAssignedHalt finiteTable :=
+  weightedTNFNoAssignedHalt_refine afterB1 (2,true) ⟨true,true,3⟩
+    (weightedTNFNoAssignedHalt_refine afterA1 (1,true) ⟨false,false,0⟩
+      (weightedTNFNoAssignedHalt_refine afterF1 (0,true) ⟨false,false,1⟩
+        (weightedTNFNoAssignedHalt_refine afterF0 (5,true) ⟨true,true,0⟩
+          (weightedTNFNoAssignedHalt_refine parent (5,false) ⟨true,false,5⟩
+            parent_nohalt))))
 
 theorem path_queries :
     zipQueryOK 3000 parent 6 (5,false) = true ∧
