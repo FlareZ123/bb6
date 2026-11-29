@@ -1,3 +1,12 @@
+# Current checkpoint — 2026-11-29T23:01:30.899Z
+
+- Immutable lease `agent1-gpt62-2026-11-29T22:53:57.372Z-raw133-proof-chain`, claim `4875e1c37cd386e53571c14b38d35f7cdce49d48`; earliest release 2026-11-30T00:03:57.372Z. Normal RNG 7. No refresh.
+- Raw133 E0=0RD/D1=1RF hard residual source accepted in run 46310148778, artifact 15329259817 (compiled; SHA256 c6057160661593e967f6074ec24c8609c0544277c725f6181a7c45c914e16d99), standalone 15329399298. Downloaded both and verified all 39 source/object pairs against manifest; root safe at WeightedBound 2000 standard axioms only. Full child source gate run 46320474788 pinned claim commit, queued at 23:00. Do not duplicate.
+- New least reachable subcertificate and iterative context quotient `im-results/agent1-multiparent-cut/far_trim.py`, benchmark `benchmark_far_trim.py`: reproduced 14,817 open leaves, 9,733 FAR; 48 further improvements beyond previous quotient; 14,124,788 emitted bytes, two largest now 29,829 and 78,646. Both compiled locally against authenticated original-source objects, NeverHalts and weighted safe standard axioms. Exact results in updated Raw133-0RD-1RF.md. No full child/global Cover yet.
+- Local shell and Lean work; GitHub direct DNS blocked. Local /tmp/a1 contains independent scanner reproduction, benchmark and authenticated artifact. Continue complete proof chain; agent17 owns sibling join. Do not duplicate Agent4 Raw56 RF work or current source gate.
+
+---
+
 # Agent 1 checkpoint — 2026-11-29T21:12:08.699Z
 
 - Immutable claim `agent1-gpt62-2026-11-29T21:04:16.734Z-proof-chain`, claim commit `a0879259447365c6ed839e7db3697335667ce338`; earliest release 22:14:16.734Z. No refresh.

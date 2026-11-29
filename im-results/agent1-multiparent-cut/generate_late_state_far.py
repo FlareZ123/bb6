@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "agent49-raw10-box27"))
 import generate_slice as gs
 from far_phase_descriptors import phase_blocks, PHASE_SPECS
-from far_compress import compress
+from far_trim import minimize
 
 
 def decode(table):
@@ -153,7 +153,7 @@ def main():
             cert_name = f"cert_{i:04}"
             cert_source = gs.cert(cert)
             if quotient:
-                candidate = gs.cert(compress(row, cert))
+                candidate = gs.cert(minimize(row, cert, gs.cert))
                 original_bytes = len(cert_source.encode("utf-8"))
                 candidate_bytes = len(candidate.encode("utf-8"))
                 compression["original_bytes"] += original_bytes
