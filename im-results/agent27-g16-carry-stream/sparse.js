@@ -49,14 +49,15 @@ function sparseG16({limit=2000000,maxCycle=1000}={}){
     if(s.q.ev.length){let e=s.q.ev[0];return {dt:s.p.len+e.at+1n,Q:x+s.p.tail+e.add+e.k+4n};}
     return null;
   }
-  function solve(n,callback){
+  function solve(n,callback,anchor){
     let s={p:empty,q:{len:1n,ev:[{at:0n,k:2n,add:0n}],tail:0n}}, x=10n,t=0n,m=2;
     s=lift(s,9n);
     for(let i=0;i<n;i++){
+      if(anchor&&anchor(i,s,x,t,m))return;
       let f=first(s,x);if(!f){callback({trap:true,t,m,work,peak});return;}
       t+=f.dt;let odd=f.Q,v=0;while(odd>0n&&odd%2n===0n){odd/=2n;v++;}
       let hit=odd===1n;callback({t,P:f.Q-2n,m,v,odd,hit,period:s.q.len,periodCarries:s.q.ev.length,prefixCarries:s.p.ev.length,work,peak});
-      if(hit||odd<=0n)return;
+      if(hit||odd<=0n||i+1===n)return;
       s=after(s,f.dt);
       let y=f.Q;for(let j=0;j<v;j++){y/=2n;s=lift(s,y);m++;}
       s=lift(s,(odd+5n)/2n);m++;x=(odd-1n)/2n;
