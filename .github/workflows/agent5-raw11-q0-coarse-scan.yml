@@ -1341,6 +1341,7 @@ jobs:
           path: /tmp/coarse-candidate
       - name: Download recovery cuts from the listed runs
         env:
+          ID: ${{ inputs.parent_id }}
           RECOVERY_RUNS: ${{ inputs.recovery_runs }}
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -1356,7 +1357,8 @@ jobs:
           pathlib.Path('/tmp/recovery-runs.txt').write_text(''.join(str(run) + '\n' for run in runs))
           PY
           while IFS= read -r run_id; do
-            gh run download "$run_id" --dir "/tmp/recoveries/$run_id"
+            # Exclude separately uploaded *-manifest-* sidecars from object merge inputs.
+            gh run download "$run_id" --pattern "raw11-q0-sharded-recovery-$ID-*" --dir "/tmp/recoveries/$run_id"
           done < /tmp/recovery-runs.txt
       - name: Download prior aggregate partial union
         if: inputs.prior_recovery_run != ''
