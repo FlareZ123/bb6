@@ -532,12 +532,14 @@ theorem no_second_digit_wide_band_parent
       calc
         2^s=2^((s-5)+5) := by congr 1; omega
         _=2^(s-5)*2^5 := by rw [Nat.pow_add]
-        _=32*2^(s-5) := by norm_num; ring
+        _=32*2^(s-5) := by
+          rw [show 2^5=32 by norm_num, Nat.mul_comm]
     have hpow2 :2^(s-3)=4*2^(s-5) := by
       calc
         2^(s-3)=2^((s-5)+2) := by congr 1; omega
         _=2^(s-5)*2^2 := by rw [Nat.pow_add]
-        _=4*2^(s-5) := by norm_num; ring
+        _=4*2^(s-5) := by
+          rw [show 2^2=4 by norm_num, Nat.mul_comm]
     have hAmodlt :3*k+3*n*2^(s-c)<u := by
       dsimp [u]
       nlinarith [hklt,hoddSmall,hpow1,hpow2]
