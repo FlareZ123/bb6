@@ -44,14 +44,22 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH=/tmp/scan-proof
-          python im-results/agent16-raw44/generate_scanner_proofs.py "$LEAF" > "/tmp/scan-proof/Raw44Scan$LEAF.lean"
+          if [[ "$LEAF" == 670 ]]; then
+            PREFIX=Raw44Debt
+            python im-results/agent16-raw44/generate_debt_proofs.py im-results/agent16-raw44/debtcert670.json '1RB1RF_1RC0LB_0RD1RE_1LD1LB_---1RA_0RC0RD' > "/tmp/scan-proof/$PREFIX$LEAF.lean"
+          else
+            PREFIX=Raw44Scan
+            python im-results/agent16-raw44/generate_scanner_proofs.py "$LEAF" > "/tmp/scan-proof/$PREFIX$LEAF.lean"
+          fi
+          export PREFIX
           cd /tmp/scan-proof
-          lean -o "Raw44Scan$LEAF.olean" "Raw44Scan$LEAF.lean" 2>&1 | tee "Raw44Scan$LEAF.log"
+          lean -o "$PREFIX$LEAF.olean" "$PREFIX$LEAF.lean" 2>&1 | tee "$PREFIX$LEAF.log"
           python - "$LEAF" <<'PY'
-          import re,sys
+          import re,sys,os
           i=sys.argv[1]
-          s=open(f'Raw44Scan{i}.log').read()
-          m=re.search(r"'BB6Coverage\.Agent16\.Raw44Scan"+i+r"\.never' depends on axioms: \[(.*?)\]",s,re.S)
+          p=os.environ['PREFIX']
+          s=open(f'{p}{i}.log').read()
+          m=re.search(r"'BB6Coverage\.Agent16\."+p+i+r"\.never' depends on axioms: \[(.*?)\]",s,re.S)
           assert m, s
           axioms={v.strip() for v in m[1].split(',') if v.strip()}
           assert axioms <= {'propext','Quot.sound','Classical.choice'}, axioms
@@ -60,6 +68,6 @@ jobs:
         with:
           name: raw44-scanner-${{ matrix.id }}
           path: |
-            /tmp/scan-proof/Raw44Scan*.lean
-            /tmp/scan-proof/Raw44Scan*.olean
-            /tmp/scan-proof/Raw44Scan*.log
+            /tmp/scan-proof/Raw44*.lean
+            /tmp/scan-proof/Raw44*.olean
+            /tmp/scan-proof/Raw44*.log
