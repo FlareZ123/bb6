@@ -1,0 +1,30 @@
+{
+  "canonical_hard_sha256": "c8db419a227c2d472a303998c440187d39b95d6a8585467956b7db19365aee41",
+  "source_audit_run": 46300781577,
+  "source_audit_head": "5401ce6eabfcf8cf8f9481539b5a532c21a42099",
+  "source_blob": "b7a8a72e3d7bdaa5757f58acd3124611a157925c",
+  "external": [
+    [
+      215,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD0LA",
+      "Raw44B10LBTokenCounter",
+      "(BB6.Agent38Raw44B10LBTokenCounter.table BB6.Agent38Raw44B10LBTokenCounter.Kind.m215)",
+      "(BB6.Agent38Raw44B10LBTokenCounter.never BB6.Agent38Raw44B10LBTokenCounter.Kind.m215)"
+    ],
+    [
+      217,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD1LD",
+      "Raw44B10LBTokenCounter",
+      "(BB6.Agent38Raw44B10LBTokenCounter.table BB6.Agent38Raw44B10LBTokenCounter.Kind.m217)",
+      "(BB6.Agent38Raw44B10LBTokenCounter.never BB6.Agent38Raw44B10LBTokenCounter.Kind.m217)"
+    ],
+    [
+      218,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LF0LA",
+      "Raw44B10LBTokenCounter",
+      "(BB6.Agent38Raw44B10LBTokenCounter.table BB6.Agent38Raw44B10LBTokenCounter.Kind.m218)",
+      "(BB6.Agent38Raw44B10LBTokenCounter.never BB6.Agent38Raw44B10LBTokenCounter.Kind.m218)"
+    ]
+  ],
+  "note": "Leaf 212 already has a different accepted certificate in replay.cjs; do not insert a duplicate."
+}
