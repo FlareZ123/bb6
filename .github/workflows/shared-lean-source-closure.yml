@@ -853,6 +853,9 @@ jobs:
           for name,axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log):
               if name in declarations: raise SystemExit(f"duplicate theorem {name}")
               declarations[name]=set(a.strip() for a in axioms.split(',') if a.strip())
+def checked_cover(name,bound):
+    match=re.search(rf"(?ms)^{re.escape(name)}\\b(.*?)(?=^[^ \\t]|\\Z)",log)
+    return bool(match and re.search(rf"Cover \\(WeightedBound {bound}\\) [A-Za-z0-9_.]+",match.group(1)))
           for name in re.findall(r"'([^']+)' does not depend on any axioms",log):
               if name in declarations: raise SystemExit(f"duplicate theorem {name}")
               declarations[name]=set()
@@ -861,7 +864,7 @@ jobs:
               missing=expected-set(declarations)
               if missing: raise SystemExit(f"missing Raw46 root theorem reports: {sorted(missing)}")
               targets={name:declarations[name] for name in expected}
-              if 'BB6.Agent12Raw46OneLB.cover : Cover (WeightedBound 2135)' not in log:
+              if not checked_cover('BB6.Agent12Raw46OneLB.cover',2135):
                   raise SystemExit('Raw46 cover has the wrong weighted bound or type')
               if 'BB6.Agent12Raw46OneLB.parent_table :' not in log:
                   raise SystemExit('Raw46 exact parent table theorem was not checked')
@@ -880,7 +883,7 @@ jobs:
               missing=expected-set(declarations)
               if missing: raise SystemExit(f"missing Raw46 root-join theorem reports: {sorted(missing)}")
               targets={name:declarations[name] for name in expected}
-              if 'BB6.Agent12Raw46.cover_of_nine : Cover (WeightedBound 7014)' not in log:
+              if not checked_cover('BB6.Agent12Raw46.cover_of_nine',7014):
                   raise SystemExit('Raw46 root join does not export the exact nine-child Cover')
               if 'BB6.Agent12Raw46OneLB.cover : Cover (WeightedBound 2135)' not in log:
                   raise SystemExit('Raw46 C1=1LB child Cover has the wrong bound or type')
@@ -904,11 +907,11 @@ jobs:
               missing=expected-set(declarations)
               if missing: raise SystemExit(f"missing Raw46 two-child theorem reports: {sorted(missing)}")
               targets={name:declarations[name] for name in expected}
-              if 'BB6.Agent12Raw46.cover_of_eight : Cover (WeightedBound 7014)' not in log:
+              if not checked_cover('BB6.Agent12Raw46.cover_of_eight',7014):
                   raise SystemExit('Raw46 root join does not export the exact eight-child Cover')
               if 'BB6.Agent12Raw46OneLB.cover : Cover (WeightedBound 2135)' not in log:
                   raise SystemExit('Raw46 C1=1LB child Cover has the wrong bound or type')
-              if 'BB6.Agent10Raw46C1RB.cover : Cover (WeightedBound 179)' not in log:
+              if not checked_cover('BB6.Agent10Raw46C1RB.cover',179):
                   raise SystemExit('Raw46 C1=0RB child Cover has the wrong bound or type')
           else:
               targets={name:deps for name,deps in declarations.items() if name.endswith(suffix)}
