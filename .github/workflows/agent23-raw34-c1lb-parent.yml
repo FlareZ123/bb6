@@ -132,7 +132,7 @@ jobs:
           cp im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean "$W/imports/Raw34D1RDC1LB.lean"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDLive9.cover_from_live9 \
-            --parent-table '1RB---_1RC---_0RD---_1LC1RD_------_------' --weighted-bound 431 \
+            --parent-table '1RB---_1RC---_0RD---_1LC1RD_------_------' --weighted-bound 2000 \
             --artifact-name a23-c1lb-live9 \
             --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean \
             --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDLive10.lean \

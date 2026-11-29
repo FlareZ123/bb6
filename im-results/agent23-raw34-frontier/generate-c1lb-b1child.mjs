@@ -112,6 +112,7 @@ for(const {p,i} of pending){
 pending=pending.filter(({i,p})=>!sideCerts.has(i)&&!pumps.has(key(p))&&!nested.has(key(p)));
 if(pending.length){
   writeFileSync(join(out,"unresolved.json"),JSON.stringify({parent,B,nodes:b.nodes.length,rows:nr,far:certs.size,side:sideCerts.size,unresolved:pending},null,2)+"\n");
+  console.log("UNRESOLVED_ROWS "+JSON.stringify(pending));
   throw new Error("unresolved capped leaves: "+pending.length);
 }
 let j=0;

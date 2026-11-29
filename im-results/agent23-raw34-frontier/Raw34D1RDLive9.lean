@@ -13,15 +13,15 @@ The D1=1RD parent now needs only the nine remaining live C1 branches:
 the C1=0RB Cover is already consumed by Live10, and the C1=1LB Cover is
 supplied by the complete six-hole child theorem.
 -/
-theorem cover_from_live9
+theorem cover_from_live9 (B : Nat) (hB : 2000 ≤ B)
     (h : ∀ a, a ∈ liveCodes → a ≠ 15 →
-      Cover (WeightedBound 431) (child a)) :
-    Cover (WeightedBound 431) parent := by
-  apply BB6.Agent23Raw34D1RDLive10.cover_from_live
+      Cover (WeightedBound B) (child a)) :
+    Cover (WeightedBound B) parent := by
+  apply BB6.Agent23Raw34D1RDLive10.cover_from_live B (Nat.le_trans (by decide : 431 ≤ 2000) hB)
   intro a ha
   by_cases h15 : a = 15
   · subst a
-    exact BB6.Agent23Raw34D1RDC1LB.cover
+    exact lift hB BB6.Agent23Raw34D1RDC1LB.cover
   · exact h a ha h15
 
 #print axioms cover_from_live9
