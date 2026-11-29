@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter]
+        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc]
         default: partial
 
 permissions:
@@ -367,3 +367,23 @@ jobs:
           path: /tmp/raw56-le1rf-stutter/**
           retention-days: 30
           if-no-files-found: error
+
+  inspect_1rc:
+    if: inputs.target == 'inspect1rc'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct exact frozen Raw56 residual tables
+        run: |
+          set -euo pipefail
+          python im-results/agent4-raw56-1rf/inspect_frontier.py /tmp/raw56-1rf-triage | tee /tmp/raw56-1rf-inspect.log
+          cp /tmp/raw56-1rf-triage/triage.md im-results/agent4-raw56-1rf/triage.md
+          git fetch origin main
+          git rebase origin/main
+          git config user.name "Agent 4"
+          git config user.email "agent4@users.noreply.github.com"
+          git add im-results/agent4-raw56-1rf/triage.md
+          git commit -m "Agent 4: record exact Raw56 1RC hard residual tables"
+          git push origin HEAD:main || { git fetch origin main; git rebase origin/main; git push origin HEAD:main; }
