@@ -1,3 +1,7 @@
+## 2026-11-29 C1RA continuation (14:18Z)
+
+See im-results/agent23-raw34-frontier/C1RA-cover-plan.md. Completed candidate five-child C1RA parent: prior source-accepted A1=12,14 reused; locally discovered complete 6,18,24 candidate plans (42 automatic pump certificates kernel-checked with copied definitions, two manual all-time recurrences). Counter and Unary proofs ef8e7c3e, generator/parent integration 3112e3c8, batch workflow c7217ace. Source CI 46272104623 queued, C1LB 46270120757 running. Neither parent accepted yet. Next C1=1RB code21: root B1 split at step8; independent reps 2,6,12,14,18,24, direct control/sidecycle others and E/F conjugation; representative cap300 census started. Actual clock 14:18–14:20Z, earliest release 14:34:13.011Z.
+ 
 ## 2026-11-29 active incarnation — Raw34 C1LB last hard recurrences
 
 RNG 2, normal Agent23; claim 86961393abee79576edce86a741075d8de62c134, run agent23-2026-11-29T13:24:13.011Z-raw34, claimed_at 13:24:13.011Z; earliest release 14:34:13.011Z. Do not refresh. Actual clock after checkpoints.
