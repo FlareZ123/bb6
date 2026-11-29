@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "child14v04", "child14v03", "child14v20"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "child14v04", "child14v03", "child14v20"]
         default: "proofs"
 permissions:
   contents: read
@@ -513,4 +513,112 @@ jobs:
             /tmp/box27-d12-complete/child02/generated/
             /tmp/box27-d12-complete/child02/discovery.log
             /tmp/box27-d12-complete/lean.log
+          if-no-files-found: error
+
+  canonical117:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'canonical117' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted 120-key D0=12 parent join
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46278234571
+          name: raw10-box27-d12-accepted-join
+          path: /tmp/box27-canonical117/inputs/d12
+      - name: Download accepted D0=14 child 14/3
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46280993584
+          name: raw10-box27-child14v03
+          path: /tmp/box27-canonical117/inputs/d14v03
+      - name: Download accepted D0=14 child 14/4
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46278629487
+          name: raw10-box27-child14v04
+          path: /tmp/box27-canonical117/inputs/d14v04
+      - name: Download accepted D0=14 child 14/20
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46281912654
+          name: raw10-box27-child14v20
+          path: /tmp/box27-canonical117/inputs/d14v20
+      - name: Validate exact source module roots and prepare the dependency closure
+        run: |
+          set -euo pipefail
+          W=/tmp/box27-canonical117
+          python - "$W/inputs" <<'PY'
+          import json, sys
+          from pathlib import Path
+          expected = {
+              "d12": "Box27D12AcceptedJoin",
+              "d14v03": "Box27Orbit14V03Source",
+              "d14v04": "Box27Orbit14V04Source",
+              "d14v20": "Box27Orbit14V20Source",
+          }
+          for key, module in expected.items():
+              manifests = list((Path(sys.argv[1]) / key).rglob("manifest.json"))
+              if len(manifests) != 1:
+                  raise SystemExit(f"{key}: expected one manifest, got {manifests}")
+              data = json.loads(manifests[0].read_text())
+              modules = {x["module"] for x in data["modules"]}
+              if module not in modules:
+                  raise SystemExit(f"{key}: {module} absent from {manifests[0]}")
+          PY
+          if python tools/merge_lean_closure_manifests.py "$W/inputs" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests 4; then
+            echo "Using merged D12/D14 source closures"
+          else
+            echo "Artifact manifests conflict; fall back to the accepted D12 closure and recompile D14 sources"
+            rm -rf "$W/merged"
+            mkdir -p "$W/merged"
+            cp -a "$W/inputs/d12/closure/." "$W/merged/"
+          fi
+      - name: Unpack BB6Coverage and generate the original-source D0=14,D1=18 child
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-canonical117
+          mkdir -p "$W/d14v18/generated"
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+          python "$D/generate_orbit_child.py" 14 7 18 "$W/d14v18/generated" 2>&1 | tee "$W/d14v18/discovery.log"
+          python "$D/compact_join.py" "$W/d14v18/generated/Box27Orbit14V18Source.lean"
+      - name: Compile the exact 117-key conditional Box27 parent equivalence
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-canonical117
+          sources=(
+            --source-root "$W/inputs/d14v03/generated"
+            --source-root "$W/inputs/d14v04/generated"
+            --source-root "$W/inputs/d14v20/generated"
+            --source-root "$W/d14v18/generated"
+            --source-root "$D"
+          )
+          python tools/lean_compile_closure.py --workdir "$W/closure" "${sources[@]}" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117 --artifact-name raw10-box27-canonical117 --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27CanonicalAfter14V03V04V20.lean" --provenance-input "$D/Box27CanonicalD12Reduction.lean" "$D/Box27CanonicalAfter14V03V04V20.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit14V18.bound BB6.Agent49.Box27Orbit14V18.source_bound
+      - name: Upload checked 117-key parent quotient
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-canonical117
+          path: |
+            /tmp/box27-canonical117/closure/
+            /tmp/box27-canonical117/d14v18/generated/
+            /tmp/box27-canonical117/d14v18/discovery.log
+            /tmp/box27-canonical117/lean.log
           if-no-files-found: error
