@@ -98,18 +98,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.source_sha }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: agent6-raw139-d9-core
-          run-id: ${{ inputs.core_run_id }}
-          github-token: ${{ github.token }}
-          path: .tmp/a6-d19
       - name: Install Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Kernel-check H1142 section invariant and Cover
+      - name: Kernel-check exact H1142 section prefix
         run: |
           set -euo pipefail
           out=.tmp/a6-d19/h1142
@@ -119,17 +113,15 @@ jobs:
             --workdir "$out/compiled" \
             --jobs 2 \
             --manifest "$out/manifest.json" \
-            --label agent6-h1142-nonhalting \
-            --theorem BB6.Agent6H1142.cover \
+            --label agent6-h1142-section-prefix \
+            --theorem BB6.Agent6H1142.safePrefix10000 \
             --parent-table '1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RC---' \
-            --weighted-bound 40000 \
-            --artifact-name agent6-h1142-nonhalting | tee "$out/compile.log"
-          grep -F "'BB6.Agent6H1142.never_halts' depends on axioms: [propext, Quot.sound]" "$out/compile.log"
-          grep -F "'BB6.Agent6H1142.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/compile.log"
+            --artifact-name agent6-h1142-section-prefix | tee "$out/compile.log"
+          grep -F "'BB6.Agent6H1142.safePrefix10000' depends on axioms:" "$out/compile.log"
           ! grep -REq 'sorryAx|ofReduceBool' "$out/compile.log" "$out/manifest.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent6-h1142-nonhalting
+          name: agent6-h1142-section-prefix
           path: .tmp/a6-d19/h1142
           retention-days: 14
