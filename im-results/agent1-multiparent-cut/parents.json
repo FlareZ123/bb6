@@ -223,10 +223,51 @@
     "holes": 6,
     "query_steps": 6,
     "query_slot": 7,
-    "depth": 3,
+    "depth": 6,
     "limit": 1000,
     "bound": 1000,
-    "certified": []
+    "certified": [
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF0LB0LB---",
+        "module": "Raw17ReSweepL0",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepL0.safe"
+      },
+      {
+        "table": "1RB1LE1RC0LC1LB0RD0RD0RE1LF0LB1RA---",
+        "module": "Raw17ReSweepL1",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepL1.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF---0RB0RE",
+        "module": "Raw17ReSweepR0",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepR0.safe"
+      },
+      {
+        "table": "1RB1RD1RC0LC1LB0RD0RD0RE1RF---0RB1LA",
+        "module": "Raw17ReSweepR1",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepR1.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD1RE1LF1RF1RA0LB",
+        "module": "Raw17D11ReBlock",
+        "width": 2,
+        "cap": 1,
+        "mod": 3,
+        "runs": 3,
+        "flip": false,
+        "import_module": "Raw17D11ReBlockConsumer",
+        "safe": "BB6Generated.Raw17D11ReBlock.safe"
+      }
+    ],
+    "auto_late_state_far": true
   },
   "raw17_0lc_0rd_0rd_0le": {
     "table": "1RB---1RC0LC1LB0RD0RD0LE------------",
