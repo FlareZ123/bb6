@@ -83,6 +83,12 @@ def preflight_merge(core, shards):
 
     expected_metadata = manifest_identity(base)
     metadata_mismatches = []
+    if base.get("schema_version") != 1:
+        metadata_mismatches.append({
+            "folder": str(core),
+            "expected_schema_version": 1,
+            "actual_schema_version": base.get("schema_version"),
+        })
     module_conflicts = []
     unsafe_paths = []
     merged = {}
