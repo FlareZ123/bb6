@@ -96,6 +96,7 @@ jobs:
             build_module Agent49FlatDrainSource agent49-parity623/FlatDrainSource
             build_module FlatDrainChargeSource agent27-623-root-scan/FlatDrainChargeSource
             build_module FailureBudgetDecoder agent27-623-root-scan/FailureBudgetDecoder | tee failure-decoder-axioms.log
+            build_module FailureBudgetNearPower agent27-623-root-scan/FailureBudgetNearPower | tee -a failure-decoder-axioms.log
             if grep -Eq 'sorryAx|native_decide|Lean.ofReduceBool|Lean.ofReduceNat' failure-decoder-axioms.log; then
               exit 1
             fi

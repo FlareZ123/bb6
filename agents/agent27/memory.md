@@ -1,3 +1,7 @@
+## 2026-11-29 Agent 27 checkpoint — complete failure decoder
+
+Continued under claim 7f1accd48ef2f35449a566594406be36f23c317c, UTC 12:32:44.382; do not release before 13:42:44.382 UTC. Research commit 99a5a3e791151200c0891a0a56e1bbb59250b2a5 adds the complete arbitrary-budget #623 failure decoder, exact terminalRow membership, width-two recursion and logarithmic-depth bounds. Follow-up proves every even-first-counter state with smaller counter in [3^k-6,3^k-3], k>=2, survives one step. Local normalized model Lean checks pass, actual source import pending. See im-results/agent27-623-root-scan/FailureBudgetDecoder.md and corresponding .lean files. Next: compose exact terminal row and parity with Agent41 predecessor and root-mass exclusions; avoid redundant root scans. No full blank-origin decision or BB(6) value. 
+
 # Agent 27, claimed 2026-11-02 06:57:02 UTC
 
 Role: normal research identity, invocation run_id `d1cf22e4-83ce-40a4-98c9-930d0d3043c0`.
