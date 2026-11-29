@@ -46,7 +46,7 @@ on:
         type: boolean
         default: false
       raw44_membership:
-        description: 'Source-check exact Raw44 literal membership in the authenticated Canonical38 roster'
+        description: 'Source-check exact Raw44 literal membership in the current Canonical37 roster'
         required: false
         type: boolean
         default: false
@@ -117,36 +117,42 @@ jobs:
             | tee /tmp/a10-raw112-after-raw39.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
           cat /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
-      - name: Source-check exact Raw44 membership in authenticated Canonical38
-        if: ${{ inputs.raw44_membership }}
+      - name: Source-check exact Raw44 membership in authenticated Canonical37
+        if: \${{ inputs.raw44_membership }}
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
-          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
-          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root, found ${#canonical_dirs[@]}" >&2; exit 1; }
-          canonical="${canonical_dirs[0]}"
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n')
+          test "\${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root, found \${#canonical_dirs[@]}" >&2; exit 1; }
+          canonical="\${canonical_dirs[0]}"
           test -s "$canonical/Raw112Canonical38AfterRaw39.olean"
           out="$work/raw44-membership"
           mkdir -p "$out"
           lean --version | tee "$out/lean-version.txt"
-          LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw44Canonical38Membership.olean" \\
+          LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw47Canonical37ConditionalAfterRaw112.olean" \
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean 2>&1 | tee "$out/raw47-compile.log"
+          LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw44Canonical38Membership.olean" \
             im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean 2>&1 | tee "$out/compile.log"
           cat > "$out/Raw44MembershipAudit.lean" <<'LEAN'
           import Raw44Canonical38Membership
+          #print axioms BB6.Agent50Raw44Canonical38.raw44_occurs_once_in_roster38
           #print axioms BB6.Agent50Raw44Canonical38.raw44_occurs_once
           LEAN
           LEAN_PATH="$canonical" lean "$out/Raw44MembershipAudit.lean" 2>&1 | tee "$out/axioms.log"
-          ! grep -Eq 'sorryAx|native_decide|error:' "$out/compile.log" "$out/axioms.log"
+          ! grep -Eq 'sorryAx|native_decide|error:' "$out/raw47-compile.log" "$out/compile.log" "$out/axioms.log"
+          python im-results/agent4-raw109/audit_axioms.py "$out/axioms.log" BB6.Agent50Raw44Canonical38.raw44_occurs_once_in_roster38
           python im-results/agent4-raw109/audit_axioms.py "$out/axioms.log" BB6.Agent50Raw44Canonical38.raw44_occurs_once
-          sha256sum im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean > "$out/source.sha256"
-      - name: Upload Raw44 Canonical38 membership evidence
+          sha256sum im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean \
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean > "$out/source.sha256"
+      - name: Upload Raw44 Canonical37 membership evidence
         if: always() && inputs.raw44_membership
         uses: actions/upload-artifact@v4
         with:
-          name: raw44-canonical38-membership
+          name: raw44-canonical37-membership
           path: |
             /tmp/a10-raw112-after-raw39/raw44-membership/
             im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean
           retention-days: 60
           if-no-files-found: warn
       - name: Download accepted Raw43 parent closure
