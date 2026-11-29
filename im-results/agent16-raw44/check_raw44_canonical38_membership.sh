@@ -27,6 +27,7 @@ PY
 printf '#!/bin/sh\nexec lean -j1 "$@"\n' > /tmp/raw44-canonical38-lean
 chmod +x /tmp/raw44-canonical38-lean
 python tools/lean_compile_closure.py --workdir "$O" --jobs 2 --lean /tmp/raw44-canonical38-lean \
+  --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
   --source-root "$P" --precompiled-manifest "$P/manifest.json" --precompiled-dir "$P" \
   --manifest "$O/manifest.json" --label raw44-canonical38-membership-probe \
   --theorem BB6.Agent16Raw44Canonical38MembershipProbe.probe \
