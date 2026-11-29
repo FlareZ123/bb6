@@ -13,6 +13,19 @@ open BB6.Agent29Raw47AfterRaw112Conditional
 abbrev p49 : PartialMachine :=
   refine (pathEnd root 2 (path.take 3)).1 (3,true) (some ⟨true,true,2⟩)
 
+/-- The literal seven-hole Raw49 parent table. -/
+def raw49Parent : PartialMachine := fun s =>
+  match s.1.val, s.2 with
+  | 0,false => some (some ⟨true,true,1⟩)
+  | 1,false => some (some ⟨true,true,2⟩)
+  | 2,false => some (some ⟨false,true,3⟩)
+  | 3,false => some (some ⟨true,false,3⟩)
+  | 3,true  => some (some ⟨true,true,2⟩)
+  | _,_ => none
+
+/-- The path-addressed parent is exactly the literal Raw49 table. -/
+theorem p49_literal : p49 = raw49Parent := by decide
+
 /-- The path-addressed table is rooted at the common blank first transition. -/
 theorem p49_root :
     p49 initialSlot = some (some ⟨true,true,1⟩) := by decide
@@ -29,6 +42,7 @@ theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
 theorem p49_count37 :
     (roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
+#print axioms p49_literal
 #print axioms p49_root
 #print axioms p49_count38
 #print axioms p49_distinct_p47
