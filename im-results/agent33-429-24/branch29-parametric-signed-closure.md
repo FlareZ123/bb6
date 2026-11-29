@@ -1,6 +1,6 @@
 # Parametric branch-29 signed-block closure: 30/31 root residues
 
-**Status:** exact symbolic computation with a reproducible checker; not yet a Lean-kernel theorem and not yet a complete BB(6) proof.
+**Status:** exact symbolic computation with a reproducible checker; Node CI run 46274670449 passed all 30-family, 183-Safe-family, and zero-open-leaf assertions. Not yet a Lean-kernel theorem and not yet a complete BB(6) proof.
 
 ## Result
 
