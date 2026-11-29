@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authenticate and consume seven already accepted exact source closures."""
+"""Authenticate and consume eight already accepted exact source closures."""
 from pathlib import Path
 import hashlib, json, os, subprocess, sys, zipfile
 ROOT=Path.cwd()
@@ -17,6 +17,7 @@ PINS=[
 (15223965605,"d8f73764cb912945de86323ed522d4960131a19ac8778a606a4464b1080d656f",16,456,"ZeroLE"),
 (15184991336,"ce7467bb20c0fffb792c9972f63abe18b98a9ac6bbfffb6a949d816fd95a74ce",17,533,"ZeroRE"),
 (15223957278,"d1b517a771b6e93300aa1f63af25c27a760c68fc9e4ce0d0532260a981544fb8",21,394,"ZeroRF"),
+(15318953019,"cbf68e8310e69c8f3c72385314a268fcd3dd5e614daa2f0a8f2ae0171842ccb",23,8543,"D0RF1Aggregate"),
 ]
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
@@ -33,10 +34,23 @@ for aid,pin,code,bound,suffix in PINS:
     with zipfile.ZipFile(z) as f:f.extractall(dest)
     z.unlink()
     manifests=list(dest.rglob("manifest.json"))
-    assert len(manifests)==1,(aid,manifests)
-    manifest=manifests[0];m=json.loads(manifest.read_text())
+    if suffix=="D0RF1Aggregate":
+        candidates=[p for p in manifests
+                    if json.loads(p.read_text()).get("claim",{}).get("theorem")=="BB6.Agent3D0RF1Aggregate.parent_cover"]
+        assert len(candidates)==1,(aid,manifests)
+        manifest=candidates[0]
+    else:
+        assert len(manifests)==1,(aid,manifests)
+        manifest=manifests[0]
+    m=json.loads(manifest.read_text())
     assert m["lean_binary"]["sha256"]==sha(lean)
-    if bound is not None:
+    if suffix=="D0RF1Aggregate":
+        assert json.loads(m["claim"]["parent_table"])==[7,24,11,24,14,24,23,16,24,13,24,24]
+        assert m["claim"]["weighted_bound"]==8543
+        assert m["claim"]["theorem"]=="BB6.Agent3D0RF1Aggregate.parent_cover"
+        log=next(dest.rglob("compile.log"))
+        assert "'BB6.Agent3D0RF1Aggregate.parent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]" in log.read_text()
+    elif bound is not None:
         assert json.loads(m["claim"]["parent_table"])==[7,24,11,24,14,24,code,16,24,13,24,24]
         assert m["claim"]["weighted_bound"]==bound
         assert m["claim"]["theorem"]==f"BB6.Agent3Raw139E1ZeroRDD0{suffix}.weighted"
@@ -44,10 +58,13 @@ for aid,pin,code,bound,suffix in PINS:
         assert m["claim"]["theorem"]=="BB6.Agent3D0LF1Aggregate.parent_champion_cover"
     srcs={}
     for p in dest.rglob("*.lean"):srcs.setdefault(p.stem,[]).append(p)
-    objs={p.name:p for p in dest.rglob("*.olean")}
+    objs={}
+    for p in dest.rglob("*.olean"): objs.setdefault(p.name,[]).append(p)
     for row in m["modules"]:
-        mod=row["module"];p=objs[Path(row["olean_path"]).name]
-        assert sha(p)==row["olean_sha256"],(aid,mod,"object")
+        mod=row["module"]
+        candidates=objs.get(Path(row["olean_path"]).name,[])
+        p=next((q for q in candidates if sha(q)==row["olean_sha256"]),None)
+        assert p is not None,(aid,mod,"object",row["olean_sha256"],[str(q) for q in candidates])
         if mod in records:
             assert row["module_identity_sha256"]==records[mod]["module_identity_sha256"],(aid,mod,"identity")
             continue
@@ -66,4 +83,4 @@ for mod in ("Raw139E1ZeroRDD0Split","Raw139E1ZeroRDD0Half"):
     (OUT/(mod+".olean")).write_bytes((merged/(mod+".olean")).read_bytes())
     (OUT/(mod+".lean")).write_bytes((P/(mod+".lean")).read_bytes())
 (OUT/"producer-receipts.json").write_text(json.dumps(receipts,indent=2)+"\n")
-print("Accepted 12-residual exact parent join; 7 authenticated producer banks",flush=True)
+print("Accepted 11-residual exact parent join; 8 authenticated producer banks",flush=True)
