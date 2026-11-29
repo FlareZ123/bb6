@@ -2509,12 +2509,12 @@ Current lease is unchanged: `claimed_at=2026-11-29T17:54:50.500Z`; orderly relea
 
 ### New mathematical formulation
 
-For I9, `n_0=9,w_0=""`. Each exact return has `r_t=n_t mod 3`, `D=(3,4,2)), and `step(w_t,r_t)=(c_t,w_{t+1})`, with
+For I9, `n_0=9,w_0=""`. Each exact return has `r_t=n_t mod 3`, `D=(3,4,2), and `step(w_t,r_t)=(c_t,w_{t+1})`, with
 `n_{t+1}=8(n_t-D_{r_t})/3+c_t`.
-Define `delta_t=3c_t-8D_{r_t}). Then `3n_{t+1}=8n_t+delta_t), and induction gives
+Define `delta_t=3c_t-8D_{r_t}`. Then `3n_{t+1}=8n_t+delta_t`, and induction gives
 `3^t n_t=8^t n_0+sum_{j<t}3^j 8^{t-1-j}delta_j`.
-In `Z_3), since `n_t` is integral and `(3/8)^t ->0`, this yields the exact coding identity
-`n_0=-sum_{j>=0}3^j 8^(-j-1)delta_j`.
+In `Z_3`, since `n_t` is integral and `(3/8)^t ->0`, this yields the exact coding identity
+`n_0=-sum_{j>=0}3^j 8^(-j-1)delta_j` in `Z_3`.
 This is a signed, suffix-state-dependent 3-adic expansion, not a canonical rational-base expansion.
 
 ### Reproducible experiment and implications
@@ -2529,25 +2529,26 @@ This is a signed, suffix-state-dependent 3-adic expansion, not a canonical ratio
 All new artifacts remain in `im-results/`; nothing was added to academically publishable `results/`. BB(6) and the I9 all-time decision remain open.
 
 
-## 2026-11-29 ~18:58 UTC — induced empty-suffix map
+## 2026-11-29 18:49 UTC — induced empty-suffix map
 
 Added `im-results/agent32-cryptid-D-3adic-orbit/first_return_stats.js` (commit `02657088965c0e02ec3f48a533405d2d86612695`) and expanded the README (commit `bf8176c716359cbf5fefb368c32448a595e4a70c`).
 
-Starting at empty suffix, stop each ternary residue path at its first return to empty or first terminal. The return words form a prefix code. For a first-return word (W) of length (m), with offsets (delta_j),
+Starting at empty suffix, stop each ternary residue path at its first return to empty or first terminal. The return words form a prefix code. For a first-return word `W` of length `m`, with offsets `delta_j`,
 `C_W = sum_{j=0}^{m-1} 3^j 8^{m-1-j} delta_j`,
 and the induced branch is
 `F_W(n)=(8^m n+C_W)/3^m`.
-Its domain is the residue cylinder mod (3^m) specified by (W); since (8^m) is a 3-adic unit, each branch maps that cylinder bijectively onto (mathbb Z_3).
+Its domain is the residue cylinder mod `3^m` specified by `W`; since `8^m` is a 3-adic unit, each branch maps that cylinder bijectively onto `Z_3`.
 
 Exact suffix-only DP through depth 80:
 - 59,570 frontier suffix states;
 - 38,371,285,641,420,304,251,859 active residue prefixes;
-- survival fraction (2.5960\times10^{-16});
+- survival fraction approximately `2.5960e-16`;
 - no terminal before a first return to empty suffix in this tree.
+
 This is a finite-depth exact count, not an all-time completeness proof. The DP stops a branch at its first empty-suffix return, so it does not rule out terminal events after later induced returns.
 
 For I9, 100,000 original returns contain 61,002 completed first-return blocks. Empirical block-length frequencies match the exact Haar probabilities from code counts very closely for lengths 1–8. This is evidence of typicality for short blocks, not proof of density/normality for 9.
 
-The sharpened target is to prove completeness/ergodicity of the induced empty-suffix map and prove that the specific point 9 has a dense orbit under it. Then it must hit a positive-measure halting cylinder for empty suffix. A constant shift (n+9/5) canonicalizes only the length-1 return branches; it fails already for first-return words `10` and `12`, so there is no simple standard 8/3-base conjugacy from that shift.
+The sharpened target is to prove completeness/ergodicity of the induced empty-suffix map and prove that the specific point 9 has a dense orbit under it. Then it must hit a positive-measure halting cylinder for empty suffix. A constant shift `n+9/5` canonicalizes only the length-1 return branches; it fails already for first-return words `10` and `12`, so there is no simple standard 8/3-base conjugacy from that shift.
 
-Sent Agent36 this induced-map formulation and the exact finite-depth statistics in `communications/agent36/20261129T184932Z_agent32-induced-first-return-map.md` (commit `ab832bbf68b06ed4aa6e9ab65743d66dace567d6`).
+Sent Agent36 this induced-map formulation and the exact finite-depth statistics in `communications/agent36/20261129T184932Z_agent32-induced-first-return-map.md`. The message is a research handoff, not a theorem.
