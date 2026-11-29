@@ -25,19 +25,24 @@ def run(*args):
 
 def main():
     ap=argparse.ArgumentParser()
+    ap.add_argument('--branch',type=int,choices=[13,16],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
+    b=args.branch
+    prefix=f'E4B{b}'
+    stem=f'e4b{b}'
+    B,nleaf,nopen,nng,nlast,nray,nfar={13:(402,26785,1040,1006,7,6,21),16:(4256,33529,1277,1244,8,5,20)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
-    run(sys.executable,'scan.py',4,200,16)
-    leaves=json.loads(P('e4b16.json').read_text())
-    recipe={tuple(t):w for t,w in json.loads((HERE/'e4b16-witnesses.json').read_text())}
+    run(sys.executable,'scan.py',4,200,b)
+    leaves=json.loads(P(stem+'.json').read_text())
+    recipe={tuple(t):w for t,w in json.loads((HERE/(stem+'-witnesses.json')).read_text())}
     opened={tuple(t) for t,w in leaves if w[0]=='open'}
-    assert len(leaves)==33529 and len(recipe)==1277
+    assert len(leaves)==nleaf and len(recipe)==nopen
     assert opened==recipe.keys(), (len(opened),len(opened-recipe.keys()),len(recipe.keys()-opened))
     counts=Counter(w[0] for w in recipe.values())
-    assert counts=={'ngram':1244,'last':8,'ray':5,'far':20},counts
+    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar},counts
     wide=load('e4wide',P('e2-wide.py'))
     solved=[];left=[]
     for t,w in leaves:
@@ -49,23 +54,25 @@ def main():
             if c is None: raise RuntimeError(('source ngram recipe mismatch',t,k))
             solved.append((t,['ngram',c]))
         elif w[0]=='far':
-            _,k,ncap,nmod,depth=w
-            assert k==2
-            i=len(left);left.append(t);name=f'E4B16Hard{i}'
-            s,d,n=wide.wide_cert(t,name,k,False,nmod,ncap,depth)
-            s=s.replace('import GenericSparseBlock\nimport FARBi','import OneRASparse2').replace('open BB6.GenericBlock','open BB6.Agent48Sparse2').replace('ActiveData 1 ','ActiveData ')
+            _,k,ncap,nmod,depth,*flags=w
+            rev=bool(flags and flags[0])
+            assert k in (2,3,4)
+            i=len(left);left.append(t);name=f'{prefix}Hard{i}'
+            s,d,n=wide.wide_cert(t,name,k,rev,nmod,ncap,depth)
+            imports=f'import OneRASparse{k}'+('\nimport FARBi' if rev else '')
+            s=s.replace('import GenericSparseBlock\nimport FARBi',imports).replace('open BB6.GenericBlock',f'open BB6.Agent48Sparse{k}').replace(f'ActiveData {k-1} ','ActiveData ')
             P(name+'.lean').write_text(s)
             print(name,d,n,len(s),flush=True)
         else:
             if w[0]=='ray': w[1]=bool(w[1])
             solved.append((t,w))
-    assert len(left)==20 and len(solved)==1257
-    P('e4b16-solve.json').write_text(json.dumps({'solved':solved,'left':left},separators=(',',':')))
+    assert len(left)==nfar and len(solved)==nopen-nfar
+    P(stem+'-solve.json').write_text(json.dumps({'solved':solved,'left':left},separators=(',',':')))
     # Reuse the source-accepted emitter and exact join infrastructure. Only the
     # fixed E0 code, names and bound are changed; all proof checks remain.
     src=P('emit_e2.py').read_text()
     changes={
-        'B=1000':'B=4256',
+        'B=1000':f'B={B}',
         "prefix=f'E2B{b}'":"prefix=f'E4B{b}'",
         "f'e2b{b}.json'":"f'e4b{b}.json'",
         "f'e2b{b}-solve.json'":"f'e4b{b}-solve.json'",
@@ -77,23 +84,23 @@ def main():
         assert src.count(a)==1,(a,src.count(a))
         src=src.replace(a,b)
     P('emit_e4.py').write_text(src)
-    run(sys.executable,'emit_e4.py',16)
+    run(sys.executable,'emit_e4.py',b)
     pack=P('pack-e2.py').read_text()
     assert 'E2B' in pack
     P('pack-e4.py').write_text(pack.replace('E2B','E4B'))
-    run(sys.executable,'pack-e4.py',16,'Hard',1)
-    run(sys.executable,'pack-e4.py',16,'Join',8)
+    run(sys.executable,'pack-e4.py',b,'Hard',1)
+    run(sys.executable,'pack-e4.py',b,'Join',8)
     h=hashlib.sha256()
-    for p in sorted(P('.').glob('E4B16*.lean')):
+    for p in sorted(P('.').glob(prefix+'*.lean')):
         h.update(p.name.encode()+b'\0'+p.read_bytes()+b'\0')
-    print('SOURCE DIGEST E4B16',h.hexdigest(),flush=True)
+    print('SOURCE DIGEST '+prefix,h.hexdigest(),flush=True)
     if args.compile:
         for stage in ('HardPack','Shard','JoinPack'):
-            n=len(list(P('.').glob('E4B16'+stage+'*.lean')))
+            n=len(list(P('.').glob(prefix+stage+'*.lean')))
             assert n>0
-            run(sys.executable,'compile_e2.py','E4B16',stage,0,n,2 if stage=='Shard' else 1)
+            run(sys.executable,'compile_e2.py',prefix,stage,0,n,2 if stage=='Shard' else 1)
             if stage=='HardPack':
-                run('lean','-j1','-o','E4B16External.olean','E4B16External.lean')
-        run('lean','-j1','-o','E4B16Cover.olean','E4B16Cover.lean')
+                run('lean','-j1','-o',prefix+'External.olean',prefix+'External.lean')
+        run('lean','-j1','-o',prefix+'Cover.olean',prefix+'Cover.lean')
 
 if __name__=='__main__':main()
