@@ -155,10 +155,12 @@ let block = "";
 let blocks = 0;
 const rootLengthCounts = new Map();
 const rootWordCounts = new Map();
+const rootDigits = [];
 let terminalAt = null;
 
 for (let t = 0; t < ROOT_RETURNS; t++) {
   const r = Number(n % 3n);
+  rootDigits.push(r);
   block += String(r);
   const result = step(w, r);
   if (result === null) {
@@ -180,6 +182,32 @@ for (let t = 0; t < ROOT_RETURNS; t++) {
     rootWordCounts.set(block, (rootWordCounts.get(block) || 0) + 1);
     block = "";
   }
+}
+
+const itineraryBlockStats = [];
+const digitString = rootDigits.join("");
+for (let k = 1; k <= 8; k++) {
+  const counts = new Map();
+  for (let i = 0; i + k <= digitString.length; i++) {
+    const word = digitString.slice(i, i + k);
+    counts.set(word, (counts.get(word) || 0) + 1);
+  }
+  const total = digitString.length - k + 1;
+  const bins = 3 ** k;
+  const expected = total / bins;
+  let chiSquare = 0;
+  let min = Infinity;
+  let max = -Infinity;
+  let zeroBins = 0;
+  for (let j = 0; j < bins; j++) {
+    const word = j.toString(3).padStart(k, "0");
+    const observed = counts.get(word) || 0;
+    min = Math.min(min, observed);
+    max = Math.max(max, observed);
+    if (observed === 0) zeroBins++;
+    chiSquare += (observed - expected) ** 2 / expected;
+  }
+  itineraryBlockStats.push({ k, total, bins, min, max, zeroBins, chiSquare });
 }
 
 const totalAtDepth = 3n ** BigInt(DEPTH);
@@ -228,6 +256,7 @@ const report = {
     requestedReturns: ROOT_RETURNS,
     completedFirstReturnBlocks: blocks,
     terminalAt,
+    itineraryBlockStats,
     unfinishedBlockAtEnd: block,
     topFirstReturnWords: [...rootWordCounts.entries()]
       .sort((a, b) => b[1] - a[1])
