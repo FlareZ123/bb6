@@ -135,9 +135,11 @@ theorem no_second_digit_wide_band_parent
     Nat.mul_le_mul_right s hcoef97
   have h97slt : 97*s < 3*n := lt_of_le_of_lt h97s hstrict
   have hsn : 2*s < n := by nlinarith
-  have hCbound : C < 220*n := by
+  have hCeq :C+50=165*n+110*s := by
     dsimp [C]
-    nlinarith [hsn]
+    omega
+  have hCbound : C < 220*n := by
+    nlinarith [hsn,hCeq]
   have h256pow : 256*2^d = 2^(d+8) := by
     rw [Nat.pow_add]
     norm_num
@@ -259,8 +261,7 @@ theorem no_second_digit_wide_band_parent
     rw [hexp,Nat.pow_add]
     norm_num
   have hCgt :48*n<C := by
-    dsimp [C]
-    nlinarith [hnpos]
+    nlinarith [hCeq,hnpos]
   have hCUgt :48*n*U<C*U :=
     Nat.mul_lt_mul_of_pos_right hCgt (by positivity)
   have hthreeS :3*n*S<3*n*u^(2*r) :=
@@ -297,8 +298,7 @@ theorem no_second_digit_wide_band_parent
   have hParentSum :16*A*P A r=C+55*D*(2*q+3) := by
     have h110a :110*a=165*n+275 := by nlinarith [hval2,h3n]
     rw [hDdef]
-    dsimp [C]
-    nlinarith [hy',hq',h110a,hpowStep]
+    nlinarith [hy',hq',h110a,hpowStep,hCeq]
   have hParentDiff :16*A*P A r-C=55*D*(2*q+3) := by omega
   have hDdivBase :D∣(16*A*P A r-C) :=
     ⟨55*(2*q+3),hParentDiff⟩
@@ -575,8 +575,7 @@ theorem no_second_digit_wide_band_parent
     have hpZ :p∣z := hpZ'
 
     have hCdecomp :C=165*n+5*(22*s-10) := by
-      dsimp [C]
-      ring
+      omega
     have hpDz :p∣D*z := by
       rcases hpZ with ⟨v,hv⟩
       exact ⟨D*v,by rw [hv]; ring⟩
