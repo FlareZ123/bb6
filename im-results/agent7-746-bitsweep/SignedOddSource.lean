@@ -20,8 +20,8 @@ theorem odd_budget_chain_signed {a v x0 x H W : Nat}
     (hc : OddBudgetChain a v x0 x H W) :
     OddChain a v (x0:Int) (x:Int) H W := by
   induction hc with
-  | nil x => exact OddChain.nil _
-  | @snoc x0 x y H W k m t prev hk hv heq ih =>
+  | nil => exact OddChain.nil _
+  | @snoc x y H W k m t prev hk hv heq ih =>
     exact OddChain.snoc ih hk hv (cast_scaled m t k x y heq)
 
 /-- This theorem does not require the starting state to be the first odd
