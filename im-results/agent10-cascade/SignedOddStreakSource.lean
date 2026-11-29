@@ -70,11 +70,11 @@ theorem source_odd_streak_signed_residue
     (hU : b.natAbs ≤ U) (hvU : 6*(2*L+5) ≤ U)
     (hUpos : 0 < U)
     (hgap : W*((U+(2*L+5))*(2*L+6)) < 2^a) :
-    ∃ a' C' b' : Nat × Int × Int,
-      a'.1 ≤ a ∧
-      ((2*endH+5 : Nat) : Int) = (2:Int)^a'.1*a'.2.1+a'.2.2 ∧
-      (3:Int) ∣ a'.2.1 ∧ (3:Int) ∣ a'.2.2 ∧
-      (a'.2.2.natAbs+(2*L+5))*(2*L+6) < 2^a'.1 := by
+    ∃ a' : Nat, ∃ C' b' : Int,
+      a' ≤ a ∧
+      ((2*endH+5 : Nat) : Int) = (2:Int)^a'*C'+b' ∧
+      (3:Int) ∣ C' ∧ (3:Int) ∣ b' ∧
+      (b'.natAbs+(2*L+5))*(2*L+6) < 2^a' := by
   exact chain_residue (source_odd_streak_signed_chain hs ha hL)
     C b U h0 hC3 hb3 hU hvU hUpos hgap
 
