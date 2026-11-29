@@ -135,7 +135,7 @@ theorem high74_6405_to_bGeneral (j m : Nat) (X : List Sym) :
       (boundary 1 true (U 5 7 ++ (U 3 (j+1) ++ AB (m+1) ++ X))
         (counter 1 .s6405))
       (boundary 4 true (S 3::S 3::S 3::X)
-        (S 1::(TA m ++ U 1 j ++ U 1 8 ++ S 5::S 2::S 1::S 5::[]))) := by
+        (S 1::(TA m ++ U 1 j ++ U 1 8 ++ S 5::U 1 4 ++ S 5::S 2::S 1::S 5::[]))) := by
   exact Reach.trans
     (high74_frontier6405 (U 3 (j+1) ++ AB (m+1) ++ X))
     (Reach.ext (fill_extends _ _) (frontier6405_to_bGeneral j m X))
