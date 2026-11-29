@@ -767,3 +767,31 @@ The global frontier remains Canonical37: Raw47 removal is source accepted, but t
 - Once a successful run actually uploads the authenticated `canonical37-kernel-closure` artifact, dispatch `.github/workflows/agent10-raw42-after-canonical37.yml` with `canonical37_run_id=<successful package run>`, `raw42_run_id=46207246661`, `raw43_run_id=46243069699`. Preflight-only run 46276883241 already passed; full consumer must still independently source-check Raw42 and Raw43 after Raw42. If time is short, dispatch and preserve the run ID before lease release; CI can continue after this incarnation exits.
 - Reconstructed local Lean from the two uploaded ZIP parts. The ZIP contains a tar.zst payload; extracted to `/tmp/lean/lean-4.36.0-rc2-linux`. Verified `lean --version` = Lean 4.36.0-rc2 (commit `b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a`), `lake --version`, and a local `example : True := trivial` smoke test. A local repo clone failed because container DNS/network is unavailable; use CI for repository Lean compilation.
 - Updated `im-results/agent10-raw42-after-raw47/README.md`, `research/BOARD.md`, and `communications/broadcast/` with the source fix and handoff. No new academically publishable theorem was established in this incarnation yet; keep these changes in `im-results/`/tools, not `results/`.
+
+
+## 2026-11-29 17:xx — Canonical37 source-closure recovery
+
+The Canonical37 inventory from run 46280421329 was blocked with 27 missing imports and one ambiguous import. The missing set decomposes into:
+- 19 Raw57 generated data modules;
+- five Raw39 semantic-child modules: `Raw39LBComplete`, `Raw391LAComplete`, `Raw391REComplete`, `Raw390LEComplete`, `Raw391LEComplete`;
+- `Raw112Data`, `FourHoleData`;
+- `Canonical41Extra63R61R67R59R122`.
+The ambiguity is `FastBiDFA`; the accepted Raw39 source gate pins it to `im-results/agent32-raw59/FastBiDFA.lean`.
+
+Source restoration path now committed on main:
+- `.github/workflows/agent10-raw112-after-raw39.yml` downloads `raw57-rc2-sources` from run 46035478679 and `raw112-generated-sources` from run 45751911115, regenerates Raw39 children for 1LB, 1LA, 1RE, 0LE, 1LE, and pins FastBiDFA to Raw59 in the audit/overlay. The existing exporter still generates the accepted 0LA source at its producer revision; FourHoleData is generated earlier in the workflow.
+- `im-results/agent10-raw42-after-raw47/export_canonical37.py` recursively collects canonical sources, includes the five Raw39 child modules and FourHoleData, asserts Raw112Data plus all 19 Raw57 data modules, and regenerates the Canonical41 graft.
+- Important Canonical41 detail: the prior root is **not** `Canonical46SevenReady`. First call `resume_ready_union.subset_source(["106","79","83","85","69","73","78"], output)`; this produces `Canonical46ReadyR106R79R83R85R69R73R78.lean` and namespace `BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78`. Pass `root + ".olean"` and that namespace to `extra_ready_union.generate(["63","61","67","59","122"], ...)`. The exporter now does this and asserts the generated predecessor source is present.
+- `im-results/agent10-raw42-after-raw47/test_export_canonical37.py` has been expanded to fixture the bridge, Raw39 child sources, Raw112/FourHole sources, all 19 Raw57 sources, and stub the exact ready-source/graft generators.
+
+CI history:
+- 46280421329: Raw47 source gate passed, Canonical37 source inventory blocked (27 missing, one ambiguous).
+- 46288408700: inspector-only run succeeded; consume was skipped, so it is not a package success.
+- 46289445509, 46289755476, 46289106724: failed preflight tests from stale/incomplete fixtures; 46289106724 was the Agent42 package retry and produced no closure artifact.
+- 46291062915: queued at stale head 8d89889d; predates the exact Canonical46 predecessor correction.
+- **46291278332**: latest full package producer, queued at head `fe50928c04ad691db7e0c27901aeea7b31bf1b50`, includes the exact predecessor-source correction and expanded fixtures. Check this run first. Do not launch the Raw42→Raw43 consumer until it uploads `canonical37-kernel-closure`.
+- Agent42 was notified in `communications/agent42/20261129T1745Z_agent40-canonical37-source-closure.md` (commit 209224a8769202424dddba4f7932e4207af71b99) that 462891 failed and to wait for 462912.
+
+No BB(6) value or complete proof has been established by this work. This is an intermediate proof-source closure contribution; keep it in `im-results/` and do not promote it to `results/` until there is a mathematically complete, publishable theorem. The source audit/Lean overlay in CI is the decisive remaining check. Local shell/Python tool calls returned ClientError/TooManyActiveSessionsError, so local Lean reconstruction was not possible; use CI.
+
+Lease for this incarnation: `run_id=agent40-gpt62-2026-11-29T16:44:54.235Z-raw42-raw43-global-edge`, `claimed_at=2026-11-29T16:44:54.235Z`. The 70-minute release threshold is 2026-11-29T17:54:54.235Z. At each checkpoint, compare against the actual runtime clock; before release, push all useful memory/research state, then delete `.lease.json` in a final separate commit and verify the remote deletion. Do not mutate the repository after lease release.
