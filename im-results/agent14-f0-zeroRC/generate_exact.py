@@ -93,24 +93,24 @@ def chainE(w,n):
 class Cert:
     def __init__(self):
         self.edges=[];self.z=(0,'','');self.time=0
-    def edge(self,z,t,p):
+    def edge(self,z,t,p,action):
         assert t>0
-        self.edges.append((self.z,z,t,p));self.z=z;self.time+=t
+        self.edges.append((self.z,z,t,p,action));self.z=z;self.time+=t
     def primitive(self,t):
         z=self.z
         for _ in range(t):
             z=step(*z);assert z is not None
-        self.edge(z,t,'by decide')
+        self.edge(z,t,'by decide',f'.micro {t}')
     def e(self,w,r):
         assert self.z==df(w,r)
         e,t,u=chainE(w,1)
         assert (u,t)==advance_cost(w,1)
-        self.edge(ff(u,r),t,f'(Chain.one {e}) {blit(r)}')
+        self.edge(ff(u,r),t,f'(Chain.one {e}) {blit(r)}',f'.eval (tokens {lit(w)})')
         return u
     def push(self,m,u,r):
         assert self.z==df('O'*m+'Q'+u,r)
         self.edge(df(u,'00'+'111'*m+'1100'+r),9*m+10,
-                  f'dPush {m} {wlit(u)} {blit(r)}')
+                  f'dPush {m} {wlit(u)} {blit(r)}',f'.push {m} (tokens {lit(u)})')
     def over(self,w,r):
         assert self.z==df(w,r) and cap(w)==0
         if w[0]=='Q':
@@ -124,7 +124,7 @@ class Cert:
         a,b=split(w[1:]);assert set(a)<=set('O');m=len(a)+1
         if b=='S':
             self.edge((5,'10111','00'+'111'*m+'1100'+r),
-                      22+9*m,f'dOverflow {m} {blit(r)}')
+                      22+9*m,f'dOverflow {m} {blit(r)}',f'.overflow {m}')
             return
         assert b[0]=='Q';u=b[1:];k=cap(u);assert k<2
         self.push(m,u,r);rr='00'+'111'*m+'1100'+r
@@ -165,37 +165,35 @@ class Cert:
         raise RuntimeError('recovery limit')
     def compress(self):
         edges=[]
-        for a,b,t,p in self.edges:
+        for a,b,t,p,action in self.edges:
             if p=='by decide' and edges and edges[-1][3]=='by decide' and edges[-1][2]+t<=256:
-                aa,bb,tt,pp=edges.pop();assert bb==a
-                edges.append((aa,b,tt+t,p))
-            else:edges.append((a,b,t,p))
+                aa,bb,tt,pp,_=edges.pop();assert bb==a
+                edges.append((aa,b,tt+t,p,f'.micro {tt+t}'))
+            else:edges.append((a,b,t,p,action))
         self.edges=edges
     def emit(self,path):
         self.compress()
-        out=['import ZeroRCBatch','set_option autoImplicit false',
+        n=len(self.edges)
+        assert n==402,n
+        assert self.time==1191389403577,self.time
+        out=['import ZeroRCTrace','set_option autoImplicit false',
              'set_option maxRecDepth 1000000','set_option maxHeartbeats 0',
              'namespace BB6.Agent14F0ZeroRCRecursive',
              'open BB6Coverage BB6Coverage.Agent31Pump',
              "def bits (s : String) : List Bool := s.toList.map (· == '1')",
-             'def cfg (q : Fin 6) (l r : String) : Z0 := ⟨q,bits l,bits r⟩']
-        out += [f'def c{i} : Z0 := {cfg(z)}'
-                for i,z in enumerate([self.edges[0][0]]+[e[1] for e in self.edges])]
-        for i,(a,b,t,p) in enumerate(self.edges):
-            out.append(f'theorem e{i} : run0 ctr {t} c{i} = some c{i+1} := {p}')
-        def tree(i,j):
-            if j-i==1:return f'e{i}',self.edges[i][2]
-            k=(i+j)//2;a,t=tree(i,k);b,u=tree(k,j);name=f'j{i}_{j}'
-            out.append(f'theorem {name} : run0 ctr {t+u} c{i} = some c{j} := join0 {a} {b}')
-            return name,t+u
-        name,t=tree(0,len(self.edges));assert t==self.time
-        out += [f'theorem exact_hole : run0 ctr {self.time} ⟨0,[],[]⟩ = some c{len(self.edges)} := {name}',
-                f'theorem final_slot : c{len(self.edges)}.q = 1 ∧ c{len(self.edges)}.l.headD false = true := by decide',
-                f'theorem final_undefined : step0 ctr c{len(self.edges)} = none := by decide',
-                '#print axioms exact_hole','#print axioms final_slot','#print axioms final_undefined',
+             'def cfg (q : Fin 6) (l r : String) : Z0 := ⟨q,bits l,bits r⟩',
+             'def actions : List Action := [']
+        out += [f'  {e[4]}' for e in self.edges]
+        out += [']',f'def c{n} : Z0 := {cfg(self.z)}',
+                f'theorem exact_trace : evalTrace actions ⟨0,[],[]⟩ = some ({self.time}, c{n}) := by decide',
+                f'theorem exact_hole : run0 ctr {self.time} ⟨0,[],[]⟩ = some c{n} := evalTrace_sound actions ⟨0,[],[]⟩ c{n} {self.time} exact_trace',
+                f'theorem final_slot : c{n}.q = 1 ∧ c{n}.l.headD false = true := by decide',
+                f'theorem final_undefined : step0 ctr c{n} = none := by decide',
+                '#print axioms exact_trace','#print axioms exact_hole',
+                '#print axioms final_slot','#print axioms final_undefined',
                 'end BB6.Agent14F0ZeroRCRecursive']
-        Path(path).write_text('\n'.join(out)+'\n')
-        print('edges',len(self.edges),'bytes',Path(path).stat().st_size,'time',self.time,'final',self.z)
+        Path(path).write_text('\\n'.join(out)+'\\n')
+        print('actions',len(self.edges),'bytes',Path(path).stat().st_size,'time',self.time,'final',self.z)
 
 if __name__=='__main__':
     c=Cert();c.primitive(53);w='OS';assert c.z==ff(w,'')
