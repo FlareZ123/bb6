@@ -1,4 +1,4 @@
-import Raw132LD1759Hub
+import FastFAR
 import SweepPumping
 
 set_option maxRecDepth 100000
@@ -14,7 +14,7 @@ abbrev D : Fin 6 := 3
 abbrev E : Fin 6 := 4
 abbrev F : Fin 6 := 5
 
-abbrev table : PartialMachine := BB6.Agent47Raw132LD1759Hub.table
+def table : PartialMachine := BB6Coverage.FAR.fromCodes [7,12,11,11,13,23,17,2,14,19,0,24]
 
 def hubRep (n : Nat) : Z0 := ⟨F,false::rep [true,true] (n+2) ++ [true],[]⟩
 def hub (n : Nat) : Z0 := ⟨F,false::List.replicate (2*n+5) true,[]⟩
