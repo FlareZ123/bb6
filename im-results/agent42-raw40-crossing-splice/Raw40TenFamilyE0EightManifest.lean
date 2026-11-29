@@ -49,7 +49,7 @@ def manifestTSV : String :=
     String.intercalate "\n" (manifest.map fun (address, table) => address ++ "\t" ++ table) ++ "\n"
 
 #eval do
-  IO.FS.writeFile "im-results/agent42-raw40-crossing-splice/E0Eight-66.tsv" manifestTSV
+  IO.FS.writeFile "E0Eight-66.tsv" manifestTSV
   IO.println "BEGIN_RAW40_E0_EIGHT_66"
   for (address, table) in manifest do
     IO.println (address ++ "\t" ++ table)
