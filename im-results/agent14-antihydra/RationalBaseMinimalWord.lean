@@ -294,6 +294,8 @@ theorem no_halt_before_13 (n : Nat) (hn : n < 13) : ¬ haltPredicate n := by
 #print axioms balance_eq_neg_one_iff
 #print axioms haltPredicate_iff_Aiter
 #print axioms haltPredicate_iff
+#print axioms balance_nonnegative_of_no_halt
+#print axioms no_halt_iff_prefix_weight
 #print axioms no_halt_before_13
 
 end BB6.Agent14AntihydraMinimalWord
