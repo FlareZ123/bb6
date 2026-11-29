@@ -1,7 +1,7 @@
 import Group52Witness
 
 namespace BB6.Agent21F301
-open BB6.Coverage BB6.RosterMerge
+open BB6.Coverage BB6.RosterMerge BB6.Agent13BlankDelay
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 
@@ -333,12 +333,24 @@ theorem member0_weighted_of_no_section_halt (B : Nat)
   have ht := (BB6.CoverageAdapter.halts_agree (literal BB6.Agent21Group52.member0) n).mpr hn
   exact False.elim (h (n+1) ((blank_section_halt_iff _).mpr ht))
 
-#print axioms sweepB
-#print axioms section_run
-#print axioms section_terminal
-#print axioms section_none_iff
-#print axioms sectionHalt_iff
-#print axioms exact_machine
-#print axioms blank_section_halt_iff
-#print axioms member0_weighted_of_no_section_halt
+/-- Complete weighted transport for all four group-52 literals. -/
+theorem all_group52_weighted_f301 (B : Nat) (h : ∀ n, ¬ SectionHalt [] [] n) :=
+  BB6.Agent21Group52.all_weighted_bounds_group52 B (member0_weighted_of_no_section_halt B h)
+
+-- The shared source-closure audit selects the eight uniquely suffixed receipts.
+theorem sweep_f301 := sweepB
+theorem section_run_f301 := section_run
+theorem section_terminal_f301 := section_terminal
+theorem section_none_iff_f301 := section_none_iff
+theorem sectionHalt_iff_f301 := sectionHalt_iff
+theorem exact_machine_f301 := exact_machine
+theorem blank_section_halt_iff_f301 := blank_section_halt_iff
+#print axioms sweep_f301
+#print axioms section_run_f301
+#print axioms section_terminal_f301
+#print axioms section_none_iff_f301
+#print axioms sectionHalt_iff_f301
+#print axioms exact_machine_f301
+#print axioms blank_section_halt_iff_f301
+#print axioms all_group52_weighted_f301
 end BB6.Agent21F301
