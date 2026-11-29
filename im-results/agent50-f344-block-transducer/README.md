@@ -179,3 +179,10 @@ A no-replay source fallback is queued as run `46252214098` (`target=anchor_sourc
 - Both corrected bridge source runs failed during original-source compilation: bridge1 `46250601346`, bridge2 `46250605159`. The empty-right-tail simplification was corrected, so these are new failures; inspect the failed-job tails before changing the generator again. No bridge source acceptance is claimed.
 - The no-replay anchor source fallback `46252214098` is now running against the preserved 703 MB artifact.
 - The generic arbitrary-left-tail pump source gate remains green (`46249520860`).
+
+
+### Bridge endpoint diagnosis and corrected reruns (2026-11-29 10:45Z)
+
+Actions MCP failed-job tails for `46250601346` and `46250605159` show the same precise line-41 type mismatch: the generated start-left padding proof retains `[] ++ false :: PhaseN.finalBits`, while the goal is normalized to `false :: (PhaseN.finalBits ++ replicate pad false)`. The 4096-width bridge bank modules all compiled and their axiom audits were clean; this is a list-normalization issue, not heartbeat exhaustion or a failed simulation.
+
+Commit `641be9db7f2fa3752f2c6af1bcd492f6dfc3ca7e` updates all four generated padding proofs in `gen_bridge_endpoint.py` to use `simpa [List.nil_append, List.cons_append, List.append_assoc]`. Corrected bridge reruns are queued: **46253769197** (bridge1) and **46253772999** (bridge2). Each regenerates its own exact DAG and compiles the corrected endpoint. No source acceptance is claimed until these finish.
