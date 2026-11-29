@@ -18,3 +18,7 @@ The adapter `Raw46_0LeBase.lean` reuses `BB6.Agent12Raw46.parent`, its blank-roo
 The shared `multiParentCut` workflow compiles the generated root and full source closure with Lean 4.36.0-rc2, rejects `sorryAx` / `native_decide`, and audits every emitted root declaration against the standard axiom set.
 
 A complete child Cover requires an empty residual frontier plus successful original-source Lean compilation and the root axiom audit. Until then, preserve the exact conditional refinement and do not promote it to a Cover.
+
+## Source-check status
+
+Run 46244459421 compiled the adapter's exact table, root preservation, no-assigned-halt, TNF-support extension, and E0-at-step-7 query declarations successfully. It failed only at the later `nextCut` / `TNFQuotientCompatible` names, which were then made explicit by importing `Agent46CanonicalCut`. The full corrected run 46244970713 is still in the dependency-closure step; no emitted frontier or parent refinement is accepted yet.
