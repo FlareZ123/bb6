@@ -56,7 +56,12 @@ def main() -> None:
     start_left = bools(phase0_data["left"])
     start_right = bools(phase0_data["right"])
     start_sentinel = bl(phase0_data["sentinel"])
-    start_left_target = f"({start_left} ++ ({start_sentinel} :: Phase0.finalBits))"
+    # Match the pre-event's exact normal form when the left prefix is empty.
+    start_left_target = (
+        f"({start_left} ++ ({start_sentinel} :: Phase0.finalBits))"
+        if phase0_data["left"]
+        else f"({start_sentinel} :: Phase0.finalBits)"
+    )
     start_left_pad = f"(bridge0Summary.a.h - ({len(phase0_data['left']) + 1} + Phase0.finalBits.length))"
     start_right_pad = f"(4096 - bridge0Summary.a.h - {len(phase0_data['right'])})"
     end_left_target = "(bridge0NextPrefix.l ++ BB6.Agent50F344Finite.Phase1.initialBits)"
@@ -100,10 +105,10 @@ theorem bridge0_start_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} bridge0Summary.a [] []).l {start_left_target}
     rw [bridge0_start_left_padded]
-    simpa using word_symm (word_append_zeros {start_left_target} {start_left_pad})
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros {start_left_target} {start_left_pad})
   · change WordEq (cfg {WIDTH} bridge0Summary.a [] []).r {start_right}
     rw [bridge0_start_right_padded]
-    simpa using word_symm (word_append_zeros {start_right} {start_right_pad})
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros {start_right} {start_right_pad})
 
 theorem bridge0_end_left_padded :
     (cfg {WIDTH} bridge0Summary.b [] []).l =
@@ -119,10 +124,10 @@ theorem bridge0_end_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} bridge0Summary.b [] []).l {end_left_target}
     rw [bridge0_end_left_padded]
-    simpa using word_symm (word_append_zeros {end_left_target} {end_left_pad})
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros {end_left_target} {end_left_pad})
   · change WordEq (cfg {WIDTH} bridge0Summary.b [] []).r []
     rw [bridge0_end_right_padded]
-    simpa using word_symm (word_append_zeros [] {end_right_pad})
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros [] {end_right_pad})
 
 theorem bridge0_entry :
     EqExec (phase0_preEvent BB6.Agent50F344Finite.Phase0.finalBits)
