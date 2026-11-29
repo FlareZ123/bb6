@@ -146,18 +146,28 @@ theorem externalCheckE4_sound (p : PartialMachine)
       exact weighted_to_decided 4261 m hfirst hw
 
 def branchResidualsE4 (tree : Tree) : List (Array Nat) :=
-  residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 8
-    (BB6.Agent48Box11Lift.entry 4) tree
+  -- The older TreeLift traversal may reach a leaf whose witness is not
+  -- .external. Apply the source-sound external checker to every surviving
+  -- cylinder, independently of its original leaf witness.
+  (residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 8
+    (BB6.Agent48Box11Lift.entry 4) tree).filter
+      (fun ds => !(externalCheckE4 (fromCodes ds)))
 
 theorem branch_sound_e4 (tree : Tree) (m : Machine)
     (hm : Fits BB6.Agent48Box11.baseBox m)
     (hp : compatible (fromCodes ((BB6.Agent48Box11Lift.entry 4))) m)
     (h : ∀ ds ∈ branchResidualsE4 tree,
       compatible (fromCodes ds) m → DecidedBelow 4261 m) :
-    DecidedBelow 4261 m :=
-  residuals_sound 4261 externalCheckE4 externalCheckE4_sound
+    DecidedBelow 4261 m := by
+  apply residuals_sound 4261 externalCheckE4 externalCheckE4_sound
     BB6.Agent48Box11.baseBox (1,true) 8
-    (BB6.Agent48Box11Lift.entry 4) tree (by rfl) m hm hp h
+    (BB6.Agent48Box11Lift.entry 4) tree (by rfl) m hm hp
+  intro ds hds hcompat
+  by_cases he : externalCheckE4 (fromCodes ds) = true
+  · exact externalCheckE4_sound _ he m hcompat
+  · apply h ds _ hcompat
+    apply List.mem_filter.mpr
+    exact ⟨hds, by simp [he]⟩
 
 theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
     (hm : Fits raw10Remainder[11]! m)
