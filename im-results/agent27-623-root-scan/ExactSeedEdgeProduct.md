@@ -1,0 +1,62 @@
+# Exact-seed correction-only S-window product for machine #623
+
+**Status:** finite exact diagnostic, not an all-time invariant or a nonhalting proof.
+
+The previous edge-aligned plan identified the correction-only buffer \(B=34\ell_S+122\) and 84 non-rank-one suffixes, but had not joined those suffixes to the authentic reset seed. This product performs that join for the complete available edge trace.
+
+## Exact replay
+
+The product covers the 9,968 transitions \(D_{33}\to D_{34}\) through \(D_{10000}\to D_{10001}\), and target windows \(D_{34},\ldots,D_{10001}\). It reconstructs the blank-root orbit and each target S-window using exact BigInt arithmetic, checks the generated low-boundary and low/high extension records against Agent 48's edge data, runs the 736-state reset-output DFA, maps its output label into the 66-state paired-carry closure, and propagates the exact suffix.
+
+| Check | Result |
+|---|---:|
+| Target windows | 9,968 |
+| Edge/extension mismatches | 0 |
+| Windows without a reset | 0 |
+| Missing exact seed mappings | 0 |
+| Exact carry outside the universal image | 0 |
+| Window word length | 7–16 |
+| First reset witness length | 3–12 |
+
+The universal image-rank distribution is:
+
+| Rank | Windows |
+|---:|---:|
+| 1 | 9,884 |
+| 2 | 61 |
+| 3 | 10 |
+| 4 | 5 |
+| 5 | 1 |
+| 7 | 1 |
+| 8 | 3 |
+| 66 | 3 |
+
+The 84 rank-greater-than-one windows match **exactly** the previously recorded correction-only 84-index set. For every one of those windows, the reset label identifies an exact seed and the actual suffix yields one exact paired carry state. The actual state is always contained in the universal image.
+
+Crucially, rank-greater-than-one does not always imply ambiguity in the branch that the root actually takes: **21 of the 84** exceptions have a singleton active-branch projection; **63** still have multiple active-branch states. Across all 9,968 windows, 9,905 have singleton active-branch projection.
+
+## What the product does and does not close
+
+The observed transition graph has these exact statistics:
+
+| Product key | Distinct observed states | Branching states | Maximum outdegree |
+|---|---:|---:|---:|
+| Edge phase + reset label | 8,890 | 914 | 6 |
+| Edge phase + reset label + exact final carry | 9,936 | 32 | 2 |
+| Previous key + low-boundary outputs + low/high extensions | 9,968 | 0 | 1 |
+
+The final row is a deterministic chain over this finite trace, not a closed finite-state invariant: all 9,968 observed product states are distinct. Adding the exact boundary outputs removes the observed branching but does not produce a repeated state or prove an all-time transition law. The alternative drain-statistics-mod-9 key also removes observed branching but likewise has 9,968 distinct states.
+
+Thus the immediate ambiguity in the earlier phase/seed product was largely missing exact carry and boundary information. The remaining mathematical task is not to confuse the 84 universal failures with unknown authentic carries; it is to derive a root-history invariant or a genuinely closed transition on a smaller abstraction, especially for the 63 cases with non-singleton active-branch projection.
+
+## Reproduction and data
+
+Run from the repository root:
+
+```sh
+node im-results/agent27-623-root-scan/build_exact_seed_edge_product.js
+```
+
+The script checks the known 84-index set and all edge/extension alignments before writing [ExactSeedEdgeProduct.json](ExactSeedEdgeProduct.json). The JSON stores the per-window phase, reset label, exact seed, exact final paired-carry state, universal rank, active projection, and boundary data.
+
+**Interpretation boundary:** this is a reproducible finite-prefix computation. It does not prove reset closure for future windows, exclude the remaining 63 active-branch ambiguities, or establish nonhalting of machine #623.
