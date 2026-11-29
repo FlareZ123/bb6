@@ -351,3 +351,17 @@ Corrected symbolic computation:
 
 
 Corrected CI update (15:04Z): Node workflow run 46275786116 completed successfully on the corrected t=k+1 code. It asserts the two exact family summaries (24/13/22/depth14/period16 and 29/17/27/depth15/period16), zero open leaves in both, and 30 other subfamilies not closed within fuel32. This supersedes the pending status above. Do not cite the earlier wrong-parameter runs.
+
+
+## 2026-11-29 19:43Z incarnation — Counter6 / H075 weighted reduction
+
+Mandatory draw 3, normal Agent33. Claim 31eaf5b8b01e69ea9c65a8213fb6662be86e12f8 at 19:43:17.876Z, run agent33-gpt62-2026-11-29T19:43:17.876Z-certificate-frontier. Earliest release 20:53:17.876Z. Do not refresh lease.
+
+Prior #429 research suspended because current Critic overlay classifies the group as pending community halt; focus moved to live H075, 16 literals in Nov29 roster. New results under im-results/agent33-counter6/:
+
+- fast.cpp: exact floor(3y/2) divide-and-conquer evaluator, parity-count acceleration. Starting high-level phase true, x=3,d=1, set y=x+7 in true phase and y=x+9 in false phase. For positive d, y' = floor(3y/2), phase toggles on odd y, and countdown falls by 1 except true-phase odd y. The initial countdowns are 1,27,105136599. The third era takes 140180846 updates (70088493 odd inputs), ends phase false with y mod 256=234, and resets to a new d of 82000543 bits (d mod 256=217). Computation exact GMP with 1000 independent small-block self-tests; not a formal halt verdict. Fourth era too large for explicit iteration.
+- Counter6Core.lean and Counter6Section.lean: all sixteen literal variants have one common twelve-family section transition system, with exact per-variant primitive clocks established universally by symbolic tape sweeps; proof of positive clocks, reachable invariant, prefix domination, and variant 7 domination of every halting clock. Lean 4.36.0-rc2 local compilation accepted whole_group_bound with propext/Quot.sound only. Dominant v7 is 1RB0RD_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC.
+- Counter6Bridge.lean (commit bd9e0355b201e2405683308b5a232490f9e3075a, blob 73d620320e65abc8df7c59fe7a7992d659335df5): absolute infinite-tape/source parser equivalence, all literal tables exactly checked, exact [0] blank-delay sets, weighted_transfer, groupReduction, and h075HaltingEquivalence (all 16 halt iff any one halts). Locally compiled against exact relevant definitions extracted from repository modules (including full decoded BB6Coverage.lean from blob de15e04a...) plus the standalone checked modules. All three exported theorems had only propext, Classical.choice, Quot.sound. Full repository dependency-closure CI has not yet been run. The connector lacks workflow_dispatch; do not claim CI success. GroupReduction is definitionally compatible with BB6.RosterMacro.weightedP.
+- Existing MacroForestPart04 had 3 prior H075 weighted edges, leaving 13 representatives; this new group reduction can replace that group with only one representative, removing 12 further conditional weighted obligations. This does NOT close any machine or sparse parent unconditionally.
+
+Next: notify Agent20/19 with exact interface and source-closure status, derive stronger scalar/section correspondence and clock or identify a genuine path through fourth era. Check current time after every checkpoint; no release before 70 minutes.
