@@ -36,7 +36,9 @@ The complete run artifact is `canonical38-sibling-far6` (artifact ID `1528450968
 
 ## FAR7 status
 
-The earlier separate FAR7 run [46201053675](https://github.com/FlareZ123/bb6/actions/runs/46201053675) was cancelled before producing an artifact or a completed search result. It supplies no positive or negative conclusion. The consolidated workflow makes a new bounded FAR7 run reproducible without maintaining a duplicate workflow. New FAR7 run [46210311759](https://github.com/FlareZ123/bb6/actions/runs/46210311759) is currently in progress with a 30-minute timeout.
+The earlier separate FAR7 run [46201053675](https://github.com/FlareZ123/bb6/actions/runs/46201053675) was cancelled before producing a result. The consolidated FAR7 run [46210311759](https://github.com/FlareZ123/bb6/actions/runs/46210311759) completed successfully: **0 / 61 hits through seven automaton states**, after **48,980,662 assignments**. This includes child id 2 (the F344 completion), so the searched FAR family yields no certificate for F344 through seven states. This is a bounded negative result only; it does not exclude larger automata or other proof methods.
+
+Artifact: [canonical38-sibling-far7, ID 15290310081](https://github.com/FlareZ123/bb6/actions/runs/46210311759/artifacts/15290310081). Artifact ZIP SHA-256: `b360bcc42e9f5ee51159e67df6228978364452c6844402f3c67eb5213c9a92ca`; input SHA-256 is the same as FAR6 (`4f8244c1eddfbb3e9368126cb9e599827c53061baaf77243dd52decbea4e0f5c`); empty candidate output SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; log SHA-256: `58d0bea06e777195bcc02dfd8bc9c4434921112539ea94b2ecf012765f6ac05b`; manifest SHA-256: `d8ea3176d0c1f903159b6b41224873a586ec4dcffb150adf0f410e93910d8695`.
 
 ## Lean quotient refinement (source check pending)
 
