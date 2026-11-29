@@ -21,7 +21,7 @@ theorem c80_extends_p49 :
   rw [exact_parent]
   exact c80_extends_parent s
 
-/-- Final local aggregate: C80's exact Raw49Cut ancestry and weighted
+/-- Final local aggregate: C80's exact Raw49Cut ancestry and finite trajectory
     certificate, together with exact source Canonical37 parent membership. -/
 theorem aggregate :
     BB6.Agent19Raw49C80CutLink.aggregate ∧
