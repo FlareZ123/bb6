@@ -25,7 +25,7 @@ def cuts : List PartialMachine :=
   sideTables ++ [held, cycleTable, haltTable]
 
 def refined : List (BB6.Agent49Box.Box Slot Transition) :=
-  remainder firstOneB0_1LC cuts
+  remainder BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC cuts
 
 def openBoxes : List (BB6.Agent49Box.Box Slot Transition) :=
   refined.filter fun r => !(BB6.RectCover.covered slots closedBoxes r)
