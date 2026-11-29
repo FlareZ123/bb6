@@ -329,10 +329,9 @@ theorem div_add_of_mod_zero (x y m : Nat) (hm : 0 < m)
     simpa [hy] using h.symm
   have hsum : x+y = m*(x/m+y/m) := by
     calc
-      x+y = m*(x/m)+y := by
-        conv_lhs => rw [hxEq]
-      _ = m*(x/m)+m*(y/m) := by
-        conv_lhs => rw [hyEq]
+      x+y = m*(x/m)+y := congrArg (fun z => z+y) hxEq
+      _ = m*(x/m)+m*(y/m) :=
+        congrArg (fun z => m*(x/m)+z) hyEq
       _ = m*(x/m+y/m) := by rw [Nat.mul_add]
   rw [hsum]
   exact Nat.mul_div_cancel_left _ hm
@@ -346,8 +345,7 @@ theorem div_mul_of_mod_zero (x y m : Nat) (hm : 0 < m)
     simpa [hx] using h.symm
   have hprod : x*y = m*((x/m)*y) := by
     calc
-      x*y = (m*(x/m))*y := by
-        conv_lhs => rw [hxEq]
+      x*y = (m*(x/m))*y := congrArg (fun z => z*y) hxEq
       _ = m*((x/m)*y) := by ac_rfl
   rw [hprod]
   exact Nat.mul_div_cancel_left _ hm
@@ -363,9 +361,9 @@ theorem fChild_at (g : Affine) (q : Nat)
   have hdiv : (g.uA*q+g.uB)/2 = (g.uA/2)*q+g.uB/2 := by
     calc
       (g.uA*q+g.uB)/2 = (g.uA*q)/2+g.uB/2 :=
-        div_add_of_mod_zero _ _ _ (by decide) hAq hB
+        div_add_of_mod_zero _ _ 2 (by decide : 0 < 2) hAq hB
       _ = (g.uA/2)*q+g.uB/2 := by
-        rw [div_mul_of_mod_zero _ _ _ (by decide) hA]
+        rw [div_mul_of_mod_zero _ _ 2 (by decide : 0 < 2) hA]
   constructor
   · simpa [uAt,fChild] using hdiv.symm
   · simp [dAt,uAt,fChild,Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.add_assoc] <;> omega
@@ -386,17 +384,17 @@ theorem efChild_at (g : Affine) (q : Nat)
     calc
       (g.dA*q+g.dB+8)/8
           = (g.dA*q)/8+(g.dB+8)/8 :=
-            div_add_of_mod_zero _ _ _ (by decide) hDAq8 hDBplus8
+            div_add_of_mod_zero _ _ 8 (by decide : 0 < 8) hDAq8 hDBplus8
       _ = (g.dA/8)*q+(g.dB+8)/8 :=
-            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA8]
+            by rw [div_mul_of_mod_zero _ _ 8 (by decide : 0 < 8) hDA8]
   have hsumDiv4 :
       (g.dA*q+g.dB)/4 = (g.dA/4)*q+g.dB/4 := by
     calc
       (g.dA*q+g.dB)/4
           = (g.dA*q)/4+g.dB/4 :=
-            div_add_of_mod_zero _ _ _ (by decide) hDAq4 hDB4
+            div_add_of_mod_zero _ _ 4 (by decide : 0 < 4) hDAq4 hDB4
       _ = (g.dA/4)*q+g.dB/4 :=
-            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA4]
+            by rw [div_mul_of_mod_zero _ _ 4 (by decide : 0 < 4) hDA4]
   constructor
   · unfold uAt dAt efChild
     simp only [Nat.add_mul]
@@ -424,15 +422,15 @@ theorem sfChild_at (g : Affine) (q : Nat)
           = (g.dA*q)/8+(g.dB+20)/8 :=
             div_add_of_mod_zero _ _ _ (by decide) hDAq8 hDBplus20
       _ = (g.dA/8)*q+(g.dB+20)/8 :=
-            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA8]
+            by rw [div_mul_of_mod_zero _ _ 8 (by decide : 0 < 8) hDA8]
   have hsumDiv4 :
       (g.dA*q+g.dB)/4 = (g.dA/4)*q+g.dB/4 := by
     calc
       (g.dA*q+g.dB)/4
           = (g.dA*q)/4+g.dB/4 :=
-            div_add_of_mod_zero _ _ _ (by decide) hDAq4 hDB4
+            div_add_of_mod_zero _ _ 4 (by decide : 0 < 4) hDAq4 hDB4
       _ = (g.dA/4)*q+g.dB/4 :=
-            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA4]
+            by rw [div_mul_of_mod_zero _ _ 4 (by decide : 0 < 4) hDA4]
   have hDBge : 1 ≤ g.dB/4 := by omega
   constructor
   · unfold uAt dAt sfChild
