@@ -38,7 +38,8 @@ cmd=['python3','tools/lean_compile_closure.py',str(work/'imports/E0ZeroLFCover.l
      '--precompiled-dir',str(build),'--workdir','/tmp/a6-zeroLF-parent',
      '--jobs','2','--manifest',str(out/'manifest.json'),'--label','raw139-e0-zeroLF-parent',
      '--theorem','BB6.Agent14E0LFParent.weighted_conditional','--parent-table','[7,24,11,24,14,24,24,16,20,11,24,24]',
-     '--weighted-bound','19007','--artifact-name','raw139-e0-zeroLF-parent-certified']
+     '--weighted-bound','19007','--artifact-name','raw139-e0-zeroLF-parent-certified',
+     '--override','BlockFAR=im-results/agent13-block-far/BlockFAR.lean']
 with (out/'log').open('w') as f:
     p=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     for line in p.stdout:
