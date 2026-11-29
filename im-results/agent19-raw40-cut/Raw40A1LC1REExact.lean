@@ -5,20 +5,9 @@ set_option maxHeartbeats 0
 namespace BB6.Agent19Raw40.Raw40C1LC1RE
 open BB6Coverage BB6.Agent13BlankDelay
 
-def witness : Machine := fun s =>
-  match s.1.val,s.2 with
-  | 0,false => some ⟨true,true,1⟩
-  | 0,true => some ⟨true,false,2⟩
-  | 1,false => some ⟨true,true,2⟩
-  | 1,true => some ⟨true,true,4⟩
-  | 2,false => some ⟨false,true,3⟩
-  | 2,true => some ⟨false,true,2⟩
-  | 3,false => some ⟨true,false,3⟩
-  | 3,true => some ⟨true,false,0⟩
-  | 4,false => some ⟨false,false,3⟩
-  | 4,true => some ⟨true,true,5⟩
-  | 5,true => some ⟨false,true,0⟩
-  | _,_ => none
+/-- Reuse the source-checked late-query witness directly. This avoids comparing
+    separately defined machines inside the long HaltsAfter expression. -/
+def witness : Machine := A1LC1RELate.Leaf2204.witness
 
 theorem witness_compatible : compatible p witness := by
   intro s t ht
