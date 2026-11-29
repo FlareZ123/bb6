@@ -75,3 +75,11 @@ lean -o F368FrontShape.olean F368FrontShape.lean
 lean F368BackShape.lean
 ```
 All six modules in this extension were checked with Lean 4.36.0-rc2. Axiom audits reported propext and Quot.sound only (the exposed marker erasure is axiom-free). These files reduce the remaining proof to a marker/suffix reachability invariant; they do not discharge the leaf.
+
+## Direct completion interface and marker congruences (11:12 UTC)
+
+F368ReturnInvariant.lean (`9981c82a3b7ccecfab941c6f76e724bd18ed2086`) gives the exact remaining sufficient condition in source semantics: find a predicate Inv on infinite left tapes, prove Inv(blank), and prove ReturnClosed(Inv), i.e. each member admits a positive-time safe return to A at right blank with a left tape again in Inv. Then return_closes_completion proves every D1 completion never halts. For aligned input, aligned_return_closed uses the proved pairScan_round, requiring only successor membership. There is no need to reprove the original TM correspondence.
+
+F368MarkerRuns.lean (`a0c15cd4c7b467894f704302ce2ada964b724f88`) proves arbitrary marker-run congruences. An exposed a^(3k+2)c returns safely with output (ab)^k aaa and unchanged tails; a^(3k+1)c is fatal after 8k+4 steps. Any even list of regular G runs can precede the safe exposed marker (DgoodTripleMarker). Odd regular-prefix parity and more general intervening irregular runs remain open.
+
+These last modules also passed local Lean kernel checks, propext/Quot.sound only. Compile F368Coverage, F368BackShape and F368Marker to .olean before checking F368ReturnInvariant and F368MarkerRuns. No full-machine nonhalting claim follows without the invariant.
