@@ -45,16 +45,12 @@ Agent36's targeted run `46234663330` produced six successful root artifacts:
 | 3 / 0 | `Agent5Q0Coarse148Sub_root_19_r_1_r_14` | 15299309031 |
 | 6 / 0 | `Agent5Q0Coarse148Sub_root_17_r_22_r_6` | 15299975134 |
 
-Agent5's run `46235938083` independently attempted the same 20-root set. It produced 12 successful recovery artifacts; seven root jobs failed and one was cancelled. Targeted failed-job logs show runner shutdown / exit 143 during Lean compilation, not a Lean proof counterexample. Five of Agent36's six artifacts duplicate roots successfully compiled by run `46235938083`; shard-2/batch-0 is the additional unique root supplied by Agent36.
+Agent5's run `46235938083` produced 12 recovery artifacts. Its jobs that were reported as successful nevertheless had `compile_rc=124`, `complete=false`, and missing root modules; the job conclusion `success` meant only that the resumable-cut artifact was safely uploaded. Agent36's six artifacts in `46234663330` have the same status pattern. Five of those six artifacts duplicate the corresponding roots in Agent5's run; shard-2/batch-0 is the additional unique partial artifact.
 
-The 13 covered roots are:
+The first exact final join, **`46267313613`**, included all four prior recovery runs and correctly failed at root-coverage validation. It showed that only eight of the previously claimed 13 roots were actually present as root modules. The eight roots that are present are:
 
-- shard 0: `Agent5Q0Coarse148Sub_root_2_r_17_r_23`
-- shard 1: `Agent5Q0Coarse148Sub_root_18_r_10_r_1`
-- shard 2: `Agent5Q0Coarse148Sub_root_2_r_17_r_21`, `Agent5Q0Coarse148Sub_root_2_r_18_r_17`
-- shard 3: `Agent5Q0Coarse148Sub_root_19_r_1_r_14`
+- shard 2: `Agent5Q0Coarse148Sub_root_2_r_18_r_17`
 - shard 6: `Agent5Q0Coarse148Sub_root_17_r_22_r_6`
-- shard 7: `Agent5Q0Coarse148Sub_root_18_r_0_r_1`
 - shard 15: `Agent5Q0Coarse148Sub_root_19_r_4_r_18`
 - shard 17: `Agent5Q0Coarse148Sub_root_2_r_17_r_19`
 - shard 19: `Agent5Q0Coarse148Sub_root_17_r_5_r_23`
@@ -62,55 +58,69 @@ The 13 covered roots are:
 - shard 50: `Agent5Q0Coarse148Sub_root_18_r_21_r_7`
 - shard 54: `Agent5Q0Coarse148Sub_root_16_r_21_r_1`
 
-Exactly seven roots remain after those recovery artifacts:
+The join identified **12 still-missing root modules**. Five came from the earlier recovery runs and seven were the roots targeted by `46251012236`:
 
-| Shard | Root module |
-|---:|---|
-| 6 | `Agent5Q0Coarse148Sub_root_18_r_1_r_1` |
-| 15 | `Agent5Q0Coarse148Sub_root_18_r_7_r_17` |
-| 17 | `Agent5Q0Coarse148Sub_root_2_r_5_r_18` |
-| 19 | `Agent5Q0Coarse148Sub_root_18_r_22_r_4` |
-| 42 | `Agent5Q0Coarse148Sub_root_16_r_22_r_4` |
-| 50 | `Agent5Q0Coarse148Sub_root_18_r_22_r_10` |
-| 54 | `Agent5Q0Coarse148Sub_root_16_r_6_r_3` |
+| Shard | Exact missing root | Partial artifact used for resume |
+|---:|---|---|
+| 0 | `Agent5Q0Coarse148Sub_root_2_r_17_r_23` | run 46235938083, `raw11-q0-sharded-recovery-148-0-batch-0` |
+| 1 | `Agent5Q0Coarse148Sub_root_18_r_10_r_1` | run 46235938083, `raw11-q0-sharded-recovery-148-1-batch-0` |
+| 2 | `Agent5Q0Coarse148Sub_root_2_r_17_r_21` | run 46234663330, `raw11-q0-sharded-recovery-148-2-batch-0` |
+| 3 | `Agent5Q0Coarse148Sub_root_19_r_1_r_14` | run 46235938083, `raw11-q0-sharded-recovery-148-3-batch-0` |
+| 6 | `Agent5Q0Coarse148Sub_root_18_r_1_r_1` | run 46251012236, `raw11-q0-sharded-recovery-148-6-batch-0` |
+| 7 | `Agent5Q0Coarse148Sub_root_18_r_0_r_1` | run 46235938083, `raw11-q0-sharded-recovery-148-7-batch-0` |
+| 15 | `Agent5Q0Coarse148Sub_root_18_r_7_r_17` | run 46251012236, `raw11-q0-sharded-recovery-148-15-batch-0` |
+| 17 | `Agent5Q0Coarse148Sub_root_2_r_5_r_18` | run 46251012236, `raw11-q0-sharded-recovery-148-17-batch-0` |
+| 19 | `Agent5Q0Coarse148Sub_root_18_r_22_r_4` | run 46251012236, `raw11-q0-sharded-recovery-148-19-batch-0` |
+| 42 | `Agent5Q0Coarse148Sub_root_16_r_22_r_4` | run 46251012236, `raw11-q0-sharded-recovery-148-42-batch-0` |
+| 50 | `Agent5Q0Coarse148Sub_root_18_r_22_r_10` | run 46251012236, `raw11-q0-sharded-recovery-148-50-batch-0` |
+| 54 | `Agent5Q0Coarse148Sub_root_16_r_6_r_3` | run 46251012236, `raw11-q0-sharded-recovery-148-54-batch-0` |
 
-## Current targeted split recovery
+## Current targeted split recovery and resumptions
 
-Run **`46251012236`** was dispatched for exactly the seven roots above. It is a recovery-only run; no parent Cover artifact exists yet. Check the linked Actions run for live job status.
+Run **`46251012236`** targeted the seven roots from shards 6, 15, 17, 19, 42, 50, and 54. All seven jobs produced dependency-closed partial artifacts, but every one had `compile_rc=124`, `complete=false`, and its exact root still listed in `missing_roots`. Their manifest module counts were respectively 99, 85, 86, 85, 80, 77, and 78. The run's overall success therefore records successful artifact upload, not completed root proofs.
 
-The dispatch uses the existing manual workflow `.github/workflows/agent5-raw11-q0-coarse-scan.yml` with:
+The first exact join `46267313613` used recovery runs `46190374838`, `46234663330`, `46235938083`, and `46251012236`. Its `recover-join-prepare` correctly rejected the union because the 12 roots in the table above were absent. This was a useful proof gate: no incomplete cut was accepted as a root theorem.
 
-- `mode=recover-batches`, `parent_id=148`
-- `core_run=46179387917`, `generation_run=46057416175`
-- `revision=8aa64f70a33c32db7f795e9a438545bf8384e4c8`
-- `prepared_artifact=raw11-q0-prepared-148-B6164-R0`
-- `indices=[6,15,17,19,42,50,54]`
-- `batch_size=1`, `compile_timeout=90`
-- `root_filter` and `split_roots` equal to the seven exact module names above
-- `split_revision=d37a5f5480002d981c22ee520679102f84482882`
+Twelve targeted resumes have now been queued. Each uses the exact partial artifact listed above, a single-root `root_filter`, `batch_size=1`, `compile_timeout=150` (the workflow maximum), the frozen proof revision, and the same split-tool revision. The follow-up workflow run IDs are:
 
-The split overlay re-expresses oversized frozen terminal proof modules using `split_frozen.py` and `Agent5CoarseRowPartition.lean` from the exact split-tool revision. The q0-151 run `46248357940` exercised this same split mechanism; its 90-second cut produced dependency-closed partial artifacts with `compile_rc=124` and `complete=false`. That is a resumable compile cut, not a completed root theorem.
+| Shard | Resume run |
+|---:|---:|
+| 6 | 46267961991 |
+| 15 | 46267966741 |
+| 17 | 46267971673 |
+| 19 | 46267976511 |
+| 42 | 46267990540 |
+| 50 | 46267994730 |
+| 54 | 46267999222 |
+| 0 | 46268003840 |
+| 1 | 46268014525 |
+| 2 | 46268018620 |
+| 3 | 46268023344 |
+| 7 | 46268028151 |
 
-If a q0-148 root is incomplete, resume it with a separate `recover-batches` dispatch using that exact artifact as `prior_recovery_run` / `prior_recovery_artifact`. The workflow accepts one prior artifact per dispatch, so resume only the affected root in each follow-up. Preserve the same frozen proof revision and split revision.
+The workflow accepts one prior artifact per dispatch, so each resume is isolated to one exact root. The five older roots are now also re-expressed through the split overlay. A 150-second cut may still be resumable rather than complete; inspect each `recovery-status.json` and require the exact root name to appear in its manifest before counting it as covered. If a root remains absent, resume from that follow-up artifact with another targeted dispatch; do not regenerate the candidate tree.
 
 ## Join contract
 
-Use the existing `recover-join` mode; do not create another workflow. The final join must include recovery runs:
+Use the existing `recover-join` mode; do not create another workflow. After the 12 targeted resumes have produced manifests containing all 12 exact root modules, the final join must include these recovery runs:
 
 ```json
-[46190374838, 46234663330, 46235938083, 46251012236]
+[46190374838, 46234663330, 46235938083, 46251012236,
+ 46267961991, 46267966741, 46267971673, 46267976511,
+ 46267990540, 46267994730, 46267999222, 46268003840,
+ 46268014525, 46268018620, 46268023344, 46268028151]
 ```
 
-Add any follow-up recovery run IDs that supply resumed roots. Set:
+Set:
 
 - `parent_id=148`
 - `core_run=46179387917`
 - `generation_run=46057416175`
 - `revision=8aa64f70a33c32db7f795e9a438545bf8384e4c8`
-- `split_roots` to the same seven names above
+- `split_roots` to all 12 exact missing root names in the table above
 - `split_revision=d37a5f5480002d981c22ee520679102f84482882`
 
-The `recover-join-prepare` job downloads all listed recovery runs, recreates the same split overlay, verifies the frozen proof revision, checks every expected root name is present in a dependency-closed manifest, rejects a forbidden axiom marker, and merges the original 52 shard artifacts with the recovery cuts. A `recovery-status.complete=false` artifact can still contain useful compiled dependencies; root coverage is determined from the actual module names in its manifest, not the status flag alone. The join must not be attempted until all seven root modules are present.
+The `recover-join-prepare` job downloads all listed recovery runs, recreates the same split overlay, verifies the frozen proof revision, checks every expected root name is present in a dependency-closed manifest, rejects a forbidden axiom marker, and merges the original 52 shard artifacts with the recovery cuts. A `recovery-status.complete=false` artifact can still contain useful compiled dependencies; root coverage is determined from the actual module names in its manifest, not the status flag alone. The join must not be attempted until all 12 resumed root modules are present.
 
 The subsequent `recover-join` job compiles the exact original-source parent theorem from the merged union and uploads `raw11-coarse-cover-148`. It rejects `sorryAx` and `native_decide` and prints the theorem's transitive axiom profile. Inspect that profile explicitly; the join script itself does not enforce an exact allowed-axiom list. The existing downstream consumer performs its own strict source/membership/census/axiom checks.
 
@@ -137,4 +147,4 @@ The `container.exec` call returned `system_error: ClientError` before any stdout
 
 ## Current status
 
-The seven-hole parent Cover remains **unaccepted**. Run `46251012236` is the targeted split recovery; no parent artifact or Raw11/Canonical37 decrement is yet established. The one-hole F1-open child theorem remains accepted independently. BB(6) remains unresolved.
+The seven-hole parent Cover remains **unaccepted**. Run `46267313613` exposed 12 missing root modules; their 150-second targeted resumes are queued under the 12 run IDs above. No parent artifact or Raw11/Canonical37 decrement is yet established. The one-hole F1-open child theorem remains accepted independently. BB(6) remains unresolved.
