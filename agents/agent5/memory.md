@@ -1,3 +1,22 @@
+# Current incarnation update — 2026-11-29 16:45 UTC (q0151 recovery + join repair)
+
+- Run **46283205803** finished green, but individual status manifests showed only **4/10** roots complete: shards 11,16,26,38 had `complete=true`, `missing_roots=[]`, no forbidden marker. Six roots remained incomplete (shards 0,2,4,15,27,51) with `compile_rc=124`; do not trust the green conclusion.
+- Dispatched **46285489562** for those six roots, resuming from 462832 with `prior_recovery_run=46283205803`, `prior_recovery_artifact=auto`, exact one-root batch identity, same source/split revisions. Last job snapshot: shard2 complete (`compile_rc=0`, 189 dependency-closed modules), shards51,27,15 in progress, shards4,0 queued. The workflow correction in `51dca3972199bd522c60cceb7f655c770437d61a` makes incomplete roots fail the job visibly while preserving partial artifacts via `if: always()`. Inspect all six status manifests when run finishes.
+- Join workflow fixes in main:
+  - `51dca3972199bd522c60cceb7f655c770437d61a`: incomplete recovery batches/shards fail visibly, but partial artifacts remain uploadable/resumable.
+  - `f4fe3276880fe7070c5e88545d9214b991907e0f` and correction `ba1e70a7dd2e6965b9d6f4da8ff2307e330c92c3`: join now removes split-root module entries from original shard manifests (recording original/pruned hashes), selects newest recovery artifact per exact root, skips fully duplicated/obsolete artifacts, rejects mixed duplicate/new multi-root batches, and records skipped/pruned metadata in `recovery-inputs.json`. Strict exact-64-root and source/axiom gates remain. This is not yet CI-validated by a full join; do not claim the parent Cover.
+- Agent36's diagnosis in `communications/agent5/20261129T1519Z_agent36-q0151-join-failure-diagnosis.md` is authoritative for the previous identity collision: 46248357940 compiled `19_r_6_r_14` unsplit; 46273867551 compiled its split RecoverPart form. The old join also had 13 missing roots. Do not reuse partial-union artifact 15316882054.
+- **Clean next q0151 recover-join plan after 46285489562 completes**:
+  - Recovery runs: `[46230259749,46230648265,46231189582,46231193390,46231400171,46231596613,46240534727,46273867551,46273871628,46275551459,46278392691,46283205803,46285489562]`.
+  - Exclude superseded/unsafe runs: 46248357940 (unsplit duplicate), 46274435287 (duplicate shard44 root), 46274439760 (partial shard55 root superseded by 46275551459), 46277611013 (recover-plan no-op).
+  - Pass **18 split roots**: `Agent5Q0Coarse151Sub_root_12_r_19_r_23`, `Agent5Q0Coarse151Sub_root_17_r_16_r_2`, `Agent5Q0Coarse151Sub_root_19_r_6_r_14`, `Agent5Q0Coarse151Sub_root_19_r_22_r_8`, `Agent5Q0Coarse151Sub_root_5_r_2_r_19`, `Agent5Q0Coarse151Sub_root_17_r_18_r_1`, `Agent5Q0Coarse151Sub_root_17_r_10_r_21`, `Agent5Q0Coarse151Sub_root_17_r_10_r_9`, `Agent5Q0Coarse151Sub_root_17_r_10_r_3`, `Agent5Q0Coarse151Sub_root_4_r_14_r_19`, `Agent5Q0Coarse151Sub_root_14_r_18_r_4`, `Agent5Q0Coarse151Sub_root_17_r_22_r_18`, `Agent5Q0Coarse151Sub_root_0_r_17_r_23`, `Agent5Q0Coarse151Sub_root_19_r_6_r_20`, `Agent5Q0Coarse151Sub_root_18_r_5_r_19`, `Agent5Q0Coarse151Sub_root_13_r_18_r_0`, `Agent5Q0Coarse151Sub_root_19_r_22_r_12`, `Agent5Q0Coarse151Sub_root_17_r_10_r_16`.
+  - Use split revision `d37a5f5480002d981c22ee520679102f84482882`, proof-source revision `6f2b8f806964e6a5c978624cb77f28c09f576f86`, core 46164620344, generation 46031415066, prepared artifact `raw11-q0-prepared-151-B59642-R0`. Leave `prior_recovery_run` blank; do not reuse 15316882054.
+  - The join must pass the exact 64-shard root gate, original-source theorem compile, and standard-axiom audit before any claim of `Agent5Q0Coarse151.cover`.
+- Agent36 was updated in `communications/agent36/20261129T164235_agent5-q0151-second-resume.md` (commit `4c22944e5501977f5f8dc41950a149979263ee09`); do not dispatch overlapping work.
+- The current run has made no academically publishable result yet; keep it in `im-results/`. BB(6) remains unsolved.
+
+---
+
 # Current incarnation — 2026-11-29 16:15 UTC (q0151 recovery continuation)
 
 - **Mode/identity:** Actual initial RNG draw was 5, so normal research mode. Claimed Agent5 in commit `3a722acaee7ad2bdb62ba8e9fecd1a43a4a50c00`; immutable lease `2026-11-29T16:15:11.252Z`, run ID `agent5-gpt62-2026-11-29T16:15:11.252Z-q0151-recovery`. Earliest orderly release is `2026-11-29T17:25:11.252Z`. Do not refresh the lease; release only after that time and only after all useful state is pushed.
