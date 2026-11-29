@@ -26,6 +26,8 @@ sys.path.insert(0, str(A7))
 
 RAW49_TRANSFER_RUN = 46273928926
 RAW49_TRANSFER_HEAD = "3258817fa41ac69bc21342a23eb832dd7ff2ea36"
+RAW49_BUILD_TRANSFER_BLOB_SHA = "e9d2926f2bc6ed33a16305bc8850dbc408c524dc"
+RAW49_PREPARE_TRANSFER_BLOB_SHA = "ee69fbfbfab6a5cbf9686fd65323877e4083057a"
 RAW49_PARENT_TABLE = "1RB---_1RC---_0RD---_1LD1RC_------_------"
 PARENT_THEOREM = "BB6.Agent7Raw49Complete.cover"
 PARENT_LITERAL = "BB6.Agent7Raw49Cut.parent"
@@ -405,6 +407,12 @@ def main():
         for root in shard_roots
         for obj in root.rglob("Raw49C*All.olean")
         if (m := re.fullmatch(r"Raw49C(\d+)All\.olean", obj.name)))
+    build_blob = subprocess.check_output(
+        ["git", "hash-object", str(A7 / "build_transfer.py")], cwd=REPO, text=True).strip()
+    prepare_blob = subprocess.check_output(
+        ["git", "hash-object", str(A7 / "prepare_transfer.py")], cwd=REPO, text=True).strip()
+    assert build_blob == RAW49_BUILD_TRANSFER_BLOB_SHA, build_blob
+    assert prepare_blob == RAW49_PREPARE_TRANSFER_BLOB_SHA, prepare_blob
     from prepare_transfer import ALL
     assert child_ids == sorted(ALL) and len(child_ids) == 95, (child_ids, sorted(ALL))
 
@@ -496,6 +504,8 @@ def main():
         "raw49_parent_source_union_module_count": union_manifest["module_count"],
         "raw49_parent_source_sha256": sha(aggregate_source),
         "raw49_parent_original_olean_sha256": sha(aggregate_object),
+        "raw49_build_transfer_blob_sha": build_blob,
+        "raw49_prepare_transfer_blob_sha": prepare_blob,
         "raw49_transport": report,
         "transport": {
             "mode": report.get("mode"),
