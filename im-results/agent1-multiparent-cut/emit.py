@@ -66,11 +66,22 @@ def mass(tree, holes, cut):
     return total
 
 def bounded_ids(tree, targets):
-    if isinstance(tree, str):
-        return [i for i, target in enumerate(targets)
-                if f".bounded BB6Generated.{target['module']}.{target.get('source_table','sourceTable')}" in tree]
-    _, _, kids, _ = tree
-    return sorted(set(i for kid in kids for i in bounded_ids(kid, targets)))
+    # Index exact source identifiers once, then visit the tree once.
+    # The old substring scan was O(nodes * targets) and could confuse prefixes.
+    index = {}
+    for i, target in enumerate(targets):
+        ident = f"BB6Generated.{target['module']}.{target.get('source_table','sourceTable')}"
+        index.setdefault(ident, []).append(i)
+    used = set()
+    stack = [tree]
+    while stack:
+        t = stack.pop()
+        if isinstance(t, str):
+            if t.startswith(".bounded "):
+                used.update(index[t.split()[1]])
+        else:
+            stack.extend(t[2])
+    return sorted(used)
 
 def main():
     if len(sys.argv) != 4:
