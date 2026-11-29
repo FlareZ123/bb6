@@ -1,0 +1,83 @@
+name: Agent 34 F344 hard sibling joins
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  f1_siblings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"move":"0RB","name":"ZeroRB"},{"move":"0RE","name":"ZeroRE"},{"move":"1RC","name":"OneRC"},{"move":"1RD","name":"OneRD"}]
+    env:
+      MOVE: ${{ matrix.move }}
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiparent-raw133-cut-certified
+          path: /tmp/a50-sibling/inputs/raw133
+          run-id: '46228796517'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: standalone-lean-source-closure
+          path: /tmp/a50-sibling/inputs/rfle
+          run-id: '46250634204'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate pinned source certificates
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-sibling
+          d=im-results/agent50-f344-f1-siblings
+          mkdir -p "$root/tools"
+          tool_script="$(find "$root/inputs/rfle" -name emit_packed132.py -type f -print -quit)"
+          test -n "$tool_script"
+          cp -a "$(dirname "$tool_script")/." "$root/tools/"
+          chmod +x "$root/tools/discover" "$root/tools/ngram"
+          python im-results/agent34-f344-f1rd/build_siblings.py "$root/generated" "$root/data" "$root/tools" "$MOVE"
+      - name: Compile source closure and audit full sibling bound
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-sibling
+          d=im-results/agent50-f344-f1-siblings
+          raw133="$root/inputs/raw133/tmp/a46-raw13"
+          test -f "$raw133/Raw133Base.lean"
+          overrides=()
+          for file in "$raw133/"*.lean; do
+            module="$(basename "$file" .lean)"
+            overrides+=(--override "$module=$file")
+          done
+          test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
+          test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
+          python tools/lean_compile_closure.py "${overrides[@]}" --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean --workdir "$root/compiled" --jobs 1 \
+            --source-root "$root/inputs/raw133" --source-root "$root/generated" \
+            --manifest "$root/manifest.json" --label f344-f1-${{ matrix.move }} \
+            --theorem "BB6.Agent50F344F1.$NAME.F1$NAME.closed" \
+            --parent-table "1RB0RC_0LA---_1LD---_1LE---_1RF---_---$MOVE" --weighted-bound 7014 \
+            --artifact-name f344-f1-${{ matrix.move }} --provenance-input im-results/agent34-f344-f1rd/build_siblings.py --provenance-input "$d/emit.py" --provenance-input "$root/data/$MOVE.json" \
+            --provenance-input "$root/data/$MOVE.tsv" --provenance-input "$root/data/ngram.tsv" \
+            --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
+            --provenance-input "$root/tools/ngram" "$root/generated/F1$NAME.lean" 2>&1 | tee "$root/audit.log"
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$NAME.F1$NAME.closed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-f1-${{ matrix.move }}
+          path: |
+            /tmp/a50-sibling/manifest.json
+            /tmp/a50-sibling/audit.log
+            /tmp/a50-sibling/compiled/
+            /tmp/a50-sibling/data/
+          retention-days: 60
+          if-no-files-found: warn
