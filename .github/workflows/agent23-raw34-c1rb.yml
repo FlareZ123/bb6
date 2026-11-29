@@ -63,15 +63,15 @@ jobs:
               "$D/Agent23C1ZeroLEDefect16808.lean" "$D/Agent23C1ZeroLECounter16937.lean" \
               "$D/Agent23C1ZeroLEGrowth3131.lean" "$D/Agent23C1ZeroLEGrowth3045.lean" \
               "$D/Agent23C1ZeroLEGrowth3062.lean" "$D/Agent23C1ZeroLEGrowth16457.lean" \
-              "$D/Agent23C1ZeroLEGrowth11724.lean" "$D/Agent23C1ZeroLEGrowth11809.lean")
+              "$D/Agent23C1ZeroLEGrowth11809.lean" "$D/Agent23C1ZeroLEGrowth11724.lean")
           fi
           THEOREM_ARGS=()
           if [[ "$TARGET" == zeroLEproof ]]; then
-            EXTRAS=("$D/Agent23C1ZeroLEGrowth11724.lean" \
-              "$D/Agent23C1ZeroLEGrowth11809.lean" "$D/Agent23C1ZeroLEBound11768.lean")
-            THEOREM_ARGS=(--theorem "BB6.Agent23C1ZeroLEGrowth11724.never" \
+            EXTRAS=("$D/Agent23C1ZeroLEBound11768.lean" \
+              "$D/Agent23C1ZeroLEGrowth11809.lean" "$D/Agent23C1ZeroLEGrowth11724.lean")
+            THEOREM_ARGS=(--theorem "BB6.Agent23C1ZeroLE.Bound11768.cover" \
               --theorem "BB6.Agent23C1ZeroLE.Growth11809.never" \
-              --theorem "BB6.Agent23C1ZeroLE.Bound11768.cover")
+              --theorem "BB6.Agent23C1ZeroLEGrowth11724.never")
           fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             "${THEOREM_ARGS[@]}" \
