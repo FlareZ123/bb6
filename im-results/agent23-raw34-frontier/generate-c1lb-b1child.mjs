@@ -6,16 +6,16 @@ import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import assert from "node:assert/strict";
 
-const out=resolve(process.argv[2]), far=resolve(process.argv[3]), a=Number(process.argv[4]);
+const out=resolve(process.argv[2]), far=resolve(process.argv[3]), a=Number(process.argv[4]), cap=Number(process.argv[5]||300);
 mkdirSync(out,{recursive:true});
 assert([2,6,8,12,14,18,24].includes(a), 'unsupported B1 code '+a);
 const parent=[21,0,22,a,11,15,16,23,0,0,0,0], B=431;
-const {build,choice}=makeBuilder(300);
+const {build,choice}=makeBuilder(cap);
 const b=build(parent,200000);
 if(!b) throw new Error('builder exceeded 200000 nodes');
 const nr=b.rows.length;
 assert(b.bound < B, 'finite halt bound exceeds weighted bound');
-console.log(JSON.stringify({b1:a,nodes:b.nodes.length,rows:nr,bound:b.bound,stats:b.stats}));
+console.log(JSON.stringify({b1:a,cap,nodes:b.nodes.length,rows:nr,bound:b.bound,stats:b.stats}));
 const key=p=>p.join(",");
 const pumps=new Map();
 let pending=b.rows.map((p,i)=>({p,i})),certs=new Map();
@@ -138,5 +138,5 @@ ${names.map(x=>"  · exact "+x.childns+".cover").join("\n")}
 end ${childns}`);
 }
 emitTree(stem,ns,parent,0,b.nodes.length);
-writeFileSync(join(out,stem+".json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,unresolved:0,ordinary_bound:b.bound},null,2)+"\n");
+writeFileSync(join(out,stem+".json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,unresolved:0,ordinary_bound:b.bound,cap},null,2)+"\n");
 console.log("Generated exact subtree plan; kernel certification pending.");
