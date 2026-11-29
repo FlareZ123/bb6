@@ -170,3 +170,8 @@ These are candidate-search experiments, not impossibility results. A timeout is 
 ## Blank-start candidate-filter correction (24 November 2026)
 
 The emitted FAR data objects use start state 0. The trusted checker `Data.fastValid` requires `C.push C.start false = C.start`; for a flattened DFA transition list this is exactly `dfa[0] = 0` (or `D[0] = 0`). The previous Python saturation routines checked that the zero-suffix bad mask omitted node 0, but that condition alone did not establish the blank-prefix loop. All five active FAR mask emitters now reject malformed or non-start-preserving DFA candidates before saturation/emission: the two four-hole generators, the F1 sibling emitter, and the wide132/wide133 emitters. The composed and implication SMT synthesizers already impose `delta[0][0] = 0` and `zero[0] = false`, so their constraints are unchanged. Lean `Data.fastValid_sound` remains the final acceptance boundary; this filter only prevents invalid candidates from reaching it.
+
+
+## Raw0 macro and simulation work
+
+See [the two-stack simulation and frontier-growth notes](raw0-macro/README.md) and the reproducible [C++ simulator](raw0-macro/raw0_stack_sim.cpp). This is intermediate computational evidence, not a publishable proof.
