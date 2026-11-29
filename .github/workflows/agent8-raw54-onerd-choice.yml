@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, rootCut]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, rootCut]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -360,11 +360,7 @@ jobs:
             python "$D/next/compose_lc.py" prefix "$W" "$RUNS" /tmp/onelc-tree/tree.json 2>&1 | tee /tmp/onelc-join.log
             NS=BB6.Agent8Raw54.LCChoiceRootClosed.cover
           fi
-          if [[ "$MODE" == lcAssemble ]]; then
-            python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining12_at"
-          else
-            python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS"
-          fi
+          python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -551,4 +547,56 @@ jobs:
           name: raw54-root-cut-bound-param
           path: /tmp/raw54-root-cut
           if-no-files-found: warn
+          retention-days: 90
+
+  lb-prefix:
+    if: inputs.mode == 'lbPrefix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        path: ${{ fromJSON(inputs.paths) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-zero-lb-census
+          run-id: '46239503671'
+          github-token: ${{ github.token }}
+          path: /tmp/zerolb-prefix-census
+      - name: Kernel-check exact 0LB prefix subtree
+        env:
+          CUT_PATH: ${{ matrix.path }}
+          MAX_NODES: ${{ inputs.max_nodes }}
+          GREEDY_DIM: ${{ inputs.greedy_dim }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54
+          python im-results/agent13-coverage/unpack.py
+          TREE=/tmp/zerolb-prefix-census/tree.json
+          BANK="$D/oneRD_leancert_bank.txt"
+          G=/tmp/zerolb-choice-generated
+          python "$D/next/lb_prefix.py" branch "$TREE" "$BANK" "$G" "$CUT_PATH" "$MAX_NODES" "$GREEDY_DIM"
+          MOD=$(python -c 'import sys; print("Raw54LBChoiceBranch"+"_".join(f"{int(x):02d}" for x in sys.argv[1].split(",")))' "$CUT_PATH")
+          if grep -q 'theorem coverWith ' "$G/$MOD.lean"; then THM=coverWith; else THM=cover; fi
+          NS=BB6.Agent8Raw54.LBChoiceBranches.$MOD.$THM
+          W=/tmp/zerolb-choice-compiled
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W" --jobs 2 --manifest "$W/manifest.json" --theorem "$NS" --provenance-input "$TREE" --provenance-input "$BANK" "$G/$MOD.lean" 2>&1 | tee /tmp/zerolb-choice-check.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/zerolb-choice-check.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-zerolb-choice-${{ matrix.path }}
+          path: |
+            /tmp/zerolb-choice-compiled
+            /tmp/zerolb-choice-check.log
+            /tmp/zerolb-choice-generated
+          if-no-files-found: ignore
           retention-days: 90
