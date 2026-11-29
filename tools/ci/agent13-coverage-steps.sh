@@ -27,12 +27,15 @@ elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
   target=im-results/agent50-raw47-depth3/Raw47Depth3Cut.lean
 fi
 if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
-  # Add the independently generated 0RB, 0RD and source-accepted 0RF
-  # Covers to the accepted RA/RE/LC/1RD frontier; source-check the local
-  # 209-residual Raw55 parent refinement without the global Canonical37 package.
+  # Add 0RB/0RD/0RF plus the ten source-accepted E1=0RC subparent Covers;
+  # source-check the local 199-residual Raw55 parent refinement independently
+  # of the global Canonical37 package.
   python im-results/agent9-raw55-re/generate_siblings.py RB
   python im-results/agent9-raw55-re/generate_siblings.py RF
   python im-results/agent25-raw55/generate_rd.py
+  for tag in Z0LE Z1LE Z1RE Z1RF Z0RE Z0RF Z1LA Z1LC Z1RD Z1LB; do
+    python im-results/agent9-raw55-re/generate_siblings.py "$tag"
+  done
   precompiled=()
   if [ -s /tmp/raw55-precompiled/manifest.json ]; then
     precompiled=(--precompiled-manifest /tmp/raw55-precompiled/manifest.json --precompiled-dir /tmp/raw55-precompiled)
@@ -44,10 +47,24 @@ if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     --source-root im-results/agent9-raw55-re/generated-rd1 \
     --source-root im-results/agent9-raw55-re/generated-rb \
     --source-root im-results/agent9-raw55-re/generated-rf \
+    --source-root im-results/agent9-raw55-re/generated-z0le \
+    --source-root im-results/agent9-raw55-re/generated-z1le \
+    --source-root im-results/agent9-raw55-re/generated-z1re \
+    --source-root im-results/agent9-raw55-re/generated-z1rf \
+    --source-root im-results/agent9-raw55-re/generated-z0re \
+    --source-root im-results/agent9-raw55-re/generated-z0rf \
+    --source-root im-results/agent9-raw55-re/generated-z1la \
+    --source-root im-results/agent9-raw55-re/generated-z1lc \
+    --source-root im-results/agent9-raw55-re/generated-z1rd \
+    --source-root im-results/agent9-raw55-re/generated-z1lb \
     --source-root im-results/agent25-raw55/generated-rd \
     --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
     --provenance-input im-results/agent9-raw55-re/generate_siblings.py \
     --provenance-input im-results/agent9-raw55-re/siblings.json \
+    --provenance-input im-results/agent9-raw55-re/zero_rc_subparents.json \
+    --provenance-input im-results/agent9-raw55-re/Raw55ZeroRCSubparents.lean \
+    --provenance-input im-results/agent9-raw55-re/Raw55ZeroRCStage2.lean \
+    --provenance-input im-results/agent9-raw55-re/Raw55ZeroRCRecursion.lean \
     --provenance-input im-results/agent25-raw55/generate_rd.py \
     --provenance-input im-results/agent25-raw55/Raw55RDGrowth.lean \
     --provenance-input im-results/agent25-raw55/rb_candidate.json \
@@ -63,7 +80,7 @@ if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     --provenance-input im-results/agent25-raw55/Raw55-cut.json \
     --provenance-input im-results/agent25-raw55/Raw55-open.txt \
     --workdir /tmp/a47-rootsibling --jobs 2 "$target" \
-    im-results/agent25-raw55/Raw55ParentRefinementRBRDRF.lean | tee /tmp/a47-rootsibling.log
+    im-results/agent25-raw55/Raw55ParentRefinementRBRDRFZ0RC.lean | tee /tmp/a47-rootsibling.log
 elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
   python tools/lean_compile_closure.py \
     --source-root /tmp/raw49-generated/child0 \
@@ -216,7 +233,38 @@ elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     BB6.Agent25Raw55ParentRefinementRBRDRF.rfBound \
     BB6.Agent25Raw55ParentRefinementRBRDRF.siblingMatch_sound \
     BB6.Agent25Raw55ParentRefinementRBRDRF.refined \
-    BB6.Agent25Raw55ParentRefinementRBRDRF.raw55_completion_mass_delta
+    BB6.Agent25Raw55ParentRefinementRBRDRF.raw55_completion_mass_delta \
+    BB6.Agent9Raw55ZeroRC.selected_sound \
+    BB6.Agent9Raw55ZeroRC.removed_count \
+    BB6.Agent9Raw55ZeroRC.remaining_count \
+    BB6.Agent9Raw55ZeroRC.refined \
+    BB6.Agent9Raw55ZeroRCStage2.selected_sound \
+    BB6.Agent9Raw55ZeroRCStage2.removed_count \
+    BB6.Agent9Raw55ZeroRCStage2.remaining_count \
+    BB6.Agent9Raw55ZeroRCStage2.refined \
+    BB6.Agent9Raw55ZeroRCRecursion.never \
+    BB6.Agent9Raw55ZeroRCRecursion.macroReturn \
+    BB6.Agent9Raw55ZeroRCRecursion.first \
+    BB6.Agent9Raw55ZeroRCRecursion.growth \
+    BB6.Agent9Raw55Z0LEAudit.all_branch \
+    BB6.Agent9Raw55Z1LEAudit.all_branch \
+    BB6.Agent9Raw55Z1REAudit.all_branch \
+    BB6.Agent9Raw55Z1RFAudit.all_branch \
+    BB6.Agent9Raw55Z0REAudit.all_branch \
+    BB6.Agent9Raw55Z0RFAudit.all_branch \
+    BB6.Agent9Raw55Z1LAAudit.all_branch \
+    BB6.Agent9Raw55Z1LCAudit.all_branch \
+    BB6.Agent9Raw55Z1RDAudit.all_branch \
+    BB6.Agent9Raw55Z1LBAudit.all_branch \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.stage1_match_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.stage2_match_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.zeroRC_removed_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.remaining_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.all_residuals_five_hole \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.residual_mass_identity \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.zeroRCMatch_sound \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.refined \
+    BB6.Agent25Raw55ParentRefinementRBRDRFZ0RC.raw55_completion_mass_delta
 elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
   python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
     BB6.Agent50Raw47Depth3Cut.canonical_checked \
