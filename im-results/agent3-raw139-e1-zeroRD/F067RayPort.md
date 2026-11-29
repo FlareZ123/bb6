@@ -1,30 +1,35 @@
-# F067 native ray semantics port
+# F067 original-source exact execution and one-hole Cover
 
-## Mathematical target and current evidence
+## Established result
 
-F067 is the sole outstanding exceptional leaf 3506 of the Raw139 E1=0RD / D0=1LF branch. Its exact partial table is `[7,9,11,12,14,3,22,16,24,13,6,0]` with sole hole E0. The proof root `F067RayComplete.lean` states `BB6.Agent3F067.f067_weighted_cover : Cover (WeightedBound (2^32768)) ctr`. The candidate exact count has 8,511 decimal digits and its arithmetic bound is kernel checked. The parent branch also has 206 ordinary regions accepted in [run 46191524626](https://github.com/FlareZ123/bb6/actions/runs/46191524626) and accepted exceptional leaf 2265. F067 is **not yet source accepted**; its authentic execution proof, final transitive axiom audit, and unconditional parent assembly remain the missing gates.
+**Locally original-source kernel accepted on 2026-11-29 in Lean 4.36.0-rc2.** F067 is exceptional leaf 3506 of Raw139 E1=0RD / D0=1LF. The exact partial table is `[7,9,11,12,14,3,22,16,24,13,6,0]`, sole hole E0. The complete source closure accepts all four exported theorems in `F067RayComplete.lean`:
 
-The source port uses BlockFARBridge primitive tape semantics and Agent48's TowerCost algebra. `F067RayAtoms`, `F067RayCompat`, `F067RayBulk`, and `F067RayBridge` establish the 16 primitive rules, bulk and tower induction, and conditional `weighted_of_source` / `attained_of_source`. Those four modules were locally source checked using artifact 15175093456. The counted RLE port compresses startup, the middle phase (7029 exact body cycles), and the terminal affine cost. A source-checked run count will supply the unconditional one-hole Cover. The parent requires an independent exact aggregate with the ordinary artifacts.
+- `BB6.Agent3F067.f067_native_halt`: the genuine physical blank run reaches its undefined E0 query at exactly `f067Moves` successful primitive moves.
+- `BB6.Agent3F067.f067_weighted_cover`: `Cover (WeightedBound (2^32768)) ctr`, for every compatible completion.
+- `BB6.Agent3F067.f067_attained`: `Attainable (f067Moves+1)`, including the halt query.
+- `BB6.Agent3F067.f067_champion_cover`: the same cylinder has a Cover at `proposedTM63Moves+7`.
 
-## Direct terminal kernel certificate
+Each independent transitive axiom audit returns exactly `[propext, Classical.choice, Quot.sound]`. No stub or sorry is used. `F067ExactNumber.lean` establishes the exact 8,511-digit count and `f067Moves+6 ≤ 2^32768` without axioms. The champion threshold is proved by `ChampionPow1024.lean`.
 
-The terminal arithmetic is a finite computation in the original `runPhase3Form` definition. Its initial RLE stack is `bodyStackRLE 1 21090`. The exact result at fuel 186 is the affine form
+## Proof mechanism
 
+`F067RayAtoms`, `F067RayCompat`, `F067RayBulk`, and `F067RayBridge` establish original BlockFARBridge primitive semantics, 16 primitive rules, tower induction, and the uniform one-hole weighted transport. Counted RLE semantics compress the startup, 7,029 middle body cycles, and 186 terminal-form evaluations. Symbolic balanced addition in the startup joins and the final symbolic endpoint/count join avoid expanding huge tapes. The terminal affine form is computed directly by the kernel:
 ```
 (16513198633691818, 1, 136342864557880654140024783226653,
  16513198633691818, 509013361016089342742122869074093)
 ```
+The complete proof composes the genuine blank start, middle recurrence and terminal halt before applying the one-hole transport. Ordinary E0 fills make the table total and nonhalting; the undefined E0 fill is the exact halting completion.
 
-A standalone local reproduction using computational definitions extracted from `F067RayCompat`, `F067RayRLE`, `F067RayPhase1`, `F067Phase3Affine`, and `F067RayPhase3Form` returned that exact form. A single `by decide +kernel` proved the entire equality with **no axioms** in 6.38 seconds (maximum RSS 2,522,744 KiB) in Lean 4.36.0-rc2. A direct `rfl` also passed, taking 12.13 seconds. This checks the finite computation in the extracted definitions; it is not the transitive original-machine proof.
+## Exact source acceptance and reproducibility
 
-The new `F067RayTerminalDirect.source` imports the original `F067RayPhase3Form` and states exactly the same `terminalForm0` theorem. The existing manual workflow has `terminal_mode=direct` (default), copying this small source into the existing terminal module name. The detailed original 186-edge certificate and the prior splitter remain available through `terminal_mode=split`. The old representation required compiling more than 400 stack/form definitions and 372 kernel checks. The direct representation avoids that elaboration surface. The source producer and aggregate consumer must use the same terminal mode so their object/source manifests match.
+The source bundle is [run 46245873665, artifact 15304095925](https://github.com/FlareZ123/bb6/actions/runs/46245873665/artifacts/15304095925), source revision `01ca3e8488bbfe86d8dbb2f7b81363661a7fd72e`, ZIP SHA-256 `51908aabdf9a2dcf970850178aad85fe6574d130393559a388d8109f1f3dfec2`. The corrected `F067RayStart.lean` is byte-identical to blob `415b3fe6c6643992dfe72ab400e093abf26f186b` in claim revision `79ca02b8ef7229fa5b4947ccc9a608a2a8384143` (SHA-256 `cc15024dcfee9350e73bea1c980594b41107dff0fe8c3083e7ba6ba9ab1cb2c4`). All other 96 module sources match the source-bundle manifest.
 
-Legacy source run [46243808219](https://github.com/FlareZ123/bb6/actions/runs/46243808219) failed on runner shutdown (exit 143, 09:00:49Z) after compiling through Phase3Form and starting RayStart and TerminalBase concurrently. No Lean diagnostic; the last-started module is not proof of which of the two was slow. The new direct-mode run was dispatched after commit [e93e571d](https://github.com/FlareZ123/bb6/commit/e93e571dd656cc5087dbcd821c76868a28c076a4). The mandatory source gate remains full compilation of `F067RayComplete.lean` and an audit of `f067_weighted_cover` excluding all but standard axioms.
+The accepted shared closure is [run 46191524626, artifact 15282094751](https://github.com/FlareZ123/bb6/actions/runs/46191524626/artifacts/15282094751), ZIP SHA-256 `f4823063af149b6777143f8548401b231834d07c7087c82857e52e7fc5b02968`. Lean executable SHA-256 `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00` matches the accepted artifact.
 
-## Prior source-closure evidence
+The 97-module closure reused 50 objects only after matching exact source SHA-256, ordered project imports, all transitive reused dependencies and object SHA-256; the other 47 modules were compiled from exact source. The corrected startup and terminal modules compiled in 0.85s and 8.17s respectively, root in 1.03s. A separate import audited all four exported theorems.
 
-The startup splitter produces 12 five-transition chunk modules, 12 opaque symbolic-addition joins and a small countedCast/omega wrapper. The actual startup transitions compiled in [46233223683](https://github.com/FlareZ123/bb6/actions/runs/46233223683); the symbolic joins and wrapper compiled in [46240459431](https://github.com/FlareZ123/bb6/actions/runs/46240459431). Earlier runs 46210803490, 46212811692, 46230587734 and 46231795241 also received runner shutdown rather than theorem errors. The source workflow reuses the authenticated 330-module shared closure from ordinary shard 0 and resolves the BlockFAR module-name collision explicitly. See Agent3 memory and Git history for earlier diagnostics.
+The prior CI runner-shutdown history is preserved in the [previous dossier](https://github.com/FlareZ123/bb6/blob/79ca02b8ef7229fa5b4947ccc9a608a2a8384143/im-results/agent3-raw139-e1-zeroRD/F067RayPort.md). This is local original-source acceptance, not a claim that the interrupted run 46245441468 succeeded.
 
-## Exact parent identity
+## Remaining proof edge
 
-The label D0=1LF is ambiguous. This investigation's E1=0RD parent is `[7,24,11,24,14,24,22,16,24,13,24,24]`. Agent14's distinct accepted Raw139D0OneLFCover artifact 45728113457 uses `[7,24,11,24,14,24,22,16,12,11,24,24]`. They differ at E0 and E1 and are not interchangeable. Agent6's 43-sibling integration 45793950237 failed, so its residual list is not a source-accepted global interface. An accepted F067 proof alone is not a complete Raw139 Cover, a Canonical38 decrement, or a BB(6) determination.
+The parent `[7,24,11,24,14,24,22,16,24,13,24,24]` has 206 previously accepted ordinary regions and source-accepted exceptional leaf 2265. All individual mathematical inputs are now available; the exact unconditional parent aggregate has not yet compiled. F067 alone is neither a full Raw139 Cover nor a Canonical37 decrement. Agent14's separate D0=1LF parent `[7,24,11,24,14,24,22,16,12,11,24,24]` is not interchangeable.
