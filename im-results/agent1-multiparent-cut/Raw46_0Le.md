@@ -1,6 +1,6 @@
 # Raw46 C1=0LE — targeted first-hole continuation
 
-**Status:** corrected source cut queued (run [46244459421](https://github.com/FlareZ123/bb6/actions/runs/46244459421)); no accepted refinement or Cover yet. The first attempt (run 46243979088) failed on an invalid namespace open in the adapter; commit f51c125 removed it and aligned imports with Raw46Root. This is an intermediate result, not a Raw46 parent Cover or a Canonical38 decrement.
+**Status:** third source cut queued (run [46244970713](https://github.com/FlareZ123/bb6/actions/runs/46244970713)); no accepted refinement or Cover yet. Run 46243979088 exposed an invalid namespace open; run 46244459421 then confirmed the exact table, root, no-halt, TNF-support, and E0-at-step-7 query declarations, with only `nextCut` and `TNFQuotientCompatible` missing from scope. Commit a253702 added the explicit `Agent46CanonicalCut` import. This is an intermediate result, not a Raw46 parent Cover or a Canonical38 decrement.
 
 Canonical38 Raw46 residual: `1RB---1RC---0RD---1LD0LC------------`
 
