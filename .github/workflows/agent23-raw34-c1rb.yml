@@ -70,7 +70,7 @@ jobs:
             EXTRAS=("$D/Agent23C1ZeroLEGrowth11724.lean" \
               "$D/Agent23C1ZeroLEGrowth11809.lean" "$D/Agent23C1ZeroLEBound11768.lean")
             THEOREM_ARGS=(--theorem "BB6.Agent23C1ZeroLEGrowth11724.never" \
-              --theorem "BB6.Agent23C1ZeroLEGrowth11809.never" \
+              --theorem "BB6.Agent23C1ZeroLE.Growth11809.never" \
               --theorem "BB6.Agent23C1ZeroLE.Bound11768.cover")
           fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
@@ -81,7 +81,7 @@ jobs:
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           if [[ "$TARGET" == zeroLEproof ]]; then
             grep -F "'BB6.Agent23C1ZeroLEGrowth11724.never'" "$W/closure.log"
-            grep -F "'BB6.Agent23C1ZeroLEGrowth11809.never'" "$W/closure.log"
+            grep -F "'BB6.Agent23C1ZeroLE.Growth11809.never'" "$W/closure.log"
             grep -F "'BB6.Agent23C1ZeroLE.Bound11768.cover'" "$W/closure.log"
           fi
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
