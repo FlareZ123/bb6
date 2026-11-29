@@ -137,8 +137,8 @@ def main():
         assert halt_key[9:12]=="---" and halt_key[24:27]=="0RF"
         fixture["data"][keys.index(halt_key)]=["l",2634,3]
         assert all(fixture["data"][keys.index(t)] is not None for t in zeroRF_keys)
-    src=staging/"direct10-census.json"
-    src.write_text(json.dumps(census,separators=(",",":"))+"\n")
+    treefile=staging/"direct10-census.json"
+    treefile.write_text(json.dumps(census,separators=(",",":"))+"\n")
     fixture_file=staging/"direct10-two-children.xz.b64"
     fixture_file.write_text(base64.b64encode(lzma.compress(
       json.dumps(fixture,separators=(",",":")).encode())).decode()+"\n")
@@ -214,14 +214,14 @@ def main():
             raise RuntimeError("Agent28 fused D110 proof build failed")
         assert "sorryAx" not in build_log and "native_decide" not in build_log
         for ext in (".olean",".lean"):
-            for src in build_root.rglob("*"+ext):
-                rel = src.relative_to(build_root)
+            for source_path in build_root.rglob("*"+ext):
+                rel = source_path.relative_to(build_root)
                 dst = work/rel
                 dst.parent.mkdir(parents=True,exist_ok=True)
                 if dst.exists():
-                    assert base.file_sha(dst) == base.file_sha(src), str(rel)
+                    assert base.file_sha(dst) == base.file_sha(source_path), str(rel)
                 else:
-                    shutil.copy2(src,dst)
+                    shutil.copy2(source_path,dst)
         fused_source = work/"Raw36D110Fused.lean"
         fused_olean = work/"Raw36D110Fused.olean"
         assert fused_source.is_file() and fused_olean.is_file()
@@ -240,7 +240,8 @@ def main():
     if p.zeroRF_search is not None:
         selected.extend([11,23,12,16,17])
     selected_children=",".join(map(str,sorted(selected)))
-    subprocess.run([sys.executable,str(generator),str(src),str(work),
+    assert json.loads(treefile.read_text())["parent"] == census["parent"]
+    subprocess.run([sys.executable,str(generator),str(treefile),str(work),
        str(fixture_file),"300","10",selected_children],check=True)
     run_lean(work,"Raw36D110Base")
     if p.zeroRF_search is not None:
