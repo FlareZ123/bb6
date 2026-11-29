@@ -32,3 +32,5 @@ function classify(data,deadline=Infinity){
 }
 function summarize(data){const counts={};for(const r of Object.values(data.recipes))counts[r[0]]=(counts[r[0]]||0)+1;return {parent:data.parent,census:data.counts,classified:counts,unresolved:data.residual,unprocessed:data.open.length-data.processed,bound:data.processed===data.open.length&&!data.residual.length?Math.max(data.counts.maxquery,...Object.values(data.recipes).filter(x=>x[0]==="last").map(x=>x[1][0]))+6:null}}
 function discover(code,limit=140,deadline=Infinity){return classify(census([7,24,11,24,14,24,code,16,24,13,24,24],limit),deadline)}
+
+if (typeof module !== 'undefined') module.exports={census,block,walk,quick,classify,summarize,discover};
