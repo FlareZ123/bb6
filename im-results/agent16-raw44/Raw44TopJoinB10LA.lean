@@ -1,4 +1,4 @@
-import Raw44TopJoin
+import Raw44TopJoinFurther
 import Raw44B10LAClosed
 
 set_option maxHeartbeats 0
@@ -22,21 +22,22 @@ theorem cover_0LA (B : Nat) (hB : 7107 ≤ B) :
 
 /-- The remaining top-level Raw44 obligations after consuming B1=0LA. -/
 def pending : List Move :=
-  BB6.Agent16Raw44TopJoin.pending.erase ⟨false,true,0⟩
+  BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,true,0⟩
 
-theorem pending_count : pending.length = 13 := by decide +kernel
+theorem pending_count : pending.length = 11 := by decide +kernel
 theorem pending_distinct : pending.Nodup := by decide +kernel
 
 /-- A stronger top-level Raw44 parent interface: the full B1=0LA subtree is
-    discharged, leaving thirteen literal B1 child Covers. -/
+    discharged alongside the already accepted 0RD and 1RC children, leaving
+    eleven literal B1 child Covers. -/
 theorem complete (B : Nat) (hB : 7107 ≤ B)
     (h : ∀ v ∈ pending, Cover (WeightedBound B) (child (some v))) :
     Cover (WeightedBound B) parent := by
-  have hAll : ∀ v ∈ BB6.Agent16Raw44TopJoin.pending,
+  have hAll : ∀ v ∈ BB6.Agent16Raw44TopJoinFurther.pending,
       Cover (WeightedBound B) (child (some v)) := by
     exact BB6.Agent16Raw44TopJoin.consume B
-      BB6.Agent16Raw44TopJoin.pending ⟨false,true,0⟩ (cover_0LA B hB) h
-  exact BB6.Agent16Raw44TopJoin.complete B (by omega) hAll
+      BB6.Agent16Raw44TopJoinFurther.pending ⟨false,true,0⟩ (cover_0LA B hB) h
+  exact BB6.Agent16Raw44TopJoinFurther.complete B (by omega) hAll
 
 #print axioms complete
 end BB6.Agent16Raw44TopJoinB10LA
