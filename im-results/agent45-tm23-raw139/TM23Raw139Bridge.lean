@@ -53,12 +53,12 @@ def firstUsePath : List (Nat × Slot) :=
   ]
 
 theorem firstUsePath_checked :
-    pathCheck original BB6CoverageAdapter.firstOneCylinder 2 firstUsePath = true := by
+    pathCheck original BB6.CoverageAdapter.firstOneCylinder 2 firstUsePath = true := by
   decide
 
 theorem firstUsePath_is_authentic :
     FirstHolePath upstreamTable 6 :=
-  checked_from_root firstUsePath_checked
+  checked_from_root original firstUsePath firstUsePath_checked
 
 def b1 : Move := ⟨false, true, 1⟩
 def c1 : Move := ⟨true, true, 1⟩
