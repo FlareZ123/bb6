@@ -1,5 +1,6 @@
 import SweepPumping
 import FARCheck
+import WeightedTNF
 
 set_option maxHeartbeats 0
 namespace BB6.Agent6H1142
