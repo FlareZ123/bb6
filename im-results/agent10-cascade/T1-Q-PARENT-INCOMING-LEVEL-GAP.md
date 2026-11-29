@@ -95,6 +95,34 @@ Thus, for each fixed incoming exponent (s), there are **at most two** possible p
 
 This is an exact, root-history-sensitive restriction: a hypothetical t=1 Q-parent match cannot choose its incoming odd-reset level freely. The previous level is forced into one gap in the one-even case, or at most two gaps in the zero-even case, with the gap constrained by the incoming valuation through (5).
 
+## Explicit one-step predecessor join
+
+For a candidate ((K,j,s,m)), the exact incoming odd-reset quantity (E=18h_0+45=3^{s+3}d_0) is fixed by the current Q equation:
+[
+E_0(K,j)=112p-2K+11-c2^{j+4}quad(m=0),
+]
+[
+E_1(K,j)=80p-22K-23-2c2^{j+4}quad(m=1).
+]
+A candidate requires (3^{s+3}\mid E_m(K,j)), with (d_0=E_m(K,j)/3^{s+3}) odd, and
+[
+P_0=2^s d_0.
+]
+Once the gap squeeze selects (d=K-k_0), the *actual predecessor source state* is no longer free:
+[
+u_0=2P_0-8\,2^{k_0}-k_0-5.
+]
+Its terminal level-(k_0) deficit is
+[
+R_0=8\,2^{k_0}+k_0-u_0
+=16\,2^{k_0}+2k_0+5-2P_0,
+]
+which is odd. If (H_{k_0}) is the actual blank-root entry at level (k_0), and (m_0) is the number of same-level even resets before the predecessor source (u_0), root reachability requires the exact identity
+[
+8\,2^{k_0}+k_0-H_{k_0}=2^{m_0}R_0.
+]
+Thus the t=1 fatal candidate reduces to a one-step join against the *actual earlier root entry*, at one of at most two predecessor levels (and at most one in the one-even case). This is a concrete target for a history-sensitive proof or a compact counterexample certificate; it is not itself an all-time exclusion.
+
 ## What remains open
 
 The squeeze does not exclude all (s), and it does not show that the root's actual predecessor source parameter fails the exact value in (2). In particular, it does not prove that the odd part of (B/c) is never (1). The unresolved step is to combine (5) with the exact history of the blank-root entry at (k_0), rather than replacing that history by the generic source band. No nonhalting or BB(6) conclusion is claimed.
