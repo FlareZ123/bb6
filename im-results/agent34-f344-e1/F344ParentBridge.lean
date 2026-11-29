@@ -4,6 +4,7 @@ import F1LF
 import F1LE
 import F344RootedGraft
 import F344RootedGraftExtension
+import F344SideSiblings
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -19,6 +20,7 @@ open BB6.Agent47RootZero
 open BB6.Agent39F344RootedGraft
 open BB6.Agent50F344GraftExtension
 open BB6.Agent50TNFPilot
+open BB6.Agent34F344SideSiblings
 
 /-- The F344 deep-parent's selected E1=0LB table is exactly the E1 branch
     used as the sole premise of Agent34's E1/F0 conditional parent joins. -/
@@ -110,17 +112,17 @@ def f344_f1_closedFor (actual : Move) :
     some (by subst actual; exact f344_f1lf_certificate)
   else if h : actual = f344_f1le_move then
     some (by subst actual; exact f344_f1le_certificate)
-  else none
+  else f1ClosedFor actual
 
 /-- Keep checked C0/D0/E0 off-path closures, close F1=0LF/0LE, and close
     the selected F1=0RF branch at its complete five-hole F0 parent. -/
 def f344ParentFrontier : RootedFrontier 7014 f344_p1 :=
   expandOnlyWithClosures f344_path1 3 f344_c0 f344_run3 f344_hole3
-    f344_halt_weight3 f344_c0_closedFor
+    f344_halt_weight3 c0ClosedFor
     (expandOnlyWithClosures f344_path2 4 f344_d0 f344_run4 f344_hole4
-      f344_halt_weight4 f344_d0_closedFor
+      f344_halt_weight4 d0ClosedFor
       (expandOnlyWithClosures f344_path3 5 f344_e0 f344_run5 f344_hole5
-        f344_halt_weight5 f344_e0_closedFor
+        f344_halt_weight5 e0ClosedFor
         (expandOnlyWithClosures f344_path4 6 f344_f1 f344_run6 f344_hole6
           f344_halt_weight6 f344_f1_closedFor
           (RootedFrontier.closed f344_path5 f344_p5_certificate))))
@@ -142,19 +144,23 @@ def raw0F344ParentFrontier : RootedFrontier 7014 raw0 :=
 def raw0F344ParentResiduals : List (List Move × PartialMachine) :=
   residuals raw0F344ParentFrontier
 
-/-- The parent closure leaves 16 untouched A1 cylinders and 75 off-path
-    cylinders from the four refinements: 91 in total. -/
+/-- The parent closure leaves 16 untouched A1 cylinders and 59 off-path
+    cylinders from the four refinements: 75 in total. -/
 theorem raw0F344ParentResiduals_count :
-    raw0F344ParentResiduals.length = 91 := by
+    raw0F344ParentResiduals.length = 75 := by
   classical
   simp [raw0F344ParentResiduals, raw0F344ParentFrontier, f344ParentFrontier,
     expandOnlyWithClosures, expandOnly, f344_c0_closedFor,
     f344_d0_closedFor, f344_e0_closedFor, f344_f1_closedFor,
-    f344_f1lf_move, f344_f1le_move, residuals, allMoves, raw0ClosedMoves]
-  decide +kernel
+    c0ClosedFor, d0ClosedFor, e0ClosedFor, f1ClosedFor,
+    c0_0LB, c0_0RA, c0_0RB, c0_1LB, c0_1RA, c0_1RB,
+    d0_0LA, d0_0LB, d0_0RA, d0_1LB, d0_1RA,
+    e0_0LA, e0_0LB, e0_1LB, f1_0LA, f1_0RA,
+    f344_f1lf_move, f344_f1le_move, residuals, allMoves, raw0ClosedMoves] <;>
+    decide +kernel
 
 /-- Every completion of Raw0 is weighted-good or lies in one of the exact
-    91 residual cylinders after the p5/F1 sibling grafts. -/
+    75 residual cylinders after the p5/F1 sibling grafts. -/
 theorem raw0F344ParentFrontier_sound :
     ∀ m, compatible raw0 m →
       WeightedBound 7014 m ∨
