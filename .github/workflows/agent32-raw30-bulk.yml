@@ -193,14 +193,17 @@ jobs:
           cp im-results/agent32-raw30/Raw30ZeroLBAssembly.lean "$w/"
           cp im-results/agent32-raw30/Raw30ZeroLBFiveAssembly.lean "$w/"
           cp im-results/agent32-raw30/Raw30ZeroLBFourAssembly.lean "$w/"
+          cp im-results/agent32-raw30/Raw30ZeroLBFourRefine.lean "$w/"
           cd "$w"
           lean -o Raw30ZeroLBThreeRefine.olean Raw30ZeroLBThreeRefine.lean 2>&1 | tee assemble.log
           lean -o Raw30ZeroLBAssembly.olean Raw30ZeroLBAssembly.lean 2>&1 | tee -a assemble.log
           lean -o Raw30ZeroLBFiveAssembly.olean Raw30ZeroLBFiveAssembly.lean 2>&1 | tee -a assemble.log
           lean -o Raw30ZeroLBFourAssembly.olean Raw30ZeroLBFourAssembly.lean 2>&1 | tee -a assemble.log
+          lean -o Raw30ZeroLBFourRefine.olean Raw30ZeroLBFourRefine.lean 2>&1 | tee -a assemble.log
           if grep -Eq 'sorryAx|native_decide' assemble.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_five' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
+          grep -F "BB6.Agent32Raw30ZeroLB.refinement_literal_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
       - uses: actions/upload-artifact@v4
         if: always() && inputs.assemble_zeroLB && !inputs.prepare_only
         with:
@@ -210,6 +213,7 @@ jobs:
             /tmp/raw30/Raw30ZeroLBAssembly.lean
             /tmp/raw30/Raw30ZeroLBFiveAssembly.lean
             /tmp/raw30/Raw30ZeroLBFourAssembly.lean
+            /tmp/raw30/Raw30ZeroLBFourRefine.lean
             /tmp/raw30/*.olean
             /tmp/raw30/assemble.log
           retention-days: 30
