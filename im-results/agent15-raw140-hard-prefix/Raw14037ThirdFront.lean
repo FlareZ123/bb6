@@ -5,7 +5,7 @@ import Raw14037B2222ExitBridge
 
 namespace Raw14037ThirdFront
 open BB6BlockFAR Raw140Orbit Raw140Extra Raw140Double Raw140VariantTransfer
-set_option maxRecDepth 200000
+set_option maxRecDepth 500000
 set_option maxHeartbeats 0
 attribute [local irreducible] boundary run
 
