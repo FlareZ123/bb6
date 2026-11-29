@@ -19,7 +19,7 @@ def section13 : BState :=
 /-- Compose the source-accepted blank entry with the generic clean section half. -/
 theorem section0_to_section13 :
     run M37 1759 Raw14037ClusterEntry.section0.prim = some section13.prim := by
-  simpa only [Raw14037ClusterEntry.section0, section13, U,
+  simpa only [Raw14037ClusterEntry.section0, section13, BState.prim, U,
     List.replicate_succ, List.replicate_zero, List.cons_append,
     List.append_assoc, List.append_nil, List.nil_append] using
     (Raw14037Section.section23 M37 (fill_extends _ _) 5 (U 5 23))
