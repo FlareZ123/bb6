@@ -89,7 +89,7 @@ theorem addFour_props (w : List Tok) (h : bLead w = true) :
       · change pre U (gTape (addFour w)) = pre rawA4 (pre U (gTape w))
         rw [ht]
         rfl
-      · simp [addFour,gSize,tokenSize,hs]; omega
+      · simp [addFour,gSize,tokenSize,hs] <;> omega
       · simpa [addFour,anom,tokenAnom] using ha
     | v => refine ⟨rfl,?_,?_,rfl,rfl⟩ <;> simp [addFour,gSize,tokenSize,anom,tokenAnom] <;> omega
     | capB => refine ⟨rfl,?_,?_,rfl,rfl⟩ <;> simp [addFour,gSize,tokenSize,anom,tokenAnom] <;> omega
@@ -109,7 +109,7 @@ theorem size_vs (n : Nat) (w : List Tok) :
     gSize (List.replicate n Tok.v ++ w) = 6*n + gSize w := by
   induction n with
   | zero => simp
-  | succ n ih => simp [List.replicate_succ,gSize,tokenSize,ih]; omega
+  | succ n ih => simp [List.replicate_succ,gSize,tokenSize,ih] <;> omega
 
 theorem anom_vs (n : Nat) (w : List Tok) :
     anom (List.replicate n Tok.v ++ w) = anom w := by
@@ -213,8 +213,8 @@ theorem certifyAux (p : Scan) (w : List Tok)
     cases w with
     | nil =>
       refine Or.inr ⟨[.v],23,⟨?_,?_,?_⟩,?_⟩
-      · simp [inputSize,gSize,tokenSize,size_vs]; omega
-      · simp [anom,tokenAnom,allowance,anom_vs]; omega
+      · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+      · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
       · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       · intro r; exact dZ r
     | cons x w =>
@@ -226,8 +226,8 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       | v =>
         refine lift1 (smaller .P w (smaller_len (by simp [anom,tokenAnom]) (by rfl) (by simp))) (id) (id) (n:=0) (m:=0) ?_ ?_ ?_
@@ -236,37 +236,37 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · exact fun _ => hl.2
       | capB =>
-        refine lift1 (smaller .E w (smaller_anom (by simp [anom,tokenAnom]; omega))) (fun r => pre Y r) (fun g => .v::g) (n:=10) (m:=6) ?_ ?_ ?_
+        refine lift1 (smaller .E w (smaller_anom (by simp [anom,tokenAnom] <;> omega))) (fun r => pre Y r) (fun g => .v::g) (n:=10) (m:=6) ?_ ?_ ?_
         · intro r; exact dB (gTape w) r
         · intro g r; exact restoreV (gTape g) r
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       | c =>
         refine Or.inr ⟨.u::w,19,⟨?_,?_,?_⟩,?_⟩
-        · simp [inputSize,gSize,tokenSize,size_vs]; omega
-        · simp [anom,tokenAnom,allowance,anom_vs]; omega
+        · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+        · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
         · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
         · intro r; exact dC (gTape w) r
       | b =>
         refine Or.inr ⟨.c::w,7,⟨?_,?_,?_⟩,?_⟩
-        · simp [inputSize,gSize,tokenSize,size_vs]; omega
-        · simp [anom,tokenAnom,allowance,anom_vs]; omega
+        · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+        · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
         · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
         · intro r; exact db (gTape w) r
   | E =>
     cases w with
     | nil =>
       refine Or.inr ⟨[.v],21,⟨?_,?_,?_⟩,?_⟩
-      · simp [inputSize,gSize,tokenSize,size_vs]; omega
-      · simp [anom,tokenAnom,allowance,anom_vs]; omega
+      · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+      · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
       · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       · intro r; exact eZ r
     | cons x w =>
@@ -278,8 +278,8 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       | v =>
         refine lift1 (smaller .E w (smaller_len (by simp [anom,tokenAnom]) (by rfl) (by simp))) (fun r => pre Y r) (fun g => .v::g) (n:=10) (m:=6) ?_ ?_ ?_
@@ -288,41 +288,41 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       | capB =>
         refine Or.inr ⟨.v::.c::w,21,⟨?_,?_,?_⟩,?_⟩
-        · simp [inputSize,gSize,tokenSize,size_vs]; omega
-        · simp [anom,tokenAnom,allowance,anom_vs]; omega
+        · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+        · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
         · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
         · intro r; exact eB (gTape w) r
       | c =>
-        refine lift1 (smaller (.M 0) w (smaller_anom (by simp [anom,tokenAnom]; omega))) (id) (id) (n:=8) (m:=0) ?_ ?_ ?_
+        refine lift1 (smaller (.M 0) w (smaller_anom (by simp [anom,tokenAnom] <;> omega))) (id) (id) (n:=8) (m:=0) ?_ ?_ ?_
         · intro r; exact eC (gTape w) r
         · intro g r; exact rfl
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · exact vLead_uv hl
       | b =>
-        refine lift1 (smaller .P w (smaller_anom (by simp [anom,tokenAnom]; omega))) (id) (id) (n:=0) (m:=0) ?_ ?_ ?_
+        refine lift1 (smaller .P w (smaller_anom (by simp [anom,tokenAnom] <;> omega))) (id) (id) (n:=0) (m:=0) ?_ ?_ ?_
         · intro r; exact rfl
         · intro g r; exact rfl
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · exact uLead_uv hl.1
   | P =>
     cases w with
     | nil =>
       refine Or.inr ⟨[.u,.capB],79,⟨?_,?_,?_⟩,?_⟩
-      · simp [inputSize,gSize,tokenSize,size_vs]; omega
-      · simp [anom,tokenAnom,allowance,anom_vs]; omega
+      · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+      · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
       · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       · intro r; exact pZ r
     | cons x w =>
@@ -334,8 +334,8 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · exact ⟨rfl,hl.2⟩
       | v =>
         refine lift1 (smaller .D w (smaller_len (by simp [anom,tokenAnom]) (by rfl) (by simp))) (fun r => pre rawUV r) (fun g => .u::.v::g) (n:=44) (m:=12) ?_ ?_ ?_
@@ -344,24 +344,25 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       | capB =>
-        refine lift1 (smaller .D w (smaller_anom (by simp [anom,tokenAnom]; omega))) (fun r => pre rawUB r) (fun g => .u::.capB::g) (n:=56) (m:=14) ?_ ?_ ?_
+        refine lift1 (smaller .D w (smaller_anom (by simp [anom,tokenAnom] <;> omega))) (fun r => pre rawUB r) (fun g => .u::.capB::g) (n:=56) (m:=14) ?_ ?_ ?_
         · intro r; exact pB (gTape w) r
         · intro g r; exact restoreUB (gTape g) r
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
       | c =>
-        rcases smaller .E w (smaller_anom (by simp [anom,tokenAnom]; omega)) with ⟨t,ht⟩ | ⟨h,t,hgood,ht⟩
+        rcases smaller .E w (smaller_anom (by simp [anom,tokenAnom] <;> omega)) with ⟨t,ht⟩ | ⟨h,t,hgood,ht⟩
         · refine Or.inl ⟨39+t,?_⟩
           intro r
-          rw [run_add,pC (gTape w) r]
+          rw [run_add]; change (run 39 (d (pre V (pre C (gTape w))) r)).bind (run t) = none
+          rw [pC (gTape w) r]
           exact ht (pre oddCarry r)
         · have ha : anom h < anom (.c::w) := by
             have hh := hgood.anomalies
@@ -371,7 +372,7 @@ theorem certifyAux (p : Scan) (w : List Tok)
           · refine Or.inl ⟨39+t+2+s,?_⟩
             intro r
             have h0 := run_comp (run_comp (pC (gTape w) r) (ht (pre oddCarry r))) (carryOddExit (gTape h) r)
-            rw [run_add,h0]
+            rw [run_add]; simp only [entry,gTape,bits] at h0 ⊢; rw [h0]
             exact hs (pre rawA4 r)
           · have hb : bLead g = true := hgg.leading hgood.leading
             obtain ⟨hTape,hSize,hAnom,hU,hB⟩ := addFour_props g hb
@@ -388,21 +389,21 @@ theorem certifyAux (p : Scan) (w : List Tok)
               rw [hTape]
               exact run_comp (run_comp (run_comp (run_comp (pC (gTape w) r) (ht (pre oddCarry r))) (carryOddExit (gTape h) r)) (hs (pre rawA4 r))) (restoreA4 (gTape g) r)
       | b =>
-        refine lift1 (smaller .D w (smaller_anom (by simp [anom,tokenAnom]; omega))) (fun r => pre rawUb r) (fun g => .u::.b::g) (n:=32) (m:=10) ?_ ?_ ?_
+        refine lift1 (smaller .D w (smaller_anom (by simp [anom,tokenAnom] <;> omega))) (fun r => pre rawUb r) (fun g => .u::.b::g) (n:=32) (m:=10) ?_ ?_ ?_
         · intro r; exact pb (gTape w) r
         · intro g r; exact restoreUb (gTape g) r
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · simp [Lead,uvLead,bLead,uLead,vLead,lead_vs]
   | M k =>
     cases w with
     | nil =>
       refine Or.inr ⟨List.replicate (k+2) Tok.v ++ [.c],73+22*k,⟨?_,?_,?_⟩,?_⟩
-      · simp [inputSize,gSize,tokenSize,size_vs]; omega
-      · simp [anom,tokenAnom,allowance,anom_vs]; omega
+      · simp [inputSize,gSize,tokenSize,size_vs] <;> omega
+      · simp [anom,tokenAnom,allowance,anom_vs] <;> omega
       · exact lead_vs (k+1) [.c]
       · intro r; rw [tape_vs]; exact mZ k r
     | cons x w =>
@@ -414,34 +415,37 @@ theorem certifyAux (p : Scan) (w : List Tok)
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · exact hl
       | v =>
         refine lift1 (smaller (.M 0) w (smaller_len (by simp [anom,tokenAnom]) (by rfl) (by simp))) (fun r => pre (repeats Y (k+1)) r) (fun g => List.replicate (k+1) Tok.v ++ g) (n:=24+16*k) (m:=6*(k+1)) ?_ ?_ ?_
-        · intro r; exact by simpa [entry,gTape,bits,NestedFatal.pre_repeat_succ,NestedFatal.pre_repeat_succ_right,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using NestedFatal.markedV_flush k (gTape w) r
+        · intro r; exact by
+            have h := NestedFatal.markedV_flush k (gTape w) r
+            convert h using 1 <;> first | rfl | omega | simp [entry,gTape,bits,repeats,NestedFatal.pre_repeat_succ,NestedFatal.pre_repeat_succ_right]
         · intro g r; exact by rw [tape_vs]; exact restoreVs (k+1) (gTape g) r
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
           refine ⟨?_,?_,?_⟩
-          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢; omega
-          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢; omega
+          · simp [inputSize,gSize,tokenSize,size_vs] at hs ⊢ <;> omega
+          · simp [anom,tokenAnom,allowance,anom_vs] at ha ⊢ <;> omega
           · exact lead_vs k g
       | capB =>
-        rcases smaller .P w (smaller_anom (by simp [anom,tokenAnom]; omega)) with ⟨t,ht⟩ | ⟨h,t,hgood,ht⟩
+        rcases smaller .P w (smaller_anom (by simp [anom,tokenAnom] <;> omega)) with ⟨t,ht⟩ | ⟨h,t,hgood,ht⟩
         · refine Or.inl ⟨5+t,?_⟩
           intro r
-          rw [run_add,mB (gTape w) (pre (repeats X k) (pre Y r))]
+          rw [run_add]; change (run 5 (d (cons true (pre B (gTape w))) (pre (repeats X k) (pre Y r)))).bind (run t) = none
+          rw [mB (gTape w) (pre (repeats X k) (pre Y r))]
           exact ht (pre [false,true,true] (pre (repeats X k) (pre Y r)))
         · have ha : anom h ≤ anom (.capB::w) := by
             have hh := hgood.anomalies
             simp [allowance,anom,tokenAnom] at hh ⊢
             omega
-          rcases smaller .E h (smaller_flag ha (by decide)) with ⟨s,hs⟩ | ⟨g,s,hgg,hs⟩
+          rcases smaller .E h (smaller_flag ha (by simp [markFlag])) with ⟨s,hs⟩ | ⟨g,s,hgg,hs⟩
           · refine Or.inl ⟨5+t+(4+16*k)+s,?_⟩
             intro r
             have h0 := run_comp (run_comp (mB (gTape w) (pre (repeats X k) (pre Y r))) (ht (pre [false,true,true] (pre (repeats X k) (pre Y r))))) (markedOddExit k (gTape h) r)
-            rw [run_add,h0]
+            rw [run_add]; simp only [entry,gTape,bits] at h0 ⊢; rw [h0]
             exact hs (pre (repeats Y (k+1)) r)
           · refine Or.inr ⟨List.replicate (k+1) Tok.v ++ g,5+t+(4+16*k)+s+6*(k+1),⟨?_,?_,lead_vs k g⟩,?_⟩
             · have h1 := hgood.growth
@@ -458,20 +462,21 @@ theorem certifyAux (p : Scan) (w : List Tok)
       | c =>
         exact Or.inl ⟨9,fun r => NestedFatal.markedC_fatal (gTape w) (pre (repeats X k) (pre Y r))⟩
       | b =>
-        rcases smaller .E w (smaller_anom (by simp [anom,tokenAnom]; omega)) with ⟨t,ht⟩ | ⟨h,t,hgood,ht⟩
+        rcases smaller .E w (smaller_anom (by simp [anom,tokenAnom] <;> omega)) with ⟨t,ht⟩ | ⟨h,t,hgood,ht⟩
         · refine Or.inl ⟨7+t,?_⟩
           intro r
-          rw [run_add,mb (gTape w) (pre (repeats X k) (pre Y r))]
+          rw [run_add]; change (run 7 (d (cons true (pre bBits (gTape w))) (pre (repeats X k) (pre Y r)))).bind (run t) = none
+          rw [mb (gTape w) (pre (repeats X k) (pre Y r))]
           exact ht (pre [false,true,true] (pre (repeats X k) (pre Y r)))
         · have ha : anom h ≤ anom (.b::w) := by
             have hh := hgood.anomalies
             simp [allowance,anom,tokenAnom] at hh ⊢
             omega
-          rcases smaller .E h (smaller_flag ha (by decide)) with ⟨s,hs⟩ | ⟨g,s,hgg,hs⟩
+          rcases smaller .E h (smaller_flag ha (by simp [markFlag])) with ⟨s,hs⟩ | ⟨g,s,hgg,hs⟩
           · refine Or.inl ⟨7+t+(4+16*k)+s,?_⟩
             intro r
             have h0 := run_comp (run_comp (mb (gTape w) (pre (repeats X k) (pre Y r))) (ht (pre [false,true,true] (pre (repeats X k) (pre Y r))))) (markedOddExit k (gTape h) r)
-            rw [run_add,h0]
+            rw [run_add]; simp only [entry,gTape,bits] at h0 ⊢; rw [h0]
             exact hs (pre (repeats Y (k+1)) r)
           · refine Or.inr ⟨List.replicate (k+1) Tok.v ++ g,7+t+(4+16*k)+s+6*(k+1),⟨?_,?_,lead_vs k g⟩,?_⟩
             · have h1 := hgood.growth
