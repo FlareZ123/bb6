@@ -59,6 +59,9 @@ theorem cover_of_three
 #check unresolvedAfter1LB0RB0RE1RA0RA1RB1LA_mem
 #check weighted_of_three
 #check cover_of_three
+#check BB6.Agent1Raw46_1La.frontier_count
+#check BB6.Agent1Raw46_1La.frontier_mass
+#check BB6.Agent1Raw46_1La.parent_cover
 #print axioms BB6.Agent1Raw46_1La.parent_table
 #print axioms BB6.Agent1Raw46_1La.parent_root
 #print axioms BB6.Agent1Raw46_1La.parent_nohalt
