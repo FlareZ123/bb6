@@ -365,7 +365,7 @@ jobs:
               if report.endswith(" does not depend on any axioms"):
                   axioms = []
               else:
-                  match = re.fullmatch(re.escape(prefix) + r" depends on axioms: \\[(.*)\\]", report)
+                  match = re.fullmatch(re.escape(prefix) + r" depends on axioms: \[(.*)\]", report)
                   if not match:
                       raise SystemExit(f"{theorem}: malformed axiom report: {report}")
                   axioms = [part.strip() for part in match.group(1).split(",") if part.strip()]
