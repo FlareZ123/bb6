@@ -8,7 +8,7 @@ on:
         options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut, e4cut]
         default: e2
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   branch:
@@ -59,6 +59,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent48-raw10-box11/ci-e4-cut.sh
+      - name: Commit the generated residual census
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 48"
+          git config user.email "agent48@users.noreply.github.com"
+          git add im-results/agent48-raw10-box11/e4-residual-summary.csv
+          if git diff --cached --quiet; then
+            echo "Residual census unchanged"
+            exit 0
+          fi
+          git commit -m "Agent 48: record frontier-aware E4 residual census"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         with:
           name: box11-e4-hosted-cut-checked
