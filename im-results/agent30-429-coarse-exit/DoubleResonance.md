@@ -115,7 +115,7 @@ For the following six first words, evaluating this budget and completing the fin
 |41|13069|5|242889|16|1043677052928|617460652100|0|
 |43|13117|7|243435|16|1043677052928|622036231300|0|
 
-Reproduce each short search with triple_resonance_search.py --first-masks MASK --max-length CUTOFF --min-scale 1. For all six rows 2ell>=k+2 and T's slope=7400c<=3T(ell); all remaining longer words are excluded by the gap, not by extrapolating finite evidence. The short-search survivors column counts prefix and scale checks before the final Cantor test. This gives a finite decision procedure for any fixed leading-10 C, with the unbounded high-length sector proved away. It does not handle arbitrary leading-11 first words or give authentic-root closure.
+The complete cutoff-plus-search driver is [leading_gap_search.py](leading_gap_search.py); run `python leading_gap_search.py 1 9 11 33 41 43`. Reproduce each short search with triple_resonance_search.py --first-masks MASK --max-length CUTOFF --min-scale 1. For all six rows 2ell>=k+2 and T's slope=7400c<=3T(ell); all remaining longer words are excluded by the gap, not by extrapolating finite evidence. The short-search survivors column counts prefix and scale checks before the final Cantor test. This gives a finite decision procedure for any fixed leading-10 C, with the unbounded high-length sector proved away. It does not handle arbitrary leading-11 first words or give authentic-root closure.
 
 ## Next
 
