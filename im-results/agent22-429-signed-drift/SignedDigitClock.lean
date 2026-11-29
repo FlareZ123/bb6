@@ -128,5 +128,31 @@ theorem source_infinite_digit_path (u D : Nat → Int) (hs0 : Safe (u 0) (D 0))
   · intro i
     exact interior_of_safe_even (hs (p i)) (he i)
 
+/-- An even safe initial state admits a digit clock from index zero,
+without discarding any compressed blocks. -/
+theorem source_infinite_digit_path_even (u D : Nat → Int) (hs0 : Safe (u 0) (D 0))
+    (he0 : (D 0).toNat%2=0)
+    (h : ∀ n, Block (u n) (D n) (u (n+1)) (D (n+1))) :
+    let p := digitIndices u 0
+    InfinitePath (fun i => (u (p i)).toNat)
+      (fun i => (6*(u (p i)).toNat+(D (p i)).toNat)/2)
+      (fun i => digitLabel u (p i)) := by
+  have hs : ∀ n, Safe (u n) (D n) := by
+    intro n
+    induction n with
+    | zero => exact hs0
+    | succ n ih => exact safe_block ih (h n)
+  let p := digitIndices u 0
+  have he (i : Nat) : (D (p i)).toNat%2=0 := by
+    induction i with
+    | zero => exact he0
+    | succ i ih => exact (digit_group u D hs h (p i) ih).2.1
+  constructor
+  · intro i
+    exact (digit_group u D hs h (p i) (he i)).2.2
+  · intro i
+    exact interior_of_safe_even (hs (p i)) (he i)
+
+#print axioms source_infinite_digit_path_even
 #print axioms source_infinite_digit_path
 end Signed429Digit
