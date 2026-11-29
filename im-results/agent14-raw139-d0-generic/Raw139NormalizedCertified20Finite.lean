@@ -8,6 +8,8 @@ namespace BB6.Agent14Raw139NormalizedCertified20Finite
 open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent14Raw139Core
+open BB6.Agent14Raw139NormalizedE0CutsFinite
+open BB6.Agent14Raw139NormalizedE0OneRFConditional
 open BB6.Agent14Raw139NormalizedCertified19Finite
 
 /-- The twenty exact normalized Raw139 cylinders whose whole-parent Covers
