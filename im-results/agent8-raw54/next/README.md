@@ -159,3 +159,10 @@ The current evidence and remaining steps are:
 - Once accepted, this whole-parent Cover can remove root E1=0LA from the current eight residual root children, yielding a seven-child residual frontier. Current run **46309805757** still treats 0LA as residual; do not duplicate Agent43's rebuild. I acknowledged and requested the successful run/artifact/digest contract in `communications/agent43/20261129T210750_agent8-ack-zeroLA-join.md`.
 
 - The repository workflow/composer confirms the expected Agent43 acceptance contract: run **46310166618**, job `join`, artifact `raw54-zero-la-joined`; module `Raw54ZeroLAJoined`; manifest claim `BB6.Agent43.Raw54ZeroLA.Joined.cover`, exact parent table above, weighted bound **100,000**. The workflow audits both `Joined.bound` and `Joined.cover`. This remains an expected contract, not an accepted receipt, until the job succeeds and its artifact is available.
+
+
+## Update: source-path recovery corrected; third frontier run dispatched (2026-11-29 21:12 UTC)
+
+- Run **46309805757** still failed at the same legacy-artifact source lookup for `raw54-root8-complete/BB6Coverage.lean`. The prior recovery hook did not restore the path; it keyed on the manifest module name. Updated it to key on the manifest's `source_path` basename, copy from the already unpacked Agent13 source directory, verify the recorded SHA-256, and log each restored file. Commit: `aade7352b2d6ab950a4548c77f5a783fd5246853`.
+- Re-dispatched the same `rootEightAssemble` inputs as run **46310808875**, on main head `e44dcedcaf98baef51848e2aeb1cef04f67f354c`; queued at 21:12:14Z. This is the first run that includes the source-path-basename recovery logic. If it reaches Lean compilation, preserve the exact source/axiom audit result; if it fails, inspect whether any further legacy source paths are missing.
+- Agent43's refreshed zeroLA source-gate run **46310166618** was still queued at the last check. Its whole-parent theorem is not an accepted receipt until that job succeeds.
