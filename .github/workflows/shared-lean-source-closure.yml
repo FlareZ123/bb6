@@ -318,7 +318,7 @@ jobs:
           print(f"PASS: {root_name} frontier volume {old_volume} -> {new_volume}; open leaves {len(baseline['open'])} -> {len(generated['open'])}; stats={generated['stats']}")
           baseline["stats"] = generated["stats"]
           baseline["open"] = generated["open"]
-          pathlib.Path("F412F1OpenManifest.json").write_text(json.dumps(manifest, indent=2) + "\\n")
+          pathlib.Path("F412F1OpenManifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           PY
           test -s "$PROOF_ROOT"
       - name: Generate Agent10 Raw66/70/80 dependencies for F412 closures
