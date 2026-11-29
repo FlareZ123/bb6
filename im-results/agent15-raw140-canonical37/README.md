@@ -96,15 +96,26 @@ machine result.
 
 The [seven-source graft](../agent10-nov26-cryptids/Raw140SourceGraft.lean)
 and [685-leaf deep cut](../agent10-nov26-cryptids/Raw140RootDeep.lean) are
-independent root-level covers. The new
-[Raw140RootCombined.lean](Raw140RootCombined.lean) composes these with the
+independent root-level covers. The deep three-way candidate in
+[Raw140RootCombined.lean](Raw140RootCombined.lean) composes them with the
 accepted three-hole subparent using exact inclusion and source-table
-membership, then selects the candidate only when its computed list is
-strictly smaller than 685; otherwise it falls back to the deep cut. Thus its
-formal `refined_count_le_685` theorem never worsens the accepted frontier.
-The source-acceptance run for this three-way composition is pending; its
-exact candidate count must be taken from the Lean evaluation and kernel
-audit, not by adding the separate reductions.
+membership, and falls back to the 685-leaf frontier unless its computed
+candidate is smaller. Its first source-closure attempt (run 46275382439)
+stopped before theorem compilation because four upstream `.olean` dependencies
+of the source graft were not built; the dispatcher now explicitly builds the
+source-graft imports.
+
+A stronger block-augmented route is now implemented in
+[Raw140RootPlus.lean](Raw140RootPlus.lean) and
+[Raw140RootPlusCombined.lean](Raw140RootPlusCombined.lean). The generator
+reports 153 closed one-/two-hole cylinders (47 and 106 respectively), leaving
+27 of its 180 inputs pending; this is a computation, not yet a source-accepted
+Cover. The proposed root integration has a kernel-computed 661-leaf residual
+count and composes it with the same subparent/source graft, with a formal
+fallback bound of 661. The first local compile exposed an ambiguous
+`BlockFAR` import; the dispatcher now supplies an explicit override. The
+local plus and root-plus source gates are pending. Do not infer an exact
+candidate count by adding the separate reductions; use the Lean evaluation.
 
 The existing manual workflow `agent10-nov26-weighted-leaves.yml` target
 `raw140-root-subparent` checks this source closure without re-running the
@@ -133,4 +144,4 @@ unfold `BState.prim`; fresh CI is pending.
 
 ## Verification status
 
-The 12-leaf three-hole subparent was source-accepted in [run 46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347) (source 569c27c5e373ac7d9f4deba72ec4100db29451d6, artifact 15260398094). The nine-hole root composition was then source-accepted in [run 46265384361](https://github.com/FlareZ123/bb6/actions/runs/46265384361): 251 modules, exact 47/767 census, 779 conditional obligations, and standard axioms. The historical `raw140-canonical48` run [46166732845](https://github.com/FlareZ123/bb6/actions/runs/46166732845) failed before theorem compilation at missing `FourHoleData`; independently, its proposed 37→48 replacement remains mathematically misrouted because it equates the three-hole subparent with the nine-hole root. The follow-on three-way composition is pending. No unconditional Raw140 Cover, Canonical37 decrement, or BB(6) value follows.
+The 12-leaf three-hole subparent was source-accepted in [run 46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347) (source 569c27c5e373ac7d9f4deba72ec4100db29451d6, artifact 15260398094). The nine-hole root composition was then source-accepted in [run 46265384361](https://github.com/FlareZ123/bb6/actions/runs/46265384361): 251 modules, exact 47/767 census, 779 conditional obligations, and standard axioms. The historical `raw140-canonical48` run [46166732845](https://github.com/FlareZ123/bb6/actions/runs/46166732845) failed before theorem compilation at missing `FourHoleData`; independently, its proposed 37→48 replacement remains mathematically misrouted because it equates the three-hole subparent with the nine-hole root. The deep and block-augmented follow-on root compositions are pending source acceptance. No unconditional Raw140 Cover, Canonical37 decrement, or BB(6) value follows.
