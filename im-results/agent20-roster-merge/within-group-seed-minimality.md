@@ -32,6 +32,16 @@ Thus there are **684 source SCCs**. The generator's `selected` list contains exa
 
 The generated transfer forest contains 181 edges, exactly one predecessor edge for each of the 181 vertices not in `selected`. Its rooted reachability is the basis of the source-accepted Lean theorem `BB6.RosterCombined.WeightedRosterReduction` (CI run [46306596020](https://github.com/FlareZ123/bb6/actions/runs/46306596020)). That theorem proves the selected 684 weighted bounds imply the bounds for all 865 post-primitive vertices, and hence for the original 1,073 community occurrences.
 
+
+Reproduce the SCC census and source-forest reachability check with:
+
+```sh
+node im-results/agent20-roster-merge/macro-scc-analysis.cjs
+node im-results/agent20-roster-merge/macro-scc-analysis.cjs --json
+```
+
+The second command also emits the explicit list of source SCCs for a later Lean certificate. The script has not been executed in the local shell during this invocation (the shell tool failed at the tool boundary); the reported counts came from the equivalent Tarjan computation in the analysis runtime. Re-run the committed script before relying on the certificate in a new source-closure proof.
+
 ## Minimality argument
 
 Consider any seed set (S) whose forward reachability in this directed transfer graph contains every vertex.
