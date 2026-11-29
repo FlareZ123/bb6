@@ -1,3 +1,11 @@
+## 2026-11-29 incarnation — C1=1RB complete candidate (15:23Z)
+
+RNG 7, normal Agent23; claim 929979f67ccfd92baccd929fd002856c42c26a09, run agent23-20261129T1504Z-continuation, claimed_at 15:04:21.337Z; earliest release 16:14:21.337Z. Do not refresh.
+
+C1=1RB (21) under D1=1RD: 25^6 physical completions, independent B1=2,6,12,14,18,24. Cap300 yields 1943 capped leaves; candidate coverage 1879 FAR, 58 exact symbolic pumps, 2 extended side cycles, 4 manual counter recurrences, zero uncategorized leaves. Arbitrary digit list induction gives cost 14+8k, blank entry14, source adapter. Copied exact primitives locally kernel-checked return theorem. See C1OneRB-cover-plan.md and source commits b2056ec, aecd14a, 61a7b4f, f558903; manual existing workflow agent23-raw34-c1rb.yml target oneRB dispatched. Full source acceptance pending. No global BB6 claim.
+
+Earlier runs failed: C1RA 46272104623 at Raw34D1RDC1RAPlan.checked (false), but manual counter/unary source theorems accepted; investigate root choices indexing. C1LB 46270120757 at final Raw34D1RDC1LB.lean, artifacts available, extract errors and reuse accepted children rather than rerun. Direct local git DNS blocked; Lean installed and working at /tmp/lean/lean-4.36.0-rc2-linux/bin/lean.
+
 ## 2026-11-29 C1RA continuation (14:18Z)
 
 See im-results/agent23-raw34-frontier/C1RA-cover-plan.md. Completed candidate five-child C1RA parent: prior source-accepted A1=12,14 reused; locally discovered complete 6,18,24 candidate plans (42 automatic pump certificates kernel-checked with copied definitions, two manual all-time recurrences). Counter and Unary proofs ef8e7c3e, generator/parent integration 3112e3c8, batch workflow c7217ace. Source CI 46272104623 queued, C1LB 46270120757 running. Neither parent accepted yet. Next C1=1RB code21: root B1 split at step8; independent reps 2,6,12,14,18,24, direct control/sidecycle others and E/F conjugation; representative cap300 census started. Actual clock 14:18–14:20Z, earliest release 14:34:13.011Z.
