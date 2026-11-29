@@ -87,7 +87,7 @@ theorem q_mod1_source (v u : Nat) :
     rw [hp]
     have hout : 8*k v+11+2*2+8*(2*u+1) =
         512*v+103+16*u := by dsimp [k]; omega
-    simpa only [outOne,hout] using
+    simpa only [BB6.Agent35I5Continuation.ys,outOne,hout] using
       (a_packet_regular_obs (k v) 2 (2*u+1))
   simpa [costOne,Nat.add_assoc] using
     (source_chain
@@ -118,7 +118,7 @@ theorem q_mod2_source (v u : Nat) :
     rw [hp]
     have hout : 8*k v+29+2*2+8*(2*u+2) =
         512*v+129+16*u := by dsimp [k]; omega
-    simpa only [outTwo,hout] using
+    simpa only [BB6.Agent35I5Continuation.ys,outTwo,hout] using
       (a_packet_unary_obs (k v) 2 (2*u+2))
   simpa [costTwo,Nat.add_assoc] using
     (source_chain
