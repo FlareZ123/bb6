@@ -684,6 +684,7 @@ jobs:
       - name: Compile and audit the complete D0=1RF parent Cover
         run: |
           set -euo pipefail
+          mkdir -p /tmp/rf1-parent
           SOURCE_ARGS=()
           for shard in $(seq 0 15); do
             SOURCE_ARGS+=(--source-root "/tmp/rf1-artifacts/regions/rf1-region-shard-$shard/compiled")
