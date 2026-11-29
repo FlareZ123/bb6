@@ -71,7 +71,7 @@ jobs:
     if: ${{ inputs.preflight_only != true }}
     needs: preflight
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -254,6 +254,12 @@ jobs:
           retention-days: 30
 
       # The Canonical36 receipt and successful delta are independent of Raw43.
+      - name: Release Raw42 parent archive after Canonical36 delta export
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.export_canonical36_delta.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/raw42-parent-artifact
+
       - name: Download source-accepted Raw43 parent closure
         if: ${{ success() && inputs.raw43_run_id != '' }}
         uses: actions/download-artifact@v4
