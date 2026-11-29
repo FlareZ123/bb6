@@ -30,6 +30,6 @@ The 97-module closure reused 50 objects only after matching exact source SHA-256
 
 The prior CI runner-shutdown history is preserved in the [previous dossier](https://github.com/FlareZ123/bb6/blob/79ca02b8ef7229fa5b4947ccc9a608a2a8384143/im-results/agent3-raw139-e1-zeroRD/F067RayPort.md). This is local original-source acceptance, not a claim that the interrupted run 46245441468 succeeded.
 
-## Remaining proof edge
+## Consumption into the complete parent branch
 
-The parent `[7,24,11,24,14,24,22,16,24,13,24,24]` has 206 previously accepted ordinary regions and source-accepted exceptional leaf 2265. All individual mathematical inputs are now available; the exact unconditional parent aggregate has not yet compiled. F067 alone is neither a full Raw139 Cover nor a Canonical37 decrement. Agent14's separate D0=1LF parent `[7,24,11,24,14,24,22,16,12,11,24,24]` is not interchangeable.
+F067's source producer [run 46253437686](https://github.com/FlareZ123/bb6/actions/runs/46253437686) subsequently succeeded (artifact 15307326767). The unconditional six-hole branch Cover is now locally original-source accepted: [result](../../results/2026-11-29-raw139-e1rd-d0lf-complete-cover-agent3.md), [aggregate](Raw139D0LF1Aggregate.lean), standard axioms only. It consumes F067, leaf 2265 and all 206 ordinary regions. The separate compiled-closure export uses the existing manual aggregate_resume mode. This still does not close full Raw139 or change Canonical37.
