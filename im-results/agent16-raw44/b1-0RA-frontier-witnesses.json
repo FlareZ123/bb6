@@ -30736,16 +30736,23 @@
       "Raw44B10RA163And165Doubling",
       "(BB6.Agent16Raw44B10RA163And165.table true)",
       "BB6.Agent16Raw44B10RA163And165.never165"
-    ]
-  ],
-  "miss": [
+    ],
     [
       122,
       "1RB0LE_1RC0RA_0RD0LB_1LD1LB_0LF---_1RD1LA",
-      1,
-      6,
-      "2"
+      "Raw44B10RA122And207Ternary",
+      "(BB6.Agent16Raw44B10RA122And207.table false)",
+      "(BB6.Agent16Raw44B10RA122And207.never false)"
     ],
+    [
+      207,
+      "1RB0LE_1RC0RA_0RD0LB_1LD1LB_1LF---_1LB0LA",
+      "Raw44B10RA122And207Ternary",
+      "(BB6.Agent16Raw44B10RA122And207.table true)",
+      "(BB6.Agent16Raw44B10RA122And207.never true)"
+    ]
+  ],
+  "miss": [
     [
       133,
       "1RB0LE_1RC0RA_0RD0RF_1LD1LB_1LA0LA_1LA---",
@@ -30784,13 +30791,6 @@
     [
       151,
       "1RB0LE_1RC0RA_0RD1RD_1LD1LB_1LA0LF_1RC---",
-      1,
-      6,
-      "2"
-    ],
-    [
-      207,
-      "1RB0LE_1RC0RA_0RD0LB_1LD1LB_1LF---_1LB0LA",
       1,
       6,
       "2"
