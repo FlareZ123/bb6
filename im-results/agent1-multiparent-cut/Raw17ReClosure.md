@@ -1,0 +1,7 @@
+# Raw17 D1=0RE: full-depth candidate closure
+
+Parent: `1RB---1RC0LC1LB0RD0RD0RE------------`, first unknown E0 after 7 ordinary steps, 5 holes, cut 5. The untrusted first-hole exploration through all remaining holes (1000 ordinary-step scan horizon) found 27 non-cycle residuals. The 23 tables in Raw17ReStateBank.lean all enter the forward-closed states B–F after their first ordinary move; their A1 row remains unassigned. The four remaining tables are covered by Raw17ReSweep.lean.
+
+For E0=1LF, the E-state family has left ray (head included) `0000 (11)^k` and an empty right ray. Each complete epoch grows k by one. The two variants have costs 28k+19 and 30k+21 respectively, from entry step 7. For E0=1RF, the F-state family has left ray `(01)^(k+1) 000 (10)^k` and empty right ray. The corresponding costs are 4k+14 and 6k+16, from entry step 8. Every macro step is a literal `run0` computation on arbitrary untouched tails; induction composes them through the existing sweep lemmas and never_of_growth bridge. Each family proves nonhalting for every compatible completion.
+
+The local recurrence proofs passed Lean 4.36.0-rc2 against the extracted relevant SweepPumping and Frontier definitions with standard axioms only. The full source-pinned closure and zero residual count remain pending CI. The static certificate targets use exact table equality in the existing Cut.bounded checker, so the exploratory enumeration is not trusted. No new canonical parent decrement is asserted before acceptance.
