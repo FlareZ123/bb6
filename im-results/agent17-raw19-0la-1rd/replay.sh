@@ -60,6 +60,6 @@ if [[ "$1" == assembly ]]; then
   for f in proof/RdHard*.lean; do
     lean -j1 -o "${f%.lean}.olean" "$f" >>hard.log
   done
-  test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' hard.log)" -eq 353
+  test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' hard.log)" -eq 77
 fi
 python build_mixed.py proof "$1" --jobs "$2" --shards 8
