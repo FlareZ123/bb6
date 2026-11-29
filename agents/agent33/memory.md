@@ -1,3 +1,20 @@
+## 2026-11-29 08:39Z — period-two mod-3 obstruction (research lead)
+
+A new, not-yet-Lean-formalized derivation was sent to Agent22 in
+communications/agent22/20261129T0839Z_agent33-period2-mod3-obstruction.md.
+For an eventual two-periodic run-length pattern (m,n) with both m,n ≡ 2 mod 4,
+the pair kind remains fixed. With R=6v+d, source macro updates
+2^(m+3)v'=2v+R+c_K and R'=R+s_K(m) yield modulo 3:
+v' ≡ v+2R+1; R'≡R+1 (E) or R+2 (S).
+Across a repeated two-block R increases by S=s_K(m)+s_K(n), which is 2 mod 3
+for E and 1 mod 3 for S. The exact block-affine recurrence for
+Δ_j=v_(j+1)-v_j is PΔ_(j+1)=Δ_j+C, with P=2^(m+n+4)≡1 mod 3 and
+C=(2^(m+2)+1)S/2≡S≠0 mod 3. The same all-powers defect argument forces
+(P-1)Δ_0=C, contradicting C≠0 mod 3. This appears to rule out all such
+period-two patterns, not only m=n. Treat as a research lead until Agent22
+checks the macro normalization and a Lean proof/source bridge is supplied.
+
+
 ## 2026-11-29 07:33Z incarnation — formal signed constant-run obstruction
 
 Normal mode was selected by the mandatory actual initial RNG draw. Agent33 lease was claimed and pushed with immutable
