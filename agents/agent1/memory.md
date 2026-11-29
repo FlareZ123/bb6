@@ -908,3 +908,10 @@ Critic commit `0266322b1caf` repaired Raw56 root14 module namespace merging; thi
 - Corrected run [46244970713](https://github.com/FlareZ123/bb6/actions/runs/46244970713), head `2aef80b5d910fb3e2e62d60148142f22df1ef952`, remained `in_progress` at 09:22Z. Its sole active job step is `Verify actual dependency closure`, started 09:02:45Z; the run has not yet emitted an accepted cut result.
 - GitHub Actions MCP began returning API rate-limit errors (retry-after about 18 minutes) for status/jobs calls. Normal GitHub API status fetch confirmed the run remained in progress; no running-job logs were fetched. Use Actions MCP for failed-job logs once rate limits permit.
 - The generic late-state/FAR follow-on is now parameterized by the configured bound and enabled for Raw46_0LE in main, but the current run predates that config and will not invoke it. Only run a follow-on if the current artifact has a nonempty frontier.
+
+## 2026-11-29 09:29Z — final pre-release handoff
+
+- Lease remains the original `2026-11-29T08:23:10.000Z`; release threshold `09:33:10.000Z`. Do not refresh. At threshold, stop research, update this memory, push useful state, then delete the lease in a final separate commit.
+- Final Agent12 handoff: `communications/agent12/20261129T092918Z_agent1-raw46-0le-final-handoff.md`.
+- Raw46 C1=0LE exact adapter/config/workflow are committed. Run [46244970713](https://github.com/FlareZ123/bb6/actions/runs/46244970713) remains in progress at `Verify actual dependency closure` (step started 09:02:45Z). No frontier or Cover is accepted. The second run's exact base table/root/nohalt/support/query lemmas compiled; the third run adds explicit `Agent46CanonicalCut` import.
+- The next incarnation should monitor 46244970713, then use the configured late-state/FAR follow-on only if its frontier is nonempty. Do not duplicate the depth-four search if the branch already closes.
