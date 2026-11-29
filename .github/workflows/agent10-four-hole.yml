@@ -592,6 +592,9 @@ jobs:
           input=/tmp/a38-b0le-input
           base=/tmp/a38-b0le-base
           work=/tmp/a38-b0le-complete
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
           reduced=$(jq -er '.reduced|tostring|select(test("^[0-9]+$"))' <<< "$PINS")
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$reduced" > /tmp/run-reduced.json
           jq -e '.conclusion == "success" and .event == "workflow_dispatch" and .path == ".github/workflows/agent10-four-hole.yml" and (.display_title|startswith("raw43-b0le-reduced "))' /tmp/run-reduced.json
@@ -998,11 +1001,9 @@ jobs:
           root=im-results/agent25-raw43
           work=/tmp/a25-raw43-reuse
           [[ "$MODE" == all || "$MODE" == expanded || "$MODE" == expandedfive || "$MODE" == complete ]]
-          if [[ "$MODE" != complete ]]; then
-            python im-results/agent13-coverage/unpack.py
-            python im-results/agent31-three-hole-tnf/generate_sweeps.py
-            python im-results/agent31-three-hole-tnf/generate_four_hole.py
-          fi
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
           python "$root/merge_parent.py" "$work" "$MODE"
           source_args=()
           parent_args=()
