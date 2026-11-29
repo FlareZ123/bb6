@@ -12,7 +12,7 @@ def verify(lean=False):
             csv.DictReader(Path(__file__).with_name("fixed_roster.csv").open())]
     assert [row["mask"] for row in rows] == [m for m in range(1, 128) if first_data(m)[1] % 2]
     if lean:
-        print("import BB429FiniteScan\nopen BB429.DoubleResonance\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0")
+        print("import BB429FiniteScan\nopen BB429.DoubleResonance\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nset_option exponentiation.threshold 10000")
     total_nodes = total_survivors = 0
     for row in rows:
         mask,c,N,Q,k,d,r,e = (row[x] for x in ("mask","c","N","Q","k","depth","r","cutoff"))
@@ -25,7 +25,7 @@ def verify(lean=False):
         assert d <= e and d <= 2*e-k-2
         assert 100*E <= 243*4**e and 8*4**k*E*4**r < 81*4**e
         if lean:
-            print(f"#eval ({mask}, scanAll {c} {N} {Q} {e})")
+            print(f"#eval ({mask}, scanAll {c} {N} {Q} {pow(27*c,-1,4**(e-1))} {e} {2*e+16})")
             continue
         nodes,survivors,hits = solve_all(mask,e,1)
         assert (nodes,survivors,hits) == (row["nodes"],row["survivors"],[])
