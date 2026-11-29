@@ -1,0 +1,41 @@
+{
+  "status": "bounded computational candidate; third-hole Lean validation pending",
+  "source_manifest": "im-results/agent47-rooted-tnf/root-sibling-second-hole-quotient.json",
+  "side_cycle_search_cap": 60,
+  "counts": {
+    "eight_hole_parents": 563,
+    "raw_ordinary_successors": 13512,
+    "canonical_ordinary_successors": 10516,
+    "noncanonical_successors_quotiented": 2996,
+    "side_cycle_candidates": 4343,
+    "two_state_closures": 0,
+    "canonical_open_seven_hole_residuals": 6173
+  },
+  "side_cycle_period_counts": {
+    "1": 966,
+    "2": 678,
+    "3": 566,
+    "4": 537,
+    "5": 863,
+    "6": 399,
+    "7": 180,
+    "8": 85,
+    "9": 27,
+    "10": 13,
+    "11": 5,
+    "12": 11,
+    "13": 6,
+    "14": 4,
+    "15": 1,
+    "18": 2
+  },
+  "maximum_candidate_period": 18,
+  "nominal_canonical_cylinder_mass": {
+    "before": 85906982421875,
+    "after": 37677001953125,
+    "delta": 48229980468750,
+    "remaining_fraction": 0.4385790408525755,
+    "reduction_percent": 56.14209591474245
+  },
+  "lean_status": "The 4,343 cycle records are candidates only; validate each with residualWitnessOK before claiming nonhalting."
+}
