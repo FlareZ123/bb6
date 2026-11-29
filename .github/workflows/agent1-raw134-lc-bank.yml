@@ -30,6 +30,7 @@ jobs:
           INDICES: ${{ matrix.indices }}
         run: |
           set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
           D=im-results/agent1-multiparent-cut
           python "$D/generate_raw134_lc.py" /tmp/a1-lc-gen --indices "$INDICES"
           python tools/lean_compile_closure.py /tmp/a1-lc-gen/Raw134LcBank.lean --source-root /tmp/a1-lc-gen --workdir /tmp/a1-lc-proof --jobs 2 --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean | tee /tmp/a1-lc.log
