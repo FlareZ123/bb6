@@ -1,0 +1,79 @@
+name: Raw139 F0 zeroRC exact hole and both parent graft
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact source revision
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reuse source-matched accepted OneRE closure
+        uses: actions/download-artifact@v4
+        with:
+          name: agent14-f0-oneRE-certified
+          run-id: 46265194917
+          github-token: ${{ github.token }}
+          path: .tmp/agent14-oneRE-cache
+      - name: Generate compressed certificate and check original-source closure
+        run: |
+          set -euo pipefail
+          python3 im-results/agent13-coverage/unpack.py
+          work=.tmp/agent14-f0-zeroRC
+          src=im-results/agent14-f0-zeroRC
+          cache=.tmp/agent14-oneRE-cache
+          mkdir -p "$work"
+          python3 "$src/generate_exact.py" "$src/ZeroRCExact.lean" | tee "$work/generator.log"
+          python3 tools/lean_compile_closure.py \
+            "$src/BothF0Normalized.lean" \
+            --workdir "$work/build" --jobs 2 \
+            --manifest "$work/manifest.json" --label agent14-f0-zeroRC \
+            --theorem BB6.Agent14F0BothNormalized.raw139_from_45 \
+            --provenance-input "$src/generate_exact.py" \
+            --precompiled-manifest "$cache/manifest.json" --precompiled-dir "$cache/build" \
+            --override FastFAR=im-results/agent7-far/FastFAR.lean \
+            --override SideCycle=im-results/agent50-weighted-tnf-pilot/SideCycle.lean \
+            --override TNFPilot=im-results/agent50-weighted-tnf-pilot/TNFPilot.lean \
+            --override CanonicalFrontier=im-results/agent47-rooted-tnf/CanonicalFrontier.lean \
+            --override WeightedTNFQueueOrbit=im-results/agent13-weighted-first-one/WeightedTNFQueueOrbit.lean \
+            --override FirstHolePath=im-results/agent8-cryptids-tnf-paths/FirstHolePath.lean \
+            --override FourHoleResidualRoster=im-results/agent31-three-hole-tnf/FourHoleResidualRoster.lean \
+            | tee "$work/log"
+          python3 - "$work/log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          assert not re.search(r'sorryAx|native_decide|Lean\.ofReduceBool',s)
+          required=('BB6.Agent14F0ZeroRCRecursive.exact_hole',
+                    'BB6.Agent14F0ZeroRCRecursive.final_slot',
+                    'BB6.Agent14F0ZeroRCParent.reaches_hole',
+                    'BB6.Agent14F0ZeroRCParent.leaf_cover',
+                    'BB6.Agent14F0ZeroRCParent.parent_cover',
+                    'BB6.Agent14F0BothNormalized.afterBoth_count',
+                    'BB6.Agent14F0BothNormalized.raw139_from_45')
+          for thm in required:
+              m=re.search(re.escape("'"+thm+"' depends on axioms:")+r'\s*\[([^\]]*)\]',s)
+              if not m and "'"+thm+"' does not depend on any axioms" in s:continue
+              assert m,thm
+              assert {a.strip() for a in m.group(1).split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent14-f0-zeroRC-certified
+          path: .tmp/agent14-f0-zeroRC
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
