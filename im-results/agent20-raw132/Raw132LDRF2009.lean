@@ -22,7 +22,7 @@ def table : PartialMachine := fun s =>
   | 5, true => some (some ⟨true,true,0⟩)
   | _, _ => none
 
-def prefix : List Bool := [false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]
+def prefixBits : List Bool := [false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]
 def block : List Bool := [false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,true]
 def rightFrame : List Bool := [true,true,false,false,true,true,true,true,false]
 def code : List Bool := [true,true,true,true,true,false,true,true,true,true,true,true,true,true,true,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false]
@@ -34,10 +34,10 @@ def tail2 : List Bool := [false,false,false,false,false,false,false,false,false,
 def tail3 : List Bool := [false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,true,false,false,false,false,true,false,false,false,false,false,true,false,false,true,false]
 
 def config (n : Nat) (tail : List Bool) : Z0 :=
-  ⟨0,[],prefix ++ rep block n ++ tail⟩
+  ⟨0,[],prefixBits ++ rep block n ++ tail⟩
 
 theorem entry (R : List Bool) :
-    run0 table 181 ⟨0,[],prefix ++ R⟩ =
+    run0 table 181 ⟨0,[],prefixBits ++ R⟩ =
       some ⟨5,rightFrame ++ base,R⟩ := by rfl
 
 theorem push (L R : List Bool) :
@@ -50,7 +50,7 @@ theorem pop (L R : List Bool) :
 
 theorem finish (R : List Bool) :
     run0 table 48 ⟨0,base,returnFrame ++ R⟩ =
-      some ⟨0,[],prefix ++ R⟩ := by rfl
+      some ⟨0,[],prefixBits ++ R⟩ := by rfl
 
 theorem terminal0 (L : List Bool) :
     run0 table 193 ⟨5,rightFrame ++ L,tail0⟩ =
@@ -113,7 +113,7 @@ theorem step3 (n : Nat) :
   have heq : config n (block ++ tail0) = config (n+1) tail0 := by
     have hp : rep block n ++ block = rep block (n+1) := rep_snoc block n
     have ht := congrArg (fun x : List Bool => x ++ tail0) hp
-    have hc := congrArg (fun x : List Bool => (⟨0,[],prefix ++ x⟩ : Z0)) ht
+    have hc := congrArg (fun x : List Bool => (⟨0,[],prefixBits ++ x⟩ : Z0)) ht
     simpa only [config,List.append_assoc] using hc
   rw [← heq]
   exact h
