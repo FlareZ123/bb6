@@ -834,3 +834,8 @@ The corrected decoder proof needed explicit `d+4<a` and `d+2<a` guards in **both
 The exact-root-tree source workflow now compiles `FlatDrainChargeSource` and `FailureBudgetDecoder` before `ExactRootTerminalTree`, whose new `target_halt_implies_exact_terminal_tree` theorem adds exact terminal-row membership to the blank-root four-step tree. Current authoritative combined run: `46285986671`, head `cc589e56e4b80ee9f012aa63b74c4a68b2115837`; it entered the authentic source compile step at 16:52:39Z. The separate focused decoder run `46286204742` was cancelled as redundant; the combined run checks both. Obsolete pre-repair runs `46285558364` and `46285562555` were cancelled to avoid wasting runners.
 
 The exact-seed product's latest refinement: the root trace uses all 66 paired-carry states, all 54 seed states (IDs 0–53), and 175/186 reset labels. Therefore no state-pruning shortcut is available from this finite trace. The only observed phase/label/carry nondeterminism is resolved by low-boundary output codes plus the low-extension record; the high extension is irrelevant to those 32 collisions.
+
+
+### Holdout-roster synchronization
+
+The #623 target is the exact table `1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA` from `Parity623Source.lean`. It occurs verbatim in the current `resources/11-29-2026-BB6_holdouts_515.txt` representative roster and in the 1094-literal equivalence file (three literal variants in its group). It is not one of the nine groups in `resources/11-29-26-new-holdout-reductions.txt`. Therefore this remains an active member of the projected 506-group frontier; continuing #623 work is consistent with the 29-November maintainer routing update. Do not confuse the repo-internal label "#623" with a community group ordinal.
