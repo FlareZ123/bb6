@@ -148,6 +148,32 @@ def remaining :=
 
 theorem remaining_count : remaining.length = 225 := by decide
 
+/-- Number of undefined transition slots in a six-state partial machine. -/
+def holeCount (p : PartialMachine) : Nat :=
+  (List.finRange 6).foldl (fun n i =>
+    n + (if p (i,false) = none then 1 else 0) +
+      (if p (i,true) = none then 1 else 0)) 0
+
+theorem raw55_parent_hole_count :
+    holeCount BB6.Agent25Raw55Cut.parent = 7 := by decide
+
+theorem all_residuals_five_hole :
+    remaining.all (fun e => decide (holeCount e.2 = 5)) = true := by decide
+
+theorem residual_holes (e : List Move × PartialMachine) (he : e ∈ remaining) :
+    holeCount e.2 = 5 := by
+  have h := List.all_eq_true.mp all_residuals_five_hole e he
+  exact of_decide_eq_true h
+
+theorem raw55_parent_completion_mass :
+    25 ^ holeCount BB6.Agent25Raw55Cut.parent = 25^7 := by
+  rw [raw55_parent_hole_count]
+
+theorem residual_completion_mass (e : List Move × PartialMachine)
+    (he : e ∈ remaining) :
+    25 ^ holeCount e.2 = 25^5 := by
+  rw [residual_holes e he]
+
 /-- Source-conditional Raw55 refinement: the 274-leaf cut is reduced to 225
     residual Cover obligations, at the common global weighted floor. -/
 theorem refined (m : Machine)
@@ -166,6 +192,11 @@ theorem residual_mass_identity :
     225 * 25^5 + 400 * 25^5 = 25^7 := by norm_num
 
 #print axioms remaining_count
+#print axioms raw55_parent_hole_count
+#print axioms all_residuals_five_hole
+#print axioms residual_holes
+#print axioms raw55_parent_completion_mass
+#print axioms residual_completion_mass
 #print axioms rdBound
 #print axioms reBound
 #print axioms lcBound
