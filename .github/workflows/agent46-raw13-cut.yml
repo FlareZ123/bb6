@@ -432,6 +432,9 @@ jobs:
             # Q00400A/B and the Raw17_0Lc residual use Agent13's BlockFAR implementation.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 8 \
               --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean "$ROOT" | tee /tmp/a46-raw13.log
+          elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw133_0rd_1rf ]; then
+            # This generated Raw133 macro/cut closure is large; keep CPU headroom for the runner agent.
+            python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 "$ROOT" | tee /tmp/a46-raw13.log
           else
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 "$ROOT" | tee /tmp/a46-raw13.log
           fi
