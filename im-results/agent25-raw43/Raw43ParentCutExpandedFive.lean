@@ -40,9 +40,9 @@ def remaining := before.filter fun e =>
     equalTable e.2 BB6.Agent25Raw43B1LB.p)
 theorem remaining_count : remaining.length = 5 := by decide
 theorem root_entries : remaining.all (fun e => decide (e.2 initialSlot = some (some ⟨true,true,1⟩))) = true := by decide
-theorem sound (m : Machine) (hm : TNFQuotientCompatible BB6.Agent25Raw43Parent.parent m) :
+theorem sound (m : Machine) (hm : TNFQuotientCompatible BB6.Agent25Raw43Parent.BB6.Agent25Raw43Parent.parent m) :
     WeightedBound 1713 m ∨ ∃ e ∈ remaining, TNFQuotientCompatible e.2 m := by
-  rcases canonicalSound 75 BB6.Agent25Raw43Parent.parent 4 tree (by decide) parent_support parent_root parent_nohalt checked m hm with hb | ⟨e,he,hq⟩
+  rcases canonicalSound 75 BB6.Agent25Raw43Parent.BB6.Agent25Raw43Parent.parent 4 tree (by decide) parent_support parent_root parent_nohalt checked m hm with hb | ⟨e,he,hq⟩
   · exact Or.inl (fun k d hk hd => Nat.le_trans (hb k d hk hd) (by decide))
   · by_cases h0 : equalTable e.2 BB6.Agent25Raw43.p43child = true
     · rw [equalTable_sound h0] at hq
@@ -118,7 +118,7 @@ theorem sound (m : Machine) (hm : TNFQuotientCompatible BB6.Agent25Raw43Parent.p
       exact Or.inl (fun k d hk hd => Nat.le_trans (hb k d hk hd) (by decide))
     exact Or.inr ⟨e, by simp [remaining,before,he,h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,h16,h17], hq⟩
 theorem cover {B : Nat} (hB : 1713 ≤ B)
-    (hRest : ∀ e ∈ remaining, Cover (WeightedBound B) e.2) : Cover (WeightedBound B) BB6.Agent25Raw43Parent.parent := by
+    (hRest : ∀ e ∈ remaining, Cover (WeightedBound B) e.2) : Cover (WeightedBound B) BB6.Agent25Raw43Parent.BB6.Agent25Raw43Parent.parent := by
   apply Cover.leaf
   intro m hm
   rcases sound m (compatible_quotient hm) with hb | ⟨e,he,hq⟩
