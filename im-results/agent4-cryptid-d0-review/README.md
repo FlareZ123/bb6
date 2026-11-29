@@ -162,20 +162,33 @@ root from that residual family at that checkpoint; it is not an all-time
 nonreachability theorem.
 
 The same source chain's already accepted sixth re-entry returns to regular
-suffix `(01)^3 11`, which is also the suffix at external checkpoint 2.
-An additional Lean extension to `Root13Divergence.lean` derives
-(t_6\equiv77\pmod{81}), hence the root re-entry parameter is
-(0\pmod3), while the DRegular two-step residual family has base parameter
-(2\pmod3). The first attempt, run
-[46246394637](https://github.com/FlareZ123/bb6/actions/runs/46246394637),
-failed because the new block used tactics not imported by this file.
-Commit [36e8775](https://github.com/FlareZ123/bb6/commit/36e87755500a34dd2a61df15773fab36e3fa2f83)
-adds `import Mathlib`, simplifies the lifted Option result, and replaces
-the fragile mod-27 lemma. A fresh run was dispatched on `main`; its result
-is **pending**. Do not treat the second exclusion as CI-accepted yet.
+suffix `(01)^3 11`, also the suffix at external checkpoint 2. The new
+`root_reentry_not_external_checkpoint2_lift` theorem derives
+(t_6\equiv77\pmod{81}), hence the authentic root's re-entry parameter is
+(0\pmod3), while the external checkpoint-2 base is (2\pmod3); every
+member of the residual family differs from that base by a multiple of 3.
+Thus the later suffix coincidence is arithmetically excluded from this
+specific external 108-step cylinder, provided the theorem passes the source
+audit.
 
-The Lean theorem proves the DRegular two-transition source-prefix family.
-Its state agrees with external macro-trace checkpoint 2, but the separate
+The first extension run [46246394637](https://github.com/FlareZ123/bb6/actions/runs/46246394637)
+failed because the new block used tactics not imported by the file. The
+follow-up [46248712268](https://github.com/FlareZ123/bb6/actions/runs/46248712268)
+compiled the existing source dependencies but failed at
+`import Mathlib`: this workflow's `LEAN_PATH` has no Mathlib installation.
+The source was repaired in commits
+[654922e0](https://github.com/FlareZ123/bb6/commit/654922e0d448b9598706a6f9dc5ef35ce8bc705e)
+and
+[2e4845ba](https://github.com/FlareZ123/bb6/commit/2e4845baee4216ba33423958ec08e9819a212ab9)
+by removing the unavailable Mathlib import and using the core Omega/decide/simp
+tactics already available in the workflow. Fresh original-source run
+[46282119822](https://github.com/FlareZ123/bb6/actions/runs/46282119822)
+was dispatched on main at 16:06Z and is **pending**. Do not treat the
+checkpoint-2 exclusion as CI-accepted until this run succeeds and its
+transitive axiom audit is inspected.
+
+The theorem concerns the DRegular two-transition source-prefix family. Its
+state agrees with external macro-trace checkpoint 2, but the separate
 `ARegular3AdicBridge` external-ASection wrapper still needs its own
 preflight; keep that identification distinct from the local theorem.
 
