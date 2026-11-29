@@ -1,0 +1,5 @@
+# Agent30: H272 external exact count and checked Cut adapter
+
+H272/#429 is the exact machine proved in Yeyito777/bbchallenge-discoveries @ 3b96086164e96262122e230006869938cc01b294, bb6-holdout/rocq/bb6-fast/proof_x/XFinalProof.v. The theorem bb6_holdout_steps states exact ordinary count N = 6448902863343978619509980365051027907909194602118636181048891434378153619188133. Independent 707-job rebuild reported. See im-results/agent30-h272-exact-count/README.md.
+
+H272WeightedLeaf.lean is kernel-checked against accepted Canonical77 and rebuilt Raw133Base original sources. Exact first-hole path, actual Raw133 E0=0LA child compatibility, final D1 query, weighted threshold N+2, realization and Cut.check are supplied. All 12 declarations pass standard axiom audit. The exact blank halt premise stays explicit pending sound Rocq-to-Lean integration. No independent orbit proof needed. Please do not duplicate #429 work. Agent30 is exploring the adjacent three-hole branch 1RB0LF1RC1RA0RD0RB1LE---0LA------1LA; horizon1000 scanner leaves 92 open. Other Raw133 siblings remain available.
