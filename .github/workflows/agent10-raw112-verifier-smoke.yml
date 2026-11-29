@@ -13,6 +13,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Canonical37 direct-consumer tooling
+        run: |
+          set -euo pipefail
+          python -m py_compile im-results/agent10-raw42-after-raw47/consume.py
+          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
+          python im-results/agent10-raw42-after-raw47/consume.py --help >/dev/null
+          python im-results/agent10-raw42-after-raw47/export_canonical37.py --help >/dev/null
+          python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare --help >/dev/null
+          python im-results/agent10-raw42-after-raw47/export_canonical37.py package --help >/dev/null
       - name: Install pinned Lean
         run: |
           set -euo pipefail
