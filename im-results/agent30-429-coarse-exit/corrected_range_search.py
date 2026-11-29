@@ -69,3 +69,14 @@ if __name__=="__main__":
         covered=sum(2**(args.fmax-z[0]) for z in a)
         print(b,len(a),covered,2**args.fmax-covered,flush=True)
         print(a,flush=True)
+        if b is not None:
+            thresholds=[]
+            for f,p,d,r,n in a:
+                k=f
+                while (2*k+b<d or 3*k+2*b-2<d or
+                       100*(6100*k+1300*b+8800)>243*4**(k+b) or
+                       8*(6100*k+1300*b+8800)*4**r>=81*4**(k+b)):
+                    k+=1
+                thresholds.append((f,p,d,r,k))
+            print("thresholds",thresholds,flush=True)
+            print("min/max k",min(z[4] for z in thresholds),max(z[4] for z in thresholds),flush=True)
