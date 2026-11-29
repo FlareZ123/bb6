@@ -49,7 +49,33 @@ def main():
                 if any(e["module"] == module for e in manifest.get("modules", [])):
                     manifests.append((path, manifest))
             assert len(manifests) == 1, (label, module, len(manifests))
-            manifest = manifests[0][1]
+            manifest_path, manifest = manifests[0]
+            if label == "raw54-root8-conditional-source-audit":
+                # This legacy artifact records source paths for the seven
+                # Agent13 coverage modules but predates source-copy packaging.
+                # The workflow has just reconstructed and hash-checked these
+                # exact sources with unpack.py; restore them at the paths the
+                # old manifest names so the normal merge verifier can audit
+                # the original source hashes rather than skipping provenance.
+                unpacked = REPO / "im-results/agent13-coverage"
+                coverage_modules = {
+                    "BB6Coverage", "SparseCoverage", "LassoCoverage",
+                    "ShiftCoverage", "TreeCoverage", "FiniteTapeCoverage",
+                    "FiniteTapeShift",
+                }
+                for entry in manifest.get("modules", []):
+                    module = entry["module"]
+                    if module not in coverage_modules:
+                        continue
+                    source = dst / entry["source_path"]
+                    expected = entry["source_sha256"]
+                    if not source.exists() or lc.sha256_file(source) != expected:
+                        fallback = unpacked / (module + ".lean")
+                        assert fallback.is_file(), (module, fallback)
+                        assert lc.sha256_file(fallback) == expected, (module, "unpacked source hash")
+                        source.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(fallback, source)
+                    assert lc.sha256_file(source) == expected, (module, "restored source hash")
             assert manifest["claim"]["theorem"] == expected_theorem, (label, manifest["claim"])
             assert manifest["claim"]["weighted_bound"] == bound, (label, manifest["claim"])
             provenance.append({
@@ -100,7 +126,7 @@ def main():
         precompiled_manifest_path=manifest_path,
         precompiled_dir=merged,
         label="Raw54 root with the accepted base-eight closure plus E1=0LB, E1=1RB, E1=1LC, and E1=1RD child Covers",
-        provenance_inputs=[Path(__file__), receipt_path, root_source],
+        provenance_inputs=[Path(__file__), receipt_path, root_source, REPO / "im-results/agent13-coverage/unpack.py"] + [REPO / "im-results/agent13-coverage" / (m + ".lean") for m in ("BB6Coverage", "SparseCoverage", "LassoCoverage", "ShiftCoverage", "TreeCoverage", "FiniteTapeCoverage", "FiniteTapeShift")],
         theorem=THEOREM,
         parent_table=PARENT,
         weighted_bound=2000000,
