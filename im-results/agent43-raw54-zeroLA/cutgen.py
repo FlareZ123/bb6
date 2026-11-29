@@ -74,6 +74,11 @@ def main(prefix,selected,stem,limit):
      imports.add("Raw54ZeroLAZeroLCGrowth");return ".closed (.proven BB6.Agent43Raw54ZeroLCGrowth.p BB6.Agent43Raw54ZeroLCGrowth.never)"
     if n.t=="1RB1LE1RC1RA0RD0LD1LD0LE1LF0LA---0RB":
      imports.add("Raw54ZeroLAOneLFGrowth");return ".closed (.proven BB6.Agent43Raw54OneLFGrowth.p BB6.Agent43Raw54OneLFGrowth.never)"
+    zeroLF_leaf = "1RB0RC1RC---0RD1RA1LD0LE0LF0LA1RA0LC"
+    if n.t == zeroLF_leaf:
+     imports.add("Raw54ZeroLFCover")
+     ns3 = "BB6.Agent43Raw54ZeroLF"
+     return f".closed (.proven {ns3}.p {ns3}.never)"
     oneRA_leaves={
      "1RB0LA1RC0RE0RD0RF1LD0LE1RA0LA---1RA":"a",
      "1RB0LA1RC0RE0RD1RF1LD0LE1RA0LA---0LB":"b",
