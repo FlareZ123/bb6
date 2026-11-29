@@ -117,8 +117,10 @@ theorem rootRemaining10_length : rootRemaining10.length = 10 := by decide
 
 theorem rootRemaining12_cases (mv : Move) (hm : mv ∈ rootRemaining12) :
     mv = ⟨false,false,1⟩ ∨ mv = ⟨true,true,1⟩ ∨ mv ∈ rootRemaining10 := by
-  simp [rootRemaining12, rootRemaining10] at hm ⊢
-  tauto
+  rcases mv with ⟨w,r,q⟩
+  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
+  all_goals cases w <;> cases r <;> simp [rootRemaining12, rootRemaining10] at hm ⊢
 
 /-- The Raw54 root cut with the E1=0LB and E1=1RB child Covers consumed.
     The remaining conditional frontier has ten, rather than twelve, children.
