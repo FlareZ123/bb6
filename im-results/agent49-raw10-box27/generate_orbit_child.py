@@ -179,6 +179,11 @@ def emit(d,s,v,tree,B,out,limit=251,partlimit=600,dynamic=False):
     prefix=f'Box27Orbit{d:02d}V{v:02d}';ns=f'BB6.Agent49.{prefix}';out=Path(out);out.mkdir(parents=True,exist_ok=True)
     head=f'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace {ns}\nopen BB6Coverage BB6.Agent13BlankDelay\nopen BB6.Agent49.Box27Slice (Good split_good)\nopen BB6.Agent49.Box27OrbitTree (Tree audit audit_sound split_ef_good representative)\nopen BB6.Agent13.Box17 (decode slot)\n'
     def size(t):return 1+sum(size(c) for c in t[2]) if t[0] in ('branch','orbit') else 1
+    # The proof-bearing Array.map/append bank does not reduce under the default
+    # decide tactic's transparency. Only certificate-dependent subtrees need
+    # the trusted Lean kernel evaluator; keep ordinary finite checks unchanged.
+    def uses_known(t):
+        return t[0]=='known' or (t[0] in ('branch','orbit') and any(uses_known(c) for c in t[2]))
     def term(t):
         tag,*a=t
         if tag=='halt':return f'.terminal (.halt {a[0]})'
@@ -210,7 +215,8 @@ theorem knownGood (i : Nat) (q : PartialMachine)
         i=serial;serial+=1;n=f'g{i}';z=size(t)
         if z<=limit:
             if count+z>partlimit:flush()
-            buf.append(f'def p{i} : PartialMachine := {p}\ndef t{i} : Tree := {term(t)}\ntheorem c{i} : audit {B} known 6 p{i} t{i} = true := by decide\ntheorem {n} : Good {B} p{i} := audit_sound {B} known knownGood 6 p{i} t{i} c{i}\n');count+=z;return n
+            tactic='decide +kernel' if uses_known(t) else 'decide'
+            buf.append(f'def p{i} : PartialMachine := {p}\ndef t{i} : Tree := {term(t)}\ntheorem c{i} : audit {B} known 6 p{i} t{i} = true := by {tactic}\ntheorem {n} : Good {B} p{i} := audit_sound {B} known knownGood 6 p{i} t{i} c{i}\n');count+=z;return n
         tag,sl,k=t;names=[go(c,f'(refine {p} (slot {sl}) (decode {j}))') for j,c in enumerate(k)];orbit=tag=='orbit'
         intro=f'  apply split_ef_good {B} {p} {sl} (by decide)\n  intro v hr\n  have hle : v.val ≤ 20 := of_decide_eq_true hr\n' if orbit else f'  apply split_good {B} {p} {sl}\n  intro v\n'
         joins.append(f'theorem {n} : Good {B} {p} := by\n'+intro+'  have hv : '+' ∨ '.join(f'v = {j}' for j in range(len(k)))+' := by omega\n  rcases hv with '+'|'.join(['rfl']*len(k))+'\n'+''.join('  · exact '+x+'\n' for x in names));return n
