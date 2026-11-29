@@ -134,9 +134,6 @@ jobs:
           cp im-results/agent1-raw56/le/Raw56LE17557{Base,RhoArithmetic,DefectStack,FrameSchedule,EpisodeWord,ActionGrammar,FrameMachine,RightLevel,AbstractEpoch,LocalSweeps,RankedTriads,Synchronization,Source}.lean /tmp/le-seven/union/
           cp im-results/agent1-raw56/le/Raw56LE1LFFull.lean /tmp/le-seven/union/
           cp im-results/agent1-raw56/le/Raw56E1LE{FourCut,FiveCut,FiveClosed,SixCut,SixClosed,SevenFull,SixFull}.lean /tmp/le-seven/union/
-          src="$(find /tmp/le-seven/oneLB -name Raw56LE1LBFull.lean -print -quit)"
-          test -n "$src"
-          cp "$src" /tmp/le-seven/union/
           export LEAN_PATH=/tmp/le-seven/union
           cd /tmp/le-seven/union
           lean -o FastBiDFA.olean FastBiDFA.lean 2>&1 | tee checker.log
