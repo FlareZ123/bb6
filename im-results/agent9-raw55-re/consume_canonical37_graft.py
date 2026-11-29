@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -120,7 +121,7 @@ def main() -> int:
         "--jobs", "4",
         "--precompiled-manifest", str(base_manifest),
         "--precompiled-dir", str(downloaded),
-        "--manifest", str(work / "manifest.json"),
+        "--manifest", str(out / "manifest.json"),
         "--compare-manifest", str(base_manifest),
         "--artifact-dir", str(out),
         "--label", "Raw55 accepted-subset conditional Canonical37 refinement",
@@ -171,6 +172,8 @@ def main() -> int:
         ).strip(),
     }
     out.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(compile_log, out / "lean-compile.log")
+    shutil.copy2(audit_log, out / "axiom-audit.log")
     (out / "raw55-canonical37-report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
