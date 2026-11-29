@@ -1791,8 +1791,13 @@ python "$root/generate_siblings.py" "$TAG"
 spec="$root/siblings.json"
 if [ "$TAG" = RC ]; then spec="$root/rc_candidate.json"; fi
 if [ "$TAG" = RA ]; then spec="im-results/agent25-raw55/ra_candidate.json"; fi
+extra=()
+if [ "$TAG" = RB ]; then
+  spec="im-results/agent25-raw55/rb_candidate.json"
+  extra+=(--pin FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
+fi
 python tools/lean_compile_closure.py --workdir "$work" --jobs 4 \
-  --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
+  "${extra[@]}" --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
   --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
   --artifact-name "raw55-$DIR-complete-proof" \
   --provenance-input "$root/generate_siblings.py" \
