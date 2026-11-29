@@ -149,7 +149,7 @@ jobs:
           name: canonical77-certified
           path: /tmp/a47-canonical
       - name: Download accepted Raw40 E1 eighteen-child compiled closure for 38-child join
-        if: ${{ inputs.preparation_profile == 'raw40-e1-child' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean' }}
+        if: ${{ inputs.preparation_profile == 'raw40-e1-child' && (inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean' || inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40A0REE1Parent.lean') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -537,7 +537,7 @@ jobs:
             test "$PROOF_ROOT" = "im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean"
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw40-e1-child" ]]; then
-            [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A[01]REE1[01][LR][A-F]Exact\.lean$ || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1Eighteen.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1EighteenCount.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean" || "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40E1Shard(0[1-9]|1[0-3])\.lean$ ]]
+            [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A[01]REE1[01][LR][A-F]Exact\.lean$ || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1Eighteen.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1EighteenCount.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40A0REE1Parent.lean" || "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40E1Shard(0[1-9]|1[0-3])\.lean$ ]]
             test -f "$PROOF_ROOT"
             test -f im-results/agent42-raw40-crossing-splice/prepare_e1_child.py
             if [[ "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean" ]]; then
@@ -1287,6 +1287,9 @@ jobs:
             : # Structural roster count, independent of child proof generation.
           elif [[ "$name" =~ ^Raw40E1Shard(0[1-9]|1[0-3])\.lean$ ]]; then
             RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_shard.py "$name"
+          elif [[ "$name" == Raw40A0REE1Parent.lean ]]; then
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_shard.py Raw40E1Shard07.lean
           elif [[ "$name" == Raw40E1ThirtyEight.lean ]]; then
             # Rebuild both disjoint rosters at their exact mathematical join.
             RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
@@ -1648,7 +1651,7 @@ jobs:
             elif [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightCount.lean ]]; then
               overrides+=(--source-root /tmp/raw40-e0-seven/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-e0-seven/manifest.json --precompiled-dir /tmp/raw40-e0-seven/compiled)
-            elif [[ "$PROOF_ROOT" == */Raw40E1ThirtyEight.lean ]]; then
+            elif [[ "$PROOF_ROOT" == */Raw40E1ThirtyEight.lean || "$PROOF_ROOT" == */Raw40A0REE1Parent.lean ]]; then
               # Reuse the source-accepted 18-child closure; compile only the
               # twenty new children and the joined 38-child root.
               precompiled+=(--precompiled-manifest /tmp/raw40-e1-eighteen-precompiled/manifest.json --precompiled-dir /tmp/raw40-e1-eighteen-precompiled/compiled)
