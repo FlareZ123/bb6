@@ -208,7 +208,25 @@ theorem infinite_safe_block_gap_aperiodic (u D : Nat → Int) (hs0 : Safe (u 0) 
       have he := hper (N+i) (by omega)
       simpa [g, Nat.add_assoc] using he)
 
+/-- The branch-29 feeder's actual raw inverse trajectories, if infinite,
+carry the same nonperiodic gap sequence in the source compression. -/
+theorem feeder_raw_gap_aperiodic (a b : Nat → Int) (c : Int) (hc : 4≤c)
+    (ha : a 0=29-32*c) (hb : b 0=55-64*c)
+    (h : ∀ n, Raw (a n) (b n) (a (n+1)) (b (n+1))) :
+    let u := fun n => cu (a (indices a b n))
+    let D := fun n => cd (a (indices a b n)) (b (indices a b n))
+    ∃ p : Nat → Nat, (∀ n, p n < p (n+1)) ∧
+      (∀ n, 2*u (p n+1)≠u (p n)) ∧
+      (∀ n i, p n<i → i<p (n+1) → 2*u (i+1)=u i) ∧
+      ∀ N q, 0<q → ¬ (∀ n, N≤n →
+        (p (n+q+1)-(p (n+q)+1))/2+1 = (p (n+1)-(p n+1))/2+1) := by
+  dsimp only
+  have hs := (feeder_infinite_mixed a b c hc ha hb h).1 0
+  exact infinite_safe_block_gap_aperiodic _ _ hs
+    (fun n => nextIndex_block a b h (indices a b n))
+
 #print axioms infinite_pair_extraction
 #print axioms infinite_safe_block_gap_aperiodic
+#print axioms feeder_raw_gap_aperiodic
 
 end Signed429
