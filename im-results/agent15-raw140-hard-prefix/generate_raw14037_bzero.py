@@ -1,6 +1,9 @@
 # Deterministic generator for the Raw37 low B-tail 62 -> AR bridge.
 from functools import lru_cache
 from dataclasses import dataclass
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'agent10-nov26-cryptids'))
 from generate_raw140_37_blow import C, ONE, ZERO, Blocked, push, pop, fmt, cfg, symbols, SIMP, exit
 
 # The Raw37 variant table.  F1 is the only remaining hole.
