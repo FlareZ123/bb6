@@ -8,7 +8,11 @@ namespace BB6.Agent31F321ModularSteering
 /-- A positive power of two is congruent to one modulo every positive odd modulus. -/
 theorem coprime_two_of_odd {m : Nat} (hodd : m % 2 = 1) : Nat.Coprime m 2 := by
   unfold Nat.Coprime
-  have hmpos : 0 < m := by omega
+  have hmpos : 0 < m := by
+    have hmne : m ≠ 0 := by
+      intro h0
+      simp [h0] at hodd
+    omega
   have hpos : 0 < Nat.gcd m 2 := Nat.gcd_pos_of_pos_left 2 hmpos
   have hle : Nat.gcd m 2 ≤ 2 :=
     Nat.le_of_dvd (by decide : 0 < 2) (Nat.gcd_dvd_right m 2)
@@ -21,7 +25,7 @@ theorem coprime_two_of_odd {m : Nat} (hodd : m % 2 = 1) : Nat.Coprime m 2 := by
     omega
   omega
 
-theorem dvd_pow_sub_one {m a n : Nat} (h : m ∣ a - 1) : m ∣ a ^ n - 1 := by
+theorem dvd_pow_sub_one {m a : Nat} (h : m ∣ a - 1) (n : Nat) : m ∣ a ^ n - 1 := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -59,7 +63,7 @@ theorem period_from_duplicate {m i j : Nat} (hmpos : 0 < m)
       rw [hrj]
       exact Nat.div_add_mod' (2 ^ j) m
     omega
-  have hpowle : 2 ^ i ≤ 2 ^ j := Nat.pow_le_pow_right (by decide : 2 > 0) hij
+  have hpowle : 2 ^ i ≤ 2 ^ j := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.le_of_lt hij)
   have hsuble : 2 ^ i - r ≤ 2 ^ j - r := Nat.sub_le_sub_right hpowle r
   have hdiff : m ∣ 2 ^ j - 2 ^ i := by
     have h := Nat.dvd_sub hdivj hdivi
@@ -68,7 +72,7 @@ theorem period_from_duplicate {m i j : Nat} (hmpos : 0 < m)
     exact h
   have hpow : 2 ^ j = 2 ^ i * 2 ^ (j - i) := by
     calc
-      2 ^ j = 2 ^ (j - i) * 2 ^ i := (Nat.pow_sub_mul_pow 2 hij).symm
+      2 ^ j = 2 ^ (j - i) * 2 ^ i := (Nat.pow_sub_mul_pow 2 (Nat.le_of_lt hij)).symm
       _ = 2 ^ i * 2 ^ (j - i) := Nat.mul_comm _ _
   have hfactor : 2 ^ j - 2 ^ i = 2 ^ i * (2 ^ (j - i) - 1) := by
     rw [hpow, Nat.mul_sub_left_distrib]
@@ -80,12 +84,16 @@ theorem period_from_duplicate {m i j : Nat} (hmpos : 0 < m)
   have hdiv : m ∣ 2 ^ (j - i) - 1 := hcop.dvd_of_dvd_mul_left hmul
   rcases hdiv with ⟨q, hq⟩
   refine ⟨q, ?_⟩
-  omega
+  have hpos : 0 < 2 ^ (j - i) := Nat.pow_pos (by decide : 0 < 2)
+  calc
+    2 ^ (j - i) = (2 ^ (j - i) - 1) + 1 := (Nat.sub_add_cancel (by omega : 1 ≤ 2 ^ (j - i))).symm
+    _ = m * q + 1 := by rw [hq]
 
 /-- Finite pigeonhole on the first m+1 powers, followed by cancellation of 2^i. -/
 theorem odd_power_period (m : Nat) (hmpos : 0 < m) (hodd : m % 2 = 1) :
     ∃ r : Nat, 0 < r ∧ ∃ q : Nat, 2 ^ r = m * q + 1 := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   let xs := (List.range (m + 1)).map (fun i => 2 ^ i % m)
   have hno : ∀ i j : Nat, i < j → 2 ^ i % m ≠ 2 ^ j % m := by
     intro i j hij heq
@@ -114,6 +122,7 @@ theorem odd_power_period (m : Nat) (hmpos : 0 < m) (hodd : m % 2 = 1) :
   omega
 
 
+abbrev HF := BB6.Agent2F321Periodic.HF
 abbrev Pair := Int × Int
 
 /-- Integer congruence expressed by an explicit quotient witness. -/
@@ -147,13 +156,13 @@ theorem zCong_add {m : Nat} {a b c d : Int}
     _ = (m : Int) * q + (m : Int) * r := by rw [hq, hr]
     _ = (m : Int) * (q + r) := by rw [Int.mul_add]
 
-theorem zCong_add_const {m : Nat} {a b c : Int}
-    (hab : ZCong m a b) : ZCong m (a + c) (b + c) := by
+theorem zCong_add_const {m : Nat} {a b : Int}
+    (hab : ZCong m a b) (c : Int) : ZCong m (a + c) (b + c) := by
   rcases hab with ⟨q, hq⟩
-  exact ⟨q, by rw [hq]; omega⟩
+  exact ⟨q, by omega⟩
 
-theorem zCong_scale {m : Nat} {a b c : Int}
-    (hab : ZCong m a b) : ZCong m (c * a) (c * b) := by
+theorem zCong_scale {m : Nat} {a b : Int}
+    (c : Int) (hab : ZCong m a b) : ZCong m (c * a) (c * b) := by
   rcases hab with ⟨q, hq⟩
   refine ⟨c * q, ?_⟩
   calc
@@ -208,16 +217,16 @@ theorem stepMap_preserves {M m : Nat} (hmM : m ∣ M) (z : HF)
         zCong_sub hv4 hx3
       exact ⟨zCong_add_const hpq.1 6, zCong_add_const hvsub 6⟩
 
-def runPair (w : List HF) (p : Pair) : Pair := runXY w p.1 p.2
+def runPair : List HF → Pair → Pair
+  | [], p => p
+  | z :: w, p => runPair w (stepMap z p)
 
 theorem runPair_append (u w : List HF) (p : Pair) :
     runPair (u ++ w) p = runPair w (runPair u p) := by
   induction u generalizing p with
   | nil => rfl
   | cons z u ih =>
-      change runPair (u ++ w) (stepMap z p) =
-        runPair w (runPair u (stepMap z p))
-      exact ih (stepMap z p)
+      simpa [runPair] using ih (stepMap z p)
 
 theorem runPair_preserves {M m : Nat} (hmM : m ∣ M) :
     ∀ (w : List HF) (p q : Pair), Cong M m p q →
@@ -226,11 +235,10 @@ theorem runPair_preserves {M m : Nat} (hmM : m ∣ M) :
   induction w with
   | nil =>
       intro p q hpq
-      simpa [runPair, runXY] using hpq
+      simpa [runPair] using hpq
   | cons z w ih =>
       intro p q hpq
-      change Cong M m (runPair w (stepMap z p)) (runPair w (stepMap z q))
-      exact ih (stepMap z p) (stepMap z q) (stepMap_preserves hmM z hpq)
+      simpa only [runPair] using ih (stepMap z p) (stepMap z q) (stepMap_preserves hmM z hpq)
 
 def CongRun (M m : Nat) (w : List HF) (f : Pair → Pair) : Prop :=
   ∀ p, Cong M m (runPair w p) (f p)
@@ -241,7 +249,7 @@ theorem congrun_append {M m : Nat} (hmM : m ∣ M)
     CongRun M m (u ++ w) (fun p => g (f p)) := by
   intro p
   rw [runPair_append]
-  exact cong_trans (runPair_preserves hmM w p (f p) (hu p)) (hw (f p))
+  exact cong_trans (runPair_preserves hmM w (runPair u p) (f p) (hu p)) (hw (f p))
 
 def repeatWord (w : List HF) : Nat → List HF
   | 0 => []
@@ -263,21 +271,21 @@ theorem congrun_repeat {M m : Nat} (hmM : m ∣ M)
   | succ n ih =>
       simpa [repeatWord, iterMap] using congrun_append hmM ih hw
 
-theorem congrun_high {M m : Nat} : CongRun M m [.high] hMap := by
+theorem congrun_high {M m : Nat} : CongRun M m [BB6.Agent2F321Periodic.HF.high] hMap := by
   intro p
   cases p with
   | mk x v =>
-      change Cong M m (runPair [.high] (x, v)) (hMap (x, v))
-      have heq : runPair [.high] (x, v) = hMap (x, v) := by rfl
+      change Cong M m (runPair [BB6.Agent2F321Periodic.HF.high] (x, v)) (hMap (x, v))
+      have heq : runPair [BB6.Agent2F321Periodic.HF.high] (x, v) = hMap (x, v) := by rfl
       rw [heq]
       exact cong_refl M m (hMap (x, v))
 
-theorem congrun_far {M m : Nat} : CongRun M m [.far] fMap := by
+theorem congrun_far {M m : Nat} : CongRun M m [BB6.Agent2F321Periodic.HF.far] fMap := by
   intro p
   cases p with
   | mk x v =>
-      change Cong M m (runPair [.far] (x, v)) (fMap (x, v))
-      have heq : runPair [.far] (x, v) = fMap (x, v) := by rfl
+      change Cong M m (runPair [BB6.Agent2F321Periodic.HF.far] (x, v)) (fMap (x, v))
+      have heq : runPair [BB6.Agent2F321Periodic.HF.far] (x, v) = fMap (x, v) := by rfl
       rw [heq]
       exact cong_refl M m (fMap (x, v))
 
@@ -291,7 +299,7 @@ theorem iter_h_formula (n : Nat) (p : Pair) :
       cases p with
       | mk x v =>
           simp only [iterMap, ih, hMap]
-          constructor
+          apply Prod.ext
           · simp only [Int.natCast_succ]
             omega
           · rw [Int.pow_succ]
@@ -309,7 +317,7 @@ theorem iter_g_formula (n : Nat) (p : Pair) :
       cases p with
       | mk x v =>
           simp only [iterMap, ih]
-          constructor
+          apply Prod.ext
           · simp only [Int.natCast_succ]
             omega
           · simp only [Int.natCast_succ, Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
@@ -326,7 +334,7 @@ theorem iter_t_formula (n : Nat) (p : Pair) :
       cases p with
       | mk x v =>
           simp only [iterMap, ih, Int.natCast_succ, Int.add_mul]
-          constructor
+          apply Prod.ext
           · rfl
           · omega
 
@@ -341,7 +349,13 @@ def uMap (p : Pair) : Pair := (p.1, p.2 + 6)
 theorem dvd_pow_shift {m r M : Nat} (hr : 0 < r) (hM : 0 < M)
     (hbase : m ∣ 2 ^ r - 1) :
     m ∣ 2 ^ (M * r - 1) - 2 ^ (r - 1) := by
-  have hexp : M * r - 1 = r * (M - 1) + (r - 1) := by omega
+  have hMdecomp : M = (M - 1) + 1 := (Nat.sub_add_cancel (by omega : 1 ≤ M)).symm
+  have hexp : M * r - 1 = r * (M - 1) + (r - 1) := by
+    calc
+      M * r - 1 = ((M - 1) + 1) * r - 1 := by rw [hMdecomp]
+      _ = (M - 1) * r + r - 1 := by rw [Nat.add_mul]; simp
+      _ = (M - 1) * r + (r - 1) := by omega
+      _ = r * (M - 1) + (r - 1) := by rw [Nat.mul_comm]
   obtain ⟨q, hq⟩ := dvd_pow_sub_one hbase (M - 1)
   refine ⟨q * 2 ^ (r - 1), ?_⟩
   calc
@@ -360,13 +374,17 @@ theorem hcoef_from_period {m r q : Nat} (hr : 0 < r)
     ZCong m (2 * (2 : Int) ^ (r - 1)) 1 := by
   have hsub : r - 1 + 1 = r := Nat.sub_add_cancel (by omega : 1 ≤ r)
   have hNat : 2 * 2 ^ (r - 1) = 2 ^ r := by
-    rw [← hsub, Nat.pow_succ]
-    ac_rfl
+    calc
+      2 * 2 ^ (r - 1) = 2 ^ (r - 1) * 2 := Nat.mul_comm _ _
+      _ = 2 ^ (r - 1 + 1) := (Nat.pow_succ 2 (r - 1)).symm
+      _ = 2 ^ r := by rw [hsub]
   have hInt : (2 : Int) * (2 : Int) ^ (r - 1) = (2 : Int) ^ r := by
     exact_mod_cast hNat
   have hbase : 2 ^ r - 1 = m * q := by omega
   have hbaseInt : (2 : Int) ^ r - 1 = (m : Int) * (q : Int) := by
-    exact_mod_cast hbase
+    have hcast : ((2 ^ r : Nat) : Int) - 1 = ((m * q : Nat) : Int) := by
+      exact_mod_cast hbase
+    simpa [Nat.cast_mul] using hcast
   refine ⟨(q : Int), ?_⟩
   rw [hInt]
   exact hbaseInt
@@ -386,16 +404,21 @@ theorem iter_h_to_inv {M m r : Nat} (hM : 0 < M) (hr : 0 < r)
   rcases p with ⟨x, v⟩
   refine ⟨?_, ?_⟩
   · refine ⟨(r : Int), ?_⟩
+    have hLpos : 0 < M * r := Nat.mul_pos hM hr
     have hL : ((M * r - 1 : Nat) : Int) + 1 = (M : Int) * (r : Int) := by
-      exact_mod_cast Nat.sub_add_cancel (by omega : 1 ≤ M * r)
+      exact_mod_cast Nat.sub_add_cancel (Nat.le_of_lt hLpos)
     simp [hInvMap]
     omega
   · have hcoeffNat := dvd_pow_shift hr hM hbase
     rcases hcoeffNat with ⟨q, hq⟩
-    have hpowle : 2 ^ (r - 1) ≤ 2 ^ (M * r - 1) := by
-      apply Nat.pow_le_pow_right
-      · decide
-      · omega
+    have hexple : r - 1 ≤ M * r - 1 := by
+      have hle : r ≤ M * r := by
+        calc
+          r = 1 * r := by simp
+          _ ≤ M * r := Nat.mul_le_mul_right r (by omega : 1 ≤ M)
+      exact Nat.sub_le_sub_right hle 1
+    have hpowle : 2 ^ (r - 1) ≤ 2 ^ (M * r - 1) :=
+      Nat.pow_le_pow_right (by decide : 0 < 2) hexple
     have hqNat : 2 ^ (M * r - 1) = 2 ^ (r - 1) + m * q := by omega
     have hqInt : (2 : Int) ^ (M * r - 1) =
         (2 : Int) ^ (r - 1) + (m : Int) * (q : Int) := by
@@ -538,17 +561,17 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
   obtain ⟨r, hrpos, q, hq⟩ := odd_power_period m hmpos hodd
   have hbase : m ∣ 2 ^ r - 1 := by
     refine ⟨q, ?_⟩
-    omega
+    simpa [hq]
   let L : Nat := M * r
   let N : Nat := M * m
   have hNpos : 0 < N := by dsimp [N]; exact Nat.mul_pos hMpos hmpos
   let u : Int := (2 : Int) ^ (r - 1)
-  let wordH : List HF := repeatWord [.high] (L - 1)
-  let wordG : List HF := wordH ++ wordH ++ [.far]
+  let wordH : List HF := repeatWord [BB6.Agent2F321Periodic.HF.high] (L - 1)
+  let wordG : List HF := wordH ++ wordH ++ [BB6.Agent2F321Periodic.HF.far]
   let wordGinv : List HF := repeatWord wordG (N - 1)
-  let wordT : List HF := wordGinv ++ wordH ++ wordG ++ [.high]
+  let wordT : List HF := wordGinv ++ wordH ++ wordG ++ [BB6.Agent2F321Periodic.HF.high]
   let wordTinv2 : List HF := repeatWord wordT (2 * m - 2)
-  let wordU : List HF := wordTinv2 ++ wordH ++ wordT ++ [.high]
+  let wordU : List HF := wordTinv2 ++ wordH ++ wordT ++ [BB6.Agent2F321Periodic.HF.high]
   have hcoef : ZCong m (2 * u) 1 := by
     dsimp [u]
     exact hcoef_from_period hrpos hq
