@@ -61,7 +61,16 @@ def main():
         finally:
             MODULE.OVERRIDES.update(old_overrides)
 
-    print("PASS: qualified upstream and flat repository module imports resolve")
+    with tempfile.TemporaryDirectory(prefix="bb6-precompiled-inplace-") as tmp:
+        source = Path(tmp) / "Probe.olean"
+        target = Path(tmp) / "Probe-copy.olean"
+        source.write_bytes(b"verified-precompiled-object")
+        MODULE.copy_precompiled_object(source, source)
+        assert source.read_bytes() == b"verified-precompiled-object"
+        MODULE.copy_precompiled_object(source, target)
+        assert target.read_bytes() == b"verified-precompiled-object"
+
+    print("PASS: module resolution and in-place precompiled object reuse")
 
 
 if __name__ == "__main__":
