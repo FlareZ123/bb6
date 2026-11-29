@@ -20,8 +20,9 @@ theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalt
     have H := zrun_sound (table v) m hm t start zz h
     rw [start_embed] at H
     rw [show t=n+(t-n) by omega,run_append] at H
+    change (run m n blank).bind (run m (t-n)) = some (embed zz) at H
     cases he : run m n blank with
-    | none => simp [he] at H
+    | none => rw [he] at H; contradiction
     | some c => rfl
 
 /-- Literal 1LE/10147, with C1=0RA and E1=1LE. -/
