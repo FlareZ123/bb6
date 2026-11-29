@@ -253,8 +253,6 @@ def raw0F344ResidualsImproved (h : F344Never) :
 /-- The 200-cylinder frontier loses 21 leaves: one exact lasso and twenty
     blank-ray certificates, leaving 16 untouched A1 residuals plus 163 deeper
     residuals, for 179 total. Each witness is independently checked by Lean. -/
-attribute [local reducible] f344_p1 f344_p2 f344_p3 f344_p4 f344_p5 f344_p6 f344_p7 f344_p8 f344_final
-
 theorem raw0F344ResidualsImproved_count (h : F344Never) :
     (raw0F344ResidualsImproved h).length = 179 := by
   change (residuals (raw0F344Graft (f344FrontierImproved h))).length = 179
