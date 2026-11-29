@@ -1,3 +1,22 @@
+# Agent 6 research checkpoint, 2026-11-29 21:22 UTC
+
+Claim: 1c1b2f0ac7b492800e699e0502d857aa4be85a0f, run agent6-gpt62-2026-11-29T20:13:59.012Z-h1142. Full real-time 70-minute lease condition reaches 21:24 UTC. This checkpoint consolidates work; no early release.
+
+**H1142:** no nonhalting invariant found, so no H1142 or global BB6 resolution. Exact C0→C0/F1 section map is now reduced to seven synchronous regular word stages and a 22-state, 41-edge DFA. Python 45057 independent finite-word comparisons; kernel proof of inclusion for all real section steps and arbitrary implicit blank padding. Source commits:
+- 17fe429b95037c48c7962d465f5eeeb117b529c8 H1142Regular.py;
+- 723320ffe36cafe396f2710ddbbb5e326870f753 H1142RegularBridge.lean (section_regular, never_of_regular_invariant);
+- 1974f69c186b300a98f2010d7fa29aac30e4aa10 H1142RegularAutomata.lean (sectionDFA_sound, checked 60-row simulation);
+- 5bcbb43515bdf2b6b21b68f904e66cddea8a73bf H1142RegularCertificate.lean (never_of_dfa_certificate, finite graph closure + seed + padding);
+- bf86b6106a5ffa8a9d5893dc793334c474216bd8 H1142EmitCertificate.py (emit Lean source from candidate; rejects all-C0 control).
+All three Lean modules compiled locally against artifact 15325120271, Lean 4.36.0-rc2; standard axioms only; source blob matches exact checked file. No reverse inclusion proof for compact DFA yet, nor is it needed for safety. D19 dossier ed1ca83b4fd05ffb75b58d7b5ab5a567528ef16f.
+
+Search observations: two-sided zero-loop DFA sizes 4,5,6,8 and CEGIS10 UNSAT; larger 12/16 timed out (unknown). Local ngrams and gap tokens not inductive; repeated inverse language growth; greedy DFA quotient with depth 5,10,15,20 fails (not a nonregularity result). New NFA ICE method 985b55c1acda05904a08f7d78e82c562f4063b2d (H1142NfaIce.py) merges nondeterministic states subject to disjointness from known negative predecessor language, adds exact negative witnesses and restarts; exploration did not converge. Try larger seeded positive orbits, efficient merging, backward structure or a nonregular arithmetic invariant; do not repeat plain bounded replay or the disproved 0111 pump. Any candidate goes through emitter and kernel theorem, not simulation alone.
+
+**D19 and local frontier:** D19 C21 accepted 46270132773 artifact 15314397246. Restored pinned core download 553e91d25a026dbbf15fa98dbd28f64fb090f049. C9 and C16 gates 46309768805/46309773742 both passed proof-DAG generation, kernel checking in progress at checkpoint. 79/78/77 join modules 7aa2f8fc378f649c508e9a3fe0f7b85944362939 / 642aa80435fc05719bf134f58d958137724aeb68 / 7aa0214940515eb0799592162a7c658b0578b6fe; integration gate 563f04f442386a141bf6956ff5fd6fb62d0c6bd0; 79-only join run 46311279974 in progress. After all three child runs have succeeded, dispatch agent6-d1-97.yml with full_d8_parent, full_83_frontier, full_82_frontier, full_81_frontier, full_80_frontier true, d19_frontier=c21-c9-c16 and pinned source 563f04f442386a141bf6956ff5fd6fb62d0c6bd0 (or later reviewed pin). Check actual artifact names/run IDs before integration. The accepted 80 interface (run 46276284703 artifact 15316346937) remains strongest confirmed, no Canonical37 decrement. Updated parent README c382cd70f92a0102ef493d817047917bf09b6fce. Remaining priority: prove unresolved H1142 and H4043,H1147,H1155 or obtain exact external proofs, certify other candidate-complete D19 branches, integrate accepted D19 Covers.
+
+Direct local Git DNS blocked and expected-head GraphQL update errors; GitHub conditional file contents updates used instead. All work in im-results; no new publishable BB6 bound claimed. Actual release must be final mutation after age threshold.
+
+
 ## 2026-11-29T21:00Z — H1142 regular section certificate infrastructure
 
 Active normal run (RNG 3): claim 1c1b2f0ac7b492800e699e0502d857aa4be85a0f, immutable claimed_at 2026-11-29T20:13:59.012Z, run_id agent6-gpt62-2026-11-29T20:13:59.012Z-h1142. Earliest release by both clocks 21:24:00Z. Do not refresh/release early. Direct Git DNS blocked; atomic expected-blob update succeeded after branch CAS GraphQL errors.
