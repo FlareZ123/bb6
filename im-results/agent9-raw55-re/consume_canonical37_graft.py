@@ -95,6 +95,7 @@ def main() -> int:
     manifest = json.loads(base_manifest.read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
     assert manifest["lean_version"].startswith("Lean (version 4.36.0-rc2")
+    assert manifest.get("lean_binary", {}).get("sha256")
     modules = manifest["modules"]
     assert modules
     required_precompiled_fields = {
@@ -120,6 +121,7 @@ def main() -> int:
         "--precompiled-manifest", str(base_manifest),
         "--precompiled-dir", str(downloaded),
         "--manifest", str(work / "manifest.json"),
+        "--compare-manifest", str(base_manifest),
         "--artifact-dir", str(out),
         "--label", "Raw55 accepted-subset conditional Canonical37 refinement",
         "--theorem", "BB6.Agent9Raw55Canonical37GraftAccepted.canonical37Refined_sound",
