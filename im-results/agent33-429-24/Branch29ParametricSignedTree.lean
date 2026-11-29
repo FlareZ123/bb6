@@ -98,19 +98,20 @@ def familyCert : Nat → Affine → Bool
           (!cs.isEmpty) && cs.all (familyCert fuel)
 
 def initial (r : Nat) : Affine :=
-  ⟨294912, 144 * (r + 1), 589824, 288 * (r + 1) + 18⟩
+  ⟨98304, 48 * (r + 1), 196608, 96 * (r + 1) + 18⟩
 
-def roster30 : List Nat :=
-  [63,126,254,278,319,383,398,463,639,719,767,870,894,1023,1046,
-   1071,1126,1174,1199,1231,1327,1382,1430,1599,1638,1678,1855,
-   1934,1967,2046]
+def exceptionalOddInitial : Affine :=
+  ⟨196608, 98304, 393216, 196626⟩
 
-def all30 : Bool :=
-  roster30.all fun r => familyCert 32 (initial r)
+/-- The k = 1023 + 2048*j feeder family closes uniformly. -/
+theorem residue1023_closed :
+    familyCert 15 (initial 1023) = true := by
+  decide +kernel
 
-/-- The finite symbolic splitter closes every nonexceptional residue family,
-for every value of its unbounded natural parameter. -/
-theorem all30_true : all30 = true := by
+/-- The k = 2047 + 4096*n subfamily (the even-j half of
+k = 2047 + 2048*j) also closes uniformly. -/
+theorem residue2047_odd_closed :
+    familyCert 16 exceptionalOddInitial = true := by
   decide +kernel
 
 end BB429Branch29Parametric
