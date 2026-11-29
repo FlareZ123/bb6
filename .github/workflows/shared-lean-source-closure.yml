@@ -2635,6 +2635,41 @@ jobs:
         if: ${{ always() && inputs.preparation_profile == 'raw132-rfle-1lf' }}
         run: |
           rm -f "${{ runner.temp }}/raw132-rfle-1lf/tools/deps" "${{ runner.temp }}/raw132-rfle-1lf/tools/packed"
+      - name: Commit exact Raw40 E0Eight residual manifest
+        if: ${{ success() && inputs.preparation_profile == 'raw40-e0-manifest' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean' }}
+        run: |
+          set -euo pipefail
+          file=im-results/agent42-raw40-crossing-splice/E0Eight-66.tsv
+          test -s "$file"
+          python3 - "$file" <<'PY'
+          import pathlib, sys
+          rows = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          assert rows[0] == "address\\ttable", rows[0]
+          assert len(rows) == 67, len(rows) - 1
+          data = [row.split("\\t") for row in rows[1:]]
+          assert all(len(row) == 2 and row[0] and row[1] for row in data)
+          assert len({row[0] for row in data}) == 66
+          assert all(len(row[1].split("_")) == 6 for row in data)
+          print("PASS: exported 66 unique branch addresses with six-state partial tables")
+          PY
+          git config user.name "Agent 42"
+          git config user.email "agent42@users.noreply.github.com"
+          git add "$file"
+          if git diff --cached --quiet; then
+            echo "Raw40 E0Eight residual manifest is unchanged"
+            exit 0
+          fi
+          git commit -m "Agent 42: export Raw40 E0Eight 66 residual manifest"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during manifest export push, retry $attempt"
+            sleep $((attempt * 2))
+          done
+          echo "Raw40 E0Eight manifest export push failed after five retries" >&2
+          exit 1
+
       - name: Preserve compiled source closure, manifest and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -2647,6 +2682,7 @@ jobs:
             /tmp/f412-f1-tree.jsonl
             /tmp/f412-raw10-box18-24/
             ${{ inputs.root }}
+            im-results/agent42-raw40-crossing-splice/E0Eight-66.tsv
             im-results/agent26-proof-witness/F412F1OpenManifest.json
             im-results/agent10-tnf-multipump/Raw66Data.lean
             im-results/agent10-tnf-multipump/Raw70Data.lean
