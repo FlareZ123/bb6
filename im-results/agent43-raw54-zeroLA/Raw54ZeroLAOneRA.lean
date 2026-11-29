@@ -152,7 +152,7 @@ def RB (n : Nat) : Nat :=
 termination_by n
 decreasing_by all_goals omega
 
-def cfg (gs : List Nat) : O := A [] (List.drop 1 (gapWord gs))
+def cfg (gs : List Nat) : O := A [] (gapWord gs)
 
 def P (n : Nat) : O :=
   cfg ([3,3] ++ List.replicate n 2 ++ [0] ++ E n)
@@ -162,6 +162,15 @@ def I (n : Nat) : O :=
 
 def Q (n : Nat) : O :=
   cfg ([3,3] ++ List.replicate n 2 ++ addFirst 4 (E (n+1)))
+
+/-- Common D-phase boundary: the head is on a 1 in state D, with the
+    counter suffix E(n) to its right and n repeated 1110 blocks to its left. -/
+def leftD (n : Nat) : List Bool :=
+  [z] ++ List.replicate 5 o ++ [z] ++
+    (List.replicate n ([o,o,o,z] : List Bool)).flatten ++
+    List.replicate 4 o
+
+def D (n : Nat) : O := ⟨3, leftD n, o :: gapWord (E n)⟩
 
 def piCostA (n : Nat) : Nat := 14*n+43+RA n
 def piCostB (n : Nat) : Nat := 16*n+45+RB n
@@ -186,6 +195,24 @@ theorem q1A : runO .va 62 (Q 1) = some (P 2) := by rfl
 theorem p1B : runO .vb 77 (P 1) = some (I 1) := by rfl
 theorem i1B : runO .vb 7 (I 1) = some (Q 1) := by rfl
 theorem q1B : runO .vb 66 (Q 1) = some (P 2) := by rfl
+
+/-- The P-to-D prefix is shared structurally; B has a two-step-per-block
+    longer entry sweep. -/
+theorem p1dA : runO .va 21 (P 1) = some (D 1) := by rfl
+theorem p2dA : runO .va 25 (P 2) = some (D 2) := by rfl
+theorem p3dA : runO .va 29 (P 3) = some (D 3) := by rfl
+theorem p1dB : runO .vb 25 (P 1) = some (D 1) := by rfl
+theorem p2dB : runO .vb 31 (P 2) = some (D 2) := by rfl
+theorem p3dB : runO .vb 37 (P 3) = some (D 3) := by rfl
+
+/-- The remaining D-to-I counter routine has the same linear part for both
+    tables; only the recursive carry constant differs. -/
+theorem d1iA : runO .va 50 (D 1) = some (I 1) := by rfl
+theorem d2iA : runO .va 46 (D 2) = some (I 2) := by rfl
+theorem d3iA : runO .va 76 (D 3) = some (I 3) := by rfl
+theorem d1iB : runO .vb 52 (D 1) = some (I 1) := by rfl
+theorem d2iB : runO .vb 46 (D 2) = some (I 2) := by rfl
+theorem d3iB : runO .vb 78 (D 3) = some (I 3) := by rfl
 
 #print axioms seedA
 #print axioms seedB
