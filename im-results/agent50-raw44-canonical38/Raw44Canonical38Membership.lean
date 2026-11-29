@@ -1,13 +1,13 @@
-import Raw112Canonical38AfterRaw39
+import Raw47Canonical37ConditionalAfterRaw112
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 /-!
-Exact literal membership gate for Agent16's seven-hole Raw44 parent in the
-source-accepted Raw112-after-Raw39 Canonical38 roster.  This file intentionally
-defines the twelve-slot table directly, so the result does not depend on any
-Raw44 experimental generator or its local namespace.
+Exact literal membership gate for Agent16's seven-hole Raw44 parent in both
+the authenticated Raw112-after-Raw39 Canonical38 base roster and the current
+Raw47-after-Raw112 Canonical37 roster.  The twelve-slot table is defined
+directly, independently of Raw44's experimental generators.
 -/
 
 namespace BB6.Agent50Raw44Canonical38
@@ -24,13 +24,23 @@ def raw44Parent : PartialMachine := fun s => match s.1.val, s.2 with
   | _, _ => none
 
 noncomputable abbrev roster38 :=
-  BB6.Agent10Raw112Canonical38AfterRaw39.roster38
+  BB6.Agent29Raw47AfterRaw112Conditional.baseRoster
 
-/-- Raw44 occurs exactly once in the accepted 38-entry roster. -/
-theorem raw44_occurs_once :
+noncomputable abbrev roster37 :=
+  BB6.Agent29Raw47AfterRaw112Conditional.roster37
+
+/-- Raw44 occurs exactly once before the accepted Raw47 removal. -/
+theorem raw44_occurs_once_in_roster38 :
     (roster38.filter (fun e => sameTable e.2 raw44Parent)).length = 1 := by
   decide
 
+/-- Raw44 survives Raw47 and occurs exactly once in the current 37-entry
+    global residual roster. -/
+theorem raw44_occurs_once :
+    (roster37.filter (fun e => sameTable e.2 raw44Parent)).length = 1 := by
+  decide
+
+#print axioms raw44_occurs_once_in_roster38
 #print axioms raw44_occurs_once
 
 end BB6.Agent50Raw44Canonical38
