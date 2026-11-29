@@ -4,9 +4,7 @@
 
 Consider the six-state, two-symbol partial machine
 
-\[
-1RB---_1RC1RF_0RD1LE_1LD1RC_1RA0LE_0RC0RE.
-\]
+\(\texttt{1RB---\_1RC1RF\_0RD1LE\_1LD1RC\_1RA0LE\_0RC0RE}\).
 
 Its transition table is:
 
@@ -38,8 +36,8 @@ C(n,w)=\langle A,[0,1],0^6(0011)^n0^5\operatorname{enc}(w)\rangle.
 
 The source proof establishes the exact parametric recurrence, for every \(n\geq0\) and every finite binary word \(w\):
 \[
-\text{run0 table }(118+18n+8\operatorname{lead}(w))\ C(n,w)
-=\text{some}(C(n+1,\operatorname{inc}(w))).
+\operatorname{run0}(\text{table},\,118+18n+8\operatorname{lead}(w),\,C(n,w))
+=\operatorname{some}(C(n+1,\operatorname{inc}(w))).
 \]
 
 This is not a bounded simulation: the proof decomposes the transition sequence into a setup, a rightward block sweep, a carry/erase phase, a leftward sweep, and a final return. The carry lemma is by induction on arbitrary \(w\), including the all-ones overflow case.
