@@ -83,6 +83,10 @@ def main(prefix,selected,stem,limit):
      imports.add("Raw54ZeroLAPairSound")
      ns3="BB6.Agent43Raw54PairSound"; v=pair_variants[n.t]
      return f".closed (.proven ({ns3}.p .{v}) ({ns3}.never .{v}))"
+    if n.t=="1RB0LE1RC1RA0RD1RF1LD0LE0RA0LA---1RE":
+     imports.add("Raw54ZeroLAPair2Sound")
+     ns3="BB6.Agent43Raw54Pair2Sound"
+     return f".closed (.proven ({ns3}.p .v2) ({ns3}.never .v2))"
     if n.t=="1RB1LF1RC1LB0RD0RC1LD0LE0RA0LA0LB---":
      imports.add("Raw54ZeroLAZeroRABinary");return ".closed (.proven BB6.Agent43Raw54ZeroRABinary.p BB6.Agent43Raw54ZeroRABinary.never)"
     if n.t=="1RB1LF1RC0LD0RD0RC1LD0LE1RB0LA---1RB":
