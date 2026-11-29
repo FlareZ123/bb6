@@ -64,7 +64,13 @@ D1=0RD cylinder.  The exported theorem uses only `propext`, `Classical.choice`,
 and `Quot.sound`.  This is a conditional frontier theorem rather than a claim that all
 102 grandchildren are already decided.
 
-## Strongest checked frontier: 81 explicit obligations
+## Strongest checked frontier: 80 explicit obligations
+
+Source gate [46276284703](https://github.com/FlareZ123/bb6/actions/runs/46276284703), artifact 15316346937 (SHA-256 b63c1448d4228f15e54705479a82c47b7f996036122257ded71b9adfe63ac3b1), accepted [D1SecondLevel80Closed.lean](D1SecondLevel80Closed.lean), consuming D10 C19 at weighted bound 40000. This leaves 80 conditional Cover obligations for D1=0RD, not a global Canonical37 decrement.
+
+D19 E0=21 already has accepted child proof run 46270132773; [79-join gate 46311279974](https://github.com/FlareZ123/bb6/actions/runs/46311279974) is running. The E0=9 and E0=16 source certification runs 46309768805 and 46309773742 are also running; their prepared [77-join](D1SecondLevel77Closed.lean) is conditional on their successful certification and integration. See [D19 dossier](d19-pipeline/README.md) for the H1142 22-state regular relation, source-level Lean certificate theorem and unresolved invariant.
+
+## Accepted 81-obligation predecessor
 
 **CI [46267412879](https://github.com/FlareZ123/bb6/actions/runs/46267412879) accepts [D1SecondLevel81Closed.lean](D1SecondLevel81Closed.lean)**. At B ≥ 40000, its exact 81-entry frontier supplies all remaining Cover hypotheses. It integrates the independently accepted D10 C6 Cover. Remaining second-level entries: D0=2 (11), D0=6 (4), D0=10 (10), D0=16 (12), D0=17 (12), D0=18 (19), D0=19 (13). This is a conditional frontier theorem, not a full Raw139 or canonical roster closure.
 
