@@ -33,6 +33,10 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Syntax-check 1RC source generators
+        run: |
+          set -euo pipefail
+          python -m py_compile im-results/agent1-raw56/le/prepare_le1rc_partial.py im-results/agent1-raw56/le/prove_motif_transplants.py
       - uses: actions/download-artifact@v4
         with:
           name: raw56-root-frontier-source-accepted
