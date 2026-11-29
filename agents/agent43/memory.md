@@ -940,3 +940,12 @@ Lean source is not yet verified. Earlier CI exposed and corrected (i) wrong B1 F
 **Open proof obligation:** universal D(n)->C(n) carry recurrence, especially residue 3. In D(4q+3), the concrete trace reaches an A0 configuration after 16 steps with right tail gapWord(E(q)); its left stack begins with six ones, and a 26-step core consumes those six initial left bits. This suggests a context-parametric recursive carry lemma. Agent7 was asked to review whether PairGaps can express it. The linear sweeps P->D, C->I, Q->J and fixed rewrites I->Q/J->P should be handled by arbitrary-tail induction. Prior finite-window and PairDfa abstractions were too coarse; do not repeat unchanged. The recursive carry is not yet a theorem, so neither table is yet proved nonhalting.
 
 Keep all of this under im-results/; no academic results/ promotion, no Canonical38/37 decrement, and no BB(6) exact value claim. Next: inspect run 46286311198; if it fails, fix the first actual Lean reduction error; prove D->C with a context-parametric carry invariant; use Agent7 feedback. Release only after actual lease age >=70 minutes, with memory and all useful work pushed before deleting .lease.json as the final repository mutation.
+
+
+## 2026-11-29 Raw54 zeroLA carry checkpoint
+
+- Integrated Agent7's quantified 1RA carry proof into main at `im-results/agent7-raw54-onera/`; cutgen maps both exact leaves to `BB6.Agent7Raw54OneRA.p/.never`. Exact B leaf is `1RB0LA1RC0RE0RD1RF1LD0LE1RA0LA---0LB` (pB code 23 = 1RF; the handoff text had a 0RF typo).
+- Added a second simple linear-growth proof for the single 0LF leaf `1RB0RC1RC---0RD1RA1LD0LE0LF0LA1RA0LC`: 13-step blank entry, then a 10-step epoch `A(n) -> A(n+1)`, with left stack `(10)^n ++ 1011`. Files: `im-results/agent43-raw54-zeroLA/Raw54ZeroLFCounter.lean`, `Raw54ZeroLFCover.lean`; cutgen maps the exact leaf to the original FAR semantics Cover.
+- Current CI: 1RA branch run 46300689735 in progress; 0LF branch run 46302548196 in progress; parent join run 46302681068 queued.
+- `compose_zeroLA.py` now retains base child Covers 0LC, 0LE, 1RD at bound 1000. The queued join includes the 11 previously joined children plus 0RA, 1LF, 1RB; expected residual E0 moves are 1RA and 0LF. After both new branch gates succeed, rerun the join with their run IDs to close E1=0LA. Do not rederive the carry; inspect CI artifacts and then integrate the parent into the Raw54 root.
+- This is a reduction of one residual E1 hypothesis in the Raw54 root, not a full Raw54/Canonical37 closure yet.
