@@ -768,6 +768,25 @@ jobs:
             root="${stem}Kid$kid"; theorem="$ns.kid${kid}_bound"
           fi
           test -s "/tmp/recent-source/$root.lean"
+          roots=("/tmp/recent-source/$root.lean")
+          provenance=(--provenance-input "$report" --provenance-input /tmp/recent-source/source-manifest.sha256)
+          if [[ "$INDEX" == "22" ]]; then
+            echo "D122 exact residual leaves:"
+            cat /tmp/recent-source/missing.txt
+            cat > /tmp/recent-source/Raw36D122BaseFourAudit.lean <<'LEAN'
+import Raw36D122BaseFour
+import Raw36D122BaseFourSpecializations
+#print axioms BB6.Agent29D122BaseFour.never
+#print axioms BB6.Agent29D122BaseFourVariants.never
+#print axioms BB6.Agent29D122BaseFourSpecializations.LC.never
+#print axioms BB6.Agent29D122BaseFourSpecializations.LD.never
+#print axioms BB6.Agent29D122BaseFourSpecializations.LE.never
+#print axioms BB6.Agent29D122BaseFourSpecializations.RD.never
+#print axioms BB6.Agent29D122BaseFourSpecializations.RE.never
+LEAN
+            roots+=("/tmp/recent-source/Raw36D122BaseFourAudit.lean")
+            provenance+=(--provenance-input im-results/agent29-raw36-d122-counter/manual-extra-d122.json)
+          fi
           read -r B table < <(python - "$report" "$TARGET" "$stem" <<'PY'
           import json,re,sys
           from pathlib import Path
@@ -796,11 +815,23 @@ jobs:
             --manifest /tmp/recent-checked/manifest.json --theorem "$theorem" \
             --weighted-bound "$B" --parent-table "$table" \
             --artifact-name "raw36-recent-$INDEX-checked-$TARGET" \
-            --provenance-input "$report" --provenance-input /tmp/recent-source/source-manifest.sha256 \
-            "${reuse[@]}" "/tmp/recent-source/$root.lean" 2>&1 | tee /tmp/recent-audit.log
+            "${provenance[@]}" "${reuse[@]}" "${roots[@]}" 2>&1 | tee /tmp/recent-audit.log
           printf 'import %s\n#print axioms %s\n' "$root" "$theorem" > /tmp/RecentImportedAudit.lean
           LEAN_PATH=/tmp/recent-checked lean /tmp/RecentImportedAudit.lean | tee -a /tmp/recent-audit.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/recent-audit.log "$theorem"
+          if [[ "$INDEX" == "22" ]]; then
+            for theorem_name in \
+              BB6.Agent29D122BaseFour.never \
+              BB6.Agent29D122BaseFourVariants.never \
+              BB6.Agent29D122BaseFourSpecializations.LC.never \
+              BB6.Agent29D122BaseFourSpecializations.LD.never \
+              BB6.Agent29D122BaseFourSpecializations.LE.never \
+              BB6.Agent29D122BaseFourSpecializations.RD.never \
+              BB6.Agent29D122BaseFourSpecializations.RE.never; do
+              python im-results/agent4-raw109/audit_axioms.py /tmp/recent-audit.log "$theorem_name"
+            done
+            cp /tmp/recent-source/Raw36D122BaseFourAudit.lean /tmp/recent-checked/
+          fi
           cp /tmp/recent-audit.log /tmp/recent-checked/audit.log
       - uses: actions/upload-artifact@v4
         if: success()
