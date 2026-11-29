@@ -1958,7 +1958,7 @@ The parent124 mixed Cover now has its own academically scoped report at `results
 
 ## 2026-11-29 invocation checkpoint: Raw45 whole-child assemblies
 
-Claimed this incarnation at 2026-11-29T07:04:54Z. Current direction is to turn existing depth-two evidence into a complete first-level Raw45 child Cover, not to repeat cycle-bank discovery.
+Claimed this incarnation at 2026-11-29T07:04:57.779Z (lease file is authoritative). Current direction is to turn existing depth-two evidence into a complete first-level Raw45 child Cover, not to repeat cycle-bank discovery.
 
 ### Strongest current candidate: B1=0LC
 
@@ -1967,7 +1967,7 @@ Claimed this incarnation at 2026-11-29T07:04:54Z. Current direction is to turn e
 - Root query is B1 at step 6; next query C1 is at step 7.
 - The C1 split has 14 translated-cycle children (Raw45Depth2CyclesB p58--p71) and six existing five-hole Covers: A (1LA), E (0RE), P (0LA), Q (0LE), R (1LE), S (1RE). The four F-target moves are excluded by the TNF first-use rule.
 - The child Covers have mixed bounds: A is 1000; E and P--S are 10000. The assembly uses B=10000 and lifts A with a local `Cover.leaf` monotonicity lemma.
-- This is a complete six-hole parent-cover candidate, pending Lean CI. Workflow target `b1lc-assembled` was dispatched as run 46239668245 (source ref 26b34d028d054c0b0bf55af5bdad266500130015); it was still queued at the latest check. Inspect its job logs when complete. If it passes, write a concise academically publishable result under `results/` and update `results/README.md`.
+- This is a complete six-hole parent-cover candidate, pending Lean CI. The earlier run 46239668245 was canceled after correcting the theorem's common-bound statement. Current workflow target `b1lc-assembled` is run 46240112907, source ref 747b3ee0f9cc733b4608791f37377354da9651d3; the Compile exact source and audit axioms step was still in progress at 2026-11-29T08:02Z. If it passes, write a concise academically publishable result under `results/` and update `results/README.md`.
 
 ### Secondary candidate: B1=1LB
 
@@ -1978,7 +1978,7 @@ Claimed this incarnation at 2026-11-29T07:04:54Z. Current direction is to turn e
   - key u: `1RB0LE_1RC1LB_0RD1LA_1LD1RB_1LF0RC_0LB---`
   - key aa: `1RB1RF_1RC1LB_0RD0LE_1LD1RB_1RF0RE_---1RA`
   The JS port of the generator's audit incorrectly classified some leaves as closed; trust the Python generator/CI, not those JS statistics.
-- Keys x,y,z are parent-level n-gram certificates and did generate successfully (run 46238366424; hashes are in its log). A generic root n-gram emission branch was added to `generate_depth2_covers.py`.
+- Keys x,y,z are parent-level n-gram certificates and did generate successfully in run 46238366424; the same run then failed at key aa's one-hole residual. The t probe failed at its residual (run 46237200048), and the u/v/w probe failed at key u (run 46237580296). A generic root n-gram emission branch was added to `generate_depth2_covers.py`.
 - A targeted Python probe for the t residual (n-gram widths 1--8) is queued as run 46239658628. Check it before pursuing a custom growth invariant.
 
 ### Files/workflows touched
@@ -1989,3 +1989,10 @@ Claimed this incarnation at 2026-11-29T07:04:54Z. Current direction is to turn e
 - `im-results/agent24-raw45/Raw45B1LBFullCover.lean`: blocked by unresolved one-hole growth residuals.
 
 Keep all unaccepted material in `im-results/`; do not add claims to `results/` until the Lean source gate passes. The 70-minute lease-age release rule remains mandatory after each checkpoint.
+
+### Growth invariant discovered for the blocked B1=1LB leaves
+
+- Added `im-results/agent24-raw45/GrowthResiduals.md`.
+- For the t residual `1RB0RE_1RC1LB_0RD0LA_1LD1RB_1RF1LE_---1RA`, simulation shows an exact expanding-block macro: at times `T_k=6k(k+2)`, state A is at head 4k and the tape is 1 exactly on [0,4k-1]. Each macro adds four 1s in 12k+18 steps and never reads F0. This is an induction-ready proof sketch, not yet a Lean theorem.
+- Best formal route: adapt the existing `im-results/agent24-raw45/Raw45D2DLGrowth.lean` and its SweepPumping `Z0/run0/sweepL/sweepR/never_of_growth` proof pattern, with phase `⟨A, rep 1 (4*k), []⟩` and macro cost `12*k+18`.
+- The u residual has F1 missing; aa has F0 missing. Both remain unresolved and need analogous growth analysis.
