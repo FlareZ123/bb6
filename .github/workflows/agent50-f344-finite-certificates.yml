@@ -236,7 +236,7 @@ jobs:
           set -euo pipefail
           d=im-results/agent50-f344-block-transducer
           g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/hierarchical_replay
-          /tmp/a50-f344/hierarchical_replay < /tmp/a50-f344/bridge0.in > /tmp/a50-f344/bridge0.dag 2> /tmp/a50-f344/bridge0-replay.log
+          /tmp/a50-f344/hierarchical_replay /tmp/a50-f344/bridge0.dag /tmp/a50-f344/bridge0.in 2> /tmp/a50-f344/bridge0-replay.log
           python3 "$d/verify_bridge0_dag.py" /tmp/a50-f344/bridge0.dag /tmp/a50-f344/bridge0.json
       - uses: actions/upload-artifact@v4
         if: always()
