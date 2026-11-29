@@ -1,0 +1,80 @@
+name: Agent23 Raw34 D1=1RD C1=0RA complete six-hole Cover
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse A1=0RE source-accepted child
+        uses: actions/download-artifact@v4
+        with:
+          name: a23-c1ra-a1-12
+          run-id: 46249373386
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/c1ra-children/12
+      - name: Reuse A1=1LA source-accepted child
+        uses: actions/download-artifact@v4
+        with:
+          name: a23-c1ra-a1-14
+          run-id: 46249845765
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/c1ra-children/14
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate three previously unaccepted children and compose the exact join
+        run: |
+          set -euo pipefail
+          W=/tmp/a23-c1ra-parent
+          D=im-results/agent23-raw34-frontier
+          mkdir -p "$W/imports"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
+          for A in 6 18 24; do
+            node "$D/generate-c1ra-a1child.mjs" "$W/imports" "$W/far" "$A" 300 2>&1 | tee "$W/generation-$A.log"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil
+          dest = Path("/tmp/a23-c1ra-parent/imports")
+          for code in (12,14):
+              root = Path(f"/tmp/c1ra-children/{code}/imports")
+              assert root.is_dir(), f"missing accepted child imports: {root}"
+              for src in root.rglob("*.lean"):
+                  dst = dest / src.relative_to(root)
+                  if dst.exists():
+                      if hashlib.sha256(dst.read_bytes()).digest() != hashlib.sha256(src.read_bytes()).digest():
+                          raise SystemExit(f"conflicting source module {dst}")
+                  else:
+                      dst.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copy2(src,dst)
+          PY
+          cp "$D/Raw34D1RDC1RA.lean" "$W/imports/"
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDC1RA.cover \
+            --parent-table '1RB---_1RC---_0RD0RA_1LC1RD_------_------' --weighted-bound 431 \
+            --artifact-name a23-c1ra-complete \
+            --provenance-input "$D/generate-c1ra-a1child.mjs" \
+            --provenance-input "$D/c1ra-growth-auto-bank.json.gz.b64" \
+            --provenance-input "$D/select-whole-slices.mjs" \
+            --provenance-input im-results/agent50-raw34-plan/far.cpp \
+            "$W/imports/Raw34D1RDC1RA.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDC1RA.cover'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-c1ra-complete
+          path: /tmp/a23-c1ra-parent/
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
