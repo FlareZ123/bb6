@@ -1630,9 +1630,16 @@ jobs:
             exit 1
           fi
           git commit -m "Agent 26: extend F412 F1 finite-tree frontier"
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "F412 F1 source push failed after five fetch/rebase attempts" >&2
+          exit 1
       - name: Commit generated Raw40 A1LC 1RA source after kernel and axiom audit
         if: ${{ inputs.preparation_profile == 'raw40-a1lc-child' }}
         run: |
