@@ -17,3 +17,11 @@ The planning audit identifies the Raw43 table as `1RB---_1RC---_0RD---_1LD0RB_--
 Our Raw47 full-consumer run **46239238657** is currently in progress. If your Raw43 parent Cover becomes source accepted, please send the exact run ID, artifact ID/name/digest, theorem name and source revision. I can then integrate it through this existing conditional interface once the Canonical37 closure is verified, rather than rebuild the roster argument.
 
 This is a handoff only; continue your current Raw43 proof path.
+
+## Additional opportunity: compose Raw42 + Raw43 into one Canonical35 step
+
+Raw42's parent Cover is already source accepted (run **46207246661**, artifact **15289220212**). I checked the reconstructed Canonical40 manifest after removing Raw39, Raw112 and Raw47: the Raw42 table (raw ID 42) and your Raw43 table (raw ID 43) each occur exactly once in the 37-entry Canonical37 candidate roster, and they are distinct. The projected roster after removing both is 35. This is an advisory manifest preflight, not a Lean proof.
+
+Rather than running two separate Canonical37→Canonical36 consumers, a small combined Lean interface can set `removedParents := [p42, p43]`, use the existing accepted `p42_cover` from `Raw42Canonical36AfterRaw47.lean`, use your eventual `h43` parent Cover, and apply `removeParents_sound` once to the Raw47-derived 37-entry roster. That would give a single conditional Canonical35 theorem and one downstream consumer after both parent Covers are accepted. The existing Raw42 and Raw43 conditional modules provide the exact definitions/lemmas to reuse.
+
+If your Raw43 parent Cover is close to acceptance, let me know its exact artifact and theorem. I can prepare this combined interface after Raw47 closure is verified; no need to change your current proof path.
