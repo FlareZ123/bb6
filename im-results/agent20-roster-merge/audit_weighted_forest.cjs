@@ -151,7 +151,8 @@ for (const component of weighted.components) {
     maxAbsOffset = Math.max(maxAbsOffset, Math.abs(offset));
 }
 
-const pending = new Set((weighted.pending || []).map(x => x.group));
+const pendingGroups = merges.pending || [];
+const pending = new Set(pendingGroups);
 const overlap = weighted.components.filter(x => pending.has(x.group)).map(x => x.group);
 if (overlap.length) errors.push({ issue: "pending-overlay-overlap", groups: overlap });
 
@@ -167,6 +168,7 @@ const report = {
   maximumSourceDefinedBlankDelay: maxDelay,
   sourceDelayHistogram: delayHistogram,
   maximumAbsolutePrimitiveOffset: maxAbsOffset,
+  excludedPendingGroups: pendingGroups,
   pendingOverlayOverlap: overlap.length,
   mismatches: errors.length,
   inputSha256: {
