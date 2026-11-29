@@ -1,7 +1,7 @@
 import Raw54RootEightClosed
 import Raw54OneRDGraft
 import Raw54LBChoiceRootClosed
-import Raw54RBChoiceBranch_Closed
+import Raw54RBChoiceBranchClosed
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -29,9 +29,9 @@ theorem root_eight_complete_of_ten_at
       BB6.Agent8Raw54.LBChoiceRootClosed.cover
   have h1RB : Cover (WeightedBound 100000) (rootChild ⟨true,true,1⟩) :=
     transportCover (p := rootChild ⟨true,true,1⟩)
-      (q := BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_.p)
+      (q := BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch.p)
       (Nat.le_refl 100000) (by decide +kernel)
-      BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_Closed.cover
+      BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranchClosed.cover
   exact root_cover_of_eight_and_remaining10_at B hB
     e1_complete
     (lift39447 E1RA.complete_cover (by decide))
