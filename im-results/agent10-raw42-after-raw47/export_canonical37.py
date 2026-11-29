@@ -286,19 +286,26 @@ def prepare(args: argparse.Namespace) -> int:
         folder = work / relative
         if folder.is_dir():
             candidates.update(folder.rglob("*.lean"))
-    # Recreate the five missing Raw39 child sources and the two accepted
-    # generated data roots from their original deterministic producers.
-    required_generated_sources = (
+    # The five Raw39 semantic children are regenerated into the repository by
+    # the workflow's deterministic producers. Raw112Data and FourHoleData are
+    # restored from authenticated nested source archives above, not tracked at
+    # the legacy repository paths used by earlier exports.
+    required_raw39_sources = (
         REPO / "im-results/agent11-raw39/Raw39LBComplete.lean",
         REPO / "im-results/agent11-raw39/Raw391LAComplete.lean",
         REPO / "im-results/agent11-raw39/Raw391REComplete.lean",
         REPO / "im-results/agent11-raw39/Raw390LEComplete.lean",
         REPO / "im-results/agent11-raw39/Raw391LEComplete.lean",
-        REPO / "im-results/agent31-three-hole-tnf/FourHoleData.lean",
     )
-    for source in required_generated_sources:
-        assert source.is_file(), f"missing regenerated producer source: {source}"
+    for source in required_raw39_sources:
+        assert source.is_file(), f"missing regenerated Raw39 producer source: {source}"
         candidates.add(source)
+    for module in ("Raw112Data", "FourHoleData"):
+        matches = [source for source in candidates if source.name == module + ".lean"]
+        assert matches, f"missing archived producer source: {module}.lean"
+        assert len({sha(source) for source in matches}) == 1, (
+            f"conflicting archived producer sources: {module}.lean"
+        )
     raw47_report = json.loads((evidence / "raw47-kernel-replay-report.json").read_text())
     selected = raw47_report.get("selected_producer_modules", {})
     selected_dir = work / "raw47-kernel-replay" / "selected-sources"
