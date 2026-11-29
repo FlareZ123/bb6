@@ -39,6 +39,10 @@ jobs:
             extra+=(--manual "56:Raw41New033PhasePair:(BB6.Agent36Raw41Child033PhasePair.table true):BB6.Agent36Raw41Child033PhasePair.never56")
             extra+=(--manual "112:Raw41New033Leaf112:BB6.Agent36Raw41Child033Leaf112.table:BB6.Agent36Raw41Child033Leaf112.never")
             extra+=(--manual "192:Raw41New033Leaf192:BB6.Agent36Raw41Child033Leaf192.table:BB6.Agent36Raw41Child033Leaf192.never")
+          elif [ '${{ inputs.index }}' = 93 ]; then
+            for leaf in 99 100 101 105 106 117; do
+              extra+=(--manual "$leaf:Raw41New093Leaf$leaf:BB6.Agent36Raw41Child093Leaf$leaf.table:BB6.Agent36Raw41Child093Leaf$leaf.never")
+            done
           elif [ '${{ inputs.index }}' = 94 ]; then
             extra+=(--manual "66:Raw41New094Leaf66:BB6.Agent36Raw41Child094Leaf66.table:BB6.Agent36Raw41Child094Leaf66.never")
           elif [ '${{ inputs.index }}' = 96 ]; then
