@@ -195,7 +195,7 @@ def generate():
         # Exact long last-hole runs must not be reduced inside a monolithic
         # prefixCheck. Preserve the audit tree and split only their ancestors.
         long_lasts = {int(key): (steps, s) for key, (_, steps, s)
-                      in SPEC["late"].items() if steps >= 10000}
+                      in SPEC["late"].items() if TAG == "LB" and steps >= 10000}
         long_nodes = set()
         def inspect(t):
             tag=t[0];stats[tag]+=1
