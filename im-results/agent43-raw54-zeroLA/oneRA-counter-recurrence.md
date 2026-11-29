@@ -10,8 +10,8 @@ The two remaining one-hole tables in the E1=0LA, E0=1RA branch are:
 - B: `1RB0LA_1RC0RE_0RD1RF_1LD0LE_1RA0LA_---0LB`
 
 Only F0 is undefined. In the `FAR.fromCodes` convention the arrays are A
-`[7,0,11,16,13,21,14,16,3,0,24,3]` and B
-`[7,0,11,16,13,23,14,16,3,0,24,4]`. The companion Python verifier parses the same transition strings using the repository's `MOVES` order.
+`[7,0,11,17,13,21,14,16,3,0,24,3]` and B
+`[7,0,11,17,13,23,14,16,3,0,24,4]`. The companion Python verifier parses the same transition strings using the repository's `MOVES` order.
 
 ## 100-million-step evidence
 
