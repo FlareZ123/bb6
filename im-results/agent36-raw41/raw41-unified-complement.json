@@ -1,0 +1,649 @@
+{
+  "status": "candidate cumulative complement; not yet source-accepted",
+  "parent": "1RB---_1RC---_0RD---_1LD1RA_------_------",
+  "enumeration": "original generate_two.py Python order; use literal table keys for Lean order",
+  "acceptedSixteen": {
+    "run": 46083968178,
+    "children": [
+      {
+        "index": 88,
+        "table": "1RB1LB_1RC1LC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 90,
+        "table": "1RB1LB_1RC1RC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 123,
+        "table": "1RB1RB_1RC0LC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 99,
+        "table": "1RB1LC_1RC---_0RD1LB_1LD1RA_------_------"
+      },
+      {
+        "index": 101,
+        "table": "1RB1LC_1RC---_0RD1RB_1LD1RA_------_------"
+      },
+      {
+        "index": 134,
+        "table": "1RB1RC_1RC---_0RD1LB_1LD1RA_------_------"
+      },
+      {
+        "index": 125,
+        "table": "1RB1RB_1RC0RC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 81,
+        "table": "1RB1LB_1RC0LC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 83,
+        "table": "1RB1LB_1RC0RA_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 84,
+        "table": "1RB1LB_1RC0RC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 92,
+        "table": "1RB1LC_1RC---_0RD0LA_1LD1RA_------_------"
+      },
+      {
+        "index": 116,
+        "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1LC_------"
+      },
+      {
+        "index": 128,
+        "table": "1RB1RB_1RC1LC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 24,
+        "table": "1RB0LD_1RC1LC_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 34,
+        "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0RB_------"
+      },
+      {
+        "index": 131,
+        "table": "1RB1RC_1RC---_0RD0LB_1LD1RA_------_------"
+      }
+    ]
+  },
+  "acceptedBoundarySix": {
+    "run": 46210917824,
+    "children": [
+      {
+        "index": 49,
+        "table": "1RB0RB_1RC1LB_0RD---_1LD1RA_------_------"
+      },
+      {
+        "index": 54,
+        "table": "1RB0RC_1RC---_0RD1LA_1LD1RA_------_------"
+      },
+      {
+        "index": 55,
+        "table": "1RB0RC_1RC---_0RD1LB_1LD1RA_------_------"
+      },
+      {
+        "index": 94,
+        "table": "1RB1LC_1RC---_0RD0LD_1LD1RA_------_------"
+      },
+      {
+        "index": 96,
+        "table": "1RB1LC_1RC---_0RD0RB_1LD1RA_------_------"
+      },
+      {
+        "index": 112,
+        "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0RE_------"
+      }
+    ]
+  },
+  "locallyCheckedNamed": [
+    {
+      "index": 12,
+      "table": "1RB0LC_1RC---_0RD0RA_1LD1RA_------_------",
+      "name": "LC0RA",
+      "bound": 117
+    },
+    {
+      "index": 0,
+      "table": "1RB0LB_1RC0LC_0RD---_1LD1RA_------_------",
+      "name": "LB0LC",
+      "bound": 109
+    },
+    {
+      "index": 19,
+      "table": "1RB0LD_1RC0LC_0RD---_1LD1RA_------_------",
+      "name": "LD0LC",
+      "bound": 82
+    },
+    {
+      "index": 3,
+      "table": "1RB0LB_1RC0RB_0RD---_1LD1RA_------_------",
+      "name": "LB0RB",
+      "bound": 156
+    },
+    {
+      "index": 14,
+      "table": "1RB0LC_1RC---_0RD1LB_1LD1RA_------_------",
+      "name": "LC1LB",
+      "bound": 92
+    },
+    {
+      "index": 10,
+      "table": "1RB0LC_1RC---_0RD0LB_1LD1RA_------_------",
+      "name": "LC0LB",
+      "bound": 229
+    },
+    {
+      "index": 8,
+      "table": "1RB0LB_1RC1RB_0RD---_1LD1RA_------_------",
+      "name": "LB1RB",
+      "bound": 96
+    },
+    {
+      "index": 47,
+      "table": "1RB0RB_1RC0RC_0RD---_1LD1RA_------_------",
+      "name": "RB0RC",
+      "bound": 173
+    },
+    {
+      "index": 5,
+      "table": "1RB0LB_1RC1LB_0RD---_1LD1RA_------_------",
+      "name": "LB1LB",
+      "bound": 207
+    }
+  ],
+  "candidateRemaining": [
+    {
+      "index": 1,
+      "table": "1RB0LB_1RC0LD_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 2,
+      "table": "1RB0LB_1RC0LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 4,
+      "table": "1RB0LB_1RC0RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 6,
+      "table": "1RB0LB_1RC1LC_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 7,
+      "table": "1RB0LB_1RC1LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 9,
+      "table": "1RB0LB_1RC1RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 11,
+      "table": "1RB0LC_1RC---_0RD0LE_1LD1RA_------_------"
+    },
+    {
+      "index": 13,
+      "table": "1RB0LC_1RC---_0RD0RE_1LD1RA_------_------"
+    },
+    {
+      "index": 15,
+      "table": "1RB0LC_1RC---_0RD1LC_1LD1RA_------_------"
+    },
+    {
+      "index": 16,
+      "table": "1RB0LC_1RC---_0RD1LE_1LD1RA_------_------"
+    },
+    {
+      "index": 17,
+      "table": "1RB0LC_1RC---_0RD1RA_1LD1RA_------_------"
+    },
+    {
+      "index": 18,
+      "table": "1RB0LC_1RC---_0RD1RE_1LD1RA_------_------"
+    },
+    {
+      "index": 20,
+      "table": "1RB0LD_1RC0LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 21,
+      "table": "1RB0LD_1RC0RC_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 22,
+      "table": "1RB0LD_1RC0RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 23,
+      "table": "1RB0LD_1RC1LB_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 25,
+      "table": "1RB0LD_1RC1LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 26,
+      "table": "1RB0LD_1RC1RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 27,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0LA_------"
+    },
+    {
+      "index": 28,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0LB_------"
+    },
+    {
+      "index": 29,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0LC_------"
+    },
+    {
+      "index": 30,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0LD_------"
+    },
+    {
+      "index": 31,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0LE_------"
+    },
+    {
+      "index": 32,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0LF_------"
+    },
+    {
+      "index": 33,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0RA_------"
+    },
+    {
+      "index": 35,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0RE_------"
+    },
+    {
+      "index": 36,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---0RF_------"
+    },
+    {
+      "index": 37,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1LA_------"
+    },
+    {
+      "index": 38,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1LB_------"
+    },
+    {
+      "index": 39,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1LC_------"
+    },
+    {
+      "index": 40,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1LE_------"
+    },
+    {
+      "index": 41,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1LF_------"
+    },
+    {
+      "index": 42,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1RA_------"
+    },
+    {
+      "index": 43,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1RB_------"
+    },
+    {
+      "index": 44,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1RE_------"
+    },
+    {
+      "index": 45,
+      "table": "1RB0LE_1RC---_0RD---_1LD1RA_---1RF_------"
+    },
+    {
+      "index": 46,
+      "table": "1RB0RB_1RC0LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 48,
+      "table": "1RB0RB_1RC0RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 50,
+      "table": "1RB0RB_1RC1LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 51,
+      "table": "1RB0RB_1RC1RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 52,
+      "table": "1RB0RC_1RC---_0RD0LE_1LD1RA_------_------"
+    },
+    {
+      "index": 53,
+      "table": "1RB0RC_1RC---_0RD0RE_1LD1RA_------_------"
+    },
+    {
+      "index": 56,
+      "table": "1RB0RC_1RC---_0RD1LE_1LD1RA_------_------"
+    },
+    {
+      "index": 57,
+      "table": "1RB0RC_1RC---_0RD1RE_1LD1RA_------_------"
+    },
+    {
+      "index": 58,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---0LD_------"
+    },
+    {
+      "index": 59,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---0LE_------"
+    },
+    {
+      "index": 60,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---0LF_------"
+    },
+    {
+      "index": 61,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---0RC_------"
+    },
+    {
+      "index": 62,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---0RE_------"
+    },
+    {
+      "index": 63,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---0RF_------"
+    },
+    {
+      "index": 64,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1LA_------"
+    },
+    {
+      "index": 65,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1LB_------"
+    },
+    {
+      "index": 66,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1LE_------"
+    },
+    {
+      "index": 67,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1LF_------"
+    },
+    {
+      "index": 68,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1RD_------"
+    },
+    {
+      "index": 69,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1RE_------"
+    },
+    {
+      "index": 70,
+      "table": "1RB0RE_1RC---_0RD---_1LD1RA_---1RF_------"
+    },
+    {
+      "index": 71,
+      "table": "1RB1LA_1RC0LC_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 72,
+      "table": "1RB1LA_1RC0LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 73,
+      "table": "1RB1LA_1RC0RC_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 74,
+      "table": "1RB1LA_1RC0RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 75,
+      "table": "1RB1LA_1RC1LB_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 76,
+      "table": "1RB1LA_1RC1LC_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 77,
+      "table": "1RB1LA_1RC1LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 78,
+      "table": "1RB1LA_1RC1RC_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 79,
+      "table": "1RB1LA_1RC1RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 80,
+      "table": "1RB1LB_1RC0LA_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 82,
+      "table": "1RB1LB_1RC0LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 85,
+      "table": "1RB1LB_1RC0RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 86,
+      "table": "1RB1LB_1RC1LA_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 87,
+      "table": "1RB1LB_1RC1LB_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 89,
+      "table": "1RB1LB_1RC1LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 91,
+      "table": "1RB1LB_1RC1RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 93,
+      "table": "1RB1LC_1RC---_0RD0LB_1LD1RA_------_------"
+    },
+    {
+      "index": 95,
+      "table": "1RB1LC_1RC---_0RD0LE_1LD1RA_------_------"
+    },
+    {
+      "index": 97,
+      "table": "1RB1LC_1RC---_0RD0RE_1LD1RA_------_------"
+    },
+    {
+      "index": 98,
+      "table": "1RB1LC_1RC---_0RD1LA_1LD1RA_------_------"
+    },
+    {
+      "index": 100,
+      "table": "1RB1LC_1RC---_0RD1LE_1LD1RA_------_------"
+    },
+    {
+      "index": 102,
+      "table": "1RB1LC_1RC---_0RD1RE_1LD1RA_------_------"
+    },
+    {
+      "index": 103,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0LA_------"
+    },
+    {
+      "index": 104,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0LB_------"
+    },
+    {
+      "index": 105,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0LC_------"
+    },
+    {
+      "index": 106,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0LD_------"
+    },
+    {
+      "index": 107,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0LE_------"
+    },
+    {
+      "index": 108,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0LF_------"
+    },
+    {
+      "index": 109,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0RA_------"
+    },
+    {
+      "index": 110,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0RB_------"
+    },
+    {
+      "index": 111,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0RC_------"
+    },
+    {
+      "index": 113,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---0RF_------"
+    },
+    {
+      "index": 114,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1LA_------"
+    },
+    {
+      "index": 115,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1LB_------"
+    },
+    {
+      "index": 117,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1LE_------"
+    },
+    {
+      "index": 118,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1LF_------"
+    },
+    {
+      "index": 119,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1RB_------"
+    },
+    {
+      "index": 120,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1RC_------"
+    },
+    {
+      "index": 121,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1RE_------"
+    },
+    {
+      "index": 122,
+      "table": "1RB1LE_1RC---_0RD---_1LD1RA_---1RF_------"
+    },
+    {
+      "index": 124,
+      "table": "1RB1RB_1RC0LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 126,
+      "table": "1RB1RB_1RC0RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 127,
+      "table": "1RB1RB_1RC1LB_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 129,
+      "table": "1RB1RB_1RC1LE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 130,
+      "table": "1RB1RB_1RC1RE_0RD---_1LD1RA_------_------"
+    },
+    {
+      "index": 132,
+      "table": "1RB1RC_1RC---_0RD0LE_1LD1RA_------_------"
+    },
+    {
+      "index": 133,
+      "table": "1RB1RC_1RC---_0RD0RE_1LD1RA_------_------"
+    },
+    {
+      "index": 135,
+      "table": "1RB1RC_1RC---_0RD1LE_1LD1RA_------_------"
+    },
+    {
+      "index": 136,
+      "table": "1RB1RC_1RC---_0RD1RE_1LD1RA_------_------"
+    },
+    {
+      "index": 137,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0LA_------"
+    },
+    {
+      "index": 138,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0LB_------"
+    },
+    {
+      "index": 139,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0LC_------"
+    },
+    {
+      "index": 140,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0LE_------"
+    },
+    {
+      "index": 141,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0LF_------"
+    },
+    {
+      "index": 142,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0RC_------"
+    },
+    {
+      "index": 143,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0RE_------"
+    },
+    {
+      "index": 144,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---0RF_------"
+    },
+    {
+      "index": 145,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1LB_------"
+    },
+    {
+      "index": 146,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1LC_------"
+    },
+    {
+      "index": 147,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1LD_------"
+    },
+    {
+      "index": 148,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1LE_------"
+    },
+    {
+      "index": 149,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1LF_------"
+    },
+    {
+      "index": 150,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1RD_------"
+    },
+    {
+      "index": 151,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1RE_------"
+    },
+    {
+      "index": 152,
+      "table": "1RB1RE_1RC---_0RD---_1LD1RA_---1RF_------"
+    }
+  ]
+}
