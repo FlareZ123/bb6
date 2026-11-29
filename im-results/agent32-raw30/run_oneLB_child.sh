@@ -5,6 +5,7 @@ label=${1:?branch label}
 case "$label" in
   OneLBOneLC) root="1RB---1RC1LC0RD1LB1LB---------------"; nodes=87805; open=6806; ng=5931; runs=875 ;;
   OneLBOneLD) root="1RB---1RC1LD0RD1LB1LB---------------"; nodes=128021; open=1389; ng=1265; runs=123 ;;
+  OneLBZeroLD) root="1RB---1RC0LD0RD1LB1LB---------------"; nodes=96709; open=861; ng=804; runs=55 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -33,12 +34,16 @@ if [[ "$label" == OneLBOneLD ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0RF1RC1LD0RD1LB1LB0LE0LA1LA0RC--- Raw30OneLBOneLDGrowth BB6.Agent32Raw30OneLBOneLDGrowth never
 EOF
-  cut -d' ' -f1 extra-child.manifest | sort > expected-final
-  sort "$prefix.final" > actual-final
-  diff -u expected-final actual-final
-else
-  test ! -s "$prefix.final"
+elif [[ "$label" == OneLBZeroLD ]]; then
+  "$LEAN" -o Raw30OneLBZeroLDGrowth.olean Raw30OneLBZeroLDGrowth.lean
+  cat > extra-child.manifest <<'EOF'
+1RB1RF1RC0LD0RD1LB1LB1LE0RA0LE1RA--- Raw30OneLBZeroLDGrowth BB6.Agent32Raw30OneLBZeroLDGrowth.RA never
+1RB1RF1RC0LD0RD1LB1LB1LE0RF0LE1RA--- Raw30OneLBZeroLDGrowth BB6.Agent32Raw30OneLBZeroLDGrowth.RF never
+EOF
 fi
+cut -d' ' -f1 extra-child.manifest | sort > expected-final
+sort "$prefix.final" > actual-final
+diff -u expected-final actual-final
 python3 extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra-child.manifest
 python3 build_dag.py proof "${JOBS:-2}"
 (cd proof; export LEAN_PATH=.:..:../deps; "$LEAN" -o "Raw30${label}Root.olean" "Raw30${label}Root.lean")
