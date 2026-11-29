@@ -94,7 +94,9 @@ def main():
     args = parser.parse_args()
 
     moves = [w + d + q for w in "01" for d in "LR" for q in "ABCDEF"]
-    if args.move != "ALL" and args.move not in moves:
+    raw_mode = args.move.startswith("RAW")
+    raw_move = args.move[3:] if raw_mode else args.move
+    if args.move != "ALL" and raw_move not in moves:
         raise SystemExit(f"unsupported move {args.move!r}")
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -102,7 +104,27 @@ def main():
     root_tree = json.loads(root_tree_bytes)
     assert root_tree[0] == "split" and root_tree[2] == 9
 
-    if args.move == "ALL":
+    if raw_mode:
+        parent = f"1RB---_1RC---_0RD---_1LD0RE_---{raw_move}_------"
+        with tempfile.TemporaryDirectory(prefix="raw55-raw-partition-") as tmp:
+            work = Path(tmp)
+            partition_bin = work / "fast_partition"
+            subprocess.run([
+                "g++", "-std=c++20", "-O3",
+                str(IM / "agent2-tnf-raw124" / "fast_partition.cpp"),
+                "-o", str(partition_bin)
+            ], check=True)
+            prefix = work / "partition"
+            subprocess.run([str(partition_bin), parent, "1000", "32", str(prefix)], check=True)
+            open_bytes = prefix.with_suffix(".open").read_bytes()
+            tree_bytes = prefix.with_suffix(".json").read_bytes()
+            rows = open_bytes.decode().splitlines()
+            branch_tree = json.loads(tree_bytes)
+            source_stats = stats(branch_tree)
+            (args.out / "raw-partition-tree.json").write_bytes(tree_bytes)
+            (args.out / "raw-partition-open.txt").write_bytes(open_bytes)
+        parent = f"raw 1000/32 partition of {parent}"
+    elif args.move == "ALL":
         all_rows = collect_open(root_tree)
         sweep_tables = {
             f"1RB---_1RC---_0RD0RC_1LD0RE_---{move}_------"
@@ -158,7 +180,8 @@ def main():
             ngram_hits, ngram_log = run_ngram(ngram_bin, args.ngram_max_width, rows)
 
         (args.out / "open.txt").write_text("\n".join(rows) + ("\n" if rows else ""))
-        (args.out / "branch-tree.json").write_text(json.dumps(branch_tree, separators=(",", ":")) + "\n")
+        if not raw_mode:
+            (args.out / "branch-tree.json").write_text(json.dumps(branch_tree, separators=(",", ":")) + "\n")
         (args.out / "root-tree.sha256").write_text(sha(root_tree_bytes) + "\n")
         (args.out / "farbank-search.log").write_text(far_log)
         (args.out / "seed-bank.log").write_text(seeded_log)
