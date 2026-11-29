@@ -177,12 +177,12 @@ def aggregate(args):
     generated, output = Path(args.generated), Path(args.output)
     modules = sorted(p.stem for p in generated.glob("Raw54ZeroLBCegis*.lean"))
     rows = read_lines(census / "open.txt")
-    imports = ["import Raw54OneRDGraft", "import Raw54SortedKeys"] + [f"import {m}" for m in modules]
+    imports = ["Raw54OneRDGraft", "Raw54SortedKeys"] + modules
     joined = " ++ ".join(f"{m}.keys" for m in modules) if modules else "[]"
     if modules:
-        proof = ("by\n  unfold joinedKeys\n  repeat apply appendCovered\n  all_goals first | " +
-                 " | ".join(f"exact {m}.covered B" for m in modules) +
-                 " | exact emptyCovered B\n")
+        proof = f"{modules[-1]}.covered B\n"
+        for m in reversed(modules[:-1]):
+            proof = f"appendCovered ({m}.covered B) (" + proof.rstrip() + ")\n"
     else:
         proof = "by\n  exact emptyCovered B\n"
     text = "".join(f"import {m}\n" for m in imports)
