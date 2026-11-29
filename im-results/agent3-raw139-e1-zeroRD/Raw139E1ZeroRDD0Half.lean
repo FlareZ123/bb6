@@ -1,5 +1,6 @@
 import Raw139E1ZeroRDD0Split
 import Raw139D0LF1Aggregate
+import D0RF1Aggregate
 import A3E1ZeroRDD0ZeroLACover
 import A3E1ZeroRDD0OneRBCover
 import A3E1ZeroRDD0ZeroRDCover
@@ -13,8 +14,8 @@ namespace BB6.Agent3Raw139E1ZeroRDD0Half
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole
 open BB6.Agent3Raw139E1ZeroRDD0Split BB6.Agent3Raw139D0OneLFTarget
 
-def residual : List (Fin 24) := [1, 2, 3, 4, 5, 6, 9, 11, 18, 19, 20, 23]
-theorem residual_count : residual.length = 12 := by decide
+def residual : List (Fin 24) := [1, 2, 3, 4, 5, 6, 9, 11, 18, 19, 20]
+theorem residual_count : residual.length = 11 := by decide
 
 theorem residual_nodup : residual.Nodup := by decide
 
@@ -53,7 +54,13 @@ theorem accepted22 : Cover (WeightedBound largeBound) (child 22) := by
   rw [he]
   exact BB6.Agent3D0LF1Aggregate.parent_cover
 
-/-- Exact E1=0RD parent reduction: twelve ordinary transition codes remain. -/
+theorem accepted23 : Cover (WeightedBound largeBound) (child 23) := by
+  have he : child 23 = BB6.Agent3D0RF1Aggregate.parent := tableOK_sound _ _ (by decide +kernel)
+  rw [he]
+  exact lift_cover (Nat.le_trans (show 8543 ≤ finiteBound by decide) finite_le_large)
+    BB6.Agent3D0RF1Aggregate.parent_cover
+
+/-- Exact E1=0RD parent reduction: eleven ordinary transition codes remain. -/
 theorem cover_of_residual (h : ∀ i ∈ residual, Cover (WeightedBound largeBound) (child i)) :
     Cover (WeightedBound largeBound) BB6.Agent3Raw139E1ZeroRDD0Split.parent := by
   apply parent_cover largeBound (Nat.le_trans (show 11 ≤ finiteBound by decide) finite_le_large)
@@ -87,7 +94,7 @@ theorem cover_of_residual (h : ∀ i ∈ residual, Cover (WeightedBound largeBou
   · exact h 20 (by decide)
   · exact accepted21
   · exact accepted22
-  · exact h 23 (by decide)
+  · exact accepted23
 
 theorem champion_cover_of_residual
     (h : ∀ i ∈ residual, Cover (WeightedBound largeBound) (child i)) :
@@ -96,5 +103,6 @@ theorem champion_cover_of_residual
 
 #print axioms residual_count
 #print axioms residual_nodup
+#print axioms accepted23
 #print axioms champion_cover_of_residual
 end BB6.Agent3Raw139E1ZeroRDD0Half
