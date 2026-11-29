@@ -41,6 +41,10 @@ For a complete finite existence/validity test for an individual word, an all-par
 
 [PeriodicBetaSearch.md](PeriodicBetaSearch.md) derives a second rational dynamical coordinate beta/2 and the necessary identity q/gcd(q,2^D-1)=r/gcd(r,D). It bounds valuation totals, word lengths and lifted denominators, then enumerates exact beta cycles and piecewise-affine slope fixed points. No surviving periodic itinerary for D=1..80. The arithmetic denominator lemmas are locally kernel-checked in PeriodBetaDenominator.lean; the full completeness proof is paper-level and the finite enumeration is computational.
 
+## Non-effective finiteness for sparse valuation periods
+
+[SparsePeriodicFiniteness.md](SparsePeriodicFiniteness.md) combines the exact grouped positive-gap inequality with the Corvaja–Zannier S-unit gcd theorem. For every fixed number T of positive entries in the primitive valuation word, only finitely many hypothetical full periods are possible, uniformly in individual valuation values, zero-run lengths and repetition factors. The exact necessary filter is `2^M < gcd(2^M-3^A,2^D-1)^(4t)` with M=A+L+D. The external theorem is used non-effectively; no explicit exceptional bound or new rooted decision is established. This is a paper implication, not a kernel-checked source theorem.
+
 ## Earlier exploratory computations (not kernel-checked)
 
 periodic_denominator_scan.cpp enumerates D=1..14, all eligible divisors q of (2^D-1)^2, and graph cycles. No primitive cycle with matching D was found. Graph cycles with differing increments do not qualify.
