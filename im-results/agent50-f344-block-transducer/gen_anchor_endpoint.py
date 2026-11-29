@@ -25,6 +25,8 @@ def main() -> None:
     n, q, h, Q, H, cost, child_count = map(int, (n, q, h, Q, H, cost, child_count))
     if n != WIDTH or h != HEAD or q != 0 or cost != STEPS or child_count != len(children):
         raise SystemExit(f"unexpected anchor root: {fields[:9]}")
+    if Q != 1 or H != 893:
+        raise SystemExit(f"unexpected frontier endpoint q/head: {(Q, H)}")
     if any(c not in "01" for c in w + W) or len(w) != WIDTH or len(W) != WIDTH:
         raise SystemExit("malformed root tape words")
     start_word = int(w[::-1], 2)
