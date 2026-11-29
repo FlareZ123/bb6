@@ -71,12 +71,26 @@ def main():
     (evidence / "raw39-replay-report.json").write_text(
         json.dumps(transport, indent=2, sort_keys=True) + "\n")
     assert "BB6.Agent11Raw39Closed.parent_bound" in staged_names
-    for f in sorted(staged_objects.glob("*.olean")):
+    # Record the exact object merge used by the later Canonical37 closure
+    # exporter.  This path only accepts byte-identical existing objects;
+    # any namespace collision fails before a receipt can be written.
+    staged_files = sorted(staged_objects.glob("*.olean"))
+    canonical_count = len(list(canonical.glob("*.olean")))
+    for f in staged_files:
         dest = canonical / f.name
         if dest.exists():
             assert raw39.sha(dest) == raw39.sha(f), f.name
         else:
             shutil.copy2(f, dest)
+    (evidence / "object-merge.json").write_text(
+        json.dumps({
+            "canonical_count": canonical_count,
+            "raw39_count": len(staged_files),
+            "merged_count": len(list(canonical.glob("*.olean"))),
+            "kernel_equivalent_duplicates": [],
+            "conflicts": [],
+        }, indent=2, sort_keys=True) + "\\n"
+    )
 
     bridge = raw39.generated_bridge(
         work, transport["staged_root"], staged_names,
