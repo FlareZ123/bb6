@@ -117,59 +117,60 @@ For the following six first words, evaluating this budget and completing the fin
 
 The complete cutoff-plus-search driver is [leading_gap_search.py](leading_gap_search.py); run `python leading_gap_search.py 1 9 11 33 41 43`. Reproduce each short search with triple_resonance_search.py --first-masks MASK --max-length CUTOFF --min-scale 1. For all six rows 2ell>=k+2 and T's slope=7400c<=3T(ell); all remaining longer words are excluded by the gap, not by extrapolating finite evidence. The short-search survivors column counts prefix and scale checks before the final Cantor test. This gives a finite decision procedure for any fixed leading-10 C, with the unbounded high-length sector proved away. It does not handle arbitrary leading-11 first words or give authentic-root closure.
 
-## General high-prefix separation: 31 further unbounded arithmetic exclusions
+## General high-prefix separation and complete fixed-mask roster (2026-11-29)
 
-The leading-10 scalar gap is a special case of a more powerful two-word interval cover. Write A=4^k, H=4^ell, J=4^(2ell-k-2), x=B/H, y=D/J. Under the previous 1% relative error bound and 12A<=c<=17A, the candidate D has leading power J. Thus both x and y have leading 1 and remaining base-four digits in {0,1}. A prefix p with t=4^d gives the closed interval [p/t,(3p+1)/(3t)]. The normalized leading equation is 18A*x²-c*y=0, with perturbation at most 8AE/(81H) when |F-243B²|<=EB and B<=4H/3. Here E=T(ell)/100 from the previous section.
-
-For each pair (p,q) at depth d, the exact lower and upper bounds of 9t²(18A*x²-c*y) are
+Write A=4^k, H=4^ell, J=4^(2ell-k-2), x=B/H, y=D/J. Under the preceding 1% relative error bound and 12A<=c<=17A, the candidate D has leading power J. The normalized leading equation is 18A*x²-c*y=0, with perturbation at most 8AE/(81H) when |F-243B²|<=EB. For each pair (p,q) at depth d with t=4^d, the Cantor cylinders have lower endpoints p/t,q/t and upper endpoints (3p+1)/(3t),(3q+1)/(3t). The cleared bounds on 9t²(18A*x²-c*y) are
 
     lo = 162*A*p² - 3*c*t*(3*q+1)
     hi = 18*A*(3*p+1)² - 9*c*t*q.
 
-If lo>0 or hi<0, the entire rectangle is separated from zero by at least max(lo,-hi)/(9t²). Otherwise split each prefix into its two children. A finite empty frontier certifies a common positive rational gap g/h; every longer second and third word is excluded once 8AEh<81Hg and the two leading exponents accommodate the cover depth. E is positive affine in ell, so the checked cutoff inequality persists under ell→ell+1 when E(ell+1)-E(ell)<=3E(ell). The relative-error inequality persists by the same argument.
+If lo>0 or hi<0, the rectangle is separated; otherwise split both prefixes. A finite empty frontier certifies a positive gap g/h. Exclusion follows when 8AEh<81Hg and both significant exponents accommodate the cover depth.
 
-[BB429PrefixSeparation.lean](BB429PrefixSeparation.lean) is a standalone generic proof checked locally with Lean 4.36.0-rc2 (standard axioms only). The theorems positive_rectangle, negative_rectangle, separated_sound, positive_repr, third_leading_bounds and all_words_no_third prove the arithmetic, the recursive finite cover, normalization including arbitrary zero padding, and its unbounded exclusion consequence. The source-specific substitution of the exact numList, concrete cover roster and the finite short-length search are not yet formally composed.
+- [BB429PrefixSeparation.lean](BB429PrefixSeparation.lean): kernel-checked generic rectangle and arbitrary-length cover soundness.
+- [BB429PrefixSeparationSource.lean](BB429PrefixSeparationSource.lean): exact numList error, propagation of cutoff inequalities, arbitrary padding.
+- [BB429PrefixFrontier.lean](BB429PrefixFrontier.lean): breadth-first frontier checker.
+- [BB429FiniteScan.lean](BB429FiniteScan.lean): generic sound finite prefix/scale/third-word checker, linked to prefix_necessary.
 
-[prefix_gap_search.py](prefix_gap_search.py) combines exact rational prefix separation with the existing lossless low-prefix search. For the following 31 leading-11 masks with odd weighted N and k<=6, all second lengths and positive integer scales are excluded (B=1 mod4). No third hits occurred below the respective cutoff; mask 3 has 14 low-prefix/scale survivors, all fail the final exact Cantor test. Every other row has zero survivors. Reproduce with:
+[fixed_roster.csv](fixed_roster.csv) gives the exact-arithmetic all-length exclusion of **all 64 odd-weight first masks 1..127**, under B=1 mod4 and m>=1. This supersedes the previous 31-mask result and the depth-256 inconclusive mask 56. The latter separates at depth 378, with cutoff ell=394; its finite complement visits 9,686,906 nodes. Total across all masks: 9,981,750 nodes, 14 prefix/scale survivors (all mask 3), zero third-Cantor hits. Even-weight first masks are excluded by the scale parity condition.
 
-    python prefix_gap_search.py 3 6 12 14 24 26 29 31 48 50 53 55 56 58 61 63 96 98 101 103 104 106 109 111 113 115 116 118 121 123 124 126 --max-depth 256
+Reproduce:
 
-| First mask | Cover depth | Cutoff ell |
-|---:|---:|---:|
-|3|60|68|
-|6|2|11|
-|12|2|15|
-|14|5|16|
-|24|9|23|
-|26|2|15|
-|29|4|17|
-|31|4|18|
-|48|9|25|
-|50|2|17|
-|53|2|17|
-|55|6|21|
-|58|4|19|
-|61|32|48|
-|63|10|26|
-|96|9|27|
-|98|2|21|
-|101|2|19|
-|103|2|19|
-|104|2|19|
-|106|2|19|
-|109|2|21|
-|111|9|26|
-|113|37|55|
-|115|5|22|
-|116|4|21|
-|118|49|67|
-|121|11|28|
-|123|5|22|
-|124|4|21|
-|126|68|85|
+    python verify_fixed_roster.py
+    python verify_fixed_roster.py --lean > /tmp/EvalMasks.lean
+    LEAN_PATH=. lean /tmp/EvalMasks.lean
 
-Mask 56 remains inconclusive at depth 256 (9893 rectangles examined), so no claim is made for its unrestricted lengths. These are exact-arithmetic/paper corollaries of the generic theorem and finite search, not a complete source-checked #429 decision. The gap cover concerns a third prepared resonance, and the authentic blank-root orbit still needs a closed invariant.
+The latter requires compiled Lean dependencies. All 64 finite checker evaluations independently returned true locally. This is computational evidence with a kernel-proved checker; not every large concrete evaluation is kernel-reduced. A direct kernel decide for mask 1 succeeded; the larger concrete reductions tested were impractical. High certificates are exact rational arithmetic; use the generic soundness theorem to turn individual reduced certificates into Lean corollaries. The complete roster is not an unconditional raw-machine nonhalting certificate.
+
+## Uniform first-prefix families (kernel checked)
+
+[BB429PrefixRange.lean](BB429PrefixRange.lean) generalizes the rectangle checker to all c/A in an interval. If the first normalized prefix is p at depth f, T=4^f, then c/A lies in [12p/T,(12p+4)/T], including the additive 1 in c=1+12C. One accepted range certificate separates every first-word continuation, at every first-word length. [BB429RangeCutoff.lean](BB429RangeCutoff.lean) proves
+
+    E(c,N,Q,2k+b) <= (22000+1300b)*A².
+
+Thus one b suffices for every k whenever b>=max(n,2), the relative-error bound 100(22000+1300b)<=243*4^b holds, and 8(22000+1300b)*T*h<81*4^b*g. This excludes the third equation for B>=4^(2k+b), including every larger B by the propagated cutoff.
+
+[BB429RangeRoster.lean](BB429RangeRoster.lean) contains 21 pairwise-disjoint prefix families, covering 827/1024 depth-ten continuations (counting ten digits after the leading one). The roster theorem rangeRoster_valid is kernel-reduced and axiom-free. The actual physical scale equation forces B>=4^(2k+b) when m>=4^b*A, so [BB429RangeReturn.lean](BB429RangeReturn.lean) gives actual_double_range_return: under the exact double-resonance trace hypotheses and a matching roster prefix with this scale ratio, a positive section return occurs within 8m+28 accelerator steps. There is no third-equation hypothesis left. Offsets b are 7..17. This is an infinite family of source-level conditional return theorems, not an invariant of the whole blank-origin orbit.
+
+The preceding source wrapper actual_double_large_return passed full original-source CI [46281819886](https://github.com/FlareZ123/bb6/actions/runs/46281819886). All newly added generic and range modules compiled against the original dependency chain in [46285312588](https://github.com/FlareZ123/bb6/actions/runs/46285312588), including actual_double_range_return with only propext, Classical.choice, Quot.sound. That run's exit failure was a grep expecting the words "depends on axioms" for the axiom-free roster theorem. The workflow check has been repaired.
+
+## Sharper quadratic for comparable scales (new proof + exploratory certificates)
+
+[BB429CorrectedQuadratic.lean](BB429CorrectedQuadratic.lean) proves that, when B>=c, the main numerator should retain the substantial correction -27c²B:
+
+    correctedMain = 243 B² - 27 c² B
+    E' = 81 + 24Q + c*(277+16N+74ell)
+    |F-correctedMain| <= E' B
+    E' <= (3500k+1300ell+8800)*A.
+
+For ell=2k+b, H=A²R, R=4^b, c/A=z, the normalized equation becomes G=18x²-2z²x/R-z*y. The residual perturbation is at most 8E'/(81H), tending to zero with k for fixed b. For b>=3 and z<=17 the function is increasing in x>=1 and decreasing in z,y. For z in [L/T,U/T], the exact interval endpoints times 9t²T²R are
+
+    lo = 162T²R p² - 18U² t p - 3UTR t(3q+1)
+    hi = 18T²R(3p+1)² - 6L² t(3p+1) - 9LTR t q.
+
+The candidate leading exponent J remains valid for sufficiently large k: the corrected main is at least (1-289/(9R))*243B², hence for R>=64 and 100E'<=243H the numerator lies between 0.4*243B² and 1.01*243B². With 12A<=c<=17A and H<=B<=4H/3, this implies J/3<D<4J. The Cantor gap then forces J<=D<=4J/3. This reasoning and the corrected interval checker are currently paper arithmetic, not yet a complete Lean composition; the E' theorem itself is checked.
+
+[corrected_range_search.py](corrected_range_search.py) reproduces exploratory rational covers at first-prefix depth <=10 and rectangle depth <=12. Counts of separated first-prefix families and covered depth-ten cylinders: b=3: 73/308; b=4: 40/403; b=5: 32/646; b=6: 22/723; b=7: 25/763; b=8: 27/766 (family count / covered count). These cover positive gaps of the corrected leading equation; the source exclusion still requires explicit error thresholds. A uniform three-variable search with completely unrestricted first prefixes did not finish at depth 16, leaving 30,576 rectangles; this finite result neither proves an intersection nor excludes the possibility of a deeper finite cover.
 
 ## Next
 
-Connect the kernel-checked high-prefix checker to numList, prove the explicit cutoff and certify the finite remainder; then investigate persistent overlapping cylinders (especially mask 56) and source-root re-entry. The authentic root must still be shown to re-enter a closed family. Preserve this work as an intermediate result rather than promote it to a resolved holdout.
+Formalize the corrected sign rectangle checker and finite per-range k thresholds to exploit comparable scales, rather than extending isolated mask scans. Develop exact section re-entry and a genuine blank-origin invariant: the source return theorem does not prove a reachable first word belongs to the roster or that the next section remains in any closed family. Prepared-state halts exist, so unconditional closure of all sections is impossible. Keep this intermediate, with no claimed holdout retirement or BB(6) bound.
