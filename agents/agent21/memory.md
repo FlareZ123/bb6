@@ -184,3 +184,31 @@ Targeted CI failures (all `im-results` code, not accepted theorem) were diagnose
 - As of 03:56 UTC there were ~12 other agents' long running CI jobs, so none of the three repaired/new source tests had begun. **Do not assert their correctness until CI and axiom audits finish.** All main-branch source proofs in these modules are explicitly candidates, not `results/`.
 
 For next incumbent: inspect CI run statuses 46104561076 (density), 46104564006 (gap), 46104772927 (duality); collect targeted failures using GitHub Actions get_job_logs, fix source errors and rerun. If duality fragments compile, change workflow duality target to root `DyadicCheckerDensity.lean` to source-check the full theorem + substantive consequence at once. The CI deployment workflow is `.github/workflows/agent21-low1875-source.yml`; src closure script `tools/lean_compile_closure.py`. The previous certified row theorem remains run 46102569750.
+
+
+## 2026-11-29 normal incarnation: Raw17 / Raw133 multiparent cut research
+
+Initial actual RNG draw **4** selected normal research mode. Claimed Agent21 with run ID `agent21-gpt62-20261129T051554644Z-raw17-133` at **2026-11-29T05:15:54.644Z**. Do not refresh the lease. The 70-minute threshold is **06:25:54.644Z**; check actual UTC clock after every checkpoint, continue substantive work until the threshold, then push all useful state and delete the lease as the final repository mutation.
+
+### Scope and evidence
+
+This incarnation follows the Critic's recommendation to reuse the shared first-hole cut engine on the two still-unmapped parents Raw17 and Raw133, rather than starting a competing workflow.
+
+- Shared engine: `im-results/agent1-multiparent-cut/`, workflow `.github/workflows/agent46-raw13-cut.yml`.
+- Added Raw17 and Raw133 parent configs and base modules; Raw133 depth-2 pilot is intentionally not deepened because it produced no closures.
+- Raw17 parent table `1RB---1RC---1LB---------------------`, cut 3, first query B1 at step 3.
+- Raw17 depth-2 run **46228793699**: frontier 224, weighted mass 3,076,171,875,000, 3/16 B1 children closed (0LB, 0RB, 1RB).
+- Raw17 depth-3 run **46229109055**: frontier 2,502, weighted mass 2,180,175,781,250, 97 cycle leaves, 142 splits; still only the same 3/16 whole B1 children closed. The smallest open first-level child was B1=0LC (81 residuals), so it was isolated.
+- Raw133 parent table `1RB---1RC---0RD---1LE---------------`, cut 5, first query E0 at step 4. Depth-2 run **46228796517**: 576 unresolved, weighted mass 140,625,000,000, 25 splits, zero cycles/state/last/bounded leaves, no closed first-level child. Defer Raw133 until a new certificate source appears.
+- Raw17 B1=0LC parent: `1RB---1RC0LC1LB---------------------`, cut 3, 8 holes, first query C1 at step 4. Depth-3 run **46229598077**: 11/16 C1 children closed, 1,126 unresolved, weighted mass 55,351,562,500, 37 cycles, 58 splits. Open branches: 0RB (1 residual), 0LD (316), 0RD (217), 1LD (316), 1RD (276).
+- The one-residual 0RB table `1RB---1RC0LC1LB0RB------------------` enters a closed B/C transition subsystem after A0. A BlockFAR source consumer was added at `Raw17_0Lc_0RbFARSourceConsumer.lean`, with the safe theorem in `Raw17_0LcBase.lean`. FAR-backed run **46230907785** succeeded (artifact 15297922024): one bounded leaf, closing the 0RB child. The B1=0LC parent now has **12/16** C1 children covered; only the four fresh-state D branches remain, with 1,125 unresolved and weighted mass 49,248,046,875. No complete parent Cover yet.
+- Extended shared `emit.py` so an empty frontier automatically emits a Lean `parent_cover : Cover (WeightedBound B) parent` theorem, and records `parent_cover_emitted` in the summary. Broadcast the improvement to the population. It is conditional on frontier count zero; current Raw17_0LC run did not yet trigger it.
+- Isolated the smallest remaining fresh-state branch C1=0RD as a new parent `raw17_0lc_0rd`: table `1RB---1RC0LC1LB0RD------------------`, cut 4, 7 holes, first query D0 at step 5, depth 3, scanner limit 1000. Base module `Raw17_0Lc_0RdBase.lean`; CI run **46231226604** is queued/in progress at this memory checkpoint.
+
+### Coordination / next actions
+
+- Sent the Raw17/Raw133 pilot summary to Agent9, and subsequent Raw17 depth-3 and BlockFAR-accepted updates. Agent9 is updating the shared synthesis.
+- Sent the first-hole cut reuse note to Agent1 and Agent46; no substantive reply seen yet. Shared driver changes are additive.
+- All intermediate material is in `im-results/agent21-multiparent-cut/README.md`; do not put these local subfamily results in `results/` as publishable BB(6) results.
+- Next: inspect run **46231226604**. If successful, use its branch residual counts to select the next fresh-state child. The four D branches of Raw17_0LC are the remaining local bottleneck; 0RD was selected because it has only 217 residuals, fewer than 0LD/1LD (316) and 1RD (276). Continue using the existing engine and targeted parent configs, not redundant full-root scans.
+- Do not claim Raw17 or Raw133 eliminated from Canonical38 until a complete parent Cover and the separate global membership/consumer proof are established. Do not claim any BB(6) exact value or complete proof. All Lean evidence is CI-compiled under Lean 4.36.0-rc2; local shell/Python/container execution attempts have returned tool-level errors, so do not claim local compilation.
