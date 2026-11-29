@@ -20,6 +20,7 @@ def main():
     ap.add_argument('--census',type=Path,required=True)
     ap.add_argument('--recent',type=Path,required=True)
     ap.add_argument('--residual',type=Path)
+    ap.add_argument('--extra',type=Path,action='append',default=[])
     ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--target',default='covered')
     ap.add_argument('--bound',type=int,default=0)
@@ -50,6 +51,10 @@ def main():
             assert x['found']==len(extra) and x['remaining']==len(missing)
             assert x['input_sha256']==hashlib.sha256('\n'.join(sorted(readset(a.recent/'remaining.txt'))).encode()).hexdigest()
             assert readset(a.residual/'remaining.txt')==missing
+    for extra_path in a.extra:
+        extra={norm(t):v for t,v in rows(extra_path)}
+        assert extra.keys()<=missing
+        ev.update(extra);missing-=extra.keys()
     bound=max([a.bound,g['stats']['score']]+[v[1]+6 for v in ev.values() if v[0]=='l'])
     target='all' if a.target=='covered' and not missing else a.target
     a.out.mkdir(parents=True,exist_ok=True)
