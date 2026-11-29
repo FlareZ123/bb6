@@ -88,7 +88,7 @@ for j in range(0,len(names),12):
 def combine(ids):
     if len(ids)==1:return f'checked{ids[0]:04d}'
     j=len(ids)//2
-    return f'Bool.and_eq_true.mpr ⟨{combine(ids[:j])},{combine(ids[j:])}⟩'
-proof='theorem rows_checked : checkRows table cert = true := by\n  change rowsIndexTree.all '+str(width)+' (rowCheck table cert) = true\n  exact '+combine(list(range(len(names))))+'\n'
+    return f'andTrue ⟨{combine(ids[:j])},{combine(ids[j:])}⟩'
+proof='theorem andTrue {a b : Bool} (h : a = true ∧ b = true) : (a && b) = true := by simp [h.1,h.2]\ntheorem rows_checked : checkRows table cert = true := by\n  change rowsIndexTree.all '+str(width)+' (rowCheck table cert) = true\n  exact '+combine(list(range(len(names))))+'\n'
 proof+='theorem checked : check table cert = true := by simp only [check,start_checked,rows_checked,Bool.and_self]\n#print axioms checked\n'
 write('Checked',proof,['Data']+checkmods);print('rows',len(rows),'shards',len(names),'modules',len(modules))
