@@ -37,8 +37,8 @@ echo '8541613dfcd228fed738f28def38ba759ec7e9002f6b7f741b74a9592f86a4c3  '"$WORK"
 echo '3b96983829a6da14cbdfd0db93216031d9891227b81467a84f742b3124cc7c3b  '"$WORK"'/route-block-lean.tar.xz' | sha256sum -c
 tar -xJf "$WORK/route-proof.tar.xz" -C "$WORK"
 tar -xJf "$WORK/route-block-lean.tar.xz" -C "$WORK"
-base64 -d "$B/Boundary.lean.xz.b64" | xz -d > "$WORK/Boundary.lean"
-echo '0d9f160644d919adf7239b49857fa6cd62ee6cdecadfe0a75ec312a612194883  '"$WORK"'/Boundary.lean' | sha256sum -c
+cp "$B/Boundary.lean" "$WORK/Boundary.lean"
+echo '0d9f160644d919adf7239b49857fa6cd62ee6cdecfe0a75ec312a612194883  '"$WORK"'/Boundary.lean' | sha256sum -c
 cp "$P/Generic.lean" "$P/BoundaryPadding.lean" "$ROUTE/EQ1TerminalBlank.lean" "$ROUTE/RouteMembership.lean" "$WORK/"
 cp "$HERE/HaltCylinders.lean" "$HERE/PeriodicObstruction.lean" "$HERE/SourceDensity.lean" "$HERE/DRouteDensity.lean" "$WORK/"
 
@@ -91,8 +91,8 @@ test -s "$WORK/GenerateRoot.lean"
 test -s "$WORK/RootNfaBounds.lean"
 
 lean -o RegularInvariantBound.olean RegularInvariantBound.lean | tee -a axioms.log
-lean -o UnboundedRegular.olean UnboundedRegular.lean | tee -a axioms.log
 lean -o NfaInvariantBound.olean NfaInvariantBound.lean | tee -a axioms.log
+lean -o UnboundedRegular.olean UnboundedRegular.lean | tee -a axioms.log
 lean -o NfaUnbounded.olean NfaUnbounded.lean | tee -a axioms.log
 # GenerateRoot writes the four finite, kernel-checkable witness modules.
 lean GenerateRoot.lean | tee -a axioms.log
