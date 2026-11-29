@@ -17,9 +17,9 @@ on:
         default: '9'
         required: true
       child_code:
-        description: C1 action (D6 0,2,15,16,17,18,19; D9 16,17,18,19)
+        description: C1 action (D6 0,2,4,6,9,15,16,17,18,19; D9 16,17,18,19)
         type: choice
-        options: ['0', '2', '15', '16', '17', '18', '19']
+        options: ['0', '2', '4', '6', '9', '15', '16', '17', '18', '19']
         default: '17'
         required: true
       diagnostic_only:
@@ -105,7 +105,7 @@ jobs:
         if: ${{ inputs.d0_code == '6' }}
         run: |
           set -euo pipefail
-          case "$CODE" in 0|2|15|16|17|18|19) ;; *) exit 2;; esac
+          case "$CODE" in 0|2|4|6|9|15|16|17|18|19) ;; *) exit 2;; esac
           work="$(realpath .tmp/a6-d9rest)"
           pipe="$work/pipeline"
           root="$work/d6c$CODE"
