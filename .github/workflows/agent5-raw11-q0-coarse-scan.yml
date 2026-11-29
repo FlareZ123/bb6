@@ -1107,7 +1107,8 @@ jobs:
           }
           pathlib.Path('/tmp/coarse-recovery/recovery-status.json').write_text(json.dumps(status, indent=2) + '\n')
           print(json.dumps(status, indent=2))
-          if rc not in (0, 124) or forbidden or (rc == 0 and missing):
+          # Keep partial artifacts for resume, but never mark an incomplete root batch green.
+          if rc not in (0, 124) or forbidden or missing:
               sys.exit(1)
           PY
       - uses: actions/upload-artifact@v4
@@ -1233,7 +1234,8 @@ jobs:
           }
           pathlib.Path('/tmp/coarse-recovery/recovery-status.json').write_text(json.dumps(status, indent=2) + '\n')
           print(json.dumps(status, indent=2))
-          if rc not in (0, 124) or forbidden or (rc == 0 and missing):
+          # Keep partial artifacts for resume, but never mark an incomplete root batch green.
+          if rc not in (0, 124) or forbidden or missing:
               sys.exit(1)
           PY
       - uses: actions/upload-artifact@v4
