@@ -141,3 +141,48 @@ for `b≥2` puts the canonical source input directly into the E-triple first-ret
 The A/B/unary/low-E source closure compiled successfully in pinned Lean 4.36.0-rc2 CI [45125434133](https://github.com/FlareZ123/bb6/actions/runs/45125434133); the strengthened E-triple no-F theorem compiled in the exact-source E-triple audit [45125832960](https://github.com/FlareZ123/bb6/actions/runs/45125832960). The E-exception theorem compiled cleanly in [45125992109](https://github.com/FlareZ123/bb6/actions/runs/45125992109); that overall run failed only at the new Root13 canonicality proof. Run [45130375240](https://github.com/FlareZ123/bb6/actions/runs/45130375240) compiled `Root13Section` and its authentic source lift cleanly (no `sorryAx`). The namespace correction in `Root13TwoReturn` was then verified by the successful full-composition run [45131667374](https://github.com/FlareZ123/bb6/actions/runs/45131667374), which also enforces the workflow's forbidden-axiom gate.
 
 This is a complete first-return *coverage map* for the canonical DRegular language plus its one E-exception packet. It is not a proof that the blank root never halts, nor a BB(6) upper bound. The finite cylinder screen above has not been extended.
+
+
+## 2026-11-29 update: source-verified macro-13 divergence
+
+The previously prepared `Root13Divergence.lean` has now passed the existing
+`agent2-d-eighth-root.yml` CI workflow in run
+[46244627050](https://github.com/FlareZ123/bb6/actions/runs/46244627050).
+The checked transitive axiom profile is
+`[propext, Classical.choice, Quot.sound]`; the log contains neither
+`sorryAx` nor `native_decide`.
+
+This verifies the local six-state source trajectory through the first 13
+external-cylinder macro checkpoints and the theorem
+`root_not_in_external_residual_cylinder`. In particular, the root reaches
+the same packet suffix as external checkpoint 13, but its parameter differs
+by (8^{13}p) with (p\equiv1\pmod3), whereas the residual cylinder's
+parameter increment has an additional factor (3^{95}). This excludes the
+root from that residual family at that checkpoint; it is not an all-time
+nonreachability theorem.
+
+The same source chain's already accepted sixth re-entry returns to regular
+suffix `(01)^3 11`, which is also the suffix at external checkpoint 2.
+An additional Lean extension has been committed to
+`Root13Divergence.lean` and is queued in run
+[46246394637](https://github.com/FlareZ123/bb6/actions/runs/46246394637).
+It derives (t_6\equiv77\pmod{81}), hence the root re-entry parameter is
+(0\pmod3), while every lift in the external checkpoint-2 residual
+cylinder is (2\pmod3). Treat this second exclusion as **pending CI**
+until that run completes.
+
+A separate exact-BigInt screen compared all 70,802 DRegular states in the
+source-accepted blank-root prefix through episode 18 against every one of the
+108 external checkpoint suffixes and the full parameter condition
+(a=C_j+3^{108-j}8^j k). It found no exact cylinder hit. Only regular suffixes
+at external checkpoint indices (j=0,1,2,3,4,7,8,9,10) occurred on the
+root's regular path; no regular root state matched a later external suffix.
+This is a reproducible finite model screen, not yet a Lean proof of the scan.
+It narrows the remaining search: any later hit of the external cylinder must
+occur during an exceptional packet path rather than at a DRegular regular
+section.
+
+Episode 19 and later root continuations remain unaccepted by original-source
+CI. The queued episode-19 continuation was cancelled after the Critic's
+direction to prioritize the root/cylinder bridge. The global blank-root
+reachability question remains open.
