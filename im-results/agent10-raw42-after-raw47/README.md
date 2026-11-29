@@ -89,8 +89,10 @@ conditional and final theorems. This path bypasses reconstruction of Raw39 and
 Raw112 and bypasses Raw47 checkpoint replay. The original checkpoint/replay
 path remains available as a fallback.
 
-**Validation status:** implemented, but the direct-import path has not yet
-been exercised end-to-end. Run 46209244730 was dispatched before this
+**Validation status:** Python syntax/import smoke and a fixture-based
+packaging test passed in [run 46214606973](https://github.com/FlareZ123/bb6/actions/runs/46214606973).
+The direct-import path has not yet been exercised end-to-end: no successful
+producer run has emitted this artifact. Run 46209244730 was dispatched before this
 export change and cannot produce the new closure artifact; it remains the
 single selected Raw47 consumer. Do not dispatch a duplicate Raw47 consumer
 merely to test packaging. The first subsequent successful raw47_full run will attempt to produce the
