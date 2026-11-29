@@ -120,5 +120,25 @@ not establish any infinite run.
 
 1. Run the current `raw140-three-hole-all` source gate and fix any Lean elaboration or dependency-resolution failures.
 2. Close the ten ordinary double-ones ER frontiers. The suffixes are exactly `215`, `42`, and `2222`; avoid restarting the already-closed low-route derivation.
-3. Investigate the normalized BL 6-bank frontier against the `prep31/prep32/prep315/prep325` suffix transducer in `Raw14042CounterLocal`. For the exceptional post-frontier with `j=0,1,2` and `k=7`, the block simulator finds an exact right suffix `332` after 70 block exits (194 primitive steps), so the existing `prep32` theorem applies at that sample point. The corresponding left outputs are `2 6^8 5 3^3 5^4` for `j=0`, and `2 6^8 7 3^(6j-1) 1 3^(3j+3) 5^4` for `j=1,2`. This 70-step parameterized bridge is not yet Lean-generated or proved. Ordinary low-frontier simulations also encounter prep-shaped prefixes, but with extra right suffix, so they are not direct inputs to the exact prep lemmas. Treat all of these observations as empirical, not as a proof of a cycle.
+3. Investigate the normalized BL 6-bank frontier against the `prep31/prep32/prep315/prep325` suffix transducer in `Raw14042CounterLocal`. For the exceptional post-frontier with `j=0,1,2` and `k=7`, the block simulator finds an exact right suffix `332` after 70 block exits (194 primitive steps), so the existing `prep32` theorem applies at that sample point. The corresponding left outputs are `2 6^8 5 3^3 5^4` for `j=0`, and `2 6^8 7 3^(6j-1) 1 3^(3j+3) 5^4` for `j=1,2`. This 70-step parameterized bridge is not yet Lean-generated or proved.
+
+For `j=1,2`, continuing the same simulation from the exceptional post-frontier
+finds the exact prep-state sequence
+`prep32 -> prep315 -> prep325 -> prep3242 -> prep35221 -> prep31 -> prep32`.
+The first occurrences are at block exits
+`70, 174, 278, 400, 534, 683, 843` (primitive costs
+`194, 486, 778, 1116, 1490, 1903, 2349`). The left 6-run grows by one at
+successive prep states while the leading 3-run is consumed; after the
+`prep35221 -> prep31` transition, an additional `2 6^2` marker appears.
+This looks like a finite-state counter transducer, but the bridges between
+prep inputs have not been Lean-proved.
+
+The existing `Raw14042CounterLocal` prep lemmas map these exact inputs to
+the next BL suffixes:
+`prep31 -> 2232`, `prep32 -> 22315`, `prep315 -> 22325`,
+`prep325 -> 223242`, `prep3242 -> 2235221`, and
+`prep35221 -> 2232231`. The formal target is to prove the six intervening
+BL-to-prep bridges with symbolic left/right frames, then identify whether the
+resulting counter invariant reaches the existing `twoPump` / `boundaryOne`
+lemmas. Ordinary low-frontier simulations also encounter prep-shaped prefixes, but with extra right suffix, so they are not direct inputs to the exact prep lemmas. Treat all of these observations as empirical, not as a proof of a cycle.
 4. Keep the finite-frontier theorem separate from any claim of nonhalting. A genuine BB(6) upper bound still requires closing every reachable frontier and all other machine families.
