@@ -25,7 +25,11 @@ on:
         type: string
         default: '0'
       d100_matrix_run:
-        description: 'Optional successful 20-child D100 matrix to join at target all'
+        description: 'D100 matrix run supplying accepted child artifacts for target all'
+        type: string
+        default: ''
+      d100_repair_runs:
+        description: 'Space-separated additional accepted child run IDs for an incomplete matrix'
         type: string
         default: ''
       d112_prepare_run:
@@ -447,6 +451,17 @@ jobs:
           run-id: ${{ inputs.d100_matrix_run }}
           github-token: ${{ github.token }}
           path: /tmp/d100-matrix
+      - name: Collect repaired child artifacts for the exact matrix join
+        if: inputs.d100_repair_runs != '' && matrix.target == 'all'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPAIR_RUNS: ${{ inputs.d100_repair_runs }}
+        run: |
+          set -euo pipefail
+          for r in $REPAIR_RUNS; do
+            [[ "$r" =~ ^[0-9]+$ ]]
+            gh run download "$r" --pattern 'raw36-d100-checked-*' --dir "/tmp/d100-matrix/repair-$r"
+          done
       - name: Install exact Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -553,6 +568,10 @@ jobs:
             --provenance-input /tmp/d100-source/source-revision.txt \
             --provenance-input /tmp/d100-source/d100-generation.json \
             "${reuse[@]}" "/tmp/d100-source/$root.lean" 2>&1 | tee /tmp/d100-audit.log
+          # A reused root emits no #print axioms during compilation; audit
+          # the imported theorem unconditionally in a fresh tiny module.
+          printf 'import %s\n#print axioms %s\n' "$root" "$theorem" > /tmp/D100ImportedAudit.lean
+          LEAN_PATH=/tmp/d100-checked lean /tmp/D100ImportedAudit.lean | tee -a /tmp/d100-audit.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/d100-audit.log "$theorem"
           cp /tmp/d100-audit.log /tmp/d100-checked/audit.log
       - uses: actions/upload-artifact@v4
