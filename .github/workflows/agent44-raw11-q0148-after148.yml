@@ -8,7 +8,7 @@ on:
         required: true
         default: q0148
         type: choice
-        options: [q0148, extra29, extra66, q0148-after-extra66, extra61-69-after-extra66]
+        options: [q0148, extra29, extra66, q0148-after-extra66, extra55-61-68-69-77-79-after-extra66]
       raw11_148_run:
         description: Successful exact Raw11 150-to-148 integration run ID
         required: true
@@ -27,22 +27,27 @@ on:
         default: ''
         type: string
       extra29_run:
-        description: Successful Extra29 parent Cover run ID (extra29, extra66, q0148-after-extra66, or extra61-69-after-extra66 target)
+        description: Successful Extra29 parent Cover run ID (extra29, extra66, q0148-after-extra66, or extra55-61-68-69-77-79-after-extra66 target)
         required: false
         default: ''
         type: string
       extra29_consumer_run:
-        description: Successful Extra29 148-to-147 consumer run ID (extra66, q0148-after-extra66, or extra61-69-after-extra66 target)
+        description: Successful Extra29 148-to-147 consumer run ID (extra66, q0148-after-extra66, or extra55-61-68-69-77-79-after-extra66 target)
         required: false
         default: ''
         type: string
       extra66_run:
-        description: Successful Extra66 parent Cover run ID (extra66, q0148-after-extra66, or extra61-69-after-extra66 target)
+        description: Successful Extra66 parent Cover run ID (extra66, q0148-after-extra66, or extra55-61-68-69-77-79-after-extra66 target)
         required: false
         default: ''
         type: string
       extra61_69_run:
         description: Successful selected-root-accepted Extra61 and Extra69 parent Cover run ID
+        required: false
+        default: ''
+        type: string
+      extra55_68_77_79_run:
+        description: Successful selected-root-accepted Extra55, Extra68, Extra77 and Extra79 parent Cover run ID
         required: false
         default: ''
         type: string
@@ -66,6 +71,7 @@ jobs:
           EXTRA29_CONSUMER_RUN: ${{ inputs.extra29_consumer_run }}
           EXTRA66_RUN: ${{ inputs.extra66_run }}
           EXTRA61_69_RUN: ${{ inputs.extra61_69_run }}
+          EXTRA55_68_77_79_RUN: ${{ inputs.extra55_68_77_79_run }}
         run: |
           set -euo pipefail
           case "$TARGET" in
@@ -78,11 +84,12 @@ jobs:
               test -n "$EXTRA29_CONSUMER_RUN"
               test -n "$EXTRA66_RUN"
               ;;
-            extra61-69-after-extra66)
+            extra55-61-68-69-77-79-after-extra66)
               test -n "$EXTRA29_RUN"
               test -n "$EXTRA29_CONSUMER_RUN"
               test -n "$EXTRA66_RUN"
               test -n "$EXTRA61_69_RUN"
+              test -n "$EXTRA55_68_77_79_RUN"
               ;;
             *) echo "unsupported target: $TARGET" >&2; exit 2 ;;
           esac
@@ -115,7 +122,7 @@ jobs:
           path: /tmp/q0148
 
       - name: Download accepted Extra29 complete parent
-        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra61-69-after-extra66'
+        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -125,7 +132,7 @@ jobs:
           path: /tmp/extra29
 
       - name: Download accepted Extra29 148-to-147 consumer
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra61-69-after-extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -135,7 +142,7 @@ jobs:
           path: /tmp/extra29-consumer
 
       - name: Download accepted Extra66 complete parent
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra61-69-after-extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -145,7 +152,7 @@ jobs:
           path: /tmp/extra66
 
       - name: Download accepted Extra61 complete parent
-        if: inputs.target == 'extra61-69-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -155,7 +162,7 @@ jobs:
           path: /tmp/extra61
 
       - name: Download accepted Extra69 complete parent
-        if: inputs.target == 'extra61-69-after-extra66'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -163,6 +170,46 @@ jobs:
           run-id: ${{ inputs.extra61_69_run }}
           name: raw11-extra-parent-69
           path: /tmp/extra69
+
+      - name: Download accepted Extra55 complete parent
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: ${{ inputs.extra55_68_77_79_run }}
+          name: raw11-extra-parent-55
+          path: /tmp/extra55
+
+      - name: Download accepted Extra68 complete parent
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: ${{ inputs.extra55_68_77_79_run }}
+          name: raw11-extra-parent-68
+          path: /tmp/extra68
+
+      - name: Download accepted Extra77 complete parent
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: ${{ inputs.extra55_68_77_79_run }}
+          name: raw11-extra-parent-77
+          path: /tmp/extra77
+
+      - name: Download accepted Extra79 complete parent
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: ${{ inputs.extra55_68_77_79_run }}
+          name: raw11-extra-parent-79
+          path: /tmp/extra79
 
       - uses: actions/download-artifact@v4
         with:
@@ -246,7 +293,7 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
-          mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra61 /tmp/extra69
+          mkdir -p /tmp/deps /tmp/build /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79
           for id in 15144626755 15159003899 15161045625 15159257293 15154832729 15154568902 15154569169 15154663882 15158958272 15017647753 15014940132 15166284252 15163134847 15161467291 15162658933 15162722191; do
             mkdir -p "/tmp/deps/$id"
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
@@ -265,9 +312,13 @@ jobs:
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
             test -n "$(find /tmp/extra66 -name Agent5Raw11Extra66.olean -print -quit)"
           fi
-          if [ "$TARGET" = extra61-69-after-extra66 ]; then
+          if [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ]; then
             test -n "$(find /tmp/extra61 -name Agent5Raw11Extra61.olean -print -quit)"
             test -n "$(find /tmp/extra69 -name Agent5Raw11Extra69.olean -print -quit)"
+            test -n "$(find /tmp/extra55 -name Agent5Raw11Extra55.olean -print -quit)"
+            test -n "$(find /tmp/extra68 -name Agent5Raw11Extra68.olean -print -quit)"
+            test -n "$(find /tmp/extra77 -name Agent5Raw11Extra77.olean -print -quit)"
+            test -n "$(find /tmp/extra79 -name Agent5Raw11Extra79.olean -print -quit)"
           fi
 
       - name: Kernel-check exact 148-to-147 successor
@@ -285,7 +336,7 @@ jobs:
             esac
           done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
             /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
-            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra61 /tmp/extra69 -type f -name '*.olean' | sort)
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 -type f -name '*.olean' | sort)
           export LEAN_PATH
 
           if [ "$TARGET" = extra29 ]; then
@@ -296,7 +347,7 @@ jobs:
             src=im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
             out=/tmp/build/Raw11Extra66AfterExtra29.olean
             theorem_prefix=BB6.Agent44Raw11Extra66AfterExtra29
-          elif [ "$TARGET" = extra61-69-after-extra66 ]; then
+          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ]; then
             extra_src=im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
             lean -j1 -o /tmp/build/Raw11Extra66AfterExtra29.olean "$extra_src" | tee /tmp/build/extra66-consumer.log
             if grep -Eq 'sorryAx|native_decide' /tmp/build/extra66-consumer.log; then exit 1; fi
@@ -329,11 +380,11 @@ jobs:
             for theorem in parent_cover raw11_cover_from_146; do
               grep -F "'$theorem_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/consumer.log
             done
-          elif [ "$TARGET" = extra61-69-after-extra66 ]; then
-            for theorem in literal_code_61 literal_code_69 parent61_matches_source parent69_matches_source member61_in_146 member69_in_146 remaining_census parent61_cover parent69_cover raw11_cover_from_144; do
+          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ]; then
+            for theorem in literal_code_55 literal_code_61 literal_code_68 literal_code_69 literal_code_77 literal_code_79 parent55_matches_source parent61_matches_source parent68_matches_source parent69_matches_source parent77_matches_source parent79_matches_source member55_in_146 member61_in_146 member68_in_146 member69_in_146 member77_in_146 member79_in_146 remaining_census parent55_cover parent61_cover parent68_cover parent69_cover parent77_cover parent79_cover raw11_cover_from_140; do
               grep -F "'$theorem_prefix.$theorem' depends on axioms:" /tmp/build/consumer.log
             done
-            for theorem in parent61_cover parent69_cover raw11_cover_from_144; do
+            for theorem in parent55_cover parent61_cover parent68_cover parent69_cover parent77_cover parent79_cover raw11_cover_from_140; do
               grep -F "'$theorem_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/consumer.log
             done
           else
@@ -385,7 +436,7 @@ jobs:
           lean --version > /tmp/build/toolchain.txt
 
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra61-69-after-extra66'
+        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra55-61-68-69-77-79-after-extra66'
         with:
           name: agent44-raw11-exact-299-to-147-${{ inputs.target }}
           path: |
@@ -396,9 +447,9 @@ jobs:
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.target == 'extra61-69-after-extra66'
+        if: always() && inputs.target == 'extra55-61-68-69-77-79-after-extra66'
         with:
-          name: agent44-raw11-exact-299-to-144-extra61-69-after-extra66
+          name: agent44-raw11-exact-299-to-140-extra55-61-68-69-77-79-after-extra66
           path: |
             /tmp/build
             im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean
