@@ -54,6 +54,25 @@ on:
         description: "Maximum visited nodes for the bounded F412 F1 tree search"
         type: number
         default: 6000
+  workflow_call:
+    inputs:
+      root:
+        type: string
+        required: true
+      theorem_suffix:
+        type: string
+        required: true
+      minimum_theorems:
+        type: number
+        required: true
+      preparation_profile:
+        type: string
+        required: false
+        default: "none"
+      preserve_compiled:
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   actions: read
