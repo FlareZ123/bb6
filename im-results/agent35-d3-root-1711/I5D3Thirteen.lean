@@ -1,5 +1,5 @@
 import I5D3Twelve
-import I5D3E7Escape
+import DAllQK208
 import Lean.Elab.Tactic.Omega
 
 set_option maxRecDepth 180000
@@ -17,7 +17,6 @@ open BB6.Agent31PacketRank
 open BB6.Agent35I5Continuation
 open BB6.Agent35I5Eleven
 open BB6.Agent35I5Twelve
-open BB6.Agent35I5E7Escape
 
 /-- The next exact regular stretch from the corrected twelfth A re-entry. -/
 def raw13 : Option DRegular.L :=
@@ -28,87 +27,29 @@ def t13 : Nat :=
 
 def e13 : DRegular.L := ⟨9*t13+7,7,1⟩
 
-/-- Exact source-model checkpoint and the residue needed by the EEE source
-    contract. The modulus 81 pins down the later A-packet boundary. -/
-theorem raw13_data : raw13 = some e13 ∧ t13 % 81 = 76 := by decide
+/-- Exact source-model checkpoint. The independently replayed residue is
+    208 modulo 243, not the obsolete 76 modulo 81. -/
+theorem raw13_data : raw13 = some e13 ∧ t13 % 243 = 208 := by decide
 
-def u13 : Nat := (t13-1)/3
+def v13 : Nat := t13/243
 
-theorem t13_eq_three_u13_add_one : t13 = 3*u13+1 := by
-  have hmod : t13 % 3 = 1 := by omega
-  dsimp [u13]
+theorem t13_eq : t13 = BB6.Agent35DAllQK208Arith.t v13 := by
+  have hm := raw13_data.2
+  have hd := Nat.mod_add_div t13 243
+  simp only [BB6.Agent35DAllQK208Arith.t,v13]
   omega
 
-theorem u13_mod27 : u13 % 27 = 25 := by
-  have hraw : t13 % 81 = 76 := raw13_data.2
-  rw [t13_eq_three_u13_add_one] at hraw
-  omega
+def s13 : DRegular.L := BB6.Agent35DAllQK208.outTwo v13 0
+def exceptionalCost13 := BB6.Agent35DAllQK208.costTwo v13 0
 
-/-- Three exact E returns from the q=7 exceptional section produce this
-    A-compatible packet. Its packet parameter is two larger than the
-    explicit leading-one count in the source-end configuration. -/
-def c13 : Packet := ⟨8*(64*u13+31)+11,4,8⟩
-
-def k13 : Nat := (c13.a-3)/3
-
-def s13 : DRegular.L := ⟨8*k13+35,3,2⟩
-
-theorem c13_A_boundary : c13.a = 3*k13+3 := by
-  have hu : u13 % 3 = 1 := by
-    have h := u13_mod27
-    omega
-  have hmod : c13.a % 3 = 0 := by
-    simp [c13]
-    omega
-  have hge : 3 ≤ c13.a := by
-    simp [c13]
-  dsimp [k13]
-  omega
-
-private theorem e13_source_start :
-    BB6.Agent35I5E7Escape.sourceStart u13 7 =
-      DRegularSource.sourceSection e13 := by
-  simp [BB6.Agent35I5E7Escape.sourceStart,e13,
-    t13_eq_three_u13_add_one]
-
-private theorem e13_source_end_packet :
-    BB6.Agent35I5E7Escape.sourceEnd u13 7 =
-      BB6.Agent31PacketSource.packet c13.a 4 8
-        BB6.Agent35I5Continuation.ys := by
-  simp [BB6.Agent35I5E7Escape.sourceEnd,
-    BB6.Agent31PacketSource.packet,BB6.Agent31PacketSource.word,
-    c13,BB6.Agent35I5Continuation.ys,
-    BB6.Agent35APacketGeneral.ys]
-
-/-- The q=7 EEE escape is not a terminal off-language state on this
-    residue class: its packet is an A(q=4,p=8) boundary and the exact
-    original-source A macro re-enters the regular language. -/
+/-- The seven exact source returns E/E/E/B/B/E/A restore L(.,3,2).
+    This instantiates the entire parameterized residue family. -/
 theorem exceptional13_source :
-    ObsEq
-      (run (BB6.Agent35I5E7Escape.totalTime u13 7)
-        (DRegularSource.sourceSection e13))
+    ObsEq (run exceptionalCost13 (DRegularSource.sourceSection e13))
       (DRegularSource.sourceSection s13) := by
-  have hE := BB6.Agent35I5E7Escape.exceptional_EEE_escape u13 7 (by omega)
-  rw [e13_source_start] at hE
-  rw [e13_source_end_packet] at hE
-  rw [c13_A_boundary] at hE
-  have hA :
-      ObsEq
-        (run (BB6.Agent35APacketGeneral.duration k13 4 2)
-          (BB6.Agent31PacketSource.packet (3*k13+3) 4 8
-            BB6.Agent35I5Continuation.ys))
-        (DRegularSource.sourceSection s13) := by
-    have hout : 8*k13+11+2*4+8*2 = 8*k13+35 := by omega
-    simpa only [s13,hout] using
-      (BB6.Agent35I5Continuation.a_packet_regular_obs k13 4 2)
-  exact source_chain
-    (BB6.Agent35I5E7Escape.totalTime u13 7)
-    (BB6.Agent35APacketGeneral.duration k13 4 2)
-    (DRegularSource.sourceSection e13)
-    (BB6.Agent31PacketSource.packet (3*k13+3) 4 8
-      BB6.Agent35I5Continuation.ys)
-    (DRegularSource.sourceSection s13)
-    hE hA
+  have h := BB6.Agent35DAllQK208.q_mod2_source v13 0
+  rw [←t13_eq] at h
+  exact h
 
 def regCost13 : Nat := DRegular.accumulated 1897 BB6.Agent35I5Twelve.s12
 
@@ -124,7 +65,7 @@ private theorem reg13_obs :
   exact BB6.Agent35I5Continuation.regular_source
     1897 BB6.Agent35I5Twelve.s12 e13 hc raw13_data.1
 
-/-- Full authentic blank-root source chain through the q=7 EEE/A re-entry. -/
+/-- Full authentic blank-root source chain through the q=7 E/E/E/B/B/E/A re-entry. -/
 theorem root_thirteen_source :
     ∃ elapsed, BB6.Agent35I5Eleven.sourceElapsedEleven ≤ elapsed ∧
       ObsEq
@@ -139,19 +80,16 @@ theorem root_thirteen_source :
     hRoot reg13_obs
   have hFull := source_chain
     (elapsed+regCost13)
-    (BB6.Agent35I5E7Escape.totalTime u13 7 +
-      BB6.Agent35APacketGeneral.duration k13 4 2)
+    exceptionalCost13
     (sourceUnary 5)
     (DRegularSource.sourceSection e13)
     (DRegularSource.sourceSection s13)
     hR exceptional13_source
-  exact ⟨elapsed+regCost13+
-      BB6.Agent35I5E7Escape.totalTime u13 7+
-      BB6.Agent35APacketGeneral.duration k13 4 2,
-    by omega, by simpa [Nat.add_assoc] using hFull⟩
+  exact ⟨elapsed+regCost13+exceptionalCost13,
+    by omega, hFull⟩
 
 /-- The authentic parsed blank D3 execution remains unfrozen through the
-    new q=7 EEE/A re-entry. -/
+    new q=7 E/E/E/B/B/E/A re-entry. -/
 theorem parsed_D3_no_halt_through_thirteen :
     ∃ elapsed, BB6.Agent35I5Eleven.sourceElapsedEleven ≤ elapsed ∧
       ∀ n : Nat, n ≤ 15+elapsed →
@@ -168,7 +106,7 @@ theorem parsed_D3_no_halt_through_thirteen :
   have hRight :
       (run 1 (DRegularSource.sourceSection s13)).st ≠ 6 := by
     simp [CryptidBoundary.run,CryptidBoundary.step,
-      DRegularSource.sourceSection,CryptidBoundary.init,goL,s13]
+      DRegularSource.sourceSection,CryptidBoundary.init,goL,s13,BB6.Agent35DAllQK208.outTwo]
   have hLive :
       (run (elapsed+1) (sourceUnary 5)).st ≠ 6 := by
     rw [hrun]
@@ -205,7 +143,7 @@ theorem parsed_D3_no_halt_through_thirteen :
     exact (hAll (k+1) (by omega)) hfrozen.2
 
 #print axioms raw13_data
-#print axioms c13_A_boundary
+#print axioms t13_eq
 #print axioms exceptional13_source
 #print axioms root_thirteen_source
 #print axioms parsed_D3_no_halt_through_thirteen
