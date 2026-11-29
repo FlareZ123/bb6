@@ -31,18 +31,52 @@ def firstBadAction : Nat → List Action → PZ → Option (Nat × String)
       | none => some (i, actionName op)
       | some out => firstBadAction (i+1) ops out.z
 
+def wordSummary : Word → String
+  | .lit xs => s!"lit({xs.length})"
+  | .periodic pre block post => s!"periodic(pre={pre.length},block={block.length},post={wordSummary post})"
+
+def stateSummary (z : PZ) : String :=
+  s!"q={z.q.val}; L={wordSummary z.l}; R={wordSummary z.r}"
+
+def actionAt : Nat → List Action → Option Action
+  | _, [] => none
+  | 0, op :: _ => some op
+  | n+1, _ :: ops => actionAt n ops
+
+def stateAfter : Nat → List Action → PZ → Option PZ
+  | 0, _, z => some z
+  | n+1, [], _ => none
+  | n+1, op :: ops, z =>
+      match action table op z with
+      | none => none
+      | some out => stateAfter n ops out.z
+
+def rightChecks (op : Action) (z : PZ) : String :=
+  match op with
+  | .right lp rp I O L R k =>
+      let c1 := decide (z.l = L.push lp)
+      let c2 := decide (z.r = .periodic rp I R)
+      let c3 := decide (knownRun table k ⟨z.q,lp,rp++I⟩ = some ⟨z.q,lp++O,rp⟩)
+      s!"c1={c1}; c2={c2}; c3={c3}; k={k}; actual={stateSummary z}; expectedL={wordSummary (L.push lp)}; expectedR={wordSummary (.periodic rp I R)}"
+  | _ => "not a right action"
+
 def traceSummary : String :=
   match traceRun table cert.ops cert.family with
   | none => "traceRun = none"
   | some out =>
-      "traceRun = some; a_ok=" ++ toString (out.a = cert.a) ++
-      "; b_ok=" ++ toString (out.b = cert.b) ++
-      "; z_ok=" ++ toString (out.z.norm = (cert.family.grow cert.increment).norm)
+      "traceRun = some; a_ok=" ++ toString (decide (out.a = cert.a)) ++
+      "; b_ok=" ++ toString (decide (out.b = cert.b)) ++
+      "; z_ok=" ++ toString (decide (out.z.norm = (cert.family.grow cert.increment).norm))
 
 #eval cert.entry
 #eval (0 < cert.b)
 #eval decide (run0 table cert.entry ⟨0,[],[]⟩ = some (cert.family.eval 0))
 #eval firstBadAction 0 cert.ops cert.family
+#eval (actionAt 381 cert.ops)
+#eval ((stateAfter 381 cert.ops cert.family).map stateSummary)
+#eval (match (stateAfter 381 cert.ops cert.family), (actionAt 381 cert.ops) with
+       | some z, some op => rightChecks op z
+       | _, _ => "state/action unavailable")
 #eval traceSummary
 #eval check table cert
 
