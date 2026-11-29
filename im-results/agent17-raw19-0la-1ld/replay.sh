@@ -3,7 +3,7 @@ set -euo pipefail
 repo="$PWD"
 d="$repo/im-results/agent17-raw19-0la-1ld"
 shared="$repo/im-results/agent1-multiparent-cut/raw19-0la-0rd"
-w=/tmp/raw19-mixed
+w="${BB6_REPLAY_WORK:-/tmp/raw19-mixed}"
 mkdir -p "$w"
 cp "$shared/"{MixedListCut.lean,search.cpp,compress.py,build_mixed.py} "$w/"
 cp "$d/"{emit.py,late.tsv} "$w/"
@@ -54,7 +54,9 @@ test ! -s hard.unknown
 python compress.py base.cert base.min 9
 python compress.py more.cert more.min 9
 python compress.py hard.cert hard.min 2
+if [[ "$1" == banks ]]; then exit 0; fi
 python emit.py proof 1500
+if [[ "$1" == prepare ]]; then exit 0; fi
 if [[ "$1" == assembly ]]; then
   : >hard.log
   for f in proof/LdHard*.lean; do
