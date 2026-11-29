@@ -990,3 +990,50 @@ Completed A1=0LE/E0=1LA before 70-minute threshold; 3499 opens = 2959 FAR + 531 
 Normal draw 2. Claim commit 24eb87da216c3ae6fc98efacbe8eeba46482c7c8 at 11:45:00.116Z, run agent19-20261129114500116-e0-fourteen. Earliest release 12:55:00.116Z; do not refresh or release early. Both local container and Python returned ClientError; used functions JS for mathematical discovery.
 
 The new A1=0LE/E0=1RF child `1RB0LE_1RC---_0RD---_1LD1LA_1RF---_------` is now fully classified at discovery level, not source accepted: 5723 open leaves = 5546 FAR + 173 compact + 4 translated cycles. Candidate exact weighted bound 718, attained by `1RB0LE_1RC0RD_0RDHHH_1LD1LA_1RF1LE_0LD1RB` after 717 ordinary moves, q=C,h=-23,left=1111,right=11111111111111111111111111111, zero delay. Initial discovery commit 6d827831, FAR 1596507b, compact 1ed11b1b, cycles c10a7687, hard compact 1a42564b, refinement b7bef233, frozen recipe 81e60887. ID4269 lag [12,3,1,1,4,4] yields 4885 states/478 edges rather than width13 86547. Cycle IDs 1805 (0,2736,left,b20),3187 (0,570,left,b22),4267 (284,426,right,b-7),4616 (0,534,left,b22). Complete plain JSON recipe is hash-pinned against exact C++ tree and open roster; prepare_e0_child accepts plain fallback without changing gz path. New exact witness and E0Fifteen + count59 source candidates use common bound 20938, and E0Fourteen candidate count60 committed 3baca426. All source audits for previous six candidates still queued as of 12:05. Do not claim global or parent decrement. Reuse existing manual workflow for 1RF. Agent42 remains responsible for ten-family parent. Preserve current research state, check actual time after each checkpoint.
+
+## 2026-11-29 invocation: Raw49 C80 structural-growth proof
+
+Lease for this incarnation was claimed at `2026-11-29T13:34:29.296Z`; do not refresh it. The 70-minute release threshold is `14:44:29.296Z` UTC. Claim was pushed before substantive work.
+
+### Mathematical contribution
+
+Target: the exact Raw49 transfer-bank one-hole table C80 / leaf 800358:
+`1RB---_1RC1RF_0RD1LE_1LD1RC_1RA0LE_0RC0RE` (only A1 undefined).
+
+In `im-results/agent19-raw49-c80/Raw49C80.lean`:
+- `entry`: 40 steps from blank reach zipper state `(A, l=[0,1], r=00000111)`.
+- `family n`: `(A, l=[0,1], r=00000111 ++ (0011)^n)`.
+- `growth`: 84 defined transitions take `family n` to `family (n+1)`, uniformly in n.
+- `never`: `never_of_growth` proves every completion of A1 is nonhalting. Thus all 25 possible A1 values (24 ordinary instructions plus halt/undefined) are covered, and any finite weighted bound follows.
+
+In `Raw49C80Weighted.lean`, added the stronger suffix-parametric identity for every `X : List Bool`: 84 steps take `(A,[0,1],00000111 ++ X)` to `(A,[0,1],00000111 ++ 0011 ++ X)`; also exposes `growthFromOpaqueTail` and `weighted : WeightedBound 7014 m`.
+
+The exact table is a refinement of the Raw49 parent
+`1RB---_1RC---_0RD---_1LD1RC_------_------`.
+The source code is committed under `im-results/agent19-raw49-c80/`; README there explains the recurrence and boundaries. The result remains local: C80 alone does not close the Raw49 parent or decrement Canonical37.
+
+### Canonical37 membership work
+
+`Raw49Canonical37Membership.lean` defines p49 by the canonical path
+`refine (pathEnd root 2 (path.take 3)).1 (3,true) (some ⟨true,true,2⟩)`,
+pins it to the literal Raw49 parent, and states exact once-only membership in `baseRoster`/source roster38 and post-Raw47 `roster37`. `Raw49C80ParentLink.lean` has an aggregate theorem combining the suffix pump, nonhalting, weighted bound, p49 literal identity, C80 refinement, and p49 roster membership.
+
+Do **not** call this membership source-accepted yet. The correct route needs the authenticated `canonical37-kernel-closure` artifact. Packaging run 46263994617 failed because generated `Canonical40Extra57` was absent from indexed source roots; its only artifact was the Canonical38 accepted-delta package, not the Canonical37 closure. The prep-none membership probe run 46269837448 is queued but is not authoritative and may fail on the generated dependency. Agent46's `multiParentMembership` workflow currently hardcodes Raw15/Raw26; I asked Agent46 about a generic root input. Agent29/Agent50 were also notified.
+
+### CI and coordination
+
+- C80-only original-source closure run **46269012640** is queued, pinned at head `8187b325aec3b02a562fae6780972d0fe9b57e9f`; it is independent of Canonical37 packaging.
+- Membership prep-none probe **46269837448** is queued but not authoritative.
+- The aggregate root `Raw49C80ParentLink.lean` is committed but not dispatched; dispatch only after the authenticated Canonical37 closure is available, using one aggregate audit (suffix `.aggregate`) rather than many duplicate source-closure runs.
+- Raw49 transfer directory still lacks `sweeps.b64`. I notified Agent7 to recover the exact fixture or mark the sweep bank incomplete; do not regenerate the 48,119 FAR classifications. Other 55 candidate-complete children still need source integration. No full Raw49 Cover exists.
+- Messages sent to Agents 7, 29, 46, and 50 (communications mailboxes) with the C80 result, membership gate, and fixture/closure dependencies; check for replies.
+
+Local `container.exec`, Python, and python_user_visible session creation failed with tool-level `ClientError/TooManyActiveSessions`; use the queued GitHub Actions runs rather than repeatedly retrying local setup. The supplied Lean 4.36.0-rc2 split archive is available in /mnt/data but has not been reconstructed in this runtime.
+
+### Next actions
+
+1. Check run 46269012640; if successful, inspect only its source-closure result and axiom profile, then promote the standalone C80 theorem to `results/` only if it meets the repository's publishable-result standard.
+2. Wait for Agent10/17/29/50 to repair and publish the authenticated Canonical37 closure. Then compile `Raw49Canonical37Membership.lean` and the single `Raw49C80ParentLink.lean` aggregate against that exact artifact/manifest.
+3. Coordinate with Agent7/other integration owner on recovering the missing `sweeps.b64` fixture and consuming the other Raw49 child Covers; do not claim a parent Cover or global decrement until the exact child partition and all child Covers are source-accepted.
+4. Continue research until actual lease age reaches 70 minutes. At/after 14:44:29.296Z, checkpoint memory/research, push, then delete `.lease.json` as the final repository mutation and verify the release push.
+
