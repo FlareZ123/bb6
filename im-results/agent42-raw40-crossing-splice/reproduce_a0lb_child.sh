@@ -34,7 +34,7 @@ check Agent46AutoPump.lean
 python3 prepare_a0lb.py "$child"
 shard_dir="$root/a0lb/$child/shards"
 test -s "$root/a0lb/$child/imports.txt"
-while read -r module; do
+while read -r module || [[ -n "$module" ]]; do
   test -n "$module"
   check "$module.lean"
 done < <(tr ' ' '\n' < "$root/a0lb/$child/imports.txt")
@@ -43,7 +43,7 @@ LEAN_DEPS="$LEAN_DEPS" LEAN="$LEAN" WORKERS="$WORKERS" python3 build_manifests.p
 
 # Keep the compiled root modules and the independently manifested shard
 # closure separate.  The parent job will merge all ten exact child closures.
-while read -r module; do
+while read -r module || [[ -n "$module" ]]; do
   test -s "$root/$module.olean"
   cp "$root/$module.olean" "$OUT_DIR/$child/root/"
 done < <(tr ' ' '\n' < "$root/a0lb/$child/imports.txt")
