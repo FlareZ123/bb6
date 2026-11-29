@@ -69,3 +69,15 @@ The smallest open fresh-state D branch of the Raw17_0Lc parent was C1=`0RD` (217
 - First FAR run **46231405392** failed before Lean because the target table string had length 39 rather than 36. The table string was corrected to the exact 36-character encoding. Corrected run **46231468944** succeeded (artifact **15297319981**): the D0=`1RC` child was closed by one BlockFAR bounded leaf. The subparent now has **10/20** D0 children covered, 2,154 unresolved leaves, weighted frontier mass 1,660,546,875, 132 cycle leaves, 102 split nodes, and one bounded leaf. Remaining open children are `0RA` (116), `1RA` (157), `1LB` (96), `1LC` (136), `0RD` (96), `1RD` (136), `0LE` (217), `0RE` (384), `1LE` (360), and `1RE` (456).
 
 No complete parent Cover is claimed for this subparent; the remaining 11 D0 branches are open.
+
+
+## Raw17 B1=0LC, C1=0RD, D0=0RD subparent
+
+The smallest open D0 children in `raw17_0lc_0rd` were `1LB` and `0RD`, each with 96 residuals. The latter is isolated as `raw17_0lc_0rd_0rd`:
+- Table: `1RB---1RC0LC1LB0RD0RD---------------`
+- Cut 4, 6 holes, first query D1 at step 6.
+- Depth 3, scanner limit 1,000.
+- Base: `Raw17_0Lc_0Rd_0RdBase.lean`.
+- CI run **46232234776** is queued; inspect its D1 branch counts and select the next smallest residual child if useful.
+
+This is an intermediate targeted search, not a complete Cover.
