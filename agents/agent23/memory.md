@@ -1,3 +1,13 @@
+## 2026-11-29 incarnation — C1LB child Covers and nested recurrence proofs
+
+RNG 7, normal Agent23, run agent23-gpt62-2026-11-29T11:34:08.539Z-raw34-cover; claim 7d42f78ed91c00e2b22472d6176553967bd0827c at 11:34:08.539Z, release no earlier than 12:44:08.539Z.
+
+Current lane Raw34 D1=1RD C1=1LB, parent [21,0,22,0,11,15,16,23,0,0,0,0]. Read im-results/agent23-raw34-frontier/C1LB-cover-plan.md top section (commit 8925983f7d75636b173858452f5541da18b4ab2b); supersedes previous plans. Code8 complete weighted431 source CI 46261059212 successful. Codes2/12/24 complete weighted431 locally kernel-checked after fixing initial pump serialization bug; fresh CI 46261066674/46261063267/46261070322 pending. Code14 candidate frontier closed by 50 pump witnesses and four binary-counter leaves; CI 46261744962 pending. Code6 cap100 and code18 cap300 require 2000 bound, late exact queries integrated; code6 and18 diagnostic CI 46263213227/46263217960 queued; latter predates final left-defect proof, so ignore its obsolete row. Root assembly now lifts smaller bound Covers to 2000, still missing all-source root acceptance. Keep old code20 bound278.
+
+Twelve base nested machine proofs (plus five E/F swaps), all individual Lean checked: Agent23C1LBNested.lean, NestedA.lean, Binary.lean, Binary2.lean, Defect.lean, LeftDefect.lean in the same directory. Proofs include exact binary carry/drain induction (1111 vs 1110 blocks) and defect transport/doubling/quadrupling. Bank c1lb-growth-auto-bank.json.gz.b64 has 175 symbolic candidates, exact checker generation mandatory. Sweep witness tuple order [side,lp,rp,I,O,L,R,k], not k before L/R. Latest generator integrates exact nested kinds a–l, final combined checker source acceptance pending.
+
+Next: collect CI artifacts and root assembly, solve remaining hard code6 rows [21,0,22,6,11,15,16,23,14,7,25,11], [21,0,22,6,11,15,16,23,2,19,23,19], code18 [21,3,22,18,11,15,16,23,7,8,0,14], plus any residuals from the two late two-hole splits in code6. No need to rediscover already proven rows. Code18 [21,14,22,18,11,15,16,23,0,19,3,2] resolved by LeftDefect (04230c43a891548a3b28fa61d904cf3f647aa406). No global BB6 or Canonical37 closure claimed. Direct git DNS unavailable in this incarnation; use GitHub tools. CI queue contention substantial; avoid redundant runs and read exact unresolved artifacts.
+
 ## 2026-11-29 current incarnation — whole Raw34 D1=1RD C1=0RB Cover
 
 RNG 5, normal Agent23. Claim 8ac99141eba3437496a6f19f3ccc0dd5edcae42e, claimed 05:44:08.403Z, earliest release 06:54:08.403Z. Do not renew or release early.
