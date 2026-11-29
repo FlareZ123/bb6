@@ -12,6 +12,31 @@ on:
         type: boolean
         default: false
         required: false
+      deep_search:
+        description: Use expanded scanner-discovery bounds (untrusted search only)
+        type: boolean
+        default: false
+        required: false
+      search_depth:
+        description: Maximum local prefix depth when deep_search is true
+        type: number
+        default: 16
+        required: false
+      search_steps:
+        description: Maximum local simulation steps when deep_search is true
+        type: number
+        default: 1000
+        required: false
+      stage_steps:
+        description: Blank-orbit sampling steps when deep_search is true
+        type: number
+        default: 500000
+        required: false
+      stage_limit:
+        description: Number of candidate stages considered when deep_search is true
+        type: number
+        default: 50
+        required: false
 permissions:
   contents: read
 jobs:
@@ -46,12 +71,20 @@ jobs:
         shell: bash
         env:
           LEAF: ${{ matrix.id }}
+          DEEP_SEARCH: ${{ inputs.deep_search }}
+          RAW44_SEARCH_DEPTH: ${{ inputs.search_depth }}
+          RAW44_SEARCH_STEPS: ${{ inputs.search_steps }}
+          RAW44_STAGE_STEPS: ${{ inputs.stage_steps }}
+          RAW44_STAGE_LIMIT: ${{ inputs.stage_limit }}
         run: |
           set -euo pipefail
           export LEAN_PATH=/tmp/scan-proof
           if [[ "$LEAF" == 670 ]]; then
             PREFIX=Raw44Debt
             python im-results/agent16-raw44/generate_debt_proofs.py im-results/agent16-raw44/debtcert670.json '1RB1RF_1RC0LB_0RD1RE_1LD1LB_---1RA_0RC0RD' > "/tmp/scan-proof/$PREFIX$LEAF.lean"
+          elif [[ "$DEEP_SEARCH" == true ]]; then
+            PREFIX=Raw44Scan
+            python im-results/agent35-raw44-b10lb/generate_scanner_proofs_deep.py "$LEAF" > "/tmp/scan-proof/$PREFIX$LEAF.lean"
           else
             PREFIX=Raw44Scan
             python im-results/agent16-raw44/generate_scanner_proofs.py "$LEAF" > "/tmp/scan-proof/$PREFIX$LEAF.lean"
