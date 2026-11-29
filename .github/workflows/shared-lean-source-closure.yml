@@ -804,6 +804,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/ThreeHoleData.lean)
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
             if [[ "$PROOF_ROOT" == "im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean" ]]; then
+              overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
               overrides+=(--source-root /tmp/f412-raw10-box18-24)
               provenance+=(--provenance-input im-results/agent49-raw10-box18-24/source.tar.xz)
               provenance+=(--provenance-input im-results/agent49-raw10-box18-24/README.md)
