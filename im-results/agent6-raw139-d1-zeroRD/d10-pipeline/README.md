@@ -40,14 +40,29 @@ Requires D1DirectTraceCycle.olean (source here) and its direct packed checker de
 
 C3 H1182 [7,19,11,3,14,3,10,13,23,16,1,24] has a candidate left-translated cycle, entry 15374, period 7440, boundary 30. This is not yet an accepted proof. The C3 resolution manifest and source-gate workflow integrate all three.
 
-## Other thirteen initial open holdouts
+## Remaining finite-replay obligations
 
 Nine candidate exact first arrivals after longer replay (not yet kernel checked in the full child DAG):
 C0 H283 at 38776, slot 8; C16 H592 at 315494, slot 10; C18 H1031 at 56842, H1935 at 32065, H3060 at 30614, all slot 10; C2 H1587 at 30622, H2903 at 30566, H2905 at 30614, H2907 at 33166, all slot 10.
-The remaining C19 H1381 [7,1,11,24,14,19,10,13,20,16,23,3] was live for 100 million steps; neither expanded asymmetric n-gram nor block-FAR found a certificate. Its different gap dynamics warrant direct symbolic analysis rather than more brute-force simulation.
+## C19 H1381: recursive gap doubling proves nonhalting
+
+The last genuinely unclassified initial D10 leaf, H1381, is the partial table
+`[7,1,11,24,14,19,10,13,20,16,23,3]`. Only B1 is unassigned. A 100-million-step live trace and failed expanded n-gram/block-FAR searches are superseded by an exact proof for **all compatible completions**.
+
+Let B(L,R) be the state-B configuration, L nearest-first excluding the head, R nearest-first including the head, with implicit zero padding. Write O(j)=1^j and Z(j)=0^j; arbitrary tails are L,W, and l>0. The growing-gap and popping-gap macros are
+
+    G_m: B(O(l) Z(4m) L, Z(10m-3) O(2a) 0 O(2b) 0 W)
+         -> B(1 Z(4m-1+2a+2b) O(l+10m-1) L, W)
+    P_m: B(O(l) Z(4m-1) 1 L, Z(10m-3) O(2a) 0 W)
+         -> B(11 L, Z(l+10m-4) O(4m+2a) W).
+
+For m=1, these are exactly three B returns, with raw costs 4l+6a+2b+61 and 3l+4a+50 respectively. The key simultaneous induction is
+`G_(2m)=G_m;P_m;G_m` and `P_(2m)=G_m;P_m;P_m` with the explicitly transformed arguments in the source. After the first two macros, the right prefix is Z(10m-3) O(4m), contiguous with the original suffix; the third macro absorbs that generated run. Consequently both macros hold at m=2^k with live length at least 3^k. The padded blank configurations are proved equal to the actual blank under the original embedding. One A0 transition enters the growing-gap macro at every k, giving arbitrarily long original computation prefixes. B1 is never reached.
+
+[D1H1381.lean](D1H1381.lean), source commit [95cb5bb5](https://github.com/FlareZ123/bb6/commit/95cb5bb5ecdf57ea59bea4965e0fcfd6a005be61), was compiled locally with Lean 4.36.0-rc2 against core artifact 15260471999 (source gate 46137436779). Source SHA256: 143381387989482de38490c248584a2aa01a680a95173cdf94f0b279dec48fa0. The theorems `BB6.Agent6H1381.never` and `cover` have axiom profiles [propext, Quot.sound] and [propext, Classical.choice, Quot.sound] respectively. The C19 generator now consumes that proof via the exact-table resolution manifest. The complete C19 source gate is a separate pending obligation.
 
 ## Source gates
 
-The manual agent6-raw139-d10.yml workflow takes a pinned source SHA, accepted core run ID, C1 code, and weighted bound. It reconstructs complete prefix-tree proof modules, independently checks every finite certificate and exact root, and rejects sorryAx/ofReduceBool. C0 and C6 source gates 46260509623 and 46260505441 dispatched; C3 source gate dispatched after the growth certificates. Await full acceptance before claiming any D10 child closure. C16 requires a bound exceeding 315500; C18 at least 56848. The 40000 gates suffice for C0, C2, C3, C6.
+The manual agent6-raw139-d10.yml workflow takes a pinned source SHA, accepted core run ID, C1 code, and weighted bound. It reconstructs complete prefix-tree proof modules, independently checks every finite certificate and exact root, and rejects sorryAx/ofReduceBool. C0 and C6 source gates 46260509623 and 46260505441 dispatched; C3 source gate dispatched after the growth certificates. Await full acceptance before claiming any D10 child closure. C16 requires a bound exceeding 315500; C18 at least 56848. The 40000 gates suffice for C0, C2, C3, C6, C19. The C19 gate is dispatched at pinned source 88d3efe10baa034ffc7bebd75abc42e1201e1224.
 
 Long concrete packed traces can be expensive on 4GiB local memory. D1UnarySweep.lean proves generic unary-sweep macro checking, but the H283 concrete macro replay was interrupted for runtime; no accepted H283 proof is claimed. Kernel segmentation and exact guarded runs are significantly more efficient for small-list configurations.
