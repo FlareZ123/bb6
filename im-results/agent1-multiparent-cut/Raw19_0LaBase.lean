@@ -25,4 +25,21 @@ theorem parent_query :
     BB6.Agent10ZipAudit.zipQueryOK 1000 parent 4 (0,true) = true := by
   decide
 
+/-- Split the isolated C1=0LA cylinder at its authentic next query A1. -/
+def child (mv : Move) : PartialMachine := refine parent (0,true) (some mv)
+
+theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 3 mv) := by
+  change TNFSupport (child mv) (max 3 (mv.next.val+1))
+  exact refine_support parent (0,true) mv 3 (max 3 (mv.next.val+1)) parent_support
+    (Nat.le_max_left _ _)
+    (Nat.lt_of_lt_of_le (by decide) (Nat.le_max_left _ _))
+    (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _))
+
+theorem child_root (mv : Move) :
+    child mv initialSlot = some (some ⟨true,true,1⟩) :=
+  refine_preserves_firstOne parent (0,true) (some mv) (by decide) parent_root
+
+theorem child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (child mv) :=
+  weightedTNFNoAssignedHalt_refine parent (0,true) mv parent_nohalt
+
 end BB6.Agent1Raw19_0La
