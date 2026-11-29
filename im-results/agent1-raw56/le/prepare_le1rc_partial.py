@@ -21,6 +21,9 @@ SOLVED={
   22934: ('1RB0RF_1RC1RB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22934'),
   22926: ('1RB0RF_1RC0RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22926'),
   22936: ('1RB0RF_1RC1RF_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22936'),
+}
+OVERRIDES={
+  # Strengthen two already-classified 1RC leaves from finite bounds to all-time proofs.
   23040: ('1RB0RD_1RC---_0RD1RF_1LD1LE_1RC0LE_0LA0RA','BB6.Agent4Raw56.LE23040'),
   23042: ('1RB0RD_1RC---_0RD1RF_1LD1LE_1RC0LE_0RD0RA','BB6.Agent11Raw56.LE23042'),
 }
@@ -75,8 +78,10 @@ def main():
     from motif_quotient import minimize
     sys.path.insert(0,str(ROOT/'im-results/agent11-raw56-radix'))
     from emit_radix import emit as radix_emit
+    override_ids=set(OVERRIDES)
     qs=[dict(id=i-off,table=rows[i-off],p=params)
-        for i,params in sorted(abstract.items()) if off<=i<off+count]
+        for i,params in sorted(abstract.items())
+        if off<=i<off+count and i not in override_ids]
     result=json.loads(subprocess.check_output(
         ['node',str(H/'le_replay.cjs'),str(p.DISC)],input=json.dumps(qs).encode()))
     assert {z['id'] for z in result}=={z['id'] for z in qs}
@@ -104,10 +109,17 @@ def main():
             if row[2]+row[3]<BOUND:
                 lateproof[i]=f'.cycle {row[2]} {row[3]} {str(bool(row[4])).lower()} ({row[5]})'
         else: raise ValueError(row)
+    for i,(table,ns) in OVERRIDES.items():
+        assert off<=i<off+count, (i,off,count)
+        local=i-off
+        assert rows[local]==table, (i,rows[local],table)
+        bank.pop(local,None)
+        lateproof.pop(local,None)
+        proven[local]=ns
     closed=set(bank)|set(proven)|set(lateproof)
     assert len(closed)==len(bank)+len(proven)+len(lateproof)
     unresolved=set(range(count))-closed
-    assert {i-off for i in hard-set(SOLVED)}<=unresolved
+    assert {i-off for i in hard-set(SOLVED)-set(OVERRIDES)}<=unresolved
     print('CLASSIFICATION',len(bank),len(proven),len(lateproof),len(unresolved),flush=True)
     for i in sorted(unresolved): print('RESIDUAL',i+off,rows[i],flush=True)
     p.PARENT=PARENT
