@@ -302,6 +302,16 @@ jobs:
           name: agent44-raw11-exact-299-to-136-extra24-40-41-52-after140
           path: /tmp/extra24-consumer
 
+      - name: Download accepted 148-to-147 Raw11 predecessor consumer
+        if: inputs.target == 'additional-after124'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: 46232449842
+          name: agent44-raw11-exact-299-to-147-extra29
+          path: /tmp/extra29-consumer
+
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -401,6 +411,7 @@ jobs:
           elif [ "$TARGET" = additional-after124 ]; then
             test -n "$(find /tmp/additional-base -name Raw11AdditionalAfter136.olean -print -quit)"
             test -n "$(find /tmp/extra24-consumer -name Raw11Extra24_40_41_52After140.olean -print -quit)"
+            test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
           else
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
