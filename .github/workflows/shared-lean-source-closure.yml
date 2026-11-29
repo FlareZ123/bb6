@@ -1189,6 +1189,12 @@ jobs:
           set -euo pipefail
           python im-results/agent25-raw55/generate.py
           python im-results/agent9-raw55-re/generate_siblings.py OLF0LF
+      - name: Generate exact Raw55 0LF F0=0LC Cover
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent25-raw55/Raw55OLFExtraC.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          python im-results/agent9-raw55-re/generate_siblings.py OLF0LC
       - name: Generate exact Raw55 0LF seven-child Covers
         if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent25-raw55/Raw55OLFSubparents.lean' }}
         run: |
@@ -2343,6 +2349,11 @@ jobs:
             provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraB.lean" ]]; then
+            provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
+            provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraC.lean" ]]; then
             provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
