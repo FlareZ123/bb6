@@ -67,7 +67,7 @@ theorem source_a_packet_zero_raw (k q r : Nat) :
     simp [duration,Nat.add_assoc]
   rw [start,hc]
   have h := BB6.Agent35.full_A_code k (ws q r) (List.replicate 6 true)
-  rw [inc_ws q r] at h
+  rw [inc_ws q r] at h ⊢
   simpa [BB6.Agent35APacketGeneral.ys, Nat.add_assoc] using h
 
 
