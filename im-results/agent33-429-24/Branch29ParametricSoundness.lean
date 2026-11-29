@@ -416,7 +416,7 @@ theorem fChild_at (g : Affine) (q : Nat)
     div_add_of_mod_zero _ _ _ hAq hB
   constructor
   · simpa [uAt,fChild] using hdiv.symm
-  · simp [dAt,uAt,fChild,Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.add_assoc]
+  · simp [dAt,uAt,fChild,Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.add_assoc] <;> omega
 
 /-- The EF-family is the exact affine image of raw E followed by F. -/
 theorem efChild_at (g : Affine) (q : Nat)
@@ -429,11 +429,7 @@ theorem efChild_at (g : Affine) (q : Nat)
   have hDAq8 : (g.dA*q)%8=0 := by rw [Nat.mul_mod]; simp [hDA8]
   have hDAq4 : (g.dA*q)%4=0 := by rw [Nat.mul_mod]; simp [hDA4]
   have hDBplus8 : (g.dB+8)%8=0 := by omega
-  have hDplus8 : (dAt g q+8)%8=0 := by
-    simp [dAt,Nat.add_mod,hDAq8,hDBplus8]
-  have hD4 : dAt g q%4=0 := by
-    simp [dAt,Nat.add_mod,hDAq4,hDB4]
-  have hsumDiv8 :
+   have hsumDiv8 :
       (g.dA*q+g.dB+8)/8 = (g.dA/8)*q+(g.dB+8)/8 := by
     calc
       (g.dA*q+g.dB+8)/8
@@ -450,8 +446,12 @@ theorem efChild_at (g : Affine) (q : Nat)
       _ = (g.dA/4)*q+g.dB/4 :=
             by rw [div_mul_of_mod_zero _ _ _ hDA4]
   constructor
-  · simp [uAt,dAt,efChild,Nat.add_mul,Nat.mul_add,Nat.add_assoc,hsumDiv8]
-  · simp [dAt,efChild,Nat.add_mul,Nat.mul_add,Nat.add_assoc,hsumDiv4]
+  · unfold uAt dAt efChild
+    rw [hsumDiv8]
+    omega
+  · unfold dAt efChild
+    rw [hsumDiv4]
+    omega
 
 /-- The SF-family is the exact affine image of raw S followed by F. -/
 theorem sfChild_at (g : Affine) (q : Nat)
@@ -464,11 +464,7 @@ theorem sfChild_at (g : Affine) (q : Nat)
   have hDAq8 : (g.dA*q)%8=0 := by rw [Nat.mul_mod]; simp [hDA8]
   have hDAq4 : (g.dA*q)%4=0 := by rw [Nat.mul_mod]; simp [hDA4]
   have hDBplus20 : (g.dB+20)%8=0 := by omega
-  have hDplus20 : (dAt g q+20)%8=0 := by
-    simp [dAt,Nat.add_mod,hDAq8,hDBplus20]
-  have hD4 : dAt g q%4=0 := by
-    simp [dAt,Nat.add_mod,hDAq4,hDB4]
-  have hsumDiv8 :
+   have hsumDiv8 :
       (g.dA*q+g.dB+20)/8 = (g.dA/8)*q+(g.dB+20)/8 := by
     calc
       (g.dA*q+g.dB+20)/8
@@ -486,7 +482,9 @@ theorem sfChild_at (g : Affine) (q : Nat)
             by rw [div_mul_of_mod_zero _ _ _ hDA4]
   have hDBge : 1 ≤ g.dB/4 := by omega
   constructor
-  · simp [uAt,dAt,sfChild,Nat.add_mul,Nat.mul_add,Nat.add_assoc,hsumDiv8]
+  · unfold uAt dAt sfChild
+    rw [hsumDiv8]
+    omega
   · unfold dAt sfChild
     rw [hsumDiv4]
     omega
@@ -521,7 +519,9 @@ theorem familyCert_closed :
       have hqr : q = p*Q+r := by
         dsimp [Q,r]
         have hm := Nat.mod_add_div q p
-        omega
+        calc
+          q = q%p + p*(q/p) := hm.symm
+          _ = p*(q/p) + q%p := by ac_rfl
       have hr : r ∈ List.range (period f) := by
         dsimp [r]
         exact List.mem_range.mpr (Nat.mod_lt q hp)
@@ -536,14 +536,10 @@ theorem familyCert_closed :
       have hDA8 : g.dA % 8 = 0 := by omega
       have huEq : uAt g Q = uAt f q := by
         rw [uAt_refine]
-        dsimp [p,r,Q]
-        congr 1
-        omega
+        exact congrArg (uAt f) hqr.symm
       have hdEq : dAt g Q = dAt f q := by
         rw [dAt_refine]
-        dsimp [p,r,Q]
-        congr 1
-        omega
+        exact congrArg (dAt f) hqr.symm
       have hAshift : (g.uA*Q) % 32 = 0 := by
         rw [Nat.mul_mod]
         simp [hUA]
