@@ -9119,12 +9119,7 @@
       "edges": 18
     }
   ],
-  "unresolved": [
-    {
-      "id": 111,
-      "table": "1RB0RE_1RC1LB_0RD0RF_1LD1LA_0LB1LE_---0RD"
-    }
-  ],
+  "unresolved": [],
   "source": {
     "enumerator": "297e96aef60c2268ecbe3a4410c50adaf2b30337",
     "far": "45b6d1b68f7a21321cecd814c32d2d4bd0b43350",
@@ -9143,5 +9138,24 @@
       "faf72c6f0087d0dbc702f5618e885daf29afffe8"
     ],
     "tests": 5000
+  },
+  "late": [
+    {
+      "id": 111,
+      "table": "1RB0RE_1RC1LB_0RD0RF_1LD1LA_0LB1LE_---0RD",
+      "n": 9372,
+      "slot": 10,
+      "delay": 0,
+      "delayPath": []
+    }
+  ],
+  "bound": 9373,
+  "attainment": {
+    "id": 111,
+    "table": "1RB0RE_1RC1LB_0RD0RF_1LD1LA_0LB1LE_HHH0RD",
+    "n": 9372,
+    "slot": 10,
+    "delay": 0,
+    "delayPath": []
   }
 }
