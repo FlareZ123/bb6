@@ -24,4 +24,5 @@ theorem padded_period (L : List Bool) :
 
 #print axioms pump_hier_summary
 #print axioms padded_period
+#print axioms f344_never_of_entry
 end BB6.Agent50F344Finite
