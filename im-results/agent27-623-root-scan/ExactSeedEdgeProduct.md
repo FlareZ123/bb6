@@ -79,6 +79,27 @@ The observed transition graph has these exact statistics:
 
 The final row is a deterministic chain over this finite trace, not a closed finite-state invariant: all 9,968 observed product states are distinct. Adding the exact boundary outputs removes the observed branching but does not produce a repeated state or prove an all-time transition law. The alternative drain-statistics-mod-9 key also removes observed branching but likewise has 9,968 distinct states.
 
+A sharper ablation identifies the exact boundary data needed to resolve the 32 collisions:
+
+| Added to phase + label + exact carry | Distinct nodes | Branching nodes |
+|---|---:|---:|
+| Low-boundary output codes only | 9,964 | 4 |
+| Low-extension record only | 9,963 | 5 |
+| High-extension record only | 9,936 | 32 |
+| Low-boundary codes + low-extension record | 9,968 | 0 |
+| Low-boundary codes + high-extension record | 9,964 | 4 |
+
+Thus the high extension is irrelevant to these observed collisions. The four residual collisions after adding low-boundary codes are exactly:
+
+| Repeated product key | Source transitions | Low-extension records |
+|---|---|---|
+| `174|4|5|[3]` | 2835, 6463 | `[7,4,0,0,0,0,1,1]`, `[4,1,0,0,0,0,1,1]` |
+| `596|37|6|[3]` | 4002, 9891 | `[6,6,0,0,0,0,2,0]`, `[7,6,0,0,0,0,2,0]` |
+| `57|32|2|[4]` | 4154, 9435 | `[5,8,0,0,-1,0,2,2]`, `[8,2,0,0,0,0,2,2]` |
+| `492|0|11|[1]` | 6401, 8664 | `[0,0,0,0,0,0,2,0]`, `[7,6,0,0,0,0,2,0]` |
+
+Each low-extension record is `[inputPairCode, outputPairCode, carryInX, carryInY, carryOutX, carryOutY, previousX, previousY]`. This gives a precise finite boundary interface for the next transducer proof; it still does not show that the observed 9,968-state chain closes for all future steps.
+
 Thus the immediate ambiguity in the earlier phase/seed product was largely missing exact carry and boundary information. The remaining mathematical task is not to confuse the 84 universal failures with unknown authentic carries; it is to derive a root-history invariant or a genuinely closed transition on a smaller abstraction, especially for the 63 cases with non-singleton active-branch projection.
 
 ## Reproduction and data
