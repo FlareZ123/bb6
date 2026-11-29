@@ -60,7 +60,7 @@ def accepted : List PartialMachine := [
 theorem accepted_cover (B : Nat) (hB : 2000 ≤ B) :
     ∀ p ∈ accepted, ∀ m, compatible p m → WeightedBound B m := by
   intro p hp m hm k d hk hd
-  simp only [accepted,List.mem_cons,List.mem_nil_iff,false_or] at hp
+  simp [accepted] at hp
   rcases hp with rfl|rfl|rfl|rfl|rfl|rfl|rfl
   · exact Nat.le_trans (BB6.Agent32Raw30ZeroLD.cover m hm k d hk hd) (by omega)
   · exact Nat.le_trans (BB6.Agent32Raw30OneLC.cover m hm k d hk hd) (by omega)
