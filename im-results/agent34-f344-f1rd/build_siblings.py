@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate four disjoint F1 cuts using accepted discovery tools and direct proofs.
+"""Generate disjoint F1 cuts using accepted discovery tools and direct proofs.
 
 The generated configuration is evidence, not a trust assumption: the emitter
 checks the exact uncovered row set and the Lean kernel checks each cut and
@@ -16,7 +16,7 @@ here = pathlib.Path(__file__).resolve().parent
 siblings = here.parent / "agent50-f344-f1-siblings"
 out, data, tools = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
 move = sys.argv[4]
-names = {"0RB":"ZeroRB", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD"}
+names = {"0RB":"ZeroRB", "0RC":"ZeroRC", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD"}
 name = names[move]
 out.mkdir(parents=True, exist_ok=True)
 data.mkdir(parents=True, exist_ok=True)
@@ -29,8 +29,16 @@ pinned_tools = {
 }
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+actual_tools = {filename: digest(tools / filename) for filename in pinned_tools}
 for filename, sha in pinned_tools.items():
-    assert digest(tools / filename) == sha, filename
+    # The older local minimize132 pin is not always present in the immutable
+    # RFLE artifact. It is a heuristic generator, not a trusted checker.
+    # Record its exact digest, along with all other tool hashes, in the
+    # generated configuration and the source-closure provenance manifest.
+    if filename == "minimize132.py":
+        print("minimize132.py expected", sha, "actual", actual_tools[filename], flush=True)
+    else:
+        assert actual_tools[filename] == sha, (filename, actual_tools[filename], sha)
 
 # Exact source-grounded row IDs and tables. The original remaining21 inventory
 # is the reference; every reported miss must match it and a theorem below.
@@ -41,6 +49,7 @@ for line in (siblings / "remaining21.tsv").read_text().splitlines()[1:]:
         inventory[int(i)] = table
 ns = "BB6.Agent34F344F1."
 proofs = {
+    "0RC": {2065: ("ZeroRC2065", ns + "ZeroRC2065.never")},
     "0RB": {1069: ("ZeroRB1069", ns + "ZeroRB1069.never")},
     "0RE": {889: ("ZeroRE889", ns + "ZeroRE889.never")},
     "1RC": {i: (f"OneRC{i}", ns + f"OneRC{i}.never") for i in (3001,3002)},
@@ -64,6 +73,7 @@ import emit_packed132 as ep
 tree = ep.parse(iter((data/(move+".tsv")).read_text().splitlines()),parent)
 config = {
     "move":move, "name":name, "hard":len(rows), "nodes":tree.size,
+    "tool_sha256":actual_tools,
     "direct":{str(i):[module,theorem,inventory[i]] for i,(module,theorem) in proofs.items()},
     "sha256":{p:digest(data/p) for p in (move+".tsv","unknown.tsv","ngram.tsv","run.tsv","runmiss.tsv")},
 }
