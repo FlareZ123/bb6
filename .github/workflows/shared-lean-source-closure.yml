@@ -57,6 +57,14 @@ jobs:
           run-id: 45554648116
           name: canonical77-certified
           path: /tmp/a47-canonical
+      - name: Download accepted Raw40 seven-E0 closure
+        if: ${{ inputs.preparation_profile == 'raw40-e0-child' && inputs.root == 'im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46231272694
+          name: compiled-lean-source-closure
+          path: /tmp/raw40-e0-seven
       - name: Download accepted Raw36 D101 source dependency closure for D112
         if: ${{ inputs.preparation_profile == 'raw36-d112' }}
         uses: actions/download-artifact@v4
@@ -177,7 +185,7 @@ jobs:
             test -f im-results/agent19-raw40-cut/prepare_a1lc_0lc.py
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean) ;;
+              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
@@ -513,6 +521,7 @@ jobs:
               python3 prepare_e0_child.py 1LE 0RB
               python3 prepare_e0_child.py 1LE 0RC
               ;;
+            */Raw40TenFamilyE0EightCount.lean) python3 prepare_e0rf_recipe.py; python3 prepare_e0_child.py 0LE 0RF ;;
             */Raw40E0Five.lean|*/Raw40E0Six.lean|*/Raw40E0Seven.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
               python3 prepare_a1le_e0.py
               python3 prepare_e0_child.py 0LE 0RE
@@ -532,6 +541,10 @@ jobs:
                   python3 prepare_e0_child.py 0LE 0RB
                   ;;
               esac
+              if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0Refinement.lean ]]; then
+                python3 prepare_e0rf_recipe.py
+                python3 prepare_e0_child.py 0LE 0RF
+              fi
               ;;
             *) exit 1 ;;
           esac
@@ -599,7 +612,12 @@ jobs:
             # prepare_a0la.py explicitly uses agent32-raw59's generator.
             # The raw42 FastBiDFA module has a different source identity.
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
-            precompiled+=(--precompiled-manifest /tmp/a46-canonical-manifest.json --precompiled-dir /tmp/a47-canonical)
+            if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightCount.lean ]]; then
+              overrides+=(--source-root /tmp/raw40-e0-seven/compiled)
+              precompiled+=(--precompiled-manifest /tmp/raw40-e0-seven/manifest.json --precompiled-dir /tmp/raw40-e0-seven/compiled)
+            else
+              precompiled+=(--precompiled-manifest /tmp/a46-canonical-manifest.json --precompiled-dir /tmp/a47-canonical)
+            fi
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
             precompiled+=(--precompiled-manifest /tmp/d112-deps/precompiled-manifest.json --precompiled-dir /tmp/d112-deps)
             overrides+=(--source-root /tmp/d112-deps)
