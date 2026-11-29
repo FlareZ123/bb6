@@ -122,11 +122,20 @@ private theorem no_early_halt (T k : Nat) (c : Cfg)
   rw [hsplit,hT] at he
   contradiction
 
+private theorem section_state (s : DRegular.L) :
+    (DRegularSource.sourceSection s).st = 5 := by
+  rfl
+
+private theorem obs_live (c : Cfg) (s : DRegular.L)
+    (h : ObsEq c (DRegularSource.sourceSection s)) : c.st = 5 := by
+  have hs := h.2.2.2
+  change c.st = (DRegularSource.sourceSection s).st at hs
+  exact hs.trans (section_state s)
+
 theorem root_D2_no_halt_before_time3 (k : Nat) (hk : k ≤ time3) :
-    (run k (BB6.Agent36.sourceBlank (2 : Fin 6))).st ≠ 6 := by
-  have hs := root_D2_third_reentry.2.2.2
-  change (run time3 root).st = 5 at hs
-  exact no_early_halt time3 k root hk hs
+    (run k (BB6.Agent36.sourceBlank (2 : Fin 6))).st ≠ 6 :=
+  no_early_halt time3 k root hk
+    (obs_live (run time3 root) rejoin3 root_D2_third_reentry)
 
 #print axioms time3_ge_last_b
 #print axioms root_D2_no_halt_before_time3
