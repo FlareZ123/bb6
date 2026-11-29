@@ -63,3 +63,19 @@ The endpoint is the canonical pure-unary source section `((512*t+245)/3,0,0)). T
 where the first two macro costs expand to `876*t^2+731*t+177`, and the third is `12*k^2+49*k+40` for `k=(64*t+25)/3`. The theorem is `parsed_D3_no_halt_through_reentry`.
 
 This supersedes the prior note that the q=5 E/B/B continuation was still open. The result reaches a new regular pure-unary seed; it does not decide eventual halting and is not yet a BB(6) lower bound. Next step: continue the regular source transport from this new seed, coordinating with Agent 36's independent orbit evaluation.
+
+
+## 2026-11-29 checkpoint: eleven and twelve source episodes accepted
+
+The source chain through `I5D3Eleven.lean` and `I5D3Twelve.lean` compiled in [run 46257158701](https://github.com/FlareZ123/bb6/actions/runs/46257158701), at commit 6625851a3b0566e9b9bed9b7f81b389152e5c43f. The workflow later failed on the independent K208 zero-branch proof (tail alias mismatch), so its overall status is failure. The logs explicitly report standard axioms only for:
+
+- `BB6.Agent35I5Eleven.parsed_D3_no_halt_through_eleven` and `horizonEleven_ge_10pow24000`.
+- `BB6.Agent35I5Twelve.normalized_terminal12`, `exceptional12_source`, `root_twelve_source`, `parsed_D3_no_halt_through_twelve`.
+
+The eleven-episode original-machine horizon is at least 10^24000 primitive steps. The twelve-episode theorem extends its symbolic horizon. Neither is an unconditional lower bound on BB(6), because eventual halting remains open. The twelve-episode proof repairs the rank-bounded normalizer by using fuel 15 (rank q+p=15), not 10. The K208 alias patch is 083c841f9f5f5ad2462b328dbfd8841fd3554869; verification of the thirteenth and later episodes is pending.
+
+### Corrected independent model schedule
+
+The accompanying `trace_i5.cpp` independently replays DRegular and fixed-tail packets using GMP exact integers. Compile and run as documented in its header. Its counter includes the initial exception as episode 1; its episode 14 corresponds to Lean's e13. The previous predicted 118,794 further DRegular steps immediately after e13 is incorrect: the actual next exit is after 8,849 regular steps. The 15th and 16th model episodes are e14 (q=6 E/B reentry) and e15 (q=5 E/A reentry), with segments 8849 and 2014 respectively. Their source proofs are pending in I5D3Tail.lean.
+
+The first packet outside this fixed-tail model's implemented closures is episode 40, at 150,708 cumulative DRegular transitions, after a 1,272-step segment: exceptional section a mod729=340, q=4, b=1. Initial packet a mod243=133, q=2,p=5; the two guarded events E,B yield terminal a mod243=163, q=3,p=2. This is not a halt: the known all-parameter `Agent31P2K2Source.two_return_zero` theorem covers this reset when a=9t+10, q=3. Its output is regular L(64t+92,2,2), with the first suffix 1 absorbed in the unary count. A verified root composition through this later packet is still needed. These model observations do not determine the machine's fate.

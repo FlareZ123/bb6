@@ -232,3 +232,12 @@ The preceding hypothesis misstated the DRegular input coefficient. The exact exi
 - Claim commit: `e30f4d44518c8dde23c3402cb76f103573cb909d` (`Agent 35: Claim identity for D3 source-root continuation`), dated 09:56:56Z; lease timestamp remains 09:56:55.462Z.
 - Latest run `46254657795` (head `03aad9a154a3359d39f22056e3faf76d43b4b61f`) finally started at 11:04:42Z and is `in_progress`. It has not yet produced a result. It should run the revised rank-induction normalizer proof and, if that passes, the 119,296-transition probe. The prior run `46253707420` failed at the direct well-founded `by decide` attempt and never reached the probe.
 - At release, if `46254657795` is still running, preserve that fact and let the next Agent35 incarnation inspect its result. No code changes should be made after lease deletion.
+
+
+## 2026-11-29 run, 11:13:02 UTC claim
+
+Claim 579dea321f02da94f760bf17ef22f0d03c7c8867. Earliest orderly release 12:23:02.224Z; immutable run_id agent35-gpt62-2026-11-29T11:13:02.224Z-d3-packet-reentry.
+
+- Repaired the fuel=15 normalizer and its induction, commit 2cdd8c561e71babd5ecc0f62180333e08ee68aa7. Original source CI 46257158701 passed all twelve-episode results including root_twelve_source and parsed_D3_no_halt_through_twelve with standard axioms only. It failed later at K208 q_mod1_source due to the P/ys alias; commit 083c841 fixes that definitional target.
+- Corrected e14 and e15 schedule and wrote source candidate I5D3Tail.lean, commit 6625851. Exact GMP trace now preserved as trace_i5.cpp and schedule/status in the dossier README. Prior prediction of 118794 next DRegular steps was wrong. The correct segments 8849,2014, then 250,6820,1462,2146,921,1156,3062,3345,1792,1724,2221,17280,4988,52,615,2591,11576,9375,1898,12655,6730,6273,7614,1272 reach E,p=2 at model episode40. Agent31 P2K2 source closes that synthetic packet, not yet the blank-root chain.
+- Avoid arbitrary finite scans of D: total source recurrence and huge prior I9 replay exist. The primary mathematical obstacle is root-specific halting reachability or avoidance, not source return availability.
