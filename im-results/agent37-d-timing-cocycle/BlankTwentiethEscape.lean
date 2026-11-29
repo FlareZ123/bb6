@@ -2,6 +2,7 @@ import Lean.Elab.Tactic.Omega
 import BlankNineteenthRejoin
 import ExceptionalE7ThirdReturnEscape
 import DRegularFast
+import DRegularSourceBlocked
 
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 55000
@@ -54,16 +55,27 @@ def exception20Time : Nat :=
 theorem blank_twentieth_exception :
     ObsEq (run exception20Time blank)
       (DRegularSource.sourceSection ⟨9*t20+7,5,1⟩) := by
-  apply BB6.Agent25RootChain.extend_regular blank
-    BB6.Agent2NineteenthRoot.reentry19Time
-    2040 seed20 ⟨9*t20+7,5,1⟩
-  · constructor
-    · change 64*BB6.Agent2NineteenthRoot.t19+113 ≥ 2
-      omega
-    · right
-      rfl
-  · exact terminal2040_exact
-  · exact BB6.Agent2NineteenthRoot.blank_nineteenth_reentry
+  have hmodel : DRegular.run (64*31+56) seed20 =
+      some ⟨9*t20+7,5,1⟩ := by
+    simpa only [show 64*31+56 = 2040 by decide] using
+      terminal2040_exact
+  have hsegment := BB6.Agent37DRegularSourceBlocked.source_transport_blocked
+    64 31 56 seed20 ⟨9*t20+7,5,1⟩ seed20_canon hmodel
+  have hsegment' :
+      ObsEq
+        (CryptidBoundary.run (DRegular.accumulated 2040 seed20)
+          (DRegularSource.sourceSection seed20))
+        (DRegularSource.sourceSection ⟨9*t20+7,5,1⟩) := by
+    simpa only [show 2040 = 64*31+56 by decide] using hsegment
+  simpa only [exception20Time] using
+    (source_chain
+      BB6.Agent2NineteenthRoot.reentry19Time
+      (DRegular.accumulated 2040 seed20)
+      blank
+      (DRegularSource.sourceSection seed20)
+      (DRegularSource.sourceSection ⟨9*t20+7,5,1⟩)
+      BB6.Agent2NineteenthRoot.blank_nineteenth_reentry
+      hsegment')
 
 def packet20Time : Nat :=
   BB6.Agent2E7ThirdReturnEscape.totalTime u20 5

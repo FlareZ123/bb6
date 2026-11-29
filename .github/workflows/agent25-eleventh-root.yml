@@ -78,7 +78,7 @@ jobs:
       - name: Overlay current episode 20–30 proof modules
         run: |
           T=im-results/agent37-d-timing-cocycle
-          for module in BlankTwentiethEscape BlankTwentiethRejoin BlankTwentyFirstRejoin BlankTwentySecondRejoin BlankTwentyThirdRejoin BlankTwentyFourthRejoin BlankTwentyFifthRejoin BlankTwentySixthRejoin BlankTwentySeventhRejoin BlankTwentyEighthRejoin BlankTwentyNinthRejoin BlankThirtiethRejoin Seed31Probe; do
+          for module in DRegularSourceBlocked BlankTwentiethEscape BlankTwentiethRejoin BlankTwentyFirstRejoin BlankTwentySecondRejoin BlankTwentyThirdRejoin BlankTwentyFourthRejoin BlankTwentyFifthRejoin BlankTwentySixthRejoin BlankTwentySeventhRejoin BlankTwentyEighthRejoin BlankTwentyNinthRejoin BlankThirtiethRejoin Seed31Probe; do
             cp "extension/$T/$module.lean" "source/$T/$module.lean"
           done
       - name: Install Lean 4.36.0-rc2
@@ -99,6 +99,15 @@ jobs:
         run: |
           cp prior-artifact/lean-audit.log source/lean-audit.log
           tar -xzf prior-artifact/lean-stage.tar.gz -C source
+      - name: Compile bounded DRegular source-transport helper
+        if: ${{ inputs.stage == '3c' }}
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee -a lean-audit.log) 2>&1
+          T=im-results/agent37-d-timing-cocycle
+          lean -DmaxRecDepth=55000 -o "$T/DRegularSourceBlocked.olean" "$T/DRegularSourceBlocked.lean"
       - name: Compile selected checkpoint
         working-directory: source
         shell: bash
