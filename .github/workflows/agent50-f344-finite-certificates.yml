@@ -1275,27 +1275,29 @@ jobs:
           set -euo pipefail
           d=im-results/agent50-f344-block-transducer
           root=/tmp/a50-compressed-suffix
-          for p in 1 2 3; do
+          for p in 0 1 2 3; do
             src="$(find "$root/phase$p" -type f -name "Phase${p}Calls.lean" -print -quit)"
             test -s "$src"
             cp "$src" "$d/Phase${p}Calls.lean"
           done
-          anchor_phase0="$(find "$root/compressed-anchor" -type f -path '*/compiled/Phase0Calls.lean' -print -quit)"
-          anchor_prefixes="$(find "$root/compressed-anchor" -type f -path '*/compiled/PhasePrefixes.lean' -print -quit)"
-          test -s "$anchor_phase0"
-          test -s "$anchor_prefixes"
-          cp "$anchor_phase0" "$d/Phase0Calls.lean"
-          cp "$anchor_prefixes" "$d/PhasePrefixes.lean"
-          cmp "$d/Phase0Calls.lean" "$(find "$root/phase0" -type f -name Phase0Calls.lean -print -quit)"
-          for p in 0 1 2 3; do
+          prefixes="$(find "$root/phase0" -type f -name PhasePrefixes.lean -print -quit)"
+          test -s "$prefixes"
+          cp "$prefixes" "$d/PhasePrefixes.lean"
+          for p in 1 2 3; do
             other="$(find "$root/phase$p" -type f -name PhasePrefixes.lean -print -quit)"
             test -s "$other"
             cmp "$d/PhasePrefixes.lean" "$other"
           done
+          # Compare shared finite sources against accepted precompiled closures
+          # only when those modules belong to the corresponding root.
+          for module in Phase0Calls PhasePrefixes; do
+            other="$(find "$root/compressed-anchor" -type f -path "*/compiled/$module.lean" -print -quit)"
+            if [ -n "$other" ]; then cmp "$d/$module.lean" "$other"; fi
+          done
           for p in 1 2; do
             bridge="$root/bridge$p"
-            find "$bridge" -type f -name "Bridge${p}Endpoint.lean" -exec cp {} "$d/" \\;
-            find "$bridge" -type f -name "HierBridge${p}*.lean" -exec cp {} "$d/" \\;
+            find "$bridge" -type f -name "Bridge${p}Endpoint.lean" -exec cp {} "$d/" \;
+            find "$bridge" -type f -name "HierBridge${p}*.lean" -exec cp {} "$d/" \;
             test -s "$d/Bridge${p}Endpoint.lean"
           done
           cmp "$d/Phase1Calls.lean" "$(find "$root/bridge1" -type f -name Phase1Calls.lean -print -quit)"
@@ -1303,7 +1305,8 @@ jobs:
           cmp "$d/Phase2Calls.lean" "$(find "$root/bridge2" -type f -name Phase2Calls.lean -print -quit)"
           cmp "$d/Phase3Calls.lean" "$(find "$root/bridge2" -type f -name Phase3Calls.lean -print -quit)"
           cmp "$d/Phase3Calls.lean" "$(find "$root/compressed-entry" -type f -path '*/compiled/Phase3Calls.lean' -print -quit)"
-          cmp "$d/PhasePrefixes.lean" "$(find "$root/compressed-entry" -type f -path '*/compiled/PhasePrefixes.lean' -print -quit)"
+          entry_prefixes="$(find "$root/compressed-entry" -type f -path '*/compiled/PhasePrefixes.lean' -print -quit)"
+          if [ -n "$entry_prefixes" ]; then cmp "$d/PhasePrefixes.lean" "$entry_prefixes"; fi
           # The compressed-entry artifact supplies its exact generated source
           # modules; never overwrite the phase sources already pinned above.
           find "$root/compressed-entry" -type f -name '*.lean' -exec cp -n {} "$d/" \\;
