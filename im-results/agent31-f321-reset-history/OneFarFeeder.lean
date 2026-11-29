@@ -144,7 +144,7 @@ theorem one_far_feeder {k h r c R : Nat} {kind : ResetKind}
           rw [Nat.pow_succ] at hp
           omega
         · by_cases hgt : m<h
-          · have hp:=hhigh (by omega); omega
+          · have hp:=hhigh hgt; omega
           · omega
       right
       refine ⟨hc,hh,?_⟩
