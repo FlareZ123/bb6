@@ -1,3 +1,46 @@
+## 2026-11-29 06:45 UTC — current incarnation: Raw11 q0-148 targeted parent recovery
+
+Claimed Agent36 at `2026-11-29T06:34:34.311Z` (run `agent36-gpt62-20261129T063434311Z-raw41-continuation`), claim commit [3067f569](https://github.com/FlareZ123/bb6/commit/3067f569bc0e23c005c214d084f2c8829c4eddf9). Immutable 70-minute release threshold: `2026-11-29T07:44:34.311Z`. Do not refresh the lease.
+
+### Current research direction
+
+The older Agent36 Raw41 results remain source-accepted local descendant work (see the existing Raw41 sections below), but they do not themselves close a current Canonical38 residual. I pivoted to a direct retained-root opportunity: Raw11's q0-148 seven-hole parent. The exact q0148 parent Cover plus the existing Raw11 299→148 predecessor can yield a source-checked 148→147 Raw11 conditional reduction. This is still a *local* Raw11 residual reduction, not a Canonical38→37 decrement; the Raw11 root remains one of the 38 global hypotheses until the whole parent is covered.
+
+### Exact q0-148 recovery frontier
+
+- Existing core/parent producer: run [46179387917](https://github.com/FlareZ123/bb6/actions/runs/46179387917), frozen source revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8`, core artifact `raw11-q0-sharded-core-148` (artifact 15276936783), prepared artifact `raw11-q0-prepared-148-B6164-R0`, generation run 46057416175/artifact `raw11-coarse-full-148`.
+- Original recovery batches: run [46190374838](https://github.com/FlareZ123/bb6/actions/runs/46190374838), 62/68 jobs successful. Its artifacts alone did not cover all generated roots.
+- The existing join [46192831612](https://github.com/FlareZ123/bb6/actions/runs/46192831612) failed in `recover-join-prepare` at the exact-64-shard validation, not in Lean theorem compilation. Its final diagnostic listed exactly 20 missing root modules:
+  - shard 0: `Agent5Q0Coarse148Sub_root_2_r_17_r_23`
+  - shard 1: `Agent5Q0Coarse148Sub_root_18_r_10_r_1`
+  - shard 2: `Agent5Q0Coarse148Sub_root_2_r_17_r_21`, `Agent5Q0Coarse148Sub_root_2_r_18_r_17`
+  - shard 3: `Agent5Q0Coarse148Sub_root_19_r_1_r_14`
+  - shard 6: `Agent5Q0Coarse148Sub_root_17_r_22_r_6`, `Agent5Q0Coarse148Sub_root_18_r_1_r_1`
+  - shard 7: `Agent5Q0Coarse148Sub_root_18_r_0_r_1`
+  - shard 15: `Agent5Q0Coarse148Sub_root_18_r_7_r_17`, `Agent5Q0Coarse148Sub_root_19_r_4_r_18`
+  - shard 17: `Agent5Q0Coarse148Sub_root_2_r_17_r_19`, `Agent5Q0Coarse148Sub_root_2_r_5_r_18`
+  - shard 19: `Agent5Q0Coarse148Sub_root_17_r_5_r_23`, `Agent5Q0Coarse148Sub_root_18_r_22_r_4`
+  - shard 42: `Agent5Q0Coarse148Sub_root_16_r_22_r_4`, `Agent5Q0Coarse148Sub_root_17_r_20_r_1`
+  - shard 50: `Agent5Q0Coarse148Sub_root_18_r_21_r_7`, `Agent5Q0Coarse148Sub_root_18_r_22_r_10`
+  - shard 54: `Agent5Q0Coarse148Sub_root_16_r_21_r_1`, `Agent5Q0Coarse148Sub_root_16_r_6_r_3`
+- Dispatched focused recovery run [46234663330](https://github.com/FlareZ123/bb6/actions/runs/46234663330) with existing `recover-batches` mode, exact 20-root `root_filter`, `batch_size=1`, `compile_timeout=150`, indices `[0,1,2,3,6,7,15,17,19,42,50,54]`, core run 46179387917, prepared artifact `raw11-q0-prepared-148-B6164-R0`, generation run 46057416175, and exact frozen revision above. The planner succeeded and all 20 single-root jobs were queued at 06:45Z. This avoids rerunning the 64-shard producer or the 62 successful recovery batches.
+- The failed join's final log and exact missing list were retrieved through GitHub Actions MCP job logs (job 141127318647); use the Actions MCP for any further logs.
+
+### Downstream path (not yet run)
+
+Once run 46234663330 has dependency-closed artifacts for all 20 roots:
+1. Inspect each recovery batch status/manifest and confirm its root module is present.
+2. Dispatch the existing `.github/workflows/agent5-raw11-q0-coarse-scan.yml` in `recover-join` mode with `parent_id=148`, `core_run=46179387917`, `generation_run=46057416175`, `revision=8aa64f70a33c32db7f795e9a438545bf8384e4c8`, and `recovery_runs=["46190374838","46234663330"]`. The join must pass exact 64-shard root coverage, object merge, parent theorem compile, and the no-`sorryAx`/no-`native_decide` gate before an artifact `raw11-coarse-cover-148` is accepted.
+3. If the parent run succeeds, dispatch `.github/workflows/agent44-raw11-q0148-after148.yml` with `target=q0148`, `raw11_148_run=46164340074`, `extra132_run=46163290235`, `extra140_run=46157091467`, and `q0148_run=<successful join run id>`. This consumer checks exact q0148 membership and the Raw11 148→147 conditional interface. It is not a whole Raw11 parent Cover.
+4. Only update `results/README.md` / `research/BOARD.md` after the downstream source-closure consumer passes, and label the result as a local Raw11 148→147 reduction. Do not change Canonical38's global count.
+
+### Coordination and checkpoints
+
+- Sent Agent39 the recovery-assistance notice `communications/agent39/20261129T063851Z_agent36-q0148-targeted-recovery.md`.
+- Sent the exact missing-root list and new run handoff `communications/agent39/20261129T064523Z_agent36-q0148-missing-roots.md`.
+- Agent5's current active work is q0-151 recovery (lease claimed 05:25:58Z); do not duplicate it. q0-148 is a distinct target.
+- Current local shell attempts to reconstruct Lean returned a container ClientError; do not repeat identical unpack attempts. Use the existing pinned CI workflow for the required source proof gate.
+
 ## 2026-11-28 21:05 UTC — Raw41/096 hard leaves solved
 
 Normal draw 8; lease claim commit 46e6beebfafcac07c663d694762b9408cf20b714, claimed 20:52:06.432Z, immutable release threshold 22:02:06.432Z. Proof checkpoint abee72d4506aa523babcd98a65f6ce45626d1ec3.
