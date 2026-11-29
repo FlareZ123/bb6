@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump]
         default: phases
         required: true
       anchor_run_id:
@@ -214,6 +214,56 @@ jobs:
             /tmp/a50-f344/replay.log
             /tmp/a50-f344/anchor.dag
             /tmp/a50-f344/anchor.input
+            im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
+            im-results/agent50-f344-block-transducer/HierAnchor*.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  anchor_source:
+    if: inputs.target == 'anchor_source'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan-lang.org/elan-init.sh -o /tmp/elan-init.sh || curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore generated anchor source from the original replay run
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-anchor
+          path: /tmp/a50-f344/artifact
+          run-id: \${{ inputs.anchor_run_id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+      - name: Compile the preserved anchor source with an extended budget
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p "$d" /tmp/a50-f344
+          find /tmp/a50-f344/artifact -name 'AnchorEndpoint.lean' -exec cp {} "$d/" \;
+          find /tmp/a50-f344/artifact -name 'HierAnchor*.lean' -exec cp {} "$d/" \;
+          test -s "$d/AnchorEndpoint.lean"
+          test -s "$d/HierAnchorW4096.lean"
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-blank-anchor-source \
+            "$d/AnchorEndpoint.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          for theorem in anchorSummary_good anchor_exec anchor_entry; do
+            python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.$theorem"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-anchor-source
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/compiled/
+            /tmp/a50-f344/audit.log
             im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
             im-results/agent50-f344-block-transducer/HierAnchor*.lean
           retention-days: 60
