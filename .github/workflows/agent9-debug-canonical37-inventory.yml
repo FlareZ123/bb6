@@ -1,0 +1,57 @@
+name: Agent 9 inspect Canonical37 source inventory
+
+on:
+  workflow_dispatch:
+    inputs:
+      producer_run_id:
+        description: Producer run containing the blocked source-inventory artifact
+        required: true
+        type: string
+      artifact_name:
+        description: Artifact containing canonical37-source-inventory.json and its log
+        required: true
+        default: canonical38-raw39-raw112-accepted-delta
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download producer evidence
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.producer_run_id }}
+          name: ${{ inputs.artifact_name }}
+          path: /tmp/canonical37-diagnostic
+
+      - name: Print exact inventory blockers
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("/tmp/canonical37-diagnostic")
+          print("FILES")
+          for p in sorted(root.rglob("*")):
+              if p.is_file():
+                  print(p.relative_to(root), p.stat().st_size)
+          inventories = list(root.rglob("canonical37-source-inventory.json"))
+          logs = list(root.rglob("canonical37-source-inventory.log"))
+          if not inventories:
+              raise SystemExit("canonical37-source-inventory.json missing from artifact")
+          for p in inventories:
+              data = json.loads(p.read_text(encoding="utf-8"))
+              print("INVENTORY", p)
+              print(json.dumps(data, indent=2, sort_keys=True))
+          for p in logs:
+              print("INVENTORY LOG", p)
+              print(p.read_text(encoding="utf-8")[-30000:])
+          PY
