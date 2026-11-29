@@ -164,7 +164,8 @@ theorem pos_transfer (L : List Bool) (j d : Nat) :
       change [false]++([true]++(rep X (j+1)++[false]++L)) = _
       rw [← List.append_assoc (rep X (j+1)) [false] L,
         ← List.append_assoc [true] (rep X (j+1)++[false]) L,yword]
-    simpa only [S,rep,List.append_assoc,hl] using h2
+    rw [hl] at h2
+    exact h2
   have H := join0 (join0 h1 h3) (left_sweep L (j+2) 0 d)
   rw [show 4*j+13=4+2*(j+1)+3+2*(j+2) by omega]
   simpa only [Nat.add_zero] using H
@@ -234,7 +235,7 @@ theorem growth0 (k : Nat) :
   have h' : run0 table (4*(3*k+1)+10) (stage0 k) =
       some (sec (2*k+1) 0 2) := by
     unfold stage0 sec
-    rw [triple_ones,show 3*(2*k+1)=2*(3*k+1)+1 by omega]
+    rw [triple_ones (2*k+1),show 3*(2*k+1)=2*(3*k+1)+1 by omega]
     exact h
   have H := join0 (join0 h' (sec_pos (2*k) 0 1)) (pairLoop 0 2 k)
   simpa only [clock0,stage1,Nat.zero_add,show 2+6*k=3*(2*k)+2 by omega] using H
@@ -245,7 +246,7 @@ theorem growth1 (k : Nat) :
   have h' : run0 table (4*(3*k+2)+11) (stage1 k) =
       some (sec (2*k+1+1) 0 2) := by
     unfold stage1 sec
-    rw [triple_ones,show 3*(2*k+1+1)=2*(3*k+2)+2 by omega]
+    rw [triple_ones (2*k+1+1),show 3*(2*k+1+1)=2*(3*k+2)+2 by omega]
     exact h
   have h2 := join0 h' (sec_pos (2*k+1) 0 1)
   have h3 : run0 table (pairClock 2 k) (sec (2*k+1) 2 1) =
