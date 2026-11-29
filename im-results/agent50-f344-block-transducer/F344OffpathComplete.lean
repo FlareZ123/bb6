@@ -401,13 +401,15 @@ def raw0CompleteFrontier (h : F344Never) : RootedFrontier 7014 raw0 :=
 def raw0CompleteResiduals (h : F344Never) : List (List Move × PartialMachine) :=
   residuals (raw0CompleteFrontier h)
 
+attribute [local reducible] f344_p1 f344_p2 f344_p3 f344_p4 f344_p5 f344_p6 f344_p7 f344_p8 f344_final
+
 theorem raw0CompleteResiduals_count (h : F344Never) :
     (raw0CompleteResiduals h).length = 118 := by
   change (residuals (raw0F344Graft (completeF344Frontier h))).length = 118
   rw [raw0F344Graft_count]
   unfold completeF344Frontier
-  repeat rw [expandOnlyWithClosures_residual_count]
-  rw [closed_residual_count]
+  repeat erw [expandOnlyWithClosures_residual_count]
+  erw [closed_residual_count]
   decide +kernel
 
 theorem raw0CompleteFrontier_sound (h : F344Never) :

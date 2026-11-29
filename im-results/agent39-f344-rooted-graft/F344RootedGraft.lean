@@ -224,13 +224,15 @@ def raw0F344Residuals (h : F344Never) :
 
 /-- One F344 descendant is now closed. The 16 untouched A1 residuals and
     184 off-path descendants are retained: exactly 200 residual cylinders. -/
+attribute [local reducible] f344_p1 f344_p2 f344_p3 f344_p4 f344_p5 f344_p6 f344_p7 f344_p8 f344_final
+
 theorem raw0F344Residuals_count (h : F344Never) :
     (raw0F344Residuals h).length = 200 := by
   change (residuals (raw0F344Graft (f344Frontier h))).length = 200
   rw [raw0F344Graft_count]
   unfold f344Frontier
-  repeat rw [expandOnly_residual_count]
-  rw [closed_residual_count]
+  repeat erw [expandOnly_residual_count]
+  erw [closed_residual_count]
   decide +kernel
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
