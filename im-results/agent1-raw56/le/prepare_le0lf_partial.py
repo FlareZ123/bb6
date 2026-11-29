@@ -32,9 +32,9 @@ def main():
       (p.CUT,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),
       (p.FAR,'30cac1862b3b88d7ba596b359a9dc8503163593d'),
       (p.DISC,'8fe2ac5d02e9809ea27904da010833e24b331ad9'),
-      (p.BIDFA/'emit_rungram.py','e11a06c9daf6720ee537e6d2dea27daba20d6723'),
+      (p.BIDFA/'emit_rungram.py','b02ee543248733e282d915bb0c89364451365d35'),
       (p.BIDFA/'FastBiDFA.lean','6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f'),
-      (H.parent/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a'),
+      (H.parent/'emit_rc_rd.py','f770dcc2392571ff373d851813dc568b2c1e8ac7'),
     ]:p.pre.blob(path,hash)
     for name,path in [('cut',p.CUT),('farbank',p.FAR)]:
         subprocess.run(['g++','-std=c++20','-O3',str(path),'-o',str(out/name)],check=True)
