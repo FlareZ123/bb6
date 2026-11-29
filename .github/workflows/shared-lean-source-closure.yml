@@ -568,6 +568,31 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
+      - name: Build pinned Cryptids upstream for F412 source bridge
+        if: ${{ inputs.preparation_profile == 'f412-source-closure' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/google-deepmind/cryptids.git /tmp/f412-cryptids
+          git -C /tmp/f412-cryptids checkout --quiet 3647718b5df22e1a61462dec0376bd204526285a
+          test "$(git -C /tmp/f412-cryptids rev-parse HEAD)" = 3647718b5df22e1a61462dec0376bd204526285a
+          cd /tmp/f412-cryptids
+          printf '%s\\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+          sed -i 's/v4.35.0-rc4/v4.36.0-rc2/g' lakefile.toml
+          rm -f lake-manifest.json
+          lake update
+          lake exe cache get
+          lake build BusyBeaver.Basic BusyBeaver.Bridge Cryptids.Machines
+          upstream_lean_path="$(lake env printenv LEAN_PATH)"
+          test -n "$upstream_lean_path"
+          echo "F412_UPSTREAM_LEAN_PATH=$upstream_lean_path" >> "$GITHUB_ENV"
+          cat > /tmp/f412-cryptids-lean <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$F412_UPSTREAM_LEAN_PATH"
+          exec lean "$@"
+          SH
+          chmod +x /tmp/f412-cryptids-lean
       - name: Reconstruct the accepted Raw10 box18–24 source for F412 integration
         if: ${{ inputs.preparation_profile == 'f412-source-closure' && inputs.root == 'im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean' }}
         run: |
@@ -1455,6 +1480,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             overrides+=(--override CryptidsTapeAdapter=im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean)
+            provenance+=(--provenance-text "google-deepmind/cryptids@3647718b5df22e1a61462dec0376bd204526285a; Lean 4.36.0-rc2; BusyBeaver.Basic, BusyBeaver.Bridge, Cryptids.Machines built")
             provenance+=(--provenance-input im-results/agent4-coverage-smoke/CryptidsHaltIff.lean)
             provenance+=(--provenance-input im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean)
             provenance+=(--provenance-input im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean)
@@ -1487,12 +1513,16 @@ jobs:
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
           fi
+          lean_args=()
+          if [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
+            lean_args+=(--lean /tmp/f412-cryptids-lean)
+          fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/lean-source-closure/compiled \
             --jobs "$jobs" \
             --manifest /tmp/lean-source-closure/manifest.json \
             --label "standalone source closure ${PROOF_ROOT}" \
-            "${overrides[@]}" "${precompiled[@]}" "${claims[@]}" "${provenance[@]}" "$PROOF_ROOT" 2>&1 | tee /tmp/lean-source-closure/compile.log
+            "${lean_args[@]}" "${overrides[@]}" "${precompiled[@]}" "${claims[@]}" "${provenance[@]}" "$PROOF_ROOT" 2>&1 | tee /tmp/lean-source-closure/compile.log
       - name: Audit printed theorem axiom dependencies
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:
