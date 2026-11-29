@@ -782,3 +782,10 @@ Do not treat the previous 19/48 or prospective 20/47 native chain as source-acce
 Fresh validation:
 - e0-counts run `46237239386` is queued with source SHA `418dbe874fbebdb65ad902973e4861cb2f5f0dd9`; it includes the 20Finite/20Native targets.
 - Child-14-only recovery run `46236855878` is now in progress on Ubuntu 22.04. If successful, use its run ID as `root13_child14_run_id` in the parent-only composition dispatch described above.
+
+
+### 2026-11-29 follow-up — source wrapper and isolated parent assembly
+
+- Added a source wrapper in `im-results/agent14-raw139-e0-zeroLF/Raw139E0ZeroLF56AfterSource.lean` (commit `e5046e78d916c98437767992b981f98bb61c25b9`). It imports the conditional 20/47 native interface, derives `zeroLF_source_cover` from `normalized_zeroLF_cover`, and exposes `raw139_p0_from_47_native_source`. This is not yet Lean-accepted; it must be compiled after both the 20Native and final ZeroLF discharge artifacts are available.
+- The artifact-reuse parent-only job now also runs on Ubuntu 22.04 (commit `9662d6ec6a38886e43c837372fb113fb274723f5`) to avoid repeating the interrupted runner image.
+- At 07:18Z, child-14-only run `46236855878` was still in progress; e0-counts validation run `46237239386` was queued. Do not dispatch the parent-only job until the child-14 artifact is uploaded.
