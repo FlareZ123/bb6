@@ -1,0 +1,42 @@
+import Raw140RootThreeLocal
+import Raw140RootPlus
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace BB6.Agent15Raw140ThreePlus
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole
+open BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot
+open BB6.Agent15Raw140ThreeRootCut
+
+def remaining := BB6.Agent10Raw140.afterPlus.filter fun e => !matchesThree e.2
+
+theorem remaining_count : remaining.length = 617 := by decide +kernel
+
+theorem sound (m : Machine) (hm : TNFQuotientCompatible root m) :
+    WeightedBound 10000 m ∨ ∃ e ∈ remaining, TNFQuotientCompatible e.2 m := by
+  rcases BB6.Agent10Raw140.plus_sound m hm with hb | ⟨e,he,hq⟩
+  · exact Or.inl hb
+  · by_cases hs : matchesThree e.2 = true
+    · have he' : e ∈ before := (List.mem_filter.mp he).1
+      have hf := of_decide_eq_true (List.all_eq_true.mp root_entries e he')
+      have hc := BB6.Agent15Raw140ThreeRoot.matches_sound e.2 hs
+      exact Or.inl (quotientSafe hf hc.sound m hq)
+    · exact Or.inr ⟨e, by simp [remaining,he,hs], hq⟩
+
+theorem cover_at_bound {B : Nat} (hB : 10000 ≤ B)
+    (hRest : ∀ e ∈ remaining, Cover (WeightedBound B) e.2) :
+    Cover (WeightedBound B) root := by
+  apply Cover.leaf
+  intro m hm
+  rcases sound m (compatible_quotient hm) with hb | ⟨e,he,hq⟩
+  · exact fun k d hk hd => Nat.le_trans (hb k d hk hd) hB
+  · have he' : e ∈ BB6.Agent10Raw140.afterPlus := (List.mem_filter.mp he).1
+    have he'' : e ∈ before := (List.mem_filter.mp he').1
+    have hf := of_decide_eq_true (List.all_eq_true.mp root_entries e he'')
+    exact quotientSafe hf (hRest e he).sound m hq
+
+#print axioms remaining_count
+#print axioms sound
+#print axioms cover_at_bound
+end BB6.Agent15Raw140ThreePlus
