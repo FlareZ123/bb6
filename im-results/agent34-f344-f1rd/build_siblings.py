@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Generate four disjoint F1 cuts using accepted discovery tools and direct proofs.
+
+The generated configuration is evidence, not a trust assumption: the emitter
+checks the exact uncovered row set and the Lean kernel checks each cut and
+empty residual list. Preserve the generated configuration and transcripts.
+"""
+import hashlib
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
+here = pathlib.Path(__file__).resolve().parent
+siblings = here.parent / "agent50-f344-f1-siblings"
+out, data, tools = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
+move = sys.argv[4]
+names = {"0RB":"ZeroRB", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD"}
+name = names[move]
+out.mkdir(parents=True, exist_ok=True)
+data.mkdir(parents=True, exist_ok=True)
+pinned_tools = {
+    "discover": "453f931a83f626d26757c219f626f838e6ed02cd2423009adc6e1983b2d21ac6",
+    "ngram": "d178d6e860d6de028efca1bf0223fbd8746747deac72d43156d690c40ed6367b",
+    "run42.py": "5e5172d8bbddedf4c8a3f8bfa4e8b82fe2b617ba4ccf57b0a56b4cbe3a732305",
+    "minimize132.py": "d3bdc9e2bde9a5433cd015c518b9a1c854113d1f1eb",
+    "emit_packed132.py": "efd1f413c919fb0619264609a0e7674420d6605bfe2a00681d50035ad687fa69",
+}
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+for filename, sha in pinned_tools.items():
+    assert digest(tools / filename) == sha, filename
+
+# Exact source-grounded row IDs and tables. The original remaining21 inventory
+# is the reference; every reported miss must match it and a theorem below.
+inventory = {}
+for line in (siblings / "remaining21.tsv").read_text().splitlines()[1:]:
+    m, i, table, _ = line.split()
+    if m == move:
+        inventory[int(i)] = table
+ns = "BB6.Agent34F344F1."
+proofs = {
+    "0RB": {1069: ("ZeroRB1069", ns + "ZeroRB1069.never")},
+    "0RE": {889: ("ZeroRE889", ns + "ZeroRE889.never")},
+    "1RC": {i: (f"OneRC{i}", ns + f"OneRC{i}.never") for i in (3001,3002)},
+    "1RD": {i: ("OneRDAudit", ns + f"OneRDAudit.Leaf{i}.never") for i in (471,472,2579,3008)},
+}[move]
+assert set(inventory) == set(proofs), (inventory, proofs)
+parent = "1RB0RC0LA---1LD---1LE---1RF------" + move
+subprocess.run([str(tools/"discover"), parent, "6", "1000", "5", "-", "-", str(data/move)], check=True)
+rows = (data/(move+".open")).read_text().splitlines()
+for i, table in inventory.items():
+    assert rows[i] == table, (i, rows[i], table)
+(data/"unknown.tsv").write_text("".join(f"{i} {t}\n" for i,t in enumerate(rows)))
+with (data/"unknown.tsv").open() as f, (data/"ngram.tsv").open("w") as g, (data/"misses.tsv").open("w") as h:
+    subprocess.run([str(tools/"ngram"),"10"],stdin=f,stdout=g,stderr=h,check=True)
+with (data/"misses.tsv").open() as f, (data/"run.tsv").open("w") as g, (data/"runmiss.tsv").open("w") as h:
+    subprocess.run([sys.executable,str(tools/"run42.py")],stdin=f,stdout=g,stderr=h,check=True)
+misses = {int(line.split()[0]) for line in (data/"runmiss.tsv").read_text().splitlines()}
+assert misses == set(proofs), (misses, set(proofs))
+sys.path.insert(0,str(tools))
+import emit_packed132 as ep
+tree = ep.parse(iter((data/(move+".tsv")).read_text().splitlines()),parent)
+config = {
+    "move":move, "name":name, "hard":len(rows), "nodes":tree.size,
+    "direct":{str(i):[module,theorem,inventory[i]] for i,(module,theorem) in proofs.items()},
+    "sha256":{p:digest(data/p) for p in (move+".tsv","unknown.tsv","ngram.tsv","run.tsv","runmiss.tsv")},
+}
+config_path = data/(move+".json")
+config_path.write_text(json.dumps(config,indent=2)+"\n")
+shutil.copyfile(here.parent/"agent50-f344-f1-onele"/"F1OneLEBase.lean",out/"F1OneLEBase.lean")
+# Repository sources are resolved in place by lean_compile_closure.py;
+# emitter imports the fully qualified direct theorem modules.
+subprocess.run([sys.executable,str(siblings/"emit.py"),str(out),str(data),str(tools),str(config_path)],check=True)
+root=out/("F1"+name+".lean")
+print("ROOT SHA256",digest(root),root.name)
+print(json.dumps(config,indent=2))
