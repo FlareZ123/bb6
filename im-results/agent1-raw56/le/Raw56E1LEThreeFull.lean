@@ -25,7 +25,14 @@ def one1RC : PartialMachine := refine p (4,false) (some ⟨true,true,2⟩)
 def one1RF : PartialMachine := refine p (4,false) (some ⟨true,true,5⟩)
 
 theorem remaining3_tables_perm :
-    List.Perm (remaining3.map (fun e => e.2)) [one0LA,one1RC,one1RF] := by decide
+    List.Perm (remaining3.map (fun e => e.2)) [one0LA,one1RC,one1RF] := by
+  apply List.Perm.of_eq
+  apply List.ext_getElem
+  · simp only [List.length_map, count3, List.length_cons, List.length_nil]
+  · intro i hi hj
+    have hh : i < 3 := by simpa only [List.length_map,count3] using hi
+    have hc : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+    rcases hc with rfl|rfl|rfl <;> apply sameTable_sound <;> decide
 
 /-- Consume the complete 0RF child Cover, leaving three exact E0 siblings. -/
 theorem sound3_closed : ∀ m, TNFQuotientCompatible p m →
