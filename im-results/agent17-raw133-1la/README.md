@@ -1,6 +1,6 @@
 # Raw133 E0=0RD / D1=1LA six-hole child
 
-<badge>intermediate / not source-accepted</badge>
+**Status:** Intermediate; not source-accepted.
 
 This directory tracks the disjoint six-hole child
 
