@@ -64,7 +64,11 @@ D1=0RD cylinder.  The exported theorem uses only `propext`, `Classical.choice`,
 and `Quot.sound`.  This is a conditional frontier theorem rather than a claim that all
 102 grandchildren are already decided.
 
-## Strongest checked frontier: 83 explicit obligations
+## Strongest checked frontier: 82 explicit obligations
+
+**CI [46260953188](https://github.com/FlareZ123/bb6/actions/runs/46260953188) accepts [D1SecondLevel82Closed.lean](D1SecondLevel82Closed.lean)**, artifact 15310796964. It supplies the accepted D6 C2 weighted-3000 Cover to the 83-interface below. The only remaining hypotheses are Covers at B of the 82 exact entries of `BB6.Agent6D1SecondLevel82Closed.F.frontier`, for B ≥ 3000. D10 C6 also independently has a complete weighted-40000 Cover (CI 46260505441, artifact 15311051197); the 81-only wrapper [D1SecondLevel81Closed.lean](D1SecondLevel81Closed.lean) awaits integration gate 46267412879. Neither interface changes the global canonical37 roster.
+
+### Accepted 83-obligation predecessor
 
 **CI [46257255501](https://github.com/FlareZ123/bb6/actions/runs/46257255501), source pin `43cacca9c0a1bd26a7e4b42b5299d4070d67e96e`, accepts [D1SecondLevel83Closed.lean](D1SecondLevel83Closed.lean)**. Artifact 15308474048 (SHA-256 `6ac90d458d9e32c529439c60261bda86bb84754cf33bab99baa1b599a16eaff5`) contains the final composition and standard-axiom log. The theorem `BB6.Agent6D1SecondLevel83Closed.cover_of_frontier` takes only `B ≥ 3000` and Covers at B of every member of `D1SecondLevel83Factored.frontier`. All seven previously explicit premises of the 83-element factored interface are now supplied by actual child proofs. The 102→83 reduction is within the D1=0RD cylinder; the global Raw139 or canonical37 roster has not been decremented.
 
@@ -137,6 +141,6 @@ The projected zipper stores its scanned cell at the front of the left list. Put 
 
 ## 2026-11-29 update: D6/C2 complete; D10 pumping proofs
 
-The D6/C2 exact child Cover at weighted bound 3000 passed [CI 46258864283](https://github.com/FlareZ123/bb6/actions/runs/46258864283) (219,504 terminal leaves; artifact 15309677945, SHA256 `c427bca9f7f4a7754d9edc4a1b15a7cbcb3a2122eb2a2fb2ca5e79151740c027`). This closes an additional member of the accepted 83-obligation interface. The 82-only composition source `D1SecondLevel82Closed.lean` is awaiting its [integration gate 46260953188](https://github.com/FlareZ123/bb6/actions/runs/46260953188). D6 now has four remaining children C15, C17, C18, C19. C18's repeated runner shutdown is an infrastructure issue, not a reported Lean counterexample.
+The D6/C2 exact child Cover at weighted bound 3000 passed [CI 46258864283](https://github.com/FlareZ123/bb6/actions/runs/46258864283) (219,504 terminal leaves; artifact 15309677945, SHA256 `c427bca9f7f4a7754d9edc4a1b15a7cbcb3a2122eb2a2fb2ca5e79151740c027`). This closes an additional member of the accepted 83-obligation interface. The 82-only composition source `D1SecondLevel82Closed.lean` passed its [integration gate 46260953188](https://github.com/FlareZ123/bb6/actions/runs/46260953188). D6 now has four remaining children C15, C17, C18, C19. C18's repeated runner shutdown is an infrastructure issue, not a reported Lean counterexample.
 
-D10's eleven C1 subbranches have been explored with the established certificate census. Two former C3 open machines have new exact, locally kernel-checked infinite-growth Covers, and a third has a translated-cycle candidate. See [D10 pipeline and pumping results](d10-pipeline/README.md). None of these D10 leaf proofs yet implies a complete D10 child Cover or removal of a canonical root.
+D10's eleven C1 subbranches have been explored with the established certificate census. H1186/H1187 and H1381 now have exact locally kernel-checked nonhalting Covers. H1381's growing/popping gap doubling proves arbitrarily long blank prefixes and resolves the last genuinely unclassified D10 leaf. See [D10 pipeline and pumping results](d10-pipeline/README.md). The complete C6 child Cover passed CI 46260505441; C19's full gate 46267179074 remains pending. C0/C3 gate failures were runner shutdowns, not detected mathematical errors. No D10 parent or canonical root removal is claimed.
