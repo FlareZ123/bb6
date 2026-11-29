@@ -623,6 +623,19 @@ jobs:
           [[ "$RAW44_PARENT_RUN_ID" =~ ^[0-9]+$ ]]
           test -s /tmp/raw44-b10ra-precompiled/manifest.json
           test -s /tmp/raw44-b10ra-precompiled/compiled/Raw44TopJoinB10RA.olean
+          python3 - <<'PY'
+          import json, pathlib
+          w=json.loads(pathlib.Path("im-results/agent16-raw44/b1-0LB-frontier-witnesses.json").read_text())
+          rows=w["external"]
+          assert len(rows)==22, f"expected 22 B1=0LB candidate leaves, got {len(rows)}"
+          assert not w["miss"], f"unresolved B1=0LB leaves: {w['miss']}"
+          assert len({r[0] for r in rows})==22, "duplicate B1=0LB candidate IDs"
+          assert len({r[1] for r in rows})==22, "duplicate B1=0LB candidate literals"
+          for row in rows:
+              assert len(row)==5 and all(str(x) for x in row), row
+              assert (pathlib.Path("im-results/agent38-raw43-pair") / (row[2]+".lean")).is_file(), row[2]
+          print("PASS: 22 unique B1=0LB literals, all with exact source modules")
+          PY
           for id in 133 136; do
             python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
           done
