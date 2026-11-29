@@ -12,6 +12,14 @@ on:
         type: string
         required: true
         default: '148'
+      recover_internal_run:
+        description: Earlier internal-node run containing reusable thin cuts (optional)
+        type: string
+        default: ''
+      recover_groups:
+        description: Comma-separated group IDs whose existing cuts are to be reused
+        type: string
+        default: ''
       revision:
         description: Frozen proof source revision
         type: string
@@ -26,6 +34,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       groups: ${{ steps.partition.outputs.groups }}
+      count: ${{ steps.partition.outputs.count }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +50,8 @@ jobs:
         env:
           ID: ${{ inputs.parent_id }}
           REVISION: ${{ inputs.revision }}
+          RECOVER_RUN: ${{ inputs.recover_internal_run }}
+          RECOVER_GROUPS: ${{ inputs.recover_groups }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -94,8 +105,15 @@ jobs:
           plan=[{'id':i,'roots':g,'modules':len(sets[i]),'bytes':load(sets[i])} for i,g in enumerate(groups) if g]
           print(json.dumps({'terminal_roots':len(seen),'missing':len(allmissing),'groups':plan,'final_join_modules':sorted(allmissing-covered)},indent=2))
           pathlib.Path('/tmp/internal-plan.json').write_text(json.dumps(plan))
+          reuse={int(x) for x in os.environ['RECOVER_GROUPS'].split(',') if x.strip()}
+          assert reuse <= {g['id'] for g in plan}, reuse
+          assert bool(reuse)==bool(os.environ['RECOVER_RUN'])
+          if reuse: assert os.environ['RECOVER_RUN'].isdigit()
+          todo=[{'id':g['id'],'roots':g['roots']} for g in plan if g['id'] not in reuse]
+          print('Reusing groups',sorted(reuse),'compiling groups',[g['id'] for g in todo])
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write('groups='+json.dumps([{'id':g['id'],'roots':g['roots']} for g in plan],separators=(',',':'))+'\n')
+              f.write('groups='+json.dumps(todo,separators=(',',':'))+'\n')
+              f.write('count='+str(len(todo))+'\n')
           PY
       - uses: actions/upload-artifact@v4
         with:
@@ -104,6 +122,7 @@ jobs:
           if-no-files-found: error
   internal:
     needs: plan
+    if: ${{ needs.plan.outputs.count != '0' }}
     strategy:
       fail-fast: false
       max-parallel: 16
@@ -139,10 +158,10 @@ jobs:
           assert roots and all(re.fullmatch(r'Agent5Q0Coarse[0-9]+Sub_root_[0-9_r]+',x) for x in roots)
           pathlib.Path('/tmp/internal-roots.txt').write_text(''.join('/tmp/coarse-generated/'+x+'.lean\n' for x in roots))
           PY
-          mapfile -t ROOTS < /tmp/internal-roots.txt
+          mapfile -t ROOT_FILES < /tmp/internal-roots.txt
           mkdir -p /tmp/internal-cut
           set +e
-          timeout --signal=TERM --kill-after=10s 2100s python tools/lean_compile_closure.py "${ROOTS[@]}" \
+          timeout --signal=TERM --kill-after=10s 2100s python tools/lean_compile_closure.py "${ROOT_FILES[@]}" \
             --source-root /tmp/coarse-generated --workdir /tmp/internal-cut \
             --manifest /tmp/internal-cut/manifest.json --jobs 2 --lean lean \
             --precompiled-manifest /tmp/coarse-union/manifest.json --precompiled-dir /tmp/coarse-union \
@@ -151,7 +170,7 @@ jobs:
           set -e
           if grep -Eq 'sorryAx|native_decide' /tmp/internal.log; then exit 1; fi
           if [ "$RC" != 0 ]; then
-            python tools/lean_compile_closure.py "${ROOTS[@]}" \
+            python tools/lean_compile_closure.py "${ROOT_FILES[@]}" \
               --source-root /tmp/coarse-generated --workdir /tmp/internal-cut \
               --manifest /tmp/internal-cut/manifest.json --manifest-only --allow-missing-objects \
               --artifact-dir /tmp/internal-cut --jobs 2 --lean lean
@@ -177,6 +196,7 @@ jobs:
           retention-days: 30
   join:
     needs: [plan,internal]
+    if: ${{ always() && needs.plan.result == 'success' && (needs.internal.result == 'success' || (needs.internal.result == 'skipped' && needs.plan.outputs.count == '0')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -191,8 +211,20 @@ jobs:
           path: /tmp
       - uses: actions/download-artifact@v4
         with:
+          name: raw11-internal-plan-${{ inputs.parent_id }}
+          path: /tmp/plan
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.outputs.count != '0' }}
+        with:
           pattern: raw11-internal-cut-${{ inputs.parent_id }}-*
           path: /tmp/cuts
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.recover_internal_run != '' }}
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.recover_internal_run }}
+          pattern: raw11-internal-cut-${{ inputs.parent_id }}-*
+          path: /tmp/recovered-cuts
       - name: Install Lean
         run: |
           set -euo pipefail
@@ -202,10 +234,30 @@ jobs:
       - name: Validate and merge new dependency-closed cuts; prove parent
         env:
           ID: ${{ inputs.parent_id }}
+          REVISION: ${{ inputs.revision }}
+          RECOVER_GROUPS: ${{ inputs.recover_groups }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          mapfile -t PARTS < <(find /tmp/cuts -path '*/internal-cut/manifest.json' -printf '%h\n' | sort)
+          python - <<'PY'
+          import json,os,pathlib
+          plan=json.loads(pathlib.Path('/tmp/plan/internal-plan.json').read_text())
+          reuse={int(x) for x in os.environ['RECOVER_GROUPS'].split(',') if x.strip()}
+          parts=[]
+          for g in plan:
+              gid=g['id']
+              base=pathlib.Path('/tmp/recovered-cuts' if gid in reuse else '/tmp/cuts')
+              part=base/('raw11-internal-cut-'+os.environ['ID']+'-'+str(gid))/'internal-cut'
+              m=json.loads((part/'manifest.json').read_text())
+              assert m['proof_source_revision']==os.environ['REVISION'],part
+              absent=set(g['roots'])-{x['module'] for x in m['modules']}
+              assert not absent,(gid,absent)
+              parts.append(str(part))
+          assert len(parts)==len(plan)==len(set(parts))
+          pathlib.Path('/tmp/selected-internal-parts.txt').write_text('\n'.join(parts)+'\n')
+          print('Complete internal-root roster verified:',len(parts),'cuts')
+          PY
+          mapfile -t PARTS < /tmp/selected-internal-parts.txt
           test "${#PARTS[@]}" -gt 0
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-union /tmp/coarse-joined "${PARTS[@]}"
           THEOREM="$(python -c 'import json;print(json.load(open("/tmp/coarse-generated/manifest.json"))["theorem"])')"
