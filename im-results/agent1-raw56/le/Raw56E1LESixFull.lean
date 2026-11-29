@@ -37,5 +37,7 @@ theorem sound6_closed : ∀ m, TNFQuotientCompatible p m →
 
 #print axioms count6
 #print axioms eq1LB
+#print axioms BB6.Agent11Raw56.LE1LB.all_quotient
+#print axioms BB6.Agent11Raw56.LE1LB.cover
 #print axioms sound6_closed
 end BB6.Agent11Raw56.E1LE
