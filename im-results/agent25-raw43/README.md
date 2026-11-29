@@ -1,8 +1,17 @@
-# Raw43: canonical parent cut and five-hole child bounds
+# Raw43: complete seven-hole parent Cover and five-hole child bounds
 
 Parent: `1RB---_1RC---_0RD---_1LD0RB_------_------` (seven holes). First missing transition B1; E/F renaming preserves the parent and blank start.
 
-## Source-accepted progress
+## Current accepted parent Cover and global status (29 November 2026)
+
+The complete seven-hole parent Cover is now source accepted. The exact theorem is `BB6.Agent38Raw43ParentComplete.cover : Cover (WeightedBound 11292) BB6.Agent25Raw43Parent.parent`, with `all_completions` as its direct completion-level corollary. The accepted producer is [CI 46243069699](https://github.com/FlareZ123/bb6/actions/runs/46243069699), artifact **15303735310** (`raw43-parent-complete-proof`, SHA-256 `74792e0306ef98c725385e053526bec69d1539ccd31a72c11befdd23f67e06b0`, 2,590,874,763 bytes). The pinned source head is `c4d5b57606b78115a97820a7515335c6e04685d8`; the receipt records source compilation and successful axiom audits for both theorem roots. See the [accepted receipt](../agent38-raw43-pair/accepted-parent-receipt.json), [parent source](../agent38-raw43-pair/Raw43ParentComplete.lean), and the [combined Raw42/Raw43 parent-cover result](../../results/2026-11-29-raw42-raw43-seven-hole-parent-covers.md).
+
+The parent composition joins 23 accepted child/branch artifact closures (10,439 modules): ExpandedFive discharges 18 branch entries and leaves five residuals; ExpandedNine discharges four more and leaves B0LE; the accepted B0LE complete Cover closes the final residual. The resulting bound is 11,292 for every completion of the seven-hole parent.
+
+The parent literal's membership in the accepted Canonical37 roster passed the exact-parent preflight in [run 46276883241](https://github.com/FlareZ123/bb6/actions/runs/46276883241). This is only preflight evidence, not the global removal theorem. The active global path is Raw112 → Raw47 → Canonical37 → Raw42 → Canonical36 → Raw43 → Canonical35. Raw42's parent Cover is source accepted in run 46207246661; the existing combined consumer workflow must still source-check unique membership, complement soundness, both parent bridges, and the final 35-roster exactness theorem. Until that passes, **no Canonical37→Canonical35 decrement is claimed** and BB(6) remains unresolved.
+
+
+## Historical branch and residual progress before complete parent closure
 
 | E1, with B1=0RE | Weighted bound | Side cycles | Last holes | Split nodes | Additional certificates | CI |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -12,7 +21,7 @@ Parent: `1RB---_1RC---_0RD---_1LD0RB_------_------` (seven holes). First missing
 
 Each child covers all 25^5 = 9,765,625 raw completions. WeightedBound includes first-one delay. Source theorem names respectively `BB6.Agent25Raw43.all43child`, `BB6.Agent25Raw43RD.all43child`, `BB6.Agent25Raw43RD1.all43child`.
 
-`Raw43ParentCut.lean` gives a source-accepted conditional reduction of Raw43 to 21 canonical residuals instead of the 23 from the initial two-level cut. It absorbs 0LE and 0RD, not yet 1RD. See [45922648873](https://github.com/FlareZ123/bb6/actions/runs/45922648873), exact theorem `BB6.Agent25Raw43Parent.cover`. **Raw43 remains open**; this is not a canonical roster deletion.
+`Raw43ParentCut.lean` gives a source-accepted conditional reduction of Raw43 to 21 canonical residuals instead of the 23 from the initial two-level cut. It absorbs 0LE and 0RD, not yet 1RD. See [45922648873](https://github.com/FlareZ123/bb6/actions/runs/45922648873), exact theorem `BB6.Agent25Raw43Parent.cover`. This earlier partial cut is superseded by the complete parent Cover above; it is not itself a canonical roster deletion.
 
 ## Universal growth
 
@@ -43,7 +52,7 @@ The exact open roster, split census and FAR candidates are in `spec_*.json`. `di
 
 The 0RC certificates include five new universal nonhalting machine proofs: digit-stack M2, paired alternating-block returns for 0RE, base-four counter M146, and alternating-block M155. Source files `Raw43B0RCC0LEM2.lean`, `Raw43B0RCC0REGrowth.lean`, `Raw43B0RCC1LEM146.lean`, `Raw43B0RCC1REM155.lean`. The 0RA candidates use 869 FAR, 297 BiDFA, 7 late halts and 9 late cycles; eleven hard leaves resolved with periodic-block BiDFA compression, including period-2 mod-3 cases. No additional residual candidate remains in these three branches.
 
-For source-accepted children, use manual `agent10-four-hole.yml` targets `raw43-b1rc-compose`, `raw43-b0rc-compose`, `raw43-b0ra-compose` with `raw43_b1rc_pins` mapping child variants to successful run IDs. Exact Lean dependency manifests permit artifact reuse. Earlier 13-E1-child composition was interrupted by runner shutdown; no complete seven-hole parent claim yet.
+For source-accepted children, use manual `agent10-four-hole.yml` targets `raw43-b1rc-compose`, `raw43-b0rc-compose`, `raw43-b0ra-compose` with `raw43_b1rc_pins` mapping child variants to successful run IDs. Exact Lean dependency manifests permit artifact reuse. Earlier 13-E1-child composition was interrupted by runner shutdown; it was superseded by the complete 23-input parent composition accepted in run 46243069699.
 
 ### Expanded five-branch candidate bank
 
@@ -112,7 +121,7 @@ The E1=0LE child now has a complete candidate audit at weighted threshold 727. I
 |1LC|684|0|
 |1LD|85|0|
 
-The E1-specific generator accepts explicit `b1re_e1*` names and uses slot 9, distinct from E0 slot 8. No full B1=1RE or Raw43 parent Cover is established.
+The E1-specific generator accepts explicit `b1re_e1*` names and uses slot 9, distinct from E0 slot 8. This was the state at that historical checkpoint; the complete Raw43 parent Cover was subsequently accepted in run 46243069699.
 
 ### B1=1RE, E1=0LC: M41 binary-counter closure
 
@@ -142,9 +151,9 @@ The remaining E0=1LF i746 candidate `1RB---_1RC0LE_0RD1RE_1LD0RB_1LF1RA_0RA0LF` 
 
 The three surviving B1=0LE, E0=1LF recurrence leaves i330/i331/i396 are now covered by the shared quantified binary-counter theorem in `Raw43B0LEE1LFTriple.lean`. Original-source CI run **46131170014** succeeded, so this is no longer a local-model-only claim. The theorem proves nonhalting for all compatible completions of the three machines; it is consumed by `prepare_b0le_bank.py` when assembling the complete 1LF child.
 
-The accepted global quotient frontier advanced independently from Canonical40 to **Canonical39** through Raw39 (run **46129131784**). Raw43 has therefore been retargeted to that exact lineage. `Raw43Canonical39Membership.lean` proves unique Raw43 membership in `BB6.Agent11Raw39Canonical39Successor.roster39`; `Raw43Canonical39Conditional.lean` removes it under an explicit `Cover (WeightedBound 6766859)` premise and yields exactly **38** remaining representatives. `check_canonical39_after_raw39.py` reconstructs/authenticates the Raw39 predecessor and source-checks this cumulative 39→38 theorem. CI run **46132342154** is the corresponding source gate. No 38-count is accepted from this line until that gate succeeds, and the premise is not discharged until the complete Raw43 parent Cover is source accepted.
+The accepted global quotient frontier advanced independently from Canonical40 to **Canonical39** through Raw39 (run **46129131784**). Raw43 has therefore been retargeted to that exact lineage. `Raw43Canonical39Membership.lean` proves unique Raw43 membership in `BB6.Agent11Raw39Canonical39Successor.roster39`; `Raw43Canonical39Conditional.lean` removes it under an explicit `Cover (WeightedBound 6766859)` premise and yields exactly **38** remaining representatives. `check_canonical39_after_raw39.py` reconstructs/authenticates the Raw39 predecessor and source-checks this cumulative 39→38 theorem. CI run **46132342154** is the corresponding source gate. The Raw43 parent Cover is now source accepted (run 46243069699), but this historical Canonical39 route is not the active global integration path; its own consumer remains conditional.
 
-The complete Raw43 parent DAG is staged at weighted bound **11292** in `Raw43ParentComplete.lean`. Current source-acceptance work is converting candidate-complete B1RA/B1LB/B1LA/B1LE/B1RE/B0LE branches into accepted whole-branch artifacts. Several large child audits were repeatedly terminated by runner exit 143 after valid Lean progress. Commit **6b5821d4bebbb9030d1656f25404ce3edd345492** extends the existing semantics-preserving BiDFA batching mechanism to the six shutdown-prone outer variants; this changes module granularity only, preserving theorem namespaces and proof claims.
+The complete Raw43 parent DAG is staged at weighted bound **11292** in `Raw43ParentComplete.lean`. This was the pre-acceptance state. The complete parent composition is now source accepted in run 46243069699; 23 accepted child/branch artifact closures (10,439 modules) were merged, with ExpandedFive, ExpandedNine, and B0LE closing the final residual. Commit **6b5821d4bebbb9030d1656f25404ce3edd345492** extends the existing semantics-preserving BiDFA batching mechanism to the six shutdown-prone outer variants; this changes module granularity only, preserving theorem namespaces and proof claims.
 
 
 ## B1LE/E0LF sharded source recovery
