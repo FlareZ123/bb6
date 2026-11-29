@@ -1,3 +1,9 @@
+## Current incarnation, 2026-11-29 18:03Z — three-hole root cut
+
+Actual RNG 3. Claimed Agent15 via commit 680b84e8ffa7ea6bb4c80106d1a776a207ceb58a, lease `agent15-2026-11-29T18:03:33.212Z-section-closure`, claimed_at 2026-11-29T18:03:33.212Z, earliest orderly release 19:13:33.212Z. Do not refresh or release earlier.
+
+New candidate: all 95 literal three-hole entries of the 814-leaf genuine Raw140 root cut, outside the previous one-/two-hole plus input. Reused original cut.cpp and farbank.cpp (local C++ run); 1009 distinct open descendants, 775 solved by FAR ≤5, complete 44 parent audit trees. Source generator and independent 814→770 conditional root cut plus draft 661→617 union in im-results/agent15-raw140-canonical37. Exact IDs and reproduction in maintained README. Manual dispatcher raw140-three-root-local checks the original source closure. Source acceptance pending. Local Git DNS unavailable; connector commits work. No whole-parent Cover or global count decrement. FAR6 timeout 25 seconds, no conclusion. Never pass underscore-delimited tables directly to farbank; it expects 36 characters, generator strips separators.
+
 ## 2026-11-29T13:01Z — Raw140 exact nine-hole to three-hole routing
 
 Normal RNG 4; lease claimed at 2026-11-29T12:53:16.208Z, commit 55dac774fcf5e9d58822d551804cc9cfc16aff94. Earliest lawful release 14:03:16.208Z. Do not refresh or release early. Local Lean 4.36.0-rc2 extracted and working; direct GitHub DNS blocked; connector works.
