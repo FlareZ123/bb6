@@ -422,7 +422,7 @@ jobs:
               python3 prepare_e0re_recipe.py
               python3 prepare_e0_child.py 0LE 1RE
               case "$PROOF_ROOT" in
-                */Raw40E0Six.lean|*/Raw40TenFamilyE0Count.lean)
+                */Raw40E0Six.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
                   python3 prepare_e01rb_recipe.py
                   python3 prepare_e0_child.py 0LE 1RB
                   ;;
