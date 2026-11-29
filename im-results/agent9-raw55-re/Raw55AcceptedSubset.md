@@ -31,10 +31,20 @@ The four match sets have cardinalities 12, 6, 6 and 6. The union has exactly 30 
 - each remaining table has (25^5) literal completions; and
 - (241\cdot25^5 + 384\cdot25^5 = 25^7).
 
-If the 271-entry post-sweep frontier is confirmed by the new Lean theorem to consist entirely of five-hole tables, the identity above means the source-conditional refinement retains 38.56% of the parent completion mass and removes 61.44%. The raw `Raw55-open.txt` list independently has 274 rows, each with five undefined slots, and the three sweep tables are present in that list; the combined Lean proof is still pending. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. It is also not yet a Canonical37 graft or a global roster decrement.
+The current Lean source now makes the mass basis explicit:
+- `all_sweep_kinds_five_hole` proves the three named sweep tables each have five holes;
+- `all_progress_residuals_five_hole` proves the 271 post-sweep leaves are five-hole;
+- `all_cut_residuals_five_hole` combines those facts to cover all 274 cut leaves;
+- `sweep_removed_count` proves exactly three of the 274 leaves are sweep cylinders, using the 274/271 list lengths and a generic filter-partition lemma;
+- `all_residuals_five_hole` derives the five-hole property for the final 241 residuals.
+
+Thus the exact parent-mass partition is
+`25^7 = (351 + 3 + 30 + 241) * 25^5 = 625 * 25^5`: 351 units are covered by the original cut, 3 by the sweep cylinders, 30 by the four accepted sibling Covers, and 241 remain as open Cover obligations. The conditional refinement retains 38.56% of the parent completion mass and removes 61.44%.
+
+This strengthened mass-accounting source has not yet passed its combined CI gate. Run 46283630999 is still checking the earlier four-branch version and predates the explicit cut/sweep theorems above; the authenticated Canonical37 consumer would compile the current source, but is blocked until a valid `canonical37-kernel-closure` package is produced. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. A conditional Canonical37 graft source module is prepared, but no global roster decrement is accepted.
 
 ## Why this route is separate
 
 Agent25's alternative RA/RB/RE/LC candidate has 235 residuals if RB is accepted, but the RB run 46272341244 ended in runner shutdown before its final theorem audit; it is not source acceptance. The combined attempt 46275123786 also ended in runner shutdown during the Raw55 step. This RA/RE/LC/RD1 construction avoids that unaccepted dependency while reusing the independently accepted RD1 Cover.
 
-The older `Raw55SiblingProgress.lean` is a separate 225-leaf exploratory candidate that also uses 0RD, 0LB and 0RF; those branches must not be counted as accepted without their own successful source gates. The new accepted-subset module is checked through the existing manual `weighted-tnf-raw55-sibling-progress` target after its generation and audit steps are updated.
+The older `Raw55SiblingProgress.lean` is a separate 225-leaf exploratory candidate that also uses 0RD, 0LB and 0RF; those branches must not be counted as accepted without their own successful source gates. The existing manual `weighted-tnf-raw55-sibling-progress` target now generates RA/RE/LC/RD1 and audits the accepted-subset theorems. Its current run 46283630999 predates the latest mass-basis refinement, so a subsequent run is required for full source acceptance.
