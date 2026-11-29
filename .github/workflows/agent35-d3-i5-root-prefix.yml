@@ -68,6 +68,7 @@ jobs:
           lean -o "$D/ARegularFull.olean" "$D/ARegularFull.lean"
           lean -o "$S/CryptidSix.olean" "$S/CryptidSix.lean"
           lean -o "$S/CryptidPairs.olean" "$S/CryptidPairs.lean"
+          lean -o "$S/CryptidThree.olean" "$S/CryptidThree.lean"
           lean -o "$S/CryptidTriplePairs.olean" "$S/CryptidTriplePairs.lean"
           lean -o "$P/EZeroPair.olean" "$P/EZeroPair.lean"
           lean -o "$C/EDouble.olean" "$C/EDouble.lean"
@@ -144,5 +145,15 @@ jobs:
           lean -DmaxRecDepth=180000 -o "$R/I5D3Twelve.olean" "$R/I5D3Twelve.lean" 2>&1 | tee /tmp/i5-d3-twelve.log
           if grep -q 'sorryAx' /tmp/i5-d3-twelve.log; then
             echo 'Unexpected sorryAx in twelve-event genuine D3 source theorem' >&2
+            exit 1
+          fi
+          lean -DmaxRecDepth=180000 -o "$R/I5D3E7Escape.olean" "$R/I5D3E7Escape.lean" 2>&1 | tee /tmp/i5-d3-e7-escape.log
+          if grep -q 'sorryAx' /tmp/i5-d3-e7-escape.log; then
+            echo 'Unexpected sorryAx in q7 EEE source escape theorem' >&2
+            exit 1
+          fi
+          lean -DmaxRecDepth=180000 -o "$R/I5D3Thirteen.olean" "$R/I5D3Thirteen.lean" 2>&1 | tee /tmp/i5-d3-thirteen.log
+          if grep -q 'sorryAx' /tmp/i5-d3-thirteen.log; then
+            echo 'Unexpected sorryAx in thirteenth-event D3 source re-entry theorem' >&2
             exit 1
           fi
