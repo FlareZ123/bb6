@@ -31,7 +31,7 @@ def parse_table(text: str) -> list[int]:
     for i in range(0, 36, 3):
         token = compact[i:i + 3]
         if token == "---":
-            result.append(-1)
+            result.append(24)
         else:
             if len(token) != 3 or token[0] not in "01" or token[1] not in "LR" or token[2] not in "ABCDEF":
                 raise ValueError(f"invalid transition token {token!r} in {text}")
@@ -40,19 +40,8 @@ def parse_table(text: str) -> list[int]:
 
 
 def word(xs):
-    def flatten(value):
-        if value is None or value == "":
-            return []
-        if hasattr(value, "p"):
-            return flatten(value.p)
-        if isinstance(value, str):
-            if any(ch not in "01" for ch in value):
-                raise ValueError(f"invalid bit word {value!r}")
-            return [int(ch) for ch in value]
-        if isinstance(value, (tuple, list)):
-            return [item for part in value for item in flatten(part)]
-        return [int(value)]
-    return flatten(xs)
+    """Keep literal strings and symbolic repeat markers in emitter format."""
+    return [x if isinstance(x, str) else "*" + x.p for x in xs]
 
 
 def main() -> None:
@@ -85,26 +74,24 @@ def main() -> None:
         groups = []
         pump_cost = 0
         step_cost = 0
+        pending = 0
         for op in ops:
             if op[0] == "step":
+                pending += 1
                 step_cost += 1
                 continue
-            if len(op[3]) == 9:
-                side, _state, source_prefix, dest_prefix, pattern, output, _k, source_tail, dest_tail = op[3]
-            elif len(op[3]) == 8:
-                side, source_prefix, dest_prefix, pattern, output, _k, source_tail, dest_tail = op[3]
-            else:
-                raise ValueError(f"unexpected AutoPump operation shape: {op[3]!r}")
+            if pending:
+                groups.append(pending)
+                pending = 0
+            side, _state, source_prefix, dest_prefix, pattern, output, k, source_tail, dest_tail = op[3]
             if side == "L":
                 lp, rp, lt, rt = source_prefix, dest_prefix, source_tail, dest_tail
             else:
                 lp, rp, lt, rt = dest_prefix, source_prefix, dest_tail, source_tail
-            k = len(pattern)
-            groups.append([
-                side, word(lp), word(rp), word(pattern), word(output),
-                word(lt), word(rt), k,
-            ])
-            pump_cost += 2 ** (k + 1) - 1
+            groups.append([side, lp, rp, pattern, output, word(lt), word(rt), k])
+            pump_cost += k
+        if pending:
+            groups.append(pending)
         family_data = [family[0], word(family[1]), word(family[2])]
         rows.append([
             i, table.replace("_", ""), entry, family_data,
