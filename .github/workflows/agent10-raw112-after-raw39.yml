@@ -166,8 +166,11 @@ jobs:
             im-results/agent11-raw39/canonical40_source_inventory.py \
             im-results/agent11-raw39/consume_raw39_after_canonical40.py \
             im-results/agent11-raw39/test_canonical40_source_inventory.py \
+            im-results/agent10-raw42-after-raw47/export_canonical37.py \
+            im-results/agent10-raw42-after-raw47/test_export_canonical37.py \
             tools/audit_lean_source_graph.py tools/test_audit_lean_source_graph.py
           python im-results/agent11-raw39/test_canonical40_source_inventory.py
+          python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
           python tools/test_audit_lean_source_graph.py
       - name: Authenticate accepted parents and source-check Canonical38 successor
         env:
