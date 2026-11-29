@@ -284,7 +284,7 @@ jobs:
           if grep -Eq 'sorryAx|native_decide' assemble.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_five' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
-          grep -F "BB6.Agent32Raw30ZeroLB.refinement_literal_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
+          grep -F "BB6.Agent32Raw30ZeroLB.refinement_literal_four depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
       - uses: actions/upload-artifact@v4
         if: always() && inputs.assemble_zeroLB && !inputs.prepare_only && !inputs.assemble_shards
         with:
