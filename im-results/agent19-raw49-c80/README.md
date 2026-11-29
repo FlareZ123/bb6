@@ -37,7 +37,7 @@ The seven-hole parent is exactly
 
 `1RB---_1RC---_0RD---_1LD1RC_------_------`.
 
-[Raw49Canonical37Membership.lean](Raw49Canonical37Membership.lean) defines this parent from the canonical path address (B0=1RC, C0=0RD, D0=1LD, then the D1=1RC sibling), equates it to the literal table, and checks its exact count and raw index 49 in the source-defined roster38 and post-Raw47 roster37. [Raw49C80ParentLink.lean](Raw49C80ParentLink.lean) checks that C80 refines that exact parent and exposes its weighted interface for the parent join.
+[Raw49Canonical37Membership.lean](Raw49Canonical37Membership.lean) defines this parent from the canonical path address (B0=1RC, C0=0RD, D0=1LD, then the D1=1RC sibling), equates it to the literal table, and checks its exact count and raw index 49 in the source-defined roster38 and post-Raw47 roster37. [Raw49C80ParentLink.lean](Raw49C80ParentLink.lean) imports the actual `Raw49Cut` module, proves the canonical path equals `BB6.Agent7Raw49Cut.parent`, checks C80 refines that source parent, and exposes the quotient-safe weighted interface for the parent join.
 
 These membership and refinement statements are staged Lean theorems, not yet source-accepted until their closure audit succeeds.
 
