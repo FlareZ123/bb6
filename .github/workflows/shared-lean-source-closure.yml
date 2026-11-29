@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -171,6 +171,9 @@ jobs:
             test "$PROOF_ROOT" = "$expected"
             test -f im-results/agent26-proof-witness/generate-f412-tree-f1.cjs
             test -f im-results/agent26-proof-witness/F412F1OpenManifest.json
+          elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
+            [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
+            test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean) ;;
@@ -312,6 +315,14 @@ jobs:
           print(f"PASS: {root_name} frontier volume {old_volume} -> {new_volume}; open leaves {len(baseline['open'])} -> {len(generated['open'])}; stats={generated['stats']}")
           PY
           test -s "$PROOF_ROOT"
+      - name: Generate Agent10 Raw66/70/80 dependencies for F412 closures
+        if: ${{ inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-source-closure' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent10-tnf-multipump/generate.py 66 70 80
+          test -s im-results/agent10-tnf-multipump/Raw66Data.lean
+          test -s im-results/agent10-tnf-multipump/Raw70Data.lean
+          test -s im-results/agent10-tnf-multipump/Raw80Data.lean
       - name: Install pinned Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -744,6 +755,17 @@ jobs:
             provenance+=(--provenance-input im-results/agent26-proof-witness/generate-f412-tree-f1.cjs)
             provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1OpenManifest.json)
             provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1UnaryFamily.lean)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/generate.py)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/specs.json)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/multi.py)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/long_epoch.py)
+            provenance+=(--provenance-input im-results/agent2-tnf-raw99/enumerate.cpp)
+          elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/generate.py)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/specs.json)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/multi.py)
+            provenance+=(--provenance-input im-results/agent10-tnf-multipump/long_epoch.py)
+            provenance+=(--provenance-input im-results/agent2-tnf-raw99/enumerate.cpp)
           fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/lean-source-closure/compiled \
@@ -999,6 +1021,9 @@ jobs:
             /tmp/lean-source-closure/axioms.log
             /tmp/f412-f1-tree.jsonl
             ${{ inputs.root }}
+            im-results/agent10-tnf-multipump/Raw66Data.lean
+            im-results/agent10-tnf-multipump/Raw70Data.lean
+            im-results/agent10-tnf-multipump/Raw80Data.lean
             /tmp/raw40-a1lc-1ra/
             im-results/agent18-raw36-d112-far/generated/
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
