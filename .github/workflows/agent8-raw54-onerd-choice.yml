@@ -170,7 +170,7 @@ jobs:
           python3 split_checks.py "$W/cut$stem/"*.lean
           NS=BB6.Agent43.Raw54ZeroLA.$MOD.bound
           cd "$GITHUB_WORKSPACE"
-          python tools/lean_compile_closure.py --source-root "$W" --workdir /tmp/zero-la-compiled --jobs 2 --precompiled-manifest /tmp/zero-la-core/common-manifest.json --precompiled-dir /tmp/zero-la-core --manifest /tmp/zero-la-compiled/manifest.json --theorem "$NS" --weighted-bound 100000 --provenance-input "$W/bank.txt" --provenance-input "$W/first.tsv" --provenance-input "$W/${stem,}.far" "$ROOT" 2>&1 | tee /tmp/zero-la-check.log
+          python tools/lean_compile_closure.py --source-root "$W" --workdir /tmp/zero-la-compiled --jobs 2 --precompiled-manifest /tmp/zero-la-core/common-manifest.json --precompiled-dir /tmp/zero-la-core --manifest /tmp/zero-la-compiled/manifest.json --theorem "$NS" --weighted-bound 39447 --provenance-input "$W/bank.txt" --provenance-input "$W/first.tsv" --provenance-input "$W/${stem,}.far" "$ROOT" 2>&1 | tee /tmp/zero-la-check.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/zero-la-check.log "$NS"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -508,7 +508,7 @@ zero-lb-census:
             EXTRA+=(--parent-table "1RB---_1RC---_0RD---_1LD0LE_---0LB_------")
           fi
           python im-results/agent13-coverage/unpack.py
-          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W/compiled" --jobs 4 --manifest "$W/compiled/manifest.json" --label "Raw54 E1=0LB residual FAR bank" --theorem "$MAIN" --weighted-bound 100000 --artifact-name raw54-zero-lb-residual-bank "${EXTRA[@]}" --provenance-input "$C/tree.json" --provenance-input "$C/open.txt" --provenance-input "$C/oneRD_leancert_bank.txt" --provenance-input "$BANK" --provenance-input "$W/hits.tsv" "${roots[@]}" 2>&1 | tee "$W/compile.log"
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W/compiled" --jobs 4 --manifest "$W/compiled/manifest.json" --label "Raw54 E1=0LB child Cover" --theorem "$MAIN" --weighted-bound 100000 --artifact-name raw54-zero-lb-residual-bank "${EXTRA[@]}" --provenance-input "$C/tree.json" --provenance-input "$C/open.txt" --provenance-input "$C/oneRD_leancert_bank.txt" --provenance-input "$BANK" --provenance-input "$W/hits.tsv" "${roots[@]}" 2>&1 | tee "$W/compile.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "${theorem_args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
