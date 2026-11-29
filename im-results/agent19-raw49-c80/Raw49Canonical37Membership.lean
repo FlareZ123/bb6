@@ -34,6 +34,10 @@ theorem p49_root :
 theorem p49_count38 :
     (baseRoster.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
+/-- The unique source-roster occurrence carries the exact raw index 49. -/
+theorem p49_id38 :
+    (baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
+
 /-- Raw49 is distinct from the only parent removed at the Raw47 step. -/
 theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
 
@@ -42,9 +46,15 @@ theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
 theorem p49_count37 :
     (roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
+/-- The surviving Canonical37 occurrence is still raw index 49. -/
+theorem p49_id37 :
+    (roster37.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
+
 #print axioms p49_literal
 #print axioms p49_root
 #print axioms p49_count38
+#print axioms p49_id38
 #print axioms p49_distinct_p47
 #print axioms p49_count37
+#print axioms p49_id37
 end BB6.Agent19Raw49Canonical37Membership
