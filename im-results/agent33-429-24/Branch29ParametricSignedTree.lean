@@ -51,12 +51,11 @@ def allowed (u d : Nat) : Bool :=
   (x == 6 && y == 2) ||
   (x == 7 && (y == 2 || y == 3))
 
+/-- Use the original Signed429 predicate, not a parallel reimplementation.
+The affine family checker therefore certifies precisely the source inverse
+semantics used by SignedSource.branch29_cert_excluded. -/
 def bad (u d : Nat) : Bool :=
-  (!allowed u d) ||
-  (aMod u 2 == 0 && bMod u d 8 != 2) ||
-  (aMod u 8 == 7 && bMod u d 8 == 7) ||
-  ((aMod u 16 == 1 || aMod u 16 == 5) && bMod u d 8 == 6) ||
-  (aMod u 32 == 5 && bMod u d 16 == 1)
+  decide (Signed429.bad (-(u : Int) - 3) (6 - 4*(u : Int) - (d : Int)))
 
 def safeFamily (f : Affine) : Bool :=
   if f.uB == 0 then false
