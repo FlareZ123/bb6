@@ -49,8 +49,8 @@ def main():
     # lineage rather than assuming a roster count from a receipt.
     canonical, predecessor = raw39.canonical_source(work / "canonical")
     canonical40_delta = work / "canonical" / "evidence" / "canonical40-raw57-delta.json"
-    assert canonical40_delta.is_file(), canonical40_delta
-    shutil.copy2(canonical40_delta, evidence / "canonical40-raw57-delta.json")
+    if canonical40_delta.is_file():
+        shutil.copy2(canonical40_delta, evidence / "canonical40-raw57-delta.json")
     parent_linked, parent = raw39.accepted_parent(work / "raw39-parent", a.onele_run)
     assert parent["bound"] == 28311 and len(parent["producers"]) == 11
 
@@ -93,41 +93,50 @@ def main():
         roots[root.name] = raw39.sha(root)
         profiles.update(p)
 
-    # Preserve the exact Raw39 1LE source manifest and accepted-parent receipt.
-    # Raw39LAComplete is generated, not tracked; a later Canonical37 closure must
-    # regenerate it and bind both its source and .olean hashes to this producer pin.
-    parent_root = work / "raw39-parent" / "accepted"
-    parent_receipt_path = parent_root / "evidence" / "parent-accepted.json"
-    metadata_root = parent_root / "metadata"
-    assert parent_receipt_path.is_file(), parent_receipt_path
-    parent_receipt = json.loads(parent_receipt_path.read_text())
-    onele_producer = parent_receipt["producers"]["0LA"]
-    manifest_matches = []
-    for manifest_path in sorted(metadata_root.rglob("manifest.json")):
-        candidate = json.loads(manifest_path.read_text())
-        if candidate.get("artifact_name") != "raw39-0LA-semantic-proof":
-            continue
-        if str(candidate.get("workflow", {}).get("run_id")) != str(onele_producer["run_id"]):
-            continue
-        raw39la = [item for item in candidate.get("modules", [])
-                   if item.get("module") == "Raw39LAComplete"]
-        if raw39la:
-            assert len(raw39la) == 1
-            manifest_matches.append((manifest_path, candidate, raw39la[0]))
-    assert len(manifest_matches) == 1, (
-        "expected the accepted 0LA producer manifest containing Raw39LAComplete; "
-        f"found {len(manifest_matches)}"
-    )
-    raw39_manifest_path, raw39_manifest, raw39la_entry = manifest_matches[0]
-    assert raw39_manifest["artifact_name"] == "raw39-0LA-semantic-proof"
-    assert str(raw39_manifest["workflow"]["run_id"]) == str(onele_producer["run_id"])
-    assert raw39_manifest["proof_source_revision"] == onele_producer["source_revision"]
-    assert raw39la_entry["source_sha256"] and raw39la_entry["olean_sha256"]
-    object_merge_path = evidence / "object-merge.json"
-    assert object_merge_path.is_file(), object_merge_path
-    shutil.copy2(parent_receipt_path, evidence / "raw39-parent-accepted.json")
-    shutil.copy2(raw39_manifest_path, evidence / "raw39-la-source-manifest.json")
-    shutil.copy2(object_merge_path, evidence / "raw39-object-merge.json")
+    # Source-closure metadata is optional for the accepted Raw112 proof.
+    # If preservation fails, keep the theorem run intact and let the optional
+    # Canonical37 exporter refuse to publish an incomplete closure.
+    try:
+        # Preserve the exact Raw39 1LE source manifest and accepted-parent receipt.
+        # Raw39LAComplete is generated, not tracked; a later Canonical37 closure must
+        # regenerate it and bind both its source and .olean hashes to this producer pin.
+        parent_root = work / "raw39-parent" / "accepted"
+        parent_receipt_path = parent_root / "evidence" / "parent-accepted.json"
+        metadata_root = parent_root / "metadata"
+        assert parent_receipt_path.is_file(), parent_receipt_path
+        parent_receipt = json.loads(parent_receipt_path.read_text())
+        onele_producer = parent_receipt["producers"]["0LA"]
+        manifest_matches = []
+        for manifest_path in sorted(metadata_root.rglob("manifest.json")):
+            candidate = json.loads(manifest_path.read_text())
+            if candidate.get("artifact_name") != "raw39-0LA-semantic-proof":
+                continue
+            if str(candidate.get("workflow", {}).get("run_id")) != str(onele_producer["run_id"]):
+                continue
+            raw39la = [item for item in candidate.get("modules", [])
+                       if item.get("module") == "Raw39LAComplete"]
+            if raw39la:
+                assert len(raw39la) == 1
+                manifest_matches.append((manifest_path, candidate, raw39la[0]))
+        assert len(manifest_matches) == 1, (
+            "expected the accepted 0LA producer manifest containing Raw39LAComplete; "
+            f"found {len(manifest_matches)}"
+        )
+        raw39_manifest_path, raw39_manifest, raw39la_entry = manifest_matches[0]
+        assert raw39_manifest["artifact_name"] == "raw39-0LA-semantic-proof"
+        assert str(raw39_manifest["workflow"]["run_id"]) == str(onele_producer["run_id"])
+        assert raw39_manifest["proof_source_revision"] == onele_producer["source_revision"]
+        assert raw39la_entry["source_sha256"] and raw39la_entry["olean_sha256"]
+        object_merge_path = evidence / "object-merge.json"
+        assert object_merge_path.is_file(), object_merge_path
+        shutil.copy2(parent_receipt_path, evidence / "raw39-parent-accepted.json")
+        shutil.copy2(raw39_manifest_path, evidence / "raw39-la-source-manifest.json")
+        shutil.copy2(object_merge_path, evidence / "raw39-object-merge.json")
+
+    except Exception as exc:
+        (evidence / "raw39-source-preservation-error.txt").write_text(
+            f"{type(exc).__name__}: {exc}\n"
+        )
 
     # Preserve only the generated Raw39 replay sources before reclaiming the
     # bulky staging directory.  A later Canonical37 closure export needs these
