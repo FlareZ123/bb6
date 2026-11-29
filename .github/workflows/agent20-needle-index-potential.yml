@@ -222,7 +222,7 @@ jobs:
           import os,pathlib,re
           s=pathlib.Path('/tmp/terminal-sparse.log').read_text()
           line=next(x for x in s.splitlines() if x.startswith('K='))
-          d=dict(re.findall(r'(\\w+)=([^\\s]*)',line))
+          d=dict(re.findall(r'(\w+)=([^\s]*)',line))
           K=int(os.environ['TERMINAL_K'])
           assert int(d['K'])==K,(d['K'],K)
           cut=int(d['ordinary'])
