@@ -1,10 +1,18 @@
 name: Agent 50 F344 finite suffix and prefix certificates
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Certificate to check
+        type: choice
+        options: [phases, pump]
+        default: phases
+        required: true
 permissions:
   contents: read
 jobs:
   source:
+    if: inputs.target == 'phases'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -55,5 +63,47 @@ jobs:
             /tmp/a50-f344/audit.log
             im-results/agent50-f344-block-transducer/Phase*Calls.lean
             im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+          retention-days: 60
+          if-no-files-found: warn
+  pump:
+    if: inputs.target == 'pump'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Regenerate complete hierarchy
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-f344
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/replay
+          /tmp/a50-f344/replay /tmp/a50-f344/dag.txt 2>&1 | tee /tmp/a50-f344/replay.log
+          python3 "$d/gen_hier.py" /tmp/a50-f344/dag.txt "$d" --chunk 64 --group 8
+      - name: Compile original source closure and audit actual pump
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label f344-hier-pump \
+            "$d/HierPumpAccepted.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.pump_hier_summary
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.padded_period
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-hier-pump
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            /tmp/a50-f344/replay.log
           retention-days: 60
           if-no-files-found: warn
