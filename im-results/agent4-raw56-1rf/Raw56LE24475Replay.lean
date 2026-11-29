@@ -31,7 +31,7 @@ theorem decodePrepend (b : Bool) (n : Nat) (r : Runs) :
       obtain ⟨c,k⟩ := x
       by_cases h : b=c
       · subst c
-        simp only [prepend,Nat.succ_ne_zero,ite_false,if_pos rfl,decode,repAdd,List.append_assoc]
+        simp only [prepend,Nat.succ_ne_zero,ite_false,ite_true,decode,repAdd,List.append_assoc]
       · simp only [prepend,Nat.succ_ne_zero,ite_false,h,decode]
 
 def norm : Runs → Runs
@@ -153,11 +153,15 @@ theorem Act.sound (a : Act) : Reach (cfg a.before) (cfg a.after) := by
     | none =>
       have h := twoEnd n (decode f.word) f.head
       rw [Frame.tail] at h
-      simpa only [Act.before,Act.after,cfg,gap,residual,decode,List.append_nil,List.append_assoc] using ofRun h
+      change Reach (E (decode f.word) (false::(T (n+1)++[])))
+        (E (false::(T (n+1)++decode f.rest)) (Zs 2++(T 3++[])))
+      simpa only [List.append_nil,List.append_assoc] using ofRun h
     | some r =>
       have h := twoFinite n (decode f.word) (decode r) f.head
       rw [Frame.tail] at h
-      simpa only [Act.before,Act.after,cfg,gap,residual,decode,List.append_assoc] using ofRun h
+      change Reach (E (decode f.word) (false::(T (n+1)++(Zs 4++decode r))))
+        (E (false::(T (n+1)++decode f.rest)) (Zs 2++(T 3++decode r)))
+      simpa only [List.append_assoc] using ofRun h
   | long1 p n r =>
     cases r with
     | none =>
