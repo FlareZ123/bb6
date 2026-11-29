@@ -2,11 +2,10 @@
 """Recover and extend the exact residual search for the D0=14,D1=19 child.
 
 The ordinary child search left 17 rows after its default one-/two-block sweep
-synthesis.  This diagnostic replays the deterministic discovery with a doubled
-trace, candidate, gap, and path budget.  Failed two-block searches become
-explicit sentinel leaves so the traversal can finish and persist every
-residual.  Sentinels are filtered from both the generated Lean bank and the
-KnownRows roster; only real synthesized proofs are emitted.
+synthesis. This diagnostic doubles the old budgets and adds an exact
+three-synchronized-block insertion search. Failed searches become explicit
+sentinel leaves so the traversal can finish and persist every residual.
+Sentinels are filtered from the Lean proof bank and KnownRows roster.
 """
 from __future__ import annotations
 
@@ -21,14 +20,18 @@ import generate_orbit_child as orbit
 import sweep_synth
 
 
-def deep_solve(row, blocks=1, N=None):
-    if N is None:
-        N = 2000 if blocks == 1 else 4000
+def self_test_three_block_insertions() -> None:
+    y = (0, 1, 0, 1)
+    a, b, c = (1,), (0, 1), (1, 1)
+    x = y[:1] + a + y[1:2] + b + y[2:3] + c + y[3:]
+    z = y[:1] + a * 2 + y[1:2] + b * 2 + y[2:3] + c * 2 + y[3:]
+    assert any(t.at(1) == x and t.at(2) == z
+               for t in sweep_synth.insertions_k(y, x, z, 3))
+
+
+def search(row, blocks, N, max_gap, limit, max_steps):
     trace = sweep_synth.trace(row, N)
-    max_gap = 4000 if blocks == 1 else 4000
     candidates = sweep_synth.candidates(trace, blocks, maxgap=max_gap)
-    limit = 1000 if blocks == 1 else 2000
-    max_steps = 10000 if blocks == 1 else 30000
     for i, (t, f, base, slope) in enumerate(candidates[:limit]):
         if not base or not slope:
             continue
@@ -38,9 +41,24 @@ def deep_solve(row, blocks=1, N=None):
     return None, len(candidates), min(limit, len(candidates))
 
 
+def deep_solve(row, blocks=1, N=None):
+    if blocks == 1:
+        return search(row, 1, N or 2000, 4000, 1000, 10000)
+    # Preserve the original one-/two-block search order, then try three
+    # synchronized growing blocks with a larger trace and path budget.
+    result2 = search(row, 2, N or 4000, 4000, 2000, 30000)
+    if result2[0] is not None:
+        return result2
+    result3 = search(row, 3, 6000, 6000, 3000, 60000)
+    if result3[0] is not None:
+        return result3
+    return None, result2[1] + result3[1], result3[2]
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("usage: probe_orbit_child_residuals.py OUTPUT_DIR")
+    self_test_three_block_insertions()
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
 
@@ -52,7 +70,7 @@ def main() -> None:
         result, candidate_count, index = deep_solve(row, blocks, N)
         if result is None and blocks == 2:
             unresolved.add(tuple(row))
-            # discover only inspects res[0] and res[2:4] for this progress line.
+            # discover only inspects res[0] and res[2:4] for its progress line.
             sentinel = ("UNRESOLVED_PROBE_SENTINEL", None, 0, 0)
             return sentinel, candidate_count, index
         return result, candidate_count, index
@@ -90,17 +108,19 @@ def main() -> None:
             "simulate_2000": sim,
         })
 
-    residual_mass = sum(item["physical_mass"] for item in residuals)
     summary = {
         "d0": 14,
         "query_slot": 7,
         "d1": 19,
         "weighted_bound_candidate": weighted_bound,
-        "default_search": {"trace_1block": 1000, "trace_2block": 2000, "candidates_1block": 500, "candidates_2block": 1000, "path_1block": 5000, "path_2block": 15000},
-        "extended_search": {"trace_1block": 2000, "trace_2block": 4000, "candidate_gap": 4000, "candidates_1block": 1000, "candidates_2block": 2000, "path_1block": 10000, "path_2block": 30000},
+        "search_budgets": {
+            "one_block": {"trace": 2000, "max_gap": 4000, "candidates": 1000, "path_nodes": 10000},
+            "two_block": {"trace": 4000, "max_gap": 4000, "candidates": 2000, "path_nodes": 30000},
+            "three_block": {"trace": 6000, "max_gap": 6000, "candidates": 3000, "path_nodes": 60000, "max_growth": 24},
+        },
         "new_dynamic_proofs": len(real_dynamic_proofs),
         "unresolved_rows": len(unresolved_rows),
-        "unresolved_physical_mass": residual_mass,
+        "unresolved_physical_mass": sum(item["physical_mass"] for item in residuals),
         "note": "UNRESOLVED_PROBE_SENTINEL entries are diagnostic only and are filtered from the Lean proof bank and KnownRows roster.",
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
