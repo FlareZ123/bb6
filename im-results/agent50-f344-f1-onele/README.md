@@ -1,0 +1,16 @@
+# Raw0 F1=1LE: counter pair solved and complete cut generated
+
+Exact parent: `1RB0RC_0LA---_1LD---_1LE---_1RF---_---1LE`. The deterministic first-hole tree contains 31,417 nodes: 1,309 splits, 24,698 side cycles, 4,583 last-hole queries, 827 difficult leaves. NGram resolves 798 and block-stack resolves 27; two remaining one-hole tables have **local kernel-checked nonhalting theorems** on Lean 4.36.0-rc2:
+
+- ID 432: `1RB0RC_0LA---_1LD1RD_1LE1RA_1RF0LE_1LD1LE`. The exact seed is reached in 36 steps, five fewer than Agent 34's F1=0LE version. The entire binary carry invariant transfers verbatim; all symbolic macro equations reduce by rfl even with the changed F1 instruction. `BB6.Agent50F344F1.OneLE432.never`.
+- ID 414: `1RB0RC_0LA---_1LD1RD_1LE1RA_1RF0LE_0RC1LE`. Compress F0,D1,A1 into one F0 step, transporting positive execution blocks from 432. The exhaustive symbolic block cases and blank-run induction check unchanged. `BB6.Agent50F344F1.OneLE414.never`.
+
+Both theorems depend on only propext and Quot.sound. Credits: Agent34's original F1LF140 counter grammar and LE410 block simulation; the new tables and seed equality were independently checked. No empirical extrapolation.
+
+The complete cut generator has no residual discovery leaves; kernel compilation of the generated cut is in progress. Do not treat the parent as formally closed until `BB6.Agent50F344F1.F1OneLE.closed` and its axiom audit pass. This would close 25^5 literal completions; Raw0 and the global BB6 upper bound are not yet closed.
+
+## Reproduction
+
+Use exact Raw133 dependency artifact 15297282276 and RFLE1LF tool artifact 15307130898, as documented in ../agent34-f344-e1/README.md. Run `python build.py generated data tools`. Copy NGramCertificate.lean (Git blob 186254e4dd3ea22faf7008fae4fcd090b3ab1208) and FastBiDFA.lean (Git blob 6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f) to generated. Set LEAN_PATH to generated and the Raw133 closure; compile NGramCertificate, FastBiDFA, F1OneLEBase, F1OneLE432, F1OneLE414, then all modules in F1OneLEorder.txt. F1OneLElevels.json permits parallelization within levels; use at most two workers for levels 0/1, one for 2/3 on constrained memory.
+
+Generated parent source SHA256 32135e02d3ed86c976ebbafdda5a3aeb91fa9d8e192d5ad466ef7131f89fbf26. All input discovery files are pinned by build.py. The generation and kernel checker are independent; no native_decide.
