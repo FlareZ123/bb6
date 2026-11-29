@@ -6,6 +6,8 @@ from dataclasses import dataclass, field
 import json,sys
 
 BOUND=30000
+CUT=4
+FUEL=7
 ROOT='1RB1LD1RC---0LC0LA------------------'
 PREFIX='R19LaLd'
 NS='BB6.Agent17Raw19LaLd'
@@ -78,7 +80,7 @@ def load_tree(path,certs,late):
                         a=12*w+6*r+q;ct=t[:3*s]+move(a)+t[3*s+3:];c=read(ct,max(cut,q+1));node.kids.append((a,c));node.cost+=c.cost
         else:assert ty in (1,2,3)
         return node
-    root=read(ROOT,4);assert next(todo,None) is None and seen==set(certs) and seenlate==set(late)
+    root=read(ROOT,CUT);assert next(todo,None) is None and seen==set(certs) and seenlate==set(late)
     print('tree nodes',count,'candidate leaves',len(seen),'cost',root.cost,flush=True)
     return root
 
@@ -112,9 +114,9 @@ open BB6.Agent31ThreeHole BB6.Agent1NGram BB6.Agent32FastBiDFA
 
 def codes : List Nat := {cs}
 def tree : BB6.Agent1MixedListCut.Tree := {body}
-theorem checked : BB6.Agent1MixedListCut.checkAt {BOUND} 7 codes {node.cut} 0 startH tree = true := by decide
+theorem checked : BB6.Agent1MixedListCut.checkAt {BOUND} {FUEL} codes {node.cut} 0 startH tree = true := by decide
 theorem safe (m : Machine) (hm : compatible (FAR.fromCodes codes) m) : WeightedBound {BOUND} m :=
-  BB6.Agent1MixedListCut.cover {BOUND} 7 codes {node.cut} 0 startH tree (by decide) (by decide) (by decide) (by decide) (by rfl) checked m hm
+  BB6.Agent1MixedListCut.cover {BOUND} {FUEL} codes {node.cut} 0 startH tree (by decide) (by decide) (by decide) (by decide) (by rfl) checked m hm
 end {NS}.{name}
 '''
         (out/(name+'.lean')).write_text(text);names.append(name);costs.append(cost);depsmap[name]=deps
