@@ -44,6 +44,7 @@ function ngram(p,k,limit=200000) {
 function discover(opt={}) {
  const p=base.map(enc);let cut=4;
  if(opt.b1){p[3]=enc(opt.b1);cut=Math.max(cut,(p[3]>>2)+1)}
+ if(opt.c1){p[5]=enc(opt.c1);cut=Math.max(cut,(p[5]>>2)+1)}
  const root=str(p),holes=p.filter(x=>x<0).length;
  const prior=opt.resume?JSON.parse(fs.readFileSync(opt.resume,'utf8')):null;
  const priorHard=new Set(prior?prior.hard.map(x=>x[0]):[]);
