@@ -33,16 +33,41 @@ A1 and E0 identify the child.
 | 0LE | 0RC | 3131 | 2831 | 2455 | 372 | 0 | 3 | 1 | accepted 46254297064 |
 | 0LE | 1LB | 20041 | 2337 | 1907 | 425 | 2 | 0 | 3 | accepted 46254907125 |
 | 0LE | 0LB | 6253 | 2694 | 2148 | 538 | 0 | 0 | 8 | accepted 46255786319 |
-| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 | failed witness literal; repaired, re-audit needed 46256699533 |
+| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 | corrected 32-one witness; source re-audit 46285539740 pending |
 | 0LE | 1RC | 9465 | 2866 | 2475 | 384 | 0 | 0 | 7 | accepted 46257280062 |
 | 0LE | 1LA | 20938 | 3499 | 2959 | 531 | 0 | 0 | 9 | accepted 46258031869 |
 | 0LE | 1RF | 718 | 5723 | 5546 | 173 | 4 | 0 | 0 | candidate exact root prepared |
-| 0LE | 0LA | 5992 | 3503 | 2932 | 558 | 5 | 1 | 7 | candidate audit 46276325011 |
+| 0LE | 0LA | 5992 | 3503 | 2932 | 558 | 5 | 1 | 7 | source re-audit 46285493220 pending (46276325011 stopped before Lean at stale workflow validation) |
+| 0LE | 0LF | 2214 | 3309 | 2991 | 315 | 0 | 0 | 3 | exact child + E0NineLF join 46285955203 pending |
 
 E0Four was accepted in [46191252714](https://github.com/FlareZ123/bb6/actions/runs/46191252714).
-All sixteen children have complete frozen open-ID partitions; individual
-source acceptance is recorded in the table. No unaccepted aggregate
-count is treated as an established frontier reduction.
+The sixteen-child bank has complete frozen open-ID partitions; individual
+source acceptance is recorded in the table. The 0LF child is a separate
+ninth-child extension of the accepted E0Eight baseline, not part of the
+E0Sixteen candidate. No unaccepted aggregate count is treated as an
+established frontier reduction.
+
+## 0LE / 0LF: ninth-child exact cover candidate
+
+The partial table is `1RB0LE_1RC---_0RD---_1LD1LA_0LF---_------`.
+Its frozen recipe partitions all 3,309 open leaves exactly once:
+2,991 reusable FAR codes, 315 compact DFA certificates, and three late
+queries. The exact witness reaches the first halt query after 2,213 ordinary
+moves with zero delay, so the candidate exact weighted maximum is 2,214.
+The open and tree hashes are
+`a05b4850b722ab809385a31e1b249d40fc27039847e51dfb87bc95b6ea086969`
+and
+`2f6045d43a2b1e5ca11107e9b2e159645d0d3129f3d4e64394c3e8df25ce1add`.
+The exact child theorem is in `Raw40A0LEE00LFExact.lean`; recipe:
+`e0-0LE-0LF-recipe.json`.
+
+The aggregate `Raw40E0NineLF` composes this child with source-accepted
+E0Eight (run 46244836723). `Raw40TenFamilyE0NineLFCount.lean` attempts to
+prove the exact residual count 65 from the accepted 66-entry frontier.
+Run 46285955203 rebuilds the frozen child, compiles the exact witness and
+the aggregate, and audits `exact_weighted_count`. This remains conditional
+on the separate ten-family parent soundness theorem; the 65 count is not
+established until this source audit succeeds.
 
 ## 0LE / 0LA: arbitrary-carry proof and exact weighted candidate
 
@@ -59,7 +84,7 @@ entry occurs after eight moves. Hence every compatible completion is
 nonhalting. Local Lean 4.36.0-rc2 preflight using hash-identical
 SparseZipper and SweepPumping sources with a minimal equivalent raw
 semantics core reported only propext and Quot.sound for carryDigits,
-stepGood and never. The original-source closure is run 46276325011.
+stepGood and never. The first original-source attempt, 46276325011, stopped in workflow root validation before Lean compilation. The corrected workflow now includes this root; the fresh original-source audit is run 46285493220.
 
 The 3,503 canonical open IDs are partitioned exactly once in
 [e0-0LE-0LA-recipe.json](e0-0LE-0LA-recipe.json). The largest late witness
