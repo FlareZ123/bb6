@@ -1,0 +1,100 @@
+name: Agent 14 Raw139 D1 second-level zeroRC crosswalk
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact source revision
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+
+      - name: Download source-accepted Raw139 base
+        uses: actions/download-artifact@v4
+        with:
+          name: agent3-raw139-normalized-cryptids-scan
+          run-id: 45767740664
+          github-token: ${{ github.token }}
+          path: .tmp/base
+
+      - name: Download D1 reduction modules
+        uses: actions/download-artifact@v4
+        with:
+          name: agent6-d6-d9-reductions-checked
+          run-id: 46138720868
+          github-token: ${{ github.token }}
+          path: .tmp/map
+
+      - name: Download source-accepted 83-frontier modules
+        uses: actions/download-artifact@v4
+        with:
+          name: agent6-d6-d9-reductions-checked
+          run-id: 46239726368
+          github-token: ${{ github.token }}
+          path: .tmp/83
+
+      - name: Download D1 core modules
+        uses: actions/download-artifact@v4
+        with:
+          name: agent6-raw139-d9-core
+          run-id: 46137436779
+          github-token: ${{ github.token }}
+          path: .tmp/core
+
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile source crosswalk and audit 82-frontier theorem
+        run: |
+          set -euo pipefail
+          python3 im-results/agent13-coverage/unpack.py
+          base="$(realpath .tmp/base/build)"
+          map="$(realpath .tmp/map/a6-reductions/build)"
+          core="$(realpath .tmp/core/core)"
+          frontier83="$(realpath .tmp/83/a6-reductions/build)"
+          work=.tmp/agent14-raw139-d1-crosswalk
+          src=im-results/agent14-f0-zeroRC
+          a6=im-results/agent6-raw139-d1-zeroRD
+          mkdir -p "$work/build"
+          export LEAN_PATH="$PWD/$work/build:$frontier83:$map:$base:$core"
+
+          python3 "$src/generate_exact.py" "$work/ZeroRCExact.lean" | tee "$work/generator.log"
+          lean --version | tee "$work/lean-version.log"
+
+          lean -o "$work/build/ZeroRCRecursion.olean" "$src/ZeroRCRecursion.lean" | tee "$work/ZeroRCRecursion.log"
+          lean -o "$work/build/ZeroRCBatch.olean" "$src/ZeroRCBatch.lean" | tee "$work/ZeroRCBatch.log"
+          lean -o "$work/build/ZeroRCFastBatch.olean" "$src/ZeroRCFastBatch.lean" | tee "$work/ZeroRCFastBatch.log"
+          lean -o "$work/build/ZeroRCTrace.olean" "$src/ZeroRCTrace.lean" | tee "$work/ZeroRCTrace.log"
+          lean -o "$work/build/ZeroRCExact.olean" "$work/ZeroRCExact.lean" | tee "$work/ZeroRCExact.log"
+          lean -o "$work/build/ZeroRCParent.olean" "$src/ZeroRCParent.lean" | tee "$work/ZeroRCParent.log"
+
+          lean -o "$work/build/D1SecondLevel83Factored.olean" "$a6/D1SecondLevel83Factored.lean" | tee "$work/D1SecondLevel83Factored.log"
+          lean -o "$work/build/D1SecondLevel83Crosswalk.olean" "$src/D1SecondLevel83Crosswalk.lean" | tee "$work/D1SecondLevel83Crosswalk.log"
+
+          grep -F "'BB6.Agent14F0ZeroRCCrosswalk.rowRCParent_frontier_count' depends on axioms:" "$work/D1SecondLevel83Crosswalk.log"
+          grep -F "'BB6.Agent14F0ZeroRCCrosswalk.frontier82_length' depends on axioms:" "$work/D1SecondLevel83Crosswalk.log"
+          grep -F "'BB6.Agent14F0ZeroRCCrosswalk.cover_of_frontier82' depends on axioms:" "$work/D1SecondLevel83Crosswalk.log"
+          ! grep -REq 'sorryAx|native_decide|Lean\\.ofReduceBool' "$work"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent14-raw139-d1-zeroRC-crosswalk
+          path: .tmp/agent14-raw139-d1-crosswalk
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
