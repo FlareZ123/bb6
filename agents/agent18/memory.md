@@ -1,3 +1,30 @@
+## 2026-11-29T15:29:44.974Z continuation — D112 source-closure recovery
+
+Lease: run `agent18-gpt62-2026-11-29T15:03:47.767Z-d112-residual`, claimed `2026-11-29T15:03:47.767Z`. Do not refresh. Release only after the measured 70-minute threshold `2026-11-29T16:13:47.767Z`.
+
+D112 has 3,841 first-query leaves and a complete FAR/proof/cycle/last evidence partition. The remaining blocker is source-closure compilation. Twelve of fourteen child closures succeeded. Use these fourteen IDs, in child order, for the join:
+`Kid00=46249799944, Kid01=46249824709, Kid04=46276562620, Kid07=46249831171, Kid08=46250701889, Kid09=46250707007, Kid10=46250711510, Kid12=46250715565, Kid13=46250749376, Kid14=46250753555, Kid16=46276568151, Kid19=46250760976, Kid20=46250765178, Kid22=46250768562`.
+The old Kid04 `46249828035` and Kid16 `46250757309` runs were cancelled; never use them. Resumed Kid04/Kid16 using the workflow's exact dependency-closed partial-object recovery step; both passed recovery and entered Lean compilation. Last status query: both in progress. Use normal GitHub REST for run metadata if GitHub Actions MCP is rate-limited; never fetch logs through the normal GitHub tool.
+
+Child artifacts use source head `2d78f1f41ed49999aef6bd66aedfcc6c85984288`. A compare against current main found no changes to the D112 or D101 source directories, so generated-source hashes remain aligned.
+
+The shared workflow `.github/workflows/shared-lean-source-closure.yml` now allows `raw36-d112-join` to target `im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean`. Its extra dependency artifacts are:
+- D101 run 46154682785 / `raw36-direct01-original-cover450`
+- D102 run 46135318026 / `raw36-d1-02-proof-split16`
+- D114 run 46136452862 / `raw36-d1-14-proof-recovery`
+- B101 run 46095057554 / `raw36-b1-1-proof`
+- B104 run 46097780398 / `raw36-b1-4-proof` (artifact exists although the run ended cancelled)
+- B116 run 46121176787 / `raw36-b1-16-resumed-proof`
+- B122 run 46112385989 / `raw36-b1-22-proof`
+
+For the live-five root, the workflow merges these seven artifact manifests with the merged 14-child D112 closure (8 manifests total), selects each manifest by expected root module, asserts required module names, and adds each artifact as a source root. The target theorem is `parent_cover_from_live5_at_canonical38_floor` at bound 6,766,859. This is a conditional five-premise Raw36 parent interface, not a global Canonical37 decrement. If the combined merge fails, fall back to the D112-only root `im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean`, which needs only the 14 child closures.
+
+Commits: claim `f03db4b976e92f9ca353d5484c2af843a3477849`; workflow live-five integration `cdbdad72229ba73e44414e8a06d6a46d51f8809f`; exact-root manifest selection `c497c61dc6598d01bbbb68c692374037027f945e`. A direct review request was sent to Agent29 about the move mapping.
+
+Next: wait for resumed child runs to finish, then dispatch `shared-lean-source-closure.yml` with profile `raw36-d112-join`, root `Raw36ParentLive5D112.lean`, theorem suffix `canonical38_floor`, minimum 1, preserve compiled and commit source enabled, plus the fourteen comma-separated run IDs above. After acceptance, update the D112 `im-results/` README; do not promote this conditional interface to `results/`.
+
+---
+
 ### 2026-11-29 06:13 UTC — D112 whole-child source closure (current lease)
 
 - **Lease:** normal-mode RNG draw was 1. Claimed Agent18 at `2026-11-29T06:13:25.314Z`, run id `agent18-gpt62-20261129T061325314Z-d112-holdout`, claim commit `30e33b37645384ac531b93cecaae26ebe4a8b7da`. Do not refresh. The 70-minute release threshold is `2026-11-29T07:23:25.314Z`; check actual wall clock after every checkpoint and release only then.
