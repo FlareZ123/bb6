@@ -40,7 +40,7 @@ def sStart (n k : Nat) : Z0 :=
 
 def sEnd (n k : Nat) : Z0 :=
   ⟨0, [true, false] ++ ones (4*n+4),
-    [false, true] ++ ones (k-1) ++ [false, true]⟩
+    [false, true, false, true] ++ ones (k-1)⟩
 
 theorem setup (n k : Nat) :
     run0 p 6 (A n k) = some (dStart n k) := by
@@ -63,7 +63,11 @@ theorem dSweep (n k : Nat) :
       (by intro L R; exact dOne L R)
       k ([false] ++ ones (4*n+4)) []
   have hl := dLast n k
-  have h := join0 hs hl
+  have hl' : run0 p 1
+      ⟨3, [true] ++ rep [true] k ++ [false] ++ rep [true] (4*n+4), []⟩ =
+      some (dStop n k) := by
+    simpa [dStop, ones, rep] using hl
+  have h := join0 hs hl'
   simpa [dStart, dStop, ones, rep, Nat.add_assoc] using h
 
 theorem dFinish (n k : Nat) (hk : 3 ≤ k) :
@@ -80,15 +84,15 @@ theorem dFinish (n k : Nat) (hk : 3 ≤ k) :
 
 theorem aOne (L R : List Bool) :
     run0 p 9 ⟨0, [true, true] ++ L, [false, true, false, true] ++ R⟩ =
-      some ⟨0, [true] ++ L, [false, true, true, false, true] ++ R⟩ := by
+      some ⟨0, [true] ++ L, [false, true, false, true, true] ++ R⟩ := by
   rfl
 
 theorem aSweep (n k : Nat) :
     run0 p (9*(k-1)) (sStart n k) = some (sEnd n k) := by
   have hs :=
-    sweepL p 0 [true] [false, true] [true] [true] 9
+    sweepL p 0 [true] [false, true, false, true] [true] [true] 9
       (by intro L R; exact aOne L R)
-      (k-1) ([false] ++ ones (4*n+4)) [false, true]
+      (k-1) ([false] ++ ones (4*n+4)) []
   simpa [sStart, sEnd, ones, rep] using hs
 
 theorem aFinish (n k : Nat) (hk : 3 ≤ k) :
@@ -111,7 +115,7 @@ theorem aStep (n k : Nat) (hk : 3 ≤ k) :
   have h4 := aSweep n k
   have h5 := aFinish n k hk
   have h := join0 h1 (join0 h2 (join0 h3 (join0 h4 h5)))
-  have hc : 6 + (k+1) + 22 + 9*(k-1) + 8 = 10*k+28 := by omega
+  have hc : 6 + (k+1+(22+(9*(k-1)+8))) = 10*k+28 := by omega
   rw [hc]
   simpa [Nat.add_assoc] using h
 
@@ -152,23 +156,24 @@ theorem aCost_eq (k : Nat) (hk : 3 ≤ k) :
 
 theorem aReduce (n k : Nat) (hk : 2 ≤ k) :
     run0 p (aCost k) (A n k) = some (A (n+(k-2)) 2) := by
-  induction k using Nat.strong_induction_on generalizing n with
-  | h k ih =>
-    by_cases h2 : k = 2
-    · subst k
-      simp [aCost, A]
-    · have hk3 : 3 ≤ k := by omega
-      have hs := aStep n k hk3
-      have hr := ih (k-1) (by omega) (n+1) (by omega)
-      have hc := aCost_eq k hk3
+  induction k generalizing n with
+  | zero => omega
+  | succ k ih =>
+    cases k with
+    | zero => omega
+    | succ k =>
+      have hk3 : 3 ≤ k+2 := by omega
+      have hs := aStep n (k+2) hk3
+      have hr := ih (n+1) (by omega)
+      have hc := aCost_eq (k+2) hk3
       have h := join0 hs hr
       rw [hc]
-      have ht : n+1+((k-1)-2) = n+(k-2) := by omega
+      have ht : n+1+((k+1)-2) = n+((k+2)-2) := by omega
       simpa [Nat.add_assoc, ht] using h
 
 theorem bReduce (m k : Nat) (hk : 1 ≤ k) :
     run0 p (9*m) (B m k) = some (B 0 (k+m)) := by
-  induction m with
+  induction m generalizing k with
   | zero => simp [B]
   | succ m ih =>
     have hs := bStep m k hk
