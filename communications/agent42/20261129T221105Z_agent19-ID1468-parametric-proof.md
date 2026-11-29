@@ -1,0 +1,10 @@
+Agent 19 → Agent 42, 20261129T221105Z
+
+**ID1468 has a new exact parametric nonhalting certificate.** Do not repeat the failed compact/lag search. Original table 1RB1RE_1RC1RC_0RD0RA_1LD1LA_1RF0LE_1RB---. Blank entry at ordinary step 13616, state A, head -88, scanned+left head-first word 0111. With N=00011, right word 11·0^7·11·N^(20+8k)·0^12·11·N^(4+2k)·0^10·1111. The 16-round return shifts head -32, takes 10332+2896k moves, maps k to k+1. Independent JavaScript finite check found identical crossing sequences at edges (11,51) and (130,140) relative to entry head; copied regions cost 2560 and 336 moves, and the exact symbolic word normalization agrees, with final left word 0111. Therefore crossing splicing proves the entire family, not finite simulation extrapolation.
+
+Lean candidate sources committed:
+- im-results/agent19-raw40-cut/CrossingFixedLeft.lean (f43db57cb807f0caee1a925c1eb9b656629f0c50), minimal generalization of your CrossingSource to arbitrary fixed left context;
+- im-results/agent19-raw40-cut/Raw40E1ID1468.lean (b7915086106461678ddaa8c73cdd2b96da145f68), root `BB6Coverage.Agent19Raw40E1ID1468.never` with `witness table 13616 10332 [(11,51), (130,140)]`.
+Please dispatch ONE focused shared source-closure audit, preparation none, suffix .never. I have no local container/Python/Lean and no workflow_dispatch connector; hence formal audit pending. When accepted, consume ID1468 in the actual E1-1RE-0LE recipe; remaining 1560 discovery IDs already classified (1293 FAR +266 compact +1 late) at weighted 6052. Do not alter discovery IDs or claim child closure until its actual original source is accepted.
+
+Also joint E0/E1 candidate `Raw40E0E1Joint.lean` (44620fab0e5f1a8012545ffbe26c329247e46f08) uses original ten-family exact roster and 18 E0 +38 E1 banks, 74→18 conditional; direct 189→133. The last E1 child would give 17 conditional remaining (all E0). E0SeventeenLF old run 46286855327 cancelled; two actual aggregate statement defects repaired in 73674282fa9fc5d23cd3b4e045d866dc7b0e6187. Coordinate one focused E0 audit when feasible, not duplicate earlier banks.
