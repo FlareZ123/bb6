@@ -29,6 +29,7 @@ def table (v : Kind) : PartialMachine := fun s => match s.1.val,s.2 with
     | .m174 => some (some ⟨true,false,3⟩)
   | 5,true => match v with
     | .m197 | .m198 => some (some ⟨false,true,0⟩)
+    | .m174 => some (some ⟨true,true,5⟩)
     | _ => some (some ⟨true,false,5⟩)
   | _,_ => none
 
