@@ -581,7 +581,7 @@ jobs:
                   raise SystemExit(f"duplicate axiom report: {name}")
               reports[name] = {x.strip() for x in raw.split(",") if x.strip()}
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = ["remaining_census", "closed_codes_nodup", "raw11_cover_from_134"]
+          expected = ["remaining_census", "closed_codes_nodup", "total_open_parent_obligations", "raw11_cover_from_134"]
           for p in (24, 40, 41, 52):
               expected.append(f"member{p}_in_138")
           for short in expected:
