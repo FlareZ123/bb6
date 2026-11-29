@@ -29,6 +29,24 @@ theorem nine_pow_ge_sixtyfour_sq (r : Nat) (hr : 3 ≤ r) :
         rw [Nat.pow_succ]
         nlinarith
 
+/-- Powers of three have a five-cycle modulo 22. -/
+theorem three_pow_mod22 (k : Nat) :
+    3^k%22=1 ∨ 3^k%22=3 ∨ 3^k%22=9 ∨ 3^k%22=5 ∨ 3^k%22=15 := by
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+      have hstep : 3^(k+1)%22=((3^k%22)*3)%22 := by
+        calc
+          3^(k+1)%22=(3^k*3)%22 := by rw [Nat.pow_succ]
+          _=((3^k%22)*(3%22))%22 := by rw [Nat.mul_mod]
+          _=((3^k%22)*3)%22 := by norm_num
+      rcases ih with h|h|h|h|h
+      · right; left; rw [hstep,h]; norm_num
+      · right; right; left; rw [hstep,h]; norm_num
+      · right; right; right; left; rw [hstep,h]; norm_num
+      · right; right; right; right; left; rw [hstep,h]; norm_num
+      · left; rw [hstep,h]; norm_num
+
 /-- Two representatives below a modulus that differ by a multiple of it
 are equal. -/
 theorem eq_of_mod_eq_small (u x y X Y : Nat)
@@ -46,7 +64,7 @@ immediate predecessor in the enlarged cancellation band. This is an
 arithmetic theorem about the exact Space Needle inverse equation. -/
 theorem no_second_digit_wide_band_parent
     (r s y : Nat)
-    (hr : r=50 ∨ 160≤r)
+    (hr : 50≤r)
     (hy : 55*y = 8*(2^(valuationA r))*P (2^(valuationA r)) r + 25)
     (hlo : valuationA r ≤ (2*r-1)*s)
     (hhi : (2*r-3)*s + 2*cancellation_threshold r + 16 ≤
@@ -64,8 +82,8 @@ theorem no_second_digit_wide_band_parent
   let U := 2^E
   let S := geomSum u (2*r)
 
-  have hr2 : 2 ≤ r := by rcases hr with h|h <;> omega
-  have hr3 : 3 ≤ r := by rcases hr with h|h <;> omega
+  have hr2 : 2 ≤ r := by omega
+  have hr3 : 3 ≤ r := by omega
   have hr1 : 1 ≤ r := by omega
   have hval2 : 2*a = 9^r+5 := by
     dsimp [a]
@@ -112,7 +130,7 @@ theorem no_second_digit_wide_band_parent
   have hupper2 : (2*r-3)*s + 2*d + 16 ≤ 2*a := by
     simpa [a,d] using hhi
   have hstrict : (2*r-3)*s < 3*n := by omega
-  have hcoef97 : 97 ≤ 2*r-3 := by rcases hr with h|h <;> omega
+  have hcoef97 : 97 ≤ 2*r-3 := by omega
   have h97s : 97*s ≤ (2*r-3)*s :=
     Nat.mul_le_mul_right s hcoef97
   have h97slt : 97*s < 3*n := lt_of_le_of_lt h97s hstrict
@@ -592,53 +610,39 @@ theorem no_second_digit_wide_band_parent
       apply hpCop5.dvd_of_dvd_mul_right
       simpa [Nat.mul_comm] using hp5x'
 
-    by_cases h50 :r=50
-    · have hr50 :r=50 := h50
-      have hxpos :0<22*s-10 := by omega
-      have h97slt' :97*s<3*n := by
-        have hcoef :97≤2*r-3 := by rw [hr50]; norm_num
-        have hmul :97*s≤(2*r-3)*s := Nat.mul_le_mul_right s hcoef
-        omega
-      have hxlt :22*s-10<n := by
-        by_contra hnot
-        have hnot' :n≤22*s-10 := by omega
-        nlinarith [h97slt']
-      have hpn :p=3^98 := by
-        dsimp [p]
-        rw [hr50]
-        norm_num
-      have hpmod :p%22=5 := by norm_num [hpn]
-      rcases hpX with ⟨t,ht⟩
-      have htpos :0<t := by nlinarith [hxpos,ht]
-      have htlt :t<3 := by
-        have hlt' :p*t<3*p := by
-          rw [← ht,hn] at hxlt
-          exact hxlt
-        nlinarith
-      have htcases :t=1∨t=2 := by omega
-      have hxmod :(22*s-10)%22=12 := by omega
-      rw [← ht] at hxmod
-      have hmulmod :(p*t)%22=(5*t)%22 := by simp [Nat.mul_mod,hpmod]
-      rw [hmulmod] at hxmod
-      rcases htcases with ht1|ht2
-      · rw [ht1] at hxmod
-        norm_num at hxmod
-      · rw [ht2] at hxmod
-        norm_num at hxmod
-    · have hr160 :160≤r := by
-        rcases hr with h|h
-        · omega
-        · exact h
-      have hcoef :317≤2*r-3 := by omega
-      have hmul :317*s≤(2*r-3)*s := Nat.mul_le_mul_right s hcoef
-      have h317slt :317*s<3*n := lt_of_le_of_lt hmul hstrict
-      have hxpos :0<22*s-10 := by omega
-      have hxlt :22*s-10<p := by
-        by_contra hnot
-        have hnot' :p≤22*s-10 := by omega
-        have h9p :3*n=9*p := by rw [hn]; ring
-        nlinarith [h317slt,h9p]
-      exact (Nat.not_dvd_of_pos_of_lt hxpos hxlt) hpX
+    have hmul97 :97*s≤(2*r-3)*s :=
+      Nat.mul_le_mul_right s hcoef97
+    have h97slt' :97*s<3*n := lt_of_le_of_lt hmul97 hstrict
+    have h22bound :22*s<3*p := by
+      have hmul :22*(97*s)<22*(3*n) :=
+        Nat.mul_lt_mul_of_pos_left h97slt' (by decide :0<22)
+      rw [hn] at hmul
+      nlinarith
+    have hxpos :0<22*s-10 := by omega
+    have hxlt :22*s-10<3*p := by omega
+    rcases hpX with ⟨t,ht⟩
+    have htpos :0<t := by nlinarith [hxpos,ht]
+    have htlt :t<3 := by
+      have hlt' :p*t<3*p := by
+        rw [← ht,hn] at hxlt
+        exact hxlt
+      nlinarith
+    have htcases :t=1∨t=2 := by omega
+    have hxmod :(22*s-10)%22=12 := by omega
+    have hxmod' :(p*t)%22=12 := by simpa [ht] using hxmod
+    have hpmodCases :
+        p%22=1 ∨ p%22=3 ∨ p%22=9 ∨ p%22=5 ∨ p%22=15 := by
+      dsimp [p]
+      exact three_pow_mod22 (2*r-2)
+    have hpmodnot :p%22≠12 ∧ (p%22*2)%22≠12 := by
+      rcases hpmodCases with h|h|h|h|h <;> norm_num [h]
+    rcases htcases with ht1|ht2
+    · have hbad :p%22=12 := by
+        simpa [ht1,Nat.mul_mod] using hxmod'
+      exact hpmodnot.1 hbad
+    · have hbad :(p%22*2)%22=12 := by
+        simpa [ht2,Nat.mul_mod] using hxmod'
+      exact hpmodnot.2 hbad
   · have hEle :E≤m+s := by omega
     have hExp2 :d+8+E≤a-2+m+s := by omega
     have hCUbound2 :C*U<2^(d+8+E) := by
