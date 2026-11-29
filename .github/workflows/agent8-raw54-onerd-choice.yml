@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rootCut]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -24,6 +24,10 @@ on:
         description: 'Maximum DFA dimension for greedy envelope broadening'
         required: true
         default: '7'
+      rb_ledger_run_id:
+        description: 'Successful rbLedger run supplying the frozen 272-key residual Cover'
+        required: false
+        default: '46270381279'
 jobs:
   branch:
     if: inputs.mode == 'branches'
@@ -777,5 +781,57 @@ jobs:
             /tmp/rb-prefix/generated
             /tmp/rb-prefix/compiled
             /tmp/rb-prefix/check.log
+          if-no-files-found: warn
+          retention-days: 90
+
+  rb-root:
+    if: inputs.mode == 'rbRoot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerb-code-ledger
+          run-id: ${{ inputs.rb_ledger_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/rb-ledger
+      - name: Close the complete E1=1RB parent from the exact residual bank
+        env:
+          MAX_NODES: ${{ inputs.max_nodes }}
+          GREEDY_DIM: ${{ inputs.greedy_dim }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54/next
+          W=/tmp/rb-root
+          L=/tmp/rb-ledger
+          G="$W/generated"
+          mkdir -p "$G"
+          test -f "$L/tree.json"
+          test -f "$L/bank.txt"
+          test -f "$L/compiled/manifest.json"
+          python im-results/agent13-coverage/unpack.py
+          python "$D/rb_prefix.py" "$L/tree.json" "$L/bank.txt" "$G" ROOT "$MAX_NODES" "$GREEDY_DIM"
+          NS=BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_Closed.cover
+          python tools/lean_compile_closure.py --source-root "$G" --source-root "$L/generated" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --precompiled-manifest "$L/compiled/manifest.json" --precompiled-dir "$L/compiled" --label "Raw54 E1=1RB complete child Cover" --theorem "$NS" --parent-table '1RB---_1RC---_0RD---_1LD0LE_---1RB_------' --weighted-bound 100000 --provenance-input "$L/tree.json" --provenance-input "$L/bank.txt" --provenance-input "$D/one-rb-recipes.json" --provenance-input "$D/one-rb-far.tsv" --provenance-input "$L/generated/Raw54RBResidualClosed.lean" "$G/Raw54RBChoiceBranch_Closed.lean" 2>&1 | tee "$W/check.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/check.log" "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerb-choice-closed
+          path: |
+            /tmp/rb-root/generated
+            /tmp/rb-root/compiled
+            /tmp/rb-root/check.log
+            /tmp/rb-ledger/compiled/manifest.json
+            /tmp/rb-ledger/generated/Raw54RBResidualClosed.lean
           if-no-files-found: warn
           retention-days: 90
