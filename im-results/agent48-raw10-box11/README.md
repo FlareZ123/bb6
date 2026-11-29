@@ -18,7 +18,45 @@ The original SweepPumping.never_of_growth theorem transports this unbounded live
 
 Local Lean 4.36.0-rc2 compiled the new module against the recovered original Box6/Box12 objects and exact Git blobs of Box11Core and Box11BranchCore. Both growth and never use only propext and Quot.sound; the two source weighted theorems additionally use Classical.choice. No sorryAx or native_decide. New module Git blob 840f2aadab08f9ed7b49260d98a81d2ebab63ce9. The dependency ZIP SHA256s are 783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9 (15158192432) and bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706 (15250836225). No hosted acceptance yet.
 
-The three new source-certified local domains have combined mass 29,296,875. The other 17 B1 values at E0=2 remain unproved as whole branches.
+The three new source-certified local domains have combined mass 29,296,875. The B1=13 branch is also completely covered below; 16 other B1 values at E0=2 remain unproved as whole branches.
+
+## E0=2, B1=13: complete source-weighted cover
+
+The entire fourth E0=2 subrectangle, B1=13, is locally kernel checked at weighted bound 1005 by `BB6.Agent48E2B13.source_weighted`. Its exact partition has 9,001 leaves: 375 halts, 1,421 last-hole cases, 6,685 translated cycles, 516 ordinary n-gram certificates and four width-two Block-FAR certificates. The four literal hard tables are
+
+    [8,24,11,13,17,13,11,19,2,13,4,25]
+    [8,24,11,13,17,13,11,22,2,9,20,25]
+    [8,2,11,13,17,13,11,23,2,22,20,25]
+    [8,10,11,13,17,13,11,23,2,22,20,25]
+
+Their complete active sparse certificates have respectively 6/33, 8/30, 46/217 and 46/221 left-state/active-node counts, plus one dead node. All four original `ActiveData.sound` and `transfer_never` proofs passed. The 45 finite-tree shards, 39 exact array-row joins, external dispatcher, hard witnesses and final root (90 generated modules) all compiled against the original recovered source objects. The final theorem and four external nonhalting theorems print only [propext, Classical.choice, Quot.sound]. No hosted final gate has run.
+
+The [deterministic proof tools](e2-branch-tools.json.zlib.b64) expand to solve_e2.py, e2_blockcert.py, emit_e2.py and compile_e2.py. Their raw JSON SHA256 is 669a55ee566958d485772d946a7fd39500570055ba133387799ff66edd6f6cf5. Recover the same two dependency ZIPs above into a work directory with the Box6 archive expanded under deps/ and the Box12 tar archive expanded in the work directory. Copy scan.py, Box11Core.lean, Box11BranchCore.lean and Box11Join.lean into that directory, compile those three original modules, and expand the scripts:
+
+```python
+import base64, hashlib, json, pathlib, zlib
+raw = zlib.decompress(base64.b64decode(pathlib.Path("e2-branch-tools.json.zlib.b64").read_text()))
+assert hashlib.sha256(raw).hexdigest() == "669a55ee566958d485772d946a7fd39500570055ba133387799ff66edd6f6cf5"
+for name, source in json.loads(raw).items():
+    pathlib.Path(name).write_text(source)
+```
+
+With Lean 4.36.0-rc2 and LEAN_PATH including the work directory and deps/tmp/a49-raw10-box6-probe and deps/tmp/a49-box6-proof, run:
+
+```bash
+python scan.py 2 200 13
+python solve_e2.py 13
+python e2_blockcert.py
+python emit_e2.py 13
+for f in E2B13Hard{0,1,2,3}.lean E2B13External.lean; do
+  lean -j1 -o "${f%.lean}.olean" "$f" || exit 1
+done
+python compile_e2.py E2B13 Shard 0 45 2
+python compile_e2.py E2B13 Join 0 39 1
+lean -j1 -o E2B13Cover.olean E2B13Cover.lean
+```
+
+The exact generated 90-module digest, SHA256 over sorted file names, NUL, bytes, NUL, is e259f1a1b03601b51ea855028ec28239b32734d1187eab10563114f06109eba5. The original imported Box11Join blob is a020840177cb61d8a292eaaad29c765f9b562d66. No search success flag is treated as a certificate; the entire proof uses the original finite-tree, n-gram, sparse Block-FAR and weighted-bound semantic interfaces. This adds another 9,765,625 disjoint completions to the earlier three E0=2 families.
 
 ## E0=3: exact two-sided sweep and halt subrectangles
 
@@ -91,6 +129,6 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 29,296,875. Combining this arithmetic census with the new proofs at weighted bound 1005 leaves 767,171,300 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 39,062,500. Combining this arithmetic census with the new proofs at weighted bound 1005 leaves 757,405,675 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
