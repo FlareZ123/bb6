@@ -112,11 +112,56 @@ theorem centeredY_right_correction_inside_buffer (s : Sector) (ell D R P : Int)
   dsimp [centeredYBufferWidth] at hP
   constructor <;> omega
 
+
+/--
+The left-output correction feeds directly into the existing one-extra-digit
+carry lemma. Once the centered-Y correction is inside (-P,P), the quotient
+carry in r + kappa = 3*P*carry + rem is in {-1,0,1}.
+-/
+theorem centeredY_left_one_extra_digit_carry
+    (s : Sector) (ell D R P r carry rem : Int)
+    (hDlo : -ell ≤ D) (hDhi : D ≤ ell+1)
+    (hRlo : 0 ≤ R) (hRhi : R ≤ ell)
+    (hPbuf : centeredYBufferWidth ell < P)
+    (hr0 : 0 ≤ r) (hr1 : r < 3*P)
+    (hdiv : r + kappaPlus s D R = 3*P*carry + rem)
+    (hrem0 : 0 ≤ rem) (hrem1 : rem < 3*P) :
+    -1 ≤ carry ∧ carry ≤ 1 := by
+  have hκ := centeredY_left_correction_inside_buffer
+    s ell D R P hDlo hDhi hRlo hRhi hPbuf
+  have hP : 0 < P := by
+    dsimp [centeredYBufferWidth] at hPbuf
+    omega
+  exact one_extra_digit_carry_bound P r (kappaPlus s D R) carry rem
+    hP hr0 hr1 hκ.1 hκ.2 hdiv hrem0 hrem1
+
+/--
+Right-output counterpart of the one-extra-digit carry bound.
+-/
+theorem centeredY_right_one_extra_digit_carry
+    (s : Sector) (ell D R P r carry rem : Int)
+    (hDlo : -ell ≤ D) (hDhi : D ≤ ell+1)
+    (hRlo : 0 ≤ R) (hRhi : R ≤ ell)
+    (hPbuf : centeredYBufferWidth ell < P)
+    (hr0 : 0 ≤ r) (hr1 : r < 3*P)
+    (hdiv : r + kappaMinus s D R = 3*P*carry + rem)
+    (hrem0 : 0 ≤ rem) (hrem1 : rem < 3*P) :
+    -1 ≤ carry ∧ carry ≤ 1 := by
+  have hκ := centeredY_right_correction_inside_buffer
+    s ell D R P hDlo hDhi hRlo hRhi hPbuf
+  have hP : 0 < P := by
+    dsimp [centeredYBufferWidth] at hPbuf
+    omega
+  exact one_extra_digit_carry_bound P r (kappaMinus s D R) carry rem
+    hP hr0 hr1 hκ.1 hκ.2 hdiv hrem0 hrem1
+
 #print axioms centeredY_left_update
 #print axioms centeredY_right_update
 #print axioms centeredY_left_correction_bound
 #print axioms centeredY_right_correction_bound
 #print axioms centeredY_left_correction_inside_buffer
 #print axioms centeredY_right_correction_inside_buffer
+#print axioms centeredY_left_one_extra_digit_carry
+#print axioms centeredY_right_one_extra_digit_carry
 
 end BB6.Agent27CenteredYResidualUpdate
