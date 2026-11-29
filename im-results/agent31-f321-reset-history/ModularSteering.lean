@@ -1,6 +1,6 @@
 import TerminalRay
 
-open BB6.Agent2F321PeriodicGrowth
+open BB6.Agent2F321Periodic
 open BB6.Agent2F321TerminalRay
 
 namespace BB6.Agent31F321ModularSteering
@@ -36,8 +36,11 @@ theorem dvd_pow_sub_one {m a : Nat} (h : m ∣ a - 1) (n : Nat) : m ∣ a ^ n - 
           a ^ n * (a - 1) = a ^ n * (m * q) := by rw [hq]
           _ = m * (a ^ n * q) := by ac_rfl
       have hsum : a ^ (n + 1) - 1 = a ^ n * (a - 1) + (a ^ n - 1) := by
-        rw [Nat.pow_succ, Nat.mul_sub_left_distrib]
-        omega
+        cases a with
+        | zero => simp
+        | succ a =>
+            simp only [Nat.pow_succ, Nat.succ_sub_one, Nat.mul_succ]
+            omega
       rw [hsum]
       exact Nat.dvd_add hmul ih
 
@@ -466,7 +469,7 @@ theorem g_word_congr {M m : Nat} (u : Int)
   refine ⟨zCong_refl M (x + 4), ?_⟩
   dsimp [gMap]
   change ZCong m (4 * u * u * v - 3 * x + 12) (v - 3 * x + 12)
-  simpa [Int.sub_eq_add_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm] using hsum
+  simpa [Int.neg_mul, Int.sub_eq_add_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm] using hsum
 
 theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
     (hNpos : 0 < N) (p : Pair) :
