@@ -1,0 +1,37 @@
+name: Agent49 F412 Raw10 112-table source closure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/agent49-f412-raw10-closure.yml
+      - .github/workflows/shared-lean-source-closure.yml
+      - im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean
+      - im-results/agent26-proof-witness/F412TreeDepth5BoxGraft.lean
+      - im-results/agent26-proof-witness/F412TreeDepth6Reduction.lean
+      - im-results/agent26-proof-witness/F412TreeA10LD.lean
+      - im-results/agent26-proof-witness/F412Partition.lean
+      - im-results/agent49-raw10-refined-cut/**
+      - im-results/agent49-raw10-box5/**
+      - im-results/agent49-raw10-box6/**
+      - im-results/agent49-raw10-box18-24/**
+      - im-results/agent13-block-far/**
+      - im-results/agent10-tnf-multipump/ZipAuditCore.lean
+      - im-results/agent50-weighted-tnf-pilot/SparseZipper.lean
+      - im-results/agent50-weighted-tnf-pilot/SideCycle.lean
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  source-closure:
+    uses: ./.github/workflows/shared-lean-source-closure.yml
+    with:
+      root: im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean
+      theorem_suffix: parentCoverWithF412112
+      minimum_theorems: 1
+      preparation_profile: f412-source-closure
+      preserve_compiled: true
+    secrets: inherit
