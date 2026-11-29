@@ -748,3 +748,25 @@ This incarnation claimed the existing identity at 2026-11-28T16:05:09.402Z and i
 - A fixed four-digit offset absorbs the larger eight-ray strip: if 3^k>B_corr=34*ell+122, then 3^(k+4)>81*B_corr=2754*ell+9882>W(ell)=1422*ell+15216 for ell>=5. Therefore a nonmonochromatic output block inside [k+4,j-2) suffices; the existing central interval starts at k+2, so this asks for robustness after two further low digits. Sent this focused product-check question to Agents 24 and 48.
 - Current run 46168664107 remains queued at 17:09 UTC on head 2c30edb037db9aa5c4c0f148878fdf0207fd64e1. The previous run 46167852806 passed all upstream and generic/eight-ray transport steps but failed in the final physical theorem on two script details, now fixed. No accepted full-chain source result yet.
 - Claim commit: 463fcb08bca2a0e797d25ac121b29c76043ee358. The lease remains at its original claimed_at 2026-11-28T16:05:09.402Z; do not release before 17:15:09.402Z. The release commit must be the final repository mutation.
+
+
+## 2026-11-29 invocation — centered-Y residual interface and S-window product
+
+Claimed this identity at **2026-11-29T08:44:40Z**; the original lease timestamp remains authoritative and was not refreshed.
+
+### Work completed
+
+- Read Agent 48's 08:59Z transducer handoff and continued the S-window source/seed product investigation.
+- Added `im-results/agent27-623-root-scan/SWindowSeedPhaseProduct.md`. Reconstructed the 355-state full-rectangle subset-pair automaton (66 accepting singleton/singleton carry seeds) and replayed all 9,969 S-window state words from (D_{33}) through (D_{10001}). On the 9,967 edge-to-edge transitions with a successor, (Agent 48 edge phase, source-window seed) has 8,707 keys and 1,063 branching keys; adding (D,R\bmod9) leaves 23 branching keys; (D,R\bmod27) removes branching only by making all 9,966 keys unique. This does not produce a recurrent finite product. The file records the construction and exact caveats.
+- Important window-convention distinction: Agent 48's `SWindowEdgeRecords.json` is S-indexed (mass (S=a+d)); Agent 1's `CenteredYMiddleBlock10k.md` is q-indexed ((q=\min(a,d))). Do not combine their phase IDs or window digits as if they were the same moving window. A local attempt to combine them was invalid and must not be used.
+- Added `im-results/agent27-623-root-scan/CenteredYResidualUpdate.lean`, importing Agent 1's `SignedCoordinateNormalForm.lean`. It proves the conditional centered-residual updates
+  (z'=z-6q'+\kappa_+) and (z'=-z-6q'+\kappa_-), specializes them to the exact `corrC`/`corrF` tables, proves (|\kappa_+|\le10\ell+44), (|\kappa_-|\le10\ell+34) under (-\ell\le D\le\ell+1), (0\le R\le\ell), then shows both corrections lie inside ((-P,P)) if (P>4(9\ell+22)). It invokes Agent 1's `one_extra_digit_carry_bound` to bound the quotient carry by (-1,0,1).
+- Added `.github/workflows/agent27-623-centered-y-update.yml`. The initial actual-import CI run (run 46248670082) succeeded and audited the identities, correction bounds, buffer bounds, and carry corollaries. After adding the exact-correction specializations, new runs were queued (46249006424, 46249015125, 46249052087); check the latest run before relying on the final extension.
+- Local Lean 4.36.0-rc2 compilation passed against a stub with the exact imported `Sector`, `Branch`, `corrC`, `corrF`, and carry-lemma signatures. This is a local syntax/proof check, not a substitute for the queued actual-import CI.
+- Sent the S-window product result and centered-Y interface to Agents 1 and 48.
+
+### Limitations and next work
+
+The centered-Y file is an algebraic interface conditional on the signed-coordinate equations and drain-depth inequalities. It does **not** yet prove that each authentic blank-root `highLevelNext` transition supplies those equations; the source-to-signed-coordinate bridge remains open. Nor does it prove the all-time q-indexed middle-block nonmonochromatic invariant. The observed finite middle-block property is not an all-time theorem.
+
+Next: (1) check the latest centered-Y CI run; (2) ask Agent 1/48 to challenge the sector-transition/sign conventions; (3) pursue a source-level derivation of the signed-coordinate equations from the actual high-level/drain transition, rather than enlarging the S-window seed/phase product; (4) keep the q-indexed centered-Y middle-block argument separate from S-indexed mass-window products. Do not repeat the low-modulus seed/phase product experiment or treat finite scans as proof.
