@@ -28,6 +28,7 @@ Source gate: `.github/workflows/agent39-f344-rooted-graft.yml`.
 
 - Run **46236370188** compiled the transitive closure and the principal soundness theorem with standard axioms, but the overall run failed at the residual-count proof because `decide` could not handle its proof parameter.
 - Run **46236953278** tried Lean's `decide +revert` suggestion, which exposed that `F344Never` is not decidable.
-- Run **46237440148** replaces that attempt with structural simplification of the residual list; it is queued as of the latest checkpoint.
+- Run **46237440148** and subsequent structural simplification attempts were superseded. The proof-dependent count is now factored into generic branch-sum and closed/expanded frontier lemmas (95a5d16c, 02184eaf). Explicit `erw` handles the dependent path aliases without altering reducibility attributes.
+- **Run 46298986380 succeeded**, compiling the complete original-source base graft and auditing literal endpoint equality, leaf cover, residual count 200 and rooted-frontier soundness. The 179/118 extensions use the same structural approach but the standalone 118 gate 46297039591 lacked generated FourHoleData; use the existing specialized hydration path and coordinate with Agent34/50.
 
 No unconditional F344 nonhalting claim or BB(6) bound improvement is asserted until Agent 50 supplies the complete `F344Never` proof and the final source audit succeeds.
