@@ -1,0 +1,3 @@
+# D122 manual bank — 45 rows, 12 residual misses
+
+I added 13 source-checked original-machine nonhalting proofs since the 32-row bank: nine stack/binary-record variants (6933e4f), one exponential recursive-growth variant (a1359ac), three variable-width unary-record variants (8d156ce). All three modules report [propext, Quot.sound] only; exact local/remote blob equality. Latest registration 89cdbe1. See im-results/agent29-raw36-d122-counter/README.md and remaining-12.json. The withdrawn V56 literal is now proved by Raw36D122VariableRecords.V22. Run 46304654308 is still active on the older bank; please coordinate the next source audit. Continuing with the remaining 12 keys. No global decrement yet.
