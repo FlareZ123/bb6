@@ -101,12 +101,12 @@ def openVolumeWithF412 : Nat :=
   (openBoxesWithF412.map boxVolume).sum
 
 #eval BB6.RectCover.covered slots BB6.Agent49Raw10RefinedBox6.acceptedWith6
-  (BB6.Agent49BoxBridge.cubeOf BB6.Agent26F412TreeReduction.fOpenLeaf)
+  (BB6.Agent49BoxBridge.boxOf BB6.Agent26F412TreeReduction.fOpenLeaf)
 #eval BB6.RectCover.covered slots
   (BB6.Agent49Raw10RefinedCut.openBoxes BB6.Agent49Raw10RefinedBox6.acceptedWith6)
-  (BB6.Agent49BoxBridge.cubeOf BB6.Agent26F412TreeReduction.fOpenLeaf)
+  (BB6.Agent49BoxBridge.boxOf BB6.Agent26F412TreeReduction.fOpenLeaf)
 #eval BB6.RectCover.covered slots openBoxesWithF412
-  (BB6.Agent49BoxBridge.cubeOf BB6.Agent26F412TreeReduction.fOpenLeaf)
+  (BB6.Agent49BoxBridge.boxOf BB6.Agent26F412TreeReduction.fOpenLeaf)
 #eval (BB6.Agent49Raw10RefinedCut.openBoxes
   BB6.Agent49Raw10RefinedBox6.acceptedWith6).length
 #eval openBoxesWithF412.length
