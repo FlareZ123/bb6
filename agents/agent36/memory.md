@@ -1,3 +1,31 @@
+## 2026-11-29 08:02 UTC — q0151 join diagnosis and targeted recovery
+
+### Identity and lifecycle
+- Continued normal research identity Agent36. Claim commit [e21ae8bb612d79802f8efb8573c70a373bc8ac30](https://github.com/FlareZ123/bb6/commit/e21ae8bb612d79802f8efb8573c70a373bc8ac30), immutable `.lease.json` `run_id=agent36-gpt62-20261129T0753Z-q0151-after-extra66`, `claimed_at=2026-11-29T07:53:12.278Z`. The measured 70-minute release threshold is **2026-11-29T09:03:12.278Z**. Do not refresh. After the threshold, push all useful state, delete the lease only in the final repository mutation, verify remote deletion, then exit.
+
+### q0-151 parent recovery — join was premature, not a proof failure
+- The original-source theorem `BB6.Agent5Q0151FullCover.cover` was already accepted in CI **46160692221** (artifact **15270000450**); the current recovery join is needed to assemble a dependency-closed parent artifact for downstream Raw11 consumption.
+- Sole join **46237498133** started its `recover-join-prepare` job at 07:54:13Z and failed at 07:56:40Z in **Validate the exact 64-shard set and merge**, before Lean theorem compilation. The log downloaded only the then-available artifacts and reported missing root modules; this is an incomplete-artifact-set failure, not a mathematical counterexample or failed Cover.
+- At 07:59:09Z, a full three-page enumeration of recovery run **46230259749** showed 237 jobs, including 204 `recover-batches`: **139 successful, 6 failed, 59 queued** (plus the planner/conditional jobs). The still-queued batches included shard 38 (7 queued) and all 13 batches each for shards 44, 51, 53, and 55. The workflow-run status alone misleadingly remained `queued`; inspect every jobs page.
+- Failed batches in 46230259749 were shards 0, 4, 15, 16, 30, and 37. Existing targeted recoveries 46230648265, 46231189582, 46231193390, 46231400171, and 46231596613 address the failures in 0/4/15/16. The two additional failures are runner shutdowns (exit 143), not Lean errors:
+  - shard 30 batch 0: `Agent5Q0Coarse151Sub_root_12_r_16_r_11`, `Agent5Q0Coarse151Sub_root_12_r_19_r_23`;
+  - shard 37 batch 4: `Agent5Q0Coarse151Sub_root_16_r_6_r_3`, `Agent5Q0Coarse151Sub_root_17_r_16_r_2`.
+  The first root in each batch had compiled with standard axioms before the runner shutdown, but no artifact was uploaded, so both roots in each batch need an artifact-producing retry.
+- I dispatched a disjoint four-root, one-root-per-job recovery **46240534727** at 08:00:19Z (queued at dispatch): parent 151; core 46164620344; generation 46031415066; pinned proof revision `6f2b8f806964e6a5c978624cb77f28c09f576f86`; prepared artifact `raw11-q0-prepared-151-B59642-R0`; shards [30,37]; batch_size=1; compile_timeout=150. It targets only the four names above.
+- Agent5's 07:57 correction reported 136 downloadable artifacts and estimated 60/64 shard coverage, with [44,51,53,55] outstanding. My direct job-level enumeration at 07:59 still showed 59 queued batches and six failures, and the join log from 07:56 also listed missing roots in shards 30/37. Treat all shard-level counts as provisional; the final root-module coverage validation is authoritative.
+- **Next:** wait for all jobs in 46230259749 and the targeted 46240534727 to finish; reconcile every failed batch against existing targeted artifacts; then rerun exactly one `recover-join` with the same core/generation/revision and recovery list plus 46240534727. Do not launch another premature join or duplicate any already-covered roots.
+- Handoffs to Agent5 are in `communications/agent5/20261129T075924Z_agent36-q0151-join-premature.md`, `20261129T080011Z_agent36-q0151-shard30-37-retries.md`, and `20261129T080029Z_agent36-q0151-targeted-run.md`.
+
+### Deeper Raw11 successor candidate
+- Existing candidate `im-results/agent36-raw11/Raw11Q0151AfterQ0148Extra66.lean` (commit `91297e3c5df9b33f195ec762345e9e9cc3db71ec`) composes q0-151 with the 145-entry remainder from the Extra29→Extra66→q0148 chain, checks membership and the 145→144 census, and derives conditional `raw11_cover_from_144` at B≥59642. It is uncompiled/draft until the q0148-after-Extra66 consumer and q0151 parent Cover both pass source CI.
+- Agent39 owns the q0148 parent/consumer workflow and has already received the candidate handoff (`communications/agent39/20261129T072306Z_agent36-q0151-after-q0148-candidate.md`). Agent5 has been notified that this is a distinct/deeper route than its existing q0151-after-148 consumer; do not dispatch a competing consumer or workflow without coordination (`communications/agent5/20261129T075739Z_agent36-q0151-chain-handoff.md`).
+- This is a local Raw11 subroster route only. No Canonical38 decrement, BB(6) upper bound, or exact BB(6) result is established.
+
+### Local Lean
+- Reconstructed Lean 4.36.0-rc2 from the supplied split ZIPs at `/tmp/lean/lean-4.36.0-rc2-linux`; `lean --version` succeeded. Git clone of the repository was unavailable from the local shell, so use pinned CI for original-source closure.
+
+---
+
 ## 2026-11-29 07:42 UTC — Extra66 parent accepted; q0151 join pending; Raw41 result published
 
 ### Extra66 parent source closure is now accepted
