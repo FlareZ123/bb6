@@ -31,7 +31,7 @@ def raw10CoverWithHardNGrams (B : Nat) (hB : 7014 ≤ B)
     (hHeld : ∀ m, compatible held m → WeightedBound B m)
     (hOpen : ∀ r ∈ raw10HardRemainder,
       ∀ m, Fits r m → WeightedBound B m) :
-    Cover (WeightedBound B) BB6.Agent50RootFrontier.firstOneB0_1LC :=
+    Cover (WeightedBound B) BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC :=
   raw10CoverWithCycleAndHalt B hB hHeld
     (graftBoxes_consume B _ _ (hardTables_sound B) hOpen)
 #print axioms hardTables_sound
