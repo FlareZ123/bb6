@@ -133,4 +133,33 @@ def traceSummaryFor (n : Nat) : String :=
 #eval traceSummaryFor 290
 #eval traceSummaryFor 291
 
+
+def patchRightRpAt (index : Nat) (ops : List Action) : List Action :=
+  let prefix := ops.take index
+  match ops.drop index with
+  | .right lp rp I O L R k :: rest =>
+      prefix ++ [.right lp (rp ++ [true,false,false]) I O L R k] ++ rest
+  | _ => ops
+
+def opsWithBothRightRp : List Action :=
+  patchRightRpAt 753 (patchRightRpAt 381 cert.ops)
+
+def leftChecks (op : Action) (z : PZ) : String :=
+  match op with
+  | .left lp rp I O L R k =>
+      let c1 := decide (z.l = .periodic lp I L)
+      let c2 := decide (z.r = R.push rp)
+      let c3 := decide (knownRun table k ⟨z.q,lp++I,rp⟩ = some ⟨z.q,lp,rp++O⟩)
+      s!"c1={c1}; c2={c2}; c3={c3}; k={k}; actual={stateSummary z}; expectedL={wordSummary (.periodic lp I L)}; expectedR={wordSummary (R.push rp)}"
+  | _ => "not a left action"
+
+#eval firstBadAction 0 opsWithBothRightRp cert.family
+#eval traceSummaryForOps opsWithBothRightRp
+#eval check table { cert with ops := opsWithBothRightRp }
+#eval (actionAt 846 opsWithBothRightRp)
+#eval ((stateAfter 846 opsWithBothRightRp cert.family).map stateSummary)
+#eval (match (stateAfter 846 opsWithBothRightRp cert.family), (actionAt 846 opsWithBothRightRp) with
+       | some z, some op => leftChecks op z
+       | _, _ => "state/action unavailable")
+
 end BB6.Agent32Raw30Pump846Debug
