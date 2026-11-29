@@ -44,7 +44,7 @@ theorem three_pow_mod22 (k : Nat) :
       · right; left; rw [hstep,h]; norm_num
       · right; right; left; rw [hstep,h]; norm_num
       · right; right; right; left; rw [hstep,h]; norm_num
-      · right; right; right; right; left; rw [hstep,h]; norm_num
+      · right; right; right; right; rw [hstep,h]; norm_num
       · left; rw [hstep,h]; norm_num
 
 /-- Two representatives below a modulus that differ by a multiple of it
