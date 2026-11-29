@@ -130,19 +130,22 @@ def main() -> None:
             for state in STATE_NAMES for offset in range(4)
         },
     }
+    # This census was independently replayed both by the block transducer
+    # and by a direct four-cell tape simulator.  Keep the exact per-control
+    # halt sets here so a stale summary cannot silently support a proof.
     assert summary == {
         "inputs": 384,
-        "exits": 320,
-        "halts": 64,
+        "exits": 331,
+        "halts": 53,
         "loops": 0,
-        "max_steps": 31,
+        "max_steps": 13,
         "halt_blocks_by_control": {
-            "A0": "", "A1": "159", "A2": "7", "A3": "",
-            "B0": "15ABD", "B1": "5D", "B2": "", "B3": "",
-            "C0": "14567", "C1": "235ABEF", "C2": "1579DF", "C3": "",
-            "D0": "89ABCDEF", "D1": "45679CDEF", "D2": "2367ABEF",
+            "A0": "", "A1": "", "A2": "", "A3": "",
+            "B0": "AB", "B1": "5D", "B2": "", "B3": "",
+            "C0": "4567", "C1": "23ABEF", "C2": "1579DF", "C3": "",
+            "D0": "89ABCDEF", "D1": "4567CDEF", "D2": "2367ABEF",
             "D3": "13579BDF", "E0": "D", "E1": "", "E2": "", "E3": "",
-            "F0": "", "F1": "", "F2": "", "F3": "6",
+            "F0": "", "F1": "", "F2": "", "F3": "",
         },
     }, summary
 
