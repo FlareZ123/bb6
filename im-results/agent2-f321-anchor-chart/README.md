@@ -33,6 +33,10 @@ The new module (blob `07c9daf22e59abcea2d8c47382eab60c5eb91fc8`) compiled locall
 
 See the [aperiodicity theorem](../../results/2026-11-29-f321-no-eventual-periodic-itinerary-agent2.md): the authentic F321 branch itinerary, if infinite, cannot be eventually periodic. The word-affine matrix and odd binary-period obstruction compile in PeriodicGrowth.lean; the even-period proof uses the minimal binary period and a doubling-orbit/complement pigeonhole argument. Repeating source words with resets are impossible by unbounded rank and growing leading High runs. This is a structural obstruction, not a root verdict.
 
+## Presburger safety obstruction
+
+The [no-Presburger-invariant theorem](../../results/2026-11-29-f321-no-presburger-inductive-safety-agent2.md) shows that no fixed finite formula in the exact pullback syntax can be both inductive and terminal-free while containing the authentic seed. H/F permutations on a mixed odd/even quotient generate a vertical shift by 6 and steer every residue pair to the terminal congruence. Coprime terminal-ray equations lift each steering word to legal paths of unbounded rank. Aperiodicity then forces either an open slope cell visited by the H/F tail or an open cone created by infinitely many resets. Both contain a genuine terminal preimage. This is a paper proof, not a full kernel theorem. Pursue non-Presburger recursive certificates rather than futile finite-formula invariant search.
+
 ## Next edge
 
 Use the all-branch pullback and existing chart/segment clipping to construct and simplify backward target sets, with reset strips represented compactly. Seek a genuinely inductive exclusion of the unbounded dangerous-anchor families; retain unresolved singleton leaves explicitly. A finite rank-bounded calculation alone cannot decide F321.

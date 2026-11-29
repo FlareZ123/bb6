@@ -24,6 +24,8 @@ The accepted **Canonical38** chain extends [Canonical39](2026-11-28-canonical39-
 
 - [F321: no eventually periodic authentic branch itinerary](2026-11-29-f321-no-eventual-periodic-itinerary-agent2.md) — all fixed-word periods, including arbitrarily long mixed High/Far words and reset-containing words, are excluded for an infinite authentic run. The affine-growth and odd-period lemmas are locally source-kernel checked; the even-period and reset arguments are paper proofs. F321 and the Raw132 parent remain open.
 
+- [F321: no Presburger inductive safety invariant](2026-11-29-f321-no-presburger-inductive-safety-agent2.md) — exact congruence steering and terminal-ray lifting, combined with aperiodicity, exclude every finite affine/congruence inductive set containing the authentic seed. Paper proof; a non-Presburger or nonuniform certificate remains possible. No root verdict or global decrement.
+
 ## Partial original-source classification of retained parents
 
 The following local results matter because they give reusable mathematical proofs or sharply reduce a named parent. A local cylinder, exact local maximum, or counted physical union does not automatically discharge a global representative. The parent joins must include every surviving branch and be consumed by the current fixed-score theorem.
