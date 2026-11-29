@@ -30,8 +30,9 @@ jobs:
           out="$RUNNER_TEMP/canonical38-sibling-far$MAX_STATES"
           bash im-results/agent50-canonical38-sibling-quotient/run_far6.sh "$out" "$MAX_STATES"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: canonical38-sibling-far${{ inputs.max_states }}
           path: ${{ runner.temp }}/canonical38-sibling-far${{ inputs.max_states }}/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
