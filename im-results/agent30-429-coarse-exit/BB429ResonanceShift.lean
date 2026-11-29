@@ -12,8 +12,8 @@ theorem word4_shift_false (e : Nat → Bool) (i : Nat) (h0 : e 0=false) :
   | zero =>
       simp [word4,h0]
   | succ i ih =>
-      simp only [word4,ih]
-      rfl
+      change 4*word4 e (i+1)+(if e (i+1) then 1 else 0) = 4*word4 (fun k => e (k+1)) i+(if e (i+1) then 1 else 0)
+      rw [ih]
 
 /-- PhaseBlocks is stable under dropping its first ordinary two-step block. -/
 theorem phaseBlocks_shift (U V : Nat → Int) (e ph : Nat → Bool) (n : Nat)
