@@ -25,7 +25,7 @@ theorem parent_query :
     BB6.Agent10ZipAudit.zipQueryOK 1000 parent 10 (5,true) = true := by
   decide
 
-/-- Split the isolated F0=1LE cylinder at its authentic next query E0. -/
+/-- Split the isolated F0=1LE cylinder at its authentic next query F1. -/
 def child (mv : Move) : PartialMachine := refine parent (5,true) (some mv)
 
 theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 6 mv) := by
