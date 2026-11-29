@@ -11,6 +11,8 @@ import Box33D17V21Closure
 import Box33D17V22Closure
 import Box33D17V23Closure
 import Box33D18V14Closure
+import Box33D18V16Closure
+import Box33D18V18Closure
 
 namespace BB6.Agent13.Box33D0AcceptedPartial
 
@@ -23,7 +25,7 @@ theorem weaken {a b : Nat} {m : Machine} (hle : a ≤ b)
   intro k l hk hl
   exact Nat.le_trans (h k l hk hl) hle
 
-/-- Twelve residual six-hole cylinders with pinned source-proof inputs;
+/-- Fourteen residual six-hole cylinders with pinned source-proof inputs;
     the parent CI job compiles and audits these dependencies together. -/
 def acceptedChild (d v : Fin 25) : Prop :=
   (d.val = 12 ∧ v.val = 14) ∨
@@ -37,20 +39,22 @@ def acceptedChild (d v : Fin 25) : Prop :=
   (d.val = 17 ∧ v.val = 21) ∨
   (d.val = 17 ∧ v.val = 22) ∨
   (d.val = 17 ∧ v.val = 23) ∨
-  (d.val = 18 ∧ v.val = 14)
+  (d.val = 18 ∧ v.val = 14) ∨
+  (d.val = 18 ∧ v.val = 16) ∨
+  (d.val = 18 ∧ v.val = 18)
 
-/-- The original 161-child residual list with the twelve staged cylinders removed. -/
+/-- The original 161-child residual list with the fourteen staged cylinders removed. -/
 def remainingAccepted (d : Fin 25) : List (Fin 25) :=
   (remaining d).filter (fun v => !(decide (acceptedChild d v)))
 
 theorem remaining_count_accepted :
-    (retained.map fun d => (remainingAccepted d).length).sum = 149 := by
+    (retained.map fun d => (remainingAccepted d).length).sum = 147 := by
   decide
 
 theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     (m : Machine) (hm : compatible (child d v) m) :
     WeightedBound 1000000 m := by
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
+  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h
   · rcases h with ⟨hd, hv⟩
     have hd' : d = (12 : Fin 25) := Fin.ext hd
     have hv' : v = (14 : Fin 25) := Fin.ext hv
@@ -123,9 +127,21 @@ theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     subst d
     subst v
     exact BB6.Agent13.Box33D18V14.sourceBound m hm
+  · rcases h with ⟨hd, hv⟩
+    have hd' : d = (18 : Fin 25) := Fin.ext hd
+    have hv' : v = (16 : Fin 25) := Fin.ext hv
+    subst d
+    subst v
+    exact BB6.Agent13.Box33D18V16.sourceBound m hm
+  · rcases h with ⟨hd, hv⟩
+    have hd' : d = (18 : Fin 25) := Fin.ext hd
+    have hv' : v = (18 : Fin 25) := Fin.ext hv
+    subst d
+    subst v
+    exact BB6.Agent13.Box33D18V18.sourceBound m hm
 
-/-- Raw10 rectangle-33 is now conditional on 149, rather than 161,
-    six-hole child Covers; the twelve staged child certificates are discharged here. -/
+/-- Raw10 rectangle-33 is now conditional on 147, rather than 161,
+    six-hole child Covers; the fourteen staged child certificates are discharged here. -/
 theorem source_upper_accepted
     (hOpen : ∀ d ∈ retained, ∀ v ∈ remainingAccepted d, ∀ m,
       compatible (child d v) m → WeightedBound 1000000 m) :
