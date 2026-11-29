@@ -19,7 +19,7 @@ on:
       parent:
         description: Retained parent for the parameterized first-hole cut
         type: choice
-        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw21, raw26, raw133, raw134rf]
+        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw21, raw26, raw133, raw134rf]
         default: raw15
       canonical37_run_id:
         description: Successful run carrying canonical37-kernel-closure for multiParentMembership
@@ -151,7 +151,7 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           D=im-results/agent46-raw13-cut
           if [ "$TARGET" = multiParentCut ]; then
-            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw21|raw133|raw134rf) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
+            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw21|raw133|raw134rf) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
             A1=im-results/agent1-multiparent-cut
             OUT="$A1/run-$PARENT"
             rm -rf "$OUT"
@@ -163,6 +163,7 @@ jobs:
               raw17_0lc_0rd) ROOT="$OUT/generated/Raw17_0Lc_0Rd.lean" ;;
               raw17_0lc_0rd_0rd) ROOT="$OUT/generated/Raw17_0Lc_0Rd_0Rd.lean" ;;
               raw17_0lc_0rd_1lb) ROOT="$OUT/generated/Raw17_0Lc_0Rd_1Lb.lean" ;;
+              raw17_0lc_0rd_0ra) ROOT="$OUT/generated/Raw17_0Lc_0Rd_0Ra.lean" ;;
               raw17_0lc_0rd_0rd_0re) ROOT="$OUT/generated/Raw17_0Lc_0Rd_0Rd_0Re.lean" ;;
               raw17_0lc_0rd_0rd_0re_0rf) ROOT="$OUT/generated/Raw17_0Lc_0Rd_0Rd_0Re_0Rf.lean" ;;
               raw17_0lc_0rd_0rd_0re_0rf_1le) ROOT="$OUT/generated/Raw17_0Lc_0Rd_0Rd_0Re_0Rf_1Le.lean" ;;
@@ -389,7 +390,7 @@ jobs:
               --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentMembership ] && [ -n "$CANONICAL37_RUN_ID" ]; then
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 --source-root /tmp/canonical37-predecessor/sources --precompiled-manifest /tmp/canonical37-predecessor/manifest.json --precompiled-dir /tmp/canonical37-predecessor "$ROOT" | tee /tmp/a46-raw13.log
-          elif [ "$TARGET" = multiParentCut ] && [[ "$PARENT" == raw15 || "$PARENT" == raw17_0lc || "${PARENT}" == raw17_0lc_0rd || "$PARENT" == raw17_0lc_0rd_0rd ]]; then
+          elif [ "$TARGET" = multiParentCut ] && [[ "$PARENT" == raw15 || "$PARENT" == raw17_0lc || "${PARENT}" == raw17_0lc_0rd || "$PARENT" == raw17_0lc_0rd_0rd || "$PARENT" == raw17_0lc_0rd_0ra ]]; then
             # Q00400A/B and the Raw17_0Lc residual use Agent13's BlockFAR implementation.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 \
               --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean "$ROOT" | tee /tmp/a46-raw13.log
