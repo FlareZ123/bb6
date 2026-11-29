@@ -48,6 +48,7 @@ on:
           - depth2-s
           - depth1-rc
           - depth1-lc
+          - depth1-ld
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -95,6 +96,24 @@ jobs:
             residual15) TARGET="im-results/agent24-raw45/Raw45Depth3FullResidual15.lean" ;;
             parent124) TARGET="im-results/agent24-raw45/Raw45Depth2Parent124.lean" ;;
             connections) TARGET="im-results/agent24-raw45/Raw45Depth2Connections.lean" ;;
+            depth1-ld)
+              GEN="im-results/agent24-raw45/generate_depth2_ld.py"
+              OUT="im-results/agent24-raw45/generated"
+              python im-results/agent24-raw45/generate_depth2_covers.py b "$OUT"
+              python im-results/agent24-raw45/generate_depth2_extended.py f "$OUT"
+              for K in t u v w; do python "$GEN" "$K" "$OUT"; done
+              (
+                cd "$OUT"
+                test "$(sha256sum Raw45D2AutoT*.lean | sha256sum | cut -d' ' -f1)" = "fdf67bc71663075e25acb864b4a52b241d598fb7bc3305147bb38783f0f5c07d"
+                test "$(sha256sum Raw45D2AutoU*.lean | sha256sum | cut -d' ' -f1)" = "79142365fd9e115663c3f52d424a51abd723726d43e183308a7bf552f197a68b"
+                test "$(sha256sum Raw45D2AutoV*.lean | sha256sum | cut -d' ' -f1)" = "cea83419465fd7b7243cf5d464c8d244d8e0e64703020d2e7085bc41a857daa6"
+                test "$(sha256sum Raw45D2AutoW*.lean | sha256sum | cut -d' ' -f1)" = "104ecb3a85ab0ebf66e24f0fdc878e19003811cea4e06e26918311ab6308aa1e"
+              )
+              TARGET="im-results/agent24-raw45/Raw45D1LD.lean"
+              NS="BB6.Agent24Raw45D1LD"
+              AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "BB6.Agent24Raw45CounterPump.counter")
+              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0LD" --theorem "$NS.cover" --parent-table "1RB---_1RC0LD_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth1-ld" --provenance-input "$GEN")
+              ;;
             depth1-lc)
               GEN="im-results/agent24-raw45/generate_depth2_synth.py"
               OUT="im-results/agent24-raw45/generated"
