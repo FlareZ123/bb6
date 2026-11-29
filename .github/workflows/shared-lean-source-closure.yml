@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la"]
+        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -98,7 +98,7 @@ jobs:
           name: compiled-lean-source-closure
           path: /tmp/raw46-oneLB-precompiled
       - name: Download accepted Raw13 semantic dependency closure for Raw132 RFLE
-        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -106,7 +106,7 @@ jobs:
           name: raw13-closure-certified
           path: /tmp/raw132-deps
       - name: Download source-accepted Raw133 multiparent scanner and closure
-        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -114,7 +114,7 @@ jobs:
           name: multiparent-raw133-cut-certified
           path: /tmp/raw132-raw133
       - name: Download source-accepted Raw30 packed checker objects for Raw132
-        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw132-') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -205,6 +205,13 @@ jobs:
             test -f "$PROOF_ROOT"
             test -s /tmp/raw46-oneLB-precompiled/manifest.json
             test -d /tmp/raw46-oneLB-precompiled/compiled
+          elif [[ "$PREPARATION_PROFILE" == "raw132-branch" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLC.lean"
+            test -s im-results/agent20-raw132/prepare_branch.sh
+            test -s "$PROOF_ROOT"
+            test -d /tmp/raw132-deps
+            test -d /tmp/raw132-raw133
+            test -d /tmp/raw132-raw30
           elif [[ "$PREPARATION_PROFILE" == "raw132-rfle-1la" ]]; then
             test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLELA.lean"
             test -s im-results/agent47-raw132-rfle/prepare_1la.sh
@@ -548,8 +555,15 @@ jobs:
         run: |
           set -euo pipefail
           bash im-results/agent47-raw132-rfle/prepare_1la.sh
+      - name: Build and kernel-check exact Raw132 F0 branch
+        if: ${{ inputs.preparation_profile == 'raw132-branch' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")"
       - name: Compile exact transitive Lean source, reject compiler errors
-        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw132-rfle-1la' }}
+        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
           PREPARATION_PROFILE: ${{ inputs.preparation_profile }}
@@ -612,7 +626,7 @@ jobs:
             --label "standalone source closure ${PROOF_ROOT}" \
             "${overrides[@]}" "${precompiled[@]}" "${claims[@]}" "${provenance[@]}" "$PROOF_ROOT" 2>&1 | tee /tmp/lean-source-closure/compile.log
       - name: Audit printed theorem axiom dependencies
-        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw132-rfle-1la' }}
+        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
           SUFFIX: ${{ inputs.theorem_suffix }}
@@ -798,6 +812,7 @@ jobs:
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
             im-results/agent12-raw46-oneLB/generated/
             ${{ runner.temp }}/raw132-rfle-1la/
+            ${{ runner.temp }}/raw132-branch/
             im-results/agent20-raw132/proof1LA/
             im-results/agent12-raw46/Raw46RootAfter1LB.lean
           if-no-files-found: ignore
