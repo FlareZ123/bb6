@@ -802,7 +802,7 @@ jobs:
             --precompiled-manifest /tmp/a50-f344/manifest.json \
             --precompiled-dir /tmp/a50-f344/compiled \
             "$d/F344RootedGraftAccepted.lean" 2>&1 | tee /tmp/a50-f344/graft-audit.log
-          for theorem in f344Never raw0F344Residuals_count_f344 raw0F344Frontier_sound_f344; do
+          for theorem in f344Never raw0F344Residuals_count_f344 raw0F344Frontier_sound_f344 raw0CompleteResiduals_count_f344 raw0CompleteFrontier_sound_f344; do
             python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/graft-audit.log "BB6.Agent34F344Integration.$theorem"
           done
       - uses: actions/upload-artifact@v4
