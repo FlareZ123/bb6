@@ -27,7 +27,7 @@ on:
       raw44_parent_run_id:
         description: "Successful B1=0RA parent run exporting a compiled closure for the B1=0LB join"
         type: string
-        default: "46272721506"
+        default: "46274502528"
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
@@ -80,7 +80,7 @@ on:
       raw44_parent_run_id:
         type: string
         required: false
-        default: "46272721506"
+        default: "46274502528"
 
 permissions:
   actions: read
