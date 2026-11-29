@@ -492,3 +492,196 @@ theorem sfChild_at (g : Affine) (q : Nat)
     omega
 
 end BB429Branch29Parametric
+
+
+namespace BB429Branch29Parametric
+
+/-- Every all-parameter affine-family certificate gives a closed exact
+Signed429 inverse tree.  One block consumes one raw F edge, or two raw
+E/S-then-F edges; the omitted raw S (D=0 mod 8) and E (D=4 mod 8)
+branches are immediate Bad states. -/
+theorem familyCert_closed :
+    ∀ fuel f, familyCert fuel f = true →
+      ∀ q, Signed429.Closed (2*fuel)
+        (rawA (uAt f q)) (rawB (uAt f q) (dAt f q)) := by
+  intro fuel
+  induction fuel with
+  | zero =>
+      intro f h q
+      simp [familyCert] at h
+  | succ fuel ih =>
+      intro f h q
+      let p := period f
+      let r := q % p
+      let Q := q / p
+      let g := refine f p r
+      have hp : 0 < p := by
+        dsimp [p]
+        exact period_pos f
+      have hqr : q = p*Q+r := by
+        dsimp [Q,r]
+        have hm := Nat.mod_add_div q p
+        omega
+      have hr : r ∈ List.range (period f) := by
+        dsimp [r]
+        exact List.mem_range.mpr (Nat.mod_lt q hp)
+      have hspec := familyCert_spec fuel f h r hr
+      have hUA : g.uA % 32 = 0 := by
+        dsimp [g,refine,p]
+        exact period_u_mod f
+      have hDA : g.dA % 16 = 0 := by
+        dsimp [g,refine,p]
+        exact period_d_mod f
+      have hUA2 : g.uA % 2 = 0 := by omega
+      have hDA8 : g.dA % 8 = 0 := by omega
+      have huEq : uAt g Q = uAt f q := by
+        rw [uAt_refine]
+        dsimp [p,r,Q]
+        congr 1
+        omega
+      have hdEq : dAt g Q = dAt f q := by
+        rw [dAt_refine]
+        dsimp [p,r,Q]
+        congr 1
+        omega
+      have hAshift : (g.uA*Q) % 32 = 0 := by
+        rw [Nat.mul_mod]
+        simp [hUA]
+      have hDshift : (g.dA*Q) % 16 = 0 := by
+        rw [Nat.mul_mod]
+        simp [hDA]
+      rcases hspec with hbad | ⟨hbadFalse, hsafe, hnonempty, hchild⟩
+      · have hb0 : Signed429.bad (rawA g.uB) (rawB g.uB g.dB) := by
+          simpa [bad,rawA,rawB] using (of_decide_eq_true hbad)
+        have hbq : Signed429.bad (rawA (uAt g Q))
+            (rawB (uAt g Q) (dAt g Q)) := by
+          have hs := bad_shiftNat g.uB g.dB (g.uA*Q) (g.dA*Q)
+            hAshift hDshift
+          simpa [uAt,dAt,Nat.add_comm] using hs.mpr hb0
+        have hc := closed_bad (2*(fuel+1)) _ _ hbq
+        simpa [Nat.mul_add,huEq,hdEq] using hc
+      · let u := uAt g Q
+        let d := dAt g Q
+        have huParity : g.uB % 2 = u % 2 := by
+          dsimp [u,uAt]
+          simp [Nat.add_mod,Nat.mul_mod,hUA2]
+        have hdResidue : g.dB % 8 = d % 8 := by
+          dsimp [d,dAt]
+          simp [Nat.add_mod,Nat.mul_mod,hDA8]
+        have hroot : Signed429.Closed (2*fuel+2)
+            (rawA u) (rawB u d) := by
+          change Signed429.Closed ((2*fuel+1)+1) (rawA u) (rawB u d)
+          rw [Signed429.Closed.eq_2]
+          right
+          intro x y hraw
+          cases hraw with
+          | f hg hp' hx hy =>
+              have huEven : u % 2 = 0 := by
+                simp [rawA] at hp'
+                omega
+              have huBase : g.uB % 2 = 0 := by omega
+              have hFcert : familyCert fuel (fChild g) = true := by
+                apply hchild
+                simp [children,huBase]
+              have hFclosed := ih (fChild g) hFcert Q
+              have hFmap := fChild_raw_eq g Q hUA huBase
+              have hxF : x = (rawA u-3)/2 := by omega
+              have hyF : y = rawB u d + rawA u := by omega
+              have hFchild : Signed429.Closed (2*fuel)
+                  (rawF (rawA u) (rawB u d)).1
+                  (rawF (rawA u) (rawB u d)).2 := by
+                simpa [hFmap] using hFclosed
+              rw [hxF,hyF]
+              have hmono := closed_mono (2*fuel) _ _ hFchild
+              simpa [rawF] using hmono
+          | e hg hp' hm hx hy =>
+              have huOdd : u % 2 = 1 := by
+                simp [rawA] at hp'
+                omega
+              have hdDiv4 : d % 4 = 0 := by
+                simp [rawB] at hm
+                omega
+              have hdCase : d % 8 = 0 ∨ d % 8 = 4 := by omega
+              rcases hdCase with hd0 | hd4
+              · have huBase : g.uB % 2 = 1 := by omega
+                have hdBase : g.dB % 8 = 0 := by omega
+                have hEFcert : familyCert fuel (efChild g) = true := by
+                  apply hchild
+                  simp [children,huBase,hdBase]
+                have hEFclosed := ih (efChild g) hEFcert Q
+                have hEFmap := efChild_raw_eq g Q hUA hDA hdBase huBase
+                have hxE : x = (4*rawA u+rawB u d-14)/4 := by omega
+                have hyE : y = rawB u d/2 := by omega
+                have hEFchild : Signed429.Closed (2*fuel)
+                    (rawF (rawE (rawA u) (rawB u d)).1
+                      (rawE (rawA u) (rawB u d)).2).1
+                    (rawF (rawE (rawA u) (rawB u d)).1
+                      (rawE (rawA u) (rawB u d)).2).2 := by
+                  simpa [hEFmap] using hEFclosed
+                have hEFchild' : Signed429.Closed (2*fuel)
+                    ((rawE (rawA u) (rawB u d)).1-3)/2
+                    ((rawE (rawA u) (rawB u d)).2+
+                      (rawE (rawA u) (rawB u d)).1) := by
+                  simpa [rawF] using hEFchild
+                have hforced := rawE_forcedF_of_odd_zero u d huOdd hd0
+                have hEclosed := closed_forcedF (2*fuel)
+                  (rawE (rawA u) (rawB u d)).1
+                  (rawE (rawA u) (rawB u d)).2
+                  hforced.1 hforced.2 hEFchild'
+                rw [hxE,hyE]
+                simpa [rawE] using hEclosed
+              · have hEbad := rawE_bad_of_odd_four u d huOdd hd4
+                have hxE : x = (4*rawA u+rawB u d-14)/4 := by omega
+                have hyE : y = rawB u d/2 := by omega
+                have hEclosed := closed_bad (2*fuel+1)
+                  (rawE (rawA u) (rawB u d)).1
+                  (rawE (rawA u) (rawB u d)).2 hEbad
+                rw [hxE,hyE]
+                simpa [rawE] using hEclosed
+          | s hg hp' hm hx hy =>
+              have huEven : u % 2 = 0 := by
+                simp [rawA] at hp'
+                omega
+              have hdDiv4 : d % 4 = 0 := by
+                simp [rawB] at hm
+                omega
+              have hdCase : d % 8 = 0 ∨ d % 8 = 4 := by omega
+              rcases hdCase with hd0 | hd4
+              · have hSbad := rawS_bad_of_even_zero u d huEven hd0
+                have hxS : x = (4*rawA u+rawB u d-26)/4 := by omega
+                have hyS : y = (rawB u d+4)/2 := by omega
+                have hSclosed := closed_bad (2*fuel+1)
+                  (rawS (rawA u) (rawB u d)).1
+                  (rawS (rawA u) (rawB u d)).2 hSbad
+                rw [hxS,hyS]
+                simpa [rawS] using hSclosed
+              · have huBase : g.uB % 2 = 0 := by omega
+                have hdBase : g.dB % 8 = 4 := by omega
+                have hSFcert : familyCert fuel (sfChild g) = true := by
+                  apply hchild
+                  simp [children,huBase,hdBase]
+                have hSFclosed := ih (sfChild g) hSFcert Q
+                have hSFmap := sfChild_raw_eq g Q hUA hDA hdBase huBase
+                have hxS : x = (4*rawA u+rawB u d-26)/4 := by omega
+                have hyS : y = (rawB u d+4)/2 := by omega
+                have hSFchild : Signed429.Closed (2*fuel)
+                    (rawF (rawS (rawA u) (rawB u d)).1
+                      (rawS (rawA u) (rawB u d)).2).1
+                    (rawF (rawS (rawA u) (rawB u d)).1
+                      (rawS (rawA u) (rawB u d)).2).2 := by
+                  simpa [hSFmap] using hSFclosed
+                have hSFchild' : Signed429.Closed (2*fuel)
+                    ((rawS (rawA u) (rawB u d)).1-3)/2
+                    ((rawS (rawA u) (rawB u d)).2+
+                      (rawS (rawA u) (rawB u d)).1) := by
+                  simpa [rawF] using hSFchild
+                have hforced := rawS_forcedF_of_even_four u d huEven hd4
+                have hSclosed := closed_forcedF (2*fuel)
+                  (rawS (rawA u) (rawB u d)).1
+                  (rawS (rawA u) (rawB u d)).2
+                  hforced.1 hforced.2 hSFchild'
+                rw [hxS,hyS]
+                simpa [rawS] using hSclosed
+        simpa [Nat.mul_add,huEq,hdEq] using hroot
+
+end BB429Branch29Parametric
