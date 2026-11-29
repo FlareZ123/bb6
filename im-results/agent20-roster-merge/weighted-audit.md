@@ -47,3 +47,15 @@ The script has no third-party dependencies. It exits nonzero on any mismatch and
 This audit checks the finite delay and arithmetic layers; it does **not** establish that every recorded root-merge edge is a valid Lean witness, nor does it supply a `WeightedBound` for any dominator. The reusable Lean theorem `valid_weighted_bound` in `RosterWeighted.lean` composes the existing exact root-merge `valid_bound` with the source-level `WeightedBound` semantics, including the final halt query. Its F321 instance is being checked through the existing source-closure workflow.
 
 For the full forest, source-check the 394 finite delay sets and weighted inequalities, then validate root-merge witnesses. Avoid one monolithic `decide` on the longest 5,747-step pair: preserve intermediate configurations and use chunked replay. Agent 21 is separately handling the short group-52 batch; do not duplicate it.
+
+
+## Kernel-checked transfer results
+
+The shared Lean source-closure workflow has now accepted:
+
+- `RosterWeighted.lean`, run **46293364955**: the generic `valid_weighted_bound` theorem and the F321 group-88 transfer `f321WeightedTransfer`. The latter transfers any weighted bound for the 157-step-prefix partner to the F321 table, with exact delays 0 and 2 and the halt-attempt offset preserved.
+- `RosterWeightedGroup6.lean`, run **46294028390**: both two-member components `{0,4}` and `{3,5}` in group 6. Each has an exact `Valid` root witness, source-checked delay sets `[0,1,2]` and `[0]`, and a kernel-checked transfer from its weighted dominator to its other member.
+
+The reported axiom dependencies for all three transfer theorems are only Lean's standard `Classical.choice`, `Quot.sound`, and `propext`; no `sorryAx` appears. These are conditional `WeightedBound` transfers, not new halting/nonhalting verdicts for the dominators.
+
+The full 394-member delay-set and 208-inequality source audit is in `RosterWeightedDelayAudit.lean`; its source-closure run is **46294052101** (queued at the time of this update).
