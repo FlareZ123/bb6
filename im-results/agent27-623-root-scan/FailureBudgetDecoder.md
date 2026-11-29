@@ -85,3 +85,21 @@ All five exported theorem audits compile locally in the normalized Lean model wi
 Local Lean 4.36.0-rc2 compiled all eight exported axiom checks with only propext, Classical.choice and Quot.sound. The local model used the verbatim flatB recurrence and normalized highLevelNext equations with definitional implementations of the already-proved flatB_eq_drainB and full_bundle interfaces. The repository file directly imports FlatDrainChargeSource instead; its unchanged original Cryptids source closure has not yet been accepted. GitHub DNS was unavailable in the local shell, so the existing manual centered-Y dispatcher is extended with a narrow decoder target. No new standalone workflow and no automatic trigger.
 
 Remaining obligation: use the exact terminal rows in a genuinely blank-root invariant or a complete inverse-ancestry exclusion. Neither a terminal-row enumerator nor its local kernel check decides #623 or removes a global Canonical37 obligation.
+
+
+## Root-directed extension: growing fatal spectra on excluded whole rows
+
+[FailureBudgetRepunit.lean](FailureBudgetRepunit.lean) proves a uniform perturbation theorem, not just a finite list of offsets. Let τ(k)=(3^k−1)/2. For all natural m,n,c,A,
+
+    c≤3^m, m≤A, A+m+2≤n
+    ⇒ A ∈ F(τ(n+m)+c).
+
+Proof: with c≤1 the two base blocks τ(n), τ(n)+1 contain every budget A≤n−2 (induction on n). For m+1, remove the first ternary digit of τ(n+m+1)+c. The child is τ(n+m)+c′ with c′=floor(c/3) or floor(c/3)+1, according to c mod 3. The hypotheses give c′≤3^m; the requisite child budget is A+1 or A−1 and meets the new interval. Thus the entire growing perturbation interval is handled by induction, including c as large as 3^m.
+
+Set m≥5, k=12m+5, t=0,…,m, r=0,1,2 and define q=τ(k+2)+18t+6r. Every q is odd and exceeds 14. For s=0,…,4m, put A=2m+2s and a=q+5+A. The inequality 18m+15≤3^m gives c=18t+6r+3≤3^m. Apply the perturbation theorem with n=11m+7: every such a is even and D(a,q) is immediately terminal, with min(a,q)=q. The three rows in different t triples are disjoint, and the first coordinates for distinct s are distinct.
+
+[FailureBudgetRepunitRoot.lean](FailureBudgetRepunitRoot.lean) composes this construction with Agent41's already original-source-certified theorem blocked_band_six ([CI 45552009439](https://github.com/FlareZ123/bb6/actions/runs/45552009439)). Since τ(k+2)=9τ(k)+4 and j=9t+2 satisfies j+6≤k+5, the double-image-gap theorem supplies at least one blocked row in each triple. For any odd q>14, even first counter and min(a,d)=q force d=q and a≥q≥2(log₂(q)+1). Therefore the source-certified root_excluded_of_blocked excludes **every even-first state of that minimum**, regardless of its gap, and no_parent_of_blocked excludes every predecessor.
+
+Combining the quantified theorems and the explicit injectivity statement yields at least (m+1)(4m+1) distinct immediate terminal configurations in the band, excluded from every authentic blank-root index, for every m≥5. It also excludes every other even-first state on each selected row. This extends the earlier fixed-gap terminal example per blocked row to a growing family and a whole-row exclusion. It is not an exhaustion of the fatal spectrum or a whole-machine decision.
+
+Verification boundary: the near-repunit arithmetic and generic root composition compile in Lean 4.36.0-rc2 against the normalized recurrence model, with only propext, Classical.choice, Quot.sound. The actual source adapter typechecks locally using interface stand-ins for Agent41's already accepted gap/exclusion theorems (these stand-ins are not committed). The full unchanged-source composition is pending the manual source workflow. The counting corollary is the elementary product of the explicit finite index ranges and the kernel-checked injection, rather than a separate finite-set cardinality theorem.
