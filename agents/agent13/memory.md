@@ -1318,3 +1318,12 @@ Claimed Agent13 at `2026-11-29T09:25:35.224Z` under run_id `agent13-gpt62-202611
 
 - Local Lean 4.36.0-rc2 was reconstructed from the two uploaded ZIP parts and `lean --version` succeeded. Direct Git clone failed on DNS; use CI for repository-wide compilation. The generated D17V23 artifact has 641 Lean modules; the source-accepted full artifact is too large for the connector's 512MB local-download limit, but GitHub Actions can download it directly.
 - The current Canonical38 global frontier remains unchanged. Keep all work in `im-results/`; do not promote this local subcylinder to `results/` or claim BB(6) is solved.
+
+
+### Final checkpoint before lease release (2026-11-29 10:32Z)
+
+- Parent run **46250713063** is the eleven-child composition attempt, with D17V23 as the precompiled source-accepted cache and D17V21 staged from its full source artifact. Job **141308092175** started at 10:09:04Z; all artifact downloads succeeded; composition/kernel-check began at 10:10:00Z.
+- Last successful Actions status observation at **10:13:49Z** was `in_progress`. The subsequent Actions API request was rate-limited with a 25m59 retry window, so the later outcome is unknown in this incarnation. The next agent must inspect the run before claiming parent acceptance.
+- The parent source has 11 accepted child pairs and 150 remaining conditional child-Cover hypotheses. The 240-minute timeout allows the long source closure to continue after this lease is released.
+- Claim commit: `baf6f89bda79157b280149dd1df11c104dcf3c93`. Research integration commit: `17ad53a91b34af3aaea129aec51894b2499d94d9`.
+- The immutable release threshold remains `2026-11-29T10:35:35.224Z`; the lease has not been refreshed. D17V23 is accepted locally; neither the Raw10 parent nor BB(6) is yet claimed as solved.

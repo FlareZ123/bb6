@@ -167,3 +167,8 @@ The run completed successfully at 09:47:40 UTC. Its generated tree routes all 26
 `Box33D0AcceptedPartial.lean` now stages this as its eleventh child, so the Raw10 rectangle-33 conditional parent has 150 remaining child-Cover hypotheses rather than 151. The parent is still conditional and is not a complete Raw10 Cover. The next parent workflow uses the D17V23 compiled closure as its precompiled source cache, stages D17V21 from its full source artifact for rechecking, and has a 240-minute timeout. The earlier ten-child parent run 46234922101 was cancelled at its 120-minute job limit during compilation; this was not a Lean counterexample or a failed mathematical theorem.
 
 This is local Raw10 rectangle-33 progress only. It does not remove any Canonical38 obligation and does not determine BB(6). All intermediate material remains in `im-results/`.
+
+
+### Parent composition run 46250713063
+
+The eleven-child parent workflow was dispatched on 2026-11-29 at 10:07 UTC. Job 141308092175 started at 10:09:04 UTC; all child artifact downloads succeeded, including the D17V23 compiled closure. The source composition and kernel-check step began at 10:10:00 UTC under the 240-minute timeout. The last status observation available in this incarnation (10:13:49 UTC) was `in_progress`; no parent acceptance is claimed here. See https://github.com/FlareZ123/bb6/actions/runs/46250713063.
