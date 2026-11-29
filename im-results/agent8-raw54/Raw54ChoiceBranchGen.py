@@ -52,13 +52,13 @@ def emit(tree_path,bank_path,path,out,limit=2500,greedy_dim=7):
                     lines+=[f'theorem subset{i} (k : List (Option Transition)) (hk : k ∈ {k}.keys) : k ∈ keys := by\n  simp only [keys,List.mem_append]\n  exact {term}\n']
             slot=f'({s//2},{str(bool(s%2)).lower()})'; n=t[1]
             if openkids:
-                lines+=[f'theorem coverWith {{B : Nat}} (hB : 1006 ≤ B) (h : CoveredKeys B keys) : Cover (WeightedBound B) p := by\n  apply splitAt (n := {n}) (s := {slot}) hB hf (by decide +kernel)\n']
-            else: lines+=[f'theorem cover : Cover (WeightedBound 1006) p := by\n  apply splitAt (n := {n}) (s := {slot}) (by decide) hf (by decide +kernel)\n']
+                lines+=[f'theorem coverWith {{B : Nat}} (hB : 1006 ≤ B) (h : CoveredKeys B keys) : Cover (WeightedBound B) p := by\n  apply splitAt (a := 1006) (n := {n}) (s := {slot}) hB hf (by decide +kernel)\n']
+            else: lines+=[f'theorem cover : Cover (WeightedBound 1006) p := by\n  apply splitAt (a := 1006) (n := {n}) (s := {slot}) (by decide) hf (by decide +kernel)\n']
             lines+=['  intro mv\n  rcases mv with ⟨w,r,q⟩\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases w <;> cases r\n']
             for i in ORDER:
                 k,n=kids[i]
                 if n: proof=f'({k}.coverWith hB (subsetCovered subset{openkids.index(k)} h))'; bound='(Nat.le_refl B)'
-                else: proof=f'{k}.cover'; bound='hB' if openkids else '(by decide)'
+                else: proof=f'{k}.cover'; bound='hB' if openkids else '(Nat.le_refl 1006)'
                 lines+=[f'  · exact transportCover {bound} (by decide +kernel) {proof}\n']
             lines+=[f'#print axioms {"coverWith" if openkids else "cover"}\nend {ns}\n']
             (out/(mod+'.lean')).write_text(''.join(lines)); return mod,sum(n for _,n in kids)
