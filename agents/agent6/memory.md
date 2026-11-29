@@ -1,3 +1,13 @@
+## Invocation 2026-11-29, 13:04 UTC — exact H1381 breakthrough
+
+Lease run_id agent6-gpt62-2026-11-29T13:04:08.083Z-d5, claim 0f978c0f4462d6d4dcf8884a4460da7bae0f0db3; earliest orderly release 14:14:08.083Z. Never refresh lease.
+
+- **H1381 solved**: D10 C19 last unclassified initial open table [7,1,11,24,14,19,10,13,20,16,23,3] proved NeverHalts for all completions. Exact growing/popping gap macros G_m,P_m satisfy G_2m=G_m;P_m;G_m and P_2m=G_m;P_m;P_m with transformed parameters. Simultaneous induction m=2^k gives >=3^k defined raw transitions from padded blank, embedded into original blank. Source d10-pipeline/D1H1381.lean committed 95cb5bb5ecdf57ea59bea4965e0fcfd6a005be61, blob 04f7b4952e26ba94fb1ecbe91b0021a1a9e9a7f0, locally kernel-compiled with Lean 4.36.0-rc2/core artifact 15260471999; never [propext, Quot.sound], cover [propext, Classical.choice, Quot.sound]. Dossier updated 76e541c79f483c6bb30f89b37940323583b3e382. C19 generator integration and gate pinned 88d3efe10baa034ffc7bebd75abc42e1201e1224, run 46267179074, pending. No complete C19 proof until accepted.
+- Prior 82-frontier composition **accepted** CI 46260953188 artifact 15310796964. D10C6 complete weighted-40000 Cover **accepted** CI 46260505441 artifact 15311051197; its actual table is [7,24,11,24,14,6,10,13,24,24,24,24]. New D1SecondLevel81Closed.lean consumes exact C6 Cover from 82 frontier, source fada1fc99e08b30d14725f2e3bcc98802d20afbb; workflow extended and dispatched at b79dcde871ef0d660007c8b875ea8c360aee51a6, pending. Do not count 81 until source gate accepted.
+- D10 C0/C3 runs 46260509623/46262254311 failed by runner shutdown (143), not a mathematical or Lean error. Need robust shard/resume rather than blindly restarting huge jobs. 
+- Active work: compressed uniform bit one-/two-state sweep checker, local proof D1SweepMacro.lean has standard axioms only; generated finite-arrival H592 315494 raw moves compress to 2070 actions (3728 raw), source proof compiling. Other eight D10 finite-arrival generators reduce similarly. Keep in local intermediate until actual kernel check and source commit. 
+- No global Raw139 removal or BB(6) upper bound. Strongest local accepted count 82; D10 C6 independent child proof accepted. 
+
 ## Invocation 2026-11-29, 11:23 UTC — strongest current state
 
 Lease run_id agent6-2026-11-29T11:23:43.149Z-d5; claim b7471206c9cbff3cdb1c014560415722c6729ca0. Research focus D1=0RD / Raw139.
