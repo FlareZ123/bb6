@@ -154,8 +154,80 @@ theorem source_odd_streak_fatal_budget (j a entry h u m endH H W : Nat)
   rw [show j+1+2=j+3 by omega] at hQlower
   exact Nat.le_trans hQlower hmul
 
+/-- Both terminal-tail forms force the same arbitrary-length budget. -/
+theorem source_odd_streak_even_fatal_budget (j a entry h u m endH H W z v r : Nat)
+    (hj : 32≤j+1)
+    (ha : firstFailIndex a=j) (hae : bitOutcome a=some entry)
+    (heven : (a+j)%2=0) (hentry : firstFailIndex entry=j+1)
+    (hpath : SameLevelPath (j+1) entry h m)
+    (ho : bitOutcome h=some u) (hodd : (h+(j+1))%2=1)
+    (hs : SourceOddStreak u endH H W)
+    (htail : SameLevelPath (firstFailIndex endH) endH z r)
+    (hz : bitOutcome z=some v)
+    (hv : firstFailIndex v=firstFailIndex endH+1) (hf : fatalAt v) :
+    let L := firstFailIndex endH
+    let U := max (3*(j+3)^2) (6*(2*L+5))
+    2^(j+1)≤(j+3)^2*(W*((U+(2*L+5))*(2*L+6))) := by
+  obtain ⟨delta,D,P,t,d,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
+    even_parent_odd_source_data j a entry h u m ha hae heven hentry hpath ho hodd
+  obtain ⟨prec,b,C,hprec,hbp,hb3,hbU,hQ,ht,hQlower,hx'⟩ :=
+    even_parent_decomposition_with_budget (j+1) delta m D P t d hj
+      (by omega) hhi hD hDodd hP hfactor
+  let L := firstFailIndex endH
+  let U := max (3*(j+3)^2) (6*(2*L+5))
+  have hm := source_odd_streak_level_mono hs
+  have chain := source_odd_streak_budget_chain (a:=prec) (L:=L) hs (by omega) (Nat.le_refl _)
+  have h0 : 2*u+5=2^prec*C+b := hx.trans hx'
+  have hbU' : b≤U := by
+    change b≤max (3*(j+3)^2) (6*(2*L+5))
+    exact Nat.le_trans (by simpa [show j+1+2=j+3 by omega] using hbU)
+      (Nat.le_max_left _ _)
+  have hvU : 6*(2*L+5)≤U := Nat.le_max_right _ _
+  have hdiv : 3∣2*endH+5 := by
+    induction hs with
+    | nil =>
+      rw [hx,Nat.pow_succ]
+      exact ⟨3^t*d,by ac_rfl⟩
+    | @snoc s e hh uu mm HH WW prev path hout hodd' ih =>
+      have heq := odd_level_exit_scaled_eq e hh uu mm path hout hodd'
+      dsimp at heq
+      have h3 : 3∣2^(mm+oddExitValuation hh+2)*(2*uu+5) := by
+        rw [heq,Nat.pow_succ]
+        exact ⟨3^(oddExitValuation hh)*((2*e+5)+(2^(mm+1)-1)*(2^(firstFailIndex e+4)+(2*firstFailIndex e+5))),by ac_rfl⟩
+      have hmod := Nat.mod_eq_zero_of_dvd h3
+      rw [Nat.mul_mod] at hmod
+      have hn := pow2_not_divisible_three (mm+oddExitValuation hh+2)
+      have hp := Nat.mod_lt (2^(mm+oddExitValuation hh+2)) (by decide : 0<3)
+      have hr := Nat.mod_lt (2*uu+5) (by decide : 0<3)
+      have hc : 2^(mm+oddExitValuation hh+2)%3=1 ∨ 2^(mm+oddExitValuation hh+2)%3=2 := by omega
+      rcases hc with hc | hc
+      · rw [hc,Nat.one_mul,Nat.mod_mod] at hmod
+        exact Nat.dvd_of_mod_eq_zero hmod
+      · rw [hc] at hmod
+        exact Nat.dvd_of_mod_eq_zero (by omega)
+  have hd := adjacent_fatal_after_same_level_path L endH z v r htail hz hv hf
+  have hbound := (firstFailIndex_spec endH).2
+  change endH+L+5<8*2^L at hbound
+  have hdEq : endH+2^r*(4*L+10)=8*2^L+L := by
+    dsimp [deficitAt] at hd
+    omega
+  have hp4 : 2^(L+4)=16*2^L := by rw [Nat.pow_add]; simp [Nat.mul_comm]
+  have hscale : 2^(r+2)*(2*L+5)=2*(2^r*(4*L+10)) := by
+    rw [Nat.pow_add,show (2:Nat)^2=4 by decide,show 4*L+10=2*(2*L+5) by omega]
+    rw [show (4:Nat)=2*2 by decide]
+    ac_rfl
+  have hfEq : (2*endH+5)+2^(r+2)*(2*L+5)=2^(L+4)+(2*L+5) := by
+    rw [hscale,hp4]
+    omega
+  have hnecessary := odd_budget_no_even_tail chain C b U h0 hbp hb3 hbU' hvU
+    (by omega) hdiv hfEq
+  have hmul := Nat.mul_le_mul_left ((j+3)^2) hnecessary
+  rw [show j+1+2=j+3 by omega] at hQlower
+  exact Nat.le_trans hQlower hmul
+
 #print axioms odd_level_exit_scaled_eq
 #print axioms source_odd_streak_level_mono
 #print axioms source_odd_streak_budget_chain
 #print axioms source_odd_streak_fatal_budget
+#print axioms source_odd_streak_even_fatal_budget
 end CascadeFastReturn
