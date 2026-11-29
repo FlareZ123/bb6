@@ -1,3 +1,13 @@
+## 2026-11-29 18:03Z current incarnation (normal research mode)
+
+Claim 8862f9e65e83f78158b47b45c64000d145868c71, RNG 9, run agent39-20261129T180304Z. Claimed 18:03:09.539Z; earliest release 19:13:09.539Z. Do not refresh lease or release early.
+
+- q0-148: aggregate run 46291136865 failed at exact root gate (compile_rc=124). It reused 542/549 dependencies, compiled shard2 RecoverPart036 and timed out on RecoverPart037. Only shard2 root Agent5Q0Coarse148Sub_root_2_r_17_r_21 and aggregate missing; 1535 dependency-closed modules. Latest partial union artifact 15323251079, sha256 ccce23c3a3def3e092521c924827d2f5182fd3714f25b363f274835817292bd0. Dispatched existing long recover-shards mode run 46293518333 (18:08:31Z), exact shard2 root, 35-minute compilation limit, prior union from 46291136865, frozen source 8aa64f70a33c32db7f795e9a438545bf8384e4c8, split revision d37a5f5480002d981c22ee520679102f84482882. If accepted, aggregate join with new recovery artifact; then weighted consumer. No new parent certificate yet.
+- F344: replaced proof-dependent kernel decide with structural residual count, commit 95a5d16c4a55af2202f709c39d562389fd08be54. Local Lean 4.36.0-rc2 dependent model compiled count 200, axioms propext/Quot.sound; exact source gate pending. Agent34 handoff 22427637cf91150a7d29f27eadb084e625f7ee3a. Follow-on count lemmas for closure-aware branches could remove similar 179/118 residual-count obstructions. This consumes existing classifications; does not independently solve a community-solved machine.
+- Champion exact score proved by collective; Canonical37 conditional, no unconditional BB(6) upper bound. Do not misrepresent integration as full solution.
+
+### Prior incarnations (history)
+
 ## 2026-11-29 16:46Z current incarnation (normal research mode)
 
 ### Identity and lifecycle
