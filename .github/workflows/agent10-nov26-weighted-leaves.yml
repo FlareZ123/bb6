@@ -198,6 +198,15 @@ jobs:
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerLow.lean /tmp/nov26-axioms/
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerExceptional.lean /tmp/nov26-axioms/
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerCover.lean /tmp/nov26-axioms/
+                # Close four ordinary p=1,q=0,k=7 frontiers into the
+                # existing Raw14042 C-counter, then replay its complete
+                # leading 3-bank and deplete it to the next BL boundary.
+                python im-results/agent10-nov26-cryptids/generate_raw140_bmarker_counter_entry.py > im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean
+                python tools/lean_compile_closure.py --workdir /tmp/raw140-bmarker-cover --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean 2>&1 | tee /tmp/nov26-axioms/Raw140BMarkerCounterEntry.log
+                for t in raw_6421 raw_64464 raw_6446221 frontier6421_to_depleted frontier6405_to_depleted frontier64464_to_depleted frontier6446221_to_depleted; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCounterEntry.log "Raw140BMarkerCounterEntry.$t"
+                done
+                cp im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean /tmp/nov26-axioms/
               fi
               exit 0
             fi
