@@ -132,6 +132,14 @@ jobs:
           run-id: 45554648116
           name: canonical77-certified
           path: /tmp/a47-canonical
+      - name: Download accepted Raw40 E1 eighteen-child compiled closure for 38-child join
+        if: ${{ inputs.preparation_profile == 'raw40-e1-child' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40E1ThirtyEight.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46266314349
+          name: compiled-lean-source-closure
+          path: /tmp/raw40-e1-eighteen-precompiled
       - name: Download accepted Raw40 eight-E0 closure for ten-family integration
         if: ${{ (inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') || (inputs.preparation_profile == 'raw40-e0-manifest' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean') }}
         uses: actions/download-artifact@v4
@@ -1326,6 +1334,11 @@ jobs:
             elif [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightCount.lean ]]; then
               overrides+=(--source-root /tmp/raw40-e0-seven/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-e0-seven/manifest.json --precompiled-dir /tmp/raw40-e0-seven/compiled)
+            elif [[ "$PROOF_ROOT" == */Raw40E1ThirtyEight.lean ]]; then
+              # Reuse the source-accepted 18-child closure; compile only the
+              # twenty new children and the joined 38-child root.
+              precompiled+=(--precompiled-manifest /tmp/raw40-e1-eighteen-precompiled/manifest.json --precompiled-dir /tmp/raw40-e1-eighteen-precompiled/compiled)
+              provenance+=(--provenance-input /tmp/raw40-e1-eighteen-precompiled/manifest.json)
             else
               precompiled+=(--precompiled-manifest /tmp/a46-canonical-manifest.json --precompiled-dir /tmp/a47-canonical)
             fi
