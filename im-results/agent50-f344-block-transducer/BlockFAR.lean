@@ -88,27 +88,40 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
   constructor
   · intro i
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
-    have hc : c.h - 1 - (i : Int) - 1 = c.h - (↑(i+1) : Int) - 1 := by omega
-    rw [hc, if_neg (by omega), atCell_tail]
-    exact hl (i+1)
+    simp only [if_neg (by omega)]
+    calc
+      c.tape (c.h - 1 - (i : Int) - 1) =
+          c.tape (c.h - (↑(i+1) : Int) - 1) := by congr 1 <;> omega
+      _ = atCell blank l (i+1) := hl (i+1)
+      _ = atCell blank l.tail i := by
+        symm
+        exact atCell_tail blank l i
   · intro i
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
     cases i with
     | zero =>
-      have hc : c.h - 1 + (↑0 : Int) = c.h - 1 := by omega
-      rw [hc, if_neg (by omega)]
-      simpa [atCell_zero] using hl 0
+      simp only [if_neg (by omega)]
+      calc
+        c.tape (c.h - 1 + (↑0 : Int)) = c.tape (c.h - 1) := by congr 1 <;> omega
+        _ = atCell blank l 0 := hl 0
+        _ = atCell blank (l.headD blank :: t.write :: r.tail) 0 := by
+          simp [atCell, atCell_zero]
     | succ i =>
       cases i with
       | zero =>
-        have hc : c.h - 1 + (↑(0+1) : Int) = c.h := by omega
-        rw [hc, if_pos rfl]
+        simp only [if_pos (by omega)]
         simp [atCell]
       | succ i =>
-        have hc : c.h - 1 + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
-        rw [hc, if_neg (by omega)]
-        have h' := hr (i+1)
-        simpa [atCell, atCell_tail] using h'
+        simp only [if_neg (by omega)]
+        calc
+          c.tape (c.h - 1 + (↑(i+1+1) : Int)) =
+              c.tape (c.h + (↑(i+1) : Int)) := by congr 1 <;> omega
+          _ = atCell blank r (i+1) := hr (i+1)
+          _ = atCell blank r.tail i := by
+            symm
+            exact atCell_tail blank r i
+          _ = atCell blank (l.headD blank :: t.write :: r.tail) (i+2) := by
+            simp [atCell]
 
 structure Certificate {Q A : Nat} (D : Type) (p : PartialMachine Q A)
     (blank : Fin A) (startQ : Fin Q) where
