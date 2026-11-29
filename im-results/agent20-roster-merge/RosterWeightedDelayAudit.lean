@@ -4807,615 +4807,619 @@ theorem weightedOffset_g491_i1 :
   rw [maxDelay_g491_i1, maxDelay_g491_i2]
   omega
 
-theorem allDelaySets :
-    delaySet_g6_i0 ∧
-    delaySet_g6_i4 ∧
-    delaySet_g6_i3 ∧
-    delaySet_g6_i5 ∧
-    delaySet_g7_i1 ∧
-    delaySet_g7_i16 ∧
-    delaySet_g7_i9 ∧
-    delaySet_g7_i13 ∧
-    delaySet_g7_i3 ∧
-    delaySet_g7_i10 ∧
-    delaySet_g7_i4 ∧
-    delaySet_g7_i5 ∧
-    delaySet_g7_i6 ∧
-    delaySet_g7_i14 ∧
-    delaySet_g7_i8 ∧
-    delaySet_g7_i18 ∧
-    delaySet_g9_i0 ∧
-    delaySet_g9_i1 ∧
-    delaySet_g12_i0 ∧
-    delaySet_g12_i1 ∧
-    delaySet_g12_i2 ∧
-    delaySet_g13_i2 ∧
-    delaySet_g13_i3 ∧
-    delaySet_g20_i0 ∧
-    delaySet_g20_i1 ∧
-    delaySet_g23_i0 ∧
-    delaySet_g23_i1 ∧
-    delaySet_g23_i2 ∧
-    delaySet_g28_i0 ∧
-    delaySet_g28_i1 ∧
-    delaySet_g31_i0 ∧
-    delaySet_g31_i3 ∧
-    delaySet_g31_i1 ∧
-    delaySet_g31_i19 ∧
-    delaySet_g31_i2 ∧
-    delaySet_g31_i6 ∧
-    delaySet_g31_i24 ∧
-    delaySet_g31_i5 ∧
-    delaySet_g31_i18 ∧
-    delaySet_g31_i16 ∧
-    delaySet_g31_i17 ∧
-    delaySet_g31_i10 ∧
-    delaySet_g31_i23 ∧
-    delaySet_g31_i11 ∧
-    delaySet_g31_i15 ∧
-    delaySet_g31_i20 ∧
-    delaySet_g31_i21 ∧
-    delaySet_g32_i0 ∧
-    delaySet_g32_i1 ∧
-    delaySet_g35_i0 ∧
-    delaySet_g35_i1 ∧
-    delaySet_g37_i0 ∧
-    delaySet_g37_i3 ∧
-    delaySet_g38_i0 ∧
-    delaySet_g38_i1 ∧
-    delaySet_g38_i2 ∧
-    delaySet_g39_i0 ∧
-    delaySet_g39_i1 ∧
-    delaySet_g40_i0 ∧
-    delaySet_g40_i1 ∧
-    delaySet_g46_i0 ∧
-    delaySet_g46_i1 ∧
-    delaySet_g49_i0 ∧
-    delaySet_g49_i1 ∧
-    delaySet_g52_i0 ∧
-    delaySet_g52_i1 ∧
-    delaySet_g52_i2 ∧
-    delaySet_g52_i3 ∧
-    delaySet_g55_i0 ∧
-    delaySet_g55_i1 ∧
-    delaySet_g59_i0 ∧
-    delaySet_g59_i1 ∧
-    delaySet_g61_i0 ∧
-    delaySet_g61_i2 ∧
-    delaySet_g62_i0 ∧
-    delaySet_g62_i1 ∧
-    delaySet_g66_i0 ∧
-    delaySet_g66_i1 ∧
-    delaySet_g68_i0 ∧
-    delaySet_g68_i1 ∧
-    delaySet_g70_i27 ∧
-    delaySet_g70_i31 ∧
-    delaySet_g70_i1 ∧
-    delaySet_g70_i10 ∧
-    delaySet_g70_i2 ∧
-    delaySet_g70_i34 ∧
-    delaySet_g70_i5 ∧
-    delaySet_g70_i42 ∧
-    delaySet_g70_i3 ∧
-    delaySet_g70_i28 ∧
-    delaySet_g70_i30 ∧
-    delaySet_g70_i4 ∧
-    delaySet_g70_i21 ∧
-    delaySet_g70_i6 ∧
-    delaySet_g70_i26 ∧
-    delaySet_g70_i50 ∧
-    delaySet_g70_i7 ∧
-    delaySet_g70_i8 ∧
-    delaySet_g70_i13 ∧
-    delaySet_g70_i47 ∧
-    delaySet_g70_i48 ∧
-    delaySet_g70_i49 ∧
-    delaySet_g70_i11 ∧
-    delaySet_g70_i37 ∧
-    delaySet_g70_i12 ∧
-    delaySet_g70_i20 ∧
-    delaySet_g70_i18 ∧
-    delaySet_g70_i22 ∧
-    delaySet_g70_i25 ∧
-    delaySet_g70_i43 ∧
-    delaySet_g70_i29 ∧
-    delaySet_g70_i46 ∧
-    delaySet_g70_i32 ∧
-    delaySet_g70_i44 ∧
-    delaySet_g70_i38 ∧
-    delaySet_g70_i51 ∧
-    delaySet_g70_i35 ∧
-    delaySet_g70_i36 ∧
-    delaySet_g70_i39 ∧
-    delaySet_g73_i0 ∧
-    delaySet_g73_i1 ∧
-    delaySet_g76_i0 ∧
-    delaySet_g76_i1 ∧
-    delaySet_g88_i0 ∧
-    delaySet_g88_i1 ∧
-    delaySet_g89_i1 ∧
-    delaySet_g89_i2 ∧
-    delaySet_g93_i0 ∧
-    delaySet_g93_i1 ∧
-    delaySet_g94_i0 ∧
-    delaySet_g94_i1 ∧
-    delaySet_g97_i0 ∧
-    delaySet_g97_i1 ∧
-    delaySet_g98_i0 ∧
-    delaySet_g98_i1 ∧
-    delaySet_g98_i2 ∧
-    delaySet_g101_i0 ∧
-    delaySet_g101_i1 ∧
-    delaySet_g106_i0 ∧
-    delaySet_g106_i1 ∧
-    delaySet_g106_i2 ∧
-    delaySet_g107_i0 ∧
-    delaySet_g107_i1 ∧
-    delaySet_g108_i0 ∧
-    delaySet_g108_i1 ∧
-    delaySet_g109_i0 ∧
-    delaySet_g109_i2 ∧
-    delaySet_g109_i1 ∧
-    delaySet_g109_i3 ∧
-    delaySet_g117_i0 ∧
-    delaySet_g117_i1 ∧
-    delaySet_g118_i0 ∧
-    delaySet_g118_i1 ∧
-    delaySet_g120_i0 ∧
-    delaySet_g120_i1 ∧
-    delaySet_g121_i0 ∧
-    delaySet_g121_i1 ∧
-    delaySet_g125_i0 ∧
-    delaySet_g125_i1 ∧
-    delaySet_g125_i4 ∧
-    delaySet_g125_i2 ∧
-    delaySet_g125_i3 ∧
-    delaySet_g127_i0 ∧
-    delaySet_g127_i1 ∧
-    delaySet_g128_i0 ∧
-    delaySet_g128_i1 ∧
-    delaySet_g131_i4 ∧
-    delaySet_g131_i5 ∧
-    delaySet_g138_i0 ∧
-    delaySet_g138_i1 ∧
-    delaySet_g139_i0 ∧
-    delaySet_g139_i29 ∧
-    delaySet_g139_i1 ∧
-    delaySet_g139_i13 ∧
-    delaySet_g139_i20 ∧
-    delaySet_g139_i30 ∧
-    delaySet_g139_i3 ∧
-    delaySet_g139_i23 ∧
-    delaySet_g139_i4 ∧
-    delaySet_g139_i10 ∧
-    delaySet_g139_i5 ∧
-    delaySet_g139_i31 ∧
-    delaySet_g139_i6 ∧
-    delaySet_g139_i7 ∧
-    delaySet_g139_i24 ∧
-    delaySet_g139_i26 ∧
-    delaySet_g139_i9 ∧
-    delaySet_g139_i27 ∧
-    delaySet_g139_i14 ∧
-    delaySet_g139_i21 ∧
-    delaySet_g140_i0 ∧
-    delaySet_g140_i1 ∧
-    delaySet_g141_i0 ∧
-    delaySet_g141_i1 ∧
-    delaySet_g142_i0 ∧
-    delaySet_g142_i1 ∧
-    delaySet_g146_i0 ∧
-    delaySet_g146_i2 ∧
-    delaySet_g146_i1 ∧
-    delaySet_g146_i4 ∧
-    delaySet_g146_i3 ∧
-    delaySet_g146_i5 ∧
-    delaySet_g150_i0 ∧
-    delaySet_g150_i1 ∧
-    delaySet_g167_i0 ∧
-    delaySet_g167_i1 ∧
-    delaySet_g173_i0 ∧
-    delaySet_g173_i1 ∧
-    delaySet_g173_i2 ∧
-    delaySet_g176_i0 ∧
-    delaySet_g176_i1 ∧
-    delaySet_g177_i0 ∧
-    delaySet_g177_i1 ∧
-    delaySet_g177_i2 ∧
-    delaySet_g177_i6 ∧
-    delaySet_g177_i4 ∧
-    delaySet_g177_i7 ∧
-    delaySet_g177_i13 ∧
-    delaySet_g177_i5 ∧
-    delaySet_g177_i8 ∧
-    delaySet_g177_i10 ∧
-    delaySet_g177_i15 ∧
-    delaySet_g188_i2 ∧
-    delaySet_g188_i3 ∧
-    delaySet_g191_i0 ∧
-    delaySet_g191_i1 ∧
-    delaySet_g191_i2 ∧
-    delaySet_g191_i3 ∧
-    delaySet_g192_i0 ∧
-    delaySet_g192_i19 ∧
-    delaySet_g192_i1 ∧
-    delaySet_g192_i6 ∧
-    delaySet_g192_i17 ∧
-    delaySet_g192_i11 ∧
-    delaySet_g192_i25 ∧
-    delaySet_g192_i3 ∧
-    delaySet_g192_i15 ∧
-    delaySet_g192_i24 ∧
-    delaySet_g192_i4 ∧
-    delaySet_g192_i22 ∧
-    delaySet_g192_i5 ∧
-    delaySet_g192_i23 ∧
-    delaySet_g192_i7 ∧
-    delaySet_g192_i16 ∧
-    delaySet_g192_i9 ∧
-    delaySet_g192_i20 ∧
-    delaySet_g195_i0 ∧
-    delaySet_g195_i3 ∧
-    delaySet_g195_i1 ∧
-    delaySet_g195_i2 ∧
-    delaySet_g200_i0 ∧
-    delaySet_g200_i3 ∧
-    delaySet_g200_i1 ∧
-    delaySet_g200_i2 ∧
-    delaySet_g201_i0 ∧
-    delaySet_g201_i1 ∧
-    delaySet_g203_i0 ∧
-    delaySet_g203_i2 ∧
-    delaySet_g203_i1 ∧
-    delaySet_g203_i3 ∧
-    delaySet_g204_i0 ∧
-    delaySet_g204_i4 ∧
-    delaySet_g204_i2 ∧
-    delaySet_g204_i5 ∧
-    delaySet_g204_i3 ∧
-    delaySet_g204_i6 ∧
-    delaySet_g205_i0 ∧
-    delaySet_g205_i1 ∧
-    delaySet_g205_i2 ∧
-    delaySet_g205_i3 ∧
-    delaySet_g206_i0 ∧
-    delaySet_g206_i1 ∧
-    delaySet_g211_i0 ∧
-    delaySet_g211_i1 ∧
-    delaySet_g217_i0 ∧
-    delaySet_g217_i1 ∧
-    delaySet_g218_i0 ∧
-    delaySet_g218_i1 ∧
-    delaySet_g226_i0 ∧
-    delaySet_g226_i1 ∧
-    delaySet_g231_i0 ∧
-    delaySet_g231_i1 ∧
-    delaySet_g232_i0 ∧
-    delaySet_g232_i1 ∧
-    delaySet_g236_i0 ∧
-    delaySet_g236_i3 ∧
-    delaySet_g236_i1 ∧
-    delaySet_g236_i4 ∧
-    delaySet_g236_i2 ∧
-    delaySet_g236_i5 ∧
-    delaySet_g237_i0 ∧
-    delaySet_g237_i1 ∧
-    delaySet_g238_i0 ∧
-    delaySet_g238_i3 ∧
-    delaySet_g238_i1 ∧
-    delaySet_g238_i2 ∧
-    delaySet_g246_i0 ∧
-    delaySet_g246_i1 ∧
-    delaySet_g252_i0 ∧
-    delaySet_g252_i1 ∧
-    delaySet_g255_i0 ∧
-    delaySet_g255_i1 ∧
-    delaySet_g259_i0 ∧
-    delaySet_g259_i1 ∧
-    delaySet_g260_i0 ∧
-    delaySet_g260_i1 ∧
-    delaySet_g265_i0 ∧
-    delaySet_g265_i3 ∧
-    delaySet_g265_i1 ∧
-    delaySet_g265_i9 ∧
-    delaySet_g265_i11 ∧
-    delaySet_g265_i2 ∧
-    delaySet_g265_i12 ∧
-    delaySet_g265_i13 ∧
-    delaySet_g265_i4 ∧
-    delaySet_g265_i6 ∧
-    delaySet_g265_i5 ∧
-    delaySet_g265_i7 ∧
-    delaySet_g265_i14 ∧
-    delaySet_g265_i8 ∧
-    delaySet_g265_i10 ∧
-    delaySet_g267_i0 ∧
-    delaySet_g267_i1 ∧
-    delaySet_g271_i0 ∧
-    delaySet_g271_i1 ∧
-    delaySet_g276_i0 ∧
-    delaySet_g276_i1 ∧
-    delaySet_g289_i0 ∧
-    delaySet_g289_i1 ∧
-    delaySet_g297_i3 ∧
-    delaySet_g297_i4 ∧
-    delaySet_g297_i6 ∧
-    delaySet_g297_i7 ∧
-    delaySet_g303_i0 ∧
-    delaySet_g303_i1 ∧
-    delaySet_g313_i1 ∧
-    delaySet_g313_i2 ∧
-    delaySet_g315_i0 ∧
-    delaySet_g315_i3 ∧
-    delaySet_g315_i1 ∧
-    delaySet_g315_i2 ∧
-    delaySet_g317_i0 ∧
-    delaySet_g317_i1 ∧
-    delaySet_g318_i0 ∧
-    delaySet_g318_i1 ∧
-    delaySet_g320_i0 ∧
-    delaySet_g320_i1 ∧
-    delaySet_g322_i0 ∧
-    delaySet_g322_i2 ∧
-    delaySet_g322_i1 ∧
-    delaySet_g322_i3 ∧
-    delaySet_g326_i0 ∧
-    delaySet_g326_i1 ∧
-    delaySet_g328_i0 ∧
-    delaySet_g328_i1 ∧
-    delaySet_g328_i2 ∧
-    delaySet_g328_i3 ∧
-    delaySet_g333_i2 ∧
-    delaySet_g333_i3 ∧
-    delaySet_g344_i0 ∧
-    delaySet_g344_i1 ∧
-    delaySet_g354_i0 ∧
-    delaySet_g354_i3 ∧
-    delaySet_g354_i4 ∧
-    delaySet_g354_i8 ∧
-    delaySet_g356_i0 ∧
-    delaySet_g356_i1 ∧
-    delaySet_g361_i0 ∧
-    delaySet_g361_i1 ∧
-    delaySet_g363_i0 ∧
-    delaySet_g363_i1 ∧
-    delaySet_g368_i1 ∧
-    delaySet_g368_i2 ∧
-    delaySet_g369_i1 ∧
-    delaySet_g369_i4 ∧
-    delaySet_g370_i0 ∧
-    delaySet_g370_i1 ∧
-    delaySet_g395_i2 ∧
-    delaySet_g395_i3 ∧
-    delaySet_g421_i0 ∧
-    delaySet_g421_i2 ∧
-    delaySet_g421_i4 ∧
-    delaySet_g421_i1 ∧
-    delaySet_g421_i5 ∧
-    delaySet_g421_i3 ∧
-    delaySet_g421_i7 ∧
-    delaySet_g452_i0 ∧
-    delaySet_g452_i1 ∧
-    delaySet_g455_i1 ∧
-    delaySet_g455_i2 ∧
-    delaySet_g462_i1 ∧
-    delaySet_g462_i2 ∧
-    delaySet_g491_i1 ∧
-    delaySet_g491_i2 := by
+def AllDelaySets : Prop :=
+    (delays (zeroNext m_g6_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g6_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g6_i3) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g6_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g7_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g7_i16) 0 = [0,1,2,3]) ∧
+    (delays (zeroNext m_g7_i9) 0 = [0,1]) ∧
+    (delays (zeroNext m_g7_i13) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g7_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g7_i10) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g7_i4) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g7_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g7_i6) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g7_i14) 0 = [0,1]) ∧
+    (delays (zeroNext m_g7_i8) 0 = [0]) ∧
+    (delays (zeroNext m_g7_i18) 0 = [0,1,2,3]) ∧
+    (delays (zeroNext m_g9_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g9_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g12_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g12_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g12_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g13_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g13_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g20_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g20_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g23_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g23_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g23_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g28_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g28_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i19) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i2) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i6) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i24) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i18) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i16) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i17) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i10) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i23) 0 = [0]) ∧
+    (delays (zeroNext m_g31_i11) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i15) 0 = [0,1]) ∧
+    (delays (zeroNext m_g31_i20) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g31_i21) 0 = [0]) ∧
+    (delays (zeroNext m_g32_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g32_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g35_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g35_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g37_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g37_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g38_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g38_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g38_i2) 0 = [0,1]) ∧
+    (delays (zeroNext m_g39_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g39_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g40_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g40_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g46_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g46_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g49_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g49_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g52_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g52_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g52_i2) 0 = [0,1]) ∧
+    (delays (zeroNext m_g52_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g55_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g55_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g59_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g59_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g61_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g61_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g62_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g62_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g66_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g66_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g68_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g68_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i27) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i31) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i10) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i34) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i42) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i3) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i28) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i30) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i21) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i6) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i26) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i50) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i7) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i8) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i13) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i47) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i48) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i49) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i11) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i37) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i12) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i20) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i18) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i22) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i25) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i43) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i29) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i46) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i32) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i44) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i38) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i51) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g70_i35) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i36) 0 = [0]) ∧
+    (delays (zeroNext m_g70_i39) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g73_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g73_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g76_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g76_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g88_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g88_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g89_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g89_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g93_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g93_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g94_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g94_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g97_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g97_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g98_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g98_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g98_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g101_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g101_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g106_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g106_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g106_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g107_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g107_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g108_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g108_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g109_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g109_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g109_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g109_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g117_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g117_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g118_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g118_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g120_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g120_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g121_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g121_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g125_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g125_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g125_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g125_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g125_i3) 0 = [0,1]) ∧
+    (delays (zeroNext m_g127_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g127_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g128_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g128_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g131_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g131_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g138_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g138_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i0) 0 = [0,1,2,3]) ∧
+    (delays (zeroNext m_g139_i29) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g139_i13) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i20) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i30) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g139_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i23) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g139_i4) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g139_i10) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i5) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g139_i31) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i6) 0 = [0,1,2,3]) ∧
+    (delays (zeroNext m_g139_i7) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i24) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i26) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i9) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g139_i27) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i14) 0 = [0]) ∧
+    (delays (zeroNext m_g139_i21) 0 = [0]) ∧
+    (delays (zeroNext m_g140_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g140_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g141_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g141_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g142_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g142_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g146_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g146_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g146_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g146_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g146_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g146_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g150_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g150_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g167_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g167_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g173_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g173_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g173_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g176_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g176_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g177_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g177_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g177_i2) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g177_i6) 0 = [0,1]) ∧
+    (delays (zeroNext m_g177_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g177_i7) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g177_i13) 0 = [0]) ∧
+    (delays (zeroNext m_g177_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g177_i8) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g177_i10) 0 = [0]) ∧
+    (delays (zeroNext m_g177_i15) 0 = [0]) ∧
+    (delays (zeroNext m_g188_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g188_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g191_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g191_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g191_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g191_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i0) 0 = [0,1,2,3]) ∧
+    (delays (zeroNext m_g192_i19) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i6) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i17) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g192_i11) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i25) 0 = [0,1,2,3]) ∧
+    (delays (zeroNext m_g192_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i15) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g192_i24) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i22) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g192_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i23) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g192_i7) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i16) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i9) 0 = [0]) ∧
+    (delays (zeroNext m_g192_i20) 0 = [0]) ∧
+    (delays (zeroNext m_g195_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g195_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g195_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g195_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g200_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g200_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g200_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g200_i2) 0 = [0,1]) ∧
+    (delays (zeroNext m_g201_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g201_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g203_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g203_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g203_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g203_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g204_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g204_i4) 0 = [0,1]) ∧
+    (delays (zeroNext m_g204_i2) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g204_i5) 0 = [0,1]) ∧
+    (delays (zeroNext m_g204_i3) 0 = [0,1]) ∧
+    (delays (zeroNext m_g204_i6) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g205_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g205_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g205_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g205_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g206_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g206_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g211_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g211_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g217_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g217_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g218_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g218_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g226_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g226_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g231_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g231_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g232_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g232_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g236_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g236_i3) 0 = [0,1]) ∧
+    (delays (zeroNext m_g236_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g236_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g236_i2) 0 = [0,1]) ∧
+    (delays (zeroNext m_g236_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g237_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g237_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g238_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g238_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g238_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g238_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g246_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g246_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g252_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g252_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g255_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g255_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g259_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g259_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g260_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g260_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i3) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i9) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i11) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i12) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i13) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i4) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i6) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i7) 0 = [0,1]) ∧
+    (delays (zeroNext m_g265_i14) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i8) 0 = [0]) ∧
+    (delays (zeroNext m_g265_i10) 0 = [0,1]) ∧
+    (delays (zeroNext m_g267_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g267_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g271_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g271_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g276_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g276_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g289_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g289_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g297_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g297_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g297_i6) 0 = [0]) ∧
+    (delays (zeroNext m_g297_i7) 0 = [0]) ∧
+    (delays (zeroNext m_g303_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g303_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g313_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g313_i2) 0 = [0,1]) ∧
+    (delays (zeroNext m_g315_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g315_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g315_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g315_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g317_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g317_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g318_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g318_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g320_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g320_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g322_i0) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g322_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g322_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g322_i3) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g326_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g326_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g328_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g328_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g328_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g328_i3) 0 = [0,1]) ∧
+    (delays (zeroNext m_g333_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g333_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g344_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g344_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g354_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g354_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g354_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g354_i8) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g356_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g356_i1) 0 = [0,1]) ∧
+    (delays (zeroNext m_g361_i0) 0 = [0,1]) ∧
+    (delays (zeroNext m_g361_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g363_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g363_i1) 0 = [0,1,2]) ∧
+    (delays (zeroNext m_g368_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g368_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g369_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g369_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g370_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g370_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g395_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g395_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i4) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i5) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i3) 0 = [0]) ∧
+    (delays (zeroNext m_g421_i7) 0 = [0]) ∧
+    (delays (zeroNext m_g452_i0) 0 = [0]) ∧
+    (delays (zeroNext m_g452_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g455_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g455_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g462_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g462_i2) 0 = [0]) ∧
+    (delays (zeroNext m_g491_i1) 0 = [0]) ∧
+    (delays (zeroNext m_g491_i2) 0 = [0,1])
+
+theorem allDelaySets : AllDelaySets := by
   exact And.intro delaySet_g6_i0 (And.intro delaySet_g6_i4 (And.intro delaySet_g6_i3 (And.intro delaySet_g6_i5 (And.intro delaySet_g7_i1 (And.intro delaySet_g7_i16 (And.intro delaySet_g7_i9 (And.intro delaySet_g7_i13 (And.intro delaySet_g7_i3 (And.intro delaySet_g7_i10 (And.intro delaySet_g7_i4 (And.intro delaySet_g7_i5 (And.intro delaySet_g7_i6 (And.intro delaySet_g7_i14 (And.intro delaySet_g7_i8 (And.intro delaySet_g7_i18 (And.intro delaySet_g9_i0 (And.intro delaySet_g9_i1 (And.intro delaySet_g12_i0 (And.intro delaySet_g12_i1 (And.intro delaySet_g12_i2 (And.intro delaySet_g13_i2 (And.intro delaySet_g13_i3 (And.intro delaySet_g20_i0 (And.intro delaySet_g20_i1 (And.intro delaySet_g23_i0 (And.intro delaySet_g23_i1 (And.intro delaySet_g23_i2 (And.intro delaySet_g28_i0 (And.intro delaySet_g28_i1 (And.intro delaySet_g31_i0 (And.intro delaySet_g31_i3 (And.intro delaySet_g31_i1 (And.intro delaySet_g31_i19 (And.intro delaySet_g31_i2 (And.intro delaySet_g31_i6 (And.intro delaySet_g31_i24 (And.intro delaySet_g31_i5 (And.intro delaySet_g31_i18 (And.intro delaySet_g31_i16 (And.intro delaySet_g31_i17 (And.intro delaySet_g31_i10 (And.intro delaySet_g31_i23 (And.intro delaySet_g31_i11 (And.intro delaySet_g31_i15 (And.intro delaySet_g31_i20 (And.intro delaySet_g31_i21 (And.intro delaySet_g32_i0 (And.intro delaySet_g32_i1 (And.intro delaySet_g35_i0 (And.intro delaySet_g35_i1 (And.intro delaySet_g37_i0 (And.intro delaySet_g37_i3 (And.intro delaySet_g38_i0 (And.intro delaySet_g38_i1 (And.intro delaySet_g38_i2 (And.intro delaySet_g39_i0 (And.intro delaySet_g39_i1 (And.intro delaySet_g40_i0 (And.intro delaySet_g40_i1 (And.intro delaySet_g46_i0 (And.intro delaySet_g46_i1 (And.intro delaySet_g49_i0 (And.intro delaySet_g49_i1 (And.intro delaySet_g52_i0 (And.intro delaySet_g52_i1 (And.intro delaySet_g52_i2 (And.intro delaySet_g52_i3 (And.intro delaySet_g55_i0 (And.intro delaySet_g55_i1 (And.intro delaySet_g59_i0 (And.intro delaySet_g59_i1 (And.intro delaySet_g61_i0 (And.intro delaySet_g61_i2 (And.intro delaySet_g62_i0 (And.intro delaySet_g62_i1 (And.intro delaySet_g66_i0 (And.intro delaySet_g66_i1 (And.intro delaySet_g68_i0 (And.intro delaySet_g68_i1 (And.intro delaySet_g70_i27 (And.intro delaySet_g70_i31 (And.intro delaySet_g70_i1 (And.intro delaySet_g70_i10 (And.intro delaySet_g70_i2 (And.intro delaySet_g70_i34 (And.intro delaySet_g70_i5 (And.intro delaySet_g70_i42 (And.intro delaySet_g70_i3 (And.intro delaySet_g70_i28 (And.intro delaySet_g70_i30 (And.intro delaySet_g70_i4 (And.intro delaySet_g70_i21 (And.intro delaySet_g70_i6 (And.intro delaySet_g70_i26 (And.intro delaySet_g70_i50 (And.intro delaySet_g70_i7 (And.intro delaySet_g70_i8 (And.intro delaySet_g70_i13 (And.intro delaySet_g70_i47 (And.intro delaySet_g70_i48 (And.intro delaySet_g70_i49 (And.intro delaySet_g70_i11 (And.intro delaySet_g70_i37 (And.intro delaySet_g70_i12 (And.intro delaySet_g70_i20 (And.intro delaySet_g70_i18 (And.intro delaySet_g70_i22 (And.intro delaySet_g70_i25 (And.intro delaySet_g70_i43 (And.intro delaySet_g70_i29 (And.intro delaySet_g70_i46 (And.intro delaySet_g70_i32 (And.intro delaySet_g70_i44 (And.intro delaySet_g70_i38 (And.intro delaySet_g70_i51 (And.intro delaySet_g70_i35 (And.intro delaySet_g70_i36 (And.intro delaySet_g70_i39 (And.intro delaySet_g73_i0 (And.intro delaySet_g73_i1 (And.intro delaySet_g76_i0 (And.intro delaySet_g76_i1 (And.intro delaySet_g88_i0 (And.intro delaySet_g88_i1 (And.intro delaySet_g89_i1 (And.intro delaySet_g89_i2 (And.intro delaySet_g93_i0 (And.intro delaySet_g93_i1 (And.intro delaySet_g94_i0 (And.intro delaySet_g94_i1 (And.intro delaySet_g97_i0 (And.intro delaySet_g97_i1 (And.intro delaySet_g98_i0 (And.intro delaySet_g98_i1 (And.intro delaySet_g98_i2 (And.intro delaySet_g101_i0 (And.intro delaySet_g101_i1 (And.intro delaySet_g106_i0 (And.intro delaySet_g106_i1 (And.intro delaySet_g106_i2 (And.intro delaySet_g107_i0 (And.intro delaySet_g107_i1 (And.intro delaySet_g108_i0 (And.intro delaySet_g108_i1 (And.intro delaySet_g109_i0 (And.intro delaySet_g109_i2 (And.intro delaySet_g109_i1 (And.intro delaySet_g109_i3 (And.intro delaySet_g117_i0 (And.intro delaySet_g117_i1 (And.intro delaySet_g118_i0 (And.intro delaySet_g118_i1 (And.intro delaySet_g120_i0 (And.intro delaySet_g120_i1 (And.intro delaySet_g121_i0 (And.intro delaySet_g121_i1 (And.intro delaySet_g125_i0 (And.intro delaySet_g125_i1 (And.intro delaySet_g125_i4 (And.intro delaySet_g125_i2 (And.intro delaySet_g125_i3 (And.intro delaySet_g127_i0 (And.intro delaySet_g127_i1 (And.intro delaySet_g128_i0 (And.intro delaySet_g128_i1 (And.intro delaySet_g131_i4 (And.intro delaySet_g131_i5 (And.intro delaySet_g138_i0 (And.intro delaySet_g138_i1 (And.intro delaySet_g139_i0 (And.intro delaySet_g139_i29 (And.intro delaySet_g139_i1 (And.intro delaySet_g139_i13 (And.intro delaySet_g139_i20 (And.intro delaySet_g139_i30 (And.intro delaySet_g139_i3 (And.intro delaySet_g139_i23 (And.intro delaySet_g139_i4 (And.intro delaySet_g139_i10 (And.intro delaySet_g139_i5 (And.intro delaySet_g139_i31 (And.intro delaySet_g139_i6 (And.intro delaySet_g139_i7 (And.intro delaySet_g139_i24 (And.intro delaySet_g139_i26 (And.intro delaySet_g139_i9 (And.intro delaySet_g139_i27 (And.intro delaySet_g139_i14 (And.intro delaySet_g139_i21 (And.intro delaySet_g140_i0 (And.intro delaySet_g140_i1 (And.intro delaySet_g141_i0 (And.intro delaySet_g141_i1 (And.intro delaySet_g142_i0 (And.intro delaySet_g142_i1 (And.intro delaySet_g146_i0 (And.intro delaySet_g146_i2 (And.intro delaySet_g146_i1 (And.intro delaySet_g146_i4 (And.intro delaySet_g146_i3 (And.intro delaySet_g146_i5 (And.intro delaySet_g150_i0 (And.intro delaySet_g150_i1 (And.intro delaySet_g167_i0 (And.intro delaySet_g167_i1 (And.intro delaySet_g173_i0 (And.intro delaySet_g173_i1 (And.intro delaySet_g173_i2 (And.intro delaySet_g176_i0 (And.intro delaySet_g176_i1 (And.intro delaySet_g177_i0 (And.intro delaySet_g177_i1 (And.intro delaySet_g177_i2 (And.intro delaySet_g177_i6 (And.intro delaySet_g177_i4 (And.intro delaySet_g177_i7 (And.intro delaySet_g177_i13 (And.intro delaySet_g177_i5 (And.intro delaySet_g177_i8 (And.intro delaySet_g177_i10 (And.intro delaySet_g177_i15 (And.intro delaySet_g188_i2 (And.intro delaySet_g188_i3 (And.intro delaySet_g191_i0 (And.intro delaySet_g191_i1 (And.intro delaySet_g191_i2 (And.intro delaySet_g191_i3 (And.intro delaySet_g192_i0 (And.intro delaySet_g192_i19 (And.intro delaySet_g192_i1 (And.intro delaySet_g192_i6 (And.intro delaySet_g192_i17 (And.intro delaySet_g192_i11 (And.intro delaySet_g192_i25 (And.intro delaySet_g192_i3 (And.intro delaySet_g192_i15 (And.intro delaySet_g192_i24 (And.intro delaySet_g192_i4 (And.intro delaySet_g192_i22 (And.intro delaySet_g192_i5 (And.intro delaySet_g192_i23 (And.intro delaySet_g192_i7 (And.intro delaySet_g192_i16 (And.intro delaySet_g192_i9 (And.intro delaySet_g192_i20 (And.intro delaySet_g195_i0 (And.intro delaySet_g195_i3 (And.intro delaySet_g195_i1 (And.intro delaySet_g195_i2 (And.intro delaySet_g200_i0 (And.intro delaySet_g200_i3 (And.intro delaySet_g200_i1 (And.intro delaySet_g200_i2 (And.intro delaySet_g201_i0 (And.intro delaySet_g201_i1 (And.intro delaySet_g203_i0 (And.intro delaySet_g203_i2 (And.intro delaySet_g203_i1 (And.intro delaySet_g203_i3 (And.intro delaySet_g204_i0 (And.intro delaySet_g204_i4 (And.intro delaySet_g204_i2 (And.intro delaySet_g204_i5 (And.intro delaySet_g204_i3 (And.intro delaySet_g204_i6 (And.intro delaySet_g205_i0 (And.intro delaySet_g205_i1 (And.intro delaySet_g205_i2 (And.intro delaySet_g205_i3 (And.intro delaySet_g206_i0 (And.intro delaySet_g206_i1 (And.intro delaySet_g211_i0 (And.intro delaySet_g211_i1 (And.intro delaySet_g217_i0 (And.intro delaySet_g217_i1 (And.intro delaySet_g218_i0 (And.intro delaySet_g218_i1 (And.intro delaySet_g226_i0 (And.intro delaySet_g226_i1 (And.intro delaySet_g231_i0 (And.intro delaySet_g231_i1 (And.intro delaySet_g232_i0 (And.intro delaySet_g232_i1 (And.intro delaySet_g236_i0 (And.intro delaySet_g236_i3 (And.intro delaySet_g236_i1 (And.intro delaySet_g236_i4 (And.intro delaySet_g236_i2 (And.intro delaySet_g236_i5 (And.intro delaySet_g237_i0 (And.intro delaySet_g237_i1 (And.intro delaySet_g238_i0 (And.intro delaySet_g238_i3 (And.intro delaySet_g238_i1 (And.intro delaySet_g238_i2 (And.intro delaySet_g246_i0 (And.intro delaySet_g246_i1 (And.intro delaySet_g252_i0 (And.intro delaySet_g252_i1 (And.intro delaySet_g255_i0 (And.intro delaySet_g255_i1 (And.intro delaySet_g259_i0 (And.intro delaySet_g259_i1 (And.intro delaySet_g260_i0 (And.intro delaySet_g260_i1 (And.intro delaySet_g265_i0 (And.intro delaySet_g265_i3 (And.intro delaySet_g265_i1 (And.intro delaySet_g265_i9 (And.intro delaySet_g265_i11 (And.intro delaySet_g265_i2 (And.intro delaySet_g265_i12 (And.intro delaySet_g265_i13 (And.intro delaySet_g265_i4 (And.intro delaySet_g265_i6 (And.intro delaySet_g265_i5 (And.intro delaySet_g265_i7 (And.intro delaySet_g265_i14 (And.intro delaySet_g265_i8 (And.intro delaySet_g265_i10 (And.intro delaySet_g267_i0 (And.intro delaySet_g267_i1 (And.intro delaySet_g271_i0 (And.intro delaySet_g271_i1 (And.intro delaySet_g276_i0 (And.intro delaySet_g276_i1 (And.intro delaySet_g289_i0 (And.intro delaySet_g289_i1 (And.intro delaySet_g297_i3 (And.intro delaySet_g297_i4 (And.intro delaySet_g297_i6 (And.intro delaySet_g297_i7 (And.intro delaySet_g303_i0 (And.intro delaySet_g303_i1 (And.intro delaySet_g313_i1 (And.intro delaySet_g313_i2 (And.intro delaySet_g315_i0 (And.intro delaySet_g315_i3 (And.intro delaySet_g315_i1 (And.intro delaySet_g315_i2 (And.intro delaySet_g317_i0 (And.intro delaySet_g317_i1 (And.intro delaySet_g318_i0 (And.intro delaySet_g318_i1 (And.intro delaySet_g320_i0 (And.intro delaySet_g320_i1 (And.intro delaySet_g322_i0 (And.intro delaySet_g322_i2 (And.intro delaySet_g322_i1 (And.intro delaySet_g322_i3 (And.intro delaySet_g326_i0 (And.intro delaySet_g326_i1 (And.intro delaySet_g328_i0 (And.intro delaySet_g328_i1 (And.intro delaySet_g328_i2 (And.intro delaySet_g328_i3 (And.intro delaySet_g333_i2 (And.intro delaySet_g333_i3 (And.intro delaySet_g344_i0 (And.intro delaySet_g344_i1 (And.intro delaySet_g354_i0 (And.intro delaySet_g354_i3 (And.intro delaySet_g354_i4 (And.intro delaySet_g354_i8 (And.intro delaySet_g356_i0 (And.intro delaySet_g356_i1 (And.intro delaySet_g361_i0 (And.intro delaySet_g361_i1 (And.intro delaySet_g363_i0 (And.intro delaySet_g363_i1 (And.intro delaySet_g368_i1 (And.intro delaySet_g368_i2 (And.intro delaySet_g369_i1 (And.intro delaySet_g369_i4 (And.intro delaySet_g370_i0 (And.intro delaySet_g370_i1 (And.intro delaySet_g395_i2 (And.intro delaySet_g395_i3 (And.intro delaySet_g421_i0 (And.intro delaySet_g421_i2 (And.intro delaySet_g421_i4 (And.intro delaySet_g421_i1 (And.intro delaySet_g421_i5 (And.intro delaySet_g421_i3 (And.intro delaySet_g421_i7 (And.intro delaySet_g452_i0 (And.intro delaySet_g452_i1 (And.intro delaySet_g455_i1 (And.intro delaySet_g455_i2 (And.intro delaySet_g462_i1 (And.intro delaySet_g462_i2 (And.intro delaySet_g491_i1 (delaySet_g491_i2)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-theorem weightedForestOffsets :
-    weightedOffset_g6_i0 ∧
-    weightedOffset_g6_i3 ∧
-    weightedOffset_g7_i16 ∧
-    weightedOffset_g7_i13 ∧
-    weightedOffset_g7_i10 ∧
-    weightedOffset_g7_i4 ∧
-    weightedOffset_g7_i6 ∧
-    weightedOffset_g7_i18 ∧
-    weightedOffset_g9_i1 ∧
-    weightedOffset_g12_i0 ∧
-    weightedOffset_g12_i2 ∧
-    weightedOffset_g13_i3 ∧
-    weightedOffset_g20_i1 ∧
-    weightedOffset_g23_i0 ∧
-    weightedOffset_g23_i2 ∧
-    weightedOffset_g28_i1 ∧
-    weightedOffset_g31_i0 ∧
-    weightedOffset_g31_i19 ∧
-    weightedOffset_g31_i2 ∧
-    weightedOffset_g31_i24 ∧
-    weightedOffset_g31_i18 ∧
-    weightedOffset_g31_i16 ∧
-    weightedOffset_g31_i10 ∧
-    weightedOffset_g31_i11 ∧
-    weightedOffset_g31_i20 ∧
-    weightedOffset_g32_i0 ∧
-    weightedOffset_g35_i1 ∧
-    weightedOffset_g37_i3 ∧
-    weightedOffset_g38_i0 ∧
-    weightedOffset_g38_i1 ∧
-    weightedOffset_g39_i1 ∧
-    weightedOffset_g40_i0 ∧
-    weightedOffset_g46_i0 ∧
-    weightedOffset_g49_i0 ∧
-    weightedOffset_g52_i1 ∧
-    weightedOffset_g52_i2 ∧
-    weightedOffset_g52_i3 ∧
-    weightedOffset_g55_i1 ∧
-    weightedOffset_g59_i0 ∧
-    weightedOffset_g61_i2 ∧
-    weightedOffset_g62_i1 ∧
-    weightedOffset_g66_i1 ∧
-    weightedOffset_g68_i1 ∧
-    weightedOffset_g70_i31 ∧
-    weightedOffset_g70_i10 ∧
-    weightedOffset_g70_i34 ∧
-    weightedOffset_g70_i5 ∧
-    weightedOffset_g70_i3 ∧
-    weightedOffset_g70_i28 ∧
-    weightedOffset_g70_i4 ∧
-    weightedOffset_g70_i6 ∧
-    weightedOffset_g70_i50 ∧
-    weightedOffset_g70_i7 ∧
-    weightedOffset_g70_i13 ∧
-    weightedOffset_g70_i49 ∧
-    weightedOffset_g70_i11 ∧
-    weightedOffset_g70_i12 ∧
-    weightedOffset_g70_i22 ∧
-    weightedOffset_g70_i25 ∧
-    weightedOffset_g70_i29 ∧
-    weightedOffset_g70_i32 ∧
-    weightedOffset_g70_i51 ∧
-    weightedOffset_g70_i35 ∧
-    weightedOffset_g70_i39 ∧
-    weightedOffset_g73_i0 ∧
-    weightedOffset_g76_i0 ∧
-    weightedOffset_g88_i0 ∧
-    weightedOffset_g89_i2 ∧
-    weightedOffset_g93_i0 ∧
-    weightedOffset_g94_i1 ∧
-    weightedOffset_g97_i1 ∧
-    weightedOffset_g98_i0 ∧
-    weightedOffset_g98_i1 ∧
-    weightedOffset_g101_i1 ∧
-    weightedOffset_g106_i1 ∧
-    weightedOffset_g106_i2 ∧
-    weightedOffset_g107_i1 ∧
-    weightedOffset_g108_i1 ∧
-    weightedOffset_g109_i2 ∧
-    weightedOffset_g109_i3 ∧
-    weightedOffset_g117_i1 ∧
-    weightedOffset_g118_i0 ∧
-    weightedOffset_g120_i1 ∧
-    weightedOffset_g121_i1 ∧
-    weightedOffset_g125_i0 ∧
-    weightedOffset_g125_i1 ∧
-    weightedOffset_g125_i3 ∧
-    weightedOffset_g127_i1 ∧
-    weightedOffset_g128_i1 ∧
-    weightedOffset_g131_i5 ∧
-    weightedOffset_g138_i1 ∧
-    weightedOffset_g139_i0 ∧
-    weightedOffset_g139_i1 ∧
-    weightedOffset_g139_i30 ∧
-    weightedOffset_g139_i23 ∧
-    weightedOffset_g139_i4 ∧
-    weightedOffset_g139_i5 ∧
-    weightedOffset_g139_i6 ∧
-    weightedOffset_g139_i26 ∧
-    weightedOffset_g139_i9 ∧
-    weightedOffset_g139_i14 ∧
-    weightedOffset_g140_i0 ∧
-    weightedOffset_g141_i1 ∧
-    weightedOffset_g142_i1 ∧
-    weightedOffset_g146_i2 ∧
-    weightedOffset_g146_i4 ∧
-    weightedOffset_g146_i5 ∧
-    weightedOffset_g150_i0 ∧
-    weightedOffset_g167_i1 ∧
-    weightedOffset_g173_i1 ∧
-    weightedOffset_g173_i2 ∧
-    weightedOffset_g176_i0 ∧
-    weightedOffset_g177_i1 ∧
-    weightedOffset_g177_i2 ∧
-    weightedOffset_g177_i7 ∧
-    weightedOffset_g177_i13 ∧
-    weightedOffset_g177_i5 ∧
-    weightedOffset_g177_i10 ∧
-    weightedOffset_g188_i3 ∧
-    weightedOffset_g191_i0 ∧
-    weightedOffset_g191_i3 ∧
-    weightedOffset_g192_i0 ∧
-    weightedOffset_g192_i1 ∧
-    weightedOffset_g192_i17 ∧
-    weightedOffset_g192_i25 ∧
-    weightedOffset_g192_i15 ∧
-    weightedOffset_g192_i24 ∧
-    weightedOffset_g192_i4 ∧
-    weightedOffset_g192_i5 ∧
-    weightedOffset_g192_i7 ∧
-    weightedOffset_g192_i20 ∧
-    weightedOffset_g195_i0 ∧
-    weightedOffset_g195_i1 ∧
-    weightedOffset_g200_i3 ∧
-    weightedOffset_g200_i1 ∧
-    weightedOffset_g201_i0 ∧
-    weightedOffset_g203_i0 ∧
-    weightedOffset_g203_i3 ∧
-    weightedOffset_g204_i0 ∧
-    weightedOffset_g204_i2 ∧
-    weightedOffset_g204_i6 ∧
-    weightedOffset_g205_i0 ∧
-    weightedOffset_g205_i1 ∧
-    weightedOffset_g205_i3 ∧
-    weightedOffset_g206_i1 ∧
-    weightedOffset_g211_i1 ∧
-    weightedOffset_g217_i1 ∧
-    weightedOffset_g218_i1 ∧
-    weightedOffset_g226_i0 ∧
-    weightedOffset_g231_i1 ∧
-    weightedOffset_g232_i1 ∧
-    weightedOffset_g236_i3 ∧
-    weightedOffset_g236_i4 ∧
-    weightedOffset_g236_i2 ∧
-    weightedOffset_g237_i1 ∧
-    weightedOffset_g238_i3 ∧
-    weightedOffset_g238_i2 ∧
-    weightedOffset_g246_i1 ∧
-    weightedOffset_g252_i1 ∧
-    weightedOffset_g255_i1 ∧
-    weightedOffset_g259_i1 ∧
-    weightedOffset_g260_i1 ∧
-    weightedOffset_g265_i3 ∧
-    weightedOffset_g265_i9 ∧
-    weightedOffset_g265_i11 ∧
-    weightedOffset_g265_i12 ∧
-    weightedOffset_g265_i13 ∧
-    weightedOffset_g265_i4 ∧
-    weightedOffset_g265_i5 ∧
-    weightedOffset_g265_i14 ∧
-    weightedOffset_g265_i10 ∧
-    weightedOffset_g267_i0 ∧
-    weightedOffset_g271_i0 ∧
-    weightedOffset_g276_i1 ∧
-    weightedOffset_g289_i0 ∧
-    weightedOffset_g297_i4 ∧
-    weightedOffset_g297_i7 ∧
-    weightedOffset_g303_i0 ∧
-    weightedOffset_g313_i1 ∧
-    weightedOffset_g315_i3 ∧
-    weightedOffset_g315_i2 ∧
-    weightedOffset_g317_i1 ∧
-    weightedOffset_g318_i1 ∧
-    weightedOffset_g320_i1 ∧
-    weightedOffset_g322_i2 ∧
-    weightedOffset_g322_i1 ∧
-    weightedOffset_g326_i1 ∧
-    weightedOffset_g328_i1 ∧
-    weightedOffset_g328_i3 ∧
-    weightedOffset_g333_i3 ∧
-    weightedOffset_g344_i1 ∧
-    weightedOffset_g354_i0 ∧
-    weightedOffset_g354_i8 ∧
-    weightedOffset_g356_i1 ∧
-    weightedOffset_g361_i1 ∧
-    weightedOffset_g363_i1 ∧
-    weightedOffset_g368_i2 ∧
-    weightedOffset_g369_i4 ∧
-    weightedOffset_g370_i1 ∧
-    weightedOffset_g395_i3 ∧
-    weightedOffset_g421_i2 ∧
-    weightedOffset_g421_i4 ∧
-    weightedOffset_g421_i5 ∧
-    weightedOffset_g421_i7 ∧
-    weightedOffset_g452_i1 ∧
-    weightedOffset_g455_i1 ∧
-    weightedOffset_g462_i2 ∧
-    weightedOffset_g491_i1 := by
+def WeightedForestOffsets : Prop :=
+    ((-5 : Int) + (rootMaxDelay m_g6_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g6_i4 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g6_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g6_i5 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g7_i16 : Int) ≤ (0 : Int) + (rootMaxDelay m_g7_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g7_i13 : Int) ≤ (0 : Int) + (rootMaxDelay m_g7_i9 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g7_i10 : Int) ≤ (0 : Int) + (rootMaxDelay m_g7_i3 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g7_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g7_i5 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g7_i6 : Int) ≤ (0 : Int) + (rootMaxDelay m_g7_i14 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g7_i18 : Int) ≤ (0 : Int) + (rootMaxDelay m_g7_i8 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g9_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g9_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g12_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g12_i1 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g12_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g12_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g13_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g13_i2 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g20_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g20_i0 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g23_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g23_i1 : Int)) ∧
+    ((-1883 : Int) + (rootMaxDelay m_g23_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g23_i1 : Int)) ∧
+    ((-19 : Int) + (rootMaxDelay m_g28_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g28_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i3 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g31_i19 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i6 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i24 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i6 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i18 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i5 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g31_i16 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i17 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i10 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i23 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i11 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i15 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g31_i20 : Int) ≤ (0 : Int) + (rootMaxDelay m_g31_i21 : Int)) ∧
+    ((-37 : Int) + (rootMaxDelay m_g32_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g32_i1 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g35_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g35_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g37_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g37_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g38_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g38_i2 : Int)) ∧
+    ((-10 : Int) + (rootMaxDelay m_g38_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g38_i2 : Int)) ∧
+    ((-7 : Int) + (rootMaxDelay m_g39_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g39_i0 : Int)) ∧
+    ((-33 : Int) + (rootMaxDelay m_g40_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g40_i1 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g46_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g46_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g49_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g49_i1 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g52_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g52_i0 : Int)) ∧
+    ((-9 : Int) + (rootMaxDelay m_g52_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g52_i0 : Int)) ∧
+    ((-9 : Int) + (rootMaxDelay m_g52_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g52_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g55_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g55_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g59_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g59_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g61_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g61_i0 : Int)) ∧
+    ((-20 : Int) + (rootMaxDelay m_g62_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g62_i0 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g66_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g66_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g68_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g68_i0 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g70_i31 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i27 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g70_i10 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i34 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i2 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g70_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i42 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i30 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i28 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i30 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g70_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i21 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i6 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i26 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i50 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i26 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i7 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i8 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g70_i13 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i47 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g70_i49 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i48 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g70_i11 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i37 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i12 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i20 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i22 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i18 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i25 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i43 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g70_i29 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i46 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g70_i32 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i44 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i51 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i38 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i35 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i36 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g70_i39 : Int) ≤ (0 : Int) + (rootMaxDelay m_g70_i36 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g73_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g73_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g76_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g76_i1 : Int)) ∧
+    ((-29 : Int) + (rootMaxDelay m_g88_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g88_i1 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g89_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g89_i1 : Int)) ∧
+    ((-1 : Int) + (rootMaxDelay m_g93_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g93_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g94_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g94_i0 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g97_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g97_i0 : Int)) ∧
+    ((-9 : Int) + (rootMaxDelay m_g98_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g98_i2 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g98_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g98_i2 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g101_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g101_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g106_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g106_i0 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g106_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g106_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g107_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g107_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g108_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g108_i0 : Int)) ∧
+    ((-19 : Int) + (rootMaxDelay m_g109_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g109_i0 : Int)) ∧
+    ((-19 : Int) + (rootMaxDelay m_g109_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g109_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g117_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g117_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g118_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g118_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g120_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g120_i0 : Int)) ∧
+    ((-8 : Int) + (rootMaxDelay m_g121_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g121_i0 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g125_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g125_i4 : Int)) ∧
+    ((-1 : Int) + (rootMaxDelay m_g125_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g125_i4 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g125_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g125_i2 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g127_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g127_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g128_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g128_i0 : Int)) ∧
+    ((-1 : Int) + (rootMaxDelay m_g131_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g131_i4 : Int)) ∧
+    ((-8 : Int) + (rootMaxDelay m_g138_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g138_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i29 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i13 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i30 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i20 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i23 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i3 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i10 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i31 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i6 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i7 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g139_i26 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i24 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g139_i9 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i27 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g139_i14 : Int) ≤ (0 : Int) + (rootMaxDelay m_g139_i21 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g140_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g140_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g141_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g141_i0 : Int)) ∧
+    ((-35 : Int) + (rootMaxDelay m_g142_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g142_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g146_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g146_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g146_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g146_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g146_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g146_i3 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g150_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g150_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g167_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g167_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g173_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g173_i0 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g173_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g173_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g176_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g176_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g177_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g177_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g177_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g177_i6 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g177_i7 : Int) ≤ (0 : Int) + (rootMaxDelay m_g177_i4 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g177_i13 : Int) ≤ (0 : Int) + (rootMaxDelay m_g177_i4 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g177_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g177_i8 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g177_i10 : Int) ≤ (0 : Int) + (rootMaxDelay m_g177_i15 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g188_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g188_i2 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g191_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g191_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g191_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g191_i2 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g192_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i19 : Int)) ∧
+    ((-15 : Int) + (rootMaxDelay m_g192_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i6 : Int)) ∧
+    ((-20 : Int) + (rootMaxDelay m_g192_i17 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i6 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g192_i25 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i11 : Int)) ∧
+    ((-24 : Int) + (rootMaxDelay m_g192_i15 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i3 : Int)) ∧
+    ((-19 : Int) + (rootMaxDelay m_g192_i24 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i3 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g192_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i22 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g192_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i23 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g192_i7 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i16 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g192_i20 : Int) ≤ (0 : Int) + (rootMaxDelay m_g192_i9 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g195_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g195_i3 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g195_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g195_i2 : Int)) ∧
+    ((-1007 : Int) + (rootMaxDelay m_g200_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g200_i0 : Int)) ∧
+    ((-1009 : Int) + (rootMaxDelay m_g200_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g200_i2 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g201_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g201_i1 : Int)) ∧
+    ((-13 : Int) + (rootMaxDelay m_g203_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g203_i2 : Int)) ∧
+    ((-13 : Int) + (rootMaxDelay m_g203_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g203_i1 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g204_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g204_i4 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g204_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g204_i5 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g204_i6 : Int) ≤ (0 : Int) + (rootMaxDelay m_g204_i3 : Int)) ∧
+    ((-10 : Int) + (rootMaxDelay m_g205_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g205_i2 : Int)) ∧
+    ((-7 : Int) + (rootMaxDelay m_g205_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g205_i2 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g205_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g205_i2 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g206_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g206_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g211_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g211_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g217_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g217_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g218_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g218_i0 : Int)) ∧
+    ((-12 : Int) + (rootMaxDelay m_g226_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g226_i1 : Int)) ∧
+    ((-14 : Int) + (rootMaxDelay m_g231_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g231_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g232_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g232_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g236_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g236_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g236_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g236_i1 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g236_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g236_i5 : Int)) ∧
+    ((-29 : Int) + (rootMaxDelay m_g237_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g237_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g238_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g238_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g238_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g238_i1 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g246_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g246_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g252_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g252_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g255_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g255_i0 : Int)) ∧
+    ((-1 : Int) + (rootMaxDelay m_g259_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g259_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g260_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g260_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g265_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i0 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g265_i9 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i1 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g265_i11 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i1 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g265_i12 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i2 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g265_i13 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i2 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g265_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i6 : Int)) ∧
+    ((-2 : Int) + (rootMaxDelay m_g265_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i7 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g265_i14 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i7 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g265_i10 : Int) ≤ (0 : Int) + (rootMaxDelay m_g265_i8 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g267_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g267_i1 : Int)) ∧
+    ((-14 : Int) + (rootMaxDelay m_g271_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g271_i1 : Int)) ∧
+    ((-1 : Int) + (rootMaxDelay m_g276_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g276_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g289_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g289_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g297_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g297_i3 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g297_i7 : Int) ≤ (0 : Int) + (rootMaxDelay m_g297_i6 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g303_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g303_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g313_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g313_i2 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g315_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g315_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g315_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g315_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g317_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g317_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g318_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g318_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g320_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g320_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g322_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g322_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g322_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g322_i3 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g326_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g326_i0 : Int)) ∧
+    ((-24 : Int) + (rootMaxDelay m_g328_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g328_i0 : Int)) ∧
+    ((-26 : Int) + (rootMaxDelay m_g328_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g328_i2 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g333_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g333_i2 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g344_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g344_i0 : Int)) ∧
+    ((-3 : Int) + (rootMaxDelay m_g354_i0 : Int) ≤ (0 : Int) + (rootMaxDelay m_g354_i3 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g354_i8 : Int) ≤ (0 : Int) + (rootMaxDelay m_g354_i4 : Int)) ∧
+    ((-309 : Int) + (rootMaxDelay m_g356_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g356_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g361_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g361_i0 : Int)) ∧
+    ((-5 : Int) + (rootMaxDelay m_g363_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g363_i0 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g368_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g368_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g369_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g369_i1 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g370_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g370_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g395_i3 : Int) ≤ (0 : Int) + (rootMaxDelay m_g395_i2 : Int)) ∧
+    ((-4 : Int) + (rootMaxDelay m_g421_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g421_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g421_i4 : Int) ≤ (0 : Int) + (rootMaxDelay m_g421_i0 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g421_i5 : Int) ≤ (0 : Int) + (rootMaxDelay m_g421_i1 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g421_i7 : Int) ≤ (0 : Int) + (rootMaxDelay m_g421_i3 : Int)) ∧
+    ((-8 : Int) + (rootMaxDelay m_g452_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g452_i0 : Int)) ∧
+    ((-6 : Int) + (rootMaxDelay m_g455_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g455_i2 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g462_i2 : Int) ≤ (0 : Int) + (rootMaxDelay m_g462_i1 : Int)) ∧
+    ((0 : Int) + (rootMaxDelay m_g491_i1 : Int) ≤ (0 : Int) + (rootMaxDelay m_g491_i2 : Int))
+
+theorem weightedForestOffsets : WeightedForestOffsets := by
   exact And.intro weightedOffset_g6_i0 (And.intro weightedOffset_g6_i3 (And.intro weightedOffset_g7_i16 (And.intro weightedOffset_g7_i13 (And.intro weightedOffset_g7_i10 (And.intro weightedOffset_g7_i4 (And.intro weightedOffset_g7_i6 (And.intro weightedOffset_g7_i18 (And.intro weightedOffset_g9_i1 (And.intro weightedOffset_g12_i0 (And.intro weightedOffset_g12_i2 (And.intro weightedOffset_g13_i3 (And.intro weightedOffset_g20_i1 (And.intro weightedOffset_g23_i0 (And.intro weightedOffset_g23_i2 (And.intro weightedOffset_g28_i1 (And.intro weightedOffset_g31_i0 (And.intro weightedOffset_g31_i19 (And.intro weightedOffset_g31_i2 (And.intro weightedOffset_g31_i24 (And.intro weightedOffset_g31_i18 (And.intro weightedOffset_g31_i16 (And.intro weightedOffset_g31_i10 (And.intro weightedOffset_g31_i11 (And.intro weightedOffset_g31_i20 (And.intro weightedOffset_g32_i0 (And.intro weightedOffset_g35_i1 (And.intro weightedOffset_g37_i3 (And.intro weightedOffset_g38_i0 (And.intro weightedOffset_g38_i1 (And.intro weightedOffset_g39_i1 (And.intro weightedOffset_g40_i0 (And.intro weightedOffset_g46_i0 (And.intro weightedOffset_g49_i0 (And.intro weightedOffset_g52_i1 (And.intro weightedOffset_g52_i2 (And.intro weightedOffset_g52_i3 (And.intro weightedOffset_g55_i1 (And.intro weightedOffset_g59_i0 (And.intro weightedOffset_g61_i2 (And.intro weightedOffset_g62_i1 (And.intro weightedOffset_g66_i1 (And.intro weightedOffset_g68_i1 (And.intro weightedOffset_g70_i31 (And.intro weightedOffset_g70_i10 (And.intro weightedOffset_g70_i34 (And.intro weightedOffset_g70_i5 (And.intro weightedOffset_g70_i3 (And.intro weightedOffset_g70_i28 (And.intro weightedOffset_g70_i4 (And.intro weightedOffset_g70_i6 (And.intro weightedOffset_g70_i50 (And.intro weightedOffset_g70_i7 (And.intro weightedOffset_g70_i13 (And.intro weightedOffset_g70_i49 (And.intro weightedOffset_g70_i11 (And.intro weightedOffset_g70_i12 (And.intro weightedOffset_g70_i22 (And.intro weightedOffset_g70_i25 (And.intro weightedOffset_g70_i29 (And.intro weightedOffset_g70_i32 (And.intro weightedOffset_g70_i51 (And.intro weightedOffset_g70_i35 (And.intro weightedOffset_g70_i39 (And.intro weightedOffset_g73_i0 (And.intro weightedOffset_g76_i0 (And.intro weightedOffset_g88_i0 (And.intro weightedOffset_g89_i2 (And.intro weightedOffset_g93_i0 (And.intro weightedOffset_g94_i1 (And.intro weightedOffset_g97_i1 (And.intro weightedOffset_g98_i0 (And.intro weightedOffset_g98_i1 (And.intro weightedOffset_g101_i1 (And.intro weightedOffset_g106_i1 (And.intro weightedOffset_g106_i2 (And.intro weightedOffset_g107_i1 (And.intro weightedOffset_g108_i1 (And.intro weightedOffset_g109_i2 (And.intro weightedOffset_g109_i3 (And.intro weightedOffset_g117_i1 (And.intro weightedOffset_g118_i0 (And.intro weightedOffset_g120_i1 (And.intro weightedOffset_g121_i1 (And.intro weightedOffset_g125_i0 (And.intro weightedOffset_g125_i1 (And.intro weightedOffset_g125_i3 (And.intro weightedOffset_g127_i1 (And.intro weightedOffset_g128_i1 (And.intro weightedOffset_g131_i5 (And.intro weightedOffset_g138_i1 (And.intro weightedOffset_g139_i0 (And.intro weightedOffset_g139_i1 (And.intro weightedOffset_g139_i30 (And.intro weightedOffset_g139_i23 (And.intro weightedOffset_g139_i4 (And.intro weightedOffset_g139_i5 (And.intro weightedOffset_g139_i6 (And.intro weightedOffset_g139_i26 (And.intro weightedOffset_g139_i9 (And.intro weightedOffset_g139_i14 (And.intro weightedOffset_g140_i0 (And.intro weightedOffset_g141_i1 (And.intro weightedOffset_g142_i1 (And.intro weightedOffset_g146_i2 (And.intro weightedOffset_g146_i4 (And.intro weightedOffset_g146_i5 (And.intro weightedOffset_g150_i0 (And.intro weightedOffset_g167_i1 (And.intro weightedOffset_g173_i1 (And.intro weightedOffset_g173_i2 (And.intro weightedOffset_g176_i0 (And.intro weightedOffset_g177_i1 (And.intro weightedOffset_g177_i2 (And.intro weightedOffset_g177_i7 (And.intro weightedOffset_g177_i13 (And.intro weightedOffset_g177_i5 (And.intro weightedOffset_g177_i10 (And.intro weightedOffset_g188_i3 (And.intro weightedOffset_g191_i0 (And.intro weightedOffset_g191_i3 (And.intro weightedOffset_g192_i0 (And.intro weightedOffset_g192_i1 (And.intro weightedOffset_g192_i17 (And.intro weightedOffset_g192_i25 (And.intro weightedOffset_g192_i15 (And.intro weightedOffset_g192_i24 (And.intro weightedOffset_g192_i4 (And.intro weightedOffset_g192_i5 (And.intro weightedOffset_g192_i7 (And.intro weightedOffset_g192_i20 (And.intro weightedOffset_g195_i0 (And.intro weightedOffset_g195_i1 (And.intro weightedOffset_g200_i3 (And.intro weightedOffset_g200_i1 (And.intro weightedOffset_g201_i0 (And.intro weightedOffset_g203_i0 (And.intro weightedOffset_g203_i3 (And.intro weightedOffset_g204_i0 (And.intro weightedOffset_g204_i2 (And.intro weightedOffset_g204_i6 (And.intro weightedOffset_g205_i0 (And.intro weightedOffset_g205_i1 (And.intro weightedOffset_g205_i3 (And.intro weightedOffset_g206_i1 (And.intro weightedOffset_g211_i1 (And.intro weightedOffset_g217_i1 (And.intro weightedOffset_g218_i1 (And.intro weightedOffset_g226_i0 (And.intro weightedOffset_g231_i1 (And.intro weightedOffset_g232_i1 (And.intro weightedOffset_g236_i3 (And.intro weightedOffset_g236_i4 (And.intro weightedOffset_g236_i2 (And.intro weightedOffset_g237_i1 (And.intro weightedOffset_g238_i3 (And.intro weightedOffset_g238_i2 (And.intro weightedOffset_g246_i1 (And.intro weightedOffset_g252_i1 (And.intro weightedOffset_g255_i1 (And.intro weightedOffset_g259_i1 (And.intro weightedOffset_g260_i1 (And.intro weightedOffset_g265_i3 (And.intro weightedOffset_g265_i9 (And.intro weightedOffset_g265_i11 (And.intro weightedOffset_g265_i12 (And.intro weightedOffset_g265_i13 (And.intro weightedOffset_g265_i4 (And.intro weightedOffset_g265_i5 (And.intro weightedOffset_g265_i14 (And.intro weightedOffset_g265_i10 (And.intro weightedOffset_g267_i0 (And.intro weightedOffset_g271_i0 (And.intro weightedOffset_g276_i1 (And.intro weightedOffset_g289_i0 (And.intro weightedOffset_g297_i4 (And.intro weightedOffset_g297_i7 (And.intro weightedOffset_g303_i0 (And.intro weightedOffset_g313_i1 (And.intro weightedOffset_g315_i3 (And.intro weightedOffset_g315_i2 (And.intro weightedOffset_g317_i1 (And.intro weightedOffset_g318_i1 (And.intro weightedOffset_g320_i1 (And.intro weightedOffset_g322_i2 (And.intro weightedOffset_g322_i1 (And.intro weightedOffset_g326_i1 (And.intro weightedOffset_g328_i1 (And.intro weightedOffset_g328_i3 (And.intro weightedOffset_g333_i3 (And.intro weightedOffset_g344_i1 (And.intro weightedOffset_g354_i0 (And.intro weightedOffset_g354_i8 (And.intro weightedOffset_g356_i1 (And.intro weightedOffset_g361_i1 (And.intro weightedOffset_g363_i1 (And.intro weightedOffset_g368_i2 (And.intro weightedOffset_g369_i4 (And.intro weightedOffset_g370_i1 (And.intro weightedOffset_g395_i3 (And.intro weightedOffset_g421_i2 (And.intro weightedOffset_g421_i4 (And.intro weightedOffset_g421_i5 (And.intro weightedOffset_g421_i7 (And.intro weightedOffset_g452_i1 (And.intro weightedOffset_g455_i1 (And.intro weightedOffset_g462_i2 (weightedOffset_g491_i1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
-theorem weightedForestSourceAudit : allDelaySets ∧ weightedForestOffsets := by
+theorem weightedForestSourceAudit : AllDelaySets ∧ WeightedForestOffsets := by
   exact ⟨allDelaySets, weightedForestOffsets⟩
 
 #print axioms weightedForestSourceAudit
