@@ -5,7 +5,7 @@ Reuse the frozen canonical inventory, unchanged FAR and finite-stack generators,
 four motif witnesses, two affine growth proofs and six compressed exact late queries. The original
 Lean canonical checker remains the sole coverage proof boundary.
 """
-import base64,gzip,hashlib,itertools,json,shutil,subprocess,sys
+import base64,gzip,hashlib,itertools,json,re,shutil,subprocess,sys
 from pathlib import Path
 import prepare_le0ra_partial as p
 
@@ -18,6 +18,60 @@ PARENT='1RB---_1RC---_0RD---_1LD1LE_0LA0LE_------'
 HARD={592,593,594,595,597,603,652,828,860,1589,1590,1591}
 MOTIFS=(652,1589,1590,1591)
 UNRESOLVED={592,593,594,595,597,603}  # discharged by compressed weighted Covers
+
+class ScopedEmitter(p.PartialEmitter):
+    """Preserve certificate terms while importing only witnesses used by each leaf part."""
+    def __init__(self,*args,proof_modules,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.proof_modules=proof_modules
+        self.seen=set()
+
+    def emit(self,module,imports,lines):
+        base=p.MOD+'Base'
+        if module==base:
+            assert imports==['Raw40Nores',*self.leafmods]
+            imports=['Raw40Nores']
+        elif imports==[base]:
+            body='\n'.join(lines)
+            matches=re.findall(r'\.proven\s+([\w.]+)\.table\s+\1\.never\b',body)
+            assert len(matches)==body.count('.proven '),module
+            self.seen.update(matches)
+            imports=[base,*sorted({self.proof_modules[n] for n in matches})]
+        super().emit(module,imports,lines)
+
+def write_shard_plan(gen,records,count=4):
+    by_name=dict(records)
+    assert len(by_name)==len(records)
+    base='Raw56LE0LABase'
+    roots=[m for m,deps in records if m.startswith('Raw56LE0LAPart') and base in deps]
+    assert roots and by_name[base]==['Raw40Nores']
+    roots.append('Raw56LE0LALate')
+    sizes={f.stem:f.stat().st_size for f in gen.glob('*.lean')}
+    def weight(m):
+        return sizes[m]+sum(sizes.get(d,0) for d in set(by_name[m]))
+    groups=[[] for _ in range(count)]
+    loads=[0]*count
+    for m in sorted(roots,key=lambda m:(-weight(m),m)):
+        i=min(range(count),key=lambda i:(loads[i],i))
+        groups[i].append(m)
+        loads[i]+=weight(m)
+    assert all(groups)
+    assert sorted(m for group in groups for m in group)==sorted(roots)
+    reached=set()
+    def visit(m):
+        if m in reached or m not in by_name:
+            return
+        reached.add(m)
+        for d in by_name[m]:
+            visit(d)
+    visit('Raw56LE0LAFull')
+    assert set(roots)<=reached
+    assert all(m in reached for m in sizes if m.startswith('Raw56LE0LA'))
+    plan={'groups':groups,'loads':loads,
+          'source_hashes':{f.name:hashlib.sha256(f.read_bytes()).hexdigest()
+                           for f in sorted(gen.glob('*.lean'))}}
+    (gen/'shards.json').write_text(json.dumps(plan,indent=2)+'\n')
+    print('SHARD_ROOTS',list(map(len,groups)),'WEIGHTS',loads,flush=True)
 
 def main():
     out=Path(sys.argv[1]).resolve()
@@ -79,7 +133,7 @@ def main():
     assert len(qs)==237
     result=json.loads(subprocess.check_output(
         ['node',str(H/'le_replay.cjs'),str(p.DISC)],input=json.dumps(qs).encode()))
-    proven={};mods=[]
+    proven={};mods=[];proof_modules={}
     for z in result:
         i=z['id']
         assert z['table']==rows[i] and i not in bank
@@ -89,6 +143,7 @@ def main():
         assert len(states)<=z['states'] and sum(map(len,g))+2<=z['edges']
         assert radix_emit(z['table'],*d,gen/(mod+'.lean'),ns+f'.M{i}') == (len(states),sum(map(len,g))+2)
         proven[i]=ns+f'.M{i}'
+        proof_modules[proven[i]]=mod
         mods.append(mod)
 
     fullopen=out/'global-le'
@@ -102,10 +157,12 @@ def main():
                     str(fullopen.with_suffix('.open')),str(gen),*map(str,MOTIFS)],check=True)
     motifmods=[f'Raw56LEMotif{i}' for i in MOTIFS]
     proven.update({i-OFF:f'BB6.Agent1Raw56.LEMotif.M{i}' for i in MOTIFS})
+    proof_modules.update({proven[i-OFF]:f'Raw56LEMotif{i}' for i in MOTIFS})
     subprocess.run([sys.executable,str(H/'prepare_le0la_growth.py'),str(fullopen.with_suffix('.open')),
                     str(gen/'Raw56LE0LAGrowth.lean')],check=True)
     motifmods.append('Raw56LE0LAGrowth')
     proven.update({i-OFF:f'BB6.Agent4Raw56.LE0LAGrowth.M{i}' for i in (828,860)})
+    proof_modules.update({proven[i-OFF]:'Raw56LE0LAGrowth' for i in (828,860)})
     for m in ('Raw56LE0LAMacro','Raw56LE0LAReplay','Raw56LE0LALate'):
         shutil.copyfile(H/(m+'.lean'),gen/(m+'.lean'))
 
@@ -127,9 +184,10 @@ def main():
     p.NS='BB6.Agent4Raw56.LE0LA'
     p.MOD='Raw56LE0LA'
     p.BOUND=BOUND
-    maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
-                           unresolved,gen,mods+motifmods)
+    maker=ScopedEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
+                         unresolved,gen,mods+motifmods,proof_modules=proof_modules)
     maker.write()
+    assert maker.seen==set(proof_modules)
     cover='''import Raw56LE0LAAll
 import Raw56LE0LALate
 set_option maxRecDepth 100000
@@ -182,6 +240,7 @@ end BB6.Agent4Raw56.LE0LA
                     ['Raw56LE0LAReplay',['Raw56LE0LAMacro']],['Raw56LE0LALate',['Raw56LE0LAReplay']],
                     ['Raw56LE0LAFull',['Raw56LE0LAAll','Raw56LE0LALate']]])
     manifest.write_text(json.dumps(records,indent=2)+'\n')
+    write_shard_plan(gen,records)
     print('MODULES',len(records),flush=True)
 
 if __name__=='__main__':
