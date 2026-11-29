@@ -1,0 +1,213 @@
+{
+  "status": "INCOMPLETE discovery only; recurrence expressions are hypotheses inferred from finite boundary traces, not proofs; fill eight? all ten counters and replay before adding to olf_subparents.json",
+  "spec": {
+    "move": "0LF",
+    "f0": "1RE",
+    "parent": "1RB---_1RC---_0RD---_1LD0RE_---0LF_1RE---",
+    "bound": 7014,
+    "root": [
+      8,
+      8
+    ],
+    "counts": {
+      "split": 1750,
+      "cycle": 31806,
+      "last": 7432,
+      "open": 1013
+    },
+    "openSha": "5a665b80493c12410c9cb4b2006b0b1c3f753847ff04dfc43469494ac2e5c8cb",
+    "treeSha": "bbe85db0432e7f90b9d3481384670e4b4221d035134bcd40c4397b9ee598da1c",
+    "far": 982,
+    "seeds": [
+      "000",
+      "00101",
+      "0010202",
+      "001023201",
+      "0010234025555",
+      "00102343444",
+      "001122333",
+      "00112343444",
+      "0012101",
+      "001230121",
+      "0012301455555",
+      "001230145635555",
+      "0012323454555",
+      "001234156666666",
+      "0012344514401",
+      "0012345677783777745",
+      "001234567888889238888",
+      "10101",
+      "1010202",
+      "1012121",
+      "101213333",
+      "10121342144",
+      "10121343333",
+      "10121344444",
+      "101230123",
+      "10123414444",
+      "1012345555155"
+    ],
+    "recipes": [],
+    "counters": {},
+    "late": {},
+    "ngrams": {
+      "8": [
+        "1RB0LB1RC1LA0RD1RE1LD0RE0LA0LF1RE---",
+        6,
+        1920
+      ],
+      "65": [
+        "1RB1LB1RC0LE0RD0RA1LD0RE0LA0LF1RE---",
+        5,
+        63
+      ],
+      "68": [
+        "1RB1LB1RC0LE0RD1LB1LD0RE0LA0LF1RE---",
+        3,
+        58
+      ],
+      "70": [
+        "1RB1LB1RC0LE0RD1RD1LD0RE0LA0LF1RE---",
+        4,
+        128
+      ],
+      "71": [
+        "1RB1LB1RC0LE0RD1RE1LD0RE0LA0LF1RE---",
+        3,
+        66
+      ],
+      "72": [
+        "1RB1LB1RC0LF0RD0RC1LD0RE0LA0LF1RE---",
+        7,
+        1130
+      ],
+      "115": [
+        "1RB1LE1RC---0RD0RF1LD0RE0LA0LF1RE0RA",
+        4,
+        46
+      ],
+      "123": [
+        "1RB1LE1RC---0RD1RB1LD0RE0LA0LF1RE1LD",
+        3,
+        111
+      ],
+      "137": [
+        "1RB1LF1RC---0RD0RC1LD0RE0LA0LF1RE0LB",
+        5,
+        371
+      ],
+      "140": [
+        "1RB1LF1RC---0RD0RA1LD0RE0LA0LF1RE0LE",
+        5,
+        63
+      ],
+      "141": [
+        "1RB1LF1RC---0RD0RB1LD0RE0LA0LF1RE0LE",
+        7,
+        382
+      ],
+      "151": [
+        "1RB1LF1RC---0RD0RB1LD0RE0LA0LF1RE0RD",
+        4,
+        81
+      ],
+      "245": [
+        "1RB---1RC0RA0RD0RC1LD0RE0LE0LF1RE1LA",
+        4,
+        172
+      ],
+      "379": [
+        "1RB0LE1RC0RB0RD0RA1LD0RE1LA0LF1RE---",
+        5,
+        149
+      ],
+      "509": [
+        "1RB0LE1RC0LA0RD0RA1LD0RE1LB0LF1RE---",
+        5,
+        94
+      ],
+      "517": [
+        "1RB1LE1RC0LA0RD0RC1LD0RE1LB0LF1RE---",
+        7,
+        1879
+      ],
+      "741": [
+        "1RB1LB1RC---0RD0RC1LD0RE1LF0LF1RE0LA",
+        6,
+        809
+      ],
+      "905": [
+        "1RB1LF1RC---0RD0RE1LD0RE1RA0LF1RE0LA",
+        7,
+        84
+      ],
+      "907": [
+        "1RB1LF1RC1LE0RD---1LD0RE1RA0LF1RE0LB",
+        7,
+        400
+      ],
+      "924": [
+        "1RB1LE1RC1LA0RD---1LD0RE1RB0LF1RE0LA",
+        5,
+        59
+      ],
+      "983": [
+        "1RB1LE1RC0RA0RD---1LD0RE1RE0LF1RE1LA",
+        4,
+        63
+      ]
+    }
+  },
+  "residuals": [
+    [
+      66,
+      "1RB1LB1RC0LE0RD0RC1LD0RE0LA0LF1RE---",
+      "A [] (001)^(n+1)01(1)^n; 12 entry, 10n+22"
+    ],
+    [
+      103,
+      "1RB1LE1RC---0RD0LE1LD0RE0LA0LF1RE0RA",
+      "A [] (01)^(2n+3); 15 entry, 16n+36"
+    ],
+    [
+      106,
+      "1RB1LE1RC0RC0RD0RA1LD0RE0LA0LF1RE---",
+      "A [] (01)^(2n+3); 15 entry, 16n+31"
+    ],
+    [
+      108,
+      "1RB1LE1RC---0RD0RC1LD0RE0LA0LF1RE---",
+      "A [] (01)^(2n+3)1^n; 15 entry, 14n+29"
+    ],
+    [
+      149,
+      "1RB1LF1RC---0RD1RB1LD0RE0LA0LF1RE0LE",
+      "Variable right digit counter, sample 00101→0010000101→001001010101"
+    ],
+    [
+      380,
+      "1RB0LE1RC0RB0RD0RC1LD0RE1LA0LF1RE---",
+      "A [] alternating left section and growing terminal ones; nonlinear, needs further analysis"
+    ],
+    [
+      381,
+      "1RB0LE1RC0RC0RD1RC1LD0RE1LA0LF1RE---",
+      "A [] (10)^(n+2)11; 15 entry, 14n+28"
+    ],
+    [
+      466,
+      "1RB1LE1RC1RF0RD---1LD0RE1LA0LF1RE0RB",
+      "A [] 1^(6n+6); 15 entry, 12n+27"
+    ],
+    [
+      610,
+      "1RB0RC1RC1LE0RD0RA1LD0RE1LB0LF1RE---",
+      "No later A [] boundary in first 100000"
+    ],
+    [
+      787,
+      "1RB0LE1RC1RB0RD---1LD0RE1LF0LF1RE1LA",
+      "A [] (100)^(2n+1)111; 15 entry, 24n+33"
+    ]
+  ]
+}
