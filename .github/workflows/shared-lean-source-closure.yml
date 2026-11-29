@@ -148,6 +148,54 @@ jobs:
           run-id: 46154682785
           name: raw36-direct01-original-cover450
           path: /tmp/d112-deps
+      - name: Download accepted Raw36 D102 closure for live-five parent join
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46135318026
+          name: raw36-d1-02-proof-split16
+          path: /tmp/d112-d102
+      - name: Download accepted Raw36 D114 closure for live-five parent join
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46136452862
+          name: raw36-d1-14-proof-recovery
+          path: /tmp/d112-d114
+      - name: Download accepted Raw36 B101 closure for live-five parent join
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46095057554
+          name: raw36-b1-1-proof
+          path: /tmp/d112-b101
+      - name: Download accepted Raw36 B104 closure for live-five parent join
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46097780398
+          name: raw36-b1-4-proof
+          path: /tmp/d112-b104
+      - name: Download accepted Raw36 B116 closure for live-five parent join
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46121176787
+          name: raw36-b1-16-resumed-proof
+          path: /tmp/d112-b116
+      - name: Download accepted Raw36 B122 closure for live-five parent join
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46112385989
+          name: raw36-b1-22-proof
+          path: /tmp/d112-b122
       - name: Download exact D112 canonical census
         if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         uses: actions/download-artifact@v4
@@ -1043,36 +1091,72 @@ jobs:
             --label raw36-d101-precompiled-dependencies \
             --jobs 4
           test -s /tmp/d112-deps/precompiled-manifest.json
-      - name: Merge D112 children with accepted Raw36 D101 dependency closure
-        if: ${{ inputs.preparation_profile == 'raw36-d112-join' }}
+      - name: Merge D112 children with accepted Raw36 live-five dependencies
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
         run: |
           set -euo pipefail
-          mkdir -p /tmp/d112-precompiled/children /tmp/d112-precompiled/d101
+          mkdir -p /tmp/d112-precompiled/children
           cp /tmp/d112-merged/manifest.json /tmp/d112-precompiled/children/manifest.json
           mkdir -p /tmp/d112-precompiled/children/compiled
           cp -a /tmp/d112-merged/compiled/. /tmp/d112-precompiled/children/compiled/
           python3 - <<'PY'
           import json, pathlib, shutil
-          source = pathlib.Path('/tmp/d112-deps')
-          data = json.loads((source / 'precompiled-manifest.json').read_text())
-          destination = pathlib.Path('/tmp/d112-precompiled/d101')
-          (destination / 'manifest.json').write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
-          copied = 0
-          for entry in data.get('modules', []):
-              relative = pathlib.Path(entry['olean_path'])
-              src = source / relative
-              if not src.is_file():
-                  raise SystemExit(f"missing accepted D101 object: {src}")
-              dst = destination / relative
-              dst.parent.mkdir(parents=True, exist_ok=True)
-              shutil.copy2(src, dst)
-              copied += 1
-          print(f"Prepared {copied} accepted D101 objects for the D112 parent join")
+          artifacts = {
+              "d101": pathlib.Path("/tmp/d112-deps"),
+              "d102": pathlib.Path("/tmp/d112-d102"),
+              "d114": pathlib.Path("/tmp/d112-d114"),
+              "b101": pathlib.Path("/tmp/d112-b101"),
+              "b104": pathlib.Path("/tmp/d112-b104"),
+              "b116": pathlib.Path("/tmp/d112-b116"),
+              "b122": pathlib.Path("/tmp/d112-b122"),
+          }
+          base = pathlib.Path("/tmp/d112-precompiled")
+          for name, root in artifacts.items():
+              manifests = list(root.rglob("manifest.json"))
+              if len(manifests) != 1:
+                  raise SystemExit(f"{name}: expected one manifest.json, found {manifests}")
+              manifest_path = manifests[0]
+              data = json.loads(manifest_path.read_text())
+              source = manifest_path.parent / "compiled"
+              if not source.is_dir():
+                  source = manifest_path.parent
+              destination = base / name
+              compiled = destination / "compiled"
+              compiled.mkdir(parents=True, exist_ok=True)
+              (destination / "manifest.json").write_text(manifest_path.read_text())
+              copied = 0
+              for entry in data.get("modules", []):
+                  relative = pathlib.Path(entry["olean_path"])
+                  if relative.is_absolute() or ".." in relative.parts:
+                      raise SystemExit(f"{name}: unsafe olean path {relative}")
+                  src = source / relative
+                  if not src.is_file():
+                      raise SystemExit(f"{name}: missing accepted object {src}")
+                  dst = compiled / relative
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+                  copied += 1
+              print(f"{name}: copied {copied} dependency-closed objects")
           PY
           python tools/merge_lean_closure_manifests.py /tmp/d112-precompiled \
             --output-dir /tmp/d112-combined/compiled \
             --manifest /tmp/d112-combined/manifest.json \
-            --expected-manifests 2
+            --expected-manifests 8
+          python3 - <<'PY'
+          import json
+          data = json.load(open("/tmp/d112-combined/manifest.json"))
+          modules = {entry["module"] for entry in data.get("modules", [])}
+          required = {"Raw36D101", "Raw36D102", "Raw36D114", "Raw36B101",
+                      "Raw36B104", "Raw36B116", "Raw36B122"}
+          missing = sorted(required - modules)
+          if missing:
+              raise SystemExit(f"live-five dependency closure is missing: {missing}")
+          children = {f"Raw36D112Kid{i:02d}" for i in (0,1,4,7,8,9,10,12,13,14,16,19,20,22)}
+          missing_children = sorted(children - modules)
+          if missing_children:
+              raise SystemExit(f"D112 child closure is missing: {missing_children}")
+          print(f"Combined live-five closure has {len(modules)} modules")
+          PY
           test -s /tmp/d112-combined/manifest.json
       - name: Recover exact dependency-closed D112 timeout objects
         if: ${{ inputs.preparation_profile == 'raw36-d112-child' && (endsWith(inputs.root, '/Raw36D112Kid04.lean') || endsWith(inputs.root, '/Raw36D112Kid16.lean')) }}
@@ -1229,8 +1313,19 @@ jobs:
             fi
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
             if [[ "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
-              precompiled+=(--precompiled-manifest /tmp/d112-combined/manifest.json --precompiled-dir /tmp/d112-combined/compiled)
+              if [[ "$ROOT" == "im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean" ]]; then
+                precompiled+=(--precompiled-manifest /tmp/d112-combined/manifest.json --precompiled-dir /tmp/d112-combined/compiled)
                 provenance+=(--provenance-input /tmp/d112-combined/manifest.json)
+                overrides+=(--source-root /tmp/d112-d102)
+                overrides+=(--source-root /tmp/d112-d114)
+                overrides+=(--source-root /tmp/d112-b101)
+                overrides+=(--source-root /tmp/d112-b104)
+                overrides+=(--source-root /tmp/d112-b116)
+                overrides+=(--source-root /tmp/d112-b122)
+              else
+                precompiled+=(--precompiled-manifest /tmp/d112-merged/manifest.json --precompiled-dir /tmp/d112-merged/compiled)
+                provenance+=(--provenance-input /tmp/d112-merged/manifest.json)
+              fi
             else
               if [[ -s /tmp/d112-recovery/manifest.json ]]; then
                 precompiled+=(--precompiled-manifest /tmp/d112-recovery/manifest.json --precompiled-dir /tmp/d112-recovery/compiled)
