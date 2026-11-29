@@ -358,5 +358,21 @@
       "Raw36D122VariableRecords",
       "BB6.Agent29D122VariableRecords.V23"
     ]
+  ],
+  [
+    "1RB---_1RC0RF_0RD0RA_0LD1RE_1LF1LB_1LB0LF",
+    [
+      "h",
+      "Raw36D122GapCounterPair",
+      "BB6.Agent29D122GapCounterPair.LB"
+    ]
+  ],
+  [
+    "1RB---_1RC0RF_0RD0RA_0LD1RE_1LF1RF_1LB0LF",
+    [
+      "h",
+      "Raw36D122GapCounterPair",
+      "BB6.Agent29D122GapCounterPair.RF"
+    ]
   ]
 ]
