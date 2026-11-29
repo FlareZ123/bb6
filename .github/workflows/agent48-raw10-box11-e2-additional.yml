@@ -5,13 +5,14 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut]
+        options: [e2, e4b16, e4b13, e4b15, e4b17, e4, e2cut, e4cut]
         default: e2
 permissions:
   contents: read
   actions: read
 jobs:
   branch:
+    if: ${{ inputs.target != 'e4cut' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -39,5 +40,28 @@ jobs:
         with:
           name: ${{ inputs.target == 'e2cut' && 'box11-e2-hosted-cut-checked' || format('box11-e{0}-b{1}-checked', env.E, matrix.b) }}
           path: /tmp/box11-e2-output/
+          retention-days: 90
+          if-no-files-found: error
+
+  e4cut:
+    if: ${{ inputs.target == 'e4cut' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Assemble and source-audit the E0=4 parent cut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent48-raw10-box11/ci-e4-cut.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-hosted-cut-checked
+          path: /tmp/box11-e4-output/
           retention-days: 90
           if-no-files-found: error
