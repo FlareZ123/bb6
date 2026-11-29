@@ -88,10 +88,17 @@ theorem no_second_digit_wide_band_parent
   have hval2 : 2*a = 9^r+5 := by
     dsimp [a]
     exact valuationA_double r
-  have h3n : 3*n = 9^r := by
+  have hpow9 :9^r=3^(2*r) := by
+    calc
+      9^r=(3^2)^r := by norm_num
+      _=3^(2*r) := by rw [Nat.pow_mul]
+  have h3n :3*n=9^r := by
     dsimp [n]
-    rw [show 2*r=(2*r-1)+1 by omega, Nat.pow_succ]
-    ring
+    calc
+      3*3^(2*r-1)=3^(2*r-1)*3 := Nat.mul_comm _ _
+      _=3^((2*r-1)+1) := by rw [← Nat.pow_succ]
+      _=3^(2*r) := by congr 1; omega
+      _=9^r := hpow9.symm
   have h2a3n : 2*a=3*n+5 := by nlinarith [hval2,h3n]
   have h9sq : 64*r*r ≤ 9^r :=
     nine_pow_ge_sixtyfour_sq r hr3
@@ -234,9 +241,11 @@ theorem no_second_digit_wide_band_parent
     have hsum : (L+1)+(2*r-(L+1))=2*r := by omega
     have h := geomSum_add u (L+1) (2*r-(L+1))
     simpa [hsum] using h
-  have hMfactor : M=u*2^(m-s) := by
+  have hMfactor :M=u*2^(m-s) := by
     dsimp [M,u]
-    rw [show m=s+(m-s) by omega,Nat.pow_add]
+    calc
+      2^m=2^(s+(m-s)) := by congr 1; omega
+      _=2^s*2^(m-s) := by rw [Nat.pow_add]
 
   have hSpos :0<S := by
     dsimp [S]
@@ -244,10 +253,11 @@ theorem no_second_digit_wide_band_parent
   have hSlt : S < 2*u^(2*r-1) := by
     have h := geomSum_weighted_lt r u 1 hr1 hu2 hu3
     simpa [S] using h
-  have hSltPow : S < u^(2*r) := by
-    have hpow : u^(2*r)=u^(2*r-1)*u := by
-      rw [show 2*r=(2*r-1)+1 by omega,Nat.pow_succ]
-      ring
+  have hSltPow :S<u^(2*r) := by
+    have hpow :u^(2*r)=u^(2*r-1)*u := by
+      calc
+        u^(2*r)=u^((2*r-1)+1) := by congr 1; omega
+        _=u^(2*r-1)*u := by rw [Nat.pow_succ]
     have hmul :2*u^(2*r-1)≤u^(2*r-1)*u := by
       calc
         2*u^(2*r-1)=u^(2*r-1)*2 := by ring
@@ -274,11 +284,13 @@ theorem no_second_digit_wide_band_parent
   have hZeq : Z+3*n*S=C*U :=
     Nat.sub_add_cancel (Nat.le_of_lt hZpos)
 
-  have hDodd : Odd D := by
+  have hDodd :Odd D := by
     refine ⟨2^(a+s-1)+1, ?_⟩
     dsimp [D]
-    rw [show a+s=(a+s-1)+1 by omega,Nat.pow_succ]
-    ring
+    calc
+      2^(a+s)+3=2^((a+s-1)+1)+3 := by congr 1; omega
+      _=2^(a+s-1)*2+3 := by rw [Nat.pow_succ]
+      _=2*(2^(a+s-1)+1)+1 := by ring
   have hDcop16 : D.Coprime 16 := by
     have h := Nat.coprime_two_right.mpr hDodd
     have h' := Nat.Coprime.pow_right 4 h
@@ -290,8 +302,10 @@ theorem no_second_digit_wide_band_parent
     simpa [a,A] using hy
   have hDdef :D=2^(a+s)+3 := rfl
   have hpowStep :2^(a+s)=2*2^(a+s-1) := by
-    rw [show a+s=(a+s-1)+1 by omega,Nat.pow_succ]
-    ring
+    calc
+      2^(a+s)=2^((a+s-1)+1) := by congr 1; omega
+      _=2^(a+s-1)*2 := by rw [Nat.pow_succ]
+      _=2*2^(a+s-1) := by ring
   have hq' :
       y=(2^(a+s)+3)*q+3*2^(a+s-1)+a+s+2 := by
     simpa [D] using hq
@@ -315,9 +329,8 @@ theorem no_second_digit_wide_band_parent
     omega
   have hcert := cert_identity A u r hA8 hu2
   have h3pow :3^(2*r)=3*n := by
-    dsimp [n]
-    rw [show 2*r=(2*r-1)+1 by omega,Nat.pow_succ]
-    ring
+    rw [h3n]
+    exact hpow9.symm
   have hcertEq :
       u^(2*r)*A*P A r=3*n*S+D*certC A u r := by
     calc
@@ -469,7 +482,9 @@ theorem no_second_digit_wide_band_parent
   · have hEm :s≤E-m := by omega
     have hUfactor' :qU=u*2^(E-m-s) := by
       dsimp [qU,u]
-      rw [show E-m=s+(E-m-s) by omega,Nat.pow_add]
+      calc
+        2^(E-m)=2^(s+(E-m-s)) := by congr 1; omega
+        _=2^s*2^(E-m-s) := by rw [Nat.pow_add]
     have hNpos :1≤2*r-(L+1) := by omega
     have hRfactor :R=1+u*geomSum u L := by
       dsimp [R]
@@ -514,11 +529,15 @@ theorem no_second_digit_wide_band_parent
         _ =2^(d+s-c) := by rw [← Nat.pow_add]; ring
         _ ≤2^(s-3) := pow_two_mono (d+s-c) (s-3) (by omega)
     have hpow1 :2^s=32*2^(s-5) := by
-      rw [show s=(s-5)+5 by omega,Nat.pow_add]
-      norm_num
+      calc
+        2^s=2^((s-5)+5) := by congr 1; omega
+        _=2^(s-5)*2^5 := by rw [Nat.pow_add]
+        _=32*2^(s-5) := by norm_num; ring
     have hpow2 :2^(s-3)=4*2^(s-5) := by
-      rw [show s-3=(s-5)+2 by omega,Nat.pow_add]
-      norm_num
+      calc
+        2^(s-3)=2^((s-5)+2) := by congr 1; omega
+        _=2^(s-5)*2^2 := by rw [Nat.pow_add]
+        _=4*2^(s-5) := by norm_num; ring
     have hAmodlt :3*k+3*n*2^(s-c)<u := by
       dsimp [u]
       nlinarith [hklt,hoddSmall,hpow1,hpow2]
