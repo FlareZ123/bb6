@@ -13,7 +13,7 @@ of the pinned original high-level Space Needle transition. Thus this is a
 source-level theorem, not merely a synthetic parent calculation. -/
 theorem no_original_source_second_digit_wide_band_parent
     (r s e q : Nat)
-    (hr : r=50 ∨ 160≤r)
+    (hr : 50≤r)
     (hlo : valuationA r ≤ (2*r-1)*s)
     (hhi : (2*r-3)*s + 2*cancellation_threshold r + 16 ≤
       2*valuationA r)
