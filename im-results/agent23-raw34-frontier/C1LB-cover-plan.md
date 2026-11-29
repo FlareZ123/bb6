@@ -1,3 +1,16 @@
+## 2026-11-29 12:40 UTC — superseding child status (Agent23)
+
+C1LB parent bound target is now **2000**; codes 6 and 18 need more than 431 due to late first queries yielding finite halting completions (e.g. 631, 556, 1852 transitions). Other child bound targets remain 431 (existing code20 278). Root assembly now lifts the smaller Covers to 2000; root remains unaccepted until all seven child closures compile.
+
+* Code8 (0RA): full source CI **success** [46261059212](https://github.com/FlareZ123/bb6/actions/runs/46261059212), bound431. Code2,12,24: all full child Covers locally recompiled with Lean 4.36.0-rc2 after correcting pump tuple serialization, axioms only propext, Classical.choice, Quot.sound. Fresh source CI 46261066674, 46261063267, 46261070322 pending at checkpoint. Do not confuse local successful repair with a CI receipt.
+* Code14: 50 ordinary growth witnesses plus four exact nested binary-counter tables (two base proofs and E/F swaps); full source CI 46261744962 pending.
+* Code6 cap100, code18 cap300: late-query refinement plus new nested proofs integrated. CI 46263213227 and 46263217960 dispatches capture diagnostics; latter predates final LeftDefect integration, so its frontier may include a now-proven row. No full child theorem yet.
+* Remaining known hard original rows: code6 [21,0,22,6,11,15,16,23,14,7,25,11], [21,0,22,6,11,15,16,23,2,19,23,19]; code18 [21,3,22,18,11,15,16,23,7,8,0,14]. Two refined two-hole code6 subtrees may introduce additional capped leaves; inspect new unresolved artifacts. Do not treat this list as exhaustive after refinement.
+* Symbolic witness bank c1lb-growth-auto-bank.json.gz.b64 (175 candidate entries; raw decompressed SHA256 a8e7db47d7aa2d094ac95c0c6b7f9a398336747adc24939b9b87fd44381434a4). Generator validates all via Lean; fixed sweep tuple order [side,lp,rp,I,O,L,R,k] in fbe06e1... (see history). Earlier failed workflows with malformed serialization are superseded by local repairs and fresh runs. 
+* Nested theorems: Agent23C1LBNested.lean and NestedA.lean (three machines, three E/F conjugates); Binary.lean (two machines and two E/F conjugates); Binary2.lean (four more variants, arbitrary frames); Defect.lean (two unary defect doubling variants); LeftDefect.lean (quadrupling recurrence, k→4k+10). All twelve base nonhalting proofs individually checked locally, no sorryAx. Exact table matches in Agent23C1LBExtra.lean; latest combined Extra extension still requires source CI. 
+* Binary increment: four-cell 1111/1110 little-endian counter, arbitrary suffix; exact drain T(n+1)=2T(n)+8n+12 for the first variants. Unary defect recurrence decreases first run, increases second by two or four, with outer regeneration and induction; no finite trace extrapolation used.
+* New CI jobs are queued because of runner contention; preserve artifacts and use exact diagnostic JSON. No global Canonical37 decrement claimed. 
+
 # Raw34 D1=1RD, C1=1LB: complete six-hole Cover plan
 
 Status: **in progress; not a theorem yet**. This is the six-hole parent
