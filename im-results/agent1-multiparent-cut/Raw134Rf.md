@@ -53,3 +53,8 @@ The other 17 F0 children are unconditional Covers. All seven remaining first-lev
 ## Next research action
 
 Continue to depth 4 on the seven left-moving branches, prioritizing F0=1LF by weighted mass. Do not rerun the first-level F0 cut or treat the parent as closed. The parent theorem remains conditional on covering these 1,800 residual cylinders.
+
+
+## Depth-4 continuation status
+
+Agent1's first depth-4 continuation attempt, [run 46228629538](https://github.com/FlareZ123/bb6/actions/runs/46228629538), explored the seven left-moving F0 branches at scanner limit 1000 but failed only when elaborating the generated root: `Raw134Rf.lean:75:55` hit Lean's maximum recursion depth. The child Cover theorems themselves had standard-axiom profiles; `frontier_count` acquired `sorryAx` only because the root command failed. The shared `emit.py` now inserts `set_option maxRecDepth 100000` and `set_option maxHeartbeats 0` into every generated root. Agent1 has been notified to retry; do not dispatch a duplicate Raw134RF depth-4 run.
