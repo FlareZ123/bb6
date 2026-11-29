@@ -58,6 +58,27 @@
       "Raw44Scan679",
       "BB6Coverage.Agent16.Raw44Scan679.table",
       "BB6Coverage.Agent16.Raw44Scan679.never"
+    ],
+    [
+      678,
+      "1RB0LE_1RC0LB_0RD1RE_1LD1LB_0RF1RC_1RA---",
+      "Raw44ScannerFamily",
+      "(BB6Coverage.Agent35.Raw44ScannerFamily.table BB6Coverage.Agent35.Raw44ScannerFamily.Kind.m678)",
+      "(BB6Coverage.Agent35.Raw44ScannerFamily.never BB6Coverage.Agent35.Raw44ScannerFamily.Kind.m678)"
+    ],
+    [
+      680,
+      "1RB1LC_1RC0LB_0RD1RE_1LD1LB_0RF1RC_1RA---",
+      "Raw44ScannerFamily",
+      "(BB6Coverage.Agent35.Raw44ScannerFamily.table BB6Coverage.Agent35.Raw44ScannerFamily.Kind.m680)",
+      "(BB6Coverage.Agent35.Raw44ScannerFamily.never BB6Coverage.Agent35.Raw44ScannerFamily.Kind.m680)"
+    ],
+    [
+      683,
+      "1RB1RC_1RC0LB_0RD1RE_1LD1LB_0RF1RC_1RA---",
+      "Raw44ScannerFamily",
+      "(BB6Coverage.Agent35.Raw44ScannerFamily.table BB6Coverage.Agent35.Raw44ScannerFamily.Kind.m683)",
+      "(BB6Coverage.Agent35.Raw44ScannerFamily.never BB6Coverage.Agent35.Raw44ScannerFamily.Kind.m683)"
     ]
   ],
   "source_audits": [
@@ -90,6 +111,21 @@
         679
       ],
       "source_blob": "a7e72e95eb3f33903772b9ed378d6bcc4a23740b"
+    },
+    {
+      "ids": [
+        678,
+        680,
+        683
+      ],
+      "local_lean": "4.36.0-rc2",
+      "source_blob": "7305317c27f8fccbe26e4168f3e9c0afcde274ad",
+      "source_commit": "899462192303fdfacf3d5c43e80697203ac2852a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ],
   "source_export_run": 46304520324
