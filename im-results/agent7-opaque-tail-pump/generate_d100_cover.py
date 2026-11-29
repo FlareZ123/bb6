@@ -122,17 +122,26 @@ def write(out, module, imports, body):
     (out/(module+".lean")).write_text(
         "".join(f"import {m}\n" for m in sorted(set(imports))) + HEAD + "\n".join(body) + END)
 
-def generate_cover(got, evidence, out, target="all", small=280, shard=3000):
+def generate_cover(got, evidence, out, target="all", small=280, shard=3000, index=0, bound=B):
+    stem = f"Raw36D1{index:02d}Semantic"
+    ns = f"BB6.Agent7Raw36D1{index:02d}"
+    assert norm(got["parent"]) == "1RB---1RC---0RD---0LD"+MOVES[index]+"------------"
+    assert got["stats"]["score"] <= bound
+    def write_module_source(out, module, imports, body):
+        header = HEAD.replace(NS, ns)
+        footer = END.replace(NS, ns)
+        (out/(module+".lean")).write_text("".join(f"import {m}\n" for m in sorted(set(imports))) + header + "\n".join(body) + footer)
     out.mkdir(parents=True, exist_ok=True)
     P = parse(got["parent"])
     cut = got["cut"]
     tag, n, s, kids = got["tree"]
     assert tag == "split" and len(kids) == 24 and P[s] == "---" and s//2 < cut
     indices = [i for i in range(24) if i%6 <= cut]
-    targets = indices if target == "all" else [int(target)]
-    assert set(targets) <= set(indices)
     allkeys = set().union(*(subtree_keys(kids[i]) for i in indices))
-    assert allkeys == evidence.keys()
+    assert evidence.keys() <= allkeys
+    complete = [i for i in indices if subtree_keys(kids[i]) <= evidence.keys()]
+    targets = indices if target == "all" else complete if target == "covered" else [int(target)]
+    assert set(targets) <= set(complete), (targets, complete)
     wanted = set().union(*(subtree_keys(kids[i]) for i in targets))
 
     # Only produce original sources needed by the selected child(s). Each
@@ -155,20 +164,20 @@ def generate_cover(got, evidence, out, target="all", small=280, shard=3000):
         v = ev[k]
         if v[0] == "pumping":
             ident = hashlib.sha256(k.encode()).hexdigest()[:12]
-            module = "Raw36D100P"+ident
-            ns = "BB6.Agent7D100P"+ident
-            pump_build(v[1], out/(module+".lean"), ns)
-            ev[k] = ("h", module, ns)
+            module = stem+"P"+ident
+            pump_ns = ns+"P"+ident
+            pump_build(v[1], out/(module+".lean"), pump_ns)
+            ev[k] = ("h", module, pump_ns)
     for i in targets:
         rr = [(k, ev[k]) for k in sorted(subtree_keys(kids[i]))
-              if ev[k][0] not in ("h", "b", "f")]
-        prefix = STEM+f"C{i:02d}"
-        ext.update(generate(rr, out, prefix, NS+f".C{i:02d}Automata"))
+              if ev[k][0] not in ("h", "b", "f", "l", "c")]
+        prefix = stem+f"C{i:02d}"
+        ext.update(generate(rr, out, prefix, ns+f".C{i:02d}Automata"))
     base = f"""abbrev rootTable : PartialMachine :=
-  refine BB6.Agent29Raw36.parent (3,true) (some {move(MOVES[0])})
+  refine BB6.Agent29Raw36.parent (3,true) (some {move(MOVES[index])})
 abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv)
 """
-    write(out, STEM+"Base", ["D100WeightedSplit"], [base])
+    write_module_source(out, stem+"Base", ["D100WeightedSplit"], [base])
     used = set()
     metrics = {}
 
@@ -196,10 +205,14 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
             v = ev[k]
             if v[0] == "f":
                 return farterm(p, v[1])
+            if v[0] == "l":
+                return f".last {v[1]} {slot(v[2])}"
+            if v[0] == "c":
+                return f".cycle {v[1]} {v[2]} {str(v[3]).lower()} ({v[4]})"
             assert v[0] != "b"
-            module, ns = v[1:] if v[0] == "h" else ext[k]
+            module, proof_ns = v[1:] if v[0] == "h" else ext[k]
             imports.add(module)
-            return f".proven {ns}.table {ns}.never"
+            return f".proven {proof_ns}.table {proof_ns}.never"
         assert tag == "split"
         n, s, kids = x
         assert len(kids) == 24 and p[s] == "---" and s//2 < c
@@ -213,14 +226,14 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
         return f".split {n} {slot(s)} (byMove [\n"+",\n".join(terms)+"])"
 
     for i in targets:
-        prefix = STEM+f"C{i:02d}"
+        prefix = stem+f"C{i:02d}"
         counter = 0
         mods = []
 
         def emit(p,c,t,pexpr,name,body,imports):
             nonlocal counter
             size, contains_bound = measure(t)
-            signature = f"theorem {name} : ∀ m, compatible {pexpr} m → WeightedBound {B} m :="
+            signature = f"theorem {name} : ∀ m, compatible {pexpr} m → WeightedBound {bound} m :="
             if t[0] == "open" and contains_bound:
                 k = raw(p)
                 assert parse(t[1]) == p and k not in used
@@ -228,12 +241,12 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
                 _, module, q, proof, C = ev[k]
                 imports.add(module)
                 body += [signature,
-                         f"  externalBound {B} {C} {pexpr} {q} (by decide) (by rfl) {proof}"]
+                         f"  externalBound {bound} {C} {pexpr} {q} (by decide) (by rfl) {proof}"]
                 return
             if size <= small and not contains_bound:
                 term = render(p,c,t,imports)
                 body += [f"def {name}Audit : Audit := {term}", signature,
-                         f"  chunkBound {B} {pexpr} {c} {name}Audit",
+                         f"  chunkBound {bound} {pexpr} {c} {name}Audit",
                          "    (by decide) (by rfl) (by rfl) (by rfl) (by rfl)"]
                 return
             assert t[0] == "split", (t[0], size, contains_bound)
@@ -254,17 +267,17 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
                 else:
                     emit(refine(p,s,mv),max(c,j%6+1),k,pc,cn,body,imports)
                 proofs.append(f"(by exact {cn})")
-            body += [signature, f"  splitBound24 {B} {pexpr} {c} {n} {slot(s)}",
+            body += [signature, f"  splitBound24 {bound} {pexpr} {c} {n} {slot(s)}",
                      "    (by decide) (by rfl) (by rfl) (by rfl)",
                      *("    "+pr for pr in proofs)]
 
         def write_module(p,c,t,pexpr,name,root=False):
-            body, imports = [], {STEM+"Base"}
+            body, imports = [], {stem+"Base"}
             emit(p,c,t,pexpr,name,body,imports)
-            module = STEM+f"Kid{i:02d}" if root else prefix+"_"+name
+            module = stem+f"Kid{i:02d}" if root else prefix+"_"+name
             if root:
                 body += [f"#print axioms {name}"]
-            write(out,module,imports,body)
+            write_module_source(out,module,imports,body)
             mods.append(module)
             return module
 
@@ -275,22 +288,23 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
               "modules",len(mods),flush=True)
 
     assert used == wanted, (wanted-used,used-wanted)
-    root_module = STEM+"Cover"
+    root_module = stem+"Cover"
     if target == "all":
         proofs = [f"(by exact kid{i:02d}_bound)" if i in indices else "(by decide)"
                   for i in range(24)]
-        body = [f"theorem bound : ∀ m, compatible rootTable m → WeightedBound {B} m :=",
-                f"  splitBound24 {B} rootTable {cut} {n} {slot(s)}",
+        body = [f"theorem bound : ∀ m, compatible rootTable m → WeightedBound {bound} m :=",
+                f"  splitBound24 {bound} rootTable {cut} {n} {slot(s)}",
                 "    (by decide) (by rfl) (by rfl) (by rfl)",
                 *("    "+pr for pr in proofs),
-                f"theorem cover : Cover (WeightedBound {B}) rootTable := Cover.leaf rootTable bound",
+                f"theorem cover : Cover (WeightedBound {bound}) rootTable := Cover.leaf rootTable bound",
                 "#print axioms cover"]
-        write(out,root_module,[STEM+f"Kid{i:02d}" for i in indices],body)
-    report = {"parent":PARENT,"bound":B,"census_digest":DIGEST,"target":target,
+        write_module_source(out,root_module,[stem+f"Kid{i:02d}" for i in indices],body)
+    report = {"parent":norm(got["parent"]),"bound":bound,"census_digest":hashlib.sha256("\n".join(sorted(allkeys)).encode()).hexdigest(),"target":target,
+              "complete_indices":complete,"missing_keys":len(allkeys-evidence.keys()),"generated_indices":targets,
               "indices":indices,"covered_keys":len(used),
               "child_open_counts":{str(i):len(subtree_keys(kids[i])) for i in indices},
               "source_files":len(list(out.glob("*.lean")))}
-    (out/"d100-generation.json").write_text(json.dumps(report,indent=2)+"\n")
+    (out/f"d1{index:02d}-generation.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report),flush=True)
 
 def main():
