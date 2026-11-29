@@ -9,8 +9,8 @@ import {gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 
 const out=resolve(process.argv[2]), far=resolve(process.argv[3]);
-const a=Number(process.argv[4]),cap=300,B=a===6?600:400;
-assert([4,6].includes(a));
+const a=Number(process.argv[4]),cap=300,B=a===4?400:600;
+assert([4,6,21].includes(a));
 mkdirSync(out,{recursive:true});
 const parent=[21,0,22,0,11,6,16,23,a,0,0,0];
 const {build,choice}=makeBuilder(cap);
@@ -18,7 +18,7 @@ const b=build(parent,200000);
 assert(b,'builder limit');assert(b.bound<B,'ordinary halt bound too large');
 const expected={13:[38001,660,147],23:[22076,274,207]};
 if(expected[a])assert.deepEqual([b.nodes.length,b.rows.length,b.bound],expected[a]);
-else assert.equal(b.rows.length,({4:64,6:105})[a]);
+else assert.equal(b.rows.length,({4:64,6:105,21:197})[a]);
 const key=p=>p.join(',');
 const pumpBytes=gunzipSync(Buffer.from(readFileSync(new URL('./c1zerole-pump-bank.json.gz.b64',import.meta.url),'utf8').trim(),'base64'));
 assert.equal(createHash('sha256').update(pumpBytes).digest('hex'),'679412e32c9a484bdec3f9bdaca4a5cc32584cab3ff7fa0fa65a916f130c3232');
@@ -35,6 +35,7 @@ growth.set(key([21,2,22,0,11,6,16,23,24,19,8,7]),['counter16937']);
 growth.set(key([21,0,22,7,11,6,16,23,5,3,13,20]),['growth3131']);
 growth.set(key([21,20,22,0,11,6,16,23,4,7,25,2]),['growth3045']);
 growth.set(key([21,22,22,0,11,6,16,23,4,19,25,20]),['growth3062']);
+growth.set(key([21,9,22,0,11,6,16,23,21,19,20,7]),['growth16457']);
 const certs=new Map();
 let pending=[];
 for(const [i,p] of b.rows.entries()){
@@ -81,6 +82,7 @@ import Agent23C1ZeroLECounter16937
 import Agent23C1ZeroLEGrowth3131
 import Agent23C1ZeroLEGrowth3045
 import Agent23C1ZeroLEGrowth3062
+import Agent23C1ZeroLEGrowth16457
 ${pre}
 namespace ${ns}
 inductive ExtraCert where
@@ -92,6 +94,7 @@ inductive ExtraCert where
   | growth3131
   | growth3045
   | growth3062
+  | growth16457
 def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
   | .base c => compactCheck B p c
   | .unary b => sameTable p (BB6.Agent23C1ZeroLE.UnaryPair.p b)
@@ -101,6 +104,7 @@ def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
   | .growth3131 => sameTable p BB6.Agent23C1ZeroLE.Growth3131.p
   | .growth3045 => sameTable p BB6.Agent23C1ZeroLE.Growth3045.p
   | .growth3062 => sameTable p BB6.Agent23C1ZeroLE.Growth3062.p
+  | .growth16457 => sameTable p BB6.Agent23C1ZeroLE.Growth16457.p
 theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     (h : extraCheck B p c = true) : Cover (WeightedBound B) p := by
   cases c with
@@ -133,6 +137,10 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     have he : p = BB6.Agent23C1ZeroLE.Growth3062.p := sameTable_sound _ _ h
     rw [he]
     exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Growth3062.never m hm))
+  | growth16457 =>
+    have he : p = BB6.Agent23C1ZeroLE.Growth16457.p := sameTable_sound _ _ h
+    rw [he]
+    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Growth16457.never m hm))
 #print axioms extraSound
 end ${ns}`);
 const bits=s=>"["+[...s].map(b=>b==="1"?"true":"false").join(",")+"]";
@@ -167,6 +175,7 @@ function emit([k,...a]){
   case 'growth3131':return '.leaf .growth3131';
   case 'growth3045':return '.leaf .growth3045';
   case 'growth3062':return '.leaf .growth3062';
+  case 'growth16457':return '.leaf .growth16457';
   case 'pump':return base(`.pump ${pump(a[0])}`);
   
   default:throw Error(k);
