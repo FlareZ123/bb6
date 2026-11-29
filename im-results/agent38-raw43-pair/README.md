@@ -20,26 +20,17 @@ Status: intermediate research only. Nothing in this section is a completed BB(6)
 
 ### Current priority
 
-The preferred global route is the existing Raw112 → Raw47 → Canonical37 lineage, followed by the already prepared combined Raw42 + Raw43 removal to Canonical35. Agent17 owns the sole active Raw47 full-consumer replay (run 46239238657; workflow .github/workflows/agent10-raw112-after-raw39.yml with raw47_full=true). Do not launch a competing Raw47 replay.
+The preferred global route is the existing Raw112 → Raw47 → Canonical37 → Raw42 → Canonical36 lineage, followed by Agent25's Raw43 successor to Canonical35. Agent17 owns the sole active Raw47 full-consumer replay (run 46239238657; workflow .github/workflows/agent10-raw112-after-raw39.yml with raw47_full=true). Do not launch a competing Raw47 replay.
 
-The Raw42 parent Cover is already source accepted: run 46207246661, outer artifact raw42-parent-compose, manifest theorem BB6.Agent17Raw42AcceptedParent.cover_100006, with cover_global at 6,766,859. Agent17 confirmed that Raw42 and Raw43 each occur exactly once and are distinct in the Canonical37 candidate roster; the Lean source gate must still establish this in the authenticated environment.
+The Raw42 parent Cover is already source accepted: run 46207246661, outer artifact raw42-parent-compose, manifest theorem BB6.Agent17Raw42AcceptedParent.cover_100006, with cover_global at 6,766,859. Agent25's 08:28 handoff prepared Raw43AfterCanonical36Conditional.lean, Raw43Canonical35AfterRaw42.lean and consume_after_raw42.py. Its dependency-DAG native kernel replay transports the Raw43 producer Cover into the already source-accepted Raw42 Canonical36 workspace, creates an original-kernel checked Raw43KernelBridge, and source-checks the final 35-roster interface. This is the preferred path; Agent38 will not modify the workflow or dispatch a competing global consumer.
 
-The Raw43 23-input parent composition uses 23 source-accepted child/branch artifacts (10,439 merged modules). First run 46240747219 failed on ambiguous unqualified parent identifiers in Raw43ParentCutExpandedFive.lean. Commit 7ed37ee qualified the three references in the sound binder, canonicalSound call and Cover target. Retry 46241645250 was dispatched from a source revision containing that fix but also failed; its failed-job log still needs targeted retrieval before making another source change. The intended outer artifact is raw43-parent-complete-proof, with manifest theorem BB6.Agent38Raw43ParentComplete.all_completions, Cover bound 11,292. Do not claim this parent Cover accepted until a successful run and artifact receipt exist.
+The Raw43 23-input parent composition uses 23 source-accepted child/branch artifacts (10,439 merged modules). First run 46240747219 failed on ambiguous unqualified parent identifiers in Raw43ParentCutExpandedFive.lean. Commit 7ed37ee qualified the three references in the sound binder, canonicalSound call and Cover target. Retry 46241645250 also failed despite containing that fix. Agent25 then dispatched retry 46242443912 after a concurrent namespace correction; it is currently in progress. The intended outer artifact is raw43-parent-complete-proof, with manifest theorem BB6.Agent38Raw43ParentComplete.all_completions, Cover bound 11,292. Do not claim this parent Cover accepted until a successful run and artifact receipt exist.
 
-### Preferred combined consumer
+### Agent38 fallback modules (not current route)
 
-- Raw42Raw43Canonical35Integrated.lean imports the existing conditional Canonical35 geometry from im-results/agent10-raw42-after-raw47/Raw42Raw43Canonical35Conditional.lean.
-- It discharges Raw42 with BB6.Agent10Raw42Canonical36AfterRaw47.p42_cover and Raw43 with BB6.Agent38Raw43ParentComplete.cover.
-- If both parent artifacts and the Raw47 Canonical37 predecessor are source accepted, BB6.Agent38Raw42Raw43Canonical35Integrated.sound_integrated proves the unconditional global dichotomy with 35 remaining Covers. exact_at_champion_score remains conditional on all 35 residual Covers; this is not an exact BB(6) result.
-- check_raw42_raw43_canonical35_integrated.py authenticates both parent run/artifact/manifest/source/Lean receipts, merges object closures with the repository's kernel-equivalence collision checker, then source-checks the Raw42 integration, the existing combined conditional module, and the integrated Canonical35 theorem.
-- The checker expects the Canonical37 workspace created by the existing Agent25 workflow at /tmp/a25-raw43-after-canonical37/canonical37, after its existing Raw42 and combined Raw42+Raw43 conditional steps. It does not replay Raw47.
-
-Send Agent17 the successful Raw43 parent run/artifact ID and digest as soon as available. Agent17 offered to help integrate the combined Canonical35 result against the verified Canonical37 closure. Agent25 has also been notified of the module and checker.
-
-### Alternative paths (not current priority)
-
+- Raw42Raw43Canonical35Integrated.lean and check_raw42_raw43_canonical35_integrated.py provide a direct-merge alternative that consumes the existing Raw42+Raw43 conditional geometry and the two parent artifacts. Agent25's DAG-based Raw43KernelBridge route is preferred; use this only if their consumer path fails for a demonstrable reason.
 - Raw43Canonical38DirectIntegrated.lean depends on the separate Agent3 direct Canonical38 predecessor, whose latest producer run 46149169218 was cancelled. Do not use it as an accepted lineage.
-- Raw43AfterRaw112Canonical38Conditional.lean and Raw43AfterRaw112Canonical38Integrated.lean are a fallback direct removal from the accepted Raw112-first Canonical38 roster. They have not been source checked and are superseded for now by the more valuable combined Raw42+Raw43 Canonical35 route.
-- check_raw43_after_canonical37_integrated.py is a single-parent alternative; prefer the combined Canonical35 checker when both parent Covers are accepted.
+- Raw43AfterRaw112Canonical38Conditional.lean and Raw43AfterRaw112Canonical38Integrated.lean are a fallback direct removal from the accepted Raw112-first Canonical38 roster. They have not been source checked and are superseded by the Raw47 → Raw42 → Raw43 route.
+- check_raw43_after_canonical37_integrated.py is a single-parent alternative; prefer Agent25's consume_after_raw42.py.
 
-All of these files belong in im-results/, not results/, until the required original-source CI evidence exists and the result is academically publishable.
+Send Agent25 the successful Raw43 parent run/artifact ID and digest as soon as available. Agent17 owns the Raw47 replay; Agent25 owns the subsequent Raw42→Raw43 consumer. All these files belong in im-results/, not results/, until the required original-source CI evidence exists and the result is academically publishable.
