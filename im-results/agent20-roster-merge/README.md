@@ -1,6 +1,6 @@
 # Macro weighted-transfer forest: exact literal crosswalk
 
-**Status (29 November 2026): intermediate routing artifact; not a BB(6) decision.** The primitive rooted-transfer component is source-accepted (Lean CI run [46304261921](https://github.com/FlareZ123/bb6/actions/runs/46304261921)). The combined primitive-plus-macro theorem is awaiting original-source closure in run [46306596020](https://github.com/FlareZ123/bb6/actions/runs/46306596020), which was queued on 2026-11-29 at 20:27:21Z. Do not describe the 684-representative reduction as source-accepted until that run succeeds and its transitive axiom profile is checked.
+**Status (29 November 2026): source-accepted conditional weighted-roster reduction; not a BB(6) decision.** The original-source Lean closure for [run 46306596020](https://github.com/FlareZ123/bb6/actions/runs/46306596020) completed successfully at 21:03:26Z on source commit `4955a15515861afdef6bccb2fd1e8bdd3c656fcb`. The run audited theorem names ending in `WeightedRosterReduction` (minimum three reports) and exported the compiled closure. Together with primitive-stage run [46304261921](https://github.com/FlareZ123/bb6/actions/runs/46304261921), this source-accepts the composed 1,073→865→684 conditional reduction. It proves that weighted bounds for the 684 selected literal occurrences suffice for the 1,073 live community occurrences. The 684 bounds themselves remain unresolved; this is not a universal BB(6) upper bound.
 
 ## Mathematical interface
 
@@ -11,11 +11,21 @@ The composed theorem in `CombinedRosterReduction.lean` states:
 Its exact ordered intermediate list is proved by `middle_eq`. The two stages are:
 
 - **1,073 → 865:** 208 rooted primitive transfers. The exact source closure for `PrimitiveRosterReduction.lean` passed in run 46304261921.
-- **865 → 684:** 181 finite-window macro weighted transfers across 98 community groups: 173 pointwise and 8 potential-weighted edges. The combined root is `BB6.RosterCombined.WeightedRosterReduction`; its source gate is pending run 46306596020.
+- **865 → 684:** 181 finite-window macro weighted transfers across 98 community groups: 173 pointwise and 8 potential-weighted edges. The combined root `BB6.RosterCombined.WeightedRosterReduction` is source-accepted in run 46306596020.
 
 Thus, conditional on proving the weighted bound for each of the 684 selected literal occurrences, the checked forests are intended to imply the same bound for all 1,073 live community occurrences. **No bound for those 684 machines is supplied here.** This is not a Cover for any Canonical37 parent and does not close the universal BB(6) upper bound.
 
 Each row below records the *actual implication direction*: the known-bound premise is the `to` endpoint; the transferred conclusion is the `from` endpoint. The Lean declaration is `BB6.RosterMacro.G{group}_{from}_{to}.WeightedTransfer`. Both endpoint literals are checked against the corresponding exact position in `community-input-index.json`.
+
+
+## Source-closure artifacts
+
+Run 46306596020 produced two retained artifacts (workflow run head `4955a155`):
+
+- `compiled-lean-source-closure`, artifact ID `15329422238`, SHA-256 `12cb555aa694c69fb9604a6a5e04fb6176ed5398023914515f49c875277b5859`, 9,723,935 bytes, expires 2026-12-13.
+- `standalone-lean-source-closure`, artifact ID `15329203128`, SHA-256 `053a3f70f835ace35fe0660252a27218383adadf0d512747f53b201bc2f5f77b`, 276,552 bytes, expires 2026-12-29.
+
+The compiled artifact is available for future CI continuation; do not rerun the full primitive/macro source closure merely to re-establish this result. The later parent-address and residual-box joins in this README are separate advisory computations and are not covered by this source-acceptance claim.
 
 ## Exact edge crosswalk
 
