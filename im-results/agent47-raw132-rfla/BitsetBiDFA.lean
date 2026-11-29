@@ -1,0 +1,156 @@
+import FastBiDFA
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace BB6.Agent47BitsetBiDFA
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent32FastBiDFA
+
+/-- Sparse enumeration with a literal bitset for fast membership. The checker
+    verifies the enumeration agrees with the bitset before using closure. -/
+structure Row where
+  mask : Nat
+  members : List Nat
+
+def encode : List Nat → Nat
+  | [] => 0
+  | r::rs => 2^r ||| encode rs
+
+theorem encode_sound {xs : List Nat} {i : Nat} (h : (encode xs).testBit i = true) : i ∈ xs := by
+  induction xs with
+  | nil => simp [encode] at h
+  | cons r rs ih =>
+    simp only [encode,Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,decide_eq_true_eq] at h
+    rcases h with h|h
+    · exact List.mem_cons.mpr (Or.inl h.symm)
+    · exact List.mem_cons.mpr (Or.inr (ih h))
+
+structure Cert where
+  left : Graph
+  right : Graph
+  states : Array (Array Row)
+
+def rows (c : Cert) (q : Fin 6) (a : Bool) : Array Row := c.states.getD (2*q.val+a.toNat) #[]
+def row (c : Cert) (q : Fin 6) (a : Bool) (l : Nat) : Row := (rows c q a).getD l ⟨0,[]⟩
+def stateOK (c : Cert) (q : Fin 6) (a : Bool) (l r : Nat) : Bool := (row c q a l).mask.testBit r
+
+def stateStepOK (p : PartialMachine) (c : Cert) (q : Fin 6) (a : Bool) (l r : Nat) : Bool :=
+  match p (q,a) with
+  | some (some mv) =>
+    if mv.right then
+      edgeOK c.left (push c.left l mv.write) mv.write l &&
+        (preds c.right r).all (fun e => stateOK c mv.next e.1 (push c.left l mv.write) e.2)
+    else
+      edgeOK c.right (push c.right r mv.write) mv.write r &&
+        (preds c.left l).all (fun e => stateOK c mv.next e.1 e.2 (push c.right r mv.write))
+  | _ => false
+
+def checkRow (p : PartialMachine) (c : Cert) (q : Fin 6) (a : Bool) (l : Nat) : Bool :=
+  let rr := row c q a l
+  (rr.mask == encode rr.members) && rr.members.all (stateStepOK p c q a l)
+
+def rowCheck (p : PartialMachine) (c : Cert) (q : Fin 6) (a : Bool) : Bool :=
+  (List.range (rows c q a).size).all (checkRow p c q a)
+
+def check (p : PartialMachine) (c : Cert) : Bool :=
+  edgeOK c.left 0 false 0 && edgeOK c.right 0 false 0 && stateOK c 0 false 0 0 &&
+    (List.finRange 6).all (fun q => BB6.Agent1NGram.bits.all (fun a => rowCheck p c q a))
+
+theorem check_of_rows {p c} (hl : edgeOK c.left 0 false 0 = true)
+    (hr : edgeOK c.right 0 false 0 = true) (hs : stateOK c 0 false 0 0 = true)
+    (hc : ∀ q a, rowCheck p c q a = true) : check p c = true := by
+  simp only [check,Bool.and_eq_true,List.all_eq_true]
+  exact ⟨⟨⟨hl,hr⟩,hs⟩,fun q _ a _ => hc q a⟩
+
+def chunkCheck (p : PartialMachine) (c : Cert) (q : Fin 6) (a : Bool) (start len : Nat) : Bool :=
+  (List.range' start len).all (checkRow p c q a)
+
+theorem rowCheck_of_chunks (p : PartialMachine) (c : Cert) (q : Fin 6) (a : Bool)
+    (chunks : List (Nat × Nat))
+    (cover : chunks.flatMap (fun t => List.range' t.1 t.2) = List.range (rows c q a).size)
+    (hc : ∀ t ∈ chunks, chunkCheck p c q a t.1 t.2 = true) : rowCheck p c q a = true := by
+  unfold rowCheck
+  rw [← cover]
+  apply List.all_eq_true.mpr
+  intro l hl
+  obtain ⟨t,ht,hl⟩ := List.mem_flatMap.mp hl
+  exact List.all_eq_true.mp (hc t ht) l hl
+
+theorem state_checked {p c q a l r} (h : check p c = true)
+    (hs : stateOK c q a l r = true) : stateStepOK p c q a l r = true := by
+  simp only [check,Bool.and_eq_true,List.all_eq_true] at h
+  have hh := h.2 q (BB6.Agent1NGram.mem_states q) a (BB6.Agent1NGram.mem_bits a)
+  have hl : l < (rows c q a).size := by
+    by_cases hn : l < (rows c q a).size
+    · exact hn
+    · simp [stateOK,row,Array.getD,hn] at hs
+  have ha := List.all_eq_true.mp hh l (List.mem_range.mpr hl)
+  simp only [checkRow,Bool.and_eq_true,beq_iff_eq] at ha
+  unfold stateOK at hs
+  rw [ha.1] at hs
+  exact List.all_eq_true.mp ha.2 r (encode_sound hs)
+
+def Inv (c : Cert) (z : Z0) : Prop :=
+  TapeOK c.left z.l.tail ∧ TapeOK c.right z.r ∧
+    stateOK c z.q (z.l.headD false) (summary c.left z.l.tail) (summary c.right z.r) = true
+
+theorem inv_start {p c} (h : check p c = true) : Inv c ⟨0,[],[]⟩ := by
+  simp only [check,Bool.and_eq_true] at h
+  change (false,0) ∈ preds c.left 0 ∧ (false,0) ∈ preds c.right 0 ∧ stateOK c 0 false 0 0 = true
+  exact ⟨of_decide_eq_true h.1.1.1,of_decide_eq_true h.1.1.2,h.1.2⟩
+
+theorem inv_step {p c z} (hc : check p c = true) (hz : Inv c z) :
+    ∃ t, step0 p z = some t ∧ Inv c t := by
+  obtain ⟨q,l,r⟩ := z
+  obtain ⟨hl,hr,hs⟩ := hz
+  change TapeOK c.left l.tail at hl
+  change TapeOK c.right r at hr
+  change stateOK c q (l.headD false) (summary c.left l.tail) (summary c.right r) = true at hs
+  have h := state_checked hc hs
+  cases hm : p (q,l.headD false) with
+  | none => simp only [stateStepOK,hm,Bool.false_eq_true] at h
+  | some op =>
+    cases op with
+    | none => simp only [stateStepOK,hm,Bool.false_eq_true] at h
+    | some mv =>
+      refine ⟨move0 mv ⟨q,l,r⟩, by simp only [step0,hm,Option.bind_some,id_eq,Option.map_some],?_⟩
+      cases hd : mv.right with
+      | false =>
+        simp only [stateStepOK,hm,hd,Bool.false_eq_true,ite_false,Bool.and_eq_true,List.all_eq_true] at h
+        have hp := tape_push mv.write hr h.1
+        have ht := tape_tail hl
+        have he := h.2 _ (tape_top hl)
+        simpa only [Inv,move0,hd,Bool.false_eq_true,ite_false,summary] using And.intro ht (And.intro hp he)
+      | true =>
+        simp only [stateStepOK,hm,hd,ite_true,Bool.and_eq_true,List.all_eq_true] at h
+        have hp := tape_push mv.write hl h.1
+        have ht := tape_tail hr
+        have he := h.2 _ (tape_top hr)
+        simpa only [Inv,move0,hd,ite_true,List.tail_cons,List.headD_cons,summary] using And.intro hp (And.intro ht he)
+
+theorem live {p c z} (hc : check p c = true) (hz : Inv c z) (n : Nat) :
+    ∃ t, run0 p n z = some t ∧ Inv c t := by
+  induction n generalizing z with
+  | zero => exact ⟨z,rfl,hz⟩
+  | succ n ih =>
+    obtain ⟨t,ht,hi⟩ := inv_step hc hz
+    obtain ⟨u,hu,hj⟩ := ih hi
+    exact ⟨u,by rw [run0,ht]; exact hu,hj⟩
+
+theorem never (p : PartialMachine) (c : Cert) (hc : check p c = true)
+    (m : Machine) (hm : compatible p m) : NeverHalts m := by
+  intro n
+  obtain ⟨t,ht,_⟩ := live hc (inv_start hc) n
+  have hz : (BB6Coverage.Agent50Zipper.zrun p n start).map project = some t :=
+    (run_project p n start).trans ht
+  cases h : BB6Coverage.Agent50Zipper.zrun p n start with
+  | none => simp [h] at hz
+  | some z =>
+    have H := BB6Coverage.Agent50Zipper.zrun_sound p m hm n start z h
+    rw [start_embed] at H
+    cases he : run m n blank with
+    | none => simp [he] at H
+    | some _ => rfl
+
+#print axioms never
+#print axioms inv_step
+#print axioms live
+end BB6.Agent47BitsetBiDFA
