@@ -38,7 +38,7 @@ echo '3b96983829a6da14cbdfd0db93216031d9891227b81467a84f742b3124cc7c3b  '"$WORK"
 tar -xJf "$WORK/route-proof.tar.xz" -C "$WORK"
 tar -xJf "$WORK/route-block-lean.tar.xz" -C "$WORK"
 cp "$B/Boundary.lean" "$WORK/Boundary.lean"
-echo '0d9f160644d919adf7239b49857fa6cd62ee6cdecfe0a75ec312a612194883  '"$WORK"'/Boundary.lean' | sha256sum -c
+echo '0d9f160644d919adf7239b49857fa6cd62ee6cdecadfe0a75ec312a612194883  '"$WORK"'/Boundary.lean' | sha256sum -c
 cp "$P/Generic.lean" "$P/BoundaryPadding.lean" "$ROUTE/EQ1TerminalBlank.lean" "$ROUTE/RouteMembership.lean" "$WORK/"
 cp "$HERE/HaltCylinders.lean" "$HERE/PeriodicObstruction.lean" "$HERE/SourceDensity.lean" "$HERE/DRouteDensity.lean" "$WORK/"
 
