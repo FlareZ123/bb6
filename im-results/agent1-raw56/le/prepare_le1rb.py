@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generate the complete Raw56 E0=1RB source certificate.
+
+Reuse the frozen canonical inventory, unchanged FAR and finite-stack generators,
+five motif witnesses and the exact three-variant recursive digit-word theorem. The original
+Lean canonical checker remains the sole coverage proof boundary.
+"""
+import base64,gzip,hashlib,itertools,json,shutil,subprocess,sys
+from pathlib import Path
+import prepare_le0ra_partial as p
+
+H=Path(__file__).resolve().parent
+ROOT=H.parents[2]
+OFF=21277
+COUNT=1221
+BOUND=14000
+PARENT='1RB---_1RC---_0RD---_1LD1LE_1RB0LE_------'
+HARD={21463,21805,21806,21807,22237,22241,22244,22343}
+MOTIFS=(21463,21805,21806,21807,22343)
+HANDWRITTEN={i:("Raw56LE222",f"BB6.Agent4Raw56.LE222.M{i}") for i in (22237,22241,22244)}
+UNRESOLVED=set()
+
+def main():
+    out=Path(sys.argv[1]).resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    raw=gzip.decompress(base64.b64decode((H/'inventory-79.json.gz.b64').read_text()))
+    p.sha(raw,'869a651cebab0b5eda351eb783438e7040237b3412747f3ac6265629b840da6f')
+    inv=json.loads(raw)
+    assert {i for i in inv['remaining'] if OFF<=i<OFF+COUNT}==HARD
+
+    late=[r for r in inv['late'] if OFF<=r[0]<OFF+COUNT]
+    assert len(late)==3 and {r[0] for r in late}=={21399,21859,22243}
+    assert all((r[1]=='last' and r[2]<BOUND) or
+               (r[1]=='cycle' and r[2]+r[3]<BOUND) for r in late)
+    assert not any(OFF<=r[0]<OFF+COUNT for r in inv['sat'])
+
+    extra={i:code for code,ds in inv['fmore'] for i in itertools.accumulate(ds)}
+    abstract={i:params for params,ds in inv['abs'] for i in itertools.accumulate(ds)}
+    for path,h in [
+      (p.CUT,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),
+      (p.FAR,'30cac1862b3b88d7ba596b359a9dc8503163593d'),
+      (p.DISC,'8fe2ac5d02e9809ea27904da010833e24b331ad9'),
+      (p.BIDFA/'emit_rungram.py','e11a06c9daf6720ee537e6d2dea27daba20d6723'),
+      (p.BIDFA/'FastBiDFA.lean','6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f'),
+      (H.parent/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a'),
+    ]: p.pre.blob(path,h)
+
+    for name,path in [('cut',p.CUT),('farbank',p.FAR)]:
+        subprocess.run(['g++','-std=c++20','-O3',str(path),'-o',str(out/name)],check=True)
+
+    stem=out/'1RB'
+    subprocess.run([str(out/'cut'),PARENT,'1000','32','6',str(stem)],check=True)
+    tf,of,ff=(stem.with_suffix(ext) for ext in ('.json','.open','.far'))
+    rows=of.read_text().splitlines()
+    assert len(rows)==len(set(rows))==COUNT
+    expected={22237:'1RB1RF_1RC0LC_0RD1RA_1LD1LE_1RB0LE_---0RC',
+              22241:'1RB1RF_1RC0RE_0RD1RA_1LD1LE_1RB0LE_---0RC',
+              22244:'1RB1RF_1RC1RB_0RD1RA_1LD1LE_1RB0LE_---0RC'}
+    assert all(rows[i-OFF]==t for i,t in expected.items())
+    print('TREE_SHA256',hashlib.sha256(tf.read_bytes()).hexdigest(),flush=True)
+    print('OPEN_SHA256',hashlib.sha256(of.read_bytes()).hexdigest(),flush=True)
+
+    inp=''.join(f"{i} {tab.replace('_','')}\n" for i,tab in enumerate(rows)).encode()
+    with ff.open('wb') as stream:
+        subprocess.run([str(out/'farbank'),'5'],input=inp,stdout=stream,check=True)
+    bf=stem.with_suffix('.bank')
+    bf.write_bytes(ff.read_bytes()+''.join(
+        f'{i-OFF} {c}\n' for i,c in sorted(extra.items()) if OFF<=i<OFF+COUNT).encode())
+    bank={int(i):code for i,code in (line.split() for line in bf.read_text().splitlines())}
+    assert len(bank)==len(bf.read_text().splitlines())==1178
+
+    gen=out/'1RBgen'
+    gen.mkdir(exist_ok=True)
+    sys.path.insert(0,str(p.BIDFA))
+    from emit_rungram import emit
+    from motif_quotient import minimize
+
+    qs=[dict(id=i-OFF,table=rows[i-OFF],p=param)
+        for i,param in sorted(abstract.items()) if OFF<=i<OFF+COUNT]
+    assert len(qs)==32
+    result=json.loads(subprocess.check_output(
+        ['node',str(H/'le_replay.cjs'),str(p.DISC)],input=json.dumps(qs).encode()))
+    proven={};mods=[]
+    for z in result:
+        i=z['id']
+        assert z['table']==rows[i] and i not in bank
+        mod=f'Raw56LE1RBBiDFA{i}'
+        ns=f'BB6.Agent4Raw56.LE1RBBiDFA{i}'
+        d,g,states=minimize(z['table'],z['dfa'])
+        assert len(states)<=z['states'] and sum(map(len,g))+2<=z['edges']
+        text='\n'.join([
+          'import FastBiDFA','set_option maxRecDepth 100000','set_option maxHeartbeats 0',
+          'namespace '+ns,
+          'open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA',
+          emit(i,z['table'],*d,[len(states),sum(map(len,g))+2]),
+          'end '+ns,''])
+        (gen/(mod+'.lean')).write_text(text)
+        proven[i]=ns+f'.M{i}'
+        mods.append(mod)
+
+    fullopen=out/'global-le'
+    subprocess.run([str(out/'cut'),'1RB---_1RC---_0RD---_1LD1LE_---0LE_------',
+                    '1000','32','7',str(fullopen)],check=True)
+    p.sha(fullopen.with_suffix('.open').read_bytes(),
+          'aba63f28439c707c3343fd4ff53f66717d5924b88b1aa8012947f6039e0da7ef')
+    global_rows=fullopen.with_suffix('.open').read_text().splitlines()
+    assert rows==global_rows[OFF:OFF+COUNT]
+    subprocess.run([sys.executable,str(H/'prepare_motif.py'),
+                    str(fullopen.with_suffix('.open')),str(gen),*map(str,MOTIFS)],check=True)
+    motifmods=[f'Raw56LEMotif{i}' for i in MOTIFS]
+    proven.update({i-OFF:f'BB6.Agent1Raw56.LEMotif.M{i}' for i in MOTIFS})
+    for i,(module,namespace) in HANDWRITTEN.items():
+        if module not in motifmods:
+            shutil.copyfile(H/(module+'.lean'),gen/(module+'.lean'))
+            motifmods.append(module)
+        proven[i-OFF]=namespace
+
+    lateproof={}
+    for r in late:
+        i=r[0]-OFF
+        if r[1]=='last':
+            lateproof[i]=f'.last {r[2]} ({r[3]//2},{str(bool(r[3]%2)).lower()})'
+        else:
+            assert r[1]=='cycle'
+            lateproof[i]=f'.cycle {r[2]} {r[3]} {str(bool(r[4])).lower()} ({r[5]})'
+
+    unresolved={i-OFF for i in UNRESOLVED}
+    assert set(bank)|set(proven)|set(lateproof)|unresolved==set(range(COUNT))
+    assert len(bank)+len(proven)+len(lateproof)+len(unresolved)==COUNT
+    print('CLASSIFICATION',len(bank),len(proven),len(lateproof),len(unresolved),flush=True)
+
+    p.PARENT=PARENT
+    p.NS='BB6.Agent4Raw56.LE1RB'
+    p.MOD='Raw56LE1RB'
+    p.BOUND=BOUND
+    maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
+                           unresolved,gen,mods+motifmods)
+    maker.write()
+    cover='''import Raw56LE1RBAll
+namespace BB6.Agent4Raw56.LE1RB
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47CanonicalFrontier
+theorem all_quotient (m : Machine) (hm : TNFQuotientCompatible p m) :
+    WeightedBound 14000 m := by
+  rcases sound0 m hm with hb | ⟨e,he,_⟩
+  · exact hb
+  · have hnil : remaining0 = [] := List.length_eq_zero_iff.mp count0
+    rw [hnil] at he
+    simp at he
+theorem cover : Cover (WeightedBound 14000) p := by
+  refine .leaf p ?_
+  intro m hm
+  exact all_quotient m (compatible_quotient hm)
+#print axioms all_quotient
+#print axioms cover
+end BB6.Agent4Raw56.LE1RB
+'''
+    (gen/'Raw56LE1RBFull.lean').write_text(cover)
+    manifest=gen/'manifest.json'
+    records=json.loads(manifest.read_text())
+    for record in records:
+        if record[0] in {m for m,_ in HANDWRITTEN.values()}: record[1]=['SweepPumping']
+    records.append(['Raw56LE1RBFull',['Raw56LE1RBAll']])
+    manifest.write_text(json.dumps(records,indent=2)+'\n')
+    print('MODULES',len(records),flush=True)
+
+if __name__=='__main__':
+    main()
