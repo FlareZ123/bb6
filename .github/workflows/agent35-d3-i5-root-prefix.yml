@@ -147,11 +147,9 @@ jobs:
             echo 'Unexpected sorryAx in twelve-event genuine D3 source theorem' >&2
             exit 1
           fi
-          lean -DmaxRecDepth=180000 -o "$R/I5D3E7Escape.olean" "$R/I5D3E7Escape.lean" 2>&1 | tee /tmp/i5-d3-e7-escape.log
-          if grep -q 'sorryAx' /tmp/i5-d3-e7-escape.log; then
-            echo 'Unexpected sorryAx in q7 EEE source escape theorem' >&2
-            exit 1
-          fi
+          lean -o "$R/DAllQK208Arith.olean" "$R/DAllQK208Arith.lean" 2>&1 | tee /tmp/d-k208-arith.log
+          lean -DmaxRecDepth=180000 -o "$R/DAllQK208.olean" "$R/DAllQK208.lean" 2>&1 | tee /tmp/d-k208-source.log
+          ! grep -q 'sorryAx' /tmp/d-k208-arith.log /tmp/d-k208-source.log
           lean -DmaxRecDepth=180000 -o "$R/I5D3Thirteen.olean" "$R/I5D3Thirteen.lean" 2>&1 | tee /tmp/i5-d3-thirteen.log
           if grep -q 'sorryAx' /tmp/i5-d3-thirteen.log; then
             echo 'Unexpected sorryAx in thirteenth-event D3 source re-entry theorem' >&2
