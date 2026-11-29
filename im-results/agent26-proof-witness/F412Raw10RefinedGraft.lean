@@ -53,7 +53,7 @@ theorem acceptedWith6_bounds (B : Nat) (hB : 10008 ≤ B) :
 
 /-- Conditional Cover of the actual Agent49 Raw10 B0=1LC parent, with the
     F412 111-table certificate family subtracted before residual rectangles
-    are enumerated. The only remaining obligations are hLeaf and hOpen. -/
+    are enumerated. The only remaining obligations are the residual open boxes. -/
 def parentCoverWithF412 (B : Nat) (hB : 10008 ≤ B)
     (hOpen : ∀ r ∈ openBoxesWithF412, ∀ m : Machine,
       Fits r m → WeightedBound B m) :
