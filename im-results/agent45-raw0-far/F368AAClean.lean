@@ -32,7 +32,7 @@ theorem aaW_parity (P : Nat) : polyParity (aaW P) = !polyParity P := by
 theorem clean_mulX (P : Nat) (h : polyParity P = true) :
     mulX (clean P) = (P <<< 2) ^^^ 1 := by
   have hp : polyParity ((P <<< 1) ^^^ 1) = false := by
-    rw [polyParity_xor,polyParity_shift,h]
+    rw [polyParity_xor,polyParity_shift,h,show polyParity 1 = true from polyParity_bit true]
     rfl
   rw [clean,mulX_xor,mulX_shift,mulX_divX,hp]
   simp only [Bool.toNat_false,Nat.xor_zero,Nat.shiftLeft_xor_distrib,← Nat.shiftLeft_add]
