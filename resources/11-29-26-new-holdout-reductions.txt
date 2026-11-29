@@ -1,0 +1,16 @@
+# Pending community solutions — 29 November 2026
+# Source: mxdys's community update, supplied by the maintainer.
+# These nine machines remain in the 515 holdout list but have pending community proofs.
+# Exclude their equivalence groups from independent machine-solving research and prioritize certificate integration.
+# Pending verdicts are research-routing information, not locally verified proof certificates.
+# Projected remaining frontier: 506 groups (1073 literal tables) if all nine proofs are accepted.
+
+1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC    #120            halt
+1RB0RE_1LC0LB_1RD0LB_1RF0LA_1RC---_0RA0LD    #92             nonhalt
+1RB0RA_0RC0LE_1LD1RF_1LB1RD_1LD1LE_---1RA    #53             nonhalt
+1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC0LF_0RB---    #102 (draft)    halt
+1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_---0LA    #64             halt
+1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA    #60             halt
+1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE    #60             halt
+1RB0LD_0RC0LE_1RD1RA_0RE1RF_1LF0RC_0LA---    #106            halt
+1RB1LB_1RC0RD_0LA1RE_0RF1LC_1LA0RB_---1LC    #66             halt
