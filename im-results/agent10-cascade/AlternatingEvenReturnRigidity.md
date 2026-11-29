@@ -1,6 +1,6 @@
 # Rigidity and finite length of alternating even–odd–even returns in #746
 
-**Status:** new elementary paper theorem over the exact source reset equations; not yet a kernel-checked original-machine theorem. It strengthens the known no-two-consecutive-even-level-exits result: E-O-E is genuinely possible at arbitrarily large prepared levels, but no infinite sequence of alternating E and O level exits is possible. This is a restriction on prepared trajectories as well as the authentic trajectory, not a blank-root decision.
+**Status:** new elementary paper theorem over the exact source reset equations; not yet a kernel-checked original-machine theorem. It strengthens the known no-two-consecutive-even-level-exits result: E-O-E and E-O-E-O-E are genuinely possible at arbitrarily large prepared levels, but **E-O-E-O-E-O-E is impossible** once the first even entry is at level J>=32. This is a restriction on prepared trajectories as well as the authentic trajectory, not a blank-root decision.
 
 ## 1. Exact characterization of a one-odd even return
 
@@ -98,7 +98,47 @@ For fixed initial v_0, (6) bounds t_i effectively. It fails for all sufficiently
 
 Since every high-level even exit is followed by an odd exit, this proves that an infinite successful reset trajectory with infinitely many even level exits must have **infinitely many gaps containing at least two odd level exits**. It rules out all eventually strictly alternating E/O level itineraries, regardless of same-level run depths.
 
-## 5. Infinite prepared examples establish sharpness of the single-return criterion
+## 5. Stronger theorem: three consecutive one-odd even returns are impossible
+
+Suppose there are three consecutive returns, indexed i=0,1,2. Write T_i=t_i+1, d_i=Delta_i+1 and e_i=ell_i-1, so v_(i+1)=v_i+2d_(i+1) and
+
+    v_i/2 < 2^e_i D_i <= v_i,       D_i=M_i-C_i.
+
+By (5), t_1>t_0 and t_2>t_1. In fact t_1>=2. If t_1=1, section 2 forces m_1=0, so its resonant child is x=27*2^J1+v_1, which lies at L_1=J_1+1: v_1<=2J_1+11 and J_1>=32 make the upper seam at 32*2^J1-2J_1-7 strictly larger. Thus d_1=2, contradicting the divisibility by 3 in (4). We have
+
+    T_1>=3, T_2>=3^T_1-2, d_i<=T_i+2.
+
+Moreover d_1<2^(T_1-1). For T_1>=4 use d_1<=T_1+2<2^(T_1-1). For T_1=3 we have t_1=2,m_1=0 and x=81*2^(J_1-1)+v_1, which is at L_1=J_1+2 (the exact lower and upper bands follow from J_1>=32). Hence d_1=3<4.
+
+The next resonant entry after either of the first two returns has positive valuation and therefore m_(i+1)=0 by (2). Combining its exact c-formula and (3) gives a crucial **binary congruence**:
+
+    v_i+1 = 2^e_i D_i + 2^T_(i+1) * (v_(i+1)/3^T_(i+1)),   i=0,1.     (7)
+
+Indeed the next c satisfies 2c=2J_(i+1)+5-delta' = v_i+1-2^e_i D_i, and b=v_(i+1) forces c=2^t_(i+1)v_(i+1)/3^T_(i+1).
+
+Both e_0 and e_1 must be large because the third odd valuation is large. At any resonance, x=2^a C+v in the source band of L, with Q=2^a>2v. The lower band implies Q(C-M/2)>=-2v+2; since M/2 is an even integer and C is odd, C>M/2, so D=M-C<C. By (2), C=21 if m=1,t=0, and C=3^(T+1) otherwise. Thus
+
+    D_0,D_1 <= 7*3^T_1.
+
+Since v_2>=3^T_2 and d_i<=T_i+2,
+
+    v_0,v_1 >= 3^T_2 - 2(T_1+T_2+4) > 3^T_2/2.
+
+The last inequality follows from T_2>=25 and T_1<T_2, by exponential domination of 4T_2+8. Consequently
+
+    2^e_i > v_i/(2D_i) > 3^(T_2-T_1)/28 > 2d_1,  i=0,1.
+
+For the last inequality, T_2-T_1>=3^T_1-T_1-2>=T_1+3 for T_1>=3, and 3^(T_1+3)>56(T_1+2)>=56d_1, by the base T_1=3 and induction.
+
+Let B=v2(2d_1)+1. From d_1<2^(T_1-1) we have B<=T_1<T_2; from 2^e_i>2d_1 we have e_i>=B. Thus (7) implies
+
+    2^B | v_0+1,       2^B | v_1+1.
+
+Subtracting forces 2^B | v_1-v_0=2d_1, contrary to the definition of B. **There cannot be three consecutive one-odd even returns at any J_0>=32.** No logarithmic-form theorem or finite cutoff is required.
+
+In particular the exact high-level exit language forbids both EE and EOEOEOE. Among any three consecutive gaps between high-level even exits, at least one contains two or more odd exits. This is stronger than the iterated-log growth bound in section 4.
+
+## 6. Infinite prepared examples establish sharpness
 
 For every J>=32, J=1 mod 3, take delta=(4J+2)/3, h=4*2^J+J-delta. It is a genuine even entry: the predecessor H=4*2^J+J-2delta+1 lies in the strict level-(J-1) source band, H+J-1 is even, and its even reset is h. The delta interval holds directly for J>=7.
 
@@ -109,8 +149,19 @@ Here m=1, c=(2J+7)/3 is odd, t=0, and the odd child at L=J+1 has coordinate
 
 Thus the next level exit is even, after J-floor(log2(2(2J+7)/11)) even resets. This is a genuine E-O-E pattern with a same-level run of length J-O(log J). The final even child is nonfatal since D=11!=2J+7. The family is prepared, not asserted to arise from the blank root.
 
-The two-consecutive-even prohibition cannot be strengthened to a prohibition of all one-odd even returns, and a universal bound on their same-level depths is false. The chain-growth theorem in section 4 is the stronger replacement.
+Two consecutive one-odd returns are also attainable. Take any integer s>=0 and set
+
+    e=13+18s, n=(11*2^e+5)/19,
+    v_0=27n-6, J=(v_0-7)/2.
+
+The quotient n is a positive odd integer: 2^13=3 mod19, 2^18=1 mod19, and 11*3+5=38. Then v_0 is odd, divisible by 3, and J=1 mod3. At s=0, J=64024; all larger s give larger J. Use the prepared m=1,t=0 family above, whose first D_0=11. Since
+
+    11*2^e=19n-5, v_0=27n-6,
+
+we have v_0/2<11*2^e<v_0, so the next even-entry delta is 1+11*2^e=19n-4. The next level is J'=J+2, with 2J'+5=v_0+2=27n-4. Its delta is odd, so m'=0, and 2c'=2J'+5-delta'=8n. Thus c'=4n has t'=2; its child at L'=J'+2 has b'=27n=v_0+6=2L'+5. Its large coefficient C'=81 and M'=128 give D'=47<=v', so the next even exit occurs. All entry-band constraints follow from the preceding genuine exit, and all the displayed valuations and child bands are exact. This yields infinitely many prepared EOEOE patterns. The maximum of **two consecutive one-odd returns** is therefore sharp, even with unbounded levels and same-level run lengths.
+
+These examples are prepared histories, not claimed authentic blank-root histories.
 
 ## Scope
 
-The new result is independent of the real and p-adic logarithmic-form estimates used elsewhere in the dossier. All arithmetic after the source even-entry decomposition is elementary, so the return-map and growth theorem are suitable for a source-connected Lean proof. It does not rule out aperiodic trajectories or arbitrarily long odd streaks; the original-source fatal-index cutoff 50,000 and the global Canonical37 frontier are unchanged.
+The sharp forbidden-pattern theorem is independent of the real and p-adic logarithmic-form estimates used elsewhere in the dossier. All arithmetic after the source even-entry decomposition is elementary, so the return-map and growth theorem are suitable for a source-connected Lean proof. It does not rule out aperiodic trajectories or arbitrarily long odd streaks; the original-source fatal-index cutoff 50,000 and the global Canonical37 frontier are unchanged.
