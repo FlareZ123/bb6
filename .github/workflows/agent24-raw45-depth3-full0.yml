@@ -47,6 +47,10 @@ on:
           - depth2-r
           - depth2-s
           - depth2-t-probe
+          - depth2-u
+          - depth2-v
+          - depth2-w
+          - depth2-uvw-probe
           - depth1-rc
           - depth1-lc
           - depth1-ld
@@ -129,6 +133,17 @@ jobs:
               ACTUAL="$(cd "$OUT"; sha256sum Raw45D2AutoT*.lean | sha256sum | cut -d' ' -f1)"
               echo "RAW45_D2_T_GENERATED_SHA256=$ACTUAL"
               echo "RAW45_D2_T_SOURCE_COUNT=$(find "$OUT" -name 'Raw45D2AutoT*.lean' | wc -l)"
+              exit 0
+              ;;
+            depth2-uvw-probe)
+              GEN="im-results/agent24-raw45/generate_depth2_covers.py"
+              OUT="/tmp/agent24-d3-full0/generated"
+              for KEY in u v w; do
+                python "$GEN" "$KEY" "$OUT"
+                UP="${KEY^^}"
+                ACTUAL="$(cd "$OUT"; sha256sum Raw45D2Auto"$UP"*.lean | sha256sum | cut -d' ' -f1)"
+                echo "RAW45_D2_${UP}_GENERATED_SHA256=$ACTUAL"
+              done
               exit 0
               ;;
             depth2-*)
