@@ -88,8 +88,23 @@ def main():
         roots[root.name] = raw39.sha(root)
         profiles.update(p)
 
+    # Preserve only the generated Raw39 replay sources before reclaiming the
+    # bulky staging directory.  A later Canonical37 closure export needs these
+    # exact source files to rebuild the import graph; the copied .olean objects
+    # remain in the canonical linked environment.
+    generated_sources = work / "raw39-generated-sources"
+    generated_sources.mkdir(exist_ok=True)
+    for source_path in sorted((work / "raw39-staged").rglob("*.lean")):
+        relative = source_path.relative_to(work / "raw39-staged")
+        destination = generated_sources / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if destination.exists():
+            assert raw39.sha(destination) == raw39.sha(source_path), relative
+        else:
+            shutil.copy2(source_path, destination)
+
     # Raw39's selected replay objects and source-checked bridge are now in the
-    # canonical linked environment.  Reclaim duplicate parent/staging trees
+    # canonical linked environment. Reclaim duplicate parent/staging trees
     # before downloading Raw112's ~1.17 GB accepted proof artifact.
     shutil.rmtree(work / "raw39-parent", ignore_errors=True)
     shutil.rmtree(work / "raw39-staged", ignore_errors=True)

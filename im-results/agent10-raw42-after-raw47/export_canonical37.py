@@ -49,7 +49,7 @@ def prepare(args: argparse.Namespace) -> int:
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     candidates = list(work.glob("*.lean"))
-    for relative in ("raw39-staged", "raw47-kernel-replay"):
+    for relative in ("raw39-staged", "raw39-generated-sources", "raw47-kernel-replay"):
         folder = work / relative
         if folder.is_dir():
             candidates.extend(folder.rglob("*.lean"))
