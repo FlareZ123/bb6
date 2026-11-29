@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose certified 0LB, 1RB, 1LC, and 1RD child Covers into the Raw54 eight-child root interface."""
+"""Merge the accepted base-eight closure and four new child Covers into the Raw54 eight-child frontier."""
 import json
 from pathlib import Path
 import shutil
@@ -26,6 +26,8 @@ def main():
     provenance = []
 
     specifications = [
+        (46128737867, "raw54-root8-conditional-source-audit", "Raw54RootEightClosed",
+         "raw54_root_eight", "BB6.Agent8Raw54.root_eight_complete_of_twelve", None),
         (int(runs["0LB"]), "raw54-zerolb-choice-closed", "Raw54LBChoiceRootClosed",
          "lb-assemble", "BB6.Agent8Raw54.LBChoiceRootClosed.cover", 2000000),
         (int(runs["1RB"]), "raw54-onerb-choice-closed", "Raw54RBChoiceBranchClosed",
@@ -96,7 +98,7 @@ def main():
         artifact_dir=merged,
         precompiled_manifest_path=manifest_path,
         precompiled_dir=merged,
-        label="Raw54 root with E1=0LB, E1=1RB, E1=1LC, and E1=1RD child Covers",
+        label="Raw54 root with the accepted base-eight closure plus E1=0LB, E1=1RB, E1=1LC, and E1=1RD child Covers",
         provenance_inputs=[Path(__file__), receipt_path, root_source],
         theorem=THEOREM,
         parent_table=PARENT,
@@ -106,7 +108,7 @@ def main():
     final = json.loads(manifest_path.read_text())
     final["source_revisions"] = sorted(set(final["source_revisions"]) | set(union["source_revisions"]))
     manifest_path.write_text(json.dumps(final, indent=2, sort_keys=True) + "\n")
-    print("ACCEPTED Raw54 root with four child Covers; eight residual children remain.", flush=True)
+    print("ACCEPTED Raw54 root with the base-eight closure and four additional child Covers; eight residual children remain.", flush=True)
 
 if __name__ == "__main__":
     main()
