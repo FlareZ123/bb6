@@ -28,6 +28,30 @@ on:
         type: boolean
         description: Print the extended builder and DAG compiler interfaces for cut-tree sharding
         default: false
+      shard_index:
+        type: string
+        description: Build this zero-based dependency-closed proof-DAG shard; blank selects a full build
+        default: ''
+      shard_count:
+        type: string
+        description: Total number of deterministic proof-DAG shards
+        default: '8'
+      shard_target:
+        type: string
+        description: Target maximum module count per shard subtree
+        default: '500'
+      assemble_shards:
+        type: boolean
+        description: Merge immutable shard artifacts and compile the remaining proof DAG and root
+        default: false
+      shard_artifact_ids:
+        type: string
+        description: Semicolon-separated immutable shard artifact IDs, in any order
+        default: ''
+      shard_artifact_digests:
+        type: string
+        description: Semicolon-separated matching ZIP SHA-256 values, in the same order as IDs
+        default: ''
       source_ref:
         type: string
         description: Exact source commit
@@ -67,6 +91,8 @@ jobs:
           tar -xJf "$d/hard-core.tar.xz" -C "$w/hard"
           cp "$w/hard/Raw30Counter2608.lean" "$w/"
           cp "$d/compact_packed.py" "$w/"
+          cp "$d/build_dag_shard.py" "$w/"
+          cp "$d/merge_dag_shards.py" "$w/"
           cp "$d/Raw30ZeroLBJoin.lean" "$w/"
           if [[ '${{ inputs.compact }}' == true ]]; then (cd "$w"; python3 compact_packed.py); fi
           cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
@@ -90,7 +116,7 @@ jobs:
             im-results/agent32-raw30/Raw30*.lean
           retention-days: 7
       - name: Generate and kernel-check complete child Cover
-        if: '!inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846 && !inputs.inspect_build_tools'
+        if: "!inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards && !inputs.diagnose_pump846 && !inputs.inspect_build_tools && inputs.shard_index == ''"
         env:
           CHILD: ${{ inputs.branch }}
           LEAN_NUM_THREADS: 1
@@ -104,8 +130,63 @@ jobs:
           esac
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30${CHILD}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
+      - name: Build one dependency-closed extended proof-DAG shard
+        if: "!inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards && !inputs.diagnose_pump846 && !inputs.inspect_build_tools && inputs.shard_index != ''"
+        env:
+          CHILD: ${{ inputs.branch }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          COMPACT: ${{ inputs.compact }}
+          SHARD_INDEX: ${{ inputs.shard_index }}
+          SHARD_COUNT: ${{ inputs.shard_count }}
+          SHARD_TARGET: ${{ inputs.shard_target }}
+          SHARD_ONLY: '1'
+          LEAN_NUM_THREADS: 1
+          JOBS: 2
+        run: |
+          set -euo pipefail
+          cd /tmp/raw30
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("run_extended.sh")
+          s = p.read_text()
+          old = 'python3 build_dag.py proof "${JOBS:-2}"'
+          new = ('python3 build_dag_shard.py proof "${JOBS:-2}" "$SHARD_INDEX" "$SHARD_COUNT" "$SHARD_TARGET"\\n'
+                 'if [[ "${SHARD_ONLY:-0}" == "1" ]]; then echo "Shard complete; root compilation deferred"; exit 0; fi')
+          if s.count(old) != 1:
+              raise SystemExit(f"expected one build_dag invocation in run_extended.sh, got {s.count(old)}")
+          p.write_text(s.replace(old, new))
+          PY
+          bash run_extended.sh "$CHILD" 2>&1 | tee shard.log
+      - name: Assemble extended proof DAG from immutable shard artifacts
+        if: inputs.assemble_shards && !inputs.prepare_only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHILD: ${{ inputs.branch }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          COMPACT: ${{ inputs.compact }}
+          SHARD_ARTIFACT_IDS: ${{ inputs.shard_artifact_ids }}
+          SHARD_ARTIFACT_DIGESTS: ${{ inputs.shard_artifact_digests }}
+          LEAN_NUM_THREADS: 1
+          JOBS: 2
+        run: |
+          set -euo pipefail
+          cd /tmp/raw30
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("run_extended.sh")
+          s = p.read_text()
+          old = 'python3 build_dag.py proof "${JOBS:-2}"'
+          new = ('python3 merge_dag_shards.py proof "$SHARD_ARTIFACT_IDS" "$SHARD_ARTIFACT_DIGESTS"\\n'
+                 'python3 build_dag.py proof "${JOBS:-2}"')
+          if s.count(old) != 1:
+              raise SystemExit(f"expected one build_dag invocation in run_extended.sh, got {s.count(old)}")
+          p.write_text(s.replace(old, new))
+          PY
+          bash run_extended.sh "$CHILD" 2>&1 | tee check.log
+          if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+          grep -F "BB6.Agent32Raw30${CHILD}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
       - name: Inspect extended builder and DAG compiler for sharding
-        if: inputs.inspect_build_tools && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846
+        if: inputs.inspect_build_tools && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards && !inputs.diagnose_pump846 && inputs.shard_index == ''
         run: |
           set -euo pipefail
           cd /tmp/raw30
@@ -125,7 +206,7 @@ jobs:
           echo "Inspection complete; intentional nonzero exit exposes failed-job tail."
           exit 1
       - name: Diagnose Raw30Pump846 certificate components
-        if: inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB
+        if: inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         env:
           LEAN_NUM_THREADS: 1
         run: |
@@ -140,7 +221,7 @@ jobs:
           echo "Diagnostic output complete; intentional nonzero exit exposes failed-job tail."
           exit 1
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB
+        if: always() && inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         with:
           name: raw30-pump846-diagnostic
           path: |
@@ -149,7 +230,7 @@ jobs:
             /tmp/raw30/pump846-debug.log
           retention-days: 7
       - name: Assemble source-accepted Raw30/0LB child Covers
-        if: inputs.assemble_zeroLB && !inputs.prepare_only
+        if: inputs.assemble_zeroLB && !inputs.prepare_only && !inputs.assemble_shards
         env:
           GH_TOKEN: ${{ github.token }}
           LEAN_NUM_THREADS: 1
@@ -205,7 +286,7 @@ jobs:
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
           grep -F "BB6.Agent32Raw30ZeroLB.refinement_literal_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.assemble_zeroLB && !inputs.prepare_only
+        if: always() && inputs.assemble_zeroLB && !inputs.prepare_only && !inputs.assemble_shards
         with:
           name: raw30-zerolb-four-child-assembly
           path: |
@@ -218,7 +299,29 @@ jobs:
             /tmp/raw30/assemble.log
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always() && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846 && !inputs.inspect_build_tools
+        if: always() && inputs.shard_index != '' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards && !inputs.diagnose_pump846 && !inputs.inspect_build_tools
+        with:
+          name: raw30-${{ inputs.branch }}-shard-${{ inputs.shard_index }}
+          path: |
+            /tmp/raw30/proof/*.olean
+            /tmp/raw30/proof/shard-plan.json
+            /tmp/raw30/shard.log
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.assemble_shards && !inputs.prepare_only
+        with:
+          name: raw30-${{ inputs.branch }}-assembled-shards
+          path: |
+            /tmp/raw30/proof/
+            /tmp/raw30/*.lean
+            /tmp/raw30/*.olean
+            /tmp/raw30/*.tsv
+            /tmp/raw30/*.ngram
+            /tmp/raw30/*.run
+            /tmp/raw30/check.log
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards && !inputs.diagnose_pump846 && !inputs.inspect_build_tools && inputs.shard_index == ''
         with:
           name: raw30-packed-${{ inputs.branch }}
           path: |
