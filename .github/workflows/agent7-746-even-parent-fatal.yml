@@ -1,0 +1,38 @@
+name: Agent 7 #746 all-valuation even-parent fatal exclusion
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Exact source commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install pinned Lean
+        run: |
+          set -eu
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check new arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          s=im-results/agent7-746-bitsweep
+          export LEAN_PATH="$s"
+          lean --version
+          git rev-parse HEAD
+          lean -o "$s/EvenParentFatalResidue.olean" "$s/EvenParentFatalResidue.lean" | tee /tmp/axioms
+          if [ -f "$s/EvenParentFatalDecomposition.lean" ]; then
+            lean -o "$s/EvenParentFatalDecomposition.olean" "$s/EvenParentFatalDecomposition.lean" | tee -a /tmp/axioms
+          fi
+          if grep -E 'sorryAx|native_decide|uses sorry' /tmp/axioms; then exit 1; fi
+          echo "PASS: new arithmetic at pinned source"
