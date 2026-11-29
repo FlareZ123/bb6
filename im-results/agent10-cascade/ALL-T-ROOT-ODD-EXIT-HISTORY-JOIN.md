@@ -31,6 +31,10 @@ Eliminating (h) gives the exact terminal-deficit identity
 oxed{D=16p+2K+5-2^{t+1}d.} \tag{1}
 ]
 
+From the current source band, (D\\ge2K+7); combining this with the entry-deficit upper bound and (D_0=2^mD) gives the all-valuation reset-count bound
+\\[
+\\boxed{2^m(2K+7)\\le4p+2K+4.}
+\\]
 The odd-reset child has (x=2u+5=3^{t+1}d). Thus the same source tuple must satisfy one of the already established fatal equations:
 
 - direct odd-output fatality: (x=G(n)=8\cdot2^n-2n-3);
