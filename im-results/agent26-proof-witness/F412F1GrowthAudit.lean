@@ -3,6 +3,7 @@ import F412F1Alternating
 import F412F1Auto
 import F412F1AutoExtra
 import F412F1Side
+import F412F1Binary
 
 #print axioms BB6.Agent26F412F1FiveUnary.never
 #print axioms BB6.Agent26F412F1Alternating.never
@@ -37,3 +38,5 @@ import F412F1Side
 #print axioms BB6.Agent26F412F1Side.Case2.never
 #print axioms BB6.Agent26F412F1Side.Case3.never
 #print axioms BB6.Agent26F412F1Side.Case4.never
+
+#print axioms BB6.Agent26F412F1Binary.never
