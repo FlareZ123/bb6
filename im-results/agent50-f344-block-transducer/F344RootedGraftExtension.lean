@@ -37,7 +37,7 @@ def f344_c0_loop_certificate :
   closeByWitness f344_path1 3 f344_c0_loop_move f344_run3 f344_hole3
     (.lasso 4) (by decide)
 
-/-- Close all checked side-ray children at a branch, retaining all other
+/-- Close all checked blank-ray children at a branch, retaining all other
     off-path children as residuals. -/
 def expandOnlyWithClosures {p : PartialMachine} (hp : RawRootPath p)
     (n : Nat) (mv : Move)
@@ -66,7 +66,11 @@ def expandOnlyWithClosures {p : PartialMachine} (hp : RawRootPath p)
     certified by finite ray witnesses; C0=0LA is the four-step lasso. -/
 def f344_c0_closedFor (actual : Move) :
     Option (WeightedTNFCertificate 7014 (stepAt f344_p1 3 actual) 6) :=
-  if h : actual = ⟨false, false, 2⟩ then
+  if h : actual = f344_c0_loop_move then
+    some (by
+      subst actual
+      exact f344_c0_loop_certificate)
+  else if h : actual = ⟨false, false, 2⟩ then
     some (by
       subst actual
       exact closeByWitness f344_path1 3 ⟨false, false, 2⟩ f344_run3 f344_hole3
