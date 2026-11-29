@@ -42,7 +42,7 @@ def main():
         ns=f'BB6.Agent35.Raw44B10LB.Split.Leaf{i}'
         w['external'].append([i,t,f'Split{i}',ns+'.table',ns+'.never'])
     w['deep']=[r for r in w['deep'] if r[0] not in SPLIT_IDS]
-    for name in ['LateSupport.lean','ChunkRun.lean']:
+    for name in ['LateSupport.lean','ChunkRun.lean','Carry4.lean']:
         (out/name).write_bytes((HERE/name).read_bytes())
     subprocess.run(['node',str(HERE/'chunk_emit.cjs'),str(tree),str(out)],check=True)
     w['bounded']=[]
