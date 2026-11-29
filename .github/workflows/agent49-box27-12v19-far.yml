@@ -121,30 +121,38 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Download accepted Box27 source dependency closure
+      - name: Download source-accepted complete 12/19 child
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46244140472
-          name: raw10-box27-12v19-row-proofs
-          path: /tmp/raw10-box27-12v19-canonical120/old
+          run-id: 46245535510
+          name: raw10-box27-child12v19-complete
+          path: /tmp/raw10-box27-12v19-canonical120/child
       - name: Unpack BB6Coverage source for the canonical parent proof
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-      - name: Compile the exact 121-to-120 conditional parent reduction
+      - name: Generate the source-backed Canonical120 adapter
         run: |
           set -euo pipefail
           D=im-results/agent48-box27-nested-counter
           W=/tmp/raw10-box27-12v19-canonical120
           mkdir -p "$W/generated"
-          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root im-results/agent13-coverage --source-root im-results/agent49-raw10-box27 --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --provenance-input "$D/Box27D12V19Canonical120.lean" --theorem BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120 "$D/Box27D12V19Canonical120.lean" 2>&1 | tee "$W/lean.log"
-          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent48.Box27D12V19Canonical120.twelveNineteenWasResidual BB6.Agent48.Box27D12V19Canonical120.remainingCount120 BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120
+          cp -a "$W/child/generated/." "$W/generated/"
+          python "$D/generate_12v19_canonical120.py" "$W/child/discovery.log" "$W/generated/Box27D12V19Canonical120Source.lean"
+      - name: Compile the exact 121-to-120 source-backed parent reduction
+        run: |
+          set -euo pipefail
+          D=im-results/agent48-box27-nested-counter
+          W=/tmp/raw10-box27-12v19-canonical120
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root im-results/agent13-coverage --source-root im-results/agent49-raw10-box27 --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/child/closure/manifest.json" --precompiled-dir "$W/child/closure" --provenance-input "$D/Box27D12V19Canonical120.lean" --provenance-input "$D/generate_12v19_canonical120.py" --theorem BB6.Agent48.Box27D12V19Canonical120Source.cover_iff_remaining120_of_source --artifact-name raw10-box27-12v19-canonical120-complete "$D/Box27D12V19Canonical120.lean" "$W/generated/Box27D12V19Canonical120Source.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent48.Box27D12V19Canonical120.twelveNineteenWasResidual BB6.Agent48.Box27D12V19Canonical120.remainingCount120 BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120 BB6.Agent48.Box27D12V19Canonical120Source.sourceChildBound BB6.Agent48.Box27D12V19Canonical120Source.cover_iff_remaining120_of_source
       - name: Upload Canonical120 source closure
         uses: actions/upload-artifact@v4
         with:
           name: raw10-box27-12v19-canonical120-adapter
           path: |
             /tmp/raw10-box27-12v19-canonical120/closure/
+            /tmp/raw10-box27-12v19-canonical120/generated/
             /tmp/raw10-box27-12v19-canonical120/lean.log
           if-no-files-found: error
