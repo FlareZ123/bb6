@@ -40,6 +40,8 @@ jobs:
           LEAN_PATH="$build" lean -o "$build/D1RemainingD0Reduce.olean" im-results/agent6-raw139-d1-zeroRD/D1RemainingD0Reduce.lean | tee .tmp/dremainingreduce.log
           LEAN_PATH="$build" lean -o "$build/D1SecondLevel.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel.lean | tee .tmp/dsecondlevel.log
           LEAN_PATH="$build" lean -o "$build/D1SecondLevelFrontier.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevelFrontier.lean | tee .tmp/dfrontier.log
+          LEAN_PATH="$build" lean -o "$build/D1SecondLevel88OfParents.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel88OfParents.lean | tee .tmp/d88parents.log
+          LEAN_PATH="$build" lean -o "$build/D1SecondLevel83Factored.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel83Factored.lean | tee .tmp/d83factored.log
           grep -F "'BB6.Agent6D1SixReduce.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d6reduce.log
           grep -F "'BB6.Agent6D1EightReduce.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d8reduce.log
           grep -F "'BB6.Agent6D1NineReduce.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d9reduce.log
@@ -51,6 +53,8 @@ jobs:
           grep -F "'BB6.Agent6D1NineteenReduce.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/dremainingreduce.log
           grep -F "'BB6.Agent6D1SecondLevel.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/dsecondlevel.log
           grep -F "'BB6.Agent6D1SecondLevelFrontier.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/dfrontier.log
+          grep -F "'BB6.Agent6D1SecondLevel88OfParents.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d88parents.log
+          grep -F "'BB6.Agent6D1SecondLevel83Factored.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d83factored.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d6reduce.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d8reduce.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d9reduce.log
@@ -58,6 +62,8 @@ jobs:
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/dremainingreduce.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/dsecondlevel.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/dfrontier.log
+          ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d88parents.log
+          ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d83factored.log
       - uses: actions/upload-artifact@v4
         with:
           name: agent6-d6-d9-reductions-checked
@@ -69,6 +75,8 @@ jobs:
             .tmp/dremainingreduce.log
             .tmp/dsecondlevel.log
             .tmp/dfrontier.log
+            .tmp/d88parents.log
+            .tmp/d83factored.log
             .tmp/a6-reductions/build/D1SixReduce.olean
             .tmp/a6-reductions/build/D1EightReduce.olean
             .tmp/a6-reductions/build/D1NineReduce.olean
@@ -76,4 +84,6 @@ jobs:
             .tmp/a6-reductions/build/D1RemainingD0Reduce.olean
             .tmp/a6-reductions/build/D1SecondLevel.olean
             .tmp/a6-reductions/build/D1SecondLevelFrontier.olean
+            .tmp/a6-reductions/build/D1SecondLevel88OfParents.olean
+            .tmp/a6-reductions/build/D1SecondLevel83Factored.olean
           retention-days: 14
