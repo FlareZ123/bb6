@@ -59,3 +59,12 @@ The shared Lean source-closure workflow has now accepted:
 The reported axiom dependencies for all three transfer theorems are only Lean's standard `Classical.choice`, `Quot.sound`, and `propext`; no `sorryAx` appears. These are conditional `WeightedBound` transfers, not new halting/nonhalting verdicts for the dominators.
 
 The full 394-member delay-set and 208-inequality source audit is in `RosterWeightedDelayAudit.lean`; its source-closure run is **46294052101** (queued at the time of this update).
+
+
+The ten components where the weighted dominator differs from the primitive dominator are now individually source-checked in `RosterWeightedChangedDoms.lean`, run **46294771333**:
+
+- groups 31, 49, 70 (two components), 118, 177, 267, 313, 322, and 491;
+- each has an exact rooted witness, with source delay 1 or 2 and target delay 0;
+- their primitive offsets tie at zero, so the weighted choice is determined entirely by the checked delay surcharge (group 49 has equal seven-step prefixes; the others have equal one-step prefixes).
+
+All ten `WeightedTransfer` theorems were axiom-audited and depend only on `Classical.choice`, `Quot.sound`, and `propext`. Together with F321 and the two group-6 components, this gives 13 source-accepted component transfers. The full 394-member delay/208-offset certificate is being rerun after correcting its proposition packaging (run **46294801943**).
