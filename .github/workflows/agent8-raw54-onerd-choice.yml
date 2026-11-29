@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA]
+        options: [branches, assemble, zeroLA, packedLC]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -181,5 +181,40 @@ jobs:
             /tmp/zero-la-check.log
             /tmp/zero-la-generate.log
             /tmp/zero-la-generated
+          if-no-files-found: ignore
+          retention-days: 90
+
+  packed-lc:
+    if: inputs.mode == 'packedLC'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct packed certificate and prove exact residual Cover
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54/next/packed
+          G=/tmp/raw54-packed-generated
+          W=/tmp/raw54-packed-compiled
+          mkdir -p "$G"
+          python im-results/agent13-coverage/unpack.py
+          python "$D/build.py" "$G/cert.json"
+          python "$D/emit.py" "$G/cert.json" "$G" 64 160
+          NS=BB6.Agent8Raw54.Packed.Last.covered
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W" --jobs 2 --manifest "$W/manifest.json" --theorem "$NS" --provenance-input "$G/cert.json" "$D/Raw54PackedLastCover.lean" 2>&1 | tee /tmp/raw54-packed-check.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/raw54-packed-check.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onelc-packed-last
+          path: |
+            /tmp/raw54-packed-compiled
+            /tmp/raw54-packed-generated
+            /tmp/raw54-packed-check.log
           if-no-files-found: ignore
           retention-days: 90
