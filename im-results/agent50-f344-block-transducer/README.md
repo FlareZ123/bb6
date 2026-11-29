@@ -96,6 +96,15 @@ The 64 halting input symbols, grouped by control state, are:
 
 The script has not yet been executed in this invocation's local shell or CI; the census is a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
 
+## Connection to the 61-child FAR bank
+
+F344 is an exact completion of canonical FAR child **id 2** in the root-sibling bank:
+- raw residual index 0, parent move 0LA;
+- first-hole slot A1 assigned 0RC;
+- child table: `1RB0RC_0LA---_------_------_------_------`.
+
+Thus any valid FAR certificate for child id 2 covers F344 and all its completions. The unified FAR7 run is [46210311759](https://github.com/FlareZ123/bb6/actions/runs/46210311759). This is a table-inclusion fact, not a certificate or nonhalting proof.
+
 ## Proof objective and limits
 
 The useful next target is a Lean block zipper whose cells are Fin 16, with control (q,offset), and a theorem relating one block transition to at most 31 steps of the existing bit-level SparseZipper. Then identify and prove an inductive update on the 50 Boolean coordinates in W'_n, including exact macro duration. Only after those steps can the D1-avoidance argument yield NeverHalts for F344.
