@@ -164,10 +164,11 @@ def main():
             f"  have hrest : ∀ e ∈ residuals (child {mv}) {child_cut} kid{index:02},\n"
             "      ∀ m, compatible e.2 m → WeightedBound 1000 m := by\n"
             "    intro e he m hm'\n"
+            f"    have hcount := count{index:02}\n"
             f"    have hnil : residuals (child {mv}) {child_cut} kid{index:02} = [] := by\n"
             f"      cases h : residuals (child {mv}) {child_cut} kid{index:02} with\n"
             "      | nil => rfl\n"
-            f"      | cons e es => simp [h] at count{index:02}\n"
+            "      | cons e es => simp [h] at hcount\n"
             "    simp [hnil] at he\n"
             f"  exact BB6.Agent46CanonicalCut.bound_of_residuals {B} {B} (child {mv}) {child_cut} kid{index:02}\n"
             f"    (by omega) (by omega) (child_support {mv}) (child_root {mv})\n"
@@ -177,7 +178,8 @@ def main():
     source += (
         "#print axioms parent_refinement\n"
         "#print axioms frontier_count\n#print axioms frontier_mass\n"
-        "end " + namespace + "\n"
+        + "".join(f"#print axioms child_cover{i:02}\\n" for i in closed)
+        + "end " + namespace + "\n"
     )
     (output / f"{prefix}.lean").write_text(source)
     summary = {
