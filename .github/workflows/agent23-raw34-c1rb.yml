@@ -5,7 +5,7 @@ on:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof]
+        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof, zeroLE25proof]
         default: zeroRB
       resume_run:
         description: Previous representative artifacts for incremental exact source reuse
@@ -73,6 +73,11 @@ jobs:
               --theorem "BB6.Agent23C1ZeroLE.Growth11809.never" \
               --theorem "BB6.Agent23C1ZeroLEGrowth11724.never")
           fi
+          if [[ "$TARGET" == zeroLE25proof ]]; then
+            EXTRAS=("$D/Agent23C1ZeroLEE0Code25Ten.lean" "$D/Agent23C1ZeroLEGrowth18379.lean")
+            THEOREM_ARGS=(--theorem "BB6.Agent23C1ZeroLE.Code25Ten.never" \
+              --theorem "BB6.Agent23C1ZeroLE.Growth18379.never")
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             "${THEOREM_ARGS[@]}" \
             im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
@@ -84,6 +89,10 @@ jobs:
             grep -F "'BB6.Agent23C1ZeroLE.Growth11809.never'" "$W/closure.log"
             grep -F "'BB6.Agent23C1ZeroLE.Bound11768.cover'" "$W/closure.log"
           fi
+          if [[ "$TARGET" == zeroLE25proof ]]; then
+            grep -F "'BB6.Agent23C1ZeroLE.Code25Ten.never'" "$W/closure.log"
+            grep -F "'BB6.Agent23C1ZeroLE.Growth18379.never'" "$W/closure.log"
+          fi
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
       - uses: actions/upload-artifact@v4
         with:
@@ -93,7 +102,7 @@ jobs:
           retention-days: 30
 
   representatives:
-    if: inputs.target != 'zeroLEproof'
+    if: inputs.target != 'zeroLEproof' && inputs.target != 'zeroLE25proof'
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 45
