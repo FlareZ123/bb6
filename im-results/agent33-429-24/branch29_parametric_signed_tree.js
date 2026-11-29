@@ -213,21 +213,35 @@ for (const x of certified) {
   if (x.openLeaves !== 0) throw new Error(`open family in ${x.label}`);
 }
 
+function attemptFamily(label, initial, fuel) {
+  try {
+    const x = analyzeFamily(label, initial, fuel);
+    return {
+      label,
+      status: x.openLeaves === 0 ? "closed-within-fuel32" : "open-leaf-within-fuel32",
+      openLeaves: x.openLeaves,
+      maxDepth: x.maxDepth
+    };
+  } catch (e) {
+    if (!String(e).includes("fuel exhausted")) throw e;
+    return { label, status: "fuel-exhausted-within-32" };
+  }
+}
+
 const unresolved = [];
 for (const r of K31) {
   if (r === 1023 || r === 2047) continue;
-  try {
-    analyzeFamily(`k=${r}+2048*j`, residueInitial(r), 32);
-    unresolved.push({ residue: r, status: "closed-within-fuel32" });
-  } catch (e) {
-    if (!String(e).includes("fuel exhausted")) throw e;
-    unresolved.push({ residue: r, status: "not-closed-within-fuel32" });
-  }
+  unresolved.push(attemptFamily(
+    `k=${r}+2048*j`,
+    residueInitial(r),
+    32
+  ));
 }
-unresolved.push({
-  residue: 2047,
-  status: "split: k=2047+4096*n closed; k=4095+4096*n not closed within fuel32"
-});
+unresolved.push(attemptFamily(
+  "k=4095+4096*n (odd-j half of k=2047+2048*j)",
+  { uA: 196608n, uB: 196608n, DA: 393216n, DB: 393234n },
+  32
+));
 
 console.log(JSON.stringify({
   sourceRosterSize: K31.length,
