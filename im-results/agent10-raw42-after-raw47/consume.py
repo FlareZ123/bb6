@@ -227,6 +227,10 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     assert receipt["raw39_la_source_pin"] == raw39_pin
     assert module_map["Raw39LAComplete"]["source_sha256"] == raw39_pin["source_sha256"]
     assert module_map["Raw39LAComplete"]["olean_sha256"] == raw39_pin["canonical_olean_sha256"]
+    canonical40_pin = canonical37_export.validate_canonical40_source_pin(
+        evidence_dir, raw112, module_map
+    )
+    assert receipt["canonical40_source_pin"] == canonical40_pin
     stage_index = json.loads((evidence_dir / "replay-stage-index.json").read_text())
     assert stage_index["schema_version"] == 1
     stage_entries = stage_index["stage_modules"]
