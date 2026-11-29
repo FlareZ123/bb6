@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw44-b10ra-sparse", "raw44-b10ra-parent", "raw44-b10lb-parent"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -264,6 +264,10 @@ jobs:
             esac
             test -f "$PROOF_ROOT"
             test -f im-results/agent16-raw44/prepare_b10ra_sparse.py
+          elif [[ "$PREPARATION_PROFILE" == "raw44-b10ra-child" ]]; then
+            [[ "$PROOF_ROOT" == "im-results/agent16-raw44/Raw44B10RAChildCover.lean" ]]
+            test -f "$PROOF_ROOT"
+            test -f im-results/agent16-raw44/b1-0RA-frontier-witnesses.json
           elif [[ "$PREPARATION_PROFILE" == "raw44-b10ra-parent" ]]; then
             [[ "$PROOF_ROOT" == "im-results/agent16-raw44/Raw44TopJoinB10RA.lean" ]]
             test -f "$PROOF_ROOT"
@@ -606,6 +610,22 @@ jobs:
             python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
             test -s "im-results/agent16-raw44/Raw44B10RASparse${id}.lean"
           done
+      - name: Generate standalone Raw44 B1=0RA child Cover
+        if: ${{ inputs.preparation_profile == 'raw44-b10ra-child' }}
+        run: |
+          set -euo pipefail
+          for id in 133 136; do
+            python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
+          done
+          out=im-results/agent16-raw44/generated-b10ra-parent
+          mkdir -p "$out"
+          node im-results/agent16-raw44/canonical_search.cjs '{"b1":"0RA"}' > "$RUNNER_TEMP/raw44-b10ra-tree.json"
+          python3 im-results/agent16-raw44/reproduce_b1lc.py "$out" \
+            --b1 0RA --tree "$RUNNER_TEMP/raw44-b10ra-tree.json" \
+            --witnesses im-results/agent16-raw44/b1-0RA-frontier-witnesses.json \
+            --module-nodes 3000 --threshold 145 --ngram-group-size 32 --ngram-max-bytes 0
+          test -s "$out/Raw44B10RAClosedAssembled.lean"
+
       - name: Generate exact Raw44 B1=0RA parent and eight-premise join source
         if: ${{ inputs.preparation_profile == 'raw44-b10ra-parent' }}
         env:
@@ -1134,6 +1154,15 @@ jobs:
           jobs=2
           if [[ "$PREPARATION_PROFILE" == "raw44-b10ra-sparse" ]]; then
             provenance+=(--provenance-input im-results/agent16-raw44/prepare_b10ra_sparse.py)
+            provenance+=(--provenance-input im-results/agent16-raw44/b1-0RA-frontier-witnesses.json)
+            provenance+=(--provenance-input im-results/agent47-raw111-cut/ngram_sparse.cpp)
+            provenance+=(--provenance-input im-results/agent47-raw111-cut/emit_sparse.py)
+          fi
+          if [[ "$PREPARATION_PROFILE" == "raw44-b10ra-child" ]]; then
+            overrides+=(--source-root im-results/agent16-raw44/generated-b10ra-parent)
+            provenance+=(--provenance-input im-results/agent16-raw44/prepare_b10ra_sparse.py)
+            provenance+=(--provenance-input im-results/agent16-raw44/canonical_search.cjs)
+            provenance+=(--provenance-input im-results/agent16-raw44/reproduce_b1lc.py)
             provenance+=(--provenance-input im-results/agent16-raw44/b1-0RA-frontier-witnesses.json)
             provenance+=(--provenance-input im-results/agent47-raw111-cut/ngram_sparse.cpp)
             provenance+=(--provenance-input im-results/agent47-raw111-cut/emit_sparse.py)
