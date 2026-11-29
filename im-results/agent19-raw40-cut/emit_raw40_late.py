@@ -27,7 +27,7 @@ def family (n : Nat) : Z0 := ⟨{q},{bl(l)},pre++rep period n++tailWord⟩
             segments.append(label)
             source+=f'theorem {label} : run0 table {length} {cfg(old)} = some {cfg(cur)} := by rfl\n'
         if cur != (q,l,pre+tail):
-            raise AssertionError(f'pump entry endpoint mismatch for {c}/{i}: {cur!r} != {(q,l,pre+tail)!r}')
+            print(f'[pump] entry endpoint mismatch for {c}/{i}: simulated {cur!r}, expected {(q,l,pre+tail)!r}; leaving final equality to Lean')
         source+=f'theorem entry : run0 table {entry} ⟨0,[],[]⟩ = some (family 0) := by\n'
         if not segments:
             source+='  rfl\n'
