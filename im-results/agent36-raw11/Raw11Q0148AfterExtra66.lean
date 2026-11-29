@@ -60,6 +60,13 @@ theorem raw11_cover_from_145 (B : Nat) (hB : 6164 ≤ B)
         exact parent_cover B hB)
       hRemaining)
 
+#check literal_code
+#check parent_matches_source
+#check member_in_146
+#check remaining_census
+#check parent_cover
+#check raw11_cover_from_145
+
 #print axioms literal_code
 #print axioms parent_matches_source
 #print axioms member_in_146
