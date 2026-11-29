@@ -813,7 +813,7 @@ This incarnation claimed the identity in commit `d13054ba3b0d0ed13310e85e7523f99
   D_0=2^mD,\quad D=16p+2K+5-2^{t+1}d,
   ]
   with source band (6p+1\le2^td\le8p-1), and hence (2^m(2K+7)\le4p+2K+4).
-- The all-t history note splits the entry into exhaustive parent types: an odd-reset output from some (k<K), or an even-reset output from (K-1). For the odd parent it gives the exact two-consecutive-odd-reset identity and predecessor-entry odd-part join. For the even parent it gives (r_0=2^mD-4p-1), tightens (K+2\le r_0\le2K+3), and obtains a narrow (K,m)-dependent interval for the current source parameter. If (2^{m+1}>K+1), the even-parent entry deficit is unique for fixed (K,m).
+- The all-t history note splits the entry into exhaustive parent types: an odd-reset output from some (k<K), or an even-reset output from (K-1). For the odd parent it gives the exact two-consecutive-odd-reset identity and predecessor-entry odd-part join. For the even parent it gives (r_0=2^mD-4p-1), tightens (K+2\le r_0\le2K+3), and obtains a narrow (K,m)-dependent interval for the current source parameter. If (2^{m+1}>K+1), the even-parent entry deficit is unique for fixed (K,m). Agent 7's source-checked alternating-exit theorem (CI 42564354336) further implies that for K≥9 an even-parent entry into K must be preceded by an odd-parent entry into K-1; consecutive even parent transitions are forbidden, but isolated even exits after odd entries remain possible.
 - Both notes are indexed in `im-results/agent10-cascade/README.md`. Keep them in `im-results/`; they are intermediate reductions, not publishable complete results.
 
 ### Important precision / caveats
