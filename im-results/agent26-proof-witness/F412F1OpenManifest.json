@@ -1,18 +1,13 @@
 [
   {
     "file": "F412TreeF10LA.lean",
-    "open": [
-      "1RB0LE1LC0LB1RF0LD0RE1LB1RC---1RC0LA",
-      "1RB1RC1LC1LD1RF0LD0RE1LB1RC---0LD0LA",
-      "1RB1RC1LC1LD1RF0LD0RE1LB1RC---1LA0LA",
-      "1RB1RD1LC---1RF0LD0RE1LB1RC1RF0RA0LA"
-    ],
+    "open": [],
     "stats": {
       "window": 3211,
       "last": 1087,
       "split": 187,
-      "external": 0,
-      "open": 4,
+      "external": 4,
+      "open": 0,
       "maxWidth": 9,
       "maxSteps": 90,
       "states": 110886
