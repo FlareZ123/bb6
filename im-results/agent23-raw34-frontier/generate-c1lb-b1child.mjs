@@ -32,15 +32,14 @@ function trace(codes,maxSteps=1200){
 function sideWitness(hist,entryLimit=600,periodLimit=300){
  const max=Math.min(hist.length,entryLimit);
  for(let entry=0;entry<max;entry++){
+  const a=hist[entry]; let minHead=a.h,maxHead=a.h;
   for(let j=entry+1;j<Math.min(hist.length,entry+periodLimit+1);j++){
-   const a=hist[entry],b=hist[j],delta=b.h-a.h;
+   minHead=Math.min(minHead,hist[j-1].h);maxHead=Math.max(maxHead,hist[j-1].h);
+   const b=hist[j],delta=b.h-a.h;
    if(a.q!==b.q)continue;
    for(const right of [true,false]){
     if(right?delta<0:delta>0)continue;
-    let boundary=right?Infinity:-Infinity;
-    for(let t=entry;t<j;t++){
-     boundary=right?Math.min(boundary,hist[t].h):Math.max(boundary,hist[t].h);
-    }
+    const boundary=right?minHead:maxHead;
     if([...a.ones].some(x=>(right?x>=boundary:x<=boundary)&&!b.ones.has(x+delta)))continue;
     if([...b.ones].some(y=>(right?y-delta>=boundary:y-delta<=boundary)&&!a.ones.has(y-delta)))continue;
     return {entry,period:j-entry,right,boundary};
@@ -49,7 +48,7 @@ function sideWitness(hist,entryLimit=600,periodLimit=300){
  }
  return null;
 }
-const pumps=new Map();
+const pumps=new Map(JSON.parse(readFileSync(new URL("./c1lb-growth-witnesses.json",import.meta.url),"utf8")).map(([p,c])=>[key(p),c]));
 let pending=b.rows.map((p,i)=>({p,i})),certs=new Map();
 for(const limit of [4,5,6]){
  if(!pending.length)break;
@@ -66,7 +65,7 @@ for(const {p,i} of pending){
  const w=sideWitness(hist,600,300);
  if(w)sideCerts.set(i,w);
 }
-pending=pending.filter(({i})=>!sideCerts.has(i));
+pending=pending.filter(({i,p})=>!sideCerts.has(i)&&!pumps.has(key(p)));
 if(pending.length){
   writeFileSync(join(out,"unresolved.json"),JSON.stringify({parent,B,nodes:b.nodes.length,rows:nr,far:certs.size,side:sideCerts.size,unresolved:pending},null,2)+"\n");
   throw new Error("unresolved capped leaves: "+pending.length);
@@ -178,5 +177,5 @@ ${names.map(x=>"  · exact "+x.childns+".cover").join("\n")}
 end ${childns}`);
 }
 emitTree(stem,ns,parent,0,b.nodes.length);
-writeFileSync(join(out,stem+".json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,side:sideCerts.size,unresolved:0,ordinary_bound:b.bound,cap},null,2)+"\n");
+writeFileSync(join(out,stem+".json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,side:sideCerts.size,growth:nr-certs.size-sideCerts.size,unresolved:0,ordinary_bound:b.bound,cap},null,2)+"\n");
 console.log("Generated exact subtree plan; kernel certification pending.");
