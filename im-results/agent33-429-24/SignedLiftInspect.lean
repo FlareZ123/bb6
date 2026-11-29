@@ -6,6 +6,10 @@ import SignedSource
 #check Signed429.signedCert_sound
 #check Signed429.Safe
 #check Signed429.Block
+#print Signed429.bad
+#print Signed429.Closed._f
+#print Signed429.signedCert._f
+#print Signed429.Block
 #print Signed429.Closed
 #print Signed429.ReachLaws
 #print Signed429.signedCert
