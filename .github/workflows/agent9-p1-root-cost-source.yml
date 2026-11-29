@@ -1,0 +1,27 @@
+name: Agent 9 P1 root-cost source invariant
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile authentic root OddCone potential
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="im-results/agent9-p1-high-depth:im-results/agent43-p1-high-cost-reset-count:im-results/agent1-p1-map:im-results/agent47-p1-finite-inverse:im-results/agent1-p1-quarter:im-results/agent28-p1-word-automaton:im-results/agent50-p1-subwall:im-results/agent50-p1-dyadic-width:im-results/agent9-p1-first-return:im-results/agent45-p1-delayed-carry:im-results/agent28-p1-modular-screen:im-results/agent28-p1-delayed-carry:im-results/agent9-p1-reverse-block:im-results/agent28-p1-full-prefix:im-results/agent50-p1-residue"
+          python tools/lean_compile_deps.py im-results/agent9-p1-high-depth/RootCostPotentialSource.lean | tee /tmp/agent9-root-cost-source.log
+          grep -F "source_oddCone_wall_root_cost_identity" /tmp/agent9-root-cost-source.log
+          grep -F "source_oddCone_wall_root_cost_mod" /tmp/agent9-root-cost-source.log
+          if grep -Eq 'sorryAx|error:' /tmp/agent9-root-cost-source.log; then exit 1; fi
