@@ -72,7 +72,7 @@ theorem advance (a b : Nat) : run0 p (24*b+20) (mid a (b+1)) = some (mid (a+1) b
     have h3 := sweepA (2*j+1) (false::ones (4*a+4)) [true]
     rw [List.append_assoc [false,false,false],show [true]=ones 1 by rfl,← ones_add] at h3
     have h4 := finish (ones (4*a+4)) (ones (2*j+2))
-    have H := join0 (join0 (join0 h1 (by simpa only [show 2*(j+1)+2=2*j+1+1+1 by omega,ones_succ,List.cons_append,List.nil_append,rep] using h2)) h3) h4
+    have H := join0 (join0 (join0 h1 (by simpa only [show 2*(j+1)+2=2*j+1+1+1+1 by omega,ones_succ,List.cons_append,List.nil_append,rep] using h2)) h3) h4
     rw [show 2*(j+1)+10+9+11*(2*j+1)+12=24*(j+1)+20 by omega] at H
     unfold mid
     rw [show 4*(a+1)+2=4*a+4+1+1 by omega,show 2*(j+1)+1=2*j+2+1 by omega]
