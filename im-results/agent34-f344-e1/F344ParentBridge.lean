@@ -148,16 +148,11 @@ def raw0F344ParentResiduals : List (List Move × PartialMachine) :=
     cylinders from the four refinements: 75 in total. -/
 theorem raw0F344ParentResiduals_count :
     raw0F344ParentResiduals.length = 75 := by
-  classical
-  simp [raw0F344ParentResiduals, raw0F344ParentFrontier, f344ParentFrontier,
-    expandOnlyWithClosures, expandOnly, f344_c0_closedFor,
-    f344_d0_closedFor, f344_e0_closedFor, f344_f1_closedFor,
-    c0ClosedFor, d0ClosedFor, e0ClosedFor, f1ClosedFor,
-    c0_0LB, c0_0RA, c0_0RB, c0_1LB, c0_1RA, c0_1RB,
-    d0_0LA, d0_0LB, d0_0RA, d0_1LB, d0_1RA,
-    e0_0LA, e0_0LB, e0_1LB, f1_0LA, f1_0RA,
-    f344_f1lf_move, f344_f1le_move, residuals, allMoves, raw0ClosedMoves] <;>
-    decide +kernel
+  change (residuals (raw0F344Graft f344ParentFrontier)).length = 75
+  rw [raw0F344Graft_count]
+  simp only [f344ParentFrontier, expandOnlyWithClosures_residual_count,
+    residuals, List.length_nil]
+  decide +kernel
 
 /-- Every completion of Raw0 is weighted-good or lies in one of the exact
     75 residual cylinders after the p5/F1 sibling grafts. -/
