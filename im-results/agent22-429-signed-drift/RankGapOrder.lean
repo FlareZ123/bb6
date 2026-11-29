@@ -100,6 +100,42 @@ theorem period_of_terminal {b L t N s a : Nat} (hb : 0 < b) (hL : 0 < L)
     show i+1+a = i+a+1 by omega] at h1
   exact Nat.eq_of_mul_eq_mul_left hL (by omega)
 
+/-- Anti-periods are stronger: two weak-cone residues cannot be
+additive inverses unless both vanish. Terminal cancellation is allowed. -/
+theorem zero_of_antiperiod {b L t N s a : Nat} (hL : 0 < L)
+    (z d : Nat → Nat)
+    (hc : ∀ i, t≤i → i≤N → 3*z i≤L)
+    (hs : ∀ i, t≤i → i<N → b*z (i+1)=z i+L*d i)
+    (hd : L ∣ b^s*(b^a+1)*z N) :
+    (∀ i, t≤i → i+a+s≤N → z i=0 ∧ z (i+a)=0) ∧
+    (∀ i, t≤i → i+a+s<N → d i=0) := by
+  obtain ⟨k,hk⟩ := hd
+  have he : ∀ i, t≤i → i+a+s≤N → z i=0 ∧ z (i+a)=0 := by
+    intro i hit hiN
+    let j := N-(i+a+s)
+    have hj : i+a+s+j=N := by dsimp [j]; omega
+    have h1 := iter_mod b L z d hs i (a+s+j) hit (by omega)
+    have h2 := iter_mod b L z d hs (i+a) (s+j) (by omega) (by omega)
+    rw [show i+(a+s+j)=N by omega] at h1
+    rw [show i+a+(s+j)=N by omega] at h2
+    have hprod : b^(a+s+j)*z N+b^(s+j)*z N=L*(k*b^j) := by
+      rw [Nat.pow_add b (a+s) j, Nat.pow_add b a s, Nat.pow_add b s j, ← Nat.mul_assoc L k (b^j), ← hk, Nat.mul_add, Nat.mul_one, Nat.add_mul, Nat.add_mul]
+      congr 1 <;> ac_rfl
+    have hsum : (z i+z (i+a))%L=0 := by
+      rw [Nat.add_mod, h1, h2, ← Nat.add_mod, hprod]
+      simp
+    have hlt : z i+z (i+a)<L := by
+      have h1 := hc i hit (by omega)
+      have h2 := hc (i+a) (by omega) (by omega)
+      omega
+    rw [Nat.mod_eq_of_lt hlt] at hsum
+    omega
+  refine ⟨he,?_⟩
+  intro i hit hiN
+  have hh := hs i hit (by omega)
+  rw [(he i hit (by omega) (by omega)).1,(he (i+1) (by omega) (by omega)).1, Nat.mul_zero, Nat.zero_add] at hh
+  exact Nat.eq_of_mul_eq_mul_left hL (by simpa using hh.symm)
+
 /-- Any common factor of the rank gap supported on the radix is also a
 factor of the slope until the last few positions. -/
 theorem slope_divisible {b L g t N s : Nat} (z d : Nat → Nat)
@@ -210,6 +246,7 @@ theorem shared_affine_cone {b N P t : Nat} (hb : 0 < b)
 
 #print axioms period_of_gap
 #print axioms period_of_terminal
+#print axioms zero_of_antiperiod
 #print axioms slope_divisible
 #print axioms shared_affine_cone
 end RankGapOrder
