@@ -59,10 +59,19 @@ jobs:
           batch=".tmp/raw41-source-auto/a36-batch-auto-${{ inputs.shard }}.json"
           boundary="im-results/agent36-raw41/certificates/boundary-pumps-$INDEX.json"
           if [ -f "$boundary" ]; then batch="$boundary"; fi
-          python3 im-results/agent36-raw41/close_auto_batch.py \
-            --batch "$batch" \
-            --index ${{ inputs.index }} \
-            --out .tmp/raw41-target-${{ inputs.index }}-auto "${extra[@]}"
+          if [ '${{ inputs.index }}' = 21 ]; then
+            python3 im-results/agent36-raw41/close_candidate.py \
+              --index 21 --dfa 5 --time 900 --late 2:1663:9 --min-bound 2000 \
+              --manual "20:Raw41New021UnaryPair:(BB6.Agent36Raw41Child021.table false):BB6.Agent36Raw41Child021.never20" \
+              --manual "21:Raw41New021UnaryPair:(BB6.Agent36Raw41Child021.table true):BB6.Agent36Raw41Child021.never21" \
+              --out .tmp/raw41-target-21-auto
+            test "$(python3 -c 'import json;print(json.load(open(".tmp/raw41-target-21-auto/summary.json"))["remaining_after_manual"])')" = 0
+          else
+            python3 im-results/agent36-raw41/close_auto_batch.py \
+              --batch "$batch" \
+              --index ${{ inputs.index }} \
+              --out .tmp/raw41-target-${{ inputs.index }}-auto "${extra[@]}"
+          fi
           ls -lh .tmp/raw41-target-${{ inputs.index }}-auto/lean/
       - uses: actions/upload-artifact@v4
         if: always()
