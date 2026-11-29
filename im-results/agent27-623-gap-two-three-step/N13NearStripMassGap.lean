@@ -437,6 +437,115 @@ theorem target_halt_implies_far_n13_far_n14_or_deeper
 #print axioms target_halt_implies_far_n13_far_n14_or_deeper
 
 
+
+/-! ## Complete n=14 strip exclusion -/
+
+theorem n14_far_mass_bounds (m L : Nat)
+    (hmLo : 1594320 <= m) (hmHi : m <= 4782965)
+    (hgap : absDiff L (13*m) <= 579) :
+    22319901 <= L+m ∧ L+m <= 66962089 := by
+  have hg := absDiff_le_both L (13*m) 579 hgap
+  constructor <;> omega
+
+/-- No genuine blank-root state in the n=14 far 13:1 predecessor strip. -/
+theorem n14_far_ratio_root_excluded (n a d : Nat)
+    (hseen : run n = some (HighLevelState.D a d))
+    (hmLo : 1594320 <= min a d) (hmHi : min a d <= 4782965)
+    (hgap : absDiff (max a d) (13 * min a d) <= 579) :
+    False := by
+  have hmass := n14_far_mass_bounds (min a d) (max a d) hmLo hmHi hgap
+  have hnotLo : ¬ n <= 60 := by
+    intro hn
+    have hm := run_mass_mono n 60 a d 10327618 11677272
+      (by omega) hseen root_run_60
+    omega
+  have hnotHi : ¬ 66 <= n := by
+    intro hn
+    have hm := run_mass_mono 66 n 17308788 69010188 a d
+      hn root_run_66 hseen
+    omega
+  have hcases : n = 61 ∨ n = 62 ∨ n = 63 ∨ n = 64 ∨ n = 65 := by omega
+  rcases hcases with h61 | h62 | h63 | h64 | h65
+  · subst n
+    have hEq : some (HighLevelState.D 1349644 30982903) =
+        some (HighLevelState.D a d) := root_run_61.symm.trans hseen
+    cases hEq
+    have hmin : min 1349644 30982903 = 1349644 := by decide
+    rw [hmin] at hmLo
+    omega
+  · subst n
+    have hEq : some (HighLevelState.D 29633260 4048956) =
+        some (HighLevelState.D a d) := root_run_62.symm.trans hseen
+    cases hEq
+    have hmax : max 29633260 4048956 = 29633260 := by decide
+    have hmin : min 29633260 4048956 = 4048956 := by decide
+    rw [hmax, hmin] at hgap
+    have hr := absDiff_le_both 29633260 (13 * 4048956) 579 hgap
+    omega
+  · subst n
+    have hEq : some (HighLevelState.D 25584296 12146906) =
+        some (HighLevelState.D a d) := root_run_63.symm.trans hseen
+    cases hEq
+    have hmin : min 25584296 12146906 = 12146906 := by decide
+    rw [hmin] at hmHi
+    omega
+  · subst n
+    have hEq : some (HighLevelState.D 13437378 36440768) =
+        some (HighLevelState.D a d) := root_run_64.symm.trans hseen
+    cases hEq
+    have hmin : min 13437378 36440768 = 13437378 := by decide
+    rw [hmin] at hmHi
+    omega
+  · subst n
+    have hEq : some (HighLevelState.D 23003382 40312177) =
+        some (HighLevelState.D a d) := root_run_65.symm.trans hseen
+    cases hEq
+    have hmin : min 23003382 40312177 = 23003382 := by decide
+    rw [hmin] at hmHi
+    omega
+
+/-- No genuine blank-root state in either n=14 terminal predecessor strip. -/
+theorem no_n14_thin_strip_root (t u v : Nat)
+    (hroot : run t = some (HighLevelState.D u v))
+    (hlo : 3^13-3 <= min u v) (hhi : min u v+3 < 3^14)
+    (hs : thinStrip u v 14) : False := by
+  have h14lo : 3^13-3 = 1594320 := by decide
+  have h14hi : 3^14 = 4782969 := by decide
+  rw [h14lo] at hlo
+  rw [h14hi] at hhi
+  have hmhi : min u v <= 4782965 := by omega
+  unfold thinStrip at hs
+  dsimp at hs
+  rcases hs with hfar | hnear
+  · have hgap : absDiff (max u v) (13*min u v) <= 579 := by
+      unfold absDiff
+      split <;> omega
+    exact (n14_far_ratio_root_excluded t u v hroot hlo hmhi hgap).elim
+  · have hgap : absDiff (4*max u v) (7*min u v) <= 373 := by
+      unfold absDiff
+      split <;> omega
+    exact (n14_near_ratio_root_excluded t u v hroot hlo hmhi hgap).elim
+
+/-- With all n=14 root strips excluded, a target halt has scale n≥15. -/
+theorem target_halt_implies_n15_or_deeper
+    (hh : BusyBeaver.IsHalt target) :
+    ∃ t u v n, run t = some (HighLevelState.D u v) ∧
+      15 <= n ∧ 3^(n-1)-3 <= min u v ∧ min u v+3 < 3^n ∧
+      thinStrip u v n := by
+  obtain ⟨t,u,v,n,hroot,hn,hlo,hhi,hcase⟩ :=
+    target_halt_implies_far_n14_or_deeper hh
+  rcases hcase with h14far | h15plus
+  · have ⟨h14,hgap⟩ := h14far
+    subst n
+    have h14lo : 3^13-3 = 1594320 := by decide
+    have h14hi : 3^14 = 4782969 := by decide
+    rw [h14lo] at hlo
+    rw [h14hi] at hhi
+    have hmhi : min u v <= 4782965 := by omega
+    exact (n14_far_ratio_root_excluded t u v hroot hlo hmhi hgap).elim
+  · obtain ⟨h15,hs⟩ := h15plus
+    exact ⟨t,u,v,n,hroot,by omega,hlo,hhi,hs⟩
+
 /-! ## n=15 near-strip extension -/
 
 theorem root_run_60 : run 60 = some (HighLevelState.D 10327618 11677272) := by
@@ -452,6 +561,12 @@ theorem root_run_63 : run 63 = some (HighLevelState.D 25584296 12146906) := by
   decide +kernel
 
 theorem root_run_64 : run 64 = some (HighLevelState.D 13437378 36440768) := by
+  decide +kernel
+
+theorem root_run_65 : run 65 = some (HighLevelState.D 23003382 40312177) := by
+  decide +kernel
+
+theorem root_run_66 : run 66 = some (HighLevelState.D 17308788 69010188) := by
   decide +kernel
 
 /-- The n=15 near 7:4 strip forces the total root mass into this interval. -/
@@ -554,36 +669,31 @@ theorem no_n15_near_thin_strip_root (t u v : Nat)
 
 /-- After excluding the near branches through n=15, a target halt must use
 a far strip at n=14 or 15, or have scale n≥16. -/
-theorem target_halt_implies_far_n14_n15_or_deeper
+theorem target_halt_implies_far_n15_or_deeper
     (hh : BusyBeaver.IsHalt target) :
     ∃ t u v n, run t = some (HighLevelState.D u v) ∧
-      14 <= n ∧ 3^(n-1)-3 <= min u v ∧ min u v+3 < 3^n ∧
-      ((n = 14 ∧ absDiff (max u v) (13*min u v) <= 579) ∨
-       (n = 15 ∧ absDiff (max u v) (13*min u v) <= 614) ∨
+      15 <= n ∧ 3^(n-1)-3 <= min u v ∧ min u v+3 < 3^n ∧
+      ((n = 15 ∧ absDiff (max u v) (13*min u v) <= 614) ∨
        (16 <= n ∧ thinStrip u v n)) := by
-  obtain ⟨t,u,v,n,hroot,hn,hlo,hhi,hcase⟩ :=
-    target_halt_implies_far_n14_or_deeper hh
+  obtain ⟨t,u,v,n,hroot,hn,hlo,hhi,hs⟩ :=
+    target_halt_implies_n15_or_deeper hh
   by_cases h16 : 16 <= n
-  · rcases hcase with h14far | ⟨h15,hs⟩
-    · omega
-    · exact ⟨t,u,v,n,hroot,hn,hlo,hhi,Or.inr (Or.inr ⟨h16,hs⟩)⟩
-  · have hn14or15 : n = 14 ∨ n = 15 := by omega
-    rcases hn14or15 with h14 | h15
-    · subst n
-      rcases hcase with hfar | h15plus
-      · exact ⟨t,u,v,14,hroot,by omega,hlo,hhi,Or.inl hfar⟩
-      · omega
-    · subst n
-      rcases hcase with h14far | h15plus
-      · omega
-      · obtain ⟨_,hs⟩ := h15plus
-        have hfar := no_n15_near_thin_strip_root t u v hroot hlo hhi hs
-        have hgap : absDiff (max u v) (13*min u v) <= 614 := by
-          unfold absDiff
-          split <;> omega
-        exact ⟨t,u,v,15,hroot,by omega,hlo,hhi,Or.inr (Or.inl ⟨rfl,hgap⟩)⟩
+  · exact ⟨t,u,v,n,hroot,hn,hlo,hhi,Or.inr ⟨h16,hs⟩⟩
+  · have h15 : n = 15 := by omega
+    subst n
+    have hfar := no_n15_near_thin_strip_root t u v hroot hlo hhi hs
+    have hgap : absDiff (max u v) (13*min u v) <= 614 := by
+      unfold absDiff
+      split <;> omega
+    exact ⟨t,u,v,15,hroot,by omega,hlo,hhi,Or.inl ⟨rfl,hgap⟩⟩
 
-
+#print axioms root_run_65
+#print axioms root_run_66
+#print axioms n14_far_mass_bounds
+#print axioms n14_far_ratio_root_excluded
+#print axioms no_n14_thin_strip_root
+#print axioms target_halt_implies_n15_or_deeper
+#print axioms target_halt_implies_far_n15_or_deeper
 #print axioms n13_far_mass_bounds
 #print axioms n13_far_ratio_root_excluded
 #print axioms no_n13_thin_strip_root
