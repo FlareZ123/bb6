@@ -11,7 +11,10 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
 
 def generate_certified_sources(cfg, out):
-    certified = [target for target in cfg.get("certified", []) if target.get("kind") != "static"]
+    for target in cfg.get("certified", []):
+        if target.get("kind") == "drift":
+            subprocess.run([sys.executable, str(HERE/"emit_raw17_drift.py"), str(out/"generated")],check=True)
+    certified = [target for target in cfg.get("certified", []) if target.get("kind") not in ("static","drift")]
     if not certified:
         return
     generator = HERE.parent / "agent13-block-far" / "generate_multi.py"
@@ -30,17 +33,28 @@ def generate_certified_sources(cfg, out):
             minimize_left=False, sparse=False, left_mode=target.get("left_mode","runs")
         )
         if target.get("auto_bridge"):
-            assert not target["flip"] and target.get("width",3) in (2,3)
+            assert target.get("width",3) in (2,3)
             ns = "BB6BlockFAR2" if target.get("width",3)==2 else "BB6BlockFAR"
             mod = target["module"]
             generated = out/"generated"
             generated.mkdir(exist_ok=True)
+            imports = "import MirrorTransport\n" if target["flip"] else ""
+            machine = f"{ns}.{mod}.machine"
+            never = f"{ns}.{mod}.never"
+            transport = ""
+            if target["flip"]:
+                transport = (
+                    f"def originalMachine : BB6BlockFAR.Table := BB6BlockFAR.mirrorTable {machine}\n"
+                    f"theorem neverOriginal : ∀ n, ∃ c, BB6BlockFAR.run originalMachine n BB6BlockFAR.primBlank = some c := by\n"
+                    f"  apply BB6BlockFAR.never_of_mirror originalMachine\n"
+                    f"  intro n\n  simpa [originalMachine, BB6BlockFAR.mirrorTable_involutive] using {never} n\n")
+                machine, never = "originalMachine", "neverOriginal"
             (generated/(target["import_module"]+".lean")).write_text(
-                f"import BlockFARBridge\nimport {mod}Proof\nimport WeightedTNF\n"
-                f"namespace BB6Generated.{mod}\nopen BB6Coverage BB6.Agent13BlankDelay\n"
-                f"def sourceTable : PartialMachine := BB6BlockFAR.partialTable {ns}.{mod}.machine\n"
+                f"import BlockFARBridge\nimport {mod}Proof\nimport WeightedTNF\n{imports}"
+                f"namespace BB6Generated.{mod}\nopen BB6Coverage BB6.Agent13BlankDelay\n{transport}"
+                f"def sourceTable : PartialMachine := BB6BlockFAR.partialTable {machine}\n"
                 f"theorem safe (m : Machine) (hm : compatible sourceTable m) : WeightedBound 1000 m :=\n"
-                f"  weighted_never 1000 m (BB6BlockFAR.transfer_never _ m hm {ns}.{mod}.never)\n"
+                f"  weighted_never 1000 m (BB6BlockFAR.transfer_never _ m hm {never})\n"
                 f"#print axioms safe\nend BB6Generated.{mod}\n")
 
 def main():
