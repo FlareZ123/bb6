@@ -13,9 +13,11 @@ BOUND = 20000
 PARENTS = [(17,155,367,[7,24,11,20,14,17,6,13,12,11,8,24]),
            (19,578,566,[7,24,11,8,14,19,6,13,4,21,3,24])]
 
-def generate(root: Path, out: Path):
+def generate(root: Path, out: Path, codes=(17, 19)):
     out.mkdir(parents=True, exist_ok=True)
     for code, ident, step, table in PARENTS:
+        if code not in codes:
+            continue
         data = [json.loads(line) for line in (root / f'd6c{code}' / f'late-{ident}.jsonl').read_text().splitlines()]
         assert len(data) == 24
         namespace = f'D6Late{code}'
@@ -45,4 +47,6 @@ def generate(root: Path, out: Path):
         (out/f'{namespace}.lean').write_text(''.join(parts))
 
 if __name__ == '__main__':
-    generate(Path(sys.argv[1]), Path(sys.argv[2]))
+    codes = tuple(map(int, sys.argv[3:])) or (17, 19)
+    assert set(codes) <= {17, 19}
+    generate(Path(sys.argv[1]), Path(sys.argv[2]), codes)

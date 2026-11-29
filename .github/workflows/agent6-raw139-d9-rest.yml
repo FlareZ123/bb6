@@ -126,10 +126,13 @@ jobs:
           python3 "$pipe/alt_large.py" "$work" "$CODE"
           if [[ "$CODE" == 17 || "$CODE" == 19 ]]; then
             mkdir -p "$work/d6c17" "$work/d6c19" "$root/extra"
-            "$pipe/strong_emit" "$fast/late17.tsv" > "$work/d6c17/late-155.jsonl"
-            "$pipe/strong_emit" "$fast/late19.tsv" > "$work/d6c19/late-578.jsonl"
+            if [ "$CODE" = 17 ]; then
+              "$pipe/strong_emit" "$fast/late17.tsv" > "$work/d6c17/late-155.jsonl"
+            else
+              "$pipe/strong_emit" "$fast/late19.tsv" > "$work/d6c19/late-578.jsonl"
+            fi
             cp "$fast/gen_d6_late.py" "$pipe/"
-            python3 "$pipe/gen_d6_late.py" "$work" "$work/core"
+            python3 "$pipe/gen_d6_late.py" "$work" "$work/core" "$CODE"
             if [[ "$CODE" == 17 ]]; then
               sed 's/^import D1ZeroRD$/import D1PackedTree/' "$dossier/D1SixGrowth.lean" > "$work/core/D1SixGrowth.lean"
               cp "$fast/NGramMask.lean" "$work/core/"
