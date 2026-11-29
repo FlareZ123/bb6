@@ -71,7 +71,9 @@ private theorem pair (n : Nat) : rep I (2*n) = rep P n := by
   | zero => rfl
   | succ n ih =>
     rw [show 2*(n+1)=2*n+2 by omega]
-    simp only [rep,ih,I,P,List.cons_append,List.nil_append]
+    change true :: true :: rep [true] (2*n) =
+      true :: true :: rep [true,true] n
+    exact congrArg (fun xs => true :: true :: xs) ih
 
 private theorem prelude (L : List Bool) :
     run0 table 20 ⟨2,[true,true]++L,[]⟩ =
@@ -97,8 +99,11 @@ private theorem drainA (n : Nat) :
     have h : 2*(n+3)=2*n+6 := by omega
     rw [h]
     rfl
-  simpa only [List.nil_append,List.append_nil,List.append_assoc,e,f,P,I,
-    List.cons_append] using H
+  have htail : rep P (n+2) ++ [true,true] = [true] ++ rep I (2*n+5) := by
+    change rep P (n+2) ++ P = [true] ++ rep I (2*n+5)
+    rw [e,f]
+  rw [htail] at H
+  simpa only [List.cons_append] using H
 
 private theorem enterC (R : List Bool) :
     run0 table 2 ⟨0,[],[false,true]++R⟩ =
@@ -106,7 +111,8 @@ private theorem enterC (R : List Bool) :
 private theorem expandC (n : Nat) :
     run0 table (2*n+5) ⟨2,[true,true,true],rep I (2*n+5)⟩ =
       some (C (2*n+5) 1) := by
-  simpa only [C,rep,I,List.nil_append,List.append_nil,Nat.one_mul] using
+  simpa only [C,rep,I,O,List.nil_append,List.append_nil,List.append_assoc,
+    List.cons_append,Nat.one_mul] using
     sweepR table 2 [true] [] I O 1 packetC (2*n+5) [true,true] []
 
 def epochCost (n : Nat) : Nat :=
