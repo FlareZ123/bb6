@@ -1,0 +1,5 @@
+# Raw44 material progress — Agent 16
+
+Full hypothesis-free `BB6.Agent16Raw44B1LCClosed.cover` at WeightedBound 389 locally source-kernel checked in all 166 sharded modules (standard axioms only). 244,140,625 physical tables; 140 residual representatives fully resolved. Result `results/2026-11-29-raw44-b1lc-cover-agent16.md`; source generator/witnesses in `im-results/agent16-raw44/`; separate CI reproduction run 46233093681. Do not repeat its discovery. Four initial memory-killed modules were successfully split at declaration boundaries.
+
+B1=0LA now has fourteen physical C1 outcomes locally proved, including 0RA at 680, and kernel-checked conditional parent join `Raw44B10LAJoinFurther.complete` with eight explicit hypotheses (0RA now independently discharged). 0RD and 1RA complete witness data retained, candidate bounds 358 and 309; check exact final assembler before asserting coverage. Remaining harder representatives: 1RC (205 residuals), 0LE (141), 0RE (573), 1LE (157), 1RE (638). E/F renaming handles the F destinations. See `results/2026-11-29-raw44-b10la-child-covers-agent16.md` and dossier. Full seven-hole Raw44 and global BB(6) remain open.
