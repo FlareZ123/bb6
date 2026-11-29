@@ -1,0 +1,6 @@
+const p=[19,14,20,23,9,15,3,22,11,10,12,-1];
+function run(z,n){let {q,l,r}=z;for(let i=0;i<n;i++){let a=p[2*q+(l[0]??0)],w=Number(a>=12);if(a<0)throw Error("undefined at "+i);if(a%12>=6){l=[r[0]??0,w,...l.slice(1)];r=r.slice(1)}else{l=l.slice(1);r=[w,...r]}q=a%6}return{q,l,r}}
+const enc=xs=>xs.flatMap(b=>[b,b,b]),d=(k,xs)=>({q:3,l:[...Array(3*k).fill(0),1,1],r:enc(xs)}),e=(k,xs)=>{let rr=enc(xs);return{q:4,l:[rr[0]??0,...Array(3*k).fill(0),1,1],r:rr.slice(1)}};
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),inc=xs=>!xs.length?[1]:xs[0]===0?[1,...xs.slice(1)]:[0,...inc(xs.slice(1))],carry=xs=>!xs.length||!xs[0]?0:1+carry(xs.slice(1));
+let cases=0;for(let n=0;n<=8;n++)for(let mask=0;mask<2**n;mask++){let xs=Array.from({length:n},(_,i)=>(mask>>i)&1);for(let k=0;k<=5;k++){if(!eq(run(e(k,[1,...xs]),3),e(k+1,xs)))throw Error("carry");if(!eq(run(e(k,[0,...xs]),7),d(k,[1,...xs])))throw Error("set");if(!eq(run(e(k,[]),7),d(k,[1])))throw Error("blank");if(!eq(run(d(k+1,xs),3),d(k,[0,...xs])))throw Error("reset");if(!eq(run(d(0,xs),1),e(0,xs)))throw Error("start");if(!eq(run(e(k,xs),7+3*k+6*carry(xs)),d(0,[...Array(k).fill(0),...inc(xs)])))throw Error("return");cases+=6;}if(!eq(run(d(0,xs),8+6*carry(xs)),d(0,inc(xs))))throw Error("increment");cases++}
+if(!eq(run({q:0,l:[],r:[]},13),d(0,[1])))throw Error("entry");console.log({cases,entry:true});
