@@ -286,7 +286,7 @@ jobs:
             --manifest /tmp/raw56-le0la-final/manifest.json \
             --label raw56-le0la-complete \
             --theorem BB6.Agent4Raw56.LE0LA.cover \
-            --parent-table '0LA---_1RC---_0RD---_1LD1LE_0LA0LE_------' \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_0LA0LE_------' \
             --artifact-name raw56-le0LA-complete-source-accepted \
             --provenance-input im-results/agent1-raw56/le/prepare_le0la.py \
             --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
