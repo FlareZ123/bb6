@@ -47,7 +47,7 @@ def raw10CoverWithF412Short111 (B : Nat) (hB : 10008 ≤ B)
     (hHeld : ∀ m, compatible held m → WeightedBound B m)
     (hOpen : ∀ r ∈ raw10Short111Remainder,
       ∀ m, Fits r m → WeightedBound B m) :
-    Cover (WeightedBound B) BB6.Agent50RootFrontier.firstOneB0_1LC :=
+    Cover (WeightedBound B) BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC :=
   raw10CoverWithCycleAndHalt B (by omega) hHeld
     (graftBoxes_consume B _ _ (fShort111Tables_sound B hB) hOpen)
 
@@ -82,7 +82,7 @@ def raw10CoverWithF412Short112Leaf (B : Nat) (hB : 10008 ≤ B)
     (hLeaf : ∀ m, compatible fOpenLeaf m → WeightedBound B m)
     (hOpen : ∀ r ∈ raw10Short112Remainder,
       ∀ m, Fits r m → WeightedBound B m) :
-    Cover (WeightedBound B) BB6.Agent50RootFrontier.firstOneB0_1LC :=
+    Cover (WeightedBound B) BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC :=
   raw10CoverWithCycleAndHalt B (by omega) hHeld
     (graftBoxes_consume B _ _ (fShort112Tables_sound B hB hLeaf) hOpen)
 
