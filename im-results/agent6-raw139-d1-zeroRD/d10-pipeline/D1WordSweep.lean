@@ -108,7 +108,7 @@ theorem geom_succ (m n : Nat) (hm : 1 < m) : geom m (n+1) = m*geom m n+1 := by
     show (m-1)*(m*geom m n)=m*((m-1)*geom m n) by ac_rfl,geom_spec m n hm,
     Nat.pow_succ,Nat.mul_sub_left_distrib,Nat.mul_one,Nat.mul_comm m (m^n)]
   have hp : 0 < m^n := Nat.pow_pos (by omega)
-  have hm' : m ≤ m^n*m := by exact Nat.le_mul_of_pos_left _ hp
+  have hm' : m ≤ m^n*m := Nat.le_mul_of_pos_left _ hp
   omega
 
 def rep (k a n s : Nat) : Nat := (2^k)^n*s+geom (2^k) n*a
