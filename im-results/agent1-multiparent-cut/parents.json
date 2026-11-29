@@ -5036,5 +5036,85 @@
     "depth": 3,
     "limit": 500,
     "bound": 1000
+  },
+  "raw46_0ra": {
+    "table": "1RB---1RC---0RD0RA1LD0LC------------",
+    "cut": 4,
+    "holes": 6,
+    "query_steps": 8,
+    "query_slot": 3,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 7014,
+    "certified": [
+      {
+        "table": "1RB---1RC1RE0RD0RA1LD0LC---0RB------",
+        "module": "Raw46Oscillatory",
+        "source_table": "sourceG",
+        "kind": "static",
+        "import_module": "Raw46Oscillatory",
+        "safe": "BB6Generated.Raw46Oscillatory.safeG"
+      },
+      {
+        "table": "1RB---1RC0RE0RD0RA1LD0LC0LA0LF1LE1LE",
+        "module": "Raw46Oscillatory",
+        "source_table": "sourceX",
+        "kind": "static",
+        "import_module": "Raw46Oscillatory",
+        "safe": "BB6Generated.Raw46Oscillatory.safeX"
+      },
+      {
+        "table": "1RB1RC1RC1LE0RD0RA1LD0LC1LB0LF0LE---",
+        "module": "Raw46Oscillatory",
+        "source_table": "sourceY",
+        "kind": "static",
+        "import_module": "Raw46Oscillatory",
+        "safe": "BB6Generated.Raw46Oscillatory.safeY"
+      },
+      {
+        "table": "1RB0RB1RC1RE0RD0RA1LD0LC---0RF0RB0RC",
+        "module": "Raw46ExtendedFAR",
+        "source_table": "source0",
+        "kind": "static",
+        "import_module": "Raw46ExtendedFAR",
+        "safe": "BB6Generated.Raw46ExtendedFAR.safe0"
+      },
+      {
+        "table": "1RB0RB1RC1RE0RD0RA1LD0LC---0RF0RB1RC",
+        "module": "Raw46ExtendedFAR",
+        "source_table": "source1",
+        "kind": "static",
+        "import_module": "Raw46ExtendedFAR",
+        "safe": "BB6Generated.Raw46ExtendedFAR.safe1"
+      },
+      {
+        "table": "1RB0RB1RC1RE0RD0RA1LD0LC---0RF0RB0LF",
+        "module": "Raw46ExtendedFAR",
+        "source_table": "source2",
+        "kind": "static",
+        "import_module": "Raw46ExtendedFAR",
+        "safe": "BB6Generated.Raw46ExtendedFAR.safe2"
+      },
+      {
+        "table": "1RB0RB1RC1RE0RD0RA1LD0LC---0RF1LF1RC",
+        "module": "Raw46ExtendedFAR",
+        "source_table": "source3",
+        "kind": "static",
+        "import_module": "Raw46ExtendedFAR",
+        "safe": "BB6Generated.Raw46ExtendedFAR.safe3"
+      },
+      {
+        "table": "1RB0RB1RC1RE0RD0RA1LD0LC---1RF1LC0LA",
+        "module": "Raw46ExtendedFAR",
+        "source_table": "source4",
+        "kind": "static",
+        "import_module": "Raw46ExtendedFAR",
+        "safe": "BB6Generated.Raw46ExtendedFAR.safe4"
+      }
+    ],
+    "auto_late_state_far": true,
+    "native_late_state": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
