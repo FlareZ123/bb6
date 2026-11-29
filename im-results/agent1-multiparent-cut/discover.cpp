@@ -90,11 +90,11 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
   emit(p,cut,{2,0,0,c.entry,c.period,c.right,c.boundary},holes,mult);
   return;
  }
- if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult,targetDepth==0?\"depth_cut\":\"target_prune\",depth,targetDepth);return;}
+ if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult,targetDepth==0?"depth_cut":"target_prune",depth,targetDepth);return;}
  if(int m=mask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}
  Res a=scanner.run(p,limit);
  if(a.typ==2){emit(p,cut,a,holes,mult);return;}
- if(a.typ==0){unresolved(p,cut,holes,mult,\"scanner_horizon\",depth,targetDepth);return;}
+ if(a.typ==0){unresolved(p,cut,holes,mult,"scanner_horizon",depth,targetDepth);return;}
  if(holes==1){emit(p,cut,a,holes,mult);return;}
  a.typ=4;emit(p,cut,a,holes,mult);
  for(int q=0;q<=min(cut,5);q++)for(int w=0;w<2;w++)for(int r=0;r<2;r++){
@@ -104,7 +104,7 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
   if(depth>0)build(child,childCut,holes-1,depth-1,targetDepth,mult*factor);
   else if(targetDepth>0&&hasTargetBelow(child))
     build(child,childCut,holes-1,0,targetDepth-1,mult*factor);
-  else unresolved(child,childCut,holes-1,mult*factor,targetDepth==0?\"depth_cut\":\"target_prune\",0,targetDepth);
+  else unresolved(child,childCut,holes-1,mult*factor,targetDepth==0?"depth_cut":"target_prune",0,targetDepth);
  }
 }
 int main(int argc,char**argv){
