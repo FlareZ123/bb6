@@ -2923,22 +2923,78 @@
       ],
       "states": 31,
       "edges": 14
-    }
-  ],
-  "unresolved": [
+    },
     {
       "id": 15,
-      "table": "1RB0RE_1RC1LF_0RD0LB_1LD1LA_---0RC_1RA1LB"
+      "table": "1RB0RE_1RC1LF_0RD0LB_1LD1LA_---0RC_1RA1LB",
+      "kind": "l",
+      "left": [
+        2,
+        4,
+        1,
+        1,
+        4,
+        4
+      ],
+      "right": [
+        2,
+        4,
+        1,
+        1,
+        4,
+        4
+      ],
+      "states": 254,
+      "edges": 52
     },
     {
       "id": 432,
-      "table": "1RB0RE_1RC1LF_0RD1RE_1LD1LA_---0RC_1LB1LF"
+      "table": "1RB0RE_1RC1LF_0RD1RE_1LD1LA_---0RC_1LB1LF",
+      "kind": "l",
+      "left": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "right": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "states": 61,
+      "edges": 21
     },
     {
       "id": 433,
-      "table": "1RB0RE_1RC1RF_0RD1RE_1LD1LA_---0RC_1LB1LF"
+      "table": "1RB0RE_1RC1RF_0RD1RE_1LD1LA_---0RC_1LB1LF",
+      "kind": "l",
+      "left": [
+        2,
+        1,
+        2,
+        1,
+        4,
+        4
+      ],
+      "right": [
+        2,
+        1,
+        2,
+        1,
+        4,
+        4
+      ],
+      "states": 64,
+      "edges": 25
     }
   ],
+  "unresolved": [],
   "source": {
     "enumerator": "shared-prefix implementation, equivalent canonical visitation; regenerate with enumerate_canon.cpp",
     "far": "45b6d1b68f7a21321cecd814c32d2d4bd0b43350",
