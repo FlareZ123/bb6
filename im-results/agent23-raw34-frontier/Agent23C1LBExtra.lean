@@ -1,0 +1,50 @@
+import Agent23C1LBNestedA
+import WeightedSymmetry
+
+namespace BB6.Agent23C1LBExtra
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan BB6.Agent16WeightedSymmetry
+
+inductive Kind where
+  | a | b | c
+
+def target : Kind → PartialMachine
+  | .a => BB6.Agent23C1LBNestedA.pA
+  | .b => BB6.Agent23C1LBNested.p
+  | .c => BB6.Agent23C1LBNested.pC
+
+theorem never (k : Kind) (m : Machine) (h : compatible (target k) m) : NeverHalts m := by
+  cases k with
+  | a => exact BB6.Agent23C1LBNestedA.neverA m h
+  | b => exact BB6.Agent23C1LBNested.never m h
+  | c => exact BB6.Agent23C1LBNested.neverC m h
+
+def ef : StatePerm := swapStates (4 : Fin 6) 5
+
+inductive ExtraCert where
+  | base (c : CompactCert)
+  | nested (k : Kind) (swapped : Bool)
+
+def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
+  | .base c => compactCheck B p c
+  | .nested k swapped => sameTable (if swapped then renamePartial ef p else p) (target k)
+
+theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
+    (h : extraCheck B p c = true) : Cover (WeightedBound B) p := by
+  cases c with
+  | base c => exact compactCheck_sound B p c h
+  | nested k swapped =>
+    cases swapped with
+    | false =>
+      have he : p = target k := sameTable_sound _ _ h
+      rw [he]
+      exact .leaf _ (fun m hm => weighted_of_never B m (never k m hm))
+    | true =>
+      have he : renamePartial ef p = target k := sameTable_sound _ _ h
+      exact .leaf _ (weighted_cover_transport B ef (by decide) he (fun m hm => weighted_of_never B m (never k m hm)))
+
+#print axioms extraSound
+
+example : extraCheck 431 (table [21,7,22,8,11,15,16,23,3,0,14,6]) (.nested .a true) = true := by decide +kernel
+example : extraCheck 431 (table [21,7,22,8,11,15,16,23,19,0,14,6]) (.nested .b true) = true := by decide +kernel
+example : extraCheck 431 (table [21,7,22,8,11,15,16,23,14,6,18,0]) (.nested .c true) = true := by decide +kernel
+end BB6.Agent23C1LBExtra
