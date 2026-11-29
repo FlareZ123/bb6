@@ -187,7 +187,7 @@ def f344_f0_closedFor (actual : Move) :
         (.ray 8 true 32) (by decide))
   else none
 
-/-- The F344 continuation closes one lasso and twenty side-ray children. -/
+/-- The F344 continuation closes one lasso and twenty blank-ray children. -/
 def f344FrontierImproved (h : F344Never) :
     RootedFrontier 7014 f344_p1 :=
   expandOnlyWithClosures f344_path1 3 f344_c0 f344_run3 f344_hole3
@@ -223,7 +223,7 @@ def raw0F344ResidualsImproved (h : F344Never) :
   residuals (raw0F344FrontierImproved h)
 
 /-- The 200-cylinder frontier loses 21 leaves: one exact lasso and twenty
-    side-ray certificates, leaving 16 untouched A1 residuals plus 163 deeper
+    blank-ray certificates, leaving 16 untouched A1 residuals plus 163 deeper
     residuals, for 179 total. Each witness is independently checked by Lean. -/
 theorem raw0F344ResidualsImproved_count (h : F344Never) :
     (raw0F344ResidualsImproved h).length = 179 := by
