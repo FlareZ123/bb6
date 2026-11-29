@@ -123,7 +123,8 @@ theorem one_far_tail_feeder {k h b r c R : Nat} {kind : ResetKind}
     (hepoch : Epoch (List.replicate h .high ++ [.far] ++ List.replicate b .high,kind) r c R) :
     kind=.middleOdd ∧ h=scaleExp k ∧ b%2=c%2 ∧ 2*b<scaleExp k+6 ∧
     ∃ z, 4≤z ∧ 2^b*z<7*2^scaleExp k ∧
-      7*(3*2^b+1)*z=(if c=1 then 64 else 92)*2^scaleExp k+126*k+300+21*b := by
+      7*(3*2^b+1)*z=(if c=1 then 64 else 92)*2^scaleExp k+126*k+300+21*b ∧
+      3*r+z+3*(scaleExp k+c+3)=4*(c+3)*2^scaleExp k := by
   rcases hepoch with ⟨A,D,hw,hr⟩
   obtain ⟨a0,d0,hw0,hw1⟩ := split_run hw
   obtain ⟨a,d,hwh,hfar,hA,hD⟩ := high_then_far_shape hw0
@@ -212,7 +213,11 @@ theorem one_far_tail_feeder {k h b r c R : Nat} {kind : ResetKind}
     exact hEq0
   have hzmax : 2^b*z<7*P := by rw [←hV]; exact hVmax
   have hbound := trailing_bound_num (show b≤scaleExp k from hb) hzmax hQ hEq
-  exact ⟨hkind,hh,hpar,hbound,z,hz,hzmax,hEq⟩
+  have hrEq : 3*r+z+3*(m+c+3)=4*(c+3)*P := by
+    have hs0 : a+W=r+c+h+3 := by dsimp [W]; omega
+    have hm0 : 4*(c+3)*P=4*W := by rw [hW',Nat.mul_comm P (c+3),Nat.mul_assoc]
+    omega
+  exact ⟨hkind,hh,hpar,hbound,z,hz,hzmax,hEq,hrEq⟩
 
 #print axioms split_run
 #print axioms one_far_tail_feeder
