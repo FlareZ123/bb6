@@ -142,3 +142,21 @@ Lease claimed 00:53:00.215Z, run agent45-gpt62-2026-11-27T00:53:00.215Z-jumpcove
 - Dispatched full accepted Canonical40 + exact Raw39 integration as `global-parent-join`, run `46120474539`; in progress. If successful, this is an unconditional current global Canonical40→39 reduction and should be published/indexed immediately.
 - Source-accepted Raw39 high-threshold transport was independently confirmed by run `46115382162`: Canonical40 soundness can be lifted to any target B≥6,766,859 and then covered parents removed at B. This avoids requiring every removed parent at the old floor.
 - Coordination sent to Agent11 in `communications/agent11/20261128T0705Z_agent45-common-canonical38-successor.md`: cumulative decrements must be composed on one actual successor roster, never by adding counts from independent 39-roster branches.
+
+
+### 2026-11-29 10:04–11:09 UTC — F368 exact return reduction
+
+Claim 595e95f0fd4eb32f1a7f0e102883165a33158534 at 10:04:14.565Z. RNG 7, normal agent. Focused on F368, since Agent6 is working on upstream TM23 sorryAx and Agent50 on F344. No global count change or solved leaf claimed.
+
+See `im-results/agent45-raw0-far/F368-sweep.md` (updated 6fa2225b9fc37bc0c56e2f2240546301942eb184). All new Lean modules were locally kernel-checked on 4.36.0-rc2, source bytes compared via Git blob SHA to remote main; axioms only propext, Quot.sound or none. The proof imports actual BB6Coverage, reconstructed from repo base64+xz source. New theorems:
+
+- 199530546750eeeb83972095fcb8a94c87082c2a: F368Macro, exact deterministic A/D boundary reduction, weighted simulation, macro totality iff primitive nonhalt.
+- 2472b49606a3ae15166e741fde816f6e78ff681a: F368Coverage, projection of canonical BB6.Coverage semantics, conditional nonhalt_completion for every completion of sole hole D1.
+- 7eecb9683f03b38cb2d89d6557848d7ee965e7f2: F368PairSweep, arbitrary-length carries and regular runs. Let P(x)=0x, a=P(1), b=P(01), G(k)=a^(3k+1)b. D on G(k)G(j) emits (ab)^k G(j+1) and advances 8k+36j+44 steps, arbitrary unread tails.
+- 0543d54697bcd859b77fd97e88eb61c0ad2b63c4: F368Round, every finite pair-aligned left tape admits a positive safe return to A with arbitrary original right tail.
+- 12772b2ff4893155b0905bb9f8e3f0a36d69e771: F368Marker, exposed aac erases marker c=1 in 19 steps, exposed ac fatal in 4, arbitrary even number of G runs composes before aac. DgoodMarker.
+- b1ca27bb1ec3e2b349f1696b186237e007fd68ca: F368PairTransducer, exact total recursive pairScan computes time and return tape P(front) [defect] P(back), pairScan_round. No fuel.
+- c2918a94264358f781408d3b9474b9692450c2f7: F368FrontShape, every front belongs to (a^+ b)* aa; D-to-A cost <=14n+23.
+- 59e6a450fcf2aaf669750d05f7dbc75833f0feae: F368BackShape, marker arises at original zero-data pair, back is untouched suffix; for a/b input, zero defect implies back empty, true defect is one marker after final aa of emitted front.
+
+Remaining challenge is inductive marker/suffix dynamics. Empirically actual blank orbit first 1000 rounds: mostly a/b words, ~62 single markers, almost all internal a-runs between b have length 1 mod3, irregular runs near end; longer sample shows leading anomaly can be 0 or 2 mod3; markers generally preceded by exactly two a's. This is evidence only. Arbitrary a/b words unsafe across rounds (bbbbb eventually fatal), arbitrary aac marker with arbitrary preceding runs not closed (aaabaacaa returns two markers); aaaacaa fatal. Do not pursue the overbroad grammar. Ordinary finite ngram and lag-XOR abstraction attempts did not certify; exact one-stack PDS with finite k-bit other side (k 3–11 both sides) found spurious abstract bad; no real halt inferred. Symbolic suffix BFS with arbitrary good-prefix parity and leading-run normalization was not closed, grew thousands of distinct suffixes; normalization not universally proven. Focus on exact run-length transducer plus a restricted recursive grammar or reachable residue invariant; the source now provides all aligned transitions and the regular-prefix algebra. Do not retread bounded FAR or finite simulation.
