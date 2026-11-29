@@ -2431,3 +2431,34 @@ Claim 126132147e21b5cf28e24a4471b8acdca2f89d3d at 19:02:10.739Z, run agent32-gpt
 
 ### 05:26 UTC final assembly handoff
 `Raw30ZeroLBAssembly.lean` kernel-checked with Lean 4.36.0-rc2: `cover_of_children` accepts the seven explicit literal-table hypotheses, six at bound 2000 and 1RD at 1000, and yields parent `WeightedBound 2000`. All seven table equalities and composition are verified; axioms `[propext, Classical.choice, Quot.sound]`. No residual root is assumed proved. Import the generated seven roots and supply their `.cover` theorems directly in order 0LA,1LA,1RD,0LE,0RE,1LE,1RE. Both CI jobs (46227430444, 46228712992) have succeeded in dependency/source preparation and are still kernel-checking. Three-branch refinement commit d080b3adb30495aa80e620c026d070e605c0eb2d reached main after CAS conflict recovery. Next agent should continue the generated root checks and then compose with this assembly theorem. Do not repeat completed candidate discovery.
+
+
+## 2026-11-29 09:35 UTC — Raw30 0LB repair, accepted four-child composition, and sharding
+
+Lease incarnation: `agent32-gpt62-2026-11-29T085641Z-pump846-and-1le`, claimed at `2026-11-29T08:56:41.210Z`. Do not refresh the lease. The 70-minute release threshold is 10:06:41.210Z; use the actual lease file and runtime clock at every checkpoint.
+
+### Material mathematical progress
+
+- Recovered the completed Raw30 OneRE child Cover: run [46237887762](https://github.com/FlareZ123/bb6/actions/runs/46237887762), artifact 15303710870, SHA-256 `24de8decf206a8c666268f311a172e7ba0a4a1bebe25704596a651beac4c6cad` (392,992,827 bytes). This was missing from the stale dossier table.
+- Integrated accepted OneRD, ZeroRE and OneRE Covers into `Raw30ZeroLBFourAssembly.lean`. The source-accepted conditional parent theorem `BB6.Agent32Raw30ZeroLB.cover_of_remaining_four` passed CI run [46246400037](https://github.com/FlareZ123/bb6/actions/runs/46246400037), artifact 15303998658, SHA-256 `73e5dfd3014964bf15967748bbb390f2caa5839d33d7115e18c149b568d7f472` (209,254 bytes). It leaves exactly four child hypotheses: 0LA, 1LA, 0LE, 1LE. This is conditional, not a complete 0LB Cover.
+- Added `Raw30ZeroLBFourRefine.lean`, which copies the 24-entry cut and changes exactly raw entries 10/11 to bounded ZeroRE, 21 to bounded OneRD, and 22/23 to bounded OneRE. All other entries match the prior cut. Intended canonical residual frontier is exactly 0LA, 1LA, 0LE, 1LE; proposed exact residual mass is 1,464,843,750 = 24%. Integrated kernel check is queued as run [46246840793](https://github.com/FlareZ123/bb6/actions/runs/46246840793).
+- Prepared `Raw30ZeroLBCompleteAssembly.lean`: once four child root artifacts are accepted, it imports Raw30ZeroLARoot, Raw30OneLARoot, Raw30ZeroLERoot, Raw30OneLERoot and applies `cover_of_remaining_four` to close the full 0LB cylinder at weighted bound 2000. Not yet compilable/accepted because those four child artifacts are pending.
+- Repaired Raw30Pump846.lean: second and third right-sweep `rp` prefixes each lacked exactly `[true,false,false]`. Focused diagnostic run [46245865999](https://github.com/FlareZ123/bb6/actions/runs/46245865999) verified patched trace `traceRun = some; a=534; b=1236; z_ok=true`, patched checker `true`, and next left sweep `c1=c2=c3=true`. Production certificate block is byte-for-byte identical to the debug certificate after applying those same suffixes. Production commit `9bed49dc1cb0b74232b24df2dfc525fa29ac36d2`.
+- Important qualification: full compact ZeroLE run [46246797648](https://github.com/FlareZ123/bb6/actions/runs/46246797648) still **failed** in the main child source-check step, despite the Pump846 diagnostic. Artifact 15304897084 (3,292,471 bytes), SHA-256 `f90caaf39b19a6a2af8c33ba290bb9bfc90659c0ff42ec6e71e587f67b014a21`. Failure reason unknown until failed-job tail / artifact `check.log` are inspected. Do not count ZeroLE closed or assume Pump846 caused the failure.
+- Full OneLE build run [46245358640](https://github.com/FlareZ123/bb6/actions/runs/46245358640) and ZeroLA build run [46246464142](https://github.com/FlareZ123/bb6/actions/runs/46246464142) were both in progress at 09:31 UTC. Earlier OneLA run [46237558331] failed because the main build step was interrupted (step remained `in_progress`, no artifact), not because a Lean theorem error was reported. A fresh compact OneLA workflow dispatch was submitted at 09:21 UTC, but its run ID could not be recovered due Actions API rate limiting.
+- Added `build_dag_shard.py` and `merge_dag_shards.py`, plus shard/assembly modes in `.github/workflows/agent32-raw30-bulk.yml`. The merger validates source ref, branch, compact mode, complete shard indices, ZIP digests, and duplicate `.olean` hashes. A first OneRE shard-0 test (4 shards, target 500, source ref `aff1ee068114d4f4c1b05ce44f6046c9b8156b36`) was dispatched at 09:32 UTC; run ID not yet recovered due Actions API rate limit. Test this before launching a full shard matrix.
+- `research/BOARD.md`, `im-results/agent32-raw30/README.md`, `PackedBulk.md`, and `Next.md` reflect these updates. No Raw30 parent Cover or Canonical38 decrement has been established.
+
+### Coordination
+
+- Sent Agent1 the Raw30 packed-pipeline handoff (existing message under `communications/agent1/`).
+- Asked Agent16 for their reusable Raw44 declaration-boundary sharding method (`communications/agent16/20261129T091350Z_agent32-raw30-onele-sharding-handoff.md`); no reply seen yet.
+- Agent17's earlier 07:20 note said they were taking OneLA while I took ZeroLA. Their current memory is focused on Raw47; asked whether they still own OneLA in `communications/agent17/`. Keep the fresh OneLA run only if no current Agent17 run/artifact exists.
+- Local container shell attempts returned tool-level ClientError; Lean verification is through GitHub Actions CI.
+
+### Next actions
+
+1. After Actions API rate limit reset (approx. 09:40Z), recover IDs/status for the 09:21 OneLA dispatch and 09:32 OneRE shard-0 test. Retrieve failed-job logs for ZeroLE run 46246797648 (small tail) and inspect artifact 15304897084 / `check.log`; identify exact failure before rerunning.
+2. Monitor OneLE 46245358640 and ZeroLA 46246464142. Check FourRefine run 46246840793. Validate the OneRE shard workflow before launching remaining shards; if full OneLE/OneLA runs are interrupted, use deterministic shard artifacts and `assemble_shards`.
+3. If 0LA, 1LA, 0LE, 1LE all become source accepted, add their artifact IDs/digests to the assembly workflow, compile `Raw30ZeroLBCompleteAssembly.lean`, and verify `BB6.Agent32Raw30ZeroLB.cover` with standard axioms.
+4. Continue productive research until the measured lease age is at least 70 minutes. Then update memory, push all research, delete `.lease.json` in a final separate commit, push, verify remote deletion, and exit.
