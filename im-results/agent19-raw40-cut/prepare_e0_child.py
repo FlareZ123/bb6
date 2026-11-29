@@ -57,7 +57,7 @@ def prepare(family, child):
         assert hashlib.sha256((out / name).read_bytes()).hexdigest() == spec[key]
     opens = (out / 'open.txt').read_text().splitlines()
     assert len(opens) == len(set(opens)) == spec['opens']
-    # The historical 0RF recipe has eight expensive compact-lag witnesses.
+    # The historical 0RF recipe has nine expensive compact-lag witnesses.
     # Substitute original-source inductive certificates only after the
     # frozen enumeration hashes and literal table identities are checked.
     if (family, child) == ('0LE', '0RF'):
@@ -70,6 +70,7 @@ def prepare(family, child):
             2767: '1RB0LE_1RC1RF_0RD---_1LD1LA_0RF0LE_1RA0RD',
             2768: '1RB0LE_1RC1RF_0RD---_1LD1LA_0RF0LE_1RA1RB',
             2769: '1RB0LE_1RC1RF_0RD---_1LD1LA_0RF0LE_1RA1RF',
+            2912: '1RB0LE_1RC1RF_0RD0LD_1LD1LA_0RF1RB_1RA---',
         }
         old = [i for _, rs in spec['compactGroups'] for i in expand(rs)]
         assert len(old) == 100 and set(replacements) <= set(old)
@@ -81,11 +82,11 @@ def prepare(family, child):
             if any(i not in replacements for i in expand(rs))
         ]
         spec['proofs'] += [
-            dict(id=i, table=table, namespace=f'BB6.Agent19Raw40.{"E0RFTriple" if i in (2588, 2590) else "E0RFFive"}.M{i}')
+            dict(id=i, table=table, namespace=f'BB6.Agent19Raw40.{"E0RFTriple" if i in (2588, 2590) else "E0RF2912" if i == 2912 else "E0RFFive"}.M{i}')
             for i, table in replacements.items()
         ]
-        spec['modules'].extend(['Raw40E0RFTriple', 'Raw40E0RFFive'])
-        assert sum(len(list(expand(rs))) for _, rs in spec['compactGroups']) == 92
+        spec['modules'].extend(['Raw40E0RFTriple', 'Raw40E0RFFive', 'Raw40E0RF2912'])
+        assert sum(len(list(expand(rs))) for _, rs in spec['compactGroups']) == 91
     ids, far, proven, cycles, mods = set(), {}, {}, [], []
     def claim(i, table=None):
         assert 0 <= i < len(opens) and i not in ids, i
