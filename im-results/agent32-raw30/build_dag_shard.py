@@ -110,6 +110,9 @@ def main() -> int:
 
     plan = {
         "root": root,
+        "source_ref": os.environ.get("SOURCE_REF", ""),
+        "branch": os.environ.get("CHILD", ""),
+        "compact": os.environ.get("COMPACT", ""),
         "shard_index": shard_index,
         "shard_count": shard_count,
         "target_modules": target,
