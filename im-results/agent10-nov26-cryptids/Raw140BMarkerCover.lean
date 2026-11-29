@@ -1,5 +1,7 @@
 import Raw140BMarkerLow
 import Raw140DoubleOnes
+import Raw140BMarkerExceptional
+import Raw14042CounterLocal
 
 namespace Raw140BMarkerCover
 open BB6BlockFAR Raw140Orbit Raw140Extra Raw140Double Raw140BMarker
@@ -283,8 +285,86 @@ theorem high74_frontier (p n : Nat) (s : Tail) (X : List Sym)
   exact ⟨n',s',hn',hbal,
     Reach.trans hhigh (Reach.ext (fill_extends _ _) hlow)⟩
 
+
+/-- The fixed C-counter bridge followed by the shared prep31 transducer. -/
+theorem exceptionalPost (X : List Sym) :
+    Reach base (boundary 1 false (S 3 :: X) markedTail)
+      (boundary 1 false (U 6 7 ++ S 7 :: X) (S 2 :: S 2 :: S 3 :: S 2 :: [])) := by
+  have h0 : Reach base (boundary 1 false (S 3 :: X) markedTail)
+      (boundary 4 true (S 2 :: U 6 7 ++ S 7 :: X) (S 3 :: S 3 :: S 1 :: [])) :=
+    ⟨143, Raw140BMarkerExceptional.cCounterToPrep31 X⟩
+  have h1 : Reach base
+      (boundary 4 true (S 2 :: U 6 7 ++ S 7 :: X) (S 3 :: S 3 :: S 1 :: []))
+      (boundary 1 false (U 6 7 ++ S 7 :: X) (S 2 :: S 2 :: S 3 :: S 2 :: [])) := by
+    refine ⟨_, ?_⟩
+    simpa [Raw140VariantTransfer.Mbase] using
+      Raw14042CounterLocal.prep31 (U 6 7 ++ S 7 :: X)
+  exact Reach.trans h0 h1
+
+/-- After the exceptional bridge, the two exceptional residuals share a
+    normalized 6-bank BL frontier. -/
+def frontier2 (p q k n : Nat) (s : Tail) (X : List Sym) : Prim :=
+  if exceptional n s then
+    boundary 1 false
+      (U 6 7 ++ S 7 :: (U 3 (p-1) ++ S 1 :: (U 3 (q+3) ++ U 5 (k-3) ++ X)))
+      (S 2 :: S 2 :: S 3 :: S 2 :: [])
+  else
+    frontier p q k n s X
+
+theorem lowPost (p q k n : Nat) (s : Tail) (X : List Sym)
+    (hp : 0 < p) (hn : n < 2) (hk : 7 ≤ k) :
+    Reach base (K p q k n s X) (frontier2 p q k n s X) := by
+  have hlow := low p q k n s X hp hn hk
+  by_cases he : exceptional n s = true
+  · have hp' : p = (p-1) + 1 := by omega
+    have hsplit : U 3 p = S 3 :: U 3 (p-1) := by
+      rw [hp']
+      simp [U]
+    have hpost := exceptionalPost
+      (U 3 (p-1) ++ S 1 :: (U 3 (q+3) ++ U 5 (k-3) ++ X))
+    exact Reach.trans hlow (by
+      simpa [frontier, frontier2, he, hsplit, List.append_assoc] using hpost)
+  · have he' : exceptional n s = false := by
+      cases exceptional n s <;> simp_all
+    simpa [frontier, frontier2, he'] using hlow
+
+/-- High B-counter plus the normalized low frontier, for sibling 43. -/
+theorem high43_post (p n : Nat) (s : Tail) (X : List Sym)
+    (h : 3 * rounds n s + 7 ≤ p) :
+    ∃ n' s', n' < 2 ∧
+      6*n' + rank s' = 6*n + rank s - 11*rounds n s ∧
+      Reach M43 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
+        (frontier2 (1+6*rounds n s) (3*rounds n s)
+          (p-3*rounds n s) n' s' X) := by
+  obtain ⟨n',s',hn',hbal,hhigh⟩ :=
+    Raw140BMarker.high43 p n s X (by omega)
+  have hlow := lowPost (1+6*rounds n s) (3*rounds n s)
+    (p-3*rounds n s) n' s' X (by omega) hn' (by omega)
+  exact ⟨n',s',hn',hbal,
+    Reach.trans hhigh (Reach.ext (fill_extends _ _) hlow)⟩
+
+/-- High B-counter plus the normalized low frontier, for sibling 74. -/
+theorem high74_post (p n : Nat) (s : Tail) (X : List Sym)
+    (h : 3 * rounds n s + 7 ≤ p) :
+    ∃ n' s', n' < 2 ∧
+      6*n' + rank s' = 6*n + rank s - 11*rounds n s ∧
+      Reach M74 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
+        (frontier2 (1+6*rounds n s) (3*rounds n s)
+          (p-3*rounds n s) n' s' X) := by
+  obtain ⟨n',s',hn',hbal,hhigh⟩ :=
+    Raw140BMarker.high74 p n s X (by omega)
+  have hlow := lowPost (1+6*rounds n s) (3*rounds n s)
+    (p-3*rounds n s) n' s' X (by omega) hn' (by omega)
+  exact ⟨n',s',hn',hbal,
+    Reach.trans hhigh (Reach.ext (fill_extends _ _) hlow)⟩
+
+
 #print axioms lowRaw
 #print axioms low
 #print axioms high43_frontier
 #print axioms high74_frontier
+#print axioms exceptionalPost
+#print axioms lowPost
+#print axioms high43_post
+#print axioms high74_post
 end Raw140BMarkerCover
