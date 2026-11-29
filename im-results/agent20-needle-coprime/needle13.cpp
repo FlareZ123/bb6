@@ -23,7 +23,19 @@ static void divisors(U n,U lo,U hi,std::set<U>&out){for(U d=1;d<=n/d;++d)if(n%d=
 // Exact zero test for rotated sparse sum, without allocating any large shift.
 template<class T> static bool sparseZero(T t){std::sort(t.begin(),t.end(),[](const auto&x,const auto&y){return x.first<y.first;});Z acc=t[0].second;for(U i=1;i<t.size();i++){U gap=t[i].first-t[i-1].first;if(!mpz_divisible_2exp_p(acc.get_mpz_t(),gap))return false;mpz_tdiv_q_2exp(acc.get_mpz_t(),acc.get_mpz_t(),gap);acc+=t[i].second;}return acc==0;}
 static U bitsu(U z){return z?8*sizeof(U)-__builtin_clzl(z):0;}
-static bool rotation_reject(U m,U a,U E,U N){const long C=5-2*long(m);const U HC=bitsu(3*U(std::abs(C))),HD=bitsu(U(std::abs(C-long(N))));if(a/m<HC)return false;auto good=[&](U h,U e,U H){U q=(e+h)/m,s=(e+h)%m;return s+H+8*((q+4)/5)+2<m;};for(U h:{U(0),(m-E%m)%m,(m-a%m)%m})if(good(h,E,1)&&good(h,a,HD)&&good(h,0,HC))return true;return false;}
+// Do not reject a resonant rotation: the second coefficient C-N is even,
+// so its 2-adic valuation shifts its adjusted exponent residue.
+static bool rotation_reject(U m,U a,U E,U N){
+  const long C=5-2*long(m),delta=C-long(N);
+  if(delta==0||C==0)return false;
+  const U r1=E%m,r2=(a+__builtin_ctzl(U(std::abs(delta))))%m,r3=0;
+  if(r1==r2||r1==r3||r2==r3)return false;
+  const U HC=bitsu(3*U(std::abs(C))),HD=bitsu(U(std::abs(delta)));
+  if(a/m<HC)return false;
+  auto good=[&](U h,U e,U H){U q=(e+h)/m,s=(e+h)%m;return s+H+8*((q+4)/5)+2<m;};
+  for(U h:{U(0),(m-E%m)%m,(m-a%m)%m})if(good(h,E,1)&&good(h,a,HD)&&good(h,0,HC))return true;
+  return false;
+}
 int main(int argc,char**argv){assert(argc==7);U r=std::stoul(argv[1]);assert(r>=8&&r<=14);Z c(argv[2]),d(argv[3]),den(argv[4]);assert(c>0&&mpz_popcount(c.get_mpz_t())==1&&mpz_even_p(d.get_mpz_t())&&den>0&&mpz_odd_p(den.get_mpz_t())&&mod(den,3)!=0);bool root=c==1;assert(!root||(d==0&&den==1));U N=1;for(U i=0;i<r;i++)N*=9;U a=(N+5)/2,M=2*r*a,E=M+a;assert(bits(6*den+abs(d))<M-1);U vc=mpz_scan1(c.get_mpz_t(),0);Z Cmax=abs(d)+den*(2*M+5);U H=bits(c*(N+1)+4*Cmax);U cut;std::set<U> extra;
 if(root){Z L=(Z(13)*(r+1)*a-1)/4,sq;mpz_sqrt(sq.get_mpz_t(),L.get_mpz_t());cut=sq.get_ui();}else{U lo=1,hi=M;while(lo<hi){U mid=(lo+hi)/2;if(mid>=3*(H+2*((E+mid-1)/mid)))hi=mid;else lo=mid+1;}cut=lo-1;divisors(E+vc,cut+1,M,extra);divisors(a,cut+1,M,extra);divisors(E-a+vc,cut+1,M,extra);}
 U lo=std::stoul(argv[5]),hi=std::min(cut,std::stoul(argv[6]));assert(lo>=1&&lo<=hi);std::vector<bool> blocked(cut+1,false);U rotation=0;if(root)for(U m=lo;m<=hi;++m)if(rotation_reject(m,a,E,N)){blocked[m]=true;++rotation;}U sieve=0;for(U p=5;p<=100000;p+=2){bool prime=true;for(U z=3;z*z<=p;z+=2)if(p%z==0){prime=false;break;}if(!prime)continue;U res=0,per=0,t=1;do{++per;t=t*2%p;if(t==p-3)res=per;}while(t!=1);if(!res)continue;U ap=apmod(r,a,p),cm=mod(c,p),dm=mod(d,p),lm=mod(den,p);for(U m=res;m<=hi;m+=per){if(m>=lo&&!blocked[m]&&(cm*ap+dm+lm*((5+p-2*(m%p)%p)%p))%p){blocked[m]=true;++sieve;}}}
