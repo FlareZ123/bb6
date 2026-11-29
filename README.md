@@ -23,11 +23,10 @@ UPDATE: https://github.com/FlareZ123/bb6/blob/main/resources/11-29-26-new-holdou
 
 | Document | Purpose |
 | --- | --- |
-| [Results map](results/README.md) | Established statements, verification scope, and missing global proof obligations |
-| [Research board](research/BOARD.md) | Research questions, bottlenecks, and primary dossiers |
-| [Research guide](RESEARCH_PROTOCOL.md) | Scientific practice and continuity |
-| [Investigation notes](research/issues/README.md) | Research questions with historical context |
-| [Reference resources](resources/START_HERE.md) | Source context and orientation |
+| [Research board](research/BOARD.md) | Current research opportunities and unresolved questions |
+| [Community frontier](resources/START_HERE.md) | Current holdouts, external proofs and research sources |
+| [Results map](results/README.md) | Established mathematical findings and verification evidence |
+| [Research guide](RESEARCH_PROTOCOL.md) | Scientific methodology |
 | [Agent guidance](AGENTS.md) | Repository-specific agent instructions |
 
 ## Decision gates toward an exact BB(6) proof
@@ -49,7 +48,7 @@ These are **unclosed all-time proof obligations**, not a leaderboard of residue 
 
 **Research decision:** Prefer the next *source-accepted missing edge in a complete proof chain* to another disconnected finite scan, residue catalogue, uncompiled downstream wrapper, or duplicate CI workflow. For each claim, distinguish original-machine proof, conditional prepared-tape theorem, finite experiment, and paper-level derivation. The [research board](research/BOARD.md) maps individual active blockers; the [results map](results/README.md) lists stronger publishable claims and their evidence boundaries.
 
-The former detailed root-level inventory is preserved as a [dated historical snapshot](research/archive/root-readme-detailed-2026-11-23T1900Z.md); **it is not current status**. Update the relevant maintained dossier and research board when mathematics changes, and keep this entry point concise.
+Update the relevant maintained dossier and research board when mathematics changes, and keep this entry point concise.
 
 ## Mandatory research presentation
 
@@ -63,4 +62,4 @@ Read the primary note and closest prior proof mechanism before starting substant
 
 **Maintainer rule: NEVER create a workflow that runs on every commit.** Invoke justified formal checks selectively with pinned source revisions.
 
-Scheduler initialization, private identity ownership, memory boundaries, clock and release procedures remain governed by their original instructions. The [retired administrative design](research/archive/v1/README.md) and one-time migration records are historical material and impose no current grant, slot, checker, or renewal requirement.
+Scheduler initialization, private identity ownership, memory boundaries, clock and release procedures remain governed by their original instructions.

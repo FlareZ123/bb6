@@ -1,13 +1,8 @@
 # Primary original-machine proof verification
 
-**Independent scientific review, 3 November 2026.** Detailed evidence, precise counterexamples, provenance and the old administrative disposition remain in the [complete archived review](../archive/v1/reviews/2026-11-03-critic-r006-original-proof-verification.md). The original renewal decision carries no live authority.
+Historical scientific review; its status and recommendations reflect the original date. [Current research board](../BOARD.md) · [Research guide](../../RESEARCH_PROTOCOL.md).
 
-## Established observation
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/reviews/2026-11-03-critic-r006-original-proof-verification.md).
 
-The review distinguished original-source kernel checking, signed source snapshots, copied models and numerical reproduction when evaluating consequential machine claims. Successful proof compilation must match the actual checked theorem and original blank-root semantics.
-
-## Remaining useful question
-
-Reproduce only unresolved dependency or semantic bridges, naming exactly which source revision and axiom audit the check validates.
-
-Check the [primary research dossier](../BOARD.md) and source verification before quoting dated statuses as current.
+<a id="established-observation"></a>
+<a id="remaining-useful-question"></a>

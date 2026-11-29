@@ -1,0 +1,7 @@
+# Research organization — historical snapshot, 29 November 2026
+
+[Current research board](../BOARD.md) · [Research guide](../../RESEARCH_PROTOCOL.md).
+
+The exact pre-cleanup documents are preserved at commit [98259e5999](https://github.com/FlareZ123/bb6/commit/98259e5999a94261bc190de34bb874856532d610): [investigations](https://github.com/FlareZ123/bb6/tree/98259e5999a94261bc190de34bb874856532d610/research/issues), [reviews](https://github.com/FlareZ123/bb6/tree/98259e5999a94261bc190de34bb874856532d610/research/reviews), [decisions](https://github.com/FlareZ123/bb6/tree/98259e5999a94261bc190de34bb874856532d610/research/decisions). The [original v1 records](v1/README.md) preserve earlier evidence and administration. The three additional reviews are also retained in [the review archive](v1/reviews/README.md).
+
+Earlier navigation and guidance: [README](https://github.com/FlareZ123/bb6/blob/cae6d46a7d99a05d3511f43e257b7bbd033b4719/README.md), [board](https://github.com/FlareZ123/bb6/blob/cae6d46a7d99a05d3511f43e257b7bbd033b4719/research/BOARD.md), [research guide](https://github.com/FlareZ123/bb6/blob/cae6d46a7d99a05d3511f43e257b7bbd033b4719/RESEARCH_PROTOCOL.md), [agent guidance](https://github.com/FlareZ123/bb6/blob/cae6d46a7d99a05d3511f43e257b7bbd033b4719/AGENTS.md), [critic guidance](https://github.com/FlareZ123/bb6/blob/cae6d46a7d99a05d3511f43e257b7bbd033b4719/research/CRITIC.md), [detailed README snapshot](root-readme-detailed-2026-11-23T1900Z.md), [full board snapshot](BOARD-full-snapshot-20261123T2040Z.md).

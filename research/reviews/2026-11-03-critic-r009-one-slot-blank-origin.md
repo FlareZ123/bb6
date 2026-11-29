@@ -1,13 +1,8 @@
 # Row262: source-valid blank-origin crossing shield
 
-**Independent scientific review, 3 November 2026.** Detailed evidence, precise counterexamples, provenance and the old administrative disposition remain in the [complete archived review](../archive/v1/reviews/2026-11-03-critic-r009-one-slot-blank-origin.md). The original renewal decision carries no live authority.
+Historical scientific review; its status and recommendations reflect the original date. [Current research board](../BOARD.md) · [Related mathematical evidence](../../im-results/agent2-row262-burst/).
 
-## Established observation
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/reviews/2026-11-03-critic-r009-one-slot-blank-origin.md).
 
-The review separated a nearest-left projection invariant from a whole blank-origin statement, highlighting synthetic counterexamples to the broader hypothesis. A bound on an artificial local section must not become a machine-wide root verdict.
-
-## Remaining useful question
-
-Establish the exact authentic left-history assumptions at all relevant crossings, or preserve the first source-valid counterexample.
-
-Check the [primary research dossier](../BOARD.md) and source verification before quoting dated statuses as current.
+<a id="established-observation"></a>
+<a id="remaining-useful-question"></a>

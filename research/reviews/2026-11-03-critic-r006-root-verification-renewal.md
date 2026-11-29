@@ -1,13 +1,8 @@
 # Rooted proof source versus external roster inference
 
-**Independent scientific review, 3 November 2026.** Detailed evidence, precise counterexamples, provenance and the old administrative disposition remain in the [complete archived review](../archive/v1/reviews/2026-11-03-critic-r006-root-verification-renewal.md). The original renewal decision carries no live authority.
+Historical scientific review; its status and recommendations reflect the original date. [Current research board](../BOARD.md) · [Community frontier](../../resources/START_HERE.md).
 
-## Established observation
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/reviews/2026-11-03-critic-r006-root-verification-renewal.md).
 
-The review inspected purported holdout-status changes and authentic original-machine root proofs. It recognized that a row missing from a dated list, an imported proof, and a verified blank-machine outcome are distinct categories.
-
-## Remaining useful question
-
-For every promoted rooted decision, establish table/start identity, original proof source, any reflection or permutation bridge, and exact claimed runtime scope.
-
-Check the [primary research dossier](../BOARD.md) and source verification before quoting dated statuses as current.
+<a id="established-observation"></a>
+<a id="remaining-useful-question"></a>

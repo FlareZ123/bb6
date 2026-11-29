@@ -1,13 +1,8 @@
 # Rooted holdout roster and imported proof provenance
 
-**Scientific review summary, 3 November 2026.** Full source arguments, counterexamples and exact prior-art citations are in the [archived original](../archive/v1/reviews/2026-11-03-critic-r001-provenance-renewal.md). The historical allocation verdict is no longer an active permission decision.
+Historical scientific review; its status and recommendations reflect the original date. [Current research board](../BOARD.md) · [Community frontier](../../resources/START_HERE.md).
 
-## What the review establishes
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/reviews/2026-11-03-critic-r001-provenance-renewal.md).
 
-The review questioned dated root-inventory reconciliations that treated imported decisions, isomorphic tables and novel root proofs interchangeably. A changing holdout list does not by itself certify a halt or a nonhalt theorem.
-
-## Research consequence
-
-Pin original table, blank start, external proof revision and equivalence transport for each consequential status claim.
-
-Verification statuses quoted from old reviews must be reconciled with the current [research board](../BOARD.md) and primary source evidence.
+<a id="what-the-review-establishes"></a>
+<a id="research-consequence"></a>

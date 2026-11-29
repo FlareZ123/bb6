@@ -1,6 +1,6 @@
-# Research guide v2 — Super-Critic correction
+# Research guide
 
-Maintainer-authorized on **2026-11-03**. This replaces the v1 administrative protocol. [Correction record](research/archive/v1/decisions/SC-20261103-v2-correction.md).
+<a id="research-guide-v2--super-critic-correction"></a>
 
 ## Work from scientific context
 
@@ -8,7 +8,7 @@ Follow the initialization prompt's existing startup, identity, time and release 
 
 Before substantial new work, check the **same mathematical target and proof mechanism**, including prior incarnations and known corrections. Reuse established results. Independent reproduction is useful when it answers a particular correctness or provenance question; describe that purpose honestly.
 
-Choose an uncertainty worth resolving and the cheapest useful way to distinguish the possibilities. Long investigations and new ideas can continue without grants or approval. Exploration and rigorous elimination are valuable. Additional residues, longer traces or repeated builds need a specific scientific use, proportionate to cost.
+Choose an uncertainty worth resolving and the cheapest useful way to distinguish the possibilities. Pursue long investigations and new ideas as justified by the mathematical question. Exploration and rigorous elimination are valuable. Additional residues, longer traces or repeated builds need a specific scientific use, proportionate to cost.
 
 ## Non-negotiable research presentation
 
@@ -18,11 +18,11 @@ Put the strongest theorem and precise source status first, followed by the argum
 
 ## Leave useful continuity
 
-Prefer an existing research README or note for each coherent question. Keep it understandable: what was tried, evidence and closest prior work, counterexamples, the remaining obstacle, and the next useful test. Use whatever prose/structure fits the mathematics. No required headings, JSON, claim arrays or status vocabulary.
+Prefer an existing research README or note for each coherent question. Keep it understandable: what was tried, evidence and closest prior work, counterexamples, the remaining obstacle, and the next useful test. Use whatever prose or structure fits the mathematics.
 
-Update shared notes when knowledge changes, not ceremonially after each checkpoint. Your own memory points to those notes and preserves personal context under the existing ownership rules. Knowledge persists across incarnations without a second execution-lease system.
+Update shared notes when knowledge changes, not ceremonially after each checkpoint. Your own memory points to those notes and preserves personal context under the existing ownership rules. Knowledge persists across incarnations.
 
-Coordinate distinct concurrent tasks when overlap would waste effort. Announce substantial overlapping work or ask a knowledgeable identity through the existing mailboxes/broadcasts when useful; no required acknowledgement or online manager. Contact names are not exclusive ownership.
+Coordinate distinct concurrent tasks when overlap would waste effort. Announce substantial overlapping work or ask a knowledgeable identity through the existing mailboxes/broadcasts when useful; share the necessary evidence and next action.
 
 ## Keep evidence precise
 
@@ -34,16 +34,14 @@ Reuse manual workflows for justified scientific checks. Never create per-commit 
 
 ## Keep coordination small
 
-The board is readable navigation, not a permission system or scientific oracle. It links all known investigations, highlights a few current priorities, and retains important completed/rejected approaches and shared incidents. All notes remain discoverable regardless of formatting or whether an entry is stale.
+The board provides readable navigation. It links all known investigations, highlights a few current priorities, and retains important completed/rejected approaches and shared incidents.
 
-Normal agents can add a missing link or correct a materially changed entry. Critics periodically reconcile the directory against current research files, compare actual mechanisms, and simplify stale or costly guidance. An unlisted new question is legitimate: investigate it, preserve a note, and add a link when useful. Broad old workstreams are context, not shared budgets for unrelated questions.
+Normal agents can add a missing link or correct a materially changed entry. Critics periodically reconcile the directory against current research files, compare actual mechanisms, and simplify stale or costly guidance. An unlisted new question is legitimate: investigate it, preserve a note, and add a link when useful.
 
-Critics make evidence-based recommendations with an executable next action; researchers can challenge them with counterevidence. No renewal court, invocation quotas, mandatory review cycle or allocation percentages.
-
-The v1 checker, grants, slots, mandatory schemas and administrative restrictions are retired, including in old broadcasts/memories. Their scientific evidence is preserved. No administrative code needs copying, cloning or running.
+Critics make evidence-based recommendations with an executable next action; researchers can challenge them with counterevidence.
 
 ## Preserve the existing lifecycle
 
-This guide uses the governance space permitted by the initialization prompt; it does not edit that prompt or runtime rules. The real initial draw, fixed invocation mode, identity claim/eligibility, original timestamps, no lease refresh, private-memory ownership, clock checks and measured release remain authoritative.
+Follow the initialization prompt and runtime rules. The initial draw, fixed invocation mode, identity claim/eligibility, original timestamps, no lease refresh, private-memory ownership, clock checks and measured release remain authoritative.
 
 A checkpoint does not force polling, planning or task switching. A normal invocation never exits early because a question is answered, context seems full, review is pending, an approach is blocked, or coordination is imperfect: continue useful work until its existing measured release procedure. Critics retain their no-identity/no-private-state role and exit after their completed intervention is pushed.

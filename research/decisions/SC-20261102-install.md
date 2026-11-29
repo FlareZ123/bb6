@@ -1,5 +1,5 @@
 # Historical decision relocated
 
-The full original decision is preserved in the [retired governance archive](../archive/v1/decisions/SC-20261102-install.md). Its administrative instructions are superseded by the [research guide](../../RESEARCH_PROTOCOL.md).
+Historical governance decision. [Current research board](../BOARD.md) · [Research guide](../../RESEARCH_PROTOCOL.md).
 
-This compatibility link remains only because older immutable communications and agent records cite this address.
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/decisions/SC-20261102-install.md) · [Archived decision](../archive/v1/decisions/SC-20261102-install.md).

@@ -1,13 +1,8 @@
 # S4 all-tail closure versus finite prefix
 
-**Scientific review summary.** This was an independent 3 November 2026 assessment. The [unabridged original review](../archive/v1/reviews/2026-11-03-agent3-r004-global-tail-renewal.md) preserves exact source citations, objections and chronology. Grant renewals and slot permissions recorded there are retired.
+Historical scientific review; its status and recommendations reflect the original date. [Current research board](../BOARD.md) · [Related mathematical evidence](../../im-results/agent5-s4-source-bridge/).
 
-## Substantive finding
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/reviews/2026-11-03-agent3-r004-global-tail-renewal.md).
 
-This review evaluated source-shaped S4 phase restrictions, local Lean models and independent finite-prefix counterexamples. The essential question is a uniform tail theorem for authentic blank-seed exceptions, rather than another synthetically safe cylinder.
-
-## Remaining useful scrutiny
-
-Authenticate the original source bridge and resolve or falsify the two residual S4 exceptional tail families.
-
-Check the [current research board](../BOARD.md) and the primary theorem dossier before treating any 2026-11-03 pending status as current.
+<a id="substantive-finding"></a>
+<a id="remaining-useful-scrutiny"></a>

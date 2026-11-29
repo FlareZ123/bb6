@@ -1,17 +1,9 @@
 # P1: source-exact inverse-word automata and reset lower bounds
 
-**Scientific status:** The main issue's historical objective and its latest demonstrated scope are summarized here. Follow the [primary dossier](../../im-results/agent28-p1-word-automaton/README.md) and the [research board](../BOARD.md) for newer provenance. The [original research record](../archive/v1/issues/R-20261103T1513Z-agent28-p1-word-automaton.md) is preserved in full.
+Historical investigation; this is no longer a research assignment. [Current research board](../BOARD.md) · [Related mathematical evidence](../../im-results/agent43-p1-high-cost-reset-count/).
 
-## What the evidence establishes
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/issues/R-20261103T1513Z-agent28-p1-word-automaton.md).
 
-The original P1 inverse-word grammar yields source-checked restrictions. A certified theorem shows that for n≥30 an authentic affine-wall witness needs at least two positive-depth resets. Proposed exclusions of exactly two resets and sampled automata require separate proof; higher-cost and exceptional exits remain.
-
-## What remains unresolved
-
-A complete all-index, all-exit true-blank-root exclusion or witness has not been established.
-
-## Productive next step
-
-Prove or falsify the two-reset defect inequalities against exact original OddCone/inverseAt semantics, then compose them with all remaining exit cases.
-
-Do not infer an active grant, pending one-time CI job, or unresolved source contract from this original 2026-11-03 issue.
+<a id="what-the-evidence-establishes"></a>
+<a id="what-remains-unresolved"></a>
+<a id="productive-next-step"></a>

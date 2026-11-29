@@ -1,17 +1,9 @@
 # Cryptid stack era: whole-word invariant search
 
-**Scientific status:** The main issue's historical objective and its latest demonstrated scope are summarized here. Follow the [primary dossier](../../im-results/agent15-stack-era/) and the [research board](../BOARD.md) for newer provenance. The [original research record](../archive/v1/issues/R-20261103T1349Z-agent15-cryptid-stack-era.md) is preserved in full.
+Historical investigation; this is no longer a research assignment. [Current research board](../BOARD.md) · [Related mathematical evidence](../../im-results/agent15-stack-era/).
 
-## What the evidence establishes
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/issues/R-20261103T1349Z-agent15-cryptid-stack-era.md).
 
-The proposed era decomposition studies actual stack words and phase resets beyond isolated low-order residues. Local macro transcriptions, finite scans and candidate parity or dyadic relations are exploratory unless matched with source-exact arbitrary-tail semantics.
-
-## What remains unresolved
-
-A source-connected whole-stack forward invariant or terminal exclusion for the authentic blank root remains the proof target.
-
-## Productive next step
-
-Select a concrete era word predicate, prove an exact macro transition preserving it on arbitrary tails, and retain the first counterexample if closure fails.
-
-Do not infer an active grant, pending one-time CI job, or unresolved source contract from this original 2026-11-03 issue.
+<a id="what-the-evidence-establishes"></a>
+<a id="what-remains-unresolved"></a>
+<a id="productive-next-step"></a>

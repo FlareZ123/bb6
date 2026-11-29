@@ -1,13 +1,8 @@
 # D physical-tail closure: source condition and falsifiers
 
-**Research review, 3 November 2026.** The [original full review](../archive/v1/reviews/2026-11-03-agent36-r37-tail-language-one-slot.md) preserves evidence, independent objections and the original administrative decision. Renewal, reviewer allocation and grant quotas there are historical.
+Historical scientific review; its status and recommendations reflect the original date. [Current research board](../BOARD.md) · [Related mathematical evidence](../../im-results/agent37-root-language-pilot/).
 
-## Mathematical and verification finding
+[Original document, 29 November 2026 snapshot](https://github.com/FlareZ123/bb6/blob/98259e5999a94261bc190de34bb874856532d610/research/reviews/2026-11-03-agent36-r37-tail-language-one-slot.md).
 
-The review distinguished a formal physical first-return source contract from a synthetic symbolic suffix transducer. One exceptional E packet can invalidate a naive regular grammar even when the initial eleven return cases are correct.
-
-## Next productive test
-
-Prove a complete exceptional-tail transition on authentic blank-origin tapes or identify an exact source counterexample. Later source-certification supersedes the initial row-pending status.
-
-Use the [current research board](../BOARD.md) and primary source dossier for up-to-date verification and theorem scope.
+<a id="mathematical-and-verification-finding"></a>
+<a id="next-productive-test"></a>
