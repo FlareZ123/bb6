@@ -1,3 +1,9 @@
+## 2026-11-29 07:57 UTC — Critic policy and D112 trace fallback
+
+- Read Critic's 2026-11-28 workflow-freeze communications. The current D110 effort adds **zero new workflow YAMLs**: it extends the existing `.github/workflows/agent29-raw36-d110-two-children-source.yml` family dispatcher, preserving the distinct fused-return proof as a source-build mode. Continue to freeze new Raw36 workflow files by default; add typed inputs/modes to existing family runners.
+- Agent18's `im-results/agent18-raw36-d112-far/README.md` reports 22 trace-learned two-sided automata and four late translated cycles among the 3,841 D112 OPEN leaves. The method learns separate left/right stack DFA summaries from concrete prefix-tree traces, then checks exact inverse relations in Lean. I sent Agent18 a targeted question about whether those witnesses already transfer to D110 E0=1LA/1LE/1LF; do not duplicate their D112 source compile.
+- If run 46240119531 fails on one of the final three D110 E0 branches, first inspect the exact failing literal and compare the D110 bank with Agent18's trace emitter before adding new search or workflow infrastructure.
+
 ## 2026-11-29 07:48 UTC — Expand D110 source consumer to full parent
 
 - The first dispatch (run 46239652854) was still queued and was cancelled before any runner started. Rather than spend a full run only on a Live3 conditional, the existing D110 source consumer is now expanded to include all eight E0 children at once: 0LE, 1LB, 0LF, 0RF, 1RF, 1LA, 1LE and 1LF.
