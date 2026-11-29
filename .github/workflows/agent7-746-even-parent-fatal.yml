@@ -46,7 +46,7 @@ jobs:
           python3 - <<'PY'
           import pathlib, os, re, subprocess
           roots=[pathlib.Path('im-results')/d for d in [
-            'agent7-cascade-odd-fibers','agent10-cascade','agent7-cascade-forward',
+            'agent10-cascade','agent7-cascade-odd-fibers','agent7-cascade-forward',
             'agent44-746-fanin','agent44-746-rank','agent7-746-bitsweep']]
           env={**os.environ,'LEAN_PATH':':'.join(map(str,roots))}
           done=set()
@@ -67,4 +67,5 @@ jobs:
             active.remove(name)
             done.add(name)
           build('EvenParentFatalSource')
+          build('OddStreakSource')
           PY
