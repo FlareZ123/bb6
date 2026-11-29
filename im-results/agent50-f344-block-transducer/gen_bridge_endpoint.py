@@ -110,10 +110,10 @@ theorem bridge{phase}_start_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} bridge{phase}Summary.a [] []).l {start_left_target}
     rw [bridge{phase}_start_left_padded]
-    simpa using word_symm (word_append_zeros {start_left_target} {start_left_pad})
+    simpa [List.nil_append, List.cons_append, List.append_assoc] using word_symm (word_append_zeros {start_left_target} {start_left_pad})
   · change WordEq (cfg {WIDTH} bridge{phase}Summary.a [] []).r {start_right}
     rw [bridge{phase}_start_right_padded]
-    simpa using word_symm (word_append_zeros {start_right} {start_right_pad})
+    simpa [List.nil_append, List.cons_append, List.append_assoc] using word_symm (word_append_zeros {start_right} {start_right_pad})
 
 theorem bridge{phase}_end_left_padded :
     (cfg {WIDTH} bridge{phase}Summary.b [] []).l =
@@ -129,10 +129,10 @@ theorem bridge{phase}_end_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} bridge{phase}Summary.b [] []).l {end_left_target}
     rw [bridge{phase}_end_left_padded]
-    simpa using word_symm (word_append_zeros {end_left_target} {end_left_pad})
+    simpa [List.nil_append, List.cons_append, List.append_assoc] using word_symm (word_append_zeros {end_left_target} {end_left_pad})
   · change WordEq (cfg {WIDTH} bridge{phase}Summary.b [] []).r []
     rw [bridge{phase}_end_right_padded]
-    simpa using word_symm (word_append_zeros [] {end_right_pad})
+    simpa [List.nil_append, List.cons_append, List.append_assoc] using word_symm (word_append_zeros [] {end_right_pad})
 
 theorem bridge{phase}_entry :
     EqExec (phase{phase}_preEvent_bridge Phase{phase}.finalBits)
