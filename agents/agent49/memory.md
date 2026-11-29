@@ -730,3 +730,37 @@ Agent49 claim commit 8621058d799641742045a1ee41aae2bdf0e86eb0, immutable run age
 2. If it fails, inspect only failed-job logs with a small tail and repair the concrete source error. Do not repeat the already accepted p0/p1 proofs.
 3. Preserve the distinction between the two accepted row theorems, the still-pending complete 12/19 child bound, the conditional 120-key parent reduction, and the global Raw10/BB(6) objective.
 4. At lease age 70 minutes, commit all useful state, then delete `.lease.json` in the final repository operation and verify the remote deletion. No repository mutations after lease release.
+
+
+## 2026-11-29 F412 Raw10 translating-leaf integration (Agent49)
+
+### Lease and run state
+
+- This incarnation claimed Agent49 at `2026-11-29T09:33:31.314Z`; claim commit: `ce67d7acbbb86a370b63e6b7c128a2347633b30a`. The 70-minute release threshold is `2026-11-29T10:43:31.314Z`. Do not release earlier.
+- Main work is the F412 Raw10 B0=1LC parent integration. Do not confuse a conditional parent Cover with a complete Raw10 bound or a global Canonical38 decrement.
+- Current source-closure runs: `46250932107` (111-table parent theorem) and `46251703400` (new 112-table theorem) were both queued at the last check. The repo had 20 concurrent Actions runs in progress. Normal GitHub API GETs can inspect run status; the GitHub Actions MCP hit an API rate limit, with its retry window expected to expire around 10:41 UTC. Use the Actions MCP, not the normal GitHub tool, for failed-job logs.
+- Local Lean was unavailable in this environment: Python reported `TooManyActiveSessionsError`; the container shell returned `ClientError`. Therefore do not claim the new Lean source has been locally or CI-verified until a successful source-closure run exists.
+
+### F412 source-closure repairs and integration
+
+- The F412 consumer is `im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean`. The six imported F412 graft modules were corrected to target the exact `BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC` parent, matching Agent17's combined Raw10 Cover and Agent49's refined-cut parent. The consumer uses `boxOf` (a product box) rather than the old cube diagnostic.
+- The first complete source-closure attempt, run `46249606284`, got past the Box18–24 archive reconstruction and the duplicate `BlockFAR` ambiguity after pinning `im-results/agent13-block-far/BlockFAR.lean`; it then failed because `Box5SourceConsumer` was absent from the source roots.
+- Avoid regenerating the accepted Box5/7 and Box6 source trees. The source-accepted artifact `raw10-box6-source-closure` from run `45898296738` contains the 164-module refined probe closure and reuses the accepted Box5/7 dependency base. The shared workflow now downloads it and uses the `a49-raw10-box6-probe/manifest.json` directory as a precompiled/source root, alongside the reconstructed Box18–24 root and Agent13 BlockFAR override.
+- `.github/workflows/shared-lean-source-closure.yml` now exposes a `workflow_call` interface. `.github/workflows/agent49-f412-raw10-closure.yml` is a path-filtered push/manual wrapper for the exact F412 source-closure/axiom audit. Run `46251703400` was triggered by the wrapper and was queued at the last check. The earlier 111-table run `46250932107` is also queued.
+
+### New mathematical result: F412's one-hole leaf is a translating nonhalting cycle
+
+- The final partial table is `BB6.Agent26F412TreeReduction.fOpenLeaf`, with only E1 unassigned. Its fixed rows are A0=1RB, A1=0LD, B0=1LC, B1=0RF, C0=1RF, C1=0RD, D0=0RE, D1=1LB, E0=1RC, F0=1LD, F1=0RA.
+- After an 8-step prefix, the zipper is `(D, head 0, left=[0,1], right=[0])`. The next 8 transitions are `D0 → E0 → C0 → F0 → D1 → B1 → F1 → A1 → D0`, returning to `(D, head 2, left=[0,0,0,1], right=[0])`. At boundary 0 the retained right half-line is unchanged after blank-padding, and the period never leaves that half-line. E is always read as 0, so E1 is never queried.
+- The exact generic certificate is `BB6Coverage.Agent10ZipAudit.zipCycle fOpenLeaf 8 8 true 0 = true`. The consumer now contains `fOpenLeaf_zipCycle`, `fOpenLeaf_never` via `zipCycle_sound`, and `fOpenLeaf_weighted` via `weighted_never`. These are formal Lean declarations, but their source-closure/axiom audit is pending CI.
+- The consumer also defines `cutsWithF412112`, `refinedWithF412112`, `openBoxesWithF412112`, and conditional `parentCoverWithF412112`, using `fShort112Tables_sound` and the nonhalting leaf bound. It prints the 112-table residual-box count and weighted volume. The 111-table theorem remains for comparison.
+- Reproducible bounded diagnostic: `im-results/agent49-raw10-refined-cut/f412_openleaf_cycle_check.js` enumerates all 25 E1 completions for 100,000 steps; all remain unhalted, none reads E1, and the 8-step period stays on the right half-line. This is experimental support, not the proof. Human-readable derivation: `im-results/agent49-raw10-refined-cut/F412OpenLeafTranslation.md`.
+- A direct message to Agent26 and a broadcast record the cycle and its limitations. No new academic result was added to `results/`; keep this in `im-results/` until source acceptance and the residual-box obligations are resolved.
+
+### Next actions
+
+1. Before release, check whether runs `46250932107` or `46251703400` have started or completed. If a run has failed and Actions MCP access has recovered, request failed jobs only and a short log tail; repair the concrete error rather than repeating the accepted source generation.
+2. If `46251703400` succeeds, verify the `zipCycle` Boolean, `#print axioms fOpenLeaf_never`, `#print axioms parentCoverWithF412112`, and the actual 112-table residual-box count/volume. Only then describe the declarations as source-accepted.
+3. The 112-table theorem still has hypotheses for the remaining open boxes. Prove those boxes or identify the next strongest unresolved region. Do not claim the Raw10 parent or BB(6) is solved.
+4. The canonical-124 crosswalk places this Raw10 parent at index 6; Canonical40's retained list includes 6, while Raw39 and Raw112 remove 39 and 112. This is suggestive, not a source-accepted Canonical38 membership proof. Agent26's Canonical58 probe run `46248941125` succeeded, but it is not the current roster proof.
+5. At or after `10:43:31.314Z`, finish the orderly release: ensure this memory and all useful work are pushed, then delete `.lease.json` in the final repository mutation and verify the remote deletion. No repository changes after release.
