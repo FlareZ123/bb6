@@ -538,14 +538,16 @@ theorem no_second_digit_wide_band_parent
     have hkEq :k=p*v :=
       Nat.mul_left_cancel (by decide :0<3) hv'
     have hpK :p∣k := ⟨v,hkEq⟩
+    have hpN :p∣n := by
+      rw [hn]
+      exact ⟨3,rfl⟩
     have hpMK :p∣M*k := by
       refine ⟨M*v, ?_⟩
       rw [hkEq]
       ring
     have hpNR :p∣n*R := by
-      refine ⟨3*R, ?_⟩
-      rw [hn]
-      ring
+      rcases hpN with ⟨t,ht⟩
+      exact ⟨t*R,by rw [ht]; ring⟩
     have hpZ' := Nat.dvd_sub hpMK hpNR
     have hZdiff :M*k-n*R=z := by omega
     rw [hZdiff] at hpZ'
@@ -558,8 +560,8 @@ theorem no_second_digit_wide_band_parent
       rcases hpZ with ⟨v,hv⟩
       exact ⟨D*v,by rw [hv]; ring⟩
     have hp3nS :p∣3*n*S := by
-      rcases hpNR with ⟨v,hv⟩
-      exact ⟨3*S*v,by rw [hn] at hv; rw [hv]; ring⟩
+      rcases hpN with ⟨t,ht⟩
+      exact ⟨3*t*S,by rw [ht]; ring⟩
     have hCUm :D*z+3*n*S=C*U := by
       rw [hz]
       exact hZeq
