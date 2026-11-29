@@ -34,7 +34,13 @@ The refinement theorem has the exact interface:
 (m : Machine) (hm : compatible parent m) : WeightedBound T m
 ```
 
-The root emitted 23 first-level `child_coverXX` theorems. All 26 reported root declarations (the three above plus the 23 child Covers) had only `[propext, Classical.choice, Quot.sound]`. The frontier is nonempty, so no `parent_cover` was emitted. The run predates the new root-scoped workflow gate; its exact root reports were inspected directly. Subsequent runs will be gated automatically.
+The root also emitted these 23 first-level child Covers:
+`BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf.child_cover00`,
+`child_cover01`, `child_cover02`, `child_cover03`, `child_cover04`, `child_cover05`,
+`child_cover06`, `child_cover07`, `child_cover08`, `child_cover09`, `child_cover10`,
+`child_cover11`, `child_cover12`, `child_cover13`, `child_cover14`, `child_cover15`,
+`child_cover17`, `child_cover18`, `child_cover19`, `child_cover20`, `child_cover21`,
+`child_cover22`, and `child_cover23` (index 16 is the only open branch). All 26 reported root declarations (the three above plus these 23 child Covers) had only `[propext, Classical.choice, Quot.sound]`. The frontier is nonempty, so no `parent_cover` was emitted. The run predates the new root-scoped workflow gate; its exact root reports were inspected directly. Subsequent runs will be gated automatically.
 
 ## Frontier
 
