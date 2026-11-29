@@ -174,8 +174,14 @@ theorem yGrowth (n : Nat) :
       some ⟨0,[true]++rep U (n+1),[true,false,false]++rep V (n+2)⟩ := by
     have H := sweepR sourceY 0 [true] [] V U 2 yRight n U
       ([true,false,false]++rep V (n+2))
-    rw [rep_snoc U n] at H
-    simpa only [List.nil_append,List.append_assoc,List.cons_append,rep,U] using H
+    have hl : [true] ++ rep U n ++ U = [true] ++ rep U (n+1) := by
+      calc
+        [true] ++ rep U n ++ U = [true] ++ (rep U n ++ U) := by
+          simp only [List.append_assoc]
+        _ = [true] ++ (U ++ rep U n) := by rw [rep_snoc U n]
+        _ = [true] ++ rep U (n+1) := by rfl
+    rw [← hl]
+    simpa only [List.nil_append,List.append_assoc,List.cons_append,U] using H
   have h5 : run0 sourceY 2
       ⟨0,[true]++rep U (n+1),[true,false,false]++rep V (n+2)⟩ =
       some ⟨0,[false]++rep U (n+2),[false]++rep V (n+2)⟩ := by
