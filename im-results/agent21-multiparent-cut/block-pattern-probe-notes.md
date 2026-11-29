@@ -65,12 +65,12 @@ Here `[D>]` means state D with the head at the first cell of the right-hand bloc
 | 33 | 1 | `{-2,-1,1,2}` | `C(2)` |
 | 50 | 0 | `{-2,0,1,2}` | `A(3)` |
 
-**Conjectured exact macro rules:**
+**Conjectured exact macro rules on the observed reachable domains:**
 
 ```text
-A(k) --11 steps--> B(k+1)
-B(k) -- 8 steps--> C(k)
-C(k) --17 steps--> A(k+1)
+A(k) --11 steps--> B(k+1)   (odd k ≥ 1)
+B(k) -- 8 steps--> C(k)     (even k ≥ 2)
+C(k) --17 steps--> A(k+1)  (even k ≥ 2)
 ```
 
-Thus `A(k)` returns to `A(k+2)` after 36 steps. If these three transition lemmas hold for every `k ≥ 1`, and the represented configurations never read the unassigned A1/E1 slots, then every completion of the F1=1LC partial table follows an infinite trajectory. This is a concrete target for a Lean fixed-arity pattern proof. The sampled base cases do not establish the quantified rules.
+Thus `A(k)` returns to `A(k+2)` after 36 steps, preserving odd `k`. The observed orbit is `A(1) → B(2) → C(2) → A(3) → B(4) → C(4) → A(5) → …`. If these transition lemmas hold on the stated domains, and the represented configurations never read the unassigned A1/E1 slots, then every completion of the F1=1LC partial table follows an infinite trajectory. This is a concrete target for a Lean fixed-arity pattern proof. The sampled base cases do not establish the quantified rules.
