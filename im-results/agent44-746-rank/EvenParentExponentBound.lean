@@ -42,13 +42,14 @@ private theorem dyadic_factor_remainder_bound
     have hmodA : (2^a*C) % 2^a = 0 := by simp [Nat.mul_mod]
     have hEself : E % 2^a = E := Nat.mod_eq_of_lt hEsmall
     have hmod : P % 2^a = E := by
-      rw [hPdecomp, Nat.add_mod, hmodA, hEself]
-      simp
+      rw [hPdecomp, Nat.add_mod, hmodA]
+      simpa [hfactor'] using hEself
     rw [hmodP] at hmod
     omega
   · have hta : t ≤ a := by omega
-    by_contra h
-    have hElt : E < 2^t := by omega
+    by_cases hle : 2^t ≤ E
+    · exact hle
+    · have hElt : E < 2^t := by omega
     have hpow := pow_two_dvd_pow_two t a hta
     have hmodBase : 2^a % 2^t = 0 := Nat.mod_eq_zero_of_dvd hpow
     have hmodTerm : (2^a*C) % 2^t = 0 := by
@@ -74,11 +75,11 @@ private theorem pow_two_gt_square (K : Nat) (hK : 7 ≤ K) :
         have hxpos : 1 ≤ x := by dsimp [x]; omega
         have hxmul : x ≤ x*(x-2) := by
           have h := Nat.mul_le_mul_left x hxsub
-          simpa using h
+          simpa [hfactor'] using h
         have hdecomp : x*x = x*(x-2)+2*x := by
           have hx : x = (x-2)+2 := by omega
           calc
-            x*x = x*((x-2)+2) := by congr 1; omega
+            x*x = x*((x-2)+2) := by congr 1
             _ = x*(x-2)+x*2 := by rw [Nat.mul_add]
             _ = x*(x-2)+2*x := by ac_rfl
         have h1 : (x+1)*x = x*x+x := by
@@ -98,7 +99,7 @@ private theorem pow_two_gt_square (K : Nat) (hK : 7 ≤ K) :
           rw [hsq]
           omega
         have hp := ih hK'
-        have hmul := Nat.mul_lt_mul_left 2 hp
+        have hmul := Nat.mul_lt_mul_left (by decide : 0 < 2) hp
         have hKstep : (K+3)*(K+3) ≤ 2*((K+2)*(K+2)) := by
           simpa [x] using hnext
         calc
@@ -119,7 +120,7 @@ private theorem pow_two_gap (K m : Nat)
   have hprod : (2*K+4)*(K+2) < 2^(K+1) := by
     have hcoef : 2*K+4 = 2*(K+2) := by omega
     rw [hcoef, Nat.pow_succ]
-    have hmul := Nat.mul_lt_mul_right 2 hsq
+    have hmul := Nat.mul_lt_mul_right (by decide : 0 < 2) hsq
     calc
       2*(K+2)*(K+2) = (K+2)*(K+2)*2 := by ac_rfl
       _ < 2^K*2 := hmul
@@ -127,11 +128,11 @@ private theorem pow_two_gap (K m : Nat)
     calc
       2^m*2^(K+1-m) = 2^(m+(K+1-m)) := by rw [← Nat.pow_add]
       _ = 2^(K+1) := by congr 1; omega
-  by_contra h
-  have hle : 2^(K+1-m) ≤ K+2 := by omega
-  have hmul1 := Nat.mul_le_mul_left (2^m) hle
-  have hmul2 := Nat.mul_le_mul_right (K+2) hmPow
-  omega
+  by_cases hle : 2^(K+1-m) ≤ K+2
+  · have hmul1 := Nat.mul_le_mul_left (2^m) hle
+    have hmul2 := Nat.mul_le_mul_right (K+2) hmPow
+    omega
+  · omega
 
 /-- The even-parent residual interval forces the dyadic quotient and
 odd quotient into the stated logarithmic range. -/
@@ -154,14 +155,14 @@ theorem even_parent_history_bounds
     simpa using h
   have hmPow : 2^m ≤ 2*K+4 := by omega
   have hqBound : q ≤ 2*K+3 := by
-    have hqle : q ≤ 2*K+4 := by omega
-    by_contra h
-    have heq : q = 2*K+4 := by omega
-    rw [heq] at hqOdd
-    omega
+    by_cases hle : q ≤ 2*K+3
+    · exact hle
+    · have heq : q = 2*K+4 := by omega
+      rw [heq] at hqOdd
+      omega
   have hlarge : 2*K+4 < 2^(K+1) := by
     have hsq := pow_two_gt_square K hK
-    have hmul := Nat.mul_lt_mul_left 2 hsq
+    have hmul := Nat.mul_lt_mul_left (by decide : 0 < 2) hsq
     have hcoef : 2*K+4 = 2*(K+2) := by omega
     have hpos : 1 ≤ K+2 := by omega
     have hsmall : 2*(K+2) ≤ 2*(K+2)*(K+2) := by
@@ -174,11 +175,12 @@ theorem even_parent_history_bounds
       _ = 2^(K+1) := by rw [Nat.pow_succ]
   have hmLt : 2^m < 2^(K+1) := lt_of_le_of_lt hmPow hlarge
   have hm : m ≤ K := by
-    by_contra h
-    have hge : K+1 ≤ m := by omega
-    have hmono : 2^(K+1) ≤ 2^m :=
-      Nat.pow_le_pow_right (by decide) hge
-    omega
+    by_cases hle : m ≤ K
+    · exact hle
+    · have hge : K+1 ≤ m := by omega
+      have hmono : 2^(K+1) ≤ 2^m :=
+        Nat.pow_le_pow_right (by decide) hge
+      omega
   exact ⟨hm, hmPow, hqBound⟩
 
 /-- In the even-parent history arm, every later odd-exit source
@@ -245,7 +247,7 @@ theorem even_parent_odd_exit_exponent_bound
   have hP' : 2*P+2*(2^a)+q = 2*(2^a*2^(m+2))+2*K+5 := by
     calc
       2*P+2*(2^a)+q = 2*P+2^(K+2-m)+q := by rw [hShift]
-      _ = 2*P+D := by rw [hD]
+      _ = 2*P+D := by rw [hD]; ac_rfl
       _ = 16*2^K+2*K+5 := hP
       _ = 2*(2^a*2^(m+2))+2*K+5 := by rw [h16]
   have hCmul : 2*(2^a*2^(m+2)) = 2*(2^a*C)+2*(2^a) := by
@@ -259,7 +261,7 @@ theorem even_parent_odd_exit_exponent_bound
     omega
   have hPdecomp : P = 2^a*C+E := by omega
   have hEsmall : E < 2^a := by omega
-  exact dyadic_factor_remainder_bound a t P E C d hEpos hEsmall hPdecomp hPval
+  exact le_trans (dyadic_factor_remainder_bound a t P E C d hEpos hEsmall hPdecomp hPval) hEupper
 
 #print axioms even_parent_history_bounds
 #print axioms even_parent_odd_exit_exponent_bound
