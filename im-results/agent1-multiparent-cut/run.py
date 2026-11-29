@@ -3,6 +3,7 @@
 from __future__ import annotations
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -53,8 +54,11 @@ def main():
     prefix = out / "root"
 
     def run_discover():
+        env = dict(os.environ)
+        if cfg.get("native_late_state"):
+            env["BB6_LATE_STATE"] = "1"
         subprocess.run([str(binary),cfg["table"],str(cfg["cut"]),str(cfg["limit"]),
-            str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True)
+            str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True,env=env)
 
     auto = cfg.get("auto_certify_open")
     if auto:
