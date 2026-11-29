@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Emit the authenticated-input array for Raw43ParentComplete.
 
-The eighteen immutable source-accepted inputs are pinned here.  Supply the five
-remaining run ids once their source gates succeed; merge_parent.py revalidates
+The twenty-two immutable source-accepted inputs are pinned here.  Supply the one
+remaining run id once the B0LE parent source gate succeeds; merge_parent.py revalidates
 every run, artifact manifest, theorem, bound, source revision, Lean binary, and
 module identity before composing the parent.
 """
@@ -30,13 +30,13 @@ STATIC = [
     {"run_id": 46136565063, "artifact": "raw43-b1ra-complete-proof"},
     {"run_id": 46137497179, "artifact": "raw43-b1lb-complete-proof"},
     {"run_id": 46151063756, "artifact": "raw43-b1re-complete-proof"},
+    {"run_id": 46233927589, "artifact": "raw43-extra-proof"},  # 0LF
+    {"run_id": 46233930945, "artifact": "raw43-extra-proof"},  # 1LF
+    {"run_id": 46215829860, "artifact": "raw43-b1la-complete-proof"},
+    {"run_id": 46215833156, "artifact": "raw43-b1le-complete-proof"},
 ]
 
 PENDING_ARTIFACTS = {
-    "0lf": "raw43-extra-proof",
-    "1lf": "raw43-extra-proof",
-    "b1la": "raw43-b1la-complete-proof",
-    "b1le": "raw43-b1le-complete-proof",
     "b0le": "raw43-b0le-complete-proof",
 }
 
