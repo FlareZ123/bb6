@@ -104,7 +104,7 @@ theorem centeredY_left_correction_inside_buffer (s : Sector) (ell D R P : Int)
 
 /-- The right-output correction is strictly below the chosen ternary scale. -/
 theorem centeredY_right_correction_inside_buffer (s : Sector) (ell D R P : Int)
-    (hell : 0 ≤ ell) (hDlo : -ell ≤ D) (hDhi : D ≤ ell+1)
+    (hDlo : -ell ≤ D) (hDhi : D ≤ ell+1)
     (hRlo : 0 ≤ R) (hRhi : R ≤ ell)
     (hP : centeredYBufferWidth ell < P) :
     -P < kappaMinus s D R ∧ kappaMinus s D R < P := by
