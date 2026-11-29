@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1209,3 +1209,48 @@ jobs:
           retention-days: 60
           if-no-files-found: warn
 
+
+  deep_siblings:
+    if: inputs.target == 'deep_siblings'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Generate exact deep sibling certificates
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-deep
+          g++ -std=c++17 -O3 im-results/agent1-ngram/ngram.cpp -o /tmp/a50-deep/ngram
+          python "$d/gen_deep_c1.py" /tmp/a50-deep/ngram "$d"
+      - name: Compile original source closure and audit both parent bounds
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          python tools/lean_compile_closure.py --workdir /tmp/a50-deep/compiled --jobs 1 \
+            --manifest /tmp/a50-deep/manifest.json --label f344-deep-parent \
+            "$d/F344DeepParent.lean" 2>&1 | tee /tmp/a50-deep/audit.log
+          for t in p8_bound p7_bound; do
+            python im-results/agent4-raw109/audit_axioms.py /tmp/a50-deep/audit.log "BB6.Agent50F344DeepParent.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-deep-parent
+          path: |
+            /tmp/a50-deep/manifest.json
+            /tmp/a50-deep/audit.log
+            /tmp/a50-deep/compiled/
+            im-results/agent50-f344-block-transducer/F344C1*.lean
+            im-results/agent50-f344-block-transducer/F344B1Cases.lean
+          retention-days: 60
+          if-no-files-found: warn
