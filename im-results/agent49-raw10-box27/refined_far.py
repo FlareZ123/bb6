@@ -5,6 +5,12 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # Modular factor occurrence counts distinguish stacks with identical
+    # factor sets. The original FAR checker validates every closure.
+    (8,19,11,20,13,13,16,8,22,1,-1,6): ("count",3,4,0,0),
+    (8,19,11,20,13,13,16,8,22,1,-1,8): ("count",2,4,2,0),
+    (8,19,11,20,13,13,16,8,24,1,-1,4): ("count",1,4,0,0),
+    (8,23,11,20,13,13,16,8,14,1,-1,1): ("count",2,4,2,0),
     # D16/8 and D16/17: targeted exact closure certificates.
     (8,19,11,2,13,13,16,8,1,21,-1,7): ("f",3,4),
     (8,-1,11,18,13,13,16,8,19,22,4,9): ("f",3,4),
@@ -79,11 +85,27 @@ def factors(k,m):
         return n,S|(1<<n),(l+1)%m if a or S!=1 or l or b else 0
     return (0,1,0),push
 
+def factor_count(k,m,cap,skip0):
+    """Count each k-bit factor up to a cap, then modulo m."""
+    mask=(1<<k)-1
+    width=(cap+m-1).bit_length()
+    field=(1<<width)-1
+    def push(x,b):
+        a,c=x
+        a=((a<<1)|b)&mask
+        if skip0 and a==0:return a,c
+        pos=a*width
+        j=(c>>pos)&field
+        if j==0 and a==0 and c==0 and not b:return (0,0)
+        n=j+1 if j<cap+m-1 else cap
+        return a,(c&~(field<<pos))|(n<<pos)
+    return (0,0),push
+
 def hinted(row,learn,rle):
     hint=HINTS.get(tuple(row))
     if hint is None:return None,None
     kind,*args=hint
-    desc={"gm":grams_mod,"f":factors,"r":rle,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
+    desc={"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
     c=learn(row,desc,120000)
     if c is None:raise RuntimeError(("saved descriptor no longer closes",row,hint))
     return ("far","hint:"+str(hint)),c
