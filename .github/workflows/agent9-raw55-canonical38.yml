@@ -23,6 +23,11 @@ on:
         required: false
         type: number
         default: 6
+      probe_ngram_max_width:
+        description: "Maximum n-gram width for a discovery-only run (0 disables)"
+        required: false
+        type: number
+        default: 0
 
 permissions:
   contents: read
@@ -50,15 +55,16 @@ jobs:
         env:
           PROBE_MOVE: ${{ inputs.probe_move }}
           PROBE_MAX_STATES: ${{ inputs.probe_max_states }}
+          PROBE_NGRAM_MAX_WIDTH: ${{ inputs.probe_ngram_max_width }}
         run: |
           set -euo pipefail
-          python im-results/agent9-raw55-re/probe_sibling.py "$PROBE_MOVE" --max-states "$PROBE_MAX_STATES" --out /tmp/a9-raw55-probe
+          python im-results/agent9-raw55-re/probe_sibling.py "$PROBE_MOVE" --max-states "$PROBE_MAX_STATES" --ngram-max-width "$PROBE_NGRAM_MAX_WIDTH" --out /tmp/a9-raw55-probe
 
       - name: Preserve Raw55 sibling discovery
         if: ${{ inputs.probe_move != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: raw55-sibling-probe-${{ inputs.probe_move }}-far${{ inputs.probe_max_states }}
+          name: raw55-sibling-probe-${{ inputs.probe_move }}-far${{ inputs.probe_max_states }}-ngram${{ inputs.probe_ngram_max_width }}
           path: /tmp/a9-raw55-probe/
           if-no-files-found: error
           compression-level: 1
