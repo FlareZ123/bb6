@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream"]
+        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -53,6 +53,38 @@ jobs:
           run-id: 45554648116
           name: canonical77-certified
           path: /tmp/a47-canonical
+      - name: Download accepted Raw36 D101 source dependency closure for D112
+        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46154682785
+          name: raw36-direct01-original-cover450
+          path: /tmp/d112-deps
+      - name: Download exact D112 canonical census
+        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46122807180
+          name: raw36-direct-D1-12-census
+          path: /tmp/d112-census
+      - name: Download accepted D110 FAR seed bank
+        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46153748009
+          name: raw36-direct-D1-10-recovered
+          path: /tmp/d112-far
+      - name: Download accepted D110 structured seed bank
+        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46154479283
+          name: raw36-direct-D1-10-structured-candidates
+          path: /tmp/d112-structured
       - name: Validate the exact chosen source
         env:
           PROOF_ROOT: ${{ inputs.root }}
@@ -66,6 +98,11 @@ jobs:
           [[ "$PROOF_ROOT" != *..* ]]
           if [[ "$PREPARATION_PROFILE" == "none" || "$PREPARATION_PROFILE" == "coverage-generators" ]]; then
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean"
+            test -f im-results/agent18-raw36-d112-far/prepare_cover.py
+            test -f im-results/agent18-raw36-d112-far/generate_d112.py
+            test -f im-results/agent18-raw36-d112-far/mutate_seeds.cpp
           elif [[ "$PREPARATION_PROFILE" == "raw10-i-stream" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent13-raw10-box33/Box33D17V12IEntry.lean|im-results/agent13-raw10-box33/Box33D17V12IAll.lean|im-results/agent13-raw10-box33/Box33D17V12IRegularToggle.lean|im-results/agent13-raw10-box33/Box33D17V12ICarryScan.lean|im-results/agent13-raw10-box33/Box33D17V12IStartup.lean) ;;
@@ -394,6 +431,34 @@ jobs:
           set -euo pipefail
           python3 im-results/agent19-raw40-cut/prepare_ten_family_sources.py
 
+      - name: Generate exact D112 3,841-leaf source tree and parent Cover
+        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          python3 im-results/agent18-raw36-d112-far/prepare_cover.py \
+            --census /tmp/d112-census/direct12.json.gz \
+            --reuse-found /tmp/d112-far/found.tsv \
+            --structured-seeds /tmp/d112-structured/structured.json \
+            --out im-results/agent18-raw36-d112-far/generated \
+            --work /tmp/d112-work
+          test -s "$PROOF_ROOT"
+          sha256sum "$PROOF_ROOT" im-results/agent18-raw36-d112-far/generated/tree-summary.json
+      - name: Build precompiled manifest from accepted Raw36 D101 closure
+        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        run: |
+          set -euo pipefail
+          test -s /tmp/d112-deps/Raw36D101.lean
+          python tools/lean_compile_closure.py /tmp/d112-deps/Raw36D101.lean \
+            --source-root /tmp/d112-deps \
+            --workdir /tmp/d112-precompiled-manifest \
+            --manifest /tmp/d112-deps/precompiled-manifest.json \
+            --manifest-only --artifact-dir /tmp/d112-deps \
+            --allow-missing-objects --require-source-copy \
+            --label raw36-d101-precompiled-dependencies \
+            --jobs 4
+          test -s /tmp/d112-deps/precompiled-manifest.json
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
         env:
@@ -404,15 +469,20 @@ jobs:
           mkdir -p /tmp/lean-source-closure
           overrides=()
           precompiled=()
+          jobs=2
           if [[ "$PREPARATION_PROFILE" == raw40-* && "$PREPARATION_PROFILE" != "raw40-a1lc-enumerate" ]]; then
             # prepare_a0la.py explicitly uses agent32-raw59's generator.
             # The raw42 FastBiDFA module has a different source identity.
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
             precompiled+=(--precompiled-manifest /tmp/a46-canonical-manifest.json --precompiled-dir /tmp/a47-canonical)
+          elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
+            precompiled+=(--precompiled-manifest /tmp/d112-deps/precompiled-manifest.json --precompiled-dir /tmp/d112-deps)
+            overrides+=(--source-root /tmp/d112-deps)
+            jobs=4
           fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/lean-source-closure/compiled \
-            --jobs 2 \
+            --jobs "$jobs" \
             --manifest /tmp/lean-source-closure/manifest.json \
             --label "standalone source closure ${PROOF_ROOT}" \
             "${overrides[@]}" "${precompiled[@]}" "$PROOF_ROOT" 2>&1 | tee /tmp/lean-source-closure/compile.log
@@ -469,6 +539,33 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Commit source-checked Raw36 D112 parent Cover and reproducibility inputs
+        if: ${{ success() && inputs.preparation_profile == 'raw36-d112' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("im-results/agent18-raw36-d112-far/generated/reproducibility/summary.json")
+          d = json.loads(p.read_text())
+          d["status"] = "Lean source closure compiled; d112_full_cover axiom audit passed"
+          d["workflow_run_id"] = int(os.environ["GITHUB_RUN_ID"])
+          d["lean_version"] = "leanprover/lean4:v4.36.0-rc2"
+          p.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n")
+          PY
+          git config user.name "Agent 18"
+          git config user.email "agent18@users.noreply.github.com"
+          mkdir -p im-results/agent18-raw36-d112-far/reproducibility
+          cp im-results/agent18-raw36-d112-far/generated/reproducibility/* im-results/agent18-raw36-d112-far/reproducibility/
+          git add -A im-results/agent18-raw36-d112-far/generated
+          git add -A im-results/agent18-raw36-d112-far/reproducibility
+          if git diff --cached --quiet; then
+            echo "No D112 source or reproducibility files changed"
+            exit 1
+          fi
+          git commit -m "Agent 18: source-check Raw36 D112 parent Cover"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
       - name: Preserve compiled source closure, manifest and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -479,6 +576,7 @@ jobs:
             /tmp/lean-source-closure/compile.log
             /tmp/lean-source-closure/axioms.log
             /tmp/raw40-a1lc-1ra/
+            im-results/agent18-raw36-d112-far/generated/
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
           if-no-files-found: ignore
           retention-days: 30
