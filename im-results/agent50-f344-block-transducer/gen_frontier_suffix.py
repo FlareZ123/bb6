@@ -56,7 +56,7 @@ def main():
         ("def phase0_preEvent", f"def frontier0 : Z0 := {FRONTIER}\n\ndef phase0_preEvent", 1),
         ("EqExec ⟨0,[],[]⟩", "EqExec frontier0", 1),
         ("exact eqExec_compose anchor_entry\n    (exec_eq ", "exact exec_eq ", 1),
-        (" [])))", " []) )", 1),
+        (" [])))", " []))", 1),
         ("blank_to_phase0_preEvent", "frontier_to_phase0_preEvent", 2),
     ])
 
