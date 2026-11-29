@@ -1,5 +1,6 @@
 import Raw139NormalizedCertified19Finite
 import Raw139NormalizedCertified18Native
+import Raw139NormalizedPostTwelve48
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -10,6 +11,7 @@ open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent14Raw139Core
 open BB6.Agent14Raw139NormalizedE0CutsFinite
+open BB6.Agent14Raw139NormalizedE0TenNativeBounds
 open BB6.Agent14Raw139NormalizedE0OneRFFinite
 open BB6.Agent14Raw139NormalizedE0TenAcceptedFinite
 open BB6.Agent14Raw139NormalizedE0ElevenCertifiedFinite
@@ -37,7 +39,7 @@ theorem native_nineteen_to_B (B : Nat) (hb : 187672026 ≤ B)
     (hC1ZeroLA : Cover (WeightedBound 266) c1ZeroLA)
     (hC1ZeroLC : Cover (WeightedBound 321) c1ZeroLC)
     (hOneLA : Cover (WeightedBound 881057) e0OneLA)
-    (hE0ZeroLC : Cover (WeightedBound 80377) e0ZeroLC)
+    (hE0ZeroLC : Cover (WeightedBound 80377) BB6.Agent14Raw139NormalizedPostTwelve48.e0ZeroLC)
     (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA) :
     ∀ q ∈ sourceAcceptedNineteen, Cover (WeightedBound B) q := by
   intro q hq
