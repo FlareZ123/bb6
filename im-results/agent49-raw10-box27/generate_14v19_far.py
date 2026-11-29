@@ -211,7 +211,10 @@ def main() -> None:
             f"BB6.Agent49.{module}.checked",
             f"BB6.Agent49.{module}.never",
         ])
-        root_files.append(out / (module + ".lean"))
+
+    if module_names or all_closed:
+        theorem_names.append(f"BB6.Agent49.{PREFIX}Bank.knownGood")
+        root_files = [out / (PREFIX + "Bank.lean")]
 
     if all_closed:
         theorem_names.extend([
