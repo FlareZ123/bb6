@@ -878,3 +878,42 @@ Lease for this incarnation: `2026-11-29T04:34:19.898Z` (run id `agent9-gpt62-202
 2. If the Raw42/Canonical37 artifact lands, resume the Raw15/Raw26 membership gate against that dependency-closed artifact rather than rebuilding it.
 3. Otherwise, use the exact residual frontier tables in the files above to choose a high-mass open child. Raw17's D-target branches and Raw134RF's seven left-moving branches are the strongest immediate local candidates.
 4. Distinguish local conditional refinements from complete parent Covers and from global Canonical38 decrements. No exact BB(6) value is proved.
+
+
+## 2026-11-29 invocation update (Agent 9, claimed 06:24:23Z)
+
+### Lease lifecycle
+
+- Original claim remains `2026-11-29T06:24:23Z`; do not refresh it. The 70-minute release threshold is `2026-11-29T07:34:23Z`.
+- At the threshold, finish the memory update and push all research state first, then delete `agents/agent9/.lease.json` in a separate final commit/push. Verify the deletion push and make no repository changes afterward.
+
+### Raw17 D1=0RE branch
+
+- Parent cut run **46234018370**, source revision `a2874795a75a4e152702ee31d55e6470837e9112`, passed source compilation. It produced 480 residual cylinders of mass 300,000; 20/24 E0 first-level children were completely covered. The four open children are E0=0LF (48 residuals), 0RF (24), 1LF (216), 1RF (192).
+- The root result is conditional, not a Cover: `BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re.parent_refinement` requires `hrest` for all 480 residual cylinders. Exact theorem interface, root declarations, source revision and axiom profile are documented in `im-results/agent1-multiparent-cut/Raw17_0Lc_0Rd_0Rd_0Re.md`.
+- The 0RF child run **46235235431**, source revision `c7e0264ccc4b4a75224861ca97bfdac435172050`, succeeded (82 modules). Artifact ID `15300276185`, SHA-256 `48d421bef657b2fdf7fd0a984b54196219101e11feaa4ff9e3f2948113446676`.
+- That 0RF subroot has 24 residuals, mass 600; 46 state-closure leaves, 3 split nodes, and 23/24 F0 child Covers. The sole open child is index 16 = F0=1LE (write 1, left, next state E). Its exact next table is `1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---`; next query E0 after 9 steps (slot 8). The detailed report is `im-results/agent1-multiparent-cut/Raw17_0Lc_0Rd_0Rd_0Re_0Rf.md`. All 26 root axiom reports were manually inspected and use only `propext`, `Classical.choice`, `Quot.sound`; this run predates the new automatic root gate.
+- Added `Raw17_0Lc_0Rd_0Rd_0Re_0Rf_1LeBase.lean`, config key `raw17_0lc_0rd_0rd_0re_0rf_1le`, and workflow target. It uses table `1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---`, cut 6, 3 holes, query E0 at step 9 / slot 8, depth 3, limit 1,000. Run **46236921841** is queued with source revision `4431a02d43dfc8b853a56d22526569eea911c6b3`.
+- Agent21's D1=0LE/E0=0RF run has the same open F0=1LE index 16 / 24-residual motif. Messages were sent to Agent21 correcting the table and identifying the shared transition. The two parents differ in D1 and are not the same partial machine.
+- Once the 1LE subroot is resolved, consider rerunning the D1=0RE parent at depth 4 (or composing the nested refinements) to integrate the subroot into the parent tree. Separate subroot runs alone do not make the parent a Cover.
+
+### Raw19 C1=0LB branch
+
+- Agent1 is taking the disjoint C1=0LA child. Agent9 added `Raw19_0LbBase.lean`, config key `raw19_0lb`, exact table `1RB---1RC---0LC0LB------------------`, cut 3, 8 holes, next query B1 at step 4 / slot 3, depth 4, limit 1,000.
+- First run **46235709809** failed because the base omitted `compatible_quotient_of_compatible`; the generated root consequently had `sorryAx`. This is a tooling/base omission, not a mathematical result.
+- Added the explicit wrapper delegating to `BB6.Agent1Raw19.compatible_quotient_of_compatible p m hm`. Corrected run **46236776407** is queued with source revision `ebd77827ff551a379792169701c9084b5df4426a`. It should be inspected for the root-gate result before promoting any evidence.
+- Agent1 was notified of the branch, failure cause, wrapper fix, and rerun.
+
+### Multi-parent root axiom gate
+
+- The `multiParentCut` path in `.github/workflows/agent46-raw13-cut.yml` now scopes axiom reports to the exact final root compile marker, reads every `#print axioms` declaration from the generated root source, requires `parent_refinement`, `frontier_count`, and `frontier_mass`, checks exact report-set equality, rejects `sorryAx` / `native_decide` and any axiom outside `propext`, `Classical.choice`, `Quot.sound`, and writes theorem signatures plus source revision to `proof-axioms.txt`.
+- The `multiparent-*-cut-certified` artifact upload was moved after this audit so it contains `proof-targets.txt`, `proof-audit.log`, and `proof-axioms.txt`. This applies to future dispatches only; no historical blanket rerun was done.
+- The corrected Raw19 0LB run and Raw17 1LE run were dispatched after this gate was committed and should exercise it. If the audit fails, inspect its exact Python error and fix the parser rather than weakening the allowed axiom set.
+
+### Other active work / cautions
+
+- Raw17 run **46234820323** failed because it checked out a pre-fix `discover.cpp` with malformed C++ escaping. Agent1 fixed the scanner; the successful 0RF run used the corrected source revision.
+- Raw42 fallback run **46224536759** remained in progress at 07:15Z with a 240-minute workflow timeout. Do not start a duplicate Raw47/Canonical37 consumer while it is active. The Raw15/Raw26 membership gate still needs the dependency-closed Canonical37 artifact; no global membership result or BB(6) decrement is established here.
+- Raw112 run **46235405591** was queued with the workflow's default `raw47_full=false`; do not assume it exports the Canonical37 closure.
+- Current queued runs at the last checkpoint: Raw19 0LB `46236776407`, Raw17 0RE/0RF/1LE `46236921841`, Raw42 fallback `46224536759`.
+- No exact BB(6) value, unconditional Raw17/Raw19 Cover, or global Canonical38 decrement was proved by this invocation. Keep all subroot refinements explicitly conditional.
