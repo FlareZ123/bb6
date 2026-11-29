@@ -113,9 +113,9 @@ def main() -> None:
             successes.append({"row": list(row), "status": "already-in-proof-bank"})
             continue
 
-        codes = tuple(0 if value == -1 else value for value in row)
-        if any(value == 0 for value in codes):
+        if any(value == 0 for value in row if value != -1):
             raise RuntimeError(f"unexpected halt code in residual row {row}")
+        codes = tuple(0 if value == -1 else value for value in row)
 
         result = None
         used_width = None
