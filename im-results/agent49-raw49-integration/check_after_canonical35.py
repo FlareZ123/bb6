@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Transport the accepted Raw49 parent into the authenticated Canonical35 environment."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+A10 = HERE.parent / "agent10-raw42-after-raw47"
+A11 = HERE.parent / "agent11-raw39"
+A19 = HERE.parent / "agent19-raw49-c80"
+A24 = HERE.parent / "agent24-raw49-canonical35"
+A25 = HERE.parent / "agent25-raw43"
+A7 = HERE.parent / "agent7-raw49-transfer"
+
+RAW49_BASE_RUN = 46052879709
+RAW49_DELTA_RUN = 46065382754
+RAW49_TRANSFER_RUN = 46273928926
+RAW49_BASE_ARTIFACT = ("raw49-progress-proof-97", 15227592839,
+                       "sha256:fa3a5d7d8f9188df82d9e0a9482f79f9e6f6c5cf75ac8c9b2bf7c8e7d997a78a")
+RAW49_DELTA_ARTIFACT = ("raw49-progress-95-delta", 15230409306,
+                        "sha256:370d70ff915e5cb8be595f559e8ba1f60473576ab8248dc3b0c31d78666e7f96")
+RAW49_WITNESS_ARTIFACT = ("raw49-transfer-witnesses", 15315447411,
+                          "sha256:54f76f88d3e53b839b5a8fbf227637fd7b6682943573df41d6f74c2335067410")
+RAW49_AGGREGATE_ARTIFACT = ("raw49-transfer-aggregate", 15317864175,
+                            "sha256:928ff75f3a945e44cb5ce607738cec0489aa07f76e71d08ff027d888010d1e1f")
+RAW49_TRANSFER_HEAD = "3258817fa41ac69bc21342a23eb832dd7ff2ea36"
+RAW49_PARENT_TABLE = "1RB---_1RC---_0RD---_1LD1RC_------_------"
+PARENT_THEOREM = "BB6.Agent7Raw49Complete.cover"
+PARENT_LITERAL = "BB6.Agent7Raw49Cut.parent"
+MEMBERSHIP_NS = "BB6.Agent19Raw49Canonical37Membership"
+CONDITIONAL_NS = "BB6.Agent24Raw49AfterCanonical35Conditional"
+BRIDGE_NS = "BB6.Agent49Raw49KernelBridge"
+FINAL_NS = "BB6.Agent49Raw49Canonical34AfterRaw43KernelBridge"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+MEMBERSHIP_TARGETS = [
+    MEMBERSHIP_NS + ".p49_literal",
+    MEMBERSHIP_NS + ".p49_root",
+    MEMBERSHIP_NS + ".p49_count38",
+    MEMBERSHIP_NS + ".p49_id38",
+    MEMBERSHIP_NS + ".p49_distinct_p47",
+    MEMBERSHIP_NS + ".p49_count37",
+    MEMBERSHIP_NS + ".p49_id37",
+]
+CONDITIONAL_TARGETS = [
+    CONDITIONAL_NS + ".parent_count35",
+    CONDITIONAL_NS + ".parent_id35",
+    CONDITIONAL_NS + ".parent_root",
+    CONDITIONAL_NS + ".count34",
+    CONDITIONAL_NS + ".removed_parent_absent",
+    CONDITIONAL_NS + ".conditional_sound",
+    CONDITIONAL_NS + ".conditional_exact_at_champion",
+]
+BRIDGE_TARGETS = [BRIDGE_NS + ".cover"]
+FINAL_TARGETS = [
+    FINAL_NS + ".literal_eq_parent",
+    FINAL_NS + ".p49_cover",
+    FINAL_NS + ".count34",
+    FINAL_NS + ".sound_integrated",
+    FINAL_NS + ".sound_at",
+    FINAL_NS + ".exact_at_champion_score",
+]
+
+
+def sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def read(path: Path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write(path: Path, value):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True) + "\n",
+                          encoding="utf-8")
+
+
+def one_file(root: Path, name: str) -> Path:
+    hits = list(Path(root).rglob(name))
+    assert len(hits) == 1, (root, name, [str(p) for p in hits])
+    return hits[0]
+
+
+def load_raw42_consumer():
+    sys.path.insert(0, str(A10))
+    spec = importlib.util.spec_from_file_location("a49_raw42_consumer", A10 / "consume.py")
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def load_raw43_consumer():
+    sys.path.insert(0, str(A25))
+    spec = importlib.util.spec_from_file_location(
+        "a49_raw43_consumer", A25 / "consume_after_raw42.py")
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def authenticate_run_artifact(api_json, run_id: int, name: str,
+                              expected_id=None, expected_digest=None):
+    endpoint = f"repos/FlareZ123/bb6/actions/runs/{run_id}"
+    run = api_json(endpoint)
+    assert run["status"] == "completed" and run["conclusion"] == "success", run
+    artifacts = api_json(endpoint + "/artifacts")["artifacts"]
+    matches = [a for a in artifacts if a["name"] == name and not a["expired"]]
+    assert len(matches) == 1, (run_id, name, matches)
+    item = matches[0]
+    if expected_id is not None:
+        assert int(item["id"]) == int(expected_id), (name, item["id"], expected_id)
+    if expected_digest is not None:
+        assert item.get("digest") == expected_digest, (name, item.get("digest"), expected_digest)
+    return {
+        "run_id": run_id,
+        "run_head_sha": run["head_sha"],
+        "workflow_path": run["path"],
+        "artifact_id": item["id"],
+        "artifact_name": item["name"],
+        "artifact_digest": item.get("digest"),
+        "size_in_bytes": item.get("size_in_bytes"),
+        "expires_at": item.get("expires_at"),
+    }
+
+
+def authenticate_raw49_artifacts(api_json):
+    base = authenticate_run_artifact(api_json, RAW49_BASE_RUN, *RAW49_BASE_ARTIFACT)
+    delta = authenticate_run_artifact(api_json, RAW49_DELTA_RUN, *RAW49_DELTA_ARTIFACT)
+    transfer_run = api_json(f"repos/FlareZ123/bb6/actions/runs/{RAW49_TRANSFER_RUN}")
+    assert transfer_run["status"] == "completed" and transfer_run["conclusion"] == "success"
+    assert transfer_run["path"] == ".github/workflows/agent7-raw49-transfer.yml"
+    assert transfer_run["head_sha"] == RAW49_TRANSFER_HEAD
+    artifacts = api_json(
+        f"repos/FlareZ123/bb6/actions/runs/{RAW49_TRANSFER_RUN}/artifacts")["artifacts"]
+    live = {a["name"]: a for a in artifacts if not a["expired"]}
+    expected_children = {f"raw49-transfer-child-{i}" for i in range(19)}
+    expected = expected_children | {
+        RAW49_WITNESS_ARTIFACT[0], RAW49_AGGREGATE_ARTIFACT[0]}
+    assert set(live) == expected, (set(live) - expected, expected - set(live))
+    witness = live[RAW49_WITNESS_ARTIFACT[0]]
+    aggregate = live[RAW49_AGGREGATE_ARTIFACT[0]]
+    assert int(witness["id"]) == RAW49_WITNESS_ARTIFACT[1]
+    assert witness.get("digest") == RAW49_WITNESS_ARTIFACT[2]
+    assert int(aggregate["id"]) == RAW49_AGGREGATE_ARTIFACT[1]
+    assert aggregate.get("digest") == RAW49_AGGREGATE_ARTIFACT[2]
+    children = []
+    for name in sorted(expected_children):
+        item = live[name]
+        children.append({
+            "run_id": RAW49_TRANSFER_RUN,
+            "run_head_sha": transfer_run["head_sha"],
+            "artifact_id": item["id"],
+            "artifact_name": item["name"],
+            "artifact_digest": item.get("digest"),
+            "size_in_bytes": item.get("size_in_bytes"),
+            "expires_at": item.get("expires_at"),
+        })
+    return {
+        "base": base,
+        "delta": delta,
+        "witness": {
+            "run_id": RAW49_TRANSFER_RUN,
+            "run_head_sha": transfer_run["head_sha"],
+            "artifact_id": witness["id"],
+            "artifact_name": witness["name"],
+            "artifact_digest": witness.get("digest"),
+            "size_in_bytes": witness.get("size_in_bytes"),
+            "expires_at": witness.get("expires_at"),
+        },
+        "children": children,
+        "aggregate": {
+            "run_id": RAW49_TRANSFER_RUN,
+            "run_head_sha": transfer_run["head_sha"],
+            "artifact_id": aggregate["id"],
+            "artifact_name": aggregate["name"],
+            "artifact_digest": aggregate.get("digest"),
+            "size_in_bytes": aggregate.get("size_in_bytes"),
+            "expires_at": aggregate.get("expires_at"),
+        },
+    }
+
+
+def unique_producer_files(ordered_roots):
+    selected = {}
+    duplicate_versions = []
+    for root in ordered_roots:
+        for obj in sorted(Path(root).rglob("*.olean")):
+            module = obj.stem
+            if module not in selected:
+                selected[module] = obj
+            elif sha(obj) != sha(selected[module]):
+                duplicate_versions.append({
+                    "module": module,
+                    "selected": str(selected[module]),
+                    "selected_sha256": sha(selected[module]),
+                    "ignored": str(obj),
+                    "ignored_sha256": sha(obj),
+                })
+    return selected, duplicate_versions
+
+
+def import_closure(index_path: Path, root_module: str):
+    index = {}
+    for line in Path(index_path).read_text(encoding="utf-8").splitlines():
+        item = json.loads(line)
+        index[Path(item["path"]).stem] = item
+    order = []
+    seen = set()
+
+    def visit(module):
+        if module in seen or module not in index:
+            return
+        seen.add(module)
+        for dep in index[module]["imports"]:
+            visit(dep)
+        order.append(module)
+
+    visit(root_module)
+    assert root_module in seen
+    return order, index
+
+
+def make_parent_union(work: Path, producer_map, closure, duplicate_versions,
+                      aggregate_source: Path, aggregate_object: Path,
+                      source_revision: str):
+    union = work / "raw49-parent-union"
+    union.mkdir(parents=True, exist_ok=False)
+    entries = []
+    origins = {}
+    for module in closure:
+        obj = aggregate_object if module == "Raw49Complete" else producer_map[module]
+        src = aggregate_source if module == "Raw49Complete" else obj.with_suffix(".lean")
+        assert obj.is_file(), obj
+        assert src.is_file(), (module, src)
+        rel_obj = Path(module + ".olean")
+        rel_src = Path(module + ".lean")
+        out_obj = union / rel_obj
+        out_src = union / rel_src
+        shutil.copy2(obj, out_obj)
+        shutil.copy2(src, out_src)
+        entries.append({
+            "module": module,
+            "olean_path": rel_obj.as_posix(),
+            "olean_sha256": sha(out_obj),
+            "source_sha256": sha(out_src),
+        })
+        origins[module] = {
+            "object_source": str(obj),
+            "source_source": str(src),
+            "olean_sha256": sha(out_obj),
+            "source_sha256": sha(out_src),
+        }
+    manifest = {
+        "schema_version": 1,
+        "artifact_name": "raw49-parent-source-union",
+        "source_revision": source_revision,
+        "modules": sorted(entries, key=lambda e: e["module"]),
+        "module_count": len(entries),
+    }
+    manifest_path = union / "manifest.json"
+    write(manifest_path, manifest)
+    write(union / "duplicate-module-versions.json", duplicate_versions)
+    write(union / "module-origins.json", origins)
+    return union, manifest, sha(manifest_path)
+
+
+def make_bridge_source(work: Path, report: dict) -> Path:
+    parent_name = report["root_names"][PARENT_LITERAL]
+    cover_name = report["root_names"][PARENT_THEOREM]
+    bridge = work / "Raw49KernelBridge.lean"
+    bridge.write_text(f"""import {report["staged_root"]}
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace BB6.Agent49Raw49KernelBridge
+open BB6Coverage BB6.Agent13BlankDelay
+abbrev parent : PartialMachine := {parent_name}
+theorem cover : Cover (WeightedBound 6766859) parent := by
+  have hSmall : Cover (WeightedBound 7014) parent := {cover_name}
+  refine Cover.leaf parent ?_
+  intro m hm k d hk hd
+  exact Nat.le_trans (hSmall.sound m hm k d hk hd) (by decide)
+#print axioms cover
+end BB6.Agent49Raw49KernelBridge
+""", encoding="utf-8")
+    return bridge
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--raw42-work", type=Path, required=True)
+    parser.add_argument("--raw43-work", type=Path, required=True)
+    parser.add_argument("--linked-dir", type=Path, required=True)
+    parser.add_argument("--canonical37-run-id", type=int, required=True)
+    parser.add_argument("--raw49-base", type=Path, required=True)
+    parser.add_argument("--raw49-delta", type=Path, required=True)
+    parser.add_argument("--raw49-witness", type=Path, required=True)
+    parser.add_argument("--raw49-shards", type=Path, required=True)
+    parser.add_argument("--raw49-aggregate", type=Path, required=True)
+    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--chunk-size", type=int, default=64)
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--resume-from", type=Path)
+    args = parser.parse_args()
+
+    work = args.work.resolve()
+    work.mkdir(parents=True, exist_ok=False)
+    evidence = work / "evidence"
+    evidence.mkdir()
+    linked = args.linked_dir.resolve()
+    assert linked.is_dir()
+
+    raw42_receipt_path = args.raw42_work.resolve() / "evidence/canonical36-raw42-after-raw47.json"
+    raw43_receipt_path = args.raw43_work.resolve() / "evidence/canonical35-raw43-after-raw42.json"
+    raw42_receipt = read(raw42_receipt_path)
+    raw43_receipt = read(raw43_receipt_path)
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    assert os.environ.get("GITHUB_SHA", revision) == revision
+    assert raw42_receipt["source_revision"] == revision
+    assert raw43_receipt["source_revision"] == revision
+    assert raw42_receipt["previous_residual_count"] == 37
+    assert raw42_receipt["remaining_residual_count"] == 36
+    assert raw43_receipt["previous_residual_count"] == 36
+    assert raw43_receipt["remaining_residual_count"] == 35
+    assert raw43_receipt["raw42_predecessor_sha256"] == sha(raw42_receipt_path)
+    assert raw42_receipt["canonical37_predecessor"]["run_id"] == args.canonical37_run_id
+
+    raw42_root = one_file(linked, "Raw42Canonical36AfterRaw47.olean")
+    raw43_root = one_file(linked, "Raw43Canonical35AfterRaw42.olean")
+    assert sha(raw42_root) == raw42_receipt["root_sha256"]
+    assert sha(raw43_root) == raw43_receipt["root_olean_sha256"]
+    assert (linked / "Raw43KernelBridge.olean").is_file()
+    assert not (linked / "Raw49Canonical37Membership.olean").exists()
+    assert not (linked / "Raw49AfterCanonical35Conditional.olean").exists()
+
+    raw42 = load_raw42_consumer()
+    raw43 = load_raw43_consumer()
+    api_json = raw42.a29.raw47.c.a68.api_json
+    artifact_meta = authenticate_raw49_artifacts(api_json)
+    transfer = artifact_meta["aggregate"]
+    assert transfer["run_head_sha"] == RAW49_TRANSFER_HEAD
+
+    base_root = one_file(args.raw49_base, "Raw49Progress97.olean")
+    delta_root = one_file(args.raw49_delta, "Raw49Progress95.olean")
+    witness_root = one_file(args.raw49_witness, "Raw49C80Counter.olean")
+    aggregate_object = one_file(args.raw49_aggregate, "Raw49Complete.olean")
+    aggregate_source = one_file(args.raw49_aggregate, "Raw49Complete.lean")
+    base_dir, delta_dir, witness_dir = base_root.parent, delta_root.parent, witness_root.parent
+    aggregate_dir = aggregate_object.parent
+
+    shard_roots = sorted(
+        {p.parent for p in args.raw49_shards.resolve().rglob("Raw49C*All.olean")},
+        key=lambda p: p.name)
+    expected_shard_dirs = {f"raw49-transfer-child-{i}" for i in range(19)}
+    assert {p.name for p in shard_roots} == expected_shard_dirs, [str(p) for p in shard_roots]
+    child_ids = sorted(
+        int(m.group(1))
+        for root in shard_roots
+        for obj in root.rglob("Raw49C*All.olean")
+        if (m := re.fullmatch(r"Raw49C(\d+)All\\.olean", obj.name)))
+    from prepare_transfer import ALL
+    assert child_ids == sorted(ALL) and len(child_ids) == 95, (child_ids, sorted(ALL))
+
+    from build_transfer import aggregate as aggregate_source_for
+    expected_source = aggregate_source_for(child_ids)
+    assert aggregate_source.read_text(encoding="utf-8") == expected_source, "accepted aggregate source is not the deterministic 95-child join"
+    assert "theorem cover" in expected_source and "theorem residual_empty" in expected_source
+
+    # Match the original join's Lean import precedence exactly:
+    # child shards, witness bank, Progress95 delta, then Progress97 base.
+    producer_map, duplicate_versions = unique_producer_files(
+        [*shard_roots, witness_dir, delta_dir, base_dir, aggregate_dir])
+    assert producer_map.get("Raw49Complete") == aggregate_object
+    assert producer_map.get("Raw49Progress95") is not None
+    assert producer_map.get("Raw49C80Counter") is not None
+    producer_files = list(producer_map.values())
+
+    tool = raw42.a29.raw39.compile_stage_kernel(work, linked)
+    report, objects, _ = raw43.relocate_dag_chunked(
+        producer_files=producer_files,
+        base=linked,
+        work=work / "raw49-kernel-replay",
+        root_module="Raw49Complete",
+        root_names=[PARENT_THEOREM, PARENT_LITERAL],
+        prefix="A49Raw49Slice",
+        tool=tool,
+        comparator_batch=A11 / "CompareKernelImportsBatch.lean",
+        allow_compatible=True,
+        chunk_size=args.chunk_size,
+        jobs=args.jobs,
+        resume_from=args.resume_from,
+    )
+    assert report["complete"], report
+    for obj in sorted(objects.rglob("*.olean")):
+        dest = linked / obj.name
+        if dest.exists():
+            assert sha(dest) == sha(obj), (dest, obj)
+        else:
+            shutil.copy2(obj, dest)
+
+    module_order, module_index = import_closure(
+        work / "raw49-kernel-replay/module-index.jsonl", "Raw49Complete")
+    union, union_manifest, union_pin = make_parent_union(
+        work, producer_map, module_order, duplicate_versions,
+        aggregate_source, aggregate_object, RAW49_TRANSFER_HEAD)
+
+    source_check = raw42.a29.raw39.source_check
+    profiles = {}
+    roots = {}
+
+    def check(source: Path, names):
+        root, found = source_check(source, linked, evidence, names)
+        assert set(found) == set(names), (set(found), set(names))
+        assert all(set(ax) <= ALLOWED for ax in found.values()), found
+        roots[root.name] = sha(root)
+        profiles.update(found)
+        return root
+
+    check(A19 / "Raw49Canonical37Membership.lean", MEMBERSHIP_TARGETS)
+    check(A24 / "Raw49AfterCanonical35Conditional.lean", CONDITIONAL_TARGETS)
+    bridge_source = make_bridge_source(work, report)
+    check(bridge_source, BRIDGE_TARGETS)
+    final_root = check(HERE / "Raw49Canonical34AfterRaw43KernelBridge.lean", FINAL_TARGETS)
+
+    parent_meta = {
+        "run_id": RAW49_TRANSFER_RUN,
+        "head_sha": RAW49_TRANSFER_HEAD,
+        "artifact_id": transfer["artifact_id"],
+        "artifact_name": transfer["artifact_name"],
+        "artifact_digest": transfer["artifact_digest"],
+        "manifest_sha256": union_pin,
+        "module_count": union_manifest["module_count"],
+        "theorem": PARENT_THEOREM,
+        "parent_table": RAW49_PARENT_TABLE,
+        "weighted_bound": 7014,
+    }
+    receipt = {
+        "status": "source-accepted conditional Raw49 successor of authenticated Canonical35",
+        "source_revision": revision,
+        "previous_residual_count": 35,
+        "remaining_residual_count": 34,
+        "canonical37_run_id": args.canonical37_run_id,
+        "raw42_predecessor_sha256": sha(raw42_receipt_path),
+        "raw43_predecessor_sha256": sha(raw43_receipt_path),
+        "raw49_artifacts": artifact_meta,
+        "raw49_parent": parent_meta,
+        "raw49_parent_source_union_manifest_sha256": union_pin,
+        "raw49_parent_source_union_module_count": union_manifest["module_count"],
+        "raw49_parent_source_sha256": sha(aggregate_source),
+        "raw49_parent_original_olean_sha256": sha(aggregate_object),
+        "raw49_transport": report,
+        "raw49_duplicate_module_versions": duplicate_versions,
+        "source_roots": roots,
+        "root_olean_sha256": sha(final_root),
+        "exact_at_champion_score": FINAL_NS + ".exact_at_champion_score",
+        "axioms": profiles,
+    }
+    assert all(set(ax) <= ALLOWED for ax in profiles.values()), profiles
+    write(evidence / "canonical34-raw49-after-raw43.json", receipt)
+    write(evidence / "raw49-artifact-inventory.json", artifact_meta)
+    print("PASS: authenticated Raw49 parent transported into Canonical35; 34 Covers remain", flush=True)
+
+
+if __name__ == "__main__":
+    main()
