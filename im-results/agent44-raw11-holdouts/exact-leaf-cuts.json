@@ -625,5 +625,32 @@
       "depth": 3,
       "rows": 22614
     }
+  },
+  {
+    "id": 6,
+    "index": 51,
+    "table": "1RB1LA_1RC0LC_0LA1LD_1RE0LB_1RB0RF_0RD---",
+    "module": "Agent5Extra6Growth",
+    "namespace": "BB6.Agent5Extra6Growth.L51",
+    "tableName": "table",
+    "bound": null
+  },
+  {
+    "id": 6,
+    "index": 52,
+    "table": "1RB1LA_1RC0LC_0LA1LD_1RE0LB_0RC0RF_0RD---",
+    "module": "Agent5Extra6Growth",
+    "namespace": "BB6.Agent5Extra6Growth.L52",
+    "tableName": "table",
+    "bound": null
+  },
+  {
+    "id": 134,
+    "index": 5,
+    "table": "1RB1RD_1RC1LE_0LA1LF_1LA0RD_---0LC_1LA0LB",
+    "module": "Agent5Extra134Finite",
+    "namespace": "BB6.Agent5Extra134Finite",
+    "tableName": "table",
+    "bound": 1700
   }
 ]
