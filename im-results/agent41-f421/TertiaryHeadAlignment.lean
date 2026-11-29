@@ -151,9 +151,28 @@ theorem secondaryP_pos_multiple (i u : Nat) (hu : 2^(i-1) ∣ u)
     omega
   exact ⟨l,Nat.pos_of_ne_zero hne,by simpa [Nat.mul_comm] using hl⟩
 
+
+/-- Position-indexed P-runs produced from the normalized head values. -/
+def secondaryPList (i : Nat) : List Nat → List Nat
+  | [] => []
+  | u::us => secondaryP i u :: secondaryPList (i+1) us
+
+def secondaryPDivisibleFrom (i : Nat) : List Nat → Prop
+  | [] => True
+  | p::ps => 2^(i+1) ∣ p ∧ secondaryPDivisibleFrom (i+1) ps
+
+theorem alignedSecondaryP (i : Nat) (us : List Nat) (h : alignedFrom i us) :
+    secondaryPDivisibleFrom i (secondaryPList i us) := by
+  induction us generalizing i with
+  | nil => trivial
+  | cons u us ih =>
+    rcases h with ⟨hu,ht⟩
+    exact ⟨secondaryP_dvd i u hu,ih (i+1) ht⟩
+
 #print axioms stepAligned
 #print axioms iterateStepAligned
 #print axioms secondaryP_dvd
 #print axioms secondaryP_pos_multiple
+#print axioms alignedSecondaryP
 
 end F421TertiaryHead
