@@ -109,6 +109,18 @@
     compression-level: 1
     retention-days: 30
 
+- uses: actions/upload-artifact@v4
+  if: ${{ always() && steps.raw49_source_gate.outcome == 'failure' }}
+  with:
+    name: raw49-kernel-replay-checkpoint
+    path: |
+      /tmp/a49-raw49-canonical34/raw49-kernel-replay/
+      /tmp/a49-raw49-canonical34/evidence/
+      /tmp/a49-raw49-canonical34.log
+    if-no-files-found: warn
+    compression-level: 1
+    retention-days: 30
+
 - name: Export and fresh-import Canonical34 delta
   id: export_canonical34_delta
   if: ${{ always() && steps.raw49_source_gate.outcome == 'success' && steps.export_canonical36_delta.outcome == 'success' && steps.upload_canonical36_delta.outcome == 'success' && steps.export_canonical35_delta.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
