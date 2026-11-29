@@ -27,17 +27,17 @@ on:
         default: ''
         type: string
       extra29_run:
-        description: Successful Extra29 parent Cover run ID (extra29, extra66, or q0148-after-extra66 target)
+        description: Successful Extra29 parent Cover run ID (extra29, extra66, q0148-after-extra66, or extra61-69-after-extra66 target)
         required: false
         default: ''
         type: string
       extra29_consumer_run:
-        description: Successful Extra29 148-to-147 consumer run ID (extra66 or q0148-after-extra66 target)
+        description: Successful Extra29 148-to-147 consumer run ID (extra66, q0148-after-extra66, or extra61-69-after-extra66 target)
         required: false
         default: ''
         type: string
       extra66_run:
-        description: Successful Extra66 parent Cover run ID (extra66 or q0148-after-extra66 target)
+        description: Successful Extra66 parent Cover run ID (extra66, q0148-after-extra66, or extra61-69-after-extra66 target)
         required: false
         default: ''
         type: string
@@ -103,7 +103,7 @@ jobs:
           path: /tmp/q0148
 
       - name: Download accepted Extra29 complete parent
-        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66'
+        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra61-69-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -113,7 +113,7 @@ jobs:
           path: /tmp/extra29
 
       - name: Download accepted Extra29 148-to-147 consumer
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra61-69-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -123,7 +123,7 @@ jobs:
           path: /tmp/extra29-consumer
 
       - name: Download accepted Extra66 complete parent
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra61-69-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
