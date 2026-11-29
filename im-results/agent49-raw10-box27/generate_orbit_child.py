@@ -91,6 +91,9 @@ def simulate_long(row,N=20000,window=256):
 def rescue(row):
     w=simulate_long(row,2000,64)
     if w[0]!='timeout':return w,None
+    from refined_far import hinted
+    h,c=hinted(row,learn,rle)
+    if c is not None:return h,c
     base=specs();extra=[(f'g{k}',gram(k)) for k in [8,9,10]]+[(f'r{n},{c},{m}',rle(n,c,m)) for n in [1,2,3,4] for c in [1,2,3,4,5,6] for m in [1,2,3,4] if n>3 or c>4 or m>3]
     for name,d in extra:
         c=learn(row,d,20000)
@@ -122,11 +125,22 @@ def ef_conjugate(row):
 KNOWN_ROWS=tuple(x for row in (*COUNTER_ROWS,HARD,*SWEEP_ROWS) for x in (row,ef_conjugate(row)))
 KNOWN_INDEX={row:i for i,row in enumerate(KNOWN_ROWS)}
 
+COUNTER14_ROWS=(
+    (8,9,11,20,13,13,14,3,8,22,19,-1),
+    (8,9,11,20,13,13,14,3,8,22,3,-1),
+    (8,9,11,20,13,13,14,3,8,24,20,-1),
+    (8,9,11,20,13,13,14,3,8,22,15,-1),
+    (8,9,11,17,13,13,14,3,8,24,20,-1),
+    (8,9,11,20,13,13,14,3,8,24,16,-1),
+    (8,23,11,18,13,13,14,3,21,18,15,-1),
+)
+
 def initial_known_rows(d,v):
     known=KNOWN_ROWS
     if (d,v)==(12,17):
         from generate_sweep_bank import ROWS
         known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
+    if (d,v)==(14,3):known=(*known,*COUNTER14_ROWS)
     return known
 
 def discover(d,s,v,dynamic_out=None):
