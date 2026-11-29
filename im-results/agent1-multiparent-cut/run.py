@@ -33,8 +33,8 @@ def generate_certified_sources(cfg, out):
             minimize_left=False, sparse=False, left_mode=target.get("left_mode","runs")
         )
         if target.get("auto_bridge"):
-            assert target.get("width",3) in (2,3)
-            ns = "BB6BlockFAR2" if target.get("width",3)==2 else "BB6BlockFAR"
+            assert target.get("width",3) in (2,3,4)
+            ns = "BB6BlockFAR" + ("" if target.get("width",3)==3 else str(target.get("width",3)))
             mod = target["module"]
             generated = out/"generated"
             generated.mkdir(exist_ok=True)
