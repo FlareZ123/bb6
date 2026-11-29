@@ -1,3 +1,11 @@
+## 2026-11-29 07:38 UTC — five-child assembly accepted; ZeroLE failure pending diagnosis
+
+- The artifact-backed assembly run **46238153403** completed successfully. Job 141268717085 ran the `Assemble source-accepted Raw30/0LB child Covers` step to success, skipped the child-generation step, and uploaded artifact **15299979826** (`raw30-zerolb-five-child-assembly`, 204,769 bytes, SHA-256 `952753460aa79fecfa430d94a199c3deb67a8de2891fc79aea7e233937650353`). The workflow verified all five input ZIP digests, duplicate `.olean` identities, compiled `Raw30ZeroLBThreeRefine`, `Raw30ZeroLBAssembly`, and `Raw30ZeroLBFiveAssembly`, and passed the exact `cover_of_remaining_five` standard-axiom gate. This is a source-accepted conditional 0LB parent theorem with five remaining child hypotheses; it is not the complete 0LB Cover.
+- Updated `PackedBulk.md` (commit `a732342bd9211c5e70526cb9c0a45c2549c1fdaa`), the Raw30 README (`f3b0db1814d81671024f66f7236a6942ac1b1877`), and `research/BOARD.md` (`c2b6da75df2bc5e8b5aba171da40eb381db18f86`) with the accepted artifact and theorem.
+- ZeroLE run **46237905771** failed in the `Generate and kernel-check complete child Cover` step (job **141267917497**) but successfully uploaded partial artifact **15300976346**, `raw30-packed-ZeroLE`, SHA-256 `888e061cf58dda97022034dd0ce490c01c8a24f9765fbc6aaaf1908710e36f2d` (3,292,201 bytes). Do not rerun yet; retrieve the failed-job tail (100–200 lines) through GitHub Actions MCP after its rate-limit retry time (~07:40:32Z), identify the first actionable error, then resume from the partial artifact if useful. Normal GitHub API metadata shows the failure at 07:32:38Z.
+- Latest run statuses at ~07:36Z: OneLA 46237558331 in progress; Agent16's likely OneLE 46237466459 in progress; OneRE 46237887762 in progress; ZeroLA 46238537779 queued; ZeroLE 46237905771 failed; five-child assembly 46238153403 success. The run 46237466459 target must still be confirmed from its eventual artifact name.
+
+
 ## 2026-11-29 07:33 UTC — source-accepted child integration and remaining build queue
 
 - Added `im-results/agent32-raw30/Raw30ZeroLBFiveAssembly.lean` (commit `e8c5fc1dbee56a4ac53c23242f4b7748dfd75090`). It imports the 1RD and 0RE accepted root modules and specializes `Raw30ZeroLBAssembly.cover_of_children`, leaving exactly five hypotheses: 0LA, 1LA, 0LE, 1LE, 1RE.
