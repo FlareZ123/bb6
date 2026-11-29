@@ -277,7 +277,9 @@ theorem target_halt_implies_far_n13_far_n14_or_deeper
   obtain ⟨t,u,v,n,hroot,hn,hlo,hhi,hcase⟩ :=
     target_halt_implies_far_n13_or_deeper hh
   by_cases h15 : 15 <= n
-  · exact ⟨t,u,v,n,hroot,hn,hlo,hhi,Or.inr (Or.inr ⟨h15,hcase.elim_right.elim_left⟩)⟩
+  · rcases hcase with h13far | ⟨h14,hs⟩
+    · omega
+    · exact ⟨t,u,v,n,hroot,hn,hlo,hhi,Or.inr (Or.inr ⟨h15,hs⟩)⟩
   · have hn13or14 : n = 13 ∨ n = 14 := by omega
     rcases hn13or14 with h13 | h14
     · subst n
