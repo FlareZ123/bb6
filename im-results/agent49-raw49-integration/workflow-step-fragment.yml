@@ -1,0 +1,122 @@
+# Agent40 integration fragment. Insert after upload_canonical35_delta.
+# First add this output to the existing export_canonical35_delta run block:
+#   echo "pin=$(sha256sum /tmp/canonical35-kernel-delta/delta.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+- name: Release Raw43 parent archive after Canonical35 delta export
+  if: ${{ always() && steps.export_canonical35_delta.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
+  run: |
+    set -euo pipefail
+    rm -rf /tmp/raw43-parent-artifact
+
+- name: Download Raw49 Progress97 base
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  uses: actions/download-artifact@v4
+  with:
+    github-token: ${{ github.token }}
+    run-id: '46052879709'
+    name: raw49-progress-proof-97
+    path: /tmp/raw49-base
+
+- name: Download Raw49 Progress95 delta
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  uses: actions/download-artifact@v4
+  with:
+    github-token: ${{ github.token }}
+    run-id: '46065382754'
+    name: raw49-progress-95-delta
+    path: /tmp/raw49-delta
+
+- name: Download Raw49 transfer witness bank
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  uses: actions/download-artifact@v4
+  with:
+    github-token: ${{ github.token }}
+    run-id: '46273928926'
+    name: raw49-transfer-witnesses
+    path: /tmp/raw49-witness
+
+- name: Download Raw49 transfer child shards
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  uses: actions/download-artifact@v4
+  with:
+    github-token: ${{ github.token }}
+    run-id: '46273928926'
+    pattern: raw49-transfer-child-*
+    path: /tmp/raw49-shards
+    merge-multiple: false
+
+- name: Download Raw49 accepted aggregate
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  uses: actions/download-artifact@v4
+  with:
+    github-token: ${{ github.token }}
+    run-id: '46273928926'
+    name: raw49-transfer-aggregate
+    path: /tmp/raw49-aggregate
+
+- name: Transport and source-check Raw49 on Canonical35
+  id: raw49_source_gate
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  env:
+    GH_TOKEN: ${{ github.token }}
+    CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
+  run: |
+    set -euo pipefail
+    python -m py_compile im-results/agent49-raw49-integration/check_after_canonical35.py
+    python -m py_compile tools/successor_delta.py
+    timeout --kill-after=30s 240m python im-results/agent49-raw49-integration/check_after_canonical35.py \
+      --raw42-work /tmp/a10-raw42-canonical36 \
+      --raw43-work /tmp/a25-raw43-canonical35 \
+      --linked-dir /tmp/canonical37-predecessor \
+      --canonical37-run-id "$CANONICAL37_RUN_ID" \
+      --raw49-base /tmp/raw49-base \
+      --raw49-delta /tmp/raw49-delta \
+      --raw49-witness /tmp/raw49-witness \
+      --raw49-shards /tmp/raw49-shards \
+      --raw49-aggregate /tmp/raw49-aggregate \
+      --work /tmp/a49-raw49-canonical34 \
+      --chunk-size 64 --jobs 1 \
+      | tee /tmp/a49-raw49-canonical34.log
+    test -s /tmp/a49-raw49-canonical34/evidence/canonical34-raw49-after-raw43.json
+
+- uses: actions/upload-artifact@v4
+  if: ${{ always() && steps.raw49_source_gate.outcome == 'success' }}
+  with:
+    name: canonical34-raw49-after-raw43
+    path: |
+      /tmp/a49-raw49-canonical34/evidence/
+      /tmp/a49-raw49-canonical34/raw49-kernel-replay/report.json
+      /tmp/a49-raw49-canonical34/Raw49KernelBridge.lean
+      /tmp/a49-raw49-canonical34.log
+    if-no-files-found: warn
+    compression-level: 1
+    retention-days: 30
+
+- name: Export and fresh-import Canonical34 delta
+  id: export_canonical34_delta
+  if: ${{ always() && steps.raw49_source_gate.outcome == 'success' && steps.export_canonical36_delta.outcome == 'success' && steps.upload_canonical36_delta.outcome == 'success' && steps.export_canonical35_delta.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
+  continue-on-error: true
+  env:
+    DELTA36_PIN: ${{ steps.export_canonical36_delta.outputs.pin }}
+    DELTA35_PIN: ${{ steps.export_canonical35_delta.outputs.pin }}
+  run: |
+    set -euo pipefail
+    BASE_PIN=$(python -c 'import json; print(json.load(open("/tmp/a10-raw42-canonical36/evidence/canonical36-raw42-after-raw47.json"))["canonical37_predecessor"]["manifest_sha256"])')
+    python tools/successor_delta.py export --raw 49 --base-pin "$BASE_PIN" \
+      --delta /tmp/canonical36-kernel-delta --delta-pin "$DELTA36_PIN" \
+      --delta /tmp/canonical35-kernel-delta --delta-pin "$DELTA35_PIN" \
+      --linked /tmp/canonical37-predecessor \
+      --work /tmp/a49-raw49-canonical34 \
+      --parent-artifact /tmp/a49-raw49-canonical34/raw49-parent-union \
+      --output /tmp/canonical34-kernel-delta
+
+- uses: actions/upload-artifact@v4
+  id: upload_canonical34_delta
+  if: ${{ always() && steps.export_canonical34_delta.outcome == 'success' }}
+  continue-on-error: true
+  with:
+    name: canonical34-kernel-delta
+    path: /tmp/canonical34-kernel-delta/
+    if-no-files-found: error
+    compression-level: 1
+    retention-days: 30
