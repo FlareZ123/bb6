@@ -253,8 +253,11 @@ jobs:
             test -s /tmp/raw46-oneLB-precompiled/manifest.json
             test -d /tmp/raw46-oneLB-precompiled/compiled
           elif [[ "$PREPARATION_PROFILE" == "raw132-branch" ]]; then
-            test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLC.lean"
-            test -s im-results/agent20-raw132/prepare_branch.sh
+            case "$PROOF_ROOT" in
+              im-results/agent20-raw132/Raw132RFLC.lean) test -s im-results/agent20-raw132/prepare_branch.sh ;;
+              im-results/agent2-raw132/Raw132LDLC.lean) test -s im-results/agent2-raw132/prepare_ldlc.sh ;;
+              *) exit 1 ;;
+            esac
             test -s "$PROOF_ROOT"
             test -d /tmp/raw132-deps
             test -d /tmp/raw132-raw133
@@ -668,7 +671,10 @@ jobs:
           PROOF_ROOT: ${{ inputs.root }}
         run: |
           set -euo pipefail
-          bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")"
+          case "$PROOF_ROOT" in
+            im-results/agent2-raw132/Raw132LDLC.lean) bash im-results/agent2-raw132/prepare_ldlc.sh ;;
+            *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
+          esac
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:

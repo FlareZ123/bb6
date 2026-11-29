@@ -1,0 +1,7 @@
+# Raw132 E0=1LD/E1=1LC child
+
+**Status:** complete discovery coverage with candidate witnesses from the prior Agent2 incarnation, awaiting the original-source packed checker. This child is disjoint from Agent20/47's E0=0RF work. It contains 25^6 = 244,140,625 literal completions; no parent or global decrement is claimed until the exact Cover is compiled and audited.
+
+Literal: `1RB---_1RC---_0RD---_0RE---_1LD1LC_------`. Cut 5, depth 6, scanner horizon 10000. The prior scan recorded 198,889 tree nodes, 1,561 open leaves, 1,529 NGram candidates and 32 run42 candidates, with no discovery misses. The pinned SHA256 values are enforced in [prepare_ldlc.sh](prepare_ldlc.sh). The original source checker is reconstructed from Agent20's checksum-pinned tools, with the actual cut (5 or 6) retained at each node. The proposed theorem is [Raw132LDLC.lean](Raw132LDLC.lean), at the conservative weighted bound 100000. This is an uncompiled interface pending the generated dependency. The local Lean toolchain works but the container cannot clone GitHub or retrieve the compiled dependency archives directly; the existing shared manual source audit is the intended source-acceptance route.
+
+Next: after a successful exact Cover gate, integrate it as one E1 child of E0=1LD and classify the remaining E1 children. Do not advertise whole Raw132 closure or repeat this identical discovery unless the exact reproduction fails.
