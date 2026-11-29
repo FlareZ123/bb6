@@ -30,18 +30,18 @@ def rawStep {Q A : Nat} (p : PartialMachine Q A) (c : Config Q A) :
 
 def run {Q A : Nat} (p : PartialMachine Q A) : Nat → Config Q A → Option (Config Q A)
   | 0, c => some c
-  | n+1, c => (rawStep p c).bind (run p n)
+  | n+1, c => (run p n c).bind (rawStep p)
 
-def at {A : Nat} (blank : Fin A) : List (Fin A) → Nat → Fin A
+def atCell {A : Nat} (blank : Fin A) : List (Fin A) → Nat → Fin A
   | [], _ => blank
   | a::_, 0 => a
-  | _::r, n+1 => at blank r n
+  | _::r, n+1 => atCell blank r n
 
-theorem at_zero {A : Nat} (blank : Fin A) (xs : List (Fin A)) :
+theorem atCell_zero {A : Nat} (blank : Fin A) (xs : List (Fin A)) :
     at blank xs 0 = xs.headD blank := by
   cases xs <;> rfl
 
-theorem at_tail {A : Nat} (blank : Fin A) (xs : List (Fin A)) (i : Nat) :
+theorem atCell_tail {A : Nat} (blank : Fin A) (xs : List (Fin A)) (i : Nat) :
     at blank xs.tail i = at blank xs (i+1) := by
   cases xs <;> rfl
 
@@ -69,7 +69,7 @@ theorem rep_right {Q A : Nat} {blank : Fin A} {c : Config Q A}
     simp only [applyMove, ht, ite_true]
     cases i with
     | zero =>
-      simp [at]
+      simp [atCell]
     | succ i =>
       have hc : c.h + 1 - (↑(i+1) : Int) - 1 = c.h - (i : Int) - 1 := by omega
       rw [hc, if_neg (by omega)]
@@ -172,14 +172,13 @@ theorem safe_step {Q A : Nat} {D : Type} {p : PartialMachine Q A}
     ∃ d l' r', rawStep p c = some d ∧ Represents blank d l' r' ∧
       ¬ rightVal C r' (some (leftVal C l', d.q)) := by
   have hknown : ∃ mv, p (c.q, r.headD blank) = some mv := by
-    by_contra hn
-    have hu : p (c.q, r.headD blank) = none := by
-      cases hp : p (c.q, r.headD blank) with
-      | none => rfl
-      | some mv => exact False.elim (hn ⟨mv, hp⟩)
-    apply hs
-    exact (right_unfold C r _).mpr
-      ⟨none, C.unknown_bad _ _ _ hu, stop_bad C _⟩
+    exact Classical.byContradiction (fun hn => by
+      have hu : p (c.q, r.headD blank) = none := by
+        cases hp : p (c.q, r.headD blank) with
+        | none => rfl
+        | some mv => exact False.elim (hn ⟨mv, hp⟩)
+      exact hs ((right_unfold C r _).mpr
+        ⟨none, C.unknown_bad _ _ _ hu, stop_bad C _⟩))
   obtain ⟨mv, hp⟩ := hknown
   have hstep : rawStep p c = some (applyMove c mv) := by
     unfold rawStep
@@ -213,7 +212,7 @@ theorem never {Q A : Nat} {D : Type} {p : PartialMachine Q A}
     induction n with
     | zero =>
       refine ⟨blankConfig blank startQ, [], [], rfl, rep_blank blank startQ, ?_⟩
-      simpa [rightVal, leftVal] using C.blank_safe
+      simpa [rightVal, leftVal, blankConfig] using C.blank_safe
     | succ n ih =>
       obtain ⟨c, l, r, hc, hr, hs⟩ := ih
       obtain ⟨d, l', r', hstep, hrep, hs'⟩ := safe_step C c l r hr hs
