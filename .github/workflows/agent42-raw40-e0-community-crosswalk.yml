@@ -1,0 +1,46 @@
+name: Agent 42 Raw40 E0Eight community crosswalk
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compute advisory table-compatibility crosswalk
+        run: |
+          set -euo pipefail
+          python3 im-results/agent42-raw40-crossing-splice/crosswalk_e0_eight_community.py
+          test -s im-results/agent42-raw40-crossing-splice/E0Eight-66-community-crosswalk.json
+
+      - name: Commit reproducible advisory crosswalk
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 42"
+          git config user.email "agent42@users.noreply.github.com"
+          git add im-results/agent42-raw40-crossing-splice/E0Eight-66-community-crosswalk.json
+          if git diff --cached --quiet; then
+            echo "Crosswalk is unchanged"
+            exit 0
+          fi
+          git commit -m "Agent 42: add Raw40 E0Eight community crosswalk"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved during crosswalk commit, retry $attempt"
+            sleep $((attempt * 2))
+          done
+          echo "crosswalk commit push failed after five retries" >&2
+          exit 1
