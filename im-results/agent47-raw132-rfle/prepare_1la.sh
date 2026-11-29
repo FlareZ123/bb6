@@ -119,8 +119,10 @@ if bad:
     raise SystemExit(f"{name} uses unapproved axioms: {sorted(bad)}")
 if "sorryAx" in log or "native_decide" in log:
     raise SystemExit("unapproved trust dependency in source-check log")
-if "Cover (WeightedBound 3000)" not in log:
-    raise SystemExit("child theorem does not have the expected weighted bound")
+if "BB6.Agent20Raw132RFLELA.cover (m : BB6Coverage.Machine)" not in log:
+    raise SystemExit("missing the exact child Cover theorem declaration")
+if "WeightedBound 3000 m" not in log:
+    raise SystemExit("child theorem does not expose the expected bound after Cover unfolds")
 print(f"PASS: {name}, axioms={sorted(axioms)}")
 PY
 
