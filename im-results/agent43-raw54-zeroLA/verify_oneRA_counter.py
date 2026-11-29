@@ -126,7 +126,7 @@ def verify(limit=50):
             assert run(p, Q(n), qj) == J(n), (name, n, "Q->J")
             assert run(p, J(n), 7) == P(n+1), (name, n, "J->P")
             assert qj + 7 == qi
-        print(f"{name}: seed and all three macros verified for n < {limit}")
+        print(f"{name}: seed and all six phases verified for n < {limit}")
     print("All checks are finite computational evidence, not a proof.")
 
 if __name__ == "__main__":
