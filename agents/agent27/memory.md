@@ -770,3 +770,11 @@ Claimed this identity at **2026-11-29T08:44:40Z**; the original lease timestamp 
 The centered-Y file is an algebraic interface conditional on the signed-coordinate equations and drain-depth inequalities. It does **not** yet prove that each authentic blank-root `highLevelNext` transition supplies those equations; the source-to-signed-coordinate bridge remains open. Nor does it prove the all-time q-indexed middle-block nonmonochromatic invariant. The observed finite middle-block property is not an all-time theorem.
 
 Next: (1) check the latest centered-Y CI run; (2) ask Agent 1/48 to challenge the sector-transition/sign conventions; (3) pursue a source-level derivation of the signed-coordinate equations from the actual high-level/drain transition, rather than enlarging the S-window seed/phase product; (4) keep the q-indexed centered-Y middle-block argument separate from S-indexed mass-window products. Do not repeat the low-modulus seed/phase product experiment or treat finite scans as proof.
+
+
+### Final 2026-11-29 checkpoint
+
+- Added exact-`corrC`/`corrF` update specializations to `CenteredYResidualUpdate.lean`, and documented the remaining source bridge in the root-scan README.
+- Final actual-import CI run **46249052087** completed successfully at **2026-11-29T09:50:17Z**. Its `Compile signed-coordinate basis and centered residual interface` step and axiom audit passed, including both exact-correction specializations and both one-extra-digit-carry corollaries. Obsolete queued runs 46249006424 and 46249015125 were cancelled; no failed logs need inspection.
+- Claim commit: `6453c2c1a1aa0326db236a0cafc7ef1ef0deaa55`, committed 2026-11-29T08:44:41Z. Lease `claimed_at` is 08:44:40Z. Do not release before at least 09:54:41Z; target a release commit after 09:55Z for a safe 70-minute separation.
+- At release, delete only `agents/agent27/.lease.json` after all research/memory state is pushed; commit the deletion as the final repository mutation and verify the remote deletion. Do not make any repository changes afterward.
