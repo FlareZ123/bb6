@@ -365,6 +365,13 @@ jobs:
           run-id: '46248491243'
       - uses: actions/download-artifact@v4
         with:
+          name: raw56-le1rc-stutter-equivalence-source-accepted
+          path: /tmp/le1rc-four/stutter
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46231209206'
+      - uses: actions/download-artifact@v4
+        with:
           name: raw56-le1rc-23125-source-accepted
           path: /tmp/le1rc-four/late
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -393,7 +400,7 @@ jobs:
           import shutil
           root=Path('/tmp/le1rc-four')
           dst=root/'union'
-          for name in ('partial','late','23011','base'):
+          for name in ('stutter','partial','late','23011','base'):
               files=list((root/name).rglob('*.olean'))
               assert files,name
               for p in files:
@@ -403,11 +410,39 @@ jobs:
               assert (dst/(name+'.olean')).is_file(),name
           PY
           cp im-results/agent1-raw56/le/Raw56LE1RCFour.lean /tmp/le1rc-four/union/
+          cp im-results/agent1-raw56/le/Raw56LE1RCSingle.lean /tmp/le1rc-four/union/
           export LEAN_PATH=/tmp/le1rc-four/union
           cd /tmp/le1rc-four/union
+          python - <<'PY'
+          import base64, gzip, hashlib, os
+          from pathlib import Path
+          src=Path(os.environ['GITHUB_WORKSPACE'])/'im-results/agent1-raw56/le'
+          expected={
+            22924:'46da8468a182fdeae0a57d41b69afba3fd2b68e3c147446a625c5c9b761191c6',
+            22928:'a595cf1fee2a03087238a08a506e6afca62efb5bf33159c75a1de32a8f8bab70',
+            22935:'469d77a26f2105115e725556237097e5d801398af0548490ec56e9e350b13c25',
+          }
+          for i,digest in expected.items():
+              data=gzip.decompress(base64.b64decode((src/f'Raw56LE{i}.lean.gz.b64').read_text()))
+              actual=hashlib.sha256(data).hexdigest()
+              assert actual==digest,(i,actual,digest)
+              Path(f'Raw56LE{i}.lean').write_bytes(data)
+          PY
+          for mod in Raw56LE22924 Raw56LE22928 Raw56LE22935; do
+            lean -o "$mod.olean" "$mod.lean" 2>&1 | tee -a source-proofs.log
+          done
+          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" source-proofs.log \
+            --require BB6.Agent11Raw56.LE22924.never \
+            --require BB6.Agent11Raw56.LE22928.never \
+            --require BB6.Agent11Raw56.LE22935.never
           lean -o Raw56LE1RCFour.olean Raw56LE1RCFour.lean 2>&1 | tee four.log
           python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" four.log --require BB6.Agent11Raw56.LE1RCFour.count4 --require BB6.Agent11Raw56.LE1RCFour.sound4
-          ! grep -Eq 'sorryAx|native_decide|(^| )error:' four.log
+          lean -o Raw56LE1RCSingle.olean Raw56LE1RCSingle.lean 2>&1 | tee single.log
+          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" single.log \
+            --require BB6.Agent11Raw56.LE1RCSingle.count1 \
+            --require BB6.Agent11Raw56.LE1RCSingle.sound1
+          cat source-proofs.log four.log single.log > combined.log
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' combined.log
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -416,5 +451,26 @@ jobs:
             /tmp/le1rc-four/union/Raw56LE1RCFour.lean
             /tmp/le1rc-four/union/Raw56LE1RCFour.olean
             /tmp/le1rc-four/union/four.log
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1rc-single-source-accepted
+          path: |
+            /tmp/le1rc-four/union/Raw56LE1RCFour.lean
+            /tmp/le1rc-four/union/Raw56LE1RCFour.olean
+            /tmp/le1rc-four/union/Raw56LE1RCSingle.lean
+            /tmp/le1rc-four/union/Raw56LE1RCSingle.olean
+            /tmp/le1rc-four/union/Raw56LE22924.lean
+            /tmp/le1rc-four/union/Raw56LE22924.olean
+            /tmp/le1rc-four/union/Raw56LE22928.lean
+            /tmp/le1rc-four/union/Raw56LE22928.olean
+            /tmp/le1rc-four/union/Raw56LE22935.lean
+            /tmp/le1rc-four/union/Raw56LE22935.olean
+            /tmp/le1rc-four/union/source-proofs.log
+            /tmp/le1rc-four/union/four.log
+            /tmp/le1rc-four/union/single.log
+            /tmp/le1rc-four/union/combined.log
           retention-days: 30
           if-no-files-found: error
