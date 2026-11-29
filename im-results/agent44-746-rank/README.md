@@ -203,3 +203,23 @@ five-edge cylinder \(r\equiv1618\pmod{3^7}\), a seven-edge subcascade
 \(r\equiv1618\pmod{3^{10}}\), and a nine-edge subcylinder
 \(r\equiv119716\pmod{3^{11}}\) of density \(3^{-11}\). The exact modular
 reproducer is [DenseT1FourBranch.mjs](DenseT1FourBranch.mjs).
+
+## Even-parent odd-exit valuation cutoff (new; CI pending)
+
+The exact even-parent history join gives a sharper necessary condition on the odd-reset exponent. At level (K\ge7), let the even-parent residual satisfy
+`K+2 \le r \le 2K+3`, and write
+`r+1=2^m q` with `q` odd. Then
+`2^m\le2K+4`, `q\le2K+3`, and `m\le K`. If the level-(K) entry deficit is
+`D_0=2^mD=4\cdot2^K+1+r`, the exact decomposition is
+`D=2^{K+2-m}+q`. For the later odd exit, the source parameter
+`P=2^t d` satisfies
+`2P+D=16\cdot2^K+2K+5`.
+
+Put `a=K+1-m` and `E=(2K+5-q)/2`. The source equation factors as
+`P=2^a(2^{m+2}-1)+E`, with
+`1\le E\le K+2<2^a`. Since `2^t\mid P`, the exact dyadic-remainder lemma forces
+`2^t\mid E`, hence the new bound
+`2^t\le K+2`. Thus the odd-exit exponent in this even-parent arm is only logarithmic in (K), rather than an unbounded independent parameter.
+
+The Lean development is [EvenParentExponentBound.lean](EvenParentExponentBound.lean). It source-formalizes the residual quotient bounds and the dyadic-remainder argument; the exponent-bound theorem takes the exact deficit decomposition and odd-reset source equation as hypotheses. The focused Lean 4.36.0-rc2 source audit is queued; until it passes, treat this as a formalization draft, not a source-accepted result. Even after acceptance it is a necessary-condition reduction only: it does not rule out the even-parent arm or establish global nonhalting.
+
