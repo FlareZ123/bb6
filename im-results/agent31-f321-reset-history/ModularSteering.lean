@@ -330,6 +330,297 @@ theorem iter_t_formula (n : Nat) (p : Pair) :
           · rfl
           · omega
 
+
+def hInvMap (u : Int) (p : Pair) : Pair := (p.1 - 1, u * p.2)
+def gMap (p : Pair) : Pair := (p.1 + 4, p.2 - 3 * p.1 + 12)
+def gInvMap (p : Pair) : Pair := (p.1 - 4, p.2 + 3 * p.1 - 24)
+def tMap (p : Pair) : Pair := (p.1, p.2 - 3 * p.1 + 30)
+def tInv2Map (p : Pair) : Pair := (p.1, p.2 + 6 * p.1 - 60)
+def uMap (p : Pair) : Pair := (p.1, p.2 + 6)
+
+theorem dvd_pow_shift {m r M : Nat} (hr : 0 < r) (hM : 0 < M)
+    (hbase : m ∣ 2 ^ r - 1) :
+    m ∣ 2 ^ (M * r - 1) - 2 ^ (r - 1) := by
+  have hexp : M * r - 1 = r * (M - 1) + (r - 1) := by omega
+  obtain ⟨q, hq⟩ := dvd_pow_sub_one hbase (M - 1)
+  refine ⟨q * 2 ^ (r - 1), ?_⟩
+  calc
+    2 ^ (M * r - 1) - 2 ^ (r - 1)
+        = 2 ^ (r * (M - 1) + (r - 1)) - 2 ^ (r - 1) := by rw [hexp]
+    _ = 2 ^ (r * (M - 1)) * 2 ^ (r - 1) - 2 ^ (r - 1) := by rw [Nat.pow_add]
+    _ = (2 ^ r) ^ (M - 1) * 2 ^ (r - 1) - 2 ^ (r - 1) := by rw [Nat.pow_mul]
+    _ = ((2 ^ r) ^ (M - 1) - 1) * 2 ^ (r - 1) := by
+      rw [Nat.mul_sub_right_distrib]
+      simp
+    _ = (m * q) * 2 ^ (r - 1) := by rw [hq]
+    _ = m * (q * 2 ^ (r - 1)) := by ac_rfl
+
+theorem hcoef_from_period {m r q : Nat} (hr : 0 < r)
+    (hq : 2 ^ r = m * q + 1) :
+    ZCong m (2 * (2 : Int) ^ (r - 1)) 1 := by
+  have hsub : r - 1 + 1 = r := Nat.sub_add_cancel (by omega : 1 ≤ r)
+  have hNat : 2 * 2 ^ (r - 1) = 2 ^ r := by
+    rw [← hsub, Nat.pow_succ]
+    ac_rfl
+  have hInt : (2 : Int) * (2 : Int) ^ (r - 1) = (2 : Int) ^ r := by
+    exact_mod_cast hNat
+  have hbase : 2 ^ r - 1 = m * q := by omega
+  have hbaseInt : (2 : Int) ^ r - 1 = (m : Int) * (q : Int) := by
+    exact_mod_cast hbase
+  refine ⟨(q : Int), ?_⟩
+  rw [hInt]
+  exact hbaseInt
+
+theorem hcoef_square {m : Nat} {u : Int}
+    (hcoef : ZCong m (2 * u) 1) : ZCong m (4 * u * u) 1 := by
+  have h1 : ZCong m ((2 * u) * (2 * u)) (2 * u) := by
+    simpa using zCong_scale (2 * u) hcoef
+  have h2 := zCong_trans h1 hcoef
+  simpa [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm] using h2
+
+theorem iter_h_to_inv {M m r : Nat} (hM : 0 < M) (hr : 0 < r)
+    (hbase : m ∣ 2 ^ r - 1) (p : Pair) :
+    Cong M m (iterMap hMap (M * r - 1) p)
+      (hInvMap ((2 : Int) ^ (r - 1)) p) := by
+  rw [iter_h_formula]
+  rcases p with ⟨x, v⟩
+  refine ⟨?_, ?_⟩
+  · refine ⟨(r : Int), ?_⟩
+    have hL : ((M * r - 1 : Nat) : Int) + 1 = (M : Int) * (r : Int) := by
+      exact_mod_cast Nat.sub_add_cancel (by omega : 1 ≤ M * r)
+    simp [hInvMap]
+    omega
+  · have hcoeffNat := dvd_pow_shift hr hM hbase
+    rcases hcoeffNat with ⟨q, hq⟩
+    have hpowle : 2 ^ (r - 1) ≤ 2 ^ (M * r - 1) := by
+      apply Nat.pow_le_pow_right
+      · decide
+      · omega
+    have hqNat : 2 ^ (M * r - 1) = 2 ^ (r - 1) + m * q := by omega
+    have hqInt : (2 : Int) ^ (M * r - 1) =
+        (2 : Int) ^ (r - 1) + (m : Int) * (q : Int) := by
+      exact_mod_cast hqNat
+    refine ⟨(q : Int) * v, ?_⟩
+    calc
+      (2 : Int) ^ (M * r - 1) * v - (2 : Int) ^ (r - 1) * v
+          = ((2 : Int) ^ (M * r - 1) - (2 : Int) ^ (r - 1)) * v := by
+              rw [Int.sub_mul]
+      _ = (m : Int) * ((q : Int) * v) := by rw [hqInt]; ac_rfl
+
+theorem g_word_congr {M m : Nat} (u : Int)
+    (hcoef2 : ZCong m (4 * u * u) 1) (p : Pair) :
+    Cong M m (fMap (hInvMap u (hInvMap u p))) (gMap p) := by
+  rcases p with ⟨x, v⟩
+  have hmul : ZCong m (4 * u * u * v) v := by
+    simpa [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm] using
+      zCong_scale v hcoef2
+  have hsum := zCong_add_const hmul (-3 * x + 12)
+  have heq : fMap (hInvMap u (hInvMap u (x, v))) =
+      (x + 4, 4 * u * u * v - 3 * x + 12) := by
+    apply Prod.ext
+    · simp [fMap, hInvMap]
+      omega
+    · simp [fMap, hInvMap, Int.mul_sub, Int.sub_sub, Int.mul_assoc]
+      omega
+  rw [heq]
+  refine ⟨zCong_refl M (x + 4), ?_⟩
+  simpa [gMap, Int.sub_eq_add_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm]
+    using hsum
+
+theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
+    (hNpos : 0 < N) (p : Pair) :
+    Cong M m (iterMap gMap (N - 1) p) (gInvMap p) := by
+  have hformula :
+      iterMap gMap (N - 1) p =
+        (p.1 + 4 * ((N - 1 : Nat) : Int),
+          p.2 + 3 * ((N - 1 : Nat) : Int) *
+            (-p.1 - 2 * ((N - 1 : Nat) : Int) + 6)) := by
+    simpa [gMap] using iter_g_formula (N - 1) p
+  rw [hformula]
+  rcases p with ⟨x, v⟩
+  have hNsub : ((N - 1 : Nat) : Int) = (N : Int) - 1 := by omega
+  have hNcast : (N : Int) = (M : Int) * (m : Int) := by
+    exact_mod_cast hNM
+  refine ⟨?_, ?_⟩
+  · refine ⟨4 * (m : Int), ?_⟩
+    rw [hNsub]
+    simp [gInvMap]
+    omega
+  · refine ⟨3 * (M : Int) * (-x - 2 * (N : Int) + 10), ?_⟩
+    rw [hNsub]
+    have hdiff :
+        (v + 3 * ((N : Int) - 1) * (-x - 2 * ((N : Int) - 1) + 6)) -
+          (v + 3 * x - 24) =
+        3 * (N : Int) * (-x - 2 * (N : Int) + 10) := by
+      simp only [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
+      omega
+    calc
+      (v + 3 * ((N : Int) - 1) * (-x - 2 * ((N : Int) - 1) + 6)) -
+          (v + 3 * x - 24)
+          = 3 * (N : Int) * (-x - 2 * (N : Int) + 10) := hdiff
+      _ = (m : Int) * (3 * (M : Int) * (-x - 2 * (N : Int) + 10)) := by
+          rw [hNcast]
+          ac_rfl
+
+theorem t_word_congr {M m : Nat} (u : Int)
+    (hcoef : ZCong m (2 * u) 1) (p : Pair) :
+    Cong M m (hMap (gMap (hInvMap u (gInvMap p)))) (tMap p) := by
+  rcases p with ⟨x, v⟩
+  let A : Int := v + 3 * x - 24
+  let c : Int := -6 * x + 54
+  have hmul : ZCong m (2 * u * A) A := zCong_scale A hcoef
+  have hsum := zCong_add_const hmul c
+  have heq : hMap (gMap (hInvMap u (gInvMap (x, v)))) =
+      (x, 2 * u * A + c) := by
+    dsimp [A, c, hMap, gMap, hInvMap, gInvMap]
+    constructor
+    · omega
+    · simp [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
+      omega
+  have htarget : tMap (x, v) = (x, A + c) := by
+    simp [A, c, tMap]
+    omega
+  rw [heq, htarget]
+  exact ⟨zCong_refl M x, by simpa [A, c, Int.add_assoc] using hsum⟩
+
+theorem iter_t_pred2_congr {M m : Nat} (hmpos : 0 < m) (p : Pair) :
+    Cong M m (iterMap tMap (2 * m - 2) p) (tInv2Map p) := by
+  have hformula :
+      iterMap tMap (2 * m - 2) p =
+        (p.1, p.2 + ((2 * m - 2 : Nat) : Int) * (-3 * p.1 + 30)) := by
+    simpa [tMap] using iter_t_formula (2 * m - 2) p
+  rw [hformula]
+  rcases p with ⟨x, v⟩
+  have hcast : ((2 * m - 2 : Nat) : Int) = 2 * (m : Int) - 2 := by omega
+  refine ⟨zCong_refl M x, ?_⟩
+  refine ⟨2 * (-3 * x + 30), ?_⟩
+  rw [hcast]
+  simp only [Int.mul_sub, Int.sub_mul, Int.mul_add, Int.add_mul]
+  omega
+
+theorem u_word_congr {M m : Nat} (u : Int)
+    (hcoef : ZCong m (2 * u) 1) (p : Pair) :
+    Cong M m (hMap (tMap (hInvMap u (tInv2Map p)))) (uMap p) := by
+  rcases p with ⟨x, v⟩
+  let A : Int := v + 6 * x - 60
+  let c : Int := -6 * x + 66
+  have hmul : ZCong m (2 * u * A) A := zCong_scale A hcoef
+  have hsum := zCong_add_const hmul c
+  have heq : hMap (tMap (hInvMap u (tInv2Map (x, v)))) =
+      (x, 2 * u * A + c) := by
+    dsimp [A, c, hMap, tMap, hInvMap, tInv2Map]
+    constructor
+    · omega
+    · simp [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
+      omega
+  have htarget : uMap (x, v) = (x, A + c) := by
+    simp [A, c, uMap]
+    omega
+  rw [heq, htarget]
+  exact ⟨zCong_refl M x, by simpa [A, c, Int.add_assoc] using hsum⟩
+
+/-- Positive words in the two BB6 moves realize a vertical residue shift by six. -/
+theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
+    (x v : Int) :
+    ∃ w : List HF,
+      Cong (2 ^ k * m) m (runPair w (x, v)) (x, v + 6) := by
+  have hmpos : 0 < m := by omega
+  let M : Nat := 2 ^ k * m
+  have hMpos : 0 < M := by dsimp [M]; omega
+  have hmM : m ∣ M := by
+    refine ⟨2 ^ k, ?_⟩
+    dsimp [M]
+    ac_rfl
+  obtain ⟨r, hrpos, q, hq⟩ := odd_power_period m hmpos hodd
+  have hbase : m ∣ 2 ^ r - 1 := by
+    refine ⟨q, ?_⟩
+    omega
+  let L : Nat := M * r
+  let N : Nat := M * m
+  let u : Int := (2 : Int) ^ (r - 1)
+  let wordH : List HF := repeatWord [.high] (L - 1)
+  let wordG : List HF := wordH ++ wordH ++ [.far]
+  let wordGinv : List HF := repeatWord wordG (N - 1)
+  let wordT : List HF := wordGinv ++ wordH ++ wordG ++ [.high]
+  let wordTinv2 : List HF := repeatWord wordT (2 * m - 2)
+  let wordU : List HF := wordTinv2 ++ wordH ++ wordT ++ [.high]
+  have hcoef : ZCong m (2 * u) 1 := by
+    dsimp [u]
+    exact hcoef_from_period hrpos hq
+  have hcoef2 : ZCong m (4 * u * u) 1 := hcoef_square hcoef
+  have hWordH : CongRun M m wordH (hInvMap u) := by
+    have hrep := congrun_repeat hmM congrun_high (L - 1)
+    have hcoeffNat := dvd_pow_shift hrpos hMpos hbase
+    rcases hcoeffNat with ⟨a, ha⟩
+    have hcoeffNat' : 2 ^ (L - 1) = 2 ^ (r - 1) + m * a := by
+      omega
+    have hcoeffInt : (2 : Int) ^ (L - 1) =
+        (2 : Int) ^ (r - 1) + (m : Int) * (a : Int) := by
+      exact_mod_cast hcoeffNat'
+    intro p
+    have h1 : Cong M m (runPair wordH p) (iterMap hMap (L - 1) p) := by
+      simpa [wordH, L] using hrep p
+    have h2 : Cong M m (iterMap hMap (L - 1) p) (hInvMap u p) := by
+      rw [iter_h_formula]
+      rcases p with ⟨xx, vv⟩
+      refine ⟨?_, ?_⟩
+      · refine ⟨(r : Int), ?_⟩
+        have hL : ((L - 1 : Nat) : Int) + 1 = (M : Int) * (r : Int) := by
+          dsimp [L]
+          exact_mod_cast Nat.sub_add_cancel (by omega : 1 ≤ M * r)
+        simp [hInvMap]
+        omega
+      · refine ⟨(a : Int) * vv, ?_⟩
+        calc
+          (2 : Int) ^ (L - 1) * vv - u * vv
+              = ((2 : Int) ^ (L - 1) - u) * vv := by rw [Int.sub_mul]
+          _ = (m : Int) * ((a : Int) * vv) := by
+              rw [hcoeffInt]
+              dsimp [u]
+              ac_rfl
+    exact cong_trans h1 h2
+  have hWordG : CongRun M m wordG gMap := by
+    have hHH := congrun_append hmM hWordH hWordH
+    have hHHF := congrun_append hmM hHH congrun_far
+    intro p
+    have h1 : Cong M m (runPair wordG p)
+        (fMap (hInvMap u (hInvMap u p))) := by
+      simpa [wordG] using hHHF p
+    exact cong_trans h1 (g_word_congr u hcoef2 p)
+  have hWordGinv : CongRun M m wordGinv gInvMap := by
+    have hrep := congrun_repeat hmM hWordG (N - 1)
+    intro p
+    have h1 : Cong M m (runPair wordGinv p) (iterMap gMap (N - 1) p) := by
+      simpa [wordGinv, N] using hrep p
+    exact cong_trans h1 (iter_g_pred_congr (M := M) (m := m) (N := N) rfl (by dsimp [N, M]; omega) p)
+  have hWordT : CongRun M m wordT tMap := by
+    have h1 := congrun_append hmM hWordGinv hWordH
+    have h2 := congrun_append hmM h1 hWordG
+    have h3 := congrun_append hmM h2 congrun_high
+    intro p
+    have h4 : Cong M m (runPair wordT p)
+        (hMap (gMap (hInvMap u (gInvMap p))) ) := by
+      simpa [wordT] using h3 p
+    exact cong_trans h4 (t_word_congr u hcoef p)
+  have hWordTinv2 : CongRun M m wordTinv2 tInv2Map := by
+    have hrep := congrun_repeat hmM hWordT (2 * m - 2)
+    intro p
+    have h1 : Cong M m (runPair wordTinv2 p)
+        (iterMap tMap (2 * m - 2) p) := by
+      simpa [wordTinv2] using hrep p
+    exact cong_trans h1 (iter_t_pred2_congr hmpos p)
+  have hWordU : CongRun M m wordU uMap := by
+    have h1 := congrun_append hmM hWordTinv2 hWordH
+    have h2 := congrun_append hmM h1 hWordT
+    have h3 := congrun_append hmM h2 congrun_high
+    intro p
+    have h4 : Cong M m (runPair wordU p)
+        (hMap (tMap (hInvMap u (tInv2Map p)))) := by
+      simpa [wordU] using h3 p
+    exact cong_trans h4 (u_word_congr u hcoef p)
+  exact ⟨wordU, hWordU (x, v)⟩
+
 end BB6.Agent31F321ModularSteering
 
 #print axioms BB6.Agent31F321ModularSteering.odd_power_period
+#print axioms BB6.Agent31F321ModularSteering.positive_vertical_shift
