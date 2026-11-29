@@ -77,7 +77,14 @@ jobs:
           git commit -m "Agent 48: record frontier-aware E4 residual census"
           git fetch origin main
           git rebase origin/main
-          git push origin HEAD:main
+          if git push origin HEAD:main; then exit 0; fi
+          for delay in 5 10 30 60 300; do
+            sleep "$delay"
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: box11-e4-hosted-cut-checked
@@ -102,7 +109,14 @@ jobs:
           git commit -m "Agent 48: record E0=4 B1=${{ inputs.b1 }} replay census"
           git fetch origin main
           git rebase origin/main
-          git push origin HEAD:main
+          if git push origin HEAD:main; then exit 0; fi
+          for delay in 5 10 30 60 300; do
+            sleep "$delay"
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ format('box11-e4-b1-{0}-replay', inputs.b1) }}
