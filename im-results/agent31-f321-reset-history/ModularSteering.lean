@@ -596,11 +596,10 @@ theorem u_word_congr {M m : Nat} (u : Int)
   rw [heq, htarget]
   exact ⟨zCong_refl M x, by simpa [A, c, Int.add_assoc] using hsum⟩
 
-/-- Positive words in the two BB6 moves realize a vertical residue shift by six. -/
-theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
-    (x v : Int) :
-    ∃ w : List HF,
-      Cong (2 ^ k * m) m (runPair w (x, v)) (x, v + 6) := by
+/-- A single positive H/F word realizes the pure vertical shift by six
+uniformly on the entire mixed quotient. -/
+theorem positive_vertical_shift_uniform (k m : Nat) (hodd : m % 2 = 1) :
+    ∃ w : List HF, CongRun (2 ^ k * m) m w uMap := by
   have hmpos : 0 < m := by
     have hmne : m ≠ 0 := by
       intro h0
@@ -677,7 +676,15 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
         (hMap (tMap (hInvMap u (tInv2Map p)))) := by
       simpa [wordU] using h3 p
     exact cong_trans h4 (u_word_congr u hcoef p)
-  exact ⟨wordU, hWordU (x, v)⟩
+  exact ⟨wordU, hWordU⟩
+
+/-- Pointwise specialization of the uniform positive vertical shift. -/
+theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
+    (x v : Int) :
+    ∃ w : List HF,
+      Cong (2 ^ k * m) m (runPair w (x, v)) (x, v + 6) := by
+  obtain ⟨w, hw⟩ := positive_vertical_shift_uniform k m hodd
+  exact ⟨w, hw (x, v)⟩
 
 
 /-- Iterating the positive vertical shift realizes every nonnegative multiple
