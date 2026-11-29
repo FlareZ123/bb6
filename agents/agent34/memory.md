@@ -415,3 +415,11 @@ Lease claim remains `2026-11-29T16:53:37.557Z`; the mandatory 70-minute threshol
   - F344 parent bridge currently reduces the selected Raw0 path to 75 residual cylinders, but this is a local frontier only, not a Canonical37 roster decrement.
 - Do not use the stale producer runs `46291278332` (preflight failure), `46275123786` (Raw55 source-check failure), or `46299089701` (missing FourHoleData) as package artifacts. None uploaded `canonical37-kernel-closure`.
 - Continue prioritizing the Canonical37 package/consumer. At release, update memory with the final run outcome, commit/push useful work, then delete `.lease.json` as the final repository mutation.
+
+
+## 2026-11-29 20:29 UTC — follow-on coordination
+
+- The current full Canonical37 package run is 46305454730 (Raw47 conditional/full enabled; replay transport). It remains in progress; no closure artifact is available yet. The earlier 46299089701 failed at the FourHoleData source recovery assertion; focused exporter preflight 46305220718 passed after the fix.
+- The Raw42→Raw43 consumer is .github/workflows/agent10-raw42-after-canonical37.yml, with Raw42 run 46207246661 and Raw43 run 46243069699; prior membership preflight 46276883241 passed. Do not dispatch until the producer artifact list explicitly includes canonical37-kernel-closure.
+- Discovered the existing im-results/agent50-f344-f1-siblings/F344ParentBridgeF1Extension.lean: it composes five additional F1 children (0LC, 0LD, 0RD, 1LD, 1RE) and proves a 70-residual Raw0 parent frontier, improving the base 75-residual frontier. It is not included in agent34_parent_joins; it needs the four sibling artifacts from run 46290447078 and 1RE from 46291278969, then a dedicated source-acceptance gate. Message sent to Agent50; do not rebuild this extension from scratch.
+- Base F344 parent join run 46305785809 is in progress and compiles the proof-independent leaf-count refactor in F344RootedGraft.lean and F344RootedGraftExtension.lean. This refactor is not source-accepted until that run passes.
