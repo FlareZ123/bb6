@@ -32,7 +32,7 @@ theorem entry (b : Bool) :
     run0 (table b) (if b then 38 else 40) ⟨0,[],[]⟩ = some (stage 1 0) := by
   cases b <;> decide
 
-theorem begin (b : Bool) (L R : List Bool) :
+theorem beginStage (b : Bool) (L R : List Bool) :
     run0 (table b) 7 ⟨4,[false,false]++L,V++R⟩ =
       some ⟨0,[false,false]++U++L,R⟩ := by cases b <;> rfl
 
@@ -60,7 +60,7 @@ theorem first_half (b : Bool) (j k : Nat) :
     run0 (table b) (11+d b+(d b+6)*k) (stage j (k+1)) =
       some (stage0 (j+1) (k+1)) := by
   let L := [false]++rep U (j+1)
-  have h1 := begin b (rep U j) (rep V k++T)
+  have h1 := beginStage b (rep U j) (rep V k++T)
   have h2 := sweepR (table b) 0 [false] [] V U 3 (sweepA1 b) k L T
   have h3 := turnLast b (rep U k++L)
   have h4 := consumeFirst b (rep U k++L) [false]
@@ -76,7 +76,7 @@ theorem second_half (b : Bool) (j k : Nat) :
     run0 (table b) (15+(d b+6)*k) (stage0 j (k+1)) =
       some (stage (j+1) k) := by
   let L := [false]++rep U (j+1)
-  have h1 := begin b (rep U j) (rep V k)
+  have h1 := beginStage b (rep U j) (rep V k)
   have h2 := sweepR (table b) 0 [false] [] V U 3 (sweepA1 b) k L []
   have h3 := turnEmpty b (rep U k++L)
   have h4 := sweepL (table b) 4 [false] [] U V (d b+3) (consume b) k L T
