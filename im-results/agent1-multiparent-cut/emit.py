@@ -78,7 +78,7 @@ def main():
     name, tsv, output = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     cfg = CONFIG[name]
     global B
-    B = int(cfg.get("bound", B))
+    B = int(cfg.get("bound", 1000))
     output.mkdir(parents=True, exist_ok=True)
     lines = iter(tsv.read_text().splitlines())
     target_path = output.parent / "targets.json"
@@ -162,10 +162,10 @@ def main():
         "def frontier := residuals parent " + str(cfg["cut"]) + " parentCut\n"
         f"theorem frontier_count : frontier.length = {count(root)} := by decide\n"
         f"theorem frontier_mass : openMass {cfg['holes']} {cfg['cut']} parentCut = {mass(root,cfg['holes'],cfg['cut'])} := by decide\n"
-        "theorem parent_refinement (T : Nat) (hT : 1000 ≤ T)\n"
+        f"theorem parent_refinement (T : Nat) (hT : {B} ≤ T)\n"
         "    (hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound T m)\n"
         "    (m : Machine) (hm : compatible parent m) : WeightedBound T m := by\n"
-        f"  exact BB6.Agent46CanonicalCut.bound_of_residuals 1000 T parent {cfg['cut']} parentCut hT (by omega)\n"
+        f"  exact BB6.Agent46CanonicalCut.bound_of_residuals {B} T parent {cfg['cut']} parentCut hT (by omega)\n"
         "    parent_support parent_root parent_nohalt parent_checked hrest m\n"
         "    (compatible_quotient_of_compatible parent m hm)\n"
     )
@@ -192,7 +192,7 @@ def main():
             f"theorem child_cover{index:02} : Cover (WeightedBound {B}) (child {mv}) := by\n"
             "  apply Cover.leaf\n  intro m hm\n"
             f"  have hrest : ∀ e ∈ residuals (child {mv}) {child_cut} kid{index:02},\n"
-            "      ∀ m, compatible e.2 m → WeightedBound 1000 m := by\n"
+            f"      ∀ m, compatible e.2 m → WeightedBound {B} m := by\n"
             "    intro e he m hm'\n"
             f"    have hcount := count{index:02}\n"
             f"    have hnil : residuals (child {mv}) {child_cut} kid{index:02} = [] := by\n"
