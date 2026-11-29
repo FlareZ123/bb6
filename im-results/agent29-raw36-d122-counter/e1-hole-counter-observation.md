@@ -4,7 +4,7 @@ This note records a reproducible simulation lead for the remaining D122 exact mi
 
 ## Residual partition
 
-After registering the V56 extension, the 24 exact residual keys are distributed by missing transition as follows:
+The current 25 exact residual keys are distributed by missing transition as follows:
 
 | Missing slot | Keys |
 |---|---:|
@@ -13,9 +13,9 @@ After registering the V56 extension, the 24 exact residual keys are distributed 
 | C1 | 1 |
 | E1 | 6 |
 | F0 | 1 |
-| F1 | 7 |
+| F1 | 8 |
 
-One key has both B1 and E1 missing, so the slot counts sum to 25 although there are 24 distinct keys.
+One key has both B1 and E1 missing, so the slot counts sum to 26 although there are 25 distinct keys.
 
 The most coherent E1-hole subfamily consists of these four machines:
 
@@ -56,6 +56,10 @@ The complete left words at the first twenty such returns were:
 The right list remained `[0]` in these sampled root configurations. The word grows on the left, suggesting a counter encoded in the left tail rather than the right-tail encoding used by the existing EFrameCounters proof.
 
 At five million steps, E1-19 and E1-20 both had coarse endpoint data (state B, head 620, 1,895 ones); E1-21 and E1-22 both had (state C, head -1,244, 1,267 ones). Matching coarse data does not establish identical configurations or a shared proof.
+
+## Withdrawn V56 attempt
+
+A temporary V56 extension for `1RB0RE_1RC0LB_0RD1RF_0LD1RE_1LB0RF_1RA---` was withdrawn after Lean CI run 46303163922 found that the generic `normal_pre` and `short_pre` lemmas fail for the new A1 action. The 24-step blank entry is not enough: those macros do use A1, and the changed path reaches C1. See `v56-extension-failure.md`. The candidate is again included among the 25 unresolved keys.
 
 ## Possible route
 
