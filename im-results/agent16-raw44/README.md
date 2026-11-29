@@ -14,7 +14,7 @@ In the original zipper representation (head included in the left list), the auth
 
 The first-use quotient has 160,661 nodes (6,695 splits, 117,687 cycles, 5,364 state-closed leaves, 28,074 last-hole leaves, 2,701 n-gram leaves, 140 residual representatives). Before residual classification the physical mass was 31,000 of 244,140,625. Every one of the 140 residual representatives now has a concrete witness: 123 AutoPump, 14 direct FAR (12 exhaustive d≤5 and two seeded d=6), one width-14 n-gram, one previously proved counter (Raw44B1LC96Counter), one translated cycle (362,170,left,-2). The full unquotiented 280 hard tables have 246 repaired pumping certificates, 28 direct FAR certificates, two deep n-grams, two long cycles and two counter conjugates. All 246 pumping proofs, all 28 FAR proofs and both deep n-grams compiled locally with standard axioms; the canonical counter source compiled too. The noncanonical counter conjugate is handled by the canonical state quotient. The previous artifact 15282470444 serialized flattened integer words, lost primitive-step ordering and used incorrect pump costs. Correct serialization retains literal strings, starred repeat words, exact costs and interleaved primitive actions, and encodes holes as 24.
 
-The compact [canonical witnesses](1LC-closed-witnesses.json.gz) and [source generator](reproduce_b1lc.py) regenerate a complete canonical cut, with candidate weighted bound 389 (maximum first query 383 + 6). The exact local build is underway; do not report a full parent Cover until the assembled theorem passes. No global roster reduction claimed. The generator checks equality between residual tables and retained witnesses; Lean independently verifies the certificates, quotient branching, and closure. Run `python im-results/agent16-raw44/reproduce_b1lc.py /tmp/raw44-1lc-closed` then compile `Raw44B1LCClosedAssembled.lean` using the existing source-closure tool.
+The compact [canonical witnesses](1LC-closed-witnesses.json.gz) and [source generator](reproduce_b1lc.py) regenerate a complete canonical cut, with candidate weighted bound 389 (maximum first query 383 + 6). The exact local build is underway: 126/132 original modules passed, with four memory-killed parts subsequently split at theorem boundaries. The source-closure gate [46233093681](https://github.com/FlareZ123/bb6/actions/runs/46233093681) was dispatched on commit d2a3b3e. Do not report a full parent Cover until the assembled theorem passes. No global roster reduction claimed. The generator checks equality between residual tables and retained witnesses; Lean independently verifies the certificates, quotient branching, and closure. Run `python im-results/agent16-raw44/reproduce_b1lc.py /tmp/raw44-1lc-closed` then compile `Raw44B1LCClosedAssembled.lean` using the existing source-closure tool.
 
 
 ## B1=0LA: complete literal-child certificates
@@ -28,10 +28,11 @@ At the B1=0LA parent `1RB---_1RC0LA_0RD---_1LD1LB_------_------`, C1 is first qu
 | halt | 15 | `Raw44B10LAC1Easy.halt_bound` |
 | 1LB | 135 | `BB6.Agent16Raw44B10LAC11LBClosed.cover` |
 | 0LA | 70 | `BB6.Agent16Raw44B10LAC10LAClosed.cover` |
+| 0LB | 86 | `BB6.Agent16Raw44B10LAC10LBClosed.cover` |
 
-The 1LB canonical cut (6,021 nodes; 2 residual representatives) and 0LA cut (10,317 nodes; no hard residuals) passed every generated module including their final hypothesis-free Cover. The complete source generator [reproduce_b1lc.py](reproduce_b1lc.py) now supports `--b1 0LA --c1 <instruction>` and optional `--witnesses <file>`; for 1LB use [0LA-1LB-witnesses.json](0LA-1LB-witnesses.json). The exact 0LA/1LB residuals have explicit AutoPump certificates (entry 18; return costs 12n+21 and 18n+25). The formal wrappers have only propext, Classical.choice, Quot.sound. The 0LB and 1RD cuts have no hard residuals and candidate bounds 86 and 87; full builds remain pending.
+The 1LB canonical cut (6,021 nodes; 2 residual representatives) and 0LA cut (10,317 nodes; no hard residuals) passed every generated module including their final hypothesis-free Cover. The complete source generator [reproduce_b1lc.py](reproduce_b1lc.py) now supports `--b1 0LA --c1 <instruction>` and optional `--witnesses <file>`; for 1LB use [0LA-1LB-witnesses.json](0LA-1LB-witnesses.json). The exact 0LA/1LB residuals have explicit AutoPump certificates (entry 18; return costs 12n+21 and 18n+25). The formal wrappers have only propext, Classical.choice, Quot.sound. The 0LB cut (7,389 nodes; no hard residuals) also passed all six generated modules including the final Cover at bound 86. The 1RD cut has no hard residuals and candidate bound 87; its full build remains pending.
 
-Four additional C1 cuts have complete candidate witness inventories, retained without requiring another expensive search:
+Five additional C1 cuts have complete candidate witness inventories, retained without requiring another expensive search:
 
 | C1 | Canonical nodes | Pump | FAR | Cycle | Candidate bound |
 |---|---:|---:|---:|---:|---:|
@@ -39,8 +40,9 @@ Four additional C1 cuts have complete candidate witness inventories, retained wi
 | 1RB | 9597 | 26 | 0 | 0 | 130 |
 | 0RD | 9885 | 53 | 0 | 1 | 358 |
 | 0RA | 10389 | 53 | 4 | 0 | 680 |
+| 1RA | 13533 | 58 | 5 | 0 | 309 |
 
-Their witness files are `0LA-{1LA,1RB,0RD,0RA}-witnesses.json.gz` (commit a587086). Use the general emitter with `--witnesses` and `--module-nodes 650`. These four inventories are not yet end-to-end kernel accepted. The 0RD translated-cycle witness is entry 238, period 180, left, boundary 0; the 0RA FAR exceptions include size-7 and size-6 DFAs. Thus 9/25 C1 cylinders are locally source-proved so far, with another 6/25 having complete candidate cuts. Do not count a child as accepted solely because a witness inventory is complete.
+Their witness files are `0LA-{1LA,1RB,0RD,0RA}-witnesses.json.gz` (commit a587086) and `0LA-1RA-witnesses.json.gz` (commit 53807f3, blob 3a9b3bcf653cff44535d193a8f30714dde59213a). Use the general emitter with `--witnesses` and `--module-nodes 650`. These five inventories are not yet end-to-end kernel accepted. The 0RD translated-cycle witness is entry 238, period 180, left, boundary 0; the 0RA FAR exceptions include size-7 and size-6 DFAs. Thus 10/25 C1 cylinders are locally source-proved so far, with another 6/25 having complete candidate cuts. Do not count a child as accepted solely because a witness inventory is complete.
 
 Parent (canonical manifest Raw44): `1RB---_1RC---_0RD---_1LD1LB_------_------`. Here we study B1=0RC, C1=0RA, namely `1RB---_1RC0RC_0RD0RA_1LD1LB_------_------`.
 
