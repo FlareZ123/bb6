@@ -88,3 +88,41 @@ jobs:
             .tmp/a6-d19/d19c${{ inputs.child_code }}/census.log
             .tmp/a6-d19/d19c${{ inputs.child_code }}/recipes.tsv
           retention-days: 14
+
+  h1142-section:
+    if: ${{ inputs.target == 'h1142-section' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent6-raw139-d9-core
+          run-id: ${{ inputs.core_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-d19
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check H1142 section invariant and Cover
+        run: |
+          set -euo pipefail
+          core="$(realpath .tmp/a6-d19/core)"
+          out="$PWD/.tmp/a6-d19/h1142"
+          mkdir -p "$out"
+          cp im-results/agent6-raw139-d1-zeroRD/d19-pipeline/H1142Section.lean "$core/"
+          (cd "$core" && LEAN_PATH=. "$HOME/.elan/bin/lean" -j1 -o H1142Section.olean H1142Section.lean) | tee "$out/H1142Section.log"
+          grep -F "'BB6.Agent6H1142.never_halts' depends on axioms: [propext, Quot.sound]" "$out/H1142Section.log"
+          grep -F "'BB6.Agent6H1142.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/H1142Section.log"
+          ! grep -Eq 'sorryAx|ofReduceBool' "$out/H1142Section.log"
+          cp "$core/H1142Section.lean" "$core/H1142Section.olean" "$out/"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent6-h1142-nonhalting
+          path: .tmp/a6-d19/h1142
+          retention-days: 14
