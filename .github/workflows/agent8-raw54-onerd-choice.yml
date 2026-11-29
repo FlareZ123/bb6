@@ -551,6 +551,7 @@ jobs:
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining12_at"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining10_at"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining9_at"
+          python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining8_at"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
