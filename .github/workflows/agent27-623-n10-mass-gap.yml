@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [n10, gap-two-three-step, low-scale, three-step-strip, weighted-strip, weighted-ultra, weighted-skew, weighted-tight-skew, weighted-tight-skew-n13, four-ray-cone, four-ray-full, eight-ray-full, exact-root-tree, four-ray-generic, raw106-source, raw79-source, raw67-source, raw61-source, raw63-source, kernel-root-run]
+        options: [n10, gap-two-three-step, low-scale, three-step-strip, weighted-strip, weighted-ultra, weighted-skew, weighted-tight-skew, weighted-tight-skew-n13, four-ray-cone, four-ray-full, eight-ray-full, exact-root-tree, four-ray-generic, raw106-source, raw79-source, raw67-source, raw61-source, raw63-source, kernel-root-run, terminal-gap-envelope]
         default: n10
 
 permissions:
@@ -37,6 +37,26 @@ jobs:
           lake update
           lake exe cache get
           lake build BusyBeaver.BB6.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+      - name: Compile the source-faithful logarithmic terminal-gap envelope
+        if: inputs.target == 'terminal-gap-envelope'
+        working-directory: cryptids
+        run: |
+          set -euo pipefail
+          : > terminal-gap-envelope-axioms.log
+          compile() {
+            cp "../im-results/$2.lean" "$1.lean"
+            lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean" 2>&1 | tee -a terminal-gap-envelope-axioms.log
+          }
+          compile Agent49ParitySource agent49-parity623/Parity623Source
+          compile Agent49FlatDrainSource agent49-parity623/FlatDrainSource
+          compile FlatDrainChargeSource agent27-623-root-scan/FlatDrainChargeSource
+          compile FailureBudgetDecoder agent27-623-root-scan/FailureBudgetDecoder
+          compile TerminalGapEnvelope agent27-623-root-scan/TerminalGapEnvelope
+          if grep -Eq 'sorryAx|native_decide|Lean\\.ofReduce(Bool|Nat)' terminal-gap-envelope-axioms.log; then
+            echo "Unexpected trust dependency in terminal-gap envelope" >&2
+            exit 1
+          fi
+
       - name: Check a kernel-reduced #623 root-prefix checkpoint
         if: inputs.target == 'kernel-root-run'
         working-directory: cryptids
