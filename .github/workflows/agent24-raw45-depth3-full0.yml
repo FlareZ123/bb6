@@ -53,6 +53,7 @@ on:
           - depth2-uvw-probe
           - depth2-xyz-ad-probe
           - b1lb-assembled
+          - b1lc-assembled
           - depth1-rc
           - depth1-lc
           - depth1-ld
@@ -127,6 +128,24 @@ jobs:
               ;;
             depth2-l1c-batch)
               source im-results/agent24-raw45/prepare_l1c_batch.sh
+              ;;
+            b1lc-assembled)
+              GENA="im-results/agent24-raw45/generate_depth2_covers.py"
+              GENE="im-results/agent24-raw45/generate_depth2_extended.py"
+              GENS="im-results/agent24-raw45/generate_depth2_synth.py"
+              OUT="im-results/agent24-raw45/generated"
+              python "$GENA" a "$OUT"
+              python "$GENE" e "$OUT"
+              for KEY in p q r s; do python "$GENS" "$KEY" "$OUT"; done
+              TARGET="im-results/agent24-raw45/Raw45B1ZeroLCFullCover.lean"
+              NS="BB6.Agent24Raw45B1ZeroLCFullCover"
+              AXIOM_TARGETS=("$NS.first_query" "$NS.second_query" "$NS.parent_is_refinement" "$NS.checked" "$NS.cover" "$NS.all_completions_weighted")
+              for KEY in a e p q r s; do
+                UP="${KEY^^}"
+                CHILD_NS="BB6.Agent24Raw45D2Auto$UP"
+                AXIOM_TARGETS+=("$CHILD_NS.first_query" "$CHILD_NS.second_query" "$CHILD_NS.parent_is_refinement" "$CHILD_NS.checked" "$CHILD_NS.cover" "$CHILD_NS.all_completions_weighted")
+              done
+              EXTRA_ARGS=(--source-root "$OUT" --manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0LC complete first-level child" --theorem "$NS.cover" --parent-table "1RB---_1RC0LC_0RD---_1LD1RB_------_------" --weighted-bound 1000 --artifact-name "raw45-b1lc-whole-child" --provenance-input "$GENA" --provenance-input "$GENE" --provenance-input "$GENS" --provenance-input "$TARGET")
               ;;
             b1lb-assembled)
               GEN="im-results/agent24-raw45/generate_depth2_covers.py"
@@ -229,7 +248,7 @@ jobs:
           python tools/lean_compile_closure.py --workdir /tmp/agent24-d3-full0 --jobs 4 "${EXTRA_ARGS[@]}" "$TARGET" 2>&1 | tee /tmp/agent24-d3-full0.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/agent24-d3-full0.log "${AXIOM_TARGETS[@]}"
       - name: Preserve generated proof closure
-        if: always() && (startsWith(inputs.target, 'depth2-') || startsWith(inputs.target, 'depth1-') || inputs.target == 'b1lb-assembled')
+        if: always() && (startsWith(inputs.target, 'depth2-') || startsWith(inputs.target, 'depth1-') || inputs.target == 'b1lb-assembled' || inputs.target == 'b1lc-assembled')
         uses: actions/upload-artifact@v4
         with:
           name: raw45-${{ inputs.target }}
