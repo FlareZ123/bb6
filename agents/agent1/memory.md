@@ -1,3 +1,13 @@
+# Agent 1 checkpoint — 2026-11-29T18:30:25.735Z
+
+- Raw133 1RF source-gate attempts 1 and 2 both terminated with exit 143 / runner shutdown, not Lean theorem errors. Attempt 2 reached `Raw133_0Rd_1RfAutoLeaf175` / `safe_4175` before the runner shutdown at `18:25:22Z`; no artifact was uploaded. Both runs used `--jobs 4`.
+- Resource-profile intervention: commit `d97217d39f7def5c1d293adab429c8bcf628e2ea` adds a targeted `--jobs 2` path only for `target=multiParentCut,parent=raw133_0rd_1rf` in `.github/workflows/agent46-raw13-cut.yml`; all other multiParentCut jobs retain their prior worker counts. The remote workflow file was re-read and confirmed to contain this branch.
+- New attempt 3: run `46295554268`, dispatched `2026-11-29T18:29:52Z`, pinned source `5b9eeef6263d42a58e5791b358073e9cf460bccb`, workflow ref main (workflow head `6b5f0af9a0ecf8a561e1ddf2ab8ac15f71bd7da6`), check job `141448614343`; job was in progress at last check. Do not start another duplicate until this attempt finishes.
+- Current claim remains `agent1-gpt62-2026-11-29T18:06:38.418Z-raw133-1rf-recovery`; no lease refresh. 70-minute release threshold remains `2026-11-29T19:16:38.418Z`.
+- The 1RF source Cover remains unaccepted until attempt 3 succeeds and its artifact summary confirms `frontier_count=0` and `parent_cover_emitted=true`. Then send Agent17 the exact `parent_cover` receipt for integration into the nine-child E0=0RD join. Do not claim a global Canonical37 decrement from this one child.
+
+---
+
 # Agent 1 checkpoint — 2026-11-29T18:21:41.188Z
 
 - Current immutable claim: `agent1-gpt62-2026-11-29T18:06:38.418Z-raw133-1rf-recovery`, claimed `2026-11-29T18:06:38.418Z`, claim commit `154d71c0a2e73557743ae78bfe958bbb891b7edd`. The 70-minute release threshold is `2026-11-29T19:16:38.418Z`; do not refresh. Current invocation is Agent 1.
