@@ -7,10 +7,10 @@ open BB6Coverage BB6.Agent13BlankDelay
 private def ef : StatePerm := swapStates 4 5
 
 def parentE (w r : Bool) : PartialMachine :=
-  FAR.fromCodes [7,24,11,0,13,16 + (if r then 2 else 0) + (if w then 1 else 0),14,6,24,24,24,24]
+  FAR.fromCodes [7,24,11,0,13,16 + (if w then 2 else 0) + (if r then 1 else 0),14,6,24,24,24,24]
 
 def parentF (w r : Bool) : PartialMachine :=
-  FAR.fromCodes [7,24,11,0,13,20 + (if r then 2 else 0) + (if w then 1 else 0),14,6,24,24,24,24]
+  FAR.fromCodes [7,24,11,0,13,20 + (if w then 2 else 0) + (if r then 1 else 0),14,6,24,24,24,24]
 
 private theorem assigned (w r : Bool) (s : Slot) :
     (parentE w r s) = ((parentF w r (ef.backward s.1,s.2)).map (fun t => t.map (renameMove ef))) := by
