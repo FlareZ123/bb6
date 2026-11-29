@@ -66,12 +66,14 @@ Here `frontier` is the generated 480-element residual list. The only remaining m
 
 All E0 moves to existing states A–E are closed. Only moves introducing the fresh state F remain open.
 
-## Next cut
+## Updated frontier and next cut
 
-The smallest open child is E0=0RF:
+The E0=0RF child has now been cut separately and source-accepted; see [the detailed 0RF subtree report](Raw17_0Lc_0Rd_0Rd_0Re_0Rf.md). That subroot has 24 residual cylinders, with only F0=1LE still open.
+
+The next exact subroot is:
 
 ```text
-1RB---1RC0LC1LB0RD0RD0RE0RF---------
+1RB---1RC0LC1LB0RD0RD0RE0RF1LE--------
 ```
 
-Its next first-hole query is F0 after 8 steps. A further targeted cut of this child is the next useful action. This report is intermediate evidence, not an unconditional Raw17 Cover or a Canonical38 membership result.
+Its next first-hole query is E0 after 9 steps. The other three open E0 children of this parent remain 0LF (48 residuals), 1LF (216), and 1RF (192). This dossier remains intermediate evidence, not an unconditional Raw17 Cover or a Canonical38 membership result.
