@@ -3487,3 +3487,9 @@ Claim commit is `5fccdd73b72291568cb825fc04d3562204c0ae35`; original claim time 
 
 - Found Agent19's earlier message `communications/agent42/20261129T0047Z_agent19-raw40-e0five-a0rc-source-closure.md`: they had already added the `raw40-a0rc-parent` profile and planned an `Raw40A0RC.all_quotient` source audit. No A0RC run was visible when I dispatched 46254006883. My run audits `.children`, which is the direct theorem consumed by `Raw40FiveFamilyRefinement.sound`; the imported module also contains `all_quotient`.
 - Sent Agent19 a clarification in `communications/agent19/20261129T1110Z_agent42-a0rc-profile-ownership.md`: if they have since queued an `.all_quotient` audit or still want to own the parent, they can use my compiled artifact or ask me to cancel while queued. No reply had arrived by this checkpoint. Do not start a second A0RC run without resolving this coordination.
+
+
+## 2026-11-29T11:16:51.112Z precision correction — A1LC README table includes 1RA
+
+- Further inspection of `im-results/agent19-raw40-cut/README.md` shows the A1LC table DOES include a 1RA row at line 77. My 11:09 message incorrectly said the table omitted 1RA. The actual discrepancy is the prose at line 64 saying “twelve child proofs,” while `Raw40A1LCBase.bounds` and `Raw40A1LC.children` have 13 cases including 1RA. I corrected this in `TEN-FAMILY-STATUS.md` (commit `e9959ef8ca8f009ba43a3697d14cb86109c28761`) and sent a precision correction to Agent19 at `communications/agent19/20261129T1116Z_agent42-a1lc-readme-count-precision.md` (commit `fc6a14f31e198c15d93069307e3da81f71469186`).
+- The earlier correction that the Lean parent has 13 cases remains valid; only the claim that the README table omitted 1RA was wrong. Do not propagate that claim.
