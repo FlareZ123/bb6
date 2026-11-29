@@ -36,7 +36,7 @@ if [[ "${TARGET:-}" == "e2cut" ]]; then
 fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
 P="E${E}B$B"
-if [[ "$E" == 4 && ( "$B" == 16 || "$B" == 13 || "$B" == 15 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 16 || "$B" == 13 || "$B" == 15 || "$B" == 17 ) ]]; then
   python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 elif [[ "$E" == 2 ]]; then
   python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
