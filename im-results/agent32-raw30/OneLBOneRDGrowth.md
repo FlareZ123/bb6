@@ -6,7 +6,7 @@ independent of the still-open whole 1LB/1RD Cover. The shared growth
 source is [Raw30OneLBOneRDGrowth.lean](Raw30OneLBOneRDGrowth.lean).
 Its focused source check is run
 [46269998520](https://github.com/FlareZ123/bb6/actions/runs/46269998520);
-kernel acceptance pending.
+initially failed on append association and a too-general rightward sweep frame. Corrected source commit 76cbbe13db508f218dac239ecfc9b7196106ac32; corrected run [46270290594](https://github.com/FlareZ123/bb6/actions/runs/46270290594) is pending.
 
 Use nearest-first, head-inclusive left word L and nearest-first
 right word R, implicit zeroes outside the finite words. O_k=1^k,
@@ -41,13 +41,13 @@ Blank start reaches T_0=A([],v O_5) in 29 moves.
 T_n=A([],v O_(4n+5)). Exact finite macros:
 
 - A([],v11R) -> E(1011,R), cost 5 for v=0, 3 for v=1.
-- E(1L,1R) -> E(10L,R), cost 3.
-- E(1L,[]) -> E(00L,[]), cost 3.
+- E(10L,1R) -> E(100L,R), cost 3.
+- E(10L,[]) -> E(000L,[]), cost 3.
 - E(00L,R) -> E(L,11R), cost 2.
 - E(11,R) -> E(101,R), cost 6.
 - E(01,R) -> A([],v1R), cost 2.
 
-The first macro, 4n+3 copies of the rightward macro and the
+The fixed zero in the two E-right macros is essential, because C must read 0 on the intervening left step. It is preserved at every rightward iteration. The first macro, 4n+3 copies of the rightward macro and the
 terminal right turn give E(Z_(4n+6)11,[]).
 The leftward macro repeated 2n+3 times gives E(11,O_(4n+6)).
 The cost-6 macro gives E(101,O_(4n+6)).
