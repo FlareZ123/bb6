@@ -197,5 +197,16 @@
         "safe": "raw17_0lc_0rb_safe"
       }
     ]
+  },
+  "raw17_0lc_0rd": {
+    "table": "1RB---1RC0LC1LB0RD------------------",
+    "cut": 4,
+    "holes": 7,
+    "query_steps": 5,
+    "query_slot": 6,
+    "depth": 3,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": []
   }
 }
