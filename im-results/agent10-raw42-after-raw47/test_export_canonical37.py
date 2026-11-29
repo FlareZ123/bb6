@@ -161,6 +161,25 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "'theorem Raw39LAComplete : True := True.intro\\n')\n"
             )
 
+            # Exercise the production detached-worktree path against a local
+            # bare origin; the generator itself is deliberately tiny.
+            remote = root / "repo-origin.git"
+            subprocess.run(["git", "init", "--bare", str(remote)], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["git", "init", str(repo)], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["git", "-C", str(repo), "config", "user.name", "Fixture"], check=True)
+            subprocess.run(["git", "-C", str(repo), "config", "user.email", "fixture@example.invalid"], check=True)
+            subprocess.run(["git", "-C", str(repo), "remote", "add", "origin", str(remote)], check=True)
+            subprocess.run(["git", "-C", str(repo), "add", str(generator.relative_to(repo))], check=True)
+            subprocess.run(["git", "-C", str(repo), "commit", "-m", "fixture Raw39 generator"],
+                           check=True, stdout=subprocess.DEVNULL)
+            subprocess.run(["git", "-C", str(repo), "push", "origin", "HEAD"], check=True,
+                           stdout=subprocess.DEVNULL)
+            fixture_raw39_revision = subprocess.check_output(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+            ).strip()
+
             # Tracked theorem root and real generated bridge sources.
             root_source = repo / exporter.ROOT_SOURCE
             root_source.parent.mkdir(parents=True, exist_ok=True)
@@ -187,14 +206,14 @@ class ExportCanonical37Tests(unittest.TestCase):
                         "run_id": "456",
                         "artifact_id": 12345,
                         "artifact_sha256": "c" * 64,
-                        "source_revision": "fixture-revision",
+                        "source_revision": fixture_raw39_revision,
                     }
                 }
             }
             raw39_source_manifest = {
                 "artifact_name": "raw39-0LA-semantic-proof",
                 "workflow": {"run_id": "456"},
-                "proof_source_revision": "fixture-revision",
+                "proof_source_revision": fixture_raw39_revision,
                 "modules": [{
                     "module": "Raw39LAComplete",
                     "source_sha256": raw39_la_source_sha,
