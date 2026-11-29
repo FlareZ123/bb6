@@ -861,6 +861,11 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Test Lean closure helper and root composer syntax
+        run: |
+          set -euo pipefail
+          python tools/test_lean_compile_module_index.py
+          python -m py_compile im-results/agent8-raw54/next/compose_root10.py
       - name: Consume the two certified child Covers and compile the ten-child root interface
         env:
           GH_TOKEN: ${{ github.token }}
