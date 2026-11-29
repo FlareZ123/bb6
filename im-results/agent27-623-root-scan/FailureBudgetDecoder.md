@@ -61,6 +61,25 @@ For every nonzero Cantor integer v (hence v>=2), every even-first-counter prepar
 
 The proof verifies M at p-1,p-2,p-3,p-4,p-6, where p=9v+3, and exhausts every source branch using its matching parity. Thus for k>=1 the 2^k-1 positive Cantor integers below 3^k yield 4*(2^k-1) distinct terminal-free minimum-counter rows below 9*3^k. This elementary count follows from unique ternary expansions and disjoint bands; the count is a paper corollary, while both the characterization and all-v band theorem are kernel-checked locally. Unlike the near-power subfamily this yields exponentially many distinct bands in ternary depth. It is not an all-time root invariant.
 
+## Exact classification of all even safe rows and all maximal-length bands
+
+[FailureBudgetMaximalBands.lean](FailureBudgetMaximalBands.lean) supersedes the sufficient family above. Define SafeRow(q) to mean that **every** prepared state D(a,d) with even a and min(a,d)=q has a successful next high-level transition. Write C(w) for the ternary Cantor integers (digits only 0,2). The following are now exact iff theorems, with no scale or gap cutoff:
+
+    q>0, q even:
+      SafeRow(q) iff exists w>=2, C(w), and (q=3w or q=3w-2).
+
+    q>0:
+      SafeRow(q+j) for every j=0,1,2,3
+        iff exists w>=2, C(w), and q=3w-3.
+
+    No five consecutive positive rows are all safe.
+
+Thus all four-row bands are exactly [3w-3,3w], not just the preceding subfamily w=3v. Both even rows of each band are characterized individually. For each k>=1, precisely 2*(2^k-1) positive even safe rows lie below 3^(k+1), and precisely 2^k-1 whole four-row bands lie there. These counts are elementary paper consequences of the iff theorems and unique ternary expansions, not separate Lean cardinality theorems.
+
+Proof outline: C(w) implies MatchEmpty(3w-1), MatchEmpty(3w), MatchEmpty(3w+1), MatchEmpty(3w+2), and OnlyZero(w-2). The latter follows from the last ternary digit (0 or 2), and gives MatchEmpty(3w-3). These five spectra cover every branch of the four-row band. Conversely for any positive even q, universal safety implies MatchEmpty(q+1) and MatchEmpty(q+2): every matching fatal budget A in those two spectra constructs the explicit terminal state D(q,q+A-1) or D(q+2+A,q), including the diagonal A=0 case. For q=3w or 3w-2, the residue laws turn these two emptiness conditions into a Cantor pair at w, giving necessity. Every q congruent to 1 or 2 mod 6 has the fixed-gap terminal witness D(q+5,q) or D(q+2,q), respectively. Therefore a positive four-row safe run must start at residue 3 mod 6, and its last row alone implies C(w). The next row is residue 1 mod 6 and has a halter. This proves maximal possible length four.
+
+All five exported theorem audits compile locally in the normalized Lean model with only propext, Classical.choice, Quot.sound. Original-source import still awaits a consolidated manual source run; the two earlier incomplete queued dispatches were cancelled before runner allocation. This result is a complete classification of the specified prepared-state rows, not a classification of all odd rows individually or an all-time blank-root safety certificate. For future root-sensitive proofs, the iff theorems also show precisely why a blanket even-minimum row restriction cannot be extended to arbitrary even rows.
+
 ## Verification boundary
 
 Local Lean 4.36.0-rc2 compiled all eight exported axiom checks with only propext, Classical.choice and Quot.sound. The local model used the verbatim flatB recurrence and normalized highLevelNext equations with definitional implementations of the already-proved flatB_eq_drainB and full_bundle interfaces. The repository file directly imports FlatDrainChargeSource instead; its unchanged original Cryptids source closure has not yet been accepted. GitHub DNS was unavailable in the local shell, so the existing manual centered-Y dispatcher is extended with a narrow decoder target. No new standalone workflow and no automatic trigger.

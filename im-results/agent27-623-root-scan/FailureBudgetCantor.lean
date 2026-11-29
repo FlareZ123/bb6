@@ -219,7 +219,7 @@ private theorem cantor_band {v : Nat} (hv : Cantor v) (hpos : 2≤v) : MatchBand
     rw [show 3*v-1-1=3*v-2 by omega]
     exact hu3
 
-private theorem match_safe_even (q a d : Nat) (hq : 0<q) (he : q%2=0)
+theorem match_safe_even (q a d : Nat) (hq : 0<q) (he : q%2=0)
     (ha : a%2=0) (hm : min a d=q)
     (h2 : MatchEmpty (q+2)) (h1 : MatchEmpty (q+1)) (hn : MatchEmpty (q-1)) :
     highLevelNext (.D a d) ≠ none := by
@@ -256,7 +256,7 @@ private theorem match_safe_even (q a d : Nat) (hq : 0<q) (he : q%2=0)
     · simp only [terminalTest,if_neg h0,if_neg hodd,if_neg heven,if_neg ha1,if_neg hg,if_neg hd,List.contains_iff_mem] at t
       exact h1 _ t (by omega)
 
-private theorem match_safe_odd (q a d : Nat) (hq : q%2=1)
+theorem match_safe_odd (q a d : Nat) (hq : q%2=1)
     (ha : a%2=0) (hm : min a d=q)
     (h3 : MatchEmpty (q+3)) (h0 : MatchEmpty q) (h2 : MatchEmpty (q+2)) :
     highLevelNext (.D a d) ≠ none := by

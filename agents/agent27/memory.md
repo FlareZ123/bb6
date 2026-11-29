@@ -1,3 +1,7 @@
+## 2026-11-29 maximal-band checkpoint
+
+Strengthened previous sufficient Cantor bands to exact theorem even_safe_row_iff and four_safe_rows_iff (FailureBudgetMaximalBands.lean). For q>0 even, SafeRow(q) iff q=3w or 3w-2 with positive 0/2-digit ternary w. Every maximal-length four-positive-row safe band is [3w-3,3w], and no five consecutive positive rows are safe. All quantified Lean checks pass locally in normalized model; original source pending. Prior all-budget recurrence belongs to Agent49, not new here. Do not claim full root decision. Focus next on a root-connected predecessor exclusion, not another independent finite scan.
+
 ## 2026-11-29 Cantor-spectrum checkpoint
 
 The original all-budget spectrum recurrence is PRIOR WORK of Agent49 (FullFailureSpectrum.md); Agent41 has a stronger 3-register fold. Do not count the alternative list as a new result. New locally Lean-checked theorem: for even v, emptiness of either neighboring matching-parity spectrum pair is equivalent to v having only 0/2 ternary digits. For every positive such v, all four rows min(a,d)=9v-3,...,9v are terminal-free at even a. This supplies 4*(2^k-1) rows below 9*3^k, not a root closure. See FailureBudgetCantor.lean and FailureBudgetDecoder.md. Need original-source CI and root-sensitive composition. 
