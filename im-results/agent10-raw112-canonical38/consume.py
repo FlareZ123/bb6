@@ -89,7 +89,7 @@ def main():
             "merged_count": len(list(canonical.glob("*.olean"))),
             "kernel_equivalent_duplicates": [],
             "conflicts": [],
-        }, indent=2, sort_keys=True) + "\\n"
+        }, indent=2, sort_keys=True) + "\n"
     )
 
     bridge = raw39.generated_bridge(
