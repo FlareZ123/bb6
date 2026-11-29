@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Compose the certified 0LB and 1RB child Covers into the Raw54 ten-child root interface."""
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+
+HERE = Path(__file__).resolve().parent
+D = HERE.parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(REPO / "tools"))
+from compose_onerd_choice import download, merge, lc
+
+THEOREM = "BB6.Agent8Raw54.root_eight_complete_of_ten_at"
+PARENT = "1RB---_1RC---_0RD---_1LD0LE_------_------"
+
+def main():
+    work = Path(sys.argv[1]).resolve()
+    runs = json.loads(sys.argv[2])
+    assert set(runs) == {"0LB", "1RB"}, runs
+    work.mkdir(parents=True, exist_ok=False)
+    inputs = work / "inputs"
+    provenance = []
+
+    specifications = [
+        (int(runs["0LB"]), "raw54-zerolb-choice-closed", "Raw54LBChoiceRootClosed",
+         "lb-assemble", "BB6.Agent8Raw54.LBChoiceRootClosed.cover", 2000000),
+        (int(runs["1RB"]), "raw54-onerb-choice-closed", "Raw54RBChoiceBranch_Closed",
+         "rb-root", "BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_Closed.cover", 100000),
+    ]
+
+    def receipts():
+        for run, label, module, job, expected_theorem, bound in specifications:
+            dst = inputs / label
+            meta, art = download(run, label, dst, job)
+            manifests = []
+            for path in dst.rglob("manifest.json"):
+                manifest = json.loads(path.read_text())
+                if any(e["module"] == module for e in manifest.get("modules", [])):
+                    manifests.append((path, manifest))
+            assert len(manifests) == 1, (label, module, len(manifests))
+            manifest = manifests[0][1]
+            assert manifest["claim"]["theorem"] == expected_theorem, (label, manifest["claim"])
+            assert manifest["claim"]["weighted_bound"] == bound, (label, manifest["claim"])
+            provenance.append({
+                "run": run,
+                "artifact": art["id"],
+                "digest": art.get("digest"),
+                "head_sha": meta["head_sha"],
+                "theorem": expected_theorem,
+                "weighted_bound": bound,
+            })
+            yield label, dst, meta, module
+
+    merged = work / "compiled"
+    union = merge(receipts(), merged)
+    shutil.rmtree(inputs)
+    receipt_path = work / "accepted-inputs.json"
+    receipt_path.write_text(json.dumps(provenance, indent=2) + "\n")
+
+    root_source = D / "Raw54RootTenClosed.lean"
+    shutil.copy2(root_source, merged / root_source.name)
+    for src in merged.rglob("*.lean"):
+        lc.OVERRIDES[".".join(src.relative_to(merged).with_suffix("").parts)] = str(src)
+
+    manifest_path = merged / "manifest.json"
+    lc.compile_closure(
+        roots=[merged / root_source.name],
+        workdir=merged,
+        jobs=1,
+        lean="lean",
+        extra_source_roots=[merged],
+        manifest_path=manifest_path,
+        manifest_only=True,
+        artifact_dir=merged,
+        label="Raw54 root with E1=0LB and E1=1RB child Covers",
+        provenance_inputs=[Path(__file__), receipt_path, root_source],
+        theorem=THEOREM,
+        parent_table=PARENT,
+        weighted_bound=2000000,
+        artifact_name="raw54-root-ten-closed",
+    )
+    final = json.loads(manifest_path.read_text())
+    final["source_revisions"] = sorted(set(final["source_revisions"]) | set(union["source_revisions"]))
+    manifest_path.write_text(json.dumps(final, indent=2, sort_keys=True) + "\n")
+    print("ACCEPTED Raw54 root with two child Covers; ten residual children remain.", flush=True)
+
+if __name__ == "__main__":
+    main()
