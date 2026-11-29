@@ -348,3 +348,6 @@ Corrected symbolic computation:
 - k=2047+4096n (even-j half of k=2047+2048j): 29 affine nodes, 17 Bad leaves, 27 non-Bad Safe nodes, no open leaves, max depth15, max parameter period16.
 - Other 29 roster residues and k=4095+4096n are not closed by fixed-fuel32; this is not evidence of infinite paths. Need a parameter-dependent depth or 2-adic induction.
 - Corrected Node workflow and Lean compile are pending; retrieve run IDs/status and validate before claiming CI success.
+
+
+Corrected CI update (15:04Z): Node workflow run 46275786116 completed successfully on the corrected t=k+1 code. It asserts the two exact family summaries (24/13/22/depth14/period16 and 29/17/27/depth15/period16), zero open leaves in both, and 30 other subfamilies not closed within fuel32. This supersedes the pending status above. Do not cite the earlier wrong-parameter runs.
