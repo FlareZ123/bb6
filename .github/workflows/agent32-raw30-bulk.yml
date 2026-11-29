@@ -150,7 +150,7 @@ jobs:
           p = Path("run_extended.sh")
           s = p.read_text()
           old = 'python3 build_dag.py proof "${JOBS:-2}"'
-          new = ('python3 build_dag_shard.py proof "${JOBS:-2}" "$SHARD_INDEX" "$SHARD_COUNT" "$SHARD_TARGET"\\n'
+          new = ('python3 build_dag_shard.py proof "${JOBS:-2}" "$SHARD_INDEX" "$SHARD_COUNT" "$SHARD_TARGET"\n'
                  'if [[ "${SHARD_ONLY:-0}" == "1" ]]; then echo "Shard complete; root compilation deferred"; exit 0; fi')
           if s.count(old) != 1:
               raise SystemExit(f"expected one build_dag invocation in run_extended.sh, got {s.count(old)}")
@@ -176,7 +176,7 @@ jobs:
           p = Path("run_extended.sh")
           s = p.read_text()
           old = 'python3 build_dag.py proof "${JOBS:-2}"'
-          new = ('python3 merge_dag_shards.py proof "$SHARD_ARTIFACT_IDS" "$SHARD_ARTIFACT_DIGESTS"\\n'
+          new = ('python3 merge_dag_shards.py proof "$SHARD_ARTIFACT_IDS" "$SHARD_ARTIFACT_DIGESTS"\n'
                  'python3 build_dag.py proof "${JOBS:-2}"')
           if s.count(old) != 1:
               raise SystemExit(f"expected one build_dag invocation in run_extended.sh, got {s.count(old)}")
