@@ -175,6 +175,14 @@ def leftD (n : Nat) : List Bool :=
 
 def D (n : Nat) : O := ⟨3, leftD n, o :: gapWord (E n)⟩
 
+/-- Common B0 boundary after the recursive carry routine. -/
+def leftC (n : Nat) : List Bool :=
+  List.replicate 4 o ++
+    (List.replicate (n-1) ([z,o,o,o] : List Bool)).flatten ++ [o]
+
+def C (n : Nat) : O :=
+  ⟨1, leftC n, z :: gapWord ([4] ++ addFirst 4 (E (n+1)))⟩
+
 def piCostA (n : Nat) : Nat := 14*n+43+RA n
 def piCostB (n : Nat) : Nat := 16*n+45+RB n
 def qpCostA (n : Nat) : Nat := 14*n+48
@@ -227,6 +235,22 @@ theorem d3iA : runO .va 76 (D 3) = some (I 3) := by rfl
 theorem d1iB : runO .vb 52 (D 1) = some (I 1) := by rfl
 theorem d2iB : runO .vb 46 (D 2) = some (I 2) := by rfl
 theorem d3iB : runO .vb 78 (D 3) = some (I 3) := by rfl
+
+/-- The counter/carry subroutine ends at the common C(n) boundary; the
+    following 10-step unwind is independent of the table variant. -/
+theorem d1cA : runO .va 40 (D 1) = some (C 1) := by rfl
+theorem d2cA : runO .va 26 (D 2) = some (C 2) := by rfl
+theorem d3cA : runO .va 46 (D 3) = some (C 3) := by rfl
+theorem d1cB : runO .vb 42 (D 1) = some (C 1) := by rfl
+theorem d2cB : runO .vb 26 (D 2) = some (C 2) := by rfl
+theorem d3cB : runO .vb 48 (D 3) = some (C 3) := by rfl
+
+theorem c1iA : runO .va 10 (C 1) = some (I 1) := by rfl
+theorem c2iA : runO .va 20 (C 2) = some (I 2) := by rfl
+theorem c3iA : runO .va 30 (C 3) = some (I 3) := by rfl
+theorem c1iB : runO .vb 10 (C 1) = some (I 1) := by rfl
+theorem c2iB : runO .vb 20 (C 2) = some (I 2) := by rfl
+theorem c3iB : runO .vb 30 (C 3) = some (I 3) := by rfl
 
 #print axioms seedA
 #print axioms seedB
