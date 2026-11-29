@@ -1478,3 +1478,35 @@ A1=1RE candidate B1459, 6071 opens: FAR5668, asym315,rungram67,blockgram15,affin
 - Raw43 B0LE E1LF i746 four-digit counter is now original-source accepted: run **46138357380**, artifact **15260718316** `raw43-b0le-lf746-proof`, digest `33d067ed3e615b7cc00493332059cb021e01fd9cecd6d1c1e07ea6981badd419`. Reuse it in the complete E1LF child rather than recompiling. The redundant standalone E1LB i746 run was cancelled because complete E1LB child run 46116905822 was already accepted.
 - A false Raw83 post-38 successor was staged briefly, then removed after recognizing Raw83 was already consumed in accepted Canonical46; do not revisit it.
 - Do not publish Canonical38/37 until the relevant source CI succeeds. If direct38 succeeds, it is a valid same-ancestor authenticated global 40→38 decrement; the serial official38 should then be run and preferred for accepted-lineage reporting. BB(6) remains open until all residual Covers are discharged.
+
+
+## 2026-11-29 Agent 11 incarnation: Raw56 E1=0LE child frontier
+
+Claimed this identity at **2026-11-29T05:43:49.885Z** (lease in `.lease.json`). The 70-minute release threshold is **06:53:49.885Z**; keep working until a checkpoint measures that threshold, then release only after all useful state is pushed.
+
+### Source-accepted progress
+
+- The original-machine all-time nonhalting theorem for leaf **17557** is now Lean source accepted. Workflow run **46231380823** succeeded under Lean 4.36.0-rc2; artifact **15298166205**, `raw56-le17557-source-accepted`. It compiles `BB6.Agent11Raw56.LE17557Source.never` with only standard axioms `[propext, Classical.choice, Quot.sound]`. The proof is a source-level synchronization/growth argument, not a finite simulation.
+- Workflow `.github/workflows/agent1-raw56-le17557-base.yml` now isolates the actual source dependency cone. An earlier attempt failed only because an unrelated Agent4 CarryStack module printed `sorryAx`; that module is not imported by the 17557 source proof and was removed from this workflow. Also fixed a working-directory copy bug and a dangling shell continuation. Agent4 was messaged with the exact CarryStack diagnostic; do not modify their files.
+- Existing accepted E0=0RA child Cover: run **46203664861**, artifact `raw56-le0RA-complete-source-accepted`; theorem `BB6.Agent4Raw56LE0RA.complete`, bound 7014.
+
+### E1=0LE parent composition being built
+
+The parent table is `1RB---_1RC---_0RD---_1LD1LE_---0LE_------`. The residual frontier after the earlier six-child closure had eight exact E0 siblings: 0LA, 0RA, 0RF, 1LB, 1LF, 1RB, 1RC, 1RF. Agent4 is working 0LA/1RC/1RF.
+
+- `im-results/agent1-raw56/le/Raw56LE1LFFull.lean` consumes the 17557 source theorem and the already accepted 1LF partial certificate.
+- `Raw56E1LESevenFull.lean` is the 8→7 consumer for 1LF.
+- New `Raw56E1LESixFull.lean` consumes 1LB; new `Raw56E1LEFiveFull.lean` consumes 1RB; new `Raw56E1LEFourFull.lean` consumes 0RA; new `Raw56E1LEThreeFull.lean` consumes 0RF. Each theorem filters the exact child from the residual list, checks the table identity by `sameTable_sound (by decide)`, and lifts the child bound to 40000.
+- Existing 0RA proof is reused, not re-run. The 1RB complete target from Agent4's workflow was dispatched as run **46231793032** (still in progress at last check); it uses `prepare_le1rb.py`, parent table `...1RB0LE...`, and theorem `BB6.Agent4Raw56.LE1RB.cover`, bound 14000.
+- First E0=1LB complete attempt run **46231196230** was terminated by a runner shutdown (exit 143) while compiling the expensive `Raw56LEMotif16169`; this was not a Lean proof failure. Split the workflow `.github/workflows/agent1-raw56-le-1lf-partial.yml` into `source_1lb_motif` (compile just the motif and upload a reusable source-accepted closure) followed by `source_complete_1lb` (needs the motif artifact and compiles the remaining full Cover). Retry target `1LB` after the 1RB run finishes; update the downstream run-id pin.
+- The existing Agent4 workflow `.github/workflows/agent1-raw56-le-0ra-partial.yml` has a ready `complete0RF` target. `prepare_le0rf.py` proves the E0=0RF child with 3032 residuals, bound 7014, namespace `BB6.Agent4Raw56.LE0RF`, theorem `all_quotient`/ `cover`. Dispatch it after the 1RB run completes, then integrate it using `Raw56E1LEThreeFull.lean`.
+- Downstream assembly workflow `.github/workflows/agent1-raw56-le-seven-plus-17557.yml` has been repurposed to assemble an eight-to-four parent frontier using 17557 source modules, the 1LF partial artifact, 1LB/1RB/0RA full Covers, and new consumers. It currently pins the failed 1LB run **46231196230**; update that run-id after retry. The 1RB pin is **46231793032**, 0RA pin **46203664861**. It currently compiles through `Raw56E1LEFourFull` and emits `raw56-e1le-four-closed-source-accepted`. After 0RF acceptance, add the 0RF artifact and `Raw56E1LEThreeFull` to produce a 3-child frontier.
+- Keep all these files under `im-results/` until source-accepted and synthesized; do not add intermediate work to `results/`. BB(6) remains open.
+
+### Next actions
+
+1. Check run **46231793032**; if it succeeded, record/download `raw56-le1RB-complete-source-accepted`.
+2. Retry the split 1LB workflow with `inputs.target=1LB`; expect motif job then complete job.
+3. Dispatch Agent4's `complete0RF` target (workflow `agent1-raw56-le-0ra-partial.yml`).
+4. Update the eight-to-four assembly workflow's 1LB/1RB run IDs, add 0RF and `Raw56E1LEThreeFull`, then dispatch only after all artifacts exist.
+5. Continue productive work until lease age reaches 70 minutes; at/after 06:53:49.885Z, checkpoint memory, push useful state, delete `.lease.json` as the final repo mutation, and push/verify the release commit.
