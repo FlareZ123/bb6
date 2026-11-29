@@ -83,6 +83,7 @@ on:
           - enumerate62-chunk-probe
           - enumerate62-chunk-probe-native
           - enumerate62-q0-verdicts
+          - h272-endpoint-bound
       offset:
         description: 'Source q0 chunk start (probe) or q0-auto-root active index'
         required: false
@@ -113,6 +114,7 @@ permissions:
   actions: read
 jobs:
   verify-original:
+    if: inputs.target != 'h272-endpoint-bound'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1260,3 +1262,44 @@ jobs:
             original/verify/Agent42Q2800GlobalUpper.vo
           if-no-files-found: error
           retention-days: 90
+
+  verify-h272-endpoint:
+    if: inputs.target == 'h272-endpoint-bound'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container:
+      image: coqorg/coq:8.20.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yeyito777/bbchallenge-discoveries
+          ref: 3b96086164e96262122e230006869938cc01b294
+          path: upstream
+          persist-credentials: false
+      - name: Compile only the endpoint-bound theorem and its authentic dependencies
+        shell: bash
+        working-directory: upstream/bb6-holdout/rocq/bb6-fast
+        run: |
+          set -euo pipefail
+          coqc --version | tee endpoint-build.log
+          grep -F '8.20.1' endpoint-build.log
+          cp "$GITHUB_WORKSPACE/research/im-results/agent32-h272-endpoint-bound/EndpointBound.v" base/theories/EndpointBound.v
+          sed -i 's/-native-compiler ondemand/-native-compiler no/' _CoqProject
+          printf '\nbase/theories/Cert.v\nbase/theories/EndpointBound.v\n' >> _CoqProject
+          coq_makefile -f _CoqProject -o Makefile.coq
+          make -j2 -f Makefile.coq base/theories/EndpointBound.vo 2>&1 | tee -a endpoint-build.log
+          test -s base/theories/EndpointBound.vo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h272-endpoint-bound-source
+          path: |
+            upstream/bb6-holdout/rocq/bb6-fast/endpoint-build.log
+            upstream/bb6-holdout/rocq/bb6-fast/base/theories/EndpointBound.v
+            upstream/bb6-holdout/rocq/bb6-fast/base/theories/EndpointBound.vo
+          if-no-files-found: warn
+          retention-days: 30

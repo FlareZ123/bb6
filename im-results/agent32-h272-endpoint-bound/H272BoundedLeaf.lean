@@ -6,6 +6,7 @@ No exact-count replay or extraction of a numerical halting witness is needed. -/
 namespace BB6.Agent32H272Endpoint
 open BB6Coverage BB6.Agent30H272
 open BB6.Agent13BlankDelay BB6.Agent47WeightedHalt
+open BB6.Agent8TNFPath BB6.Agent19HardRoot
 
 theorem cover_of_bounded_halt
     (h : ∃ k, HaltsAfter h272 k ∧ k + 2 ≤ 2^270)
