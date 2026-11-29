@@ -1026,6 +1026,7 @@ jobs:
             --root im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean \
             --source-root "$generated" \
             --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
             --selected-producer-report "$work/evidence/raw47-kernel-replay-report.json" \
             --output "$work/canonical37-source-inventory.json" \
             | tee "$work/canonical37-source-inventory.log"
@@ -1033,6 +1034,7 @@ jobs:
             "$work/evidence/raw47-kernel-replay-report.json" "$generated" \
             --source-root "$generated" \
             --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
             --workdir "$work/canonical37-manifest-work" \
             --manifest-only --allow-missing-objects \
             --artifact-dir "$canonical" \
