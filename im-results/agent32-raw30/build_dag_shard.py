@@ -140,7 +140,7 @@ def main() -> int:
         return 0
 
     env = os.environ.copy()
-    env.setdefault("LEAN_PATH", ".:..:../deps")
+    env["LEAN_PATH"] = ".:..:../deps"
     done = {m for m in selected if Path(m + ".olean").is_file()}
     pending = selected - done
     print(f"SHARD_RESUME existing={len(done)} pending={len(pending)}", flush=True)
