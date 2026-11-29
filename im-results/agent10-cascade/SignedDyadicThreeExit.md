@@ -83,4 +83,22 @@ All the size inequalities used above follow from 2^J>2^50(J+2)^27 for J≥512. T
 
 [signed_dyadic_three_exit.py](signed_dyadic_three_exit.py) checks exact reset equations, the representations and both fatal predicates on every synthetic even-entry delta in levels 512..1024, and separately constructs rare first-resonance cases. On the local run the broad range had 395,010 first exits, 394,754 second and 394,669 third (all ordinary; no fatal match). Targeted first-resonance cases included J=3273,29516,88564,797151; they exercised the negative residual and its ordinary third-exit continuation. These are finite synthetic checks, not a root reachability argument.
 
-The signed restart allows a new precision budget to begin at a later resonance, rather than necessarily consuming the initial even-entry budget. The arbitrary-length theorem of Agent 7 covers the positive accumulated representation until its initial precision is exhausted. The next useful theorem is a signed accumulated-budget variant that starts at (2) and retains the exact cancellation obstruction; a secondary T=0 resonance or a genuinely long nonresonant streak still requires new mathematics. Neither the original-source 50,000 cutoff nor the global Canonical37 boundary changes.
+## 5. Arbitrary-length signed precision budget (kernel checked)
+
+[SignedOddBudget.lean](SignedOddBudget.lean) generalizes the positive budget to signed integer remainders. For any exact consecutive odd chain with total consumed dyadic exponent H=Σ(m+t+2) and mixed weight W=∏2^(m+2)3^t, a starting representation x₀=2^a C+b with 3|C,b propagates as
+
+    2^H x=2^a C'+B,   3|C',B,   |B|≤WU,   2^H≤W,
+
+where U≥max(|b|,6v) and v=2L+5 bounds all intermediate level offsets. This uses the absolute-value contraction, so it does not need positive remainders, exclude exact cancellations, or assume H<a. The theorems chain_decompose, chain_residue, budget_no_direct and budget_no_even compile in Lean 4.36.0-rc2, standard axioms only. In both fatal forms they prove the necessary bound
+
+    2^a ≤ W(U+v)(v+1)
+
+provided the starting exponent is no larger than the corresponding final fatal power. This applies even if the first representation was obtained by a primary resonance, with a negative remainder.
+
+In particular, after (2) put q=|c|≥1. With t=v₂(q), a=k+3−t, |b|≤3q² and 2^t≤q, every later fatal tail reached via an arbitrary consecutive odd chain must satisfy
+
+    2^(k+3) ≤ q·W·(max(3q²,6v)+v)(v+1).
+
+Since q<2(C+1), this renews the precision bound at level k independently of the consumed budget before the resonance. This corollary is a paper application of the checked generic budget; a complete original-source adapter remains to be compiled.
+
+A secondary T=0 resonance or a genuinely long nonresonant streak still requires new mathematics. Neither the original-source 50,000 cutoff nor the global Canonical37 boundary changes.
