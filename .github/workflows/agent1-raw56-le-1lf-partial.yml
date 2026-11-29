@@ -1,4 +1,4 @@
-name: Agent1 Raw56 E0 sibling source certification (1LF partial / 1LB full)
+name: Agent1 Raw56 E0 sibling source certification (1LF partial / 1LB full / 1RC partial)
 
 on:
   workflow_dispatch:
@@ -11,6 +11,7 @@ on:
         options:
           - '1LF'
           - '1LB'
+          - '1RC'
 
 permissions:
   contents: read
@@ -18,7 +19,7 @@ permissions:
 
 jobs:
   source_partial:
-    if: ${{ github.event.inputs.target != '1LB' }}
+    if: ${{ github.event.inputs.target == '1LF' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -169,3 +170,80 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+
+  source_partial_1rc:
+    if: ${{ github.event.inputs.target == '1RC' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-root-frontier-source-accepted
+          path: /tmp/raw56-le1rc-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '45912699461'
+      - name: Reconstruct pinned canonical partition and exact residual tables
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          python im-results/agent1-raw56/le/prepare_le1rc_partial.py /tmp/raw56-le1rc | tee /tmp/raw56-le1rc-prepare.log
+      - name: Verify conditional frontier with original Lean kernel
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/raw56-le1rc-closure --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le1rc-base/a1-raw56-root-consumer/manifest.json \
+            --precompiled-dir /tmp/raw56-le1rc-base/a1-raw56-root-consumer \
+            --source-root /tmp/raw56-le1rc/1RCgen \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
+            --manifest /tmp/raw56-le1rc-closure/manifest.json \
+            --label raw56-le1rc-partial-radix \
+            --weighted-bound 40000 \
+            --theorem BB6.Agent11Raw56.LE1RCPartial.sound \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_1RC0LE_------' \
+            --artifact-name raw56-le1RC-partial-source-accepted \
+            --provenance-input im-results/agent1-raw56/le/prepare_le1rc_partial.py \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
+            --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
+            --provenance-input im-results/agent11-raw56-radix/emit_radix.py \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE22936.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE1RCTransfer.lean \
+            --provenance-input im-results/agent1-raw56/le/motif_quotient.py \
+            --provenance-input im-results/agent1-raw56/le/le_replay.cjs \
+            --provenance-input im-results/agent7-raw49/cut.cpp \
+            --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
+            --provenance-input im-results/agent32-raw59/emit_rungram.py \
+            /tmp/raw56-le1rc/1RCgen/Raw56LE1RCPartialFrontier.lean 2>&1 | tee /tmp/raw56-le1rc-compile.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rc-compile.log \
+            --require BB6.Agent11Raw56.LE22936.never \
+            --require BB6.Agent11Raw56.LE22926.never \
+            --require BB6.Agent11Raw56.LE1RCPartial.sound \
+            --require BB6.Agent11Raw56.LE1RCPartial.residual_count
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rc-compile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le1RC-partial-progress
+          path: |
+            /tmp/raw56-le1rc-prepare.log
+            /tmp/raw56-le1rc-compile.log
+            /tmp/raw56-le1rc-closure/manifest.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1RC-partial-source-accepted
+          path: /tmp/raw56-le1rc-closure/**
+          if-no-files-found: error
+          retention-days: 30
