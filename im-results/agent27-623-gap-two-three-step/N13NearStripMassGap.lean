@@ -697,7 +697,6 @@ theorem target_halt_implies_far_n15_or_deeper
 #print axioms n13_far_ratio_root_excluded
 #print axioms no_n13_thin_strip_root
 #print axioms target_halt_implies_far_n14_or_deeper
-#print axioms target_halt_implies_far_n14_n15_or_deeper
 #print axioms root_run_60
 #print axioms root_run_61
 #print axioms root_run_62
