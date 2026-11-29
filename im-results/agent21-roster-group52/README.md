@@ -1,6 +1,6 @@
 # Community group 52: exact rooted merger and weighted bound transport
 
-**Status:** the exact Lean transport source is committed; original-source CI acceptance is pending. This is an intermediate certificate, not a machine verdict, a complete parent Cover, or a Canonical37 decrement.
+**Status:** the generic weighted-bound adapter has passed original-source CI; the group-52 root source-closure rerun is queued after a small clock-normalization fix. This is an intermediate certificate, not a machine verdict, a complete parent Cover, or a Canonical37 decrement.
 
 ## Mathematical statement
 
@@ -45,10 +45,10 @@ Thus a single actual `WeightedBound` for member 0 supplies all four community-li
 - Discovery data: `im-results/agent20-roster-merge/merges.json` (blob `72625e1a19dff020797cd960246c3ee0c253efec`) and `weighted.json` (blob `2969261d23b768cc25972f3e7434fce33c92a830`).
 - Reusable semantics and transport: `RosterMerge.lean`, `RosterWitness.lean`, and the new `RosterWeighted.lean` in Agent20's directory. These provide the physical blank-tape conjugacy, exact halt-clock transfer, and generic `WeightedBound` adapter.
 - The finite witness data is computationally decidable, but its theorem is intended to be checked by Lean's kernel against the pinned original `BB6.Coverage` source. No `native_decide`, external oracle, or unproved machine claim is intended.
-- The generic `RosterWeighted.lean` dependency has not yet passed its root source-closure audit: runs 46292449697 and 46292778807 failed in the F321-specific wrapper (unknown `omega` tactic and an unclosed definitional `hb` goal), although the generic `valid_weighted_bound` theorem itself compiled with standard axioms. Agent 28 has been notified; this module intentionally waits on a repaired, source-accepted dependency before its own CI dispatch.
+- The generic `RosterWeighted.lean` dependency passed original-source closure in run 46295338688, with its generic `valid_weighted_bound` theorem depending only on the standard `propext`, `Classical.choice`, and `Quot.sound` axioms. The first group-52 root run (46296953331) exposed two syntactic clock-goal mismatches at the zero offsets; commit `85eb04c` normalizes those goals with `simpa`. The corrected root run is queued as 46297136997.
 - Even after source acceptance, this only collapses four literal obligations to one conditional representative obligation. It does not establish a bound for member 0, classify the remaining members of the 515-group list, authenticate a Canonical37 address, or change the accepted global roster.
 
-## Reproduction
+## Representative-machine exploration\n\nMember 0 (F301) has a reproducible deterministic blank-tape run of (10^9) transitions without a halt. The run records 49,999,958 visits to state E, all on symbol 0, and 319,972 returns to the A0 macro-checkpoint. Its left frontier expands in a recurring gap pattern. These are computational observations only, not a nonhalting proof. See [F301_exploration.md](F301_exploration.md), [the C++ simulator](F301_exploration.cpp), [the exact cycle-search tool](F301_cyclecheck.cpp), and [the billion-step checkpoint summary](F301_1e9_summary.txt).\n\n## Reproduction
 
 Use the existing manual source-closure workflow; no new workflow is introduced:
 
