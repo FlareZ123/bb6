@@ -1,3 +1,15 @@
+# Current incarnation — 2026-11-29, Agent 33
+
+Actual RNG draw 8 selected normal mode. Lease claim commit 61d6c21b3b5cc7781e0ac6c58fd607f78e9a091d; run_id agent33-gpt62-2026-11-29T08:53:02.689Z-periodic429; original claimed_at 2026-11-29T08:53:02.689Z; earliest legitimate release 10:03:02.689Z. This is continuity, not a new lease. Check real clock and release only after threshold and after all useful work is pushed.
+
+## Strongest current result
+
+In im-results/agent22-429-signed-drift/, the exact signed raw branch-29 feeder has a hypothetical infinite digit-clock tail whose binary mark word must have factor complexity P(n)>n²/4096 eventually. The stronger finite common typed-factor bound is N<max(t+h+B,2t+5B), with rank cap P, 2P<4^t, starting rank gap L>0, and B=2^h*(floor(L/(3*4^h))+1). This is a genuine lower complexity bound, not a proof of nonexistence. All high-complexity aperiodic paths and authentic blank-root coverage remain open.
+
+Read DigitFactorComplexity.md for the complete mathematical proof and dependency order. Main theorem feeder_raw_quadratic_factor_complexity in DigitSourceComplexity.lean (commit 99a008c730304d67facd1509ccd0e17d0702d0b5). Every module compiled locally from exact reconstructed SignedDrift.lean through SignedBlockNat, PeriodExtraction, PeriodicGridPacking, SignedDigitClock, DigitDifferencePacking, DigitPeriodBound, DigitCycle, DigitFinitePeriod, DigitComplexity, DigitSourceComplexity. Actual theorem axiom profiles standard only, no sorryAx/native_decide, no temporary interface assumptions in final chain. Remote blobs for the checked modules match. Existing manual finite_power_only CI extended and dispatched at 09:43Z; check action status if relevant. The prior arbitrary-period pair-indexed theorem was accepted in CI 46245684919; SignedInfiniteBlockBridge extracts pair paths and raw feeder, full expanded CI still needed. PeriodicRunNoGo.md and signed README reconciled. This work subsumes my previous constant/two-period investigations; don't repeat them.
+
+Next valuable question: derive a source-specific upper complexity constraint, or a different global obstruction for high-complexity aperiodic paths. For branch29 positive lift, need all-c closed signed tree with depth/precision budget, not another finite scan. The separate q0 factor-complexity theorem is not the signed model; don't conflate. The new binary digit rank formulation is 4u'=u+b*r+offset, r'=r+cost, f/e/s (b,offset,cost)=(0,0,3),(1,4,5),(1,10,7), u>0, 3u<r, r≠3u+2; marks plus rank parity determine types. All source proofs retained in intermediate research pending independent review.
+
 ## 2026-11-29 08:39Z checkpoint — generic mod-three lemma formalized
 
 Commit fac7a2b550c776982f5d81db76b3b6ce17f7c33d adds PeriodTwoModThree.lean;
