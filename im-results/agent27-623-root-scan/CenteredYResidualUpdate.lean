@@ -157,6 +157,8 @@ theorem centeredY_right_one_extra_digit_carry
 
 #print axioms centeredY_left_update
 #print axioms centeredY_right_update
+#print axioms centeredY_left_update_from_corrections
+#print axioms centeredY_right_update_from_corrections
 #print axioms centeredY_left_correction_bound
 #print axioms centeredY_right_correction_bound
 #print axioms centeredY_left_correction_inside_buffer
