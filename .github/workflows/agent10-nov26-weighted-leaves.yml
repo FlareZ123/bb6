@@ -203,7 +203,7 @@ jobs:
                 # leading 3-bank and deplete it to the next BL boundary.
                 python im-results/agent10-nov26-cryptids/generate_raw140_bmarker_counter_entry.py > im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean
                 python tools/lean_compile_closure.py --workdir /tmp/raw140-bmarker-cover --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean 2>&1 | tee /tmp/nov26-axioms/Raw140BMarkerCounterEntry.log
-                for t in raw_6421_frame raw_64464_frame raw_6446221_frame frontier6421_to_frame frontier6405_to_frame frontier64464_to_frame frontier6446221_to_frame raw_6421 raw_64464 raw_6446221 frontier6421_to_depleted frontier6405_to_depleted frontier64464_to_depleted frontier6446221_to_depleted; do
+                for t in frontier6421_to_bGeneral frontier6405_to_bGeneral frontier64464_to_bGeneral frontier6446221_to_bGeneral raw_6421_frame raw_64464_frame raw_6446221_frame frontier6421_to_frame frontier6405_to_frame frontier64464_to_frame frontier6446221_to_frame raw_6421 raw_64464 raw_6446221 frontier6421_to_depleted frontier6405_to_depleted frontier64464_to_depleted frontier6446221_to_depleted; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCounterEntry.log "Raw140BMarkerCounterEntry.$t"
                 done
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerCounterEntry.lean /tmp/nov26-axioms/
