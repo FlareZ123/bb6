@@ -9,8 +9,8 @@ open BB6Coverage
 inductive V | va | vb
 
 def p : V → PartialMachine
-  | .va => FAR.fromCodes [7,0,11,16,13,21,14,16,3,0,24,3]
-  | .vb => FAR.fromCodes [7,0,11,16,13,23,14,16,3,0,24,4]
+  | .va => FAR.fromCodes [7,0,11,17,13,21,14,16,3,0,24,3]
+  | .vb => FAR.fromCodes [7,0,11,17,13,23,14,16,3,0,24,4]
 
 structure O where
   q : Fin 6
