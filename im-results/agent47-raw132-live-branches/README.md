@@ -1,6 +1,6 @@
 # H081 literal 2: whole-run dynamics and one-hole Cover target
 
-**Status: intermediate research.** [Whole-run reduction](WHOLE_RUN.md) gives exact run-length transitions, locally checked Lean lemmas and a 2,534,065,761,683-step finite trajectory. An inductive safety proof, original-source acceptance and global Cover remain open.
+**Status: intermediate research.** [Whole-run reduction](WHOLE_RUN.md) gives exact run-length transitions, locally checked Lean lemmas and a 2,534,065,761,683-step finite trajectory. The locally checked **H081Conditional.never_of_avoid201** theorem reduces nonhalting of all 25 compatible completions to exclusion of the exact left prefix (2,0,1) at reset phases. Exclusion, original-source acceptance and global Cover remain open.
 
 ## Exact target and routing
 
@@ -78,7 +78,7 @@ A head-centred finite-window abstraction was also explored through radius 11. It
 
 ## Current research boundary and next work
 
-1. Continue from the [whole-run reduction](WHOLE_RUN.md), especially the composition of reset with the five-step transfer over consecutive digit-1 pairs. Seek a safety invariant on the sparse left-digit defects; no finite simulation or failed abstraction establishes nonhalting.
+1. Continue from the [whole-run reduction](WHOLE_RUN.md), especially the composition of reset with the five-step transfer over consecutive digit-1 pairs. Use the formally reduced goal in H081Small.lean / H081Conditional.lean: exclude the reset prefix (2,0,1) under SmallInvariant, by a closed auxiliary invariant. The four-gap fallback is also formalized. No finite simulation or failed abstraction establishes nonhalting.
 2. A targeted composed-SMT FAR extension at DFA sizes 7–10 is reasonable if it does not duplicate another active search. Preserve per-size SAT/UNSAT/UNKNOWN outcomes.
 3. Confirm the exact H081 literal-2 embedding in the authenticated Canonical37 roster and the Raw132 E0=1LE parent refinement before claiming global impact. Use Agent 19's existing crosswalk; do not build a competing inventory.
 4. Group H088 / E0=1LF is already being handled by Agents 31 and 2; do not duplicate it.
