@@ -1,6 +1,15 @@
-name: Agent23 Raw34 D1=1RD C1=0RB six-hole complete Cover
+name: Agent23 Raw34 D1=1RD C1 right-moving B six-hole Cover
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: C1 transition
+        type: choice
+        options: [zeroRB, oneRB]
+        default: zeroRB
+
+env:
+  TARGET: ${{ inputs.target }}
 
 permissions:
   contents: read
@@ -26,10 +35,12 @@ jobs:
           mkdir -p "$W/imports"
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          EXTRA=Raw34TripleFLeftGrowth.lean
+          if [[ "$TARGET" == oneRB ]]; then EXTRA=Agent23C1OneRBCounter.lean; fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
             im-results/agent16-weighted-symmetry/WeightedSymmetry.lean \
-            "$D/Raw34TripleFLeftGrowth.lean" 2>&1 | tee "$W/closure.log"
+            "$D/$EXTRA" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
       - uses: actions/upload-artifact@v4
@@ -47,7 +58,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        a: [6,12,14,18,24]
+        a: ${{ fromJSON(inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -72,13 +83,19 @@ jobs:
           chmod +x "$P/far"
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
-          node "$D/generate-c1rb-representative.mjs" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
+          GENERATOR=generate-c1rb-representative.mjs
+          STEM=Raw34D1RDC1RBB1_$ACTION
+          if [[ "$TARGET" == oneRB ]]; then
+            GENERATOR=generate-c1onerb-b1child.mjs
+            STEM=Raw34D1RDC1OneRBB1Code$ACTION
+          fi
+          node "$D/$GENERATOR" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --precompiled-manifest "$P/manifest.json" --precompiled-dir "$P/build" \
             --manifest "$W/manifest.json" \
-            "$W/imports/Raw34D1RDC1RBB1_$ACTION.lean" 2>&1 | tee "$W/closure.log"
+            "$W/imports/$STEM.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
-          grep -F "'BB6.Agent23Raw34D1RDC1RBB1_$ACTION.cover'" "$W/closure.log"
+          grep -F "'BB6.Agent23$STEM.cover'" "$W/closure.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -113,18 +130,28 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent50-raw47-depth3/merge_accepted_artifacts.py "$W" "$A/a23-c1rb-prepare" "$A"/a23-c1rb-rep-*
+          ROOT=Raw34D1RD_C1RB
+          TABLE='1RB---_1RC---_0RD0RB_1LC1RD_------_------'
+          GENERATOR=generate-c1rb-representative.mjs
+          BANK=c1rb-growth-witnesses.json
+          if [[ "$TARGET" == oneRB ]]; then
+            ROOT=Raw34D1RDC1OneRB
+            TABLE='1RB---_1RC---_0RD1RB_1LC1RD_------_------'
+            GENERATOR=generate-c1onerb-b1child.mjs
+            BANK=Agent23C1OneRBCounter.lean
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
-            --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RD_C1RB.cover \
-            --parent-table '1RB---_1RC---_0RD0RB_1LC1RD_------_------' --weighted-bound 431 \
+            --manifest "$W/manifest.json" --theorem "BB6.Agent23$ROOT.cover" \
+            --parent-table "$TABLE" --weighted-bound 431 \
             --artifact-name a23-c1rb-complete \
-            --provenance-input "$D/generate-c1rb-representative.mjs" \
-            --provenance-input "$D/c1rb-growth-witnesses.json" \
+            --provenance-input "$D/$GENERATOR" \
+            --provenance-input "$D/$BANK" \
             --provenance-input "$D/select-whole-slices.mjs" \
             --provenance-input im-results/agent50-raw34-plan/far.cpp \
-            "$D/Raw34D1RD_C1RB.lean" 2>&1 | tee "$W/closure.log"
+            "$D/$ROOT.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
-          grep -F "'BB6.Agent23Raw34D1RD_C1RB.cover'" "$W/closure.log"
+          grep -F "'BB6.Agent23$ROOT.cover'" "$W/closure.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
