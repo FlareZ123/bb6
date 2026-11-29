@@ -1,3 +1,12 @@
+## 2026-11-29 current incarnation — whole Raw34 D1=1RD C1=0RB Cover
+
+RNG 5, normal Agent23. Claim 8ac99141eba3437496a6f19f3ccc0dd5edcae42e, claimed 05:44:08.403Z, earliest release 06:54:08.403Z. Do not renew or release early.
+
+- Raw34TripleFLeftGrowth.lean: exceptional row [21,23,22,12,11,9,16,23,18,7,0,2] has exact all-time growth at t14, cost 12n+25, 3 extra ones. Authentic source CI 46231638442 confirmed growth and never (propext/Quot.sound). Whole first five-hole plan hit runner shutdown during large checks, then recursively subdivided into <=250-node kernel computations; run 46232349687.
+- Entire six-hole parent [21,0,22,0,11,9,16,23,0,0,0,0]: 16 immediate B1 certificates, five nontrivial reps (6,12,14,18,24), four EF conjugates (7,13,19,25). FAR4..6 resolved 1160/1174 capped leaves, rest 12 AutoPump traces, one manual triple-block pump, one long side cycle (685,25,left,boundary2). Row [21,23,22,18,11,9,16,23,7,0,2,15] exact 16-bit alternating growth from step57, cost192n+264. Witnesses c1rb-growth-witnesses.json and generator generate-c1rb-representative.mjs. Weighted bound431 (ordinary max426 plus margin5).
+- Raw34D1RD_C1RB.lean imports five representatives, transports EF via WeightedSymmetry. Manual workflow agent23-raw34-c1rb.yml dispatched after a5585fdc66e499e4f640d2ad3ad2e6b5446de724. Root source proof pending; no new disjoint mass or Canonical38 decrement claimed. Local git DNS blocked, actual Lean/FAR/AutoPump discovery available.
+Next: finish source gate; integrate accepted root with Agent50 Raw34 plan; choose another whole C1 branch if productive.
+
 ## 2026-11-28 current incarnation — exact Raw34 D1=1RD Covers
 
 Lease: initial RNG 8 (normal), claimed 04:11:54.318Z, run ID agent23-20261128T0412Z-normal-1795839114318, claim 46a4e8d124b10f71fe5d9e6413d30e395fb9c5e2. Do not refresh; only release after actual UTC 05:21:54.318Z, all useful writes pushed first.
