@@ -5,7 +5,7 @@ on:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial]
+        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2]
         default: zeroRB
       resume_run:
         description: Previous representative artifacts for incremental exact source reuse
@@ -57,6 +57,13 @@ jobs:
           if [[ "$TARGET" == zeroLEpartial ]]; then
             EXTRAS=("$D/Agent23C1ZeroLEUnary.lean")
           fi
+          if [[ "$TARGET" == zeroLEbatch2 ]]; then
+            EXTRAS=("$D/Raw34TripleFLeftGrowth.lean" \
+              "$D/Agent23C1ZeroLEUnary.lean" "$D/Agent23C1ZeroLEQuartet.lean" \
+              "$D/Agent23C1ZeroLEDefect16808.lean" "$D/Agent23C1ZeroLECounter16937.lean" \
+              "$D/Agent23C1ZeroLEGrowth3131.lean" "$D/Agent23C1ZeroLEGrowth3045.lean" \
+              "$D/Agent23C1ZeroLEGrowth3062.lean" "$D/Agent23C1ZeroLEGrowth16457.lean")
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
             im-results/agent16-weighted-symmetry/WeightedSymmetry.lean \
@@ -78,7 +85,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        a: ${{ fromJSON(inputs.target == 'zeroLEpartial' && '[8,9,11,12]' || inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
+        a: ${{ fromJSON(inputs.target == 'zeroLEbatch2' && '[4,5,6,13,16,21,23,24]' || inputs.target == 'zeroLEpartial' && '[8,9,11,12]' || inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -136,6 +143,13 @@ jobs:
             GENERATOR=generate-c1zerole-e0child.mjs
             STEM=Raw34D1RDC1ZeroLEE0Code$ACTION
           fi
+          if [[ "$TARGET" == zeroLEbatch2 ]]; then
+            STEM=Raw34D1RDC1ZeroLEE0Code$ACTION
+            case "$ACTION" in
+              4|6|21) GENERATOR=generate-c1zerole-e0child-4-6.mjs ;;
+              *) GENERATOR=generate-c1zerole-e0child-13-23.mjs ;;
+            esac
+          fi
           node "$D/$GENERATOR" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
           REUSE_MANIFEST="$P/manifest.json"
           REUSE_DIR="$P/build"
@@ -164,7 +178,7 @@ jobs:
           retention-days: 30
 
   compose:
-    if: inputs.target != 'zeroLEpartial'
+    if: inputs.target != 'zeroLEpartial' && inputs.target != 'zeroLEbatch2'
     needs: representatives
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -296,6 +310,60 @@ jobs:
             /tmp/a23-c1zerole-live18/build/
             /tmp/a23-c1zerole-live18/manifest.json
             /tmp/a23-c1zerole-live18/closure.log
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+
+  compose_zeroLE_batch2:
+    if: inputs.target == 'zeroLEbatch2'
+    needs: representatives
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a23-c1rb-*
+          path: /tmp/a23-c1rb-artifacts
+      - name: Compose eight exact E0 child Covers into the ten-live frontier
+        run: |
+          set -euo pipefail
+          A=/tmp/a23-c1rb-artifacts
+          W=/tmp/a23-c1zerole-live10
+          D=im-results/agent23-raw34-frontier
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent50-raw47-depth3/merge_accepted_artifacts.py "$W" "$A/a23-c1rb-prepare" "$A"/a23-c1rb-rep-*
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
+            --manifest "$W/manifest.json" --theorem "BB6.Agent23Raw34D1RDC1ZeroLELive10.cover_from_live10" \
+            --parent-table '1RB---_1RC---_0RD0LE_1LC1RD_------_------' --weighted-bound 600 \
+            --artifact-name a23-c1zerole-live10 \
+            --provenance-input "$D/Raw34D1RDC1ZeroLELive10.lean" \
+            --provenance-input "$D/generate-c1zerole-e0child-13-23.mjs" \
+            --provenance-input "$D/generate-c1zerole-e0child-4-6.mjs" \
+            --provenance-input "$D/c1zerole-pump-bank.json.gz.b64" \
+            --provenance-input "$D/c1zerole-pump-supplement-76.json.gz.b64" \
+            --provenance-input "$D/select-whole-slices.mjs" \
+            --provenance-input im-results/agent50-raw34-plan/far.cpp \
+            "$D/Raw34D1RDC1ZeroLELive10.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDC1ZeroLELive10.cover_from_live10'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-c1zerole-live10
+          path: |
+            /tmp/a23-c1zerole-live10/imports/
+            /tmp/a23-c1zerole-live10/build/
+            /tmp/a23-c1zerole-live10/manifest.json
+            /tmp/a23-c1zerole-live10/closure.log
           if-no-files-found: error
           compression-level: 1
           retention-days: 30
