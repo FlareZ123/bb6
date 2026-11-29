@@ -1,4 +1,5 @@
 import Raw54RootCompose
+import Raw54OneRDGraft
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option autoImplicit false
@@ -6,6 +7,7 @@ namespace BB6.Agent8Raw54
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8TNFPath
 open BB6.Agent50TNFPilot BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent47PartialAudit
 open BB6Coverage.Agent10ZipAudit
+open BB6.Agent8Raw54.OneRDGraft
 
 /-- The twelve Raw54 E1 child moves not in the four automatic cycles or
     the eight independently source-certified children. -/
@@ -51,6 +53,44 @@ theorem root_cover_of_eight_and_remaining12
     | exact h1RE
     | exact hRemaining _ (by decide)
     | simp [rootCycle] at hnc
+
+
+/-- The same eight certified children can be lifted to any larger common
+    bound, while the twelve residual child covers are supplied at that bound.
+    This is the reusable interface for integrating 100000-bound child
+    certificates into the Raw54 root cut. -/
+theorem root_cover_of_eight_and_remaining12_at
+    (B : Nat) (hB : 39447 ≤ B)
+    (h0LE : ∀ m, compatible (rootChild ⟨false,false,4⟩) m → WeightedBound 39447 m)
+    (h0RA : ∀ m, compatible (rootChild ⟨false,true,0⟩) m → WeightedBound 39447 m)
+    (h0RB : ∀ m, compatible (rootChild ⟨false,true,1⟩) m → WeightedBound 39447 m)
+    (h0RC : ∀ m, compatible (rootChild ⟨false,true,2⟩) m → WeightedBound 39447 m)
+    (h0RE : ∀ m, compatible (rootChild ⟨false,true,4⟩) m → WeightedBound 39447 m)
+    (h0RF : ∀ m, compatible (rootChild ⟨false,true,5⟩) m → WeightedBound 39447 m)
+    (h1RC : ∀ m, compatible (rootChild ⟨true,true,2⟩) m → WeightedBound 39447 m)
+    (h1RE : ∀ m, compatible (rootChild ⟨true,true,4⟩) m → WeightedBound 39447 m)
+    (hRemaining : ∀ mv, mv ∈ rootRemaining12 →
+       ∀ m, compatible (rootChild mv) m → WeightedBound B m) :
+    ∀ m, compatible raw54 m → WeightedBound B m := by
+  apply root_cover_of_open_children B (by omega)
+  intro mv hnc
+  rcases mv with ⟨w,r,q⟩
+  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
+  all_goals cases w <;> cases r
+  all_goals first
+    | exact liftCover hB h0LE
+    | exact liftCover hB h0RA
+    | exact liftCover hB h0RB
+    | exact liftCover hB h0RC
+    | exact liftCover hB h0RE
+    | exact liftCover hB h0RF
+    | exact liftCover hB h1RC
+    | exact liftCover hB h1RE
+    | exact hRemaining _ (by decide)
+    | simp [rootCycle] at hnc
+
+#print axioms root_cover_of_eight_and_remaining12_at
 
 #print axioms rootRemaining12_length
 #print axioms root_cover_of_eight_and_remaining12
