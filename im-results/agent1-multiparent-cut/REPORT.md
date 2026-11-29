@@ -41,6 +41,20 @@ The two successful source-check runs are:
 
 The source-check workflow rejects sorryAx and native_decide. The generated child Cover proofs use the existing generic Agent46CanonicalCut.bound_of_residuals adapter; the only noncomputable axioms reported by the underlying generic adapter are the standard propext, Classical.choice, and Quot.sound.
 
+## Existing roster and descendant evidence
+
+The exact parents are present in the tracked Canonical124 routing snapshot at im-results/agent13-roster-convergence/canonical-124.json:
+- Raw15 is canonical index 9 / raw residual index 15, depth 2, with address B0=1RC, C0=0LB.
+- Raw26 is canonical index 14 / raw residual index 26, depth 3, with address B0=1RC, C0=0RD, D0=1LA.
+
+This establishes their exact Canonical124 roster identities, but not yet membership in the later Raw112 Canonical38 roster.
+
+The earlier Agent5 q0-held BlockFAR investigation contains two verified one-hole descendants of Raw15:
+- Q00400A: B1=1RD and C0=0LB, with the remaining unique hole at A1; source-accepted run 45580736857, artifact q0-held-blockfar-Q00400A-runs-8.
+- Q00400B: B1=1RD and C0=0LB, with the remaining unique hole at E0; source-accepted run 45581935636, artifact q0-held-blockfar-Q00400B-runs-2.
+
+The current Raw15 generator now follows only the first-hole paths to these exact tables and emits Agent46CanonicalCut bounded leaves, using their existing source_never proofs converted to WeightedBound 1000. Its preliminary C++ summary reaches both targets and reports 1,906 residual cylinders with weighted mass 1,611,694,335,650; these two aggregate numbers remain pending the combined Lean source check. The first combined attempt exposed a duplicate flat BlockFAR module; the workflow now selects the Agent13 BlockFAR source per invocation and is rerunning.
+
 ## What this does not establish
 
 The complete Raw15 or Raw26 parent is not yet covered: each retains 9 or 12 open first-level children, with further residual cylinders inside them. No global roster theorem has been changed.
