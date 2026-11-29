@@ -1,4 +1,5 @@
 name: Raw30 packed canonical-cut source checks
+run-name: "Raw30 ${{ inputs.branch }} ${{ inputs.prepare_only && 'prepare' || inputs.assemble_shards && 'join-shards' || inputs.assemble_zeroLB && 'join-zeroLB' || inputs.diagnose_pump846 && 'diagnose-pump' || inputs.inspect_build_tools && 'inspect-tools' || inputs.shard_index != '' && 'shard' || 'full' }} shard=${{ inputs.shard_index }}/${{ inputs.shard_count }} source=${{ inputs.source_ref }}"
 on:
   workflow_dispatch:
     inputs:
