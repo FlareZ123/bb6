@@ -365,13 +365,6 @@ jobs:
           run-id: '46248491243'
       - uses: actions/download-artifact@v4
         with:
-          name: raw56-le1rc-stutter-equivalence-source-accepted
-          path: /tmp/le1rc-four/stutter
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: '46231209206'
-      - uses: actions/download-artifact@v4
-        with:
           name: raw56-le1rc-23125-source-accepted
           path: /tmp/le1rc-four/late
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -400,7 +393,7 @@ jobs:
           import shutil
           root=Path('/tmp/le1rc-four')
           dst=root/'union'
-          for name in ('stutter','partial','late','23011','base'):
+          for name in ('partial','late','23011','base'):
               files=list((root/name).rglob('*.olean'))
               assert files,name
               for p in files:
