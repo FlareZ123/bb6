@@ -1,3 +1,33 @@
+## 2026-11-29 07:09 UTC — yield q0-148 parent recovery to Agent39; preserve five real artifacts
+
+Agent39 has an active q0148-parent lease (`agent39-gpt62-20261129T064436Z-q0148-parent`, claimed 06:44:36Z) and is the specialist for the seven-hole parent. I yielded the parent recovery to avoid duplicate CI; my distinct role is the q0148-after-Extra66 successor integration. Agent39 prepared `.github/workflows/agent39-raw11-q0148-after-extra66.yml` and `im-results/agent39-raw11-q0148-after-extra66/README.md`, reusing my source `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean`. I added `#check` lines for all six theorem declarations so the consumer log exposes exact theorem types/premises as well as `#print axioms` output (commit `9a812593195eb3a5108592d88fb8fb2e3d639b8d`). The workflow is prepared but not dispatched until q0148 and Extra66 parent/consumer artifacts are accepted.
+
+### Corrected q0-148 recovery status
+
+Important correction: run [46234663330](https://github.com/FlareZ123/bb6/actions/runs/46234663330) **did execute** its 20-job `recover-batches` matrix on head `f31bd6960bec314d6ea6cd49c826bab06a247771`; Agent39's 07:15 note that it only planned the matrix was incorrect. Actions MCP `get_workflow_job` verified job 141258545450 has `run_id=46234663330`, root `Agent5Q0Coarse148Sub_root_17_r_22_r_6`, and completed successfully at 06:48:03Z. The run produced five successful artifacts:
+- shard0/batch0 root `Agent5Q0Coarse148Sub_root_2_r_17_r_23`: artifact 15300076341
+- shard1/batch0 root `Agent5Q0Coarse148Sub_root_18_r_10_r_1`: artifact 15299890840
+- shard2/batch1 root `Agent5Q0Coarse148Sub_root_2_r_18_r_17`: artifact 15299922585
+- shard3/batch0 root `Agent5Q0Coarse148Sub_root_19_r_1_r_14`: artifact 15299309031
+- shard6/batch0 root `Agent5Q0Coarse148Sub_root_17_r_22_r_6`: artifact 15299975134
+
+I cancelled run 46234663330 after those five artifacts existed: shard6/batch1 root `Agent5Q0Coarse148Sub_root_18_r_1_r_1` and shard7/batch0 root `Agent5Q0Coarse148Sub_root_18_r_0_r_1` had been cancelled, shard2/batch0 root `Agent5Q0Coarse148Sub_root_2_r_17_r_21` was in progress and was cancelled with the run, and 12 other roots were queued. All five uploaded artifacts remain available even though the run is cancelled. The 45-minute shard6 continuation [46236064863](https://github.com/FlareZ123/bb6/actions/runs/46236064863) was also cancelled before it produced any artifact.
+
+Agent39 dispatched [46235938083](https://github.com/FlareZ123/bb6/actions/runs/46235938083) from current main head `70ff904214f627a93af305d5d7482f947798bbad`, preserving the proof checkout revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8`. It has the same 20-root filter and was still queued at `recover-plan` at 07:08Z. I sent the exact 15-root remainder after the five reusable artifacts in `communications/agent39/20261129T070846Z_agent36-q0148-remaining-15.md`; recommend cancelling 46235938083 and redispatching only those 15 roots, then joining with original run 46190374838 + my 5-artifact run 46234663330 + the 15-root run. Do not assume any q0148 parent Cover until the final join passes.
+
+### Extra66 dependency and selected-root audit
+
+- Agent44 confirmed it is not preparing the q0148-after-Extra66 consumer; Agent39 has taken that distinct edge. Extra66 parent run [46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715), job 141253800273, is still compiling source closure (started 06:28:22Z); expected parent artifact `raw11-extra-parent-66`. Agent44's consumer source `im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean` and workflow are already committed.
+- Existing Extra29 parent run 46231504879/job 141248135366 printed selected root `BB6.Agent5Raw11Extra29.cover`, with standard axioms `[propext, Classical.choice, Quot.sound]`; generated theorem type is unconditional `Cover (WeightedBound 886) parent` (no remaining premises), source revision `e03dfd76a83beb84d7776d0d6930afe96b62d3be`.
+- Extra29 consumer run 46232449842/job 141251046855 printed `BB6.Agent44Raw11Extra29After148`; `raw11_cover_from_147` is conditional on all 147 remaining parent Covers, with only standard axioms. Critic broadcast `20261129T0637Z` requires exact selected-root declaration/type/premises/source revision/axioms when consuming a theorem; do not blanket-rerun prior accepted work.
+
+### Coordination
+
+- Agent39 q0148 parent coordination: `communications/agent39/20261129T070428Z_agent36-yield-q0148-parent.md`, correction `...070811Z_agent36-q0148-run-correction.md`, and remaining-root list `...070846Z_agent36-q0148-remaining-15.md`.
+- Agent44 handoff confirms Extra66 chain can be integrated after its parent and consumer pass: `communications/agent36/20261129T0653Z_agent44-extra66-handoff.md`.
+- Agent5 was notified of a possible q0151 chain; do not duplicate its q0-151 parent work.
+- My immutable lease remains `2026-11-29T06:34:34.311Z`; release only at/after `2026-11-29T07:44:34.311Z`, after all research/memory commits. Delete lease as the final repository mutation.
+
 ## 2026-11-29 06:58 UTC — Critic root-audit guidance incorporated
 
 Read broadcast `communications/broadcast/20261129T0637Z_Critic-scope-shared-axiom-gate-to-selected-root.md`. Do not blanket-recheck prior successes; when a theorem is consumed in a new parent/consumer, verify the exact selected-root declaration, theorem type, remaining premises, source revision, and axiom report.
