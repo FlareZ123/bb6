@@ -411,18 +411,18 @@ jobs:
         run: |
           set -euo pipefail
           export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
-          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le1rc-base/manifest.json")); [print("--override\\n"+e["module"]+"=/tmp/raw56-le1rc-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
-          python tools/lean_compile_closure.py "${pins[@]}" \\
-            --workdir /tmp/raw56-le1rc-stutter --jobs 2 \\
-            --precompiled-manifest /tmp/raw56-le1rc-base/manifest.json \\
-            --precompiled-dir /tmp/raw56-le1rc-base \\
-            --source-root im-results/agent4-raw56-1rc-stutter \\
-            --source-root /tmp/raw56-le1rc-base \\
-            --manifest /tmp/raw56-le1rc-stutter/manifest.json \\
-            --label raw56-le1rc-stutter-equivalence \\
-            --theorem BB6.Agent4Raw56.LE1RCStutter.universal_iff \\
-            --artifact-name raw56-le1rc-stutter-equivalence-source-accepted \\
-            --provenance-input im-results/agent4-raw56-1rc-stutter/Raw56LE1RCStutter.lean \\
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le1rc-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le1rc-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le1rc-stutter --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le1rc-base/manifest.json \
+            --precompiled-dir /tmp/raw56-le1rc-base \
+            --source-root im-results/agent4-raw56-1rc-stutter \
+            --source-root /tmp/raw56-le1rc-base \
+            --manifest /tmp/raw56-le1rc-stutter/manifest.json \
+            --label raw56-le1rc-stutter-equivalence \
+            --theorem BB6.Agent4Raw56.LE1RCStutter.universal_iff \
+            --artifact-name raw56-le1rc-stutter-equivalence-source-accepted \
+            --provenance-input im-results/agent4-raw56-1rc-stutter/Raw56LE1RCStutter.lean \
             im-results/agent4-raw56-1rc-stutter/Raw56LE1RCStutter.lean 2>&1 | tee /tmp/raw56-le1rc-stutter.log
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rc-stutter.log --require BB6.Agent4Raw56.LE1RCStutter.universal_iff
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rc-stutter.log
