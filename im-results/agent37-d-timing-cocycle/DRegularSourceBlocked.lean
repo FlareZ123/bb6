@@ -51,10 +51,10 @@ theorem source_transport (n : Nat) (s t : DRegular.L)
       (DRegularSource.sourceSection t) :=
   DRegular.transport_obs
     CryptidBoundary.run DRegularSource.sourceSection ObsEq
-    (fun c => rfl) CryptidBoundary.run_add
+    (fun _ => rfl) CryptidBoundary.run_add
     (fun c => cfgEq_refl (represent c))
-    (fun x y z h g => cfgEq_trans h g)
-    (fun n x y h => source_congr n h)
+    (fun _ _ _ h g => cfgEq_trans h g)
+    (fun n _ _ h => source_congr n h)
     BB6.ERemaining.source_contract n s t hc hr
 
 /-- Compose original-source transport over n bounded blocks and a final
@@ -71,10 +71,13 @@ theorem source_transport_blocked (B n r : Nat) :
   induction n with
   | zero =>
       intro s t hs hr
-      simpa using source_transport r s t hs hr
+      have hr' : DRegular.run r s = some t := by simpa using hr
+      simpa using source_transport r s t hs hr'
   | succ n ih =>
       intro s t hs hr
-      have hlen : B*(n+1)+r = B+(B*n+r) := by omega
+      have hlen : B*(n+1)+r = B+(B*n+r) := by
+        rw [Nat.mul_succ]
+        omega
       rw [hlen, BB6.DRegularFast.run_add] at hr
       have hblock := BB6.DRegularFast.run_block s B hs
       rw [hblock] at hr
