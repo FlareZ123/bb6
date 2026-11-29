@@ -37,7 +37,11 @@ def main():
         "--resume-from", type=Path,
         help="authenticated raw47-kernel-replay checkpoint from a prior workflow run",
     )
+    p.add_argument("--sweep-extension", action="store_true",
+                   help="opt-in checked conservative-extension transport")
     a = p.parse_args()
+    if a.sweep_extension and a.resume_from is not None:
+        p.error("--sweep-extension and --resume-from are mutually exclusive")
     if a.resume_from is not None:
         a.resume_from = a.resume_from.resolve()
         assert (a.resume_from / "report.json").is_file(), a.resume_from
@@ -59,16 +63,23 @@ def main():
     assert (linked / "Raw112ClosedCover.olean").is_file()
     shutil.rmtree(work / "raw112-parent", ignore_errors=True)
 
-    parent_work = work / "raw47-parent"
-    parent_work.mkdir(exist_ok=False)
-    spec, dirs = raw47.c.restore_parent(a.raw47_run_id, parent_work, evidence)
+    if a.sweep_extension:
+        sys.path.insert(0, str(HERE.parent / "agent25-raw43"))
+        from raw47_overlay_transport import transport
+        spec, linked, audit = transport(
+            run_id=a.raw47_run_id, base=linked, work=work, evidence=evidence,
+            api_json=raw47.c.a68.api_json, source_check=raw39.source_check)
+    else:
+        parent_work = work / "raw47-parent"
+        parent_work.mkdir(exist_ok=False)
+        spec, dirs = raw47.c.restore_parent(a.raw47_run_id, parent_work, evidence)
+        audit = {}
+        copied = []
+        raw47.kernel_replay_raw47(
+            spec, dirs, linked, copied, audit, work, evidence,
+            chunked=True, resume_from=a.resume_from)
     assert spec["theorem"] == "BB6.Agent50Raw47Complete.cover"
     assert spec["table"] == "1RB---_1RC---_0RD---_1LD0RC_------_------"
-    audit = {}
-    copied = []
-    raw47.kernel_replay_raw47(
-        spec, dirs, linked, copied, audit, work, evidence,
-        chunked=True, resume_from=a.resume_from)
     assert (linked / "Raw47KernelBridge.olean").is_file()
     replay_report = audit["relocation"]["report"]
     (evidence / "raw47-kernel-replay-report.json").write_text(
