@@ -44,4 +44,4 @@ The parent theorem `parent_refinement` is conditional on Covers for all 24,694 r
 
 ## Next work
 
-Prioritize a targeted continuation of the high-mass branches C1=1LD, 1RD, 0LD, and 0RD rather than uniformly increasing the entire tree. The four known first-level cycle certificates from Agent46's `cycles21` list are valid reusable external Covers; the next driver revision should consume them directly rather than re-running discovery on those four branches.
+Prioritize a targeted continuation of the high-mass branches C1=1LD, 1RD, 0LD, and 0RD rather than uniformly increasing the entire tree. The four known first-level cycle certificates from Agent46's `cycles21` list are now supplied through the shared `external_cycles` configuration and are checked as external witnesses on subsequent runs. The published depth-4 run predates this reuse enhancement.

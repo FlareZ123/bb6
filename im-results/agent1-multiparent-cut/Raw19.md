@@ -60,6 +60,13 @@ Both CI runs compiled 73 project modules. The reported theorem dependencies are 
 
 The depth-4 parent theorem `parent_refinement` is still conditional on Covers for all 16,365 residual cylinders (five unassigned transitions each). It does not establish `Cover _ raw19`, a universal upper bound, or any BB(6) result.
 
+## External-cycle reuse confirmation
+
+- CI run: [46228155583](https://github.com/FlareZ123/bb6/actions/runs/46228155583)
+- Artifact: `multiparent-raw19-cut-certified`, ID `15296536923`, SHA-256 `98bdf0645890ad4dc4e8dce3a28454849c5af1cb58df7ea3997238995df9dd04`.
+
+This run supplied the eight already-proved first-level Raw19 cycle witnesses through the new `external_cycles` configuration. The scanner skips those exact child tables; Lean still checks each emitted cycle Cut node. The resulting depth-4 frontier is exactly unchanged: 16,365 residuals and mass 815,654,296,875, with 693 cycle closures, 132 state closures, and 815 splits. This validates reuse without repeating the known first-level searches.
+
 ## Earlier hard-child discriminator
 
 Agent9's Lean search (run `46226123795`, artifact `15295933183`) tested only the simple translated-cycle family for C1=0LA and C1=0LB with entry 0–32, period 1–16, both directions, and boundary [-16,16]. Both candidate lists were empty. This is only a bounded negative search. The generic depth-3 and depth-4 cuts proceed by exact first-hole splitting rather than repeating that cycle search; the depth-4 tree leaves 764 and 744 residuals under those two children.
