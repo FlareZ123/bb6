@@ -116,6 +116,25 @@ theorem expandOnly_residual_count {p : PartialMachine} (hp : RawRootPath p)
       rw [sumBranchCounts]
       simp
 
+/-- Specialize the structural count to one selected child and 23 open siblings.
+    The child-count hypothesis removes all proof-bearing data before arithmetic. -/
+theorem expandOnly_residual_count_add
+    {p : PartialMachine} (hp : RawRootPath p)
+    (n : Nat) (mv : Move)
+    (hRun : (knownRun p n).isSome = true)
+    (hHole : p (readSlot (knownConfig p n)) = none)
+    (hWeight :
+      ∀ d ∈ possibleDelays (refine p (readSlot (knownConfig p n)) none) 0,
+        d + n + 1 ≤ 7014)
+    (child : RootedFrontier 7014 (stepAt p n mv))
+    (k r : Nat)
+    (hChild : (residuals child).length = k)
+    (hSelected : allMoves.countP (fun a => decide (a = mv)) = 1)
+    (hOther : allMoves.countP (fun a => !decide (a = mv)) = r) :
+    (residuals (expandOnly hp n mv hRun hHole hWeight child)).length = k + r := by
+  rw [expandOnly_residual_count, hChild, hSelected, hOther]
+  omega
+
 theorem f344_halt_weight3 :
     ∀ d ∈ possibleDelays (refine f344_p1
       (readSlot (knownConfig f344_p1 3)) none) 0, d + 3 + 1 ≤ 7014 :=
@@ -158,7 +177,8 @@ theorem f344_halt_weight87 :
 
 /-- The eight remaining first-hole expansions after the already accepted
     Raw0→A1 edge. Their off-path children remain explicit residuals. -/
-def f344Frontier (h : F344Never) : RootedFrontier 7014 f344_p1 :=
+def f344FrontierFromLeaf (leaf : RootedFrontier 7014 f344_final) :
+    RootedFrontier 7014 f344_p1 :=
   expandOnly f344_path1 3 f344_c0 f344_run3 f344_hole3 f344_halt_weight3
     (expandOnly f344_path2 4 f344_d0 f344_run4 f344_hole4 f344_halt_weight4
       (expandOnly f344_path3 5 f344_e0 f344_run5 f344_hole5 f344_halt_weight5
@@ -167,7 +187,50 @@ def f344Frontier (h : F344Never) : RootedFrontier 7014 f344_p1 :=
             (expandOnly f344_path6 14 f344_e1 f344_run14 f344_hole14 f344_halt_weight14
               (expandOnly f344_path7 33 f344_c1 f344_run33 f344_hole33 f344_halt_weight33
                 (expandOnly f344_path8 87 f344_b1 f344_run87 f344_hole87 f344_halt_weight87
-                  (RootedFrontier.closed f344_final_path (f344Certificate h)))))))))
+                  leaf))))))))
+
+def f344Frontier (h : F344Never) : RootedFrontier 7014 f344_p1 :=
+  f344FrontierFromLeaf (RootedFrontier.closed f344_final_path (f344Certificate h))
+
+/-- The exact 184-residual path shape is independent of the proof carried by
+    its terminal closed leaf. -/
+theorem f344FrontierFromLeaf_count (leaf : RootedFrontier 7014 f344_final)
+    (hLeaf : (residuals leaf).length = 0) :
+    (residuals (f344FrontierFromLeaf leaf)).length = 184 := by
+  let c87 := expandOnly f344_path8 87 f344_b1 f344_run87 f344_hole87 f344_halt_weight87 leaf
+  have hc87 : (residuals c87).length = 23 := by
+    exact expandOnly_residual_count_add f344_path8 87 f344_b1 f344_run87 f344_hole87
+      f344_halt_weight87 leaf 0 23 hLeaf (by decide +kernel) (by decide +kernel)
+  let c33 := expandOnly f344_path7 33 f344_c1 f344_run33 f344_hole33 f344_halt_weight33 c87
+  have hc33 : (residuals c33).length = 46 := by
+    exact expandOnly_residual_count_add f344_path7 33 f344_c1 f344_run33 f344_hole33
+      f344_halt_weight33 c87 23 23 hc87 (by decide +kernel) (by decide +kernel)
+  let c14 := expandOnly f344_path6 14 f344_e1 f344_run14 f344_hole14 f344_halt_weight14 c33
+  have hc14 : (residuals c14).length = 69 := by
+    exact expandOnly_residual_count_add f344_path6 14 f344_e1 f344_run14 f344_hole14
+      f344_halt_weight14 c33 46 23 hc33 (by decide +kernel) (by decide +kernel)
+  let c8 := expandOnly f344_path5 8 f344_f0 f344_run8 f344_hole8 f344_halt_weight8 c14
+  have hc8 : (residuals c8).length = 92 := by
+    exact expandOnly_residual_count_add f344_path5 8 f344_f0 f344_run8 f344_hole8
+      f344_halt_weight8 c14 69 23 hc14 (by decide +kernel) (by decide +kernel)
+  let c6 := expandOnly f344_path4 6 f344_f1 f344_run6 f344_hole6 f344_halt_weight6 c8
+  have hc6 : (residuals c6).length = 115 := by
+    exact expandOnly_residual_count_add f344_path4 6 f344_f1 f344_run6 f344_hole6
+      f344_halt_weight6 c8 92 23 hc8 (by decide +kernel) (by decide +kernel)
+  let c5 := expandOnly f344_path3 5 f344_e0 f344_run5 f344_hole5 f344_halt_weight5 c6
+  have hc5 : (residuals c5).length = 138 := by
+    exact expandOnly_residual_count_add f344_path3 5 f344_e0 f344_run5 f344_hole5
+      f344_halt_weight5 c6 115 23 hc6 (by decide +kernel) (by decide +kernel)
+  let c4 := expandOnly f344_path2 4 f344_d0 f344_run4 f344_hole4 f344_halt_weight4 c5
+  have hc4 : (residuals c4).length = 161 := by
+    exact expandOnly_residual_count_add f344_path2 4 f344_d0 f344_run4 f344_hole4
+      f344_halt_weight4 c5 138 23 hc5 (by decide +kernel) (by decide +kernel)
+  let c3 := expandOnly f344_path1 3 f344_c0 f344_run3 f344_hole3 f344_halt_weight3 c4
+  have hc3 : (residuals c3).length = 184 := by
+    exact expandOnly_residual_count_add f344_path1 3 f344_c0 f344_run3 f344_hole3
+      f344_halt_weight3 c4 161 23 hc4 (by decide +kernel) (by decide +kernel)
+  change (residuals c3).length = 184
+  exact hc3
 
 /-- Shared count lemma for any replacement of the authenticated Raw0 A1 child.
     Its count is the selected child's count plus the sixteen open siblings. -/
@@ -226,12 +289,17 @@ def raw0F344Residuals (h : F344Never) :
     184 off-path descendants are retained: exactly 200 residual cylinders. -/
 theorem raw0F344Residuals_count (h : F344Never) :
     (raw0F344Residuals h).length = 200 := by
-  change (residuals (raw0F344Graft (f344Frontier h))).length = 200
-  rw [raw0F344Graft_count]
-  unfold f344Frontier
-  repeat erw [expandOnly_residual_count]
-  erw [closed_residual_count]
-  decide +kernel
+  change (residuals (raw0F344Graft
+    (f344FrontierFromLeaf (RootedFrontier.closed f344_final_path (f344Certificate h))))).length = 200
+  have hLeaf :
+      (residuals (RootedFrontier.closed f344_final_path (f344Certificate h))).length = 0 :=
+    closed_residual_count _ _
+  have hFrontier :
+      (residuals (f344FrontierFromLeaf
+        (RootedFrontier.closed f344_final_path (f344Certificate h)))).length = 184 :=
+    f344FrontierFromLeaf_count _ hLeaf
+  rw [raw0F344Graft_count, hFrontier]
+  omega
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
     belongs to one of the exact residual cylinders after the F344 graft. -/
