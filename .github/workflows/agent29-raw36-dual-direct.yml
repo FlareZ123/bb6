@@ -8,6 +8,11 @@ on:
         required: false
         type: string
         default: ''
+      d112_run_id:
+        description: 'Optional successful standalone D112 parent closure; consume it with the complete Live6 assembly'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -38,11 +43,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           D101_RUN: ${{ inputs.d101_run_id }}
+          D112_RUN: ${{ inputs.d112_run_id }}
         run: |
           set -euo pipefail
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent29-raw36/compose_dual_direct.py
-          if [[ -n "$D101_RUN" ]]; then
+          if [[ -n "$D112_RUN" ]]; then
+            test -n "$D101_RUN"
+            python -m py_compile im-results/agent18-raw36-d112-far/compose_live5.py
+            python im-results/agent18-raw36-d112-far/compose_live5.py \
+              --d101-run "$D101_RUN" --d112-run "$D112_RUN" \
+              --inputs /tmp/a29-raw36-dual-archives \
+              --work /tmp/a29-raw36-dual \
+              | tee /tmp/a29-raw36-dual.log
+            test -s /tmp/a29-raw36-dual/raw36-live5-after-d112.json
+            cat /tmp/a29-raw36-dual/raw36-live5-after-d112.json
+          elif [[ -n "$D101_RUN" ]]; then
             python -m py_compile im-results/agent18-raw36-d101/compose_live6.py
             python im-results/agent18-raw36-d101/compose_live6.py \
               --d101-run "$D101_RUN" \
@@ -66,6 +82,8 @@ jobs:
           path: |
             /tmp/a29-raw36-dual/raw36-live7-after-d102-d114.json
             /tmp/a29-raw36-dual/raw36-live6-after-d101.json
+            /tmp/a29-raw36-dual/raw36-live5-after-d112.json
+            /tmp/a29-raw36-dual/d112-live5-source.log
             /tmp/a29-raw36-dual/*-collisions.json
             /tmp/a29-raw36-dual/dual-source.log
             /tmp/a29-raw36-dual/d101-live6-source.log
