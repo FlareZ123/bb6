@@ -148,7 +148,7 @@ def remaining :=
 
 theorem remaining_count : remaining.length = 225 := by decide
 
-/-- Source-conditional Raw55 refinement: the 274-leaf cut is reduced to 247
+/-- Source-conditional Raw55 refinement: the 274-leaf cut is reduced to 225
     residual Cover obligations, at the common global weighted floor. -/
 theorem refined (m : Machine)
     (hm : TNFQuotientCompatible BB6.Agent25Raw55Cut.parent m) :
