@@ -40,6 +40,20 @@ Every one of the 16,628,952 observed `B0` visits had a blank right neighbor. Sin
 
 This is computational evidence only. The proof target is a global invariant strong enough to show that every reachable `B0` configuration has a blank right neighbor. The 100M run does not establish inductiveness.
 
+
+### Why the B0 boundary is almost forced
+
+The only transitions entering state B are:
+
+- `A0=1RB`: writes 1 and moves right (the only nontrivial predecessor for the boundary argument);
+- `B1=0LB` and `F0=0LB`: write 0 and move left, so the cell immediately right of the new B head is the cell just cleared.
+
+Across the 100M run, B0 was entered 16,628,952 times: 16,572,123 times from F0, 56,741 times from B1, and only 88 times from A0. Thus every B0 reached from B1/F0 has a blank right neighbor by the preceding transition itself. The entire nontrivial obligation is the A0 predecessor.
+
+At A0, the two cells to the right had only the following observed patterns: `00` (88 visits) and `11` (360 visits). Hence an A0→B0 entry was always followed by a blank right neighbor at B, while an A0→B1 entry begins a leftward clearing sweep. The D1 four-cell right suffixes observed in the same run were `0111` (360), `0000` (87), `1111` (111,612), `1110` (345), `1011` (261), `1101` (249), `1100` (87), and `1000` (85). The `0111`/`0000` cases are precisely the D1 entries that lead to A0; the initial A0 accounts for the extra `00` case.
+
+This decomposes the proof target: show that every reachable D1 configuration whose right neighbor is blank has the next three cells either `111` or `000`. The former leads to B1, whose `0LB` transition clears a 1 and moves left; the latter leads to B0 with a blank right neighbor. The finite run supports this phase classification but does not prove it inductive. The simulator now records these predecessor and suffix counts as well.
+
 ## Bounded FAR search
 
 Existing workflow `.github/workflows/agent7-far-hard-root.yml` was dispatched for the exact literal-2 table:
