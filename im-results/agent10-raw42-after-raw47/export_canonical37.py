@@ -292,10 +292,11 @@ def prepare(args: argparse.Namespace) -> int:
         folder = work / relative
         if folder.is_dir():
             candidates.update(folder.rglob("*.lean"))
-    # The five Raw39 semantic children are regenerated into the repository by
-    # the workflow's deterministic producers. Raw112Data and FourHoleData are
-    # restored from authenticated nested source archives above, not tracked at
-    # the legacy repository paths used by earlier exports.
+    # The five Raw39 semantic children and the deterministic three-/four-hole
+    # TNF prerequisites are regenerated into the repository by committed
+    # producers. Raw112Data remains sourced from the authenticated nested
+    # archive; FourHoleData must be regenerated even when optional Raw55 mode
+    # is disabled, because it is a dependency of the accepted Canonical37 graph.
     required_raw39_sources = (
         REPO / "im-results/agent11-raw39/Raw39LBComplete.lean",
         REPO / "im-results/agent11-raw39/Raw391LAComplete.lean",
@@ -306,6 +307,12 @@ def prepare(args: argparse.Namespace) -> int:
     for source in required_raw39_sources:
         assert source.is_file(), f"missing regenerated Raw39 producer source: {source}"
         candidates.add(source)
+    tnf_source_root = REPO / "im-results/agent31-three-hole-tnf"
+    tnf_sources = set(tnf_source_root.glob("*.lean"))
+    assert any(source.name == "FourHoleData.lean" for source in tnf_sources), (
+        "missing regenerated deterministic FourHoleData.lean"
+    )
+    candidates.update(tnf_sources)
     for module in ("Raw112Data", "FourHoleData"):
         matches = [source for source in candidates if source.name == module + ".lean"]
         assert matches, f"missing archived producer source: {module}.lean"
