@@ -220,6 +220,7 @@ for (const r of K31) {
     analyzeFamily(`k=${r}+2048*j`, residueInitial(r), 32);
     unresolved.push({ residue: r, status: "closed-within-fuel32" });
   } catch (e) {
+    if (!String(e).includes("fuel exhausted")) throw e;
     unresolved.push({ residue: r, status: "not-closed-within-fuel32" });
   }
 }
