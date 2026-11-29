@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),P=require('../agent16-raw44/search_symbolic_pumps.cjs');
+const nbits=s=>s?BigInt('0b'+[...s].reverse().join('')).toString():'0';
+function emit(i,t,n,j,chunk=1000){let p=P.parse(t),q=0,l='',r='',h=0,cs=[];for(let k=0;k<=n;k++){if(k%chunk===0||k===n)cs.push([k,q,h,nbits(l),nbits(r)]);if(k===n){if(q*2+Number(l[0]||0)!==j||p[j]!==24)throw Error('bad slot');break;}let v=p[q*2+Number(l[0]||0)];if(v===24)throw Error('early stop');let w=String(v>>1&1),L=l.slice(1);if(v&1){l=(r[0]||'0')+w+L;r=r.slice(1);h++}else{l=L;r=w+r;h--}q=v>>2;}
+ let out=['import ChunkRun','set_option maxRecDepth 1000000','set_option maxHeartbeats 0',`namespace BB6.Agent35.Raw44B10LB.Late.Leaf${i}`,'open BB6Coverage BB6.Agent10ZipAudit BB6.Agent31ThreeHole BB6.Agent16PackedZip BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6Coverage.Agent50Zipper BB6Coverage.Agent31Pump',`def table : PartialMachine := FAR.fromCodes ${JSON.stringify(p)}`];
+ for(let a=0;a<cs.length;a++){let [k,q,h,L,R]=cs[a];out.push(`def c${a} : Packed := ⟨${q}, (${h}), ${L}, ${R}⟩`);if(!a){out.push('theorem t0 : prun table 0 (pack start) = some c0 := by rfl');continue;}let prev=cs[a-1][0],d=k-prev;out.push(`theorem s${a} : prun table ${d} c${a-1} = some c${a} := by decide +kernel`,`theorem t${a} : prun table ${k} (pack start) = some c${a} := prun_join table ${prev} ${d} _ _ _ t${a-1} s${a}`);}
+ let slot=`(${j>>1},${Boolean(j&1)})`;out.push(`theorem hr : pread table ${n} = some ${slot} := by rw [pread,t${cs.length-1}]; rfl`,`theorem checked : zipCheck 80621 table (.last ${n} ${slot}) = true := last_checked _ _ _ _ (by decide) hr (by decide +kernel) (by decide +kernel)`,`theorem safe : ∀ m, compatible table m → WeightedBound 80621 m := (certifiedZip 80621 table (.last ${n} ${slot}) (by decide +kernel) (by
+  intro s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide +kernel) checked).sound`,'#print axioms safe',`end BB6.Agent35.Raw44B10LB.Late.Leaf${i}`);return out.join('\n')+'\n';}
+if(require.main===module){const tree=JSON.parse(fs.readFileSync(process.argv[2])),out=process.argv[3]||'.';fs.mkdirSync(out,{recursive:true});for(const line of fs.readFileSync(path.join(__dirname,'late.tsv'),'utf8').trim().split('\n')){let [i,k,n,j]=line.split(' ');if(k==='h'&&+n>=80000)fs.writeFileSync(path.join(out,`Chunk${i}.lean`),emit(+i,tree.hard[+i][0],+n,+j));}}
+module.exports={emit};
