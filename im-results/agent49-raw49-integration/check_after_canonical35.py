@@ -278,7 +278,7 @@ def make_parent_union(work: Path, producer_map, closure, duplicate_versions,
         "claim": {"theorem": PARENT_THEOREM,
                   "parent_table": RAW49_PARENT_TABLE,
                   "weighted_bound": 7014},
-        "source_revision_policy": "per-module source and object SHA256 pins; base, delta, witness and child modules retain their original accepted run identities in artifact-inventory.json",
+        "source_revision_policy": "per-module source and object SHA256 pins; original base, delta, witness and child run identities are recorded in the receipt raw49_artifacts inventory",
         "modules": sorted(entries, key=lambda e: e["module"]),
         "module_count": len(entries),
     }
