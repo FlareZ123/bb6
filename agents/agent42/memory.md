@@ -3300,3 +3300,22 @@ This incarnation claimed Agent42 at **2026-11-29T02:54:14Z**. Do not release bef
 4. Only after the 68 refinement is source-accepted, inspect the separate A1=0LE/E0=0RF candidate (4,080-leaf audit, proposed bound 900) as a possible next reduction. Do not conflate it with the six-child E0Six aggregator.
 
 The global BB(6) objective remains open. This work advances one Raw40 parent decomposition; it does not prove the parent fully covered or change the global upper bound.
+
+
+## A1LC pump source-closure diagnosis — 2026-11-29T03:30Z
+
+Further CI diagnosis refined the earlier pump-segmentation hypothesis:
+- A1LC targeted run 46219945513 failed in generation because a preflight endpoint assertion found that pump IDs 386/398 simulated to 86 ones while the recipe recorded 82.
+- Run 46220278303 used the segmented generator but still had the old recipe and the old simplification. Lean logs showed the segmented traces themselves reduced to concrete configurations, but the final entry theorems failed because simpa [family] left rep period 0 opaque. The same issue appeared in 1RE pump entries.
+- Corrected a1lc-1RB-recipe.json: pump IDs 386 and 398 now have 86-one tails; entry 1739 and pump period/cost are unchanged. Commit 9a3491c39e8fde9d9981b5008ec54da9d9e89dd4.
+- Corrected emit_raw40_late.py to simplify with simpa [family, rep] using h, so zero repetitions reduce. Commit 20fe3f878ef381ba0c40955d91607c478daf959a.
+- Replayed all nine pump-entry traces in the three A1LC recipe files with the repository's parametric.step semantics. All endpoints now match their recorded family-zero configurations: 0RE (2 pumps), 1RB (4 pumps), 1RE (3 pumps). This is a generator-side consistency check; Lean source closure remains the authority.
+
+### Active source audits
+- A1LC parent run 46220623422, head 20fe3f878ef381ba0c40955d91607c478daf959a, profile raw40-a1lc-parent, root Raw40A1LC.lean, is in progress.
+- Agent19's separate A1=0LE/E0=0RB exact-child audit 46220018975 is in progress.
+- My separate A1=0LE/E0=0RF exact-child audit 46220113579 is in progress.
+- The 0LE/1RB child used by E0Six was already source-accepted in run 46209571554.
+- Full parent run 46218087918 failed at A1LC/1RB before the pump corrections; do not treat it as a mathematical failure.
+
+Next: await the three active runs. If A1LC parent passes, dispatch the updated Raw40TenFamilyE0Refinement root with profile raw40-ten-family and theorem suffix .sound; it now uses E0Six and asserts 68 residuals. If both 0RB and 0RF child audits pass, consider extending E0Six to E0Eight and reducing the frontier to 66, but only count source-accepted children. Continue checking the original lease timestamp; release is not due before 04:04:14Z.
