@@ -38,4 +38,7 @@ theorem source_accepted :
 
 #print axioms prune_sound_and_count
 #print axioms source_accepted
+
+theorem source_accepted_v2 := source_accepted
+#print axioms source_accepted_v2
 end BB6.Agent42Raw40TenFamilyE0SeventeenLFCount
