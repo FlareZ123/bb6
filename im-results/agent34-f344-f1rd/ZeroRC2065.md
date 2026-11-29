@@ -1,6 +1,6 @@
 # F1=0RC row 2065: a finite inductive language for an unbounded run-length transducer
 
-**Claim (mathematical derivation plus exhaustive finite-state certificate; original-source Lean acceptance pending).** Every completion of the exact partial machine
+**Claim (original-source Lean accepted).** Every completion of the exact partial machine
 `1RB0RC_0LA---_1LD0RE_1LE0LD_1RF1LD_1RA0RC`
 runs forever on the blank tape. The sole undefined query B1 is never reached. This is the unresolved direct leaf 2065 in the F1=0RC sibling inventory, not the entire five-hole sibling or a global Canonical37 decrement.
 
@@ -63,4 +63,4 @@ The independent sparse-zipper implementation also checks exact agreement for the
 
 ## Remaining integration
 
-Produce the Lean kernel proof of the exact root correspondence (including blank padding and primitive costs) and the finite grammar product invariant, then derive `NeverHalts` for every compatible completion using the original `SweepPumping` projection/soundness lemmas. Once accepted, the exact leaf 2065 can enter the F1=0RC sibling cut generator. This dossier does not claim that cut is complete or that the global 37-parent roster has changed.
+`ZeroRC2065Data.lean`, `ZeroRC2065Language.lean`, `ZeroRC2065Raw.lean`, and `ZeroRC2065.lean` implement the finite language induction, root return, unbounded liveness, and original zipper projection/soundness bridge. The theorem `BB6.Agent34F344F1.ZeroRC2065.never` passed [original-source workflow 46324165847](https://github.com/FlareZ123/bb6/actions/runs/46324165847) on commit `2456e60b1d376150080074decd7238691a79220a`. It is now included in the exact F1=0RC cut generator. Full sibling root closure is separately checked by run 46324365601; no global roster decrement follows from the leaf proof alone.
