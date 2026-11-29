@@ -9,6 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "agent29-raw36"))
+sys.path.insert(0, str(HERE.parent / "agent31-three-hole-tnf"))
 from generate_four_hole import slot, move, refine, parse
 from generate_b1 import farterm, size
 
@@ -16,6 +17,16 @@ MOVES = [w + d + q for w, d, q in product("01", "LR", "ABCDEF")]
 PARENT = "1RB---_1RC---_0RD---_0LD1LA_------_------"
 CUT = 4
 BRANCHES = [0, 1, 4, 7, 8, 9, 10, 12, 13, 14, 16, 19, 20, 22]
+AUDIT_LIMIT = 300
+REGION_LIMIT = 12000
+INLINE_LIMIT = 1500
+
+def literal(p):
+    codes = [
+        24 if m == "---" else 4 * (ord(m[2]) - 65) + 2 * int(m[0]) + int(m[1] == "R")
+        for m in p
+    ]
+    return f"FAR.fromCodes {codes}"
 
 def header(namespace):
     return f"""set_option maxRecDepth 100000
@@ -51,7 +62,7 @@ def generate(census_path, far_path, proofs_path, out):
         raise ValueError(f"wrong source-family cardinalities: far={len(far)} kinds={kinds}")
 
     used = set()
-    def render(p, cut, node):
+    def render(p, cut, node, imports):
         tag, *xs = node
         if tag == "skip":
             raise AssertionError("unexpected retained skip")
@@ -71,6 +82,7 @@ def generate(census_path, far_path, proofs_path, out):
                 return farterm(p, far[key])
             item = evidence[key]
             if item["kind"] == "proven":
+                imports.add(item["module"])
                 return f'.proven {item["namespace"]}.table {item["namespace"]}.never'
             if item["kind"] == "cycle":
                 return f'.cycle {item["entry"]} {item["period"]} {str(item["right"]).lower()} ({item["boundary"]})'
@@ -86,7 +98,7 @@ def generate(census_path, far_path, proofs_path, out):
                 assert child == ["skip"]
                 terms.append(".last 0 (0,false)")
             else:
-                terms.append(render(refine(p, s, mv), max(cut, j % 6 + 1), child))
+                terms.append(render(refine(p, s, mv), max(cut, j % 6 + 1), child, imports))
         return f'.split {n} {slot(s)} (byMove [\n' + ",\n".join(terms) + "\n])"
 
     base_ns = "BB6.Agent18Raw36D112"
@@ -110,25 +122,29 @@ end {base_ns}
 """
     (out / "Raw36D112CoverBase.lean").write_text(base)
 
-    for i in BRANCHES:
-        branch = kids[i]
-        namespace = f"BB6.Agent18Raw36D112Kid{i:02d}"
-        child_expr = f"({base_ns}.d112Child {move(MOVES[i])})"
-        child_table = refine(parse(PARENT), root_slot, MOVES[i])
-        child_cut = max(CUT, i % 6 + 1)
-        name = f"kid{i:02d}"
-        body = []
+    generated_regions = 0
+
+    def write_region(p, cut, node, module, final=None):
+        """Emit one independent source module; large children become imported Covers.
+
+        No large audit value is imported by a semantic parent. Small audit
+        chunks still use the existing source-checked prefix checker.
+        """
+        nonlocal generated_regions
+        generated_regions += 1
+        namespace = f"BB6.Agent18{module}"
         imports = set()
+        body = []
         counter = 0
 
-        def emit(p, cut, node, pexpr, local_name=None):
+        def emit_audit(p, cut, node, pexpr, local_name=None):
             nonlocal counter
             if local_name is None:
                 counter += 1
-                local_name = f"{name}_part{counter}"
-            if size(node) <= 300:
+                local_name = f"auditPart{counter}"
+            if size(node) <= AUDIT_LIMIT:
                 body.append(
-                    f"def {local_name} : Audit := {render(p, cut, node)}\n"
+                    f"def {local_name} : Audit := {render(p, cut, node, imports)}\n"
                     f"theorem {local_name}_checked : BB6.Agent29CanonicalFast.check 2600 {pexpr} {cut} {local_name} = true := "
                     f"by rw [← BB6.Agent29CanonicalPrefix.prefixCheck_eq]; rfl\n"
                 )
@@ -136,21 +152,17 @@ end {base_ns}
             assert node[0] == "split"
             _, n, s, children = node
             assert len(children) == 24 and p[s] == "---" and s // 2 < cut
-            terms = []
-            checks = []
+            terms, checks = [], []
             for j, (mv, child) in enumerate(zip(MOVES, children)):
                 if j % 6 > cut:
                     assert child == ["skip"]
                     terms.append("(.last 0 (0,false))")
                     checks.append("(by rfl)")
                 else:
-                    child_expr2 = f"(refine {pexpr} {slot(s)} (some {move(mv)}))"
-                    child_name = emit(
-                        refine(p, s, mv), max(cut, j % 6 + 1), child,
-                        child_expr2,
-                    )
-                    terms.append(child_name)
-                    checks.append(child_name + "_checked")
+                    child_expr = f"(refine {pexpr} {slot(s)} (some {move(mv)}))"
+                    cn = emit_audit(refine(p, s, mv), max(cut, j % 6 + 1), child, child_expr)
+                    terms.append(cn)
+                    checks.append(cn + "_checked")
             xs = "[" + ",".join(terms) + "]"
             body.append(
                 f"def {local_name} : Audit := .split {n} {slot(s)} (byMove {xs})\n"
@@ -160,38 +172,79 @@ end {base_ns}
             )
             return local_name
 
-        emit(child_table, child_cut, branch, child_expr, name)
-        mv = move(MOVES[i])
-        body.append(
-            f"theorem {name}_bound : ∀ m, compatible {child_expr} m → WeightedBound 2600 m :=\n"
-            f"  BB6.Agent29CanonicalFast.bound 2600 {child_expr} {child_cut} {name} (by decide)\n"
-            f"    (supportOK_sound _ _ (by decide)) ({base_ns}.d112Child_root {mv})\n"
-            f"    ({base_ns}.d112Child_nohalt {mv}) {name}_checked\n"
-            f"theorem {name}_cover : Cover (WeightedBound 2600) {child_expr} :=\n"
-            f"  Cover.leaf {child_expr} {name}_bound\n#print axioms {name}_bound\n"
-        )
+        def audit_cover(p, cut, node, name):
+            tab = f"{name}_table"
+            audit = f"{name}_audit"
+            body.append(f"def {tab} : PartialMachine := {literal(p)}\n")
+            emit_audit(p, cut, node, tab, audit)
+            body.append(
+                f"theorem {name}_cover : Cover (WeightedBound 2600) {tab} :=\n"
+                f"  Cover.leaf _ (BB6.Agent29CanonicalFast.bound 2600 {tab} {cut} {audit}\n"
+                f"    (by decide) (supportOK_sound _ _ (by decide)) (by decide)\n"
+                f"    (BB6.Agent18CanonicalJoin.fromCodes_nohalt _) {audit}_checked)\n"
+            )
+            return tab, f"{name}_cover"
 
-        branch_keys = set()
-        def collect(p, node, cut):
-            tag, *xs = node
-            if tag == "open":
-                branch_keys.add(p)
-            elif tag == "split":
-                _, s, children = xs
-                for j, (mv2, child) in enumerate(zip(MOVES, children)):
-                    if j % 6 <= cut:
-                        collect(refine(p, s, mv2), child, max(cut, j % 6 + 1))
-        collect(child_table, branch, child_cut)
-        for key in branch_keys:
-            item = evidence.get(key)
-            if item and item["kind"] == "proven":
-                imports.add(item["module"])
+        root = "regionRoot"
+        if size(node) <= REGION_LIMIT:
+            tab, proof = audit_cover(p, cut, node, root)
+        else:
+            assert node[0] == "split"
+            _, n, s, children = node
+            assert len(children) == 24 and p[s] == "---" and s // 2 < cut
+            tab = root + "_table"
+            proof = root + "_cover"
+            body.append(f"def {tab} : PartialMachine := {literal(p)}\n")
+            terms = []
+            for j, (mv, child) in enumerate(zip(MOVES, children)):
+                if j % 6 > cut:
+                    assert child == ["skip"]
+                    terms.append("(by omega)")
+                    continue
+                cp = refine(p, s, mv)
+                cc = max(cut, j % 6 + 1)
+                if size(child) > INLINE_LIMIT:
+                    submodule = f"{module}S{j:02d}"
+                    subtab, subproof = write_region(cp, cc, child, submodule)
+                    imports.add(submodule)
+                else:
+                    subtab, subproof = audit_cover(cp, cc, child, f"local{j:02d}")
+                terms.append(
+                    f"(fun _ => BB6.Agent18CanonicalJoin.transport _ {subtab} (by decide) {subproof})"
+                )
+            body.append(
+                f"theorem {proof} : Cover (WeightedBound 2600) {tab} :=\n"
+                f"  BB6.Agent18CanonicalJoin.join24 2600 {tab} {cut} {n} {slot(s)}\n"
+                f"    (by decide) (supportOK_sound _ _ (by decide)) (by decide) (by decide)\n    "
+                + "\n    ".join(terms) + "\n"
+            )
+
+        body.append(f"#print axioms {proof}\n")
+        if final is not None:
+            final_name, final_expr = final
+            body.append(
+                f"theorem {final_name} : Cover (WeightedBound 2600) {final_expr} :=\n"
+                f"  BB6.Agent18CanonicalJoin.transport _ {tab} (by decide) {proof}\n"
+                f"#print axioms {final_name}\n"
+            )
+
         import_lines = "".join(f"import {m}\n" for m in sorted(imports))
-        (out / f"Raw36D112Kid{i:02d}.lean").write_text(
+        (out / f"{module}.lean").write_text(
             f"import Raw36D112CoverBase\n{import_lines}" +
             header(namespace) + "\n".join(body) + f"\nend {namespace}\n"
         )
-        print(f"generated {name}: nodes={size(branch)} proof_modules={len(imports)}", flush=True)
+        return f"{namespace}.{tab}", f"{namespace}.{proof}"
+
+    for i in BRANCHES:
+        branch = kids[i]
+        module = f"Raw36D112Kid{i:02d}"
+        child_expr = f"({base_ns}.d112Child {move(MOVES[i])})"
+        child_table = refine(parse(PARENT), root_slot, MOVES[i])
+        child_cut = max(CUT, i % 6 + 1)
+        before = generated_regions
+        write_region(child_table, child_cut, branch, module,
+                     (f"kid{i:02d}_cover", child_expr))
+        print(f"generated kid{i:02d}: nodes={size(branch)} regions={generated_regions-before}", flush=True)
 
     rendered = set()
     def scan(p, node, cut):
@@ -213,7 +266,7 @@ end {base_ns}
     root_lines = [
         "import Raw36D112CoverBase",
         *[f"import Raw36D112Kid{i:02d}" for i in BRANCHES],
-        "open BB6Coverage",
+        "open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot",
         f"namespace {root_ns}",
         "theorem d112_full_cover : Cover (WeightedBound 2600) d112parent :=",
         "  d112_cut",
@@ -225,7 +278,8 @@ end {base_ns}
         "parent": PARENT, "cut": CUT, "open": len(opens),
         "branches": BRANCHES, "rendered": len(rendered), "far": len(far),
         "proven": kinds["proven"], "cycle": kinds["cycle"], "last": kinds["last"],
-        "weighted_bound": 2600,
+        "weighted_bound": 2600, "semantic_regions": generated_regions,
+        "region_limit": REGION_LIMIT, "inline_limit": INLINE_LIMIT,
     }, indent=2, sort_keys=True) + "\n")
     print("generated complete D112 parent Cover source", flush=True)
 
