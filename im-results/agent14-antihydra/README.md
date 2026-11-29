@@ -72,6 +72,44 @@ A zero balance at a zero digit is exactly the halt; if balance ever became negat
   \]
   The paper gives nonperiodicity/complexity and transcendence criteria, but these do not supply the required unweighted prefix Hamming-weight bound. In particular, do not mistake a complexity lower bound or nonperiodicity for a discrepancy theorem.
 
+### Exact single-orbit form and the rational-base normality conjecture
+
+Let
+\[
+A_n:=a(n)=T_{3/2}^{\,n}(8),\qquad T_{3/2}(x)=\left\lfloor\frac{3x}{2}\right\rfloor.
+\]
+The formal complement identity says that the minimal-word digit is
+\[
+w_n=1\quad\Longleftrightarrow\quad A_n\equiv0\pmod2.
+\]
+Thus \(S_n\) is exactly the number of even terms among
+\(A_0,\ldots,A_{n-1}\), and the credit is
+\[
+B_n=3S_n-n.
+\]
+The exact all-prefix criterion is therefore
+\[
+\boxed{\text{Antihydra never halts}
+\quad\Longleftrightarrow\quad
+\forall n,\ n\leq3S_n
+\quad\Longleftrightarrow\quad
+S_n\geq\lceil n/3\rceil.}
+\]
+This equivalence is now formalized as no_halt_iff_prefix_weight in
+[RationalBaseMinimalWord.lean](RationalBaseMinimalWord.lean).
+It is stronger and cleaner than checking only the balance at selected zero digits.
+
+The connection to Andrieu–Eliahou–Vivion is especially precise. Their Conjecture 1.6 asks for equidistribution of every orbit of
+\(T_{p/q}(x)=\lfloor px/q\rfloor\) modulo every \(q^k\); Theorem 1.7 proves this equivalent to their minimal-word normality Conjecture 1.2. The single instance \((p,q,x_0,k)=(3,2,8,1)\) would give
+\[
+\frac{S_n}{n}\longrightarrow\frac12,
+\]
+which is asymptotically stronger than the required one-sided threshold \(1/3\). However, asymptotic density alone only gives eventual prefix safety. A complete Antihydra proof still needs an effective cutoff \(N\), together with exact verification of every prefix below \(N\). A weaker sufficient research target than full normality is
+\[
+\liminf_{n\to\infty}\frac{S_n}{n}>\frac13
+\]
+plus that finite-prefix check. The paper's related 4/3 termination conjecture asks only that both digits occur; that qualitative property is far weaker than this quantitative prefix bound.
+
 The next mathematical step is therefore not another finite parity sweep: it is a proof (or a counterexample) for the one-sided prefix inequality above, potentially using the 2-adic expansion of -21 together with a quantitative real/2-adic argument.
 
 ## New exact variable-length odd-block theorem
