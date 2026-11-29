@@ -798,6 +798,11 @@ jobs:
           set -euo pipefail
           root=im-results/agent25-raw43
           work=/tmp/a25-b1la-complete
+          # Recreate the common generated imports of CanonicalPartial; child batch
+          # sources still come exclusively from authenticated producer artifacts.
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
           source_roots=()
           for v in 0la 0lb 0lc 0ld 0le 0rc 0re 1lb 1lc 1le 1rc 1re; do
             id=$(jq -er --arg v "$v" '.[$v]|tostring|select(test("^[0-9]+$"))' <<< "$PINS")
@@ -873,6 +878,11 @@ jobs:
           set -euo pipefail
           root=im-results/agent25-raw43
           work=/tmp/a25-b1le-complete
+          # Recreate the common generated imports of CanonicalPartial; child batch
+          # sources still come exclusively from authenticated producer artifacts.
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
           source_roots=()
           for v in 0la 0lb 0lc 0ld 0le 0lf 0ra 0rc 0re 0rf 1la 1lb 1lc 1le 1lf 1ra 1rb 1rc 1re 1rf; do
             id=$(jq -er --arg v "$v" '.[$v]|tostring|select(test("^[0-9]+$"))' <<< "$PINS")
