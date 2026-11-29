@@ -192,7 +192,7 @@ theorem validOfRootRuns (w : Witness) (z : RelCfg)
     Valid w := by
   have e₁ : wrun₁ w = some z := (fastRun_eq _ _ _).trans hr₁
   have e₂ : wrun₂ w = some z := (fastRun_eq _ _ _).trans hr₂
-  exact ⟨h₁, h₂, e₁.trans e₂.symm, by rw [e₁]⟩
+  exact ⟨h₁, h₂, e₁.trans e₂.symm, by rw [e₁]; rfl⟩
 
 theorem group356Valid : Valid group356Witness :=
   validOfRootRuns group356Witness group356Common
