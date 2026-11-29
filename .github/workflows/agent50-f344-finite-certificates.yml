@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, entry0, bridge0, entry1, bridge1, bridge2]
+        options: [phases, pump, anchor, entry0, bridge0, entry1, bridge1, bridge2, pump_entry]
         default: phases
         required: true
 permissions:
@@ -379,5 +379,44 @@ jobs:
             im-results/agent50-f344-block-transducer/PhasePrefixes.lean
             im-results/agent50-f344-block-transducer/Bridge${{ inputs.target == 'bridge1' && '1' || '2' }}Endpoint.lean
             im-results/agent50-f344-block-transducer/HierBridge${{ inputs.target == 'bridge1' && '1' || '2' }}*.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+
+  pump_entry:
+    if: inputs.target == 'pump_entry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the exact phase-3 pre-event input
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-f344
+          python3 "$d/generate_pump_entry_input.py" /tmp/a50-f344/pump-entry.in /tmp/a50-f344/pump-entry.json
+      - name: Replay the final finite entry through the literal block checker
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/replay
+          /tmp/a50-f344/replay /tmp/a50-f344/pump-entry.dag /tmp/a50-f344/pump-entry.in 2> /tmp/a50-f344/replay.log
+          python3 "$d/verify_pump_entry_dag.py" /tmp/a50-f344/pump-entry.dag /tmp/a50-f344/pump-entry.json
+      - name: Independently replay the pump and verify its translation
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          g++ -std=c++20 -O3 "$d/pump_verify.cpp" -o /tmp/a50-f344/pump-verify
+          /tmp/a50-f344/pump-verify | tee /tmp/a50-f344/pump-verify.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-pump-entry-hierarchical-dag
+          path: |
+            /tmp/a50-f344/pump-entry.in
+            /tmp/a50-f344/pump-entry.json
+            /tmp/a50-f344/pump-entry.dag
+            /tmp/a50-f344/replay.log
+            /tmp/a50-f344/pump-verify.log
           retention-days: 60
           if-no-files-found: warn
