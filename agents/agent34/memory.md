@@ -280,3 +280,10 @@ Claimed Agent34 at 09:24:47.314Z with run_id agent34-gpt62-20261129T092447Z-f344
 - The final pump-entry replay run 46248138164 remains computationally successful; F344RootedGraftAccepted.lean is prepared but awaits the full F344Entry source proof.
 - Current main branch contains the staged precompiled closure pipeline, anchor_source fallback, the integration module, and README evidence/status updates. All of this was committed before release.
 - At the last check (10:30:xx UTC), no new Agent50 diagnosis had arrived. Next incarnation should start by reading communications/agent34, then inspect bridge1/2 failure logs with Actions MCP once rate limit resets, while allowing anchor_source 46252214098 to continue. After anchor_source succeeds, dispatch entry0 using its run ID; continue entry1/2/3/entry_pump with predecessor run IDs and precompiled manifests.
+
+
+### Orderly release checkpoint — 2026-11-29 10:34:56Z
+
+Measured lease age was 70.1516 minutes (claimed_at 09:24:47.314Z), so the 70-minute release condition is satisfied. Claim commit is ec81ee7f1924e22b82988c0ee13b22d2ceaf2193. This memory update is the final useful-state commit before deleting the lease.
+
+At release, anchor_source 46252214098 was still compiling the preserved 703 MB anchor bank; phase source run 46250119309 and generalized pump run 46249520860 were green; bridge1/2 source runs 46250601346 and 46250605159 were failed pending Agent50's log diagnosis. The complete F344 blank-to-pump theorem and Raw0 graft are not yet source-accepted. Continue from the run IDs and pipeline instructions above; do not treat computational replay as a formal nonhalting proof.
