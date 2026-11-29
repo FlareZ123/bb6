@@ -6,7 +6,10 @@ open F368.Grammar
 theorem px_complement (p : Bool) (w : List Bool) : px (!p) w = complementXor p w := by
   induction w generalizing p with
   | nil => rfl
-  | cons b bs ih => cases p <;> cases b <;> simp [px,complementXor,ih]
+  | cons b bs ih =>
+    have h0 : px true bs = complementXor false bs := ih false
+    have h1 : px false bs = complementXor true bs := ih true
+    cases p <;> cases b <;> simp [px,complementXor,h0,h1]
 
 /-- Applies to every successful normalized source return, not only cap302. -/
 theorem source_step {w v : List Bool} {s t : List Tok} (h : Degree.Step (w,s) (v,t)) :
@@ -21,8 +24,10 @@ theorem source_step {w v : List Bool} {s t : List Tok} (h : Degree.Step (w,s) (v
   · simp [hp,pending] at hscan hg
     obtain ⟨u,rfl,_⟩ := hg
     refine ⟨(splitBlocks u).1,?_⟩
-    rw [hv, splitBlocks]
-    rw [← List.singleton_append, ← List.append_assoc, hscan]
+    rw [hv]
+    have hs : (splitBlocks (.u::u)).1 = false :: (splitBlocks u).1 := by
+      cases he : splitBlocks u <;> simp [splitBlocks,he]
+    rw [hs, ← List.singleton_append, ← List.append_assoc, hscan]
 
 theorem source_path {n : Nat} {a b : List Bool × List Tok} (h : Degree.Path n a b) :
     WordPath n a.1 b.1 := by
