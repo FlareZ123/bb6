@@ -128,17 +128,19 @@ def run_direct(args):
                 'Box33D18V12QuadCounter',
                 'BB6.Agent13.Box33D18V12QuadCounter',
                 f' {str(b).lower()}')
-        # Two additional F1 leaves are closed by the ternary frontier-counter proof.
+        # Four finite-word counters and the left-growing regular-language invariant.
         for variant,t in [
-            (False,[8,24,11,17,1,13,18,13,12,15,4,0]),
-            (True, [8,24,11,17,1,13,18,13,12,11,4,0]),
+            ('ternaryD',[8,24,11,17,1,13,18,13,12,15,4,0]),
+            ('ternaryC',[8,24,11,17,1,13,18,13,12,11,4,0]),
+            ('quadB',[8,15,11,20,1,13,18,13,12,24,8,0]),
+            ('quadA',[8,15,11,20,1,13,18,13,12,24,4,0]),
         ]:
-            nm=f'v18v12frontier{int(variant)}'
+            nm=f'v18v12{variant}'
             known[tuple(t)]=nm
-            known_specs[nm]=(
-                'Box33D18V12FrontierCounter',
-                'BB6.Agent13.Box33D18V12FrontierCounter',
-                f' {str(variant).lower()}')
+            known_specs[nm]=('Box33D18V12CounterFamily','BB6.Agent13.Box33D18V12CounterFamily',f' .{variant}')
+        nm='v18v12left'
+        known[(8,24,11,18,1,13,18,3,12,0,4,21)]=nm
+        known_specs[nm]=('Box33D18V12LeftCounter','BB6.Agent13.Box33D18V12LeftCounter','')
     if (d,v)==(18,16):
         for i,t in enumerate([[8,18,11,7,1,13,18,4,16,22,0,10],[8,20,11,7,1,13,18,4,16,24,0,10],[8,22,11,7,1,13,18,4,16,10,0,18],[8,24,11,7,1,13,18,4,16,10,0,20],[8,7,11,9,1,13,18,22,16,0,4,14],[8,11,11,0,1,13,18,22,16,3,23,19]]):
             nm=f'v18v16m{i}';known[tuple(t)]=nm
