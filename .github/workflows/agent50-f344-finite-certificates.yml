@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join]
         default: phases
         required: true
       finite_phases_run_id:
@@ -25,6 +25,11 @@ on:
         required: false
       anchor_source_run_id:
         description: Optional run containing the recompiled anchor artifact with cached oleans
+        type: string
+        default: ''
+        required: false
+      compressed_anchor_run_id:
+        description: Run containing independently source-checked compressed anchor
         type: string
         default: ''
         required: false
@@ -979,7 +984,7 @@ jobs:
 
 
   suffix_join:
-    if: inputs.target == 'suffix_join'
+    if: inputs.target == 'suffix_join' || inputs.target == 'compressed_join'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -994,11 +999,20 @@ jobs:
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent31-three-hole-tnf/generate_four_hole.py
       - name: Restore independently source-checked blank anchor
+        if: inputs.target == 'suffix_join'
         uses: actions/download-artifact@v4
         with:
           name: f344-blank-anchor-source
           path: /tmp/a50-join/inputs/anchor
           run-id: ${{ inputs.anchor_source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore independently source-checked compressed anchor
+        if: inputs.target == 'compressed_join'
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-compressed-anchor
+          path: /tmp/a50-join/inputs/anchor
+          run-id: ${{ inputs.compressed_anchor_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore independently source-checked frontier-to-pump proof
         uses: actions/download-artifact@v4
@@ -1017,10 +1031,15 @@ jobs:
           # Original generated source is required as well as compiled objects.
           # The closure compiler independently checks all hashes and dependencies.
           find "$root/inputs" -type f -name '*.lean' \
-            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' \) -exec cp {} "$d/" \;
-          test -s "$d/AnchorEndpoint.lean"
+            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'AnchorMacro*.lean' -o -name 'AnchorGap*.lean' -o -name 'CompressedAnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' \) -exec cp {} "$d/" \;
           test -s "$d/F344Suffix.lean"
-          cp "$d/F344EntryFromSuffix.lean" "$d/F344Entry.lean"
+          if [ "${{ inputs.target }}" = compressed_join ]; then
+            test -s "$d/CompressedAnchorEndpoint.lean"
+            cp "$d/F344EntryFromCompressed.lean" "$d/F344Entry.lean"
+          else
+            test -s "$d/AnchorEndpoint.lean"
+            cp "$d/F344EntryFromSuffix.lean" "$d/F344Entry.lean"
+          fi
           python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 \
             --manifest "$root/manifest.json" --label f344-blank-to-pump \
             --precompiled-manifest "$root/merged-manifest.json" --precompiled-dir "$root/merged" \
