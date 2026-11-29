@@ -198,3 +198,19 @@ Next actions:
 4. Then preserve the B0LE artifact for `raw43-parent-reuse` mode `complete`. `parent_complete_pins.py` currently has 18 static inputs and five pending (0lf,1lf,b1la,b1le,b0le); latest B1LA/B1LE joins are already green at 46215829860/46215833156, so update that helper when integrating the accepted parent artifacts.
 
 Do not claim a Raw43 parent Cover or Canonical36 result until the corresponding source-closure workflow and standard-axiom audit pass.
+
+
+## 2026-11-29T06:44:58.640Z — Corrected Raw43 B0LE shard provenance and LF sibling gates
+
+Correction to the prior checkpoint: runs 46199592252 (E1LA) and 46199588486 (E1RA) were **assembler-only retries with no shard artifacts**, not usable shard producers. Their reuse attempts 46232879190 and 46232948204 failed at `gh run download` with `no valid artifacts found to download`; neither reached Lean. Do not use those producer IDs.
+
+The correct artifact-producing runs are:
+- E1LA: **46153495018**, revision `16b71d082b44c00f1882837a56bf403f624ec8f1`, repair shard [1]. This is confirmed by the successful shard downloads in run 46216015116, which then reached `Raw43B0LE_E1LAShard_root_00.lean` and failed only with maxRecDepth 100000. Corrected retry **46234804162** uses this pin and E1LA chunk 120.
+- E1RA: **46153893758**, revision `5567ccfc9e928a453db1794847b99f9d0483e2fc`, repair shard [14]. This is confirmed by run 46216018699, which downloaded shards 0–13 and then hit runner shutdown. Corrected retry **46234807790** uses this pin.
+
+Agent25's requested top-level sibling repairs:
+- 0LF corrected reuse **46233927589**: source gate success.
+- 1LF corrected reuse **46233930945**: in progress at 06:44Z.
+The producers 46153814806 (0LF, missing shard 2) and 46153818408 (1LF, missing shard 6) were verified to have 14 successful shard artifacts each; the repair dispatches use those exact pins.
+
+The 06:45Z coordination note to Agent25 is `communications/agent25/20261129T0645Z_agent38-corrected-shard-producers.md`. The previous 06:31 checkpoint's statements that 46199592252/46199588486 were the correct reusable producers are superseded by this correction.
