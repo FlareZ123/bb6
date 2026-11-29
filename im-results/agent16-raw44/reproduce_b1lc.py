@@ -116,6 +116,7 @@ def main():
         r=json.loads(subprocess.check_output(['node','-e','const s=require(process.argv[1]); const p=process.argv[2].replaceAll("_","").match(/.../g).map(s.enc); console.log(JSON.stringify(s.ngram(p,Number(process.argv[3]),2000000)))',str(HERE/'canonical_search.cjs'),t,str(k)]));assert r['ok']
         mod=stem+'Deep'+str(i);name=NS+'.Deep'+str(i);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+ngram_src(name,t,k,r['edges'],r['ids']),False);fixed[t]=(mod,name+'.table',name+'.never')
     for i,t,p,n in W['counter']:fixed[t]=('Raw44B1LC96Counter',p,n)
+    for i,t,mod,p,n in W.get('external',[]):fixed[t]=(mod,p,n)
     cycles={t:f'.closed (.cycle {e} {k} {str(r).lower()} ({b}))' for _,t,e,k,r,b in W['cycle']}
     lasts={t:f'.closed (.last {n} {slot(j)})' for _,t,n,j in W.get('last',[])}
     assert set(fixed)|set(cycles)|set(lasts)=={t[0] for t in data['hard']}
