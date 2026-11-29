@@ -426,8 +426,8 @@ zero-lb-census:
           test -f "$L/lean/libcadical.a"
           g++ -O3 -std=c++17 "$D/next/far_cegis.cpp" "$L/lean/libcadical.a" "$L/libc++.a" "$L/libc++abi.a" -lpthread -o /tmp/far_cegis
           S=$(printf '%02d' '${{ matrix.shard }}')
-          /tmp/far_cegis "$C/shard-$S.txt" "$C/oneRD_leancert_bank.txt" "$W/hits.tsv" 6 0.12 2>&1 | tee "$W/cegis.log"
-          python "$D/next/zero_lb.py" summarize --shard "$C/shard-$S.txt" --hits "$W/hits.tsv" --out "$W" --shard-index '${{ matrix.shard }}'
+          /tmp/far_cegis "$C/shard-$S.txt" "$C/oneRD_leancert_bank.txt" "$W/hits.tsv" 8 0.2 2>&1 | tee "$W/cegis.log"
+          python "$D/next/zero_lb.py" summarize --shard "$C/shard-$S.txt" --hits "$W/hits.tsv" --out "$W" --shard-index '${{ matrix.shard }}' --max-dim 8 --seconds-per-dim 0.2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -463,6 +463,12 @@ zero-lb-census:
         with:
           pattern: raw54-zero-lb-cegis-*
           path: /tmp/raw54-zero-lb-shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerd-generated
+          run-id: '46130918355'
+          github-token: ${{ github.token }}
+          path: /tmp/raw54-onerd-generated
       - name: Merge exact shard receipts, emit FAR certificates, and kernel-check
         run: |
           set -euo pipefail
@@ -474,6 +480,12 @@ zero-lb-census:
           python "$D/next/zero_lb.py" merge --census "$C" --shards /tmp/raw54-zero-lb-shards --out "$W"
           python "$D/next/emit_far.py" "$W/hits.tsv" "$G" 16 Raw54ZeroLBCegis
           python "$D/next/zero_lb.py" aggregate --census "$C" --summary "$W/summary.json" --generated "$G" --output "$G/Raw54ZeroLBResidualBank.lean"
+          BANK=$(find /tmp/raw54-onerd-generated -name Raw54OneRDBank.lean -print -quit)
+          test -n "$BANK"
+          COMPLETE=$(python -c 'import json,sys; print(str(json.load(open(sys.argv[1]))["complete_residual_bank"]).lower())' "$W/summary.json")
+          if [[ "$COMPLETE" == "true" ]]; then
+            python "$D/next/zero_lb.py" branch --tree "$C/tree.json" --bank "$BANK" --dossier "$D" --out "$G" --max-nodes 2500 --greedy-dim 7
+          fi
           mapfile -t roots < <(find "$G" -maxdepth 1 -name '*.lean' -type f | sort)
           mapfile -t modules < <(find "$G" -maxdepth 1 -name 'Raw54ZeroLBCegis*.lean' -type f | sort)
           theorem_args=()
@@ -483,12 +495,20 @@ zero-lb-census:
           done
           theorem_args+=("BB6.Agent8Raw54.ZeroLBResidualBank.joinedCovered")
           MAIN=BB6.Agent8Raw54.ZeroLBResidualBank.joinedCovered
-          if grep -q 'theorem covered :' "$G/Raw54ZeroLBResidualBank.lean"; then
+          EXTRA=()
+          if [[ "$COMPLETE" == "true" ]]; then
             theorem_args+=("BB6.Agent8Raw54.ZeroLBResidualBank.covered")
-            MAIN=BB6.Agent8Raw54.ZeroLBResidualBank.covered
+            if grep -q 'theorem coverWith ' "$G/Raw54ChoiceBranch.lean"; then
+              theorem_args+=("BB6.Agent8Raw54.ChoiceBranches.Raw54ChoiceBranch.coverWith")
+            else
+              theorem_args+=("BB6.Agent8Raw54.ChoiceBranches.Raw54ChoiceBranch.cover")
+            fi
+            theorem_args+=("BB6.Agent8Raw54.ChoiceBranches.Raw54ChoiceBranchClosed.cover")
+            MAIN=BB6.Agent8Raw54.ChoiceBranches.Raw54ChoiceBranchClosed.cover
+            EXTRA+=(--parent-table "1RB---_1RC---_0RD---_1LD0LE_---0LB_------")
           fi
           python im-results/agent13-coverage/unpack.py
-          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W/compiled" --jobs 4 --manifest "$W/compiled/manifest.json" --label "Raw54 E1=0LB residual FAR bank" --theorem "$MAIN" --weighted-bound 100000 --artifact-name raw54-zero-lb-residual-bank --provenance-input "$C/tree.json" --provenance-input "$C/open.txt" --provenance-input "$C/oneRD_leancert_bank.txt" --provenance-input "$W/hits.tsv" "${roots[@]}" 2>&1 | tee "$W/compile.log"
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W/compiled" --jobs 4 --manifest "$W/compiled/manifest.json" --label "Raw54 E1=0LB residual FAR bank" --theorem "$MAIN" --weighted-bound 100000 --artifact-name raw54-zero-lb-residual-bank "${EXTRA[@]}" --provenance-input "$C/tree.json" --provenance-input "$C/open.txt" --provenance-input "$C/oneRD_leancert_bank.txt" --provenance-input "$BANK" --provenance-input "$W/hits.tsv" "${roots[@]}" 2>&1 | tee "$W/compile.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "${theorem_args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
