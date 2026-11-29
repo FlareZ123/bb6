@@ -16,7 +16,7 @@ from lc_prefix import HEAVY, PARENT
 PACKED_RUN = 46229870586
 PACKED_ART = 15297598980
 
-def join(work, specifications, sources, theorem, label, parent=None):
+def join(work, specifications, sources, theorem, label, parent=None, bound=100000):
     work.mkdir(parents=True, exist_ok=False)
     inputs = work / "inputs"
     provenance = []
@@ -60,7 +60,7 @@ def join(work, specifications, sources, theorem, label, parent=None):
                        extra_source_roots=[merged], manifest_path=path, manifest_only=True,
                        artifact_dir=merged, label=label,
                        provenance_inputs=[Path(__file__), receipt_path],
-                       theorem=theorem, parent_table=parent, weighted_bound=100000,
+                       theorem=theorem, parent_table=parent, weighted_bound=bound,
                        artifact_name=label)
     final = json.loads(path.read_text())
     final["source_revisions"] = sorted(set(final["source_revisions"]) | set(union["source_revisions"]))
