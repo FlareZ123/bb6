@@ -49,15 +49,15 @@ theorem sieve_sound (B fuel n r k : Nat)
     · split at hc
       · rename_i hsingle
         have hz : j=0 := by
-          by_contra hh
-          have he : j=j-1+1 := by omega
-          have hm : 2^(n+1)*j=2^(n+1)*(j-1)+2^(n+1) := by
-            conv_lhs => rw [he,Nat.mul_add,Nat.mul_one]
-          omega
+          cases j with
+          | zero => rfl
+          | succ j =>
+            rw [Nat.mul_succ] at hj
+            omega
         have hkr : k=r := by simp only [hz,Nat.mul_zero,Nat.add_zero] at hj; exact hj
         subst k
         refine ⟨min 52 (24*r+18),Nat.min_le_right _ _,?_⟩
-        exact Bool.not_eq_true.mp hc
+        cases htest : farTest (min 52 (24*r+18)) r <;> simp_all
       · cases fuel with
         | zero => simp at hc
         | succ f =>
@@ -103,7 +103,7 @@ theorem sieve_root_exclusion {B fuel k A t : Nat}
   simp only [Nat.mul_zero,Nat.add_zero] at hy
   exact Bool.noConfusion (hno.symm.trans hy)
 
-/-- Small independent cases and the compressed 0..100000 certificate.
+/- Small independent cases and the compressed 0..100000 certificate.
 All checks are kernel evaluation of the exact Boolean test. -/
 set_option maxHeartbeats 0 in
 theorem sieve_100000_even : sieve 100000 17 0 0=true := by decide +kernel
@@ -118,8 +118,8 @@ theorem farOne_100000_excluded {k A t : Nat}
       (by decide) hk hh sieve_100000_even sieve_100000_odd hA
   · have hs : k=0∨k=1 := by omega
     rcases hs with rfl|rfl
-    · exact farOne_excluded_of_test hA (by decide +kernel)
-    · exact farOne_excluded_of_test hA (by decide +kernel)
+    · exact farOne_excluded_of_test (k:=0) hA (by decide +kernel)
+    · exact farOne_excluded_of_test (k:=1) hA (by decide +kernel)
 
 #print axioms sieve_sound
 #print axioms sieve_root_exclusion
