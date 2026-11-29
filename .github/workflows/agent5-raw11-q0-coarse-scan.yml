@@ -62,6 +62,14 @@ on:
         description: Internal compile deadline in seconds for recover-batches (keep below runner interruption window)
         type: string
         default: '120'
+      split_roots:
+        description: JSON array of frozen terminal roots to re-express with smaller proof modules
+        type: string
+        default: '[]'
+      split_revision:
+        description: Exact commit containing split_frozen.py and Agent5CoarseRowPartition.lean
+        type: string
+        default: 'd37a5f5480002d981c22ee520679102f84482882'
       root_filter:
         description: Optional JSON array of exact generated root module names to compile in recover-batches
         type: string
@@ -978,6 +986,37 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Re-express oversized frozen proof modules
+        env:
+          SPLIT_ROOTS: ${{ inputs.split_roots }}
+          SPLIT_REVISION: ${{ inputs.split_revision }}
+        run: |
+          set -euo pipefail
+          if [ "$SPLIT_ROOTS" = '[]' ]; then exit 0; fi
+          python - <<'PY'
+          import json, os, pathlib, re
+          roots = json.loads(os.environ['SPLIT_ROOTS'])
+          if not isinstance(roots, list) or not roots or len(set(roots)) != len(roots):
+              raise SystemExit('split_roots must be a nonempty unique root array')
+          if not re.fullmatch(r'[0-9a-f]{40}', os.environ['SPLIT_REVISION']):
+              raise SystemExit('split_revision must be an exact commit SHA')
+          for root in roots:
+              if not isinstance(root, str) or not re.fullmatch(r'Agent5Q0Coarse[0-9]+Sub_root_[0-9_r]+', root):
+                  raise SystemExit(f'invalid split root {root!r}')
+              if not pathlib.Path('/tmp/coarse-generated', root+'.lean').is_file():
+                  raise SystemExit(f'missing frozen source {root}')
+          pathlib.Path('/tmp/split-roots.txt').write_text('\n'.join(roots)+'\n')
+          PY
+          git fetch --no-tags --depth=1 origin "$SPLIT_REVISION"
+          mkdir -p /tmp/coarse-split-tools /tmp/coarse-overlay
+          for file in split_frozen.py Agent5CoarseRowPartition.lean; do
+            git show "$SPLIT_REVISION:im-results/agent5-weighted-tnf-queue/$file" > "/tmp/coarse-split-tools/$file"
+          done
+          mapfile -t SPLITS < /tmp/split-roots.txt
+          python /tmp/coarse-split-tools/split_frozen.py /tmp/coarse-generated /tmp/coarse-overlay "${SPLITS[@]}"
+          cp /tmp/coarse-split-tools/Agent5CoarseRowPartition.lean /tmp/coarse-overlay/
+          cp -a /tmp/coarse-generated /tmp/coarse-rewrite
+          cp -a /tmp/coarse-overlay/. /tmp/coarse-rewrite/
       - name: Compile and export one deterministic root batch
         env:
           ID: ${{ inputs.parent_id }}
@@ -1003,14 +1042,20 @@ jobs:
           fi
           mapfile -t MODS < <(ROOTS_JSON="$ROOTS_JSON" python -c 'import json,os; print("\n".join(json.loads(os.environ["ROOTS_JSON"])))')
           test "${#MODS[@]}" -gt 0
+          GEN=/tmp/coarse-generated
+          if [ -d /tmp/coarse-rewrite ]; then GEN=/tmp/coarse-rewrite; fi
           ROOTS=()
-          for mod in "${MODS[@]}"; do ROOTS+=("/tmp/coarse-generated/$mod.lean"); done
+          for mod in "${MODS[@]}"; do ROOTS+=("$GEN/$mod.lean"); done
           COMPILE_TIMEOUT="${COMPILE_TIMEOUT:-120}"
           if [ "$COMPILE_TIMEOUT" -lt 30 ] || [ "$COMPILE_TIMEOUT" -gt 150 ]; then echo 'compile_timeout must be 30..150 seconds' >&2; exit 2; fi
           mkdir -p /tmp/coarse-recovery
+          if [ -f "$GEN/split-plan.json" ]; then
+            cp "$GEN/split-plan.json" /tmp/coarse-recovery/
+            sha256sum /tmp/coarse-split-tools/* > /tmp/coarse-recovery/split-tool-sha256.txt
+          fi
           set +e
           timeout --signal=TERM --kill-after=5s "${COMPILE_TIMEOUT}s" python tools/lean_compile_closure.py "${ROOTS[@]}" \
-            --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
+            --source-root "$GEN" --workdir /tmp/coarse-recovery \
             --manifest /tmp/coarse-recovery/manifest.json --jobs 2 --lean lean \
             --precompiled-manifest "$PRECOMPILED/manifest.json" --precompiled-dir "$PRECOMPILED" \
             --label "q0 shard $SHARD batch $BATCH recovery" 2>&1 | tee /tmp/coarse-recovery/compile.log
@@ -1018,7 +1063,7 @@ jobs:
           set -e
           if grep -Eq 'sorryAx|native_decide' /tmp/coarse-recovery/compile.log; then FORBIDDEN=1; else FORBIDDEN=0; fi
           python tools/lean_compile_closure.py "${ROOTS[@]}" \
-            --source-root /tmp/coarse-generated --workdir /tmp/coarse-recovery \
+            --source-root "$GEN" --workdir /tmp/coarse-recovery \
             --manifest /tmp/coarse-recovery/manifest.json --manifest-only \
             --allow-missing-objects --artifact-dir /tmp/coarse-recovery \
             --jobs 2 --lean lean --label "q0 shard $SHARD batch $BATCH dependency-closed cut" \
@@ -1235,6 +1280,36 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Re-express oversized frozen proof modules
+        env:
+          SPLIT_ROOTS: ${{ inputs.split_roots }}
+          SPLIT_REVISION: ${{ inputs.split_revision }}
+        run: |
+          set -euo pipefail
+          if [ "$SPLIT_ROOTS" = '[]' ]; then exit 0; fi
+          python - <<'PY'
+          import json, os, pathlib, re
+          roots = json.loads(os.environ['SPLIT_ROOTS'])
+          if not isinstance(roots, list) or not roots or len(set(roots)) != len(roots):
+              raise SystemExit('split_roots must be a nonempty unique root array')
+          if not re.fullmatch(r'[0-9a-f]{40}', os.environ['SPLIT_REVISION']):
+              raise SystemExit('split_revision must be an exact commit SHA')
+          for root in roots:
+              if not isinstance(root, str) or not re.fullmatch(r'Agent5Q0Coarse[0-9]+Sub_root_[0-9_r]+', root):
+                  raise SystemExit(f'invalid split root {root!r}')
+              if not pathlib.Path('/tmp/coarse-generated', root+'.lean').is_file():
+                  raise SystemExit(f'missing frozen source {root}')
+          pathlib.Path('/tmp/split-roots.txt').write_text('\n'.join(roots)+'\n')
+          PY
+          git fetch --no-tags --depth=1 origin "$SPLIT_REVISION"
+          mkdir -p /tmp/coarse-split-tools /tmp/coarse-overlay
+          for file in split_frozen.py Agent5CoarseRowPartition.lean; do
+            git show "$SPLIT_REVISION:im-results/agent5-weighted-tnf-queue/$file" > "/tmp/coarse-split-tools/$file"
+          done
+          mapfile -t SPLITS < /tmp/split-roots.txt
+          python /tmp/coarse-split-tools/split_frozen.py /tmp/coarse-generated /tmp/coarse-overlay "${SPLITS[@]}"
+          cp /tmp/coarse-split-tools/Agent5CoarseRowPartition.lean /tmp/coarse-overlay/
+          cp -a /tmp/coarse-overlay/. /tmp/coarse-generated/
       - name: Validate the exact 64-shard set and merge
         env:
           ID: ${{ inputs.parent_id }}
