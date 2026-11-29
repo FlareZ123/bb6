@@ -60,8 +60,9 @@ def main():
                 unpacked = REPO / "im-results/agent13-coverage"
                 coverage_modules = {
                     "BB6Coverage", "SparseCoverage", "LassoCoverage",
-                    "ShiftCoverage", "TreeCoverage", "FiniteTapeCoverage",
-                    "FiniteTapeShift",
+                    "ShiftCoverage", "StateClosed", "InvariantCoverage",
+                    "TreeCoverage", "FiniteTapeCoverage", "FiniteTapeShift",
+                    "FiniteLeafChecks", "LeafDemo",
                 }
                 for entry in manifest.get("modules", []):
                     module = entry["module"]
@@ -126,7 +127,7 @@ def main():
         precompiled_manifest_path=manifest_path,
         precompiled_dir=merged,
         label="Raw54 root with the accepted base-eight closure plus E1=0LB, E1=1RB, E1=1LC, and E1=1RD child Covers",
-        provenance_inputs=[Path(__file__), receipt_path, root_source, REPO / "im-results/agent13-coverage/unpack.py"] + [REPO / "im-results/agent13-coverage" / (m + ".lean") for m in ("BB6Coverage", "SparseCoverage", "LassoCoverage", "ShiftCoverage", "TreeCoverage", "FiniteTapeCoverage", "FiniteTapeShift")],
+        provenance_inputs=[Path(__file__), receipt_path, root_source, REPO / "im-results/agent13-coverage/unpack.py"] + [REPO / "im-results/agent13-coverage" / (m + ".lean") for m in ("BB6Coverage", "SparseCoverage", "LassoCoverage", "ShiftCoverage", "StateClosed", "InvariantCoverage", "TreeCoverage", "FiniteTapeCoverage", "FiniteTapeShift", "FiniteLeafChecks", "LeafDemo")],
         theorem=THEOREM,
         parent_table=PARENT,
         weighted_bound=2000000,
