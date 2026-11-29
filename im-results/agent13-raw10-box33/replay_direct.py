@@ -310,7 +310,7 @@ def run_direct(args):
         if rows:
             certs=out/'d18v12-autopump-certs.jsonl'
             certs.parent.mkdir(parents=True,exist_ok=True)
-            certs.write_text(''.join(json.dumps(row,separators=(',',':'))+'\\n' for row in rows))
+            certs.write_text(''.join(json.dumps(row,separators=(',',':'))+'\n' for row in rows))
             emitter=root/'im-results/agent19-raw40-cut/emit_autopump.py'
             module=out/'Box33D18V12AutoPump.lean'
             with module.open('w') as stream:
@@ -319,13 +319,14 @@ def run_direct(args):
             body=module.read_text()
             for idx in range(len(rows)):
                 end=f'end Leaf{idx}'
-                alias=('def partialTable : PartialMachine := table\\n'
-                    'theorem compatible_never (m : Machine) (hm : compatible partialTable m) : NeverHalts m :=\\n'
-                    '  never m hm\\n'+end)
+                alias=('def partialTable : PartialMachine := table\n'
+                    'theorem compatible_never (m : Machine) (hm : compatible partialTable m) : NeverHalts m :=\n'
+                    '  never m hm\n'+end)
                 if body.count(end)!=1:raise RuntimeError(f'AutoPump emitter missing unique Leaf{idx} end')
                 body=body.replace(end,alias,1)
             module.write_text(body)
             auto_files[module.name]=body
+            auto_files[certs.name]=certs.read_text()
         unresolved=[tuple(t) for t in unresolved if t not in known]
         print(f'AutoPump fallback: {len(rows)} closed / {len(unresolved)} unresolved',flush=True)
     if unresolved:
