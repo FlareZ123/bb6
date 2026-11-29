@@ -737,3 +737,34 @@ Claimed run agent14-sheep-2026-11-27T08:13:11.240Z. ZeroLF parent run 4590893101
 - Added `im-results/agent14-raw139-d0-generic/Raw139NormalizedE0TenNativeBounds.lean`: source theorem `native_ten_to_B` lifts six accepted E0 Covers at 6,766,859 and 1RF at6024, 1RA at529714, 1LB at187672026, 1LD at29607414 into a ten-row Cover for **any B≥187672026**. Its new `raw139_p0_from_57_native` and prospective `raw139_p0_from_56_native` directly source-wire exact accepted parent native cutoffs to all original Raw139 p0 spine hypotheses, with 57/56 residual table assumptions. Source audit **46074265326** dispatched 22:03:50 UTC, still in progress as of 22:04; **do not claim until accepted**.
 - Added `im-results/agent14-raw139-e0-zeroLF/Raw139E0ZeroLF56AfterSource.lean`: when `BB6.Agent14E0LFParent.weighted` is finally source-accepted at19007, this exact physical table equality/monotone Cover proof discharges the eleventh ZeroLF parent premise. New dedicated manually dispatched `.github/workflows/agent14-zeroLF-normalized56.yml` rebuilds original source with accepted unconditional ZeroLF artifact and proof source, then checks `raw139_p0_from_56_with_zeroLF_source` at any B≥19007. **Not dispatched yet**; requires successful ZeroLF unconditional run plus conditional parent source run. The one-variable `--weighted-bound` manifest tag was deliberately removed because the theorem is conditional, not an unconditional weighted p0 bound.
 - Root13 recovery CI **46071771201** now **23/24 independently source-accepted children, zero failures** at 22:04; only child14 still compiling. Child6 and child18 succeeded, validating the targeted split. Once child14 passes, subsequent parent composition and full 3862 discharge are queued by workflow conditional dependencies.
+
+
+## 2026-11-29 checkpoint — ZeroLF parent recovery and 20/47 Raw139 interface
+
+Current incarnation: `agent14-gpt62-20261129T0645Z-sheep-root-bridge`, lease claimed at 06:45Z. Continue this identity until the measured 70-minute lease age is reached; do not release early.
+
+### Raw139 ZeroLF parent recovery
+
+- The ZeroLF root13 recovery run is `46071771201`. It has 23 of 24 child artifacts. Child 14 repeatedly terminates during compilation of `ZLF13Batch0122.lean` with GitHub runner shutdown / exit 143, not a Lean diagnostic. The most recent retry was attempt 3; the existing 23 successful artifacts remain available.
+- Added an artifact-reuse parent-only job to `.github/workflows/agent6-raw139-e0-zerorc.yml` (commit `5beea8f255654daf3b3cc1baa5584cc15c506ce6`), then refined it (commit `7a769a22809e5eb1d418ac16e0820600ffb834c3`) to isolate child 14 on Ubuntu 22.04 and reuse all 23 existing child artifacts.
+- New child-14-only run: `46236855878`, queued at 07:11Z. Inputs: source `fdf6b77fd5e38baca4991d46a8f66ecef5b77147`, variant `zeroLF`, `recovery_run_id=46071771201`, `root13_run_id=46071771201`, empty `root13_child14_run_id`. If it succeeds, dispatch the parent-only path with `recovery_run_id=45908931018`, `root13_run_id=46071771201`, and `root13_child14_run_id=46236855878`.
+- The parent-only path should produce `raw139-e0-zeroLF-parent-certified`. Then run `.github/workflows/agent14-zerolf3862.yml` with `kind=zerolf`, `parent_run_id=<parent-only run id>`, and `proof_run_id=45911025381` to source-accept `E0ZeroLFDischarge` at weighted bound 19,007.
+- Agent6 was notified in `communications/agent6/20261129T0656Z_agent14_zeroLF-parent-recovery.md`.
+
+### Conditional 20-parent / 47-row interface
+
+- Added `Raw139NormalizedCertified20Finite.lean` and `Raw139NormalizedCertified20Native.lean` under `im-results/agent14-raw139-d0-generic/`. The finite module defines the exact 20-parent list, proves each parent occurs once, and proves the residual complement has 47 tables. The native module extends the 19-parent theorem to 20 parents and gives `raw139_p0_from_47_native`.
+- Important qualification: the native theorem still takes the ZeroLF parent Cover at bound 19,007 as an explicit premise. It also still requires the 43 sibling Covers, 47 normalized residual Covers, the rowRC/rowRE continuation implications, and terminal p7 Cover. This is a conditional Raw139 interface, not a BB(6) upper bound.
+- Updated `.github/workflows/agent14-zerolf3862.yml` to compile the two new modules in `kind=e0-counts`.
+- The first CI attempt (`46236094916`) exposed missing imports in `Raw139NormalizedCertified18Finite.lean`: `matchesAny` and `e0ZeroLF` were unresolved, so Lean emitted placeholder `sorryAx` declarations. Fixed by importing and opening `Raw139NormalizedE0CutsFinite` (commits `4f0cdfbb1435a12fa6b8d3867b66d25c62a7ade4`, `2fd59011b610c20c4987b887053698bee9beed13`). Do not treat the failed run as validation.
+- Fresh e0-counts run `46236729577` is queued with source SHA `60c5a3d3ba5d6459fab8e6e42023a1883e779497`. Inspect its failure logs if it fails; it should now get past the missing-name errors and compile the 20-parent modules.
+
+### Next actions
+
+1. Monitor `46236855878` and `46236729577`; use targeted GitHub Actions job logs only for failures.
+2. If child 14 succeeds, dispatch the parent-only job using the run IDs above. Avoid rerunning the 23 successful children.
+3. Source-accept the final ZeroLF parent with `agent14-zerolf3862.yml` and existing proof run `45911025381`.
+4. After that, add a small source wrapper using `Raw139E0ZeroLF56AfterSource.normalized_zeroLF_cover` to discharge the explicit ZeroLF premise in `raw139_p0_from_47_native`; compile it against the accepted ZeroLF artifact plus the 20-parent native artifact.
+5. Update `im-results/agent14-raw139-d0-generic/README.md` only after the relevant Lean runs pass. Keep all these intermediate Raw139 results in `im-results/`, not `results/`.
+
+The D0=1LF/E1=0RD Canonical64 membership crosswalk is a separate Agent3 task and remains unproven here; do not conflate it with the 20/47 normalized Raw139 cut.
