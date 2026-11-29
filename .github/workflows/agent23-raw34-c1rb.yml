@@ -1,11 +1,11 @@
-name: Agent23 Raw34 D1=1RD C1 right-moving B six-hole Cover
+name: Agent23 Raw34 D1=1RD C1 right-moving A/B six-hole Cover
 on:
   workflow_dispatch:
     inputs:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB]
+        options: [zeroRB, oneRB, oneRA]
         default: zeroRB
 
 env:
@@ -35,12 +35,15 @@ jobs:
           mkdir -p "$W/imports"
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
-          EXTRA=Raw34TripleFLeftGrowth.lean
-          if [[ "$TARGET" == oneRB ]]; then EXTRA=Agent23C1OneRBCounter.lean; fi
+          EXTRAS=("$D/Raw34TripleFLeftGrowth.lean")
+          if [[ "$TARGET" == oneRB ]]; then EXTRAS=("$D/Agent23C1OneRBCounter.lean"); fi
+          if [[ "$TARGET" == oneRA ]]; then
+            EXTRAS=("$D/Agent23C1OneRACounter3.lean" "$D/Agent23C1OneRACounterL.lean" "$D/Agent23C1OneRACounterR.lean" "$D/Agent23C1OneRACounterMarker.lean" "$D/Agent23C1OneRAPairCounter.lean" "$D/Agent23C1OneRACounterFour.lean")
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
             im-results/agent16-weighted-symmetry/WeightedSymmetry.lean \
-            "$D/$EXTRA" 2>&1 | tee "$W/closure.log"
+            "${EXTRAS[@]}" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
       - uses: actions/upload-artifact@v4
@@ -58,7 +61,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        a: ${{ fromJSON(inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
+        a: ${{ fromJSON(inputs.target == 'oneRA' && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -88,6 +91,10 @@ jobs:
           if [[ "$TARGET" == oneRB ]]; then
             GENERATOR=generate-c1onerb-b1child.mjs
             STEM=Raw34D1RDC1OneRBB1Code$ACTION
+          fi
+          if [[ "$TARGET" == oneRA ]]; then
+            GENERATOR=generate-c1onera-a1child.mjs
+            STEM=Raw34D1RDC1OneRAA1Code$ACTION
           fi
           node "$D/$GENERATOR" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
@@ -121,7 +128,7 @@ jobs:
         with:
           pattern: a23-c1rb-*
           path: /tmp/a23-c1rb-artifacts
-      - name: Compose all 25 exact B1 children, including E/F conjugates
+      - name: Compose all 25 exact first-hole children, including E/F conjugates
         run: |
           set -euo pipefail
           A=/tmp/a23-c1rb-artifacts
@@ -130,6 +137,7 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent50-raw47-depth3/merge_accepted_artifacts.py "$W" "$A/a23-c1rb-prepare" "$A"/a23-c1rb-rep-*
+          BOUND=431
           ROOT=Raw34D1RD_C1RB
           TABLE='1RB---_1RC---_0RD0RB_1LC1RD_------_------'
           GENERATOR=generate-c1rb-representative.mjs
@@ -140,10 +148,17 @@ jobs:
             GENERATOR=generate-c1onerb-b1child.mjs
             BANK=Agent23C1OneRBCounter.lean
           fi
+          if [[ "$TARGET" == oneRA ]]; then
+            ROOT=Raw34D1RDC1OneRA
+            TABLE='1RB---_1RC---_0RD1RA_1LC1RD_------_------'
+            GENERATOR=generate-c1onera-a1child.mjs
+            BANK=c1onera-pump-bank.json.gz.b64
+            BOUND=3400
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
             --manifest "$W/manifest.json" --theorem "BB6.Agent23$ROOT.cover" \
-            --parent-table "$TABLE" --weighted-bound 431 \
+            --parent-table "$TABLE" --weighted-bound "$BOUND" \
             --artifact-name a23-c1rb-complete \
             --provenance-input "$D/$GENERATOR" \
             --provenance-input "$D/$BANK" \
