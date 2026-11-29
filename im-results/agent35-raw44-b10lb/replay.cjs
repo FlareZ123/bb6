@@ -40,7 +40,7 @@ function replay(tree,extra=[]){
  const last=[],cycle=[];for(let line of read('late.tsv').trim().split('\n')){let [i,k,...v]=line.split(' ');i=+i;v=v.map(Number);if(k==='h')last.push([i,hard[i][0],...v]);else cycle.push([i,hard[i][0],v[0],v[1],Boolean(v[2]),v[3]])}
  const deep=[[126,10],[153,10],[154,10],[253,12],[268,12],[273,12],[291,10],[615,12],[696,12],[697,12]].map(([i,k])=>[i,hard[i][0],k]);
  const ns='BB6.Agent35.Raw44B10LB.Carry4', carry=[[275,'a'],[276,'b'],[300,'c'],[301,'d']].map(([i,v])=>[i,hard[i][0],'Carry4',`(${ns}.p .${v})`,`(${ns}.never .${v})`]);
- const external=ext.external.filter(r=>[6,7,78,80,196,173,199,200,97,113,197,198,201,202,174,77,79,179,180,181,209,127].includes(r[0])).concat(carry,[[556,hard[556][0],'Carry556','BB6Coverage.Agent35.Raw44Carry556.table','BB6Coverage.Agent35.Raw44Carry556.never']]), W={pump,far,deep,counter:[],cycle,last,external,miss:[]},seen=new Set();
+ const external=ext.external.filter(r=>[6,7,78,80,196,173,199,200,97,113,197,198,201,202,174,77,79,179,180,181,209,127].includes(r[0])).concat(carry,[[556,hard[556][0],'Carry556','BB6Coverage.Agent35.Raw44Carry556.table','BB6Coverage.Agent35.Raw44Carry556.never'],[561,hard[561][0],'Carry561','BB6Coverage.Agent35.Raw44Carry561.table','BB6Coverage.Agent35.Raw44Carry561.never']]), W={pump,far,deep,counter:[],cycle,last,external,miss:[]},seen=new Set();
  for(let kind of ['pump','far','deep','cycle','last','external'])for(let r of W[kind]){if(r[1]!==hard[r[0]][0]||seen.has(r[0]))throw Error('witness mismatch '+kind+' '+r[0]);seen.add(r[0])}
  W.miss=hard.flatMap((r,i)=>seen.has(i)?[]:[[i,r[0],r[1],r[2],r[3]]]);
  return W;
