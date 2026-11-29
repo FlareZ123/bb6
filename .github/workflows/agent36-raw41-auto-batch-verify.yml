@@ -60,6 +60,11 @@ jobs:
             for proof in Raw41New033Counter5 Raw41New033Counter6 Raw41New033PhasePair Raw41New033Leaf112 Raw41New033Leaf192; do
               lean -o "$SRC/$proof.olean" "im-results/agent36-raw41/$proof.lean" 2>&1 | tee "/tmp/a36-batch-$proof.log"
             done
+          elif [ "$MOD" = Raw41New093 ]; then
+            for leaf in 99 100 101 105 106 117; do
+              proof="Raw41New093Leaf$leaf"
+              lean -o "$SRC/$proof.olean" "im-results/agent36-raw41/$proof.lean" 2>&1 | tee "/tmp/a36-batch-$proof.log"
+            done
           elif [ "$MOD" = Raw41New094 ]; then
             lean -o "$SRC/Raw41New094Leaf66.olean" im-results/agent36-raw41/Raw41New094Leaf66.lean 2>&1 | tee /tmp/a36-batch-manual.log
           elif [ "$MOD" = Raw41New096 ]; then
