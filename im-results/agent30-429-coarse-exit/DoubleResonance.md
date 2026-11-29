@@ -67,7 +67,7 @@ The pure arithmetic envelope gives 6<=delta<=512*c*m^2 and 0<=z<=315m under c<=m
 - [BB429ThirdCycle.lean](BB429ThirdCycle.lean): exact third-cycle coordinates and double_endpoint_return / double_endpoint_return_of_prefix.
 - [BB429ThirdLarge.lean](BB429ThirdLarge.lean), [BB429DoubleBounds.lean](BB429DoubleBounds.lean), [BB429DoubleEndpoint.lean](BB429DoubleEndpoint.lean): uniform budget, polynomial error envelope and final source composition.
 
-The original dependency CI [46276996246](https://github.com/FlareZ123/bb6/actions/runs/46276996246) passed through TripleReturn, with standard Lean axiom profiles and no admitted facts. Expanded CI [46278177140](https://github.com/FlareZ123/bb6/actions/runs/46278177140) checked the full exact source endpoint theorem, all prefix theorems, ThirdCycle and third_large_budget, then failed on a sum-associativity mismatch in the uniform return wrapper. The mismatch was patched; final expanded CI status is tracked separately. The pure DoubleBounds module passed local Lean 4.36.0-rc2; do not infer acceptance of the integrated DoubleEndpoint wrapper from that.
+The original dependency CI [46276996246](https://github.com/FlareZ123/bb6/actions/runs/46276996246) passed through TripleReturn, with standard Lean axiom profiles and no admitted facts. Expanded CI [46278177140](https://github.com/FlareZ123/bb6/actions/runs/46278177140) checked the full exact source endpoint theorem, all prefix theorems, ThirdCycle and third_large_budget, then failed on a sum-associativity mismatch in the uniform return wrapper. The subsequent expanded run [46278572880](https://github.com/FlareZ123/bb6/actions/runs/46278572880) failed at ThirdLarge.lean:146 because unqualified add_assoc is unavailable. The pure DoubleBounds module passed local Lean 4.36.0-rc2; do not infer acceptance of the integrated DoubleEndpoint wrapper from that.
 
 ## Reproducible finite experiment
 
@@ -117,6 +117,59 @@ For the following six first words, evaluating this budget and completing the fin
 
 The complete cutoff-plus-search driver is [leading_gap_search.py](leading_gap_search.py); run `python leading_gap_search.py 1 9 11 33 41 43`. Reproduce each short search with triple_resonance_search.py --first-masks MASK --max-length CUTOFF --min-scale 1. For all six rows 2ell>=k+2 and T's slope=7400c<=3T(ell); all remaining longer words are excluded by the gap, not by extrapolating finite evidence. The short-search survivors column counts prefix and scale checks before the final Cantor test. This gives a finite decision procedure for any fixed leading-10 C, with the unbounded high-length sector proved away. It does not handle arbitrary leading-11 first words or give authentic-root closure.
 
+## General high-prefix separation: 31 further unbounded arithmetic exclusions
+
+The leading-10 scalar gap is a special case of a more powerful two-word interval cover. Write A=4^k, H=4^ell, J=4^(2ell-k-2), x=B/H, y=D/J. Under the previous 1% relative error bound and 12A<=c<=17A, the candidate D has leading power J. Thus both x and y have leading 1 and remaining base-four digits in {0,1}. A prefix p with t=4^d gives the closed interval [p/t,(3p+1)/(3t)]. The normalized leading equation is 18A*x²-c*y=0, with perturbation at most 8AE/(81H) when |F-243B²|<=EB and B<=4H/3. Here E=T(ell)/100 from the previous section.
+
+For each pair (p,q) at depth d, the exact lower and upper bounds of 9t²(18A*x²-c*y) are
+
+    lo = 162*A*p² - 3*c*t*(3*q+1)
+    hi = 18*A*(3*p+1)² - 9*c*t*q.
+
+If lo>0 or hi<0, the entire rectangle is separated from zero by at least max(lo,-hi)/(9t²). Otherwise split each prefix into its two children. A finite empty frontier certifies a common positive rational gap g/h; every longer second and third word is excluded once 8AEh<81Hg and the two leading exponents accommodate the cover depth. E is positive affine in ell, so the checked cutoff inequality persists under ell→ell+1 when E(ell+1)-E(ell)<=3E(ell). The relative-error inequality persists by the same argument.
+
+[BB429PrefixSeparation.lean](BB429PrefixSeparation.lean) is a standalone generic proof checked locally with Lean 4.36.0-rc2 (standard axioms only). The theorems positive_rectangle, negative_rectangle, separated_sound, positive_repr, third_leading_bounds and all_words_no_third prove the arithmetic, the recursive finite cover, normalization including arbitrary zero padding, and its unbounded exclusion consequence. The source-specific substitution of the exact numList, concrete cover roster and the finite short-length search are not yet formally composed.
+
+[prefix_gap_search.py](prefix_gap_search.py) combines exact rational prefix separation with the existing lossless low-prefix search. For the following 31 leading-11 masks with odd weighted N and k<=6, all second lengths and positive integer scales are excluded (B=1 mod4). No third hits occurred below the respective cutoff; mask 3 has 14 low-prefix/scale survivors, all fail the final exact Cantor test. Every other row has zero survivors. Reproduce with:
+
+    python prefix_gap_search.py 3 6 12 14 24 26 29 31 48 50 53 55 56 58 61 63 96 98 101 103 104 106 109 111 113 115 116 118 121 123 124 126 --max-depth 256
+
+| First mask | Cover depth | Cutoff ell |
+|---:|---:|---:|
+|3|60|68|
+|6|2|11|
+|12|2|15|
+|14|5|16|
+|24|9|23|
+|26|2|15|
+|29|4|17|
+|31|4|18|
+|48|9|25|
+|50|2|17|
+|53|2|17|
+|55|6|21|
+|58|4|19|
+|61|32|48|
+|63|10|26|
+|96|9|27|
+|98|2|21|
+|101|2|19|
+|103|2|19|
+|104|2|19|
+|106|2|19|
+|109|2|21|
+|111|9|26|
+|113|37|55|
+|115|5|22|
+|116|4|21|
+|118|49|67|
+|121|11|28|
+|123|5|22|
+|124|4|21|
+|126|68|85|
+
+Mask 56 remains inconclusive at depth 256 (9893 rectangles examined), so no claim is made for its unrestricted lengths. These are exact-arithmetic/paper corollaries of the generic theorem and finite search, not a complete source-checked #429 decision. The gap cover concerns a third prepared resonance, and the authentic blank-root orbit still needs a closed invariant.
+
 ## Next
 
-Prove exclusion of F(B)=216cD without a word-length cap, or characterize its solutions and subsequent return. Leading Cantor gaps give a potential complementary high-digit filter to the rigorous low-digit sieve. The authentic root must still be shown to re-enter a closed family; even the uniform return theorem alone does not establish this. Preserve this work as an intermediate result rather than promote it to a resolved holdout.
+Connect the kernel-checked high-prefix checker to numList, prove the explicit cutoff and certify the finite remainder; then investigate persistent overlapping cylinders (especially mask 56) and source-root re-entry. The authentic root must still be shown to re-enter a closed family. Preserve this work as an intermediate result rather than promote it to a resolved holdout.
