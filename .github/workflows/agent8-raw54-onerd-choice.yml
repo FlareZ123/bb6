@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut, rootTenAssemble]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut, rootTenAssemble, rootNineAssemble]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -29,7 +29,7 @@ on:
         required: false
         default: '46270381279'
       child_runs:
-        description: 'JSON map with successful 0LB and 1RB child assembly run IDs'
+        description: 'JSON map for rootTen (0LB/1RB) or rootNine (0LB/1RB/1LC) assembly run IDs'
         required: false
         default: '{}'
 jobs:
@@ -550,6 +550,7 @@ jobs:
           python tools/lean_compile_closure.py --source-root "$D" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --label "Raw54 root cut with E1=0LB and E1=1RB Covers" --theorem BB6.Agent8Raw54.root_cover_of_eight_and_remaining10_at --weighted-bound 2000000 --artifact-name raw54-root-cut-bound-param --provenance-input "$D/Raw54RootEightCut.lean" "$D/Raw54RootEightCut.lean" 2>&1 | tee "$W/compile.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining12_at"
           python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining10_at"
+          python im-results/agent4-raw109/audit_axioms.py "$W/compile.log" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining9_at"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -883,5 +884,44 @@ jobs:
             /tmp/root-ten/compiled
             /tmp/root-ten/accepted-inputs.json
             /tmp/root-ten-join.log
+          if-no-files-found: warn
+          retention-days: 90
+
+  root-nine-assemble:
+    if: inputs.mode == 'rootNineAssemble'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Test Lean closure helper and root composer syntax
+        run: |
+          set -euo pipefail
+          python tools/test_lean_compile_module_index.py
+          python -m py_compile im-results/agent8-raw54/next/compose_root9.py
+      - name: Consume the three certified child Covers and compile the nine-child root interface
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.child_runs }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent8-raw54/next/compose_root9.py /tmp/root-nine "$RUNS" 2>&1 | tee /tmp/root-nine-join.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/root-nine-join.log BB6.Agent8Raw54.root_eight_complete_of_nine_at
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-root-nine-closed
+          path: |
+            /tmp/root-nine/compiled
+            /tmp/root-nine/accepted-inputs.json
+            /tmp/root-nine-join.log
           if-no-files-found: warn
           retention-days: 90
