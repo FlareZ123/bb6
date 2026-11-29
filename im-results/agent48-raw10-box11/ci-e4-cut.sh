@@ -14,8 +14,12 @@ gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15250836225/zip" > "$Z/152508
 printf '%s\n' \
   '783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9  /tmp/box11-e4-zips/15158192432.zip' \
   'bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706  /tmp/box11-e4-zips/15250836225.zip' | sha256sum -c -
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15250282903/zip" > "$Z/15250282903.zip"
+printf '%s  %s\n' 'bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8  /tmp/box11-e4-zips/15250282903.zip' | sha256sum -c -
 unzip -q "$Z/15158192432.zip" -d "$WORK/deps"
 unzip -p "$Z/15250836225.zip" | tar xz -C "$WORK"
+mkdir -p "$WORK/tree"
+unzip -q "$Z/15250282903.zip" -d "$WORK/tree"
 
 fetch_branch() {
   local b="$1" id="$2" digest="$3"
@@ -46,7 +50,7 @@ grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.so
 
 cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$D/Box11E4Lift.lean" \
   "$D/TreeLift.lean" "$D/Box11Lift.lean" "$D/lift-box12.py" "$WORK/"
-export LEAN_PATH="$WORK:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
+export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
 cd "$WORK"
 lean --version
 lean -j1 -o Box11E4Cut.olean Box11E4Cut.lean | tee Box11E4Cut.log
@@ -58,6 +62,7 @@ grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E
 # source-sound external check. This gives an exact post-E4 residual census.
 lean -j1 -o TreeLift.olean TreeLift.lean | tee TreeLift.log
 lean -j1 -o Box11Lift.olean Box11Lift.lean | tee Box11Lift.log
+lean -j1 -o tree/Box12E4.olean tree/Box12E4.lean | tee Box12E4.log
 python3 lift-box12.py --work "$WORK" --e 4
 lean -j1 -o LiftE4.olean LiftE4.lean | tee LiftE4.log
 lean -j1 -o Box11E4Lift.olean Box11E4Lift.lean | tee Box11E4Lift.log
@@ -67,6 +72,7 @@ mkdir -p /tmp/box11-e4-output
 tar czf /tmp/box11-e4-output/Box11E4HostedCut.tar.gz \
   Box11E4Cut.{lean,olean,log} Box11E4HostedCut.{lean,olean,log} \
   TreeLift.{lean,olean,log} Box11Lift.{lean,olean,log} \
+  tree/Box12E4.{lean,olean} Box12E4.log \
   LiftE4.{lean,olean,log} Box11E4Lift.{lean,olean,log}
 cp Box11E4HostedCut.log LiftE4.log Box11E4Lift.log /tmp/box11-e4-output/
 printf 'Accepted E4 branch artifacts: B13, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
