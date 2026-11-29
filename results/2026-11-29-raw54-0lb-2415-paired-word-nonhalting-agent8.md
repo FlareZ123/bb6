@@ -1,6 +1,6 @@
 # Raw54 E1=0LB residual 2415: exact paired-word sweep recurrence
 
-**Paper theorem; original-source Lean integration pending.** Every completion of one-hole table `1RB0LA_1RC0LB_0RD0RE_1LD0LE_1RF0LB_0RA---` runs forever from blank. Census index 2415, mass 25. This is one of the two remaining individual 0LB residuals, not a full child or global Cover.
+**Original-source Lean theorem, locally kernel-accepted (Lean 4.36.0-rc2).** Every completion of one-hole table `1RB0LA_1RC0LB_0RD0RE_1LD0LE_1RF0LB_0RA---` runs forever from blank. Census index 2415, mass 25. This is one of the two remaining individual 0LB residuals, not a full child or global Cover.
 
 Words are left-to-right; brackets denote scanned bit/state. All cells left of the initial 1 are blank. Let U be the eventually-zero infinite binary words whose maximal runs of ones have even length (tokens 0 and 11 followed by infinite zeros). Define
 * I(k,u) = 1[F0](1100)^k 11110000 u;
@@ -94,4 +94,4 @@ assert (q,h,sorted(i for i,b in tape.items() if b=="1"))==("F",-1,[-2,0,1,2,3])
 print("11 local equalities and blank entry accepted")
 ```
 
-All eleven equalities and blank entry evaluated in Python on 29 November 2026. The unbounded proof is the carry/restore induction above, not extrapolation from bounded simulation. Original-source Lean acceptance, exact-roster equality, and ledger consumption are still pending. Residual 2273 remains unresolved.
+All eleven equalities and blank entry evaluated in Python on 29 November 2026. The unbounded proof is the carry/restore induction above, not extrapolation from bounded simulation. The original-source Lean proof is [Raw54LB2415.lean](../im-results/agent8-raw54/Raw54LB2415.lean), commit `83a40acdc4975b7ef0c57c5f6bd9327e2915768a`. It compiled locally against dependency closure artifact 15298016818 (SHA-256 `cd1a0d6072a0895223e155382c3725e09b17c9cc00fecff9c0fccc3d596c607f`). `I_to_II`, `carry_done`, and `never` depend only on `propext, Quot.sound`; `cover` only on `propext, Classical.choice, Quot.sound`. The Lean blank entry uses the 47-step II(1,[]) configuration to avoid implicit trailing-zero padding. Exact-roster equality, remote CI and ledger consumption are still pending. Residual 2273 remains unresolved.
