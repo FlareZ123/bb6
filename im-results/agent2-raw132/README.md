@@ -1,8 +1,8 @@
 # Raw132 E0=1LD/E1=1LC child
 
-<badge>Source-accepted Cover</badge>
+**Status: source-accepted Cover**
 
-**Status:** the exact six-hole child Cover is source-accepted at weighted bound 100000. `Raw132LDLC.exact_cover` certifies all 25^6 = 244,140,625 literal completions of the E0=1LD/E1=1LC child.
+**Status:** the exact six-hole child Cover is source-accepted at weighted bound 100000. `BB6.Agent20Raw132LDLC.exact_cover` certifies all 25^6 = 244,140,625 literal completions of the E0=1LD/E1=1LC child.
 
 The shared source gate [run 46311922666](https://github.com/FlareZ123/bb6/actions/runs/46311922666) completed successfully at 21:52:19Z. The pinned reconstruction reproduced the 198,889-node packed tree, 1,561 open leaves (1,529 NGram candidates and 32 run42 candidates), and 938 generated Lean modules. The root theorem compiled and the script's printed-axiom audit accepted only `propext`, `Classical.choice`, and `Quot.sound`; it also rejected `sorryAx`. The standalone source/diagnostic artifact is 15331445882 (151,925,636 bytes; SHA256 `966930df52b4cbe308d5e318effd3920ac257e445dbc6c0fa176923232ee9721`).
 
