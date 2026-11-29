@@ -32,7 +32,14 @@ jobs:
         run: |
           set -euo pipefail
           extra=()
-          if [ '${{ inputs.index }}' = 94 ]; then
+          if [ '${{ inputs.index }}' = 33 ]; then
+            extra+=(--manual "5:Raw41New033Counter5:BB6.Agent36Raw41Child033Counter5.table:BB6.Agent36Raw41Child033Counter5.never")
+            extra+=(--manual "6:Raw41New033Counter6:BB6.Agent36Raw41Child033Counter6.table:BB6.Agent36Raw41Child033Counter6.never")
+            extra+=(--manual "54:Raw41New033PhasePair:(BB6.Agent36Raw41Child033PhasePair.table false):BB6.Agent36Raw41Child033PhasePair.never54")
+            extra+=(--manual "56:Raw41New033PhasePair:(BB6.Agent36Raw41Child033PhasePair.table true):BB6.Agent36Raw41Child033PhasePair.never56")
+            extra+=(--manual "112:Raw41New033Leaf112:BB6.Agent36Raw41Child033Leaf112.table:BB6.Agent36Raw41Child033Leaf112.never")
+            extra+=(--manual "192:Raw41New033Leaf192:BB6.Agent36Raw41Child033Leaf192.table:BB6.Agent36Raw41Child033Leaf192.never")
+          elif [ '${{ inputs.index }}' = 94 ]; then
             extra+=(--manual "66:Raw41New094Leaf66:BB6.Agent36Raw41Child094Leaf66.table:BB6.Agent36Raw41Child094Leaf66.never")
           elif [ '${{ inputs.index }}' = 96 ]; then
             for leaf in 39 47 83 92; do
