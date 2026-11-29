@@ -6,6 +6,7 @@ D=im-results/agent16-raw44
 S=/tmp/raw44-b1-source
 O=/tmp/raw44-b1-proof
 case "$CHILD" in
+  0RB) B=675;;
   0RD) B=245;;
   1RC) B=119;;
   *) echo "Unknown child $CHILD" >&2; exit 2;;
@@ -23,6 +24,9 @@ case "$MODE" in
       --ngram-group-size 4 --ngram-max-bytes 70000 --witnesses "$W"
     python "$D/reshard_closed.py" --max-bytes 70000 "$S"/*Part*.lean
     cp "$D"/{Raw44BinaryCounters,Raw44BinaryCounters2,Raw44TernaryCounter,Raw44TernaryCounters}.lean "$S/"
+    if [[ "$CHILD" == 0RB ]]; then
+      cp "$D"/{Raw44StackCounters,Raw44B1RB5Counter,Raw44B1RB119}.lean "$S/"
+    fi
     git rev-parse HEAD > "$S/source-commit.txt"
     ;;
   compile)
