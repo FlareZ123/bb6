@@ -1,0 +1,74 @@
+{
+  "move": "0LC",
+  "name": "ZeroLC",
+  "hard": 1693,
+  "nodes": 40033,
+  "direct": {
+    "781": [
+      "F1ZeroLC781",
+      "BB6.Agent50F344F1.ZeroLC781.never",
+      "1RB0RC0LA---1LD1RD1LE1RA1RF0LE0RC0LC"
+    ],
+    "785": [
+      "F1ZeroLC785",
+      "BB6.Agent50F344F1.ZeroLC785.never",
+      "1RB0RC0LA---1LD1RD1LE1RA1RF0LE1LD0LC"
+    ]
+  },
+  "asym": {
+    "9": [
+      [
+        "block",
+        [
+          1,
+          7,
+          1,
+          1,
+          2
+        ]
+      ],
+      [
+        "block",
+        [
+          1,
+          4,
+          1,
+          1,
+          1
+        ]
+      ],
+      976
+    ],
+    "20": [
+      [
+        "block",
+        [
+          3,
+          6,
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        "block",
+        [
+          2,
+          4,
+          1,
+          2,
+          3
+        ]
+      ],
+      4788
+    ]
+  },
+  "sha256": {
+    "0LC.tsv": "f70eaa500596d0e6152a0b32eaa9cb57934e0a452673277414789f50511aab63",
+    "unknown.tsv": "10c7163abe8fe9cd6810ac80b7b4bac6fa17070b90749e7f0824aa3addffcbcd",
+    "ngram.tsv": "64eb675bdeb928c8249e6aec4b213b7e244fbcfb7ddaa09c95aa9174d6fbb29e",
+    "run.tsv": "fdec8dda802afd2f19a4608556cedbafe3e647c259a9f85b306573756129eba7",
+    "runmiss.tsv": "e652f038f194485754b11f36d1b29225f8e2df174ea72d1bef678b4b96d0d7bd"
+  },
+  "root_sha256": "08ca44f8d398f7cecad05cf4062e38774bdc8b0363a340175574ad21d70fe43f"
+}
