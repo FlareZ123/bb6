@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, packedLC, lcLedger]
+        options: [branches, assemble, zeroLA, packedLC, lcLedger, lcPrefix]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -252,5 +252,77 @@ jobs:
             /tmp/onelc-ledger-replay/census-output
             /tmp/onelc-ledger-generate.log
             /tmp/onelc-ledger-check.log
+          if-no-files-found: ignore
+          retention-days: 90
+
+  lc-prefix-census:
+    if: inputs.mode == 'lcPrefix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct exact 1LC prefix tree
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/im-results/agent8-raw54"
+          W=/tmp/onelc-prefix-census
+          mkdir -p "$W"
+          g++ -O3 -std=c++17 "$D/oneRD_pruned_far.cpp" -o /tmp/lc-census
+          cd "$W"
+          /tmp/lc-census '1RB---_1RC---_0RD---_1LD0LE_---1LC_------' "$D/oneRD_leancert_bank.txt" | tee census.log
+          echo '50749883af35a78bff4bfde6c0334f1df9d0642c1fdd9cafc971fb3baae24d7c  open.txt' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw54-onelc-prefix-tree
+          path: /tmp/onelc-prefix-census
+          retention-days: 90
+
+  lc-prefix:
+    if: inputs.mode == 'lcPrefix'
+    needs: lc-prefix-census
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        path: ${{ fromJSON(inputs.paths) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onelc-prefix-tree
+          path: /tmp/onelc-prefix-tree
+      - name: Kernel-check exact 1LC prefix subtree
+        env:
+          CUT_PATH: ${{ matrix.path }}
+          MAX_NODES: ${{ inputs.max_nodes }}
+          GREEDY_DIM: ${{ inputs.greedy_dim }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54
+          python im-results/agent13-coverage/unpack.py
+          TREE=/tmp/onelc-prefix-tree/tree.json
+          BANK="$D/oneRD_leancert_bank.txt"
+          G=/tmp/onelc-choice-generated
+          python "$D/next/lc_prefix.py" branch "$TREE" "$BANK" "$G" "$CUT_PATH" "$MAX_NODES" "$GREEDY_DIM"
+          MOD=$(python -c 'import sys; print("Raw54LCChoiceBranch"+"_".join(f"{int(x):02d}" for x in sys.argv[1].split(",")))' "$CUT_PATH")
+          NS=BB6.Agent8Raw54.LCChoiceBranches.$MOD.coverWith
+          W=/tmp/onelc-choice-compiled
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W" --jobs 2 --manifest "$W/manifest.json" --theorem "$NS" --provenance-input "$TREE" --provenance-input "$BANK" "$G/$MOD.lean" 2>&1 | tee /tmp/onelc-choice-check.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-choice-check.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onelc-choice-${{ matrix.path }}
+          path: |
+            /tmp/onelc-choice-compiled
+            /tmp/onelc-choice-check.log
+            /tmp/onelc-choice-generated
           if-no-files-found: ignore
           retention-days: 90
