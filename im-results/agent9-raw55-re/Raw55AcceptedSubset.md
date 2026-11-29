@@ -8,7 +8,7 @@ The seven-hole Raw55 parent is the exact partial table
 
 `1RB---_1RC---_0RD---_1LD0RE_------_------`.
 
-The source-checked first-query cut has 274 open six-hole residuals. The three established sweep cylinders in `Raw55Progress` remove three disjoint classes, leaving 271 five-hole residual tables. The common target bound is the exact champion threshold 6,766,859.
+The source-checked first-query cut has 274 open residuals. `Raw55Progress` removes the three exact sweep cylinders, leaving 271 residual tables. The new combined module also asks Lean to verify explicitly that all 271 post-sweep tables have five holes (`all_progress_residuals_five_hole`); this extra mass-basis check was added after the first combined CI dispatch and awaits a rerun. The common target bound is the exact champion threshold 6,766,859.
 
 ## Four independently source-accepted E1 branch Covers
 
@@ -31,7 +31,7 @@ The four match sets have cardinalities 12, 6, 6 and 6. The union has exactly 30 
 - each remaining table has (25^5) literal completions; and
 - (241\cdot25^5 + 384\cdot25^5 = 25^7).
 
-Thus the source-conditional refinement retains 38.56% of the parent completion mass and removes 61.44%. It is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. It is also not yet a Canonical37 graft or a global roster decrement.
+If the 271-entry post-sweep frontier is confirmed to consist entirely of five-hole tables, the identity above means the source-conditional refinement retains 38.56% of the parent completion mass and removes 61.44%. The new `all_progress_residuals_five_hole` proof is the explicit kernel check for that premise; do not promote the mass percentage until its updated CI gate passes. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. It is also not yet a Canonical37 graft or a global roster decrement.
 
 ## Why this route is separate
 
