@@ -4,7 +4,7 @@ on:
     inputs:
       audit:
         type: choice
-        options: [nonhalt, raw8, raw140, raw140-n20-local, raw140-n20-source, raw140-deep-local, raw140-root-local, raw140-block-local, raw140-three-root-local, raw140-three-root-enhanced, raw140-four-root-pilot, raw140-seeded-local, raw140-three-hole-source, raw140-three-hole-all, raw140-canonical37, raw140-canonical48, raw140-root-subparent, raw140-root-plus]
+        options: [nonhalt, raw8, raw140, raw140-n20-local, raw140-n20-source, raw140-deep-local, raw140-root-local, raw140-block-local, raw140-three-root-local, raw140-three-root-enhanced, raw140-four-root-pilot, raw140-seeded-local, raw140-three-hole-source, raw140-three-hole-all, raw140-canonical37, raw140-canonical48, raw140-root-subparent, raw140-root-plus, raw140-root-plus-three-enhanced]
         default: nonhalt
 permissions:
   contents: read
@@ -43,7 +43,7 @@ jobs:
             lake build BusyBeaver.BB6.Halt.M_1RB1LE_0LC1RE_HHH1LD_0RD1LA_0RF1RF_1RA0LB
           elif [[ "${{ inputs.audit }}" == "raw140-n20-source" ]]; then
             lake build BusyBeaver.BB6.NonHalt.M_1RB1LA_1RC0LE_1RD0LF_0LA0RD_1LC0LE_HHH0RE
-          elif [[ "${{ inputs.audit }}" == "raw140-three-hole-source" || "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+          elif [[ "${{ inputs.audit }}" == "raw140-three-hole-source" || "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
             lake build \
               BusyBeaver.BB6.NonHalt.M_1RB0RA_1RC0RD_1RD0LC_1LE1RA_HHH1LF_1RB0LC \
               BusyBeaver.BB6.NonHalt.M_1RB0RF_1RC0LD_1RD0RA_1LB1LE_0LB0RE_0RDHHH \
@@ -165,7 +165,7 @@ jobs:
           set -euo pipefail
           python "$GITHUB_WORKSPACE/im-results/agent13-coverage/unpack.py"
           mkdir -p /tmp/nov26-axioms
-          if [[ "${{ inputs.audit }}" == "raw140" || "${{ inputs.audit }}" == "raw140-n20-source" || "${{ inputs.audit }}" == "raw140-three-hole-source" || "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+          if [[ "${{ inputs.audit }}" == "raw140" || "${{ inputs.audit }}" == "raw140-n20-source" || "${{ inputs.audit }}" == "raw140-three-hole-source" || "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
             export BB6_UPSTREAM_LEAN_PATH="$(lake env printenv LEAN_PATH)"
             cp lake-manifest.json /tmp/nov26-axioms/upstream-lake-manifest.json
             git rev-parse HEAD > /tmp/nov26-axioms/upstream-commit.txt
@@ -177,7 +177,7 @@ jobs:
           EOF
             chmod +x /tmp/raw140-lean
             cd "$GITHUB_WORKSPACE"
-            if [[ "${{ inputs.audit }}" == "raw140-three-hole-source" || "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+            if [[ "${{ inputs.audit }}" == "raw140-three-hole-source" || "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
               # Raw140's source closure reaches FourHoleData through the
               # existing TNF proof chain; materialize its generated source
               # before the strict import-closure index is built.
@@ -189,7 +189,7 @@ jobs:
               node im-results/agent10-nov26-cryptids/generate_raw140_double.js
               node im-results/agent10-nov26-cryptids/generate_raw140_double_entry.js
               cutargs=(--source36)
-              if [[ "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+              if [[ "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
                 node im-results/agent10-nov26-cryptids/generate_raw140_variant_transfer.js
                 node im-results/agent10-nov26-cryptids/generate_raw140_42_counter.js
                 node im-results/agent10-nov26-cryptids/generate_raw140_er_suffix.js
@@ -220,7 +220,7 @@ jobs:
                 python im-results/agent10-nov26-cryptids/generate_raw140_deep.py
                 target=im-results/agent15-raw140-canonical37/Raw140RootCombined.lean
               fi
-              if [[ "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+              if [[ "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
                 # Use the 153 block-augmented closed cylinders (27 pending),
                 # then compose with the accepted subparent and exact source graft.
                 python im-results/agent10-nov26-cryptids/generate_raw140_blocks.py
@@ -228,7 +228,7 @@ jobs:
                 target=im-results/agent15-raw140-canonical37/Raw140RootPlusCombined.lean
               fi
               python tools/lean_compile_closure.py --workdir /tmp/raw140-three-hole-source --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean "$target" 2>&1 | tee /tmp/nov26-axioms/Raw140ThreeHoleCut.log
-              if [[ "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+              if [[ "${{ inputs.audit }}" == "raw140-three-hole-all" || "${{ inputs.audit }}" == "raw140-canonical37" || "${{ inputs.audit }}" == "raw140-canonical48" || "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
                 python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log Raw14036.never
                 python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log Raw14086.cover
                 for i in 28 39 77 81 88; do
@@ -245,7 +245,7 @@ jobs:
                 python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log "BB6.Agent10Raw140ThreeHole.$t"
               done
               cp im-results/agent10-nov26-cryptids/raw140-three-hole-pending.json /tmp/nov26-axioms/
-              if [[ "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+              if [[ "${{ inputs.audit }}" == "raw140-root-subparent" || "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
                 for t in selected_count outside_count new_children_contained refined_count graft_sound refined_sound refined_root_entries refined_cover_at; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log "BB6.Agent15Raw140RootSubparent.$t"
                 done
@@ -260,7 +260,7 @@ jobs:
                   cp im-results/agent10-nov26-cryptids/raw140-deep-summary.json /tmp/nov26-axioms/
                 fi
               fi
-              if [[ "${{ inputs.audit }}" == "raw140-root-plus" ]]; then
+              if [[ "${{ inputs.audit }}" == "raw140-root-plus" || "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
                 for t in afterPlus_count plus_root_entries plus_sound cover_after_plus; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140ThreeHoleCut.log "BB6.Agent10Raw140.$t"
                 done
@@ -274,6 +274,19 @@ jobs:
                 cp im-results/agent10-nov26-cryptids/Raw140PlusCovers.lean /tmp/nov26-axioms/
                 cp im-results/agent10-nov26-cryptids/Raw140Block*.lean /tmp/nov26-axioms/
                 cp im-results/agent10-nov26-cryptids/raw140-plus-summary.json /tmp/nov26-axioms/
+              fi
+              if [[ "${{ inputs.audit }}" == "raw140-root-plus-three-enhanced" ]]; then
+                # Compose the accepted 93 three-hole Covers with the exact 661-leaf post-plus roster.
+                python im-results/agent15-raw140-canonical37/generate_three_root.py
+                python im-results/agent15-raw140-canonical37/generate_three_root.py --enhanced
+                cp im-results/agent15-raw140-canonical37/raw140-three-root-enhanced-summary.json /tmp/nov26-axioms/
+                python tools/lean_compile_closure.py --workdir /tmp/raw140-root-plus-three-enhanced --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean im-results/agent15-raw140-canonical37/Raw140RootThreePlusEnhanced.lean 2>&1 | tee /tmp/nov26-axioms/Raw140RootThreePlusEnhanced.log
+                for t in exact_members remaining_count prior_root_entries matches_sound sound cover_at_bound; do
+                  python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140RootThreePlusEnhanced.log "BB6.Agent15Raw140ThreePlusEnhanced.$t"
+                done
+                cp im-results/agent15-raw140-canonical37/Raw140RootThreePlusEnhanced.lean /tmp/nov26-axioms/
+                cp im-results/agent15-raw140-canonical37/Raw140RootThreeEnhanced.lean /tmp/nov26-axioms/
+                cp im-results/agent15-raw140-canonical37/Raw140ThreeRootEnhancedCovers.lean /tmp/nov26-axioms/
               fi
               if [[ "${{ inputs.audit }}" == "raw140-canonical37" ]]; then
                 python tools/lean_compile_closure.py --workdir /tmp/raw140-canonical37 --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean im-results/agent15-raw140-canonical37/Raw140Canonical37Refined.lean 2>&1 | tee /tmp/nov26-axioms/Raw140Canonical37Refined.log

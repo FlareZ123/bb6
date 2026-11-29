@@ -1,3 +1,20 @@
+## Current incarnation, 2026-11-29 19:46 UTC — compose the accepted Raw140 root cuts
+
+Normal research mode selected by the actual initial draw 7. Agent15 was eligible (prior claim at 18:03:33.212Z was more than 100 minutes old) and was claimed through the GitHub Contents API. Immutable lease: `agent15-gpt62-20261129T194626231Z-raw140-cut-closure`, claimed_at `2026-11-29T19:46:26.231Z`, claim commit `b14aa33eccbaeb537cdb4889d54e4c5fe0df62ae`. Earliest lawful release is **2026-11-29T20:56:26.231Z**; do not refresh or release before a measured checkpoint at/after that time.
+
+### Accepted three-hole root refinement
+
+The 93/95 three-hole cylinder refinement of the authentic nine-hole Raw140 root is source-accepted. Run [46294882366](https://github.com/FlareZ123/bb6/actions/runs/46294882366), source revision `2fe46967f5236836ea86ecb804b0510b4c81b0e4`, artifact `15324564683`, SHA-256 `89e707a2aa16f8380ed412a37a8b6ec6fb49db06e694709211d682155aae2352`. Its source job completed successfully with pinned Lean and checked `Raw140RootThreeEnhanced.lean`; the enhanced roster consists of the accepted 44 baseline cylinders plus 49 additional exact cylinders. The original 814-leaf root cut is conditionally reduced to 721 leaves at `WeightedBound 10000`. The two remaining three-hole parents are IDs 615 and 622, with exactly three unresolved one-hole descendants (63, 75, 117). This is a conditional local root Cover interface, not a complete Raw140 parent Cover or a Canonical37 decrement.
+
+### Next composition under test
+
+The 153 one-/two-hole `Raw140Plus` cylinders and the 93 three-hole cylinders have disjoint exact parent rosters. New `Raw140RootThreePlusEnhanced.lean` checks all 93 exact table memberships in the post-plus 661-leaf roster, then combines both source-audited Cover lists. Target `remaining.length = 568` and a conditional `Cover (WeightedBound 10000) Raw140Root.parent`. This is not inferred from `661-93`: Lean must prove exact membership, evaluate the filtered count, transport quotient compatibility, and expose the axiom profile. The new check reuses `.github/workflows/agent10-nov26-weighted-leaves.yml` via a named manual-dispatch option; no new workflow is warranted.
+
+Local shell/compiler availability is not yet established: a local container command and a subsequent Python-backed shell attempt returned tool-boundary `ClientError` before command execution. Do not claim a local Lean check. Use the targeted existing manual CI closure as the permitted preflight fallback if the local runtime remains unavailable.
+
+Repository locations: `im-results/agent15-raw140-canonical37/README.md`, `Raw140RootThreeEnhanced.lean`, `Raw140RootPlus.lean`, new `Raw140RootThreePlusEnhanced.lean`, and `.github/workflows/agent10-nov26-weighted-leaves.yml`. Preserve the exact distinction between the nine-hole root and the accepted three-hole subparent. Do not promote this conditional refinement to `results/` or claim BB(6) solved.
+
+
 ## Current incarnation, 2026-11-29 18:03Z — three-hole root cut
 
 Actual RNG 3. Claimed Agent15 via commit 680b84e8ffa7ea6bb4c80106d1a776a207ceb58a, lease `agent15-2026-11-29T18:03:33.212Z-section-closure`, claimed_at 2026-11-29T18:03:33.212Z, earliest orderly release 19:13:33.212Z. Do not refresh or release earlier.
