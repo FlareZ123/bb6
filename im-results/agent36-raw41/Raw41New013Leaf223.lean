@@ -24,11 +24,11 @@ def T : List Bool := [true,true,true,false]
 def Q : List Bool := [false,false,false,true]
 def S : List Bool := [false,true,false,false,true]
 def W : List Bool := [false,false,true]
-def prefix : List Bool := [false,true,true,false]
-def C (n : Nat) : Z0 := ⟨2,prefix++rep T n++[true],[]⟩
+def frameL : List Bool := [false,true,true,false]
+def C (n : Nat) : Z0 := ⟨2,frameL++rep T n++[true],[]⟩
 
 theorem enter (L : List Bool) :
-    run0 table 12 ⟨2,prefix++L,[]⟩ =
+    run0 table 12 ⟨2,frameL++L,[]⟩ =
       some ⟨1,L,S⟩ := by rfl
 
 theorem left_one (L R : List Bool) :
@@ -45,7 +45,7 @@ theorem mid (L : List Bool) :
     run0 table 3 ⟨2,[false]++L,[true]++S⟩ = some ⟨1,T++L,W⟩ := by rfl
 
 theorem last (L : List Bool) :
-    run0 table 7 ⟨2,[false]++L,[true]++W⟩ = some ⟨2,prefix++T++L,[]⟩ := by rfl
+    run0 table 7 ⟨2,[false]++L,[true]++W⟩ = some ⟨2,frameL++T++L,[]⟩ := by rfl
 
 /-- The two special end markers S and W distinguish this variant from leaf10. -/
 theorem grow (n : Nat) :
