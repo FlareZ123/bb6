@@ -85,7 +85,7 @@ theorem xGrowth (n : Nat) :
   have h4 : run0 sourceX (4*(n+1)) ⟨4,rep XO (n+1),XI⟩ =
       some ⟨4,[],rep XI (n+2)⟩ := by
     have H := sweepL sourceX 4 [] [] XO XI 4 xLeft (n+1) [] XI
-    simpa only [List.nil_append,List.append_nil,rep_snoc XI (n+1),rep] using H
+    simpa only [List.nil_append,List.append_nil,List.append_assoc,List.cons_append,rep_snoc XI n,rep] using H
   have h5 := xFinish (rep XI (n+2))
   rw [show 10*n+24 = 6+6*n+13+4*(n+1)+1 by omega]
   exact join0 (join0 (join0 (join0 h1 h2) h3) h4) h5
@@ -156,11 +156,19 @@ theorem yGrowth (n : Nat) :
   have h3 : run0 sourceY 3
       ⟨4,[],rep V (n+1)++[false,false]++rep V (n+2)⟩ =
       some ⟨0,[true,false,true],rep V n++[true,false,false]++rep V (n+2)⟩ := by
-    have H := yLeftCap ([true]++rep V n++[false,false]++rep V (n+2))
-    have hr := congrArg (fun r => r++[false,false]++rep V (n+2)) (yRotateV n)
-    -- Reassociate the single leading one past the remaining full pairs.
-    rw [show rep V (n+1) = [true]++[true]++rep V n by rfl]
-    simp only [List.append_assoc] at H hr ⊢
+    rw [show rep V (n+1) = [true,true] ++ rep V n by rfl]
+    have H := yLeftCap ([true] ++ rep V n ++ [false,false] ++ rep V (n+2))
+    have hr :
+        [true] ++ rep V n ++ [false,false] ++ rep V (n+2)
+          = rep V n ++ [true,false,false] ++ rep V (n+2) := by
+      calc
+        [true] ++ rep V n ++ [false,false] ++ rep V (n+2)
+            = ([true] ++ rep V n) ++ ([false,false] ++ rep V (n+2)) := by
+                simp only [List.append_assoc]
+        _ = (rep V n ++ [true]) ++ ([false,false] ++ rep V (n+2)) := by
+              rw [yRotateV n]
+        _ = rep V n ++ [true,false,false] ++ rep V (n+2) := by
+              simp only [List.append_assoc]
     rw [← hr]
     exact H
   have h4 : run0 sourceY (2*n)
@@ -168,23 +176,28 @@ theorem yGrowth (n : Nat) :
       some ⟨0,[true]++rep U (n+1),[true,false,false]++rep V (n+2)⟩ := by
     have H := sweepR sourceY 0 [true] [] V U 2 yRight n U
       ([true,false,false]++rep V (n+2))
-    simpa only [List.nil_append,List.append_assoc,rep_snoc U n,rep] using H
+    simpa only [List.nil_append,List.append_assoc,List.cons_append,rep_snoc U n,rep] using H
   have h5 : run0 sourceY 2
       ⟨0,[true]++rep U (n+1),[true,false,false]++rep V (n+2)⟩ =
       some ⟨0,[false]++rep U (n+2),[false]++rep V (n+2)⟩ := by
-    simpa only [rep,List.append_assoc,U] using
-      yRightEnd (rep U (n+1)) ([false]++rep V (n+2))
+    have H := yRightEnd (rep U (n+1)) ([false] ++ rep V (n+2))
+    have hl : [false,false,true] ++ rep U (n+1) = [false] ++ rep U (n+2) := by
+      simp [rep,U,List.append_assoc]
+    rw [← hl]
+    exact H
   have h6 : run0 sourceY 3
       ⟨0,[false]++rep U (n+2),[false]++rep V (n+2)⟩ =
       some ⟨0,[true,false,true,true]++rep U (n+2),rep V (n+1)⟩ := by
-    simpa only [rep,List.append_assoc,V] using
-      yRightCap (rep U (n+2)) (rep V (n+1))
+    have hr : [false] ++ rep V (n+2) = [false,true,true] ++ rep V (n+1) := by
+      rfl
+    rw [hr]
+    exact yRightCap (rep U (n+2)) (rep V (n+1))
   have h7 : run0 sourceY (2*(n+1))
       ⟨0,[true,false,true,true]++rep U (n+2),rep V (n+1)⟩ =
       some ⟨0,[true]++(rep U (n+1)++[false])++[true,true]++rep U (n+2),[]⟩ := by
     have H := sweepR sourceY 0 [true] [] V U 2 yRight (n+1)
       ([false,true,true]++rep U (n+2)) []
-    simpa only [List.nil_append,List.append_nil,List.append_assoc] using H
+    simpa only [List.nil_append,List.append_nil,List.append_assoc,List.cons_append] using H
   have h8 : run0 sourceY 5
       ⟨0,[true]++(rep U (n+1)++[false])++[true,true]++rep U (n+2),[]⟩ =
       some ⟨2,[false]++rep W (n+1)++[true,true]++rep U (n+2),[false]++V⟩ := by
@@ -196,7 +209,7 @@ theorem yGrowth (n : Nat) :
       some ⟨2,[false,true,true]++rep U (n+2),[false]++rep V (n+2)⟩ := by
     have H := sweepL sourceY 2 [false] [false] W V 4 yBack (n+1)
       ([true,true]++rep U (n+2)) V
-    simpa only [List.append_assoc,rep_snoc V (n+1),rep] using H
+    simpa only [List.append_assoc,List.cons_append,rep_snoc V (n+1),rep] using H
   have h10 : run0 sourceY 5
       ⟨2,[false,true,true]++rep U (n+2),[false]++rep V (n+2)⟩ =
       some (familyY (n+1)) := by
@@ -269,13 +282,13 @@ theorem gGrowth (n : Nat) :
   have h1 : run0 sourceG 1 (familyG n) =
       some ⟨1,[true,true]++L,rep V n++[true]⟩ := by
     rw [← yRotateV n]
-    simpa only [familyG,L,rep,V,List.append_assoc] using
+    simpa only [familyG,L,rep,V,List.append_assoc,List.cons_append] using
       gBegin ([false]++rep [false] n) ([true]++rep V n)
   have h2 : run0 sourceG (2*n)
       ⟨1,[true,true]++L,rep V n++[true]⟩ =
       some ⟨1,[true]++rep U n++[true]++L,[true]⟩ := by
     have H := sweepR sourceG 1 [true] [] V U 2 gRight n ([true]++L) [true]
-    simpa only [List.nil_append,List.append_assoc] using H
+    simpa only [List.nil_append,List.append_assoc,List.cons_append] using H
   have h3 : run0 sourceG 3
       ⟨1,[true]++rep U n++[true]++L,[true]⟩ =
       some ⟨2,[false]++W++rep W n++[true,true]++L,[]⟩ := by
@@ -287,16 +300,16 @@ theorem gGrowth (n : Nat) :
         [false]++W++rep W n++[true,true]++L := by
       calc
         _ = [false]++W++([true]++rep U n)++[true]++L := by
-          simp only [W,List.append_assoc]
-        _ = _ := by rw [ht]; simp only [List.append_assoc]
+          simp only [W,List.append_assoc,List.cons_append]
+        _ = _ := by rw [ht]; simp only [List.append_assoc,List.cons_append]
     rw [he] at H
-    simpa only [List.append_assoc] using H
+    simpa only [List.append_assoc,List.cons_append] using H
   have h4 := gBackStart (rep W n++[true,true]++L)
   have h5 : run0 sourceG (4*n)
       ⟨2,[false]++rep W n++[true,true]++L,[false]++V⟩ =
       some ⟨2,[false,true,true]++L,[false]++rep V (n+1)⟩ := by
     have H := sweepL sourceG 2 [false] [false] W V 4 gBack n ([true,true]++L) V
-    simpa only [List.append_assoc,rep_snoc V n,rep] using H
+    simpa only [List.append_assoc,List.cons_append,rep_snoc V n,rep] using H
   have h6 : run0 sourceG 5
       ⟨2,[false,true,true]++L,[false]++rep V (n+1)⟩ =
       some (familyG (n+1)) := by
