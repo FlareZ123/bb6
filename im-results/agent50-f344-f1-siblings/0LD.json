@@ -1,0 +1,14 @@
+{
+  "move": "0LD",
+  "name": "ZeroLD",
+  "hard": 1594,
+  "nodes": 45721,
+  "sha256": {
+    "0LD.tsv": "aa6b6ffbf0d84379aad5c140e70b5299617cdc1a279e485dbce6caf934560ec0",
+    "unknown.tsv": "9f3331d670bf56d091c8a1baaf21472791e0cc33264672313841cfb07f685076",
+    "ngram.tsv": "1ed923a1c81d84ec01c00e1e0f4bc1b8b4d5aefd83808853aeefb49165d8c757",
+    "run.tsv": "f2d2ef6438bcfea3a6e1b69da00c33a5c13eda78c2cf4b4b49b79f0d9e15c5f6",
+    "runmiss.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "root_sha256": "43b7412d97d11a842904bcc29e9c4c47182b2a42dce7de3bd748f841990af8c9"
+}
