@@ -107,6 +107,8 @@ Verification boundary: the near-repunit arithmetic and generic root composition 
 
 ## 2026-11-29 original-source gate status
 
-The first actual source-gate run (`46282859102`, with `source_bridge=true,failure_decoder=true`) exposed two elaboration errors in `mem_terminalRow_iff`: the simplifier retained the arithmetic guards `d+4<a` and `d+2<a`. The proof now supplies these guards explicitly by `omega` before simplifying the two failure-budget branches. The corrected source run is `46283476300`; its result must be checked before changing the status above.
+The first actual source-gate run (`46282859102`, with `source_bridge=true,failure_decoder=true`) exposed two elaboration errors in `mem_terminalRow_iff`: the simplifier retained the arithmetic guards `d+4<a` and `d+2<a`. Explicit `omega` guards were added there. The next run (`46283476300`) then exposed the same normalization issue earlier in `terminalTest_iff`, at the two large-first branches (lines 212 and 216). Those branches now also establish `d+4<a` and `d+2<a` before simplifying.
 
-The failed run also printed `sorryAx` in `terminalTest_iff`. Do not attribute that axiom solely to the two later failed branches without inspecting the imported axiom profile: in particular check `FlatDrainChargeSource.full_bundle`, `flatB_eq_drainB`, and any earlier failed declarations. Until the corrected source gate reports no `sorryAx`, the exact terminal-row theorem is not source-accepted.
+The current focused source gate is run `46286204742`; the integrated exact-root-tree source run `46285986671` also compiles this module and the new terminal-row wrapper. Check these runs before changing the status above.
+
+The earlier failed logs printed `sorryAx` in `terminalTest_iff`. The two branch-guard errors plausibly account for that placeholder, but do not assume this: inspect the corrected `#print axioms` output for `flatB_eq_drainB`, `FlatDrainChargeSource.full_bundle`, `mem_iff_drain_none`, `terminalTest_iff`, and `mem_terminalRow_iff`. Until the corrected source gate reports no `sorryAx`, the exact terminal-row theorem is not source-accepted.
