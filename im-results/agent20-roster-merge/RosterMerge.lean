@@ -68,7 +68,7 @@ def OptionAgrees (f : Fin 6 → Fin 6) (flip : Bool)
   | none, none => True
   | some c, some z => agrees f flip c z
   | _,_ => False
-private theorem step_agrees (m t : SimpleMachine) (f : Fin 6 → Fin 6) (flip : Bool)
+theorem step_agrees (m t : SimpleMachine) (f : Fin 6 → Fin 6) (flip : Bool)
     (hconj : conjugates m t f flip)
     (c : BB6.Coverage.Config) (z : RelCfg) (h : agrees f flip c z) :
     OptionAgrees f flip (tick m c) (step t z) := by
