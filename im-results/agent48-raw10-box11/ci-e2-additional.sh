@@ -30,10 +30,14 @@ PY
 for m in Box11Core Box11BranchCore Box11Join; do
   lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
 done
+if [[ "${TARGET:-}" == "e2cut" ]]; then
+  bash "$D/ci-e2-cut.sh" "$D"
+  exit
+fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
 P="E${E}B$B"
-if [[ "$E" == 4 && "$B" == 16 ]]; then
-  python3 "$D/reproduce-e4b16.py" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
+if [[ "$E" == 4 && ( "$B" == 16 || "$B" == 13 ) ]]; then
+  python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 elif [[ "$E" == 2 ]]; then
   python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 else
