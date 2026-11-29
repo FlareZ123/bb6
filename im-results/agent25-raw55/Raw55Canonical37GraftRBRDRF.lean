@@ -89,7 +89,7 @@ theorem all_residuals_five_hole :
   decide
 
 theorem residual_mass_identity :
-    209 * 25^5 + 416 * 25^5 = 25^7 := by norm_num
+    209 * 25^5 + 416 * 25^5 = 25^7 := by decide
 
 theorem refined (m : Machine)
     (hm : TNFQuotientCompatible raw55Parent m) :
@@ -126,7 +126,7 @@ theorem canonical37Refined_sound :
     BB6.Agent29Raw47AfterRaw112.sound_integrated refined
 
 theorem raw55_completion_mass_delta :
-    25^7 - 209 * 25^5 = 416 * 25^5 := by norm_num
+    25^7 - 209 * 25^5 = 416 * 25^5 := by decide
 
 #print axioms rb_branch_match_count
 #print axioms rd_branch_match_count
