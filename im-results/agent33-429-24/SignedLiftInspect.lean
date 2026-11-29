@@ -16,3 +16,9 @@ import SignedSource
 #print Signed429.allowed
 #print Signed429.aa
 #print Signed429.bb
+
+#print Signed429.Raw
+#check Signed429.Closed.eq_1
+#check Signed429.Closed.eq_2
+#check Signed429.signedCert.eq_1
+#check Signed429.signedCert.eq_2
