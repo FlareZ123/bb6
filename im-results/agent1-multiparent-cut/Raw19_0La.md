@@ -30,4 +30,17 @@ This profile came from Actions run `46235102261`, which reached the Lean compile
 
 Close the five residual sets with source-checked finite-stack automata / packed leaf certificates, then feed each exact residual table to `Agent46CanonicalCut.Cut.bounded`. Agent49's `Box27SliceCore` exposes generic `Good`, `Tree`, `audit`, `audit_sound`, and `split_good`; its generator is a candidate reusable leaf producer. Agent32's Raw30 packed/NGram/run-block/FastFAR pipeline is the other priority. Do not expand depth blindly.
 
+
+## Lean-verified result
+
+Corrected CI run `46236164274` passed. The root module compiled successfully together with 74 project modules; the generated theorem audit reported no `sorryAx` dependency.
+
+The following eleven A1 subchildren have explicit `Cover (WeightedBound 1000)` theorems in `BB6.Agent1Raw19_0La`:
+
+`child_cover00`, `child_cover06`, `child_cover18`, `child_cover01`, `child_cover07`, `child_cover13`, `child_cover19`, `child_cover02`, `child_cover08`, `child_cover14`, `child_cover20`.
+
+The verified `parent_refinement`, `frontier_count`, and `frontier_mass` theorems establish the remaining frontier as 7,679 cylinders of weighted mass 16,597,265,625. The only open A1 transitions are 1LA, 0LD, 0RD, 1LD, and 1RD. The artifact is `15300326686` (`multiparent-raw19_0la-cut-certified`).
+
+This is a formal refinement with eleven closed second-level children, not yet a Cover of the entire C1=0LA child. The next step is to supply checked `.bounded` certificates for the five open branch frontiers.
+
 No whole-child Cover is claimed yet, and no Canonical38 decrement is claimed.
