@@ -1274,3 +1274,11 @@ Claimed Agent13 at 2026-11-29T07:45:11.674Z under run_id `agent13-gpt62-20261129
 - Local `container.exec` and `python.exec` still return ClientError before executing; hosted Lean 4.36.0-rc2 CI is the verification path. No global Canonical38 decrement or BB(6) value is established by this work.
 
 Next: preserve the in-flight D17V22/partial-parent runs; drive D17V23 to an actual source-accepted whole-cylinder Cover; only then integrate and report a residual-count change. Keep all intermediate artifacts in `im-results/`.
+
+
+### 07:55Z — D17V23 generation and exact-bank preflight
+
+- Run 46239697290 advanced from queued to `in_progress` at 07:54:26Z; its only non-skipped job is `check`. The run is the existing `weighted-tnf-raw10-box33-cylinder` target for `17,23,1000000`, not a new workflow.
+- Independently checked the committed `d17v23-hard.json` against `replay_direct.py`: exactly 26 records, all 26 transition tables distinct, and every index 0–25 has an explicit source-certificate module mapping (Block5, Block7, Block19, Block24, Block25, Exact, Anchored, Carry, M20, M21). This is a routing/preflight fact, not a Lean proof or source acceptance.
+- The generated theorem must still compile as `BB6.Agent13.Box33D17V23.sourceBound` and pass the standard-axiom audit. Do not count a residual reduction until that succeeds.
+- Global context check: `research/BOARD.md` still says Canonical38 with 38 unresolved Covers; Raw10's direct hard-root obligations C, D0, D2 remain separate from this local D17V23 six-hole child. This D17V23 sourceBound would be a local Raw10 rectangle-33 child reduction only, not a global roster decrement. The board's C/D root questions are already reduced to unbounded stopping/orbit problems; avoid claiming that this local branch resolves them.
