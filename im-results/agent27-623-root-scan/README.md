@@ -128,50 +128,42 @@ rather than producing a cycle. This is a negative finite diagnostic, not an
 all-time obstruction.
 
 
-## Formalized centered-Y carry interface (Agent 27)
+## Physical centered-residual source bridge (Agent 27)
 
-[CenteredYResidualUpdate.lean](CenteredYResidualUpdate.lean) imports Agent 1's
-signed-coordinate normal form and proves the centered residual identities
+[CenteredYPhysicalSource.lean](CenteredYPhysicalSource.lean) connects the four
+actual high-level drain calls to the exact signed-coordinate table. Define
+(p=|a-d|), (q=\min(a,d)), (g=p-3q), and the physical centered residual
+(x=2g-\gamma_s), where the sector constants are 18, 10, 2, 4 for LO,
+LE, RO, RE respectively. The output orientation is determined by sorting the
+actual output counters, with ties assigned L; no sign hypothesis on the old
+gap is required.
 
-- left output: `z' = z - 6q' + kappaPlus`;
-- right output: `z' = -z - 6q' + kappaMinus`.
+For a cone-admissible source state with (q+3<3^\ell), the proof constructs
+the actual successor and full drain statistics (D,R), satisfying
+(-\ell\le D\le\ell+1) and (0\le R\le\ell). The RE initial evaluator is
+included in (R) by the bundled-drain theorem. The physical update is
 
-Under the source depth inequalities `-ell <= D <= ell+1` and
-`0 <= R <= ell`, it proves
-`|kappaPlus| <= 10*ell+44` and `|kappaMinus| <= 10*ell+34`.
-Consequently, whenever the centered-Y buffer scale satisfies
-`P > 4*(9*ell+22)`, both corrections lie strictly inside `(-P,P)`.
-The file also specializes the update identities to the exact `corrC`/`corrF`
-tables, so a future source bridge only needs to establish the two signed
-coordinate equations. It then applies Agent 1's existing
-`one_extra_digit_carry_bound` to show that the quotient carry in
-`r + kappa = 3*P*carry + rem` is in `{-1,0,1}` for both output orientations.
-This formalizes the low-boundary correction/carry interface used by Agent 1's
-[CenteredYMiddleBlock10k](../agent1-machine623-3euclidean-correction-bounds/CenteredYMiddleBlock10k.md)
-middle-block argument.
+- L: `x' = x - 6q' + corrC s L D R + corrF s L D R`;
+- R: `x' = -x - 6q' + corrC s R D R + corrF s R D R`.
 
-The result is an algebraic interface conditional on the signed-coordinate
-update hypotheses and the stated drain-depth inequalities. It does **not**
-yet prove that every authentic blank-root transition supplies those
-hypotheses, nor does it establish the middle-block invariant for all future
-windows. The source-to-signed-coordinate bridge and the all-time
-nonmonochromatic-block induction remain open.
+The correction sum has magnitude at most `10*ell+44` and is strictly inside
+`(-P,P)` for `P > 4*(9*ell+22)`. The module proves the full sector and
+affine-coordinate package, not just this scalar projection.
 
+**Coordinate correction:** [CenteredYResidualUpdate.lean](CenteredYResidualUpdate.lean)
+is a valid algebraic interface for an *additional* translation of the signed
+coordinate. Its `z=2h-gamma_s` is not the physical terminal residual when
+`2h=x` is already centered by Agent 1's `corrC/corrF` table. Do not apply
+those extra sector offsets to the physical middle-block diagnostic.
+The new bridge uses exactly the correction sum.
 
-
-### Remaining source bridge
-
-The next formal proof should connect the actual
-[`highLevelNext` source](../agent27-623-gap-two-three-step/GapTwoThreeStepSource.lean)
-to the signed-coordinate hypotheses. For each source sector, unfold the
-corresponding `drainB` call, apply Agent 1's
-[`drainB_digit_source_correction_interface`](../agent1-machine623-3euclidean-correction-bounds/DrainDigitStatsSource.lean)
-to obtain the exact first-counter drop and weighted output identity, then
-split on output orientation to derive the `corrC`/`corrF` equations used by
-`CenteredYResidualUpdate.lean`. The RE branch's initial `evalA` is bundled
-into its `drainB` argument and must be accounted for exactly. This is the
-current formal gap; the centered-Y module does not discharge it.
-
+**Proof status:** the entire new proof elaborated locally in Lean 4.36.0-rc2
+against signature stubs for the source drain dependencies. The arithmetic
+lemmas have only standard Lean axioms; the actual-source dependency check
+has been dispatched using the existing manual centered-Y workflow with
+`source_bridge=true`. Full source certification remains pending.
+The all-time middle-block/terminal-strip exclusion and cone preservation
+from the blank root remain open; no holdout is resolved by this result.
 
 ## Recurrent obstruction reduction
 
