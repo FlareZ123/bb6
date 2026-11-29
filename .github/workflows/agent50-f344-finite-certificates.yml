@@ -97,6 +97,11 @@ jobs:
             "$d/HierPumpAccepted.lean" 2>&1 | tee /tmp/a50-f344/audit.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.pump_hier_summary
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.padded_period
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.padded_step_eq
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.pump_family_step
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.eq_growth_live
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.never_of_eq_growth
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.f344_never_of_entry
       - uses: actions/upload-artifact@v4
         if: always()
         with:
