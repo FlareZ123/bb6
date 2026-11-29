@@ -137,3 +137,34 @@ The fallback exporter now treats the two important generated transitive imports 
 The updated fixture/Lean smoke workflow succeeded in run https://github.com/FlareZ123/bb6/actions/runs/46224419825. A real Raw42 fallback consumer using the new exporter was dispatched as https://github.com/FlareZ123/bb6/actions/runs/46224536759; inspect its export step and artifact before asking the Canonical36 membership consumer to proceed. The earlier Raw112 consumer https://github.com/FlareZ123/bb6/actions/runs/46209244730 failed in the optional Raw55 sibling-graft stage, after the Canonical38 predecessor work; do not mistake that optional graft failure for a refutation of the accepted Raw112 parent theorem.
 
 - Raw39LAComplete regeneration now runs from a detached worktree at the 0LA producer's exact source revision, so later changes to generator inputs on main cannot silently change the source. The fixture exercises the no-git fallback used by isolated tests.
+
+## Predecessor/successor failure boundary
+
+The pinned workflow at `92834ed3292548c07906e06ef21a6587ec176626` confirms that the fallback's Canonical37 export step is guarded by `success()` after the combined Raw42 consume step. Its final `always()` upload preserves logs and small evidence reports, not the import-closed Raw47 predecessor objects. Therefore:
+
+- If **46224536759 succeeds**, its Raw42 37→36 theorem is source accepted; use its optional `canonical37-kernel-closure` artifact if that export also succeeds.
+- If **46224536759 fails after Raw47 has passed**, do not treat the failed run as a Canonical37 producer. The next recovery should run the existing Raw112/Raw47 workflow in isolated full mode (`raw47_full=true`, `raw55_graft=false)), reusing checkpoint artifact **15285918635**, and require a successful `canonical37-kernel-closure` with the full source/object/axiom gate. Then use the direct-predecessor path of `.github/workflows/agent10-raw42-after-canonical37.yml` with that successful producer run ID and Raw42 parent run **46207246661**. Do this only after the selected run has concluded.
+- If Raw42 relocation itself fails, its report is not a resumable checkpoint. A future retry should persist the deterministic relocation chunks as source/object/import-closed checkpoints rather than assume the final `always()` upload retained staged objects.
+
+This separates predecessor acceptance from successor failure. The current selected run remains untouched; no competing consumer is authorized while it is active.
+
+## Artifact retention and source pins
+
+The current predecessor is backed by the following exact GitHub Actions artifacts. Expiry times are UTC; large proof artifacts remain in Actions storage and are not copied into Git.
+
+| Evidence | Producer run / artifact | Size | SHA-256 | Expires |
+|---|---:|---:|---|---|
+| Canonical38 receipt bundle | 46182525079 / 15286666702 | 1,982,853 B | `df741c9f0c859c493fa9c6d6a29d26d1307a134994cbd937b5621e6ff4683d55` | 2026-12-28 23:42:18 |
+| Raw47 replay checkpoint (not proof) | 46182525079 / 15285918635 | 45,193,400 B | `0d3781d067637836c7e18fb0c92e101d7effb39bc47c8e0baf671b5495046dc2` | 2026-12-28 23:42:14 |
+| Raw47 accepted parent | 46068688341 / 15232511020 | 2,261,846,251 B | `bfb3faae9359044ae0ebf1c233ec23f68d63cfee18e19dfb8db8cd584ca479c8` | 2027-02-25 21:11:52 |
+| Raw112 accepted parent | 46146501930 / 15263639929 | 1,167,189,802 B | `33632910f18ecd416798506ea9384b645cef656bd63db69ae03d5ddc198f7f75` | 2027-02-26 12:48:49 |
+| Raw42 accepted parent | 46207246661 / 15289220212 | 4,698,405,040 B | `993865f022db90075dfc5c0dd7ad4c4046dfbd39c393792bb7cd2649a4d95d47` | 2026-12-29 00:48:16 |
+| Raw39 1LE semantic proof | 46114235329 / 15252869930 | 365,643,254 B | `9adb41eeb258b1bdb96a10611bb8efacb82edd6b15d61d3220ab48a6d82d7fed` | 2026-12-28 07:11:58 |
+| Raw39 1LE semantic shard g5b | 46114235329 / 15253097286 | 91,000,916 B | `409e4556f2f1abe1e1545ffbf4299c53fe8e9d4d62482aa68b17d017e07328a4` | 2026-12-28 07:06:36 |
+
+The Canonical38 receipt bundle's embedded evidence hashes are:
+- `raw112-after-raw39-canonical38.json`: `436a97de985e4d0e50c3b464bb4209e99c36d96f0abbeb9e2b8a11015b7811a4`
+- `raw47-conditional-after-raw112-canonical37.json`: `56c65ca747afa4eac0a9ec9345a5f29bbf0d75454afae5fb6b59043532c03140`
+- `raw47-source-manifest.json`: `c0956e8f79bc3099ec403b33174aa5388a5133f860a714ae8eb5334f94a73322` (10,301 modules; Raw47 parent theorem `BB6.Agent50Raw47Complete.cover`, bound 143,977; source revision `5bd193066b82be12e3fa5e1e74477a3ff3ca5193`; Lean 4.36.0-rc2 binary SHA-256 `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00`).
+
+The receipt-preservation workflow is `.github/workflows/preserve-canonical38-receipt.yml` (run **46232080916**). On success it stores the exact 1.98 MB receipt ZIP at `retained-evidence/canonical38-accepted-receipt.zip`; this preserves the small source/object receipt and 10,301-module source manifest without committing the multi-gigabyte parent/checkpoint artifacts.
