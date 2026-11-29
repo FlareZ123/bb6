@@ -1,0 +1,193 @@
+name: Agent 4 Raw56 0LA final repair
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source_complete0la_resume_shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0RA-complete-source-accepted
+          path: /tmp/raw56-le0la-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46203664861'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0LA-generated
+          path: /tmp/raw56-le0la/0LAgen
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46298301169'
+      - name: Replace expensive exact query replays by equivalent sweep certificates
+        run: python im-results/agent4-raw56-1rf/patch_long0la.py /tmp/raw56-le0la/0LAgen
+      - name: Check exact generated source hashes
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          d=pathlib.Path('/tmp/raw56-le0la/0LAgen')
+          p=json.loads((d/'shards.json').read_text())
+          assert {x.name for x in d.glob('*.lean')}==set(p['source_hashes'])
+          for name,h in p['source_hashes'].items():
+              assert hashlib.sha256((d/name).read_bytes()).hexdigest()==h,name
+          PY
+      - name: Compile independent source roots
+        env:
+          SHARD: '5'
+        run: |
+          set -euo pipefail
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le0la-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le0la-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          mapfile -t roots < <(python -c 'import json,os; d="/tmp/raw56-le0la/0LAgen/"; [print(d+m+".lean") for m in json.load(open(d+"shards.json"))["groups"][3][int(os.environ["SHARD"])::6]]')
+          test "${#roots[@]}" -gt 0
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le0la-shard --jobs 1 \
+            --precompiled-manifest /tmp/raw56-le0la-base/manifest.json \
+            --precompiled-dir /tmp/raw56-le0la-base \
+            --source-root /tmp/raw56-le0la/0LAgen \
+            --source-root /tmp/raw56-le0la-base \
+            --manifest /tmp/raw56-le0la-shard/manifest.json \
+            --label raw56-le0la-shard-$SHARD \
+            "${roots[@]}" 2>&1 | tee /tmp/raw56-le0la-shard.log
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le0la-shard.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le0LA-repaired-shard-5
+          path: /tmp/raw56-le0la-shard/**
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le0LA-repaired-shard-log-5
+          path: /tmp/raw56-le0la-shard.log
+          retention-days: 14
+
+  source_complete0la_resume:
+    needs: source_complete0la_resume_shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0RA-complete-source-accepted
+          path: /tmp/raw56-le0la-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46203664861'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le0LA-generated
+          path: /tmp/raw56-le0la/0LAgen
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46298301169'
+      - name: Replace expensive exact query replays by equivalent sweep certificates
+        run: python im-results/agent4-raw56-1rf/patch_long0la.py /tmp/raw56-le0la/0LAgen
+      - name: Check exact generated source hashes
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          d=pathlib.Path('/tmp/raw56-le0la/0LAgen')
+          p=json.loads((d/'shards.json').read_text())
+          assert {x.name for x in d.glob('*.lean')}==set(p['source_hashes'])
+          for name,h in p['source_hashes'].items():
+              assert hashlib.sha256((d/name).read_bytes()).hexdigest()==h,name
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw56-le0LA-shard-[0-2]
+          path: /tmp/raw56-le0la-shards
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46298301169'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw56-le0LA-resume-shard-[0-4]
+          path: /tmp/raw56-le0la-shards
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46301851503'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw56-le0LA-repaired-shard-5
+          path: /tmp/raw56-le0la-shards
+      - name: Merge independently accepted closures
+        run: |
+          set -euo pipefail
+          python tools/verify_lean_artifact_union.py /tmp/raw56-le0la-shards
+          python tools/merge_lean_closure_manifests.py /tmp/raw56-le0la-shards \
+            --output-dir /tmp/raw56-le0la-union \
+            --manifest /tmp/raw56-le0la-union/manifest.json \
+            --expected-manifests 9
+          python - <<'PY'
+          import json
+          plan=json.load(open('/tmp/raw56-le0la/0LAgen/shards.json'))
+          manifest=json.load(open('/tmp/raw56-le0la-union/manifest.json'))
+          names={x['module'] for x in manifest['modules']}
+          assert all(m in names for group in plan['groups'] for m in group)
+          PY
+      - name: Verify original source closure and compressed last-hole consumption
+        run: |
+          set -euo pipefail
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le0la-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le0la-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le0la-final --jobs 1 \
+            --precompiled-manifest /tmp/raw56-le0la-union/manifest.json \
+            --precompiled-dir /tmp/raw56-le0la-union \
+            --source-root /tmp/raw56-le0la/0LAgen \
+            --source-root /tmp/raw56-le0la-base \
+            --manifest /tmp/raw56-le0la-final/manifest.json \
+            --label raw56-le0la-complete-radix \
+            --weighted-bound 9000000000 \
+            --theorem BB6.Agent4Raw56.LE0LA.cover \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_0LA0LE_------' \
+            --artifact-name raw56-le0LA-complete-source-accepted \
+            --provenance-input im-results/agent4-raw56-1rf/patch_long0la.py \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0la.py \
+            --provenance-input im-results/agent11-raw56-radix/RadixBiDFA.lean \
+            --provenance-input im-results/agent11-raw56-radix/emit_radix.py \
+            --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0la_growth.py \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE0LAMacro.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE0LAReplay.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE0LALate.lean \
+            /tmp/raw56-le0la/0LAgen/Raw56LE0LAFull.lean 2>&1 | tee /tmp/raw56-le0la-final.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le0la-final.log --require BB6.Agent4Raw56.LE0LA.cover
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le0la-final.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le0LA-complete-progress
+          path: |
+            /tmp/raw56-le0la-final.log
+            /tmp/raw56-le0la-final/manifest.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le0LA-complete-source-accepted
+          path: /tmp/raw56-le0la-final/**
+          retention-days: 30
+          if-no-files-found: error
+
