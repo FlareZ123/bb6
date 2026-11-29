@@ -166,6 +166,13 @@ This is the current status of the original six-state blank-root chain for seed I
 
 `BlankNineteenthRejoin.lean` states the next original-source E/A packet and reentry to `L(64*t19+113,0,0)`, with theorem `blank_nineteenth_reentry` and an explicit axiom audit. Both stage-6 attempts [46253982304](https://github.com/FlareZ123/bb6/actions/runs/46253982304) and [46268566288](https://github.com/FlareZ123/bb6/actions/runs/46268566288) passed source/extension checkout, predecessor artifact SHA-256 verification, source-marker checks, and Lean installation, then received runner shutdown (exit 143) about two minutes into the silent Lean compile; neither emitted a Lean diagnostic. This is an infrastructure execution failure, not a proof rejection. The existing stage-6 workflow now emits 20-second progress heartbeats while Lean runs (commit [f8cefe6](https://github.com/FlareZ123/bb6/commit/f8cefe65640a1e17cb7d21be9632991ab93d2b9d)). Post-patch pinned stage-6 run [46270714678](https://github.com/FlareZ123/bb6/actions/runs/46270714678) is queued; it uses the same stage-5c artifact and exact source/extension pins. Do not accept the reentry until a post-patch run succeeds and its axiom audit is inspected.
 
+### EPairHalt cylinder in packet coordinates (exact encoding; root reachability open)
+
+Agent 31's `EPairHalt.md` gives a first-halt cylinder from `I_(3k+4)(0 110110 (10)^n 0Y)`. `PacketSource.packet a q p ys` has suffix `oppairs q ++ 0 :: 1^p ++ ys`. Since `oppairs 0=[]`, this cylinder is exactly the packet subfamily `packet (3*k+4) 0 2 (0 110 (10)^n 0Y)`. These are terminal states for `PacketNormalizer.next` (`q=0`, `p=2<3`) and are handled by the source first-halt theorem, not by B/E normalizer edges.
+
+This is an exact coordinate identity only; it does **not** show that an authentic blank-root path reaches the packet or that its untouched `ys` suffix has the marker. Agent 35's `trace_i5.cpp` resolver suggests that a DRegular exception with `q=1` and `a mod 27 ∈ {4,10}` can map to a packet with `q=0,p=2`; the authentic source bridge and `ys` must still be checked. In the I9 model replay, the episode-20–30 exceptional q sequence is `5,8,8,2,6,8,8,9,9,6,8`, so this candidate has not appeared in that finite segment. `Seed31Probe`'s `(a mod 59049,q,b)` output can test the next exceptional state, but a diagnostic result alone is not a proof of reachability or avoidance.
+
+
 ### Episode 20: model endpoint versus source proof
 
 The checked-in `root20_suffix_cylinder_screen.mjs` recurrence gives a model-only 2,040-return continuation from the nineteenth reentry to `L(9*t20+7,5,1)), at section index 82,624, with `t20 % 27 = 4`. Writing the unary parameter as `a20), the exact replay has 116,920 bits and
