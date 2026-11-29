@@ -923,7 +923,7 @@ jobs:
                   batch = roots[offset:offset + batch_size]
                   include.append({
                       'shard': shard,
-                      'batch': offset // 2,
+                      'batch': offset // batch_size,
                       'roots_json': json.dumps(batch, separators=(',', ':')),
                   })
           if root_filter - matched:
