@@ -5,9 +5,14 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source]
         default: phases
         required: true
+      finite_phases_run_id:
+        description: Run containing source-checked phase0 through phase3 artifacts
+        type: string
+        default: '46250119309'
+        required: false
       anchor_run_id:
         description: Run containing the generated blank anchor artifact
         type: string
@@ -827,3 +832,143 @@ jobs:
             im-results/agent50-f344-block-transducer/F344RootedGraftAccepted.lean
           retention-days: 60
           if-no-files-found: warn
+
+  suffix_source:
+    if: inputs.target == 'suffix_source'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore exact phase 0 sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-0
+          path: /tmp/a50-suffix/phase0
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore exact phase 1 sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-1
+          path: /tmp/a50-suffix/phase1
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore exact phase 2 sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-2
+          path: /tmp/a50-suffix/phase2
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore exact phase 3 sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-3
+          path: /tmp/a50-suffix/phase3
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore bridge zero DAG
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge0-hierarchical-dag
+          path: /tmp/a50-suffix/bridge0
+          run-id: ${{ inputs.bridge0_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore bridge one DAG
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-bridge1
+          path: /tmp/a50-suffix/bridge1
+          run-id: ${{ inputs.bridge1_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore bridge two DAG
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-bridge2
+          path: /tmp/a50-suffix/bridge2
+          run-id: ${{ inputs.bridge2_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore certified pump source
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-hier-pump
+          path: /tmp/a50-suffix/pump
+          run-id: ${{ inputs.pump_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore final entry DAG
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-pump-entry-hierarchical-dag
+          path: /tmp/a50-suffix/pump-entry
+          run-id: ${{ inputs.pump_entry_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate independent exact frontier-to-pump closure from preserved DAGs
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-suffix
+          for p in 0 1 2 3; do
+            find "$root/phase$p" -type f -name "Phase${p}Calls.lean" -exec cp {} "$d/" \;
+            test -s "$d/Phase${p}Calls.lean"
+          done
+          find "$root/phase0" -type f -name PhasePrefixes.lean -exec cp {} "$d/" \;
+          test -s "$d/PhasePrefixes.lean"
+          for p in 1 2 3; do
+            other="$(find "$root/phase$p" -type f -name PhasePrefixes.lean -print -quit)"
+            cmp "$d/PhasePrefixes.lean" "$other"
+          done
+          find "$root/pump" -type f -name '*.lean' -exec cp {} "$d/" \;
+          for p in 1 2; do
+            for f in bridge.dag bridge.json; do
+              find "$root/bridge$p" -type f -name "$f" -exec cp {} "$root/bridge${p}-$f" \;
+              test -s "$root/bridge${p}-$f"
+            done
+            python3 "$d/verify_bridge_dag.py" "$root/bridge${p}-bridge.dag" "$root/bridge${p}-bridge.json"
+            python3 "$d/gen_hier.py" "$root/bridge${p}-bridge.dag" "$d" --tag "Bridge$p" --chunk 64 --group 8 --max-width 4096
+            python3 "$d/gen_bridge_endpoint.py" "$p" "$root/bridge${p}-bridge.dag" "$root/bridge${p}-bridge.json" "$d/Phase${p}Calls.lean" "$d/Bridge${p}Endpoint.lean"
+          done
+          for f in bridge0.dag bridge0.json; do
+            find "$root/bridge0" -type f -name "$f" -exec cp {} "$root/" \;
+            test -s "$root/$f"
+          done
+          for f in pump-entry.dag pump-entry.json; do
+            find "$root/pump-entry" -type f -name "$f" -exec cp {} "$root/" \;
+            test -s "$root/$f"
+          done
+          python3 "$d/verify_bridge0_dag.py" "$root/bridge0.dag" "$root/bridge0.json"
+          python3 "$d/verify_pump_entry_dag.py" "$root/pump-entry.dag" "$root/pump-entry.json"
+          python3 "$d/gen_hier.py" "$root/bridge0.dag" "$d" --tag Bridge0 --chunk 64 --group 8 --max-width 4096
+          python3 "$d/gen_hier.py" "$root/pump-entry.dag" "$d" --tag EntryPump --chunk 64 --group 8 --max-width 8192
+          python3 "$d/gen_frontier_suffix.py" "$d" "$root/bridge0.dag" "$root/bridge0.json" "$root/pump-entry.dag" "$root/pump-entry.json"
+      - name: Compile and audit exact frontier-to-pump theorem
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-suffix
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 \
+            --manifest "$root/manifest.json" --label f344-frontier-suffix \
+            --theorem BB6.Agent50F344Finite.frontier_to_pump \
+            "$d/F344Suffix.lean" 2>&1 | tee "$root/audit.log"
+          for theorem in frontier_to_phase0_preEvent bridge0_entry frontier_to_phase1_preEvent bridge1_entry frontier_to_phase2_preEvent bridge2_entry frontier_to_phase3_preEvent entryPumpSummary_good entryPump_end_eq frontier_to_pump f344_never_from_frontier; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344Finite.$theorem"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-frontier-suffix
+          path: |
+            /tmp/a50-suffix/manifest.json
+            /tmp/a50-suffix/compiled/
+            /tmp/a50-suffix/audit.log
+          retention-days: 60
+          if-no-files-found: warn
+
