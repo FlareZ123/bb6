@@ -6,20 +6,21 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf_1Le
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6.Agent46CanonicalCut
-open BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf
 
-/-- Raw17 with D1=0RE, E0=0RF, F0=1LE; the next first query is E0. -/
-def parent : PartialMachine := child ⟨true,false,4⟩
+/-- Raw17 with D1=0RE, E0=0RF, F0=1LE; the next first query is F1. -/
+def parent : PartialMachine := BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf.child ⟨true,false,4⟩
 
 theorem parent_root :
     parent initialSlot = some (some ⟨true,true,1⟩) := by
-  simpa [parent] using (child_root (⟨true,false,4⟩ : Move))
+  simpa [parent] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf.child_root (⟨true,false,4⟩ : Move))
 
 theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
-  simpa [parent] using (child_nohalt (⟨true,false,4⟩ : Move))
+  simpa [parent] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf.child_nohalt (⟨true,false,4⟩ : Move))
 
 theorem parent_support : TNFSupport parent 6 := by
-  simpa [parent, nextCut] using (child_support (⟨true,false,4⟩ : Move))
+  have hcut : nextCut 6 (⟨true,false,4⟩ : Move) = 6 := by decide
+  simpa [parent, hcut] using
+    (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf.child_support (⟨true,false,4⟩ : Move))
 
 /-- After ten steps, the first unassigned query is F1. -/
 theorem parent_query :
@@ -41,6 +42,21 @@ theorem child_root (mv : Move) :
   refine_preserves_firstOne parent (5,true) (some mv) (by decide) parent_root
 
 theorem child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (child mv) :=
-  weightedTNFNoAssignedHalt_refine parent (5,true) mv parent_nohalt
+  weightedTNFNoAssignedHalt_refine parent (5,true) mv parent_nohalt 
+
+theorem compatible_quotient_of_compatible (p : PartialMachine) (m : Machine)
+    (hm : compatible p m) : TNFQuotientCompatible p m := by
+  let e : StatePerm := ⟨id,id,fun _ => rfl,fun _ => rfl⟩
+  refine ⟨e,rfl,?_⟩
+  have he : renameTable e m = m := by
+    funext s
+    rcases s with ⟨q,b⟩
+    unfold renameTable
+    change (m (q,b)).map (renameMove e) = m (q,b)
+    cases h : m (q,b) with
+    | none => rfl
+    | some mv => cases mv <;> rfl
+  rw [he]
+  exact hm
 
 end BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re_0Rf_1Le
