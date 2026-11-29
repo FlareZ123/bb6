@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       q0151_parent_run:
-        description: Successful q0-151 sharded parent run ID; empty means crosswalk-only
+        description: Successful recovered q0-151 parent-cover run ID containing raw11-coarse-cover-151; empty means crosswalk-only
         required: false
         default: ''
+        type: string
+      q0151_shards_run:
+        description: Original q0-151 producer run ID containing the common core and accepted shard artifacts
+        required: false
+        default: '46164620344'
         type: string
       extra132140_run:
         description: Successful Raw11 150-to-148 Extra132+140 run ID; empty uses the older 150-entry predecessor
@@ -241,7 +246,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: FlareZ123/bb6
-          run-id: ${{ inputs.q0151_parent_run }}
+          run-id: ${{ inputs.q0151_shards_run }}
           name: raw11-q0-sharded-core-151
           path: /tmp/q151core
 
@@ -250,7 +255,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: FlareZ123/bb6
-          run-id: ${{ inputs.q0151_parent_run }}
+          run-id: ${{ inputs.q0151_shards_run }}
           pattern: raw11-q0-sharded-part-151-*
           path: /tmp/q151parts
 
