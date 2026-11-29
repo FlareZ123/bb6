@@ -64,8 +64,10 @@ test (the right-moving tape comparison could be vacuous). Commit
 bidirectional shifted-one-set equality. Code-12 run 46243252169 used the same
 faulty helper and is not accepted. Both must be rerun with the corrected
 witness search; code 6 and the other representatives also use the corrected
-version. The child workflow preserves unresolved rows and diagnostic logs on
-a unique Git branch when a run fails.
+version. Corrected runs: code 8 `46243923545` (in progress), code 12
+`46243937334` (queued), and code 6 cap 100 `46243960234` (queued). The child
+workflow preserves unresolved rows and diagnostic logs on a unique Git branch
+when a run fails.
 
 ## Cross-agent reuse check
 
