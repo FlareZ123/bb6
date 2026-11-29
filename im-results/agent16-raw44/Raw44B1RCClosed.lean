@@ -35,6 +35,12 @@ theorem old1RA_adapter (m : Machine) (hm : compatible (child (some ⟨true,true,
   rw [he] at hm
   exact BB6.Agent8Raw44Old1RAClosed.weighted_bound m hm
 
+/-- Lift the closed B1=0RC parent to any larger weighted bound. -/
+theorem cover_at (B : Nat) (hB : 475 ≤ B) : Cover (WeightedBound B) parent :=
+  complete_at B hB old0LA_adapter old0LE_adapter old0RA_adapter old0RE_adapter old1RA_adapter
+
+#print axioms cover_at
+
 theorem complete_cover : Cover (WeightedBound 475) parent :=
   complete old0LA_adapter old0LE_adapter old0RA_adapter old0RE_adapter old1RA_adapter
 #print axioms complete_cover
