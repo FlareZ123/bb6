@@ -17,4 +17,17 @@ The choice cut generator now emits residual keys in the actual auditMoves order 
 
 Workflow [46203978826](https://github.com/FlareZ123/bb6/actions/runs/46203978826), dispatched on commit 66232b9fc7565b130305301397a83696d5f67bc7, completed successfully. Artifact **15286763097** (`raw54-onerd-closed-residual`, SHA256 27eb240cf6565670a6b4a69c0b5153a207860cce3a3a50d977f773adf948763e) contains the original-source Lean closure, objects, manifest and axiom audit for exactRoster and covered. Use the manifest as precompiled input to tools/lean_compile_closure.py; no need to rediscover or independently rebuild the residual bank for each consumer.
 
-The remaining E1=1RD work is the eleven heavy branch conditionals; the first three are running in [46204349328](https://github.com/FlareZ123/bb6/actions/runs/46204349328). The top-level root consumer generator is Raw54ChoiceRootGen.py; its conditional root has already source-compiled locally. The global raw54/canonical frontier has not yet been reduced by this work.
+## Branch closure progress (29 November 01:28 UTC)
+
+Four of eleven heavy E0 branches now have **unconditional original-source local Lean Covers at 100000**. The source branch-cut receipts and exact residual joins are:
+
+| E0 move code | Cut artifact | Unconditional join |
+|---:|---:|---|
+| 0 | 15287128452 | [Raw54ChoiceEarlyClosed.lean](Raw54ChoiceEarlyClosed.lean), cover00 |
+| 12 | 15288305989 | [Raw54ChoiceEarlyClosed.lean](Raw54ChoiceEarlyClosed.lean), cover12 |
+| 6 | 15288969360 | [Raw54ChoiceBranch06Joined.lean](Raw54ChoiceBranch06Joined.lean) |
+| 7 | 15289406636 | [Raw54ChoiceBranch07Joined.lean](Raw54ChoiceBranch07Joined.lean) |
+
+Every join checks exact inclusion in the accepted 671-key bank using the new kernel-proved [Raw54SortedSubset.lean](Raw54SortedSubset.lean) sorted encoded-key merge. All four Covers have only propext, Classical.choice, Quot.sound. The remaining heavy move codes are 5,11,13,17,18,19,23. Branch 11's conditional cut has already passed CI; its residual join is not yet reported.
+
+The first [branch run 46204349328](https://github.com/FlareZ123/bb6/actions/runs/46204349328) accepted 0/12; branch 5 failed because the score metavariable was unresolved in a generated closed cut. The generator now supplies the explicit score. [Run 46209709601](https://github.com/FlareZ123/bb6/actions/runs/46209709601) checks the other nine branches, three accepted at this checkpoint. [compose_onerd_choice.py](compose_onerd_choice.py) is a receipt-based final consumer using exact dependency identities and precompiled source objects; the existing workflow's assemble mode will check the final Cover once all branch cuts are accepted. Its end-to-end acceptance is still outstanding. No global Raw54/canonical frontier decrement is claimed.
