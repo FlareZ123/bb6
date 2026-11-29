@@ -7,13 +7,36 @@ def emit_pump_module(c,spec):
     source=f'import SweepPumping\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace {ns}\nopen BB6Coverage BB6Coverage.Agent31Pump\n'
     tables={v['id']:v['table'] for v in spec['unresolved']}
     for i,entry,cost,q,l,pre,period,tail in spec['pumps']:
+        p=parse(tables[i])
         source+=f'''namespace Leaf{i}
-{lean_table(parse(tables[i]))}abbrev pre : List Bool := {bl(pre)}
+{lean_table(p)}abbrev pre : List Bool := {bl(pre)}
 abbrev period : List Bool := {bl(period)}
 abbrev tailWord : List Bool := {bl(tail)}
 def family (n : Nat) : Z0 := ⟨{q},{bl(l)},pre++rep period n++tailWord⟩
-theorem entry : run0 table {entry} ⟨0,[],[]⟩ = some (family 0) := by rfl
-theorem pump (R : List Bool) : run0 table {cost} ⟨{q},{bl(l)},pre++R⟩ = some ⟨{q},{bl(l)},pre++period++R⟩ := by rfl
+'''
+        # Split long concrete entry traces into short kernel reductions.
+        # Compose the segments with the same join0 lemma used by late proofs.
+        cur=(0,'','')
+        segments=[]
+        for j in range(0,entry,256):
+            length=min(256,entry-j)
+            old=cur
+            for _ in range(length):
+                cur=step(p,*cur)
+            label=f'entrySeg{len(segments)}'
+            segments.append(label)
+            source+=f'theorem {label} : run0 table {length} {cfg(old)} = some {cfg(cur)} := by rfl\n'
+        if cur != (q,l,pre+tail):
+            raise AssertionError(f'pump entry endpoint mismatch for {c}/{i}: {cur!r} != {(q,l,pre+tail)!r}')
+        source+=f'theorem entry : run0 table {entry} ⟨0,[],[]⟩ = some (family 0) := by\n'
+        if not segments:
+            source+='  rfl\n'
+        else:
+            source+=f'  have h := {segments[0]}\n'
+            for label in segments[1:]:
+                source+=f'  have h := join0 h {label}\n'
+            source+='  simpa [family] using h\n'
+        source+=f'''theorem pump (R : List Bool) : run0 table {cost} ⟨{q},{bl(l)},pre++R⟩ = some ⟨{q},{bl(l)},pre++period++R⟩ := by rfl
 theorem epoch (n : Nat) : run0 table {cost} (family n) = some (family (n+1)) := by
   simpa only [family,rep,List.append_assoc] using pump (rep period n++tailWord)
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
