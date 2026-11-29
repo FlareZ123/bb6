@@ -1,0 +1,72 @@
+# Antihydra: exact recurrence and the unresolved balance condition
+
+**Status:** open BB(6) cryptid; this dossier is a research map and elementary derivation, not a halting/nonhalting result.
+
+## Original machine and published reduction
+
+Antihydra is the six-state, two-symbol machine
+
+`1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA`.
+
+The public analysis reduces its blank-tape execution to the integer recurrence
+
+```text
+a_0 = 8, b_0 = 0
+a_(n+1) = floor(3 a_n / 2) = a_n + floor(a_n / 2)
+b_(n+1) = b_n + 2    if a_n is even
+          b_n - 1    if a_n is odd.
+```
+
+The machine halts exactly if some iterate reaches `b_n = -1`. The recurrence and halt criterion are stated in the [official bbchallenge Antihydra page](https://bbchallenge.org/antihydra); the tape-level macro transitions are detailed in the [Busy Beaver Wiki analysis](https://wiki.bbchallenge.org/wiki/Antihydra). The parity-balance sequence is also recorded as [OEIS A385902](https://oeis.org/A385902).
+
+The 2026 paper [At the Limits of Computability](https://arxiv.org/abs/2610.22603) treats Antihydra as a known community cryptid and develops Lean-verified accelerations for other BB(6) holdouts. This repository currently has no Antihydra-specific source or formalization; do not confuse the Raw139/Canonical38 finite-cover programme with a decision of this independent recurrence.
+
+## Elementary balance reformulation
+
+Let `epsilon_i = a_i mod 2` (as 0 or 1), and let `O_n` be the number of odd terms among `a_0, ..., a_(n-1)`. Then
+
+```text
+b_n = 2(n - O_n) - O_n = 2n - 3 O_n.
+```
+
+Therefore a halting iterate exists exactly when
+
+```text
+3 O_n = 2 n + 1,
+```
+
+which immediately forces `n = 1 (mod 3)` and `O_n = (2n+1)/3`. Equivalently, the parity sequence must have a prefix with odd density just above two thirds. This is a necessary-and-sufficient reformulation, not a proof that such a prefix does or does not occur.
+
+The recurrence also gives the exact finite identity
+
+```text
+2 a_(i+1) = 3 a_i - epsilon_i
+3^n a_0 = 2^n a_n + sum_{i=0}^{n-1} 2^i 3^(n-1-i) epsilon_i.
+```
+
+Dividing by `3^n` and taking the 2-adic limit yields the useful encoding
+
+```text
+8 = sum_{i>=0} epsilon_i * 2^i / 3^(i+1)   in Z_2.
+```
+
+This identifies the parity itinerary with the binary-digit choices in a 2-adic base-`3/2` expansion of 8. The identity is an elementary consequence of the recurrence; its usefulness for bounding prefix Hamming weight remains unexplored here.
+
+## Exact unresolved quantifier
+
+Decide whether
+
+```text
+exists n >= 0, 3 * O_n = 2*n + 1
+```
+
+for the unique orbit beginning at `a_0=8`. If yes, determine the first such `n` and sum the published macro-transition costs to obtain the machine's exact halting time. If no, prove the inequality `3 O_n != 2 n + 1` for every prefix (a stronger all-prefix lower bound on `b_n` would suffice).
+
+## Highest-value next work
+
+1. Formalize the published macro-transition system and the recurrence/halting equivalence in Lean, preserving the exact original machine and blank-start link.
+2. Prove the finite balance identity and the 2-adic expansion above in Lean.
+3. Investigate whether the 2-adic expansion or a modular lift yields a uniform prefix-weight obstruction. A finite residue check or a long simulation is not an all-time proof.
+4. Keep any simulations and finite congruence experiments in `im-results/`; promote only a genuine all-time theorem to `results/`.
+
+No conclusion about Antihydra's halting status is currently established by this repository.
