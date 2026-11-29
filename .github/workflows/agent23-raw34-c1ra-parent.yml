@@ -1,11 +1,23 @@
 name: Agent23 Raw34 D1=1RD C1=0RA complete six-hole Cover
 on:
   workflow_dispatch:
+    inputs:
+      live9_run:
+        description: Accepted C1LB Live9 artifact run; join instead of regenerate
+        required: false
+        type: string
+        default: ''
+      accepted_ra_run:
+        description: Accepted C1=0RA artifact run
+        required: false
+        type: string
+        default: '46272763926'
 permissions:
   contents: read
   actions: read
 jobs:
   compose:
+    if: inputs.live9_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -76,5 +88,55 @@ jobs:
           name: a23-c1ra-complete
           path: /tmp/a23-c1ra-parent/
           if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+  join_live8:
+    if: inputs.live9_run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: a23-c1lb-live9
+          run-id: ${{ inputs.live9_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/live9
+      - uses: actions/download-artifact@v4
+        with:
+          name: a23-c1ra-complete
+          run-id: ${{ inputs.accepted_ra_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/c1ra
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Join exact accepted child Covers
+        run: |
+          set -euo pipefail
+          D=im-results/agent23-raw34-frontier
+          W=/tmp/a23-d1rd-live8
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent50-raw47-depth3/merge_accepted_artifacts.py "$W" /tmp/live9 /tmp/c1ra
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
+            --manifest "$W/manifest.json" --artifact-name a23-d1rd-live8 \
+            --provenance-input "$D/Raw34D1RDLive8.lean" \
+            "$D/Raw34D1RDLive8.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDLive8.cover_from_live8'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-d1rd-live8
+          path: |
+            /tmp/a23-d1rd-live8/imports/
+            /tmp/a23-d1rd-live8/build/
+            /tmp/a23-d1rd-live8/manifest.json
+            /tmp/a23-d1rd-live8/closure.log
           compression-level: 1
           retention-days: 30
