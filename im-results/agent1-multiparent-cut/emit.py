@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
 B = 1000
 
-def read(lines, expected=None):
+def read(lines, expected=None, targets=()):
     table, *values = next(lines).split()
     cut, typ, n, slot, end, period, direction, blank = map(int, values)
     if expected is not None:
@@ -19,6 +19,10 @@ def read(lines, expected=None):
         return f".closed (.cycle {end} {period} {str(bool(direction)).lower()} ({blank}))"
     if typ == 3:
         return f".state {n}"
+    if typ == 5:
+        target = targets[n]
+        assert table == target["table"].replace("_", "")
+        return f".bounded BB6Generated.{target['module']}.sourceTable 1000 {target['safe']}"
     slot_term = f"({slot//2},{str(bool(slot%2)).lower()})"
     if typ == 1:
         return f".closed (.last {n} {slot_term})"
@@ -30,7 +34,7 @@ def read(lines, expected=None):
                 index = 12*write + 6*right + q
                 instruction = f"{write}{'R' if right else 'L'}{chr(65+q)}"
                 child = table[:3*slot] + instruction + table[3*slot+3:]
-                kids[index] = read(lines, (child, max(cut, q+1)))
+                kids[index] = read(lines, (child, max(cut, q+1)), targets)
     return (n, slot_term, kids, cut)
 
 def render(tree):
@@ -61,6 +65,13 @@ def mass(tree, holes, cut):
                 total += factor * mass(kids[12*w+6*r+q], holes-1, child_cut)
     return total
 
+def bounded_ids(tree, targets):
+    if isinstance(tree, str):
+        return [i for i, target in enumerate(targets)
+                if f".bounded BB6Generated.{target['module']}.sourceTable" in tree]
+    _, _, kids, _ = tree
+    return sorted(set(i for kid in kids for i in bounded_ids(kid, targets)))
+
 def main():
     if len(sys.argv) != 4:
         raise SystemExit("usage: emit.py PARENT ROOT.tsv OUTPUT_DIR")
@@ -68,7 +79,8 @@ def main():
     cfg = CONFIG[name]
     output.mkdir(parents=True, exist_ok=True)
     lines = iter(tsv.read_text().splitlines())
-    root = read(lines, (cfg["table"], cfg["cut"]))
+    targets = cfg.get("certified", [])
+    root = read(lines, (cfg["table"], cfg["cut"]), targets)
     assert next(lines, None) is None
     assert isinstance(root, tuple), "root must split at its first unassigned query"
     n, slot_term, kids, _ = root
@@ -188,6 +200,7 @@ def main():
         "first_query_slot": cfg["query_slot"],
         "frontier_count": count(root),
         "frontier_mass": mass(root,cfg["holes"],cfg["cut"]),
+        "certified_bounded_leaves": [targets[i]["module"] for i in bounded_ids(root, targets)],
         "branches": branch_rows, "closed_first_level_children": closed
     }
     (output / "summary.json").write_text(json.dumps(summary,indent=2)+"\n")
