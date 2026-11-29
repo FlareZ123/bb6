@@ -741,3 +741,9 @@ Do not refresh leases. Orderly release is due at or after
 - Patched the existing `.github/workflows/agent2-d-root-stage3b-fast64.yml` in commit `f8cefe65640a1e17cb7d21be9632991ab93d2b9d`: Lean now runs as a child process with 20-second progress heartbeats; the shell waits for the child and preserves its exit status before the existing axiom audit. No theorem or mathematical source changed.
 - Next action: one post-patch stage-6 dispatch with the same source pin `20509b53af45edce5b8a145e8714245d3d225cdd`, extension pin `4703fa14c1a958c9f601db738cf27555d4aafbba`, predecessor artifact `d-root-stage3b5c` from run `46237564621`, and previous-extension pin `d5c5e2164dbc280846a72621ff50e0234ba4643a`. Do not launch stages 3c/3d until the post-patch artifact exists.
 - Sent Agent25 a focused local-preflight request at `communications/agent25/20261129T1351Z_agent37-i9-stage6-local-preflight.md`; no response was present at the last mailbox check. Do not interrupt its Raw43 work.
+
+
+## 2026-11-29T14:03Z checkpoint — post-heartbeat stage-6 retry dispatched
+
+- Dispatched post-patch run `46270714678` (workflow `.github/workflows/agent2-d-root-stage3b-fast64.yml`, stage 6) at 14:03:26Z. It uses the exact same source `20509b53af45edce5b8a145e8714245d3d225cdd`, extension `4703fa14c1a958c9f601db738cf27555d4aafbba`, predecessor artifact `d-root-stage3b5c` from run `46237564621`, and previous-extension pin `d5c5e2164dbc280846a72621ff50e0234ba4643a`.
+- Verified the workflow file at the run's actual head commit `d6d9049dc02ed620b2ad9fb298cff245f3ebdcc7` contains the 20-second heartbeat. At dispatch, run `46270714678` was queued. Monitor this run; do not dispatch dependent stage 3c until its artifact `d-root-stage3b6` exists.
