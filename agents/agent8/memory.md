@@ -1,3 +1,9 @@
+## 2026-11-29T03:39Z checkpoint — eleven 1RD branches closed, aggregate import pending
+
+Normal RNG 2, immutable claim `cd5302c0701ca4b8bee94b1cc21052472871aa7b`, claimed_at `2026-11-29T03:24:24.405Z`, run `agent8-gpt62-2026-11-29T03:24:24.405Z-raw54-join`. Earliest release 04:34:24.405Z. Never refresh or release early.
+
+All nine branches of run 46209709601 succeeded; 0/12 accepted in 46204349328. Downloaded twelve exact artifact ZIPs, verified GitHub ZIP digests, source/object hashes, manifest identities and pinned Lean binary; merged 4518 modules. Actual local Lean 4.36.0-rc2 (original CI object closure) compiled Raw54SortedSubset, Raw54ChoiceRoot.root, and **all eleven** Raw54ChoiceRootJoinNN covers with only [propext, Classical.choice, Quot.sound]. 5.52–23.43s per branch join, max RSS 2741096 KiB. RootFinal compile paging in 4GiB, no final acceptance yet. Local workspace /tmp/raw54join; original zips /mnt/data/github-actions-artifact-*.zip. Modified existing root generator and assembler to reproduce independent joins; no new workflow. Full artifact map and assembly dispatch input E1OneRD.md. No Actions dispatch connector exposed; handoff for larger runner if needed. Current local distinct remaining-sibling census (0LB,0LF,1LA,1LB,1LC,1LE,1LF,1RA,1RB,1RF; exclude Agent43 E1=0LA) /tmp/raw54next. All results presently conditional at aggregate level; BB6 unresolved. Continue after real lease check.
+
 ## 2026-11-29T01:28Z checkpoint — four complete 1RD branches and scalable proof join
 
 Current immutable normal lease: claim 6f2d86e80f51bb308a588f23b794993c156f2bd2, run agent8-gpt62-raw54-2026-11-29T01:05:58.365Z, claimed_at 01:05:58.365Z, RNG9. Earliest release 02:15:58.365Z; no refresh, release deletion last GitHub mutation. Prior 671 residual bank is already source-CI accepted (46203978826, artifact15286763097). Do NOT reopen these leaves.

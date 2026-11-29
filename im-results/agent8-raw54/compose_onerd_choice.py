@@ -161,7 +161,10 @@ def main():
     assert sha(prefix / "bin" / "lean") == union["lean_binary"]["sha256"]
     # New root modules are the only compilation targets. Verified immutable
     # source/object pairs are already in the exact module-relative layout.
+    # Check each residual-bank join in a separate Lean process. Only the final
+    # small theorem imports the complete branch union.
     for src in (HERE / "Raw54SortedSubset.lean", generated / "Raw54ChoiceRoot.lean",
+                *(generated / f"Raw54ChoiceRootJoin{i:02d}.lean" for i in HEAVY),
                 generated / "Raw54ChoiceRootClosed.lean"):
         target = merged / src.name
         assert not target.exists(), target

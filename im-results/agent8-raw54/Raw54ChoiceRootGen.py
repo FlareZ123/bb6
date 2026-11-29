@@ -40,8 +40,7 @@ open BB6.Agent8Raw54.OneRDGraft BB6.Agent8Raw54.OneRDBankAudit BB6.Agent8Raw54.F
     s+='#print axioms root\nend BB6.Agent8Raw54.ChoiceRoot\n'
     out.mkdir(parents=True,exist_ok=True)
     (out/'Raw54ChoiceRoot.lean').write_text(s)
-    s='import Raw54ChoiceRoot\nimport Raw54ResidualLedger\nimport Raw54SortedSubset\n'+''.join(f'import Raw54ChoiceBranch{i:02d}\n' for i in heavy)
-    s+='''set_option maxRecDepth 100000
+    header='''set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option autoImplicit false
 namespace BB6.Agent8Raw54.ChoiceRootClosed
@@ -52,10 +51,14 @@ open BB6.Agent8Raw54.ChoiceBranches BB6.Agent8Raw54.ChoiceRoot BB6.Agent8Raw54.R
         return t[0]=='open' or (t[0]=='split' and any(map(has_open,t[3])))
     for i in heavy:
         b=f'Raw54ChoiceBranch{i:02d}'
+        s='import Raw54ChoiceRoot\nimport Raw54ResidualLedger\nimport Raw54SortedSubset\n'+f'import {b}\n'+header
         if has_open(t[3][i]):
             s+=f'theorem subset{i:02d} : includedSorted {b}.keys ResidualLedger.keys = true := by decide +kernel\ntheorem cover{i:02d} : Cover (WeightedBound 100000) ChoiceRoot.p{i:02d} :=\n  transportCover (q := {b}.p) (Nat.le_refl 100000) (by decide +kernel) ({b}.coverWith (by decide) (checkedSortedSubset subset{i:02d} ResidualLedger.covered))\n'
         else:
             s+=f'theorem cover{i:02d} : Cover (WeightedBound 100000) ChoiceRoot.p{i:02d} :=\n  transportCover (q := {b}.p) (a := 1006) (by decide) (by decide +kernel) {b}.cover\n'
+        s+=f'#print axioms cover{i:02d}\nend BB6.Agent8Raw54.ChoiceRootClosed\n'
+        (out/f'Raw54ChoiceRootJoin{i:02d}.lean').write_text(s)
+    s=''.join(f'import Raw54ChoiceRootJoin{i:02d}\n' for i in heavy)+header
     s+='theorem cover : Cover (WeightedBound 100000) ChoiceRoot.p :=\n  ChoiceRoot.root '+' '.join(f'cover{i:02d}' for i in heavy)+'\n#print axioms cover\nend BB6.Agent8Raw54.ChoiceRootClosed\n'
     (out/'Raw54ChoiceRootClosed.lean').write_text(s)
 if __name__=='__main__': emit(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))

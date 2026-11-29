@@ -1,76 +1,41 @@
-# Raw54 E1=1RD: Lean-certified samples and candidate-pruned frontier
+# Raw54 E1=1RD: all branch covers proved; final aggregate acceptance pending
 
-**Status:** intermediate research, not a complete Raw54 weighted bound or a BB(6) solution.
+Target: `1RB---_1RC---_0RD---_1LD0LE_---1RD_------`, six unassigned transition slots. The weighted bound used for the complete child is 100,000. This is one of the retained Raw54 parent cylinders, not a global roster removal.
 
-## Target
+## Strongest source evidence
 
-Raw54 E1=1RD is the first-hole child with machine code
-1RB---_1RC---_0RD---_1LD0LE_---1RD_------.
-It equals the Raw54 parent refined at slot (4,true) with move ⟨true,true,3⟩.
+All eleven heavy E0 children now have **unconditional original-source local Lean 4.36.0-rc2 Covers at weighted bound 100,000**. The local theorem names are `BB6.Agent8Raw54.ChoiceRootClosed.cover00`, `cover05`, `cover06`, `cover07`, `cover11`, `cover12`, `cover13`, `cover17`, `cover18`, `cover19`, `cover23`. Each proof uses the exact table-identity transport, kernel-checked sorted residual-key subset inclusion and the source-accepted residual-bank theorem. Each reported exactly `[propext, Classical.choice, Quot.sound]`. No native oracle or additional axiom was used.
 
-## Original-source Lean theorem
+The thirteen non-heavy E0 children and the immediate halt are discharged by `BB6.Agent8Raw54.ChoiceRoot.root`, also compiled locally with standard axioms. That theorem takes precisely the eleven heavy Covers. Consequently the mathematical child partition is closed by the checked components. The aggregate theorem `BB6.Agent8Raw54.ChoiceRootClosed.cover` still requires a successful compilation importing their full source/object closure, so **do not label the whole child as source-accepted or subtract it from a formally accepted roster yet**.
 
-[Raw54OneRDFAR128.lean](Raw54OneRDFAR128.lean) contains 128 explicitly coded
-partial machines. It decodes each from a base-25 integer (slot digit 24
-means unassigned), validates a 1-state or 2-state FAR DFA using the original
-FAR.fastTryDfa and checks that the partial machine refines the actual parent.
+The accepted eleven branch-receipt source jobs are:
 
-Lean 4.36.0-rc2 locally accepted the eight 16-case kernel verification
-batches and the two universal theorem families: **samples_never**, asserting
-that every compatible total machine is nonhalting, and **samples_parent**,
-asserting compatibility with the Raw54 E1=1RD parent. Source axiom audit
-showed only propext, Classical.choice, Quot.sound. The independent
-[original-source CI check](https://github.com/FlareZ123/bb6/actions/runs/46122224331)
-**succeeded**. These 128 explicitly enumerated cases are a rigorous
-source-accepted partial result, not a complete coverage theorem.
+| E0 move code | Run | Artifact |
+|---:|---:|---:|
+| 0 | 46204349328 | 15287128452 |
+| 12 | 46204349328 | 15288305989 |
+| 5 | 46209709601 | 15289303040 |
+| 6 | 46209709601 | 15288969360 |
+| 7 | 46209709601 | 15289406636 |
+| 11 | 46209709601 | 15289847537 |
+| 13 | 46209709601 | 15290645104 |
+| 17 | 46209709601 | 15291272622 |
+| 18 | 46209709601 | 15289239357 |
+| 19 | 46209709601 | 15290890591 |
+| 23 | 46209709601 | 15290298612 |
 
-## Computational FAR-pruned frontier (not Lean-certified yet)
+Residual bank `Raw54ResidualLedger.covered`: run **46203978826**, artifact **15286763097**, all 671 historical residual keys. The original tree/bank input is artifact 15257790728 from run 46130918355. Local merge authenticated the 12 artifact ZIP hashes against GitHub metadata, all per-module source/object hashes and shared identities, recursively checked manifest dependency identities, and confirmed the pinned Lean executable hash. It produced **4518** unique source/object modules. This is a reuse of accepted CI-produced objects, not an independent recompilation of the thousands of original modules.
 
-At a first-hole enumeration cutoff of 1,000 steps, the unpruned source
-simulator had 38,180 open nodes, 232,344 cycle nodes, 77,398 last-hole
-nodes and 15,127 split nodes. A bank of 169 distinct source-extracted
-two-sided FAR automata from the E1=0RC source-accepted artifact
-([run 46088429391](https://github.com/FlareZ123/bb6/actions/runs/46088429391))
-and E1=1RC generated Lean sources
-([run 46102720259](https://github.com/FlareZ123/bb6/actions/runs/46102720259))
-matched 37,509 of 38,180 originally open tables.
+## Reproduce the aggregate
 
-The exact bank is [oneRD_leancert_bank.txt](oneRD_leancert_bank.txt).
-[oneRD_pruned_far.cpp](oneRD_pruned_far.cpp) adds FAR tests at *internal
-tree nodes* before spending computation on descendants. Reproduce:
+Use the existing manual workflow `.github/workflows/agent8-raw54-onerd-choice.yml`, mode `assemble`, with
+```json
+{"0":46204349328,"5":46209709601,"6":46209709601,"7":46209709601,"11":46209709601,"12":46204349328,"13":46209709601,"17":46209709601,"18":46209709601,"19":46209709601,"23":46209709601}
+```
+The revised [root generator](Raw54ChoiceRootGen.py) emits independent `Raw54ChoiceRootJoinNN.lean` modules before the final aggregate; [the receipt consumer](compose_onerd_choice.py) compiles each separately. Locally, all eleven joins took 5.52–23.43 seconds individually (maximum RSS 2,741,096 KiB). The all-import final process incurred extensive paging in a 4 GiB cgroup; use the existing larger runner for the last aggregate and export its audited manifest. No new branch discovery or residual-bank replay is needed. The final theorem is a single application of the already checked `ChoiceRoot.root` to the eleven separately checked Covers.
 
-~~~sh
-g++ -std=c++17 -O3 im-results/agent8-raw54/oneRD_pruned_far.cpp -o /tmp/onerd-far
-mkdir -p /tmp/onerd-test
-(cd /tmp/onerd-test && /tmp/onerd-far '1RB---_1RC---_0RD---_1LD0LE_---1RD_------' /path/to/repo/im-results/agent8-raw54/oneRD_leancert_bank.txt)
-~~~
+## Historical research and mathematics
 
-This command generates open.txt and tree.json in the current directory.
-The observed mass ledger is:
+The initial 169-DFA ancestor-pruned tree has physical completion mass 25^6 = 244,140,625. Its 671 open partial machines had mass 24,575. Those are no longer open in the checked residual ledger. The previous 128 sample nonhalting proofs were source-accepted in run 46122224331; the untrusted search, source-certified two-hole growth, long first-hole witnesses and FAR-choice envelopes are preserved in the repository and the previous revision of this dossier. See [two-hole return theorem](../../results/2026-11-28-raw54-onerd-twohole-growth-agent8.md), [long first-hole families](../../results/2026-11-28-raw54-onerd-long-first-hole-chunked-agent8.md), and [factored envelope method](ChoiceCutReceipt.md). The initial search upper observation of 992 was only a cutoff-limited estimate; the checked upper bound is 100,000.
 
-| Pruned classification | Nodes | Completion mass |
-| --- | ---: | ---: |
-| FAR candidate | 262,326 | 224,161,350 |
-| Side cycle | 7,527 | 422,175 |
-| Direct halt | — | 17,674,973 |
-| Last-hole terminal bound | 77,398 | 1,857,552 |
-| **Residual open** | **671** | **24,575** |
-| **Total** | — | **244,140,625 = 25^6** |
-
-The 671 residual open nodes comprise 658 with one hole and 13 with
-two holes: 658 × 25 + 13 × 625 = 24,575 remaining total-machine
-completions in this counting convention. The original open mass was
-21,730,100; FAR candidates cover 21,705,525 of that mass (99.887%).
-A cutoff-limited maximum score of 992 is **not** a mathematical upper
-bound on the full cylinder.
-
-Reproducibility SHA256:
-* original open.txt: 1c83c32efa5aec9d91e60963a67198199c8b4f1363fa375ab07873e59db0e87e
-* pruned open.txt: 751a7ffed5bc8def90461cbb152e6521779fc45018cd0ed7de0312d4e25f4385
-* bank file: 37dca6055038f1128d72fd840e559dec2f97233485889797518d461bd1efdbc9
-
-**Research boundary:** the complete pruned-tree result remains
-computational evidence. The 128-case Lean theorem is source-accepted;
-this dossier makes no claim to certify the other FAR hits or close the
-671 residual leaves. The next step is compositional source replay of
-the ancestor-pruned tree using the existing Lean Audit/fastFAR checker.
+The actual BB(6) maximality theorem still requires complete Raw54 and every other retained parent Cover, followed by authenticated global consumption.
