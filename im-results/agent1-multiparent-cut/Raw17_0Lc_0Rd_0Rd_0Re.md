@@ -32,6 +32,22 @@ The exact cut summary is:
 - no cycle, last-hole, or bounded leaves
 - 20/24 first-level E0 children have complete Covers; the parent Cover is not emitted.
 
+## Exact accepted theorem and remaining premises
+
+The root declaration actually accepted by the selected source check is:
+
+```lean
+BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re.parent_refinement
+  (T : Nat) (hT : 1000 ≤ T)
+  (hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound T m) :
+  ∀ m, compatible parent m → WeightedBound T m
+```
+
+Here `frontier` is the generated 480-element residual list. The only remaining mathematical premise is `hrest`: prove the requested weighted bound for every machine compatible with each residual cylinder. `hT` is the monotonicity side condition. The run did **not** emit `parent_cover`, because the frontier is nonempty.
+
+- Exact root source revision checked: `a2874795a75a4e152702ee31d55e6470837e9112` (the workflow run's `source_ref`, recorded by its `proof-targets.txt` step).
+- Fully qualified axiom report: `BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Re.parent_refinement` depends only on `[propext, Classical.choice, Quot.sound]`.
+
 ## Remaining E0 children
 
 | E0 move | Residual cylinders | Open mass |
