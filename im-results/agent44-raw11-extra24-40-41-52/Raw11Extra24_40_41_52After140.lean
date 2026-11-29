@@ -1,5 +1,9 @@
 import Raw11Extra61And69AfterExtra66
 import Q0RosterConsume
+import Agent5Raw11Extra24
+import Agent5Raw11Extra40
+import Agent5Raw11Extra41
+import Agent5Raw11Extra52
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -52,6 +56,35 @@ def parent52 : PartialMachine := fun (q,b) => match q.val,b with
 
 theorem literal_code_52 : tableCode parent52 = 26600186662174760 := by decide +kernel
 
+theorem parent24_matches_source : parent24 = BB6.Agent5Raw11Extra24.parent :=
+  BB6.Agent47PhaseFrontier.sameTable_sound (by decide +kernel)
+theorem parent40_matches_source : parent40 = BB6.Agent5Raw11Extra40.parent :=
+  BB6.Agent47PhaseFrontier.sameTable_sound (by decide +kernel)
+theorem parent41_matches_source : parent41 = BB6.Agent5Raw11Extra41.parent :=
+  BB6.Agent47PhaseFrontier.sameTable_sound (by decide +kernel)
+theorem parent52_matches_source : parent52 = BB6.Agent5Raw11Extra52.parent :=
+  BB6.Agent47PhaseFrontier.sameTable_sound (by decide +kernel)
+
+theorem parent24_cover (B : Nat) (hB : 4663 ≤ B) :
+    Cover (WeightedBound B) parent24 := by
+  rw [parent24_matches_source]
+  exact Q0RosterConsume.liftCover (by omega) BB6.Agent5Raw11Extra24.cover
+
+theorem parent40_cover (B : Nat) (hB : 4663 ≤ B) :
+    Cover (WeightedBound B) parent40 := by
+  rw [parent40_matches_source]
+  exact Q0RosterConsume.liftCover (by omega) BB6.Agent5Raw11Extra40.cover
+
+theorem parent41_cover (B : Nat) (hB : 4663 ≤ B) :
+    Cover (WeightedBound B) parent41 := by
+  rw [parent41_matches_source]
+  exact Q0RosterConsume.liftCover (by omega) BB6.Agent5Raw11Extra41.cover
+
+theorem parent52_cover (B : Nat) (hB : 4663 ≤ B) :
+    Cover (WeightedBound B) parent52 := by
+  rw [parent52_matches_source]
+  exact Q0RosterConsume.liftCover (by omega) BB6.Agent5Raw11Extra52.cover
+
 def prior : List PartialMachine := BB6.Agent44Raw11Extra55_61_68_69_77_79AfterExtra66.remaining
 def closed : List PartialMachine := [parent24, parent40, parent41, parent52]
 def remaining : List PartialMachine := Q0RosterConsume.removeCovered prior closed
@@ -81,10 +114,6 @@ theorem remaining_census : (prior.length, remaining.length) = (140,136) := by de
 theorem closed_codes_nodup : (closed.map tableCode).Nodup := by decide +kernel
 
 theorem raw11_cover_from_136 (B : Nat) (hB : 4663 ≤ B)
-    (h24 : Cover (WeightedBound B) parent24)
-    (h40 : Cover (WeightedBound B) parent40)
-    (h41 : Cover (WeightedBound B) parent41)
-    (h52 : Cover (WeightedBound B) parent52)
     (hRemaining : ∀ p ∈ remaining, ∀ m, compatible p m → WeightedBound B m) :
     Cover (WeightedBound B) BB6.Agent47Raw11Route.parent :=
   BB6.Agent44Raw11Extra55_61_68_69_77_79AfterExtra66.raw11_cover_from_140 B hB
@@ -93,10 +122,10 @@ theorem raw11_cover_from_136 (B : Nat) (hB : 4663 ≤ B)
         intro p hp
         simp [closed] at hp
         rcases hp with rfl | rfl | rfl | rfl
-        · exact h24
-        · exact h40
-        · exact h41
-        · exact h52
+        · exact parent24_cover B hB
+        · exact parent40_cover B hB
+        · exact parent41_cover B hB
+        · exact parent52_cover B hB
       ) hRemaining)
 
 #check literal_code_24
@@ -119,6 +148,22 @@ theorem raw11_cover_from_136 (B : Nat) (hB : 4663 ≤ B)
 #print axioms remaining_census
 #check closed_codes_nodup
 #print axioms closed_codes_nodup
+#check parent24_matches_source
+#print axioms parent24_matches_source
+#check parent40_matches_source
+#print axioms parent40_matches_source
+#check parent41_matches_source
+#print axioms parent41_matches_source
+#check parent52_matches_source
+#print axioms parent52_matches_source
+#check parent24_cover
+#print axioms parent24_cover
+#check parent40_cover
+#print axioms parent40_cover
+#check parent41_cover
+#print axioms parent41_cover
+#check parent52_cover
+#print axioms parent52_cover
 #check raw11_cover_from_136
 #print axioms raw11_cover_from_136
 end BB6.Agent44Raw11Extra24_40_41_52After140
