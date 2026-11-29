@@ -27,6 +27,7 @@ theorem swapNever {p : PartialMachine}
   have hr := rename_run swapEF m blank n
   rw [hb] at hr
   rw [hr] at h
+  change (run m n blank).isSome = true at h
   cases he : run m n blank with
   | none =>
       have hfalse : False := by simpa [he] using h
