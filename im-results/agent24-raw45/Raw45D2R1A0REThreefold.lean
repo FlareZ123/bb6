@@ -82,8 +82,9 @@ private theorem toA (n : Nat) :
     run0 table 20 (C 0 (2*n)) =
       some ⟨0,rep P (n+2),[false,true,true]⟩ := by
   have H := prelude (rep I (2*n))
-  simpa only [C,rep,I,P,O,List.nil_append,List.cons_append,List.append_assoc,
-    pair] using H
+  have hp := pair n
+  rw [hp] at H
+  simpa only [C,rep,I,P,O,List.nil_append,List.cons_append,List.append_assoc] using H
 
 private theorem packetA (L R : List Bool) :
     run0 table 4 ⟨0,P++L,[false]++R⟩ =
@@ -99,8 +100,7 @@ private theorem drainA (n : Nat) :
     have h : 2*(n+3)=2*n+6 := by omega
     rw [h]
     rfl
-  have htail : rep P (n+2) ++ [true,true] = [true] ++ rep I (2*n+5) := by
-    change rep P (n+2) ++ P = [true] ++ rep I (2*n+5)
+  have htail : rep P (n+2) ++ P = [true] ++ rep I (2*n+5) := by
     rw [e,f]
   rw [htail] at H
   simpa only [List.cons_append] using H
