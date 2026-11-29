@@ -42,4 +42,8 @@ theorem child_root (mv : Move) :
 theorem child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (child mv) :=
   weightedTNFNoAssignedHalt_refine parent (0,true) mv parent_nohalt
 
+theorem compatible_quotient_of_compatible (p : PartialMachine) (m : Machine)
+    (hm : compatible p m) : TNFQuotientCompatible p m :=
+  BB6.Agent1Raw19.compatible_quotient_of_compatible p m hm
+
 end BB6.Agent1Raw19_0La
