@@ -131,7 +131,8 @@ def main():
             subprocess.run([sys.executable, str(HERE/"generate_late_state_far.py"),
                 str(prefix)+".open", str(out), name, str(cfg["limit"]), str(cfg.get("bound", 1000)),
                 ",".join(mode for flag,mode in (("extra_far_block_rle","block-rle"),
-                    ("extra_far_phase_rle","phase-rle")) if cfg.get(flag))], check=True)
+                    ("extra_far_phase_rle","phase-rle"),
+                    ("extra_far_context_quotient","context-quotient")) if cfg.get(flag))], check=True)
             generated_targets = json.loads((out/"late_targets.json").read_text())
             targets = cfg.get("certified", []) + generated_targets
             (out/"targets.json").write_text(json.dumps(targets,indent=2)+"\n")

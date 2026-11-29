@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "agent49-raw10-box27"))
 import generate_slice as gs
 from far_phase_descriptors import phase_blocks, PHASE_SPECS
+from far_compress import compress
 
 
 def decode(table):
@@ -120,6 +121,8 @@ def main():
     mode = sys.argv[6].split(",") if len(sys.argv) > 6 else []
     extra = "block-rle" in mode
     phase = "phase-rle" in mode
+    quotient = "context-quotient" in mode
+    compression = {"certificates_replaced": 0, "original_bytes": 0, "emitted_bytes": 0}
     generated = out / "generated"
     generated.mkdir(parents=True, exist_ok=True)
     targets, missing, stats = [], [], {"late_state":0,"far":0}
@@ -148,7 +151,17 @@ def main():
         else:
             spec, cert = result
             cert_name = f"cert_{i:04}"
-            body += f"def {cert_name} : BB6.Agent4Automata.Cert := {gs.cert(cert)}\n"
+            cert_source = gs.cert(cert)
+            if quotient:
+                candidate = gs.cert(compress(row, cert))
+                original_bytes = len(cert_source.encode("utf-8"))
+                candidate_bytes = len(candidate.encode("utf-8"))
+                compression["original_bytes"] += original_bytes
+                if candidate_bytes < original_bytes:
+                    cert_source = candidate
+                    compression["certificates_replaced"] += 1
+                compression["emitted_bytes"] += len(cert_source.encode("utf-8"))
+            body += f"def {cert_name} : BB6.Agent4Automata.Cert := {cert_source}\n"
             proof = f"BB6.Agent4Automata.never {source} {cert_name} (by decide) m hm"
             stats["far"] += 1
             k = ",".join(map(str,spec))
@@ -165,6 +178,8 @@ def main():
             f.write(f"end BB6Generated.{mod}\n")
     (out/"late_targets.json").write_text(json.dumps(targets,indent=2)+"\n")
     summary = dict(stats, unresolved=missing, far_specs=specs_used)
+    if quotient:
+        summary["context_quotient"] = compression
     (out/"late_state_far_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary))
 

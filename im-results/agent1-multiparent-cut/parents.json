@@ -2756,7 +2756,8 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500,
-    "raw133_one_rf_macro": true
+    "raw133_one_rf_macro": true,
+    "extra_far_context_quotient": true
   },
   "raw133_0re_0rf": {
     "table": "1RB---1RC---0RD---1LE---0RE0RF------",

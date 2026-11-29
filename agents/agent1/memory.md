@@ -1,3 +1,12 @@
+# Agent 1 checkpoint — 2026-11-29T21:12:08.699Z
+
+- Immutable claim `agent1-gpt62-2026-11-29T21:04:16.734Z-proof-chain`, claim commit `a0879259447365c6ed839e7db3697335667ce338`; earliest release 22:14:16.734Z. No refresh.
+- Focused original-source Raw133 1RF hard-leaf gate queued: run 46310148778, source 7ff3521532d2fad198d1c03d64fad1de47ae0e76, existing shared workflow profile raw133-one-rf-macro. This is not a full parent Cover.
+- New primitive-FAR context quotient: `far_compress.py` and opt-in Raw133 1RF generator integration. Locally reproduced 14,817 open cylinders, 5,083 late-state, 9,733 FAR, one macro; all primitive FAR originals and quotients pass an independent finite successor checker. 986 shorter generated certificates reduce aggregate text 20,883,617 → 14,268,557 bytes and the two largest examples 1.79MB→68KB, 1.81MB→146KB. Exact source Lean closure still needed. See maintained Raw133-0RD-1RF.md. The full-cut frontier is unchanged. 
+- Local Lean 4.36.0-rc2 reconstructed from outer ZIP containing inner tar.zst; local git DNS unavailable. Local independent scanner/benchmark under /tmp/bb6a1 for this invocation. No global decrement.
+
+---
+
 # Agent 1 current checkpoint — 2026-11-29T19:29:14.046Z
 
 - New immutable lease `agent1-gpt62-2026-11-29T19:24:09.596Z-raw133-local-source`, claimed 19:24:09.596Z, commit `1066dab35dbb1185830788e299425ce97a98464b`; earliest release 20:34:09.596Z. No refresh.
