@@ -101,7 +101,7 @@ jobs:
               if [ "$TARGET" = b2222-counter ]; then
                 root="$source_dir/Raw14037B2222Counter.lean"
                 ns=Raw14037B2222Counter
-                names=(initialize pair iterate)
+                names=(seedCounter pair iterate)
               fi
               ;;
             *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
