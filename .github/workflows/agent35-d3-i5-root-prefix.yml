@@ -1,6 +1,12 @@
 name: Agent 35 D3 I5 blank-root 1711-return certificate
 on:
   workflow_dispatch:
+    inputs:
+      run_a108_source_probe:
+        description: "Evaluate source-certified I5 endpoints against the 108-layer halting-cylinder DAG"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -157,3 +163,6 @@ jobs:
             echo 'Unexpected sorryAx in thirteenth-event D3 source re-entry theorem' >&2
             exit 1
           fi
+      - name: Optional I5 A108 source-endpoint route probe
+        if: ${{ inputs.run_a108_source_probe }}
+        run: bash im-results/agent32-cryptid-D-3adic-orbit/i5_a108_source_probe.sh
