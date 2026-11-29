@@ -92,6 +92,14 @@ jobs:
           run-id: 45554648116
           name: canonical77-certified
           path: /tmp/a47-canonical
+      - name: Download accepted Raw40 eight-E0 closure for ten-family integration
+        if: ${{ inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46244836723
+          name: compiled-lean-source-closure
+          path: /tmp/raw40-e0-eight
       - name: Download accepted Raw40 seven-E0 closure
         if: ${{ inputs.preparation_profile == 'raw40-e0-child' && inputs.root == 'im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean' }}
         uses: actions/download-artifact@v4
@@ -614,6 +622,36 @@ jobs:
             --provenance-input im-results/agent47-raw114-cut/long_sweep.py \
             --provenance-input im-results/agent47-raw114-cut/Raw114CompleteData.lean \
             --provenance-input .tmp/a46/canonical-generator-arguments.txt
+      - name: Merge accepted Canonical77 and Raw40 E0Eight closures for ten-family integration
+        if: ${{ inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean' }}
+        run: |
+          set -euo pipefail
+          test -s /tmp/a46-canonical-manifest.json
+          test -s /tmp/raw40-e0-eight/manifest.json
+          test -d /tmp/raw40-e0-eight/compiled
+          python3 - <<'PY'
+          import json, pathlib
+          manifest = json.loads(pathlib.Path('/tmp/raw40-e0-eight/manifest.json').read_text())
+          modules = {entry['module'] for entry in manifest.get('modules', [])}
+          required = {'Raw40E0Eight', 'Raw40TenFamilyCount', 'Raw40A0LEE00RFAll'}
+          missing = required - modules
+          if missing:
+              raise SystemExit(f"accepted E0Eight artifact is incomplete: {sorted(missing)}")
+          roots = {entry.get('module') for entry in manifest.get('roots', [])}
+          if 'Raw40TenFamilyE0EightCount' not in roots:
+              raise SystemExit(f"unexpected E0Eight artifact roots: {sorted(roots)}")
+          print(f"PASS: E0Eight artifact has {len(modules)} modules and the expected count root")
+          PY
+          mkdir -p /tmp/raw40-precompiled/canonical77/compiled
+          cp /tmp/a46-canonical-manifest.json /tmp/raw40-precompiled/canonical77/manifest.json
+          cp -a /tmp/a47-canonical/. /tmp/raw40-precompiled/canonical77/compiled/
+          mkdir -p /tmp/raw40-precompiled/e0-eight
+          cp -a /tmp/raw40-e0-eight/. /tmp/raw40-precompiled/e0-eight/
+          python tools/merge_lean_closure_manifests.py /tmp/raw40-precompiled \
+            --output-dir /tmp/raw40-merged/compiled \
+            --manifest /tmp/raw40-merged/manifest.json \
+            --expected-manifests 2
+          test -s /tmp/raw40-merged/manifest.json
       - name: Generate authentic Raw40 A0LA source family from frozen banks
         if: ${{ inputs.preparation_profile == 'raw40-a0la' }}
         env:
@@ -809,7 +847,10 @@ jobs:
             # prepare_a0la.py explicitly uses agent32-raw59's generator.
             # The raw42 FastBiDFA module has a different source identity.
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
-            if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightCount.lean ]]; then
+            if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0Refinement.lean ]]; then
+              overrides+=(--source-root /tmp/raw40-merged/compiled)
+              precompiled+=(--precompiled-manifest /tmp/raw40-merged/manifest.json --precompiled-dir /tmp/raw40-merged/compiled)
+            elif [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightCount.lean ]]; then
               overrides+=(--source-root /tmp/raw40-e0-seven/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-e0-seven/manifest.json --precompiled-dir /tmp/raw40-e0-seven/compiled)
             else
