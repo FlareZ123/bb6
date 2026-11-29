@@ -115,7 +115,7 @@ theorem first_crossing {s : Ref} {t u : Act} {x : Digit}
     simp [raise] at hu
   · rcases ht with ⟨hh,ha,hc,hq⟩
     rcases hu with ⟨hh',ha',hc',hq'⟩
-    dsimp at hh ha hc hq hh' ha' hc' hq'
+    dsimp at hh ha hc hq
     subst ac; subst aq; subst bc; subst bq
     cases c <;> cases x <;>
       simp [Good,Carry.val,rstep] at hs hb <;>
