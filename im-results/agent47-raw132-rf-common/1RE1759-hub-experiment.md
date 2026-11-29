@@ -140,6 +140,25 @@ T(n+1)-T(n)=48\cdot2^n+6n+11.
 ]
 Together with (T(1)=41), summing this recurrence gives (T(n)=48\cdot2^n+3n^2+8n-66). The recurrence and closed form are therefore mathematically equivalent; only the machine-level macros remain to be proved.
 
+
+### Candidate inductive increment lemma
+
+For a little-endian bit list, define the increment recursively up to the first zero:
+[
+\operatorname{inc}(false::bs)=true::bs,\qquad
+\operatorname{inc}(true::bs)=false::\operatorname{inc}(bs).
+]
+It is undefined on the all-ones list (that is the pass boundary). The observed cost has the matching recursion
+[
+c(false::bs)=8,\qquad c(true::bs)=4+c(bs),
+]
+so (c(bs)=8+4r), where (r) is the number of leading 1s in the little-endian list. The intended Lean theorem is
+[
+\operatorname{run0}(table,c(bs),C_n(bs,extra))
+=\operatorname{some}(C_n(\operatorname{inc}(bs),extra)),
+]
+for either value of the terminal-marker flag. A carry-state family indexed by the number of leading 1s should expose the four-step recursive macro; the terminal zero case resolves the carry in eight steps. The extra marker in pass 2 is to the right of the active prefix, so the same increment lemma should apply to both passes. This is a proof target inferred from the traces, not a proved theorem.
+
 ## Reproduction and scope
 
 Run:
