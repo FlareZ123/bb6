@@ -1794,7 +1794,7 @@ if [ "$TAG" = RA ]; then spec="im-results/agent25-raw55/ra_candidate.json"; fi
 extra=()
 if [ "$TAG" = RB ]; then
   spec="im-results/agent25-raw55/rb_candidate.json"
-  extra+=(--pin FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
+  extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
 fi
 python tools/lean_compile_closure.py --workdir "$work" --jobs 4 \
   "${extra[@]}" --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
