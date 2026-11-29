@@ -45,6 +45,21 @@ All open IDs are disjoint and covered. Completion mass 244,140,625 = 223,933,625
 
 The witness bank [rb1_candidate.json.gz](rb1_candidate.json.gz) has uncompressed SHA-256 `2dad93301b6a737e63d6d344a5dc3421465cc5c5d2002992118ba5f05e989f65`. Reconstruct with `python generate_siblings.py RB1`; target `weighted-tnf-raw55-siblings-rb1`. Large n-gram leaf 565 (42,727 abstract states) uses row-sharded checks and two-worker compilation. If accepted, 1RB discharges 13 more canonical residuals. Combined 0LA and 1RB cover 26 additional post-sweep canonical leaves, subject to acceptance.
 
+## 1LF exact subparent refinement (29 November 2026)
+
+The E1=1LF cylinder has 22 matching canonical five-hole F0 children in the post-sweep frontier. Instead of a monolithic six-hole audit, the two smallest complete subparent sources are composed in [Raw55LFSubparents.lean](Raw55LFSubparents.lean). Original-source gate [46303370410](https://github.com/FlareZ123/bb6/actions/runs/46303370410) succeeded, including the axiom audit of `refined`. It proves the local post-sweep 271-leaf frontier may be reduced to 269 using the two exact F0 children 0RD and 0LD; weighted bound 7014. This is **not** a global Canonical37 graft or full Raw55 Cover.
+
+| F0 | Open | FAR | N-gram | BiDFA | Source status |
+|---|---:|---:|---:|---:|---|
+| 0RD | 18 | 18 | 0 | 0 | Accepted |
+| 0LD | 212 | 206 | 6 | 0 | Accepted |
+| 0LC | 293 | 283 | 9 | 1 | Candidate |
+| 1LC | 203 | 201 | 0 | 2 | Candidate |
+| 0RF | 305 | 297 | 5 | 3 | Candidate |
+| 1RD | 674 | 666 | 4 | 4 | Candidate |
+
+The additional four replay banks are in [lf_more_subparents.json](lf_more_subparents.json), with independent exact source composition [Raw55LFMoreSubparents.lean](Raw55LFMoreSubparents.lean) and [gate 46304175787](https://github.com/FlareZ123/bb6/actions/runs/46304175787). All six candidate children have exact cap-1000/lookback-32 partition hashes and a complete witness assignment. Each child covers 25^5 = 9,765,625 literal completions; the two accepted ones cover 19,531,250, and all six would cover 58,593,750. The four-candidate count is not source-accepted until that gate passes. The two compositions both refer to the same post-sweep baseline, so their residual counts must be combined via an explicit union filter before claiming a joint refinement.
+
 ## Existing recurrence and finite-bound discoveries
 
 The 0RE branch has four unrestricted little-endian binary counter families with entry 31 and return cost 16 + 2*lead(x), plus a four-bit block counter with cost 20 + 8*lead(x). The 1LC counterparts have costs 20 + 4*lead(x) and 24 + 8*lead(x). The accepted sources derive arbitrary-list induction, rather than extrapolating finite traces.
