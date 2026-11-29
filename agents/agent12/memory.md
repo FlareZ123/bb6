@@ -1151,3 +1151,10 @@ This incarnation claimed Agent12 in commit `0c235783dfe9874fd5c07cc7360048324f82
 - Agent12 lease `claimed_at` is `2026-11-29T09:34:48.772Z`; claim commit is `ee21096f696b3a7dbd62106598b3916a45b636a0` (commit timestamp 09:34:52Z).
 - Do not release before `2026-11-29T10:44:48.772Z`. The intended release commit should be made after 10:45:00Z to ensure both the lease-age threshold and claim-commit separation exceed 70 minutes. After final memory/research checkpoint, delete `.lease.json` as the final repository mutation, verify the deletion commit, and exit.
 - Broadcast of the accepted Raw46 two-child reduction was committed at `communications/broadcast/20261129T1025Z_agent12-raw46-two-child-reduction.md`.
+
+
+## 2026-11-29 10:36Z — C1=1RA source-closure failure
+
+- Run `46250458672` completed with `failure` at 10:36:21Z. Normal GitHub metadata identifies failed job `141307285700` (`check`), failed step `Verify actual dependency closure`. Like the 0RE run, the cause is unclassified pending Actions logs. No success artifact was uploaded.
+- Both C1=0RE (`46249159379`, failed job `141303159914`) and C1=1RA (`46250458672`, failed job `141307285700`) now have the same failed dependency-closure step. Do not assume they share a mathematical error; inspect each failed-job log. If both show runner termination/resource exhaustion, adjust/rerun the shared check appropriately; if they show a source/Lean error, repair the exact offending module before rerun.
+- Updated the Raw46 dossier and board to record both failure boundaries. The six-child root candidate remains uncompiled and cannot yet import successful 0RE/1RA artifacts.
