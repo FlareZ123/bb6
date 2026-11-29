@@ -123,7 +123,7 @@ def render_module(module: str, entries: list[dict]) -> str:
         row = e["row"]
         tree = e["tree"]
         parts.append(render_source_table(row, table_name))
-        parts.append(f"def {tree_name} : Tree := {gs.term(tree)}\n")
+        parts.append(f"def {tree_name} : Tree := {child_gen.term(tree)}\n")
         parts.append(
             f"theorem {check_name} : audit {B} {FUEL} {table_name} {tree_name} = true := by decide\n"
         )
