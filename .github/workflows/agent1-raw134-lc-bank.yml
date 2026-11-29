@@ -1,0 +1,56 @@
+name: Agent1 Raw134 1LC block-FAR bank
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Pinned source revision
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  certify:
+    strategy:
+      fail-fast: false
+      matrix:
+        indices: ["0", "1-4", "5-9", "10-15", "16-20"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and check exact weighted leaf bank
+        env:
+          INDICES: ${{ matrix.indices }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent1-multiparent-cut
+          python "$D/generate_raw134_lc.py" /tmp/a1-lc-gen --indices "$INDICES"
+          python tools/lean_compile_closure.py /tmp/a1-lc-gen/Raw134LcBank.lean --source-root /tmp/a1-lc-gen --workdir /tmp/a1-lc-proof --jobs 2 --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean | tee /tmp/a1-lc.log
+          ! grep -Eq 'sorryAx|ofReduceBool|native_decide' /tmp/a1-lc.log
+          python - <<'PY'
+          import json,os,re
+          specs=json.load(open("im-results/agent1-multiparent-cut/raw134_lc_block_specs.json"))
+          r=list(map(int,os.environ["INDICES"].split("-")))
+          log=open("/tmp/a1-lc.log").read()
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for t in specs[r[0]:r[-1]+1]:
+              name="BB6Generated."+t["module"]+".safe"
+              hits=re.findall(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",log)
+              assert hits and all(set(s.split(", "))-allowed <= {""} for s in hits), (name,hits)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw134-lc-bank-${{ matrix.indices }}
+          path: |
+            /tmp/a1-lc-gen
+            /tmp/a1-lc-proof
+            /tmp/a1-lc.log
+          retention-days: 14
