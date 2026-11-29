@@ -195,6 +195,13 @@ class ExportCanonical37Tests(unittest.TestCase):
                     f"theorem {module} : True := True.intro\\n"
                 )
 
+            raw39_repo = repo / "im-results/agent11-raw39"
+            raw39_repo.mkdir(parents=True, exist_ok=True)
+            for module in raw39_child_names:
+                (raw39_repo / (module + ".lean")).write_text(
+                    f"theorem {module} : True := True.intro\\n"
+                )
+
             # Stub the deterministic Canonical41 source generator used by the
             # production exporter, keeping this fixture independent of artifacts.
             ready_dir = repo / "im-results/agent2-ready-union"
