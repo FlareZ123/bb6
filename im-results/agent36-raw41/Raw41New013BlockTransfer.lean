@@ -31,7 +31,7 @@ def table (v : Variant) : PartialMachine := fun s => match s.1.val,s.2 with
 def T : List Bool := [true,true,true,false]
 def Q : List Bool := [false,false,false,true]
 def Tail : List Bool := [true,true,false]
-def S : List Bool := false::Tail
+def S : List Bool := [false]++Tail
 
 def leftState : Variant → Fin 6
   | .ld => 3
@@ -97,8 +97,7 @@ theorem growth (v : Variant) (n : Nat) :
   have h1' : run0 (table v) (transferCost v*n)
       ⟨leftState v,[false]++rep T n++Tail,frame v++Q⟩ =
       some ⟨leftState v,S,frame v++Q++rep Q n⟩ := by
-    rw [rep_snoc Q n] at h1
-    simpa only [S,List.append_assoc] using h1
+    simpa only [S,List.append_assoc,rep_snoc Q n] using h1
   have h2 := finish v (rep Q n)
   have h3 := sweepR (table v) 2 [false] [true] Q T 4
       (right_one v) (n+1) Tail []
