@@ -854,8 +854,8 @@ jobs:
               if name in declarations: raise SystemExit(f"duplicate theorem {name}")
               declarations[name]=set(a.strip() for a in axioms.split(',') if a.strip())
 def checked_cover(name,bound):
-    match=re.search(rf"(?ms)^{re.escape(name)}\\b(.*?)(?=^[^ \\t]|\\Z)",log)
-    return bool(match and re.search(rf"Cover \\(WeightedBound {bound}\\) [A-Za-z0-9_.]+",match.group(1)))
+    match=re.search(rf"(?ms)^{re.escape(name)}\b(.*?)(?=^[^ \t]|\Z)",log)
+    return bool(match and re.search(rf"Cover \(WeightedBound {bound}\) [A-Za-z0-9_.]+",match.group(1)))
           for name in re.findall(r"'([^']+)' does not depend on any axioms",log):
               if name in declarations: raise SystemExit(f"duplicate theorem {name}")
               declarations[name]=set()
