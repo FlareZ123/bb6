@@ -28,12 +28,12 @@ theorem raw55_parent_count38 :
     (baseRoster.filter (fun e => sameTable e.2 raw55Parent)).length = 1 := by
   decide
 
-/-- Replace the unique Raw55 entry by its four-sibling 247-leaf refinement. -/
+/-- Replace the unique Raw55 entry by its six-sibling 225-leaf refinement. -/
 noncomputable def canonical38RefinedRoster :=
   graftRoster raw55Parent raw55Replacement baseRoster
 
 theorem canonical38Refined_count :
-    canonical38RefinedRoster.length = 284 := by
+    canonical38RefinedRoster.length = 262 := by
   decide
 
 theorem raw55_removed_absent :
@@ -73,7 +73,7 @@ theorem quotient_graft_sound {B : Nat} {r p : PartialMachine}
     · exact Or.inr ⟨e,List.mem_flatMap.mpr ⟨e,he,by simp [graftEntry,ht]⟩,hq⟩
 
 /-- The source-accepted Canonical38 frontier with Raw55 refined from one
-    seven-hole parent to 247 five-hole residual Cover obligations. -/
+    seven-hole parent to 225 five-hole residual Cover obligations. -/
 theorem canonical38Refined_sound :
     ∀ m, compatible root m →
       WeightedBound 6766859 m ∨
@@ -83,7 +83,7 @@ theorem canonical38Refined_sound :
     raw55_local_sound_6766859
 
 theorem raw55_completion_mass_delta :
-    25^7 - 247 * 25^5 = 378 * 25^5 := by norm_num
+    25^7 - 225 * 25^5 = 400 * 25^5 := by norm_num
 
 /-- Exactness is now conditional on Covers of the 284 representatives in the
     refined Canonical38 roster; this theorem does not assert those Covers. -/
