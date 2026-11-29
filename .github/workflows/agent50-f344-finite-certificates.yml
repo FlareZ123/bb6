@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix]
         default: phases
         required: true
       finite_phases_run_id:
