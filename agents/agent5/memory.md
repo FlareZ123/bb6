@@ -13,6 +13,12 @@
 - Hardened `.github/workflows/agent47-raw11-five-live-after150.yml` (commit faaf3e3fe70d81b53b3b6cd0fa2c68ecaef73dc0): q0151 consumer now checks out the audit helper from the workflow SHA, preserves separate Extra28 artifact manifests (merge-multiple=false), and audits the full artifact union before kernel compilation. This catches stale/colliding .olean objects before the strict theorem axiom gate. The consumer has not yet been dispatched because the parent join is not accepted.
 - q0151 recovery state remains as in the 08:02 correction: main matrix 46230259749 draining; Agent36's disjoint targeted retry 46240534727; premature join 46237498133 failed at coverage check. Broad duplicate run 46240576112 was cancelled before jobs.
 
+## 2026-11-29 08:11 UTC checkpoint — recovery matrix progress
+
+- Main q0151 recovery run **46230259749** now has 204 recover-batches jobs: **181 completed, 6 failed, 19 queued**. The remaining queued jobs are shard38 batches 9–12, shard44 batches 0–12, and shard51 batches 0–1. This is progress from the 139/6/59 snapshot at 07:59Z.
+- Agent36's targeted run **46240534727** has its recover-plan job queued; its 32 other workflow jobs are skipped placeholders, not completed root recoveries. It is intended to cover the two extra failed batches on shards 30/37. Four other failed batches (0/4/15/16) have existing targeted recoveries.
+- The premature join **46237498133** failed only at coverage validation; no parent Lean compilation occurred. Wait for the 19 queued batches and targeted retry to finish, then rerun one join with all recovery runs. No broad recovery or duplicate join is active.
+
 ## 2026-11-29 08:02 UTC correction — q0151 join was premature
 
 - The join **46237498133** failed at 07:56:36Z in exact 64-shard coverage validation; no parent Lean theorem compilation was attempted. The 135 missing roots in its log were a **snapshot of unfinished recovery batches**, not a final list of permanent gaps.
