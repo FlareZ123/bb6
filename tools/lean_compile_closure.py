@@ -113,6 +113,12 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def copy_precompiled_object(source: Path, target: Path) -> None:
+    """Reuse an already-present precompiled object without copying it onto itself."""
+    if source.resolve() != target.resolve():
+        shutil.copy2(source, target)
+
+
 def git_revision(root: Path) -> str:
     result = subprocess.run(
         ["git", "rev-parse", "HEAD"],
@@ -526,7 +532,7 @@ def compile_closure(
             # the precompiled source and the output workdir. Avoid copy2's
             # SameFileError when the verified object is already at its target.
             if source_olean.resolve() != target_olean.resolve():
-                shutil.copy2(source_olean, target_olean)
+                copy_precompiled_object(source_olean, target_olean)
             if sha256_file(target_olean) != entry["olean_sha256"]:
                 raise RuntimeError(f"precompiled object copy hash mismatch: {module}")
             precompiled.add(module)
