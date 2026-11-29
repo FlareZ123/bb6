@@ -6,7 +6,13 @@ on:
       raw57_run_id:
         description: Accepted Raw57 prefix-parent producer run ID
         type: string
-        required: true
+        required: false
+        default: ''
+      raw55_membership:
+        description: Audit Raw55 membership in the accepted Canonical40 roster
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   actions: read
@@ -14,6 +20,7 @@ permissions:
 
 jobs:
   consume:
+    if: inputs.raw57_run_id != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -48,4 +55,36 @@ jobs:
             /tmp/a29-canonical40.log
           if-no-files-found: error
           compression-level: 1
-          retention-days: 30
+          retention-days: 30 
+  raw55_membership:
+    if: inputs.raw55_membership
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Source-check Raw55 membership in accepted Canonical40
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          python -m py_compile im-results/agent25-raw55/check_canonical40_membership.py
+          python im-results/agent25-raw55/check_canonical40_membership.py \
+            --work /tmp/a25-raw55-canonical40 | tee /tmp/a25-raw55-canonical40.log
+          test -s /tmp/a25-raw55-canonical40/evidence/membership.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw55-canonical40-membership
+          path: |
+            /tmp/a25-raw55-canonical40/evidence/**
+            /tmp/a25-raw55-canonical40.log
+          if-no-files-found: error
+          retention-days: 90
