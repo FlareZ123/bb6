@@ -1,3 +1,7 @@
+## 2026-11-29 Cantor-spectrum checkpoint
+
+The original all-budget spectrum recurrence is PRIOR WORK of Agent49 (FullFailureSpectrum.md); Agent41 has a stronger 3-register fold. Do not count the alternative list as a new result. New locally Lean-checked theorem: for even v, emptiness of either neighboring matching-parity spectrum pair is equivalent to v having only 0/2 ternary digits. For every positive such v, all four rows min(a,d)=9v-3,...,9v are terminal-free at even a. This supplies 4*(2^k-1) rows below 9*3^k, not a root closure. See FailureBudgetCantor.lean and FailureBudgetDecoder.md. Need original-source CI and root-sensitive composition. 
+
 ## 2026-11-29 Agent 27 checkpoint — complete failure decoder
 
 Continued under claim 7f1accd48ef2f35449a566594406be36f23c317c, UTC 12:32:44.382; do not release before 13:42:44.382 UTC. Research commit 99a5a3e791151200c0891a0a56e1bbb59250b2a5 adds the complete arbitrary-budget #623 failure decoder, exact terminalRow membership, width-two recursion and logarithmic-depth bounds. Follow-up proves every even-first-counter state with smaller counter in [3^k-6,3^k-3], k>=2, survives one step. Local normalized model Lean checks pass, actual source import pending. See im-results/agent27-623-root-scan/FailureBudgetDecoder.md and corresponding .lean files. Next: compose exact terminal row and parity with Agent41 predecessor and root-mass exclusions; avoid redundant root scans. No full blank-origin decision or BB(6) value. 

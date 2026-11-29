@@ -4,7 +4,7 @@ namespace BB6.Agent27FailureBudgetDecoder
 open BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
 
 private theorem f0 : failureBudgets 0 = [] := by rw [failureBudgets]; simp
-private theorem fthree (p : Nat) (hp : 0<p) (a : Nat) :
+theorem fthree (p : Nat) (hp : 0<p) (a : Nat) :
     a ∈ failureBudgets (3*p) ↔ a+1 ∈ failureBudgets (p-1) := by
   rw [failureBudgets]
   have hne : 3*p≠0 := by omega
@@ -21,7 +21,7 @@ private theorem fthree (p : Nat) (hp : 0<p) (a : Nat) :
   · intro h
     exact ⟨a+1,h,by simp⟩
 
-private theorem fone (p a : Nat) : a ∈ failureBudgets (3*p+1) ↔
+theorem fone (p a : Nat) : a ∈ failureBudgets (3*p+1) ↔
     a=0 ∨ ∃ x, x ∈ failureBudgets p ∧ a=x+1 := by
   rw [failureBudgets]
   have h0 : 3*p+1≠0 := by omega
@@ -35,7 +35,7 @@ private theorem fone (p a : Nat) : a ∈ failureBudgets (3*p+1) ↔
   · exact Or.inl h
   · exact Or.inr ⟨x,hx,by omega⟩
 
-private theorem ftwo (p a : Nat) : a ∈ failureBudgets (3*p+2) ↔
+theorem ftwo (p a : Nat) : a ∈ failureBudgets (3*p+2) ↔
     (a=0 ∧ 0 ∈ failureBudgets p) ∨ ∃ x, x ∈ failureBudgets (p+1) ∧ a=x+1 := by
   rw [failureBudgets]
   have h0 : 3*p+2≠0 := by omega

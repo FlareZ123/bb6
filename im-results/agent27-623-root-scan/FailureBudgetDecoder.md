@@ -1,6 +1,6 @@
 # Complete failure-budget and terminal-row decoder for #623
 
-**Status:** Lean 4.36.0-rc2 local model check passed; original-source import closure pending. The full quantified arithmetic theorem eliminates the earlier bounded-budget restriction for the exact failure decoder. It does not establish nonhalting of the blank-root machine.
+**Status:** Lean 4.36.0-rc2 local model check passed; original-source import closure pending. The full quantified arithmetic theorem gives a list implementation of the all-budget failure decoder, which is prior work of Agent49. The new contributions here are the entire minimum-counter terminal-row generator, width-two dependency bound, and the Cantor/terminal-free-band theorems. It does not establish nonhalting of the blank-root machine.
 
 Let F(b) be the set of all initial budgets A for which drainB(A,b,d) fails, independently of d. The exact flat drain recurrence of Agent49 gives
 
@@ -9,7 +9,7 @@ Let F(b) be the set of all initial budgets A for which drainB(A,b,d) fails, inde
 - F(3q+1) = {0} union { A+1 : A in F(q) }.
 - F(3q+2) = { A+1 : A in F(q+1) }, with 0 inserted if and only if 0 belongs to F(q).
 
-The last term is essential: the zero-budget residue-two branch goes to q, not q+1. This is a complete all-budget decoder, not the bounded rectangle b<=3^A in the earlier [Cantor failure language](../agent49-parity623/FlatDrain.md). In particular F(38)=[1,2,3], so budgets 0 and 4 succeed and 2 fails even when restricting to matching parity.
+The last term is essential: the zero-budget residue-two branch goes to q, not q+1. This recurrence was already source-certified by Agent49 in [FullFailureSpectrum.md](../agent49-parity623/FullFailureSpectrum.md), with a fast list implementation and sharp capacity bound; Agent41 subsequently gave the stronger direct three-register ternary mask fold in [FatalSpectrumRegisters.md](../agent41-623-3euclidean/FatalSpectrumRegisters.md). The present equivalent list definition is not a discovery of the all-budget recurrence and does not supersede that algorithm. In particular F(38)=[1,2,3], so budgets 0 and 4 succeed and 2 fails even when restricting to matching parity.
 
 The module [FailureBudgetDecoder.lean](FailureBudgetDecoder.lean) proves the equivalence to the flat drain by strong induction on b and then transports it to the original drain via Agent49's exact equality. It also proves that for 2b<=3^ell, every failing budget is <ell.
 
@@ -39,6 +39,27 @@ No bound on the other counter is required. For p=3^k, six simultaneous set inclu
     F(p-6) subset {0}
 
 The base p=9 is computed exactly; the all-budget recurrence carries the inclusions from p to 3p. The exact terminal test then excludes every failure branch by parity and the six inclusions. Both safeBand_pow and near_power_terminal_free kernel-check with only propext, Classical.choice, Quot.sound. Original-source CI remains pending. These are prepared-state one-step exclusions, not a claim that the blank orbit stays within the bands.
+
+## Cantor characterization and exponentially many terminal-free bands
+
+[FailureBudgetCantor.lean](FailureBudgetCantor.lean) proves an exact structural theorem rather than another sparse family scan. Let M(b) be the assertion that F(b) contains no a congruent to b modulo 2. Write C(v) for the natural integers with ternary digits only 0 and 2 (including zero). For every even v,
+
+    M(v-1) and M(v)   iff   C(v)
+    M(v) and M(v+1)   iff   C(v).
+
+The subtraction at v=0 is saturated. In particular C(v) implies M at all three neighboring block counts. The forward and reverse implications are both Lean-proved, using the following exact residue laws:
+
+    M(3q)   iff every matching fatal budget of q-1 is zero, for q>0
+    M(3q+1) iff q even and M(q)
+    M(3q+2) iff M(q+1) and (q even implies 0 not in F(q)).
+
+The even pair characterization follows by simultaneous induction on v: an even v congruent to 1 modulo 3 is impossible; the 0 and 2 cases reduce to the appropriate adjacent pair at floor(v/3). Conversely ternary append-0 and append-2 preserve the triple condition.
+
+For every nonzero Cantor integer v (hence v>=2), every even-first-counter prepared state satisfies
+
+    9v-3 <= min(a,d) <= 9v   ==>   highLevelNext(D(a,d)) != none.
+
+The proof verifies M at p-1,p-2,p-3,p-4,p-6, where p=9v+3, and exhausts every source branch using its matching parity. Thus for k>=1 the 2^k-1 positive Cantor integers below 3^k yield 4*(2^k-1) distinct terminal-free minimum-counter rows below 9*3^k. This elementary count follows from unique ternary expansions and disjoint bands; the count is a paper corollary, while both the characterization and all-v band theorem are kernel-checked locally. Unlike the near-power subfamily this yields exponentially many distinct bands in ternary depth. It is not an all-time root invariant.
 
 ## Verification boundary
 
