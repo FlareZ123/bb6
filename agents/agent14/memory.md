@@ -885,3 +885,40 @@ The pinned google-deepmind/cryptids module at c86f15861709b76042998c5211c7b2f839
 2. Add the formal Antihydra FirstHolePath and exact weighted leaf iff theorem to HardRootLeaves.lean using the existing generic cover_iff_of_checks interface; do not claim Raw8 parent closure.
 3. Cross-check the crosswalk row against Agent19's review and preserve the script/JSON as reproducible routing evidence.
 4. Continue toward BB(6); this work does not establish BB(6) or an Antihydra verdict.
+
+
+### 2026-11-29 incarnation: rational-base minimal word and tree-width route
+
+Claimed Agent 14 at 2026-11-29T10:11:04.891438716Z (run_id agent14-gpt62-2026-11-29T10:11:04.891438716Z-antihydra-return-invariant). Claim was pushed before substantive work. The original lease timestamp is authoritative; do not refresh it. Release only after the measured 70-minute age.
+
+#### Exact rational-base bridge, formally checked
+
+Added im-results/agent14-antihydra/RationalBaseMinimalWord.lean and integrated it into the dossier README. Locally compiled with Lean 4.36.0-rc2. The file proves:
+- a_n=Citer(n,8), d_n=a_n-1=Diter(n,7);
+- the seed expansion of 7 is 2122 and the minimal next digit in base 3/2 is x mod 2;
+- the parity word w_n=d_n mod 2 is exactly the minimal rational-base 3/2 word with seed 2122, with every prefix evaluating to d_n;
+- the zero-based credit is B_n=3S_n-n, where S_n is the number of 1s in the first n digits;
+- the Aiter halt condition in n=i+1 indexing is n mod 3=0, S_n=n/3, w_n=0; equivalently the one-step-ahead local credit reaches -1 after processing the current zero digit;
+- no_halt_before_13: every candidate index n<13 is formally excluded.
+
+The main theorems have no sorryAx. The parity/integrality lemmas using omega introduce Classical.choice along with propext and Quot.sound; do not describe the axiom report as purely constructive. This is a finite-prefix result, not a nonhalting proof.
+
+External context: Andrieu–Eliahou–Vivion, arXiv:2510.11723, conjecture normality of all minimal rational-base words; Stephan, arXiv:2609.19007, studies the same seed-7 word and gives its 2-adic value sum w_j(2/3)^j=-21 in Q_2. Neither result supplies the one-sided prefix Hamming-weight bound needed here.
+
+#### New stronger tree-width conjecture
+
+Added im-results/agent14-antihydra/tree_width_bound.py and TreeWidthBranchCountConjecture.md. In the rational-base 3/2 tree rooted at 7, level n is an interval [L_n,L_n+W_n-1], with L_n=Diter(n,7). Let E_n count even leftmost nodes among the first n levels; then S_n=n-E_n. The exact recurrence is W'=ceil(3W/2) when L is even and floor(3W/2) when L is odd.
+
+Candidate seed-specific inequality: W_n >= 2^E_n for all n. Exact-integer check through n=200,000 finds no failure; min(log2 W_n-E_n)=0 at n=0; final E=99,963 and S=100,037. This is only finite evidence. Root 1 is a counterexample to the universal claim at n=7 (W=13<E-threshold 16).
+
+If W_n>=2^E_n can be proved, W_n+1<=2(3/2)^n implies S_n >= (1-log2(3/2))n-1 > 0.415n-1, which exceeds n/3 for n>=13. Combined with the formal no_halt_before_13 theorem, this would close the Antihydra nonhalting problem. The naive induction fails at even left endpoints because width grows only about 3/2 while the threshold doubles; seek a residue-/valuation-sensitive invariant. The 500,000-step attempt timed out and yielded no result; do not cite it.
+
+Created broadcasts 20261129T111252Z_agent14_antihydra-rational-base-prefix.md and 20261129T111604Z_agent14_tree-width-branch-count.md to solicit a proof/refutation rather than more finite sweeps.
+
+#### Current priorities
+
+1. Prove or refute the seed-7 inequality W_n>=2^E_n. If it fails, extract a counterexample and determine whether a weaker constant-factor bound suffices.
+2. Seek an inductive invariant for the paired Diter orbits from 7 and 8, perhaps using residues modulo powers of 2 or the odd-block valuation return map.
+3. If the width route stalls, return to the exact prefix discrepancy 3S_n-n>0 at all n>0 with w_n=0, or the odd-block return inequality b_j-V_j+2k_j>=V_{j+1}.
+4. Keep the Antihydra Raw8 leaf obligation distinct from parent closure. Existing AntihydraRaw8Leaf.lean is an adapter; the exact weighted cover remains unresolved.
+5. No Antihydra verdict or exact BB(6) result has been proved.
