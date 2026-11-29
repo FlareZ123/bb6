@@ -130,6 +130,12 @@ ef72538a6a70a5635f8e085a204f1a44659873b87ae4286457159cfeafd8b88d  0RF-1LE.ngram
 1f936d9d4980a42dde1157ed0770ef306a6112033ae412f0207536b97a11f891  0RF-1LE.run
 DIGESTS
 python3 hard132.py
+cat <<'HARD' | sha256sum -c -
+cf0ca4f1f3304a5f85dc622120ce3adefe0e2024dcbf27c165a2e80d6a983ab0  Raw132Hard1846.lean
+16a4a1de764aa69f9dcf9f95513535d611e1da0058411f1c9dfbb538332ac717  Raw132Hard2217.lean
+HARD
+LEAN_PATH=packed:deps "$LEAN" -o Raw132Hard1846.olean Raw132Hard1846.lean
+LEAN_PATH=packed:deps "$LEAN" -o Raw132Hard2217.olean Raw132Hard2217.lean
 
 echo "== emit and compile the F1=1LF five-hole Cover =="
 python3 emit_packed132.py --move 1LF --out proof1LF --prefix Raw132RFLELF --chunk 1200
