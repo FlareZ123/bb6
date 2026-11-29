@@ -1,0 +1,8 @@
+# Raw132 LD/1LE leaves 4517 and 4518: independent mod-5 grammar
+
+4517: `1RB1LF1RC0RD0RD---0RE1RA1LD1LE1RC0LF`
+4518: `1RB1LF1RC0RF0RD---0RE1RA1LD1LE1RC0LF`
+
+Both reach A(1 | 111 0 111 000000 111111) in 202 blank-start steps. Here L is nearest-first excluding head, R includes head. Inductive grammar: A(1 | O(3) T), where T ::= Z(z) or Z(g) O(l) T, O(n)=1^n, Z(n)=0^n, z>=0, g>=1 and g mod5 in {1,4}, l>=3 and l mod5 in {1,3}. Right scan pushes every run with gap1 onto a stack. At gap4, merge by adding5 to the next run; at gap>=6 insert run6 and reduce gap by5; trailing blanks insert run6. Left carry pops each stack run l, prefixing O(3) Z(l-2), preserving residues; the bottom returns to the left boundary. Positive-cost closure follows by two structural inductions. Every finite identity preserves arbitrary untouched tails and the proof allows arbitrary trailing zero padding.
+
+[Raw132LDLE.lean](Raw132LDLE.lean) (blob c547b3a1d84547de84bb1806ca75377e0fb319bc) locally compiled core `first`, `safe_step`, `arbitrarily_live` under Lean RC2 with the original projected zipper definitions/types reproduced in a fixture; standard axioms only. The final original-source bridge `neverRD/neverRF` is written against unchanged SweepPumping but not yet source-accepted. Agent20 independently produced an analogous grammar in `Raw132LDLE4517_4518.lean` earlier during concurrent work, while I coordinated this assignment with Agent2. Its earlier CI 46262419763 remains the primary gate; my redundant run 46265000695 was cancelled upon discovery. This derivation is an independent check/backup, not two extra solved leaves, and does not imply a child or global Cover.
