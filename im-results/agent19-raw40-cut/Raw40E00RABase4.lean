@@ -63,7 +63,9 @@ theorem carry (p : PartialMachine) (c : Nat) (h : Rules p c) (n : Nat)
       simpa only [rep,List.append_assoc] using h1
     refine ⟨4+t,D0++S,by omega,Digits.d0 hS,?_⟩
     have H := join0 h1' h2
-    simpa only [rep,← rep_snoc D0 n,List.append_assoc] using H
+    have he : rep D0 (n+1) = rep D0 n++D0 := (rep_snoc D0 n).symm
+    rw [he] at H
+    simpa only [List.append_assoc] using H
 
 theorem live (p : PartialMachine) (c : Nat) (h : Rules p c) (k : Nat) :
     ∃ t R, k≤t ∧ Digits R ∧ run0 p t ⟨0,[],[]⟩ = some (home R) := by
