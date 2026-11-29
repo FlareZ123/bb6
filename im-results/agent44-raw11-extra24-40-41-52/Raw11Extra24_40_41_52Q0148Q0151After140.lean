@@ -142,6 +142,7 @@ theorem raw11_cover_from_134 (B : Nat) (hB : 59642 ≤ B)
 #print axioms member24_in_138
 #print axioms member40_in_138
 #print axioms member41_in_138
+#print axioms member52_in_138
 #print axioms capped_codes
 #print axioms capped_membership_vector
 #print axioms remaining_census
