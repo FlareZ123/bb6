@@ -45,7 +45,7 @@ The sparse-zipper trace establishes `HaltsAfter witness 7151`, with zero blank d
 
 The original-source closure and axiom audit passed in [GitHub Actions run 46220018975](https://github.com/FlareZ123/bb6/actions/runs/46220018975), pinned to source commit `9cfe86bf3f54c6ec87642255f9e94c81cedf5ade`. The exact source file at that commit has blob SHA `b9f3956fd4d145d187b9f8b39c996e8f95e552da`, identical to the current source file.
 
-The reproducible recipe is `im-results/agent19-raw40-cut/prepare_e00rb_recipe.py`, which reconstructs the 2,655-leaf partition from frozen banks and hashes.
+The reproducible recipe is `im-results/agent19-raw40-cut/prepare_e00rb_recipe.py` (blob SHA `1b34f175cce3dbebf97abe1ae6ec43a742a9b81c`, identical at the accepted run head), which reconstructs the 2,655-leaf partition from frozen banks and hashes.
 
 ## Scope and remaining work
 
