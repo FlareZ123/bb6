@@ -43,3 +43,13 @@ No global cover decrement, no exact BB(6) claim, and no certified unconditional 
 ## Blank-entry compression breakthrough (07:11 UTC)
 
 Removing the unnecessary single-alignment restriction in the primitive frontier scan reveals 173 valid B0 frontier configurations before the 251,499,091-step anchor. Earlier long C/3 runs are the same 6-run ternary controller in shifted block coordinates. A finite-plan experiment uses 29 complete frontier macros, 19 exceptional prefixes, and 144 direct gaps: only 351,323 primitive steps remain for direct replay (0.14% of the anchor). The longest interval, 102,351,244 steps, compresses to a 3,415-call successful prefix and 1,272 direct steps. This is an exact computational plan, not yet a checked Lean entry certificate. Next emit all finite GPath proofs and compose with packed direct-gap replay modulo blank padding.
+
+## Source-CI checkpoint (2026-11-29)
+
+- Workflow run [46241841837](https://github.com/FlareZ123/bb6/actions/runs/46241841837), on source commit `934a37418aff23fdc62c73a0419b4d74015b2d76`, completed successfully. The original-source Lean compilation and configured axiom audits passed for the hierarchical pump endpoint, including the `padded_period` and `pump_hier_summary` interfaces. This verifies the finite 22,213,032-step pump period and its 1,540-cell translation certificate in Lean source. It does **not** establish reachability from blank.
+
+- The general growth-to-nonhalting bridge is now exposed as `never_of_eq_growth`, and `f344_never_of_entry` has the exact conditional interface required by Agent 39's `F344Never`: an `EqExec` from blank to the pump family base implies `NeverHalts` for every compatible completion. Its source audit is queued in run [46244095053](https://github.com/FlareZ123/bb6/actions/runs/46244095053).
+
+- A separate `entry0` workflow is queued in run [46244101134](https://github.com/FlareZ123/bb6/actions/runs/46244101134). It replays the 251,499,091-step blank anchor in a 4096-cell window, generates a hierarchical Lean bank and endpoint theorem, then composes that anchor with the phase-zero GPath to the first exceptional pre-event. The explicit four-zero sentinel in the anchor frontier matches the `Phase0Calls.finalBits` convention. This run is pending; no source-acceptance claim is made yet.
+
+- Remaining gap: connect the phase-zero pre-event through the inter-phase bridges and later phase prefixes to the pump-family base. The local pump theorem and root-graft interface are not a complete BB(6) proof.
