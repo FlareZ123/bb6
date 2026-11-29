@@ -68,11 +68,15 @@ theorem f321WeightedTransfer (B : Nat)
     reverse_valid f321Witness f321Valid
   apply valid_weighted_bound f321Witness.reverse hv B 0 2
   · intro d hd
-    rw [f321Delays] at hd
-    simp at hd
+    have hd' : d ∈ delays (zeroNext f321Machine) 0 := by
+      simpa [f321Machine, f321Witness, Witness.reverse] using hd
+    rw [f321Delays] at hd'
+    simp at hd'
     omega
-  · rw [f321PartnerDelays]
-    simp
+  · have hmem : 2 ∈ delays (zeroNext f321Partner) 0 := by
+      rw [f321PartnerDelays]
+      simp
+    simpa [f321Partner, f321Witness, Witness.reverse] using hmem
   · change 128 + 0 ≤ 157 + 2
     omega
   · simpa [f321Partner, f321Witness, Witness.reverse] using h
