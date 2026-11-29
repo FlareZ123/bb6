@@ -56,5 +56,13 @@ case "$RAW45_TARGET" in
     AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted")
     EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=1RC" --theorem "$NS.cover" --parent-table "1RB---_1RC1RC_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth1-r1c" --provenance-input "$GEN")
     ;;
+  depth1-l1c)
+    source im-results/agent24-raw45/prepare_l1c_batch.sh
+    for K in df dh; do python "$GEN" "$K" "$OUT"; done
+    TARGET="im-results/agent24-raw45/Raw45D1L1C.lean"
+    NS="BB6.Agent24Raw45D1L1C"
+    AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted")
+    EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=1LC" --theorem "$NS.cover" --parent-table "1RB---_1RC1LC_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth1-l1c" --provenance-input "$GEN")
+    ;;
   *) echo "unknown depth-one target: $RAW45_TARGET" >&2; exit 2 ;;
 esac
