@@ -77,6 +77,18 @@ The new `Raw140BMarkerCover.exceptionalPost` and `lowPost` compose this with the
 
 The run `46221937264` was dispatched before the exceptional extension was added and therefore cannot verify `exceptionalPost`, `lowPost`, or `high*_post`. A subsequent run must check the current workflow head before treating those declarations as kernel-verified.
 
+## Prep-frame probe (simulation only)
+
+A separate block-simulator probe appended a nonempty right frame `Y` to each of
+the six `Raw14042CounterLocal` prep inputs. For sample frames
+`Y = 5215, 42, 2222`, the transitions for `prep31`, `prep315`, and
+`prep35221` preserve the appended `Y`; `prep32`, `prep325`, and
+`prep3242` read into it and are not directly frame-generalizable by the same
+argument. This suggests first deriving right-frame versions of the three
+preserving prep lemmas by replaying their step proofs with a symbolic suffix.
+The ordinary route62/route64 simulations reach a `332` prefix with extra
+right context, so they do not yet match the exact `prep32` theorem.
+
 ## Highest-value next work
 
 1. Run the current `raw140-three-hole-all` source gate and fix any Lean elaboration or dependency-resolution failures.
