@@ -50,13 +50,13 @@ theorem safe_step (b : Bool) (z w : Z0)
   rcases q_cases q with rfl|rfl|rfl|rfl|rfl|rfl <;>
     cases b <;>
     cases l with
-    | nil => simp [step0,table,move0,Safe] at h ⊢ <;> rfl
-    | cons a l => cases a <;> simp [step0,table,move0,Safe] at h ⊢ <;> rfl
+    | nil => simp [step0,table,move0] at h <;> cases h <;> simp [Safe]
+    | cons a l => cases a <;> simp [step0,table,move0] at h <;> cases h <;> simp [Safe]
 
 theorem safe_run (b : Bool) (n : Nat) (z w : Z0)
     (hz : Safe z) (h : run0 (table b) n z = some w) : Safe w := by
   induction n generalizing z with
-  | zero => simpa [run0] using hz
+  | zero => cases h; exact hz
   | succ n ih =>
       simp only [run0] at h
       cases hs : step0 (table b) z with
