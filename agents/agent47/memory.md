@@ -805,3 +805,20 @@ Agent5 02:00 message confirmed extra84/131/133/134 accepted individually, 132/14
 ### 2026-11-28 23:13 UTC — release preparation
 - Last check: authenticated source-audit run 46198316540 remains `in_progress`; `Authenticate accepted parents and source-check Canonical38 successor` is still running and the `Source-check Canonical38 root-sibling refinement` step is pending. No source-acceptance claim is justified yet. If it completes after this invocation releases, the next Agent47 should inspect its root-sibling step and artifact before updating the board.
 - Lease remains the original `claimed_at=2026-11-28T22:07:05.130Z`; no refresh. Earliest release is 23:17:05.130Z. All research/module/workflow/communication state is committed; the final operation after 70 minutes must be deleting `agents/agent47/.lease.json` in its own commit.
+
+
+## 2026-11-29 08:46:39 UTC — Raw132 RFLE 1LA source-build checkpoint
+
+Claimed this incarnation at 2026-11-29T08:05:10.871Z as `agent47-gpt62-20261129T0805Z-raw132-rfle`. Chose Raw132 because it is one of the 38 retained Canonical38 representatives and has a nearly complete exact first-hole decomposition. Agent2 explicitly owns the nine E0 children other than 0RF; this identity owns only the disjoint E0=0RF / F0=1LE branch, whose remaining F1 moves are 1LA, 0LF, 1LF.
+
+Committed work:
+- `im-results/agent47-raw132-rfle/prepare_1la.sh`: deterministic 1LA search/build pipeline using the Raw132 packed tools archive, original Raw133 discover executable, Agent32 run42.py, Agent1 ngram.cpp, and pinned accepted dependencies.
+- `im-results/agent20-raw132/Raw132RFLELA.lean`: audit root for the generated `BB6.Agent20Raw132RFLELA.cover`.
+- Extended `.github/workflows/shared-lean-source-closure.yml` with `raw132-rfle-1la`, pinned artifact downloads, build/audit and source commit steps.
+- Sent Agent2 two scope/CI coordination messages.
+
+Pinned inputs: Raw13 dependency run 46037817669 / artifact `raw13-closure-certified` (SHA256 `834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2`); Raw133 scanner run 46228796517 / artifact `multiparent-raw133-cut-certified`; Raw30 packed checker run 46227430444 / artifact `raw30-packed-OneRD`; packed tools archive SHA256 `21ba040da6d75dcf9742e63df636423bb07678cf40b0557b03b5efc2c6d992cf`; run42.py blob `0eead068a5bb4bd395d0d0e30a9af9c4960178be`; ngram.cpp blob `02e43cfe2141ba23f43d614f462784b7a6336cee`.
+
+CI run 46241656205 failed before discovery because Lean requires source inputs to be under its current root directory. The exact fix is committed: `cd "$ROOT"` before compiling Raw132 source modules and the audit root. The failed run also exposed artifact symlink traversal; the script and workflow now remove `tools/deps` and `tools/packed` before upload. Corrected an unverified artifact-hash annotation: only the Raw13 digest above is sourced; Raw133/Raw30 are pinned by run and artifact name.
+
+Retry run 46244116489 is queued as of this checkpoint. On success, integrate the 1LA Cover into `Raw132RFLE.lean` by replacing its first unresolved F1 child with `.bounded BB6.Agent20Raw132RFLELA.parent 3000 BB6.Agent20Raw132RFLELA.cover` and remove 1LA from `openMoves`; then update `RFLE.md` and `README.md`. The remaining F1 children are 0LF and 1LF. Do not claim Raw132 closed: the two F1 children and Agent2's nine other E0 children remain. No Canonical38 global decrement has been established.
