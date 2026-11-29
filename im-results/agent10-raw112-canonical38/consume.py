@@ -111,11 +111,10 @@ def main():
         f"found {len(manifest_matches)}"
     )
     raw39_manifest_path, raw39_manifest, raw39la_entry = manifest_matches[0]
-    onele_producer = parent_receipt["producers"]["1LE"]
-    assert raw39_manifest["artifact_name"] == "raw39-1LE-semantic-proof"
+    onele_producer = parent_receipt["producers"]["0LA"]
+    assert raw39_manifest["artifact_name"] == "raw39-0LA-semantic-proof"
     assert str(raw39_manifest["workflow"]["run_id"]) == str(onele_producer["run_id"])
     assert raw39_manifest["proof_source_revision"] == onele_producer["source_revision"]
-    assert raw39_manifest["workflow"]["run_id"] == onele_producer["run_id"]
     assert raw39la_entry["source_sha256"] and raw39la_entry["olean_sha256"]
     shutil.copy2(parent_receipt_path, evidence / "raw39-parent-accepted.json")
     shutil.copy2(raw39_manifest_path, evidence / "raw39-la-source-manifest.json")
