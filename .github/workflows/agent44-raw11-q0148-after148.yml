@@ -386,7 +386,7 @@ jobs:
           from pathlib import Path
           prefix, log = sys.argv[1:]
           reports = {}
-          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(log).read_text(), re.M):
+          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(sys.argv[1]).read_text(), re.M):
               if name in reports:
                   raise SystemExit(f"duplicate axiom report: {name}")
               reports[name] = {x.strip() for x in raw.split(",") if x.strip()}
