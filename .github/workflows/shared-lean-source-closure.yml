@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -38,6 +38,10 @@ on:
         description: "Accepted Raw46 C1=1LB source-closure run used for root assembly"
         type: string
         default: "46241012064"
+      d112_child_run_ids:
+        description: "Comma-separated run IDs for all 14 successful raw36-d112-child closures"
+        type: string
+        default: ""
       f412_tree_move:
         description: "F412 F1 tree move id (0..23) when preparation_profile=f412-f1-tree"
         type: number
@@ -74,7 +78,7 @@ jobs:
           name: compiled-lean-source-closure
           path: /tmp/raw40-e0-seven
       - name: Download accepted Raw36 D101 source dependency closure for D112
-        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -82,7 +86,7 @@ jobs:
           name: raw36-direct01-original-cover450
           path: /tmp/d112-deps
       - name: Download exact D112 canonical census
-        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -90,7 +94,7 @@ jobs:
           name: raw36-direct-D1-12-census
           path: /tmp/d112-census
       - name: Download accepted D110 FAR seed bank
-        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -98,13 +102,51 @@ jobs:
           name: raw36-direct-D1-10-recovered
           path: /tmp/d112-far
       - name: Download accepted D110 structured seed bank
-        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
           run-id: 46154479283
           name: raw36-direct-D1-10-structured-candidates
           path: /tmp/d112-structured
+      - name: Download and merge all 14 source-accepted D112 child closures
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D112_CHILD_RUN_IDS: ${{ inputs.d112_child_run_ids }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/d112-child-artifacts
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess
+          ids = [x.strip() for x in os.environ['D112_CHILD_RUN_IDS'].split(',') if x.strip()]
+          expected = 14
+          if len(ids) != expected or len(set(ids)) != expected or any(not re.fullmatch(r'[0-9]+', x) for x in ids):
+              raise SystemExit(f'expected {expected} unique numeric child run IDs, got {ids}')
+          repo = os.environ['GITHUB_REPOSITORY']
+          for run_id in ids:
+              status = subprocess.run(
+                  ['gh', 'run', 'view', run_id, '--repo', repo, '--json', 'status,conclusion', '--jq', '.status + ":" + (.conclusion // "")'],
+                  check=True, text=True, stdout=subprocess.PIPE
+              ).stdout.strip()
+              if status != 'completed:success':
+                  raise SystemExit(f'D112 child run {run_id} is not successful: {status}')
+              dest = pathlib.Path('/tmp/d112-child-artifacts') / run_id
+              subprocess.run(
+                  ['gh', 'run', 'download', run_id, '--repo', repo, '--name', 'compiled-lean-source-closure', '--dir', str(dest)],
+                  check=True
+              )
+          PY
+          python tools/merge_lean_closure_manifests.py /tmp/d112-child-artifacts --output-dir /tmp/d112-merged/compiled --manifest /tmp/d112-merged/manifest.json --expected-manifests 14
+          python3 - <<'PY'
+          import json, pathlib
+          m = json.loads(pathlib.Path('/tmp/d112-merged/manifest.json').read_text())
+          expected = {f'Raw36D112Kid{i:02d}' for i in (0,1,4,7,8,9,10,12,13,14,16,19,20,22)}
+          actual = {x['module'] for x in m['roots']}
+          if actual != expected:
+              raise SystemExit(f'D112 child root roster mismatch: missing={sorted(expected-actual)} extra={sorted(actual-expected)}')
+          print(f"PASS: merged {len(actual)} exact D112 child roots and {m['module_count']} dependency-closed modules")
+          PY
       - name: Download source-accepted Raw46 C1=1LB compiled closure
         if: ${{ inputs.preparation_profile == 'raw46-root-after1lb' || inputs.preparation_profile == 'raw46-after1lb0rb' }}
         uses: actions/download-artifact@v4
@@ -174,10 +216,10 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
             test -f "$PROOF_ROOT"
-          elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
-            case "$PROOF_ROOT" in
-              im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean) ;;
-              *) echo "Unsupported Raw36 D112 root: $PROOF_ROOT"; exit 1 ;;
+          elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
+            case "$PREPARATION_PROFILE:$PROOF_ROOT" in
+              raw36-d112:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112:im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean|raw36-d112-join:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid00.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid01.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid04.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid07.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid08.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid09.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid10.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid12.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid13.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid14.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid16.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid19.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid20.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid22.lean) ;;
+              *) echo "Unsupported Raw36 D112 root/profile: $PREPARATION_PROFILE:$PROOF_ROOT"; exit 1 ;;
             esac
             test -f im-results/agent18-raw36-d112-far/prepare_cover.py
             test -f im-results/agent18-raw36-d112-far/generate_d112.py
@@ -652,7 +694,7 @@ jobs:
           python3 im-results/agent19-raw40-cut/prepare_ten_family_sources.py
 
       - name: Generate exact D112 3,841-leaf source tree and parent Cover
-        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
         run: |
@@ -666,7 +708,7 @@ jobs:
           test -s "$PROOF_ROOT"
           sha256sum "$PROOF_ROOT" im-results/agent18-raw36-d112-far/generated/tree-summary.json
       - name: Build precompiled manifest from accepted Raw36 D101 closure
-        if: ${{ inputs.preparation_profile == 'raw36-d112' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' }}
         run: |
           set -euo pipefail
           test -s /tmp/d112-deps/Raw36D101.lean
@@ -717,13 +759,31 @@ jobs:
             else
               precompiled+=(--precompiled-manifest /tmp/a46-canonical-manifest.json --precompiled-dir /tmp/a47-canonical)
             fi
-          elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
-            precompiled+=(--precompiled-manifest /tmp/d112-deps/precompiled-manifest.json --precompiled-dir /tmp/d112-deps)
+          elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
+            if [[ "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
+              precompiled+=(--precompiled-manifest /tmp/d112-merged/manifest.json --precompiled-dir /tmp/d112-merged/compiled)
+            else
+              precompiled+=(--precompiled-manifest /tmp/d112-deps/precompiled-manifest.json --precompiled-dir /tmp/d112-deps)
+            fi
             overrides+=(--source-root /tmp/d112-deps)
             overrides+=(--source-root im-results/agent18-raw36-d112-far)
             overrides+=(--source-root im-results/agent18-raw36-d112-far/generated)
             overrides+=(--source-root im-results/agent18-raw36-d101)
             jobs=4
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/prepare_cover.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/generate_d112.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/derive.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/reuse_structured.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/emit_trace_learn.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/emit_periodic.py)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/seed_reuse.cpp)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/mutate_seeds.cpp)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112LateCycle.lean)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112Last00.lean)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112Last01.lean)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112Last02.lean)
+            provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112Last03.lean)
+            provenance+=(--provenance-input im-results/agent7-raw36-b1le/stack_candidates.py)
           elif [[ "$PREPARATION_PROFILE" == "raw46-onelb-full" ]]; then
             claims+=(--theorem BB6.Agent12Raw46OneLB.cover)
             claims+=(--parent-table "1RB---_1RC---_0RD1LB_1LD0LC_------_------")
@@ -1036,6 +1096,33 @@ jobs:
             exit 1
           fi
           git commit -m "Agent 18: source-check Raw36 D112 parent Cover"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Commit source-checked Raw36 D112 whole-child Cover
+        if: ${{ success() && inputs.preparation_profile == 'raw36-d112-join' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path('im-results/agent18-raw36-d112-far/generated/reproducibility/summary.json')
+          d = json.loads(p.read_text())
+          d['status'] = 'Lean source closure compiled; d112_full_cover axiom audit passed'
+          d['workflow_run_id'] = int(os.environ['GITHUB_RUN_ID'])
+          d['lean_version'] = 'leanprover/lean4:v4.36.0-rc2'
+          p.write_text(json.dumps(d, indent=2, sort_keys=True) + '\n')
+          PY
+          git config user.name 'Agent 18'
+          git config user.email 'agent18@users.noreply.github.com'
+          mkdir -p im-results/agent18-raw36-d112-far/reproducibility
+          cp im-results/agent18-raw36-d112-far/generated/reproducibility/* im-results/agent18-raw36-d112-far/reproducibility/
+          git add -A im-results/agent18-raw36-d112-far/generated
+          git add -A im-results/agent18-raw36-d112-far/reproducibility
+          if git diff --cached --quiet; then
+            echo 'No D112 source or reproducibility files changed'
+            exit 1
+          fi
+          git commit -m 'Agent 18: source-check Raw36 D112 whole-child Cover'
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
