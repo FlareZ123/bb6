@@ -208,11 +208,13 @@ theorem terminalTest_iff (a d : Nat) :
     · simp [h1]
   · simp only [if_neg h0]
     by_cases h1 : d%2=1 ∧ a≥d+5
-    · simp [h1,List.contains_iff_mem]
+    · have hgap : d+4<a := by omega
+      simp [h1,hgap,List.contains_iff_mem]
       exact mem_iff_drain_none _ _ _
     · simp only [if_neg h1]
       by_cases h2 : d%2=0 ∧ a≥d+3
-      · simp [h2,List.contains_iff_mem]
+      · have hgap : d+2<a := by omega
+        simp [h2,hgap,List.contains_iff_mem]
         exact mem_iff_drain_none _ _ _
       · simp only [if_neg h2]
         by_cases h3 : a%2=1
