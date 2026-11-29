@@ -98,9 +98,9 @@ def main():
         assert extension["new_sha256"] == "31d80edeb0bb7cec3eae0324349dc25da29adfaa9e32f8576223912dd45976e9"
         assert extension["stdlib_objects_checked"] > 0
 
-        conditional_root, cp = raw42.raw39.source_check(
+        conditional_root, cp = raw42.a29.raw39.source_check(
             A38 / "Raw43AfterRaw112Canonical38Conditional.lean", overlay, evidence, COND)
-        integrated_root, ip = raw42.raw39.source_check(
+        integrated_root, ip = raw42.a29.raw39.source_check(
             A38 / "Raw43AfterRaw112Canonical38Integrated.lean", overlay, evidence, INTEGRATED)
         profiles = {**cp, **ip}
         assert set(profiles) == set(COND + INTEGRATED)
