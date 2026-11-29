@@ -14,6 +14,14 @@ on:
         description: Compile the 83-only Raw139 D1=0RD wrapper from source-gated D6/D8/D9 Covers
         type: boolean
         default: false
+      full_82_frontier:
+        description: Also integrate the accepted D6 C2 child proof
+        type: boolean
+        default: false
+      d6c2_run_id:
+        description: Run uploading the certified D6 C2 artifact
+        type: string
+        default: "46258864283"
       d6c4_run_id:
         description: Run uploading the certified D6 C4 artifact
         type: string
@@ -202,6 +210,13 @@ jobs:
           run-id: 46239726368
           github-token: ${{ github.token }}
           path: .tmp/83
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_82_frontier }}
+        with:
+          name: agent6-raw139-d6-c2-certified
+          run-id: ${{ inputs.d6c2_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/d6c2
       - name: Install Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
@@ -283,6 +298,18 @@ jobs:
           LEAN_PATH="$lp" lean -o "$map/D1D9Parent.olean" im-results/agent6-raw139-d1-zeroRD/d9-pipeline/D1D9Parent.lean | tee .tmp/d9parent.log
           LEAN_PATH="$lp" lean -o "$map/D1SecondLevel83Closed.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel83Closed.lean | tee .tmp/d83closed.log
           fi
+          if [[ "${{ inputs.full_82_frontier }}" == "true" ]]; then
+            test "${{ inputs.full_83_frontier }}" = "true"
+            grep -F "FINAL" .tmp/d6c2/compile.log
+            grep -F " 0 []" .tmp/d6c2/compile.log
+            grep -F "'D6C2.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d6c2/src/logs/D6C2Parent.log
+            ! grep -REq 'sorryAx|ofReduceBool' .tmp/d6c2/src/logs .tmp/d6c2/extra
+            lp="$lp:$(realpath .tmp/d6c2/src)"
+            LEAN_PATH="$lp" lean -o "$map/NGramSparseEdges.olean" im-results/agent6-raw139-d1-zeroRD/d6-pipeline/NGramSparseEdges.lean | tee .tmp/d1sparse.log
+            LEAN_PATH="$lp" lean -o "$map/D1SecondLevel82Closed.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel82Closed.lean | tee .tmp/d82closed.log
+            grep -F "'BB6.Agent6D1SecondLevel82Closed.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d82closed.log
+            ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d1sparse.log .tmp/d82closed.log
+          fi
           grep -F "'BB6.Agent6D1SecondLevel97.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d97.log
           grep -F "'BB6.Agent6D1EightFour.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d8four.log
           grep -F "'BB6.Agent6D1SecondLevel96.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d96.log
@@ -352,6 +379,10 @@ jobs:
             .tmp/map/a6-reductions/build/D1Direct.olean
             .tmp/d9parent.log
             .tmp/d83closed.log
+            .tmp/d1sparse.log
+            .tmp/d82closed.log
+            .tmp/map/a6-reductions/build/NGramSparseEdges.olean
+            .tmp/map/a6-reductions/build/D1SecondLevel82Closed.olean
             .tmp/map/a6-reductions/build/D1D9Parent.olean
             .tmp/map/a6-reductions/build/D1SecondLevel83Closed.olean
             .tmp/map/a6-reductions/build/D1EightFive.olean
