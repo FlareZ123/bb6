@@ -74,6 +74,15 @@ def main(prefix,selected,stem,limit):
      imports.add("Raw54ZeroLAZeroLCGrowth");return ".closed (.proven BB6.Agent43Raw54ZeroLCGrowth.p BB6.Agent43Raw54ZeroLCGrowth.never)"
     if n.t=="1RB1LE1RC1RA0RD0LD1LD0LE1LF0LA---0RB":
      imports.add("Raw54ZeroLAOneLFGrowth");return ".closed (.proven BB6.Agent43Raw54OneLFGrowth.p BB6.Agent43Raw54OneLFGrowth.never)"
+    pair_variants={
+     "1RB0LE1RC1RA0RD0RF1LD0LE0RA0LA---1LA":"v0",
+     "1RB0LE1RC1RA0RD1RF1LD0LE0RA0LA---1RA":"v1",
+     "1RB0LE1RC1LC0RD1RF1LD0LE0RA0LA---1RA":"v3",
+    }
+    if n.t in pair_variants:
+     imports.add("Raw54ZeroLAPairSound")
+     ns3="BB6.Agent43Raw54PairSound"; v=pair_variants[n.t]
+     return f".closed (.proven ({ns3}.p .{v}) ({ns3}.never .{v}))"
     if n.t=="1RB1LF1RC1LB0RD0RC1LD0LE0RA0LA0LB---":
      imports.add("Raw54ZeroLAZeroRABinary");return ".closed (.proven BB6.Agent43Raw54ZeroRABinary.p BB6.Agent43Raw54ZeroRABinary.never)"
     if n.t=="1RB1LF1RC0LD0RD0RC1LD0LE1RB0LA---1RB":
