@@ -5,7 +5,7 @@ repo="$PWD"
 d="$repo/im-results/agent1-multiparent-cut/raw19-0la-0rd"
 w=/tmp/raw19-mixed
 mkdir -p "$w"
-cp "$d/"{MixedListCut.lean,search.cpp,recipes.tsv,emit_list.py,build_mixed.py} "$w/"
+cp "$d/"{MixedListCut.lean,search.cpp,recipes.tsv,sibling-counters.tsv,emit_list.py,build_mixed.py,compress.py} "$w/"
 cd "$w"
 for f in 15220979453 15298585428 15300326686; do
  gh api "repos/FlareZ123/bb6/actions/artifacts/$f/zip" > "$f.zip"
@@ -33,8 +33,16 @@ test "$(wc -l < 0RD.open)" -eq 10842
 diff <(sort 0RD.hard) <(cut -d' ' -f1 recipes.tsv | sort)
 ./search 0RD.hard hard.cert hard.unknown 100000 0 recipes.tsv
 test ! -s hard.unknown
+cut -d' ' -f1 sibling-counters.tsv >siblings.open
+./search siblings.open siblings.cert siblings.unknown 100000 0 sibling-counters.tsv
+test ! -s siblings.unknown
+for f in 0RD.cert 0RD.morecert hard.cert siblings.cert; do
+ p=2; case "$f" in 0RD.*) p=9;; esac
+ python3 compress.py "$f" "$f.min" "$p"
+ mv "$f.min" "$f"
+done
 python3 emit_list.py proof 1500
 lean -j1 -o proof/HardLeaves.olean proof/HardLeaves.lean >hard.log
 cat hard.log
-test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' hard.log)" -eq 5
+test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' hard.log)" -eq 24
 python3 build_mixed.py proof "$1" --jobs "$2" --shards 8
