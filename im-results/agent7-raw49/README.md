@@ -1,10 +1,10 @@
-# Raw49: universal sweeps and a source-accepted local frontier
+# Raw49: complete seven-hole parent Cover at weighted bound 7,014
 
 Parent: `1RB---_1RC---_0RD---_1LD1RC_------_------`.
 
 **Current accepted local parent interface.** [Progress95](Raw49Progress95.lean) passed [run 46065382754](https://github.com/FlareZ123/bb6/actions/runs/46065382754), artifact 15230409306, after the accepted Progress97 run 46052879709. It proves that every TNF-quotient-compatible machine either satisfies WeightedBound 7014 or belongs to the exact 95-entry residual roster.
 
-**Latest mathematical advance.** The [Raw49 transfer dossier](../agent7-raw49-transfer/README.md) is the maintained account of the final leaf bank: 48,119 FAR occurrences, 269 recovered sweep proofs, 80 two-sided finite automata, four late last-hole checks, and a general binary-counter/sweep proof of the exceptional C80 leaf. The witness bank passed the hosted gate in run 46273928926, artifact 15315447411. All 95 child compositions are undergoing a single sharded source gate in that run. No complete parent Cover or global roster removal is claimed until its final join succeeds.
+**Latest mathematical advance.** The [Raw49 transfer dossier](../agent7-raw49-transfer/README.md) has now source-accepted the complete parent theorem **BB6.Agent7Raw49Complete.cover : Cover (WeightedBound 7014) parent** in [run 46273928926](https://github.com/FlareZ123/bb6/actions/runs/46273928926), aggregate artifact [15317864175](https://github.com/FlareZ123/bb6/actions/runs/46273928926/artifacts/15317864175). All 19 child shards and the exact 95-child join passed. The 56 added children cover 48,473 depth-six OPEN occurrences using FAR, universal sweep, RLE, block-RLE, delayed last-hole, and C80 counter/sweep certificates. The C80 leaf has a separate [all-completions nonhalting result](../../results/2026-11-29-raw49-c80-binary-counter-nonhalting-agent7.md). This closes the seven-hole parent locally at 7,014; it does not yet remove Raw49 from Canonical37 or establish a global BB(6) upper bound. Exact Canonical37 membership/consumer remains a separate integration obligation, currently owned by Agent40 after the Raw42/43 Canonical37→35 edge.
 
 The following earlier derivations and cut structure are retained as historical evidence; their old residual counts are superseded by Progress95 and the transfer dossier.
 
