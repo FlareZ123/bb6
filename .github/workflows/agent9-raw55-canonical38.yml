@@ -1,0 +1,146 @@
+name: Agent9 Raw55 Canonical38 refinement
+
+on:
+  workflow_dispatch:
+    inputs:
+      raw112_run_id:
+        description: "Source-accepted Raw112 parent run on the accepted Raw39 lineage"
+        required: true
+        type: string
+        default: "46146501930"
+      onele_run:
+        description: "Source-accepted Raw39 1LE parent run"
+        required: true
+        type: string
+        default: "46114235329"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  raw55_canonical38:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee /tmp/a9-raw55-lean-version.txt
+
+      - name: Reconstruct the accepted Canonical38 source environment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
+          ONELE_RUN: ${{ inputs.onele_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW112_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$ONELE_RUN" =~ ^[0-9]+$ ]]
+          python -m py_compile im-results/agent10-raw112-canonical38/consume.py
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent10-raw112-canonical38/consume.py \
+            --work /tmp/a9-raw55-canonical38 \
+            --raw112-run-id "$RAW112_RUN_ID" \
+            --onele-run "$ONELE_RUN" --chunk-size 64 \
+            | tee /tmp/a9-raw55-canonical38-consume.log
+          test -s /tmp/a9-raw55-canonical38/evidence/raw112-after-raw39-canonical38.json
+          canonical=/tmp/a9-raw55-canonical38/canonical
+          for dep in Raw112ClosedCover FourHoleResidualRoster WeightedTNF CanonicalFrontier; do
+            test -s "$canonical/$dep.olean" || { echo "Missing authenticated prerequisite object: $dep" >&2; exit 1; }
+          done
+          LEAN_PATH="$canonical" lean -j1 -o "$canonical/Raw112Canonical38AfterRaw39.olean" \
+            im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean
+          LEAN_PATH="$canonical" lean -j1 -o "$canonical/RootSiblingFirstHole.olean" \
+            im-results/agent47-rooted-tnf/RootSiblingFirstHole.lean
+          LEAN_PATH="$canonical" lean -j1 -o "$canonical/CanonicalRosterRefinement.olean" \
+            im-results/agent47-rooted-tnf/CanonicalRosterRefinement.lean
+          sha256sum "$canonical/Raw112Canonical38AfterRaw39.olean" \
+            "$canonical/RootSiblingFirstHole.olean" \
+            "$canonical/CanonicalRosterRefinement.olean" \
+            | tee /tmp/a9-raw55-canonical38-prerequisite-hashes.txt
+
+      - name: Reconstruct the four Raw55 sibling source certificates
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          git diff --exit-code -- im-results/agent25-raw55/Raw55Cut.lean
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          python im-results/agent25-raw55/generate_rd.py
+          python im-results/agent9-raw55-re/generate.py
+          python im-results/agent9-raw55-re/generate_siblings.py LC
+          python im-results/agent9-raw55-re/generate_siblings.py RD1
+          test -s im-results/agent25-raw55/generated-rd/Raw55RDData.lean
+          test -s im-results/agent9-raw55-re/generated-re/Raw55REData.lean
+          test -s im-results/agent9-raw55-re/generated-lc/Raw55LCData.lean
+          test -s im-results/agent9-raw55-re/generated-rd1/Raw55RD1Data.lean
+
+      - name: Kernel-check the 247-leaf Raw55 parent refinement
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py \
+            --source-root im-results/agent25-raw55/generated-rd \
+            --source-root im-results/agent9-raw55-re/generated-re \
+            --source-root im-results/agent9-raw55-re/generated-lc \
+            --source-root im-results/agent9-raw55-re/generated-rd1 \
+            --workdir /tmp/a9-raw55-compiled --jobs 4 \
+            im-results/agent9-raw55-re/Raw55SiblingProgress.lean \
+            | tee /tmp/a9-raw55-sibling-progress.log
+          if grep -Eq 'sorryAx|native_decide|error:' /tmp/a9-raw55-sibling-progress.log; then
+            echo "Forbidden placeholder or source compilation error in Raw55 sibling refinement" >&2
+            exit 1
+          fi
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a9-raw55-sibling-progress.log \
+            BB6.Agent25Raw55Progress.remaining_count \
+            BB6.Agent25Raw55Progress.refined \
+            BB6.Agent25Raw55RD.all_rd \
+            BB6.Agent9Raw55REAudit.all_re \
+            BB6.Agent9Raw55LCAudit.all_branch \
+            BB6.Agent9Raw55RD1Audit.all_branch \
+            BB6.Agent9Raw55SiblingProgress.remaining_count \
+            BB6.Agent9Raw55SiblingProgress.refined \
+            BB6.Agent9Raw55SiblingProgress.residual_mass_identity
+
+      - name: Kernel-check the Canonical38 Raw55 graft
+        run: |
+          set -euo pipefail
+          canonical=/tmp/a9-raw55-canonical38/canonical
+          LEAN_PATH="$canonical:/tmp/a9-raw55-compiled" \
+            lean -j1 -o /tmp/a9-raw55-compiled/Raw55Canonical38Graft.olean \
+            im-results/agent9-raw55-re/Raw55Canonical38Graft.lean \
+            | tee /tmp/a9-raw55-canonical38-graft.log
+          if grep -Eq 'sorryAx|native_decide|error:' /tmp/a9-raw55-canonical38-graft.log; then
+            echo "Forbidden placeholder or source compilation error in Canonical38 Raw55 graft" >&2
+            exit 1
+          fi
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a9-raw55-canonical38-graft.log \
+            BB6.Agent9Raw55Canonical38Graft.raw55_parent_count38 \
+            BB6.Agent9Raw55Canonical38Graft.canonical38Refined_count \
+            BB6.Agent9Raw55Canonical38Graft.raw55_removed_absent \
+            BB6.Agent9Raw55Canonical38Graft.raw55_local_sound_6766859 \
+            BB6.Agent9Raw55Canonical38Graft.canonical38Refined_sound \
+            BB6.Agent9Raw55Canonical38Graft.raw55_completion_mass_delta \
+            BB6.Agent9Raw55Canonical38Graft.exact_at_champion_score
+
+      - name: Preserve Raw55 Canonical38 source proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw55-canonical38-247-residual-refinement
+          path: |
+            /tmp/a9-raw55-lean-version.txt
+            /tmp/a9-raw55-canonical38/evidence/**
+            /tmp/a9-raw55-canonical38-prerequisite-hashes.txt
+            /tmp/a9-raw55-canonical38-graft.log
+            /tmp/a9-raw55-sibling-progress.log
+            /tmp/a9-raw55-compiled/Raw55SiblingProgress.olean
+            /tmp/a9-raw55-compiled/Raw55Canonical38Graft.olean
+            /tmp/a9-raw55-compiled/manifest.json
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
