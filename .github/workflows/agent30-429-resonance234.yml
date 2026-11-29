@@ -55,11 +55,11 @@ jobs:
           lean -o im-results/agent6-harmonic429/BB429LowReturnBand.olean im-results/agent6-harmonic429/BB429LowReturnBand.lean 2>&1 | tee -a "$LOG"
           cd im-results/agent30-429-coarse-exit
           export LEAN_PATH=".:../agent5-429-rank:../agent6-harmonic429"
-          for mod in BB429CoarseExit BB429CoarseExitSource BB429CoarseExitExtended BB429Resonance BB429ResonanceDefect BB429DoubleResonance BB429DoubleResonanceSource BB429TripleFilter BB429TripleReturn BB429ThirdCycle BB429ThirdLarge BB429DoubleBounds BB429DoubleEndpoint; do
+          for mod in BB429CoarseExit BB429CoarseExitSource BB429CoarseExitExtended BB429Resonance BB429ResonanceDefect BB429DoubleResonance BB429DoubleResonanceSource BB429TripleFilter BB429TripleReturn BB429ThirdCycle BB429ThirdLarge BB429DoubleBounds BB429DoubleEndpoint BB429PrefixSeparation BB429PrefixSeparationSource BB429PrefixFrontier BB429FiniteScan BB429PrefixRange BB429RangeCutoff BB429RangeRoster BB429RangeReturn; do
             echo "Compiling $mod"
             lean -o "$mod.olean" "$mod.lean" 2>&1 | tee -a "$LOG"
           done
-          for thm in BB429.DoubleResonance.prefix_necessary BB429.DoubleResonance.no_third_of_prefix BB429.CoarseExit.actual_double_resonance BB429.CoarseExit.return_nonresonant_mod8 BB429.CoarseExit.third_return_of_prefix BB429.CoarseExit.double_endpoint_return BB429.CoarseExit.double_endpoint_return_of_prefix BB429.CoarseExit.double_endpoint_large_return BB429.CoarseExit.actual_double_large_return; do
+          for thm in BB429.DoubleResonance.prefix_necessary BB429.DoubleResonance.no_third_of_prefix BB429.CoarseExit.actual_double_resonance BB429.CoarseExit.return_nonresonant_mod8 BB429.CoarseExit.third_return_of_prefix BB429.CoarseExit.double_endpoint_return BB429.CoarseExit.double_endpoint_return_of_prefix BB429.CoarseExit.double_endpoint_large_return BB429.CoarseExit.actual_double_large_return BB429.PrefixSeparation.separated_sound BB429.DoubleResonance.numList_no_third_from_cutoff BB429.DoubleResonance.scanAll_no_third BB429.DoubleResonance.rangeRoster_valid BB429.CoarseExit.actual_double_range_return; do
             grep -F "'$thm' depends on axioms:" "$LOG"
           done
           if grep -Eq 'sorryAx|Lean.ofReduceBool|native_decide' "$LOG"; then exit 1; fi
