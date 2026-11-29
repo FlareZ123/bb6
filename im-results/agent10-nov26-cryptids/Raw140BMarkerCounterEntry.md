@@ -32,7 +32,7 @@ These are concrete entry/exit states in the already-developed counter network. I
 - This certificate is for the stated fixed parameters and **empty** frame. It does not establish the same transition for arbitrary `p,q,k` or a nonempty frame.
 - It covers four of the ordinary low suffixes, not all twelve frontier cases and not the exceptional frontier.
 - The C-counter iteration and `depleteC` transition are formalized, but the subsequent odd-parity outer return from these BL states is still an open obligation. Therefore this is **not** a nonhalting proof for M43/M74 and does not close their `Cover` leaves.
-- The high-phase `high43_post`/`high74_post` theorems can specialize to these frontiers when their residual parameters are exactly `(1,0,7,n,s`; the blank-start connection to those B-seed states remains a separate obligation.
+- The high-phase `high43_post`/`high74_post` theorems can specialize to these frontiers when their residual parameters are exactly `(1,0,7,n,s)`; the blank-start connection to those B-seed states remains a separate obligation.
 
 ## Reproduction
 
