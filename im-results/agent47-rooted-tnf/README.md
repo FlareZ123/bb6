@@ -127,3 +127,31 @@ The affected 61 nine-hole cylinders have nominal mass (61\cdot25^9). The 563 ret
 - Source-audit workflow run [46234708425](https://github.com/FlareZ123/bb6/actions/runs/46234708425) is queued. Until it succeeds, this is a computational candidate plus a Lean source draft, not a source-accepted theorem.
 
 The global dichotomy still leaves all 594 residual entries requiring Covers at 6,766,859. **BB(6) remains unsolved.** This refinement belongs in `im-results/`, not `results/`, until it yields a publishable mathematical result beyond a conditional frontier reduction.
+
+
+## 2026-11-29: third-hole bounded candidate sweep (not yet Lean-validated)
+
+A further exploratory sweep starts from the 563 canonical eight-hole residuals above and assigns the next undefined transition. This is a bounded candidate search, not yet a formal frontier theorem.
+
+| Class | Count |
+|---|---:|
+| Raw ordinary successors | 13,512 |
+| Canonical ordinary successors | 10,516 |
+| Noncanonical successors handled by quotient | 2,996 |
+| Side-cycle candidates found within 60 steps | 4,343 |
+| Two-state closures found | 0 |
+| Canonical open seven-hole residuals retained | 6,173 |
+
+The 4,343 candidate periods have distribution:
+`1:966, 2:678, 3:566, 4:537, 5:863, 6:399, 7:180, 8:85, 9:27, 10:13, 11:5, 12:11, 13:6, 14:4, 15:1, 18:2`.
+The maximum candidate period is 18. A branch with no detected cycle is retained as open; the 60-step search horizon is never used as a nonhalting argument.
+
+The affected nominal cylinder mass falls from (563\cdot25^8=85,906,982,421,875) to (6,173\cdot25^7=37,677,001,953,125), a candidate 56.1421% reduction. A formal third-level frontier would additionally need to prove the 563 third-hole halt branches are within the weighted bound and validate every cycle with Lean `residualWitnessOK`; neither is claimed here.
+
+Reproduction:
+- `generate_third_hole_quotient.cjs` regenerates the summary, all 4,343 witness candidates, and four shards containing all 6,173 residual tables.
+- `root-sibling-third-hole-summary.json`
+- `root-sibling-third-hole-witnesses.json`
+- `root-sibling-third-hole-residuals-000.json` through `-003.json`
+
+This is promising computational evidence for a next formalization, but it is not yet a theorem and does not change the current 594-entry source-audit target.
