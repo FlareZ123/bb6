@@ -2,6 +2,12 @@ name: Agent 11 Raw56 E1=0LE eight-to-three source closure
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Reuse the accepted three-child closure to consume 1RF'
+        type: choice
+        options: ['three', 'after-1rf']
+        default: 'three'
 
 permissions:
   contents: read
@@ -9,6 +15,7 @@ permissions:
 
 jobs:
   assemble:
+    if: ${{ inputs.target == 'three' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -220,5 +227,74 @@ jobs:
         with:
           name: raw56-e1le-three-closed-source-accepted
           path: /tmp/le-seven/output/**
+          if-no-files-found: error
+          retention-days: 30
+
+  after-1rf:
+    if: ${{ inputs.target == 'after-1rf' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-e1le-three-closed-source-accepted
+          path: /tmp/after1rf/three
+          github-token: ${{ github.token }}
+          run-id: '46244224497'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1RF-complete-source-accepted
+          path: /tmp/after1rf/rf
+          github-token: ${{ github.token }}
+          run-id: '46272165643'
+      - name: Check exact two-child interface
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/after1rf/union
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil
+          root=Path('/tmp/after1rf')
+          dst=root/'union'
+          # The earlier three-child acceptance exports a flat complete closure.
+          # Use its selected objects, never the nested older alternative copies.
+          files=list((root/'three').glob('*.olean'))
+          assert files
+          for p in files:
+              shutil.copy2(p,dst/p.name)
+          for p in sorted((root/'rf').rglob('*.olean')):
+              q=dst/p.name
+              if q.exists():
+                  if hashlib.sha256(p.read_bytes()).digest()!=hashlib.sha256(q.read_bytes()).digest():
+                      # Shared source modules may have separately built objects;
+                      # retain the accepted three-child version, then let Lean
+                      # check the actual imported types and final axiom profile.
+                      print('overlap (three-child version retained):',p.name)
+              else:
+                  shutil.copy2(p,q)
+          assert (dst/'Raw56E1LEThreeFull.olean').is_file()
+          assert (dst/'Raw56LE1RFComplete.olean').is_file()
+          PY
+          cp im-results/agent4-raw56-1rf/Raw56E1LEAfter1RF.lean /tmp/after1rf/union/
+          export LEAN_PATH=/tmp/after1rf/union
+          cd /tmp/after1rf/union
+          lean -o Raw56E1LEAfter1RF.olean Raw56E1LEAfter1RF.lean 2>&1 | tee after1rf.log
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' after1rf.log
+          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" after1rf.log \
+            --require BB6.Agent4Raw56.E1LE.eq1RF \
+            --require BB6.Agent4Raw56.E1LE.count2 \
+            --require BB6.Agent4Raw56.E1LE.sound2_closed \
+            --require BB6.Agent4Raw56.E1LE.cover_of_two
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw56-e1le-two-closed-source-accepted
+          path: /tmp/after1rf/union/**
           if-no-files-found: error
           retention-days: 30
