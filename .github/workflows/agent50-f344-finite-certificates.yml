@@ -1329,6 +1329,8 @@ jobs:
             find "$bridge" -type f -name "HierBridge${p}*.lean" -exec cp {} "$d/" \;
             test -s "$d/Bridge${p}Endpoint.lean"
           done
+          cmp "$d/PhasePrefixes.lean" "$(find "$root/bridge1" -type f -name PhasePrefixes.lean -print -quit)"
+          cmp "$d/PhasePrefixes.lean" "$(find "$root/bridge2" -type f -name PhasePrefixes.lean -print -quit)"
           cmp "$d/Phase1Calls.lean" "$(find "$root/bridge1" -type f -name Phase1Calls.lean -print -quit)"
           cmp "$d/Phase2Calls.lean" "$(find "$root/bridge1" -type f -name Phase2Calls.lean -print -quit)"
           cmp "$d/Phase2Calls.lean" "$(find "$root/bridge2" -type f -name Phase2Calls.lean -print -quit)"
