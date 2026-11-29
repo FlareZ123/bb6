@@ -68,7 +68,7 @@ void readCycles(const string&path){
  }
 }
 uint64_t pow25(int n){uint64_t p=1;while(n--)p*=25;return p;}
-ofstream out,open_out;
+ofstream out,open_out,diagnostics_out;
 void emit(const Table&p,int cut,Res a,int holes,uint64_t mult){
  if(a.typ<0||a.typ>=6)throw runtime_error("invalid result tag");
  counts[a.typ]++;
@@ -77,8 +77,9 @@ void emit(const Table&p,int cut,Res a,int holes,uint64_t mult){
  out<<show(p)<<' '<<cut<<' '<<a.typ<<' '<<a.n<<' '<<a.s<<' '<<a.e<<' '<<a.k<<' '<<a.dir<<' '<<a.b<<'\n';
  if(a.typ==0)open_out<<show(p)<<'\n';
 }
-void unresolved(const Table&p,int cut,int holes,uint64_t mult){
+void unresolved(const Table&p,int cut,int holes,uint64_t mult,const string&reason,int depth,int targetDepth){
  emit(p,cut,{0,0,0,0,0,0,0},holes,mult);
+ diagnostics_out<<reason<<'\\t'<<show(p)<<'\\t'<<cut<<'\\t'<<holes<<'\\t'<<limit<<'\\t'<<depth<<'\\t'<<targetDepth<<'\\n';
 }
 void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
  int target=exactTarget(p);
@@ -89,11 +90,11 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
   emit(p,cut,{2,0,0,c.entry,c.period,c.right,c.boundary},holes,mult);
   return;
  }
- if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult);return;}
+ if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult,targetDepth==0?\"depth_cut\":\"target_prune\",depth,targetDepth);return;}
  if(int m=mask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}
  Res a=scanner.run(p,limit);
  if(a.typ==2){emit(p,cut,a,holes,mult);return;}
- if(a.typ==0){unresolved(p,cut,holes,mult);return;}
+ if(a.typ==0){unresolved(p,cut,holes,mult,\"scanner_horizon\",depth,targetDepth);return;}
  if(holes==1){emit(p,cut,a,holes,mult);return;}
  a.typ=4;emit(p,cut,a,holes,mult);
  for(int q=0;q<=min(cut,5);q++)for(int w=0;w<2;w++)for(int r=0;r<2;r++){
@@ -103,7 +104,7 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
   if(depth>0)build(child,childCut,holes-1,depth-1,targetDepth,mult*factor);
   else if(targetDepth>0&&hasTargetBelow(child))
     build(child,childCut,holes-1,0,targetDepth-1,mult*factor);
-  else unresolved(child,childCut,holes-1,mult*factor);
+  else unresolved(child,childCut,holes-1,mult*factor,targetDepth==0?\"depth_cut\":\"target_prune\",0,targetDepth);
  }
 }
 int main(int argc,char**argv){
@@ -113,9 +114,10 @@ int main(int argc,char**argv){
   readTargets(argv[5]);readCycles(argv[6]);string prefix=argv[7];
   int holes=count(p.begin(),p.end(),-1);
   if(cut<1||cut>6||limit<1||depth<0||holes<1)throw runtime_error("invalid cut, limit, depth, or hole count");
-  out.open(prefix+".tsv");open_out.open(prefix+".open");
-  if(!out||!open_out)throw runtime_error("cannot open output files");
-  build(p,cut,holes,depth,targets.empty()?0:20,1);out.close();open_out.close();
+  out.open(prefix+".tsv");open_out.open(prefix+".open");diagnostics_out.open(prefix+".diagnostics.tsv");
+  if(!out||!open_out||!diagnostics_out)throw runtime_error("cannot open output files");
+  diagnostics_out<<"reason\\ttable\\tcut\\tholes\\tsearch_limit\\tdepth_remaining\\ttarget_depth_remaining\\n";
+  build(p,cut,holes,depth,targets.empty()?0:20,1);out.close();open_out.close();diagnostics_out.close();
   cout<<"parent "<<show(p)<<"\ncut "<<cut<<" holes "<<holes<<"\ncounts";
   for(auto x:counts)cout<<' '<<x;cout<<"\nmasses";for(auto x:masses)cout<<' '<<x;cout<<"\n";
  }catch(const exception&e){cerr<<"discovery error: "<<e.what()<<"\n";return 1;}
