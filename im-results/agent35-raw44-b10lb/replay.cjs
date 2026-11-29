@@ -28,6 +28,21 @@ function rebuild(i,t,e,A,B,kind,fam){const p=P.parse(t),times=[e,e+B,e+2*B+A,e+3
  for(let n=0;n<4;n++)if(JSON.stringify(P.evaluate(fam,n))!==JSON.stringify(z[n]))throw Error('family mismatch '+i+' '+n);
  let ops=solveTimed(p,fam,A,B);if(!ops)throw Error('no timed proof '+i);let groups=[];for(let op of ops){if(op===1){if(typeof groups.at(-1)==='number')groups[groups.length-1]++;else groups.push(1)}else groups.push(op)}return [i,t,e,fam,A,B,groups]
 }
+// The overlay is keyed by exact canonical ID *and* literal, never by ID alone.
+// The Lean cut still independently checks each table expression and theorem.
+function mergeSourceOverlay(external, registry, hard, hash, sourceRoot=base){
+ if(registry.canonical_hard_sha256!==hash)throw Error('source registry roster mismatch');
+ const ids=new Set(external.map(row=>row[0]));
+ for(const row of registry.external){
+  const [i,t,mod,table,never]=row;
+  if(!Number.isInteger(i)||i<0||i>=hard.length||hard[i][0]!==t)throw Error('source registry literal mismatch '+i);
+  if(ids.has(i))throw Error('duplicate external witness '+i);
+  if(!mod||!table||!never)throw Error('incomplete source registry row '+i);
+  const candidates=[path.join(sourceRoot,mod+'.lean'),path.join(sourceRoot,'../agent38-raw43-pair',mod+'.lean')];
+  if(!candidates.some(f=>fs.existsSync(f)))throw Error('missing source module '+mod);
+  ids.add(i);external.push(row);
+ }
+}
 function replay(tree,extra=[]){
  const {hard}=tree,hash=crypto.createHash('sha256').update(JSON.stringify(hard)).digest('hex');
  if(hash!=='c8db419a227c2d472a303998c440187d39b95d6a8585467956b7db19365aee41')throw Error('roster mismatch '+hash);
@@ -41,9 +56,13 @@ function replay(tree,extra=[]){
  const deep=[[126,10],[153,10],[154,10],[253,12],[268,12],[273,12],[291,10],[615,12],[696,12],[697,12]].map(([i,k])=>[i,hard[i][0],k]);
  const ns='BB6.Agent35.Raw44B10LB.Carry4', carry=[[275,'a'],[276,'b'],[300,'c'],[301,'d']].map(([i,v])=>[i,hard[i][0],'Carry4',`(${ns}.p .${v})`,`(${ns}.never .${v})`]);
  const external=ext.external.filter(r=>[6,7,78,80,196,173,199,200,97,113,197,198,201,202,174,77,79,179,180,181,209,127].includes(r[0])).concat(carry,[[556,hard[556][0],'Carry556','BB6Coverage.Agent35.Raw44Carry556.table','BB6Coverage.Agent35.Raw44Carry556.never'],[561,hard[561][0],'Carry561','BB6Coverage.Agent35.Raw44Carry561.table','BB6Coverage.Agent35.Raw44Carry561.never'],[571,hard[571][0],'Carry571','BB6Coverage.Agent35.Raw44Carry571.table','BB6Coverage.Agent35.Raw44Carry571.never'],[708,hard[708][0],'Pump708','BB6Coverage.Agent35.Raw44Pump708.table','BB6Coverage.Agent35.Raw44Pump708.never'],[462,hard[462][0],'Scan462463Cert','(BB6Coverage.Agent35.Scan462463.table false)','(BB6Coverage.Agent35.Scan462463.never false)'],[463,hard[463][0],'Scan462463Cert','(BB6Coverage.Agent35.Scan462463.table true)','(BB6Coverage.Agent35.Scan462463.never true)'],[608,hard[608][0],'AutoScan608','BB6Coverage.Agent35.AutoScan608.table','BB6Coverage.Agent35.AutoScan608.never'],[212,hard[212][0],'AutoScan212','BB6Coverage.Agent35.AutoScan212.table','BB6Coverage.Agent35.AutoScan212.never']]), W={pump,far,deep,counter:[],cycle,last,external,miss:[]},seen=new Set();
+ const scannerRegistry=JSON.parse(fs.readFileSync(path.join(base,'b1-0LB-agent16-scanner-registry.json'),'utf8'));
+ mergeSourceOverlay(external,scannerRegistry,hard,hash);
+ const tokenRegistry=JSON.parse(fs.readFileSync(path.join(base,'b1-0LB-agent38-token-registry.json'),'utf8'));
+ mergeSourceOverlay(external,tokenRegistry,hard,hash);
  for(let kind of ['pump','far','deep','cycle','last','external'])for(let r of W[kind]){if(r[1]!==hard[r[0]][0]||seen.has(r[0]))throw Error('witness mismatch '+kind+' '+r[0]);seen.add(r[0])}
  W.miss=hard.flatMap((r,i)=>seen.has(i)?[]:[[i,r[0],r[1],r[2],r[3]]]);
  return W;
 }
 if(require.main===module){let tree=JSON.parse(fs.readFileSync(process.argv[2])),W=replay(tree,process.argv[4]?JSON.parse(fs.readFileSync(process.argv[4])):[]);fs.writeFileSync(process.argv[3],JSON.stringify(W));console.log(Object.fromEntries(Object.entries(W).map(([k,v])=>[k,v.length])))}
-module.exports={replay,rebuild,solveTimed,align,P};
+module.exports={replay,rebuild,solveTimed,align,mergeSourceOverlay,P};
