@@ -111,6 +111,8 @@ jobs:
           import hashlib, shutil
           dest = Path("/tmp/a23-c1lb-parent/imports")
           for root in sorted(Path("/tmp/children").glob("*/imports")):
+              if root.parent.name == "c1rb":
+                  continue
               for src in root.rglob("*"):
                   if not src.is_file():
                       continue
