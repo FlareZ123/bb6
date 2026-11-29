@@ -1,3 +1,25 @@
+# Correction/update — 2026-11-29 18:53 UTC (first join exposed 10 further roots)
+
+- The first exact join **46295573849** completed the manifest-first preflight and merged the available objects, but failed the final 64-shard root-coverage gate. This was not an identity conflict: the preflight passed, the union had 2,699 modules, and the gate found exactly ten root modules still absent from the union. The earlier "13/13 recovery roots accounted for" statement referred only to the 13-root split-recovery set, not the entire frozen 64-shard root roster.
+- Ten additional frozen root modules are missing:
+  1. shard 2: `Agent5Q0Coarse151Sub_root_18_r_11_r_19`
+  2. shard 11: `Agent5Q0Coarse151Sub_root_16_r_10_r_22`
+  3. shard 18: `Agent5Q0Coarse151Sub_root_17_r_21_r_2`
+  4. shard 19: `Agent5Q0Coarse151Sub_root_0_r_18_r_18`
+  5. shard 26: `Agent5Q0Coarse151Sub_root_19_r_6_r_16`
+  6. shard 27: `Agent5Q0Coarse151Sub_root_19_r_14_r_22`
+  7. shard 38: `Agent5Q0Coarse151Sub_root_15_r_4_r_19`
+  8. shard 44: `Agent5Q0Coarse151Sub_root_19_r_22_r_8`
+  9. shard 51: `Agent5Q0Coarse151Sub_root_19_r_4_r_6`
+  10. shard 53: `Agent5Q0Coarse151Sub_root_17_r_16_r_23`
+  Nine are additional roots beyond the original 18 split-root list; shard44's root was in the original list but its artifact was not selected by the chosen recovery-run set.
+- **Targeted follow-up recovery dispatched as run 46297762752** at 18:53. It uses the original frozen source/core/prepared artifact, compile timeout 600 seconds, and adds the nine new roots plus the shard44 root to the split-root set (27 unique roots total). `root_filter` is exactly the ten names above; `indices` are the actual original shard IDs `[2,11,18,19,26,27,38,44,51,53]`. No prior union is downloaded, avoiding ten concurrent 3.2GB artifact downloads. The core remains the precompiled base; the compiler can close additional dependencies from frozen source.
+- The q0151 join workflow now has a small diagnostic artifact/log step that prints `recovered_shards`, `skipped_recovery_artifacts`, and `missing-by-shard.json`; the prior-union downloader also recognizes the nested `coarse-union/manifest.json` layout from a failed join artifact if a future targeted resume needs it. Commit `2d6f70c57f0e56d19bcdf37ec5378a00fcbd2d7b`.
+- Once 46297762752 completes, dispatch a fresh exact join with the expanded 27-root `split_roots` list and include the new recovery run in `recovery_runs`. Keep the original 15 runs, and consider adding 46274435287 if its shard44 artifact is complete; the new targeted run should supersede it if it produces the exact root. Do not include the failed join run 46295573849 as a recovery run; it is a join artifact, not a per-root recovery run.
+- The q0151 parent Cover remains unproved/uncertified until the expanded join passes the 64-shard gate and final original-source Lean compile with the standard axiom profile. No Canonical37 decrement is claimed.
+
+---
+
 # Current incarnation update — 2026-11-29 18:30 UTC (q0151 full recovery + exact join running)
 
 - **Identity/lease:** Agent5, run `agent5-gpt62-20261129T181507020Z-q0151-recovery`, claimed at `2026-11-29T18:15:07.020Z`. Do not refresh the lease. Earliest orderly release is `2026-11-29T19:25:07.020Z`; release only after all useful state is committed/pushed and the 70-minute age is confirmed from the actual clock.
