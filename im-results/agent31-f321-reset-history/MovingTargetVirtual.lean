@@ -39,7 +39,7 @@ theorem match_high {q a d A D x y : Nat}
   have hye : y%2=0 := by omega
   have ht' : 7*(d+3)+y/2=q*t := by omega
   refine ⟨hye,2*r+t,t,?_,ht'⟩
-  rw [Nat.mul_add,show q*(2*r)=2*(q*r) by ac_rfl]
+  simp only [Nat.mul_add,show q*(2*r)=2*(q*r) by ac_rfl]
   omega
 
 /-- The exact virtual inverse F, consuming two dyadic digits. -/
@@ -52,7 +52,7 @@ theorem match_far {q a d A D x y : Nat}
   have hxe : x%4=0 := by omega
   have hr' : 7*(a+2)+x/4=q*r := by omega
   refine ⟨hxe,r,4*t+3*r,hr',?_⟩
-  rw [Nat.mul_add,show q*(4*t)=4*(q*t) by ac_rfl,
+  simp only [Nat.mul_add,show q*(4*t)=4*(q*t) by ac_rfl,
     show q*(3*r)=3*(q*r) by ac_rfl]
   omega
 
@@ -224,9 +224,8 @@ theorem farOne_excluded_of_test {k A t : Nat}
     ¬ CounterReach 1 1 t A (3*A+1) := by
   intro hr
   have h := dangerous_accept (s:=0) hA (by omega) (by omega) hr
-  simp at h
-  rw [htest] at h
-  contradiction
+  simp only [Nat.mul_zero,Nat.add_zero] at h
+  exact Bool.noConfusion (htest.symm.trans h)
 
 #print axioms phase_match
 #print axioms match_high
