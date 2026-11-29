@@ -249,7 +249,7 @@ theorem allTables_sound (B : Nat) (hB : 24908 ≤ B)
     (m : Machine) (hm : compatible p m) : WeightedBound B m := by
   rcases List.mem_append.mp hp with h | h
   · exact allKnownTables_sound B hB h m hm
-  · simp only [List.mem_cons,List.not_mem_nil,List.or_false] at h
+  · simp at h
     rcases h with h | h
     · subst p
       exact weighted_never B m (BB6.Agent26F412F1TwinSweep.never false m hm)
