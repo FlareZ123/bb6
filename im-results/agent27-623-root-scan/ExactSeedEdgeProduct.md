@@ -65,7 +65,7 @@ The three rank-66 cases are source transitions 69 (L projection size 18), 93 (R 
 
 The remaining 63 active-ambiguous source transitions are
 `33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 48, 50, 51, 57, 62, 64, 66, 69, 72, 77, 79, 83, 84, 88, 92, 93, 94, 95, 96, 109, 110, 119, 124, 149, 151, 163, 177, 191, 228, 233, 235, 236, 241, 282, 297, 310, 324, 335, 344, 352, 367, 368, 442, 456, 652, 705, 1095, 2248, 3873, 5579, 8539`.
-Their active-projection sizes are: 47 cases of size 2 (12 L, 35 R), 10 R cases of size 3, 3 R cases of size 4, 2 L cases of size 18, and 1 R case of size 36. Across those projections there are only 49 distinct active branch state IDs; the exact active states actually selected by the root occupy 34 IDs. This finite compression is a useful target for the next branch-specific transition proof, but it is not itself a closure theorem.
+Their active-projection sizes are: 47 cases of size 2 (12 L, 35 R), 10 R cases of size 3, 3 R cases of size 4, 2 L cases of size 18, and 1 R case of size 36. Across those projections there are 49 numeric state IDs (54 branch-qualified IDs); the exact active states actually selected by the root occupy 34 numeric IDs (35 branch-qualified IDs). This finite compression is a useful target for the next branch-specific transition proof, but it is not itself a closure theorem.
 
 ## What the product does and does not close
 
