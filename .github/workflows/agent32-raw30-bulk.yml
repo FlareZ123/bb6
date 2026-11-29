@@ -134,7 +134,7 @@ jobs:
               seen[name] = digest
           print(f"identical-module audit passed: {len(seen)} distinct .olean modules")
           PY
-          dirs="$(find "$a" -type f -name '*.olean' -printf '%h\\n' | sort -u | paste -sd: -)"
+          dirs="$(find "$a" -type f -name '*.olean' -printf '%h\n' | sort -u | paste -sd: -)"
           export LEAN_PATH="$w:$w/deps:$dirs"
           cp im-results/agent32-raw30/Raw30ZeroLBThreeRefine.lean "$w/"
           cp im-results/agent32-raw30/Raw30ZeroLBAssembly.lean "$w/"
@@ -157,7 +157,7 @@ jobs:
             /tmp/raw30/assemble.log
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always() && !inputs.prepare_only
+        if: always() && !inputs.prepare_only && !inputs.assemble_zeroLB
         with:
           name: raw30-packed-${{ inputs.branch }}
           path: |
