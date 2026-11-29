@@ -14,7 +14,8 @@
 | 0LB | Candidate; first packed checkpoint source run [46293859440](https://github.com/FlareZ123/bb6/actions/runs/46293859440) failed on initial-zipper namespace. Corrected source; [46295079975](https://github.com/FlareZ123/bb6/actions/runs/46295079975) is a retry at an earlier revision. | 55000 | 8 |
 | 0RC | Complete discovery candidate; [46294951355](https://github.com/FlareZ123/bb6/actions/runs/46294951355) source gate in progress | 13000 | 12 |
 | 0RB | Complete discovery candidate; original-source gate did not finish | 100006 | 12 |
-| 0LA | **New complete discovery candidate**; source gate prepared | 7014 | 13 |
+| 0LA | **Complete discovery candidate**; [source gate 46296621192](https://github.com/FlareZ123/bb6/actions/runs/46296621192) | 7014 | 13 |
+| 1RB | **New complete discovery candidate**; original-source gate prepared | 13000 | 13 |
 
 The four-branch [241-residual composition](Raw55AcceptedSubset.md) has the four independent accepted Covers, but run [46283630999](https://github.com/FlareZ123/bb6/actions/runs/46283630999) failed in its combined Lean module; the disjunction and arithmetic proof fixes are on main. Its proposed Canonical37 graft has 277 hypotheses (36 unchanged representatives and 241 Raw55 residuals). The [LB/RF extension](Raw55AcceptedSubsetPlusLBRF.md) is candidate-only until LB and the combination are accepted. Agent25 is handling the broader source composition; do not duplicate its in-flight gates or count proposed roster sizes as accepted.
 
@@ -28,9 +29,21 @@ Parent `1RB---_1RC---_0RD---_1LD0RE_---0LA_------`. Exact first-query candidate 
 
 The unclassified open count is zero. Open mass before certificate replay is 10,779,650; cycle mass 212,525,900; first-query bounded mass 20,835,075; total 244,140,625. Discovery maximum query 840 and cycle endpoint 979. No late last-hole leaf is needed, so the proposed weighted bound is 7,014. This is computational discovery evidence; the generated Lean `all_branch` must pass before promotion.
 
-The exact compact certificate bank is [la_candidate.json.gz](la_candidate.json.gz). Decompress with Python `gzip.open(..., "rt")`; its uncompressed SHA-256 is `cfdbb65adadd454d920bc3e87167c88f7bf0c8465a9c8135a8cab66730962255`. It contains FAR seed codes, exact affine sweep recipes, n-gram row indices/widths/counts, and BiDFA parameters/expected sizes. The open roster and full tree hashes bind to the existing partition generator. BiDFA machine 2157 was reduced from a 26,008-state abstraction to 1,317 states with 127 predecessor edges by parameter refinement. The three largest n-gram certificates are checked through row-sharded proofs; sweep recipes are split into batches of 12. Reproduce with `python generate_siblings.py LA` from the repository environment and the manual coverage target `weighted-tnf-raw55-siblings-la`.
+The exact compact certificate bank is [la_candidate.json.gz](la_candidate.json.gz). Decompress with Python `gzip.open(..., "rt")`; its uncompressed SHA-256 is `cfdbb65adadd454d920bc3e87167c88f7bf0c8465a9c8135a8cab66730962255`. It contains FAR seed codes, exact affine sweep recipes, n-gram row indices/widths/counts, and BiDFA parameters/expected sizes. The open roster and full tree hashes bind to the existing partition generator. BiDFA machine 2157 was reduced from a 26,008-state abstraction to 1,317 states with 127 predecessor edges by parameter refinement. Large n-gram certificates are checked through row-sharded proofs; sweep recipes are split into batches of 12. Reproduce with `python generate_siblings.py LA` from the repository environment and the manual coverage target `weighted-tnf-raw55-siblings-la`.
 
 A complete accepted 0LA Cover would remove 13 additional five-hole canonical residuals, because the 0LA/0RC sweep cylinder is already removed. Literal mass and canonical residual count are different quantities.
+
+## New 1RB complete discovery partition
+
+Parent `1RB---_1RC---_0RD---_1LD0RE_---1RB_------`, cap 1000 and lookback 32.
+
+| Split | Cycle | Last | Open | FAR | N-gram | Affine sweeps | BiDFA | Late last |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10,209 | 196,217 | 34,782 | 3,809 | 3,591 | 156 | 36 | 21 | 5 |
+
+All open IDs are disjoint and covered. Completion mass 244,140,625 = 223,933,625 cycle + 18,873,375 first-query bounded + 1,333,625 open. The largest additional last-hole endpoint is 10,057 at C1 in `1RB0LA_1RC1RF_0RD---_1LD0RE_1LE1RB_0RE1LA`. This motivates conservative weighted bound 13,000; packed checkpoints avoid a single huge kernel reduction. Hard nonhalting leaf 3748 (`1RB0LC_1RC1RF_0RD1LF_1LD0RE_---1RB_1LC1RA`) admits a length-16 period-three block stack abstraction (threshold 2, modulus 2) with 2,840 abstract states and 690 predecessor edges, a finite inductive certificate candidate.
+
+The witness bank [rb1_candidate.json.gz](rb1_candidate.json.gz) has uncompressed SHA-256 `2dad93301b6a737e63d6d344a5dc3421465cc5c5d2002992118ba5f05e989f65`. Reconstruct with `python generate_siblings.py RB1`; target `weighted-tnf-raw55-siblings-rb1`. Large n-gram leaf 565 (42,727 abstract states) uses row-sharded checks and two-worker compilation. If accepted, 1RB discharges 13 more canonical residuals. Combined 0LA and 1RB cover 26 additional post-sweep canonical leaves, subject to acceptance.
 
 ## Existing recurrence and finite-bound discoveries
 
@@ -42,4 +55,4 @@ The 0LB leaf `1RB0LA_1RC---_0RD0RA_1LD0RE_0RF0LB_1LF0LA` reaches undefined B1 af
 
 ## Next decisive test
 
-Accept the 0LA branch from original source, consume its exact canonical matches together with the other accepted branches, and continue to the remaining Raw55 representatives. Do not remove a global roster entry until the complete parent Cover and its global consumer pass source acceptance. The champion lower bound alone does not establish BB(6).
+Accept the 0LA and 1RB branches from original source, consume its exact canonical matches together with the other accepted branches, and continue to the remaining Raw55 representatives. Do not remove a global roster entry until the complete parent Cover and its global consumer pass source acceptance. The champion lower bound alone does not establish BB(6).

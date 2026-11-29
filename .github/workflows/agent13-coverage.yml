@@ -180,6 +180,7 @@ jobs:
       && inputs.target != 'weighted-tnf-raw55-siblings-lbrf'
       && inputs.target != 'weighted-tnf-raw55-siblings-lb'
       && inputs.target != 'weighted-tnf-raw55-siblings-la'
+      && inputs.target != 'weighted-tnf-raw55-siblings-rb1'
       && inputs.target != 'weighted-tnf-raw55-siblings-rd1'
       && inputs.target != 'weighted-tnf-raw55-siblings-rc'
       && inputs.target != 'weighted-tnf-raw55-siblings-ra'
@@ -7283,13 +7284,13 @@ jobs:
           retention-days: 30
 
   raw55_siblings:
-    if: inputs.target == 'weighted-tnf-raw55-siblings' || inputs.target == 'weighted-tnf-raw55-siblings-lb' || inputs.target == 'weighted-tnf-raw55-siblings-la' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' || inputs.target == 'weighted-tnf-raw55-siblings-rd1' || inputs.target == 'weighted-tnf-raw55-siblings-rc' || inputs.target == 'weighted-tnf-raw55-siblings-ra' || inputs.target == 'weighted-tnf-raw55-siblings-rb'
+    if: inputs.target == 'weighted-tnf-raw55-siblings' || inputs.target == 'weighted-tnf-raw55-siblings-lb' || inputs.target == 'weighted-tnf-raw55-siblings-la' || inputs.target == 'weighted-tnf-raw55-siblings-rb1' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' || inputs.target == 'weighted-tnf-raw55-siblings-rd1' || inputs.target == 'weighted-tnf-raw55-siblings-rc' || inputs.target == 'weighted-tnf-raw55-siblings-ra' || inputs.target == 'weighted-tnf-raw55-siblings-rb'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.target == 'weighted-tnf-raw55-siblings-rb' && '[{"tag":"RB","dir":"rb","bound":100006}]' || inputs.target == 'weighted-tnf-raw55-siblings-ra' && '[{"tag":"RA","dir":"ra","bound":100006}]' || inputs.target == 'weighted-tnf-raw55-siblings-rc' && '[{"tag":"RC","dir":"rc","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-rd1' && '[{"tag":"RD1","dir":"rd1","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-la' && '[{"tag":"LA","dir":"la","bound":7014}]' || inputs.target == 'weighted-tnf-raw55-siblings-lb' && '[{"tag":"LB","dir":"lb","bound":55000}]' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' && '[{"tag":"LB","dir":"lb","bound":55000},{"tag":"RF","dir":"rf","bound":7014}]' || '[{"tag":"LC","dir":"lc","bound":7014},{"tag":"RD1","dir":"rd1","bound":13000}]') }}
+        include: ${{ fromJSON(inputs.target == 'weighted-tnf-raw55-siblings-rb' && '[{"tag":"RB","dir":"rb","bound":100006}]' || inputs.target == 'weighted-tnf-raw55-siblings-ra' && '[{"tag":"RA","dir":"ra","bound":100006}]' || inputs.target == 'weighted-tnf-raw55-siblings-rc' && '[{"tag":"RC","dir":"rc","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-rd1' && '[{"tag":"RD1","dir":"rd1","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-rb1' && '[{"tag":"RB1","dir":"rb1","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-la' && '[{"tag":"LA","dir":"la","bound":7014}]' || inputs.target == 'weighted-tnf-raw55-siblings-lb' && '[{"tag":"LB","dir":"lb","bound":55000}]' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' && '[{"tag":"LB","dir":"lb","bound":55000},{"tag":"RF","dir":"rf","bound":7014}]' || '[{"tag":"LC","dir":"lc","bound":7014},{"tag":"RD1","dir":"rd1","bound":13000}]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean

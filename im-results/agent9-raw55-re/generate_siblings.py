@@ -7,7 +7,7 @@ import gzip, hashlib, json, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
-SPEC = (json.loads(gzip.decompress((ROOT/"la_candidate.json.gz").read_bytes())) if TAG == "LA"
+SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).read_bytes())) if TAG in ("LA","RB1")
         else json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
@@ -55,10 +55,10 @@ def generate():
         work = Path(tmp)
         sweep_modules = {}
         recipe_batches = ([SPEC["recipes"][i:i+12] for i in range(0, len(SPEC["recipes"]), 12)]
-                          if TAG == "LA" else [SPEC["recipes"]])
+                          if TAG in ("LA","RB1") else [SPEC["recipes"]])
         for j, batch in enumerate(recipe_batches):
-            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG == "LA" else "")
-            ns = SWEEPS+(f"Batch{j:02}" if TAG == "LA" else "")
+            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG in ("LA","RB1") else "")
+            ns = SWEEPS+(f"Batch{j:02}" if TAG in ("LA","RB1") else "")
             recipes = work/"recipes.jsonl"
             recipes.write_text("".join(json.dumps(rec)+"\n" for rec in batch))
             subprocess.run([sys.executable,str(IM/"agent7-raw49/emit_sweep_recipes.py"),
@@ -170,7 +170,7 @@ def generate():
             assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
             mod=f"{PREFIX}NGram{i}"
             namespace=NS+f"NGram{i}"
-            if TAG == "LA" and count >= 3000:
+            if TAG in ("LA","RB1") and count >= 3000:
                 # Large state sets are kernel-checked one state/symbol row at a time.
                 data_mod, data_ns = mod+"Data", namespace+"Data"
                 data = emit_ngram(str(i),rows[i],proof).split(f"\ntheorem ok{i} :",1)[0]
@@ -238,7 +238,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         # Exact long last-hole runs must not be reduced inside a monolithic
         # prefixCheck. Preserve the audit tree and split only their ancestors.
         long_lasts = {int(key): (steps, s) for key, (_, steps, s)
-                      in SPEC["late"].items() if TAG == "LB" and steps >= 10000}
+                      in SPEC["late"].items() if TAG in ("LB","RB1") and steps >= 10000}
         long_nodes = set()
         def inspect(t):
             tag=t[0];stats[tag]+=1

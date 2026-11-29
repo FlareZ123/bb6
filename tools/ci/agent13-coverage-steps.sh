@@ -1894,8 +1894,9 @@ spec="$root/siblings.json"
 if [ "$TAG" = RC ]; then spec="$root/rc_candidate.json"; fi
 if [ "$TAG" = RA ]; then spec="im-results/agent25-raw55/ra_candidate.json"; fi
 if [ "$TAG" = LA ]; then spec="$root/la_candidate.json.gz"; fi
+if [ "$TAG" = RB1 ]; then spec="$root/rb1_candidate.json.gz"; fi
 extra=()
-if [ "$TAG" = LA ]; then
+if [ "$TAG" = LA ] || [ "$TAG" = RB1 ]; then
   extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py --provenance-input im-results/agent1-ngram/ngram.cpp --provenance-input im-results/agent1-ngram/emit_ngram.py)
 fi
 if [ "$TAG" = RB ]; then
@@ -1905,7 +1906,7 @@ fi
 jobs=4
 # The two largest BiDFA leaves (158, 160) were still compiling when the
 # four-worker source gate was terminated; lower concurrency for the retry.
-if [ "$TAG" = RB ]; then jobs=2; fi
+if [ "$TAG" = RB ] || [ "$TAG" = RB1 ]; then jobs=2; fi
 python tools/lean_compile_closure.py --workdir "$work" --jobs "$jobs" \
   "${extra[@]}" --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
   --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
