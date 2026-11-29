@@ -219,6 +219,19 @@ def growthTables : List PartialMachine := growthLeaves.map GrowthLeaf.table
 theorem growthLeaves_count : growthLeaves.length = 88 := by
   decide
 
+theorem growthTables_count : growthTables.length = 88 := by
+  simp [growthTables, growthLeaves_count]
+
+/-- The 89th known F1 certificate is a finite weighted-bound leaf, not a
+    universal nonhalting theorem. -/
+def lateTable : PartialMachine := BB6.Agent26F412F1Late.p
+
+/-- All 89 entries in the generator's known F1 certificate registry. -/
+def allKnownTables : List PartialMachine := growthTables ++ [lateTable]
+
+theorem allKnownTables_count : allKnownTables.length = 89 := by
+  simp [allKnownTables, lateTable, growthTables_count]
+
 /-- Every table in the manifest carries a universal nonhalting proof. -/
 theorem growthTables_sound {p : PartialMachine} (hp : p ∈ growthTables)
     (m : Machine) (hm : compatible p m) : NeverHalts m := by
@@ -235,7 +248,19 @@ theorem growthTables_source_sound {p : PartialMachine} (hp : p ∈ growthTables)
   (BB6.ConjectureBridge.conjecture_nonhalts_iff_agent8_never m).mpr
     (growthTables_sound hp (BB6.ConjectureBridge.toAgent8 m) hm)
 
-/-- Exact residual after subtracting all 46 F1 growth cylinders from the
+/-- The complete 89-entry known registry is sound at B ≥ 24908. The 88
+    nonhalting leaves are converted to any weighted bound; the final leaf
+    uses its direct finite-bound theorem. -/
+theorem allKnownTables_sound (B : Nat) (hB : 24908 ≤ B)
+    {p : PartialMachine} (hp : p ∈ allKnownTables)
+    (m : Machine) (hm : compatible p m) : WeightedBound B m := by
+  rcases List.mem_append.mp hp with hgrowth | hlate
+  · exact weighted_never B m (growthTables_sound hgrowth m hm)
+  · simp only [List.mem_singleton] at hlate
+    subst p
+    exact BB6.Agent26F412F1Late.bound B hB m hm
+
+/-- Exact residual after subtracting all 88 F1 nonhalting cylinders from the
     already exact cycle-and-halt remainder. -/
 def raw10F1GrowthRemainder : List (Box Slot Transition) :=
   graftBoxes raw10ShortRemainder growthTables
@@ -250,7 +275,7 @@ theorem raw10F1GrowthRemainder_exact (m : Machine) :
         ∀ p ∈ growthTables, ¬ compatible p m :=
   graftBoxes_exact _ _ m
 
-/-- The existing Raw10 parent cover now consumes the 46 growth certificates
+/-- The existing Raw10 parent cover now consumes the 88 nonhalting certificates
     in addition to its already checked cycle and early-halt leaves. The only
     remaining premises are the explicitly enumerated boxes in
     raw10F1GrowthRemainder. -/
@@ -267,6 +292,35 @@ def raw10CoverWithF412F1Growth (B : Nat) (hB : 7014 ≤ B)
         exact weighted_never B m (growthTables_sound hp m hm))
       hOpen)
 
+/-- Exact residual after subtracting all 89 known F1 certificates. -/
+def raw10F1AllKnownRemainder : List (Box Slot Transition) :=
+  graftBoxes raw10ShortRemainder allKnownTables
+
+theorem raw10F1AllKnownRemainder_disjoint :
+    raw10F1AllKnownRemainder.Pairwise Disjoint :=
+  graftBoxes_disjoint _ _ raw10ShortRemainder_disjoint
+
+theorem raw10F1AllKnownRemainder_exact (m : Machine) :
+    (∃ r ∈ raw10F1AllKnownRemainder, Fits r m) ↔
+      (∃ r ∈ raw10ShortRemainder, Fits r m) ∧
+        ∀ p ∈ allKnownTables, ¬ compatible p m :=
+  graftBoxes_exact _ _ m
+
+/-- Complete-known-registry parent cover. The extra finite-bound leaf
+    requires B ≥ 24908; the 88 universal leaves alone require only B ≥ 7014. -/
+def raw10CoverWithF412F1AllKnown (B : Nat) (hB : 24908 ≤ B)
+    (hHeld : ∀ m, compatible held m → WeightedBound B m)
+    (hOpen : ∀ r ∈ raw10F1AllKnownRemainder,
+      ∀ m, Fits r m → WeightedBound B m) :
+    Cover (WeightedBound B)
+      BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC :=
+  raw10CoverWithF412Short B (by omega) hHeld
+    (graftBoxes_consume B raw10ShortRemainder allKnownTables
+      (by
+        intro p hp m hm
+        exact allKnownTables_sound B hB hp m hm)
+      hOpen)
+
 /-- One root theorem tying the source bridge, exact residual, and parent
     cover together. The CI axiom audit of this declaration therefore includes
     every leaf proof used by the 88-entry graft. -/
@@ -275,23 +329,29 @@ theorem source_graft_audit :
       compatible p (BB6.ConjectureBridge.toAgent8 m) →
         ¬ ConjectureMachines.Halts m) ∧
     (∀ m : Machine,
-      (∃ r ∈ raw10F1GrowthRemainder, Fits r m) ↔
+      (∃ r ∈ raw10F1AllKnownRemainder, Fits r m) ↔
         (∃ r ∈ raw10ShortRemainder, Fits r m) ∧
-          ∀ p ∈ growthTables, ¬ compatible p m) ∧
-    (∀ B : Nat, 7014 ≤ B →
+          ∀ p ∈ allKnownTables, ¬ compatible p m) ∧
+    (∀ B : Nat, 24908 ≤ B →
       (∀ m, compatible held m → WeightedBound B m) →
-      (∀ r ∈ raw10F1GrowthRemainder, ∀ m, Fits r m → WeightedBound B m) →
+      (∀ r ∈ raw10F1AllKnownRemainder, ∀ m, Fits r m → WeightedBound B m) →
       Cover (WeightedBound B)
         BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC) := by
-  exact ⟨growthTables_source_sound, raw10F1GrowthRemainder_exact,
-    raw10CoverWithF412F1Growth⟩
+  exact ⟨growthTables_source_sound, raw10F1AllKnownRemainder_exact,
+    raw10CoverWithF412F1AllKnown⟩
 
 #print axioms growthLeaves_count
+#print axioms growthTables_count
+#print axioms allKnownTables_count
 #print axioms growthTables_sound
 #print axioms growthTables_source_sound
+#print axioms allKnownTables_sound
 #print axioms raw10F1GrowthRemainder_disjoint
 #print axioms raw10F1GrowthRemainder_exact
 #print axioms raw10CoverWithF412F1Growth
+#print axioms raw10F1AllKnownRemainder_disjoint
+#print axioms raw10F1AllKnownRemainder_exact
+#print axioms raw10CoverWithF412F1AllKnown
 #print axioms source_graft_audit
 
 end BB6.Agent26F412F1Graft
