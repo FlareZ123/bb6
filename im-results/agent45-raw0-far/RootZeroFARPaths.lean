@@ -1,4 +1,5 @@
 import RootZeroRefinement
+import Mathlib.Tactic
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -102,7 +103,9 @@ theorem f344_final_path : RawRootPath f344_final :=
 
 theorem f344_final_only_hole :
     ∀ s : Slot, f344_final s = none ↔ s = ((3 : Fin 6), true) := by
-  decide
+  intro s
+  rcases s with ⟨q, b⟩
+  fin_cases q <;> cases b <;> decide
 
 /-! F368: 1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD -/
 
@@ -169,7 +172,9 @@ theorem f368_final_path : RawRootPath f368_final :=
 
 theorem f368_final_only_hole :
     ∀ s : Slot, f368_final s = none ↔ s = ((3 : Fin 6), true) := by
-  decide
+  intro s
+  rcases s with ⟨q, b⟩
+  fin_cases q <;> cases b <;> decide
 
 #print axioms f344_final_path
 #print axioms f344_final_only_hole
