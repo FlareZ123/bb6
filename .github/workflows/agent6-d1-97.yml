@@ -10,6 +10,26 @@ on:
         description: Require C2/C16/C18/C19 and certify complete D0=8 (false allows independent 93-frontier CI)
         type: boolean
         default: false
+      full_83_frontier:
+        description: Compile the 83-only Raw139 D1=0RD wrapper from source-gated D6/D8/D9 Covers
+        type: boolean
+        default: false
+      d6c4_run_id:
+        description: Run uploading the certified D6 C4 artifact
+        type: string
+        default: "46240814486"
+      d6c6_run_id:
+        description: Run uploading the certified D6 C6 artifact
+        type: string
+        default: "46240810951"
+      d6c9_run_id:
+        description: Run uploading the certified D6 C9 artifact
+        type: string
+        default: "46240819775"
+      d9c17_run_id:
+        description: Run uploading the certified D9 C17 artifact
+        type: string
+        default: "46240827868"
 permissions:
   contents: read
   actions: read
@@ -119,6 +139,55 @@ jobs:
           run-id: 46137436779
           github-token: ${{ github.token }}
           path: .tmp/core
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-raw139-d9-c17-certified
+          run-id: ${{ inputs.d9c17_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/d9c17
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-raw139-d6-c0-certified
+          run-id: 46214412844
+          github-token: ${{ github.token }}
+          path: .tmp/d6c0
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-raw139-d6-c4-certified
+          run-id: ${{ inputs.d6c4_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/d6c4
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-raw139-d6-c6-certified
+          run-id: ${{ inputs.d6c6_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/d6c6
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-raw139-d6-c9-certified
+          run-id: ${{ inputs.d6c9_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/d6c9
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-raw139-d6-c16-certified
+          run-id: 46214730608
+          github-token: ${{ github.token }}
+          path: .tmp/d6c16
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.full_83_frontier }}
+        with:
+          name: agent6-d6-d9-reductions-checked
+          run-id: 46239726368
+          github-token: ${{ github.token }}
+          path: .tmp/83
       - name: Install Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
@@ -143,6 +212,13 @@ jobs:
           d9c16="$(realpath .tmp/d9c16/src)"
           d9c18="$(realpath .tmp/d9c18/src)"
           d9c19="$(realpath .tmp/d9c19/src)"
+          d9c17="$(realpath -m .tmp/d9c17/src)"
+          d6c0="$(realpath -m .tmp/d6c0/src)"
+          d6c4="$(realpath -m .tmp/d6c4/src)"
+          d6c6="$(realpath -m .tmp/d6c6/src)"
+          d6c9="$(realpath -m .tmp/d6c9/src)"
+          d6c16="$(realpath -m .tmp/d6c16/src)"
+          frontier83="$(realpath -m .tmp/83/a6-reductions/build)"
           for spec in "8:1:.tmp/d8c1" "8:3:.tmp/d8c3" "8:6:.tmp/d8c6/d8c6" "8:17:.tmp/d8c17" "8:2:.tmp/d8c2" "8:16:.tmp/d8c16" "8:18:.tmp/d8c18" "8:19:.tmp/d8c19" "9:2:.tmp/d9c2" "9:6:.tmp/d9c6" "9:16:.tmp/d9c16" "9:18:.tmp/d9c18" "9:19:.tmp/d9c19"; do
             if [[ "${{ inputs.full_d8_parent }}" != "true" ]]; then
               case "$spec" in "8:18:.tmp/d8c18"|"8:19:.tmp/d8c19") continue;; esac
@@ -154,7 +230,7 @@ jobs:
             ! grep -REq 'sorryAx|ofReduceBool' "$root/src/logs"
           done
           LEAN_PATH="$base" lean -o "$map/D1ZeroRD.olean" im-results/agent6-raw139-d1-zeroRD/D1ZeroRD.lean > .tmp/d1zero.log
-          lp="$map:$base:$d8c1:$d8c3:$d8c6:$d8c17:$d8c2:$d8c16:$d8c18:$d8c19:$d9c2:$d9c6:$d9c16:$d9c18:$d9c19:$core"
+          lp="$map:$base:$d8c1:$d8c3:$d8c6:$d8c17:$d8c2:$d8c16:$d8c18:$d8c19:$d9c2:$d9c6:$d9c16:$d9c17:$d9c18:$d9c19:$core:$d6c0:$d6c4:$d6c6:$d6c9:$d6c16:$frontier83"
           LEAN_PATH="$lp" lean -o "$map/D1EightFive.olean" im-results/agent6-raw139-d1-zeroRD/D1EightFive.lean | tee .tmp/d8five.log
           LEAN_PATH="$lp" lean -o "$map/D1NineFour.olean" im-results/agent6-raw139-d1-zeroRD/D1NineFour.lean | tee .tmp/d9four.log
           LEAN_PATH="$lp" lean -o "$map/D1SecondLevel97.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel97.lean | tee .tmp/d97.log
@@ -176,6 +252,11 @@ jobs:
           if [[ "${{ inputs.full_d8_parent }}" == "true" ]]; then
           LEAN_PATH="$lp" lean -o "$map/D1SecondLevel89.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel89.lean | tee .tmp/d89.log
           fi
+          if [[ "${{ inputs.full_83_frontier }}" == "true" ]]; then
+          if [[ "${{ inputs.full_d8_parent }}" != "true" ]]; then echo "full_83_frontier requires full_d8_parent=true"; exit 2; fi
+          LEAN_PATH="$lp" lean -o "$map/D1D9Parent.olean" im-results/agent6-raw139-d1-zeroRD/d9-pipeline/D1D9Parent.lean | tee .tmp/d9parent.log
+          LEAN_PATH="$lp" lean -o "$map/D1SecondLevel83Closed.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel83Closed.lean | tee .tmp/d83closed.log
+          fi
           grep -F "'BB6.Agent6D1SecondLevel97.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d97.log
           grep -F "'BB6.Agent6D1EightFour.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d8four.log
           grep -F "'BB6.Agent6D1SecondLevel96.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d96.log
@@ -192,6 +273,10 @@ jobs:
           grep -F "'BB6.Agent6D1SecondLevel88OfParents.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d88parents.log
           if [[ "${{ inputs.full_d8_parent }}" == "true" ]]; then
           grep -F "'BB6.Agent6D1SecondLevel89.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d89.log
+          fi
+          if [[ "${{ inputs.full_83_frontier }}" == "true" ]]; then
+          grep -F "'BB6.Agent6D1D9.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d9parent.log
+          grep -F "'BB6.Agent6D1SecondLevel83Closed.cover_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/d83closed.log
           fi
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d8five.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d9four.log
@@ -212,6 +297,10 @@ jobs:
           if [[ "${{ inputs.full_d8_parent }}" == "true" ]]; then
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d89.log
           fi
+          if [[ "${{ inputs.full_83_frontier }}" == "true" ]]; then
+          ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d9parent.log
+          ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d83closed.log
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: agent6-raw139-d1-91-or-89-source-checked
@@ -231,6 +320,10 @@ jobs:
             .tmp/d91bound.log
             .tmp/d88parents.log
             .tmp/d89.log
+            .tmp/d9parent.log
+            .tmp/d83closed.log
+            .tmp/map/a6-reductions/build/D1D9Parent.olean
+            .tmp/map/a6-reductions/build/D1SecondLevel83Closed.olean
             .tmp/map/a6-reductions/build/D1EightFive.olean
             .tmp/map/a6-reductions/build/D1NineFour.olean
             .tmp/map/a6-reductions/build/D1SecondLevel97.olean
