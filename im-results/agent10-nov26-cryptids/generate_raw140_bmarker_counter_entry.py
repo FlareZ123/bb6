@@ -71,6 +71,73 @@ def derive(name, first_three, second_three, tail, out_three):
     raise RuntimeError(f"{name}: did not reach the C-counter target")
 
 
+def derive_frame(name, first_three, second_three, tail):
+    # Stop at the first read of the opaque left frame.  This proves a
+    # frame-preserving prefix for every X, not merely for X = [].
+    L = [
+        (1, C(0, 0, 2)),
+        (3, C(0, 0, first_three)),
+        (1, ONE),
+        (3, C(0, 0, second_three)),
+        (5, C(0, 0, 2)),
+        "X",
+    ]
+    R = symbols(tail)
+    q, d = 4, 1
+    body, total = [], ZERO
+    for _ in range(10000):
+        if (q, d) == (4, 0) and L == ["X"]:
+            return cfg(4, 1, [
+                (1, C(0, 0, 2)),
+                (3, C(0, 0, first_three)),
+                (1, ONE),
+                (3, C(0, 0, second_three)),
+                (5, C(0, 0, 2)),
+                "X",
+            ], symbols(tail)), cfg(q, d, L, R), body, total
+        pre = cfg(q, d, L, R)
+        side = R if d else L
+        if side and side[0] == "X":
+            raise RuntimeError(f"{name}: crossed the left frame before target")
+        a, c = side[0] if side else (0, ONE)
+        e = block_exit(q, d, a)
+        if e is None:
+            raise RuntimeError(f"{name}: undefined before left-frame boundary at {pre}")
+        r, z, b, v = e
+        sweep = (r, z) == (q, d) and c != ONE and bool(side)
+        n = c if sweep else ONE
+        pop(side, n)
+        l0, r0 = fmt(L), fmt(R)
+        dr = "R" if d else "L"
+        if sweep:
+            lemma = f"sweep{dr} base {q} (S {a}) (S {b}) {v} {n.lean()} {l0} {r0} (by rfl)"
+        else:
+            lemma = f"step{dr} base {q} {r} {str(bool(z)).lower()} (S {a}) (S {b}) {v} {l0} {r0} (by rfl)"
+        q, d = r, z
+        push(L if z else R, b, n)
+        co = n * v
+        total += co
+        body.append((pre, co, lemma, cfg(q, d, L, R)))
+    raise RuntimeError(f"{name}: did not reach the left-frame boundary")
+
+
+def emit_frame(name, first_three, second_three, tail, expected_cost):
+    start, end, body, total = derive_frame(name, first_three, second_three, tail)
+    if total.lean() != str(expected_cost):
+        raise RuntimeError(f"{name} frame: cost changed: {total.lean()} != {expected_cost}")
+    print(f"theorem raw_{name}_frame (X : List Sym) :")
+    print(f"    run base {total.lean()} ({start}) = some ({end}) := by")
+    for i, (pre, co, lemma, post) in enumerate(body):
+        print(f"  have h{i} : run base {co.lean()} ({pre}) = some ({post}) := by")
+        print(f"    simpa only [{SIMP}] using {lemma}")
+    print("  have h := h0")
+    for i in range(1, len(body)):
+        print(f"  replace h := join h h{i}")
+    sum_expr = " + ".join(co.lean() for _, co, _, _ in body)
+    print(f"  rw [show ({sum_expr}) = {total.lean()} by omega] at h")
+    print("  exact h\\n")
+    return end, total.lean()
+
 def emit_path(name, first_three, second_three, tail, out_three, expected_cost):
     start, end, body, total = derive(name, first_three, second_three, tail, out_three)
     if total.lean() != str(expected_cost):
@@ -101,10 +168,38 @@ set_option maxHeartbeats 0
 set_option linter.unusedSimpArgs false
 attribute [local irreducible] boundary run
 """)
+    frames = {}
+    frames["6421"] = emit_frame("6421", 4, 5, [4, 2], 695)
+    frames["64464"] = emit_frame("64464", 4, 5, [2, 1, 5], 797)
+    frames["6446221"] = emit_frame("6446221", 6, 5, [4, 2], 789)
     emit_path("6421", 4, 5, [4, 2], 19, 2815)
     emit_path("64464", 4, 5, [2, 1, 5], 23, 3535)
     emit_path("6446221", 6, 5, [4, 2], 21, 2983)
     print("""
+theorem frontier6421_to_frame (X : List Sym) :
+    Reach base (frontier 1 0 7 0 .s6421 X)
+      (""" + frames["6421"][0] + """) := by
+  refine ⟨695, ?_⟩
+  simpa [frontier, exceptional, lowJ, lowA, lowB, lowTail] using raw_6421_frame X
+
+theorem frontier6405_to_frame (X : List Sym) :
+    Reach base (frontier 1 0 7 0 .s6405 X)
+      (""" + frames["6421"][0] + """) := by
+  simpa [frontier, exceptional, lowJ, lowA, lowB, lowTail] using
+    frontier6421_to_frame X
+
+theorem frontier64464_to_frame (X : List Sym) :
+    Reach base (frontier 1 0 7 1 .s64 X)
+      (""" + frames["64464"][0] + """) := by
+  refine ⟨797, ?_⟩
+  simpa [frontier, exceptional, lowJ, lowA, lowB, lowTail] using raw_64464_frame X
+
+theorem frontier6446221_to_frame (X : List Sym) :
+    Reach base (frontier 1 0 7 1 .s6221 X)
+      (""" + frames["6446221"][0] + """) := by
+  refine ⟨789, ?_⟩
+  simpa [frontier, exceptional, lowJ, lowA, lowB, lowTail] using raw_6446221_frame X
+
 theorem frontier6421_to_counter :
     Reach base (frontier 1 0 7 0 .s6421 [])
       (counterCfg 8 0 (U 3 19 ++ [S 2]) .c32) := by
@@ -192,6 +287,13 @@ theorem frontier6446221_to_depleted :
   exact Reach.trans frontier6446221_to_counter
     (Reach.trans frontier6446221_counter_iter frontier6446221_deplete)
 
+#print axioms raw_6421_frame
+#print axioms raw_64464_frame
+#print axioms raw_6446221_frame
+#print axioms frontier6421_to_frame
+#print axioms frontier6405_to_frame
+#print axioms frontier64464_to_frame
+#print axioms frontier6446221_to_frame
 #print axioms raw_6421
 #print axioms raw_64464
 #print axioms raw_6446221
