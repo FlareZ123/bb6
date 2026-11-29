@@ -1,6 +1,6 @@
 # Raw40 E0 child maxima and complete candidate audits
 
-## 2026-11-29 continuation: two new complete candidate child covers
+## 2026-11-29 continuation: five new complete candidate child covers
 
 The E0Eight aggregate and conditional 66-entry count are source-accepted by
 [46244836723](https://github.com/FlareZ123/bb6/actions/runs/46244836723).
@@ -11,8 +11,11 @@ the full ten-family parent refinement. Agent 42 handles the latter.
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 0LE | 0RC | 3131 | 2831 | 2455 | 372 | 0 | 3 | 1 |
 | 0LE | 1LB | 20041 | 2337 | 1907 | 425 | 2 | 0 | 3 |
+| 0LE | 0LB | 6253 | 2694 | 2148 | 538 | 0 | 0 | 8 |
+| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 |
+| 0LE | 1RC | 9465 | 2866 | 2475 | 384 | 0 | 0 | 7 |
 
-Both recipes uniquely cover every canonical open ID. For 0RC, leaf 1940
+All five recipes uniquely cover every canonical open ID. For 0RC, leaf 1940
 has a binary-counter induction on 000/001 digits, leaf 2257 has a
 four-phase unary recurrence 12k+8 -> 12(k+1)+8, and leaf 2622 has an
 inductive four-digit, three-terminal tape language. All three local
@@ -32,10 +35,36 @@ original-source audit accepts it. Audit
 
 Rebuild with `prepare_e0_child.py 0LE 0RC` or
 `RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1LB`.
-Both frozen compressed recipes and exact roots are committed. Neither
+All five frozen compressed recipes and exact roots are committed. No
 new child is counted as source-accepted until its audit passes.
 The 1LB bound exceeds the previous common bound 9475; a future combined
 filter must use at least 20041 (still far below the champion).
+
+For 0LB, seven late F0 queries and one C1 query with blank delay 1
+complete the finite cases. The 6252-move witness is
+`1RB0LE_1RC1LB_0RD1RC_1LD1LA_0LB0LF_HHH1RD`.
+Audit [46255786319](https://github.com/FlareZ123/bb6/actions/runs/46255786319).
+
+For 1RD, four extended translated cycles close IDs 1398, 1805, 2008,
+2018; three late F0 queries occur at 1193, 1511, 1573 ordinary moves.
+The difficult ID 2539 has an asymmetric lag abstraction with 3795 abstract
+states and 375 incoming edges (left [14,3,2,2,3,6], right [11,3,2,2,2,6]),
+replacing an expensive 70201-state candidate. Attaining witness
+`1RB0LE_1RC1LB_0RD0RF_1LD1LA_1RD1LF_HHH0RD`.
+Audit [46256699533](https://github.com/FlareZ123/bb6/actions/runs/46256699533).
+
+For 1RC, seven late F0 queries and six additional width-13 ngram
+certificates complete the discovery. Attaining witness
+`1RB0LE_1RC1LB_0RD0RF_1LD1LA_1RC1LF_HHH0RD`, 9464 ordinary moves.
+Audit [46257280062](https://github.com/FlareZ123/bb6/actions/runs/46257280062).
+
+Each of these three recipes rebuilds with
+`RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE CHILD`.
+Across five new candidates, 13661 open leaves are uniquely classified.
+Raw40E0Thirteen and Raw40TenFamilyE0ThirteenCount propose the common
+weighted bound 20041 and conditional residual count 61 (from 66).
+The composition is pending individual original-source acceptance and its
+own closure audit. Do not decrement the parent/global roster yet.
 
 ## Results
 
