@@ -47,9 +47,10 @@ Parent table: `1RB---1RC---0RD---1LE---------------` (A0=1RB, B0=1RC, C0=0RD, D0
 
 B1=`0LC` gives the partial table `1RB---1RC0LC1LB---------------------`, cut 3, 8 holes, and next first query C1 at step 4. This is the smallest depth-3 residual-count child (81 leaves). It is configured as `raw17_0lc` in `parents.json`, with a separate `Raw17_0LcBase.lean` and the existing `multiParentCut` workflow target.
 
-- Targeted run **46229598077** is in progress as of the last checkpoint.
-- Configuration: depth 3, scanner limit 1,000.
-- Next action: inspect its accepted frontier summary; if it does not close, consider the next branch `0RC` (96 residuals) or apply a targeted FAR certificate to exposed open tables.
+- Targeted run **46229598077** succeeded with depth 3 and scanner limit 1,000: 1,126 unresolved leaves, weighted frontier mass 55,351,562,500, 37 cycle leaves, and 58 split nodes.
+- It closes **11/16** C1 children. The five open children are `0RB` (1 residual), `0LD` (316), `0RD` (217), `1LD` (316), and `1RD` (276).
+- The lone `0RB` residual is exactly `1RB---1RC0LC1LB0RB------------------`. Its known transitions enter the closed B/C subsystem (B0=1RC, B1=0LC, C0=1LB, C1=0RB) after the initial A0=1RB step. I added a targeted BlockFAR certificate for this partial table, plus a source consumer and the Agent13 BlockFAR import override.
+- Targeted FAR-backed rerun **46230907785** is queued. The updated emitter will also generate `parent_cover` automatically if this leaves the Raw17_0Lc frontier empty.
 
 The local Covers here do not yet prove Raw17 or Raw133 is eliminated from the Canonical38 global roster. A complete parent Cover and the separate global membership/consumer proof remain required.
 
