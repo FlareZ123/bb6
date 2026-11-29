@@ -5,13 +5,12 @@ namespace BB6.Agent29D122RunRecords
 open BB6Coverage BB6Coverage.Agent31Pump
 
 /-- Four literal partial machines with the same unary-run record calculus. -/
-inductive V where | v23 | v47 | v54 | v55 | v56
+inductive V where | v23 | v47 | v54 | v55
 
 def p (v : V) : PartialMachine := fun s => match s.1.val,s.2 with
   | 0,false => some (some ⟨true,true,1⟩)
   | 0,true => some (some (match v with
     | .v23 => ⟨false,false,5⟩ | .v47 => ⟨true,false,4⟩
-    | .v56 => ⟨false,true,4⟩
     | _ => ⟨true,true,2⟩))
   | 1,false => some (some ⟨true,true,2⟩)
   | 1,true => some (some ⟨false,false,1⟩)
@@ -27,7 +26,6 @@ def p (v : V) : PartialMachine := fun s => match s.1.val,s.2 with
     | .v47 => some (some ⟨false,false,0⟩)
     | .v54 => none
     | .v55 => some (some ⟨false,false,1⟩)
-    | .v56 => none
   | _,_ => none
 
 def U (n : Nat) := rep [true] n
@@ -230,11 +228,6 @@ namespace V55
 def table := p .v55
 theorem never (m : Machine) (h : compatible table m) : NeverHalts m := BB6.Agent29D122RunRecords.never .v55 m h
 end V55
-
-namespace V56
-def table := p .v56
-theorem never (m : Machine) (h : compatible table m) : NeverHalts m := BB6.Agent29D122RunRecords.never .v56 m h
-end V56
 #print axioms closed
 #print axioms never
 end BB6.Agent29D122RunRecords
