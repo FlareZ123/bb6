@@ -28,12 +28,6 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
   have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide
 
-theorem liftB : Cover (WeightedBound 10000) BB6.Agent24Raw45D2AutoB.parent :=
-  .leaf _ (by
-    intro m hm k d hk hd
-    have hb := BB6.Agent24Raw45D2AutoB.cover.sound m hm k d hk hd
-    omega)
-
 /-- Literal 25-way split at the first C1 query, including all E/F conjugates. -/
 def tree : Hybrid 10000 :=
   .split 7 (2,true) (byHybridMove [
