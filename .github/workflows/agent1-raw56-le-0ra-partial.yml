@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040, prove23941, partial1RF]
+        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040, prove23941, partial1RF, prove24475]
         default: partial
 
 permissions:
@@ -788,4 +788,63 @@ jobs:
           path: /tmp/raw56-le1rf-closure/**
           if-no-files-found: error
           retention-days: 30
+
+
+
+  source_24475:
+    if: inputs.target == 'prove24475'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1rf-stutter-equivalence-source-accepted
+          path: /tmp/raw56-le24475-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46222536502'
+      - name: Compile 24475 compressed trace and growth pump against accepted source
+        run: |
+          set -euo pipefail
+          node im-results/agent4-raw56-1rf/gen24475.cjs > /tmp/Raw56LE24475.regenerated.lean
+          cmp /tmp/Raw56LE24475.regenerated.lean im-results/agent4-raw56-1rf/Raw56LE24475.lean
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le24475-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le24475-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le24475 --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le24475-base/manifest.json \
+            --precompiled-dir /tmp/raw56-le24475-base \
+            --source-root im-results/agent4-raw56-1rf \
+            --source-root /tmp/raw56-le24475-base \
+            --manifest /tmp/raw56-le24475/manifest.json \
+            --label raw56-le24475-never \
+            --theorem BB6.Agent4Raw56.LE24475.never \
+            --artifact-name raw56-le24475-never-source-accepted \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE24475Macros.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE24475Replay.lean \
+            --provenance-input im-results/agent4-raw56-1rf/gen24475.cjs \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE24475.lean \
+            im-results/agent4-raw56-1rf/Raw56LE24475.lean 2>&1 | tee /tmp/raw56-le24475.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le24475.log --require BB6.Agent4Raw56.LE24475.never
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le24475.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le24475-never-progress
+          path: /tmp/raw56-le24475.log
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le24475-never-source-accepted
+          path: /tmp/raw56-le24475/**
+          retention-days: 30
+          if-no-files-found: error
 
