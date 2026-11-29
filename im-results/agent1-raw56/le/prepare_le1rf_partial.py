@@ -11,8 +11,8 @@ import prepare_le0ra_partial as p
 
 H=Path(__file__).resolve().parent
 ROOT=H.parents[2]
-PARENT='1RB---_1RF---_0RD---_1LD1LE_1RF0LE_------'
-GLOBAL='1RB---_1RF---_0RD---_1LD1LE_---0LE_------'
+PARENT='1RB---_1RC---_0RD---_1LD1LE_1RF0LE_------'
+GLOBAL='1RB---_1RC---_0RD---_1LD1LE_---0LE_------'
 BOUND=1000000
 NS='BB6.Agent4Raw56.LE1RFPartial'
 MOD='Raw56LE1RFPartial'

@@ -744,7 +744,7 @@ jobs:
             --label raw56-le1rf-partial-radix \
             --weighted-bound 1000000 \
             --theorem BB6.Agent4Raw56.LE1RFPartial.sound \
-            --parent-table '1RB---_1RF---_0RD---_1LD1LE_1RF0LE_------' \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_1RF0LE_------' \
             --artifact-name raw56-le1RF-partial-source-accepted \
             --provenance-input im-results/agent1-raw56/le/prepare_le1rf_partial.py \
             --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
