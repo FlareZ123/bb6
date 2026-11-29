@@ -230,7 +230,7 @@ theorem raw0F344ResidualsImproved_count (h : F344Never) :
   simp [raw0F344ResidualsImproved, raw0F344FrontierImproved,
     f344FrontierImproved, expandOnlyWithClosures, expandOnly,
     f344_c0_closedFor, f344_d0_closedFor, f344_e0_closedFor, f344_f0_closedFor,
-    RootedFrontier.residuals, allMoves, raw0ClosedMoves,
+    residuals, allMoves, raw0ClosedMoves,
     f344_c0_loop_move]
 
 /-- Every Raw0 completion remains within the weighted bound or one of the
