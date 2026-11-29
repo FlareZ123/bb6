@@ -40,7 +40,7 @@ node im-results/agent20-roster-merge/macro-scc-analysis.cjs
 node im-results/agent20-roster-merge/macro-scc-analysis.cjs --json
 ```
 
-The second command also emits the explicit list of source SCCs for a later Lean certificate. The script has not been executed in the local shell during this invocation (the shell tool failed at the tool boundary); the reported counts came from the equivalent Tarjan computation in the analysis runtime. Re-run the committed script before relying on the certificate in a new source-closure proof.
+The second command also emits the explicit list of source SCCs and per-vertex source-SCC/forest-root mapping. The generated index is committed at `macro-source-scc-index.json` (865 vertices, 684 source SCCs). The script has not been executed in the local shell during this invocation (the shell tool failed at the tool boundary); the reported counts came from the equivalent Tarjan computation in the analysis runtime. Re-run the committed script with `--write-index` before relying on the certificate in a new source-closure proof.
 
 ## Minimality argument
 
