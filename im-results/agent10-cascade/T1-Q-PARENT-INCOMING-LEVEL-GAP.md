@@ -14,7 +14,7 @@ h=4p+\frac{h_0+K}{2}\quad(m=1).
 
 The t=1 source parameter is
 [
-P=4p+\frac{h+K}{2}+3,
+P=4p+\frac{h+K+5}{2},
 \qquad 6p+1\le P\le8p-1.
 ]
 The exact Q-parent fatal condition is
@@ -45,13 +45,13 @@ P_0=\frac{2^s(18h_0+45)}{3^{s+3}}. \tag{2}
 
 The current source band gives
 [
-4p-K-4\le h\le8p-K-8.
+4p-K-3\le h\le8p-K-7.
 \]
 Combining this with (1) and the relation between (h,h_0) yields:
 
 - If (m=0), then
 [
-72p-18K-27\le18h_0+45\le112p-2K+10. \tag{3}
+72p-18K-9\le18h_0+45\le112p-2K+10. \tag{3}
 ]
 - If (m=1), then
 [
