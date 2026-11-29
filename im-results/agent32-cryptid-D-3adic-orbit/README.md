@@ -40,6 +40,20 @@ Thus the infinite suffix-dependent offset stream is a signed, state-dependent 3-
 
 This is an exact reformulation of the return recurrence, not a claim that the offsets form a canonical rational-base expansion.
 
+## Full-branch 3-adic coding
+
+There is an exact reason the residue itinerary is naturally compared with Haar measure. Fix any suffix w and residue r, and write n=r+3k. Since D_r is congruent to r modulo 3, the return formula becomes
+
+```
+n' = 8*k + c(w,r) - 8*(D_r-r)/3.
+```
+
+The final two terms are an integer constant depending only on w and r. Multiplication by 8 is a unit in Z_3, so this branch maps the cylinder n congruent to r modulo 3 bijectively onto Z_3. The three residue cylinders partition Z_3. Iterating this argument shows that every finite residue word of length t specifies one cylinder modulo 3^t, and the map from that cylinder to the final parameter n_t is bijective.
+
+Consequently, for fixed initial suffix, the infinite itinerary map from n_0 in Z_3 to the ternary residue sequence is a Haar-measure-preserving coding by the full one-sided ternary shift. The suffix sequence is a deterministic function of the residue prefix. The first-return codeword probability under Haar measure is therefore exactly 3^(-length), which explains the probabilities used in the comparison table below.
+
+This does **not** show that the particular integer n_0=9 has a normal or dense itinerary. That point-specific normality/density question is the hard remaining step; almost-everywhere statements do not settle it.
+
 ## Reproducible finite-prefix observation
 
 Run:
