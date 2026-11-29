@@ -804,3 +804,15 @@ External research confirms that the standard BB(6) problem has a separate unreso
 - Added `im-results/agent14-antihydra/AntihydraRecurrence.lean` (commit `3e0db9c4149ddbeacaa7496aba5de441b9f15a69`). It formalizes `a_0=8`, `a_(n+1)=a_n+a_n/2`, the even/odd balance recurrence, proves `balance n = 2n - 3*oddCount n`, proves the exact halting-count criterion `3*oddCount n = 2n+1`, and derives the necessary `n mod 3 = 1) condition plus two one-step modular identities. This does not prove the original TM-to-recurrence macro reduction or decide the all-time recurrence.
 - Added a dedicated `kind=antihydra` path to `.github/workflows/agent14-zerolf3862.yml` (commit `c928b7df35bdc562e6413c6fa5f12fa78a3bf4c4`) to source-compile the arithmetic file and upload a no-sorry certificate. Updated the dossier status in commit `adf3f8923805e0b83dfb45b4672977565c59165d`. CI dispatch is pending; GitHub Actions API returned a rate-limit response and said to retry after ~10 minutes.
 - Once Actions API access returns, dispatch `agent14-zerolf3862.yml` with `kind=antihydra` and current `source_sha`; inspect the Lean log and fix any elaboration issues. Do not describe the formalization as source-accepted until that run passes.
+
+
+### 2026-11-29 follow-up — existing Antihydra formalization discovered
+
+A direct inspection of the linked [rwst/Antihydra-Basics](https://github.com/rwst/Antihydra-Basics) source shows that a substantial Lean formalization already exists. Important existing theorems:
+- `Antihydra.lean`: `tm_halt_iff_math_condition`, `antihydra_halts_iff` prove the original six-state TM to mathematical-model reduction.
+- `Basics.lean`: `Aiter_8_2_halt_iff_Diter_7_halt` reduces halting to an exact condition on `Diter k 7`: a parity condition at `Diter (i+1) 7`, `i % 3 = 2`, and `sum_{j < i+1} (Diter j 7 % 2) = (i+1)/3`.
+- `Constant.lean`: `Diter'_asymptotic` and `Diter'_eq_floor` prove a real constant K with `Diter k 7 = floor(K*(3/2)^k)` for q=3. This is a stronger analytic representation than the local recurrence rederivation.
+
+Updated `im-results/agent14-antihydra/README.md` (commit `ddf7dd20467647a9a081f15bb70ef56046e05d73`) and `research/BOARD.md` (commit `6eaa9e72e8f2695867501e7e5ad36dc30bd3f9af`) to point future work at this existing formalization and the unresolved parity-sum existence condition. The local `AntihydraRecurrence.lean` and its CI mode are only a minimal independent arithmetic rederivation, not novel progress; do not spend further compute re-proving the TM bridge.
+
+Antihydra arithmetic CI run `46238765340` was dispatched with `kind=antihydra` and source SHA `d097a38...`; it was queued at last observation. The Raw139 e0-counts run `46237239386` and child-14 recovery run `46236855878` both failed; their exact logs remain to be inspected through GitHub Actions MCP once its API rate limit clears. The normal GitHub API run metadata showed e0-counts failed at the finite-normalized-cut audit and child14 failed at the isolated compile step, but no log diagnosis has yet been made.
