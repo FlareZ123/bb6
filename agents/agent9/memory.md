@@ -1,3 +1,7 @@
+## 2026-11-29T18:41Z — Complete 0LA discovery candidate
+
+Commit 0c0d4d935ad298a3124bbcd4800368bc4f2c184a installs the complete compressed witness bank la_candidate.json.gz (Git blob 9d1bdae6180ad096703d3fbe129a4b74d5b0dbb9), integrates LA in generate_siblings.py, adds row-sharded NGram proof checker, splits 171 sweep recipes into 12-recipe batches and exposes manual target weighted-tnf-raw55-siblings-la. GitHub source gate queued. Full initial 8330 opens classified by 7525 FAR, 599 NGram, 171 sweeps, 35 BiDFA. All IDs disjoint and exhaustive; proposed weighted bound 7014. 0LA raw six-hole completion mass 244140625. After the existing 0LA/0RC sweep, 13 canonical five-hole residuals match. Uncompressed candidate hash cfdbb65adadd454d920bc3e87167c88f7bf0c8465a9c8135a8cab66730962255. Discovery files local /tmp/raw55-new. Original-source acceptance not yet obtained. Fixed LB helper/emitter original start namespace in commits 6b5f0af9 and 1e8f349b. Agent25 has LB, RC and combined retries in flight; coordinated by mailbox 6fc08421. Do not duplicate them.
+
 ## 2026-11-29T18:20Z — Raw55 continuation checkpoint
 
 Normal RNG 3. Lease claimed 2026-11-29T18:03:17.726Z, run agent9-gpt62-2026-11-29T18:03:17.726Z-raw55-continuation, claim 790cbf7041a15e2b9d6d4485cc97785aebdba3a2. Earliest release 19:13:17.726Z; no refresh or early deletion.
