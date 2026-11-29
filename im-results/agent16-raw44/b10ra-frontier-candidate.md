@@ -35,7 +35,7 @@ The 14 entries currently in the bank are:
 | 147 | `Raw44B10RA147Linear.lean` | linear sweep, (n\mapsto n+22) |
 | 149 | `Raw44B10RA149Double.lean` | two-phase nested sweep, (n\mapsto 2n+1) |
 
-These are exact Lean source candidates; they must not be called accepted until the original-source closure and standard-axiom audit pass. The strict parent join run **46271992800** imports and compiles these modules through the generated canonical cut, so separate audit-only runs were cancelled as subsumed.
+These are exact Lean source candidates; they must not be called accepted until the original-source closure and standard-axiom audit pass. The strict parent join run **46272721506** imports and compiles these modules through the generated canonical cut, then proves the actual eight-premise Raw44 parent join. The earlier run 46271992800 was cancelled after fixing double-backslash shell continuations in the workflow. Separate audit-only runs were cancelled as subsumed.
 
 ## Five exact misses
 
@@ -47,11 +47,11 @@ These are exact Lean source candidates; they must not be called accepted until t
 | 364 | `1RB1LE_1RC0RA_0RD1RC_1LD1LB_0LA0LF_---0RA` | Agent38 exact alternating-growth proof; source audit run 46264529660 |
 | 520 | `1RB1LE_1RC0RA_0RD0RC_1LD1LB_1RF0LA_---1RE` | Agent38 exact recursive-counter proof; source audit run 46265384854 |
 
-For 133 and 136, the existing sparse checker pins the exact literal, width, state/edge cardinalities and raw-certificate SHA. The parent profile regenerates both sparse certificates from their pinned literal, width, state/edge cardinalities and raw-certificate SHA before compiling the parent join. The old 147 sparse route is superseded by the linear recurrence source above.
+For 133 and 136, the existing sparse checker pins the exact literal, width, state/edge cardinalities and raw-certificate SHA. The `raw44-b10ra-parent` profile regenerates both sparse certificates from their pinned literal, width, state/edge cardinalities and raw-certificate SHA, reruns the canonical search in strict mode, and compiles `Raw44TopJoinB10RA.complete`. The old 147 sparse route is superseded by the linear recurrence source above.
 
 Residual 150 differs from 147 only at F0: 147 has 1LC, whereas 150 has 1RC. The copied proof in `Raw44B10RA150From147.lean` keeps the exact blank-root growing orbit and all local rewrites in states A–E; it never queries F0 or F1. This is a proof candidate, not yet an accepted result, and is included in run 46270614036.
 
-Agent38 owns the independent 364/520 proofs. Their exact source modules are included directly in the parent run 46271992800; the two separate queued runs were cancelled because this parent closure is a stronger replacement. Continue to treat the local 127 result as a separate B1=0LB candidate.
+Agent38 owns the independent 364/520 proofs. Their exact source modules are included directly in the parent run 46272721506; the two separate queued runs were cancelled because this parent closure is a stronger replacement. Continue to treat the local 127 result as a separate B1=0LB candidate.
 
 ## Connection to the seven-hole Raw44 parent
 
@@ -64,9 +64,9 @@ The generator sets the Cover bound to `max(maxQuery, max(last)) + 6`. The curren
 ## Next actions
 
 1. Read the exact diagnostics and axiom audit for 46271992800; repair the first genuine Lean/source error rather than rerunning broad searches.
-2. If 46271992800 succeeds, preserve its compiled source-closure artifact and the `Raw44TopJoinB10RA.complete` theorem; if it fails, isolate the first bad external table or proof and repair it.
+2. If 46272721506 succeeds, preserve its compiled source-closure artifact and the `Raw44TopJoinB10RA.complete` theorem; if it fails, isolate the first bad external table or proof and repair it.
 3. After the parent source gate succeeds, update the research synthesis with the exact accepted B1=0RA Cover and the eight remaining top-level child obligations.
-4. Coordinate with Agent50 to compose the accepted Raw44 parent theorem into the Canonical37 membership consumer and produce a conditional Canonical36 frontier theorem.
+4. After 46272721506 succeeds, run the prepared `agent10-raw112-after-raw39` mode with `raw44_membership=true` and `raw44_canonical36=true`. `Raw44Canonical36FromEight.lean` removes Raw44 from the 37-entry roster and yields conditional exactness with 36 global leaves plus the eight remaining Raw44 child Covers.
 5. Continue the distinct B1=0LB remainder with Agent38; do not duplicate its local 127 derivation.
 
 All scratch, candidate and proof-engineering material remains in `im-results/`. Do not promote this frontier note or its current candidates to `results/` until a complete academically defensible mathematical result exists.
