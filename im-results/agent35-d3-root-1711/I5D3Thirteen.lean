@@ -40,8 +40,8 @@ theorem t13_eq_three_u13_add_one : t13 = 3*u13+1 := by
   omega
 
 theorem u13_mod27 : u13 % 27 = 25 := by
-  rw [← t13_eq_three_u13_add_one] at raw13_data
-  have h := raw13_data.2
+  have hraw : t13 % 81 = 76 := raw13_data.2
+  rw [t13_eq_three_u13_add_one] at hraw
   omega
 
 /-- Three exact E returns from the q=7 exceptional section produce this
@@ -125,8 +125,18 @@ private theorem reg13_obs :
   exact BB6.Agent35I5Continuation.regular_source
     1897 BB6.Agent35I5Twelve.s12 e13 hc raw13_data.1
 
+noncomputable def sourceElapsedTwelve : Nat :=
+  Classical.choose BB6.Agent35I5Twelve.root_twelve_source
+
+theorem sourceElapsedTwelve_spec :
+    BB6.Agent35I5Eleven.sourceElapsedEleven ≤ sourceElapsedTwelve ∧
+      ObsEq
+        (run sourceElapsedTwelve (sourceUnary 5))
+        (DRegularSource.sourceSection BB6.Agent35I5Twelve.s12) :=
+  Classical.choose_spec BB6.Agent35I5Twelve.root_twelve_source
+
 def sourceElapsedThirteen : Nat :=
-  BB6.Agent35I5Twelve.sourceElapsedEleven + regCost13 +
+  sourceElapsedTwelve + regCost13 +
     BB6.Agent35I5E7Escape.totalTime u13 7 +
     BB6.Agent35APacketGeneral.duration k13 4 2
 
@@ -135,29 +145,21 @@ theorem root_thirteen_source :
     ObsEq
       (run sourceElapsedThirteen (sourceUnary 5))
       (DRegularSource.sourceSection s13) := by
-  have h12 := BB6.Agent35I5Twelve.root_twelve_source
-  obtain ⟨elapsed,hbound,hRoot⟩ := h12
-  have hR := source_chain elapsed regCost13
+  have h12 := sourceElapsedTwelve_spec.2
+  have hR := source_chain sourceElapsedTwelve regCost13
     (sourceUnary 5)
     (DRegularSource.sourceSection BB6.Agent35I5Twelve.s12)
     (DRegularSource.sourceSection e13)
-    hRoot reg13_obs
+    h12 reg13_obs
   have hFull := source_chain
-    (elapsed+regCost13)
+    (sourceElapsedTwelve+regCost13)
     (BB6.Agent35I5E7Escape.totalTime u13 7 +
       BB6.Agent35APacketGeneral.duration k13 4 2)
     (sourceUnary 5)
     (DRegularSource.sourceSection e13)
     (DRegularSource.sourceSection s13)
     hR exceptional13_source
-  have hElapsed :
-      sourceElapsedThirteen =
-        elapsed+regCost13+
-          (BB6.Agent35I5E7Escape.totalTime u13 7 +
-            BB6.Agent35APacketGeneral.duration k13 4 2) := by
-    simp [sourceElapsedThirteen]
-    omega
-  simpa [hElapsed] using hFull
+  simpa [sourceElapsedThirteen,Nat.add_assoc] using hFull
 
 /-- The authentic parsed blank D3 execution remains unfrozen through the
     new q=7 EEE/A re-entry. -/
