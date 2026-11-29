@@ -136,6 +136,18 @@ jobs:
             test -s /tmp/a29-d110-dual/raw36-d110-e0le-and-1lb-accepted.json
             cat /tmp/a29-d110-dual/raw36-d110-e0le-and-1lb-accepted.json
           fi
+      - name: Source-check five-live Raw36 parent interface after complete D110 Cover
+        if: ${{ inputs.include_zeroRF && inputs.include_zeroLF }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m py_compile im-results/agent29-raw36/compose_parent_after_d110.py
+          python -u im-results/agent29-raw36/compose_parent_after_d110.py \
+            --d110-work /tmp/a29-d110-dual \
+            --inputs /tmp/a29-d110-parent-archives \
+            --work /tmp/a29-d110-parent \
+            --d101-run 46154682785
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -165,5 +177,13 @@ jobs:
             /tmp/a29-d110-dual/Raw36D110Live0AfterE0LE1LB0LF0RF1RF1LA1LE1LF.lean
             /tmp/a29-d110-dual/direct10-source-build.log
             /tmp/a29-d110-dual-source.log
+            /tmp/a29-d110-parent/raw36-parent-live5-after-d110.json
+            /tmp/a29-d110-parent/raw36-parent-live5-after-d110.log
+            /tmp/a29-d110-parent/Raw36ParentLive5AfterD110.lean
+            /tmp/a29-d110-parent/Raw36ParentLive5AfterD110.olean
+            /tmp/a29-d110-parent/Raw36ParentLive6D101.lean
+            /tmp/a29-d110-parent/Raw36ParentLive6D101.olean
+            /tmp/a29-d110-parent/raw36-live6-after-d101.json
+            /tmp/a29-d110-parent/d101-live6-source.log
           if-no-files-found: warn
           retention-days: 60
