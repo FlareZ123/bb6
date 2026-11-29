@@ -18,4 +18,41 @@ Use the pinned Lean 4.36.0-rc2 archive. From this directory, with its library di
 
 Input is one underscore-separated partial machine per line; bank codes have orientation digit followed by 2d base-36 destinations. A normal CaDiCaL IPASIR library can also be linked directly. Compile generated modules separately with the accepted Raw54FARSparse dependency closure on LEAN_PATH.
 
-The literal sample.tsv contains three previously unresolved E1=0LB partial tables, each with a five-state DFA of orientation 1. Local Lean generated Raw54NextCegisTest0000.covered successfully, with precisely propext, Classical.choice, Quot.sound. The source generator was invoked as `python3 emit_far.py sample.tsv gen 6 Raw54NextCegisTest`. The resulting source SHA-256 is 5a54ba4262845dbf57021215fd2b86191e714af368e375ae06dd1d2d97ea5067. These three cylinders are distinct and each has 25 normalized completions. Full roster closure remains open. 
+The literal sample.tsv contains three previously unresolved E1=0LB partial tables, each with a five-state DFA of orientation 1. Local Lean generated Raw54NextCegisTest0000.covered successfully, with precisely propext, Classical.choice, Quot.sound. The source generator was invoked as `python3 emit_far.py sample.tsv gen 6 Raw54NextCegisTest`. The resulting source SHA-256 is 5a54ba4262845dbf57021215fd2b86191e714af368e375ae06dd1d2d97ea5067. These three cylinders are distinct and each has 25 normalized completions. Full roster closure remains open.
+
+
+## E1=0LB source-checked integration path
+
+The 0LB child is one of the twelve explicit residual premises in
+`Raw54RootEightCut.rootRemaining12` (move `⟨false,false,1⟩`). Its exact
+partial parent is
+`1RB---_1RC---_0RD---_1LD0LE_---0LB_------`.
+
+The manual `zeroLB` mode in
+`.github/workflows/agent8-raw54-onerd-choice.yml` now:
+
+1. Re-runs `oneRD_pruned_far.cpp` against the original 169-DFA bank and
+   asserts the frozen 2,576-unique-residual census.
+2. Partitions that ordered roster into 12 hash-identified shards.
+3. Runs incremental FAR CEGIS to DFA dimension 8, with a 0.2-second
+   budget per dimension/orientation, preserving each shard's hits and misses.
+4. Merges only after checking that the shard inputs exactly partition the
+   census and that every hit/miss output is a disjoint, hash-verified partition.
+5. Recomputes each discovered envelope in `emit_far.py`, emits sparse Lean
+   witnesses, and checks the source closure and axiom profile.
+
+The residual ledger is parameterized by arbitrary `B`, because each FAR
+certificate proves nonhalting independently of the chosen weighted bound.
+If and only if all 2,576 residuals are covered, the workflow also invokes the
+existing `Raw54ChoiceBranchGen` with the 0LB parent override and the exact
+first-hole tree. Its generated closed theorem is intended to be
+
+`BB6.Agent8Raw54.ChoiceBranches.Raw54ChoiceBranchClosed.cover` :
+
+`Cover (WeightedBound 39447) (rootChild ⟨false,false,1⟩)`.
+
+This is exactly the 0LB premise required by
+`Raw54RootEightCut.root_cover_of_eight_and_remaining12`; it is not a claim
+that the complete Raw54 root is closed. If any residual remains, only the
+partial FAR bank is compiled and preserved. **No 0LB acceptance is claimed
+until the workflow artifact and Lean audit log confirm the relevant theorem.**
