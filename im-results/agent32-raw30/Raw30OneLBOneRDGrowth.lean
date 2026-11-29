@@ -59,7 +59,7 @@ theorem forward (n : Nat) :
   unfold family
   change run0 table (6+6*(2*n+1)) ⟨0,[],false::false::P (2*n+2)⟩ =
     some ⟨0,false::([true,true]++P (2*n+1)),[false,false]⟩
-  rw [rep_snoc] at J
+  rw [List.append_assoc,rep_snoc] at J
   exact J
 
 theorem turn (L : List Bool) :
@@ -72,7 +72,7 @@ theorem backward (n : Nat) :
   have H := sweepL table 5 [] [false] [true,true] [true,true] 8
     (by intro L R; rfl) (2*n+3) [] [true,true]
   simp only [List.nil_append,List.append_nil] at H
-  rw [rep_snoc] at H
+  rw [List.append_assoc,rep_snoc] at H
   exact H
 
 theorem exit (R : List Bool) :
@@ -85,7 +85,7 @@ theorem growth (n : Nat) :
   have K := join0 J (exit (P (2*n+4)))
   unfold family
   rw [show 2*(n+1)+2=2*n+4 by omega]
-  simpa only [show 6+6*(2*n+1)+11+8*(2*n+3)+1=28*n+48 by omega] using K
+  simpa only [family,show 6+6*(2*n+1)+11+8*(2*n+3)+1=28*n+48 by omega] using K
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   never_of_growth table family 20 (fun n => 28*n+48) entry
@@ -126,13 +126,13 @@ theorem prep (v : Bool) (R : List Bool) :
       some ⟨4,[true,false,true,true],R⟩ := by cases v <;> rfl
 
 theorem rightDrain (v : Bool) (k : Nat) (L : List Bool) :
-    run0 (table v) (3*k+3) ⟨4,true::L,O k⟩ =
-      some ⟨4,Z (k+2)++L,[]⟩ := by
-  have H := sweepR (table v) 4 [true] [] [true] [false] 3
+    run0 (table v) (3*k+3) ⟨4,true::false::L,O k⟩ =
+      some ⟨4,Z (k+3)++L,[]⟩ := by
+  have H := sweepR (table v) 4 [true,false] [] [true] [false] 3
     (by intro L R; cases v <;> rfl) k L []
   simp only [List.nil_append,List.append_nil] at H
   have term (X : List Bool) :
-      run0 (table v) 3 ⟨4,true::X,[]⟩ = some ⟨4,false::false::X,[]⟩ := by
+      run0 (table v) 3 ⟨4,true::false::X,[]⟩ = some ⟨4,false::false::false::X,[]⟩ := by
     cases v <;> rfl
   exact join0 H (term (Z k++L))
 
@@ -154,15 +154,16 @@ theorem exit (v : Bool) (R : List Bool) :
 
 theorem growth (v : Bool) (n : Nat) :
     run0 (table v) (cost v n) (family v n) = some (family v (n+1)) := by
-  have H := rightDrain v (4*n+3) [false,true,true]
-  rw [z_shift,show 4*n+3+2+1=2*(2*n+3) by omega] at H
+  have H := rightDrain v (4*n+3) [true,true]
+  rw [show 4*n+3+3=2*(2*n+3) by omega] at H
   have J := join0 (prep v (O (4*n+3))) H
   have K := leftDrain v (2*n+3) [true,true] []
   simp only [List.append_nil] at K
   have A := join0 J K
   have B := join0 A (prep2 v (O (2*(2*n+3))))
-  have C := rightDrain v (2*(2*n+3)) [false,true]
-  rw [show 2*(2*n+3)+2=2*(2*n+4) by omega] at C
+  have C := rightDrain v (2*(2*n+3)) [true]
+  rw [show 2*(2*n+3)+3=2*(2*n+4)+1 by omega] at C
+  rw [← z_shift] at C
   have D := join0 B C
   have E := leftDrain v (2*n+4) [false,true] []
   simp only [List.append_nil] at E
