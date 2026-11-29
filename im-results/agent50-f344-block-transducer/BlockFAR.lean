@@ -88,7 +88,7 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
   constructor
   · intro i
     simp only [applyMove, ht, Bool.false_eq_true, ite_false]
-    have hc : c.h + (-1) - (i : Int) - 1 = c.h - (↑(i+1) : Int) - 1 := by omega
+    have hc : c.h - 1 - (i : Int) - 1 = c.h - (↑(i+1) : Int) - 1 := by omega
     rw [hc, if_neg (by omega), atCell_tail]
     exact hl (i+1)
   · intro i
@@ -108,7 +108,7 @@ theorem rep_left {Q A : Nat} {blank : Fin A} {c : Config Q A}
         have hc : c.h - 1 + (↑(i+1+1) : Int) = c.h + (↑(i+1) : Int) := by omega
         rw [hc, if_neg (by omega)]
         have h' := hr (i+1)
-        simpa only [atCell_tail] using h'
+        simpa [atCell, atCell_tail] using h'
 
 structure Certificate {Q A : Nat} (D : Type) (p : PartialMachine Q A)
     (blank : Fin A) (startQ : Fin Q) where
