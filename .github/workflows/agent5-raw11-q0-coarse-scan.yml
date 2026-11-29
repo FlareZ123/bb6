@@ -1335,6 +1335,7 @@ jobs:
           cp /tmp/coarse-split-tools/Agent5CoarseRowPartition.lean /tmp/coarse-overlay/
           cp -a /tmp/coarse-overlay/. /tmp/coarse-generated/
       - name: Copy and validate tracked q0-148 aggregate root
+        if: inputs.parent_id == '148'
         env:
           AGGREGATE_ROOT_REVISION: ${{ github.sha }}
           SPLIT_ROOTS: ${{ inputs.split_roots }}
@@ -1421,6 +1422,7 @@ jobs:
           if [ -f /tmp/prior-recovery/manifest.json ]; then PARTS+=(/tmp/prior-recovery); fi
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-union "${PARTS[@]}"
       - name: Compile the tracked aggregate root for all remaining q0-148 roots
+        if: inputs.parent_id == '148'
         env:
           COMPILE_TIMEOUT: ${{ inputs.compile_timeout }}
         run: |
@@ -1497,7 +1499,7 @@ jobs:
           prior = None
           if (prior_dir / 'manifest.json').is_file():
               prior = {'run_id': os.environ['PRIOR_RECOVERY_RUN'], 'artifact_name': os.environ['PRIOR_RECOVERY_ARTIFACT'], 'manifest_sha256': sha(prior_dir / 'manifest.json')}
-          aggregate_source = pathlib.Path('/tmp/coarse-generated/Agent5Q0Coarse148SubAggregate.lean')
+          aggregate_source = pathlib.Path('/tmp/coarse-generated/Agent5Q0Coarse148SubAggregate.lean') if parent == 148 else None
           for directory in parts:
               entry = {'artifact_directory': directory.name, 'manifest_sha256': sha(directory / 'manifest.json')}
               status_path = directory / 'recovery-status.json'
@@ -1516,8 +1518,8 @@ jobs:
               'generation_run': os.environ['GENERATION_RUN'],
               'recovery_runs': json.loads(os.environ['RECOVERY_RUNS']),
               'prior_recovery': prior,
-              'aggregate_root_source_sha256': sha(aggregate_source),
-              'aggregate_root_revision': os.environ['AGGREGATE_ROOT_REVISION'],
+              'aggregate_root_source_sha256': sha(aggregate_source) if aggregate_source else None,
+              'aggregate_root_revision': os.environ['AGGREGATE_ROOT_REVISION'] if aggregate_source else None,
               'proof_source_revision': core_revision,
               'core_manifest_sha256': sha(pathlib.Path('/tmp/coarse-core/manifest.json')),
               'candidate_summary_sha256': sha(pathlib.Path('/tmp/coarse-candidate/summary.json')),
@@ -1529,28 +1531,43 @@ jobs:
           }
           pathlib.Path('/tmp/recovery-inputs.json').write_text(json.dumps(data, indent=2) + '\n')
           PY
-      - name: Enforce exact root coverage before final parent join
+      - name: Enforce exact 64-shard root coverage before final parent join
         env:
+          ID: ${{ inputs.parent_id }}
           SPLIT_ROOTS: ${{ inputs.split_roots }}
         run: |
           set -euo pipefail
           python - <<'PY'
           import json, os, pathlib
+          parent = int(os.environ['ID'])
+          generated = pathlib.Path('/tmp/coarse-generated')
           expected = json.loads(os.environ['SPLIT_ROOTS'])
           manifest = json.loads(pathlib.Path('/tmp/coarse-union/manifest.json').read_text())
           modules = {entry['module'] for entry in manifest['modules']}
-          missing = [root for root in expected if root not in modules]
-          aggregate = 'Agent5Q0Coarse148SubAggregate'
-          if aggregate not in modules:
-              missing.append(aggregate)
-          status_path = pathlib.Path('/tmp/coarse-union/aggregate-recovery-status.json')
-          status = json.loads(status_path.read_text()) if status_path.is_file() else {}
-          if status.get('forbidden_axiom_marker'):
-              raise SystemExit('aggregate root compile contains a forbidden axiom marker')
-          pathlib.Path('/tmp/missing-by-shard.json').write_text(json.dumps(missing, indent=2) + '\n')
-          if missing:
-              raise SystemExit(f'aggregate recovery does not yet cover every exact root module: {missing}')
-          print(f'all {len(expected)} exact root modules and the aggregate module are present in the dependency-closed manifest')
+          by_shard = {}
+          seen = set()
+          for shard in range(64):
+              roots = [line.strip() for line in (generated / f'shard-{shard}.txt').read_text().splitlines() if line.strip()]
+              if len(roots) != len(set(roots)) or seen.intersection(roots):
+                  raise SystemExit(f'duplicate root assignment at shard {shard}')
+              seen.update(roots)
+              missing = sorted(set(roots) - modules)
+              if missing:
+                  by_shard[str(shard)] = missing
+          if not set(expected).issubset(seen):
+              raise SystemExit('split roots are not all members of the frozen shard roster')
+          if parent == 148:
+              aggregate = 'Agent5Q0Coarse148SubAggregate'
+              if aggregate not in modules:
+                  by_shard['aggregate'] = [aggregate]
+              status_path = pathlib.Path('/tmp/coarse-union/aggregate-recovery-status.json')
+              status = json.loads(status_path.read_text()) if status_path.is_file() else {}
+              if status.get('forbidden_axiom_marker'):
+                  raise SystemExit('aggregate root compile contains a forbidden axiom marker')
+          pathlib.Path('/tmp/missing-by-shard.json').write_text(json.dumps(by_shard, indent=2) + '\n')
+          if by_shard:
+              raise SystemExit(f'final manifest does not contain every exact shard root: {by_shard}')
+          print(f'all {len(seen)} exact roots across 64 shards present in dependency-closed manifest')
           PY
       - uses: actions/upload-artifact@v4
         if: failure() || cancelled()
