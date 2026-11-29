@@ -82,20 +82,16 @@ theorem child0RE_weighted
     ∀ m, compatible (child ⟨false,true,4⟩) m → WeightedBound 7014 m := by
   intro m hm
   have hm' : compatible BB6.Agent1Raw46_0Re.parent m := by simpa [child0RE_eq] using hm
-  have hparent : BB6.Agent46CanonicalCut.weightedTNFBound 7014 BB6.Agent1Raw46_0Re.parent :=
-    BB6.Agent1Raw46_0Re.parent_refinement 7014 (by decide)
-      (fun e he => by intro m hm; exact (h0re e he).sound m hm)
-  exact hparent m hm'
+  exact BB6.Agent1Raw46_0Re.parent_refinement 7014 (by decide)
+    (fun e he m hm => (h0re e he).sound m hm) m hm'
 /-- Use the 1RA cut's exact frontier rather than assuming a whole-child Cover. -/
 theorem child1RA_weighted
     (h1ra : ∀ e ∈ BB6.Agent1Raw46_1Ra.frontier, Cover (WeightedBound 7014) e.2) :
     ∀ m, compatible (child ⟨true,true,0⟩) m → WeightedBound 7014 m := by
   intro m hm
   have hm' : compatible BB6.Agent1Raw46_1Ra.parent m := by simpa [child1RA_eq] using hm
-  have hparent : BB6.Agent46CanonicalCut.weightedTNFBound 7014 BB6.Agent1Raw46_1Ra.parent :=
-    BB6.Agent1Raw46_1Ra.parent_refinement 7014 (by decide)
-      (fun e he => by intro m hm; exact (h1ra e he).sound m hm)
-  exact hparent m hm'
+  exact BB6.Agent1Raw46_1Ra.parent_refinement 7014 (by decide)
+    (fun e he m hm => (h1ra e he).sound m hm) m hm'
 theorem weighted_of_six
     (h0re : ∀ e ∈ BB6.Agent1Raw46_0Re.frontier, Cover (WeightedBound 7014) e.2)
     (h1ra : ∀ e ∈ BB6.Agent1Raw46_1Ra.frontier, Cover (WeightedBound 7014) e.2)
