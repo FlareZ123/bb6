@@ -21,6 +21,7 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole
 open BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot
 open BB6.Agent19Raw40.FamilyFilter
 open BB6.Agent10Nov26 BB6.Agent19CanonicalPartial
+open BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot BB6.Agent31FourHoleRoster
 
 abbrev root9 : PartialMachine := BB6.Agent10Raw140.parent
 abbrev sub3 : PartialMachine := BB6.Agent10Raw140ThreeHole.parent
