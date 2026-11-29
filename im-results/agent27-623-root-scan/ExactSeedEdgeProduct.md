@@ -35,6 +35,34 @@ The 84 rank-greater-than-one windows match **exactly** the previously recorded c
 
 Crucially, rank-greater-than-one does not always imply ambiguity in the branch that the root actually takes: **21 of the 84** exceptions have a singleton active-branch projection; **63** still have multiple active-branch states. Across all 9,968 windows, 9,905 have singleton active-branch projection.
 
+The 21 rank-greater-than-one exceptions whose active branch is nevertheless unique are:
+
+| Source transition | Active branch | Exact active branch state ID |
+|---:|:---:|---:|
+| 55 | L | 7 |
+| 76 | R | 77 |
+| 80 | L | 82 |
+| 82 | L | 162 |
+| 90 | L | 137 |
+| 113 | L | 82 |
+| 117 | R | 218 |
+| 120 | L | 212 |
+| 133 | L | 57 |
+| 144 | L | 187 |
+| 161 | L | 132 |
+| 181 | L | 32 |
+| 208 | L | 7 |
+| 385 | L | 107 |
+| 425 | R | 218 |
+| 444 | L | 57 |
+| 563 | L | 87 |
+| 570 | R | 248 |
+| 761 | L | 137 |
+| 763 | L | 132 |
+| 1347 | L | 57 |
+
+The three rank-66 cases are source transitions 69 (L projection size 18), 93 (R projection size 36), and 236 (L projection size 18). These are the maximal universal-image failures in this trace; the authentic reset seed and exact final paired state are still identified in each case.
+
 ## What the product does and does not close
 
 The observed transition graph has these exact statistics:
