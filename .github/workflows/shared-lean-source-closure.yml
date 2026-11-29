@@ -1157,6 +1157,12 @@ jobs:
           for tag in OLF1RF OLF1RB; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate exact Raw55 0LF F0=0LF Cover
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent25-raw55/Raw55OLFExtraB.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          python im-results/agent9-raw55-re/generate_siblings.py OLF0LF
       - name: Generate exact Raw55 0LF seven-child Covers
         if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent25-raw55/Raw55OLFSubparents.lean' }}
         run: |
@@ -2301,6 +2307,11 @@ jobs:
             fi
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraA.lean" ]]; then
+            provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
+            provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraB.lean" ]]; then
             provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
