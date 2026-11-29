@@ -3151,6 +3151,41 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
+      # Reuse already source-accepted Raw55 closures; missing artifacts are
+      # non-fatal and the compile script falls back to rebuilding from source.
+      - name: Download accepted Raw55 sibling-progress closure
+        if: inputs.target == 'weighted-tnf-raw55-sibling-progress'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: raw55-sibling-progress-proof
+          run-id: '46283630999'
+          github-token: ${{ github.token }}
+          path: /tmp/raw55-base-artifact
+      - name: Download accepted Raw55 RF closure
+        if: inputs.target == 'weighted-tnf-raw55-sibling-progress'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: raw55-rf-complete-proof
+          run-id: '46190856366'
+          github-token: ${{ github.token }}
+          path: /tmp/raw55-rf-artifact
+      - name: Merge available Raw55 precompiled closures
+        if: inputs.target == 'weighted-tnf-raw55-sibling-progress'
+        run: |
+          set -euo pipefail
+          dirs=()
+          for root in /tmp/raw55-base-artifact /tmp/raw55-rf-artifact; do
+            manifest=$(find "$root" -name manifest.json -print -quit 2>/dev/null || true)
+            if [ -n "$manifest" ]; then dirs+=("$(dirname "$manifest")"); fi
+          done
+          if [ "${#dirs[@]}" -gt 0 ]; then
+            if ! python tools/merge_lean_closure_manifests.py /tmp/raw55-precompiled "${dirs[@]}"; then
+              rm -rf /tmp/raw55-precompiled
+              echo "Raw55 precompiled closures incompatible; source compile will rebuild."
+            fi
+          fi
       - name: Generate selected source dependencies
         env:
           TARGET: ${{ inputs.target }}
