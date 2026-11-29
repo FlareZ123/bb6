@@ -6,8 +6,12 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [n10, gap-two-three-step, low-scale, three-step-strip, weighted-strip, weighted-ultra, weighted-skew, weighted-tight-skew, weighted-tight-skew-n13, four-ray-cone, four-ray-full, eight-ray-full, exact-root-tree, four-ray-generic, raw106-source, raw79-source, raw67-source, raw61-source, raw63-source, kernel-root-run, terminal-gap-envelope]
+        options: [n10, gap-two-three-step, low-scale, three-step-strip, prefix-certificate, weighted-strip, weighted-ultra, weighted-skew, weighted-tight-skew, weighted-tight-skew-n13, four-ray-cone, four-ray-full, eight-ray-full, exact-root-tree, four-ray-generic, raw106-source, raw79-source, raw67-source, raw61-source, raw63-source, kernel-root-run, terminal-gap-envelope]
         default: n10
+      prefix_depth:
+        description: Ternary depth cutoff for prefix-certificate target
+        type: number
+        default: 512
 
 permissions:
   contents: read
@@ -16,7 +20,7 @@ jobs:
   n10-source-proof:
     if: '!endsWith(inputs.target, ''-source'')'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: ${{ inputs.target == 'prefix-certificate' && 90 || 30 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -97,7 +101,7 @@ jobs:
           fi
 
       - name: Compile all-scale gap-two elimination against original source
-        if: inputs.target == 'gap-two-three-step' || inputs.target == 'low-scale' || inputs.target == 'three-step-strip' || inputs.target == 'weighted-strip' || inputs.target == 'weighted-ultra' || inputs.target == 'weighted-skew' || (inputs.target == 'weighted-tight-skew' || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-cone' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')))
+        if: inputs.target == 'gap-two-three-step' || inputs.target == 'low-scale' || (inputs.target == 'three-step-strip' || inputs.target == 'prefix-certificate') || inputs.target == 'weighted-strip' || inputs.target == 'weighted-ultra' || inputs.target == 'weighted-skew' || (inputs.target == 'weighted-tight-skew' || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-cone' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')))
         working-directory: cryptids
         run: |
           set -euo pipefail
@@ -124,7 +128,7 @@ jobs:
           if grep -q 'sorryAx' gap-two-axioms.log; then exit 1; fi
 
       - name: Compile universal successor and low-scale exclusion
-        if: inputs.target == 'low-scale' || inputs.target == 'three-step-strip' || inputs.target == 'weighted-strip' || inputs.target == 'weighted-ultra' || inputs.target == 'weighted-skew' || (inputs.target == 'weighted-tight-skew' || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-cone' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')))
+        if: inputs.target == 'low-scale' || (inputs.target == 'three-step-strip' || inputs.target == 'prefix-certificate') || inputs.target == 'weighted-strip' || inputs.target == 'weighted-ultra' || inputs.target == 'weighted-skew' || (inputs.target == 'weighted-tight-skew' || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-cone' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')))
         working-directory: cryptids
         run: |
           set -euo pipefail
@@ -141,7 +145,7 @@ jobs:
           if grep -q 'sorryAx' low-scale-axioms.log; then exit 1; fi
 
       - name: Compile all-scale three-step terminal strip
-        if: inputs.target == 'three-step-strip' || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')
+        if: (inputs.target == 'three-step-strip' || inputs.target == 'prefix-certificate') || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')
         working-directory: cryptids
         run: |
           set -euo pipefail
@@ -158,6 +162,28 @@ jobs:
           compile Agent49TerminalRatio4Source agent49-parity623/TerminalRatio4Source
           compile ThreeStepStripArithmetic agent27-623-gap-two-three-step/ThreeStepStripArithmetic
           compile ThreeStepStripSource agent27-623-gap-two-three-step/ThreeStepStripSource
+          if [ "${{ inputs.target }}" = "prefix-certificate" ]; then
+            compile RootExclusion agent48-623-budget-composition/RootExclusion
+            compile Agent48RootPrefix agent48-623-root-prefix/Agent48RootPrefix
+            python3 ../im-results/agent48-623-root-prefix/generate.py --depth "${{ inputs.prefix_depth }}" Agent48GeneratedPrefix.lean
+            lake env lean -o .lake/build/lib/lean/Agent48GeneratedPrefix.olean Agent48GeneratedPrefix.lean 2>&1 | tee agent48-prefix-axioms.log
+            python3 - agent48-prefix-axioms.log "${{ inputs.prefix_depth }}" <<'PY'
+            import pathlib, re, sys
+            n = int(sys.argv[2])
+            name = f"BB6.Agent48Prefix{n}.target_halt_implies_n{n+1}_thin_strip"
+            text = pathlib.Path(sys.argv[1]).read_text()
+            match = re.search(r"^'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.M | re.S)
+            if not match:
+                raise SystemExit("missing final theorem axiom profile: " + name)
+            allowed = {"propext", "Classical.choice", "Quot.sound"}
+            actual = {x.strip() for x in match.group(1).split(",") if x.strip()}
+            if not actual <= allowed:
+                raise SystemExit("unexpected trust dependencies: " + repr(actual - allowed))
+            print("PASS:", name, sorted(actual))
+            PY
+            if grep -Eq 'sorryAx|native_decide|Lean\.ofReduce(Bool|Nat)' three-step-strip-axioms.log agent48-prefix-axioms.log; then exit 1; fi
+            exit 0
+          fi
           compile SquareGapTerminalBridge agent8-623-inverse/SquareGapTerminalBridge
           compile Agent8RootCancellationBudgetBridge agent8-623-inverse/RootCancellationBudgetBridge
           compile RootExclusion agent48-623-budget-composition/RootExclusion
@@ -173,6 +199,19 @@ jobs:
           fi
           if grep -q 'sorryAx' three-step-strip-axioms.log; then exit 1; fi
 
+
+      - name: Preserve generated prefix source and final trust audit
+        if: inputs.target == 'prefix-certificate'
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent48-623-prefix-${{ inputs.prefix_depth }}
+          path: |
+            cryptids/Agent48GeneratedPrefix.lean
+            cryptids/Agent48RootPrefix.lean
+            cryptids/agent48-prefix-axioms.log
+            cryptids/three-step-strip-axioms.log
+            cryptids/.lake/build/lib/lean/Agent48GeneratedPrefix.olean
+          if-no-files-found: error
 
       - name: Compile weighted-depth sharpened authentic terminal gate
         if: inputs.target == 'weighted-strip' || inputs.target == 'weighted-ultra' || inputs.target == 'weighted-skew' || (inputs.target == 'weighted-tight-skew' || inputs.target == 'weighted-tight-skew-n13' || (inputs.target == 'four-ray-cone' || (inputs.target == 'four-ray-full' || inputs.target == 'eight-ray-full' || inputs.target == 'exact-root-tree')))
