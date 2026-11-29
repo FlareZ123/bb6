@@ -216,6 +216,9 @@ jobs:
             --parent-table '1RB---_1RC---_0RD---_1LD1LE_1RC0LE_------' \
             --artifact-name raw56-le1RC-partial-source-accepted \
             --provenance-input im-results/agent1-raw56/le/prepare_le1rc_partial.py \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE22924.lean.gz.b64 \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE22928.lean.gz.b64 \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE22935.lean.gz.b64 \
             --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
             --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
             --provenance-input im-results/agent11-raw56-radix/emit_radix.py \
@@ -236,6 +239,9 @@ jobs:
             /tmp/raw56-le1rc/1RCgen/Raw56LE1RCPartialFrontier.lean 2>&1 | tee /tmp/raw56-le1rc-compile.log
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rc-compile.log \
             --require BB6.Agent11Raw56.LE22934.never \
+            --require BB6.Agent11Raw56.LE22924.never \
+            --require BB6.Agent11Raw56.LE22928.never \
+            --require BB6.Agent11Raw56.LE22935.never \
             --require BB6.Agent11Raw56.LE22923.never \
             --require BB6.Agent11Raw56.LE22936.never \
             --require BB6.Agent11Raw56.LE22926.never \
