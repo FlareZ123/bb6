@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic Raw54 E1=0LB first-hole census and FAR-CEGIS accounting."""
-import argparse, hashlib, json, math, shutil, subprocess
+import argparse, hashlib, json, math, shutil, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
@@ -72,7 +72,7 @@ def summarize(args):
         "unresolved_count": len(missing), "input_sha256": digest(inp),
         "hits_sha256": digest(out / "hits.tsv"), "unresolved_sha256": digest(out / "unresolved.txt"),
         "source_counts": dict(sorted(src.items())), "dimension_counts": dict(sorted(dims.items())),
-        "sat_models": models,
+        "sat_models": models, "max_dim": args.max_dim, "seconds_per_dim": args.seconds_per_dim,
     }
     (out / "summary.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps(result, sort_keys=True))
@@ -126,6 +126,10 @@ def merge(args):
         shard_reports.append(s)
     if indices != set(expected) or all_inputs != set(source):
         raise RuntimeError("shards do not exactly partition the frozen census")
+    configs = {(x["max_dim"], x["seconds_per_dim"]) for x in shard_reports}
+    if len(configs) != 1:
+        raise RuntimeError("CEGIS search configurations differ across shards")
+    max_dim, seconds_per_dim = next(iter(configs))
     hits = [all_hits[x] for x in source if x in all_hits]
     missing = [x for x in source if x not in all_hits]
     (out / "hits.tsv").write_text("".join(x + "\n" for x in hits))
@@ -140,6 +144,7 @@ def merge(args):
         "unresolved_count": len(missing), "census_sha256": manifest["open_sha256"],
         "hits_sha256": digest(out / "hits.tsv"), "unresolved_sha256": digest(out / "unresolved.txt"),
         "source_counts": dict(sorted(src.items())), "dimension_counts": dict(sorted(dims.items())),
+        "max_dim": max_dim, "seconds_per_dim": seconds_per_dim,
         "shards": shard_reports, "complete_residual_bank": not missing and len(hits) == len(source),
     }
     (out / "summary.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
@@ -196,6 +201,36 @@ open BB6Coverage BB6.Agent8Raw54.OneRDGraft BB6.Agent8Raw54.SortedKeys
                       "complete_residual_bank": summary["complete_residual_bank"]}, sort_keys=True))
 
 
+
+def branch(args):
+    dossier = Path(args.dossier).resolve()
+    sys.path.insert(0, str(dossier))
+    import Raw54ChoiceBranchGen as generator
+    from Raw54OneRDFARBankGen import codes
+
+    def load_zero_lb_cut(tree_path, path):
+        tree = json.loads(Path(tree_path).read_text())
+        parent = codes(TABLE)
+        for move in path:
+            if tree[0] != "split":
+                raise RuntimeError("requested path descends through a non-split leaf")
+            parent[tree[2]] = move
+            tree = tree[3][move]
+        return tree, parent
+
+    generator.load_cut = load_zero_lb_cut
+    out = Path(args.out).resolve()
+    generator.emit(Path(args.tree).resolve(), Path(args.bank).resolve(), [],
+                   out, args.max_nodes, args.greedy_dim)
+    closed = out / "Raw54ChoiceBranchClosed.lean"
+    source = closed.read_text()
+    source = source.replace("Raw54ResidualLedger", "Raw54ZeroLBResidualBank")
+    source = source.replace("ResidualLedger", "ZeroLBResidualBank")
+    closed.write_text(source)
+    print(json.dumps({"root_module": "Raw54ChoiceBranch", "closed_module": str(closed),
+                      "parent_table": TABLE}, sort_keys=True))
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -203,13 +238,19 @@ def main():
     p.add_argument("--dossier", required=True); p.add_argument("--work", required=True); p.set_defaults(fn=prepare)
     p = sub.add_parser("summarize")
     p.add_argument("--shard", required=True); p.add_argument("--hits", required=True)
-    p.add_argument("--out", required=True); p.add_argument("--shard-index", type=int, required=True); p.set_defaults(fn=summarize)
+    p.add_argument("--out", required=True); p.add_argument("--shard-index", type=int, required=True)
+    p.add_argument("--max-dim", type=int, required=True); p.add_argument("--seconds-per-dim", type=float, required=True); p.set_defaults(fn=summarize)
     p = sub.add_parser("merge")
     p.add_argument("--census", required=True); p.add_argument("--shards", required=True)
     p.add_argument("--out", required=True); p.set_defaults(fn=merge)
     p = sub.add_parser("aggregate")
     p.add_argument("--census", required=True); p.add_argument("--summary", required=True)
     p.add_argument("--generated", required=True); p.add_argument("--output", required=True); p.set_defaults(fn=aggregate)
+    p = sub.add_parser("branch")
+    p.add_argument("--tree", required=True); p.add_argument("--bank", required=True)
+    p.add_argument("--dossier", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--max-nodes", type=int, default=2500); p.add_argument("--greedy-dim", type=int, default=7)
+    p.set_defaults(fn=branch)
     args = parser.parse_args()
     args.fn(args)
 
