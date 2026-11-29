@@ -27,8 +27,8 @@ def main():
     specifications = [
         (int(runs["0LB"]), "raw54-zerolb-choice-closed", "Raw54LBChoiceRootClosed",
          "lb-assemble", "BB6.Agent8Raw54.LBChoiceRootClosed.cover", 2000000),
-        (int(runs["1RB"]), "raw54-onerb-choice-closed", "Raw54RBChoiceBranch_Closed",
-         "rb-root", "BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_Closed.cover", 100000),
+        (int(runs["1RB"]), "raw54-onerb-choice-closed", "Raw54RBChoiceBranchClosed",
+         "rb-root", "BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranchClosed.cover", 100000),
     ]
 
     def receipts():
