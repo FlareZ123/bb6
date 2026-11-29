@@ -90,3 +90,14 @@ Reproduce hard proofs by extracting hard-core.tar.xz into a scratch directory al
 
 
 - Additional Pump846 source identity check (2026-11-29T09:34:02.551Z): the production `def cert : Cert :=` block is **byte-for-byte identical** to the diagnostic certificate after applying the same two `[true,false,false]` suffixes (both normalized blocks are 3,568 characters). Thus the diagnostic's patched `check = true` applies to the exact production certificate, not merely to a different trace. The full ZeroLE failure must be diagnosed from its own `check.log`; it may be another hard leaf or a later build issue.
+
+
+## 2026-11-29T09:43:04.758Z — FourRefine accepted; ZeroLE syntax failure fixed
+
+- Run [46246840793](https://github.com/FlareZ123/bb6/actions/runs/46246840793) completed **successfully**. Artifact [15304876669](https://github.com/FlareZ123/bb6/actions/runs/46246840793/artifacts/15304876669), 249,293 bytes, SHA-256 `7fc687c060b53ed63200a113cb310faf41b185888bebbf68f1676d5d62071ad4`, contains `Raw30ZeroLBFourRefine.olean`. Its `assemble.log` prints:
+  - `frontier_exact_four`, `frontier_count_four`, `frontier_mass_four` compiled;
+  - `refinement_four` and `refinement_literal_four` both depend only on `[propext, Classical.choice, Quot.sound]`.
+  Thus the exact residual frontier 0LA/1LA/0LE/1LE and mass 1,464,843,750 = 6×25^6 = 24%×25^7 are formally accepted.
+- Retrieved the ZeroLE failure log for [46246797648](https://github.com/FlareZ123/bb6/actions/runs/46246797648): the sole reported Lean error was `Raw30Pump846.lean:27:0: error: unterminated comment`. The production repair comment lacked its closing `-/`; fixed in commit `2ceadd343ac2ccb567a1b56cd5abcece3f27981f`. Full compact ZeroLE rerun [46248697583](https://github.com/FlareZ123/bb6/actions/runs/46248697583) is queued. The Pump846 certificate itself is already trace-checked; wait for this whole-child Cover before counting ZeroLE accepted.
+- Cancelled redundant corrected-gate assembly run 46248551004 after confirming the preceding FourRefine run had actually succeeded; no work lost.
+- Current active child runs: OneLE 46245358640; ZeroLA 46246464142; OneLA 46246980337. First OneRE shard-0 test 46247954021 is in progress. Corrected ZeroLE rerun 46248697583 is queued.
