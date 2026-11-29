@@ -25,7 +25,7 @@ theorem ee_to_a (v h : Nat) :
   have ha : 64*(3*v)+33 = 3*k v+3 := by
     dsimp [k]
     omega
-  simpa only [preCost,ha] using (two_return_packet (3*v) h)
+  simpa only [BB6.Agent35I5Continuation.ys,preCost,ha] using (two_return_packet (3*v) h)
 
 /-- Initial q = 3u+3: A-terminal p=3(2u+1), pure-unary destination. -/
 def costZero (v u : Nat) : Nat :=
