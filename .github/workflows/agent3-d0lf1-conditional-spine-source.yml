@@ -12,6 +12,11 @@ on:
         type: string
         required: false
         default: '46191524626'
+      terminal_mode:
+        description: 'F067 terminal certificate representation; match producer when aggregating'
+        type: choice
+        options: [direct, split]
+        default: direct
       f067_run_id:
         description: 'Successful full-source F067 weighted-cover audit run'
         type: string
@@ -166,10 +171,14 @@ jobs:
           if missing: raise SystemExit('missing shared modules: '+str(sorted(missing)))
           print('Verified source-accepted shared closure:',len(names),'modules')
           PY
-      - name: Split startup and terminal proof chains into kernel-sized modules
+      - name: Prepare startup joins and selected terminal certificate
         run: |
           python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
-          python3 im-results/agent3-raw139-e1-zeroRD/split-f067-terminal.py
+          if [[ "${{ inputs.terminal_mode }}" == "direct" ]]; then
+            cp im-results/agent3-raw139-e1-zeroRD/F067RayTerminalDirect.source im-results/agent3-raw139-e1-zeroRD/F067RayTerminalTrace.lean
+          else
+            python3 im-results/agent3-raw139-e1-zeroRD/split-f067-terminal.py
+          fi
       - name: Compile complete F067 weighted-cover source closure
         run: |
           set -euo pipefail
@@ -261,10 +270,14 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Hydrate checksum-pinned original coverage source
         run: python3 im-results/agent13-coverage/unpack.py
-      - name: Regenerate split F067 startup and terminal modules used by the source closure
+      - name: Regenerate exact startup and selected terminal certificate
         run: |
           python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
-          python3 im-results/agent3-raw139-e1-zeroRD/split-f067-terminal.py
+          if [[ "${{ inputs.terminal_mode }}" == "direct" ]]; then
+            cp im-results/agent3-raw139-e1-zeroRD/F067RayTerminalDirect.source im-results/agent3-raw139-e1-zeroRD/F067RayTerminalTrace.lean
+          else
+            python3 im-results/agent3-raw139-e1-zeroRD/split-f067-terminal.py
+          fi
       - name: Reconstruct the exact 16-shard generated source modules
         run: |
           set -euo pipefail
