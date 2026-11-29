@@ -228,7 +228,10 @@ theorem no_second_digit_wide_band_parent
     have hpow : u^(2*r)=u^(2*r-1)*u := by
       rw [show 2*r=(2*r-1)+1 by omega,Nat.pow_succ]
       ring
-    have hmul := Nat.mul_le_mul_left (u^(2*r-1)) hu2
+    have hmul :2*u^(2*r-1)≤u^(2*r-1)*u := by
+      calc
+        2*u^(2*r-1)=u^(2*r-1)*2 := by ring
+        _ ≤u^(2*r-1)*u := Nat.mul_le_mul_left (u^(2*r-1)) hu2
     rw [hpow]
     exact lt_of_lt_of_le hSlt hmul
   have hUform : u^(2*r)=16*U := by
