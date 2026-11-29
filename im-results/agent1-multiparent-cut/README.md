@@ -25,3 +25,8 @@ Use raw26 and /tmp/a1-raw26 for the second parent. The generated summary.json re
 ## Evidence boundary
 
 A successful source check establishes a conditional parent refinement at any target T >= 1000, with every remaining exact residual cylinder still explicit. Any child_coverNN theorem is unconditional for that exact first-level child at weighted bound 1000. A parent refinement, zero residual mass, or a locally checked child does not by itself remove Raw15 or Raw26 from Canonical38: exact membership and the integrated roster theorem are separate gates. No BB(6) upper bound or exact value is claimed by this pilot.
+
+
+## Current source-accepted result
+
+See [REPORT.md](REPORT.md) for the exact source-checked first-level child Covers. Raw15 has seven complete child Covers among 16 quotient branches; Raw26 has eight among 20. Both parent refinement theorems retain explicit residual frontiers and are conditional, not complete parent Covers. Formal Canonical38 membership remains a separate pending gate.
