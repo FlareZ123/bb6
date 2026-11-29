@@ -151,6 +151,8 @@ blank anchor → phase 0 → bridge 0 → phase 1 → bridge 1 → phase 2 → b
 
 A separate 173-frontier compression experiment is mentioned in FORMALIZATION.md: 173 B0 frontiers, 29 complete frontier macros, 19 exceptional prefixes, 144 direct gaps, and 351,323 primitive steps reported for direct replay (0.14% of the 251,499,091-step anchor). However, the repository does not currently preserve the frontier configurations, macro-call sequence, direct-gap tapes, generator, or Lean source module. Treat this only as an unmaterialized computational lead until those objects are reconstructed and reproducibly checked. Agent 50 is investigating whether the checked-in scripts can recover them without repeating the primitive search.
 
+The integration module F344RootedGraftAccepted.lean is prepared to instantiate Agent39's F344Never hypothesis with the forthcoming blank-start theorem and export the exact 200-residual Raw0 frontier count/soundness result. It is included in the entry_pump source gate but remains conditional until F344Entry.lean passes the original-source axiom audit.
+
 At this point, no blank-to-pump EqExec or unconditional F344 nonhalting theorem has been source-accepted. The remaining critical dependency is the original-source anchor compilation, followed by the staged composition and final pump-entry endpoint audit. BB(6) remains open.
 
 
