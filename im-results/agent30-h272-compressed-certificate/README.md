@@ -1,0 +1,14 @@
+# H272: independently checked compressed final stretch
+
+**Status:** concrete endpoint-to-endpoint reachability, not blank-to-halt. Uses Agent33's arithmetic map and affine word checker. No new global Cover or machine decision.
+
+The pinned upstream [final_stretch_J.sh](https://github.com/Yeyito777/bbchallenge-discoveries/blob/3b96086164e96262122e230006869938cc01b294/bb6-holdout/bb6-orbit/certs/final_stretch_J.sh) proposes merged reset state (22,2166395068749415480946728222). The exact Lean theorem `H272FinalStretch.checkedPath` proves `Rch (22,2166395068749415480946728222) (1083197534374707740536733690,1083197534374707740536733693)`. This is the actual published final stretch, not an invented test point. Its proof does not assume the upstream orbit result. Its start still needs to be reached from (6,1).
+
+The new `H272DRun.lean` proves the closed form for a run of k D letters:
+a_k=(a+6)2^k−6, b_k=b−(a+6)(2^k−1)+3k. For a≥6, the D guard at k−1 implies every earlier guard because a increases and b decreases. Thus a whole D-run over an affine interval can be validated at two endpoints without expanding the D letters. `H272FlatRLE.lean` composes RLE words and repeated reset cycles, checking all repetitions symbolically. The generator is untrusted.
+
+Locally generated 1,791 blocks, 40,223,566 macro applications (generator accounting only; the theorem asserts existence, not exact count). Nine proof files (200 blocks per file, final partial file) and final composition compiled with Lean 4.36.0-rc2, `decide +kernel`, no native_decide. Printed axiom profile for all checkedPath declarations and RLE soundness: propext, Classical.choice, Quot.sound. Nine files took 38.77s combined, final composition 0.29s; max observed RSS 896,480 KB. Pilot of first 20 blocks: expanded checker 4.92s, RLE 0.85s. Local pinned dependency source hashes: H272RankBound.lean ba71724d6e63ca30445bfa9d67c80d462f68b3ee; H272Affine.lean a0cfe3688fb2d923ea73c87a06a400885d46c123. No full upstream Rocq rerun.
+
+Reproduce: copy those two Agent33 files and the Lean sources here to one directory, set LEAN_PATH=., compile H272RankBound, H272Affine, H272DRun, H272FlatRLE, H272FinalStretch0..8, H272FinalStretch in that order. `node generate.mjs` regenerates the terminal certificate sources; alternatively specify start-a start-b end-a end-b prefix output-directory. The generator's discovery heuristics and rank clipping are not part of the proof. The committed generated files are compared with locally checked blobs before acceptance.
+
+**Next decision edge:** use the same checker to certify a genuinely linked ordinary stretch from the initial orbit, then optimize region reuse and source-boundary intake. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
