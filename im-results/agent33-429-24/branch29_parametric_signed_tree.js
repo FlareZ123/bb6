@@ -179,15 +179,16 @@ function analyzeResidue(r, fuel = 32) {
         continue;
       }
 
+      safeFamiliesChecked++;
+      if (!safeFamily(g))
+        throw new Error(`Safe invariant failed for r=${r}, path=${path}`);
+
       const cs = children(g);
       if (cs.length === 0) {
         open++;
         continue;
       }
       for (const child of cs) {
-        safeFamiliesChecked++;
-        if (!safeFamily(child.family))
-          throw new Error(`Safe invariant failed for r=${r}, path=${path + child.label}`);
         visit(child.family, depth + 1, path + child.label,
           nextOffset, nextStep, remaining - 1);
       }
