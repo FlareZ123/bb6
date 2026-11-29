@@ -10,6 +10,7 @@ This is an intermediate formalization of the constant even F-run obstruction dev
 - **ConstantRunSame.lean**: rules out an infinite run with fixed pair kind when m is 2 mod 4.
 - **ConstantRunSwitch.lean**: handles m = 0, the alternating E/S case for m at least 4 divisible
   by four, and combines the cases into no_constant_run_length.
+- **PeriodTwoModThree.lean**: generic affine mod-three impossibility lemma.
 - **ConstantRunObstruction.lean**: import entry point.
 
 ## Main theorem
@@ -59,6 +60,7 @@ From the repository root, with Lean 4.36.0-rc2 installed:
     lean -o "$p/ConstantRunBase.olean" "$p/ConstantRunBase.lean"
     lean -o "$p/ConstantRunSame.olean" "$p/ConstantRunSame.lean"
     lean -o "$p/ConstantRunSwitch.olean" "$p/ConstantRunSwitch.lean"
+    lean -o "$p/PeriodTwoModThree.olean" "$p/PeriodTwoModThree.lean"
     lean "$p/ConstantRunObstruction.lean"
 
 
