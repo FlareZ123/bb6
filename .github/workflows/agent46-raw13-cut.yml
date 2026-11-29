@@ -475,6 +475,69 @@ jobs:
           printf 'target=%s\nparent=%s\nbranches=%s\nsource=%s\n' "$TARGET" "$PARENT" "$BRANCHES" "$(git rev-parse HEAD)" > /tmp/a46-raw13/proof-targets.txt
           lean --version >> /tmp/a46-raw13/proof-targets.txt
           cp /tmp/a46-raw13.log /tmp/a46-raw13/proof-audit.log
+      - name: Audit exact multiParentCut root axiom dependencies
+        if: inputs.target == 'multiParentCut'
+        env:
+          PARENT: ${{ inputs.parent }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee /tmp/a46-raw13/proof-axioms.txt
+          import os, pathlib, re
+          parent = os.environ["PARENT"]
+          prefix = parent.title()
+          root_path = pathlib.Path(
+              f"im-results/agent1-multiparent-cut/run-{parent}/generated/{prefix}.lean"
+          )
+          if not root_path.is_file():
+              raise SystemExit(f"generated root source missing: {root_path}")
+          root_source = root_path.read_text()
+          listed = re.findall(r"^\s*#print axioms\s+(\S+)\s*$", root_source, re.M)
+          required = {"parent_refinement", "frontier_count", "frontier_mass"}
+          if not required.issubset(set(listed)):
+              raise SystemExit(f"root missing required axiom targets: {sorted(required-set(listed))}")
+          lines = pathlib.Path("/tmp/a46-raw13.log").read_text().splitlines()
+          root_rel = root_path.resolve().relative_to(pathlib.Path.cwd().resolve())
+          marker = f"[lean-closure] compiling {root_rel.stem} <- {root_rel.as_posix()}"
+          starts = [i for i, line in enumerate(lines) if line == marker]
+          if len(starts) != 1:
+              raise SystemExit("Selected multiParentCut root compile marker missing or ambiguous")
+          start = starts[0]
+          ends = [i for i in range(start + 1, len(lines)) if lines[i].startswith("[lean-closure] SUCCESS:")]
+          if len(ends) != 1 or any(line.startswith("[lean-closure] compiling ") for line in lines[start + 1:ends[0]]):
+              raise SystemExit("Selected multiParentCut root was not the sole final compile")
+          root_log = "\n".join(lines[start + 1:ends[0]])
+          if re.search(r"\b(sorryAx|native_decide)\b", root_log):
+              raise SystemExit("Selected root contains sorryAx or native_decide")
+          profiles = {}
+          for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", root_log):
+              if name in profiles:
+                  raise SystemExit(f"duplicate axiom report for {name}")
+              profiles[name] = set(a.strip() for a in axioms.split(",") if a.strip())
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", root_log):
+              if name in profiles:
+                  raise SystemExit(f"duplicate axiom report for {name}")
+              profiles[name] = set()
+          expected = {f"BB6.Agent1{prefix}.{name}" for name in listed}
+          if set(profiles) != expected:
+              raise SystemExit(f"root axiom report mismatch; missing={sorted(expected-set(profiles))}, extra={sorted(set(profiles)-expected)}")
+          allowed = {"propext", "Quot.sound", "Classical.choice"}
+          print(f"root={root_rel.as_posix()}")
+          for name in sorted(expected):
+              bad = profiles[name] - allowed
+              if bad:
+                  raise SystemExit(f"{name}: unapproved axioms {sorted(bad)}")
+              print(f"{name} : {sorted(profiles[name])}")
+          print("exact root declaration types:")
+          for name in listed:
+              match = re.search(rf"(?ms)^theorem {re.escape(name)}\\b.*?:= by", root_source)
+              if not match:
+                  raise SystemExit(f"root theorem signature missing for {name}")
+              print(match.group(0).split(":= by", 1)[0].rstrip())
+          targets = pathlib.Path("/tmp/a46-raw13/proof-targets.txt").read_text()
+          source = next((line.split("=",1)[1] for line in targets.splitlines() if line.startswith("source=")), "unknown")
+          print(f"source_revision={source}")
+          print(f"PASS: {len(expected)} exact root declarations, only standard Lean axioms")
+          PY
       - name: Preserve compiled raw13 source closure
         if: inputs.target == 'branchBatch' || inputs.target == 'branch1420' || inputs.target == 'branch484' || inputs.target == 'branch540' || inputs.target == 'cut' || inputs.target == 'corridor' || inputs.target == 'ingest77' || inputs.target == 'd3frontier' || inputs.target == 'phase' || inputs.target == 'zeroLE5' || inputs.target == 'oneLE' || inputs.target == 'coupledEntry' || inputs.target == 'coupledLive' || inputs.target == 'coupledParent' || inputs.target == 'coupled3' || inputs.target == 'coupled4' || inputs.target == 'coupledNested' || inputs.target == 'coupled5Sibling' || inputs.target == 'coupled6Sibling' || inputs.target == 'coupled6Late' || inputs.target == 'coupled6Nested' || inputs.target == 'coupled6Extended' || inputs.target == 'coupled6RDSweep' || inputs.target == 'coupled6RBPattern' || inputs.target == 'coupled6Nested0RB' || inputs.target == 'coupled6Odd0RB' || inputs.target == 'coupled6MirroredCounter' || inputs.target == 'coupled6PhasedCounter' || inputs.target == 'coupled6GrowRadix' || inputs.target == 'coupled6UnaryRecursion'
         uses: actions/upload-artifact@v4
