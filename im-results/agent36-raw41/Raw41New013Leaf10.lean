@@ -60,7 +60,7 @@ theorem grow (n : Nat) :
   have h3 := sweepR table 2 [false] [true] Q T 4 right_one n [true] S
   have h3' : run0 table (4*n) ⟨2,[false,true],[true]++rep Q n++S⟩ =
       some ⟨2,[false]++rep T n++[true],[true]++S⟩ := by
-    exact h3
+    simpa only [List.cons_append,List.nil_append] using h3
   have h4 : run0 table 7 ⟨2,[false]++rep T n++[true],[true]++S⟩ =
       some ⟨1,rep T (n+1)++[true],Q⟩ := by
     simpa only [rep,List.append_assoc] using mid (rep T n++[true])
@@ -68,7 +68,9 @@ theorem grow (n : Nat) :
     intro L R; simpa only [List.nil_append] using left_one L R) (n+1) [true] Q
   have h5' : run0 table (4*(n+1)) ⟨1,rep T (n+1)++[true],Q⟩ =
       some ⟨1,[true],rep Q (n+2)⟩ := by
-    simpa only [List.nil_append,rep_snoc Q (n+1),rep] using h5
+    simp only [List.nil_append] at h5
+    rw [rep_snoc Q (n+1)] at h5
+    exact h5
   have h6 := bridge (rep Q (n+2))
   have h7 := sweepR table 2 [false] [true] Q T 4 right_one (n+2) [true] []
   have h7' : run0 table (4*(n+2)) ⟨2,[false,true],[true]++rep Q (n+2)⟩ =
