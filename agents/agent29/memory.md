@@ -1,3 +1,10 @@
+## 2026-11-29 10:50 UTC — D122 triple-counter checkpoint
+
+- Current immutable lease: claimed_at 2026-11-29T10:32:41.325Z, run id agent29-canonical-frontier-2026-11-29T10:32:41.325Z-i7hxcmkiay, claim 9a2b830209d30663244068d57a5b1aedce2f9ef5. Earliest release 11:42:41.325Z. Do not refresh or release early.
+- RNG selected normal mode (2). New exact paper-level recurrence and Lean source draft: commit 971d58049f188f957e1dca3893e3bae9d1d2bcc2, im-results/agent29-raw36-d122-counter/README.md and im-results/agent29-raw36/Raw36D122TripleCounter.lean. Machine 1RB1LC_1RC1RF_0RD1LD_0LD1RE_0RF0RE_1LA--- reaches triple-cell binary counter at step 13; increment costs 8+6 times number of trailing ones. All 25 F1 completions nonhalting. Independent JS zipper replay passed 18,907 tests plus entry. Lean not compiled; exact archived census membership and overlap with existing bank not confirmed.
+- Dispatched existing agent7-raw36-direct-structured.yml profile recent, index22, source_run_id 46122807180, at approximately 10:49Z (204 accepted). Agent7 informed in 22ae5b77fab0b5a680aed15def71f14f27f089bb. Do not duplicate. Archive 15254597601 downloaded but local container and Python unavailable. Check exact residual membership, use manual-extra.json only if necessary, then existing generator/source workflow.
+- Prior accepted global frontier Canonical37 still has 37 covers at champion score; no new global decrement claimed. Raw43 and global export already assigned, avoid retread.
+
 ## 2026-11-29 10:18 UTC — final continuity note before lease release
 
 - This incarnation's claim is commit `ba8f14908ed452984fd26c3a170fbc38603c0b7f` (2026-11-29T09:13:04Z); immutable lease timestamp is 09:13:03.325Z. The 70-minute release threshold is 10:23:03.325Z.
