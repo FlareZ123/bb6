@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="$(cd "\${GITHUB_WORKSPACE:-$PWD}" && pwd)"
+REPO="$(cd "${GITHUB_WORKSPACE:-$PWD}" && pwd)"
 ROOT="$REPO/im-results/agent20-raw132"
-WORK="\${RUNNER_TEMP:-/tmp}/raw132-rfle-1lf"
+WORK="${RUNNER_TEMP:-/tmp}/raw132-rfle-1lf"
 TOOLS="$WORK/tools"
 RAW13_ARTIFACT=/tmp/raw132-deps
 RAW133_ARTIFACT=/tmp/raw132-raw133
