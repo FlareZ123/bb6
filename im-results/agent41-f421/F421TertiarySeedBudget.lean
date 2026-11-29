@@ -50,14 +50,20 @@ theorem tertiaryCounter (cs : List PC) : counter (tertiaryTail cs)+1=2^cs.length
     rw [Nat.pow_succ]
     omega
 
+/-- Q-run budgets sufficient to finance the next secondary phase, even
+    after adding one more bit to the tail. -/
+def rWide : List TC → Prop
+  | [] => True
+  | c::cs => 2^(cs.length+1)≤c.r ∧ rWide cs
+
 /-- The maximal all-but-last strict carry, at any width, preserves enough
     positional credit for the *entire* next tertiary countdown. The final
     untouched marked row has an independent positive zero-boundary budget. -/
-theorem finishAllButLastBudget (cs : List PC) (hn : cs≠[]) (hg : reverseBudget 1 cs) :
+theorem finishAllButLastWide (cs : List PC) (hn : cs≠[]) (hg : reverseBudget 1 cs) :
     ∃ ys d, F421StrictCarryPlan.finish (2^(cs.length-1)-1) (MergedDrain.rows true cs)=
       MergedDrain.rows false ys++[MergedDrain.toRow true d] ∧
       (∀ x∈ys, 2≤x.p ∧ 2≤x.q) ∧ 13≤d.p ∧ 9≤d.q ∧ ys.length+1=cs.length ∧
-      tailGood (tertiaryTail ys) := by
+      tailGood (tertiaryTail ys) ∧ rWide (tertiaryTail ys) := by
   induction cs with
   | nil => contradiction
   | cons c cs ih =>
@@ -65,7 +71,7 @@ theorem finishAllButLastBudget (cs : List PC) (hn : cs≠[]) (hg : reverseBudget
     | nil =>
       have hp : 14≤c.p+1 := by simpa [reverseBudget] using hg.1
       have hq : 9≤c.q := by simpa [reverseBudget] using hg.2.1
-      refine ⟨[],c,?_,by simp,by omega,hq,by simp,trivial⟩
+      refine ⟨[],c,?_,by simp,by omega,hq,by simp,trivial,trivial⟩
       simp [F421StrictCarryPlan.finish_zero,MergedDrain.rows]
     | cons d ds =>
       let B := 2^ds.length
@@ -75,10 +81,10 @@ theorem finishAllButLastBudget (cs : List PC) (hn : cs≠[]) (hg : reverseBudget
       have hpow' : 2^((d::ds).length-1)=B := by simp [B]
       have hp : 14*(2*B)≤c.p+1 := by simpa only [List.length_cons,Nat.pow_succ,Nat.one_mul,show 2^ds.length*2=2*B by simp [B,Nat.mul_comm]] using hg.1
       have hq : 7*(2*B)+2≤c.q := by simpa only [List.length_cons,Nat.pow_succ,Nat.one_mul,show 2^ds.length*2=2*B by simp [B,Nat.mul_comm]] using hg.2.1
-      obtain ⟨ys,z,hf,hv,hp',hq',hl,ht⟩ := ih (by simp) hg.2.2
+      obtain ⟨ys,z,hf,hv,hp',hq',hl,ht,hw⟩ := ih (by simp) hg.2.2
       rw [hpow'] at hf
       let x : PC := ⟨c.p-(2*B-1),c.q+B⟩
-      refine ⟨x::ys,z,?_,?_,hp',hq',?_,?_⟩
+      refine ⟨x::ys,z,?_,?_,hp',hq',?_,?_,?_⟩
       · rw [hpow]
         change ⟨c.p-(2*B-1),c.q+((2*B-1+1)/2),decide ((2*B-1+1)%2=1)⟩::
             F421StrictCarryPlan.finish (2*B-1-(2*B-1+1)/2) (MergedDrain.rows true (d::ds)) = _
@@ -95,6 +101,19 @@ theorem finishAllButLastBudget (cs : List PC) (hn : cs≠[]) (hg : reverseBudget
         change counter (tertiaryTail (x::ys))+2≤x.p-2 ∧ 2≤x.q-1 ∧ tailGood (tertiaryTail ys)
         have hx : 2*B+1≤x.p-2 := by dsimp [x]; omega
         exact ⟨by omega,by dsimp [x]; omega,ht⟩
+
+      · change 2^((tertiaryTail ys).length+1)≤x.q-1 ∧ rWide (tertiaryTail ys)
+        have he : (tertiaryTail ys).length=ds.length := by simp only [tertiaryTail,List.length_map,List.length_cons] at hl ⊢; omega
+        rw [he,Nat.pow_succ,←show B=2^ds.length from rfl]
+        exact ⟨by dsimp [x]; omega,hw⟩
+
+theorem finishAllButLastBudget (cs : List PC) (hn : cs≠[]) (hg : reverseBudget 1 cs) :
+    ∃ ys d, F421StrictCarryPlan.finish (2^(cs.length-1)-1) (MergedDrain.rows true cs)=
+      MergedDrain.rows false ys++[MergedDrain.toRow true d] ∧
+      (∀ x∈ys, 2≤x.p ∧ 2≤x.q) ∧ 13≤d.p ∧ 9≤d.q ∧ ys.length+1=cs.length ∧
+      tailGood (tertiaryTail ys) := by
+  obtain ⟨ys,d,hf,hv,hp,hq,hl,ht,_⟩ := finishAllButLastWide cs hn hg
+  exact ⟨ys,d,hf,hv,hp,hq,hl,ht⟩
 
 #print axioms reverseBudgetOf
 #print axioms tertiaryCounter

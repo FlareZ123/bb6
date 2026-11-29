@@ -94,8 +94,8 @@ theorem owordEq (zs : List PC) (d : PC) (t M : Nat) (hv : ∀ c∈zs, 2≤c.p �
 
 /-- Strengthen the accepted edge-57 source trace to the guarded tertiary seed,
     retaining the complete positional budget and the authentic suffix. -/
-theorem blankTertiarySeed (m : Machine) (hm : compatible table m) :
-    ∃ zs d t M n pos, M=2^8215 ∧ zs.length=8214 ∧ tailGood (tertiaryTail zs) ∧
+theorem blankTertiarySeedWide (m : Machine) (hm : compatible table m) :
+    ∃ zs d t M n pos, M=2^8215 ∧ zs.length=8214 ∧ tailGood (tertiaryTail zs) ∧ rWide (tertiaryTail zs) ∧
       13≤d.p ∧ 9≤d.q ∧ 6*M-1≤t ∧
       fBound+24*M+4*M+12*M+(1+(4*M-9))+5+14+17≤n ∧
       run m n blank=some (embed ⟨3,pos,tertiarySeedWord zs d t M,[true]⟩) := by
@@ -118,7 +118,7 @@ theorem blankTertiarySeed (m : Machine) (hm : compatible table m) :
   rw [hrev] at hg
   have hc : 14*(M/2)≤c.p+1 := by rw [hM2']; simpa only [Nat.one_mul] using hg.1
   have hcq : 7*(M/2)+2≤c.q := by rw [hM2']; simpa only [Nat.one_mul] using hg.2.1
-  obtain ⟨ys,d,hf,hv,hp,hq,hylen,hy⟩ := finishAllButLastBudget cs hnon hg.2.2
+  obtain ⟨ys,d,hf,hv,hp,hq,hylen,hy,hw⟩ := finishAllButLastWide cs hnon hg.2.2
   have hf' : F421StrictCarryPlan.finish ((M/2-2)/2) (MergedDrain.rows true cs)=MergedDrain.rows false ys++[MergedDrain.toRow true d] := by
     simpa only [show (M/2-2)/2=2^(cs.length-1)-1 by omega] using hf
   let z := tailFirst (MergedDrain.toRow true c) M
@@ -133,6 +133,11 @@ theorem blankTertiarySeed (m : Machine) (hm : compatible table m) :
   have hgood : tailGood (tertiaryTail zs) := by
     change counter (tertiaryTail zs)+2≤z.p-2 ∧ 2≤z.q-1 ∧ tailGood (tertiaryTail ys)
     exact ⟨by omega,hz.2,hy⟩
+  have hwide : rWide (tertiaryTail zs) := by
+    change 2^((tertiaryTail ys).length+1)≤z.q-1 ∧ rWide (tertiaryTail ys)
+    have he : (tertiaryTail ys).length+1=cs.length := by simpa [tertiaryTail] using hylen
+    rw [he,←hM2']
+    exact ⟨by change M/2≤c.q+(M/2-2)/2+1-1; omega,hw⟩
   have hvzs : ∀ x∈zs, 2≤x.p ∧ 2≤x.q := by
     intro x hx
     rcases List.mem_cons.mp hx with rfl|hx
@@ -141,7 +146,15 @@ theorem blankTertiarySeed (m : Machine) (hm : compatible table m) :
   have hReach : reaches 17 (nword c cs t M) (oword zs d t M) := collapse57Reach _ _ _ _ _ _ _ hM (by change M/2<c.p; omega) (by change 2≤c.q; omega) hf' hv (by omega) (by omega)
   obtain ⟨k,p,hk,hk'⟩ := followFrontier m hm n 17 pos _ _ hr hReach
   rw [owordEq zs d t M hvzs (by omega)] at hk'
-  refine ⟨zs,d,t,M,k,p,by simp [M,hl],hzlen.trans hcs,hgood,hp,hq,ht,Nat.le_trans (Nat.add_le_add_right hn _) hk,hk'⟩
+  refine ⟨zs,d,t,M,k,p,by simp [M,hl],hzlen.trans hcs,hgood,hwide,hp,hq,ht,Nat.le_trans (Nat.add_le_add_right hn _) hk,hk'⟩
+
+theorem blankTertiarySeed (m : Machine) (hm : compatible table m) :
+    ∃ zs d t M n pos, M=2^8215 ∧ zs.length=8214 ∧ tailGood (tertiaryTail zs) ∧
+      13≤d.p ∧ 9≤d.q ∧ 6*M-1≤t ∧
+      fBound+24*M+4*M+12*M+(1+(4*M-9))+5+14+17≤n ∧
+      run m n blank=some (embed ⟨3,pos,tertiarySeedWord zs d t M,[true]⟩) := by
+  obtain ⟨zs,d,t,M,n,pos,hM,hlen,hg,_,hp,hq,ht,hn,hr⟩ := blankTertiarySeedWide m hm
+  exact ⟨zs,d,t,M,n,pos,hM,hlen,hg,hp,hq,ht,hn,hr⟩
 
 #print axioms shiftedTertiaryTail
 #print axioms owordEq
