@@ -49,9 +49,9 @@ theorem phase (n : Nat) (R : List Bool) :
     run0 (p v) 77 ⟨4,[],Zs 6++T (3*(n+1))++R⟩ =
       some ⟨4,false::(T 4),true::(T (3*(n+3))++R)⟩ := by
   have h := phase77 v (T (3*n)++R)
-  rw [show 3*(n+1)=3+3*n by omega,Tadd]
-  rw [show 3*(n+3)=9+3*n by omega,Tadd]
-  simpa only [List.append_assoc, rep, List.cons_append, List.nil_append] using h
+  rw [show 3*(n+1)=3+3*n by omega,Tadd 3 (3*n)]
+  rw [show 3*(n+3)=9+3*n by omega,Tadd 9 (3*n)]
+  simpa only [List.append_assoc, T, Zs, K, rep, List.cons_append, List.nil_append] using h
 
 theorem triples (n : Nat) (L R : List Bool) :
     run0 (p v) (5*n) ⟨4,false::L,true::(T (3*n)++R)⟩ =
@@ -108,7 +108,7 @@ theorem unwind (r m : Nat) (L R : List Bool) :
     have h' := join0 h (ih (T 3++R))
     rw [show 7+(7*r+5+m)=7*(r+1)+5+m by omega] at h'
     rw [show 3*(r+1+1)=3*(r+1)+3 by omega,Tadd]
-    simpa only [List.append_assoc, rep, List.cons_append, List.nil_append] using h'
+    simpa only [List.append_assoc, T, Zs, K, rep, List.cons_append, List.nil_append] using h'
 
 theorem finishNil (L : List Bool) :
     run0 (p v) 22 ⟨4,false::false::true::true::L,[true]⟩ =
@@ -124,7 +124,7 @@ theorem finishA (k : Nat) (L R : List Bool) :
   have h := finishA0 v L (T (3*k+2)++R)
   rw [show 3*(k+1)=1+(3*k+2) by omega,Tadd 1 (3*k+2)]
   rw [show 3*(k+2)+1=5+(3*k+2) by omega,Tadd 5 (3*k+2)]
-  simpa only [List.append_assoc, rep, List.cons_append, List.nil_append] using h
+  simpa only [List.append_assoc, T, Zs, K, rep, List.cons_append, List.nil_append] using h
 
 theorem passB0 (L R : List Bool) :
     run0 (p v) 10 ⟨4,false::false::true::true::L,[true,false,false,true]++R⟩ =
@@ -134,9 +134,9 @@ theorem passB (k : Nat) (L R : List Bool) :
     run0 (p v) 10 ⟨4,false::false::true::true::L,true::(Zs 2++T (3*(k+1)+1)++R)⟩ =
       some ⟨4,false::true::true::true::L,T (3*(k+2)+1)++R⟩ := by
   have h := passB0 v L (T (3*(k+1))++R)
-  rw [show 3*(k+1)+1=1+3*(k+1) by omega,Tadd]
-  rw [show 3*(k+2)+1=4+3*(k+1) by omega,Tadd]
-  simpa only [List.append_assoc, rep, List.cons_append, List.nil_append] using h
+  rw [show 3*(k+1)+1=1+3*(k+1) by omega,Tadd 1 (3*(k+1))]
+  rw [show 3*(k+2)+1=4+3*(k+1) by omega,Tadd 4 (3*(k+1))]
+  simpa only [List.append_assoc, T, Zs, K, rep, List.cons_append, List.nil_append] using h
 
 inductive Digit where
   | a (k : Nat)
@@ -168,7 +168,7 @@ theorem carry (w : List Digit) (r m : Nat) (L : List Bool) :
     have h := finishNil v rest
     have h' := unwind v r m L (Zs 2++T 4)
     refine ⟨22+(7*r+5+m),by omega,?_⟩
-    simpa only [ready,word,inc,code,rest,rep,List.cons_append,List.nil_append,List.append_nil,List.append_assoc] using join0 h h'
+    simpa only [ready,word,inc,code,rest,T,Zs,K,rep,List.cons_append,List.nil_append,List.append_nil,List.append_assoc] using join0 h h'
   | cons d w ih =>
     let rest := K r++false::(T m++L)
     cases d with
@@ -176,7 +176,7 @@ theorem carry (w : List Digit) (r m : Nat) (L : List Bool) :
       have h := finishA v k rest (word w)
       have h' := unwind v r m L (Zs 2++T (3*(k+2)+1)++word w)
       refine ⟨22+(7*r+5+m),by omega,?_⟩
-      simpa only [ready,word,inc,code,rest,rep,List.cons_append,List.nil_append,List.append_assoc] using join0 h h'
+      simpa only [ready,word,inc,code,rest,T,Zs,K,rep,List.cons_append,List.nil_append,List.append_assoc] using join0 h h'
     | b k =>
       have h := passB v k rest (word w)
       have hs : run0 (p v) (5*(k+2))
@@ -185,14 +185,14 @@ theorem carry (w : List Digit) (r m : Nat) (L : List Bool) :
         have ht := triples v (k+2) (T 3++rest) (word w)
         have hl : K (k+2)++(T 3++rest) =
             K (k+1)++false::(T 5++rest) := by
-          exact Klast (k+1) (T 3++rest)
+          simpa only [T,Zs,K,rep,List.cons_append,List.nil_append,List.append_assoc] using Klast (k+1) (T 3++rest)
         rw [hl] at ht
         rw [show 3*(k+2)+1=1+3*(k+2) by omega,Tadd]
-        simpa only [ready,rep,List.cons_append,List.nil_append,List.append_assoc] using ht
+        simpa only [ready,T,Zs,K,rep,List.cons_append,List.nil_append,List.append_assoc] using ht
       obtain ⟨u,hu,hr⟩ := ih k 5 rest
       have h' := unwind v r m L (Zs 3++T (3*(k+1))++word (inc w))
       refine ⟨10+5*(k+2)+u+(7*r+5+m),by omega,?_⟩
-      simpa only [ready,word,inc,code,rest,rep,List.cons_append,List.nil_append,List.append_assoc] using join0 (join0 (join0 h hs) hr) h'
+      simpa only [ready,word,inc,code,rest,T,Zs,K,rep,List.cons_append,List.nil_append,List.append_assoc] using join0 (join0 (join0 h hs) hr) h'
 
 def rootCfg (n : Nat) (w : List Digit) : Z0 :=
   ⟨4,[],Zs 6++T (3*(n+1))++word w⟩
@@ -202,11 +202,11 @@ theorem epoch (n : Nat) (w : List Digit) :
   have h := phase v n (word w)
   have hs := triples v (n+3) (T 4) (word w)
   have hl : K (n+3)++T 4 = K (n+2)++false::T 6 := by
-    exact Klast (n+2) (T 4)
+    simpa only [T,Zs,K,rep,List.cons_append,List.nil_append,List.append_assoc] using Klast (n+2) (T 4)
   rw [hl] at hs
   obtain ⟨u,hu,hr⟩ := carry v w (n+1) 6 []
   refine ⟨77+5*(n+3)+u,by omega,?_⟩
-  simpa only [rootCfg,ready,List.append_nil] using join0 (join0 h hs) hr
+  simpa only [rootCfg,ready,List.append_nil,List.append_assoc] using join0 (join0 h hs) hr
 
 theorem entry : run0 (p v) 551 ⟨0,[],[]⟩ =
     some (rootCfg 1 [.a 0,.a 2,.b 0]) := by cases v <;> rfl
@@ -214,7 +214,7 @@ theorem entry : run0 (p v) 551 ⟨0,[],[]⟩ =
 theorem arbitraryLive (k : Nat) :
     ∃ t n w, k≤t ∧ run0 (p v) t ⟨0,[],[]⟩=some (rootCfg n w) := by
   induction k with
-  | zero => exact ⟨551,1,[.a 0,.a 2,.b 0],by omega,entry⟩
+  | zero => exact ⟨551,1,[.a 0,.a 2,.b 0],by omega,entry v⟩
   | succ k ih =>
     obtain ⟨t,n,w,hk,ht⟩ := ih
     obtain ⟨u,hu,he⟩ := epoch v n w
