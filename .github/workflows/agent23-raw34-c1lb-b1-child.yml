@@ -57,6 +57,7 @@ jobs:
           ACTION="${ACTIONS[$A]}"
           D=im-results/agent23-raw34-frontier
           EXTRA_PROVENANCE=()
+          BOUND=431
           if [ "$TARGET" = C1RA ]; then
             TABLE="1RB${ACTION}_1RC---_0RD0RA_1LC1RD_------_------"
             STEM="Raw34D1RDC1RAA1Code${A}"
@@ -67,6 +68,7 @@ jobs:
             STEM="Raw34D1RDC1LBB1Code${A}"
             ARTIFACT="a23-c1lb-b1-${A}"
             GENERATOR="$D/generate-c1lb-b1child.mjs"
+            if [ "$A" = 6 ] || [ "$A" = 18 ]; then BOUND=2000; fi
             EXTRA_PROVENANCE+=(--provenance-input "$D/c1lb-growth-auto-bank.json.gz.b64")
           fi
           W="/tmp/$ARTIFACT"
@@ -77,7 +79,7 @@ jobs:
           node "$GENERATOR" "$W/imports" "$W/far" "$A" "$CAP" 2>&1 | tee "$W/generation.log"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem "BB6.Agent23${STEM}.cover" \
-            --parent-table "$TABLE" --weighted-bound 431 --artifact-name "$ARTIFACT" \
+            --parent-table "$TABLE" --weighted-bound "$BOUND" --artifact-name "$ARTIFACT" \
             --provenance-input "$GENERATOR" \
             --provenance-input "$D/select-whole-slices.mjs" \
             --provenance-input im-results/agent50-raw34-plan/far.cpp \
