@@ -166,7 +166,7 @@ theorem raw11_cover_from_140 (B : Nat) (hB : 4663 ≤ B)
     (Q0RosterConsume.consume B prior closed
       (by
         intro p hp
-        simp only [closed, List.mem_cons] at hp
+        simp [closed] at hp
         rcases hp with rfl | rfl | rfl | rfl | rfl | rfl
         · exact parent55_cover B hB
         · exact parent61_cover B hB
