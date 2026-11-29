@@ -68,3 +68,17 @@ The ten components where the weighted dominator differs from the primitive domin
 - their primitive offsets tie at zero, so the weighted choice is determined entirely by the checked delay surcharge (group 49 has equal seven-step prefixes; the others have equal one-step prefixes).
 
 All ten `WeightedTransfer` theorems were axiom-audited and depend only on `Classical.choice`, `Quot.sound`, and `propext`. Together with F321 and the two group-6 components, this gives 13 source-accepted component transfers. The full 394-member delay/208-offset certificate is being rerun after correcting its proposition packaging (run **46294801943**).
+
+
+## Full finite delay and weighted-offset kernel certificate
+
+Run **46294801943** accepted `RosterWeightedDelayAudit.lean`. Its single theorem `weightedForestSourceAudit` contains:
+
+- all **394** exact delay-set equalities, not merely the maximum-delay values;
+- all **208** inequalities showing each member's primitive offset plus exact delay is no greater than its component's selected weighted dominator score.
+
+The source-closure axiom audit reports only `Classical.choice`, `Quot.sound`, and `propext`. Thus the finite delay and weighted-arithmetic layer for all 186 components is now kernel checked.
+
+## Root-edge validation in progress
+
+`RosterWeightedShortEdges.lean` adds 188 remaining edge witnesses and weighted transfers, all with both root prefixes at most 117 steps. It excludes the 13 already accepted edges and Agent 21's three-edge group-52 batch. If accepted, this will leave only four longer edges for chunked replay: group 23 (maximum prefix 5,744), two group-200 edges (maximum prefixes 3,149 and 3,135), and group 356 (maximum prefix 852). The short-edge source-closure run has not yet been dispatched.
