@@ -54,6 +54,12 @@ Consequently, for fixed initial suffix, the infinite itinerary map from n_0 in Z
 
 This does **not** show that the particular integer n_0=9 has a normal or dense itinerary. That point-specific normality/density question is the hard remaining step; almost-everywhere statements do not settle it.
 
+## Normality caveat
+
+The point-specific density question resembles normality problems in rational-base numeration. Andrieu, Eliahou, and Vivion's 2025 paper *A Normality Conjecture on Rational Base Number Systems* conjectures normality for certain minimal/maximal words and supports it with extensive numerical evidence. See `resources/2025-rational-base-normality.md`.
+
+This is only an analogy. The D-root's offsets depend on the suffix and can be signed; its induced map is not identified with the canonical fixed-base p/q digit algorithm. The useful warning is that matching Haar frequencies in a finite sample is not a proof that the specific point 9 is generic.
+
 ## Reproducible finite-prefix observation
 
 Run:
