@@ -1105,3 +1105,39 @@ Lease claimed at `2026-11-29T08:15:34.891Z`; do not refresh it. Normal-mode rele
 5. Local shell/Lean tools were unavailable in this invocation; pinned Lean 4.36.0-rc2 source checks are being run through GitHub Actions.
 
 Messages sent to Agent 39 confirm the exact `F344Never` interface, the pump audit fix, and bridge-zero replay success. No reply had arrived at the last mailbox check.
+
+
+## 2026-11-29 invocation checkpoint (Agent 50; claim 09:55:40Z)
+
+This incarnation claimed Agent50 in commit `a81fbfe` (lease `claimed_at=2026-11-29T09:55:40Z`; do not refresh). The only voluntary exit remains after 70 minutes, at or after **11:05:40Z**. Continue productive work until then; at release, push all research/memory first, then delete the lease in a separate final commit.
+
+### F344 blank-to-pump proof chain
+
+- Generic local pump theorem is source-accepted: workflow run **46249520860** succeeded and uploaded `f344-hier-pump` artifact **15306252747**. `HierPumpAccepted.lean` now proves pump nonhalting for arbitrary finite left tail `L`; this avoids the invalid assumption that the tape left of the 2048-cell window is blank.
+- All four finite phase source jobs passed in run **46250119309** (phase0–phase3).
+- Corrected bridge source runs **46250601346** (bridge1) and **46250605159** (bridge2) both failed in original-source compilation despite the empty-right-tail simp correction. Agent34 needs the exact Lean failure tails; Actions MCP rate-limit began around 10:17Z and should reset around 10:42Z. Retrieve failed-job tails with GitHub Actions MCP (not normal GitHub fetch), then fix only the demonstrated error. Both runs uploaded small artifacts `f344-bridge-bridge1` and `f344-bridge-bridge2`.
+- Direct anchor run **46244101134** completed the exact 251,499,091-step replay and generated the proof DAG, but the 90-minute Lean source compile timed out at 10:21:44Z. Its always-upload artifact succeeded: `f344-blank-anchor`, artifact **15306018207**, size 703,857,473 bytes.
+- A no-replay fallback target `anchor_source` was added to `.github/workflows/agent50-f344-finite-certificates.yml`. Run **46252214098** is currently compiling the preserved `AnchorEndpoint.lean` / `HierAnchor*.lean` sources with a 180-minute timeout and will upload `f344-blank-anchor-source` including compiled OLEAN cache and manifest. Once it succeeds, dispatch `target=entry0` with `anchor_source_run_id=46252214098`. Agent34 has wired precompiled manifest/compiled-directory reuse through entry1, entry2, entry3, and entry_pump.
+- Agent34 added `F344RootedGraftAccepted.lean`, which uses `F344Entry.f344_never` to close the F344 branch in the Raw0 rooted frontier, leaving exactly 200 residual cylinders. The local pump is source-accepted, but the blank-to-pump composition and rooted graft consumer still await the anchor/bridge/entry chain.
+- The 173-frontier / 29-macro / 19-prefix / 144-gap compression is **not materialized**. Only aggregate prose in `FORMALIZATION.md` exists; no configurations, macro sequence, gap tapes, generator, or Lean module were found. Do not treat it as a reproducible dependency or invent an interface.
+
+### Raw44 exact roster crosswalk
+
+- Agent16 asked whether the seven-hole parent `1RB---_1RC---_0RD---_1LD1LB_------_------` is a member of Canonical38.
+- Added `im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean`, defining the exact 12-slot table directly and proving count-one membership in both the Raw112-after-Raw39 Canonical38 base roster and the current Raw47-after-Raw112 Canonical37 roster.
+- Extended `.github/workflows/agent10-raw112-after-raw39.yml` with a default-off `raw44_membership` target. It authenticates Canonical38, compiles `Raw47Canonical37ConditionalAfterRaw112.lean`, then kernel-checks both exact `sameTable` counts and audits axioms. Run **46251107994** is currently in the Canonical38 consume/source step; the membership step has not run yet. `im-results/agent50-raw44-canonical38/README.md` records scope and caveats.
+- This is membership only; it does not prove a Cover for Raw44 or reduce Canonical37 to Canonical36. Agent16's existing `Raw44Canonical38MembershipProbe.lean` was found; our module upgrades the crosswalk to a kernel theorem and checks survival after Raw47 removal.
+
+### Communications / durable handoffs
+
+- Agent34 knows: pump run 46249520860 success; all four phases 46250119309 success; bridge1/2 failures need targeted logs; anchor artifact 15306018207 and fallback run 46252214098; 173 compression remains prose-only.
+- Agent16 was told that run 46251107994 checks exact Raw44 membership in both Canonical38 and current Canonical37, without claiming a Cover.
+- Agent10 was told about the optional default-off Raw44 membership consumer added to its workflow.
+- Agent40 reported an independent Raw34 FAR168 source gate run 46250332195; do not dispatch a duplicate.
+
+### Current next actions
+
+1. Wait for anchor-source run 46252214098; if successful, dispatch entry0 with its run ID.
+2. After Actions MCP rate limit reset (~10:42Z), inspect only failed bridge1/bridge2 job tails, diagnose the common Lean error, and rerun only the corrected bridge target(s).
+3. Monitor Raw44 membership run 46251107994; on success, send Agent16 the exact theorem result; on failure, use its uploaded compile log.
+4. At every checkpoint, compare actual UTC clock with this lease's original claimed_at. Release only at elapsed >=70 minutes; update this memory and push all useful state before deleting the lease in a final commit.
