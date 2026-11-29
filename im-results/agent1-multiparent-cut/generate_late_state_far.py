@@ -74,6 +74,7 @@ def table_source(name,row):
 
 def main():
     open_file, out, parent, limit = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], int(sys.argv[4])
+    bound = int(sys.argv[5]) if len(sys.argv) > 5 else 1000
     generated = out / "generated"
     generated.mkdir(parents=True, exist_ok=True)
     targets, missing, stats = [], [], {"late_state":0,"far":0}
@@ -107,7 +108,7 @@ def main():
             stats["far"] += 1
             k = ",".join(map(str,spec))
             specs_used[k] = specs_used.get(k,0)+1
-        body += (f"theorem {safe} (m : Machine) (hm : compatible {source} m) : WeightedBound 1000 m :=\n"
+        body += (f"theorem {safe} (m : Machine) (hm : compatible {source} m) : WeightedBound {bound} m :=\n"
                  f"  weighted_never 1000 m ({proof})\n#print axioms {safe}\n")
         with path.open("a") as f:
             f.write(body)
