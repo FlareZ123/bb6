@@ -79,15 +79,19 @@ theorem seedWalk_sound (M : Table) (n : Nat) (c : BlockConfig) (k : Nat) (d : Bl
     obtain ⟨rfl,rfl⟩ := h
     rfl
   | succ n ih =>
+    rw [seedWalk] at h
     cases he : blockExit M c.q c.dir (c.r.headD Sym.zero) with
-    | none => simp [seedWalk,he] at h
+    | none => rw [he] at h; contradiction
     | some e =>
+      rw [he] at h
+      change ((seedWalk M n (c.next e.q e.dir e.w)).bind fun x => some (e.steps+x.1,x.2)) = some (k,d) at h
       cases hw : seedWalk M n (c.next e.q e.dir e.w) with
-      | none => simp [seedWalk,he,hw] at h
+      | none => rw [hw] at h; contradiction
       | some pair =>
         rcases pair with ⟨j,y⟩
-        simp [seedWalk,he,hw] at h
-        obtain ⟨hk,hd⟩ := h
+        rw [hw] at h
+        change some (e.steps+j,y) = some (k,d) at h
+        obtain ⟨hk,hd⟩ := Prod.mk.inj (Option.some.inj h)
         subst k
         subst d
         rw [run_add,(macro_sound M c e he).2]
