@@ -816,13 +816,19 @@ jobs:
           L=/tmp/rb-ledger
           G="$W/generated"
           mkdir -p "$G"
-          test -f "$L/tree.json"
-          test -f "$L/bank.txt"
-          test -f "$L/compiled/manifest.json"
+          TREE=$(find "$L" -name tree.json -print -quit)
+          BANK=$(find "$L" -name bank.txt -print -quit)
+          MANIFEST=$(find "$L" -path '*/compiled/manifest.json' -print -quit)
+          LEDGER_GENERATED="$(dirname "$TREE")/generated"
+          LEDGER_COMPILED="$(dirname "$MANIFEST")"
+          test -f "$TREE"
+          test -f "$BANK"
+          test -f "$MANIFEST"
+          test -f "$LEDGER_GENERATED/Raw54RBResidualClosed.lean"
           python im-results/agent13-coverage/unpack.py
-          python "$D/rb_prefix.py" "$L/tree.json" "$L/bank.txt" "$G" ROOT "$MAX_NODES" "$GREEDY_DIM"
+          python "$D/rb_prefix.py" "$TREE" "$BANK" "$G" ROOT "$MAX_NODES" "$GREEDY_DIM"
           NS=BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_Closed.cover
-          python tools/lean_compile_closure.py --source-root "$G" --source-root "$L/generated" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --precompiled-manifest "$L/compiled/manifest.json" --precompiled-dir "$L/compiled" --label "Raw54 E1=1RB complete child Cover" --theorem "$NS" --parent-table '1RB---_1RC---_0RD---_1LD0LE_---1RB_------' --weighted-bound 100000 --provenance-input "$L/tree.json" --provenance-input "$L/bank.txt" --provenance-input "$D/one-rb-recipes.json" --provenance-input "$D/one-rb-far.tsv" --provenance-input "$L/generated/Raw54RBResidualClosed.lean" "$G/Raw54RBChoiceBranch_Closed.lean" 2>&1 | tee "$W/check.log"
+          python tools/lean_compile_closure.py --source-root "$G" --source-root "$LEDGER_GENERATED" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --precompiled-manifest "$MANIFEST" --precompiled-dir "$LEDGER_COMPILED" --label "Raw54 E1=1RB complete child Cover" --theorem "$NS" --parent-table '1RB---_1RC---_0RD---_1LD0LE_---1RB_------' --weighted-bound 100000 --provenance-input "$TREE" --provenance-input "$BANK" --provenance-input "$D/one-rb-recipes.json" --provenance-input "$D/one-rb-far.tsv" --provenance-input "$LEDGER_GENERATED/Raw54RBResidualClosed.lean" "$G/Raw54RBChoiceBranch_Closed.lean" 2>&1 | tee "$W/check.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/check.log" "$NS"
       - uses: actions/upload-artifact@v4
         if: always()
