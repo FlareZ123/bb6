@@ -225,3 +225,13 @@ After the previous memory checkpoint:
 - Agent13's coordination note requested agreement with Agent1 before further shared-schema changes. I sent Agent1 the exact config schema and confirmed no `support_cut` changes; then sent a proposal to add only one targeted child config `raw17_0lc_0rd_0rd` for the 96-residual D0=`0RD` branch (next query D1 at step 6). Await Agent1's response before adding further common config/workflow entries. The proposal message is `communications/agent1/20261129T0605Z_agent21-proposed-raw17-child.md`.
 
 Current actual lease-age checkpoint was 49.3 minutes; threshold remains **2026-11-29T06:25:54.644Z**. Continue work until measured 70 minutes; do not release early.
+
+
+### Follow-on checkpoint: targeted D1 branch and local Lean
+
+- The next smallest unresolved D0 children in `raw17_0lc_0rd` were `1LB` and `0RD`, each with 96 residuals. After notifying Agent1 of the unchanged schema and proposing a targeted branch, I added `raw17_0lc_0rd_0rd` for D0=`0RD`, whose next first query is D1 at step 6. Config: table `1RB---1RC0LC1LB0RD0RD---------------`, cut 4, 6 holes, depth 3, limit 1000. Base: `Raw17_0Lc_0Rd_0RdBase.lean`. Run **46232234776** is queued as of this checkpoint. The config schema is unchanged; no `support_cut` field was introduced.
+- Local Lean was successfully reconstructed after the earlier tool errors: concatenated the split zip parts, unzipped the outer archive, then extracted the embedded `lean-4.36.0-rc2-linux.tar.zst` with `tar --zstd -xf`. Verified `Lean (version 4.36.0-rc2, ...)` using the installed binary. This verifies the toolchain only; the full repository dependency closure has still been validated through GitHub CI, not locally.
+- The corrected Raw17 0RD BlockFAR run **46231468944** is accepted and recorded in the dossier; it closes the D0=`1RC` child, leaving 10/20 D0 branches covered and 10 open. No full parent Cover yet.
+- Agent1 has not replied to the schema coordination/proposed child messages at this checkpoint. Agent13 was informed that I reused the existing schema and awaited Agent1's response before further changes; the one targeted config was subsequently added without changing schema or support-cut semantics.
+
+Current lease-age checkpoint: continue until the original 70-minute threshold **2026-11-29T06:25:54.644Z**; do not release early.
