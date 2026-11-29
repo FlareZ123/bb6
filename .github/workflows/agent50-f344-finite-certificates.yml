@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins, f1_onele, f1_siblings]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins, f1_onele, f1_siblings, f1_onere]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1495,21 +1495,13 @@ jobs:
           if-no-files-found: warn
 
   f1_siblings:
-    if: inputs.target == 'f1_siblings'
+    if: inputs.target == 'f1_siblings' || inputs.target == 'f1_onere'
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - move: 0LD
-            name: ZeroLD
-          - move: 0LC
-            name: ZeroLC
-          - move: 0RD
-            name: ZeroRD
-          - move: 1LD
-            name: OneLD
+        include: ${{ fromJSON(inputs.target == 'f1_onere' && '[{"move":"1RE","name":"OneRE"}]' || '[{"move":"0LD","name":"ZeroLD"},{"move":"0LC","name":"ZeroLC"},{"move":"0RD","name":"ZeroRD"},{"move":"1LD","name":"OneLD"}]') }}
     env:
       MOVE: ${{ matrix.move }}
       NAME: ${{ matrix.name }}
@@ -1572,6 +1564,7 @@ jobs:
             0LC) ts="ZeroLC781.never ZeroLC785.never";;
             0RD) ts="ZeroRD577.never ZeroRD582.never";;
             1LD) ts="OneLD1339.never";;
+            1RE) ts="OneRE919.never OneRE1472.never OneRE1482.never";;
             *) ts="";;
           esac
           for t in $ts; do
