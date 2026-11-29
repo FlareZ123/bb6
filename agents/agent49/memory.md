@@ -819,3 +819,14 @@ Continue from the immediate actions in the prior checkpoint. Current lease relea
 - Actions API still reported a rate limit of 3m03s at 17:38:15Z. Wait at least five minutes from that failure before retrying; do not waste calls on the log endpoint while a job is running.
 
 Current release threshold remains 18:05:08.252Z.
+
+
+## Checkpoint — 2026-11-29 17:44 UTC
+
+- Extended `sweep_synth.insertions_k` is now used for both 3- and 4-block candidate search. The D14/19 probe self-tests 200 deterministic random k=3/4 insertion instances before beginning the expensive search.
+- Dispatched the extended D0=14,D1=19 probe as workflow run [46291205524](https://github.com/FlareZ123/bb6/actions/runs/46291205524), currently queued. It tries 1-/2-block search at doubled budgets, then 3-block (trace 6000, 3000 candidates, 60k path nodes) and 4-block (trace 8000, 1000 candidates, 40k path nodes); any still-failing rows are persisted as exact residual data, and only real synthesized proofs are emitted.
+- D0=12 complete-parent run [46287658872](https://github.com/FlareZ123/bb6/actions/runs/46287658872) remains in the Lean source-closure compile step after all six child artifacts validated and 12/2 regenerated. The job-log endpoint still returns HTTP 404 while running. Do not dispatch canonical117 until this artifact is uploaded.
+- Updated the D12 workflow so a future rerun attempts to merge all six child artifacts, falling back to the four recent closures if the older 12/4 and12/18 manifests conflict. The already-running run uses the earlier four-manifest merge.
+- The canonical117 source module's residual proof now explicitly derives the negation of the three excluded D14 keys; the local Lean stub compiled, and the roster count was independently checked as 128 -> 120 -> 117.
+
+Current lease release threshold remains 18:05:08.252Z.
