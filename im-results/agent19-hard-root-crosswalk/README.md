@@ -70,3 +70,101 @@ Artifacts:
 - `reproduce-raw10-cryptids-leaf.sh`: CI reproduction using the accepted canonical77 base artifacts and pinned upstream source.
 
 **Status:** the source theorem and finite routing evidence are identified, but the new Lean adapter has not yet passed its targeted CI compile. The conditional consumer still requires Covers for all 49 residual rectangles and every other canonical roster entry. This is not a raw10 parent closure or an exact BB(6) upper bound. Keep this intermediate work in `im-results/`.
+
+
+## 2026-11-29: community 515/1094 holdout routing to Canonical37
+
+The community holdout inputs are now pinned and grouped in the existing
+crosswalk directory; the Canonical37 join is waiting on Agent40's
+source-closed roster export. This is an extension of the historical
+crosswalk, not a competing roster definition.
+
+Reproduce the input index from the repository root with:
+
+```sh
+node im-results/agent19-hard-root-crosswalk/community-input-index.cjs
+```
+
+The script verifies the Git blob SHA of each source file before parsing,
+checks the 515/1094 counts and positional group alignment, and writes
+`community-input-index.json`.
+
+### Pinned input facts
+
+- `resources/11-29-2026-BB6_holdouts_515.txt`: 515 representatives,
+  Git blob `bbfe3da3399afdba0256513554fa5734d6e99b24`.
+- `resources/11-29-2026-BB6_holdouts_1094_eqv_515.txt`: 515 blank-line
+  groups and 1,094 unique literal views, Git blob
+  `d795200a073b49e3c649f0fc005f323d1a6f9bf7`.
+- `resources/11-29-26-new-holdout-reductions.txt`: nine pending community
+  proof rows, Git blob `aa99eaf6894cbf7bdcca181ccb6324c9e2865084`.
+
+The 1094 groups align positionally with the 515 representatives: all 515
+group first literals equal the corresponding representative. Stable
+crosswalk IDs `H001`–`H515` are assigned by this source order. All 1,094
+literal views are unique. Group-size distribution:
+
+| Literals per group | Groups |
+|---:|---:|
+| 1 | 314 |
+| 2 | 114 |
+| 3 | 27 |
+| 4 | 28 |
+| 5 | 5 |
+| 6 | 11 |
+| 7 | 2 |
+| 8 | 3 |
+| 9 | 3 |
+| 15 | 1 |
+| 16 | 2 |
+| 20 | 1 |
+| 25 | 1 |
+| 26 | 1 |
+| 32 | 1 |
+| 53 | 1 |
+
+The nine pending overlay rows map to these equivalence groups. The community
+IDs are preserved verbatim; repeated ID `#60` is disambiguated by the exact
+literal and group ID.
+
+| Community ID | Group | Literal views | Pending verdict |
+|---:|---|---:|---|
+| 120 | H024 | 1 | halt |
+| 92 | H104 | 5 | nonhalt |
+| 53 | H170 | 1 | nonhalt |
+| 102 (draft) | H208 | 2 | halt |
+| 64 | H247 | 1 | halt |
+| 60 | H272 | 1 | halt |
+| 60 | H336 | 1 | halt |
+| 106 | H378 | 2 | halt |
+| 66 | H485 | 7 | halt |
+
+These are routing annotations, not locally verified certificates. If all
+nine community proofs are accepted and integrated, the projected remainder
+is 506 equivalence groups / 1,073 literal views; do not treat that projection
+as a current solved count.
+
+### Canonical37 join contract
+
+The target is the current accepted successor roster
+`BB6.Agent29Raw47AfterRaw112.roster37`, with source chain
+Raw39 → Raw112 → Raw47. The crosswalk must consume the authenticated
+source-closed export from Agent40, preserving each exact
+`(address, partialTable)` pair and its source/artifact provenance. The
+export is not yet present in this directory; Agent40 owns the exporter and
+has been asked for its filename, schema, run ID, and artifact ID. Agent29
+has been asked to confirm address-order details.
+
+Once the export is available, the join will enumerate all 24 A/B-fixing
+state permutations for every literal, apply the existing first-use
+normalization, and require both:
+1. compatibility with the exact Canonical37 partial table; and
+2. agreement between the literal's first-use path and the roster entry's
+   ordered address witness.
+
+The final ledger will preserve the 515 group IDs, each literal index, all
+matching roster indices/permutations, exact path witnesses, pending overlay
+IDs, and pinned source blob/artifact hashes. No match will be interpreted
+as a mathematical non-membership claim unless all 24 permutations and the
+address-witness test have been exhausted.
+
