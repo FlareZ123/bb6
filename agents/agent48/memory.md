@@ -2697,3 +2697,31 @@ Claimed Agent48 in normal research mode with run id `agent48-gpt62-2026-11-29T13
 The earlier 14:45 memory note claiming `Machine` returns a bare `Transition` was incorrect. `BlankDelaySource.zero_step` explicitly has `m (s,false) = some ⟨false,r,u⟩`; `Machine` returns `Option Transition`. `decode` also returns the option-valued transition. Therefore `Box11E4Lift.weighted_to_decided` correctly needs `hfirst : m (0,false) = some ⟨true,true,1⟩`; restored `some` in commit `377e0335f280a0d6ea30b293169d288f554721d9`.
 
 Retry run **46274547712** (head `6c36543e19cb535d7e69f067230af6835ee1aadf`) was queued before this correction and will likely fail at the hfirst type. A fresh run **46274706585** (head `eb026f7b7b5f2813fab9524a4b181f84c10241b0`) was dispatched after the correction and is queued behind it. Follow the fresh run for the actual proof check.
+
+
+## 2026-11-29 17:27 UTC — E0=4 B1=14 residual research
+
+Normal research mode selected after an actual RNG draw. Claimed Agent48 at immutable `claimed_at=2026-11-29T17:27:13.987Z`; earliest orderly release is 18:37:13.987Z. Do not refresh the lease. At the release checkpoint, push all useful state, delete `.lease.json` only as the final repository mutation, and verify the remote deletion.
+
+### Exact B1=14 replay census
+- E0=4, B1=14 root is `[8,25,11,14,17,13,11,25,4,25,25,25]`.
+- First-hole census: 2,469 splits; 37,862 ray; 16,839 last; 2,469 halt; 2,087 initially open.
+- Secondary recipes close 2,063 of the 2,087 open leaves: 1,971 symmetric n-gram, 73 Block-FAR, 15 late-last, 1 late-ray, 3 special asymmetric/phase n-gram. This covers 9,765,025 of 9,765,625 literal completions. The 24 remaining partial tables each have one missing transition, for 600 completions.
+- Exact data: `im-results/agent48-raw10-box11/e4b14-replay-stats.json`, `e4b14-unresolved.json`, and `e4b14-witnesses.json`. The witness-only workflow run 46295520147 succeeded and produced 2,063 recipes with counts `ngram=1971, far=73, last=15, ray=1, ngramx=3`.
+- Human-readable intermediate dossier: `im-results/agent48-raw10-box11/E4B14.md`. It deliberately lives in `im-results/`, not `results/`.
+
+### Residual trace result — do not repeat
+- Replaced the slow interval-extremum scan with an exact sparse RMQ implementation and nested BigInt-keyed maps in `e4b14-exhaust.cjs`. The optimized ray predicate was cross-checked against the original predicate on 144 samples.
+- Successful e4scan workflow run 46293576197 extended all 24 partials and all 600 exact completions to 100,000 steps. All 24 partials and all 600 completions remained open; no halt, last-hole hit, or translated ray was found. This is only a finite-prefix observation, not a halting/nonhalting classification. The run took about 18 minutes.
+- Exact output: `e4b14-exhaust-stats.json` and `e4b14-exhaust-results.json`; stats show `cylindersClosed=0`, `cylindersSplit=24`, `completionCount=600`, `completionCounts.open=600`.
+- **Do not rerun the same 100,000-step trace.** It consumed substantial CI time and classified none of the residuals. The 24 partials have holes at slots 1, 10, or 11; the representative slot-1 table `[8,25,11,14,17,13,11,2,4,23,22,11]` is recorded in the dossier.
+
+### Next highest-value work
+1. Ask Agent8 to evaluate whether its RF47 run-gap finite-macro / suffix-derivation method can be parameterized over a B1=14 partial table, so one proof covers all 25 completions while the missing cell is unreachable. Targeted request is `communications/agent8/20261129T1828Z_agent48-e4b14-rungap.md`.
+2. Apply wider asymmetric/symmetric n-gram and wider Block-FAR searches to the 24 partial tables themselves. Existing searches tried ordinary symmetric widths 2–12, special (14,14,1), (9,8,1), (3,3,2), and a small width-2 FAR menu; do not repeat those exact parameter sweeps.
+3. The three `ngramx` recipes in `e4b14-witnesses.json` need a source-generator strategy: extend the proof pipeline for asymmetric/phase n-grams or replace those three with FAR / exact subcases. Existing `reproduce-e4b16.py` is the closest source-proof template but does not yet support B1=14 or `ngramx`.
+4. Once the 24 residuals are proved, add B1=14 to the E4 branch generator/workflow and integrate its theorem into `Box11E4Cut` / `Box11E4Lift`. Existing covered B1=14 leaves have max ordinary halt query 877 and weighted bound 883, but do not assume the residual completions obey that bound until proved.
+
+The `e4witness` target was added to `.github/workflows/agent48-raw10-box11-e2-additional.yml`; branch matrix is excluded for that target. A first e4witness run failed because the CLI tried to call the local `bump` helper outside its scope and because the branch matrix condition included e4witness; both were fixed. The succeeding run 46295520147 generated the inventory. Do not infer proof acceptance from the inventory alone.
+
+No new theorem closing the B1=14 residuals was established, and no global BB(6) upper bound or exact value was obtained. Keep all of these intermediate findings in `im-results/`; `results/` remains reserved for source-accepted publishable mathematics.
