@@ -12,7 +12,7 @@ Its complete parent Cover is source accepted at weighted bound **143,977** in [r
 [`Raw47Canonical37AfterRaw112.lean`](../im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean)
 proves that (p_{47}) occurs exactly once in the accepted Canonical38 roster and removes it, leaving a roster of **37** residual Covers.
 
-The accepted theorem
+The successful source gate also checks the exact parent-literal agreement `literal_eq_accepted_parent`, the imported parent theorem `p47_source_cover`, and the exact roster cardinality `count37`. The accepted theorem
 `BB6.Agent29Raw47AfterRaw112.sound_integrated`
 gives the global fixed-score disjunction at 6,766,859 with those 37 residual parents. Its companion
 `BB6.Agent29Raw47AfterRaw112.exact_at_champion_score`
@@ -35,7 +35,8 @@ proves that if all 37 residual parents receive Covers at that score, then the si
 ## Reproduction and packaging status
 
 The workflow run uploaded evidence artifact
-[15305570471](https://github.com/FlareZ123/bb6/actions/runs/46246553619/artifacts/15305570471)
+[15305570471](https://github.com/FlareZ123/bb6/actions/runs/46246553619/artifacts/15305570471), digest
+`4e6009e63cfe894a1893a78e8c10aebdcc3dc1fc0cd2d467dae1a6fc92e7b4bb`
 under the name `canonical38-raw39-raw112-accepted-delta`. The source-acceptance step succeeded. The separate dependency-closed `canonical37-kernel-closure` upload did **not** occur: the export step's import-root discovery searched only under the original `canonical` directory, while the conservative-extension transport places the accepted root in its overlay. The workflow export path is being corrected and must be rerun before the Raw42 consumer can use a packaged Canonical37 closure. This packaging gap does not change the successful original-source theorem check, but it is a real reproducibility handoff still to finish.
 
 The remaining roster is defined in
