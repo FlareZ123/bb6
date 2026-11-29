@@ -16,7 +16,7 @@ The exact six-hole candidate is undergoing source closure in [CI 46281274963](ht
 
 ## Remaining children
 
-E1 = 0LD, 0LF, 1LA, 1LB, 1LC, 1LD, 1LF, 1RF. Their depth-six scanner open counts are respectively 7151, 14607, 14360, 12607, 5462, 16076, 35813, 10107. The 0RF child has complete candidate coverage, described below. Do not infer global BB6 or parent closure from scanner counts.
+E1 = 0LF, 1LA, 1LB, 1LC, 1LD, 1LF, 1RF. Their depth-six scanner open counts are respectively 14607, 14360, 12607, 5462, 16076, 35813, 10107. The 0RF and 0LD children have complete candidate coverage. The 1LC bank has one remaining holdout. Do not infer global BB6 or parent closure from scanner counts.
 
 ## E1=0RF: shared run-block nonhalting certificate
 
@@ -31,3 +31,16 @@ The two growth tables have the same macro rewrite at A0, with left blocks 1^m0 a
 The committed sources in ../agent1-multiparent-cut are Raw133RunPrefix.lean (arbitrary-tail symbolic primitive-step soundness, c478d6253e9952125b95782e2b7fda7ba20b6882), Raw133RunBlock.lean (finite graph closure soundness, 50eb503fd55d1683d6591e83de024c0fd7eae391), and generate_runblock.py (16ed679ddc65691b288af69d19e366a07f1aed00). The generator reproduces all 70 generated Lean source files byte-for-byte locally, including 67 groups, one data module, one replay module and one final proof module. Both generic proofs compile on the original Lean 4.36.0-rc2 artifact dependency closure with standard axioms. All 67 closure groups, 282 distinct primitive replays, exact live roster equality, and final proof module compiled locally with original dependency objects from accepted artifact 15316015110. Both `BB6.Agent17RunBlockProof.safeRC` and `safeLE` depend only on `propext`, `Classical.choice`, `Quot.sound`. The exact generated data and proof blobs are b2bf7ad2cfc1cc3b411e6b0374b98e4d436bfccb and 8efa4ec43b07425d676e52330cee73648795420e. Discovery is not a trusted step. The exported weighted bridge at threshold 4000 (blob f9651598c885e84085c472ae617b9a5c64835e7a) and the finite 3493-step last-hole proof (blob 17232fcd5afe602ae5661a08315e69d2692c406f) also compiled locally with only standard axioms. Exact 0RF parent base (blob c42a6ad6d7e950f7cd5a854fe0f3a1c48cd93aa3) compiled locally.
 
 The 0RF parent integration is in [commit fe3ecc64](https://github.com/FlareZ123/bb6/commit/fe3ecc6439b27de248ee8dbcd54bc4d5ae82490f); [CI 46284460275](https://github.com/FlareZ123/bb6/actions/runs/46284460275) checks the complete generated cover at threshold 4000. Re-running the scanner with all 3500 candidate target tables yielded 0 open, 33357 last-hole leaves, 132332 cycle leaves, and 7356 split nodes. That census is not source acceptance; only the complete parent root can close this child in the E0=0RE join.
+
+## E1=0LD six-hole candidate
+
+The exact parent `1RB---1RC---0RD---1LE---0RE0LD------` has D1 first queried at step 8. Scan depth 6, cut 5, cap 1000 produced 7151 open leaves. Ordinary FAR/late-state closes 7094 (5762/1332); extended block-RLE closes 55; the final two are:
+
+- `1RB1LD1RC0RF0RD0RA1LE0LA0RE0LD1RE---`: multi-phase block-RLE descriptor (width 4, runs 2, cap 1, modulus 1), 26822 reachable configurations. Discovery only; standard FAR checker will validate it.
+- `1RB1LD1RC1RF0RD0RA1LE0LA0RE0LD1RE---`: exact F1 query at step 2737. The source `Raw133E0RE0LDFinite.lean` (blob 4fa986c85fba0155b3b46d59e334118d1ffbedcd) and parent base c13c1ed0326533b6cd5761a0df4a852572571e2e compiled locally using the same accepted Lean dependency objects. Finite safe theorem uses only standard axioms, bound 3000.
+
+The complete candidate target list leaves zero scanner residuals. Full generated parent source check remains necessary.
+
+## E1=1LC six-hole candidate
+
+The exact parent `1RB---1RC---0RD---1LE---0RE1LC------` has D1 first queried at step 7. Of 5462 initial scanner leaves, ordinary FAR/late-state close 5451, extended block-RLE nine more. One of the last two, `1RB---1RC0RF0RD1LD1LE1LA0RE1LC0LD0RF`, is now locally Lean-proved nonhalting by the radix-four invariant of Raw133LeftOdoRE.lean (blob 13f795eb54cb6a47b0c91b1114bbd3c1722c611a). Unlike the earlier 0RD variant, its three ordinary digit increments and the blank extension are all seven primitive steps; the first canonical word is reached after 20 steps. The original 0RD proof's carry/reset induction applies with those exact changed replay times. The exported safe theorem has only standard axioms. The remaining holdout is `1RB0RF1RC0LB0RD1LA1LE1RD0RE1LC---1RA` with F0 undefined. At C1 checkpoints, simulations suggest all right one-runs are even; proving a closed invariant is outstanding.
