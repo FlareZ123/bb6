@@ -112,10 +112,23 @@ jobs:
             lean -o "$E/PacketSource.olean" "$E/PacketSource.lean"
             Z=im-results/agent2-packet-shift
             lean -o "$Z/BoundaryBZero.olean" "$Z/BoundaryBZero.lean"
+            lean -o "$A/ExceptionalBRejoin.olean" "$A/ExceptionalBRejoin.lean"
+            lean -o "$A/ExceptionalBGeneral.olean" "$A/ExceptionalBGeneral.lean"
+            lean -o "$B/A1100.olean" "$B/A1100.lean"
+            for module in EOneTripleReturn NoEarlierF E111FirstReturn PrefixNoF ATenFirstReturn ACodeFirstReturn PrefixENoFSource; do
+              lean -DmaxRecDepth=8192 -o "$D/$module.olean" "$D/$module.lean"
+            done
+            lean -DmaxRecDepth=8192 -o "$P/E110111First.olean" "$P/E110111First.lean"
+            for module in A1100First A110111 A110111First AExceptionalClosure A110111CodeFirst; do
+              lean -DmaxRecDepth=8192 -o "$B/$module.olean" "$B/$module.lean"
+            done
+            lean -o "$Z/AP2PacketBoundarySource.olean" "$Z/AP2PacketBoundarySource.lean"
             X=im-results/agent37-d2-root
-            lean -o "$X/BlankD2FirstExceptionRejoin.olean" "$X/BlankD2FirstExceptionRejoin.lean" 2>&1 | tee /tmp/d2-first-exception.log
+            lean -o "$X/D2Arithmetic.olean" "$X/D2Arithmetic.lean" 2>&1 | tee /tmp/d2-first-exception.log
+            lean -o "$X/D2Q4Rejoin.olean" "$X/D2Q4Rejoin.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$X/BlankD2ThreeRejoins.olean" "$X/BlankD2ThreeRejoins.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
             if grep -Eq 'sorryAx|native_decide' /tmp/d2-first-exception.log; then
-              echo "Forbidden axiom or native_decide in D2 first-exception proof"
+              echo "Forbidden axiom or native_decide in D2 three-excursion proof"
               exit 1
             fi
           fi
