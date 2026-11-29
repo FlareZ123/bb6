@@ -334,5 +334,29 @@
       "Raw36D122RecursiveGrowth",
       "BB6.Agent29D122RecursiveGrowth"
     ]
+  ],
+  [
+    "1RB---_1RC1RA_0RD0RA_0LD1RE_1LF0RE_1RC0LF",
+    [
+      "h",
+      "Raw36D122VariableRecords",
+      "BB6.Agent29D122VariableRecords.V3"
+    ]
+  ],
+  [
+    "1RB0RE_1RC0LB_0RD1RF_0LD1RE_1LB0RF_1RA---",
+    [
+      "h",
+      "Raw36D122VariableRecords",
+      "BB6.Agent29D122VariableRecords.V22"
+    ]
+  ],
+  [
+    "1RB1RC_1RC0LB_0RD0RF_0LD1RE_1LB0RE_1RA---",
+    [
+      "h",
+      "Raw36D122VariableRecords",
+      "BB6.Agent29D122VariableRecords.V23"
+    ]
   ]
 ]
