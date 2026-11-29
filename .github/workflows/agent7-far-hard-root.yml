@@ -1,5 +1,5 @@
 name: Agent 7 hard-root FAR search
-run-name: "Agent 7 FAR: code=${{ inputs.solver_code }} line=${{ inputs.solver_line }} raw110=${{ inputs.raw110_only }} kid=${{ inputs.raw110_partial_kid }}"
+run-name: "Agent 7 FAR: code=${{ inputs.solver_code }} line=${{ inputs.solver_line }} raw110=${{ inputs.raw110_only }} kid=${{ inputs.raw110_partial_kid }} f344-block=${{ inputs.f344_block_model }}"
 on:
   workflow_dispatch:
     inputs:
@@ -17,6 +17,10 @@ on:
         default: false
       raw110_only:
         description: Verify the raw110 first-hole partial coverage and canonical roster graft
+        type: boolean
+        default: false
+      f344_block_model:
+        description: Independently audit the corrected F344 four-cell block transducer
         type: boolean
         default: false
       wide132_only:
@@ -72,7 +76,7 @@ permissions:
   contents: read
 jobs:
   hard-roster:
-    if: ${{ !inputs.raw110_only }}
+    if: ${{ !inputs.raw110_only && !inputs.f344_block_model }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -281,6 +285,41 @@ jobs:
             /tmp/far-smt.log
             /tmp/a7-sibling-proof.log
             /tmp/depth-eight-one-hole-roster.txt
+          if-no-files-found: warn
+
+  f344-block-model:
+    if: ${{ inputs.f344_block_model }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute and independently audit the F344 block transducer
+        run: |
+          set -euo pipefail
+          python3 im-results/agent50-f344-block-transducer/derive.py > /tmp/f344-block.csv 2> /tmp/f344-block-summary.json
+          python3 im-results/agent50-f344-block-transducer/audit_direct.py > /tmp/f344-block-direct-audit.json
+          cat /tmp/f344-block-summary.json
+          cat /tmp/f344-block-direct-audit.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("/tmp/f344-block-summary.json").read_text())
+          direct = json.loads(Path("/tmp/f344-block-direct-audit.json").read_text())
+          assert summary["inputs"] == direct["checked_inputs"] == 384
+          for key in ("exits", "halts", "loops", "max_steps", "halt_blocks_by_control"):
+              assert summary[key] == direct[key], (key, summary[key], direct[key])
+          assert summary["exits"] == 331 and summary["halts"] == 53
+          assert summary["max_steps"] == 13 and summary["loops"] == 0
+          print("F344_DIRECT_BLOCK_AUDIT_OK: 384/384 exact transducer entries agree")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-block-transducer-audit
+          path: |
+            /tmp/f344-block.csv
+            /tmp/f344-block-summary.json
+            /tmp/f344-block-direct-audit.json
           if-no-files-found: warn
 
   raw110-parts:
