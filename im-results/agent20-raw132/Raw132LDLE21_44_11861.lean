@@ -205,7 +205,7 @@ theorem wordRun (v : Variant) (w : Word) (L : List Bool) :
     have h3 := clear12 v L (z2 ++ rep triple (n+1) ++ encode (next w))
     simp only [List.append_assoc] at h0 h1 hk h2 h3
     have h := join0 (join0 (join0 (join0 h0 h1) hk) h2) h3
-    refine ⟨_,?_⟩
+    refine ⟨carryCost v + pushCost v*(n+1) + k + 15*(n+1) + 12,?_⟩
     simpa only [encode,next,rep,ones4,triple,z2,z12,List.append_assoc] using h
 
 def config (v : Variant) (n : Nat) (w : Word) : Z0 :=
