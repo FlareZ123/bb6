@@ -559,7 +559,9 @@ def compile_closure(
         for module, source in sources.items():
             target = workdir / (module.replace(".", "/") + ".lean")
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
+            # A verified merged closure can also be the output workspace.
+            # The exact source already exists at its destination in that case.
+            copy_precompiled_object(source, target)
 
         env = os.environ.copy()
         env["LEAN_PATH"] = str(workdir)

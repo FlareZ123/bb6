@@ -70,7 +70,25 @@ def main():
         MODULE.copy_precompiled_object(source, target)
         assert target.read_bytes() == b"verified-precompiled-object"
 
-    print("PASS: module resolution and in-place precompiled object reuse")
+    # Exercise the real source-staging loop (not only the object-copy helper).
+    # A mock Lean executable is sufficient here: the regression is the
+    # SameFileError raised before any kernel invocation.
+    with tempfile.TemporaryDirectory(prefix="bb6-source-inplace-") as tmp:
+        work = Path(tmp)
+        source = work / "BB6InplaceSourceProbe.lean"
+        source.write_text("theorem inplaceProbe : True := True.intro\n", encoding="utf-8")
+        from unittest.mock import patch
+        import subprocess
+        def fake_run(args, **kwargs):
+            assert args[0] == "lean"
+            Path(args[2]).write_bytes(b"mock-object")
+            return subprocess.CompletedProcess(args, 0, "")
+        with patch.object(MODULE.subprocess, "run", side_effect=fake_run):
+            MODULE.compile_closure([source], work, 1, "lean", extra_source_roots=[work])
+        assert source.read_text() == "theorem inplaceProbe : True := True.intro\n"
+        assert source.with_suffix(".olean").read_bytes() == b"mock-object"
+
+    print("PASS: module resolution and in-place source/object reuse")
 
 
 if __name__ == "__main__":

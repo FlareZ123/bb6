@@ -1036,9 +1036,10 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          ROOT_SOURCE=$(find /tmp/rb-reuse-root -name Raw54RBChoiceBranchClosed.lean -print -quit)
-          ROOT_GENERATED=$(dirname "$ROOT_SOURCE")
-          ROOT_COMPILED=$(find /tmp/rb-reuse-root -name Raw54RBChoiceBranch.olean -print -quit | xargs -r dirname)
+          ROOT_GENERATED=/tmp/rb-reuse-root/rb-root/generated
+          ROOT_COMPILED=/tmp/rb-reuse-root/rb-root/compiled
+          ROOT_SOURCE="$ROOT_COMPILED/Raw54RBChoiceBranchClosed.lean"
+          cmp "$ROOT_SOURCE" "$ROOT_GENERATED/Raw54RBChoiceBranchClosed.lean"
           LEDGER_SOURCE=$(find /tmp/rb-reuse-ledger -name Raw54RBResidualClosed.lean -print -quit)
           LEDGER_GENERATED=$(dirname "$LEDGER_SOURCE")
           LEDGER_MANIFEST=$(find /tmp/rb-reuse-ledger -path '*/compiled/manifest.json' -print -quit)
@@ -1053,16 +1054,19 @@ jobs:
           test -f "$LEDGER_MANIFEST"
           test -f "$TREE"
           test -f "$BANK"
-          python - "$ROOT_SOURCE" <<'PY'
+          python - "$ROOT_SOURCE" "$ROOT_GENERATED/Raw54RBChoiceBranchClosed.lean" <<'PY'
           from pathlib import Path
           import sys
-          p = Path(sys.argv[1])
-          s = p.read_text()
           old = "BB6.Agent8Raw54.RBResidualClosed.censusCodes"
           new = "BB6.Agent8Raw54.RBCodeData.censusCodes"
-          assert s.count(old) == 1, f"expected one stale namespace reference, found {s.count(old)}"
-          p.write_text(s.replace(old, new))
+          for name in sys.argv[1:]:
+              p = Path(name)
+              s = p.read_text()
+              assert s.count(old) == 1, f"expected one stale namespace reference, found {s.count(old)}"
+              p.write_text(s.replace(old, new))
           PY
+          # Never reuse the failed final module, even if an object was left behind.
+          rm -f "$ROOT_COMPILED/Raw54RBChoiceBranchClosed.olean" "$ROOT_COMPILED/Raw54RBChoiceBranchClosed.ilean"
           while IFS= read -r -d '' src; do
             rel="${src#"$LEDGER_COMPILED"/}"
             mkdir -p "$ROOT_COMPILED/$(dirname "$rel")"
@@ -1074,7 +1078,7 @@ jobs:
             --source-root "$LEDGER_GENERATED" \
             --workdir "$ROOT_COMPILED" \
             --manifest "$ROOT_COMPILED/precompiled-manifest.json" \
-            --manifest-only --artifact-dir "$ROOT_COMPILED" --allow-missing-objects \
+            --manifest-only --artifact-dir "$ROOT_COMPILED" --allow-missing-objects --require-source-copy \
             "$ROOT_SOURCE" 2>&1 | tee /tmp/rb-root-repair-manifest.log
           NS=BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranchClosed.cover
           python tools/lean_compile_closure.py \
@@ -1096,9 +1100,9 @@ jobs:
             --provenance-input "$LEDGER_SOURCE" \
             "$ROOT_SOURCE" 2>&1 | tee /tmp/rb-root-repair.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/rb-root-repair.log "$NS"
-          mkdir -p /tmp/rb-root/generated /tmp/rb-root/compiled /tmp/rb-ledger/compiled /tmp/rb-ledger/generated
-          cp -a "$ROOT_GENERATED/." /tmp/rb-root/generated/
-          cp -a "$ROOT_COMPILED/." /tmp/rb-root/compiled/
+          mkdir -p /tmp/rb-root /tmp/rb-ledger/compiled /tmp/rb-ledger/generated
+          mv "$ROOT_GENERATED" /tmp/rb-root/generated
+          mv "$ROOT_COMPILED" /tmp/rb-root/compiled
           cp "$LEDGER_MANIFEST" /tmp/rb-ledger/compiled/manifest.json
           cp "$LEDGER_SOURCE" /tmp/rb-ledger/generated/Raw54RBResidualClosed.lean
           cp /tmp/rb-root-repair.log /tmp/rb-root/check.log
@@ -1112,6 +1116,8 @@ jobs:
             /tmp/rb-root/compiled
             /tmp/rb-root/check.log
             /tmp/rb-root/manifest-repair.log
+            /tmp/rb-root-repair.log
+            /tmp/rb-root-repair-manifest.log
             /tmp/rb-ledger/compiled/manifest.json
             /tmp/rb-ledger/generated/Raw54RBResidualClosed.lean
           if-no-files-found: warn

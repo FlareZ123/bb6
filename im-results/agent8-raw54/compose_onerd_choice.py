@@ -40,8 +40,12 @@ def download(run, label, dst, job=None, artifact_id=None):
         assert meta["conclusion"] == "success", (label, run, meta["conclusion"])
     else:
         jobs = api(prefix + "/jobs?per_page=100")["jobs"]
-        matches = [j for j in jobs if j["name"] == job]
-        assert len(matches) == 1 and matches[0]["conclusion"] == "success", (label, run, matches)
+        # A repaired child has the same artifact/theorem contract but a
+        # distinct job name. Require exactly one successful permitted job;
+        # the alternate dispatcher job is normally skipped.
+        permitted = {job} if isinstance(job, str) else set(job)
+        matches = [j for j in jobs if j["name"] in permitted and j["conclusion"] == "success"]
+        assert len(matches) == 1, (label, run, permitted, matches)
     arts = api(prefix + "/artifacts?per_page=100")["artifacts"]
     matches = [a for a in arts if a["name"] == label and not a["expired"]]
     assert len(matches) == 1, (label, run, matches)
