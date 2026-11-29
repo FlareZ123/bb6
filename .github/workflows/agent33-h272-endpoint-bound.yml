@@ -1,0 +1,46 @@
+name: Agent33 H272 endpoint certificate bridge
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent33-h272-endpoint-bound.yml'
+      - 'im-results/agent33-h272-endpoint-bound/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Unpack canonical source
+        run: python im-results/agent13-coverage/unpack.py
+      - name: Compile complete H272 coverage adapter
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/a33-h272-endpoint --jobs 4 \
+            --manifest /tmp/a33-h272-endpoint/manifest.json \
+            --label "Agent33 H272 endpoint-only certificate bridge" \
+            --theorem H272EndpointCover.endpoint_cover \
+            im-results/agent33-h272-endpoint-bound/H272EndpointCover.lean \
+            2>&1 | tee /tmp/a33-h272-endpoint.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/a33-h272-endpoint.log; then exit 1; fi
+          grep -F 'H272EndpointCover.endpoint_cover' /tmp/a33-h272-endpoint.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent33-h272-endpoint-bridge
+          path: |
+            /tmp/a33-h272-endpoint.log
+            /tmp/a33-h272-endpoint/*.olean
+            /tmp/a33-h272-endpoint/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
