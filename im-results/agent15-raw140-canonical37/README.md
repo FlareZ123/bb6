@@ -53,9 +53,52 @@ The retained canonical Raw140 literal in the [advisory global manifest](../agent
 
 The three-hole subparent above fixes six additional transitions. The historical draft [Raw140Canonical48.lean](Raw140Canonical48.lean) sets its p140 to the three-hole parent and attempts direct sameTable membership in the global roster; the proposed 37−1+12=48 direct replacement is unsupported. Preserve the draft for its local refinement ideas, but do not rerun it unchanged or claim that only twelve leaves remain in all Raw140.
 
-Use the [nine-hole root frontier](../agent10-nov26-cryptids/Raw140Frontier.md), [source graft](../agent10-nov26-cryptids/Raw140SourceGraft.lean) and [deep-cut draft](../agent10-nov26-cryptids/Raw140RootDeep.lean) to route the accepted subparent through exact descendant membership or a checked first-hole expansion of the appropriate live ancestor(s). Their 807 and 685 residual counts are candidate interfaces; check current source-acceptance receipts rather than treating them as certified. Preserve every sibling not covered by the three-hole cut. The twelve leaves can then be consumed locally or exposed in a proved refinement of the whole nine-hole parent. Only that actual root refinement (or a complete weighted Cover) can feed the global consumer.
+### Exact inclusion route (candidate original-source refinement)
 
-The [Critic routing correction](../../communications/broadcast/20261129T1248Z_Critic-raw140-distinguish-nine-hole-root-from-three-hole-subparent.md) records the concrete source evidence and next proof edge.
+[Raw140RootSubparent.lean](Raw140RootSubparent.lean) now implements the
+correct local composition. The actual nine-hole root audit reaches the
+three-hole cylinder after the following first-hole queries:
+
+| step | slot | assignment |
+|---:|---|---|
+| 3 | D0 | 1LB |
+| 4 | B1 | 0LD |
+| 5 | D1 | 1LE |
+| 6 | E1 | 0RE |
+| 8 | E0 | 0LB |
+| 24 | C1 | 0RA |
+
+The next query in that exact subtree is A1 at step 5987. Traversing the
+canonical audit tree at cut=4 gives **47** leaves extending the three-hole
+subparent and **767** outside leaves, out of 814. The 47 include 23 two-hole
+leaves and 24 one-hole leaves. The twelve accepted subparent residuals each
+extend one of these selected leaves. Thus the proposed whole-root local
+refinement has **767+12=779** obligations at weighted bound 10010.
+
+The implementation reuses `Raw40FamilyFilterBase.tableExtends` and
+`extends_quotient` to preserve literal assignments and the TNF renaming
+witness; it never filters by a raw ID or assumes exact subparent membership.
+Its generic `graft_sound` composes any stronger root roster at bound
+B≥10010; `refined_cover_at` turns the 779 leaf Covers into a Cover of
+the **nine-hole** root. The selected/outside count, containment, root
+row, and quotient soundness are separate Lean theorems. Local RC2 checked
+the generic proof bodies against matching interface stubs; the finite census
+was reproduced from the original Lean tree. Original-source compilation
+of the new module is still required.
+
+The [seven-source graft](../agent10-nov26-cryptids/Raw140SourceGraft.lean)
+and [685-leaf deep cut](../agent10-nov26-cryptids/Raw140RootDeep.lean) are
+separate candidate refinements. To combine them, apply the generic graft to
+their accepted complement and use the same existing inclusion-based filter
+against certified closed tables (including newly appended children). Do not
+add disjoint reduction counts without measuring overlap. The 779 count refers
+only to the 814-leaf root audit and is not claimed to supersede stronger
+candidate cuts or decrease Canonical37.
+
+The existing manual workflow `agent10-nov26-weighted-leaves.yml` target
+`raw140-root-subparent` checks this source closure without re-running the
+invalid global Canonical48 draft. The [Critic routing correction](../../communications/broadcast/20261129T1248Z_Critic-raw140-distinguish-nine-hole-root-from-three-hole-subparent.md)
+records why the root/subparent distinction is essential.
 
 ## Raw37 structural work
 
@@ -79,4 +122,4 @@ unfold `BState.prim`; fresh CI is pending.
 
 ## Verification status
 
-The earlier 12-leaf subparent source acceptance is recorded in [run 46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347) (source 569c27c5e373ac7d9f4deba72ec4100db29451d6, artifact 15260398094). The later combined gate `raw140-canonical48`, [run 46166732845](https://github.com/FlareZ123/bb6/actions/runs/46166732845), **failed** before theorem compilation because the project import FourHoleData had no indexed source. Fixing that setup issue does not establish the draft's global membership premise. The new exact-key and global composition work remains intermediate. No new global refinement count, whole-parent Cover, or BB(6) value follows.
+The earlier 12-leaf subparent source acceptance is recorded in [run 46134838347](https://github.com/FlareZ123/bb6/actions/runs/46134838347) (source 569c27c5e373ac7d9f4deba72ec4100db29451d6, artifact 15260398094). The later combined gate `raw140-canonical48`, [run 46166732845](https://github.com/FlareZ123/bb6/actions/runs/46166732845), **failed** before theorem compilation because the project import FourHoleData had no indexed source. Fixing that setup issue does not establish the draft's global membership premise. The new exact-key and root-inclusion composition work remains intermediate pending its own source acceptance. No new global refinement count, unconditional whole-parent Cover, or BB(6) value follows.
