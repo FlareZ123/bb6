@@ -90,6 +90,36 @@ def main():
         roots[root.name] = raw39.sha(root)
         profiles.update(p)
 
+    # Preserve the exact Raw39 1LE source manifest and accepted-parent receipt.
+    # Raw39LAComplete is generated, not tracked; a later Canonical37 closure must
+    # regenerate it and bind both its source and .olean hashes to this producer pin.
+    parent_root = work / "raw39-parent" / "accepted"
+    parent_receipt_path = parent_root / "evidence" / "parent-accepted.json"
+    metadata_root = parent_root / "metadata"
+    assert parent_receipt_path.is_file(), parent_receipt_path
+    parent_receipt = json.loads(parent_receipt_path.read_text())
+    manifest_matches = []
+    for manifest_path in sorted(metadata_root.rglob("manifest.json")):
+        candidate = json.loads(manifest_path.read_text())
+        raw39la = [item for item in candidate.get("modules", [])
+                   if item.get("module") == "Raw39LAComplete"]
+        if raw39la:
+            assert len(raw39la) == 1
+            manifest_matches.append((manifest_path, candidate, raw39la[0]))
+    assert len(manifest_matches) == 1, (
+        "expected exactly one accepted Raw39LAComplete source manifest; "
+        f"found {len(manifest_matches)}"
+    )
+    raw39_manifest_path, raw39_manifest, raw39la_entry = manifest_matches[0]
+    onele_producer = parent_receipt["producers"]["1LE"]
+    assert raw39_manifest["artifact_name"] == "raw39-1LE-semantic-proof"
+    assert str(raw39_manifest["workflow"]["run_id"]) == str(onele_producer["run_id"])
+    assert raw39_manifest["proof_source_revision"] == onele_producer["source_revision"]
+    assert raw39_manifest["workflow"]["run_id"] == onele_producer["run_id"]
+    assert raw39la_entry["source_sha256"] and raw39la_entry["olean_sha256"]
+    shutil.copy2(parent_receipt_path, evidence / "raw39-parent-accepted.json")
+    shutil.copy2(raw39_manifest_path, evidence / "raw39-la-source-manifest.json")
+
     # Preserve only the generated Raw39 replay sources before reclaiming the
     # bulky staging directory.  A later Canonical37 closure export needs these
     # exact source files to rebuild the import graph; the copied .olean objects
