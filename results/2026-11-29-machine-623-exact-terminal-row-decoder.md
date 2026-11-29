@@ -85,3 +85,28 @@ Neither profile contains **sorryAx**. The overall **exact-root-tree** workflow l
 A blank-root halt would still need to be shown to reach one of these exact terminal rows, or the rows would need to be excluded for all authentic root histories. The finite 9,968-window exact-seed replay in [ExactSeedEdgeProduct.md](../im-results/agent27-623-root-scan/ExactSeedEdgeProduct.md) supplies computational evidence and a low-boundary/low-extension interface, but it does not establish all-time closure. The integrated four-step blank-root tree is being repaired separately in [ExactRootTerminalTree.lean](../im-results/agent27-623-gap-two-three-step/ExactRootTerminalTree.lean).
 
 Thus this result is an exact, source-certified terminal-state classification for an active BB(6) holdout—not a halting or nonhalting verdict.
+
+
+## Four-step exact blank-root terminal forest
+
+The source-faithful exact-root-tree development now gives a necessary-and-sufficient reduction of halting to a hit of an explicit finite set. In `im-results/agent27-623-gap-two-three-step/ExactRootTerminalTree.lean`:
+
+```lean
+halt_iff_rootForest_hit :
+  BusyBeaver.IsHalt target ↔
+    ∃ q t u v, run t = some (.D u v) ∧ (u,v) ∈ rootForest q
+```
+
+Here `rootForest q` is obtained by taking every exact terminal row at minimum counter (q), then enumerating all four-step guarded inverse-parent paths. The guard `ready` is checked at every level; invalid decoder rows are not admitted. The finite list has the explicit scale bound
+
+[
+  2(q+3)\le 3^\ell
+  \quad\Longrightarrow\quad
+  |\operatorname{rootForest}(q)|\le16(4\ell+5).
+]
+
+The reverse implication is also formalized: any hit of the forest reaches an exact terminal row in four source transitions and then halts on the fifth high-level step. Thus the forest is not merely a necessary over-approximation.
+
+**Verification.** Pinned-source workflow run [46303502034](https://github.com/FlareZ123/bb6/actions/runs/46303502034) passed the full dependency closure and the separate axiom audit. The theorem `halt_iff_rootForest_hit` depends only on `[propext, Classical.choice, Quot.sound]`; its proof has no `native_decide`, `Lean.ofReduce`, or `sorryAx` dependency. To obtain this profile, all 26 finite root checkpoints at steps 32–55 in the four supporting modules were replaced by `decide +kernel`; the independent checkpoint test passed in run [46303005986](https://github.com/FlareZ123/bb6/actions/runs/46303005986).
+
+**Interpretation boundary.** This is an exact reduction of the #623 halting question to a (q)-indexed family of finite root-state sets. It does not bound (q), show that the authentic blank-root orbit avoids every `rootForest q`, or decide #623. The all-time root-reachability/exclusion problem remains open.
