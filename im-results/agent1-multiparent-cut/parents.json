@@ -770,5 +770,110 @@
     ],
     "auto_late_state_far": true,
     "native_late_state": true
+  },
+  "raw17_0lc_0rd_0re": {
+    "table": "1RB---1RC0LC1LB0RD0RE---------------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 7,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [
+      {
+        "table": "1RB0RC1RC0LC1LB0RD0RE0RF1LC0LE1RA---",
+        "module": "Raw17D0ReBlock0",
+        "width": 2,
+        "cap": 1,
+        "mod": 1,
+        "runs": 3,
+        "flip": false,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock0Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock0.safe"
+      },
+      {
+        "table": "1RB1LC1RC0LC1LB0RD0RE1RF---1LC0LA0RB",
+        "module": "Raw17D0ReBlock1",
+        "width": 2,
+        "cap": 1,
+        "mod": 2,
+        "runs": 1,
+        "flip": true,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock1Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock1.safe"
+      },
+      {
+        "table": "1RB1LD1RC0LC1LB0RD0RE1RF---1LC0LA0RB",
+        "module": "Raw17D0ReBlock2",
+        "width": 2,
+        "cap": 1,
+        "mod": 2,
+        "runs": 1,
+        "flip": true,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock2Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock2.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RE1RF---1LC0LE0RB",
+        "module": "Raw17D0ReBlock3",
+        "width": 2,
+        "cap": 1,
+        "mod": 2,
+        "runs": 1,
+        "flip": true,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock3Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock3.safe"
+      },
+      {
+        "table": "1RB1RC1RC0LC1LB0RD0RE1RF---1LC1LE0RA",
+        "module": "Raw17D0ReBlock4",
+        "width": 2,
+        "cap": 1,
+        "mod": 2,
+        "runs": 2,
+        "flip": false,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock4Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock4.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RE0LF1LC1RD1LD1LA",
+        "module": "Raw17D0ReBlock5",
+        "width": 2,
+        "cap": 1,
+        "mod": 1,
+        "runs": 2,
+        "flip": false,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock5Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock5.safe"
+      },
+      {
+        "table": "1RB1LF1RC0LC1LB0RD0RE1RC1RF1RD1LA---",
+        "module": "Raw17D0ReBlock6",
+        "width": 2,
+        "cap": 1,
+        "mod": 1,
+        "runs": 1,
+        "flip": false,
+        "left_mode": "runs",
+        "auto_bridge": true,
+        "import_module": "Raw17D0ReBlock6Consumer",
+        "safe": "BB6Generated.Raw17D0ReBlock6.safe"
+      }
+    ],
+    "auto_late_state_far": true,
+    "native_late_state": true
   }
 }
