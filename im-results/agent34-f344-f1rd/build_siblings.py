@@ -64,7 +64,24 @@ proofs = {
 }[move]
 assert set(proofs).isdisjoint(late)
 assert set(inventory) == set(proofs)|set(late), (inventory, proofs, late)
-bound = max([7014] + [v[0]+1 for v in late.values()])
+def incoming_delay(table):
+    # The unique hole is assigned halt. A zero-write path from any state
+    # into A contributes its length to the weighted score.
+    ds = [0]
+    for q0 in range(6):
+        q, seen, d = q0, set(), 0
+        while q not in seen:
+            if q == 0:
+                ds.append(d)
+                break
+            seen.add(q)
+            row = table[6*q:6*q+3]
+            if row == '---' or row[0] == '1':
+                break
+            q = ord(row[2]) - ord('A')
+            d += 1
+    return max(ds)
+bound = max([7014] + [v[0]+1+incoming_delay(v[3]) for v in late.values()])
 parent = "1RB0RC0LA---1LD---1LE---1RF------" + move
 subprocess.run([str(tools/"discover"), parent, "6", "1000", "5", "-", "-", str(data/move)], check=True)
 rows = (data/(move+".open")).read_text().splitlines()
