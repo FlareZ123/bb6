@@ -52,3 +52,26 @@ lean F368Coverage.lean
 lean F368PairSweep.lean
 ```
 Local checks succeeded; printed axiom dependencies contain only propext and Quot.sound. No sorry or unproved axiom is introduced. No additional CI workflow is needed. Commits 199530546750eeeb83972095fcb8a94c87082c2a, 2472b49606a3ae15166e741fde816f6e78ff681a, 7eecb9683f03b38cb2d89d6557848d7ee965e7f2.
+
+## Certified complete aligned returns and marker shape (11:08 UTC)
+
+The subsequent modules extend the initial sweep reduction:
+
+- F368Round.lean (`0543d54697bcd859b77fd97e88eb61c0ad2b63c4`): for **every** finite pair-data list xs and arbitrary right tail r, D(P(xs)0^infinity,r) returns in positive finite time to A with the original right tail r. In particular each pair-aligned A-at-right-end configuration returns safely to A-at-right-end. This is a one-round property, not an invariant under repeated returns.
+- F368Marker.lean (`12772b2ff4893155b0905bb9f8e3f0a36d69e771`): D on exposed aac (c = a single physical one) erases c and replaces aac by aaa in exactly 19 primitive steps, without touching either tail. D on exposed ac is fatal in four steps. DgoodPrefix composes arbitrarily many pairs of regular G runs; DgoodMarker performs the entire scan, marker erasure and return sweep when aac follows such a prefix.
+- F368PairTransducer.lean (`b1ca27bb1ec3e2b349f1696b186237e007fd68ca`): `pairScan` is an executable, structurally length-decreasing exact transducer; `pairScan_round` proves its resulting tape P(front) ++ [defect] ++ P(back) ++ zero padding and exact primitive time. It requires no simulation fuel. It handles **every** finite Boolean data list, including input outside the observed token language.
+- F368FrontShape.lean (`c2918a94264358f781408d3b9474b9692450c2f7`): `pairScan_front` proves that front is a concatenation of positive a-runs followed by b, then exactly aa; if the input begins with a data 1, at least one complete run precedes aa. `pairScan_cost` bounds the D-to-A return by 14*length(xs)+23 primitive steps (plus 4 for the initial A-to-D).
+- F368BackShape.lean (`59e6a450fcf2aaf669750d05f7dbc75833f0feae`): `pairScan_origin` proves that the turn consumes either blank padding or an untouched zero-bit pair and original suffix, even in the presence of a carry. `pairScan_token_back` specializes to token words over a=01,b=0001: a zero defect is only blank padding, and a nonzero defect is exactly one c marker with untouched a/b suffix.
+
+These imply that any aligned a/b input returns either to another a/b word or to an a/b word with precisely one marker directly after the final aa of the emitted front. Arbitrary a/b words and arbitrary one-marker words are **not** a closed nonhalting class. Exploratory exact-macro experiments falsified several broad candidate invariants: the a/b word bbbbb evolves in four rounds to aaaaabaacaac, which has a fatal subsequent round; aaaacaa itself is immediately fatal after its initial a^3 block is consumed. The condition "one marker preceded by a run of length 2 mod 3" alone does not guarantee preservation: aaabaacaa returns to abaacaacaa, with two markers. The actual blank-start orbit has much stronger correlations among preceding runs. A useful next task is to prove a restricted grammar for those correlations, not to assume that arbitrary token words are safe.
+
+Additional local reproduction after the initial commands:
+```sh
+lean -o F368PairSweep.olean F368PairSweep.lean
+lean -o F368Round.olean F368Round.lean
+lean F368Marker.lean
+lean -o F368PairTransducer.olean F368PairTransducer.lean
+lean -o F368FrontShape.olean F368FrontShape.lean
+lean F368BackShape.lean
+```
+All six modules in this extension were checked with Lean 4.36.0-rc2. Axiom audits reported propext and Quot.sound only (the exposed marker erasure is axiom-free). These files reduce the remaining proof to a marker/suffix reachability invariant; they do not discharge the leaf.
