@@ -1,7 +1,6 @@
 import TM23LocalDeps
 import BusyBeaver.Bridge
 import BusyBeaver.BB6.NonHalt.M_1RB0LA_1RC0RB_1LD1RB_0LA0LE_HHH1LF_1LA1LC
-import CryptidsTapeAdapter
 
 open BusyBeaver
 open BB6Coverage
