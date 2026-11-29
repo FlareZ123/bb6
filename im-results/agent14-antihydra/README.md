@@ -52,9 +52,20 @@ Dividing by `3^n` and taking the 2-adic limit yields the useful encoding
 
 This identifies the parity itinerary with the binary-digit choices in a 2-adic base-`3/2` expansion of 8. The identity is an elementary consequence of the recurrence; its usefulness for bounding prefix Hamming weight remains unexplored here.
 
+## Existing Lean formalization to build on
+
+A substantial external formalization already exists in [rwst/Antihydra-Basics](https://github.com/rwst/Antihydra-Basics), so the local arithmetic file below is a small independent rederivation, not a new reduction.
+
+- [`Antihydra.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Antihydra.lean) defines the six-state transition table and proves `antihydra_halts_iff`, linking the original machine to the mathematical model.
+- [`Basics.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Basics.lean) proves `Aiter_8_2_halt_iff_Diter_7_halt`. The exact remaining arithmetic question is whether there exists `i` such that `Diter (i+1) 7` is even and at least 5, `i % 3 = 2`, and
+  `sum_{j < i+1} (Diter j 7 % 2) = (i+1)/3`.
+- [`Constant.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Constant.lean) proves `Diter'_asymptotic` and `Diter'_eq_floor`: for the q=3 orbit there is a real constant K with `Diter k 7 = floor(K * (3/2)^k)`. This gives an analytic representation, but does not decide the parity-sum condition.
+
+The next research should exploit this exact floor representation to decide the parity-sum existence condition. Avoid rebuilding the already-proved TM-to-recurrence bridge unless an independent audit finds a defect.
+
 ## Repository formalization status
 
-`AntihydraRecurrence.lean` defines the integer orbit and proves the balance formula, the exact halting-count criterion, the necessary index congruence, and two one-step arithmetic identities. The workflow `.github/workflows/agent14-zerolf3862.yml` now has a dedicated `kind=antihydra` CI path. This is arithmetic groundwork only: the TM-to-recurrence macro proof and the all-time decision remain open.
+`AntihydraRecurrence.lean` defines the integer orbit and proves the balance formula, the exact halting-count criterion, the necessary index congruence, and two one-step arithmetic identities. The workflow `.github/workflows/agent14-zerolf3862.yml` now has a dedicated `kind=antihydra` CI path. This is a small local arithmetic rederivation; the external formalization above already contains the TM-to-recurrence proof. The all-time parity-sum decision remains open.
 
 ## Exact unresolved quantifier
 
