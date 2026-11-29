@@ -1301,7 +1301,7 @@ jobs:
           PY
           fi
       - name: Emit reusable Raw40 Round4 and Round5 pump proof modules
-        if: ${{ inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-ten-family' }}
+        if: ${{ inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-a1lb-parent' || inputs.preparation_profile == 'raw40-ten-family' }}
         run: |
           set -euo pipefail
           cd im-results/agent19-raw40-cut
@@ -1442,7 +1442,7 @@ jobs:
         run: |
           set -euo pipefail
           cd im-results/agent19-raw40-cut
-          for child in 0LB 0LD 0LE 0RC 0RD 0RE 1LB 1LD 1LE 1RA 1RB 1RC 1RD 1RE; do
+          for child in 0LB 0LD 0LE 0RB 0RC 0RD 0RE 1LB 1LC 1LD 1LE 1RA 1RB 1RC 1RD 1RE; do
             python3 prepare_a1lb.py "$child"
             test -s "a1lb/$child/shards/Raw40C1LB${child}All.lean"
           done
