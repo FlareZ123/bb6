@@ -102,7 +102,9 @@ def cost (n : Nat) : Nat := 9+4*(n)+26*(n)+65+18*(n)+18+12*(n)+17+4*(n)+2+26*(n)
 
 theorem growth (n : Nat) : run0 p (cost n) (C n) = some (C (n+1)) := by
   have h := (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (s0 n) (s1 n)) (s2 n)) (s3 n)) (s4 n)) (s5 n)) (s6 n)) (s7 n)) (s8 n)) (s9 n)) (s10 n)) (s11 n)) (s12 n)) (s13 n)) (s14 n)) (s15 n))
-  change run0 p (cost n) (C n) = some ⟨1,[false,true],[true,false,true,false] ++ rep [true,false,true,false] (n) ++ [true,false,true,true,false,true,true,false,true,true,false,true,true,false] ++ rep [true,false,true,true,false,true,true,false,true,true,false,true,true,false] (n) ++ [true,false,true,true,false,true,true,false,true,true,false,true,true,false,true,false,true,false]⟩
+  have hc : C (n+1) = ⟨1,[false,true],[true,false,true,false] ++ rep [true,false,true,false] (n) ++ [true,false,true,true,false,true,true,false,true,true,false,true,true,false] ++ rep [true,false,true,true,false,true,true,false,true,true,false,true,true,false] (n) ++ [true,false,true,true,false,true,true,false,true,true,false,true,true,false,true,false,true,false]⟩ := by
+    simp only [C,rep,List.append_assoc,List.cons_append]
+  rw [hc]
   rw [← final_r n]
   exact h
 

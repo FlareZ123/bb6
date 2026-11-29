@@ -190,11 +190,15 @@ theorem advance (n k : Nat) (b : Bool) : run0 p (40*n+80) (C n (k+1) b) = some (
 
 theorem reset0 (n : Nat) : run0 p (98*n+321) (C n 0 false) = some (C 0 (n+3) true) := by
   have h := reset0_all n
-  simpa only [C,rep,if_false,if_true,List.nil_append,List.append_nil,List.append_assoc,List.cons_append,show n+3=n+1+1+1 by omega] using h
+  unfold C
+  rw [← repadd [true,false,true,false,true,true] n 3]
+  simpa only [rep,List.nil_append,List.append_nil,List.append_assoc,List.cons_append,Bool.false_eq_true,if_false,if_true] using h
 
 theorem reset1 (n : Nat) : run0 p (58*n+149) (C n 0 true) = some (C 0 (n+2) false) := by
   have h := reset1_all n
-  simpa only [C,rep,if_false,if_true,List.nil_append,List.append_nil,List.append_assoc,List.cons_append,show n+2=n+1+1 by omega] using h
+  unfold C
+  rw [← repadd [true,false,true,false,true,true] n 2]
+  simpa only [rep,List.nil_append,List.append_nil,List.append_assoc,List.cons_append,Bool.false_eq_true,if_false,if_true] using h
 
 def triple : Nat → Nat × Nat × Bool
   | 0 => (0,1,false)

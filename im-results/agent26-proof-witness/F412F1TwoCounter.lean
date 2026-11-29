@@ -105,7 +105,9 @@ theorem reset_word (n : Nat) : [false,true,true,false,true,true,true,true,true,t
 
 theorem reset_norm (n : Nat) : (C 0 (2*n+6)).l = [false,true,true,false,true,true] ++ rep [true,true,true,true,true,true] n ++ [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,true] := by
   change [false,true,true,false,true,true] ++ rep [true,true,true] (2*n+6) ++ [true,false,true] = [false,true,true,false,true,true] ++ rep [true,true,true,true,true,true] n ++ [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,false,true]
-  simpa only [List.nil_append,List.append_nil,List.append_assoc,List.cons_append] using (expand [false,true,true,false,true,true] [true,true,true] [true,false,true] 2 6 n)
+  have h := expand [false,true,true,false,true,true] [true,true,true] [true,false,true] 2 6 n
+  change _ = _ at h
+  simpa only [rep,List.nil_append,List.append_nil,List.append_assoc,List.cons_append] using h
 
 theorem reset_all (n : Nat) : run0 p (76*n+222) (C n 0) = some (C 0 (2*n+6)) := by
   have h := (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (reset0 n) (reset1 n)) (reset2 n)) (reset3 n)) (reset4 n)) (reset5 n)) (reset6 n)) (reset7 n)) (reset8 n)) (reset9 n)) (reset10 n)) (reset11 n)) (reset12 n)) (reset13 n)) (reset14 n)) (reset15 n)) (reset16 n))
@@ -244,7 +246,9 @@ theorem reset_word (n : Nat) : [false,true,true,false,true,true,true,false,true,
 
 theorem reset_norm (n : Nat) : (C 0 (3*n+6)).l = [false,true,true,false,true,true] ++ rep [true,false,true,true,false,true,true,false,true] n ++ [true,false,true,true,false,true,true,false,true,true,false,true,true,false,true,true,false,true,true,false,true] := by
   change [false,true,true,false,true,true] ++ rep [true,false,true] (3*n+6) ++ [true,false,true] = [false,true,true,false,true,true] ++ rep [true,false,true,true,false,true,true,false,true] n ++ [true,false,true,true,false,true,true,false,true,true,false,true,true,false,true,true,false,true,true,false,true]
-  simpa only [List.nil_append,List.append_nil,List.append_assoc,List.cons_append] using (expand [false,true,true,false,true,true] [true,false,true] [true,false,true] 3 6 n)
+  have h := expand [false,true,true,false,true,true] [true,false,true] [true,false,true] 3 6 n
+  change _ = _ at h
+  simpa only [rep,List.nil_append,List.append_nil,List.append_assoc,List.cons_append] using h
 
 theorem reset_all (n : Nat) : run0 p (132*n+258) (C n 0) = some (C 0 (3*n+6)) := by
   have h := (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (reset0 n) (reset1 n)) (reset2 n)) (reset3 n)) (reset4 n)) (reset5 n)) (reset6 n)) (reset7 n)) (reset8 n)) (reset9 n)) (reset10 n)) (reset11 n)) (reset12 n)) (reset13 n)) (reset14 n)) (reset15 n)) (reset16 n))
