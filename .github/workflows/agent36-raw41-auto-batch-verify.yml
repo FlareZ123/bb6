@@ -73,9 +73,9 @@ jobs:
             lean -o "$SRC/$MOD"Branch$n.olean "$SRC/$MOD"Branch$n.lean 2>&1 | tee /tmp/a36-batch-branch-$n.log
           done
           lean -o "$SRC/$MOD"Closed.olean "$SRC/$MOD"Closed.lean 2>&1 | tee /tmp/a36-batch-closed.log
-          grep -F "\${MOD}_bound" /tmp/a36-batch-closed.log
+          grep -F "${MOD}_bound" /tmp/a36-batch-closed.log
           if grep -ER 'sorryAx|native_decide' /tmp/a36-batch-*.log; then exit 1; fi
-          echo "CERTIFIED: full original-source mixed FAR and affine pumping child \${MOD}"
+          echo "CERTIFIED: full original-source mixed FAR and affine pumping child ${MOD}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
