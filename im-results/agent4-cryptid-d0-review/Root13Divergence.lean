@@ -559,6 +559,7 @@ theorem root13P_mod27 : root13P % 27 = 16 := by
   have h := Nat.mod_mod_of_dvd root13P hdiv
   rw [root13P_mod2187] at h
   norm_num at h
+  omega
 
 theorem three_eight_pow_ten_root13P_mod81 :
     (3*8^10*root13P) % 81 = 21 := by
