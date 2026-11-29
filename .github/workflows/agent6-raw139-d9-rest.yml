@@ -1,4 +1,4 @@
-name: Agent6 Raw139 D0=9 remaining exact children (manual)
+name: Agent6 Raw139 D0=6 or D0=9 remaining exact children (manual)
 on:
   workflow_dispatch:
     inputs:
@@ -10,10 +10,16 @@ on:
         description: Run containing agent6-raw139-d9-core
         type: string
         required: true
-      child_code:
-        description: Only run the selected D0=9 action code
+      d0_code:
+        description: Select the exact D0 cylinder
         type: choice
-        options: ['16', '17', '18', '19']
+        options: ['6', '9']
+        default: '9'
+        required: true
+      child_code:
+        description: C1 action (D6 ordinary branches 0,2,15,16,18; D9 16,17,18,19)
+        type: choice
+        options: ['0', '2', '15', '16', '17', '18', '19']
         default: '17'
         required: true
       diagnostic_only:
@@ -30,6 +36,7 @@ jobs:
     timeout-minutes: 80
     env:
       CODE: ${{ inputs.child_code }}
+      D0: ${{ inputs.d0_code }}
       BANK_BATCH: '2'
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +54,7 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Generate exact D0=9 branch
+        if: ${{ inputs.d0_code == '9' }}
         run: |
           set -euo pipefail
           work=.tmp/a6-d9rest
@@ -54,6 +62,7 @@ jobs:
           # The downloaded core predates the configurable bank-index fix.
           cp im-results/agent6-raw139-d1-zeroRD/d9-pipeline/replace_alt.py "$pipe/"
           chmod +x "$pipe/cert_census" "$pipe/strong" "$pipe/strong_emit" "$pipe/altblock"
+          case "$CODE" in 16|17|18|19) ;; *) echo 'Invalid D9 child'; exit 2;; esac
           root="$work/d9c$CODE"
           ns="D9C$CODE"
           python3 "$pipe/discover.py" 9 "$CODE" "$root"
@@ -92,8 +101,29 @@ jobs:
           fast=im-results/agent6-raw139-d1-zeroRD/d6-pipeline
           cp "$fast/D1PackedTable.lean" "$fast/D1Direct.lean" "$work/core/"
           python3 "$fast/patch_packed.py" Direct "$root/src/${ns}Group"*.lean
+      - name: Generate exact ordinary D0=6 child
+        if: ${{ inputs.d0_code == '6' }}
+        run: |
+          set -euo pipefail
+          case "$CODE" in 0|2|15|16|18) ;; *) echo 'D6 C17/C19 need exceptional Cover transport; use the separate local recipe'; exit 2;; esac
+          work="$(realpath .tmp/a6-d9rest)"
+          pipe="$work/pipeline"
+          root="$work/d6c$CODE"
+          ns="D6C$CODE"
+          dossier="$PWD/im-results/agent6-raw139-d1-zeroRD"
+          fast="$dossier/d6-pipeline"
+          cp "$dossier/d9-pipeline/replace_alt.py" "$pipe/"
+          cp "$fast/prepare_d6.py" "$fast/alt_large.py" "$pipe/"
+          cp "$fast/D1PackedTable.lean" "$fast/D1Direct.lean" "$work/core/"
+          chmod +x "$pipe/cert_census" "$pipe/strong" "$pipe/strong_emit" "$pipe/altblock"
+          python3 "$pipe/discover.py" 6 "$CODE" "$root"
+          sed -e 's/B=3000/B=int(sys.argv[8])/' -e 's/WeightedBound 3000/WeightedBound {B}/' "$pipe/gen_tree_general.py" > "$pipe/gen_tree_bound.py"
+          python3 "$pipe/prepare_d6.py" "$work" "$CODE"
+          python3 "$pipe/alt_large.py" "$work" "$CODE"
+          python3 "$fast/patch_packed.py" Direct "$root/src/${ns}Group"*.lean
+          python3 "$fast/merge_banks.py" "$root/src" "$ns" 24000 6
       - name: Diagnose generated C17 bank pressure
-        if: ${{ inputs.diagnostic_only }}
+        if: ${{ inputs.diagnostic_only && inputs.d0_code == '9' }}
         run: |
           set -euo pipefail
           root=".tmp/a6-d9rest/d9c$CODE"
@@ -120,7 +150,7 @@ jobs:
           root_abs="$(realpath "$work")"
           core_abs="$(realpath "$work/core")"
           (cd "$core_abs" && export LEAN_PATH="$core_abs" && "$LEAN" -j1 -o D1PackedTable.olean D1PackedTable.lean && "$LEAN" -j1 -o D1Direct.olean D1Direct.lean)
-          if [[ "$CODE" == 17 ]]; then
+          if [[ "$D0" == 9 && "$CODE" == 17 ]]; then
             src="$root_abs/d9c17/src"
             export LEAN_PATH="$src:$core_abs"
             for m in SparseBlockFAR SparseBlockFAR2 SparseBlockFAR4 ActiveSparseFAR ActiveSparseFAR2 ActiveSparseFAR4 D1RangeCheck MaskActiveFAR MaskActiveFAR2 MaskActiveFAR4; do
@@ -128,20 +158,24 @@ jobs:
             done
             ! grep -Eq 'sorryAx|ofReduceBool' "$src/"*.source.log
           fi
-          python3 "$work/pipeline/compile_groups.py" "$root_abs" "$core_abs" "D9C$CODE" | tee "$work/d9c$CODE/compile.log"
-          grep -F "FINAL" "$work/d9c$CODE/compile.log"
-          grep -F " 0 []" "$work/d9c$CODE/compile.log"
-          grep -F "'D9C$CODE.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/d9c$CODE/src/logs/D9C${CODE}Parent.log"
-          ! grep -REq 'sorryAx|ofReduceBool' "$work/d9c$CODE/src/logs"
+          ns="D${D0}C${CODE}"
+          branch_dir="$work/d${D0}c${CODE}"
+          if [[ "$D0" == 6 ]]; then export JOBS=2; fi
+          python3 "$work/pipeline/compile_groups.py" "$root_abs" "$core_abs" "$ns" | tee "$branch_dir/compile.log"
+          grep -F "FINAL" "$branch_dir/compile.log"
+          grep -F " 0 []" "$branch_dir/compile.log"
+          test -s "$branch_dir/src/${ns}Parent.olean"
+          grep -F "'$ns.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$branch_dir/src/logs/${ns}Parent.log"
+          ! grep -REq 'sorryAx|ofReduceBool' "$branch_dir/src/logs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent6-raw139-d9-c${{ inputs.child_code }}-certified
+          name: agent6-raw139-d${{ inputs.d0_code }}-c${{ inputs.child_code }}-certified
           path: |
-            .tmp/a6-d9rest/d9c${{ inputs.child_code }}/src
-            .tmp/a6-d9rest/d9c${{ inputs.child_code }}/compile.log
-            .tmp/a6-d9rest/d9c${{ inputs.child_code }}/census.log
-            .tmp/a6-d9rest/d9c${{ inputs.child_code }}/recipes.tsv
-            .tmp/a6-d9rest/d9c${{ inputs.child_code }}/alt.out
+            .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/src
+            .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/compile.log
+            .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/census.log
+            .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/recipes.tsv
+            .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/alt.out
           include-hidden-files: true
           retention-days: 14
