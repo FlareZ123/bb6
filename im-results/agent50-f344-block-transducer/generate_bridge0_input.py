@@ -18,11 +18,12 @@ PHASE0_CALLS = 23_572_119_538
 PHASE0_EVENT = 101_008_052_767_169
 BRIDGE0_STEPS = 34_674_122
 
-def tape_for(blocks, base_head, start_i, start_q):
+def tape_for(blocks, start_i, start_q):
     tape = [0] * WIDTH
     start_pos = -4 * start_i - (start_q % 4)
     touched = []
-    for j, value in enumerate(blocks):
+    items = blocks.items() if isinstance(blocks, dict) else enumerate(blocks)
+    for j, value in items:
         if not 0 <= value < 16:
             raise SystemExit(f"invalid block value {value} at {j}")
         for offset in range(4):
@@ -53,11 +54,8 @@ def main() -> None:
     if suffix != expected_next:
         raise SystemExit("bridge-zero suffix disagrees with Phase1Calls seed")
 
-    start_tape, start_pos, start_ones = tape_for(blocks, HEAD, i, q)
-    end_tape, _, end_ones = tape_for(
-        [end_blocks.get(j, 0) for j in range(max(end_blocks.keys(), default=-1) + 1)],
-        HEAD, i, q
-    )
+    start_tape, start_pos, start_ones = tape_for(blocks, i, q)
+    end_tape, _, end_ones = tape_for(end_blocks, i, q)
     end_pos = -4 * i2 - (q2 % 4)
     end_head = HEAD + end_pos - start_pos
     if not 0 <= end_head < WIDTH:
