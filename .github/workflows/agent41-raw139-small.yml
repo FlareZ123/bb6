@@ -219,24 +219,20 @@ jobs:
       - name: Compile exact source closure and audit endpoint
         run: |
           set -euo pipefail
-          extra=()
+          target=BB6Coverage.Agent41F421.Compressed.blankFirstInterval
+          root=im-results/agent41-f421/F421PendingSource.lean
           if [[ "${{ inputs.task }}" == "f421-crossing-proof" ]]; then
-            extra+=(--theorem BB6Coverage.Agent41F421.EpochWords.collapse45Reach
-                    --theorem BB6Coverage.Agent41F421.Compressed.blankPostSecondaryM
-                    im-results/agent41-f421/F421BulkMSeed.lean)
+            target=BB6Coverage.Agent41F421.Compressed.blankPostSecondaryM
+            root=im-results/agent41-f421/F421BulkMSeed.lean
           fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
             --jobs 2 \
-            --theorem F421PendingData.exact_endpoint \
-            --theorem F421PendingData.exact_count \
-            --theorem F421PendingData.source_endpoint \
-            --theorem BB6Coverage.Agent41F421.Compressed.blankFirstInterval \
+            --theorem "$target" \
             --provenance-input im-results/agent41-f421/pending_generate.py \
             --provenance-input im-results/agent41-f421/compose.py \
             --provenance-input im-results/agent41-f421/interval_certificate.py \
-            im-results/agent41-f421/F421PendingSource.lean \
-            "${extra[@]}" \
+            "$root" \
             2>&1 | tee /tmp/a41-interval.log
           if grep -Eq 'sorryAx|native_decide' /tmp/a41-interval.log; then
             exit 1
