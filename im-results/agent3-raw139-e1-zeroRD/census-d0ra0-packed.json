@@ -1,0 +1,158 @@
+{
+  "parent": [
+    7,
+    24,
+    11,
+    24,
+    14,
+    24,
+    1,
+    16,
+    24,
+    13,
+    24,
+    24
+  ],
+  "limit": 140,
+  "maxd": 2,
+  "counts": {
+    "cycle": 219916,
+    "last": 56950,
+    "split": 12179,
+    "far": 2189,
+    "open": 1063,
+    "maxquery": 140
+  },
+  "open_sha256": "5cab352d0648beb6843491485300e07aa61e50cb9301a293af1b89715c8d86e2",
+  "recipes_zlib_base64": "eJxtU0uWwzAIk1BMnl9m0vYMs5vN3P90nge2k/RDF44BCwEqsABskASnmtwpaZGQpm1rGzGs9MNJMZ08Qh9tAVzIbMmbe3xk5F5wByMBqDvJj1CkwXAN+InMfgC3woWrwkhLjhmz+cXE7pXtgn5eTq8tMJt3DYCXVgnUWqNQSd79d7vgGEyYI/wys1IsKYiVA9JIbAlGki2ac9nx3sykvFvJjKPfN5tVo0OOJflJODiW3X9GG4wH2toW3CwwrSf1aMQH83UWqPvHupGyrvB4H8Nvh7vasamMOXyCDltUrzuPAbTqtbX2eLx16a+O3pZKbIBonED9WM5VfcP2aNCq4Q8vHHrTZBPpvjdv7OOcW7CQuSdPd7lPZdACyuQAHeF+Mq387WTUBxp/Ka5DT0Ro9YnGReHOkHIOjWLnWDJFuKhxaO60Wms9RmAHI94w1sKc1Xi0Jq9JQkMJ4KkZtpyNag3XP+QlF3I=",
+  "recipe_bytes_sha256": "c943fbd765dfed1c8cc4e4c3dabe8eb7ee9c2ee0d80d90c6a488fcebc6ffc862",
+  "exceptions": {
+    "6": [
+      "last",
+      [
+        236,
+        5
+      ]
+    ],
+    "15": [
+      "last",
+      [
+        165,
+        5
+      ]
+    ],
+    "35": [
+      "last",
+      [
+        266,
+        10
+      ]
+    ],
+    "108": [
+      "last",
+      [
+        192,
+        11
+      ]
+    ],
+    "393": [
+      "last",
+      [
+        243,
+        5
+      ]
+    ],
+    "506": [
+      "last",
+      [
+        164,
+        11
+      ]
+    ],
+    "589": [
+      "last",
+      [
+        149,
+        5
+      ]
+    ],
+    "650": [
+      "last",
+      [
+        185,
+        3
+      ]
+    ],
+    "652": [
+      "last",
+      [
+        176,
+        11
+      ]
+    ],
+    "656": [
+      "last",
+      [
+        144,
+        5
+      ]
+    ],
+    "657": [
+      "last",
+      [
+        276,
+        5
+      ]
+    ],
+    "658": [
+      "last",
+      [
+        174,
+        5
+      ]
+    ],
+    "709": [
+      "last",
+      [
+        143,
+        11
+      ]
+    ],
+    "773": [
+      "last",
+      [
+        152,
+        11
+      ]
+    ],
+    "780": [
+      "last",
+      [
+        184,
+        3
+      ]
+    ],
+    "782": [
+      "last",
+      [
+        250,
+        3
+      ]
+    ],
+    "996": [
+      "last",
+      [
+        154,
+        11
+      ]
+    ],
+    "1050": [
+      "last",
+      [
+        219,
+        5
+      ]
+    ]
+  },
+  "bound": 282
+}

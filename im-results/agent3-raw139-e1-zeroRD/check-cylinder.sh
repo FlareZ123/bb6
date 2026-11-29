@@ -63,6 +63,7 @@ PY
 fi
 limit=450
 case "$kind" in
+E1D0ZeroRA) d=1; emitter=emit-d0ra0.py; recipes=census-d0ra0-packed.json; hash=; suffix=ZeroRA; B=282; limit=140;;
 E1D0ZeroRF) d=21; emitter=emit-d0rf0.py; recipes=census-d0rf0.json; hash=; suffix=ZeroRF; B=394; limit=140;;
 E1D0ZeroLE) d=16; emitter=emit-d0le.py; recipes=recipes-d0le.json; hash=ee587f95632ca2d9a914f9777ab7243061396a6e5edb0e7f973178365be70a4b; suffix=ZeroLE; B=456;;
 E1D0ZeroLA) d=0; emitter=emit-d0la.py; recipes=recipes-d0la.json; hash=badd35612f9653ed71106e91dde892cbe7dbf4072da92663cd49549eb7af49d1; suffix=ZeroLA; B=4653;;
@@ -80,7 +81,7 @@ if [[ "$kind" == E1D0ZeroRE ]]; then
 else
  python3 "$base/$emitter" "$work/partition.json" "$work/imports" 600
 fi
-if [[ "$kind" == E1D0ZeroLE || "$kind" == E1D0ZeroRF ]]; then
+if [[ "$kind" == E1D0ZeroLE || "$kind" == E1D0ZeroRF || "$kind" == E1D0ZeroRA ]]; then
   # Closure resolver must see original, checked ray/reflect definitions.
   cp "$base"/UnaryGrow{,Bridge,Reflect}.lean "$work/imports/"
 fi
