@@ -347,7 +347,7 @@ jobs:
           D=im-results/agent49-raw10-box18-24
           W=/tmp/f412-raw10-box18-24
           mkdir -p "$W"
-          echo '4953030d5ed1231349228a856045dc8eaf37cc69d476c3a937006fb6a3856e55  $D/source.tar.xz' | sha256sum -c -
+          printf '%s  %s\\n' '4953030d5ed1231349228a856045dc8eaf37cc69d476c3a937006fb6a3856e55' "$D/source.tar.xz" | sha256sum -c -
           tar -xJf "$D/source.tar.xz" -C "$W"
           (cd "$W"; python3 generate.py)
           python im-results/agent13-block-far/generate.py "$W" '1RB0RD_1LC1LB_0LE1RA_0LC0RA_1LF1LD_1RD---'
