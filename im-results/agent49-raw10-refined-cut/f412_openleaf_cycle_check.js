@@ -93,7 +93,7 @@ const padEq = (xs, ys) => {
   return true;
 };
 const retainedLeftEq =
-  padEq(c.left.slice(0, 1), d.left.slice(0, 1));
+  padEq(c.left.slice(0, c.head + 1), d.left.slice(0, d.head + 1));
 const retainedRightEq = padEq(c.right, d.right);
 const cycleShape =
   c.state === 3 && c.head === 0 &&
