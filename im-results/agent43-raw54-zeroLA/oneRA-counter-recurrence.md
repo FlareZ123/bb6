@@ -1,6 +1,6 @@
 # Raw54 E1=0LA / E0=1RA: counter-shaped one-hole leaves
 
-**Status: experimental structural discovery; not a proof.** Keep this in `im-results/`, not `results/`, until the macro recurrence is proved against the original transition semantics.
+**Status: experimental structural discovery, not a proof.** This belongs in `im-results/`, not `results/`, until the universal macro recurrence is proved against the original transition semantics.
 
 ## Exact residual tables
 
@@ -9,13 +9,16 @@ The two remaining one-hole tables in the E1=0LA, E0=1RA branch are:
 - A: `1RB0LA_1RC0RE_0RD0RF_1LD0LE_1RA0LA_---1RA`
 - B: `1RB0LA_1RC0RE_0RD1RF_1LD0LE_1RA0LA_---0LB`
 
-Only F0 is undefined. In the `FAR.fromCodes` convention the arrays are A
-`[7,0,11,17,13,21,14,16,3,0,24,3]` and B
-`[7,0,11,17,13,23,14,16,3,0,24,4]`. The companion Python verifier parses the same transition strings using the repository's `MOVES` order.
+Only F0 is undefined. In the repository's `FAR.fromCodes` convention the arrays are:
+
+- A: `[7,0,11,17,13,21,14,16,3,0,24,3]`
+- B: `[7,0,11,17,13,23,14,16,3,0,24,4]`
+
+The companion Python verifier parses the exact transition strings using the repository's `MOVES` order. The FAR code arrays above use the distinct `4*nextState + 2*write + direction` convention; B1=0RE is code 17.
 
 ## 100-million-step evidence
 
-A direct, independent C++ simulator was run from the blank tape for 100,000,000 primitive transitions on each exact table:
+A direct C++ simulator was run from the blank tape for 100,000,000 primitive transitions on each exact table:
 
 | Table | F1 visits | F0 reads | Final state | Final head offset |
 |---|---:|---:|---|---:|
@@ -26,7 +29,7 @@ This is computational evidence only. It does not establish that F0 is never read
 
 ## A/empty-left gap family
 
-At state A with empty left stack, encode the right tape (including the current blank cell) as a list of gaps: a gap (g) means (0^g11). Let `gapWord(gs)` concatenate these blocks.
+At state A with empty left stack, encode the right tape, including the current blank cell, as a list of gaps. A gap `g` means `0^g 11`; `gapWord(gs)` concatenates these blocks.
 
 The observed family is:
 
@@ -34,11 +37,12 @@ The observed family is:
 P(n) = [3,3] ++ replicate(n,2) ++ [0] ++ E(n)
 I(n) = [7]   ++ replicate(n,2) ++ addFirst(4,E(n+1))
 Q(n) = [3,3] ++ replicate(n,2) ++ addFirst(4,E(n+1))
+J(n) = [7]   ++ replicate(n+1,2) ++ [0] ++ E(n+1)
 ```
 
 where `addFirst(d, []) = []` and `addFirst(d, x::xs) = (x+d)::xs`; `decFirst` subtracts one from the first entry and leaves the empty list unchanged.
 
-The candidate counter encoding is recursively:
+The candidate counter encoding is:
 
 ```
 E(0)       = []
@@ -48,18 +52,39 @@ E(4q + 2)  = 3 :: 0 :: decFirst(E(q))
 E(4q + 3)  = 1 :: 0 :: 0 :: decFirst(E(q))
 ```
 
-The special case `E(0)=[]` makes the residue formulas valid at q=0 as well. The first 30 observed P/Q pairs from blank-run sections agree with this encoding.
+The special case `E(0)=[]` makes the residue formulas valid at q=0. The first 30 observed P/Q pairs from blank-run sections agree with this encoding.
 
-## Candidate exact macro recurrence
+## Shared carry boundary
 
-The observed transitions are:
+The P-to-I macro factors through a common configuration D(n):
+
+- control state D;
+- in the Lean zipper convention, left stack `0 ++ 1^5 ++ 0 ++ (1110)^n ++ 1111`;
+- right stack `1 ++ gapWord(E(n))`.
+
+In the Python raw-step convention, where the left string includes the current cell, D(n) is:
+
+```
+(state D,
+  1 ++ 0 ++ 11111 ++ 0 ++ (1110)^n ++ 1111,
+  gapWord(E(n)))
+```
+
+The observed exact phase decomposition is:
 
 | Macro | Table A | Table B |
 |---|---:|---:|
-| blank (	o P(0)) | 41 steps | 41 steps |
-| (P(n)	o I(n)) | (14n+43+R_A(n)) | (16n+45+R_B(n)) |
-| (I(n)	o Q(n)) | 7 steps | 7 steps |
-| (Q(n)	o P(n+1)) | (14n+48) | (16n+50) |
+| blank -> P(0) | 41 | 41 |
+| P(n) -> D(n) | 4n+17 | 6n+19 |
+| D(n) -> I(n) | 10n+26+RA(n) | 10n+26+RB(n) |
+| I(n) -> Q(n) | 7 | 7 |
+| Q(n) -> J(n) | 14n+41 | 16n+43 |
+| J(n) -> P(n+1) | 7 | 7 |
+
+Thus the total P-to-P growth costs are:
+
+- A: `28n + 98 + RA(n)`
+- B: `32n + 102 + RB(n)`
 
 The recursive carry costs are:
 
@@ -75,25 +100,28 @@ RB(4q + 2)  = 0
 RB(4q + 3)  = 22 + RB(q)
 ```
 
-Thus the full P-to-Q costs are (14n+50+R_A(n)) and (16n+52+R_B(n)). The combined P-to-P growth costs are (28n+98+R_A(n)) and (32n+102+R_B(n)), respectively.
+The carry term recursively counts the exceptional base-4 residue-3 cases. The two tables share the D(n) configuration and the D-to-I linear term; their differences are isolated in the P-to-D sweep and the carry constants.
 
-The Python verifier checks both exact macro transitions for (0\le n<50), including the intermediate I state, against the bit-level simulator. The recursive formulas are therefore strongly supported by finite computation but are still conjectural as universal identities.
+The Python verifier checks the seed and all six phases for n<50 against the bit-level simulator. The recursive formulas remain conjectural as universal identities.
 
 ## Proof target
 
-Formalize the gap family in a Lean module importing the same `FARCheck`, `WeightedTNF`, and `RootShift` foundations as `Raw54ZeroLAZeroRAC1.lean`. The intended proof shape is:
+Formalize the gap family in `Raw54ZeroLAOneRA.lean`, using the same `FARCheck`, `WeightedTNF`, and `RootShift` foundations as `Raw54ZeroLAZeroRAC1.lean`.
+
+The intended proof is:
 
 1. prove the 41-step blank seed;
-2. prove the P-to-I, I-to-Q, and Q-to-next-P `runO` macros for each table;
-3. compose them with `joinO`;
-4. use the existing `run_sound` / `NeverHalts` transfer to cover every completion compatible with the one-hole table.
+2. prove P-to-D, D-to-I, I-to-Q, Q-to-J, and J-to-next-P `runO` macros for each table;
+3. prove the D-to-I counter routine by induction on the base-4 code E(n), with the four residue classes and the recursive carry case;
+4. prove the two linear sweeps by induction over the repeated `0011` blocks;
+5. compose with `joinO` and transfer through `run_sound` to every completion compatible with the one-hole table.
 
-The P-to-I macro is the difficult part: its suffix code E(n) behaves like a base-4 counter, and the recursive carry cost records trailing base-4 digits 3. The Q-to-next-P macro appears to be a linear sweep over the repeated `0011` blocks. Prove these symbolically before promoting any theorem to `results/`.
+The D-to-I routine is the central unresolved proof obligation. The Q-to-J and P-to-D phases are linear sweeps and should be attacked with arbitrary-tail sweep lemmas rather than repeated finite checks.
 
-The simple periodic/block-push searches and the existing exact-side-cycle scanner did not close either table. Do not repeat those searches unchanged. The useful next step is a symbolic decomposition of the counter update into arbitrary-tail sweep lemmas, with the four residue classes handled by induction on q.
+The simple periodic/block-push searches and the existing exact-side-cycle scanner did not close either table. Do not repeat those searches unchanged.
 
 ## Reproduction
 
-- `verify_oneRA_counter.py`: checks E(n), P/I/Q configurations, the seed, and both macro transitions for n<50.
+- `verify_oneRA_counter.py`: checks E(n), P/D/I/Q/J configurations, the seed, and all six phases for n<50.
 - `raw54_oneRA_100m.cpp`: reproduces the two 100-million-step blank runs and F1 visit counts.
-- Local Lean archive reconstruction was attempted from the two uploaded ZIP segments, but the concatenated file is 50,244,742 bytes shorter than the ZIP member's declared size. Do not repeatedly retry that damaged local archive; use repository CI for Lean verification.
+- Local Lean archive reconstruction from the two uploaded ZIP segments produced a member-size mismatch (50,244,742 bytes short). Do not repeatedly retry that damaged local archive; use repository CI for Lean verification.
