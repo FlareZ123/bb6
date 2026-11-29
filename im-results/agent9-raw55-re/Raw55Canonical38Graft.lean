@@ -85,7 +85,7 @@ theorem canonical38Refined_sound :
 theorem raw55_completion_mass_delta :
     25^7 - 225 * 25^5 = 400 * 25^5 := by norm_num
 
-/-- Exactness is now conditional on Covers of the 284 representatives in the
+/-- Exactness is now conditional on Covers of the 262 representatives in the
     refined Canonical38 roster; this theorem does not assert those Covers. -/
 theorem exact_at_champion_score
     (hLeaves : ∀ e ∈ canonical38RefinedRoster,
