@@ -18,7 +18,8 @@ unzip -q "$Z/15158192432.zip" -d "$WORK/deps"
 unzip -p "$Z/15250836225.zip" | tar xz -C "$WORK"
 
 fetch_branch() {
-  local b="$1" id="$2" digest="$3" zip="$Z/E4B$b.zip" dir="$WORK/hosted/B$b"
+  local b="$1" id="$2" digest="$3"
+  local zip="$Z/E4B${b}.zip" dir="$WORK/hosted/B${b}"
   gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$zip"
   printf '%s  %s\n' "$digest" "$zip" | sha256sum -c -
   mkdir -p "$dir"
@@ -58,5 +59,5 @@ mkdir -p /tmp/box11-e4-output
 tar czf /tmp/box11-e4-output/Box11E4HostedCut.tar.gz \
   Box11E4Cut.{lean,olean,log} Box11E4HostedCut.{lean,olean,log}
 cp Box11E4HostedCut.log /tmp/box11-e4-output/
-printf 'Accepted E4 branch artifacts: B13, B15, B16, B17\\n' > /tmp/box11-e4-output/README.txt
-printf 'B17 run=%s artifact=%s digest=%s\\n' "$B17_RUN" "$B17_ID" "$B17_DIGEST" >> /tmp/box11-e4-output/README.txt
+printf 'Accepted E4 branch artifacts: B13, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
+printf 'B17 run=%s artifact=%s digest=%s\n' "$B17_RUN" "$B17_ID" "$B17_DIGEST" >> /tmp/box11-e4-output/README.txt
