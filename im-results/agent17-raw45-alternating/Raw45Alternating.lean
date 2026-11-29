@@ -123,7 +123,8 @@ theorem growth (v : Fin 3) (k : Nat) :
       rfl
     have h3' : run0 (table 2) 4 ⟨2,[true]++rep (P++P) k++P,J⟩ =
         some (phase (k+1)) := by
-      simpa only [phase,List.append_assoc,hout] using h3
+      rw [List.append_assoc, hout] at h3
+      simpa only [phase,List.append_assoc] using h3
     have Hrun := join0 (join0 h1 h2) h3'
     have ht : 8+4*k+1+4*k+4=cost 2 k := by simp [cost]; omega
     simpa only [ht] using Hrun
@@ -138,7 +139,8 @@ theorem growth (v : Fin 3) (k : Nat) :
     have h3 : run0 (table v) (packetCost v) ⟨2,[true]++rep P n++P,[]⟩ =
         some (phase (k+1)) := by
       have Hrun := rightEnd v hv (rep P n++P)
-      simpa only [phase,List.append_assoc,hout] using Hrun
+      rw [List.append_assoc, hout] at Hrun
+      simpa only [phase,List.append_assoc] using Hrun
     have Hrun := join0 (join0 h1 h2) h3
     have ht : 8+4*k+1+packetCost v*n+packetCost v=cost v k := by
       have h : v=0 ∨ v=1 := by omega
