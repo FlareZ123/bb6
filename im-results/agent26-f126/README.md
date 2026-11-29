@@ -1,6 +1,6 @@
 # F126: exact two-pass section reduction
 
-**Machine** `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA`, historical family F126, zero-based representative 174 of `resources/11-29-2026-BB6_holdouts_515.txt`. No whole-machine classification is claimed.
+**Machine** `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA`, historical family F126, zero-based representative 174 of `resources/11-29-2026-BB6_holdouts_515.txt`. No whole-machine classification is claimed. The strongest new acceleration is the exact odd-wide two-branch macro below, reducing long stretches of the authentic orbit to an expanding arithmetic recurrence plus a finite run-word stack.
 
 ## Source results
 
@@ -29,7 +29,24 @@ Right phase processes buffer nearest first. A preserves the next n ones; B consu
 ## Additional accelerated rules
 
 - `F126EvenBatch.lean` (f708ff2, [audit 46305017495](https://github.com/FlareZ123/bb6/actions/runs/46305017495)): q four-zero drains at even y=4+2k produce y+6q and consume 4q zeros, with exact clock q(10k+28)+15q(q−1). Source audit succeeded.
-- `F126OddReset.lean` (3cb24f3): for any untouched tail, top 1^3 followed by eight zeros becomes 1^20 in 151 raw steps. Local literal reduction passed; [source audit 46305109077](https://github.com/FlareZ123/bb6/actions/runs/46305109077) dispatched.
+- `F126OddReset.lean` (3cb24f3): for any untouched tail, top 1^3 followed by eight zeros becomes 1^20 in 151 raw steps. [Source audit 46305109077](https://github.com/FlareZ123/bb6/actions/runs/46305109077) succeeded.
+
+## Exact odd-wide macro (source accepted)
+
+[Source audit 46318463579](https://github.com/FlareZ123/bb6/actions/runs/46318463579) accepts the clocked arbitrary-tail theorems `F126OddWide.wide_one` and `wide_three` at source commit `dcf0de55eddc9e71ef6075b36cbece7956e26adc`. The generic `cross_exact` and `right_exact` expose the primitive clocks of the previously existential pass relations.
+
+In nearest-head-first run notation, assume h=9+4q+2r, r∈{0,1}, x even and x≥4, g≥4. Put Y=20+6q and H=Y−3. The exact transitions, with arbitrary suffix T, are:
+
+- r=0: [3,h,x,g,z,T] → [3,H,x+8,g−4,z,T].
+- r=1: [3,h,x,g,z,T] → [3,H,6,x−2,6,g−4,z,T].
+
+For g=4, delete the zero-length gap and merge adjacent one-runs. No assumption on z or T is required. The exact primitive clock is 151 + 108q + 15q(q−1) + 5Y + 5x + (7 if r=0 else 13).
+
+Apply the 151-step odd reset and q even drains, leaving [Y,1+2r,x,g,z,T]. The r=0 A1 crossing leaves A with primary buffer x; A turn increments it, and the right pass preserves x+1 then converts Y−1. The r=1 A3 crossing leaves F with buffer [x,2,Y−1]; the right pass converts x, preserves 2, then converts Y−1. The source theorems include all clock contributions.
+
+In consecutive wide steps the front recurrence is autonomous: q'=2+floor(3q/2), r'=q mod 2. Equivalently u=q+4 evolves as u'=floor(3u/2). Any all-even streak of u ends after exactly v₂(u) transitions, since each even transition multiplies by 3 and divides by 2. This bounds each consecutive r=0 streak but does not prove continued macro applicability: r=0 consumes four zeros from g; r=1 inserts a new gap x−2 and pushes the old suffix further left.
+
+The independent `odd_wide.py` reproduces the macro and tests literal primitive steps. In an independent JavaScript simulation, 512 test cases matched exactly and 27,870 of 30,000 accelerated iterations used the wide macro, with a longest consecutive block of 1,041. The first authentic input was [3,71,6,36,6] at accelerated iteration 26. These are experiments, not all-time guarantees. Most observed exits have second gap g=2, with occasional odd x after an odd interior block merges. A complete induction must cover both.
 
 ## Reproduction and remaining obstacle
 
