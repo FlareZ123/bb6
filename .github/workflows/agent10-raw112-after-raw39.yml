@@ -291,11 +291,15 @@ jobs:
           python im-results/agent25-raw55/generate_rd.py
           python im-results/agent9-raw55-re/generate.py
           python im-results/agent9-raw55-re/generate_siblings.py LC
+          python im-results/agent9-raw55-re/generate_siblings.py LB
+          python im-results/agent9-raw55-re/generate_siblings.py RF
           python im-results/agent9-raw55-re/generate_siblings.py RD1
           python tools/lean_compile_closure.py \
             --source-root im-results/agent25-raw55/generated-rd \
             --source-root im-results/agent9-raw55-re/generated-re \
             --source-root im-results/agent9-raw55-re/generated-lc \
+            --source-root im-results/agent9-raw55-re/generated-lb \
+            --source-root im-results/agent9-raw55-re/generated-rf \
             --source-root im-results/agent9-raw55-re/generated-rd1 \
             --workdir "$work/raw55-compiled" --jobs 4 \
             im-results/agent9-raw55-re/Raw55SiblingProgress.lean \
@@ -310,6 +314,8 @@ jobs:
             BB6.Agent25Raw55RD.all_rd \
             BB6.Agent9Raw55REAudit.all_re \
             BB6.Agent9Raw55LCAudit.all_branch \
+            BB6.Agent9Raw55LBAudit.all_branch \
+            BB6.Agent9Raw55RFAudit.all_branch \
             BB6.Agent9Raw55RD1Audit.all_branch \
             BB6.Agent9Raw55SiblingProgress.remaining_count \
             BB6.Agent9Raw55SiblingProgress.refined \
@@ -334,14 +340,14 @@ jobs:
           {
             "status": "conditional Canonical38 Raw55 refinement",
             "base_roster_entries": 38,
-            "refined_roster_entries": 284,
-            "raw55_residual_cover_obligations": 247,
+            "refined_roster_entries": 262,
+            "raw55_residual_cover_obligations": 225,
             "raw55_parent_holes": 7,
             "residual_holes": 5,
             "literal_completion_mass_before": 6103515625,
-            "literal_completion_mass_after": 2412109375,
-            "literal_completion_mass_removed": 3691406250,
-            "mass_reduction_percent": 60.48,
+            "literal_completion_mass_after": 2197265625,
+            "literal_completion_mass_removed": 3906250000,
+            "mass_reduction_percent": 64.0,
             "exact_bb6_claimed": false
           }
           JSON
