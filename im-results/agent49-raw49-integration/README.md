@@ -1,36 +1,46 @@
 # Raw49 Canonical35 → Canonical34 integration
 
-**Status:** prepared integration runner; not yet source-accepted. This directory is an intermediate result, not a new mathematical result and not an exact BB(6) proof.
+**Status:** prepared integration runner; not yet source-accepted. This is an intermediate result, not a new mathematical result and not an exact BB(6) proof.
 
 ## Why this edge
 
-The exact global chain is intended to be:
+The intended global chain is:
 
 1. authenticated Canonical37;
 2. Raw42 parent Cover: Canonical37 → Canonical36;
 3. Raw43 parent Cover: Canonical36 → Canonical35;
 4. Raw49 parent Cover: Canonical35 → Canonical34.
 
-Raw49's complete parent theorem `BB6.Agent7Raw49Complete.cover` at weighted bound 7,014 is already original-source accepted by CI run [46273928926](https://github.com/FlareZ123/bb6/actions/runs/46273928926), artifact 15317864175. Do not rerun the 95 child Covers. Its complete import union is the Progress97 base, Progress95 delta, witness bank, and 19 child-shard artifacts; the aggregate artifact alone is not dependency-closed.
+Raw49's complete parent theorem `BB6.Agent7Raw49Complete.cover` at weighted bound 7,014 is already original-source accepted by CI run [46273928926](https://github.com/FlareZ123/bb6/actions/runs/46273928926), aggregate artifact 15317864175. Do not rerun the 95 child Covers. Its dependency closure is the Progress97 base, Progress95 delta, witness bank, and 19 child-shard artifacts; the aggregate artifact alone is not dependency-closed.
 
-Agent19's `Raw49Canonical37Membership.lean` proves the exact path/literal and unique raw-ID 49 membership in the source-defined Canonical37 roster. Agent24's `Raw49AfterCanonical35Conditional.lean` proves the 35→34 conditional geometry. Both remain source-unaccepted in the authenticated Canonical37/Canonical35 environment.
+Agent24's pinned `raw49-artifact-manifest.json` records all artifact IDs, digests and sizes. Agent19's `Raw49Canonical37Membership.lean` proves exact path/literal and unique raw-ID 49 membership in the source-defined Canonical37 roster. Agent24's `Raw49AfterCanonical35Conditional.lean` proves the 35→34 conditional geometry. The latter two modules are prepared but not yet source-accepted in the authenticated Canonical35 environment.
 
 ## Integration method
 
-`check_after_canonical35.py` is designed to run **in the same job** as the existing Agent10 Raw42/Raw43 consumer, after `consume_after_raw42.py` has source-accepted the Canonical35 theorem and mutated the authenticated Canonical37 linked directory.
+`check_after_canonical35.py` runs in the same job as the existing Agent10 Raw42/Raw43 consumer, after the Canonical35 delta has been exported and uploaded.
 
 It:
-- authenticates the exact Raw49 source runs and artifact identities;
-- reconstructs the complete Raw49 import union from the original accepted artifacts using symlinks for the temporary parent manifest, avoiding another multi-gigabyte copy;
+- authenticates the Canonical37, Raw42 and Raw43 receipt chain, including the explicit run IDs;
+- authenticates every Raw49 artifact ID, digest and size against Agent24's pinned manifest;
+- pins the original `build_transfer.py` and `prepare_transfer.py` Git blob hashes from the accepted Raw49 transfer run;
 - checks that the 95 child roots are exactly the source-defined `prepare_transfer.ALL` roster and that the aggregate source is the deterministic 95-child join;
+- reconstructs the complete Raw49 parent import union using symlinks for the temporary parent manifest, avoiding another multi-gigabyte copy;
 - kernel-replays the complete Raw49 parent import cone into the authenticated Canonical35 environment with the existing DAG KernelStage transport, checking conflicting imports rather than overwriting them;
-- compiles Agent19's membership, Agent24's conditional successor, a generated Raw49 kernel bridge, and the final Canonical34 theorem with the original source checker;
-- writes a machine-readable receipt and a dependency-closed parent manifest suitable for `tools/successor_delta.py`.
+- compiles Agent19 membership, Agent24 conditional geometry, a generated Raw49 kernel bridge, and the final Canonical34 theorem with the existing source checker;
+- writes a machine-readable receipt and dependency-closed parent manifest for `tools/successor_delta.py`.
 
-The companion `Raw49Canonical34AfterRaw43KernelBridge.lean` consumes only the replayed Raw49 bridge, so the final source theorem does not import an untransported legacy Raw49 object.
+The companion `Raw49Canonical34AfterRaw43KernelBridge.lean` consumes only the replayed Raw49 bridge, not an untransported legacy Raw49 object. `tools/successor_delta.py` now supports the 35→34 Raw49 stage and preserves the membership, conditional, bridge and final source files in the delta.
 
 ## Workflow handoff
 
-Do not create a competing Canonical37 producer or a second global consumer. Agent34 owns the single Canonical37 package producer (run 46305454730 at the current checkpoint); Agent40 owns the Raw42→Raw43 consumer. Once Agent40's existing `.github/workflows/agent10-raw42-after-canonical37.yml` produces the authenticated Canonical35 workspace, add this runner as the next gated step and download the pinned Raw49 artifacts listed in the script's constants.
+The existing `.github/workflows/agent10-raw42-after-canonical37.yml` has been extended in place; no competing producer or consumer was created. When `raw43_run_id` is supplied, the workflow now:
+- syntax-checks the Raw49 runner and delta exporter in preflight;
+- after Canonical35 export/upload, downloads the pinned Raw49 base, delta, witness bank, 19 shards and aggregate;
+- runs the source-closure/kernel-replay gate in the same Canonical35 workspace;
+- exports and uploads `canonical34-kernel-delta`, with final enforcement of the full 37→36→35→34 package chain.
 
-The intended result is a source-accepted conditional 35→34 successor and a reusable `canonical34-kernel-delta`. It leaves **34 explicit residual Cover hypotheses**. Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is now source-accepted and an eight-child root assembly is queued, but no complete Raw54 parent Cover has yet been accepted. It is not yet a competing unconditional removal.
+The exact insertion is preserved in `workflow-step-fragment.yml`. A failed replay uploads `raw49-kernel-replay-checkpoint`; a later run can supply that downloaded replay directory through `--resume-from`.
+
+The Canonical37 producer run 46305454730 was still in progress at the time this README was updated; therefore the new Raw49 integration has not yet run. The intended result is a source-accepted conditional 35→34 successor and reusable `canonical34-kernel-delta`. It leaves **34 explicit residual Cover hypotheses**.
+
+Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is now source-accepted and an eight-child root assembly is queued, but no complete Raw54 parent Cover has yet been accepted. It is not yet a competing unconditional removal.
