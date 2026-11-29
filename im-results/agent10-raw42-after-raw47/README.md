@@ -1,6 +1,6 @@
 # Raw42 and Raw43: prepared Canonical37 → Canonical35 chain
 
-**Current mathematical boundary (29 November 2026): Canonical37 is source accepted; neither Canonical36 nor Canonical35 is yet source accepted.** The Raw47 removal on the Raw112-first Canonical38 lineage passed in [46246553619](https://github.com/FlareZ123/bb6/actions/runs/46246553619), artifact 15305570471. See the [accepted theorem](../../results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md). The global upper bound remains conditional on 37 retained Covers.
+**Current mathematical boundary (29 November 2026): Canonical37 is source accepted, but its reusable `canonical37-kernel-closure` package is still pending; neither Canonical36 nor Canonical35 is source accepted.** The Raw47 removal on the Raw112-first Canonical38 lineage passed in [46246553619](https://github.com/FlareZ123/bb6/actions/runs/46246553619), artifact 15305570471. See the [accepted theorem](../../results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md). The global upper bound remains conditional on 37 retained Covers.
 
 ## Exact parent proofs already available
 
@@ -15,21 +15,21 @@ The accepted parent proof is not to be regenerated. The literal unique-membershi
 
 ## Single direct consumer
 
-The source-accepted Raw47 run did not upload `canonical37-kernel-closure`. Its export-root problem was repaired in c1ee02c2; run 46249621278 passed the source gates but failed packaging because the Raw39 merge receipt was absent. The exact-SHA receipt and early source gates were repaired in 63724dd5, 43b362c0, and dd57bbf6.
+The source-accepted Raw47 theorem still lacks a reusable `canonical37-kernel-closure` artifact. Earlier export-root, Raw39 merge-receipt, and missing Canonical40 source-index problems were repaired; see [historical dossier](README-history-20261129.md) for the original failures and artifact pins. The latest preflight-only failure was a test-fixture defect, not a mathematical counterexample: run 46291278332 exposed double-escaped generated Lean stub newlines, and the corrected fixture then exposed a missing Raw112 `roots["Raw39Canonical40Bridge.olean"]` object pin. Both are fixed.
 
-The next export failure was diagnostic, not mathematical: run 46263994617 passed the Raw39 + Raw112 + Raw47 theorem gates, then the closure builder reported that `Canonical40Extra57` had no indexed `.lean` source. Preserved artifact 15313242971 confirms the exact `canonical40_source_error`: `missing accepted Canonical40 delta report: .../metadata/15234886499/delta.json`; the corresponding delta evidence file was absent too. The predecessor source-reconstruction helper already regenerates this module from the accepted Raw57 delta, but it assumed the delta report was at one fixed path even though artifact restoration searches recursively. Agent40 fixed this with recursive, exactly-one delta discovery in e0ed21354 and added tests. Focused CI tests passed in runs 46276551465 and 46277410246 (the latter also compiles the predecessor helper). The corrected producer now checks the Canonical40 source/object pin before Raw47 work and audits the entire reachable Lean import graph ([preflight tool](../../tools/audit_lean_source_graph.py)) before invoking the strict manifest builder. It also runs the essential export whenever the Raw47 full step succeeded, independently of the optional Raw55 refinement outcome.
+**Preflight passed:** [run 46298871426](https://github.com/FlareZ123/bb6/actions/runs/46298871426) passed the Canonical40 source inventory, Canonical37 exporter, source-graph audit, and checkpoint create/verify/restore tests without running proof computation.
 
-**Active pre-fix attempt:** [46275123786](https://github.com/FlareZ123/bb6/actions/runs/46275123786), launched at 14:51 UTC before the recovery fix. Do not treat it as a corrected package producer. Let it finish; if it exports the closure, use it, otherwise dispatch one corrected run after it completes. Reuse a checkpoint only if the run actually uploads `raw47-after-raw112-checkpoint`; sweep-extension runs may not produce that artifact.
+**Active corrected producer:** [run 46299089701](https://github.com/FlareZ123/bb6/actions/runs/46299089701) was dispatched with Raw112 run 46146501930, 1LE run 46114235329, `raw47_full=true`, and `raw47_transport=sweep-extension`. It is rebuilding the authenticated Canonical37 linked environment. After successful source preparation, it uploads `canonical37-sweep-extension-export-checkpoint` before source-graph audit and packaging. The checkpoint pins the producer run and source revision and hashes the complete canonical object/source/evidence payload; it is a recovery input, not a theorem or a substitute for the source gate.
 
-Raw42 and Raw43 parent proofs remain accepted (runs 46207246661 and 46243069699). Their exact membership in the accepted Canonical37 roster was independently preflighted successfully in [46276883241](https://github.com/FlareZ123/bb6/actions/runs/46276883241).
+If run 46299089701 uploads `canonical37-kernel-closure`, dispatch [agent10-raw42-after-canonical37.yml](../../.github/workflows/agent10-raw42-after-canonical37.yml) with:
 
-When a corrected producer succeeds and the actual authenticated `canonical37-kernel-closure` artifact is present, dispatch [agent10-raw42-after-canonical37.yml](../../.github/workflows/agent10-raw42-after-canonical37.yml) with:
-
-- `canonical37_run_id=<successful package run ID>`
+- `canonical37_run_id=46299089701` (only if that run actually contains the named closure artifact)
 - `raw42_run_id=46207246661`
 - `raw43_run_id=46243069699`
 
-Do not provide a Raw47 checkpoint in direct mode. The existing consumer authenticates run/artifact identity, source and object manifest, generated sources, replay metadata, and recomputed dependency closure. It then compiles the exact conditional, bridge and integrated theorems. The legacy checkpoint route is retained only for a demonstrable direct-package blocker.
+The consumer authenticates the Canonical37 predecessor, compiles Raw42 to Canonical36, then Raw43 to Canonical35, and exports both additive successor deltas. Do not provide a Raw47 checkpoint in direct mode. The legacy checkpoint route is retained only for a demonstrable direct-package blocker.
+
+If the source gate passes but closure packaging fails, do **not** rerun Raw112/Raw47 proof computation. Use the authenticated `canonical37-sweep-extension-export-checkpoint` from run 46299089701 to implement an export-only resume, pinning the checkpoint's `proof_source_revision` and producer run ID. The checkpoint's source files and SHA-256 inventory must verify before any resumed manifest/package is trusted.
 
 ## Reusable successor proof environments
 
@@ -50,6 +50,10 @@ python tools/successor_delta.py reimport \
 Omit the second delta for Canonical36. The tool checks hashes, importability and axiom profiles; it does not authenticate GitHub run identities itself or replay the accepted declarations. Keep the source-gate receipts, artifact IDs/digests and manifest pins. The workflow retains artifacts for 30 days; reimport and preserve/refresh the exact authenticated artifact chain before expiry. Do not assume expired binary packages are recoverable merely because their receipts survive.
 
 **Validation:** the actual Lean 4.36.0-rc2 [two-edge fixture](../../tools/test_successor_delta.py) passed locally (synthetic receipts, real object imports, empty and Classical.choice axiom profiles, wrong pin/order and altered source/base rejection). This establishes the fixture behavior only. The real Raw42/43 package and integrated source gates are pending.
+
+## Next global edge after Canonical35
+
+A prepared Raw49 successor is documented in [the Raw49 Canonical35 dossier](../agent24-raw49-canonical35/README.md). Once the Raw42+Raw43 consumer has source-accepted Canonical35, compile Agent19's `Raw49Canonical37Membership.lean` against the authenticated Canonical37 closure, then Agent24's `Raw49AfterCanonical35Conditional.lean` and `Raw49Canonical34AfterRaw43.lean` against the actual Canonical35 predecessor and the complete accepted Raw49 artifact union. The local parent Cover is already accepted at weighted bound 7,014 (run 46273928926); do not replay it. The full union includes Progress97 base run 46052879709, Progress95 delta run 46065382754, and witness + 19 child shards + aggregate from run 46273928926. The aggregate artifact alone is not dependency-closed. Until the Canonical35/Raw49 integration passes source and axiom gates, do not count a 35→34 decrement.
 
 ## Earlier attempts and source pins
 
