@@ -67,7 +67,27 @@ Every such code represents a finite physical U/V prefix (the leading 1 is the se
 
 for every finite grammar suffix s, including AA. Equivalently the subset of nonhalting monic degree-d prepared prefixes has asymptotic density zero. This is a genuine conclusion about finite F368 configurations, not a simulation or a heuristic randomness claim.
 
-## 5. Scope and next work
+For a fixed grammar suffix that itself begins with a regular U/V word v, normalize it by absorbing v into the polynomial code, i.e. replace P by z^|v|P+code(v). Since z is invertible modulo every power of X, this is a bijection on X-adic residues. Thus the same density statement applies without requiring the initial suffix to be normalized.
+
+## 5. Explicit asymptotic rate
+
+The preceding renewal argument also gives a quantitative asymptotic bound. Set h=328 and q=2^(-h). Let G have the geometric distribution on 1,2,... with success probability q, and let T_i be independent hitting times of zero for fair symmetric walks started at h, also independent of G. The actual fair-phase halting time from AA is stochastically dominated by
+
+    Z = h G + sum_{i=1}^{G-1} T_i.
+
+Indeed every h-bit attempt has conditional failure probability at most 1-q; a failed attempt that survives leaves weight <=h, and the reset time is dominated by T_h even conditional on the entire past. Fresh independent bits at each stopping time give the stated domination by coupling each failure and reset with independent uniform variables. Extra earlier halts only shorten the time.
+
+For 0<r<1, the hitting-time generating function of a symmetric walk started at h is f(r)^h, where f(r)=(1-sqrt(1-r^2))/r. This follows by solving the bounded difference equation F_j=(r/2)(F_{j-1}+F_{j+1}), F_0=1. Summing the geometric series gives
+
+    E[r^Z] = q r^h / (1-(1-q)r^h f(r)^h).
+
+Since 1-r^Z >= (1-r^(n+1)) 1_{Z>n}, the probability of surviving n decisions is at most
+
+    [1 - q r^h/(1-(1-q)r^h f(r)^h)] / (1-r^(n+1)).
+
+Taking r=1-1/n for n>=2 yields O(h/(q sqrt(n))). Hence for uniform degree-d monic prepared prefixes from AA, the nonhalting proportion is O(h 2^h / sqrt(d)), with h=328 fixed. This is an asymptotic upper bound, not a practical root prediction. An analogous estimate for a fixed nonempty suffix includes its initial walk reset from weight W(s).
+
+## 6. Scope and next work
 
 The actual blank-start machine is one fixed, highly correlated orbit. A density-zero exceptional set can still contain it; none of the probability or density statements supplies a blank-root halt, BB(6) upper bound, or Cover. This result shifts the nonhalting research target: any authentic infinite orbit must avoid a full-measure basin of prepared-state halts, while keeping exact constraints on phase surplus and resets. Prove or refute that exceptional orbit using actual polynomial arithmetic, rather than postulating independent bits.
 
