@@ -80,14 +80,41 @@ on:
         required: false
         type: string
         default: ''
+      preflight_only:
+        description: 'Run Canonical37 exporter and checkpoint tests without starting proof computation'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   actions: read
 
 jobs:
+  canonical37_export_preflight:
+    if: ${{ inputs.preflight_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Canonical37 source recovery, graph audit, and export checkpoint
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            im-results/agent11-raw39/canonical40_source_inventory.py \
+            im-results/agent11-raw39/consume_raw39_after_canonical40.py \
+            im-results/agent11-raw39/test_canonical40_source_inventory.py \
+            im-results/agent10-raw42-after-raw47/export_canonical37.py \
+            im-results/agent10-raw42-after-raw47/test_export_canonical37.py \
+            tools/audit_lean_source_graph.py tools/test_audit_lean_source_graph.py \
+            tools/canonical37_export_checkpoint.py tools/test_canonical37_export_checkpoint.py
+          python im-results/agent11-raw39/test_canonical40_source_inventory.py
+          python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
+          python tools/test_audit_lean_source_graph.py
+          python tools/test_canonical37_export_checkpoint.py
+
   inspect_canonical37_inventory:
-    if: ${{ inputs.inspect_inventory_run_id != '' }}
+    if: ${{ inputs.inspect_inventory_run_id != '' && !inputs.preflight_only }}
     runs-on: ubuntu-latest
     steps:
       - name: Download prior Canonical37 source-graph report
@@ -149,7 +176,7 @@ jobs:
           PY
 
   consume:
-    if: ${{ inputs.inspect_inventory_run_id == '' }}
+    if: ${{ inputs.inspect_inventory_run_id == '' && !inputs.preflight_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
