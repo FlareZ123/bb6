@@ -1,3 +1,4 @@
+/- INVALIDATED 2026-11-29: Lean 4.36.0-rc2 evaluates `check table cert = false` at `checked`. The derived `never` theorem is therefore not accepted. Preserve this source as counterevidence; do not count leaf 846 as closed until the certificate is repaired or replaced. See Raw30Pump846Debug.lean and diagnostic workflow run 46239416670. -/
 import Agent46AutoPump
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
