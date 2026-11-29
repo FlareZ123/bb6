@@ -28,7 +28,8 @@ elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
 fi
 if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
   # Add the independently generated 0RB, 0RD and source-accepted 0RF
-  # Covers to the accepted RA/RE/LC/1RD frontier; check the 209-leaf graft.
+  # Covers to the accepted RA/RE/LC/1RD frontier; source-check the local
+  # 209-residual Raw55 parent refinement without the global Canonical37 package.
   python im-results/agent9-raw55-re/generate_siblings.py RB
   python im-results/agent9-raw55-re/generate_siblings.py RF
   python im-results/agent25-raw55/generate_rd.py
@@ -62,7 +63,7 @@ if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     --provenance-input im-results/agent25-raw55/Raw55-cut.json \
     --provenance-input im-results/agent25-raw55/Raw55-open.txt \
     --workdir /tmp/a47-rootsibling --jobs 2 "$target" \
-    im-results/agent25-raw55/Raw55Canonical37GraftRBRDRF.lean | tee /tmp/a47-rootsibling.log
+    im-results/agent25-raw55/Raw55ParentRefinementRBRDRF.lean | tee /tmp/a47-rootsibling.log
 elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
   python tools/lean_compile_closure.py \
     --source-root /tmp/raw49-generated/child0 \
@@ -200,27 +201,22 @@ elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     BB6.Agent9Raw55SiblingProgressAccepted.siblingMatch_sound \
     BB6.Agent9Raw55SiblingProgressAccepted.refined \
     BB6.Agent9Raw55SiblingProgressAccepted.residual_mass_identity \
-    BB6.Agent9Raw55Canonical37GraftAccepted.quotient_graft_sound \
     BB6.Agent9Raw55RBAudit.all_branch \
     BB6.Agent9Raw55RFAudit.all_branch \
     BB6.Agent25Raw55RD.all_rd \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.rb_branch_match_count \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.rd_branch_match_count \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.rf_branch_match_count \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.sibling_removed_count \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.remaining_count \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.all_residuals_five_hole \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.residual_mass_identity \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.rbBound \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.rdBound \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.rfBound \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.siblingMatch_sound \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.refined \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.raw55_parent_count37 \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.canonical37Refined_count \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.raw55_removed_absent \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.canonical37Refined_sound \
-    BB6.Agent25Raw55Canonical37GraftRBRDRF.raw55_completion_mass_delta
+    BB6.Agent25Raw55ParentRefinementRBRDRF.rb_branch_match_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.rd_branch_match_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.rf_branch_match_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.sibling_removed_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.remaining_count \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.all_residuals_five_hole \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.residual_mass_identity \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.rbBound \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.rdBound \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.rfBound \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.siblingMatch_sound \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.refined \
+    BB6.Agent25Raw55ParentRefinementRBRDRF.raw55_completion_mass_delta
 elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
   python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
     BB6.Agent50Raw47Depth3Cut.canonical_checked \
