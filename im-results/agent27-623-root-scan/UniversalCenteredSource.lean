@@ -22,23 +22,36 @@ theorem gamma_right (a d : Nat) (h : a<d) : 2≤gamma a d ∧ gamma a d≤4 := b
 /-- Reduce every successful even-first return to bounded corrections in
     the actual unsorted output counters, including axis and diagonal cases.
     t is the centered offset in twice the unsorted gap. -/
-theorem universal_gap_charge (ell a d b e : Nat) (ha : a%2=0)
+theorem universal_charge_package (ell a d b e : Nat) (ha : a%2=0)
     (hp : 2*(min a d+3) ≤ 3^ell)
     (hs : highLevelNext (.D a d) = some (.D b e)) :
     ∃ c : Charge, ∃ t : Int,
       c.len≤ell ∧ -20≤t ∧ t≤16 ∧
+      (e : Int) ≤ 3*sourceQ a d+14+4*(ell : Int) ∧
+      4+(c.len : Int) ≤ (b : Int)+e-(a : Int)-d-sourceQ a d ∧
+      (b : Int)+e-(a : Int)-d-sourceQ a d ≤ 9+3*(ell : Int) ∧
       2*((b : Int)-e) = sourceX a d + t + 2*(c.drift-c.excess) := by
   have hpack (A B Z : Nat) (hB : B≤min a d+3)
       (hbase : drainB A B Z = some (.D b e))
       (ht : -20≤gamma a d+2*((A : Int)-Z-3*(B : Int)-sourceP a d+3*sourceQ a d) ∧
-        gamma a d+2*((A : Int)-Z-3*(B : Int)-sourceP a d+3*sourceQ a d)≤16) :
+        gamma a d+2*((A : Int)-Z-3*(B : Int)-sourceP a d+3*sourceQ a d)≤16)
+      (he0 : (Z : Int)+3*(B : Int)≤3*sourceQ a d+14)
+      (hm : 4≤(A : Int)+Z+3*(B : Int)-a-d-sourceQ a d ∧
+        (A : Int)+Z+3*(B : Int)-a-d-sourceQ a d≤9) :
       ∃ c : Charge, ∃ t : Int,
         c.len≤ell ∧ -20≤t ∧ t≤16 ∧
+      (e : Int) ≤ 3*sourceQ a d+14+4*(ell : Int) ∧
+      4+(c.len : Int) ≤ (b : Int)+e-(a : Int)-d-sourceQ a d ∧
+      (b : Int)+e-(a : Int)-d-sourceQ a d ≤ 9+3*(ell : Int) ∧
         2*((b : Int)-e) = sourceX a d + t + 2*(c.drift-c.excess) := by
     obtain ⟨c,hl,hb,he⟩ := original_charge ell A B Z b e (by omega) hbase
-    refine ⟨c, gamma a d+2*((A : Int)-Z-3*(B : Int)-sourceP a d+3*sourceQ a d), hl,ht.1,ht.2,?_⟩
-    unfold sourceX gamma
-    omega
+    obtain ⟨_,_,_,hE,_,_⟩ := charge_bounds c ell hl
+    have hJE : (c.len : Int) ≤ c.drift+c.excess ∧ c.drift+c.excess ≤ 3*(ell : Int) := by
+      rcases c with ⟨u,v,w,z⟩
+      simp [Charge.len,Charge.drift,Charge.excess] at *
+      omega
+    refine ⟨c, gamma a d+2*((A : Int)-Z-3*(B : Int)-sourceP a d+3*sourceQ a d), hl,ht.1,ht.2,?_,?_,?_,?_⟩
+    all_goals unfold sourceX gamma at * <;> omega
   simp only [highLevelNext] at hs
   by_cases h0 : a=0
   · subst a
@@ -47,49 +60,54 @@ theorem universal_gap_charge (ell a d b e : Nat) (ha : a%2=0)
     · simp only [if_pos h1] at hs
       have hgt : ¬d≤0 := by omega
       apply hpack (d+1) 2 2 (by omega) hs
-      simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hgt,h1]
-      omega
+      all_goals simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hgt,h1] <;> omega
     · simp only [if_neg h1] at hs
       cases hs
-      refine ⟨⟨0,0,0,0⟩,gamma 0 d-14,by simp [Charge.len],?_,?_,?_⟩
+      refine ⟨⟨0,0,0,0⟩,gamma 0 d-14,by simp [Charge.len],?_,?_,?_,?_,?_,?_⟩
       all_goals
         by_cases hd : d≤0 <;>
-          simp [gamma,sectorOf,centeredConstant,sourceX,sourceP,sourceQ,h1,hd,Charge.drift,Charge.excess] <;> omega
+          simp [gamma,sectorOf,centeredConstant,sourceX,sourceP,sourceQ,h1,hd,Charge.drift,Charge.excess,Charge.len] <;> omega
   · simp only [if_neg h0] at hs
     by_cases h1 : d%2=1 ∧ a≥d+5
     · simp only [if_pos h1] at hs
       have hle : d≤a := by omega
       rw [Nat.min_eq_right hle] at hp
       apply hpack (a-d-5) (d+3) 5 (by simp [Nat.min_eq_right hle]) hs
-      simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,h1.1]
-      omega
+      all_goals simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,h1.1] <;> omega
     · simp only [if_neg h1] at hs
       by_cases h2 : d%2=0 ∧ a≥d+3
       · simp only [if_pos h2] at hs
         have hle : d≤a := by omega
         have hodd : d%2≠1 := by omega
         apply hpack (a-d-2) (d+2) 2 (by simp [Nat.min_eq_right hle]) hs
-        simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,hodd]
-        omega
+        all_goals simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,hodd] <;> omega
       · simp only [if_neg h2, if_neg (show a%2≠1 by omega)] at hs
         by_cases h3 : a=d+2
         · simp only [if_pos h3] at hs
           have hle : d≤a := by omega
           have hodd : d%2≠1 := by omega
           apply hpack 0 a 2 (by rw [Nat.min_eq_right hle]; omega) hs
-          simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,hodd]
-          omega
+          all_goals simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,hodd] <;> omega
         · simp only [if_neg h3] at hs
           by_cases h4 : d%2=1
           · simp only [if_pos h4] at hs
             apply hpack (d+4-a) (a-1) 3 (by omega) hs
-            by_cases hle : d≤a <;>
+            all_goals by_cases hle : d≤a <;>
               simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,h4] <;> omega
           · simp only [if_neg h4] at hs
             rw [←full_bundle] at hs
             apply hpack (d+1-a) (a+1) 0 (by omega) hs
-            by_cases hle : d≤a <;>
+            all_goals by_cases hle : d≤a <;>
               simp [gamma,sectorOf,centeredConstant,sourceP,sourceQ,hle,h4] <;> omega
+
+theorem universal_gap_charge (ell a d b e : Nat) (ha : a%2=0)
+    (hp : 2*(min a d+3) ≤ 3^ell)
+    (hs : highLevelNext (.D a d) = some (.D b e)) :
+    ∃ c : Charge, ∃ t : Int,
+      c.len≤ell ∧ -20≤t ∧ t≤16 ∧
+      2*((b : Int)-e) = sourceX a d + t + 2*(c.drift-c.excess) := by
+  obtain ⟨c,t,hl,ht0,ht1,_,_,_,hg⟩ := universal_charge_package ell a d b e ha hp hs
+  exact ⟨c,t,hl,ht0,ht1,hg⟩
 
 /-- The universal physical residual recurrence. It is conditional on
     success, not on the stronger sufficient-budget cone. -/
@@ -119,6 +137,7 @@ theorem universal_centered_step (ell a d b e : Nat) (ha : a%2=0)
     simp only [if_neg hle] at *
     omega
 
+#print axioms universal_charge_package
 #print axioms universal_gap_charge
 #print axioms universal_centered_step
 end BB6.Agent27UniversalCenteredSource
