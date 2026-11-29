@@ -1,6 +1,6 @@
 # H081 marked-zero dynamics: exact birth and exposure reductions
 
-**Status.** Paper derivations from the exact numerical section equations in H081Section.lean; targeted executable checks in marker_fate.cjs. Not yet Lean-checked. The previous locally checked conditional nonhalting adapter is unchanged; this reduces the remaining reachability question, but does not decide H081 or establish a Cover.
+**Status.** Paper derivations from the exact numerical section equations in H081Section.lean; targeted executable checks in marker_fate.cjs. Not yet Lean-checked. The previous locally checked conditional nonhalting adapter is unchanged; this now gives a complete exact fate decision for residual right stacks of depth at most two, and a separate universal 421-step pumping cylinder. It reduces the remaining reachability question, but does not decide H081 or establish a Cover.
 
 ## 1. The right object to track
 
@@ -60,32 +60,77 @@ Start immediately after an even birth: left 0,0,W, phase one.
 
 These are statements about the deterministic section sequence up to the marked event; an intervening spacing threat is also a failure of the intended invariant. For a primary birth immediately followed by an odd run, the authentic reset predecessor's nonempty right head r must therefore avoid r=0 mod 4 in any globally threat-free orbit (m=r+3). The r=2 mod 4 branch erases this particular marker. The r odd branch requires further analysis.
 
-## 5. Exact two-run reduction (even first, odd bottom)
+## 5. Complete depth-one/depth-two marker solver
 
-The following infinite families are solved as *marker fates*, not as blank-root machine decisions. Let the residual right after even birth be [2h,m], h>=1, m positive odd divisible by three, and U=[0]. Define E as exposure of the original marker, D as erasure. The formulas refer to the exact projected path, whether or not another guard is violated earlier.
+**Positive-prefix parity lemma.** Suppose a reset has left U,0,W, where every digit of U is positive, each nonleading digit is 1 or 2, and the marked zero is the one before W. If |U|=1 it is exposed; if |U|=0 it is erased. Otherwise second digit 1 invokes the reset/phase-two pair: if the third digit is inside U, the pair retains a positive head and removes two digits from U; if it is the marker, the pair erases it. Second digit 2 simply removes the leading two digits and returns to a reset. Thus exposure occurs iff |U| is odd. This is independent of the right stack and the actual values of the positive leading digits. All intermediate gaps are defined; an erased marker may coexist with another guard violation.
+
+For a single residual even run [2h] (bottom divisibility means h is a multiple of 3), the even terminal sweep gives 00,1^h,0,W at blank right. Reset 00 and the ensuing phase-two transfer give 4,1^(h-1),0,W at blank right. The parity lemma gives exposure iff h odd. Single odd and any odd first run are covered in §4.
+
+For two residual runs [2h,m] (h>=1, m positive multiple of 3), the solver below covers both parities of m. The table gives a closed form or a scalar recursion, not a depth-bounded search. Write E for exposure of this marker, D for erasure. A normalized state N(C,d,e,P) is phase one, right [C,3C+d,e], and left P,0,W, where P starts with 1 and its remaining digits are 1 or 2. Its fate only depends on p=|P| mod 2.
+
+### Odd bottom
 
 | Bottom m | Exact fate or reduction |
 | --- | --- |
 | m=1 mod 4 | E iff h even, else D |
-| m=3 mod 8 | Let A=(m+1)/4 (odd), k=(A-1)/2. E iff h=k mod 2, else D |
+| m=3 mod 8 | A=(m+1)/4 (odd), k=(A-1)/2. E iff h=k mod 2, else D |
 | m=15 mod 16 | E iff h odd, else D |
-| m=7 mod 16 | Let t=(m+1)/8 (odd), C=(3t+1)/2. Exact successor: U=1^(t-1),2,1^(h-1), gap one, right [C,3C+4,6]. Marker retained. |
+| m=7 mod 16 | t=(m+1)/8 (odd), C=(3t+1)/2. N(C,4,6, 1^(t-1),2,1^(h-1)). |
 
-Proof: the first even sweep inserts 00,1^h before the original marked zero. The odd terminal m, followed by reset [1,0], odd n=1,p=3 and reset [2,2], gives left 1^(j-1),0,1^h,0,W with right [2,3], j=(m+1)/2. Apply the normalizer to the first (newer) zero with A=1 and h'=j-2. If j odd, that zero is erased, leaving a positive head followed by 1^h and the original zero. Hence E iff h even.
+Proof: the first even sweep inserts 00,1^h before the original marked zero. The odd terminal m, followed by reset [1,0], odd n=1,p=3 and reset [2,2], gives left 1^(j-1),0,1^h,0,W with right [2,3], j=(m+1)/2. Normalize the first (newer) zero with A=1 and h'=j-2. If j odd, that zero is erased, leaving a positive head followed by 1^h and the original zero. Hence E iff h even.
 
 If j even, the newer zero is exposed, yielding phase-one left 1^h,0,W and right [A,3A+2,3], A=j/2=(m+1)/4.
 
-For A odd the inner sweep yields head 3A+1, then 1^k,2,1^(h-1),0,W, with right [3], k=(A-1)/2. If k even, pair across k ones and reset with second digit 2, leaving 1^(h-1) before the marker. If h=1 the marker is now leading and is erased at the next reset; otherwise the number of ones after the new leading 1 is h-2, so E iff h even. If k odd, pair across k-1 ones, then use the pair with third digit 2. This leaves a positive head, 1^(h-1),0,W, so E iff h odd. This proves the second row.
+For A odd the inner sweep yields head 3A+1, then 1^k,2,1^(h-1),0,W, with right [3], k=(A-1)/2. The positive prefix has length k+h+1, so E iff h=k mod 2.
 
-For A even write A=2t, so m=8t-1. The next two even sweeps consume 2t and 6t+2, followed by terminal 3, reset [1,0], inner n=1,p=3 and reset [2,2]. The resulting reset word is 1,0,1^(3t+1),0,1^(t-1),2,1^(h-1),0,W, right [2,3]. Reset [1,0], inner n=1,p=5 and reset [4,2] now give 1^(3t),0,1^(t-1),2,1^(h-1),0,W, right [4,6]. Normalize the next zero with A=1 and h'=3t-1. If t even, that zero is erased, leaving a positive head, 1^(t-1),2,1^(h-1),0,W. Since t-1 is odd, pairing across it and absorbing 2 leaves a positive head followed by 1^(h-1),0,W. Thus E iff h odd. If t odd, that zero is exposed with leading right C=(3t+1)/2, and the old right head 4 is boosted by 3C. The fourth row follows. For m=39 (t=5), the fourth-row successor itself starts 11112 in phase one, so this case necessarily violates spacing safety irrespective of the original marker's later fate. This is an exact local obstruction; authentic reachability of a birth with such a right stack is not established.
+For A even write A=2t, so m=8t-1. The next two even sweeps consume 2t and 6t+2, followed by terminal 3, reset [1,0], inner n=1,p=3 and reset [2,2]. The resulting reset word is 1,0,1^(3t+1),0,1^(t-1),2,1^(h-1),0,W, right [2,3]. Reset [1,0], inner n=1,p=5 and reset [4,2] now give 1^(3t),0,1^(t-1),2,1^(h-1),0,W, right [4,6]. Normalize the next zero with A=1 and h'=3t-1. If t even, erase it, leaving a positive head, 1^(t-1),2,1^(h-1),0,W. Its positive prefix has length t+h, so E iff h odd. If t odd, expose it with leading right C=(3t+1)/2, and old right head 4 boosted by 3C. This is the last table row. For m=39 (t=5) the intermediate phase-one word begins 11112, so such a birth necessarily violates spacing safety irrespective of eventual marker fate.
+
+### Even bottom
+
+Write m=2j, where j is a positive multiple of 3.
+
+| Condition | Exact fate or reduction |
+| --- | --- |
+| j even | E iff h even |
+| j odd, A=(j+7)/2 odd | E iff h=(A-1)/2 mod 2 |
+| j odd, A=2t, t odd | E iff h even |
+| j odd, A=2t, t even | C=(3t-4)/2. N(C,2,3, 1^(t-1),2,1^(h-1)). |
+
+The two even sweeps give 00,1^j,0,1^h,0,W at blank right. Reset 00 then transfer 3 give 4,1^(j-1),0,1^h,0,W, blank right. If j even the newer zero is erased and the positive-prefix parity lemma gives the first row. If j odd, q=(j-1)/2 pairs then a reset expose the newer zero, giving left 1^h,0,W, phase one, right [A,3(A-3)] with A=q+4=(j+7)/2. Odd A is an inner sweep to a positive prefix of length h+(A-1)/2+1. For even A=2t the next even sweep followed by terminal 6t-9, reset [1,0], inner n=1,p=3 and reset [2,2] gives 1^(J-1),0,1^(t-1),2,1^(h-1),0,W, right [2,3], J=3t-4. If t odd (J odd), erase the newer zero and use parity (positive prefix length t+h). If t even, expose it with C=J/2 and right [C,3C+2,3]. For m=18 (t=4), this intermediate phase-one word begins 1112, hence forces a spacing threat.
+
+### Scalar recursion resolving all normalized states
+
+The allowed parameter pairs (d,e) are (2,3), (4,6), (6,6), C>=4. Let p=|P| mod 2.
+
+* If C odd, an odd inner sweep produces a positive reset prefix of length |P|+(C-1)/2+1. Return E iff p+(C-1)/2 is even, else D.
+* If C=2s even, set H=3s+d/2 and q=(p+s-1) mod 2. If H odd, return E iff q=0, else D.
+* If C=2s even and H even, replace (C,d,e,p) by (H/2, d', 6, q), where d'=4 if e=3, d'=6 if e=6. Repeat, unless C=6,d=6,e=6 (the pumping case below).
+
+Derivation of the even step: two even sweeps give 00,1^H,0,Q,0,W with Q=1^(s-1),2,P.tail, and singleton right [e]. In the e=3 case, terminal 3, reset [1,0], inner 1/3, reset [2,2], reset [1,0], inner 1/5 and reset [4,2] give 1^(H-1),0,Q,0,W, right [4,6]. In the e=6 case, terminal even 6, reset 00 and transfer 3 give 4,1^2,0,1^H,0,Q,0,W at blank right; one pair then reset exposes 1^H with right [5,6]; inner 5/6 gives 5,1^2,2,1^(H-1),0,Q,0,W at blank right; one pair then reset [6,2] gives 1^(H-1),0,Q,0,W, right [6,6]. In both cases normalize the newer zero. If H odd, erasure leaves a positive leading digit plus Q, so parity gives E iff |Q| even. If H even, exposure gives phase one with Q, first right H/2 and second boosted by 3H/2. Since s>=2, Q starts with 1 and its remaining digits are 1 or 2. Its length is |P|+s-1.
+
+For C>6, every recursive C'=(3C+d)/4 is strictly smaller than C. For C=4,d=4 the next state has C=4,d=6 and terminates; all other C=4 or C=6 cases terminate except the fixed pair (6,6,6). No valid depth-two initial state enters that fixed pair: initial normalized d is 2 or 4; an incoming d=4 to d'=6 would require (3C+4)/4=6, impossible in integers, while incoming d=6 requires C=6 already. Thus **every depth-one or depth-two marked right stack satisfying RightGood has a finite exact fate decision** (for depth two odd first use §4). This decision alone does not classify which stacks occur at authentic primary births. All formulas are finite integer recursions with a proven descent, not finite experimental cutoffs.
+
+### A separate exact pumping cylinder
+
+The fixed normalized case (C,d,e)=(6,6,6) is an actual whole-section loop. It does not require a marker or a restriction on the untouched left tail. For every list L of natural digits,
+
+    sect (1::L) 1 [6,24,6]
+      -- 421 primitive transitions / 23 wholeStep macros -->
+    sect (1::1::2::L) 1 [6,24,6].
+
+The explicit path is given by the even step above with s=3,H=12; Q=1^2,2,L. None of the 23 macros inspects L. The exact primitive cost vector is
+
+    [17,71,17,8,15,13,20,13,43,14,25,16,10,5,11,10,12,15,13,20,14,25,14]
+
+and sums to 421. Repeat with L replaced by 1::2::L; for every k there are 421k defined primitive transitions. Thus any compatible completion of H081 reaching this cylinder from blank is nonhalting. The prepared Lean module H081MarkedPump.lean states the exact universal section run, its LiveAt iteration and original-machine implication. **Not yet compiled**: local shell startup unavailable and no dispatch connector action. No proof that the authentic blank orbit enters this cylinder; in fact its return starts 112, so a prefix already verified to avoid SpacingThreat cannot enter it far enough to finish the first loop. This is a useful alternative safe-nonhalting basin, not an authentic decision.
 
 ## 6. Reproducibility and remaining quantifier
 
-Run node marker_fate.cjs. It checks the five-digit birth algebra on bounded tails, tests the odd-run and two-run formulas across bounded integer parameter ranges, and finds the first two actual marker births without rerunning the trillion-step prefix. They are:
+Run node marker_fate.cjs. It checks the five-digit birth algebra on bounded tails, tests the odd-run and initial two-run reductions across bounded integer parameter ranges, and finds the first two actual marker births without rerunning the trillion-step prefix. Run node marker_scalar.cjs for the complete depth-two solver checks: 200 single even, 4,800 two-run cases (bottom m<=1200, h<=12; 2,400 exposed and 2,400 erased), 1,450 normalized-state checks, five arbitrary-tail pump instances with exact 421 cost. They are:
 
 - macro input 44: all-zero left, right [8,21], new suffix 1111 with implicit zero padding; the residual [21] erases the marker in 14 further macros.
 - macro input 135: phase-one leading 1, right [4,14,3], new suffix 12; the residual [14,3] erases the marker in 14 further macros (two-run formula h=7,m=3).
 
 Neither marker is evidence of an actual spacing threat. The old proposed invariant excluding all markers is falsified by these exact short examples. The new unbounded case formulas are justified by the symbolic equations above, not by the bounded tests.
 
-**Next proof:** constrain right stacks at primary births in the authentic orbit, and exclude exposure (including copy births). For two-run residuals, the table isolates the m=7 mod 16 successor and exact parity-obstructed families. Do not generalize marker erasure to all markers or to the full H081 decision without the corresponding rooted induction. Source-level Lean compilation and original-module adapter remain outstanding. No result is promoted to results/ and no Canonical37 decrement follows.
+**Next proof:** constrain right stacks at primary births in the authentic orbit, and exclude exposure (including copy births). For depth at most two, the scalar algorithm now decides every marker fate, so the new obligation is exact authentic birth-stack membership in its erasure families, not further enumeration of these contexts. Deeper stacks and copy births remain open. Do not generalize marker erasure to all markers or to the full H081 decision without the corresponding rooted induction. Source-level Lean compilation and original-module adapter remain outstanding. No result is promoted to results/ and no Canonical37 decrement follows.
