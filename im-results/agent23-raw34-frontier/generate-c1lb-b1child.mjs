@@ -55,6 +55,14 @@ assert.equal(createHash("sha256").update(pumpBytes).digest("hex"),"a8e7db47d7aa2
 const autoPumps=JSON.parse(pumpBytes.toString("utf8"));
 assert.equal(autoPumps.length,175);
 const pumps=new Map([...JSON.parse(readFileSync(new URL("./c1lb-growth-witnesses.json",import.meta.url),"utf8")),...autoPumps].map(([p,c])=>[key(p),c]));
+const nested=new Map([
+ [[21,6,22,8,11,15,16,23,14,7,3,0],"a",false],
+ [[21,6,22,8,11,15,16,23,14,7,18,0],"b",false],
+ [[21,6,22,8,11,15,16,23,19,0,14,7],"c",false],
+ [[21,7,22,8,11,15,16,23,3,0,14,6],"a",true],
+ [[21,7,22,8,11,15,16,23,19,0,14,6],"b",true],
+ [[21,7,22,8,11,15,16,23,14,6,18,0],"c",true]
+].map(([p,k,s])=>[key(p),[k,s]]));
 let pending=b.rows.map((p,i)=>({p,i})),certs=new Map();
 for(const limit of [4,5,6]){
  if(!pending.length)break;
@@ -71,7 +79,7 @@ for(const {p,i} of pending){
  const w=sideWitness(hist,600,300);
  if(w)sideCerts.set(i,w);
 }
-pending=pending.filter(({i,p})=>!sideCerts.has(i)&&!pumps.has(key(p)));
+pending=pending.filter(({i,p})=>!sideCerts.has(i)&&!pumps.has(key(p))&&!nested.has(key(p)));
 if(pending.length){
   writeFileSync(join(out,"unresolved.json"),JSON.stringify({parent,B,nodes:b.nodes.length,rows:nr,far:certs.size,side:sideCerts.size,unresolved:pending},null,2)+"\n");
   throw new Error("unresolved capped leaves: "+pending.length);
@@ -79,8 +87,8 @@ if(pending.length){
 let j=0;
 for(let i=0;i<b.nodes.length;i++)if(b.nodes[i][0]==="cap"){
  const p=b.rows[j],c=certs.get(j),w=sideCerts.get(j++),k=key(p);
- b.nodes[i]=c?["far",c]:w?["side",w.entry,w.period,w.right,w.boundary]:["pump",pumps.get(k)];
- if(!c&&!w)assert(pumps.has(k),k);
+ b.nodes[i]=c?["far",c]:w?["side",w.entry,w.period,w.right,w.boundary]:nested.has(k)?["nested",...nested.get(k)]:["pump",pumps.get(k)];
+ if(!c&&!w)assert(pumps.has(k)||nested.has(k),k);
 }
 assert.equal(j,nr);
 const bits=s=>"["+[...s].map(b=>b==="1"?"true":"false").join(",")+"]";
@@ -99,26 +107,28 @@ function pump(c){
 }
 const pre=`set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan BB6.Agent23C1LBExtra
 `;
 const arr=JSON.stringify;
 const slot=s=>`(${s>>1},${!!(s&1)})`;
+const base=c=>`.leaf (.base (${c}))`;
 function emit(n){
  const [k,...a]=n;
  switch(k){
  case "split":return `.split ${slot(a[0])} ${arr(a[1])}`;
- case "halt":return `.leaf (.basic (.halt ${a[0]}))`;
- case "side":return `.leaf (.basic (.side ${a[0]} ${a[1]} ${a[2]} (${a[3]})))`;
- case "closed":return `.leaf (.basic (.closed ${a[0]} ${arr(a[1])}))`;
- case "last":return `.leaf (.last ${slot(a[0])} ${a[1]})`;
- case "far":{const c=a[0];return `.leaf (.far ${c.d} ${c.reflect} ⟨0,${arr(c.dfa)},${arr(c.m0)},${arr(c.m1)},${c.z}⟩)`;}
-  case "pump":return `.leaf (.pump ${pump(a[0])})`;
+ case "halt":return base(`.basic (.halt ${a[0]})`);
+ case "side":return base(`.basic (.side ${a[0]} ${a[1]} ${a[2]} (${a[3]}))`);
+ case "closed":return base(`.basic (.closed ${a[0]} ${arr(a[1])})`);
+ case "last":return base(`.last ${slot(a[0])} ${a[1]}`);
+ case "far":{const c=a[0];return base(`.far ${c.d} ${c.reflect} ⟨0,${arr(c.dfa)},${arr(c.m0)},${arr(c.m1)},${c.z}⟩`);}
+  case "pump":return base(`.pump ${pump(a[0])}`);
+ case "nested":return `.leaf (.nested .${a[0]} ${a[1]})`;
  default:throw Error(k);
  }
 }
 const stem="Raw34D1RDC1LBB1Code"+a, ns="BB6.Agent23"+stem;
 const write=(name,s)=>writeFileSync(join(out,name+".lean"),s+"\n");
-write(stem+"Core",`import Raw34CompactPlan\n${pre}`);
+write(stem+"Core",`import Agent23C1LBExtra\n${pre}`);
 const MAX=250;
 function leafDecl(childns,p,rootIndex,endIndex){
  const fuel=p.filter(x=>!x).length+1;
@@ -126,11 +136,11 @@ function leafDecl(childns,p,rootIndex,endIndex){
  return `namespace ${childns}
 def codes : List Nat := ${arr(p)}
 def parent : PartialMachine := table codes
-def nodes : Array (PlanNode CompactCert) := #[
+def nodes : Array (PlanNode ExtraCert) := #[
 ${nodes.map(emit).join(",\n")}]
-theorem checked : checkWith nodes [] (compactCheck ${B}) ${fuel} 0 parent = true := by decide +kernel
+theorem checked : checkWith nodes [] (extraCheck ${B}) ${fuel} 0 parent = true := by decide +kernel
 theorem cover : Cover (WeightedBound ${B}) parent :=
-  checkWith_sound nodes [] (compactCheck ${B}) (compactCheck_sound ${B})
+  checkWith_sound nodes [] (extraCheck ${B}) (extraSound ${B})
     (by intro j row hj; simp at hj) ${fuel} 0 parent checked
 #print axioms cover
 end ${childns}`;
@@ -168,12 +178,12 @@ namespace ${childns}
 def codes : List Nat := ${arr(p)}
 def parent : PartialMachine := table codes
 def rows : List (List Nat) := [${names.map(x=>x.childns+".codes").join(", ")}]
-def nodes : Array (PlanNode CompactCert) := #[
+def nodes : Array (PlanNode ExtraCert) := #[
   .split ${slot(s)} ${arr(Array.from({length:25},(_,i)=>i+1))},
   ${Array.from({length:25},(_,i)=>".residual "+i).join(",\n  ")}]
-theorem checked : checkWith nodes rows (compactCheck ${B}) 2 0 parent = true := by decide +kernel
+theorem checked : checkWith nodes rows (extraCheck ${B}) 2 0 parent = true := by decide +kernel
 theorem cover : Cover (WeightedBound ${B}) parent := by
-  apply checkWith_sound nodes rows (compactCheck ${B}) (compactCheck_sound ${B}) _ 2 0 parent checked
+  apply checkWith_sound nodes rows (extraCheck ${B}) (extraSound ${B}) _ 2 0 parent checked
   intro j row hj
   have hm := List.mem_of_getElem? hj
   simp only [rows,List.mem_cons,List.not_mem_nil,or_false] at hm
