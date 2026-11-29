@@ -37,4 +37,4 @@ A deeper candidate cut (four decisions) has 2217 splits, 18920 side cycles, 4608
 
 ## Further progress
 
-The [second certified refinement and hard leaf investigations](Next.md) reduce the exact conditional frontier to 2,028 cylinders and document eleven hard-leaf candidates, including nested-counter and recursive gap-word invariants; one previously claimed pump proof (846) is now invalidated pending repair. The full 0LB child Cover remains open pending the four remaining whole-child Covers and final composition. No Raw30 parent Cover or global Canonical38 decrement is established.
+The [second certified refinement and hard-leaf investigations](Next.md) reduce the exact conditional frontier to 2,028 cylinders and document eleven hard-leaf candidates, including nested-counter and recursive gap-word invariants. Pump846's two right-sweep truncations now have a repaired production certificate; the focused combined trace passes, and the full ZeroLE child Cover is pending CI. The full 0LB child Cover remains open pending the four remaining whole-child Covers and final composition. No Raw30 parent Cover or global Canonical38 decrement is established.
