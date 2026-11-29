@@ -224,3 +224,30 @@ theorem b10_e2_scan1_cover_all_transitions :
 #print axioms noTwoMacroFamiliesCoverAllTransitions
 #print axioms uniqueThreeFamilyTransitionCover
 #print axioms b10_e2_scan1_cover_all_transitions
+
+
+/-- Transitions that no existing macro family avoiding t can exercise,
+    excluding t itself from the target set. -/
+def familiesAvoiding (t : Q0151State × Bool) : List Nat :=
+  allMacroFamilies.filter fun family => !(familyUses family t)
+
+def uncoveredWhenAvoiding (t : Q0151State × Bool) : List (Q0151State × Bool) :=
+  definedTransitions.filter fun u =>
+    u != t && !(familiesAvoiding t).any fun family => familyUses family u
+
+theorem transitionAvoidanceObstructions :
+    uncoveredWhenAvoiding (.A, false) = [] ∧
+    uncoveredWhenAvoiding (.A, true) = [] ∧
+    uncoveredWhenAvoiding (.B, false) = [(.A, false)] ∧
+    uncoveredWhenAvoiding (.B, true) = [] ∧
+    uncoveredWhenAvoiding (.C, false) =
+      [(.A, false), (.A, true), (.B, false), (.E, false)] ∧
+    uncoveredWhenAvoiding (.C, true) = [] ∧
+    uncoveredWhenAvoiding (.D, false) = [] ∧
+    uncoveredWhenAvoiding (.D, true) = [] ∧
+    uncoveredWhenAvoiding (.E, false) = [] ∧
+    uncoveredWhenAvoiding (.E, true) = [(.F, true)] ∧
+    uncoveredWhenAvoiding (.F, true) = [(.E, true)] := by
+  decide
+
+#print axioms transitionAvoidanceObstructions
