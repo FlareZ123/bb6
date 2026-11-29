@@ -642,9 +642,10 @@ theorem no_second_digit_wide_band_parent
     have htpos :0<t := by nlinarith [hxpos,ht]
     have htlt :t<3 := by
       have hlt' :p*t<3*p := by
-        rw [← ht,hn] at hxlt
+        rw [ht] at hxlt
         exact hxlt
-      nlinarith
+      have hpPos :0<p := by dsimp [p]; positivity
+      nlinarith [hlt',hpPos]
     have htcases :t=1∨t=2 := by omega
     have hxmod :(22*s-10)%22=12 := by omega
     have hxmod' :(p*t)%22=12 := by simpa [ht] using hxmod
