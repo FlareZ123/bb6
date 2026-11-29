@@ -144,9 +144,6 @@ theorem tNext_drain_nonempty
     (k a b : Nat) (cs : List PC)
     (hg : primary (k + 1) a b cs) :
     (drain 0 0 (dec (drain 0 0 (crossDirect b 4 cs)).1)).1 ≠ [] := by
-  have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨1, 0, true⟩ [] hg
-    (by omega) (by omega) (by simp [tailValid, clear]) (by simp [tailValid, clear])
-    rfl (by omega)
   have hprim := tNext_primary k a b cs hg
   intro hnil
   have hbad : primary k 0 0 [] := by
