@@ -808,3 +808,14 @@ Agent49 claim commit 8621058d799641742045a1ee41aae2bdf0e86eb0, immutable run age
 - The canonical117 job is prepared to download the D12 complete-parent artifact from 46287658872 plus the accepted 14/3,14/4,14/20 artifacts, generate/source-check the 14/18 child, and compile the hypothesis-free equivalence to 117 residual child bounds. It is not yet dispatched; dispatch only after the D12 artifact exists.
 
 Continue from the immediate actions in the prior checkpoint. Current lease release threshold remains 18:05:08.252Z.
+
+
+## Algorithmic extension checkpoint — 2026-11-29 17:40 UTC
+
+- Generalized `sweep_synth.py` with exact `insertions_k`: infer any (k) synchronized growing blocks from the 0/1/2-cycle tapes, requiring exact `Tape.at(1)=x` and `Tape.at(2)=z`. The candidate generator now invokes it for (k\ge3), with a conservative 24-symbol total-growth cap and 32 exact segmentations per trace pair.
+- Local property testing passed **200 deterministic random cases** (100 each for (k=3) and (k=4)); the probe script now repeats this self-test before expensive search. This validates the insertion decomposition, not the existence of a BB6 counter for any residual row.
+- `probe_orbit_child_residuals.py` now tries extended one-/two-block budgets and then three-block synthesis for D0=14,D1=19. It filters sentinel leaves from the generated Lean bank and KnownRows roster and saves the remaining exact rows plus any newly generated real proof bank. Workflow mode `probe14v19` is prepared but not yet dispatched.
+- Improved the `complete-d12-parent` workflow's merge step to attempt all six accepted D0=12 child closures, falling back to the four recent manifests if older manifests conflict. The already-running run 46287658872 was dispatched before this workflow optimization, so it still compiles 12/4 and 12/18 from source if its original four-manifest merge was used.
+- Actions API still reported a rate limit of 3m03s at 17:38:15Z. Wait at least five minutes from that failure before retrying; do not waste calls on the log endpoint while a job is running.
+
+Current release threshold remains 18:05:08.252Z.
