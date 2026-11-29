@@ -31,7 +31,9 @@ The halt E0 alternative is included in the cut soundness theorem. Eleven additio
 | 1LC | 46230430795 | 15297104769 |
 | 1RC | 46230430795 | 15297902557 |
 | 1LE | 46230430795 | 15298277326 |
-| 1RF | 46230430795 | see run receipt |
+| 1RF | 46230430795 | 15299167382 |
+| 1LF | 46233410164 | see run receipt |
+| 1RB | 46244202033 | 15305030104 |
 
 ## Exact unbounded growth and grammar proofs
 
@@ -42,7 +44,7 @@ The halt E0 alternative is included in the cut soundness theorem. Eleven additio
 * E0=1RB, `1RB0LF_1RC---_0RD0RC_1LD0LE_1RB0LA_0LB0LF`: `Raw54ZeroLAOneRBGrammar.lean` proves a seven-form closed configuration grammar. Left words have markers 0^(4g+2)1111; right words comprise 000011 and 0001^(4k+3) blocks, optionally terminated by 0001^(4k+5). A positive macro return consumes at most four outer padding zeros on each side. Arbitrarily padded blanks yield arbitrarily long live runs, hence all 25 completions never halt.
 * E0=1RB, `1RB1LF_1RC0LD_0RD0RC_1LD0LE_1RB0LA_---1RB`: `Raw54ZeroLAOneRBTriple.lean` and `Raw54ZeroLAOneRBTripleClosure.lean` adapt the first binary-growth recurrence to a five-step triple-deletion rule. The 31-step padded seed and closure prove nonhalting of all 25 completions.
 
-The three new 1RB leaf proofs compiled locally against original checker dependencies (artifact 15220979453), Lean 4.36.0-rc2. Their `never` axiom lists are propext and Quot.sound; `cover` adds Classical.choice. No sorryAx or native_decide. The cut generator imports all three at exact matching leaves. Full branch source gate [46237511132](https://github.com/FlareZ123/bb6/actions/runs/46237511132) failed at generation: three F1-hole residuals first reach their undefined query at 35,015, 34,879 and 35,015 live steps, beyond the 20,000-step discovery scan. `generate_late.py` generates balanced, 128-step zipper proof compositions for these exact tables, using `WeightedTNFCertificate.lastHole` and the canonical cut's bounded-leaf constructor at 100000. The first generated proof compiled locally with standard axioms only; full branch acceptance requires a fresh source gate.
+The three new 1RB leaf proofs compiled locally against original checker dependencies (artifact 15220979453), Lean 4.36.0-rc2. Their `never` axiom lists are propext and Quot.sound; `cover` adds Classical.choice. No sorryAx or native_decide. The cut generator imports all three at exact matching leaves. Full branch source gate [46237511132](https://github.com/FlareZ123/bb6/actions/runs/46237511132) failed at generation: three F1-hole residuals first reach their undefined query at 35,015, 34,879 and 35,015 live steps, beyond the 20,000-step discovery scan. `generate_late.py` generates balanced, 128-step zipper proof compositions for these exact tables, using `WeightedTNFCertificate.lastHole` and the canonical cut's bounded-leaf constructor at 100000. The first generated proof compiled locally with standard axioms only; the repaired full 1RB source gate [46244202033](https://github.com/FlareZ123/bb6/actions/runs/46244202033) subsequently succeeded.
 
 ## Shared pair-gap recurrence closes three of the six 0RA exceptional leaves
 
@@ -56,10 +58,17 @@ The same arbitrary-tail recurrence applies to three partial tables:
 
 Represent each right gap g by 0^g 11, and each left count k by (11)^k 0, nearest first. For the empty-left A-section with right gaps `[5,5] ++ [3]^m ++ [5,1,0] ++ R`, an exact positive path returns to the same family with m increased by two and R replaced by `[1,1] ++ R`. This holds for every natural m and arbitrary finite list R, not merely observed runs. The four phases are proved in [Raw54ZeroLAPairGaps.lean](Raw54ZeroLAPairGaps.lean); [Raw54ZeroLAPairSound.lean](Raw54ZeroLAPairSound.lean) lifts each gap edge to a positive sequence of actual TM moves via FAR.Represents, proves the blank seed, and derives NeverHalts and Cover for every compatible completion. Each proof handles all 25 physical completions of its one undefined transition. The three machine definitions are distinct.
 
-Both files compiled locally with Lean 4.36.0-rc2 against the recovered original source dependency objects from artifact 15220979453. The exact checked blobs are cb6b04260fd68c1251d063c3c8accd262770f9a8 and 35e170fd7766132913d48fd5201e4bac4e45001f (commits 83fc0fbf and 9e78f7c8); growth, path_sound and never have only propext and Quot.sound; cover additionally has Classical.choice. No sorryAx or native_decide. The exact cut-generator integration is 27e26df6. In conjunction with the existing F1-hole binary-counter proof, four of the six hard 0RA tables now have local source-level closures. This is not yet the source-gated 0RA child Cover; two exceptional tables remain:
+Both files compiled locally with Lean 4.36.0-rc2 against the recovered original source dependency objects from artifact 15220979453. The exact checked blobs are cb6b04260fd68c1251d063c3c8accd262770f9a8 and 35e170fd7766132913d48fd5201e4bac4e45001f (commits 83fc0fbf and 9e78f7c8); growth, path_sound and never have only propext and Quot.sound; cover additionally has Classical.choice. No sorryAx or native_decide. The exact cut-generator integration is 27e26df6.
 
-* `1RB0LE_1RC1RA_0RD1RF_1LD0LE_0RA0LA_---1RE`
-* `1RB0RD_1RC1RF_0RD---_1LD0LE_0RA0LA_1LE1RA`
+## All six hard 0RA leaves have exact local closures
+
+Fourth pair variant `1RB0LE_1RC1RA_0RD1RF_1LD0LE_0RA0LA_---1RE`: empty-left A with right gaps `[5,5] ++ [3]^m ++ [5] ++ [7]^n ++ [3,1,5,1]` returns positively to (m+2,n+1). Blank reaches (0,1) after 784 live moves. [Raw54ZeroLAPair2Gaps.lean](Raw54ZeroLAPair2Gaps.lean) and [Raw54ZeroLAPair2Sound.lean](Raw54ZeroLAPair2Sound.lean) prove the recurrence and original-machine never/cover. Checked blobs 21d21179166e0d3a1c191dceb7874d84c383d657 and 3098e7f981670d1f2069d974c9d10371830737e5; commits b08e5de4 and 381a00c2.
+
+Final C1-hole table `1RB0RD_1RC1RF_0RD---_1LD0LE_0RA0LA_1LE1RA`: A with left zipper [0], right word 011·0111111·(01111111111)^n·011 returns to n+1 in 207+120n live moves. Blank reaches n=0 in 89 steps. Two rounds of inductively iterated 15-step and 45-step transfers. [Raw54ZeroLAZeroRAC1.lean](Raw54ZeroLAZeroRAC1.lean) proves exact growth and compatible-machine never/cover; checked blob 1e4eb1826d9664f374b7790d719ec0a3c5e5165f, commit b8523532.
+
+Both proofs use original dependency objects from artifact 15220979453, Lean 4.36.0-rc2. Growth/never axioms propext and Quot.sound; cover adds Classical.choice. Five new disjoint one-hole cylinders contain 125 physical tables. With the prior binary-counter leaf, all six hard 0RA exceptions now have exact local proofs. Integrated in 27e26df6, b185c347, 76a5719f. Full 0RA gate [46263682783](https://github.com/FlareZ123/bb6/actions/runs/46263682783) dispatched; not yet accepted.
+
+The independently accepted 1LF and 1RB receipts were not joined: [46262301063](https://github.com/FlareZ123/bb6/actions/runs/46262301063) failed on shared module identity drift (Agent46CanonicalCut). Joiner cf5115c5 authenticates each manifest, prefers newer source on collisions, and recompiles incompatible objects through the existing checked dependency-closure cache. Fresh join dispatched; previous five-residual parent remains authoritative.
 
 ## Reproduction
 
@@ -69,4 +78,4 @@ Local dependency objects were obtained from artifacts 15220979453 and 1526671993
 
 ## Next obligations
 
-Join the accepted 1LF receipt and finish the repaired 1RB source gate, then join accepted receipts, and close 0LF, 1RA, and 0RA (one, two and two still-open exceptional tables respectively after computational filters and the four local 0RA closures). The new scan, finite-automata search, and extended block-gram search have resolved many other candidates computationally; candidate counts are not accepted theorem coverage. Do not repeat the previously closed E1=1RD residual bank.
+Finish the refreshed join of accepted 1LF and 1RB receipts, await full 0RA gate, and solve the remaining hard 0LF and 1RA leaves (one and two). If 0RA is accepted, join its receipt too. The new scan, finite-automata search, and extended block-gram search have resolved many other candidates computationally; candidate counts are not accepted theorem coverage. Do not repeat the previously closed E1=1RD residual bank.
