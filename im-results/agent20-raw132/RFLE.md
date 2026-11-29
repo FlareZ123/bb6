@@ -6,14 +6,14 @@ Exact cylinder: `1RB---1RC---0RD---0RE---0RF---1LE---`, F1 query at step 7. Agen
 |---|---:|---:|---:|---|
 | 1LD | 9481 | 37 | 0 | Complete local Cover |
 | 1LC | 14929 | 120 | 5 | Complete local Cover |
-| 1LB | 31945 | 294 | 12 | Candidate-complete |
+| 1LB | 31945 | 294 | 12 | Complete local Cover |
 | 1LA | 33865 | 344 | 23 | Candidate-complete |
 | 0LF | 32305 | 598 | 13 | Candidate-complete |
 | 1RF | 22753 | 980 | 12 | Complete local Cover |
 | 1LF | 55561 | 1937 | 123 | Candidate-complete |
 | Other 17 | 17 | 0 | 0 | Checked immediate cycles |
 
-All 156 modules for 1LD 76 for 1LC and 134 for 1RF compiled on Lean 4.36.0-rc2 using source-accepted dependency objects. Root theorems BB6.Agent20Raw132RFLELD.cover, BB6.Agent20Raw132RFLELC.cover, BB6.Agent20Raw132RFLERF.cover at weighted bound 3000 have only propext, Classical.choice, Quot.sound. Raw132RFLE.lean imports all three and proves exact four remaining child obligations and covers the other 20 ordinary children plus halt branch. Three complete five-hole cylinders account for 29,296,875 literal completions.
+All 156 modules for 1LD 76 for 1LC, 134 for 1RF and 175 for 1LB compiled on Lean 4.36.0-rc2 using source-accepted dependency objects. Root theorems BB6.Agent20Raw132RFLELD.cover, BB6.Agent20Raw132RFLELC.cover, BB6.Agent20Raw132RFLERF.cover, BB6.Agent20Raw132RFLELB.cover at weighted bound 3000 have only propext, Classical.choice, Quot.sound. Raw132RFLE.lean imports all four and proves exact three remaining child obligations and covers the other 21 ordinary children plus halt branch. Four complete five-hole cylinders account for 39,062,500 literal completions.
 
 ## Hard leaves
 
@@ -46,3 +46,5 @@ For 1RF use prefix Raw132RFLERF, chunk1200, and build proof1RF. Remaining moves 
 SHA256 full.tsv 31c52de41a8dc475a66d7856e260e48f5a8555a567ccf96d308b0688ae393522; ngram ef72538a6a70a5635f8e085a204f1a44659873b87ae4286457159cfeafd8b88d; run (extended) 1f936d9d4980a42dde1157ed0770ef306a6112033ae412f0207536b97a11f891; hard1846 Lean cf0ca4f1f3304a5f85dc622120ce3adefe0e2024dcbf27c165a2e80d6a983ab0; hard2217 Lean 16a4a1de764aa69f9dcf9f95513535d611e1da0058411f1c9dfbb538332ac717.
 
 Local kernel checks against source-accepted objects, not fresh full-source CI. No full six-hole child/global roster claim yet.
+
+The generic [fibre quotient closure theorem](FibreQuotient.md) gives a separate Lean proof of the invariant compression's mathematical basis. Both directions depend only on propext.

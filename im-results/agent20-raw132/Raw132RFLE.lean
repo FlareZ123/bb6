@@ -2,6 +2,7 @@ import Raw132RF
 import Raw132RFLELDRoot
 import Raw132RFLELCRoot
 import Raw132RFLERFRoot
+import Raw132RFLELBRoot
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -19,7 +20,8 @@ theorem p_nohalt : weightedTNFNoAssignedHalt p := RF.next_nohalt _
 def kids : Move → Cut := byCutMove [
   FirstCut.ray 0 8 0, FirstCut.ray 1 7 1, FirstCut.ray 2 6 2, FirstCut.ray 3 5 3, FirstCut.ray 4 4 4, .unresolved,
   FirstCut.ray 0 8 0, FirstCut.ray 1 7 1, FirstCut.ray 2 6 2, FirstCut.ray 3 5 3, FirstCut.ray 4 4 4, FirstCut.ray 6 3 4,
-  .unresolved, .unresolved,
+  .unresolved,
+  .bounded BB6.Agent20Raw132RFLELB.parent 3000 BB6.Agent20Raw132RFLELB.cover,
   .bounded BB6.Agent20Raw132RFLELC.parent 3000 BB6.Agent20Raw132RFLELC.cover,
   .bounded BB6.Agent20Raw132RFLELD.parent 3000 BB6.Agent20Raw132RFLELD.cover,
   FirstCut.ray 6 2 4, .unresolved,
@@ -30,7 +32,7 @@ def tree : Cut := .split 7 (5,true) kids
 
 theorem checked : check 3000 p 6 tree = true := by decide
 
-def openMoves : List Move := [⟨true,false,0⟩, ⟨true,false,1⟩, ⟨false,false,5⟩, ⟨true,false,5⟩]
+def openMoves : List Move := [⟨true,false,0⟩, ⟨false,false,5⟩, ⟨true,false,5⟩]
 
 theorem residuals_eq : residuals p 6 tree = openMoves.map (fun mv => ([mv],next mv)) := by rfl
 
