@@ -17,6 +17,44 @@ const nr=b.rows.length;
 assert(b.bound < B, 'finite halt bound exceeds weighted bound');
 console.log(JSON.stringify({b1:a,cap,nodes:b.nodes.length,rows:nr,bound:b.bound,stats:b.stats}));
 const key=p=>p.join(",");
+function trace(codes,maxSteps=1200){
+ let q=0,h=0,ones=new Set(),hist=[];
+ for(let t=0;t<maxSteps;t++){
+  const b=ones.has(h)?1:0,code=codes[2*q+b];
+  if(!code||code===1)return null;
+  const c=code-2,w=c>=12?1:0,right=c%12>=6,next=c%6;
+  hist.push({q,h,ones:new Set(ones)});
+  if(w)ones.add(h);else ones.delete(h);
+  h+=right?1:-1;q=next;
+ }
+ return hist;
+}
+function sideWitness(hist,entryLimit=600,periodLimit=300){
+ for(let j=1;j<hist.length;j++){
+  for(let i=Math.max(0,j-periodLimit);i<j&&i<entryLimit;i++){
+   if(hist[i].q!==hist[j].q)continue;
+   const delta=hist[j].h-hist[i].h;
+   const right=delta>0;
+   if(delta===0)continue;
+   const boundary=right?hist[j].h:hist[i].h;
+   let min=hist[i].h,max=hist[i].h;
+   for(let k=i+1;k<=j;k++){
+    min=Math.min(min,hist[k].h);max=Math.max(max,hist[k].h);
+   }
+   if(right&&min<hist[i].h)continue;
+   if(!right&&max>hist[i].h)continue;
+   const n=right?hist[j].h-boundary:boundary-hist[j].h+1;
+   const lo=right?boundary:hist[j].h,hi=right?hist[j].h:boundary;
+   let diff=0;
+   for(let k=0;k<n;k++){
+    const x=right?lo+k:hi-k;
+    if(hist[i].ones.has(x)!==hist[j].ones.has(x))diff++;
+   }
+   if(diff===0)return {entry:i,period:j-i,right,boundary};
+  }
+ }
+ return null;
+}
 const pumps=new Map();
 let pending=b.rows.map((p,i)=>({p,i})),certs=new Map();
 for(const limit of [4,5,6]){
@@ -27,15 +65,23 @@ for(const limit of [4,5,6]){
  for(const c of found)if(c.d!==undefined)certs.set(c.id,c);
  pending=pending.filter(({i})=>!certs.has(i));
 }
+const sideCerts=new Map();
+for(const {p,i} of pending){
+ const hist=trace(p,1200);
+ if(!hist)continue;
+ const w=sideWitness(hist,600,300);
+ if(w)sideCerts.set(i,w);
+}
+pending=pending.filter(({i})=>!sideCerts.has(i));
 if(pending.length){
-  writeFileSync(join(out,"unresolved.json"),JSON.stringify({parent,B,nodes:b.nodes.length,rows:nr,far:certs.size,unresolved:pending},null,2)+"\n");
+  writeFileSync(join(out,"unresolved.json"),JSON.stringify({parent,B,nodes:b.nodes.length,rows:nr,far:certs.size,side:sideCerts.size,unresolved:pending},null,2)+"\n");
   throw new Error("unresolved capped leaves: "+pending.length);
 }
 let j=0;
 for(let i=0;i<b.nodes.length;i++)if(b.nodes[i][0]==="cap"){
- const p=b.rows[j],c=certs.get(j++),k=key(p);
- b.nodes[i]=c?["far",c]:["pump",pumps.get(k)];
- if(!c)assert(pumps.has(k),k);
+ const p=b.rows[j],c=certs.get(j),w=sideCerts.get(j++),k=key(p);
+ b.nodes[i]=c?["far",c]:w?["side",w.entry,w.period,w.right,w.boundary]:["pump",pumps.get(k)];
+ if(!c&&!w)assert(pumps.has(k),k);
 }
 assert.equal(j,nr);
 const bits=s=>"["+[...s].map(b=>b==="1"?"true":"false").join(",")+"]";
@@ -138,5 +184,5 @@ ${names.map(x=>"  · exact "+x.childns+".cover").join("\n")}
 end ${childns}`);
 }
 emitTree(stem,ns,parent,0,b.nodes.length);
-writeFileSync(join(out,stem+".json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,unresolved:0,ordinary_bound:b.bound,cap},null,2)+"\n");
+writeFileSync(join(out,stem+".json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,side:sideCerts.size,unresolved:0,ordinary_bound:b.bound,cap},null,2)+"\n");
 console.log("Generated exact subtree plan; kernel certification pending.");
