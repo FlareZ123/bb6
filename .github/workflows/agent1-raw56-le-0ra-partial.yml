@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040, prove23941, partial1RF, prove24475]
+        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040, prove23941, partial1RF, prove24475, complete1RF]
         default: partial
 
 permissions:
@@ -848,3 +848,73 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+
+  source_complete_1rf:
+    if: inputs.target == 'complete1RF'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1RF-partial-source-accepted
+          path: /tmp/raw56-le1rf-partial
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46250137675'
+      - name: Generate the two exact residual proofs and close the accepted parent
+        run: |
+          set -euo pipefail
+          D=im-results/agent4-raw56-1rf
+          mkdir -p /tmp/raw56-le1rf-generated
+          python "$D/discover23919.py" /tmp/23919.json
+          echo '7753937ca4eb2c7ffa5c1845cb66a3732544d14aea05c655d62957835b39e39e  /tmp/23919.json' | sha256sum -c -
+          python "$D/emit23919.py" /tmp/23919.json /tmp/raw56-le1rf-generated
+          node "$D/gen24475.cjs" > /tmp/Raw56LE24475.regenerated.lean
+          cmp /tmp/Raw56LE24475.regenerated.lean "$D/Raw56LE24475.lean"
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le1rf-partial/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le1rf-partial/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le1rf-complete --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le1rf-partial/manifest.json \
+            --precompiled-dir /tmp/raw56-le1rf-partial \
+            --source-root /tmp/raw56-le1rf-partial \
+            --source-root /tmp/raw56-le1rf-generated \
+            --source-root "$D" \
+            --source-root im-results/agent4-raw56-root-pilot \
+            --manifest /tmp/raw56-le1rf-complete/manifest.json \
+            --label raw56-le1rf-complete \
+            --weighted-bound 1000000 \
+            --theorem BB6.Agent4Raw56.LE1RFComplete.cover \
+            --parent-table '1RB---_1RC---_0RD---_1LD1LE_1RF0LE_------' \
+            --artifact-name raw56-le1RF-complete-source-accepted \
+            --provenance-input "$D/discover23919.py" \
+            --provenance-input "$D/emit23919.py" \
+            --provenance-input /tmp/23919.json \
+            --provenance-input "$D/gen24475.cjs" \
+            "$D/Raw56LE1RFComplete.lean" 2>&1 | tee /tmp/raw56-le1rf-complete.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rf-complete.log \
+            --require BB6.Agent4Raw56.LE23919.never \
+            --require BB6.Agent4Raw56.LE24475.never \
+            --require BB6.Agent4Raw56.LE1RFComplete.residuals_covered \
+            --require BB6.Agent4Raw56.LE1RFComplete.cover
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rf-complete.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le1RF-complete-progress
+          path: /tmp/raw56-le1rf-complete.log
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1RF-complete-source-accepted
+          path: /tmp/raw56-le1rf-complete/**
+          retention-days: 30
+          if-no-files-found: error
