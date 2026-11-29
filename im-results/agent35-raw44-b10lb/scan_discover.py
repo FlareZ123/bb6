@@ -100,10 +100,10 @@ def wrap(p,l,prefix,maxsteps=500):
         if c[0]==1 and c[1]==l and c[2].endswith('R'):return c[2][:-1],n
     return None
 
-def discover(p,stages):
-    r,t,b=local_rules(p)
+def discover(p,stages,maxdepth=13,maxsteps=500,stage_limit=25):
+    r,t,b=local_rules(p,maxdepth=maxdepth,maxsteps=maxsteps)
     if not r:return None
-    for _,l,xs in stages[:25]:
+    for _,l,xs in stages[:stage_limit]:
         sample=[]
         for (n,w),(m,v) in zip(xs,xs[1:]):
             y=scan(w,r,t)
@@ -114,7 +114,7 @@ def discover(p,stages):
         for _,_,y,_,_ in sample:
             while not y.startswith(common):common=common[:-1]
         for k in range(min(30,len(common))+1):
-            a=common[:k];z=wrap(p,l,a)
+            a=common[:k];z=wrap(p,l,a,maxsteps=maxsteps)
             if z is None:continue
             b,cost=z
             if all(b+y[k:]==v and cs+cost==delta for _,v,y,delta,cs in sample):
