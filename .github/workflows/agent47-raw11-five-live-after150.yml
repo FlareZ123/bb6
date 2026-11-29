@@ -338,6 +338,41 @@ jobs:
           for theorem in "${theorems[@]}"; do
             grep -F "$theorem" "/tmp/q151-consumer/$out.log"
           done
+          # Presence of an axiom report is not an axiom audit. Accept only the
+          # standard Lean logical axioms for every exported consumer theorem.
+          python - "$out" <<'PY'
+          import pathlib, re, sys
+          variant = sys.argv[1]
+          if variant == "Raw11Q0151After148":
+              namespace = "BB6.Agent5Raw11Q0151After148"
+              names = ["member_in_148", "remaining_census", "parent_cover", "raw11_cover_from_147"]
+          elif variant == "Raw11Q0151After150":
+              namespace = "BB6.Agent5Raw11Q0151After150"
+              names = ["member_in_150", "remaining_census", "parent_cover", "raw11_cover_from_149"]
+          else:
+              raise SystemExit(f"unexpected consumer variant: {variant}")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          lines = pathlib.Path(f"/tmp/q151-consumer/{variant}.log").read_text().splitlines()
+          for name in names:
+              theorem = f"{namespace}.{name}"
+              prefix = f"'{theorem}'"
+              reports = [line.strip() for line in lines
+                         if line.strip().startswith(prefix + " depends on axioms:")
+                         or line.strip() == prefix + " does not depend on any axioms"]
+              if len(reports) != 1:
+                  raise SystemExit(f"{theorem}: expected exactly one axiom report, got {reports!r}")
+              report = reports[0]
+              if report.endswith(" does not depend on any axioms"):
+                  axioms = []
+              else:
+                  match = re.fullmatch(re.escape(prefix) + r" depends on axioms: \\[(.*)\\]", report)
+                  if not match:
+                      raise SystemExit(f"{theorem}: malformed axiom report: {report}")
+                  axioms = [part.strip() for part in match.group(1).split(",") if part.strip()]
+              if len(axioms) != len(set(axioms)) or not set(axioms) <= allowed:
+                  raise SystemExit(f"{theorem}: unapproved axiom profile {axioms!r}")
+              print(f"{theorem}: accepted standard axiom profile {axioms!r}")
+          PY
           sha256sum "$src" > /tmp/q151-consumer/source-sha256.txt
           lean --version > /tmp/q151-consumer/toolchain.txt
 
