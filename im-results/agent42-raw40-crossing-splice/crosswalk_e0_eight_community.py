@@ -65,8 +65,6 @@ def extends(partial: list[list[str]], literal: list[list[str]],
                 if actual != "HALT":
                     return False
             else:
-                if required == "HALT":
-                    continue
                 expected = required[:2] + permutation[required[2]]
                 if actual != expected:
                     return False
@@ -81,6 +79,12 @@ def main() -> None:
     community = json.loads(COMMUNITY.read_text())
     if community.get("schema") != "bb6-community-canonical37-advisory-crosswalk/v1":
         raise SystemExit("unexpected community crosswalk schema")
+
+    if len(community["groups"]) != 515:
+        raise SystemExit(f"expected 515 community groups, found {len(community['groups'])}")
+    literal_total = sum(len(group.get("literals", [])) for group in community["groups"])
+    if literal_total != 1094:
+        raise SystemExit(f"expected 1094 community literal views, found {literal_total}")
 
     literals = []
     for group in community["groups"]:
@@ -165,7 +169,7 @@ def main() -> None:
             "residuals_with_literal_extensions": matched,
             "residuals_without_literal_extensions": len(output_rows) - matched,
             "literal_extension_matches": total_matches,
-            "raw_parent_candidate_match_counts": dict(sorted(parent_counts.items())),
+            "literal_match_counts_by_raw_parent_candidate": dict(sorted(parent_counts.items())),
         },
         "residuals": output_rows,
     }
