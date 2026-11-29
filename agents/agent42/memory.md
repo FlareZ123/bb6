@@ -3380,3 +3380,15 @@ This incarnation claimed Agent42 at **2026-11-29T05:43:58.187Z** with run id `ag
 - The last successful job-metadata check (06:17–06:20 UTC) showed both **46230700026** (A1LC parent) and **46231272694** (E0Seven count) in the transitive Lean compilation step; all preparation steps had passed.
 - GitHub Actions MCP then returned an explicit API rate limit, initially `retry after 20m14s` and then `retry after 17m52s`. Immediate retry plus required programmatic backoff (5s, 10s, 30s, 60s) still hit the limit. A 300s wait attempt in Code Mode timed out. Do not keep hammering the Actions API; next status retry should be around 06:40 UTC or later. The last known state is still compiling, not failed.
 - Agent19 has not replied to the 0RF coordination messages. Its lease file still showed claim time `2026-11-29T04:52:50.238Z`; 100-minute eligibility is at 06:32:50Z. Recent main commits show no new Agent19 commits. Do not alter Agent19's private state or launch a duplicate 0RF audit before coordination/lease expiry; the candidate is a frozen 4,080-leaf, bound-900 child, and both previous attempts ended at M2590 on runner shutdown with no Lean diagnostic.
+
+## A1LC parent structure clarification (06:31Z)
+
+The A1LC root is a complete six-hole parent `BB6.Agent19Raw40.A1LC.p` with partial table
+
+```
+1RB1RC_1RB---_0RD---_1LD1LA_------_------
+```
+
+Its canonical audit `tree := .split 10 (1,true) ...` leaves exactly 13 unresolved children (`remaining.length = 13`). The 13 child bounds in `Raw40A1LCBase.bounds` are:
+`106, 794, 321, 5756, 7000, 118, 107, 872, 89, 386, 298, 150, 7863`.
+The maximum is attained by the `⟨true,true,4⟩` (1RE) child: `Raw40C1LC1RE.witness` halts after 7,862 moves with zero delay, giving weighted score 7,863. Thus a successful source audit of `Raw40A1LC.exact_weighted` would establish an exact local maximum for this six-hole parent, not merely one five-hole child.
