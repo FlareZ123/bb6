@@ -1,0 +1,9 @@
+// Exact arbitrary-tail sweep identities and authentic entry checks.
+function check(){const rows=[[197,"1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LB0RA",193,11,54,34,1839],[198,"1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LC0RA",221,13,62,36,2047],[201,"1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_0RD1LF",193,11,54,34,1839],[202,"1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1RC1LF",165,9,46,32,1631],[174,"1RB0LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD1RF",193,11,54,34,1839]];
+const P="1000111000111000111000000111",U="00111",V="110",W="11110",K="11111111011111011111011111",C="11101110",D="000001110";
+function run(lit,t,q,l,r){const a=lit.split("_").flatMap(x=>[x.slice(0,3),x.slice(3)]);for(let i=0;i<t;i++){let b=l[0]||"0";if(b!=="0"&&b!=="1")throw Error("opaque L");const op=a[2*q+ +b];if(op==="---")throw Error("hole "+i);q=op.charCodeAt(2)-65;if(op[1]==="L"){l=l.slice(1);r=op[0]+r}else{if(r[0]==="R")throw Error("opaque R");l=(r[0]||"0")+op[0]+l.slice(1);r=r.slice(1)}}return [q,l,r]}
+function eq(lit,t,q,l,r,Q,L,R){const x=run(lit,t,q,l,r);if(JSON.stringify(x)!==JSON.stringify([Q,L,R]))throw Error(JSON.stringify({lit,t,q,l,r,x,expected:[Q,L,R]}))}
+const A=k=>P+U.repeat(k+2)+C+V.repeat(k)+"11111",B=k=>P+U.repeat(k+2)+D+V.repeat(k+1)+"11111";
+for(const [id,lit,prep,right,ta,tb,entry] of rows){eq(lit,prep,4,"101",P+"R",4,"10"+K,U+"R");eq(lit,right,4,"10L",U+"R",4,"10"+W+"L","R");eq(lit,ta,4,"10L",U+C+"R",1,"L","111"+D+V+"R");eq(lit,tb,4,"10L",U+D+"R",1,"L","111"+U+C+"R");eq(lit,9,1,W+"L","111R",1,"L","111"+U+"R");eq(lit,45,1,K,"111R",4,"101",P+"R");eq(lit,entry,0,"","",4,"101",A(0));for(let k=0;k<30;k++){let n=k+2;eq(lit,prep+(right+9)*n+ta+45,4,"101",A(k),4,"101",B(k));eq(lit,prep+(right+9)*n+tb+45,4,"101",B(k),4,"101",A(k+1));}}
+return {rows:rows.map(([id,lit,prep,right,ta,tb,entry])=>({id,lit,prep,right,ta,tb,entry})),opaqueRules:30,returnInstances:300};}
+console.log(JSON.stringify(check(),null,2));
