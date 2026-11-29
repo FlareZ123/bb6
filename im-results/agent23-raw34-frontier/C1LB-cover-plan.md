@@ -72,6 +72,16 @@ larger FAR frontier is then tested independently.
   occupying shared runners; redispatch one at a time after the code-8/code-6
   tests reveal whether the generator and FAR closure succeed.
 
+## Cross-agent reuse check
+
+Agent 40's 2026-11-29 crosswalk confirms that its 9,861 F-entry sidecycle
+bank and E conjugates, and its 14 F/E growth candidates, have D1 entering E/F
+and are disjoint from this D1=1RD parent. Its triple-growth proof has
+D1=1RD,C1=0RF, not C1=1LB. The older Agent 50 depth-3 manifest matches nine
+C1LB B1 codes (5,9,10,11,15,17,21,22,23), all already in the direct
+closed-control set above. No open B1 representative is covered by those
+banks, so no existing source proof was skipped.
+
 ## Acceptance conditions
 
 A representative child counts only after the original-source Lean closure
