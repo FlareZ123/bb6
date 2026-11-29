@@ -288,8 +288,8 @@ jobs:
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-root15.log --require BB6.Agent1Raw56Root.sound15RDLC
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-root14.log --require BB6.Agent1Raw56Root.sound14RDRB
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-root13.log \
-  --require BB6.Agent1Raw56Root13LB.count13LB \
-  --require BB6.Agent1Raw56Root13LB.sound13LB
+            --require BB6.Agent1Raw56Root13LB.count13LB \
+            --require BB6.Agent1Raw56Root13LB.sound13LB
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-root15.log /tmp/raw56-root14.log /tmp/raw56-root13.log
       - uses: actions/upload-artifact@v4
         if: success()
