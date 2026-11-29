@@ -1,4 +1,4 @@
-import CancellationMidBandSource
+import NeedleGeneralInverseSource
 import OffsetOneSecondParentArithmetic
 
 open BusyBeaver.M_1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_HHH0LD
@@ -8,9 +8,43 @@ open BB6.Agent20.CancellationGap
 open BB6.Agent20.CancellationMidBand
 open BB6.Agent20.NeedleGeneralInverse
 open NeedleInverse
-open BB6.Agent46.CancellationMidBandSource
 
 namespace BB6.Agent46.OffsetOneSecondParent
+
+/-- The odd-tail factorization is unique: its valuation and odd quotient are
+determined by the represented counter. This local copy avoids importing the
+larger residue module, which is not needed for the source bridge. -/
+theorem oddTower_injective (q₁ v₁ q₂ v₂ : Nat)
+    (h : oddTower q₁ v₁ = oddTower q₂ v₂) :
+    q₁=q₂ ∧ v₁=v₂ := by
+  induction v₁ generalizing q₁ q₂ v₂ with
+  | zero =>
+      cases v₂ with
+      | zero =>
+          simp [oddTower] at h
+          omega
+      | succ v₂ =>
+          have hleft : oddTower q₁ 0 % 2 = 1 := by simp [oddTower]
+          have hright : oddTower q₂ (v₂+1) % 2 = 0 := by simp [oddTower]
+          have hm := congrArg (fun n => n%2) h
+          rw [hleft, hright] at hm
+          omega
+  | succ v₁ ih =>
+      cases v₂ with
+      | zero =>
+          have hleft : oddTower q₁ (v₁+1) % 2 = 0 := by simp [oddTower]
+          have hright : oddTower q₂ 0 % 2 = 1 := by simp [oddTower]
+          have hm := congrArg (fun n => n%2) h
+          rw [hleft, hright] at hm
+          omega
+      | succ v₂ =>
+          have h' : 2*(oddTower q₁ v₁+1) = 2*(oddTower q₂ v₂+1) := by
+            simpa [oddTower] using h
+          have hbase : oddTower q₁ v₁ = oddTower q₂ v₂ := by
+            have hc := Nat.mul_left_cancel (by decide : 0<2) h'
+            omega
+          have hh := ih q₁ q₂ v₂ hbase
+          exact ⟨hh.1, by omega⟩
 
 /-- Lift the all-parameter adjacent-valuation exclusion through the complete
 inverse of the pinned original high-level transition. Thus the forbidden
