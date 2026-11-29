@@ -52,4 +52,28 @@ def main():
     print('fatal suffix',bad)
 
 
+def valuation_certificate(S,K=302):
+    """Check the uniform zero-output strengthening and backward hazards."""
+    from batched import mul_z
+    pending=Counter();maps=set();hazards=set();extra=set()
+    for s in S:
+        t=s;M=0
+        for r in range(K+1):
+            u,e,C,m,V=rule(t,0)
+            maps.add((r,M,m,V))
+            extra.add(M-r)
+            # X-adic quotient of the forbidden starting P, modulo X^(K+2).
+            n=K+2;mask=(1<<n)-1;period=1<<(n-1).bit_length()
+            h=mul_z((1^(mul_z(C,(-m)%period)<<1))&mask,(-M-1)%period)&mask
+            hazards.add((r,h))
+            t,e,C,m,V=rule(t,1)
+            assert V==0, (s,r,t,m,V)
+            pending[m,V]+=1
+            M+=m
+    print('pending outputs',dict(pending),'M-r values',sorted(extra),flush=True)
+    print('distinct clean block maps',len(maps),'forbidden residues',len(hazards),flush=True)
+    assert pending==Counter({(1,0):138054,(2,0):416,(3,0):1})
+    assert extra=={0,1,2}
+    assert len(maps)==67958 and len(hazards)==62814
+
 if __name__=='__main__':main()
