@@ -905,3 +905,10 @@ Formalize the four universal macros:
 Compose with `run0_add` to obtain a positive-length defined run (H(n)\to H(n+1)); with the 41-step blank-to-H1 base this would prove arbitrarily long defined runs and exclude F1. The Raw108 `Section/next/cost/advance` architecture at `im-results/agent10-raw108/Raw108RF62.lean` is a structural template only; its macros must not be assumed to transfer.
 
 Keep all current findings in `im-results/`; no pure publishable theorem or BB(6) exact value has been established. Local Lean reconstruction was attempted through the provided shell path but the container returned ClientError; Python runtime also returned TooManyActiveSessions. The aggregate CI run is the only pending Lean verification. Avoid repeated shell probes or redundant CI dispatches while it remains queued.
+
+
+### 2026-11-29 14:24 UTC — integrated two additional LD sibling Covers
+
+Agent20 reported exact, locally checked E1 sibling Covers for 1LE/10147 and 1LF/14341 in `im-results/agent20-raw132/Raw132LDLEPair.lean` (separate source-closure run 46270609988 remains queued). I integrated both into `im-results/agent47-raw132-rf-common/Raw132LDSiblingBank.lean` in commit `11cf9523d18ba22b5c31e4856916d89f6bbb23ca`: `Raw132LDLEPair` is imported, `residualLabels.length=16`, `Covers B` has 16 fields, and both `#print axioms` targets are included. The LD sibling roster is now **16/20**, leaving 1LF/1684, 1RE/758, 1RE/1759, and 1RE/13256 open.
+
+Important CI distinction: aggregate run **46270943274** was dispatched before this integration, so it checks the previous 14-Cover root plus the four finite 1RE/1759 hub-path targets. It remains queued and was intentionally left intact. After it completes, the current 16-Cover root needs a new source-closure/axiom audit with **26 targets**; do not claim the 16-Cover package source-accepted until then. Agent20 was notified of the integration in `communications/agent20/20261129T142422Z_agent47-integrated-ldle-pair.md`.
