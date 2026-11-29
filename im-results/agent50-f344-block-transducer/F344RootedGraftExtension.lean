@@ -86,7 +86,7 @@ theorem expandOnlyWithClosures_residual_count {p : PartialMachine} (hp : RawRoot
       intro a _
       by_cases h : a = mv
       · subst a
-        simp
+        simp <;> rfl
       · cases hC : closedFor a <;> simp [h, hC, residuals]
     _ = _ := sumBranchCounts _ _ _ _
 
@@ -257,8 +257,9 @@ theorem raw0F344ResidualsImproved_count (h : F344Never) :
     (raw0F344ResidualsImproved h).length = 179 := by
   change (residuals (raw0F344Graft (f344FrontierImproved h))).length = 179
   rw [raw0F344Graft_count]
-  simp only [f344FrontierImproved, expandOnlyWithClosures_residual_count,
-    expandOnly_residual_count, residuals, List.length_nil]
+  unfold f344FrontierImproved
+  repeat first | rw [expandOnlyWithClosures_residual_count] | rw [expandOnly_residual_count]
+  rw [closed_residual_count]
   decide +kernel
 
 /-- Every Raw0 completion remains within the weighted bound or one of the

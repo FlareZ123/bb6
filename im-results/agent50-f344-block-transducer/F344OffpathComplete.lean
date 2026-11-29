@@ -405,8 +405,9 @@ theorem raw0CompleteResiduals_count (h : F344Never) :
     (raw0CompleteResiduals h).length = 118 := by
   change (residuals (raw0F344Graft (completeF344Frontier h))).length = 118
   rw [raw0F344Graft_count]
-  simp only [completeF344Frontier, expandOnlyWithClosures_residual_count,
-    residuals, List.length_nil]
+  unfold completeF344Frontier
+  repeat rw [expandOnlyWithClosures_residual_count]
+  rw [closed_residual_count]
   decide +kernel
 
 theorem raw0CompleteFrontier_sound (h : F344Never) :

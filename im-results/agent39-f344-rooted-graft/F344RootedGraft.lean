@@ -83,6 +83,11 @@ theorem sumBranchCounts (xs : List Move) (pick closed : Move → Bool) (k : Nat)
     cases hp : pick a <;> cases hc : closed a <;>
       simp [hp, hc, ih, Nat.add_mul] <;> omega
 
+/-- A closed leaf contributes no residual, regardless of its certificate. -/
+theorem closed_residual_count {p : PartialMachine} (hp : RawRootPath p)
+    (cert : WeightedTNFCertificate 7014 p 6) :
+    (residuals (RootedFrontier.closed hp cert)).length = 0 := rfl
+
 /-- Count a one-child refinement structurally, without unfolding or evaluating
     the continuation's proof-carrying frontier. -/
 theorem expandOnly_residual_count {p : PartialMachine} (hp : RawRootPath p)
@@ -105,7 +110,7 @@ theorem expandOnly_residual_count {p : PartialMachine} (hp : RawRootPath p)
       intro a _
       by_cases h : a = mv
       · subst a
-        simp
+        simp <;> rfl
       · simp [h, residuals]
     _ = _ := by
       rw [sumBranchCounts]
@@ -190,7 +195,7 @@ theorem raw0F344Graft_count (child : RootedFrontier 7014 f344_p1) :
       intro mv _
       by_cases hF : mv = f344_a1
       · subst mv
-        simp
+        simp <;> rfl
       · by_cases hC : mv ∈ raw0ClosedMoves <;> simp [hF, hC, residuals]
     _ = _ := by
       rw [sumBranchCounts]
@@ -223,7 +228,9 @@ theorem raw0F344Residuals_count (h : F344Never) :
     (raw0F344Residuals h).length = 200 := by
   change (residuals (raw0F344Graft (f344Frontier h))).length = 200
   rw [raw0F344Graft_count]
-  simp only [f344Frontier, expandOnly_residual_count, residuals, List.length_nil]
+  unfold f344Frontier
+  repeat rw [expandOnly_residual_count]
+  rw [closed_residual_count]
   decide +kernel
 
 /-- Every completion of Raw0 is either within the 7014 weighted bound or
