@@ -65,31 +65,31 @@ theorem fDepth7Siblings_weighted (B : Nat) (hB : 128 ≤ B)
     simpa [fDepth7Siblings] using he
   rcases cases with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10 | h11 | h12
   · subst e
-    exact Case00.parent_sound B hB m (by simpa [Case00.fm, pF0] using hm)
+    exact Case00.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case01.parent_sound B hB m (by simpa [Case01.fm, pF0] using hm)
+    exact Case01.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case02.parent_sound B hB m (by simpa [Case02.fm, pF0] using hm)
+    exact Case02.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case03.parent_sound B hB m (by simpa [Case03.fm, pF0] using hm)
+    exact Case03.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case04.parent_sound B hB m (by simpa [Case04.fm, pF0] using hm)
+    exact Case04.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case05.parent_sound B hB m (by simpa [Case05.fm, pF0] using hm)
+    exact Case05.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case06.parent_sound B hB m (by simpa [Case06.fm, pF0] using hm)
+    exact Case06.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case07.parent_sound B hB m (by simpa [Case07.fm, pF0] using hm)
+    exact Case07.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case08.parent_sound B hB m (by simpa [Case08.fm, pF0] using hm)
+    exact Case08.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case09.parent_sound B hB m (by simpa [Case09.fm, pF0] using hm)
+    exact Case09.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case10.parent_sound B hB m (by simpa [Case10.fm, pF0] using hm)
+    exact Case10.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case11.parent_sound B hB m (by simpa [Case11.fm, pF0] using hm)
+    exact Case11.parent_sound B hB m (by exact hm)
   · subst e
-    exact Case12.parent_sound B hB m (by simpa [Case12.fm, pF0] using hm)
+    exact Case12.parent_sound B hB m (by exact hm)
 
 /-- Actual 140-13=127 complement, accounting for 59 previous loop
     certificates, 9 original early-halters, 4 new N-grams, 4 final

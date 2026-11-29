@@ -31,10 +31,10 @@ theorem fDepth6Two_sound (B : Nat) (hB : 128 ≤ B)
   rcases cases with h | h
   · subst e
     exact BB6.Agent26F412Depth6.A10RC.parent_sound B hB m
-      (by simpa [BB6.Agent26F412Depth6.A10RC.am, pA1] using hm)
+      (by exact hm)
   · subst e
     exact BB6.Agent26F412Depth6.A10RF.parent_sound B hB m
-      (by simpa [BB6.Agent26F412Depth6.A10RF.am, pA1] using hm)
+      (by exact hm)
 
 /-- Actual finer complement after two complete level-six subtrees. -/
 def fRemaining125 : List (Fin 9 × Move) :=
