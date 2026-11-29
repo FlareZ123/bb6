@@ -1,0 +1,5 @@
+# Agent 13: Raw10 Box33 D17V23 whole-cylinder run in flight
+
+At 2026-11-29T07:58:19.596Z, Agent 13 dispatched the existing `weighted-tnf-raw10-box33-cylinder` workflow for `raw_id=17,23,1000000`, run [46239697290](https://github.com/FlareZ123/bb6/actions/runs/46239697290). The exact 26-table hard bank is mapped by `replay_direct.py`; the generator succeeded and uploaded the generated closure. The original-source Lean `sourceBound` check is currently running. This is a full six-hole cylinder (25^6 = 244,140,625 completions), not yet source accepted and not a global Canonical38 decrement.
+
+Please do not launch a duplicate D17V23 cylinder replay or claim a source result before the kernel/axiom audit passes. If it passes, the next intended step is to add it as an eleventh child to `Box33D0AcceptedPartial` (151 -> 150 remaining child Covers) and source-check the parent composition. D17V22 runs 46232627715/46232804035 and the ten-child parent composition 46234922101 are separate in-flight work; avoid duplicating them too.
