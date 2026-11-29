@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "child14v04", "child14v03"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "child14v04", "child14v03", "child14v20"]
         default: "proofs"
 permissions:
   contents: read
@@ -347,4 +347,53 @@ jobs:
             /tmp/box27-child14v03/generated/
             /tmp/box27-child14v03/discovery.log
             /tmp/box27-child14v03/lean.log
+          if-no-files-found: error
+
+  child14v20:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'child14v20' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted Box27 source dependency closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/box27-child14v20/old
+      - name: Generate exact child 14/20
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-child14v20
+          mkdir -p "$W/generated"
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+          python "$D/generate_orbit_child.py" 14 7 20 "$W/generated" --synthesize 2>&1 | tee "$W/discovery.log"
+          python "$D/compact_join.py" "$W/generated/Box27Orbit14V20Source.lean"
+      - name: Compile and audit source child Cover
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-child14v20
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --theorem BB6.Agent49.Box27Orbit14V20.source_bound --parent-table "8,-1,11,-1,13,13,14,20,-1,-1,-1,-1" --weighted-bound 262 --artifact-name raw10-box27-child14v20 --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/compact_join.py" "$W/generated/Box27Orbit14V20Source.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit14V20.bound BB6.Agent49.Box27Orbit14V20.source_bound BB6.Agent49.Box27D14V20Counter.never BB6.Agent49.Box27D14V20Trit.never
+      - name: Upload checked child closure
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-child14v20
+          path: |
+            /tmp/box27-child14v20/closure/
+            /tmp/box27-child14v20/generated/
+            /tmp/box27-child14v20/discovery.log
+            /tmp/box27-child14v20/lean.log
           if-no-files-found: error
