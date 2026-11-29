@@ -1,0 +1,17 @@
+/- F067 terminal form reduced directly by the Lean kernel. -/
+import F067RayPhase3Form
+
+namespace BB6.Agent3F067
+open BB6.Agent3F067Phase3Affine (Form)
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+def terminalS0 : RLEStack := bodyStackRLE 1 21090
+def terminalF0 : Form :=
+  ⟨16513198633691818,1,136342864557880654140024783226653,
+    16513198633691818,509013361016089342742122869074093⟩
+
+theorem terminalForm0 : runPhase3Form 186 terminalS0 = some terminalF0 := by
+  decide +kernel
+
+end BB6.Agent3F067
