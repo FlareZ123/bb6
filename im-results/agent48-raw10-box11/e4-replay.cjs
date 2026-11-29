@@ -99,45 +99,49 @@ function far(p,w,cap,mod,runs,limit=70000){
 }
 
 function main(b=16){
-  const root=[8,25,11,b,17,13,11,25,4,25,25,25],stack=[root],counts={},mass={},recipes={},hard=[],detail=[];let max=0;
+  const root=[8,25,11,b,17,13,11,25,4,25,25,25],stack=[root],counts={},mass={},recipes={},hard=[],detail=[],witnesses=[];let max=0;
   const bump=(o,k,n=1)=>o[k]=(o[k]||0)+n;
-  function accept(p,t,w){const n=25**p.filter(x=>x===25).length;bump(recipes,t);bump(mass,t,n);if(w&&(w[0]==="halt"||w[0]==="last"))max=Math.max(max,w[1])}
+  function accept(p,t,w,recipe){const n=25**p.filter(x=>x===25).length;bump(recipes,t);bump(mass,t,n);if(w&&(w[0]==="halt"||w[0]==="last"))max=Math.max(max,w[1]);if(recipe)witnesses.push([p,recipe])}
+  function traceRecipe(p,w){if(w[0]==="last")return ["last",p.indexOf(25),w[1]];if(w[0]==="ray")return ["ray",w[1],w[2],w[3],w[4]];if(w[0]==="halt")return ["halt",w[1]];throw Error("unsupported trace recipe")}
   while(stack.length){
     const p=stack.pop(),w=trace(p),t=w[0];bump(counts,t);
     if(t==="split"){if(p[w[1]]!==25)throw Error("bad split");for(let i=0;i<25;i++){const z=p.slice();z[w[1]]=i;stack.push(z)}}
     else if(t==="open")hard.push(p);else accept(p,t,w)
   }
   const remaining=[];
-  for(const p of hard){let hit=false;for(let k=2;k<=12;k++){const a=ng(p,k,k);if(a){accept(p,"ng"+k);hit=true;break}}if(!hit)remaining.push(p)}
+  for(const p of hard){let hit=false;for(let k=2;k<=12;k++){const a=ng(p,k,k);if(a){accept(p,"ng"+k,null,["ngram",k]);hit=true;break}}if(!hit)remaining.push(p)}
   const unresolved=[];
   for(const p of remaining){
     let w=trace(p,3000);
-    if(w[0]==="ray"||w[0]==="last"||w[0]==="halt"){accept(p,"late-"+w[0],w);detail.push({p,w});continue}
+    if(w[0]==="ray"||w[0]==="last"||w[0]==="halt"){accept(p,"late-"+w[0],w,traceRecipe(p,w));detail.push({p,w});continue}
     let hit=null;
     for(const [l,r,m,cap] of [[14,14,1,100000],[9,8,1,30000],[3,3,2,60000]]){
       const a=ng(p,l,r,m,cap);if(a){hit={p,ng:[l,r,m],a};break}
     }
-    if(hit){accept(p,"special-ng");detail.push(hit);continue}
+    if(hit){accept(p,"special-ng",null,["ngramx",hit.ng[0],hit.ng[1],hit.ng[2]]);detail.push(hit);continue}
     for(const [c,m,r] of [[2,1,2],[2,4,2],[2,2,3]]){const a=far(p,2,c,m,r);if(a){hit={p,far:[2,c,m,r],a};break}}
-    if(hit){accept(p,"block-far");detail.push(hit);continue}
-    w=trace(p,5000);if(w[0]==="ray"||w[0]==="last"||w[0]==="halt"){accept(p,"late-"+w[0],w);detail.push({p,w});continue}
+    if(hit){accept(p,"block-far",null,["far",2,hit.far[1],hit.far[2],hit.far[3],false]);detail.push(hit);continue}
+    w=trace(p,5000);if(w[0]==="ray"||w[0]==="last"||w[0]==="halt"){accept(p,"late-"+w[0],w,traceRecipe(p,w));detail.push({p,w});continue}
     unresolved.push(p)
   }
   const covered=Object.values(mass).reduce((a,b)=>a+b,0),unknown=unresolved.reduce((s,p)=>s+25**p.filter(x=>x===25).length,0);
   if(covered+unknown!==25**5)throw Error("partition mass");
   if(counts.split*24+1!==Object.values(counts).reduce((a,b)=>a+b,0)-counts.split)throw Error("partition size");
-  return {root,counts,recipes,mass,covered,unknown,unresolved,maxOrdinaryBeforeHaltQuery:max,weightedBound:max+6,detail};
+  return {root,counts,recipes,mass,covered,unknown,unresolved,maxOrdinaryBeforeHaltQuery:max,weightedBound:max+6,detail,witnesses};
 }
 if(require.main===module){
   const b=Number(process.argv[2]||16);
   const r=main(b);
+  const witnessCounts={};for(const [,w] of r.witnesses)bump(witnessCounts,w[0]);
   const stats={...r,branch:b,ordinaryBound:r.maxOrdinaryBeforeHaltQuery+1,
-    unresolvedCount:r.unresolved.length,detailCount:r.detail.length};
+    unresolvedCount:r.unresolved.length,detailCount:r.detail.length,witnessCount:r.witnesses.length,witnessCounts};
   delete stats.unresolved;
   delete stats.detail;
+  delete stats.witnesses;
   const fs=require("fs"),path=require("path");
   fs.writeFileSync(path.join(__dirname,`e4b${b}-replay-stats.json`),JSON.stringify(stats,null,2)+"\n");
   fs.writeFileSync(path.join(__dirname,`e4b${b}-unresolved.json`),JSON.stringify(r.unresolved)+"\n");
+  fs.writeFileSync(path.join(__dirname,`e4b${b}-witnesses.json`),JSON.stringify(r.witnesses)+"\n");
   console.log(JSON.stringify(stats,null,2));
 }
 module.exports={trace,ng,far,main};
