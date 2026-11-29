@@ -22,6 +22,11 @@ on:
         required: false
         default: false
         type: boolean
+      high_word_bound:
+        description: "Packed balanced high-word source proof through this fatal index (0 disables)"
+        required: false
+        default: "0"
+        type: string
 permissions:
   contents: read
 jobs:
@@ -50,6 +55,8 @@ jobs:
         env:
           LEAN_NUM_THREADS: "1"
       - name: Compile rooted chain and high-level reset bridge against unmodified upstream
+        env:
+          HIGH_WORD_BOUND: ${{ inputs.high_word_bound }}
         run: |
           set -eu
           mkdir -p "$GITHUB_WORKSPACE/Agent10Bridge"
@@ -73,6 +80,24 @@ jobs:
           for m in FirstReturnCore ValuationDrain FullReturn ReturnInverseArithmetic ResetInverseWitnesses FirstOutcome FirstInverseComplete ResetChain ResetParentStrict ParentCheck Parents ClosedCert ReachDecide; do
             lake env lean -o "Agent10Bridge/$m.olean" "Agent10Bridge/$m.lean"
           done
+          if [ "$HIGH_WORD_BOUND" != "0" ]; then
+            case "$HIGH_WORD_BOUND" in *[!0-9]*|'') echo "invalid numeric bound"; exit 1;; esac
+            if [ "$HIGH_WORD_BOUND" -lt 50001 ] || [ "$HIGH_WORD_BOUND" -gt 1000000 ]; then
+              echo "bound must be 50001 through 1000000"; exit 1
+            fi
+            cp "$b"/{ResetBlockCore,BlockIntervalLow,HighWordCertificate,HighWordShield,PackedHighCertificate}.lean Agent10Bridge/
+            for m in ResetBlockCore PeriodicRigidity PeriodicReset BlockIntervalLow HighWordCertificate HighWordShield PackedHighCertificate; do
+              echo "Checking packed high-word source module $m"
+              lake env lean -o "Agent10Bridge/$m.olean" "Agent10Bridge/$m.lean"
+            done
+            python3 "$b/generate_sharded_high.py" --bound "$HIGH_WORD_BOUND" --chunk 4096 --shard 8 --output Agent10Bridge
+            while IFS= read -r m; do
+              echo "Checking $m"
+              lake env lean -o "Agent10Bridge/$m.olean" "Agent10Bridge/$m.lean"
+            done < Agent10Bridge/high-modules.txt
+            echo "Original-source packed fatal-index bound accepted"
+            exit 0
+          fi
           if [ "${{ inputs.periodic_source_only }}" = "true" ]; then
             for m in PeriodicRigidity PeriodicReset PeriodicWord PeriodicSource; do
               echo "Checking source periodic module $m"
@@ -118,3 +143,14 @@ jobs:
           done
           lake env lean "Agent10Bridge/OriginalGate268.lean"
           echo "Unmodified pinned upstream highLevelNext, exact ResetParent first-return equivalence, root reset-chain correspondence, and source-indexed surviving-gate bound compiled."
+      - name: Preserve packed source proof artifacts
+        if: ${{ inputs.high_word_bound != '0' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent10-746-high-bound-${{ inputs.high_word_bound }}
+          path: |
+            Agent10Bridge/*.lean
+            Agent10Bridge/*.olean
+            Agent10Bridge/high-modules.txt
+            Agent10Bridge/high-manifest.json
+          if-no-files-found: error
