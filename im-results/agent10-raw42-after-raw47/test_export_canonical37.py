@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the Canonical37 closure packager."""
+"""Fixture tests for the replay-aware Canonical37 closure exporter."""
 
 from __future__ import annotations
 
@@ -18,53 +18,77 @@ SPEC.loader.exec_module(exporter)
 
 
 class ExportCanonical37Tests(unittest.TestCase):
-    def test_prepare_preserves_all_generated_bridge_and_chunk_sources(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            work = root / "work"
-            output = work / "canonical37-generated-sources"
-            (work / "raw39-generated-sources").mkdir(parents=True)
-            (work / "raw47-kernel-replay").mkdir()
-            (work / "Raw47KernelBridge.lean").write_text("import Raw47Chunk\n")
-            (work / "raw39-generated-sources" / "A10Raw39SliceChunk000.lean").write_text(
-                "def raw39Chunk := True\n"
-            )
-            (work / "raw47-kernel-replay" / "A50Raw47SliceChunk000.lean").write_text(
-                "def raw47Chunk := True\n"
-            )
-
-            result = exporter.prepare(argparse.Namespace(work=work, output=output))
-            self.assertEqual(result, 0)
-            self.assertEqual(
-                {path.name for path in output.glob("*.lean")},
-                {
-                    "Raw47KernelBridge.lean",
-                    "A10Raw39SliceChunk000.lean",
-                    "A50Raw47SliceChunk000.lean",
-                },
-            )
-
-    def test_package_hashes_objects_and_packages_generated_sources(self) -> None:
+    def test_prepare_and_package_replay_aware_closure(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             repo = root / "repo"
+            work = root / "work"
+            generated = work / "canonical37-generated-sources"
             canonical = root / "canonical"
-            evidence_dir = root / "evidence"
-            output = root / "closure"
-            source_rel = Path(exporter.ROOT_SOURCE)
-            tracked_source = repo / source_rel
-            tracked_source.parent.mkdir(parents=True)
-            tracked_source.write_text("theorem exact_at_champion_score : True := True.intro\n")
-            generated_source = root / "generated" / "Raw47KernelBridge.lean"
-            generated_source.parent.mkdir(parents=True)
-            generated_source.write_text("def bridgeMarker : True := True.intro\n")
-            canonical.mkdir()
-            evidence_dir.mkdir()
-            output.mkdir()
-            root_object = canonical / f"{exporter.ROOT_MODULE}.olean"
-            bridge_object = canonical / "Raw47KernelBridge.olean"
-            root_object.write_bytes(b"root-object-fixture")
-            bridge_object.write_bytes(b"bridge-object-fixture")
+            evidence = work / "evidence"
+            output = work / "closure"
+            for directory in (repo, work, canonical, evidence):
+                directory.mkdir(parents=True, exist_ok=True)
+
+            # Tracked theorem root and real generated bridge sources.
+            root_source = repo / exporter.ROOT_SOURCE
+            root_source.parent.mkdir(parents=True, exist_ok=True)
+            root_source.write_text("theorem exact_at_champion_score : True := True.intro\n")
+            (work / "Raw39KernelBridge.lean").write_text(
+                "import A10Raw39SliceChunk0000\n"
+            )
+            (work / "Raw47KernelBridge.lean").write_text(
+                "import Raw39KernelBridge\nimport A50Raw47SliceChunk0000\n"
+            )
+
+            # Native KernelStage chunk modules have no source .lean files.
+            # Their imports/object metadata and tool files provide provenance.
+            raw39_meta = work / "raw39-replay-metadata"
+            raw47_meta = work / "raw47-kernel-replay"
+            raw39_meta.mkdir()
+            raw47_meta.mkdir()
+            raw39_stage = "A10Raw39SliceChunk0000"
+            raw47_stage = "A50Raw47SliceChunk0000"
+            (raw39_meta / f"{raw39_stage}.imports.txt").write_text("")
+            (raw39_meta / f"{raw39_stage}.objects.txt").write_text("Raw39Input.olean\n")
+            (raw47_meta / f"{raw47_stage}.imports.txt").write_text(raw39_stage + "\n")
+            (raw47_meta / f"{raw47_stage}.objects.txt").write_text("Raw47Input.olean\n")
+
+            tool_hashes = {}
+            for tool_dir in (work / "kernel-tool", work / "raw47-stage-tool"):
+                tool_dir.mkdir()
+                for filename, content in {
+                    "KernelStage.lean": "def kernelStage := True\n",
+                    "KernelStage.c": "int kernel_stage(void) { return 1; }\n",
+                    "kernelstage": "kernel-stage-fixture-binary",
+                }.items():
+                    (tool_dir / filename).write_text(content)
+
+            stage_objects = {
+                raw39_stage: canonical / f"{raw39_stage}.olean",
+                raw47_stage: canonical / f"{raw47_stage}.olean",
+            }
+            for path in stage_objects.values():
+                path.write_bytes((path.stem + "-fixture-object").encode())
+
+            raw39_report = {
+                "mode": "chunked-kernel-replay",
+                "chunks": [{
+                    "stage": raw39_stage,
+                    "source_modules": ["Raw39SourceModule"],
+                    "olean_sha256": exporter.sha(stage_objects[raw39_stage]),
+                }],
+            }
+            raw47_report = {
+                "mode": "chunked-kernel-replay",
+                "chunks": [{
+                    "stage": raw47_stage,
+                    "source_modules": ["Raw47SourceModule"],
+                    "olean_sha256": exporter.sha(stage_objects[raw47_stage]),
+                }],
+            }
+            (evidence / "raw39-replay-report.json").write_text(json.dumps(raw39_report))
+            (evidence / "raw47-kernel-replay-report.json").write_text(json.dumps(raw47_report))
 
             raw112 = {
                 "source_revision": "fixture-revision",
@@ -81,6 +105,26 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "remaining_residual_count_conditional_on_raw47_cover": 37,
                 "theorems": {},
             }
+            (evidence / exporter.EVIDENCE_FILES[0]).write_text(json.dumps(raw112))
+            (evidence / exporter.EVIDENCE_FILES[1]).write_text(json.dumps(conditional))
+
+            # Prepare writes the replay stage index, copies replay metadata and
+            # tool files, and emits synthetic import descriptors for both stages.
+            self.assertEqual(exporter.prepare(argparse.Namespace(work=work, output=generated)), 0)
+            stage_index = json.loads((evidence / "replay-stage-index.json").read_text())
+            self.assertEqual(
+                {entry["module"] for entry in stage_index["stage_modules"]},
+                {raw39_stage, raw47_stage},
+            )
+            self.assertIn("import " + raw39_stage, (generated / f"{raw47_stage}.lean").read_text())
+
+            # Build the Canonical37 linked environment and final proof evidence.
+            for module, content in {
+                exporter.ROOT_MODULE: b"root-object",
+                "Raw39KernelBridge": b"raw39-bridge-object",
+                "Raw47KernelBridge": b"raw47-bridge-object",
+            }.items():
+                (canonical / f"{module}.olean").write_bytes(content)
             required_theorems = {
                 exporter.ROOT_THEOREM,
                 "BB6.Agent29Raw47AfterRaw112.literal_eq_accepted_parent",
@@ -95,29 +139,48 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "raw47_accepted_run_id": exporter.RAW47_RUN_ID,
                 "raw47_accepted_parent": {"table": exporter.RAW47_TABLE},
                 "exact_at_champion_score": exporter.ROOT_THEOREM,
-                "root_olean_sha256": exporter.sha(root_object),
-                "source_sha256": exporter.sha(tracked_source),
+                "root_olean_sha256": exporter.sha(canonical / f"{exporter.ROOT_MODULE}.olean"),
+                "source_sha256": exporter.sha(root_source),
                 "theorems": {name: ["propext"] for name in required_theorems},
             }
-            evidence = {
-                exporter.EVIDENCE_FILES[0]: raw112,
-                exporter.EVIDENCE_FILES[1]: conditional,
-                exporter.EVIDENCE_FILES[2]: raw47,
-            }
-            for name, value in evidence.items():
-                (evidence_dir / name).write_text(json.dumps(value))
-            checkpoint_report = root / "report.json"
-            checkpoint_report.write_text(json.dumps({"chunks": [{"index": 0}]}))
+            (evidence / exporter.EVIDENCE_FILES[2]).write_text(json.dumps(raw47))
 
-            provenance = []
-            for name in exporter.EVIDENCE_FILES:
-                provenance.append({
-                    "path": str(evidence_dir / name),
-                    "sha256": exporter.sha(evidence_dir / name),
+            # Add the actual bridge and synthetic stage sources to the module manifest.
+            source_paths = {
+                "Raw39KernelBridge": generated / "Raw39KernelBridge.lean",
+                "Raw47KernelBridge": generated / "Raw47KernelBridge.lean",
+                raw39_stage: generated / f"{raw39_stage}.lean",
+                raw47_stage: generated / f"{raw47_stage}.lean",
+            }
+            imports = {
+                exporter.ROOT_MODULE: ["Raw47KernelBridge"],
+                "Raw47KernelBridge": ["Raw39KernelBridge", raw47_stage],
+                "Raw39KernelBridge": [raw39_stage],
+                raw39_stage: [],
+                raw47_stage: [raw39_stage],
+            }
+            modules = []
+            for module, source_path in source_paths.items():
+                object_path = canonical / f"{module}.olean"
+                if not object_path.exists():
+                    object_path.write_bytes((module + "-fixture-object").encode())
+                modules.append({
+                    "module": module,
+                    "olean_path": f"{module}.olean",
+                    "source_path": str(source_path),
+                    "source_kind": "external",
+                    "source_sha256": exporter.sha(source_path),
+                    "olean_sha256": exporter.sha(object_path),
+                    "project_imports": imports[module],
                 })
-            provenance.append({
-                "path": str(checkpoint_report),
-                "sha256": exporter.sha(checkpoint_report),
+            modules.append({
+                "module": exporter.ROOT_MODULE,
+                "olean_path": f"{exporter.ROOT_MODULE}.olean",
+                "source_path": exporter.ROOT_SOURCE,
+                "source_kind": "tracked",
+                "source_sha256": exporter.sha(root_source),
+                "olean_sha256": exporter.sha(canonical / f"{exporter.ROOT_MODULE}.olean"),
+                "project_imports": imports[exporter.ROOT_MODULE],
             })
             manifest = {
                 "schema_version": 1,
@@ -128,36 +191,18 @@ class ExportCanonical37Tests(unittest.TestCase):
                     "weighted_bound": 6766859,
                 },
                 "lean_version": "Lean (version 4.36.0-rc2, fixture)",
-                "workflow": {
-                    "run_id": "123",
-                    "workflow_head_sha": "fixture-revision",
-                },
+                "workflow": {"run_id": "123", "workflow_head_sha": "fixture-revision"},
                 "proof_source_revision": "fixture-revision",
-                "module_count": 2,
+                "module_count": len(modules),
                 "roots": [{"module": exporter.ROOT_MODULE}],
-                "modules": [
-                    {
-                        "module": exporter.ROOT_MODULE,
-                        "olean_path": f"{exporter.ROOT_MODULE}.olean",
-                        "source_path": source_rel.as_posix(),
-                        "source_kind": "tracked",
-                        "source_sha256": exporter.sha(tracked_source),
-                        "olean_sha256": exporter.sha(root_object),
-                        "project_imports": ["Raw47KernelBridge"],
-                    },
-                    {
-                        "module": "Raw47KernelBridge",
-                        "olean_path": "Raw47KernelBridge.olean",
-                        "source_path": str(generated_source),
-                        "source_kind": "external",
-                        "source_sha256": exporter.sha(generated_source),
-                        "olean_sha256": exporter.sha(bridge_object),
-                        "project_imports": [],
-                    },
+                "modules": modules,
+                "provenance_inputs": [
+                    {"path": str(evidence / name), "sha256": exporter.sha(evidence / name)}
+                    for name in exporter.EVIDENCE_FILES
                 ],
-                "provenance_inputs": provenance,
             }
             manifest_path = output / "manifest.json"
+            output.mkdir(parents=True, exist_ok=True)
             manifest_path.write_text(json.dumps(manifest))
 
             original_repo = exporter.REPO
@@ -166,8 +211,8 @@ class ExportCanonical37Tests(unittest.TestCase):
                 result = exporter.package(argparse.Namespace(
                     canonical_dir=canonical,
                     manifest=manifest_path,
-                    evidence_dir=evidence_dir,
-                    checkpoint_report=checkpoint_report,
+                    evidence_dir=evidence,
+                    checkpoint_report=evidence / "raw47-kernel-replay-report.json",
                     output_dir=output,
                 ))
             finally:
@@ -175,28 +220,19 @@ class ExportCanonical37Tests(unittest.TestCase):
 
             self.assertEqual(result, 0)
             packaged = json.loads(manifest_path.read_text())
-            bridge_entry = next(
-                entry for entry in packaged["modules"]
-                if entry["module"] == "Raw47KernelBridge"
-            )
-            self.assertEqual(bridge_entry["source_kind"], "artifact")
-            self.assertEqual(bridge_entry["source_path"], "sources/Raw47KernelBridge.lean")
-            self.assertEqual(
-                (output / bridge_entry["source_path"]).read_text(),
-                generated_source.read_text(),
-            )
-            self.assertEqual(
-                (output / "Raw47KernelBridge.olean").read_bytes(),
-                bridge_object.read_bytes(),
-            )
+            packaged_map = {entry["module"]: entry for entry in packaged["modules"]}
+            for stage in (raw39_stage, raw47_stage):
+                entry = packaged_map[stage]
+                self.assertEqual(entry["source_kind"], "kernel-replay-generated")
+                descriptor = output / entry["source_path"]
+                self.assertEqual(exporter.sha(descriptor), entry["source_sha256"])
             receipt = json.loads((output / "closure_receipt.json").read_text())
-            self.assertEqual(receipt["module_count"], 2)
-            self.assertEqual(receipt["generated_source_count"], 1)
-            self.assertEqual(receipt["remaining_residual_count"], 37)
-            self.assertEqual(
-                set(receipt["evidence_sha256"]),
-                set(exporter.EVIDENCE_FILES) | {"raw47-kernel-replay-report.json"},
-            )
+            self.assertEqual(receipt["kernel_replay_module_count"], 2)
+            self.assertEqual(receipt["raw39_replay_chunk_count"], 1)
+            self.assertEqual(receipt["checkpoint_chunk_count"], 1)
+            self.assertEqual(set(receipt["evidence_sha256"]), set(exporter.EVIDENCE_FILES))
+            self.assertTrue((output / "evidence/replay-tools/raw39/KernelStage.lean").is_file())
+            self.assertTrue((output / "evidence/replay-metadata/raw47/A50Raw47SliceChunk0000.imports.txt").is_file())
 
 
 if __name__ == "__main__":

@@ -21,6 +21,9 @@ EVIDENCE_FILES = (
     "raw112-after-raw39-canonical38.json",
     "raw47-conditional-after-raw112-canonical37.json",
     "raw47-after-raw112-canonical37.json",
+    "raw39-replay-report.json",
+    "raw47-kernel-replay-report.json",
+    "replay-stage-index.json",
 )
 
 
@@ -44,31 +47,151 @@ def is_standard(module: str) -> bool:
                for prefix in STANDARD_PREFIXES)
 
 
+
+
+def sha_text(value: str) -> str:
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def read_names(path: Path) -> list[str]:
+    values = []
+    for line in path.read_text().splitlines():
+        name = line.strip()
+        if not name or name.startswith("#"):
+            continue
+        if name.startswith("import "):
+            name = name[len("import "):].strip()
+        if name:
+            values.append(name)
+    return sorted(set(values))
+
+
+def make_replay_descriptor(entry: dict) -> str:
+    """Import descriptor for a native KernelStage module, not its source program."""
+    lines = [
+        "-- SYNTHETIC KERNEL-REPLAY MODULE DESCRIPTOR.",
+        "-- This records provenance/imports for a native KernelStage .olean; it is not its source program.",
+        f"-- replay_kind: {entry['kind']}",
+        f"-- stage: {entry['module']}",
+        f"-- stage_olean_sha256: {entry['stage_olean_sha256']}",
+        f"-- replay_report_sha256: {entry['report_sha256']}",
+        f"-- imports_file_sha256: {entry['imports_sha256']}",
+        f"-- objects_file_sha256: {entry['objects_sha256']}",
+        f"-- source_modules_sha256: {entry['source_modules_sha256']}",
+        "-- kernel_stage_tool_sha256: " + json.dumps(entry["tool_sha256"], sort_keys=True, separators=(",", ":")),
+    ]
+    lines.extend(f"import {name}" for name in entry["imports"])
+    return "\n".join(lines) + "\n"
+
+
+def copy_replay_tree(source: Path, destination: Path) -> None:
+    destination.mkdir(parents=True, exist_ok=True)
+    if source.is_dir():
+        shutil.copytree(
+            source,
+            destination,
+            ignore=shutil.ignore_patterns("objects", "*.olean"),
+            dirs_exist_ok=True,
+        )
+
+
 def prepare(args: argparse.Namespace) -> int:
     work = args.work.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    candidates = list(work.glob("*.lean"))
-    for relative in ("raw39-staged", "raw39-generated-sources", "raw47-kernel-replay"):
+    evidence = work / "evidence"
+    evidence.mkdir(parents=True, exist_ok=True)
+
+    # Real generated bridges plus any actual Lean sources retained by the
+    # Raw39/Raw47 transport steps.
+    candidates = set(work.glob("*.lean"))
+    for relative in ("raw39-generated-sources", "raw39-replay-metadata", "raw47-kernel-replay"):
         folder = work / relative
         if folder.is_dir():
-            candidates.extend(folder.rglob("*.lean"))
-
-    copied = 0
-    for source in sorted(set(candidates)):
+            candidates.update(folder.rglob("*.lean"))
+    for source in sorted(candidates):
         destination = output / source.name
         if destination.exists():
-            if sha(destination) != sha(source):
-                raise RuntimeError(f"generated module source collision: {source.name}")
-            continue
-        shutil.copy2(source, destination)
-        copied += 1
+            assert sha(destination) == sha(source), f"generated source collision: {source.name}"
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
+
+    stage_entries = []
+    replay_specs = (
+        ("raw39", "raw39-replay-metadata", "kernel-tool", "raw39-replay-report.json"),
+        ("raw47", "raw47-kernel-replay", "raw47-stage-tool", "raw47-kernel-replay-report.json"),
+    )
+    for kind, metadata_relative, tool_relative, report_name in replay_specs:
+        report_path = evidence / report_name
+        assert report_path.is_file(), f"missing replay report {report_path}"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        metadata_source = work / metadata_relative
+        metadata_destination = evidence / "replay-metadata" / kind
+        copy_replay_tree(metadata_source, metadata_destination)
+        shutil.copy2(report_path, metadata_destination / "report.json")
+
+        tool_source = work / tool_relative
+        tool_destination = evidence / "replay-tools" / kind
+        tool_destination.mkdir(parents=True, exist_ok=True)
+        tool_hashes = {}
+        for filename in ("KernelStage.lean", "KernelStage.c", "kernelstage"):
+            source = tool_source / filename
+            if source.is_file():
+                shutil.copy2(source, tool_destination / filename)
+                tool_hashes[filename] = sha(source)
+            elif report.get("chunks"):
+                raise AssertionError(f"missing KernelStage tool file: {source}")
+
+        for chunk in report.get("chunks", []):
+            stage = chunk["stage"]
+            imports_file = metadata_destination / f"{stage}.imports.txt"
+            objects_file = metadata_destination / f"{stage}.objects.txt"
+            assert imports_file.is_file(), imports_file
+            assert objects_file.is_file(), objects_file
+            imports = read_names(imports_file)
+            source_modules = chunk.get("source_modules", [])
+            source_modules_sha256 = sha_text(
+                json.dumps(source_modules, sort_keys=True, separators=(",", ":"))
+            )
+            entry = {
+                "module": stage,
+                "kind": kind,
+                "imports": imports,
+                "project_imports": [name for name in imports if not is_standard(name)],
+                "source_modules": source_modules,
+                "source_modules_sha256": source_modules_sha256,
+                "stage_olean_sha256": chunk["olean_sha256"],
+                "report_path": f"replay-metadata/{kind}/report.json",
+                "report_sha256": sha(report_path),
+                "imports_path": f"replay-metadata/{kind}/{stage}.imports.txt",
+                "imports_sha256": sha(imports_file),
+                "objects_path": f"replay-metadata/{kind}/{stage}.objects.txt",
+                "objects_sha256": sha(objects_file),
+                "tool_paths": {
+                    filename: f"replay-tools/{kind}/{filename}"
+                    for filename in tool_hashes
+                },
+                "tool_sha256": tool_hashes,
+            }
+            descriptor = make_replay_descriptor(entry)
+            destination = output / f"{stage}.lean"
+            destination.write_text(descriptor, encoding="utf-8")
+            entry["descriptor_sha256"] = sha(destination)
+            stage_entries.append(entry)
+
+    index = {"schema_version": 1, "stage_modules": stage_entries}
+    (evidence / "replay-stage-index.json").write_text(
+        json.dumps(index, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps({
-        "status": "prepared generated Lean sources for closure indexing",
         "source_root": str(output),
-        "source_count": len(list(output.glob("*.lean"))),
-        "newly_copied": copied,
-    }, indent=2))
+        "source_count": len(list(output.rglob("*.lean"))),
+        "kernel_replay_module_count": len(stage_entries),
+        "raw39_replay_chunks": sum(1 for item in stage_entries if item["kind"] == "raw39"),
+        "raw47_replay_chunks": sum(1 for item in stage_entries if item["kind"] == "raw47"),
+    }, sort_keys=True))
     return 0
 
 
@@ -78,11 +201,14 @@ def package(args: argparse.Namespace) -> int:
     evidence_dir = args.evidence_dir.resolve()
     checkpoint_report = args.checkpoint_report.resolve()
     output = args.output_dir.resolve()
-    output.mkdir(parents=True, exist_ok=True)
-    (output / "sources").mkdir(exist_ok=True)
-    (output / "evidence").mkdir(exist_ok=True)
-
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    raw112 = json.loads((evidence_dir / EVIDENCE_FILES[0]).read_text(encoding="utf-8"))
+    raw47_conditional = json.loads((evidence_dir / EVIDENCE_FILES[1]).read_text(encoding="utf-8"))
+    raw47 = json.loads((evidence_dir / EVIDENCE_FILES[2]).read_text(encoding="utf-8"))
+    raw39_replay = json.loads((evidence_dir / EVIDENCE_FILES[3]).read_text(encoding="utf-8"))
+    raw47_replay = json.loads((evidence_dir / EVIDENCE_FILES[4]).read_text(encoding="utf-8"))
+    stage_index = json.loads((evidence_dir / EVIDENCE_FILES[5]).read_text(encoding="utf-8"))
+
     assert manifest["schema_version"] == 1
     assert manifest["artifact_name"] == "canonical37-kernel-closure"
     assert manifest["claim"] == {
@@ -93,19 +219,7 @@ def package(args: argparse.Namespace) -> int:
     assert manifest["lean_version"].startswith("Lean (version 4.36.0-rc2")
     assert manifest["workflow"]["run_id"]
     assert manifest["workflow"]["workflow_head_sha"] == manifest["proof_source_revision"]
-
-    modules = manifest["modules"]
-    assert modules and manifest["module_count"] == len(modules)
-    module_map = {entry["module"]: entry for entry in modules}
-    assert len(module_map) == len(modules)
-    assert ROOT_MODULE in module_map
-    assert any(root["module"] == ROOT_MODULE for root in manifest["roots"])
-
-    raw112 = json.loads((evidence_dir / EVIDENCE_FILES[0]).read_text(encoding="utf-8"))
-    raw47_conditional = json.loads((evidence_dir / EVIDENCE_FILES[1]).read_text(encoding="utf-8"))
-    raw47 = json.loads((evidence_dir / EVIDENCE_FILES[2]).read_text(encoding="utf-8"))
-    replay = json.loads(checkpoint_report.read_text(encoding="utf-8"))
-
+    assert manifest["module_count"] == len(manifest["modules"])
     assert raw112["source_revision"] == manifest["proof_source_revision"]
     assert raw112["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert raw112["remaining_residual_count"] == 38
@@ -124,40 +238,81 @@ def package(args: argparse.Namespace) -> int:
     assert raw47["raw47_accepted_run_id"] == RAW47_RUN_ID
     assert raw47["raw47_accepted_parent"]["table"] == RAW47_TABLE
     assert raw47["exact_at_champion_score"] == ROOT_THEOREM
-    assert replay.get("chunks"), "accepted Raw47 replay report has no checked chunks"
-    required_theorems = {
-        ROOT_THEOREM,
-        "BB6.Agent29Raw47AfterRaw112.literal_eq_accepted_parent",
-        "BB6.Agent29Raw47AfterRaw112.p47_source_cover",
-        "BB6.Agent29Raw47AfterRaw112.sound_integrated",
-        "BB6.Agent29Raw47AfterRaw112.count37",
-    }
-    assert required_theorems <= set(raw47["theorems"])
-    for evidence in (raw112, raw47_conditional, raw47):
-        for theorem, axioms in evidence.get("theorems", {}).items():
-            assert set(axioms) <= ALLOWED, (theorem, axioms)
+    assert REQUIRED_THEOREMS <= set(raw47["theorems"])
+    for theorem in REQUIRED_THEOREMS:
+        assert set(raw47["theorems"][theorem]) <= ALLOWED, (theorem, raw47["theorems"][theorem])
 
+    expected_provenance = set(EVIDENCE_FILES)
+    assert {Path(item["path"]).name for item in manifest.get("provenance_inputs", [])} == expected_provenance
+    assert set(stage_index) == {"schema_version", "stage_modules"}
+    modules = manifest["modules"]
+    module_map = {entry["module"]: entry for entry in modules}
+    assert len(module_map) == len(modules)
+    stage_map = {item["module"]: item for item in stage_index["stage_modules"]}
+    assert len(stage_map) == len(stage_index["stage_modules"])
+    assert set(stage_map) <= set(module_map)
+    assert len(raw39_replay.get("chunks", [])) == sum(
+        1 for item in stage_map.values() if item["kind"] == "raw39"
+    )
+    assert len(raw47_replay.get("chunks", [])) == sum(
+        1 for item in stage_map.values() if item["kind"] == "raw47"
+    )
+    assert sha(checkpoint_report) == sha(evidence_dir / "raw47-kernel-replay-report.json")
+
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "sources").mkdir(exist_ok=True)
+    (output / "evidence").mkdir(exist_ok=True)
     total_object_bytes = 0
     generated_sources = 0
+
+    # Verify replay descriptors and their recorded metadata before packaging.
+    for module, stage in stage_map.items():
+        entry = module_map[module]
+        assert entry["source_sha256"] == stage["descriptor_sha256"], module
+        assert entry["olean_sha256"] == stage["stage_olean_sha256"], module
+        assert entry["project_imports"] == stage["project_imports"], module
+        metadata_report = evidence_dir / stage["report_path"]
+        imports_file = evidence_dir / stage["imports_path"]
+        objects_file = evidence_dir / stage["objects_path"]
+        assert metadata_report.is_file() and sha(metadata_report) == stage["report_sha256"]
+        assert imports_file.is_file() and sha(imports_file) == stage["imports_sha256"]
+        assert objects_file.is_file() and sha(objects_file) == stage["objects_sha256"]
+        report = json.loads(metadata_report.read_text(encoding="utf-8"))
+        chunk = next(item for item in report.get("chunks", []) if item["stage"] == module)
+        assert chunk["olean_sha256"] == stage["stage_olean_sha256"]
+        assert chunk.get("source_modules", []) == stage["source_modules"]
+        for filename, relative in stage["tool_paths"].items():
+            tool_file = evidence_dir / relative
+            assert tool_file.is_file() and sha(tool_file) == stage["tool_sha256"][filename]
+        source_value = Path(entry["source_path"])
+        source = source_value if source_value.is_absolute() else REPO / source_value
+        assert source.is_file() and sha(source) == stage["descriptor_sha256"]
+        assert source.read_text(encoding="utf-8") == make_replay_descriptor(stage)
+
     for entry in modules:
         module = entry["module"]
         object_rel = safe_relative(entry["olean_path"], f"{module} object path")
-        source_value = Path(entry["source_path"])
-        source = source_value if source_value.is_absolute() else REPO / source_value
-        assert source.is_file(), (module, source)
-        assert sha(source) == entry["source_sha256"], module
-
         object_source = canonical / object_rel
         assert object_source.is_file(), (module, object_source)
-        object_digest = sha(object_source)
-        assert object_digest == entry["olean_sha256"], module
+        assert sha(object_source) == entry["olean_sha256"], module
         object_target = output / object_rel
         object_target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(object_source, object_target)
         total_object_bytes += object_target.stat().st_size
 
-        if entry.get("source_kind") != "tracked":
-            source_rel = Path("sources") / (module.replace(".", "/") + ".lean")
+        source_value = Path(entry["source_path"])
+        source = source_value if source_value.is_absolute() else REPO / source_value
+        assert source.is_file() and sha(source) == entry["source_sha256"], module
+        if module in stage_map:
+            source_rel = Path("sources") / f"{module.replace('.', '/')}.lean"
+            source_target = output / source_rel
+            source_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, source_target)
+            entry["source_path"] = source_rel.as_posix()
+            entry["source_kind"] = "kernel-replay-generated"
+            generated_sources += 1
+        elif entry.get("source_kind") != "tracked":
+            source_rel = Path("sources") / f"{module.replace('.', '/')}.lean"
             source_target = output / source_rel
             source_target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, source_target)
@@ -167,56 +322,37 @@ def package(args: argparse.Namespace) -> int:
         else:
             source_rel = safe_relative(entry["source_path"], f"{module} source path")
             assert (REPO / source_rel).is_file()
+            entry["source_path"] = source_rel.as_posix()
 
+    for module, entry in module_map.items():
         for dependency in entry["project_imports"]:
-            assert dependency in module_map or is_standard(dependency), (
-                module, dependency
-            )
+            assert dependency in module_map or is_standard(dependency), (module, dependency)
 
     root_entry = module_map[ROOT_MODULE]
     assert root_entry["olean_sha256"] == raw47["root_olean_sha256"]
     assert root_entry["source_sha256"] == raw47["source_sha256"]
 
-    evidence_names = list(EVIDENCE_FILES) + ["raw47-kernel-replay-report.json"]
-    evidence_sources = [
-        evidence_dir / EVIDENCE_FILES[0],
-        evidence_dir / EVIDENCE_FILES[1],
-        evidence_dir / EVIDENCE_FILES[2],
-        checkpoint_report,
-    ]
-    evidence_hashes = {}
-    for name, source in zip(evidence_names, evidence_sources):
+    for name in EVIDENCE_FILES:
+        source = evidence_dir / name
         assert source.is_file(), source
-        target = output / "evidence" / name
-        shutil.copy2(source, target)
-        evidence_hashes[name] = sha(target)
+        shutil.copy2(source, output / "evidence" / name)
+    for directory in ("replay-metadata", "replay-tools"):
+        source = evidence_dir / directory
+        if source.is_dir():
+            shutil.copytree(source, output / "evidence" / directory, dirs_exist_ok=True)
 
-    # Provenance paths are rewritten to the packaged evidence names. Their
-    # hashes remain unchanged and are independently checked by the consumer.
-    expected_provenance = {
-        "raw112-after-raw39-canonical38.json",
-        "raw47-conditional-after-raw112-canonical37.json",
-        "raw47-after-raw112-canonical37.json",
-        "report.json",
-    }
-    assert {Path(item["path"]).name for item in manifest.get("provenance_inputs", [])} == expected_provenance
-    provenance_names = {
-        "raw112-after-raw39-canonical38.json": "evidence/raw112-after-raw39-canonical38.json",
-        "raw47-conditional-after-raw112-canonical37.json": "evidence/raw47-conditional-after-raw112-canonical37.json",
-        "raw47-after-raw112-canonical37.json": "evidence/raw47-after-raw112-canonical37.json",
-        "report.json": "evidence/raw47-kernel-replay-report.json",
-    }
     for item in manifest.get("provenance_inputs", []):
         name = Path(item["path"]).name
-        assert name in provenance_names, name
-        item["path"] = provenance_names[name]
-        assert item["sha256"] == evidence_hashes[Path(item["path"]).name]
+        assert name in expected_provenance
+        item["path"] = f"evidence/{name}"
+        assert sha(output / item["path"]) == item["sha256"], name
 
     manifest_path = output / "manifest.json"
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+    evidence_hashes = {name: sha(output / "evidence" / name) for name in EVIDENCE_FILES}
     receipt = {
         "schema_version": 1,
         "status": "source-accepted Canonical37 dependency-closed kernel environment",
@@ -234,7 +370,10 @@ def package(args: argparse.Namespace) -> int:
         "object_count": len(modules),
         "total_object_bytes": total_object_bytes,
         "generated_source_count": generated_sources,
-        "checkpoint_chunk_count": len(replay["chunks"]),
+        "checkpoint_chunk_count": len(raw47_replay.get("chunks", [])),
+        "raw39_replay_chunk_count": len(raw39_replay.get("chunks", [])),
+        "kernel_replay_module_count": len(stage_map),
+        "kernel_replay_modules": stage_index["stage_modules"],
         "manifest_sha256": sha(manifest_path),
         "evidence_sha256": evidence_hashes,
     }

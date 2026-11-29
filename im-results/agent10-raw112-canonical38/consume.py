@@ -65,6 +65,8 @@ def main():
         chunk_size=a.chunk_size,
     )
     assert transport["complete"]
+    (evidence / "raw39-replay-report.json").write_text(
+        json.dumps(transport, indent=2, sort_keys=True) + "\n")
     assert "BB6.Agent11Raw39Closed.parent_bound" in staged_names
     for f in sorted(staged_objects.glob("*.olean")):
         dest = canonical / f.name
@@ -103,6 +105,18 @@ def main():
         else:
             shutil.copy2(source_path, destination)
 
+    # Preserve replay metadata before reclaiming the bulky stage objects.
+    # KernelStage emits native .olean chunks without compilable .lean source;
+    # the report and per-stage imports/object lists are required to describe
+    # those modules in a later Canonical37 closure manifest.
+    staged = work / "raw39-staged"
+    if staged.is_dir():
+        shutil.copytree(
+            staged,
+            work / "raw39-replay-metadata",
+            ignore=shutil.ignore_patterns("objects", "*.olean"),
+            dirs_exist_ok=True,
+        )
     # Raw39's selected replay objects and source-checked bridge are now in the
     # canonical linked environment. Reclaim duplicate parent/staging trees
     # before downloading Raw112's ~1.17 GB accepted proof artifact.

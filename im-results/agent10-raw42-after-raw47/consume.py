@@ -16,6 +16,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SIBLINGS = HERE.parent
+sys.path.insert(0, str(HERE))
+import export_canonical37 as canonical37_export
+
 A10 = SIBLINGS / "agent10-raw112-canonical38"
 A29 = SIBLINGS / "agent29-raw47-after-raw112"
 A11 = SIBLINGS / "agent11-raw39"
@@ -153,13 +156,9 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     assert manifest["lean_version"].startswith("Lean (version 4.36.0-rc2")
 
     evidence_dir = downloaded / "evidence"
-    expected_evidence = {
-        "raw112-after-raw39-canonical38.json",
-        "raw47-conditional-after-raw112-canonical37.json",
-        "raw47-after-raw112-canonical37.json",
-        "raw47-kernel-replay-report.json",
-    }
+    expected_evidence = set(canonical37_export.EVIDENCE_FILES)
     assert set(receipt["evidence_sha256"]) == expected_evidence
+    assert set(Path(item["path"]).name for item in manifest.get("provenance_inputs", [])) == expected_evidence
     for item in manifest.get("provenance_inputs", []):
         relative = Path(item["path"])
         assert not relative.is_absolute() and ".." not in relative.parts
@@ -177,9 +176,14 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     predecessor = json.loads(
         (evidence_dir / "raw47-after-raw112-canonical37.json").read_text()
     )
+    raw39_replay = json.loads(
+        (evidence_dir / "raw39-replay-report.json").read_text()
+    )
     replay = json.loads(
         (evidence_dir / "raw47-kernel-replay-report.json").read_text()
     )
+    assert len(raw39_replay.get("chunks", [])) == receipt["raw39_replay_chunk_count"]
+    assert len(replay.get("chunks", [])) == receipt["checkpoint_chunk_count"]
     assert raw112["source_revision"] == run["head_sha"]
     assert raw112["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert raw112["remaining_residual_count"] == 38
@@ -213,6 +217,46 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
         root["module"] == "Raw47Canonical37AfterRaw112"
         for root in manifest["roots"]
     )
+    stage_index = json.loads((evidence_dir / "replay-stage-index.json").read_text())
+    assert stage_index["schema_version"] == 1
+    stage_entries = stage_index["stage_modules"]
+    stage_map = {entry["module"]: entry for entry in stage_entries}
+    assert len(stage_map) == len(stage_entries)
+    assert receipt["kernel_replay_module_count"] == len(stage_entries)
+    assert receipt["kernel_replay_modules"] == stage_entries
+    assert len(raw39_replay.get("chunks", [])) == sum(
+        1 for entry in stage_entries if entry["kind"] == "raw39"
+    )
+    assert len(replay.get("chunks", [])) == sum(
+        1 for entry in stage_entries if entry["kind"] == "raw47"
+    )
+    for stage in stage_entries:
+        module_entry = module_map[stage["module"]]
+        assert module_entry["source_kind"] == "kernel-replay-generated"
+        assert module_entry["source_sha256"] == stage["descriptor_sha256"]
+        assert module_entry["olean_sha256"] == stage["stage_olean_sha256"]
+        assert module_entry["project_imports"] == stage["project_imports"]
+        source_rel = Path(module_entry["source_path"])
+        assert not source_rel.is_absolute() and ".." not in source_rel.parts
+        descriptor = downloaded / source_rel
+        assert descriptor.is_file() and sha(descriptor) == stage["descriptor_sha256"]
+        assert descriptor.read_text() == canonical37_export.make_replay_descriptor(stage)
+        report_path = evidence_dir / stage["report_path"]
+        imports_file = evidence_dir / stage["imports_path"]
+        objects_file = evidence_dir / stage["objects_path"]
+        assert report_path.is_file() and sha(report_path) == stage["report_sha256"]
+        assert imports_file.is_file() and sha(imports_file) == stage["imports_sha256"]
+        assert objects_file.is_file() and sha(objects_file) == stage["objects_sha256"]
+        stage_report = json.loads(report_path.read_text())
+        chunk = next(item for item in stage_report.get("chunks", []) if item["stage"] == stage["module"])
+        assert chunk["olean_sha256"] == stage["stage_olean_sha256"]
+        assert chunk.get("source_modules", []) == stage["source_modules"]
+        assert set(stage["tool_sha256"]) == {"KernelStage.lean", "KernelStage.c", "kernelstage"}
+        kernel_stage_source = REPO / "im-results/agent32-raw59/kernel-slice/KernelStage.lean"
+        assert sha(kernel_stage_source) == stage["tool_sha256"]["KernelStage.lean"]
+        for filename, relative in stage["tool_paths"].items():
+            tool_file = evidence_dir / relative
+            assert tool_file.is_file() and sha(tool_file) == stage["tool_sha256"][filename]
     for entry in modules:
         module = entry["module"]
         object_rel = Path(entry["olean_path"])
@@ -221,7 +265,7 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
         assert obj.is_file() and sha(obj) == entry["olean_sha256"], module
         source_rel = Path(entry["source_path"])
         assert not source_rel.is_absolute() and ".." not in source_rel.parts
-        if entry["source_kind"] == "artifact":
+        if entry["source_kind"] in {"artifact", "kernel-replay-generated"}:
             source = downloaded / source_rel
         else:
             source = REPO / source_rel

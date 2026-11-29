@@ -70,6 +70,9 @@ def main():
         spec, dirs, linked, copied, audit, work, evidence,
         chunked=True, resume_from=a.resume_from)
     assert (linked / "Raw47KernelBridge.olean").is_file()
+    replay_report = audit["relocation"]["report"]
+    (evidence / "raw47-kernel-replay-report.json").write_text(
+        json.dumps(replay_report, indent=2, sort_keys=True) + "\n")
     # All kernel-reached producer roots and their import paths were checked.
     # The final source lemma also establishes definitionally exact parent
     # identity and checks the final universal Cover interface.
