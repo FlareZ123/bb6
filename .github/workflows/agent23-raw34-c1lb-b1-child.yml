@@ -23,7 +23,7 @@ on:
           - "100"
           - "300"
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   certify:
@@ -65,6 +65,29 @@ jobs:
             "$W/imports/${STEM}.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           grep -F "'BB6.Agent23${STEM}.cover'" "$W/closure.log"
+      - name: Preserve unresolved frontier on failure
+        if: failure()
+        env:
+          B1_CODE: ${{ inputs.b1_code }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          A="$B1_CODE"
+          W="/tmp/a23-c1lb-b1-${A}"
+          if [ ! -f "$W/unresolved.json" ]; then exit 0; fi
+          BRANCH="agent23-c1lb-b1-${A}-unresolved-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          mkdir -p im-results/agent23-raw34-frontier/unresolved
+          cp "$W/unresolved.json" "im-results/agent23-raw34-frontier/unresolved/b1-${A}-${GITHUB_RUN_ID}.json"
+          if [ -f "$W/generation.log" ]; then
+            cp "$W/generation.log" "im-results/agent23-raw34-frontier/unresolved/b1-${A}-${GITHUB_RUN_ID}.log"
+          fi
+          git add im-results/agent23-raw34-frontier/unresolved/
+          git commit -m "Agent 23: preserve C1LB B1 ${A} unresolved leaves"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
+          echo "Preserved unresolved frontier on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
