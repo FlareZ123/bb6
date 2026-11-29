@@ -22,7 +22,7 @@ def p : PartialMachine := fun s => match s.1.val,s.2 with
 
 abbrev Zeros (n : Nat) := List.replicate n false
 abbrev Ones (n : Nat) := List.replicate n true
-def section (L : List Bool) (n : Nat) : Z0 := ⟨4,L,Ones n⟩
+def sec (L : List Bool) (n : Nat) : Z0 := ⟨4,L,Ones n⟩
 
 -- Reverse DFA: scan the finite left word from its distant end towards its head.
 -- State 0 absorbs the choice of an indefinitely blank tail.  The table is a
@@ -145,23 +145,23 @@ theorem reducePower (f : Fin 33 → Fin 33) (base : Nat)
 
 def N (odd : Bool) (j : Nat) : Nat := 2*j+(if odd then 3 else 2)
 def aCost (odd : Bool) (j : Nat) : Nat := 2*j+(if odd then 8 else 17)
-def prefix (odd : Bool) : List Bool :=
+def outPrefix (odd : Bool) : List Bool :=
   if odd then [false] else [false,false,true,false]
 def inPrefix (mode : Bool) : List Bool :=
   if mode then [true] else [false,false,false]
 def outSuffix (mode : Bool) : List Bool :=
   if mode then [false] else [true,true,true]
 def growWord (odd : Bool) (j : Nat) (W : List Bool) : List Bool :=
-  prefix odd ++ rep [true,false] j ++ W
+  outPrefix odd ++ rep [true,false] j ++ W
 
 theorem growSmall : ∀ (mode odd : Bool) (j : Fin 8) (q : Fin 33),
     marked (prepend (inPrefix mode) q) (residue (N odd j.val)) = true →
-    marked (prepend (prefix odd) (power pair j.val (prepend (outSuffix mode) q)))
+    marked (prepend (outPrefix odd) (power pair j.val (prepend (outSuffix mode) q)))
       (residue 4) = true := by decide
 
 theorem blankSmall : ∀ (odd : Bool) (j : Fin 8) (c : Fin 3),
     marked (prepend (Zeros c.val) 0) (residue (N odd j.val)) = true →
-    marked (prepend (prefix odd) (power pair j.val (prepend [true,true,true] 0)))
+    marked (prepend (outPrefix odd) (power pair j.val (prepend [true,true,true] 0)))
       (residue 4) = true := by decide
 
 theorem incSmall : ∀ (q : Fin 33) (r : Fin 6),
@@ -191,7 +191,7 @@ theorem goodGrow (mode odd : Bool) (j : Nat) (V : List Bool)
   unfold Good at *
   simp only [growWord,prepend_append,prepend_rep] at *
   rw [residueN odd j k hm.symm] at h
-  change marked (prepend (prefix odd) (power pair j (prepend (outSuffix mode) (prepend V 0)))) (residue 4) = true
+  change marked (prepend (outPrefix odd) (power pair j (prepend (outSuffix mode) (prepend V 0)))) (residue 4) = true
   rw [hpow]
   exact growSmall mode odd ⟨k,hk⟩ (prepend V 0) h
 
@@ -202,7 +202,7 @@ theorem goodBlank (odd : Bool) (j : Nat) (c : Fin 3)
   unfold Good at *
   simp only [growWord,prepend_append,prepend_rep]
   rw [residueN odd j k hm.symm] at h
-  change marked (prepend (prefix odd) (power pair j (prepend [true,true,true] 0))) (residue 4) = true
+  change marked (prepend (outPrefix odd) (power pair j (prepend [true,true,true] 0))) (residue 4) = true
   rw [hpow]
   exact blankSmall odd ⟨k,hk⟩ c h
 
@@ -271,13 +271,13 @@ theorem aPairs (j : Nat) (L R : List Bool) :
   simpa only [List.cons_append,List.nil_append] using h
 
 theorem aOddBase (W : List Bool) :
-    run0 p 8 ⟨0,true::W,[true,true]⟩ = some (section (false::W) 4) := rfl
+    run0 p 8 ⟨0,true::W,[true,true]⟩ = some (sec (false::W) 4) := rfl
 theorem aEvenBase (W : List Bool) :
-    run0 p 17 ⟨0,true::W,[true]⟩ = some (section (false::false::true::false::W) 4) := rfl
+    run0 p 17 ⟨0,true::W,[true]⟩ = some (sec (false::false::true::false::W) 4) := rfl
 
 theorem aSweep (odd : Bool) (j : Nat) (W : List Bool) :
     run0 p (aCost odd j) ⟨0,true::W,Ones (N odd j-1)⟩ =
-      some (section (growWord odd j W) 4) := by
+      some (sec (growWord odd j W) 4) := by
   cases odd with
   | false =>
     have h := join0 (aPairs j W [true]) (aEvenBase (rep [true,false] j++W))
@@ -286,7 +286,7 @@ theorem aSweep (odd : Bool) (j : Nat) (W : List Bool) :
       rw [show N false j-1=2*j+1 by simp [N]; omega]
       exact hh
     rw [hR] at h
-    simpa only [aCost,growWord,prefix,Bool.false_eq_true,if_false,List.cons_append,List.nil_append] using h
+    simpa only [aCost,growWord,outPrefix,Bool.false_eq_true,if_false,List.cons_append,List.nil_append] using h
   | true =>
     have h := join0 (aPairs j W [true,true]) (aOddBase (rep [true,false] j++W))
     have hR : rep [true,true] j++[true,true] = Ones (N true j-1) := by
@@ -294,7 +294,7 @@ theorem aSweep (odd : Bool) (j : Nat) (W : List Bool) :
       rw [show N true j-1=2*j+2 by simp [N]; omega]
       exact hh
     rw [hR] at h
-    simpa only [aCost,growWord,prefix,if_true,List.cons_append,List.nil_append] using h
+    simpa only [aCost,growWord,outPrefix,if_true,List.cons_append,List.nil_append] using h
 
 theorem setup0 (V R : List Bool) :
     run0 p 5 ⟨4,[false,false,false]++V,true::R⟩ =
@@ -309,26 +309,26 @@ theorem onesHead (n : Nat) (h : 0<n) : Ones n = true::Ones (n-1) := by
 
 theorem growRun (mode odd : Bool) (j : Nat) (V : List Bool) :
     run0 p ((if mode then 1 else 5)+aCost odd j)
-      (section (inPrefix mode++V) (N odd j)) =
-      some (section (growWord odd j (outSuffix mode++V)) 4) := by
+      (sec (inPrefix mode++V) (N odd j)) =
+      some (sec (growWord odd j (outSuffix mode++V)) 4) := by
   have hn : 0<N odd j := by cases odd <;> simp [N] <;> omega
   have hR := onesHead (N odd j) hn
   cases mode with
   | false =>
     have h := join0 (setup0 V (Ones (N odd j-1)))
       (aSweep odd j ([true,true,true]++V))
-    simpa only [section,inPrefix,outSuffix,Bool.false_eq_true,if_false,hR] using h
+    simpa only [sec,inPrefix,outSuffix,Bool.false_eq_true,if_false,hR] using h
   | true =>
     have h := join0 (setup1 V (Ones (N odd j-1)))
       (aSweep odd j (false::V))
-    simpa only [section,inPrefix,outSuffix,if_true,List.cons_append,List.nil_append,hR] using h
+    simpa only [sec,inPrefix,outSuffix,if_true,List.cons_append,List.nil_append,hR] using h
 
 theorem incRun (V : List Bool) (n : Nat) :
-    run0 p 5 (section ([false,false,true]++V) n) =
-      some (section ([false,false]++V) (n+1)) := rfl
+    run0 p 5 (sec ([false,false,true]++V) n) =
+      some (sec ([false,false]++V) (n+1)) := rfl
 
 theorem dSetup (V : List Bool) (n : Nat) :
-    run0 p 5 (section ([false,true,false,true]++V) n) =
+    run0 p 5 (sec ([false,true,false,true]++V) n) =
       some ⟨3,[false,false,false]++V,true::Ones n⟩ := rfl
 
 theorem dOne (L R : List Bool) :
@@ -343,8 +343,8 @@ theorem dFinish (L R : List Bool) :
     run0 p 1 ⟨3,true::L,R⟩ = some ⟨4,L,true::R⟩ := rfl
 
 theorem dReturn (z n : Nat) (V : List Bool) :
-    run0 p (9+z) (section ([false,true,false,true]++Zeros z++(true::V)) n) =
-      some (section V (n+5+z)) := by
+    run0 p (9+z) (sec ([false,true,false,true]++Zeros z++(true::V)) n) =
+      some (sec V (n+5+z)) := by
   have h0 := dSetup (Zeros z++(true::V)) n
   have h1 := dSweep (z+3) (true::V) (true::Ones n)
   have hl : Zeros (z+3)++(true::V) = [false,false,false]++(Zeros z++(true::V)) := rfl
@@ -355,7 +355,7 @@ theorem dReturn (z n : Nat) (V : List Bool) :
     simp only [repeatAdd]
     congr 1 <;> omega
   rw [show 9+z=5+(z+3)+1 by omega]
-  simpa only [section,hr] using h
+  simpa only [sec,hr] using h
 
 theorem splitZeros (V : List Bool) :
     (∃ z T, V=Zeros z++(true::T)) ∨ (∃ z, V=Zeros z) := by
@@ -406,21 +406,21 @@ theorem dAliveZero (z : Nat) (R : List Bool) : Alive ⟨3,Zeros z,R⟩ := by
       exact ⟨u,by change run0 p k ⟨3,Zeros z,true::R⟩ = some u; exact hu⟩
 
 theorem dEscape (z n : Nat) :
-    Alive (section ([false,true,false,true]++Zeros z) n) := by
+    Alive (sec ([false,true,false,true]++Zeros z) n) := by
   exact alivePre (dSetup (Zeros z) n) (dAliveZero (z+3) (true::Ones n))
 
 -- Relate the finite language to actual zipper configurations, modulo
 -- trailing blank zeros (RunStack.runEq is the already-proved transport).
 def Inv (z : Z0) : Prop :=
-  ∃ L n, 4≤n ∧ Good L n ∧ ZEq z (section L n)
+  ∃ L n, 4≤n ∧ Good L n ∧ ZEq z (sec L n)
 
 def Return (z : Z0) : Prop :=
   Alive z ∨ ∃ t u, 0<t ∧ run0 p t z = some u ∧ Inv u
 
 theorem nextExact {L L' : List Bool} {n n' t : Nat}
     (ht : 0<t) (hn : 4≤n') (hg : Good L' n')
-    (hr : run0 p t (section L n) = some (section L' n')) :
-    Return (section L n) :=
+    (hr : run0 p t (sec L n) = some (sec L' n')) :
+    Return (sec L n) :=
   Or.inr ⟨t,_,ht,hr,L',n',hn,hg,ZEq.refl _⟩
 
 theorem decompN (n : Nat) (hn : 4≤n) : ∃ odd j, n=N odd j := by
@@ -434,7 +434,7 @@ theorem decompN (n : Nat) (hn : 4≤n) : ∃ odd j, n=N odd j := by
 
 theorem growCase (mode : Bool) (V : List Bool) (n : Nat) (hn : 4≤n)
     (hg : Good (inPrefix mode++V) n) :
-    Return (section (inPrefix mode++V) n) := by
+    Return (sec (inPrefix mode++V) n) := by
   obtain ⟨odd,j,rfl⟩ := decompN n hn
   exact nextExact (by cases mode <;> cases odd <;> simp [aCost] <;> omega)
     (by decide) (goodGrow mode odd j V hg) (growRun mode odd j V)
@@ -446,11 +446,11 @@ theorem zeroCell (z k : Nat) : cell (Zeros z) k = false := by
 
 theorem blankCase (c : Fin 3) (n : Nat) (hn : 4≤n)
     (hg : Good (Zeros c.val) n) :
-    Return (section (Zeros c.val) n) := by
+    Return (sec (Zeros c.val) n) := by
   obtain ⟨odd,j,rfl⟩ := decompN n hn
   have h := growRun false odd j []
-  have he : ZEq (section (inPrefix false++[]) (N odd j))
-      (section (Zeros c.val) (N odd j)) := by
+  have he : ZEq (sec (inPrefix false++[]) (N odd j))
+      (sec (Zeros c.val) (N odd j)) := by
     refine ⟨rfl,?_,WEq.refl _⟩
     intro k
     exact (zeroCell 3 k).trans (zeroCell c.val k).symm
@@ -460,13 +460,13 @@ theorem blankCase (c : Fin 3) (n : Nat) (hn : 4≤n)
 
 theorem dCase (V : List Bool) (n : Nat) (hn : 4≤n)
     (hg : Good ([false,true,false,true]++V) n) :
-    Return (section ([false,true,false,true]++V) n) := by
+    Return (sec ([false,true,false,true]++V) n) := by
   rcases splitZeros V with ⟨z,T,rfl⟩ | ⟨z,rfl⟩
   · exact nextExact (by omega) (by omega) (goodD z n T hg) (dReturn z n T)
   · exact Or.inl (dEscape z n)
 
 theorem advanceRep (L : List Bool) (n : Nat) (hn : 4≤n) (hg : Good L n) :
-    Return (section L n) := by
+    Return (sec L n) := by
   cases L with
   | nil => exact blankCase 0 n hn hg
   | cons b L =>
@@ -517,9 +517,9 @@ theorem liveFrom (z : Z0) (h : Inv z) : Alive z := by
       · obtain ⟨v,hv⟩ := ih (k-t) (by omega) u hi
         exact ⟨v,by rw [show k=t+(k-t) by omega]; exact join0 hr hv⟩
 
-theorem entry : run0 p 15 ⟨0,[],[]⟩ = some (section [false,false] 4) := rfl
+theorem entry : run0 p 15 ⟨0,[],[]⟩ = some (sec [false,false] 4) := rfl
 
-theorem entryInv : Inv (section [false,false] 4) := by
+theorem entryInv : Inv (sec [false,false] 4) := by
   refine ⟨[],4,by decide,by decide,⟨rfl,?_,WEq.refl _⟩⟩
   intro k
   exact (zeroCell 2 k).trans (zeroCell 0 k).symm
