@@ -94,3 +94,20 @@ The smallest fresh-state E branches of `raw17_0lc_0rd_0rd` were D1=`0LE` and `0R
 - The smallest branch D1=`0LE`, E0=`0RF` is isolated as `raw17_0lc_0rd_0rd_0le_0rf`: table `1RB---1RC0LC1LB0RD0RD0LE0RF---------`, cut 6, 4 holes, first query F0 at step 8, depth 3, limit 1,000. Base `Raw17_0Lc_0Rd_0Rd_0Le_0RfBase.lean`; CI run **46233013464** is queued.
 
 This is another intermediate targeted search, not a complete Cover.
+
+
+## Raw17 B1=0LC, C1=0RD, D0=0RD, D1=0LE, E0=0RF, F0=1LE descendant
+
+The outer `raw17_0lc_0rd_0rd_0le_0rf` parent is split at F0. The only open F0 child is `1LE`; its child is isolated as `raw17_0lc_0rd_0rd_0le_0rf_1le`:
+
+- Inner table: `1RB---1RC0LC1LB0RD0RD0LE0RF---1LE---`.
+- Correct first query: F1 (slot 11, `(5,true)`) after 10 steps. The trace is `A0,B0,C0,B1,C1,D0,D1,E0,F0,E0`; E0 (slot 8) is already assigned to `0RF`.
+- Inner cut run **46239736362** succeeded at source checking and produced artifact **15301557833**. This establishes the configured cut tree compiles, but does not establish an empty frontier or a `parent_cover` theorem.
+- Composition/diagnostic workflow **46241054043** is queued. It installs Lean via elan, runs `block_pattern_probe.py`, downloads the outer/inner artifacts, prints the inner `run.json` and `.open` residuals, and compiles `ResidualExtension.lean` plus `Raw17_...Compose.lean` if the inner root has `parent_cover`.
+- The earlier composition run `46240348381` failed because an invalid Docker image name was used; the workflow now installs Lean through elan. My duplicate queued inner run `46239738526` was cancelled after the successful artifact above appeared.
+
+### Exploratory F1 pattern results
+
+`block_pattern_probe.py` adapts the Appendix-D tape compression from `resources/2026-11-07-deepmind-autonomous-bb6-discovery.md`. A JavaScript prototype sampled 11 F1 assignments for 1,200 steps and found simple one-counter drift patterns. The most structured candidate is F1=`1LC`: macro phases `A(k)=1 0 [D>] 1^k` (odd k), `B(k)=1 0 0 [D>] 1^k` and `C(k)=1 1 0 [D>] 1^k` (even k), with candidate 11/8/17-step transitions and net `A(k)→A(k+2)` in 36 steps. Exact base traces and tape snapshots are in `block-pattern-probe-notes.md`. These are simulation conjectures, not formal results.
+
+Do not claim a complete parent Cover or Canonical38 decrement until the queued composition workflow succeeds and the separate global membership/consumer proof is established.
