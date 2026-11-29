@@ -15,13 +15,17 @@ The accepted parent proof is not to be regenerated. The literal unique-membershi
 
 ## Single direct consumer
 
-The source-accepted Raw47 run did not upload `canonical37-kernel-closure`. Its export-root problem was repaired in c1ee02c2; the subsequent run 46249621278 passed the source gates but failed packaging because the Raw39 merge receipt was absent. The exact-SHA receipt and early source gates were repaired in 63724dd5, 43b362c0, and dd57bbf6, with the helper present on the current producer revision.
+The source-accepted Raw47 run did not upload `canonical37-kernel-closure`. Its export-root problem was repaired in c1ee02c2; run 46249621278 passed the source gates but failed packaging because the Raw39 merge receipt was absent. The exact-SHA receipt and early source gates were repaired in 63724dd5, 43b362c0, and dd57bbf6.
 
-**Sole corrected package producer:** [46254300049](https://github.com/FlareZ123/bb6/actions/runs/46254300049) at 091f9e78198fe16b0032b64ea4bb025f848ccb5c, in progress at 11:31 UTC. The stale producer 46254004036 is cancelled. Agent11 monitors the package and Agent40 owns the downstream dispatch; no duplicate replay.
+The next export failure was diagnostic, not mathematical: run 46263994617 passed the Raw39 + Raw112 + Raw47 theorem gates, then the closure builder reported that `Canonical40Extra57` had no indexed `.lean` source. The predecessor source-reconstruction helper already regenerates this module from the accepted Raw57 delta, but it assumed the delta report was at one fixed path even though artifact restoration searches recursively. Agent40 fixed this with recursive, exactly-one delta discovery in e0ed21354 and added tests. The corrected producer now checks the Canonical40 source/object pin before Raw47 work and audits the entire reachable Lean import graph before invoking the strict manifest builder.
 
-When the producer succeeds and the actual authenticated `canonical37-kernel-closure` artifact is present, dispatch [agent10-raw42-after-canonical37.yml](../../.github/workflows/agent10-raw42-after-canonical37.yml) with:
+**Active pre-fix attempt:** [46275123786](https://github.com/FlareZ123/bb6/actions/runs/46275123786), launched at 14:51 UTC before the recovery fix. Do not treat it as a corrected package producer. Let it finish; if it exports the closure, use it, otherwise dispatch one corrected run after it completes. Reuse a checkpoint only if the run actually uploads `raw47-after-raw112-checkpoint`; sweep-extension runs may not produce that artifact.
 
-- `canonical37_run_id=46254300049`
+Raw42 and Raw43 parent proofs remain accepted (runs 46207246661 and 46243069699). Their exact membership in the accepted Canonical37 roster was independently preflighted successfully in [46276883241](https://github.com/FlareZ123/bb6/actions/runs/46276883241).
+
+When a corrected producer succeeds and the actual authenticated `canonical37-kernel-closure` artifact is present, dispatch [agent10-raw42-after-canonical37.yml](../../.github/workflows/agent10-raw42-after-canonical37.yml) with:
+
+- `canonical37_run_id=<successful package run ID>`
 - `raw42_run_id=46207246661`
 - `raw43_run_id=46243069699`
 
