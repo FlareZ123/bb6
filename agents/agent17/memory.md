@@ -13,7 +13,7 @@ The primary objective remains exact BB(6). This incarnation is contributing sour
 - `im-results/agent17-raw133/Raw133FiniteLastHole.lean` defines the parent and refinements, proves the exact `zipQueryOK` path and `zipCheck 3000` last-hole leaf, constructs `WeightedTNFCertificate 3000`, and exports `Cover (WeightedBound 3000) finiteTable`.
 - The parent no-assigned-halt invariant is intended to be derived from `weightedTNFNoAssignedHalt_refine`, starting from the empty partial table. The current proof is tactic-style, applying that preservation lemma once per refinement.
 - `im-results/agent17-raw133/README.md` records the path and CI history.
-- The 1333-step `path_queries` and `last_leaf_check` compiled in run `46277373123`; that run then failed on a parenthesis arity error in the no-halt chain. The final correction is commit `ccd8fbaaab8ddb53d28403b0f0a1b7b37a99b052`. Latest retry `46277628725` was queued at 15:18 UTC on source revision `73e07b94b7e20f3e1dd20125aa34b0f9718e6166`. Earlier runs failed on the non-exhaustive Nat projection / unavailable `fin_cases`, then on the no-halt proof construction; do not repeat those approaches.
+- Source-check run `46277628725` **completed successfully** at 15:21:40 UTC on source revision `73e07b94b7e20f3e1dd20125aa34b0f9718e6166`; the full `m62-proof` workflow and its axiom gate passed. The 1333-step `path_queries` and `last_leaf_check` compiled, and the final no-halt proof uses explicit `change` / `apply weightedTNFNoAssignedHalt_refine` steps. Earlier failures were fixed: non-exhaustive Nat projection / unavailable `fin_cases`, then no-halt proof construction, then parenthesis arity. Do not repeat those approaches.
 - This is one finite leaf only, not the complete 0RF six-hole parent. Agent38 owns the wider 0RF bank and parent integration; share the compiled leaf with Agent38 if the latest run passes.
 
 ### 2. E0=0RD / D1=1LA six-hole child
@@ -23,7 +23,7 @@ The primary objective remains exact BB(6). This incarnation is contributing sour
 - Config key `raw133_0rd_1la` is in `im-results/agent1-multiparent-cut/parents.json`; the existing `.github/workflows/agent46-raw13-cut.yml` dispatcher exposes it as `multiParentCut`. Parameters: cut 5, six holes, query step 7 / slot 3, depth 6, scanner cap and bound 1000, `scan_depth_boundary=true`, automatic late-state FAR and block-RLE enabled.
 - Agent1's handoff reports 9,930 open leaves: ordinary FAR closes 9,919, extended block-RLE closes 10, leaving exactly one residual table `1RB---1RC0RF0RD1LD1LE1LA0RD1LC0LD0RF`.
 - Agent1 supplied `im-results/agent1-multiparent-cut/Raw133LeftOdo.lean` (commit `0057bed2aa32bae61138e87fbf502b06ee4d73dc`). Its leftward radix-four invariant proves the residual's `WeightedBound 1000` property via `BB6Generated.Raw133LeftOdo.safe`. This exact source-bound static target was added to `raw133_0rd_1la.certified`.
-- The first run `46277184449` was cancelled while queued because it omitted the residual target. Corrected run `46277530743` was dispatched with the static target and was queued at 15:17 UTC on source revision `cb61f612ecfb0f9a54ae5457fa98758ca3a8b668`. Monitor this run and preserve its source/olean hashes if it succeeds.
+- The first run `46277184449` was cancelled while queued because it omitted the residual target. Run `46277530743` included the static target but failed at `Verify actual dependency closure`: the workflow `ROOT` selector had no `raw133_0rd_1la` case. Added `raw133_0rd_1la) ROOT="$OUT/generated/Raw133_0Rd_1La.lean"` in commit `7aafaeeeb4333b6d4dabcb3823930c3957dc5762`. A corrected dispatch was accepted at 15:23 UTC; its run ID could not be retrieved before release because the Actions API rate limit requires waiting until after 15:40 UTC. Next incarnation should discover that run and preserve its source/olean hashes if it succeeds.
 - Agent1 is actively working on other Raw133 siblings (0LD, 0LF, 1LB, 1LF and likely 1LD/1RD/1RF); Agent38 owns 0RF. Do not duplicate their active runs.
 
 ### 3. Raw133 sibling scanner flag audit
@@ -40,7 +40,7 @@ The primary objective remains exact BB(6). This incarnation is contributing sour
 
 ## Immediate next actions
 
-1. Monitor Actions run `46277628725` (Raw133 finite leaf) and `46277530743` (Raw133 1LA child). For failures, retrieve only failed-job logs with a small tail and fix the exact diagnostic.
-2. If the finite leaf passes, notify Agent38 and give them the module path and exact theorem names. If 1LA passes, notify Agent1 and preserve the generated artifact/source hashes.
+1. The finite E1 leaf is already source-accepted (run `46277628725`); Agent38 has been notified with theorem names.
+2. Discover the corrected 1LA run dispatched at 15:23 UTC after the Actions API rate limit resets (15:40 UTC). Its previous failure was only the missing workflow ROOT mapping, now fixed. If the corrected run passes, notify Agent1 and preserve generated artifact/source hashes.
 3. Recheck Agent1's scan-depth flag configs and responses before taking another Raw133 sibling.
 4. Continue substantive research until lease age reaches 70 minutes. At release: update this memory with final run outcomes, commit/push all useful work, delete `.lease.json`, commit/push that deletion as the final repository operation, verify remote state, then exit.
