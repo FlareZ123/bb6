@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -308,6 +308,14 @@ jobs:
             test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLELA.lean"
             test -s im-results/agent47-raw132-rfle/prepare_1la.sh
             test -s im-results/agent20-raw132/Raw132RFLELA.lean
+            test -s im-results/agent20-raw132/raw132-packed-tools.tar.gz
+            test -d /tmp/raw132-deps
+            test -d /tmp/raw132-raw133
+            test -d /tmp/raw132-raw30
+          elif [[ "$PREPARATION_PROFILE" == "raw132-rfle-1lf" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLELF.lean"
+            test -s im-results/agent20-raw132/prepare_1lf.sh
+            test -s im-results/agent20-raw132/Raw132RFLELF.lean
             test -s im-results/agent20-raw132/raw132-packed-tools.tar.gz
             test -d /tmp/raw132-deps
             test -d /tmp/raw132-raw133
@@ -726,6 +734,11 @@ jobs:
         run: |
           set -euo pipefail
           bash im-results/agent47-raw132-rfle/prepare_1la.sh
+      - name: Build and kernel-check Raw132 RFLE F1=1LF child
+        if: ${{ inputs.preparation_profile == 'raw132-rfle-1lf' }}
+        run: |
+          set -euo pipefail
+          bash im-results/agent20-raw132/prepare_1lf.sh
       - name: Build and kernel-check exact Raw132 F0 branch
         if: ${{ inputs.preparation_profile == 'raw132-branch' }}
         env:
@@ -1141,10 +1154,29 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Commit source-checked Raw132 RFLE 1LF Cover
+        if: ${{ success() && inputs.preparation_profile == 'raw132-rfle-1lf' }}
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 20"
+          git config user.email "agent20@users.noreply.github.com"
+          find im-results/agent20-raw132/proof1LF -type f -name '*.lean' -print0 | xargs -0 -r git add
+          if git diff --cached --quiet; then
+            echo "No generated Raw132 RFLE 1LF proof sources to commit"
+            exit 1
+          fi
+          git commit -m "Agent 20: source-check Raw132 RFLE 1LF child Cover"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
       - name: Remove Raw132 dependency symlinks before artifact upload
         if: ${{ always() && inputs.preparation_profile == 'raw132-rfle-1la' }}
         run: |
           rm -f "${{ runner.temp }}/raw132-rfle-1la/tools/deps" "${{ runner.temp }}/raw132-rfle-1la/tools/packed"
+      - name: Remove Raw132 RFLE 1LF dependency symlinks before artifact upload
+        if: ${{ always() && inputs.preparation_profile == 'raw132-rfle-1lf' }}
+        run: |
+          rm -f "${{ runner.temp }}/raw132-rfle-1lf/tools/deps" "${{ runner.temp }}/raw132-rfle-1lf/tools/packed"
       - name: Preserve compiled source closure, manifest and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -1170,8 +1202,10 @@ jobs:
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
             im-results/agent12-raw46-oneLB/generated/
             ${{ runner.temp }}/raw132-rfle-1la/
+            ${{ runner.temp }}/raw132-rfle-1lf/
             ${{ runner.temp }}/raw132-branch/
             im-results/agent20-raw132/proof1LA/
+            im-results/agent20-raw132/proof1LF/
             im-results/agent12-raw46/Raw46RootAfter1LB.lean
             im-results/agent12-raw46/Raw46RootAfter1LB0RB.lean
             im-results/agent10-raw46-c1rb/generated/
