@@ -2,6 +2,7 @@ import Raw30ZeroLBFiveAssembly
 import Raw30OneRERoot
 
 namespace BB6.Agent32Raw30ZeroLB
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6.Agent46CanonicalCut
 
 /-- Consume the source-accepted OneRE Cover as well as 1RD and 0RE.
     Only the four literal children 0LA, 1LA, 0LE and 1LE remain. -/
