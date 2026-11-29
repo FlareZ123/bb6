@@ -1,7 +1,7 @@
 """Direct all-completion first-hole audit. Discovery is untrusted; Lean checks
 every split, last-row reduction, simulation witness and abstract certificate."""
 from pathlib import Path
-import json, os, shutil, sys
+import json, os, shutil, sys, importlib.util, subprocess
 from replay_cylinder import HERE,BASE,BRANCH,call,HARD_D14V17,HARD_D14V18
 from pack_shards import Shard, pack_shards
 
@@ -258,6 +258,76 @@ def run_direct(args):
         for f in adir.iterdir():
             if f.suffix in {'.lean','.json'}:auto_files[f.name]=f.read_text()
         unresolved=[tuple(t) for t in manifest['missing']]
+
+    if unresolved and (d,v)==(18,12):
+        # AutoPump is an independent proof search over the remaining exact
+        # machines. Its code convention uses 24 for halt, whereas Box17 uses
+        # 0 for halt and 1..24 for transitions.
+        root=Path(__file__).resolve().parents[2]
+        apath=root/'im-results/agent48-raw139-f1-oneLA/autopump.py'
+        spec=importlib.util.spec_from_file_location('bb6_d18v12_autopump',apath)
+        autopump=importlib.util.module_from_spec(spec)
+        sys.modules[spec.name]=autopump
+        spec.loader.exec_module(autopump)
+        rows=[]
+        for t in list(unresolved):
+            auto_table=[24 if c==0 else c-1 for c in t]
+            result=autopump.find(auto_table,lim=5000)
+            if result is None:
+                continue
+            entry,family,solution=result
+            ops,_end=solution
+            groups=[];pending_steps=0;pump_cost=0;step_cost=0
+            def auto_word(xs):
+                return [x if isinstance(x,str) else '*'+x.p for x in xs]
+            for op in ops:
+                if op[0]=='step':
+                    pending_steps+=1;step_cost+=1;continue
+                if pending_steps:
+                    groups.append(pending_steps);pending_steps=0
+                side,_q,source_prefix,dest_prefix,pattern,output,k,source_tail,dest_tail=op[3]
+                if side=='L':
+                    lp,rp,left_tail,right_tail=source_prefix,dest_prefix,source_tail,dest_tail
+                else:
+                    lp,rp,left_tail,right_tail=dest_prefix,source_prefix,dest_tail,source_tail
+                groups.append([side,lp,rp,pattern,output,auto_word(left_tail),auto_word(right_tail),k])
+                pump_cost+=k
+            if pending_steps:groups.append(pending_steps)
+            slots=[]
+            for c in t:
+                if c==0:slots.append('---')
+                else:
+                    z=c-1;q=z//4;write=(z//2)%2;right=z%2
+                    slots.append(f'{write}{"R" if right else "L"}{chr(65+q)}')
+            table_string='_'.join(''.join(slots[i:i+2]) for i in range(0,12,2))
+            idx=len(rows);row=[idx,table_string.replace('_',''),entry,
+                [family[0],auto_word(family[1]),auto_word(family[2])],
+                pump_cost,step_cost,groups]
+            rows.append(row)
+            nm=f'autopump{idx}';known[t]=nm
+            known_specs[nm]=('Box33D18V12AutoPump',f'BB6.Agent13.Box33D18V12AutoPump.Leaf{idx}','')
+            late[t]=('known',nm)
+        if rows:
+            certs=out/'d18v12-autopump-certs.jsonl'
+            certs.parent.mkdir(parents=True,exist_ok=True)
+            certs.write_text(''.join(json.dumps(row,separators=(',',':'))+'\\n' for row in rows))
+            emitter=root/'im-results/agent19-raw40-cut/emit_autopump.py'
+            module=out/'Box33D18V12AutoPump.lean'
+            with module.open('w') as stream:
+                subprocess.run([sys.executable,str(emitter),str(certs),
+                    'BB6.Agent13.Box33D18V12AutoPump'],cwd=root,check=True,stdout=stream)
+            body=module.read_text()
+            for idx in range(len(rows)):
+                end=f'end Leaf{idx}'
+                alias=('def partialTable : PartialMachine := table\\n'
+                    'theorem compatible_never (m : Machine) (hm : compatible partialTable m) : NeverHalts m :=\\n'
+                    '  never m hm\\n'+end)
+                if body.count(end)!=1:raise RuntimeError(f'AutoPump emitter missing unique Leaf{idx} end')
+                body=body.replace(end,alias,1)
+            module.write_text(body)
+            auto_files[module.name]=body
+        unresolved=[tuple(t) for t in unresolved if t not in known]
+        print(f'AutoPump fallback: {len(rows)} closed / {len(unresolved)} unresolved',flush=True)
     if unresolved:
         out.mkdir(parents=True,exist_ok=True)
         for name,body in auto_files.items():(out/name).write_text(body)
