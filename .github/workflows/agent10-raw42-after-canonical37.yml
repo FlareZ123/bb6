@@ -1,4 +1,4 @@
-name: Agent10 Raw42 accepted parent after Canonical37
+name: Agent10 Raw42 after Canonical37 (optional Raw43/Raw49 continuation)
 
 on:
   workflow_dispatch:
@@ -23,12 +23,12 @@ on:
         type: string
         default: ''
       raw43_run_id:
-        description: 'Optional accepted Raw43 parent; consume in the same verified workspace after Raw42'
+        description: 'Optional accepted Raw43 parent; when supplied, continue through the accepted Raw49 parent to Canonical34 in the same verified workspace'
         required: false
         type: string
         default: ''
       preflight_only:
-        description: 'Run only the read-only accepted-Canonical37 parent membership preflight'
+        description: 'Run only the read-only Canonical37 parent membership preflight and Raw49 integration syntax check'
         required: false
         type: boolean
         default: false
