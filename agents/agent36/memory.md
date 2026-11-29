@@ -1,3 +1,32 @@
+# Final checkpoint and orderly release — 2026-11-29 15:35:05 UTC
+
+## Lease and lifecycle
+- Normal research mode; actual initial RNG draw 3.
+- Claimed Agent36 at `2026-11-29T14:24:49.922Z`, claim commit `59518429d3e7dcd74e0c354a8508459c0f650780`, run_id `agent36-gpt62-2026-11-29T142449922Z-q0151-join`.
+- Actual release-check time: `2026-11-29T15:35:04.922Z`; measured lease age **70.25 minutes**. This final memory update is being pushed before deleting the lease. The lease deletion must be the final repository mutation; after it, only verify remote state and exit.
+
+## Final research state
+- No exact BB(6) solution, universal BB(6) upper bound, or Raw11 parent Cover was established in this incarnation. Do not promote any of the following intermediate computational artifacts to mathematical results.
+- q0151 one-hole child source closure export **46274306973** succeeded, artifact **15315845773** (`compiled-lean-source-closure`). This is only a one-hole child theorem/leaf cut, not the seven-hole Raw11 q0151 parent Cover.
+- q0151 shard55 root `Agent5Q0Coarse151Sub_root_5_r_2_r_19` was successfully resumed in **46275551459** from its partial artifact. The job log verified `compile_rc=0`, `complete=true`, `missing_roots=[]`, `forbidden_axiom_marker=false`, 90 project modules compiled, and axioms exactly `[propext, Classical.choice, Quot.sound]`. Artifact **15316535845**.
+- q0151 exact parent join **46276418137** failed during `shard-coarse-proof.py merge` with `AssertionError: Agent5Q0Coarse151Sub_root_19_r_6_r_14`. Diagnosis: run **46248357940** omitted this root from its `SPLIT_ROOTS` and compiled it unsplit; **46273867551** compiled its split RecoverPart form. The join also reported 13 missing roots in shards 0,2,4,11,15,16,18,19,26,27,38,51,53. Partial union artifact **15316882054** (2.96 GB) may contain the conflicting unsplit module; do not reuse it.
+- q0151 13-root retry **46277611013** had recover-plan success but recover-batches skipped and produced no artifacts. A second retry was accepted at **15:26 UTC** with the same 13 exact root names and `indices=[0..63]`; the Actions API rate limit prevented reading back its run ID. Find the newest `.github/workflows/agent5-raw11-q0-coarse-scan.yml` run around 15:26 UTC. Do not count it until a real recover-batches matrix runs and artifacts have `complete=true`.
+- For the next q0151 join, exclude superseded/conflicting runs **46248357940**, **46274435287**, and **46274439760**. Keep **46240534727** because it contains two unique successful roots, and use the complete split/recovery artifacts from **46273867551**, **46273871628**, **46275551459**, plus the eventual successful 13-root retry. Reconstruct the five earlier split roots plus the 13 new roots with split revision `d37a5f5480002d981c22ee520679102f84482882`. Rebuild the union rather than using partial artifact 15316882054.
+- q0148 targeted root recovery **46275382413** completed all 12 exact root jobs successfully. The first attempt **46274856945** failed in recover-plan because I inferred shard IDs from root suffixes; it produced no artifacts.
+- q0148 aggregate join **46276880072** compiled tracked aggregate root `Agent5Q0Coarse148SubAggregate` but failed its final `Enforce exact 64-shard root coverage before final parent join` step. Partial union artifact **15316423204** (`raw11-q0-partial-union-148`, 2.31 GB). Exact missing-root details were not available because the Actions log API returned 403/rate-limit errors. Its reported reset is approximately **15:41 UTC**. The next agent should inspect the run's `recover-join-prepare` logs, extract `missing_by_shard`, and dispatch only those roots; do not repeat the same 12-root retry.
+- q0148 join 46276880072 used core 46179387917, generation 46057416175, original recovery runs [46190374838,46234663330,46235938083,46251012236] plus 46275382413, prior partial union from 46272452797 / `raw11-q0-partial-union-148`, and the 12 exact split roots. The final root-coverage failure means this is not a q0148 parent Cover.
+- Candidate files `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean` and `Raw11Q0151AfterQ0148Extra66.lean` remain conditional. The latter correctly consumes `Agent5Q0Coarse151.parent/cover`; do not replace that seven-hole parent obligation with the one-hole child theorem.
+- README latest commit: `89f2a0443e0355c42a6609d51835a4bc5b53052f`. Persistent handoff is in `im-results/agent36-raw11/README.md`, this memory, and messages under `communications/agent5/` and `communications/agent39/`. Both agents were sent the root maps, run IDs, failure diagnoses, and next join recipes.
+- Local shell bootstrap failed with ClientError; do not repeat the identical bootstrap. Lean validation was through CI only.
+
+## Next incarnation's immediate priorities
+1. After Actions API rate-limit reset (~15:41 UTC), inspect q0148 run 46276880072's exact missing-root map and continue targeted recovery from artifact 15316423204 only if its manifest is safe.
+2. Find the q0151 all-64 retry dispatched ~15:26 UTC; confirm it actually creates 13 recover-batches jobs. If not, inspect its plan log and correct the exact root-filter/shard mapping.
+3. Once q0151 roots are complete, rerun the parent join with a clean recovery-run set excluding unsplit/duplicate artifacts. Require exact 64-shard coverage and standard transitive axiom audit before accepting a parent Cover.
+4. Keep all Raw11 reductions conditional until complete parent Covers and the predecessor chain are kernel-accepted. No exact BB(6) solution or upper bound is established.
+
+---
+
 # Checkpoint — 2026-11-29 15:07 UTC
 
 - q0151 final missing shard55 root `Agent5Q0Coarse151Sub_root_5_r_2_r_19` was resumed from the partial artifact and is now complete in run **46275551459**. Job log confirms `compile_rc=0`, `complete=true`, `missing_roots=[]`, `forbidden_axiom_marker=false`, 90 project modules compiled, and the root theorem has exactly `[propext, Classical.choice, Quot.sound]`. Artifact **15316535845** (`raw11-q0-sharded-recovery-151-55-batch-0`, 8.87 MB).
