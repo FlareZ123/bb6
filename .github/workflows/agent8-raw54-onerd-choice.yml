@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rootCut]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rootCut]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -693,4 +693,89 @@ jobs:
             /tmp/zerolb-joined-generated
             /tmp/zerolb-join.log
           if-no-files-found: ignore
+          retention-days: 90
+
+  rb-ledger:
+    if: inputs.mode == 'rbLedger'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay the exact 272-key residual bank
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54/next
+          W=/tmp/rb-ledger
+          python im-results/agent13-coverage/unpack.py
+          python "$D/replay_one_rb.py" "$W" 2>&1 | tee /tmp/rb-replay.log
+          NS=BB6.Agent8Raw54.RBResidualClosed.coveredCodes
+          python tools/lean_compile_closure.py --source-root "$W/generated" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --label "Raw54 E1=1RB exact numeric residual coverage" --theorem "$NS" --provenance-input "$W/open.txt" --provenance-input "$D/one-rb-recipes.json" --provenance-input "$D/one-rb-far.tsv" "$W/generated/Raw54RBResidualClosed.lean" 2>&1 | tee "$W/check.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/check.log" "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerb-code-ledger
+          path: |
+            /tmp/rb-ledger/generated
+            /tmp/rb-ledger/compiled
+            /tmp/rb-ledger/open.txt
+            /tmp/rb-ledger/tree.json
+            /tmp/rb-ledger/bank.txt
+            /tmp/rb-ledger/check.log
+            /tmp/rb-replay.log
+          if-no-files-found: warn
+          retention-days: 90
+
+  rb-prefix:
+    if: inputs.mode == 'rbPrefix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        path: ${{ fromJSON(inputs.paths) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate exact census and check packed prefix
+        env:
+          CUT_PATH: ${{ matrix.path }}
+          MAX_NODES: ${{ inputs.max_nodes }}
+          GREEDY_DIM: ${{ inputs.greedy_dim }}
+        run: |
+          set -euo pipefail
+          D="$PWD/im-results/agent8-raw54"
+          W=/tmp/rb-prefix
+          G="$W/generated"
+          mkdir -p "$W" "$G"
+          python im-results/agent13-coverage/unpack.py
+          python -c 'import json,lzma,base64,sys,hashlib; r=json.load(open(sys.argv[1])); b=lzma.decompress(base64.b64decode(r["bank_xz_b64"])); assert hashlib.sha256(b).hexdigest()==r["bank_sha256"]; open(sys.argv[2],"wb").write(b)' "$D/next/one-rb-recipes.json" "$W/bank.txt"
+          g++ -O3 -std=c++17 "$D/oneRD_pruned_far.cpp" -o "$W/census"
+          (cd "$W"; ./census "1RB---_1RC---_0RD---_1LD0LE_---1RB_------" bank.txt --simulate-first)
+          echo '4ab3931335f7795a2f0f09f77905362d3fa05abca2aa99adcbe072d4304b2ae1  /tmp/rb-prefix/open.txt' | sha256sum -c -
+          python "$D/next/rb_prefix.py" "$W/tree.json" "$W/bank.txt" "$G" "$CUT_PATH" "$MAX_NODES" "$GREEDY_DIM"
+          MOD=$(python -c 'import sys; print("Raw54RBChoiceBranch"+"_".join(f"{int(x):02d}" for x in sys.argv[1].split(",")))' "$CUT_PATH")
+          if grep -q 'theorem coverWith ' "$G/$MOD.lean"; then THM=coverWith; else THM=cover; fi
+          NS=BB6.Agent8Raw54.RBChoiceBranches.$MOD.$THM
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --theorem "$NS" --provenance-input "$W/tree.json" --provenance-input "$W/bank.txt" "$G/$MOD.lean" 2>&1 | tee "$W/check.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/check.log" "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerb-choice-${{ matrix.path }}
+          path: |
+            /tmp/rb-prefix/generated
+            /tmp/rb-prefix/compiled
+            /tmp/rb-prefix/check.log
+          if-no-files-found: warn
           retention-days: 90
