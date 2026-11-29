@@ -1345,7 +1345,8 @@
         "table": "1RB1RE1RC0LC1LB0RD1LE---1RA1LF0RA0LF",
         "module": "Raw17D0OneLeCounter",
         "import_module": "Raw17D0OneLeCounter",
-        "safe": "BB6Generated.Raw17D0OneLeCounter.safe"
+        "safe": "BB6Generated.Raw17D0OneLeCounter.safe",
+        "kind": "static"
       }
     ],
     "auto_late_state_far": true,
