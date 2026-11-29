@@ -56,9 +56,18 @@ def main():
         str(cfg["depth"]),str(targets_file),str(cycles_file),str(prefix)],check=True)
     subprocess.run([sys.executable,str(HERE/"emit.py"),name,str(prefix)+".tsv",
         str(out/"generated")],check=True)
+    diagnostics_file = Path(str(prefix) + ".diagnostics.tsv")
+    reason_counts = {}
+    if diagnostics_file.exists():
+        for line in diagnostics_file.read_text().splitlines()[1:]:
+            if not line:
+                continue
+            reason = line.split("\t", 1)[0]
+            reason_counts[reason] = reason_counts.get(reason, 0) + 1
     (out/"run.json").write_text(json.dumps({
         "parent":name,"configuration":cfg,"targets_file":str(targets_file),
-        "cycles_file":str(cycles_file),"tsv":str(prefix)+".tsv","open":str(prefix)+".open"
+        "cycles_file":str(cycles_file),"tsv":str(prefix)+".tsv","open":str(prefix)+".open",
+        "diagnostics":str(diagnostics_file),"diagnostic_reason_counts":reason_counts
     },indent=2)+"\n")
 if __name__ == "__main__":
     main()
