@@ -66,6 +66,7 @@ on:
           - depth2-lb-counter
           - depth2-la1c
           - depth2-ra1lb
+          - depth2-re1rd
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -116,6 +117,15 @@ jobs:
             depth1-*)
               RAW45_TARGET="${{ inputs.target }}"
               source im-results/agent24-raw45/prepare_depth1.sh
+              ;;
+            depth2-re1rd)
+              GEN="im-results/agent24-raw45/generate_depth2_re.py"
+              OUT="im-results/agent24-raw45/generated"
+              python "$GEN" re1rd "$OUT"
+              TARGET="$OUT/Raw45D2AutoRE1RD.lean"
+              NS="BB6.Agent24Raw45D2AutoRE1RD"
+              AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "$NS.first_query" "$NS.second_query" "BB6.Agent24Raw45D2RE1RDCounter.never")
+              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0RE E1=1RD" --theorem "$NS.cover" --parent-table "1RB---_1RC0RE_0RD---_1LD1RB_---1RD_------" --weighted-bound 10000 --artifact-name "raw45-depth2-re1rd" --provenance-input "$GEN")
               ;;
             depth2-ra1lb)
               GEN="im-results/agent24-raw45/generate_depth2_ra.py"
