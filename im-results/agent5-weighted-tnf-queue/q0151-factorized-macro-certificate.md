@@ -15,6 +15,24 @@ The standalone Lean file [Q0151TransitionUse.lean](Q0151TransitionUse.lean) tran
 
 This is a proof-scope audit, not a new nonhalting theorem: it establishes that the existing finite macro traces cannot be reused unchanged after opening any second transition. A wider cylinder requires a changed macro library or invariant; it is not ruled out by this audit.
 
+The same module also proves the **distinct trace-branch incidence counts** without axioms:
+
+| Transition | Branches using it |
+|---|---:|
+| A0 | 7 |
+| A1 | 10 |
+| B0 | 9 |
+| B1 | 4 |
+| C0 | 17 |
+| C1 | 15 |
+| D0 | 9 |
+| D1 | 10 |
+| E0 | 7 |
+| E1 | 6 |
+| F1 | 6 |
+
+Here A–F are states 0–5 and the suffix is the scanned symbol. C0 is the most widely shared primitive (17 of 29 branches); F1 appears in the six e4/e2/e3 branches. These counts give a concrete dependency map for redesigning the macro library, rather than treating the 11-transition requirement as an undifferentiated fact.
+
 ## Exact computational fixed-point structure
 
 Starting with the B-mode blank-root control and restoring **any** globally saved segment on a macro pop (not necessarily the actual stack top), the deterministic Python witness generator `q151_macro_certificate.py` and a separately written JavaScript interpreter both found:
