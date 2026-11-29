@@ -234,8 +234,8 @@ jobs:
             target=BB6Coverage.Agent41F421.Compressed.blankNextSecondarySeed
             root=im-results/agent41-f421/F421NextSecondarySeed.lean
           elif [[ "${{ inputs.task }}" == "f421-primary-events-bridge-proof" ]]; then
-            target=BB6Coverage.Agent41F421.EpochWords.tIter_eventIter
-            root=im-results/agent41-f421/F421PrimaryEventsBridge.lean
+            target=BB6Coverage.Agent41F421.Compressed.blankNextSecondaryPaired
+            root=im-results/agent41-f421/F421PairedSource.lean
           fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
