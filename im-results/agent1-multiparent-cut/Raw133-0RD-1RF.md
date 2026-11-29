@@ -1,6 +1,6 @@
 # Raw133 E0=0RD/D1=1RF — full-depth candidate and macro invariant
 
-**Status:** exhaustive discovery route with a locally kernel-checked macro invariant. Original-source gate attempt 3 [46295554268](https://github.com/FlareZ123/bb6/actions/runs/46295554268) is in progress with a targeted two-worker compile profile after attempts 1 and 2 of [46286384750](https://github.com/FlareZ123/bb6/actions/runs/46286384750) ended in runner shutdown. No accepted child Cover or global decrement yet.
+**Status:** exhaustive discovery route with a locally kernel-checked macro invariant. Original-source gate attempt 3 [46295554268](https://github.com/FlareZ123/bb6/actions/runs/46295554268) failed at dependency-closure step 8 (18:44:46Z); its post-failure artifact step stalled and cancellation was requested. The failure log is not yet retrievable while the job remains active. No accepted child Cover or global decrement yet.
 
 Exact parent: `1RB---1RC---0RD---1LE1RF0RD---------`; first F0 query at step 6, TNF support 6, 6 holes. Physical mass 25^6 = 244,140,625. At horizon 1000 the independent full-depth side scanner left 14,822 cylinders, mass 1,728,350. Late-state closure and standard FAR classified 14,793, extended RLE 26, leaving three. Two exact residuals first query C1 at steps 1034 and 1087:
 - `1RB1LB1RC0LB0RD---1LE1RF0RD1LF1LE1RA`
@@ -38,3 +38,8 @@ The source gate was attempted twice against the same pinned source revision, and
 To avoid another identical attempt, workflow commit [d97217d](https://github.com/FlareZ123/bb6/commit/d97217d39f7def5c1d293adab429c8bcf628e2ea) gives only this large parent a two-worker source-closure profile; other multi-parent targets retain their existing worker counts. Attempt 3 is [run 46295554268](https://github.com/FlareZ123/bb6/actions/runs/46295554268), using the same pinned source revision and the updated main-branch workflow; check job 141448614343 was in progress at the last update.
 
 Do not call this a source-accepted child Cover until the attempt-3 artifact is available and its summary proves `frontier_count = 0` and `parent_cover_emitted = true`. Then verify the root axiom report and send the exact `parent_cover` receipt to Agent17 for the nine-child E0=0RD join. No Canonical37 decrement is claimed yet.
+
+
+### Attempt 3 outcome update (2026-11-29 19:04Z)
+
+The two-worker attempt `46295554268` reached `Verify actual dependency closure` but that step concluded `failure` at `18:44:46Z`. The job then remained in progress at step 20, `Preserve D3 raw13 frontier proof artifact`, for over 18 minutes, despite the run being titled `multiParentCut parent=raw133_0rd_1rf`. I requested cancellation at `19:02Z` (GitHub returned 202 Accepted), but the job still reported in progress at `19:04Z`. Both job-log and run-log endpoints returned HTTP 404 while the job was active. No artifact was listed. The actual step-8 compiler failure remains unknown; after the job terminates, inspect its failed-job log before changing any Lean source or launching another run. The workflow resource-profile change alone has not yielded source acceptance.
