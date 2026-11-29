@@ -92,9 +92,9 @@ def emit(tree_path,bank_path,path,out,limit=2500,greedy_dim=7):
         return mod,len(residual)
     mod,n=subcut(t,p,path)
     closed=mod+'Closed'; ns=f'{NS}.{closed}'
-    lines=[f'import {mod}\nimport Raw54ResidualLedger\nimport Raw54KeyJoin\n',COMMON,f'namespace {ns}\n',OPEN,'open BB6.Agent8Raw54.KeyJoin BB6.Agent8Raw54.ResidualLedger\n']
+    lines=[f'import {mod}\nimport Raw54ResidualLedger\nimport Raw54SortedSubset\n',COMMON,f'namespace {ns}\n',OPEN,'open BB6.Agent8Raw54.SortedSubset BB6.Agent8Raw54.ResidualLedger\n']
     if n:
-        lines+=[f'theorem subset : included {mod}.keys ResidualLedger.keys = true := by decide +kernel\n',f'theorem cover : Cover (WeightedBound 100000) {mod}.p :=\n  {mod}.coverWith (by decide) (checkedSubset subset ResidualLedger.covered)\n']
+        lines+=[f'theorem subset : includedSorted {mod}.keys ResidualLedger.keys = true := by decide +kernel\n',f'theorem cover : Cover (WeightedBound 100000) {mod}.p :=\n  {mod}.coverWith (by decide) (checkedSortedSubset subset ResidualLedger.covered)\n']
     else: lines+=[f'theorem cover : Cover (WeightedBound 100000) {mod}.p := liftCover (by decide) {mod}.cover\n']
     lines+=[f'#print axioms cover\nend {ns}\n']
     (out/(closed+'.lean')).write_text(''.join(lines))
