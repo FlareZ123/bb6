@@ -1,0 +1,159 @@
+import TertiaryHead
+namespace F421TertiaryHead
+
+def alignedFrom (i : Nat) : List Nat → Prop
+  | [] => True
+  | u::us => 2^(i-1) ∣ u ∧ alignedFrom (i+1) us
+
+theorem boostLength (xs : List Nat) (s : Nat) : (boost s xs).length=xs.length := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons x xs ih => simp [boost,ih]
+
+theorem alignedAppend (i : Nat) (xs ys : List Nat)
+    (hx : alignedFrom i xs) (hy : alignedFrom (i+xs.length) ys) :
+    alignedFrom i (xs++ys) := by
+  induction xs generalizing i with
+  | nil => simpa using hy
+  | cons x xs ih =>
+    rcases hx with ⟨h1,h2⟩
+    have hy' : alignedFrom (i+1+xs.length) ys := by
+      simpa [List.length_cons, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hy
+    exact ⟨h1, ih (i+1) h2 hy'⟩
+
+theorem alignedBoost (i s : Nat) (xs : List Nat) (hs : 2^(i-1) ∣ s) (h : alignedFrom i xs) :
+    alignedFrom i (boost s xs) := by
+  induction xs generalizing i s with
+  | nil => trivial
+  | cons x xs ih =>
+    rcases h with ⟨hx,ht⟩
+    have hs' : 2^i ∣ 2*s := by
+      by_cases hi : i=0
+      · simp [hi]
+      · have hpow : 2^i=2^(i-1)*2 := by
+          calc
+            2^i = 2^(i-1+1) := by congr 1; omega
+            _ = 2^(i-1)*2 := by rw [Nat.pow_succ]
+        rcases hs with ⟨k,hk⟩
+        refine ⟨k,?_⟩
+        rw [hpow]
+        calc
+          2*s = 2*(2^(i-1)*k) := by rw [hk]
+          _ = (2^(i-1)*2)*k := by ac_rfl
+    refine ⟨?_,ih (i+1) (2*s) hs' ht⟩
+    have hhead : 2^(i-1) ∣ x+s := Nat.dvd_add hx hs
+    simpa [boost] using hhead
+
+/-- A drain preserves dyadic alignment while the survivor index advances.
+    Its terminal accumulator has the same divisibility as the next position. -/
+theorem drainAligned (i j h : Nat) (us : List Nat)
+    (hji : j≤i) (hh : 2^(j-1) ∣ h) (ha : alignedFrom i us) :
+    alignedFrom j (drain h us).1 ∧
+      2^(j+(drain h us).1.length-1) ∣ (drain h us).2 := by
+  induction us generalizing i j h with
+  | nil =>
+    simp only [drain, List.length_nil, Nat.add_zero]
+    exact ⟨trivial,hh⟩
+  | cons u us ih =>
+    rcases ha with ⟨hu,ht⟩
+    have hpow : 2^(j-1) ∣ u :=
+      Nat.dvd_trans (Nat.pow_dvd_pow 2 (by omega : j-1≤i-1)) hu
+    by_cases hdel : u≤h
+    · have hsum : 2^(j-1) ∣ h+u := Nat.dvd_add hh hpow
+      have hi := ih (i+1) j (h+u) (by omega) hsum ht
+      simpa [drain,hdel] using hi
+    · have hsub : 2^(j-1) ∣ u-h := Nat.dvd_sub hpow hh
+      have hdouble : 2^j ∣ 2*h := by
+        by_cases hj : j=0
+        · simp [hj]
+        · have hj' : j=(j-1)+1 := by omega
+          rw [hj',Nat.pow_succ]
+          rcases hh with ⟨k,hk⟩
+          refine ⟨k,?_⟩
+          rw [hk]
+          ac_rfl
+      have hi := ih (i+1) (j+1) (2*h) (by omega) hdouble ht
+      rcases hi with ⟨hout,hterm⟩
+      have hlenEq : j+((drain (2*h) us).1.length+1) =
+          (j+1)+(drain (2*h) us).1.length := by omega
+      simp only [drain,ite_eq_right hdel,List.length_cons]
+      refine ⟨⟨hsub,hout⟩,?_⟩
+      rw [hlenEq]
+      exact hterm
+
+/-- Two drains, positional boost, and the terminal ghost all preserve alignment. -/
+theorem stepAligned (xs : List Nat) (h : alignedFrom 0 xs) :
+    alignedFrom 0 (step xs) := by
+  rcases hA : drain 2 xs with ⟨as,A⟩
+  rcases hB : drain 2 as with ⟨bs,B⟩
+  have hA' := drainAligned 0 0 2 xs (by omega) (by simp) h
+  have hAalign : alignedFrom 0 as := by simpa [hA] using hA'.1
+  have hAdiv : 2^(as.length-1) ∣ A := by simpa [hA] using hA'.2
+  have hB' := drainAligned 0 0 2 as (by omega) (by simp) hAalign
+  have hBalign : alignedFrom 0 bs := by simpa [hB] using hB'.1
+  have hBdiv : 2^(bs.length-1) ∣ B := by simpa [hB] using hB'.2
+  have hlen : bs.length≤as.length := by
+    have := drainLength as 2
+    simpa [hB] using this
+  have hAdiv' : 2^(bs.length-1) ∣ A :=
+    Nat.dvd_trans (Nat.pow_dvd_pow 2 (by omega)) hAdiv
+  have hpow : 2^(bs.length-1) ∣ 2^bs.length := Nat.pow_dvd_pow 2 (by omega)
+  have hghost : 2^(bs.length-1) ∣ 2^bs.length+A+B :=
+    Nat.dvd_add (Nat.dvd_add hpow hAdiv') hBdiv
+  have hboost : alignedFrom 0 (boost 1 bs) := alignedBoost 0 1 bs (by simp) hBalign
+  have htail : alignedFrom (0+(boost 1 bs).length) [2^bs.length+A+B] := by
+    rw [boostLength]
+    simpa [alignedFrom, Nat.zero_add] using hghost
+  simpa [step,hA,hB] using alignedAppend 0 (boost 1 bs) [2^bs.length+A+B] hboost htail
+
+/-- Repeated normalized tertiary head evolution. -/
+def iterateStep : Nat → List Nat → List Nat
+  | 0, us => us
+  | n+1, us => iterateStep n (step us)
+
+theorem iterateStepAligned (n : Nat) (us : List Nat) (h : alignedFrom 0 us) :
+    alignedFrom 0 (iterateStep n us) := by
+  induction n generalizing us with
+  | zero => simpa [iterateStep] using h
+  | succ n ih => exact ih (step us) (stepAligned us h)
+
+/-- The P-run obtained by crossing a normalized Q-run `8*u-1` at
+    positional scale `B=2^i`. -/
+def secondaryP (i u : Nat) : Nat := 8*u - 2^(i+1)
+
+theorem secondaryP_dvd (i u : Nat) (hu : 2^(i-1) ∣ u) :
+    2^(i+1) ∣ secondaryP i u := by
+  have h8 : 2^(i+1) ∣ 8*u := by
+    by_cases hi : i=0
+    · subst i
+      refine ⟨4*u,?_⟩
+      omega
+    · have heq : 8*2^(i-1)=2^(i+2) := by
+        calc
+          8*2^(i-1) = 2^3*2^(i-1) := rfl
+          _ = 2^(3+(i-1)) := by rw [←Nat.pow_add]
+          _ = 2^(i+2) := by congr 1; omega
+      have hm : 8*2^(i-1) ∣ 8*u := Nat.mul_dvd_mul_left 8 hu
+      have hp : 2^(i+1) ∣ 8*2^(i-1) := by
+        rw [heq]
+        exact Nat.pow_dvd_pow 2 (by omega)
+      exact Nat.dvd_trans hp hm
+  simpa [secondaryP] using Nat.dvd_sub h8 (Nat.dvd_refl (2^(i+1)))
+
+theorem secondaryP_pos_multiple (i u : Nat) (hu : 2^(i-1) ∣ u)
+    (hp : 0 < secondaryP i u) :
+    ∃ l : Nat, 0 < l ∧ secondaryP i u = l*(2^(i+1)) := by
+  rcases secondaryP_dvd i u hu with ⟨l,hl⟩
+  have hne : l≠0 := by
+    intro hz
+    rw [hz] at hl
+    simp at hl
+    omega
+  exact ⟨l,Nat.pos_of_ne_zero hne,by simpa [Nat.mul_comm] using hl⟩
+
+#print axioms stepAligned
+#print axioms iterateStepAligned
+#print axioms secondaryP_dvd
+#print axioms secondaryP_pos_multiple
+
+end F421TertiaryHead
