@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut, rootTenAssemble]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -28,6 +28,10 @@ on:
         description: 'Successful rbLedger run supplying the frozen 272-key residual Cover'
         required: false
         default: '46270381279'
+      child_runs:
+        description: 'JSON map with successful 0LB and 1RB child assembly run IDs'
+        required: false
+        default: '{}'
 jobs:
   branch:
     if: inputs.mode == 'branches'
@@ -840,5 +844,39 @@ jobs:
             /tmp/rb-root/check.log
             /tmp/rb-ledger/compiled/manifest.json
             /tmp/rb-ledger/generated/Raw54RBResidualClosed.lean
+          if-no-files-found: warn
+          retention-days: 90
+
+  root-ten-assemble:
+    if: inputs.mode == 'rootTenAssemble'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Consume the two certified child Covers and compile the ten-child root interface
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.child_runs }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent8-raw54/next/compose_root10.py /tmp/root-ten "$RUNS" 2>&1 | tee /tmp/root-ten-join.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/root-ten-join.log BB6.Agent8Raw54.root_eight_complete_of_ten_at
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-root-ten-closed
+          path: |
+            /tmp/root-ten/compiled
+            /tmp/root-ten/accepted-inputs.json
+            /tmp/root-ten-join.log
           if-no-files-found: warn
           retention-days: 90
