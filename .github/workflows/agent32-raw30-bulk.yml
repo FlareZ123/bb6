@@ -92,6 +92,7 @@ jobs:
           cp "$w/hard/Raw30Counter2608.lean" "$w/"
           cp "$d/compact_packed.py" "$w/"
           cp "$d/build_dag_shard.py" "$w/"
+          cp "$d/dag_partition.py" "$w/"
           cp "$d/merge_dag_shards.py" "$w/"
           cp "$d/Raw30ZeroLBJoin.lean" "$w/"
           if [[ '${{ inputs.compact }}' == true ]]; then (cd "$w"; python3 compact_packed.py); fi
