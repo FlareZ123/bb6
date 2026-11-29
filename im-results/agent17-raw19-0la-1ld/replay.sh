@@ -56,8 +56,10 @@ python compress.py more.cert more.min 9
 python compress.py hard.cert hard.min 2
 python emit.py proof 1500
 if [[ "$1" == assembly ]]; then
-  lean -j1 -o proof/A17LdHardLeaves.olean proof/A17LdHardLeaves.lean >hard.log
-  cat hard.log
+  : >hard.log
+  for f in proof/LdHard*.lean; do
+    lean -j1 -o "${f%.lean}.olean" "$f" >>hard.log
+  done
   test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' hard.log)" -eq 353
 fi
 python build_mixed.py proof "$1" --jobs "$2" --shards 8

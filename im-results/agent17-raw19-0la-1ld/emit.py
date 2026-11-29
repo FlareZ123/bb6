@@ -157,5 +157,9 @@ def main():
     late={a[0]:tuple(map(int,a[1:])) for a in map(str.split,Path('late.tsv').read_text().splitlines())}
     assert len(late)==2 and not (set(late)&set(certs))
     root=load_tree('tree.tsv',certs,late);generate(root,certs,out,budget)
-    hard_proofs(out/'A17LdHardLeaves.lean',list(read_cert('hard.min',2)),late)
+    hard=list(read_cert('hard.min',2))
+    for i in range(0,len(hard),16):
+        dst=out/f'LdHard{i//16:02}.lean'
+        hard_proofs(dst,hard[i:i+16],late if i==0 else {})
+        dst.write_text(dst.read_text().replace('A17LdHard',f'A17Ld{i//16:02}Hard'))
 if __name__=='__main__':main()
