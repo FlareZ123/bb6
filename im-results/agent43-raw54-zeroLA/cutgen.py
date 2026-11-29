@@ -1,6 +1,7 @@
 from pathlib import Path
 from dataclasses import dataclass
 import sys,json
+from generate_late import TABLES
 
 @dataclass
 class Node:
@@ -62,6 +63,12 @@ def main(prefix,selected,stem,limit):
     open_count+=1
     return '.unresolved'
    if n.typ==0:
+    if B==100000 and selected=='1RB':
+     for i,(t,_) in enumerate(TABLES,1):
+      if n.t==t:
+       imports.add(f'Raw54ZeroLAOneRBLate{i}')
+       ns3=f'BB6.Agent43Raw54OneRBLate.M{i}'
+       return f'.bounded {ns3}.p 100000 {ns3}.bound'
     if n.t=="1RB1RF1RC---0RD1RA1LD0LE0LE0LA1LE0RC":return ".closed (.last 503 (1,true))"
     if n.t=="1RB---1RC0RB0RD0RF1LD0LE0LC0LA1RA0RC":
      imports.add("Raw54ZeroLAZeroLCGrowth");return ".closed (.proven BB6.Agent43Raw54ZeroLCGrowth.p BB6.Agent43Raw54ZeroLCGrowth.never)"

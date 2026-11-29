@@ -25,4 +25,5 @@ Path(prefix+'period.open').write_text(''.join(l for l in open(prefix+'mut.open')
 PY
 RAW54_COMPRESS=1 python3 periodic.py "${prefix}period.open" "$stem"
 python3 extra_periodic.py "$stem"
+if [[ "$move" == 1RB && "$B" == 100000 ]]; then python3 generate_late.py .; fi
 python3 cutgen.py "$prefix" "$move" "$stem" 180 "$B"
