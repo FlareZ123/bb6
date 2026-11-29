@@ -135,22 +135,15 @@ end {NS}
     return root
 
 def hard_proofs(out):
-    """Standalone five hard leaf certificates, independent of the cut."""
+    """Standalone twenty-two hardest 0RD leaves and two sibling counter leaves."""
     out=Path(out)
-    header='import MixedListCut\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nopen BB6Coverage BB6.Agent13BlankDelay BB6.Agent1MixedListCut BB6.Agent3PackedCycle BB6.Agent31ThreeHole BB6.Agent1NGram BB6.Agent32FastBiDFA\n'
-    hard={}
-    for line in Path('recipes.tsv').read_text().splitlines():
-        t,l,r=line.split()
-        if l.startswith(('C','W')):hard[t]=l
-    assert len(hard)==5
+    header='import MixedListCut\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nopen BB6Coverage BB6.Agent31ThreeHole BB6.Agent32FastBiDFA\n'
     with out.open('w') as f:
         f.write(header)
-        i=0
-        for t,(c,n) in read_cert('hard.cert',2):
-            if t not in hard:continue
+        data=list(read_cert('hard.cert',2))+list(read_cert('siblings.cert',2))
+        assert len(data)==24
+        for i,(t,(c,n)) in enumerate(data):
             f.write(f'\nnamespace Hard{i}\ndef codes : List Nat := {codes(t)}\ndef cert : BB6.Agent32FastBiDFA.Cert := {c.removeprefix(".automata ")}\ntheorem checked : BB6.Agent32FastBiDFA.check (FAR.fromCodes codes) cert = true := by decide\ntheorem never (m : Machine) (hm : compatible (FAR.fromCodes codes) m) : NeverHalts m := BB6.Agent32FastBiDFA.never _ cert checked m hm\n#print axioms never\nend Hard{i}\n')
-            i+=1
-        assert i==5
 
 def main():
     out=Path(sys.argv[1]);budget=int(sys.argv[2]) if len(sys.argv)>2 else 1500
