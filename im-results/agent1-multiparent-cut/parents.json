@@ -2699,5 +2699,37 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw17_0lc_1ld_0rd": {
+    "closed_cut_chunk_nodes": 500,
+    "closed_cut_group_nodes": 1500,
+    "table": "1RB---1RC0LC1LB1LD0RD---------------",
+    "cut": 4,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 7,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [],
+    "auto_late_state_far": true,
+    "native_late_state": true,
+    "extra_far_block_rle": true
+  },
+  "raw17_0lc_1ld_1rd": {
+    "closed_cut_chunk_nodes": 500,
+    "closed_cut_group_nodes": 1500,
+    "table": "1RB---1RC0LC1LB1LD1RD---------------",
+    "cut": 4,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 7,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [],
+    "auto_late_state_far": true,
+    "native_late_state": true,
+    "extra_far_block_rle": true
   }
 }
