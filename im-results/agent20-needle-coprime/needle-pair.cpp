@@ -13,9 +13,19 @@
 using namespace needle_modular;
 // Three candidate shifts are sufficient for the per-term size filter: on
 // every interval between exponent wraps the actual width constraints increase.
+// A small rotated sum is nonzero only when its three 2-adic adjusted
+// exponent residues are pairwise distinct. In particular, the even root
+// coefficient C-N contributes v2(C-N); ignoring that shift falsely rejects
+// the r=13 candidate m=7,496,964.
 static bool rotation_reject(U m,U a,U E,U N,bool four){
   const long C=four?15-70*long(m):5-2*long(m);
-  const U c=four?32:1, HC=bitsu(3*U(std::abs(C))), HD=bitsu(U(std::abs(C-long(c*N))));
+  const U c=four?32:1;
+  const long delta=C-long(c*N);
+  if(delta==0||C==0)return false;
+  const U v1=__builtin_ctzl(c),v2=__builtin_ctzl(U(std::abs(delta))),v3=__builtin_ctzl(U(3*std::abs(C)));
+  const U r1=(E+v1)%m,r2=(a+v2)%m,r3=v3%m;
+  if(r1==r2||r1==r3||r2==r3)return false;
+  const U HC=bitsu(3*U(std::abs(C))),HD=bitsu(U(std::abs(delta)));
   if(a/m<HC)return false;
   auto good=[&](U h,U e,U H){U q=(e+h)/m,s=(e+h)%m;return s+H+8*((q+4)/5)+2<m;};
   for(U h:{U(0),(m-E%m)%m,(m-a%m)%m})
@@ -28,6 +38,7 @@ int main(int argc,char**argv){
   U N=1;for(U i=0;i<r;i++)N*=9;U a=(N+5)/2,M=2*r*a,E=M+a;
   Z L=(Z(13)*(r+1)*a-1)/4,sq;mpz_sqrt(sq.get_mpz_t(),L.get_mpz_t());U cut=sq.get_ui();
   assert(lo>=1&&lo<=hi&&hi<=cut);
+  if(r==13&&lo<=7496964&&7496964<=hi)assert(!rotation_reject(7496964,a,E,N,false));
   auto begin=std::chrono::steady_clock::now();auto elapsed=[&](){return std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();};
   std::vector<uint32_t> spf(limit+1);std::vector<U> primes;
   for(U p=2;p<=limit;p++)if(!spf[p]){spf[p]=p;primes.push_back(p);if(p<=limit/p)for(U k=p*p;k<=limit;k+=p)if(!spf[k])spf[k]=p;}
