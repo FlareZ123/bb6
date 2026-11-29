@@ -3,8 +3,8 @@
 import argparse
 from pathlib import Path
 
-WIDTH = 1024
-HEAD = 256
+WIDTH = 4096
+HEAD = 1024
 STATE = 0
 STEPS = 251_499_091
 
