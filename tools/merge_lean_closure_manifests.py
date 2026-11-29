@@ -3,7 +3,9 @@
 
 Each input artifact directory must contain manifest.json and compiled/. Duplicate
 modules are accepted only when their source, imports, olean, closure, and module
-identity hashes agree exactly. The output is suitable for --precompiled-manifest
+identity hashes agree exactly. Shared provenance paths with different hashes are
+preserved as explicit variants, since independently pinned runs may legitimately
+use different search/config snapshots. The output is suitable for --precompiled-manifest
 and --precompiled-dir in tools/lean_compile_closure.py.
 """
 from __future__ import annotations
@@ -53,7 +55,7 @@ def main() -> None:
     base = None
     modules: dict[str, dict] = {}
     roots: dict[tuple[str, str], dict] = {}
-    inputs: dict[str, str] = {}
+    provenance: dict[str, dict[str, set[str]]] = {}
     revisions: set[str] = set()
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
@@ -73,7 +75,10 @@ def main() -> None:
         revision = data.get("proof_source_revision")
         if revision:
             revisions.add(revision)
-        revisions.update(x for x in data.get("source_revisions", []) if x)
+        manifest_revisions = {x for x in data.get("source_revisions", []) if x}
+        if revision:
+            manifest_revisions.add(revision)
+        revisions.update(manifest_revisions)
 
         compiled = manifest_path.parent / "compiled"
         if not compiled.is_dir():
@@ -124,10 +129,7 @@ def main() -> None:
         for item in data.get("provenance_inputs", []):
             path = item.get("path", "")
             digest = item.get("sha256", "")
-            previous = inputs.get(path)
-            if previous is not None and previous != digest:
-                raise SystemExit(f"provenance input hash mismatch for {path}")
-            inputs[path] = digest
+            provenance.setdefault(path, {}).setdefault(digest, set()).update(manifest_revisions)
 
     assert base is not None
     names = set(modules)
@@ -144,7 +146,20 @@ def main() -> None:
     merged["module_count"] = len(modules)
     merged["roots"] = [roots[key] for key in sorted(roots)]
     merged["provenance_inputs"] = [
-        {"path": path, "sha256": inputs[path]} for path in sorted(inputs)
+        {"path": path, "sha256": next(iter(versions))}
+        for path, versions in sorted(provenance.items())
+        if len(versions) == 1
+    ]
+    merged["provenance_variants"] = [
+        {
+            "path": path,
+            "variants": [
+                {"sha256": digest, "source_revisions": sorted(source_revisions)}
+                for digest, source_revisions in sorted(versions.items())
+            ],
+        }
+        for path, versions in sorted(provenance.items())
+        if len(versions) > 1
     ]
     merged["precompiled_core"] = None
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
