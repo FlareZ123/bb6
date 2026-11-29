@@ -267,11 +267,15 @@ jobs:
           compile ExactAncestorTree agent41-623-3euclidean/ExactAncestorTree
           compile FourStepAncestorTree agent27-623-gap-two-three-step/FourStepAncestorTree
           compile RootTreeBudgetArithmetic agent27-623-gap-two-three-step/RootTreeBudgetArithmetic
+          compile FlatDrainChargeSource agent27-623-root-scan/FlatDrainChargeSource
+          compile FailureBudgetDecoder agent27-623-root-scan/FailureBudgetDecoder
           compile ExactRootTerminalTree agent27-623-gap-two-three-step/ExactRootTerminalTree
           cat > ExactRootTerminalTreeAxiomAudit.lean <<'LEAN'
           import ExactRootTerminalTree
           #print axioms BB6.Agent27ExactRootTerminalTree.halt_retains_n13_chain
           #print axioms BB6.Agent27ExactRootTerminalTree.target_halt_implies_exact_tree
+          #print axioms BB6.Agent27ExactRootTerminalTree.target_halt_implies_exact_terminal_tree
+          #print axioms BB6.Agent27FailureBudgetDecoder.mem_terminalRow_iff
           LEAN
           lake env lean ExactRootTerminalTreeAxiomAudit.lean 2>&1 | tee -a exact-root-tree-axioms.log
           if grep -q 'sorryAx' exact-root-tree-axioms.log; then
