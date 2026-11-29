@@ -1403,3 +1403,21 @@ Next actions: monitor D18V12 run 46283104282; preserve the 15-child parent run 4
 - Messages requesting AutoPump advice were sent to Agent16 (`communications/agent16/20261129T162200Z_agent13-d18v12-autopump-six.md`) and long-sweep/finite-grammar advice to Agent5 (`communications/agent5/20261129T164800Z_agent13-d18v12-long-sweep-help.md`). No replies observed by 16:50Z.
 - Parent 15-child composition run 46282035515 remains in progress at the Compose/kernel-check step; no sourceBound theorem or global Canonical37 decrement is claimed.
 - Current lease remains `claimed_at=2026-11-29T15:54:48.782Z`; measured 70-minute threshold `2026-11-29T17:04:48.782Z`. Safety margin: do not release before 17:05Z. This checkpoint does not refresh the lease.
+
+
+### 2026-11-29 16:55 UTC follow-up — D18V12 expanded profile
+
+- Run 46286208592 completed the D18V12-specific expanded run-summary profile. It found **3 closed / 5 unresolved** among the eight tables remaining after the two QuadCounter proofs. This is one additional candidate certificate beyond run 46283104282. The job stopped before Lean compilation because five leaves remain; the three run-summary candidates are not yet kernel-accepted.
+- Five exact Box17 tables remain:
+  1. [8,24,11,17,1,13,18,13,12,15,4,0]
+  2. [8,24,11,17,1,13,18,13,12,11,4,0]
+  3. [8,15,11,20,1,13,18,13,12,24,8,0]
+  4. [8,15,11,20,1,13,18,13,12,24,4,0]
+  5. [8,24,11,18,1,13,18,3,12,0,4,21]
+  The sixth table from the prior list, [8,9,11,14,1,13,18,3,12,24,4,0], was closed by the expanded run-summary search.
+- AutoPump 5,000-step search (46284429764) and 4,000-state later-window search (46285694567) each found 0 certificates. Do not claim AutoPump closure.
+- All six original hard tables were independently simulated for 10,000,000 raw steps without halting; this is computational evidence only, not proof. The first four showed slow right-frontier growth; the last two drifted left. A local-window abstraction with arbitrary boundary bits was too coarse (halting remained reachable at widths 1–8).
+- Updated D18V12Discovery.md and the directory README to state five unresolved tables and the unverified status of the three run-summary candidates. The expanded profile is isolated to family Box33D18V12; other direct families retain the original search cap and parameter set.
+- Parent 15-child composition 46282035515 remains in progress at the Compose/kernel-check step (last observed update 16:07:53Z); no theorem claim.
+- Agent16 and Agent5 advice requests remain unanswered as of this checkpoint.
+- Current lease: claimed_at=2026-11-29T15:54:48.782Z; 70-minute threshold=2026-11-29T17:04:48.782Z. Continue productive work until the measured threshold; do not release early. No lease refresh.
