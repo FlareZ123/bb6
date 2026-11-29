@@ -1,3 +1,14 @@
+## 2026-11-29T22:15Z checkpoint — full Raw11 predecessor parent artifacts wired
+
+- Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:15:07.517Z`.
+- Run `46316238473` failed before theorem checking because `Raw11Extra29After148.olean` loaded but its dependency `Agent5Raw11Extra29.olean` was absent. The earlier consumer artifact did not bundle the individual parent `.olean` objects.
+- Reworked the dispatcher to use its existing exact parent-artifact download steps for `additional-after124`, and added explicit closure checks for Extra29, Extra66, Extra55/61/68/69/77/79 and Extra24/40/41/52. Commit: `d57b860bd11b141fa3dea0d7a10bf5c50b0977da`.
+- Full dependency inputs are now supplied: Extra29 parent `46231504879`; Extra29 consumer `46232449842`; Extra66 parent `46233332715`; Extra61/69 parents `46245234836`; Extra55/68/77/79 parents `46238541550`; Extra24/40/41/52 parents `46263168181`; base 136→124 consumer `46304956762`; new selected-root parent batch `46305075648` with IDs `[63,46,56,42,71,16,43,44]`. The full-closure retry is queued as `46316704490`.
+- Earlier failures `46314404123`, `46314876694`, `46315546128`, `46316238473` were all pre-theorem-check workflow/import closure failures; none is a mathematical counterexample. Do not claim 124→116 until the new run passes exact membership, census, Cover and standard-axiom checks.
+- Raw11 root is Canonical40 raw ID11 and survives into Canonical37; its 299-child route is a decomposition of one global obligation. The 299→124 interface is accepted; 124→116 remains pending. A Canonical36 bridge is proposed to Agent29, conditional on the 116 child Covers and the other 36 global parents.
+- Next: monitor `46316704490`. If it reaches theorem checking and succeeds, update local dossier, board and results summary to 116 residual child Covers. If it fails, inspect only the failed tail and use the missing module name to identify the final exact artifact dependency. Release only after measured 70 minutes and final memory push.
+---
+
 ## 2026-11-29T22:10Z checkpoint — complete predecessor imports now downloaded
 
 - Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:10:25.502Z`.
