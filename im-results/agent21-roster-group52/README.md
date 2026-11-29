@@ -57,6 +57,12 @@ Member 0 (F301) remains unresolved. Its previous billion-transition simulation a
 
 - [F301TripleFeeder.lean](F301TripleFeeder.lean), source-accepted in [CI 46315914491](https://github.com/FlareZ123/bb6/actions/runs/46315914491) at `e3f1f16f5d7f3478c85cff47a811aef02f30d9aa`, gives an exact earlier event: from any even phase with a triple-free tail, the next tail remains triple-free unless the current full right prefix is `01^k 00 11` (`k≥1`). Every such feeder forces a triple in the next even tail; if `k≥2` the following even step halts. Consequently the authentic blank halt implies finite reachability of a feeder, and a proof of `¬ FeederHit [] []` supplies all four weighted bounds at every B via `group52_weighted_of_no_feeder_triple301`. The proof is unbounded and source-checked; it is not a finite simulation or a claim that the feeder is absent.
 
+- [F301Carry.lean](F301Carry.lean), source-accepted in [CI 46317529159](https://github.com/FlareZ123/bb6/actions/runs/46317529159) at `6f89b92aad7d41cc7251a60fc3c9e8a14575952b`, formalizes arbitrary-length binary carry transport. In near-to-far word notation, let (C=(0111)^c), (X=01), (F=(1001)^c), and write an even phase as ((l,t)) with full right stack (01t). The exact transitions are
+  - ((C00l,00u) \to (l,X^{2c+2}u)) in (16c+8) primitive steps;
+  - ((C00l,00u) \to (F101l,1u)) in (22c+13) steps;
+  - ((C01,00u) \to (F101,101u)) in (22c+15) steps (overflow).
+  Both suffixes are arbitrary: the source-certified carry/crossing does not assume any right-data invariant. These are local unbounded transitions, not yet an inductive origin-return theorem. Simulations suggest a full binary odometer with digit words 1100/1101 and short low-bit words 00/01, but the independent right excursion and return restoration still need proofs.
+
 The remaining mathematical obligation is to exclude the earlier feeder on the actual two-stack orbit, or exhibit a halting feeder/terminal trajectory. A right-only phase abstraction still has spurious paths to the feeder; neither arbitrary left-stack choices nor finite-window overapproximations establish a decision. No machine verdict or global roster decrement is claimed.
 
 ## Reproduction
@@ -70,4 +76,4 @@ Use the existing manual source-closure workflow; no new workflow is introduced:
 - minimum printed theorem profiles: 18
 - toolchain: Lean 4.36.0-rc2
 
-For F301Section.lean, F301Phase.lean and F301TripleFeeder.lean use the same workflow and preparation profile, with theorem suffix `_f301` (eight targets), `_phase301` (seven targets) or `_triple301` (eight targets). The last source gate succeeded. The local Lean executable was reconstructed from the provided archive; local tests used copied source semantics because direct GitHub cloning was unavailable.
+For F301Section.lean, F301Phase.lean and F301TripleFeeder.lean use the same workflow and preparation profile, with theorem suffix `_f301` (eight targets), `_phase301` (seven targets) or `_triple301` (eight targets). The last source gate succeeded. For F301Carry.lean use the suffix `_carry301` (three targets); the source gate succeeded. The local Lean executable was reconstructed from the provided archive; local tests used copied source semantics because direct GitHub cloning was unavailable.
