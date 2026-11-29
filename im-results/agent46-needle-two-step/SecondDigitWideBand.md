@@ -4,7 +4,7 @@
 
 ## Theorem
 
-Let \(r=50\) or \(r\ge160\), \(n=3^{2r-1}\), \(d=1+\lfloor\log_2 n\rfloor\), \(a=(3n+5)/2\), \(A=2^a\), and \(P_r(A)=\sum_{i=0}^{2r-1}(-3)^iA^{2r-1-i}\). Let \(55y=8AP_r(A)+25\). If
+Let \(r\ge50\), \(n=3^{2r-1}\), \(d=1+\lfloor\log_2 n\rfloor\), \(a=(3n+5)/2\), \(A=2^a\), and \(P_r(A)=\sum_{i=0}^{2r-1}(-3)^iA^{2r-1-i}\). Let \(55y=8AP_r(A)+25\). If
 \[
 (2r-1)s\ge a,\qquad (2r-3)s\le2a-2d-16,
 \]
@@ -57,7 +57,7 @@ The right side has magnitude \(<3u/8\). The left side has magnitude \(<u/8\): \(
 
 ### Coefficient contradiction
 
-Because \(C=165n+5(22s-10)\), coprimality with 5 gives \(n/3\mid22s-10\). If \(r\ge160\), then \(0<22s-10<3n\cdot22/317<n/3\), impossible. If \(r=50\), then \(0<22s-10<3n\cdot22/97<n\). Its only possible positive multiples of \(n/3\) are \(n/3\) and \(2n/3\). But \(n/3=3^{98}\equiv5\pmod{22}\) (since \(3^5\equiv1\)); those two multiples have residues 5 and 10, while \(22s-10\equiv12\). Contradiction.
+Because \(C=165n+5(22s-10)\), coprimality with 5 gives \(n/3\mid22s-10\). For every \(r\ge50\), \(97s<3n=9p\) with \(p=3^{2r-2}\), hence \(0<22s-10<3p\). Since \(p\mid22s-10\), the quotient is 1 or 2. But \(3^k\pmod{22}\) cycles through \(1,3,9,5,15\), so neither \(p\) nor \(2p\) is congruent to 12 modulo 22, whereas \(22s-10\equiv12\). Contradiction.
 
 ## Scope
 
