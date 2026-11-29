@@ -38,6 +38,15 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
 
+      - name: Checkout artifact identity auditor
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: audit-tools
+          sparse-checkout: |
+            tools/verify_lean_artifact_union.py
+          sparse-checkout-cone-mode: false
+
       - name: Download accepted Raw11 150 object
         uses: actions/download-artifact@v4
         with:
@@ -54,7 +63,7 @@ jobs:
           repository: FlareZ123/bb6
           run-id: 46105742866
           pattern: agent44-raw11-extra28-confirmed-*
-          merge-multiple: true
+          merge-multiple: false
           path: /tmp/extra28-eight
 
       - name: Download accepted Extra28 child proof objects (four)
@@ -64,7 +73,7 @@ jobs:
           repository: FlareZ123/bb6
           run-id: 46105738773
           pattern: agent44-raw11-extra28-child-*
-          merge-multiple: true
+          merge-multiple: false
           path: /tmp/extra28-four
 
       - name: Download accepted Raw11 151 object
@@ -292,6 +301,14 @@ jobs:
           test -n "$(find /tmp/q151parent -name Agent5Q0Coarse151.olean -print -quit)"
           test -n "$(find /tmp/q151core -name Q0151FullCover.olean -print -quit)"
           test -n "$(find /tmp/q151parts -name '*.olean' -print -quit)"
+
+      - name: Verify Lean artifact identity union
+        run: |
+          set -euo pipefail
+          python3 audit-tools/tools/verify_lean_artifact_union.py \\
+            /tmp/deps /tmp/root53accepted /tmp/q0152accepted /tmp/q0151accepted /tmp/q0150accepted \\
+            /tmp/extra28-eight /tmp/extra28-four /tmp/q151core /tmp/q151parts /tmp/q151parent \\
+            /tmp/extra132140 /tmp/extra132 /tmp/extra140
 
       - name: Kernel-check exact Raw11 150-to-149 successor
         run: |
