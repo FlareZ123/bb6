@@ -96,6 +96,12 @@ def D(n):
     left = "1" + "0" + "1"*5 + "0" + "1110"*n + "1"*4
     return (3, left, gap_word(E(n)))
 
+def C(n):
+    # Common B0 carry-output boundary, for n >= 1.
+    left = "0" + "1"*4 + "0111"*(n-1) + "1"
+    right = gap_word((4,) + add_first(E(n+1), 4))
+    return (1, left, right)
+
 def verify(limit=50):
     parsed = {name: parse(table) for name, table in TABLES.items()}
     for name, p in parsed.items():
@@ -108,9 +114,10 @@ def verify(limit=50):
                 pi = 16*n + 45 + RB(n)
                 qi = 16*n + 50
             prefix = 4*n + 17 if name == "A" else 6*n + 19
-            carry = 10*n + 26 + (RA(n) if name == "A" else RB(n))
+            carry = 26 + (RA(n) if name == "A" else RB(n))
             assert run(p, P(n), prefix) == D(n), (name, n, "P->D")
-            assert run(p, D(n), carry) == I(n), (name, n, "D->I")
+            assert run(p, D(n), carry) == C(n), (name, n, "D->C")
+            assert run(p, C(n), 10*n) == I(n), (name, n, "C->I")
             assert run(p, I(n), 7) == Q(n), (name, n, "I->Q")
             qj = 14*n + 41 if name == "A" else 16*n + 43
             assert run(p, Q(n), qj) == J(n), (name, n, "Q->J")
