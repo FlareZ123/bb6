@@ -24,3 +24,17 @@ For four exceptional 0RE machines, a blank-root finite prefix (31 moves) reaches
 - 1LC and 1RD: `generate_siblings.py`, `siblings.json`, `Raw55LCCounter.lean`. Manual target `weighted-tnf-raw55-siblings`, [run 46189223899](https://github.com/FlareZ123/bb6/actions/runs/46189223899), pinned commit 45a49a1eb08a13951c476c49b4a92b27b21aba35.
 
 Do not remove a global roster entry on these candidate results: source acceptance and remaining sibling coverage are mandatory.
+
+
+## Original-source acceptance and accepted-subset refinement
+
+The earlier candidate-only status above has since been partially superseded by successful original-source gates:
+
+- E1=0RE passed in [run 46188727780](https://github.com/FlareZ123/bb6/actions/runs/46188727780).
+- E1=1LC passed in the LC job of [run 46189223899](https://github.com/FlareZ123/bb6/actions/runs/46189223899).
+- E1=1RD passed independently in [run 46206898206](https://github.com/FlareZ123/bb6/actions/runs/46206898206).
+- E1=0RA passed in [run 46255517359](https://github.com/FlareZ123/bb6/actions/runs/46255517359).
+
+The combined candidate in [Raw55AcceptedSubset.md](Raw55AcceptedSubset.md) uses only these four accepted branches and leaves 241 five-hole residual Covers. Its combined Lean source gate is run [46283630999](https://github.com/FlareZ123/bb6/actions/runs/46283630999) (pending at the time of this update). This is an intermediate conditional refinement, not a complete Raw55 Cover or a global maximality proof.
+
+Do not count E1=0RB: its source audit [run 46272341244](https://github.com/FlareZ123/bb6/actions/runs/46272341244) ended with runner shutdown before the final theorem audit. Likewise, the 225-residual six-sibling candidate in `Raw55SiblingProgress.lean` uses additional 0RD/LB/RF branches and remains a separate unaccepted candidate.
