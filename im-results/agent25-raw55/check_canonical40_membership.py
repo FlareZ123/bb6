@@ -14,6 +14,12 @@ import consume_after_canonical40 as ca
 c = ca.c
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 MEMBERSHIP = ["BB6.Agent25Raw55Canonical40Membership.parent_present"]
+REFINEMENT = [
+    "BB6.Agent25Raw55Canonical40Refinement.raw55_parent_count",
+    "BB6.Agent25Raw55Canonical40Refinement.canonical40Refined_count",
+    "BB6.Agent25Raw55Canonical40Refinement.raw55_local_sound_6766859",
+    "BB6.Agent25Raw55Canonical40Refinement.canonical40Refined_sound",
+]
 
 
 def main():
@@ -42,6 +48,12 @@ def main():
     assert all(set(ax) <= ALLOWED for ax in profiles.values())
     shutil.copy2(root, evidence / root.name)
 
+    root2, profiles2 = c.u.compile_one(
+        HERE / "Raw55Canonical40Refinement.lean", linked, evidence, REFINEMENT)
+    assert set(profiles2) == set(REFINEMENT), profiles2
+    assert all(set(ax) <= ALLOWED for ax in profiles2.values())
+    shutil.copy2(root2, evidence / root2.name)
+
     receipt = {
         "claim": "source-accepted literal Raw55 unique membership in Canonical40",
         "source_revision": subprocess.check_output(
@@ -51,10 +63,14 @@ def main():
         "axioms": profiles,
         "root": root.name,
         "root_sha256": c.a68.sha(root),
+        "refinement_theorems": REFINEMENT,
+        "refinement_axioms": profiles2,
+        "refinement_root": root2.name,
+        "refinement_root_sha256": c.a68.sha(root2),
     }
     (evidence / "membership.json").write_text(
         json.dumps(receipt, indent=2, sort_keys=True) + "\n")
-    print("PASS: exact Canonical40 Raw55 membership", flush=True)
+    print("PASS: exact Canonical40 Raw55 membership and 310-entry conditional refinement", flush=True)
 
 
 if __name__ == "__main__":
