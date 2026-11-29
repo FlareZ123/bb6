@@ -136,8 +136,8 @@ if(require.main===module){
   delete stats.unresolved;
   delete stats.detail;
   const fs=require("fs"),path=require("path");
-  fs.writeFileSync(path.join(__dirname,`e4b${b}-replay-stats.json`),JSON.stringify(stats,null,2)+"\\n");
-  fs.writeFileSync(path.join(__dirname,`e4b${b}-unresolved.json`),JSON.stringify(r.unresolved)+"\\n");
+  fs.writeFileSync(path.join(__dirname,`e4b${b}-replay-stats.json`),JSON.stringify(stats,null,2)+"\n");
+  fs.writeFileSync(path.join(__dirname,`e4b${b}-unresolved.json`),JSON.stringify(r.unresolved)+"\n");
   console.log(JSON.stringify(stats,null,2));
 }
 module.exports={trace,ng,far,main};
