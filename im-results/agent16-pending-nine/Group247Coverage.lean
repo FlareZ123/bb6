@@ -64,7 +64,7 @@ theorem counted_to_local_score (m : ConjectureMachines.Machine 6 2) (n : Nat)
   exact ⟨h₁,h₂⟩
 
 theorem literal_score_below_tower :
-    ∃ n : Nat, n+7 < tower 54 ∧ HaltsAfter literalMachine n := by
+    ∃ n : Nat, n+7 < BB6.Agent16.Group247Envelope.tower 54 ∧ HaltsAfter literalMachine n := by
   obtain ⟨n,hn,c,hreach,hstop⟩ :=
     BusyBeaver.M_1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_HHH0LA.group247_score_bound
   refine ⟨n,hn,?_⟩
@@ -90,7 +90,7 @@ theorem possible_delays :
     possibleDelays (refine (forgetHaltRows literalMachine) (5,false) none) 0 = [0] := by decide
 
 theorem weighted_at_tower :
-    ∀ m, compatible (forgetHaltRows literalMachine) m → WeightedBound (tower 54) m := by
+    ∀ m, compatible (forgetHaltRows literalMachine) m → WeightedBound (BB6.Agent16.Group247Envelope.tower 54) m := by
   obtain ⟨n,hn,hh⟩ := literal_score_below_tower
   have hd : HaltsAfter (weightedTNFDefaultCompletion (forgetHaltRows literalMachine)) n := by
     rw [forgetHaltRows_defaultCompletion]
@@ -107,7 +107,7 @@ theorem weighted_at_tower :
     cases hs : literalMachine s with
     | none => exact False.elim (hne (((only_halt s).mp hs).trans hslot.symm))
     | some mv => exact ⟨mv,by simp [forgetHaltRows,hs]⟩
-  apply last_hole_sound (tower 54) _ n c (forgetHaltRows_root literalMachine rfl) hr hu hrest
+  apply last_hole_sound (BB6.Agent16.Group247Envelope.tower 54) _ n c (forgetHaltRows_root literalMachine rfl) hr hu hrest
   intro d hdel
   rw [hslot,possible_delays] at hdel
   have he : d=0 := by simpa using hdel
