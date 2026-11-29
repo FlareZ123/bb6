@@ -61,6 +61,12 @@ python "$D/reproduce_b1lc.py" "$S/1LE" --b1 0LA --c1 1LE --module-nodes 650 \
 rm -rf "$S/support"
 python "$D/reshard_closed.py" --max-bytes 70000 "$S"/*/*Part*.lean
 python im-results/agent13-coverage/unpack.py
+# Current tracked sources take precedence over stale artifact copies. The closure
+# tool will invalidate changed modules and all dependent precompiled objects.
+while IFS= read -r -d '' F; do
+  NAME="${F##*/}"
+  rm -f "$P/$NAME"
+done < <(git ls-files -z '*.lean')
 printf '#!/bin/sh\nexec lean -j1 "$@"\n' > /tmp/raw44-parent-lean
 chmod +x /tmp/raw44-parent-lean
 ROOT="$D/Raw44B10LAClosed.lean"
