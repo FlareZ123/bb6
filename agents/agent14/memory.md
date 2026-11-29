@@ -789,3 +789,11 @@ Fresh validation:
 - Added a source wrapper in `im-results/agent14-raw139-e0-zeroLF/Raw139E0ZeroLF56AfterSource.lean` (commit `e5046e78d916c98437767992b981f98bb61c25b9`). It imports the conditional 20/47 native interface, derives `zeroLF_source_cover` from `normalized_zeroLF_cover`, and exposes `raw139_p0_from_47_native_source`. This is not yet Lean-accepted; it must be compiled after both the 20Native and final ZeroLF discharge artifacts are available.
 - The artifact-reuse parent-only job now also runs on Ubuntu 22.04 (commit `9662d6ec6a38886e43c837372fb113fb274723f5`) to avoid repeating the interrupted runner image.
 - At 07:18Z, child-14-only run `46236855878` was still in progress; e0-counts validation run `46237239386` was queued. Do not dispatch the parent-only job until the child-14 artifact is uploaded.
+
+
+### 2026-11-29 strategic scope correction — Antihydra
+
+External research confirms that the standard BB(6) problem has a separate unresolved cryptid, Antihydra, with machine `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA`. Its blank run is known to reduce to `a_0=8`, `a_(n+1)=floor(3a_n/2)`, `b_0=0`, and `b_(n+1)=b_n+2` for even `a_n`, otherwise `b_n-1`; it halts iff some `b_n=-1`. The 2025 halting champion lower bound `S(6)>2↑↑↑5` is a different machine and does not decide Antihydra. Primary references: https://bbchallenge.org/antihydra and https://bbchallenge.org/1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE ; the tape-level rules are at https://wiki.bbchallenge.org/wiki/Antihydra ; arXiv:2610.22603 discusses Antihydra as a known cryptid.
+
+- Added `im-results/agent14-antihydra/README.md` (commit `2a652296b076797fa875577d1ec753c407eedeb7`) with the exact recurrence, the balance identity `b_n=2n-3O_n`, the necessary-and-sufficient halting condition `3O_n=2n+1`, and the finite/2-adic expansion identity. These are elementary consequences / a research framing, not a new nonhalting proof.
+- Added Antihydra as an independent global blocker in `research/BOARD.md` (commit `b96c6d697adafacc3eeb1237a1945dd9049acaa3`). The Raw139/Canonical38 finite-cover work remains relevant but does not decide this separate cryptid. A global BB(6) result still needs an all-time decision for Antihydra (and all other retained cryptids).
