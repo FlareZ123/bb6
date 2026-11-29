@@ -5,6 +5,21 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # D16 siblings: exact two-stack closure discoveries.
+    (8,7,11,17,13,13,16,3,21,2,9,-1): ("f",5,4),
+    (8,-1,11,20,13,13,16,4,23,2,18,21): ("f",3,5),
+    (8,-1,11,20,13,13,16,4,23,4,18,21): ("r",5,2,6),
+    (8,6,11,18,13,13,16,5,22,-1,4,2): ("r",7,1,4),
+    (8,8,11,18,13,13,16,5,22,-1,4,2): ("r",7,1,4),
+    (8,6,11,20,13,13,16,5,22,-1,4,2): ("r",7,3,4),
+    (8,6,11,20,13,13,16,5,22,-1,4,3): ("f",5,2),
+    (8,6,11,20,13,13,16,5,22,-1,4,6): ("f",5,2),
+    (8,6,11,20,13,13,16,5,22,-1,4,8): ("f",5,2),
+    (8,8,11,20,13,13,16,5,22,-1,4,2): ("r",7,3,4),
+    (8,8,11,20,13,13,16,5,22,-1,4,3): ("f",5,2),
+    (8,8,11,20,13,13,16,5,22,-1,4,6): ("f",5,2),
+    (8,8,11,20,13,13,16,5,22,-1,4,8): ("f",5,2),
+    (8,8,11,20,13,13,16,5,22,-1,4,22): ("g",18),
     # D16/D1=1: exact independently discovered closure dimensions
     # (53,81,689), (5,12,68), (13,12,227), (8,12,50), (8,10,42).
     (8,18,11,7,13,13,16,1,4,24,-1,4): ("r",7,3,6),
@@ -44,7 +59,16 @@ def hinted(row,learn,rle):
     hint=HINTS.get(tuple(row))
     if hint is None:return None,None
     kind,*args=hint
-    desc={"gm":grams_mod,"f":factors,"r":rle}[kind](*args)
+    desc={"gm":grams_mod,"f":factors,"r":rle,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
     c=learn(row,desc,120000)
     if c is None:raise RuntimeError(("saved descriptor no longer closes",row,hint))
     return ("far","hint:"+str(hint)),c
+
+
+def d16_modular(row,learn):
+    if row[6]!=16:return None,None
+    for k in range(1,7):
+        for m in range(2,7):
+            c=learn(row,grams_mod(k,m),30000)
+            if c is not None:return ("far",f"d16-gm{k},{m}"),c
+    return None,None
