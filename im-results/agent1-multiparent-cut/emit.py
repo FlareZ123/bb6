@@ -165,6 +165,20 @@ def main():
         "    parent_support parent_root parent_nohalt parent_checked hrest m\n"
         "    (compatible_quotient_of_compatible parent m hm)\n"
     )
+    if count(root) == 0:
+        source += (
+            f"theorem parent_cover : Cover (WeightedBound {B}) parent := by\\n"
+            "  apply Cover.leaf\\n  intro m hm\\n"
+            f"  have hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound {B} m := by\\n"
+            "    intro e he m hm'\\n"
+            "    have hcount := frontier_count\\n"
+            "    have hnil : frontier = [] := by\\n"
+            "      cases h : frontier with\\n"
+            "      | nil => rfl\\n"
+            "      | cons e es => simp [h] at hcount\\n"
+            "    simp [hnil] at he\\n"
+            f"  exact parent_refinement {B} (by omega) hrest m hm\\n"
+        )
     closed = [row["index"] for row in branch_rows if row["closed"]]
     for index in closed:
         w, r, q = index//12, (index%12)//6, index%6
@@ -190,6 +204,7 @@ def main():
     source += (
         "#print axioms parent_refinement\n"
         "#print axioms frontier_count\n#print axioms frontier_mass\n"
+        + ("#print axioms parent_cover\n" if count(root) == 0 else "")
         + "".join(f"#print axioms child_cover{i:02}\n" for i in closed)
         + "end " + namespace + "\n"
     )
@@ -201,7 +216,8 @@ def main():
         "frontier_count": count(root),
         "frontier_mass": mass(root,cfg["holes"],cfg["cut"]),
         "certified_bounded_leaves": [targets[i]["module"] for i in bounded_ids(root, targets)],
-        "branches": branch_rows, "closed_first_level_children": closed
+        "branches": branch_rows, "closed_first_level_children": closed,
+        "parent_cover_emitted": count(root) == 0
     }
     (output / "summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,indent=2))
