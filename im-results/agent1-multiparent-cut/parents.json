@@ -162,8 +162,8 @@
     "holes": 9,
     "query_steps": 3,
     "query_slot": 3,
-    "depth": 2,
-    "limit": 500,
+    "depth": 3,
+    "limit": 1000,
     "bound": 1000,
     "certified": [],
     "external_cycles": []
