@@ -62,6 +62,6 @@ The one-hole table's blank-tape run visits **all eleven defined state/symbol ent
 | 48 | E1 |
 | 49 | F1 |
 
-The self-contained Lean audit [Q0151TransitionUse.lean](../im-results/agent5-weighted-tnf-queue/Q0151TransitionUse.lean) kernel-checks the 50-step blank-tape trace, its first-visit indices, and the following stronger statement: **deleting any one of the eleven currently defined transitions makes the blank-start machine halt within 50 steps**, with all other entries unchanged. The theorem `q0151OneHoleCylinderIsMaximalWithin50` has no axioms.
+The self-contained Lean audit [Q0151TransitionUse.lean](../im-results/agent5-weighted-tnf-queue/Q0151TransitionUse.lean) kernel-checks the 50-step blank-tape trace, its first-visit indices, and the following stronger statement: **deleting any one of the eleven currently defined transitions makes the blank-start machine halt within 50 steps**, with all other entries unchanged. Since this 50-step prefix never visits F0, it is identical under every completion of F0; the second-hole obstruction therefore holds uniformly over the entire F0-open cylinder. The theorem `q0151OneHoleCylinderIsMaximalWithin50` has no axioms.
 
 Consequently, the established F0-open nonhalting cylinder is maximal under further transition deletion: there is no nonhalting two-hole completion obtained by leaving any second table entry undefined. This is a finite-prefix obstruction, independent of the 814-control global invariant. It does not constrain machines obtained by replacing a defined transition with a different defined action.
