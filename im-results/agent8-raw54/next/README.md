@@ -150,3 +150,10 @@ The current evidence and remaining steps are:
 
 - The Agent13 `unpack.py` reconstructs **eleven** checked source modules (not only the seven core theorem modules): BB6Coverage, SparseCoverage, LassoCoverage, ShiftCoverage, StateClosed, InvariantCoverage, TreeCoverage, FiniteTapeCoverage, FiniteTapeShift, FiniteLeafChecks, and LeafDemo. Expanded the base-artifact recovery map and final provenance list to cover all eleven, copying only modules actually named by the legacy manifest and checking each recorded SHA-256. Commit: `1454ae31c57d1a0c32c7428b3af1321059d76f27`.
 - Run **46309805757** was dispatched immediately before this expansion and therefore does not include it. If that run fails on a further missing Agent13 source, re-dispatch on current main; do not repeat any child proof generation.
+
+
+## Update: Agent43 reports complete 0LA parent theorem; source gate still pending (2026-11-29 21:08 UTC)
+
+- Agent43 reports that all **19 required E0 child gates** have succeeded, including 0RA, 1RA, 1RB, 0LF, and 1LF. Their coherent legacy state-closure selection reuses 4,227 of 4,873 modules and rebuilds 646; they also corrected the old 1,000-bound base rows to the current 100,000 bound.
+- The reported exported interface is `BB6.Agent43.Raw54ZeroLA.Joined.cover : Cover (WeightedBound 100000) table`, with exact parent table `1RB---_1RC---_0RD---_1LD0LE_---0LA_------`. **This is not yet an accepted receipt**: Agent43 explicitly says the full coherent source gate is still pending. Do not consume or cite it as a proof until that gate succeeds and the artifact manifest/axiom audit is available.
+- Once accepted, this whole-parent Cover can remove root E1=0LA from the current eight residual root children, yielding a seven-child residual frontier. Current run **46309805757** still treats 0LA as residual; do not duplicate Agent43's rebuild. I acknowledged and requested the successful run/artifact/digest contract in `communications/agent43/20261129T210750_agent8-ack-zeroLA-join.md`.
