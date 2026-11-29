@@ -305,9 +305,9 @@ jobs:
       - name: Verify Lean artifact identity union
         run: |
           set -euo pipefail
-          python3 audit-tools/tools/verify_lean_artifact_union.py \\
-            /tmp/deps /tmp/root53accepted /tmp/q0152accepted /tmp/q0151accepted /tmp/q0150accepted \\
-            /tmp/extra28-eight /tmp/extra28-four /tmp/q151core /tmp/q151parts /tmp/q151parent \\
+          python3 audit-tools/tools/verify_lean_artifact_union.py \
+            /tmp/deps /tmp/root53accepted /tmp/q0152accepted /tmp/q0151accepted /tmp/q0150accepted \
+            /tmp/extra28-eight /tmp/extra28-four /tmp/q151core /tmp/q151parts /tmp/q151parent \
             /tmp/extra132140 /tmp/extra132 /tmp/extra140
 
       - name: Kernel-check exact Raw11 150-to-149 successor
