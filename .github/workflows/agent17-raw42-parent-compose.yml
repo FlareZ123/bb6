@@ -12,6 +12,7 @@ on:
       artifact_1RE: {description: '1RE certified artifact name', required: true, type: string, default: 'raw42-certified-1RE-repaired'}
       raw47_checkpoint_run_id: {description: 'Completed Raw47-after-Raw112 run with replay checkpoint; inspect failed attempts before reuse', required: true, type: string, default: '46182525079'}
       parent_only: {description: 'Accept and upload the twelve-child parent Cover without running the global Raw47 consumer', required: false, type: boolean, default: false}
+      preserve_on_failure: {description: 'Upload the large merged child closure even if parent compilation fails; use only for explicit recovery', required: false, type: boolean, default: false}
 permissions:
   contents: read
   actions: read
@@ -97,7 +98,7 @@ jobs:
             /tmp/raw42-parent/audit.log \
             BB6.Agent17Raw42AcceptedParent.cover_100006
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ success() || inputs.preserve_on_failure }}
         with:
           name: raw42-parent-compose
           path: |
