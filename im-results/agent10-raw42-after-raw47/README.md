@@ -109,9 +109,9 @@ hashes, and provenance passed in
 The direct-import path and the new Raw42-fallback export have not yet been
 exercised end-to-end. Run **46224536759** is the sole selected in-progress
 consumer. It entered `Authenticate and consume Raw42 on Canonical37` at
-**04:26:42Z** and remained there at **05:48Z**; no artifacts had been uploaded.
-The active job log endpoint returned HTTP 404, so metadata provides no
-credible ETA. Do not dispatch a competing Raw47/Raw42 consumer. This same run
+**04:26:42Z** and remained there at **06:12Z** (about 106 minutes in that step);
+no artifacts had been uploaded. The active job log endpoint returned HTTP
+404, so metadata provides no credible ETA. Do not dispatch a competing Raw47/Raw42 consumer. This same run
 must finish the Raw42 37→36 integration and then attempt the Canonical37
 export. The Raw47 replay helper verifies and reuses completed stages and
 computes only missing stages; checkpoint presence alone is never treated as
