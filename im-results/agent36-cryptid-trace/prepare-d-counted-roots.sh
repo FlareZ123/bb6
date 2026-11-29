@@ -39,6 +39,8 @@ cp "$repo/im-results/agent32-cryptid-padding/Generic.lean" "$repo/im-results/age
 cp "$repo/im-results/agent3-portfolio-raw-conjugacy/MachineConjugacy.lean" "$repo/im-results/agent3-portfolio-raw-conjugacy/DTableWitness.lean" .
 cp "$repo/im-results/agent36-cryptid-trace/DAllBlankSource.lean" "$repo/im-results/agent36-cryptid-trace/DAllBlankHalting.lean" .
 cp "$repo/im-results/agent3-d-boundary-portfolio/BoundaryPortfolio.lean" "$repo/im-results/agent3-d-boundary-portfolio/DRootTransfer.lean" .
+cp "$repo/im-results/agent36-cryptid-trace/DTotalReplayRoots.lean" .
+cp "$repo/im-results/agent32-d-route-dag/RouteMembership.lean" RouteMembershipFull.lean
 cp "$repo/im-results/agent32-d-route-dag/RouteMembership.lean" RouteMembership.full.lean
 
 python3 - <<'PY'
