@@ -6,8 +6,16 @@ on:
       recipe:
         description: 'Standard direct proof or reusable D112 source preparation/semantic acceptance'
         type: choice
-        options: ['standard','d112-prepare','d112-accept']
+        options: ['standard','d112-prepare','d112-accept','d100-prepare','d100-accept']
         default: 'standard'
+      d100_prepare_run:
+        description: 'Successful exact D100 generation run for d100-accept'
+        type: string
+        default: ''
+      d100_target:
+        description: 'all for whole D100, or one canonical first-child index'
+        type: string
+        default: 'all'
       d112_prepare_run:
         description: 'Successful d112-prepare run ID, required for d112-accept'
         type: string
@@ -311,4 +319,155 @@ jobs:
         with:
           name: raw36-d112-accept-diagnostic-${{ inputs.d112_target }}
           path: /tmp/d112-checked.log
+          if-no-files-found: warn
+
+
+  d100-prepare:
+    if: inputs.recipe == 'd100-prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-census
+          run-id: 46122807180
+          github-token: ${{ github.token }}
+          path: /tmp/d100-census
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-recovered
+          run-id: 46123250654
+          github-token: ${{ github.token }}
+          path: /tmp/d100-far
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-stack-candidates
+          run-id: 46123330768
+          github-token: ${{ github.token }}
+          path: /tmp/d100-ngram
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-structured-candidates
+          run-id: 46137226038
+          github-token: ${{ github.token }}
+          path: /tmp/d100-structured
+      - name: Emit exact-key weighted semantic subtrees
+        env:
+          D100_TARGET: ${{ inputs.d100_target }}
+        run: |
+          set -euo pipefail
+          [[ "$D100_TARGET" =~ ^(all|[0-9]|1[0-9]|2[0-3])$ ]]
+          R=im-results/agent7-opaque-tail-pump
+          python -m py_compile "$R/generate_d100_cover.py"
+          mkdir -p /tmp/d100-source
+          python "$R/generate_d100_cover.py" \
+            --census /tmp/d100-census/direct00.json.gz \
+            --far /tmp/d100-far/found.tsv \
+            --ngram /tmp/d100-ngram/ngram.json \
+            --structured /tmp/d100-structured/structured.json \
+            --out /tmp/d100-source --target "$D100_TARGET" \
+            2>&1 | tee /tmp/d100-generation.log
+          (
+            cd /tmp/d100-source
+            printf '%s\n' "$GITHUB_SHA" > source-revision.txt
+            find . -maxdepth 1 -type f -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > source-manifest.sha256
+            test -s source-manifest.sha256
+          )
+          cp /tmp/d100-generation.log /tmp/d100-source/generation.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw36-d100-semantic-source
+          path: /tmp/d100-source/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: raw36-d100-generation-diagnostic
+          path: /tmp/d100-generation.log
+          if-no-files-found: warn
+
+  d100-accept:
+    if: inputs.recipe == 'd100-accept'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Resolve exact successful generation source revision
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARE_RUN: ${{ inputs.d100_prepare_run }}
+        run: |
+          set -euo pipefail
+          [[ "$PREPARE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREPARE_RUN" \
+            --jq '[.conclusion,.path,.head_sha] | @tsv' > /tmp/d100-prepare.tsv
+          IFS=$'\t' read -r conclusion workflow head < /tmp/d100-prepare.tsv
+          [[ "$conclusion" == success && "$workflow" == '.github/workflows/agent7-raw36-direct-proof.yml' ]]
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]]
+          printf 'head=%s\n' "$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve.outputs.head }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-d100-semantic-source
+          run-id: ${{ inputs.d100_prepare_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/d100-source
+      - name: Install exact Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Accept original source weighted Cover or exact child
+        env:
+          D100_TARGET: ${{ inputs.d100_target }}
+          EXPECTED_REVISION: ${{ steps.resolve.outputs.head }}
+        run: |
+          set -euo pipefail
+          [[ "$(cat /tmp/d100-source/source-revision.txt)" == "$EXPECTED_REVISION" ]]
+          (cd /tmp/d100-source && sha256sum --strict --check source-manifest.sha256)
+          lean --version | grep -F '4.36.0-rc2'
+          if [[ "$D100_TARGET" == all ]]; then
+            root=Raw36D100SemanticCover
+            theorem=BB6.Agent7Raw36D100.cover
+          else
+            [[ "$D100_TARGET" =~ ^([0-9]|1[0-9]|2[0-3])$ ]]
+            printf -v pad '%02d' "$D100_TARGET"
+            root="Raw36D100SemanticKid$pad"
+            theorem="BB6.Agent7Raw36D100.kid${pad}_bound"
+          fi
+          test -s "/tmp/d100-source/$root.lean"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          mkdir -p /tmp/d100-checked
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/d100-checked --source-root /tmp/d100-source --jobs 3 \
+            --manifest /tmp/d100-checked/manifest.json \
+            --theorem "$theorem" --weighted-bound 53257978073992281 \
+            --parent-table '1RB---_1RC---_0RD---_0LD0LA_------_------' \
+            --artifact-name "raw36-d100-checked-$D100_TARGET" \
+            --provenance-input /tmp/d100-source/source-manifest.sha256 \
+            --provenance-input /tmp/d100-source/source-revision.txt \
+            --provenance-input /tmp/d100-source/d100-generation.json \
+            "/tmp/d100-source/$root.lean" 2>&1 | tee /tmp/d100-audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/d100-audit.log "$theorem"
+          cp /tmp/d100-audit.log /tmp/d100-checked/audit.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw36-d100-checked-${{ inputs.d100_target }}
+          path: /tmp/d100-checked/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: raw36-d100-accept-diagnostic-${{ inputs.d100_target }}
+          path: /tmp/d100-audit.log
           if-no-files-found: warn
