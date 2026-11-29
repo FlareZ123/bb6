@@ -1469,7 +1469,8 @@ jobs:
             --source-root "$work/imports" --precompiled-manifest "$work/root13-merged/manifest.json" \
             --precompiled-dir "$work/root13-merged/build" --workdir /tmp/a6-zeroLF-root13-parent \
             --jobs 1 --manifest "$target/manifest.json" --label raw139-e0-zeroLF-root13-recovered \
-            --theorem BB6.Agent14E0LFParent.cZLFRoot13 --weighted-bound 19007 | tee "$target/log"
+            --theorem BB6.Agent14E0LFParent.cZLFRoot13 --weighted-bound 19007 \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean | tee "$target/log"
           ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$target/log"
           grep -E "^'BB6.Agent14E0LFParent.cZLFRoot13' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]$" "$target/log"
           find /tmp/a6-zeroLF-root13-parent -name '*.olean' -exec cp '{}' "$target/build/" ';'
@@ -1518,6 +1519,7 @@ jobs:
             --precompiled-dir "$work/core" --workdir /tmp/a6-zeroLF-root13-child14 \
             --jobs 1 --manifest "$work/child/manifest.json" --label zeroLF-root13-child14 \
             --theorem BB6.Agent14E0LFParent.cZLFRoot13_14 --weighted-bound 19007 \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
             | tee "$work/child/log"
           ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$work/child/log"
           grep -E "^'BB6.Agent14E0LFParent.cZLFRoot13_14' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]$" "$work/child/log"
