@@ -52,15 +52,20 @@ period at most 300. That sidecycle search is adapted from
 generator fails rather than emitting a Cover if any capped leaf remains.
 
 The first FAR-only attempts failed with unresolved leaves: code 8 run
-46241169209 and code 6 cap-100 run 46241659111. The extended-sidecycle code-8 run 46242946139 failed after generating
-its source tree (the uploaded artifact is 20 MB, unlike the 11 KB unresolved
-FAR-only artifact); therefore the remaining failure is in Lean source-check or
-axiom audit, not the capped-leaf gate. A recovery workflow is queued to copy
-its generated Lean sources and logs into a diagnostic branch. Code-12 run
-46243252169 is still in progress. Code 6 and the remaining representatives
-must be rerun with the extended search if their FAR-only attempts failed. The
-child workflow now preserves unresolved rows and diagnostic logs on a unique
-Git branch when a run fails.
+46241169209 and code 6 cap-100 run 46241659111. The extended-sidecycle code-8 run 46242946139 generated a full source
+tree (20 MB artifact) but Lean rejected one leaf: in
+`Raw34D1RDC1LBB1Code8C23G1.lean:530`, the `decide` check for child
+`C23.C22` found `checkWith nodes [] (compactCheck 431) 4 0 parent = true`
+false. Recovered diagnostics are on branch
+[`agent23-c1lb-b1-8-recovered-46243690752`](https://github.com/FlareZ123/bb6/tree/agent23-c1lb-b1-8-recovered-46243690752).
+Inspection found the copied long-sidecycle search had an incorrect boundary
+test (the right-moving tape comparison could be vacuous). Commit
+`dbfc734` replaces it with Agent40's checked min/max boundary and
+bidirectional shifted-one-set equality. Code-12 run 46243252169 used the same
+faulty helper and is not accepted. Both must be rerun with the corrected
+witness search; code 6 and the other representatives also use the corrected
+version. The child workflow preserves unresolved rows and diagnostic logs on
+a unique Git branch when a run fails.
 
 ## Cross-agent reuse check
 
