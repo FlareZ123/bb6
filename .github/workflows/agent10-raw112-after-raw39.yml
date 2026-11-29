@@ -199,10 +199,10 @@ jobs:
           set -euo pipefail
           [[ "$RAW44_PARENT_RUN_ID" =~ ^[0-9]+$ ]]
           work=/tmp/a10-raw112-after-raw39
-          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\n')
           test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 root, found ${#canonical_dirs[@]}" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
-          mapfile -t raw44_dirs < <(find /tmp/raw44-parent-compiled -type f -name Raw44TopJoinB10RA.olean -printf '%h\\n')
+          mapfile -t raw44_dirs < <(find /tmp/raw44-parent-compiled -type f -name Raw44TopJoinB10RA.olean -printf '%h\n')
           test "${#raw44_dirs[@]}" -eq 1 || { echo "Expected one compiled Raw44 parent root, found ${#raw44_dirs[@]}" >&2; exit 1; }
           raw44_root="${raw44_dirs[0]}"
           test -s "$canonical/Raw112Canonical38AfterRaw39.olean"
@@ -210,23 +210,23 @@ jobs:
           test -s /tmp/raw44-parent-compiled/manifest.json
           out="$work/raw44-canonical36"
           mkdir -p "$out"
-          LEAN_PATH="$canonical:$raw44_root" lean -j1 -o "$canonical/Raw44Canonical36FromEight.olean" \\
+          LEAN_PATH="$canonical:$raw44_root" lean -j1 -o "$canonical/Raw44Canonical36FromEight.olean" \
             im-results/agent16-raw44/Raw44Canonical36FromEight.lean 2>&1 | tee "$out/compile.log"
           ! grep -Eq 'sorryAx|native_decide|error:' "$out/compile.log"
-          for theorem in \\
-            BB6.Agent16Raw44Canonical36FromEight.raw44_occurs_once \\
-            BB6.Agent16Raw44Canonical36FromEight.count36 \\
-            BB6.Agent16Raw44Canonical36FromEight.raw44_removed \\
-            BB6.Agent16Raw44Canonical36FromEight.conditional_sound \\
+          for theorem in \
+            BB6.Agent16Raw44Canonical36FromEight.raw44_occurs_once \
+            BB6.Agent16Raw44Canonical36FromEight.count36 \
+            BB6.Agent16Raw44Canonical36FromEight.raw44_removed \
+            BB6.Agent16Raw44Canonical36FromEight.conditional_sound \
             BB6.Agent16Raw44Canonical36FromEight.conditional_exact_at_champion; do
             python im-results/agent4-raw109/audit_axioms.py "$out/compile.log" "$theorem"
           done
           cp "$canonical/Raw44Canonical36FromEight.olean" "$out/"
           cp /tmp/raw44-parent-compiled/manifest.json "$out/raw44-parent-manifest.json"
-          sha256sum im-results/agent16-raw44/Raw44Canonical36FromEight.lean \\
-            im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean \\
-            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean \\
-            im-results/agent16-raw44/Raw44TopJoinB10RA.lean \\
+          sha256sum im-results/agent16-raw44/Raw44Canonical36FromEight.lean \
+            im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean \
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean \
+            im-results/agent16-raw44/Raw44TopJoinB10RA.lean \
             /tmp/raw44-parent-compiled/manifest.json > "$out/source.sha256"
       - name: Upload conditional Canonical36 frontier evidence
         if: always() && inputs.raw44_canonical36
