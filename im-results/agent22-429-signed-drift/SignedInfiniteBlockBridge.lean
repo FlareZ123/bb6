@@ -1,4 +1,4 @@
-import SignedDrift
+import SignedBlockNat
 import SignedInfinitePeriodNoGo
 
 namespace Signed429
@@ -68,24 +68,6 @@ theorem pairIndices_gaps (P : Nat → Prop) (h : ∀ k, ∃ i, k≤i ∧ P i)
   have hp := pairIndices_hit P h (n+(i-pairIndices P h n))
   exact hnot (by rwa [he',show pairIndices P h n+(i-pairIndices P h n)=i by omega] at hp)
 
-theorem int_f_to_nat {u D v E : Int} (hs : Safe u D) (hs' : Safe v E)
-    (h : Block u D v E) (hf : 2*v=u) :
-    u.toNat%2=0 ∧ v.toNat=u.toNat/2 ∧ E.toNat=D.toNat+3*u.toNat+3 := by
-  rcases hs with ⟨hu,hD,_⟩
-  rcases hs' with ⟨hv,hE,_⟩
-  cases h <;> omega
-
-theorem int_pair_to_nat {u D v E : Int} (hs : Safe u D) (hs' : Safe v E)
-    (h : Block u D v E) (hp : 2*v≠u) :
-    (u.toNat%2=1 ∧ D.toNat%8=0 ∧ v.toNat=u.toNat+(D.toNat+8)/8 ∧ E.toNat=D.toNat/4+4) ∨
-    (u.toNat%2=0 ∧ D.toNat%8=4 ∧ v.toNat=u.toNat+(D.toNat+20)/8 ∧ E.toNat=D.toNat/4-1) := by
-  rcases hs with ⟨hu,hD,_⟩
-  rcases hs' with ⟨hv,hE,_⟩
-  cases h with
-  | f _ h _ _ => contradiction
-  | ef _ _ _ _ => left; omega
-  | sf _ _ _ _ => right; omega
-
 theorem frun_parity_local {m u d v E : Nat} (h : FRun m u d v E) : E%2=(d+m)%2 := by
   induction h with
   | zero => simp
@@ -102,14 +84,6 @@ theorem interval_frun (u D : Nat → Int) (hs : ∀ n, Safe (u n) (D n))
     have hr := ih (k+1) (fun i hi hi' => hf i (by omega) (by omega))
     rw [hv,hE,show k+1+m=k+(m+1) by omega] at hr
     exact FRun.step hu hr
-
-theorem pair_input_even {u D v E : Int} (hs : Safe u D) (hs' : Safe v E)
-    (h : Block u D v E) (hp : 2*v≠u) : D.toNat%2=0 := by
-  rcases int_pair_to_nat hs hs' h hp with he|he <;> omega
-
-theorem pair_output_even {u D v E : Int} (hs : Safe u D) (hs' : Safe v E)
-    (h : Block u D v E) (hp : 2*v≠u) : E.toNat%2=0 := by
-  rcases int_pair_to_nat hs hs' h hp with he|he <;> omega
 
 theorem pair_interval (u D : Nat → Int) (hs : ∀ n, Safe (u n) (D n))
     (h : ∀ n, Block (u n) (D n) (u (n+1)) (D (n+1))) (k l : Nat)
