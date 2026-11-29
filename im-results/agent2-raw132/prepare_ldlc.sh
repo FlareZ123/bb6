@@ -65,9 +65,13 @@ d57a894d15364250ea13fc11fd90ef8aae38f1bfab3cb698c930da8ee8dc14dc  LDLC.ngram
 DIGESTS
 export LEAN="$(command -v lean)"
 python3 emit_packed_cut5.py --tsv "$tag.tsv" --tables "$tag-input.txt" --ngram "$tag.ngram" --run "$tag.run" --move ALL --out proof --prefix "$prefix" --bound 100000 --chunk 1200
+cp "$REPO/im-results/agent2-raw132/$prefix.lean" "$WORK/$prefix.lean"
+# build132.py invokes the source-closure helper with PROOF_ROOT; keep the
+# root inside its isolated workdir (the dispatcher initially supplies the repo path).
+export PROOF_ROOT="$WORK/$prefix.lean"
+test -s "$PROOF_ROOT"
 python3 build132.py proof 4 | tee build.log
 export LEAN_PATH="$WORK/proof:$depsdir:$packdir"
-cp "$REPO/im-results/agent2-raw132/$prefix.lean" "$WORK/$prefix.lean"
 lean -o "$WORK/$prefix.olean" "$WORK/$prefix.lean" 2>&1 | tee root.log
 python3 - <<'PY'
 import re
