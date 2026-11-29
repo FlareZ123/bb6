@@ -1149,6 +1149,32 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Merge accepted Raw55 0LF exact child closures
+        if: ${{ inputs.root == 'im-results/agent25-raw55/Raw55OLFUnion.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/raw55-olf-artifacts
+          for id in 46317356643 46318722424 46320083275; do
+            test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json status,conclusion --jq '.status+":"+(.conclusion // "")')" = completed:success
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name compiled-lean-source-closure --dir "/tmp/raw55-olf-artifacts/$id"
+          done
+          python tools/merge_lean_closure_manifests.py /tmp/raw55-olf-artifacts --output-dir /tmp/raw55-olf-merged/compiled --manifest /tmp/raw55-olf-merged/manifest.json --expected-manifests 3
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          out = Path('/tmp/raw55-olf-merged/compiled')
+          for bundle in Path('/tmp/raw55-olf-artifacts').iterdir():
+              src = bundle / 'compiled'
+              for p in src.rglob('*.lean'):
+                  dst = out / p.relative_to(src)
+                  if dst.exists():
+                      assert dst.read_bytes() == p.read_bytes(), str(dst)
+                  else:
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(p, dst)
+          PY
       - name: Generate exact Raw55 0LF 1RF and 1RB Covers
         if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent25-raw55/Raw55OLFExtraA.lean' }}
         run: |
@@ -2305,6 +2331,11 @@ jobs:
               provenance+=(--provenance-input im-results/agent13-block-far/generate.py)
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFUnion.lean" ]]; then
+            overrides+=(--source-root /tmp/raw55-olf-merged/compiled)
+            precompiled+=(--precompiled-manifest /tmp/raw55-olf-merged/manifest.json --precompiled-dir /tmp/raw55-olf-merged/compiled)
+            provenance+=(--provenance-input /tmp/raw55-olf-merged/manifest.json)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraA.lean" ]]; then
             provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
