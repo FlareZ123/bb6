@@ -97,6 +97,30 @@ jobs:
           run-id: ${{ inputs.inspect_inventory_run_id }}
           github-token: ${{ github.token }}
           path: /tmp/canonical37-inventory
+      - name: Download authenticated Raw57 source archive
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: raw57-rc2-sources
+          run-id: '46035478679'
+          github-token: ${{ github.token }}
+          path: /tmp/raw57-sources
+      - name: Download accepted Raw39 parent evidence archive
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: raw39-global-source-global-parent-chunked
+          run-id: '46129131784'
+          github-token: ${{ github.token }}
+          path: /tmp/raw39-parent
+      - name: Download accepted Raw112 parent artifact for source inventory
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: raw112-closed-parent-cover
+          run-id: '46146501930'
+          github-token: ${{ github.token }}
+          path: /tmp/raw112-parent
       - name: Print exact source-graph blockers
         run: |
           python3 - <<'PY'
@@ -119,6 +143,24 @@ jobs:
               "cycles": report.get("cycles", []),
           }
           print(json.dumps(summary, indent=2, sort_keys=True))
+          import hashlib
+          targets = {"FastBiDFA.lean", "FourHoleData.lean", "Raw112Data.lean",
+                     "Canonical41Extra63R61R67R59R122.lean", "Raw391LAComplete.lean",
+                     "Raw391REComplete.lean", "Raw39LBComplete.lean",
+                     "Raw390LEComplete.lean", "Raw391LEComplete.lean"}
+          roots = [Path("/tmp/raw57-sources"), Path("/tmp/raw39-parent"), Path("/tmp/raw112-parent")]
+          for root in roots:
+              if not root.exists():
+                  print(f"SOURCE_ARCHIVE {root}: not downloaded")
+                  continue
+              found = []
+              for path in root.rglob("*.lean"):
+                  if path.name in targets or path.name.startswith("Raw57") and path.name.endswith("Data.lean"):
+                      found.append({"path": str(path.relative_to(root)),
+                                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                                    "bytes": path.stat().st_size})
+              print(json.dumps({"source_archive": str(root), "lean_file_count": sum(1 for _ in root.rglob("*.lean")),
+                                "target_sources": found}, indent=2, sort_keys=True))
           PY
 
   consume:
