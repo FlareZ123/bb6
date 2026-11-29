@@ -143,6 +143,29 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Hydrate checksum-pinned original coverage source
         run: python3 im-results/agent13-coverage/unpack.py
+      - name: Download source-accepted shared Lean closure from ordinary shard 0
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.ordinary_run_id }}
+          name: d0lf1-ordinary-shard-0
+          path: /tmp/f067-shared
+      - name: Verify shared precompiled closure
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          p='/tmp/f067-shared/manifest.json'
+          m=json.load(open(p))
+          if not m.get('lean_version','').startswith('Lean (version 4.36.0-rc2'):
+              raise SystemExit('ordinary shard artifact has the wrong Lean toolchain')
+          names={x['module'] for x in m['modules']}
+          required={'WeightedTNFCertificate','TNFPilot','ZeroPathAudit','ControlPathAudit',
+                    'WeightedNonhaltLeafAdapter','WeightedFirstOneCover','BlockFAR','BlockFARBridge'}
+          missing=required-names
+          if missing: raise SystemExit('missing shared modules: '+str(sorted(missing)))
+          print('Verified source-accepted shared closure:',len(names),'modules')
+          PY
       - name: Split startup and terminal proof chains into kernel-sized modules
         run: |
           python3 im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
@@ -155,6 +178,8 @@ jobs:
             --workdir /tmp/lean-source-closure/compiled \
             --jobs 2 \
             --manifest /tmp/lean-source-closure/manifest.json \
+            --precompiled-manifest /tmp/f067-shared/manifest.json \
+            --precompiled-dir /tmp/f067-shared/compiled \
             --label "F067 complete original-source weighted Cover" \
             --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
             im-results/agent3-raw139-e1-zeroRD/F067RayComplete.lean \
