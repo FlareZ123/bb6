@@ -39,4 +39,9 @@ def emit(roster_path,G):
  s.append('def census : List (List (Option Transition)) := [\n'+',\n'.join('key ('+partial(codes(t))+')' for t in roster)+'\n]\n')
  s.append('theorem exactRoster : sortedCodes census = sortedCodes keys := by decide +kernel\ntheorem censusCovered (h0 : Cover (WeightedBound 2000000) hole0) (h1 : Cover (WeightedBound 2000000) hole1) : CoveredKeys 2000000 census := sortedKeysCovered exactRoster (coveredWith h0 h1)\n#print axioms censusCovered\nend '+NS+'\n')
  (G/'Raw54LBExactRoster.lean').write_text(''.join(s))
+ # Smaller alternative: avoid elaborating 30,912 individual Option constructor literals.
+ s=['import Raw54NextLBResidualLedger\nimport Raw54FARChoice\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nset_option autoImplicit false\nnamespace '+NS+'\nopen BB6Coverage BB6.Agent8Raw54.OneRDGraft BB6.Agent8Raw54.SortedKeys BB6.Agent8Raw54.FARChoice\n']
+ s.append('def censusCodes : List (List Nat) := [\n'+',\n'.join(str(codes(t)) for t in roster)+'\n]\n')
+ s.append('def compactCensus : List (List (Option Transition)) := censusCodes.map (List.map decodeChoice)\ntheorem exactRosterCompact : sortedCodes compactCensus = sortedCodes keys := by decide +kernel\ntheorem compactCensusCovered (h0 : Cover (WeightedBound 2000000) hole0) (h1 : Cover (WeightedBound 2000000) hole1) : CoveredKeys 2000000 compactCensus := sortedKeysCovered exactRosterCompact (coveredWith h0 h1)\n#print axioms compactCensusCovered\nend '+NS+'\n')
+ (G/'Raw54LBCompactRoster.lean').write_text(''.join(s))
 if __name__=='__main__':emit(Path(sys.argv[1]),Path(sys.argv[2]))
