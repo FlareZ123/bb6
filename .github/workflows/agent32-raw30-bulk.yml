@@ -24,6 +24,10 @@ on:
         type: boolean
         description: Diagnose the failing Raw30Pump846 pump certificate without running a child build
         default: false
+      inspect_build_tools:
+        type: boolean
+        description: Print the extended builder and DAG compiler interfaces for cut-tree sharding
+        default: false
       source_ref:
         type: string
         description: Exact source commit
@@ -86,7 +90,7 @@ jobs:
             im-results/agent32-raw30/Raw30*.lean
           retention-days: 7
       - name: Generate and kernel-check complete child Cover
-        if: '!inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846'
+        if: '!inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846 && !inputs.inspect_build_tools'
         env:
           CHILD: ${{ inputs.branch }}
           LEAN_NUM_THREADS: 1
@@ -100,6 +104,26 @@ jobs:
           esac
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30${CHILD}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
+      - name: Inspect extended builder and DAG compiler for sharding
+        if: inputs.inspect_build_tools && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846
+        run: |
+          set -euo pipefail
+          cd /tmp/raw30
+          for file in run_extended.sh build_dag.py emit_extended.py; do
+            if [[ -f "$file" ]]; then
+              echo "===== $file ====="
+              case "$file" in
+                build_dag.py) sed -n '1,280p' "$file" ;;
+                *) sed -n '1,200p' "$file" ;;
+              esac
+            else
+              echo "MISSING: $file"
+            fi
+          done
+          echo "===== candidate shard/resume options ====="
+          grep -RniE 'shard|resume|only|subset|module|sys.argv|argparse|JOBS|jobs' -- *.py *.sh | head -180 || true
+          echo "Inspection complete; intentional nonzero exit exposes failed-job tail."
+          exit 1
       - name: Diagnose Raw30Pump846 certificate components
         if: inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB
         env:
@@ -185,7 +209,7 @@ jobs:
             /tmp/raw30/assemble.log
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always() && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846
+        if: always() && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.diagnose_pump846 && !inputs.inspect_build_tools
         with:
           name: raw30-packed-${{ inputs.branch }}
           path: |
