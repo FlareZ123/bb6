@@ -5,7 +5,7 @@ on:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2]
+        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof]
         default: zeroRB
       resume_run:
         description: Previous representative artifacts for incremental exact source reuse
