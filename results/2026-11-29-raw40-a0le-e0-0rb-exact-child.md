@@ -24,7 +24,7 @@ This is a complete Cover of the named five-hole child, not a Cover of the seven-
 The frozen child recipe enumerates 2,655 distinct open canonical leaves. Its exact partition is:
 - 2,442 FAR assignments from the frozen bank;
 - 207 compact proof assignments;
-- four explicit proof modules;
+- four explicit proof assignments;
 - two late first-hole queries.
 
 The recipe checks the open-set, tree, FAR-assignment, bank, and final recipe SHA-256 values, and asserts that these assignments partition every leaf ID exactly once. The relevant frozen hashes are:
