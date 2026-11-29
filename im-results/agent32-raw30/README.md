@@ -1,6 +1,6 @@
 # Raw30 — quotient-aware exhaustive first-hole cut
 
-**Status:** locally kernel-checked conditional parent refinement at weighted bound 1000, using the original compiled source semantics. Raw30 is a retained Canonical38 representative, literal table `1RB---_1RC---_0RD---_1LB---_------_------`. The first unassigned query is C1 after five ordinary steps; there are four introduced states, so 20 canonical ordinary choices cover all 24 literal choices via the fresh-state renaming lemma. Eight first-level children close by a translated side cycle.
+**Status:** locally kernel-checked conditional parent refinement at weighted bound 1000, with 2,028 exact residual cylinders after 51 additional checked closures. All eleven identified hard 0LB leaves now have original-source nonhalting theorems. Bulk integration is still required for the whole 0LB child and Raw30 parent. Raw30 is a retained Canonical38 representative, literal table `1RB---_1RC---_0RD---_1LB---_------_------`. The first unassigned query is C1 after five ordinary steps; there are four introduced states, so 20 canonical ordinary choices cover all 24 literal choices via the fresh-state renaming lemma. Eight first-level children close by a translated side cycle.
 
 The checked depth-three cut contains 173 split nodes, 1605 translated-cycle terminals and **2079 residual cylinders**, all with five holes. Their multiplicity-weighted literal completion mass is **37,724,609,375 of 152,587,890,625 (24.7232%)**. Hence 75.2768% of this parent's literal completion mass is disposed of at weighted bound 1000. This is not a global roster decrement or a complete parent Cover.
 
@@ -35,4 +35,4 @@ A deeper candidate cut (four decisions) has 2217 splits, 18920 side cycles, 4608
 
 ## Further progress
 
-The [second certified refinement and hard leaf proofs](Next.md) reduce the exact conditional frontier to 2028 cylinders and prove four previously difficult 0LB leaves nonhalting. The full Raw30 Cover is still open.
+The [second certified refinement and hard leaf proofs](Next.md) reduce the exact conditional frontier to 2,028 cylinders and certify all eleven hard leaves of the 0LB discovery partition, including new nested-counter and recursive gap-word invariants. The full 0LB child Cover and Raw30 parent Cover remain open pending bulk certificate composition.
