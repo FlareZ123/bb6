@@ -180,7 +180,7 @@ theorem core_exact (v : Bool) (t : Tail) (n : Nat) (L : W) :
     have hc : (29+5*n)+42+(17*n+4) = coreCost .nil n := by
       simp [coreCost]
       omega
-    rw [← hc] at j
+    rw [← hc]
     simpa only [encode,next,List.append_nil] using j
   | marker =>
     have h := join0 (scan_gate1_exact v n L [])
@@ -189,7 +189,7 @@ theorem core_exact (v : Bool) (t : Tail) (n : Nat) (L : W) :
     have hc : (27+5*n)+102+(17*n+4) = coreCost .marker n := by
       simp [coreCost]
       omega
-    rw [← hc] at j
+    rw [← hc]
     simpa only [encode,next,rep,List.append_nil] using j
   | large10 m t ih =>
     have h := join0 (scan_gate0_exact v n L (z 7++o 4++U m++encode t))
@@ -198,7 +198,7 @@ theorem core_exact (v : Bool) (t : Tail) (n : Nat) (L : W) :
     have hc : (29+5*n)+42+(17*n+4) = coreCost (.large10 m t) n := by
       simp [coreCost]
       omega
-    rw [← hc] at j
+    rw [← hc]
     simpa only [encode,next,List.append_assoc,List.cons_append,List.nil_append,List.replicate_succ,List.replicate_zero] using j
   | large12 m t ih =>
     have h := join0 (scan_gate0_exact v n L (z 9++o 3++U m++encode t))
@@ -207,7 +207,7 @@ theorem core_exact (v : Bool) (t : Tail) (n : Nat) (L : W) :
     have hc : (29+5*n)+42+(17*n+4) = coreCost (.large12 m t) n := by
       simp [coreCost]
       omega
-    rw [← hc] at j
+    rw [← hc]
     simpa [encode,next,M,z,o] using j
   | marked7 m t ih =>
     have h := join0 (scan_gate1_exact v n L (z 7++o 3++U m++encode t))
@@ -216,7 +216,7 @@ theorem core_exact (v : Bool) (t : Tail) (n : Nat) (L : W) :
     have hc : (27+5*n)+102+(17*n+4) = coreCost (.marked7 m t) n := by
       simp [coreCost]
       omega
-    rw [← hc] at j
+    rw [← hc]
     simpa only [encode,next,U,rep,List.append_assoc,List.cons_append,List.nil_append,
       List.replicate_succ,List.replicate_zero] using j
   | marked5 m t ih =>
@@ -229,7 +229,7 @@ theorem core_exact (v : Bool) (t : Tail) (n : Nat) (L : W) :
         (27+5*n)+52+coreCost t m+25+(17*n+4) = coreCost (.marked5 m t) n := by
       simp [coreCost]
       omega
-    rw [← hc] at r
+    rw [← hc]
     simpa only [encode,next,List.append_assoc,List.cons_append,List.nil_append,List.replicate_succ,List.replicate_zero] using r
 
 theorem close_core_exact (v : Bool) (n : Nat) (t : Tail) :
@@ -241,7 +241,9 @@ theorem close_core_exact (v : Bool) (n : Nat) (t : Tail) :
       (A [false] (z 2++o 7++U n++encode t)) =
       some (A [] (z 6++o 3++U n++encode (next t))) := by
     simpa [Nat.sub_add_cancel hp] using h
-  simpa [hub] using empty_left v _ _ (coreCost t n-1) h'
+  have h'' := empty_left v _ _ (coreCost t n-1) h'
+  rw [Nat.sub_add_cancel hp] at h''
+  simpa [hub] using h''
 
 theorem hub_step_exact (v : Bool) (n : Nat) (t : Tail) :
     run0 (table v) (coreCost t n+55) (hub n t) =
