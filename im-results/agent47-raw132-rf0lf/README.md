@@ -29,3 +29,7 @@ Four complete five-hole child Covers, each WeightedBound 1000:
 | 0LB | 7/7 | 288f3cc5e6bc3f717acba4543aef9b531df557fda7e5ab97b5387c0db0e02445 |
 
 Theorems `BB6.Agent20Raw132RF0LF<move>.cover`. Reproduce after preparation with `python emit_rf0lf.py --move 0LD --out proof_0LD --chunk 1500`, `python group_trees.py proof_0LD`, `python build_rfla.py proof_0LD 1` (substitute move and directory). Each covers 25^5 literal completions. No global roster decrement or BB(6) upper bound follows yet.
+
+### Further acceptance at 10:59 UTC
+
+The fifth zero-writing child F1=0LA also passed 9/9 grouped modules (root source SHA256 4f648a04ae6198361778dd1c7f9697cfca980924408e06b33280dd3a23acb972). The checked `RF0LFRemaining.lean` (blob 6c6aebff4417217d44b8667920518838b2144aef, commit 928bee920653dd8f74eac8a418331a7c9214259a) consumes all five zero-writing child covers and reduces the parent to exactly five hypotheses: F1=1LA, 1LB, 1LC, 1LD, 1LE. It is kernel-accepted with only the three standard axioms. The remaining five candidate banks are complete, but their full kernel checks remain to be completed.
