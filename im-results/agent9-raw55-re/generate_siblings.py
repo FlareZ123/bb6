@@ -2,12 +2,13 @@
 from pathlib import Path
 from collections import Counter
 from itertools import product
-import hashlib, json, subprocess, sys, tempfile
+import gzip, hashlib, json, subprocess, sys, tempfile
 
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
-SPEC = (json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
+SPEC = (json.loads(gzip.decompress((ROOT/"la_candidate.json.gz").read_bytes())) if TAG == "LA"
+        else json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
@@ -52,11 +53,19 @@ def digest(data):
 def generate():
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        recipes = work/"recipes.jsonl"
-        recipes.write_text("".join(json.dumps(rec)+"\n" for rec in SPEC["recipes"]))
+        sweep_modules = {}
+        recipe_batches = ([SPEC["recipes"][i:i+12] for i in range(0, len(SPEC["recipes"]), 12)]
+                          if TAG == "LA" else [SPEC["recipes"]])
+        for j, batch in enumerate(recipe_batches):
+            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG == "LA" else "")
+            ns = SWEEPS+(f"Batch{j:02}" if TAG == "LA" else "")
+            recipes = work/"recipes.jsonl"
+            recipes.write_text("".join(json.dumps(rec)+"\n" for rec in batch))
+            subprocess.run([sys.executable,str(IM/"agent7-raw49/emit_sweep_recipes.py"),
+                            str(recipes),ns,str(OUT/(mod+".lean"))],check=True)
+            sweep_modules.update({rec[0]:(mod,ns) for rec in batch})
         seeds = work/"seeds.txt"
         seeds.write_text("\n".join(SPEC["seeds"])+"\n")
-        subprocess.run([sys.executable,str(IM/"agent7-raw49/emit_sweep_recipes.py"),str(recipes),SWEEPS,str(OUT/(PREFIX+"Sweeps.lean"))],check=True)
         compile_cpp(IM/"agent2-tnf-raw124/fast_partition.cpp",work/"enumerate")
         prefix=work/"tree"
         subprocess.run([str(work/"enumerate"),PARENT_TEXT,"1000","32",str(prefix)],check=True)
@@ -86,8 +95,9 @@ def generate():
         for rec in SPEC["recipes"]:
             i,table=rec[:2]
             assert rows[i].replace("_","")==table and i not in cert
-            cert[i]=f".proven {SWEEPS}.M{i}.table {SWEEPS}.M{i}.never"
-            modules[i]=PREFIX+"Sweeps"
+            mod, ns = sweep_modules[i]
+            cert[i]=f".proven {ns}.M{i}.table {ns}.M{i}.never"
+            modules[i]=mod
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
@@ -160,8 +170,39 @@ def generate():
             assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
             mod=f"{PREFIX}NGram{i}"
             namespace=NS+f"NGram{i}"
-            emit(mod,["NGramCertificate"],emit_ngram(str(i),rows[i],proof),
-                 namespace,"BB6Coverage BB6.Agent1NGram")
+            if TAG == "LA" and count >= 3000:
+                # Large state sets are kernel-checked one state/symbol row at a time.
+                data_mod, data_ns = mod+"Data", namespace+"Data"
+                data = emit_ngram(str(i),rows[i],proof).split(f"\ntheorem ok{i} :",1)[0]
+                opens = "BB6Coverage BB6.Agent1NGram BB6.Agent9Raw55NGramRows"
+                emit(data_mod,["Raw55NGramRows"],data,data_ns,opens)
+                row_mods = []
+                for j in range(12):
+                    row_mod = mod+f"Row{j}"
+                    row_ns = namespace+f"Row{j}"
+                    emit(row_mod,[data_mod],
+                         f"theorem checked : rowCheck {data_ns}.p{i} {data_ns}.c{i} {j//2} {str(bool(j%2)).lower()} = true := by decide",
+                         row_ns,opens)
+                    row_mods.append(row_mod)
+                row_proofs = "\n".join(f"    · exact {namespace}Row{j}.checked" for j in range(12))
+                body = f"""abbrev p{i} : PartialMachine := {data_ns}.p{i}
+abbrev c{i} : Cert := {data_ns}.c{i}
+theorem ok{i} : check p{i} c{i} = true := by
+  apply check_of_rows
+  · decide
+  · decide
+  · decide
+  · intro q a
+    have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
+    rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases a
+{row_proofs}
+theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never p{i} c{i} ok{i} m hm
+#print axioms never{i}
+"""
+                emit(mod,[data_mod,*row_mods],body,namespace,opens)
+            else:
+                emit(mod,["NGramCertificate"],emit_ngram(str(i),rows[i],proof),
+                     namespace,"BB6Coverage BB6.Agent1NGram")
             cert[i]=f".proven {namespace}.p{i} {namespace}.never{i}"
             modules[i]=mod
         for key,(table,e,k,r,b) in SPEC.get("lateCycles",{}).items():
@@ -170,8 +211,10 @@ def generate():
             cert[i]=f".cycle {e} {k} {str(bool(r)).lower()} ({b})"
         if SPEC.get("bidfa"):
             from emit_rungram import emit as emit_bidfa, emit_sharded as emit_bidfa_sharded
+            bidfa_spec = work/"bidfa_spec.json"
+            bidfa_spec.write_text(json.dumps(SPEC))
             replay = subprocess.run(
-                ["node",str(IM/"agent25-raw55/replay_bidfa.js"),str(IM/"agent25-raw55/rb_candidate.json")],
+                ["node",str(IM/"agent25-raw55/replay_bidfa.js"),str(bidfa_spec)],
                 capture_output=True,text=True,check=True)
             seen_bidfa = set()
             for line in replay.stdout.splitlines():

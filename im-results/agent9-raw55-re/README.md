@@ -1,47 +1,45 @@
-# Raw55 E1 siblings: complete candidate partitions
+# Raw55 E1 sibling coverage
 
-Status: **candidate audits**, not yet accepted original-source theorems. Three six-hole cylinders refine `1RB---_1RC---_0RD---_1LD0RE_------_------`. Each contains 25^6 = 244,140,625 literal completions, counted before canonical quotient.
+**Current mathematical status.** Raw55 is still one of the residual representatives in the source-accepted Canonical37 conditional maximality theorem. The seven-hole parent is `1RB---_1RC---_0RD---_1LD0RE_------_------`. The maintained quotient-aware cut has 274 five-hole canonical residuals, of which three already have explicit sweep proofs. A six-hole literal E1 cylinder has 25^6 = 244,140,625 completions before canonical quotient. Source acceptance of a sibling Cover can discharge all matching canonical residuals, but an accepted combined refinement and a global graft are separate proof obligations.
 
-| E1 | Split | Cycle | Last | Open after 1000 steps | FAR | Symbolic sweeps | Binary induction | Late halt |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0RE | 3331 | 61564 | 12892 | 2158 | 2150 | 3 | 5 | 0 |
-| 1LC | 3761 | 68232 | 16304 | 1968 | 1953 | 10 | 5 | 0 |
-| 1RD | 4149 | 77358 | 16873 | 1197 | 1185 | 11 | 0 | 1 |
+## Branch certificate ledger
 
-The partition uses Agent2's exact candidate discovery at cap 1000 and lookback 32. Generated Lean audits check all leaves and first-query splits. Compact FAR seeds are replayed against the exact open-table order; hashes and leaf counts guard the input. The binary induction bodies were compiled locally in Lean 4.36.0-rc2 against a copied zipper harness. The actual source bridge and entire audit require original-source CI acceptance.
+| E1 | Current original-source status | Weighted bound | Matches among post-sweep canonical residuals |
+|---|---|---:|---:|
+| 0RA | Accepted [46255517359](https://github.com/FlareZ123/bb6/actions/runs/46255517359) | 100006 | 12 |
+| 0RE | Accepted [46188727780](https://github.com/FlareZ123/bb6/actions/runs/46188727780) | 7014 | 6 |
+| 1LC | Accepted LC job [46189223899](https://github.com/FlareZ123/bb6/actions/runs/46189223899) | 7014 | 6 |
+| 1RD | Accepted [46206898206](https://github.com/FlareZ123/bb6/actions/runs/46206898206) | 13000 | 6 |
+| 0RF | Accepted RF job [46190856366](https://github.com/FlareZ123/bb6/actions/runs/46190856366) | 7014 | 14 |
+| 0LB | Candidate; first packed checkpoint source run [46293859440](https://github.com/FlareZ123/bb6/actions/runs/46293859440) failed on initial-zipper namespace. Corrected source; [46295079975](https://github.com/FlareZ123/bb6/actions/runs/46295079975) is a retry at an earlier revision. | 55000 | 8 |
+| 0RC | Complete discovery candidate; [46294951355](https://github.com/FlareZ123/bb6/actions/runs/46294951355) source gate in progress | 13000 | 12 |
+| 0RB | Complete discovery candidate; original-source gate did not finish | 100006 | 12 |
+| 0LA | **New complete discovery candidate**; source gate prepared | 7014 | 13 |
 
-## New nonhalting recurrence families
+The four-branch [241-residual composition](Raw55AcceptedSubset.md) has the four independent accepted Covers, but run [46283630999](https://github.com/FlareZ123/bb6/actions/runs/46283630999) failed in its combined Lean module; the disjunction and arithmetic proof fixes are on main. Its proposed Canonical37 graft has 277 hypotheses (36 unchanged representatives and 241 Raw55 residuals). The [LB/RF extension](Raw55AcceptedSubsetPlusLBRF.md) is candidate-only until LB and the combination are accepted. Agent25 is handling the broader source composition; do not duplicate its in-flight gates or count proposed roster sizes as accepted.
 
-For four exceptional 0RE machines, a blank-root finite prefix (31 moves) reaches a little-endian bit-list counter. A complete return increments the list, with cost 16 + 2 * lead(x), where lead counts initial ones. A fifth exceptional machine encodes each bit as four repeated bits and returns with cost 20 + 8 * lead(x). The 1LC counterparts have the same structural recurrence with costs 20 + 4 * lead(x) and 24 + 8 * lead(x), respectively. These are arbitrary-list inductions, not extrapolation of observed finite traces.
+## New 0LA complete discovery partition
 
-## Late finite witness
+Parent `1RB---_1RC---_0RD---_1LD0RE_---0LA_------`. Exact first-query candidate discovery uses the existing `fast_partition.cpp` at cap 1000, lookback 32.
 
-`1RB1LF_1RC1RB_0RD---_1LD0RE_1LF1RD_1LA0LE` first reaches its undefined C1 transition after 12989 live moves; choosing halt gives 12990 steps. This is a concrete counterexample to a proposed full Raw55 bound of 7014. The 1RD audit therefore targets 13000. The original-source last-query check is still pending.
+| Split | Cycle | Last | Open | FAR | N-gram | Affine sweeps | BiDFA |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16,107 | 288,836 | 73,296 | 8,330 | 7,525 | 599 | 171 | 35 |
 
-## Reproduction / gate
+The unclassified open count is zero. Open mass before certificate replay is 10,779,650; cycle mass 212,525,900; first-query bounded mass 20,835,075; total 244,140,625. Discovery maximum query 840 and cycle endpoint 979. No late last-hole leaf is needed, so the proposed weighted bound is 7,014. This is computational discovery evidence; the generated Lean `all_branch` must pass before promotion.
 
-- 0RE: `generate.py`, `Raw55RECounter.lean`, `far_seeds.txt`, `sweep_recipes.jsonl`. Manual coverage target `weighted-tnf-raw55-re-complete`, [run 46188727780](https://github.com/FlareZ123/bb6/actions/runs/46188727780), pinned commit 924990589e8c259c558a8df0cc9ca38b4a7b62eb.
-- 1LC and 1RD: `generate_siblings.py`, `siblings.json`, `Raw55LCCounter.lean`. Manual target `weighted-tnf-raw55-siblings`, [run 46189223899](https://github.com/FlareZ123/bb6/actions/runs/46189223899), pinned commit 45a49a1eb08a13951c476c49b4a92b27b21aba35.
+The exact compact certificate bank is [la_candidate.json.gz](la_candidate.json.gz). Decompress with Python `gzip.open(..., "rt")`; its uncompressed SHA-256 is `cfdbb65adadd454d920bc3e87167c88f7bf0c8465a9c8135a8cab66730962255`. It contains FAR seed codes, exact affine sweep recipes, n-gram row indices/widths/counts, and BiDFA parameters/expected sizes. The open roster and full tree hashes bind to the existing partition generator. BiDFA machine 2157 was reduced from a 26,008-state abstraction to 1,317 states with 127 predecessor edges by parameter refinement. The three largest n-gram certificates are checked through row-sharded proofs; sweep recipes are split into batches of 12. Reproduce with `python generate_siblings.py LA` from the repository environment and the manual coverage target `weighted-tnf-raw55-siblings-la`.
 
-Do not remove a global roster entry on these candidate results: source acceptance and remaining sibling coverage are mandatory.
+A complete accepted 0LA Cover would remove 13 additional five-hole canonical residuals, because the 0LA/0RC sweep cylinder is already removed. Literal mass and canonical residual count are different quantities.
 
+## Existing recurrence and finite-bound discoveries
 
-## Original-source acceptance and accepted-subset refinement
+The 0RE branch has four unrestricted little-endian binary counter families with entry 31 and return cost 16 + 2*lead(x), plus a four-bit block counter with cost 20 + 8*lead(x). The 1LC counterparts have costs 20 + 4*lead(x) and 24 + 8*lead(x). The accepted sources derive arbitrary-list induction, rather than extrapolating finite traces.
 
-The earlier candidate-only status above has since been partially superseded by successful original-source gates:
+The 1RD leaf `1RB1LF_1RC1RB_0RD---_1LD0RE_1LF1RD_1LA0LE` reaches undefined C1 after 12,989 live steps; choosing halt gives 12,990, refuting a uniform Raw55 bound of 7,014. The accepted 1RD sibling uses 13,000.
 
-- E1=0RE passed in [run 46188727780](https://github.com/FlareZ123/bb6/actions/runs/46188727780).
-- E1=1LC passed in the LC job of [run 46189223899](https://github.com/FlareZ123/bb6/actions/runs/46189223899).
-- E1=1RD passed independently in [run 46206898206](https://github.com/FlareZ123/bb6/actions/runs/46206898206).
-- E1=0RA passed in [run 46255517359](https://github.com/FlareZ123/bb6/actions/runs/46255517359).
+The 0LB leaf `1RB0LA_1RC---_0RD0RA_1LD0RE_0RF0LB_1LF0LA` reaches undefined B1 after 54,988 moves. `Raw55LongQuery.lean` and `emit_long_last.py` decompose this exact packed zipper run into 108 blocks of at most 512 steps; concatenation proves the same original last-hole query, with all four final check conditions independently kernel-checked. Original-source LB acceptance remains pending.
 
-The combined candidate in [Raw55AcceptedSubset.md](Raw55AcceptedSubset.md) uses only these four accepted branches and leaves 241 five-hole residual Covers. Its combined Lean source gate is run [46283630999](https://github.com/FlareZ123/bb6/actions/runs/46283630999) (pending at the time of this update). This is an intermediate conditional refinement, not a complete Raw55 Cover or a global maximality proof.
+## Next decisive test
 
-A separate prepared module, [Raw55Canonical37GraftAccepted.lean](Raw55Canonical37GraftAccepted.lean), replaces the single Raw55 representative in Canonical37 with those 241 residuals, giving a 277-entry roster. It contains a conditional exactness theorem: if all 277 Covers are discharged, the champion lower bound yields exact BB(6). This global graft has not yet passed its source gate because the Canonical37 package export is blocked by generated Raw57/Raw39 source indexing; the recursive source-copy and bridge-fixture fixes are now on main, but a fresh package run is still required.
-
-Do not count E1=0RB: its source audit [run 46272341244](https://github.com/FlareZ123/bb6/actions/runs/46272341244) ended with runner shutdown before the final theorem audit. Likewise, the 225-residual six-sibling candidate in `Raw55SiblingProgress.lean` uses additional 0RD/LB/RF branches and remains a separate unaccepted candidate.
-
-
-## Experimental extension
-
-A stronger but unvalidated candidate adds E1=0LB and E1=0RF to the accepted RA/RE/LC/RD1 composition, with proposed 219 residuals and a 255-entry Canonical37 graft. See [Raw55AcceptedSubsetPlusLBRF.md](Raw55AcceptedSubsetPlusLBRF.md). The LB/RF Covers have not yet passed an original-source gate; do not count the 219/255 figures as accepted.
+Accept the 0LA branch from original source, consume its exact canonical matches together with the other accepted branches, and continue to the remaining Raw55 representatives. Do not remove a global roster entry until the complete parent Cover and its global consumer pass source acceptance. The champion lower bound alone does not establish BB(6).

@@ -1845,7 +1845,11 @@ python "$root/generate_siblings.py" "$TAG"
 spec="$root/siblings.json"
 if [ "$TAG" = RC ]; then spec="$root/rc_candidate.json"; fi
 if [ "$TAG" = RA ]; then spec="im-results/agent25-raw55/ra_candidate.json"; fi
+if [ "$TAG" = LA ]; then spec="$root/la_candidate.json.gz"; fi
 extra=()
+if [ "$TAG" = LA ]; then
+  extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py --provenance-input im-results/agent1-ngram/ngram.cpp --provenance-input im-results/agent1-ngram/emit_ngram.py)
+fi
 if [ "$TAG" = RB ]; then
   spec="im-results/agent25-raw55/rb_candidate.json"
   extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
