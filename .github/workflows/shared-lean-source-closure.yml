@@ -138,7 +138,7 @@ jobs:
             test -f im-results/agent19-raw40-cut/prepare_a1lc_0lc.py
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean) ;;
+              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
@@ -414,13 +414,19 @@ jobs:
               python3 prepare_e0_child.py 1LE 0RB
               python3 prepare_e0_child.py 1LE 0RC
               ;;
-            */Raw40E0Five.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
+            */Raw40E0Five.lean|*/Raw40E0Six.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
               python3 prepare_a1le_e0.py
               python3 prepare_e0_child.py 0LE 0RE
               python3 prepare_e0_child.py 1LE 0RB
               python3 prepare_e0_child.py 1LE 0RC
               python3 prepare_e0re_recipe.py
               python3 prepare_e0_child.py 0LE 1RE
+              case "$PROOF_ROOT" in
+                */Raw40E0Six.lean|*/Raw40TenFamilyE0Count.lean)
+                  python3 prepare_e01rb_recipe.py
+                  python3 prepare_e0_child.py 0LE 1RB
+                  ;;
+              esac
               ;;
             *) exit 1 ;;
           esac
