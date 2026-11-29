@@ -70,8 +70,9 @@ def main():
     gen=out/'0LAgen'
     gen.mkdir(exist_ok=True)
     sys.path.insert(0,str(p.BIDFA))
-    from emit_rungram import emit
     from motif_quotient import minimize
+    sys.path.insert(0,str(ROOT/'im-results/agent11-raw56-radix'))
+    from emit_radix import emit as radix_emit
 
     qs=[dict(id=i-OFF,table=rows[i-OFF],p=param)
         for i,param in sorted(abstract.items()) if OFF<=i<OFF+COUNT]
@@ -86,13 +87,7 @@ def main():
         ns=f'BB6.Agent4Raw56.LE0LABiDFA{i}'
         d,g,states=minimize(z['table'],z['dfa'])
         assert len(states)<=z['states'] and sum(map(len,g))+2<=z['edges']
-        text='\n'.join([
-          'import FastBiDFA','set_option maxRecDepth 100000','set_option maxHeartbeats 0',
-          'namespace '+ns,
-          'open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA',
-          emit(i,z['table'],*d,[len(states),sum(map(len,g))+2]),
-          'end '+ns,''])
-        (gen/(mod+'.lean')).write_text(text)
+        assert radix_emit(z['table'],*d,gen/(mod+'.lean'),ns+f'.M{i}') == (len(states),sum(map(len,g))+2)
         proven[i]=ns+f'.M{i}'
         mods.append(mod)
 
@@ -180,7 +175,9 @@ end BB6.Agent4Raw56.LE0LA
     manifest=gen/'manifest.json'
     records=json.loads(manifest.read_text())
     for record in records:
+        if record[0] in mods: record[1]=['RadixBiDFA']
         if record[0]=='Raw56LE0LAGrowth': record[1]=['SweepPumping']
+    records.insert(0,['RadixBiDFA',['NGramCertificate']])
     records.extend([['Raw56LE0LAMacro',['SweepPumping','CanonicalPartial']],
                     ['Raw56LE0LAReplay',['Raw56LE0LAMacro']],['Raw56LE0LALate',['Raw56LE0LAReplay']],
                     ['Raw56LE0LAFull',['Raw56LE0LAAll','Raw56LE0LALate']]])
