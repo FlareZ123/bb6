@@ -37,6 +37,7 @@ The source-checked parent modules also prove:
 
 The two successful source-check runs are:
 - [Raw15 source check, run 46217838278](https://github.com/FlareZ123/bb6/actions/runs/46217838278), artifact multiparent-raw15-cut-certified (ID 15292197507).
+- [Raw15 corrected combined source check, run 46225853229](https://github.com/FlareZ123/bb6/actions/runs/46225853229), artifact multiparent-raw15-cut-certified (ID 15297005335).
 - [Raw26 source check, run 46217847414](https://github.com/FlareZ123/bb6/actions/runs/46217847414), artifact multiparent-raw26-cut-certified (ID 15292701405).
 
 The source-check workflow rejects sorryAx and native_decide. The generated child Cover proofs use the existing generic Agent46CanonicalCut.bound_of_residuals adapter; the only noncomputable axioms reported by the underlying generic adapter are the standard propext, Classical.choice, and Quot.sound.
@@ -53,7 +54,7 @@ The earlier Agent5 q0-held BlockFAR investigation contains two verified one-hole
 - Q00400A: B1=1RD and C0=0LB, with the remaining unique hole at A1; source-accepted run 45580736857, artifact q0-held-blockfar-Q00400A-runs-8.
 - Q00400B: B1=1RD and C0=0LB, with the remaining unique hole at E0; source-accepted run 45581935636, artifact q0-held-blockfar-Q00400B-runs-2.
 
-The current Raw15 generator now follows only the first-hole paths to these exact tables and emits Agent46CanonicalCut bounded leaves, using their existing source_never proofs converted to WeightedBound 1000. Its preliminary C++ summary reaches both targets and reports 1,906 residual cylinders with weighted mass 1,611,694,335,650; these two aggregate numbers remain pending the combined Lean source check. The first combined attempt exposed a duplicate flat BlockFAR module; the workflow now selects the Agent13 BlockFAR source per invocation and is rerunning.
+The current Raw15 generator follows only the first-hole paths to these exact tables and emits Agent46CanonicalCut bounded leaves, using their existing source_never proofs converted to WeightedBound 1000. The corrected combined Lean 4.36.0-rc2 source check (run 46225853229, artifact 15297005335) passed and proves the exact frontier_count 1,906 and multiplicity-weighted frontier_mass 1,611,694,335,650. The earlier combined attempt failed because of a duplicate flat BlockFAR module; the workflow now selects the Agent13 BlockFAR source per invocation.
 
 ## What this does not establish
 
