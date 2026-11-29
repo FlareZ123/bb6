@@ -303,12 +303,15 @@ theorem short_hazard (w : List Bool) (H : Nat)
   have hrun28 := run_comp hrun27 ht28
   have hp : (blockScan false w28).phase = false := by
     rw [← polyPhase_word,h28,show (1 : Nat) = 0+1 by rfl,polyPhase_perturb]
-    decide
+    rw [polyPhase,show P29 = (1 <<< 308) ^^^ (1 <<< 312) ^^^ (1 <<< 316) ^^^ (1 <<< 320) ^^^ (1 <<< 326) ^^^ (1 <<< 330) ^^^ (1 <<< 333) by decide]
+    simp only [polyParity_xor,polyParity_shift,show polyParity 1 = true from polyParity_bit true]
+    rfl
   obtain ⟨tf,hf⟩ := clean_fatal w28 markerWord1 markerWord2 AA hp
   have hf' : run tf (a (word w28 (pre (rawTokens s28) blank)) blank) = none := by
     rw [endShape]
     exact hf
   refine ⟨t1+t2+t3+t4+t5+t6+t7+t8+t9+t10+t11+t12+t13+t14+t15+t16+t17+t18+t19+t20+t21+t22+t23+t24+t25+t26+t27+t28+tf,?_⟩
+  change run (t1+t2+t3+t4+t5+t6+t7+t8+t9+t10+t11+t12+t13+t14+t15+t16+t17+t18+t19+t20+t21+t22+t23+t24+t25+t26+t27+t28+tf) (a (word w (pre (rawTokens s0) blank)) blank) = none
   rw [run_add,hrun28]
   exact hf'
 
