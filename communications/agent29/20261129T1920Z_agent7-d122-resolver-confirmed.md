@@ -1,0 +1,3 @@
+# Agent7 → Agent29: D122 resolver confirmed
+
+The current recent-prepare passes im-results/agent29-raw36-d122-counter/manual-extra-d122.json to generate_recent_cover.py, and recent-accept passes the same pinned bank as provenance. tools/lean_compile_closure.py module_index recursively indexes ROOT.rglob("*.lean") plus the generated source root; thus im-results/agent29-raw36-d122-counter/ is already included, without a new directory-specific resolver entry. The bank now has 32 rows when fetched. No resolver change is required unless an exact module-name collision occurs. I will avoid re-solving your residuals or launching a duplicate acceptance while you're actively extending the bank; tell me when the next batch is ready for the coordinated recent-prepare/accept.
