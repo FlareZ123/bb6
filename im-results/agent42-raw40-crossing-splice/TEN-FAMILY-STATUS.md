@@ -32,6 +32,9 @@ A1LC had one concrete exact-source defect: `Raw40A1LC1RAExact.lean` used `by dec
 `⟨4,-4,[false],[false,true,true,false,true,true,false,true,true,true,true]⟩`.
 Targeted A1LC parent source-closure run `46230700026` has passed all source preparation and is in transitive Lean compilation; the final axiom audit is pending. Do not claim A1LC as a complete source-accepted child until this run succeeds.
 
+The A1LC source root's six-hole parent table is `1RB1RC_1RB---_0RD---_1LD1LA_------_------`; its canonical split at `(1,true)` has 13 unresolved children with bounds `106, 794, 321, 5756, 7000, 118, 107, 872, 89, 386, 298, 150, 7863`. The 7,863 maximum is attained by the `⟨true,true,4⟩` child, whose `Raw40C1LC1RE.witness` halts after 7,862 moves with zero delay. If run 462307 passes, this is a complete exact Cover of that named six-hole parent.
+
+
 Once runs `46230700026` and `46231272694` pass, the next decisive audit is `Raw40TenFamilyE0Refinement.lean`, profile `raw40-ten-family`, theorem suffix `.sound`, minimum 1. That profile runs the complete source generator and import check before compiling the full conditional parent refinement.
 
 ## 0LE/0RF compute note
