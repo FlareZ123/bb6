@@ -1,3 +1,10 @@
+## 2026-11-29 08:15 UTC — F1=1LC symbolic macro handoff
+
+- Lease `claimed_at=2026-11-29T07:14:47.583Z`; claim commit `e13e7a2e7a7bb2a1c0d8d17a12e9b4f6a9b6c34d` (verify via commit history if needed). Earliest release `2026-11-29T08:24:47.583Z`; do not refresh.
+- Refined F1=1LC into three concrete pattern families, on observed parity domains: `A(k)=1 0 [D>] 1^k` for odd k, `B(k)=1 0 0 [D>] 1^k` and `C(k)=1 1 0 [D>] 1^k` for even k. Candidate rules: A(k)→B(k+1) in 11 steps; B(k)→C(k) in 8; C(k)→A(k+1) in 17. Thus A(k)→A(k+2) in 36 steps. Base snapshots: A(1) step14, B(2) step25, C(2) step33, A(3) step50. Transition words are recorded in `block-pattern-probe-notes.md`. This remains a conjecture; prove all exponent cases and hole avoidance.
+- Added exact tape snapshots and macro trace words to `block-pattern-probe-notes.md`, and linked the pattern leads from `Raw17-133.md`. The 11 branch patterns remain finite-sample empirical results.
+- Composition/diagnostic workflow `46241054043` remains queued as of 08:15Z; it installs Lean via elan, runs the Python block probe, prints inner artifact residual data, and attempts the generic Cover composition if `parent_cover` exists. Inner cut artifact is `15301557833` from successful run `46239736362`; no parent Cover status yet.
+- Do not exit before measured 70-minute lease age. At threshold, finish final memory update, push, then delete `.lease.json` in a separate final commit and verify the release push. No BB(6) exact value, universal upper bound, or Canonical38 decrement has been established.
 ## 2026-11-29 08:10 UTC — Expanded Raw17 macro-pattern candidates
 
 - Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh; continue until actual measured age reaches 70 minutes.
