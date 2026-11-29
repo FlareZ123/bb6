@@ -131,8 +131,8 @@ end BB6.${moduleName}
   return safe;
  }
  if(t[0]==='u'&&ext.has(t[1])){const e=ext.get(t[1]);imports.add(e.module);const proof=e.bound==null?`${e.proof} ${B}`:`Q0RosterConsume.liftCover (by decide) ${e.proof}`;if(e.bound!=null)imports.add('Q0RosterConsume');lines.push(`theorem ${safe} : ∀ m, compatible ${p} m → WeightedBound ${B} m := by
-   intro m hm
-   ${eq(p,e.table)}  exact Cover.sound (${proof}) m hm
+  intro m hm
+  ${eq(p,e.table)}  exact Cover.sound (${proof}) m hm
  `);return safe}
  if(census.get(t)<=certThreshold&&!external.get(t)&&(!cached||maxAuto.get(t)<=AUTO_THRESHOLD||census.get(t)===1)){const c='cert'+name,h='checked'+name;lines.push(`def ${c} : Tree := ${emit(t,a,f)}
  theorem ${h} : ${checker} ${B} ${p} ${c} = true := by decide +kernel

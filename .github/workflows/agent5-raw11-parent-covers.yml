@@ -88,6 +88,16 @@ jobs:
           for p in root.glob("*Kid*.lean"):
               s=p.read_text().replace("theorem safe := ",f"theorem safe : ∀ m, compatible parent m → WeightedBound {b} m := ")
               p.write_text(s)
+          # Older external-leaf modules contain a 3/2-space tactic block.
+          # Repair only this generator-specific layout before source checking.
+          import re
+          pattern = re.compile(r"(?m)^   intro m hm\n   (have hEq : [^\n]+ := BB6\.Agent47PhaseFrontier\.sameTable_sound \(by decide \+kernel\))\n  rw \[hEq\] at hm\n  exact Cover\.sound")
+          for p in root.glob("Agent5Raw11Extra*.lean"):
+              s=p.read_text()
+              fixed,n=pattern.subn(r"  intro m hm\n  \1\n  rw [hEq] at hm\n  exact Cover.sound",s)
+              if n:
+                  p.write_text(fixed)
+                  print(f"Repaired {n} external-cut tactic block(s) in {p.name}")
           PY
       - name: Validate generator configuration
         env:
