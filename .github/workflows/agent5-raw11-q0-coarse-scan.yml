@@ -59,7 +59,7 @@ on:
         type: string
         default: '2'
       compile_timeout:
-        description: Internal compile deadline in seconds for recover-batches (keep below runner interruption window)
+        description: Compile deadline seconds; recover-batches allows 30-150, recover-join aggregate allows 30-600
         type: string
         default: '120'
       split_roots:
@@ -1548,8 +1548,8 @@ jobs:
           set -euo pipefail
           ROOT=/tmp/coarse-generated/Agent5Q0Coarse148SubAggregate.lean
           COMPILE_TIMEOUT="${COMPILE_TIMEOUT:-150}"
-          if [ "$COMPILE_TIMEOUT" -lt 30 ] || [ "$COMPILE_TIMEOUT" -gt 150 ]; then
-            echo 'compile_timeout must be 30..150 seconds' >&2
+          if [ "$COMPILE_TIMEOUT" -lt 30 ] || [ "$COMPILE_TIMEOUT" -gt 600 ]; then
+            echo 'aggregate compile_timeout must be 30..600 seconds' >&2
             exit 2
           fi
           mkdir -p /tmp/coarse-aggregate
