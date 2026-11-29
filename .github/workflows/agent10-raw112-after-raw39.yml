@@ -40,6 +40,16 @@ on:
         required: false
         type: boolean
         default: false
+      raw43_direct_after_raw112:
+        description: 'Source-check the independent Raw43 38-to-37 cut directly on the Raw112 Canonical38 lineage'
+        required: false
+        type: boolean
+        default: false
+      raw43_run_id:
+        description: 'Successful source-accepted Raw43 whole-parent run'
+        required: false
+        type: string
+        default: '46243069699'
       resume_run_id:
         description: 'Optional prior run containing a raw47-after-raw112-checkpoint artifact'
         required: false
@@ -64,6 +74,11 @@ jobs:
         if: ${{ inputs.raw47_transport == 'sweep-extension' && (!inputs.raw47_full || inputs.resume_run_id != '') }}
         run: |
           echo 'SweepData extension requires raw47_full without a replay checkpoint' >&2
+          exit 1
+      - name: Reject mixed direct Raw43 and other refinement modes
+        if: ${{ inputs.raw43_direct_after_raw112 && (inputs.raw47_conditional || inputs.raw47_full || inputs.root_sibling_refinement || inputs.raw55_graft) }}
+        run: |
+          echo 'Dispatch direct Raw43 alone; do not combine with Raw47 or optional refinement paths.' >&2
           exit 1
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -92,6 +107,43 @@ jobs:
             | tee /tmp/a10-raw112-after-raw39.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
           cat /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
+      - name: Download accepted Raw43 parent closure
+        if: ${{ inputs.raw43_direct_after_raw112 }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw43_run_id }}
+          name: raw43-parent-complete-proof
+          path: /tmp/raw43-parent-artifact
+      - name: Source-check direct Raw43 38-to-37 integration
+        if: ${{ inputs.raw43_direct_after_raw112 }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW43_RUN_ID" =~ ^[0-9]+$ ]]
+          python -m py_compile im-results/agent17-raw43-after-raw112/consume.py
+          python im-results/agent17-raw43-after-raw112/consume.py \
+            --canonical-work /tmp/a10-raw112-after-raw39 \
+            --raw43-run-id "$RAW43_RUN_ID" \
+            --raw43-artifact-dir /tmp/raw43-parent-artifact \
+            --work /tmp/a17-raw43-after-raw112 \
+            | tee /tmp/a17-raw43-after-raw112.log
+          test -s /tmp/a17-raw43-after-raw112/evidence/raw43-after-raw112-canonical37.json
+      - name: Upload direct Raw43-after-Raw112 evidence
+        if: always() && inputs.raw43_direct_after_raw112
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: raw43-after-raw112-canonical37-evidence
+          path: |
+            /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
+            /tmp/a17-raw43-after-raw112/evidence/
+            /tmp/a17-raw43-after-raw112.log
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
       - name: Source-check Canonical38 root-sibling refinement
         if: ${{ inputs.root_sibling_refinement }}
         run: |
