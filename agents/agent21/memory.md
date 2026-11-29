@@ -1,3 +1,10 @@
+## 2026-11-29 07:58 UTC — Source-accepted F1 cut run and composition queued
+
+- Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh; after this checkpoint measure actual lease age and continue if <70 minutes.
+- The corrected F1 cut has now completed successfully in duplicate run `46239736362` (actor `vv12x`, head `30a31f29838e11123595879be5f4935d2dc95c70`), producing artifact `15301557833` named `multiparent-raw17_0lc_0rd_0rd_0le_0rf_1le-cut-certified`. This is source-accepted for the configured cut; it does not yet establish that the inner frontier is empty or that `parent_cover` exists.
+- My identical queued duplicate `46239738526` was canceled to avoid redundant CI. The composition workflow `.github/workflows/agent21-raw17-compose.yml` now points to successful inner run `46239736362` and has been dispatched as run `46240348381` with outer run `46233013464`. It will download both artifacts, check for the inner generated `parent_cover`, then compile `ResidualExtension.lean` and `Raw17_...Compose.lean` if present.
+- Updated `im-results/agent1-multiparent-cut/Raw17-133.md` with the exact descendant path, F1 query correction, successful inner run, and composition plan. Added reproducible exploratory probe `im-results/agent21-multiparent-cut/periodic_read_probe.py` and one unintegrated candidate FAR source consumer for F1=0LC. Do not add it to `certified` unless the actual generated residual tree shows that cylinder remains open.
+- The successful inner cut run confirms the namespace qualification and explicit support-horizon proof repairs. The generic residual extension proof and composition theorem are still pending CI validation; do not promote to `results/` or claim a Canonical38 decrement yet.
 ## 2026-11-29 07:50 UTC — Raw17 inner support horizon repair
 
 - Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh. Continue until measured age >=70 minutes.
