@@ -55,6 +55,12 @@ larger FAR frontier is then tested independently.
 - `Raw34D1RDC1LB.lean`: root composition draft. It has the exact 25-child
   split, direct halt/closed certificates, code-20 Cover, and E/F transports.
   It imports the seven generated representative modules.
+- `Raw34D1RDLive9.lean`: conditional D1=1RD parent interface. It uses the
+  C1=1LB Cover to reduce the previous Live10 hypothesis to nine remaining
+  live C1 branches; it does not itself close D1=1RD.
+- `.github/workflows/agent23-raw34-c1lb-parent.yml`: downloads the seven
+  representative child artifacts plus code 20 and the C1RB symmetry source,
+  then compiles the C1LB parent and the D1RD Live9 interface from source.
 - `generate-c1lb-b1child.mjs`: parameterized child generator.
 - `.github/workflows/agent23-raw34-c1lb-b1-child.yml`: manual source-check
   workflow; inputs select a representative B1 code and simulation cap.
