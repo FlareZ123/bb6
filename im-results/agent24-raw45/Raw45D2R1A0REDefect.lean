@@ -54,7 +54,7 @@ private theorem drainEven (n : Nat) (R : List Bool) :
 private theorem drainOdd (n : Nat) (R : List Bool) :
     run0 table (2*n) ⟨2,[true]++rep I n++[false],R⟩ =
       some ⟨2,[true,false],rep Z n++R⟩ := by
-  simpa only [List.nil_append] using sweepL table 2 [true] [] I Z 2 packetOdd n [false] R
+  simpa only [List.nil_append,List.cons_append] using sweepL table 2 [true] [] I Z 2 packetOdd n [false] R
 private theorem endOdd (R : List Bool) :
     run0 table 2 ⟨2,[true,false],R⟩ = some (F (Z++R)) := by rfl
 private theorem defectEnter (n : Nat) (R : List Bool) :
@@ -108,11 +108,11 @@ theorem finish (a j : Nat) :
   induction j generalizing a with
   | zero =>
     simpa only [finishCost,defect,rep,List.nil_append,Nat.mul_zero,Nat.add_zero,
-      List.append_assoc] using shift a [true]
+      List.append_assoc,List.cons_append] using shift a [true]
   | succ j ih =>
     have h1 : run0 table (4*a+12) (defect a (j+1)) =
         some (defect (a+2) j) := by
-      simpa only [defect,rep,List.append_assoc] using
+      simpa only [defect,rep,Z,List.append_assoc,List.cons_append] using
         shift a ([false]++rep Z j++[true,true])
     have H := join0 h1 (ih (a+2))
     have e : a+2+2*j+3 = a+2*(j+1)+3 := by omega
