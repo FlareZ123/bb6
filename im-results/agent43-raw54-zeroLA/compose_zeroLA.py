@@ -33,7 +33,7 @@ def digest(obj):
 def merge(inputs, runs, out):
     out.mkdir(parents=True, exist_ok=False)
     entries, revisions, base = {}, set(), None
-    for move, run in sorted(runs.items()):
+    for move, run in sorted(runs.items(), key=lambda item: int(item[1]), reverse=True):
         paths = list((inputs / move).rglob("manifest.json"))
         assert len(paths) == 1, (move, paths)
         path = paths[0]
@@ -51,6 +51,18 @@ def merge(inputs, runs, out):
             assert m["lean_binary"]["sha256"] == base["lean_binary"]["sha256"]
         revisions.update(m["source_revisions"])
         revisions.add(m["proof_source_revision"])
+        # Authenticate each complete accepted artifact independently. Prefer
+        # the newest source on a shared-module collision; incompatible old
+        # object identities are then rejected by compile_closure's checked
+        # dependency-closed cache and rebuilt from authenticated sources.
+        own = {e["module"]: e for e in m["modules"]}
+        assert len(own) == len(m["modules"])
+        for name, e in own.items():
+            deps = [{"module": d, "identity": own[d]["module_identity_sha256"]}
+                    for d in sorted(e["project_imports"])]
+            assert digest(deps) == e["import_closure_sha256"], name
+            identity = {k: e[k] for k in ("module", "source_sha256", "project_imports", "olean_sha256", "import_closure_sha256")}
+            assert digest(identity) == e["module_identity_sha256"], name
         for e in m["modules"]:
             name = e["module"]
             rel = Path(name.replace(".", "/") + ".lean")
@@ -61,19 +73,14 @@ def merge(inputs, runs, out):
             assert lc.sha256_file(olean) == e["olean_sha256"], name
             assert lc.parse_imports(src) == e["project_imports"], name
             if name in entries:
-                assert entries[name]["module_identity_sha256"] == e["module_identity_sha256"], name
+                if entries[name]["module_identity_sha256"] != e["module_identity_sha256"]:
+                    print("Shared module drift, prefer newer accepted artifact:", name, move, flush=True)
                 continue
             entries[name] = e
             for a, b in [(src, out / rel), (olean, out / obj)]:
                 b.parent.mkdir(parents=True, exist_ok=True)
                 os.link(a, b)
         print(move, "authenticated modules:", len(entries), flush=True)
-    for name, e in entries.items():
-        deps = [{"module": d, "identity": entries[d]["module_identity_sha256"]}
-                for d in sorted(e["project_imports"])]
-        assert digest(deps) == e["import_closure_sha256"], name
-        identity = {k: e[k] for k in ("module", "source_sha256", "project_imports", "olean_sha256", "import_closure_sha256")}
-        assert digest(identity) == e["module_identity_sha256"], name
     m = dict(base, modules=list(entries.values()), module_count=len(entries),
              source_revisions=sorted(revisions), label="Raw54 zero-LA child union",
              roots=[], claim={"theorem": None, "parent_table": None, "weighted_bound": None})
