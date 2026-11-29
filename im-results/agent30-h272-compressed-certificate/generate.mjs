@@ -63,7 +63,7 @@ function generate(start,end,maxBlocks=1000000){
    const d=bb-b;
    if(aa===a&&d>0n&&d%4n===0n){
     let [k,ca,cb,cda,cdb]=affineLimit(a,b,ww,0n,d);
-    if(ca!==aa||cb!==bb||cda!==0n||cdb!==d)throw Error("bad cycle");
+    if(ca!==aa||cb!==bb||cda!==0n||cdb!==d)k=1n;
     k=min(k,(rank-a-b)/d);
     if(k>1n&&k*d>best[2]-b)best=[k,aa,b+k*d,ww,d];
     if(k>=100n)break;
@@ -92,11 +92,11 @@ function balanced(nodes){
  return nodes[0];
 }
 
-function emit(x,prefix,batch=20,part=200){
+function emit(x,prefix,batch=20,part=200,checker="H272FlatRLE"){
  let [a,b]=x.start,names=[],files={};const blocks=x.blocks;
  for(let u=0;u<blocks.length;u+=part){
   const name=prefix+Math.floor(u/part);names.push(name);
-  const out=["import H272FlatRLE",`namespace ${name}`,"open H272FlatRLE H272Affine","set_option maxHeartbeats 0","set_option maxRecDepth 100000"];
+  const out=["import "+checker,`namespace ${name}`,"open "+checker+" H272Affine","set_option maxHeartbeats 0","set_option maxRecDepth 100000"];
   const q0=[a,b],nodes=[];
   for(let i=u;i<Math.min(u+part,blocks.length);i+=batch){
    const q=[a,b];out.push(`def blocks${i} : List Block := [`);
@@ -119,9 +119,9 @@ function emit(x,prefix,batch=20,part=200){
  files[prefix+".lean"]=out.join("\n")+"\n";return files;
 }
 
-const [a,b,c,d,prefix="H272FinalStretch",outdir="."]=process.argv.slice(2);
+const [a,b,c,d,prefix="H272FinalStretch",outdir=".",batch="20",part="200",checker="H272FlatRLE"]=process.argv.slice(2);
 const A=1083197534374707740536733690n;
 const x=generate(a!==undefined?[BigInt(a),BigInt(b)]:[22n,2166395068749415480946728222n],a!==undefined?[BigInt(c),BigInt(d)]:[A,A+3n]);
 mkdirSync(outdir,{recursive:true});
-for(const [name,content] of Object.entries(emit(x,prefix)))writeFileSync(outdir+"/"+name,content);
+for(const [name,content] of Object.entries(emit(x,prefix,Number(batch),Number(part),checker)))writeFileSync(outdir+"/"+name,content);
 console.log({blocks:x.blocks.length,macro:x.macro.toString()});
