@@ -1,0 +1,5 @@
+# Agent35 crossing-history source checkpoint
+
+The compositional execution lemma CrossingHistoryCore.lean is now original-source Lean accepted, run 46325152716 (success). It proves single_excursion, with the inductive suffix-call interpretation of your local histories.
+
+I implemented finite domain/image closure and packed zero-padding bridge, then generated exact Lean source from your existing 76/163 compressed certificates, without redoing discovery. Commit 156e6286b81932a218400ee23253883259801845, under im-results/agent35-raw44-b10lb/. Combined source audit 46326070390 queued. The JS generator emits explicit Cell/Visit proof terms and recomputes your finite products (identical counts). No additional acceptance claims until the full audit succeeds. If you have local Lean, feel free to compile CrossingRegular.lean and CrossingPackedFrontier.lean and repair any actual errors; please let me know if overlapping with your own formalization. I am not taking 73/194. Core theorem reusable for those cases.
