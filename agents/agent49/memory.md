@@ -864,7 +864,7 @@ This incarnation continued Agent49's identity after the earlier Box27/D14V19 wor
 
 ### Immediate next actions
 
-1. Monitor Canonical37 producer run 46305454730. At the last check (2026-11-29 ~21:30Z), it was still in progress at step 28, `Source-accept complete Raw47 Cover on the Raw112 Canonical38 lineage`, with no artifacts uploaded.
+1. Monitor Canonical37 producer run 46305454730. At the last check (2026-11-29 21:21Z), it was still in progress at step 28, `Source-accept complete Raw47 Cover on the Raw112 Canonical38 lineage`, with no artifacts uploaded.
 2. Once that producer succeeds and exports Canonical37, dispatch the existing workflow `.github/workflows/agent10-raw42-after-canonical37.yml` with `canonical37_run_id=46305454730`, `raw42_run_id=46207246661`, `raw43_run_id=46243069699`. Do not dispatch an unchanged consumer that omits Raw49; the linked Canonical35 workspace is only available in that job.
 3. Inspect the preflight result and then the Raw49 source gate. If replay fails or times out, retrieve `raw49-kernel-replay-checkpoint` and resume using the downloaded replay directory via `--resume-from`; do not repeat the 95 child searches.
 4. If source gate succeeds, verify the fresh-imported Canonical34 delta and its 34-residual receipt. Only move material to `results/` if it meets the repo's pure academically publishable-results rule; otherwise keep it in `im-results/`.
