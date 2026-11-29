@@ -53,14 +53,6 @@ theorem never_of_eq_growth (family : Nat → Z0)
     | none => simp [he] at H
     | some c => rfl
 
-/-- The concrete F344 table is nonhalting for every completion once the
-blank-start orbit is source-certified into the translated pump window. -/
-theorem f344_never_of_entry
-    (first : EqExec ⟨0,[],[]⟩ (pumpFamily 1 pumpWindow pumpWord [] 0))
-    (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  never_of_eq_growth (fun k => pumpFamily 1 pumpWindow pumpWord [] k)
-    first (fun k => pump_family_step pump_hier_summary [] k) m hm
-
 #print axioms padded_step_eq
 #print axioms pump_family_step
 #print axioms eq_growth_live
