@@ -1,5 +1,4 @@
 import Raw54RootCompose
-import Raw54OneRDGraft
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option autoImplicit false
@@ -7,7 +6,6 @@ namespace BB6.Agent8Raw54
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8TNFPath
 open BB6.Agent50TNFPilot BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent47PartialAudit
 open BB6Coverage.Agent10ZipAudit
-open BB6.Agent8Raw54.OneRDGraft
 
 /-- The twelve Raw54 E1 child moves not in the four automatic cycles or
     the eight independently source-certified children. -/
@@ -55,6 +53,14 @@ theorem root_cover_of_eight_and_remaining12
     | simp [rootCycle] at hnc
 
 
+/-- Monotonicity for the function-shaped child premises used by the root cut. -/
+private theorem liftWeightedBound {p : PartialMachine} {a b : Nat}
+    (h : a ≤ b)
+    (c : ∀ m, compatible p m → WeightedBound a m) :
+    ∀ m, compatible p m → WeightedBound b m := by
+  intro m hm k d hk hd
+  exact Nat.le_trans (c m hm k d hk hd) h
+
 /-- The same eight certified children can be lifted to any larger common
     bound, while the twelve residual child covers are supplied at that bound.
     This is the reusable interface for integrating 100000-bound child
@@ -79,14 +85,14 @@ theorem root_cover_of_eight_and_remaining12_at
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
   all_goals cases w <;> cases r
   all_goals first
-    | exact liftCover hB h0LE
-    | exact liftCover hB h0RA
-    | exact liftCover hB h0RB
-    | exact liftCover hB h0RC
-    | exact liftCover hB h0RE
-    | exact liftCover hB h0RF
-    | exact liftCover hB h1RC
-    | exact liftCover hB h1RE
+    | exact liftWeightedBound hB h0LE
+    | exact liftWeightedBound hB h0RA
+    | exact liftWeightedBound hB h0RB
+    | exact liftWeightedBound hB h0RC
+    | exact liftWeightedBound hB h0RE
+    | exact liftWeightedBound hB h0RF
+    | exact liftWeightedBound hB h1RC
+    | exact liftWeightedBound hB h1RE
     | exact hRemaining _ (by decide)
     | simp [rootCycle] at hnc
 
