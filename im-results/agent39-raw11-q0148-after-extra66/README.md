@@ -17,7 +17,7 @@ This is a local Raw11 reduction only. It does **not** change Canonical38, and no
 - no `sorryAx` or `native_decide`;
 - the standard axiom profile `[propext, Classical.choice, Quot.sound]` for both Cover theorems.
 
-The workflow requires the successful q0-148 recover-join run ID and the successful Extra66 147→146 consumer run ID. The other predecessor IDs default to the already accepted Raw11 299→148, Extra132, Extra140, Extra29, Extra29 consumer, and the current Extra66 parent run; update the Extra66 parent run ID if a later retry supersedes it.
+The workflow requires the successful q0-148 recover-join run ID and the successful Extra66 147→146 consumer run ID. It also checks the q0-148 parent manifest's `proof_source_revision` against the frozen `8aa64f70a33c32db7f795e9a438545bf8384e4c8`, and the Extra66 parent manifest against `d1cf284c3dffc212a4c84940c9d361de8141bd01` (override the latter if a resumed parent preserves a different declared revision). The Extra66 consumer artifact's `source-sha256.txt` is checked against the exact tracked source file. The other predecessor IDs default to the already accepted Raw11 299→148, Extra132, Extra140, Extra29, and Extra29 consumer runs.
 
 ## Current status at preparation
 
