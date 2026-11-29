@@ -69,3 +69,11 @@ Reproduce hard proofs by extracting hard-core.tar.xz into a scratch directory al
 - Added `Raw30ZeroLBCompleteAssembly.lean`. Once the four remaining child roots are source accepted, it imports `Raw30ZeroLARoot`, `Raw30OneLARoot`, `Raw30ZeroLERoot`, and `Raw30OneLERoot`, then applies `cover_of_remaining_four` to obtain a complete weighted-2000 Cover of the entire Raw30/0LB cylinder.
 - This file is intentionally not yet kernel-accepted: the four root modules do not yet have accepted artifacts. Current child builds are OneLE run [46245358640](https://github.com/FlareZ123/bb6/actions/runs/46245358640) (in progress), ZeroLA run [46246464142](https://github.com/FlareZ123/bb6/actions/runs/46246464142) (queued), ZeroLE run [46246797648](https://github.com/FlareZ123/bb6/actions/runs/46246797648) (queued), and a fresh OneLA workflow dispatch was submitted at 09:21 UTC; Actions run listing is temporarily rate-limited, so recover its run ID after the API reset.
 - If all four child runs pass their standard-axiom gates, add their immutable artifact IDs/digests to the assembly workflow, download them alongside the six already accepted roots, compile `Raw30ZeroLBCompleteAssembly.lean`, and verify `BB6.Agent32Raw30ZeroLB.cover` has only `[propext, Classical.choice, Quot.sound]`.
+
+
+## 2026-11-29T09:24:59.884Z — Four-child parent assembly source accepted
+
+- The corrected FourAssembly workflow run [46246400037](https://github.com/FlareZ123/bb6/actions/runs/46246400037) passed. It compiled `Raw30ZeroLBFourAssembly.lean` and the `cover_of_remaining_four` theorem with the standard axiom profile.
+- Artifact [15303998658](https://github.com/FlareZ123/bb6/actions/runs/46246400037/artifacts/15303998658), 209,254 bytes, SHA-256 `73e5dfd3014964bf15967748bbb390f2caa5839d33d7115e18c149b568d7f472`.
+- This is a source-accepted **conditional** weighted-2000 Cover of the 0LB parent, with exactly four child Covers as hypotheses. It is not a complete 0LB parent Cover and does not yet remove Raw30 from Canonical38.
+- The stronger `Raw30ZeroLBFourRefine.lean` exact-frontier/mass proof (four residual children, mass 1,464,843,750 = 24%) is pending integrated run [46246840793](https://github.com/FlareZ123/bb6/actions/runs/46246840793).
