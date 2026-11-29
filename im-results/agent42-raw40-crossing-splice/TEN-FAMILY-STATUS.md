@@ -19,7 +19,7 @@ The 74 residual cylinders remain explicit unresolved obligations. This is not a 
 
 - `Raw40TenFamilyCount.lean`: source-accepted in CI run `46182712912`; exact count 115/189, leaving 74.
 - `Raw40E0Four.prune_sound`: source-accepted in CI run `46191252714`; see [the published four-cylinder pruning result](../../results/2026-11-28-raw40-e0-four-prune-agent19.md).
-- The exact `Raw40A0LEE00RBExact.lean` source is byte-identical to its successful original-source audit version at `9cfe86bf3f54c6ec87642255f9e94c81cedf5ade` (run `46220018975`). The 0LE/0RB child is individually source-accepted.
+- The exact `Raw40A0LEE00RBExact.lean` source is byte-identical to its successful original-source audit version at `9cfe86bf3f54c6ec87642255f9e94c81cedf5ade` (run `46220018975`). The 0LE/0RB child is individually source-accepted; see the [published exact child result](../../results/2026-11-29-raw40-a0le-e0-0rb-exact-child.md).
 - The six-child E0 wrapper was previously checked with abstract interface stubs, not a full actual-source closure. The new `Raw40E0Seven.lean` composes E0Six with the source-accepted 0LE/0RB child at common weighted bound 9475.
 - `Raw40TenFamilyE0Count.lean` now states a conditional seven-child pruning theorem and the exact 67-entry residual count. Source-closure run `46231272694` is compiling this root under profile `raw40-e0-child`, axiom target `.prune_sound_and_count_seven`. The source-generation step, including regeneration of the 0LE/0RB recipe, passed; the final Lean compile and axiom audit are pending.
 - `Raw40TenFamilyE0Refinement.lean` now composes E0Seven with the ten-family parent refinement and states 67 residuals. It is not source-accepted yet and is not a complete parent Cover.
