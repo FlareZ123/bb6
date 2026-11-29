@@ -17,7 +17,7 @@ residual count 58 (`Raw40E0Sixteen.lean`,
 child gives the stronger seventeen-child candidate
 (`Raw40E0SeventeenLF.lean`) at the same sharp bound, with proposed
 conditional residual count 57; original-source audit 46286855327 is pending.
-Five further individual exact child audits have passed since E0Eight.
+Six further individual exact child audits have passed since E0Eight.
 The 1LA attaining witness proves sharpness of the candidate common bound.
 
 All tables have fixed entries A0=1RB, B0=1RC, C0=0RD, D0=1LD, D1=1LA;
@@ -36,7 +36,7 @@ A1 and E0 identify the child.
 | 0LE | 0RC | 3131 | 2831 | 2455 | 372 | 0 | 3 | 1 | accepted 46254297064 |
 | 0LE | 1LB | 20041 | 2337 | 1907 | 425 | 2 | 0 | 3 | accepted 46254907125 |
 | 0LE | 0LB | 6253 | 2694 | 2148 | 538 | 0 | 0 | 8 | accepted 46255786319 |
-| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 | corrected 32-one witness; source re-audit 46285539740 pending |
+| 0LE | 1RD | 1574 | 2933 | 2554 | 372 | 4 | 0 | 3 | accepted exact theorem 46285539740 |
 | 0LE | 1RC | 9465 | 2866 | 2475 | 384 | 0 | 0 | 7 | accepted 46257280062 |
 | 0LE | 1LA | 20938 | 3499 | 2959 | 531 | 0 | 0 | 9 | accepted 46258031869 |
 | 0LE | 1RF | 718 | 5723 | 5546 | 173 | 4 | 0 | 0 | candidate exact root prepared |
