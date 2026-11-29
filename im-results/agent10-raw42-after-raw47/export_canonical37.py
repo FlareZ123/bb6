@@ -35,6 +35,7 @@ EVIDENCE_FILES = (
     "replay-stage-index.json",
     "raw39-parent-accepted.json",
     "raw39-la-source-manifest.json",
+    "raw39-object-merge.json",
 )
 
 
@@ -95,6 +96,51 @@ def make_replay_descriptor(entry: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def raw39_la_source_pin(evidence: Path, source: Path, object_path: Path) -> dict:
+    parent = json.loads((evidence / "raw39-parent-accepted.json").read_text(encoding="utf-8"))
+    manifest = json.loads((evidence / "raw39-la-source-manifest.json").read_text(encoding="utf-8"))
+    merge = json.loads((evidence / "raw39-object-merge.json").read_text(encoding="utf-8"))
+    producer = parent["producers"]["0LA"]
+    assert manifest["artifact_name"] == "raw39-0LA-semantic-proof"
+    assert str(manifest["workflow"]["run_id"]) == str(producer["run_id"])
+    assert manifest["proof_source_revision"] == producer["source_revision"]
+    entries = [item for item in manifest.get("modules", [])
+               if item.get("module") == "Raw39LAComplete"]
+    assert len(entries) == 1
+    entry = entries[0]
+    assert source.is_file() and sha(source) == entry["source_sha256"]
+    assert object_path.is_file()
+    canonical_sha = sha(object_path)
+    if canonical_sha == entry["olean_sha256"]:
+        merge_mode = "identical-object"
+        audit = None
+    else:
+        matches = [
+            item for item in merge.get("kernel_equivalent_duplicates", [])
+            if item.get("module") == "Raw39LAComplete.olean"
+            and item.get("raw39_sha256") == entry["olean_sha256"]
+            and item.get("canonical_sha256") == canonical_sha
+        ]
+        assert len(matches) == 1, (
+            "Raw39LAComplete canonical object differs without the exact "
+            "Lean kernel-equivalence audit"
+        )
+        merge_mode = "kernel-equivalent-object"
+        audit = matches[0]
+    assert not merge.get("conflicts"), "Raw39 parent merge retained object conflicts"
+    return {
+        "producer_run_id": str(producer["run_id"]),
+        "producer_artifact_id": int(producer["artifact_id"]),
+        "producer_artifact_sha256": producer["artifact_sha256"],
+        "producer_source_revision": producer["source_revision"],
+        "source_sha256": entry["source_sha256"],
+        "producer_olean_sha256": entry["olean_sha256"],
+        "canonical_olean_sha256": canonical_sha,
+        "object_merge_mode": merge_mode,
+        "kernel_equivalence_audit": audit,
+    }
+
+
 def copy_replay_tree(source: Path, destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     if source.is_dir():
@@ -143,12 +189,13 @@ def prepare(args: argparse.Namespace) -> int:
         check=True,
     )
     raw39_source = output / "Raw39LAComplete.lean"
-    assert raw39_source.is_file() and sha(raw39_source) == raw39_entry["source_sha256"]
     raw39_objects = list(work.rglob("Raw39LAComplete.olean"))
-    assert raw39_objects and all(
-        sha(object_path) == raw39_entry["olean_sha256"]
+    assert raw39_objects, "missing Raw39LAComplete object in reconstructed Canonical37 environment"
+    raw39_pins = [
+        raw39_la_source_pin(evidence, raw39_source, object_path)
         for object_path in raw39_objects
-    ), "Raw39LAComplete object does not match the accepted 0LA producer manifest"
+    ]
+    assert len({item["canonical_olean_sha256"] for item in raw39_pins}) == 1
 
     # Real generated bridges plus any actual Lean sources retained by the
     # Raw39/Raw47 transport steps.
@@ -395,10 +442,13 @@ def package(args: argparse.Namespace) -> int:
     assert root_entry["olean_sha256"] == raw47["root_olean_sha256"]
     assert root_entry["source_sha256"] == raw47["source_sha256"]
     raw39la_entry = module_map["Raw39LAComplete"]
-    assert raw39la_entry["source_sha256"] == raw39_entry["source_sha256"]
-    assert raw39la_entry["olean_sha256"] == raw39_entry["olean_sha256"]
-    assert sha(output / "sources" / "Raw39LAComplete.lean") == raw39_entry["source_sha256"]
-    assert sha(output / "Raw39LAComplete.olean") == raw39_entry["olean_sha256"]
+    raw39_pin = raw39_la_source_pin(
+        evidence_dir,
+        output / "sources" / "Raw39LAComplete.lean",
+        output / "Raw39LAComplete.olean",
+    )
+    assert raw39la_entry["source_sha256"] == raw39_pin["source_sha256"]
+    assert raw39la_entry["olean_sha256"] == raw39_pin["canonical_olean_sha256"]
 
     for name in EVIDENCE_FILES:
         source = evidence_dir / name
@@ -434,6 +484,7 @@ def package(args: argparse.Namespace) -> int:
         "previous_residual_count": 38,
         "remaining_residual_count": 37,
         "raw47_parent_run_id": RAW47_RUN_ID,
+        "raw39_la_source_pin": raw39_pin,
         "module_count": len(modules),
         "object_count": len(modules),
         "total_object_bytes": total_object_bytes,
