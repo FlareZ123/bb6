@@ -95,7 +95,7 @@ def canonical_source(work):
     raw57_object_sha = sha(raw57_object)
     ensure(delta_report["delta_objects"]["Raw57ParentCover.olean"] == raw57_object_sha,
            "Raw57ParentCover object differs from accepted Canonical40 delta")
-    source, source_ns, source_names = c.extra.generate(
+    source, source_ns, source_names = ca.c.extra.generate(
         ["57"], prior41, RAW57_PRIOR_NS, work
     )
     ensure(source_ns == ca.RAW57_NS and source.name == "Canonical40Extra57.lean",
@@ -106,11 +106,11 @@ def canonical_source(work):
     source_check_dir = work / "canonical40-extra57-source-check"
     source_check_dir.mkdir()
     recompiled_root = source_check_dir / "Canonical40Extra57.olean"
-    source_log = c.a68.compile_module(
+    source_log = ca.c.a68.compile_module(
         source, recompiled_root, dict(os.environ, LEAN_PATH=str(linked)),
         evidence / "canonical40-extra57-source-check.log",
     )
-    source_profiles = c.selected.gate(source_log, source_names)
+    source_profiles = ca.c.selected.gate(source_log, source_names)
     ensure(set(source_profiles) == set(source_names), "incomplete Canonical40Extra57 axiom report")
     ensure(all(set(v) <= ALLOWED for v in source_profiles.values()),
            "nonstandard Canonical40Extra57 source axioms")
