@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, rootCut]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, rootCut]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -599,4 +599,57 @@ jobs:
             /tmp/zerolb-choice-check.log
             /tmp/zerolb-choice-generated
           if-no-files-found: ignore
+          retention-days: 90
+
+  lb-ledger:
+    if: inputs.mode == 'lbLedger'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-zero-lb-census
+          run-id: '46239503671'
+          github-token: ${{ github.token }}
+          path: /tmp/lb-census
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-zero-lb-residual-bank
+          run-id: '46239503671'
+          github-token: ${{ github.token }}
+          path: /tmp/lb-far
+      - name: Replay frozen witnesses and check factored numeric ledger
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54/next
+          W=/tmp/lb-ledger
+          G="$W/generated"
+          F=$(find /tmp/lb-far -name hits.tsv -print -quit)
+          C=/tmp/lb-census/open.txt
+          mkdir -p "$W"
+          test -f "$F"
+          python im-results/agent13-coverage/unpack.py
+          python "$D/prepare_lb_ledger.py" "$C" "$F" "$W/replay" "$G" 2>&1 | tee "$W/generate.log"
+          NS=BB6.Agent8Raw54.LBResidualClosed.coveredCodes
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --label "Raw54 E1=0LB exact numeric residual coverage" --theorem "$NS" --weighted-bound 2000000 --provenance-input "$C" --provenance-input "$F" "$G/Raw54LBResidualClosed.lean" 2>&1 | tee "$W/check.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/check.log" "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-zerolb-code-ledger
+          path: |
+            /tmp/lb-ledger/generated
+            /tmp/lb-ledger/compiled
+            /tmp/lb-ledger/generate.log
+            /tmp/lb-ledger/check.log
+          if-no-files-found: warn
           retention-days: 90
