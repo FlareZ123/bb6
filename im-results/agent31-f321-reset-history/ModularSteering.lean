@@ -721,4 +721,6 @@ theorem positive_vertical_shift_multiple (k m t : Nat)
 end BB6.Agent31F321ModularSteering
 
 #print axioms BB6.Agent31F321ModularSteering.odd_power_period
+#print axioms BB6.Agent31F321ModularSteering.positive_vertical_shift_uniform
+#print axioms BB6.Agent31F321ModularSteering.positive_vertical_shift_multiple_uniform
 #print axioms BB6.Agent31F321ModularSteering.positive_vertical_shift
