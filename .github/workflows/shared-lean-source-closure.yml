@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb"]
+        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -97,6 +97,30 @@ jobs:
           run-id: ${{ inputs.raw46_precompiled_run_id }}
           name: compiled-lean-source-closure
           path: /tmp/raw46-oneLB-precompiled
+      - name: Download accepted Raw13 semantic dependency closure for Raw132 RFLE
+        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46037817669
+          name: raw13-closure-certified
+          path: /tmp/raw132-deps
+      - name: Download source-accepted Raw133 multiparent scanner and closure
+        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46228796517
+          name: multiparent-raw133-cut-certified
+          path: /tmp/raw132-raw133
+      - name: Download source-accepted Raw30 packed checker objects for Raw132
+        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46227430444
+          name: raw30-packed-OneRD
+          path: /tmp/raw132-raw30
       - name: Validate the exact chosen source
         env:
           PROOF_ROOT: ${{ inputs.root }}
@@ -181,6 +205,14 @@ jobs:
             test -f "$PROOF_ROOT"
             test -s /tmp/raw46-oneLB-precompiled/manifest.json
             test -d /tmp/raw46-oneLB-precompiled/compiled
+          elif [[ "$PREPARATION_PROFILE" == "raw132-rfle-1la" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent20-raw132/Raw132RFLELA.lean"
+            test -s im-results/agent47-raw132-rfle/prepare_1la.sh
+            test -s im-results/agent20-raw132/Raw132RFLELA.lean
+            test -s im-results/agent20-raw132/raw132-packed-tools.tar.gz
+            test -d /tmp/raw132-deps
+            test -d /tmp/raw132-raw133
+            test -d /tmp/raw132-raw30
           else
             test "$PREPARATION_PROFILE" = "raw40-a0la"
             if [[ "$RAW40_CHILD" == "1LB" ]]; then
@@ -511,8 +543,13 @@ jobs:
             --label raw36-d101-precompiled-dependencies \
             --jobs 4
           test -s /tmp/d112-deps/precompiled-manifest.json
+      - name: Build and kernel-check Raw132 RFLE F1=1LA child
+        if: ${{ inputs.preparation_profile == 'raw132-rfle-1la' }}
+        run: |
+          set -euo pipefail
+          bash im-results/agent47-raw132-rfle/prepare_1la.sh
       - name: Compile exact transitive Lean source, reject compiler errors
-        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
+        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw132-rfle-1la' }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
           PREPARATION_PROFILE: ${{ inputs.preparation_profile }}
@@ -575,7 +612,7 @@ jobs:
             --label "standalone source closure ${PROOF_ROOT}" \
             "${overrides[@]}" "${precompiled[@]}" "${claims[@]}" "${provenance[@]}" "$PROOF_ROOT" 2>&1 | tee /tmp/lean-source-closure/compile.log
       - name: Audit printed theorem axiom dependencies
-        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
+        if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw132-rfle-1la' }}
         env:
           PROOF_ROOT: ${{ inputs.root }}
           SUFFIX: ${{ inputs.theorem_suffix }}
@@ -732,6 +769,21 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Commit source-checked Raw132 RFLE 1LA Cover
+        if: ${{ success() && inputs.preparation_profile == 'raw132-rfle-1la' }}
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 47"
+          git config user.email "agent47@users.noreply.github.com"
+          find im-results/agent20-raw132/proof1LA -type f -name '*.lean' -print0 | xargs -0 -r git add
+          if git diff --cached --quiet; then
+            echo "No generated Raw132 RFLE 1LA proof sources to commit"
+            exit 1
+          fi
+          git commit -m "Agent 47: source-check Raw132 RFLE 1LA child Cover"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
       - name: Preserve compiled source closure, manifest and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -745,6 +797,8 @@ jobs:
             im-results/agent18-raw36-d112-far/generated/
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
             im-results/agent12-raw46-oneLB/generated/
+            ${{ runner.temp }}/raw132-rfle-1la/
+            im-results/agent20-raw132/proof1LA/
             im-results/agent12-raw46/Raw46RootAfter1LB.lean
           if-no-files-found: ignore
           retention-days: 30
