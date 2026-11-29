@@ -45,7 +45,7 @@ jobs:
         if: inputs.target == 'four_root_anchor_bridge' || inputs.target == 'd2_first_exception_rejoin'
         env:
           TARGET: ${{ inputs.target }}
-          LEAN_PATH: im-results/agent31-cryptid-boundary:im-results/agent25-cryptid-doublezero:im-results/agent32-cryptid-third:im-results/agent32-cryptid-padding:im-results/agent35-cryptid-code:im-results/agent35-d-regular-certificate:im-results/agent2-cryptid-continuity:im-results/agent36-cryptid-trace:im-results/agent26-d-phase-bands:im-results/agent31-d-exceptional:im-results/agent2-packet-shift:im-results/agent37-d2-root
+          LEAN_PATH: im-results/agent31-cryptid-boundary:im-results/agent25-cryptid-doublezero:im-results/agent32-cryptid-third:im-results/agent32-cryptid-padding:im-results/agent35-cryptid-code:im-results/agent35-d-regular-certificate:im-results/agent2-cryptid-continuity:im-results/agent36-cryptid-trace:im-results/agent26-d-phase-bands:im-results/agent31-d-exceptional:im-results/agent2-packet-shift:im-results/agent37-root-language-pilot:im-results/agent37-d2-root
         run: |
           set -euo pipefail
           python3 -m pip install --quiet filelock
@@ -118,6 +118,7 @@ jobs:
             for module in EOneTripleReturn NoEarlierF E111FirstReturn PrefixNoF ATenFirstReturn ACodeFirstReturn PrefixENoFSource; do
               lean -DmaxRecDepth=8192 -o "$D/$module.olean" "$D/$module.lean"
             done
+            lean -o im-results/agent37-root-language-pilot/E110111Pairs.olean im-results/agent37-root-language-pilot/E110111Pairs.lean
             lean -DmaxRecDepth=8192 -o "$P/E110111First.olean" "$P/E110111First.lean"
             for module in A1100First A110111 A110111First AExceptionalClosure A110111CodeFirst; do
               lean -DmaxRecDepth=8192 -o "$B/$module.olean" "$B/$module.lean"
