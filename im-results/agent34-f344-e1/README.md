@@ -1,34 +1,25 @@
-# Raw0 F344 E1 sibling frontier
+# Raw0 F344 E1 parent: fourteen new sibling closures
 
-**Status:** Four complete E1 children locally kernel-checked at weighted bound 7014, using exact source-accepted Raw133 dependency objects. Three further conditional cuts checked. Remaining source checks and the original Raw0 graft join are pending. This is not an unconditional Raw0 Cover or a global residual decrement.
+**Status: locally kernel-checked conditional parent theorem.** All fourteen previously open E1 siblings are now closed at weighted bound 7014, using exact source-accepted Raw133 dependency objects. The sole premise of the parent bound is the selected E1=0LB continuation (Agent50's C1/B1/F344 work). No unconditional Raw0 bound or global residual decrement is asserted here.
 
-The parent immediately before step-14 E1 query is `1RB0RC_0LA---_1LD---_1LE---_1RF---_1RA0RF`. Nine E1 siblings already have Agent50 side-cycle proofs. E1=0LB is the F344 path, with C1/B1 handled by Agent50. This work considers the other fourteen siblings only. All ordinary labels are introduced by this point (cut 6). Each E1 sibling has three holes, hence 25^3 literal completions.
+The parent immediately before step-14 E1 query is `1RB0RC_0LA---_1LD---_1LE---_1RF---_1RA0RF`. Nine E1 siblings already have Agent50 side-cycle proofs. E1=0LB is the F344 path. All six state labels are introduced (cut 6). Each E1 sibling has three holes, hence 25^3 literal completions; the fourteen new disjoint siblings account for 218750 completions.
 
-## Exact checked progress
+## Checked theorem
 
-The generated theorem `BB6.Agent34F344E1.<module>.closed` states that **every compatible total completion** has WeightedBound 7014. Local Lean 4.36.0-rc2 accepted:
+`BB6.Agent34F344E1.Join.p6_bound (h : P7Bound) : ∀ m, compatible p6 m → WeightedBound 7014 m`
 
-| E1 | Module | Side leaves | Last-hole leaves | Internal splits |
-|---|---|---:|---:|---:|
-| 0RA | E1AR0 | 63 | 7 | 3 |
-| 0RB | E1BR0 | 143 | 19 | 7 |
-| 1RB | E1BR1 | 188 | 43 | 10 |
-| 0RD | E1DR0 | 165 | 20 | 8 |
+where `P7Bound := ∀ m, compatible (e1Table ⟨false,false,1⟩) m → WeightedBound 7014 m`. The full E1 first-query split checks all 24 ordinary branches and the weighted halt case through the existing canonical-cut kernel theorem. The conditional cut has no remaining residuals. The exact generated source is E1Join.lean (SHA256 0eb5530f063fd4b56031b03a6d7fb8b30a33df01c60f8476c48fc76eb76922b2). All fourteen sibling `closed` theorems, all 73 hard-certificate `safe` theorems, and the parent theorem compiled on local Lean 4.36.0-rc2 with standard axioms only (propext, Classical.choice, Quot.sound). No native_decide or sorryAx.
 
-These four disjoint cylinders account for 62,500 literal completions; no residual remains in their cuts. Source/axiom audit: all four `closed` and `bounded` theorems use only propext, Classical.choice, Quot.sound. The checker independently evaluates every side-cycle, last-hole and first-hole weighted transition. The conditional `bounded` interfaces of E1AL1, E1AR1 and E1CL0 also compiled.
+## Exact cut census
 
-## Discovery and remaining work
-
-The first-hole tree of all 14 siblings has 160 splits and 3694 leaves: 2727 side-cycle candidates, 893 last-hole candidates, and 74 open. The deterministic scanner is untrusted; every claim requires the Lean checker. The existing Agent1 NGram search at width <=10 found 61 candidate proofs for the 74, leaving 13 misses (one reaches its last hole at step 1241 in a separate extended replay). These candidates are not yet inserted into the cut proofs.
+The fourteen new siblings contain 160 internal splits and 3694 terminal leaves: 2727 side-cycle witnesses, 894 final-hole queries (one additional at step 1241), 61 NGram invariants, and 12 minimized block-stack invariants. Zero unresolved leaves. Four simpler complete siblings are E1AR0, E1BR0, E1BR1, E1DR0; ten more are FullE1AL1, FullE1AR1, FullE1CL0, FullE1CR0, FullE1CR1, FullE1DL0, FullE1DR1, FullE1EL0, FullE1FL0 and FullE1FL1. Each is bound 7014, and every hard nonhalting certificate has bound zero. The discovery scanner is untrusted; all exact literal tables, first-hole times, side-cycle witnesses, last-hole queries, and invariant closure checks are independently evaluated by Lean.
 
 ## Reproduce
 
-Run `python generate.py generated`. Use exact Raw133 artifact [15297282276](https://github.com/FlareZ123/bb6/actions/runs/46228796517/artifacts/15297282276) (ZIP SHA256 0fabc57b4c75b5e2cdf49c37b6c6a4c2e3a8adeb373e0786d69565e98e909819). Set LEAN_PATH to generated and unpacked tmp/a46-raw13; compile E1Base first. For the four accepted modules, the exact generated UTF-8 source SHA256 values are:
+Use exact Raw133 source/object artifact [15297282276](https://github.com/FlareZ123/bb6/actions/runs/46228796517/artifacts/15297282276), ZIP SHA256 0fabc57b4c75b5e2cdf49c37b6c6a4c2e3a8adeb373e0786d69565e98e909819. Extract its tmp/a46-raw13 directory. Obtain exact RFLE1LF artifact [15307130898](https://github.com/FlareZ123/bb6/actions/runs/46250634204/artifacts/15307130898), ZIP SHA256 6f69aa4654c557439168f6d6fcfadd858293249e2c66efeb2bc2314433cb969e. Extract emit_packed132.py, run42.py and minimize132.py from home/runner/work/_temp/raw132-rfle-1lf/tools/ into a separate tools directory. Their respective SHA256 values are efd1f413c919fb0619264609a0e7674420d6605bfe2a00681d50035ad687fa69, 5e5172d8bbddedf4c8a3f8bfa4e8b82fe2b617ba4ccf57b0a56b4cbe3a732305, d3bdc9e2bde9a5433cd015c518b9a1c854113d1c75e635ffb28016e2c6d1f1eb.
 
-- E1Base: 796578c410b956b72f547115514dcae13cc31b169dee7ce67b5a6cf72bc01974
-- E1AR0: 1b6bc79fe1319bad8974e5156ef6394f00e42a8ae6dfeaa3b3e77816bf42e89f
-- E1BR0: bfb6095c03c52ed0addb2edc0fc4d4f78579fd763a62c73757b43fb392ab3dee
-- E1BR1: 11f7e8cc108cc61abd9161ff9741dc72555bf35bf2209b31fe4efedf50635283
-- E1DR0: 4d8d0cfefc53ae32e7397e566f44af2c720f2df558f890ea2685be6dcb48638d
+1. Run `python generate.py generated`. Compile the existing Agent1 NGram C++ generator (im-results/agent1-ngram/ngram.cpp, SHA256 0f804d746295158badfa860e73f88d0d69569c35ab01aef4982c327006e7b85d). Run it with width 10 on generated/unknown.tsv, redirect stdout to generated/ngram.tsv and stderr to misses.tsv. The manifest contains 74 unique tables. Use the pinned block parameters in run.tsv in this directory; copy run.tsv to generated. No extra search is needed. The SHA256 of ngram.tsv is 6b44fc4e8f5d8a040956b7c970c7b964dc7c93ea13faecf9558140ff432c3ee3.
+2. Run `python finish.py generated tools`. This reconstructs the 73 exact invariant certificates and the full cuts.
+3. Place exact NGramCertificate.lean (im-results/agent1-ngram, Git blob 186254e4dd3ea22faf7008fae4fcd090b3ab1208) and FastBiDFA.lean (im-results/agent32-raw59, Git blob 6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f) in generated. Set LEAN_PATH to generated and the unpacked Raw133 dependency directory. Compile E1Base, NGramCertificate, FastBiDFA, the E1Hard*.lean modules, the fourteen sibling modules above, and E1Join, in that order. Compilation of sibling modules can run independently; do not confuse earlier partially checked E1* cuts with the FullE1* closed cuts.
 
-Source checks used the supplied RC2 toolchain, original Raw133 artifact source/object closure and no native_decide. No new workflow. The next useful edge is closing the 12 remaining hard candidates, then composing the E1 split with Agent50's C1/B1 proof. Do not duplicate Agent50's pending F344 compressed join.
+The direct consumer should prove equality between Agent50's p7 and e1Table ⟨false,false,1⟩, then pass the conditional p7_bound to Join.p6_bound. This handoff is strictly upstream of Agent50's existing F344 C1/B1 route. Independent full source CI and ingestion into the original Raw0 rooted frontier are still required for a global residual decrement.
