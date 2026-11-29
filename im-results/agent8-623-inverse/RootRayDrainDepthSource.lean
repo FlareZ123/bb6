@@ -125,7 +125,10 @@ theorem rightEvenBundledBase (m k : Nat)
       (evalA (2*k+3) m (2*m+5)).bind
         (fun p => drainB p.1 p.2.1 p.2.2) := by
     rw [drainB]
-    simp [hEval, hdecrease]
+    simp only [Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, if_false, Nat.add_sub_cancel]
+    have harg : 0+2*(m+1)+3=2*m+5 := by omega
+    rw [harg,hEval]
+    simp [hdecrease]
   obtain ⟨B, E, hDrain⟩ :=
     drainB_safe_ones (m+1) (2*k+3) 0 hbudgetFull
   refine ⟨B, E, ?_, hDrain⟩
