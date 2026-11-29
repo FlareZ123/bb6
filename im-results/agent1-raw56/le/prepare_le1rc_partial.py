@@ -20,7 +20,7 @@ SOLVED={
   22924: ('1RB0RF_1RC0RA_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22924'),
   22928: ('1RB0RF_1RC1LB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22928'),
   22935: ('1RB0RF_1RC1RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22935'),
-  22621: ('1RB1RF_1RC0RE_0RD0RA_1LD1LE_1RC0LE_---1RB','BB6.Agent1Raw56.LEMotif.M22621'),
+  22621: ('1RB1RF_1RC0RE_0RD0RA_1LD1LE_1RC0LE_---1RB','BB6.Agent1Raw56.LEMotifQuotient.M22621'),
   22923: ('1RB0RF_1RC0LC_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22923'),
   22934: ('1RB0RF_1RC1RB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22934'),
   22926: ('1RB0RF_1RC0RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22926'),
@@ -47,7 +47,12 @@ def main():
       (p.CUT,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),
       (p.FAR,'30cac1862b3b88d7ba596b359a9dc8503163593d'),
       (p.DISC,'8fe2ac5d02e9809ea27904da010833e24b331ad9'),
-      (p.BIDFA/'emit_rungram.py','e11a06c9daf6720ee537e6d2dea27daba20d6723'),
+      (p.BIDFA/'emit_rungram.py','b02ee543248733e282d915bb0c89364451365d35'),
+      (H/'motif_quotient.py','0b18dc5d4d1ff403936be087a36e5459f6548286'),
+      (H/'prove_motif_transplants.py','03ad2684e8975639d8e9ca23b981a1b6666f4aa1'),
+      (H/'motif_spec.json','90519ff818d4ae5f3bf93a9569da09460a6f6ee8'),
+      (H/'motif_replay.cjs','0eddadec1bb0de0daae404485e050d788bae502f'),
+      (p.BIDFA/'FastBiDFA.lean','6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f'),
       (H.parent/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a'),
     ]: p.pre.blob(path,h)
     for name,path in [('cut',p.CUT),('farbank',p.FAR)]:
@@ -98,10 +103,12 @@ def main():
     motif_rows=json.loads((motif_dir/'transplants.json').read_text())
     motif_record=next(r for r in motif_rows if r['id']==22621)
     assert motif_record['table']==SOLVED[22621][0]
-    assert motif_record['theorem']==SOLVED[22621][1]+'.never'
+    assert motif_record['theorem']=='BB6.Agent1Raw56.LEMotif.M22621.never'
     motifmod='Raw56LEMotif22621'
+    wrappermod='Raw56LEMotif22621Quotient'
     (gen/(motifmod+'.lean')).write_text((motif_dir/(motifmod+'.lean')).read_text())
-    motifmods=[motifmod]
+    (gen/(wrappermod+'.lean')).write_text((H/(wrappermod+'.lean')).read_text())
+    motifmods=[motifmod,wrappermod]
     sys.path.insert(0,str(p.BIDFA))
     from motif_quotient import minimize
     sys.path.insert(0,str(ROOT/'im-results/agent11-raw56-radix'))
@@ -174,7 +181,8 @@ end {NS}
     manifest=gen/'manifest.json'
     records=json.loads(manifest.read_text())
     records=[[name, ['RadixBiDFA'] if name in mods else
-              ['FastBiDFA'] if name in motifmods else
+              ['FastBiDFA'] if name == motifmod else
+              ['Raw56LEMotif22621','WeightedTNFQueueOrbit'] if name == wrappermod else
               ['Raw56LEStutterCover'] if name in newmods else
               ['Raw56LE1RCTransfer'] if name=='Raw56LE22936' else
               ['Raw56LE22934'] if name=='Raw56LE22923' else
