@@ -18,7 +18,7 @@ on:
         default: false
       assemble_zeroLB:
         type: boolean
-        description: Compose accepted Raw30/0LB child artifacts into the exact four-residual parent theorem
+        description: Compose accepted Raw30/0LB child artifacts into the exact three-residual parent theorem
         default: false
       diagnose_pump846:
         type: boolean
@@ -253,7 +253,8 @@ jobs:
           fetch_artifact OneRD 15296893754 048da5765560fcc69f48c4ef82e2e5d99e52d1ccd2f30f10ba95afe223a95da3
           fetch_artifact ZeroRE 15298560271 4066c5d79e14eb228bdda6f03d07de4cc49391cf8bd9c24c627e93c7f4ab50bb
           fetch_artifact OneRE 15303710870 24de8decf206a8c666268f311a172e7ba0a4a1bebe25704596a651beac4c6cad
-          for module in Raw30ZeroLDRoot Raw30OneLCRoot Raw30OneLDRoot Raw30OneRDRoot Raw30ZeroRERoot Raw30OneRERoot; do
+          fetch_artifact ZeroLA 15302286314 51495e739017dd3f3b40cafc76734ece0325d1ef086374b7e261236164c83656
+          for module in Raw30ZeroLDRoot Raw30OneLCRoot Raw30OneLDRoot Raw30OneRDRoot Raw30ZeroRERoot Raw30OneRERoot Raw30ZeroLARoot; do
             find "$a" -type f -name "$module.olean" -print -quit | grep -q . || { echo "missing accepted root: $module"; exit 1; }
           done
           python3 - "$a" <<'PY'
@@ -275,26 +276,31 @@ jobs:
           cp im-results/agent32-raw30/Raw30ZeroLBFiveAssembly.lean "$w/"
           cp im-results/agent32-raw30/Raw30ZeroLBFourAssembly.lean "$w/"
           cp im-results/agent32-raw30/Raw30ZeroLBFourRefine.lean "$w/"
+          cp im-results/agent32-raw30/Raw30ZeroLBRemainingThree.lean "$w/"
           cd "$w"
           lean -o Raw30ZeroLBThreeRefine.olean Raw30ZeroLBThreeRefine.lean 2>&1 | tee assemble.log
           lean -o Raw30ZeroLBAssembly.olean Raw30ZeroLBAssembly.lean 2>&1 | tee -a assemble.log
           lean -o Raw30ZeroLBFiveAssembly.olean Raw30ZeroLBFiveAssembly.lean 2>&1 | tee -a assemble.log
           lean -o Raw30ZeroLBFourAssembly.olean Raw30ZeroLBFourAssembly.lean 2>&1 | tee -a assemble.log
           lean -o Raw30ZeroLBFourRefine.olean Raw30ZeroLBFourRefine.lean 2>&1 | tee -a assemble.log
+          lean -o Raw30ZeroLBRemainingThree.olean Raw30ZeroLBRemainingThree.lean 2>&1 | tee -a assemble.log
           if grep -Eq 'sorryAx|native_decide' assemble.log; then exit 1; fi
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_five' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
           grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_four' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
           grep -F "BB6.Agent32Raw30ZeroLB.refinement_literal_four depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
+          grep -F "BB6.Agent32Raw30ZeroLB.cover_of_remaining_three' depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
+          grep -F "BB6.Agent32Raw30ZeroLB.refinement_literal_remaining_three depends on axioms: [propext, Classical.choice, Quot.sound]" assemble.log
       - uses: actions/upload-artifact@v4
         if: always() && inputs.assemble_zeroLB && !inputs.prepare_only && !inputs.assemble_shards
         with:
-          name: raw30-zerolb-four-child-assembly
+          name: raw30-zerolb-three-residual-assembly
           path: |
             /tmp/raw30/Raw30ZeroLBThreeRefine.lean
             /tmp/raw30/Raw30ZeroLBAssembly.lean
             /tmp/raw30/Raw30ZeroLBFiveAssembly.lean
             /tmp/raw30/Raw30ZeroLBFourAssembly.lean
             /tmp/raw30/Raw30ZeroLBFourRefine.lean
+            /tmp/raw30/Raw30ZeroLBRemainingThree.lean
             /tmp/raw30/*.olean
             /tmp/raw30/assemble.log
           retention-days: 30
