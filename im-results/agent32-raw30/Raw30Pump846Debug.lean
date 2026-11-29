@@ -99,7 +99,6 @@ def traceSummaryFor (n : Nat) : String :=
       s!"n={n}: a={out.a} (expected {cert.a}); b={out.b} (expected {cert.b}); z_ok={decide (out.z.norm = (cert.family.grow cert.increment).norm)}"
 
 #eval ((stateAfter 381 cert.ops cert.family).map (fun z => (z.l,z.r)))
-#eval (List.range 21).map (fun i => 280+i |>.toNat)
 #eval (List.range 21).filter (fun i => secondRightPasses (280+i))
 #eval (List.range 21).filter (fun i => wholeTracePasses (280+i))
 #eval traceSummaryFor 289
