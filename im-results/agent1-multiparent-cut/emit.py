@@ -178,7 +178,7 @@ def main():
     source += (
         "#print axioms parent_refinement\n"
         "#print axioms frontier_count\n#print axioms frontier_mass\n"
-        + "".join(f"#print axioms child_cover{i:02}\\n" for i in closed)
+        + "".join(f"#print axioms child_cover{i:02}\n" for i in closed)
         + "end " + namespace + "\n"
     )
     (output / f"{prefix}.lean").write_text(source)
