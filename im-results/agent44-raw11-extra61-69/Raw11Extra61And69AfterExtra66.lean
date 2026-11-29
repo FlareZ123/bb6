@@ -86,10 +86,10 @@ def closed : List PartialMachine :=
   [parent55, parent61, parent68, parent69, parent77, parent79]
 def remaining : List PartialMachine := Q0RosterConsume.removeCovered prior closed
 
-theorem literal_code_55 : tableCode parent55 = 26600187588922090 := by decide +kernel
+theorem literal_code_55 : tableCode parent55 = 26600187588922088 := by decide +kernel
 theorem literal_code_61 : tableCode parent61 = 26601022279348840 := by decide +kernel
 theorem literal_code_68 : tableCode parent68 = 26601439624562216 := by decide +kernel
-theorem literal_code_69 : tableCode parent69 = 26601439933477990 := by decide +kernel
+theorem literal_code_69 : tableCode parent69 = 26601439933477992 := by decide +kernel
 theorem literal_code_77 : tableCode parent77 = 26884189616503464 := by decide +kernel
 theorem literal_code_79 : tableCode parent79 = 26884607270632616 := by decide +kernel
 
