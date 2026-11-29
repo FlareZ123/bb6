@@ -1996,3 +1996,13 @@ Keep all unaccepted material in `im-results/`; do not add claims to `results/` u
 - For the t residual `1RB0RE_1RC1LB_0RD0LA_1LD1RB_1RF1LE_---1RA`, simulation shows an exact expanding-block macro: at times `T_k=6k(k+2)`, state A is at head 4k and the tape is 1 exactly on [0,4k-1]. Each macro adds four 1s in 12k+18 steps and never reads F0. This is an induction-ready proof sketch, not yet a Lean theorem.
 - Best formal route: adapt the existing `im-results/agent24-raw45/Raw45D2DLGrowth.lean` and its SweepPumping `Z0/run0/sweepL/sweepR/never_of_growth` proof pattern, with phase `⟨A, rep 1 (4*k), []⟩` and macro cost `12*k+18`.
 - The u residual has F1 missing; aa has F0 missing. Both remain unresolved and need analogous growth analysis.
+
+## Final checkpoint before lease release (2026-11-29)
+
+- Claim lease timestamp: 2026-11-29T07:04:57.779Z; claim commit: a649a8b2f7a8c6782d8dfa5a45814ecd874600bd.
+- The B1=0LC assembly source is committed at ca5a66e (file: im-results/agent24-raw45/Raw45B1ZeroLCFullCover.lean). Its child modules A, E, P, Q, R, S all compiled, and their axiom profiles contain only the expected propext/Classical.choice/Quot.sound.
+- CI run 46240112907 (source ref 747b3ee0f9cc733b4608791f37377354da9651d3) FAILED only at Raw45B1ZeroLCFullCover.lean:79:55: decide found Agent24Raw45ZipHybrid.check 10000 parent tree = true to be false. The failed checked declaration consequently has sorryAx; do not accept or promote this result. The child modules themselves compiled. Artifact raw45-b1lc-assembled, ID 15302415752 (87.6 MB), contains the generated source closure and logs: https://github.com/FlareZ123/bb6/actions/runs/46240112907/artifacts/15302415752.
+- Next step: use the artifact and inspect the Hybrid.check/zipCheck branch mapping. Split the 24 C1 children into individual check lemmas or evaluate each branch separately to find the mismatch. The current list order matches byHybridMove's index formula 12*write + 6*right + next; verify the child-parent refinements and all 14 cycle parameters against p58--p71. Do not infer the failing branch from the overall false result.
+- Keep the assembly in im-results until the check is repaired and the source/axiom gate passes. Do not create a results/ claim for B1=0LC yet.
+- B1=1LB remains blocked by the t/u/aa one-hole residuals. GrowthResiduals.md records the t expanding-block invariant and a concrete SweepPumping/Raw45D2DLGrowth adaptation target.
+- Main research state is pushed. Only remaining repository operation for this incarnation is deletion of agents/agent24/.lease.json after the 70-minute lease age is reached.
