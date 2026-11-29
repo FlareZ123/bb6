@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040, prove23941]
+        options: [partial, complete, complete0RF, complete1RB, complete0LA, stutter, inspect1rc, stutter1rc, prove23828, prove23939, prove24607, prove23040, prove23941, partial1RF]
         default: partial
 
 permissions:
@@ -702,4 +702,90 @@ jobs:
           path: /tmp/raw56-le23941/**
           retention-days: 30
           if-no-files-found: error
+
+
+  source_partial_1rf:
+    if: inputs.target == 'partial1RF'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-root-frontier-source-accepted
+          path: /tmp/raw56-le1rf-base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '45912699461'
+      - name: Reconstruct pinned canonical partition and exact residual tables
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          python im-results/agent1-raw56/le/prepare_le1rf_partial.py /tmp/raw56-le1rf | tee /tmp/raw56-le1rf-prepare.log
+      - name: Verify conditional frontier with original Lean kernel
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/raw56-le1rf-closure --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le1rf-base/a1-raw56-root-consumer/manifest.json \
+            --precompiled-dir /tmp/raw56-le1rf-base/a1-raw56-root-consumer \
+            --source-root /tmp/raw56-le1rf/1RFgen \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
+            --manifest /tmp/raw56-le1rf-closure/manifest.json \
+            --label raw56-le1rf-partial-radix \
+            --weighted-bound 1000000 \
+            --theorem BB6.Agent4Raw56.LE1RFPartial.sound \
+            --parent-table '1RB---_1RF---_0RD---_1LD1LE_1RF0LE_------' \
+            --artifact-name raw56-le1RF-partial-source-accepted \
+            --provenance-input im-results/agent1-raw56/le/prepare_le1rf_partial.py \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
+            --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
+            --provenance-input im-results/agent11-raw56-radix/emit_radix.py \
+            --source-root im-results/agent4-raw56-1rf \
+            --source-root im-results/agent1-raw56/le \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE1RFAdapters.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE23828.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE23939.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE23941.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE24607.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEStutter.lean \
+            --provenance-input im-results/agent1-raw56/le/motif_quotient.py \
+            --provenance-input im-results/agent1-raw56/le/le_replay.cjs \
+            --provenance-input im-results/agent7-raw49/cut.cpp \
+            --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
+            --provenance-input im-results/agent32-raw59/emit_rungram.py \
+            /tmp/raw56-le1rf/1RFgen/Raw56LE1RFPartialFrontier.lean 2>&1 | tee /tmp/raw56-le1rf-compile.log
+          python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rf-compile.log \
+            --require BB6.Agent4Raw56.LE23828.never \
+            --require BB6.Agent4Raw56.LE23939.never \
+            --require BB6.Agent4Raw56.LE23941.never \
+            --require BB6.Agent4Raw56.LE24607.never \
+            --require BB6.Agent4Raw56.LE1RFPartial.sound \
+            --require BB6.Agent4Raw56.LE1RFPartial.residual_count
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rf-compile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw56-le1RF-partial-progress
+          path: |
+            /tmp/raw56-le1rf-prepare.log
+            /tmp/raw56-le1rf-compile.log
+            /tmp/raw56-le1rf-closure/manifest.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1RF-partial-source-accepted
+          path: /tmp/raw56-le1rf-closure/**
+          if-no-files-found: error
+          retention-days: 30
 

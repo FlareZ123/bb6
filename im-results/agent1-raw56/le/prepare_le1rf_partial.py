@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Reconstruct the pinned E0=1RF canonical frontier with new all-time proofs.
+
+The residuals are explicit: retain every inventory-hard leaf without a checked
+nonhalting theorem, plus every late proof exceeding BOUND.  The Lean canonical
+checker, not the inventory or search, determines the universal claim.
+"""
+import base64,gzip,hashlib,itertools,json,subprocess,sys
+from pathlib import Path
+import prepare_le0ra_partial as p
+
+H=Path(__file__).resolve().parent
+ROOT=H.parents[2]
+PARENT='1RB---_1RF---_0RD---_1LD1LE_1RF0LE_------'
+GLOBAL='1RB---_1RF---_0RD---_1LD1LE_---0LE_------'
+BOUND=1000000
+NS='BB6.Agent4Raw56.LE1RFPartial'
+MOD='Raw56LE1RFPartial'
+SOLVED={
+    23828: ('1RB---_1RC0LA_0RD0RC_1LD1LE_1RF0LE_0LD1LB','BB6.Agent4Raw56.LE23828'),
+    23904: ('1RB0RD_1RC---_0RD0RA_1LD1LE_1RF0LE_0LF1RC','BB6.Agent4Raw56.LE23904'),
+    23939: ('1RB0RC_1RC---_0RD0LE_1LD1LE_1RF0LE_0RA0LC','BB6.Agent4Raw56.LE23939Adapter'),
+    23940: ('1RB0RC_1RC---_0RD0LE_1LD1LE_1RF0LE_0RA0LE','BB6.Agent4Raw56.LE23940'),
+    23941: ('1RB0RC_1RC---_0RD0LE_1LD1LE_1RF0LE_0RA1RD','BB6.Agent4Raw56.LE23941'),
+    24607: ('1RB0RD_1RC---_0RD0RA_1LD1LE_1RF0LE_0RD1RC','BB6.Agent4Raw56.LE24607Adapter'),
+}
+RESIDUAL={23919,24475}
+
+def main():
+    out=Path(sys.argv[1]).resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    raw=gzip.decompress(base64.b64decode((H/'inventory-79.json.gz.b64').read_text()))
+    p.sha(raw,'869a651cebab0b5eda351eb783438e7040237b3412747f3ac6265629b840da6f')
+    inv=json.loads(raw)
+    for path,h in [
+      (p.CUT,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),
+      (p.FAR,'30cac1862b3b88d7ba596b359a9dc8503163593d'),
+      (p.DISC,'8fe2ac5d02e9809ea27904da010833e24b331ad9'),
+      (p.BIDFA/'emit_rungram.py','e11a06c9daf6720ee537e6d2dea27daba20d6723'),
+      (H.parent/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a'),
+    ]: p.pre.blob(path,h)
+    for name,path in [('cut',p.CUT),('farbank',p.FAR)]:
+        subprocess.run(['g++','-std=c++20','-O3',str(path),'-o',str(out/name)],check=True)
+    full=out/'global-le'
+    subprocess.run([str(out/'cut'),GLOBAL,'1000','32','7',str(full)],check=True)
+    p.sha(full.with_suffix('.open').read_bytes(),
+          'aba63f28439c707c3343fd4ff53f66717d5924b88b1aa8012947f6039e0da7ef')
+    global_rows=full.with_suffix('.open').read_text().splitlines()
+    ids=[i for i,t in enumerate(global_rows) if t.split('_')[4][:3]=='1RF']
+    assert ids and ids==list(range(ids[0],ids[-1]+1))
+    off,count=ids[0],len(ids)
+    stem=out/'1RF'
+    subprocess.run([str(out/'cut'),PARENT,'1000','32','6',str(stem)],check=True)
+    tf,of,ff=(stem.with_suffix(ext) for ext in ('.json','.open','.far'))
+    rows=of.read_text().splitlines()
+    assert rows==global_rows[off:off+count] and len(rows)==len(set(rows))==count
+    print('PARTITION',off,count,hashlib.sha256(tf.read_bytes()).hexdigest(),
+          hashlib.sha256(of.read_bytes()).hexdigest(),flush=True)
+    hard={i for i in inv['remaining'] if off<=i<off+count}
+    assert (off,count)==(23154,3339)
+    assert hard==set(SOLVED)|RESIDUAL
+    assert all(rows[i-off]==t for i,(t,_) in SOLVED.items())
+    extra={i:code for code,ds in inv['fmore'] for i in itertools.accumulate(ds)}
+    abstract={i:params for params,ds in inv['abs'] for i in itertools.accumulate(ds)}
+    inp=''.join(f"{i} {t.replace('_','')}\n" for i,t in enumerate(rows)).encode()
+    with ff.open('wb') as stream:
+        subprocess.run([str(out/'farbank'),'5'],input=inp,stdout=stream,check=True)
+    bank={int(i):code for i,code in (line.split() for line in ff.read_text().splitlines())}
+    assert len(bank)==len(ff.read_text().splitlines())
+    for i,code in extra.items():
+        if off<=i<off+count:
+            assert i-off not in bank
+            bank[i-off]=code
+    gen=out/'1RFgen'
+    gen.mkdir(exist_ok=True)
+    sys.path.insert(0,str(p.BIDFA))
+    from motif_quotient import minimize
+    sys.path.insert(0,str(ROOT/'im-results/agent11-raw56-radix'))
+    from emit_radix import emit as radix_emit
+    qs=[dict(id=i-off,table=rows[i-off],p=params)
+        for i,params in sorted(abstract.items()) if off<=i<off+count]
+    result=json.loads(subprocess.check_output(
+        ['node',str(H/'le_replay.cjs'),str(p.DISC)],input=json.dumps(qs).encode()))
+    assert {z['id'] for z in result}=={z['id'] for z in qs}
+    proven={};mods=[]
+    for z in result:
+        i=z['id']
+        assert z['table']==rows[i] and i not in bank
+        mod=f'Raw56LE1RFBiDFA{i}'
+        ns=f'BB6.Agent4Raw56.LE1RFBiDFA{i}.M{i}'
+        d,g,states=minimize(z['table'],z['dfa'])
+        assert len(states)<=z['states'] and sum(map(len,g))+2<=z['edges']
+        assert radix_emit(z['table'],*d,gen/(mod+'.lean'),ns)==(len(states),sum(map(len,g))+2)
+        proven[i]=ns
+        mods.append(mod)
+    assert not (set(proven)&{i-off for i in SOLVED})
+    proven.update({i-off:ns for i,(_,ns) in SOLVED.items()})
+    lateproof={}
+    for row in inv['late']:
+        i=row[0]-off
+        if not 0<=i<count: continue
+        if row[1]=='last':
+            if row[2]<BOUND:
+                lateproof[i]=f'.last {row[2]} ({row[3]//2},{str(bool(row[3]%2)).lower()})'
+        elif row[1]=='cycle':
+            if row[2]+row[3]<BOUND:
+                lateproof[i]=f'.cycle {row[2]} {row[3]} {str(bool(row[4])).lower()} ({row[5]})'
+        else: raise ValueError(row)
+    closed=set(bank)|set(proven)|set(lateproof)
+    assert len(closed)==len(bank)+len(proven)+len(lateproof)
+    unresolved=set(range(count))-closed
+    assert unresolved=={i-off for i in RESIDUAL}, sorted(i+off for i in unresolved)
+    print('CLASSIFICATION',len(bank),len(proven),len(lateproof),len(unresolved),flush=True)
+    for i in sorted(unresolved): print('RESIDUAL',i+off,rows[i],flush=True)
+    p.PARENT=PARENT
+    p.NS=NS
+    p.MOD=MOD
+    p.BOUND=BOUND
+    maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
+                           unresolved,gen,mods+['Raw56LE1RFAdapters'])
+    maker.write()
+    n=len(unresolved)
+    (gen/'Raw56LE1RFPartialFrontier.lean').write_text(f"""import {MOD}All
+namespace {NS}
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47CanonicalFrontier
+abbrev remaining := remaining{n}
+theorem residual_count : remaining.length = {n} := count{n}
+theorem sound (m : Machine) (hm : TNFQuotientCompatible p m) :
+    WeightedBound {BOUND} m ∨ ∃ e ∈ remaining, TNFQuotientCompatible e.2 m :=
+  sound{n} m hm
+#print axioms sound
+#print axioms residual_count
+end {NS}
+""")
+    manifest=gen/'manifest.json'
+    records=json.loads(manifest.read_text())
+    records=[[name, ['RadixBiDFA'] if name in mods else ['Raw56LE23828','Raw56LE23939','Raw56LE23941','Raw56LE24607'] if name=='Raw56LE1RFAdapters' else imports] for name,imports in records]
+    records.append(['Raw56LE1RFPartialFrontier',[MOD+'All']])
+    manifest.write_text(json.dumps(records,indent=2)+'\n')
+
+if __name__=='__main__':
+    main()
