@@ -14,6 +14,7 @@ PARENTS = {
     'b': '1RB---_1RC0LD_0RD0LA_1LD1RB_------_------',
     'c': '1RB---_1RC0LE_0RD---_1LD1RB_---0RB_------',
     'd': '1RB1LC_1RC1LA_0RD---_1LD1RB_------_------',
+    't': '1RB---_1RC1LB_0RD0LA_1LD1RB_------_------',
 }
 BOUND = 1000
 MOVES = [(w, r, q) for w in (0, 1) for r in (0, 1) for q in range(6)]
