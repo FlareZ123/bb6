@@ -27,4 +27,19 @@ lean H272InitialPrefix.lean
 ```
 The theorem uses kernel reduction, not native_decide. The prefix and final stretch are disjoint: the route from (6,6440847205) to (22,2166395068749415480946728222) remains unproved in Lean.
 
-**Next decision edge:** optimize region reuse and source-boundary intake for the intervening orbit, not further disconnected finite scans. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
+## Rank-only shortcut is false
+
+[H272BarrierObstruction.lean](H272BarrierObstruction.lean) proves a structural obstruction to replacing the intervening certificate by a universal rank-and-reset-residue argument. The deterministic arithmetic map contains the exact nonreset word D,U,D,V:
+```
+(a,2a+18) -> (2a+6,a+15) -> (a+2,2a+26)
+            -> (2a+10,a+21) -> (a+8,2a+34).
+```
+For a>=14 and a=2 mod 4 this repeats indefinitely. The closed-form D-run pulls the ray back to reset seeds
+```
+(z, (z+6)(3*2^k-1)+6-3k), z=6 or 22.
+```
+For z=22 take k=0 mod4; for z=6 take k=3 mod4. These are actual images of X and W respectively, with invariant-preserving predecessors, not merely arbitrary states satisfying parity. At arbitrarily high rank each reset branch therefore has a seed with unbounded reachable rank. Determinism and strict rank growth imply no macro terminal can be reached from these seeds. This is an unbounded arithmetic theorem, not a claim that any seed is reached by the genuine blank orbit, not a new source-machine decision, and not a refutation of the published H272 halt.
+
+All four printed axiom profiles in this module contain only propext, Classical.choice, Quot.sound; exact local source blob 45a833a912e44136891c959f129cf51f19ad7908. Compile after the numeric evaluator modules. A finite reset-basin search near the terminal checkpoint did not provide universal merging; the formal counterexample above rules out the stronger global rank-only assertion regardless of that experiment. A restricted blank-root invariant or certificate for the actual intervening route is still needed.
+
+**Next decision edge:** optimize region reuse and source-boundary intake for the intervening orbit, not further disconnected finite scans or universal rank-only barriers. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
