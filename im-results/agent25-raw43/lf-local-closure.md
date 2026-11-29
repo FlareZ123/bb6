@@ -36,3 +36,26 @@ Source `spec_1lf.json` blob 23e37f4eeec1aa69dc18ed51067773ce5af329ec. Regenerate
 ```
 
 Hosted acceptance requires the existing repair pin `{"shard_run_id":46153818408,"shard_revision":"412ca264aecc107ae3c27b05a2027f7e6a0f364a","repair_indices":[6]}`. Both LF child bounds are now locally proved and only artifact transport/hosted producer gates remain. B0LE's E1LA and E1RA gates remain separate problems. No global frontier deletion yet.
+
+# B0LE E0=1RA exact local source closure
+
+```lean
+BB6.Agent25Raw43B0LE_E1RA.all43child :
+  ∀ m, compatible p43child m → WeightedBound 386 m
+```
+
+Table `1RB---_1RC0LE_0RD---_1LD0RB_1RA---_------`. Distinct from the two LF cylinders; covers another 9,765,625 raw completions. Exact partition: 14,764 cycles, 4,174 final-query leaves, 847 splits, 544 residuals; 444 FAR witnesses and 100 BiDFA/direct growth proofs. Physical masses: 8,980,900 cycle, 730,925 bounded query, 53,800 residual; max query 380. Current spec blob f3899af0dba8feed95c25745a2c37030ae2184fe; regenerated open list SHA256 04d8ce028574d2fb990784ea04bf145cfb1096a192d20b64967e07a259f4c93c, tree 9be64ff743a070e72f12ec6684d2db294198ef34fcb673e7eac09aa76be22a96.
+
+The exact original M454 direct periodic proof (Agent38, blob 5a7a85d8f6a71ed612eaaefa7058c0721284f2ac) compiled, with growth cost 88n+756 after 1935-step blank entry. Missing batch 14 M454/455/458/461/463/464 compiled with existing FastBiDFA checker, M454 macro replacing the 4252-state certificate. The other 16 batches from producer 46153893758 were verified by source/object hashes and common module identities. Rebuilt 51 tree modules (base, 48 proper descendant shards, root and Data) with 240-node local chunks/5000-node source shards. All compiled. Final audit:
+
+```
+'BB6.Agent25Raw43B0LE_E1RA.all43child' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Hosted reusable producer is **46153893758**, revision 5567ccfc9e928a453db1794847b99f9d0483e2fc, repair index 14. The alternative run 46199588486 has no artifacts. Do not treat a local theorem as a hosted authenticated artifact.
+
+## E1LA recursion-depth repair: residual 31
+
+Added `Raw43B0LECycle31.lean` in commit 50ff2e8fa384797cdf0526de1db8298cc366d507 (blob 8ff8ec0e95107f37d43592e13057771850c55cf6). Exact local original-source check proves every completion of `1RB0LA_1RC0LE_0RD0RE_1LD0RB_1LA1RF_1RD---` never halts. Explicitly checks 26 zipper prefix segments (25×1000 + 134 steps), joins via `zrun_add`/ `join`, checks 57-step right-retained window at boundary 51 and translated tail equality (+3 head shift). Standard axiom audit only. The checker never has to reduce the 25134-step prefix in a single `decide` call. `prepare_b0le_bank.py` commit 6fb018807063e3ccc51735f7497ba492ee0e1582 consumes this as a growth/proven leaf rather than a raw cycle (no BiDFA batch renumbering). The original 25134-step cycle was previously discovered; new result is the smaller source proof and removal of the recursion-depth bottleneck.
+
+The only unresolved B0LE source-gate child is E1LA. All other Raw43 mathematical branches have local or hosted proof closure, but the global canonical frontier is unchanged until accepted parent artifacts are integrated.
