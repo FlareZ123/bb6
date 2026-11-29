@@ -1,4 +1,4 @@
-import F421TertiaryEpochExact
+import F421NextSecondarySeed
 import F421PrimaryEvents
 
 namespace BB6Coverage.Agent41F421.EpochWords
