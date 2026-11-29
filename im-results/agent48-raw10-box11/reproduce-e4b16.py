@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit the source proof from the fixed E4B16 witness inventory, not a search.
+"""Emit the source proof from the fixed E4 witness inventories, not a search.
 
 Run inside the recovered Box11 work directory (see ci-e2-additional.sh).
 """
@@ -80,9 +80,9 @@ def main():
         '(he : m (4,false) = decode 2)':'(he : m (4,false) = decode 4)',
         'source_compatible {b} 2 m hm':'source_compatible {b} 4 m hm',
     }
-    for a,b in changes.items():
-        assert src.count(a)==1,(a,src.count(a))
-        src=src.replace(a,b)
+    for old,new in changes.items():
+        assert src.count(old)==1,(old,src.count(old))
+        src=src.replace(old,new)
     P('emit_e4.py').write_text(src)
     run(sys.executable,'emit_e4.py',b)
     pack=P('pack-e2.py').read_text()
