@@ -17,6 +17,7 @@ on:
           - g55-bridge
           - b2222-counter
           - third-front
+          - d231-feedback
 permissions:
   contents: read
 jobs:
@@ -78,7 +79,7 @@ jobs:
               ns=Raw14037ATailBridge
               names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
               ;;
-            symbolic-deep|second-return|g55-bridge|b2222-counter|third-front)
+            symbolic-deep|second-return|g55-bridge|b2222-counter|third-front|d231-feedback)
               node "$generator_dir/generate_raw140_double.js"
               node "$generator_dir/generate_raw140_42_counter.js"
               node "$generator_dir/generate_raw140_er_suffix.js"
@@ -103,6 +104,11 @@ jobs:
                 root="$source_dir/Raw14037B2222Counter.lean"
                 ns=Raw14037B2222Counter
                 names=(seedCounter pair iterate)
+              fi
+              if [ "$TARGET" = d231-feedback ]; then
+                root="$source_dir/Raw14037D231Return.lean"
+                ns=Raw14037D231Return
+                names=(onesToBR dlToAR firstRound secondRound seed55 front feedback)
               fi
               if [ "$TARGET" = third-front ]; then
                 root="$source_dir/Raw14037ThirdFront.lean"
