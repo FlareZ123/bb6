@@ -106,8 +106,10 @@ jobs:
           build_module Agent8RootRayDrainDepthSource agent8-623-inverse/RootRayDrainDepthSource
           build_module Agent1SignedCoordinateNormalForm agent1-machine623-3euclidean-correction-bounds/SignedCoordinateNormalForm
           build_module CenteredYResidualUpdate agent27-623-root-scan/CenteredYResidualUpdate
-          cp ../im-results/agent27-623-root-scan/CenteredYPhysicalSource.lean CenteredYPhysicalSource.lean
-          lake env lean CenteredYPhysicalSource.lean | tee physical-source-axioms.log
+          build_module Agent49FlatDrainSource agent49-parity623/FlatDrainSource
+          build_module FlatDrainChargeSource agent27-623-root-scan/FlatDrainChargeSource | tee physical-source-axioms.log
+          build_module CenteredYPhysicalSource agent27-623-root-scan/CenteredYPhysicalSource | tee -a physical-source-axioms.log
+          build_module UniversalCenteredSource agent27-623-root-scan/UniversalCenteredSource | tee -a physical-source-axioms.log
           if grep -Eq 'sorryAx|native_decide|Lean.ofReduceBool|Lean.ofReduceNat' physical-source-axioms.log; then
             echo "Unexpected trust dependency in physical source bridge" >&2
             exit 1
