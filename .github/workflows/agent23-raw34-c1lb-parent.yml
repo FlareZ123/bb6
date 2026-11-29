@@ -134,12 +134,12 @@ jobs:
             --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDLive9.cover_from_live9 \
             --parent-table '1RB---_1RC---_0RD---_1LC1RD_------_------' --weighted-bound 431 \
             --artifact-name a23-c1lb-live9 \
-            --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean \\
-            --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDLive10.lean \\
+            --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean \
+            --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDLive10.lean \
             --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDLive9.lean \
             --provenance-input im-results/agent23-raw34-frontier/generate-c1lb-b1child.mjs \
             --provenance-input im-results/agent23-raw34-frontier/select-whole-slices.mjs \
-            "$W/imports/Raw34D1RDC1LB.lean" 2>&1 | tee "$W/closure.log"
+            "$W/imports/Raw34D1RDLive9.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           grep -F "'BB6.Agent23Raw34D1RDLive9.cover_from_live9'" "$W/closure.log"
       - uses: actions/upload-artifact@v4
