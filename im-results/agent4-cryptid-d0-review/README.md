@@ -181,11 +181,15 @@ The source was repaired in commits
 and
 [2e4845ba](https://github.com/FlareZ123/bb6/commit/2e4845baee4216ba33423958ec08e9819a212ab9)
 by removing the unavailable Mathlib import and using the core Omega/decide/simp
-tactics already available in the workflow. Fresh original-source run
+tactics already available in the workflow. The first post-repair dispatch
 [46282119822](https://github.com/FlareZ123/bb6/actions/runs/46282119822)
-was dispatched on main at 16:06Z and is **pending**. Do not treat the
-checkpoint-2 exclusion as CI-accepted until this run succeeds and its
-transitive axiom audit is inspected.
+was cancelled while still queued, before its job started; it produced no
+compiler evidence. Fresh original-source run
+[46282309060](https://github.com/FlareZ123/bb6/actions/runs/46282309060)
+was dispatched on main at 16:08:27Z (head
+`e73f10fa5aa8111d277d97f8853c8a3922fab9be`) and is **pending**. Do not
+treat the checkpoint-2 exclusion as CI-accepted until this run succeeds and
+its transitive axiom audit is inspected.
 
 The theorem concerns the DRegular two-transition source-prefix family. Its
 state agrees with external macro-trace checkpoint 2, but the separate
