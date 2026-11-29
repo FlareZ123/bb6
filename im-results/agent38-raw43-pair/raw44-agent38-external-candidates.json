@@ -1,0 +1,253 @@
+{
+  "status": "Paper-level induction; exact local transition checks passed; Lean candidates not yet source accepted. Do not import as accepted evidence before source gates. No global decrement.",
+  "branches": {
+    "0RA": {
+      "external_candidates": [
+        [
+          266,
+          "1RB0RD_1RC0RA_0RD0RE_1LD1LB_1LA1LF_0LE---",
+          "Raw44B10RA266",
+          "BB6.Agent38Raw44B10RA266.table",
+          "BB6.Agent38Raw44B10RA266.never"
+        ],
+        [
+          364,
+          "1RB1LE_1RC0RA_0RD1RC_1LD1LB_0LA0LF_---0RA",
+          "Raw44B10RA364",
+          "BB6.Agent38Raw44B10RA364.table",
+          "BB6.Agent38Raw44B10RA364.never"
+        ],
+        [
+          520,
+          "1RB1LE_1RC0RA_0RD0RC_1LD1LB_1RF0LA_---1RE",
+          "Raw44B10RA520",
+          "BB6.Agent38Raw44B10RA520.table",
+          "BB6.Agent38Raw44B10RA520.never"
+        ]
+      ],
+      "physical_completion_mass": 75
+    },
+    "0LB": {
+      "external_candidates": [
+        [
+          6,
+          "1RB1RE_1RC0LB_0RD0LA_1LD1LB_1LF0RF_---1RA",
+          "Raw44B10LB67",
+          "BB6.Agent38Raw44B10LB67.table false",
+          "BB6.Agent38Raw44B10LB67.never false"
+        ],
+        [
+          7,
+          "1RB1RE_1RC0LB_0RD0LA_1LD1LB_1RE0RF_---1RA",
+          "Raw44B10LB67",
+          "BB6.Agent38Raw44B10LB67.table true",
+          "BB6.Agent38Raw44B10LB67.never true"
+        ],
+        [
+          78,
+          "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LA_1RA---",
+          "Raw44B10LB7880",
+          "BB6.Agent38Raw44B10LB7880.table false",
+          "BB6.Agent38Raw44B10LB7880.never false"
+        ],
+        [
+          80,
+          "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LB_1RA---",
+          "Raw44B10LB7880",
+          "BB6.Agent38Raw44B10LB7880.table true",
+          "BB6.Agent38Raw44B10LB7880.never true"
+        ],
+        [
+          196,
+          "1RB1LD_1RC0LB_0RD0RE_1LD1LB_---1RA_------",
+          "Raw44B10LB196Family",
+          "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m196",
+          "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m196"
+        ],
+        [
+          173,
+          "1RB0LF_1RC0LB_0RD0RE_1LD1LB_---1RA_---1RD",
+          "Raw44B10LB196Family",
+          "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m173",
+          "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m173"
+        ],
+        [
+          199,
+          "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_---1LB",
+          "Raw44B10LB196Family",
+          "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m199",
+          "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m199"
+        ],
+        [
+          200,
+          "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_---1LC",
+          "Raw44B10LB196Family",
+          "BB6.Agent38Raw44B10LB196Family.table BB6.Agent38Raw44B10LB196Family.Kind.m200",
+          "BB6.Agent38Raw44B10LB196Family.never BB6.Agent38Raw44B10LB196Family.Kind.m200"
+        ],
+        [
+          97,
+          "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0RC_0LD---",
+          "Raw44B10LB97113",
+          "BB6.Agent38Raw44B10LB97113.table false",
+          "BB6.Agent38Raw44B10LB97113.never false"
+        ],
+        [
+          113,
+          "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0RE_0LD---",
+          "Raw44B10LB97113",
+          "BB6.Agent38Raw44B10LB97113.table true",
+          "BB6.Agent38Raw44B10LB97113.never true"
+        ],
+        [
+          197,
+          "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LB0RA",
+          "Raw44B10LB196Extension",
+          "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m197",
+          "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m197"
+        ],
+        [
+          198,
+          "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LC0RA",
+          "Raw44B10LB196Extension",
+          "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m198",
+          "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m198"
+        ],
+        [
+          201,
+          "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_0RD1LF",
+          "Raw44B10LB196Extension",
+          "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m201",
+          "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m201"
+        ],
+        [
+          202,
+          "1RB1LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1RC1LF",
+          "Raw44B10LB196Extension",
+          "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m202",
+          "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m202"
+        ],
+        [
+          174,
+          "1RB0LF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD1RF",
+          "Raw44B10LB196Extension",
+          "BB6.Agent38Raw44B10LB196Extension.table BB6.Agent38Raw44B10LB196Extension.Kind.m174",
+          "BB6.Agent38Raw44B10LB196Extension.never BB6.Agent38Raw44B10LB196Extension.Kind.m174"
+        ],
+        [
+          77,
+          "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LA_1LE1RA",
+          "Raw44B10LB7779",
+          "BB6.Agent38Raw44B10LB7779.table false",
+          "BB6.Agent38Raw44B10LB7779.never false"
+        ],
+        [
+          79,
+          "1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0LB_1LE1RA",
+          "Raw44B10LB7779",
+          "BB6.Agent38Raw44B10LB7779.table true",
+          "BB6.Agent38Raw44B10LB7779.never true"
+        ],
+        [
+          179,
+          "1RB0RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LD0LC",
+          "Raw44B10LB196Lookahead",
+          "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m179",
+          "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m179"
+        ],
+        [
+          180,
+          "1RB0RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LD0RF",
+          "Raw44B10LB196Lookahead",
+          "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m180",
+          "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m180"
+        ],
+        [
+          181,
+          "1RB0RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LD1LD",
+          "Raw44B10LB196Lookahead",
+          "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m181",
+          "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m181"
+        ],
+        [
+          209,
+          "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_0LF1LD",
+          "Raw44B10LB196Lookahead",
+          "BB6.Agent38Raw44B10LB196Lookahead.table BB6.Agent38Raw44B10LB196Lookahead.Kind.m209",
+          "BB6.Agent38Raw44B10LB196Lookahead.never BB6.Agent38Raw44B10LB196Lookahead.Kind.m209"
+        ]
+      ],
+      "physical_completion_mass": 20325
+    }
+  },
+  "source_audits": {
+    "Raw44B10RA266": {
+      "run": "46263191329",
+      "source": "Raw44B10RA266.lean",
+      "paper": "Raw44-266.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10RA364": {
+      "run": "46264529660",
+      "source": "Raw44B10RA364.lean",
+      "paper": "Raw44-364.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10RA520": {
+      "run": "46265384854",
+      "source": "Raw44B10RA520.lean",
+      "paper": "Raw44-520.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB67": {
+      "run": "46265749255",
+      "source": "Raw44B10LB67.lean",
+      "paper": "Raw44-0LB-6-7.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB7880": {
+      "run": "46265991422",
+      "source": "Raw44B10LB7880.lean",
+      "paper": "Raw44-0LB-78-80.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB196Family": {
+      "run": "46266723383",
+      "source": "Raw44B10LB196Family.lean",
+      "paper": "Raw44-0LB-196-family.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB97113": {
+      "run": "46267171303",
+      "source": "Raw44B10LB97113.lean",
+      "paper": "Raw44-0LB-97-113.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB196Extension": {
+      "run": "46267395271",
+      "source": "Raw44B10LB196Extension.lean",
+      "paper": "Raw44-0LB-196-family-extension.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB7779": {
+      "run": "46267475448",
+      "source": "Raw44B10LB7779.lean",
+      "paper": "Raw44-0LB-77-79.md",
+      "status": "queued at 13:29Z"
+    },
+    "Raw44B10LB196Lookahead": {
+      "run": "46267640975",
+      "source": "Raw44B10LB196Lookahead.lean",
+      "paper": "Raw44-0LB-196-lookahead.md",
+      "status": "queued at 13:29Z"
+    }
+  },
+  "total_literal_count": 24,
+  "total_local_physical_completion_mass": 20400,
+  "notes": [
+    "266 independently integrated by Agent16; do not double count.",
+    "Bank IDs are branch-specific; use exact literal equality when integrating, not numeric ID alone.",
+    "Each source audit is pinned to a specific workflow revision; acceptance must cover the exact candidate source.",
+    "Parent closure and canonical/global roster change remain separate."
+  ]
+}
