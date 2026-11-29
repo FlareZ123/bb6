@@ -381,12 +381,32 @@ jobs:
               grep -F "'$theorem_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/consumer.log
             done
           elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ]; then
-            for theorem in literal_code_55 literal_code_61 literal_code_68 literal_code_69 literal_code_77 literal_code_79 parent55_matches_source parent61_matches_source parent68_matches_source parent69_matches_source parent77_matches_source parent79_matches_source member55_in_146 member61_in_146 member68_in_146 member69_in_146 member77_in_146 member79_in_146 remaining_census parent55_cover parent61_cover parent68_cover parent69_cover parent77_cover parent79_cover raw11_cover_from_140; do
-              grep -F "'$theorem_prefix.$theorem' depends on axioms:" /tmp/build/consumer.log
-            done
-            for theorem in parent55_cover parent61_cover parent68_cover parent69_cover parent77_cover parent79_cover raw11_cover_from_140; do
-              grep -F "'$theorem_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/consumer.log
-            done
+            python3 - "$theorem_prefix" /tmp/build/consumer.log <<'PY'
+          import re, sys
+          from pathlib import Path
+          prefix, log = sys.argv[1:]
+          reports = {}
+          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(log).read_text(), re.M):
+              if name in reports:
+                  raise SystemExit(f"duplicate axiom report: {name}")
+              reports[name] = {x.strip() for x in raw.split(",") if x.strip()}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          parents = (55, 61, 68, 69, 77, 79)
+          expected = ["remaining_census", "raw11_cover_from_140"]
+          for p in parents:
+              expected += [f"literal_code_{p}", f"parent{p}_matches_source", f"member{p}_in_146", f"parent{p}_cover"]
+          for short in expected:
+              name = f"{prefix}.{short}"
+              if name not in reports:
+                  raise SystemExit(f"missing axiom report: {name}")
+              if not reports[name] <= allowed:
+                  raise SystemExit(f"unapproved axioms for {name}: {reports[name] - allowed}")
+              print(f"{name}: {sorted(reports[name])}")
+          for short in ["raw11_cover_from_140"] + [f"parent{p}_cover" for p in parents]:
+              name = f"{prefix}.{short}"
+              if reports[name] != allowed:
+                  raise SystemExit(f"unexpected complete-Cover axiom profile: {name}: {reports[name]}")
+          PY
           else
             for theorem in literal_code member_in_148 remaining_census q0148_cover raw11_cover_from_147; do
               grep -F "'$theorem_prefix.$theorem' depends on axioms:" /tmp/build/consumer.log
