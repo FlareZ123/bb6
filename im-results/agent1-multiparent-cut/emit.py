@@ -169,17 +169,17 @@ def main():
     )
     if count(root) == 0:
         source += (
-            f"theorem parent_cover : Cover (WeightedBound {B}) parent := by\\n"
-            "  apply Cover.leaf\\n  intro m hm\\n"
-            f"  have hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound {B} m := by\\n"
-            "    intro e he m hm'\\n"
-            "    have hcount := frontier_count\\n"
-            "    have hnil : frontier = [] := by\\n"
-            "      cases h : frontier with\\n"
-            "      | nil => rfl\\n"
-            "      | cons e es => simp [h] at hcount\\n"
-            "    simp [hnil] at he\\n"
-            f"  exact parent_refinement {B} (by omega) hrest m hm\\n"
+            f"theorem parent_cover : Cover (WeightedBound {B}) parent := by\n"
+            "  apply Cover.leaf\n  intro m hm\n"
+            f"  have hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound {B} m := by\n"
+            "    intro e he m hm'\n"
+            "    have hcount := frontier_count\n"
+            "    have hnil : frontier = [] := by\n"
+            "      cases h : frontier with\n"
+            "      | nil => rfl\n"
+            "      | cons e es => simp [h] at hcount\n"
+            "    simp [hnil] at he\n"
+            f"  exact parent_refinement {B} (by omega) hrest m hm\n"
         )
     closed = [row["index"] for row in branch_rows if row["closed"]]
     for index in closed:
