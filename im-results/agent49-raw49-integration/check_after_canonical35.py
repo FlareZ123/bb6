@@ -255,8 +255,8 @@ def make_parent_union(work: Path, producer_map, closure, duplicate_versions,
         rel_src = Path(module + ".lean")
         out_obj = union / rel_obj
         out_src = union / rel_src
-        shutil.copy2(obj, out_obj)
-        shutil.copy2(src, out_src)
+        out_obj.symlink_to(obj.resolve())
+        out_src.symlink_to(src.resolve())
         entries.append({
             "module": module,
             "olean_path": rel_obj.as_posix(),
