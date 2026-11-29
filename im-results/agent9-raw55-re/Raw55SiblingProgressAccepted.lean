@@ -146,6 +146,18 @@ def holeCount (p : PartialMachine) : Nat :=
 theorem raw55_parent_hole_count :
     holeCount BB6.Agent25Raw55Cut.parent = 7 := by decide
 
+/-- The complete 271-entry post-sweep frontier consists of five-hole tables;
+    this is the premise needed for the literal completion-mass accounting. -/
+theorem all_progress_residuals_five_hole :
+    BB6.Agent25Raw55Progress.remaining.all
+      (fun e => decide (holeCount e.2 = 5)) = true := by decide
+
+theorem progress_residual_holes (e : List Move × PartialMachine)
+    (he : e ∈ BB6.Agent25Raw55Progress.remaining) :
+    holeCount e.2 = 5 := by
+  have h := List.all_eq_true.mp all_progress_residuals_five_hole e he
+  exact of_decide_eq_true h
+
 theorem all_residuals_five_hole :
     remaining.all (fun e => decide (holeCount e.2 = 5)) = true := by decide
 
