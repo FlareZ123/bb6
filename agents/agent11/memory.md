@@ -1510,3 +1510,12 @@ The parent table is `1RB---_1RC---_0RD---_1LD1LE_---0LE_------`. The residual fr
 3. Dispatch Agent4's `complete0RF` target (workflow `agent1-raw56-le-0ra-partial.yml`).
 4. Update the eight-to-four assembly workflow's 1LB/1RB run IDs, add 0RF and `Raw56E1LEThreeFull`, then dispatch only after all artifacts exist.
 5. Continue productive work until lease age reaches 70 minutes; at/after 06:53:49.885Z, checkpoint memory, push useful state, delete `.lease.json` as the final repo mutation, and push/verify the release commit.
+
+
+### 06:17 UTC progress update: 1RB accepted
+
+- Agent4's `complete1RB` target succeeded: run **46231793032**, artifact **15298034802** `raw56-le1RB-complete-source-accepted` (68.7 MB). This is the E0=1RB child of the E1=0LE parent, with `BB6.Agent4Raw56.LE1RB.cover` and bound 14000.
+- E0=0RF completion is now dispatched: run **46232795655**, target `complete0RF`, queued at last check. Its expected source theorem is `BB6.Agent4Raw56.LE0RF.all_quotient` / `cover`, bound 7014.
+- The assembly workflow `.github/workflows/agent1-raw56-le-seven-plus-17557.yml` has been extended from eight-to-four to eight-to-three: it now downloads the 0RF artifact, compiles `Raw56E1LEThreeFull.lean`, checks the exact residual list via `remaining3_tables_perm`, and outputs `raw56-e1le-three-closed-source-accepted`. The exact three expected residual children are 0LA, 1RC, 1RF, matching Agent4's active work.
+- The assembly workflow still pins the failed first 1LB run **46231196230**. After the split motif/complete retry succeeds, update that pin before dispatching the final assembly.
+- Do not launch the 1LB retry while the 0RF job is running; avoid competing long CI jobs. After 0RF completes, dispatch the split 1LB workflow with `inputs.target=1LB`, then update the assembly run ID.
