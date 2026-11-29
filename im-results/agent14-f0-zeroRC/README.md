@@ -1,29 +1,45 @@
-# Raw139 F0=0RC/A1=0RD: exact first-hole certificate
+# Raw139 F0=0RC/A1=0RD: source-accepted six-hole parent Cover
 
-**Current status: the full blank-start path and conditional Cover are implemented, but original-source acceptance is still pending.** BB(6) remains unresolved.
+<badge color="success">Original-source Lean 4.36.0-rc2 accepted</badge>
 
-The exact six-hole child is the partial table
+**BB(6) remains unknown.** This work closes one six-hole Raw139 parent, using an exact one-hole child certificate, and sharpens a separate local Raw139 conditional interface from 47 to 45 residual Covers.
 
-`[7,13,11,24,14,21,3,16,12,11,9,17]`
+## Exact one-hole child and parent Cover
 
-with the remaining first-hole query at state B, reading 1 (slot B1). The candidate blank run reaches that undefined transition after exactly **1,191,389,403,577 primitive steps**. The resulting weighted Cover threshold is **1,191,389,403,583**.
+The exact child partial table is
 
-## Proof architecture
+`[7,13,11,24,14,21,3,16,12,11,9,17]`.
 
-- [ZeroRCRecursion.lean](ZeroRCRecursion.lean) defines the exact arbitrary-tail transition relation for the inner counter. Its `carry`, `quad`, and `two` constructors express the ordinary carry, fourfold queue, and twofold queue transformations. The proofs `dPush`, `dCarry`, `fPopRun`, `eval_sound`, and `boundary_eval` use exact primitive costs and have only `propext` and `Quot.sound` in the copied-model preflight.
-- [ZeroRCBatch.lean](ZeroRCBatch.lean) packages repeated transitions as an inductive `Chain`; [ZeroRCFastBatch.lean](ZeroRCFastBatch.lean) gives a structurally recursive token evaluator `batch` and proves `batch_sound`. Recursion is on the finite token suffix, not on the potentially enormous number of primitive counter calls.
-- [ZeroRCTrace.lean](ZeroRCTrace.lean) lifts the batch evaluator into an action language (`micro`, `eval`, `push`, `overflow`) and proves `evalTrace_sound`. [generate_exact.py](generate_exact.py) serializes the deterministic blank-start computation as 402 actions. The generated `ZeroRCExact.lean` checks the complete action trace by kernel reduction and transports it to `run0`; it does not use `native_decide`, an oracle, or a trusted external simulator.
-- [ZeroRCParent.lean](ZeroRCParent.lean) transports the exact first-hole run through the weighted TNF embedding and proves `leaf_cover` and the enclosing `parent_cover` for every bound at least 1,191,389,403,583. The parent identity is checked against the original Raw139 child by `ctr_eq`.
-- [BothF0Normalized.lean](BothF0Normalized.lean) combines this child with the independently certified F0=1RE child. It removes exactly those two tables from the 47-row interface left after 20 source-accepted Raw139 parents, leaving 45. The theorem `raw139_from_45` remains conditional on Covers for those 45 rows, the accepted-row premises, and the separate p7 Cover. It is not a closed Raw139 parent or a global Canonical decrement.
+It has one undefined transition: state B reading 1 (slot B1). From the blank tape, the authentic machine reaches that slot after exactly **1,191,389,403,577 primitive steps**. The weighted first-hole threshold is **1,191,389,403,583** (the exact run length plus the six-step weighted margin).
 
-## Source acceptance and evidence boundary
+[ZeroRCParent.lean](ZeroRCParent.lean) proves the one-hole child theorem `leaf_cover` for every bound above that threshold, then transports it through the original Raw139 identity `ctr_eq` and Agent48's `cover_zeroRC_of_RD` constructor to prove the complete six-hole parent theorem `parent_cover`.
 
-The first full closure attempt, [CI 46268860348](https://github.com/FlareZ123/bb6/actions/runs/46268860348), compiled the source dependencies through `ZeroRCBatch` and began `ZeroRCExact`, but the hosted runner received a shutdown signal (exit 143) during that generated proof. This is an infrastructure interruption, not a Lean diagnostic or mathematical refutation.
+## Reusable proof architecture
 
-The current compact action-trace implementation is being checked against the original source closure in [CI 46274804723](https://github.com/FlareZ123/bb6/actions/runs/46274804723), pinned to source revision `d1836d7772d496b5fae1d296ad96abaebaaa20d7`. Until that run produces a successful source-closure artifact and the required theorem axiom audit, the trillion-step path and Covers remain **candidate formalization**, not source-accepted results. The earlier local preflight compiled the recurrence against copied exact `move0/step0/run0/sweep` definitions; it did not establish original-source acceptance.
+- [ZeroRCRecursion.lean](ZeroRCRecursion.lean) defines the exact arbitrary-tail transition relation for the inner counter. Its `carry`, `quad`, and `two` constructors express ordinary carry, fourfold queue and twofold queue transformations. The recurrence proofs use exact primitive costs.
+- [ZeroRCBatch.lean](ZeroRCBatch.lean) packages repeated transitions as an inductive `Chain`; [ZeroRCFastBatch.lean](ZeroRCFastBatch.lean) gives a structurally recursive token evaluator `batch` and proves `batch_sound`. Recursion is on the finite token suffix, not on the potentially enormous primitive-step count.
+- [ZeroRCTrace.lean](ZeroRCTrace.lean) lifts the evaluator into an action language (`micro`, `eval`, `push`, `overflow`) and proves `evalTrace_sound`.
+- [generate_exact.py](generate_exact.py) serializes the deterministic blank-start computation as 402 actions. The generated `ZeroRCExact.lean` checks the complete trace by kernel reduction and transports it to `run0`. It uses neither `native_decide`, an oracle, nor a trusted external simulator.
 
-The separate [ZeroRCScan.lean](ZeroRCScan.lean) proves an arbitrary-length queue scan and a synthetic prepared-state route to an undefined transition. That synthetic configuration is not on the authentic blank-start orbit and is not used as the first-hole witness.
+The exact trace, endpoint, final-slot, child Cover, parent Cover, and conditional integration theorems were audited with only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Raw139 integration boundary
+
+[BothF0Normalized.lean](BothF0Normalized.lean) combines this F0=0RC/A1=0RD parent with the independently certified F0=1RE parent. It removes exactly those two tables from the 47-row interface left after 20 source-accepted Raw139 parents, leaving 45. The source-accepted theorem `raw139_from_45` remains conditional on Covers for those 45 rows, the accepted sibling-row premises, and the separate p7 Cover.
+
+This is a local normalized Raw139 conditional interface. It is **not** a completed global Raw139 Cover, a Canonical37 decrement, or an exact BB(6) result. Do not conflate this historical 67→47→45 local list with the separate active Canonical64 80-row `remainingRaw139AfterFortyThree` interface.
+
+## Original-source acceptance
+
+- **Run:** [46275758927](https://github.com/FlareZ123/bb6/actions/runs/46275758927)
+- **Source revision:** `8b02a422ab1b8e7f5e8187e996d31a2ecd357cd8`
+- **Artifact:** `agent14-f0-zeroRC-certified`, ID `15315754392`
+- **Artifact SHA-256:** `3328f81d1db7a05ef1ff48e8bec88bcb0e9cf21e8ddaef27cbbd4639729cdbb5`
+
+The first closure attempt (46268860348) was terminated by runner shutdown during generated-proof compilation. The compact action-trace replacement then exposed and fixed a missing list separator, followed by a small impossible-`none` branch in the parent transport. The final pinned source closure and axiom audit passed in run 46275758927.
+
+The separate [ZeroRCScan.lean](ZeroRCScan.lean) synthetic prepared-state route is not on the authentic blank-start orbit and is not used as the first-hole witness.
 
 ## Next mathematical step
 
-First finish the pinned original-source gate. If accepted, the local Raw139 interface improves from 47 to 45 conditional rows. Then select the next exact residual by its original-source membership and reusable proof mechanism; do not treat the remaining 45 Covers as discharged or infer a global BB(6) upper bound.
+The local p0 interface still has 45 explicit residual Covers. Select the next target by exact original-source membership and available proof evidence; preserve all unresolved rows and do not infer a global upper bound from this local parent result.
