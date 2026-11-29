@@ -28,10 +28,13 @@ def main():
     p.add_argument('out',type=Path)
     p.add_argument('--threshold',type=int,default=145)
     p.add_argument('--module-nodes',type=int,default=3000)
+    p.add_argument('--strict',action='store_true',help='require no residual hard leaves and emit complete Cover')
     a=p.parse_args()
     tree,bank,out=a.tree.resolve(),a.bank.resolve(),a.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     w=json.loads(bank.read_text())
+    if a.strict and w['miss']:
+        p.error(f"strict Cover requested with residual IDs {[r[0] for r in w['miss']]}")
     # The exact same certificate data used by Agent16's original emitter.
     for i,t,k in w['deep']:
         if i not in SPLIT_IDS:continue
@@ -60,5 +63,5 @@ def main():
     s=replace_once(s,"HERE = Path(__file__).resolve().parent",f"HERE = Path({str(BASE)!r})")
     with tempfile.TemporaryDirectory() as tmp:
         f=Path(tmp)/'emit.py';f.write_text(s)
-        subprocess.run([sys.executable,str(f),str(out),'--b1','0LB','--tree',str(tree),'--witnesses',str(wp),'--allow-unresolved','--threshold',str(a.threshold),'--module-nodes',str(a.module_nodes)],check=True)
+        subprocess.run([sys.executable,str(f),str(out),'--b1','0LB','--tree',str(tree),'--witnesses',str(wp),* ([] if a.strict else ['--allow-unresolved']),'--threshold',str(a.threshold),'--module-nodes',str(a.module_nodes)],check=True)
 if __name__=='__main__':main()
