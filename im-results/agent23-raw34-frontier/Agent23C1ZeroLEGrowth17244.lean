@@ -102,7 +102,8 @@ theorem firstDrain (k : Nat) (V : List Bool) :
       true :: (rep I k ++ ([false,false,false,false,false,true,true,false,true,true] ++ V)) :=
     rotateQ k ([false,false,false,false,false,true,true,false,true,true] ++ V)
   have hc : 3+(15+(19+(17*k+69))) = 106+17*k := by omega
-  simpa only [gate,List.append_assoc,List.cons_append,List.nil_append,hc,hr] using h
+  rw [hr] at h
+  simpa only [gate,List.append_assoc,List.cons_append,List.nil_append,hc] using h
 
 theorem firstBuild (k : Nat) (V : List Bool) :
     run0 p (132+21*k) (A [false,false,true,true,true,true] ([false,false,false,false,false,false,true,true] ++ rep I k ++ [false,false,false,false,false,true,true,false,true,true] ++ V)) =
@@ -127,7 +128,8 @@ theorem secondDrain (k : Nat) (V : List Bool) :
       true :: (rep I (k+1) ++ ([false,true,true,false,true,true,false,true,true] ++ V)) :=
     rotateQ (k+1) ([false,true,true,false,true,true,false,true,true] ++ V)
   have hc : 3+(15+(17*(k+1)+69)) = 104+17*k := by omega
-  simpa only [List.append_assoc,List.cons_append,List.nil_append,hc,hr] using h
+  rw [hr] at h
+  simpa only [List.append_assoc,List.cons_append,List.nil_append,hc] using h
 
 theorem secondBuild (k : Nat) (V : List Bool) :
     run0 p (173+21*k) (A [false,false,true,true,true,true] ([false,false,false,false,false,false,true,true] ++ rep I (k+1) ++ [false,true,true,false,true,true,false,true,true] ++ V)) =
