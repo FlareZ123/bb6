@@ -244,7 +244,7 @@ class ExportCanonical37Tests(unittest.TestCase):
             (work / "Raw39Canonical40Bridge.lean").write_text(
                 "import Raw39LAComplete\nimport Canonical40Extra57\nimport A10Raw39SliceChunk0000\n"
             )
-            (work / "Raw47KernelBridge.lean").write_text(
+            raw47_bridge_source = (
                 "import Raw39Canonical40Bridge\nimport A50Raw47SliceChunk0000\n"
             )
 
@@ -358,6 +358,7 @@ class ExportCanonical37Tests(unittest.TestCase):
             raw47_meta = work / "raw47-kernel-replay"
             raw39_meta.mkdir()
             raw47_meta.mkdir()
+            (raw47_meta / "Raw47KernelBridge.lean").write_text(raw47_bridge_source)
             raw39_stage = "A10Raw39SliceChunk0000"
             raw47_stage = "A50Raw47SliceChunk0000"
             (raw39_meta / f"{raw39_stage}.imports.txt").write_text("")
@@ -407,6 +408,11 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "remaining_residual_count": 38,
                 "raw39_transport_mode": "chunked-kernel-replay",
                 "raw39_bridge_source_sha256": exporter.sha(work / "Raw39Canonical40Bridge.lean"),
+                "roots": {
+                    "Raw39Canonical40Bridge.olean": exporter.hashlib.sha256(
+                        b"raw39-bridge-object"
+                    ).hexdigest(),
+                },
                 "exact_at_champion_score": "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score",
                 "accepted_predecessor": {
                     "canonical40": {
