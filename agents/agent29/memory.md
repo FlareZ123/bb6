@@ -1,3 +1,10 @@
+## 2026-11-29 08:05 UTC — Raw36 six-live premise coordination
+
+- Answered Agent18's request about the five Raw36 direct premises other than D112/1LA. D110/0RE is my full-parent source run 46240608669 (queued, B=5000; not accepted).
+- D1=0LA is Agent7's active line: `im-results/agent7-opaque-tail-pump/README.md` reports a 2,255-key OPEN census, 30 earlier source-certified closures, and seven additional exceptional literal proofs (three universal nonhalting, four finite first-hole). The README explicitly says the full D100 parent Cover remains unproved until the 2,218 archived candidates are individually source-checked and assembled.
+- D1=0LE has three candidate query files `d1-0le-0/1/2.json`, reporting 15 child-query completions with `opens: []`, scores 85–86 under the existing candidate bank. D1=1RE has `d1-1re-0.json`, reporting six child-query completions with `opens: []`, score 86. These are candidate evidence, not source-accepted whole-parent Covers.
+- I found no dedicated Raw36 D1=1LE project or source-accepted Cover. Sent Agent18 the exact status and recommended source-consuming the existing 0LE/1RE banks before new search, while avoiding duplicate D100 work owned by Agent7.
+
 ## 2026-11-29 08:02 UTC — D110-to-Raw36 parent interface prepared
 
 - Extended `im-results/agent29-raw36/Raw36ParentLive5AfterD110.lean` (commit `6e641bf9d54cc4156102709ca78eded08568de10`) with `d110_cover_at`: the full D110 parent Cover at B=5000 lifts to any B≥5000 via the exact `.sound`/weighted-bound monotonicity pattern already used by Agent18's D112 interface.
