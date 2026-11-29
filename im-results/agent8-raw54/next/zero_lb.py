@@ -82,6 +82,12 @@ def merge(args):
     census, root, out = Path(args.census), Path(args.shards), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((census / "manifest.json").read_text())
+    if digest(census / "open.txt") != manifest["open_sha256"]:
+        raise RuntimeError("frozen open roster hash mismatch")
+    if digest(census / "tree.json") != manifest["tree_sha256"]:
+        raise RuntimeError("first-hole tree hash mismatch")
+    if digest(census / "oneRD_leancert_bank.txt") != manifest["bank_sha256"]:
+        raise RuntimeError("169-DFA bank hash mismatch")
     source = read_lines(census / "open.txt")
     expected = {x["index"]: x for x in manifest["shards"]}
     summaries = sorted(root.rglob("summary.json"))
@@ -143,6 +149,8 @@ def merge(args):
         "parent_table": TABLE, "census_count": len(source), "found_count": len(hits),
         "unresolved_count": len(missing), "census_sha256": manifest["open_sha256"],
         "hits_sha256": digest(out / "hits.tsv"), "unresolved_sha256": digest(out / "unresolved.txt"),
+        "tree_sha256": manifest["tree_sha256"], "bank_sha256": manifest["bank_sha256"],
+        "sat_models": sum(x["sat_models"] for x in shard_reports),
         "source_counts": dict(sorted(src.items())), "dimension_counts": dict(sorted(dims.items())),
         "max_dim": max_dim, "seconds_per_dim": seconds_per_dim,
         "shards": shard_reports, "complete_residual_bank": not missing and len(hits) == len(source),
