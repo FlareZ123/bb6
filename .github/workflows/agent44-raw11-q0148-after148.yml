@@ -385,6 +385,12 @@ jobs:
           name: raw11-root52-known-consumption
           path: /tmp/base
 
+      - name: Resume Extra29 parent source closure
+        if: inputs.target == 'additional-after124'
+        run: |
+          set -euo pipefail
+          python3 im-results/agent44-raw11-extra29/resume_checkpoint.py /tmp/extra29 "$(command -v lean)"
+
       - name: Recover immutable transitive proof objects
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
