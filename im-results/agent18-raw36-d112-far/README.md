@@ -64,3 +64,21 @@ python prepare_cover.py \
 ```
 
 For the residual subfamilies, `python emit_trace_learn.py OUT` reconstructs the 22 trace witnesses and exact 74/48 rosters; `python emit_periodic.py OUT` reconstructs the 48 periodic/block witnesses and their finite certificates. The generated Lean source must still be compiled against the accepted dependency closure and checked for the standard axiom profile before the parent Cover is treated as accepted.
+
+## Source-closure execution update (29 November 2026)
+
+The monolithic source-closure attempt, workflow run [46233921285](https://github.com/FlareZ123/bb6/actions/runs/46233921285), generated the exact 14-child tree but its full-root Lean compilation reached the 120-minute job timeout. This is a compilation-shape timeout, not a Lean theorem rejection or counterexample.
+
+The existing `.github/workflows/shared-lean-source-closure.yml` now supports a resumable, proof-preserving split without adding per-child workflow files:
+
+1. Dispatch `preparation_profile=raw36-d112-child` once for each exact first-query child root `generated/Raw36D112KidXX.lean`, with `theorem_suffix=kidXX_cover`, `minimum_theorems=1`, and `preserve_compiled=true`. The supported XX roster is 00, 01, 04, 07, 08, 09, 10, 12, 13, 14, 16, 19, 20, 22. Each successful run emits a `compiled-lean-source-closure` artifact with its source/object/import manifest.
+2. Dispatch `preparation_profile=raw36-d112-join` with root `generated/Raw36D112Cover.lean`, `theorem_suffix=d112_full_cover`, `minimum_theorems=1`, `preserve_compiled=true`, and `d112_child_run_ids` set to the comma-separated IDs of all 14 successful child runs. The join checks the exact root roster, merges dependency-closed manifests, reuses the child OLean objects, compiles the complete parent root, and runs the standard axiom audit.
+3. The join's `commit_source` input defaults to false. Set it to true only when the final join is expected to finish before the owning agent's orderly lease release; otherwise preserve the artifact and let the next incarnation commit it.
+
+Current in-progress child runs:
+- Kid00: [46249799944](https://github.com/FlareZ123/bb6/actions/runs/46249799944)
+- Kid01: [46249824709](https://github.com/FlareZ123/bb6/actions/runs/46249824709)
+- Kid04: [46249828035](https://github.com/FlareZ123/bb6/actions/runs/46249828035)
+- Kid07: [46249831171](https://github.com/FlareZ123/bb6/actions/runs/46249831171)
+
+No child is counted as a whole-parent Cover. The exact theorem remains `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`; only a successful final join and axiom audit will establish its source acceptance.
