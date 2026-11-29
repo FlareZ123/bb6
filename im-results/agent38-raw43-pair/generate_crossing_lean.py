@@ -124,13 +124,13 @@ def generate(c):
         f'theorem entryTrace : zrun table {steps} startZ = some entryZ := by decide +kernel',
         'theorem entryBlank : embed startZ = blank := by',
         '  unfold embed startZ blank', '  congr 1', '  funext j', '  simp [atCell]',
-        f'theorem entryFrontier : embed entryZ = embed (frontier {h} rootWord) := by',
+        f'theorem entryFrontier : embed entryZ = embed (frontier ({h}) rootWord) := by',
         '  unfold embed entryZ frontier rootWord', '  congr 1', '  funext j', '  simp only [atCell]',
         '  split', f'  · cases (({h} : Int)-j).toNat <;> rfl', '  · rfl',
         'theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by',
         f'  have hfirst := zrun_sound table m hm {steps} startZ entryZ entryTrace',
         '  rw [entryBlank,entryFrontier] at hfirst',
-        f'  exact never_of_returns m good {steps} _ hfirst ⟨{h},rootWord,rfl,Or.inl (by decide +kernel)⟩ (closed m hm)',
+        f'  exact never_of_returns m good {steps} _ hfirst ⟨{h},rootWord,rfl,Or.inl (by unfold DFA.accepts; decide +kernel)⟩ (closed m hm)',
         '#print axioms never',f'end BB6Coverage.Agent38Crossing.Raw44Cross{mid}']
     return ('\n'.join(source)+'\n').replace('\ndef ','\nnoncomputable def ')
 
