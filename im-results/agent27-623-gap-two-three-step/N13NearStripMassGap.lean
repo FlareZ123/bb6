@@ -60,28 +60,36 @@ theorem n13_near_ratio_root_excluded (n a d : Nat)
     have hEq : some (HighLevelState.D 1132670 436504) =
         some (HighLevelState.D a d) := root_run_48.symm.trans hseen
     cases hEq
-    norm_num at hmLo
+    have hmin : min 1132670 436504 = 436504 := by decide
+    rw [hmin] at hmLo
+    omega
   · subst n
     have hEq : some (HighLevelState.D 696164 1309542) =
         some (HighLevelState.D a d) := root_run_49.symm.trans hseen
     cases hEq
-    have hr := absDiff_le_both (4 * max 696164 1309542)
-      (7 * min 696164 1309542) 350 hgap
-    norm_num at hr
+    have hmax : max 696164 1309542 = 1309542 := by decide
+    have hmin : min 696164 1309542 = 696164 := by decide
+    rw [hmax, hmin] at hgap
+    have hr := absDiff_le_both (4 * 1309542) (7 * 696164) 350 hgap
+    omega
   · subst n
     have hEq : some (HighLevelState.D 613374 2088523) =
         some (HighLevelState.D a d) := root_run_50.symm.trans hseen
     cases hEq
-    have hr := absDiff_le_both (4 * max 613374 2088523)
-      (7 * min 613374 2088523) 350 hgap
-    norm_num at hr
+    have hmax : max 613374 2088523 = 2088523 := by decide
+    have hmin : min 613374 2088523 = 613374 := by decide
+    rw [hmax, hmin] at hgap
+    have hr := absDiff_le_both (4 * 2088523) (7 * 613374) 350 hgap
+    omega
   · subst n
     have hEq : some (HighLevelState.D 1475146 1840152) =
         some (HighLevelState.D a d) := root_run_51.symm.trans hseen
     cases hEq
-    have hr := absDiff_le_both (4 * max 1475146 1840152)
-      (7 * min 1475146 1840152) 350 hgap
-    norm_num at hr
+    have hmax : max 1475146 1840152 = 1840152 := by decide
+    have hmin : min 1475146 1840152 = 1475146 := by decide
+    rw [hmax, hmin] at hgap
+    have hr := absDiff_le_both (4 * 1840152) (7 * 1475146) 350 hgap
+    omega
 
 /-- A genuine root visit in the n=13 thin strip must use its far 13:1
 branch; the near 7:4 branch is impossible. -/
