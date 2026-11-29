@@ -4,7 +4,7 @@ import argparse, hashlib, importlib.util, json, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]
 SIBLINGS = HERE.parent
 A25 = SIBLINGS / "agent25-raw43"
 A38 = SIBLINGS / "agent38-raw43-pair"
