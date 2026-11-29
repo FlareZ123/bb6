@@ -1,6 +1,6 @@
-# Residual 1RE/1759: exponential hub recurrence (computational conjecture)
+# Residual 1RE/1759: self-extending double binary counter (computational conjecture)
 
-**Classification:** intermediate computational discovery only. No universal nonhalting theorem is claimed yet.
+**Classification:** intermediate computational discovery. The counter structure and cost identities below are empirically reproduced, not yet a universal Lean theorem. No nonhalting proof is claimed.
 
 ## Exact residual
 
@@ -15,23 +15,27 @@ The one-hole partial machine is
 | E | 1LD | 1RE |
 | F | 0LA | **undefined** |
 
-The undefined transition is F1. If the blank-tape run ever reaches F1, the completion assigning HALT there is a halting six-state machine, with score one more than the number of transitions already executed. Conversely, if F1 is proved unreachable, every completion of this cylinder is nonhalting.
+The undefined transition is F1. If the blank-tape run reaches F1, the completion assigning HALT there halts with score one more than the number of transitions already executed. If F1 is proved unreachable, every completion of this cylinder is nonhalting.
 
-## Observed hub family
+## Hub family
 
-After 41 steps from blank, the machine reaches state F scanning a blank cell immediately to the right of a contiguous block of seven ones. More generally, the observed F configurations from hub index (n\geq1) have:
+After 41 steps from blank, the machine reaches state F scanning a blank cell immediately to the right of a contiguous block of seven ones. The observed hub configurations (H(n)), for (n\geq1), have:
 
 - state F;
-- current cell blank, with the entire right tail blank;
+- current cell blank and the entire right tail blank;
 - exactly (2n+5) ones immediately to the left of the head;
-- absolute head position (n+6), with the one-block occupying positions (1-n,\ldots,n+5).
+- head position (n+6), with the one-block occupying positions (1-n,\ldots,n+5).
 
-In the repository's (Z0=\langle state,L,R\rangle) convention this is the candidate family
+In the repository's (Z0=\langle state,L,R\rangle) convention:
 [
 H(n)=\langle 5,\;[false]\mathbin{++}\operatorname{replicate}(2n+5,true),\;[]\rangle.
 ]
 
-The first observed hub times are:
+The observed hub times fit
+[
+T(n)=48\cdot2^n+3n^2+8n-66.
+]
+The first values are:
 
 | n | Steps from blank |
 |---:|---:|
@@ -51,22 +55,71 @@ The first observed hub times are:
 | 14 | 787,066 |
 | 15 | 1,573,593 |
 
-These observations fit the exact candidate formula
-[
-T(n)=48\cdot2^n+3n^2+8n-66,
-]
-equivalently
+Thus the observed hub-to-hub duration is
 [
 T(n+1)-T(n)=48\cdot2^n+6n+11.
 ]
-This is an empirical recurrence inferred from the observed hub sequence, not yet a proved theorem.
 
-Two further observations over the first 2,000,000 transitions:
+## The double-counter structure
 
-1. Every visit to F scanned blank; F1 was never queried.
-2. Every visit to C1 was at the rightmost 1. Since C1 writes 1 and moves right into F, this explains the observed F0 visits.
+The important observation is that each hub interval contains **two complete passes of the same little-endian binary counter**, each with (n+1) bits.
 
-## Reproduction
+Let (k=n+1), and let (b_0,\ldots,b_{k-1}\in\{0,1\}) be little-endian bits. A stable counter snapshot is state E with the head on a leading blank, and tape word
+[
+0\;1\;b_0\;1\;b_1\;1\;\cdots\;1\;b_{k-1}\;1.
+]
+The delimiter cells are all 1. The bit word enumerates
+[
+0,1,2,\ldots,2^k-1
+]
+in ordinary binary order (least significant bit nearest the head).
+
+There are two such passes:
+
+1. **Pass 1:** the encoding ends at the final delimiter.
+2. **Pass 2:** the same encoding has one additional terminal 1 after that delimiter.
+
+For either pass, the observed transition from counter value (i) to (i+1) takes exactly
+[
+8+4\,\operatorname{trailingOnes}(i)
+=8+4\,v_2(i+1)
+]
+steps. Summing over all (2^{n+1}-1) increments gives the same pass cost
+[
+S_n=24\cdot2^n-4n-16.
+]
+
+The observed hub interval decomposes as follows:
+
+| Phase | Steps |
+|---|---:|
+| Enter pass 1 from (H(n)) | (2n+7) |
+| Complete pass 1 | (S_n) |
+| Bridge from pass 1 to pass 2 | (4n+12) |
+| Complete pass 2 | (S_n) |
+| Finish pass 2 and reach (H(n+1)) | (8n+24) |
+
+Consequently,
+[
+\begin{aligned}
+T(n+1)-T(n)
+&=(2n+7)+S_n+(4n+12)+S_n+(8n+24)\\
+&=48\cdot2^n+6n+11.
+\end{aligned}
+]
+
+Concrete observed decompositions:
+
+| n | Counter width | Values per pass | Entry | Pass 1 | Bridge | Pass 2 | Final | Total |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 4 | 9 | 28 | 16 | 28 | 32 | 113 |
+| 2 | 3 | 8 | 11 | 72 | 20 | 72 | 40 | 215 |
+| 3 | 4 | 16 | 13 | 164 | 24 | 164 | 48 | 413 |
+| 4 | 5 | 32 | 15 | 352 | 28 | 352 | 56 | 803 |
+
+This is substantially more informative than merely observing exponential hub times: the dominant work is two identical binary enumerations, with explicit carry costs, separated and terminated by linear-length macros.
+
+## Reproduction and scope
 
 Run:
 
@@ -74,16 +127,28 @@ Run:
 node im-results/agent47-raw132-rf-common/simulate_1re1759.js
 ```
 
-An optional first argument changes the simulation horizon. The script checks the hub shape and formula at every observed hub, checks the C1/rightmost-one property, and stops if F1 is reached. Its output is empirical evidence only.
+An optional first argument changes the simulation horizon. The script checks:
 
-## Formal target
+- the hub shape and (T(n)) formula;
+- both counter passes enumerate every value in order;
+- each increment has cost (8+4\operatorname{trailingOnes}(i));
+- the entry, bridge, and final costs above;
+- every observed C1 transition is at the rightmost 1;
+- F1 is not reached.
 
-The useful theorem is not merely the finite simulation. Prove a Lean macro-growth lemma of the form
-[
-\operatorname{run0}(table,\,48\cdot2^n+6n+11,\,H(n))
-=\operatorname{some}(H(n+1))
-\qquad(n\geq1),
-]
-or any positive-length run from (H(n)) to (H(n+1)). Together with the 41-step base path from blank, this would establish arbitrarily long defined runs and hence prove F1 unreachable. The exact step formula is optional if a simpler inductive macro is found.
+At 2,000,000 transitions, it completes the intervals (n=1,\ldots,14), and enters the (n=15) interval. The (n=15) first pass has 35,534 of 65,536 counter values observed at that cutoff. This is computational evidence only.
 
-The observed exponential time suggests a self-extending counter. The next proof attempt should identify the intermediate tape grammar or recursive sweep decomposition responsible for the (2^n) term; do not mistake the 2-million-step experiment for a proof of nonhalting.
+The finite Lean file `Raw132LD1759Hub.lean` currently checks the blank-to-(H(1)) path and the first three hub-to-hub paths. It does **not** prove the general counter macros or nonhalting.
+
+## Formal proof target
+
+The structure suggests the following Lean lemmas, using `run0_add` to compose them:
+
+1. **Entry:** `run0 table (2*n+7) (H n) = some (Pass1 n 0)`.
+2. **Increment:** for either pass, the run from value (i) to (i+1) has length (8+4\operatorname{trailingOnes}(i)). This should be proved by induction on the carry length.
+3. **Bridge:** pass 1 at all ones reaches pass 2 at zero in (4n+12) steps.
+4. **Final:** pass 2 at all ones reaches (H(n+1)) in (8n+24) steps.
+
+These yield a universal positive-length run (H(n)\to H(n+1)), hence arbitrarily long defined runs and exclusion of F1. The exact increment-cost sum above is elementary once the macro is proved.
+
+A useful proof-engineering template is `im-results/agent10-raw108/Raw108RF62.lean`, which packages a binary-counter evolution as `Section`, `next`, `cost`, and an `advance` theorem, with sweep macros. The 1RE/1759 encoding and macros are different and must be established independently; the template is structural guidance only.
