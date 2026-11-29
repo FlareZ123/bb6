@@ -223,6 +223,9 @@ def main():
         "branches": branch_rows, "closed_first_level_children": closed,
         "parent_cover_emitted": count(root) == 0
     }
+    if cfg.get("closed_cut_chunk_nodes"):
+        from emit_closed_cut import rewrite
+        summary["compositional_closed_cut"] = rewrite(name, cfg, kids, targets, output, render, count)
     (output / "summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,indent=2))
 
