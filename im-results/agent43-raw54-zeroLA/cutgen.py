@@ -39,7 +39,17 @@ def main(prefix,selected,stem,limit):
   periodic[t]=(mod,ns)
  out=Path('cut'+stem);out.mkdir(exist_ok=True)
  tasks=[];pending=[]
- B=1000
+ B=int(sys.argv[5]) if len(sys.argv)>5 else 1000
+ late={}
+ if Path("othermut.long").exists():
+  for l in open("othermut.long"):
+   t,cut,holes,typ,n,slot,e,k,d,b=l.split();h=int(holes)
+   if int(typ)==1 and h==1 and int(n)+6<=B:late[t]=f".closed (.last {n} ({int(slot)//2},{str(bool(int(slot)%2)).lower()}))"
+   elif int(typ)==2:late[t]=f".closed (.cycle {e} {k} {str(bool(int(d))).lower()} ({b}))"
+ ex=Path(stem)/'extra.json'
+ if ex.exists():
+  for t,kind,args,n,mod,ns in json.loads(ex.read_text()):
+   periodic[t]=(mod,ns)
  def generate(z,path):
   mod='Raw54ZeroLA'+stem+'Cut'+path
   ns='BB6.Agent43.Raw54ZeroLA.'+mod
@@ -55,6 +65,7 @@ def main(prefix,selected,stem,limit):
     if n.t=="1RB1RF1RC---0RD1RA1LD0LE0LE0LA1LE0RC":return ".closed (.last 503 (1,true))"
     if n.t=="1RB---1RC0RB0RD0RF1LD0LE0LC0LA1RA0RC":
      imports.add("Raw54ZeroLAZeroLCGrowth");return ".closed (.proven BB6.Agent43Raw54ZeroLCGrowth.p BB6.Agent43Raw54ZeroLCGrowth.never)"
+    if n.t in late:return late[n.t]
     if n.t in far:return far[n.t]
     if n.t in periodic:
      m,s=periodic[n.t];imports.add(m);return f'.closed (.proven {s}.table {s}.never)'

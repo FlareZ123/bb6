@@ -2,7 +2,7 @@
 from functools import lru_cache
 from collections import defaultdict
 from pathlib import Path
-import sys,json
+import sys,json,os
 A='BB6.Agent4Automata'
 
 def mkpush(periods,repeat,mod,maxbits=128):
@@ -130,12 +130,15 @@ def search(t):
  return None
 
 if __name__=='__main__':
+ compressor=None
+ if os.environ.get('RAW54_COMPRESS')=='1':
+  from quotient import compress as compressor
  prefix=sys.argv[2];out=Path(prefix);out.mkdir(exist_ok=True)
  found=[];missing=[]
  for i,l in enumerate(open(sys.argv[1])):
   t=l.split()[0];r=search(t)
   if r:
    kind,args,(n,dl,dr)=r;print(i,'FOUND',kind,args,n,t,flush=True);found.append([i,t,kind,args,n]);mod=f'Raw54ZeroLA{prefix}Period{i:03}';ns='BB6.Agent43.'+mod
-   (out/(mod+'.lean')).write_text('import TwoSidedAutomata\nimport FARCheck\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace '+ns+'\nopen BB6Coverage\n'+emit(i,t,dl,dr,n)+'\nend '+ns+'\n')
+   (out/(mod+'.lean')).write_text('import TwoSidedAutomata\nimport FARCheck\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace '+ns+'\nopen BB6Coverage\n'+emit(i,t,dl,dr,n,compressor=compressor)+'\nend '+ns+'\n')
   else:print(i,'OPEN',t,flush=True);missing.append(l)
   (out/'specs.json').write_text(json.dumps(found,indent=2));(out/'remaining.open').write_text(''.join(missing))
