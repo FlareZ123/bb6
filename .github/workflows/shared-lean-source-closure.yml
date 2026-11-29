@@ -2644,9 +2644,9 @@ jobs:
           python3 - "$file" <<'PY'
           import pathlib, sys
           rows = pathlib.Path(sys.argv[1]).read_text().splitlines()
-          assert rows[0] == "address\\ttable", rows[0]
+          assert rows[0] == "address\ttable", rows[0]
           assert len(rows) == 67, len(rows) - 1
-          data = [row.split("\\t") for row in rows[1:]]
+          data = [row.split("\t") for row in rows[1:]]
           assert all(len(row) == 2 and row[0] and row[1] for row in data)
           assert len({row[0] for row in data}) == 66
           assert all(len(row[1].split("_")) == 6 for row in data)
