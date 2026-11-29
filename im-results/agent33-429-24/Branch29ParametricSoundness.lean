@@ -177,6 +177,139 @@ theorem bad_shiftNat (u d A B : Nat)
 #print axioms period_d_mod
 #print axioms bad_shift16
 
+
+
+/-- A Bad signed state is closed at every finite depth. -/
+theorem closed_bad (d : Nat) (a b : Int) (hbad : Signed429.bad a b) :
+    Signed429.Closed d a b := by
+  cases d with
+  | zero =>
+      rw [Signed429.Closed.eq_1]
+      exact hbad
+  | succ d =>
+      rw [Signed429.Closed.eq_2]
+      exact Or.inl hbad
+
+/-- Signed closure is monotone in its depth. -/
+theorem closed_mono (d : Nat) (a b : Int)
+    (h : Signed429.Closed d a b) : Signed429.Closed (d+1) a b := by
+  cases d with
+  | zero =>
+      rw [Signed429.Closed.eq_1] at h
+      rw [Signed429.Closed.eq_2]
+      exact Or.inl h
+  | succ d =>
+      rw [Signed429.Closed.eq_2] at h
+      rw [Signed429.Closed.eq_2]
+      rcases h with hb | hall
+      · exact Or.inl hb
+      · exact Or.inr (fun x y hr => closed_mono d x y (hall x y hr))
+
+/-- A non-Bad state with only its forced F successor inherits closure
+from that successor. -/
+theorem closed_forcedF (d : Nat) (a b : Int)
+    (ha : a % 2 = 1) (hb : b % 4 ≠ 2)
+    (hF : Signed429.Closed d ((a-3)/2) (b+a)) :
+    Signed429.Closed (d+1) a b := by
+  rw [Signed429.Closed.eq_2]
+  right
+  intro x y hraw
+  cases hraw with
+  | f hbad hpar hmul hy =>
+      have hx : x = (a-3)/2 := by omega
+      simpa [hx, hy] using hF
+  | e hbad hpar hmod hmul hy => omega
+  | s hbad hpar hmod hmul hy => omega
+
+/-- The first raw S successor is Bad when D is 0 modulo 8. -/
+theorem rawS_bad_of_even_zero (u d : Nat)
+    (hu : u % 2 = 0) (hd : d % 8 = 0) :
+    Signed429.bad (rawS (rawA u) (rawB u d)).1
+      (rawS (rawA u) (rawB u d)).2 := by
+  have ha : (rawS (rawA u) (rawB u d)).1 % 2 = 0 := by
+    simp [rawS, rawA, rawB]
+    omega
+  have hb : (rawS (rawA u) (rawB u d)).2 % 8 ≠ 2 := by
+    simp [rawS, rawA, rawB]
+    omega
+  exact Or.inr (Or.inl ⟨ha,hb⟩)
+
+/-- The first raw E successor is Bad when u is odd and D is 4 modulo 8. -/
+theorem rawE_bad_of_odd_four (u d : Nat)
+    (hu : u % 2 = 1) (hd : d % 8 = 4) :
+    Signed429.bad (rawE (rawA u) (rawB u d)).1
+      (rawE (rawA u) (rawB u d)).2 := by
+  have ha : (rawE (rawA u) (rawB u d)).1 % 2 = 0 := by
+    simp [rawE, rawA, rawB]
+    omega
+  have hb : (rawE (rawA u) (rawB u d)).2 % 8 ≠ 2 := by
+    simp [rawE, rawA, rawB]
+    omega
+  exact Or.inr (Or.inl ⟨ha,hb⟩)
+
+/-- A retained raw E successor has only its forced F continuation. -/
+theorem rawE_forcedF_of_odd_zero (u d : Nat)
+    (hu : u % 2 = 1) (hd : d % 8 = 0) :
+    (rawE (rawA u) (rawB u d)).1 % 2 = 1 ∧
+    (rawE (rawA u) (rawB u d)).2 % 4 ≠ 2 := by
+  constructor <;> simp [rawE, rawA, rawB] <;> omega
+
+/-- A retained raw S successor has only its forced F continuation. -/
+theorem rawS_forcedF_of_even_four (u d : Nat)
+    (hu : u % 2 = 0) (hd : d % 8 = 4) :
+    (rawS (rawA u) (rawB u d)).1 % 2 = 1 ∧
+    (rawS (rawA u) (rawB u d)).2 % 4 ≠ 2 := by
+  constructor <;> simp [rawS, rawA, rawB] <;> omega
+
+/-- The F endpoint of an affine family is exactly its fChild family. -/
+theorem fChild_raw_eq (g : Affine) (q : Nat)
+    (hUA : g.uA % 32 = 0) (hUB : g.uB % 2 = 0) :
+    rawF (rawA (uAt g q)) (rawB (uAt g q) (dAt g q)) =
+      (rawA (uAt (fChild g) q), rawB (uAt (fChild g) q) (dAt (fChild g) q)) := by
+  have hUA2 : g.uA%2=0 := by omega
+  have hu : uAt g q % 2 = 0 := by
+    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
+  have hcoords := fChild_at g q hUA2 hUB
+  have hblock := blockF_raw (uAt g q) (dAt g q) hu
+  rw [← hcoords.1, ← hcoords.2] at hblock
+  exact hblock
+
+/-- The EF endpoint is exactly its affine efChild family. -/
+theorem efChild_raw_eq (g : Affine) (q : Nat)
+    (hUA : g.uA % 32 = 0) (hDA : g.dA % 16 = 0)
+    (hDB : g.dB % 8 = 0) (hUB : g.uB % 2 = 1) :
+    rawF (rawE (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).1
+      (rawE (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).2 =
+      (rawA (uAt (efChild g) q), rawB (uAt (efChild g) q) (dAt (efChild g) q)) := by
+  have hUA2 : g.uA%2=0 := by omega
+  have hu : uAt g q%2=1 := by
+    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
+  have hdA8 : g.dA%8=0 := by omega
+  have hd : dAt g q%8=0 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hdA8, hDB]
+  have hcoords := efChild_at g q hDA hDB
+  have hblock := blockEF_raw (uAt g q) (dAt g q) hu hd
+  rw [← hcoords.1, ← hcoords.2] at hblock
+  exact hblock
+
+/-- The SF endpoint is exactly its affine sfChild family. -/
+theorem sfChild_raw_eq (g : Affine) (q : Nat)
+    (hUA : g.uA % 32 = 0) (hDA : g.dA % 16 = 0)
+    (hDB : g.dB % 8 = 4) (hUB : g.uB % 2 = 0) :
+    rawF (rawS (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).1
+      (rawS (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).2 =
+      (rawA (uAt (sfChild g) q), rawB (uAt (sfChild g) q) (dAt (sfChild g) q)) := by
+  have hUA2 : g.uA%2=0 := by omega
+  have hu : uAt g q%2=0 := by
+    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
+  have hdA8 : g.dA%8=0 := by omega
+  have hd : dAt g q%8=4 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hdA8, hDB]
+  have hcoords := sfChild_at g q hDA hDB
+  have hblock := blockSF_raw (uAt g q) (dAt g q) hu hd
+  rw [← hcoords.1, ← hcoords.2] at hblock
+  exact hblock
+
 end BB429Branch29Parametric
 
 
