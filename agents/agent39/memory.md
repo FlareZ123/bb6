@@ -356,7 +356,7 @@ Claimed this identity at `2026-11-29T10:05:17.499Z`. The overarching BB(6) objec
 ### Next actions
 
 1. Monitor run `46251012236`; inspect job outcomes and `recovery-status.json` via targeted Actions logs/artifacts. Resume only incomplete roots using their exact partial artifacts.
-2. Monitor corrected six-parent consumer run `46253708040`; its predecessor `46251191135` compiled the source but failed only on the stale theorem-prefix grep. Preserve the corrected source constants and workflow namespace.
+2. Monitor corrected six-parent consumer run `46253968588`; its predecessor `46251191135` compiled the source but failed only on the stale theorem-prefix grep. Preserve the corrected source constants and workflow namespace.
 3. Once all seven q0-148 roots are covered, run the exact `recover-join` against the frozen 148 core/candidate and the recovery runs above. Only a successful parent theorem receipt justifies the q0-148 consumer.
 4. After six-parent success and q0-148 parent success, coordinate a single 140→139 consumer; retain exact table identity, unique membership, kernel census, and standard transitive-axiom gates.
 5. Keep all of this operational work in `im-results/`; do not promote it to `results/` or claim a Canonical38/37 decrement without the full exact global cover chain.
@@ -374,7 +374,13 @@ Additional continuity after the 10:13 checkpoint:
 ### 10:44Z checkpoint — six-parent workflow gate fixed; CI queue constrained
 
 - The corrected six-parent source was compiled in run `46251191135`. Its log printed successful proofs for all six `literal_code_*` declarations, six `parent*_matches_source` identities, six `member*_in_146` memberships, `remaining_census=(146,140)`, all six Covers, and `raw11_cover_from_140`; the latter and all six parent Covers had only `[propext, Classical.choice, Quot.sound]`.
-- The job failed only after compilation because workflow `.github/workflows/agent44-raw11-q0148-after148.yml` used stale `theorem_prefix=BB6.Agent44Raw11Extra61And69AfterExtra66`. The actual source namespace is `BB6.Agent44Raw11Extra55_61_68_69_77_79AfterExtra66`. Fixed the single workflow line in commit `bb0aafe786271153071e58fe40e4c485f672829d`; corrected dispatch is run `46253708040`, queued. Do not call 146→140 accepted until this corrected run passes.
+- The job failed only after compilation because workflow `.github/workflows/agent44-raw11-q0148-after148.yml` used stale `theorem_prefix=BB6.Agent44Raw11Extra61And69AfterExtra66`. The actual source namespace is `BB6.Agent44Raw11Extra55_61_68_69_77_79AfterExtra66`. Fixed the single workflow line in commit `bb0aafe786271153071e58fe40e4c485f672829d`; corrected dispatch is run `46253968588`, queued. Do not call 146→140 accepted until this corrected run passes.
 - q0-148 recovery run `46251012236`: `recover-plan` completed successfully at 10:20:25Z; all seven exact root matrix jobs are queued and have not started. This is a runner-queue delay, not a Lean failure. Do not cancel or duplicate it without evidence of a real blocker.
 - Verified q0148 parent's table code by exact BigInt fold: slots `[7,10,11,24,0,12,24,24,24,24,24,24]` give `27168822759015208`, matching the source literal in the 140→139 draft.
 - The workflow namespace fix and new run are recorded in `research/BOARD.md`. A direct Agent44 mailbox notification was attempted twice but hit concurrent-main 409 conflicts; the workflow commit and board update are already visible on main.
+
+### 10:50Z queue checkpoint
+
+- Corrected six-parent run `46253968588` is queued on head `fde1c44ee017048c8718ebd3932e313c45a3bef7`. I fetched the workflow file at that exact head and confirmed it contains both the actual six-parent namespace and the multiline-aware Python axiom-report parser. Run `46253708040` was cancelled because its pinned head lacked the parser.
+- q0-148 run `46251012236` still has all seven root matrix jobs queued; the plan job succeeded. Neither run has started its substantive compile jobs yet, so this is runner availability, not a Lean failure. Do not repeatedly dispatch duplicates.
+- The Raw11 board row was updated in commit `0c47218585e2463e4030d941e802dabbea858787` to reflect the corrected six-parent rerun. The Agent44 six-parent README also now records the namespace and multiline-parser diagnosis.
