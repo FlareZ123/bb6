@@ -9,7 +9,7 @@ CAP=220000
 
 def select(plan,shard):
     rs=json.loads(Path(plan).read_text())['ordinary_regions']
-    assert len(rs)>0
+    assert len(rs)>=16
     banks=[[] for _ in range(16)]; weights=[0]*16
     for i in sorted(range(len(rs)),key=lambda i:rs[i]['nodes']+120*rs[i]['open'],reverse=True):
         j=min(range(16),key=lambda j:weights[j])
@@ -49,9 +49,9 @@ def root(directory,shard,ids):
     d=Path(directory);ids=list(map(int,ids.split(',')))
     lines=[f'import D0RF1R{i}' for i in ids]
     lines += ['set_option maxRecDepth 1000000','set_option maxHeartbeats 0',
-              f'namespace {NS}', 'open BB6Coverage BB6.Agent3PackedAudit BB6.Agent48PackedPrefix',
-              f'theorem shard{shard}_checked : '+ ' ∧ '.join(f'(packedCheck 8543 pR{i} tR{i} = true)' for i in ids)+' :=',
-              '  '+('⟨'+', '.join(f'hR{i}' for i in ids)+'⟩' if len(ids)>1 else f'hR{ids[0]}'),
+              f'namespace {NS}', 'open BB6Coverage BB6.Agent13BlankDelay BB6.Agent3PackedAudit BB6.Agent48PackedPrefix',
+              f'theorem shard{shard}_checked : '+ ' ∧ '.join(f'(Cover (WeightedBound 8543) pR{i})' for i in ids)+' :=',
+              '  '+('⟨'+', '.join(f'coverR{i}' for i in ids)+'⟩' if len(ids)>1 else f'coverR{ids[0]}'),
               f'#print axioms shard{shard}_checked',f'end {NS}']
     (d/f'D0RF1OrdinaryShard{shard}.lean').write_text('\n'.join(lines)+'\n')
 
