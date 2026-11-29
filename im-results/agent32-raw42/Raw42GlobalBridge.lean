@@ -20,11 +20,9 @@ def literal : PartialMachine := fun s =>
 theorem parent_eq_literal : BB6.Agent32Raw42.parent = literal :=
   BB6.Agent31ThreeHole.tableOK_sound _ _ (by decide)
 
-/-- The exact mix of already-used Raw42 child bounds is sufficient for the
-    fixed global threshold.  Only 0RA and 0RB need lifting from 1006 to 100006;
-    the other ten children are consumed at the assembly bound 100006. -/
-/-- The twelve exact child Covers already imply the sharper bound 100006.
-    Only the 0RA and 0RB child premises need lifting from 1006. -/
+/-- The twelve exact child Covers imply the sharper parent bound 100006.
+    Only 0RA and 0RB are lifted from 1006; the other ten are consumed at
+    the assembly bound 100006. -/
 theorem cover_100006_from_named
     (h0LA : Cover (WeightedBound 100006) (BB6.Agent32Raw42.child ⟨false,false,0⟩))
     (h0RA : Cover (WeightedBound 1006)   (BB6.Agent32Raw42.child ⟨false,true,0⟩))

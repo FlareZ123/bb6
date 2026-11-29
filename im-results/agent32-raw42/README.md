@@ -2,9 +2,11 @@
 
 Parent `1RB---_1RC---_0RD---_1LD0LB_------_------` (canonical surviving raw index 42; path address 1RC,0RD,1LD,0LB), first query B1 at time 6. Seven unknown slots; the exact first-level split has twelve canonical children.
 
-## Current status (28 November 2026)
+## Current status (29 November 2026)
 
-The public global frontier remains **Canonical38**. Raw47 has a complete source-accepted local parent Cover; checkpoint-capable Raw112-first consumer run [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) is still working on the 38→37 integrated source acceptance. Raw42 is the next prepared 37→36 parent, but its integrated parent Cover and global consumer have not yet been accepted. No global roster decrement is claimed.
+The public global frontier remains **Canonical38**. Raw47 has a complete source-accepted local parent Cover, but Raw112-first global consumer [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) was cancelled at 23:42 UTC during complete-parent consumption; its 45,193,400-byte replay checkpoint is preserved as artifact [15285918635](https://github.com/FlareZ123/bb6/actions/runs/46182525079/artifacts/15285918635). This is reusable computation, not an accepted Canonical37 theorem.
+
+All twelve Raw42 canonical B1 child Covers remain source accepted. Parent-only compose run [46194673644](https://github.com/FlareZ123/bb6/actions/runs/46194673644) successfully merged all 12 closures (21,613 dependency-closed modules) and compiled `Raw42CanonicalJoin` and `Raw42NamedJoin` with the standard axiom profile. It then failed at `Raw42GlobalBridge.lean:25:72` because two adjacent `/--` documentation comments were parsed as an unexpected command token. The duplicate comments are consolidated in the current source; this is a parser/source defect, not a mathematical counterexample. The run's 4,695,230,253-byte artifact [15283088501](https://github.com/FlareZ123/bb6/actions/runs/46194673644/artifacts/15283088501) is failed-run recovery material, **not** a successful parent receipt. No Raw42 parent Cover or Canonical36 global theorem is yet accepted.
 
 **All twelve canonical B1 child Covers have passed pinned original-source Lean 4.36.0-rc2 CI.** The exact run/artifact ledger, including repaired artifact names used by the parent workflow, is maintained in the [Raw42 integration dossier](../agent10-raw42-after-raw47/README.md).
 
@@ -32,9 +34,9 @@ The public global frontier remains **Canonical38**. Raw47 has a complete source-
 
 ## Next acceptance step
 
-1. Wait for Raw47 run 46182525079 to complete. Inspect its conclusion and checkpoint artifact; if it failed, inspect the first actual diagnostic before deciding whether the partial checkpoint is resumable.
-2. Dispatch [`.github/workflows/agent17-raw42-parent-compose.yml`](../../.github/workflows/agent17-raw42-parent-compose.yml) with the exact child artifacts above and the completed Raw47 checkpoint run. The workflow compiles the integrated Raw42 parent at 100,006 and then lifts it to 6,766,859 in the authenticated Canonical37 consumer.
-3. Only a successful original-source parent Cover plus the final Canonical37→Canonical36 source/axiom gate justifies a 36-residual claim. Until then the official frontier remains Canonical38 with 38 residual Covers.
+1. Dispatch the existing [parent-compose workflow](../../.github/workflows/agent17-raw42-parent-compose.yml) with `parent_only=true`, reusing the twelve accepted child artifacts in the ledger above. This independent gate does not depend on Raw47. Require successful compilation of `BB6.Agent17Raw42AcceptedParent.cover_100006`, exact parent-table authentication, and the standard-axiom audit.
+2. Recover the separate Raw47 38→37 consumer from checkpoint artifact [15285918635](https://github.com/FlareZ123/bb6/actions/runs/46182525079/artifacts/15285918635) through the existing checkpoint-aware workflow. Authenticate the report and every reused stage, then require the complete original-source Raw47 theorem and axiom gate; do not treat the checkpoint itself as a proof or launch a competing full replay.
+3. Only after both the Raw47 Canonical37 successor and the Raw42 parent receipt are accepted, dispatch the normal combined Raw42 consumer (`parent_only=false`) to prove the exact Canonical37→Canonical36 removal and fixed-score theorem. Until that full source/axiom gate succeeds, the public frontier remains Canonical38 with 38 residual Covers.
 
 Keep Raw42 intermediate research in `im-results/`; do not promote it to `results/` until it constitutes a publishable result.
 
