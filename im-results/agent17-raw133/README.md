@@ -23,6 +23,8 @@ The final partial table has only E1 undefined. `Raw133FiniteLastHole.lean` prove
 
 This is **not** the complete six-hole parent Cover: the other sibling branches and the 4,569 candidate closures still require source-bound acceptance and integration.
 
+For parent integration, `WeightedBound B m` is the predicate `∀ k d, HaltsAfter m k → d ∈ delays (zeroNext m) 0 → d+k+1 ≤ B` (see `SparseBlankDelay.lean`). Thus if `B ≤ C`, `WeightedBound B m` implies `WeightedBound C m`. The finite leaf's bound 3000 is necessary for its step-1333 last-hole query; sibling certificates at bound 1000 can be lifted to bound 3000, so 3000 is a natural common parent bound.
+
 ## Source CI history
 
 The module is dispatched through the existing `.github/workflows/agent38-m62-kernel.yml` target `raw133-finite-last-hole`.
