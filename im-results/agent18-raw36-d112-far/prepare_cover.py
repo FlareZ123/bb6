@@ -152,7 +152,8 @@ def main():
         "remaining48.txt", "e5d19697d18d57280ff8547f3191caa7216f58de9a80742062e13aaa6b41e80a").decode().splitlines()
     if len(learned) != 22 or len(old) != 74 or len(new) != 48:
         raise ValueError("trace-learning fixture cardinalities changed")
-    if not all(old[i] == row[1] for i, row in enumerate(learned)):
+    if not all(isinstance(i, int) and 0 <= i < len(old) and old[i] == table
+               for i, table, *_ in learned):
         raise ValueError("trace-learned roster no longer matches the authenticated 74")
     cycles = source_cycles()
     if set(cycles) != {old[i] for i in [22, 71, 72, 73]}:
