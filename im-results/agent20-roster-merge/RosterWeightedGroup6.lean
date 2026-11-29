@@ -14,7 +14,7 @@ open BB6Coverage
 def group6aWitness : Witness :=
   ⟨"1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_0RC---",
    "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LA---",
-   [2,7,9,4,23,20,21,12,14,7,3,0],
+   [2,7,9,4,23,1,15,18,14,7,3,0],
    [4,1,2,0,3,5],[2,4,1,3,0,5],true,false,5,0⟩
 
 def group6aTarget : Machine := toAgent8Machine (literal group6aWitness.second)
