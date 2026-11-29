@@ -118,7 +118,7 @@ theorem sweep_back (j m : Nat) :
   change run0 table (3*j+7) (swept j m) = some (atD j m)
   unfold swept atD
   rw [show 3*j+7=2+(3*j+5) by omega]
-  unfold z o at hz h1 h2 ⊢
+  simp only [z,o] at hz h1 h2 ⊢
   rw [hz] at h2
   exact join0 h1 (by simpa only [List.append_assoc] using h2)
 
@@ -177,7 +177,7 @@ theorem growth (k : Nat) :
   simp only [loopClock_closed,Nat.zero_mul,Nat.mul_zero,Nat.zero_add] at h
   have H := join0 (join0 (prepare k) h) (finish m)
   rw [show 27*k*k+99*k+100=(3*k+21)+(3*m*m+8*m)+(6*m+10) by
-    dsimp [m]; simp only [Nat.mul_add,Nat.add_mul]; omega]
+    dsimp [m]; simp only [Nat.mul_add,Nat.add_mul,Nat.mul_assoc,Nat.mul_left_comm]; omega]
   rw [show 3*k+4=m+1 by dsimp [m]; omega]
   exact H
 
