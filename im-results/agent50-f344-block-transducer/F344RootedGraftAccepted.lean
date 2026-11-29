@@ -18,9 +18,9 @@ open BB6.Agent50F344GraftExtension
 theorem f344Never : F344Never :=
   fun m hm => BB6.Agent50F344Finite.f344_never m hm
 
-/-- The improved Raw0 graft closes one additional four-step lasso child, leaving exactly 199 residual cylinders. -/
+/-- The improved Raw0 graft closes one four-step lasso and twenty blank-ray children, leaving exactly 179 residual cylinders. -/
 theorem raw0F344Residuals_count_f344 :
-    (raw0F344ResidualsImproved f344Never).length = 199 :=
+    (raw0F344ResidualsImproved f344Never).length = 179 :=
   raw0F344ResidualsImproved_count f344Never
 
 /-- Every Raw0 completion is either within the 7014 weighted bound or lies
