@@ -40,13 +40,18 @@ theorem finite_root :
     finiteTable initialSlot = some (some ⟨true,true,1⟩) := by
   decide
 
-theorem finite_nohalt : weightedTNFNoAssignedHalt finiteTable :=
-  weightedTNFNoAssignedHalt_refine afterB1 (2,true) ⟨true,true,3⟩
-    (weightedTNFNoAssignedHalt_refine afterA1 (1,true) ⟨false,false,0⟩
-      (weightedTNFNoAssignedHalt_refine afterF1 (0,true) ⟨false,false,1⟩
-        (weightedTNFNoAssignedHalt_refine afterF0 (5,true) ⟨true,true,0⟩
-          (weightedTNFNoAssignedHalt_refine parent (5,false) ⟨true,false,5⟩
-            parent_nohalt)))))
+theorem finite_nohalt : weightedTNFNoAssignedHalt finiteTable := by
+  change weightedTNFNoAssignedHalt (refine afterB1 (2,true) (some ⟨true,true,3⟩))
+  apply weightedTNFNoAssignedHalt_refine
+  change weightedTNFNoAssignedHalt (refine afterA1 (1,true) (some ⟨false,false,0⟩))
+  apply weightedTNFNoAssignedHalt_refine
+  change weightedTNFNoAssignedHalt (refine afterF1 (0,true) (some ⟨false,false,1⟩))
+  apply weightedTNFNoAssignedHalt_refine
+  change weightedTNFNoAssignedHalt (refine afterF0 (5,true) (some ⟨true,true,0⟩))
+  apply weightedTNFNoAssignedHalt_refine
+  change weightedTNFNoAssignedHalt (refine parent (5,false) (some ⟨true,false,5⟩))
+  apply weightedTNFNoAssignedHalt_refine
+  exact parent_nohalt
 
 theorem path_queries :
     zipQueryOK 3000 parent 6 (5,false) = true ∧
