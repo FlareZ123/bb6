@@ -1009,6 +1009,50 @@ jobs:
             --label raw36-d101-precompiled-dependencies \
             --jobs 4
           test -s /tmp/d112-deps/precompiled-manifest.json
+      - name: Recover exact dependency-closed D112 timeout objects
+        if: ${{ inputs.preparation_profile == 'raw36-d112-child' && (endsWith(inputs.root, '/Raw36D112Kid04.lean') || endsWith(inputs.root, '/Raw36D112Kid16.lean')) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          case "$PROOF_ROOT" in
+            */Raw36D112Kid04.lean)
+              artifact=15309248691
+              digest=a746898fa8be52376e831a0f26f4329655a7a4949f3761546db86b436e6246fe
+              ;;
+            */Raw36D112Kid16.lean)
+              artifact=15311670603
+              digest=6e11bd4fbf945b5ebb1ddd74bf9dcb844ab673babb5d65c1f3bf273e54667012
+              ;;
+            *) exit 1 ;;
+          esac
+          mkdir -p /tmp/d112-recovery
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > /tmp/d112-recovery/artifact.zip
+          echo "$digest  /tmp/d112-recovery/artifact.zip" | sha256sum -c -
+          unzip -q /tmp/d112-recovery/artifact.zip -d /tmp/d112-recovery
+          test -s /tmp/d112-recovery/compiled/Raw36D112CoverBase.olean
+          # The timeout is not acceptance of the child. Force its root to be
+          # rebuilt and audited even if an object happened to finish at cutoff.
+          rm -f "/tmp/d112-recovery/compiled/$(basename "$PROOF_ROOT" .lean).olean"
+          python tools/lean_compile_closure.py "$PROOF_ROOT" \
+            --source-root /tmp/d112-deps \
+            --source-root im-results/agent18-raw36-d112-far \
+            --source-root im-results/agent18-raw36-d112-far/generated \
+            --source-root im-results/agent18-raw36-d101 \
+            --workdir /tmp/d112-recovery-manifest \
+            --manifest /tmp/d112-recovery/manifest.json \
+            --manifest-only --artifact-dir /tmp/d112-recovery/compiled \
+            --allow-missing-objects --require-source-copy \
+            --label "D112 partial timeout recovery artifact $artifact" \
+            --jobs 4
+          python - <<'PY'
+          import json
+          m = json.load(open('/tmp/d112-recovery/manifest.json'))
+          assert any(x['module'].startswith('Raw36D112Kid') for x in m['modules']), 'no recovered D112 regions'
+          print("Recovered dependency-closed modules:", len(m['modules']))
+          PY
+          printf '%s\n' "$artifact $digest" > /tmp/d112-recovery/artifact-pin.txt
       - name: Restore the exact already-checked Raw132 RFLE F1=1LA sources
         if: ${{ inputs.preparation_profile == 'raw132-rfle-1la-recover' }}
         env:
@@ -1113,7 +1157,12 @@ jobs:
             if [[ "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
               precompiled+=(--precompiled-manifest /tmp/d112-merged/manifest.json --precompiled-dir /tmp/d112-merged/compiled)
             else
+              if [[ -s /tmp/d112-recovery/manifest.json ]]; then
+                precompiled+=(--precompiled-manifest /tmp/d112-recovery/manifest.json --precompiled-dir /tmp/d112-recovery/compiled)
+                provenance+=(--provenance-input /tmp/d112-recovery/artifact-pin.txt)
+              else
               precompiled+=(--precompiled-manifest /tmp/d112-deps/precompiled-manifest.json --precompiled-dir /tmp/d112-deps)
+              fi
             fi
             overrides+=(--source-root /tmp/d112-deps)
             overrides+=(--source-root im-results/agent18-raw36-d112-far)
