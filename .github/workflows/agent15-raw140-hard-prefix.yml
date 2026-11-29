@@ -14,6 +14,7 @@ on:
           - atail-bridge
           - symbolic-deep
           - second-return
+          - g55-bridge
 permissions:
   contents: read
 jobs:
@@ -75,7 +76,7 @@ jobs:
               ns=Raw14037ATailBridge
               names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
               ;;
-            symbolic-deep|second-return)
+            symbolic-deep|second-return|g55-bridge)
               node "$generator_dir/generate_raw140_double.js"
               node "$generator_dir/generate_raw140_42_counter.js"
               node "$generator_dir/generate_raw140_er_suffix.js"
@@ -90,6 +91,11 @@ jobs:
                 root="$source_dir/Raw14037SecondReturn.lean"
                 ns=Raw14037SecondReturn
                 names=(deep_to_transfer transfer_to_c31 c31_to_dDrain dDrain_to_bRight bRight_to_second deep_to_second blank_to_second blank_to_second_ext)
+              fi
+              if [ "$TARGET" = g55-bridge ]; then
+                root="$source_dir/Raw14037G55Bridge.lean"
+                ns=Raw14037G55Bridge
+                names=(normalize return55)
               fi
               ;;
             *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
