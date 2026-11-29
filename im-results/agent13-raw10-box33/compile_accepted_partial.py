@@ -34,6 +34,7 @@ SPECS = [
     ("46232804035", "Box33D17V22", "generated", "796cdfee5e32d28b01994ef38986ad5c1300b7ca", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46086104902", "Box33D17V21", "full", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
     ("46239697290", "Box33D17V23", "precompiled", "4b32383ea4af3652ac9c3dcbb6aaf14a189864d0", "raw10-box33-cylinder"),
+    ("46254406190", "Box33D18V14", "generated", "5222340937e59d2031b5d3f635e96e3294196e3f", "raw10-box33-cylinder-generated-UNACCEPTED"),
 ]
 
 def assert_child_specs_match_lean() -> None:
