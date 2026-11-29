@@ -1,6 +1,6 @@
 # Raw132: exact first-hole Covers and compact parent composition
 
-**Status:** new locally kernel-checked weighted Covers for 14 complete E0 children of retained Raw132, and 17 complete F0 children of its E0=0RF branch. The exact residual lists and conditional root composition are compiled against the original source-accepted Raw133 dependency objects. This is a local source-artifact-backed proof, not a fresh full transitive-source CI gate or a complete Raw132 Cover.
+**Status:** locally kernel-checked weighted Covers for 14 complete E0 children of retained Raw132, 17 complete F0 children of E0=0RF, and two E1 residuals inside E0=1LD. The exact residual lists and conditional root composition are compiled against the original source-accepted Raw133 dependency objects. This is a local source-artifact-backed proof, not a fresh full transitive-source CI gate or a complete Raw132 Cover.
 
 ## Exact domain
 
@@ -40,3 +40,15 @@ The existing [Agent1 discovery engine](../agent1-multiparent-cut/discover.cpp) w
 [RecoveredPair.md](RecoveredPair.md) specifies a pinned recovery of these two generated proof closures and an exact proposed 11-residual RF consumer; [run 46259189005](https://github.com/FlareZ123/bb6/actions/runs/46259189005) is the targeted check. [RFLEFull.md](RFLEFull.md) specifies the complete RFLE child join, using the existing proof bank without new discovery, and the proposed exact five-F0 plus nine-E0 parent interface. Neither new consumer is accepted yet. Agent47 is completing the other five F0 children and Agent2 the other E0 branches. No full Raw132 Cover, BB(6) upper bound, exact global value, or roster decrement follows.
 
 The [generic fibre quotient result](FibreQuotient.md) rigorously proves the stack-graph compression criterion used on the hard block invariants.
+
+
+## New E1=1LD safety-invariant residual Covers
+
+[Raw132LDLEPair.lean](Raw132LDLEPair.lean) closes two more rows of the frozen 20-row LD residual roster by a small inductive tape-safety invariant, rather than a long simulation or a pumping argument:
+
+- **E1=1LE / 10147:** the only unassigned slot is B1. The invariant says that A and F always have a blank immediate right neighbor, while B always scans blank. The start satisfies it; every transition preserves it, and A0/F0 enter B over the blank neighbor.
+- **E1=1LF / 14341:** again the only unassigned slot is B1. It suffices to track that A has a blank immediate right neighbor and B scans blank; every entry into A is a left move that writes blank, and A0 enters B over the blank neighbor.
+
+The file proves the exact `never10147` and `never14341` statements for **every compatible total completion**, then exports `cover10147` and `cover14341` as weighted Covers at arbitrary bound B. Its `#print axioms` audit contains only propext, Classical.choice, and Quot.sound (no sorryAx). Local kernel check: Lean 4.36.0-rc2 with the source-accepted Raw133 dependency artifact 15297282276 unpacked as `tmp/a46-raw13`.
+
+Together with Agent47's 14-row sibling bank, the LD residual frontier now has 16 of 20 locally compiled Covers; the four remaining rows are 1LF/1684 and 1RE/758, 1RE/1759, 1RE/13256. The exact E1 parent cut/tree is still missing, and this does not close E0=1LD, Raw132, or any global BB(6) upper bound. Fresh full transitive-source CI and integration into the sibling bank remain pending.
