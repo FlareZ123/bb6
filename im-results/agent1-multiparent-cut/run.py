@@ -23,6 +23,18 @@ def generate_certified_sources(cfg, out):
         raise RuntimeError(f"cannot load BlockFAR generator: {generator}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    # Width four uses the generated independent primitive semantics and
+    # the width-specific source bridge. Generate the specialization only
+    # for parents which need it; do not alter existing width-two/three files.
+    if any(target.get("width",3)==4 for target in certified):
+        subprocess.run([sys.executable,str(generator.parent/"specialize.py"),"4"],check=True)
+        if any(target.get("width",3)==4 and target["flip"] for target in certified):
+            mirror = HERE.parent/"agent5-q0-held-blockfar"/"MirrorTransport.lean"
+            generated = out/"generated"
+            generated.mkdir(exist_ok=True)
+            (generated/"MirrorTransport4.lean").write_text(
+                mirror.read_text().replace("import BlockMacro\n","import BlockMacro4\n")
+                                  .replace("BB6BlockFAR","BB6BlockFAR4"))
     for target in certified:
         target_out = out / ("q0-" + target["module"].lower())
         target_out.mkdir(parents=True, exist_ok=True)
@@ -34,27 +46,31 @@ def generate_certified_sources(cfg, out):
         )
         if target.get("auto_bridge"):
             assert target.get("width",3) in (2,3,4)
-            ns = "BB6BlockFAR" + ("" if target.get("width",3)==3 else str(target.get("width",3)))
+            width = target.get("width",3)
+            ns = "BB6BlockFAR" + ("" if width==3 else str(width))
+            bridge = "BlockFARBridge4" if width==4 else "BlockFARBridge"
+            bridge_ns = "BB6BlockFAR4" if width==4 else "BB6BlockFAR"
+            mirror_module = "MirrorTransport4" if width==4 else "MirrorTransport"
             mod = target["module"]
             generated = out/"generated"
             generated.mkdir(exist_ok=True)
-            imports = "import MirrorTransport\n" if target["flip"] else ""
+            imports = f"import {mirror_module}\n" if target["flip"] else ""
             machine = f"{ns}.{mod}.machine"
             never = f"{ns}.{mod}.never"
             transport = ""
             if target["flip"]:
                 transport = (
-                    f"def originalMachine : BB6BlockFAR.Table := BB6BlockFAR.mirrorTable {machine}\n"
-                    f"theorem neverOriginal : ∀ n, ∃ c, BB6BlockFAR.run originalMachine n BB6BlockFAR.primBlank = some c := by\n"
-                    f"  apply BB6BlockFAR.never_of_mirror originalMachine\n"
-                    f"  intro n\n  simpa [originalMachine, BB6BlockFAR.mirrorTable_involutive] using {never} n\n")
+                    f"def originalMachine : {bridge_ns}.Table := {bridge_ns}.mirrorTable {machine}\n"
+                    f"theorem neverOriginal : ∀ n, ∃ c, {bridge_ns}.run originalMachine n {bridge_ns}.primBlank = some c := by\n"
+                    f"  apply {bridge_ns}.never_of_mirror originalMachine\n"
+                    f"  intro n\n  simpa [originalMachine, {bridge_ns}.mirrorTable_involutive] using {never} n\n")
                 machine, never = "originalMachine", "neverOriginal"
             (generated/(target["import_module"]+".lean")).write_text(
-                f"import BlockFARBridge\nimport {mod}Proof\nimport WeightedTNF\n{imports}"
+                f"import {bridge}\nimport {mod}Proof\nimport WeightedTNF\n{imports}"
                 f"namespace BB6Generated.{mod}\nopen BB6Coverage BB6.Agent13BlankDelay\n{transport}"
-                f"def sourceTable : PartialMachine := BB6BlockFAR.partialTable {machine}\n"
+                f"def sourceTable : PartialMachine := {bridge_ns}.partialTable {machine}\n"
                 f"theorem safe (m : Machine) (hm : compatible sourceTable m) : WeightedBound 1000 m :=\n"
-                f"  weighted_never 1000 m (BB6BlockFAR.transfer_never _ m hm {never})\n"
+                f"  weighted_never 1000 m ({bridge_ns}.transfer_never _ m hm {never})\n"
                 f"#print axioms safe\nend BB6Generated.{mod}\n")
 
 def main():
