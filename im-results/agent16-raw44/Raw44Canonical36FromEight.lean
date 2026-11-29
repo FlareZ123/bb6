@@ -86,7 +86,7 @@ theorem conditional_exact_at_champion
         (BB6.Agent16Raw44Top.child (some v)))
     (hLeaves : ∀ e ∈ roster36,
       Cover (WeightedBound (proposedTM63Moves + 7)) e.2) :
-    ExactBB6 (proposedTM63Moves + 7) :=
+    BB6.Coverage.ExactBB6 (proposedTM63Moves + 7) :=
   exact_from_quotient_roster (by omega)
     BB6.Agent38ChampionThreshold.champion_score_ge_6766859
     (conditional_sound hp47 hPending8) hLeaves
