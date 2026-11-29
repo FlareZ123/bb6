@@ -81,3 +81,15 @@ The smallest open D0 children in `raw17_0lc_0rd` were `1LB` and `0RD`, each with
 - CI run **46232234776** succeeded (artifact **15299080060**): 624 unresolved leaves, weighted frontier mass 19,500,000, 86 cycle leaves, 31 split nodes, and zero bounded leaves. It closes **16/20** D1 children: every move to existing states A-D is covered. Only four fresh-state E children remain open: `0LE` (96 residuals), `0RE` (96), `1LE` (216), and `1RE` (216). The next target is `0LE`, one of the two smallest branches.
 
 This is an intermediate targeted search, not a complete Cover.
+
+
+## Raw17 B1=0LC, C1=0RD, D0=0RD, D1=0LE subparent
+
+The smallest fresh-state E branches of `raw17_0lc_0rd_0rd` were D1=`0LE` and `0RE`, each with 96 residuals. D1=`0LE` is isolated as `raw17_0lc_0rd_0rd_0le`:
+- Table: `1RB---1RC0LC1LB0RD0RD0LE------------`
+- Cut 5, 5 holes, first query E0 at step 7.
+- Depth 3, scanner limit 1,000.
+- Base: `Raw17_0Lc_0Rd_0Rd_0LeBase.lean`.
+- CI run **46232721177** is queued at the last checkpoint.
+
+This is another intermediate targeted search, not a complete Cover.
