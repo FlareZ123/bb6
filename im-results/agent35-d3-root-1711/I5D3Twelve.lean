@@ -40,6 +40,9 @@ def d12 : BB6.Agent31PacketRank.Packet :=
 def k12 : Nat := (d12.a-3)/3
 def s12 : DRegular.L := ⟨8*k12+49,0,0⟩
 
+-- One-time diagnostic of the exact packet normalizer endpoint.
+#eval (t12 % 729, d12.a % 3, d12.q, d12.p)
+
 theorem normalized_terminal12 :
     d12.a = 3*k12+3 ∧ d12.q=2 ∧ d12.p=7 := by decide
 
@@ -72,7 +75,7 @@ theorem exceptional12_source :
     have hp : c12.p=13 := rfl
     rw [ha,hq,hp,hshape.1,hshape.2.1,hshape.2.2] at hN
     rw [hN]
-    exact BB6.Padding.cfgEq_refl _
+    exact BB6.BoundaryPadding.cfgEq_refl _
   have hfirst := two_return_packet t12 5
   have hA :
       ObsEq
