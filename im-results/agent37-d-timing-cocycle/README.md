@@ -422,3 +422,8 @@ This section supersedes the earlier episode-19 paragraphs above that describe th
 - After stage 6, resume `agent25-eleventh-root.yml` at stage 3c from `d-root-stage3b6`, then continue 3d/3e, 4a–4g, and 5a–5e. Keep the same pinned mathematical source. The eventual stage-5e `d-root-seed31-audit` artifact feeds `agent2-seed31-first-stop-certificate.yml`, which contains source candidates for episodes 31–33.
 
 The stage-4b theorem is a source-accepted DRegular model endpoint, not yet a blank-root theorem. The authentic blank-root prefix only advances if stage 5 and stage 6 both pass their original-source and axiom audits. No D-machine halting/nonhalting decision or BB(6) upper bound follows from this finite checkpoint.
+
+
+## 2026-11-29 — exact I9 route-DAG exclusion
+
+See [I9RouteExclusion.md](I9RouteExclusion.md). The source-checked query `routeTest (smallParameter 9 108) [] graph` is false: I9 is outside the 1,057,916,215,296 terminal cylinders in this specific 108-layer DAG. This is a kernel-checked finite exclusion, not a nonhalting or machine-verdict theorem. Do not repeat the exact query; pursue later authentic itineraries or another terminal family.
