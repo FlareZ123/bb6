@@ -334,6 +334,8 @@ def main():
     parser.add_argument("--raw43-work", type=Path, required=True)
     parser.add_argument("--linked-dir", type=Path, required=True)
     parser.add_argument("--canonical37-run-id", type=int, required=True)
+    parser.add_argument("--raw42-run-id", type=int, required=True)
+    parser.add_argument("--raw43-run-id", type=int, required=True)
     parser.add_argument("--raw49-base", type=Path, required=True)
     parser.add_argument("--raw49-delta", type=Path, required=True)
     parser.add_argument("--raw49-witness", type=Path, required=True)
@@ -367,6 +369,8 @@ def main():
     assert raw43_receipt["remaining_residual_count"] == 35
     assert raw43_receipt["raw42_predecessor_sha256"] == sha(raw42_receipt_path)
     assert raw42_receipt["canonical37_predecessor"]["run_id"] == args.canonical37_run_id
+    assert raw42_receipt["raw42_parent"]["run_id"] == args.raw42_run_id
+    assert raw43_receipt["raw43_parent"]["run_id"] == args.raw43_run_id
 
     raw42_root = one_file(linked, "Raw42Canonical36AfterRaw47.olean")
     raw43_root = one_file(linked, "Raw43Canonical35AfterRaw42.olean")
