@@ -97,8 +97,8 @@ theorem source_odd_streak_level_mono {start endH H W : Nat}
     (hs : SourceOddStreak start endH H W) :
     firstFailIndex start≤firstFailIndex endH := by
   induction hs with
-  | nil h => exact Nat.le_refl _
-  | @snoc start entry h u m H W prev path ho hodd ih =>
+  | nil => exact Nat.le_refl _
+  | @snoc entry h u m H W prev path ho hodd ih =>
     have hk := same_level_path_last (firstFailIndex entry) entry h m path
     have hu := bitOutcome_odd_address_increases h u ho hodd
     omega
@@ -108,8 +108,8 @@ theorem source_odd_streak_budget_chain {start endH H W a L : Nat}
     (ha : a≤firstFailIndex start+4) (hL : firstFailIndex endH≤L) :
     OddBudgetChain a (2*L+5) (2*start+5) (2*endH+5) H W := by
   induction hs with
-  | nil h => exact OddBudgetChain.nil _
-  | @snoc start entry h u m H W prev path ho hodd ih =>
+  | nil => exact OddBudgetChain.nil _
+  | @snoc entry h u m H W prev path ho hodd ih =>
     have hk := same_level_path_last (firstFailIndex entry) entry h m path
     have hraise := bitOutcome_odd_address_increases h u ho hodd
     have hm := source_odd_streak_level_mono prev
@@ -188,7 +188,7 @@ theorem source_odd_streak_even_fatal_budget (j a entry h u m endH H W z v r : Na
     | nil =>
       rw [hx,Nat.pow_succ]
       exact ⟨3^t*d,by ac_rfl⟩
-    | @snoc s e hh uu mm HH WW prev path hout hodd' ih =>
+    | @snoc e hh uu mm HH WW prev path hout hodd' ih =>
       have heq := odd_level_exit_scaled_eq e hh uu mm path hout hodd'
       dsimp at heq
       have h3 : 3∣2^(mm+oddExitValuation hh+2)*(2*uu+5) := by
