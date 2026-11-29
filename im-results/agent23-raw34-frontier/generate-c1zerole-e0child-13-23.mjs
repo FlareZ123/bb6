@@ -32,6 +32,7 @@ const growth=new Map([[[21,3,22,25,11,6,16,23,8,14,14,0].join(','),['unary',fals
 for(const e of [false,true])for(const f of [false,true])growth.set(key([21,f?25:13,22,20,11,6,16,23,e?5:16,14,0,f?22:2]),['quartet',e,f]);
 growth.set(key([21,19,22,24,11,6,16,23,24,14,0,3]),['defect16808']);
 growth.set(key([21,2,22,0,11,6,16,23,24,19,8,7]),['counter16937']);
+growth.set(key([21,0,22,7,11,6,16,23,5,3,13,20]),['growth3131']);
 const certs=new Map();
 let pending=[];
 for(const [i,p] of b.rows.entries()){
@@ -75,6 +76,7 @@ import Agent23C1ZeroLEUnary
 import Agent23C1ZeroLEQuartet
 import Agent23C1ZeroLEDefect16808
 import Agent23C1ZeroLECounter16937
+import Agent23C1ZeroLEGrowth3131
 ${pre}
 namespace ${ns}
 inductive ExtraCert where
@@ -83,12 +85,14 @@ inductive ExtraCert where
   | quartet (e f : Bool)
   | defect16808
   | counter16937
+  | growth3131
 def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
   | .base c => compactCheck B p c
   | .unary b => sameTable p (BB6.Agent23C1ZeroLE.UnaryPair.p b)
   | .quartet e f => sameTable p (BB6.Agent23C1ZeroLE.Quartet.p e f)
   | .defect16808 => sameTable p BB6.Agent23C1ZeroLE.Defect16808.p
   | .counter16937 => sameTable p BB6.Agent23C1ZeroLE.Counter16937.p
+  | .growth3131 => sameTable p BB6.Agent23C1ZeroLE.Growth3131.p
 theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     (h : extraCheck B p c = true) : Cover (WeightedBound B) p := by
   cases c with
@@ -109,6 +113,10 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     have he : p = BB6.Agent23C1ZeroLE.Counter16937.p := sameTable_sound _ _ h
     rw [he]
     exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Counter16937.never m hm))
+  | growth3131 =>
+    have he : p = BB6.Agent23C1ZeroLE.Growth3131.p := sameTable_sound _ _ h
+    rw [he]
+    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Growth3131.never m hm))
 #print axioms extraSound
 end ${ns}`);
 const bits=s=>"["+[...s].map(b=>b==="1"?"true":"false").join(",")+"]";
@@ -140,6 +148,7 @@ function emit([k,...a]){
   case 'quartet':return `.leaf (.quartet ${a[0]} ${a[1]})`;
   case 'defect16808':return '.leaf .defect16808';
   case 'counter16937':return '.leaf .counter16937';
+  case 'growth3131':return '.leaf .growth3131';
   case 'pump':return base(`.pump ${pump(a[0])}`);
   
   default:throw Error(k);
