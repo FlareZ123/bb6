@@ -64,7 +64,7 @@ theorem dSweep (n k : Nat) :
       k ([false] ++ ones (4*n+4)) []
   have hl := dLast n k
   have hl' : run0 p 1
-      ⟨3, [true] ++ rep [true] k ++ [false] ++ rep [true] (4*n+4), []⟩ =
+      ⟨3, [true] ++ rep [true] k ++ ([false] ++ ones (4*n+4)), []⟩ =
       some (dStop n k) := by
     simpa [dStop, ones, rep] using hl
   have h := join0 hs hl'
@@ -87,13 +87,22 @@ theorem aOne (L R : List Bool) :
       some ⟨0, [true] ++ L, [false, true, false, true, true] ++ R⟩ := by
   rfl
 
-theorem aSweep (n k : Nat) :
+theorem aSweep (n k : Nat) (hk : 3 ≤ k) :
     run0 p (9*(k-1)) (sStart n k) = some (sEnd n k) := by
   have hs :=
     sweepL p 0 [true] [false, true, false, true] [true] [true] 9
       (by intro L R; exact aOne L R)
       (k-1) ([false] ++ ones (4*n+4)) []
-  simpa [sStart, sEnd, ones, rep] using hs
+  cases k with
+  | zero => omega
+  | succ k =>
+    cases k with
+    | zero => omega
+    | succ k =>
+      cases k with
+      | zero => omega
+      | succ k =>
+        simpa [sStart, sEnd, ones, rep] using hs
 
 theorem aFinish (n k : Nat) (hk : 3 ≤ k) :
     run0 p 8 (sEnd n k) = some (A (n+1) (k-1)) := by
@@ -112,7 +121,7 @@ theorem aStep (n k : Nat) (hk : 3 ≤ k) :
   have h1 := setup n k
   have h2 := dSweep n k
   have h3 := dFinish n k hk
-  have h4 := aSweep n k
+  have h4 := aSweep n k hk
   have h5 := aFinish n k hk
   have h := join0 h1 (join0 h2 (join0 h3 (join0 h4 h5)))
   have hc : 6 + (k+1+(22+(9*(k-1)+8))) = 10*k+28 := by omega
@@ -177,7 +186,7 @@ theorem aReduce (n k : Nat) (hk : 2 ≤ k) :
 theorem bReduce (m k : Nat) (hk : 1 ≤ k) :
     run0 p (9*m) (B m k) = some (B 0 (k+m)) := by
   induction m generalizing k with
-  | zero => simp [B]
+  | zero => rfl
   | succ m ih =>
     have hs := bStep m k hk
     have hr := ih (k+1) (by omega)
@@ -194,9 +203,11 @@ theorem cycle (k : Nat) (hk : 2 ≤ k) :
   have h2 := aFinal (k-2)
   have h3 := bReduce (4*k) 1 (by omega)
   have h4 := bReset (4*k+1) (by omega)
-  have h := join0 h1 (join0 h2 (join0 h3 h4))
   have hA : 4*(k-2)+8 = 4*k := by omega
   have hB : 1+4*k = 4*k+1 := by omega
+  have h4' : run0 p 8 (B 0 (1+4*k)) = some (A 0 (4*k)) := by
+    simpa [hB] using h4
+  have h := join0 h1 (join0 h2 (join0 h3 h4'))
   have hcost : aCost k + 27 + 9*(4*k) + 8 = cycleCost k := by
     simp [cycleCost]
     omega
@@ -212,7 +223,6 @@ theorem first :
   decide +kernel
 
 theorem positive (n : Nat) : 0 < cost n := by
-  have hk : 2 ≤ 8*4^n := by omega
   simp [cost, cycleCost]
   omega
 
