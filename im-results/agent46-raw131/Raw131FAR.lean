@@ -69,7 +69,7 @@ theorem f07Bound (B : Nat) (m : Machine) (hm : compatible f07 m) : WeightedBound
 #print axioms f07Bound
 
 def f08 : PartialMachine := fromCodes [7, 24, 11, 24, 13, 10, 16, 4, 10, 24, 24, 24]
-def f08Data : Data 2 := ⟨0,[0, 1, 0, 1],[128, 256, 8, 0, 8, 4096, 128, 256, 8, 4096, 8, 4096, 4096],[4096, 4096, 8, 8, 4096, 4096, 4096, 4096, 8, 8, 4096, 4096, 4096],6688⟩
+def f08Data : Data 2 := ⟨0,[0, 1, 0, 1],[128, 256, 8, 0, 8, 4096, 128, 256, 8, 4096, 8, 4096, 4096],[4096, 4096, 8, 8, 4096, 4096, 4096, 4096, 8, 4096, 4096, 4096, 4096],6688⟩
 theorem f08Checked : f08Data.fastValid f08 = true := by decide
 theorem f08Never (m : Machine) (hm : compatible f08 m) : NeverHalts m := by
   exact f08Data.sound _ (f08Data.fastValid_sound _ f08Checked) m hm
