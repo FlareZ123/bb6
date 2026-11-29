@@ -72,7 +72,7 @@ chmod +x /tmp/raw44-parent-lean
 ROOT="$D/Raw44B10LAClosed.lean"
 THM=BB6.Agent16Raw44B10LAClosed.complete_cover
 python tools/lean_compile_closure.py --workdir "$O" --jobs 3 --lean /tmp/raw44-parent-lean \
-  --source-root "$S" --source-root "$P" --precompiled-manifest "$P/manifest.json" --precompiled-dir "$P" \
+  --source-root "$S" --precompiled-manifest "$P/manifest.json" --precompiled-dir "$P" \
   --manifest "$O/manifest.json" --label raw44-b10la-complete --theorem "$THM" \
   --parent-table '1RB---_1RC0LA_0RD---_1LD1LB_------_------' --weighted-bound 7107 \
   --artifact-name raw44-b10la-parent-proof "$ROOT" 2>&1 | tee "$O/audit.log"
