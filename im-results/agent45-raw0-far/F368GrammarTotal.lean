@@ -421,8 +421,11 @@ theorem certifyAux (p : Scan) (w : List Tok)
       | v =>
         refine lift1 (smaller (.M 0) w (smaller_len (by simp [anom,tokenAnom]) (by rfl) (by simp))) (fun r => pre (repeats Y (k+1)) r) (fun g => List.replicate (k+1) Tok.v ++ g) (n:=24+16*k) (m:=6*(k+1)) ?_ ?_ ?_
         · intro r; exact by
-            have h := NestedFatal.markedV_flush k (gTape w) r
-            convert h using 1 <;> first | rfl | omega | simp [entry,gTape,bits,repeats,NestedFatal.pre_repeat_succ,NestedFatal.pre_repeat_succ_right]
+            rw [show 24+16*k = 14+6*k+2+10*k+8 by omega]
+            change run _ (d (cons true (pre V (gTape w))) (pre (repeats X k) (pre Y r))) =
+              some (d (cons true (gTape w)) (pre Y (pre (repeats Y (k+1)) r)))
+            rw [← NestedFatal.pre_repeat_succ_right Y k r]
+            exact NestedFatal.markedV_flush k (gTape w) r
         · intro g r; exact by rw [tape_vs]; exact restoreVs (k+1) (gTape g) r
         · intro g h
           rcases h with ⟨hs,ha,hl⟩
