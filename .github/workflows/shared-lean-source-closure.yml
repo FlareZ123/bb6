@@ -1012,6 +1012,14 @@ jobs:
           python im-results/agent25-raw55/generate.py
           python im-results/agent9-raw55-re/generate_siblings.py LF0RD
           python im-results/agent9-raw55-re/generate_siblings.py LF0LD
+      - name: Generate four further exact Raw55 1LF Covers
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LFMoreSubparents.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          for tag in LF0LC LF1LC LF0RF LF1RD; do
+            python im-results/agent9-raw55-re/generate_siblings.py "$tag"
+          done
       - name: Generate full Raw46 C1=1LB canonical Cover
         if: ${{ inputs.preparation_profile == 'raw46-onelb-full' }}
         env:
@@ -1931,7 +1939,12 @@ jobs:
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFSubparents.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFSubparents.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFMoreSubparents.lean" ]]; then
+            if [[ "$PROOF_ROOT" == *LFMoreSubparents.lean ]]; then
+              provenance+=(--provenance-input im-results/agent9-raw55-re/lf_more_subparents.json)
+              provenance+=(--provenance-input im-results/agent25-raw55/replay_bidfa.js)
+              provenance+=(--provenance-input im-results/agent25-raw43/discover_abstract.js)
+            fi
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent9-raw55-re/siblings.json)
             provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
