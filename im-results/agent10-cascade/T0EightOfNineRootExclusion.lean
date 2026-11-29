@@ -194,6 +194,7 @@ theorem entry_not_root_eight_of_nine (a K : Nat)
 
   have hEntry : entry a K=E := by
     simp [entry,p,r,c,B,N,D,E]
+  rw [hEntry]
 
   have hK3 : K%3=2 := by omega
   have hK2 : K%2=0 := by omega
@@ -486,8 +487,6 @@ theorem entry_not_root_eight_of_nine (a K : Nat)
         have hmodzero := Nat.mod_eq_zero_of_dvd hdiv
         omega
     exact no_root_reach_of_parentless hEne hNoParentE
-
-  rw [hEntry]
 
 #print axioms entry_not_root_eight_of_nine
 
