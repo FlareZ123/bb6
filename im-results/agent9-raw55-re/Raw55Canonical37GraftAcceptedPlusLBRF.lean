@@ -80,11 +80,23 @@ theorem canonical37Refined_sound :
 theorem raw55_completion_mass_delta :
     25^7 - 219 * 25^5 = 406 * 25^5 := by norm_num
 
+/-- If every one of the 255 refined residual Covers is discharged, the
+    champion lower-bound witness and the global graft prove exact BB(6). -/
+theorem conditional_exact_at_champion
+    (hLeaves : ∀ e ∈ canonical37RefinedRoster,
+      Cover (WeightedBound (BB6.Agent31ChampionArithmetic.proposedTM63Moves + 7)) e.2) :
+    ExactBB6 (BB6.Agent31ChampionArithmetic.proposedTM63Moves + 7) :=
+  BB6.Agent29Raw47AfterRaw112.exact_from_quotient_roster
+    BB6.Agent29Raw47AfterRaw112.hB
+    canonical37Refined_sound hLeaves
+    BB6.Agent29Raw47AfterRaw112.champion
+
 #print axioms raw55_parent_count37
 #print axioms canonical37Refined_count
 #print axioms raw55_removed_absent
 #print axioms raw55_local_sound_6766859
 #print axioms canonical37Refined_sound
 #print axioms raw55_completion_mass_delta
+#print axioms conditional_exact_at_champion
 
 end BB6.Agent9Raw55Canonical37GraftAcceptedPlusLBRF
