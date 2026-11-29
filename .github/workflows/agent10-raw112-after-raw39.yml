@@ -459,6 +459,7 @@ jobs:
             --provenance-input "$work/evidence/raw39-parent-accepted.json" \
             --provenance-input "$work/evidence/raw39-la-source-manifest.json" \
             --provenance-input "$work/evidence/raw39-object-merge.json" \
+            --provenance-input "$work/evidence/canonical40-raw57-delta.json" \
             im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean
           python im-results/agent10-raw42-after-raw47/export_canonical37.py package \
             --canonical-dir "$canonical" \
