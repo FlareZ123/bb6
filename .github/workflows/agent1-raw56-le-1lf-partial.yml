@@ -153,7 +153,11 @@ jobs:
             --provenance-input im-results/agent1-raw56/le/prove_motif_transplants.py \
             --provenance-input im-results/agent1-raw56/le/motif_spec.json \
             --provenance-input im-results/agent1-raw56/le/motif_replay.cjs \
-            --provenance-input im-results/agent32-raw59/motif_quotient.py \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEMotif22621Quotient.lean \
+            --provenance-input im-results/agent13-weighted-first-one/WeightedTNFQueueOrbit.lean \
+            --provenance-input im-results/agent13-weighted-first-one/WeightedTNF.lean \
+            --provenance-input im-results/agent13-weighted-first-one/SparseBlankDelay.lean \
+            --provenance-input im-results/agent1-raw56/le/motif_quotient.py \
             --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
             --provenance-input im-results/agent32-raw59/emit_rungram.py \
             --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
@@ -254,6 +258,7 @@ jobs:
             --require BB6.Agent11Raw56.LE22923.never \
             --require BB6.Agent11Raw56.LE22936.never \
             --require BB6.Agent1Raw56.LEMotif.M22621.never \
+            --require BB6.Agent1Raw56.LEMotifQuotient.M22621.never \
             --require BB6.Agent11Raw56.LE22926.never \
             --require BB6.Agent4Raw56.LE23040.never \
             --require BB6.Agent4Raw56.LE24607.never23042 \
