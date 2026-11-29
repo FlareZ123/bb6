@@ -357,7 +357,7 @@ jobs:
             done
             src=im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean
             out=/tmp/build/Raw11Extra61And69AfterExtra66.olean
-            theorem_prefix=BB6.Agent44Raw11Extra61And69AfterExtra66
+            theorem_prefix=BB6.Agent44Raw11Extra55_61_68_69_77_79AfterExtra66
           else
             src=im-results/agent44-raw11-extra28/Raw11Q0148After148.lean
             out=/tmp/build/Raw11Q0148After148.olean
