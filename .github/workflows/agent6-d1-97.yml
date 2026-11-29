@@ -29,7 +29,7 @@ on:
       d19_frontier:
         description: Integrate accepted D19 child Covers into the 80-only frontier
         type: choice
-        options: [none, c21, c21-c9-c16]
+        options: [none, c21, c21-c9-c16, c21-c9-c16-c4-c18]
         default: none
       d6c2_run_id:
         description: Run uploading the certified D6 C2 artifact
@@ -252,19 +252,33 @@ jobs:
           github-token: ${{ github.token }}
           path: .tmp/d19c21
       - uses: actions/download-artifact@v4
-        if: ${{ inputs.d19_frontier == 'c21-c9-c16' }}
+        if: ${{ inputs.d19_frontier == 'c21-c9-c16' || inputs.d19_frontier == 'c21-c9-c16-c4-c18' }}
         with:
           name: agent6-raw139-d19-c9-certified
           run-id: 46309768805
           github-token: ${{ github.token }}
           path: .tmp/d19c9
       - uses: actions/download-artifact@v4
-        if: ${{ inputs.d19_frontier == 'c21-c9-c16' }}
+        if: ${{ inputs.d19_frontier == 'c21-c9-c16' || inputs.d19_frontier == 'c21-c9-c16-c4-c18' }}
         with:
           name: agent6-raw139-d19-c16-certified
           run-id: 46309773742
           github-token: ${{ github.token }}
           path: .tmp/d19c16
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.d19_frontier == 'c21-c9-c16-c4-c18' }}
+        with:
+          name: agent6-raw139-d19-c4-certified
+          run-id: 46313033670
+          github-token: ${{ github.token }}
+          path: .tmp/d19c4
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.d19_frontier == 'c21-c9-c16-c4-c18' }}
+        with:
+          name: agent6-raw139-d19-c18-certified
+          run-id: 46313042968
+          github-token: ${{ github.token }}
+          path: .tmp/d19c18
       - name: Install Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
@@ -383,7 +397,8 @@ jobs:
           if [[ "${{ inputs.d19_frontier }}" != "none" ]]; then
             test "${{ inputs.full_80_frontier }}" = "true"
             codes=(21)
-            if [[ "${{ inputs.d19_frontier }}" == "c21-c9-c16" ]]; then codes+=(9 16); fi
+            if [[ "${{ inputs.d19_frontier }}" == "c21-c9-c16" || "${{ inputs.d19_frontier }}" == "c21-c9-c16-c4-c18" ]]; then codes+=(9 16); fi
+            if [[ "${{ inputs.d19_frontier }}" == "c21-c9-c16-c4-c18" ]]; then codes+=(4 18); fi
             n=79
             for code in "${codes[@]}"; do
               root=".tmp/d19c$code"
@@ -474,9 +489,13 @@ jobs:
             .tmp/d79closed.log
             .tmp/d78closed.log
             .tmp/d77closed.log
+            .tmp/d76closed.log
+            .tmp/d75closed.log
             .tmp/map/a6-reductions/build/D1SecondLevel79Closed.olean
             .tmp/map/a6-reductions/build/D1SecondLevel78Closed.olean
             .tmp/map/a6-reductions/build/D1SecondLevel77Closed.olean
+            .tmp/map/a6-reductions/build/D1SecondLevel76Closed.olean
+            .tmp/map/a6-reductions/build/D1SecondLevel75Closed.olean
             .tmp/map/a6-reductions/build/D1SecondLevel80Closed.olean
             .tmp/map/a6-reductions/build/D1SecondLevel81Closed.olean
             .tmp/map/a6-reductions/build/NGramSparseEdges.olean
