@@ -67,6 +67,8 @@ def main(prefix,selected,stem,limit):
      imports.add("Raw54ZeroLAZeroLCGrowth");return ".closed (.proven BB6.Agent43Raw54ZeroLCGrowth.p BB6.Agent43Raw54ZeroLCGrowth.never)"
     if n.t=="1RB1LE1RC1RA0RD0LD1LD0LE1LF0LA---0RB":
      imports.add("Raw54ZeroLAOneLFGrowth");return ".closed (.proven BB6.Agent43Raw54OneLFGrowth.p BB6.Agent43Raw54OneLFGrowth.never)"
+    if n.t=="1RB0LF1RC---0RD0RC1LD0LE1RB0LA0LB0LF":
+     imports.add("Raw54ZeroLAOneRBGrammar");return ".closed (.proven BB6.Agent43Raw54OneRBGrammar.p BB6.Agent43Raw54OneRBGrammar.never)"
     if n.t=="1RB0LF1RC---0RD0RC1LD0LE1RB0LA---0LE":
      imports.add("Raw54ZeroLAOneRBClosure");return ".closed (.proven BB6.Agent43Raw54OneRBBinary.p BB6.Agent43Raw54OneRBBinary.never)"
     if n.t in late:return late[n.t]
