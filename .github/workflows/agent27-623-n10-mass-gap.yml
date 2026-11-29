@@ -168,19 +168,19 @@ jobs:
             python3 ../im-results/agent48-623-root-prefix/generate.py --depth "${{ inputs.prefix_depth }}" Agent48GeneratedPrefix.lean
             lake env lean -o .lake/build/lib/lean/Agent48GeneratedPrefix.olean Agent48GeneratedPrefix.lean 2>&1 | tee agent48-prefix-axioms.log
             python3 - agent48-prefix-axioms.log "${{ inputs.prefix_depth }}" <<'PY'
-            import pathlib, re, sys
-            n = int(sys.argv[2])
-            name = f"BB6.Agent48Prefix{n}.target_halt_implies_n{n+1}_thin_strip"
-            text = pathlib.Path(sys.argv[1]).read_text()
-            match = re.search(r"^'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.M | re.S)
-            if not match:
-                raise SystemExit("missing final theorem axiom profile: " + name)
-            allowed = {"propext", "Classical.choice", "Quot.sound"}
-            actual = {x.strip() for x in match.group(1).split(",") if x.strip()}
-            if not actual <= allowed:
-                raise SystemExit("unexpected trust dependencies: " + repr(actual - allowed))
-            print("PASS:", name, sorted(actual))
-            PY
+          import pathlib, re, sys
+          n = int(sys.argv[2])
+          name = f"BB6.Agent48Prefix{n}.target_halt_implies_n{n+1}_thin_strip"
+          text = pathlib.Path(sys.argv[1]).read_text()
+          match = re.search(r"^'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.M | re.S)
+          if not match:
+              raise SystemExit("missing final theorem axiom profile: " + name)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          actual = {x.strip() for x in match.group(1).split(",") if x.strip()}
+          if not actual <= allowed:
+              raise SystemExit("unexpected trust dependencies: " + repr(actual - allowed))
+          print("PASS:", name, sorted(actual))
+          PY
             if grep -Eq 'sorryAx|native_decide|Lean\.ofReduce(Bool|Nat)' three-step-strip-axioms.log agent48-prefix-axioms.log; then exit 1; fi
             exit 0
           fi
