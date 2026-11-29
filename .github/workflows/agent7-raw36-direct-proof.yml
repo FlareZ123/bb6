@@ -3,6 +3,19 @@ run-name: Direct D1=${{ inputs.index }} exact Lean source gate
 on:
   workflow_dispatch:
     inputs:
+      recipe:
+        description: 'Standard direct proof or reusable D112 source preparation/semantic acceptance'
+        type: choice
+        options: ['standard','d112-prepare','d112-accept']
+        default: 'standard'
+      d112_prepare_run:
+        description: 'Successful d112-prepare run ID, required for d112-accept'
+        type: string
+        default: ''
+      d112_target:
+        description: 'all for whole D112; otherwise canonical A1 child index'
+        type: string
+        default: 'all'
       index:
         type: choice
         options: ['0','1','4','10','12','16','22']
@@ -15,13 +28,13 @@ on:
         type: string
         default: 'all'
       far_run_id:
-        description: 'Successful cross-bank FAR producer workflow'
+        description: 'Successful cross-bank FAR producer workflow (standard recipe)'
         type: string
-        required: true
+        default: ''
       stack_run_id:
-        description: 'Successful exact N-gram producer workflow'
+        description: 'Successful exact N-gram producer workflow (standard recipe)'
         type: string
-        required: true
+        default: ''
       structured_run_id:
         description: 'Optional further valid candidates'
         type: string
@@ -31,6 +44,7 @@ permissions:
   actions: read
 jobs:
   prove:
+    if: inputs.recipe == 'standard'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -133,3 +147,168 @@ jobs:
             /tmp/a7-direct-audit.log
           if-no-files-found: warn
           retention-days: 60
+
+  d112-prepare:
+    if: inputs.recipe == 'd112-prepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-12-census
+          run-id: 46122807180
+          github-token: ${{ github.token }}
+          path: /tmp/d112-census
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-10-recovered
+          run-id: 46153748009
+          github-token: ${{ github.token }}
+          path: /tmp/d112-far
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-10-structured-candidates
+          run-id: 46154479283
+          github-token: ${{ github.token }}
+          path: /tmp/d112-structured
+      - name: Generate exact disjoint D112 source bank and semantic region Covers
+        run: |
+          set -euo pipefail
+          R=im-results/agent18-raw36-d112-far
+          python -m py_compile "$R/prepare_cover.py" "$R/generate_d112.py"
+          python "$R/prepare_cover.py" \
+            --census /tmp/d112-census/direct12.json.gz \
+            --reuse-found /tmp/d112-far/found.tsv \
+            --structured-seeds /tmp/d112-structured/structured.json \
+            --work /tmp/d112-work --out /tmp/d112-source \
+            2>&1 | tee /tmp/d112-generation.log
+          cp "$R/Raw36D112Join.lean" "$R/Raw36D112InitialCut.lean" /tmp/d112-source/
+          test -s /tmp/d112-source/Raw36D112Cover.lean
+          (
+            cd /tmp/d112-source
+            printf '%s\n' "$GITHUB_SHA" > source-revision.txt
+            find . -maxdepth 1 -name '*.lean' -type f -print0 | sort -z | xargs -0 sha256sum > source-manifest.sha256
+            test -s source-manifest.sha256
+          )
+          cp /tmp/d112-generation.log /tmp/d112-source/generation.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw36-d112-generated-source
+          path: /tmp/d112-source/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: raw36-d112-generation-diagnostic
+          path: /tmp/d112-generation.log
+          if-no-files-found: warn
+
+  d112-accept:
+    if: inputs.recipe == 'd112-accept'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful pinned generation run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARE_RUN: ${{ inputs.d112_prepare_run }}
+        run: |
+          set -euo pipefail
+          [[ "$PREPARE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREPARE_RUN" \
+            --jq '[.conclusion,.path,.head_sha] | @tsv' > /tmp/d112-prepare-run.tsv
+          IFS=$'\t' read -r conclusion workflow head < /tmp/d112-prepare-run.tsv
+          [[ "$conclusion" == success && "$workflow" == '.github/workflows/agent7-raw36-direct-proof.yml' ]]
+          printf '%s\n' "$head" > /tmp/d112-expected-revision
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-d112-generated-source
+          run-id: ${{ inputs.d112_prepare_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/d112-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct01-original-cover450
+          run-id: 46154682785
+          github-token: ${{ github.token }}
+          path: /tmp/d112-core
+      - name: Install exact Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Compile exact source-closed D112 semantic proof
+        env:
+          D112_TARGET: ${{ inputs.d112_target }}
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          cmp /tmp/d112-expected-revision /tmp/d112-source/source-revision.txt
+          (cd /tmp/d112-source && sha256sum --strict --check source-manifest.sha256)
+          if [[ "$D112_TARGET" == all ]]; then
+            root=Raw36D112Cover
+            theorem=BB6.Agent18.d112_full_cover
+            table='1RB---_1RC---_0RD---_0LD1LA_------_------'
+          else
+            [[ "$D112_TARGET" =~ ^(0|1|4|7|8|9|10|12|13|14|16|19|20|22)$ ]]
+            printf -v pad '%02d' "$D112_TARGET"
+            root="Raw36D112Kid$pad"
+            theorem="BB6.Agent18Raw36D112Kid$pad.kid${pad}_cover"
+            table=$(python - "$D112_TARGET" <<'PY'
+          from itertools import product
+          import sys
+          moves = [''.join(x) for x in product('01','LR','ABCDEF')]
+          print('1RB'+moves[int(sys.argv[1])]+'_1RC---_0RD---_0LD1LA_------_------')
+          PY
+            )
+          fi
+          # Use the exact source associated with each authenticated predecessor
+          # object. Do not accidentally resolve an unrelated same-name module.
+          python - <<'PY' > /tmp/d112-core-overrides
+          import json, hashlib
+          from pathlib import Path
+          root = Path('/tmp/d112-core')
+          manifest = json.loads((root/'manifest.json').read_text())
+          assert manifest['claim']['theorem'] == 'BB6.Agent29Raw36D101.cover'
+          for row in manifest['modules']:
+              name = row['module']
+              src = root / Path(*name.split('.')).with_suffix('.lean')
+              assert src.is_file()
+              with src.open('rb') as f:
+                  assert hashlib.file_digest(f, 'sha256').hexdigest() == row['source_sha256']
+              print('--override')
+              print(f'{name}={src}')
+          PY
+          mapfile -t override < /tmp/d112-core-overrides
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/d112-checked --source-root /tmp/d112-source \
+            --source-root /tmp/d112-core --jobs 3 \
+            --precompiled-manifest /tmp/d112-core/manifest.json \
+            --precompiled-dir /tmp/d112-core "${override[@]}" \
+            --manifest /tmp/d112-checked/manifest.json \
+            --theorem "$theorem" --weighted-bound 2600 --parent-table "$table" \
+            --artifact-name "raw36-d112-checked-$D112_TARGET" \
+            --provenance-input /tmp/d112-source/source-manifest.sha256 \
+            --provenance-input /tmp/d112-source/source-revision.txt \
+            --provenance-input /tmp/d112-source/reproducibility/summary.json \
+            "/tmp/d112-source/$root.lean" 2>&1 | tee /tmp/d112-checked.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/d112-checked.log "$theorem"
+          cp /tmp/d112-checked.log /tmp/d112-checked/audit.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw36-d112-checked-${{ inputs.d112_target }}
+          path: /tmp/d112-checked/
+          if-no-files-found: error
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: raw36-d112-accept-diagnostic-${{ inputs.d112_target }}
+          path: /tmp/d112-checked.log
+          if-no-files-found: warn
