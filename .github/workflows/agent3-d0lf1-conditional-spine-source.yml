@@ -1,11 +1,12 @@
 name: Agent 3 Raw139 D0=1LF conditional 206-region source audit
+run-name: Agent 3 Raw139 D0LF1 ${{ inputs.mode }}
 on:
   workflow_dispatch:
     inputs:
       mode:
         description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -436,4 +437,56 @@ jobs:
             /tmp/d0lf1-generated/Raw139D0LF1ConditionalSpine.lean
             /tmp/d0lf1-generated/Raw139D0LF1Aggregate.lean
           if-no-files-found: ignore
+          retention-days: 30
+
+  source-parent-resume:
+    if: inputs.mode == 'aggregate_resume'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact interrupted aggregate checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46262520397'
+          name: agent3-raw139-d0lf1-parent-cover-source
+          path: /tmp/d0lf1-checkpoint
+      - name: Download separately pinned original conditional spine source
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46262281054'
+          name: d0lf1-spine-exact-source-bundle
+          path: /tmp/d0lf1-spine
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile only the missing exact spine modules and balanced aggregate
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/d0lf1-parent
+          python3 im-results/agent3-raw139-e1-zeroRD/resume-d0lf1-aggregate.py /tmp/d0lf1-checkpoint /tmp/d0lf1-spine /tmp/d0lf1-parent 2>&1 | tee /tmp/d0lf1-parent/compile.log
+      - name: Audit unconditional parent Cover
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          name='BB6.Agent3D0LF1Aggregate.parent_champion_cover'
+          log=Path('/tmp/d0lf1-parent/compile.log').read_text()
+          rows=[a for n,a in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log) if n==name]
+          if len(rows)!=1: raise SystemExit('Expected one exact parent theorem axiom record')
+          bad={a.strip() for a in rows[0].split(',') if a.strip()}-{'propext','Classical.choice','Quot.sound'}
+          if bad: raise SystemExit('Unexpected axioms: '+str(bad))
+          print('SOURCE-ACCEPTED',name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent3-raw139-d0lf1-parent-cover-source
+          path: /tmp/d0lf1-parent/
+          if-no-files-found: error
           retention-days: 30
