@@ -2,7 +2,7 @@
 
 **Status (29 November 2026): intermediate research.** The accepted global boundary remains **Canonical38**. Raw42's complete seven-hole parent Cover is now source accepted by parent-only run [46207246661](https://github.com/FlareZ123/bb6/actions/runs/46207246661), artifact **15289220212**. Its compose job strictly merged the twelve accepted B1 child closures and compiled `BB6.Agent17Raw42AcceptedParent.cover_100006` for the exact table `1RB---_1RC---_0RD---_1LD0LB_------_------` at weighted bound 100,006; the no-`sorryAx`/no-`native_decide` and standard-axiom gates passed. The global-consumer job was deliberately skipped: this is a parent Cover, not Canonical37 or Canonical36.
 
-Raw47's local parent Cover is source accepted, but its earlier global consumer [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) was cancelled during complete-parent consumption. The 45,193,400-byte checkpoint [15285918635](https://github.com/FlareZ123/bb6/actions/runs/46182525079/artifacts/15285918635) is recovery data, not a theorem. Two later Agent10 Raw112-after-Raw39 runs, [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) and [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730), are active; both include complete Raw47 source consumption, while the latter also checks the Raw55 sibling graft. Coordinate one full Raw47 consumer and avoid a third replay.
+Raw47's local parent Cover is source accepted, but its earlier global consumer [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079) was cancelled during complete-parent consumption. The 45,193,400-byte checkpoint [15285918635](https://github.com/FlareZ123/bb6/actions/runs/46182525079/artifacts/15285918635) is recovery data, not a theorem. The earlier run [46208162433](https://github.com/FlareZ123/bb6/actions/runs/46208162433) was cancelled before Raw47 replay. The single retained path is [46209244730](https://github.com/FlareZ123/bb6/actions/runs/46209244730), which has passed the Canonical38 predecessor stage and is checking the optional Raw55 sibling graft before Raw47 consumption. Do not dispatch a third Raw47 consumer.
 
 Raw42 is the exact seven-hole table:
 
@@ -54,7 +54,7 @@ The module now imports `Raw47Canonical37AfterRaw112` from Agent29's source-check
 
 ## Checkpoint-aware global consumer
 
-The active Raw47 consumer is run **46182525079** in `.github/workflows/agent10-raw112-after-raw39.yml`. Its workflow uploads the authenticated `raw47-after-raw112-checkpoint` artifact containing the exact replay report and completed kernel chunks.
+The earlier Raw47 consumer **46182525079** was cancelled, but its authenticated `raw47-after-raw112-checkpoint` artifact remains a replay aid. The selected current consumer is **46209244730**; it was dispatched before the closure-export change below, so it will not emit a reusable Canonical37 closure.
 
 The Raw42 consumer now follows the same source chain without repeating the expensive Raw47 replay. It imports the stronger parent theorem at 100,006 and lifts it to the required 6,766,859 Canonical37 interface bound using the elementary Cover monotonicity lemma:
 
@@ -65,6 +65,36 @@ The Raw42 consumer now follows the same source chain without repeating the expen
 5. compile the final `Raw42Canonical36AfterRaw47` theorem and audit its transitive axioms.
 
 The parent-compose workflow defaults its child run IDs and repaired artifact names to the accepted inputs above and retains a combined `parent_only=false` mode. For the more efficient two-stage route, the existing standalone [Agent10 Raw42 consumer](../../.github/workflows/agent10-raw42-after-canonical37.yml) now accepts `raw47_checkpoint_run_id` (default **46182525079**), downloads `raw47-after-raw112-checkpoint`, and passes both checkpoint arguments to `consume.py`. Dispatch it only after a successful parent-only producer run exists and the Raw47 checkpoint run is completed. The cancelled Raw47 run is usable only as a recovery checkpoint after its report/object set authenticates; `full.py` revalidates every reused stage, computes missing stages, and must source-check the complete Raw47 theorem. The consumer also verifies the parent run conclusion, exact parent table, weighted bound, source revision, manifest and every source/object hash. A checkpoint is only a replay aid: it is never itself Canonical37 acceptance.
+
+## Reusable source-accepted Canonical37 closure
+
+The Raw112-after-Raw39 workflow now has an export step after a successful
+Raw47 full consumer. It packages the dependency-closed .olean import cone
+rooted at Raw47Canonical37AfterRaw112, together with its Lean/source/object
+identity manifest, exact Raw112/Raw47 receipts, and generated Raw39/Raw47
+bridge and replay-chunk sources. The package is named
+canonical37-kernel-closure.
+
+The export uses tools/lean_compile_closure.py in manifest-only mode to retain
+only modules with a complete compiled import closure. It records the pinned
+Lean 4.36.0-rc2 compiler identity, producer run and source revision, root
+theorem, Raw47 literal table and weighted bound. The packager hashes every
+object and source and preserves generated sources inside the artifact.
+
+The existing Raw42 consumer accepts optional canonical37_run_id. When set,
+it downloads the closure and verifies the successful producer run, artifact
+identity, manifest, evidence hashes, theorem/axiom receipts, every source and
+object hash, and a recomputed dependency closure before compiling the Raw42
+conditional and final theorems. This path bypasses reconstruction of Raw39 and
+Raw112 and bypasses Raw47 checkpoint replay. The original checkpoint/replay
+path remains available as a fallback.
+
+**Validation status:** implemented, but the direct-import path has not yet
+been exercised end-to-end. Run 46209244730 was dispatched before this
+export change and cannot produce the new closure artifact; it remains the
+single selected Raw47 consumer. Do not dispatch a duplicate Raw47 consumer
+merely to test packaging. The first subsequent successful raw47_full run
+will produce the reusable closure.
 
 ## Current acceptance boundary
 

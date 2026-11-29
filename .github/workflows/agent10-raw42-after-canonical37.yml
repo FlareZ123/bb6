@@ -13,10 +13,15 @@ on:
         type: string
         default: '46068688341'
       raw47_checkpoint_run_id:
-        description: 'Completed run carrying the resumable Raw47 replay checkpoint'
-        required: true
+        description: 'Completed run carrying the resumable Raw47 replay checkpoint (legacy fallback)'
+        required: false
         type: string
-        default: '46182525079'
+        default: ''
+      canonical37_run_id:
+        description: 'Successful Raw47 consumer run exporting canonical37-kernel-closure; bypasses Raw39/Raw112/Raw47 replay reconstruction'
+        required: false
+        type: string
+        default: ''
       raw112_run_id:
         description: 'Accepted Raw112 whole-parent run'
         required: true
@@ -64,6 +69,7 @@ jobs:
           path: /tmp/raw42-parent-artifact
 
       - name: Download Raw47 replay checkpoint
+        if: ${{ inputs.canonical37_run_id == '' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -71,32 +77,55 @@ jobs:
           name: raw47-after-raw112-checkpoint
           path: /tmp/raw47-resume
 
+      - name: Download accepted Canonical37 kernel closure
+        if: ${{ inputs.canonical37_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.canonical37_run_id }}
+          name: canonical37-kernel-closure
+          path: /tmp/canonical37-predecessor
+
       - name: Authenticate and consume Raw42 on Canonical37
         env:
           GH_TOKEN: ${{ github.token }}
           RAW42_RUN_ID: ${{ inputs.raw42_run_id }}
           RAW47_RUN_ID: ${{ inputs.raw47_run_id }}
           RAW47_CHECKPOINT_RUN_ID: ${{ inputs.raw47_checkpoint_run_id }}
+          CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
           RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
           ONELE_RUN: ${{ inputs.onele_run }}
         run: |
           set -euo pipefail
-          for x in "$RAW42_RUN_ID" "$RAW47_RUN_ID" "$RAW47_CHECKPOINT_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
-            [[ "$x" =~ ^[0-9]+$ ]]
-          done
+          [[ "$RAW42_RUN_ID" =~ ^[0-9]+$ ]]
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent10-raw42-after-raw47/consume.py
+          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
           python im-results/agent13-coverage/unpack.py
-          python im-results/agent10-raw42-after-raw47/consume.py \
-            --work /tmp/a10-raw42-canonical36 \
-            --raw42-run-id "$RAW42_RUN_ID" \
-            --raw42-artifact-dir /tmp/raw42-parent-artifact \
-            --raw47-run-id "$RAW47_RUN_ID" \
-            --raw47-checkpoint-run-id "$RAW47_CHECKPOINT_RUN_ID" \
-            --raw47-resume-from /tmp/raw47-resume \
-            --raw112-run-id "$RAW112_RUN_ID" \
-            --onele-run "$ONELE_RUN" \
-            | tee /tmp/a10-raw42-canonical36.log
+          if [[ -n "$CANONICAL37_RUN_ID" ]]; then
+            [[ "$CANONICAL37_RUN_ID" =~ ^[0-9]+$ ]]
+            python im-results/agent10-raw42-after-raw47/consume.py \
+              --work /tmp/a10-raw42-canonical36 \
+              --raw42-run-id "$RAW42_RUN_ID" \
+              --raw42-artifact-dir /tmp/raw42-parent-artifact \
+              --canonical37-run-id "$CANONICAL37_RUN_ID" \
+              --canonical37-artifact-dir /tmp/canonical37-predecessor \
+              | tee /tmp/a10-raw42-canonical36.log
+          else
+            for x in "$RAW47_RUN_ID" "$RAW47_CHECKPOINT_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
+              [[ "$x" =~ ^[0-9]+$ ]]
+            done
+            python im-results/agent10-raw42-after-raw47/consume.py \
+              --work /tmp/a10-raw42-canonical36 \
+              --raw42-run-id "$RAW42_RUN_ID" \
+              --raw42-artifact-dir /tmp/raw42-parent-artifact \
+              --raw47-run-id "$RAW47_RUN_ID" \
+              --raw47-checkpoint-run-id "$RAW47_CHECKPOINT_RUN_ID" \
+              --raw47-resume-from /tmp/raw47-resume \
+              --raw112-run-id "$RAW112_RUN_ID" \
+              --onele-run "$ONELE_RUN" \
+              | tee /tmp/a10-raw42-canonical36.log
+          fi
           test -s /tmp/a10-raw42-canonical36/evidence/canonical36-raw42-after-raw47.json
           cat /tmp/a10-raw42-canonical36/evidence/canonical36-raw42-after-raw47.json
 

@@ -108,6 +108,161 @@ def verify_checkpoint(run_id: int, downloaded: Path) -> dict:
     }
 
 
+
+
+def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict, dict, Path]:
+    """Authenticate and import a complete, source-accepted Canonical37 closure."""
+    run = a29.raw47.c.a68.api_json(
+        f"repos/FlareZ123/bb6/actions/runs/{run_id}"
+    )
+    assert run["status"] == "completed" and run["conclusion"] == "success", run
+    artifacts = a29.raw47.c.a68.api_json(
+        f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts"
+    )["artifacts"]
+    matches = [
+        item for item in artifacts
+        if item["name"] == "canonical37-kernel-closure" and not item["expired"]
+    ]
+    assert len(matches) == 1, matches
+    artifact = matches[0]
+
+    manifest_path = downloaded / "manifest.json"
+    receipt_path = downloaded / "closure_receipt.json"
+    assert manifest_path.is_file() and receipt_path.is_file()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == 1
+    assert manifest["artifact_name"] == "canonical37-kernel-closure"
+    assert manifest["claim"] == {
+        "theorem": "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score",
+        "parent_table": "1RB---_1RC---_0RD---_1LD0RC_------_------",
+        "weighted_bound": 6766859,
+    }
+    assert manifest["proof_source_revision"] == run["head_sha"]
+    assert manifest["workflow"]["workflow_head_sha"] == run["head_sha"]
+    assert str(manifest["workflow"]["run_id"]) == str(run_id)
+    assert receipt["workflow_run_id"] == str(run_id)
+    assert receipt["source_revision"] == run["head_sha"]
+    assert receipt["manifest_sha256"] == sha(manifest_path)
+    assert receipt["root_module"] == "Raw47Canonical37AfterRaw112"
+    assert receipt["theorem"] == manifest["claim"]["theorem"]
+    assert receipt["previous_residual_count"] == 38
+    assert receipt["remaining_residual_count"] == 37
+    assert receipt["module_count"] == manifest["module_count"]
+    assert receipt["artifact_name"] == artifact["name"]
+    assert manifest["lean_version"].startswith("Lean (version 4.36.0-rc2")
+
+    evidence_dir = downloaded / "evidence"
+    for name, digest in receipt["evidence_sha256"].items():
+        path = evidence_dir / name
+        assert path.is_file() and sha(path) == digest, name
+    raw112 = json.loads(
+        (evidence_dir / "raw112-after-raw39-canonical38.json").read_text()
+    )
+    conditional = json.loads(
+        (evidence_dir / "raw47-conditional-after-raw112-canonical37.json").read_text()
+    )
+    predecessor = json.loads(
+        (evidence_dir / "raw47-after-raw112-canonical37.json").read_text()
+    )
+    replay = json.loads(
+        (evidence_dir / "raw47-kernel-replay-report.json").read_text()
+    )
+    assert raw112["remaining_residual_count"] == 38
+    assert conditional["predecessor_remaining_residual_count"] == 38
+    assert conditional["remaining_residual_count_conditional_on_raw47_cover"] == 37
+    assert predecessor["source_revision"] == run["head_sha"]
+    assert predecessor["previous_residual_count"] == 38
+    assert predecessor["remaining_residual_count"] == 37
+    assert predecessor["raw47_accepted_run_id"] == 46068688341
+    assert predecessor["raw47_accepted_parent"]["table"] == (
+        "1RB---_1RC---_0RD---_1LD0RC_------_------"
+    )
+    assert predecessor["exact_at_champion_score"] == (
+        "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score"
+    )
+    assert len(replay.get("chunks", [])) == receipt["checkpoint_chunk_count"]
+    for evidence in (raw112, conditional, predecessor):
+        for theorem, axioms in evidence.get("theorems", {}).items():
+            assert set(axioms) <= ALLOWED, (theorem, axioms)
+
+    modules = manifest["modules"]
+    assert modules and len(modules) == manifest["module_count"]
+    module_map = {entry["module"]: entry for entry in modules}
+    assert len(module_map) == len(modules)
+    assert "Raw47Canonical37AfterRaw112" in module_map
+    assert any(
+        root["module"] == "Raw47Canonical37AfterRaw112"
+        for root in manifest["roots"]
+    )
+    for entry in modules:
+        module = entry["module"]
+        object_rel = Path(entry["olean_path"])
+        assert not object_rel.is_absolute() and ".." not in object_rel.parts
+        obj = downloaded / object_rel
+        assert obj.is_file() and sha(obj) == entry["olean_sha256"], module
+        source_rel = Path(entry["source_path"])
+        assert not source_rel.is_absolute() and ".." not in source_rel.parts
+        if entry["source_kind"] == "artifact":
+            source = downloaded / source_rel
+        else:
+            source = REPO / source_rel
+        assert source.is_file() and sha(source) == entry["source_sha256"], module
+        for dependency in entry["project_imports"]:
+            assert dependency in module_map or any(
+                dependency == prefix or dependency.startswith(prefix + ".")
+                for prefix in ("Lean", "Init", "Std", "Batteries", "Mathlib", "Cryptids", "BusyBeaver")
+            ), (module, dependency)
+
+    root_entry = module_map["Raw47Canonical37AfterRaw112"]
+    assert root_entry["olean_sha256"] == predecessor["root_olean_sha256"]
+    assert root_entry["source_sha256"] == predecessor["source_sha256"]
+
+    # Rebuild the source/import graph from the current tracked sources plus
+    # packaged generated bridge/chunk sources, then compare every module's
+    # source, import, object and transitive-identity hashes with the producer.
+    recomputed_path = work / "canonical37-recomputed-manifest.json"
+    root_source = REPO / "im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean"
+    subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "tools/lean_compile_closure.py"),
+            "--manifest-only",
+            "--allow-missing-objects",
+            "--artifact-dir",
+            str(downloaded),
+            "--source-root",
+            str(downloaded / "sources"),
+            "--manifest",
+            str(recomputed_path),
+            "--compare-manifest",
+            str(manifest_path),
+            "--workdir",
+            str(work / "canonical37-manifest-check"),
+            str(root_source),
+        ],
+        cwd=REPO,
+        check=True,
+    )
+    recomputed = json.loads(recomputed_path.read_text(encoding="utf-8"))
+    assert {
+        item["module"] for item in recomputed["modules"]
+    } == set(module_map), "Canonical37 closure is incomplete or contains unreferenced objects"
+
+    return {
+        "run_id": run_id,
+        "head_sha": run["head_sha"],
+        "artifact_id": artifact["id"],
+        "artifact_name": artifact["name"],
+        "artifact_digest": artifact.get("digest"),
+        "manifest_sha256": sha(manifest_path),
+        "module_count": len(modules),
+        "theorem": receipt["theorem"],
+        "previous_residual_count": 38,
+        "remaining_residual_count": 37,
+    }, predecessor, downloaded
+
+
 def verify_parent(
     run_id: int, downloaded: Path, allow_in_progress: bool = False
 ) -> tuple[dict, dict, list[Path]]:
@@ -188,8 +343,10 @@ def main() -> int:
     ap.add_argument("--raw42-run-id", type=int, required=True)
     ap.add_argument("--raw42-artifact-dir", type=Path, required=True)
     ap.add_argument("--raw47-run-id", type=int, default=46068688341)
-    ap.add_argument("--raw47-checkpoint-run-id", type=int, required=True)
-    ap.add_argument("--raw47-resume-from", type=Path, required=True)
+    ap.add_argument("--raw47-checkpoint-run-id", type=int)
+    ap.add_argument("--raw47-resume-from", type=Path)
+    ap.add_argument("--canonical37-run-id", type=int)
+    ap.add_argument("--canonical37-artifact-dir", type=Path)
     ap.add_argument("--raw112-run-id", type=int, default=46146501930)
     ap.add_argument("--onele-run", type=int, default=46114235329)
     ap.add_argument("--chunk-size", type=int, default=64)
@@ -201,9 +358,18 @@ def main() -> int:
     evidence = work / "evidence"
     evidence.mkdir()
 
-    checkpoint_receipt = verify_checkpoint(
-        args.raw47_checkpoint_run_id, args.raw47_resume_from.resolve()
-    )
+    if bool(args.canonical37_run_id) != bool(args.canonical37_artifact_dir):
+        raise ValueError("--canonical37-run-id and --canonical37-artifact-dir must be supplied together")
+    direct_predecessor = args.canonical37_run_id is not None
+    if direct_predecessor:
+        assert args.raw47_checkpoint_run_id is None and args.raw47_resume_from is None, (
+            "direct Canonical37 mode must not also receive a Raw47 checkpoint"
+        )
+    else:
+        assert args.raw47_checkpoint_run_id is not None and args.raw47_resume_from is not None, (
+            "legacy mode requires a completed Raw47 checkpoint"
+        )
+
     parent_receipt, parent_manifest, producer_objects = verify_parent(
         args.raw42_run_id,
         args.raw42_artifact_dir.resolve(),
@@ -214,45 +380,57 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    canonical37 = work / "canonical37"
-    subprocess.run(
-        [
-            "python", str(A10 / "consume.py"),
-            "--work", str(canonical37),
-            "--raw112-run-id", str(args.raw112_run_id),
-            "--onele-run", str(args.onele_run),
-        ],
-        cwd=REPO,
-        check=True,
-    )
-    subprocess.run(
-        ["python", str(A29 / "check.py"), "--work", str(canonical37)],
-        cwd=REPO,
-        check=True,
-    )
-    subprocess.run(
-        [
-            "python", str(A29 / "full.py"),
-            "--work", str(canonical37),
-            "--raw47-run-id", str(args.raw47_run_id),
-            "--resume-from", str(args.raw47_resume_from.resolve()),
-        ],
-        cwd=REPO,
-        check=True,
-    )
-    predecessor = json.loads(
-        (canonical37 / "evidence" / "raw47-after-raw112-canonical37.json")
-        .read_text(encoding="utf-8")
-    )
-    assert predecessor["remaining_residual_count"] == 37
-    assert predecessor["exact_at_champion_score"] == (
-        "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score"
-    )
-    for theorem, axioms in predecessor["theorems"].items():
-        assert set(axioms) <= ALLOWED, (theorem, axioms)
-    raw47_roots = list(canonical37.rglob("Raw47Canonical37AfterRaw112.olean"))
-    assert len(raw47_roots) == 1, [str(path) for path in raw47_roots]
-    linked = raw47_roots[0].parent
+    checkpoint_receipt = None
+    canonical37_receipt = None
+    if direct_predecessor:
+        canonical37_receipt, predecessor, linked = verify_canonical37(
+            args.canonical37_run_id,
+            args.canonical37_artifact_dir.resolve(),
+            work,
+        )
+    else:
+        checkpoint_receipt = verify_checkpoint(
+            args.raw47_checkpoint_run_id, args.raw47_resume_from.resolve()
+        )
+        canonical37 = work / "canonical37"
+        subprocess.run(
+            [
+                "python", str(A10 / "consume.py"),
+                "--work", str(canonical37),
+                "--raw112-run-id", str(args.raw112_run_id),
+                "--onele-run", str(args.onele_run),
+            ],
+            cwd=REPO,
+            check=True,
+        )
+        subprocess.run(
+            ["python", str(A29 / "check.py"), "--work", str(canonical37)],
+            cwd=REPO,
+            check=True,
+        )
+        subprocess.run(
+            [
+                "python", str(A29 / "full.py"),
+                "--work", str(canonical37),
+                "--raw47-run-id", str(args.raw47_run_id),
+                "--resume-from", str(args.raw47_resume_from.resolve()),
+            ],
+            cwd=REPO,
+            check=True,
+        )
+        predecessor = json.loads(
+            (canonical37 / "evidence" / "raw47-after-raw112-canonical37.json")
+            .read_text(encoding="utf-8")
+        )
+        assert predecessor["remaining_residual_count"] == 37
+        assert predecessor["exact_at_champion_score"] == (
+            "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score"
+        )
+        for theorem, axioms in predecessor["theorems"].items():
+            assert set(axioms) <= ALLOWED, (theorem, axioms)
+        raw47_roots = list(canonical37.rglob("Raw47Canonical37AfterRaw112.olean"))
+        assert len(raw47_roots) == 1, [str(path) for path in raw47_roots]
+        linked = raw47_roots[0].parent
 
     cond_root, cond_profiles = a29.raw39.source_check(
         HERE / "Raw42AfterCanonical37Conditional.lean",
@@ -358,6 +536,7 @@ end BB6.Agent10Raw42KernelBridge
         "remaining_residual_count": 36,
         "predecessor": predecessor,
         "raw47_checkpoint": checkpoint_receipt,
+        "canonical37_predecessor": canonical37_receipt,
         "raw42_parent": parent_receipt,
         "raw42_parent_manifest_revision": parent_manifest[
             "proof_source_revision"
