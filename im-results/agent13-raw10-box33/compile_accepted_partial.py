@@ -57,7 +57,7 @@ def find_manifest(run_dir: Path, family: str) -> tuple[Path, dict] | None:
             continue
         if data.get("schema_version") != 1 or not isinstance(data.get("modules"), list):
             continue
-        if any(item.get("module") == f"{family}Closure" for item in data["modules"]):
+        if any(item.get("module", "").split(".")[-1] == f"{family}Closure" for item in data["modules"]):
             matches.append((path, data))
     if len(matches) > 1:
         raise RuntimeError(
@@ -95,7 +95,8 @@ def copy_family_from_workspace(
 
     for entry in manifest["modules"]:
         module = entry.get("module", "")
-        if not module.startswith(family):
+        stem = module.split(".")[-1]
+        if not stem.startswith(family):
             continue
         source_path = entry.get("source_path")
         if source_path:
@@ -106,10 +107,13 @@ def copy_family_from_workspace(
                 # Prefer the current tracked source; the closure compiler will
                 # recompile it if it differs from the historical .olean.
                 continue
-        relative = Path(module.replace(".", "/") + ".lean")
+        relative = Path(stem + ".lean")
         source = workspace / relative
         if not source.is_file():
-            raise FileNotFoundError(f"{family}: generated source missing from artifact: {source}")
+            matches = list(workspace.rglob(relative.name))
+            if len(matches) != 1:
+                raise FileNotFoundError(f"{family}: generated source missing from artifact: {source}")
+            source = matches[0]
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
