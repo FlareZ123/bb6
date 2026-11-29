@@ -163,6 +163,9 @@ def I (n : Nat) : O :=
 def Q (n : Nat) : O :=
   cfg ([3,3] ++ List.replicate n 2 ++ addFirst 4 (E (n+1)))
 
+def J (n : Nat) : O :=
+  cfg ([7] ++ List.replicate (n+1) 2 ++ [0] ++ E (n+1))
+
 /-- Common D-phase boundary: the head is on a 1 in state D, with the
     counter suffix E(n) to its right and n repeated 1110 blocks to its left. -/
 def leftD (n : Nat) : List Bool :=
@@ -195,6 +198,17 @@ theorem q1A : runO .va 62 (Q 1) = some (P 2) := by rfl
 theorem p1B : runO .vb 77 (P 1) = some (I 1) := by rfl
 theorem i1B : runO .vb 7 (I 1) = some (Q 1) := by rfl
 theorem q1B : runO .vb 66 (Q 1) = some (P 2) := by rfl
+
+/-- The second sweep factors through J(n), followed by a fixed seven-step
+    prefix rewrite back to the P family. -/
+theorem q0jA : runO .va 41 (Q 0) = some (J 0) := by rfl
+theorem j0pA : runO .va 7 (J 0) = some (P 1) := by rfl
+theorem q1jA : runO .va 55 (Q 1) = some (J 1) := by rfl
+theorem j1pA : runO .va 7 (J 1) = some (P 2) := by rfl
+theorem q0jB : runO .vb 43 (Q 0) = some (J 0) := by rfl
+theorem j0pB : runO .vb 7 (J 0) = some (P 1) := by rfl
+theorem q1jB : runO .vb 59 (Q 1) = some (J 1) := by rfl
+theorem j1pB : runO .vb 7 (J 1) = some (P 2) := by rfl
 
 /-- The P-to-D prefix is shared structurally; B has a two-step-per-block
     longer entry sweep. -/
