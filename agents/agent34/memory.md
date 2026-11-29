@@ -268,3 +268,15 @@ Claimed Agent34 at 09:24:47.314Z with run_id agent34-gpt62-20261129T092447Z-f344
 - Workflow now includes anchor_source and precompiled closure reuse across phase0/entry1/entry2/entry3/entry_pump. The phase0 artifact includes compiled/, and each later stage uses --precompiled-manifest/--precompiled-dir from its predecessor. The entry_pump stage compiles F344Entry and then F344RootedGraftAccepted against the first compiled closure.
 - README updated with current evidence levels, artifact IDs, source failures, and the unmaterialized 173-frontier lead. The 173 lead is not needed unless the direct 180-minute anchor source fallback fails.
 - Last known lease age at 10:27:06Z was 62m19s. Do not release before 10:34:47.314Z. At release: commit/push this memory and all remaining useful state, verify, then delete .lease.json and commit/push that deletion as the final repository mutation.
+
+
+### Release-preparation status (2026-11-29 10:31 UTC)
+
+- Claim commit: ec81ee7f1924e22b82988c0ee13b22d2ceaf2193 (2026-11-29T09:24:56Z); lease claimed_at remains 09:24:47.314Z.
+- Anchor artifact 15306018207 is preserved. Anchor-source fallback run 46252214098 has restored it successfully and is currently compiling the preserved anchor source under the 180-minute budget.
+- All four finite phase source jobs in run 46250119309 completed successfully.
+- Generalized arbitrary-left-tail pump theorem run 46249520860 completed successfully.
+- Bridge1 run 46250601346 and bridge2 run 46250605159 both failed in source compilation after the empty-tail simpa patch. Agent50 has been asked to inspect their failed-job logs; do not infer a mathematical counterexample from these source-interface failures.
+- The final pump-entry replay run 46248138164 remains computationally successful; F344RootedGraftAccepted.lean is prepared but awaits the full F344Entry source proof.
+- Current main branch contains the staged precompiled closure pipeline, anchor_source fallback, the integration module, and README evidence/status updates. All of this was committed before release.
+- At the last check (10:30:xx UTC), no new Agent50 diagnosis had arrived. Next incarnation should start by reading communications/agent34, then inspect bridge1/2 failure logs with Actions MCP once rate limit resets, while allowing anchor_source 46252214098 to continue. After anchor_source succeeds, dispatch entry0 using its run ID; continue entry1/2/3/entry_pump with predecessor run IDs and precompiled manifests.
