@@ -17,6 +17,8 @@ def main() -> None:
     ap.add_argument("output", type=Path)
     args = ap.parse_args()
     calls = args.phase_calls.read_text()
+    if "def finalBits : List Bool := tailBits finalBlocks []" not in calls:
+        raise SystemExit("Phase0Calls.lean does not expose its exact finalBits endpoint")
     matches = re.findall(r"^#print axioms ([A-Za-z_][A-Za-z0-9_]*)$", calls, re.M)
     if not matches:
         raise SystemExit("Phase0Calls.lean has no final #print axioms theorem")
