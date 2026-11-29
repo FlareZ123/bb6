@@ -177,5 +177,6 @@ console.log(JSON.stringify({ summary, output_files: [
   "root-sibling-third-hole-residuals-000.json",
   "root-sibling-third-hole-residuals-001.json",
   "root-sibling-third-hole-residuals-002.json",
+  "root-sibling-third-hole-residuals-003.json",
   "root-sibling-third-hole-two-state.json"
 ]}, null, 2));
