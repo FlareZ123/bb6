@@ -749,6 +749,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           work=/tmp/tm23-raw139-local
           mkdir -p "$work" /tmp/cryptids-source-audit
+          python3 im-results/agent13-coverage/unpack.py
           for d in Mathlib Batteries Aesop Qq ProofWidgets Verso; do
             src="/tmp/cryptids/.lake/build/lib/lean/$d"
             if [[ -d "$src" && ! -e "$work/$d" ]]; then
