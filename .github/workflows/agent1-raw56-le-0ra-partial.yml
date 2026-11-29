@@ -379,9 +379,9 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent4-raw56-1rf/inspect_frontier.py /tmp/raw56-1rf-triage | tee /tmp/raw56-1rf-inspect.log
-          cp /tmp/raw56-1rf-triage/triage.md im-results/agent4-raw56-1rf/triage.md
           git fetch origin main
           git rebase origin/main
+          cp /tmp/raw56-1rf-triage/triage.md im-results/agent4-raw56-1rf/triage.md
           git config user.name "Agent 4"
           git config user.email "agent4@users.noreply.github.com"
           git add im-results/agent4-raw56-1rf/triage.md
