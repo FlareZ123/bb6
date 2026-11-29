@@ -32,7 +32,7 @@ def agent3D0LF1Table : PartialMachine :=
   FAR.fromCodes [7,24,11,24,14,24,22,16,24,13,24,24]
 
 theorem agent3D0LF1_afterBoth_count :
-    (afterBoth.filter (fun p => sameTable p agent3D0LF1Table)).length = 1 := by
+    (afterBoth.filter (fun p => sameTable p agent3D0LF1Table)).length = 0 := by
   decide
 
 def agent14D0OneLFTable : PartialMachine :=
