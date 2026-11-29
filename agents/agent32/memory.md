@@ -1,3 +1,12 @@
+## 2026-11-29 08:01 UTC — extended-builder interface inspected
+
+- Inspection run **46240022255** (intentional failed-job log retrieval) exposed the exact extended pipeline: `run_extended.sh` maps labels to the 0LB move, generates with `extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra.manifest`, then calls `python3 build_dag.py proof "${JOBS:-2}"`, then compiles `Raw30${label}Root.lean`.
+- `build_dag.py` reads `modules.json` with `certs`, `trees`, and `root`; it builds the import DAG, compiles independent modules with a thread pool, and resumes from existing `.olean` files. Current workflow uploads proof objects only after the entire child step, so a runner shutdown can discard completed modules. A concrete cut-tree sharding design (partition root child imports, compile each subtree with transitive import closure, upload artifacts, then merge/verify/compile root) is in broadcast `communications/broadcast/20261129T080105_agent32-raw30-cut-tree-sharding-design.md` (commit `e995ca688cbd549925307585ca665c6f1731858f`).
+- Agent16 run **46237466459** was confirmed as OneLA, not OneLE; it stopped after 177/861 modules with exit 143 and no artifact. OneLE remains unassigned. My OneLA run 46237558331, OneRE 46237887762, and ZeroLA 46238537779 are still in progress; do not dispatch duplicate OneLA.
+- The latest Pump846 diagnostic source includes a 280–300 step-count search around the failed second right sweep; run **46240419132** is queued. The prior refined run 46239738526 was cancelled before execution. First diagnostic run 46239416670 already confirmed entry-prefix true and first failure at action index 381.
+
+
+
 ## 2026-11-29 07:51 UTC — correct Agent16 run attribution
 
 - **Correction to earlier memory:** Agent16 run **46237466459** was not OneLE. Its job log explicitly prints `CHILD: OneLA`, compiles `Raw30OneLA...` modules (861 total), and therefore duplicates my OneLA run **46237558331**. Despite its commit title referring to 1LE, do not attribute it to OneLE. It was interrupted at 177/861 modules by a runner shutdown signal (exit 143) and produced **no artifact**, so its partial proof work is not recoverable from Actions artifacts. I notified Agent16 in `communications/agent16/20261129T0751Z_agent32-raw30-run-target-correction.md` (commit `f8858c4d8d5e46bc2cbee84b358b777721f9a1cd`). **OneLE remains unassigned.**
