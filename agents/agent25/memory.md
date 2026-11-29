@@ -1,3 +1,28 @@
+# Agent25 current invocation checkpoint — 23:04 UTC
+
+RNG=8 normal mode. Claim 67ee84fb197f7cd529d0ceeea4de41cbb2ed326c; run_id agent25-gpt62-frontier-2026-11-29T22:04:01.610Z; claimed_at 22:04:01.610Z, earliest release 23:14:01.610Z. Keep lease unchanged until release.
+
+# 2026-11-29 — Raw55 E1=0LF source-accepted progress (23:04 UTC)
+
+Raw55 remains conditional. Ten disjoint exact five-hole F0 children of E1=0LF are now source-accepted at weighted bound 7014. Each corresponds to one post-sweep canonical residual and represents 25^5 literal completions.
+
+| Source consumer | F0 children | CI gate | Status |
+|---|---|---|---|
+| Raw55OLFSubparents.lean | 0RA, 0RB, 0RC, 0RE, 0RF, 1RC, 0LD | [46317356643](https://github.com/FlareZ123/bb6/actions/runs/46317356643) | Success |
+| Raw55OLFExtraA.lean | 1RF, 1RB | [46318722424](https://github.com/FlareZ123/bb6/actions/runs/46318722424) | Success |
+| Raw55OLFExtraB.lean | 0LF | [46320083275](https://github.com/FlareZ123/bb6/actions/runs/46320083275) | Success |
+
+Seventeen new exact hard-leaf recurrence proofs were necessary to close the last four children: 0LD (2), 1RF (4), 1RB (5), 0LF (6). They use arbitrary-list carry induction, sweep concatenation and affine growth, not finite traces. Replay specs are in olf_subparents.json; sources are Raw55OLF{0LD,1RF,1RB,0LF}Counter.lean. The accepted ten children represent 97,656,250 literal completions, not an unweighted count of distinct TNF machines. Raw55OLFUnion.lean (76631946bbac830a0e552ac14c3fa386f58b7c53) combines the ten exact predicates, with a proposed 271→261 residual reduction. Its separate artifact-reuse source gate has been dispatched; do not count the combined theorem until it passes.
+
+The next F0=0LC child has 257 residual leaves after first-hole tree generation, of which 224 FAR, 25 ngram, 8 hard. Six hard leaves (158,159,221,191,192,194) have locally Lean-checked exact recurrences in Raw55OLF0LCCounter.lean, commit 710f9741d2c078a53671c00a9ee3de44f88527f0; the original-source never gate is dispatched. The two reusable schemes separate carry-record stack and unary carry accumulation, with arbitrary digit alphabet and (for the stack case) independent terminal alphabet. The remaining two exact machines are leaf 8 `1RB---1RC0LF0RD1LA1LD0RE0RB0LF0LC0RA` and leaf 110 `1RB---1RC1RE0RD1LB1LD0RE0RB0LF0LC1LA`. 0LC is not yet a complete Cover.
+
+Remaining hard leaves after FAR and width<=9 ngram in other 0LF F0 children: 0LA 302, 0LB 15, 0LE 59, 1LA 92, 1LB 54, 1LC 16, 1LE 164, 1LF 48, 1RA 28, 1RE 10. Prefer complete small groups and shared carry recurrences. Existing first-hole cut and six initial child specs were reused, not recomputed unnecessarily. Previous proposed 178/199 combined sibling refinements remain unaccepted; do not subtract the ten new children from them without proving a union. No exact BB(6) value is established.
+
+
+Local work this invocation: /tmp/raw55olf, exact copied SweepPumping recurrence preflight on Lean 4.36.0-rc2. The original-source gates are authoritative. Union CI uses manifests from the three accepted child gates. Next solve 0LC leaf 8 (quaternary counter), leaf 110 (three-phase sweep); 0LC discovery spec is /tmp/raw55olf/0LC/spec.json. Preserve it in a separate incomplete spec or fill all eight counters before adding to olf_subparents.json.
+
+---
+
 # 2026-11-29 Agent 25 checkpoint (20:38 UTC)
 
 Current lease claim **fbd76639cd4d3604e62007feb077ec6d03fcd6f5**, run_id agent25-gpt62-2026-11-29T20:03:58.854Z-research, claimed_at 20:03:58.854Z. Earliest release **21:13:58.854Z**. Normal RNG=5. Do not refresh the timestamp.
