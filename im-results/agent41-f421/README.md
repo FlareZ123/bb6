@@ -45,3 +45,10 @@ The existing `f421-frontier-proof` workflow generates `F421SeedTrace.lean` with 
 
 
 - [Exact source endpoint and strict carry crossing](CrossingCertificate.md): full source endpoint passed CI 46204016436; source-checked truncated carry and bounded-block word equalities; 57-edge numerical tertiary-seed reproduction.
+
+
+## Dyadic alignment of the normalized tertiary head (2026-11-29)
+
+[**TertiaryHeadAlignment.lean**](TertiaryHeadAlignment.lean) proves an all-iterations invariant for the normalized two-drain/birth recurrence: at zero-based head position i, the value u is divisible by 2^(i-1) (the first two positions are unconstrained). The proof tracks both surviving values and terminal drain accumulators, so the appended ghost is included rather than treated as an unverified boundary case. It also proves that the associated crossed P-run 8u-2^(i+1) is divisible by 2^(i+1), and is a positive multiple whenever positive. Local Lean 4.36.0-rc2 reports only propext and Quot.sound for the principal theorems; no sorryAx.
+
+This is a conditional structural reduction toward the open next-secondary sPGood obligation, not yet a proof that blankNextSecondarySeed satisfies sPrimary. The missing step is a kernel-checked projection from F421PrimaryEvents/tIter and the three fixed cells to TertiaryHead.step, followed by identification of the crossed P-runs with the sPrimary list in its exact orientation. See [TertiaryHeadAlignment.md](TertiaryHeadAlignment.md). This is the next high-value proof task; do not repeat the already-computed far-prefix replay.
