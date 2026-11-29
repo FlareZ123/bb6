@@ -157,3 +157,22 @@ The Canonical38 receipt bundle's embedded evidence hashes are:
 - `raw47-source-manifest.json`: `c0956e8f79bc3099ec403b33174aa5388a5133f860a714ae8eb5334f94a73322` (10,301 modules; Raw47 parent theorem `BB6.Agent50Raw47Complete.cover`, bound 143,977; source revision `5bd193066b82be12e3fa5e1e74477a3ff3ca5193`; Lean 4.36.0-rc2 binary SHA-256 `db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00`).
 
 The receipt-preservation workflow is `.github/workflows/preserve-canonical38-receipt.yml`. Its first run **46232080916** hit a concurrent-push race; the rebase/retry version succeeded in run **46232184625** and pushed commit [`7806c9582f2e2d5ab78022d98b0b408cc462e131`](https://github.com/FlareZ123/bb6/commit/7806c9582f2e2d5ab78022d98b0b408cc462e131). The exact 1,982,853-byte ZIP is now retained at `retained-evidence/canonical38-accepted-receipt.zip` (repository blob size verified); its companion text receipt records the artifact ID, producer run, digest and expiry. This preserves the small source/object receipt and 10,301-module Raw47 source manifest without committing the multi-gigabyte parent/checkpoint artifacts.
+
+
+## Stronger combined Canonical37 → Canonical35 option
+
+A two-parent composition is already prepared in
+`im-results/agent38-raw43-pair/Raw42Raw43Canonical35Integrated.lean`,
+with the strict direct-merge checker
+`check_raw42_raw43_canonical35_integrated.py`. It consumes the accepted
+Raw42 parent Cover (run 46207246661, artifact 15289220212) and accepted Raw43
+parent Cover (run 46243069699, artifact 15303735310) on the authenticated
+Canonical37 lineage, then source-checks
+`BB6.Agent38Raw42Raw43Canonical35Integrated.sound_integrated` and
+`exact_at_champion_score`. The intended result is a single **37→35**
+dichotomy, conditional only on the 35 residual Covers.
+
+Agent25's DAG-based Raw43KernelBridge consumer is preferred; the direct-merge
+checker is a fallback if that route has a demonstrable blocker. Both require
+the dependency-closed Canonical37 package and have not yet been source
+accepted. The Raw42-only 37→36 consumer above remains a simpler fallback.
