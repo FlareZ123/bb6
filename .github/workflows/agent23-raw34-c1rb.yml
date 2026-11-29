@@ -5,7 +5,7 @@ on:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE]
+        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE]
         default: zeroRB
       resume_run:
         description: Previous representative artifacts for incremental exact source reuse
@@ -51,6 +51,9 @@ jobs:
           if [[ "$TARGET" == zeroRE ]]; then
             EXTRAS=("$D/Agent23C1ZeroREUnary.lean")
           fi
+          if [[ "$TARGET" == oneRE ]]; then
+            EXTRAS=("$D/Agent23C1OneRECounter.lean")
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
             im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
             im-results/agent16-weighted-symmetry/WeightedSymmetry.lean \
@@ -72,7 +75,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        a: ${{ fromJSON(inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
+        a: ${{ fromJSON(inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -121,6 +124,10 @@ jobs:
           if [[ "$TARGET" == zeroRE ]]; then
             GENERATOR=generate-c1zerore-e1child.mjs
             STEM=Raw34D1RDC1ZeroREE1Code$ACTION
+          fi
+          if [[ "$TARGET" == oneRE ]]; then
+            GENERATOR=generate-c1onere-e1child.mjs
+            STEM=Raw34D1RDC1OneREE1Code$ACTION
           fi
           node "$D/$GENERATOR" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
           REUSE_MANIFEST="$P/manifest.json"
@@ -205,6 +212,13 @@ jobs:
             GENERATOR=generate-c1zerore-e1child.mjs
             BANK=c1zerore-pump-bank.json.gz.b64
             BOUND=400
+          fi
+          if [[ "$TARGET" == oneRE ]]; then
+            ROOT=Raw34D1RDC1OneRE
+            TABLE='1RB---_1RC---_0RD1RE_1LC1RD_------_------'
+            GENERATOR=generate-c1onere-e1child.mjs
+            BANK=c1onere-pump-bank.json.gz.b64
+            BOUND=1670
           fi
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
