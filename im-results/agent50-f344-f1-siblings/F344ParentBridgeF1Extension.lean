@@ -20,6 +20,7 @@ open BB6.Agent47RootZero
 open BB6.Agent50F344GraftExtension
 open BB6.Agent50TNFPilot
 open BB6.Agent34F344ParentIntegration
+open BB6.Agent34F344SideSiblings
 
 /-- Five newly source-accepted children of the exact F344 step-6 F1 hole.
     The actual 0RF child remains the distinguished continuation to p5; 0LF,
