@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   children:
-    name: A1=0LB child \${{ matrix.child }}
+    name: A1=0LB child ${{ matrix.child }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
 
       - name: Install pinned Lean
         run: |
@@ -29,13 +29,13 @@ jobs:
 
       - name: Retrieve accepted Canonical77 dependency bundle
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/a42-raw40-deps
-          gh api repos/\${{ github.repository }}/actions/artifacts/14997966221 > /tmp/a42-raw40-pin.json
+          gh api repos/${{ github.repository }}/actions/artifacts/14997966221 > /tmp/a42-raw40-pin.json
           python -c 'import json; a=json.load(open("/tmp/a42-raw40-pin.json")); assert not a["expired"] and a["workflow_run"]["id"] == 45554648116'
-          gh api repos/\${{ github.repository }}/actions/artifacts/14997966221/zip > /tmp/a42-raw40-deps.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/14997966221/zip > /tmp/a42-raw40-deps.zip
           unzip -q /tmp/a42-raw40-deps.zip -d /tmp/a42-raw40-deps
           sha256sum /tmp/a42-raw40-deps.zip
 
@@ -44,7 +44,7 @@ jobs:
           LEAN_DEPS: /tmp/a42-raw40-deps
           OUT_DIR: /tmp/raw40-a0lb-child
           WORKERS: "4"
-          CHILD: \${{ matrix.child }}
+          CHILD: ${{ matrix.child }}
         run: |
           set -euo pipefail
           bash im-results/agent42-raw40-crossing-splice/reproduce_a0lb_child.sh "$CHILD"
@@ -52,8 +52,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw40-a0lb-child-\${{ matrix.child }}
-          path: /tmp/raw40-a0lb-child/\${{ matrix.child }}/
+          name: raw40-a0lb-child-${{ matrix.child }}
+          path: /tmp/raw40-a0lb-child/${{ matrix.child }}/
           if-no-files-found: warn
           retention-days: 30
 
@@ -65,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
 
       - name: Install pinned Lean
         run: |
@@ -75,13 +75,13 @@ jobs:
 
       - name: Retrieve accepted Canonical77 dependency bundle
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/a42-raw40-deps
-          gh api repos/\${{ github.repository }}/actions/artifacts/14997966221 > /tmp/a42-raw40-pin.json
+          gh api repos/${{ github.repository }}/actions/artifacts/14997966221 > /tmp/a42-raw40-pin.json
           python -c 'import json; a=json.load(open("/tmp/a42-raw40-pin.json")); assert not a["expired"] and a["workflow_run"]["id"] == 45554648116'
-          gh api repos/\${{ github.repository }}/actions/artifacts/14997966221/zip > /tmp/a42-raw40-deps.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/14997966221/zip > /tmp/a42-raw40-deps.zip
           unzip -q /tmp/a42-raw40-deps.zip -d /tmp/a42-raw40-deps
 
       - uses: actions/download-artifact@v4
