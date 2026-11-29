@@ -1,5 +1,42 @@
 # Raw40 E0 child maxima and complete candidate audits
 
+## 2026-11-29 continuation: two new complete candidate child covers
+
+The E0Eight aggregate and conditional 66-entry count are source-accepted by
+[46244836723](https://github.com/FlareZ123/bb6/actions/runs/46244836723).
+That audit accepts the eighth child 0LE/0RF's universal contribution, not
+the full ten-family parent refinement. Agent 42 handles the latter.
+
+| A1 | E0 | Candidate weighted maximum | Open leaves | FAR | compact | translated cycle | symbolic | late |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 0LE | 0RC | 3131 | 2831 | 2455 | 372 | 0 | 3 | 1 |
+| 0LE | 1LB | 20041 | 2337 | 1907 | 425 | 2 | 0 | 3 |
+
+Both recipes uniquely cover every canonical open ID. For 0RC, leaf 1940
+has a binary-counter induction on 000/001 digits, leaf 2257 has a
+four-phase unary recurrence 12k+8 -> 12(k+1)+8, and leaf 2622 has an
+inductive four-digit, three-terminal tape language. All three local
+zipper theorems passed Lean 4.36.0-rc2 with only propext and Quot.sound;
+the original-machine transports and full generated Cover await source
+audit [46254297064](https://github.com/FlareZ123/bb6/actions/runs/46254297064).
+The exact attainment witness is
+`1RB0LE_1RC1LB_0RD1RC_1LD1LA_0RC0LF_HHH0LB`, 3130 ordinary moves.
+
+For 1LB, residual 521 has leftward translated cycle (entry 0, period 722,
+boundary 15), and 1604 (entry 52, period 264, boundary 13). Both exceed
+the discovery enumerator's 256-step cycle limit. The three late F0
+queries are 20040, 1224 and 1125 ordinary moves, delay zero. The witness
+`1RB0LE_1RC1RF_0RD0RC_1LD1LA_1LB1RB_HHH0RE` attains 20041 if the
+original-source audit accepts it. Audit
+[46254907125](https://github.com/FlareZ123/bb6/actions/runs/46254907125).
+
+Rebuild with `prepare_e0_child.py 0LE 0RC` or
+`RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1LB`.
+Both frozen compressed recipes and exact roots are committed. Neither
+new child is counted as source-accepted until its audit passes.
+The 1LB bound exceeds the previous common bound 9475; a future combined
+filter must use at least 20041 (still far below the champion).
+
 ## Results
 
 All five partial tables have the fixed entries A0=1RB, B0=1RC, C0=0RD,
