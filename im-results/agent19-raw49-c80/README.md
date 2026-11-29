@@ -45,7 +45,7 @@ These membership and refinement statements are staged Lean theorems, not yet sou
 
 - C80 nonhalting source-closure audit: **queued**, run [46269012640](https://github.com/FlareZ123/bb6/actions/runs/46269012640), pinned head `8187b325aec3b02a562fae6780972d0fe9b57e9f`.
 - Exact roster37 membership audit: **queued**, run [46269837448](https://github.com/FlareZ123/bb6/actions/runs/46269837448). This run was dispatched before the additional literal-equality lemma was appended; the count37 statement itself is unchanged.
-- The combined parent-link / weighted interface has been committed but has not yet been dispatched to source closure.
+- The combined parent-link / weighted interface is in `Raw49C80ParentLink.lean`; its `aggregate` theorem packages the suffix pump, nonhalting, weighted bound, exact parent identity, refinement, and roster membership for one eventual source-closure audit. That aggregate run has not yet been dispatched.
 - The broader Raw49 transfer bank still needs source integration. In particular, its transfer directory still lacks the pinned `sweeps.b64` fixture. This C80 proof does not certify the other candidate children or close the Raw49 parent.
 
 ## Reproduction
@@ -53,4 +53,4 @@ These membership and refinement statements are staged Lean theorems, not yet sou
 Use the shared pinned source-closure workflow with preparation profile `none`:
 - root `im-results/agent19-raw49-c80/Raw49C80.lean`, suffix `.never`;
 - root `im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean`, suffix `.p49_count37`;
-- root `im-results/agent19-raw49-c80/Raw49C80ParentLink.lean`, suffix `.c80_weighted`.
+- root `im-results/agent19-raw49-c80/Raw49C80ParentLink.lean`, suffix `.aggregate`.
