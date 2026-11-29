@@ -290,6 +290,32 @@ jobs:
           export LEAN_PATH="/tmp/raw56-base/a1-raw56-root-consumer:/tmp/rootpilot-cuts:/tmp/rootpilot-cuts/E11LB:/tmp/rootpilot-certs:/tmp/raw56-pilot-prep:/tmp/raw56-pilot-prep/E11LB:/tmp/raw56-lb-defs/E11LB"
           (cd /tmp/raw56-pilot-prep && lean -j1 -o /tmp/raw56-lb-defs/E11LB/Raw56LBTopDefs.olean E11LB/Raw56LBTopDefs.lean)
           export LEAN_PATH="/tmp:/tmp/raw56-root14-accepted:/tmp/raw56-lb:/tmp/complete-hybrid:/tmp/raw56-lb-defs/E11LB:/tmp/accepted-top/E11LB:/tmp/raw56-lb-parent:/tmp/raw56-lb-parent/E11LB:/tmp/raw56-pilot-prep:/tmp/raw56-pilot-prep/E11LB:/tmp/rootpilot-cuts:/tmp/rootpilot-cuts/E11LB:/tmp/rootpilot-certs:/tmp/raw56-root14-union:/tmp/raw56-root17:/tmp/raw56-rc:/tmp/raw56-re:/tmp/raw56-base/a1-raw56-root-consumer"
+          # Lean commits to the first search root containing a dotted module's
+          # first component. An E11LB source-only finite directory can therefore
+          # shadow the accepted E10RD/E11LC/E10RB objects. Merge the exact
+          # certificate objects for this component into a single search root.
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          roots = [Path(x) for x in os.environ['LEAN_PATH'].split(':') if x]
+          out = Path('/tmp/raw56-dotted-union')
+          out.mkdir(exist_ok=True)
+          for root in roots:
+              for src in (root/'finite').rglob('*.olean'):
+                  rel = src.relative_to(root)
+                  dst = out/rel
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  if dst.exists():
+                      if dst.resolve().read_bytes() != src.read_bytes():
+                          raise SystemExit(f'LEAN_OBJECT_COLLISION {rel}: {dst.resolve()} != {src}')
+                  else:
+                      dst.symlink_to(src.resolve())
+          for tag in ('E10RD', 'E11LC', 'E10RB', 'E11LB'):
+              files = list((out/'finite'/tag).rglob('*.olean'))
+              assert files, f'missing finite certificate objects: {tag}'
+              print('finite', tag, len(files), flush=True)
+          PY
+          export LEAN_PATH="/tmp/raw56-dotted-union:$LEAN_PATH"
           test -s /tmp/raw56-root14-accepted/Raw56Root15.olean
           test -s /tmp/raw56-root14-accepted/Raw56Root14.olean
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-root14-accepted/raw56-root15.log --require BB6.Agent1Raw56Root.sound15RDLC
