@@ -1,0 +1,27 @@
+# Compressed final pump-entry route for F344
+
+The 35,699,765 primitive transitions from the phase-3 pre-event to the translated pump admit a much smaller compositional witness than a single large fixed-width hierarchical bank. Exact finite computational result (not yet an original-source Lean proof): **636 controller macro intervals and 328 direct gaps**, covering the entire trajectory. Only 2,290,407 transitions (6.416%) are direct gaps. All 328 gaps reduce to **119 distinct power-of-two local summaries**, each at width at most 512; their total distinct primitive cost is 1,459,494. Because each gap's visited region is contained in its summary window, the exact same summary can be used with arbitrary exterior tape tails. This is an independent fallback route; it does not assert nonhalting before source composition.
+
+The direct literal-table replay uses the phase-3 pre-event specified by `generate_pump_entry_input.py`. It reaches state B, head 4529 (relative displacement +2481), with 1407 nonblank cells and no nonblank cell to the right of the head. The 153-bit left pump window and implicit three right zero cells were checked separately. The macro/gap reconstruction checks the *entire* final tape against the primitive replay, including the arbitrary left tail that must be preserved for the pump theorem.
+
+## Reproduce
+
+From this directory:
+
+```sh
+python3 generate_pump_entry_input.py /tmp/pump.in /tmp/pump.json
+g++ -O3 -std=c++17 suffix_frontier_scan.cpp -o /tmp/suffix_scan
+/tmp/suffix_scan /tmp/pump.in /tmp/pump.end > /tmp/frontiers.tsv
+python3 compress_suffix_gap.py /tmp/pump.in /tmp/frontiers.tsv /tmp/pump.end /tmp/compressed.json
+```
+
+The two added programs are generalized to any finite literal F344 input with the same controller frontier grammar. The plan maximizes covered steps within the enumerated positive intervals via weighted interval scheduling; it does not claim global optimality over all possible symbolic macros. The planner imports the existing exact block-call simulator and controller-prefix functions in `anchor_plan.py`. The gap verifier independently replays primitive transitions, tests the exact global start of every macro, substitutes its calculated output, and checks the complete independent final word. It records the power-of-two local entry/exit words, heads, states, cost, physical window base, and full global before/after configurations. The input was reconstructed locally from the literal published phase-3 word in `generate_pump_entry_input.py`; the scripts were tested with a local equivalent of the existing controller routines. The local exact counts are:
+
+- 747 frontier views, 746 positive candidate intervals, 309 complete growth and 327 exceptional-prefix macros selected.
+- 6,450 successful G calls across the selected macros.
+- 328 positive direct gaps, 119 unique translated local summaries, maximum width 512, largest distinct gap 771,810 transitions.
+- Exact hashes of standard-format input and endpoint: `f86a294e40ae772ace4d69e7c6f1b4de865969835aa90aa2fa3c5236bbe40737` and `ec592041996d4d863d76032a99cd7422c2464318c7f04492c7673a56e0b43937`. Frontier TSV SHA256 `ba60493b69b7c5efeb5a09ba18cd6e040a88809380d5e88363d20394cfdad1e2`.
+
+## Source proof destination
+
+Generate the 636 mode-A/B or prefix certificates using the already source-accepted compressed-anchor macro mechanism (separate namespace to avoid the original AnchorMacro names). For the 119 gap summaries, replay each only on its small power-of-two word, merge identical authenticated child summaries into a common hierarchical bank, and instantiate `Good table n summary` with the exact unchanged exterior left and right tails for each occurrence. Join via `AnchorPadding.zeq_of_pad_eq` and `eqExec_compose`. The terminal target is the actual full zipper with `pumpWindow ++ entryTail` on the left, empty right; no empty-left-tail assumption. Compose with the existing four-phase suffix and the accepted translated pump. The existing monolithic suffix-source run 46254461948 remains an independent route; the compressed anchor run 46261458650 and bridges 46253883246/46253887056 already completed successfully. Do not re-run those accepted proof targets merely to produce another receipt.
