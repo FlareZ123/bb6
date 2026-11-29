@@ -48,6 +48,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
+      - name: Reject mixed global-consumer and optional refinement modes
+        if: ${{ inputs.raw47_full && (inputs.raw55_graft || inputs.root_sibling_refinement) }}
+        run: |
+          echo 'Dispatch raw47_full alone (raw47_conditional may also be enabled). Run Raw55/root-sibling refinement separately.' >&2
+          exit 1
       - uses: actions/checkout@v4
       - name: Install pinned Lean
         run: |
