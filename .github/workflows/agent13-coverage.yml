@@ -3171,12 +3171,21 @@ jobs:
           run-id: '46190856366'
           github-token: ${{ github.token }}
           path: /tmp/raw55-rf-artifact
+      - name: Download accepted Canonical37 Raw112 delta closure
+        if: inputs.target == 'weighted-tnf-raw55-sibling-progress'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: canonical38-raw39-raw112-accepted-delta
+          run-id: '46246553619'
+          github-token: ${{ github.token }}
+          path: /tmp/raw55-canonical37-artifact
       - name: Merge available Raw55 precompiled closures
         if: inputs.target == 'weighted-tnf-raw55-sibling-progress'
         run: |
           set -euo pipefail
           dirs=()
-          for root in /tmp/raw55-base-artifact /tmp/raw55-rf-artifact; do
+          for root in /tmp/raw55-base-artifact /tmp/raw55-rf-artifact /tmp/raw55-canonical37-artifact; do
             manifest=$(find "$root" -name manifest.json -print -quit 2>/dev/null || true)
             if [ -n "$manifest" ]; then dirs+=("$(dirname "$manifest")"); fi
           done
