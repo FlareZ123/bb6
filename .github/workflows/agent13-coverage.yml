@@ -179,6 +179,7 @@ jobs:
       && inputs.target != 'weighted-tnf-raw55-siblings'
       && inputs.target != 'weighted-tnf-raw55-siblings-lbrf'
       && inputs.target != 'weighted-tnf-raw55-siblings-rd1'
+      && inputs.target != 'weighted-tnf-raw55-siblings-rc'
       && inputs.target != 'weighted-tnf-raw55-re-complete'
       && inputs.target != 'weighted-tnf-raw55-cut'
        && inputs.target != 'weighted-tnf-raw55-progress'
@@ -7236,13 +7237,13 @@ jobs:
           retention-days: 30
 
   raw55_siblings:
-    if: inputs.target == 'weighted-tnf-raw55-siblings' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' || inputs.target == 'weighted-tnf-raw55-siblings-rd1'
+    if: inputs.target == 'weighted-tnf-raw55-siblings' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' || inputs.target == 'weighted-tnf-raw55-siblings-rd1' || inputs.target == 'weighted-tnf-raw55-siblings-rc'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.target == 'weighted-tnf-raw55-siblings-rd1' && '[{"tag":"RD1","dir":"rd1","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' && '[{"tag":"LB","dir":"lb","bound":55000},{"tag":"RF","dir":"rf","bound":7014}]' || '[{"tag":"LC","dir":"lc","bound":7014},{"tag":"RD1","dir":"rd1","bound":13000}]') }}
+        include: ${{ fromJSON(inputs.target == 'weighted-tnf-raw55-siblings-rc' && '[{"tag":"RC","dir":"rc","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-rd1' && '[{"tag":"RD1","dir":"rd1","bound":13000}]' || inputs.target == 'weighted-tnf-raw55-siblings-lbrf' && '[{"tag":"LB","dir":"lb","bound":55000},{"tag":"RF","dir":"rf","bound":7014}]' || '[{"tag":"LC","dir":"lc","bound":7014},{"tag":"RD1","dir":"rd1","bound":13000}]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
