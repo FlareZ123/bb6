@@ -30,14 +30,16 @@ theorem aggregate :
     (∀ s : Fin 6 × Bool, table s = none ↔ s = (0,true)) ∧
     (p49 = raw49Parent) ∧
     (∀ s, p49 s = none ∨ p49 s = table s) ∧
-    (roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by
+    (roster37.filter (fun e => sameTable e.2 p49)).length = 1 ∧
+    (roster37.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by
   exact ⟨opaqueTail,
     (fun m hm => never m hm),
     (fun m hm => weighted m hm),
     onlyHole,
     p49_literal,
     c80_extends_p49,
-    p49_count37⟩
+    p49_count37,
+    p49_id37⟩
 
 #print axioms c80_extends_p49
 #print axioms c80_weighted
@@ -48,4 +50,5 @@ theorem aggregate :
 #print axioms BB6.Agent19Raw49C80.weighted
 #print axioms BB6.Agent19Raw49Canonical37Membership.p49_literal
 #print axioms BB6.Agent19Raw49Canonical37Membership.p49_count37
+#print axioms BB6.Agent19Raw49Canonical37Membership.p49_id37
 end BB6.Agent19Raw49C80ParentLink
