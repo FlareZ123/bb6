@@ -37,8 +37,10 @@ theorem rep3 (b : Bool) (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [show 3*(n+1)=3+3*n by omega,rep_add']
-    simp only [rep,ih,List.nil_append,List.append_nil]
+    rw [show 3*(n+1)=3+3*n by omega]
+    change [b,b,b] ++ rep [b,b,b] n = rep [b] (3+3*n)
+    rw [ih]
+    exact (rep_add' [b] 3 (3*n)).symm
 
 def stage (k : Nat) : Z0 := ⟨4,[false],[false]++o (3*k+2)⟩
 def mid (j m : Nat) : Z0 :=
@@ -87,7 +89,7 @@ theorem prepare (k : Nat) :
   have hz : [false]++z (3*k)++[false,false,true] = z (3*k+3)++[true] := by
     unfold z
     rw [show 3*k+3=1+(3*k+2) by omega,rep_add',rep_add']
-    simp only [rep,List.append_assoc,List.nil_append,List.append_nil]
+    simp [rep,List.append_assoc]
   rw [hz] at H
   rw [show 3*k+21=9+3*k+3+9 by omega]
   unfold stage mid
@@ -101,7 +103,7 @@ theorem sweep_out (j m : Nat) :
   simp only [List.nil_append,List.append_nil,rep3] at H
   unfold mid swept z o
   rw [rep_add' [false] (3*j) 2]
-  simpa only [rep,List.append_assoc,List.nil_append,List.append_nil] using H
+  simpa [z,o,rep,List.append_assoc] using H
 
 def atD (j m : Nat) : Z0 := ⟨3,[true]++z m++[true],o (3*j+5)⟩
 
@@ -133,12 +135,11 @@ theorem advance (j m : Nat) :
     rfl
   have hr' : [true]++o (3*j+2) = o (3*(j+1)) := by
     unfold o
-    rw [show 3*(j+1)=1+(3*j+2) by omega,rep_add']
-    rfl
+    exact (rep_add' [true] 1 (3*j+2)).symm.trans (congrArg (rep [true]) (by omega))
   have H : run0 table 4 (atD j (m+1)) = some (mid (j+1) m) := by
     unfold atD mid z
     rw [hr,← hr']
-    simpa only [rep,List.append_assoc] using h3
+    simpa [z,rep,List.append_assoc] using h3
   rw [show 6*j+11=3*j+(3*j+7)+4 by omega]
   exact join0 (join0 h1 h2) H
 
@@ -170,15 +171,15 @@ theorem finish (j : Nat) :
   rw [show 3*(j+1)+2=3*j+5 by omega]
   exact H
 
+def growthClock (k : Nat) := (3*k+21)+(3*(3*k+3)*(3*k+3)+8*(3*k+3))+(6*(3*k+3)+10)
+
 theorem growth (k : Nat) :
-    run0 table (27*k*k+99*k+100) (stage k) = some (stage (3*k+4)) := by
+    run0 table (growthClock k) (stage k) = some (stage (3*k+4)) := by
   let m := 3*k+3
   have h := loop 0 m
   simp only [loopClock_closed,Nat.zero_mul,Nat.mul_zero,Nat.zero_add] at h
   have H := join0 (join0 (prepare k) h) (finish m)
-  rw [show 27*k*k+99*k+100=(3*k+21)+(3*m*m+8*m)+(6*m+10) by
-    dsimp [m]; simp only [Nat.mul_add,Nat.add_mul,Nat.mul_assoc,Nat.mul_left_comm]; omega]
-  rw [show 3*k+4=m+1 by dsimp [m]; omega]
+  rw [show 3*k+4=m+1 by rfl]
   exact H
 
 def parameter : Nat → Nat
@@ -187,8 +188,8 @@ def parameter : Nat → Nat
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   never_of_growth table (fun n => stage (parameter n)) 8
-    (fun n => 27*parameter n*parameter n+99*parameter n+100)
-    entry (by intro n; omega) (by intro n; exact growth (parameter n)) m hm
+    (fun n => growthClock (parameter n))
+    entry (by intro n; unfold growthClock; omega) (by intro n; exact growth (parameter n)) m hm
 
 theorem cover (B : Nat) : Cover (WeightedBound B) table := by
   apply Cover.leaf
