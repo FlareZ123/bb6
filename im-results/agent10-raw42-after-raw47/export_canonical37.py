@@ -7,6 +7,8 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -31,6 +33,8 @@ EVIDENCE_FILES = (
     "raw39-replay-report.json",
     "raw47-kernel-replay-report.json",
     "replay-stage-index.json",
+    "raw39-parent-accepted.json",
+    "raw39-la-source-manifest.json",
 )
 
 
@@ -108,6 +112,43 @@ def prepare(args: argparse.Namespace) -> int:
     output.mkdir(parents=True, exist_ok=True)
     evidence = work / "evidence"
     evidence.mkdir(parents=True, exist_ok=True)
+
+    # Raw39LAComplete is a generated (untracked) source module. Recreate it
+    # from the committed generator/data, but only accept it if its exact source
+    # and compiled object hashes match the authenticated 0LA producer manifest.
+    raw39_parent_path = evidence / "raw39-parent-accepted.json"
+    raw39_manifest_path = evidence / "raw39-la-source-manifest.json"
+    assert raw39_parent_path.is_file(), raw39_parent_path
+    assert raw39_manifest_path.is_file(), raw39_manifest_path
+    raw39_parent = json.loads(raw39_parent_path.read_text(encoding="utf-8"))
+    raw39_manifest = json.loads(raw39_manifest_path.read_text(encoding="utf-8"))
+    raw39_producer = raw39_parent["producers"]["0LA"]
+    assert raw39_manifest["artifact_name"] == "raw39-0LA-semantic-proof"
+    assert str(raw39_manifest["workflow"]["run_id"]) == str(raw39_producer["run_id"])
+    assert raw39_manifest["proof_source_revision"] == raw39_producer["source_revision"]
+    raw39_entries = [
+        item for item in raw39_manifest.get("modules", [])
+        if item.get("module") == "Raw39LAComplete"
+    ]
+    assert len(raw39_entries) == 1
+    raw39_entry = raw39_entries[0]
+    generator = REPO / "im-results/agent11-raw39/prepare_raw39la_frontier.py"
+    subprocess.run(
+        [
+            sys.executable, str(generator),
+            "--work", str(work / "raw39-la-source-build"),
+            "--out", str(output),
+        ],
+        cwd=REPO,
+        check=True,
+    )
+    raw39_source = output / "Raw39LAComplete.lean"
+    assert raw39_source.is_file() and sha(raw39_source) == raw39_entry["source_sha256"]
+    raw39_objects = list(work.rglob("Raw39LAComplete.olean"))
+    assert raw39_objects and all(
+        sha(object_path) == raw39_entry["olean_sha256"]
+        for object_path in raw39_objects
+    ), "Raw39LAComplete object does not match the accepted 0LA producer manifest"
 
     # Real generated bridges plus any actual Lean sources retained by the
     # Raw39/Raw47 transport steps.
@@ -215,6 +256,18 @@ def package(args: argparse.Namespace) -> int:
     raw39_replay = json.loads((evidence_dir / EVIDENCE_FILES[3]).read_text(encoding="utf-8"))
     raw47_replay = json.loads((evidence_dir / EVIDENCE_FILES[4]).read_text(encoding="utf-8"))
     stage_index = json.loads((evidence_dir / EVIDENCE_FILES[5]).read_text(encoding="utf-8"))
+    raw39_parent = json.loads((evidence_dir / EVIDENCE_FILES[6]).read_text(encoding="utf-8"))
+    raw39_manifest = json.loads((evidence_dir / EVIDENCE_FILES[7]).read_text(encoding="utf-8"))
+    raw39_producer = raw39_parent["producers"]["0LA"]
+    raw39_entries = [
+        item for item in raw39_manifest.get("modules", [])
+        if item.get("module") == "Raw39LAComplete"
+    ]
+    assert len(raw39_entries) == 1
+    raw39_entry = raw39_entries[0]
+    assert raw39_manifest["artifact_name"] == "raw39-0LA-semantic-proof"
+    assert str(raw39_manifest["workflow"]["run_id"]) == str(raw39_producer["run_id"])
+    assert raw39_manifest["proof_source_revision"] == raw39_producer["source_revision"]
 
     assert manifest["schema_version"] == 1
     assert manifest["artifact_name"] == "canonical37-kernel-closure"
@@ -341,6 +394,11 @@ def package(args: argparse.Namespace) -> int:
     root_entry = module_map[ROOT_MODULE]
     assert root_entry["olean_sha256"] == raw47["root_olean_sha256"]
     assert root_entry["source_sha256"] == raw47["source_sha256"]
+    raw39la_entry = module_map["Raw39LAComplete"]
+    assert raw39la_entry["source_sha256"] == raw39_entry["source_sha256"]
+    assert raw39la_entry["olean_sha256"] == raw39_entry["olean_sha256"]
+    assert sha(output / "sources" / "Raw39LAComplete.lean") == raw39_entry["source_sha256"]
+    assert sha(output / "Raw39LAComplete.olean") == raw39_entry["olean_sha256"]
 
     for name in EVIDENCE_FILES:
         source = evidence_dir / name
