@@ -32,16 +32,16 @@ private theorem reg12_obs :
     · simp [s11,q5FourthOut]
   exact regular_source 1771 s11 e12 hc raw12_data
 
-/-- Rank-decreasing packet normalizer: its 8 literal B/E source events
-    stop at A(q=6,p=1), not at the exceptional E,p=2 reset. -/
+/-- Rank-decreasing packet normalizer: its 6 literal B/E source events
+    stop at A(q=2,p=7), not at the exceptional E,p=2 reset. -/
 def c12 : BB6.Agent31PacketRank.Packet := ⟨64*t12+33,2,13⟩
 def d12 : BB6.Agent31PacketRank.Packet :=
   (BB6.Agent31PacketRank.normalizeWithCount c12).2
 def k12 : Nat := (d12.a-3)/3
-def s12 : DRegular.L := ⟨8*k12+41,0,0⟩
+def s12 : DRegular.L := ⟨8*k12+49,0,0⟩
 
 theorem normalized_terminal12 :
-    d12.a = 3*k12+3 ∧ d12.q=6 ∧ d12.p=1 := by decide
+    d12.a = 3*k12+3 ∧ d12.q=2 ∧ d12.p=7 := by decide
 
 /-- The original six-state source machine, not just its model, follows
     the exact E/E source entry, the well-founded B/E packet sequence,
@@ -80,7 +80,7 @@ theorem exceptional12_source :
           (BB6.Agent31PacketSource.packet (3*k12+3) 6 1 ys))
         (DRegularSource.sourceSection s12) := by
     have hout : 8*k12+29+2*6+8*0=8*k12+41 := by omega
-    simpa only [s12,hout] using (a_packet_unary_obs k12 6 0)
+    simpa only [s12,hout] using (a_packet_unary_obs k12 2 2)
   let twoTime := BB6.Agent31SecondSource.firstCost t12 5 +
     BB6.Agent31SecondSource.secondCost t12
   let aTime := BB6.Agent35APacketUnary.duration k12 6 0
