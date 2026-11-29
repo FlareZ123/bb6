@@ -839,3 +839,12 @@ The exact-seed product's latest refinement: the root trace uses all 66 paired-ca
 ### Holdout-roster synchronization
 
 The #623 target is the exact table `1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA` from `Parity623Source.lean`. It occurs verbatim in the current `resources/11-29-2026-BB6_holdouts_515.txt` representative roster and in the 1094-literal equivalence file (three literal variants in its group). It is not one of the nine groups in `resources/11-29-26-new-holdout-reductions.txt`. Therefore this remains an active member of the projected 506-group frontier; continuing #623 work is consistent with the 29-November maintainer routing update. Do not confuse the repo-internal label "#623" with a community group ordinal.
+
+
+### 17:07Z research update: promote exact terminal-row decoder; repair ancestor integration
+
+The exact target table `1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA` was confirmed verbatim in the current 515 representative roster and has three literal variants in the 1094 equivalence roster; it is not in the nine-group pending-proof overlay. Added #623 to `research/BOARD.md`.
+
+Promoted the pure mathematical terminal-row classification to `results/2026-11-29-machine-623-exact-terminal-row-decoder.md` and indexed it in `results/README.md`. Run `46285986671` compiled `FailureBudgetDecoder` against the original source; `terminalTest_iff` and `mem_terminalRow_iff` printed only standard axioms (no `sorryAx`). The overall run failed later in the separate blank-root ancestor integration, so the published result deliberately claims only the decoder, not a root verdict.
+
+The first integrated wrapper had a decoderReady arity/name collision and used pair/ancestor constructors incorrectly. Fixed the wrapper to use the local two-argument `decoderReady`, `.D` constructors, `some (.D ...)`, and `ancestor4 ... = some (...)`; removed the namespace open that shadowed the local decoderReady. Added axiom-profile prints for `decoder_ready_of_scale`, `actual_predecessor_coupled_four_ray`, `root_big_first_forces_ordinary_separated`, `ordinary_four_to_eight`, `four_step_chain_has_branch`, and the integrated theorems. Current corrected run `46287404397` is in progress on head `8ee1d065dc039557d7c7f1751d737e34d21d5bd2`; use its helper axiom output to locate the remaining `sorryAx` before claiming the tree.
