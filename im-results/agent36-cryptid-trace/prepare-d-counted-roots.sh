@@ -46,12 +46,12 @@ from pathlib import Path
 g = Path("RouteGraphChunks.lean").read_text()
 m = Path("RouteMembership.full.lean").read_text()
 a = g.index("def Halts (")
-b = g.index("\\n", a)
+b = g.index("\n", a)
 x = m.index("theorem root_section_halts ")
-y = m.index("\\n#print axioms", x)
+y = m.index("\n#print axioms", x)
 Path("RouteMembership.lean").write_text(
-    "import RouteFront\\nnamespace BB6.Agent32Route\\nopen CryptidBoundary BB6.Padding BB6.BoundaryPadding\\n"
-    + g[a:b] + "\\n\\n" + m[x:y] + "\\nend BB6.Agent32Route\\n"
+    "import RouteFront\nnamespace BB6.Agent32Route\nopen CryptidBoundary BB6.Padding BB6.BoundaryPadding\n"
+    + g[a:b] + "\n\n" + m[x:y] + "\nend BB6.Agent32Route\n"
 )
 PY
 
