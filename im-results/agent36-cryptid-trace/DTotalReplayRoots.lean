@@ -8,12 +8,20 @@ open CryptidBoundary
 /-- The counted-source section has one explicit trailing blank cell.
     The authentic D-root seed I(n) omits that cell; observational equivalence
     is supplied by the source's proved zero-padding theorem. -/
-theorem I_obs_sect (n : Nat) :
+theorem I_obs_sect (n : Nat) (hn : 2 ≤ n) :
     BB6.BoundaryPadding.ObsEq
       (BB6.BoundaryPortfolio.I n)
       (BB6.Agent32Route.sect n []) := by
+  have hlen : 2 + (n - 2) = n := Nat.add_sub_of_le hn
+  have hrep : List.replicate n true =
+      List.replicate 2 true ++ List.replicate (n - 2) true := by
+    calc
+      List.replicate n true =
+          List.replicate (2 + (n - 2)) true := by rw [hlen]
+      _ = List.replicate 2 true ++ List.replicate (n - 2) true :=
+        List.replicate_append_replicate
   simpa [BB6.BoundaryPortfolio.I, BB6.Agent32Route.sect,
-    CryptidBoundary.init] using
+    CryptidBoundary.init, hrep, List.append_assoc] using
     (BB6.BoundaryPadding.source_init_pad 0 1
       (List.replicate (n - 2) true))
 
@@ -24,28 +32,28 @@ theorem d0_prefix_obs :
       (CryptidBoundary.run 36 (sourceBlank (0 : Fin 6)))
       (BB6.Agent32Route.sect 9 []) := by
   rw [source_blank_A36]
-  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 9
+  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 9 (by decide)
 
 theorem d3_prefix_obs :
     BB6.BoundaryPadding.ObsEq
       (CryptidBoundary.run 15 (sourceBlank (1 : Fin 6)))
       (BB6.Agent32Route.sect 5 []) := by
   rw [source_blank_B15]
-  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 5
+  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 5 (by decide)
 
 theorem d2_prefix_obs :
     BB6.BoundaryPadding.ObsEq
       (CryptidBoundary.run 92 (sourceBlank (2 : Fin 6)))
       (BB6.Agent32Route.sect 15 []) := by
   rw [source_blank_C92]
-  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 15
+  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 15 (by decide)
 
 theorem d1_prefix_obs :
     BB6.BoundaryPadding.ObsEq
       (CryptidBoundary.run 403 (sourceBlank (5 : Fin 6)))
       (BB6.Agent32Route.sect 39 []) := by
   rw [source_blank_F403]
-  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 39
+  simpa [BB6.BoundaryPortfolio.I] using I_obs_sect 39 (by decide)
 
 /-- Generic exact clock transfer: a terminal counted replay from a section
     reached after t primitive transitions puts the original source in frozen
@@ -121,7 +129,7 @@ theorem D0_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 9 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D0 0 := by
-  apply BB6.Portfolio.D0_root_halts.mpr
+  apply (BB6.Portfolio.D0_root_halts).mpr
   exact blank_A_halts_iff_I9.mp
     ⟨36 + p.c + 1, (d0_counted_root_exact plan d p hr).1⟩
 
@@ -132,7 +140,7 @@ theorem D3_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 5 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D3 0 := by
-  apply BB6.Portfolio.D3_root_halts.mpr
+  apply (BB6.Portfolio.D3_root_halts).mpr
   exact blank_B_halts_iff_I5.mp
     ⟨15 + p.c + 1, (d3_counted_root_exact plan d p hr).1⟩
 
@@ -143,7 +151,7 @@ theorem D2_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 15 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D2 0 := by
-  apply BB6.Portfolio.D2_root_halts.mpr
+  apply (BB6.Portfolio.D2_root_halts).mpr
   exact blank_C_halts_iff_I15.mp
     ⟨92 + p.c + 1, (d2_counted_root_exact plan d p hr).1⟩
 
@@ -154,7 +162,7 @@ theorem D1_halts_if_counted_terminal
     (hr : BB6.Agent32Counted.sourceReplay plan 39 [] =
       BB6.Agent32Counted.Result.halt d p) :
     BB6.Portfolio.haltsFrom BB6.Portfolio.D1 0 := by
-  apply BB6.Portfolio.D1_root_halts.mpr
+  apply (BB6.Portfolio.D1_root_halts).mpr
   exact blank_F_halts_iff_I39.mp
     ⟨403 + p.c + 1, (d1_counted_root_exact plan d p hr).1⟩
 
