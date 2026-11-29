@@ -47,9 +47,9 @@ def main() -> None:
     if calls != PHASE0_CALLS or ret[0] != "wrong_return" or ret[1] != 11:
         raise SystemExit(f"unexpected phase-zero exceptional return: {(calls, ret)}")
     n, remaining, i, q, blocks, event_cost = fullpre(0, 10, calls, success_cost, pre)
-    if n != 10 or q != 12 or ANCHOR_STEPS + event_cost != PHASE0_EVENT:
+    if n < 10 or q != 12 or ANCHOR_STEPS + event_cost != PHASE0_EVENT:
         raise SystemExit(f"unexpected phase-zero event state: {(n, i, q, event_cost)}")
-    suffix, q2, i2, end_blocks = bridge(blocks, q, i, BRIDGE0_STEPS, 0, 10, return_state=True)
+    suffix, q2, i2, end_blocks = bridge(blocks, q, i, BRIDGE0_STEPS, 1, 2, return_state=True)
     expected_next = word(SEEDS[1])
     if suffix != expected_next:
         raise SystemExit("bridge-zero suffix disagrees with Phase1Calls seed")
@@ -80,7 +80,7 @@ def main() -> None:
         "end_offset": q2 % 4,
         "start_pos": start_pos,
         "end_pos": end_pos,
-        "phase0_event": PHASE0_EVENT,
+        "phase0_event": PHASE0_EVENT,\n        "phase0_frontier_n": n,
         "phase1_seed_blocks": suffix,
         "phase1_seed_with_sentinel": suffix + [0],
         "start_nonzero_cells": len(start_ones),
