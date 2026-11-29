@@ -201,7 +201,7 @@ jobs:
             lake env lean -o .lake/build/lib/lean/FourRayInverseConeSource.olean FourRayInverseConeSource.lean 2>&1 | tee -a tight-skew-axioms.log
             if grep -q 'sorryAx' tight-skew-axioms.log; then exit 1; fi
           fi
-          if [ "${{ inputs.target }}" = "four-ray-full" ] || [ "${{ inputs.target }}" = "eight-ray-full" ]; then
+          if [ "${{ inputs.target }}" = "four-ray-full" ] || [ "${{ inputs.target }}" = "eight-ray-full" ] || [ "${{ inputs.target }}" = "exact-root-tree" ]; then
             cp "../im-results/agent27-623-gap-two-three-step/FourRayInverseConeSource.lean" FourRayInverseConeSource.lean
             lake env lean -o .lake/build/lib/lean/FourRayInverseConeSource.olean FourRayInverseConeSource.lean 2>&1 | tee -a tight-skew-axioms.log
             cp "../im-results/agent27-623-gap-two-three-step/ThreeStepStripWeightedTightSkewN13Source.lean" ThreeStepStripWeightedTightSkewN13Source.lean
