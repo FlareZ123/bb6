@@ -217,7 +217,9 @@ theorem repeatFinite (q n : Nat) (L R : List Bool) :
     have h := longFinite n (false::(Zs q++L)) (Zs (3*q)++R) rfl
     have hh := reachTrans (ofRun h) (ih (n+4))
     rw [show n+4+4*q=n+4*(q+1) by omega] at hh
-    rw [show 3*(q+1)=3+3*q by omega,Zadd]
+    change Reach (E (false::(Zs q++L)) (T n++(Zs (3*(q+1))++R)))
+      (E L (T (n+4*(q+1))++R))
+    rw [show 3*(q+1)=3+3*q by omega,Zadd 3 (3*q)]
     simpa only [List.append_assoc] using hh
 
 theorem repeatRoot (q n : Nat) (R : List Bool) :
