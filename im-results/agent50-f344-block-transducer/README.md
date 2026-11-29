@@ -164,3 +164,10 @@ At this point, no blank-to-pump EqExec or unconditional F344 nonhalting theorem 
 - **Later bridge source checks:** Agent34's corrected runs are `46250601346` (bridge1) and `46250605159` (bridge2), queued after the empty-right-tail simp correction. Older pre-fix runs were cancelled; do not reuse their Lean failures.
 - **Blank anchor:** run `46244101134` was still compiling `AnchorEndpoint.lean` at this checkpoint, close to its 90-minute job timeout. The workflow now has a `target=anchor_source` fallback (commits `431508f`, `5308b29`) that reuses the `f344-blank-anchor` artifact and gives the original-source compile 180 minutes without replaying the 251,499,091-step trace. Dispatch it only if the original artifact is uploaded after the current run finishes or times out.
 - **Compression caveat:** the reported 173-frontier / 29-macro / 19-prefix / 144-gap compression remains an unmaterialized experiment: no checked-in frontier configurations, macro sequence, gap tapes, generator, or Lean source module were found. Do not treat the prose aggregate as a reproducible proof dependency.
+
+
+### Anchor source recovery (2026-11-29 10:25Z)
+
+The direct anchor run `46244101134` completed the exact 251,499,091-step replay and generated the proof DAG, but its 90-minute Lean source-compilation step was cancelled at 10:21:44Z. Its always-on upload succeeded: artifact `f344-blank-anchor`, ID `15306018207`, size 703,857,473 bytes. Thus the expensive replay/generation is preserved.
+
+A no-replay source fallback is queued as run `46252214098` (`target=anchor_source`, source artifact run `46244101134`, 180-minute timeout). It restores the exact generated `AnchorEndpoint.lean` and `HierAnchor*.lean` sources and compiles their original-source closure, preserving a compiled OLEAN cache and manifest in `f344-blank-anchor-source`. On success, dispatch `target=entry0` with `anchor_source_run_id=46252214098`; the existing phase0 job reuses that cache through `--precompiled-manifest` and `--precompiled-dir`.
