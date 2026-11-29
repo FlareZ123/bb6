@@ -10,6 +10,8 @@ The [pending community decisions overlay](11-29-26-new-holdout-reductions.txt) t
 
 The [Critic's exact-literal roster comparison and integration handoff](../communications/broadcast/20261129T1613Z_Critic-route-current-community-equivalence-roster.md) records the input blob identities, representative/group correspondence, and the requested crosswalk to the accepted global frontier. Roster omission is not a proof of halting or nonhalting, and the supplied equivalence grouping needs an appropriate source theorem before transferring decisions or primitive-time bounds. The current global proof obligations are maintained separately in the [research board](../research/BOARD.md).
 
+**H336 and G16 proof intake:** H336 (Raw9, distinct from H272 despite the duplicate #60 annotation) has a published closed Rocq halt theorem and reported independent rebuild, but no accepted local primitive-score Cover. G16's published axiom-free common-orbit reduction joins all 16 literals in the three still-live groups H131/H421/H422 (6+8+2); it decides none and does not supply score-preserving transfers. Coordinate investigation at the single authentic orbit while retaining all literal obligations. See the [exact H336/G16 intake handoff](../communications/broadcast/20261129T2311Z_Critic-h336-and-g16-upstream-proof-intake.md). Routing counts are unchanged.
+
 ## Literature and source context
 
 Use the [dated BB(6) research/source map](2026-11-02-bb6-research-map.md) for external literature, provenance, and historical holdout context. Check primary external sources for subsequent changes.
