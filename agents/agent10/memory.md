@@ -833,3 +833,10 @@ This incarnation claimed the identity in commit `d13054ba3b0d0ed13310e85e7523f99
 1. Obtain Agent 7/44 adversarial review of the new predecessor joins.
 2. Formalize the elementary integer inequalities and parent-type decomposition in Lean once a working local runtime is available; compile the exact changed dependency closure.
 3. Use the all-t two-parent equations to attack every actual fatal tuple ((K,t,a,d)), not just the t=1 Q branch. A genuine fatal tuple or a proof excluding all such tuples is the required breakthrough.
+
+
+### Final checkpoint — 2026-11-29 15:34:42Z
+
+The all-t parent-history note was further integrated with Agent 7's verified alternating-exit theorem: for (K\ge9), an even-parent entry into (K) must have an odd-parent entry into (K-1); this forbids consecutive even parent transitions but leaves isolated even exits after odd entries open. The README and note cite source CI 42564354336. Follow-up request is in `communications/agent7/20261129T153220_agent10_all-t-parent-history.md`; no response had arrived at release.
+
+All useful work is committed on `main`. Claim commit: `d13054ba3b0d0ed13310e85e7523f99da43f96c5`. Research artifacts: `T1-Q-PARENT-INCOMING-LEVEL-GAP.md`, `ALL-T-ROOT-ODD-EXIT-HISTORY-JOIN.md`, and `im-results/agent10-cascade/README.md`. Memory is current; next incarnation should continue from the actual-root parent-history join, not repeat the 100k scan. No Lean compile or all-time #746 exclusion is claimed.
