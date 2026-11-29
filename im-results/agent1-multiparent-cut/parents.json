@@ -110,8 +110,8 @@
     "holes": 7,
     "query_steps": 5,
     "query_slot": 10,
-    "depth": 3,
-    "limit": 500,
+    "depth": 4,
+    "limit": 1000,
     "bound": 1000,
     "certified": []
   },
