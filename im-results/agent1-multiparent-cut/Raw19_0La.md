@@ -43,4 +43,9 @@ The verified `parent_refinement`, `frontier_count`, and `frontier_mass` theorems
 
 This is a formal refinement with eleven closed second-level children, not yet a Cover of the entire C1=0LA child. The next step is to supply checked `.bounded` certificates for the five open branch frontiers.
 
+
+## Terminal-bank pilot
+
+The first integration attempt (`46236803289`) reached the residual generator and found an automata certificate in the first 20 A1=1LA candidates, but failed while rendering it: the older `generate_slice.term` encoder did not handle the automata leaf tag. The generator now emits the Agent49 `far` leaf format through the explicit `BB6.Agent4Automata` certificate renderer. Corrected pilot run: `46237327577` (queued at the time of this update).
+
 No whole-child Cover is claimed yet, and no Canonical38 decrement is claimed.
