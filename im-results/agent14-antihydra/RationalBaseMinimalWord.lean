@@ -32,6 +32,22 @@ theorem a_pos (n : Nat) : 1 ≤ a n := by
       rw [a_step]
       omega
 
+theorem a_ge8 (n : Nat) : 8 ≤ a n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+      rw [a_step]
+      omega
+
+theorem d_ge7 (n : Nat) : 7 ≤ d n := by
+  unfold d
+  have h := a_ge8 n
+  omega
+
+theorem d_ge5 (n : Nat) : 5 ≤ d n := by
+  have h := d_ge7 n
+  omega
+
 theorem d_step (n : Nat) : d (n + 1) = (3 * d n + 1) / 2 := by
   unfold d
   rw [a_step]
@@ -117,6 +133,20 @@ theorem balance_as_minimal_word (n : Nat) :
         simp [balance, ones, ho, hw, ih]
         omega
 
+/-- The Aiter credit is zero exactly at one-third prefix weight. -/
+theorem balance_eq_zero_iff (n : Nat) :
+    balance n = 0 ↔ 3 * ones n = n := by
+  constructor
+  · intro h
+    have hb := balance_as_minimal_word n
+    rw [hb] at h
+    have hI : Int.ofNat (3 * ones n) = Int.ofNat n := by omega
+    exact Int.ofNat.inj hI
+  · intro h
+    have hI : Int.ofNat (3 * ones n) = Int.ofNat n := congrArg Int.ofNat h
+    rw [balance_as_minimal_word]
+    omega
+
 /-- Exact prefix-weight condition for the zero-based credit reaching -1. -/
 theorem balance_eq_neg_one_iff (n : Nat) :
     balance n = -1 ↔ 3 * ones n + 1 = n := by
@@ -154,6 +184,21 @@ theorem w_zero_iff_a_odd (n : Nat) :
   have h := w_eq_a_complement n
   omega
 
+/-- The one-step-ahead -1 predicate is exactly the Aiter zero-credit state
+    with its current (zero) minimal-word digit. -/
+theorem haltPredicate_iff_Aiter (n : Nat) :
+    (balance (n + 1) = -1 ∧ w n = 0) ↔ balance n = 0 ∧ w n = 0 := by
+  constructor
+  · intro h
+    have hw := (w_zero_iff_a_odd n).mp h.2
+    have hs : balance (n + 1) = balance n - 1 := by simp [balance, hw]
+    rw [hs] at h
+    constructor <;> omega
+  · intro h
+    have hw := (w_zero_iff_a_odd n).mp h.2
+    have hs : balance (n + 1) = balance n - 1 := by simp [balance, hw]
+    exact ⟨by rw [hs, h.1]; omega, h.2⟩
+
 /-- Exact arithmetic halt predicate in the Aiter indexing.  The local
     zero-based credit has processed the current zero digit as well, so it is
     evaluated at n+1. -/
@@ -162,25 +207,22 @@ def haltPredicate (n : Nat) : Prop := balance (n + 1) = -1 ∧ w n = 0
 theorem haltPredicate_iff (n : Nat) :
     haltPredicate n ↔
       n % 3 = 0 ∧ 3 * ones n = n ∧ w n = 0 := by
+  change (balance (n + 1) = -1 ∧ w n = 0) ↔ _
+  rw [haltPredicate_iff_Aiter, balance_eq_zero_iff]
   constructor
   · intro h
-    have hc := (balance_eq_neg_one_iff (n + 1)).mp h.1
-    have hm := balance_neg_one_mod_three (n + 1) h.1
-    have hc' : 3 * ones n + 1 = n + 1 := by
-      simpa [ones, h.2] using hc
-    refine ⟨?_, ?_, h.2⟩
-    · omega
-    · omega
+    exact ⟨by omega, h.1, h.2⟩
   · intro h
-    have hone : ones (n + 1) = ones n := by simp [ones, h.2.2]
-    have hc : 3 * ones (n + 1) + 1 = n + 1 := by rw [hone]; omega
-    exact ⟨(balance_eq_neg_one_iff (n + 1)).mpr hc, h.2.2⟩
+    exact ⟨h.2.1, h.2.2⟩
 
 #print axioms d_step
+#print axioms d_ge7
 #print axioms append_integral_iff
 #print axioms prefix_value
 #print axioms balance_as_minimal_word
+#print axioms balance_eq_zero_iff
 #print axioms balance_eq_neg_one_iff
+#print axioms haltPredicate_iff_Aiter
 #print axioms haltPredicate_iff
 
 end BB6.Agent14AntihydraMinimalWord
