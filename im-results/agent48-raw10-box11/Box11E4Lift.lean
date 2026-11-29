@@ -1,4 +1,5 @@
 import LiftE4
+import Box11E4Cut
 import E4B13Cover
 import E4B15Cover
 import E4B16Cover
@@ -25,7 +26,8 @@ def baseBoxCheck (p : PartialMachine) : Bool :=
 def e4BranchCheck (p : PartialMachine) : Bool :=
   decide (
     p (4,false) = some (decode 4) ∧
-    (p (1,true) = some (decode 13) ∨
+    (p (1,true) = some (decode 0) ∨
+     p (1,true) = some (decode 13) ∨
      p (1,true) = some (decode 15) ∨
      p (1,true) = some (decode 16) ∨
      p (1,true) = some (decode 17)) ∧
@@ -85,7 +87,13 @@ theorem externalCheckE4_sound (p : PartialMachine)
     have hfirst : m (0,false) = some ⟨true,true,1⟩ := by
       have h := hi (0,false) (decode 8) (by decide +kernel)
       simpa [BB6.Agent48Box11.initial, fromCodes, index, decode] using h
-    rcases hbP with h13 | h15 | h16 | h17
+    rcases hbP with h0 | h13 | h15 | h16 | h17
+    · have hq : m (1,true) = decode 0 := hpm (1,true) (decode 0) h0
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48Box11E4Cut.source_b1halt m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
     · have hq : m (1,true) = decode 13 := hpm (1,true) (decode 13) h13
       have hw : WeightedBound 4261 m := by
         intro k d hk hd
@@ -139,7 +147,7 @@ def residualE4At4261 : List (Array Nat) :=
 #eval (residualE4At4261.length, (residualE4At4261.map BB6.Agent48Box11Lift.mass).sum)
 #eval List.map (fun b =>
   let xs := residualE4At4261.filter (fun cs => cs[3]! == b)
-  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [1,2,3,4,8,10,12,14,18,19,20,21,22,23,24]
+  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [0,1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24]
 
 #print axioms externalCheckE4_sound
 #print axioms source_branch_sound_e4
