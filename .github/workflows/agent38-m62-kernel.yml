@@ -637,6 +637,12 @@ jobs:
           path: /tmp/raw44-b1rc-proof
           run-id: 46243023419
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw44-b1rc-proof
+          path: /tmp/raw44-b1rc-parent-proof
+          run-id: 46249121059
+          github-token: ${{ github.token }}
       - name: Compile Raw44 top-level join
         run: bash im-results/agent16-raw44/assemble_raw44_top_join.sh
       - uses: actions/upload-artifact@v4
