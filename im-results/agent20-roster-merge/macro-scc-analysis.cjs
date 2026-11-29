@@ -210,4 +210,4 @@ if (process.argv.includes("--write-index")) {
     JSON.stringify(indexPayload, null, 2) + "\n",
   );
 }
-if (!summary.minimumSeedSetCertified || nodeIndex.length !== 865 || sourceSccs.length !== 684) process.exitCode = 1;
+if (!summary.minimumSeedSetVerifiedByScript || nodeIndex.length !== 865 || sourceSccs.length !== 684) process.exitCode = 1;
