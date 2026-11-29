@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, rootCut]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rootCut]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -652,4 +652,45 @@ jobs:
             /tmp/lb-ledger/generate.log
             /tmp/lb-ledger/check.log
           if-no-files-found: warn
+          retention-days: 90
+
+  lb-assemble:
+    if: inputs.mode == 'lbAssemble'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-zero-lb-census
+          run-id: '46239503671'
+          github-token: ${{ github.token }}
+          path: /tmp/lb-assemble-census
+      - name: Join original 0LB prefix and residual receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.branch_runs }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent8-raw54/next/compose_lb.py /tmp/zerolb-joined "$RUNS" /tmp/lb-assemble-census/tree.json 2>&1 | tee /tmp/zerolb-join.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/zerolb-join.log BB6.Agent8Raw54.LBChoiceRootClosed.cover
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-zerolb-choice-closed
+          path: |
+            /tmp/zerolb-joined/compiled
+            /tmp/zerolb-joined/accepted-inputs.json
+            /tmp/zerolb-joined-generated
+            /tmp/zerolb-join.log
+          if-no-files-found: ignore
           retention-days: 90
