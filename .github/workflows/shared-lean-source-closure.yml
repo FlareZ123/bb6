@@ -1937,6 +1937,9 @@ jobs:
               if [[ "$PROOF_ROOT" == "im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean" ]]; then
                 precompiled+=(--precompiled-manifest /tmp/d112-combined/manifest.json --precompiled-dir /tmp/d112-combined/compiled)
                 provenance+=(--provenance-input /tmp/d112-combined/manifest.json)
+                # Raw36Kid00's accepted .olean is precompiled above; its source
+                # is in the downloaded shard artifact and must also be indexed.
+                overrides+=(--source-root /tmp/d112-kid00)
                 overrides+=(--source-root /tmp/d112-d102)
                 overrides+=(--source-root /tmp/d112-d114)
                 overrides+=(--source-root /tmp/d112-b101)
