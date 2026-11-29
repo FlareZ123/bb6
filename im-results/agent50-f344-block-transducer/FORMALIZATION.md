@@ -13,7 +13,7 @@ The original repository-source closure and standard-axiom audit passed for [fini
 
 ## Concrete finite paths
 
-gen_finite_calls.py emits four Lean proof DAGs based on the independently reconstructed seeds and finite regular segment accelerator. gen_phase_prefixes.py emits four symbolic frontier-to-exception proofs, conditional on the associated successful GPaths. All four frontier-prefix proofs and the full phase 0, 1 and 3 GPath certificates passed local Lean 4.36.0-rc2 with only propext and Quot.sound, using exact extracted semantics and literal table; the original dependency closure is being checked separately. Phase 2 was killed by the 4 GiB local memory limit while the pump generator ran concurrently and is being retried alone.
+gen_finite_calls.py emits four Lean proof DAGs based on the independently reconstructed seeds and finite regular segment accelerator. gen_phase_prefixes.py emits four symbolic frontier-to-exception proofs, conditional on the associated successful GPaths. All four frontier-prefix proofs and all four full GPath certificates passed local Lean 4.36.0-rc2 with only propext and Quot.sound, using exact extracted semantics and literal table; the original dependency closure is being checked separately. Phase 2 was killed by the 4 GiB local memory limit while the pump generator ran concurrently, then passed in isolation in 230.77s (peak 3577656 KiB).
 
 Generated full paths, excluding the final exceptional call:
 
