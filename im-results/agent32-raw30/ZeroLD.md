@@ -2,11 +2,13 @@
 
 The target is the entire literal cylinder `1RB---1RC0LD0RD0LB1LB---------------` (C1=0LB, B1=0LD). This is a child of the retained Raw30 family, not a roster removal. The next unassigned query is D1 at step 7, with four introduced states.
 
+**Complete local Cover:** all 452 generated modules (19 DFA and 433 tree modules) and the root wrapper compiled successfully with Lean 4.36.0-rc2. The theorem `BB6.Agent32Raw30ZeroLD.cover` proves `WeightedBound 1000 m` for every `m` compatible with the literal cylinder, with exactly `[propext, Classical.choice, Quot.sound]`. This is a complete cylinder proof, not a global roster decrement.
+
 ## New checked infrastructure
 
 `FastCut.lean` (in the archived source) proves `BB6.Agent32FastCut.checkCodes_sound`: a successful flat-table check yields both the original canonical cut check and the closed-cut predicate. The proof uses exact table refinement and original canonical semantics. `cover_of_checked` removes the residual alternative via the empty residual theorem and proves WeightedBound for every compatible literal completion. `queryFast_sound` eliminates the expensive delay enumeration when n+6 ≤ B: all admitted initial delay lengths belong to List.range 6. All these proofs were compiled locally with Lean 4.36.0-rc2 and the original dependency closure from artifact 15220979453. The final printed axioms for checkCodes_sound and cover_of_checked are exactly [propext, Classical.choice, Quot.sound]. No native_decide or sorryAx.
 
-The literal subbranch's support, initial move and no-assigned-halt proofs are also checked. The final aggregation wrapper is included, pending the full build. The 19 certificate modules covering all 434 DFA leaves compiled without errors; the 433 tree modules are being checked. No complete child Cover is asserted at this checkpoint.
+The literal subbranch's support, initial move and no-assigned-halt proofs are also checked. The final aggregation wrapper and all 19 certificate modules and 433 tree modules compiled without errors.
 
 ## Exact discovery and reproducibility
 
@@ -37,4 +39,4 @@ Expected discovery SHA256:
 - zeroLD.ngram: af6a0561d90fcded12965b4053be0944e170beadac45eee3e22ea02b137b80f6
 - zeroLD.run: 9fbd5f3803e765c6f60e37af3f3f7ea531b11937db9b2d83e93bf98bd47d3448
 
-Sharding ensures that parent split proofs combine child proofs by exact canonical moves rather than replaying descendants in the kernel. Remaining work is to finish the 452-module build and root aggregation, then integrate this child into a complete 0LB proof. The preceding 2,028-residual parent refinement and Canonical38 remain unchanged.
+Sharding ensures that parent split proofs combine child proofs by exact canonical moves rather than replaying descendants in the kernel. The checked [Raw30ZeroLBRefine.lean](Raw30ZeroLBRefine.lean) imports the complete child Cover, checks the ten immediate side cycles and proves a conditional 0LB refinement at every B ≥ 1000. Exactly nine canonical child cylinders remain (B1=0LA, 1LA, 1LC, 1LD, 1RD, 0LE, 0RE, 1LE, 1RE); their checked literal mass is 3,173,828,125 of 6,103,515,625. Compile it after the root wrapper with `LEAN_PATH=.:proof:deps lean -o Raw30ZeroLBRefine.olean Raw30ZeroLBRefine.lean`. The exported refinement theorem has the standard axiom profile. The preceding 2,028-residual parent refinement and Canonical38 remain unchanged.
