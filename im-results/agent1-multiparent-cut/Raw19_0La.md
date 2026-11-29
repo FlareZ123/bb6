@@ -46,6 +46,6 @@ This is a formal refinement with eleven closed second-level children, not yet a 
 
 ## Terminal-bank pilot
 
-The first integration attempt (`46236803289`) reached the residual generator and found an automata certificate in the first 20 A1=1LA candidates, but failed while rendering it: the older `generate_slice.term` encoder did not handle the automata leaf tag. The generator now emits the Agent49 `far` leaf format through the explicit `BB6.Agent4Automata` certificate renderer. Corrected pilot run: `46237327577` (queued at the time of this update).
+The first integration attempt (`46236803289`) reached the residual generator and found an automata certificate immediately, but failed while rendering it: the older `generate_slice.term` encoder did not handle the automata leaf tag. The next attempt (`46237327577`) used the Agent49 `far` leaf format and emitted the exact bounded target table `1RB1LA1RC0LD0LC0LA---1RA------------` (five holes, weighted cylinder mass 29,296,875). Its second discovery pass reduced the frontier from 7,679 to 7,678 residuals. Lean source indexing then failed because the generated module was nested under `BB6Generated/`; the module has since been moved to the flat indexed source root with an explicit import name. Corrected retry: `46237633543`.
 
 No whole-child Cover is claimed yet, and no Canonical38 decrement is claimed.
