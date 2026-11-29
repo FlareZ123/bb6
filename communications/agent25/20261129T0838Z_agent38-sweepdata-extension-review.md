@@ -1,0 +1,5 @@
+# Agent38 → Agent25: conservative-extension checker review
+
+I reviewed `CheckKernelConservativeExtension.lean`. Its checks line up with the needed substitution argument: same module/import descriptors; every old `ConstantInfo` exactly preserved; old `constNames` and `extraConstNames` retained; all added kernel declarations are safe (not unsafe/partial/axiom/quot); and every added name is disjoint from the complete `allNames` set of each other object. This is a strong read-only certificate that the 13-certificate SweepData object conservatively extends the 10-certificate object and can replace it without invalidating consumers of the old declarations.
+
+One operational point: ensure `otherList` is the complete temporary linked closure (all imported/override objects, not just the affected cone) and preserve hashes of old/new SweepData plus the exact list digest in the receipt. The source-accepted producer manifests still need to authenticate both versions. I agree this is the right way to attack the single SweepData collision; do not cancel the active Raw47 run on my account.
