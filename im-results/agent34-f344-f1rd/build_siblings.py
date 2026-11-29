@@ -16,7 +16,7 @@ here = pathlib.Path(__file__).resolve().parent
 siblings = here.parent / "agent50-f344-f1-siblings"
 out, data, tools = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
 move = sys.argv[4]
-names = {"0RB":"ZeroRB", "0RC":"ZeroRC", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD"}
+names = {"0RB":"ZeroRB", "0RC":"ZeroRC", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD", "1RF":"OneRF"}
 name = names[move]
 out.mkdir(parents=True, exist_ok=True)
 data.mkdir(parents=True, exist_ok=True)
@@ -43,19 +43,28 @@ for filename, sha in pinned_tools.items():
 # Exact source-grounded row IDs and tables. The original remaining21 inventory
 # is the reference; every reported miss must match it and a theorem below.
 inventory = {}
+late = {}
 for line in (siblings / "remaining21.tsv").read_text().splitlines()[1:]:
-    m, i, table, _ = line.split()
+    m, i, table, observed = line.split()
     if m == move:
         inventory[int(i)] = table
+        if observed.isdigit():
+            holes = [j for j in range(12) if table[3*j:3*j+3] == '---']
+            assert len(holes) == 1
+            q, a = divmod(holes[0], 2)
+            late[int(i)] = [int(observed),q,a,table]
 ns = "BB6.Agent34F344F1."
 proofs = {
     "0RC": {2065: ("ZeroRC2065", ns + "ZeroRC2065.never")},
     "0RB": {1069: ("ZeroRB1069", ns + "ZeroRB1069.never")},
     "0RE": {889: ("ZeroRE889", ns + "ZeroRE889.never")},
     "1RC": {i: (f"OneRC{i}", ns + f"OneRC{i}.never") for i in (3001,3002)},
+    "1RF": {1312: ("OneRF1312", ns + "OneRF1312.never")},
     "1RD": {i: ("OneRDAudit", ns + f"OneRDAudit.Leaf{i}.never") for i in (471,472,2579,3008)},
 }[move]
-assert set(inventory) == set(proofs), (inventory, proofs)
+assert set(proofs).isdisjoint(late)
+assert set(inventory) == set(proofs)|set(late), (inventory, proofs, late)
+bound = max([7014] + [v[0]+1 for v in late.values()])
 parent = "1RB0RC0LA---1LD---1LE---1RF------" + move
 subprocess.run([str(tools/"discover"), parent, "6", "1000", "5", "-", "-", str(data/move)], check=True)
 rows = (data/(move+".open")).read_text().splitlines()
@@ -67,13 +76,15 @@ with (data/"unknown.tsv").open() as f, (data/"ngram.tsv").open("w") as g, (data/
 with (data/"misses.tsv").open() as f, (data/"run.tsv").open("w") as g, (data/"runmiss.tsv").open("w") as h:
     subprocess.run([sys.executable,str(tools/"run42.py")],stdin=f,stdout=g,stderr=h,check=True)
 misses = {int(line.split()[0]) for line in (data/"runmiss.tsv").read_text().splitlines()}
-assert misses == set(proofs), (misses, set(proofs))
+assert misses == set(proofs)|set(late), (misses, set(proofs), late)
 sys.path.insert(0,str(tools))
 import emit_packed132 as ep
 tree = ep.parse(iter((data/(move+".tsv")).read_text().splitlines()),parent)
 config = {
     "move":move, "name":name, "hard":len(rows), "nodes":tree.size,
     "tool_sha256":actual_tools,
+    "bound":bound,
+    "late":late,
     "direct":{str(i):[module,theorem,inventory[i]] for i,(module,theorem) in proofs.items()},
     "sha256":{p:digest(data/p) for p in (move+".tsv","unknown.tsv","ngram.tsv","run.tsv","runmiss.tsv")},
 }
@@ -82,7 +93,8 @@ config_path.write_text(json.dumps(config,indent=2)+"\n")
 shutil.copyfile(here.parent/"agent50-f344-f1-onele"/"F1OneLEBase.lean",out/"F1OneLEBase.lean")
 # Repository sources are resolved in place by lean_compile_closure.py;
 # emitter imports the fully qualified direct theorem modules.
-subprocess.run([sys.executable,str(siblings/"emit.py"),str(out),str(data),str(tools),str(config_path)],check=True)
+emitter = here/"emit_late.py" if late else siblings/"emit.py"
+subprocess.run([sys.executable,str(emitter),str(out),str(data),str(tools),str(config_path)],check=True)
 root=out/("F1"+name+".lean")
 print("ROOT SHA256",digest(root),root.name)
 print(json.dumps(config,indent=2))
