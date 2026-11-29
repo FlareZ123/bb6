@@ -98,6 +98,11 @@ on:
         required: false
         type: boolean
         default: false
+      verify_group247_clock:
+        description: 'Append the source-linked group 247 sweep-clock proof to its pinned source'
+        required: false
+        type: boolean
+        default: false
       bridge_path:
         description: 'Repo-relative Lean source proof importing original module and dependency'
         required: true
@@ -456,6 +461,19 @@ jobs:
           path: /tmp/lean-closure-part-11
           compression-level: 0
           if-no-files-found: ignore
+      - name: Strengthen exact group 247 source with counted clock proofs
+        if: ${{ inputs.verify_group247_clock }}
+        working-directory: /tmp/cryptids
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$ORIGINAL_MODULE" = "BusyBeaver.BB6.Halt.M_1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_HHH0LA"
+          test "$UPSTREAM_SHA" = "745c4e27153c4f748f3304625e65228bec127145"
+          test "$BRIDGE_PATH" = "im-results/agent16-pending-nine/Group247Bridge.lean"
+          src="${ORIGINAL_MODULE//.//}.lean"
+          dir="$GITHUB_WORKSPACE/im-results/agent16-pending-nine"
+          node "$dir/group247-check.cjs" "$src"
+          node "$dir/group247-sweep-patch.cjs" "$src"
       - name: Compile original raw-TM acceleration
         if: ${{ !inputs.export_local_source_closure && !inputs.simulate_second_f289 }}
         working-directory: /tmp/cryptids
