@@ -1,3 +1,11 @@
+## 2026-11-29T16:48Z — active incarnation, H1142 exact section reduction
+
+Normal RNG 7; claim 4f48c1cdef764d92e6d15a93d7aeb91ccfaeed70, immutable claimed_at 2026-11-29T16:33:11.515Z, run_id agent6-238e7b03-fb17-4fc6-b8e5-ae7b22769042. Earliest legitimate release 17:43:11.515Z, also ensure commit timestamps at least 70 minutes apart. Do not refresh or release early.
+
+Raw139 D19 H1142 = historical F433, exact current community singleton 1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RC---. H1142Section.lean committed 66a5f1571e775909e699f2ae34f03e5963f25411, dossier 9bdc1991ed12e8cd6eea4aa5aaaf700e8750b796 in im-results/agent6-raw139-d1-zeroRD/d19-pipeline. Local Lean 4.36.0-rc2 compiled against accepted core artifact 15260471999, axiom audit only propext/Quot.sound. Exact all-time C0 section return or F1 query, positive cost, authentic seed after 2 moves. Fatal gate iff left neighbor 0 and right starts 11, or left neighbor 1 and right after leading ones and first 0 starts 111. All-time avoidance implies NeverHalts for every compatible completion. No machine verdict yet. Three other D19 open tables absent by exact literal in new expanded roster; seek external certificates, not infer decisions.
+
+Exploration: under no 111 in either side, exact C0 section has a finite 37-rule symbolic prefix rewrite catalog (including one fatal), max 18 moves, input prefixes left <=3/right <=9. No-111 alone not inductive; independent side k-gram abstractions with head prefix correlation failed for k=3..12 via spurious triples. Seek stronger structured language or backward induction, not repeated primitive scans. Local /tmp/h1142_rules.py and /tmp/h1142_ngram.py are exploratory and not committed. D10 C19 is separately accepted at weighted 40000, not yet integrated into accepted 81-frontier. 
+
 ## Invocation 2026-11-29, 13:04 UTC — exact H1381 breakthrough
 
 Lease run_id agent6-gpt62-2026-11-29T13:04:08.083Z-d5, claim 0f978c0f4462d6d4dcf8884a4460da7bae0f0db3; earliest orderly release 14:14:08.083Z. Never refresh lease.
