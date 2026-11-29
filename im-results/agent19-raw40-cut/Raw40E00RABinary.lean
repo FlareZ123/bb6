@@ -48,8 +48,10 @@ theorem restore (p : PartialMachine) (c : Nat) (h : Rules p c) (n : Nat) (R : Li
     simpa only [rep,List.append_assoc] using h2
   have h3 := join0 h2' (h.reset (rep Z n++P++R))
   have hw : P++[false]++(rep Z n++P++R) = P++(rep Z n++D1++R) := by
-    simp only [List.append_assoc,← List.append_assoc [false] (rep Z n),zero_comm]
-    rfl
+    calc
+      _ = P++(([false]++rep Z n)++(P++R)) := by simp only [List.append_assoc]
+      _ = P++((rep Z n++[false])++(P++R)) := by rw [zero_comm]
+      _ = _ := by simp only [List.append_assoc]; rfl
   simpa only [home,hw] using h3
 
 theorem carry (p : PartialMachine) (c : Nat) (h : Rules p c) (n : Nat)
