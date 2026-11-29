@@ -474,6 +474,7 @@ jobs:
           dir="$GITHUB_WORKSPACE/im-results/agent16-pending-nine"
           node "$dir/group247-check.cjs" "$src"
           node "$dir/group247-sweep-patch.cjs" "$src"
+          node "$dir/group247-primitive-patch.cjs" "$src"
       - name: Compile original raw-TM acceleration
         if: ${{ !inputs.export_local_source_closure && !inputs.simulate_second_f289 }}
         working-directory: /tmp/cryptids
