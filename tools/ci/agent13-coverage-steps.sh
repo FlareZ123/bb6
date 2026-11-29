@@ -1972,5 +1972,14 @@ python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/mani
 python im-results/agent4-raw109/audit_axioms.py /tmp/raw10-box27-partial6452.log BB6.Agent49.Box27ResidualB1D1.source_bound BB6.Agent49.Box27ResidualB1E0.source_bound BB6.Agent49.Box27ResidualD1F0.source_bound BB6.Agent49.Box27ResidualE0F0.source_bound BB6.Agent49.Box27Partial5648.exact_weighted BB6.Agent49.Box27Partial6452.newOutsideOld BB6.Agent49.Box27Partial6452.newPairwise BB6.Agent49.Box27Partial6452.newCount BB6.Agent49.Box27Partial6452.totalMass BB6.Agent49.Box27Partial6452.bound255 BB6.Agent49.Box27Partial6452.exact_weighted
 cp /tmp/raw10-box27-partial6452.log "$W/lean.log"
 ;;
+check-d18v12-sparse-binary-counter)
+ shift
+ set -euo pipefail
+ W=/tmp/raw10-box33-d18v12-sparse-counter
+ python im-results/agent13-coverage/unpack.py
+ python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --theorem BB6.Agent13.Box33D18V12SparseBinaryCounter.compatible_never_A --artifact-name raw10-box33-d18v12-sparse-counter --provenance-input im-results/agent13-raw10-box33/Box33D18V12SparseBinaryCounter.lean im-results/agent13-raw10-box33/Box33D18V12SparseBinaryCounter.lean 2>&1 | tee /tmp/raw10-box33-d18v12-sparse-counter.log
+ python im-results/agent4-raw109/audit_axioms.py /tmp/raw10-box33-d18v12-sparse-counter.log BB6.Agent13.Box33D18V12SparseBinaryCounter.compatible_never_A BB6.Agent13.Box33D18V12SparseBinaryCounter.compatible_never_B
+ cp /tmp/raw10-box33-d18v12-sparse-counter.log "$W/lean.log"
+ ;;
 *) echo "Unknown Agent13 coverage step: ${1:-}" >&2; exit 2 ;;
 esac
