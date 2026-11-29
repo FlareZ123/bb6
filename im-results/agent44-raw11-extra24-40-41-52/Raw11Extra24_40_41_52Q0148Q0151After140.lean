@@ -108,7 +108,8 @@ theorem closed_codes_nodup : (closed.map tableCode).Nodup := by
 
 /-- 134 residual Covers plus the two separately named q-parent Covers. -/
 theorem total_open_parent_obligations : remaining.length + 2 = 136 := by
-  have h := remaining_census
+  have hlen : remaining.length = 134 :=
+    congrArg (fun pair : Nat × Nat => pair.2) remaining_census
   omega
 
 theorem raw11_cover_from_134 (B : Nat) (hB : 59642 ≤ B)
