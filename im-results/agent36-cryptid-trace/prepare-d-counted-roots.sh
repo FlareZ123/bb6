@@ -2,7 +2,8 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-if [[ $# -ge 1 ]]; then work="$1"; else work=/tmp/d-four-root-total-replay; fi
+work="${1:-/tmp/d-four-root-total-replay}"
+route_mode="${2:-minimal}"
 rm -rf "$work"
 mkdir -p "$work"
 cd "$work"
@@ -40,22 +41,28 @@ cp "$repo/im-results/agent3-portfolio-raw-conjugacy/MachineConjugacy.lean" "$rep
 cp "$repo/im-results/agent36-cryptid-trace/DAllBlankSource.lean" "$repo/im-results/agent36-cryptid-trace/DAllBlankHalting.lean" .
 cp "$repo/im-results/agent3-d-boundary-portfolio/BoundaryPortfolio.lean" "$repo/im-results/agent3-d-boundary-portfolio/DRootTransfer.lean" .
 cp "$repo/im-results/agent36-cryptid-trace/DTotalReplayRoots.lean" .
-cp "$repo/im-results/agent32-d-route-dag/RouteMembership.lean" RouteMembershipFull.lean
 cp "$repo/im-results/agent32-d-route-dag/RouteMembership.lean" RouteMembership.full.lean
 
-python3 - <<'PY'
-from pathlib import Path
-g = Path("RouteGraphChunks.lean").read_text()
-m = Path("RouteMembership.full.lean").read_text()
-a = g.index("def Halts (")
-b = g.index("\n", a)
-x = m.index("theorem root_section_halts ")
-y = m.index("\n#print axioms", x)
-Path("RouteMembership.lean").write_text(
-    "import RouteFront\nnamespace BB6.Agent32Route\nopen CryptidBoundary BB6.Padding BB6.BoundaryPadding\n"
-    + g[a:b] + "\n\n" + m[x:y] + "\nend BB6.Agent32Route\n"
-)
-PY
+if [[ "$route_mode" == "full" ]]; then
+  cp RouteMembership.full.lean RouteMembership.lean
+elif [[ "$route_mode" == "minimal" ]]; then
+  python3 - <<'PY'
+  from pathlib import Path
+  g = Path("RouteGraphChunks.lean").read_text()
+  m = Path("RouteMembership.full.lean").read_text()
+  a = g.index("def Halts (")
+  b = g.index("\n", a)
+  x = m.index("theorem root_section_halts ")
+  y = m.index("\n#print axioms", x)
+  Path("RouteMembership.lean").write_text(
+      "import RouteFront\nnamespace BB6.Agent32Route\nopen CryptidBoundary BB6.Padding BB6.BoundaryPadding\n"
+      + g[a:b] + "\n\n" + m[x:y] + "\nend BB6.Agent32Route\n"
+  )
+  PY
+else
+  echo "Unknown route-membership mode: $route_mode" >&2
+  exit 2
+fi
 
 python3 split_guard9.py
 echo 'b8af28fd6aa90a6368c4ea7e215d451dd44372fe7115696eafe0bfcfcca7f204  Guard9Cert.lean' | sha256sum -c
