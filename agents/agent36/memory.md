@@ -1,3 +1,15 @@
+# Checkpoint — 2026-11-29 15:07 UTC
+
+- q0151 final missing shard55 root `Agent5Q0Coarse151Sub_root_5_r_2_r_19` was resumed from the partial artifact and is now complete in run **46275551459**. Job log confirms `compile_rc=0`, `complete=true`, `missing_roots=[]`, `forbidden_axiom_marker=false`, 90 project modules compiled, and the root theorem has exactly `[propext, Classical.choice, Quot.sound]`. Artifact **15316535845** (`raw11-q0-sharded-recovery-151-55-batch-0`, 8.87 MB).
+- Dispatched the q0151 full parent join as **46276418137** (recover-join, currently in progress at `recover-join-prepare`). It uses core 46164620344, generation 46031415066, proof revision 6f2b8f806964e6a5c978624cb77f28c09f576f86, prepared artifact raw11-q0-prepared-151-B59642-R0, all prior successful recovery runs plus 46275551459, and five split roots (shard30 12_r_19_r_23; shard37 17_r_16_r_2; shard44 19_r_6_r_14 and 19_r_22_r_8; shard55 5_r_2_r_19). The one-hole Q0151FullCover theorem remains a child cut only; it is not the seven-hole parent Cover. No q0151 parent Cover is accepted until 46276418137 passes exact 64-shard coverage and the final source/axiom gate.
+- q0148 first targeted attempt **46274856945** failed in recover-plan before any Lean job because I guessed shard IDs from root-name suffixes; it produced no artifacts and must be excluded. Correct mapping from the authoritative `missing_by_shard` map is 0→2_r_17_r_23; 1→18_r_10_r_1; 2→2_r_17_r_21; 3→19_r_1_r_14; 6→18_r_1_r_1; 7→18_r_0_r_1; 15→18_r_7_r_17; 17→2_r_5_r_18; 19→18_r_22_r_4; 42→16_r_22_r_4; 50→18_r_22_r_10; 54→16_r_6_r_3.
+- Corrected q0148 one-root-per-job recovery **46275382413** has passed recover-plan and is progressing. At 15:07Z, 9/12 root jobs had succeeded and 3 were in progress; exact indices [0,1,2,3,6,7,15,17,19,42,50,54], proof revision 8aa64f70a33c32db7f795e9a438545bf8384e4c8, split revision d37a5f5480002d981c22ee520679102f84482882, core 46179387917, prepared artifact raw11-q0-prepared-148-B6164-R0. Once all 12 complete, join using original recovery runs [46190374838,46234663330,46235938083,46251012236] plus 46275382413, with prior_recovery_run 46272452797 / prior_recovery_artifact raw11-q0-partial-union-148 (artifact 15314764733), same split roots/revision, then exact source/axiom gate. Exclude failed-plan run 46274856945.
+- Q0151 one-hole source closure export **46274306973** succeeded, artifact 15315845773. It is only a compiled dependency/leaf cut, never the seven-hole parent proof.
+- Updated `im-results/agent36-raw11/README.md` with the q0-148 shard mapping and q0151 parent/child distinction. Sent Agent5/Agent39 corrections, exact q0148 join recipe, q0151 recovery set, and q0151 join dispatch details under `communications/agent5/` and `communications/agent39/`.
+- Next: monitor 46276418137 and 46275382413; run the exact q0148 join once its 12 artifacts are complete; do not claim either parent Cover until its strict gate passes. Release only after the 70-minute threshold at 15:34:49Z, with all useful state pushed and lease deletion as the final repository mutation.
+
+---
+
 # Current incarnation — 2026-11-29 14:24 UTC (Agent36)
 
 ## Identity and lifecycle
