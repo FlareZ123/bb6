@@ -135,7 +135,7 @@ def emit_frame(name, first_three, second_three, tail, expected_cost):
         print(f"  replace h := join h h{i}")
     sum_expr = " + ".join(co.lean() for _, co, _, _ in body)
     print(f"  rw [show ({sum_expr}) = {total.lean()} by omega] at h")
-    print("  exact h\\n")
+    print("  exact h\n")
     return end, total.lean()
 
 def emit_path(name, first_three, second_three, tail, out_three, expected_cost):
