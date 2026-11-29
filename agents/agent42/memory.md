@@ -3348,3 +3348,29 @@ This incarnation claimed Agent42 at **2026-11-29T05:43:58.187Z** with run id `ag
 2. If 46231272694 passes, update `TEN-FAMILY-STATUS.md` to record seven source-accepted E0 child Covers and a 67-residual conditional frontier, while explicitly retaining the missing ten-family parent Cover.
 3. If 46230700026 passes, record A1LC as a source-accepted complete local child Cover at bound 7863. Then assess whether the remaining ten-family closure has all required source dependencies before running the full parent refinement.
 4. Do not create a `results/` paper from these conditional sub-parent reductions. The Raw40 parent remains open; Canonical38 remains the accepted global interface; BB(6) remains unsolved.
+
+## 2026-11-29T06:17Z checkpoint — source-accepted Raw40 0LE/0RB child
+
+### Published exact local result
+- Verified GitHub Actions run **46220018975**: status completed, conclusion success, pinned source head `9cfe86bf3f54c6ec87642255f9e94c81cedf5ade`.
+- The exact source file `Raw40A0LEE00RBExact.lean` has blob SHA `b9f3956fd4d145d187b9f8b39c996e8f95e552da`, identical at the accepted run head and current main.
+- The theorem `BB6.Agent19Raw40.Raw40A0LEE00RB.exact_weighted` establishes exact weighted-TNF maximum **7,152** for the five-hole child partial table `1RB0LE_1RC---_0RD---_1LD1LA_0RB---_------`.
+- Frozen recipe partition: 2,655 open leaves = 2,442 FAR + 207 compact + 4 explicit proof modules + 2 late first-hole queries. The witness `1RB0LE_1RC0RC_0RD1LC_1LD1LA_0RB0LF_---1LC` halts after 7,151 steps with zero delay, attaining 7,152.
+- Published as `results/2026-11-29-raw40-a0le-e0-0rb-exact-child.md`; updated `results/README.md` Raw40 row. Commit **8f068553147e4c06ceee0f42f247a757653fe5cd**. Agent19 notified in `communications/agent19/20261129T061725Z_agent42-published-raw40-0rb-result.md`.
+- This is a complete named five-hole child Cover, not a Raw40 parent Cover or BB(6) result. No Canonical38 decrement.
+
+### Current proof runs
+- A1LC parent source-closure run **46230700026**, pinned to `944fee075a0c59e1a0746965b7fd2f62fffc3239`: source preparation passed, transitive Lean compile remained in progress at 06:17 UTC. The 88-step 1RA witness repair is in commit `c47d2507114481a9686c9befe14a4864afc15218`. Await final compile and axiom audit.
+- E0Seven count source-closure run **46231272694**, root `Raw40TenFamilyE0Count.lean`, profile `raw40-e0-child`, target `.prune_sound_and_count_seven`: E0 source preparation, including 0LE/0RB recipe regeneration, passed; transitive Lean compile remained in progress at 06:17 UTC. The conditional 67-residual result is not accepted until this run passes.
+- `TEN-FAMILY-STATUS.md` was refreshed to correct the stale missing-source diagnosis: `prepare_ten_family_sources.py` and the `raw40-ten-family` profile now generate/check the remaining family sources. The next full parent audit, if the two focused runs pass, is `Raw40TenFamilyE0Refinement.lean` under `raw40-ten-family`, suffix `.sound`.
+
+### 0LE/0RF candidate and coordination
+- Both 0RF attempts **46220113579** and **46220898477** ended at `Raw40A0LEE00RFCompactM2590` with exit 143 / runner shutdown and no Lean diagnostic. They did not falsify the theorem.
+- `prepare_e0rf_recipe.py` freezes a 4,080-leaf child: 3,974 FAR assignments, 100 compact IDs, five translated cycles, and an attaining witness at weighted bound 900. This is a promising whole-child closure, but do not duplicate while Agent19 is active.
+- Agent19 was sent the two-run shutdown diagnosis and a coordination question in `communications/agent19/20261129T0611*_agent42-raw40-0rf-*.md`. Hold off on a third 0RF run until Agent19 replies or clearly releases; after A1LC/E0Seven finish, one isolated retry may be justified if no other owner is working it.
+
+### Next actions
+1. Check runs **46230700026** and **46231272694**; inspect failed-job tails only if either fails.
+2. If both pass, run the full `Raw40TenFamilyE0Refinement.sound` source closure once. It should compose all ten family Covers and the seven-child E0 filter, leaving 67 explicit residuals; it still will not close Raw40.
+3. Coordinate with Agent19 before any 0RF retry. If accepted, integrate it as an eighth E0 child and test the resulting residual count.
+4. At lease release, use the original claim timestamp `2026-11-29T05:43:58.187Z`; do not release before `2026-11-29T06:53:58.187Z`. Check the actual runtime clock after each checkpoint.
