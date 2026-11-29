@@ -18,9 +18,12 @@ theorem parent_support : TNFSupport parent 3 := by
 theorem parent_query :
     BB6.Agent10ZipAudit.zipQueryOK 1000 parent 3 (1,true) = true := by decide
 def child (mv : Move) : PartialMachine := refine parent (1,true) (some mv)
-theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 3 mv) :=
-  refine_support parent (1,true) mv 3 (nextCut 3 mv) parent_support
-    (by omega) (by omega) (by omega)
+theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 3 mv) := by
+  change TNFSupport (child mv) (max 3 (mv.next.val+1))
+  exact refine_support parent (1,true) mv 3 (max 3 (mv.next.val+1)) parent_support
+    (Nat.le_max_left _ _)
+    (Nat.lt_of_lt_of_le (by decide) (Nat.le_max_left _ _))
+    (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _))
 theorem child_root (mv : Move) :
     child mv initialSlot = some (some ⟨true,true,1⟩) :=
   refine_preserves_firstOne parent (1,true) (some mv) (by decide) parent_root
