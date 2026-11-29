@@ -110,9 +110,10 @@ A stronger block-augmented route is now implemented in
 [Raw140RootPlusCombined.lean](Raw140RootPlusCombined.lean). The generator
 reports 153 closed one-/two-hole cylinders (47 and 106 respectively), leaving
 27 of its 180 inputs pending; this is a computation, not yet a source-accepted
-Cover. The proposed root integration has a kernel-computed 661-leaf residual
-count and composes it with the same subparent/source graft, with a formal
-fallback bound of 661. The first local compile exposed an ambiguous
+Cover. The proposed root integration contains a `by decide +kernel`
+proof of a 661-leaf residual count and composes it with the same
+subparent/source graft, with a formal fallback bound of 661; that count is
+not accepted until the root-plus source closure compiles and audits. The first local compile exposed an ambiguous
 `BlockFAR` import; the dispatcher now supplies an explicit override. The
 local block-augmented Lean closure passed in
 [run 46278161532](https://github.com/FlareZ123/bb6/actions/runs/46278161532).
