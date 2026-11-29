@@ -33,7 +33,7 @@ theorem dlToAR (a : Nat) (Y : List Sym) :
   have h1 := stepL base 3 0 true (S 0) (S 2) 3 [] (U 4 a ++ Y) (by rfl)
   have h2 := sweepR base 0 (S 4) (S 3) 3 a [S 2] Y (by rfl)
   simp only [List.nil_append,Bool.false_eq_true,ite_false,ite_true,Szero,left_zero] at h0 h1 h2
-  simpa only [show a*3+3+a*3=6*a+3 by omega] using join (join h0 h1) h2
+  simpa only [List.append_nil,show a*3+3+a*3=6*a+3 by omega] using join (join h0 h1) h2
 
 /-- Two 115 triplets become a 55 marker while growing the one-bank by six. -/
 theorem firstRound (a : Nat) (Y : List Sym) :
@@ -131,8 +131,11 @@ theorem feedback (M : Table) (ext : Extends M) (c : Nat)
     change t.1 + extra t.2 = q+3 at hq
     rw [hq] at h3
     simpa only [List.append_assoc,show a+k+6+1=a+k+7 by omega] using h3
-  change Reach base _ (boundary 4 false (U 6 (k+1) ++ [S 4]) (U 1 (a+5) ++ Y)) at h0
-  have h := Reach.trans (Reach.trans (Reach.trans h0 h1) h2) h3'
+  have h0' : Reach base
+      (boundary 3 false (U 6 (k+2) ++ [S 4]) (U 4 (a+1) ++ [S 2,S 3,S 1]))
+      (boundary 4 false (U 6 (k+1) ++ [S 4]) (U 1 (a+5) ++ Y)) := by
+    simpa only [Y,t,List.append_assoc] using h0
+  have h := Reach.trans (Reach.trans (Reach.trans h0' h1) h2) h3'
   simpa only [t,show a+k+7+8=a+k+15 by omega] using
     Reach.trans (Reach.ext ext h) ⟨_,h4⟩
 
