@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Source proof family (terminal uses minimal dependency slice)'
+        description: 'Source proof family (terminal and t0-eight-of-nine use minimal dependency slices)'
         required: false
         type: choice
         default: full
@@ -49,14 +49,18 @@ jobs:
             lean -o "$a/WellInverseCases.olean" "$a/WellInverseCases.lean"
             lean -o "$a/PreimageCandidates.olean" "$a/PreimageCandidates.lean"
             for m in TerminalExit GapOddJoin SweepInvariant RootTerminal ResetAncestry FatalExclusion SmallFatal GateNecessary ExactGate; do
-              lean -o "$f/$m.olean" "$f/$m.lean"
+              lean -o "$b/$m.olean" "$b/$m.lean"
             done
             for m in ValuationDrain FullReturn ReturnInverseArithmetic ResetInverseWitnesses FirstOutcome FirstInverseComplete ResetChain; do
               lean -o "$b/$m.olean" "$b/$m.lean"
             done
-            lean -o "$b/T0PhaseRootLeaf.olean" "$b/T0PhaseRootLeaf.lean"
-            lean -o "$b/T0EightOfNineRootExclusion.olean" "$b/T0EightOfNineRootExclusion.lean"
-            echo "Finished eight-of-nine t=0 authentic-root exclusion and axiom audit."
+            lean -o "$b/T0PhaseRootLeaf.olean" "$b/T0PhaseRootLeaf.lean" 2>&1 | tee /tmp/t0-phase-root-leaf.log
+            lean -o "$b/T0EightOfNineRootExclusion.olean" "$b/T0EightOfNineRootExclusion.lean" 2>&1 | tee /tmp/t0-eight-of-nine.log
+            if grep -Eq 'sorryAx|native_decide' /tmp/t0-phase-root-leaf.log /tmp/t0-eight-of-nine.log; then
+              echo "::error::forbidden axiom or native_decide in t=0 root exclusion"
+              exit 1
+            fi
+            echo "Finished eight-of-nine t=0 authentic-root exclusion; no sorryAx or native_decide."
             exit 0
           fi
           for m in SourceMacro CascadeOdd ReverseResidue GapCore Mass; do
