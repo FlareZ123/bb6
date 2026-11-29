@@ -84,6 +84,7 @@ on:
           - enumerate62-chunk-probe-native
           - enumerate62-q0-verdicts
           - h272-endpoint-bound
+          - h336-endpoint-bound
       offset:
         description: 'Source q0 chunk start (probe) or q0-auto-root active index'
         required: false
@@ -114,7 +115,7 @@ permissions:
   actions: read
 jobs:
   verify-original:
-    if: inputs.target != 'h272-endpoint-bound'
+    if: inputs.target != 'h272-endpoint-bound' && inputs.target != 'h336-endpoint-bound'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1301,5 +1302,50 @@ jobs:
             upstream/bb6-holdout/rocq/bb6-fast/endpoint-build.log
             upstream/bb6-holdout/rocq/bb6-fast/base/theories/EndpointBound.v
             upstream/bb6-holdout/rocq/bb6-fast/base/theories/EndpointBound.vo
+          if-no-files-found: warn
+          retention-days: 30
+
+  verify-h336-endpoint:
+    if: inputs.target == 'h336-endpoint-bound'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container:
+      image: coqorg/coq:8.20.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yeyito777/bbchallenge-discoveries
+          ref: 8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b
+          path: upstream
+          persist-credentials: false
+      - name: Compile only the bounded-chain adapter and its dependencies
+        shell: bash
+        working-directory: upstream/bb6-holdout-2/kernel
+        run: |
+          set -euo pipefail
+          coqc --version | tee h336-endpoint-build.log
+          grep -F '8.20.1' h336-endpoint-build.log
+          cp "$GITHUB_WORKSPACE/research/im-results/agent32-h336-bounded-intake/Bounded273.v" .
+          (
+            cd busycoq
+            coq_makefile -Q . BusyCoq -native-compiler no -o Makefile.coq *.v
+            make -j2 -f Makefile.coq Individual62.vo
+          ) 2>&1 | tee -a h336-endpoint-build.log
+          for src in Rules273.v Kernel273.v Bounded273.v; do
+            coqc -Q . H -Q busycoq BusyCoq -native-compiler no "$src" 2>&1 | tee -a h336-endpoint-build.log
+          done
+          test -s Bounded273.vo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h336-bounded-chain-source
+          path: |
+            upstream/bb6-holdout-2/kernel/h336-endpoint-build.log
+            upstream/bb6-holdout-2/kernel/Bounded273.v
+            upstream/bb6-holdout-2/kernel/Bounded273.vo
           if-no-files-found: warn
           retention-days: 30
