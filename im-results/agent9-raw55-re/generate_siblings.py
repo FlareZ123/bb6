@@ -23,9 +23,11 @@ from emit_ngram import emit as emit_ngram
 from emit_long_last import emit_long_last
 
 B = SPEC["bound"]
-# The Z family fixes both E1 and C1, unlike the six-hole E1 siblings.
+# Five-hole subparents refine the E1 sibling at one additional slot.
 C1 = SPEC.get("c1")
-PARENT_TEXT = SPEC["parent"] if C1 is not None else f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------"
+F0 = SPEC.get("f0")
+assert C1 is None or F0 is None
+PARENT_TEXT = SPEC["parent"] if C1 is not None or F0 is not None else f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------"
 MOVES = [w+d+q for w,d,q in product("01","LR","ABCDEF")]
 PREFIX = "Raw55"+TAG
 NS = "BB6.Agent9"+PREFIX+"Audit"
@@ -276,6 +278,9 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         nohalt_expr = "weightedTNFNoAssignedHalt_refine _ _ _ BB6.Agent25Raw55Cut.parent_nohalt"
         if C1 is not None:
             parent_expr = f"refine ({parent_expr}) (2,true) (some {move(C1)})"
+            nohalt_expr = f"weightedTNFNoAssignedHalt_refine _ _ _ ({nohalt_expr})"
+        if F0 is not None:
+            parent_expr = f"refine ({parent_expr}) (5,false) (some {move(F0)})"
             nohalt_expr = f"weightedTNFNoAssignedHalt_refine _ _ _ ({nohalt_expr})"
         emit(PREFIX+"Base",["Raw55Progress"],f"""
 abbrev {PARENT} : PartialMachine :=
