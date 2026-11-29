@@ -6,7 +6,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, rf1_regions]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -529,4 +529,56 @@ jobs:
             /tmp/e1-half/producer-receipts.json
             /tmp/e1-half/compile.log
           if-no-files-found: error
+          retention-days: 30
+
+  source-rf1-regions:
+    if: inputs.mode == 'rf1_regions'
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Hydrate exact original coverage sources
+        run: python3 im-results/agent13-coverage/unpack.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '46191524626'
+          name: d0lf1-ordinary-shard-0
+          path: /tmp/accepted-core
+      - name: Replay saved D0=1RF census and certify assigned regions
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          P=im-results/agent3-raw139-e1-zeroRD
+          mkdir -p /tmp/rf1/generated /tmp/rf1/compiled
+          g++ -O3 -std=c++17 im-results/agent48-raw139-e0-0re/replay.cpp -o /tmp/rf1-replay
+          /tmp/rf1-replay 140 2 7 24 11 24 14 24 23 16 24 13 24 24 > /tmp/rf1-partition.json
+          python3 "$P/plan-d0rf1.py" /tmp/rf1-partition.json "$P/census-d0rf1.json" /tmp/rf1/plan.json
+          IDS=$(python3 "$P/rf1-bank.py" select /tmp/rf1/plan.json "$SHARD")
+          PYTHONPATH=im-results/agent48-raw139-f1-oneRA python3 "$P/emit-d0rf1-regions.py" /tmp/rf1-partition.json /tmp/rf1/plan.json "$P/census-d0rf1.json" /tmp/rf1/generated --regions "$IDS" --cap 600
+          python3 "$P/rf1-bank.py" coalesce /tmp/rf1/generated "$IDS"
+          python3 "$P/rf1-bank.py" root /tmp/rf1/generated "$SHARD" "$IDS"
+          python3 tools/lean_compile_closure.py --workdir /tmp/rf1/compiled --jobs 2 --manifest /tmp/rf1/manifest.json --source-root /tmp/rf1/generated --precompiled-manifest /tmp/accepted-core/manifest.json --precompiled-dir /tmp/accepted-core/compiled --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean /tmp/rf1/generated/D0RF1OrdinaryShard${SHARD}.lean 2>&1 | tee /tmp/rf1/compile.log
+          python3 "$P/rf1-bank.py" audit /tmp/rf1/compile.log "$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rf1-region-shard-${{ matrix.shard }}
+          path: |
+            /tmp/rf1/compiled/
+            /tmp/rf1/manifest.json
+            /tmp/rf1/plan.json
+            /tmp/rf1/compile.log
+          if-no-files-found: ignore
           retention-days: 30
