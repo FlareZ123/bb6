@@ -15,6 +15,7 @@ on:
           - symbolic-deep
           - second-return
           - g55-bridge
+          - b2222-counter
 permissions:
   contents: read
 jobs:
@@ -76,7 +77,7 @@ jobs:
               ns=Raw14037ATailBridge
               names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
               ;;
-            symbolic-deep|second-return|g55-bridge)
+            symbolic-deep|second-return|g55-bridge|b2222-counter)
               node "$generator_dir/generate_raw140_double.js"
               node "$generator_dir/generate_raw140_42_counter.js"
               node "$generator_dir/generate_raw140_er_suffix.js"
@@ -96,6 +97,11 @@ jobs:
                 root="$source_dir/Raw14037G55Bridge.lean"
                 ns=Raw14037G55Bridge
                 names=(normalize return55)
+              fi
+              if [ "$TARGET" = b2222-counter ]; then
+                root="$source_dir/Raw14037B2222Counter.lean"
+                ns=Raw14037B2222Counter
+                names=(initialize pair iterate)
               fi
               ;;
             *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
