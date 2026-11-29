@@ -1,0 +1,187 @@
+import Branch29ParametricSignedTree
+import Lean.Elab.Tactic.Omega
+
+/-!
+# Source soundness for the branch-29 parametric signed-tree checker
+
+The checker is a finite affine-family refinement of the exact Signed429
+inverse certificate. This module establishes the modular period lemmas
+needed to connect every refined family to the original signed predicate.
+-/
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+
+namespace BB429Branch29Parametric
+
+def uAt (f : Affine) (n : Nat) : Nat := f.uA*n + f.uB
+def dAt (f : Affine) (n : Nat) : Nat := f.dA*n + f.dB
+
+/-- The custom lcm used by the family splitter is a common multiple. -/
+theorem lcmNat_left (a b : Nat) : a ∣ lcmNat a b := by
+  change a ∣ a / Nat.gcd a b * b
+  let g := Nat.gcd a b
+  have hga : g ∣ a := by dsimp [g]; exact Nat.gcd_dvd_left _ _
+  have hgb : g ∣ b := by dsimp [g]; exact Nat.gcd_dvd_right _ _
+  have hA : a = g * (a / g) := by
+    have hm := Nat.mod_eq_zero_of_dvd hga
+    have hd := Nat.mod_add_div a g
+    omega
+  have hB : b = g * (b / g) := by
+    have hm := Nat.mod_eq_zero_of_dvd hgb
+    have hd := Nat.mod_add_div b g
+    omega
+  have heq : a / g * b = a * (b / g) := by
+    calc
+      a / g * b = a / g * (g * (b / g)) := by rw [hB]
+      _ = (g * (a / g)) * (b / g) := by ac_rfl
+      _ = a * (b / g) := by rw [hA]
+  rw [heq]
+  exact ⟨b / g, by ac_rfl⟩
+
+theorem lcmNat_right (a b : Nat) : b ∣ lcmNat a b := by
+  change b ∣ a / Nat.gcd a b * b
+  exact ⟨a / Nat.gcd a b, by ac_rfl⟩
+
+/-- Clearing a gcd denominator makes the corresponding coefficient
+divisible by the modulus. -/
+theorem slope_period (x m : Nat) (hm : 0 < m) :
+    (x * (m / Nat.gcd x m)) % m = 0 := by
+  let g := Nat.gcd x m
+  have hgx : g ∣ x := by dsimp [g]; exact Nat.gcd_dvd_left _ _
+  have hgm : g ∣ m := by dsimp [g]; exact Nat.gcd_dvd_right _ _
+  have hx : x = g * (x / g) := by
+    have hz := Nat.mod_eq_zero_of_dvd hgx
+    have hd := Nat.mod_add_div x g
+    omega
+  have hm' : m = g * (m / g) := by
+    have hz := Nat.mod_eq_zero_of_dvd hgm
+    have hd := Nat.mod_add_div m g
+    omega
+  have heq : x * (m / g) = (x / g) * m := by
+    calc
+      x * (m / g) = (g * (x / g)) * (m / g) := by rw [hx]
+      _ = (x / g) * (g * (m / g)) := by ac_rfl
+      _ = (x / g) * m := by rw [hm']
+  rw [heq]
+  simp [Nat.mul_mod]
+
+theorem period_pos (f : Affine) : 0 < period f := by
+  let a := 32 / Nat.gcd f.uA 32
+  let b := 16 / Nat.gcd f.dA 16
+  have ha : 0 < a := by
+    dsimp [a]
+    apply Nat.div_pos (by decide)
+    exact Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _)
+  have hb : 0 < b := by
+    dsimp [b]
+    apply Nat.div_pos (by decide)
+    exact Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _)
+  have hg : Nat.gcd a b ≤ a :=
+    Nat.le_of_dvd ha (Nat.gcd_dvd_left _ _)
+  have hq : 0 < a / Nat.gcd a b := Nat.div_pos ha hg
+  change 0 < a / Nat.gcd a b * b
+  exact Nat.mul_pos hq hb
+
+/-- Every refined parameter family has a 32-periodic first coefficient. -/
+theorem period_u_mod (f : Affine) :
+    (f.uA * period f) % 32 = 0 := by
+  let pu := 32 / Nat.gcd f.uA 32
+  let pd := 16 / Nat.gcd f.dA 16
+  have hdiv : pu ∣ period f := by
+    unfold period
+    change pu ∣ lcmNat pu pd
+    exact lcmNat_left pu pd
+  have hbase : (f.uA * pu) % 32 = 0 := by
+    exact slope_period f.uA 32 (by decide)
+  obtain ⟨k, hk⟩ := hdiv
+  rw [hk]
+  simp [Nat.mul_mod, hbase]
+
+/-- Every refined parameter family has a 16-periodic drift coefficient. -/
+theorem period_d_mod (f : Affine) :
+    (f.dA * period f) % 16 = 0 := by
+  let pu := 32 / Nat.gcd f.uA 32
+  let pd := 16 / Nat.gcd f.dA 16
+  have hdiv : pd ∣ period f := by
+    unfold period
+    change pd ∣ lcmNat pu pd
+    exact lcmNat_right pu pd
+  have hbase : (f.dA * pd) % 16 = 0 := by
+    exact slope_period f.dA 16 (by decide)
+  obtain ⟨k, hk⟩ := hdiv
+  rw [hk]
+  simp [Nat.mul_mod, hbase]
+
+/-- The signed Bad predicate is invariant under the exact precision
+available in the affine refinement: 32 in u and 16 in D. -/
+theorem bad_shift16 {a b A B : Int}
+    (hA : A % 32 = 0) (hB : B % 16 = 0) :
+    Signed429.bad (A+a) (B+b) ↔ Signed429.bad a b := by
+  have ha2 : (A+a)%2=a%2 := by omega
+  have ha8 : (A+a)%8=a%8 := by omega
+  have ha16 : (A+a)%16=a%16 := by omega
+  have ha32 : (A+a)%32=a%32 := by omega
+  have hb4 : (B+b)%4=b%4 := by omega
+  have hb8 : (B+b)%8=b%8 := by omega
+  have hb16 : (B+b)%16=b%16 := by omega
+  have hall : Signed429.allowed (A+a) (B+b) ↔ Signed429.allowed a b := by
+    unfold Signed429.allowed
+    simp [ha8, hb4]
+  unfold Signed429.bad
+  simp [hall, ha2, ha8, ha16, ha32, hb4, hb8, hb16]
+
+/-- The same invariance in the natural affine coordinates (u,D). -/
+theorem bad_shiftNat (u d A B : Nat)
+    (hA : A % 32 = 0) (hB : B % 16 = 0) :
+    Signed429.bad (rawA (u+A)) (rawB (u+A) (d+B)) ↔
+    Signed429.bad (rawA u) (rawB u d) := by
+  have hAi : (-(A:Int)) % 32 = 0 := by omega
+  have hBi : (-(4*(A:Int)+(B:Int))) % 16 = 0 := by omega
+  have hcoordA : rawA (u+A) = (-(A:Int)) + rawA u := by
+    simp [rawA, Int.natCast_add]
+    omega
+  have hcoordB : rawB (u+A) (d+B) =
+      (-(4*(A:Int)+(B:Int))) + rawB u d := by
+    simp [rawB, Int.natCast_add]
+    omega
+  rw [hcoordA, hcoordB]
+  exact bad_shift16 hAi hBi
+
+/-- The exact signed certificate is monotone in its depth. -/
+theorem signedCert_mono (d : Nat) (a b : Int)
+    (h : Signed429.signedCert d a b = true) :
+    Signed429.signedCert (d+1) a b = true := by
+  induction d generalizing a b with
+  | zero =>
+      have hb : Signed429.bad a b := by
+        simpa [Signed429.signedCert] using h
+      simp [Signed429.signedCert, hb]
+  | succ d ih =>
+      by_cases hb : Signed429.bad a b
+      · simp [Signed429.signedCert, hb]
+      · by_cases ho : a % 2 = 1
+        · by_cases hs : b % 4 = 2
+          · have hp : Signed429.signedCert d ((a-3)/2) (b+a) = true ∧
+                Signed429.signedCert d ((4*a+b-26)/4) ((b+4)/2) = true := by
+              simpa [Signed429.signedCert, hb, ho, hs, Bool.and_eq_true] using h
+            simp [Signed429.signedCert, hb, ho, hs, ih _ _ hp.1, ih _ _ hp.2]
+          · have hp : Signed429.signedCert d ((a-3)/2) (b+a) = true := by
+              simpa [Signed429.signedCert, hb, ho, hs] using h
+            simp [Signed429.signedCert, hb, ho, hs, ih _ _ hp]
+        · by_cases hs : b % 4 = 2
+          · have hp : Signed429.signedCert d ((4*a+b-14)/4) (b/2) = true := by
+              simpa [Signed429.signedCert, hb, ho, hs] using h
+            simp [Signed429.signedCert, hb, ho, hs, ih _ _ hp]
+          · simp [Signed429.signedCert, hb, ho, hs] at h
+            simp [Signed429.signedCert, hb, ho, hs]
+
+#print axioms lcmNat_left
+#print axioms slope_period
+#print axioms period_pos
+#print axioms period_u_mod
+#print axioms period_d_mod
+#print axioms bad_shift16
+#print axioms signedCert_mono
+
+end BB429Branch29Parametric
