@@ -1788,12 +1788,14 @@ python im-results/agent25-raw55/generate.py
 python im-results/agent31-three-hole-tnf/generate_sweeps.py
 python im-results/agent31-three-hole-tnf/generate_four_hole.py
 python "$root/generate_siblings.py" "$TAG"
+spec="$root/siblings.json"
+if [ "$TAG" = RC ]; then spec="$root/rc_candidate.json"; fi
 python tools/lean_compile_closure.py --workdir "$work" --jobs 4 \
   --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
   --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
   --artifact-name "raw55-$DIR-complete-proof" \
   --provenance-input "$root/generate_siblings.py" \
-  --provenance-input "$root/siblings.json" \
+  --provenance-input "$spec" \
   --provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp \
   --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
   "$root/generated-$DIR/Raw55${TAG}Data.lean" 2>&1 | tee /tmp/a9-raw55-sibling.log
