@@ -61,10 +61,10 @@ on:
         type: boolean
         default: false
       raw44_parent_run_id:
-        description: 'Successful Raw44 parent run exporting compiled-lean-source-closure'
+        description: 'Successful Raw44 parent run exporting compiled-lean-source-closure (set explicitly after source acceptance)'
         required: false
         type: string
-        default: '46275717750'
+        default: ''
       raw43_run_id:
         description: 'Successful source-accepted Raw43 whole-parent run'
         required: false
