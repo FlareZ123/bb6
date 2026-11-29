@@ -24,7 +24,7 @@ theorem even_parent_odd_source_data (j a entry h u m : Nat)
   let D := deficitAt K h
   have hD : 2^(K+2)+delta=2^m*D := by
     change deficitAt K entry=2^m*D at hfac
-    have hEq : K+2=j+3 := by dsimp [K]; omega
+    have hEq : K+2=j+3 := by rfl
     rw [hEq,←hdef]
     exact hfac
   have hbound := (firstFailIndex_spec h).2
