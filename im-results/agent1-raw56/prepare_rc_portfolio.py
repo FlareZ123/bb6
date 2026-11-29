@@ -29,7 +29,7 @@ def main():
     out=Path(sys.argv[1]).resolve();out.mkdir(exist_ok=True,parents=True)
     selected=set(sys.argv[2:]);spec=[l.split('|') for l in (HERE/'rc_portfolio.tsv').read_text().splitlines() if l and not l.startswith('#')]
     assert not selected-{r[0] for r in spec}
-    for p,d in [(CUT,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),(FAR,'30cac1862b3b88d7ba596b359a9dc8503163593d'),(DISC,'8fe2ac5d02e9809ea27904da010833e24b331ad9'),(BIDFA/'emit_rungram.py','e11a06c9daf6720ee537e6d2dea27daba20d6723'),(BIDFA/'FastBiDFA.lean','6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f'),(HERE/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a')]:blob(p,d)
+    for p,d in [(CUT,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),(FAR,'30cac1862b3b88d7ba596b359a9dc8503163593d'),(DISC,'8fe2ac5d02e9809ea27904da010833e24b331ad9'),(BIDFA/'emit_rungram.py','b02ee543248733e282d915bb0c89364451365d35'),(BIDFA/'FastBiDFA.lean','6d31e7e2f081eac524a9c7bb8bd33e55bc1dfd7f'),(HERE/'emit_rc_rd.py','f770dcc2392571ff373d851813dc568b2c1e8ac7')]:blob(p,d)
     for name,src in [('cut',CUT),('farbank',FAR)]:subprocess.run(['g++','-O3','-std=c++20',str(src),'-o',str(out/name)],check=True)
     sys.path.insert(0,str(BIDFA));from emit_rungram import emit
     for v,n,h1,h2,h3,f6,lates,certs in spec:
