@@ -340,6 +340,21 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
+      - name: Reconstruct the accepted Raw10 box18–24 source for F412 integration
+        if: ${{ inputs.preparation_profile == 'f412-source-closure' && inputs.root == 'im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean' }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box18-24
+          W=/tmp/f412-raw10-box18-24
+          mkdir -p "$W"
+          echo '4953030d5ed1231349228a856045dc8eaf37cc69d476c3a937006fb6a3856e55  $D/source.tar.xz' | sha256sum -c -
+          tar -xJf "$D/source.tar.xz" -C "$W"
+          (cd "$W"; python3 generate.py)
+          python im-results/agent13-block-far/generate.py "$W" '1RB0RD_1LC1LB_0LE1RA_0LC0RA_1LF1LD_1RD---'
+          tar -xJf im-results/agent49-raw10-box-family/late-source.tar.xz -C "$W"
+          test -s "$W/Box18to24Source.lean"
+          test -s "$W/FamilyLateSource.lean"
+          sha256sum "$D/source.tar.xz" "$W/Box18to24Source.lean" "$W/FamilyLateSource.lean"
       - name: Hydrate checksum-pinned Raw10 I stream modules
         if: ${{ inputs.preparation_profile == 'raw10-i-stream' }}
         run: |
@@ -788,6 +803,13 @@ jobs:
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/SweepPumping.lean)
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/ThreeHoleData.lean)
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
+            if [[ "$PROOF_ROOT" == "im-results/agent26-proof-witness/F412Raw10RefinedGraft.lean" ]]; then
+              overrides+=(--source-root /tmp/f412-raw10-box18-24)
+              provenance+=(--provenance-input im-results/agent49-raw10-box18-24/source.tar.xz)
+              provenance+=(--provenance-input im-results/agent49-raw10-box18-24/README.md)
+              provenance+=(--provenance-input im-results/agent13-block-far/generate.py)
+              provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
+            fi
           fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/lean-source-closure/compiled \
@@ -1042,6 +1064,7 @@ jobs:
             /tmp/lean-source-closure/compile.log
             /tmp/lean-source-closure/axioms.log
             /tmp/f412-f1-tree.jsonl
+            /tmp/f412-raw10-box18-24/
             ${{ inputs.root }}
             im-results/agent26-proof-witness/F412F1OpenManifest.json
             im-results/agent10-tnf-multipump/Raw66Data.lean
