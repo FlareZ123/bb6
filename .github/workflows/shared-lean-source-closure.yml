@@ -99,7 +99,10 @@ jobs:
           if [[ "$PREPARATION_PROFILE" == "none" || "$PREPARATION_PROFILE" == "coverage-generators" ]]; then
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
-            test "$PROOF_ROOT" = "im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean"
+            case "$PROOF_ROOT" in
+              im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean) ;;
+              *) echo "Unsupported Raw36 D112 root: $PROOF_ROOT"; exit 1 ;;
+            esac
             test -f im-results/agent18-raw36-d112-far/prepare_cover.py
             test -f im-results/agent18-raw36-d112-far/generate_d112.py
             test -f im-results/agent18-raw36-d112-far/mutate_seeds.cpp
@@ -491,6 +494,9 @@ jobs:
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
             precompiled+=(--precompiled-manifest /tmp/d112-deps/precompiled-manifest.json --precompiled-dir /tmp/d112-deps)
             overrides+=(--source-root /tmp/d112-deps)
+            overrides+=(--source-root im-results/agent18-raw36-d112-far)
+            overrides+=(--source-root im-results/agent18-raw36-d112-far/generated)
+            overrides+=(--source-root im-results/agent18-raw36-d101)
             jobs=4
           fi
           python tools/lean_compile_closure.py \
