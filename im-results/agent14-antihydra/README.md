@@ -24,7 +24,11 @@ Sources already formalize the machine-to-arithmetic bridge; do not rebuild it wi
 
 The [Palomar Antihydra result](https://github.com/ehrlich-b/palomar/tree/main/antihydra) proves that no semilinear/Presburger set containing the initial state is closed under every successful successor. This rules out a common invariant strategy, not nonhalting. The valuation-based block representation below is genuinely non-Presburger and is consistent with that obstruction.
 
-## New rational-base 3/2 minimal-word connection
+## Quantitative obstruction to residue-saturated safety sets
+
+[ResidueBarriers.lean](ResidueBarriers.lean) proves that for every modulus M=2^r u with u odd, residue a, and n>0, there is an x congruent to a modulo M in [a+M 2^n,a+2M 2^n) which reaches credit -1 within r+n rounds from every starting credit 0<=b<n-2r. The formal corollary excludes any safe set that fills that interval and residue with such low credits. In particular a safety invariant cannot fill a fixed arithmetic progression at all sufficiently large x with credit at most c log2(x)+C when c<1. This restricts a class of non-Presburger approaches without ruling out sparse or seed-specific barriers. See [the proof and scope](ResidueBarriers.md). Lean 4.36.0-rc2 checks both theorems with only the standard axioms. This does not settle the seed (8,0).
+
+## Rational-base 3/2 minimal-word connection
 
 Put
 \[
@@ -149,7 +153,7 @@ or alternatively a proof that Antihydra never halts. The accepted-parent members
 
 1. Prove or refute the prefix inequality 3S_n-n>0 at every n>0 with w_n=0; use the rational-base minimal-word/2-adic formulation rather than another finite parity sweep.
 2. Continue the exact odd-block return inequality b_j-V_j+2k_j≥V_{j+1}; use the valuation return map rather than enlarging finite congruence moduli.
-3. Relate the odd-block variables (V_j,k_j,b_j) to the upstream Collatz-like P(a,b,c) acceleration; seek a non-Presburger invariant or a sharper return map.
+3. Relate the odd-block variables (V_j,k_j,b_j) to the upstream Collatz-like P(a,b,c) acceleration; seek a sparse seed-specific invariant or a sharper return map, taking the quantitative residue obstruction into account.
 4. Add the formal Antihydra FirstHolePath and weighted leaf theorem to HardRootLeaves.lean, then integrate its exact obligation into the Raw8 parent cover.
 5. Keep finite sweeps and exploratory models in im-results/. No Antihydra halting verdict or BB(6) upper bound is currently established.
 
