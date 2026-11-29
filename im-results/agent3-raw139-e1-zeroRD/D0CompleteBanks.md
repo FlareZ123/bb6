@@ -1,13 +1,18 @@
-# E1=0RD, five further complete candidate banks
+# Raw139 E1=0RD: accepted child Covers and remaining exact join
 
-The literal family is [7,24,11,24,14,24,d,16,24,13,24,24]. The fixed banks in census-d0-complete-banks.json specify all additional leaves of a finite TNF partition. Every recipe is untrusted until the original Lean checker accepts it. The candidate bound includes the standard +6 weighted prefix allowance.
+Parent table `[7,24,11,24,14,24,24,16,24,13,24,24]`. The [eleven-residual source join](Raw139E1ZeroRDD0Half.lean) was accepted in [run 46289526082](https://github.com/FlareZ123/bb6/actions/runs/46289526082), artifact 15321785872. Its residual codes are 1, 2, 3, 4, 5, 6, 9, 11, 18, 19, 20. Six additional exact child Covers now have completed source workflows; they use the original weighted TNF checker and the exact parent table with slot 6 replaced by the listed code. Each bound includes the standard weighted prefix allowance.
 
-| D0 code | cutoff | splits | cycle | last | FAR | additional | bound |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | 140 | 14978 | 278808 | 58061 | 6210 | 1416 | 1064 |
-| 6 | 140 | 24544 | 443462 | 105812 | 13414 | 1825 | 580 |
-| 9 | 140 | 8865 | 165603 | 34886 | 2865 | 542 | 350 |
-| 11 | 140 | 13433 | 251020 | 52500 | 4336 | 1104 | 272 |
-| 18 | 180 | 21724 | 371199 | 113016 | 12292 | 3146 | 4581 |
+| D0 code | Weighted bound | Source run | Artifact |
+| --- | ---: | --- | ---: |
+| 1 (ZeroRA) | 282 | [46290861304](https://github.com/FlareZ123/bb6/actions/runs/46290861304) | 15322737775 |
+| 5 (ZeroRB) | 1064 | [46290866629](https://github.com/FlareZ123/bb6/actions/runs/46290866629) | 15322848126 |
+| 6 (OneLB) | 580 | [46290871987](https://github.com/FlareZ123/bb6/actions/runs/46290871987) | 15324025897 |
+| 9 (ZeroRC) | 350 | [46290877012](https://github.com/FlareZ123/bb6/actions/runs/46290877012) | 15322881056 |
+| 11 (OneRC) | 272 | [46290881255](https://github.com/FlareZ123/bb6/actions/runs/46290881255) | 15322059880 |
+| 18 (OneLE) | 4581 | [46290885807](https://github.com/FlareZ123/bb6/actions/runs/46290885807) | 15323967795 |
 
-Codes 5,6,11,18 are new full candidate banks; code 9 reconstructs the previously reported but uncommitted candidate closure at a different cutoff. The original C++ replay independently regenerates the ordered open list; the decoder checks its SHA-256 and the compressed recipe bytes before the original source emitter is invoked. No new machine classification is asserted from the candidate banks alone.
+The proposed [five-residual join](Raw139E1ZeroRDD0Five.lean) consumes exactly these six new Covers, leaving codes **2, 3, 4, 19, 20**. It proves exact table equality by the original `tableOK_sound` and lifts each child bound to `largeBound`. The original eleven-residual interface remains unchanged. The new combined theorem is **pending source compilation and axiom audit**; the six individual Covers are accepted, but the five-way aggregate is not yet accepted. No complete E1=0RD Cover or global Canonical decrement is asserted.
+
+The existing manual dispatcher mode `e1_parent_five` authenticates the fourteen producer ZIPs, original theorem claims, exact Lean binary and module identities, then compiles the join and audits the transitive axioms. It discards duplicate extraction space after merging each bank. See [consumer](consume-e1-d0-banks.py).
+
+The complete recipe fixture `census-d0-complete-banks.json` and [decoder](emit-d0-complete.py) preserve the original candidate partitions for codes 5, 6, 9, 11, 18. Code 1 has its separate fixture and decoder; see [D0ZeroRA](D0ZeroRA.md). The independent original replay and source checkers, not candidate recipe bytes, establish each accepted Cover.
