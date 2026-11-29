@@ -181,6 +181,7 @@ jobs:
       && inputs.target != 'weighted-tnf-raw55-re-complete'
       && inputs.target != 'weighted-tnf-raw55-cut'
        && inputs.target != 'weighted-tnf-raw55-progress'
+      && inputs.target != 'weighted-tnf-raw55-sibling-progress'
       && inputs.target != 'weighted-tnf-raw49-progress'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.target == 'weighted-tnf-raw10-box33-cylinder' && 120 || inputs.target == 'weighted-tnf-raw10-box27-child12v20' && 120 || 60 }}
@@ -3852,7 +3853,7 @@ jobs:
           PY
 
   rootsibling:
-    if: inputs.target == 'weighted-tnf-root-sibling-first-hole' || inputs.target == 'weighted-tnf-canonical-frontier' || inputs.target == 'weighted-tnf-raw114-cut' || inputs.target == 'weighted-tnf-raw47-cut' || inputs.target == 'weighted-tnf-raw47-far5' || inputs.target == 'weighted-tnf-raw47-depth3-far6' || inputs.target == 'weighted-tnf-raw55-cut' || inputs.target == 'weighted-tnf-raw55-progress' || inputs.target == 'weighted-tnf-raw49-progress'
+    if: inputs.target == 'weighted-tnf-root-sibling-first-hole' || inputs.target == 'weighted-tnf-canonical-frontier' || inputs.target == 'weighted-tnf-raw114-cut' || inputs.target == 'weighted-tnf-raw47-cut' || inputs.target == 'weighted-tnf-raw47-far5' || inputs.target == 'weighted-tnf-raw47-depth3-far6' || inputs.target == 'weighted-tnf-raw55-cut' || inputs.target == 'weighted-tnf-raw55-progress' || inputs.target == 'weighted-tnf-raw55-sibling-progress' || inputs.target == 'weighted-tnf-raw49-progress'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -3881,7 +3882,7 @@ jobs:
             git diff --exit-code -- im-results/agent19-d1-pilot/Raw47Cut.lean
             python im-results/agent31-three-hole-tnf/generate_sweeps.py
             python im-results/agent31-three-hole-tnf/generate_four_hole.py
-          elif [ "$TARGET" = weighted-tnf-raw55-cut ] || [ "$TARGET" = weighted-tnf-raw55-progress ]; then
+          elif [ "$TARGET" = weighted-tnf-raw55-cut ] || [ "$TARGET" = weighted-tnf-raw55-progress ] || [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
             g++ -std=c++20 -O3 im-results/agent7-raw49/cut.cpp -o /tmp/raw55-cut
             /tmp/raw55-cut '1RB---_1RC---_0RD---_1LD0RE_------_------' 1000 32 2 /tmp/raw55 | tee /tmp/raw55-cut.log
             grep -q 'open=274 cycle=233 last=0 split=22 alias=0 max_query=12 max_cycle_end=48' /tmp/raw55-cut.log
@@ -3891,6 +3892,14 @@ jobs:
             git diff --exit-code -- im-results/agent25-raw55/Raw55Cut.lean
             python im-results/agent31-three-hole-tnf/generate_sweeps.py
             python im-results/agent31-three-hole-tnf/generate_four_hole.py
+            if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
+              python im-results/agent25-raw55/generate_rd.py
+              python im-results/agent9-raw55-re/generate.py
+              python im-results/agent9-raw55-re/generate_siblings.py LC
+              python im-results/agent9-raw55-re/generate_siblings.py LB
+              python im-results/agent9-raw55-re/generate_siblings.py RF
+              python im-results/agent9-raw55-re/generate_siblings.py RD1
+            fi
             if [ "$TARGET" = weighted-tnf-raw55-cut ]; then
               python im-results/agent10-tnf-multipump/generate.py 66 70 80
             fi
@@ -3961,6 +3970,8 @@ jobs:
             target=im-results/agent25-raw55/Raw55Canonical64Graft.lean
           elif [ "$TARGET" = weighted-tnf-raw55-progress ]; then
             target=im-results/agent25-raw55/Raw55Progress.lean
+          elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
+            target=im-results/agent9-raw55-re/Raw55SiblingProgress.lean
           elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
             target=im-results/agent7-raw49/Raw49Progress97.lean
           elif [ "$TARGET" = weighted-tnf-raw47-far5 ]; then
@@ -3968,7 +3979,16 @@ jobs:
           elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
             target=im-results/agent50-raw47-depth3/Raw47Depth3Cut.lean
           fi
-          if [ "$TARGET" = weighted-tnf-raw49-progress ]; then
+          if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
+            python tools/lean_compile_closure.py \
+              --source-root im-results/agent25-raw55/generated-rd \
+              --source-root im-results/agent9-raw55-re/generated-re \
+              --source-root im-results/agent9-raw55-re/generated-lc \
+              --source-root im-results/agent9-raw55-re/generated-lb \
+              --source-root im-results/agent9-raw55-re/generated-rf \
+              --source-root im-results/agent9-raw55-re/generated-rd1 \
+              --workdir /tmp/a47-rootsibling --jobs 4 "$target" | tee /tmp/a47-rootsibling.log
+          elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
             python tools/lean_compile_closure.py \
               --source-root /tmp/raw49-generated/child0 \
               --source-root /tmp/raw49-generated/child1 \
@@ -4072,6 +4092,31 @@ jobs:
               BB6.Agent25Raw55Sweep.never \
               BB6.Agent25Raw55Progress.remaining_count \
               BB6.Agent25Raw55Progress.refined
+          elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
+            python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
+              BB6.Agent25Raw55Progress.remaining_count \
+              BB6.Agent25Raw55Progress.refined \
+              BB6.Agent25Raw55RD.all_rd \
+              BB6.Agent9Raw55REAudit.all_re \
+              BB6.Agent9Raw55LCAudit.all_branch \
+              BB6.Agent9Raw55LBAudit.all_branch \
+              BB6.Agent9Raw55RFAudit.all_branch \
+              BB6.Agent9Raw55RD1Audit.all_branch \
+              BB6.Agent9Raw55SiblingProgress.remaining_count \
+              BB6.Agent9Raw55SiblingProgress.rd_branch_match_count \
+              BB6.Agent9Raw55SiblingProgress.re_branch_match_count \
+              BB6.Agent9Raw55SiblingProgress.lc_branch_match_count \
+              BB6.Agent9Raw55SiblingProgress.rd1_branch_match_count \
+              BB6.Agent9Raw55SiblingProgress.lb_branch_match_count \
+              BB6.Agent9Raw55SiblingProgress.rf_branch_match_count \
+              BB6.Agent9Raw55SiblingProgress.sibling_removed_count \
+              BB6.Agent9Raw55SiblingProgress.raw55_parent_hole_count \
+              BB6.Agent9Raw55SiblingProgress.all_residuals_five_hole \
+              BB6.Agent9Raw55SiblingProgress.residual_holes \
+              BB6.Agent9Raw55SiblingProgress.raw55_parent_completion_mass \
+              BB6.Agent9Raw55SiblingProgress.residual_completion_mass \
+              BB6.Agent9Raw55SiblingProgress.refined \
+              BB6.Agent9Raw55SiblingProgress.residual_mass_identity
           elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
             python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
               BB6.Agent50Raw47Depth3Cut.canonical_checked \
@@ -4087,6 +4132,17 @@ jobs:
           path: |
             /tmp/a47-rootsibling/**
             /tmp/a47-rootsibling.log
+      - name: Preserve Raw55 sibling progress proof artifacts
+        if: inputs.target == 'weighted-tnf-raw55-sibling-progress'
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw55-sibling-progress-proof
+          path: |
+            /tmp/a47-rootsibling/**
+            /tmp/a47-rootsibling.log
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
       - name: Preserve Raw47 FAR5 proof artifacts
         if: inputs.target == 'weighted-tnf-raw47-far5'
         uses: actions/upload-artifact@v4
