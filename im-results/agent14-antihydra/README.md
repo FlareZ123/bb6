@@ -1,101 +1,107 @@
-# Antihydra: exact recurrence and the unresolved balance condition
+# Antihydra: exact odd-block reduction and Raw8 leaf routing
 
-**Status:** open BB(6) cryptid; this dossier is a research map and elementary derivation, not a halting/nonhalting result.
+**Status:** unresolved BB(6) machine. This dossier records exact reductions and routing facts; it does not establish halting or nonhalting and does not determine BB(6).
 
-## Original machine and published reduction
+## Machine and established reductions
 
-Antihydra is the six-state, two-symbol machine
+The machine is
 
-`1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA`.
+1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA
 
-The public analysis reduces its blank-tape execution to the integer recurrence
+The established blank-tape arithmetic model is
 
-```text
-a_0 = 8, b_0 = 0
-a_(n+1) = floor(3 a_n / 2) = a_n + floor(a_n / 2)
-b_(n+1) = b_n + 2    if a_n is even
-          b_n - 1    if a_n is odd.
-```
+\[
+a_0=8,\qquad b_0=0,\qquad
+a_{n+1}=\lfloor 3a_n/2\rfloor=a_n+\lfloor a_n/2\rfloor,
+\]
+with credit increasing by 2 on an even state and decreasing by 1 on an odd state. The machine halts exactly when some credit is -1.
 
-The machine halts exactly if some iterate reaches `b_n = -1`. The recurrence and halt criterion are stated in the [official bbchallenge Antihydra page](https://bbchallenge.org/antihydra); the tape-level macro transitions are detailed in the [Busy Beaver Wiki analysis](https://wiki.bbchallenge.org/wiki/Antihydra). The parity-balance sequence is also recorded as [OEIS A385902](https://oeis.org/A385902).
+Sources already formalize the machine-to-arithmetic bridge; do not rebuild it without finding a defect:
 
-The 2026 paper [At the Limits of Computability](https://arxiv.org/abs/2610.22603) treats Antihydra as a known community cryptid and develops Lean-verified accelerations for other BB(6) holdouts. This repository now has an initial arithmetic Lean formalization in `AntihydraRecurrence.lean` and a dedicated CI mode. The original tape-level macro-transition equivalence is not yet formalized, and no halting/nonhalting result has been established. Do not confuse the Raw139/Canonical38 finite-cover programme with a decision of this independent recurrence.
+- The [official bbchallenge Antihydra page](https://bbchallenge.org/antihydra), [Busy Beaver Wiki analysis](https://wiki.bbchallenge.org/wiki/Antihydra), and [OEIS A385902](https://oeis.org/A385902) describe the recurrence and balance sequence.
+- [rwst/Antihydra-Basics](https://github.com/rwst/Antihydra-Basics) is CC0 and proves the original machine-to-recurrence equivalence, including the Diter floor representation.
+- At pinned upstream Cryptids commit c86f15861709b76042998c5211c7b2f83991621b, module BusyBeaver/BB6/M_1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_HHH0RA.lean formalizes a closed pattern family P(a,b,c) and a Collatz-like acceleration. The start is P(0,3,1); its rules reduce b by 2 while increasing c by 3, then use the b=0,1,2 cases. The theorem CollatzHalts equates machine halting with the accelerated process reaching P(0,2,c). This is a rigorous reduction, not a nonhalting theorem. The README explicitly warns that property tags such as IsClosedPatternSet and HasCollatzReduction do not themselves record a halt/nonhalt verdict.
 
-## Elementary balance reformulation
+The [Palomar Antihydra result](https://github.com/ehrlich-b/palomar/tree/main/antihydra) proves that no semilinear/Presburger set containing the initial state is closed under every successful successor. This rules out a common invariant strategy, not nonhalting. The valuation-based block representation below is genuinely non-Presburger and is consistent with that obstruction.
 
-Let `epsilon_i = a_i mod 2` (as 0 or 1), and let `O_n` be the number of odd terms among `a_0, ..., a_(n-1)`. Then
+## New exact variable-length odd-block theorem
 
-```text
-b_n = 2(n - O_n) - O_n = 2n - 3 O_n.
-```
+Write T(x)=x+floor(x/2). Let an odd block start at
 
-Therefore a halting iterate exists exactly when
+\[
+x=1+2^V m,\qquad m\text{ odd},
+\]
+and suppose its odd-run endpoint factors as
 
-```text
-3 O_n = 2 n + 1,
-```
+\[
+1+3^V m=2^k z,\qquad z\text{ odd}.
+\]
 
-which immediately forces `n = 1 (mod 3)` and `O_n = (2n+1)/3`. Equivalently, the parity sequence must have a prefix with odd density just above two thirds. This is a necessary-and-sufficient reformulation, not a proof that such a prefix does or does not occur.
+Then the exact intermediate states are
 
-The recurrence also gives the exact finite identity
+\[
+T^t(x)=1+3^t2^{V-t}m\quad(0\le t\le V),
+\]
+\[
+T^s(1+3^Vm)=3^s2^{k-s}z\quad(0\le s\le k),
+\]
+so the next odd state is \(x'=3^kz\). The first V transitions are odd and each cost one credit; the next k transitions are even and each add two credits.
 
-```text
-2 a_(i+1) = 3 a_i - epsilon_i
-3^n a_0 = 2^n a_n + sum_{i=0}^{n-1} 2^i 3^(n-1-i) epsilon_i.
-```
+For starting credit b, the block-end credit is exactly
 
-Dividing by `3^n` and taking the 2-adic limit yields the useful encoding
+\[
+b'=b-V+2k.
+\]
 
-```text
-8 = sum_{i>=0} epsilon_i * 2^i / 3^(i+1)   in Z_2.
-```
+More strongly, the block is safe if and only if b is at least V. If b<V, the first b+1 odd transitions reach credit -1; if b≥V, every prefix credit in the block is nonnegative. Thus the local block-halting question is completely settled.
 
-This identifies the parity itinerary with the binary-digit choices in a 2-adic base-`3/2` expansion of 8. The identity is an elementary consequence of the recurrence; its usefulness for bounding prefix Hamming weight remains unexplored here.
+This is formalized in OddBlocks.lean, checked with Lean 4.36.0-rc2. The axiom reports for the main block, credit, safety, parity, and seed theorems contain only propext and Quot.sound. The theorem seed_first_odd_block proves the actual initial prefix: (8,0) reaches (27,6) after three even transitions, then the first odd block reaches (135,11) and is safe.
 
-## Existing Lean formalization to build on
+## The remaining global return inequality
 
-A substantial external formalization already exists in [rwst/Antihydra-Basics](https://github.com/rwst/Antihydra-Basics), so the local arithmetic file below is a small independent rederivation, not a new reduction.
+For successive odd block starts, write
 
-- [`Antihydra.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Antihydra.lean) defines the six-state transition table and proves `antihydra_halts_iff`, linking the original machine to the mathematical model.
-- [`Basics.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Basics.lean) proves `Aiter_8_2_halt_iff_Diter_7_halt`. The exact remaining arithmetic question is whether there exists `i` such that `Diter (i+1) 7` is even and at least 5, `i % 3 = 2`, and
-  `sum_{j < i+1} (Diter j 7 % 2) = (i+1)/3`.
-- [`Constant.lean`](https://github.com/rwst/Antihydra-Basics/blob/main/AntihydraBasics/Constant.lean) proves `Diter'_asymptotic` and `Diter'_eq_floor`: for the q=3 orbit there is a real constant K with `Diter k 7 = floor(K * (3/2)^k)`. This gives an analytic representation, but does not decide the parity-sum condition.
+\[
+x_j=1+2^{V_j}m_j,\qquad
+1+3^{V_j}m_j=2^{k_j}z_j,\qquad
+x_{j+1}=3^{k_j}z_j.
+\]
 
-The external repository is released under **CC0 1.0** and its `lakefile.toml` requires Mathlib plus `checkdecls`; a vendored integration should preserve those dependency versions and independently audit the transition table and theorem assumptions. The next research should exploit this exact floor representation to decide the parity-sum existence condition. Avoid rebuilding the already-proved TM-to-recurrence bridge unless an independent audit finds a defect.
+The exact credit recurrence is
 
-## Repository formalization status
+\[
+b_{j+1}=b_j-V_j+2k_j.
+\]
 
-`AntihydraRecurrence.lean` defines the integer orbit and proves the balance formula, the exact halting-count criterion, the necessary index congruence, and two one-step arithmetic identities. The workflow `.github/workflows/agent14-zerolf3862.yml` now has a dedicated `kind=antihydra` CI path. This is a small local arithmetic rederivation; the external formalization above already contains the TM-to-recurrence proof. The all-time parity-sum decision remains open.
+Consequently, nonhalting is equivalent to proving the return condition
 
-## Recent negative result: no semilinear safety invariant
+\[
+b_j-V_j+2k_j\ge V_{j+1}
+\]
 
-A separate Lean result published 26 Nov 2026 rules out a common proof strategy. Bryan Ehrlich's [Palomar project](https://github.com/ehrlich-b/palomar/tree/main/antihydra) proves `AntihydraPalomar.no_semilinear_safety_invariant`: in the shifted state coordinates `(x, credit) ∈ ℕ × ℕ), no semilinear set containing `(8,0)` is closed under every successful successor. It also derives the Presburger-definable corollary. The project is Apache-2.0, pinned to Lean 4.35.0 and Mathlib v4.35.0; the advertised theorem permits only `propext`, `Classical.choice`, and `Quot.sound`.
+at every block boundary, starting from (x_0,b_0)=(27,6). This is the new mathematical target. The block theorem removes all uncertainty inside each block; only the next valuation V_{j+1}=v_2(x_{j+1}-1) remains to be controlled.
 
-The proof overview gives a quantitative obstruction:
-- Every horizontal ray `(a + j d, c)` with `d>0` contains a state that halts within `c + 3 v₂(d) + 1` rounds.
-- A semilinear component with a positive horizontal generator contains such a ray.
-- Components without horizontal generators satisfy an affine bound `x ≤ K(c+1)`; finite unions preserve it.
-- But a safety invariant containing the reachable orbit must contain a state after every `t` rounds with `credit ≤ 2t` and `x ≥ (t+1)^2), contradicting that affine bound for large `t`.
+The reproducible script odd_block_sweep.py checks this candidate inequality over finite prefixes. At 20,000 blocks it reports minimum starting surplus b_j-V_j of 5 (at the initial block), maximum V=20, maximum k=15, mean V=1.993950, mean k=1.999450, and a final state of 46,725 bits. This is computational evidence only, not an all-time proof.
 
-This is a formal no-go theorem for semilinear/Presburger inductive certificates, **not** a nonhalting proof. The Palomar metadata records agent review and says independent human peer review remains outstanding. Before reusing it as a dependency, audit the exact Challenge/Solution statement and its link to the original TM; the Palomar README cites the pinned DeepMind `cryptids` reduction and the earlier CC0 Antihydra-Basics formalization.
+## Exact Raw8 hard-root routing
 
-Research consequence: do not spend effort searching for a semilinear invariant in these coordinates. A successful invariant or proof must use a genuinely non-Presburger feature, or directly settle the parity-sum condition via the `Diter` floor representation.
+The literal machine is now included in the reproducible hard-root crosswalk. It is a descendant of retained Raw8 parent (manifest index 4), with six retained A/B-fixing permutation witnesses. The first-use path from blank tape is:
 
-## Exact unresolved quantifier
+A0@0, B0@1, C1@2, C0@3, D0@4, B1@6, E1@7, E0@11, F1@12, A1@13, D1@19.
 
-Decide whether
+F0 is the sole halt slot; the last ordinary row is first queried at time 19. The maximum blank-delay surcharge is exactly 0. The crosswalk script and JSON reproduce this row.
 
-```text
-exists n >= 0, 3 * O_n = 2*n + 1
-```
+This is a routing result, not a machine verdict or a Raw8 parent cover. The exact weighted leaf obligation at champion score B is
 
-for the unique orbit beginning at `a_0=8`. If yes, determine the first such `n` and sum the published macro-transition costs to obtain the machine's exact halting time. If no, prove the inequality `3 O_n != 2 n + 1` for every prefix (a stronger all-prefix lower bound on `b_n` would suffice).
+\[
+\forall n,\quad \operatorname{HaltsAfter}(\text{Antihydra},n)\Rightarrow n+1\le B,
+\]
 
-## Highest-value next work
+or alternatively a proof that Antihydra never halts. The accepted-parent membership is supplied by p8_mem in HardRootParents.lean. A formal Antihydra-specific FirstHolePath/cover_iff instantiation in HardRootLeaves.lean remains a useful integration task; the current Antihydra first-use path is independently reproduced by the crosswalk script.
 
-1. Formalize the published macro-transition system and the recurrence/halting equivalence in Lean, preserving the exact original machine and blank-start link.
-2. Prove the finite balance identity and the 2-adic expansion above in Lean.
-3. Investigate whether the 2-adic expansion or a modular lift yields a uniform prefix-weight obstruction. A finite residue check or a long simulation is not an all-time proof.
-4. Keep any simulations and finite congruence experiments in `im-results/`; promote only a genuine all-time theorem to `results/`.
+## Next research actions
 
-No conclusion about Antihydra's halting status is currently established by this repository.
+1. Prove or refute the return inequality b_j-V_j+2k_j≥V_{j+1}; use the exact odd-block recurrence rather than enlarging finite congruence moduli.
+2. Relate the odd-block variables (V_j,k_j,b_j) to the upstream Collatz-like P(a,b,c) acceleration; seek a non-Presburger invariant or a sharper return map.
+3. Add the formal Antihydra FirstHolePath and weighted leaf theorem to HardRootLeaves.lean, then integrate its exact obligation into the Raw8 parent cover.
+4. Keep finite sweeps and exploratory models in im-results/. No Antihydra halting verdict or BB(6) upper bound is currently established.
