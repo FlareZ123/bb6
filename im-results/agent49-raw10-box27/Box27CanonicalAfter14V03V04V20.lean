@@ -58,7 +58,14 @@ theorem cover_iff_remaining117 (B : Nat) (hB : 1687 ≤ B) :
         · rcases h20 with ⟨rfl,rfl⟩
           exact liftBound B 262 (by omega) 14 20
             BB6.Agent49.Box27Orbit14V20.source_bound
-        · exact h d v (by simp [remaining117, hr120, h03, h04', h20])
+        · have hnot : ¬ (d = 14 ∧ (v = 3 ∨ v = 4 ∨ v = 20)) := by
+            intro hbad
+            rcases hbad with ⟨rfl,hv⟩
+            rcases hv with hv | hv | hv
+            · exact h03 ⟨rfl,hv⟩
+            · exact h04' ⟨rfl,hv⟩
+            · exact h20 ⟨rfl,hv⟩
+          exact h d v (by simp [remaining117, hr120, hnot])
 
 #print axioms remainingCount117
 #print axioms cover_iff_remaining117
