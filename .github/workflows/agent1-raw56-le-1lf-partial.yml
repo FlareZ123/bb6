@@ -68,6 +68,14 @@ jobs:
             --parent-table '1RB---_1RC---_0RD---_1LD1LE_1LF0LE_------' \
             --artifact-name raw56-le1LF-partial1-source-accepted \
             --provenance-input im-results/agent1-raw56/le/prepare_le1lf_partial.py \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0lb.py \
+            --provenance-input im-results/agent1-raw56/emit_rc_rd.py \
+            --provenance-input im-results/agent1-raw56/discover_abstract_pinned.js \
+            --provenance-input im-results/agent32-raw59/emit_rungram.py \
+            --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
+            --provenance-input im-results/agent7-raw49/cut.cpp \
+            --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
             --provenance-input im-results/agent1-raw56/le/motif_spec.json \
             --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
             /tmp/raw56-le1lf-partial/1LFgen/Raw56LE1LFPartialAll.lean 2>&1 | tee /tmp/raw56-le1lf-compile.log
@@ -233,6 +241,10 @@ jobs:
             --provenance-input im-results/agent1-raw56/le/Raw56LE22928.lean.gz.b64 \
             --provenance-input im-results/agent1-raw56/le/Raw56LE22935.lean.gz.b64 \
             --provenance-input im-results/agent1-raw56/le/prepare_le0ra_partial.py \
+            --provenance-input im-results/agent1-raw56/le/prepare_le0lb.py \
+            --provenance-input im-results/agent1-raw56/emit_rc_rd.py \
+            --provenance-input im-results/agent1-raw56/discover_abstract_pinned.js \
+            --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
             --provenance-input im-results/agent1-raw56/le/inventory-79.json.gz.b64 \
             --provenance-input im-results/agent11-raw56-radix/emit_radix.py \
             --provenance-input im-results/agent1-raw56/le/Raw56LE22934.lean \
