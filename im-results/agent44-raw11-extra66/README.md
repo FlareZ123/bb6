@@ -40,13 +40,22 @@ The exact consumer [run 46242956281](https://github.com/FlareZ123/bb6/actions/ru
 
 This establishes a source-accepted local Raw11 **299 → 146** conditional Cover. The remaining 146 hypotheses are still obligations; the result does not close Raw11 or reduce the global Canonical38 residual count.
 
-## Three-parent batch: Extra61 + Extra66 + Extra69
+## Two-parent batch: Extra61 + Extra69 after Extra66
 
-The next manual target in `.github/workflows/agent44-raw11-q0148-after148.yml` is `extra61-extra66-extra69`. It consumes the three distinct parents from the same accepted 147-entry predecessor in one explicit list, with a kernel-checked **147 → 144** census. Candidate inputs are the successful Extra61/Extra69 artifacts from run **46235074572** (artifact IDs **15300036283** and **15300491400**) and the accepted Extra66 artifact **15300034234** from run **46237152109**.
+Agent44 has already implemented the nonredundant next edge in **im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean**. It consumes Extra61 and Extra69 from the exact 146-entry remainder after the accepted Extra66 consumer, rather than re-consuming Extra66 from the 147-entry predecessor.
 
-The Extra61/Extra69 parent jobs succeeded, but their original matrix run predates the strict selected-root receipt. The batch consumer therefore rechecks their original source-closure manifests, source and object hashes, source revisions and Lean toolchain; it also audits cross-artifact module collisions, compiles in a fresh closure using `tools/lean_compile_closure.py`, and enforces the standard transitive axiom profile. It packages the resulting dependency closure when its measured compressed size is at most 250 MB; otherwise it preserves the deterministic module/hash manifest and artifact references without duplicating a large closure.
+The two parent Covers were strictly revalidated in [run 46245234836](https://github.com/FlareZ123/bb6/actions/runs/46245234836), with selected-root acceptance receipts and standard transitive axioms:
 
-Extra53's job in the same original matrix was interrupted by a runner shutdown during its final root compilation, not by a proof counterexample. Only Extra53 was retried as run **46243935361**; Extra61 and Extra69 generation/compile jobs are not being repeated.
+| Parent | Exact six-hole table | Weighted bound | Accepted artifact |
+|---|---|---:|---:|
+| Extra61 | 1RB1LB_1RC0RC_0LA0RD_------_------_------ | 300 | 15303553577 |
+| Extra69 | 1RB1LB_1RC1RC_0LA0RD_------_------_------ | 181 | 15303712791 |
+
+The consumer pins the exact table codes **26601022279348840** and **26601439933477990**, proves source-table equality and unique membership in the 146-entry predecessor, checks the kernel census **(146,144)**, lifts both parent Covers to **B ≥ 4663**, and composes the accepted Extra66 **raw11_cover_from_146** interface.
+
+The existing manual workflow target is **extra61-69-after-extra66**. I dispatched it as [run 46246341603](https://github.com/FlareZ123/bb6/actions/runs/46246341603), queued at 09:13:36Z, using the exact accepted artifacts listed in **im-results/agent44-raw11-extra61-69/README.md**. The earlier run **46245956562** was cancelled; do not count it as a proof attempt. **Do not claim 299→144 until run 46246341603 (or a later retry) passes** all membership, census and standard-axiom checks.
+
+Even after acceptance, this is a local conditional Raw11 Cover with 144 residual obligations. It does not close Raw11 globally or reduce the Canonical38 residual count. Extra53 remains an independent recovery.
 
 ## Next exact cut: q0-148 after Extra66
 

@@ -295,3 +295,16 @@ The supplied local shell bootstrap returned a concrete `container.exec ClientErr
 - New source module im-results/agent39-raw11-extra61-66-69/Raw11Extra61Extra66Extra69AfterExtra29.lean defines one closed list of Extra61/66/69 against the same 147-entry predecessor, checks unique table-code membership and census (147,144), and composes the three unconditional Covers at a common bound. New manual workflow target extra61-extra66-extra69 uses tools/export_raw11_precompiled.py plus tools/lean_compile_closure.py to audit artifact manifests, quarantine conflicting duplicate module paths, test a fresh import closure, and export a reusable package only if its measured compressed size is ≤250 MB. The target is not accepted until its consumer CI passes.
 - Extra66 README now records the accepted 299→146 result and explicitly avoids claiming a Canonical38 decrement. Extra61/69/66 batch is a distinct 147→144 candidate; do not count it as a global Canonical38 reduction.
 - q0-148 parent recovery run 46235938083 was still pending at the last check (9 root successes, 4 failures, 1 cancelled, 1 in progress, 5 queued). Existing target q0148-after-extra66 in .github/workflows/agent44-raw11-q0148-after148.yml remains independent and should be dispatched only after q0-148 parent Cover acceptance.
+
+## 2026-11-29 correction — use Agent44's existing 146→144 batch
+
+The attempted alternate direct 147→144 consumer in this incarnation was redundant. Inspection of the live repository showed that Agent44 had already strictly revalidated Extra61 and Extra69 in run 46245234836 and implemented the better chained successor, Raw11Extra61And69AfterExtra66.lean, consuming those two parents from the accepted 146-entry Extra66 remainder. I removed my unused Raw11Extra61Extra66Extra69AfterExtra29.lean and export_raw11_precompiled.py scaffolding rather than leave a competing path.
+
+The active consumer is workflow run 46246341603, target extra61-69-after-extra66, dispatched with:
+- Raw11 299→148 predecessor: 46164340074
+- Extra29 parent / consumer: 46231504879 / 46232449842
+- Extra66 parent: 46237152109
+- strict Extra61/69 parent revalidation: 46245234836
+
+Run 46245956562 was cancelled and is not a proof result. The 46246341603 run was queued at 09:13:36Z; verify its status and use failed-job-only retries if necessary. If it passes, the supported result is a conditional local 299→144 Raw11 Cover, still requiring all 144 residual Covers and not a Canonical38 decrement. q0-148 recovery remains independent.
+
