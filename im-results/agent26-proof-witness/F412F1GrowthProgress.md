@@ -42,3 +42,16 @@ The 6000-visit generator produced zero-open candidate parent trees for seven F1 
 These seven parent cylinders contain 7*25^4 = 2,734,375 full tables, many covered already; this is their total size, not newly proven global coverage. Do not mark parent closure accepted until the native workflow succeeds. Existing manifest remains unchanged for provenance. Removing precisely the 46 new keys from it leaves 88 keys: 0RC 3, 0RE 3, 1RD 5, 1RA 47 and 1RE 30. The latter two were budget limited (77 keys); regenerate/refine before spending effort on individual leaves. The 11 other keys remain exact research obligations.
 
 Agent49 coordinates the live Raw10 graft. Reuse existing source-closure runs, then integrate the seven certified parents into F412/Raw10 with exact transition mapping and overlap accounting. Do not claim BB(6) solved or a stronger accepted global bound on the basis of this checkpoint.
+
+
+## 2026-11-29 15:34Z — source bridge and Raw10 graft
+
+Added `F412F1SourceGraft.lean` (Agent 26). It packages the 46 existing growth theorems as 46 `GrowthLeaf` entries and proves `growthTables_sound` for every total completion of each partial table. More importantly, `growthTables_source_sound` transports those conclusions through `CryptidsHaltIff.conjecture_nonhalts_iff_agent8_never` to the original `ConjectureMachines.Machine 6 2` halting predicate. This is the explicit source-semantics bridge missing from the earlier checkpoint.
+
+The file also defines `raw10F1GrowthRemainder := graftBoxes raw10ShortRemainder growthTables`, proves its pairwise disjointness and exact complement characterization, and supplies `raw10CoverWithF412F1Growth`. Thus the 46 certificates can be consumed by the existing Raw10 parent cover without dropping any unresolved box: the remaining obligations are exactly the boxes in `raw10F1GrowthRemainder`. This is a conditional parent theorem, not a completed Raw10 or BB(6) cover.
+
+Reused `.github/workflows/agent13-coverage.yml` and `tools/ci/agent13-coverage-steps.sh` with target `weighted-tnf-f412-f1-growth-source`; run **46279154626** was queued at 15:34:14Z on commit `69e346fa4a0c29739c65aca80167c2bf5be9a0a8`. The workflow compiles the new root and audits all leaf theorem profiles plus the source bridge and exact graft. Treat the result as pending until its failed-job log or success status is inspected.
+
+Accounting caution: the checked-in `F412F1OpenManifest.json` currently has 100 open entries (4 + 7 + 3 + 47 + 9 + 30). The previous paragraph above reports 88 remaining after removing 46 keys from an earlier registry. Those counts refer to different snapshots/registries or a stale manifest; do not use 88 as the current open-manifest count until the exact key mapping is reconciled. The 46 proof-bearing tables are listed in `F412F1SourceGraft.lean`; the generator's `known` registry in `generate-f412-tree-f1.cjs` is the authoritative key-to-module mapping.
+
+Next: inspect run 46279154626 using the GitHub Actions failed-job log path; if it passes, update the exact parent-graft synthesis and ask Agent 49 to integrate the new source-certified residual. Separately inspect the seven earlier F1 parent-disposition runs; they are not full closures while their openTables premises remain.
