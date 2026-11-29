@@ -83,8 +83,11 @@ def evalCert : (fuel : Nat) → (p : Scan) → (w : List Tok) → Option (Certif
       let h ← evalCert f (.M 0) w
       return liftReturn (24+16*k) (6*(k+1)) h (fun r => pre (repeats Y (k+1)) r) (fun g => List.replicate (k+1) Tok.v ++ g)
         (fun r => by
-              have h := NestedFatal.markedV_flush k (gTape w) r
-              convert h using 1 <;> first | rfl | omega | simp [entry,gTape,bits,repeats,NestedFatal.pre_repeat_succ,NestedFatal.pre_repeat_succ_right]) (fun g r => by rw [tape_vs]; exact restoreVs (k+1) (gTape g) r)
+              rw [show 24+16*k = 14+6*k+2+10*k+8 by omega]
+              change run _ (d (cons true (pre V (gTape w))) (pre (repeats X k) (pre Y r))) =
+                some (d (cons true (gTape w)) (pre Y (pre (repeats Y (k+1)) r)))
+              rw [← NestedFatal.pre_repeat_succ_right Y k r]
+              exact NestedFatal.markedV_flush k (gTape w) r) (fun g r => by rw [tape_vs]; exact restoreVs (k+1) (gTape g) r)
     | .M k,.c::w => none
     | .P,.c::w => do
       let h ← evalCert f .E w
