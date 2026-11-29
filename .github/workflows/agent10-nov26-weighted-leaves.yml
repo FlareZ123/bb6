@@ -183,6 +183,7 @@ jobs:
                 # same pinned Raw140 environment: twelve exact low exits,
                 # followed by the double-ones/marked-BL frontier composition.
                 python im-results/agent10-nov26-cryptids/generate_raw140_marker_low.py > im-results/agent10-nov26-cryptids/Raw140BMarkerLow.lean
+                python im-results/agent10-nov26-cryptids/generate_raw140_marker_exception.py > im-results/agent10-nov26-cryptids/Raw140BMarkerExceptional.lean
                 python tools/lean_compile_closure.py --workdir /tmp/raw140-bmarker-cover --jobs 3 --lean /tmp/raw140-lean --override CryptidsTapeAdapter=im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean im-results/agent10-nov26-cryptids/Raw140BMarkerCover.lean 2>&1 | tee /tmp/nov26-axioms/Raw140BMarkerCover.log
                 for t in route62 route64 route6221 route6421 route6405 route62542 route64462 route64464 route6446221 route6446421 route6446405 route64462542; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarkerLow.$t"
@@ -190,10 +191,12 @@ jobs:
                 for t in high43 high74; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarker.$t"
                 done
-                for t in lowRaw low high43_frontier high74_frontier; do
+                python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarkerExceptional.cCounterToPrep31"
+                for t in lowRaw low high43_frontier high74_frontier exceptionalPost lowPost high43_post high74_post; do
                   python im-results/agent4-raw109/audit_axioms.py /tmp/nov26-axioms/Raw140BMarkerCover.log "Raw140BMarkerCover.$t"
                 done
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerLow.lean /tmp/nov26-axioms/
+                cp im-results/agent10-nov26-cryptids/Raw140BMarkerExceptional.lean /tmp/nov26-axioms/
                 cp im-results/agent10-nov26-cryptids/Raw140BMarkerCover.lean /tmp/nov26-axioms/
               fi
               exit 0
