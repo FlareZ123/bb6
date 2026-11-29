@@ -831,8 +831,8 @@ jobs:
           test -f "$LEDGER_GENERATED/Raw54RBResidualClosed.lean"
           python im-results/agent13-coverage/unpack.py
           python "$D/rb_prefix.py" "$TREE" "$BANK" "$G" ROOT "$MAX_NODES" "$GREEDY_DIM"
-          NS=BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranch_Closed.cover
-          python tools/lean_compile_closure.py --source-root "$G" --source-root "$LEDGER_GENERATED" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --precompiled-manifest "$MANIFEST" --precompiled-dir "$LEDGER_COMPILED" --label "Raw54 E1=1RB complete child Cover" --theorem "$NS" --parent-table '1RB---_1RC---_0RD---_1LD0LE_---1RB_------' --weighted-bound 100000 --provenance-input "$TREE" --provenance-input "$BANK" --provenance-input "$D/one-rb-recipes.json" --provenance-input "$D/one-rb-far.tsv" --provenance-input "$LEDGER_GENERATED/Raw54RBResidualClosed.lean" "$G/Raw54RBChoiceBranch_Closed.lean" 2>&1 | tee "$W/check.log"
+          NS=BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranchClosed.cover
+          python tools/lean_compile_closure.py --source-root "$G" --source-root "$LEDGER_GENERATED" --workdir "$W/compiled" --jobs 2 --manifest "$W/compiled/manifest.json" --precompiled-manifest "$MANIFEST" --precompiled-dir "$LEDGER_COMPILED" --label "Raw54 E1=1RB complete child Cover" --theorem "$NS" --parent-table '1RB---_1RC---_0RD---_1LD0LE_---1RB_------' --weighted-bound 100000 --provenance-input "$TREE" --provenance-input "$BANK" --provenance-input "$D/one-rb-recipes.json" --provenance-input "$D/one-rb-far.tsv" --provenance-input "$LEDGER_GENERATED/Raw54RBResidualClosed.lean" "$G/Raw54RBChoiceBranchClosed.lean" 2>&1 | tee "$W/check.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/check.log" "$NS"
       - uses: actions/upload-artifact@v4
         if: always()
