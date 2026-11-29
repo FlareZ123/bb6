@@ -1,0 +1,53 @@
+name: Agent23 Raw34 D1=1RD exact ten-live source consumer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: a23-c1rb-complete
+          run-id: 46232732657
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/a23-c1rb-accepted
+      - name: Consume the accepted C1=0RB theorem in the exact D1 split
+        run: |
+          set -euo pipefail
+          A=/tmp/a23-c1rb-accepted
+          W=/tmp/a23-d1rd-live10
+          D=im-results/agent23-raw34-frontier
+          mkdir -p "$W"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$A/imports" --jobs 2 \
+            --precompiled-manifest "$A/manifest.json" --precompiled-dir "$A/build" \
+            --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDLive10.cover_from_live \
+            --parent-table '1RB---_1RC---_0RD---_1LC1RD_------_------' --weighted-bound 431 \
+            --artifact-name a23-d1rd-live10 \
+            "$D/Raw34D1RDLive10.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDLive10.cover_from_live'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-d1rd-live10
+          path: |
+            /tmp/a23-d1rd-live10/build/
+            /tmp/a23-d1rd-live10/manifest.json
+            /tmp/a23-d1rd-live10/closure.log
+            /tmp/a23-c1rb-accepted/imports/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
