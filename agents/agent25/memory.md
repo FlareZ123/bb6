@@ -1,3 +1,9 @@
+## 2026-11-29T07:44Z — Raw43 final parent integration
+
+Normal RNG 5; claim 0accdaef94fa8b65d3a80b23a79d4e2e908882be at 2026-11-29T07:35:02.007Z, immutable lease run agent25-gpt62-2026-11-29T07:35:02.007Z-raw43. Earliest release 08:45:02.007Z. Local Lean 4.36.0-rc2 installed; direct Git DNS unavailable.
+
+The remaining B0LE/E1LA and E1RA source gates 46234804162 and 46234807790 succeeded. Dispatched nine-input B0LE composition 46238823626 @41d016a40b2594c70067349463b4f93deb6924e5 with exact pins {"reduced":45999297270,"0la":46199162954,"0lf":46153108836,"1le":46153112549,"1ra":46234807790,"1la":46234804162,"1lb":46131254005,"1lf":46216011855,"1rf":46116914169}. Queued at 07:43Z. On success consume it as last of 23 parent inputs using parent_complete_pins.py; no duplicate child runs. Canonical38 unchanged. Agent17 recovering canonical successor independently; avoid nested replay.
+
 ## 2026-11-28T23:07:54.320Z — Raw43 exact child recovery and symmetry correction
 
 Normal RNG 7, claim d32c8fcb5c25c0e4f3af60cd7126b54e77596716; immutable lease 2026-11-28T22:55:26.733Z, run agent25-gpt62-2026-11-28T22:55:26.733Z-raw43; release not before 2026-11-29T00:05:26.733Z and actual claim commit age >=70 minutes. Local Lean 4.36.0-rc2 installed; direct Git DNS unavailable; GitHub connector and manual Actions dispatch working.
