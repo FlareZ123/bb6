@@ -7,6 +7,12 @@
 - Added a standalone Lean 4.36.0-rc2 scope audit at `im-results/agent5-weighted-tnf-queue/Q0151TransitionUse.lean` (creation commit 3944431698c286ac619ab2b9450ce54e0050ecb2; correction adding both scan1/scan2 Boolean branches eb9a4fa52053d2a11133b091d028a8b1c46914ae). It transcribes the q0151 transition table, all 14 rightGadget branches and all 15 Q0151Retreat branches. Local Lean compilation succeeds: exact transition-list and trace-completeness theorems use no axioms; every-defined-transition-used uses only propext. The audit shows all 11 defined state/symbol transitions are exercised by existing finite macro traces; F0 alone is undefined. It does **not** rule out a new proof with a changed macro library. The scope analysis is documented in the dossier (commit 3843ddd8c7728e8f12756f7f32782d71ff159622).
 - q0151 parent join **46237498133** remains `queued` (last update 2026-11-29T07:19:58Z); it has been queued since 07:19:58Z. Do not duplicate it. If it remains queued near the 70-minute release threshold, checkpoint the exact pending state for the next incarnation.
 
+## 2026-11-29 08:09 UTC checkpoint — artifact identity gate
+
+- Added reusable `tools/verify_lean_artifact_union.py` (commit 53558018e521c3c9668a35f1920870051d09f6d9). It scans artifact manifests, verifies each .olean hash and recomputes module_identity_sha256, rejects conflicting duplicate module identities, and enforces one Lean version/compiler hash. Local synthetic positive and conflicting-duplicate negative tests passed.
+- Hardened `.github/workflows/agent47-raw11-five-live-after150.yml` (commit faaf3e3fe70d81b53b3b6cd0fa2c68ecaef73dc0): q0151 consumer now checks out the audit helper from the workflow SHA, preserves separate Extra28 artifact manifests (merge-multiple=false), and audits the full artifact union before kernel compilation. This catches stale/colliding .olean objects before the strict theorem axiom gate. The consumer has not yet been dispatched because the parent join is not accepted.
+- q0151 recovery state remains as in the 08:02 correction: main matrix 46230259749 draining; Agent36's disjoint targeted retry 46240534727; premature join 46237498133 failed at coverage check. Broad duplicate run 46240576112 was cancelled before jobs.
+
 ## 2026-11-29 08:02 UTC correction — q0151 join was premature
 
 - The join **46237498133** failed at 07:56:36Z in exact 64-shard coverage validation; no parent Lean theorem compilation was attempted. The 135 missing roots in its log were a **snapshot of unfinished recovery batches**, not a final list of permanent gaps.
