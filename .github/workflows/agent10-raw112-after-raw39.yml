@@ -109,6 +109,7 @@ jobs:
           [[ "$ONELE_RUN" =~ ^[0-9]+$ ]]
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent10-raw112-canonical38/consume.py
+          python im-results/agent10-raw112-canonical38/test_preserve_raw39_metadata.py
           python im-results/agent13-coverage/unpack.py
           python im-results/agent10-raw112-canonical38/consume.py \
             --work /tmp/a10-raw112-after-raw39 \
@@ -117,6 +118,18 @@ jobs:
             | tee /tmp/a10-raw112-after-raw39.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
           cat /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
+      - name: Require Raw39 source metadata for Canonical37 export
+        if: ${{ inputs.raw47_full }}
+        run: |
+          set -euo pipefail
+          evidence=/tmp/a10-raw112-after-raw39/evidence
+          if [[ -s "$evidence/raw39-source-preservation-error.txt" ]]; then
+            cat "$evidence/raw39-source-preservation-error.txt" >&2
+            exit 1
+          fi
+          for name in raw39-parent-accepted.json raw39-la-source-manifest.json raw39-object-merge.json; do
+            test -s "$evidence/$name" || { echo "Missing required Raw39 export evidence: $name" >&2; exit 1; }
+          done
       - name: Source-check exact Raw44 membership in authenticated Canonical37
         if: \${{ inputs.raw44_membership }}
         run: |
