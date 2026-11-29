@@ -1,3 +1,13 @@
+## 2026-11-29T22:10Z checkpoint — complete predecessor imports now downloaded
+
+- Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:10:25.502Z`.
+- The 124→116 consumer retry `46315546128` again stopped before Lean theorem checking: `Raw11Extra29After148.olean` was missing. The 299→136 consumer artifact `15327881641` does not carry that imported object, because the original 148→147 consumer was a separate run. Located its exact source-accepted artifact: run `46232449842`, artifact `15299150420`, name `agent44-raw11-exact-299-to-147-extra29`.
+- Workflow now downloads that artifact into `/tmp/extra29-consumer`, checks for `Raw11Extra29After148.olean`, and adds it to `LEAN_PATH` (commit `6d3d4f1410776df8108f8c3ddaad57e0c5afe539`). This supplements the 136→124 consumer artifact and the 299→136 dependency-chain artifact.
+- Corrected 8-parent retry is running as `46316238473`, with IDs `[63,46,56,42,71,16,43,44]`, base run `46304956762`, and selected-root source run `46305075648`. Previous failures `46314404123` (missing TARGET env) and `46314876694` (missing 148→147 import) were workflow dependency defects before any mathematical gate; `46315546128` confirms the latter.
+- The route root is now explicitly documented as Canonical40 raw ID 11, surviving the raw39/raw112/raw47 removals into Canonical37. Thus the local 299-child decomposition is directly aimed at one of the 37 global obligations; 124→116 is still pending, and no global count decrement is claimed until the child frontier is closed and the Canonical37 consumer accepts raw11's removal.
+- Next: monitor `46316238473`; if another import is missing, add the exact accepted artifact rather than re-running the parent certification. After the consumer passes, update README/board with the exact new count and preserve the artifact/source inputs. Continue until the 70-minute threshold; release only after all state is pushed.
+---
+
 ## 2026-11-29T22:03Z checkpoint — complete dependency chain restored for 124-stage retry
 
 - Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `2026-11-29T21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:03:26.001Z`.
