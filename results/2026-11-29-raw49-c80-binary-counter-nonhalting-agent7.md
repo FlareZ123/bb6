@@ -1,0 +1,57 @@
+# Raw49 C80/800358: an all-completions binary-counter nonhalting cylinder
+
+## Theorem
+
+Consider the six-state, two-symbol partial machine
+
+`1RB---_1RC1RF_0RD1LE_1LD1RC_1RA0LE_0RC0RE`.
+
+Its transition table is:
+
+| State | Read 0 | Read 1 |
+|---|---|---|
+| A | 1RB | undefined |
+| B | 1RC | 1RF |
+| C | 0RD | 1LE |
+| D | 1LD | 1RC |
+| E | 1RA | 0LE |
+| F | 0RC | 0RE |
+
+**Every total machine compatible with this partial table runs forever from the blank tape.** The sole undefined entry is A1, and the blank-start orbit never depends on its completion.
+
+## Exact counter/sweep orbit
+
+Use the repository's zipper-stack convention, with the scanned cell first in each stack. Let
+
+- (Z(k)=0^k);
+- (P=0011);
+- (operatorname{enc}(w)) replace each bit of (w) by three copies of that bit;
+- (operatorname{inc}(w)) increment the finite little-endian binary word (w), extending it on overflow;
+- (operatorname{lead}(w)) count the initial 1s of (w) (the low-order carry length).
+
+Define the section configuration
+[
+C(n,w)=langle A,[0,1],Z(6),P^n,Z(5),operatorname{enc}(w)angle.
+]
+
+The source proof establishes the exact parametric recurrence
+[
+operatorname{run}(C(n,w),,118+18n+8operatorname{lead}(w))
+   = C(n+1,operatorname{inc}(w))
+]
+for every (ngeq 0) and every finite binary word (w). This is not a bounded simulation: the proof decomposes the transition sequence into a setup, a rightward block sweep, a carry/erase phase, a leftward sweep, and a final return. The carry lemma is by induction on arbitrary (w), including the all-ones overflow case.
+
+The authentic blank run reaches (C(1,[1])) after exactly 124 primitive steps. Set (w_0=[1]), (w_{k+1}=operatorname{inc}(w_k)), and (C_k=C(k+1,w_k)). The recurrence gives an infinite sequence of defined runs from (C_0), each with strictly positive cost (at least 136 steps). Thus the partial machine's blank orbit never queries A1 and never halts. Every compatible total completion follows this same orbit.
+
+## Formal verification
+
+- Exact source: [Raw49C80Counter.lean](../im-results/agent7-raw49-transfer/Raw49C80Counter.lean), theorem `BB6.Agent7Raw49C80Counter.never`.
+- Reusable sweep semantics: [SweepPumping.lean](../im-results/agent31-three-hole-tnf/SweepPumping.lean).
+- Lean 4.36.0-rc2 source gate: the `witnesses` job in [run 46273928926](https://github.com/FlareZ123/bb6/actions/runs/46273928926) succeeded and uploaded the compiled common witness closure as [artifact 15315447411](https://github.com/FlareZ123/bb6/actions/runs/46273928926/artifacts/15315447411). The workflow compiles this source against the accepted Progress97 dependency objects and rejects nonstandard axioms, `sorryAx`, and `native_decide`.
+- The source's `#print axioms` audit for `growth` and `never` reports only `propext` and `Quot.sound`.
+
+The recurrence replaces the earlier proposed constant 84-step C80 pump in the separate Agent19 dossier; that recurrence was withdrawn because it does not match the actual orbit. The current theorem uses the variable cost (118+18n+8operatorname{lead}(w)) and the exact binary carry.
+
+## Scope
+
+This is a complete all-completions nonhalting theorem for one one-hole residual (literal key 800358) inside the seven-hole Raw49 parent. It is not the complete Raw49 parent Cover, does not consume Raw49 from Canonical37, and does not establish a universal BB(6) upper bound. The remaining 95-child Raw49 parent join and its downstream global membership/consumption are separate obligations.
