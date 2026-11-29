@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Reconstruct preserved E2 recipes and check the whole source-connected branch.
+set -euo pipefail
+: "${B:?B1 code}"
+: "${GH_TOKEN:?GitHub Actions token}"
+ROOT="$(pwd)"
+D="$ROOT/im-results/agent48-raw10-box11"
+WORK=/tmp/box11-e2
+mkdir -p "$WORK/deps" /tmp/box11-zips
+for id in 15158192432 15250836225; do
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/box11-zips/$id.zip"
+done
+printf '%s\n' \
+ '783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9  /tmp/box11-zips/15158192432.zip' \
+ 'bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706  /tmp/box11-zips/15250836225.zip' | sha256sum -c -
+unzip -q /tmp/box11-zips/15158192432.zip -d "$WORK/deps"
+unzip -p /tmp/box11-zips/15250836225.zip | tar xz -C "$WORK"
+cp "$D"/{scan.py,Box11Core.lean,Box11BranchCore.lean,Box11Join.lean,e2-branch-tools.json.zlib.b64,e2-wide-tools.json.zlib.b64} "$WORK/"
+cd "$WORK"
+export LEAN_PATH="$WORK:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof"
+lean --version
+python3 - <<'PY'
+import base64,hashlib,json,pathlib,zlib
+for f,h in [('e2-branch-tools.json.zlib.b64','669a55ee566958d485772d946a7fd39500570055ba133387799ff66edd6f6cf5'),('e2-wide-tools.json.zlib.b64','ec7eddd07ffb25b7ec707ec8d2e843f397c1083fbc1f7db7b1040057b3383e77')]:
+    raw=zlib.decompress(base64.b64decode(pathlib.Path(f).read_text()))
+    assert hashlib.sha256(raw).hexdigest()==h
+    for name,source in json.loads(raw).items():pathlib.Path(name).write_text(source)
+PY
+for m in Box11Core Box11BranchCore Box11Join; do
+  lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+done
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
+python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "E2B${B}Cover.log"
+P="E2B$B"
+grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
+mkdir -p /tmp/box11-e2-output
+tar czf "/tmp/box11-e2-output/${P}.tar.gz" "${P}"*.lean "${P}"*.olean "${P}Cover.log" Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
+cp "${P}Cover.log" /tmp/box11-e2-output/
