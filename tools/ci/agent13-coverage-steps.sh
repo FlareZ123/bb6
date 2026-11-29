@@ -1897,7 +1897,7 @@ fi
 CACHE_MANIFEST=${cache_manifests[0]}
 CACHE_DIR=$(dirname "$CACHE_MANIFEST")
 echo "Using pinned D17V21 cache manifest: $CACHE_MANIFEST"
-python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --precompiled-manifest "$CACHE_MANIFEST" --precompiled-dir "$CACHE_DIR" --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child $d $v" --weighted-bound "$b" --artifact-name raw10-box33-cylinder --provenance-input "$D/replay_cylinder.py" --provenance-input "$D/replay_direct.py" --provenance-input "$D/pack_shards.py" --provenance-input im-results/agent48-raw139-f1-oneLA/autopump.py --provenance-input im-results/agent19-raw40-cut/emit_autopump.py "$D/generated/$F/${F}Closure.lean" | tee /tmp/raw10-box33-cylinder.log
+python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --precompiled-manifest "$CACHE_MANIFEST" --precompiled-dir "$CACHE_DIR" --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child $d $v" --weighted-bound "$b" --artifact-name raw10-box33-cylinder --provenance-input "$D/replay_cylinder.py" --provenance-input "$D/replay_direct.py" --provenance-input "$D/pack_shards.py" --provenance-input "$D/auto_run_summary.js" --provenance-input "$D/run_summary_search.js" --provenance-input "$D/emit_run_summary.py" --provenance-input im-results/agent48-raw139-f1-oneLA/autopump.py --provenance-input im-results/agent19-raw40-cut/emit_autopump.py "$D/generated/$F/${F}Closure.lean" | tee /tmp/raw10-box33-cylinder.log
 python im-results/agent4-raw109/audit_axioms.py /tmp/raw10-box33-cylinder.log "BB6.Agent13.$F.sourceBound"
 cp /tmp/raw10-box33-cylinder.log "$W/lean.log"
 ;;
