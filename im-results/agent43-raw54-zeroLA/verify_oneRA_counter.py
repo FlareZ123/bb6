@@ -87,6 +87,12 @@ def I(n):
 def Q(n):
     return cfg((3, 3) + (2,)*n + add_first(E(n+1), 4))
 
+def D(n):
+    # rawstep's left string includes the current cell; the Lean O.l stack
+    # starts immediately to its left. At this boundary the current cell is 1.
+    left = "1" + "0" + "1"*5 + "0" + "1110"*n + "1"*4
+    return (3, left, gap_word(E(n)))
+
 def verify(limit=50):
     parsed = {name: parse(table) for name, table in TABLES.items()}
     for name, p in parsed.items():
@@ -98,7 +104,10 @@ def verify(limit=50):
             else:
                 pi = 16*n + 45 + RB(n)
                 qi = 16*n + 50
-            assert run(p, P(n), pi) == I(n), (name, n, "P->I")
+            prefix = 4*n + 17 if name == "A" else 6*n + 19
+            carry = 10*n + 26 + (RA(n) if name == "A" else RB(n))
+            assert run(p, P(n), prefix) == D(n), (name, n, "P->D")
+            assert run(p, D(n), carry) == I(n), (name, n, "D->I")
             assert run(p, I(n), 7) == Q(n), (name, n, "I->Q")
             assert run(p, Q(n), qi) == P(n+1), (name, n, "Q->P")
         print(f"{name}: seed and all three macros verified for n < {limit}")
