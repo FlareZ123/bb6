@@ -9,9 +9,14 @@ on:
         default: phases
         required: true
       anchor_run_id:
-        description: Run containing the source-checked blank anchor artifact
+        description: Run containing the generated blank anchor artifact
         type: string
         default: '46244101134'
+        required: false
+      anchor_source_run_id:
+        description: Optional run containing the recompiled anchor artifact with cached oleans
+        type: string
+        default: ''
         required: false
       phase0_run_id:
         description: Run containing the blank-to-phase-zero artifact
@@ -285,11 +290,20 @@ jobs:
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent31-three-hole-tnf/generate_four_hole.py
       - name: Restore source-checked blank anchor artifact
+        if: inputs.anchor_source_run_id == ''
         uses: actions/download-artifact@v4
         with:
           name: f344-blank-anchor
           path: /tmp/a50-f344/artifact
           run-id: ${{ inputs.anchor_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore recompiled anchor artifact with cached oleans
+        if: inputs.anchor_source_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-anchor-source
+          path: /tmp/a50-f344/artifact
+          run-id: ${{ inputs.anchor_source_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate phase-zero GPath and compose with blank anchor
         run: |
@@ -307,9 +321,17 @@ jobs:
         run: |
           set -euo pipefail
           d=im-results/agent50-f344-block-transducer
-          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
-            --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-phase0 \
-            "$d/BlankPhase0.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          if [ -n "${{ inputs.anchor_source_run_id }}" ]; then
+            python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+              --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-phase0 \
+              --precompiled-manifest /tmp/a50-f344/artifact/manifest.json \
+              --precompiled-dir /tmp/a50-f344/artifact/compiled \
+              "$d/BlankPhase0.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          else
+            python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+              --manifest /tmp/a50-f344/manifest.json --label f344-blank-to-phase0 \
+              "$d/BlankPhase0.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          fi
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log BB6.Agent50F344Finite.blank_to_phase0_preEvent
       - uses: actions/upload-artifact@v4
         if: always()
@@ -317,6 +339,7 @@ jobs:
           name: f344-blank-to-phase0
           path: |
             /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/compiled/
             /tmp/a50-f344/audit.log
             im-results/agent50-f344-block-transducer/AnchorEndpoint.lean
             im-results/agent50-f344-block-transducer/HierAnchor*.lean
