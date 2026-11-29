@@ -1,19 +1,6 @@
 function generator(aids){
  const move=i=>`${+(i>=12)}${i%12>=6?"R":"L"}${"ABCDEF"[i%6]}`, moves=Array.from({length:24},(_,i)=>move(i)), leanMove=i=>`⟨${i>=12},${i%12>=6},${i%6}⟩`, slot=s=>`(${s>>1},${!!(s&1)})`, base=["1RB","---","1LC","---","1RF","0LD","0RE","1LB","1RC","---","---","0RA"];
- const known=[
- {a:10,f:18,b:1,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p0",never:"never0"},
- {a:18,f:22,b:20,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p1",never:"never1"},
- {a:22,f:7,b:14,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p2",never:"never2"},
- {a:22,f:14,b:5,s:3,mod:"F412HardNGramFour",ns:"BB6.Agent26F412HardNGram",p:"p3",never:"never3"},
- {a:4,f:3,b:15,s:3,mod:"F412UnarySweepA10LE",ns:"BB6.Agent26F412UnarySweep",p:"p",never:"never"},
- {a:21,f:6,b:23,s:9,mod:"F412AlternatingSweep",ns:"BB6.Agent26F412AlternatingSweep",p:"p false",never:"never false"},
- {a:21,f:16,b:23,s:9,mod:"F412AlternatingSweep",ns:"BB6.Agent26F412AlternatingSweep",p:"p true",never:"never true"},
- {a:22,f:18,b:14,s:3,mod:"F412TripleSweep",ns:"BB6.Agent26F412TripleSweep",p:"p false",never:"never false"},
- {a:22,f:7,b:9,s:3,mod:"F412TripleSweep",ns:"BB6.Agent26F412TripleSweep",p:"p true",never:"never true"},
- {a:22,f:18,b:9,s:3,mod:"F412ThreePhase",ns:"BB6.Agent26F412ThreePhase",p:"p",never:"never"},
- {a:3,f:15,b:17,s:3,mod:"F412Drift",ns:"BB6.Agent26F412Drift",p:"p",never:"never"}
- ];
- for(const x of known){const t=base.slice();t[1]=move(x.a);t[10]=move(x.f);t[x.s]=move(x.b);x.key=t.join("")}
+ const known=[{"key":"1RB1RE1LC1LD1RF0LD0RE1LB1RC1RA---0LB","mod":"F412F1UnaryFamily","ns":"BB6.Agent26F412F1Unary","p":"p .zeroLB","never":"never .zeroLB"},{"key":"1RB1RE1LC1LD1RF0LD0RE1LB1RC1RA---0LE","mod":"F412F1UnaryFamily","ns":"BB6.Agent26F412F1Unary","p":"p .zeroLE","never":"never .zeroLE"},{"key":"1RB1RE1LC1LD1RF0LD0RE1LB1RC1RA---1LB","mod":"F412F1UnaryFamily","ns":"BB6.Agent26F412F1Unary","p":"p .oneLB","never":"never .oneLB"},{"key":"1RB1RE1LC1LD1RF0LD0RE1LB1RC1RA---1LE","mod":"F412F1UnaryFamily","ns":"BB6.Agent26F412F1Unary","p":"p .oneLE","never":"never .oneLE"},{"key":"1RB1RE1LC1LD1RF0LD0RE1LB1RC1RA---1RB","mod":"F412F1UnaryFamily","ns":"BB6.Agent26F412F1Unary","p":"p .oneRB","never":"never .oneRB"}];
  const sim=(t,max=10000)=>{let h=0,q=0,o=new Set();for(let n=0;n<=max;n++){let s=q*2+Number(o.has(h)),m=t[s];if(m==="---")return {n,s};if(n===max)return null;if(m[0]==="1")o.add(h);else o.delete(h);h+=m[1]==="R"?1:-1;q=m.charCodeAt(2)-65;}return null};
  function ngram(t,k,cap=120000){const M=1<<k,mask=M-1,MM=M*M,tr=t.map(m=>m==="---"?-1:12*Number(m[0])+6*(m[1]==="R")+m.charCodeAt(2)-65), edges=[new Uint8Array(M),new Uint8Array(M)], waits=[[],[]], seen=new Set(),todo=[];edges[0][0]=edges[1][0]=1;let fail=false;
  const add=(s,l,r)=>{let id=s*MM+l*M+r;if(seen.has(id))return;seen.add(id);todo.push(id);if(tr[s]<0||todo.length>cap)fail=true;};

@@ -8752,7 +8752,16 @@ jobs:
           set -euo pipefail
           if [ "$TARGET" = weighted-tnf-f412-tree-f1 ]; then
             prefix=F1
-            case "$LABEL" in 0LF|1LA|1LF) ;; *) exit 2 ;; esac
+            case "$LABEL" in 0LB|0LF|1LA|1LB|1LF|1RB) ;; *) exit 2 ;; esac
+            case "$LABEL" in
+              0LB) code=1 ;;
+              0LF) code=5 ;;
+              1LA) code=12 ;;
+              1LB) code=13 ;;
+              1LF) code=17 ;;
+              1RB) code=19 ;;
+            esac
+            (cd im-results/agent26-proof-witness && node generate-f412-tree-f1.cjs "$code")
           else
             prefix=A1
             case "$LABEL" in 0LC|0LD|0LE|0LF|0RD|0RE|1LA|1LC|1LD|1LE|1LF|1RA|1RD|1RE|1RF) ;; *) exit 2 ;; esac

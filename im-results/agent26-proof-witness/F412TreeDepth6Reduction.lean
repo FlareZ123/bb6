@@ -120,7 +120,8 @@ theorem fResidualSound110Leaf (B : Nat) (hB : fMoves+1 ≤ B)
         · exact Or.inl hb
         · exact Or.inr (Or.inl hl)
       · refine Or.inr (Or.inr ⟨e, ?_, hc⟩)
-        simp [fRemaining110,he,ht,ho]
+        simp [fRemaining110,he,ht]
+        exact ho
 
 #print axioms fTreeClosed_sound
 #print axioms fRemaining110_length
