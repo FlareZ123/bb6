@@ -1,3 +1,32 @@
+# Current status — 2026-11-29 18:49 UTC
+
+This section supersedes older run-status statements below. Raw55 is still an open conditional frontier; **no exact BB(6) value or universal BB(6) upper bound is claimed**.
+
+## Current local refinement route
+
+- The canonical Raw55 first-hole cut has 274 five-hole residual tables. The three all-time sweep cylinders remove indices 5, 146 and 233, leaving 271.
+- The RA/RE/LC/1RD sibling branch data give a candidate 241-residual base. Their combined `Raw55SiblingProgressAccepted.refined` source integration is being checked, not yet counted as accepted.
+- The additional 0RB/0RD/0RF branches match 12, 6 and 14 base residuals. The 0RF branch is source-accepted (run 46190856366); RB and RD are being checked together with the base.
+- The ten E1=0RC C1 subparents are individually source-accepted: Stage 1 run **46265523066** proves four, and Stage 2 run **46267164990** proves six plus the nineteen recursive nonhalting families in `Raw55ZeroRCRecursion.lean`. In raw-cut order their exact row indices are Z0LE=81, Z0RE=83, Z0RF=84, Z1LA=85, Z1LB=86, Z1LC=87, Z1LE=88, Z1RD=90, Z1RE=91 and Z1RF=92. They are distinct from the sweep rows and from the other E1 sibling cylinders.
+- `Raw55ParentRefinementRBRDRF.lean` states the local 209-residual refinement; integrated source gate **46295914610** is in progress.
+- `Raw55ParentRefinementRBRDRFZ0RC.lean` composes that local theorem with the ten accepted 0RC subparents, targeting 199 residuals. The workflow now regenerates the ten Z* source modules and audits the two stage theorems, all ten branch Covers, and the nineteen recursion theorems. Integrated run **46297230516** is queued.
+- The 0LB branch has eight further candidate matches (run **46295079975**, in progress); the 1RC branch has twelve raw-cut matches, one already the 1RC sweep row, hence eleven further candidates (run **46294951355**, in progress). If both individual Covers and a later local consumer pass, they could reduce 199 to 180 residuals. This is a target, not an accepted result.
+- The three-branch local 209 frontier leaves (209/625=33.44\%) of the Raw55 parent's completion mass unresolved. The 199 target leaves (199/625=31.84\%). The mass identities in the Lean modules include all previously discharged sweep/sibling cylinders; they do not say the new branches alone remove that fraction.
+
+## Global Canonical37 integration remains separate
+
+The attempted global graft run **46294781248** failed because its source closure imported generated `Raw39LAComplete`, which was absent from the indexed source roots. The Raw55 branch generators completed their candidate audits; this was a missing global source dependency, not a counterexample to a Cover. Keep `Raw55Canonical37GraftRBRDRF.lean` as a separate, unvalidated global consumer. Do not block source acceptance of the local Raw55 parent theorem on rebuilding the entire Canonical37 package.
+
+The existing `weighted-tnf-raw55-sibling-progress` target now compiles the local parent-refinement module rather than the global graft. Its current script includes the 0RB/0RD/0RF and 0RC source roots, provenance inputs, and axiom audit. Intermediate work remains in `im-results/`; do not promote it to `results/` until an integrated source-accepted theorem merits an academic result.
+
+## Recent diagnostic repairs
+
+- The shared `Raw55SiblingProgressAccepted.siblingMatch_sound` proof now explicitly unfolds the Boolean equation and uses `of_decide_eq_true` before destructing the four branch propositions (commit prefix `ff80a7a`).
+- `Raw55LongQuery.last_of_run` now states its hypothesis using `pack Agent31Pump.start`, avoiding an accidental autoImplicit `start` variable. The old LB run 46293859440 failed at this exact rewrite mismatch; the repair is in commit `a22825e`, and the new LB run includes it.
+- Arithmetic identities in the Agent25 source/graft files use kernel-reduced `by decide`, not an unimported `norm_num` tactic.
+
+---
+
 # Current status — 2026-11-29 17:05Z
 
 The Raw55 parent is **not yet completely covered**, and no exact BB(6) upper bound follows. The currently source-accepted Raw55 local complement remains the original 274 five-hole cylinders until the pending combined source gate passes.
