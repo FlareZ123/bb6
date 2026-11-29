@@ -6,6 +6,8 @@
 
 **New complementary direct-return band:** [OddBurstPump](OddBurstPump.md) gives exact zero-section translation and arbitrary repetition throughout the 5X–10X scaled deviation interval (with a wider exact guard), plus the all-odd-F-burst source criterion and authentic root applications. This complements the 1.5X–2.5X two-section band and second-resonance evacuation, but the remaining authentic root ancestry is open.
 
+**Double-resonance continuation (29 November):** [DoubleResonance.md](DoubleResonance.md) eliminates the scale from two successive resonances and derives an exact third Cantor equation, with a formally proved low-digit rejection criterion and source-level section-return theorem. The original-source CI passed the exact reduction and third-return prefix criterion; the expanded run also checked the double-endpoint cycle theorem and budget arithmetic. The uniform integrated wrapper has a follow-up check pending. No unbounded exclusion or authentic root closure is claimed.
+
 ## Mechanism
 
 Set U=6u+18, V=6u+3w. A two-step block from odd w, with neither output having first counter 0 or 11, is one of
