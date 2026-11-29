@@ -758,6 +758,7 @@ jobs:
                 f"{report['affected_modules']} affected modules")
           PY
       - name: Source-accept complete Raw47 Cover on the Raw112 Canonical38 lineage
+        id: raw47_full
         if: ${{ inputs.raw47_full }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -913,7 +914,7 @@ jobs:
           retention-days: 30
       - name: Export dependency-closed Canonical37 kernel environment
         id: export_canonical37
-        if: ${{ success() && inputs.raw47_full }}
+        if: ${{ always() && inputs.raw47_full && steps.raw47_full.outcome == 'success' }}
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
