@@ -1,9 +1,9 @@
-import F412F1GrowthAudit
+import F412F1AllKnownAudit
 import F412BoxGraft
 import CryptidsHaltIff
 
 /-!
-Source bridge and parent-graft integration for the 46 F412/F1 growth leaves.
+Source bridge and parent-graft integration for the 88 F412/F1 nonhalting leaves.
 
 Each leaf is a universal nonhalting theorem for every total completion of its
 partial transition table.  The source bridge transports that theorem through
@@ -120,13 +120,103 @@ def growthLeaves : List GrowthLeaf := [
     sound := BB6.Agent26F412F1BinaryPair.never true true },
 
   { table := BB6.Agent26F412F1Counter9.p,
-    sound := BB6.Agent26F412F1Counter9.never }
+    sound := BB6.Agent26F412F1Counter9.never },
+
+  { table := BB6.Agent26F412F1Unary.p .zeroLB,
+    sound := BB6.Agent26F412F1Unary.never .zeroLB },
+  { table := BB6.Agent26F412F1Unary.p .zeroLE,
+    sound := BB6.Agent26F412F1Unary.never .zeroLE },
+  { table := BB6.Agent26F412F1Unary.p .oneLB,
+    sound := BB6.Agent26F412F1Unary.never .oneLB },
+  { table := BB6.Agent26F412F1Unary.p .oneLE,
+    sound := BB6.Agent26F412F1Unary.never .oneLE },
+  { table := BB6.Agent26F412F1Unary.p .oneRB,
+    sound := BB6.Agent26F412F1Unary.never .oneRB },
+
+  { table := BB6.Agent26F412F1Auto.Case101.p,
+    sound := BB6.Agent26F412F1Auto.Case101.never },
+  { table := BB6.Agent26F412F1Auto.Case103.p,
+    sound := BB6.Agent26F412F1Auto.Case103.never },
+  { table := BB6.Agent26F412F1Auto.Case104.p,
+    sound := BB6.Agent26F412F1Auto.Case104.never },
+  { table := BB6.Agent26F412F1Auto.Case105.p,
+    sound := BB6.Agent26F412F1Auto.Case105.never },
+  { table := BB6.Agent26F412F1Auto.Case102.p,
+    sound := BB6.Agent26F412F1Auto.Case102.never },
+  { table := BB6.Agent26F412F1Auto.Case106.p,
+    sound := BB6.Agent26F412F1Auto.Case106.never },
+
+  { table := BB6.Agent26F412F1Auto.Case201.p,
+    sound := BB6.Agent26F412F1Auto.Case201.never },
+  { table := BB6.Agent26F412F1Auto.Case202.p,
+    sound := BB6.Agent26F412F1Auto.Case202.never },
+  { table := BB6.Agent26F412F1Auto.Case203.p,
+    sound := BB6.Agent26F412F1Auto.Case203.never },
+  { table := BB6.Agent26F412F1Auto.Case204.p,
+    sound := BB6.Agent26F412F1Auto.Case204.never },
+  { table := BB6.Agent26F412F1Auto.Case205.p,
+    sound := BB6.Agent26F412F1Auto.Case205.never },
+  { table := BB6.Agent26F412F1Auto.Case206.p,
+    sound := BB6.Agent26F412F1Auto.Case206.never },
+  { table := BB6.Agent26F412F1Auto.Case207.p,
+    sound := BB6.Agent26F412F1Auto.Case207.never },
+
+  { table := BB6.Agent26F412F1Auto.Case208.p,
+    sound := BB6.Agent26F412F1Auto.Case208.never },
+  { table := BB6.Agent26F412F1Auto.Case209.p,
+    sound := BB6.Agent26F412F1Auto.Case209.never },
+  { table := BB6.Agent26F412F1Auto.Case210.p,
+    sound := BB6.Agent26F412F1Auto.Case210.never },
+  { table := BB6.Agent26F412F1Auto.Case211.p,
+    sound := BB6.Agent26F412F1Auto.Case211.never },
+  { table := BB6.Agent26F412F1Auto.Case212.p,
+    sound := BB6.Agent26F412F1Auto.Case212.never },
+  { table := BB6.Agent26F412F1Auto.Case213.p,
+    sound := BB6.Agent26F412F1Auto.Case213.never },
+  { table := BB6.Agent26F412F1Auto.Case214.p,
+    sound := BB6.Agent26F412F1Auto.Case214.never },
+  { table := BB6.Agent26F412F1Auto.Case215.p,
+    sound := BB6.Agent26F412F1Auto.Case215.never },
+  { table := BB6.Agent26F412F1Auto.Case216.p,
+    sound := BB6.Agent26F412F1Auto.Case216.never },
+  { table := BB6.Agent26F412F1Auto.Case217.p,
+    sound := BB6.Agent26F412F1Auto.Case217.never },
+
+  { table := BB6.Agent26F412F1Auto.Case218.p,
+    sound := BB6.Agent26F412F1Auto.Case218.never },
+  { table := BB6.Agent26F412F1Auto.Case219.p,
+    sound := BB6.Agent26F412F1Auto.Case219.never },
+  { table := BB6.Agent26F412F1Auto.Case220.p,
+    sound := BB6.Agent26F412F1Auto.Case220.never },
+  { table := BB6.Agent26F412F1Auto.Case221.p,
+    sound := BB6.Agent26F412F1Auto.Case221.never },
+  { table := BB6.Agent26F412F1Auto.Case222.p,
+    sound := BB6.Agent26F412F1Auto.Case222.never },
+  { table := BB6.Agent26F412F1Auto.Case224.p,
+    sound := BB6.Agent26F412F1Auto.Case224.never },
+  { table := BB6.Agent26F412F1Auto.Case225.p,
+    sound := BB6.Agent26F412F1Auto.Case225.never },
+  { table := BB6.Agent26F412F1Auto.Case226.p,
+    sound := BB6.Agent26F412F1Auto.Case226.never },
+
+  { table := BB6.Agent26F412F1TwoCounter.A.p,
+    sound := BB6.Agent26F412F1TwoCounter.A.never },
+  { table := BB6.Agent26F412F1TwoCounter.B.p,
+    sound := BB6.Agent26F412F1TwoCounter.B.never },
+  { table := BB6.Agent26F412F1AlternatingCounter.p,
+    sound := BB6.Agent26F412F1AlternatingCounter.never },
+  { table := BB6.Agent26F412F1Doubling.p,
+    sound := BB6.Agent26F412F1Doubling.never },
+  { table := BB6.Agent26F412F1BudgetCounter.p,
+    sound := BB6.Agent26F412F1BudgetCounter.never },
+  { table := BB6.Agent26F412F1BudgetBinary.p,
+    sound := BB6.Agent26F412F1BudgetBinary.never }
 ]
 
-/-- The exact 46 partial tables used by the parent-box graft. -/
+/-- The exact 88 partial tables used by the parent-box graft. -/
 def growthTables : List PartialMachine := growthLeaves.map GrowthLeaf.table
 
-theorem growthLeaves_count : growthLeaves.length = 46 := by
+theorem growthLeaves_count : growthLeaves.length = 88 := by
   decide
 
 /-- Every table in the manifest carries a universal nonhalting proof. -/
