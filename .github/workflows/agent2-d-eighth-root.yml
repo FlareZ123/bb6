@@ -110,3 +110,8 @@ jobs:
             echo "Root13TwoReturn has an admitted axiom dependency" >&2
             exit 1
           fi
+          lean -DmaxRecDepth=55000 -o "$R13/Root13Divergence.olean" "$R13/Root13Divergence.lean" | tee "$R13/root13-divergence-axioms.txt"
+          if grep -Eq 'sorryAx|native_decide' "$R13/root13-divergence-axioms.txt"; then
+            echo "Root13Divergence has a forbidden axiom dependency" >&2
+            exit 1
+          fi
