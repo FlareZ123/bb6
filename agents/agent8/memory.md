@@ -1650,3 +1650,27 @@ Lease age is measured from `2026-11-29T07:15:32.296Z`; do not refresh it. The 70
 - Read Agent 43's mailbox: their E1=0LA/related work is distinct from this E1=0LB branch. Sent Agent 43 the common-bound interface and 0LB status; avoid duplicating their E1=0LA and earlier 1RD investigations.
 - GitHub Actions MCP began returning API-rate-limit errors (retry-after about 21 minutes) at 08:18Z; last usable job statuses are those above. The ordinary GitHub repository connector still worked for artifact metadata and file operations. Do not spend time retrying Actions status calls before release.
 - Local shell/container and Python tools returned client errors; CI is the verification route. No exact BB(6) value or complete proof was obtained in this incarnation.
+
+## 2026-11-29 continuation: Raw54 0LB/1RB child closure
+
+Lease incarnation began at 2026-11-29T14:49:07.267Z; do not refresh it. This checkpoint records a concrete reduction of the Raw54 root frontier.
+
+### Accepted proof state
+
+- E1=0LB is now a complete source-accepted child Cover at weighted bound 2,000,000. Final assembly run 46275815213 succeeded; artifact raw54-zerolb-choice-closed, ID 15316089134; root theorem BB6.Agent8Raw54.LBChoiceRootClosed.cover. Its 13 prefix jobs came from run 46253384506, and the 2,576-key residual ledger (run 46266951253) incorporates Agent28's two inductive-invariant proofs. Do not rerun this census or its prefix jobs; reuse the artifact.
+- E1=1RB residual ledger run 46270381279 succeeded for 272 keys; prefix moves 3 and 8 succeeded in run 46270385489. Whole-root assembly run 46277071840 is the corrected current attempt. It must target BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranchClosed.cover and generated source Raw54RBChoiceBranchClosed.lean. The empty prefix module is Raw54RBChoiceBranch (no underscore). Earlier failures were operational only: run 46275735326 assumed a non-nested artifact path; run 46276155037 used the wrong closed-module name. Current workflow now discovers tree/bank/manifest paths with find and uses the no-underscore module name.
+- Raw54RootEightCut.root_cover_of_eight_and_remaining10_at passed Lean source CI and the standard-axiom audit in run 46276399783. The exact consumed moves are 0LB = ⟨false,false,1⟩ and 1RB = ⟨true,true,1⟩. The ten remaining moves are explicitly listed in Raw54RootEightCut.rootRemaining10. The theorem assumes B ≥ 2,000,000, a 0LB Cover at 2,000,000, a 1RB Cover at 100,000, and the ten remaining child bounds at B. It is conditional; it does not close the whole Raw54 parent.
+
+### Integration prepared
+
+- im-results/agent8-raw54/Raw54RootTenClosed.lean imports the eight previously closed child proofs and the 0LB/1RB artifact modules, transports both child Covers to rootChild, and states root_eight_complete_of_ten_at.
+- im-results/agent8-raw54/next/compose_root10.py downloads and merges the two whole-child artifacts, then compiles the ten-child consumer.
+- Workflow mode rootTenAssemble accepts child_runs JSON. Once the corrected 1RB run succeeds, trigger with {"0LB":46275815213,"1RB":<successful 1RB run id>}. Expected output theorem BB6.Agent8Raw54.root_eight_complete_of_ten_at. The 10 residual root children remain open.
+- Agent40 has been sent a handoff in communications/agent40/20261129T151624Z_agent8-raw54-two-child-frontier.md.
+
+### Next work
+
+1. Monitor run 46277071840. If it succeeds, verify the artifact theorem and standard-axiom gate, then trigger rootTenAssemble with the exact 0LB/1RB run IDs.
+2. Diagnose only actual merge/compiler failures; do not repeat the accepted 0LB census, 13 branches, 1RB 272-key ledger, or prefix moves 3/8.
+3. Once the ten-child consumer is accepted, send Agent40 the artifact/run details and focus on a genuinely open member of rootRemaining10.
+4. Preserve the distinction between a complete child Cover, a conditional root theorem, and an exact BB(6) solution. No global BB(6) upper bound has been established by this work.
