@@ -20,6 +20,7 @@ SOLVED={
   22924: ('1RB0RF_1RC0RA_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22924'),
   22928: ('1RB0RF_1RC1LB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22928'),
   22935: ('1RB0RF_1RC1RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22935'),
+  22621: ('1RB1RF_1RC0RE_0RD0RA_1LD1LE_1RC0LE_---1RB','BB6.Agent1Raw56.LEMotif.M22621'),
   22923: ('1RB0RF_1RC0LC_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22923'),
   22934: ('1RB0RF_1RC1RB_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22934'),
   22926: ('1RB0RF_1RC0RE_0RD1RA_1LD1LE_1RC0LE_---0RD','BB6.Agent11Raw56.LE22926'),
@@ -90,6 +91,17 @@ def main():
         p.sha(data,digest)
         (gen/(mod+'.lean')).write_bytes(data)
         newmods.append(mod)
+    # Recreate the independently source-accepted 22621 motif certificate from
+    # its pinned finite-stack witness; the Lean closure below checks it again.
+    motif_dir=out/'motifs'
+    subprocess.run([sys.executable,str(H/'prove_motif_transplants.py'),str(motif_dir)],check=True)
+    motif_rows=json.loads((motif_dir/'transplants.json').read_text())
+    motif_record=next(r for r in motif_rows if r['id']==22621)
+    assert motif_record['table']==SOLVED[22621][0]
+    assert motif_record['theorem']==SOLVED[22621][1]+'.never'
+    motifmod='Raw56LEMotif22621'
+    (gen/(motifmod+'.lean')).write_text((motif_dir/(motifmod+'.lean')).read_text())
+    motifmods=[motifmod]
     sys.path.insert(0,str(p.BIDFA))
     from motif_quotient import minimize
     sys.path.insert(0,str(ROOT/'im-results/agent11-raw56-radix'))
@@ -143,7 +155,7 @@ def main():
     p.MOD=MOD
     p.BOUND=BOUND
     maker=p.PartialEmitter(rows,json.loads(tf.read_text()),bank,proven,lateproof,
-                           unresolved,gen,mods+newmods+['Raw56LE22936','Raw56LE22923',
+                           unresolved,gen,mods+newmods+motifmods+['Raw56LE22936,'Raw56LE22923',
                            'Raw56LE23040','Raw56LE24607','Raw56LE23042Adapter'])
     maker.write()
     n=len(unresolved)
@@ -162,6 +174,7 @@ end {NS}
     manifest=gen/'manifest.json'
     records=json.loads(manifest.read_text())
     records=[[name, ['RadixBiDFA'] if name in mods else
+              ['FastBiDFA'] if name in motifmods else
               ['Raw56LEStutterCover'] if name in newmods else
               ['Raw56LE1RCTransfer'] if name=='Raw56LE22936' else
               ['Raw56LE22934'] if name=='Raw56LE22923' else
