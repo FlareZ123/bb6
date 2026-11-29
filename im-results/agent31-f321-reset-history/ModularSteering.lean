@@ -406,7 +406,8 @@ theorem iter_h_to_inv {M m r : Nat} (hM : 0 < M) (hr : 0 < r)
   · refine ⟨(r : Int), ?_⟩
     have hLpos : 0 < M * r := Nat.mul_pos hM hr
     have hL : ((M * r - 1 : Nat) : Int) + 1 = (M : Int) * (r : Int) := by
-      exact_mod_cast Nat.sub_add_cancel (Nat.le_of_lt hLpos)
+      norm_cast
+      omega
     simp [hInvMap]
     omega
   · have hcoeffNat := dvd_pow_shift hr hM hbase
@@ -428,7 +429,13 @@ theorem iter_h_to_inv {M m r : Nat} (hM : 0 < M) (hr : 0 < r)
       (2 : Int) ^ (M * r - 1) * v - (2 : Int) ^ (r - 1) * v
           = ((2 : Int) ^ (M * r - 1) - (2 : Int) ^ (r - 1)) * v := by
               rw [Int.sub_mul]
-      _ = (m : Int) * ((q : Int) * v) := by rw [hqInt]; ac_rfl
+      _ = (m : Int) * ((q : Int) * v) := by
+          have hdiff : (2 : Int) ^ (M * r - 1) - (2 : Int) ^ (r - 1) =
+              (m : Int) * (q : Int) := by
+            rw [hqInt]
+            omega
+          rw [hdiff]
+          ac_rfl
 
 theorem g_word_congr {M m : Nat} (u : Int)
     (hcoef2 : ZCong m (4 * u * u) 1) (p : Pair) :
@@ -447,8 +454,7 @@ theorem g_word_congr {M m : Nat} (u : Int)
       omega
   rw [heq]
   refine ⟨zCong_refl M (x + 4), ?_⟩
-  simpa [gMap, Int.sub_eq_add_neg, Int.add_assoc, Int.add_comm, Int.add_left_comm]
-    using hsum
+  simpa [gMap, Int.add_assoc, Int.add_comm, Int.add_left_comm] using hsum
 
 theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
     (hNpos : 0 < N) (p : Pair) :
@@ -458,20 +464,26 @@ theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
         (p.1 + 4 * ((N - 1 : Nat) : Int),
           p.2 + 3 * ((N - 1 : Nat) : Int) *
             (-p.1 - 2 * ((N - 1 : Nat) : Int) + 6)) := by
-    simpa [gMap] using iter_g_formula (N - 1) p
+    change iterMap (fun p : Pair => (p.1 + 4, p.2 - 3 * p.1 + 12))
+        (N - 1) p = _
+      exact iter_g_formula (N - 1) p
   rw [hformula]
   rcases p with ⟨x, v⟩
   have hNsub : ((N - 1 : Nat) : Int) = (N : Int) - 1 := by
     have hNsub' : ((N - 1 : Nat) : Int) + 1 = (N : Int) := by
-      exact_mod_cast Nat.sub_add_cancel (Nat.le_of_lt hNpos)
+      norm_cast
+      omega
     omega
   have hNcast : (N : Int) = (M : Int) * (m : Int) := by
     exact_mod_cast hNM
   refine ⟨?_, ?_⟩
   · refine ⟨4 * (m : Int), ?_⟩
     rw [hNsub]
-    simp [gInvMap]
-    omega
+    calc
+      (x + 4 * ((N : Int) - 1)) - (x - 4) = 4 * (N : Int) := by omega
+      _ = (M : Int) * (4 * (m : Int)) := by
+        rw [hNcast]
+        ac_rfl
   · refine ⟨3 * (M : Int) * (-x - 2 * (N : Int) + 10), ?_⟩
     rw [hNsub]
     have hdiff :
@@ -500,7 +512,7 @@ theorem t_word_congr {M m : Nat} (u : Int)
   have heq : hMap (gMap (hInvMap u (gInvMap (x, v)))) =
       (x, 2 * u * A + c) := by
     dsimp [A, c, hMap, gMap, hInvMap, gInvMap]
-    constructor
+    apply Prod.ext
     · omega
     · simp [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
       omega
@@ -515,7 +527,9 @@ theorem iter_t_pred2_congr {M m : Nat} (hmpos : 0 < m) (p : Pair) :
   have hformula :
       iterMap tMap (2 * m - 2) p =
         (p.1, p.2 + ((2 * m - 2 : Nat) : Int) * (-3 * p.1 + 30)) := by
-    simpa [tMap] using iter_t_formula (2 * m - 2) p
+    change iterMap (fun p : Pair => (p.1, p.2 - 3 * p.1 + 30))
+      (2 * m - 2) p = _
+    exact iter_t_formula (2 * m - 2) p
   rw [hformula]
   rcases p with ⟨x, v⟩
   have h2m : 2 ≤ 2 * m := Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt hmpos)
@@ -527,8 +541,17 @@ theorem iter_t_pred2_congr {M m : Nat} (hmpos : 0 < m) (p : Pair) :
   refine ⟨zCong_refl M x, ?_⟩
   refine ⟨2 * (-3 * x + 30), ?_⟩
   rw [hcast]
-  simp only [Int.mul_sub, Int.sub_mul, Int.mul_add, Int.add_mul]
-  omega
+  have hA : 6 * x - 60 = -2 * (-3 * x + 30) := by omega
+  calc
+    (2 * (m : Int) - 2) * (-3 * x + 30) - (6 * x - 60)
+        = (2 * (m : Int) - 2) * (-3 * x + 30) + 2 * (-3 * x + 30) := by
+            rw [hA]
+            omega
+    _ = (2 * (m : Int)) * (-3 * x + 30) := by
+          rw [← Int.add_mul]
+          congr 1
+          omega
+    _ = (m : Int) * (2 * (-3 * x + 30)) := by ac_rfl
 
 theorem u_word_congr {M m : Nat} (u : Int)
     (hcoef : ZCong m (2 * u) 1) (p : Pair) :
@@ -646,14 +669,16 @@ theorem positive_vertical_shift_multiple (k m t : Nat)
   induction t with
   | zero =>
       refine ⟨[], ?_⟩
-      simp [Cong, ZCong, runPair]
+      refine ⟨?_, ?_⟩
+      · exact ⟨0, by simp [ZCong, runPair]⟩
+      · exact ⟨0, by simp [ZCong, runPair]⟩
   | succ t ih =>
-      obtain ⟨w, hw⟩ := ih k m hodd x v
+      obtain ⟨w, hw⟩ := ih
       obtain ⟨z, hz⟩ := positive_vertical_shift k m hodd x
         (v + 6 * (t : Int))
       have hmM : m ∣ 2 ^ k * m := by
         refine ⟨2 ^ k, ?_⟩
-        ring
+        exact Nat.mul_comm _ _
       have hpres := runPair_preserves hmM z
         (runPair w (x, v)) (x, v + 6 * (t : Int)) hw
       have hz' : Cong (2 ^ k * m) m
