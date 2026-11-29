@@ -1,0 +1,113 @@
+#!/usr/bin/env node
+"use strict";
+
+// Reproduce the finite experiment for F412's one-hole fOpenLeaf table.
+// Slot order is A0,A1,B0,B1,...,F0,F1; a move is {write,right,next}.
+// The Lean proof is the zipCycle certificate in F412Raw10RefinedGraft.lean;
+// this script is an independent, bounded diagnostic, not the proof.
+
+const base = [
+  { write: 1, right: true,  next: 1 }, // A0 = 1RB
+  { write: 0, right: false, next: 3 }, // A1 = 0LD
+  { write: 1, right: false, next: 2 }, // B0 = 1LC
+  { write: 0, right: true,  next: 5 }, // B1 = 0RF
+  { write: 1, right: true,  next: 5 }, // C0 = 1RF
+  { write: 0, right: true,  next: 3 }, // C1 = 0RD
+  { write: 0, right: true,  next: 4 }, // D0 = 0RE
+  { write: 1, right: false, next: 1 }, // D1 = 1LB
+  { write: 1, right: true,  next: 2 }, // E0 = 1RC
+  null,                                  // E1 = hole
+  { write: 1, right: false, next: 3 }, // F0 = 1LD
+  { write: 0, right: true,  next: 0 }, // F1 = 0RA
+];
+
+function step(z, table) {
+  const bit = z.left[0] ?? 0;
+  const move = table[z.state * 2 + bit];
+  if (move === null) return null;
+  if (move.right) {
+    return {
+      state: move.next,
+      head: z.head + 1,
+      left: [z.right[0] ?? 0, move.write, ...z.left.slice(1)],
+      right: z.right.slice(1),
+    };
+  }
+  return {
+    state: move.next,
+    head: z.head - 1,
+    left: z.left.slice(1),
+    right: [move.write, ...z.right],
+  };
+}
+
+function run(table, limit) {
+  let z = { state: 0, head: 0, left: [], right: [] };
+  let steps = 0;
+  let e1Reads = 0;
+  let minHead = 0;
+  let entry8 = null;
+  let return16 = null;
+  while (steps < limit) {
+    const bit = z.left[0] ?? 0;
+    if (z.state === 4 && bit === 1) e1Reads++;
+    z = step(z, table);
+    if (z === null) return { halted: true, steps, e1Reads, minHead };
+    steps++;
+    minHead = Math.min(minHead, z.head);
+    if (steps === 8) entry8 = z;
+    if (steps === 16) return16 = z;
+  }
+  return { halted: false, steps, e1Reads, minHead, entry8, return16, final: z };
+}
+
+const completions = [null];
+for (let write = 0; write <= 1; write++) {
+  for (const right of [false, true]) {
+    for (let next = 0; next < 6; next++) {
+      completions.push({ write, right, next });
+    }
+  }
+}
+
+const runs = completions.map((e1) => {
+  const table = base.slice();
+  table[9] = e1;
+  return { e1, ...run(table, 100000) };
+});
+
+const first = runs[0];
+const cycleShape =
+  first.entry8.state === 3 &&
+  first.entry8.head === 0 &&
+  JSON.stringify(first.entry8.left) === JSON.stringify([0, 1]) &&
+  JSON.stringify(first.entry8.right) === JSON.stringify([0]) &&
+  first.return16.state === 3 &&
+  first.return16.head === 2 &&
+  JSON.stringify(first.return16.left) === JSON.stringify([0, 0, 0, 1]) &&
+  JSON.stringify(first.return16.right) === JSON.stringify([0]);
+
+const summary = {
+  completions: runs.length,
+  stepLimit: 100000,
+  allUnhalted: runs.every((r) => !r.halted),
+  allAvoidE1: runs.every((r) => r.e1Reads === 0),
+  allStayOnRightHalfLine: runs.every((r) => r.minHead >= 0),
+  cycleShape,
+  entryAfter8: first.entry8,
+  returnAfter16: first.return16,
+  finalStates: [...new Set(runs.map((r) => r.final.state))],
+  finalHeads: [...new Set(runs.map((r) => r.final.head))],
+};
+
+if (
+  !summary.allUnhalted ||
+  !summary.allAvoidE1 ||
+  !summary.allStayOnRightHalfLine ||
+  !summary.cycleShape
+) {
+  console.error(JSON.stringify(summary, null, 2));
+  process.exit(1);
+}
+
+console.log(JSON.stringify(summary, null, 2));
