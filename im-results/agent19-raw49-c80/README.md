@@ -37,7 +37,7 @@ The seven-hole parent is exactly
 
 `1RB---_1RC---_0RD---_1LD1RC_------_------`.
 
-[Raw49Canonical37Membership.lean](Raw49Canonical37Membership.lean) defines this parent from the canonical path address (B0=1RC, C0=0RD, D0=1LD, then the D1=1RC sibling), equates it to the literal table, and checks its exact count and raw index 49 in the source-defined roster38 and post-Raw47 roster37. [Raw49C80ParentLink.lean](Raw49C80ParentLink.lean) imports the actual `Raw49Cut` module, proves the canonical path equals `BB6.Agent7Raw49Cut.parent`, checks C80 refines that source parent, and exposes the quotient-safe weighted interface for the parent join.
+[Raw49Canonical37Membership.lean](Raw49Canonical37Membership.lean) defines this parent from the canonical path address (B0=1RC, C0=0RD, D0=1LD, then the D1=1RC sibling), equates it to the literal table, and checks its exact count and raw index 49 in the source-defined roster38 and post-Raw47 roster37. [Raw49C80CutLink.lean](Raw49C80CutLink.lean) independently imports the actual `Raw49Cut` module and checks that exactly one of its 121 depth-four residuals is extended by C80; its aggregate also packages the suffix pump, nonhalting, unique-hole, and quotient-safe weighted interface. [Raw49C80ParentLink.lean](Raw49C80ParentLink.lean) additionally proves the canonical path equals `BB6.Agent7Raw49Cut.parent`, and packages exact source roster37 membership/raw ID 49.
 
 These membership and refinement statements are staged Lean theorems, not yet source-accepted until their closure audit succeeds.
 
@@ -51,5 +51,6 @@ These membership and refinement statements are staged Lean theorems, not yet sou
 
 ## Reproduction
 
-- C80-only source closure: root `im-results/agent19-raw49-c80/Raw49C80.lean`, suffix `.never`, preparation profile `none`.
+- C80 base source closure: root `im-results/agent19-raw49-c80/Raw49C80.lean`, suffix `.never`, preparation profile `none` (queued).
+- Stronger C80/Raw49Cut ancestry closure: root `im-results/agent19-raw49-c80/Raw49C80CutLink.lean`, suffix `.aggregate`, preparation profile `none` (not yet dispatched).
 - After the authenticated Canonical37 closure is repaired, compile the membership/aggregate roots against that exact closure and its manifest; do not treat a prep-none source replay or reconstructed JSON index as an accepted roster membership.
