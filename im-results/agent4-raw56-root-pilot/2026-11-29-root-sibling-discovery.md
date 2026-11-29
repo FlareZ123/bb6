@@ -1,6 +1,6 @@
 # Raw56 E1 sibling discovery — 2026-11-29
 
-These are **discovery-level** finite-certificate classifications, not accepted canonical Covers. The eleven individual sweep-pumping nonhalting theorems below, and the three former hard leaves RF7632, RF9708 and RA7103, were kernel-compiled locally against original source artifact 15314498291. The RF hard set is now empty; RA retains three hard leaves. The aggregate six-hole Covers still require full checked source assembly.
+These are **discovery-level** finite-certificate classifications, not accepted canonical Covers. The eleven individual sweep-pumping nonhalting theorems below, and the three former hard leaves RF7632, RF9708 and RA7103, were kernel-compiled locally against original source artifact 15314498291. The RF hard set is now empty; RA retains two unresolved hard leaves plus one paper/finite-certificate closure awaiting original-source Lean acceptance (5388). The aggregate six-hole Covers still require full checked source assembly.
 
 Reproduce with frozen source zip [15228694144](https://github.com/FlareZ123/bb6/actions/runs/46062134943/artifacts/15228694144), extracted into a fresh working directory. Remove the previously known invalid bank code 101123241 (out-of-range state); resulting bank SHA256 93a8f9b2ccda3136c342d22be0844412ee3fb5b625ca6a34947f61c40ae9bee6. Compile cut.cpp, farbank.cpp, fastabstract.cpp, query_batch.cpp with g++ -O3 -std=c++20. Run portfolio_fast.py (3126 entries, TSV SHA256 25e049ce34e7ffdada8b91ffb2451d2cbc51b87fab5d7d2e2fcc696808ce9006). For E=0RA,0RF,0LB,0LA run cut on parent 1RB---_1RC---_0RD---_1LD1LE_---E_------ with args 1000 32 7 rootbranches/E1E. Run farbank 5 bank-candidates.txt on indexed .open rows with underscores stripped; create .hard from nonbanked .open rows with indices and original tables. Then python fast_root_batch.py E10RA E10RF E10LB; python residual_root.py E10RA E10RF E10LB. The fast program is crosschecked by discover_siblings.method and minimize_cert.validate for every hit.
 
@@ -19,10 +19,10 @@ Exact frozen open SHA256:
 
 FAR SHA256 RA 7f830c1c9b8824be22caab256fd573c8bf1b4e2bd073d89187b94b253df4ec81, RF ba87f6793f674567989bdc4dc75360f4bfb993d3950c010ee022b444c69c852b, LB 7b9cfccee7fe7145621f248e3881e7adfa1a1a3957b4726d7f2d624cbb72b177. bulkfast SHA256 RA 2d56c4f5ab00733fa062635edd53bf48fff4835412f3c285439c072794e03a34, RF 1bd1bd44b0edf1be4bccb4b58629249c5e998417d363904ee5dc07bd40154283, LB 95c3f6e509bcd0f05a761677ee7cb8246efc4876c8c1d2aa407498652097bf35.
 
-## Exact hard tables after late and growth: three unresolved, three proved
+## Exact hard tables after late and growth: two unresolved, one paper/certificate proof, three Lean-proved
 E10RA:
 3522 1RB0LF_1RC---_0RD0RC_1LD1LE_0LA0RA_1LC0LB
-5388 1RB0RC_1RC---_0RD1RA_1LD1LE_1LF0RA_0LA0LF
+5388 1RB0RC_1RC---_0RD1RA_1LD1LE_1LF0RA_0LA0LF — [all-completion paper/finite-certificate proof](RA5388-section-closure.md); original-source Lean acceptance pending
 5542 1RB0RD_1RC---_0RD0RA_1LD1LE_0LF0RA_0RB0LE
 7103 1RB1LA_1RC0LD_0RD0RC_1LD1LE_1LF0RA_0LA--- — locally kernel-checked original-source NeverHalts; see [bilateral stack theorem](../../results/2026-11-29-raw56-bilateral-modular-stack-agent4.md)
 
@@ -48,7 +48,7 @@ ad9f951dbdb0ee1cdd3303569e28b99a19bd16bbc421086114af9921bab5094e E10RFM14243.lea
 47d502460e1387d63f035ce5b66d2bed501d7923a2c58c395c2d7bd7b4e4b4bc E10RFM15857.lean
 ```
 
-Next: construct the full E10RF source Cover using both accepted local hard-leaf theorems and the frozen FAR/finite/late/growth certificate bank. Close the three remaining RA hard residuals (3522, 5388, 5542) and consume the complete sibling Covers in the actual Raw56 root frontier. No global roster decrement claimed.
+Next: construct the full E10RF source Cover using both accepted local hard-leaf theorems and the frozen FAR/finite/late/growth certificate bank. Formalize RA5388 and close the two remaining unresolved RA hard residuals (3522, 5542) and consume the complete sibling Covers in the actual Raw56 root frontier. No global roster decrement claimed.
 
 ## E10LB completed discovery pass
 23 last query leaves, four nonterminal queries requiring expansion, 86 growth candidates (not yet Lean-checked), seven hard remaining tables:
