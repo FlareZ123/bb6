@@ -7,6 +7,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <unordered_set>
+#include <unordered_map>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -19,6 +20,14 @@ side_scan::Scanner scanner;
 int limit = 500;
 struct ExternalCycle { Table table; int entry; int period; int right; int boundary; };
 vector<Table> targets;
+// Injective 60-bit key: twelve slots, each encoded in five bits as -1 -> 0,
+// moves 0..23 -> 1..24. Preserve first-target indexing for duplicate tables.
+unordered_map<uint64_t,int> targetIndex;
+uint64_t tableKey(const Table& p){
+ uint64_t k=0;
+ for(int x:p)k=(k<<5)|uint64_t(x+1);
+ return k;
+}
 vector<ExternalCycle> externalCycles;
 array<uint64_t,6> counts{};
 array<uint64_t,6> masses{};
@@ -76,8 +85,8 @@ bool extends(const Table&p,const Table&t){
  return true;
 }
 int exactTarget(const Table&p){
- for(int i=0;i<(int)targets.size();i++)if(p==targets[i])return i;
- return -1;
+ auto it=targetIndex.find(tableKey(p));
+ return it==targetIndex.end()?-1:it->second;
 }
 bool hasTargetBelow(const Table&p){
  for(const auto&t:targets)if(extends(p,t))return true;
@@ -86,7 +95,7 @@ bool hasTargetBelow(const Table&p){
 void readTargets(const string&path){
  if(path=="-")return;
  ifstream in(path);if(!in)throw runtime_error("cannot open target table file");
- string line;while(getline(in,line)){if(line.find_first_not_of(" \t\r\n")==string::npos)continue;targets.push_back(parse(line));}
+ string line;while(getline(in,line)){if(line.find_first_not_of(" \t\r\n")==string::npos)continue;Table p=parse(line);targetIndex.emplace(tableKey(p),int(targets.size()));targets.push_back(p);}
 }
 int exactExternalCycle(const Table&p){
  for(int i=0;i<(int)externalCycles.size();i++)if(p==externalCycles[i].table)return i;
