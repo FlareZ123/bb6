@@ -2,17 +2,19 @@ name: Agent 27 #623 centered-Y residual update
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/agent27-623-centered-y-update.yml'
-      - 'im-results/agent27-623-root-scan/CenteredYResidualUpdate.lean'
-      - 'im-results/agent1-machine623-3euclidean-correction-bounds/SignedCoordinateNormalForm.lean'
+    inputs:
+      source_bridge:
+        description: 'Compile the physical centered-residual source bridge'
+        type: boolean
+        default: true
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   centered-y-update:
+    if: ${{ !inputs.source_bridge }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -49,5 +51,64 @@ jobs:
           LEAN_PATH=/tmp/agent27-leanlib lean /tmp/centered-y-axioms.lean | tee /tmp/centered-y-axioms.log
           if grep -Eq 'sorryAx|native_decide' /tmp/centered-y-axioms.log; then
             echo "Unapproved trust dependency in centered-Y residual interface" >&2
+            exit 1
+          fi
+
+  physical-source-bridge:
+    if: ${{ inputs.source_bridge }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/cryptids
+          ref: c86f15861709b76042998c5211c7b2f83991621b
+          path: cryptids
+      - name: Install pinned source Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0-rc4
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build authentic source
+        working-directory: cryptids
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = c86f15861709b76042998c5211c7b2f83991621b
+          lake update
+          lake exe cache get
+          lake build BusyBeaver.BB6.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+      - name: Compile source closure and audit centered residual theorem
+        working-directory: cryptids
+        run: |
+          set -euo pipefail
+          build_module() {
+            cp "../im-results/$2.lean" "$1.lean"
+            lake env lean -o ".lake/build/lib/lean/$1.olean" "$1.lean"
+          }
+          build_module Agent49ParitySource agent49-parity623/Parity623Source
+          build_module Agent8BudgetSource agent8-623-inverse/TernaryBudgetSource
+          build_module Agent49TernaryShiftSource agent49-parity623/TernaryShiftSource
+          build_module Agent49TernaryBufferSource agent49-parity623/TernaryBufferSource
+          build_module Agent49CanonicalRayCocycleSource agent49-parity623/CanonicalRayCocycleSource
+          build_module Agent8ThirdCounterAffineSource agent8-623-inverse/ThirdCounterAffineSource
+          build_module Agent8DrainLogDepthSource agent8-623-inverse/DrainLogDepthSource
+          build_module Agent8GateRepulsionSource agent8-623-inverse/GateRepulsionSource
+          build_module Agent8DrainSectorSource agent8-623-inverse/DrainSectorSource
+          build_module Agent8DrainSevenSource agent8-623-inverse/DrainSevenSource
+          build_module Agent8DrainFirstSharpSource agent8-623-inverse/DrainFirstSharpSource
+          build_module Agent8LogConeSource agent8-623-inverse/LogConeSource
+          build_module Agent8LogRightSource agent8-623-inverse/LogRightSource
+          build_module Agent8DrainQuadraticLogSource agent8-623-inverse/DrainQuadraticLogSource
+          build_module Agent49DrainLinearLogSource agent49-parity623/DrainLinearLogSource
+          build_module Agent22ExactDrainCocycleSource agent22-623-root-ray-20k/ExactDrainCocycleSource
+          build_module Agent22ExactDrainCocycleDepthSource agent22-623-root-ray-20k/ExactDrainCocycleDepthSource
+          build_module Agent8RootRayDrainDepthSource agent8-623-inverse/RootRayDrainDepthSource
+          build_module Agent1SignedCoordinateNormalForm agent1-machine623-3euclidean-correction-bounds/SignedCoordinateNormalForm
+          build_module CenteredYResidualUpdate agent27-623-root-scan/CenteredYResidualUpdate
+          cp ../im-results/agent27-623-root-scan/CenteredYPhysicalSource.lean CenteredYPhysicalSource.lean
+          lake env lean CenteredYPhysicalSource.lean | tee physical-source-axioms.log
+          if grep -Eq 'sorryAx|native_decide|Lean.ofReduceBool|Lean.ofReduceNat' physical-source-axioms.log; then
+            echo "Unexpected trust dependency in physical source bridge" >&2
             exit 1
           fi
