@@ -61,9 +61,9 @@ def main():
 
     merged = work / "compiled"
     union = merge(receipts(), merged)
-    # The old 1LC artifact may carry an older root-cut module if it was
-    # compiled as an auxiliary source. Rebuild the current root-cut consumer
-    # from the repository, while retaining all three child proof closures.
+    # Older 1LC/1RD artifacts may carry stale root-cut modules as auxiliary
+    # sources. Rebuild the current root-cut consumer from the repository,
+    # while retaining all four child proof closures.
     union["modules"] = [m for m in union.get("modules", [])
                        if m.get("module") not in STALE_ROOT_MODULES]
     union["roots"] = [r for r in union.get("roots", [])
