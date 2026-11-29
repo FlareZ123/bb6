@@ -81,6 +81,10 @@ namespace BB6.Agent11Raw56.LE1RC23125
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent11Raw56.Packed
 '''
 FOOT='end BB6.Agent11Raw56.LE1RC23125\n'
+JOIN='''theorem pjoinExact (p : PartialMachine) (n k t : Nat) (a b b' c : PZ)
+    (ht : n+k=t) (hb : b=b') (h : prun p n a = some b) (g : prun p k b'=some c) : prun p t a = some c := by
+  subst t; subst b'; exact pjoin h g
+'''
 def main():
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
     acts=trace()
@@ -91,6 +95,7 @@ def main():
         name=f'Raw56LE23125Shard{j:03d}'
         names.append(name)
         dt=sum(a[-1] for a in chunk)
+        t0=t
         t+=dt
         lines=[f'import Raw56LE23125Replay',HEADER,f'namespace Shard{j}',
                f'def start : PZ := {conf(chunk[0][2])}',
@@ -99,7 +104,7 @@ def main():
                f'theorem checked : prun p {dt} start = some finish := replay_packed cmds start {dt} finish (by decide +kernel) (by decide +kernel) (by decide +kernel)',
                f'end Shard{j}',FOOT]
         (out/(name+'.lean')).write_text('\n'.join(lines))
-        rhs=f'Shard{j}.checked' if j==1 else f'pjoin run{j-1} Shard{j}.checked'
+        rhs=f'Shard{j}.checked' if j==1 else f'pjoinExact p {t0} {dt} {t} c0 Shard{j-1}.finish Shard{j}.start Shard{j}.finish (by decide) rfl run{j-1} Shard{j}.checked'
         runs.append(f'theorem run{j} : prun p {t} c0 = some Shard{j}.finish := {rhs}')
     assert t==T and j==81
     final='''theorem query_of_packed (n : Nat) (y : PZ) (s : Slot)
@@ -118,7 +123,7 @@ theorem exactRun : ∃ z, run0 p 246741 ⟨0,[],[]⟩ = some z ∧ (z.q,z.l.head
   query_of_packed 246741 Shard81.finish (1,true) run81 (by decide +kernel)
 #print axioms exactRun
 '''
-    (out/'Raw56LE23125Trace.lean').write_text('\n'.join(['import '+n for n in names]+[HEADER,'attribute [irreducible] prun','def c0 : PZ := ⟨0,1,1⟩']+runs+[final,FOOT]))
+    (out/'Raw56LE23125Trace.lean').write_text('\n'.join(['import '+n for n in names]+[HEADER,'def c0 : PZ := ⟨0,1,1⟩',JOIN]+runs+[final,FOOT]))
     print('SHARDS',len(names),'COMMANDS',len(acts),'PRIMITIVE STEPS',t)
 
 if __name__=='__main__':
