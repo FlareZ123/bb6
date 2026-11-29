@@ -6,28 +6,31 @@ on:
       raw11_148_run:
         description: Successful exact Raw11 150-to-148 integration run ID
         required: true
+        default: '46164340074'
         type: string
       extra132_run:
         description: Successful complete Extra132 checkpoint run ID
         required: true
+        default: '46163290235'
         type: string
       extra140_run:
         description: Successful complete Extra140 checkpoint run ID
         required: true
+        default: '46157091467'
         type: string
       q0148_run:
         description: Successful q0-148 recover-join run ID publishing raw11-coarse-cover-148
         required: true
         type: string
       extra29_run:
-        description: Successful Extra29 parent Cover run ID (extra29 or extra66 target)
-        required: false
-        default: ''
+        description: Successful Extra29 parent Cover run ID
+        required: true
+        default: '46231504879'
         type: string
       extra29_consumer_run:
-        description: Successful Extra29 148-to-147 consumer run ID (extra66 target only)
-        required: false
-        default: ''
+        description: Successful Extra29 148-to-147 consumer run ID
+        required: true
+        default: '46232449842'
         type: string
       extra66_run:
         description: Successful Extra66 parent Cover run ID
