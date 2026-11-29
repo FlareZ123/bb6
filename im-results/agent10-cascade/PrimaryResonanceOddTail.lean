@@ -2,6 +2,9 @@ import SignedOddSource
 
 namespace CascadeFastReturn
 
+open CascadeBitSweep
+open Agent7EvenParentFatal
+
 /-- After a primary-resonance restart with exponent a and |b|≤3q²,
     every later authentic odd-streak direct fatality forces the original
     level-k precision to be paid for by the entire subsequent mixed budget.
