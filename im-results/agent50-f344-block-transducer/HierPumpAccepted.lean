@@ -12,10 +12,11 @@ theorem pump_hier_summary : Good table 2048 pumpSummary :=
 /-- Every completion of F344 is nonhalting once its authentic blank
 orbit is source-certified into the translated pump window. -/
 theorem f344_never_of_entry
-    (first : EqExec ⟨0,[],[]⟩ (pumpFamily 1 pumpWindow pumpWord [] 0))
+    (L : List Bool)
+    (first : EqExec ⟨0,[],[]⟩ (pumpFamily 1 pumpWindow pumpWord L 0))
     (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  never_of_eq_growth (fun k => pumpFamily 1 pumpWindow pumpWord [] k)
-    first (fun k => pump_family_step pump_hier_summary [] k) m hm
+  never_of_eq_growth (fun k => pumpFamily 1 pumpWindow pumpWord L k)
+    first (fun k => pump_family_step pump_hier_summary L k) m hm
 
 theorem padded_period (L : List Bool) :
     run0 table pumpPeriod ⟨1,pumpWindow++L,List.replicate 1895 false⟩ =
