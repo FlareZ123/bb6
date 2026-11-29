@@ -22,7 +22,7 @@ In particular, avoiding either pair of source-certified strips at all such root 
 - [ThreeStepStripArithmetic.lean](ThreeStepStripArithmetic.lean): standalone kernel-checked arithmetic in Lean 4.36.0-rc2.
 - [ThreeStepStripSource.lean](ThreeStepStripSource.lean): the stronger `target_halt_implies_thin_strip` has been accepted by [CI 46087395455](https://github.com/FlareZ123/bb6/actions/runs/46087395455), from commit 4ffd343e, against the unchanged original machine and pinned Lean; no `sorryAx`.
 - [ThreeStepStripN11Source.lean](ThreeStepStripN11Source.lean) and [ThreeStepStripN13Source.lean](ThreeStepStripN13Source.lean): original-source CI [46309498838](https://github.com/FlareZ123/bb6/actions/runs/46309498838) completed successfully. It compiled RootExclusion, RootMassGapAllN10, RootMassGapN11N12, and ThreeStepStripN13Source; the six n=11/n=12 near, far, and even-gap-two exclusions are now source-compiled finite-scale results. The root checkpoints 39–41 and 47–55 use `decide +kernel`. This is not all-time root avoidance.
-- [N13NearStripMassGap.lean](N13NearStripMassGap.lean): source-compiled against the pinned cryptids revision in run [46312686346](https://github.com/FlareZ123/bb6/actions/runs/46312686346). The n=13 near 7:4 root strip is excluded by the exact mass window and kernel checkpoints 47–52; the workflow's explicit trust audit passed (no `sorryAx`, `native_decide`, or `Lean.ofReduce`). The composed target-halt reduction to n=13 far or n≥14 is now source-accepted.
+- [N13NearStripMassGap.lean](N13NearStripMassGap.lean): the n=13 near 7:4 exclusion and target-halt reduction to n=13 far or n≥14 compiled in run [46312686346](https://github.com/FlareZ123/bb6/actions/runs/46312686346). The n=14 near 7:4 extension and its composition (target halt implies n=13 far, n=14 far, or n≥15 thin strip) compiled in run [46314490373](https://github.com/FlareZ123/bb6/actions/runs/46314490373). Both runs passed the explicit trust audit (no `sorryAx`, `native_decide`, or `Lean.ofReduce`). A further n=15 near extension is committed but awaits its original-source CI run.
 - [ThreeStepStripWeightedSource.lean](ThreeStepStripWeightedSource.lean): stronger **original-source verified** weighted-cocycle necessary halting gate `26n+118 / 17n+78` accepted by [CI 46088110538](https://github.com/FlareZ123/bb6/actions/runs/46088110538), commit 10fdc2f0. This proof activates the exact ternary budget using the previous source-certified coarse root strip. No `sorryAx`.
 - [DrainWeightedFirstCoupledSource.lean](DrainWeightedFirstCoupledSource.lean): **unverified candidate** strengthening of Agent22's exact weighted depth theorem, coupling the *same* outer count `r` to both `aa≤a+r` and conservation. Enables one-sided reduction. Source CI pending.
 - [ThreeStepStripTerminalSharpSource.lean](ThreeStepStripTerminalSharpSource.lean), [ThreeStepStripTerminalUltraSource.lean](ThreeStepStripTerminalUltraSource.lean), and [ThreeStepStripWeightedUltraSource.lean](ThreeStepStripWeightedUltraSource.lean): **source-verified** mass-sensitive halting gate `23n+124 / 14n+67`, accepted by [CI 46088823348](https://github.com/FlareZ123/bb6/actions/runs/46088823348) at commit `8c4c9b7a` against pinned original source; no `sorryAx`. Critically, the terminal parent's even-near sector can use `a≥n+3` to recover a 6n+27 right-output window.
@@ -31,7 +31,7 @@ In particular, avoiding either pair of source-certified strips at all such root 
 
 ## Remaining mathematical obligation
 
-The source bridge from the authentic six-state machine to the terminal-strip condition is accepted. The n=11/n=12 finite root strips are now source-compiled. A new root-mass argument eliminates the n=13 near 7:4 branch: its mass interval is [1,461,367, 4,384,464], so strict mass growth between root steps 47 and 52 restricts a possible visit to steps 48–51; the exact states at those steps all miss the near strip or its scale band. The new Lean module `N13NearStripMassGap.lean` also reduces any target halt to either the n=13 far 13:1 strip or a thin strip at n≥14. The corrected module compiled in original-source CI run [46312686346](https://github.com/FlareZ123/bb6/actions/runs/46312686346) and passed the explicit trust audit. The remaining root obligation is the n=13 far branch and all n≥14. No global BB(6) result follows without all-time root avoidance.
+The source bridge from the authentic six-state machine to the terminal-strip condition is accepted. The n=11/n=12 finite root strips are source-compiled. Exact root-mass windows now eliminate the n=13 and n=14 near 7:4 branches: n=13 forces mass [1,461,367, 4,384,464] and root steps 48–51; n=14 forces mass [4,384,287, 13,153,247] and root steps 52–58. In each corridor the exact root states either miss the scale band or have near residual greater than the strip width. Both Lean reductions are source-compiled and trust-audited in runs 46312686346 and 46314490373. The n=15 near extension is committed and pending CI. The current accepted target-halt reduction is n=13 far, n=14 far, or a thin strip at n≥15. No global BB(6) result follows without all-time root avoidance.
 
 
 ## Fourth-predecessor inverse-ray reduction (new Lean candidates; CI acceptance pending)
@@ -189,11 +189,12 @@ evidence; it is not an all-time proof.
 
 The source-accepted halt gate forces a genuine blank-root visit in one of
 the two asymmetric strips at some scale n≥13. The n=11/n=12 finite root
-cuts are source-compiled in run 46309498838. The new
-[N13NearStripMassGap.lean](N13NearStripMassGap.lean) proves that the n=13
-near 7:4 strip cannot contain a root state, and narrows any halt to the n=13
-far 13:1 strip or a strip at n≥14; the new module is source-compiled in run 46312686346. Agent48 is investigating the far n=13 branch and
-an all-depth invariant.
+cuts are source-compiled in run 46309498838. The near 7:4 strips at n=13 and
+n=14 are both root-impossible by exact mass windows, source-compiled in runs
+46312686346 and 46314490373. Thus any halt currently requires the n=13 far
+13:1 strip, the n=14 far 13:1 strip, or a thin strip at n≥15. The n=15 near
+extension is committed but pending source CI. Agent48 is investigating the
+far n=13 branch and an all-depth invariant.
 
 A useful projective formulation comes from the exact gap/scale cocycle in
 [RootRayGapCocycle.md](../agent1-machine623-3euclidean-correction-bounds/RootRayGapCocycle.md).
