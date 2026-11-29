@@ -11,73 +11,77 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 private theorem rank_pair_unique (n n' : Nat) (s s' : Tail)
-    (hn : n < 2) (hn' : n' < 2)
     (h : 6*n' + rank s' = 6*n + rank s) :
     n' = n ∧ s' = s := by
-  cases n <;> cases n' <;> cases s <;> cases s' <;>
-    simp [rank] at h ⊢ <;> omega
+  have hlt := rank_lt s
+  have hlt' := rank_lt s'
+  have hn : n' = n := by omega
+  have hr : rank s' = rank s := by omega
+  have hs : s' = s := by
+    cases s <;> cases s' <;> simp [rank] at hr ⊢
+  exact ⟨hn, hs⟩
 
 /-- Specialize the high 43 theorem when its rank drain is zero. -/
 theorem high43_frontier (n : Nat) (s : Tail) (X : List Sym)
-    (hn : n < 2) (hr : rounds n s = 0) :
+    (hr : rounds n s = 0) :
     Reach M43 (boundary 1 true (U 5 7 ++ X) (counter (n+1) s))
       (frontier 1 0 7 n s X) := by
   obtain ⟨n',s',hn',hbal,hhigh⟩ :=
     Raw140BMarkerCover.high43_post 7 n s X (by omega)
-  have hpair := rank_pair_unique n n' s s' hn hn' (by simpa [hr] using hbal)
+  have hpair := rank_pair_unique n n' s s' (by simpa [hr] using hbal)
   rcases hpair with ⟨rfl,rfl⟩
   simpa [frontier2, exceptional, rounds, hr] using hhigh
 
 /-- The corresponding specialization for sibling 74. -/
 theorem high74_frontier (n : Nat) (s : Tail) (X : List Sym)
-    (hn : n < 2) (hr : rounds n s = 0) :
+    (hr : rounds n s = 0) :
     Reach M74 (boundary 1 true (U 5 7 ++ X) (counter (n+1) s))
       (frontier 1 0 7 n s X) := by
   obtain ⟨n',s',hn',hbal,hhigh⟩ :=
     Raw140BMarkerCover.high74_post 7 n s X (by omega)
-  have hpair := rank_pair_unique n n' s s' hn hn' (by simpa [hr] using hbal)
+  have hpair := rank_pair_unique n n' s s' (by simpa [hr] using hbal)
   rcases hpair with ⟨rfl,rfl⟩
   simpa [frontier2, exceptional, rounds, hr] using hhigh
 
 theorem high43_frontier6421 (X : List Sym) :
     Reach M43 (boundary 1 true (U 5 7 ++ X) (counter 1 .s6421))
       (frontier 1 0 7 0 .s6421 X) := by
-  simpa using high43_frontier 0 .s6421 X (by decide) (by norm_num [rounds, rank])
+  simpa using high43_frontier 0 .s6421 X (by norm_num [rounds, rank])
 
 theorem high43_frontier6405 (X : List Sym) :
     Reach M43 (boundary 1 true (U 5 7 ++ X) (counter 1 .s6405))
       (frontier 1 0 7 0 .s6405 X) := by
-  simpa using high43_frontier 0 .s6405 X (by decide) (by norm_num [rounds, rank])
+  simpa using high43_frontier 0 .s6405 X (by norm_num [rounds, rank])
 
 theorem high43_frontier64 (X : List Sym) :
     Reach M43 (boundary 1 true (U 5 7 ++ X) (counter 2 .s64))
       (frontier 1 0 7 1 .s64 X) := by
-  simpa using high43_frontier 1 .s64 X (by decide) (by norm_num [rounds, rank])
+  simpa using high43_frontier 1 .s64 X (by norm_num [rounds, rank])
 
 theorem high43_frontier6221 (X : List Sym) :
     Reach M43 (boundary 1 true (U 5 7 ++ X) (counter 2 .s6221))
       (frontier 1 0 7 1 .s6221 X) := by
-  simpa using high43_frontier 1 .s6221 X (by decide) (by norm_num [rounds, rank])
+  simpa using high43_frontier 1 .s6221 X (by norm_num [rounds, rank])
 
 theorem high74_frontier6421 (X : List Sym) :
     Reach M74 (boundary 1 true (U 5 7 ++ X) (counter 1 .s6421))
       (frontier 1 0 7 0 .s6421 X) := by
-  simpa using high74_frontier 0 .s6421 X (by decide) (by norm_num [rounds, rank])
+  simpa using high74_frontier 0 .s6421 X (by norm_num [rounds, rank])
 
 theorem high74_frontier6405 (X : List Sym) :
     Reach M74 (boundary 1 true (U 5 7 ++ X) (counter 1 .s6405))
       (frontier 1 0 7 0 .s6405 X) := by
-  simpa using high74_frontier 0 .s6405 X (by decide) (by norm_num [rounds, rank])
+  simpa using high74_frontier 0 .s6405 X (by norm_num [rounds, rank])
 
 theorem high74_frontier64 (X : List Sym) :
     Reach M74 (boundary 1 true (U 5 7 ++ X) (counter 2 .s64))
       (frontier 1 0 7 1 .s64 X) := by
-  simpa using high74_frontier 1 .s64 X (by decide) (by norm_num [rounds, rank])
+  simpa using high74_frontier 1 .s64 X (by norm_num [rounds, rank])
 
 theorem high74_frontier6221 (X : List Sym) :
     Reach M74 (boundary 1 true (U 5 7 ++ X) (counter 2 .s6221))
       (frontier 1 0 7 1 .s6221 X) := by
-  simpa using high74_frontier 1 .s6221 X (by decide) (by norm_num [rounds, rank])
+  simpa using high74_frontier 1 .s6221 X (by norm_num [rounds, rank])
 
 /-- Compose high 43, the arbitrary-frame low prefix, and BGeneral's exitFront. -/
 theorem high43_6421_to_bGeneral (j m : Nat) (X : List Sym) :
