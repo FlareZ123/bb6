@@ -244,8 +244,8 @@ jobs:
         with:
           name: f344-blank-anchor
           path: /tmp/a50-f344/artifact
-          run-id: \${{ inputs.anchor_run_id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.anchor_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Compile the preserved anchor source with an extended budget
         run: |
           set -euo pipefail
@@ -773,6 +773,7 @@ jobs:
           name: f344-blank-to-pump
           path: |
             /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/compiled/
             /tmp/a50-f344/audit.log
             /tmp/a50-f344/graft-manifest.json
             /tmp/a50-f344/compiled-graft/
