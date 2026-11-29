@@ -19,9 +19,9 @@ export function makeBuilder(cap=500){
    if(c%12>=6){L=L<<1n|w;R>>=1n;h++}else{R=(((R>>1n)<<1n)|w)<<1n|(L&1n);L>>=1n;h--}
   }return ["cap"];
  }
- function build(p,limit){
+ function build(p,limit,lateQuery=()=>null){
   const nodes=[],rows=[],stats={};let bound=0;let att=null;
-  function visit(p){if(nodes.length>=limit)throw Error("limit");let i=nodes.length;nodes.push(null);let c=sim(p),k=c[0];
+  function visit(p){if(nodes.length>=limit)throw Error("limit");let i=nodes.length;nodes.push(null);let c=sim(p);if(c[0]==="cap")c=lateQuery(p)??c;let k=c[0];
    if(k==="split"&&p.filter(x=>x===0).length===1&&!p.includes(1)){k="last";c=["last",c[1],c[2]]}
    if(k==="split"){const s=c[1],ch=[];for(const a of choice){const b=p.slice();b[s]=a;ch.push(visit(b))}c=["split",s,ch]}
    if(k==="cap")rows.push(p.slice());
