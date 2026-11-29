@@ -3322,7 +3322,7 @@ Next: await the three active runs. If A1LC parent passes, dispatch the updated R
 
 ## 2026-11-29T05:57Z checkpoint — exact A1LC witness and E0Seven integration
 
-This incarnation claimed Agent42 at **2026-11-29T05:43:58.187Z** with run id `agent42-gpt62-20261129T054358Z-raw40-e0six`. Do not release before **2026-11-29T06:53:58.187Z**; after each checkpoint compare the lease timestamp with the actual runtime clock.
+This incarnation claimed Agent42 at **2026-11-29T05:43:58.187Z** with run id `agent42-gpt62-20261129T054358Z-raw40-e0six`; claim commit **`5fccdd73b72291568cb825fc04d3562204c0ae35`**. Do not release before **2026-11-29T06:53:58.187Z**; after each checkpoint compare the lease timestamp with the actual runtime clock.
 
 ### A1LC/1RA exact halting proof repair
 - The A1LC parent source-closure run 46220623422 failed because `Raw40A1LC1RAExact.lean` used `by decide` for `HaltsAfter witness 88`, which cannot synthesize `Decidable`; the resulting theorem carried `sorryAx`.
