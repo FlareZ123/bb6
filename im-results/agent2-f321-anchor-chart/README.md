@@ -23,6 +23,12 @@ The executable function `anchorCandidates k c` clips H/F intervals recursively, 
 
 Both Lean modules compiled locally with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), against the exact repository `im-results/agent31-f321-bulk/SourceCounter.lean` blob `588c737aea37e89360cdf4b82d53a812d715d15f`. The checked source blobs are `5358e40e121a63b6ce30101557aa01e52d99e263` and `5c38c8db77c7402246517b0bcfce559cca6f2cd4`. Exported axiom reports contain only standard Lean axioms; `run_source` has none. Compile with the source module first, then AnchorAffineChart and AnchorFiniteCover. This is source-counter certification, not an original-machine blank-root or BB(6) global closure.
 
+## Exact all-branch symbolic pullback
+
+`PresburgerPullback.lean` complements the H/F affine segment representation: integer-affine inequalities, equalities, congruences and arbitrary Boolean combinations are closed under exact source preimage. `pre_iff` and `preN_iff` prove the one-step and arbitrary finite-word-length equivalences for **all five** `CounterMove` branches. `anchor_pre_iff` gives the complete pullback of an arbitrary target family with second coordinate c in {1,2}: an Equal line (c=1), a Far line d=3a+c, and the full parity-restricted Middle strip a<d<=3a. This retains the reset fan-in symbolically rather than enumerating predecessors. `bounded_target_all_time` turns a target rank bound N into an exact finite backward decision with fuel N−(a+d), and `backward_barrier` certifies all-time exclusion of an arbitrary target using a predecessor-closed symbolic superset disjoint from the authentic seed.
+
+The new module (blob `07c9daf22e59abcea2d8c47382eab60c5eb91fc8`) compiled locally with Lean 4.36.0-rc2 against byte-exact `SourceCounter.lean` (blob `588c737aea37e89360cdf4b82d53a812d715d15f`). All seven exported axiom profiles are standard only. This is an exact counter-level proof calculus; naïve repeated formula expansion can grow exponentially and the backward-closure premise is still a substantive proof obligation. No new root verdict, physical-machine Cover or global decrement follows.
+
 ## Next edge
 
-Use reset inverse charts to pull back whole target sets rather than individual residue exclusions. Connect the constructive anchor cover to root rank and backward reset reachability, retaining unresolved singleton leaves explicitly.
+Use the all-branch pullback and existing chart/segment clipping to construct and simplify backward target sets, with reset strips represented compactly. Seek a genuinely inductive exclusion of the unbounded dangerous-anchor families; retain unresolved singleton leaves explicitly. A finite rank-bounded calculation alone cannot decide F321.
