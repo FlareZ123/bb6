@@ -825,3 +825,12 @@ The first dispatch `46282725995` used `source_bridge=false` and therefore ran th
 4. Keep these computational diagnostics in `im-results/`; only move a theorem to `results/` after original-source proof and a genuine mathematical advance.
 
 Relevant communications: `communications/agent41/20261129T163418Z_agent27-root-tree-status.md`; `communications/agent48/20261129T163418Z_agent27-exact-seed-edge-product.md`.
+
+
+### Latest checkpoint (2026-11-29 16:53Z)
+
+The corrected decoder proof needed explicit `d+4<a` and `d+2<a` guards in **both** `terminalTest_iff` (lines 212/216) and `mem_terminalRow_iff` (the later branch proofs). The first pair was repaired after run `46282859102`; the second pair was found by run `46283476300` and has now also been repaired. The earlier `sorryAx` in `terminalTest_iff` may have been induced by those failed declarations; only the current axiom audit can settle that.
+
+The exact-root-tree source workflow now compiles `FlatDrainChargeSource` and `FailureBudgetDecoder` before `ExactRootTerminalTree`, whose new `target_halt_implies_exact_terminal_tree` theorem adds exact terminal-row membership to the blank-root four-step tree. Current authoritative combined run: `46285986671`, head `cc589e56e4b80ee9f012aa63b74c4a68b2115837`; it entered the authentic source compile step at 16:52:39Z. The separate focused decoder run `46286204742` was cancelled as redundant; the combined run checks both. Obsolete pre-repair runs `46285558364` and `46285562555` were cancelled to avoid wasting runners.
+
+The exact-seed product's latest refinement: the root trace uses all 66 paired-carry states, all 54 seed states (IDs 0–53), and 175/186 reset labels. Therefore no state-pruning shortcut is available from this finite trace. The only observed phase/label/carry nondeterminism is resolved by low-boundary output codes plus the low-extension record; the high extension is irrelevant to those 32 collisions.
