@@ -20,6 +20,10 @@ def s12ResidueModel : Nat :=
 theorem s11_residue_mod : s11ResidueModel % 3^108 = s11ResidueModel := by decide
 theorem s12_residue_mod : s12ResidueModel % 3^108 = s12ResidueModel := by decide
 #print axioms s11_residue_mod
+theorem s11_routeTest_true :
+    routeTest (smallLift s11ResidueModel 108) [] graph = true := by decide
+#print axioms s11_routeTest_true
+
 #print axioms s12_residue_mod
 
 #eval 3^108
