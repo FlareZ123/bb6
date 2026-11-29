@@ -13,3 +13,6 @@ Local Lean 4.36.0-rc2 results: 64 chunks (512 cycles each, last partial) all acc
 Reproduce: generate with python3 pending_generate.py --chunk 512 --out pending-data, then python3 compose.py pending-data 32750 512. Compile F421PendingSource.lean using tools/lean_compile_closure.py after reconstructing the coverage sources and F421SeedTrace.lean, or dispatch f421-interval-proof in the existing manual workflow.
 
 This does not resolve F421. The next step is exact compressed source crossing from this endpoint into the tertiary epoch. The unchunked segment-tree numerical proof was abandoned after it exceeded local memory; the compact certified proof replaces it.
+
+
+**Source closure completed:** CI [46204016436](https://github.com/FlareZ123/bb6/actions/runs/46204016436) passed the complete original source bridge, including `blankFirstInterval`. The exact full secondary-zero tape is reached from the blank start. No machine classification is claimed. See [CrossingCertificate.md](CrossingCertificate.md) for the subsequent work.

@@ -42,3 +42,6 @@ The existing `f421-frontier-proof` workflow generates `F421SeedTrace.lean` with 
 - [FrontierTransduction.md](FrontierTransduction.md) gives the original D-to-D word return and the bad 111 parse.
 - [PrimaryGuard.md](PrimaryGuard.md) gives the mixed P-budget and divisibility invariant used for the secondary epoch. `F421SecondaryExact.lean` establishes the deterministic primary and closed-form tail endpoints.
 - [TertiaryEpoch.md](TertiaryEpoch.md) gives the source-proved positive tertiary countdown. [TertiaryZero.md](TertiaryZero.md) gives the source-proved guarded zero crossing into a new secondary epoch.
+
+
+- [Exact source endpoint and strict carry crossing](CrossingCertificate.md): full source endpoint passed CI 46204016436; source-checked truncated carry and bounded-block word equalities; 57-edge numerical tertiary-seed reproduction.
