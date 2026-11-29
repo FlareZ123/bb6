@@ -1,0 +1,19 @@
+name: D104 periodic runway probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Reproduce 10M-step D104 tape and epoch checks
+        run: node im-results/agent18-raw36-d104/periodic_runway_probe.js
