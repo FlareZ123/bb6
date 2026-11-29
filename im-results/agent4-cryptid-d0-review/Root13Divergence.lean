@@ -509,6 +509,132 @@ theorem sixthException_designated_index :
     8394+2+1026+2+2665+2+10946+2+4252+2+4494 = 31787 := by
   decide
 
+
+/-- The external A-step2 trajectory after two transitions, computed from
+    the same DRegular start used by the 108-step cylinder. -/
+private def cryptidCheckpoint2 : DRegular.L :=
+  ⟨14049426325825808081017770378322218729246115174030817, 3, 2⟩
+
+theorem cryptid_checkpoint2_exact :
+    DRegular.run 2 cryptidStart = some cryptidCheckpoint2 := by
+  decide
+
+/-- Exact residual 108-cylinder family after the second external macro.
+    This is the k=2 instance of the all-prefix DRegular 3-adic shift law. -/
+theorem external_checkpoint2_lift (k : Nat) :
+    DRegular.run 2
+      (DRegularShift.shiftNat cryptidStart (3^108*k)) =
+    some (DRegularShift.shiftNat cryptidCheckpoint2 (8^2*(3^106*k))) := by
+  have hcanon : DRegular.Canon cryptidStart := by
+    simp [DRegular.Canon, cryptidStart, cryptidCylinderC]
+  have h := DRegularShift.run_shift 2 cryptidStart (3^106*k) hcanon
+  rw [cryptid_checkpoint2_exact] at h
+  have hstart : 3^2*(3^106*k) = 3^108*k := by
+    calc
+      3^2*(3^106*k) = (3^2*3^106)*k := by ring
+      _ = 3^(2+106)*k := by rw [← Nat.pow_add]
+      _ = 3^108*k := by norm_num
+  simpa [hstart] using h
+
+private def rootReentryW : Nat := BB6.Agent25SixthRoot.t6 / 27
+private def rootReentryA : Nat :=
+  8*(BB6.Agent35SixthRoot.kA rootReentryW)+17
+
+/-- Repackage the already source-certified sixth re-entry with its explicit
+    unary parameter. Its suffix is exactly the external second checkpoint's
+    regular suffix (q,b)=(3,2). -/
+theorem root_reentry_original :
+    ObsEq
+      (run (BB6.Agent25SixthRoot.nextRawTime +
+        BB6.Agent35SixthRoot.costAll rootReentryW) blank)
+      (DRegularSource.sourceSection ⟨rootReentryA,3,2⟩) := by
+  simpa [rootReentryW, rootReentryA] using
+    BB6.Agent35SixthRoot.blank_sixth_reentry
+
+theorem externalT_mod81 : externalT % 81 = 56 := by
+  norm_num [externalT, cryptidCylinderC10]
+
+theorem root13P_mod27 : root13P % 27 = 16 := by
+  have hdiv : 27 ∣ 2187 := by norm_num
+  have h := Nat.mod_mod_of_dvd root13P hdiv
+  rw [root13P_mod2187] at h
+  norm_num at h
+
+theorem three_eight_pow_ten_root13P_mod81 :
+    (3*8^10*root13P) % 81 = 21 := by
+  have hp :
+      root13P = 27*(root13P/27)+16 := by
+    have h := Nat.mod_add_div root13P 27
+    omega
+  have hdiv : 81 ∣ 3*8^10*(27*(root13P/27)) := by
+    refine ⟨8^10*(root13P/27), ?_⟩
+    ring
+  have hz := Nat.mod_eq_zero_of_dvd hdiv
+  have hc : (3*8^10*16) % 81 = 21 := by norm_num
+  rw [hp, Nat.mul_add, Nat.add_mod, hz, hc]
+  norm_num
+
+/-- The source-certified root's sixth re-entry parameter has a definite
+    residue modulo 3^2, obtained by lifting the exact first-ten shadow. -/
+theorem root_t6_mod81 :
+    BB6.Agent25SixthRoot.t6 % 81 = 77 := by
+  rw [root_t_delta]
+  rw [Nat.add_mod, externalT_mod81,
+    three_eight_pow_ten_root13P_mod81]
+  norm_num
+
+theorem root_reentry_w_mod3 : rootReentryW % 3 = 2 := by
+  have ht27 := BB6.Agent35SixthRoot.true_root_t_mod27
+  have ht81 := root_t6_mod81
+  have hdiv :
+      BB6.Agent25SixthRoot.t6 = 27*rootReentryW+23 := by
+    dsimp [rootReentryW]
+    have h := Nat.mod_add_div BB6.Agent25SixthRoot.t6 27
+    omega
+  have hmod : (27*rootReentryW+23)%81 = 77 := by
+    simpa [hdiv] using ht81
+  have hmul : (27*rootReentryW)%81 = 54 := by omega
+  have hw :
+      rootReentryW = 3*(rootReentryW/3)+rootReentryW%3 := by
+    have h := Nat.mod_add_div rootReentryW 3
+    omega
+  rw [hw] at hmul
+  norm_num [Nat.mul_add, Nat.add_mod, Nat.mul_mod] at hmul
+  omega
+
+theorem root_reentry_a_mod3 : rootReentryA % 3 = 0 := by
+  have hw := root_reentry_w_mod3
+  have hdiv :
+      rootReentryW = 3*(rootReentryW/3)+2 := by
+    have h := Nat.mod_add_div rootReentryW 3
+    omega
+  unfold rootReentryA
+  rw [hdiv]
+  norm_num [BB6.Agent35SixthRoot.kA, Nat.mul_add,
+    Nat.add_mod, Nat.mul_mod]
+
+theorem external_checkpoint2_mod3 :
+    cryptidCheckpoint2.a % 3 = 2 := by
+  norm_num [cryptidCheckpoint2]
+
+/-- The authentic root re-enters the same regular suffix as external
+    checkpoint 2, but its unary parameter is 0 mod 3 whereas every member
+    of that checkpoint's residual 108-cylinder family is 2 mod 3. -/
+theorem root_reentry_not_external_checkpoint2_lift (k : Nat) :
+    rootReentryA ≠
+      cryptidCheckpoint2.a + 8^2*(3^106*k) := by
+  intro h
+  have hdiv : 3 ∣ 8^2*(3^106*k) := by
+    refine ⟨8^2*(3^105*k), ?_⟩
+    have hp : 3^106 = 3*3^105 := by norm_num [pow_succ]
+    rw [hp]
+    ring
+  have hz := Nat.mod_eq_zero_of_dvd hdiv
+  have hmod := congrArg (fun n : Nat => n%3) h
+  rw [root_reentry_a_mod3, Nat.add_mod,
+    external_checkpoint2_mod3, hz] at hmod
+  norm_num at hmod
+
 #print axioms root13_to_sixth_original
 #print axioms eeb_source
 #print axioms root_after_macro13_original
