@@ -200,29 +200,29 @@ class ExportCanonical37Tests(unittest.TestCase):
             ready_dir = repo / "im-results/agent2-ready-union"
             ready_dir.mkdir(parents=True, exist_ok=True)
             (ready_dir / "Canonical46SevenReadyAfterSharp.lean").write_text(
-                "namespace BB6.Agent2Canonical46SevenReady\\n"
-                "noncomputable def roster46 := []\\n"
-                "theorem count46 : roster46.length = 46 := by omega\\n"
-                "def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\\n"
+                "namespace BB6.Agent2Canonical46SevenReady\n"
+                "noncomputable def roster46 := []\n"
+                "theorem count46 : roster46.length = 46 := by omega\n"
+                "def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\n"
             )
             (ready_dir / "resume_ready_union.py").write_text(
-                "from pathlib import Path\\n"
-                "def subset_source(raws, output):\\n"
-                "    assert raws == ['106', '79', '83', '85', '69', '73', '78']\\n"
-                "    source = Path(output) / 'Canonical46ReadyR106R79R83R85R69R73R78.lean'\\n"
-                "    source.write_text('namespace BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78\\n')\\n"
-                "    return source, 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78', []\\n"
+                "from pathlib import Path\n"
+                "def subset_source(raws, output):\n"
+                "    assert raws == ['106', '79', '83', '85', '69', '73', '78']\n"
+                "    source = Path(output) / 'Canonical46ReadyR106R79R83R85R69R73R78.lean'\n"
+                "    source.write_text('namespace BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78\\n')\n"
+                "    return source, 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78', []\n"
             )
             (ready_dir / "extra_ready_union.py").write_text(
-                "from pathlib import Path\\n"
-                "def generate(raws, prior, prior_ns, output):\\n"
-                "    assert raws == ['63', '61', '67', '59', '122']\\n"
-                "    assert prior['remaining_residual_count'] == 46\\n"
-                "    assert prior['root'] == 'Canonical46ReadyR106R79R83R85R69R73R78.olean'\\n"
-                "    assert prior_ns == 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78'\\n"
-                "    source = Path(output) / 'Canonical41Extra63R61R67R59R122.lean'\\n"
-                "    source.write_text('import Canonical46ReadyR106R79R83R85R69R73R78\\n')\\n"
-                "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []\\n"
+                "from pathlib import Path\n"
+                "def generate(raws, prior, prior_ns, output):\n"
+                "    assert raws == ['63', '61', '67', '59', '122']\n"
+                "    assert prior['remaining_residual_count'] == 46\n"
+                "    assert prior['root'] == 'Canonical46ReadyR106R79R83R85R69R73R78.olean'\n"
+                "    assert prior_ns == 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78'\n"
+                "    source = Path(output) / 'Canonical41Extra63R61R67R59R122.lean'\n"
+                "    source.write_text('import Canonical46ReadyR106R79R83R85R69R73R78\\n')\n"
+                "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []\n"
             )
             # Raw112Data and FourHoleData arrive in the authenticated nested
             # source archive, not as tracked repository files.
