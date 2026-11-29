@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "child14v04", "child14v03", "child14v20"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "child14v04", "child14v03", "child14v20"]
         default: "proofs"
 permissions:
   contents: read
@@ -621,4 +621,32 @@ jobs:
             /tmp/box27-canonical117/d14v18/generated/
             /tmp/box27-canonical117/d14v18/discovery.log
             /tmp/box27-canonical117/lean.log
+          if-no-files-found: error
+
+  probe14v19:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'probe14v19' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the exact BB6 source tables
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+      - name: Recover all 14/19 unresolved rows without emitting sentinel proofs
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          python "$D/probe_orbit_child_residuals.py" /tmp/box27-d14v19-residuals 2>&1 | tee /tmp/box27-d14v19-residuals.log
+      - name: Upload deterministic 14/19 residual roster
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-d14v19-residual-roster
+          path: |
+            /tmp/box27-d14v19-residuals/
+            /tmp/box27-d14v19-residuals.log
           if-no-files-found: error
