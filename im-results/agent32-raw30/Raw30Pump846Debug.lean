@@ -135,10 +135,10 @@ def traceSummaryFor (n : Nat) : String :=
 
 
 def patchRightRpAt (index : Nat) (ops : List Action) : List Action :=
-  let prefix := ops.take index
+  let opsBefore := ops.take index
   match ops.drop index with
   | .right lp rp I O L R k :: rest =>
-      prefix ++ [.right lp (rp ++ [true,false,false]) I O L R k] ++ rest
+      opsBefore ++ [.right lp (rp ++ [true,false,false]) I O L R k] ++ rest
   | _ => ops
 
 def opsWithBothRightRp : List Action :=
