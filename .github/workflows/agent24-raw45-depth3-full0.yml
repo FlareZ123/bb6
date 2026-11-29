@@ -50,6 +50,7 @@ on:
           - depth1-lc
           - depth1-ld
           - depth1-r1c
+          - depth1-l1c
           - depth2-l1c-batch
           - depth2-l1c-holdouts
           - depth2-la1c
