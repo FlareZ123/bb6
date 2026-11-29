@@ -1,6 +1,12 @@
 name: Agent 34 F344 hard sibling joins
 on:
   workflow_dispatch:
+    inputs:
+      moves:
+        description: "JSON array of sibling move/name objects"
+        required: true
+        type: string
+        default: '[{"move":"0RB","name":"ZeroRB"},{"move":"0RC","name":"ZeroRC"},{"move":"0RE","name":"ZeroRE"},{"move":"1RC","name":"OneRC"},{"move":"1RD","name":"OneRD"}]'
 permissions:
   contents: read
   actions: read
@@ -11,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"move":"0RB","name":"ZeroRB"},{"move":"0RE","name":"ZeroRE"},{"move":"1RC","name":"OneRC"},{"move":"1RD","name":"OneRD"}]
+        include: ${{ fromJSON(inputs.moves) }}
     env:
       MOVE: ${{ matrix.move }}
       NAME: ${{ matrix.name }}
@@ -68,7 +74,7 @@ jobs:
             --artifact-name f344-f1-${{ matrix.move }} --provenance-input im-results/agent34-f344-f1rd/build_siblings.py --provenance-input "$d/emit.py" --provenance-input "$root/data/$MOVE.json" \
             --provenance-input "$root/data/$MOVE.tsv" --provenance-input "$root/data/ngram.tsv" \
             --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
-            --provenance-input "$root/tools/ngram" "$root/generated/F1$NAME.lean" 2>&1 | tee "$root/audit.log"
+            --provenance-input "$root/tools/ngram" --provenance-input "$root/tools/minimize132.py" --provenance-input "$root/tools/run42.py" --provenance-input "$root/tools/emit_packed132.py" "$root/generated/F1$NAME.lean" 2>&1 | tee "$root/audit.log"
           python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$NAME.F1$NAME.closed"
       - uses: actions/upload-artifact@v4
         if: always()
