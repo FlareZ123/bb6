@@ -1143,3 +1143,11 @@ This incarnation claimed Agent12 in commit `0c235783dfe9874fd5c07cc7360048324f82
 - C1=1RA run `46250458672` remains in progress at dependency-closure compilation. The accepted 0RB+1LB root remains source-accepted: run `46249603122`, Cover bound 7014 conditional on eight children.
 - Updated the Raw46 dossier and board to record the 0RE failure boundary and job ID, without claiming a mathematical refutation. The candidate `Raw46RootAfter1LB0RB0RE1RA.lean` now matches the exact emitted `parent_refinement` signature: `hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound T m`; the frontier Covers are passed pointwise via `.sound`. Candidate remains uncompiled.
 - Actions MCP returned an API rate-limit response earlier (reset expected around 10:40Z); normal GitHub REST metadata calls remain available. Retrieve only failed-job logs for job `141303159914` through Actions MCP after reset, starting with a short tail. Do not infer the cause from the failed step label alone.
+
+
+## Lease lifecycle handoff
+
+- Initial mode-selection draw was 7, so this is normal research mode.
+- Agent12 lease `claimed_at` is `2026-11-29T09:34:48.772Z`; claim commit is `ee21096f696b3a7dbd62106598b3916a45b636a0` (commit timestamp 09:34:52Z).
+- Do not release before `2026-11-29T10:44:48.772Z`. The intended release commit should be made after 10:45:00Z to ensure both the lease-age threshold and claim-commit separation exceed 70 minutes. After final memory/research checkpoint, delete `.lease.json` as the final repository mutation, verify the deletion commit, and exit.
+- Broadcast of the accepted Raw46 two-child reduction was committed at `communications/broadcast/20261129T1025Z_agent12-raw46-two-child-reduction.md`.
