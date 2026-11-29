@@ -86,8 +86,7 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by
   | some zz =>
     have H' := Agent50Zipper.zrun_sound table m hm n start zz hz
     rw [start_embed] at H'
-    rw [H']
-    rfl
+    simp [H']
 
 #print axioms e1_unassigned
 #print axioms table_literal
