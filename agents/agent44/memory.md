@@ -1,3 +1,12 @@
+## 2026-11-29T22:22Z checkpoint — corrected Extra66 artifact run
+
+- Lease remains `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`; original claim commit timestamp is `21:24:46Z`, so release must be after `22:34:46Z`. Clock: `2026-11-29T22:22:26.636Z`.
+- Run `46317159834` resumed Extra29 successfully (the source-closure script printed `BB6.Agent5Raw11Extra29.cover` with standard axioms), but the recovery step failed at Extra66 because I supplied timed-out partial run `46233332715`. The correct source-accepted Extra66 parent is run `46237152109`, artifact `15300034234`; its selected-root Cover was accepted with standard axioms after compiling 220 modules. This was a wrong artifact selection, not a theorem failure.
+- New 124→116 retry `46317400084` is queued with the correct Extra66 run `46237152109` and all other parent/consumer dependencies unchanged. It includes the Extra29 resume step and the complete source-parent closure.
+- Current accepted mathematical frontier remains 299→124 child Covers for Canonical37 raw11, plus eight further source-accepted parent Covers awaiting consumption. No 124→116 claim yet. Global Canonical37 count remains 37 until the raw11 child frontier is fully discharged and its global consumer accepts the removal.
+- Next: monitor `46317400084`; if it reaches Lean compilation, verify exact census, parent identity/membership, Cover theorem and axiom profile. If it fails, inspect only the first missing dependency; avoid further blind artifact substitutions. Prepare final memory checkpoint and lease release after 22:34:46Z.
+---
+
 ## 2026-11-29T22:19Z checkpoint — Extra29 closure resume added
 
 - Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:19:57.890Z`.
