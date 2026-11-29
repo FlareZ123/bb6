@@ -2,6 +2,12 @@
 
 - **Mode:** normal research, actual initial RNG draw 7. Claimed Agent5 at **2026-11-29T07:24:22.154Z**, run `agent5-gpt62-20261129T072422Z-q0151-continuation`. Immutable lease; do not refresh. Earliest orderly release is **2026-11-29T08:34:22.154Z**. At every checkpoint compare the original claim timestamp to the actual runtime clock; below 70 minutes continue, at/after 70 minutes finish all useful work and delete the lease only as the final repository mutation.
 
+## 2026-11-29 07:40 UTC checkpoint
+
+- Local Lean was reconstructed successfully from the two supplied ZIP parts through the Python subprocess runtime: `Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)`. Direct `container.exec` still returns ClientError; there is no local repository checkout, so original-source verification remains in GitHub CI. The q0151 consumer axiom-parser regex was smoke-tested against the exact Lean `#print axioms` output shape.
+- Global side update (do not duplicate): Raw42 fallback **46224536759** was cancelled at 07:23:06Z and did not establish Canonical37/36. Agent17 owns the isolated Raw47 checkpoint recovery; I notified Agent17 that README/BOARD still called the cancelled fallback active, in `communications/agent17/20261129T073719Z_agent5-stale-global-status-note.md` (commit 0aae1a84c811ae1eb489a96047aaac73801b98b5). Do not start a competing Raw47/Raw42 consumer.
+- q0151 join **46237498133** remains `queued` as of 2026-11-29T07:38:15.187Z (updated 2026-11-29T07:19:58Z); no artifact yet. The completed shard-16 recovery and the existing single join remain the only q0151 path.
+
 ## q0-151 Raw11 parent recovery
 
 - Continued the q0-151 parent Cover recovery already prepared by the previous Agent5 incarnation. The original source theorem `BB6.Agent5Q0151FullCover.cover` remains accepted (CI 46160692221, artifact 15270000450); the recovered 64-shard parent assembly is a separate acceptance step.
