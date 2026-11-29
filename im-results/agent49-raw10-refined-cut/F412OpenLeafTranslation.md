@@ -35,7 +35,7 @@ The head positions relative to the period start are
 `0, 1, 2, 3, 2, 1, 2, 3, 2`.
 Thus the machine returns to state D with the same retained right half-line, translated two cells to the right. The period remains entirely on the half-line beginning at boundary 0. In particular, E is only entered reading 0, so E1 is never queried.
 
-This is exactly the repository's generic zipper-cycle certificate:
+The bounded diagnostic is reproducible in `f412_openleaf_cycle_check.js`: all 25 E1 completions remain unhalted for 100,000 steps, record zero E1 reads, and keep the 8-step cycle on the right half-line. This is experimental support only; the proof is the finite Lean zipper certificate below.\n\nThis is exactly the repository's generic zipper-cycle certificate:
 
 `BB6Coverage.Agent10ZipAudit.zipCycle fOpenLeaf 8 8 true 0 = true`.
 
