@@ -1,4 +1,6 @@
 import PumpTail
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
 namespace BB6.Agent50F344Finite
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller
 
