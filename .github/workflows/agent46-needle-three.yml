@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Select the existing valuation-three suite or the isolated offset-one proof"
+        description: "Select the existing valuation-three suite, offset-one proof, or second-digit wide-band theorem"
         required: true
         type: choice
         options:
           - all
           - offset-one
+          - second-digit
         default: all
 
 permissions:
@@ -17,7 +18,7 @@ permissions:
 
 jobs:
   source:
-    if: ${{ inputs.target != 'offset-one' }}
+    if: ${{ inputs.target == 'all' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -91,7 +92,7 @@ jobs:
           lake env lean CancellationElevenSource.lean
 
   offset-one:
-    if: ${{ inputs.target == 'offset-one' }}
+    if: ${{ inputs.target == 'offset-one' || inputs.target == 'second-digit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -114,7 +115,7 @@ jobs:
           elan override set leanprover/lean4:v4.36.0-rc2
           lake exe cache get
           lake build BusyBeaver.BB6.M_1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_HHH0LD
-      - name: Compile exact inverse, cancellation certificate, and offset-one proof
+      - name: Compile exact inverse, cancellation certificate, and wide-band proofs
         working-directory: /tmp/cryptids
         run: |
           set -euo pipefail
@@ -139,3 +140,7 @@ jobs:
           lake env lean -o .lake/build/lib/lean/OffsetOneSecondParentArithmetic.olean OffsetOneSecondParentArithmetic.lean
           cp "$base/OffsetOneSecondParentSource.lean" .
           lake env lean -o .lake/build/lib/lean/OffsetOneSecondParentSource.olean OffsetOneSecondParentSource.lean
+          cp "$base/SecondDigitWideBandArithmetic.lean" .
+          lake env lean -o .lake/build/lib/lean/SecondDigitWideBandArithmetic.olean SecondDigitWideBandArithmetic.lean
+          cp "$base/SecondDigitWideBandSource.lean" .
+          lake env lean SecondDigitWideBandSource.lean
