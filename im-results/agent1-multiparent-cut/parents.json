@@ -238,5 +238,16 @@
     "limit": 1000,
     "bound": 1000,
     "certified": []
+  },
+  "raw17_0lc_0rd_0rd_0le_0rf": {
+    "table": "1RB---1RC0LC1LB0RD0RD0LE0RF---------",
+    "cut": 6,
+    "holes": 4,
+    "query_steps": 8,
+    "query_slot": 10,
+    "depth": 3,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": []
   }
 }
