@@ -111,6 +111,11 @@ jobs:
           cp "$d/Raw30ZeroLBJoin.lean" "$w/"
           if [[ '${{ inputs.compact }}' == true ]]; then (cd "$w"; python3 compact_packed.py); fi
           cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
+          if [[ '${{ inputs.branch }}' == OneLBZeroRD ]]; then
+            cp "$d/Raw30OneLB"{QuadGrowth,Wide}.lean "$w/"
+            cp im-results/agent32-raw59/AsymNGram.lean "$w/"
+            cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
+          fi
       - uses: actions/upload-artifact@v4
         if: inputs.prepare_only
         with:
