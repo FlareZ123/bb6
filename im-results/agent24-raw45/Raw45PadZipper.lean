@@ -86,9 +86,11 @@ theorem stepTransport {p : PartialMachine} {a b a' : Z0}
     have ha0 : step0 p a = some (move0 mv a) := by
       unfold step0
       rw [hv]
+      rfl
     have hb0 : step0 p b = some (move0 mv b) := by
       unfold step0
       rw [hvb]
+      rfl
     have e : move0 mv a = a' := Option.some.inj (ha0.symm.trans ha)
     refine ⟨move0 mv b,hb0,?_⟩
     rw [← e]
