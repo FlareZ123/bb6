@@ -92,7 +92,7 @@ modulus used to split (j), not a sample count.
 | 1967 | 11 | 2 | 9 | 1 |
 | 2046 | 2 | 1 | 1 | 1 |
 
-Totals: 30 residue families, 242 affine-family nodes, 91 bad terminal families,
+Totals: 30 residue families, 230 affine-family nodes, 70 bad terminal families,
 zero open families, maximum tree depth 14, and maximum cumulative parameter period 16.
 
 ## Interpretation and limitations
