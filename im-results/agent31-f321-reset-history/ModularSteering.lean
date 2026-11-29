@@ -46,7 +46,17 @@ theorem dvd_pow_sub_one {m a : Nat} (h : m ∣ a - 1) (n : Nat) : m ∣ a ^ n - 
               have hA : 0 < (Nat.succ a) ^ n := Nat.pow_pos (by omega)
               omega
             simp only [Nat.pow_succ, Nat.succ_sub_one, Nat.mul_succ]
-            exact Nat.add_sub_assoc _ _ (by omega)
+            have hAeq : (Nat.succ a) ^ n - 1 + 1 = (Nat.succ a) ^ n :=
+              Nat.sub_add_cancel hA1
+            have hcancel :
+                (Nat.succ a) ^ n * a +
+                    ((Nat.succ a) ^ n - 1) + 1 =
+                  (Nat.succ a) ^ n * a + (Nat.succ a) ^ n := by
+              calc
+                _ = (Nat.succ a) ^ n * a +
+                    ((Nat.succ a) ^ n - 1 + 1) := by omega
+                _ = _ := by rw [hAeq]
+            omega
       rw [hsum]
       exact Nat.dvd_add hmul ih
 
@@ -708,7 +718,7 @@ theorem positive_vertical_shift_multiple_uniform (k m t : Nat)
       refine ⟨[], ?_⟩
       intro p
       rcases p with ⟨x, v⟩
-      change Cong (2 ^ k * m) m (x, v) (x, v)
+      simp [runPair, Int.mul_zero]
       exact ⟨zCong_refl (2 ^ k * m) x, zCong_refl m v⟩
   | succ t ih =>
       obtain ⟨w, hw⟩ := ih
