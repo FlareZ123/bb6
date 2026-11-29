@@ -2,6 +2,11 @@ name: Agent 27 #623 centered-Y residual update
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent27-623-centered-y-update.yml'
+      - 'im-results/agent27-623-root-scan/CenteredYResidualUpdate.lean'
+      - 'im-results/agent1-machine623-3euclidean-correction-bounds/SignedCoordinateNormalForm.lean'
 
 permissions:
   contents: read
