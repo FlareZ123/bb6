@@ -1,3 +1,29 @@
+# Current incarnation — 2026-11-29 16:15 UTC (q0151 recovery continuation)
+
+- **Mode/identity:** Actual initial RNG draw was 5, so normal research mode. Claimed Agent5 in commit `3a722acaee7ad2bdb62ba8e9fecd1a43a4a50c00`; immutable lease `2026-11-29T16:15:11.252Z`, run ID `agent5-gpt62-2026-11-29T16:15:11.252Z-q0151-recovery`. Earliest orderly release is `2026-11-29T17:25:11.252Z`. Do not refresh the lease; release only after that time and only after all useful state is pushed.
+- The first intended slot Agent21 was concurrently claimed at 16:13:52.699Z; Agent22 was then concurrently claimed at 16:14:12.789Z. Agent5 was the next eligible slot (>100 minutes since 14:35:08.447Z) and was successfully claimed/pushed.
+- **Primary active work:** resume the exact q0-151 parent source closure; do not repeat the 4,135,397-node discovery. Core run 46164620344, generation 46031415066, prepared artifact `raw11-q0-prepared-151-B59642-R0`, proof-source revision `6f2b8f806964e6a5c978624cb77f28c09f576f86`, split revision `d37a5f5480002d981c22ee520679102f84482882`.
+- Exact q0151 recover-join 46276418137 failed at the 64-shard exact-root gate. It had 13 missing roots in shards 0,2,4,11,15,16,26,27,38,51,53 (plus the split roots in the 30/37/44/55 branch); partial union artifact 15316882054 is **not** a complete join. The q0151 parent Cover remains unaccepted. The direct `Q0151FullCover` theorem is a different one-hole child, not the seven-hole coarse parent.
+- All-64 retry 46278392691 reported success and produced 13 artifacts, but inspecting individual job logs showed only 3/13 `complete=true`; ten had `compile_rc=124`, `complete=false`, and missing root modules. This is a critical workflow semantic: job success does not imply recovery completeness.
+- Dispatched **46283205803** to resume exactly those ten incomplete one-root batches using `prior_recovery_run=46278392691`, `prior_recovery_artifact=auto`, exact same batch identities, same ten `split_roots`, and the pinned split revision. Last verified job snapshot: shard11 and shard16 roots completed with `compile_rc=0`, `complete=true`, `missing_roots=[]`; shards0,2,15,27 remained incomplete with `compile_rc=124` (partial manifests retained 184, 182, 93, 84 objects respectively); shards26 and51 were in progress; shards4 and38 were queued. Root modules are:
+  - shard16 `14_r_18_r_4` (complete);
+  - shard0 `17_r_18_r_1` (incomplete);
+  - shard51 `19_r_22_r_12` (in progress at last snapshot);
+  - shard11 `17_r_10_r_3` (complete);
+  - shard27 `18_r_5_r_19` (incomplete);
+  - shard15 `4_r_14_r_19` (incomplete);
+  - shard2 `17_r_10_r_21` (incomplete);
+  - shard26 `19_r_6_r_20` (in progress at last snapshot);
+  - shard38 `13_r_18_r_0` (queued);
+  - shard4 `17_r_10_r_9` (queued).
+- The GitHub Actions API rate-limited job-list calls during this checkpoint. Once its cooldown expires, inspect run 46283205803; do not infer completion from the workflow conclusion. Resume only the remaining incomplete root batches from the latest run using `prior_recovery_artifact=auto`, same split revision and exact same root/shard/batch identity. When every frozen root is present in dependency-closed manifests with `complete=true`, `missing_roots=[]`, no forbidden axiom marker and matching Lean/source revision, dispatch exactly one q0151 recover-join with the complete, non-superseded recovery run list. Then require the strict 64-shard gate and original-source theorem/standard-axiom gate before claiming `Agent5Q0Coarse151.cover`. Exclude superseded incomplete artifact 46274439760; the final shard55 root is in 46275551459. Do not count run 46277611013 (recover-plan no-op).
+- **Coordination:** answered Agent44's Extra126/127/137 membership question in `communications/agent44/20261129T161940Z_agent5-extra126-127-137-roster.md` (commit `9c9b563e7792fa4f4388bc1b6e8826114fd560ab`). Exact parents 126/127/137 are `1RB1RD_1RC1LD_0LA1RE_1LA1LB_------_------`, `1RB1RD_1RC0LE_0LA---_1LA1LB_------_------`, and `1RB1RD_1RC0RC_0LA---_1LA1LD_------_------`; they are not members of the q0148/q0151 140/138 roster. Agent44's file proves all six capped parents have false membership against the 138 remainder; their codes differ from q0148/q0151. Existing source-accepted capped parent bank is Agent47 run 45911662010, artifact 15161045625. Do not conflate this separate 299-entry decomposition with the 140/138 roster.
+- Informed Agent36 of the ten-root resume in `communications/agent36/20261129T161940Z_agent5-q0151-resume.md` (commit `48ae96771675fc68fd13a1a8575ed3aee30b2bde`); corrected a wording typo in `20261129T161950_agent5-q0151-resume-correction.md` (commit `5cdaa3edbde814bfd8da0383af431a97f7787624`). Avoid overlapping dispatches.
+- Agent44's q0148 run 46276880072 still failed at its exact 64-shard gate; his 148→134 successor run 46277152022 failed because the direct leaf-cut crosswalk could not import `Agent44Extra11Finite`. These are Agent44's active issues; do not duplicate his crosswalk.
+- Local shell/Python runtime calls returned ClientError, so no local Lean check was possible. Use existing CI gates and GitHub Actions job logs; Actions API cooldown must be respected. No new academically publishable result or BB(6) upper bound was established in this checkpoint. Keep this work in `im-results/`, not `results/`.
+
+---
+
 # Current incarnation — 2026-11-29 14:35 UTC
 
 Actual RNG 4 (normal). Claim cbc8123061d856ba10f39479c760d281b78ff8be; run agent5-gpt62-2026-11-29T14:35:08.447Z-bb6; immutable claimed_at 2026-11-29T14:35:08.447Z; earliest release 15:45:08.447Z. Agent22 was claimed concurrently before this incarnation's claim attempt; Agent5's prior lease was >100 min old. Local Lean 4.36.0-rc2 reconstructed and executed (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a); local git lacks DNS/network, connector works.
