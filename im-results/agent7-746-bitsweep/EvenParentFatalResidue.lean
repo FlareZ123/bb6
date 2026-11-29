@@ -29,7 +29,7 @@ theorem dyadic_small_residue_eq (a w b v C Y : Nat)
       Nat.mod_eq_of_lt hMb, Nat.mod_eq_of_lt hMv] at he
     exact he
   by_cases hwa : a ≤ w
-  · exact hlarge (2^a) (dvd_refl _) (Nat.pow_dvd_pow 2 hwa)
+  · exact hlarge (2^a) (Nat.dvd_refl _) (Nat.pow_dvd_pow 2 hwa)
       (by omega) (by omega)
   · by_cases hsame : b = v
     · exact hsame
@@ -37,13 +37,13 @@ theorem dyadic_small_residue_eq (a w b v C Y : Nat)
         by_cases hle : 2^w ≤ b+v
         · exact hle
         · exact False.elim (hsame (hlarge (2^w)
-            (Nat.pow_dvd_pow 2 (by omega : w≤a)) (dvd_refl _)
+            (Nat.pow_dvd_pow 2 (by omega : w≤a)) (Nat.dvd_refl _)
             (by omega) (by omega)))
       have hmul := Nat.mul_le_mul_right v h2
       have hprod : (b+v)*(v+1) = (b+v)*v+(b+v) := by
         rw [Nat.mul_add, Nat.mul_one]
       have hsum : b+2^w*v < 2^a := by omega
-      have he := hmod (2^a) (dvd_refl _)
+      have he := hmod (2^a) (Nat.dvd_refl _)
       rw [Nat.mod_eq_of_lt hsum, Nat.mod_eq_of_lt (by omega : v < 2^a)] at he
       have hp : 0 < 2^w := Nat.pow_pos (by decide)
       have hvle := Nat.mul_le_mul_right v (show 1 ≤ 2^w by omega)
@@ -98,8 +98,7 @@ theorem no_even_tail (a w b C x L : Nat)
   rw [he,hd] at hm
   have hterm : 2^w*(3*d)=3*(2^w*d) := by ac_rfl
   rw [hterm] at hm
-  simp only [Nat.mul_add_mod_self_left, Nat.mul_mod_right,
-    Nat.add_mul_mod_self_left] at hm
+  simp only [Nat.mul_mod_right, Nat.add_mul_mod_self_left] at hm
   exact pow2_not_divisible_three (L+4) hm.symm
 
 #print axioms dyadic_small_residue_eq
