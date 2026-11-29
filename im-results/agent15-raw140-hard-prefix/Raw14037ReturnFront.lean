@@ -61,12 +61,7 @@ theorem drain (p n : Nat) :
   simp only [oddword_append,Raw140ERSuffixClosed.oddword_trips133,
     Raw14037EREntry.oddword_bankWord,Raw140ERSuffixClosed.oddword_true,
     sym133_eq,List.append_assoc,List.append_nil,List.cons_append,merge] at h
-  have hmerge : S 3 :: (U 3 p ++ U 3 n) = U 3 (p+1+n) := by
-    rw [show p+1+n=(p+n)+1 by omega]
-    simp only [U,List.replicate_append_replicate,List.replicate_succ]
-  simp only [U] at hmerge
-  simp only [U] at h
-  rw [hmerge] at h
+  simp only [U,List.replicate_append_replicate] at h
   simpa only [section3,u,s,U,List.replicate_succ,List.replicate_zero,List.cons_append,
     List.append_assoc,List.append_nil,List.nil_append] using h
 
