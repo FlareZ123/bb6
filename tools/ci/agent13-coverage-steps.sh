@@ -1506,6 +1506,41 @@ nl -ba "$WORK/Box7Cover.lean" | sed -n '1,220p'
 f412-tree-a1-verify-complete-or-explicitly-conditional-f412-subtree)
 shift
 set -euo pipefail
+if [ "$TARGET" = weighted-tnf-f412-f1-growth-source ]; then
+  [ "$LABEL" = source ] || exit 2
+  root=im-results/agent26-proof-witness
+  work=/tmp/a26-f412-f1-growth-source
+  python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412F1SourceGraft.lean" 2>&1 | tee "$work.log"
+  python im-results/agent4-raw109/audit_axioms.py "$work.log" \
+    BB6.Agent26F412F1FiveUnary.never \
+    BB6.Agent26F412F1Alternating.never \
+    BB6.Agent26F412F1Auto.Case2.never BB6.Agent26F412F1Auto.Case3.never \
+    BB6.Agent26F412F1Auto.Case4.never BB6.Agent26F412F1Auto.Case7.never \
+    BB6.Agent26F412F1Auto.Case8.never BB6.Agent26F412F1Auto.Case16.never \
+    BB6.Agent26F412F1Auto.Case17.never BB6.Agent26F412F1Auto.Case19.never \
+    BB6.Agent26F412F1Auto.Case20.never BB6.Agent26F412F1Auto.Case21.never \
+    BB6.Agent26F412F1Auto.Case22.never BB6.Agent26F412F1Auto.Case27.never \
+    BB6.Agent26F412F1Auto.Case28.never BB6.Agent26F412F1Auto.Case29.never \
+    BB6.Agent26F412F1Auto.Case30.never BB6.Agent26F412F1Auto.Case36.never \
+    BB6.Agent26F412F1Auto.Case37.never BB6.Agent26F412F1Auto.Case38.never \
+    BB6.Agent26F412F1Auto.Case39.never BB6.Agent26F412F1Auto.Case40.never \
+    BB6.Agent26F412F1Auto.Case41.never \
+    BB6.Agent26F412F1Auto.Case0.never BB6.Agent26F412F1Auto.Case6.never \
+    BB6.Agent26F412F1Auto.Case5.never BB6.Agent26F412F1Auto.Case12.never \
+    BB6.Agent26F412F1Auto.Case18.never \
+    BB6.Agent26F412F1Side.Case0.never BB6.Agent26F412F1Side.Case1.never \
+    BB6.Agent26F412F1Side.Case2.never BB6.Agent26F412F1Side.Case3.never \
+    BB6.Agent26F412F1Side.Case4.never \
+    BB6.Agent26F412F1Binary.never \
+    BB6.Agent26F412F1BinaryPair.never BB6.Agent26F412F1Counter9.never \
+    BB6.Agent26F412F1Graft.growthLeaves_count \
+    BB6.Agent26F412F1Graft.growthTables_sound \
+    BB6.Agent26F412F1Graft.growthTables_source_sound \
+    BB6.Agent26F412F1Graft.raw10F1GrowthRemainder_disjoint \
+    BB6.Agent26F412F1Graft.raw10F1GrowthRemainder_exact \
+    BB6.Agent26F412F1Graft.raw10CoverWithF412F1Growth
+  exit 0
+fi
 if [ "$TARGET" = weighted-tnf-f412-tree-f1 ]; then
   prefix=F1
   case "$LABEL" in 0LA|0LB|0LE|0LF|0RB|0RC|0RE|0RF|1LA|1LB|1LE|1LF|1RA|1RB|1RC|1RD|1RE|1RF) ;; *) exit 2 ;; esac
