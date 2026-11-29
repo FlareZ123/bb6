@@ -2,6 +2,7 @@ import Raw56LE1RCFour
 import Raw56LE22924
 import Raw56LE22928
 import Raw56LE22935
+import FourHoleResidualRoster
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -9,7 +10,7 @@ set_option maxHeartbeats 0
 namespace BB6.Agent11Raw56.LE1RCSingle
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47CanonicalFrontier
 open BB6.Agent31ThreeHole BB6.Agent10ZipAudit BB6.Agent48PrefixAudit
-open BB6.Agent47PartialAudit BB6.Agent19CanonicalPartial
+open BB6.Agent47PartialAudit BB6.Agent19CanonicalPartial BB6.Agent31FourHoleRoster
 
 abbrev q24 := BB6.Agent11Raw56.LE22924.table
 abbrev q28 := BB6.Agent11Raw56.LE22928.table
