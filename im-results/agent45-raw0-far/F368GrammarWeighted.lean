@@ -410,7 +410,7 @@ theorem clean_decreases (x : Tok) (w : List Tok)
       · intro r
         exact run_comp (run_comp (dB (gTape w) r) (ht (pre Y r))) (restoreV (gTape g) r)
   · refine Or.inr ⟨.u::w,19,?_,fun r => dC (gTape w) r⟩
-    simp [weight,tokenWeight]
+    simp [weight,tokenWeight] <;> omega
   · refine Or.inr ⟨.c::w,7,?_,fun r => db (gTape w) r⟩
     simp [weight,tokenWeight] <;> omega
 
