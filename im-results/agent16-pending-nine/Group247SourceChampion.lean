@@ -36,13 +36,13 @@ theorem nextRight_ge (b : Nat) : b ≤ nextRight b := by
   unfold nextRight
   omega
 
-theorem nextRight_height {b h : Nat} (hb : tower h+1 ≤ b) :
-    tower (h+1)+1 ≤ nextRight b := by
-  have hp : 2^(tower h+1) ≤ 2^b := Nat.pow_le_pow_right (by decide) hb
+theorem nextRight_height {b h : Nat} (hb : BB6.Agent16.Group247Envelope.tower h+1 ≤ b) :
+    BB6.Agent16.Group247Envelope.tower (h+1)+1 ≤ nextRight b := by
+  have hp : 2^(BB6.Agent16.Group247Envelope.tower h+1) ≤ 2^b := Nat.pow_le_pow_right (by decide) hb
   rw [Nat.pow_succ] at hp
-  have hh : 2 ≤ tower h := tower_mono (by omega : 0 ≤ h)
-  have hpos : 2^1 ≤ 2^tower h := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 1 ≤ tower h)
-  change 2^tower h+1 ≤ 2^b-1
+  have hh : 2 ≤ BB6.Agent16.Group247Envelope.tower h := BB6.Agent16.Group247Envelope.tower_mono (by omega : 0 ≤ h)
+  have hpos : 2^1 ≤ 2^BB6.Agent16.Group247Envelope.tower h := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 1 ≤ BB6.Agent16.Group247Envelope.tower h)
+  change 2^BB6.Agent16.Group247Envelope.tower h+1 ≤ 2^b-1
   omega
 
 theorem section_exponent_ge (n m a b : Nat) : a ≤ (sectionResult n m a b).exponent := by
@@ -60,18 +60,18 @@ theorem section_right_ge (n m a b : Nat) : b ≤ (sectionResult n m a b).right :
     exact Nat.le_trans (nextRight_ge b) (ih _ _ _)
 
 theorem increment_ge_pow (m n a b : Nat) : 2^b ≤ proposedIncrementCost m n a b := by
-  have := self_le_two_pow b
+  have := BB6.Agent16.Group247Envelope.self_le_two_pow b
   unfold proposedIncrementCost
   omega
 
-theorem section_cost_ge_tower (t h n m a b : Nat) (hn : t+1 ≤ n) (hb : tower h+1 ≤ b) :
-    tower (h+t+1) ≤ (sectionResult n m a b).cost := by
+theorem section_cost_ge_tower (t h n m a b : Nat) (hn : t+1 ≤ n) (hb : BB6.Agent16.Group247Envelope.tower h+1 ≤ b) :
+    BB6.Agent16.Group247Envelope.tower (h+t+1) ≤ (sectionResult n m a b).cost := by
   induction t generalizing h n m a b with
   | zero =>
     cases n with
     | zero => omega
     | succ n =>
-      change 2^tower h ≤ proposedIncrementCost (m%3) (n+1) a b +
+      change 2^BB6.Agent16.Group247Envelope.tower h ≤ proposedIncrementCost (m%3) (n+1) a b +
         (sectionResult n (nextMarker m) (nextExponent m a b) (nextRight b)).cost
       exact Nat.le_trans (Nat.pow_le_pow_right (by decide) (by omega))
         (Nat.le_trans (increment_ge_pow _ _ _ _) (Nat.le_add_right _ _))
@@ -87,7 +87,7 @@ theorem section_cost_ge_tower (t h n m a b : Nat) (hn : t+1 ≤ n) (hb : tower h
       exact Nat.le_trans hrest (Nat.le_add_left _ _)
 
 theorem three_sections_ge_tower100 (rootSteps n a b : Nat) (ha0 : 6 ≤ a) (hb0 : 63 ≤ b) :
-    tower 100 ≤ scoreExpr rootSteps 3 n a b + 7 := by
+    BB6.Agent16.Group247Envelope.tower 100 ≤ scoreExpr rootSteps 3 n a b + 7 := by
   let f := sectionResult n 2 a b
   have ha : 6 ≤ f.exponent := Nat.le_trans ha0 (section_exponent_ge n 2 a b)
   have hb : 63 ≤ f.right := Nat.le_trans hb0 (section_right_ge n 2 a b)
@@ -95,7 +95,7 @@ theorem three_sections_ge_tower100 (rootSteps n a b : Nat) (ha0 : 6 ≤ a) (hb0 
   have hn : 100 ≤ resetIndex 3 f.exponent := by
     change 100 ≤ 31*2^f.exponent-1
     omega
-  have hright : tower 0+1 ≤ nextRight f.right := by
+  have hright : BB6.Agent16.Group247Envelope.tower 0+1 ≤ nextRight f.right := by
     have := nextRight_ge f.right
     change 3 ≤ nextRight f.right
     omega
@@ -106,12 +106,12 @@ theorem three_sections_ge_tower100 (rootSteps n a b : Nat) (ha0 : 6 ≤ a) (hb0 
     omega
   exact Nat.le_trans hc hmid
 
-theorem champion_ge_tower100 : tower 100 ≤ proposedTM63Moves+7 :=
-  Eq.mp (congrArg (fun x : Nat => tower 100 ≤ x+7) scoreExpr_root)
+theorem champion_ge_tower100 : BB6.Agent16.Group247Envelope.tower 100 ≤ proposedTM63Moves+7 :=
+  Eq.mp (congrArg (fun x : Nat => BB6.Agent16.Group247Envelope.tower 100 ≤ x+7) scoreExpr_root)
     (three_sections_ge_tower100 27959 7 6 63 (by decide) (by decide))
 
-theorem champion_ge_tower54 : tower 54 ≤ proposedTM63Moves+7 :=
-  Nat.le_trans (tower_mono (by decide : 54 ≤ 100)) champion_ge_tower100
+theorem champion_ge_tower54 : BB6.Agent16.Group247Envelope.tower 54 ≤ proposedTM63Moves+7 :=
+  Nat.le_trans (BB6.Agent16.Group247Envelope.tower_mono (by decide : 54 ≤ 100)) champion_ge_tower100
 
 #print axioms champion_ge_tower54
 end BB6.Agent16.Group247SourceChampion
