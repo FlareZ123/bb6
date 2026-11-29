@@ -71,7 +71,7 @@ theorem carry (b : Bool) (n : Nat) (R : List Bool) :
   simp only [List.nil_append,List.append_assoc] at h1 h2 h3 h4
   have H := join0 (join0 (join0 h1 h2) h3) h4
   rw [show 6*n+2+fin b = 3*n+2+3*n+fin b by omega]
-  simpa only [E,List.append_assoc] using H
+  simpa [E,List.append_assoc] using H
 
 theorem overflow (b : Bool) (n : Nat) :
     run0 (table b) (6*n+6+fin b) (E (rep oneDigit n)) =
@@ -86,7 +86,7 @@ theorem overflow (b : Bool) (n : Nat) :
   simp only [List.nil_append,List.append_nil,List.append_assoc] at h1 h2 h3
   have H := join0 (join0 (join0 h1 h2) h3) h4
   rw [show 6*n+6+fin b = 3*n+3+3*n+(fin b+3) by omega]
-  simpa only [E,rep] using H
+  simpa [E,rep] using H
 
 def fillClock (b : Bool) : Nat → Nat
   | 0 => 0
