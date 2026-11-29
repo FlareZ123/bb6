@@ -1,0 +1,32 @@
+import Raw133Base
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace BB6.Agent1Raw133_0Rd_0Ld
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6.Agent46CanonicalCut
+
+def prev : PartialMachine := BB6.Agent1Raw133.child ⟨false,true,3⟩
+def parent : PartialMachine := refine prev (3,true) (some ⟨false,false,3⟩)
+theorem parent_root : parent initialSlot = some (some ⟨true,true,1⟩) := by decide
+theorem parent_nohalt : weightedTNFNoAssignedHalt parent :=
+  weightedTNFNoAssignedHalt_refine _ _ _ (BB6.Agent1Raw133.child_nohalt ⟨false,true,3⟩)
+theorem parent_support : TNFSupport parent 5 := by
+  have h : TNFSupport prev 5 := BB6.Agent1Raw133.child_support ⟨false,true,3⟩
+  exact refine_support prev (3,true) ⟨false,false,3⟩ 5 5 h (by decide) (by decide) (by decide)
+theorem parent_query :
+    BB6.Agent10ZipAudit.zipQueryOK 1000 parent 7 (4,true) = true := by decide
+def child (mv : Move) : PartialMachine := refine parent (4,true) (some mv)
+theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 5 mv) := by
+  change TNFSupport (child mv) (max 5 (mv.next.val+1))
+  exact refine_support parent (4,true) mv 5 (max 5 (mv.next.val+1)) parent_support
+    (Nat.le_max_left _ _)
+    (Nat.lt_of_lt_of_le (by decide) (Nat.le_max_left _ _))
+    (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_max_right _ _))
+theorem child_root (mv : Move) :
+    child mv initialSlot = some (some ⟨true,true,1⟩) :=
+  refine_preserves_firstOne parent (4,true) (some mv) (by decide) parent_root
+theorem child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (child mv) :=
+  weightedTNFNoAssignedHalt_refine parent (4,true) mv parent_nohalt
+theorem compatible_quotient_of_compatible (p : PartialMachine) (m : Machine)
+    (hm : compatible p m) : TNFQuotientCompatible p m :=
+  BB6.Agent1Raw133.compatible_quotient_of_compatible p m hm
+end BB6.Agent1Raw133_0Rd_0Ld
