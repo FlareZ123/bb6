@@ -40,11 +40,24 @@ def code : Nat → Instr
 structure Cert where
   left : Stack
   right : Stack
-  states : Array (Array (List Nat))
+  states : Array (Array (List Nat × Nat))
 
-def row (c : Cert) (pc l : Nat) : List Nat := (c.states.getD pc #[]).getD l []
+def row (c : Cert) (pc l : Nat) : List Nat × Nat :=
+  (c.states.getD pc #[]).getD l ([],0)
+
+def maskOf : List Nat → Nat
+  | [] => 0
+  | r::rs => (2^r) ||| maskOf rs
+
+theorem testBit_maskOf (rs : List Nat) (r : Nat) :
+    (maskOf rs).testBit r = rs.contains r := by
+  induction rs with
+  | nil => simp [maskOf]
+  | cons x xs ih =>
+    simp [maskOf,Nat.testBit_or,Nat.testBit_two_pow,ih,eq_comm]
+
 def stateOK (c : Cert) (pc l r : Nat) : Bool :=
-  (row c pc l).contains r
+  (row c pc l).2.testBit r
 
 def stepOK (c : Cert) (pc l r : Nat) : Bool :=
   match code pc with
@@ -71,9 +84,15 @@ def initOK (c : Cert) : Bool :=
   decide (k < c.left.edges.size) && (c.left.pop k).contains (true,j) &&
   stateOK c 0 k 0
 
+def checkEntry (c : Cert) (pc l : Nat) : Bool :=
+  (maskOf (row c pc l).1 == (row c pc l).2) &&
+  (row c pc l).1.all (fun r => stepOK c pc l r)
+
+def checkChunk (c : Cert) (pc chunk : Nat) : Bool :=
+  (List.range 16).all (fun j => checkEntry c pc (16*chunk+j))
+
 def checkRow (c : Cert) (pc : Nat) : Bool :=
-  (List.range c.left.edges.size).all (fun l =>
-    (row c pc l).all (fun r => stepOK c pc l r))
+  (List.range ((c.left.edges.size+15)/16)).all (checkChunk c pc)
 
 def check (c : Cert) : Bool :=
   initOK c && (List.range 21).all (checkRow c)
@@ -84,9 +103,20 @@ def Safe (c : Cert) (pc : Nat) (L R : List Bool) : Prop :=
 theorem state_checked {c pc l r} (h : check c = true) (hp : pc < 21)
     (hl : l < c.left.edges.size) (hs : stateOK c pc l r = true) :
     stepOK c pc l r = true := by
-  simp only [check,checkRow,Bool.and_eq_true,List.all_eq_true] at h
-  have ha := h.2 pc (List.mem_range.mpr hp) l (List.mem_range.mpr hl)
-  exact ha r (by simpa [stateOK,List.contains_iff_mem] using hs)
+  simp only [check,checkRow,checkChunk,Bool.and_eq_true,List.all_eq_true] at h
+  have hb : l/16 < (c.left.edges.size+15)/16 := by omega
+  have hj : l%16 < 16 := Nat.mod_lt _ (by decide)
+  have H := h.2 pc (List.mem_range.mpr hp) (l/16) (List.mem_range.mpr hb)
+    (l%16) (List.mem_range.mpr hj)
+  rw [show 16*(l/16)+l%16 = l by omega] at H
+  have ha := H
+  simp only [checkEntry,Bool.and_eq_true,List.all_eq_true] at ha
+  have eq : maskOf (row c pc l).1 = (row c pc l).2 := by
+    simpa using ha.1
+  have hm : (row c pc l).1.contains r = true := by
+    rw [← testBit_maskOf,eq]
+    exact hs
+  exact ha.2 r (by simpa [List.contains_iff_mem] using hm)
 
 theorem leftBlank {c} (h : check c = true) : (false,0) ∈ c.left.pop 0 := by
   simp only [check,initOK,Bool.and_eq_true,List.contains_iff_mem] at h
