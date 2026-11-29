@@ -267,11 +267,31 @@ def raw10CoverWithF412F1Growth (B : Nat) (hB : 7014 ≤ B)
         exact weighted_never B m (growthTables_sound hp m hm))
       hOpen)
 
+/-- One root theorem tying the source bridge, exact residual, and parent
+    cover together. The CI axiom audit of this declaration therefore includes
+    every leaf proof used by the 88-entry graft. -/
+theorem source_graft_audit :
+    (∀ p ∈ growthTables, ∀ m : ConjectureMachines.Machine 6 2,
+      compatible p (BB6.ConjectureBridge.toAgent8 m) →
+        ¬ ConjectureMachines.Halts m) ∧
+    (∀ m : Machine,
+      (∃ r ∈ raw10F1GrowthRemainder, Fits r m) ↔
+        (∃ r ∈ raw10ShortRemainder, Fits r m) ∧
+          ∀ p ∈ growthTables, ¬ compatible p m) ∧
+    (∀ B : Nat, 7014 ≤ B →
+      (∀ m, compatible held m → WeightedBound B m) →
+      (∀ r ∈ raw10F1GrowthRemainder, ∀ m, Fits r m → WeightedBound B m) →
+      Cover (WeightedBound B)
+        BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC) := by
+  exact ⟨growthTables_source_sound, raw10F1GrowthRemainder_exact,
+    raw10CoverWithF412F1Growth⟩
+
 #print axioms growthLeaves_count
 #print axioms growthTables_sound
 #print axioms growthTables_source_sound
 #print axioms raw10F1GrowthRemainder_disjoint
 #print axioms raw10F1GrowthRemainder_exact
 #print axioms raw10CoverWithF412F1Growth
+#print axioms source_graft_audit
 
 end BB6.Agent26F412F1Graft
