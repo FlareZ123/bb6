@@ -8,7 +8,7 @@ Reproduce with frozen source zip [15228694144](https://github.com/FlareZ123/bb6/
 |---|---:|---:|---:|---:|---:|---:|
 | 0RA | 17651 | 17022 | 619 | 3 | 3 | 4 |
 | 0RF | 24889 | 24243 | 633 | 3 | 8 | 2 |
-| 0LB | 35939 | 33304 | 2515 | pending | pending | 120 before late/growth |
+| 0LB | 35939 | 33304 | 2515 | 23 | 86 | 7 hard + 4 further splits |
 | 0LA | 54928 | pending | pending | pending | pending | pending |
 
 Exact frozen open SHA256:
@@ -49,3 +49,16 @@ ad9f951dbdb0ee1cdd3303569e28b99a19bd16bbc421086114af9921bab5094e E10RFM14243.lea
 ```
 
 Next: solve the six hard residuals, generate exact source covers for E10RA/RF, and consume them in the Raw56 root frontier. No global roster decrement claimed.
+
+## E10LB completed discovery pass
+23 last query leaves, four nonterminal queries requiring expansion, 86 growth candidates (not yet Lean-checked), seven hard remaining tables:
+```
+7623 1RB1RA_1RC0LE_0RD0RF_1LD1LE_0RA0LB_---0LD
+7633 1RB1RA_1RC0LE_0RD1RF_1LD1LE_0RA0LB_---0RB
+15471 1RB---_1RC0LE_0RD1LC_1LD1LE_0RF0LB_1RA1RF
+16170 1RB0RF_1RC0RA_0RD0RE_1LD1LE_1LA0LB_---0LE
+24351 1RB0RC_1RC0LB_0RD1RF_1LD1LE_1RA0LB_---1RA
+24662 1RB0RE_1RC0LF_0RD---_1LD1LE_1RA0LB_0RE0LE
+25761 1RB1RB_1RC0LF_0RD---_1LD1LE_1RA0LB_1RD0RC
+```
+Four further exact query candidates (index,step,slot): (14769,1037,5), (14797,1037,5), (18699,7044,10), (27225,9254,10). E10LB.symbolic.jsonl SHA256 9e133a90f57cd7f0b00519f1b36cae7e8bf060da765f893f95cd6dd5d8d45967; bulklate.json a0929b531a0aa8d5e0116dc1cbf76a1f7cf35fd30e2e79adfaf9ad1136625c71; bulksplit.json c7f8c501fb159080b02531915c5bf4aaa4ec857e592c2bad1ebd28a910145245. Reproduce from frozen inputs above.
