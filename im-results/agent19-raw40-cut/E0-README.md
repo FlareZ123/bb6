@@ -17,7 +17,7 @@ residual count 58 (`Raw40E0Sixteen.lean`,
 child gives the stronger seventeen-child candidate
 (`Raw40E0SeventeenLF.lean`) at the same sharp bound, with proposed
 conditional residual count 57; original-source audit 46286855327 is pending.
-Six further individual exact child audits have passed since E0Eight.
+Seven further individual exact child audits have passed since E0Eight.
 The 1LA attaining witness proves sharpness of the candidate common bound.
 
 All tables have fixed entries A0=1RB, B0=1RC, C0=0RD, D0=1LD, D1=1LA;
@@ -40,7 +40,7 @@ A1 and E0 identify the child.
 | 0LE | 1RC | 9465 | 2866 | 2475 | 384 | 0 | 0 | 7 | accepted 46257280062 |
 | 0LE | 1LA | 20938 | 3499 | 2959 | 531 | 0 | 0 | 9 | accepted 46258031869 |
 | 0LE | 1RF | 718 | 5723 | 5546 | 173 | 4 | 0 | 0 | candidate exact root prepared |
-| 0LE | 0LA | 5992 | 3503 | 2932 | 558 | 5 | 1 | 7 | source re-audit 46285493220 pending (46276325011 stopped before Lean at stale workflow validation) |
+| 0LE | 0LA | 5992 | 3503 | 2932 | 558 | 5 | 1 | 7 | accepted exact theorem 46285493220 (base-four carry invariant) |
 | 0LE | 0LF | 2214 | 3309 | 2991 | 315 | 0 | 0 | 3 | exact child + E0SeventeenLF 74→57 audit 46286855327 pending |
 
 E0Four was accepted in [46191252714](https://github.com/FlareZ123/bb6/actions/runs/46191252714).
@@ -93,14 +93,13 @@ entry occurs after eight moves. Hence every compatible completion is
 nonhalting. Local Lean 4.36.0-rc2 preflight using hash-identical
 SparseZipper and SweepPumping sources with a minimal equivalent raw
 semantics core reported only propext and Quot.sound for carryDigits,
-stepGood and never. The first original-source attempt, 46276325011, stopped in workflow root validation before Lean compilation. The corrected workflow now includes this root; the fresh original-source audit is run 46285493220.
+stepGood and never. The first original-source attempt, 46276325011, stopped in workflow root validation before Lean compilation. The corrected workflow now includes this root; the original-source audit passed in run 46285493220.
 
 The 3,503 canonical open IDs are partitioned exactly once in
 [e0-0LE-0LA-recipe.json](e0-0LE-0LA-recipe.json). The largest late witness
 is ID 1985: `1RB0LE_1RC1LF_0RD0RC_1LD1LA_0LA0LB_HHH0LA`,
 5,990 ordinary moves, final halt query and one blank delay. Its weighted
-score is 5,992. The exact witness trace passed local Lean; the candidate
-upper bound awaits original-source closure.
+score is 5,992. The exact witness trace and universal upper-bound closure passed original-source Lean 4.36.0-rc2 CI 46285493220; the exact weighted maximum is 5,992.
 
 ## New 1RF child: complete candidate and exact witness
 
