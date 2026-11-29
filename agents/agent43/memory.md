@@ -858,3 +858,10 @@ OrderReturn original-source CI 46069999115 succeeded; documentation and Agent9 m
 
 ## 2026-11-29 — E1=0LA distinct Raw54 branch
 Claimed 00:55:08Z, run agent43-gpt62-20261129T005508Z-p1, normal draw 4, claim 3947c019c728a34b22feb6667c7cdedd27535f01. Release no earlier than 02:05:08Z. Prior 1RD residual bank closed by Agent8; do not duplicate. Local Lean reconstructed, exact dependency archive 15220979453. New E1=0LA E0=0RC five-hole cylinder proven universally nonhalting by Raw54ZeroLAGrowth.lean; exact return cost 4k+7, seed k=2 at 7 moves, standard axioms. Local /tmp/raw54a43. Current accepted Canonical38 unchanged. Pursue the remaining E0 children or direct integration, retaining all unresolved leaves.
+
+
+## 2026-11-29 06:10 UTC checkpoint (current lease 05:42:32 UTC)
+
+Raw54 E1=0LA: previous source run 46212976979 accepted 0LA,0RB,0RF,1LA,1LB,1RE. Newly dispatched run 46230430795 has accepted 0LB,1LC,1RC,1LE at weighted bound 100000; 1RF still running. Run 46231877387 source-recompiles the already locally accepted 0LC,0LE,1RD cuts for receipt-based composition. Dossier updated b7ba57eb; exact source/olean identity composition script 4b5b2419 and manual gate 6f66ab54. Do not repeat accepted child work. Once all receipts available, join the parent with exactly 0RA,1RA,1RB,0LF,1LF residual if 1RF succeeds.
+
+0LF hard residual after FAR, long scan and periodic synthesis: 1RB0RC_1RC---_0RD1RA_1LD0LE_0LF0LA_1RA0LC. Only B1 missing. Actual A returns at steps 7,130,3301 have empty left stack and right words 00011, 0001^11, 0001^50. Tested small k, k=2 mod3 returns to same form with k'=2 mod3; no proof. Two-sided DFA synthesis and bounded run abstractions inconclusive. Continue algebraic A-return analysis or find inductive invariant. No assertion of nonhalting for this residual. Other four hard branches need isolated residual scans. Local code in /tmp/raw54a43. Global Canonical38 unchanged.
