@@ -10,6 +10,7 @@ on:
         options:
           - full
           - terminal
+          - t0-eight-of-nine
       source_sha:
         description: 'Optional exact source commit to check'
         required: false
@@ -38,6 +39,26 @@ jobs:
           g="im-results/agent7-fatal-density"
           export LEAN_PATH="$a:$b:$f:$g"
           lean --version
+          if [ "${{ inputs.target }}" = "t0-eight-of-nine" ]; then
+            for m in SourceMacro CascadeOdd ReverseResidue GapCore Mass; do
+              lean -o "$a/$m.olean" "$a/$m.lean"
+            done
+            lean -o "$b/FirstReturnCore.olean" "$b/FirstReturnCore.lean"
+            lean -o "$a/LowGates.olean" "$a/LowGates.lean"
+            lean -o "$a/SurvivingSmall.olean" "$a/SurvivingSmall.lean"
+            lean -o "$a/WellInverseCases.olean" "$a/WellInverseCases.lean"
+            lean -o "$a/PreimageCandidates.olean" "$a/PreimageCandidates.lean"
+            for m in TerminalExit GapOddJoin SweepInvariant RootTerminal ResetAncestry FatalExclusion SmallFatal GateNecessary ExactGate; do
+              lean -o "$f/$m.olean" "$f/$m.lean"
+            done
+            for m in ValuationDrain FullReturn ReturnInverseArithmetic ResetInverseWitnesses FirstOutcome FirstInverseComplete ResetChain; do
+              lean -o "$b/$m.olean" "$b/$m.lean"
+            done
+            lean -o "$b/T0PhaseRootLeaf.olean" "$b/T0PhaseRootLeaf.lean"
+            lean -o "$b/T0EightOfNineRootExclusion.olean" "$b/T0EightOfNineRootExclusion.lean"
+            echo "Finished eight-of-nine t=0 authentic-root exclusion and axiom audit."
+            exit 0
+          fi
           for m in SourceMacro CascadeOdd ReverseResidue GapCore Mass; do
             lean -o "$a/$m.olean" "$a/$m.lean"
           done
