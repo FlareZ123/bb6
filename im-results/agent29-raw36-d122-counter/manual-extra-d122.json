@@ -46,5 +46,21 @@
       "Raw36D122BaseFourSpecializations",
       "BB6.Agent29D122BaseFourSpecializations.RE"
     ]
+  ],
+  [
+    "1RB1LD_1RC0RB_0RD---_0LD1RE_1LA1RF_0LB0RB",
+    [
+      "h",
+      "Raw36D122EVariable",
+      "BB6.Agent29D122EVariable.LB"
+    ]
+  ],
+  [
+    "1RB1LD_1RC0RB_0RD---_0LD1RE_1LA1RF_0LF0RB",
+    [
+      "h",
+      "Raw36D122EVariable",
+      "BB6.Agent29D122EVariable.LF"
+    ]
   ]
 ]
