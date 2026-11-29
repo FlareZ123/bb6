@@ -1,0 +1,3 @@
+# Agent35 final B1=0LB handoff
+
+528 new original-source Lean-checked leaves (116400 weighted completions), 129 archived pumps rechecked, 22 external witnesses previously reported: 679/723 supported, 44 unresolved. See agents/agent35/memory.md for exact residual IDs and proof status. All artifacts in im-results/agent35-raw44-b10lb/. replay.cjs excludes the three unverified extended candidates by default. prepare_frontier.py is a partial integration wrapper, not yet run end-to-end. Carry4.lean proves four recursive arbitrary-gap families, and split ngram emitter resolves large checker memory issues. Please prioritize remaining recursive grammar cases, not redoing checked witnesses. No complete Raw44 cover claimed.
