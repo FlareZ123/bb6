@@ -1,0 +1,21 @@
+e1_sibling	residual_id	partial_machine	cover_source	status
+0LE	3542	1RB1RD1RC1RA0RD---0RE0LF1LD0LE1LA0LA	im-results/agent31-raw132-ldle/Raw132LD0LE3542Cover.lean	included-in-aggregate-46268455281
+0RF	805	1RB0LE1RC---0RD1RE0RE1LF1LD0RF1LB0LA	im-results/agent2-raw132/Raw132RF805.lean	included-in-aggregate-46268455281
+1LA	2529	1RB0LA1RC1LE0RD0RF0RE0LA1LD1LA---0RD	im-results/agent2-raw132/Raw132LAPair.lean	included-in-aggregate-46268455281
+1LA	2605	1RB0LA1RC1LE0RD0RF0RE1RF1LD1LA---0RA	im-results/agent2-raw132/Raw132LA2605.lean	included-in-aggregate-46268455281
+1LA	2712	1RB0LD1RC1LE0RD0RF0RE0LA1LD1LA---0RD	im-results/agent2-raw132/Raw132LAPair.lean	included-in-aggregate-46268455281
+1LB	4929	1RB1LE1RC0LB0RD1RF0RE---1LD1LB1LA1RC	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281
+1LE	21	1RB0LA1RC---0RD0RF0RE0LA1LD1LE---0RD	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281
+1LE	44	1RB0LA1RC0RC0RD1RF0RE0LA1LD1LE---0LB	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281
+1LE	4516	1RB1LF1RC1LA0RD---0RE1RA1LD1LE1RC0LF	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281
+1LE	4517	1RB1LF1RC0RD0RD---0RE1RA1LD1LE1RC0LF	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281; independent check: im-results/agent31-raw132-ldle/Raw132LDLE.lean
+1LE	4518	1RB1LF1RC0RF0RD---0RE1RA1LD1LE1RC0LF	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281; independent check: im-results/agent31-raw132-ldle/Raw132LDLE.lean
+1LE	10147	1RB0LA1RC---0RD0RA0RE0LF1LD1LE0RB0LA	—	open
+1LE	11861	1RB0RD1RC---0RD0RA0RE0LF1LD1LE1RB0LF	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281
+1LF	1684	1RB0LF1RC0RA0RD---0RE1RD1LD1LF1LA0LE	—	open
+1LF	7232	1RB1RF1RC---0RD0LC0RE1RA1LD1LF1LC1RD	im-results/agent31-raw132-ldle/Raw132LDLF7232Cover.lean	included-in-aggregate-46268455281
+1LF	14341	1RB0LA1RC---0RD0RA0RE1RC1LD1LF1LF0LA	—	open
+1RE	758	1RB1RF1RC0LD0RD1RF0RE0LA1LD1RE1LB---	—	open
+1RE	1759	1RB0LD1RC1RC0RD1RF0RE1LA1LD1RE0LA---	—	open
+1RE	13256	1RB0LF1RC0RA0RD---0RE1LF1LD1RE0LD0RB	—	open
+1RF	2009	1RB0LA1RC1LA0RD1RD0RE---1LD1RF0LB1RA	im-results/agent20-raw132/Raw132LDHardCovers.lean	included-in-aggregate-46268455281
