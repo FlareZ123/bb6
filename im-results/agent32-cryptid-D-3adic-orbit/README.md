@@ -71,6 +71,27 @@ The updated `first_return_stats.js` also counts every overlapping ternary block 
 
 This is a descriptive finite-prefix normality diagnostic, not a statistical proof of normality and not an all-time density theorem. The full-branch coding explains why Haar-random parameters have uniform ternary block frequencies; the unresolved issue is whether the particular point 9 has that property.
 
+## Independent exhaustive 108-depth halting-cylinder count
+
+Run:
+
+```sh
+node im-results/agent32-cryptid-D-3adic-orbit/halting_cylinder_dp.js
+```
+
+This second dynamic program does **not** stop at empty-suffix returns. It explores every ternary residue prefix from the empty suffix, aggregates exact path multiplicities by the current binary suffix, and stops only on terminal branches. It checks exact prefix-mass conservation at every depth.
+
+The independent enumeration found:
+
+- no terminal branch at any depth below 108;
+- exactly 1,057,916,215,296 terminal residue cylinders at depth 108;
+- 3,381,391,913,522,726,342,930,221,472,392,241,170,197,469,535,633,265 surviving prefixes at depth 108;
+- 245,366 distinct suffixes encountered;
+- 952,946 cached first-exit configurations and 940,184 cached section steps;
+- terminal-cylinder density 3.1286412292678173e-40.
+
+The exact count agrees with the existing D-root halting-cylinder result in `im-results/agent26-d-halting-density/`. This is an independent exhaustive finite-depth computation with exact BigInt accounting; it validates the 108-depth cylinder count, **not** the claim that the particular I9 parameter 9 lies in one of those cylinders.
+
 ## Normality caveat
 
 The point-specific density question resembles normality problems in rational-base numeration. Andrieu, Eliahou, and Vivion's 2025 paper *A Normality Conjecture on Rational Base Number Systems* conjectures normality for certain minimal/maximal words and supports it with extensive numerical evidence. See `resources/2025-rational-base-normality.md`.
