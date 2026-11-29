@@ -100,7 +100,7 @@ theorem halt_retains_n13_chain (hh : BusyBeaver.IsHalt target) :
 /-- A real halting run yields an exact inverse word of length four,
 with the same genuine fifth predecessor as the eight-ray theorem. -/
 theorem target_halt_implies_exact_tree (hh : BusyBeaver.IsHalt target) :
-    ∃ t ru rv qx qy px py x y a d n (b₁ b₂ b₃ b₄ : Bool),
+    ∃ (t ru rv qx qy px py x y a d n : Nat) (b₁ b₂ b₃ b₄ : Bool),
       run t=some (.D ru rv) ∧ 13≤n ∧
       3^(n-4)≤min ru rv ∧ min ru rv+3<3^(n+3) ∧
       eightRayCone (n+3) n ru rv ∧
