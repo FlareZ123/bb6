@@ -5,6 +5,10 @@
 
 The only target is the q0-151 F0-open partial machine `1RB1LC_1RC0RD_0LA1RD_1RB0RE_1LC1RF_---0RC`. This is **intermediate** work. It is not a root nonhalting proof until the source-level macro/stack interpretation is discharged. The original true run of this machine must be connected to the abstract language independently of the finite checker.
 
+## Scope boundary: F1 is essential to the accepted macro
+
+The open transition is **F0** (`p 5 false = none`), while **F1 is fixed** as `0RC` (`p 5 true = some (write 0, move right, state C)`). The source macro `e4` starts in state E (4) on a four-1 prefix: its first primitive transition E1 enters F, and its next transition consumes F1 before returning to the E macro boundary. Thus the accepted one-hole Cover closes F0 only. It cannot be widened to an F1-open or two-hole cylinder by simply deleting the F1 transition; that would require a new F1-parametric E4 macro and a corresponding invariant. This is a dependency boundary of the present proof, not a claim that no different proof can cover a wider cylinder.
+
 ## Exact computational fixed-point structure
 
 Starting with the B-mode blank-root control and restoring **any** globally saved segment on a macro pop (not necessarily the actual stack top), the deterministic Python witness generator `q151_macro_certificate.py` and a separately written JavaScript interpreter both found:
