@@ -3,6 +3,11 @@ run-name: Direct D1=${{ inputs.index }} cross-family RLE/modular/phase candidate
 on:
   workflow_dispatch:
     inputs:
+      profile:
+        description: 'historic stack search or recent direct-cylinder FAR/stack transfer'
+        type: choice
+        options: ['historic','recent']
+        default: 'historic'
       index:
         type: choice
         options: ['0','1','4','10','12','16','22']
@@ -28,6 +33,7 @@ permissions:
   actions: read
 jobs:
   structured:
+    if: inputs.profile == 'historic'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -68,3 +74,74 @@ jobs:
           path: /tmp/a7-structured/
           if-no-files-found: warn
           retention-days: 30
+
+  recent:
+    if: inputs.profile == 'recent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-census
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-census
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-recovered
+          run-id: 46123250654
+          github-token: ${{ github.token }}
+          path: /tmp/d100-far
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-10-recovered
+          run-id: 46153748009
+          github-token: ${{ github.token }}
+          path: /tmp/d110-far
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-stack-candidates
+          run-id: 46123330768
+          github-token: ${{ github.token }}
+          path: /tmp/d100-ngram
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-0-structured-candidates
+          run-id: 46137226038
+          github-token: ${{ github.token }}
+          path: /tmp/d100-stack
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct-D1-10-structured-candidates
+          run-id: 46154479283
+          github-token: ${{ github.token }}
+          path: /tmp/d110-stack
+      - name: Replay recent exact witnesses before any new FAR mutations
+        env:
+          INDEX: ${{ inputs.index }}
+        run: |
+          set -euo pipefail
+          [[ "$INDEX" =~ ^(4|16|22)$ ]]
+          printf -v pad '%02d' "$INDEX"
+          python im-results/agent7-raw36-direct/transfer_recent.py \
+            --index "$INDEX" --census "/tmp/recent-census/direct$pad.json.gz" \
+            --far-seed /tmp/d100-far/found.tsv --far-seed /tmp/d110-far/found.tsv \
+            --stack-seed /tmp/d100-ngram/ngram.json --stack-seed /tmp/d100-stack/structured.json \
+            --stack-seed /tmp/d110-stack/structured.json \
+            --stack-seed im-results/agent7-opaque-tail-pump/d100-new-modular.json \
+            --stack-seed im-results/agent7-opaque-tail-pump/d100-new-modular-extra.json \
+            --stack-seed im-results/agent7-opaque-tail-pump/d100-new-phase-ten.json \
+            --stack-seed im-results/agent7-opaque-tail-pump/d100-new-phase-two.json \
+            --workers 4 --maxd 3 --out /tmp/recent-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw36-direct-D1-${{ inputs.index }}-recent-transfer
+          path: |
+            /tmp/recent-out/*.json
+            /tmp/recent-out/*.txt
+            /tmp/recent-out/*.tsv
+            /tmp/recent-out/*.log
+          if-no-files-found: warn
+          retention-days: 60
