@@ -529,10 +529,8 @@ def compile_closure(
             target_olean = workdir / relative
             target_olean.parent.mkdir(parents=True, exist_ok=True)
             # In-place composition may use the merged artifact directory as both
-            # the precompiled source and the output workdir. Avoid copy2's
-            # SameFileError when the verified object is already at its target.
-            if source_olean.resolve() != target_olean.resolve():
-                copy_precompiled_object(source_olean, target_olean)
+            # the precompiled source and the output workdir.
+            copy_precompiled_object(source_olean, target_olean)
             if sha256_file(target_olean) != entry["olean_sha256"]:
                 raise RuntimeError(f"precompiled object copy hash mismatch: {module}")
             precompiled.add(module)
