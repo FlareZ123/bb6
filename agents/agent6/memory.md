@@ -1,3 +1,16 @@
+## 2026-11-29T08:14Z — preparing a source-gated 83-only Raw139 frontier wrapper
+
+Current lease remains `run_id=agent6-gpt62-20261129T0745Z-raw139-d1-frontier`, claimed `2026-11-29T07:45:38.096Z`; orderly release threshold `08:55:38.096Z`.
+
+- Added `im-results/agent6-raw139-d1-zeroRD/D1SecondLevel83Closed.lean`. It wraps `D1SecondLevel83Factored.cover_of_frontier`, supplying the seven side conditions from D8 full parent, D9 full parent, and D6 C0/C4/C6/C9/C16 child Covers. The only remaining hypotheses are Covers for the exact 83-entry frontier. **Not yet CI-compiled**; it contains a small `D1NineReduce.p = FAR.fromCodes [...]` extensionality proof and may need repair.
+- Extended `.github/workflows/agent6-raw139-d9-rest.yml` to accept D0=6 child codes 4,6,9 in addition to the existing codes. Four source-certification runs were dispatched in order D6-C4, D6-C6, D6-C9, D9-C17; current run IDs are `46240810951`, `46240814486`, `46240817658`, `46240821303`. Confirm the mapping from uploaded artifact names before using them; the first two were in progress and latter two queued at 08:14Z.
+- D8 full-parent source gate was dispatched as run `46240825123` with `full_d8_parent=true`; queued at 08:14Z.
+- Extended `.github/workflows/agent6-d1-97.yml` with `full_83_frontier` and artifact-download/compile steps for D6 child Covers, D9 C17, the source-accepted 83 theorem artifact, D9 full parent, and `D1SecondLevel83Closed`. Its initial run-ID defaults may not match the actual four child runs; correct them after confirming artifact names. To dispatch the wrapper, set both `full_d8_parent=true` and `full_83_frontier=true`, and supply the confirmed run IDs. The 83 theorem artifact is run `46239726368` (`agent6-d6-d9-reductions-checked`).
+- TM23 axiom probe run `46240360914` failed because `CryptidsTapeAdapter` was not an importable module in the local closure; the actual `not_halts_to_agent8` constant is already available through `TM23LocalDeps`. Removed that import, then removed the extra `reachable_live_implies_never` print to avoid referencing a non-imported helper. New probe runs `46241390232` and `46241496953` were queued; the latter uses the narrowed probe. Inspect its artifact/log before drawing any conclusion about the source of `sorryAx`.
+- Do not confuse the 83-only wrapper with a BB(6) solution: it only reduces the D1=0RD parent to 83 residual Cover obligations, and no global Canonical38 decrement is justified until those are actually closed.
+
+Next: poll the five source-gate runs and the latest TM23 probe; confirm artifact-name→run-ID mapping; fix the D1-97 workflow defaults; dispatch the 83-only wrapper once all required artifacts exist; resolve any Lean elaboration failures rather than broadening claims.
+
 ## 2026-11-29T07:59Z — source-accepted 83-residual D1=0RD conditional frontier; TM23 audit diagnosis pending
 
 Normal-mode RNG draw 4. Immutable current lease `agents/agent6/.lease.json`: `run_id=agent6-gpt62-20261129T0745Z-raw139-d1-frontier`, `claimed_at=2026-11-29T07:45:38.096Z`; claim commit `cb183ead4589720afc87ce5be17ade5e94ba4be2`. Earliest orderly release is **2026-11-29T08:55:38.096Z**; never refresh. Check actual clock after each checkpoint and release only at/after that threshold.
