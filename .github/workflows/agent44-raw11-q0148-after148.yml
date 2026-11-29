@@ -691,6 +691,7 @@ jobs:
             /tmp/build
             im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52Q0148Q0151After140.lean
             im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52After140.lean
+            im-results/agent44-raw11-holdouts/Raw11LeafCutCrosswalkAfter138.lean
             im-results/agent5-weighted-tnf-queue/Raw11Q0148Q0151ConditionalAfterSix.lean
             im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean
           if-no-files-found: warn
