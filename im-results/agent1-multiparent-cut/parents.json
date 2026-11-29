@@ -7,7 +7,23 @@
     "query_slot": 3,
     "depth": 3,
     "limit": 500,
-    "bound": 1000
+    "bound": 1000,
+    "certified": [
+      {
+        "table": "1RB---_1RC1RD_0LB0RF_0LE1LD_0LC1LB_0RA0RF",
+        "module": "Q00400A",
+        "runs": 8,
+        "flip": false,
+        "safe": "q00400a_safe"
+      },
+      {
+        "table": "1RB1LA_1RC1RD_0LB0RE_0LE0RF_---1LA_1RA1RC",
+        "module": "Q00400B",
+        "runs": 2,
+        "flip": true,
+        "safe": "q00400b_safe"
+      }
+    ]
   },
   "raw26": {
     "table": "1RB---1RC---0RD---1LA---------------",
