@@ -15,7 +15,7 @@ No proof is accepted from timing or graph analysis.
 ## Real proof experiment
 
 Producer: source-accepted Raw43 B0LE/E1RA, run 46234807790, artifact
-raw43-b0le-e1ra-proof (the workflow's complete child artifact). Local
+raw43-extra-proof (the workflow's complete child artifact). Local
 Lean 4.36.0-rc2, original native KernelStage. A deliberately different
 destination ZipThreeHoleAudit module (added harmless True theorem) forces
 relocation. 122 reachable modules, 53 affected, 3728 selected constants.
