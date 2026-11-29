@@ -6,14 +6,14 @@ Parent `1RB---_1RC---_0RD---_1LD1LA_------_------`, first unassigned A1 query af
 
 | A1 | Weighted maximum | Status and source |
 |---|---:|---|
-| 0RC | 888 | Source accepted: complete 13-child consumer and exact weighted maximum in [CI 46254006883](https://github.com/FlareZ123/bb6/actions/runs/46254006883), artifacts 15312622709 and 15312214542; see the [result](../../results/2026-11-29-raw40-a0rc-exact-888-agent42.md) |
+| 0RC | 888 | The 13-child `children` theorem is source accepted in [CI 46254006883](https://github.com/FlareZ123/bb6/actions/runs/46254006883). That run audited suffix `.children`, not `.exact_weighted`; the dedicated exact-parent axiom audit is queued in [CI 46311880267](https://github.com/FlareZ123/bb6/actions/runs/46311880267). Candidate exact bound only until that run succeeds |
 | 0RD | 1132 | Locally kernel accepted: [consumer](Raw40A0RD.lean), [rebuild](prepare_a0rd.py) |
 | 1RC | 5729 | Source accepted [CI 45854063610](https://github.com/FlareZ123/bb6/actions/runs/45854063610), [consumer](Raw40A1RC.lean) |
 | 0RB | 637 | Source accepted: [complete nine-child consumer](Raw40A0RB.lean), exact maximum in [CI 46140047648](https://github.com/FlareZ123/bb6/actions/runs/46140047648), artifact 15262011230; see the [result synthesis](../../results/2026-11-29-raw40-a0rb-exact-637-agent42.md) |
 | 1RB | 1130 | Source accepted: complete ten-child parent consumer and exact maximum in [CI 46139558054](https://github.com/FlareZ123/bb6/actions/runs/46139558054); see the [result](../../results/2026-11-28-raw40-a1rb-exact-1130-agent42.md) |
 | 0LB | 75493794 | Complete certificate candidate with attaining 1LB561 witness; monolithic [CI 46256757746](https://github.com/FlareZ123/bb6/actions/runs/46256757746) ended in runner shutdown (exit 143). First split attempt [CI 46309238185](https://github.com/FlareZ123/bb6/actions/runs/46309238185) was cancelled after a wrapper skipped the final import (imports.txt has no trailing newline); fixed wrapper and replacement [CI 46310616110](https://github.com/FlareZ123/bb6/actions/runs/46310616110) is queued. Parent source acceptance is pending |
 | 1LA | 790 | Source accepted [aggregate CI 45943412131](https://github.com/FlareZ123/bb6/actions/runs/45943412131), [consumer](Raw40A1LA.lean) |
-| 1LC | 7863 | Source accepted: complete 13-child consumer and exact weighted maximum in [CI 46253756220](https://github.com/FlareZ123/bb6/actions/runs/46253756220), artifacts 15312682199 and 15312602689; see the [result](../../results/2026-11-29-raw40-a1lc-exact-7863-agent42.md) |
+| 1LC | 7863 | The 13-child `children` theorem is source accepted in [CI 46253756220](https://github.com/FlareZ123/bb6/actions/runs/46253756220). That run audited suffix `.children`, not `.exact_weighted`; the dedicated exact-parent axiom audit is queued in [CI 46311884951](https://github.com/FlareZ123/bb6/actions/runs/46311884951). Candidate exact bound only until that run succeeds |
 | 1LB | 19585 | Complete discovery classification; thirteen of sixteen children accepted; [consumer](Raw40A1LB.lean) |
 
 The maxima are weighted first-hole scores in the repository convention; only an accepted universal consumer and attainment establish exactness. Other A1 families remain incompletely classified. None of the local bounds is a claim that BB(6) is solved.
