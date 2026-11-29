@@ -72,6 +72,16 @@ on:
         required: false
         default: ''
         type: string
+      additional_prior_run:
+        description: Source run for the 136-to-124 accepted parent batch
+        required: false
+        default: '46292548263'
+        type: string
+      additional_prior_ids:
+        description: JSON array of the 12 parents consumed by the 136-to-124 predecessor
+        required: false
+        default: '[0,2,18,26,30,36,38,58,60,62,70,76]'
+        type: string
 
 permissions:
   contents: read
@@ -97,6 +107,8 @@ jobs:
           ADDITIONAL_BASE_RUN: ${{ inputs.additional_base_run }}
           ADDITIONAL_EXTRA_RUN: ${{ inputs.additional_extra_run }}
           ADDITIONAL_EXTRA_IDS: ${{ inputs.additional_extra_ids }}
+          ADDITIONAL_PRIOR_RUN: ${{ inputs.additional_prior_run }}
+          ADDITIONAL_PRIOR_IDS: ${{ inputs.additional_prior_ids }}
         run: |
           set -euo pipefail
           case "$TARGET" in
@@ -121,6 +133,8 @@ jobs:
               test -n "$ADDITIONAL_BASE_RUN"
               test -n "$ADDITIONAL_EXTRA_RUN"
               test "$ADDITIONAL_EXTRA_IDS" != '[]'
+              test -n "$ADDITIONAL_PRIOR_RUN"
+              test "$ADDITIONAL_PRIOR_IDS" != '[]'
               test -n "$EXTRA29_RUN"
               test -n "$EXTRA29_CONSUMER_RUN"
               test -n "$EXTRA66_RUN"
@@ -298,6 +312,26 @@ jobs:
           name: agent44-raw11-additional-after136
           path: /tmp/additional-base
 
+      - name: Download accepted 136-to-124 parent modules
+        if: inputs.target == 'additional-after124'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.additional_prior_run }}
+          IDS: ${{ inputs.additional_prior_ids }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/additional-base-extra
+          python -c 'import json,os; a=json.loads(os.environ["IDS"]); assert isinstance(a,list) and a and all(type(x) is int and 0<=x<142 for x in a) and len(a)==len(set(a))'
+          gh api "repos/FlareZ123/bb6/actions/runs/$RUN_ID/artifacts" --paginate --jq '.artifacts[] | [.name,.id] | @tsv' > /tmp/additional-base-artifacts.tsv
+          for id in $(python -c 'import json,os; print(*json.loads(os.environ["IDS"]))'); do
+            artifact=$(awk -v n="raw11-extra-parent-$id" '$1==n { print $2 }' /tmp/additional-base-artifacts.tsv)
+            test -n "$artifact"
+            mkdir -p "/tmp/additional-base-extra/$id"
+            curl -fsSL -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \\
+              "https://api.github.com/repos/FlareZ123/bb6/actions/artifacts/$artifact/zip" -o "/tmp/additional-base-extra/$id.zip"
+            unzip -q "/tmp/additional-base-extra/$id.zip" -d "/tmp/additional-base-extra/$id"
+          done
+
       - name: Download accepted 299-to-136 Raw11 dependency chain
         if: inputs.target == 'additional-after124'
         uses: actions/download-artifact@v4
@@ -413,6 +447,9 @@ jobs:
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
           elif [ "$TARGET" = additional-after124 ]; then
             test -n "$(find /tmp/additional-base -name Raw11AdditionalAfter136.olean -print -quit)"
+            for id in 0 2 18 26 30 36 38 58 60 62 70 76; do
+              test -n "$(find /tmp/additional-base-extra/$id -name Agent5Raw11Extra$id.olean -print -quit)"
+            done
             test -n "$(find /tmp/extra24-consumer -name Raw11Extra24_40_41_52After140.olean -print -quit)"
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
@@ -799,7 +836,7 @@ jobs:
             case ":$LEAN_PATH:" in *":$dir:"*) ;; *) LEAN_PATH="$LEAN_PATH:$dir" ;; esac
           done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
             /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
-            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-base /tmp/extra24-consumer /tmp/additional-extra -type f -name '*.olean' | sort)
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-base /tmp/additional-base-extra /tmp/extra24-consumer /tmp/additional-extra -type f -name '*.olean' | sort)
           export LEAN_PATH
           lean --root=/tmp/build -j1 -o "$out" "$src" | tee /tmp/build/additional-extra-consumer.log
           if grep -Eq 'sorryAx|native_decide' /tmp/build/additional-extra-consumer.log; then exit 1; fi
