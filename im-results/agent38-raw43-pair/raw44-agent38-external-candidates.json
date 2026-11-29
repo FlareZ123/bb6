@@ -249,5 +249,18 @@
     "Bank IDs are branch-specific; use exact literal equality when integrating, not numeric ID alone.",
     "Each source audit is pinned to a specific workflow revision; acceptance must cover the exact candidate source.",
     "Parent closure and canonical/global roster change remain separate."
-  ]
+  ],
+  "paper_only": [
+    {
+      "branch": "0LB",
+      "id": 127,
+      "literal": "1RB---_1RC0LB_0RD0RE_1LD1LB_1RA0RF_0RD0LE",
+      "paper": "Raw44-0LB-127.md",
+      "checker": "check-raw44-0lb-127.cjs",
+      "physical_completion_mass": 25,
+      "status": "exact four-phase induction; no Lean source yet"
+    }
+  ],
+  "total_paper_literal_count": 25,
+  "total_paper_local_physical_completion_mass": 20425
 }
