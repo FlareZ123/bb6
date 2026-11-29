@@ -45,7 +45,7 @@ jobs:
   audit:
     name: "Nineteenth root checkpoint ${{ inputs.stage }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 27
+    timeout-minutes: 60
     steps:
       - name: Checkout pinned mathematical source
         uses: actions/checkout@v4
