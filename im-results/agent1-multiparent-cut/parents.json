@@ -5147,5 +5147,50 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw133_0rd_0lf": {
+    "table": "1RB---1RC---0RD---1LE0LF0RD---------",
+    "cut": 6,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 10,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
+  },
+  "raw133_0rd_1lb": {
+    "table": "1RB---1RC---0RD---1LE1LB0RD---------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 5,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
+  },
+  "raw133_0rd_1lf": {
+    "table": "1RB---1RC---0RD---1LE1LF0RD---------",
+    "cut": 6,
+    "holes": 6,
+    "query_steps": 6,
+    "query_slot": 10,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
