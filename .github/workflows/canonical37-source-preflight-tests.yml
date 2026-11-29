@@ -1,0 +1,25 @@
+name: Canonical37 source recovery and import inventory tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-preflight-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Python helpers
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            im-results/agent11-raw39/canonical40_source_inventory.py \
+            im-results/agent11-raw39/test_canonical40_source_inventory.py \
+            tools/audit_lean_source_graph.py tools/test_audit_lean_source_graph.py
+      - name: Test nested Canonical40 delta discovery
+        run: python im-results/agent11-raw39/test_canonical40_source_inventory.py
+      - name: Test complete import graph diagnostics
+        run: python tools/test_audit_lean_source_graph.py
