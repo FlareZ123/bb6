@@ -1468,7 +1468,9 @@ jobs:
             module="$(basename "$file" .lean)"
             overrides+=(--override "$module=$file")
           done
-          python tools/lean_compile_closure.py "${overrides[@]}" --workdir "$root/compiled" --jobs 1 \
+          test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
+          test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
+          python tools/lean_compile_closure.py "${overrides[@]}" --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean --workdir "$root/compiled" --jobs 1 \
             --source-root "$root/inputs/raw133" --source-root "$root/generated" \
             --manifest "$root/manifest.json" --label f344-f1-onele \
             --theorem BB6.Agent50F344F1.F1OneLE.closed \
@@ -1504,6 +1506,10 @@ jobs:
             name: ZeroLD
           - move: 0LC
             name: ZeroLC
+          - move: 0RD
+            name: ZeroRD
+          - move: 1LD
+            name: OneLD
     env:
       MOVE: ${{ matrix.move }}
       NAME: ${{ matrix.name }}
@@ -1550,7 +1556,9 @@ jobs:
             module="$(basename "$file" .lean)"
             overrides+=(--override "$module=$file")
           done
-          python tools/lean_compile_closure.py "${overrides[@]}" --workdir "$root/compiled" --jobs 1 \
+          test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
+          test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
+          python tools/lean_compile_closure.py "${overrides[@]}" --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean --workdir "$root/compiled" --jobs 1 \
             --source-root "$root/inputs/raw133" --source-root "$root/generated" \
             --manifest "$root/manifest.json" --label f344-f1-${{ matrix.move }} \
             --theorem "BB6.Agent50F344F1.$NAME.F1$NAME.closed" \
@@ -1560,11 +1568,15 @@ jobs:
             --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
             --provenance-input "$root/tools/ngram" "$root/generated/F1$NAME.lean" 2>&1 | tee "$root/audit.log"
           python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$NAME.F1$NAME.closed"
-          if [[ "$MOVE" == "0LC" ]]; then
-            for t in ZeroLC781.never ZeroLC785.never; do
-              python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$t"
-            done
-          fi
+          case "$MOVE" in
+            0LC) ts="ZeroLC781.never ZeroLC785.never";;
+            0RD) ts="ZeroRD577.never ZeroRD582.never";;
+            1LD) ts="OneLD1339.never";;
+            *) ts="";;
+          esac
+          for t in $ts; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$t"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
