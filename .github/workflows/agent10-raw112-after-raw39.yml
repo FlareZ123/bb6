@@ -36,7 +36,7 @@ on:
         type: boolean
         default: false
       raw55_graft:
-        description: 'Source-check the four-sibling Raw55 refinement graft into the current Canonical38 roster'
+        description: 'Source-check Raw55 refinement; graft into Canonical38 or Canonical37 after raw47_full'
         required: false
         type: boolean
         default: false
@@ -86,9 +86,9 @@ jobs:
     timeout-minutes: 330
     steps:
       - name: Reject mixed global-consumer and optional refinement modes
-        if: ${{ inputs.raw47_full && (inputs.raw55_graft || inputs.root_sibling_refinement) }}
+        if: ${{ inputs.raw47_full && inputs.root_sibling_refinement }}
         run: |
-          echo 'Dispatch raw47_full alone (raw47_conditional may also be enabled). Run Raw55/root-sibling refinement separately.' >&2
+          echo 'Raw55 graft can follow raw47_full; root_sibling_refinement remains a separate mode.' >&2
           exit 1
       - name: Reject incompatible Raw47 transport inputs
         if: ${{ inputs.raw47_transport == 'sweep-extension' && (!inputs.raw47_full || inputs.resume_run_id != '') }}
@@ -577,7 +577,7 @@ jobs:
           PY
       - name: Source-check Raw55 four-sibling Canonical38 graft
         id: raw55_graft
-        if: ${{ inputs.raw55_graft }}
+        if: ${{ inputs.raw55_graft && !inputs.raw47_full }}
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -737,6 +737,104 @@ jobs:
             "${resume_args[@]}" \
             | tee /tmp/a29-raw47-after-raw112.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw47-after-raw112-canonical37.json
+      - name: Source-check Raw55 four-branch refinement on Canonical37
+        id: raw55_canonical37_graft
+        if: ${{ inputs.raw47_full && inputs.raw55_graft }}
+        run: |
+          set -euo pipefail
+          work=/tmp/a10-raw112-after-raw39
+          out="$work/raw55-canonical37"
+          mkdir -p "$out"
+          mapfile -t canonical37_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\\n')
+          test "${#canonical37_dirs[@]}" -eq 1 || { echo "Expected one source-accepted Canonical37 import root" >&2; exit 1; }
+          canonical37="${canonical37_dirs[0]}"
+          for dep in Raw47Canonical37AfterRaw112 Raw112Canonical38AfterRaw39 CanonicalRosterRefinement; do
+            test -s "$canonical37/$dep.olean" || { echo "Missing Canonical37 prerequisite object: $dep" >&2; exit 1; }
+          done
+          python im-results/agent25-raw55/generate.py
+          git diff --exit-code -- im-results/agent25-raw55/Raw55Cut.lean
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+          python im-results/agent9-raw55-re/generate.py
+          python im-results/agent9-raw55-re/generate_siblings.py RA
+          python im-results/agent9-raw55-re/generate_siblings.py RB
+          python im-results/agent9-raw55-re/generate_siblings.py LC
+          python tools/lean_compile_closure.py \
+            --source-root im-results/agent25-raw55 \
+            --source-root im-results/agent9-raw55-re/generated-ra \
+            --source-root im-results/agent9-raw55-re/generated-rb \
+            --source-root im-results/agent9-raw55-re/generated-re \
+            --source-root im-results/agent9-raw55-re/generated-lc \
+            --source-root im-results/agent32-raw59 \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
+            --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
+            --provenance-input im-results/agent9-raw55-re/replay_bidfa.js \
+            --provenance-input im-results/agent1-ngram/emit_rungram.py \
+            --provenance-input im-results/agent9-raw55-re/discover_abstract.js \
+            --workdir "$work/raw55-canonical37-compiled" --jobs 4 \
+            im-results/agent25-raw55/Raw55SourceProgress.lean \
+            | tee "$out/source-progress.log"
+          if grep -Eq 'sorryAx|native_decide|error:' "$out/source-progress.log"; then
+            echo "Forbidden placeholder or source compilation error in Raw55 Canonical37 progress" >&2
+            exit 1
+          fi
+          python im-results/agent4-raw109/audit_axioms.py "$out/source-progress.log" \
+            BB6.Agent25Raw55SourceProgress.raBound \
+            BB6.Agent25Raw55SourceProgress.rbBound \
+            BB6.Agent25Raw55SourceProgress.reBound \
+            BB6.Agent25Raw55SourceProgress.lcBound \
+            BB6.Agent25Raw55SourceProgress.remaining_count \
+            BB6.Agent25Raw55SourceProgress.ra_branch_match_count \
+            BB6.Agent25Raw55SourceProgress.rb_branch_match_count \
+            BB6.Agent25Raw55SourceProgress.re_branch_match_count \
+            BB6.Agent25Raw55SourceProgress.lc_branch_match_count \
+            BB6.Agent25Raw55SourceProgress.sibling_removed_count \
+            BB6.Agent25Raw55SourceProgress.raw55_parent_hole_count \
+            BB6.Agent25Raw55SourceProgress.all_residuals_five_hole \
+            BB6.Agent25Raw55SourceProgress.residual_holes \
+            BB6.Agent25Raw55SourceProgress.raw55_parent_completion_mass \
+            BB6.Agent25Raw55SourceProgress.residual_completion_mass \
+            BB6.Agent25Raw55SourceProgress.refined \
+            BB6.Agent25Raw55SourceProgress.residual_mass_identity
+          LEAN_PATH="$canonical37:$work/raw55-canonical37-compiled" lean -j1 \
+            -o "$work/raw55-canonical37-compiled/Raw55Canonical37Graft.olean" \
+            im-results/agent25-raw55/Raw55Canonical37Graft.lean \
+            | tee "$out/canonical37-graft.log"
+          if grep -Eq 'sorryAx|native_decide|error:' "$out/canonical37-graft.log"; then
+            echo "Forbidden placeholder or source compilation error in Raw55 Canonical37 graft" >&2
+            exit 1
+          fi
+          python im-results/agent4-raw109/audit_axioms.py "$out/canonical37-graft.log" \
+            BB6.Agent25Raw55Canonical37Graft.raw55_parent_count37 \
+            BB6.Agent25Raw55Canonical37Graft.canonical37Refined_count \
+            BB6.Agent25Raw55Canonical37Graft.raw55_removed_absent \
+            BB6.Agent25Raw55Canonical37Graft.raw55_local_sound_6766859 \
+            BB6.Agent25Raw55Canonical37Graft.canonical37Refined_sound \
+            BB6.Agent25Raw55Canonical37Graft.raw55_completion_mass_delta
+          cat > "$out/report.json" <<'JSON'
+          {
+            "status": "conditional Canonical37 Raw55 refinement",
+            "base_roster_entries": 37,
+            "refined_roster_entries": 271,
+            "raw55_residual_cover_obligations": 235,
+            "raw55_parent_holes": 7,
+            "residual_holes": 5,
+            "literal_completion_mass_before": "6103515625",
+            "literal_completion_mass_after": "2294921875",
+            "literal_completion_mass_removed": "3808593750",
+            "mass_reduction_percent": 62.4,
+            "exact_bb6_claimed": false
+          }
+          JSON
+          cat "$out/report.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.raw47_full && inputs.raw55_graft
+        continue-on-error: true
+        with:
+          name: raw55-canonical37-refinement
+          path: /tmp/a10-raw112-after-raw39/raw55-canonical37/**
+          if-no-files-found: warn
+          retention-days: 90
       # Save the completed replay prefix before optional closure packaging.
       # A soft deadline leaves time for the checkpoint upload even on failure.
       - name: Prepare resumable Raw47 checkpoint
