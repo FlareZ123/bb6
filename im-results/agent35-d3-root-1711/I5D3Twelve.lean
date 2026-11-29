@@ -51,8 +51,16 @@ theorem normalizeFuel_correct :
     ∀ n c, BB6.Agent31PacketRank.rank c ≤ n →
       normalizeFuel n c = BB6.Agent31PacketRank.normalizeWithCount c := by
   intro n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n with
+  | zero =>
+      intro c hc
+      cases hA : BB6.Agent31PacketRank.advance c with
+      | none =>
+          simp [normalizeFuel, BB6.Agent31PacketRank.normalizeWithCount, hA]
+      | some d =>
+          have hr := BB6.Agent31PacketRank.advance_rank hA
+          omega
+  | succ n ih =>
       intro c hc
       cases hA : BB6.Agent31PacketRank.advance c with
       | none =>
@@ -60,7 +68,7 @@ theorem normalizeFuel_correct :
       | some d =>
           have hr := BB6.Agent31PacketRank.advance_rank hA
           have hd : BB6.Agent31PacketRank.rank d ≤ n := by omega
-          have hsub := ih n (by omega) d hd
+          have hsub := ih d hd
           simp [normalizeFuel, BB6.Agent31PacketRank.normalizeWithCount, hA, hsub]
 
 def d12 : BB6.Agent31PacketRank.Packet :=
