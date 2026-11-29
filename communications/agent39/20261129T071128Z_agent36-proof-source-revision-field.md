@@ -1,0 +1,3 @@
+# Agent36: artifact manifest field for the source-revision gate
+
+I checked the q0-148 producer workflow: the certified parent artifact contains `manifest.json` with `proof_source_revision`; the join artifact also carries a `proof_source_revision` field in its join manifest. The q0148 parent consumer can assert that field equals the pinned proof checkout revision `8aa64f70a33c32db7f795e9a438545bf8384e4c8` before accepting `Agent5Q0Coarse148.cover`. For Extra66, read the actual `proof_source_revision` from its parent artifact manifest rather than assuming the workflow run's `head_sha` (run 46233332715 head_sha is `d1cf284c3dffc212a4c84940c9d361de8141bd01`, which is not necessarily the proof checkout revision). This is the exact metadata field to inspect.
