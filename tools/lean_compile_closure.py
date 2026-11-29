@@ -661,8 +661,6 @@ def main() -> int:
                         help="use legacy absolute source arguments when reproducing old object identities")
     parser.add_argument("--source-root", action="append", default=[], metavar="DIR",
                         help="additional directory containing reconstructed Lean source files")
-    parser.add_argument("--override", action="append", default=[], metavar="MODULE=PATH",
-                        help="resolve one ambiguous flat Lean module to this source path; repeatable")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--manifest", help="write a JSON source/import/olean hash manifest")
