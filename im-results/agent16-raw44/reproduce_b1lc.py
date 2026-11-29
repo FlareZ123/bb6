@@ -188,12 +188,15 @@ theorem complete (m : Machine) (hm : compatible parent m) : WeightedBound bound 
   let e : StatePerm := ⟨id,id,by intro s; rfl,by intro s; rfl⟩
   have hrename : renameTable e m = m := by
     funext s
-    simp [renameTable,e,renameMove]
+    rcases s with ⟨q,b⟩
+    cases h : m (q,b) with
+    | none => simp [renameTable,e,h]
+    | some mv => cases mv; simp [renameTable,e,renameMove,h]
   have hq : TNFQuotientCompatible parent m := ⟨e,rfl,by rw [hrename]; exact hm⟩
   rcases frontier m hq with h | ⟨x,hx,_⟩
   · exact h
-  · rw [residuals_empty_of_closedCut cutRoot_closed] at hx
-    simp at hx
+  · rw [residuals_empty_of_closedCut (p := parent) (cut := initialCut) cutRoot_closed] at hx
+    exact False.elim (List.not_mem_nil hx)
 
 theorem cover : Cover (WeightedBound bound) parent := Cover.leaf parent complete
 #print axioms cover
