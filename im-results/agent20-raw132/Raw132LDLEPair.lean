@@ -1,3 +1,4 @@
+/- Historical proof: the two tables in this module are not the literal Raw132 LD residuals 10147 and 14341. They have C1=0LA rather than 0RA (and 10147 also has E1=1RE rather than 1LE). For literal residual covers use Raw132LDExactPair.lean. The original statements below remain about their explicitly encoded machines. -/
 import Agent46CanonicalCut
 import FARCheck
 import SweepPumping
