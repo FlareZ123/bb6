@@ -49,6 +49,9 @@ def main(treefile,out,fixture_file,limit=300,index=1,child=None):
         rows=[(t,direct.get(t,v)) for t,v in rows]
     if index==10:
         direct=dict(json.loads(lzma.decompress(base64.b64decode((ROOT/'d110-later-bank.json.xz.b64').read_text()))))
+        extra=dict(json.loads((ROOT/'d110-later-extra.json').read_text()))
+        assert not set(direct)&set(extra)
+        direct.update(extra)
         assert set(direct)<=set(keys)
         assert all(v is None or v==direct[t] for t,v in rows if t in direct)
         rows=[(t,direct.get(t,v)) for t,v in rows]

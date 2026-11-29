@@ -9,16 +9,23 @@ from quotient import compress
 
 def parameters(v):
     kind,*a=v
+    if kind=='a':
+        L,R,n=a
+        return [parameters([*L,None])[0][0],parameters([*R,None])[0][0]],n
     if kind=='n':
         k,n=a; f=lambda x,b: ((x<<1)|b)&((1<<k)-1)
         return [(0,f)]*2,n
-    if kind=='r':
+    if kind in ('r','x'):
         k,c,m,n=a; sh=(c+m-1).bit_length();dm=(1<<sh)-1;mask=(1<<(sh*k))-1
         def f(x,b):
             old=x&1;v=x>>1;j=v&dm
             if old!=b:v=((v<<sh)|1)&mask
             elif j:v=(v&~dm)|(c if j+1==c+m else j+1)
             return (v<<1)|b
+        if kind=='x':
+            # Run-length quotient of adjacent XORs; retain the last bit.
+            def g(x,b):return (f(x>>1,(x&1)^b)<<1)|b
+            return [(0,g)]*2,n
         return [(0,f)]*2,n
     if kind=='m':
         k,m,base,n=a;mask=(1<<k)-1
