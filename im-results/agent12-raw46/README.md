@@ -23,7 +23,7 @@ The exact first unresolved query is C1. `Raw46Root.lean` closes ten first-level 
 | 1RB | **Full Cover accepted**, bound 7014 | Run [46260921847](https://github.com/FlareZ123/bb6/actions/runs/46260921847), artifact 15312993700, SHA-256 `26a2308b838a2c080016901565a5c20a20d59641fc7fcdcd077653428ffe35d6`; zero frontier count/mass and standard-axiom audit. |
 | 1RE | No committed child proof artifact | Whole-child Cover remains required. |
 
-The 0RE and 1RA refinements are not interchangeable with full Covers: they replace those two whole-child obligations only by their exact residual-frontier Cover assumptions. Their Lean-proved frontiers contain 22,348 residuals in total and have combined weighted mass 13,967,500 out of 488,281,250 (2.861% remains; 97.139% is eliminated).
+The 0RE and 1RA refinements are not interchangeable with full Covers: they replace those two whole-child obligations only by their exact residual-frontier Cover assumptions. Their Lean-proved frontiers contain 22,348 residuals in total and have combined weighted mass 13,967,500 out of 488,281,250 (2.861% remains; 97.139% is eliminated). The denominator is exact: `openMass holes cut .unresolved = 25^holes` in `../agent46-raw13-cut/Agent46CanonicalCut.lean`, so each six-hole child has total mass `25^6 = 244,140,625`.
 
 ## Accepted root interfaces
 
