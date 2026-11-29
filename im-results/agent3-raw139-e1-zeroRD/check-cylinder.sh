@@ -40,7 +40,8 @@ python3 im-results/agent3-raw139-e0-oneLB/merge-bank.py "$work/reuse" "$work/imp
 if [[ "$kind" == E1D0CounterCarry ]]; then
   python3 tools/lean_compile_closure.py "$base/CounterCarryBridge.lean" \
     --source-root "$work/imports" --workdir "$work/build" --jobs 2 \
-    --override RootShift=im-results/agent8-coverage-contract/RootShift.lean \
+    --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
+ --override RootShift=im-results/agent8-coverage-contract/RootShift.lean \
     --override SparseZipper=im-results/agent50-weighted-tnf-pilot/SparseZipper.lean \
     --override Symmetry=im-results/agent8-coverage-contract/Symmetry.lean \
     --override Frontier=im-results/agent8-coverage-contract/Frontier.lean \
@@ -63,6 +64,11 @@ PY
 fi
 limit=450
 case "$kind" in
+E1D0ZeroRB) d=5; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=ZeroRB; B=1064; limit=140;;
+E1D0OneLB) d=6; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=OneLB; B=580; limit=140;;
+E1D0ZeroRC) d=9; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=ZeroRC; B=350; limit=140;;
+E1D0OneRC) d=11; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=OneRC; B=272; limit=140;;
+E1D0OneLE) d=18; emitter=emit-d0-complete.py; recipes=census-d0-complete-banks.json; hash=; suffix=OneLE; B=4581; limit=180;;
 E1D0ZeroRA) d=1; emitter=emit-d0ra0.py; recipes=census-d0ra0-packed.json; hash=; suffix=ZeroRA; B=282; limit=140;;
 E1D0ZeroRF) d=21; emitter=emit-d0rf0.py; recipes=census-d0rf0.json; hash=; suffix=ZeroRF; B=394; limit=140;;
 E1D0ZeroLE) d=16; emitter=emit-d0le.py; recipes=recipes-d0le.json; hash=ee587f95632ca2d9a914f9777ab7243061396a6e5edb0e7f973178365be70a4b; suffix=ZeroLE; B=456;;
@@ -78,10 +84,12 @@ if [[ -n "$hash" ]]; then echo "$hash  $work/partition.json" | sha256sum -c -; f
 export PYTHONPATH="$PWD/im-results/agent48-raw139-f1-oneRA"
 if [[ "$kind" == E1D0ZeroRE ]]; then
  python3 "$base/$emitter" "$work/partition.json" "$base/$recipes" "$work/imports" 600
+elif [[ "$emitter" == emit-d0-complete.py ]]; then
+ python3 "$base/$emitter" "$work/partition.json" "$work/imports" 600 "$d"
 else
  python3 "$base/$emitter" "$work/partition.json" "$work/imports" 600
 fi
-if [[ "$kind" == E1D0ZeroLE || "$kind" == E1D0ZeroRF || "$kind" == E1D0ZeroRA ]]; then
+if [[ "$kind" == E1D0ZeroLE || "$kind" == E1D0ZeroRF || "$kind" == E1D0ZeroRA || "$emitter" == emit-d0-complete.py ]]; then
   # Closure resolver must see original, checked ray/reflect definitions.
   cp "$base"/UnaryGrow{,Bridge,Reflect}.lean "$work/imports/"
 fi
@@ -89,6 +97,7 @@ root="A3E1ZeroRDD0${suffix}Cover"
 ns="BB6.Agent3Raw139E1ZeroRDD0${suffix}"
 python3 tools/lean_compile_closure.py "$work/imports/$root.lean" \
  --source-root "$work/imports" --workdir "$work/build" --jobs 3 \
+ --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
  --override RootShift=im-results/agent8-coverage-contract/RootShift.lean \
  --override SparseZipper=im-results/agent50-weighted-tnf-pilot/SparseZipper.lean \
  --override Symmetry=im-results/agent8-coverage-contract/Symmetry.lean \
