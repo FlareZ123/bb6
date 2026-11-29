@@ -116,6 +116,18 @@ def run_direct(args):
             ((8,24,11,6,1,13,18,19,2,9,4,0),'Box33D18V2Pump','BB6.Agent13.Box33D18V2Pump.M2'),
         ]):
             nm=f'v18v2m{i}';known[t]=nm;known_specs[nm]=(mod,qual,'')
+    if (d,v)==(18,12):
+        # Two exact base-four counter leaves are already source proved.
+        for i,(b,t) in enumerate([
+            (False,[8,4,11,24,1,13,18,13,12,0,11,20]),
+            (True, [8,4,11,24,1,13,18,13,12,0,15,20]),
+        ]):
+            nm=f'v18v12counter{i}'
+            known[tuple(t)]=nm
+            known_specs[nm]=(
+                'Box33D18V12QuadCounter',
+                'BB6.Agent13.Box33D18V12QuadCounter',
+                f' {str(b).lower()}')
     if (d,v)==(18,16):
         for i,t in enumerate([[8,18,11,7,1,13,18,4,16,22,0,10],[8,20,11,7,1,13,18,4,16,24,0,10],[8,22,11,7,1,13,18,4,16,10,0,18],[8,24,11,7,1,13,18,4,16,10,0,20],[8,7,11,9,1,13,18,22,16,0,4,14],[8,11,11,0,1,13,18,22,16,3,23,19]]):
             nm=f'v18v16m{i}';known[tuple(t)]=nm
