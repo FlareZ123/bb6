@@ -64,6 +64,11 @@ theorem cover_of_seven
 #check unresolvedAfter1LB0RB0RA_length
 #check weighted_of_seven
 #check cover_of_seven
+#check BB6.Agent12Raw46OneLB.parent_table
+#check BB6.Agent12Raw46OneLB.all_completions
+#check BB6.Agent12Raw46OneLB.cover
+#check BB6.Agent10Raw46C1RB.all_completions
+#check BB6.Agent10Raw46C1RB.cover
 #check BB6.Agent1Raw46_0Ra.parent_table
 #check BB6.Agent1Raw46_0Ra.parent_root
 #check BB6.Agent1Raw46_0Ra.parent_nohalt
@@ -83,6 +88,11 @@ theorem cover_of_seven
 #print axioms unresolvedAfter1LB0RB0RA_length
 #print axioms weighted_of_seven
 #print axioms cover_of_seven
+#print axioms BB6.Agent12Raw46OneLB.parent_table
+#print axioms BB6.Agent12Raw46OneLB.all_completions
+#print axioms BB6.Agent12Raw46OneLB.cover
+#print axioms BB6.Agent10Raw46C1RB.all_completions
+#print axioms BB6.Agent10Raw46C1RB.cover
 #print axioms BB6.Agent1Raw46_0Ra.parent_table
 #print axioms BB6.Agent1Raw46_0Ra.parent_root
 #print axioms BB6.Agent1Raw46_0Ra.parent_nohalt
