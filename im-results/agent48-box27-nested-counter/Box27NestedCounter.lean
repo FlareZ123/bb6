@@ -133,7 +133,7 @@ theorem unwind (n : Nat) :
   have h1 := sweepZero n U ([false,true,false,true])
   have h1' : run0 p (11*n) (D (false::frames n) (Z++T0)) =
       some (D (false::U) ([false]++rep Rot n++[false,true,false,true])) := by
-    simpa only [frames,List.cons_append,List.nil_append] using h1
+    exact h1
   have h2 := d0U [] (rep Rot n++[false,true,false,true])
   have h2' : run0 p 8
       (D (false::U) ([false]++rep Rot n++[false,true,false,true])) =
@@ -144,8 +144,11 @@ theorem unwind (n : Nat) :
   have H := join0 (join0 (join0 h0 h1') h2') h3
   have align : Z++Z++[false]++rep Rot n++[false,true,false,true] =
       rep P (n+1)++T0 := by
-    rw [rotated]
-    exact mergeB n T0
+    calc
+      _ = Z++Z++([false]++rep Rot n++[false,true,false,true]) := by simp only [List.append_assoc]
+      _ = Z++Z++(rep P n++[false]++[false,true,false,true]) := by rw [rotated]
+      _ = Z++(Z++(rep P n++(Z++T0))) := by simp only [List.append_assoc]; rfl
+      _ = _ := by simpa only [List.append_assoc] using mergeB n T0
   rw [align] at H
   simpa only [show 9+11*n+8+4=11*n+21 by omega] using H
 
@@ -153,15 +156,19 @@ theorem carryZero (n : Nat) (R : List Bool) :
     run0 p (9*n+19) (carry n (P++R)) =
       some (root (rep P (n+1)++Q++R)) := by
   have H := join0 (carryZeroAtom (frames n) R) (finish n (Z++Z++Q++R))
-  rw [mergeA n (Q++R)] at H
-  simpa only [carry,show 14+(9*n+5)=9*n+19 by omega] using H
+  have h := mergeA n (Q++R)
+  simp only [List.append_assoc] at h H
+  rw [h] at H
+  simpa only [carry,List.append_assoc,show 14+(9*n+5)=9*n+19 by omega] using H
 
 theorem carryT1 (n : Nat) :
     run0 p (9*n+19) (carry n T1) =
       some (root (rep P (n+1)++T2)) := by
   have H := join0 (carryT1Atom (frames n)) (finish n (Z++Z++T2))
-  rw [mergeA n T2] at H
-  simpa only [carry,show 14+(9*n+5)=9*n+19 by omega] using H
+  have h := mergeA n T2
+  simp only [List.append_assoc] at h H
+  rw [h] at H
+  simpa only [carry,List.append_assoc,show 14+(9*n+5)=9*n+19 by omega] using H
 
 theorem carryOne (n : Nat) (R : List Bool) :
     run0 p 19 (carry n (Q++R)) = some (carry (n+1) R) := by
@@ -196,6 +203,7 @@ theorem carryT0 (n : Nat) :
       _ = (Z++rep P (n+2))++T0 := by simp only [List.append_assoc]
       _ = (rep P (n+2)++Z)++T0 := by rw [zRep]
       _ = _ := by simp only [T1,List.append_assoc]
+  simp only [List.append_assoc] at align H
   rw [align] at H
   simpa only [carry,show 154+9+11+8+(9*n+5)=9*n+187 by omega] using H
 
@@ -232,7 +240,7 @@ theorem advance (z : Z0) (hz : Invariant z) :
     | end0 => exact ⟨9*n+187,_,by omega,.r (zeros (n+2) _ .end1),carryT0 n⟩
     | end1 => exact ⟨9*n+19,_,by omega,.r (zeros (n+1) _ .end2),carryT1 n⟩
     | end2 => exact ⟨11*n+49,_,by omega,.r (zeros (n+2) _ .end0),carryT2 n⟩
-    | @zero R h => exact ⟨9*n+19,_,by omega,.r (zeros (n+1) _ (.one h)),carryZero n R⟩
+    | @zero R h => exact ⟨9*n+19,_,by omega,.r (zeros (n+1) _ (.one h)),by simpa only [List.append_assoc] using carryZero n R⟩
     | @one R h => exact ⟨19,_,by omega,.c (n+1) h,carryOne n R⟩
 
 theorem never (m : Machine) (hm : compatible p m) : NeverHalts m :=
