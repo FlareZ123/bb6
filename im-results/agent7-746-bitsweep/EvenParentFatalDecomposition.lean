@@ -19,7 +19,7 @@ private theorem poly_gap_aux (n : Nat) : 16*(n+34)^5 < 2^(n+32) := by
     have hs := fivefold_step (n+32) (by omega)
     rw [show n+32+3=n+35 by omega, show n+32+2=n+34 by omega] at hs
     rw [show n+1+34=n+35 by omega, show n+1+32=n+32+1 by omega,
-      Nat.pow_succ]
+      show (2:Nat)^(n+32+1)=2^(n+32)*2 by exact Nat.pow_succ 2 (n+32)]
     omega
 
 theorem poly_gap (k : Nat) (hk : 32≤k) : 16*(k+2)^5 < 2^k := by
