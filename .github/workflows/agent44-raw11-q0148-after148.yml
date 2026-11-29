@@ -327,7 +327,7 @@ jobs:
             artifact=$(awk -v n="raw11-extra-parent-$id" '$1==n { print $2 }' /tmp/additional-base-artifacts.tsv)
             test -n "$artifact"
             mkdir -p "/tmp/additional-base-extra/$id"
-            curl -fsSL -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \\
+            curl -fsSL -H "Authorization: token $GH_TOKEN" -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/FlareZ123/bb6/actions/artifacts/$artifact/zip" -o "/tmp/additional-base-extra/$id.zip"
             unzip -q "/tmp/additional-base-extra/$id.zip" -d "/tmp/additional-base-extra/$id"
           done
