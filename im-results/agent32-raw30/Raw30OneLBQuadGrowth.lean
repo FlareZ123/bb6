@@ -68,7 +68,7 @@ theorem pairDrain (v : Variant) (c d : Nat)
     run0 (table v) (c*n+d) ⟨5,false::L,false::true::O (2*n)⟩ =
       some ⟨4,Z (2*n+4)++L,[]⟩ := by
   induction n generalizing L with
-  | zero => simpa only [Nat.mul_zero,Nat.zero_add] using finish L
+  | zero => simpa [O,Z,rep] using finish L
   | succ n ih =>
     have H := join0 (step L (O (2*n))) (ih (false::false::L))
     rw [z_shift,z_shift] at H
@@ -88,7 +88,7 @@ theorem singleDrain (v : Variant) (c d : Nat)
     run0 (table v) (c*n+d) ⟨5,false::L,false::O n⟩ =
       some ⟨4,Z (n+3)++L,[]⟩ := by
   induction n generalizing L with
-  | zero => simpa only [Nat.mul_zero,Nat.zero_add] using finish L
+  | zero => simpa [O,Z,rep] using finish L
   | succ n ih =>
     have H := join0 (step L (O n)) (ih (false::L))
     rw [z_shift] at H
