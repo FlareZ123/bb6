@@ -45,7 +45,7 @@ theorem sourceMatch_complete (b : Box Slot Transition)
   exact (of_decide_eq_true ht).mpr (hm s)
 
 theorem weighted_to_decided (B : Nat) (m : Machine)
-    (hfirst : m (0,false) = ⟨true,true,1⟩)
+    (hfirst : m (0,false) = some ⟨true,true,1⟩)
     (h : WeightedBound B m) : DecidedBelow B m := by
   intro n hn
   have hzero : zeroNext m 0 = none := by
