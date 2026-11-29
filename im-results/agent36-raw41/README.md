@@ -1,5 +1,17 @@
 # Raw41 descendant coverage
 
+## Accepted sixteen-cylinder graft (2026-11-28)
+
+The source-checked composition in [Raw41NewSixteenGraft.lean](Raw41NewSixteenGraft.lean) passed original-source Lean CI [46083968178](https://github.com/FlareZ123/bb6/actions/runs/46083968178), source revision `e5ada191d58f758d73f28adbb0307808ea45bdde`. It proves:
+- local Raw41 remainder `afterNewSixteen.length = 137` (153→137);
+- global Raw41 quotient remainder `globalNewSixteen.length = 213` (229→213);
+- local soundness at weighted bound 1500 and global soundness at weighted bound 7014;
+- a conditional `ExactBB6 B` adapter for B≥7014, assuming Cover for each of the 213 remaining global residuals and an attainable halting machine at B.
+
+The dependency chain includes the eleven-cylinder graft: `Raw41NewThirteenGraft` imports `Raw41NewElevenGraft`, and `Raw41NewSixteenGraft` extends the thirteen-graft with children 024, 034, and 131. Therefore the earlier note that the eleven-graft was "not yet compiled" is superseded: it was compiled as part of the accepted sixteen-graft. All selected soundness/exactness declarations have only standard Lean axioms `[propext, Classical.choice, Quot.sound]`; decidable roster counts/uniqueness use `[propext]`.
+
+This is a rigorous conditional roster reduction, **not** a Raw41 parent Cover and **not** a Canonical38 decrement. The Raw41 root remains one of the 38 global residual hypotheses. See the publishable synthesis [results/2026-11-29-raw41-sixteen-cylinder-graft-agent36.md](../../results/2026-11-29-raw41-sixteen-cylinder-graft-agent36.md).
+
 ## Current source proof: child096
 
 The original canonical child096 table is `1RB1LC_1RC---_0RD0RB_1LD1RA_------_------`. Exact enumeration yielded 153 open leaves, 142 finite-automata witnesses (run 46080134973 shard0), and seven affine certificates (run 46082958378 shard0: leaves 94,101,121,122,123,124,129). Four remaining one-hole machines have now been proved nonhalting for every compatible completion, using the original Agent46AutoPump kernel checker.
