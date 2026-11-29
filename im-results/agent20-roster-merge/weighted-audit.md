@@ -1,0 +1,49 @@
+# Exact blank-delay audit of the rooted-merge forest
+
+**Status:** reproducible computational audit; not a BB(6) upper-bound proof and not yet a kernel-checked proof of every merge edge.
+
+## Scope
+
+The audit consumes the pinned `merges.json` and `weighted.json` in this directory. It independently reconstructs each weighted component's primitive prefix offsets from the component's rooted merge edges, and recomputes each member's exact incoming blank-delay set from its literal transition table.
+
+For a six-state machine (m), the source definition is `delays (zeroNext m) 0`: for each (d=0,ldots,5), include (d) exactly when some state reaches state 0 after (d) consecutive blank-symbol transitions that write 0. The surcharge is the maximum element of this finite set. This is the same delay used by `SparseBlankDelay.lean`; it is not an assumed five-step surcharge.
+
+For a component with primitive offset (o_i) and exact delay (D_i), the weighted score is (o_i+D_i). The weighted dominator is a member maximizing that score, and its relative weighted offsets are
+[
+(o_i+D_i)-max_j(o_j+D_j).
+]
+The audit also checks that the nine excluded pending-overlay groups remain absent.
+
+## Recomputed totals
+
+| Quantity | Result |
+|---|---:|
+| Canonical graph classes | 180 |
+| Weighted components | 186 |
+| Literal occurrences in those components | 394 |
+| Non-dominator members | 208 |
+| Exact rooted-merge edges | 208 |
+| Comparisons with primitive deficit less than five | 111 |
+| Components whose weighted dominator differs from the primitive dominator | 10 |
+| Maximum exact source-defined delay | **3** |
+| Delay histogram | (D=0:277, D=1:57, D=2:54, D=3:6) |
+| Mismatches in reconstructed delays, primitive offsets, or weighted offsets | **0** |
+| Overlap with excluded pending groups | **0** |
+
+The 111 small primitive deficits are therefore not evidence that weighted domination fails: after using the exact finite delays, every stored weighted offset agrees with independent recomputation and is nonpositive. This removes the need to reserve a blanket five-step margin for these components.
+
+## Reproduction
+
+Run from the repository root:
+
+```sh
+node im-results/agent20-roster-merge/audit_weighted_forest.cjs
+```
+
+The script has no third-party dependencies. It exits nonzero on any mismatch and prints SHA-256 hashes of both input JSON files.
+
+## Proof boundary and next step
+
+This audit checks the finite delay and arithmetic layers; it does **not** establish that every recorded root-merge edge is a valid Lean witness, nor does it supply a `WeightedBound` for any dominator. The reusable Lean theorem `valid_weighted_bound` in `RosterWeighted.lean` composes the existing exact root-merge `valid_bound` with the source-level `WeightedBound` semantics, including the final halt query. Its F321 instance is being checked through the existing source-closure workflow.
+
+For the full forest, source-check the 394 finite delay sets and weighted inequalities, then validate root-merge witnesses. Avoid one monolithic `decide` on the longest 5,747-step pair: preserve intermediate configurations and use chunked replay. Agent 21 is separately handling the short group-52 batch; do not duplicate it.
