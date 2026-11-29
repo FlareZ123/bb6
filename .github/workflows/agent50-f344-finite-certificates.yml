@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, entry0]
+        options: [phases, pump, anchor, entry0, bridge0]
         default: phases
         required: true
 permissions:
@@ -216,5 +216,36 @@ jobs:
             im-results/agent50-f344-block-transducer/Phase0Calls.lean
             im-results/agent50-f344-block-transducer/PhasePrefixes.lean
             im-results/agent50-f344-block-transducer/BlankPhase0.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  bridge0:
+    if: inputs.target == 'bridge0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate exact bridge-zero input and expected endpoint
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-f344
+          python3 "$d/generate_bridge0_input.py" /tmp/a50-f344/bridge0.in /tmp/a50-f344/bridge0.json
+      - name: Replay bridge zero hierarchically and compare independent endpoint
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/hierarchical_replay
+          /tmp/a50-f344/hierarchical_replay < /tmp/a50-f344/bridge0.in > /tmp/a50-f344/bridge0.dag 2> /tmp/a50-f344/bridge0-replay.log
+          python3 "$d/verify_bridge0_dag.py" /tmp/a50-f344/bridge0.dag /tmp/a50-f344/bridge0.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-bridge0-hierarchical-dag
+          path: |
+            /tmp/a50-f344/bridge0.in
+            /tmp/a50-f344/bridge0.json
+            /tmp/a50-f344/bridge0.dag
+            /tmp/a50-f344/bridge0-replay.log
           retention-days: 60
           if-no-files-found: warn
