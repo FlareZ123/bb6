@@ -429,7 +429,7 @@ jobs:
                   ;;
               esac
               case "$PROOF_ROOT" in
-                */Raw40E0Seven.lean|*/Raw40TenFamilyE0Refinement.lean)
+                */Raw40E0Seven.lean|*/Raw40TenFamilyE0Count.lean|*/Raw40TenFamilyE0Refinement.lean)
                   python3 prepare_e00rb_recipe.py
                   python3 prepare_e0_child.py 0LE 0RB
                   ;;
