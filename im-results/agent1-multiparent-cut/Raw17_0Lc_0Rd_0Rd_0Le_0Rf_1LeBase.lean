@@ -18,7 +18,9 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
   simpa [parent] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child_nohalt (⟨true,false,4⟩ : Move))
 
 theorem parent_support : TNFSupport parent 6 := by
-  simpa [parent, nextCut] using (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child_support (⟨true,false,4⟩ : Move))
+  have hcut : nextCut 6 (⟨true,false,4⟩ : Move) = 6 := by decide
+  simpa [parent, hcut] using
+    (BB6.Agent1Raw17_0Lc_0Rd_0Rd_0Le_0Rf.child_support (⟨true,false,4⟩ : Move))
 
 /-- After ten steps, the first unassigned query is F1. -/
 theorem parent_query :
