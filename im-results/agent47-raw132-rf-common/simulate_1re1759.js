@@ -37,8 +37,12 @@ let lastHub = null;
 for (let step = 0; step < maxSteps; step++) {
   const symbol = ones.has(head) ? 1 : 0;
 
+  if (state === 5 && symbol === 1) {
+    hole = { after: step, haltScore: step + 1, state: "F", symbol: 1, head };
+    break;
+  }
+
   if (state === 5) {
-    assert.equal(symbol, 0, `F1 reached at step ${step}`);
     if (fVisits >= 1) {
       const n = fVisits;
       const positions = [...ones];
