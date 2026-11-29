@@ -106,10 +106,16 @@ def package(args: argparse.Namespace) -> int:
     raw47 = json.loads((evidence_dir / EVIDENCE_FILES[2]).read_text(encoding="utf-8"))
     replay = json.loads(checkpoint_report.read_text(encoding="utf-8"))
 
+    assert raw112["source_revision"] == manifest["proof_source_revision"]
+    assert raw112["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert raw112["remaining_residual_count"] == 38
     assert raw112["exact_at_champion_score"] == (
         "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score"
     )
+    assert raw47_conditional["source_revision"] == manifest["proof_source_revision"]
+    assert raw47_conditional["predecessor_source_revision"] == raw112["source_revision"]
+    assert raw47_conditional["raw47_parent_table"] == RAW47_TABLE
+    assert raw47_conditional["raw47_cover_hypothesis"] == "Cover (WeightedBound 6766859) p47"
     assert raw47_conditional["predecessor_remaining_residual_count"] == 38
     assert raw47_conditional["remaining_residual_count_conditional_on_raw47_cover"] == 37
     assert raw47["source_revision"] == manifest["proof_source_revision"]

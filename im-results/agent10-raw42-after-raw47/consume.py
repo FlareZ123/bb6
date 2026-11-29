@@ -180,7 +180,13 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     replay = json.loads(
         (evidence_dir / "raw47-kernel-replay-report.json").read_text()
     )
+    assert raw112["source_revision"] == run["head_sha"]
+    assert raw112["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert raw112["remaining_residual_count"] == 38
+    assert conditional["source_revision"] == run["head_sha"]
+    assert conditional["predecessor_source_revision"] == raw112["source_revision"]
+    assert conditional["raw47_parent_table"] == "1RB---_1RC---_0RD---_1LD0RC_------_------"
+    assert conditional["raw47_cover_hypothesis"] == "Cover (WeightedBound 6766859) p47"
     assert conditional["predecessor_remaining_residual_count"] == 38
     assert conditional["remaining_residual_count_conditional_on_raw47_cover"] == 37
     assert predecessor["source_revision"] == run["head_sha"]
