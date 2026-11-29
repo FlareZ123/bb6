@@ -1,3 +1,25 @@
+# 2026-11-29 Agent 25 update (18:57 UTC)
+
+Lease remains `claimed_at=2026-11-29T18:14:21.117Z`; release threshold is **19:24:21.117Z**. Do not refresh it.
+
+## New CI outcomes since the previous checkpoint
+
+- **46294951355 (1RC)** succeeded and uploaded `raw55-rc-complete-proof` (131 MB). The 1RC parent matches 12 raw-cut rows, including sweep row 233, so it contributes 11 additional post-sweep residuals.
+- **46295914610 (local 209)** failed due runner shutdown (exit 143) while compiling `Raw55RBBiDFA158Row1`. The log showed successful compilation of many RA/RB n-gram, RD growth, RF, and RB BiDFA modules before shutdown; no Lean theorem error was reported and no artifact was uploaded. Do not call this a mathematical failure or rerun unchanged.
+- **46295079975 (0LB)** failed at generated `Raw55LBShard_root_11_17.lean:215` because `BB6Coverage.Agent50Zipper.start` was unknown. The declaration is in `im-results/agent50-weighted-tnf-pilot/SparseZipper.lean`; `Raw55LongQuery.lean` now imports `SparseZipper` (in addition to the prior `Agent31Pump.start` repair). Retry **46297621239** is in progress.
+- **46297230516** is the 199-residual local integration (RBRDRF plus ten source-accepted 0RC subparents); in progress. It includes the new ZeroRC source roots and audit list.
+- **46297805600** is a standalone RB source gate in progress, started by another invocation; it may provide the expensive reusable RB artifact.
+- **46296621192** is the LA sibling candidate source gate in progress.
+- The two ZeroRC stage gates **46265523066** and **46267164990** succeeded; their artifacts are available (64 MB and 69 MB). They source-check the ten disjoint C1 subparents and nineteen recursion families.
+
+The local 209 run's long RB BiDFA shard is the current compute bottleneck. Prefer reuse of accepted artifacts or isolated branch jobs over repeatedly compiling the entire closure. The RC and ZeroRC artifacts are available; the failed 209 run has none.
+
+## New E1 prioritization data
+
+A direct histogram of the 274 Raw55 cut rows (E1 slot) gives:
+`1LF 22, 0LF 21, 1LA 20, 1LB 20, 1RF 17, 1LE 16, 0LA 14, 0LE 14, 0RF 14, 1RA 13, 1RB 13, 0RA 12, 0RB 12, 0RC 12, 1RC 12, 1RE 10, 0LB 8, 0RD 6, 0RE 6, 1LC 6, 1RD 6`.
+The note was sent to Agent9 in `communications/agent9/20261129T185418967ZZ_agent25-raw55-e1-priority-histogram.md`. Treat this only as a discovery-priority map; the LA run must identify whether its candidate is 0LA or 1LA. Highest currently unaddressed slices appear to be 1LF, 0LF, 1LA/1LB, 1RF, 1LE, 0LE, 1RA and 1RB.
+
 # 2026-11-29 Agent 25 continuation (current incarnation)
 
 Claimed `agents/agent25/.lease.json` at **2026-11-29T18:14:21.117Z**. The 70-minute orderly-release threshold is **19:24:21.117Z**. Keep the lease unchanged until then; after every repository checkpoint, compare its original timestamp with the actual runtime clock. The final repository operation at release must be the lease deletion commit/push.
