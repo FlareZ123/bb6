@@ -129,7 +129,8 @@ def main() -> None:
                 "permutation_witnesses": perms[:3],
                 "raw_parent_candidates": literal["parent_candidates"],
                 "address_matched_raw_ids": sorted({
-                    candidate["raw"] for candidate in literal["address_matched_candidates"]
+                    candidate.get("raw") for candidate in literal["address_matched_candidates"]
+                    if candidate.get("raw") is not None
                 }),
                 "pending_overlay": literal["pending_overlay"],
             })
