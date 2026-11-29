@@ -83,19 +83,20 @@ theorem period_pos (f : Affine) : 0 < period f := by
     · omega
   have ha : 0 < a := by
     dsimp [a]
-    exact Nat.div_pos hgu (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _))
+    exact Nat.div_pos (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _)) hgu
   have hb : 0 < b := by
     dsimp [b]
-    exact Nat.div_pos hgd (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _))
+    exact Nat.div_pos (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _)) hgd
   have hgab : 0 < Nat.gcd a b := by
     have hd : Nat.gcd a b ∣ a := Nat.gcd_dvd_left _ _
     by_cases hz : Nat.gcd a b = 0
     · rw [hz] at hd
       simp at hd
+      omega
     · omega
   have hg : Nat.gcd a b ≤ a :=
     Nat.le_of_dvd ha (Nat.gcd_dvd_left _ _)
-  have hq : 0 < a / Nat.gcd a b := Nat.div_pos hgab hg
+  have hq : 0 < a / Nat.gcd a b := Nat.div_pos hg hgab
   change 0 < a / Nat.gcd a b * b
   exact Nat.mul_pos hq hb
 
@@ -261,54 +262,6 @@ theorem rawS_forcedF_of_even_four (u d : Nat)
     (rawS (rawA u) (rawB u d)).2 % 4 ≠ 2 := by
   constructor <;> simp [rawS, rawA, rawB] <;> omega
 
-/-- The F endpoint of an affine family is exactly its fChild family. -/
-theorem fChild_raw_eq (g : Affine) (q : Nat)
-    (hUA : g.uA % 32 = 0) (hUB : g.uB % 2 = 0) :
-    rawF (rawA (uAt g q)) (rawB (uAt g q) (dAt g q)) =
-      (rawA (uAt (fChild g) q), rawB (uAt (fChild g) q) (dAt (fChild g) q)) := by
-  have hUA2 : g.uA%2=0 := by omega
-  have hu : uAt g q % 2 = 0 := by
-    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
-  have hcoords := fChild_at g q hUA2 hUB
-  have hblock := blockF_raw (uAt g q) (dAt g q) hu
-  rw [← hcoords.1, ← hcoords.2] at hblock
-  exact hblock
-
-/-- The EF endpoint is exactly its affine efChild family. -/
-theorem efChild_raw_eq (g : Affine) (q : Nat)
-    (hUA : g.uA % 32 = 0) (hDA : g.dA % 16 = 0)
-    (hDB : g.dB % 8 = 0) (hUB : g.uB % 2 = 1) :
-    rawF (rawE (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).1
-      (rawE (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).2 =
-      (rawA (uAt (efChild g) q), rawB (uAt (efChild g) q) (dAt (efChild g) q)) := by
-  have hUA2 : g.uA%2=0 := by omega
-  have hu : uAt g q%2=1 := by
-    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
-  have hdA8 : g.dA%8=0 := by omega
-  have hd : dAt g q%8=0 := by
-    simp [dAt, Nat.add_mod, Nat.mul_mod, hdA8, hDB]
-  have hcoords := efChild_at g q hDA hDB
-  have hblock := blockEF_raw (uAt g q) (dAt g q) hu hd
-  rw [← hcoords.1, ← hcoords.2] at hblock
-  exact hblock
-
-/-- The SF endpoint is exactly its affine sfChild family. -/
-theorem sfChild_raw_eq (g : Affine) (q : Nat)
-    (hUA : g.uA % 32 = 0) (hDA : g.dA % 16 = 0)
-    (hDB : g.dB % 8 = 4) (hUB : g.uB % 2 = 0) :
-    rawF (rawS (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).1
-      (rawS (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).2 =
-      (rawA (uAt (sfChild g) q), rawB (uAt (sfChild g) q) (dAt (sfChild g) q)) := by
-  have hUA2 : g.uA%2=0 := by omega
-  have hu : uAt g q%2=0 := by
-    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
-  have hdA8 : g.dA%8=0 := by omega
-  have hd : dAt g q%8=4 := by
-    simp [dAt, Nat.add_mod, Nat.mul_mod, hdA8, hDB]
-  have hcoords := sfChild_at g q hDA hDB
-  have hblock := blockSF_raw (uAt g q) (dAt g q) hu hd
-  rw [← hcoords.1, ← hcoords.2] at hblock
-  exact hblock
 
 end BB429Branch29Parametric
 
@@ -365,44 +318,33 @@ theorem familyCert_spec (fuel : Nat) (f : Affine)
     · exact Or.inr ⟨hbFalse, hrest.1, hrest.2.1, hrest.2.2⟩
 
 /-- If x and y are divisible by m, division distributes over their sum. -/
-theorem div_add_of_mod_zero (x y m : Nat)
+theorem div_add_of_mod_zero (x y m : Nat) (hm : 0 < m)
     (hx : x % m = 0) (hy : y % m = 0) :
     (x+y)/m = x/m + y/m := by
-  have hmod : (x+y)%m=0 := by
-    rw [Nat.add_mod]
-    simp [hx,hy]
-  have hxEq : x=m*(x/m) := by
-    have h:=Nat.mod_add_div x m
-    rw [hx] at h
-    omega
-  have hyEq : y=m*(y/m) := by
-    have h:=Nat.mod_add_div y m
-    rw [hy] at h
-    omega
-  have hsum : x+y=m*(x/m+y/m) := by
-    rw [hxEq,hyEq]
-    simp [Nat.mul_add]
-  have h:=Nat.mod_add_div (x+y) m
-  rw [hmod] at h
-  omega
+  have hxEq : x = m*(x/m) := by
+    have h := Nat.mod_add_div x m
+    simpa [hx] using h.symm
+  have hyEq : y = m*(y/m) := by
+    have h := Nat.mod_add_div y m
+    simpa [hy] using h.symm
+  have hsum : x+y = m*(x/m+y/m) := by
+    rw [hxEq,hyEq,Nat.mul_add]
+  rw [hsum]
+  exact Nat.mul_div_cancel_left _ hm
 
 /-- If x is divisible by m, division distributes over its product. -/
-theorem div_mul_of_mod_zero (x y m : Nat)
+theorem div_mul_of_mod_zero (x y m : Nat) (hm : 0 < m)
     (hx : x % m = 0) :
     (x*y)/m = (x/m)*y := by
-  have hmod : (x*y)%m=0 := by
-    rw [Nat.mul_mod]
-    simp [hx]
-  have hxEq : x=m*(x/m) := by
-    have h:=Nat.mod_add_div x m
-    rw [hx] at h
-    omega
-  have hprod : x*y=m*((x/m)*y) := by
-    rw [hxEq]
-    ac_rfl
-  have h:=Nat.mod_add_div (x*y) m
-  rw [hmod] at h
-  omega
+  have hxEq : x = m*(x/m) := by
+    have h := Nat.mod_add_div x m
+    simpa [hx] using h.symm
+  calc
+    (x*y)/m = (m*((x/m)*y))/m := by
+      rw [hxEq]
+      congr 1
+      ac_rfl
+    _ = (x/m)*y := Nat.mul_div_cancel_left _ hm
 
 /-- The F-family is the exact affine image of one raw F edge. -/
 theorem fChild_at (g : Affine) (q : Nat)
@@ -412,8 +354,12 @@ theorem fChild_at (g : Affine) (q : Nat)
   have hAq : (g.uA*q)%2=0 := by
     rw [Nat.mul_mod]
     simp [hA]
-  have hdiv : (g.uA*q+g.uB)/2 = (g.uA/2)*q+g.uB/2 :=
-    div_add_of_mod_zero _ _ _ hAq hB
+  have hdiv : (g.uA*q+g.uB)/2 = (g.uA/2)*q+g.uB/2 := by
+    calc
+      (g.uA*q+g.uB)/2 = (g.uA*q)/2+g.uB/2 :=
+        div_add_of_mod_zero _ _ _ (by decide) hAq hB
+      _ = (g.uA/2)*q+g.uB/2 := by
+        rw [div_mul_of_mod_zero _ _ _ (by decide) hA]
   constructor
   · simpa [uAt,fChild] using hdiv.symm
   · simp [dAt,uAt,fChild,Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.add_assoc] <;> omega
@@ -434,17 +380,17 @@ theorem efChild_at (g : Affine) (q : Nat)
     calc
       (g.dA*q+g.dB+8)/8
           = (g.dA*q)/8+(g.dB+8)/8 :=
-            div_add_of_mod_zero _ _ _ hDAq8 hDBplus8
+            div_add_of_mod_zero _ _ _ (by decide) hDAq8 hDBplus8
       _ = (g.dA/8)*q+(g.dB+8)/8 :=
-            by rw [div_mul_of_mod_zero _ _ _ hDA8]
+            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA8]
   have hsumDiv4 :
       (g.dA*q+g.dB)/4 = (g.dA/4)*q+g.dB/4 := by
     calc
       (g.dA*q+g.dB)/4
           = (g.dA*q)/4+g.dB/4 :=
-            div_add_of_mod_zero _ _ _ hDAq4 hDB4
+            div_add_of_mod_zero _ _ _ (by decide) hDAq4 hDB4
       _ = (g.dA/4)*q+g.dB/4 :=
-            by rw [div_mul_of_mod_zero _ _ _ hDA4]
+            by rw [div_mul_of_mod_zero _ _ _ (by decide) hDA4]
   constructor
   · unfold uAt dAt efChild
     simp only [Nat.add_mul]
@@ -490,6 +436,56 @@ theorem sfChild_at (g : Affine) (q : Nat)
   · unfold dAt sfChild
     rw [hsumDiv4]
     omega
+
+
+/-- The F endpoint of an affine family is exactly its fChild family. -/
+theorem fChild_raw_eq (g : Affine) (q : Nat)
+    (hUA : g.uA % 32 = 0) (hUB : g.uB % 2 = 0) :
+    rawF (rawA (uAt g q)) (rawB (uAt g q) (dAt g q)) =
+      (rawA (uAt (fChild g) q), rawB (uAt (fChild g) q) (dAt (fChild g) q)) := by
+  have hUA2 : g.uA%2=0 := by omega
+  have hu : uAt g q % 2 = 0 := by
+    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
+  have hcoords := fChild_at g q hUA2 hUB
+  have hblock := blockF_raw (uAt g q) (dAt g q) hu
+  rw [← hcoords.1, ← hcoords.2] at hblock
+  exact hblock
+
+/-- The EF endpoint is exactly its affine efChild family. -/
+theorem efChild_raw_eq (g : Affine) (q : Nat)
+    (hUA : g.uA % 32 = 0) (hDA : g.dA % 16 = 0)
+    (hDB : g.dB % 8 = 0) (hUB : g.uB % 2 = 1) :
+    rawF (rawE (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).1
+      (rawE (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).2 =
+      (rawA (uAt (efChild g) q), rawB (uAt (efChild g) q) (dAt (efChild g) q)) := by
+  have hUA2 : g.uA%2=0 := by omega
+  have hu : uAt g q%2=1 := by
+    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
+  have hdA8 : g.dA%8=0 := by omega
+  have hd : dAt g q%8=0 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hdA8, hDB]
+  have hcoords := efChild_at g q hDA hDB
+  have hblock := blockEF_raw (uAt g q) (dAt g q) hu hd
+  rw [← hcoords.1, ← hcoords.2] at hblock
+  exact hblock
+
+/-- The SF endpoint is exactly its affine sfChild family. -/
+theorem sfChild_raw_eq (g : Affine) (q : Nat)
+    (hUA : g.uA % 32 = 0) (hDA : g.dA % 16 = 0)
+    (hDB : g.dB % 8 = 4) (hUB : g.uB % 2 = 0) :
+    rawF (rawS (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).1
+      (rawS (rawA (uAt g q)) (rawB (uAt g q) (dAt g q))).2 =
+      (rawA (uAt (sfChild g) q), rawB (uAt (sfChild g) q) (dAt (sfChild g) q)) := by
+  have hUA2 : g.uA%2=0 := by omega
+  have hu : uAt g q%2=0 := by
+    simp [uAt, Nat.add_mod, Nat.mul_mod, hUA2, hUB]
+  have hdA8 : g.dA%8=0 := by omega
+  have hd : dAt g q%8=4 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hdA8, hDB]
+  have hcoords := sfChild_at g q hDA hDB
+  have hblock := blockSF_raw (uAt g q) (dAt g q) hu hd
+  rw [← hcoords.1, ← hcoords.2] at hblock
+  exact hblock
 
 end BB429Branch29Parametric
 
