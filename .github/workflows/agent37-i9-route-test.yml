@@ -1,0 +1,27 @@
+name: I9 exact 108-layer halting-route test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-route-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Evaluate and kernel-check I9 route membership
+        run: bash im-results/agent37-d-timing-cocycle/i9_route_test.sh
+      - name: Preserve exact result and Lean audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i9-route-test-${{ github.run_id }}
+          path: i9-route-test-output/
+          if-no-files-found: warn
+          retention-days: 30
