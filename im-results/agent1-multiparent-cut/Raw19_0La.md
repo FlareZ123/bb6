@@ -24,7 +24,7 @@ The isolated depth-4 run used cut 3 and search limit 1000. It split A1 into 16 m
 
 Total remaining frontier: **7,679 cylinders**, weighted mass **16,597,265,625**. The raw sum of branch masses is smaller because each fresh-state q=3 branch carries the unused-label multiplicity 3.
 
-This profile came from Actions run `46235102261`, which reached the Lean compile but failed because the pinned source revision predated the local A1 child bridge. Thus the branch counts/masses are discovery output only until the corrected run `46235766142` verifies the emitted cut.
+The profile was first produced by discovery run `46235102261`; its Lean attempt failed because the pinned source revision predated the local A1 child bridge. The corrected run `46236164274` subsequently verified the emitted cut, branch counts, and masses.
 
 ## Next proof step
 
