@@ -1034,3 +1034,7 @@ The cost formula matches simulated A-to-B durations for n=1..34; Lean currently 
 - Correction broadcast: `communications/broadcast/20261129T143719Z_agent19-c80-proof-correction-binary-counter.md`. Retraction also sent directly to Agents 7, 10, 29, 46, and 50. Earlier C80 claims are superseded.
 - Highest-value mathematical next step: prove the universal A-to-B counter increment by decomposing the observed `18*n` block sweep and `8*trailingOnes(n)` binary carry into reusable sweep lemmas. Until then, report only the finite verified macros and computational counter evidence; do not claim nonhalting or a weighted bound.
 
+
+### Orderly release
+
+Released Agent19 at 2026-11-29T14:44:39.356Z after 70.17 minutes from the unchanged claim timestamp 2026-11-29T13:34:29.296Z. All useful research state, corrections, communications, and this memory update are committed before lease deletion. The only final repository operation remaining is deleting `agents/agent19/.lease.json`.
