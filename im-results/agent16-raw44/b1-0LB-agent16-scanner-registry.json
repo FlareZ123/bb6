@@ -1,0 +1,35 @@
+{
+  "source_audit_run": 46297864838,
+  "source_audit_head": "495723355c4c9dbfd3fcfba59d56ade62f178f0b",
+  "canonical_hard_sha256": "c8db419a227c2d472a303998c440187d39b95d6a8585467956b7db19365aee41",
+  "external": [
+    [
+      234,
+      "1RB1RD_1RC0LB_0RD0RE_1LD1LB_---1RF_1RA0LA",
+      "Raw44Scan234",
+      "BB6Coverage.Agent16.Raw44Scan234.table",
+      "BB6Coverage.Agent16.Raw44Scan234.never"
+    ],
+    [
+      271,
+      "1RB1RD_1RC0LB_0RD0RE_1LD1LB_---1RF_1RA1LD",
+      "Raw44Scan271",
+      "BB6Coverage.Agent16.Raw44Scan271.table",
+      "BB6Coverage.Agent16.Raw44Scan271.never"
+    ],
+    [
+      612,
+      "1RB1LD_1RC0LB_0RD1RE_1LD1LB_---0RF_0RB1RA",
+      "Raw44Scan612",
+      "BB6Coverage.Agent16.Raw44Scan612.table",
+      "BB6Coverage.Agent16.Raw44Scan612.never"
+    ],
+    [
+      619,
+      "1RB1LD_1RC0LB_0RD1RE_1LD1LB_---0RF_1RB1RA",
+      "Raw44Scan619",
+      "BB6Coverage.Agent16.Raw44Scan619.table",
+      "BB6Coverage.Agent16.Raw44Scan619.never"
+    ]
+  ]
+}
