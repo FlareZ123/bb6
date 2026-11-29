@@ -184,11 +184,11 @@ class ExportCanonical37Tests(unittest.TestCase):
             root_source = repo / exporter.ROOT_SOURCE
             root_source.parent.mkdir(parents=True, exist_ok=True)
             root_source.write_text("theorem exact_at_champion_score : True := True.intro\n")
-            (work / "Raw39KernelBridge.lean").write_text(
+            (work / "Raw39Canonical40Bridge.lean").write_text(
                 "import Raw39LAComplete\nimport Canonical40Extra57\nimport A10Raw39SliceChunk0000\n"
             )
             (work / "Raw47KernelBridge.lean").write_text(
-                "import Raw39KernelBridge\nimport A50Raw47SliceChunk0000\n"
+                "import Raw39Canonical40Bridge\nimport A50Raw47SliceChunk0000\n"
             )
 
             raw39_la_source = (
@@ -341,7 +341,7 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "raw112_parent_theorem": "BB6.Agent47Raw112.parent_cover",
                 "remaining_residual_count": 38,
                 "raw39_transport_mode": "chunked-kernel-replay",
-                "raw39_bridge_source_sha256": exporter.sha(work / "Raw39KernelBridge.lean"),
+                "raw39_bridge_source_sha256": exporter.sha(work / "Raw39Canonical40Bridge.lean"),
                 "exact_at_champion_score": "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score",
                 "accepted_predecessor": {
                     "canonical40": {
