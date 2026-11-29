@@ -36,3 +36,32 @@ jobs:
           fi
           if grep -E 'sorryAx|native_decide|uses sorry' /tmp/axioms; then exit 1; fi
           echo "PASS: new arithmetic at pinned source"
+      - name: Compile exact original-source dependency closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, os, re, subprocess
+          roots=[pathlib.Path('im-results')/d for d in [
+            'agent7-cascade-odd-fibers','agent10-cascade','agent7-cascade-forward',
+            'agent44-746-fanin','agent44-746-rank','agent7-746-bitsweep']]
+          env={**os.environ,'LEAN_PATH':':'.join(map(str,roots))}
+          done=set()
+          active=set()
+          def build(name):
+            if name in done: return
+            rel=pathlib.Path(*name.split('.')).with_suffix('.lean')
+            path=next((r/rel for r in roots if (r/rel).is_file()),None)
+            if path is None: return # Lean's own standard library resolves these
+            if name in active: raise RuntimeError('import cycle: '+name)
+            active.add(name)
+            for line in path.read_text().splitlines():
+              m=re.match(r'^\s*import\s+([^/]+)',line)
+              if m:
+                for dep in m[1].split(): build(dep)
+            print('BUILD',path,flush=True)
+            subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True)
+            active.remove(name)
+            done.add(name)
+          build('EvenParentFatalSource')
+          PY
