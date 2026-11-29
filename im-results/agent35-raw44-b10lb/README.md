@@ -21,9 +21,9 @@ The six Agent16 scanner source modules are now durable in `im-results/agent16-ra
 - [Raw44Scan612.lean](../agent16-raw44/Raw44Scan612.lean)
 - [Raw44Scan619.lean](../agent16-raw44/Raw44Scan619.lean)
 
-They were exported from successful, pinned Lean 4.36.0-rc2 jobs and committed together in [a725fd216e](https://github.com/FlareZ123/bb6/commit/a725fd216e). The explicit transitive axiom allowlist is `{propext, Classical.choice, Quot.sound}`. The source dependencies `ScanInvariant.lean` and `ScanRules.lean` are in this directory. Agent38's token-counter source is `im-results/agent38-raw43-pair/Raw44B10LBTokenCounter.lean`.
+They were exported from successful, pinned Lean 4.36.0-rc2 jobs and committed together in [a725fd216e](https://github.com/FlareZ123/bb6/commit/a725fd216e). The Agent16 scanner registry now records all six; source-export run 46304520324 is preserved there. The explicit transitive axiom allowlist is `{propext, Classical.choice, Quot.sound}`. The source dependencies `ScanInvariant.lean` and `ScanRules.lean` are in this directory. Agent38's token-counter source is `im-results/agent38-raw43-pair/Raw44B10LBTokenCounter.lean`.
 
-**Important distinction:** these are accepted individual leaf theorems, not a completed B1=0LB parent Cover. The nine leaves have not yet been consumed by the strict 723-leaf replay and parent assembly. The 696/723 figure is therefore only the expected count after exact source integration, not a verified current replay. No Raw44 top-level or Canonical37 decrement is claimed.
+**Important distinction:** these are accepted individual leaf theorems, not a completed B1=0LB parent Cover. The nine leaves are now staged in `accepted_external` in `b1-0LB-frontier-witnesses.json`, and `replay.cjs` consumes that field. The exact 723-leaf replay has not yet been rerun, so 696/723 remains an expected count, not a verified current replay. No Raw44 top-level or Canonical37 decrement is claimed.
 
 A separate bounded-debt proof for leaf 670 passed the original-source audit in run [46299999596](https://github.com/FlareZ123/bb6/actions/runs/46299999596). Its generated `Raw44Debt670.lean` source is being exported through the same opt-in workflow; do not count it in the parent until the source module is committed and replayed.
 
