@@ -121,6 +121,20 @@
       "Raw44Debt712",
       "BB6Coverage.Agent16.Raw44Debt712.table",
       "BB6Coverage.Agent16.Raw44Debt712.never"
+    ],
+    [
+      589,
+      "1RB0RB_1RC0LB_0RD1RE_1LD1LB_0RD0RF_---1RA",
+      "Raw44Debt589",
+      "BB6Coverage.Agent16.Raw44Debt589.table",
+      "BB6Coverage.Agent16.Raw44Debt589.never"
+    ],
+    [
+      590,
+      "1RB0RB_1RC0LB_0RD1RE_1LD1LB_1LA0RF_---1RA",
+      "Raw44Debt590",
+      "BB6Coverage.Agent16.Raw44Debt590.table",
+      "BB6Coverage.Agent16.Raw44Debt590.never"
     ]
   ],
   "source_audits": [
@@ -202,6 +216,23 @@
         "38f865f9e525e889d0434587657f7274ee1f803f"
       ],
       "source_commit": "aa2afdf7aaed1bfb2cf0fff9944414bbba68b559",
+      "dependency_artifact": 15220979453,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "ids": [
+        589,
+        590
+      ],
+      "local_lean": "4.36.0-rc2",
+      "source_blobs": [
+        "ff5a44c8b43cc14c8acfd444d523916f60cb17ad",
+        "dd47ed85efc6587d9c4a719bc4738217411e57a2"
+      ],
       "dependency_artifact": 15220979453,
       "axioms": [
         "propext",
