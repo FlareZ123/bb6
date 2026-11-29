@@ -37,6 +37,8 @@ jobs:
           import CenteredYResidualUpdate
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_update
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_update
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_update_from_corrections
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_update_from_corrections
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_correction_bound
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_correction_bound
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_correction_inside_buffer
