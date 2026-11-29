@@ -199,6 +199,7 @@ def main() -> None:
         generated.append({
             "table": table,
             "module": module,
+            "import_module": module,
             "source_table": source_table,
             "safe": f"BB6Generated.{module}.{safe_name}",
             "local_index": local_index,
@@ -217,7 +218,7 @@ def main() -> None:
         (gen_dir / f"{module}.lean").write_text(render_module(module, entries))
 
     targets = [
-        {k: e[k] for k in ("table", "module", "source_table", "safe")}
+        {k: e[k] for k in ("table", "module", "import_module", "source_table", "safe")}
         for e in generated
     ]
     (out / "targets.json").write_text(json.dumps(targets, indent=2) + "\n")
