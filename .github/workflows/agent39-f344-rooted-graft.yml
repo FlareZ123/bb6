@@ -1,0 +1,53 @@
+name: Agent 39 F344 rooted frontier graft source check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0-rc2 and restore generated source dependencies
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+
+      - name: Compile the exact parameterized F344 rooted frontier graft
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/a39-f344-rooted-graft \
+            --jobs 4 \
+            --manifest /tmp/a39-f344-rooted-graft/manifest.json \
+            --label f344-rooted-frontier-graft \
+            --theorem BB6.Agent39F344RootedGraft.raw0F344Frontier_sound \
+            --parent-table '1RB0RC_0LA0LC_1LD0RB_1LE---_1RF0LB_1RA0RF' \
+            im-results/agent39-f344-rooted-graft/F344RootedGraft.lean \
+            2>&1 | tee /tmp/a39-f344-rooted-graft.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a39-f344-rooted-graft.log BB6.Agent39F344RootedGraft.f344_final_eq_literal
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a39-f344-rooted-graft.log BB6.Agent39F344RootedGraft.f344_leaf_cover
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a39-f344-rooted-graft.log BB6.Agent39F344RootedGraft.raw0F344Residuals_count
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a39-f344-rooted-graft.log BB6.Agent39F344RootedGraft.raw0F344Frontier_sound
+          cp /tmp/a39-f344-rooted-graft.log /tmp/a39-f344-rooted-graft/source-audit.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent39-f344-rooted-frontier-graft
+          path: |
+            /tmp/a39-f344-rooted-graft/
+            /tmp/a39-f344-rooted-graft.log
+          if-no-files-found: warn
+          retention-days: 60
