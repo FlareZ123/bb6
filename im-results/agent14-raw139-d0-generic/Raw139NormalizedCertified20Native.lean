@@ -1,5 +1,6 @@
 import Raw139NormalizedCertified20Finite
 import Raw139NormalizedCertified19Native
+import Raw139NormalizedPostTwelve48
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -37,7 +38,7 @@ theorem native_twenty_to_B (B : Nat) (hb : 187672026 ≤ B)
     (hC1ZeroLA : Cover (WeightedBound 266) c1ZeroLA)
     (hC1ZeroLC : Cover (WeightedBound 321) c1ZeroLC)
     (hOneLA : Cover (WeightedBound 881057) e0OneLA)
-    (hE0ZeroLC : Cover (WeightedBound 80377) e0ZeroLC)
+    (hE0ZeroLC : Cover (WeightedBound 80377) BB6.Agent14Raw139NormalizedPostTwelve48.e0ZeroLC)
     (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA)
     (hZeroLF : Cover (WeightedBound 19007) e0ZeroLF) :
     ∀ q ∈ sourceAcceptedTwenty, Cover (WeightedBound B) q := by
