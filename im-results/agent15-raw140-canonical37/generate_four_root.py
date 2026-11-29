@@ -2,7 +2,9 @@
 
 Run from repository root. --pilot checks a 25-root subset (14 FAR-only,
 11 with one block witness each); --all checks all 109 candidate roots.
---ids accepts a comma-separated subset of the 109. Only the generated
+--ids accepts a comma-separated subset of the 109. --late covers two further
+roots at bound 25000 using exact late last-hole queries. --seeded additionally
+uses the three reached-seed witnesses to cover two more roots. Only the generated
 kernel proofs establish Covers; the manifest and search are untrusted.
 """
 import argparse
@@ -73,6 +75,8 @@ def main():
     g.add_argument("--pilot",action="store_true")
     g.add_argument("--all",action="store_true")
     g.add_argument("--ids")
+    g.add_argument("--late",action="store_true")
+    g.add_argument("--seeded",action="store_true")
     args=p.parse_args()
     raw=zlib.decompress(base64.b64decode((DIR/"four-root-witnesses.json.zlib.b64").read_text()))
     assert hashlib.sha256(raw).hexdigest()==MANIFEST_HASH
@@ -111,11 +115,46 @@ def main():
         closed=[(i,t,tree,os) for i,t,tree,os in rows if all(o in far or o in blocks for o in os)]
         pending={str(i):sorted({index[o] for o in os if o not in far and o not in blocks}) for i,t,tree,os in rows if any(o not in far and o not in blocks for o in os)}
         assert [i for i,*_ in closed]==w["closed"] and pending==w["pending"]
-        wanted=set(PILOT if args.pilot else w["closed"] if args.all else map(int,args.ids.split(",")))
-        assert wanted <= set(w["closed"]) and wanted
-        selected=[r for r in closed if r[0] in wanted]
-        needed=sorted({blocks[o] for _,_,_,os in selected for o in os if o in blocks})
+        bound=25000 if args.late or args.seeded else 10000
+        seeded_ids={7396,8283,6515} if args.seeded else set()
+        late_ids={6956:(20142,5),6959:(11694,5),6962:(11706,5),11386:(11065,7)}
+        if args.late or args.seeded:
+            def strengthen(tree):
+                if tree[0]=="open" and index[tree[1]] in late_ids:
+                    return ["last",*late_ids[index[tree[1]]]]
+                if tree[0]=="split":
+                    return [*tree[:3],[strengthen(c) for c in tree[3]]]
+                return tree
+            blocks.update({opens[i]:i for i in seeded_ids})
+            wanted={497,729}|({414,495} if args.seeded else set())
+            selected=[]
+            for i,t,tree,os in rows:
+                if i not in wanted: continue
+                reduced=[o for o in os if index[o] not in late_ids]
+                assert all(o in far or o in blocks for o in reduced)
+                selected.append((i,t,strengthen(tree),reduced))
+            assert {r[0] for r in selected}==wanted
+        else:
+            wanted=set(PILOT if args.pilot else w["closed"] if args.all else map(int,args.ids.split(",")))
+            assert wanted <= set(w["closed"]) and wanted
+            selected=[r for r in closed if r[0] in wanted]
+        core.BOUND=bound
+        needed=sorted({blocks[o] for _,_,_,os in selected for o in os if o in blocks and blocks[o] not in seeded_ids})
         modules={}
+        if seeded_ids:
+            sp.run([sys.executable,str(DIR/"generate_seeded_leaves.py")],check=True)
+            name="Raw140FourSeededBridge"
+            body="import Raw140SeededLeaves\n"
+            for i in sorted(seeded_ids):
+                src=f"BB6.Agent15Raw140SeededLeaves.L{i}"
+                body+=f"""
+namespace {BLOCK_NS}.B{i}
+abbrev p := {src}.p
+theorem never := {src}.never
+end {BLOCK_NS}.B{i}
+"""
+            (DIR/(name+".lean")).write_text(body)
+            modules.update({i:name for i in seeded_ids})
         for start in range(0,len(needed),12):
             ids=needed[start:start+12]
             name=f"Raw140FourBlockGroup{start//12:03}"
@@ -137,14 +176,14 @@ namespace {NS}
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole
 structure Closed where
   table : PartialMachine
-  safe : Cover (WeightedBound 10000) table
+  safe : Cover (WeightedBound {bound}) table
 def closed : List Closed := [
 """+",\n".join(f"  ⟨R{i}.p, R{i}.cover⟩" for i,*_ in selected)+f"""
 ]
 theorem closed_count : closed.length = {len(selected)} := by decide
 theorem matches_sound (p : PartialMachine)
     (h : closed.any (fun c => tableOK p c.table) = true) :
-    Cover (WeightedBound 10000) p := by
+    Cover (WeightedBound {bound}) p := by
   obtain ⟨c, _, hc⟩ := List.any_eq_true.mp h
   have he := tableOK_sound p c.table hc
   rw [he]
@@ -158,10 +197,12 @@ end {NS}
         # roster and expected count. No arithmetic-only union claim.
         consumer=(DIR/"Raw140RootThreeLocal.lean").read_text()
         consumer=consumer.replace("Raw140ThreeRootCovers","Raw140FourRootCovers").replace("Agent15Raw140ThreeRootCut","Agent15Raw140FourRootCut").replace("Agent15Raw140ThreeRoot","Agent15Raw140FourRoot").replace("matchesThree","matchesFour").replace("three-hole","four-hole").replace("remaining.length = 770",f"remaining.length = {814-len(selected)}")
+        if bound!=10000:
+            consumer=consumer.replace("10000",str(bound)).replace("exact Or.inl hb","exact Or.inl (fun k d hk hd => Nat.le_trans (hb k d hk hd) (by decide))")
         (DIR/"Raw140RootFourLocal.lean").write_text(consumer)
-        summary={"bound":10000,"root_count":115,"opens":len(opens),"far":len(far),"block":len(blocks),"candidate_roots":w["closed"],"selected_roots":sorted(wanted),"block_witnesses_emitted":len(needed),"pending":{i:[{"id":j,"table":opens[j]} for j in ids] for i,ids in pending.items()}}
+        summary={"bound":bound,"root_count":115,"opens":len(opens),"far":len(far),"block":len(blocks),"candidate_roots":w["closed"],"selected_roots":sorted(wanted),"block_witnesses_emitted":len(needed),"pending":{i:[{"id":j,"table":opens[j]} for j in ids] for i,ids in pending.items()}}
         (DIR/"raw140-four-root-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
-        print(f"109 candidate roots; emitted {len(selected)} root proofs and {len(needed)} block proofs",flush=True)
+        print(f"emitted {len(selected)} root proofs at {bound} and {len(needed)} block proofs",flush=True)
 
 if __name__=="__main__":
     main()
