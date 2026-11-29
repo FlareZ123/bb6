@@ -47,7 +47,8 @@ theorem packed302_safe (s : RW) (hs : s ∈ roster302.toList) :
 theorem packed302_first_pending (s : RW) (hs : s ∈ roster302.toList) :
     firstPendingOK s = true := by
   obtain ⟨c,hc⟩ := checkChunks_sound roster302 row302 chunks302 chunks302_checked chunks302_size s hs
-  exact (Bool.and_eq_true.mp hc).1
+  simp only [row302, Bool.and_eq_true] at hc
+  exact hc.1
 
 #print axioms packed302_safe
 #print axioms packed302_first_pending
