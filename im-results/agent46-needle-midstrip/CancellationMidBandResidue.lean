@@ -1,3 +1,4 @@
+import Mathlib
 import CancellationMidBand
 import Lean.Elab.Tactic.Omega
 
@@ -488,7 +489,6 @@ theorem midband_no_parent_remainder_general (r s : Nat) (hr : 2 ≤ r)
 
 #print axioms geomSum_weighted_lt_general
 #print axioms small_factor_bound
-#print axioms midband_no_parent_remainder
 #print axioms midband_no_parent_remainder_general
 #print axioms small_factor_bound_wide
 
@@ -532,6 +532,8 @@ theorem midband_no_parent_remainder (r s : Nat) (hr : 2 ≤ r)
     omega
   exact midband_no_parent_remainder_general r s hr hs hcase hrem
     (by simpa [a,c] using hE)
+
+#print axioms midband_no_parent_remainder
 
 /-- Source-equation adapter for the residue-dependent extension. -/
 theorem midband_no_parent_remainder_source_equation
