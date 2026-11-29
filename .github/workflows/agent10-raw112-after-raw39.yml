@@ -425,6 +425,9 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           closure="$work/canonical37-closure"
           generated="$work/canonical37-generated-sources"
+          mapfile -t canonical_dirs < <(find "$work/canonical" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one linked Canonical37 import root" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
           mkdir -p "$closure"
           python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
           python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
@@ -433,7 +436,7 @@ jobs:
             --source-root "$generated" \
             --workdir "$work/canonical37-manifest-work" \
             --manifest-only --allow-missing-objects \
-            --artifact-dir "$work/canonical" \
+            --artifact-dir "$canonical" \
             --manifest "$closure/manifest.json" \
             --label "Accepted Raw39+Raw112+Raw47 Canonical37" \
             --theorem BB6.Agent29Raw47AfterRaw112.exact_at_champion_score \
@@ -446,7 +449,7 @@ jobs:
             --provenance-input "$work/raw47-kernel-replay/report.json" \
             im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean
           python im-results/agent10-raw42-after-raw47/export_canonical37.py package \
-            --canonical-dir "$work/canonical" \
+            --canonical-dir "$canonical" \
             --manifest "$closure/manifest.json" \
             --evidence-dir "$work/evidence" \
             --checkpoint-report "$work/raw47-kernel-replay/report.json" \

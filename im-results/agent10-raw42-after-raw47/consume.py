@@ -153,6 +153,18 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     assert manifest["lean_version"].startswith("Lean (version 4.36.0-rc2")
 
     evidence_dir = downloaded / "evidence"
+    expected_evidence = {
+        "raw112-after-raw39-canonical38.json",
+        "raw47-conditional-after-raw112-canonical37.json",
+        "raw47-after-raw112-canonical37.json",
+        "raw47-kernel-replay-report.json",
+    }
+    assert set(receipt["evidence_sha256"]) == expected_evidence
+    for item in manifest.get("provenance_inputs", []):
+        relative = Path(item["path"])
+        assert not relative.is_absolute() and ".." not in relative.parts
+        provenance_file = downloaded / relative
+        assert provenance_file.is_file() and sha(provenance_file) == item["sha256"], item["path"]
     for name, digest in receipt["evidence_sha256"].items():
         path = evidence_dir / name
         assert path.is_file() and sha(path) == digest, name

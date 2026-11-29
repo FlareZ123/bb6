@@ -187,6 +187,13 @@ def package(args: argparse.Namespace) -> int:
 
     # Provenance paths are rewritten to the packaged evidence names. Their
     # hashes remain unchanged and are independently checked by the consumer.
+    expected_provenance = {
+        "raw112-after-raw39-canonical38.json",
+        "raw47-conditional-after-raw112-canonical37.json",
+        "raw47-after-raw112-canonical37.json",
+        "report.json",
+    }
+    assert {Path(item["path"]).name for item in manifest.get("provenance_inputs", [])} == expected_provenance
     provenance_names = {
         "raw112-after-raw39-canonical38.json": "evidence/raw112-after-raw39-canonical38.json",
         "raw47-conditional-after-raw112-canonical37.json": "evidence/raw47-conditional-after-raw112-canonical37.json",
