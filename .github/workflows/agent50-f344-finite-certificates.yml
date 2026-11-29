@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins, f1_onele]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join, agent34_parent_joins, f1_onele, f1_siblings]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1459,7 +1459,14 @@ jobs:
           set -euo pipefail
           root=/tmp/a50-onele
           d=im-results/agent50-f344-f1-onele
-          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 \
+          raw133="$root/inputs/raw133/tmp/a46-raw13"
+          test -f "$raw133/Raw133Base.lean"
+          overrides=()
+          for file in "$raw133/"*.lean; do
+            module="$(basename "$file" .lean)"
+            overrides+=(--override "$module=$file")
+          done
+          python tools/lean_compile_closure.py "${overrides[@]}" --workdir "$root/compiled" --jobs 1 \
             --source-root "$root/inputs/raw133" --source-root "$root/generated" \
             --manifest "$root/manifest.json" --label f344-f1-onele \
             --theorem BB6.Agent50F344F1.F1OneLE.closed \
@@ -1480,5 +1487,90 @@ jobs:
             /tmp/a50-onele/audit.log
             /tmp/a50-onele/compiled/
             /tmp/a50-onele/data/
+          retention-days: 60
+          if-no-files-found: warn
+
+  f1_siblings:
+    if: inputs.target == 'f1_siblings'
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - move: 0LD
+            name: ZeroLD
+          - move: 0LC
+            name: ZeroLC
+    env:
+      MOVE: ${{ matrix.move }}
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiparent-raw133-cut-certified
+          path: /tmp/a50-sibling/inputs/raw133
+          run-id: '46228796517'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: standalone-lean-source-closure
+          path: /tmp/a50-sibling/inputs/rfle
+          run-id: '46250634204'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate pinned source certificates
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-sibling
+          d=im-results/agent50-f344-f1-siblings
+          mkdir -p "$root/tools"
+          tool_script="$(find "$root/inputs/rfle" -name emit_packed132.py -type f -print -quit)"
+          test -n "$tool_script"
+          cp -a "$(dirname "$tool_script")/." "$root/tools/"
+          chmod +x "$root/tools/discover" "$root/tools/ngram"
+          python "$d/build.py" "$root/generated" "$root/data" "$root/tools" "$d/$MOVE.json"
+      - name: Compile source closure and audit full sibling bound
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-sibling
+          d=im-results/agent50-f344-f1-siblings
+          raw133="$root/inputs/raw133/tmp/a46-raw13"
+          test -f "$raw133/Raw133Base.lean"
+          overrides=()
+          for file in "$raw133/"*.lean; do
+            module="$(basename "$file" .lean)"
+            overrides+=(--override "$module=$file")
+          done
+          python tools/lean_compile_closure.py "${overrides[@]}" --workdir "$root/compiled" --jobs 1 \
+            --source-root "$root/inputs/raw133" --source-root "$root/generated" \
+            --manifest "$root/manifest.json" --label f344-f1-${{ matrix.move }} \
+            --theorem "BB6.Agent50F344F1.$NAME.F1$NAME.closed" \
+            --parent-table "1RB0RC_0LA---_1LD---_1LE---_1RF---_---$MOVE" --weighted-bound 7014 \
+            --artifact-name f344-f1-${{ matrix.move }} --provenance-input "$d/build.py" --provenance-input "$d/emit.py" \
+            --provenance-input "$root/data/$MOVE.tsv" --provenance-input "$root/data/ngram.tsv" \
+            --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
+            --provenance-input "$root/tools/ngram" "$root/generated/F1$NAME.lean" 2>&1 | tee "$root/audit.log"
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$NAME.F1$NAME.closed"
+          if [[ "$MOVE" == "0LC" ]]; then
+            for t in ZeroLC781.never ZeroLC785.never; do
+              python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$t"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-f1-${{ matrix.move }}
+          path: |
+            /tmp/a50-sibling/manifest.json
+            /tmp/a50-sibling/audit.log
+            /tmp/a50-sibling/compiled/
+            /tmp/a50-sibling/data/
           retention-days: 60
           if-no-files-found: warn
