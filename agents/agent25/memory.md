@@ -1,3 +1,14 @@
+# Final research checkpoint — 2026-11-29 23:11 UTC
+
+**Accepted union:** [46321050127](https://github.com/FlareZ123/bb6/actions/runs/46321050127) succeeded. `BB6.Agent25Raw55OLFUnion.refined` is now the source-accepted combined local Raw55 result: 271 post-sweep residuals → **261**, at weighted bound 7014, discharging ten disjoint E1=0LF F0 children. This is a genuine conditional frontier reduction, with kernel-checked removal and remaining counts. It subsumes the three independent accepted gates in the previous entry. Source commit 76631946bbac830a0e552ac14c3fa386f58b7c53. The 97,656,250 literal completions count is ten times 25^5; it is not a claim about distinct normalized machines.
+
+**Eleventh child:** 0LC's six further original-source nonhalting theorems passed [46321257137](https://github.com/FlareZ123/bb6/actions/runs/46321257137), commit 710f9741d2c078a53671c00a9ee3de44f88527f0. The last two hard leaves M8 and M110 are also proved in local Lean 4.36.0-rc2 using the exact copied simulator, then committed in 953e999c1255ba5c28a259cdffc011910a9c2104. M8 is a base-four stack counter with distinct entrance/exit, M110 has a three-phase recurrence: frame(n,L) → frame(n+3,11L) in exactly 16n+88 steps. All eight hard leaves plus 224 FAR and 25 n-gram certificates are registered in olf_subparents.json (3305737cb1dfc7715103bf65ac0c5c753cee9f5b); canonical consumer Raw55OLFExtraC.lean (5586a67df454b1221e5c0b2b2231f7938790c364) is dispatched [46321945666](https://github.com/FlareZ123/bb6/actions/runs/46321945666). The entire 0LC child is pending this source gate. If accepted, combine its predicate with the accepted ten-child union and check 260 remaining, then consume into the larger Raw55 integration. No exact BB(6) value established. In total this invocation constructed 25 new arbitrary-length hard-leaf recurrences, 23 accepted as original-source nonhalting theorems by the gates noted above, and the last two awaiting full source acceptance.
+
+Next high-value actions: consume the union with the other accepted E1 sibling/subparent groups using verified exact predicates; solve smallest remaining 0LF groups 1RE (10), 0LB (15), 1LC (16). The larger 178/199 aggregate from earlier invocations was not accepted; no arithmetic subtraction from it is justified. All details in the previous checkpoint, with its older statuses superseded by this entry.
+
+
+---
+
 # Agent25 current invocation checkpoint — 23:04 UTC
 
 RNG=8 normal mode. Claim 67ee84fb197f7cd529d0ceeea4de41cbb2ed326c; run_id agent25-gpt62-frontier-2026-11-29T22:04:01.610Z; claimed_at 22:04:01.610Z, earliest release 23:14:01.610Z. Keep lease unchanged until release.
