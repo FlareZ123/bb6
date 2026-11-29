@@ -16,7 +16,7 @@ def cfg(q,i,b,cut,maxphys,var):
  right=[bit(p) for p in range(ph+1,maxphys+1)]
  l='('+bools(left)+'++'+bl(b[cut]>>3)+'::'+var+')' if left else '('+bl(b[cut]>>3)+'::'+var+')'
  return f'(⟨{q//4},{l},{bools(right)}⟩ : Z0)'
-def generate(mode,n0,N,idx):
+def generate(mode,n0,N,idx,with_data=False):
  n=n0;budget=N-1;v='s';seq=[];pre=[];splitid=0;h='h';rem=budget
  def consume(k):
   nonlocal splitid,h,v,rem
@@ -63,7 +63,17 @@ def generate(mode,n0,N,idx):
  goal=cfg(q,i,b,cut,maxphys,'t');pre.append(f'  have ht : {v}=t := Path.zero {h}');pre.append(f'  subst t')
  out=[f'theorem phase{idx}_prefix (s t : List Bool) (h : GPath {N-1} s t) :',f'    Exec ({start}) {goal} := by']+pre+['  calc']
  for j,(dest,proof) in enumerate(seq):out.append(f'    {start if j==0 else "_"} ⟹₅₀ {dest} := {proof}')
- out.append(f'#print axioms phase{idx}_prefix');return '\n'.join(out),goal,n,len(seq)
+ out.append(f'#print axioms phase{idx}_prefix')
+ result='\n'.join(out)
+ if with_data:
+  ph=-4*i-q%4
+  def bit(p):
+   j=(-p)//4;off=(-p)%4
+   return (b[j]>>(3-off))&1
+  left=[bit(p) for p in range(ph,-4*cut,-1)]
+  right=[bit(p) for p in range(ph+1,maxphys+1)]
+  return result,goal,n,len(seq),{'q':q,'i':i,'cut':cut,'maxphys':maxphys,'left':left,'right':right,'sentinel':(b[cut]>>3)&1}
+ return result,goal,n,len(seq)
 if __name__=='__main__':
  out=['import FiniteCertificateCore','set_option maxRecDepth 100000','set_option maxHeartbeats 0','namespace BB6.Agent50F344Finite','open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent7F344Controller']
  for i,(mode,n,N) in enumerate(DATA):
