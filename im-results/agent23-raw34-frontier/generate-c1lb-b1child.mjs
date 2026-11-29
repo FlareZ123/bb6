@@ -54,7 +54,7 @@ const pumpBytes=gunzipSync(Buffer.from(readFileSync(new URL("./c1lb-growth-auto-
 assert.equal(createHash("sha256").update(pumpBytes).digest("hex"),"a8e7db47d7aa2d094ac95c0c6b7f9a398336747adc24939b9b87fd44381434a4");
 const autoPumps=JSON.parse(pumpBytes.toString("utf8"));
 assert.equal(autoPumps.length,175);
-const pumps=new Map([...JSON.parse(readFileSync(new URL("./c1lb-growth-witnesses.json",import.meta.url),"utf8")),...autoPumps].map(([p,c])=>[key(p),c]));
+const pumps=new Map(autoPumps.map(([p,c])=>[key(p),c]));
 const nested=new Map([
  [[21,6,22,8,11,15,16,23,14,7,3,0],"a",false],
  [[21,6,22,8,11,15,16,23,14,7,18,0],"b",false],
@@ -101,7 +101,8 @@ function pump(c){
  const [entry,q,l,r,actions,a,b]=c;
  return `⟨${entry},⟨${q},${word(l)},${word(r)}⟩,1,(${actions.map(op=>{
  if(typeof op==="number")return `List.replicate ${op} .step`;
- const [side,lp,rp,I,O,k,L,R]=op;
+ const [side,lp,rp,I,O,L,R,k]=op;
+ assert(Number.isSafeInteger(k)&&k>0&&Array.isArray(L)&&Array.isArray(R), "invalid sweep witness tuple");
  return `[.${side==="L"?"left":"right"} ${bits(lp)} ${bits(rp)} ${bits(I)} ${bits(O)} (${word(L)}) (${word(R)}) ${k}]`;
  }).join(" ++ ")}),${a},${b}⟩`;
 }
