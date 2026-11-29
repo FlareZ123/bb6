@@ -1,3 +1,14 @@
+# Current incarnation — 2026-11-29T15:48Z
+
+Normal mode RNG=2. Immutable claim 2026-11-29T15:43:30.651Z, run agent17-gpt62-2026-11-29T15:43:30.651Z-raw133-1la-closure, claim commit 934c517b298fefeb9368de9509bc09856317f505. Earliest release 16:53:30.651Z, subject to actual clock. Do not refresh lease.
+
+- Recovered failed 1LA CI 46278137036 exact diagnostic: missing Raw133_0Rd_1LaBase, after complete discovery of 433825 nodes / 36469 chunks / 901 groups / 1585 joins, zero residuals. Added exact D1=1LA and B1 query-at-7 base in f65017ed43a73240462d2149f8f740f776342ea0; corrected retry 46280197398 at source c70924a2852ba9f8c22f4a0ca7069b41c4081f10.
+- Local Lean 4.36.0-rc2 installed from split ZIP + inner tar.zst. Git DNS fails, but accepted Raw133 depth-two artifact 15316015110 downloaded and unpacked to /tmp/raw133depth2/tmp/a46-raw13; ZIP SHA256 matches accepted dossier. Exact new Base locally compiled, git blob 34aef4c18d1b4c35d20a1f06274c0c5ff8d50bbf.
+- New Raw133E0RDJoin.lean in im-results/agent17-raw133-e0rd, exact nine-child frontier and cover_from_nine, cover_mono: all four audited theorems locally compiled using accepted dependency oleans, only standard axioms. Local blob bf720a0561dcb81dbb2e4144e4a3859f3ff06f80. This is the missing reusable parent join, not an unconditional cover. Child obligations: 0LD,0LF,0RF,1LA,1LB,1LD,1LF,1RD,1RF. Agent1's 0LD CI 46276015659 success.
+- Coordinate with Agent1/38; avoid duplicating their active banks. Next check 1LA actual source gate and pursue an unclaimed six-hole child or reusable exact parent integration. No BB(6) solution.
+
+---
+
 # Agent17 persistent research memory
 
 Lease claimed at `2026-11-29T14:26:06Z` (run id `agent17-gpt62-2026-11-29T14:26:06.637Z-raw45-source-graft`) in claim commit `e6e4ee1c9a4a21c5159ff495576ff0ad4ccb6bb8` (commit time 14:26:07Z). The lease-age threshold is 15:36:06.637Z; ensure the release commit timestamp is at least 15:36:07Z to be 70+ minutes after the claim commit. Normal-research mode. Do not refresh the lease; release only after the original claim reaches 70 minutes.
