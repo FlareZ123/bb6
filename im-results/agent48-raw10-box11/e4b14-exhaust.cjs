@@ -7,7 +7,7 @@ const raw = fs.readFileSync(path.join(dir, 'e4b14-unresolved.json'), 'utf8')
   .replace(/\\n$/, '').replace(/\n$/, '');
 const unresolved = JSON.parse(raw);
 
-// Exact trace with the original interval scan. Kept only as an independent
+// Exact trace with the original interval scan. Kept as an independent
 // small-instance oracle for the sparse-RMQ implementation below.
 function traceSlow(p, lim = 200) {
   let q = 0, x = 0, l = 0n, r = 0n, c = 0;
@@ -104,28 +104,50 @@ function traceFast(p, lim = 200) {
   return ["open", lim];
 }
 
-// Cross-check five distinct completions of each residual at 1,000 steps.
-// The exhaustive pass then uses the faster, extensionally identical trace.
+// Cross-check the optimized interval-extrema query against the original
+// predicate on each partial cylinder and five distinct completions.
 let validationSamples = 0;
 for (let i = 0; i < unresolved.length; i++) {
-  const p = unresolved[i], holes = p.map((v, j) => v === 25 ? j : -1).filter(j => j >= 0);
-  if (holes.length !== 1) throw new Error(\`expected one hole in residual \${i}, got \${holes.length}\`);
+  const p = unresolved[i];
+  const holes = p.map((v, j) => v === 25 ? j : -1).filter(j => j >= 0);
+  if (holes.length !== 1)
+    throw new Error("expected one hole in residual " + i + ", got " + holes.length);
   const slot = holes[0];
+  const slowPartial = traceSlow(p, 1000), fastPartial = traceFast(p, 1000);
+  if (JSON.stringify(slowPartial) !== JSON.stringify(fastPartial))
+    throw new Error("RMQ partial mismatch " + i + ": " + JSON.stringify([slowPartial, fastPartial]));
+  validationSamples++;
   for (const code of [0, 1, 7, 14, 24]) {
     const q = p.slice(); q[slot] = code;
     const slow = traceSlow(q, 1000), fast = traceFast(q, 1000);
     if (JSON.stringify(slow) !== JSON.stringify(fast))
-      throw new Error(\`RMQ trace mismatch residual \${i} code \${code}: \${JSON.stringify([slow, fast])}\`);
+      throw new Error("RMQ trace mismatch residual " + i + " code " + code + ": " + JSON.stringify([slow, fast]));
     validationSamples++;
   }
 }
 
 const results = [];
-const counts = {};
+const cylinderCounts = {}, completionCounts = {};
 let maxHalt = 0, openAt10k = 0, openAt100k = 0;
+let cylindersClosed = 0, cylindersSplit = 0, completionCount = 0;
+function bump(o, k) { o[k] = (o[k] || 0) + 1; }
+
+// First extend each one-hole partial itself. A "last" result proves the
+// entire 25-way cylinder (halt code included); a translated ray proves all
+// completions nonhalting. Split into exact completions only when still open.
 for (let i = 0; i < unresolved.length; i++) {
   const p = unresolved[i];
   const slot = p.findIndex(v => v === 25);
+  const cylinder = traceFast(p, 100000);
+  if (cylinder[0] !== "open") {
+    cylindersClosed++;
+    bump(cylinderCounts, cylinder[0]);
+    if (cylinder[0] === "halt" || cylinder[0] === "last")
+      maxHalt = Math.max(maxHalt, cylinder[1]);
+    results.push({ kind: "cylinder", residual: i, slot, result: cylinder });
+    continue;
+  }
+  cylindersSplit++;
   for (let code = 0; code < 25; code++) {
     const q = p.slice(); q[slot] = code;
     let r = traceFast(q, 10000);
@@ -134,20 +156,27 @@ for (let i = 0; i < unresolved.length; i++) {
       r = traceFast(q, 100000);
       if (r[0] === "open") openAt100k++;
     }
-    counts[r[0]] = (counts[r[0]] || 0) + 1;
+    bump(completionCounts, r[0]);
     if (r[0] === "halt") maxHalt = Math.max(maxHalt, r[1]);
-    results.push({ residual: i, slot, code, result: r });
+    results.push({ kind: "completion", residual: i, slot, code, result: r });
+    completionCount++;
   }
 }
+if (cylindersClosed * 25 + completionCount !== 600)
+  throw new Error("cylinder/completion partition does not cover 600 cases");
 const stats = {
   residualCylinders: unresolved.length,
-  completions: results.length,
-  counts,
+  possibleCompletions: 600,
+  cylindersClosed,
+  cylindersSplit,
+  completionCount,
+  cylinderCounts,
+  completionCounts,
   maxHalt,
   weightedBoundIfAllHalting: maxHalt + 6,
   openAt10k,
   openAt100k,
-  traceEngine: "exact sparse-RMQ ray replay",
+  traceEngine: "exact sparse-RMQ ray replay with original-predicate sampling",
   validationSamples
 };
 fs.writeFileSync(path.join(dir, "e4b14-exhaust-stats.json"), JSON.stringify(stats, null, 2) + "\n");
