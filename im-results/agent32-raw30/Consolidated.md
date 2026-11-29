@@ -48,3 +48,5 @@ No global roster decrement or BB(6) upper bound follows from the
 consolidation alone.
 
 The generic ancestor-pruning module is scheduled for source acceptance against all seven immutable accepted root artifacts in [run 46270003058](https://github.com/FlareZ123/bb6/actions/runs/46270003058). For the exact consolidated module, reproduce the improved4 build as in [Next.md](Next.md), then compile `Raw30FrontierPrune.lean` and `Raw30Consolidated.lean` with `LEAN_PATH` containing `improved4/` and its entire dependency closure plus the seven accepted artifact module directories. Run `prune_frontier.py` independently before the Lean diagnostic evaluation. Do not substitute an older `Raw30.olean` with the same module name.
+
+At 14:03:40 UTC, generic ancestor-pruning source check 46270003058 succeeded: isExtension_sound [propext,Quot.sound], refine_accepted [propext,Classical.choice,Quot.sound]. Artifact 15313019274 SHA256 f9f741cc9c7c685bc67919d50139f6392d73d2496f333161c9f25a5b9da7cc56. Exact consolidated count module still needs improved4 dependencies; no unconditional Raw30 Cover.
