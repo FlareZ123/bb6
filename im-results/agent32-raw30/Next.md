@@ -55,3 +55,10 @@ Reproduce hard proofs by extracting hard-core.tar.xz into a scratch directory al
 
 
 - Diagnostic correction (2026-11-29T09:11:16.337Z): run [46245262136](https://github.com/FlareZ123/bb6/actions/runs/46245262136) did **not** execute the both-right-sweeps test; Lean rejected the helper's local identifier `prefix` as reserved syntax before the new evaluations. Renamed it to `opsBefore` in commit `08e35874dc0ee3c036d1a7e65688aefae82585a7`. Corrected both-sweep/left-sweep diagnostic is queued as [46245865999](https://github.com/FlareZ123/bb6/actions/runs/46245865999). The two individual suffix mismatches remain established; no repaired full trace is yet accepted.
+
+
+## 2026-11-29T09:19:13.902Z — Pump846 combined repair accepted by focused checker
+
+- Corrected diagnostic [46245865999](https://github.com/FlareZ123/bb6/actions/runs/46245865999) completed its intentional nonzero exit after printing the decisive result: `traceRun = some; a=534; b=1236; z_ok=true`; the patched certificate check printed `true`; the subsequent left sweep at action 846 had `c1=true; c2=true; c3=true`.
+- Both failing right-action `rp` prefixes were exactly the encoded prefix followed by `[true,false,false]`. The production file `Raw30Pump846.lean` now includes both suffixes (commit `9bed49dc1cb0b74232b24df2dfc525fa29ac36d2`). Its header deliberately says repair candidate until the full child Cover is accepted.
+- Full compact ZeroLE child build is queued as [46246797648](https://github.com/FlareZ123/bb6/actions/runs/46246797648), pinned to the production repair commit. Do not count ZeroLE as closed until this full original-source theorem and standard-axiom gate pass.
