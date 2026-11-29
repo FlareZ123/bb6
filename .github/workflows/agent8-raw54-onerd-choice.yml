@@ -2,6 +2,16 @@ name: Agent 8 Raw54 adaptive shared-envelope branches
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'branches or assemble accepted branch receipts'
+        required: true
+        default: branches
+        type: choice
+        options: [branches, assemble]
+      branch_runs:
+        description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
+        required: false
+        default: '{}'
       paths:
         description: 'JSON list of ordinary move-code paths, e.g. ["0","12","12,0"]'
         required: true
@@ -16,6 +26,7 @@ on:
         default: '7'
 jobs:
   branch:
+    if: inputs.mode == 'branches'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -63,5 +74,49 @@ jobs:
             /tmp/onerd-choice-compiled
             /tmp/onerd-choice-check.log
             /tmp/onerd-choice-generated
+          if-no-files-found: ignore
+          retention-days: 90
+
+  assemble:
+    if: inputs.mode == 'assemble'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerd-generated
+          run-id: '46130918355'
+          github-token: ${{ github.token }}
+          path: /tmp/onerd-tree
+      - name: Authenticate branch receipts and check exact parent theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_RUNS: ${{ inputs.branch_runs }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          TREE=$(find /tmp/onerd-tree -name tree.json -print -quit)
+          BANK=$(find /tmp/onerd-tree -name Raw54OneRDBank.lean -print -quit)
+          W=/tmp/onerd-choice-joined
+          python im-results/agent8-raw54/compose_onerd_choice.py "$TREE" "$BANK" "$BRANCH_RUNS" "$W" 2>&1 | tee /tmp/onerd-choice-join.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/onerd-choice-join.log BB6.Agent8Raw54.ChoiceRootClosed.cover
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerd-choice-closed
+          path: |
+            /tmp/onerd-choice-joined/compiled
+            /tmp/onerd-choice-joined/generated
+            /tmp/onerd-choice-joined/accepted-inputs.json
+            /tmp/onerd-choice-join.log
           if-no-files-found: ignore
           retention-days: 90
