@@ -33,7 +33,6 @@ open BB6.Agent49InverseWindowSource
 open BB6.Agent41DrainImageDecoder
 open BB6.Agent27FourStepAncestorTree
 open BB6.Agent27RootTreeBudgetArithmetic
-open BB6.Agent27FailureBudgetDecoder
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -254,25 +253,25 @@ theorem target_halt_implies_exact_terminal_tree
       3^(n-4) ≤ min ru rv ∧
       min ru rv + 3 < 3^(n+3) ∧
       eightRayCone (n+3) n ru rv ∧
-      run t = D ru rv ∧
-      highLevelNext (.D ru rv) = some (qx,qy) ∧
-      highLevelNext (.D qx qy) = some (px,py) ∧
-      highLevelNext (.D px py) = some (x,y) ∧
-      highLevelNext (.D x y) = some (a,d) ∧
+      run t = .D ru rv ∧
+      highLevelNext (.D ru rv) = some (.D qx qy) ∧
+      highLevelNext (.D qx qy) = some (.D px py) ∧
+      highLevelNext (.D px py) = some (.D x y) ∧
+      highLevelNext (.D x y) = some (.D a d) ∧
       highLevelNext (.D a d) = none ∧
       decoderReady qx qy (n+3) ∧
       decoderReady px py (n+2) ∧
       decoderReady x y (n+1) ∧
       decoderReady a d n ∧
       a+d < 3^(n+7) ∧
-      (a,d) ∈ terminalRow (min a d) ∧
-      ancestor4 a d b₁ b₂ b₃ b₄ = (ru,rv) := by
+      (a,d) ∈ BB6.Agent27FailureBudgetDecoder.terminalRow (min a d) ∧
+      ancestor4 a d b₁ b₂ b₃ b₄ = some (ru,rv) := by
   obtain ⟨t,ru,rv,qx,qy,px,py,x,y,a,d,n,b₁,b₂,b₃,b₄,
     hscale,hupper,hray,hroot,hstepR,hstepQ,hstepP,hstepX,hstop,
     hreadyQ,hreadyP,hreadyX,hreadyA,hMass,hword⟩ :=
       target_halt_implies_exact_tree hh
-  have hrow : (a,d) ∈ terminalRow (min a d) :=
-    (mem_terminalRow_iff (min a d) a d).2
+  have hrow : (a,d) ∈ BB6.Agent27FailureBudgetDecoder.terminalRow (min a d) :=
+    (BB6.Agent27FailureBudgetDecoder.mem_terminalRow_iff (min a d) a d).2
       ⟨hreadyA.2.2, rfl, hstop⟩
   exact ⟨t,ru,rv,qx,qy,px,py,x,y,a,d,n,b₁,b₂,b₃,b₄,
     hscale,hupper,hray,hroot,hstepR,hstepQ,hstepP,hstepX,hstop,
