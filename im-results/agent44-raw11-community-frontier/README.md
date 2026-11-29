@@ -4,7 +4,7 @@ The source-connected H045 problem is reduced exactly to avoidance of two arithme
 
 ## Routing
 
-Use the existing agent19 community index (515 groups / 1094 literals) with the pending nine-group overlay and agent47's original 299-parent Raw11 route. The script `crosswalk.cjs` enumerates all 120 state permutations fixing A and tests exact compatibility with each parent. All input tables and Raw11 have initial right motion, so reflection cannot match the Raw11 root. The closed-set annotation is the accepted Raw11 299→136 snapshot, not an assertion of a new Cover.
+Use the existing agent19 community index (515 groups / 1094 literals) with the pending nine-group overlay and agent47's original 299-parent Raw11 route. The script `crosswalk.cjs` enumerates all 120 state permutations fixing A and tests exact compatibility with each parent. All input tables and Raw11 have initial right motion, so reflection cannot match the Raw11 root. The closed-set annotation is the accepted Raw11 299→124 snapshot, not an assertion of a new Cover.
 
 Nine literal hits: live H045/3 → q135; H056/1 → q74; H106/1 → extra32; H274/1 → q86; H306/1 → extra23. Pending H485/1,3,5,7 → extra73. None hit an already consumed parent. These are syntactic routes, not equivalence or completeness proofs. H274 has upstream Collatz acceleration; H306 has prior local overwrite exclusion. Do not independently solve pending H485.
 
@@ -24,9 +24,11 @@ Two arbitrary-length pumps: on 1 with right word 0, transport that zero left by 
 
 The final theorem is an iff, with the reverse implication proved through complete-table source semantics including halt: the blank A-macro orbit is total iff every compatible full machine never halts. It does not decide that totality. Primitive simulations of H045, H056, H106, H306 reached 100M moves without halt; H045's gap geometry is the most direct new target. The observations of ≤3 interior zeros and certain left-boundary shapes are experimental only; arbitrary configurations of similar form can halt, so do not promote these observations to an invariant.
 
-## Coverage in flight
+## Source-accepted local Raw11 136→124
 
-All twelve selected-root jobs in [46292548263](https://github.com/FlareZ123/bb6/actions/runs/46292548263) succeeded: Extra0,2,18,26,30,36,38,58,60,62,70,76. Their exact aggregate consumption against the accepted 136-parent complement has been dispatched through the existing manual consumer (`additional_extra_run=46292548263`). A 124-parent remainder is the expected target, not yet accepted.
+All twelve selected-root jobs in [46292548263](https://github.com/FlareZ123/bb6/actions/runs/46292548263) succeeded: Extra0,2,18,26,30,36,38,58,60,62,70,76. Their exact composition with the 136-parent complement passed in [46304956762](https://github.com/FlareZ123/bb6/actions/runs/46304956762), source revision `5e017c609a214b111fee56fe664332eff795dcbe`, artifact [15327841873](https://github.com/FlareZ123/bb6/actions/runs/46304956762/artifacts/15327841873), ZIP SHA-256 `8142ddd69770b1174e9300c43fa1182677e4bcc62e1093a1e76b63a60f9bc637`. The source is preserved as `Raw11AdditionalAfter136.lean.xz.b64` (decoded SHA-256 `363a199f38ce9a48a67a9f54abdd8c81f527bad2158a6aa618bc8d66f4e14fd2`). Decode with base64 -d then xz -d. The generator and existing manual workflow reconstruct the exact source from accepted receipts. All twelve exact table-identity, membership, and lifted Cover theorems, census (136,124), distinctness, and final `BB6.Agent44Raw11AdditionalAfter136.cover_from_remaining` passed the standard-axiom gate. At B≥4663 the Raw11 parent Cover follows from the **124** residual parent Covers. Coarse q0148/q0151 assumptions remain included. This is a local conditional interface, not a global Canonical37 reduction.
+
+The next distinct candidate source-certification batch [46305075648](https://github.com/FlareZ123/bb6/actions/runs/46305075648) covers Extra48,71,43,63,16,37,54,56,42,46,25,44; no acceptance or count claim yet. The earlier expanded q0148/q0151 crosswalk run 46277152022 compiled the conditional theorem but failed at an unrelated missing leaf module; no extra reduction from the six capped-parent Covers.
 
 ## Kernel-checked integer reduction
 
