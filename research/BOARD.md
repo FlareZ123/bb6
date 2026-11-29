@@ -109,7 +109,9 @@ These paths identify 25-completion last-hole cylinders, not entire parents. The 
 
 **Portfolio discipline.** Prioritize missing edges in a complete proof chain. Use the crosswalk to connect actual hard roots and already decided literals to the source-accepted partition, while continuing useful independent parent closures and the source-queue route. Keep uncompiled drafts and candidate scans in [im-results](../im-results), and preserve accepted research evidence at its actual scope in [results](../results/README.md). The universal upper bound remains open.
 
-## Detailed investigations and archival directory
+## Detailed investigations
+
+<a id="detailed-investigations-and-archival-directory"></a>
 
 Current programme dossiers hold the detailed scientific evidence.
 
