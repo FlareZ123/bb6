@@ -34,7 +34,7 @@ SPECS = [
     ("46232804035", "Box33D17V22", "generated", "796cdfee5e32d28b01994ef38986ad5c1300b7ca", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46086104902", "Box33D17V21", "full", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
     ("46239697290", "Box33D17V23", "precompiled", "4b32383ea4af3652ac9c3dcbb6aaf14a189864d0", "raw10-box33-cylinder"),
-    ("46254406190", "Box33D18V14", "generated", "5222340937e59d2031b5d3f635e96e3294196e3f", "raw10-box33-cylinder-generated-UNACCEPTED"),
+    ("46263239717", "Box33D18V14", "full", "c6ed5796a83a3a105a593fab98881502a3cb252b", "raw10-box33-cylinder"),
     ("46266709184", "Box33D18V2", "full", "252b5e9c7b783ededf6461b717125602ca649084", "raw10-box33-cylinder"),
     ("46264389988", "Box33D18V16", "full", "68fc7adf4c3eb1e0f937c9eb570c425afa331245", "raw10-box33-cylinder"),
     ("46263415136", "Box33D18V18", "full", "cac1a2ef94de5bc1f6089991fdbe1c1151f13cdb", "raw10-box33-cylinder"),
