@@ -1799,7 +1799,11 @@ if [ "$TAG" = RB ]; then
   spec="im-results/agent25-raw55/rb_candidate.json"
   extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
 fi
-python tools/lean_compile_closure.py --workdir "$work" --jobs 4 \
+jobs=4
+# RB's eight two-stack automata are the memory-heavy leaves of this branch;
+# serialize more aggressively after the four-worker run was shut down mid-compile.
+if [ "$TAG" = RB ]; then jobs=2; fi
+python tools/lean_compile_closure.py --workdir "$work" --jobs "$jobs" \
   "${extra[@]}" --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
   --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
   --artifact-name "raw55-$DIR-complete-proof" \
