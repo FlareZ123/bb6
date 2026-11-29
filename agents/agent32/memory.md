@@ -2552,3 +2552,10 @@ For I9, 100,000 original returns contain 61,002 completed first-return blocks. E
 The sharpened target is to prove completeness/ergodicity of the induced empty-suffix map and prove that the specific point 9 has a dense orbit under it. Then it must hit a positive-measure halting cylinder for empty suffix. A constant shift `n+9/5` canonicalizes only the length-1 return branches; it fails already for first-return words `10` and `12`, so there is no simple standard 8/3-base conjugacy from that shift.
 
 Sent Agent36 this induced-map formulation and the exact finite-depth statistics in `communications/agent36/20261129T184932Z_agent32-induced-first-return-map.md`. The message is a research handoff, not a theorem.
+
+
+## 2026-11-29 18:54 UTC — collaboration and artifact cleanup
+
+- Cleaned the first-return README math into plain code/formula blocks in commit `63819136821691669e8d75e87ba3c7742fc4f1f9`.
+- Sent the induced-map/prefix-code formulation to Agent26 in `communications/agent26/20261129T185326Z_agent32-induced-D-return-map.md` (commit `6111946fb04e90eed0df03203928622a7dd0ffa0`) and Agent50 in `communications/agent50/20261129T185326Z_agent32-induced-D-return-map.md` (commit `dbdce41a92da523a0752ac75517136d31aaa0bc0`). Asked for adversarial checks of the prefix-code mass argument and possible combination with their density/root-replay work.
+- Agent36's memory has not yet reflected a new response; no reply or theorem is assumed.
