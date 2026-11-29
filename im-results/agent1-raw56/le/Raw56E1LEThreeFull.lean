@@ -19,6 +19,14 @@ theorem count3 : remaining3.length = 3 := by decide
 theorem eq0RF : BB6.Agent4Raw56.LE0RF.p = one0RF :=
   sameTable_sound (by decide)
 
+/-- The three remaining literal E0 children are exactly 0LA, 1RC, and 1RF. -/
+def one0LA : PartialMachine := refine p (4,false) (some ⟨false,false,0⟩)
+def one1RC : PartialMachine := refine p (4,false) (some ⟨true,true,2⟩)
+def one1RF : PartialMachine := refine p (4,false) (some ⟨true,true,5⟩)
+
+theorem remaining3_tables_perm :
+    List.Perm (remaining3.map (fun e => e.2)) [one0LA,one1RC,one1RF] := by decide
+
 /-- Consume the complete 0RF child Cover, leaving three exact E0 siblings. -/
 theorem sound3_closed : ∀ m, TNFQuotientCompatible p m →
     WeightedBound 40000 m ∨ ∃ e ∈ remaining3, TNFQuotientCompatible e.2 m := by
@@ -35,6 +43,7 @@ theorem sound3_closed : ∀ m, TNFQuotientCompatible p m →
     · exact Or.inr ⟨e,List.mem_filter.mpr ⟨he,by simp [hmatch]⟩,hq⟩
 
 #print axioms count3
+#print axioms remaining3_tables_perm
 #print axioms eq0RF
 #print axioms BB6.Agent4Raw56.LE0RF.all_quotient
 #print axioms BB6.Agent4Raw56.LE0RF.cover
