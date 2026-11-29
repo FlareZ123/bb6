@@ -495,7 +495,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY' | tee /tmp/a46-raw13/proof-axioms.txt
-          import os, pathlib, re
+          import json, os, pathlib, re
           parent = os.environ["PARENT"]
           prefix = parent.title()
           root_path = pathlib.Path(
