@@ -244,8 +244,18 @@ theorem horizonEleven_ge_10pow24000 : 10^24000 ≤ horizonEleven := by
   have hfirst :
       (3*t11+1)*(3*t11+1) ≤
         BB6.Agent31SecondSource.firstCost t11 2 := by
-    dsimp [BB6.Agent31SecondSource.firstCost]
-    omega
+    let k := 3*t11+1
+    have hk : k ≤ 12*k := by
+      simpa using Nat.mul_le_mul_right k (show 1 ≤ 12 by decide)
+    have hsqk : k*k ≤ 12*k*k := by
+      simpa [Nat.mul_assoc] using Nat.mul_le_mul_right k hk
+    have hrest : 12*k*k ≤ 12*k*k+49*k+76 := by
+      simpa [Nat.add_assoc] using Nat.le_add_right (12*k*k) (49*k+76)
+    have hcost : BB6.Agent31SecondSource.firstCost t11 2 =
+        12*k*k+49*k+76 := by
+      simp [BB6.Agent31SecondSource.firstCost,k]
+    rw [hcost]
+    simpa [k] using Nat.le_trans hsqk hrest
   have hcost :
       BB6.Agent31SecondSource.firstCost t11 2 ≤
         q5FourthCost t11 := by
@@ -257,7 +267,7 @@ theorem horizonEleven_ge_10pow24000 : 10^24000 ≤ horizonEleven := by
   have hmulbig := Nat.mul_le_mul hbig hbig
   have hpow : 10^24000 = (10^12000)*(10^12000) := by
     have heq : (24000:Nat) = 12000+12000 := by omega
-    rw [heq,pow_add]
+    rw [heq,Nat.pow_add]
   rw [hpow]
   exact Nat.le_trans hmulbig
     (Nat.le_trans hsq (Nat.le_trans hfirst (Nat.le_trans hcost hsum)))
@@ -273,6 +283,7 @@ theorem horizonEleven_ge_10pow24000 : 10^24000 ≤ horizonEleven := by
 #print axioms root_source_eleven
 #print axioms parsed_D3_no_halt_through_eleven
 #print axioms horizonEleven_ge_10pow1458
+#print axioms horizonEleven_ge_10pow24000
 #print axioms t11_ge_10pow12000
 #print axioms horizonEleven_ge_10pow24000
 
