@@ -205,10 +205,11 @@ theorem frontier6421_to_bGeneral (j n : Nat) (X : List Sym) :
     Reach base (frontier 1 0 7 0 .s6421 (U 3 (j+1) ++ AB (n+1) ++ X))
       (boundary 4 true (S 3::S 3::S 3::X)
         (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 4 ++ S 5::S 2::S 1::S 5::[]))) := by
-  exact Reach.trans
-    (frontier6421_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
-    (Raw14042BGeneral.exitFront j n X
-      (U 1 8 ++ [S 5] ++ U 1 4 ++ [S 5, S 2, S 1, S 5]))
+  simpa only [List.append_assoc] using
+    (Reach.trans
+      (frontier6421_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
+      (Raw14042BGeneral.exitFront j n X
+        (U 1 8 ++ [S 5] ++ U 1 4 ++ [S 5, S 2, S 1, S 5])))
 
 theorem frontier6405_to_bGeneral (j n : Nat) (X : List Sym) :
     Reach base (frontier 1 0 7 0 .s6405 (U 3 (j+1) ++ AB (n+1) ++ X))
@@ -221,19 +222,21 @@ theorem frontier64464_to_bGeneral (j n : Nat) (X : List Sym) :
     Reach base (frontier 1 0 7 1 .s64 (U 3 (j+1) ++ AB (n+1) ++ X))
       (boundary 4 true (S 3::S 3::S 3::X)
         (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 6 ++ S 5::S 5::S 4::S 2::[]))) := by
-  exact Reach.trans
-    (frontier64464_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
-    (Raw14042BGeneral.exitFront j n X
-      (U 1 8 ++ [S 5] ++ U 1 6 ++ [S 5, S 5, S 4, S 2]))
+  simpa only [List.append_assoc] using
+    (Reach.trans
+      (frontier64464_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
+      (Raw14042BGeneral.exitFront j n X
+        (U 1 8 ++ [S 5] ++ U 1 6 ++ [S 5, S 5, S 4, S 2])))
 
 theorem frontier6446221_to_bGeneral (j n : Nat) (X : List Sym) :
     Reach base (frontier 1 0 7 1 .s6221 (U 3 (j+1) ++ AB (n+1) ++ X))
       (boundary 4 true (S 3::S 3::S 3::X)
         (S 1::(TA n ++ U 1 j ++ U 1 8 ++ S 5::U 1 6 ++ S 5::S 2::S 1::S 5::[]))) := by
-  exact Reach.trans
-    (frontier6446221_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
-    (Raw14042BGeneral.exitFront j n X
-      (U 1 8 ++ [S 5] ++ U 1 6 ++ [S 5, S 2, S 1, S 5]))
+  simpa only [List.append_assoc] using
+    (Reach.trans
+      (frontier6446221_to_frame (U 3 (j+1) ++ AB (n+1) ++ X))
+      (Raw14042BGeneral.exitFront j n X
+        (U 1 8 ++ [S 5] ++ U 1 6 ++ [S 5, S 2, S 1, S 5])))
 
 theorem frontier6421_to_counter :
     Reach base (frontier 1 0 7 0 .s6421 [])
