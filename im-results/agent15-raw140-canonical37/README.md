@@ -129,9 +129,16 @@ records why the root/subparent distinction is essential.
 
 ## Raw37 structural work
 
-Residual 37 has a source-accepted blank entry and common section theorem. This
-run is converting its long hard return into reusable symbolic pieces under
-`im-results/agent15-raw140-hard-prefix/`.
+Residual 37 has a source-accepted blank entry and common section theorem.
+The third-front reachability bridge is now source-accepted in
+[run 46277598820](https://github.com/FlareZ123/bb6/actions/runs/46277598820):
+`blank_to_third` reaches
+`Raw14037ReturnFront.section2 32477 82631` from the blank configuration.
+Factoring the final reachability composition and raising the local recursion
+budget to 500,000 allowed the Lean source closure and axiom audit to pass.
+This is a long-prefix reachability result, not a nonhalting proof or a BB(6)
+bound; the next mathematical task is to extend this frontier to a decisive
+cycle, invariant, or further return.
 
 A reproducible block simulator, `analyze_raw37.py`, checks:
 
