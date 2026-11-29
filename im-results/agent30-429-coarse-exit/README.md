@@ -4,6 +4,8 @@
 
 [BB429CoarseExit.lean](BB429CoarseExit.lean) proves the arithmetic over arbitrary words; [BB429CoarseExitSource.lean](BB429CoarseExitSource.lean) connects it to the exact BB429.next/run equations. Both passed local Lean 4.36.0-rc2 against exact relevant declarations of [BB429Rank](../agent5-429-rank/BB429Rank.lean), with printed axiom profiles for low_no_halt, low_no_full, return_from_separated all exactly [propext, Classical.choice, Quot.sound]. Full unchanged-file CI has not been run. No original raw-TM bridge is asserted here.
 
+**New complementary direct-return band:** [OddBurstPump](OddBurstPump.md) gives exact zero-section translation and arbitrary repetition throughout the 5X–10X scaled deviation interval (with a wider exact guard), plus the all-odd-F-burst source criterion and authentic root applications. This complements the 1.5X–2.5X two-section band and second-resonance evacuation, but the remaining authentic root ancestry is open.
+
 ## Mechanism
 
 Set U=6u+18, V=6u+3w. A two-step block from odd w, with neither output having first counter 0 or 11, is one of
