@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        description: Exact Raw30/0LB B1 child or Raw30/1LB/0RD subcylinder
+        description: Exact Raw30/0LB or Raw30/1LB B1 child
         options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD]
         default: OneRD
         required: true
@@ -115,6 +115,8 @@ jobs:
             cp "$d/Raw30OneLB"{QuadGrowth,Wide}.lean "$w/"
             cp im-results/agent32-raw59/AsymNGram.lean "$w/"
             cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
+          elif [[ '${{ inputs.branch }}' == OneLBOneRD ]]; then
+            cp "$d/run_oneLB_oneRD.sh" "$w/run_extended.sh"
           fi
       - uses: actions/upload-artifact@v4
         if: inputs.prepare_only
