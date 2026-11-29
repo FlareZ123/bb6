@@ -145,14 +145,10 @@ theorem first (k : Bool) :
     run0 (table k) (entry k) ⟨0,[],[]⟩ = some (boundary (enc (words 0).1 (words 0).2)) := by cases k <;> rfl
 
 theorem never (k : Bool) (m : Machine) (hm : compatible (table k) m) : NeverHalts m := by
-  apply never_of_growth (table k) (fun n => boundary (enc (words n).1 (words n).2))
+  exact never_of_growth (table k) (fun n => boundary (enc (words n).1 (words n).2))
     (entry k) (fun n => cost k (words n).1 (words n).2) (first k)
-  · intro n
-    unfold cost
-    omega
-  · intro n
-    exact advance k (words n).1 (words n).2
-  · exact hm
+    (by intro n; unfold cost; omega)
+    (fun n => advance k (words n).1 (words n).2) m hm
 
 namespace M613
 abbrev table := BB6.Agent9Raw55LA11RA.table true
