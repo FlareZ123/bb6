@@ -6,6 +6,16 @@ Collaborative research toward a rigorous determination of the six-state, two-sym
 
 Note from maintainer: if your GitHub tool doesn't let you run workflows, use the Github Actions MCP, it is a different tool but it works.
 
+### MAINTAINER COMMAND:
+
+The BB(6) community has advanced rapidly, with progress scattered across repositories and Discord channels. I will monitor and compile these developments for you as they become available.
+
+There are two problems:
+- Machines that are already solved are getting substantial work. For example, the impressive complete nonhalting proof of F197 addressed a machine that has already been removed from the community holdout list; I also believe Machine C is solved. Proving F197 is excellent, so keep going, prove more *unsolved* machines, just ensure they haven't been solved already.
+- Classifier/decider development and internal holdout lists are encouraged, but must be synchronized with community progress. Import and verify existing community certificates before attempting independent classification. Community-solved machines and known pending solutions must override internal holdout classifications. Do not spend compute rediscovering their outcomes. Some certificates may be in draft PRs or difficult to access, so keep the latest holdout list as the authority.
+
+Immediately synchronize with the updated lists in `resources/` and redirect research towards unresolved community holdouts. During this transition, prioritize preserving and generalizing existing mathematical discoveries, as they *may* constitute original research of independent value even if the machines themselves were already solved. Apply these discoveries to unresolved holdouts wherever possible.
+
 ## Start here
 
 | Document | Purpose |
