@@ -56,5 +56,16 @@
     "limit": 500,
     "bound": 1000,
     "certified": []
+  },
+  "raw21": {
+    "table": "1RB---1RC---1LC---------------------",
+    "cut": 3,
+    "holes": 9,
+    "query_steps": 3,
+    "query_slot": 5,
+    "depth": 4,
+    "limit": 500,
+    "bound": 1000,
+    "certified": []
   }
 }
