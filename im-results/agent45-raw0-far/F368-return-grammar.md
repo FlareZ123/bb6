@@ -162,3 +162,7 @@ This is a strict growth theorem for *safe* returns, not a proof that all returns
 ## Reproduction and status
 
 The companion `f368_grammar.py` (a7b55bbbce937910a2ed00bcd2aaf5cc12a21d18) implements the exact continuation recurrence, and compares outcomes, source tick counts, and physical outputs against the original seven macro rules. Equivalent JavaScript execution compared 70,311 call instances: D/E/P for all 19,531 token lists of length <=6, and M_k for k=0,1,2 on all 3,906 lists of length <=5. 61,691 returned, 8,620 halted, none was unresolved; all outputs, ticks, length and leading properties agreed. Maximum observed ticks 813. This differential test checks the new evaluation recurrence; the proof above is unbounded. Python local runtime was unavailable during this incarnation. No Lean acceptance is claimed for this theorem yet. No F368 Cover, parent Cover, or global roster decrement.
+
+## Source-closure acceptance
+
+The totality/growth/leading/anomaly theorem `F368.Grammar.certify` in `F368GrammarTotal.lean` and executable proof-producing suffix rules (`F368GrammarEval.lean`, `F368GrammarRules.lean`) compiled successfully in [CI 46293170926](https://github.com/FlareZ123/bb6/actions/runs/46293170926) and again in [CI 46293633752](https://github.com/FlareZ123/bb6/actions/runs/46293633752). The latter also checks the complete 328-phase prepared halting cylinder. See [F368-short-hazard.md](F368-short-hazard.md) and [F368-weighted-reset.md](F368-weighted-reset.md) for the new mathematical consequences. This is not a blank-root decision.
