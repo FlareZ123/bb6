@@ -146,6 +146,11 @@ jobs:
             --provenance-input im-results/agent1-raw56/emit_rc_rd.py \
             --provenance-input im-results/agent7-raw49/cut.cpp \
             --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
+            --provenance-input im-results/agent1-raw56/le/prove_motif_transplants.py \
+            --provenance-input im-results/agent1-raw56/le/motif_spec.json \
+            --provenance-input im-results/agent1-raw56/le/motif_replay.cjs \
+            --provenance-input im-results/agent32-raw59/motif_quotient.py \
+            --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
             --provenance-input im-results/agent32-raw59/emit_rungram.py \
             --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
             /tmp/raw56-le1lb/1LBgen/Raw56LE1LBFull.lean 2>&1 | tee /tmp/raw56-le1lb-compile.log
@@ -244,6 +249,7 @@ jobs:
             --require BB6.Agent11Raw56.LE22935.never \
             --require BB6.Agent11Raw56.LE22923.never \
             --require BB6.Agent11Raw56.LE22936.never \
+            --require BB6.Agent1Raw56.LEMotif.M22621.never \
             --require BB6.Agent11Raw56.LE22926.never \
             --require BB6.Agent4Raw56.LE23040.never \
             --require BB6.Agent4Raw56.LE24607.never23042 \
