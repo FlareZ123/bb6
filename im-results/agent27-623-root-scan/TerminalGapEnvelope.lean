@@ -50,18 +50,23 @@ theorem terminal_gap_bound (q ell a d : Nat)
           rcases hnear with h5 | h6 | h7 | h8 | h9
           · cases h5
             simp [gap]
+            omega
           · cases h6
             have hgt : q < q+1 := by omega
             simp [gap, Nat.not_le_of_gt hgt]
+            omega
           · cases h7
             have hgt : q < q+2 := by omega
             simp [gap, Nat.not_le_of_gt hgt]
+            omega
           · cases h8
             have hgt : q < q+3 := by omega
             simp [gap, Nat.not_le_of_gt hgt]
+            omega
           · cases h9
             have hgt : q < q+4 := by omega
             simp [gap, Nat.not_le_of_gt hgt]
+            omega
 
 /-- An even-first-counter state whose gap exceeds the logarithmic terminal
 strip cannot halt on the next high-level transition. -/
