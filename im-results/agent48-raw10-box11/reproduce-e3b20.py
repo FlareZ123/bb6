@@ -2,7 +2,7 @@
 """Reproduce E0=3 B1=20 in the Box12 common dependency directory.
 
 Copy this directory's compressed inputs, Box11Core.lean,
-Box11BranchCore.lean and scan.py into the recovered work directory.
+Box11BranchCore.lean, Box11Join.lean, upgrade-branch-joins.py and scan.py into the recovered work directory.
 Box6 artifact 15158192432 supplies the exact semantic dependencies and
 ngram generator; Box12 common artifact 15250836225 supplies PackedFinite.
 The archive hashes are in ../agent48-raw10-box12/recover-join.py.
@@ -59,8 +59,9 @@ from emit_width_general import emit
 for i,(t,params) in enumerate(json.loads(Path("e3b20-recipes.json").read_text())):
     name=f"E3B20X{i}"
     write(name+".lean",emit(t,params,name))
+run(sys.executable,"upgrade-branch-joins.py")
 run(sys.executable,"emit_branch.py","20")
 if not a.emit_only:
-    for name in ("Box11Core","Box11BranchCore",*(x for k in (1,2,3,4) for x in (f"OneRASparseBlock{k}",f"OneRASparse{k}"))):
+    for name in ("Box11Core","Box11BranchCore","Box11Join",*(x for k in (1,2,3,4) for x in (f"OneRASparseBlock{k}",f"OneRASparse{k}"))):
         run("lean","-j1","-o",name+".olean",name+".lean")
     run(sys.executable,"compile_branch.py","20")
