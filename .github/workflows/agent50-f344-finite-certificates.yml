@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source]
         default: phases
         required: true
       finite_phases_run_id:
@@ -77,6 +77,11 @@ on:
         description: Run containing the final finite pump-entry DAG
         type: string
         default: '46248138164'
+        required: false
+      compressed_pump_entry_run_id:
+        description: Run containing the source-checked compressed pump-entry certificate
+        type: string
+        default: ''
         required: false
 permissions:
   contents: read
@@ -1031,7 +1036,7 @@ jobs:
           # Original generated source is required as well as compiled objects.
           # The closure compiler independently checks all hashes and dependencies.
           find "$root/inputs" -type f -name '*.lean' \
-            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'AnchorMacro*.lean' -o -name 'AnchorGap*.lean' -o -name 'CompressedAnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' \) -exec cp {} "$d/" \;
+            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'AnchorMacro*.lean' -o -name 'AnchorGap*.lean' -o -name 'CompressedAnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'CroppedBridge0Endpoint.lean' -o -name 'HierCroppedBridge0W512*.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' \) -exec cp {} "$d/" \;
           test -s "$d/F344Suffix.lean"
           if [ "${{ inputs.target }}" = compressed_join ]; then
             test -s "$d/CompressedAnchorEndpoint.lean"
@@ -1177,5 +1182,171 @@ jobs:
             im-results/agent50-f344-block-transducer/PumpEntryGapPart*.lean
             im-results/agent50-f344-block-transducer/PumpEntryMacro*.lean
             im-results/agent50-f344-block-transducer/CompressedPumpEntry*.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  compressed_suffix_source:
+    if: inputs.target == 'compressed_suffix_source'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore exact finite phase sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-0
+          path: /tmp/a50-compressed-suffix/phase0
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore exact finite phase one sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-1
+          path: /tmp/a50-compressed-suffix/phase1
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore exact finite phase two sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-2
+          path: /tmp/a50-compressed-suffix/phase2
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore exact finite phase three sources
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-3
+          path: /tmp/a50-compressed-suffix/phase3
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore bridge zero replay metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge0-hierarchical-dag
+          path: /tmp/a50-compressed-suffix/bridge0
+          run-id: ${{ inputs.bridge0_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore source-accepted bridge one
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-bridge1
+          path: /tmp/a50-compressed-suffix/bridge1
+          run-id: ${{ inputs.bridge1_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore source-accepted bridge two
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-bridge-bridge2
+          path: /tmp/a50-compressed-suffix/bridge2
+          run-id: ${{ inputs.bridge2_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore source-checked compressed pump entry
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-compressed-pump-entry
+          path: /tmp/a50-compressed-suffix/compressed-entry
+          run-id: ${{ inputs.compressed_pump_entry_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore accepted translated pump source
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-hier-pump
+          path: /tmp/a50-compressed-suffix/pump
+          run-id: ${{ inputs.pump_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Assemble exact source inputs and reject cross-run drift
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-compressed-suffix
+          for p in 0 1 2 3; do
+            src="$(find "$root/phase$p" -type f -name "Phase${p}Calls.lean" -print -quit)"
+            test -s "$src"
+            cp "$src" "$d/Phase${p}Calls.lean"
+          done
+          prefixes="$(find "$root/phase0" -type f -name PhasePrefixes.lean -print -quit)"
+          test -s "$prefixes"
+          cp "$prefixes" "$d/PhasePrefixes.lean"
+          for p in 1 2 3; do
+            other="$(find "$root/phase$p" -type f -name PhasePrefixes.lean -print -quit)"
+            test -s "$other"
+            cmp "$d/PhasePrefixes.lean" "$other"
+          done
+          for p in 1 2; do
+            bridge="$root/bridge$p"
+            find "$bridge" -type f -name "Bridge${p}Endpoint.lean" -exec cp {} "$d/" \\;
+            find "$bridge" -type f -name "HierBridge${p}*.lean" -exec cp {} "$d/" \\;
+            test -s "$d/Bridge${p}Endpoint.lean"
+          done
+          cmp "$d/Phase1Calls.lean" "$(find "$root/bridge1" -type f -name Phase1Calls.lean -print -quit)"
+          cmp "$d/Phase2Calls.lean" "$(find "$root/bridge1" -type f -name Phase2Calls.lean -print -quit)"
+          cmp "$d/Phase2Calls.lean" "$(find "$root/bridge2" -type f -name Phase2Calls.lean -print -quit)"
+          cmp "$d/Phase3Calls.lean" "$(find "$root/bridge2" -type f -name Phase3Calls.lean -print -quit)"
+          cmp "$d/Phase3Calls.lean" "$(find "$root/compressed-entry" -type f -path '*/compiled/Phase3Calls.lean' -print -quit)"
+          cmp "$d/PhasePrefixes.lean" "$(find "$root/compressed-entry" -type f -path '*/compiled/PhasePrefixes.lean' -print -quit)"
+          # The compressed-entry artifact supplies its exact generated source
+          # modules; never overwrite the phase sources already pinned above.
+          find "$root/compressed-entry" -type f -name '*.lean' -exec cp -n {} "$d/" \\;
+          # The pump artifact supplies the generated HierPump source modules.
+          find "$root/pump" -type f -name '*.lean' -exec cp -n {} "$d/" \\;
+          for f in bridge0.json; do
+            find "$root/bridge0" -type f -name "$f" -exec cp {} "$root/" \\;
+            test -s "$root/$f"
+          done
+      - name: Build and source-check the 512-cell arbitrary-tail bridge and suffix
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-compressed-suffix
+          python3 "$d/gen_cropped_bridge0.py" "$root/bridge0.json" "$root/bridge0-crop.in" --base 1691 --width 512
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o "$root/replay"
+          "$root/replay" "$root/bridge0-crop.dag" "$root/bridge0-crop.in" 2> "$root/bridge0-crop.log"
+          python3 "$d/gen_hier.py" "$root/bridge0-crop.dag" "$d" --tag CroppedBridge0 --chunk 64 --group 8 --max-width 512
+          python3 "$d/gen_cropped_bridge0.py" "$root/bridge0.json" "$d/CroppedBridge0Endpoint.lean" --base 1691 --width 512 --dag "$root/bridge0-crop.dag" --prefixes "$d/PhasePrefixes.lean"
+          python3 "$d/gen_frontier_compressed_suffix.py" "$d" "$d/CroppedBridge0Endpoint.lean"
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 2 \
+            --manifest "$root/manifest.json" --label f344-frontier-suffix \
+            --precompiled-manifest "$root/compressed-entry/manifest.json" \
+            --precompiled-dir "$root/compressed-entry/compiled" \
+            "$d/F344Suffix.lean" 2>&1 | tee "$root/audit.log"
+          for theorem in frontier_to_phase0_preEvent bridge0_entry frontier_to_phase1_preEvent bridge1_entry frontier_to_phase2_preEvent bridge2_entry frontier_to_phase3_preEvent frontier_to_pump f344_never_from_frontier; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344Finite.$theorem"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-frontier-suffix
+          path: |
+            /tmp/a50-compressed-suffix/manifest.json
+            /tmp/a50-compressed-suffix/compiled/
+            /tmp/a50-compressed-suffix/audit.log
+            im-results/agent50-f344-block-transducer/Phase*Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/FrontierPhase*.lean
+            im-results/agent50-f344-block-transducer/Bridge0Local.lean
+            im-results/agent50-f344-block-transducer/CroppedBridge0Endpoint.lean
+            im-results/agent50-f344-block-transducer/Bridge1Endpoint.lean
+            im-results/agent50-f344-block-transducer/Bridge2Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierCroppedBridge0W512*.lean
+            im-results/agent50-f344-block-transducer/HierBridge1*.lean
+            im-results/agent50-f344-block-transducer/HierBridge2*.lean
+            im-results/agent50-f344-block-transducer/CompressedPumpEntry*.lean
+            im-results/agent50-f344-block-transducer/PumpEntryGapPart*.lean
+            im-results/agent50-f344-block-transducer/PumpEntryMacro*.lean
+            im-results/agent50-f344-block-transducer/SuffixGapSummary.lean
+            im-results/agent50-f344-block-transducer/HierSuffixGap*.lean
+            im-results/agent50-f344-block-transducer/HierPump*.lean
+            im-results/agent50-f344-block-transducer/PumpWitness.lean
+            im-results/agent50-f344-block-transducer/PumpTail.lean
+            im-results/agent50-f344-block-transducer/F344Suffix.lean
           retention-days: 60
           if-no-files-found: warn
