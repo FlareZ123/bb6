@@ -2640,8 +2640,8 @@ jobs:
         run: |
           set -euo pipefail
           file=im-results/agent42-raw40-crossing-splice/E0Eight-66.tsv
-          test -s /tmp/lean-source-closure/E0Eight-66.tsv
-          cp /tmp/lean-source-closure/E0Eight-66.tsv "$file"
+          test -s /tmp/lean-source-closure/compiled/E0Eight-66.tsv
+          cp /tmp/lean-source-closure/compiled/E0Eight-66.tsv "$file"
           test -s "$file"
           python3 - "$file" <<'PY'
           import pathlib, sys
@@ -2681,7 +2681,7 @@ jobs:
             /tmp/lean-source-closure/manifest.json
             /tmp/lean-source-closure/compile.log
             /tmp/lean-source-closure/axioms.log
-            /tmp/lean-source-closure/E0Eight-66.tsv
+            /tmp/lean-source-closure/compiled/E0Eight-66.tsv
             /tmp/f412-f1-tree.jsonl
             /tmp/f412-raw10-box18-24/
             ${{ inputs.root }}
