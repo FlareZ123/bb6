@@ -9,6 +9,12 @@ The only target is the q0-151 F0-open partial machine `1RB1LC_1RC0RD_0LA1RD_1RB0
 
 The open transition is **F0** (`p 5 false = none`), while **F1 is fixed** as `0RC` (`p 5 true = some (write 0, move right, state C)`). The source macro `e4` starts in state E (4) on a four-1 prefix: its first primitive transition E1 enters F, and its next transition consumes F1 before returning to the E macro boundary. Thus the accepted one-hole Cover closes F0 only. It cannot be widened to an F1-open or two-hole cylinder by simply deleting the F1 transition; that would require a new F1-parametric E4 macro and a corresponding invariant. This is a dependency boundary of the present proof, not a claim that no different proof can cover a wider cylinder.
 
+## Kernel-checked transition-use audit
+
+The standalone Lean file [Q0151TransitionUse.lean](Q0151TransitionUse.lean) transcribes the source transition table and all **29 finite base-trace branches** used by the seven `rightGadget` calls in `Q0151SourceMacro.lean` and the eight `Auto.knownRun` families in `Q0151Retreat.lean` (both Boolean branches included). It checks that every trace completes for its stated length and proves that **all 11 defined state/symbol transitions** occur in at least one trace; F0 is the only undefined pair. Lean 4.36.0-rc2 reports no axioms for the exact transition-list and trace-completeness checks, and only `propext` for the finite membership theorem.
+
+This is a proof-scope audit, not a new nonhalting theorem: it establishes that the existing finite macro traces cannot be reused unchanged after opening any second transition. A wider cylinder requires a changed macro library or invariant; it is not ruled out by this audit.
+
 ## Exact computational fixed-point structure
 
 Starting with the B-mode blank-root control and restoring **any** globally saved segment on a macro pop (not necessarily the actual stack top), the deterministic Python witness generator `q151_macro_certificate.py` and a separately written JavaScript interpreter both found:
