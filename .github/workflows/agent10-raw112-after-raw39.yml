@@ -1016,6 +1016,8 @@ jobs:
           name: canonical38-raw39-raw112-accepted-delta
           path: |
             /tmp/a10-raw112-after-raw39/evidence/
+            /tmp/a10-raw112-after-raw39/canonical37-source-inventory.json
+            /tmp/a10-raw112-after-raw39/canonical37-source-inventory.log
             /tmp/a10-raw112-after-raw39.log
             /tmp/a29-raw47-conditional-after-raw112.log
             /tmp/a29-raw47-after-raw112.log
