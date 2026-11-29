@@ -1053,6 +1053,7 @@ jobs:
       - name: Build authenticated sweep-extension export checkpoint
         id: checkpoint_canonical37
         if: ${{ always() && inputs.raw47_transport == 'sweep-extension' && steps.prepare_canonical37.outcome == 'success' }}
+        continue-on-error: true
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
@@ -1124,7 +1125,7 @@ jobs:
           cp "$work/canonical37-source-inventory.json" "$closure/canonical37-source-inventory.json"
           du -sh "$closure"
       - uses: actions/upload-artifact@v4
-        if: ${{ steps.export_canonical37.outcome == 'success' && inputs.raw47_full }}
+        if: ${{ always() && steps.export_canonical37.outcome == 'success' && inputs.raw47_full }}
         with:
           name: canonical37-kernel-closure
           path: /tmp/a10-raw112-after-raw39/canonical37-closure/
