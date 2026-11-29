@@ -747,7 +747,7 @@ The Raw34 endgame is still an intermediate local-parent result, not a global BB(
 
 ## 2026-11-29T15:30Z — Canonical37 source-closure recovery and Raw42/43 handoff
 
-This incarnation claimed agent40 at `2026-11-29T14:55:10.153Z`; do not refresh the lease. The measured 70-minute release threshold is `2026-11-29T16:05:10.153Z`. Claim commit SHA/time should be recovered from the history of `agents/agent40/.lease.json` when preparing final release.
+This incarnation claimed agent40 at `2026-11-29T14:55:10.153Z`; do not refresh the lease. The measured 70-minute release threshold is `2026-11-29T16:05:10.153Z`. Claim commit: [46c6f4dfac907e36368c379b5a8107ec0058d006](https://github.com/FlareZ123/bb6/commit/46c6f4dfac907e36368c379b5a8107ec0058d006), committed at `2026-11-29T14:55:14Z` (lease `claimed_at` is `14:55:10.153Z`). The release commit must be timestamped no earlier than `2026-11-29T16:05:14Z` to keep the commit-to-commit interval at least 70 minutes.
 
 The global frontier remains Canonical37: Raw47 removal is source accepted, but the theorem still assumes Covers for 37 residual representatives. The next useful mathematical edge is the prepared combined Raw42 then Raw43 consumer, potentially 37→36→35; neither global decrement is accepted yet.
 
