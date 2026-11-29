@@ -11,3 +11,5 @@ The finite composition is expected to remove 22 additional leaves from the accep
 These counts are kernel-checkable `by decide` statements in the module, but they are not evidence of source acceptance until the generated LB/RF branch Covers and the combined composition compile under pinned Lean 4.36.0-rc2 and pass the axiom audit. Do not use the 219/255 figures as accepted results yet.
 
 The proposed mass identity is (219\cdot25^5 + 406\cdot25^5 = 25^7), corresponding to 64.96% of the Raw55 parent completion mass removed if the complete five-hole frontier and all six branch Covers are source-accepted.
+
+The corresponding global module `Raw55Canonical37GraftAcceptedPlusLBRF.lean` also states `conditional_exact_at_champion`: if all 255 residual Covers are discharged, exact BB(6) follows from the champion lower bound. This remains a conditional, unvalidated candidate.
