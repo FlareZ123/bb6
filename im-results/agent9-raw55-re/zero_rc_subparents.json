@@ -195,5 +195,438 @@
     "late": {},
     "maxQuery": 162,
     "maxCycleEnd": 910
+  },
+  "Z0RE": {
+    "move": "0RC",
+    "c1": "0RE",
+    "parent": "1RB---_1RC---_0RD0RE_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "f996f5704c81dd457125e5226bd0666d48048c002dc1246d3ee71891dcbd687e",
+    "treeSha": "934bb084564f8bb0475149a27dc2f79aa4187ec3f17a08b0e17deaa1865f4636",
+    "counts": {
+      "split": 194,
+      "cycle": 3738,
+      "last": 655,
+      "open": 70
+    },
+    "root": [
+      8,
+      8
+    ],
+    "far": 69,
+    "seeds": [
+      "000",
+      "00100",
+      "00101",
+      "001122333",
+      "001211333",
+      "0012311453555",
+      "0012323453555",
+      "0012323454555",
+      "1012022",
+      "101232201"
+    ],
+    "ngrams": {},
+    "recipes": [],
+    "counters": {
+      "1": [
+        "1RB---1RC1LF0RD0RE1LD0RE0LF0RC1LA0LB",
+        "k183"
+      ]
+    },
+    "late": {},
+    "maxQuery": 104,
+    "maxCycleEnd": 502
+  },
+  "Z0RF": {
+    "move": "0RC",
+    "c1": "0RF",
+    "parent": "1RB---_1RC---_0RD0RF_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "4db6a8f5543fc862eba7f820b11d458dd4717a1cd4188689fbb180f52ad03fe3",
+    "treeSha": "98b35a1a6de82131eb7e5555536d49b7f89417d1b76cdd618cf399360c01c3c0",
+    "counts": {
+      "split": 1065,
+      "cycle": 20585,
+      "last": 3675,
+      "open": 236
+    },
+    "root": [
+      8,
+      10
+    ],
+    "far": 235,
+    "seeds": [
+      "000",
+      "00100",
+      "00101",
+      "001023201",
+      "00112344444",
+      "0012101",
+      "00121333444",
+      "0012311455555",
+      "101232201"
+    ],
+    "ngrams": {},
+    "recipes": [
+      [
+        95,
+        "1RB1LA1RC1LF0RD0RF1LD0RE---0RC1LA0LA",
+        40,
+        0,
+        "",
+        "0|111111|11011101",
+        [
+          1,
+          [
+            1,
+            0,
+            1,
+            "111111",
+            12
+          ],
+          58,
+          [
+            0,
+            7,
+            0,
+            "111111",
+            6
+          ],
+          11
+        ]
+      ]
+    ],
+    "counters": {},
+    "late": {},
+    "maxQuery": 165,
+    "maxCycleEnd": 944
+  },
+  "Z1LA": {
+    "move": "0RC",
+    "c1": "1LA",
+    "parent": "1RB---_1RC---_0RD1LA_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "e9f7110a71058ce7f248ab0c312527bcc9d8ff7456d50e04bfc02865841a20f0",
+    "treeSha": "a520c8d7a2c0e31c300c100de35d23534ce021041f3248c2efddf8a1d6072c34",
+    "counts": {
+      "split": 1090,
+      "cycle": 20075,
+      "last": 4819,
+      "open": 177
+    },
+    "root": [
+      9,
+      3
+    ],
+    "far": 174,
+    "seeds": [
+      "000",
+      "00101",
+      "001023201",
+      "0012101",
+      "0012134553455",
+      "00123010423",
+      "0012301145423",
+      "00123014101",
+      "0012311453555",
+      "10123224121"
+    ],
+    "ngrams": {
+      "60": [
+        "1RB0LA1RC0RF0RD1LA1LD0RE---0RC1LF0LA",
+        5,
+        2327
+      ],
+      "161": [
+        "1RB0LA1RC1RF0RD1LA1LD0RE---0RC1LC1RC",
+        5,
+        2261
+      ]
+    },
+    "recipes": [],
+    "counters": {
+      "120": [
+        "1RB---1RC1LF0RD1LA1LD0RE0LF0RC1LA0LB",
+        "k608"
+      ]
+    },
+    "late": {},
+    "maxQuery": 545,
+    "maxCycleEnd": 953
+  },
+  "Z1LC": {
+    "move": "0RC",
+    "c1": "1LC",
+    "parent": "1RB---_1RC---_0RD1LC_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "e492565322060e62fe3dc1d5751f2a16fa589509673ad6295303baccfa73f624",
+    "treeSha": "1f03c6b5f41564fec360ea3aedb219096b7c89bfc1ce032f9a1ac812ab0fbf05",
+    "counts": {
+      "split": 164,
+      "cycle": 3202,
+      "last": 548,
+      "open": 23
+    },
+    "root": [
+      10,
+      8
+    ],
+    "far": 22,
+    "seeds": [
+      "000",
+      "001122333",
+      "0012311453555",
+      "101232201"
+    ],
+    "ngrams": {},
+    "recipes": [],
+    "counters": {
+      "1": [
+        "1RB---1RC1LF0RD1LC1LD0RE0LF0RC1LA0LB",
+        "k958"
+      ]
+    },
+    "late": {},
+    "maxQuery": 72,
+    "maxCycleEnd": 128
+  },
+  "Z1RD": {
+    "move": "0RC",
+    "c1": "1RD",
+    "parent": "1RB---_1RC---_0RD1RD_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "ab38fd01c1e1c38515f9ae0999fb393c19487d76a0a7082b73d09aa01dc72bf4",
+    "treeSha": "1c5467b48ca5333c1026a5fd9c9946a3285be28a515c39b201924ebfe17864a9",
+    "counts": {
+      "split": 211,
+      "cycle": 4076,
+      "last": 772,
+      "open": 6
+    },
+    "root": [
+      25,
+      8
+    ],
+    "far": 5,
+    "seeds": [
+      "00101",
+      "00123033444",
+      "1012101",
+      "1012122",
+      "10123222421"
+    ],
+    "ngrams": {},
+    "recipes": [
+      [
+        2,
+        "1RB0LE1RC1RE0RD1RD1LD0RE1LF0RC1LA---",
+        33,
+        0,
+        "",
+        "11|011011|011011",
+        [
+          2,
+          [
+            1,
+            0,
+            1,
+            "000000",
+            6
+          ],
+          8,
+          [
+            0,
+            9,
+            0,
+            "111111",
+            6
+          ],
+          9,
+          [
+            1,
+            9,
+            1,
+            "100100",
+            6
+          ],
+          10,
+          [
+            0,
+            11,
+            0,
+            "011011",
+            6
+          ],
+          14
+        ]
+      ]
+    ],
+    "counters": {},
+    "late": {},
+    "maxQuery": 71,
+    "maxCycleEnd": 132
+  },
+  "Z1LB": {
+    "move": "0RC",
+    "c1": "1LB",
+    "parent": "1RB---_1RC---_0RD1LB_1LD0RE_---0RC_------",
+    "bound": 7014,
+    "openSha": "aa156b6b2369da8c9af89729bc808ddf9dc44aee5ec03899443b16784c67ddc6",
+    "treeSha": "7ae8c23aa877f0c38e60aeec512a1645c15787addea6fbe1ddb19834d3cd66ae",
+    "counts": {
+      "split": 1060,
+      "cycle": 20227,
+      "last": 3862,
+      "open": 292
+    },
+    "root": [
+      10,
+      3
+    ],
+    "far": 274,
+    "seeds": [
+      "000",
+      "00101",
+      "0010202",
+      "001023201",
+      "00121311421",
+      "001230123",
+      "0012301455555",
+      "001234156666666",
+      "10101",
+      "10123212411",
+      "10123212413",
+      "10123212414"
+    ],
+    "ngrams": {
+      "2": [
+        "1RB1LE1RC0LA0RD1LB1LD0RE0LF0RC0LA---",
+        3,
+        79
+      ],
+      "24": [
+        "1RB---1RC0LF0RD1LB1LD0RE0RF0RC1LC0LA",
+        5,
+        92
+      ]
+    },
+    "recipes": [
+      [
+        9,
+        "1RB---1RC0LE0RD1LB1LD0RE1LF0RC0LA0LF",
+        14,
+        0,
+        "",
+        "00101|1111|",
+        [
+          2,
+          [
+            1,
+            3,
+            1,
+            "0000",
+            92
+          ],
+          13,
+          [
+            0,
+            6,
+            0,
+            "1111",
+            4
+          ],
+          15
+        ]
+      ],
+      [
+        215,
+        "1RB0LB1RC1LF0RD1LB1LD0RE---0RC1LA0RA",
+        117,
+        1,
+        "01",
+        "00|111|111111",
+        [
+          13,
+          [
+            1,
+            3,
+            1,
+            "111",
+            39
+          ],
+          98,
+          [
+            0,
+            9,
+            0,
+            "111",
+            15
+          ],
+          28
+        ]
+      ]
+    ],
+    "counters": {
+      "81": [
+        "1RB1LF1RC1LA0RD1LB1LD0RE---0RC0LB0LA",
+        "k746"
+      ],
+      "153": [
+        "1RB0LB1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k818"
+      ],
+      "154": [
+        "1RB0RA1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k819"
+      ],
+      "155": [
+        "1RB0RB1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k820"
+      ],
+      "156": [
+        "1RB0RF1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k821"
+      ],
+      "158": [
+        "1RB1LB1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k823"
+      ],
+      "159": [
+        "1RB1LF1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k824"
+      ],
+      "160": [
+        "1RB1RA1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k825"
+      ],
+      "161": [
+        "1RB1RB1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k826"
+      ],
+      "162": [
+        "1RB1RC1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k827"
+      ],
+      "163": [
+        "1RB1RD1RC1LF0RD1LB1LD0RE---0RC0LA0LB",
+        "k828"
+      ],
+      "213": [
+        "1RB0LA1RC1LF0RD1LB1LD0RE---0RC1LA0LB",
+        "k878"
+      ],
+      "223": [
+        "1RB0RF1RC1LF0RD1LB1LD0RE---0RC1LA0LB",
+        "k888"
+      ],
+      "232": [
+        "1RB1RF1RC1LF0RD1LB1LD0RE---0RC1LA0LB",
+        "k897"
+      ]
+    },
+    "late": {},
+    "maxQuery": 226,
+    "maxCycleEnd": 952
   }
 }
