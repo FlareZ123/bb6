@@ -40,10 +40,10 @@ theorem toERBank (p : Nat) (X : List Sym) :
   have h4 := stepR M37 4 4 true (S 5) (S 1) 7
     (S 1 :: (U 3 (p+1) ++ X)) [S 1,S 1,S 5,S 5] (by rfl)
   have h := join (join (join (join h0 h1) h2) h3) h4
+  have hc : 1+7+1+1+7+3+3+3+3+3+3+1+1+7+(p+1)*3+1+19*(p+1)+7 = 22*p+74 := by omega
+  rw [hc] at h
   simpa only [U, List.replicate_succ, List.cons_append, List.append_assoc,
-    List.append_nil, List.nil_append, if_pos,
-    show (1+7+1+1+7+3+3+3+3+3+3+1+1+7) + 3*(p+1) + 1 + 19*(p+1) + 7 =
-      22*p+74 by omega] using h
+    List.append_nil, List.nil_append, if_pos] using h
 
 def bankWord (p : Nat) : List Bool := false :: List.replicate (p+1) true
 
@@ -56,7 +56,10 @@ theorem oddword_replicate_true (n : Nat) :
 
 theorem oddword_bankWord (p : Nat) :
     oddword (bankWord p) = S 1 :: U 3 (p+1) := by
-  simp only [bankWord, oddword, ite_false, oddword_replicate_true]
+  simp only [bankWord]
+  change (if false = true then S 3 else S 1) :: oddword (List.replicate (p+1) true) =
+    S 1 :: U 3 (p+1)
+  simp only [if_neg (by decide), oddword_replicate_true]
 
 theorem drainBank (p n : Nat) (X : List Sym) :
     Reach M37
