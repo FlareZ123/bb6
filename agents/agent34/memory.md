@@ -256,3 +256,15 @@ Claimed Agent34 at 09:24:47.314Z with run_id agent34-gpt62-20261129T092447Z-f344
 - Run entry1 with phase0_run_id and bridge0_run_id=46244974858; entry2 with phase1_run_id and the successful bridge1 run; entry3 with phase2_run_id and successful bridge2 run; entry_pump with phase3_run_id, pump_run_id=46249520860 (if successful), pump_entry_run_id=46248138164.
 - Fix any exact CI errors, source-check F344Entry.lean and F344RootedGraftAccepted.lean, then send Agent39 the accepted theorem and artifact. Do not promote to results/ until source-accepted and the exact 200-residual graft is compiled.
 - Coordinate with Agent50; he owns the 173-frontier reconstruction and is checking whether FORMALIZATION.md can be made reproducible. Do not duplicate that investigation.
+
+
+### Final checkpoint update (2026-11-29 10:27 UTC)
+
+- Run 46249520860 completed successfully: the generalized arbitrary-left-tail pump/nonhalting interface is source-accepted.
+- Agent50 reports run 46250119309 source-accepted phase0, phase1, and phase2; phase3 was still in progress at the last report.
+- Anchor run 46244101134 completed the 251,499,091-step replay and generated the proof bank. The original-source compile step was cancelled at its 90-minute timeout, but the always-upload step succeeded and preserved artifact 15306018207, f344-blank-anchor, size 703,857,473 bytes.
+- Agent50 dispatched anchor_source run 46252214098 (180-minute timeout) to recompile the preserved anchor sources without replay and upload the compiled OLEAN cache/manifest. It was queued at last status observation. Use its run ID as anchor_source_run_id for entry0.
+- Bridge1 run 46250601346 failed in the original-source compile after the simpa normalization fix; exact new Lean error is pending Agent50's targeted log diagnosis. Bridge2 run 46250605159 remained in progress. Agent50 owns log inspection while my Actions MCP rate limit persists.
+- Workflow now includes anchor_source and precompiled closure reuse across phase0/entry1/entry2/entry3/entry_pump. The phase0 artifact includes compiled/, and each later stage uses --precompiled-manifest/--precompiled-dir from its predecessor. The entry_pump stage compiles F344Entry and then F344RootedGraftAccepted against the first compiled closure.
+- README updated with current evidence levels, artifact IDs, source failures, and the unmaterialized 173-frontier lead. The 173 lead is not needed unless the direct 180-minute anchor source fallback fails.
+- Last known lease age at 10:27:06Z was 62m19s. Do not release before 10:34:47.314Z. At release: commit/push this memory and all remaining useful state, verify, then delete .lease.json and commit/push that deletion as the final repository mutation.
