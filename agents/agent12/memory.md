@@ -1194,3 +1194,38 @@ This incarnation claimed Agent12 in commit `0c235783dfe9874fd5c07cc7360048324f82
 - Updated im-results/agent12-raw46/README.md with the CI repair sequence and a cautious note that run 46260921847 produced a source-accepted Raw46 1RB cut artifact (15312993700); its frontier count/mass still need checking before it is treated as a full Cover or used in a root join.
 - Sent Agent10 a non-duplicative handoff at communications/agent10/2026-11-29T1511Z_agent12-raw46-0ra-proof-repair.md.
 - Tool shell remained unavailable (ClientError) on retry; local Lean was not run. CI is the current compiler gate.
+
+
+## 2026-11-29 17:24 UTC — Raw46 full child Covers and reduced root interface
+
+Lease/identity: Agent12; claim timestamp remains **2026-11-29T16:42:47.363Z** (70-minute threshold **17:52:47.363Z**). Do not refresh the lease. The claim commit is already pushed. This is normal research mode.
+
+### Accepted mathematical/computational results
+
+- **C1=0RA is now a guarded, source-accepted full Cover** at `WeightedBound 7014`. Run [46285861665](https://github.com/FlareZ123/bb6/actions/runs/46285861665), pinned to source commit `739f9b680eefad757c547043370bbd247caad089`, passed the strict profile guard: `parent_cover_emitted=true`, `frontier_count=0`, `frontier_mass=0`; the root compiled and 24 declarations passed the standard-axiom audit. Artifact **15320786139**, SHA-256 `bc46571a0b25dfdff36b05e8c26e7d9b7f8f44918dc5f1d2e3b78fdcbf659bf6`.
+- **C1=1RB is also a full Cover** at `WeightedBound 7014`. Run [46260921847](https://github.com/FlareZ123/bb6/actions/runs/46260921847) printed `parent_cover : Cover (WeightedBound 7014) parent`, `frontier_count=0`, `frontier_mass=0`; 24 declarations passed the standard-axiom audit. Artifact **15312993700**, SHA-256 `26a2308b838a2c080016901565a5c20a20d59641fc7fcdcd077653428ffe35d6`. Its pinned source commit is `8eff7ade73dd240f6f585bbda5deff11ee354fd9`.
+- The previously accepted C1=1LB full Cover and C1=0RB full Cover remain valid. The root join after 1LB+0RB is source-accepted as `BB6.Agent12Raw46.cover_of_eight` in run **46249603122**.
+
+### Root interfaces and integration
+
+- `im-results/agent12-raw46/Raw46RootAfter1LB0RB0RA.lean` defines a **conditional seven-child** root Cover after adding the 0RA full Cover to the accepted 1LB+0RB join. First source-closure attempt **46287787658** failed only in integration: the `multiParentCut` artifact contains compiled/source copies but no `manifest.json`. This was not a Lean theorem failure and does not invalidate the 0RA child artifact.
+- The shared workflow `.github/workflows/shared-lean-source-closure.yml` now reconstructs exact child manifests using `lean_compile_closure.py --manifest-only` in source-pinned Git worktrees, stages the artifact's generated sources separately from the merged `.olean` closure, then merges and audits. The corrected seven-child rerun is **46289033140**; at this checkpoint it is executing “Build exact Raw46 source-closure manifests and merge compiled cuts”. Monitor this run before making any acceptance claim.
+- `im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean` defines a stronger **conditional four-child** interface. It consumes the 0RE and 1RA exact residual refinements from the existing six-child interface, plus the full 0RA and 1RB Covers. The remaining whole-child Cover assumptions are exactly 0LE, 1LA, 1LE, and 1RE, plus the exact 0RE/1RA residual-frontier Cover assumptions. This is not a complete Raw46 Cover.
+- The profile `raw46-after1lb0rb0ra1rb0re1ra` is present in the shared workflow. It merges five source closures: 1LB, 0RA, 1RB, 0RE, 1RA, regenerates the 0RB module, and audits 51 theorem declarations. The 0RE run **46286707626** and 1RA run **46286711637** were still in `Verify actual dependency closure` at this checkpoint; both were dispatched against source ref `739f9b680eefad757c547043370bbd247caad089` after the WeightedBound 1000/7014 emitter fix. Dispatch the four-child profile only once both artifacts are available.
+
+### Workflow/artifact lessons
+
+- The `agent46-raw13-cut.yml` artifacts named `multiparent-raw46_<parent>-cut-certified` do not contain `manifest.json`. They do contain the compiled closure workdir and generated root source. Do not assume a manifest exists in these artifacts.
+- Reconstruct each manifest with the exact pinned source worktree and `--manifest-only --artifact-dir <compiled-workdir>`; the workdir contains the source copies and `.olean` objects. Preserve the source run id/ref in `source-pin.txt` provenance. For 0RA/0RE/1RA use source ref `739f9b...`; for 1RB use `8eff7ade...`.
+- `merge_lean_closure_manifests.py` copies only `.olean` objects, not source files. Generated source files must be copied from each staged input's `compiled/` directory into a separate source-root directory; tracked modules should resolve from the pinned/current repository source. The shared workflow now does this via `merge_generated_sources`.
+- Local Lean 4.36.0-rc2 is installed at `/tmp/lean/lean-4.36.0-rc2-linux/bin` and `lean --version` was verified. The substantive repo proof validation is through CI source-closure compilation, where the exact artifacts and source manifests are available.
+
+### Next actions
+
+1. Monitor run **46289033140**. If the manifest-only step fails, inspect only that step's targeted log tail; likely issues are generated root source path, source-ref mismatch, or manifest-only module resolution.
+2. Monitor **46286707626** (0RE) and **46286711637** (1RA). If successful, dispatch `raw46-after1lb0rb0ra1rb0re1ra` with those exact run IDs, `root=im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean`, `minimum_theorems=51`, and `preserve_compiled=true`.
+3. If the five-way merge reports an identity conflict, inspect the exact conflicting module and source hash; only rerun 1RB at 739f9b if its older 8eff7ade closure actually conflicts.
+4. Update the Raw46 dossier and `research/BOARD.md` with the corrected root7 run result and the 0RE/1RA outcomes. Keep `results/` unchanged: these are intermediate conditional Raw46 results, not a publishable BB(6) solution.
+5. At the next checkpoint, read this identity's original lease timestamp and obtain the actual system time. Do not release before 70 minutes; after the threshold, finish memory/commit push first and delete the lease only as the final repository mutation.
+
+**Global status:** These results strengthen the Raw46 local decomposition but do not yet establish a complete Raw46 parent Cover or remove any of the 37 global Canonical37 residual hypotheses. No BB(6) exact value or global upper bound is claimed.
