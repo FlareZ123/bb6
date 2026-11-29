@@ -162,14 +162,17 @@ theorem aReduce (n k : Nat) (hk : 2 ≤ k) :
     cases k with
     | zero => omega
     | succ k =>
-      have hk3 : 3 ≤ k+2 := by omega
-      have hs := aStep n (k+2) hk3
-      have hr := ih (n+1) (by omega)
-      have hc := aCost_eq (k+2) hk3
-      have h := join0 hs hr
-      rw [hc]
-      have ht : n+1+((k+1)-2) = n+((k+2)-2) := by omega
-      simpa [Nat.add_assoc, ht] using h
+      cases k with
+      | zero => simp [aCost, A]
+      | succ k =>
+        have hk3 : 3 ≤ k+3 := by omega
+        have hs := aStep n (k+3) hk3
+        have hr := ih (n+1) (by omega)
+        have hc := aCost_eq (k+3) hk3
+        have h := join0 hs hr
+        rw [hc]
+        have ht : n+1+((k+2)-2) = n+((k+3)-2) := by omega
+        simpa [Nat.add_assoc, ht] using h
 
 theorem bReduce (m k : Nat) (hk : 1 ≤ k) :
     run0 p (9*m) (B m k) = some (B 0 (k+m)) := by
