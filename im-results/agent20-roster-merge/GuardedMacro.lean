@@ -5,7 +5,7 @@ set_option maxHeartbeats 0
 
 namespace BB6.RosterGuarded
 open BB6.Coverage BB6.RosterMacro
-open BB6.RosterMerge (RelCfg get literal root runR fastRun fastRun_eq RHalt source_halt_iff Bounded)
+open BB6.RosterMerge (RelCfg literal root runR fastRun fastRun_eq RHalt source_halt_iff Bounded)
 
 /-- The admissible local words may depend on both states. -/
 abbrev Guard := Fin 6 → Fin 6 → List Bool → Bool
@@ -21,7 +21,7 @@ The remaining cells may be arbitrary, including at the tape frontier. -/
 def Compatible (r : Nat) (x : Win) (w : List Bool) : Prop :=
   ∀ i : Fin (2*r+1),
     let j : Int := (i.val:Int)+x.h-(r:Int)
-    0≤j ∧ j.toNat<x.cells.length → get w i.val=get x.cells j.toNat
+    0≤j ∧ j.toNat<x.cells.length → BB6.RosterMerge.get w i.val=BB6.RosterMerge.get x.cells j.toNat
 
 instance (r : Nat) (x : Win) (w : List Bool) : Decidable (Compatible r x w) := by
   unfold Compatible
@@ -32,7 +32,7 @@ theorem compatible_actual (r : Nat) (base : Int) (outside : Int → Bool) (x : W
   intro i
   dsimp only
   intro hi
-  unfold localWord windowOf get
+  unfold localWord windowOf BB6.RosterMerge.get
   simp only [List.getElem?_ofFn,i.isLt,dite_true,Option.getD_some]
   change (lift base outside x).tape (base+x.h-(r:Int)+(i.val:Int)) =
     x.cells[((i.val:Int)+x.h-(r:Int)).toNat]?.getD false
@@ -40,7 +40,7 @@ theorem compatible_actual (r : Nat) (base : Int) (outside : Int → Bool) (x : W
   dsimp only
   have e : base+x.h-(r:Int)+(i.val:Int)-base=(i.val:Int)+x.h-(r:Int) := by omega
   rw [e]
-  simp [hi,get]
+  simp [hi,BB6.RosterMerge.get]
 
 def Outcome (m t : SimpleMachine) (G : Guard) (r : Nat)
     (q p : Fin 6) (w : List Bool) (a b : Nat) : Prop :=
