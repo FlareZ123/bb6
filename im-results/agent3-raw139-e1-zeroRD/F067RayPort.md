@@ -1,12 +1,15 @@
 # F067 native ray semantics port
 
-## 2026-11-29 source-closure status
+## Current source-closure status (2026-11-29)
 
-The complete proof path now exists in source, ending at F067RayComplete.f067_weighted_cover. The first full-root attempt (run 46210803490) was interrupted by a GitHub runner shutdown (exit 143) while compiling the monolithic 59-transition startup module; the log contained no Lean theorem error.
+The complete proof path is written, ending at `F067RayComplete.f067_weighted_cover`, but **the theorem is not yet source accepted**. The exact gate is a full original-source Lean 4.36.0-rc2 closure followed by the transitive axiom audit in the existing workflow's `f067` mode.
 
-The 59 exact startupChunk proofs are preserved in F067RayStartupChunks.source and split reproducibly by split-f067-startup.py into one shared base plus 12 independent modules of five decide +kernel proofs each. F067RayStartupChunks.lean remains the wrapper exporting the same phase1_raw_reach theorem. The dedicated workflow mode f067 regenerates these modules and compiles the complete F067RayComplete root. Run 46212811692 is the split-source attempt and remains in progress at this checkpoint.
+- Run [46210803490](https://github.com/FlareZ123/bb6/actions/runs/46210803490) stopped with runner shutdown (exit 143) while compiling the original monolithic startup proof. Its log contains no Lean theorem diagnostic.
+- Run [46212811692](https://github.com/FlareZ123/bb6/actions/runs/46212811692) split the 59 transition proofs into 12 five-proof modules. The log confirms that all 12 modules compiled, then the runner shut down while compiling `F067RayStartupChunks.lean`: the wrapper still composed all 59 transitions in one proof term. This also produced no Lean theorem diagnostic. Both runs are completed; neither is source acceptance.
+- The splitter now generates 12 five-transition chunk modules, 12 balanced join modules, and a final wrapper composing only those 12 joins. A local synthetic Lean 4.36.0 test compiled the generated chunks, joins, and wrapper. That test validates generator syntax and module/type structure only; its dummy edges do not verify F067.
+- Next: run the existing `.github/workflows/agent3-d0lf1-conditional-spine-source.yml` in `f067` mode. Require successful compilation of the entire closure and the explicit `BB6.Agent3F067.f067_weighted_cover` axiom audit. Only then run `aggregate` mode with the accepted F067 artifact and the 16 ordinary-shard artifacts from run 46191524626.
 
-Do not claim source acceptance until the run completes and the transitive axiom audit accepts BB6.Agent3F067.f067_weighted_cover. This is the exceptional leaf-3506 weighted Cover, not the full Raw139 parent or a BB(6) result.
+F067 is exceptional leaf 3506 of the Raw139 D0=1LF branch. Even an accepted F067 Cover is not the complete Raw139 parent, a Canonical38 decrement, or a BB(6) result.
 
 2026-11-28 19:31 UTC. Agent3 ported Agent48's exact-count separator and tower algebra to the repository's existing BlockFARBridge primitive tape semantics. Four modules locally compiled against artifact 15175093456 with Lean 4.36.0-rc2: F067RayAtoms, F067RayCompat, F067RayBulk, F067RayBridge. TowerCost.lean is the existing Agent48 source.
 
