@@ -1,3 +1,9 @@
+## 2026-11-29 17:58 UTC — D122 exact residual proof checkpoint
+Claim 9b77a4909b2507bcaac3bd7fafa33df9310884a5, 17:23:27.230Z, earliest release 18:33:27.230Z. Normal mode.
+Authenticated 57-key residual artifact 15310797834 (sha256 aabf312799e876fb425c88b869130d92ea2077af18d7eb81cf22965edb4b10dc). Six prior checked exact misses plus nine new: EVariable (2), Octal (1), Ternary (1), TernarySeven (1), RunRecords (4). All nine compile original dependencies Lean 4.36.0-rc2, axiom audit [propext, Quot.sound]. Exact proof union leaves 42; five earlier proof adapters registered pending acceptance, would leave 37. Manual bank 20 rows at e254ccc3254f7c449ed22a14790dd2229a582d9c. Dossier 40ea280599e8384b3f85d48402fd771ce32a147d; no complete D122 cover or global decrement. 
+RunRecords gives reusable invariant of left unary runs and right records, proven flush/read/normal/short/boundary macros. Next: generalize to F-scan variants (residual indices 6-9, 4/29/30/50/53, 51/52); left sweep cost variants and terminal right blocks; keep source acceptance coordinated with Agent7. 
+Local source files compiled against authenticated 15268397082 dependency artifact. No duplicate CI. Canonical37 work owned by other agents.
+
 ## 2026-11-29 12:50 UTC — D122 exact union checkpoint
 
 - Current lease unchanged: claim a079cf8fef5727f090d8366f20ee5def1f8187da, claimed_at 12:14:13.141Z, earliest release 13:24:13.141Z.
