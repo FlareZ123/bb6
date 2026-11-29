@@ -21,11 +21,6 @@ CYCLES = {
     "1LD": ".closed (.cycle 10 7 false 2)",
     "0RC": ".closed (.proven BB6.Agent43Raw54ZeroLA.p BB6.Agent43Raw54ZeroLA.never)",
 }
-BASE_BOUNDS = {
-    "0LC": 1000,
-    "0LE": 1000,
-    "1RD": 1000,
-}
 PARENT = "1RB---_1RC---_0RD---_1LD0LE_---0LA_------"
 NS = "BB6.Agent43.Raw54ZeroLA."
 
@@ -37,7 +32,7 @@ def digest(obj):
 
 def merge(inputs, runs, out):
     out.mkdir(parents=True, exist_ok=False)
-    entries, revisions, base = {}, set(), None
+    variants, receipts, revisions, base = {}, {}, set(), None
     for move, run in sorted(runs.items(), key=lambda item: int(item[1]), reverse=True):
         paths = list((inputs / move).rglob("manifest.json"))
         assert len(paths) == 1, (move, paths)
@@ -56,10 +51,6 @@ def merge(inputs, runs, out):
             assert m["lean_binary"]["sha256"] == base["lean_binary"]["sha256"]
         revisions.update(m["source_revisions"])
         revisions.add(m["proof_source_revision"])
-        # Authenticate each complete accepted artifact independently. Prefer
-        # the newest source on a shared-module collision; incompatible old
-        # object identities are then rejected by compile_closure's checked
-        # dependency-closed cache and rebuilt from authenticated sources.
         own = {e["module"]: e for e in m["modules"]}
         assert len(own) == len(m["modules"])
         for name, e in own.items():
@@ -68,8 +59,6 @@ def merge(inputs, runs, out):
             assert digest(deps) == e["import_closure_sha256"], name
             identity = {k: e[k] for k in ("module", "source_sha256", "project_imports", "olean_sha256", "import_closure_sha256")}
             assert digest(identity) == e["module_identity_sha256"], name
-        for e in m["modules"]:
-            name = e["module"]
             rel = Path(name.replace(".", "/") + ".lean")
             obj = Path(e["olean_path"])
             assert not obj.is_absolute() and ".." not in obj.parts
@@ -77,16 +66,70 @@ def merge(inputs, runs, out):
             assert lc.sha256_file(src) == e["source_sha256"], name
             assert lc.sha256_file(olean) == e["olean_sha256"], name
             assert lc.parse_imports(src) == e["project_imports"], name
-            if name in entries:
-                if entries[name]["module_identity_sha256"] != e["module_identity_sha256"]:
-                    print("Shared module drift, prefer newer accepted artifact:", name, move, flush=True)
-                continue
-            entries[name] = e
-            for a, b in [(src, out / rel), (olean, out / obj)]:
-                b.parent.mkdir(parents=True, exist_ok=True)
-                os.link(a, b)
-        print(move, "authenticated modules:", len(entries), flush=True)
-    m = dict(base, modules=list(entries.values()), module_count=len(entries),
+            variants.setdefault(name, []).append((move, e, src, olean))
+        receipts[move] = own
+        print(move, "authenticated modules:", len(own), flush=True)
+
+    # Choose a coherent anchor, rather than the newest variant independently
+    # at each collision. A cache hit requires the full selected import closure.
+    # The common compiler verifies every reused identity and rebuilds misses.
+    roots = [module(m) for m in sorted(runs)]
+    def choose(anchor):
+        selected = {n: next(v for v in variants[n] if v[0] == anchor)
+                    for n in receipts[anchor]}
+        reusable, visiting = set(selected), set()
+        def resolve(n):
+            if n in selected:
+                return
+            assert n not in visiting, n
+            visiting.add(n)
+            opts = variants[n]
+            for v in opts:
+                e = v[1]
+                for d in e["project_imports"]:
+                    resolve(d)
+                deps = [{"module": d, "identity": selected[d][1]["module_identity_sha256"]}
+                        for d in sorted(e["project_imports"])]
+                if all(d in reusable for d in e["project_imports"]) and digest(deps) == e["import_closure_sha256"]:
+                    selected[n] = v
+                    reusable.add(n)
+                    break
+            else:
+                selected[n] = opts[0]
+            visiting.remove(n)
+        for n in roots:
+            resolve(n)
+        relevant = set()
+        def visit(n):
+            if n in relevant:
+                return
+            relevant.add(n)
+            for d in selected[n][1]["project_imports"]:
+                visit(d)
+        for n in roots:
+            visit(n)
+        return {n: selected[n] for n in relevant}, reusable & relevant
+
+    best = None
+    for anchor in receipts:
+        chosen, reusable = choose(anchor)
+        score = (len(reusable), -len(chosen))
+        print("Anchor", anchor, "reuse", len(reusable), "rebuild", len(chosen)-len(reusable), flush=True)
+        if best is None or score > best[0]:
+            best = score, anchor, chosen, reusable
+    _, anchor, chosen, reusable = best
+    print("Selected anchor", anchor, "reuse", len(reusable), "rebuild", len(chosen)-len(reusable), flush=True)
+    entries = []
+    for name, (_, e, src, olean) in sorted(chosen.items()):
+        target = out / (name.replace(".", "/") + ".lean")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        os.link(src, target)
+        if name in reusable:
+            target = out / e["olean_path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            os.link(olean, target)
+            entries.append(e)
+    m = dict(base, modules=entries, module_count=len(entries),
              source_revisions=sorted(revisions), label="Raw54 zero-LA child union",
              roots=[], claim={"theorem": None, "parent_table": None, "weighted_bound": None})
     (out / "manifest.json").write_text(json.dumps(m, indent=2, sort_keys=True) + "\n")
@@ -101,9 +144,6 @@ def generate(runs, out):
     for m in MOVES:
         if m in CYCLES:
             rows.append(CYCLES[m])
-        elif m in BASE_BOUNDS:
-            name = NS + module(m)
-            rows.append(f".bounded {name}.table {BASE_BOUNDS[m]} {name}.bound")
         elif m in runs:
             name = NS + module(m)
             rows.append(f".bounded {name}.table 100000 {name}.bound")
@@ -121,6 +161,18 @@ def generate(runs, out):
     tail = re.sub(r"(theorem residual_count : .*? = )16", lambda m: m[1]+str(count), tail)
     tail = tail.replace("156250000", str(count*25**5))
     tail = re.sub(r"def remainingMoves : List Move := \[.*?\]", "def remainingMoves : List Move := [" + addresses + "]", tail)
+    if not remaining:
+        end = "end BB6.Agent43.Raw54ZeroLA.Joined"
+        assert end in tail
+        tail = tail.replace(end, """theorem closed : closedCut 6 tree = true := by decide
+theorem bound (m : Machine) (hm : compatible table m) : WeightedBound 100000 m :=
+  BB6.Agent43.Raw54ZeroLA.complete 100000 table tree (by decide)
+    (BB6.Agent43.Raw54ZeroLA.codes_nohalt _) checked closed m hm
+theorem cover : Cover (WeightedBound 100000) table := Cover.leaf table bound
+
+#print axioms bound
+#print axioms cover
+""" + end)
     root = out / "Raw54ZeroLAJoined.lean"
     root.write_text("\n".join(imports) + "\n" + body + "def tree : Cut := .split 11 (4,false) (byCutMove [\n" + ",\n".join(rows) + "])\n" + tail)
     print("Remaining:", remaining, flush=True)
@@ -143,7 +195,7 @@ def main():
     lc.compile_closure(roots=[root], workdir=work, jobs=2, lean="lean",
         extra_source_roots=[merged], manifest_path=work/"manifest.json",
         label="Raw54 zero-LA exact joined residual reduction",
-        theorem=NS+"Joined.conditional_bound", parent_table=PARENT,
+        theorem=NS+("Joined.cover" if set(runs) == set(MOVES)-set(CYCLES) else "Joined.conditional_bound"), parent_table=PARENT,
         weighted_bound=100000, artifact_name="raw54-zero-la-joined",
         provenance_inputs=[HERE/"compose_zeroLA.py", HERE/"Raw54ZeroLAFirstJoin.lean"],
         precompiled_manifest_path=merged/"manifest.json", precompiled_dir=merged)
