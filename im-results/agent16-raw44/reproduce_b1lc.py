@@ -89,7 +89,8 @@ end Leaf{i}
 
 def main():
     global NS, PREFIX, OPEN
-    ap=argparse.ArgumentParser();ap.add_argument('output',type=Path);ap.add_argument('--b1',default='1LC');ap.add_argument('--c1');ap.add_argument('--witnesses',type=Path);ap.add_argument('--tree',type=Path);ap.add_argument('--threshold',type=int,default=145);ap.add_argument('--module-nodes',type=int,default=3000);ap.add_argument('--pump-emitter',type=Path,default=HERE.parent/'agent19-raw40-cut'/'emit_autopump.py');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('output',type=Path);ap.add_argument('--b1',default='1LC');ap.add_argument('--c1');ap.add_argument('--witnesses',type=Path);ap.add_argument('--tree',type=Path);ap.add_argument('--threshold',type=int,default=145);ap.add_argument('--module-nodes',type=int,default=3000);ap.add_argument('--pump-emitter',type=Path,default=HERE.parent/'agent19-raw40-cut'/'emit_autopump.py');ap.add_argument('--ngram-group-size',type=int,default=32);ap.add_argument('--ngram-max-bytes',type=int,default=0);a=ap.parse_args()
+    if a.ngram_group_size < 1 or a.ngram_max_bytes < 0: ap.error('invalid ngram module limits')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
     options={'b1':a.b1}
     if a.c1: options['c1']=a.c1
@@ -178,8 +179,17 @@ theorem support : TNFSupport parent initialCut := by
             f='cut'+label
             body.append(f'def {f}_kids : Move → Cut := byCutMove [{",".join(xs)}]\ndef {f} : Cut := .split {n} {s} {f}_kids\ntheorem {f}_each (mv : Move) : (if mv.next.val ≤ {c} then Agent46CanonicalCut.check {B} (refine {p_expr} {s} (some mv)) (nextCut {c} mv) ({f}_kids mv) else true) = true := by\n'+cases+''.join(f'  · {"rfl" if xs[i]==".unresolved" else "exact "+xs[i]+"_checked"}\n' for i in ORDER)+f'theorem {f}_checked : Agent46CanonicalCut.check {B} {p_expr} {c} {f} = true :=\n  split_checked {B} {p_expr} {c} {n} {s} {f}_kids (by decide +kernel) {f}_each\ntheorem {f}_each_closed (mv : Move) : (if mv.next.val ≤ {c} then closedCut (nextCut {c} mv) ({f}_kids mv) else true) = true := by\n'+cases+''.join(f'  · {"rfl" if xs[i]==".unresolved" else "exact "+xs[i]+"_closed"}\n' for i in ORDER)+f'theorem {f}_closed : closedCut {c} {f} = true := by\n  change allMoves (fun mv => if mv.next.val ≤ {c} then closedCut (nextCut {c} mv) ({f}_kids mv) else true) = true\n  exact allMoves_of _ {f}_each_closed\n')
         part(t,p,c,p_expr,label,True)
-        for j in range(0,len(ng),32):
-            mod=name+'NG'+str(j//32);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+''.join(ng[j:j+32]),False);imports.add(mod)
+        # Keep each proof declaration intact; limit per-process n-gram work.
+        groups=[];group=[];nbytes=0
+        for cert in ng:
+            size=len(cert.encode())
+            if group and (len(group)>=a.ngram_group_size or
+                          (a.ngram_max_bytes and nbytes+size>a.ngram_max_bytes)):
+                groups.append(group);group=[];nbytes=0
+            group.append(cert);nbytes+=size
+        if group: groups.append(group)
+        for j,group in enumerate(groups):
+            mod=name+'NG'+str(j);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+''.join(group),False);imports.add(mod)
         write(name,imports,'\n'.join(body));modules.append(name);return name
     top=emit_module(data['tree'],p0,cut0,'parent','Root',data['tree'][0]=='b')
     write(PREFIX+'Assembled',[top],f'''theorem frontier (m : Machine) (hm : TNFQuotientCompatible parent m) :
@@ -201,6 +211,7 @@ theorem complete (m : Machine) (hm : compatible parent m) : WeightedBound bound 
     exact False.elim (List.not_mem_nil hx)
 
 theorem cover : Cover (WeightedBound bound) parent := Cover.leaf parent complete
+#check cover
 #print axioms cover
 ''')
     print(json.dumps({'stats':data['stats'],'mass':data['mass'],'bound':B,'modules':len(list(out.glob('*.lean'))),'part_modules':len(modules)}))
