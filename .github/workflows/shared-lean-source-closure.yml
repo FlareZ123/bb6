@@ -1021,8 +1021,9 @@ jobs:
           if [[ "$PREPARATION_PROFILE" == "raw44-b10lb-parent" ]]; then
             overrides+=(--source-root im-results/agent16-raw44/generated-b10ra-parent)
             overrides+=(--source-root im-results/agent16-raw44/generated-b10lb-parent)
-            overrides+=(--precompiled-manifest /tmp/raw44-b10ra-precompiled/manifest.json)
-            overrides+=(--precompiled-dir /tmp/raw44-b10ra-precompiled/compiled)
+            overrides+=(--source-root /tmp/raw44-b10ra-precompiled/compiled)
+            precompiled+=(--precompiled-manifest /tmp/raw44-b10ra-precompiled/manifest.json --precompiled-dir /tmp/raw44-b10ra-precompiled/compiled)
+            provenance+=(--provenance-input /tmp/raw44-b10ra-precompiled/manifest.json)
             provenance+=(--provenance-input im-results/agent16-raw44/prepare_b10ra_sparse.py)
             provenance+=(--provenance-input im-results/agent16-raw44/canonical_search.cjs)
             provenance+=(--provenance-input im-results/agent16-raw44/reproduce_b1lc.py)
