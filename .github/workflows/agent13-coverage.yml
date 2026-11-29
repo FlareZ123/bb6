@@ -7378,6 +7378,13 @@ jobs:
           run-id: '46239697290'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46239697290
+      - name: Download D18V14 generated source (locally kernel-checked)
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-generated-UNACCEPTED
+          run-id: '46254406190'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46254406190
       - name: Reconstruct hash-pinned Agent13 coverage sources
         run: python im-results/agent13-coverage/unpack.py
       - name: Reconstruct hash-pinned D17V12 macro sources
@@ -7386,7 +7393,7 @@ jobs:
           python im-results/agent13-raw10-box33/unpack_i_relay.py
           python im-results/agent13-raw10-box33/unpack_i_invariant.py
           python im-results/agent13-raw10-box33/unpack_d_macro.py
-      - name: Compose and kernel-check the eleven-child partial parent
+      - name: Compose and kernel-check the twelve-child partial parent
         run: |
           set -euo pipefail
           python im-results/agent13-raw10-box33/compile_accepted_partial.py \
