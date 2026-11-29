@@ -1,6 +1,6 @@
 # Raw139 D1=0RD / D0=19: second-level discovery frontier
 
-This is discovery evidence, not an accepted parent Cover. The full D0=19 census (cut 250) had 23,277 unresolved leaf candidates. Its next queried slot is E0 (index 8 in the 12-entry table), unlike D0=10's C1. Partition by the 13 admissible E0 values. Run the existing two-stage strong classifier unchanged, using the pinned core artifact 15260471999 from run 46137436779, with only the child-slot assignment in cert_census.cpp changed from p[5]=child to p[v==2?1:v>=16?8:5]=child; rebuild cert_census and run pipeline/discover.py 19 CHILD OUTPUT for each row below.
+The D0=19 frontier has eleven candidate-complete E0 branches and four outstanding trajectories. H1142 is now reduced by a locally kernel-checked exact C0 return map to avoidance of two explicit word patterns along a single blank-rooted section orbit. No full D19 parent Cover is accepted. The full D0=19 census (cut 250) had 23,277 unresolved leaf candidates. Its next queried slot is E0 (index 8 in the 12-entry table), unlike D0=10's C1. Partition by the 13 admissible E0 values. Run the existing two-stage strong classifier unchanged, using the pinned core artifact 15260471999 from run 46137436779, with only the child-slot assignment in cert_census.cpp changed from p[5]=child to p[v==2?1:v>=16?8:5]=child; rebuild cert_census and run pipeline/discover.py 19 CHILD OUTPUT for each row below.
 
 | E0 | Candidates | block | ngram | first hole | cycle | open |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -20,4 +20,17 @@ This is discovery evidence, not an accepted parent Cover. The full D0=19 census 
 
 Eleven subbranches are candidate-complete. Only E0=2 and E0=6 have unclassified leaves. Replaying the 13 exact tables (holdouts.tsv) for up to 1,000,000 steps using the existing strong.cpp replay routine gives five first-hole arrivals, four translated-cycle witnesses, and four unresolved leaves. The replay routine checks an actual finite trajectory, full translated tail equality and head-window containment rather than accepting a hash collision. To reproduce, compile a wrapper which renames strong.cpp's main and invokes replay(p,1000000) with each table; field t is arrival or cycle entry, s is slot, period, dir and b specify the one-sided translated cycle. The four remaining tables H4043, H1142, H1147, H1155 also survived a separate 100-million-step primitive replay. These are untrusted search outputs until consumed by kernel-checked certificates.
 
-Next: certify translated cycles and last-hole arrivals with the existing D1DirectTraceCycle machinery, use a parametric macro proof for the four unresolved tables, and construct child DAGs only with exact coverage and verified witnesses. No global Canonical37 decrement is claimed.
+## H1142: exact first-query gate and section dynamics
+
+The partial table `[7,21,11,16,14,8,19,13,6,1,11,24]` is exactly `1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RC---`, a singleton group in the current 29 November 515/1094 community roster. Its only unspecified action is F1. The other three discovery-open D19 tables are absent by exact literal match in the expanded roster; this is not itself a decision.
+
+[H1142Section.lean](H1142Section.lean) gives an exact, total, positive-cost C0-to-C0-or-F1 section map for every finite pair of binary stacks with implicit zero padding. It works on the original accepted `Z0`, `run0`, and `FAR.fromCodes` objects, including empty-stack boundaries. Write L for the tape strictly left of the head, nearest first, and R for the tape strictly right of the head, nearest first. Let `afterOnes(R)` delete its leading ones and first zero. Then the next section exits at F1 **iff**
+
+* L begins with zero (including the implicit blank) and R begins with 11; or
+* L begins with one and afterOnes(R) begins with 111.
+
+Otherwise it returns to C0 in finitely many positive primitive transitions. The exact return map compresses C1 and D1 sweeps, A0/B1/E1 rightward triples, and E0/B1 leftward pairs. The latter pair prepends 01 to the right stack, which proves that a later E1 in the same sweep cannot reach the fatal gate. Blank enters the seed C0 with left stack (including head) [0,1,1], right empty, after exactly two transitions. Therefore all-time avoidance of the two patterns on this single section orbit implies NeverHalts for **all** compatible completions, without any additional hypotheses about finite replay or tape length.
+
+Locally compiled Lean 4.36.0-rc2 with the accepted core artifact 15260471999 (run 46137436779). Source commit [66a5f157](https://github.com/FlareZ123/bb6/commit/66a5f1571e775909e699f2ae34f03e5963f25411), SHA256 `2d8ee060680452d7339a36a9ccf9fd0ec332a8b5c39c6a3231bd86f4e0969f34`. Axiom audit: `fatalGate_exact` [propext]; `section_cert`, `return_iff_safe`, `never_of_safe_gates` [propext, Quot.sound]. No fresh complete source rebuild or nonhalting decision is asserted.
+
+Next: derive an inductive word-language or arithmetic invariant for the exact H1142 section map, rather than repeating primitive prefix scans. Consume existing external decisions for the other exact tables if available. Certify translated cycles and last-hole arrivals with the existing D1DirectTraceCycle machinery, then construct child DAGs with exact coverage. No global Canonical37 decrement is claimed.
