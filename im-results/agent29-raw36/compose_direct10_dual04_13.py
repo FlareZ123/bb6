@@ -164,14 +164,26 @@ def main():
         compiler_sha = base.file_sha(compiler)
         assert compiler_sha == "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
         with zipfile.ZipFile(dep_zip) as z:
-            dm = json.loads(z.read("manifest.json"))
+            # The upload includes both /tmp/a28-raw36-counter2/ and a log
+            # under /tmp, so GitHub stores the proof closure beneath the
+            # common-root directory rather than at ZIP root.
+            # Accept root or a single prefixed manifest and authenticate
+            # every module against the same archive prefix.
+            manifest_paths = [name for name in z.namelist()
+                              if name.rsplit("/", 1)[-1] == "manifest.json"]
+            assert len(manifest_paths) == 1, manifest_paths
+            manifest_path = manifest_paths[0]
+            assert not manifest_path.startswith("/") and ".." not in Path(manifest_path).parts
+            archive_prefix = manifest_path[:-len("manifest.json")]
+            dm = json.loads(z.read(manifest_path))
             assert dm["schema_version"] == 1 and dm["lean_version"] == version
             assert dm["lean_binary"]["sha256"] == compiler_sha
             assert "SweepPumping" in {e["module"] for e in dm["modules"]}
             for entry in dm["modules"]:
                 rel = Path(*entry["module"].split("."))
                 for ext,field in ((".lean","source_sha256"),(".olean","olean_sha256")):
-                    data = z.read(str(rel.with_suffix(ext)))
+                    member = archive_prefix + rel.with_suffix(ext).as_posix()
+                    data = z.read(member)
                     assert base.sha(data) == entry[field], (entry["module"],ext)
                     dest = work / rel.with_suffix(ext)
                     dest.parent.mkdir(parents=True,exist_ok=True)
