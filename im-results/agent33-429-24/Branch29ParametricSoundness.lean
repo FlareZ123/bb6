@@ -242,3 +242,97 @@ theorem familyCert_spec (fuel : Nat) (f : Affine)
         children g ≠ [] ∧
         ∀ c ∈ children g, familyCert fuel c = true) := by
   simpa [familyCert] using h
+
+
+/-- The F-family is the exact affine image of one raw F edge. -/
+theorem fChild_at (g : Affine) (q : Nat)
+    (hA : g.uA % 2 = 0) (hB : g.uB % 2 = 0) :
+    uAt (fChild g) q = uAt g q / 2 ∧
+    dAt (fChild g) q = dAt g q + 3*uAt g q + 3 := by
+  have hAdiv : g.uA = 2*(g.uA/2) := by
+    have h := Nat.mod_add_div g.uA 2
+    omega
+  have hBdiv : g.uB = 2*(g.uB/2) := by
+    have h := Nat.mod_add_div g.uB 2
+    omega
+  have hsum : g.uA*q+g.uB =
+      2*((g.uA/2)*q+g.uB/2) := by
+    rw [hAdiv, hBdiv]
+    omega
+  constructor
+  · unfold uAt fChild
+    omega
+  · unfold dAt uAt fChild
+    omega
+
+/-- The EF-family is the exact affine image of raw E followed by F. -/
+theorem efChild_at (g : Affine) (q : Nat)
+    (hDA : g.dA % 16 = 0) (hDB : g.dB % 8 = 0) :
+    uAt (efChild g) q = uAt g q + (dAt g q + 8)/8 ∧
+    dAt (efChild g) q = dAt g q / 4 + 4 := by
+  have hDA8 : g.dA % 8 = 0 := by omega
+  have hDB4 : g.dB % 4 = 0 := by omega
+  have hDAdiv8 : g.dA = 8*(g.dA/8) := by
+    have h := Nat.mod_add_div g.dA 8
+    omega
+  have hDBplusdiv8 : g.dB+8 = 8*((g.dB+8)/8) := by
+    have h := Nat.mod_add_div (g.dB+8) 8
+    omega
+  have hD8 : (dAt g q+8) % 8 = 0 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hDA8, hDB]
+  have hDdiv8 : dAt g q+8 = 8*((dAt g q+8)/8) := by
+    have h := Nat.mod_add_div (dAt g q+8) 8
+    omega
+  have hDAdiv4 : g.dA = 4*(g.dA/4) := by
+    have h := Nat.mod_add_div g.dA 4
+    omega
+  have hDBdiv4 : g.dB = 4*(g.dB/4) := by
+    have h := Nat.mod_add_div g.dB 4
+    omega
+  have hD4 : dAt g q % 4 = 0 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hDAdiv4, hDBdiv4]
+  have hDdiv4 : dAt g q = 4*(dAt g q/4) := by
+    have h := Nat.mod_add_div (dAt g q) 4
+    omega
+  constructor
+  · unfold uAt dAt efChild
+    omega
+  · unfold dAt efChild
+    omega
+
+/-- The SF-family is the exact affine image of raw S followed by F. -/
+theorem sfChild_at (g : Affine) (q : Nat)
+    (hDA : g.dA % 16 = 0) (hDB : g.dB % 8 = 4) :
+    uAt (sfChild g) q = uAt g q + (dAt g q + 20)/8 ∧
+    dAt (sfChild g) q = dAt g q / 4 - 1 := by
+  have hDA8 : g.dA % 8 = 0 := by omega
+  have hDB4 : g.dB % 4 = 0 := by omega
+  have hDAdiv8 : g.dA = 8*(g.dA/8) := by
+    have h := Nat.mod_add_div g.dA 8
+    omega
+  have hDBplusdiv8 : g.dB+20 = 8*((g.dB+20)/8) := by
+    have h := Nat.mod_add_div (g.dB+20) 8
+    omega
+  have hD8 : (dAt g q+20) % 8 = 0 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hDA8, hDB]
+  have hDdiv8 : dAt g q+20 = 8*((dAt g q+20)/8) := by
+    have h := Nat.mod_add_div (dAt g q+20) 8
+    omega
+  have hDAdiv4 : g.dA = 4*(g.dA/4) := by
+    have h := Nat.mod_add_div g.dA 4
+    omega
+  have hDBdiv4 : g.dB = 4*(g.dB/4) := by
+    have h := Nat.mod_add_div g.dB 4
+    omega
+  have hD4 : dAt g q % 4 = 0 := by
+    simp [dAt, Nat.add_mod, Nat.mul_mod, hDAdiv4, hDBdiv4]
+  have hDdiv4 : dAt g q = 4*(dAt g q/4) := by
+    have h := Nat.mod_add_div (dAt g q) 4
+    omega
+  have hDBge : 4 ≤ g.dB := by omega
+  have hDge : 4 ≤ dAt g q := by omega
+  constructor
+  · unfold uAt dAt sfChild
+    omega
+  · unfold dAt sfChild
+    omega
