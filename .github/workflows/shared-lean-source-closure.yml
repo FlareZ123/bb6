@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent"]
+        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -464,6 +464,16 @@ jobs:
               *) echo "Unapproved q0151-macro root: $PROOF_ROOT"; exit 1 ;;
             esac
             test -f im-results/agent5-weighted-tnf-queue/generate_q151_finite.py
+          elif [[ "$PREPARATION_PROFILE" == "d-four-root-total-replay" ]]; then
+            [[ "$PROOF_ROOT" == "im-results/agent36-cryptid-trace/DTotalReplayRoots.lean" ]]
+            test -f "$PROOF_ROOT"
+            test -f im-results/agent36-cryptid-trace/prepare-d-counted-roots.sh
+            test -f im-results/agent32-d-route-dag/route-proof.tar.xz.b64
+            test -f im-results/agent32-d-route-dag/route-block-lean.tar.xz.b64
+            test -f im-results/agent32-d-route-dag/counted-blocks.tar.xz.b64
+            test -f im-results/agent32-d-route-dag/counted-source.tar.xz.b64
+            test -f im-results/agent31-cryptid-boundary/Boundary.lean.xz.b64
+            test -f im-results/agent3-d-boundary-portfolio/DRootTransfer.lean
           elif [[ "$PREPARATION_PROFILE" == "raw40-round4" ]]; then
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40Round4Exact.lean"
             test -f im-results/agent19-raw40-cut/prepare_round4.py
@@ -1647,6 +1657,15 @@ jobs:
             provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112Last02.lean)
             provenance+=(--provenance-input im-results/agent18-raw36-d112-far/Raw36D112Last03.lean)
             provenance+=(--provenance-input im-results/agent7-raw36-b1le/stack_candidates.py)
+          elif [[ "$PREPARATION_PROFILE" == "d-four-root-total-replay" ]]; then
+            bash im-results/agent36-cryptid-trace/prepare-d-counted-roots.sh /tmp/d-four-root-total-replay
+            overrides+=(--source-root /tmp/d-four-root-total-replay)
+            provenance+=(--provenance-input im-results/agent36-cryptid-trace/prepare-d-counted-roots.sh)
+            provenance+=(--provenance-input im-results/agent32-d-route-dag/reproduce-counted.sh)
+            provenance+=(--provenance-input im-results/agent32-d-route-dag/CountedReplay.md)
+            provenance+=(--provenance-input im-results/agent3-d-boundary-portfolio/DRootTransfer.lean)
+            provenance+=(--provenance-input im-results/agent36-cryptid-trace/DAllBlankHalting.lean)
+            jobs=2
           elif [[ "$PREPARATION_PROFILE" == "raw46-onelb-full" ]]; then
             claims+=(--theorem BB6.Agent12Raw46OneLB.cover)
             claims+=(--parent-table "1RB---_1RC---_0RD1LB_1LD0LC_------_------")
