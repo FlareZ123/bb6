@@ -14,13 +14,14 @@ open BB6.Agent14Raw139NormalizedE0OneRFFinite
 open BB6.Agent14Raw139NormalizedE0TenAcceptedFinite
 open BB6.Agent14Raw139NormalizedE0ElevenCertifiedFinite
 open BB6.Agent14Raw139NormalizedCertified19Finite
+open BB6.Agent14Raw139NormalizedCertified18Native
 open BB6.Agent14Raw139NormalizedCertified19Native
 open BB6.Agent14Raw139NormalizedCertified20Finite
 
 /-- All twenty exact normalized parent cylinders have Covers at the common
     cutoff 187,672,026.  The first nineteen are transported by the previously
-    accepted native-bound theorem; the twentieth is the source-accepted
-    ZeroLF parent Cover at bound 19,007. -/
+    accepted native-bound theorem; the twentieth is supplied as a separate
+    ZeroLF parent Cover premise at bound 19,007. -/
 theorem native_twenty_to_B (B : Nat) (hb : 187672026 ≤ B)
     (hSix : ∀ q ∈ acceptedE0Six, Cover (WeightedBound 6766859) q)
     (hRF : Cover (WeightedBound 6024) e0OneRF)
@@ -53,7 +54,7 @@ theorem native_twenty_to_B (B : Nat) (hb : 187672026 ≤ B)
   · exact hZeroLFAtB
   · exact hNineteen q hq
 
-/-- Source-accepted 20/47 Raw139 conditional parent interface at the common
+/-- Conditional 20/47 Raw139 parent interface at the common
     champion-scale cutoff.  The remaining 43 sibling Covers, the rowRC/rowRE
     continuation implications, the terminal p7 Cover, and all 47 normalized
     residual Covers remain explicit premises; this is not a BB(6) upper bound. -/
