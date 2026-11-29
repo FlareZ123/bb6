@@ -1,3 +1,19 @@
+## 2026-11-29 08:39Z checkpoint — generic mod-three lemma formalized
+
+Commit fac7a2b550c776982f5d81db76b3b6ce17f7c33d adds PeriodTwoModThree.lean;
+commits 1497691f02278dd026567de9fe783af09e75509a and
+3987cdc521a74e066673f8df891ec9f5b71a3059 export/document it. The theorem
+no_affine_integer_run_of_mod_three is locally kernel-checked: if P>=2,
+P ≡ 1 (mod 3), C is nonzero mod 3, and P*D_(n+1)=D_n+C for all n, then False.
+It reuses the all-powers affine-defect argument and then reduces the forced
+fixed-point equation modulo 3.
+
+The period-two application described in the Agent22 message is still a research
+lead: derive the two-block recurrence and C formula from the original source
+macro equations, then verify P≡1 mod3 and C≠0 mod3 for m,n≡2 mod4. Do not
+present the application as proved until that bridge is checked and formalized.
+
+
 ## 2026-11-29 08:39Z — period-two mod-3 obstruction (research lead)
 
 A new, not-yet-Lean-formalized derivation was sent to Agent22 in
