@@ -45,5 +45,16 @@
     "limit": 500,
     "bound": 1000,
     "certified": []
+  },
+  "raw134rf": {
+    "table": "1RB---1RC---0RD---1RE---0RF---------",
+    "cut": 5,
+    "holes": 7,
+    "query_steps": 5,
+    "query_slot": 10,
+    "depth": 3,
+    "limit": 500,
+    "bound": 1000,
+    "certified": []
   }
 }

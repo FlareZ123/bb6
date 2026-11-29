@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit kernel-checkable Cut trees for the parameterized Raw15/Raw26 pilot."""
+"""Emit kernel-checkable Cut trees for the parameterized first-hole parent-cover driver."""
 from __future__ import annotations
 import json
 import sys
