@@ -337,20 +337,20 @@ jobs:
         run: |
           set -euo pipefail
           export ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2
-          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le1rf-base/manifest.json")); [print("--override\\n"+e["module"]+"=/tmp/raw56-le1rf-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
-          python tools/lean_compile_closure.py "${pins[@]}" \\
-            --workdir /tmp/raw56-le1rf-stutter --jobs 2 \\
-            --precompiled-manifest /tmp/raw56-le1rf-base/manifest.json \\
-            --precompiled-dir /tmp/raw56-le1rf-base \\
-            --source-root im-results/agent1-raw56/le \\
-            --source-root /tmp/raw56-le1rf-base \\
-            --manifest /tmp/raw56-le1rf-stutter/manifest.json \\
-            --label raw56-le1rf-stutter-equivalence \\
-            --theorem BB6.Agent4Raw56.LEStutter.universal_iff \\
-            --artifact-name raw56-le1rf-stutter-equivalence-source-accepted \\
-            --provenance-input im-results/agent1-raw56/le/Raw56LEStutter.lean \\
-            --provenance-input im-results/agent1-raw56/le/Raw56LEStutterCover.lean \\
-            --provenance-input results/2026-11-29-raw56-1rf-stuttering-equivalences.md \\
+          mapfile -t pins < <(python -c 'import json; m=json.load(open("/tmp/raw56-le1rf-base/manifest.json")); [print("--override\n"+e["module"]+"=/tmp/raw56-le1rf-base/"+e["module"].replace(".","/")+".lean") for e in m["modules"]]')
+          python tools/lean_compile_closure.py "${pins[@]}" \
+            --workdir /tmp/raw56-le1rf-stutter --jobs 2 \
+            --precompiled-manifest /tmp/raw56-le1rf-base/manifest.json \
+            --precompiled-dir /tmp/raw56-le1rf-base \
+            --source-root im-results/agent1-raw56/le \
+            --source-root /tmp/raw56-le1rf-base \
+            --manifest /tmp/raw56-le1rf-stutter/manifest.json \
+            --label raw56-le1rf-stutter-equivalence \
+            --theorem BB6.Agent4Raw56.LEStutter.universal_iff \
+            --artifact-name raw56-le1rf-stutter-equivalence-source-accepted \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEStutter.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEStutterCover.lean \
+            --provenance-input results/2026-11-29-raw56-1rf-stuttering-equivalences.md \
             im-results/agent1-raw56/le/Raw56LEStutterCover.lean 2>&1 | tee /tmp/raw56-le1rf-stutter.log
           python im-results/agent1-raw57/check_axioms.py /tmp/raw56-le1rf-stutter.log --require BB6.Agent4Raw56.LEStutter.universal_iff
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rf-stutter.log
