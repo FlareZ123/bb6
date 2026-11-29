@@ -80,6 +80,7 @@ jobs:
     if: >-
       inputs.target != 'weighted-tnf-f412-tree-a1'
       && inputs.target != 'weighted-tnf-f412-tree-f1'
+      && inputs.target != 'weighted-tnf-f412-f1-growth-source'
       && inputs.target != 'weighted-tnf-raw61-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw63-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
