@@ -17,7 +17,7 @@ on:
         default: '9'
         required: true
       child_code:
-        description: C1 action (D6 ordinary branches 0,2,15,16,18; D9 16,17,18,19)
+        description: C1 action (D6 0,2,15,16,17,18,19; D9 16,17,18,19)
         type: choice
         options: ['0', '2', '15', '16', '17', '18', '19']
         default: '17'
@@ -101,11 +101,11 @@ jobs:
           fast=im-results/agent6-raw139-d1-zeroRD/d6-pipeline
           cp "$fast/D1PackedTable.lean" "$fast/D1Direct.lean" "$work/core/"
           python3 "$fast/patch_packed.py" Direct "$root/src/${ns}Group"*.lean
-      - name: Generate exact ordinary D0=6 child
+      - name: Generate exact D0=6 child
         if: ${{ inputs.d0_code == '6' }}
         run: |
           set -euo pipefail
-          case "$CODE" in 0|2|15|16|18) ;; *) echo 'D6 C17/C19 need exceptional Cover transport; use the separate local recipe'; exit 2;; esac
+          case "$CODE" in 0|2|15|16|17|18|19) ;; *) exit 2;; esac
           work="$(realpath .tmp/a6-d9rest)"
           pipe="$work/pipeline"
           root="$work/d6c$CODE"
@@ -116,10 +116,38 @@ jobs:
           cp "$fast/prepare_d6.py" "$fast/alt_large.py" "$pipe/"
           cp "$fast/D1PackedTable.lean" "$fast/D1Direct.lean" "$work/core/"
           chmod +x "$pipe/cert_census" "$pipe/strong" "$pipe/strong_emit" "$pipe/altblock"
-          python3 "$pipe/discover.py" 6 "$CODE" "$root"
+          if ! python3 "$pipe/discover.py" 6 "$CODE" "$root"; then
+            test "$CODE" = 17
+            test "$(grep -c ' open ' "$root/recipes.tsv")" = 1
+            grep -Fx '99 open 7,24,11,24,14,17,6,13,9,22,20,12' "$root/recipes.tsv"
+          fi
           sed -e 's/B=3000/B=int(sys.argv[8])/' -e 's/WeightedBound 3000/WeightedBound {B}/' "$pipe/gen_tree_general.py" > "$pipe/gen_tree_bound.py"
           python3 "$pipe/prepare_d6.py" "$work" "$CODE"
           python3 "$pipe/alt_large.py" "$work" "$CODE"
+          if [[ "$CODE" == 17 || "$CODE" == 19 ]]; then
+            mkdir -p "$work/d6c17" "$work/d6c19" "$root/extra"
+            "$pipe/strong_emit" "$fast/late17.tsv" > "$work/d6c17/late-155.jsonl"
+            "$pipe/strong_emit" "$fast/late19.tsv" > "$work/d6c19/late-578.jsonl"
+            cp "$fast/gen_d6_late.py" "$pipe/"
+            python3 "$pipe/gen_d6_late.py" "$work" "$work/core"
+            if [[ "$CODE" == 17 ]]; then
+              sed 's/^import D1ZeroRD$/import D1PackedTree/' "$dossier/D1SixGrowth.lean" > "$work/core/D1SixGrowth.lean"
+              cp "$fast/NGramMask.lean" "$work/core/"
+              cp "$fast/emit_ngram_mask.py" "$pipe/"
+              PYTHONPATH="$pipe" python3 - "$root" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          from emit_ngram_mask import emit
+          root=Path(sys.argv[1])
+          c=next(c for c in map(json.loads,(root/'certs.jsonl').open()) if c['id']==308)
+          assert c['p']==[7,24,11,23,14,17,6,13,14,20,1,16] and len(c['states'])==18838
+          p=root/'src/D6C17Bank153.lean'
+          s,n=re.subn(r'namespace H308\n.*?\nend H308\n',lambda m:emit(c,16),p.read_text(),flags=re.S)
+          assert n==1
+          p.write_text('import NGramMask\n'+s)
+          PY
+            fi
+          fi
           python3 "$fast/patch_packed.py" Direct "$root/src/${ns}Group"*.lean
           python3 "$fast/merge_banks.py" "$root/src" "$ns" 24000 6
       - name: Diagnose generated C17 bank pressure
@@ -158,6 +186,17 @@ jobs:
             done
             ! grep -Eq 'sorryAx|ofReduceBool' "$src/"*.source.log
           fi
+          if [[ "$D0" == 6 && ( "$CODE" == 17 || "$CODE" == 19 ) ]]; then
+            extra="$root_abs/d6c$CODE/extra"
+            mods="D6Late$CODE"
+            if [[ "$CODE" == 17 ]]; then mods="NGramMask D1SixGrowth $mods"; fi
+            for m in $mods; do
+              (cd "$core_abs" && export LEAN_PATH="$core_abs" && "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$extra/$m.log"
+              cp "$core_abs/$m.lean" "$core_abs/$m.olean" "$extra/"
+            done
+            ! grep -Eq 'sorryAx|ofReduceBool' "$extra/"*.log
+            grep -F "'D6Late$CODE.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$extra/D6Late$CODE.log"
+          fi
           ns="D${D0}C${CODE}"
           branch_dir="$work/d${D0}c${CODE}"
           if [[ "$D0" == 6 ]]; then export JOBS=2; fi
@@ -173,6 +212,7 @@ jobs:
           name: agent6-raw139-d${{ inputs.d0_code }}-c${{ inputs.child_code }}-certified
           path: |
             .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/src
+            .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/extra
             .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/compile.log
             .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/census.log
             .tmp/a6-d9rest/d${{ inputs.d0_code }}c${{ inputs.child_code }}/recipes.tsv
