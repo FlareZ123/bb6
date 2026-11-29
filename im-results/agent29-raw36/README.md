@@ -147,13 +147,13 @@ The 313 emitted `NeverHalts` theorems are source-accepted by [run 46123293966](h
 
 ## Remaining research
 
-Discharge the six remaining direct D1 children: 0LA, 1LA, 0LE, 0RE, 1LE and 1RE. D1=0LB, 0LC and 1LC are already source-accepted; do not repeat their nested closures. Use `BB6.Agent18Raw36.parent_cover_from_live6_after01_02_14` as the current parent interface. The D110 subbranch now has the two source-compiled E0 child Covers and the last 0RF literal proof; the complete 0LF/0RF parent audits remain to be compiled. Queue further D110 source-consumer runs behind the active Raw47→Canonical38→37 edge, as requested by Critic. The global Canonical38 frontier remains unchanged until the full Raw36 parent is proved.
+Discharge the six remaining direct D1 children: 0LA, 1LA, 0LE, 0RE, 1LE and 1RE. D1=0LB, 0LC and 1LC are already source-accepted; do not repeat their nested closures. Use `BB6.Agent18Raw36.parent_cover_from_live6_after01_02_14` as the current parent interface. D110 has source-accepted E0=0LE and E0=1LB child Covers and a complete 2,638-entry candidate bank, but no complete D110 parent Cover has been source-accepted. Full-source attempts 46241175052 and 46246943133 failed on artifact packaging and generator-variable shadowing respectively; both defects are fixed in commits 7f5233d and e7d4c00. Defer another D110 source-consumer run until the active Raw47 replay 46239238657 and SweepData conservative-extension route 46246553619 resolve. The global Canonical38 frontier remains unchanged until the full Raw36 parent is proved.
 
 Historical corrected-census data and proof generators remain in this directory. `candidate.json` and old `d1-*.json` are experimental inputs, not proofs; no obsolete pre-correction claimed census should be read as a theorem.
 
 ### 2026-11-29 later E0 branch literal progress
 
-The archived 124 missing literal keys are reduced by the preceding 13-candidate completion and 99 new witnesses, leaving 12 unsolved literal keys. `d110-later-bank.json.xz.b64` is the exact-key candidate bank (XZ-decoded SHA-256 `66f5dcb7bf8f71ca12f467c136d421ffabf6d6b660f8b9cb77a49e9e9432ece7`): 21 arbitrary-tail pumps locally kernel-checked against the accepted original `SweepPumping` module, 75 finite inverse-stack replay candidates (not yet kernel-certified), 3 finite first-undefined-query candidates (2225, 2551, 4680 ordinary steps). The pump emitter generates original-source `NeverHalts` theorems and the canonical audit binds the exact table. No whole-child or global Cover count is decremented here.
+The archived 124 missing literal keys were reduced to 12 by the preceding 13-candidate completion and 99 new witnesses; the extended quotient closure and Hard6 recurrence reduced those 12 to one, and Agent28's fused-return theorem closes the final key. Thus the 2,638-entry candidate bank is complete, although the full source consumer has not yet compiled its whole-parent Cover. `d110-later-bank.json.xz.b64` is the exact-key candidate bank (XZ-decoded SHA-256 `66f5dcb7bf8f71ca12f467c136d421ffabf6d6b660f8b9cb77a49e9e9432ece7`): 21 arbitrary-tail pumps locally kernel-checked against the accepted original `SweepPumping` module, 75 finite inverse-stack replay candidates (not yet kernel-certified), 3 finite first-undefined-query candidates (2225, 2551, 4680 ordinary steps). The pump emitter generates original-source `NeverHalts` theorems and the canonical audit binds the exact table. No whole-child or global Cover count is decremented here.
 
 ### Extended quotient closure and two-block affine recurrence
 
@@ -170,7 +170,7 @@ three direct D1 Covers into the six-live Raw36 parent interface:
 | Direct premise | Required weighted bound | Current owner/status |
 | --- | ---: | --- |
 | D100 / 0LA | 53,257,978,073,992,281 | Agent7; 2,255 OPEN literal keys, 37 individual source-certified closures, 2,218 candidates still require source assembly |
-| D110 / 0RE | 5,000 | Agent29; candidate bank complete, but whole-parent source consumer still has the generator-path defect recorded above |
+| D110 / 0RE | 5,000 | Agent29; candidate bank complete; packaging and generator-path defects fixed, whole-parent source acceptance deferred behind active Raw47 runs |
 | D112 / 1LA | 2,600 | Agent18; full parent source tree not yet accepted |
 
 Under those three explicit assumptions, the theorem leaves exactly D104/0LE,
