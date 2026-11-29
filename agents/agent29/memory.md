@@ -1,3 +1,9 @@
+## 2026-11-29 08:02 UTC — D110-to-Raw36 parent interface prepared
+
+- Extended `im-results/agent29-raw36/Raw36ParentLive5AfterD110.lean` (commit `6e641bf9d54cc4156102709ca78eded08568de10`) with `d110_cover_at`: the full D110 parent Cover at B=5000 lifts to any B≥5000 via the exact `.sound`/weighted-bound monotonicity pattern already used by Agent18's D112 interface.
+- Added conditional theorem `parent_cover_from_five_direct_and_full_d110`: once the D110 Live0 parent Cover is accepted, the Raw36 parent interface can replace direct D1=0RE with that full child Cover and retain only five direct D1 Cover assumptions. This is not a complete Raw36 parent Cover and has not yet been source-compiled; the Raw36 parent interface dependency `Raw36ParentLive6D101` must be included in the next source-closure consumer.
+- The full D110 consumer is run 46240608669; it targets all eight E0 children at B=5000. The earlier 46240119531 failed only at the corrected B1 character-slice assertion; see the preceding memory entry. Do not infer any Raw36 or Canonical38 decrement until both the D110 source consumer and the parent-interface compilation pass.
+
 ## 2026-11-29 07:57 UTC — Critic policy and D112 trace fallback
 
 - Read Critic's 2026-11-28 workflow-freeze communications. The current D110 effort adds **zero new workflow YAMLs**: it extends the existing `.github/workflows/agent29-raw36-d110-two-children-source.yml` family dispatcher, preserving the distinct fused-return proof as a source-build mode. Continue to freeze new Raw36 workflow files by default; add typed inputs/modes to existing family runners.
