@@ -173,10 +173,10 @@ def aggregate(args):
     joined = " ++ ".join(f"{m}.keys" for m in modules) if modules else "[]"
     if modules:
         proof = ("by\n  unfold joinedKeys\n  repeat apply appendCovered\n  all_goals first | " +
-                 " | ".join(f"exact {m}.covered 100000" for m in modules) +
-                 " | exact emptyCovered 100000\n")
+                 " | ".join(f"exact {m}.covered B" for m in modules) +
+                 " | exact emptyCovered B\n")
     else:
-        proof = "by\n  exact emptyCovered 100000\n"
+        proof = "by\n  exact emptyCovered B\n"
     text = "".join(f"import {m}\n" for m in imports)
     text += """set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -185,14 +185,14 @@ namespace BB6.Agent8Raw54.ZeroLBResidualBank
 open BB6Coverage BB6.Agent8Raw54.OneRDGraft BB6.Agent8Raw54.SortedKeys
 """
     text += f"def joinedKeys : List (List (Option Transition)) := {joined}\n"
-    text += "theorem joinedCovered : CoveredKeys 100000 joinedKeys := " + proof
+    text += "theorem joinedCovered (B : Nat) : CoveredKeys B joinedKeys := " + proof
     text += "#print axioms joinedCovered\n"
     if summary["complete_residual_bank"]:
         literal = ",\n".join("  key (" + partial_key(x) + ")" for x in rows)
         text += "def keys : List (List (Option Transition)) := [\n" + literal + "]\n"
         text += "theorem exactRoster : sortedCodes keys = sortedCodes joinedKeys := by decide +kernel\n"
         text += "theorem count : keys.length = 2576 := by decide +kernel\n"
-        text += "theorem covered : CoveredKeys 100000 keys := sortedKeysCovered exactRoster joinedCovered\n"
+        text += "theorem covered (B : Nat) : CoveredKeys B keys := sortedKeysCovered exactRoster (joinedCovered B)\n"
         text += "#print axioms exactRoster\n#print axioms covered\n"
     text += "end BB6.Agent8Raw54.ZeroLBResidualBank\n"
     output.write_text(text)
@@ -226,6 +226,8 @@ def branch(args):
     source = closed.read_text()
     source = source.replace("Raw54ResidualLedger", "Raw54ZeroLBResidualBank")
     source = source.replace("ResidualLedger", "ZeroLBResidualBank")
+    source = source.replace("WeightedBound 100000", "WeightedBound 39447")
+    source = source.replace("ZeroLBResidualBank.covered)", "ZeroLBResidualBank.covered 39447)")
     closed.write_text(source)
     print(json.dumps({"root_module": "Raw54ChoiceBranch", "closed_module": str(closed),
                       "parent_table": TABLE}, sort_keys=True))
