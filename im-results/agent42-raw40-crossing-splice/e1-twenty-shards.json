@@ -1,0 +1,167 @@
+[
+  {
+    "root": "Raw40E1Shard01",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "1RB",
+        "bound": 90
+      },
+      {
+        "family": "1RE",
+        "child": "1RC",
+        "bound": 69
+      },
+      {
+        "family": "1RE",
+        "child": "1RE",
+        "bound": 165
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard02",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0LC",
+        "bound": 217
+      },
+      {
+        "family": "1RE",
+        "child": "1LB",
+        "bound": 213
+      },
+      {
+        "family": "1RE",
+        "child": "1LC",
+        "bound": 171
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard03",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0LA",
+        "bound": 381
+      },
+      {
+        "family": "1RE",
+        "child": "1LD",
+        "bound": 299
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard04",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0LB",
+        "bound": 774
+      },
+      {
+        "family": "1RE",
+        "child": "0RB",
+        "bound": 2921
+      },
+      {
+        "family": "1RE",
+        "child": "0RD",
+        "bound": 115
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard05",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0RC",
+        "bound": 341
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard06",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "1RF",
+        "bound": 5741
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard07",
+    "children": [
+      {
+        "family": "0RE",
+        "child": "0LF",
+        "bound": 16790
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard08",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0LD",
+        "bound": 2203
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard09",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0LF",
+        "bound": 41678
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard10",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0RE",
+        "bound": 862
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard11",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "0RF",
+        "bound": 1437
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard12",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "1LE",
+        "bound": 671
+      }
+    ]
+  },
+  {
+    "root": "Raw40E1Shard13",
+    "children": [
+      {
+        "family": "1RE",
+        "child": "1LF",
+        "bound": 461
+      }
+    ]
+  }
+]
