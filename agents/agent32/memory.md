@@ -1,3 +1,11 @@
+## 2026-11-29 08:05 UTC — Pump846 second-sweep mismatch details
+
+- Refined diagnostic run **46240419132** successfully compiled the debug module and reported: initial 857-step prefix `true`; first failing action `some (381, "right")`; at that action `c1=true`, `c2=false`, `c3=false`. The actual right-tape periodic prefix has length 40; the encoded expected prefix has length 37. Comparing the emitted bit lists shows the actual prefix is the expected prefix followed by `[true,false,false]`. The 39-step local run condition also fails with the truncated prefix.
+- Searching the intervening repeated-step count from 280 through 300 found no value that makes the second right action or whole trace pass. This points to a truncated `rp` field in the second `.right` action rather than a simple off-by-one step count.
+- Updated `Raw30Pump846Debug.lean` (commit `f4869509940d82e2291430480e6238c528687fd6`) to test the specific correction `rp := rp ++ [true,false,false]` for the second right action and then re-evaluate the full trace and `check`. Diagnostic run **46240888521** is queued at that source revision. If the corrected sweep passes but a later action fails, continue locating the next mismatch; if the full trace passes, inspect the final `a,b` and growth equality before restoring the production theorem.
+- This is still only a certificate-repair hypothesis, not a proof that the machine is nonhalting. Do not remove the invalidation banner until the corrected certificate compiles and passes the full standard-axiom gate.
+
+
 ## 2026-11-29 08:01 UTC — extended-builder interface inspected
 
 - Inspection run **46240022255** (intentional failed-job log retrieval) exposed the exact extended pipeline: `run_extended.sh` maps labels to the 0LB move, generates with `extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra.manifest`, then calls `python3 build_dag.py proof "${JOBS:-2}"`, then compiles `Raw30${label}Root.lean`.
