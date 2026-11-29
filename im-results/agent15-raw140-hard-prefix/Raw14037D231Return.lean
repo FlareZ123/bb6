@@ -135,7 +135,11 @@ theorem feedback (M : Table) (ext : Extends M) (c : Nat)
       (boundary 3 false (U 6 (k+2) ++ [S 4]) (U 4 (a+1) ++ [S 2,S 3,S 1]))
       (boundary 4 false (U 6 (k+1) ++ [S 4]) (U 1 (a+5) ++ Y)) := by
     simpa only [Y,t,List.append_assoc] using h0
-  have h := Reach.trans (Reach.trans (Reach.trans h0' h1) h2) h3'
+  have h2' : Reach base
+      (boundary 0 true (U 3 (k+1) ++ [S 2]) (S 0::S 5::(U 1 (a+4) ++ Y)))
+      (boundary 4 true (S 1::(trip133 t.1 ++ U 3 (a+k+6) ++ [S 2])) (tailWord t.2)) := by
+    simpa only [Y,List.append_assoc] using h2
+  have h := Reach.trans (Reach.trans (Reach.trans h0' h1) h2') h3'
   simpa only [t,show a+k+7+8=a+k+15 by omega] using
     Reach.trans (Reach.ext ext h) ⟨_,h4⟩
 
