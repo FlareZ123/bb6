@@ -82,6 +82,8 @@ def emit_bidfa_batch(name, entries, symmetry_entries=()):
         imports += ["Raw43E0LFM61Macro"]
     if any("BB6.Agent25Raw43TwinUnary." in body for _, body in entries):
         imports += ["Raw43TwinUnary"]
+    if any("BB6.Agent38Raw43B0LEE0RAM454." in body for _, body in entries):
+        imports += ["Raw43B0LEE0RAM454"]
     if symmetry_entries:
         imports += ["WeightedSymmetry", "WeightedTNF"]
     parts = ["".join("import "+x+"\n" for x in imports)
@@ -287,6 +289,13 @@ abbrev table : PartialMachine := BB6.Agent25Raw43E0LFM61.table
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   BB6.Agent25Raw43E0LFM61.never m hm
 end M61"""
+            elif VARIANT == "b0le_e1ra" and rep == 454:
+                assert rows[rep] == "1RB0LA_1RC0LE_0RD1RD_1LD0RB_1RA1LF_---1LA"
+                body = """namespace M454
+abbrev table : PartialMachine := BB6.Agent38Raw43B0LEE0RAM454.table
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent38Raw43B0LEE0RAM454.never m hm
+end M454"""
             elif (VARIANT, rep) in {("b0le_e1la", 82), ("b0le_e1lf", 366)}:
                 v = "true" if rep == 366 else "false"
                 expected = ("1RB---_1RC0LE_0RD0RC_1LD0RB_1LF0LA_1RB0LB" if rep == 366
