@@ -33,6 +33,8 @@ The same module also proves the **distinct trace-branch incidence counts** witho
 
 Here A–F are states 0–5 and the suffix is the scanned symbol. C0 is the most widely shared primitive (17 of 29 branches); F1 appears in the six e4/e2/e3 branches. These counts give a concrete dependency map for redesigning the macro library, rather than treating the 11-transition requirement as an undifferentiated fact.
 
+An additional axiom-free finite set-cover check groups the 29 branches into the 15 named macro families. **No one- or two-family subset covers all 11 defined transitions**, and the unique three-family cover is **{b10, e2, scan1}** (family indices 0, 5, 7 in the Lean file). This is only a statement about transition coverage—not proof-minimality of the full region invariant. It identifies the smallest possible transition-cover core; the other twelve families may still be essential for the global invariant.
+
 ## Exact computational fixed-point structure
 
 Starting with the B-mode blank-root control and restoring **any** globally saved segment on a macro pop (not necessarily the actual stack top), the deterministic Python witness generator `q151_macro_certificate.py` and a separately written JavaScript interpreter both found:
