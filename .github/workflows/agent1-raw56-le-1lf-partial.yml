@@ -223,6 +223,11 @@ jobs:
             --provenance-input im-results/agent1-raw56/le/Raw56LE22923.lean \
             --provenance-input im-results/agent1-raw56/le/Raw56LE22936.lean \
             --provenance-input im-results/agent1-raw56/le/Raw56LE1RCTransfer.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEStutter.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LEStutterCover.lean \
+            --provenance-input im-results/agent1-raw56/le/Raw56LE23042Adapter.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE23040.lean \
+            --provenance-input im-results/agent4-raw56-1rf/Raw56LE24607.lean \
             --provenance-input im-results/agent1-raw56/le/motif_quotient.py \
             --provenance-input im-results/agent1-raw56/le/le_replay.cjs \
             --provenance-input im-results/agent7-raw49/cut.cpp \
@@ -234,6 +239,9 @@ jobs:
             --require BB6.Agent11Raw56.LE22923.never \
             --require BB6.Agent11Raw56.LE22936.never \
             --require BB6.Agent11Raw56.LE22926.never \
+            --require BB6.Agent4Raw56.LE23040.never \
+            --require BB6.Agent4Raw56.LE24607.never23042 \
+            --require BB6.Agent11Raw56.LE23042.never \
             --require BB6.Agent11Raw56.LE1RCPartial.sound \
             --require BB6.Agent11Raw56.LE1RCPartial.residual_count
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' /tmp/raw56-le1rc-compile.log
