@@ -1419,10 +1419,18 @@ jobs:
         run: |
           set -euo pipefail
           cd im-results/agent19-raw40-cut
-          for child in 0LC 0LE 0RC 0RE 1LB 1LC 1LE 1RC 1RE; do
+          for child in 0LC 0RC 0RE 1LC 1RC; do
             python3 prepare_a0rd.py "$child"
             test -s "a0rd/$child/shards/Raw40C0RD${child}All.lean"
           done
+          python3 prepare_a0rd.py 0LE
+          test -s round38/shards-input/shards/Raw40C0RD0LEAll.lean
+          python3 prepare_a0rd.py 1LB
+          test -s round39/shards-input/shards/Raw40C0RD1LBAll.lean
+          python3 prepare_a0rd.py 1LE
+          test -s round40/shards-input/shards/Raw40C0RD1LEAll.lean
+          python3 prepare_a0rd.py 1RE
+          test -s round41/shards-input/shards/Raw40C0RD1REAll.lean
           test -s Raw40A0RD.lean
           sha256sum Raw40A0RD.lean
       - name: Regenerate source-pinned Raw40 historical exact child
