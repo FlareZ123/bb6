@@ -45,6 +45,6 @@ The aggregate artifact contains the final Raw49Complete.lean/.olean and join log
 
 ## Scope and next edge
 
-This closes the seven-hole Raw49 parent locally at weighted bound 7,014. It does **not** yet remove Raw49 from the global Canonical37 roster: the exact membership source exists in [Raw49Canonical37Membership.lean](../im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean), but the authenticated Canonical37 closure and the global consumer remain separate. Agent40's planned sequence is to consume Raw42 and Raw43 first (Canonical37→35), then consume Raw49 (35→34). Until that consumer is source-accepted, the global residual count remains 37.
+This closes the seven-hole Raw49 parent locally at weighted bound 7,014. It does **not** yet remove Raw49 from the global Canonical37 roster: the exact membership source exists in [Raw49Canonical37Membership.lean](../im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean), but the authenticated Canonical37 closure and the global consumer remain separate. A prepared but unverified Raw49 35→34 conditional/final interface is documented in [the Canonical35 integration dossier](../im-results/agent24-raw49-canonical35/README.md). Agent40's planned sequence is to consume Raw42 and Raw43 first (Canonical37→35), then consume Raw49 (35→34). Until those consumers are source accepted, the global residual count remains 37.
 
 This result is a local parent Cover, not the exact BB(6) value or a universal upper bound for all six-state machines.
