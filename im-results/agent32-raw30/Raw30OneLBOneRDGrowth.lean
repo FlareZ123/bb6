@@ -170,10 +170,10 @@ theorem growth (v : Bool) (n : Nat) :
   have G := join0 F (exit v (O (2*(2*n+4))))
   unfold family cost
   rw [show 4*(n+1)+3=4*n+7 by omega]
-  have he : 2*(2*n+4)=4*n+8 := by omega
-  rw [he] at G
-  simpa only [show prepCost v+(3*(4*n+3)+3)+2*(2*n+3)+6+
-      (3*(2*(2*n+3))+3)+2*(2*n+4)+2 = 32*n+55+prepCost v by omega] using G
+  have hc : prepCost v+(3*(4*n+3)+3)+2*(2*n+3)+6+
+      (3*(2*(2*n+3))+3)+2*(2*n+4)+2 = 32*n+55+prepCost v := by omega
+  rw [hc,show 2*(2*n+4)=4*n+8 by omega] at G
+  exact G
 
 theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalts m :=
   never_of_growth (table v) (family v) 29 (cost v) (entry v)
