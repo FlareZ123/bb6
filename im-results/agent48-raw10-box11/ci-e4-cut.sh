@@ -15,7 +15,7 @@ printf '%s\n' \
   '783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9  /tmp/box11-e4-zips/15158192432.zip' \
   'bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706  /tmp/box11-e4-zips/15250836225.zip' | sha256sum -c -
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15250282903/zip" > "$Z/15250282903.zip"
-printf '%s  %s\n' 'bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8  /tmp/box11-e4-zips/15250282903.zip' | sha256sum -c -
+printf '%s  %s\n' 'bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8' "$Z/15250282903.zip" | sha256sum -c -
 unzip -q "$Z/15158192432.zip" -d "$WORK/deps"
 unzip -p "$Z/15250836225.zip" | tar xz -C "$WORK"
 mkdir -p "$WORK/tree"
