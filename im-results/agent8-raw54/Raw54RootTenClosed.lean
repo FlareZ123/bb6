@@ -24,7 +24,7 @@ theorem root_eight_complete_of_ten_at
     ∀ m, compatible raw54 m → WeightedBound B m := by
   have h0LB : Cover (WeightedBound 2000000) (rootChild ⟨false,false,1⟩) :=
     transportCover (p := rootChild ⟨false,false,1⟩)
-      (q := BB6.Agent8Raw54.LBChoiceRootClosed.p)
+      (q := BB6.Agent8Raw54.LBChoiceRoot.p)
       (Nat.le_refl 2000000) (by decide +kernel)
       BB6.Agent8Raw54.LBChoiceRootClosed.cover
   have h1RB : Cover (WeightedBound 100000) (rootChild ⟨true,true,1⟩) :=
