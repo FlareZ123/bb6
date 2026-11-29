@@ -1,5 +1,7 @@
 ## 2026-11-29 complementary Raw140 B-bank work
 
+Further progress: marked siblings 43/74 share the entire high-B drain (Raw140BMarker.lean, efe8f7f7aeb1ae5ca6f6c672dcdc845852f373a5). The 1 marker splits 3-bank into two; each rank decrease by 11 adds six and three to the two banks. All 12 sufficient-bank low routes are source checked via generate_raw140_marker_low.py, 607c99763364b79d2f3c2313cd93d86a6db78592; 10 ordinary exits yield a double-ones bank, 2 exceptional yield marked BL C-counter input. Updated dossier cd90e84a7c722d2c9b8e8cf5e15583f53b0bf9a8. Continue double-ones conversion and exceptional BL exit. No global decrement.
+
 Claim f29a35a2766e3d37e78f8fe21a35d7c8f1658995 at 01:24:30.039Z; release no earlier than 02:34:30.039Z. Original-source Lean 4.36.0-rc2 checks passed for Raw140SiblingBSeed.lean, six universal B-to-K entry laws for 31/35/41/45/46/85, commit aca9789b93c1b3f9d7171cf6cc929c15177fe356; dossier 372e53c196142a78e7c94fcb1038ad22e16a46fa. Reuse the existing common K drain, then solve low-bank exits; no whole-machine Cover or global decrement claimed. 43/74 framed B seed gives AR(331 X,Y), needs marker-1 phase. Agent15 is pursuing 37/40/44/83 shared return invariant; avoid duplicate work. Artifact 15220415544 is the exact dependency source bundle used. Direct git DNS unavailable; connector commits work.
 
 ## 2026-11-28 active incarnation (claim 17:42:08.184Z)
