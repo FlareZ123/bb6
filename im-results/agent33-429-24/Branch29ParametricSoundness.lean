@@ -170,55 +170,12 @@ theorem bad_shiftNat (u d A B : Nat)
   rw [hcoordA, hcoordB]
   exact bad_shift16 hAi hBi
 
-/-- The exact signed certificate is monotone in its depth. -/
-theorem signedCert_mono (d : Nat) (a b : Int)
-    (h : Signed429.signedCert d a b = true) :
-    Signed429.signedCert (d+1) a b = true := by
-  induction d generalizing a b with
-  | zero =>
-      have hb : Signed429.bad a b := of_decide_eq_true (by
-        simpa [Signed429.signedCert] using h)
-      simp [Signed429.signedCert, hb]
-  | succ d ih =>
-      by_cases hb : Signed429.bad a b
-      · simp [Signed429.signedCert, hb]
-      · by_cases ho : a % 2 = 1
-        · by_cases hs : b % 4 = 2
-          · change (if Signed429.bad a b then true else
-                if a % 2 = 1 then
-                  Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
-                    (if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2) else true)
-                else if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) else true) = true
-            simp [hb, ho, hs]
-            change (Signed429.signedCert d ((a-3)/2) (b+a) &&
-                Signed429.signedCert d ((4*a+b-26)/4) ((b+4)/2)) = true at h
-            exact Bool.and_eq_true_iff.mpr ⟨ih _ _ (Bool.and_eq_true_iff.mp h).1,
-              ih _ _ (Bool.and_eq_true_iff.mp h).2⟩
-          · change (if Signed429.bad a b then true else
-                if a % 2 = 1 then
-                  Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
-                    (if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2) else true)
-                else if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) else true) = true
-            simp [hb, ho, hs]
-            change Signed429.signedCert d ((a-3)/2) (b+a) = true at h
-            exact ih _ _ h
-        · by_cases hs : b % 4 = 2
-          · change (if Signed429.bad a b then true else
-                if a % 2 = 1 then
-                  Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
-                    (if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2) else true)
-                else if b % 4 = 2 then Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) else true) = true
-            simp [hb, ho, hs]
-            change Signed429.signedCert d ((4*a+b-14)/4) (b/2) = true at h
-            exact ih _ _ h
-          · simp [Signed429.signedCert, hb, ho, hs]
 #print axioms lcmNat_left
 #print axioms slope_period
 #print axioms period_pos
 #print axioms period_u_mod
 #print axioms period_d_mod
 #print axioms bad_shift16
-#print axioms signedCert_mono
 
 end BB429Branch29Parametric
 
