@@ -553,7 +553,7 @@ theorem no_n15_near_thin_strip_root (t u v : Nat)
     exact (n15_near_ratio_root_excluded t u v hroot hlo hmhi hgap).elim
 
 /-- After excluding the near branches through n=15, a target halt must use
-a far strip at n=13, 14, or 15, or have scale n≥16. -/
+a far strip at n=14 or 15, or have scale n≥16. -/
 theorem target_halt_implies_far_n14_n15_or_deeper
     (hh : BusyBeaver.IsHalt target) :
     ∃ t u v n, run t = some (HighLevelState.D u v) ∧
@@ -597,6 +597,6 @@ theorem target_halt_implies_far_n14_n15_or_deeper
 #print axioms n15_near_mass_bounds
 #print axioms n15_near_ratio_root_excluded
 #print axioms no_n15_near_thin_strip_root
-#print axioms target_halt_implies_far_n13_n14_n15_or_deeper
+#print axioms target_halt_implies_far_n14_n15_or_deeper
 
 end BB6.Agent27N13NearMassGap
