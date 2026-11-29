@@ -72,6 +72,10 @@ Three previously unclassified canonical five-hole children now have complete com
 
 The disjoint candidate witness assignment is complete for all 524 opens. Exact partition hashes, seed banks and n-gram widths/counts are in [la1_subparents.json](la1_subparents.json); the original-source consumer is [Raw55LA1Subparents.lean](Raw55LA1Subparents.lean). The generator accepts LA10RD, LA10LD, LA11LC and refines B1 (1,true) after E1=1LA. The existing shared manual Lean source-closure gate [46313541702](https://github.com/FlareZ123/bb6/actions/runs/46313541702), pinned to 5363c45bb79e5278c1021586f668398911accd81, is queued. If accepted, the theorem removes three exact entries of the 271 post-sweep baseline (29,296,875 literal completions), leaving 268 there; union-composition with other accepted children remains necessary. No source acceptance or global Canonical37 decrement follows from this candidate alone.
 
+### Final difficult B1=1LF leaf: exact two-phase sweep
+
+The previously sole unresolved open leaf 11 admits a constructive P/Q section recurrence with blank entry at 31,727 and full epoch cost 16K+52n+850. See [the exact map and source-proof candidate](Raw55LA11LFSweep.md). The original-source Lean gate and full B1=1LF partition integration are still required. This is not yet a source-accepted child Cover.
+
 ## Existing recurrence and finite-bound discoveries
 
 The 0RE branch has four unrestricted little-endian binary counter families with entry 31 and return cost 16 + 2*lead(x), plus a four-bit block counter with cost 20 + 8*lead(x). The 1LC counterparts have costs 20 + 4*lead(x) and 24 + 8*lead(x). The accepted sources derive arbitrary-list induction, rather than extrapolating finite traces.
