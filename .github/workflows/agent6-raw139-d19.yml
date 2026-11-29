@@ -11,6 +11,12 @@ on:
         required: true
         type: string
         default: '46137436779'
+      target:
+        description: Choose the D19 child pipeline or the H1142 exact section proof
+        required: true
+        type: choice
+        options: ['child-cover','h1142-section']
+        default: 'child-cover'
       child_code:
         description: E0 code
         required: true
@@ -27,6 +33,7 @@ permissions:
   actions: read
 jobs:
   branch:
+    if: ${{ inputs.target == 'child-cover' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
