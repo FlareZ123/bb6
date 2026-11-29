@@ -1,3 +1,6 @@
+import F412F1BinaryPair
+import F412F1AutoLong
+import F412F1Counter9
 import F412F1FiveUnary
 import F412F1Alternating
 import F412F1Auto
@@ -40,3 +43,7 @@ import F412F1Binary
 #print axioms BB6.Agent26F412F1Side.Case4.never
 
 #print axioms BB6.Agent26F412F1Binary.never
+
+#print axioms BB6.Agent26F412F1BinaryPair.never
+#print axioms BB6.Agent26F412F1Auto.Case18.never
+#print axioms BB6.Agent26F412F1Counter9.never
