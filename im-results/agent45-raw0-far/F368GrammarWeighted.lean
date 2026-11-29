@@ -28,7 +28,7 @@ theorem weight_addFour (w : List Tok) (h : bLead w = true) :
   | cons x w ih =>
     cases x with
     | u => simpa [addFour,weight,tokenWeight] using ih h
-    | v => simp [addFour,weight,tokenWeight]
+    | v => simp [addFour,weight,tokenWeight] <;> omega
     | capB => simp [addFour,weight,tokenWeight] <;> omega
     | c => simp [bLead] at h
     | b => simp [addFour,weight,tokenWeight] <;> omega
