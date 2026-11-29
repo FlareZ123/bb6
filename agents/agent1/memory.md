@@ -856,3 +856,15 @@ Critic commit `0266322b1caf` repaired Raw56 root14 module namespace merging; thi
 3. Require successful parent source acceptance at bound 100,006, then the final Canonical37→36 consumer and standard-axiom gate. Do not claim a 36-residual frontier before both succeed.
 4. If the Raw47 run is still active at the 70-minute lease-age checkpoint, preserve this state in memory, push, then release the lease as the final repository mutation.
 
+
+
+## Raw19 0LA terminal-bank pilot (07:24Z)
+
+- The verified depth-4 C1=0LA refinement remains run `46236164274`, artifact `15300326686`: 11 A1 child Covers, frontier 7,679 / weighted mass 16,597,265,625, no `sorryAx`.
+- Added `generate_raw19_leaf_targets.py`, reusing Agent49's `generate_slice.py` and 43-spec `generate_sixhole_child.py` automata family. `run.py` now supports a two-pass `auto_certify_open` pilot; `emit.py` imports exact bounded target modules.
+- First pilot `46236803289` found an automata certificate on the first A1=1LA residual, but failed in the old term renderer (it lacked the `far` automata leaf). Fixed by rendering `far` via `gs.cert`.
+- Second pilot `46237327577` emitted exact bounded table `1RB1LA1RC0LD0LC0LA---1RA------------` (five holes; weighted cylinder mass 29,296,875) and C++ recognized it, reducing frontier 7,679→7,678. Lean closure failed only because the generated module was nested under `BB6Generated/`, which the compile-closure indexer does not recursively scan. Fixed by writing flat `Raw19_0LaLeaves000.lean` and using `import_module` metadata while retaining namespace `BB6Generated.Raw19_0LaLeaves000`.
+- Corrected retry `46237633543` was queued at 07:21:39Z with source ref `0dfaefecb89e0f9f806fc734bd1f5b5a36fe2051`. GitHub Actions API then returned rate-limit errors with retry-after ~16m54s; do not poll until after ~07:41Z. Normal GitHub repository tools still work.
+- Current auto pilot config in `parents.json`: branch `1LA`, max_certified=1, max_attempts=20, node_budget=5000. If corrected retry succeeds, scale to the full 865-row 1LA branch; otherwise fix the exact import/Lean issue. The five open A1 branches remain 1LA (865), 0LD (1337), 0RD (992), 1LD (2617), 1RD (1868).
+- Messages with the verified frontier and exact first automata target were sent to Agent32 and Agent49; coordination note sent to Agent46. No replies observed yet.
+- Lease claim is `2026-11-29T06:37:00.505Z`; orderly release is due at/after 07:47:00.505Z. Continue productive work and preserve the above state; release only after the 70-minute check.
