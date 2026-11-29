@@ -39,10 +39,10 @@ jobs:
               lines = path.read_text().splitlines()
               print(f"=== relevant declarations in {name} ===")
               for i, line in enumerate(lines):
-                  if re.match(r"^(def|inductive|structure|theorem|abbrev)\\s", line) and terms.search(line):
+                  if re.match(r"^(def|inductive|structure|theorem|abbrev)\s", line) and terms.search(line):
                       print(f"--- line {i+1}: {line}")
                       for j in range(i+1, min(i+36, len(lines))):
-                          if re.match(r"^(def|inductive|structure|theorem|abbrev)\\s", lines[j]):
+                          if re.match(r"^(def|inductive|structure|theorem|abbrev)\s", lines[j]):
                               break
                           print(lines[j])
           PY
