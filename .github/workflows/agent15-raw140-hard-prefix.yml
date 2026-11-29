@@ -80,6 +80,10 @@ jobs:
           for t in "${names[@]}"; do
             python im-results/agent4-raw109/audit_axioms.py "$log" "$ns.$t"
           done
+          if [ "$TARGET" = atail-bridge ]; then
+            python im-results/agent4-raw109/audit_axioms.py "$log" \
+              Raw14037ATailAffine.t11511_affine Raw14037TwoBank.evenBank Raw14037TwoBank.oddBank
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
