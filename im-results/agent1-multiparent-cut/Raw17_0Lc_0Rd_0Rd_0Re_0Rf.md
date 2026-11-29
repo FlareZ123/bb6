@@ -60,4 +60,4 @@ The next exact parent is:
 1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---
 ```
 
-After F0=1LE, the head returns to the E0 cell written as 0 by E0=0RF; the next query is E0 after 10 steps (slot 8). The next targeted cut should therefore use `query_steps=10`, `query_slot=8`, `cut=6`, and `holes=3`.
+After F0=1LE, the head returns to the E0 cell, executes E0=0RF again, and moves right onto the F0 cell now written as 1. The next query is therefore F1 after 10 steps (slot 11). The next targeted cut should use `query_steps=10`, `query_slot=11`, `cut=6`, and `holes=3`.
