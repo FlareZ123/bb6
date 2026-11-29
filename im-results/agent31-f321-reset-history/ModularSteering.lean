@@ -687,35 +687,36 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
   exact ⟨w, hw (x, v)⟩
 
 
-/-- Iterating the positive vertical shift realizes every nonnegative multiple
-of six, while preserving the first coordinate modulo the mixed modulus. -/
+/-- A single positive H/F word realizes any nonnegative multiple of six
+as a uniform vertical translation on the mixed quotient. -/
+theorem positive_vertical_shift_multiple_uniform (k m t : Nat)
+    (hodd : m % 2 = 1) :
+    ∃ w : List HF,
+      CongRun (2 ^ k * m) m w
+        (fun p => (p.1, p.2 + 6 * (t : Int))) := by
+  induction t with
+  | zero =>
+      refine ⟨[], ?_⟩
+      intro p
+      rcases p with ⟨x, v⟩
+      exact ⟨zCong_refl (2 ^ k * m) x, zCong_refl m v⟩
+  | succ t ih =>
+      obtain ⟨w, hw⟩ := ih
+      obtain ⟨z, hz⟩ := positive_vertical_shift_uniform k m hodd
+      have hmM : m ∣ 2 ^ k * m := by
+        exact ⟨2 ^ k, Nat.mul_comm _ _⟩
+      refine ⟨w ++ z, ?_⟩
+      have hcomp := congrun_append hmM hw hz
+      simpa [uMap, Int.natCast_succ, Int.mul_add, Int.add_assoc] using hcomp
+
+/-- Pointwise specialization of the uniform multiple-shift theorem. -/
 theorem positive_vertical_shift_multiple (k m t : Nat)
     (hodd : m % 2 = 1) (x v : Int) :
     ∃ w : List HF,
       Cong (2 ^ k * m) m (runPair w (x, v))
         (x, v + 6 * (t : Int)) := by
-  induction t with
-  | zero =>
-      refine ⟨[], ?_⟩
-      refine ⟨?_, ?_⟩
-      · exact ⟨0, by simp [ZCong, runPair]⟩
-      · exact ⟨0, by simp [ZCong, runPair]⟩
-  | succ t ih =>
-      obtain ⟨w, hw⟩ := ih
-      obtain ⟨z, hz⟩ := positive_vertical_shift k m hodd x
-        (v + 6 * (t : Int))
-      have hmM : m ∣ 2 ^ k * m := by
-        refine ⟨2 ^ k, ?_⟩
-        exact Nat.mul_comm _ _
-      have hpres := runPair_preserves hmM z
-        (runPair w (x, v)) (x, v + 6 * (t : Int)) hw
-      have hz' : Cong (2 ^ k * m) m
-          (runPair z (x, v + 6 * (t : Int)))
-          (x, v + 6 * ((t + 1 : Nat) : Int)) := by
-        simpa [Int.natCast_succ, Int.mul_add, Int.add_assoc] using hz
-      refine ⟨w ++ z, ?_⟩
-      rw [runPair_append]
-      exact cong_trans hpres hz'
+  obtain ⟨w, hw⟩ := positive_vertical_shift_multiple_uniform k m t hodd
+  exact ⟨w, hw (x, v)⟩
 
 end BB6.Agent31F321ModularSteering
 
