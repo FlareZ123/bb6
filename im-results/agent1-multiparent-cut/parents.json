@@ -671,5 +671,16 @@
     ],
     "auto_late_state_far": true,
     "native_late_state": true
+  },
+  "raw46_0le": {
+    "table": "1RB---1RC---0RD0LE1LD0LC------------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 8,
+    "depth": 4,
+    "limit": 1000,
+    "bound": 7014,
+    "certified": []
   }
 }
