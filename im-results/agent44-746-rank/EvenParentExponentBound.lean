@@ -207,7 +207,7 @@ theorem even_parent_odd_exit_exponent_bound
     (hD : D = 2^(K+2-m)+q)
     (hP : 2*P+D = 16*2^K+2*K+5)
     (hPval : P = 2^t*d) :
-    2^t ≤ K+2 := by
+    2^t ≤ K+2 ∧ t+m ≤ K := by
   let a : Nat := K+1-m
   let E : Nat := (2*K+5-q)/2
   let C : Nat := 2^(m+2)-1
@@ -267,9 +267,116 @@ theorem even_parent_odd_exit_exponent_bound
   have hPdecomp : P = 2^a*C+E := by omega
   have hEsmall : E < 2^a := by omega
   have hTBound := dyadic_factor_remainder_bound a t P E C d hEpos hEsmall hPdecomp hPval
-  omega
+  have hPowLt : 2^t < 2^a := by omega
+  have hta : t < a := by
+    by_cases hle : a ≤ t
+    · have hpow : 2^a ≤ 2^t := Nat.pow_le_pow_right (by decide) hle
+      omega
+    · omega
+  constructor
+  · omega
+  · dsimp [a] at hta
+    omega
+
+private theorem mul_left_cancel_of_pos (a b c : Nat)
+    (ha : 0 < a) (h : a*b = a*c) : b = c := by
+  induction b generalizing c with
+  | zero =>
+      cases c with
+      | zero => rfl
+      | succ c =>
+          simp [Nat.mul_succ] at h
+          omega
+  | succ b ih =>
+      cases c with
+      | zero =>
+          simp [Nat.mul_succ] at h
+          omega
+      | succ c =>
+          have h' : a*b = a*c := by
+            have hsum : a*b+a = a*c+a := by
+              simpa [Nat.mul_succ] using h
+            exact Nat.add_right_cancel hsum
+          exact congrArg Nat.succ (ih c h')
+
+/-- The exact even-parent entry-deficit identity implies the
+post-m-even-reset deficit decomposition. -/
+theorem even_parent_deficit_decomposition
+    (K r m q D : Nat)
+    (hm : m ≤ K)
+    (hfactor : r+1 = 2^m*q)
+    (hD0 : 4*2^K+1+r = 2^m*D) :
+    D = 2^(K+2-m)+q := by
+  have h4 : 4*2^K = 2^(K+2) := by
+    calc
+      4*2^K = 2^2*2^K := by rfl
+      _ = 2^(2+K) := by rw [Nat.pow_add]
+      _ = 2^(K+2) := by congr 1; omega
+  have hpow : 2^(K+2) = 2^m*2^(K+2-m) := by
+    calc
+      2^(K+2) = 2^(m+(K+2-m)) := by congr 1; omega
+      _ = 2^m*2^(K+2-m) := by rw [Nat.pow_add]
+  have hmul : 2^m*D = 2^m*(2^(K+2-m)+q) := by
+    calc
+      2^m*D = 4*2^K+1+r := hD0.symm
+      _ = 2^(K+2)+1+r := by rw [h4]
+      _ = 2^(K+2)+2^m*q := by rw [← hfactor]; omega
+      _ = 2^m*2^(K+2-m)+2^m*q := by rw [hpow]
+      _ = 2^m*(2^(K+2-m)+q) := by rw [Nat.mul_add]
+  have hpos1 : 1 ≤ 2^m := Nat.one_le_pow m 2 (by decide)
+  have hpos : 0 < 2^m := by omega
+  exact mul_left_cancel_of_pos (2^m) D (2^(K+2-m)+q) hpos hmul
+
+/-- The complete arithmetic even-parent join: the parent residual
+factorization and entry-deficit identity, followed by the odd-exit
+source equation, force both a logarithmic t cutoff and t+m≤K. -/
+theorem even_parent_odd_exit_exponent_bound_from_residual
+    (K r m q D P t d : Nat)
+    (hK : 7 ≤ K)
+    (hrlo : K+2 ≤ r)
+    (hrhi : r ≤ 2*K+3)
+    (hfactorR : r+1 = 2^m*q)
+    (hqOdd : q%2 = 1)
+    (hD0 : 4*2^K+1+r = 2^m*D)
+    (hP : 2*P+D = 16*2^K+2*K+5)
+    (hPval : P = 2^t*d) :
+    2^t ≤ K+2 ∧ t+m ≤ K := by
+  have hBounds := even_parent_history_bounds K r m q hK hrlo hrhi hfactorR hqOdd
+  rcases hBounds with ⟨hm, hmPow, hqBound⟩
+  have hD := even_parent_deficit_decomposition K r m q D hm hfactorR hD0
+  exact even_parent_odd_exit_exponent_bound K m q D P t d
+    hK hm hmPow hqOdd hqBound hD hP hPval
+
+/-- Source-connected form using the odd-reset parameter and deficit
+definitions from LevelDeficitDynamics. The even-parent history facts
+remain explicit hypotheses, while the odd-exit source equation is
+derived from odd_deficit_identity. -/
+theorem even_parent_actual_odd_exit_exponent_bound
+    (K h r m q t d : Nat)
+    (hK : 7 ≤ K)
+    (hrlo : K+2 ≤ r)
+    (hrhi : r ≤ 2*K+3)
+    (hfactorR : r+1 = 2^m*q)
+    (hqOdd : q%2 = 1)
+    (hD0 : 4*2^K+1+r = 2^m*deficit h K)
+    (hhigh : h+K+5 < 8*2^K)
+    (hpar : (h+K)%2 = 1)
+    (hfactor : oddParameter h K = 2^t*d) :
+    2^t ≤ K+2 ∧ t+m ≤ K := by
+  let P : Nat := oddParameter h K
+  let D : Nat := deficit h K
+  have hP : 2*P+D = 16*2^K+2*K+5 := by
+    dsimp [P, D]
+    have hd := odd_deficit_identity h K hhigh hpar
+    dsimp [oddOffset] at hd
+    omega
+  exact even_parent_odd_exit_exponent_bound_from_residual
+    K r m q D P t d hK hrlo hrhi hfactorR hqOdd hD0 hP hfactor
 
 #print axioms even_parent_history_bounds
 #print axioms even_parent_odd_exit_exponent_bound
+#print axioms even_parent_deficit_decomposition
+#print axioms even_parent_odd_exit_exponent_bound_from_residual
+#print axioms even_parent_actual_odd_exit_exponent_bound
 
 end CascadeLevelDeficit
