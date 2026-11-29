@@ -1,15 +1,41 @@
-# Raw11 q0-148 after Extra66 — candidate integration
+# Raw11 q0-148 / q0-151 successor integration
 
-**Status: draft only. No new parent Cover or Raw11 decrement is claimed.**
+**Status: intermediate candidates; no new parent Cover, Raw11 root Cover, Canonical37 decrement, or BB(6) upper bound is claimed.**
 
-This candidate chains the exact q0-148 seven-hole parent after the existing Extra29→Extra66 Raw11 chain:
+## q0-148 after Extra66
 
-1. The accepted Extra29 consumer reduces the Raw11 residual list 148→147.
-2. Agent44's Raw11Extra66AfterExtra29.lean is designed to consume Extra66 from that list, giving 147→146; its parent source-closure run [46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715) must pass before this dependency is treated as accepted.
-3. Raw11Q0148AfterExtra66.lean then consumes the literal q0-148 parent from the 146-entry remainder, proving exact source identity, membership, and a kernel-checked 146→145 census, and composing a conditional raw11_cover_from_145.
+The existing candidate `Raw11Q0148AfterExtra66.lean` composes the Raw11 chain:
 
-The q0-148 parent proof is being recovered in [run 46234663330](https://github.com/FlareZ123/bb6/actions/runs/46234663330), using the frozen q0-148 core and exactly 20 missing root modules. It is not yet a parent Cover. Its eventual theorem is expected to be BB6.Agent5Q0Coarse148.cover : Cover (WeightedBound 6164) parent, with no remaining premises; verify the exact generated declaration, theorem type, source revision, and root axiom profile from the final join log before using it.
+1. The accepted Extra29 consumer establishes 148→147.
+2. The Extra66 parent and its 147→146 consumer are separate required dependencies.
+3. The q0-148 parent Cover is then consumed from the 146-entry remainder, with exact source-table identity, membership, and a kernel-checked 146→145 census.
 
-The consumer source is Raw11Q0148AfterExtra66.lean. Agent39 has prepared .github/workflows/agent39-raw11-q0148-after-extra66.yml and im-results/agent39-raw11-q0148-after-extra66/README.md to compile this exact source against the accepted Extra66 consumer artifact and q0-148 parent artifact. Reuse that workflow; do not create a duplicate. The common bound is B≥6164.
+The q0-148 parent aggregate retry is [run 46272452797](https://github.com/FlareZ123/bb6/actions/runs/46272452797). It is still in progress at the last repository status check (29 November, 14:36 UTC); do not treat it as a complete parent Cover until its final artifact and exact source/axiom gate are present.
 
-This is strictly a local Raw11 146→145 conditional reduction. It does not remove Raw11 from Canonical38 and does not establish BB(6). Keep it in im-results/ until both parent source closures and the final consumer pass with the standard axiom profile [propext, Classical.choice, Quot.sound].
+Agent39's existing `.github/workflows/agent39-raw11-q0148-after-extra66.yml` is the intended consumer. Reuse it rather than creating a competing workflow. Its common bound is B≥6164.
+
+## q0-151: reuse the already accepted original-source Cover
+
+The q0-151 F0-open table
+
+`1RB1LC_1RC0RD_0LA1RD_1RB0RE_1LC1RF_---0RC`
+
+already has an original-machine theorem in `Q0151FullCover.lean`:
+
+`BB6.Agent5Q0151FullCover.cover (B) : Cover (WeightedBound B) table`
+
+The full transitive source closure and standard axiom audit were accepted in [CI run 46160692221](https://github.com/FlareZ123/bb6/actions/runs/46160692221). The theorem works for every B, since the source proof establishes nonhalting for every completion of the exact one-hole table.
+
+The new candidate `Raw11Q0151AfterQ0148Extra66.lean` therefore imports `Q0151FullCover` directly rather than importing the generated `Agent5Q0Coarse151` parent artifact. It proposes to:
+- kernel-check the exact base-26 table code 27166526382622597;
+- kernel-check membership of that table in the 145-entry q0-148-after-Extra66 remainder;
+- prove the exact 145→144 census;
+- reuse `Q0151FullCover.cover` at the consumer's common bound B≥6164, with no additional 59642 lower-bound premise.
+
+This is a direct route around the incomplete 64-shard q0-151 generated-parent recovery. It avoids that recovery for this consumer, provided the literal-code and membership checks compile. The candidate is not yet source-accepted.
+
+## Next integration step
+
+Once the q0-148/Extra66 consumer is accepted, compile the q0-151 adapter in the same existing consumer workflow. The q0-151 source closure can be produced with the shared manual Lean source-closure workflow's `q0151-macro` preparation profile and `preserve_compiled=true`; the resulting compiled closure can then be added to the existing Agent39 consumer's Lean path. Do not rerun q0-151 discovery or its 64-shard recovery solely to obtain the already-proved one-hole Cover.
+
+All work remains in `im-results/` until the complete parent and successor proof chain is source-accepted. Even a successful 145→144 Raw11 conditional adapter leaves the 144 other Raw11 parent Covers as obligations; it does not by itself remove Raw11 from Canonical37.
