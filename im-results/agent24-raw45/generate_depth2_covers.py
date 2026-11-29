@@ -233,6 +233,40 @@ def emit_parent(out,key):
     assert m1>=0 and m2>=0 and refine(stage,s2,m2)==p and p.count(-1)==5
     stats = Counter()
     t = audit(p,stats)
+    if t[0] == 'ngram':
+        prefix = 'Raw45D2Auto'+key.upper()
+        ns = f'BB6.Agent24{prefix}'
+        bank = []
+        tree = emit_tree(t,bank)
+        text = 'import Raw45ZipHybrid\\nimport NGramCertificate\\n'+COMMON
+        text += f'namespace {ns}\\nopen BB6.Agent24Raw45ZipHybrid\\n'
+        text += table('root',root)+table('parent',p)+root_lemmas()
+        for j,(ngp,c) in enumerate(bank):
+            n,l,r,rows = c
+            text += table(f'ngP{j}',ngp)
+            text += f'def ngC{j} : BB6.Agent1NGram.Cert := ⟨{n},{hex(l)},{hex(r)},#[{",".join(trie(row) for row in rows)}]⟩\\n'
+            text += f'theorem ngOK{j} : BB6.Agent1NGram.check ngP{j} ngC{j} = true := by decide\\n'
+            text += f'theorem ngNever{j} (m : Machine) (hm : compatible ngP{j} m) : NeverHalts m := BB6.Agent1NGram.never ngP{j} ngC{j} ngOK{j} m hm\\n'
+        text += f'def firstRefinement : PartialMachine := refine root {slot(s1)} (some {move(m1)})\\n'
+        text += f'theorem first_query : zipQueryOK {BOUND} root {n1} {slot(s1)} = true := by decide +kernel\\n'
+        text += f'theorem second_query : zipQueryOK {BOUND} firstRefinement {n2} {slot(s2)} = true := by decide +kernel\\n'
+        text += f'theorem parent_is_refinement : parent = refine firstRefinement {slot(s2)} (some {move(m2)}) := by\\n  funext s\\n  rcases s with ⟨q,b⟩\\n  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\\n  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide\\n'
+        text += f'def tree : Hybrid {BOUND} := .closed ({tree})\\n'
+        text += f'''theorem checked : BB6.Agent24Raw45ZipHybrid.check {BOUND} parent tree = true := by decide +kernel
+theorem cover : Cover (WeightedBound {BOUND}) parent :=
+  BB6.Agent24Raw45ZipHybrid.sound {BOUND} parent tree parent_root parent_nohalt checked
+theorem all_completions_weighted : ∀ m, compatible parent m → WeightedBound {BOUND} m := cover.sound
+#print axioms first_query
+#print axioms second_query
+#print axioms parent_is_refinement
+#print axioms checked
+#print axioms cover
+#print axioms all_completions_weighted
+end {ns}
+'''
+        (out/(prefix+'.lean')).write_text(text,encoding='utf-8')
+        print(f'{key}: {fmt(p)} {dict(stats)}; first queries {n1}/{slot(s1)}, {n2}/{slot(s2)}; root {prefix}.lean (root n-gram)')
+        return
     assert t[0]=='split'
     _,n,s,kids = t
     prefix = 'Raw45D2Auto'+key.upper()
