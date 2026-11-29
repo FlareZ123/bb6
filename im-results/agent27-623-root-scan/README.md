@@ -182,3 +182,8 @@ from the blank root remain open; no holdout is resolved by this result.
 ## Retraction: ConservativeSWindowResidualMap
 
 The ConservativeSWindowResidualMap scan is retracted for exact S-window research. It used the superseded buffer and a mismatched q-window carry phase. Do not use its 81-exception threshold, product collisions, or buffer conclusions. Use the correction-only S-window phase script at [agent48](../agent48-623-tight-window/s_window_boundary_phases.js), the shift theorem at [MonotoneMassWindow](../agent41-623-3euclidean/MonotoneMassWindow.md), and the valid [SWindowPostResetSynchronization](SWindowPostResetSynchronization.md) result with 84 exceptions.
+
+
+## Correction-only exact-seed edge product
+
+[ExactSeedEdgeProduct.md](ExactSeedEdgeProduct.md) records the exact join of Agent 48's 9,968 correction-only S-window edges with the 736-state reset-output DFA and 66-state paired-carry closure. The BigInt replay checks every low-boundary and low/high extension record, finds a reset in every target window, maps every reset label to an exact seed, and computes the exact final paired carry. It reproduces the known 84 universal rank>1 exceptions exactly; 21 of those still have singleton active-branch projection, while 63 have ambiguous active projection. The product graph drops from 914 branching nodes to 32 after adding exact final carry, and to zero after adding boundary outputs/extensions, but all 9,968 resulting states are distinct. This is a finite diagnostic, not an all-time closure or nonhalting proof. Reproduce with `node im-results/agent27-623-root-scan/build_exact_seed_edge_product.js`; full rows and exceptions are in [ExactSeedEdgeProduct.json](ExactSeedEdgeProduct.json).
