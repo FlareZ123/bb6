@@ -68,44 +68,55 @@ The parent-compose workflow defaults its child run IDs and repaired artifact nam
 
 ## Reusable source-accepted Canonical37 closure
 
-The Raw112-after-Raw39 workflow now has an export step after a successful
-Raw47 full consumer. It packages the dependency-closed .olean import cone
-rooted at Raw47Canonical37AfterRaw112, together with its Lean/source/object
-identity manifest, exact Raw112/Raw47 receipts, and generated Raw39/Raw47
-bridge sources and explicit synthetic import descriptors for native KernelStage
-replay chunks. These descriptors are not Lean source programs: each is bound
-to its replay report, per-stage imports/object list, output .olean hash, and
-KernelStage.lean/C/binary hashes. The full replay metadata and tool files are
-packaged and checked. The package is named
-canonical37-kernel-closure.
+The Raw112-after-Raw39 workflow's `raw47_full=true` route exports a
+`canonical37-kernel-closure` after the Raw47 original-source theorem passes.
+The package contains the dependency-closed `.olean` cone rooted at
+`Raw47Canonical37AfterRaw112`, its source/object/import manifest, the exact
+Raw112 and Raw47 receipts, generated Raw39/Raw47 bridge sources, and explicit
+synthetic import descriptors for native KernelStage replay chunks. The
+descriptors are provenance records bound to replay reports, per-stage imports
+and object lists, output `.olean` hashes, and the KernelStage source/C/binary
+hashes; they are not substitutes for the native kernel replay.
 
-The export uses tools/lean_compile_closure.py in manifest-only mode to retain
-only modules with a complete compiled import closure. It records the pinned
-Lean 4.36.0-rc2 compiler identity, producer run and source revision, root
-theorem, Raw47 literal table and weighted bound. The packager hashes every object and tracked/bridge source, and preserves
-synthetic replay descriptors plus the complete replay metadata/tool receipts
-inside the artifact.
+The Raw42 consumer accepts optional `canonical37_run_id`. In direct mode it
+downloads this closure and checks the producer run, artifact identity,
+manifest, receipts, evidence hashes, all source and object hashes, and a
+recomputed dependency closure before compiling the Raw42 conditional and final
+theorems. This avoids reconstructing Raw39/Raw112 and replaying Raw47.
 
-The existing Raw42 consumer accepts optional canonical37_run_id. When set,
-it downloads the closure and verifies the successful producer run, artifact
-identity, manifest, evidence hashes, theorem/axiom receipts, every source and
-object hash, and a recomputed dependency closure before compiling the Raw42
-conditional and final theorems. This path bypasses reconstruction of Raw39 and
-Raw112 and bypasses Raw47 checkpoint replay. The original checkpoint/replay
-path remains available as a fallback.
+The legacy Raw42 checkpoint mode remains available. It reconstructs the
+Raw39+Raw112 environment and resumes Raw47 from an authenticated replay
+checkpoint. **The Raw42 workflow now also exports the same reusable
+Canonical37 closure from that reconstructed environment after its Canonical36
+proof succeeds.** It uploads the artifact under the same
+`canonical37-kernel-closure` name, so one checkpoint-reuse run can produce
+both the 37→36 source-accepted reduction and a reusable 38→37 predecessor for
+Agent1's Raw15/Raw26 membership work. Export and upload are best-effort and do
+not gate the Raw42 mathematical proof; a packaging failure leaves the
+Canonical36 evidence intact.
 
-**Validation status:** replay-aware syntax/import checks and the fixture
-test for Raw39/Raw47 synthetic stage descriptors, metadata/tool packaging,
-object hashes, and provenance passed in
+The exporter uses `tools/lean_compile_closure.py` in manifest-only mode to
+retain only modules with a complete compiled import closure. It records the
+pinned Lean 4.36.0-rc2 compiler identity, producer run and source revision,
+root theorem, Raw47 literal table and weighted bound. The packager hashes
+every object and tracked/bridge source, and preserves replay descriptors,
+metadata, tool receipts, and provenance inputs inside the artifact.
+
+**Validation status:** replay-aware syntax/import checks and the fixture test
+for Raw39/Raw47 synthetic stage descriptors, metadata/tool packaging, object
+hashes, and provenance passed in
 [run 46216279723](https://github.com/FlareZ123/bb6/actions/runs/46216279723).
-The direct-import path has not yet been exercised end-to-end: no successful
-producer run has emitted this artifact. Run 46209244730 was dispatched before this
-export change and cannot produce the new closure artifact; it remains the
-single selected Raw47 consumer. Do not dispatch a duplicate Raw47 consumer
-merely to test packaging. The first subsequent successful raw47_full run will attempt to produce the
-reusable closure. Export is best-effort and does not gate the source-accepted
-Raw47 proof: if packaging fails, the run still preserves its replay checkpoint
-and evidence, and the Raw42 legacy checkpoint path remains available.
+The direct-import path and the new Raw42-fallback export have not yet been
+exercised end-to-end. Run 46209244730 is the sole selected in-progress Raw47
+consumer; it was dispatched before the Raw112 workflow's closure-export step
+and cannot emit that artifact. It is currently checking the optional Raw55
+sibling graft before its Raw47 stage. Do not dispatch a competing Raw47
+consumer. After this run completes, the Raw42 fallback consumer should reuse
+its checkpoint (or the authenticated earlier checkpoint 15285918635 if the
+current run produced none), finish the Raw42 37→36 integration, and attempt
+the Canonical37 export in the same run. The Raw47 replay helper verifies and
+reuses completed stages and computes only missing stages; checkpoint presence
+alone is never treated as proof or Canonical37 acceptance.
 
 ## Current acceptance boundary
 
