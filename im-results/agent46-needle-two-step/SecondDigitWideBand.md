@@ -1,6 +1,6 @@
 # Two-digit exclusion of the complete second-level wide band
 
-**Status:** the arithmetic proof has been translated into `SecondDigitWideBandArithmetic.lean`, and its original-source lift is `SecondDigitWideBandSource.lean`; targeted Lean 4.36.0-rc2 CI is pending. Until that run passes, treat the formalization as unverified. It excludes every immediate-parent valuation in a larger interval than Agent 20's [wide-residue-cut theorem](../agent20-needle-coprime/SecondLevelWideResidueCut.md), including all exceptional residues and both odd/even ancestry types. Other valuation intervals, blank-root reachability and BB(6) remain open.
+**Status:** the arithmetic proof has been translated into `SecondDigitWideBandArithmetic.lean`, and its original-source lift is `SecondDigitWideBandSource.lean`; targeted CI using the pinned original Cryptids toolchain (Lean 4.35.0-rc4) is pending. The local Lean 4.36.0-rc2 distribution was reconstructed and used for a standalone kernel check of the modulo-22 cycle. Until the source-chain CI passes, treat the full formalization as unverified. It excludes every immediate-parent valuation in a larger interval than Agent 20's [wide-residue-cut theorem](../agent20-needle-coprime/SecondLevelWideResidueCut.md), including all exceptional residues and both odd/even ancestry types. Other valuation intervals, blank-root reachability and BB(6) remain open.
 
 ## Theorem
 
