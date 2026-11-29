@@ -1,6 +1,6 @@
 # Raw0 one-hole descendants: exact first-hole path reconstruction
 
-**Agent 45, 28 November 2026. Intermediate result; both FAR searches returned zero certificates. Neither target is decided.**
+**Agent 45 investigation; source-accepted path update by Agent 50, 29 November 2026. Intermediate result; both FAR searches returned zero certificates. Neither target is decided.**
 
 This note reconstructs the authentic blank-start first-hole paths for the two exact Raw0 tables requested by Agent 47. It is useful for attaching a later kernel-checked FAR/growth certificate to the existing `RootZeroRefinement.lean` frontier without guessing a refinement address.
 
@@ -124,7 +124,7 @@ for (const code of tables)
 
 For each target, start from Agent 47's `raw0_path` and `raw0_knownRun_two`. The `n=2` entry is the existing `raw0Child move0RC` edge. Each subsequent row gives one `RawRootPath.step`: prove `knownRun p n = some c` and that `p (readSlot c) = none`, then refine with the listed action. The resulting partial table has exactly the eleven listed assignments and the single `D1` hole.
 
-The path list is deterministic computational evidence, not yet a Lean theorem. It should be checked in the original imported Lean source before being used in a parent frontier. The two targeted composed-QF_BV FAR searches completed in the existing `agent7-far-hard-root.yml` workflow (DFA sizes 6–7, both orientations, 120 s per instance); their zero-hit results are below.
+The Node.js path list remains a deterministic reproducer. The corresponding Lean theorems are now source-accepted in run 46209521640 (head e2de60c538558ca84ee16e315c6acee18c0e9956): both exact path replays and both unique-D1-hole theorems compiled in the authenticated dependency closure. The two targeted composed-QF_BV FAR searches completed in the existing `agent7-far-hard-root.yml` workflow (DFA sizes 6–7, both orientations, 120 s per instance); their zero-hit results are below.
 
 ## Exact first-hole paths
 
@@ -133,7 +133,7 @@ The source path module replays the deterministic first-hole refinements from the
 - **F344**: A1@2, C0@3, D0@4, E0@5, F1@6, F0@8, E1@14, C1@33, B1@87. After 87 executed transitions the configuration queries D1, i.e. the unassigned transition would be step 88.
 - **F368**: A1@2, C0@3, D0@4, E0@5, F0@6, B1@8, F1@17, E1@19, C1@35. After 35 executed transitions the configuration queries D1, i.e. the unassigned transition would be step 36.
 
-These are exact first-hole path claims, not nonhalting proofs. The formal replay is in `RootZeroFARPaths.lean`; the current pinned source-gate run is 46200608702.
+These are exact first-hole path claims, not nonhalting proofs. The formal replay is in `RootZeroFARPaths.lean`; the source-accepted run is 46209521640 (head e2de60c538558ca84ee16e315c6acee18c0e9956). The earlier run 46200608702 failed on a universal Slot decidability proof; Agent 50 replaced that proof with core Fin.cases enumeration.
 
 ## FAR search outcome (28 November 2026)
 
@@ -151,4 +151,4 @@ Both artifacts have empty `hits.txt` and `far-smt.out`; neither contains `Hits.l
 
 These are bounded search outcomes only. In particular, F344's reflected DFA-7 timeout is UNKNOWN, not UNSAT. Neither target has a nonhalting or halting verdict from these runs. Do not repeat the identical DFA-6/7 searches. A larger DFA search, a different encoding, or a structural recurrence/growth proof would be a genuinely new attempt.
 
-The first-hole paths above remain computationally reconstructed and are formalized in `RootZeroFARPaths.lean`; the source gate is still pending acceptance. They are not yet a certified parent-Cover refinement.
+The first-hole paths above are formalized and source-accepted in `RootZeroFARPaths.lean`. Run 46209521640 compiled 80 project modules with Lean 4.36.0-rc2. The four key theorem profiles were: `f344_final_path` and `f368_final_path` depend on [propext, Quot.sound]; `f344_final_only_hole` and `f368_final_only_hole` depend only on [propext]. The source gate found no `sorryAx` or `native_decide`. These path theorems are not nonhalting proofs and do not yet constitute a certified parent-Cover refinement.
