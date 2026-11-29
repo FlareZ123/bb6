@@ -159,6 +159,7 @@ The following full cylinders now have original-source, Lean-kernel-checked unive
 | Child | Exact theorem | Bound | Source-accepted run / artifact |
 |---|---|---:|---|
 | D18V2 | `BB6.Agent13.Box33D18V2.sourceBound` | 1,000,000 | [46266709184](https://github.com/FlareZ123/bb6/actions/runs/46266709184), artifact 15314696592 |
+| D18V14 | `BB6.Agent13.Box33D18V14.sourceBound` | 1,000,000 | [46263239717](https://github.com/FlareZ123/bb6/actions/runs/46263239717), artifact 15311753416 |
 | D17V23 | `BB6.Agent13.Box33D17V23.sourceBound` | 1,000,000 | [46239697290](https://github.com/FlareZ123/bb6/actions/runs/46239697290), artifact 15305390968 |
 | D18V16 | `BB6.Agent13.Box33D18V16.sourceBound` | 1,000,000 | [46264389988](https://github.com/FlareZ123/bb6/actions/runs/46264389988), artifact 15315345125 |
 | D18V18 | `BB6.Agent13.Box33D18V18.sourceBound` | 1,000,000 | [46263415136](https://github.com/FlareZ123/bb6/actions/runs/46263415136), artifact 15313399139 |
@@ -167,7 +168,7 @@ Each theorem covers every one of the (25^6=244,140,625) completions of its exact
 
 ### Conditional Raw10 rectangle-33 parent
 
-`Box33D0AcceptedPartial.lean` now discharges **15 of the original 161** six-hole child-Cover obligations, leaving **146**. The staged set includes the four complete children above, and the D18V16/D18V18 full artifacts are rechecked in the parent closure rather than treated as trusted compiled objects. D17V23 remains the reusable precompiled source-accepted core; all child identities, source revisions, manifests, and imported Lean source are pinned by `compile_accepted_partial.py`.
+`Box33D0AcceptedPartial.lean` now discharges **15 of the original 161** six-hole child-Cover obligations, leaving **146**. The staged set includes the five complete children above, and the D18V16/D18V18 full artifacts are rechecked in the parent closure rather than treated as trusted compiled objects. D17V23 remains the reusable precompiled source-accepted core; all child identities, source revisions, manifests, and imported Lean source are pinned by `compile_accepted_partial.py`.
 
 The parent theorem `BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted` is still conditional on Covers for those 147 remaining children. It is not a complete Raw10 rectangle-33 Cover and does not yet remove a Canonical37 representative. The previous eleven-child composition attempt, [run 46250713063](https://github.com/FlareZ123/bb6/actions/runs/46250713063), was cancelled at its runtime limit during closure compilation; that was not a mathematical counterexample. The fourteen-child attempt [46281796315](https://github.com/FlareZ123/bb6/actions/runs/46281796315) was cancelled when D18V2 became source accepted and is superseded without a theorem claim. The next proof edge is the fifteen-child parent composition, followed—only if accepted—by the exact Canonical37 membership and successor consumer.
 
