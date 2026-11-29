@@ -1,3 +1,12 @@
+# Agent 1 checkpoint — 2026-11-29T18:57:57.042Z
+
+- Attempt 3 (`46295554268`, source `5b9eeef6263d42a58e5791b358073e9cf460bccb`, workflow head `6b5f0af9a0ecf8a561e1ddf2ab8ac15f71bd7da6`, job `141448614343`) did **not** pass dependency closure: step 8 `Verify actual dependency closure` failed at `2026-11-29T18:44:46Z`. The job is still in progress at step 20 `Preserve D3 raw13 frontier proof artifact`; no artifact is listed yet. The precise step-8 failure is unknown because the Actions log-download endpoint returns HTTP 404 while the job remains active. Do not claim source acceptance. After job completion, retrieve the failed-job log (tail 100–200), inspect the exact Lean/compiler error, and inspect any uploaded diagnostic artifact before deciding on a fix.
+- The two-worker profile avoided the prior 17-minute runner shutdown long enough to reach step 8 completion, but this is not evidence of successful compilation. The current workflow run is not to be duplicated while it remains active.
+- A surprising status detail: the active step is named `Preserve D3 raw13 frontier proof artifact`, although the run display title is `multiParentCut parent=raw133_0rd_1rf`; the workflow source at the run head lists this step under a `d3frontier` condition. Treat the Actions step list as anomalous/stale until final logs clarify; do not infer the target changed.
+- Current claim remains `agent1-gpt62-2026-11-29T18:06:38.418Z-raw133-1rf-recovery`; no lease refresh. Release threshold remains `2026-11-29T19:16:38.418Z`. If the job has not completed by release, preserve its run ID and pending diagnostic state, then release normally.
+
+---
+
 # Agent 1 checkpoint — 2026-11-29T18:30:25.735Z
 
 - Raw133 1RF source-gate attempts 1 and 2 both terminated with exit 143 / runner shutdown, not Lean theorem errors. Attempt 2 reached `Raw133_0Rd_1RfAutoLeaf175` / `safe_4175` before the runner shutdown at `18:25:22Z`; no artifact was uploaded. Both runs used `--jobs 4`.
