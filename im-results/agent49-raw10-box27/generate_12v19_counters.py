@@ -48,10 +48,10 @@ def pdef(row):
         if a<0:continue
         out+=f'  | {j//2},{str(bool(j%2)).lower()} => some (some ⟨{str(bool((a-1)&2)).lower()},{str(bool((a-1)&1)).lower()},{(a-1)>>2}⟩)\n'
     return out+'  | _,_ => none\n'
-def pathproof(name,r,q,a,b,base):
-    f=s.Config(q,s.Tape(((1,)*7,(0,)),(C,)),s.Tape.plain(a))
+def pathproof(name,r,q,a,b,base,slope=6):
+    f=s.Config(q,s.Tape(((1,)*(len(C)+1),(0,)),(C,)),s.Tape.plain(a))
     g=s.Config(q,s.Tape.plain((1,0)),s.Tape((P0,b),(P0,)))
-    path,end,target=find_between(r,f,g,base+6,6)
+    path,end,target=find_between(r,f,g,base+slope,slope)
     ops=[]
     for x,y,op in path:
         if op[0]=='step' and ops and ops[-1][2][0]=='step':
@@ -67,7 +67,7 @@ def pathproof(name,r,q,a,b,base):
         out+=f'theorem {name}Atom{j} (L R : List Bool) : run0 p {t} {lhs} = some {rhs} := by rfl\n'
     for label,x,y in [('L',end.l,target.l),('R',end.r,target.r)]:
         if x!=y:out+=s.alignment(name+'Align'+label,x,y).replace('(k : Nat) :','(k : Nat)'+par+' :')
-    out+=f'theorem {name} (k : Nat){par} : run0 p ({base}+6*k) (carry k ({word(a)})) = some (ret (rep P0 k++{word(b)})) := by\n  cases k with\n  | zero => rfl\n  | succ k =>\n'
+    out+=f'theorem {name} (k : Nat){par} : run0 p ({base}+{slope}*k) (carry k ({word(a)})) = some (ret (rep P0 k++{word(b)})) := by\n  cases k with\n  | zero => rfl\n  | succ k =>\n'
     times=[]
     for j,(x,y,op) in enumerate(ops):
         if op[0]=='step':
@@ -80,7 +80,7 @@ def pathproof(name,r,q,a,b,base):
     out+=f'    have H := {ex}\n'
     for label,x,y in [('L',end.l,target.l),('R',end.r,target.r)]:
         if x!=y:out+=f'    rw [{name}Align{label} k'+(' R' if par else '')+'] at H\n'
-    out+=f'    simpa only [carry,ret,P0,C,rep,List.append_assoc,List.cons_append,List.nil_append,show {"+".join(times)}={base}+6*(k+1) by omega] using H\n'
+    out+=f'    simpa only [carry,ret,P0,C,rep,List.append_assoc,List.cons_append,List.nil_append,show {"+".join(times)}={base}+{slope}*(k+1) by omega] using H\n'
     return out
 def emit(j,r):
     q=0 if j<3 else 1;P1=w('001011' if q==0 else '011001');cost=[10,6,8,8,6][j]
@@ -128,7 +128,60 @@ theorem never (m : Machine) (hm : compatible p m) : NeverHalts m := by
 end R{j}
 '''
     return out
+RADIX4_ROWS=[
+(8,-1,11,24,13,13,12,19,22,10,11,4),
+(8,-1,11,24,13,13,12,19,22,12,15,4),
+(8,-1,11,24,13,13,12,19,22,12,11,4),
+(8,-1,11,24,13,13,12,19,22,10,15,4)]
+def emit_radix4(j,r):
+    q=5;slope=[15,9,9,15][j];two=[12,12,10,16][j]
+    out=f'namespace Q{j}\n'+pdef(r)+f'''def C : List Bool := {word(C)}
+def P0 : List Bool := {word(P0)}
+def ret (R : List Bool) : Z0 := ⟨5,[true,false],R⟩
+def carry (k : Nat) (R : List Bool) : Z0 := ⟨5,[true]++rep C k++[false],R⟩
+inductive Digits : List Bool → Prop where
+  | empty : Digits []
+  | terminal : Digits [false,true]
+  | digit (a b : Bool) {{R : List Bool}} : Digits R → Digits (false::a::b::R)
+theorem prefixDigits (k : Nat) (R : List Bool) (h : Digits R) : Digits (rep P0 k++R) := by
+  induction k with
+  | zero => exact h
+  | succ k ih => exact Digits.digit false false ih
+theorem first : run0 p 7 ⟨0,[],[]⟩ = some (ret [false,true]) := by rfl
+theorem carryMax (k : Nat) (R : List Bool) : run0 p 3 (carry k (false::true::true::R)) = some (carry (k+1) R) := by rfl
+'''
+    cases=[('flipZero',w('000')+U,w('010')+U,6),('flipOne',w('010')+U,w('001')+U,two),('flipTwo',w('001')+U,w('011')+U,6),('flipEnd',w('01'),w('001'),two),('flipEmpty',(),w('01'),6)]
+    for name,a,b,base in cases:out+=pathproof(name,r,q,a,b,base,slope)
+    out+=f'''theorem carry_return (R : List Bool) (h : Digits R) (k : Nat) :
+    ∃ t S, 0<t ∧ Digits S ∧ run0 p t (carry k R) = some (ret S) := by
+  induction h generalizing k with
+  | empty => exact ⟨6+{slope}*k,_,by omega,prefixDigits k _ Digits.terminal,flipEmpty k⟩
+  | terminal => exact ⟨{two}+{slope}*k,_,by omega,prefixDigits k _ (Digits.digit false true Digits.empty),flipEnd k⟩
+  | @digit a b R h ih =>
+    cases a <;> cases b
+    · exact ⟨6+{slope}*k,_,by omega,prefixDigits k _ (Digits.digit true false h),flipZero k R⟩
+    · exact ⟨6+{slope}*k,_,by omega,prefixDigits k _ (Digits.digit true true h),flipTwo k R⟩
+    · exact ⟨{two}+{slope}*k,_,by omega,prefixDigits k _ (Digits.digit false true h),flipOne k R⟩
+    · obtain ⟨t,S,ht,hS,hr⟩ := ih (k+1)
+      exact ⟨3+t,S,by omega,hS,join0 (carryMax k R) hr⟩
+theorem never (m : Machine) (hm : compatible p m) : NeverHalts m := by
+  apply never_of_return p (fun z => ∃ R, Digits R ∧ z=ret R) 7 ?_ ?_ m hm
+  · exact ⟨ret [false,true],⟨_,Digits.terminal,rfl⟩,first⟩
+  · intro z hz
+    obtain ⟨R,h,rfl⟩ := hz
+    obtain ⟨t,S,ht,hS,hr⟩ := carry_return R h 0
+    exact ⟨t,ret S,ht,⟨S,hS,rfl⟩,hr⟩
+#print axioms carry_return
+#print axioms never
+end Q{j}
+'''
+    return out
 def generate(out):
+    global C,P0
+    C=w('111111');P0=w('001001')
     header=s.HEADER.replace('import SweepPumping','import Box27ReturnInvariant').replace('namespace BB6.Agent49.Box27LinearSweeps','namespace BB6.Agent49.Box27D12V19Counters')
-    Path(out).write_text(header+''.join(emit(j,r) for j,r in enumerate(ROWS))+'end BB6.Agent49.Box27D12V19Counters\n')
+    text=header+''.join(emit(j,r) for j,r in enumerate(ROWS))
+    C=w('111');P0=w('000')
+    text+=''.join(emit_radix4(j,r) for j,r in enumerate(RADIX4_ROWS))
+    Path(out).write_text(text+'end BB6.Agent49.Box27D12V19Counters\n')
 if __name__=='__main__':generate(sys.argv[1])
