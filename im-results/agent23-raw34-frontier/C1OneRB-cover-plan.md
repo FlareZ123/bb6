@@ -1,0 +1,20 @@
+# Raw34 D1=1RD C1=1RB: complete candidate Cover
+
+Parent codes [21,0,22,0,11,21,16,23,0,0,0,0], 25^6 completions. B1 first queried at ordinary step 8. Proposed WeightedBound 431.
+
+| B1 code | Plan nodes | Cap-300 residuals | Maximum ordinary finite halt bound |
+|---|---:|---:|---:|
+| 2 | 16326 | 204 | 81 |
+| 6 | 17976 | 218 | 126 |
+| 12 | 11151 | 101 | 88 |
+| 14 | 21976 | 444 | 102 |
+| 18 | 28201 | 714 | 173 |
+| 24 | 15526 | 262 | 128 |
+
+1943 capped leaves: FAR4/5/6 resolves 1879, exact symbolic pumps 58, extended oriented side cycles 2, manual binary counters 4. No uncategorized leaf in the candidate plan. Discovery is not a kernel-accepted cover.
+
+The four binary-counter tables are given in Agent23C1OneRBCounter.lean. At step 14 the gate is state A, head-inclusive left 00, right encoding of [true]. A zero digit is 0000, one digit 0101, least-significant first. One gate step enters B, each carried one transfers four ones leftward in four steps, a 12-step fixed turnaround handles the first zero (or empty suffix), each reverse four-step block writes a zero digit, and one final step returns to A. The exact gate cost is 14+8k for k leading ones, and gate output is binary successor (arbitrary finite digit list). The return theorem was locally kernel-checked under copied exact transition/sweep definitions with propext and Quot.sound. Full original-source bridge and assembled Cover remain subject to CI.
+
+Source: b2056ec6629532ccbd239f1fe83c5129c1a05288 (counter), aecd14a4797d6d32d694407fcc903e5fcf4b370e (complete representative generator), 61a7b4f2a30ce4248b026f061ca5113ea461d6eb (parent), f5589033203ec7dd5598a4bebcaec0226c36759b (existing manual dispatcher extended, target oneRB).
+
+The parent splits B1 exhaustively: 6 representative children, E/F conjugates 7/13/19/25, 12 direct closed-control leaves, two oriented side leaves and one short halt. Source acceptance is pending. No global upper-bound or exact-BB(6) claim.
