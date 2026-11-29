@@ -22,7 +22,7 @@ def read(lines, expected=None, targets=()):
     if typ == 5:
         target = targets[n]
         assert table == target["table"].replace("_", "")
-        return f".bounded BB6Generated.{target['module']}.sourceTable 1000 {target['safe']}"
+        return f".bounded BB6Generated.{target['module']}.{target.get('source_table','sourceTable')} 1000 {target['safe']}"
     slot_term = f"({slot//2},{str(bool(slot%2)).lower()})"
     if typ == 1:
         return f".closed (.last {n} {slot_term})"
@@ -68,7 +68,7 @@ def mass(tree, holes, cut):
 def bounded_ids(tree, targets):
     if isinstance(tree, str):
         return [i for i, target in enumerate(targets)
-                if f".bounded BB6Generated.{target['module']}.sourceTable" in tree]
+                if f".bounded BB6Generated.{target['module']}.{target.get('source_table','sourceTable')}" in tree]
     _, _, kids, _ = tree
     return sorted(set(i for kid in kids for i in bounded_ids(kid, targets)))
 
@@ -79,7 +79,8 @@ def main():
     cfg = CONFIG[name]
     output.mkdir(parents=True, exist_ok=True)
     lines = iter(tsv.read_text().splitlines())
-    targets = cfg.get("certified", [])
+    target_path = output.parent / "targets.json"
+    targets = json.loads(target_path.read_text()) if target_path.exists() else cfg.get("certified", [])
     root = read(lines, (cfg["table"], cfg["cut"]), targets)
     assert next(lines, None) is None
     assert isinstance(root, tuple), "root must split at its first unassigned query"
@@ -104,7 +105,8 @@ def main():
                     "closed": residual_count == 0
                 })
                 mv = f"⟨{str(bool(w)).lower()},{str(bool(r)).lower()},{q}⟩"
-                source = (
+                target_imports = "".join(f"import BB6Generated.{targets[i]['module']}\n" for i in bounded_ids(tree, targets))
+                source = target_imports + (
                     f"import {name.title()}Base\n"
                     "set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n"
                     f"namespace BB6.Agent1{name.title()}\n"
