@@ -41,7 +41,7 @@ def bank (B : Nat) : Array (Certified B) := #[
 /-- The exact partial tables consumed by Box27OrbitTree's certified leaves. -/
 def known (B : Nat) : Array PartialMachine := tables B (bank B)
 
-theorem knownCount (B : Nat) : (known B).size = 16 := by rfl
+theorem knownCount (B : Nat) : (known B).size = 16 := by simp [known,tables,bank]
 
 theorem knownGood (B : Nat) :
     ∀ (i : Nat) (q : PartialMachine), (known B)[i]? = some q →
