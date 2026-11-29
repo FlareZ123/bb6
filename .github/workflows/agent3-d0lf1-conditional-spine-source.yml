@@ -156,6 +156,7 @@ jobs:
             --jobs 2 \
             --manifest /tmp/lean-source-closure/manifest.json \
             --label "F067 complete original-source weighted Cover" \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
             im-results/agent3-raw139-e1-zeroRD/F067RayComplete.lean \
             2>&1 | tee /tmp/lean-source-closure/compile.log
       - name: Audit the F067 weighted Cover and transitive axioms
@@ -286,6 +287,7 @@ jobs:
             --precompiled-manifest /tmp/d0lf1-merged/manifest.json \
             --precompiled-dir /tmp/d0lf1-merged/compiled \
             --label "Raw139 D0=1LF parent Cover at attained champion score" \
+            --override BlockFAR=im-results/agent13-block-far/BlockFAR.lean \
             /tmp/d0lf1-generated/Raw139D0LF1Aggregate.lean \
             2>&1 | tee /tmp/d0lf1-parent/compile.log
       - name: Audit the exact parent theorem and its transitive axioms
