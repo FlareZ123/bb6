@@ -1,4 +1,5 @@
 import Raw132LDHardCovers
+import Raw132LD1759Hub
 import Raw132RF805
 import Raw132LA2605
 import Raw132LAPair
@@ -76,6 +77,17 @@ theorem independent_4518Bank := BB6.Agent31Raw132LDLE.neverRF
     still open child Covers; this alias is not a claim that RF is closed. -/
 theorem rf_parent_Bank := BB6.Agent20Raw132.RF.root_cover
 
+/-- Formally checked initial hub paths for the still-open 1RE/1759 residual.
+    These finite paths support, but do not yet prove, the conjectured infinite growth. -/
+theorem ld1759_blank_to_hub1Bank :=
+  BB6.Agent47Raw132LD1759Hub.blank_to_hub1Hub
+theorem ld1759_hub1_to_hub2Bank :=
+  BB6.Agent47Raw132LD1759Hub.hub1_to_hub2Hub
+theorem ld1759_hub2_to_hub3Bank :=
+  BB6.Agent47Raw132LD1759Hub.hub2_to_hub3Hub
+theorem ld1759_hub3_to_hub4Bank :=
+  BB6.Agent47Raw132LD1759Hub.hub3_to_hub4Hub
+
 /-- Reusable package of all 14 distinct LD sibling Covers at any weighted bound. -/
 structure Covers (B : Nat) : Prop where
   c21 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,21,17,0,14,18,24,13])
@@ -118,6 +130,10 @@ theorem covers_Bank (B : Nat) : Covers B :=
 #print axioms independent_4517Bank
 #print axioms independent_4518Bank
 #print axioms rf_parent_Bank
+#print axioms ld1759_blank_to_hub1Bank
+#print axioms ld1759_hub1_to_hub2Bank
+#print axioms ld1759_hub2_to_hub3Bank
+#print axioms ld1759_hub3_to_hub4Bank
 #print axioms covers_Bank
 
 end BB6.Agent47Raw132LDSiblingBank
