@@ -1,5 +1,5 @@
 import Raw132LDHardCovers
-import Raw132LDLEPair
+import Raw132LDExactPair
 import Raw132LD1759Hub
 import Raw132RF805
 import Raw132LA2605
@@ -65,9 +65,9 @@ theorem cover_2712Bank (B : Nat) :
   intro m hm
   exact weighted_of_never B m (BB6.Agent2Raw132LAPair.never true m hm)
 
-/-- Agent20's two additional exact E1 sibling Covers. -/
-theorem cover_10147Bank := BB6.Agent20Raw132LDLEPair.cover10147
-theorem cover_14341Bank := BB6.Agent20Raw132LDLEPair.cover14341
+/-- Agent2's corrected literal E1 sibling Covers (the previous pair encoded different tables). -/
+theorem cover_10147Bank := BB6.Agent2Raw132LDExactPair.cover10147
+theorem cover_14341Bank := BB6.Agent2Raw132LDExactPair.cover14341
 
 /-- Agent31's two additional exact residual Covers. -/
 theorem cover_3542Bank := BB6.Agent31Raw132LD0LE3542Cover.cover
@@ -109,8 +109,8 @@ structure Covers (B : Nat) : Prop where
   c4929 : Cover (WeightedBound B) (FAR.fromCodes [7,18,11,4,13,23,17,24,14,6,2,11])
   c7232 : Cover (WeightedBound B) (FAR.fromCodes [7,23,11,24,13,8,17,3,14,22,10,15])
   c11861 : Cover (WeightedBound B) (FAR.fromCodes [7,13,11,24,13,1,17,20,14,18,7,20])
-  c10147 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,0,17,20,14,19,5,0])
-  c14341 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,0,17,11,14,22,22,0])
+  c10147 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,1,17,20,14,18,5,0])
+  c14341 : Cover (WeightedBound B) (FAR.fromCodes [7,0,11,24,13,1,17,11,14,22,22,0])
 
 theorem covers_Bank (B : Nat) : Covers B :=
   ⟨ cover_21Bank B, cover_44Bank B, cover_805Bank B, cover_2009Bank B,
