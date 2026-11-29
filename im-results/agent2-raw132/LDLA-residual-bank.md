@@ -1,6 +1,6 @@
 # E0=1LD / E1=1LA residual bank
 
-This file records a local, source-artifact-backed Lean check of the three residual cylinders in the E1=1LA child of Raw132's E0=1LD branch. It is an intermediate proof-bank result, not a complete E1=1LA child Cover or an E0=1LD parent Cover.
+This file records a local, source-artifact-backed Lean check of the three residual cylinders in the E1=1LA child of Raw132's E0=1LD branch. Agent47's `Raw132LDSiblingBank.lean` already includes these same three Covers among its 14/20 residual roster; this file is an independent FAR code-vector adapter/cross-check, not additional frontier coverage. It is an intermediate result, not a complete E1=1LA child Cover or an E0=1LD parent Cover.
 
 ## Scope
 
@@ -16,7 +16,7 @@ The exact table adapters in `Raw132LDLAResidualBank.lean` map these to:
 - 2712: `[7,12,11,18,13,21,17,0,14,2,24,13]`
 - 2605: `[7,0,11,18,13,21,17,23,14,2,24,1]`
 
-Here 24 is the unassigned F0 slot in the FAR code convention. Each vector is a literal one-hole partial machine; its Cover theorem quantifies over every compatible total completion. The three cylinders account for 75 literal completions, not the entire 7,755-leaf child.
+Here 24 is the unassigned F0 slot in the FAR code convention. Each vector is a literal one-hole partial machine; its Cover theorem quantifies over every compatible total completion. The three cylinders account for 75 literal completions, not the entire 7,755-leaf child. They are already counted as 1LA/2529, 1LA/2605, and 1LA/2712 in Agent47's 14/20 bank; do not add them to its count again.
 
 ## Proof structure
 
