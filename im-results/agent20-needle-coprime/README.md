@@ -74,6 +74,12 @@ The new odd-block exit theorem also suggests a useful root-history filter on the
 
 These are exact modular consequences of the existing parent equations, but this family-specific filter is not yet packaged as a Lean theorem. It narrows the odd-entry branches; all-even predecessor suffixes remain unresolved. See [OddBlockExitTerminal.md](OddBlockExitTerminal.md) for the general exit identity and its scope.
 
+## r=13 cancellation-feeder root exclusion
+
+The corrected four-shard exact GMP scan excludes the fixed $r=13$ cancellation feeder from the blank-start orbit. The first incoming-edge search has exactly one parent, valuation $w=4$; the complete second-level search for that parent's predecessors has none. Both cutoffs are source-equation Lean theorems, accepted in [CI 46114510013](https://github.com/FlareZ123/bb6/actions/runs/46114510013) and [CI 46115421383](https://github.com/FlareZ123/bb6/actions/runs/46115421383). The finite enumeration itself is computational, not a kernel proof; the full interval accounting and the adjusted-valuation resonance correction are documented in [R13ScanStatus.md](R13ScanStatus.md), with complete logs in [CI 46219763876](https://github.com/FlareZ123/bb6/actions/runs/46219763876).
+
+The old rotation filter's raw-residue bug was corrected in both C++ implementations. The previously missed resonant candidate $m=7,496,964$ now reaches exact sparse divisibility and is rejected. The stronger fixed-terminal scan for $K_{13}=33,044,255,768,341$ is running separately; this feeder exclusion alone does not exclude the terminal exponent if other immediate feeders exist.
+
 ## Open decisive question
 
 No theorem here says any terminal feeder is reached by the genuine blank-start sequence. The exact Boolean root test is sound and complete **only for each fixed target**; the existential over all terminal powers remains open. Source-level inverse classification, arbitrary synthetic indegree and infinite modular coverage cannot alone establish nonhalting. A useful breakthrough must exclude a whole surviving infinite family from the authentic orbit, or produce a genuine terminal witness, then ultimately connect every remaining six-state machine and exact champion score to global BB(6) coverage.
