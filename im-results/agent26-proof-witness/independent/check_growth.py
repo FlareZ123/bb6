@@ -15,7 +15,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 LEAN = os.environ.get("LEAN", "lean")
-sources = ["PumpWord.lean", "F412F1FiveUnary.lean", "F412F1Alternating.lean", "F412F1Auto.lean"]
+sources = ["PumpWord.lean", "F412F1FiveUnary.lean", "F412F1Alternating.lean", "F412F1Auto.lean", "F412F1AutoExtra.lean", "F412F1Side.lean"]
 def translated(s):
     s = s.replace("import F412Partition\nimport SweepPumping","import F412IndependentCore")
     s = s.replace("import SweepPumping","import F412IndependentCore")
@@ -43,5 +43,5 @@ with tempfile.TemporaryDirectory(prefix="f412-independent-") as tmp:
         for theorem, ax in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s):
             assert set(x.strip() for x in ax.split(",") if x.strip()) <= {"propext","Quot.sound","Classical.choice"}, (theorem,ax)
             if theorem.endswith(".never"): proofs.append(theorem)
-    assert len(set(proofs))==23, proofs
-    print("PASS: 23 declarations; two parametric declarations cover 5+4 variants, plus 21 individual leaves = 30 partial tables.")
+    assert len(set(proofs))==32, proofs
+    print("PASS: 32 declarations; two parametric declarations cover 5+4 variants, plus 30 individual leaves = 39 partial tables.")
