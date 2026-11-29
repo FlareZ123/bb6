@@ -145,18 +145,27 @@ C-counter: `s6421/s6405` reach `counterCfg 8 0 (3^19 2) c32`,
 `depleteC` theorems reaches the next BL boundaries. This empty-frame
 continuation is distinct from the arbitrary-frame BGeneral bridge.
 
+The high-phase composition module `Raw140BMarkerHighComposition.lean`
+now specializes both `high43_post` and `high74_post` to these four zero-drain
+cases. It proves that each of the eight sibling/case seeds reaches the
+corresponding normalized frontier for arbitrary `X`; it also composes with
+BGeneral for frames of the form `U3(j+1) ++ AB(n+1) ++ X`, and with the
+C-counter/depletion path when `X=[]`. Thus the new certificates connect the
+high and low phases for these four residuals, rather than merely proving an
+isolated low-route simulation.
+
 The source and generator are `Raw140BMarkerCounterEntry.lean`,
-`generate_raw140_bmarker_counter_entry.py`, and
-`Raw140BMarkerCounterEntry.md`. The workflow now compiles the generated module
-and audits the frame, BGeneral, and C-counter composition theorems. Treat the
-mathematical claims as certificate candidates until that source gate completes;
-the prior empirical first-hit table remains a separate experiment.
+`generate_raw140_bmarker_counter_entry.py`, `Raw140BMarkerHighComposition.lean`,
+and `Raw140BMarkerCounterEntry.md`. The workflow now compiles both modules and
+audits the frame, BGeneral, high-phase, and C-counter composition theorems.
+Treat the mathematical claims as certificate candidates until that source gate
+completes; the prior empirical first-hit table remains a separate experiment.
 
 
 ## Highest-value next work
 
 1. Run the current `raw140-three-hole-all` source gate and fix any Lean elaboration or dependency-resolution failures.
-2. Specialize the new frame-preserving BGeneral bridge to the actual blank-start left frame. In particular, establish whether the residual frame has the required `U3(j+1) ++ AB(n+1) ++ X` shape; then close the remaining ordinary double-ones ER frontiers without repeating the low-route derivation.
+2. Connect the actual blank-start trajectory to one of the eight now-formalized high B seeds. Then prove that its residual frame has the required `U3(j+1) ++ AB(n+1) ++ X` shape (or is empty) and close the BGeneral/BL outer return. Do not repeat the low-route derivation.
 3. Investigate the normalized BL 6-bank frontier against the `prep31/prep32/prep315/prep325` suffix transducer in `Raw14042CounterLocal`. For the exceptional post-frontier with `j=0,1,2` and `k=7`, the block simulator finds an exact right suffix `332` after 70 block exits (194 primitive steps), so the existing `prep32` theorem applies at that sample point. The corresponding left outputs are `2 6^8 5 3^3 5^4` for `j=0`, and `2 6^8 7 3^(6j-1) 1 3^(3j+3) 5^4` for `j=1,2`. This 70-step parameterized bridge is not yet Lean-generated or proved.
 
 For `j=1,2`, continuing the same simulation from the exceptional post-frontier
