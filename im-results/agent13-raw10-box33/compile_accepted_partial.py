@@ -18,7 +18,7 @@ EXPECTED_CUT_BLOB = "217dcab4430b8d2019e55b03feee699e5a3792a3"
 MAIN_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted"
 COUNT_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.remaining_count_accepted"
 
-# Pinned child runs. D14V12 and D17V12/V16/V18 publish generated-source
+# Pinned child runs. D14V12 and D17V12/V16/V18/V22 publish generated-source
 # artifacts; the other runs publish compiled closure workspaces with sources.
 SPECS = [
     ("46024510916", "Box33D12V14", "full", "9919966c448bb5c10bb1fa4cb8de2c0a197df752", "raw10-box33-cylinder"),
@@ -29,6 +29,7 @@ SPECS = [
     ("46204741888", "Box33D17V12", "generated", "5f086c5b1e96cea1971404284673721d78a6a03c", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46109144219", "Box33D17V16", "generated", "b64f12d2ce20056fefd17785d93dfa5499536f08", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46101806594", "Box33D17V18", "generated", "ac3917b11f3f04e3175adeee6acdf563af1f1634", "raw10-box33-cylinder-generated-UNACCEPTED"),
+    ("46232804035", "Box33D17V22", "generated", "796cdfee5e32d28b01994ef38986ad5c1300b7ca", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46086104902", "Box33D17V21", "precompiled", "af34abf2969dca626ddcd06c17e7e4ec60c4a40b", "raw10-box33-cylinder"),
 ]
 
