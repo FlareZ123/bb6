@@ -1114,6 +1114,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          name: raw11-q0-sharded-recovery-manifest-${{ inputs.parent_id }}-${{ matrix.shard }}-batch-${{ matrix.batch }}
+          path: |
+            /tmp/coarse-recovery/manifest.json
+            /tmp/coarse-recovery/recovery-status.json
+            /tmp/coarse-recovery/split-plan.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
           name: raw11-q0-sharded-recovery-${{ inputs.parent_id }}-${{ matrix.shard }}-batch-${{ matrix.batch }}
           path: /tmp/coarse-recovery/
           if-no-files-found: warn
@@ -1537,6 +1547,7 @@ jobs:
           pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\n' for d in directories))
           print(f'validated {len(existing)} original shard artifacts, pruned {len(pruned_original)} split-root copies, selected {len(recovery_dirs)} recovery artifacts, skipped {len(skipped_recovery)} duplicates; missing roots: {missing_by_shard}')
           PY
+          python im-results/agent5-weighted-tnf-queue/test_shard_coarse_proof.py
           mapfile -t PARTS < /tmp/recovery-part-dirs.txt
           if [ -f /tmp/prior-recovery/manifest.json ]; then PARTS+=(/tmp/prior-recovery); fi
           python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-union "${PARTS[@]}"
@@ -1696,7 +1707,11 @@ jobs:
         if: failure() || cancelled()
         with:
           name: raw11-q0-partial-union-${{ inputs.parent_id }}
-          path: /tmp/coarse-union/
+          path: |
+            /tmp/coarse-union/
+            /tmp/coarse-union-preflight.json
+            /tmp/missing-by-shard.json
+            /tmp/skipped-recovery-artifacts.json
           if-no-files-found: ignore
           retention-days: 30
 
