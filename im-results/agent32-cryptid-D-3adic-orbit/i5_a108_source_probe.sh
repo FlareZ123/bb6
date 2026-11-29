@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(cd "$here/../.." && pwd)"
+route="$root/im-results/agent32-d-route-dag"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+cd "$work"
+
+base64 -d "$route/route-proof.tar.xz.b64" > route-proof.tar.xz
+echo '8541613dfcd228fed738f28def38ba759ec7e9002f6b7f741b74a9592f86a4c3  route-proof.tar.xz' | sha256sum -c
+tar -xJf route-proof.tar.xz
+base64 -d "$root/im-results/agent31-cryptid-boundary/Boundary.lean.xz.b64" | xz -d > Boundary.lean
+echo '0d9f160644d919adf7239b49857fa6cd62ee6cdecadfe0a75ec312a612194883  Boundary.lean' | sha256sum -c
+cp "$root/im-results/agent32-cryptid-padding/Generic.lean" \
+   "$root/im-results/agent32-cryptid-padding/BoundaryPadding.lean" \
+   "$route/EQ1TerminalBlank.lean" "$route/RouteMembership.lean" .
+
+# Preserve the caller's already-compiled I5 source closure while putting the
+# exact RouteBridge source/oleans first.
+abs_paths=()
+IFS=: read -r -a input_paths <<< "${LEAN_PATH:-}"
+for p in "${input_paths[@]}"; do
+  [[ -z "$p" ]] && continue
+  if [[ "$p" = /* ]]; then abs_paths+=("$p"); else abs_paths+=("$root/$p"); fi
+done
+export LEAN_PATH="$work:$(IFS=:; echo "${abs_paths[*]}")"
+lean --version
+
+for mod in Boundary Generic BoundaryPadding EQ1TerminalBlank RouteFront RouteGraphChunks RouteArithmetic RouteBridge RouteMembership; do
+  echo "=== compiling $mod ==="
+  lean -o "$work/$mod.olean" "$work/$mod.lean" 2>&1 | tee "/tmp/i5-a108-$mod.log"
+  if grep -Eq 'sorryAx|native_decide' "/tmp/i5-a108-$mod.log"; then
+    echo "Rejected forbidden proof dependency in $mod" >&2
+    exit 1
+  fi
+done
+
+echo "=== compiling model-only route probe ==="
+lean -o "$work/D3I5A108Probe.olean" \
+  "$root/im-results/agent36-cryptid-trace/D3I5A108Probe.lean" 2>&1 | tee /tmp/i5-a108-model.log
+
+cat > "$work/I5D3A108SourceProbe.lean" <<'LEAN'
+import I5D3Twelve
+import D3I5A108Probe
+import RouteMembership
+
+namespace BB6.Agent32I5A108SourceProbe
+open BB6.Agent35I5Eleven BB6.Agent35I5Twelve
+open BB6.Agent36D3I5A108Probe BB6.Agent32Route
+
+#eval IO.println s!"S11_SOURCE_RESIDUE={BB6.Agent35I5Eleven.s11.a % 3^108}"
+#eval IO.println s!"S11_MODEL_RESIDUE={s11ResidueModel}"
+#eval IO.println s!"S11_MODEL_MATCH={BB6.Agent35I5Eleven.s11.a % 3^108 == s11ResidueModel}"
+#eval IO.println s!"S11_SOURCE_ROUTE={routeTest (smallParameter BB6.Agent35I5Eleven.s11.a 108) [] graph}"
+
+#eval IO.println s!"S12_SOURCE_RESIDUE={BB6.Agent35I5Twelve.s12.a % 3^108}"
+#eval IO.println s!"S12_MODEL_RESIDUE={s12ResidueModel}"
+#eval IO.println s!"S12_MODEL_MATCH={BB6.Agent35I5Twelve.s12.a % 3^108 == s12ResidueModel}"
+#eval IO.println s!"S12_SOURCE_ROUTE={routeTest (smallParameter BB6.Agent35I5Twelve.s12.a 108) [] graph}"
+
+end BB6.Agent32I5A108SourceProbe
+LEAN
+
+echo "=== evaluating source-certified I5 endpoints against the 108-layer route DAG ==="
+lean "$work/I5D3A108SourceProbe.lean" 2>&1 | tee /tmp/i5-a108-source-probe.log
