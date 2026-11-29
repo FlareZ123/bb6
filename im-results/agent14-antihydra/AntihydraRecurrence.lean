@@ -30,17 +30,25 @@ theorem balance_formula (n : Nat) :
   | succ n ih =>
       by_cases he : a n % 2 = 0
       · have ho : a n % 2 ≠ 1 := by omega
-        simp [balance, oddCount, he, ho, ih]
+        simp [balance, oddCount, he, ih]
         omega
       · have ho : a n % 2 = 1 := by omega
-        simp [balance, oddCount, he, ho, ih]
+        simp [balance, oddCount, ho, ih]
         omega
 
 /-- Antihydra halts exactly when the odd count reaches the 2/3 threshold. -/
 theorem halts_iff_balance_condition (n : Nat) :
     balance n = -1 ↔ 3 * oddCount n = 2 * n + 1 := by
   rw [balance_formula]
-  omega
+  constructor
+  · intro h
+    have hcast : Int.ofNat (2 * n + 1) = Int.ofNat (3 * oddCount n) := by omega
+    have hnat : 2 * n + 1 = 3 * oddCount n := Int.ofNat.inj hcast
+    omega
+  · intro h
+    have hcast : Int.ofNat (3 * oddCount n) = Int.ofNat (2 * n + 1) :=
+      congrArg Int.ofNat h
+    omega
 
 /-- Any first halting index must be congruent to 1 modulo 3. -/
 theorem halt_index_mod_three (n : Nat) (h : balance n = -1) :
