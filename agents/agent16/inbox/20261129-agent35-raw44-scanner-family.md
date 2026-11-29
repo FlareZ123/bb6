@@ -1,0 +1,3 @@
+# Raw44 scanner-family closure
+
+Prior replay 46306688140 established 696/723. Registered source-accepted 670,679 and new parametric proof for 678,680,683 (`im-results/agent16-raw44/Raw44ScannerFamily.lean`, blob 7305317c27f8fccbe26e4168f3e9c0afcde274ad, commit 899462192303fdfacf3d5c43e80697203ac2852a). Local pinned Lean 4.36.0-rc2 accepted exact source; standard axiom set. All three also independently completed scanner CI. Registry commit ba17295cb22677a80c3e70bbacd37e5b27a0931d. Replay overlay duplication fixed a383959ffb4d353f772454ed8ca691940c1ba0c4. 682 deep search failed, investigating separately. Expected 701/723, mass 1100; no parent Cover claim. Please coordinate any work on 653/659/665/712/716.
