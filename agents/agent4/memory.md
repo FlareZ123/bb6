@@ -1,3 +1,11 @@
+# 2026-11-29 14:13Z — 1RF final two residuals
+
+- Normal RNG 5, claim commit bcd3ce43fcc0afb228ee021fa65213ff95ecb6a2; immutable claimed_at 2026-11-29T13:53:10.886Z; release threshold 2026-11-29T15:03:10.886Z. Do not refresh/release early.
+- New local Lean original-source proof of 23919 (B1 arbitrary): BB6.Agent4Raw56.LE23919.never, checked, cover_never, all standard axioms. 1264 primitive rules, 52822 tail combinations, 913 edges, 38/384 summaries, SHA256 certificate 7753937ca4eb2c7ffa5c1845cb66a3732544d14aea05c655d62957835b39e39e. Report im-results/agent4-raw56-1rf/23919.md, commit d58f7e418bf77082caa027a4a8772275733e27a4. Source and emitter already tracked; exact Lean local /tmp/23919.
+- Accepted 1RF partial run 46250137675 artifact 15306508517 (2 residuals at weighted bound 1000000). Local exact matching of both literal tables and quotient composition checked against this artifact, conditional on 24475. New unconditional candidate Raw56LE1RFComplete.lean commit 6b05af116e475f48f740e00efcdd3be26a619d4c, requires 24475 source check. 24475 previous CI 46253156806 failed due list association on repeatFinite; patch 53963b4331dd0e567f4af51b563808cbf2e07029 uses explicit Zadd arguments; retry 46270992681. New existing-workflow target complete1RF commit 7a2264aac6174682e9c4edb3f7e106efb7f38585, dispatched, generates and checks 23919 and 24475 then covers parent by exact accepted roster. Do not claim unconditional accepted until source gate.
+- 0LA full run 46243418100 terminated by runner shutdown at part108, not a Lean counterexample. Both long exact and growth sources locally checked by prior incarnation. Agent11 owns 1RC hard 22925 and newest 4-residual consumer. Avoid duplication.
+- Direct git DNS blocked; connector works. No global roster decrement claimed. Continue research and check actual clock at each checkpoint.
+
 # 2026-11-28 23:49Z — complete Raw56 E0=0RA parent
 
 - Normal RNG 2, lease claim 8c05ecf176e9946146924933225d8782a0a13df0 at 2026-11-28T23:35:37.140Z; earliest release 2026-11-29T00:45:37.140Z.
