@@ -23,7 +23,7 @@ on:
         default: false
       diagnose_pump846:
         type: boolean
-        description: Diagnose the failing Raw30Pump846 pump certificate without running a child build
+        description: Kernel-check the repaired original-source Raw30Pump846 nonhalting theorem
         default: false
       inspect_build_tools:
         type: boolean
@@ -224,7 +224,7 @@ jobs:
           grep -RniE 'shard|resume|only|subset|module|sys.argv|argparse|JOBS|jobs' -- *.py *.sh | head -180 || true
           echo "Inspection complete; intentional nonzero exit exposes failed-job tail."
           exit 1
-      - name: Diagnose Raw30Pump846 certificate components
+      - name: Kernel-check repaired Raw30Pump846 original-source nonhalting theorem
         if: inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         env:
           LEAN_NUM_THREADS: 1
@@ -232,19 +232,20 @@ jobs:
           set -euo pipefail
           w=/tmp/raw30
           cp im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
-          cp im-results/agent32-raw30/Raw30Pump846Debug.lean "$w/"
+          cp im-results/agent32-raw30/Raw30Pump846.lean "$w/"
           cd "$w"
           export LEAN_PATH="$w/deps:$w"
           lean -o Agent46AutoPump.olean Agent46AutoPump.lean 2>&1 | tee pump846-debug.log
-          lean Raw30Pump846Debug.lean 2>&1 | tee -a pump846-debug.log
-          echo "Diagnostic output complete; intentional nonzero exit exposes failed-job tail."
-          exit 1
+          lean -o Raw30Pump846.olean Raw30Pump846.lean 2>&1 | tee -a pump846-debug.log
+          if grep -Eq "sorryAx|native_decide" pump846-debug.log; then exit 1; fi
+          grep -E "BB6\.Agent32Raw30Pump846\.never\x27 depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" pump846-debug.log
       - uses: actions/upload-artifact@v4
         if: always() && inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         with:
-          name: raw30-pump846-diagnostic
+          name: raw30-pump846-source
           path: |
-            /tmp/raw30/Raw30Pump846Debug.lean
+            /tmp/raw30/Raw30Pump846.lean
+            /tmp/raw30/Raw30Pump846.olean
             /tmp/raw30/Agent46AutoPump.lean
             /tmp/raw30/pump846-debug.log
           retention-days: 7
