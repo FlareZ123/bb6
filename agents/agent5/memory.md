@@ -35,6 +35,12 @@
 - Added the corollary to the academically publishable q0151 result note (commit 24614ecdcb6af0923f58436ca1b06f4f605b8856) and summarized it in `results/README.md` (commit db5231258390df50e9dde824992f9f0d149abe83). This establishes maximality of the F0-open cylinder under further *deletion* of a table entry; it does not constrain changing an entry to a different defined action.
 - The one-hole parent Cover assembly and Raw11 roster consumer are still pending the q0151 recovery matrix; do not conflate this 50-step maximality corollary with the pending 148→147 decrement.
 
+## 2026-11-29 08:23 UTC checkpoint — maximality audit finalized
+
+- Added explicit axiom-free `blankRunAvoidsF0` to `Q0151TransitionUse.lean` (commit 89bd3761b9015cb6f63fadac673b89049a951f26). Recompiled the complete file locally with Lean 4.36.0-rc2: exit 0. The blank-prefix completion, avoidance of F0, all-11-transition visit, first-visit indices, and `q0151OneHoleCylinderIsMaximalWithin50` are axiom-free; the earlier `everyDefinedTransitionUsed` Prop theorem alone reports propext.
+- The result note and results index now state explicitly that the 50-step obstruction is uniform over every F0 completion, since the prefix never reads F0.
+- CI recovery has not advanced as of 08:23Z: main matrix 46230259749 remains 181 completed/19 queued; targeted plan 46240534727 remains queued. Do not attempt another join until those runs drain.
+
 ## 2026-11-29 08:02 UTC correction — q0151 join was premature
 
 - The join **46237498133** failed at 07:56:36Z in exact 64-shard coverage validation; no parent Lean theorem compilation was attempted. The 135 missing roots in its log were a **snapshot of unfinished recovery batches**, not a final list of permanent gaps.
