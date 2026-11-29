@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB B1 child or Raw30/1LB/0RD subcylinder
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD]
         default: OneRD
         required: true
       compact:
@@ -230,7 +230,7 @@ jobs:
           echo "Inspection complete; intentional nonzero exit exposes failed-job tail."
           exit 1
       - name: Kernel-check repaired Raw30Pump846 original-source nonhalting theorem
-        if: inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        if: inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         env:
           LEAN_NUM_THREADS: 1
         run: |
@@ -245,7 +245,7 @@ jobs:
           if grep -Eq "sorryAx|native_decide" pump846-debug.log; then exit 1; fi
           grep -E "BB6[.]Agent32Raw30Pump846[.]never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" pump846-debug.log
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        if: always() && inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         with:
           name: raw30-pump846-source
           path: |
@@ -282,6 +282,29 @@ jobs:
             /tmp/raw30/AsymNGram.lean
             /tmp/raw30/AsymNGram.olean
             /tmp/raw30/oneLB-hard.log
+          retention-days: 30
+      - name: Check three 1LB/1RD unary-growth families
+        if: inputs.diagnose_pump846 && inputs.branch == 'OneLBOneRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30
+          cp im-results/agent32-raw30/Raw30OneLBOneRDGrowth.lean "$w/"
+          cd "$w"
+          export LEAN_PATH="$w:$w/deps"
+          lean -o Raw30OneLBOneRDGrowth.olean Raw30OneLBOneRDGrowth.lean 2>&1 | tee oneRD-growth.log
+          if grep -Eq 'sorryAx|native_decide' oneRD-growth.log; then exit 1; fi
+          grep -F "BB6.Agent32Raw30OneLBOneRDGrowth.Single.never' depends on axioms: [propext, Quot.sound]" oneRD-growth.log
+          grep -F "BB6.Agent32Raw30OneLBOneRDGrowth.Pair.never' depends on axioms: [propext, Quot.sound]" oneRD-growth.log
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.diagnose_pump846 && inputs.branch == 'OneLBOneRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        with:
+          name: raw30-onelb-onerd-growth
+          path: |
+            /tmp/raw30/Raw30OneLBOneRDGrowth.lean
+            /tmp/raw30/Raw30OneLBOneRDGrowth.olean
+            /tmp/raw30/oneRD-growth.log
           retention-days: 30
       - name: Assemble source-accepted Raw30/0LB child Covers
         if: inputs.assemble_zeroLB && !inputs.prepare_only && !inputs.assemble_shards
