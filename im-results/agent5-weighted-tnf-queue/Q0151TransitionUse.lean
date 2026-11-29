@@ -91,7 +91,9 @@ def paths : List Q0151Path :=
   , rightPath .E [true, true, true, false] false 4
   , rightPath .E [true, true, true, false] true 4
   , ⟨.C, [true, false], [true, false], 5⟩
+  , ⟨.C, [true, true], [true, false], 5⟩
   , ⟨.C, [false, true, false], [true, false], 2⟩
+  , ⟨.C, [false, true, true], [true, false], 2⟩
   , ⟨.C, [false, false], [true, false, false], 5⟩
   , ⟨.C, [false, false], [true, false, true], 5⟩
   , ⟨.B, [false, false], [false], 3⟩
