@@ -51,6 +51,7 @@ on:
           - depth1-ld
           - depth1-r1c
           - depth2-l1c-batch
+          - depth2-l1c-holdouts
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -101,6 +102,10 @@ jobs:
             depth1-*)
               RAW45_TARGET="${{ inputs.target }}"
               source im-results/agent24-raw45/prepare_depth1.sh
+              ;;
+            depth2-l1c-holdouts)
+              TARGET="im-results/agent24-raw45/Raw45D2L1CREHoldouts.lean"
+              AXIOM_TARGETS=("BB6.Agent24Raw45D2L1CRECounterABCD.neverA" "BB6.Agent24Raw45D2L1CRECounterABCD.neverB" "BB6.Agent24Raw45D2L1CRECounterABCD.neverC" "BB6.Agent24Raw45D2L1CRECounterABCD.neverD" "BB6.Agent24Raw45D2L1CRECounterE.never")
               ;;
             depth2-l1c-batch)
               source im-results/agent24-raw45/prepare_l1c_batch.sh
