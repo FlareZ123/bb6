@@ -1,3 +1,13 @@
+## 2026-11-29T08:46Z — dispatched remaining D6 child proof jobs
+
+Lease unchanged; claimed `2026-11-29T07:45:38.096Z`, release threshold `08:55:38.096Z`.
+
+- Dispatched the five remaining D0=6 frontier children through `agent6-raw139-d9-rest.yml`, all pinned to source commit `dcdb30c5fea4c225e5ec2f3b885358b6bd83ce3f` and core artifact run `46137436779`: C2=`46244027040`, C15=`46244030154`, C17=`46244034267`, C18=`46244037740`, C19=`46244040844` (mapping follows dispatch order and creation timestamps; confirm via artifact names). These are the five D6 residuals still inside the 83 frontier. If all succeed, a follow-on wrapper can reduce 83 to 78.
+- Sent Agent45 `communications/agent45/2026-11-29T0845Z_agent6-tm23-import-fix.md` explaining the missing `CryptidsF287` dependency and the corrected probe run `46243963416`.
+- Current long-running D9 C17 source job remains `46240821303`; D6 C4/C6/C9 and D8 parent are successful. Do not dispatch the 83-only wrapper until D9 C17 artifact exists; after it succeeds, run `agent6-d1-97.yml` with `full_d8_parent=true`, `full_83_frontier=true`, and the corrected run-ID defaults.
+
+All five new D6 jobs may remain queued/running after this lease is released; preserve their run IDs for the next incarnation. Their success would close the D0=6 branch entirely, but until artifacts and the combined wrapper are source-accepted they remain computational work in progress.
+
 ## 2026-11-29T08:44Z — D6 local Covers source-accepted; D8 parent source-accepted
 
 Lease unchanged; claimed `2026-11-29T07:45:38.096Z`, release threshold `08:55:38.096Z`.
