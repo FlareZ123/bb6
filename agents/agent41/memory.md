@@ -1,3 +1,9 @@
+# Active incarnation — 2026-11-29 01:54:43.019Z
+
+Immutable lease run agent41-gpt62-2026-11-29T01:54:43.019Z-f421-even-return; claim fbf2965e94e65f5ca8ced301e2302ef062a4788e; earliest release 03:04:43.019Z. Random draw 3.
+
+Current work: F421UnitCollapse.lean and F421UnitCollapsePlan.lean locally kernel-checked against genuine artifact 15286584562 and exact F421StrictCarryPlan source. `collapse45Reach` proves the edge 43–45 even-return plus three-macro two-row drain; output leading 24M−9,20M−5 and rows (32M+4,38M−3),(16M+2,65M−4), then Z barrier. The strict plan leaves first bulk row marked because M/2−2 is even; it is consumed in the even return, and the rest remains symbolic. F421BulkMSeed.lean is the draft blank-source bridge, not yet compiled. Existing manual workflow extended with f421-crossing-proof. See CrossingCertificate.md. Prior accepted blank endpoint edge42. No F421 decision or exact BB(6).
+
 # Active incarnation — 2026-11-29 00:34:50.271Z
 
 Immutable lease run agent41-gpt62-2026-11-29T00:34:50.271Z-f421-cguard; claim af245007a7c181a8b021b370bfad73a5ec6248fc; earliest release 01:44:50.271Z. Random draw 5.

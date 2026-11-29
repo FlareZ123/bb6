@@ -11,6 +11,7 @@ on:
           - f421-far-search
           - f421-frontier-proof
           - f421-interval-proof
+          - f421-crossing-proof
         default: certify
 permissions:
   contents: read
@@ -197,7 +198,7 @@ jobs:
           retention-days: 14
 
   f421-interval-proof:
-    if: ${{ inputs.task == 'f421-interval-proof' }}
+    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -218,6 +219,12 @@ jobs:
       - name: Compile exact source closure and audit endpoint
         run: |
           set -euo pipefail
+          extra=()
+          if [[ "${{ inputs.task }}" == "f421-crossing-proof" ]]; then
+            extra+=(--theorem BB6Coverage.Agent41F421.EpochWords.collapse45Reach
+                    --theorem BB6Coverage.Agent41F421.Compressed.blankPostSecondaryM
+                    im-results/agent41-f421/F421BulkMSeed.lean)
+          fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
             --jobs 2 \
@@ -229,6 +236,7 @@ jobs:
             --provenance-input im-results/agent41-f421/compose.py \
             --provenance-input im-results/agent41-f421/interval_certificate.py \
             im-results/agent41-f421/F421PendingSource.lean \
+            "${extra[@]}" \
             2>&1 | tee /tmp/a41-interval.log
           if grep -Eq 'sorryAx|native_decide' /tmp/a41-interval.log; then
             exit 1
