@@ -415,9 +415,7 @@ theorem no_second_digit_wide_band_parent
       calc
         8*n<8*2^d := h
         _=2^d*8 := by ring
-        _=2^(d+3) := by
-          rw [Nat.pow_add]
-          norm_num
+        _=2^(d+3) := by rw [Nat.pow_add]
     exact lt_of_lt_of_le hsmall (pow_two_mono (d+3) c (by omega))
   have h4nR :4*n*R<M := by
     calc
