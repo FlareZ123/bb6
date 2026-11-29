@@ -30,7 +30,7 @@ theorem sweepD (n : Nat) (L R : List Bool) :
 theorem enter (j a : Nat) : run0 p 3 (mid (j+1) a) =
     some ⟨0,true::true::(ones (2*j)++false::ones (a+1)), true::false::ones (a+1)⟩ := by
   unfold mid
-  rw [show 2*(j+1)+2=2*j+1+1+1 by omega]
+  rw [show 2*(j+1)+2=2*j+1+1+1+1 by omega]
   simp only [ones_succ,List.cons_append]
   rfl
 
