@@ -255,7 +255,7 @@ jobs:
 
       # The Canonical36 receipt and successful delta are independent of Raw43.
       - name: Release Raw42 parent archive after Canonical36 delta export
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.export_canonical36_delta.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' }}
         run: |
           set -euo pipefail
           rm -rf /tmp/raw42-parent-artifact
