@@ -1,0 +1,67 @@
+name: Agent 8 Raw54 adaptive shared-envelope branches
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'JSON list of ordinary move-code paths, e.g. ["0","12","12,0"]'
+        required: true
+        default: '["0"]'
+      max_nodes:
+        description: 'Maximum audit nodes per kernel cut'
+        required: true
+        default: '2500'
+      greedy_dim:
+        description: 'Maximum DFA dimension for greedy envelope broadening'
+        required: true
+        default: '7'
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        path: ${{ fromJSON(inputs.paths) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerd-generated
+          run-id: '46130918355'
+          github-token: ${{ github.token }}
+          path: /tmp/onerd-tree
+      - name: Generate and check branch
+        env:
+          CUT_PATH: ${{ matrix.path }}
+          MAX_NODES: ${{ inputs.max_nodes }}
+          GREEDY_DIM: ${{ inputs.greedy_dim }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent8-raw54
+          python im-results/agent13-coverage/unpack.py
+          TREE=$(find /tmp/onerd-tree -name tree.json -print -quit)
+          BANK=$(find /tmp/onerd-tree -name Raw54OneRDBank.lean -print -quit)
+          G=/tmp/onerd-choice-generated
+          python "$D/Raw54ChoiceBranchGen.py" "$TREE" "$BANK" "$CUT_PATH" "$G" "$MAX_NODES" "$GREEDY_DIM"
+          MOD=$(python -c 'import sys; print("Raw54ChoiceBranch"+"_".join(f"{int(x):02d}" for x in sys.argv[1].split(",")))' "$CUT_PATH")
+          if grep -q 'theorem coverWith ' "$G/$MOD.lean"; then THM=coverWith; else THM=cover; fi
+          W=/tmp/onerd-choice-compiled
+          NS=BB6.Agent8Raw54.ChoiceBranches.$MOD.$THM
+          python tools/lean_compile_closure.py --source-root "$G" --workdir "$W" --jobs 2 --manifest "$W/manifest.json" --theorem "$NS" --provenance-input "$TREE" --provenance-input "$BANK" "$G/$MOD.lean" 2>&1 | tee /tmp/onerd-choice-check.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/onerd-choice-check.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerd-choice-${{ matrix.path }}
+          path: |
+            /tmp/onerd-choice-compiled
+            /tmp/onerd-choice-check.log
+            /tmp/onerd-choice-generated
+          if-no-files-found: ignore
+          retention-days: 90
