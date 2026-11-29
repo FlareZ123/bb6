@@ -1480,7 +1480,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
             overrides+=(--override CryptidsTapeAdapter=im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean)
-            provenance+=(--provenance-text "google-deepmind/cryptids@3647718b5df22e1a61462dec0376bd204526285a; Lean 4.36.0-rc2; BusyBeaver.Basic, BusyBeaver.Bridge, Cryptids.Machines built")
+            provenance+=(--provenance-input im-results/agent26-proof-witness/cryptids-upstream-pin.txt)
             provenance+=(--provenance-input im-results/agent4-coverage-smoke/CryptidsHaltIff.lean)
             provenance+=(--provenance-input im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean)
             provenance+=(--provenance-input im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean)
