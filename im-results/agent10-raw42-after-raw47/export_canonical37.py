@@ -97,6 +97,43 @@ def make_replay_descriptor(entry: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def run_raw39la_generator(work: Path, output: Path, source_revision: str) -> None:
+    generator_rel = Path("im-results/agent11-raw39/prepare_raw39la_frontier.py")
+    generator_work = work / "raw39-la-source-build"
+    if not (REPO / ".git").exists():
+        subprocess.run(
+            [sys.executable, str(REPO / generator_rel),
+             "--work", str(generator_work), "--out", str(output)],
+            cwd=REPO, check=True,
+        )
+        return
+
+    # Use the exact source/data revision that produced the accepted 0LA
+    # manifest, not whatever happens to be current on main at export time.
+    worktree = work / "raw39-producer-source"
+    subprocess.run(
+        ["git", "worktree", "remove", "--force", str(worktree)],
+        cwd=REPO, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    shutil.rmtree(worktree, ignore_errors=True)
+    subprocess.run(["git", "worktree", "prune"], cwd=REPO, check=True)
+    subprocess.run(["git", "fetch", "--depth=1", "origin", source_revision],
+                   cwd=REPO, check=True)
+    subprocess.run(["git", "worktree", "add", "--detach", str(worktree), source_revision],
+                   cwd=REPO, check=True)
+    try:
+        subprocess.run(
+            [sys.executable, str(worktree / generator_rel),
+             "--work", str(generator_work), "--out", str(output)],
+            cwd=worktree, check=True,
+        )
+    finally:
+        subprocess.run(
+            ["git", "worktree", "remove", "--force", str(worktree)],
+            cwd=REPO, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
+
 def raw39_la_source_pin(evidence: Path, source: Path, object_path: Path) -> dict:
     parent = json.loads((evidence / "raw39-parent-accepted.json").read_text(encoding="utf-8"))
     manifest = json.loads((evidence / "raw39-la-source-manifest.json").read_text(encoding="utf-8"))
@@ -203,16 +240,7 @@ def prepare(args: argparse.Namespace) -> int:
     ]
     assert len(raw39_entries) == 1
     raw39_entry = raw39_entries[0]
-    generator = REPO / "im-results/agent11-raw39/prepare_raw39la_frontier.py"
-    subprocess.run(
-        [
-            sys.executable, str(generator),
-            "--work", str(work / "raw39-la-source-build"),
-            "--out", str(output),
-        ],
-        cwd=REPO,
-        check=True,
-    )
+    run_raw39la_generator(work, output, str(raw39_producer["source_revision"]))
     raw39_source = output / "Raw39LAComplete.lean"
     raw39_objects = list(work.rglob("Raw39LAComplete.olean"))
     assert raw39_objects, "missing Raw39LAComplete object in reconstructed Canonical37 environment"
