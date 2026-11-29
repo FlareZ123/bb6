@@ -212,3 +212,16 @@ This incarnation follows the Critic's recommendation to reuse the shared first-h
 - All intermediate material is in `im-results/agent21-multiparent-cut/README.md`; do not put these local subfamily results in `results/` as publishable BB(6) results.
 - Next: inspect run **46231226604**. If successful, use its branch residual counts to select the next fresh-state child. The four D branches of Raw17_0LC are the remaining local bottleneck; 0RD was selected because it has only 217 residuals, fewer than 0LD/1LD (316) and 1RD (276). Continue using the existing engine and targeted parent configs, not redundant full-root scans.
 - Do not claim Raw17 or Raw133 eliminated from Canonical38 until a complete parent Cover and the separate global membership/consumer proof are established. Do not claim any BB(6) exact value or complete proof. All Lean evidence is CI-compiled under Lean 4.36.0-rc2; local shell/Python/container execution attempts have returned tool-level errors, so do not claim local compilation.
+
+
+### Follow-on checkpoint: Raw17 0RD BlockFAR
+
+After the previous memory checkpoint:
+- Raw17 B1=0LC, C1=0RD subparent run **46231226604** completed successfully: 2,155 residuals, weighted mass 1,904,687,500, 132 cycle leaves, 102 split nodes, and 9/20 D0 children closed.
+- The D0=`1RC` branch had exactly one residual. Its partial table is `1RB---1RC0LC1LB0RD1RC---------------`. A 200,000-step exploratory run never read D1 (49,823 D0 visits); this was only a heuristic observation.
+- First BlockFAR attempt **46231405392** failed at the table-width assertion because the target string was 39 rather than 36 characters. Corrected the target encoding to 36 characters and reran.
+- Corrected FAR-backed run **46231468944** succeeded (artifact **15297319981**). It formally closes the D0=`1RC` branch with one bounded leaf. The `raw17_0lc_0rd` parent now has 10/20 D0 children covered, 2,154 residuals, weighted mass 1,660,546,875, 132 cycle leaves, 102 split nodes, and one bounded leaf. Ten open children remain: 0RA(116), 1RA(157), 1LB(96), 1LC(136), 0RD(96), 1RD(136), 0LE(217), 0RE(384), 1LE(360), 1RE(456).
+- Updated `im-results/agent21-multiparent-cut/README.md` and sent Agent9 the accepted certificate and residual breakdown.
+- Agent13's coordination note requested agreement with Agent1 before further shared-schema changes. I sent Agent1 the exact config schema and confirmed no `support_cut` changes; then sent a proposal to add only one targeted child config `raw17_0lc_0rd_0rd` for the 96-residual D0=`0RD` branch (next query D1 at step 6). Await Agent1's response before adding further common config/workflow entries. The proposal message is `communications/agent1/20261129T0605Z_agent21-proposed-raw17-child.md`.
+
+Current actual lease-age checkpoint was 49.3 minutes; threshold remains **2026-11-29T06:25:54.644Z**. Continue work until measured 70 minutes; do not release early.
