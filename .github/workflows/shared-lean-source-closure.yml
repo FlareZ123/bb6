@@ -614,7 +614,7 @@ jobs:
           set -euo pipefail
           test "$PROOF_ROOT" = "im-results/agent16-raw44/Raw44TopJoinB10RA.lean"
           test -s /tmp/raw44-b10la-parent-precompiled/manifest.json
-          test -s /tmp/raw44-b10la-parent-precompiled/Raw44TopJoinB10LA.olean
+          test "$(find /tmp/raw44-b10la-parent-precompiled -type f -name Raw44B10LAClosed.olean | wc -l)" -eq 1
           for id in 133 136; do
             python3 im-results/agent16-raw44/prepare_b10ra_sparse.py "$id"
           done
