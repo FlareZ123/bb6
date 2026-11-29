@@ -1,4 +1,4 @@
-import TertiaryHeadAlignment
+import F421PairedProjection
 import F421NextSecondarySeed
 import F421PrimaryEvents
 
@@ -22,9 +22,10 @@ theorem crossDirect_strictFinish_shift
       have h2B : 1 ≤ 2 * B := by omega
       simp only [crossDirect, strictFinish, F421PrimaryEvents.shift]
       rw [ih (z := c) (B := 2 * B) (x := c.q - (2 * B - 1)) h2B]
-      simp only [F421PrimaryEvents.shift, Nat.pow_succ]
       simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
-      congr 2 <;> omega
+      simp only [List.length_cons, Nat.pow_succ]
+      rw [show c.q-(B*2-1)-1=c.q-B*2 by omega]
+      simp only [Nat.mul_comm (2^cs.length) 2, List.cons_append]
 
 /-- The one-scale specialization used at a tertiary zero crossing. -/
 theorem crossDirect_strictFinish_one
@@ -63,6 +64,7 @@ theorem tZeroNext_eventStep
           tZeroNext a b cs =
             (2 * N - 1, N + 2 * A + 1,
               strictFinish 1 (crossDirect bA z.p zs)) := by
+        have hn : 0<2^(zs.length+1) := Nat.pow_pos (by decide)
         simp [tZeroNext, hA, N, bA] <;> omega
       have hzero :
           zeroEventStep a (crossDirect b 4 cs) =
@@ -103,7 +105,9 @@ theorem tNext_eventStep
           tNext a b cs =
             (2 * N - 1, N + 3 + 2 * (A + B),
               strictFinish 1 (crossDirect bB z.p zs)) := by
-        simp [tNext, hA, hB, N, bB] <;> omega
+        have hn : 0<2^(zs.length+1) := Nat.pow_pos (by decide)
+        simp [tNext, hA, hB, N, bB]
+        exact ⟨by omega, by omega, by congr 2; omega⟩
       have hstep :
           F421PrimaryEvents.step a (crossDirect b 4 cs) =
             (2 * N - 1,
@@ -129,9 +133,9 @@ theorem tNext_primary
     (hg : primary (k + 1) a b cs) :
     let (a', b', ds) := tNext a b cs
     primary k a' b' ds := by
-  have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨0, 1, true⟩ [] hg
-    (by omega) (by omega) (by simp [tailValid, clear]) (by simp [tailValid, clear])
-    rfl (by omega)
+  have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨1, 1, true⟩ [] hg
+    (by omega) (by omega) (by simp [tailValid]) (by simp [clear])
+    rfl (by decide)
   exact hcycle.1
 
 /-- The source primary invariant guarantees that the second drain is nonempty. -/
@@ -161,7 +165,7 @@ theorem tNext_eventStep_of_primary
 theorem tIter_eventIter
     (k a b : Nat) (cs : List PC)
     (hg : primary k a b cs) :
-    let (a', b', ds) := tIter k (a, b, cs)
+    let (_a', b', ds) := tIter k (a, b, cs)
     F421PrimaryEvents.birthIterate k a (crossDirect b 4 cs) =
       crossDirect b' 4 ds := by
   induction k generalizing a b cs with
