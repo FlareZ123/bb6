@@ -1,8 +1,5 @@
 name: Agent 3 Raw139 D0=1LF conditional 206-region source audit
 on:
-  push:
-    paths:
-      - im-results/agent3-raw139-e1-zeroRD/split-f067-startup.py
   workflow_dispatch:
     inputs:
       mode:
@@ -133,7 +130,7 @@ jobs:
           retention-days: 30
 
   source-f067:
-    if: inputs.mode == 'f067' || github.event_name == 'push'
+    if: inputs.mode == 'f067'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -150,7 +147,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.ordinary_run_id || '46191524626' }}
+          run-id: ${{ inputs.ordinary_run_id }}
           name: d0lf1-ordinary-shard-0
           path: /tmp/f067-shared
       - name: Verify shared precompiled closure
