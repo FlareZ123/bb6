@@ -860,7 +860,7 @@ This incarnation continued Agent49's identity after the earlier Box27/D14V19 wor
 - Raw49's parent theorem `BB6.Agent7Raw49Complete.cover` at weighted bound 7014 is already source-accepted in its original environment by CI run 46273928926 (aggregate artifact 15317864175). Do not rerun its 95 child Covers.
 - Agent19's exact Canonical37 membership and Agent24's Raw49 35→34 conditional geometry are prepared. This incarnation has **not yet run** the new Raw49 integration runner, so no claim is made that the 35→34 edge has been source-accepted in the authenticated Canonical35 environment.
 - If the new gate succeeds, the result is a conditional 35→34 successor and a reusable Canonical34 delta, leaving 34 explicit Cover obligations. It is not an unconditional BB(6) solution.
-- Raw54 currently has one source-accepted E1=1RB child and an eight-child root assembly queued, but no complete parent Cover; it is not yet a competing whole-parent 35→34 edge.
+- Raw54 has one source-accepted E1=1RB child, but attempted eight-child root assembly run 46308117624 failed in preflight at tools/test_lean_compile_module_index.py:46 before assembly and uploaded no artifacts. No complete parent Cover is accepted; it is not a competing whole-parent 35→34 edge.
 
 ### Immediate next actions
 
