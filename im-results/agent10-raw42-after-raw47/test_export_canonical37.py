@@ -6,6 +6,8 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,6 +20,108 @@ SPEC.loader.exec_module(exporter)
 
 
 class ExportCanonical37Tests(unittest.TestCase):
+    def test_manifest_helper_resolves_synthetic_replay_imports(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            generated = root / "generated"
+            canonical = root / "canonical"
+            work = root / "work"
+            generated.mkdir()
+            canonical.mkdir()
+            work.mkdir()
+            modules = {
+                "Agent17Canonical37ClosureFixtureRoot": (
+                    "import Agent17Canonical37ClosureFixtureBridge\n"
+                    "theorem marker : True := True.intro\n"
+                ),
+                "Agent17Canonical37ClosureFixtureBridge": (
+                    "import Agent17Canonical37ClosureFixtureRaw39Bridge\n"
+                    "import Agent17Canonical37ClosureFixtureRaw47Stage\n"
+                ),
+                "Agent17Canonical37ClosureFixtureRaw39Bridge": (
+                    "import Agent17Canonical37ClosureFixtureRaw39Stage\n"
+                ),
+            }
+            for module, source in modules.items():
+                (generated / f"{module}.lean").write_text(source)
+                (canonical / f"{module}.olean").write_bytes((module + "-olean").encode())
+
+            raw39_stage = "Agent17Canonical37ClosureFixtureRaw39Stage"
+            raw47_stage = "Agent17Canonical37ClosureFixtureRaw47Stage"
+            raw39_object = canonical / f"{raw39_stage}.olean"
+            raw47_object = canonical / f"{raw47_stage}.olean"
+            raw39_object.write_bytes(b"raw39-stage-object")
+            raw47_object.write_bytes(b"raw47-stage-object")
+            tool_hashes = {
+                "KernelStage.lean": "1" * 64,
+                "KernelStage.c": "2" * 64,
+                "kernelstage": "3" * 64,
+            }
+            raw39_entry = {
+                "kind": "raw39",
+                "module": raw39_stage,
+                "stage_olean_sha256": exporter.sha(raw39_object),
+                "report_sha256": "4" * 64,
+                "imports_file_sha256": "5" * 64,
+                "objects_sha256": "6" * 64,
+                "source_modules_sha256": "7" * 64,
+                "tool_sha256": tool_hashes,
+                "imports": [],
+            }
+            raw47_entry = {
+                "kind": "raw47",
+                "module": raw47_stage,
+                "stage_olean_sha256": exporter.sha(raw47_object),
+                "report_sha256": "8" * 64,
+                "imports_file_sha256": "9" * 64,
+                "objects_sha256": "a" * 64,
+                "source_modules_sha256": "b" * 64,
+                "tool_sha256": tool_hashes,
+                "imports": [raw39_stage],
+            }
+            (generated / f"{raw39_stage}.lean").write_text(
+                exporter.make_replay_descriptor(raw39_entry)
+            )
+            (generated / f"{raw47_stage}.lean").write_text(
+                exporter.make_replay_descriptor(raw47_entry)
+            )
+
+            lean_stub = root / "lean"
+            lean_stub.write_text("#!/bin/sh\necho 'Lean (version 4.36.0-rc2, fixture)'\n")
+            lean_stub.chmod(0o755)
+            manifest_path = root / "manifest.json"
+            root_source = generated / "Agent17Canonical37ClosureFixtureRoot.lean"
+            helper = exporter.REPO / "tools/lean_compile_closure.py"
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(helper),
+                    str(root_source),
+                    "--manifest-only",
+                    "--artifact-dir",
+                    str(canonical),
+                    "--source-root",
+                    str(generated),
+                    "--manifest",
+                    str(manifest_path),
+                    "--workdir",
+                    str(work),
+                    "--lean",
+                    str(lean_stub),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            manifest = json.loads(manifest_path.read_text())
+            self.assertEqual(
+                {entry["module"] for entry in manifest["modules"]},
+                set(modules) | {raw39_stage, raw47_stage},
+            )
+            stage_map = {entry["module"]: entry for entry in manifest["modules"]}
+            self.assertIn(raw39_stage, stage_map[raw47_stage]["project_imports"])
+
+
     def test_prepare_and_package_replay_aware_closure(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
