@@ -3,7 +3,7 @@ import FARCheck
 
 set_option maxHeartbeats 0
 namespace BB6.Agent6H1142
-open BB6Coverage BB6Coverage.Agent31Pump
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay
 
 def p : PartialMachine := FAR.fromCodes [7,21,11,16,14,8,19,13,6,1,11,24]
 
@@ -273,6 +273,53 @@ theorem never_of_safe_gates (h : ∀ n, fatalGate (orbit n) = false)
   | zero => exact seed_section
   | succ n ih => exact (return_iff_safe _ ih).2 (h n)
 
+
+/-- The exact C0 return rule on the blank-rooted family.  The right stack
+    remains empty and each section inserts one 0111 block beyond the
+    fixed 011 head/left-neighbor prefix. -/
+def H1142Tail : Nat → List Bool
+  | 0 => []
+  | n+1 => false :: true :: true :: true :: H1142Tail n
+
+def H1142Stack (n : Nat) : List Bool :=
+  false :: true :: true :: H1142Tail n
+
+theorem nextSection_stack_general (W : List Bool) :
+    (nextSection (cfg 2 (false :: true :: true :: W) [])).z =
+      cfg 2 (false :: true :: true :: false :: true :: true :: true :: W) [] := by
+  simp [nextSection, tick, dScan, eScan, aScan, aZero, cFinish]
+
+/-- Exact closed form for every section of the authentic blank orbit. -/
+theorem orbit_stack (n : Nat) :
+    orbit n = cfg 2 (H1142Stack n) [] := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      change (nextSection (orbit n)).z = cfg 2 (H1142Stack (n+1)) []
+      rw [ih]
+      change (nextSection (cfg 2 (false :: true :: true :: H1142Tail n) [])).z =
+        cfg 2 (H1142Stack (n+1)) []
+      rw [nextSection_stack_general]
+      simp [H1142Stack, H1142Tail]
+
+/-- The fatal F1 gate is false at every authentic section. -/
+theorem orbit_safe (n : Nat) : fatalGate (orbit n) = false := by
+  rw [orbit_stack]
+  simp [fatalGate, H1142Stack, afterOnes, threeOnes, twoOnes]
+
+/-- The exact partial machine has no halting completion. -/
+theorem never_halts (m : Machine) (hm : compatible p m) : NeverHalts m :=
+  never_of_safe_gates orbit_safe m hm
+
+/-- Consequently the exact H1142 partial table is a Cover at every bound. -/
+theorem cover (B : Nat) : Cover (WeightedBound B) p :=
+  .leaf p (fun m hm => weighted_never B m (never_halts m hm))
+
+#print axioms nextSection_stack_general
+#print axioms orbit_stack
+#print axioms orbit_safe
+#print axioms never_halts
+#print axioms cover
 #print axioms fatalGate_exact
 #print axioms return_iff_safe
 #print axioms never_of_safe_gates
