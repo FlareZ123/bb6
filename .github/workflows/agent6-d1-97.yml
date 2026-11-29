@@ -268,6 +268,18 @@ jobs:
           fi
           if [[ "${{ inputs.full_83_frontier }}" == "true" ]]; then
           if [[ "${{ inputs.full_d8_parent }}" != "true" ]]; then echo "full_83_frontier requires full_d8_parent=true"; exit 2; fi
+          # The child artifacts depend on the direct packed checker, built in
+          # the producing job's core directory but absent from its branch artifact.
+          fast=im-results/agent6-raw139-d1-zeroRD/d6-pipeline
+          LEAN_PATH="$lp" lean -o "$map/D1PackedTable.olean" "$fast/D1PackedTable.lean" | tee .tmp/d1packedtable.log
+          LEAN_PATH="$lp" lean -o "$map/D1Direct.olean" "$fast/D1Direct.lean" | tee .tmp/d1direct.log
+          for spec in "9:17:.tmp/d9c17" "6:0:.tmp/d6c0" "6:4:.tmp/d6c4" "6:6:.tmp/d6c6" "6:9:.tmp/d6c9" "6:16:.tmp/d6c16"; do
+            rest="${spec#*:}"; code="${rest%%:*}"; root="${rest#*:}"; d0="${spec%%:*}"
+            grep -F "FINAL" "$root/compile.log"
+            grep -F " 0 []" "$root/compile.log"
+            grep -F "'D${d0}C$code.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$root/src/logs/D${d0}C${code}Parent.log"
+            ! grep -REq 'sorryAx|ofReduceBool' "$root/src/logs"
+          done
           LEAN_PATH="$lp" lean -o "$map/D1D9Parent.olean" im-results/agent6-raw139-d1-zeroRD/d9-pipeline/D1D9Parent.lean | tee .tmp/d9parent.log
           LEAN_PATH="$lp" lean -o "$map/D1SecondLevel83Closed.olean" im-results/agent6-raw139-d1-zeroRD/D1SecondLevel83Closed.lean | tee .tmp/d83closed.log
           fi
@@ -312,7 +324,7 @@ jobs:
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d89.log
           fi
           if [[ "${{ inputs.full_83_frontier }}" == "true" ]]; then
-          ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d9parent.log
+          ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d1packedtable.log .tmp/d1direct.log .tmp/d9parent.log
           ! grep -Eq 'sorryAx|ofReduceBool' .tmp/d83closed.log
           fi
       - uses: actions/upload-artifact@v4
@@ -334,6 +346,10 @@ jobs:
             .tmp/d91bound.log
             .tmp/d88parents.log
             .tmp/d89.log
+            .tmp/d1packedtable.log
+            .tmp/d1direct.log
+            .tmp/map/a6-reductions/build/D1PackedTable.olean
+            .tmp/map/a6-reductions/build/D1Direct.olean
             .tmp/d9parent.log
             .tmp/d83closed.log
             .tmp/map/a6-reductions/build/D1D9Parent.olean
