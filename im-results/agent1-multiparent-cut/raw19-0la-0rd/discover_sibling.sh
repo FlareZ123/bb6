@@ -17,7 +17,17 @@ env -u BB6_LATE_STATE ./discover "1RB${branch}1RC---0LC0LA------------------" 4 
 ./search root.open first.cert first.unknown 5000 0 2>&1 | tee first.log
 ./search first.unknown second.cert hard.open 100000 2 2>&1 | tee second.log
 # mine.py classifies finite-hole queries separately from candidate motifs.
-python3 mine.py hard.open motifs.tsv late.tsv
+python3 - <<'PY'
+from pathlib import Path
+from mine import mine
+with open('motifs.tsv','w') as out,open('late.tsv','w') as late:
+    for t in Path('hard.open').read_text().splitlines():
+        data,hole=mine(t)
+        if hole is not None:
+            late.write(f'{t} {hole[0]} {hole[1]}\n')
+        else:
+            out.write(data[0]+'\n')
+PY
 ./explore motif motifs.tsv motif.cert counts.open 100000 2>&1 | tee motif.log
 ./explore counts counts.open counts.cert phase.open 100000 2>&1 | tee counts.log
 ./explore phasegram phase.open phase.cert residual.tsv 100000 2>&1 | tee phase.log
