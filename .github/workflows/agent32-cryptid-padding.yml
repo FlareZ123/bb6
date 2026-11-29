@@ -45,7 +45,7 @@ jobs:
         if: inputs.target == 'four_root_anchor_bridge' || inputs.target == 'd2_first_exception_rejoin'
         env:
           TARGET: ${{ inputs.target }}
-          LEAN_PATH: im-results/agent31-cryptid-boundary:im-results/agent25-cryptid-doublezero:im-results/agent32-cryptid-third:im-results/agent32-cryptid-padding:im-results/agent35-cryptid-code:im-results/agent35-d-regular-certificate:im-results/agent2-cryptid-continuity:im-results/agent36-cryptid-trace:im-results/agent26-d-phase-bands:im-results/agent31-d-exceptional:im-results/agent2-packet-shift:im-results/agent2-root-language-exit:im-results/agent37-d2-root
+          LEAN_PATH: im-results/agent31-cryptid-boundary:im-results/agent25-cryptid-doublezero:im-results/agent32-cryptid-third:im-results/agent32-cryptid-padding:im-results/agent35-cryptid-code:im-results/agent35-d-regular-certificate:im-results/agent2-cryptid-continuity:im-results/agent36-cryptid-trace:im-results/agent26-d-phase-bands:im-results/agent31-d-exceptional:im-results/agent2-packet-shift:im-results/agent37-d2-root
         run: |
           set -euo pipefail
           python3 -m pip install --quiet filelock
@@ -104,8 +104,6 @@ jobs:
           if [[ "$TARGET" == "four_root_anchor_bridge" ]]; then
             EXTRA_MODULES=SourceSectionBandsAdapter.lean,FourRootSectionPath.lean bash im-results/agent32-d-growth-bands/reproduce.sh
           else
-            R=im-results/agent2-root-language-exit
-            lean -o "$R/DRegularFirstExit.olean" "$R/DRegularFirstExit.lean" 2>&1 | tee /tmp/d2-first-exit.log
             C=im-results/agent35-cryptid-code
             lean -o "$C/EDouble.olean" "$C/EDouble.lean"
             lean -o "$P/EZeroPair.olean" "$P/EZeroPair.lean"
@@ -116,7 +114,7 @@ jobs:
             lean -o "$Z/BoundaryBZero.olean" "$Z/BoundaryBZero.lean"
             X=im-results/agent37-d2-root
             lean -o "$X/BlankD2FirstExceptionRejoin.olean" "$X/BlankD2FirstExceptionRejoin.lean" 2>&1 | tee /tmp/d2-first-exception.log
-            if grep -Eq 'sorryAx|native_decide' /tmp/d2-first-exit.log /tmp/d2-first-exception.log; then
+            if grep -Eq 'sorryAx|native_decide' /tmp/d2-first-exception.log; then
               echo "Forbidden axiom or native_decide in D2 first-exception proof"
               exit 1
             fi
