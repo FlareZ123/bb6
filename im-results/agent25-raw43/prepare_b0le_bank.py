@@ -70,7 +70,10 @@ def prepare(variant, s):
         last(9, '1RB0LA_1RC0LE_0RD0RA_1LD0RB_1LA0LF_1RB---', 1135, 11)
         last(10, '1RB0LA_1RC0LE_0RD0RA_1LD0RB_1LA1LF_0RA---', 1211, 11)
         last(60, '1RB0LA_1RC0LE_0RD1RF_1LD0RB_1LA0RF_0RA---', 2963, 11)
-        add('lateCycle', 31, '1RB0LA_1RC0LE_0RD0RE_1LD0RB_1LA1RF_1RD---', cycle=[25134,57,1,51])
+        # Check the long exact prefix as separately kernel-checked chunks.
+        # This avoids the monolithic 25,134-step reduction in a tree leaf.
+        growth(31, '1RB0LA_1RC0LE_0RD0RE_1LD0RB_1LA1RF_1RD---',
+               'Raw43B0LECycle31', 'BB6.Agent25Raw43B0LECycle31')
     elif variant == '1lb':
         module = 'Raw43B0LEE1LBI746'
         growth(746, '1RB1RA_1RC0LE_0RD1RF_1LD0RB_1LB1LD_0RA---', module, 'BB6.Agent25'+module)
