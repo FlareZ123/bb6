@@ -215,6 +215,53 @@ theorem haltPredicate_iff (n : Nat) :
   · intro h
     exact ⟨h.2.1, h.2.2⟩
 
+/-- If the machine never reaches its halt predicate, its credit is
+    nonnegative at every prefix.  The only negative transition is the
+    odd-a step from credit zero, which is exactly haltPredicate. -/
+theorem balance_nonnegative_of_no_halt
+    (h : ∀ n, ¬ haltPredicate n) : ∀ n, 0 ≤ balance n := by
+  intro n
+  induction n with
+  | zero => simp [balance]
+  | succ n ih =>
+      by_cases he : a n % 2 = 0
+      · have hs : balance (n + 1) = balance n + 2 := by
+          simp [balance, he]
+        rw [hs]
+        omega
+      · have ho : a n % 2 = 1 := by omega
+        have hs : balance (n + 1) = balance n - 1 := by
+          simp [balance, ho]
+        have hnot : balance n ≠ 0 := by
+          intro hz
+          apply h n
+          change balance (n + 1) = -1 ∧ w n = 0
+          constructor
+          · rw [hs, hz]
+            norm_num
+          · have hw := w_eq_a_complement n
+            omega
+        rw [hs]
+        omega
+
+/-- Exact nonhalting criterion: the minimal-word prefix must contain at
+    least one 1 for every three processed digits.  This is equivalent to
+    nonnegative Aiter credit at every prefix, not merely an asymptotic
+    frequency statement. -/
+theorem no_halt_iff_prefix_weight :
+    (∀ n, ¬ haltPredicate n) ↔ ∀ n, n ≤ 3 * ones n := by
+  constructor
+  · intro h n
+    have hb := balance_nonnegative_of_no_halt h n
+    rw [balance_as_minimal_word] at hb
+    omega
+  · intro h n hn
+    change balance (n + 1) = -1 ∧ w n = 0 at hn
+    have hneg : balance (n + 1) = -1 := hn.1
+    have hprefix := h (n + 1)
+    rw [balance_as_minimal_word] at hneg
+    omega
+
 /-- The four possible halt indices below 13 are excluded exactly. -/
 theorem no_halt_before_13 (n : Nat) (hn : n < 13) : ¬ haltPredicate n := by
   intro h
