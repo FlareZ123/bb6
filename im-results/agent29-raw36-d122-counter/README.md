@@ -1,8 +1,8 @@
 # D122 counter certificates
 
-**Status (29 November 2026): two original-source kernel-checked nonhalting cylinders; one is a genuine miss of the recent D122 candidate transfer. D122 and Raw36 remain open.**
+**Status (29 November 2026, 12:49 UTC): 12 original-source kernel-checked nonhalting cylinders (11 recent-transfer misses plus the older triple counter). The exact candidate/proof union leaves 51 of 4,868 OPEN keys. D122 and Raw36 remain open.**
 
-The D1=1RE parent is `1RB---_1RC---_0RD---_0LD1RE_------_------`. Its authenticated scout census (run 46122807180, artifact 15254597601, ZIP SHA256 dc9b58c67c17f8531d73a770748995a92e203f2710c5d0e1ce1f0e5f328563f4) contains 5,085,721 tree nodes and 4,868 OPEN literal tables. Recent transfer [run 46254164056](https://github.com/FlareZ123/bb6/actions/runs/46254164056), artifact 15308242061 (ZIP SHA256 a868b0b75d1fe58ab342c71560b30660ad05f0eb2bdb24a5e5b86aa086a9ef8b), finds 2,345 FAR and 2,336 structured candidates and leaves exactly 187 keys. These are candidate certificates, not a source-accepted parent Cover. The triangular counter is in that exact remaining.txt; the triple counter is already in the covered portion. The existing residual solver was dispatched against precisely this transfer run at approximately 12:18 UTC; its output must be merged by exact key.
+The D1=1RE parent is `1RB---_1RC---_0RD---_0LD1RE_------_------`. Its authenticated scout census (run 46122807180, artifact 15254597601, ZIP SHA256 dc9b58c67c17f8531d73a770748995a92e203f2710c5d0e1ce1f0e5f328563f4) contains 5,085,721 tree nodes and 4,868 OPEN literal tables. Recent transfer [run 46254164056](https://github.com/FlareZ123/bb6/actions/runs/46254164056), artifact 15308242061 (ZIP SHA256 a868b0b75d1fe58ab342c71560b30660ad05f0eb2bdb24a5e5b86aa086a9ef8b), finds 2,345 FAR and 2,336 structured candidates and leaves exactly 187 keys. These are candidate certificates, not a source-accepted parent Cover. The triangular counter is in that exact remaining.txt; the triple counter is already in the covered portion. Residual solver [run 46261632364](https://github.com/FlareZ123/bb6/actions/runs/46261632364), artifact 15310797834, ZIP SHA256 aabf312799e876fb425c88b869130d92ea2077af18d7eb81cf22965edb4b10dc, found 130 candidates (9 late-hole, 89 periodic-transfer, 20 adaptive-suffix, 12 opaque-pump); 57 keys remain. The job deliberately exited 1 because the remaining set is nonempty; artifact uploaded successfully. Six new source-certified counters are in those 57; five overlap its candidate bank. Exact union leaves 51 keys, not 46. Candidate rows still require source acceptance.
 
 ## Triangular counter: new exact source theorem
 
@@ -14,6 +14,35 @@ Literal `1RB1LA_1RC0LE_0RD---_0LD1RE_0LA1RF_1RD0RB`. All 25 C1 completions never
 Exact blank entry: X(0,0) at step 54. Uniform finite arbitrary-tail transition reduction gives X(a,b+1)→X(a+1,b) and Y(a,b+1)→Y(a+1,b), each in 26 steps. The two boundary rules are X(a,0)→Y(0,a) in 40+4a steps and Y(a,0)→X(0,a+1) in 54+4a steps. Their proofs split at the A1 leftward unary scan (4a+6 and 4a+9 moves respectively), then apply the same fixed 21-step tail rule. Induction on b composes the transfer rules.
 
 Consequently X(n,0)→X(n+1,0) in exactly 120+60n steps. The checked epoch_time theorem gives exact blank-root return time 54+90n+30n² for every n. The never theorem uses the original raw-machine bridge never_of_growth and arbitrary positive-cost epochs; no finite simulation bound or assumption about C1 is used.
+
+## Four-cell binary counter family
+
+[Raw36D122FourCounter.lean](../agent29-raw36/Raw36D122FourCounter.lean), commit ce89646e3c0fb37c71ec0d65e3282947bf195bc1 (blob ef0cd6bcaf6fa5cbf4d11a9057fe3fb8ad4dd274), proves universal nonhalting for four literal partial tables:
+
+| Variant | Literal | Entry | Increment cost |
+|---|---|---:|---:|
+| v0 | `1RB0LD_1RC1LA_0RD0RB_0LD1RE_1RF---_1LB0RF` | 82 | 64+8c |
+| v1 | `1RB1LC_1RC0RB_0RD0LD_0LD1RE_1RF---_1LA0RF` | 82 | 64+8c |
+| v2 | `1RB1LE_1RC0RB_0RD---_0LD1RE_1RF0LD_1LA0RF` | 82 | 64+8c |
+| v3 | `1RB1LE_1RC1LD_0RD---_0LD1RE_1RF0RB_1LA0RF` | 102 | 80+8c |
+
+Here c counts leading one bits (little-endian). Common C-section left 0101(0000)^k011 and right 0 followed by four-cell digits. F sweeps carry blocks, D sweeps reset blocks. Induction on digit list and arbitrary-tail four-zero sweep establish binary successor. These four tables and the triangular counter overlap the 130 residual-search candidates; do not subtract again.
+
+## Base-four counter families (six genuine remaining misses)
+
+[Raw36D122BaseFour.lean](../agent29-raw36/Raw36D122BaseFour.lean), commit c1fc919c83156aa3fc6d441e4ba903bfed047061, blob 2dce3355e630ec9b4e6ccff7427764c081a48641, proves `1RB1LD_1RC0RB_0RD---_0LD1RE_1LA0RF_1LE0RF` never halts for all C1 completions. A0 left 01, right 11 followed by base-four encoding, entry step 33. Blocks 00000, 11000, 00110, 11111 encode digits 0..3; terminal 1 shortened to 110. B1 erases leading digit-3 blocks, D0 restores zeros, exact branch increments first non-3. Each carry adds 10 steps. Base costs 20, 24, 24 for nonterminal 0,1,2; terminal 3 overflow 30.
+
+[Raw36D122BaseFourVariants.lean](../agent29-raw36/Raw36D122BaseFourVariants.lean), commit cc069dc582059d7de3c6bcd04ca608dcc6e213ee, blob 6f8e9364c3765f3b0d9c9a9348a3a3b802a80abb, proves five further tables with prefix `1RB1LD_1RC0RB_0RD---_0LD1RE_1LA0RF_`:
+
+| Variant | F transitions | Digit width | Digit-2 cost |
+|---|---|---:|---:|
+| lc | 1LC1LA | 6 | 26 |
+| ld | 1LD1LA | 5 | 22 |
+| le | 1LE1LA | 5 | 20 |
+| rd | 1RD1LA | 6 | 26 |
+| re | 1RE1LA | 6 | 24 |
+
+A0 right 1 followed by encoding, blank entry step 27. Width-w blocks 0^w, 11 0^(w-2), 0011 0^(w-4), 1^w; terminal 1 and 2 shortened to 110 and 00110. Costs 16 for digit 0, 20 for digit 1, listed cost for digit 2, plus 2w per carry; terminal 3 overflow 16+2w. All six base-four tables are in the exact 57-key residual after CI candidate search; all six have source-checked universal C1 nonhalting.
 
 ## Triple-cell binary counter (already in recent candidate bank)
 
@@ -31,7 +60,7 @@ Induction on k gives reset; induction on xs gives carry-return. Hence D(0,xs)→
 
 ## Original-source compiler evidence
 
-Recompiled all five dependency sources extracted from accepted original-source artifact 15268397082 (ZIP SHA256 6a902934fd4a9632d76c45352a9d20934d021c9900c628e12dc2ef680079ff64), in this order: Frontier, Symmetry, RootShift, SparseZipper, SweepPumping. Lean 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, locally compiled both counter sources. Both never theorems and the triangular epoch_time theorem report exactly [propext, Quot.sound]; no sorryAx or native_decide. Source SHA256 pins:
+Recompiled all five dependency sources extracted from accepted original-source artifact 15268397082 (ZIP SHA256 6a902934fd4a9632d76c45352a9d20934d021c9900c628e12dc2ef680079ff64), in this order: Frontier, Symmetry, RootShift, SparseZipper, SweepPumping. Lean 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, locally compiled all five counter sources. All never theorems, all counter_step theorems and the triangular epoch_time theorem report exactly [propext, Quot.sound]; no sorryAx or native_decide. Source SHA256 pins:
 
 | File | SHA256 |
 |---|---|
@@ -43,4 +72,4 @@ Recompiled all five dependency sources extracted from accepted original-source a
 | Raw36D122TripleCounter.lean | b94b8523be2d5447e2d31ec5d897b59960f509275f5fdec56b7eced51b99eba7 |
 | Raw36D122Triangular.lean | 5fdf263bf9cdb84c2970520468b7565c89328cb57d2f067f382d076bb759c79d |
 
-Next: merge residual solver output with the triangular theorem by exact literal key and source-check the complete 4,868-key bank against the exhaustive tree. No global roster decrement is claimed. The existing semantic generator supports manual-extra rows; insert a theorem only if its key is otherwise missing, and prove definitional table equality at the original source gate.
+Next: resolve the 51 exact misses outside the authenticated candidate/proof union and source-check the complete 4,868-key bank against the exhaustive tree. No global roster decrement is claimed. The existing semantic generator supports manual-extra rows; insert a theorem only if its key is otherwise missing, and prove definitional table equality at the original source gate.
