@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [n10, gap-two-three-step, low-scale, three-step-strip, weighted-strip, weighted-ultra, weighted-skew, weighted-tight-skew, weighted-tight-skew-n13, four-ray-cone, four-ray-full, eight-ray-full, exact-root-tree, four-ray-generic, raw106-source, raw79-source, raw67-source, raw61-source, raw63-source]
+        options: [n10, gap-two-three-step, low-scale, three-step-strip, weighted-strip, weighted-ultra, weighted-skew, weighted-tight-skew, weighted-tight-skew-n13, four-ray-cone, four-ray-full, eight-ray-full, exact-root-tree, four-ray-generic, raw106-source, raw79-source, raw67-source, raw61-source, raw63-source, kernel-root-run]
         default: n10
 
 permissions:
@@ -37,6 +37,20 @@ jobs:
           lake update
           lake exe cache get
           lake build BusyBeaver.BB6.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+      - name: Check a kernel-reduced #623 root-prefix checkpoint
+        if: inputs.target == 'kernel-root-run'
+        working-directory: cryptids
+        run: |
+          set -euo pipefail
+          cp "../im-results/agent49-parity623/Parity623Source.lean" Agent49ParitySource.lean
+          lake env lean -o .lake/build/lib/lean/Agent49ParitySource.olean Agent49ParitySource.lean 2>&1 | tee agent49-parity-source.log
+          cp "../im-results/agent27-623-gap-two-three-step/RootRunKernelExperiment.lean" RootRunKernelExperiment.lean
+          lake env lean -o .lake/build/lib/lean/RootRunKernelExperiment.olean RootRunKernelExperiment.lean 2>&1 | tee root-run-kernel.log
+          if grep -Eq 'sorryAx|native_decide|Lean\\.ofReduce(Bool|Nat)' root-run-kernel.log; then
+            echo "Unexpected trust dependency in the kernel root-prefix check" >&2
+            exit 1
+          fi
+
       - name: Compile the exact n=10 mass-gap proof chain
         if: inputs.target == 'n10'
         working-directory: cryptids
