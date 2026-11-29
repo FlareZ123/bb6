@@ -1,4 +1,4 @@
-import CryptidsF287
+import CryptidsTapeAdapter
 import Raw139SmallPair
 import Raw139NormalizedCertified19Finite
 import WeightedNonhaltLeafAdapter
