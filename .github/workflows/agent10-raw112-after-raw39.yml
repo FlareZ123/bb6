@@ -264,6 +264,75 @@ jobs:
             "$canonical/Canonical38RootSiblingRefinement.olean" \
             "$canonical/Canonical38RootSiblingCanonicalRefinement.olean" \
             "$out/root-sibling-refinement.json" | tee "$out/object-hashes.txt"
+      - name: Source-check Canonical38 root-sibling second-hole quotient frontier
+        if: ${{ inputs.root_sibling_refinement }}
+        run: |
+          set -euo pipefail
+          work=/tmp/a10-raw112-after-raw39
+          out="$work/root-sibling-second-hole"
+          mkdir -p "$out"
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 import root" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
+          for dep in Raw112ClosedCover FourHoleResidualRoster WeightedTNF CanonicalFrontier RootSiblingFirstHole Canonical38RootSiblingCanonicalRefinement; do
+            test -s "$canonical/$dep.olean" || { echo "Missing authenticated prerequisite object: $dep" >&2; exit 1; }
+          done
+          lean --version | tee "$out/lean-version.txt"
+          set +e
+          LEAN_PATH="$canonical" lean -j1 -o "$canonical/RootSiblingSecondHole.olean" \
+            im-results/agent47-rooted-tnf/RootSiblingSecondHole.lean 2>&1 | tee "$out/compile.log"
+          compile_status=${PIPESTATUS[0]}
+          set -e
+          if [ "$compile_status" -ne 0 ]; then
+            echo "Lean compilation failed with status $compile_status" >&2
+            exit "$compile_status"
+          fi
+          grep -q "secondCanonicalRoster_sound" "$out/compile.log"
+          ! grep -E "sorryAx|native_decide|error:" "$out/compile.log"
+          for theorem in \
+            BB6.Agent47RootSiblingSecondHole.secondHoleGrafts_count \
+            BB6.Agent47RootSiblingSecondHole.secondHoleGrafts_pairs \
+            BB6.Agent47RootSiblingSecondHole.secondWitnessesOK \
+            BB6.Agent47RootSiblingSecondHole.secondWitnesses_count \
+            BB6.Agent47RootSiblingSecondHole.secondTwoStateBranchesOK \
+            BB6.Agent47RootSiblingSecondHole.secondCanonicalBranchCount_eq \
+            BB6.Agent47RootSiblingSecondHole.secondClosedCanonicalBranchCount_eq \
+            BB6.Agent47RootSiblingSecondHole.secondNoncanonicalBranchCount_eq \
+            BB6.Agent47RootSiblingSecondHole.secondCanonicalLocalSound \
+            BB6.Agent47RootSiblingSecondHole.secondCanonicalRoster_sound \
+            BB6.Agent47RootSiblingSecondHole.secondCanonicalReplacementCount \
+            BB6.Agent47RootSiblingSecondHole.secondCanonicalRoster_count \
+            BB6.Agent47RootSiblingSecondHole.secondLevelMassDelta; do
+            python im-results/agent32-raw59/check_axioms.py "$out/compile.log" "$theorem"
+          done
+          cp "$canonical/RootSiblingSecondHole.olean" "$out/"
+          sha256sum im-results/agent47-rooted-tnf/RootSiblingSecondHole.lean \
+            "$canonical/RootSiblingSecondHole.olean" "$out/compile.log" | tee "$out/SHA256SUMS"
+          python3 - <<'PY' "$out/report.json" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$out/lean-version.txt"
+          import json, pathlib, sys
+          out, revision, run_id, lean_version = sys.argv[1:]
+          report = {
+            "status": "lean-source-checked",
+            "source_revision": revision,
+            "workflow_run_id": run_id,
+            "lean_version": pathlib.Path(lean_version).read_text().strip(),
+            "first_level_canonical_roster_entries": 92,
+            "second_hole_grafts": 61,
+            "side_cycle_witnesses": 417,
+            "two_state_invariant_branches": 4,
+            "canonical_ordinary_successors": 984,
+            "closed_canonical_ordinary_successors": 421,
+            "canonical_open_eight_hole_residuals": 563,
+            "noncanonical_ordinary_successors_quotiented": 480,
+            "second_level_roster_entries": 594,
+            "nominal_subfrontier_mass_before": "61 * 25^9",
+            "nominal_subfrontier_mass_after": "563 * 25^8",
+            "nominal_subfrontier_mass_delta": "962 * 25^8",
+            "exact_BB6_proved": False
+          }
+          pathlib.Path(out).write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+          print(json.dumps(report, indent=2))
+          PY
       - name: Source-check Raw55 four-sibling Canonical38 graft
         id: raw55_graft
         if: ${{ inputs.raw55_graft }}
@@ -498,6 +567,16 @@ jobs:
             /tmp/a10-raw112-after-raw39/canonical/CanonicalRosterRefinement.olean
             /tmp/a10-raw112-after-raw39/canonical/Canonical38RootSiblingRefinement.olean
             /tmp/a10-raw112-after-raw39/canonical/Canonical38RootSiblingCanonicalRefinement.olean
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.root_sibling_refinement
+        with:
+          name: canonical38-root-sibling-second-hole
+          path: |
+            /tmp/a10-raw112-after-raw39/root-sibling-second-hole/
+            im-results/agent47-rooted-tnf/RootSiblingSecondHole.lean
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
