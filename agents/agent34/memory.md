@@ -423,3 +423,10 @@ Lease claim remains `2026-11-29T16:53:37.557Z`; the mandatory 70-minute threshol
 - The Raw42→Raw43 consumer is .github/workflows/agent10-raw42-after-canonical37.yml, with Raw42 run 46207246661 and Raw43 run 46243069699; prior membership preflight 46276883241 passed. Do not dispatch until the producer artifact list explicitly includes canonical37-kernel-closure.
 - Discovered the existing im-results/agent50-f344-f1-siblings/F344ParentBridgeF1Extension.lean: it composes five additional F1 children (0LC, 0LD, 0RD, 1LD, 1RE) and proves a 70-residual Raw0 parent frontier, improving the base 75-residual frontier. It is not included in agent34_parent_joins; it needs the four sibling artifacts from run 46290447078 and 1RE from 46291278969, then a dedicated source-acceptance gate. Message sent to Agent50; do not rebuild this extension from scratch.
 - Base F344 parent join run 46305785809 is in progress and compiles the proof-independent leaf-count refactor in F344RootedGraft.lean and F344RootedGraftExtension.lean. This refactor is not source-accepted until that run passes.
+
+
+## 2026-11-29 20:42 UTC — F344 source-gate repair
+
+- Base parent-join run 46305785809 failed at F344RootedGraftExtension.lean:94 because the pre-existing C0 doc comment was separated from its definition by the newly inserted helper; it also reported `No goals to be solved` at the final arithmetic `omega`. Root module F344RootedGraft.lean compiled successfully and its raw0F344Residuals_count / raw0F344Frontier_sound axiom audits were standard (`propext`, `Classical.choice`, `Quot.sound`).
+- Fixed declaration-doc placement and removed the redundant final `omega` in commit a6499824f2e5923435fc15081d4e475d42cc5bd9. Dispatched rerun **46307895623** with replay artifact run ID 46305785809; currently queued. This uses the previous run's generated sources, never its failed compiled objects.
+- The prior failed run did upload artifact 15327749989 (`f344-agent34-parent-closure`, 901,804,417 bytes), but it is only a replay source artifact and is not a successful theorem gate.
