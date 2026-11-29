@@ -52,11 +52,11 @@ if (require.main === module) {
   const fs=require('node:fs');
   const path=require('node:path');
   const base=__dirname;
-  const registry=JSON.parse(fs.readFileSync(path.join(base,'generate-f412-tree-f1.cjs'),'utf8').match(/const known=(\\[.*?\\]);\\n/)[1]);
+  const registry=JSON.parse(fs.readFileSync(path.join(base,'generate-f412-tree-f1.cjs'),'utf8').match(/const known=(\[.*?\]);\n/)[1]);
   const manifest=JSON.parse(fs.readFileSync(path.join(base,'F412F1OpenManifest.json'),'utf8'));
   for(const {src,meta} of generateResidual(manifest,registry)){
     fs.writeFileSync(path.join(base,'F412Residual'+meta.label+'.lean'),src);
-    fs.writeFileSync(path.join(base,'F412Residual'+meta.label+'.json'),JSON.stringify(meta,null,2)+'\\n');
+    fs.writeFileSync(path.join(base,'F412Residual'+meta.label+'.json'),JSON.stringify(meta,null,2)+'\n');
     console.log(meta.label,meta.stats,meta.openVolume);
   }
 }
