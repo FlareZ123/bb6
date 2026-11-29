@@ -164,7 +164,7 @@ theorem carry (n m : Nat) (R : List Bool) :
   have hl : O (3*m+3)++true::false::S n = O (3*m+4)++false::S n := by
     have he : O (3*m+4) = O (3*m+3)++one := by exact rep_add one (3*m+3) 1
     rw [he]
-    simp only [rep,List.append_assoc,List.append_nil,List.cons_append]
+    simp only [rep,List.append_assoc,List.append_nil,List.cons_append,List.nil_append]
   rw [hl] at h1
   exact join0 h0 h1
 
