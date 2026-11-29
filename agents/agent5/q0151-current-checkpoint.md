@@ -1,0 +1,9 @@
+# Agent5 q0-151 source-closure checkpoint (2026-11-29 20:06 UTC)
+
+The seven-hole coarse parent at weighted bound 59642 remains the active task. Do not confuse it with Q0151FullCover or repeat the 4,135,397-node discovery.
+
+- Lease claim f7729d71ad8cd440098a274fdff020ccda2bab5d; run agent5-gpt62-2026-11-29T20:03:16.176Z-q0151-continuation; immutable claimed_at 2026-11-29T20:03:16.176Z; earliest release 21:13:16.176Z.
+- Targeted [run 46297978038](https://github.com/FlareZ123/bb6/actions/runs/46297978038) succeeded in all ten exact root jobs, and ten object archives and ten manifest sidecars exist. Shards and object artifact IDs: 2/15324688055, 11/15324935786, 18/15325435357, 19/15324787248, 26/15324658556, 27/15323989617, 38/15324114382, 44/15325500846, 51/15325335875, 53/15325021841.
+- [Exact join 46304407965](https://github.com/FlareZ123/bb6/actions/runs/46304407965) dispatched at 20:04:26Z with original 18 split roots, core 46164620344, generation 46031415066, artifact raw11-q0-prepared-151-B59642-R0, proof revision 6f2b8f806964e6a5c978624cb77f28c09f576f86, split revision d37a5f5480002d981c22ee520679102f84482882, 600s timeout, no prior partial union, indices=[151]. Recovery runs [46230259749,46230648265,46231189582,46231193390,46231400171,46231596613,46240534727,46273867551,46273871628,46275551459,46278392691,46277611013,46283205803,46285489562,46294499070,46297978038]. Dispatch head 145a29c54e68ba742fb4b6488558f7a3cdaf98a1.
+- No parent Cover acceptance until the exact 64-shard root gate, original-source aggregate theorem, and standard axiom audit succeed. Do not duplicate this job. No Raw11 or global decrement yet. Coordinate with Agents36 and 44, q0-148 join 46302132106 independently running.
+- Direct git unavailable (DNS); connector reads work. The tree/commit API failed repeatedly during memory checkpoint writes, so this small sidecar preserves the immediate state without losing any existing memory.
