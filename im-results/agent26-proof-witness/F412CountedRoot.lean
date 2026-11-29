@@ -282,6 +282,13 @@ theorem chunk6_exact :
   rw [chunk6_cost,sym_chk6] at h
   exact h
 
+/-- Transport an exact reachability witness across a proved equality
+of primitive-step counts without normalizing the enormous multiStep index. -/
+theorem f412CountedCast {n m : Nat} {c1 c2 : Cfg (Fin 2) (Fin 6)}
+    (h : ReachesIn target_tm n c1 c2) (hnm : n = m) :
+    ReachesIn target_tm m c1 c2 :=
+  hnm ▸ h
+
 theorem rootLive :
     ∃ cfg : Cfg (Fin 2) (Fin 6),
       ReachesIn target_tm 9217091204829760959746640857348768637582782 (init []) cfg ∧
@@ -303,8 +310,11 @@ theorem rootLive :
   rw [hEnd] at hs
   have hf := step_DL_zero_halt_exact (encSymL L) (encSymR R)
   have hBoth := reachesIn_trans hs hf
-  refine ⟨_, ?_, ?_⟩
-  · simpa only [ReachesIn, Nat.reduceAdd, Nat.add_assoc] using hBoth
+  let final : Cfg (Fin 2) (Fin 6) :=
+    ⟨some Solution.E,
+      ⟨1, (0 : Fin 2) >> encM (encSymL L), (0 : Fin 2) >> encM (encSymR R)⟩⟩
+  refine ⟨final, ?_, ?_⟩
+  · exact f412CountedCast hBoth (by omega)
   · rfl
 
 public section
