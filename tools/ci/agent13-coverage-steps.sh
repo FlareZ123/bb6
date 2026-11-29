@@ -46,6 +46,14 @@ if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     --provenance-input im-results/agent25-raw55/replay_bidfa.js \
     --provenance-input im-results/agent25-raw43/discover_abstract.js \
     --provenance-input im-results/agent32-raw59/emit_rungram.py \
+    --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
+    --provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp \
+    --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
+    --provenance-input im-results/agent31-three-hole-tnf/generate_sweeps.py \
+    --provenance-input im-results/agent31-three-hole-tnf/generate_four_hole.py \
+    --provenance-input im-results/agent25-raw55/generate.py \
+    --provenance-input im-results/agent25-raw55/Raw55-cut.json \
+    --provenance-input im-results/agent25-raw55/Raw55-open.txt \
     --workdir /tmp/a47-rootsibling --jobs 2 "$target" \
     im-results/agent25-raw55/Raw55Canonical37GraftRBRD.lean | tee /tmp/a47-rootsibling.log
 elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
@@ -1833,8 +1841,8 @@ if [ "$TAG" = RB ]; then
   extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
 fi
 jobs=4
-# RB's eight two-stack automata are the memory-heavy leaves of this branch;
-# serialize more aggressively after the four-worker run was shut down mid-compile.
+# The two largest BiDFA leaves (158, 160) were still compiling when the
+# four-worker source gate was terminated; lower concurrency for the retry.
 if [ "$TAG" = RB ]; then jobs=2; fi
 python tools/lean_compile_closure.py --workdir "$work" --jobs "$jobs" \
   "${extra[@]}" --manifest "$work/manifest.json" --label "raw55-$DIR-complete" \
