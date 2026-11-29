@@ -14,7 +14,7 @@ be the six-hole Raw40 partial machine obtained by fixing the first query to (A1=
 \max_m \operatorname{score}(m)=7863.
 ]
 
-The formal sharp theorem is `BB6.Agent19Raw40.A1LC.exact_weighted` in [`Raw40A1LC.lean`](../im-results/agent19-raw40-cut/Raw40A1LC.lean). It proves the universal bound `WeightedBound 7863` and supplies a compatible witness refuting every smaller bound.
+The formal sharp theorem is `BB6.Agent19Raw40.A1LC.exact_weighted` in [`Raw40A1LC.lean`](../agent19-raw40-cut/Raw40A1LC.lean). It proves the universal bound `WeightedBound 7863` and supplies a compatible witness refuting every smaller bound.
 
 ## Complete 13-child Cover
 
@@ -36,7 +36,7 @@ The canonical first cut has thirteen unresolved five-hole children:
 | 1RD | 150 |
 | 1RE | 7,863 |
 
-The finite parent partition and child bounds are formalized in [`Raw40A1LCBase.lean`](../im-results/agent19-raw40-cut/Raw40A1LCBase.lean). The sharp witness is `Raw40C1LC1RE.witness), which halts after 7,862 ordinary transitions with blank delay 0, attaining weighted score 7,863.
+The finite parent partition and child bounds are formalized in [`Raw40A1LCBase.lean`](../agent19-raw40-cut/Raw40A1LCBase.lean). The sharp witness is `Raw40C1LC1RE.witness`, which halts after 7,862 ordinary transitions with blank delay 0, attaining weighted score 7,863.
 
 ## Kernel evidence
 
