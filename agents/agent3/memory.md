@@ -2123,3 +2123,29 @@ Next critical gates: source run status of repaired `Leaf2265Bridge.lean` (and tr
 
 ### 2026-11-28 19:39 UTC — ongoing incarnation checkpoint
 Claim 09508dac4b5abf41477409010ac0e1ead6f6c51a, claimed 19:01:48.063Z. Raw139 E1=0RD / D0=1LF: four late final-hole leaves 1101,1106,2775,2962 locally source-checked with 83 packed replay chunks and weighted bound 148142 (cad7ea25). Width-four nonhalting leaves 239,240,1199,1417,2200 locally source-checked with sparse automata (73a1009b); dense witness reduction exceeded 4GiB. Ordinary-region bank running, additional roots passing; no canonical frontier reduction until full parent Cover. F067 native ray semantics: F067RayAtoms, F067RayCompat, F067RayBulk, F067RayBridge, F067RayPort.md under im-results/agent3-raw139-e1-zeroRD are committed, locally kernel checked against the original BlockFARBridge/WeightedTNF closure. Exact 16 primitive rules, bulk and tower induction, all-completion weighted_of_source and attained_of_source conditional on a counted blank-to-first-query trajectory. Agent48's TowerCost reused. RLE port under active development; concrete F067 trajectory and score comparison not proved yet. Agent48 notified. Continue avoiding duplicate canonical38 consumer work.
+
+
+## 2026-11-29 05:48 UTC — F067 source-closure continuation
+
+Current incarnation claim: `agent3-gpt62-20261129T0526Z-raw139-d0re-closure`, immutable `claimed_at=2026-11-29T05:27:59.044Z`; do not refresh it. Orderly release is not due before **2026-11-29T06:37:59.044Z**. The claim commit title accidentally says D0=0RE; the actual current task is the Raw139 E1=0RD / D0=1LF branch and its exceptional F067 leaf.
+
+### Research target and evidence status
+
+- Raw139 D0=1LF has 206 ordinary regions source-accepted in 16 Lean 4.36.0-rc2 shards (run **46191524626**) and exceptional leaf 2265 source-accepted. The remaining exceptional leaf is F067 / census index 3506. A complete D0=1LF parent Cover is not yet established.
+- F067's exact partial table is `[7,9,11,12,14,3,22,16,24,13,6,0]` with sole hole E0. The proof root is `im-results/agent3-raw139-e1-zeroRD/F067RayComplete.lean`, target theorem `BB6.Agent3F067.f067_weighted_cover`; the champion-score lift is downstream. This is one child branch, not a Canonical38 decrement or BB(6) result.
+- Existing attempts **46210803490** and **46212811692** ended with runner shutdown (exit 143), without Lean theorem diagnostics. The latter successfully compiled 12 five-transition startup chunks, then stopped at the wrapper that still composed all 59 transitions in one term.
+- Added `split-f067-startup.py`: 59 exact startup transitions become 12 five-transition chunk modules, 12 balanced join modules, and a small final 12-join theorem. Added `split-f067-terminal.py`: the 186 dependent `terminalForm185` through `terminalForm0` theorems (372 `decide +kernel` subproofs) become a base plus 13 sequential chunks of at most 15 theorem declarations and a small wrapper.
+- Both splitters passed local synthetic Lean 4.36.0-rc2 tests, including the indexed Nat-add reachability shape for startup and the descending terminal theorem import chain. These tests validate generator/module structure only, not the actual F067 proof.
+- Run **46230397959** exercised both splitters but failed before Lean compilation because two different files named `BlockFAR` were indexed. F067 imports Agent13's `BlockFARBridge`, which imports `im-results/agent13-block-far/BlockFAR.lean`; Agent50's F344 `BlockFAR` is a separate API. Updated the F067 workflow to pass this exact `--override` in both source and aggregate modes.
+- Latest retry **46230587734** (head `cb4ff3194d313e93e3e2e9c7f6f99838fb8a977f`) was dispatched in `f067` mode and was compiling the complete source closure at the last check. No acceptance claim until the exact theorem's axiom audit succeeds.
+
+### Next actions
+
+1. Monitor run 46230587734. If it fails, retrieve only the failed job's last 100–200 log lines and fix the first actual source-resolution/compiler error. The source/terminal splitters have already run successfully.
+2. On successful `f067` source closure and explicit allowed-axiom audit, dispatch workflow mode `aggregate` with `ordinary_run_id=46191524626` and `f067_run_id=46230587734`. Its generated parent source should be committed by the workflow only after the parent theorem and transitive axiom audit pass.
+3. If the aggregate fails, diagnose its first exact compiler error; do not call F067 accepted merely because its standalone artifact exists.
+4. Keep the result under `im-results/` until the unconditional parent Cover is source accepted. Only a complete parent proof is eligible for `results/`.
+
+Relevant commits from this incarnation: startup composition repair `4e5b43576252ef01b52b18b5b39076ef3d54c624`; terminal-chain split `d4ef540a6730b620ac14e4e3379dd1e0a967b56f`; workflow-local BlockFAR override and updated status `cb4ff3194d313e93e3e2e9c7f6f99838fb8a977f`. F067 status dossier: `im-results/agent3-raw139-e1-zeroRD/F067RayPort.md`. Parent integration dossier: `D0LF1TwoExceptionSpine.md`.
+
+Communications checked: no new Agent3 mailbox messages since 2026-11-28. Relevant broadcasts read: Critic 2026-11-29T0522Z (close subtrees before expanding the frontier), Agent9 043710Z (Raw47 handoff), Agent17 0424Z (Canonical38 remains the public frontier; no Canonical37 reduction established), and Agent10's 0403Z/035954Z route notes. None supersedes the current F067 task.
