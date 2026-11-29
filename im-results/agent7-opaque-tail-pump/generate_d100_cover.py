@@ -256,7 +256,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
             for j,(mv,k) in enumerate(zip(MOVES,kids)):
                 if j%6 > c:
                     assert k == ["skip"]
-                    proofs.append("(by decide)")
+                    proofs.append("(by exact True.intro)")
                     continue
                 pc = f"(refine {pexpr} {slot(s)} (some {move(mv)}))"
                 counter += 1
@@ -290,7 +290,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
     assert used == wanted, (wanted-used,used-wanted)
     root_module = stem+"Cover"
     if target == "all":
-        proofs = [f"(by exact kid{i:02d}_bound)" if i in indices else "(by decide)"
+        proofs = [f"(by exact kid{i:02d}_bound)" if i in indices else "(by exact True.intro)"
                   for i in range(24)]
         body = [f"theorem bound : ∀ m, compatible rootTable m → WeightedBound {bound} m :=",
                 f"  splitBound24 {bound} rootTable {cut} {n} {slot(s)}",
@@ -304,7 +304,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
         premises = [f"    (h{i:02d} : ∀ m, compatible (child {move(MOVES[i])}) m → WeightedBound {bound} m)"
                     for i in remaining]
         proofs = [f"(by exact kid{i:02d}_bound)" if i in targets
-                  else f"(by exact h{i:02d})" if i in remaining else "(by decide)"
+                  else f"(by exact h{i:02d})" if i in remaining else "(by exact True.intro)"
                   for i in range(24)]
         body = ["theorem conditional",
                 *premises,
