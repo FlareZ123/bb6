@@ -180,7 +180,7 @@ theorem aReduce (n k : Nat) (hk : 2 ≤ k) :
         have hc := aCost_eq (k+3) hk3
         have h := join0 hs hr
         rw [hc]
-        have ht : n+(1+k) = n+(k+1) := by omega
+        have ht : n+1+k = n+(k+1) := by omega
         simpa [ht] using h
 
 theorem bReduce (m k : Nat) (hk : 1 ≤ k) :
@@ -214,7 +214,7 @@ theorem cycle (k : Nat) (hk : 2 ≤ k) :
     simp [cycleCost]
     omega
   rw [← hcost]
-  simpa [hA, hB, Nat.mul_assoc] using h
+  simpa [hA, hB, Nat.mul_assoc, Nat.add_assoc] using h
 
 def family (n : Nat) : Z0 := A 0 (8*4^n)
 
