@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
+        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -62,6 +62,18 @@ on:
         description: "Source-accepted Raw46 C1=1RA parameterized-refinement run"
         type: string
         default: "46286711637"
+      raw46_four_child_run_id:
+        description: "Source-accepted Raw46 four-child root run exporting its compiled closure"
+        type: string
+        default: ""
+      raw46_1la_run_id:
+        description: "Source-accepted Raw46 C1=1LA multiParentCut run"
+        type: string
+        default: ""
+      raw46_1la_source_ref:
+        description: "Exact source revision used by the Raw46 C1=1LA run"
+        type: string
+        default: "5f10485f1688adc258484e335bdc54133c6857aa"
       d112_child_run_ids:
         description: "Comma-separated run IDs for all 14 successful raw36-d112-child closures"
         type: string
@@ -377,6 +389,22 @@ jobs:
           run-id: ${{ inputs.raw46_1ra_run_id }}
           name: multiparent-raw46_1ra-cut-certified
           path: /tmp/raw46-1ra-artifact
+      - name: Download source-accepted Raw46 four-child root closure
+        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra1la' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw46_four_child_run_id }}
+          name: compiled-lean-source-closure
+          path: /tmp/raw46-four-child-precompiled
+      - name: Download source-accepted Raw46 C1=1LA compiled closure
+        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra1la' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw46_1la_run_id }}
+          name: multiparent-raw46_1la-cut-certified
+          path: /tmp/raw46-1la-artifact
       - name: Check Raw46 two-closure artifact payloads
         if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra' }}
         run: |
@@ -397,6 +425,26 @@ jobs:
             test -n "$(find "$root" -type f -name "$module.olean" -print -quit)"
             test -n "$(find "$root" -type f -name "$module.lean" -print -quit)"
           done
+      - name: Check Raw46 four-child and 1LA artifact payloads
+        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra1la' }}
+        run: |
+          set -euo pipefail
+          test -s /tmp/raw46-four-child-precompiled/manifest.json
+          test -d /tmp/raw46-four-child-precompiled/compiled
+          test -n "$(find /tmp/raw46-1la-artifact -type f -name Raw46_1La.olean -print -quit)"
+          test -n "$(find /tmp/raw46-1la-artifact -type f -name Raw46_1La.lean -print -quit)"
+          python3 - <<'PY'
+          import json, pathlib
+          m=json.loads(pathlib.Path('/tmp/raw46-four-child-precompiled/manifest.json').read_text())
+          assert m['claim']['theorem'] == 'BB6.Agent12Raw46.cover_of_four'
+          assert m['claim']['parent_table'] == '1RB---_1RC---_0RD---_1LD0LC_------_------'
+          assert m['claim']['weighted_bound'] == 7014
+          assert m['artifact_name'] == 'raw46-root-after-1lb-0rb-0ra-1rb-0re-1ra-four-child'
+          root=next(x for x in m['modules'] if x['module'] == 'Raw46RootAfter1LB0RB0RE1RA0RA1RB')
+          assert root['source_kind'] == 'tracked'
+          assert root['source_path'] == 'im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean'
+          print(f"PASS: exact four-child Raw46 predecessor artifact ({len(m['modules'])} modules)")
+          PY
       - name: Download accepted Raw13 semantic dependency closure for Raw132 RFLE
         if: ${{ startsWith(inputs.preparation_profile, 'raw132-') && inputs.preparation_profile != 'raw132-rfle-1la-recover' }}
         uses: actions/download-artifact@v4
@@ -1087,9 +1135,12 @@ jobs:
           test -s "$out/raw46-groups.json"
           sha256sum "$root/spec.json" "$root/generate.py" "$out/Raw46C1RBData.lean" "$out/raw46-groups.json"
       - name: Build exact Raw46 source-closure manifests and merge compiled cuts
-        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra' || inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra' }}
+        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra' || inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra' || inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra1la' }}
         env:
           PREPARATION_PROFILE: ${{ inputs.preparation_profile }}
+          RAW46_FOUR_CHILD_RUN_ID: ${{ inputs.raw46_four_child_run_id }}
+          RAW46_1LA_RUN_ID: ${{ inputs.raw46_1la_run_id }}
+          RAW46_1LA_SOURCE_REF: ${{ inputs.raw46_1la_source_ref }}
         run: |
           set -euo pipefail
           stage_cut() {
@@ -1199,6 +1250,23 @@ jobs:
           missing=required-modules
           if missing: raise SystemExit(f"merged Raw46 closure is missing {sorted(missing)}")
           print(f"PASS: merged five exact Raw46 source closures ({manifest['module_count']} modules)")
+          PY
+          elif [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra1rb0re1ra1la" ]]; then
+            root=/tmp/raw46-six-merge-input
+            rm -rf "$root" /tmp/raw46-six-merged
+            mkdir -p "$root/fourChild"
+            cp -a /tmp/raw46-four-child-precompiled/. "$root/fourChild/"
+            stage_cut /tmp/raw46-1la-artifact Raw46_1La "$RAW46_1LA_SOURCE_REF" "$RAW46_1LA_RUN_ID" BB6.Agent1Raw46_1La.parent_cover "1RB---_1RC---_0RD1LA_1LD0LC_------_------" multiparent-raw46_1la-cut-certified "$root/oneLA" im-results/agent1-multiparent-cut/Raw46_1LaBase.lean "Raw46 C1=1LA full Cover"
+            python tools/merge_lean_closure_manifests.py "$root" --output-dir /tmp/raw46-six-merged/compiled --manifest /tmp/raw46-six-merged/manifest.json --expected-manifests 2
+            merge_generated_sources /tmp/raw46-six-merged/manifest.json "$root" /tmp/raw46-six-generated-sources
+            python3 - <<'PY'
+          import json, pathlib
+          manifest=json.loads(pathlib.Path("/tmp/raw46-six-merged/manifest.json").read_text())
+          modules={entry["module"] for entry in manifest["modules"]}
+          required={"Raw46Root","Raw46RootAfter1LB0RB0RE1RA0RA1RB","Raw46_1LaBase","Raw46_1La"}
+          missing=required-modules
+          if missing: raise SystemExit(f"merged Raw46 closure is missing {sorted(missing)}")
+          print(f"PASS: merged accepted four-child root and 1LA closure ({manifest['module_count']} modules)")
           PY
           fi
       - name: Emit reusable Raw40 Round4 and Round5 pump proof modules
@@ -1944,6 +2012,24 @@ jobs:
             provenance+=(--provenance-input im-results/agent13-coverage/BB6Coverage.lean.xz.b64)
             provenance+=(--provenance-input im-results/agent13-coverage/unpack.py)
             provenance+=(--provenance-input /tmp/raw46-five-merged/manifest.json)
+          elif [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra1rb0re1ra1la" ]]; then
+            overrides+=(--source-root /tmp/raw46-six-generated-sources)
+            precompiled+=(--precompiled-manifest /tmp/raw46-six-merged/manifest.json --precompiled-dir /tmp/raw46-six-merged/compiled)
+            claims+=(--theorem BB6.Agent12Raw46.cover_of_three)
+            claims+=(--parent-table "1RB---_1RC---_0RD---_1LD0LC_------_------")
+            claims+=(--weighted-bound 7014)
+            claims+=(--artifact-name raw46-root-after-1lb-0rb-0ra-1rb-0re-1ra-1la-three-child)
+            provenance+=(--provenance-input im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean)
+            provenance+=(--provenance-input im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB1LA.lean)
+            provenance+=(--provenance-input im-results/agent1-multiparent-cut/Raw46_1LaBase.lean)
+            provenance+=(--provenance-input im-results/agent1-multiparent-cut/parents.json)
+            provenance+=(--provenance-input im-results/agent12-raw46/C1OneLA.md)
+            provenance+=(--provenance-input im-results/agent12-raw46/C1OneLA.json)
+            provenance+=(--provenance-input im-results/agent12-raw46/classify_raw46.cjs)
+            provenance+=(--provenance-input im-results/agent1-multiparent-cut/generate_late_state_far.py)
+            provenance+=(--provenance-input im-results/agent1-multiparent-cut/emit.py)
+            provenance+=(--provenance-input /tmp/raw46-six-merged/manifest.json)
+            jobs=4
           elif [[ "$PREPARATION_PROFILE" == "f412-f1-tree" || "$PREPARATION_PROFILE" == "f412-f1-join" ]]; then
             provenance+=(--provenance-input im-results/agent26-proof-witness/generate-f412-tree-f1.cjs)
             provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1OpenManifest.json)
@@ -2240,6 +2326,36 @@ jobs:
                   raise SystemExit('Raw46 C1=1LB child Cover has the wrong bound or type')
               if not checked_cover('BB6.Agent10Raw46C1RB.cover',179):
                   raise SystemExit('Raw46 C1=0RB child Cover has the wrong bound or type')
+          elif profile == 'raw46-after1lb0rb0ra1rb0re1ra1la':
+              expected={
+                  'BB6.Agent12Raw46.cover_of_four',
+                  'BB6.Agent1Raw46_1La.parent_table',
+                  'BB6.Agent1Raw46_1La.parent_root',
+                  'BB6.Agent1Raw46_1La.parent_nohalt',
+                  'BB6.Agent1Raw46_1La.parent_support',
+                  'BB6.Agent1Raw46_1La.parent_query',
+                  'BB6.Agent1Raw46_1La.parent_refinement',
+                  'BB6.Agent1Raw46_1La.frontier_count',
+                  'BB6.Agent1Raw46_1La.frontier_mass',
+                  'BB6.Agent1Raw46_1La.parent_cover',
+                  'BB6.Agent12Raw46.child1LA_eq',
+                  'BB6.Agent12Raw46.child1LA_weighted',
+                  'BB6.Agent12Raw46.unresolvedAfter1LB0RB0RE1RA0RA1RB1LA_length',
+                  'BB6.Agent12Raw46.unresolvedAfter1LB0RB0RE1RA0RA1RB1LA_mem',
+                  'BB6.Agent12Raw46.weighted_of_three',
+                  'BB6.Agent12Raw46.cover_of_three',
+              }
+              missing=expected-set(declarations)
+              if missing: raise SystemExit(f"missing Raw46 three-child theorem reports: {sorted(missing)}")
+              targets={name:declarations[name] for name in expected}
+              if not checked_cover('BB6.Agent12Raw46.cover_of_three',7014):
+                  raise SystemExit('Raw46 root join does not export the exact three-child Cover')
+              if not checked_cover('BB6.Agent1Raw46_1La.parent_cover',7014):
+                  raise SystemExit('Raw46 C1=1LA child Cover has the wrong bound or type')
+              if not re.search(r'BB6\.Agent1Raw46_1La\.frontier_count : (?:Agent1Raw46_1La\.)?frontier\.length = 0', log):
+                  raise SystemExit('Raw46 C1=1LA frontier is not proven empty')
+              if not re.search(r'BB6\.Agent1Raw46_1La\.frontier_mass : (?:Agent46CanonicalCut\.)?openMass 6 4 (?:Agent1Raw46_1La\.)?parentCut = 0', log):
+                  raise SystemExit('Raw46 C1=1LA open frontier mass is not proven zero')
           else:
               targets={name:deps for name,deps in declarations.items() if name.endswith(suffix)}
           if len(targets)<required:
@@ -2335,6 +2451,23 @@ jobs:
           assert root["source_kind"] == "tracked"
           assert root["source_path"] == "im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean"
           print("PASS: exact Raw46 root table, four-child theorem, four full Covers and both residual refinements")
+          PY
+      - name: Verify Raw46 three-child root claim receipt
+        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra1la' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          m=json.loads(pathlib.Path("/tmp/lean-source-closure/manifest.json").read_text())
+          expected_table="1RB---_1RC---_0RD---_1LD0LC_------_------"
+          assert m["claim"]["theorem"] == "BB6.Agent12Raw46.cover_of_three"
+          assert m["claim"]["parent_table"] == expected_table
+          assert m["claim"]["weighted_bound"] == 7014
+          assert m["artifact_name"] == "raw46-root-after-1lb-0rb-0ra-1rb-0re-1ra-1la-three-child"
+          root=next(x for x in m["modules"] if x["module"] == "Raw46RootAfter1LB0RB0RE1RA0RA1RB1LA")
+          assert root["source_kind"] == "tracked"
+          assert root["source_path"] == "im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB1LA.lean"
+          print("PASS: exact Raw46 root table, three-child theorem and source-accepted 1LA Cover")
           PY
       - name: Commit improved F412 F1 finite tree after kernel and axiom audit
         if: ${{ success() && inputs.preparation_profile == 'f412-f1-tree' }}
