@@ -24,7 +24,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     got_cut = hashlib.sha256(CUT.read_bytes()).hexdigest()
     if got_cut != CUT_SHA256:
-        raise SystemExit(f"cut.cpp SHA256 mismatch: {got_cut}")
+        raise SystemExit(f"cut.cpp Git blob SHA-1 mismatch: {got_cut}")
     exe = out / "cut"
     subprocess.run(["g++", "-std=c++20", "-O3", str(CUT), "-o", str(exe)], check=True)
     prefix = out / "global-le"
