@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       child_code:
-        description: 09, 21, E1D0ZeroRD, E1D0OneRB or E1D0ZeroRE; omit for parent composition
+        description: 09, 21, E1D0ZeroRD, E1D0OneRB or E1D0ZeroRE, E1RBC104, E1RBC108; omit for parent composition
         required: false
         type: string
         default: ''
@@ -22,7 +22,7 @@ permissions:
 jobs:
   compose:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (inputs.child_code == 'E1D0ZeroLE' || inputs.child_code == 'E1D0ZeroRF' || inputs.child_code == 'E1D0OneLA' || inputs.child_code == 'E1D0OneRA' || inputs.child_code == 'E1D0ZeroLB' || inputs.child_code == 'E1D0ZeroLF') && 180 || 65 }}
+    timeout-minutes: ${{ (inputs.child_code == 'E1D0ZeroLE' || inputs.child_code == 'E1D0ZeroRF' || inputs.child_code == 'E1D0OneLA' || inputs.child_code == 'E1D0OneRA' || inputs.child_code == 'E1D0ZeroLB' || inputs.child_code == 'E1D0ZeroLF' || startsWith(inputs.child_code, 'E1RBC1')) && 180 || 65 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,8 +89,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CODE: ${{ inputs.child_code }}
         run: bash im-results/agent3-raw139-e1-zeroRD/check-cylinder.sh "$CODE"
+      - name: Certify an E1=1RB C1 sub-cylinder
+        if: ${{ startsWith(inputs.child_code, 'E1RBC1') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ inputs.child_code }}
+        run: bash im-results/agent3-raw139-e1-oneRB/check-cylinder.sh "$CODE"
       - uses: actions/upload-artifact@v4
-        if: ${{ success() && startsWith(inputs.child_code, 'E1D0') }}
+        if: ${{ success() && (startsWith(inputs.child_code, 'E1D0') || startsWith(inputs.child_code, 'E1RBC1')) }}
         with:
           name: raw139-${{ inputs.child_code }}-certified
           include-hidden-files: true
@@ -100,7 +106,7 @@ jobs:
             .tmp/a3-e1-${{ inputs.child_code }}/imports/*.lean
             .tmp/a3-e1-${{ inputs.child_code }}/log
       - uses: actions/upload-artifact@v4
-        if: ${{ failure() && startsWith(inputs.child_code, 'E1D0') }}
+        if: ${{ failure() && (startsWith(inputs.child_code, 'E1D0') || startsWith(inputs.child_code, 'E1RBC1')) }}
         with:
           name: raw139-${{ inputs.child_code }}-incomplete
           include-hidden-files: true
