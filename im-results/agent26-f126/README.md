@@ -6,7 +6,7 @@
 
 - `F126GapDrain.lean` (d1aca7f, [source audit 46301862326](https://github.com/FlareZ123/bb6/actions/runs/46301862326)): arbitrary-tail parity rules for four preceding zeros; even unary length y adds six ones at cost 5y+8, odd y replaces it with 1^6 0^(y-2) 1^3 at cost 5y+10.
 - `F126SweepTransducer.lean` (aeb237d, [accepted audit 46304124022](https://github.com/FlareZ123/bb6/actions/runs/46304124022)): 22 exact lemmas, including both left frames, short gaps, four-zero and implicit blank turns, arbitrary unary right sweeps, and B conversion.
-- `F126RightPass.lean`, `F126LeftPass.lean`, `F126Section.lean` (f2db8f4, 9b7b4c7, 8429d91): arbitrary-length pass relations and section-invariant criterion. Local typechecking used a temporary interface stub for coverage dependencies; the real transitive source audit is [46304637410](https://github.com/FlareZ123/bb6/actions/runs/46304637410). Do not mark these accepted before that audit succeeds.
+- `F126RightPass.lean`, `F126LeftPass.lean`, `F126Section.lean` (f2db8f4, 9b7b4c7, 8429d91): arbitrary-length pass relations and section-invariant criterion. Local typechecking used a temporary interface stub for coverage dependencies; the real transitive [source audit 46304637410](https://github.com/FlareZ123/bb6/actions/runs/46304637410) succeeded. The full section criterion is now accepted.
 
 ## Arithmetic description
 
@@ -28,8 +28,8 @@ Right phase processes buffer nearest first. A preserves the next n ones; B consu
 
 ## Additional accelerated rules
 
-- `F126EvenBatch.lean` (f708ff2, [audit 46305017495](https://github.com/FlareZ123/bb6/actions/runs/46305017495)): q four-zero drains at even y=4+2k produce y+6q and consume 4q zeros, with exact clock q(10k+28)+15q(q−1). Local interface typecheck passed; source audit pending at writing.
-- `F126OddReset.lean` (3cb24f3): for any untouched tail, top 1^3 followed by eight zeros becomes 1^20 in 151 raw steps. Local literal reduction passed; source audit dispatched.
+- `F126EvenBatch.lean` (f708ff2, [audit 46305017495](https://github.com/FlareZ123/bb6/actions/runs/46305017495)): q four-zero drains at even y=4+2k produce y+6q and consume 4q zeros, with exact clock q(10k+28)+15q(q−1). Source audit succeeded.
+- `F126OddReset.lean` (3cb24f3): for any untouched tail, top 1^3 followed by eight zeros becomes 1^20 in 151 raw steps. Local literal reduction passed; [source audit 46305109077](https://github.com/FlareZ123/bb6/actions/runs/46305109077) dispatched.
 
 ## Reproduction and remaining obstacle
 
