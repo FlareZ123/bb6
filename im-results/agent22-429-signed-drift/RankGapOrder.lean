@@ -244,9 +244,29 @@ theorem shared_affine_cone {b N P t : Nat} (hb : 0 < b)
     rw [← Int.toNat_of_nonneg (hfpos i hi (by omega)), ← Int.toNat_of_nonneg (hfpos (i+1) (by omega) (by omega))] at h
     exact_mod_cast h
 
+/-- A positive path cannot repeatedly divide by the radix for at least
+`t` steps if its starting height is less than `b^t`. -/
+theorem positive_zero_run_bound {b t m : Nat} (hb : 0<b)
+    (y : Nat → Nat) (h0 : y 0<b^t) (hpos : 0<y m)
+    (hs : ∀ i, i<m → b*y (i+1)=y i) : m<t := by
+  have he : ∀ i, i≤m → y 0=b^i*y i := by
+    intro i hi
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      rw [ih (by omega),←hs i (by omega),Nat.pow_succ,Nat.mul_assoc]
+  have hm : b^m≤y 0 := by
+    rw [he m (by omega)]
+    exact Nat.le_mul_of_pos_right _ hpos
+  by_cases hn : m<t
+  · exact hn
+  · have hle := Nat.pow_le_pow_right hb (show t≤m by omega)
+    omega
+
 #print axioms period_of_gap
 #print axioms period_of_terminal
 #print axioms zero_of_antiperiod
+#print axioms positive_zero_run_bound
 #print axioms slope_divisible
 #print axioms shared_affine_cone
 end RankGapOrder
