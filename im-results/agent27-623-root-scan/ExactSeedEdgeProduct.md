@@ -18,6 +18,8 @@ The product covers the 9,968 transitions \(D_{33}\to D_{34}\) through \(D_{10000
 | Window word length | 7–16 |
 | First reset witness length | 3–12 |
 
+The exact root trace uses all **66** states of the paired-carry closure as final states; the reset labels use all 54 seed states (IDs 0–53). Thus the 66-state closure is not reducible by simply pruning states that never occur on this trace. The closure table supplies transitions for every one of its 66 states on all nine input symbols.
+
 The universal image-rank distribution is:
 
 | Rank | Windows |
