@@ -30,7 +30,7 @@ def prior : List PartialMachine := BB6.Agent44Raw11Extra29After148.remaining
 def closed : List PartialMachine := [parent]
 def remaining : List PartialMachine := Q0RosterConsume.removeCovered prior closed
 
-theorem literal_code : tableCode parent = 26601231118770050 := by
+theorem literal_code : tableCode parent = 26601231415329190 := by
   decide +kernel
 
 theorem parent_matches_source : parent = BB6.Agent5Raw11Extra66.parent :=
