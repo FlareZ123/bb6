@@ -14,6 +14,14 @@ on:
           - "14"
           - "18"
           - "24"
+      cap:
+        description: "Deterministic prefix simulation cap"
+        required: false
+        default: "300"
+        type: choice
+        options:
+          - "100"
+          - "300"
 permissions:
   contents: read
   actions: read
@@ -32,9 +40,11 @@ jobs:
       - name: Generate and source-check the complete five-hole B1 child
         env:
           B1_CODE: ${{ inputs.b1_code }}
+          CAP: ${{ inputs.cap || '300' }}
         run: |
           set -euo pipefail
           A="$B1_CODE"
+          CAP="$CAP"
           ACTIONS=("" "HALT" "0LA" "0LB" "0LC" "0LD" "0LE" "0LF" "0RA" "0RB" "0RC" "0RD" "0RE" "0RF" "1LA" "1LB" "1LC" "1LD" "1LE" "1LF" "1RA" "1RB" "1RC" "1RD" "1RE" "1RF")
           ACTION="${ACTIONS[$A]}"
           TABLE="1RB---_1RC${ACTION}_0RD1LB_1LC1RD_------_------"
@@ -45,7 +55,7 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
-          node "$D/generate-c1lb-b1child.mjs" "$W/imports" "$W/far" "$A" | tee "$W/generation.log"
+          node "$D/generate-c1lb-b1child.mjs" "$W/imports" "$W/far" "$A" "$CAP" | tee "$W/generation.log"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem "BB6.Agent23${STEM}.cover" \
             --parent-table "$TABLE" --weighted-bound 431 --artifact-name "a23-c1lb-b1-${A}" \
