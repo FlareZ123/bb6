@@ -2281,6 +2281,15 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python tools/lean_compile_closure.py --workdir /tmp/a26-f412-pointwise --jobs 4 im-results/agent26-proof-witness/F412TreePointwise.lean | tee /tmp/a26-f412-pointwise.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-pointwise.log BB6.Agent26F412Tree.soundAt BB6.Agent26F412TreeA10LD.parent_disposition
+      - name: Audit F412 depth-five residual and actual Raw10 box graft
+        if: inputs.target == 'weighted-tnf-f412-depth5-box'
+        timeout-minutes: 90
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          (cd im-results/agent26-proof-witness && node generate-f412-tree-f1.cjs 1 13 19)
+          python tools/lean_compile_closure.py --workdir /tmp/a26-f412-depth5-box --jobs 3 im-results/agent26-proof-witness/F412TreeDepth5BoxGraft.lean | tee /tmp/a26-f412-depth5-box.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a26-f412-depth5-box.log BB6.Agent26F412F1Reduction.fResidualSound104Leaf BB6.Agent26F412F1Reduction.fRemaining104_length BB6.Agent26F412F1Box.fShort111Tables_sound BB6.Agent26F412F1Box.raw10Short111Remainder_exact BB6.Agent26F412F1Box.raw10CoverWithF412Short111 BB6.Agent26F412F1Box.raw10Short112Remainder_exact BB6.Agent26F412F1Box.raw10CoverWithF412Short112Leaf
       - name: Audit complete depth-six F412 residual reduction
         if: inputs.target == 'weighted-tnf-f412-depth6-reduction'
         timeout-minutes: 90
