@@ -88,6 +88,7 @@ sha256sum 0RF-1LE-full.open 0RF-1LE.ngram 0RF-1LE.run
 
 echo "== emit and compile the F1=1LA five-hole Cover =="
 python3 emit_packed132.py --move 1LA --out proof1LA --prefix Raw132RFLELA --chunk 1200
+export LEAN_PATH="$TOOL_DIR/proof1LA:$LEAN_PATH"
 python3 build132.py proof1LA 3
 mkdir -p "$ROOT/proof1LA"
 cp -a proof1LA/. "$ROOT/proof1LA/"
@@ -104,7 +105,7 @@ python3 - "$WORK/Raw132RFLELA.axioms.log" <<'PY'
 import re, sys
 log = open(sys.argv[1]).read()
 name = "BB6.Agent20Raw132RFLELA.cover"
-m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \\[([^\\]]*)\\]", log)
+m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
 if not m:
     raise SystemExit(f"missing axiom report for {name}")
 axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
