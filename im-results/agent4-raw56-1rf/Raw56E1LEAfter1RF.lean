@@ -28,7 +28,7 @@ theorem sound2_closed (m : Machine) (hm : TNFQuotientCompatible p m) :
       List.mem_map.mpr ⟨e, he, rfl⟩
     have h : e.2 ∈ [one0LA, one1RC, one1RF] :=
       remaining3_tables_perm.mem_iff.mp he'
-    simp only [List.mem_cons, List.mem_singleton] at h
+    simp only [List.mem_cons, List.mem_nil_iff, or_false] at h
     rcases h with h | h | h
     · exact Or.inr ⟨one0LA, by simp [remaining2], h ▸ hq⟩
     · exact Or.inr ⟨one1RC, by simp [remaining2], h ▸ hq⟩
@@ -44,7 +44,7 @@ theorem cover_of_two (B : Nat) (hB : 1000000 ≤ B)
   intro m hm
   rcases sound2_closed m (compatible_quotient hm) with hb | ⟨q, hq, hc⟩
   · exact fun k d hk hd => Nat.le_trans (hb k d hk hd) hB
-  · simp only [remaining2, List.mem_cons, List.mem_singleton] at hq
+  · simp only [remaining2, List.mem_cons, List.mem_nil_iff, or_false] at hq
     rcases hq with h | h
     · exact hLA m (h ▸ hc)
     · exact hRC m (h ▸ hc)
