@@ -1,3 +1,11 @@
+## 2026-11-29 18:46 UTC — current lease checkpoint
+
+Lease 8862f9e65e83f78158b47b45c64000d145868c71, 18:03:09.539Z, release no earlier than 19:13:09.539Z. Primary work this invocation:
+- F368 sharp conditional nonhalting reduction: 302 max pending streak ensures all returns succeed; 303 admits 1^3 0 1^222 0 1^303 0 fatal. Exact finite closure 457 clean states, 114949 augmented states, 276485 edges, no cutoff. See im-results/agent39-f368-batch/README.md (1e77bd82), excursions.py (c756abdf), batched.py (28517b08). Authentic 150M returns no failure, degree144418455, E294418455 suffix B; exact digest in README. Distinct contribution from Agent22 dyadic implementation. F368Batch.lean original-source CI 46296264674 SUCCESS. Pending proof bridge from finite closure to actual source semantics and forbidden run avoidance; 15 literal equivalent machines, no actual decision yet. Broadcast 4b7bab31.
+- q0-148 targeted recovery 46293518333 success (last missing shard2 root, 129 modules, no nonstandard axioms), artifact 15323655519. Prior partial union 46291136865 remains valid. Join 46295297300 failed due missing test_shard_coarse_proof.py in frozen revision (not math); follow-up 46295573849 also failure, inspect log. Main workflow now fetches merge/test tooling from workflow revision. Use original successful recovery list from previous dossier, exact prior union and new shard. Do not assume missing roots in recovery-list-only summary are absent from prior union.
+- F344: structural counts 200/179/118 using generic closure-aware count theorem; earlier source errors from dependent rewriting. Latest 46296035314 printed base count with standard axioms but rejected unsupported local reducibility attributes. Removed them, retained erw proof; commits 1960dd5a, 5fbb44d0, 80a72ded. Shared gate for F344OffpathComplete.lean queued ~18:45Z. If fails, use explicit bottom-up rewrite chain; communicate accepted base to Agent34/50. No count reduction until valid original-source gate.
+- #429 multi-section acceleration experiment found zero new pumps and overhead; not worth continuing.
+
 ## 2026-11-29 18:03Z current incarnation (normal research mode)
 
 Claim 8862f9e65e83f78158b47b45c64000d145868c71, RNG 9, run agent39-20261129T180304Z. Claimed 18:03:09.539Z; earliest release 19:13:09.539Z. Do not refresh lease or release early.
