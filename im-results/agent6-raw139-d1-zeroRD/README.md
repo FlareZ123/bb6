@@ -64,41 +64,19 @@ D1=0RD cylinder.  The exported theorem uses only `propext`, `Classical.choice`,
 and `Quot.sound`.  This is a conditional frontier theorem rather than a claim that all
 102 grandchildren are already decided.
 
-## D0=8 and D0=9: source-accepted second-level child closures
+## Strongest checked frontier: 83 explicit obligations
 
-Both cylinder reducers `D1EightReduce.cover` and `D1NineReduce.cover`
-are source-accepted, using exact blank first-hole step-8 semantics.
-For D0=8, 12 of 20 TNF-admissible C1 actions have short-cycle
-certificates; eight actions `[1,2,3,6,16,17,18,19]` initially
-remain. At weighted bound 3000, the complete child Covers
-for C1=1,3,6 are source-accepted and composed in `D1EightFive.cover`
-([CI 46138910273](https://github.com/FlareZ123/bb6/actions/runs/46138910273)).
-The additional C1=17 whole-child Cover is source-accepted by
-[CI 46139905624](https://github.com/FlareZ123/bb6/actions/runs/46139905624),
-artifact 15262091078. `D1EightFour.cover` consumes it, leaving
-only **[2,16,18,19]**. Its entire source and axiom profile are accepted
-as part of [CI 46147351683](https://github.com/FlareZ123/bb6/actions/runs/46147351683).
-All four remaining children subsequently passed CI (runs 46147044639, 46147047904, 46147051530, 46147054693). `D1EightAll.cover` now compiles locally against their accepted artifacts and proves the **whole D0=8 parent Cover at weighted 3000**, with only standard axioms. This local composition has not yet had a fresh CI source-closure run.
+**CI [46257255501](https://github.com/FlareZ123/bb6/actions/runs/46257255501), source pin `43cacca9c0a1bd26a7e4b42b5299d4070d67e96e`, accepts [D1SecondLevel83Closed.lean](D1SecondLevel83Closed.lean)**. Artifact 15308474048 (SHA-256 `6ac90d458d9e32c529439c60261bda86bb84754cf33bab99baa1b599a16eaff5`) contains the final composition and standard-axiom log. The theorem `BB6.Agent6D1SecondLevel83Closed.cover_of_frontier` takes only `B ≥ 3000` and Covers at B of every member of `D1SecondLevel83Factored.frontier`. All seven previously explicit premises of the 83-element factored interface are now supplied by actual child proofs. The 102→83 reduction is within the D1=0RD cylinder; the global Raw139 or canonical37 roster has not been decremented.
 
-For D0=9, 14 of 20 C1 actions have short-cycle certificates.
-C1=2 and C1=6 have fully checked child Covers (artifacts
-15260522869, 15260548085). The source-accepted `D1NineFour.cover`
-leaves **[16,17,18,19]**. Three of these four have independently
-accepted whole-child certificates in the D9 rest bank (C16,C18,C19).
-The final C17 child has now compiled in full locally (121,579 terminal TNF leaves, 507 bank modules and 150 grouped tree modules), with the standard axiom audit. See [D9 pipeline](d9-pipeline/README.md). All six exact C1 child Covers are now established and [D1D9Parent.lean](d9-pipeline/D1D9Parent.lean) locally compiles the complete D0=9 parent at weighted 3000, standard axioms only.
+| Parent/child | Weighted bound | Source-checked evidence |
+| --- | ---: | --- |
+| D0=8, all eight hard C1 actions | 3000 | `D1EightAll.cover`, CI 46257255501; child runs 46138910273, 46139905624, 46147044639, 46147047904, 46147051530, 46147054693 |
+| D0=9, all six hard C1 actions | 3000 | `D1D9Parent.lean`, CI 46257255501; accepted C2/C6 from 46137436779, C16/C18/C19 from 46138970830, C17 from 46240821303 |
+| D0=6 / C1=0,4,6,9,16 | 3000 | Runs 46214412844, 46240810951, 46240814486, 46240817658, 46214730608 |
 
-The exact **102-grandchild** conditional reduction for `B≥14` was
-accepted at [CI 46138720868](https://github.com/FlareZ123/bb6/actions/runs/46138720868).
-Consuming five child Covers yielded the accepted fixed-3000
-`D1SecondLevel97.cover_of_frontier`
-([CI 46139540619](https://github.com/FlareZ123/bb6/actions/runs/46139540619)).
-Consuming D8 C17 and formally lifting the fixed child scores for
-**every B≥3000** yields the strongest accepted
-`D1SecondLevel96Bound.cover_of_frontier`
-([CI 46147351683](https://github.com/FlareZ123/bb6/actions/runs/46147351683),
-artifact 15264817299). The exhaustive remaining 96-machine list and
-source theorem are in `D1SecondLevel96.lean` and
-`D1SecondLevel96Bound.lean`. The 88-residual `D1SecondLevel88OfParents.lean` and 83-residual `D1SecondLevel83Factored.lean` are now source-gated together by [CI 46239726368](https://github.com/FlareZ123/bb6/actions/runs/46239726368), artifact 15301637455 (SHA-256 `9e68786264575cfd0d030e5672d319c75538e64dcab32bb20fc40179e8e1e09f`). The run compiled both modules from source pin `76109fd0b31106ae4f126b0d8eac881cf72d8301` and audited both `cover_of_frontier` theorems with only `propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` or `native_decide` was admitted. `D1SecondLevel83Factored.cover_of_frontier` proves the exact 83-entry residual interface for every `B≥3000`, conditional on seven explicit Covers at 3000: the full D8 and D9 parents plus D0=6/C1=0,4,6,9,16. Only C0 and C16 have full source-gate CI; C4/C6/C9 and the D8/D9 full parents remain locally kernel-checked. This is a source-accepted conditional reduction, not a completed D1=0RD parent, a global roster decrement, or a BB(6) upper bound. The 85-entry factored interface remains a local alternative; no monolithic source-gate join is claimed.
+The 88-element factored interface and the 83-element filter were checked in [46239726368](https://github.com/FlareZ123/bb6/actions/runs/46239726368), artifact 15301637455. The composition uses these exact explicit list memberships and monotonicity of weighted Covers. It recompiles the packed-table and direct checkers that the branch objects import, and audits each accepted parent log before joining. No `sorryAx` or `ofReduceBool` was accepted.
+
+Remaining 83 entries: D0=2 (11), D0=6 (5: C1=2,15,17,18,19), D0=10 (11), D0=16 (12), D0=17 (12), D0=18 (19), D0=19 (13). D0=2's eleven *late hard leaves* are independently proved, not the eleven entire second-level children. The D6 dossier preserves the full candidate partitions, late exceptions and reproduction.
 
 The exact certificate bank is reproducible from [late-source.tar.xz.b64](late-source.tar.xz.b64), containing the untrusted generator and two fixed witness manifests. Extract with `base64 -d late-source.tar.xz.b64 | tar -xJf -`. In the accepted normalized artifact 15093190882 build directory, run `python certify_late.py --roots lateRoots.tsv --children lateChildren.tsv`, then `LEAN_PATH=. lean -o D1Late.olean D1Late.lean`. The generated module SHA-256 is 138dfdbc02d63f28ac39d44d9ec19f7d2baecfaab646be83990f0c40b3c05cf3. Local Lean 4.36.0-rc2 checked `BB6.Agent6D1Late.allLate` with only propext, Classical.choice, Quot.sound. The `tables` list is an exact list of the 85 partial-machine roots, not a statement about the complete census partition.
 
@@ -106,7 +84,7 @@ The formerly multi-hole table [7,24,11,24,14,16,8,13,20,1,23,3] first queries B1
 
 The late D0=8 set is 28 hole cases (including this two-hole parent) and 16 cycles; D0=9 has 20 last-hole cases and 21 cycles. The maximum checked arrival is 2782. The full census certificate transports for D0=8 and D0=9 are now locally complete, as above; the global normalized root and canonical roster remain open.
 
-D0=6/C1=4, 6 and 9 now have complete locally kernel-checked Covers at weighted 3000 (352,135 terminal TNF leaves total). The exact 100-obligation residual interface and the factored 86-obligation interface (assuming the earlier D8 and five D9 child proofs) compile. Both remaining two-hole late first-query leaves have exact local Lean Covers at weighted 20,000. See the [D0=6 child closure dossier](d6-pipeline/README.md). C0 and C16 subsequently passed full source CI (46214412844, 46214730608). Five D0=6 child tree integrations remain outstanding (2,15,17,18,19); the 96-residual CI-accepted interface is unchanged. D0=2 has source-checked Covers for all eleven former stage-2 open leaves.
+Both remaining two-hole late first-query leaves have exact Lean Covers at weighted 20,000. See the [D0=6 child closure dossier](d6-pipeline/README.md). The five D0=6 child tree integrations still outstanding are 2,15,17,18,19. D0=2 has source-checked Covers for all eleven former stage-2 open leaves.
 
 ## D0=2: all eleven source-checked hard-leaf Covers
 
