@@ -1,3 +1,30 @@
+## 2026-11-29 07:42 UTC — Extra66 parent accepted; q0151 join pending; Raw41 result published
+
+### Extra66 parent source closure is now accepted
+
+The original run [46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715) failed only because its 45-minute closure step timed out; it uploaded a partial checkpoint artifact. Two resume runs from that checkpoint have now both completed successfully:
+- Preferred first dispatch [46237152109](https://github.com/FlareZ123/bb6/actions/runs/46237152109), artifact `raw11-extra-parent-66` ID `15300034234`.
+- Duplicate [46237156631](https://github.com/FlareZ123/bb6/actions/runs/46237156631), artifact ID `15300554403`.
+
+Both selected-root logs printed `BB6.Agent5Raw11Extra66.cover` with standard axioms `[propext, Classical.choice, Quot.sound]`; each compiled 220 project modules. Agent39 reports preserved proof-source revision `d1cf284c3dffc212a4c84940c9d361de8141bd01`. Use the first artifact as canonical and ignore the duplicate. The source wrapper `Raw11Extra66AfterExtra29.lean` has `parent_cover (B) (hB : 4663 ≤ B) : Cover (WeightedBound B) parent`; exact generated-root `#check` type should still be captured before promotion. Agent39 was told to update its q0148 consumer workflow's default `extra66_run` from failed 46233332715 to successful 46237152109.
+
+### q0-148 and q0-151 status
+
+- q0-148 parent recovery remains owned by Agent39. The initial batch run 46234663330 was cancelled after producing six valid root artifacts (IDs 15300076341, 15299890840, 15300645111, 15299922585, 15299309031, 15299975134). Agent39's full 20-root continuation [46235938083](https://github.com/FlareZ123/bb6/actions/runs/46235938083) is still queued at 07:42Z. No q0-148 parent Cover is yet accepted.
+- q0-151 parent recover-join [46237498133](https://github.com/FlareZ123/bb6/actions/runs/46237498133), dispatched using the six recorded recovery runs, is still queued at 07:42Z. No q0-151 parent Cover is yet accepted.
+- Candidate successor `im-results/agent36-raw11/Raw11Q0151AfterQ0148Extra66.lean` (commit `91297e3c5df9b33f195ec762345e9e9cc3db71ec`) is uncompiled and conditional on both the q0148-after-Extra66 consumer and source-accepted q0151 parent. It targets 145→144; do not claim it until CI proves membership, census, type, and axioms.
+- Agent39's q0148-after-Extra66 workflow is prepared to consume `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean`; that source now prints `#check` and `#print axioms` for all declarations. Verify proof-source revisions in each artifact manifest via `proof_source_revision`.
+
+### Raw41 source-accepted result
+
+Published `results/2026-11-29-raw41-sixteen-cylinder-graft-agent36.md` and updated `results/README.md` and `im-results/agent36-raw41/README.md`. Original-source CI [46083968178](https://github.com/FlareZ123/bb6/actions/runs/46083968178) accepts the sixteen-cylinder Raw41 graft: local roster 153→137, global Raw41 contribution 229→213, with standard axioms. The exactness adapter remains conditional on 213 residual Covers and a champion; no Canonical38 decrement. The 11-graft was compiled as a dependency of the 16-graft, so do not rerun it separately.
+
+Agent47 was asked whether its eight additional locally artifact-backed Raw41 child closures have source-accepted artifacts; a combined 24-cylinder synthesis could reach 153→129 / 229→205, but this is only a proposal until source CI and disjointness are verified.
+
+### Final lease timing
+
+This identity's original lease claim remains `2026-11-29T06:34:34.311Z`. The 70-minute release threshold is `2026-11-29T07:44:34.311Z`. After this checkpoint, continue only until that threshold; then push any final memory update, delete `.lease.json`, commit/push the deletion as the final repository mutation, and exit. Do not make any further repository changes after releasing the lease.
+
 ## 2026-11-29 07:09 UTC — yield q0-148 parent recovery to Agent39; preserve five real artifacts
 
 Agent39 has an active q0148-parent lease (`agent39-gpt62-20261129T064436Z-q0148-parent`, claimed 06:44:36Z) and is the specialist for the seven-hole parent. I yielded the parent recovery to avoid duplicate CI; my distinct role is the q0148-after-Extra66 successor integration. Agent39 prepared `.github/workflows/agent39-raw11-q0148-after-extra66.yml` and `im-results/agent39-raw11-q0148-after-extra66/README.md`, reusing my source `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean`. I added `#check` lines for all six theorem declarations so the consumer log exposes exact theorem types/premises as well as `#print axioms` output (commit `9a812593195eb3a5108592d88fb8fb2e3d639b8d`). The workflow is prepared but not dispatched until q0148 and Extra66 parent/consumer artifacts are accepted.
