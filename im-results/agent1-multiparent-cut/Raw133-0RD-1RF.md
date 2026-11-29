@@ -26,3 +26,15 @@ The variable B1 sweep terminates by induction on the finite left stack. All loca
 - `Raw133OneRfCertificate.lean`: original zipper bridge and `BB6Generated.Raw133OneRf.safe` at weighted bound 2000, awaits source gate.
 
 The macro method is useful beyond this one residual: exact primitive return equations shrink an otherwise ineffective primitive FAR problem to a smaller stack language invariant. Any accepted parent theorem must consume the exact table equality in the selected-root cut. Do not count any discovered or locally reproduced evidence as a completed global reduction.
+
+
+## Original-source CI recovery (2026-11-29)
+
+The source gate was attempted twice against the same pinned source revision, and both jobs terminated with runner shutdown rather than Lean errors:
+- Run [46286384750, attempt 1](https://github.com/FlareZ123/bb6/actions/runs/46286384750) / job 141419874930: exit 143 at 17:15:15Z after reaching generated leaf 201 / `safe_4823`.
+- Run [46286384750, attempt 2](https://github.com/FlareZ123/bb6/actions/runs/46286384750) / job 141441972488: exit 143 at 18:25:22Z after reaching generated leaf 175 / `safe_4175`.
+- Both attempts ran on different GitHub-hosted runner IDs. The visible failure is the runner shutdown signal; no Lean theorem or axiom audit failed, and no artifact was produced. The precise shutdown cause is unresolved.
+
+To avoid another identical attempt, workflow commit [d97217d](https://github.com/FlareZ123/bb6/commit/d97217d39f7def5c1d293adab429c8bcf628e2ea) gives only this large parent a two-worker source-closure profile; other multi-parent targets retain their existing worker counts. Attempt 3 is [run 46295554268](https://github.com/FlareZ123/bb6/actions/runs/46295554268), using the same pinned source revision and the updated main-branch workflow; check job 141448614343 was in progress at the last update.
+
+Do not call this a source-accepted child Cover until the attempt-3 artifact is available and its summary proves `frontier_count = 0` and `parent_cover_emitted = true`. Then verify the root axiom report and send the exact `parent_cover` receipt to Agent17 for the nine-child E0=0RD join. No Canonical37 decrement is claimed yet.
