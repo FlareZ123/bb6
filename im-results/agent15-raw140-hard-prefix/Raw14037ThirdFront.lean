@@ -97,14 +97,19 @@ theorem blank_to_d62_ext (M : Table) (ext : Raw14037HardPrefix.Extends37 M) :
   obtain ⟨t,h⟩ := blank_to_d62
   exact ⟨t,Raw14037HardPrefix.run_ext37 M ext t _ _ h⟩
 
-theorem blank_to_third : Reach M37 primBlank (Raw14037ReturnFront.section2 32477 82631) :=
-  Reach.trans blank_to_d62 (Reach.trans (Reach.ext (fill_extends _ _) d62_to_bRight) bRight_to_third)
+theorem d62_to_third :
+    Reach M37 d62 (Raw14037ReturnFront.section2 32477 82631) := by
+  exact Reach.trans (Reach.ext (fill_extends _ _) d62_to_bRight) bRight_to_third
+
+theorem blank_to_third : Reach M37 primBlank (Raw14037ReturnFront.section2 32477 82631) := by
+  exact Reach.trans blank_to_d62 d62_to_third
 
 theorem blank_to_third_ext (M : Table) (ext : Raw14037HardPrefix.Extends37 M) :
     Reach M primBlank (Raw14037ReturnFront.section2 32477 82631) := by
   obtain ⟨t,h⟩ := blank_to_third
   exact ⟨t,Raw14037HardPrefix.run_ext37 M ext t _ _ h⟩
 
+#print axioms d62_to_third
 #print axioms blank_to_third
 #print axioms blank_to_third_ext
 #print axioms d62_to_bRight
