@@ -27,3 +27,11 @@ The final theorem is an iff, with the reverse implication proved through complet
 ## Coverage in flight
 
 Existing manual parent workflow run [46292548263](https://github.com/FlareZ123/bb6/actions/runs/46292548263) dispatched 12 previously complete discovery trees: Extra0,2,18,26,30,36,38,58,60,62,70,76. Cached tree, chunk 200, module nodes 500. No acceptance or census change claimed until the source/axiom gate and exact consumer succeed.
+
+## Kernel-checked integer reduction (18:31 UTC)
+
+The source package `H045Integer.tar.xz.b64` contains the six modules after `H045Macro`. Decode with `base64 -d H045Integer.tar.xz.b64 | tar -xJ`; unpack H045Macro as above. Compile in this order with Lean 4.36.0-rc2 and the coarse-core dependencies: H045Macro, H045Sections, H045Boundary, H045Canonical, H045Recurrence, H045Prep, H045Integer. Archive SHA256: cc5a17dec3263098073b2fa3b8339f392fb6a2eca3e9ae371717f5ec3afdda30. H045Integer.lean blob 88d5ff789d2974963f82a69d7e122fc46a14954b.
+
+**Exact reduction:** from blank in 11 primitive queries, reach integer section j(0). Eight section constructors encode at most three natural-number coordinates. The executable map `next` has positive exact costs, and its sole stopping edge is t(a,0). The universal theorem `next_sound` checks each edge against the original machine. `integer_total_iff_never` proves the arithmetic orbit is total iff every compatible source machine never halts (the source table is complete). Both use only propext and Quot.sound; next_stop is axiom-free. Padding is handled by pointwise getD equality, with the run compatibility theorem proved inductively. All six new modules checked locally with exit code 0.
+
+This is a complete finite-dimensional reduction of a live community holdout, not a decision of its orbit. Coordinates use offsets: p(n,c)/q(n,c) store physical tail c+1; s(a,n,c) stores odd zero-gap 2n+1 and tail c+1; t(a,c) stores tail c+1; u(a,c) stores left run a+1 and right run c. j(k) is J(k+1), p0(c) is P0(c+1), q0(c) is Q0(c). No Raw11 obligation removed yet.
