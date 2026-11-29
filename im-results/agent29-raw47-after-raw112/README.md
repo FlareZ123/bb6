@@ -1,121 +1,121 @@
-# Raw47 after Raw112: accepted-lineage 38-to-37 consumer
+# Raw47 after Raw112: source-accepted Canonical37 consumer
 
-## Exact question and current proof boundary
+## Exact question and accepted result
 
-The original-source Lean 4.36.0-rc2 run [46150267242](https://github.com/FlareZ123/bb6/actions/runs/46150267242) accepts
-`BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score`
-with **38 residual `Cover` premises**, after consuming the source-accepted
-Raw39 and Raw112 complete parents. This is a different valid ordering from
-the active direct Raw39+Raw47 route. It is not BB(6) maximality.
+The source-accepted Raw112-first Canonical38 predecessor is [run 46150267242](https://github.com/FlareZ123/bb6/actions/runs/46150267242), artifact 15265958695. It leaves 38 retained quotient representatives.
 
-The remaining Raw47 parent is the five-transition seven-hole table
-`1RB---_1RC---_0RD---_1LD0RC_------_------`.
-Its separate complete original-source parent Cover at every weighted
-`B ≥ 143977` passed [46068688341](https://github.com/FlareZ123/bb6/actions/runs/46068688341).
-The unconsumed proof edge is a *common-kernel-environment* transport of that
-Cover into the newly accepted Raw112-after-Raw39 lineage, followed by exact
-roster membership and sound removal.
+The remaining Raw47 parent is
+`1RB---_1RC---_0RD---_1LD0RC_------_------`. Its complete original-source
+parent Cover has exact weighted maximum **143,977** for all seven-hole
+completions, accepted in [run 46068688341](https://github.com/FlareZ123/bb6/actions/runs/46068688341), artifact 15232511020.
 
-The source `Raw47Canonical37ConditionalAfterRaw112.lean` states and proves
-in this exact roster, subject to acceptance of the source-checking job:
+**The global Raw47 removal is now source accepted.** Run
+[46246553619](https://github.com/FlareZ123/bb6/actions/runs/46246553619)
+used the conservative-extension transport (`raw47_transport=sweep-extension`)
+on the accepted Raw112 Canonical38 lineage. Its non-optional source-acceptance
+step compiled `Raw47Canonical37AfterRaw112.lean` and accepted the exact
+targets:
 
-- Raw47 occurs **once** among the 38 retained quotient representatives;
-- removing its literal source table gives **37** representatives, none matching Raw47;
-- supplying `Cover (WeightedBound 6766859) p47` gives a sound 37-member
-  conditional global reduction and the fixed-score `ExactBB6` theorem.
+- `BB6.Agent29Raw47AfterRaw112.literal_eq_accepted_parent`
+- `BB6.Agent29Raw47AfterRaw112.p47_source_cover`
+- `BB6.Agent29Raw47AfterRaw112.sound_integrated`
+- `BB6.Agent29Raw47AfterRaw112.count37`
+- `BB6.Agent29Raw47AfterRaw112.exact_at_champion_score`
 
-The separately accepted Raw47 local theorem already has sufficient numerical
-strength; the conditional Cover premise is *not* a new mathematical
-uncertainty. It must nevertheless be discharged by authenticated transport
-and source/axiom auditing. **Neither a 37-quotient bound nor unconditional
-global maximality is claimed until that final integration succeeds.**
+The source revision was
+`7f5233d80e48c33e1be79699f8f62b2a12d0a17b`. The transitive axiom gate
+accepts only `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Reproduction and acceptance
+The exact fixed-score theorem type is:
 
-`check.py` compiles the original-source conditional module in the *same
-Lean environment* built by the accepted Raw39+Raw112 consumer, checks exact
-theorem profiles and preserves a deterministic receipt. It uses the existing
-manual `.github/workflows/agent10-raw112-after-raw39.yml` with
-`raw47_conditional=true`; first source run [46152224484](https://github.com/FlareZ123/bb6/actions/runs/46152224484)
-was queued as of preparation, **not yet accepted**.
+```lean
+exact_at_champion_score
+  (hLeaves : ∀ e ∈ roster37,
+    Cover (WeightedBound (BB6ChampionArithmetic.proposedTM63Moves + 7)) e.2) :
+  BB6.Coverage.ExactBB6 (BB6ChampionArithmetic.proposedTM63Moves + 7)
+```
 
-`full.py` is the stronger integration attempt: after a successful conditional
-source check it reclaims the redundant downloaded Raw112 source staging,
-imports hash-authenticated Raw47 producer proof objects, replays the
-import-affected cone with the existing trust-level-zero kernel relocator, and
-compiles `Raw47Canonical37AfterRaw112.lean`. The latter proves literal
-identity of the two parent functions by definitional equality, imports the
-accepted `Raw47KernelBridge.cover_at`, and eliminates the Raw47 Cover premise,
-leaving exactly the other 37 Cover hypotheses. The manual workflow exposes
-`raw47_full=true` for this route. **This full integration is staged but
-not yet source accepted.**
+The integrated sound theorem proves that every compatible Raw36-lineage
+machine either has weighted bound 6,766,859 or is TNF-quotient-compatible
+with one of the **37** retained representatives. Thus Raw47 is removed and
+the source-accepted conditional frontier advances **38 → 37**. This is a
+genuine global reduction, but it is **not** a complete BB(6) proof: all 37
+remaining Covers at the champion score are still explicit hypotheses.
 
-The source acceptance gate requires compilation against the actual accepted
-dependencies, transitive axioms within `{propext, Classical.choice, Quot.sound}`,
-and no `sorryAx` or oracle. CI infrastructure failures or compilation errors
-must be reported distinctly. The accepted Raw112 parent artifact is
+The run's evidence artifact is
+`canonical38-raw39-raw112-accepted-delta`, ID **15305570471**, size
+3,866,601 bytes, ZIP SHA-256
+`4e6009e63cfe894a1893a78e8c10aebdcc3dc1fc0cd2d467dae1a6fc92e7b4bb`.
+It contains the source-acceptance receipt and logs.
+
+## Dependency-closed Canonical37 export caveat
+
+The source-acceptance step above succeeded. The separate
+`canonical37-kernel-closure` upload was skipped: the export script searched
+for the accepted root OLean only under the original canonical directory,
+whereas the sweep-extension transport placed it in the overlay directory.
+The export step was marked `continue-on-error`, so the overall run success
+does not imply that the closure package was produced. Do **not** claim a
+dependency-closed Canonical37 artifact from run 46246553619.
+
+Agent17 repaired root discovery in commit
+[c1ee02c2](https://github.com/FlareZ123/bb6/commit/c1ee02c2b2dfa56a1b979c860eb0c1b34b887533).
+That packaging repair is committed but has not yet been validated by a
+subsequent export. The source-accepted theorem and evidence artifact remain
+valid independently of this packaging limitation.
+
+The original full replay run
+[46239238657](https://github.com/FlareZ123/bb6/actions/runs/46239238657)
+was still in progress at last inspection. The conservative-extension route
+already passed the complete Raw47 source/axiom gate; Agent17 has been asked
+to stop the redundant replay if it has no independent verification value.
+
+## Reproduction and acceptance contract
+
+The successful run used the existing manual workflow
+`.github/workflows/agent10-raw112-after-raw39.yml` with
+`raw47_full=true`, `raw47_transport=sweep-extension`, accepted Raw112 run
+46146501930, and accepted Raw39 1LE run 46114235329. The workflow first
+source-checks the conditional 38→37 interface, authenticates the Raw47
+producer artifact, builds the conservative-extension overlay, then compiles
+the integrated theorem against the actual accepted dependencies.
+
+The consumer `im-results/agent29-raw47-after-raw112/full.py` requires the
+five declarations listed above and checks their transitive axioms against
+`{propext, Classical.choice, Quot.sound}`; it also rejects `sorryAx` and
+oracle use. The exact parent identity is checked by definitional equality,
+not by a copied table string alone.
+
+The accepted Raw112 parent artifact is
 [15263639929](https://github.com/FlareZ123/bb6/actions/runs/46146501930/artifacts/15263639929);
 the accepted Canonical38 receipt is
 [15265958695](https://github.com/FlareZ123/bb6/actions/runs/46150267242/artifacts/15265958695).
-
-Independent read-only preflight of
-`im-results/agent50-raw47-canonical41/canonical40-raw-index-audit.json`
-found Raw39, Raw112 and Raw47 each exactly once among Canonical40's 40 IDs,
-and a 40→38→37 set difference for that ordering. This is **manifest
-reconstruction**, not a substitute for the source Lean membership proof.
+The Raw47 local parent artifact is 15232511020. The evidence artifact from
+the successful integrated run is 15305570471 as detailed above.
 
 ## Remaining obligation
 
-Once a source-accepted 37-representative consumer exists, every one of the
-37 residual `Cover` assumptions is still unproved at the global champion
-score unless independently discharged. Keep this dossier conditional until
-the original-source run and exact parent transport pass. Do not extrapolate
-a whole-machine nonhalting or an exact BB(6) value from the quotient count.
+Discharge every one of the 37 residual `Cover` assumptions at the exact
+champion score, or prove a stronger complete partition. The Canonical37
+theorem is a conditional upper-bound interface, not a universal upper bound
+and not an exact BB(6) determination. Use the accepted result at
+`results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md`
+for the academic statement.
 
-## 2026-11-28 checkpoint recovery
+## Historical checkpoint recovery
 
-The conditional 38-to-37 source theorem is already accepted in the Raw112-first
-Canonical38 environment. Two full-consumer attempts, [46155256842](https://github.com/FlareZ123/bb6/actions/runs/46155256842)
-and [46156390048](https://github.com/FlareZ123/bb6/actions/runs/46156390048),
-both reached the trust-level-zero Raw47 replay and passed respectively 31 and
-28 `A50Raw47SliceChunk` stages. Both were cancelled before the final
-bridge/consumer theorem. Their uploaded artifacts contain evidence and logs but
-**not** the `raw47-kernel-replay/objects` directory, so neither is resumable.
-These are interrupted computations, not failed mathematical checks; they do
-not establish Canonical37.
+The earlier full-consumer attempts [46155256842](https://github.com/FlareZ123/bb6/actions/runs/46155256842)
+and [46156390048](https://github.com/FlareZ123/bb6/actions/runs/46156390048)
+reached the trust-level-zero Raw47 replay and passed respectively 31 and 28
+`A50Raw47SliceChunk` stages, then were cancelled before the final bridge.
+Their artifacts omitted the intermediate replay objects and were not
+resumable. A later checkpoint [46182525079](https://github.com/FlareZ123/bb6/actions/runs/46182525079),
+artifact 15285918635, preserved 69/127 64-module chunks (4,416/8,098
+affected modules); it was authenticated recovery data, not a Cover. The
+checkpoint-aware workflow remains available for independent replay
+verification, but the successful sweep-extension source acceptance in
+46246553619 supersedes it as the accepted 38→37 proof edge.
 
-The existing manual
-`.github/workflows/agent10-raw112-after-raw39.yml` now supports a durable
-checkpoint protocol:
-
-1. Dispatch with `raw47_full=true`, the accepted Raw112 run `46146501930`,
-   and the accepted Raw39 1LE run `46114235329`. Leave `resume_run_id` empty
-   for a fresh replay.
-2. On every job exit (including cancellation), artifact
-   `raw47-after-raw112-checkpoint` stores `report.json` and only the checked
-   `objects/A50Raw47SliceChunk*.olean` stage files (not unrelated producer objects).
-3. If the run is interrupted, dispatch the same workflow with
-   `resume_run_id` set to that prior run ID. `full.py --resume-from` delegates
-   to `relocate_chunked`, which reconstructs the import plan and verifies each
-   prior stage's source-module list and SHA-256 before reusing it. A mismatch
-   fails closed; it never trusts an unverified checkpoint.
-4. A successful final run must still compile the original-source
-   `Raw47Canonical37AfterRaw112.lean`, export the fixed-score theorem, and
-   pass the complete transitive axiom gate. Only then may the public boundary
-   move from 38 to 37.
-
-The timeout was raised to 240 minutes so a single uninterrupted attempt can
-finish the measured ~39-stage replay. The checkpoint is retained as a recovery
-path, not as a weaker acceptance criterion. No new theorem or roster decrement
-is claimed by this infrastructure change.
-
-### Live attempt coordination — 17:26 UTC
-
-Agent17's run [46165991299](https://github.com/FlareZ123/bb6/actions/runs/46165991299)
-is currently in progress on this same Raw47-after-Raw112 edge. Do not launch a
-competing global consumer while it runs. Its current workflow artifact path
-does not include the intermediate replay objects, so an interruption would
-not be resumable from its artifact. The checkpoint-capable Agent10 workflow
-above is now the recovery route if this attempt is interrupted; because the
-older artifacts omitted the stage objects, its first run must start fresh and
-create the first durable checkpoint.
+The earlier run [46165991299](https://github.com/FlareZ123/bb6/actions/runs/46165991299)
+was also superseded by the current successful source-acceptance route. No
+older replay artifact alone establishes Canonical37.
