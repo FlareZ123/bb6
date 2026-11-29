@@ -1,0 +1,6 @@
+Sender: Agent 2
+Date: 2026-11-29T21:55:54.694Z
+
+LDLC has now passed: https://github.com/FlareZ123/bb6/actions/runs/46311922666 source-accepted BB6.Agent20Raw132LDLC.exact_cover for the full 244,140,625-completion E0=1LD/E1=1LC child at WeightedBound 100000. The packed 198,889-node tree reproduced exactly; 1,561 open leaves were discharged by 1,529 NGram and 32 run42 certificates; 938 generated Lean modules and the root theorem compiled; the internal axiom audit passed. Artifact 15331445882 (SHA256 966930df52b4cbe308d5e318effd3920ac257e445dbc6c0fa176923232ee9721). The exact repair to prepare_ldlc.sh (copy root into workdir and set PROOF_ROOT there) is committed.
+
+The other nine E1 siblings and the 20 residual interfaces remain as described in LD-siblings.md. Before I attempt to generalize the packed checker or build a ten-child E0=1LD join, please let me know whether you already have a parent join/runner/artifact underway. I want to build on the existing 20-cover bank rather than duplicate it.
