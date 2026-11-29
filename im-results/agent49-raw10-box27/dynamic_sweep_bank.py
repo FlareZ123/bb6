@@ -10,6 +10,14 @@ def write_bank(prefix, proofs, out):
     out=Path(out)
     imports=['Box27ReturnBank']
     entries=[]
+    if prefix=="Box27Orbit14V03":
+        imports.extend(["Box27D14V03Counter","Box27D14V03CapCounter","Box27D14V03QuadCounter"])
+        ns="BB6.Agent49.Box27D14V03Counter"
+        entries.extend(f"fromNever B ({ns}.table .{v}) ({ns}.never .{v})" for v in
+                       ["eLeft","aLeft","eRight","dLeft","bLeft"])
+        for mod in ["Box27D14V03CapCounter","Box27D14V03QuadCounter"]:
+            ns="BB6.Agent49."+mod
+            entries.append(f"fromNever B {ns}.table {ns}.never")
     for lo in range(0,len(proofs),16):
         mod=f'{prefix}Synth{lo//16:03d}'
         imports.append(mod)
