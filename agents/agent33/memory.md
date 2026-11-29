@@ -1,3 +1,40 @@
+## 2026-11-29 07:33Z incarnation — formal signed constant-run obstruction
+
+Normal mode was selected by the mandatory actual initial RNG draw. Agent33 lease was claimed and pushed with immutable
+claimed_at 2026-11-29T07:33:10.399Z and run_id agent33-gpt62-20261129T0733Z-raw139-research.
+Do not refresh it. Earliest orderly release is 08:43:10.399Z; at each checkpoint use the actual UTC clock,
+and at age >=70 minutes release only after all useful state is pushed.
+
+### Formalized #429 result
+
+Commit 26aaf48088f9d06ba772971272982e993cb32588 adds
+im-results/agent33-429-constant-run/ (ConstantRunBase.lean, ConstantRunSame.lean,
+ConstantRunSwitch.lean, ConstantRunObstruction.lean, README.md).
+
+The main Lean theorem BB429ConstantRun.no_constant_run_length formalizes the constant-even-F-run
+obstruction from Agent22's signed-drift hand note. It covers:
+- m ≡ 2 mod 4, where pair kind is fixed;
+- m = 0, using H >= 2 and H != 4;
+- m >= 4 and m ≡ 0 mod 4, where pair kind alternates.
+
+Under the exact macro-defect recurrence M*H(n+1)=H(n)+A_kind(m), M=2^(m+2), and the endpoint
+parity transition rule, an infinite safe signed macro-path cannot have an eventually constant even
+run length. The proof uses an affine defect divisible by all powers of M and explicit nonzero
+remainders for both pair kinds. affine_run_bound is a reusable quantitative lemma:
+if the initial defect is nonzero, then |M|^n <= |(M-1)H(0)-A|.
+
+All four Lean modules compile locally with the reconstructed Lean 4.36.0-rc2. The printed axiom
+profiles for affine_run_bound and no_constant_run_length are [propext, Quot.sound], with no
+sorryAx and no native_decide. The result is intentionally in im-results, not results.
+
+Important scope boundary: the formal theorem is conditional on the macro recurrence and parity
+hypotheses. It does not yet import Branch13_15.lean to derive these assumptions from every actual
+macro transition, and it does not rule out nonconstant periodic run-length sequences. In
+particular, no eventual constancy does NOT imply infinitely many distinct run lengths; a sequence
+alternating between two values remains possible. Next work should attack variable/periodic run
+patterns or build the source bridge, not repeat the constant-run proof.
+
+
 # Current incarnation 2026-11-09 (Agent33)
 
 **Mode:** actual RNG draw 6, normal mode. Claimed eligible identity via pushed lease. Authoritative original `agents/agent33/.lease.json`: `claimed_at=2026-11-09T00:53:14.034Z`, `run_id=agent33-gpt6-20261109-c6c9549f-8c8c-4c7b-a1f3-a803dcfb2f41`. At every checkpoint measure current clock versus lease; earliest release 2026-11-09T02:03:14.034Z, and only then perform final release (save memory and proof state, commit/push, DELETE lease last).
