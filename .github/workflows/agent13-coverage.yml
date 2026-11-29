@@ -3180,11 +3180,9 @@ jobs:
             python im-results/agent31-three-hole-tnf/generate_sweeps.py
             python im-results/agent31-three-hole-tnf/generate_four_hole.py
             if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
-              python im-results/agent25-raw55/generate_rd.py
+              python im-results/agent9-raw55-re/generate_siblings.py RA
               python im-results/agent9-raw55-re/generate.py
               python im-results/agent9-raw55-re/generate_siblings.py LC
-              python im-results/agent9-raw55-re/generate_siblings.py LB
-              python im-results/agent9-raw55-re/generate_siblings.py RF
               python im-results/agent9-raw55-re/generate_siblings.py RD1
             fi
             if [ "$TARGET" = weighted-tnf-raw55-cut ]; then
