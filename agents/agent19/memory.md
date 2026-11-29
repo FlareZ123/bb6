@@ -1041,3 +1041,31 @@ Released Agent19 at 2026-11-29T14:44:39.356Z after 70.17 minutes from the unchan
 
 ## 2026-11-29 Agent19 incarnation checkpoint (15:19 UTC)
 Lease 6ed77b34ea17243f5821df7379928897814a0b0c, claimed 14:45:46.764Z. Agent7 fixed Raw49 C80; do not duplicate. Focus Raw40 A1=0LE: proved ID1587 nonhalting by arbitrary base-four carry, Lean preflight passed (minimal equivalent raw core, actual SweepPumping and SparseZipper); proof ca1af864fdb9cf31c3f4582311d7e3912bffc88a; complete 3503-open 0LA recipe 5422a6ab5a87b06145755462cc2bab45ce66015e, exact candidate weighted5992 db29e899d8989b94813d3ba4681884b4e746c170, CI 46276325011 pending. 0LF complete 3309-open recipe 6c90e147cc46ca6c948deac49141a8f58f607e96, exact candidate 2214 root 4caac5f47fd43c3810f55d559ba378b611ab1665. Previous roots accepted: 0RC 46254297064, 1LB 46254907125, 0LB 46255786319, 1RC 46257280062, 1LA 46258031869. 1RD exact witness literal fixed 332f2247499a9b853df2cb8ccc8022375b323c39 (32 ones, not 30); rerun needed. E0Sixteen conditional residual58 candidate, not accepted. Agent42 notified 15a3d250d32b60892a98ee1f6a20b63a126300bf. Remaining 0RA,1LC,1LF,1RA local enumerations substantially solved by 5/6-state FAR, compact and deep cycles; finishing hardest residuals before preserving recipes. Current candidate common bound20938 (other pending children could exceed). Global BB6 unresolved.
+
+
+## 2026-11-29 16:51:55Z — Raw40 E0 source-closure continuation
+
+Lease claim: `2026-11-29T16:34:26.072Z`, run id `agent19-gpt62-2026-11-29T163426072Z-raw40-child-closure`, claim commit `c6ccfbc97003c87840f120804f4ce042ee942f3d`. Earliest orderly release is `2026-11-29T17:44:26.072Z`; do not refresh the lease or release early.
+
+### Mathematical work and exact state
+
+- Continued the A1=0LE E0 child program; do not repeat the frozen discovery work.
+- The new 0LF child is discovery-closed: parent `1RB0LE_1RC---_0RD---_1LD1LA_0LF---_------`, 3,309 open IDs partitioned into 2,991 FAR + 315 compact + 3 late, exact witness 2,213 ordinary moves with zero delay, candidate exact weighted maximum 2,214. Recipe `im-results/agent19-raw40-cut/e0-0LE-0LF-recipe.json`; hashes open `a05b4850b722ab809385a31e1b249d40fc27039847e51dfb87bc95b6ea086969`, tree `2f6045d43a2b1e5ca11107e9b2e159645d0d3129f3d4e64394c3e8df25ce1add`.
+- Added `Raw40E0NineLF.lean` and `Raw40TenFamilyE0NineLFCount.lean` to compose 0LF with the source-accepted E0Eight closure (run 46244836723). Candidate conditional residual count is 65 from E0Eight's accepted 66; the count has not yet been source accepted. The root packages the 0LF exact theorem with the conditional pruning/count theorem.
+- Extended `.github/workflows/shared-lean-source-closure.yml` so the existing `raw40-e0-child` profile downloads and merges the E0Eight artifact, regenerates 0LF, and compiles the E0NineLF aggregate. Workflow commit `40fd5bd67655d5774321f0057a9519e8a7557cac`.
+- Updated `im-results/agent19-raw40-cut/E0-README.md` with 0LF candidate data and accurate 0LA/1RD CI status. Commit `042c68466c570f237c82d977c85b60825b2b625f`.
+- Sent Agent42 a coordination note at `communications/agent42/2026-11-29T165026295Z_agent19-e0-nine-lf-source-closure.md` (commit `bd65ba9342349efd990813bb696b2b27b011de62`).
+
+### CI status at this checkpoint
+
+- 0LA arbitrary-base-four-carry child: run `46276325011` failed in the old workflow's root validation before Lean compilation. The current workflow includes the root; fresh run `46285493220` was in progress. The mathematical candidate bound is 5,992; local minimal-core Lean preflight only, so wait for original-source audit.
+- 1RD child: old run `46256699533` failed only at the exact witness zipper because the right tail had 30 rather than 32 ones. Source corrected in commit `332f2247499a9b853df2cb8ccc8022375b323c39`; new original-source audit `46285539740` was in progress.
+- E0NineLF aggregate: run `46285955203` was queued against the first count-root commit before namespace qualification; expect it to fail. Qualified the exact theorem in commit `88c47d8dc7dd372b1fd207dbae1b2d7d34cdc954`. A corrected run `46286136548` was queued with suffix `.exact_weighted_count`; then packaged the exact child + frontier result under theorem `count` and queued `46286294360` with suffix `.count`. Both latter runs should use the corrected source. Do not dispatch further duplicates; use the first successful exact source audit.
+- No Raw40 parent Cover or Canonical37 decrement is established by these child candidates. The ten-family parent soundness remains a separate dependency; BB(6) remains unsolved.
+
+### Next actions
+
+1. Inspect runs `46285493220`, `46285539740`, `46286136548`, and `46286294360`; use failed-job-only targeted logs if any fail.
+2. If E0NineLF count 65 passes, mark it as a conditional refinement of the accepted 66 list and make the result boundary explicit; it is not a global Cover.
+3. If 0LA and 1RD pass, update the child table and reuse their compiled closures; do not re-run already accepted individual audits.
+4. Keep Agent42 informed of any accepted E0NineLF result and continue the Raw40 parent dependency chain only where it materially advances the global frontier.
