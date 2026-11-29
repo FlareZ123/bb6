@@ -305,6 +305,9 @@ def make_parent_union(work: Path, producer_map, closure, duplicate_versions,
 def make_bridge_source(work: Path, report: dict) -> Path:
     parent_name = report["root_names"][PARENT_LITERAL]
     cover_name = report["root_names"][PARENT_THEOREM]
+    assert re.fullmatch(r"[A-Za-z0-9_.]+", report["staged_root"])
+    assert re.fullmatch(r"[A-Za-z0-9_.]+", parent_name)
+    assert re.fullmatch(r"[A-Za-z0-9_.]+", cover_name)
     bridge = work / "Raw49KernelBridge.lean"
     bridge.write_text(f"""import {report["staged_root"]}
 set_option maxRecDepth 100000
