@@ -19,7 +19,7 @@ on:
       parent:
         description: Retained parent for the parameterized first-hole cut
         type: choice
-        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw134rf]
+        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw134rf, raw134rf_1le]
         default: raw15
       canonical37_run_id:
         description: Successful run carrying canonical37-kernel-closure for multiParentMembership
@@ -157,7 +157,7 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           D=im-results/agent46-raw13-cut
           if [ "$TARGET" = multiParentCut ]; then
-            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_1ld_1rc|raw17_0lc_1ld_0lc|raw17_0lc_1ld_0rd|raw17_0lc_1ld_1rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_1le|raw17_0lc_0rd_0le|raw17_0lc_0rd_1lc|raw17_0lc_0rd_1ra|raw17_0lc_0rd_1re|raw17_0lc_0rd_1rd|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw46_0le|raw46_0ra|raw46_0re|raw46_1ra|raw46_1rb|raw46_1la|raw21|raw133|raw133_0rd_0ld|raw133_0rd_0lf|raw133_0rd_1lb|raw133_0rd_1la|raw133_0rd_1lf|raw133_0rd_1rf|raw133_0rd_1ld|raw133_0re_1rd|raw133_0re_0rf|raw133_0re_0ld|raw133_0re_1lc|raw134rf) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
+            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_1ld_1rc|raw17_0lc_1ld_0lc|raw17_0lc_1ld_0rd|raw17_0lc_1ld_1rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_1le|raw17_0lc_0rd_0le|raw17_0lc_0rd_1lc|raw17_0lc_0rd_1ra|raw17_0lc_0rd_1re|raw17_0lc_0rd_1rd|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw46_0le|raw46_0ra|raw46_0re|raw46_1ra|raw46_1rb|raw46_1la|raw21|raw133|raw133_0rd_0ld|raw133_0rd_0lf|raw133_0rd_1lb|raw133_0rd_1la|raw133_0rd_1lf|raw133_0rd_1rf|raw133_0rd_1ld|raw133_0re_1rd|raw133_0re_0rf|raw133_0re_0ld|raw133_0re_1lc|raw134rf|raw134rf_1le) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
             A1=im-results/agent1-multiparent-cut
             OUT="$A1/run-$PARENT"
             rm -rf "$OUT"
@@ -212,6 +212,7 @@ jobs:
               raw133_0re_0ld) ROOT="$OUT/generated/Raw133_0Re_0Ld.lean" ;;
               raw133_0re_1lc) ROOT="$OUT/generated/Raw133_0Re_1Lc.lean" ;;
               raw134rf) ROOT="$OUT/generated/Raw134Rf.lean" ;;
+              raw134rf_1le) ROOT="$OUT/generated/Raw134Rf_1Le.lean" ;;
             esac
           elif [ "$TARGET" = multiParentMembership ]; then
             case "$MEMBERSHIP_ROOT" in

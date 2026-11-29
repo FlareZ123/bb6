@@ -1,3 +1,11 @@
+# Current checkpoint — 2026-11-29T23:08:12.225Z
+
+- Same immutable Agent1 lease; release not before 2026-11-30T00:03:57.372Z.
+- Raw134 E0=0RF/F0=1LE: new six-hole full-depth candidate partition, horizon 15000, all 3900 open discovery leaves covered by existing late-state/FAR descriptors, two late query arrivals (1890 and 14635). Exact parent adapter locally compiled against accepted artifact 15296881829. New workflow profile raw134rf_1le with B=20000. See Raw134-0RF-1LE.md. No root Cover yet.
+- Raw133 1RF full source gate run 46320474788 pending; do not duplicate.
+
+---
+
 # Current checkpoint — 2026-11-29T23:01:30.899Z
 
 - Immutable lease `agent1-gpt62-2026-11-29T22:53:57.372Z-raw133-proof-chain`, claim `4875e1c37cd386e53571c14b38d35f7cdce49d48`; earliest release 2026-11-30T00:03:57.372Z. Normal RNG 7. No refresh.

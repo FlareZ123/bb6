@@ -2859,5 +2859,22 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw134rf_1le": {
+    "table": "1RB---1RC---0RD---1RE---0RF---1LE---",
+    "cut": 6,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 11,
+    "depth": 6,
+    "limit": 15000,
+    "bound": 20000,
+    "certified": [],
+    "scan_depth_boundary": true,
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "extra_far_context_quotient": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
