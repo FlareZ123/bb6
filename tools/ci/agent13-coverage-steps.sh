@@ -18,7 +18,7 @@ elif [ "$TARGET" = weighted-tnf-raw55-cut ]; then
 elif [ "$TARGET" = weighted-tnf-raw55-progress ]; then
   target=im-results/agent25-raw55/Raw55Progress.lean
 elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
-  target=im-results/agent9-raw55-re/Raw55SiblingProgress.lean
+  target=im-results/agent9-raw55-re/Raw55SiblingProgressAccepted.lean
 elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
   target=im-results/agent7-raw49/Raw49Progress97.lean
 elif [ "$TARGET" = weighted-tnf-raw47-far5 ]; then
@@ -28,11 +28,9 @@ elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
 fi
 if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
   python tools/lean_compile_closure.py \
-    --source-root im-results/agent25-raw55/generated-rd \
+    --source-root im-results/agent9-raw55-re/generated-ra \
     --source-root im-results/agent9-raw55-re/generated-re \
     --source-root im-results/agent9-raw55-re/generated-lc \
-    --source-root im-results/agent9-raw55-re/generated-lb \
-    --source-root im-results/agent9-raw55-re/generated-rf \
     --source-root im-results/agent9-raw55-re/generated-rd1 \
     --workdir /tmp/a47-rootsibling --jobs 4 "$target" | tee /tmp/a47-rootsibling.log
 elif [ "$TARGET" = weighted-tnf-raw49-progress ]; then
@@ -143,27 +141,29 @@ elif [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
   python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
     BB6.Agent25Raw55Progress.remaining_count \
     BB6.Agent25Raw55Progress.refined \
-    BB6.Agent25Raw55RD.all_rd \
+    BB6.Agent9Raw55RAAudit.all_branch \
     BB6.Agent9Raw55REAudit.all_re \
     BB6.Agent9Raw55LCAudit.all_branch \
-    BB6.Agent9Raw55LBAudit.all_branch \
-    BB6.Agent9Raw55RFAudit.all_branch \
     BB6.Agent9Raw55RD1Audit.all_branch \
-    BB6.Agent9Raw55SiblingProgress.remaining_count \
-    BB6.Agent9Raw55SiblingProgress.rd_branch_match_count \
-    BB6.Agent9Raw55SiblingProgress.re_branch_match_count \
-    BB6.Agent9Raw55SiblingProgress.lc_branch_match_count \
-    BB6.Agent9Raw55SiblingProgress.rd1_branch_match_count \
-    BB6.Agent9Raw55SiblingProgress.lb_branch_match_count \
-    BB6.Agent9Raw55SiblingProgress.rf_branch_match_count \
-    BB6.Agent9Raw55SiblingProgress.sibling_removed_count \
-    BB6.Agent9Raw55SiblingProgress.raw55_parent_hole_count \
-    BB6.Agent9Raw55SiblingProgress.all_residuals_five_hole \
-    BB6.Agent9Raw55SiblingProgress.residual_holes \
-    BB6.Agent9Raw55SiblingProgress.raw55_parent_completion_mass \
-    BB6.Agent9Raw55SiblingProgress.residual_completion_mass \
-    BB6.Agent9Raw55SiblingProgress.refined \
-    BB6.Agent9Raw55SiblingProgress.residual_mass_identity
+    BB6.Agent9Raw55SiblingProgressAccepted.remaining_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.ra_branch_match_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.re_branch_match_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.lc_branch_match_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.rd1_branch_match_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.sibling_removed_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.raw55_parent_hole_count \
+    BB6.Agent9Raw55SiblingProgressAccepted.all_residuals_five_hole \
+    BB6.Agent9Raw55SiblingProgressAccepted.residual_holes \
+    BB6.Agent9Raw55SiblingProgressAccepted.raw55_parent_completion_mass \
+    BB6.Agent9Raw55SiblingProgressAccepted.residual_completion_mass \
+    BB6.Agent9Raw55SiblingProgressAccepted.raBound \
+    BB6.Agent9Raw55SiblingProgressAccepted.reBound \
+    BB6.Agent9Raw55SiblingProgressAccepted.lcBound \
+    BB6.Agent9Raw55SiblingProgressAccepted.rd1Bound \
+    BB6.Agent9Raw55SiblingProgressAccepted.extendsTable_sound \
+    BB6.Agent9Raw55SiblingProgressAccepted.siblingMatch_sound \
+    BB6.Agent9Raw55SiblingProgressAccepted.refined \
+    BB6.Agent9Raw55SiblingProgressAccepted.residual_mass_identity
 elif [ "$TARGET" = weighted-tnf-raw47-depth3-far6 ]; then
   python im-results/agent4-raw109/audit_axioms.py /tmp/a47-rootsibling.log \
     BB6.Agent50Raw47Depth3Cut.canonical_checked \
