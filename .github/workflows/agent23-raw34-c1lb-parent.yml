@@ -45,6 +45,13 @@ jobs:
           run-id: 46234126441
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/20
+      - name: Download C1RB artifact for shared E/F symmetry source
+        uses: actions/download-artifact@v4
+        with:
+          name: a23-c1rb-complete
+          run-id: 46232732657
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/children/c1rb
       - name: Download B1=0LA child
         uses: actions/download-artifact@v4
         with:
@@ -116,6 +123,9 @@ jobs:
                       dst.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copy2(src, dst)
           PY
+          if [ -f /tmp/children/c1rb/imports/WeightedSymmetry.lean ]; then
+            cp /tmp/children/c1rb/imports/WeightedSymmetry.lean "$W/imports/WeightedSymmetry.lean"
+          fi
           cp im-results/agent23-raw34-frontier/Raw34D1RDC1LB.lean "$W/imports/Raw34D1RDC1LB.lean"
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
             --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDC1LB.cover \
