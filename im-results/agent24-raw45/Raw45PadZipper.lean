@@ -76,12 +76,19 @@ theorem stepTransport {p : PartialMachine} {a b a' : Z0}
   have hp : p (a.q,a.l.headD false) = p (b.q,b.l.headD false) := by
     rw [h.1,hh]
   cases hv : (p (a.q,a.l.headD false)).bind id with
-  | none => simp [step0,hv] at ha
+  | none =>
+    unfold step0 at ha
+    rw [hv] at ha
+    contradiction
   | some mv =>
     have hvb : (p (b.q,b.l.headD false)).bind id = some mv := by
       rw [← hp,hv]
-    have ha0 : step0 p a = some (move0 mv a) := by simp [step0,hv]
-    have hb0 : step0 p b = some (move0 mv b) := by simp [step0,hvb]
+    have ha0 : step0 p a = some (move0 mv a) := by
+      unfold step0
+      rw [hv]
+    have hb0 : step0 p b = some (move0 mv b) := by
+      unfold step0
+      rw [hvb]
     have e : move0 mv a = a' := Option.some.inj (ha0.symm.trans ha)
     refine ⟨move0 mv b,hb0,?_⟩
     rw [← e]
@@ -157,6 +164,32 @@ theorem counter (p : PartialMachine) (A : Nat → List Bool → Z0) (Z I : List 
         cost resetCost putCost (n+1) := by simp only [cost];omega
     simpa only [t] using H
 
+/-- Count when the lowest digit is already in its carry-ready state. -/
+def skipCost (resetCost : Nat → Nat) (putCost : Nat) : Nat → Nat
+  | 0 => putCost
+  | n+1 => skipCost resetCost putCost n + resetCost (n+1) +
+      cost resetCost putCost (n+1) + putCost
+
+theorem counterZero (p : PartialMachine) (A : Nat → List Bool → Z0) (Z I : List Bool)
+    (resetCost : Nat → Nat) (putCost : Nat)
+    (reset : ∀ n R, Reach p (resetCost n) (A n (Z++R)) (A 0 (rep Z n++I++R)))
+    (put : ∀ n R, Reach p putCost (A n (I++R)) (A (n+1) R))
+    (n : Nat) (R : List Bool) :
+    Reach p (skipCost resetCost putCost n) (A 0 (I++(rep Z n++R))) (A (n+1) R) := by
+  induction n generalizing R with
+  | zero => exact put 0 R
+  | succ n ih =>
+    have h1 := ih (Z++R)
+    have e : rep Z (n+1)++R = rep Z n++(Z++R) := by
+      rw [← List.append_assoc,rep_snoc];rfl
+    rw [← e] at h1
+    have h2 := reset (n+1) R
+    have h3 := counter p A Z I resetCost putCost reset put (n+1) (I++R)
+    have h3' : Reach p (cost resetCost putCost (n+1)) (A 0 (rep Z (n+1)++I++R)) (A (n+1) (I++R)) := by
+      simpa only [List.append_assoc] using h3
+    have h4 := put (n+1) R
+    exact joinR (joinR (joinR h1 h2) h3') h4
+
 theorem never_of_growth (p : PartialMachine) (family : Nat → Z0)
     (entry : Nat) (epoch : Nat → Nat)
     (first : Reach p entry ⟨0,[],[]⟩ (family 0))
@@ -188,5 +221,6 @@ theorem never_of_growth (p : PartialMachine) (family : Nat → Z0)
 
 #print axioms runTransport
 #print axioms counter
+#print axioms counterZero
 #print axioms never_of_growth
 end BB6.Agent24Raw45Pad
