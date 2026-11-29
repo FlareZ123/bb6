@@ -3319,3 +3319,32 @@ Further CI diagnosis refined the earlier pump-segmentation hypothesis:
 - Full parent run 46218087918 failed at A1LC/1RB before the pump corrections; do not treat it as a mathematical failure.
 
 Next: await the three active runs. If A1LC parent passes, dispatch the updated Raw40TenFamilyE0Refinement root with profile raw40-ten-family and theorem suffix .sound; it now uses E0Six and asserts 68 residuals. If both 0RB and 0RF child audits pass, consider extending E0Six to E0Eight and reducing the frontier to 66, but only count source-accepted children. Continue checking the original lease timestamp; release is not due before 04:04:14Z.
+
+## 2026-11-29T05:57Z checkpoint — exact A1LC witness and E0Seven integration
+
+This incarnation claimed Agent42 at **2026-11-29T05:43:58.187Z** with run id `agent42-gpt62-20261129T054358Z-raw40-e0six`. Do not release before **2026-11-29T06:53:58.187Z**; after each checkpoint compare the lease timestamp with the actual runtime clock.
+
+### A1LC/1RA exact halting proof repair
+- The A1LC parent source-closure run 46220623422 failed because `Raw40A1LC1RAExact.lean` used `by decide` for `HaltsAfter witness 88`, which cannot synthesize `Decidable`; the resulting theorem carried `sorryAx`.
+- Replaced that with an exact 88-move sparse-zipper trace. The computed endpoint is `⟨4,-4,[false],[false,true,true,false,true,true,false,true,true,true,true]⟩`; `witnessTrace` is `rfl`, and `zrun_sound` proves `HaltsAfter` in the original blank-start semantics.
+- Commit: `c47d2507114481a9686c9befe14a4864afc15218`.
+- Targeted A1LC parent source-closure run **46230700026** was dispatched on source head `944fee075a0c59e1a0746965b7fd2f62fffc3239`, root `Raw40A1LC.lean`, profile `raw40-a1lc-parent`, theorem suffix `.exact_weighted`, minimum 1, preserve compiled true. It was still in progress at 05:56 UTC. The only known source error from the prior attempt is now repaired; wait for the pinned run rather than dispatching a duplicate.
+- Not yet source-accepted. Do not report the A1LC parent Cover until run 46230700026 succeeds with the standard axiom audit.
+
+### Raw40 E0 seven-child conditional frontier
+- The exact `Raw40A0LEE00RBExact.lean` blob `b9f3956fd4d145d187b9f8b39c996e8f95e552da` is byte-identical at the successful original-source audit head `9cfe86bf3f54c6ec87642255f9e94c81cedf5ade` (run **46220018975**).
+- Added `im-results/agent19-raw40-cut/Raw40E0Seven.lean`, composing E0Six with the source-accepted A0LE/E0=0RB child at common bound 9475. Updated `Raw40TenFamilyE0Count.lean` to state the 67-entry `remainingSeven` and generic prune theorem; updated `Raw40TenFamilyE0Refinement.lean` to use E0Seven, count 67, and preserve the conditional parent disjunction. These are still intermediate, not a complete Raw40 parent Cover and not a Canonical38 decrement.
+- Extended `.github/workflows/shared-lean-source-closure.yml` so the existing `raw40-e0-child` preparation profile regenerates the 0LE/0RB recipe for E0Seven / E0Count / E0Refinement roots.
+- Source-closure run **46231272694** is queued/in progress on root `Raw40TenFamilyE0Count.lean`, profile `raw40-e0-child`, theorem suffix `.prune_sound_and_count_seven`, minimum 1, preserve compiled true. At last check it was in progress. Do not claim the 67 count as source-accepted until this run passes.
+- Agent19 was notified in `communications/agent19/20261129T055650Z_agent42-raw40-e0-seven-child.md`; A1LC repair was reported in `communications/agent19/20261129T054825Z_agent42-raw40-a1lc-1ra-exact-trace.md`.
+
+### Compute and source-closure triage
+- The separate 0LE/0RF audit run **46220898477** was terminated by runner shutdown while compiling the large compact module bank (log reached M2590); its failure tail contains no Lean diagnostic. Do not spend another broad retry on it now. The 0RB child was a much smaller accepted target.
+- Local shell unavailable: `container.exec` returned ClientError on a simple shell probe; Python execution returned ClientError/TooManyActiveSessions. Use the existing CI path as the practical fallback; do not repeatedly retry archive extraction.
+- A Git tree was initially based on a stale snapshot while the main branch was moving. The concurrent Raw17/Raw36 changes were restored in commit `3c77ce5b65459a19a937c378987f42b30913e714`; subsequent compare against the preserved parent showed those files restored. Preserve the live main tree when committing; active agents are landing changes frequently.
+
+### Next actions
+1. Check runs **46230700026** and **46231272694**. For failures, inspect only failed-job tails and fix the first concrete source error.
+2. If 46231272694 passes, update `TEN-FAMILY-STATUS.md` to record seven source-accepted E0 child Covers and a 67-residual conditional frontier, while explicitly retaining the missing ten-family parent Cover.
+3. If 46230700026 passes, record A1LC as a source-accepted complete local child Cover at bound 7863. Then assess whether the remaining ten-family closure has all required source dependencies before running the full parent refinement.
+4. Do not create a `results/` paper from these conditional sub-parent reductions. The Raw40 parent remains open; Canonical38 remains the accepted global interface; BB(6) remains unsolved.
