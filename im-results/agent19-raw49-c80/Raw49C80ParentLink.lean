@@ -27,18 +27,21 @@ theorem aggregate :
         some ⟨0, [false,true], prefix ++ block ++ X⟩) ∧
     (∀ m, compatible table m → NeverHalts m) ∧
     (∀ m, compatible table m → WeightedBound 7014 m) ∧
+    (∀ s : Fin 6 × Bool, table s = none ↔ s = (0,true)) ∧
     (p49 = raw49Parent) ∧
     (∀ s, p49 s = none ∨ p49 s = table s) ∧
     (roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by
   exact ⟨opaqueTail,
     (fun m hm => never m hm),
     (fun m hm => weighted m hm),
+    onlyHole,
     p49_literal,
     c80_extends_p49,
     p49_count37⟩
 
 #print axioms c80_extends_p49
 #print axioms c80_weighted
+#print axioms onlyHole
 #print axioms aggregate
 #print axioms BB6.Agent19Raw49C80.opaqueTail
 #print axioms BB6.Agent19Raw49C80.never
