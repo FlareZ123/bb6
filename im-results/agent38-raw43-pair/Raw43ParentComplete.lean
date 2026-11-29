@@ -3,7 +3,7 @@ import Raw43B0LEComplete
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent38Raw43ParentComplete
-open BB6Coverage
+open BB6Coverage BB6.Agent13BlankDelay
 
 theorem cover :
     Cover (WeightedBound 11292) BB6.Agent25Raw43Parent.parent :=
