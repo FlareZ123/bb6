@@ -1,0 +1,46 @@
+name: D18V12 frontier-counter Lean proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-frontier-counter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Reconstruct shared BB6 Lean source modules
+        run: python im-results/agent13-coverage/unpack.py
+      - name: Compile the exact source closure and audit axioms
+        run: |
+          set -euo pipefail
+          python tools/lean_compile_closure.py \
+            --workdir /tmp/a13-d18v12-frontier-counter \
+            --jobs 2 \
+            --label "D18V12 ternary frontier counter" \
+            --theorem BB6.Agent13.Box33D18V12FrontierCounter.compatible_never \
+            --manifest /tmp/a13-d18v12-frontier-counter/manifest.json \
+            im-results/agent13-raw10-box33/Box33D18V12FrontierCounter.lean \
+            | tee /tmp/a13-d18v12-frontier-counter.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/a13-d18v12-frontier-counter.log; then
+            echo "Forbidden proof placeholder or native_decide found" >&2
+            exit 1
+          fi
+          python im-results/agent4-raw109/audit_axioms.py \
+            /tmp/a13-d18v12-frontier-counter.log \
+            BB6.Agent13.Box33D18V12FrontierCounter.compatible_never
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d18v12-frontier-counter-lean-proof
+          path: |
+            /tmp/a13-d18v12-frontier-counter.log
+            /tmp/a13-d18v12-frontier-counter/manifest.json
+          if-no-files-found: warn
