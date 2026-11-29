@@ -43,3 +43,6 @@ See [Raw17-133.md](Raw17-133.md) for the exact parent tables, repository descend
 
 
 - Raw17 D1=0RE: see [the 0RE parent report](Raw17_0Lc_0Rd_0Rd_0Re.md) and [its E0=0RF subroot](Raw17_0Lc_0Rd_0Rd_0Re_0Rf.md). The parent cut closes 20/24 E0 children and leaves 480 residual cylinders (mass 300,000); the 0RF subroot closes 23/24 F0 children and leaves 24 residuals (mass 600), with only F0=1LE open. These are conditional refinements, not a complete Raw17 Cover or Canonical38 membership proof.
+
+
+- Raw19 C1=0LB: [the accepted 0LB subtree report](Raw19_0Lb.md). The root cut has 6,920 residual cylinders (weighted mass 15,243,750,000); 11 first-level B1 child Covers are emitted, leaving five open branches. The smallest fresh-state branch is B1=0RD (816 residuals; per-representative mass 637,500,000), now queued as a separate cut. The root-scoped axiom gate passed; this remains a conditional refinement, not a complete Raw19 Cover.
