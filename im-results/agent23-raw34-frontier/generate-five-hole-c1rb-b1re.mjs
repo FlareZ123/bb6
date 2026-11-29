@@ -77,16 +77,13 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
       (BB6Coverage.Agent23TripleFLeft.never m hm))
 #print axioms extraSound
 end ${ns}`);
-const names=[];
-const [kind,s,children]=b.nodes[0];
-assert.equal(kind,"split");assert.equal(s,8);assert.equal(children.length,25);
-for(let i=0;i<25;i++){
- const p=parent.slice();p[s]=choice[i];
- const name=stem+"Child"+String(i).padStart(2,"0"), childns=ns+".Child"+i;
- names.push({name,childns});
- const start=children[i],end=children[i+1]??b.nodes.length;
- const nodes=b.nodes.slice(start,end).map(n=>n[0]==="split"?["split",n[1],n[2].map(k=>k-start)]:n);
- write(name,`import ${stem}Core
+const MAX=250;
+function emitTree(name,childns,p,rootIndex,endIndex){
+ const n=endIndex-rootIndex;
+ const node=b.nodes[rootIndex],fuel=p.filter(x=>!x).length+1;
+ if(n<=MAX){
+  const nodes=b.nodes.slice(rootIndex,endIndex).map(n=>n[0]==="split"?["split",n[1],n[2].map(k=>k-rootIndex)]:n);
+  write(name,`import ${stem}Core
 ${pre}
 namespace ${childns}
 open ${ns}
@@ -94,17 +91,28 @@ def codes : List Nat := ${arr(p)}
 def parent : PartialMachine := table codes
 def nodes : Array (PlanNode ExtraCert) := #[
 ${nodes.map(emit).join(",\n")}]
-theorem checked : checkWith nodes [] (extraCheck ${B}) 5 0 parent = true := by decide +kernel
+theorem checked : checkWith nodes [] (extraCheck ${B}) ${fuel} 0 parent = true := by decide +kernel
 theorem cover : Cover (WeightedBound ${B}) parent :=
   checkWith_sound nodes [] (extraCheck ${B}) (extraSound ${B})
-    (by intro j row hj; simp at hj) 5 0 parent checked
+    (by intro j row hj; simp at hj) ${fuel} 0 parent checked
 #print axioms cover
 end ${childns}`);
-}
-write(stem,`${names.map(x=>"import "+x.name).join("\n")}
+  return;
+ }
+ const [kind,s,children]=node;
+ assert.equal(kind,"split");assert.equal(children.length,25);
+ const names=[];
+ for(let i=0;i<25;i++){
+  const q=p.slice();q[s]=choice[i];
+  const cname=name+"C"+String(i).padStart(2,"0"),cns=childns+".C"+i;
+  names.push({name:cname,childns:cns});
+  emitTree(cname,cns,q,children[i],children[i+1]??endIndex);
+ }
+ write(name,`${names.map(x=>"import "+x.name).join("\n")}
 ${pre}
-namespace ${ns}
-def codes : List Nat := ${arr(parent)}
+namespace ${childns}
+open ${ns}
+def codes : List Nat := ${arr(p)}
 def parent : PartialMachine := table codes
 def rows : List (List Nat) := [${names.map(x=>x.childns+".codes").join(", ")}]
 def nodes : Array (PlanNode ExtraCert) := #[
@@ -119,6 +127,8 @@ theorem cover : Cover (WeightedBound ${B}) parent := by
   rcases hm with ${names.map(()=>"rfl").join(" | ")}
 ${names.map(x=>"  · exact "+x.childns+".cover").join("\n")}
 #print axioms cover
-end ${ns}`);
+end ${childns}`);
+}
+emitTree(stem,ns,parent,0,b.nodes.length);
 writeFileSync(join(out,"summary.json"),JSON.stringify({parent,B,nodes:b.nodes.length,stats:b.stats,far:certs.size,growth:1,residual:0,ordinary_bound:b.bound},null,2)+"\n");
 console.log("Generated all 25 child Covers and composed parent; kernel certification pending.");
