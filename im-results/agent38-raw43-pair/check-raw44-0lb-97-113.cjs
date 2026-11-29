@@ -1,0 +1,5 @@
+const literals=["1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0RC_0LD---","1RB---_1RC0LB_0RD0RE_1LD1LB_0RF0RE_0LD---"];
+function run(lit,t,q,l,r){const a=lit.split("_").flatMap(x=>[x.slice(0,3),x.slice(3)]);for(let i=0;i<t;i++){let b=l[0]||"0";if(!/[01]/.test(b))throw Error("opaque left read");let op=a[2*q+ +b];if(op==="---")throw Error("hole");q=op.charCodeAt(2)-65;if(op[1]==="L"){l=l.slice(1);r=op[0]+r}else{if(r[0]==="R")throw Error("opaque right read");l=(r[0]||"0")+op[0]+l.slice(1);r=r.slice(1)}}return [q,l,r]}
+const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify({a,b}))};
+for(const lit of literals){for(const [t,q,l,r,out] of [[2,4,"1L","11R",[4,"100L","R"]],[2,4,"1L","10",[4,"000L",""]],[2,4,"0L","",[3,"0L","0"]],[1,3,"0L","R",[3,"L","1R"]],[7,3,"11","111R",[4,"1011","11R"]],[27,0,"","",[4,"1011","1110"]]])eq(run(lit,t,q,l,r),out);for(let n=0;n<100;n++)eq(run(lit,4*n+19,4,"1011","11".repeat(n+1)+"10"),[4,"1011","11".repeat(n+2)+"10"])}
+console.log("10 exact local rules, 2 blank entries, 200 stage returns passed");
