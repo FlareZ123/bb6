@@ -10,6 +10,7 @@ namespace BB6.Agent14Raw139NormalizedCertified18Finite
 open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent14Raw139Core
+open BB6.Agent14Raw139NormalizedE0CutsFinite
 open BB6.Agent14Raw139NormalizedE0ElevenCertifiedFinite
 open BB6.Agent14Raw139NormalizedE0OneRFConditional
 open BB6.Agent14Raw139NormalizedPostTwelve53
