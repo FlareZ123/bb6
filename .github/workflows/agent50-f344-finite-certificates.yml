@@ -675,6 +675,12 @@ jobs:
           for theorem in entryPumpSummary_good entryPump_exec entryPump_end_eq blank_to_pump f344_never; do
             python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.$theorem"
           done
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled-graft --jobs 1 \
+            --manifest /tmp/a50-f344/graft-manifest.json --label f344-raw0-rooted-graft \
+            "$d/F344RootedGraftAccepted.lean" 2>&1 | tee /tmp/a50-f344/graft-audit.log
+          for theorem in f344Never raw0F344Residuals_count_f344 raw0F344Frontier_sound_f344; do
+            python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/graft-audit.log "BB6.Agent34F344Integration.$theorem"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -682,7 +688,10 @@ jobs:
           path: |
             /tmp/a50-f344/manifest.json
             /tmp/a50-f344/audit.log
+            /tmp/a50-f344/graft-manifest.json
+            /tmp/a50-f344/graft-audit.log
             im-results/agent50-f344-block-transducer/F344Entry.lean
+            im-results/agent50-f344-block-transducer/F344RootedGraftAccepted.lean
             im-results/agent50-f344-block-transducer/BlankPhase3.lean
             im-results/agent50-f344-block-transducer/BlankPhase2.lean
             im-results/agent50-f344-block-transducer/HierEntryPumpW8192*.lean
