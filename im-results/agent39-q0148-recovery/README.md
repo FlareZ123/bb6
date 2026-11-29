@@ -98,22 +98,15 @@ Twelve single-root resumes were initially queued, each with its exact partial ar
 | 3 | 46268023344 |
 | 7 | 46268028151 |
 
-To reduce the Actions backlog and reuse all 12 partial cuts together, the existing `recover-join-prepare` now merges available objects **before** enforcing root coverage and uploads `raw11-q0-partial-union-148` with `if: always()`. Its exact-root gate remains mandatory; an incomplete union is not a Cover and the final `recover-join` job remains skipped. The first batched-union attempt is run **46269792775**, queued with the four original recovery runs and all 12 split roots. If it produces the partial-union artifact, dispatch one `recover-batches` matrix run with `indices` and `root_filter` set to all 12 roots, `batch_size=1`, `compile_timeout=150`, `prior_recovery_run=46269792775`, and `prior_recovery_artifact=raw11-q0-partial-union-148`. This preserves one job per exact root while sharing the complete dependency union.
+To avoid one workflow dispatch per leaf, I added the tracked aggregate source `im-results/agent39-q0148-recovery/Agent5Q0Coarse148SubAggregate.lean`, which imports exactly the 12 split roots. The existing `recover-join-prepare` now merges all available partial objects, compiles this single aggregate root against that union, merges its dependency-closed output, and only then enforces exact root coverage. The final `recover-join` Cover job remains gated on all 12 exact root modules being present. The aggregate source hash/revision and any prior-union input are recorded.
 
-The 12 individual runs are fallback work, not additional proof obligations. Cancel only those that remain queued after the aggregate replacement has been dispatched and its exact root/source/dependency inputs verified; do not cancel any already-running job without confirming equivalent coverage. Do not regenerate the candidate tree.
+The first aggregate join run is **46270887143**, queued with the four original recovery runs, frozen proof revision, split-tool revision, and all 12 exact roots. If it completes the aggregate compile and exact-root gate, the same workflow run proceeds directly to the parent Cover proof, whose axiom profile must be exactly `{propext, Classical.choice, Quot.sound}`. If the 150-second aggregate compile is incomplete, the run uploads `raw11-q0-partial-union-148` with `if: always()`; resume by dispatching `recover-join` again with `prior_recovery_run=46270887143` and `prior_recovery_artifact=raw11-q0-partial-union-148`. The partial artifact is not itself a Cover.
+
+The 12 individual single-root runs listed above and the intermediate partial-union-only run **46269792775** were all canceled while still queued, after the aggregate replacement's exact roots/source/dependencies were verified. They are retained as run history only and must not be included in final `recovery_runs`. Do not regenerate the candidate tree.
 
 ## Join contract
 
-Use the existing `recover-join` mode; do not create another workflow. The final `recovery_runs` must include the four original runs `46190374838`, `46234663330`, `46235938083`, and `46251012236`, plus whichever resumed run artifacts actually contain the 12 missing root modules. If the aggregate matrix run covers all 12, include that run ID instead of the 12 individual runs. The partial-union run `46269792775` is only a prior-artifact container and **must not** be listed as a recovery run.
-
-For the individual-run fallback, the recovery run list is:
-
-```json
-[46190374838, 46234663330, 46235938083, 46251012236,
- 46267961991, 46267966741, 46267971673, 46267976511,
- 46267990540, 46267994730, 46267999222, 46268003840,
- 46268014525, 46268018620, 46268023344, 46268028151]
-```
+Run `46270887143` itself is the aggregate `recover-join`: its `recovery_runs` input contains only the four original partial runs `[46190374838, 46234663330, 46235938083, 46251012236]`; the tracked aggregate root compiles the 12 missing roots inside `recover-join-prepare`. If that run fails the exact-root gate, a retry uses the same four original `recovery_runs` and supplies `prior_recovery_run=46270887143`, `prior_recovery_artifact=raw11-q0-partial-union-148`. Do not include the prior-union run as a recovery run. If the final Cover job succeeds in 46270887143, no further join is required.
 
 Set:
 
@@ -124,7 +117,7 @@ Set:
 - `split_roots` to all 12 exact missing root names in the table above
 - `split_revision=d37a5f5480002d981c22ee520679102f84482882`
 
-The `recover-join-prepare` job downloads all listed recovery runs, recreates the same split overlay, verifies the frozen proof revision, and merges the original 52 shard artifacts with all available recovery cuts. It records missing roots and uploads the partial union before the separate exact-root-coverage gate. A `recovery-status.complete=false` artifact can still contain useful compiled dependencies; root coverage is determined from the actual module names in its manifest, not the status flag alone. The final join must not proceed until all 12 resumed root modules are present.
+The `recover-join-prepare` job downloads the four original recovery runs and optional prior partial union, recreates the exact split overlay, verifies the frozen proof revision, merges the original 52 shard artifacts with available cuts, compiles the tracked aggregate root, and merges its output. It then checks the final dependency-closed manifest for all 12 exact root module names. A partial-union artifact is uploaded before this gate so an incomplete aggregate compile can be resumed; no final Cover is claimed until the gate passes and the downstream theorem/axiom audit succeeds.
 
 The subsequent `recover-join` job compiles the exact original-source parent theorem from the merged union and uploads `raw11-coarse-cover-148`. It rejects `sorryAx` and `native_decide` and prints the theorem's transitive axiom profile. Inspect that profile explicitly; the join script itself does not enforce an exact allowed-axiom list. The existing downstream consumer performs its own strict source/membership/census/axiom checks.
 
