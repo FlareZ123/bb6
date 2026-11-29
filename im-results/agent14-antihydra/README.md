@@ -14,7 +14,7 @@ The established blank-tape arithmetic model is
 a_0=8,\qquad b_0=0,\qquad
 a_{n+1}=\lfloor 3a_n/2\rfloor=a_n+\lfloor a_n/2\rfloor,
 \]
-with credit increasing by 2 on an even state and decreasing by 1 on an odd state. The machine halts exactly when some credit is -1.
+with credit increasing by 2 on an even state and decreasing by 1 on an odd state. In this shifted zero-based credit convention, the machine halts exactly when some credit is -1. Equivalently, in the upstream Aiter convention the machine reaches credit 0 while its current first component is odd; the two conventions differ by processing that current odd term once more.
 
 Sources already formalize the machine-to-arithmetic bridge; do not rebuild it without finding a defect:
 
@@ -23,6 +23,52 @@ Sources already formalize the machine-to-arithmetic bridge; do not rebuild it wi
 - At pinned upstream Cryptids commit c86f15861709b76042998c5211c7b2f83991621b, module BusyBeaver/BB6/M_1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_HHH0RA.lean formalizes a closed pattern family P(a,b,c) and a Collatz-like acceleration. The start is P(0,3,1); its rules reduce b by 2 while increasing c by 3, then use the b=0,1,2 cases. The theorem CollatzHalts equates machine halting with the accelerated process reaching P(0,2,c). This is a rigorous reduction, not a nonhalting theorem. The README explicitly warns that property tags such as IsClosedPatternSet and HasCollatzReduction do not themselves record a halt/nonhalt verdict.
 
 The [Palomar Antihydra result](https://github.com/ehrlich-b/palomar/tree/main/antihydra) proves that no semilinear/Presburger set containing the initial state is closed under every successful successor. This rules out a common invariant strategy, not nonhalting. The valuation-based block representation below is genuinely non-Presburger and is consistent with that obstruction.
+
+## New rational-base 3/2 minimal-word connection
+
+Put
+\[
+d_n=a_n-1=\operatorname{Diter}(n,7),\qquad w_n=d_n\bmod 2,
+\qquad S_n=\sum_{j<n}w_j.
+\]
+The seed expansion of 7 in rational base 3/2 is 2122. If a current integer is x, appending a digit e gives the next integer
+\[
+x'=(3x+e)/2.
+\]
+For e in {0,1,2}, integrality is equivalent to e≡x (mod 2), so the smallest allowed digit is exactly x mod 2. Thus the infinite word
+\[
+2122\,w_0w_1w_2\cdots
+\]
+is the minimal rational-base 3/2 word with seed 2122. In particular, the Antihydra parity orbit is not merely analogous to a rational-base word: it is exactly that minimal word.
+
+The formal file [RationalBaseMinimalWord.lean](RationalBaseMinimalWord.lean), checked locally with Lean 4.36.0-rc2, proves the seed value, the minimal-digit extension rule, and that every finite prefix evaluates to d_n. It also proves the exact credit identity
+\[
+B_n=3S_n-n.
+\]
+
+**Indexing matters.** In the upstream Aiter index i, set n=i+1. The machine halts exactly when
+\[
+n\equiv0\pmod3,\qquad S_n=n/3,\qquad w_n=0.
+\]
+This is the same condition as the source theorem Aiter_8_2_halt_iff_Diter_7_halt: Diter(n,7) is even, i≡2 mod 3, and the first n minimal-word digits contain n/3 ones. The upstream side condition Diter(n,7)≥5 is automatic since d_n≥7. In the local one-step-ahead credit convention, the same event is B_{n+1}=-1 with w_n=0. The Lean theorem haltPredicate_iff proves this equivalence and avoids an off-by-one ambiguity.
+
+This changes the arithmetic target into a precise prefix-discrepancy problem:
+\[
+\boxed{\text{prove }3S_n-n>0
+\text{ whenever }n>0\text{ and }w_n=0.}
+\]
+A zero balance at a zero digit is exactly the halt; if balance ever became negative, it would first have crossed zero on such a digit.
+
+### External number-theory context
+
+- Andrieu, Eliahou and Vivion, [A Normality Conjecture on Rational Base Number Systems](https://arxiv.org/abs/2510.11723) (2025), conjecture that every minimal and maximal rational-base word is normal. Their conjecture applies to the seed-2122 word and predicts asymptotic one-density 1/2. This is useful context, but normality alone does not exclude an exceptional finite prefix with one-density exactly 1/3.
+- Ralf Stephan, [Transcendence Criteria for the Minimal Word of the Rational Base 3/2](https://arxiv.org/abs/2609.19007) (2026), studies the same ceiling-3/2 orbit for general positive integer seeds. For seed 7, its word is w and its 2-adic value is
+  \[
+  \sum_{j\ge0}w_j(2/3)^j=-21\quad\text{in }\mathbb Q_2.
+  \]
+  The paper gives nonperiodicity/complexity and transcendence criteria, but these do not supply the required unweighted prefix Hamming-weight bound. In particular, do not mistake a complexity lower bound or nonperiodicity for a discrepancy theorem.
+
+The next mathematical step is therefore not another finite parity sweep: it is a proof (or a counterexample) for the one-sided prefix inequality above, potentially using the 2-adic expansion of -21 together with a quantitative real/2-adic argument.
 
 ## New exact variable-length odd-block theorem
 
@@ -45,7 +91,7 @@ T^t(x)=1+3^t2^{V-t}m\quad(0\le t\le V),
 \[
 T^s(1+3^Vm)=3^s2^{k-s}z\quad(0\le s\le k),
 \]
-so the next odd state is \(x'=3^kz\). The first V transitions are odd and each cost one credit; the next k transitions are even and each add two credits.
+so the next odd state is x'=3^kz. The first V transitions are odd and each cost one credit; the next k transitions are even and each add two credits.
 
 For starting credit b, the block-end credit is exactly
 
@@ -101,7 +147,8 @@ or alternatively a proof that Antihydra never halts. The accepted-parent members
 
 ## Next research actions
 
-1. Prove or refute the return inequality b_j-V_j+2k_j≥V_{j+1}; use the exact odd-block recurrence rather than enlarging finite congruence moduli.
-2. Relate the odd-block variables (V_j,k_j,b_j) to the upstream Collatz-like P(a,b,c) acceleration; seek a non-Presburger invariant or a sharper return map.
-3. Add the formal Antihydra FirstHolePath and weighted leaf theorem to HardRootLeaves.lean, then integrate its exact obligation into the Raw8 parent cover.
-4. Keep finite sweeps and exploratory models in im-results/. No Antihydra halting verdict or BB(6) upper bound is currently established.
+1. Prove or refute the prefix inequality 3S_n-n>0 at every n>0 with w_n=0; use the rational-base minimal-word/2-adic formulation rather than another finite parity sweep.
+2. Continue the exact odd-block return inequality b_j-V_j+2k_j≥V_{j+1}; use the valuation return map rather than enlarging finite congruence moduli.
+3. Relate the odd-block variables (V_j,k_j,b_j) to the upstream Collatz-like P(a,b,c) acceleration; seek a non-Presburger invariant or a sharper return map.
+4. Add the formal Antihydra FirstHolePath and weighted leaf theorem to HardRootLeaves.lean, then integrate its exact obligation into the Raw8 parent cover.
+5. Keep finite sweeps and exploratory models in im-results/. No Antihydra halting verdict or BB(6) upper bound is currently established.
