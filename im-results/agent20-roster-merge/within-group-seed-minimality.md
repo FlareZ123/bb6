@@ -56,6 +56,14 @@ The generated `selected` set has exactly 684 vertices, one in each source SCC, a
 
 This is stronger than merely observing that the forest happens to retain 684 representatives: it is a lower bound against every possible choice of seeds using only the current directed transfer relation.
 
+## Cross-parent edges do not merge source SCCs
+
+The 32 edges that cross reconstructed Canonical37 parent rows were joined to `macro-source-scc-index.json`. **All 32/32 have the same `forest_root_index` at source and target**, spanning 25 distinct source-SCC roots. They are therefore internal to already-existing forest trees; none connects two distinct seed components or lowers the 684 source-SCC count.
+
+The 12 Raw8↔Raw10 macro edges are a subset of these 32. Their bidirectional parent-level relation is an aggregation artifact: different literal transfers involve different selected roots, while every individual edge remains within one literal-level forest tree. Do not infer a cycle between seed obligations from the parent-level Raw8/Raw10 graph.
+
+This is consistent with the residual-box analysis: the Raw8/Raw10 endpoints are points in broad boxes, not singleton leaves. These transfers are valid parts of the already source-accepted within-group reduction, but they are not an additional reduction of the 684-seed frontier.
+
 ## Consequence for cross-group research
 
 The 684 figure is not a lower bound for BB(6), nor for an expanded graph with new cross-group transfers. It is a baseline for the current within-group relation.
