@@ -79,6 +79,7 @@ jobs:
       - name: Compile only the twelve-child parent wrapper
         run: |
           set -euo pipefail
+          mkdir -p /tmp/raw42-parent
           python im-results/agent13-coverage/unpack.py
           python tools/lean_compile_closure.py \
             --workdir /tmp/raw42-parent --jobs 1 \
