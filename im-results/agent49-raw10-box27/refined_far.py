@@ -5,6 +5,14 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # D16/6 and D16/7: every last one-hole row has a closed automaton.
+    (8,23,11,18,13,13,16,6,19,3,-1,5): ("f",3,4),
+    (8,23,11,18,13,13,16,6,19,3,-1,9): ("r",4,1,6),
+    (8,22,11,18,13,13,16,7,4,17,-1,12): ("r",6,2,6),
+    (8,22,11,20,13,13,16,7,4,6,-1,2): ("r",8,1,4),
+    (8,2,11,20,13,13,16,7,24,6,-1,2): ("r",8,1,4),
+    (8,2,11,20,13,13,16,7,24,8,-1,2): ("r",5,2,2),
+    (8,24,11,20,13,13,16,7,-1,22,7,4): ("r",6,2,2),
     # D16 siblings: exact two-stack closure discoveries.
     (8,7,11,17,13,13,16,3,21,2,9,-1): ("f",5,4),
     (8,-1,11,20,13,13,16,4,23,2,18,21): ("f",3,5),
