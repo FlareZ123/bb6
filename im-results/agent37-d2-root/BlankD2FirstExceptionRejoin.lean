@@ -3,6 +3,7 @@ import DRegularFirstExit
 import EAllDouble
 import PacketSource
 import BoundaryBZero
+import DRegularFast
 import Lean.Elab.Tactic.Omega
 
 set_option maxRecDepth 180000
@@ -22,13 +23,17 @@ def fromRoot (s : BB6.DRootL.S) : DRegular.L := ⟨s.a, s.q, s.b⟩
 /-- The first-exit arithmetic table is exactly the DRegular transition table.
     This is the critical bridge from the finite arithmetic certificate to the
     source-transported DRegular semantics. -/
-private theorem step_commutes (s : DRegular.L) :
+private theorem step_commutes (s : DRegular.L) (hc : DRegular.Canon s) :
     (DRegular.next s).map toRoot = BB6.DRootL.step (toRoot s) := by
   cases s with
   | mk a q b =>
-      simp [toRoot, BB6.DRootL.step, DRegular.next] <;> omega
+      rcases hc with ⟨ha, hcanon⟩
+      rcases hcanon with hqne | hb0
+      · simp [toRoot, BB6.DRootL.step, DRegular.next, ha, hqne] <;> omega
+      · simp [toRoot, BB6.DRootL.step, DRegular.next, ha, hb0] <;> omega
 
-private theorem run_commutes (n : Nat) (s : DRegular.L) :
+private theorem run_commutes (n : Nat) (s : DRegular.L)
+    (hc : DRegular.Canon s) :
     (DRegular.run n s).map toRoot =
       BB6.DRootL.run n (some (toRoot s)) := by
   induction n generalizing s with
@@ -37,10 +42,14 @@ private theorem run_commutes (n : Nat) (s : DRegular.L) :
   | succ n ih =>
       cases h : DRegular.next s with
       | none =>
-          simp [DRegular.run, BB6.DRootL.run, h, step_commutes,
+          have hstep := step_commutes s hc
+          simp [DRegular.run, BB6.DRootL.run, h, hstep,
             BB6.DRootL.run_none]
       | some t =>
-          simp [DRegular.run, BB6.DRootL.run, h, step_commutes, ih]
+          have ht : DRegular.Canon t :=
+            BB6.DRegularFast.run_canon 1 s t hc (by simp [DRegular.run, h])
+          have hstep := step_commutes s hc
+          simp [DRegular.run, BB6.DRootL.run, h, hstep, ih t ht]
 
 /-- Extract the exact first exceptional section from the checked 9,458-step
     arithmetic run. none is only an exit from the regular-section grammar. -/
@@ -78,7 +87,7 @@ private theorem seed15_canon : DRegular.Canon seed15 := by
     transition function, not merely the duplicate arithmetic model. -/
 theorem terminal15_run :
     DRegular.run 9458 seed15 = some terminal15 := by
-  have hcomm := run_commutes 9458 seed15
+  have hcomm := run_commutes 9458 seed15 seed15_canon
   have hseed : toRoot seed15 = ⟨15, 0, 0⟩ := rfl
   have hmodel :
       BB6.DRootL.run 9458 (some (toRoot seed15)) = some modelStop15 := by
