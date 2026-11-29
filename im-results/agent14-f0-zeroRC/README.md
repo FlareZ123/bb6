@@ -1,6 +1,6 @@
 # Raw139 F0=0RC/A1=0RD: source-accepted six-hole parent Cover
 
-<badge color="success">Original-source Lean 4.36.0-rc2 accepted</badge>
+**Original-source Lean 4.36.0-rc2 accepted.**
 
 **BB(6) remains unknown.** This work closes one six-hole Raw139 parent, using an exact one-hole child certificate, and sharpens a separate local Raw139 conditional interface from 47 to 45 residual Covers.
 
