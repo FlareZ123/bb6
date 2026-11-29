@@ -303,7 +303,7 @@ jobs:
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
             case "$PREPARATION_PROFILE:$PROOF_ROOT" in
-              raw36-d112:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112:im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean|raw36-d112-join:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid00.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid01.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid04.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid07.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid08.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid09.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid10.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid12.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid13.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid14.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid16.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid19.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid20.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid22.lean) ;;
+              raw36-d112:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112:im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean|raw36-d112-join:im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|raw36-d112-join:im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid00.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid01.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid04.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid07.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid08.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid09.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid10.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid12.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid13.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid14.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid16.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid19.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid20.lean|raw36-d112-child:im-results/agent18-raw36-d112-far/generated/Raw36D112Kid22.lean) ;;
               *) echo "Unsupported Raw36 D112 root/profile: $PREPARATION_PROFILE:$PROOF_ROOT"; exit 1 ;;
             esac
             test -f im-results/agent18-raw36-d112-far/prepare_cover.py
@@ -996,7 +996,7 @@ jobs:
           test -s "$PROOF_ROOT"
           sha256sum "$PROOF_ROOT" im-results/agent18-raw36-d112-far/generated/tree-summary.json
       - name: Build precompiled manifest from accepted Raw36 D101 closure
-        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' }}
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         run: |
           set -euo pipefail
           test -s /tmp/d112-deps/Raw36D101.lean
@@ -1009,6 +1009,37 @@ jobs:
             --label raw36-d101-precompiled-dependencies \
             --jobs 4
           test -s /tmp/d112-deps/precompiled-manifest.json
+      - name: Merge D112 children with accepted Raw36 D101 dependency closure
+        if: ${{ inputs.preparation_profile == 'raw36-d112-join' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/d112-precompiled/children /tmp/d112-precompiled/d101
+          cp /tmp/d112-merged/manifest.json /tmp/d112-precompiled/children/manifest.json
+          mkdir -p /tmp/d112-precompiled/children/compiled
+          cp -a /tmp/d112-merged/compiled/. /tmp/d112-precompiled/children/compiled/
+          python3 - <<'PY'
+          import json, pathlib, shutil
+          source = pathlib.Path('/tmp/d112-deps')
+          data = json.loads((source / 'precompiled-manifest.json').read_text())
+          destination = pathlib.Path('/tmp/d112-precompiled/d101')
+          (destination / 'manifest.json').write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
+          copied = 0
+          for entry in data.get('modules', []):
+              relative = pathlib.Path(entry['olean_path'])
+              src = source / relative
+              if not src.is_file():
+                  raise SystemExit(f"missing accepted D101 object: {src}")
+              dst = destination / relative
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+              copied += 1
+          print(f"Prepared {copied} accepted D101 objects for the D112 parent join")
+          PY
+          python tools/merge_lean_closure_manifests.py /tmp/d112-precompiled \
+            --output-dir /tmp/d112-combined/compiled \
+            --manifest /tmp/d112-combined/manifest.json \
+            --expected-manifests 2
+          test -s /tmp/d112-combined/manifest.json
       - name: Recover exact dependency-closed D112 timeout objects
         if: ${{ inputs.preparation_profile == 'raw36-d112-child' && (endsWith(inputs.root, '/Raw36D112Kid04.lean') || endsWith(inputs.root, '/Raw36D112Kid16.lean')) }}
         env:
@@ -1155,7 +1186,8 @@ jobs:
             fi
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" || "$PREPARATION_PROFILE" == "raw36-d112-child" || "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
             if [[ "$PREPARATION_PROFILE" == "raw36-d112-join" ]]; then
-              precompiled+=(--precompiled-manifest /tmp/d112-merged/manifest.json --precompiled-dir /tmp/d112-merged/compiled)
+              precompiled+=(--precompiled-manifest /tmp/d112-combined/manifest.json --precompiled-dir /tmp/d112-combined/compiled)
+                provenance+=(--provenance-input /tmp/d112-combined/manifest.json)
             else
               if [[ -s /tmp/d112-recovery/manifest.json ]]; then
                 precompiled+=(--precompiled-manifest /tmp/d112-recovery/manifest.json --precompiled-dir /tmp/d112-recovery/compiled)
