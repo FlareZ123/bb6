@@ -509,8 +509,21 @@ jobs:
           set -euo pipefail
           python - <<'PY' | tee /tmp/lean-source-closure/axioms.log
           import os, pathlib, re
-          log=pathlib.Path('/tmp/lean-source-closure/compile.log').read_text()
-          root=pathlib.Path(os.environ['PROOF_ROOT']).read_text()
+          # Only the selected root's compiler output can satisfy this audit.
+          # The single-root closure compiler finishes every import layer before
+          # starting the root, so its compile marker must be the last one.
+          lines=pathlib.Path('/tmp/lean-source-closure/compile.log').read_text().splitlines()
+          root_path=pathlib.Path(os.environ['PROOF_ROOT']).resolve().relative_to(pathlib.Path.cwd().resolve())
+          marker=f"[lean-closure] compiling {root_path.stem} <- {root_path.as_posix()}"
+          starts=[i for i,line in enumerate(lines) if line == marker]
+          if len(starts) != 1:
+              raise SystemExit("Selected root compile marker missing or ambiguous")
+          start=starts[0]
+          ends=[i for i in range(start+1,len(lines)) if lines[i].startswith('[lean-closure] SUCCESS:')]
+          if len(ends) != 1 or any(line.startswith('[lean-closure] compiling ') for line in lines[start+1:ends[0]]):
+              raise SystemExit("Selected root was not the sole final compile")
+          log='\n'.join(lines[start+1:ends[0]])
+          root=root_path.read_text()
           required=int(os.environ['MIN_THEOREMS'])
           suffix=os.environ['SUFFIX']
           listed=re.findall(r"^\s*#print axioms\s+\S+",root,re.M)
@@ -525,13 +538,13 @@ jobs:
               declarations[name]=set()
           targets={name:deps for name,deps in declarations.items() if name.endswith(suffix)}
           if len(targets)<required:
-              raise SystemExit(f"Only {len(targets)} axiom-audited {suffix} theorems; required {required}")
+              raise SystemExit(f"Only {len(targets)} root axiom-audited {suffix} theorems; required {required}")
           allowed={'propext','Quot.sound','Classical.choice'}
           for name,deps in sorted(targets.items()):
               bad=deps-allowed
               if bad: raise SystemExit(f"{name}: unapproved axioms {sorted(bad)}")
               print(f"{name} : {sorted(deps)}")
-          print(f"PASS: {len(targets)} distinct {suffix} theorems, only standard Lean axioms")
+          print(f"PASS: {len(targets)} distinct root {suffix} theorems, only standard Lean axioms")
           PY
       - name: Commit generated Raw40 A1LC 1RA source after kernel and axiom audit
         if: ${{ inputs.preparation_profile == 'raw40-a1lc-child' }}
