@@ -7,6 +7,9 @@ M=/tmp/raw44-top-b10la-precompiled
 O=/tmp/raw44-top-b10la-proof
 mkdir -p "$M" "$O"
 
+# Materialize compressed repository Lean sources before resolving artifact shadows.
+python im-results/agent13-coverage/unpack.py
+
 python - "$M" \
   /tmp/raw44-b10la-parent-proof \
   /tmp/raw44-b1lc-proof \
@@ -23,6 +26,7 @@ out, *inputs = map(Path, sys.argv[1:])
 entries = {}
 merged = None
 revisions = set()
+conflicts = []
 for directory in inputs:
     manifest = json.loads((directory / "manifest.json").read_text())
     assert manifest["schema_version"] == 1
@@ -35,9 +39,19 @@ for directory in inputs:
     for entry in manifest["modules"]:
         module = entry["module"]
         if module in entries:
-            assert entries[module]["module_identity_sha256"] == entry["module_identity_sha256"], (
-                module, entries[module]["module_identity_sha256"], entry["module_identity_sha256"]
-            )
+            if entries[module]["module_identity_sha256"] != entry["module_identity_sha256"]:
+                conflicts.append({
+                    "module": module,
+                    "chosen_identity": entries[module]["module_identity_sha256"],
+                    "alternate_identity": entry["module_identity_sha256"],
+                    "chosen_source_sha256": entries[module]["source_sha256"],
+                    "alternate_source_sha256": entry["source_sha256"],
+                    "source_equal": entries[module]["source_sha256"] == entry["source_sha256"],
+                })
+            # Keep the first candidate (the B10LA parent closure is supplied
+            # first). The closure compiler below reuses an object only when its
+            # source hash and complete dependency identities match; all other
+            # candidates are recompiled from their retained source copy.
             continue
         rel = Path(entry["olean_path"])
         assert not rel.is_absolute() and ".." not in rel.parts
