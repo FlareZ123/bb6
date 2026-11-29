@@ -94,6 +94,8 @@ The 64 halting input symbols, grouped by control state, are:
 | F0–F2 | none |
 | F3 | 6 |
 
+At control D1 / offset 1, the unsafe block set is `{4,5,6,7,9,C,D,E,F}`; the safe complement is `{0,1,2,3,8,A,B}`. Consequently, each variable pair is an exact safe/unsafe toggle at this control: X={1,5} (1 safe, 5 unsafe) and Y={8,9} (8 safe, 9 unsafe). The 101 fixed skeleton symbols comprise 7×5, 58×6, 20×9 (85 unsafe) and 8×1, 8×8 (16 safe). The 50-bit vector is therefore a D1-danger mask on variable positions. A plausible invariant must track head phase/position: the canonical tape is not globally D1-safe, so merely restricting its block alphabet cannot prove avoidance.
+
 The script has not yet been executed in this invocation's local shell or CI; the census is a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
 
 ## Connection to the 61-child FAR bank
