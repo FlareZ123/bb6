@@ -41,7 +41,7 @@ s = open(sys.argv[1]).read()
 assert not re.search(r'\b(sorryAx|native_decide)\b', s), 'forbidden axiom/decision procedure in source audit'
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 for name in ('children', 'all_quotient', 'exact_weighted'):
-    m = re.search(r"'BB6\\.Agent19Raw40\\.A0LB\\." + name + r"' depends on axioms: \\[([^\\]]*)\\]", s)
+    m = re.search(r"'BB6\.Agent19Raw40\.A0LB\." + name + r"' depends on axioms: \[([^\]]*)\]", s)
     assert m, f'missing axiom report for {name}'
     axioms = set(m.group(1).split(', '))
     assert axioms <= allowed, (name, axioms)
