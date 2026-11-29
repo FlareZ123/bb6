@@ -33,9 +33,9 @@ theorem lcmNat_left (a b : Nat) : a ∣ lcmNat a b := by
     omega
   have heq : a / g * b = a * (b / g) := by
     calc
-      a / g * b = a / g * (g * (b / g)) := by rw [hB]
+      a / g * b = a / g * (g * (b / g)) := by congr 1; exact hB
       _ = (g * (a / g)) * (b / g) := by ac_rfl
-      _ = a * (b / g) := by rw [hA]
+      _ = a * (b / g) := by congr 1; exact hA
   rw [heq]
   exact ⟨b / g, by ac_rfl⟩
 
@@ -60,26 +60,42 @@ theorem slope_period (x m : Nat) (hm : 0 < m) :
     omega
   have heq : x * (m / g) = (x / g) * m := by
     calc
-      x * (m / g) = (g * (x / g)) * (m / g) := by rw [hx]
+      x * (m / g) = (g * (x / g)) * (m / g) := by congr 1; exact hx
       _ = (x / g) * (g * (m / g)) := by ac_rfl
-      _ = (x / g) * m := by rw [hm']
+      _ = (x / g) * m := by congr 1; exact hm'
   rw [heq]
   simp [Nat.mul_mod]
 
 theorem period_pos (f : Affine) : 0 < period f := by
   let a := 32 / Nat.gcd f.uA 32
   let b := 16 / Nat.gcd f.dA 16
+  have hgu : 0 < Nat.gcd f.uA 32 := by
+    have hd : Nat.gcd f.uA 32 ∣ 32 := Nat.gcd_dvd_right _ _
+    by_contra hn
+    have hz : Nat.gcd f.uA 32 = 0 := by omega
+    rw [hz] at hd
+    norm_num at hd
+  have hgd : 0 < Nat.gcd f.dA 16 := by
+    have hd : Nat.gcd f.dA 16 ∣ 16 := Nat.gcd_dvd_right _ _
+    by_contra hn
+    have hz : Nat.gcd f.dA 16 = 0 := by omega
+    rw [hz] at hd
+    norm_num at hd
   have ha : 0 < a := by
     dsimp [a]
-    apply Nat.div_pos (by decide)
-    exact Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _)
+    exact Nat.div_pos hgu (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _))
   have hb : 0 < b := by
     dsimp [b]
-    apply Nat.div_pos (by decide)
-    exact Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _)
+    exact Nat.div_pos hgd (Nat.le_of_dvd (by decide) (Nat.gcd_dvd_right _ _))
+  have hgab : 0 < Nat.gcd a b := by
+    have hd : Nat.gcd a b ∣ a := Nat.gcd_dvd_left _ _
+    by_contra hn
+    have hz : Nat.gcd a b = 0 := by omega
+    rw [hz] at hd
+    norm_num at hd
   have hg : Nat.gcd a b ≤ a :=
     Nat.le_of_dvd ha (Nat.gcd_dvd_left _ _)
-  have hq : 0 < a / Nat.gcd a b := Nat.div_pos ha hg
+  have hq : 0 < a / Nat.gcd a b := Nat.div_pos hgab hg
   change 0 < a / Nat.gcd a b * b
   exact Nat.mul_pos hq hb
 
@@ -96,7 +112,10 @@ theorem period_u_mod (f : Affine) :
     exact slope_period f.uA 32 (by decide)
   obtain ⟨k, hk⟩ := hdiv
   rw [hk]
-  simp [Nat.mul_mod, hbase]
+  calc
+    (f.uA * (pu*k)) % 32 = ((f.uA*pu)*k) % 32 := by rw [← Nat.mul_assoc]
+    _ = (((f.uA*pu)%32)*(k%32)) % 32 := by rw [Nat.mul_mod]
+    _ = 0 := by simp [hbase]
 
 /-- Every refined parameter family has a 16-periodic drift coefficient. -/
 theorem period_d_mod (f : Affine) :
@@ -111,7 +130,10 @@ theorem period_d_mod (f : Affine) :
     exact slope_period f.dA 16 (by decide)
   obtain ⟨k, hk⟩ := hdiv
   rw [hk]
-  simp [Nat.mul_mod, hbase]
+  calc
+    (f.dA * (pd*k)) % 16 = ((f.dA*pd)*k) % 16 := by rw [← Nat.mul_assoc]
+    _ = (((f.dA*pd)%16)*(k%16)) % 16 := by rw [Nat.mul_mod]
+    _ = 0 := by simp [hbase]
 
 /-- The signed Bad predicate is invariant under the exact precision
 available in the affine refinement: 32 in u and 16 in D. -/
@@ -154,28 +176,28 @@ theorem signedCert_mono (d : Nat) (a b : Int)
     Signed429.signedCert (d+1) a b = true := by
   induction d generalizing a b with
   | zero =>
-      have hb : Signed429.bad a b := by
-        simpa [Signed429.signedCert] using h
+      have hb : Signed429.bad a b := of_decide_eq_true (by
+        simpa [Signed429.signedCert] using h)
       simp [Signed429.signedCert, hb]
   | succ d ih =>
       by_cases hb : Signed429.bad a b
       · simp [Signed429.signedCert, hb]
       · by_cases ho : a % 2 = 1
         · by_cases hs : b % 4 = 2
-          · have hp : Signed429.signedCert d ((a-3)/2) (b+a) = true ∧
-                Signed429.signedCert d ((4*a+b-26)/4) ((b+4)/2) = true := by
-              simpa [Signed429.signedCert, hb, ho, hs, Bool.and_eq_true] using h
-            simp [Signed429.signedCert, hb, ho, hs, ih _ _ hp.1, ih _ _ hp.2]
-          · have hp : Signed429.signedCert d ((a-3)/2) (b+a) = true := by
-              simpa [Signed429.signedCert, hb, ho, hs] using h
-            simp [Signed429.signedCert, hb, ho, hs, ih _ _ hp]
+          · change (Signed429.signedCert d ((a-3)/2) (b+a) &&
+                Signed429.signedCert d ((4*a+b-26)/4) ((b+4)/2)) = true at h
+            change (Signed429.signedCert (d+1) ((a-3)/2) (b+a) &&
+                Signed429.signedCert (d+1) ((4*a+b-26)/4) ((b+4)/2)) = true
+            exact Bool.and_eq_true_iff.mpr ⟨ih _ _ (Bool.and_eq_true_iff.mp h).1,
+              ih _ _ (Bool.and_eq_true_iff.mp h).2⟩
+          · change Signed429.signedCert d ((a-3)/2) (b+a) = true at h
+            change Signed429.signedCert (d+1) ((a-3)/2) (b+a) = true
+            exact ih _ _ h
         · by_cases hs : b % 4 = 2
-          · have hp : Signed429.signedCert d ((4*a+b-14)/4) (b/2) = true := by
-              simpa [Signed429.signedCert, hb, ho, hs] using h
-            simp [Signed429.signedCert, hb, ho, hs, ih _ _ hp]
-          · simp [Signed429.signedCert, hb, ho, hs] at h
-            simp [Signed429.signedCert, hb, ho, hs]
-
+          · change Signed429.signedCert d ((4*a+b-14)/4) (b/2) = true at h
+            change Signed429.signedCert (d+1) ((4*a+b-14)/4) (b/2) = true
+            exact ih _ _ h
+          · simp [Signed429.signedCert, hb, ho, hs]
 #print axioms lcmNat_left
 #print axioms slope_period
 #print axioms period_pos
