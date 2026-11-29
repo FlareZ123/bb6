@@ -620,7 +620,7 @@ jobs:
               raise SystemExit(f"expected 22 source leaf logs, found {len(logs)}")
           count = 0
           for log in logs:
-              reports = re.findall(r"^'([^']+)' depends on axioms:\\s*\\[([^\\]]*)\\]", log.read_text(), re.M)
+              reports = re.findall(r"^'([^']+)' depends on axioms: \[(.*?)\]", log.read_text(), re.M | re.S)
               covers = [(name, {x.strip() for x in raw.split(",") if x.strip()})
                         for name, raw in reports if name.endswith(".cover")]
               if not covers:
