@@ -14,6 +14,7 @@ the existing exact box-subtraction theorem; no residual branch is discarded.
 namespace BB6.Agent26F412F1Graft
 
 open BB6Coverage
+open BB6.Agent13BlankDelay
 open BB6.Agent26F412Graft
 
 structure GrowthLeaf where
@@ -323,7 +324,7 @@ def raw10CoverWithF412F1AllKnown (B : Nat) (hB : 24908 ≤ B)
 
 /-- One root theorem tying the source bridge, exact residual, and parent
     cover together. The CI axiom audit of this declaration therefore includes
-    every leaf proof used by the 88-entry graft. -/
+    the 88 nonhalting leaves and the 89-entry parent graft. -/
 theorem source_graft_audit :
     (∀ p ∈ growthTables, ∀ m : ConjectureMachines.Machine 6 2,
       compatible p (BB6.ConjectureBridge.toAgent8 m) →
