@@ -1,6 +1,6 @@
 # Raw133 finite E1 last-hole leaf
 
-<badge color="success">source CI accepted</badge>
+**Status:** Source CI accepted.
 
 This is a finite leaf of the six-hole parent
 
