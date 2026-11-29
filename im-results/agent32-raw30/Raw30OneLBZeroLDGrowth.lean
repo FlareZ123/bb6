@@ -102,16 +102,16 @@ theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalt
     (by intro n; cases v <;> simp [exitCost]) (growth v) m hm
 
 namespace RA
-def table := Raw30OneLBZeroLDGrowth.table false
+def table := _root_.BB6.Agent32Raw30OneLBZeroLDGrowth.table false
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  Raw30OneLBZeroLDGrowth.never false m hm
+  _root_.BB6.Agent32Raw30OneLBZeroLDGrowth.never false m hm
 #print axioms never
 end RA
 
 namespace RF
-def table := Raw30OneLBZeroLDGrowth.table true
+def table := _root_.BB6.Agent32Raw30OneLBZeroLDGrowth.table true
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  Raw30OneLBZeroLDGrowth.never true m hm
+  _root_.BB6.Agent32Raw30OneLBZeroLDGrowth.never true m hm
 #print axioms never
 end RF
 
