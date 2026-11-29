@@ -1,6 +1,6 @@
 # D0=18, E0=14: complete direct discovery candidate
 
-**Status:** complete untrusted proof-witness discovery; no source-accepted `sourceBound` yet. The exact six-fixed-row cylinder is
+**Status:** complete untrusted proof-witness discovery; no source-accepted `sourceBound` yet. The existing manual source-closure workflow [run 46254406190](https://github.com/FlareZ123/bb6/actions/runs/46254406190) was dispatched at 10:52 UTC on source revision `5222340937e59d2031b5d3f635e96e3294196e3f`; at the 10:54 check it was queued. The exact six-fixed-row cylinder is
 `[8,-1,11,-1,1,13,18,-1,14,-1,-1,-1]` in the existing code convention (0 = halt; −1 = unspecified). It is precisely `Box33D0.child 18 14`, not a whole Raw10 parent or a Canonical37 removal.
 
 A local run of the existing direct first-hole search, n-gram saturation, extended trace and lag/RLE saturation resolved every leaf. The 127-step first-hole scan partitions the 25^6 = 244,140,625 completions into the following disjoint masses:
