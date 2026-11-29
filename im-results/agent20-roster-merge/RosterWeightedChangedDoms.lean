@@ -422,6 +422,76 @@ theorem allChangedDominatorTransfers (B : Nat)
     weightedTransfer_g322_i1 B h_g322_i1,
     weightedTransfer_g491_i1 B h_g491_i1⟩
 
+namespace Group31
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g31_i16) :
+    WeightedBound B changedTarget_g31_i16 :=
+  weightedTransfer_g31_i16 B h
+end Group31
+
+namespace Group49
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g49_i0) :
+    WeightedBound B changedTarget_g49_i0 :=
+  weightedTransfer_g49_i0 B h
+end Group49
+
+namespace Group70A
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g70_i4) :
+    WeightedBound B changedTarget_g70_i4 :=
+  weightedTransfer_g70_i4 B h
+end Group70A
+
+namespace Group70B
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g70_i11) :
+    WeightedBound B changedTarget_g70_i11 :=
+  weightedTransfer_g70_i11 B h
+end Group70B
+
+namespace Group118
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g118_i0) :
+    WeightedBound B changedTarget_g118_i0 :=
+  weightedTransfer_g118_i0 B h
+end Group118
+
+namespace Group177
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g177_i5) :
+    WeightedBound B changedTarget_g177_i5 :=
+  weightedTransfer_g177_i5 B h
+end Group177
+
+namespace Group267
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g267_i0) :
+    WeightedBound B changedTarget_g267_i0 :=
+  weightedTransfer_g267_i0 B h
+end Group267
+
+namespace Group313
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g313_i1) :
+    WeightedBound B changedTarget_g313_i1 :=
+  weightedTransfer_g313_i1 B h
+end Group313
+
+namespace Group322
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g322_i1) :
+    WeightedBound B changedTarget_g322_i1 :=
+  weightedTransfer_g322_i1 B h
+end Group322
+
+namespace Group491
+ theorem WeightedTransfer (B : Nat)
+    (h : WeightedBound B changedSource_g491_i1) :
+    WeightedBound B changedTarget_g491_i1 :=
+  weightedTransfer_g491_i1 B h
+end Group491
+
 #print axioms weightedTransfer_g31_i16
 #print axioms weightedTransfer_g49_i0
 #print axioms weightedTransfer_g70_i4
