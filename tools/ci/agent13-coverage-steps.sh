@@ -1863,6 +1863,7 @@ python tools/lean_compile_closure.py --workdir "$work" --jobs "$jobs" \
   --theorem "BB6.Agent9Raw55${TAG}Audit.all_branch" --weighted-bound "$BOUND" \
   --artifact-name "raw55-$DIR-complete-proof" \
   --provenance-input "$root/generate_siblings.py" \
+  --provenance-input "$root/emit_long_last.py" \
   --provenance-input "$spec" \
   --provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp \
   --provenance-input im-results/agent19-raw40-cut/farbank.cpp \
