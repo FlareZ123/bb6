@@ -28,8 +28,27 @@ function chunkDfa(params){
  return {push,finish:()=>delta.flat().map(x=>Math.max(0,x)),size:()=>words.length};
 }
 
+// Alternating one/zero run pairs, with a compressed rungram of completed pairs.
+// This is only a discovery abstraction: the emitted transitions and reachable
+// rows are independently checked by the Lean FastBiDFA theorem.
+function pairRunDfa(params){
+ const {k,c0,c1,m0,m1,c,m}=params,words=[[0,0,0,[]]],ids=new Map([["0,0,0,",0]]),delta=[[-1,-1]];
+ function push(i,b){if(delta[i][b]>=0)return delta[i][b];let [a,z,phase,r]=words[i];if(i===0&&!b)return 0;
+ if(b===1){if(phase===0){a=1;phase=1}else if(phase===1){if(++a===c1+m1)a=c1}else{const key=a*(c0+m0)+z;if(r[0]===key){let n=r[1]+1;if(n===c+m)n=c;r=[key,n,...r.slice(2)]}else r=[key,1,...r].slice(0,2*k);a=1;z=0;phase=1}}
+ else{if(phase===1){z=1;phase=2}else if(++z===c0+m0)z=c0;}
+ const key=[a,z,phase,...r].join(',');let j=ids.get(key);if(j===undefined){j=words.length;words.push([a,z,phase,r]);ids.set(key,j);delta.push([-1,-1])}delta[i][b]=j;return j}
+ return {push,finish:()=>delta.flat().map(x=>Math.max(0,x)),size:()=>words.length};
+}
+// Product with exact finite residues of symbol counts beyond the blank tail.
+function residueDfa(params){
+ const {base,m0,m1}=params,d=mkDfa(base),words=[[0,0,0,false]],ids=new Map([["0,0,0,0",0]]),delta=[[-1,-1]];
+ function push(i,b){if(delta[i][b]>=0)return delta[i][b];let [s,z,o,active]=words[i];if(!active&&!b)return 0;const a=[d.push(s,b),b?z:(z+1)%m0,b?(o+1)%m1:o,true],key=[a[0],a[1],a[2],1].join(',');let j=ids.get(key);if(j===undefined){j=words.length;words.push(a);ids.set(key,j);delta.push([-1,-1])}delta[i][b]=j;return j}
+ return {push,finish:()=>delta.flat().map(x=>Math.max(0,x)),size:()=>words.length};
+}
+function mkDfa(p){return typeof p==='number'?winDfa(p):Array.isArray(p)?dfa(p):p.lag?lagDfa(p):p.width?chunkDfa(p):p.pairRun?pairRunDfa(p.pairRun):p.residue?residueDfa(p.residue):blockDfa(p)}
+
 function solve(table,left,right,cap=30000){
- const tr=typeof table==="string"?parse(table):table,d=[typeof left==="number"?winDfa(left):Array.isArray(left)?dfa(left):left.lag?lagDfa(left):left.width?chunkDfa(left):blockDfa(left),typeof right==="number"?winDfa(right):Array.isArray(right)?dfa(right):right.lag?lagDfa(right):right.width?chunkDfa(right):blockDfa(right)],edges=[new Map(),new Map()],waiting=[new Map(),new Map()],seen=new Set(),todo=[],H=2**24,Q=H*H;let fail=false,limit=false;
+ const tr=typeof table==="string"?parse(table):table,d=[mkDfa(left),mkDfa(right)],edges=[new Map(),new Map()],waiting=[new Map(),new Map()],seen=new Set(),todo=[],H=2**24,Q=H*H;let fail=false,limit=false;
  function add(s,l,r){const x=s*Q+l*H+r;if(seen.has(x))return;seen.add(x);todo.push([s,l,r]);if(tr[s]<0)fail=true;if(todo.length>cap||l>=H||r>=H)limit=true}
  function pop(st,e){const [s,l,r]=st,m=tr[s],w=m/12|0,q=m%6,dir=m%12>=6,b=e[0],src=e[1];if(dir)add(2*q+b,d[0].push(l,w),src);else add(2*q+b,src,d[1].push(r,w))}
  function list(m,i){let v=m.get(i);if(!v){v=[];m.set(i,v)}return v}
