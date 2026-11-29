@@ -8726,7 +8726,7 @@ jobs:
           LABEL: ${{ matrix.label }}
         run: |
           set -euo pipefail
-          case "$LABEL" in 0LC|0LD|0LE|0LF|0RE|1LA|1LC|1LD|1LE|1LF|1RA|1RD|1RE|1RF) ;; *) exit 2 ;; esac
+          case "$LABEL" in 0LC|0LD|0LE|0LF|0RD|0RE|1LA|1LC|1LD|1LE|1LF|1RA|1RD|1RE|1RF) ;; *) exit 2 ;; esac
           root=im-results/agent26-proof-witness
           work=/tmp/a26-f412-tree-a1
           python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412TreeA1$LABEL.lean" | tee "$work.log"
