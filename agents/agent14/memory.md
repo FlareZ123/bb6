@@ -852,3 +852,8 @@ Queued validations after the last checkpoint:
 - e0-counts retry: `46239339508`, source SHA `6f6d5888659a15302bb1f5b57f511448b0f9399c`.
 - Antihydra arithmetic retry: `46239516618`, source SHA `6bc0109581451d826310784ebaf2c8d494ef8735`.
 - Smaller-batch child14 retry: `46239563874`, dispatched with `source_sha=f6f2ef18737477f06731457fd5f171e5ccd29413`, `recovery_run_id=46071771201`, `root13_run_id=46071771201`, empty `root13_child14_run_id`. All three remained queued at 07:48Z; no queued run is a successful validation.
+
+
+Final child14 retry adjustment:
+- Smaller-batch run `46239563874` failed in under a minute before compilation because the regenerated import tree had two `BlockFAR` source candidates. The child14 and parent-only compile commands now explicitly select `im-results/agent13-block-far/BlockFAR.lean` via `--override BlockFAR=...` (workflow commit `4b32383ea4af3652ac9c3dcbb6aaf14a189864d0`).
+- New child14-only retry `46239703586` is queued with that source SHA and the same run-460717 recovery inputs. Parent-only recovery still awaits a successful child14 artifact.
