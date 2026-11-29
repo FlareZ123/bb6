@@ -28,7 +28,7 @@ def sha(path, expected):
 def main():
     out=Path(sys.argv[1]).resolve(); out.mkdir(parents=True,exist_ok=True)
     cut=ROOT/'im-results/agent7-raw49/cut.cpp'; far=ROOT/'im-results/agent19-raw40-cut/farbank.cpp'; ngram=NG/'ngram_sparse.cpp'
-    for path,digest in [(cut,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),(far,'30cac1862b3b88d7ba596b359a9dc8503163593d'),(ngram,'98be04b8a574cbdd96bf4e38666972c43ee50ef0'),(NG/'emit_sparse.py','1865c763059eb341936be8f25465fbdb70046eef'),(HERE/'emit_rc_rd.py','f6753bf0e6368a66eadb148d5df61d491068e54a')]: blob(path,digest)
+    for path,digest in [(cut,'88d5dfc4994f8bd203fe3f3def5ea90efda86037'),(far,'30cac1862b3b88d7ba596b359a9dc8503163593d'),(ngram,'98be04b8a574cbdd96bf4e38666972c43ee50ef0'),(NG/'emit_sparse.py','1865c763059eb341936be8f25465fbdb70046eef'),(HERE/'emit_rc_rd.py','f770dcc2392571ff373d851813dc568b2c1e8ac7')]: blob(path,digest)
     for name,src in [('cut',cut),('farbank',far),('ngram',ngram)]: subprocess.run(['g++','-O3','-std=c++20',str(src),'-o',str(out/name)],check=True)
     sys.path.insert(0,str(NG)); from emit_sparse import emit
     for v,(count,proven,mods,hashes) in SPECS.items():
