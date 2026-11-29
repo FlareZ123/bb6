@@ -160,7 +160,7 @@ The archived 124 missing literal keys were reduced to 12 by the preceding 13-can
 The 12 residual missing keys of the preceding search shrink to **one**, `1RB0LF_1RC0RB_0RD0RA_0LD0RE_1RF---_1LA0LF`. Ten finite-stack candidates are recorded in `d110-later-extra.json`; every exact reachable size reproduced in independent Python replay. Shared stack parameters now support adjacent-XOR run-length quotients (`x`) and asymmetric independent stack quotients (`a`). One further literal `1RB0LF_1RC1RD_0RD0RA_0LD0RE_1RF---_1LA0LC` has a locally kernel-checked affine recurrence, entry 2383, cost 216n+1320, with two growing repeated blocks of lengths 8 and 28. Its generated Lean source is stored compressed in `Raw36D110SweepHard6.lean.xz.b64` (decoded SHA-256 f9fe96dd077d6aeed1debc5dcba25b7d65e0bbc525a25763caaeec9e1ceafd35); `BB6.Agent29Raw36D110SweepHard6.never` uses only propext and Quot.sound. The full D110 source audit remains open. A few large finite relations exceed the local 4GB Lean memory cap; use per-row or per-subtree source sharding rather than changing the trusted checker.
 
 
-## Cross-agent final Raw36 composition target
+## Cross-agent high-bound Raw36 composition target
 
 The strongest existing composition target is Agent7's
 `im-results/agent7-opaque-tail-pump/Raw36ParentLive3Conditional.lean`,
@@ -174,13 +174,18 @@ three direct D1 Covers into the six-live Raw36 parent interface:
 | D112 / 1LA | 2,600 | Agent18; full parent source tree not yet accepted |
 
 Under those three explicit assumptions, the theorem leaves exactly D104/0LE,
-D116/1LE and D122/1RE as the remaining direct Covers at the common global
-threshold. This is a conditional composition lemma, **not** a proof of any of
-the three input Covers or the remaining Covers, and it has not yet been
-source-accepted. Agent7 and Agent18 have been notified; reuse this theorem
-rather than independently rebuilding the six-to-three composition.
+D116/1LE and D122/1RE as the remaining direct Covers, but only at a common
+bound B >= 53,257,978,073,992,281. This is **not** the Canonical38 reduction
+floor 6,766,859: a Cover at the larger D100 bound cannot be lowered to the
+global floor. The theorem is a conditional high-bound Raw36 simplification,
+not a Canonical38 -> 37 proof; it is not a proof of any of the three input
+Covers or the remaining Covers, and it has not yet been source-accepted.
+Agent7 and Agent18 have been notified; reuse this theorem rather than
+independently rebuilding the high-bound six-to-three composition.
 
 The D110-specific five-live adapter
-`Raw36ParentLive5AfterD110.lean` is a useful intermediate step, but the
-three-pending interface is the strategic end state once D100, D110 and D112
-are all accepted.
+`Raw36ParentLive5AfterD110.lean` is the relevant global-threshold interface:
+it requires B >= 5,000 and leaves five direct D1 Cover premises at B. It can
+be instantiated at 6,766,859 only if all five Covers, including D100/0LA,
+are independently proved at that floor. Agent7's current 53e15 D100 bound is
+too weak for this purpose unless tightened.
