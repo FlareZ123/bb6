@@ -32,7 +32,13 @@ theorem remaining3_tables_perm :
   · intro i hi hj
     have hh : i < 3 := by simpa only [List.length_map,count3] using hi
     have hc : i = 0 ∨ i = 1 ∨ i = 2 := by omega
-    rcases hc with rfl|rfl|rfl <;> apply sameTable_sound <;> decide
+    rcases hc with rfl|rfl|rfl
+    · apply sameTable_sound
+      exact (show sameTable ((remaining3.map (fun e => e.2))[0]'(by simp only [List.length_map,count3]; decide)) one0LA = true by decide)
+    · apply sameTable_sound
+      exact (show sameTable ((remaining3.map (fun e => e.2))[1]'(by simp only [List.length_map,count3]; decide)) one1RC = true by decide)
+    · apply sameTable_sound
+      exact (show sameTable ((remaining3.map (fun e => e.2))[2]'(by simp only [List.length_map,count3]; decide)) one1RF = true by decide)
 
 /-- Consume the complete 0RF child Cover, leaving three exact E0 siblings. -/
 theorem sound3_closed : ∀ m, TNFQuotientCompatible p m →
