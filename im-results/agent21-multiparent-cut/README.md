@@ -56,3 +56,16 @@ B1=`0LC` gives the partial table `1RB---1RC0LC1LB---------------------`, cut 3, 
 
 The local Covers here do not yet prove Raw17 or Raw133 is eliminated from the Canonical38 global roster. A complete parent Cover and the separate global membership/consumer proof remain required.
 
+
+
+## Raw17 B1=0LC, C1=0RD subparent
+
+The smallest open fresh-state D branch of the Raw17_0Lc parent was C1=`0RD` (217 residuals), so it was isolated as parent `raw17_0lc_0rd`:
+- Table: `1RB---1RC0LC1LB0RD------------------`
+- Cut 4, 7 holes, first query D0 at step 5.
+- Depth-3 run **46231226604** succeeded: 2,155 unresolved leaves, weighted frontier mass 1,904,687,500, 132 cycle leaves, and 102 split nodes.
+- **9/20** D0 children closed. The 11 open children are `0RA` (116), `1RA` (157), `1LB` (96), `1LC` (136), `1RC` (1), `0RD` (96), `1RD` (136), `0LE` (217), `0RE` (384), `1LE` (360), and `1RE` (456) residuals.
+- The one-residual child D0=`1RC` is table `1RB---1RC0LC1LB0RD1RC---------------`. A 200,000-step exploratory simulation observed D0 49,823 times and never observed D1; this is only a heuristic observation, not a proof. A targeted BlockFAR certificate/source consumer has been added for this exact table.
+- First FAR run **46231405392** failed before Lean because the target table string had length 39 rather than 36. The table string was corrected to the exact 36-character encoding. Corrected run **46231468944** is queued at the last checkpoint.
+
+No complete parent Cover is claimed for this subparent; the remaining 11 D0 branches are open.
