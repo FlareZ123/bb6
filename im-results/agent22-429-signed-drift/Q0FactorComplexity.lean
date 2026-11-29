@@ -312,7 +312,6 @@ theorem initial_factor_injective_eventually {p y : Nat → Nat} {d : Nat → Dig
 #print axioms no_early_repeat
 #print axioms initial_factor_injective
 
-end BB429Q0Macro
 
 
 /-- Bracket a positive integer between consecutive powers of four. -/
@@ -328,10 +327,10 @@ private def pow4Bracket (N : Nat) (hN : 0 < N) :
     ⟨r.val + 1, by
       have hdiv : 4 * (N / 4) ≤ N := by
         have hh := Nat.div_mul_le_self N 4
-        nlinarith [hh]
+        simpa [Nat.mul_comm] using hh
       have hdecomp : N % 4 + 4 * (N / 4) = N := by
         have hh := Nat.mod_add_div N 4
-        nlinarith [hh]
+        simpa [Nat.mul_comm] using hh
       have hrem : N % 4 < 4 := Nat.mod_lt N (by decide)
       constructor
       · calc
@@ -360,6 +359,7 @@ private theorem pow4_mono (a b : Nat) (hab : a ≤ b) : 4^a ≤ 4^b := by
       by_cases hab' : a ≤ b
       · have hp := ih hab'
         rw [Nat.pow_succ]
+        have hpos : 0 < 4^b := Nat.pow_pos (by decide)
         omega
       · have ha : a = b+1 := by omega
         subst a
@@ -381,34 +381,43 @@ private theorem pow4_ge_cube (k : Nat) (hk : 4 ≤ k) : k^3 ≤ 4^k := by
         have hscale : 4*(k+1) ≤ 5*k := by omega
         have hsq : (4*(k+1))^2 ≤ (5*k)^2 :=
           Nat.mul_le_mul hscale hscale
-        have hcube : (4*(k+1))^3 ≤ (5*k)^3 :=
-          Nat.mul_le_mul hsq hscale
-        have hstep : (k+1)^3 ≤ 4*k^3 := by
-          nlinarith [hcube]
-        rw [Nat.pow_succ]
+        have hcube : (4*(k+1))^3 ≤ (5*k)^3 := by
+          simpa [Nat.pow_succ] using (Nat.mul_le_mul hsq hscale)
+        let A := (k+1)^3
+        let B := k^3
+        have hcube' : 64*A ≤ 125*B := by
+          calc
+            64*A = (4*(k+1))^3 := by dsimp [A]; ring
+            _ ≤ (5*k)^3 := hcube
+            _ = 125*B := by dsimp [B]; ring
+        have hstep' : A ≤ 4*B := by omega
+        have hstep : (k+1)^3 ≤ 4*k^3 := by simpa [A,B] using hstep'
         calc
           (k+1)^3 ≤ 4*k^3 := hstep
           _ ≤ 4*4^k := Nat.mul_le_mul_left 4 hp
           _ = 4^(k+1) := by rw [Nat.pow_succ]; ring
 
-private def sharpWindow (m N : Nat) : Nat :=
+/-- Rational prefix window approaching the sharp coefficient 2/225. -/
+def sharpWindow (m N : Nat) : Nat :=
   (2*(m-1)*N^2)/(225*m)
 
 /-- The sharp rational prefix window is always no larger than N^2. -/
 private theorem sharpWindow_le_sq (m N : Nat) (hm : 2 ≤ m) :
     sharpWindow m N ≤ N^2 := by
   have hcoeff : 2*(m-1) ≤ 225*m := by omega
-  have hnum : 2*(m-1)*N^2 ≤ N^2*(225*m) := by nlinarith
+  have hnum : 2*(m-1)*N^2 ≤ N^2*(225*m) := by
+    have hh := Nat.mul_le_mul_right (N^2) hcoeff
+    simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using hh
   have hdiv : (2*(m-1)*N^2)/(225*m)*(225*m) ≤ 2*(m-1)*N^2 :=
     Nat.div_mul_le_self _ _
   have hmul : sharpWindow m N*(225*m) ≤ N^2*(225*m) := by
-    dsimp [sharpWindow]
-    nlinarith [hdiv, hnum]
+    simpa [sharpWindow, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using
+      (le_trans hdiv hnum)
   by_contra hn
   have hlt : N^2 < sharpWindow m N := by omega
   have hpos : 0 < 225*m := by omega
   have hmul' := Nat.mul_lt_mul_of_pos_right hlt hpos
-  nlinarith [hmul, hmul']
+  omega
 
 /-- The all-depth four-adic choice gives the sharp quadratic estimate
 12 B^2 ≤ 25 L for B=4^h(floor(L/(3*16^h))+1). -/
@@ -416,7 +425,8 @@ private theorem sharp_B_sq (L h : Nat)
     (hlo : L < 12*16^h) (hhi : 3*16^h ≤ 4*L) :
     12*(4^h*(L/(3*16^h)+1))^2 ≤ 25*L := by
   let u := 4^h
-  let B := u*(L/(3*(u*u))+1)
+  let q := L/(3*(u*u))
+  let B := u*(q+1)
   have hu2 : u*u = 16^h := by
     dsimp [u]
     calc
@@ -425,22 +435,35 @@ private theorem sharp_B_sq (L h : Nat)
       _ = 16^h := (pow16_eq_pow4 h).symm
   have hlo' : L < 12*(u*u) := by simpa [hu2] using hlo
   have hhi' : 3*(u*u) ≤ 4*L := by simpa [hu2] using hhi
-  have hdiv : (L/(3*(u*u)))*(3*(u*u)) ≤ L :=
-    Nat.div_mul_le_self _ _
+  have hdiv : q*(3*(u*u)) ≤ L := by
+    dsimp [q]
+    exact Nat.div_mul_le_self _ _
   have hlin : 3*u*B ≤ 3*(u*u)+L := by
     dsimp [B]
-    nlinarith [hdiv]
+    calc
+      3*u*(u*(q+1)) = q*(3*(u*u))+3*(u*u) := by ring
+      _ ≤ L+3*(u*u) := Nat.add_le_add_right hdiv _
+      _ = 3*(u*u)+L := by omega
   let A := 12*(u*u)-L
   let C := 4*L-3*(u*u)
   have hA : L+A = 12*(u*u) := by
     dsimp [A]
-    exact Nat.add_sub_of_le (by omega)
+    omega
   have hC : 3*(u*u)+C = 4*L := by
     dsimp [C]
-    exact Nat.add_sub_of_le (by omega)
+    omega
   have hprod : 0 ≤ A*C := Nat.zero_le _
+  have hAint : (A : Int) = 12*((u*u : Nat) : Int) - (L : Int) := by omega
+  have hCint : (C : Int) = 4*(L : Int) - 3*((u*u : Nat) : Int) := by omega
+  have hEqInt :
+      (75*L*(u*u) : Int) =
+        4*(3*((u*u : Nat) : Int)+(L : Int))^2 + (A : Int)*(C : Int) := by
+    rw [hAint, hCint]
+    ring
+  have hEq : 75*L*(u*u) = 4*(3*(u*u)+L)^2 + A*C := by omega
   have hpoly : 4*(3*(u*u)+L)^2 ≤ 75*L*(u*u) := by
-    nlinarith [hprod, hA, hC]
+    rw [hEq]
+    omega
   have hsq : (3*u*B)*(3*u*B) ≤
       (3*(u*u)+L)*(3*(u*u)+L) :=
     Nat.mul_le_mul hlin hlin
@@ -449,14 +472,16 @@ private theorem sharp_B_sq (L h : Nat)
       36*(u*u)*(B*B) = 4*((3*u*B)*(3*u*B)) := by ring
       _ ≤ 4*((3*(u*u)+L)*(3*(u*u)+L)) :=
         Nat.mul_le_mul_left 4 hsq
-      _ ≤ 75*L*(u*u) := by nlinarith [hpoly]
+      _ ≤ 75*L*(u*u) := hpoly
   have hfinal : 12*(B*B) ≤ 25*L := by
     by_contra hn
     have hlt : 25*L < 12*(B*B) := by omega
     have hpos : 0 < 3*(u*u) := by positivity
     have hm := Nat.mul_lt_mul_of_pos_left hlt hpos
-    nlinarith [h36, hm]
-  simpa [B, u, hu2] using hfinal
+    have hm' : 75*L*(u*u) < 36*(u*u)*(B*B) := by
+      simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
+    omega
+  simpa [B, q, u, hu2] using hfinal
 
 /-- A repeated length-N factor among the first floor(2(m-1)N^2/(225m))+1
 positions contradicts the all-depth matching-block bound once N is large. -/
@@ -495,7 +520,9 @@ private theorem sharp_no_early_repeat
   simp only [Nat.add_zero] at hupperL
   have hM : M ≤ N^2 := sharpWindow_le_sq m N hm
   have hNpos : 0 < N := by omega
-  have hNleN2 : N ≤ N^2 := by nlinarith
+  have hNleN2 : N ≤ N^2 := by
+    have hh := Nat.mul_le_mul_left N (by omega : 1 ≤ N)
+    simpa [pow_two] using hh
   have hLle : L ≤ 6*M := by
     dsimp [L, M]
     omega
@@ -513,9 +540,15 @@ private theorem sharp_no_early_repeat
     omega
   let P := p 0+6*(M+N)
   have hMplus : M+N ≤ 2*N^2 := by omega
+  have hmulM : 6*(M+N) ≤ 12*N^2 := by
+    have hh := Nat.mul_le_mul_left 6 hMplus
+    simpa using hh
+  have h12N : 12*N^2 < 192*16^k := by
+    have hh := Nat.mul_lt_mul_of_pos_left hN2 (by decide : 0 < 12)
+    simpa [Nat.mul_assoc] using hh
   have hPsmall : P < 193*16^k := by
     dsimp [P]
-    nlinarith [hMplus, hN2, hp0lt]
+    omega
   have hlarge : 193*16^k < 16^(k+4) := by
     calc
       193*16^k < 16^4*16^k := by norm_num
@@ -545,42 +578,91 @@ private theorem sharp_no_early_repeat
         _ ≤ 4*(6*M) := Nat.mul_le_mul_left 4 hLle
         _ = 24*M := by ring
         _ ≤ 24*N^2 := Nat.mul_le_mul_left 24 hM
-    nlinarith [hmono, hpow16eq, hdepthUpper, hN2]
+    have hdepthLower : 3*16^(k+2) ≤ 24*N^2 := by
+      exact le_trans (Nat.mul_le_mul_left 3 hmono) hdepthUpper
+    have hdepthLower' : 768*16^k ≤ 24*N^2 := by
+      simpa [hpow16eq] using hdepthLower
+    omega
   let B := 4^hdepth*(L/(3*16^hdepth)+1)
   have hBsq : 12*(B*B) ≤ 25*L := by
     simpa [B] using sharp_B_sq L hdepth hdepthlo hdepthhi
   have hMdiv : M*(225*m) ≤ 2*(m-1)*N^2 := by
     dsimp [M, sharpWindow]
     exact Nat.div_mul_le_self _ _
-  have hBscaled : 9*m*(B*B) ≤ (m-1)*N^2 := by
-    have h1 := Nat.mul_le_mul_left (3*m) hBsq
-    have h2 := Nat.mul_le_mul_left (75*m) hLle
-    have h3 := Nat.mul_le_mul_left 2 hMdiv
-    have hchain : 36*m*(B*B) ≤ 4*(m-1)*N^2 := by
-      nlinarith [h1, h2, h3]
-    by_contra hn
-    have hlt : (m-1)*N^2 < 9*m*(B*B) := by omega
-    have hmul := Nat.mul_lt_mul_left 4 hlt
-    nlinarith [hchain, hmul]
-  have hcoef : 4*m*(m-1) ≤ (2*m-1)^2 := by nlinarith
+  let X := m*(B*B)
+  let Y := m*L
+  let Z := m*M
+  let V := (m-1)*N^2
+  have h1 := Nat.mul_le_mul_left (3*m) hBsq
+  have h1' : 36*X ≤ 75*Y := by
+    dsimp [X,Y]
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using h1
+  have h2 := Nat.mul_le_mul_left (75*m) hLle
+  have h2' : 75*Y ≤ 450*Z := by
+    dsimp [Y,Z]
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using h2
+  have h3 := Nat.mul_le_mul_left 2 hMdiv
+  have h3' : 450*Z ≤ 4*V := by
+    dsimp [Z,V]
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using h3
+  have hchain : 36*X ≤ 4*V := le_trans h1' (le_trans h2' h3')
+  have hBscaled : 9*X ≤ V := by omega
+  let r := m-1
+  have hmEq : m = r+1 := by dsimp [r]; omega
+  have hsub : (r+1)-1 = r := by omega
+  have hcoef : 4*m*(m-1) ≤ (2*m-1)^2 := by
+    rw [hmEq, hsub]
+    have hR : 2*(r+1)-1 = 2*r+1 := by omega
+    rw [hR]
+    have hEq : 4*(r+1)*r+1 = (2*r+1)^2 := by ring
+    omega
+  let X2 := m*X
+  let W := 4*m*V
+  let Y2 := (2*m-1)^2*N^2
   have hleft := Nat.mul_le_mul_left (4*m) hBscaled
+  have hleft' : 36*X2 ≤ W := by
+    dsimp [X2,W]
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hleft
   have hright := Nat.mul_le_mul_right (N^2) hcoef
+  have hright' : W ≤ Y2 := by
+    dsimp [W,Y2,V]
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hright
   have hBscaled' : 36*m^2*(B*B) ≤ (2*m-1)^2*N^2 := by
-    nlinarith [hleft, hright]
+    have hh := le_trans hleft' hright'
+    simpa [X2,X,Nat.pow_two,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using hh
   have hBlin : 6*m*B ≤ (2*m-1)*N := by
     by_contra hn
     have hlt : (2*m-1)*N < 6*m*B := by omega
     have hsq' := Nat.mul_lt_mul hlt hlt
-    nlinarith [hBscaled', hsq']
+    have hscaled'' :
+        (6*m*B)*(6*m*B) ≤ ((2*m-1)*N)*((2*m-1)*N) := by
+      simpa [pow_two, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hBscaled'
+    omega
+  have hk4mul : 4*k ≤ k*k := by
+    have hh := Nat.mul_le_mul_left k hk
+    simpa [Nat.mul_comm] using hh
+  have hmul2 := Nat.mul_le_mul_left 2 hk4mul
   have hinner : 3*k+9 < 2*k^2 := by
-    nlinarith [sq_nonneg (k-4)]
+    have hsmallK : 3*k+9 < 8*k := by omega
+    have hmul2' : 8*k ≤ 2*k^2 := by simpa [pow_two] using hmul2
+    omega
+  have hkpos : 0 < k := by omega
+  have htmp := Nat.mul_lt_mul_of_pos_left hinner hkpos
   have hpolyK : k*(3*k+9) < 2*k^3 := by
-    have hkpos : 0 < k := by omega
-    have htmp := Nat.mul_lt_mul_of_pos_left hinner hkpos
-    nlinarith [htmp]
+    calc
+      k*(3*k+9) < k*(2*k^2) := htmp
+      _ = 2*k^3 := by ring
   have hprodK := Nat.mul_le_mul_right (3*k+9) hkm
+  let XK := m*(3*k+9)
+  let YK := k*(3*k+9)
+  let ZK := k^3
+  have hprodK' : 4*XK ≤ YK := by
+    dsimp [XK,YK]
+    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hprodK
+  have hpolyK' : YK < 2*ZK := by simpa [YK,ZK] using hpolyK
   have hsmall : 2*m*(3*k+9) < k^3 := by
-    nlinarith [hprodK, hpolyK]
+    have hh : 2*XK < ZK := by omega
+    simpa [XK] using hh
   have htime : 2*m*(2*(k+4)+hdepth) < N := by
     have hcoeff : 2*(k+4)+hdepth ≤ 3*k+9 := by omega
     have hmul := Nat.mul_le_mul_left (2*m) hcoeff
@@ -589,16 +671,25 @@ private theorem sharp_no_early_repeat
   have hcommon := common_block_bound (P:=P) (t:=t) (hdepth:=hdepth)
       h1 h2' hgap hP hPpow
   have hcommon' : N < max (t+hdepth+B) (2*t+3*B) := by
-    simpa [L, B, t] using hcommon
-  have htime' : 2*m*(2*t+hdepth) < N := by
-    simpa [t] using htime
+    simpa [L,B,t] using hcommon
+  have htime' : 2*m*(2*t+hdepth) < N := by simpa [t] using htime
+  let Xtime := 2*m*(2*t+hdepth)
+  let Ytime := 6*m*B
+  have htime'' : Xtime < N := by simpa [Xtime] using htime'
+  have hBlin' : Ytime ≤ (2*m-1)*N := by simpa [Ytime] using hBlin
+  have hsumEq : N+(2*m-1)*N = 2*m*N := by ring
+  have hsum' : Xtime+Ytime < 2*m*N := by omega
   have hsumBound : 2*m*(2*t+hdepth+3*B) < 2*m*N := by
-    nlinarith [htime', hBlin]
+    have hEq : 2*m*(2*t+hdepth+3*B) = Xtime+Ytime := by
+      dsimp [Xtime,Ytime]
+      ring
+    rw [hEq]
+    exact hsum'
   have hbound : 2*t+hdepth+3*B < N := by
     by_contra hn
     have hge : N ≤ 2*t+hdepth+3*B := by omega
     have hmul := Nat.mul_le_mul_left (2*m) hge
-    nlinarith [hsumBound, hmul]
+    omega
   have hmax : max (t+hdepth+B) (2*t+3*B) ≤ 2*t+hdepth+3*B := by
     apply Nat.max_le.mpr
     constructor <;> omega
@@ -655,3 +746,5 @@ theorem sharp_factor_injective {p y : Nat → Nat} {d : Nat → Digit}
       j.val i.val hi hji hrepeat
 
 #print axioms sharp_factor_injective
+
+end BB429Q0Macro
