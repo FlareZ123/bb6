@@ -32,7 +32,38 @@ theorem eq_growth_live (family : Nat → Z0)
     obtain ⟨v,hv,hve⟩ := run0_eq table m (zeq_symm he) hu
     exact ⟨t+m,v,by omega,join0 hr hv,zeq_trans (zeq_symm hve) he'⟩
 
+/-- A positive-length padded execution chain from blank has an arbitrarily
+late live prefix. Unlike exact-state growth, this tolerates different
+finite trailing-zero representations at each checkpoint. -/
+theorem never_of_eq_growth (family : Nat → Z0)
+    (first : EqExec ⟨0,[],[]⟩ (family 0))
+    (growth : ∀ k, EqExec (family k) (family (k+1)))
+    (m : Machine) (hm : compatible table m) : NeverHalts m := by
+  intro n
+  obtain ⟨t,z,ht,hr,_⟩ := eq_growth_live family first growth n
+  have hz : (zrun table t start).map project = some z :=
+    (run_project table t start).trans hr
+  cases h : zrun table t start with
+  | none => simp [h] at hz
+  | some z' =>
+    have H := zrun_sound table m hm t start z' h
+    rw [start_embed] at H
+    rw [show t=n+(t-n) by omega,run_append] at H
+    cases he : run m n blank with
+    | none => simp [he] at H
+    | some c => rfl
+
+/-- The concrete F344 table is nonhalting for every completion once the
+blank-start orbit is source-certified into the translated pump window. -/
+theorem f344_never_of_entry
+    (first : EqExec ⟨0,[],[]⟩ (pumpFamily 1 pumpWindow pumpWord [] 0))
+    (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  never_of_eq_growth (fun k => pumpFamily 1 pumpWindow pumpWord [] k)
+    first (fun k => pump_family_step pump_hier_summary [] k) m hm
+
 #print axioms padded_step_eq
 #print axioms pump_family_step
 #print axioms eq_growth_live
+#print axioms never_of_eq_growth
+#print axioms f344_never_of_entry
 end BB6.Agent50F344Finite
