@@ -7,7 +7,8 @@ import hashlib, json, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
-SPEC = (json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
+SPEC = (json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
+        else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
         else json.loads((ROOT/"siblings.json").read_text())[TAG])
 OUT = ROOT / ("generated-"+TAG.lower())
@@ -86,6 +87,26 @@ def generate():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
             ns="BB6.Agent9"+PREFIX
+            if TAG == "RB":
+                ns = "BB6Coverage.Agent25Raw55RB"
+                if kind.startswith("Triple"):
+                    arg = str(kind == "TripleTrue").lower()
+                    assert kind in ("TripleTrue", "TripleFalse")
+                    name, mod = "Triple", "Raw55RBTriple"
+                elif kind.startswith("PairCarry"):
+                    assert kind in ("PairCarry175", "PairCarry176", "PairCarry752")
+                    arg, name, mod = ".m"+kind[9:], "PairCarry", "Raw55RBPairCarry"
+                elif kind.startswith("Carry"):
+                    assert kind in ("Carry471", "Carry760", "Carry1292")
+                    arg, name, mod = ".m"+kind[5:], "Carry", "Raw55RBCarry"
+                else:
+                    assert kind in ("M711", "M1021")
+                    cert[i] = f".proven {ns}.{kind}.table {ns}.{kind}.never"
+                    modules[i] = "Raw55RB"+kind[1:]
+                    continue
+                cert[i] = f".proven ({ns}.{name}.table {arg}) ({ns}.{name}.never {arg})"
+                modules[i] = mod
+                continue
             if TAG == "RA":
                 ns = "BB6Coverage.Agent25Raw55RA"
                 assert kind in ("M276", "M1563", "M1695", "M2331")
@@ -137,6 +158,24 @@ def generate():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
             cert[i]=f".cycle {e} {k} {str(bool(r)).lower()} ({b})"
+        if SPEC.get("bidfa"):
+            from emit_rungram import emit as emit_bidfa
+            replay = subprocess.run(
+                ["node",str(IM/"agent25-raw55/replay_bidfa.js"),str(IM/"agent25-raw55/rb_candidate.json")],
+                capture_output=True,text=True,check=True)
+            seen_bidfa = set()
+            for line in replay.stdout.splitlines():
+                i,table,dl,dr,expected = json.loads(line)
+                assert rows[i].replace("_","")==table and i not in cert
+                assert SPEC["bidfa"][str(i)][0]==table and SPEC["bidfa"][str(i)][2]==expected
+                mod = f"{PREFIX}BiDFA{i}"
+                ns = NS+f"BiDFA{i}"
+                emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,
+                     "BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA")
+                cert[i] = f".proven {ns}.M{i}.table {ns}.M{i}.never"
+                modules[i] = mod
+                seen_bidfa.add(str(i))
+            assert seen_bidfa==set(SPEC["bidfa"])
         assert set(cert)==set(range(len(rows)))
         stats=Counter()
         sizes={}
