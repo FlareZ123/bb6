@@ -118,6 +118,16 @@ There are 262 observed complete phases (114 L, 148 R); ignoring sector, 30 L and
 This README remains the canonical source-faithful root trace; Agent 32's independent 20,000-step replay is the cross-check already cited above. Do not create another root scan or promote the observed sector graph to a theorem.
 
 
+
+The S-window seed/phase product experiment is recorded in
+[SWindowSeedPhaseProduct.md](SWindowSeedPhaseProduct.md). It shows that the
+exact 66-valued full-window seed plus the 1,318 edge phase is not a
+deterministic state on the observed trace; adding drain residues modulo 9
+leaves 23 branching keys, while modulo 27 makes every tested key unique
+rather than producing a cycle. This is a negative finite diagnostic, not an
+all-time obstruction.
+
+
 ## Formalized centered-Y carry interface (Agent 27)
 
 [CenteredYResidualUpdate.lean](CenteredYResidualUpdate.lean) imports Agent 1's
