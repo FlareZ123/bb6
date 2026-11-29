@@ -1275,6 +1275,7 @@ jobs:
       - name: Download recovery cuts from the listed runs
         env:
           RECOVERY_RUNS: ${{ inputs.recovery_runs }}
+          SPLIT_ROOTS: ${{ inputs.split_roots }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -1358,6 +1359,7 @@ jobs:
       - name: Validate the exact 64-shard set and merge
         env:
           ID: ${{ inputs.parent_id }}
+          SPLIT_ROOTS: ${{ inputs.split_roots }}
         run: |
           set -euo pipefail
           EXPECTED_REVISION="$(python -c 'import json;print(json.load(open("/tmp/coarse-core/manifest.json"))["proof_source_revision"])')"
@@ -1385,10 +1387,66 @@ jobs:
               if missing_roots:
                   raise SystemExit(f'original shard {shard} artifact omits roots: {missing_roots}')
               existing[shard] = directory
+          split_roots = set(json.loads(os.environ['SPLIT_ROOTS']))
+          existing = {}
+          pruned_original = []
+          def roots_for(shard):
+              return {line.strip() for line in (generated / f'shard-{shard}.txt').read_text().splitlines() if line.strip()}
+          def modules_for(directory):
+              manifest = json.loads((directory / 'manifest.json').read_text())
+              return {entry['module'] for entry in manifest['modules']}
+          for directory in existing_root.glob(f'raw11-q0-sharded-part-{parent}-*'):
+              if not directory.is_dir() or not (directory / 'manifest.json').is_file():
+                  continue
+              shard = int(directory.name.rsplit('-', 1)[1])
+              if shard in existing:
+                  raise SystemExit(f'duplicate original shard {shard}')
+              manifest_path = directory / 'manifest.json'
+              manifest = json.loads(manifest_path.read_text())
+              original_modules = {entry['module'] for entry in manifest['modules']}
+              missing_roots = sorted((roots_for(shard) - split_roots) - original_modules)
+              if missing_roots:
+                  raise SystemExit(f'original shard {shard} artifact omits non-split roots: {missing_roots}')
+              removed = [entry for entry in manifest['modules'] if entry['module'] in split_roots]
+              if removed:
+                  removed_names = {entry['module'] for entry in removed}
+                  dependents = sorted(
+                      entry['module'] for entry in manifest['modules']
+                      if entry['module'] not in removed_names
+                      and removed_names.intersection(entry.get('project_imports', []))
+                  )
+                  if dependents:
+                      raise SystemExit(f'split root modules are imported by other original modules in shard {shard}: {dependents}')
+                  original_sha = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+                  manifest['modules'] = [entry for entry in manifest['modules'] if entry['module'] not in removed_names]
+                  manifest['module_count'] = len(manifest['modules'])
+                  manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
+                  pruned_original.append({
+                      'artifact': directory.name,
+                      'shard': shard,
+                      'original_manifest_sha256': original_sha,
+                      'removed_split_roots': sorted(removed_names),
+                      'pruned_manifest_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+                  })
+              existing[shard] = directory
+          pathlib.Path('/tmp/pruned-original-split-roots.json').write_text(json.dumps(pruned_original, indent=2) + '\n')
+          # Original shards are complete for their non-split roots. Split-root
+          # objects are deliberately supplied by their deterministic recovery cuts.
+          covered = {shard: roots_for(shard) - split_roots for shard in existing}
           recovery_dirs = []
-          covered = {}
+          skipped_recovery = []
           recovery_root = pathlib.Path('/tmp/recoveries')
-          for manifest_path in recovery_root.rglob('manifest.json'):
+          def run_order(path):
+              try:
+                  return int(path.parent.parent.name)
+              except ValueError:
+                  return -1
+          manifest_paths = sorted(
+              recovery_root.rglob('manifest.json'),
+              key=lambda path: (run_order(path), path.parent.name),
+              reverse=True,
+          )
+          for manifest_path in manifest_paths:
               directory = manifest_path.parent
               status_path = directory / 'recovery-status.json'
               status = json.loads(status_path.read_text()) if status_path.is_file() else {}
@@ -1397,28 +1455,47 @@ jobs:
               if status:
                   shard = int(status['shard'])
               else:
-                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\d+)', directory.name)
+                  match = re.match(rf'raw11-q0-sharded-recovery-{parent}-(\\d+)', directory.name)
                   if not match:
                       continue
                   shard = int(match.group(1))
               if shard < 0 or shard >= 64:
                   raise SystemExit(f'recovery artifact has out-of-range shard ID {shard}')
-              if status.get('forbidden_axiom_marker'):
-                  raise SystemExit(f'recovery shard {shard} contains forbidden axiom marker')
               module_names = modules_for(directory)
               expected_roots = roots_for(shard)
               present = expected_roots & module_names
-              covered.setdefault(shard, set()).update(present)
+              if not present:
+                  skipped_recovery.append({'run_id': directory.parent.name, 'artifact': directory.name, 'shard': shard, 'reason': 'no exact shard root in manifest'})
+                  continue
+              already = covered.get(shard, set())
+              duplicates = present & already
+              new_roots = present - already
+              if not new_roots:
+                  skipped_recovery.append({'run_id': directory.parent.name, 'artifact': directory.name, 'shard': shard, 'roots': sorted(present), 'reason': 'all roots already covered by a newer recovery or original shard'})
+                  continue
+              if duplicates:
+                  raise SystemExit(
+                      f'recovery artifact {directory.name} mixes already-covered roots {sorted(duplicates)} '
+                      f'with new roots {sorted(new_roots)}; use one-root recovery batches'
+                  )
+              if status.get('forbidden_axiom_marker'):
+                  raise SystemExit(f'recovery shard {shard} contains forbidden axiom marker')
+              if status.get('root_modules') is not None and status.get('missing_roots') is not None:
+                  reported = set(status['root_modules']) - set(status['missing_roots'])
+                  if reported != present:
+                      raise SystemExit(f'recovery status/manifest root mismatch in {directory.name}: {sorted(reported)} != {sorted(present)}')
+              covered.setdefault(shard, set()).update(new_roots)
               recovery_dirs.append(directory)
+          pathlib.Path('/tmp/skipped-recovery-artifacts.json').write_text(json.dumps(skipped_recovery, indent=2) + '\n')
           missing_by_shard = {}
-          for shard in sorted(set(range(64)) - set(existing)):
+          for shard in range(64):
               missing_roots = sorted(roots_for(shard) - covered.get(shard, set()))
               if missing_roots:
                   missing_by_shard[shard] = missing_roots
           pathlib.Path('/tmp/missing-by-shard.json').write_text(json.dumps(missing_by_shard, indent=2) + '\n')
           directories = [existing[i] for i in sorted(existing)] + sorted(set(recovery_dirs))
           pathlib.Path('/tmp/recovery-part-dirs.txt').write_text(''.join(str(d) + '\n' for d in directories))
-          print(f'validated {len(existing)} original shard artifacts and {len(recovery_dirs)} recovery batch artifacts; missing roots: {missing_by_shard}')
+          print(f'validated {len(existing)} original shard artifacts, pruned {len(pruned_original)} split-root copies, selected {len(recovery_dirs)} recovery artifacts, skipped {len(skipped_recovery)} duplicates; missing roots: {missing_by_shard}')
           PY
           mapfile -t PARTS < /tmp/recovery-part-dirs.txt
           if [ -f /tmp/prior-recovery/manifest.json ]; then PARTS+=(/tmp/prior-recovery); fi
@@ -1530,6 +1607,9 @@ jobs:
               'union_module_count': json.loads(pathlib.Path('/tmp/coarse-union/manifest.json').read_text())['module_count'],
               'original_shards': original,
               'recovered_shards': recovered,
+              'split_roots': json.loads(os.environ['SPLIT_ROOTS']),
+              'pruned_original_split_roots': json.loads(pathlib.Path('/tmp/pruned-original-split-roots.json').read_text()),
+              'skipped_recovery_artifacts': json.loads(pathlib.Path('/tmp/skipped-recovery-artifacts.json').read_text()),
           }
           pathlib.Path('/tmp/recovery-inputs.json').write_text(json.dumps(data, indent=2) + '\n')
           PY
