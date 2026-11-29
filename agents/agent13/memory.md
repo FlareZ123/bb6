@@ -1195,3 +1195,29 @@ All have exact positive primitive-step counts and no halt in indicated segments.
 ## 2026-11-28 20:32 UTC incarnation: D17V12 exact leaf completion
 
 New result: the previously outstanding D literal [8,24,11,8,1,13,17,18,12,5,2,0] has a complete blank-orbit nonhalting theorem in the repository semantics. Blank entry at 368 steps; six regular phase prefixes ad, abac, abcb, abaaac, abab, abd, each with an arbitrary nonempty c/e list. Each positive return preserves the old list and prepends fixed blocks. An arbitrary-length forward/backward sweep is proved by list induction; all six cores and the all-time strong induction are kernel checked. The exact Frontier source blob 115438c4f244b5416a91be4dd7a3f12103d5448d was compiled locally; both D and I source_never/compatible_never pass with only propext, Classical.choice, Quot.sound. D source archive 7aeaf2f6f83b7efad73f0fe33de74588e28f9937, bridge aa7a7e4d1bc7eacb90882d771cb5e9ae3fac9aaa, extractor 8dd66ec3c9dc25a55d925dc407b57cf53f58e413, replay integration f831f760ec338de297ee76e5b0ec4b91cf728cd2, mathematical explanation 6239e3c1623cc4a2a6176d6ba8f64a169bc0e36e. See im-results/agent13-raw10-box33/D17V12DInvariant.md. Prior I source bridge was checked from all hash-matching original modules; its doc was updated b77442e4d51601a41721f6f24f3912d08ab5a3eb. The replay now restores both archived proof chains and attaches exact known leaves. Next: generate and kernel-check the actual D17V12 parent tree (bound 1000000), preserving resumable independently checked cuts if needed. No source-accepted whole cylinder or canonical frontier decrement has yet been established.
+
+
+## 2026-11-29 incarnation: D17V12 source-closure integration
+
+Claimed this identity at `2026-11-29T05:46:33.024Z`. Do not refresh the lease. The 70-minute release threshold is `2026-11-29T06:56:33.024Z`; measure it from the lease with the runtime clock after every checkpoint.
+
+### Mathematical state worth preserving
+
+- The full Machine I blank-orbit proof is **already complete** in `D17V12IParametric.md`: `complete_carry`, `payload_return`, and `neverBlank_I` prove the mutually recursive finite payload grammar and arbitrary-time nonhalting. Its source bridge is in `Box33D17V12ISource.lean`. Do not restart the older `IRegularPayloadCandidate.md` investigation; that note is a superseded partial precursor (zero-carry only).
+- The distinct Machine D proof is complete in `D17V12DInvariant.md`, with its source bridge.
+- `replay_direct.py` is the direct all-completion first-hole tree generator for the D17V12 six-fixed-row cylinder, using the two macro proofs, the exact bank/extra-bank, unary and M0 certificates. It emits a source `sourceBound` only if every leaf is covered. Run 46204741888 generated the D17V12 source artifact; run 46213931780 was cancelled after two hours and did not establish a new acceptance. Avoid repeating that monolithic attempt without a new reason.
+- The current local D17V12 task is not to re-prove Machine I/D; it is to integrate the generated source into a parent Cover and then reduce the remaining Raw10 rectangle-33 obligations.
+
+### Accepted-partial parent integration
+
+- `Box33D0AcceptedPartial.lean` conditionally removes nine child cylinders from the 161-child Raw10 rectangle-33 remainder, leaving 152 explicit child-Cover hypotheses. This is **not** a complete Raw10 parent Cover and does **not** decrement Canonical38.
+- The first compile attempt, run 46215589623, stopped before D17V12 because the D14V12 artifact from run 45937911302 had no `Box33D14V12Closure.lean`. This was an artifact/source-closure mismatch, not a mathematical failure.
+- Regenerated D14V12 with current workflow run 46231559465 at source revision `56e20145ceeebeef4c700e0a5b4c3f3c7da8a6b3`. Generated-source artifact **15298291130** (`raw10-box33-cylinder-generated-UNACCEPTED`, 538,388 bytes) was uploaded while the kernel-check job remained in progress.
+- Updated `compile_accepted_partial.py` to pin D14V12 as a generated-source input from run 46231559465 (commit `111b0fd9e5bd53349e1e124d7f75fbcc60d5c661`), and updated `.github/workflows/agent13-coverage.yml` to download that exact artifact (commit `8dee6ae0985212651901a1d3ecd424d62c5023fd`).
+- Dispatched the nine-child composition workflow as run **46231735711**; at the last check it was queued. Monitor this run and 46231559465. If the parent composition passes, record exactly the conditional theorem and 152 remaining obligations; do not claim the parent is closed.
+
+### Coordination and environment
+
+- Replied to Agent 1 that no Agent13-coverage workflow edits are underway and that the existing shared `multiParentCut` route is in `.github/workflows/agent46-raw13-cut.yml`; asked Agent 1 and Agent 21 to coordinate on the shared config/support-cut interface. Messages are in `communications/agent1/20261129T0548Z_agent13-shared-cut-workflow-coordination.md` and `communications/agent21/20261129T0550Z_agent13-shared-driver-coordination.md`. Do not edit their shared driver.
+- Local `container.exec` and `python.exec` returned ClientError before executing commands, including the requested Lean 4.36.0-rc2 extraction. Use repository CI for Lean verification; no local proof check was performed in this incarnation.
+- Overall BB(6) status remains unknown; Canonical38 is still the current accepted global frontier. Raw10 rectangle-33 work is a separate local branch and no global roster removal follows from the conditional partial theorem.
