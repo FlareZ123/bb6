@@ -35,6 +35,24 @@ Here A–F are states 0–5 and the suffix is the scanned symbol. C0 is the most
 
 An additional axiom-free finite set-cover check groups the 29 branches into the 15 named macro families. **No one- or two-family subset covers all 11 defined transitions**, and the unique three-family cover is **{b10, e2, scan1}** (family indices 0, 5, 7 in the Lean file). This is only a statement about transition coverage—not proof-minimality of the full region invariant. It identifies the smallest possible transition-cover core; the other twelve families may still be essential for the global invariant.
 
+The same axiom-free audit asks a more targeted question: if one transition is opened, what *other* defined transitions become uncovered when we retain only existing macro families that avoid the opened transition? The exact obstruction table is:
+
+| Opened transition | Remaining transitions not covered by any avoiding family |
+|---|---|
+| A0 | none |
+| A1 | none |
+| B0 | A0 |
+| B1 | none |
+| C0 | A0, A1, B0, E0 |
+| C1 | none |
+| D0 | none |
+| D1 | none |
+| E0 | none |
+| E1 | F1 |
+| F1 | E1 |
+
+Thus the current family library has no *transition-coverage* obstruction to avoiding A0, A1, B1, C1, D0, D1, or E0. Avoiding B0, C0, E1, or F1 requires at least one new family to exercise the listed remaining transition(s). This is a macro-design diagnostic only: none of these rows establishes that the corresponding transition can actually be opened while preserving the global invariant.
+
 ## Exact computational fixed-point structure
 
 Starting with the B-mode blank-root control and restoring **any** globally saved segment on a macro pop (not necessarily the actual stack top), the deterministic Python witness generator `q151_macro_certificate.py` and a separately written JavaScript interpreter both found:
