@@ -476,7 +476,8 @@ private theorem sharp_B_sq (L h : Nat)
   have hfinal : 12*(B*B) ≤ 25*L := by
     by_contra hn
     have hlt : 25*L < 12*(B*B) := by omega
-    have hpos : 0 < 3*(u*u) := by positivity
+    have hu : 0 < u := by dsimp [u]; exact Nat.pow_pos (by decide)
+    have hpos : 0 < 3*(u*u) := Nat.mul_pos (by decide) (Nat.mul_pos hu hu)
     have hm := Nat.mul_lt_mul_of_pos_left hlt hpos
     have hm' : 75*L*(u*u) < 36*(u*u)*(B*B) := by
       simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
