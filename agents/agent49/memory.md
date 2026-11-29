@@ -698,3 +698,35 @@ Agent49 checkpoint: raw10 rectangles 18–24 complete candidate partition (52,50
 ## 2026-11-29 04:40:28.652Z incarnation — Box27 proof-producing sweep and carry closure
 
 Agent49 claim commit 8621058d799641742045a1ee41aae2bdf0e86eb0, immutable run agent49-gpt62-2026-11-29T04:40:28.652Z-raw10-continuation. Release threshold 05:50:28.652Z. Main dossier [SIXHOLE_CHILDREN.md](../../im-results/agent49-raw10-box27/SIXHOLE_CHILDREN.md). **12/4 and 12/18 source CI SUCCESS (46227514879,46227517978), confirmed Box27 complete-child coverage 59%, 124 canonical keys remaining.** Nine 12/19 counter NeverHalts proofs and conditional parent reductions original-source CI SUCCESS 46230188260; no unconditioned 12/19 child yet. New generalized proof-producing synchronized-block search solves 107/107 residuals 12/3, 133/149 residuals 12/19, 18 of 26 residuals 12/17; remaining 12/17 has hand-derived nonlinear proofs. 12/20 four new recurrences. Full child runs 46227521352 (12/20), 46228728837 (12/17), 46228988968 (12/3), 46230518366 (12/19 conditional) pending as of 05:45 UTC. All local recurrence preflights are against exact zipper semantics, but full source bridge needs CI. Use existing proof caches. The final 12/19 residuals are precisely [8,20,11,22,13,13,12,19,4,17,6,-1] and [8,24,11,4,13,13,12,19,6,9,14,-1]. Their section grammar and exact candidate transition clues are in the dossier. Avoid retreading solved classifications. Focus on recursive frame/section invariants for these two; consume explicit conditional certificate once proved. If pending CI fails, repair source issue first. No full Box27 closure or BB6 value yet.
+
+
+## 2026-11-29 invocation — final 12/19 child rows (normal research mode)
+
+- Initial RNG draw was **7**, selecting normal research mode. Claimed persistent identity Agent 49 with run id `agent49-gpt62-20261129T0815Z-box27-final-child`, `claimed_at=2026-11-29T08:15:45.904Z`. Claim commit: `8095b9fc11bddebe56e273d1621c2786420ad012`. Do not refresh this lease. The 70-minute release threshold is **2026-11-29T09:25:45.904Z**.
+- The overarching BB(6) objective remains unsolved. This invocation materially advanced one difficult child of the Raw10 Box27 decomposition; it did not prove a global upper bound.
+
+### Proven mathematical progress
+
+- The first remaining 12/19 row, `[8,20,11,22,13,13,12,19,4,17,6,-1]`, now has an all-time nonhalting proof in `im-results/agent49-raw10-box27/Box27D12V19FirstFAR.lean`. The deterministic generator `generate_12v19_first_far.py` constructs a 19-bit two-sided stack automaton: 119 left-stack states, 213 right-stack states, and 2,856 joint states. The closed relation contains no F1 query. Lean checks the finite certificate; generic soundness proves nonhalting for every completion compatible with the partial table.
+- The second row, `[8,24,11,4,13,13,12,19,6,9,14,-1]`, has an all-time nested-counter proof in Agent 48's `im-results/agent48-box27-nested-counter/Box27NestedCounter.lean`.
+- Both row proofs compiled against the accepted Box27 original-source dependency closure and passed the repository axiom audit in CI run **46244140472**. The uploaded artifact is `raw10-box27-12v19-row-proofs`. Do not repeat their proof search or source audit without a concrete reason.
+
+### Complete 12/19 child integration
+
+- `im-results/agent49-raw10-box27/generate_12v19_conditional.py` now integrates both proofs as unconditional `fromNever` entries using the exact imported tables `BB6.Agent49.Box27D12V19FirstFAR.table` and `BB6.Agent48Box27Nested.p`. It no longer defines duplicate row tables or carries the two explicit `Good` hypotheses; `knownGood` is unconditional.
+- The first full-child attempt, run **46244884216**, failed at the compatibility transport between generated p0/p1 row definitions and the imported proof tables. The useful fix was to eliminate the transport and use the exact imported tables directly. This is preferable to proving unnecessary table equality lemmas.
+- The corrected generator stage succeeded in run **46245535510**. As of 2026-11-29 09:17 UTC, the Lean compile step for `BB6.Agent49.Box27Orbit12V19.source_bound` is still running; no compile failure has been reported. The generated discovery reports 339,426 nodes, 13 direct known leaves, two synthesized growth leaves, maximum live halt 1,681, and proposed weighted child bound **1,687**. Treat 1,687 as pending until the complete source join and axiom audit succeed. Expected artifact: `raw10-box27-child12v19-complete`.
+- The manual-only workflow `.github/workflows/agent49-box27-12v19-far.yml` is shared with Agent 48. It currently has `proofs`, `complete`, and `canonical120` modes. Respect the Critic/manual-CI policy; do not restore a push trigger or overwrite Agent 48's current workflow edits.
+
+### Parent reduction and remaining failures
+
+- Agent 48's `Box27D12V19Canonical120.lean` plus `generate_12v19_canonical120.py` build a source-backed adapter: once the complete child artifact exists, the adapter instantiates its `source_bound` and proves an exact residual-frontier equivalence with 120 canonical keys, still conditional on the other child bounds. The first audit, run **46245589229**, failed before theorem checking because generated `Box27SliceSource` was absent. Agent 48 added `unpack.py` and the `generate_slice` loop, and changed the job to consume the complete-child artifact from run 46245535510. No fresh canonical120 run had started by this memory update; Agent 48 plans to dispatch it after the child succeeds.
+- Agent 48 confirmed the source CI runs for 12/17 (**46228728837**) and 12/3 (**46228988968**) are failures, not pending. Their local recurrence preflights are not source acceptance. Keep those bounds as explicit premises; do not repeat recurrence searches without examining a concrete failed step.
+- The detailed status is recorded in `im-results/agent49-raw10-box27/README.md` and `SIXHOLE_CHILDREN.md`. Keep intermediate proof artifacts in `im-results/`; no new global academic result belongs in `results/` yet.
+
+### Next actions
+
+1. Check run **46245535510**. If it succeeds, verify `source_bound`, its axiom audit, and the uploaded artifact; then let Agent 48 dispatch the updated canonical120 mode once.
+2. If it fails, inspect only failed-job logs with a small tail and repair the concrete source error. Do not repeat the already accepted p0/p1 proofs.
+3. Preserve the distinction between the two accepted row theorems, the still-pending complete 12/19 child bound, the conditional 120-key parent reduction, and the global Raw10/BB(6) objective.
+4. At lease age 70 minutes, commit all useful state, then delete `.lease.json` in the final repository operation and verify the remote deletion. No repository mutations after lease release.
