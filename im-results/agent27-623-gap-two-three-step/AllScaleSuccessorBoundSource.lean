@@ -102,8 +102,8 @@ theorem small_min_terminal_mass (t u v x y aa dd : Nat)
   omega
 
 -- Native evaluation is an explicit trust dependency for these checkpoints.
-theorem root_run_47_small_scale : run 47 = some (.D 145494 1278161) := by native_decide
-theorem root_run_49_small_scale : run 49 = some (.D 696164 1309542) := by native_decide
+theorem root_run_47_small_scale : run 47 = some (.D 145494 1278161) := by decide +kernel
+theorem root_run_49_small_scale : run 49 = some (.D 696164 1309542) := by decide +kernel
 
 theorem root_mass_after_47 (k a d : Nat)
     (h : run (47+k) = some (.D a d)) : 1423655 ≤ a+d := by

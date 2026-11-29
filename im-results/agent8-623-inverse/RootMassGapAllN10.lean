@@ -18,40 +18,40 @@ pinned upstream highLevelNext via Agent49ParitySource.run, not via a copied
 simulator. -/
 
 theorem root_run_32 :
-    run 32 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 29194 9235) := by native_decide
+    run 32 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 29194 9235) := by decide +kernel
 
 theorem root_run_33 :
-    run 33 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 19954 27733) := by native_decide
+    run 33 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 19954 27733) := by decide +kernel
 
 theorem root_run_34 :
-    run 34 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 7784 59872) := by native_decide
+    run 34 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 7784 59872) := by decide +kernel
 
 theorem root_run_35 :
-    run 35 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 52084 23375) := by native_decide
+    run 35 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 52084 23375) := by decide +kernel
 
 theorem root_run_36 :
-    run 36 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 28698 70161) := by native_decide
+    run 36 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 28698 70161) := by decide +kernel
 
 theorem root_run_37 :
-    run 37 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 41468 86104) := by native_decide
+    run 37 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 41468 86104) := by decide +kernel
 
 theorem root_run_38 :
-    run 38 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 44634 124427) := by native_decide
+    run 38 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 44634 124427) := by decide +kernel
 
 theorem root_run_42 :
-    run 42 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 22822 487342) := by native_decide
+    run 42 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 22822 487342) := by decide +kernel
 
 theorem root_run_43 :
-    run 43 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 464518 68489) := by native_decide
+    run 43 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 464518 68489) := by decide +kernel
 
 theorem root_run_44 :
-    run 44 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 396018 205505) := by native_decide
+    run 44 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 396018 205505) := by decide +kernel
 
 theorem root_run_45 :
-    run 45 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 190506 616551) := by native_decide
+    run 45 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 190506 616551) := by decide +kernel
 
 theorem root_run_46 :
-    run 46 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 426044 571540) := by native_decide
+    run 46 = some (BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.HighLevelState.D 426044 571540) := by decide +kernel
 
 /-- A 7:4 ratio strip forces total mass into the open interval
 (47687,169061) throughout the n=10 scale band. -/
