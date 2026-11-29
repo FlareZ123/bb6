@@ -106,18 +106,13 @@
   },
   {
     "file": "F412TreeF11LE.lean",
-    "open": [
-      "1RB1RE1LC1LB1RF0LD0RE1LB1RC1RA---1LE",
-      "1RB---1LC0LC1RF0LD0RE1LB1RC1RE0RA1LE",
-      "1RB---1LC0LC1RF0LD0RE1LB1RC1RE1RA1LE",
-      "1RB---1LC0LF1RF0LD0RE1LB1RC1RE1RA1LE"
-    ],
+    "open": [],
     "stats": {
       "window": 2219,
       "last": 675,
       "split": 126,
-      "external": 1,
-      "open": 4,
+      "external": 5,
+      "open": 0,
       "maxWidth": 12,
       "maxSteps": 67,
       "states": 78073
