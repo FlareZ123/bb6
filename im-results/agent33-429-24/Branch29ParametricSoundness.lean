@@ -211,10 +211,25 @@ theorem familyCert_spec (fuel : Nat) (f : Affine)
     ∀ r ∈ List.range (period f),
       let g := refine f (period f) r
       bad g.uB g.dB = true ∨
-      (safeFamily g = true ∧ children g ≠ [] ∧
+      (bad g.uB g.dB = false ∧ safeFamily g = true ∧
+        children g ≠ [] ∧
         ∀ c ∈ children g, familyCert fuel c = true) := by
-  simpa [familyCert] using h
-
+  have hall : ∀ r ∈ List.range (period f),
+      let g := refine f (period f) r
+      bad g.uB g.dB = true ∨
+        (safeFamily g = true ∧ children g ≠ [] ∧
+          ∀ c ∈ children g, familyCert fuel c = true) := by
+    simpa [familyCert] using h
+  intro r hr
+  let g := refine f (period f) r
+  have hpoint := hall r hr
+  by_cases hb : bad g.uB g.dB = true
+  · exact Or.inl hb
+  · have hbFalse : bad g.uB g.dB = false := by
+      cases hval : bad g.uB g.dB <;> simp_all
+    rcases hpoint with htrue | hrest
+    · exact False.elim (hb htrue)
+    · exact Or.inr ⟨hbFalse, hrest.1, hrest.2.1, hrest.2.2⟩
 
 /-- If x and y are divisible by m, division distributes over their sum. -/
 theorem div_add_of_mod_zero (x y m : Nat)
