@@ -142,3 +142,27 @@ theorem everyDefinedTransitionUsed :
 #print axioms definedTransitionListExact
 #print axioms allSourceMacroTracesComplete
 #print axioms everyDefinedTransitionUsed
+
+/-- Number of distinct base-trace branches that exercise a transition. -/
+def pathUses (t : Q0151State × Bool) (path : Q0151Path) : Bool :=
+  (path.run.getD []).contains t
+
+def transitionPathUseCount (t : Q0151State × Bool) : Nat :=
+  (paths.filter fun path => pathUses t path).length
+
+theorem transitionPathUseCounts :
+    transitionPathUseCount (.A, false) = 7 ∧
+    transitionPathUseCount (.A, true) = 10 ∧
+    transitionPathUseCount (.B, false) = 9 ∧
+    transitionPathUseCount (.B, true) = 4 ∧
+    transitionPathUseCount (.C, false) = 17 ∧
+    transitionPathUseCount (.C, true) = 15 ∧
+    transitionPathUseCount (.D, false) = 9 ∧
+    transitionPathUseCount (.D, true) = 10 ∧
+    transitionPathUseCount (.E, false) = 7 ∧
+    transitionPathUseCount (.E, true) = 6 ∧
+    transitionPathUseCount (.F, true) = 6 := by
+  decide
+
+#print axioms transitionPathUseCounts
+
