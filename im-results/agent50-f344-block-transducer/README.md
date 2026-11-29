@@ -68,7 +68,33 @@ derive.py enumerates all 384 inputs and emits a CSV:
 python3 im-results/agent50-f344-block-transducer/derive.py > f344-block-transducer.csv
 ```
 
-The independently computed finite census is 320 exits, 64 D1 halts, no within-block cycles, and a maximum of 31 bit transitions per block. The script asserts this census and prints the per-control halt symbols to stderr. The script has not yet been executed in this invocation's local shell or CI; the census is a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
+The independently computed finite census is 320 exits, 64 D1 halts, no within-block cycles, and a maximum of 31 bit transitions per block. The script asserts this census and prints the per-control halt symbols to stderr. 
+The 64 halting input symbols, grouped by control state, are:
+
+| Control | Halting block values (hex) |
+|---|---|
+| A0 | none |
+| A1 | 1, 5, 9 |
+| A2 | 7 |
+| A3 | none |
+| B0 | 1, 5, A, B, D |
+| B1 | 5, D |
+| B2 | none |
+| B3 | none |
+| C0 | 1, 4, 5, 6, 7 |
+| C1 | 2, 3, 5, A, B, E, F |
+| C2 | 1, 5, 7, 9, D, F |
+| C3 | none |
+| D0 | 8, 9, A, B, C, D, E, F |
+| D1 | 4, 5, 6, 7, 9, C, D, E, F |
+| D2 | 2, 3, 6, 7, A, B, E, F |
+| D3 | 1, 3, 5, 7, 9, B, D, F |
+| E0 | D |
+| E1–E3 | none |
+| F0–F2 | none |
+| F3 | 6 |
+
+The script has not yet been executed in this invocation's local shell or CI; the census is a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
 
 ## Proof objective and limits
 
