@@ -76,4 +76,4 @@ The next exact subroot is:
 1RB---1RC0LC1LB0RD0RD0RE0RF---1LE---
 ```
 
-Its next first-hole query is E0 after 9 steps. The other three open E0 children of this parent remain 0LF (48 residuals), 1LF (216), and 1RF (192). This dossier remains intermediate evidence, not an unconditional Raw17 Cover or a Canonical38 membership result.
+Its next first-hole query is E0 after 10 steps. The other three open E0 children of this parent remain 0LF (48 residuals), 1LF (216), and 1RF (192). This dossier remains intermediate evidence, not an unconditional Raw17 Cover or a Canonical38 membership result.
