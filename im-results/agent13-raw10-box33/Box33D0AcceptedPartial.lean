@@ -14,8 +14,14 @@ import Box33D18V14Closure
 
 namespace BB6.Agent13.Box33D0AcceptedPartial
 
-open BB6Coverage
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent49Box
+open BB6.Agent49BoxBridge (raw10Remainder)
 open BB6.Agent13.Box33D0
+
+theorem weaken {a b : Nat} {m : Machine} (hle : a ≤ b)
+    (h : WeightedBound a m) : WeightedBound b m := by
+  intro k l hk hl
+  exact Nat.le_trans (h k l hk hl) hle
 
 /-- Twelve residual six-hole cylinders with pinned source-proof inputs;
     the parent CI job compiles and audits these dependencies together. -/
@@ -50,19 +56,19 @@ theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     have hv' : v = (14 : Fin 25) := Fin.ext hv
     subst d
     subst v
-    exact BB6.Agent13.Box33D12V14.sourceBound m hm
+    exact weaken (by omega : 176 ≤ 1000000) (BB6.Agent13.Box33D12V14.sourceBound m hm)
   · rcases h with ⟨hd, hv⟩
     have hd' : d = (12 : Fin 25) := Fin.ext hd
     have hv' : v = (16 : Fin 25) := Fin.ext hv
     subst d
     subst v
-    exact BB6.Agent13.Box33D12V16.sourceBound m hm
+    exact weaken (by omega : 200 ≤ 1000000) (BB6.Agent13.Box33D12V16.sourceBound m hm)
   · rcases h with ⟨hd, hv⟩
     have hd' : d = (14 : Fin 25) := Fin.ext hd
     have hv' : v = (6 : Fin 25) := Fin.ext hv
     subst d
     subst v
-    exact BB6.Agent13.Box33D14V6.sourceBound m hm
+    exact weaken (by omega : 648 ≤ 1000000) (BB6.Agent13.Box33D14V6.sourceBound m hm)
   · rcases h with ⟨hd, hv⟩
     have hd' : d = (14 : Fin 25) := Fin.ext hd
     have hv' : v = (12 : Fin 25) := Fin.ext hv
@@ -74,7 +80,7 @@ theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     have hv' : v = (17 : Fin 25) := Fin.ext hv
     subst d
     subst v
-    exact BB6.Agent13.Box33D14V17.sourceBound m hm
+    exact weaken (by omega : 790 ≤ 1000000) (BB6.Agent13.Box33D14V17.sourceBound m hm)
   · rcases h with ⟨hd, hv⟩
     have hd' : d = (17 : Fin 25) := Fin.ext hd
     have hv' : v = (12 : Fin 25) := Fin.ext hv
@@ -124,7 +130,7 @@ theorem source_upper_accepted
     (hOpen : ∀ d ∈ retained, ∀ v ∈ remainingAccepted d, ∀ m,
       compatible (child d v) m → WeightedBound 1000000 m) :
     ∀ m, Fits raw10Remainder[33]! m → WeightedBound 1000000 m := by
-  apply source_upper 1000000 (by decide)
+  apply source_upper 1000000 (by omega)
   intro d hd v hv m hm
   by_cases ha : acceptedChild d v
   · exact accepted_bound d v ha m hm
