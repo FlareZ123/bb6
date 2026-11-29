@@ -1,6 +1,6 @@
 # Independent-counter Raw44 sweep candidates (594, 601, 647)
 
-**Status:** exact symbolic transfer discovery succeeded for all nine machine/case pairs. The generalized normalization and conditional invariant closure theorems compile in original Lean 4.36.0-rc2, but the full machine-specific transfer proofs and entry proofs have not yet been accepted. Do not register these three leaves until they are.
+**Status:** exact symbolic transfer discovery succeeded for all nine machine/case pairs. The generalized normalization and conditional invariant closure theorems compile in original Lean 4.36.0-rc2. The independent-exponent packed replay soundness checker `Agent16MultiPacked.lean` additionally passed [original-source run 46324506044](https://github.com/FlareZ123/bb6/actions/runs/46324506044). The finite exponent substitution bridge `Agent16MultiSubst.lean` and the full 594 entry/transfer proof have been staged; [run 46324966853](https://github.com/FlareZ123/bb6/actions/runs/46324966853) is pending. The full machine-specific proofs are not yet accepted. Do not register these three leaves until they are.
 
 At a B-return with empty left tape, put P=00111, Q=000111, D=00000111, E=000000111, A=DDPQQP. Concatenation is in zipper right-tape order. Define
 
@@ -33,10 +33,9 @@ The symbolic search treats each exponent block as an opaque label: a primitive s
 
 ## Reproduction and completion
 
-1. Run python discover_variable_sweeps.py (all 3 IDs by default). It reproduces the nine exact symbolic operation streams, with 60 distinct B-empty returns each.
-2. Run python generate_variable_sweep_lean.py in the same directory. This produces Raw44Multi<ID>.lean with concrete primitive and sweep lemmas and three proposed positive-cost Path lemmas. Compile with the original repository dependencies and Agent16VariableSweep.lean. The generator is intentionally untrusted, and its full output has not been accepted.
-3. Agent16VariableSweep.lean defines the variable-labelled words and proves that normalization is sound for *arbitrary* environments. Agent16CounterInvariant.lean proves nonhalting conditional on the three exact transfer lemmas plus one blank entry; both compile locally using original Lean dependencies. The latter uses offset n,k,r, hence initial values (26,2,10,2).
-4. If direct generated modules are too slow, shard declarations by case and by 20–30 operation blocks; compose using join0. The entry traces can also be split at known B-return stages. Convert the three Path lemmas to the offset F/G interfaces using rep append and literal normalization, then apply Agent16CounterInvariant.never.
-5. Register only the final NeverHalts theorem for every compatible completion in the scanner registry. No global count claim.
+* The deterministic `generate_multi_packed.cjs` emitter generates exact candidate proofs for each of 594, 601 and 647, splitting primitive replay into chunks of at most 64 and transfer modules into at most 16 segments. It independently reconstructs symbolic endpoints, checks the three affine clocks, and generates a sharded literal blank-entry proof. Run `node generate_multi_packed.cjs 594` in this directory (analogously for 601/647).
+* `Agent16VariableSweep.lean` proves normalization sound for every environment. The accepted `Agent16MultiPacked.lean` checks labelled primitive and sweep actions without assuming exponent equality. `Agent16MultiSubst.lean` supplies a finite symbolic substitution checker, including removing a zero repetition or relabelling an exponent with a fixed offset. `Agent16CounterInvariant.lean` closes the all-time invariant from the exact three transfer lemmas and blank entry. The latter uses offset n,k,r, hence initial values (26,2,10,2).
+* `multi-packed-594/Raw44Multi594PackedFinal.lean` is the staged root (85 modules, transfer segments 263/256/255, 27 blank-entry shards), commit 65174fe1f901323da77a1da4f20e138e1003c1db. Original-source CI is pending. The JS generator is untrusted; Lean must check every witness and the final theorem.
+* Register only the final NeverHalts theorem for every compatible completion in the scanner registry after acceptance. No global count claim.
 
 This is a genuinely different invariant from the regular-language and single-parameter sweep certificates: a decreasing inner counter is reset from an independently growing outer counter.
