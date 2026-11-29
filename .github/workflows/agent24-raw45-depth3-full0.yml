@@ -50,6 +50,7 @@ on:
           - depth1-lc
           - depth1-ld
           - depth1-r1c
+          - depth2-l1c-batch
       source_ref:
         description: Optional exact proof-source revision
         required: false
@@ -100,6 +101,9 @@ jobs:
             depth1-*)
               RAW45_TARGET="${{ inputs.target }}"
               source im-results/agent24-raw45/prepare_depth1.sh
+              ;;
+            depth2-l1c-batch)
+              source im-results/agent24-raw45/prepare_l1c_batch.sh
               ;;
             depth2-*)
               KEY="${{ inputs.target }}"
