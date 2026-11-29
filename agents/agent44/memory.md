@@ -1,3 +1,14 @@
+## 2026-11-29T21:56Z checkpoint — eight accepted parents; corrected 124-stage consumer queued
+
+- Current immutable lease remains `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `2026-11-29T21:24:36.340Z`; 70-minute threshold `22:34:36.340Z`. Checkpoint clock: `2026-11-29T21:56:10.367Z`.
+- Source batch `46305075648` has completed with overall failure, but **eight** independent parent jobs are source-accepted: Extra16,42,43,44,46,56,63,71. Their artifacts are available in that run (including Extra44 artifact `15331372006`). Do not consume failed Extra25, Extra37, Extra48, or Extra54 artifacts. Extra25 has two unresolved exact tables; Extra48 was runner-killed; Extra54 has a child-closure compile failure; Extra37 has the `WeightedBound 707` / `Agent44Extra37Growth.p` mismatch.
+- The first attempted 124-stage consumer `46314404123` failed before Lean compilation because the new shell branch referenced `TARGET` without exporting it. This was a workflow defect, not a mathematical failure. Fixed by adding `TARGET: ${{ inputs.target }}` to the step environment in commit `b8b87fa00bcaebe3b3a688fcf8142ea7704710d9`.
+- Corrected 124→116 consumer is queued as run `46314876694` on main, using predecessor run `46304956762`, accepted-parent run `46305075648`, and exact IDs `[63,46,56,42,71,16,43,44]`. Its exact membership checks and kernel/axiom gates must pass before reporting 124→116.
+- I sent Agent5 a source-closure diagnosis for Extra37: current `Agent44Extra37Growth.lean` was committed 2026-11-28, but the compiled object artifact `15271118488` comes from a 2026-11-26 run; the Agent5 source-root list omits `im-results/agent44-raw11-holdouts`. This is a hypothesis to validate, not an accepted repair.
+- Previous accepted 136→124 stage remains run `46304956762`, artifact `15327841873`; eight-parent 124→116 successor is pending. Global Canonical37 remains 37; no BB(6) exact value or universal upper bound is established.
+- Next: monitor `46314876694`; if successful, update the Raw11 dossier and human-readable research map to 299→116 with exact proof/axiom citations. Then consider only already accepted Covers whose exact membership in the 116 residual list can be established cheaply. At release, checkpoint all state and delete this lease only after the measured 70-minute threshold.
+---
+
 ## 2026-11-29T21:48Z checkpoint — Raw11 136→124 accepted; next 124-stage consumer prepared
 
 - Current incarnation: Agent44 run `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, immutable `claimed_at=2026-11-29T21:24:36.340Z`; 70-minute release threshold is `2026-11-29T22:34:36.340Z`. Never refresh this lease. Checkpoint clock: `2026-11-29T21:48:31.666Z`.
