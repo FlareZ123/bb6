@@ -1,4 +1,4 @@
-name: Agent 33 parametric branch-29 signed-tree certificate
+name: Agent 33 corrected branch-29 signed-tree certificates
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify all 30 affine residue families
+      - name: Verify the two correctly parameterized affine families
         run: |
           set -euo pipefail
           node --version
@@ -20,15 +20,27 @@ jobs:
           node -e '
             const fs = require("fs");
             const x = JSON.parse(fs.readFileSync("/tmp/parametric-signed-tree.json", "utf8"));
-            if (x.sourceRosterSize !== 31 ||
-                x.parametricClosedResidues !== 30 ||
-                x.openLeaves !== 0 ||
-                x.maxDepth !== 14 ||
-                x.maxParameterPeriod !== 16 ||
-                x.totalFamilies !== 230 ||
-                x.totalTerminalLeaves !== 70 ||
-                x.safeFamiliesChecked !== 183) {
-              throw new Error("parametric certificate summary mismatch: " + JSON.stringify(x));
+            if (x.sourceRosterSize !== 31 || x.certifiedFamilyCount !== 2 ||
+                x.certified.length !== 2 || x.unresolved.length !== 30) {
+              throw new Error("corrected certificate roster mismatch: " + JSON.stringify(x));
             }
-            console.log("PASS: 30 all-parameter affine families close; exceptional residue 2047 remains.");
+            const [a, b] = x.certified;
+            const expected = [
+              ["k=1023+2048*j", 24, 13, 0, 14, "16", 22],
+              ["k=2047+4096*n (j=2*n)", 29, 17, 0, 15, "16", 27]
+            ];
+            for (let i = 0; i < expected.length; i++) {
+              const [label, families, leaves, open, depth, period, safe] = expected[i];
+              const got = x.certified[i];
+              if (got.label !== label || got.families !== families ||
+                  got.terminalLeaves !== leaves || got.openLeaves !== open ||
+                  got.maxDepth !== depth || got.maxParameterPeriod !== period ||
+                  got.safeFamiliesChecked !== safe) {
+                throw new Error("certificate summary mismatch: " + JSON.stringify(got));
+              }
+            }
+            if (x.unresolved.some(z => z.status === "closed-within-fuel32")) {
+              throw new Error("unexpected additional closure; inspect before updating expectations");
+            }
+            console.log("PASS: two exact all-parameter families close; 30 roster subfamilies remain unresolved by this fixed-fuel method.");
           '
