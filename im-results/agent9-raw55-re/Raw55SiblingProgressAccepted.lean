@@ -247,6 +247,8 @@ theorem residual_mass_identity :
 #print axioms rd1_branch_match_count
 #print axioms sibling_removed_count
 #print axioms raw55_parent_hole_count
+#print axioms filter_partition_length
+#print axioms all_sweep_kinds_five_hole
 #print axioms all_cut_residuals_five_hole
 #print axioms sweep_removed_count
 #print axioms all_progress_residuals_five_hole
