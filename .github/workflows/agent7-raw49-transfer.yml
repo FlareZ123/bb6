@@ -1,0 +1,186 @@
+name: Raw49 final parent source gate
+on:
+  workflow_dispatch:
+    inputs:
+      children:
+        description: "Space-separated residual child indices, or all (95 remaining after Progress95)"
+        required: true
+        default: "all"
+        type: string
+      witness_run:
+        description: "Optional previous successful run of this workflow supplying witness objects"
+        required: false
+        default: ""
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          CHILDREN: ${{ inputs.children }}
+        run: |
+          cd im-results/agent7-raw49-transfer
+          python - <<'PY'
+          import json,os
+          from prepare_transfer import ALL
+          spec=os.environ['CHILDREN']
+          ids=ALL if spec=='all' else [int(x) for x in spec.split()]
+          assert ids and len(ids)==len(set(ids)) and set(ids)<=set(ALL)
+          groups=[ids[i:i+5] for i in range(0,len(ids),5)]
+          print(groups)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+            print('matrix='+json.dumps({'include':[{'shard':i,'children':' '.join(map(str,g))} for i,g in enumerate(groups)]}),file=f)
+          PY
+  witnesses:
+    if: inputs.witness_run == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-progress-proof-97
+          run-id: 46052879709
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49base
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-progress-95-delta
+          run-id: 46065382754
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49delta
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Source-check common witness bank
+        run: |
+          set -euo pipefail
+          lean --version
+          base=$(dirname "$(find /tmp/raw49base -name Raw49Progress97.olean -print -quit)")
+          delta=$(dirname "$(find /tmp/raw49delta -name Raw49Progress95.olean -print -quit)")
+          test -s "$base/Raw49Progress97.olean"
+          test -s "$delta/Raw49Progress95.olean"
+          python im-results/agent7-raw49-transfer/build_transfer.py witness "$base" "$delta" /tmp/raw49witness | tee /tmp/witness.log
+          test "$(grep -c 'BB6.Raw49RecoveredSweep.*\.never.*depends on axioms:' /tmp/witness.log)" -eq 269
+          test "$(grep -c 'BB6.Raw49TransferRLE.*\.never.*depends on axioms:' /tmp/witness.log)" -eq 80
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw49-transfer-witnesses
+          path: |
+            /tmp/raw49witness
+            /tmp/witness.log
+  children:
+    needs: [plan,witnesses]
+    if: always() && needs.plan.result == 'success' && (needs.witnesses.result == 'success' || (needs.witnesses.result == 'skipped' && inputs.witness_run != ''))
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-progress-proof-97
+          run-id: 46052879709
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49base
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-progress-95-delta
+          run-id: 46065382754
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49delta
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-transfer-witnesses
+          run-id: ${{ inputs.witness_run || github.run_id }}
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49witness
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact child shard
+        env:
+          CHILDREN: ${{ matrix.children }}
+        run: |
+          set -euo pipefail
+          base=$(dirname "$(find /tmp/raw49base -name Raw49Progress97.olean -print -quit)")
+          delta=$(dirname "$(find /tmp/raw49delta -name Raw49Progress95.olean -print -quit)")
+          witness=$(dirname "$(find /tmp/raw49witness -name Raw49C80Counter.olean -print -quit)")
+          test -s "$witness/Raw49C80Counter.olean"
+          python im-results/agent7-raw49-transfer/build_transfer.py children "$base" "$delta" "$witness" /tmp/raw49generated /tmp/raw49children $CHILDREN | tee /tmp/children.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw49-transfer-child-${{ matrix.shard }}
+          path: |
+            /tmp/raw49children
+            /tmp/children.log
+  join:
+    needs: [children]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-progress-proof-97
+          run-id: 46052879709
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49base
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-progress-95-delta
+          run-id: 46065382754
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49delta
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw49-transfer-witnesses
+          run-id: ${{ inputs.witness_run || github.run_id }}
+          github-token: ${{ github.token }}
+          repository: FlareZ123/bb6
+          path: /tmp/raw49witness
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw49-transfer-child-*
+          path: /tmp/raw49shards
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check aggregate and exact residual count
+        run: |
+          set -euo pipefail
+          base=$(dirname "$(find /tmp/raw49base -name Raw49Progress97.olean -print -quit)")
+          delta=$(dirname "$(find /tmp/raw49delta -name Raw49Progress95.olean -print -quit)")
+          witness=$(dirname "$(find /tmp/raw49witness -name Raw49C80Counter.olean -print -quit)")
+          mapfile -t shards < <(find /tmp/raw49shards -type f -name 'Raw49C*All.olean' -printf '%h\n' | sort -u)
+          test "${#shards[@]}" -gt 0
+          python im-results/agent7-raw49-transfer/build_transfer.py join "$base" "$delta" "$witness" /tmp/raw49join "${shards[@]}" | tee /tmp/join.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw49-transfer-aggregate
+          path: |
+            /tmp/raw49join
+            /tmp/join.log
