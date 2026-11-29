@@ -19,7 +19,7 @@ def name(path):
     return "Raw54RBChoiceBranch"+"_".join(f"{v:02d}" for v in path)
 def main():
     tree,bank,out=map(Path,sys.argv[1:4])
-    path=[int(x) for x in sys.argv[4].split(",")]
+    path=[] if sys.argv[4]=="ROOT" else [int(x) for x in sys.argv[4].split(",")]
     limit=int(sys.argv[5]) if len(sys.argv)>5 else 1500
     greedy=int(sys.argv[6]) if len(sys.argv)>6 else 5
     out.mkdir(parents=True,exist_ok=True)
@@ -32,5 +32,27 @@ def main():
     exec(compile(source,str(D/"Raw54ChoiceBranchGen.py"),"exec"),ns)
     ns.update(load_cut=load_cut,name=name,NS=NS)
     ns["emit"](tree,b,path,out,limit,greedy)
-    (out/(name(path)+"Closed.lean")).unlink()
+    if sys.argv[4] == "ROOT":
+        mod=name(path)
+        closed=mod+"Closed"
+        lean_ns=f"{NS}.{closed}"
+        root_source=(out/(mod+".lean")).read_text()
+        assert "theorem coverWith " in root_source and "def keys :" in root_source
+        lines=[
+            f'import {mod}\\n',
+            'import Raw54RBResidualClosed\\n',
+            'import Raw54CodeCovered\\n',
+            'set_option maxRecDepth 100000\\n',
+            'set_option maxHeartbeats 0\\n',
+            'set_option autoImplicit false\\n',
+            f'namespace {lean_ns}\\n',
+            'open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8Raw54.OneRDGraft\\n',
+            f'theorem subset : BB6.Agent8Raw54.CodeCovered.includedInCodes BB6.Agent8Raw54.RBChoiceBranches.{mod}.keys BB6.Agent8Raw54.RBResidualClosed.censusCodes = true := by decide +kernel\\n',
+            f'theorem cover : Cover (WeightedBound 100000) BB6.Agent8Raw54.RBChoiceBranches.{mod}.p :=\\n  BB6.Agent8Raw54.RBChoiceBranches.{mod}.coverWith (B := 100000) (by decide) (BB6.Agent8Raw54.CodeCovered.checkedSubset subset BB6.Agent8Raw54.RBResidualClosed.coveredCodes)\\n',
+            '#print axioms cover\\n',
+            f'end {lean_ns}\\n'
+        ]
+        (out/(closed+".lean")).write_text("".join(lines))
+    else:
+        (out/(name(path)+"Closed.lean")).unlink()
 if __name__=="__main__":main()
