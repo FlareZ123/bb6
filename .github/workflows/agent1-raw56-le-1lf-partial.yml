@@ -13,6 +13,7 @@ on:
           - '1LB'
           - '1RC'
           - '1RC-23125'
+          - '1RC-four'
 
 permissions:
   contents: read
@@ -324,3 +325,79 @@ jobs:
           path: /tmp/raw56-23125-closure/**
           if-no-files-found: error
           retention-days: 30
+
+  source_1rc_four:
+    if: ${{ github.event.inputs.target == '1RC-four' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1RC-partial-source-accepted
+          path: /tmp/le1rc-four/partial
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46248491243'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1rc-23125-source-accepted
+          path: /tmp/le1rc-four/late
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46249094631'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le23011-source-accepted
+          path: /tmp/le1rc-four/23011
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46093709293'
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-root-frontier-source-accepted
+          path: /tmp/le1rc-four/base
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '45912699461'
+      - name: Consume accepted exact covers and check four remaining residuals
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/le1rc-four/union
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          root=Path('/tmp/le1rc-four')
+          dst=root/'union'
+          for name in ('partial','late','23011','base'):
+              files=list((root/name).rglob('*.olean'))
+              assert files,name
+              for p in files:
+                  q=dst/p.name
+                  if not q.exists(): shutil.copy2(p,q)
+          for name in ('Raw56LE1RCPartialFrontier','Raw56LE23011Cover','Raw56LE23125Bound'):
+              assert (dst/(name+'.olean')).is_file(),name
+          PY
+          cp im-results/agent1-raw56/le/Raw56LE1RCFour.lean /tmp/le1rc-four/union/
+          export LEAN_PATH=/tmp/le1rc-four/union
+          cd /tmp/le1rc-four/union
+          lean -o Raw56LE1RCFour.olean Raw56LE1RCFour.lean 2>&1 | tee four.log
+          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" four.log --require BB6.Agent11Raw56.LE1RCFour.count4 --require BB6.Agent11Raw56.LE1RCFour.sound4
+          ! grep -Eq 'sorryAx|native_decide|(^| )error:' four.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw56-le1rc-four-source-accepted
+          path: |
+            /tmp/le1rc-four/union/Raw56LE1RCFour.lean
+            /tmp/le1rc-four/union/Raw56LE1RCFour.olean
+            /tmp/le1rc-four/union/four.log
+          retention-days: 30
+          if-no-files-found: error
