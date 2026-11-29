@@ -67,7 +67,9 @@ merged["modules"] = [entries[name] for name in sorted(entries)]
 merged["module_count"] = len(entries)
 merged["source_revisions"] = sorted(revisions)
 (out / "manifest.json").write_text(json.dumps(merged, indent=2) + "\n")
+(out / "merge-conflicts.json").write_text(json.dumps(conflicts, indent=2) + "\n")
 print("Merged", len(entries), "authenticated module objects from", len(inputs), "proof closures")
+print("Recorded", len(conflicts), "cross-run identity conflicts for dependency-closure revalidation")
 
 # The artifact sources are retained only for generated modules absent from the
 # checkout. Prefer current checkout sources for every matching module basename.
