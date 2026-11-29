@@ -64,7 +64,12 @@ def main():
     start_left = bools(start_data["left"])
     start_right = bools(start_data["right"])
     start_sentinel = bl(start_data["sentinel"])
-    start_left_target = f"({start_left} ++ ({start_sentinel} :: Phase{phase}.finalBits))"
+    # Match the pre-event's exact normal form when the left prefix is empty.
+    start_left_target = (
+        f"({start_left} ++ ({start_sentinel} :: Phase{phase}.finalBits))"
+        if start_data["left"]
+        else f"({start_sentinel} :: Phase{phase}.finalBits)"
+    )
     start_left_pad = f"(bridge{phase}Summary.a.h - ({len(start_data['left']) + 1} + Phase{phase}.finalBits.length))"
     start_right_pad = f"(4096 - bridge{phase}Summary.a.h - {len(start_data['right'])})"
     end_left_target = f"(bridge{phase}NextPrefix.l ++ BB6.Agent50F344Finite.{next_phase}.initialBits)"
