@@ -1,4 +1,4 @@
-name: Agent1 Raw56 E1=0LE seven-sibling plus leaf17557 assembly
+name: Agent 11 Raw56 E1=0LE eight-to-six source closure
 
 on:
   workflow_dispatch:
@@ -97,7 +97,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: '46123920848'
-      - name: Merge accepted closures and check seven-sibling plus exact-leaf theorem
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw56-le1LB-complete-source-accepted
+          path: /tmp/le-seven/oneLB
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: '46231196230'
+      - name: Merge accepted closures and check the exact eight-to-six child frontier
         run: |
           set -euo pipefail
           mkdir -p /tmp/le-seven/union
@@ -105,7 +112,7 @@ jobs:
           from pathlib import Path
           import shutil
           root=Path('/tmp/le-seven'); dst=root/'union'; counts={}
-          for name in ('base','rb','rc','two','lb','la','ra','five','lfbase','lf','oneLF'):
+          for name in ('base','rb','rc','two','lb','la','ra','five','lfbase','lf','oneLF','oneLB'):
               files=list((root/name).rglob('*.olean'))
               assert files,(name,root/name)
               counts[name]=len(files)
@@ -114,7 +121,7 @@ jobs:
                   if not q.exists(): shutil.copy2(p,q)
           needed=['Raw56RootConsumer','Raw56E1LECut',
                   'Raw56LE0RBAll','Raw56LE0RCAll','Raw56LE0LBAll','Raw56LE1LAAll','Raw56LE1RAAll',
-                  'Raw56LE0LFPartialAll','Raw56LE1LFPartialAll']
+                  'Raw56LE0LFPartialAll','Raw56LE1LFPartialAll','Raw56LE1LBFull','Raw56LE1LBAll']
           assert all((dst/(n+'.olean')).exists() for n in needed),[n for n in needed if not (dst/(n+'.olean')).exists()]
           print('accepted union',counts,'total',len(list(dst.glob('*.olean'))))
           PY
@@ -124,7 +131,12 @@ jobs:
             test -n "$src"
             cp "$src" /tmp/le-seven/union/
           done
-          cp im-results/agent1-raw56/le/Raw56E1LE{FourCut,FiveCut,FiveClosed,SixCut,SixClosed,SevenPlus17557}.lean /tmp/le-seven/union/
+          cp im-results/agent1-raw56/le/Raw56LE17557{Base,RhoArithmetic,DefectStack,FrameSchedule,EpisodeWord,ActionGrammar,FrameMachine,RightLevel,AbstractEpoch,LocalSweeps,RankedTriads,Synchronization,Source}.lean /tmp/le-seven/union/
+          cp im-results/agent1-raw56/le/Raw56LE1LFFull.lean /tmp/le-seven/union/
+          cp im-results/agent1-raw56/le/Raw56E1LE{FourCut,FiveCut,FiveClosed,SixCut,SixClosed,SevenFull,SixFull}.lean /tmp/le-seven/union/
+          src="$(find /tmp/le-seven/oneLB -name Raw56LE1LBFull.lean -print -quit)"
+          test -n "$src"
+          cp "$src" /tmp/le-seven/union/
           export LEAN_PATH=/tmp/le-seven/union
           cd /tmp/le-seven/union
           lean -o FastBiDFA.olean FastBiDFA.lean 2>&1 | tee checker.log
@@ -135,16 +147,36 @@ jobs:
           lean -o Raw56E1LEFiveClosed.olean Raw56E1LEFiveClosed.lean 2>&1 | tee five-closed.log
           lean -o Raw56E1LESixCut.olean Raw56E1LESixCut.lean 2>&1 | tee six-cut.log
           lean -o Raw56E1LESixClosed.olean Raw56E1LESixClosed.lean 2>&1 | tee six-closed.log
-          lean -o Raw56E1LESevenPlus17557.olean Raw56E1LESevenPlus17557.lean 2>&1 | tee seven-plus.log
-          cat checker.log lf-leaf.log lf-full.log four-cut.log five-cut.log five-closed.log six-cut.log six-closed.log seven-plus.log > all.log
+          for n in Raw56LE17557Base Raw56LE17557RhoArithmetic Raw56LE17557DefectStack Raw56LE17557FrameSchedule Raw56LE17557EpisodeWord Raw56LE17557ActionGrammar Raw56LE17557FrameMachine Raw56LE17557RightLevel Raw56LE17557AbstractEpoch Raw56LE17557LocalSweeps Raw56LE17557RankedTriads Raw56LE17557Synchronization Raw56LE17557Source; do
+            lean -o "$n.olean" "$n.lean" 2>&1 | tee "$n.log"
+          done
+          lean -o Raw56LE1LFFull.olean Raw56LE1LFFull.lean 2>&1 | tee oneLF-full.log
+          lean -o Raw56E1LEFourCut.olean Raw56E1LEFourCut.lean 2>&1 | tee four-cut.log
+          lean -o Raw56E1LEFiveCut.olean Raw56E1LEFiveCut.lean 2>&1 | tee five-cut.log
+          lean -o Raw56E1LEFiveClosed.olean Raw56E1LEFiveClosed.lean 2>&1 | tee five-closed.log
+          lean -o Raw56E1LESixCut.olean Raw56E1LESixCut.lean 2>&1 | tee six-cut.log
+          lean -o Raw56E1LESixClosed.olean Raw56E1LESixClosed.lean 2>&1 | tee six-closed.log
+          lean -o Raw56E1LESevenFull.olean Raw56E1LESevenFull.lean 2>&1 | tee seven-full.log
+          lean -o Raw56E1LESixFull.olean Raw56E1LESixFull.lean 2>&1 | tee six-full.log
+          cat checker.log lf-leaf.log lf-full.log Raw56LE17557*.log oneLF-full.log four-cut.log five-cut.log five-closed.log six-cut.log six-closed.log seven-full.log six-full.log > all.log
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' all.log
-          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" all.log --require BB6.Agent1Raw56E1LE.sound7_plus_17557
+          python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" all.log \
+            --require BB6.Agent11Raw56.LE17557Source.never \
+            --require BB6.Agent11Raw56.LE1LFFull.cover \
+            --require BB6.Agent11Raw56.E1LE.sound7_closed \
+            --require BB6.Agent11Raw56.LE1LB.all_quotient \
+            --require BB6.Agent11Raw56.LE1LB.cover \
+            --require BB6.Agent11Raw56.E1LE.count6 \
+            --require BB6.Agent11Raw56.E1LE.eq1LB \
+            --require BB6.Agent11Raw56.E1LE.sound6_closed
           mkdir -p /tmp/le-seven/output
-          cp Raw56E1LESevenPlus17557.{lean,olean} all.log /tmp/le-seven/output/
+          cp /tmp/le-seven/union/*.olean /tmp/le-seven/output/
+          cp Raw56E1LESevenFull.{lean,olean} Raw56E1LESixFull.{lean,olean} all.log /tmp/le-seven/output/
+          cp -a /tmp/le-seven/oneLB /tmp/le-seven/output/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: raw56-le-seven-plus-17557-source-accepted
+          name: raw56-e1le-six-closed-source-accepted
           path: /tmp/le-seven/output/**
           if-no-files-found: error
           retention-days: 30
