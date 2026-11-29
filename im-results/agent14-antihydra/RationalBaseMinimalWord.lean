@@ -215,6 +215,23 @@ theorem haltPredicate_iff (n : Nat) :
   · intro h
     exact ⟨h.2.1, h.2.2⟩
 
+/-- The four possible halt indices below 13 are excluded exactly. -/
+theorem no_halt_before_13 (n : Nat) (hn : n < 13) : ¬ haltPredicate n := by
+  intro h
+  have hh := (haltPredicate_iff n).mp h
+  have hc : n = 0 ∨ n = 3 ∨ n = 6 ∨ n = 9 ∨ n = 12 := by omega
+  rcases hc with h0 | h3 | h6 | h9 | h12
+  · subst n
+    simp [ones, w, d, a] at hh
+  · subst n
+    simp [ones, w, d, a] at hh
+  · subst n
+    simp [ones, w, d, a] at hh
+  · subst n
+    simp [ones, w, d, a] at hh
+  · subst n
+    simp [ones, w, d, a] at hh
+
 #print axioms d_step
 #print axioms d_ge7
 #print axioms append_integral_iff
@@ -224,5 +241,6 @@ theorem haltPredicate_iff (n : Nat) :
 #print axioms balance_eq_neg_one_iff
 #print axioms haltPredicate_iff_Aiter
 #print axioms haltPredicate_iff
+#print axioms no_halt_before_13
 
 end BB6.Agent14AntihydraMinimalWord
