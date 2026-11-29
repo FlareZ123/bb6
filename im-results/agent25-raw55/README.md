@@ -36,15 +36,35 @@ The only three of the 274 partial tables that do not encounter another undefined
 | 1LB | 101 | 1^(2k+1) | 4k+10 |
 | 1RC | 1 0^(k+1) 1 | 1^(k+1) | 2k+7 |
 
-The equations `first`, `finish` and `growth` in [Raw55Sweep.lean](Raw55Sweep.lean) are locally kernel-checked with Lean 4.36.0-rc2 using the exact copied Z0/move0/step0/run0/join0 definitions from SweepPumping (standard axioms only). The original-source `never` adapter and [Raw55Progress.lean](Raw55Progress.lean) consumer are submitted for acceptance, with a proposed exact 271 residual complement. Until that original-source closure passes, the accepted complement remains 274. The three cylinders fix seven transitions each, are disjoint, and each has five undefined rows; together they contain 29,296,875 literal completions under the one-halt-choice convention.
+The equations `first`, `finish` and `growth` in [Raw55Sweep.lean](Raw55Sweep.lean) are locally kernel-checked with Lean 4.36.0-rc2 using the exact copied Z0/move0/step0/run0/join0 definitions from SweepPumping (standard axioms only). The original-source `never` adapter and [Raw55Progress.lean](Raw55Progress.lean) consumer are now included in the combined Canonical37 source gate (run 46275123786, queued 2026-11-29 14:51Z). Until that gate passes, the accepted complement remains 274. The three cylinders fix seven transitions each, are disjoint, and each has five undefined rows; together they contain 29,296,875 literal completions under the one-halt-choice convention.
 
-## Roster consumers
+## Current global integration: Canonical37 (source gate pending)
 
-**Legacy auxiliary:** `Raw55Agent31LegacyGraft.lean` passed pinned Lean CI run 45876672004. It proves exact membership in the older 124-entry Agent31 root roster and replaces that one entry by the 274 residuals, yielding 123 unchanged entries plus 274 children (397 total). This is a valid historical source-checked refinement, but it is not the current global frontier.
+The active global frontier is **Canonical37**, not the older Canonical64 route. The Raw47-after-Raw112 source-acceptance run is 46246553619. Raw55's exact parent has been proved to occur exactly once in the accepted Canonical40 roster by [Raw55Canonical40Membership.lean](Raw55Canonical40Membership.lean), in run 46272904381; the theorem's axiom profile is only `propext`, `Classical.choice`, and `Quot.sound`.
 
-**Current global consumer:** the relevant frontier is `BB6.Agent3Canonical64Raw120.roster64` with `sound64_integrated`. `Raw55Canonical64Graft.lean` tests exact membership in that 64-entry roster and uses the quotient-to-quotient `graftRoster` composition pattern. If the membership count is exactly one, it replaces one entry by the 274 Raw55 residuals, yielding 63 unchanged entries plus 274 leaves (337 total). The local 7014 bound is lifted to the common 6,766,859 floor. This is a strict refinement, not a net reduction in residual count.
+The direct Canonical37 membership check is `BB6.Agent25Raw55Canonical37Graft.raw55_parent_count37`. Canonical37 is obtained from Canonical40 by removing the distinct Raw39, Raw112, and Raw47 parents, so Raw55 is expected to remain; the direct `by decide` theorem checks this rather than relying on the manifest inference.
 
-The first Canonical64 attempt failed before Lean elaboration because `Raw66Data` was absent from the indexed source roots. The existing Agent10 source generator `python im-results/agent10-tnf-multipump/generate.py 66 70 80` has been added to the Raw55 target. Retry run 45877676615 completed unsuccessfully. The exact Canonical64 membership result is not yet established; if the gate is not one, no global-frontier refinement is claimed.
+### Four-branch source refinement
+
+[Raw55SourceProgress.lean](Raw55SourceProgress.lean) combines the three sweep cylinders with four exact sibling Covers:
+
+| Branch | Residual tables |
+|---|---:|
+| E1=0RA | 12 |
+| E1=0RB | 12 |
+| E1=0RE | 6 |
+| E1=1LC | 6 |
+| **Total removed from the 271-table post-sweep complement** | **36** |
+
+The intended result is 235 explicit five-hole residuals. The source theorem `BB6.Agent25Raw55SourceProgress.refined` gives the Raw55 parent either the common 6,766,859 weighted bound or one of these 235 quotient-compatible residuals. It also audits the sweep consumer, all four branch bounds, exact branch match counts, and the completion-mass identity.
+
+[Raw55Canonical37Graft.lean](Raw55Canonical37Graft.lean) composes that local refinement with the source-accepted Canonical37 frontier. If the source gate succeeds, it establishes a conditional global frontier of 36 unchanged Canonical37 representatives plus 235 Raw55 residuals (271 total). This is a refinement, **not** a net decrease in obligation count and **not** an exact BB(6) upper bound. The Raw55 parent's literal completion mass falls from (25^7=6,103,515,625) to (235\cdot25^5=2,294,921,875), a 62.4% reduction.
+
+The combined source gate is workflow run **46275123786** (`agent10-raw112-after-raw39.yml`), dispatched with `raw47_full=true`, `raw47_transport=sweep-extension`, and `raw55_graft=true). It regenerates and compiles RA, RB, RE, LC and the Raw55 sweep consumer in the same dependency closure, then audits the Canonical37 graft. No 235-residual or Canonical37-graft claim should be treated as source-accepted until this run succeeds.
+
+The standalone RB run **46272341244** was interrupted by a runner shutdown (exit 143) after six of eight BiDFA certificates compiled; it emitted no Lean error and did not reach the final theorem audit. The combined long-running workflow rechecks RB from source, so the interrupted run is not counted as acceptance.
+
+**Historical auxiliary:** `Raw55Agent31LegacyGraft.lean` passed pinned Lean CI run 45876672004, refining an older 124-entry roster. The former Canonical64 graft is also a historical route and is not the current global frontier.
 
 ## Reproduction
 
