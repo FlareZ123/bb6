@@ -20,7 +20,7 @@ def cutsWithF412 : List PartialMachine :=
   BB6.Agent49Raw10RefinedCut.cuts ++ fShort111Tables
 
 def refinedWithF412 : List RBox :=
-  BB6.Agent49BoxBridge.remainder firstOneB0_1LC cutsWithF412
+  BB6.Agent49BoxBridge.remainder BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC cutsWithF412
 
 /-- The residual rectangles after the existing accepted boxes and all F412
     short tables have been consumed. -/
@@ -30,9 +30,9 @@ def openBoxesWithF412 : List RBox :=
 
 theorem refinedWithF412_exact (m : Machine) :
     (∃ r ∈ refinedWithF412, Fits r m) ↔
-      compatible firstOneB0_1LC m ∧
+      compatible BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC m ∧
         ∀ q ∈ cutsWithF412, ¬ compatible q m := by
-  exact BB6.Agent49BoxBridge.remainder_exact firstOneB0_1LC cutsWithF412 m
+  exact BB6.Agent49BoxBridge.remainder_exact BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC cutsWithF412 m
 
 private theorem liftBound {b B : Nat} (h : b ≤ B) (m : Machine)
     (hm : WeightedBound b m) : WeightedBound B m := by
@@ -57,8 +57,8 @@ theorem acceptedWith6_bounds (B : Nat) (hB : 10008 ≤ B) :
 def parentCoverWithF412 (B : Nat) (hB : 10008 ≤ B)
     (hOpen : ∀ r ∈ openBoxesWithF412, ∀ m : Machine,
       Fits r m → WeightedBound B m) :
-    Cover (WeightedBound B) firstOneB0_1LC := by
-  apply BB6.Agent49BoxBridge.coverFromRemainder B firstOneB0_1LC cutsWithF412
+    Cover (WeightedBound B) BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC := by
+  apply BB6.Agent49BoxBridge.coverFromRemainder B BB6.Agent13CrossRouteHeldLeaf109.firstOneB0_1LC cutsWithF412
   · intro q hq m hm
     change q ∈ BB6.Agent49Raw10RefinedCut.cuts ++ fShort111Tables at hq
     rcases List.mem_append.mp hq with hbase | hF412
