@@ -141,6 +141,8 @@ Two source-interface corrections are important for the eventual composition:
 1. frontB n contains n+1 sixes. Thus phase 1 with controller parameter n=2 starts at frontB 1, not frontB 2. Mode-A phase n starts at sixes (n-1). Bridge endpoints now use this exact indexing.
 2. The pump's protected 153-bit window leaves the tape farther left arbitrary. The actual blank-start entry has a potentially nonempty left tail L, so f344_never_of_entry has been generalized to accept EqExec blank (pumpFamily 1 pumpWindow pumpWord L 0). The finite entry endpoint extracts this tail from the actual output configuration rather than assuming it is blank.
 
+The workflow now has an anchor_source fallback with a 180-minute timeout. It can recompile the preserved anchor source artifact without repeating the 251,499,091-step replay and upload a precompiled Lean closure. The phase0, entry1, entry2, entry3, and entry_pump stages pass forward the precompiled manifest and .olean directory, so downstream source closures can reuse prior modules instead of rebuilding the anchor bank at every stage. If the original anchor run times out but its always-upload artifact is preserved, run anchor_source with that run ID, then run entry0 with anchor_source_run_id set to the anchor_source run ID.
+
 The workflow now has staged entry0, entry1, entry2, entry3, and entry_pump targets, with explicit run-ID inputs to restore artifacts from earlier invocations. The intended chain is:
 
 blank anchor → phase 0 → bridge 0 → phase 1 → bridge 1 → phase 2 → bridge 2 → phase 3 → pump entry → arbitrary-tail pump.
