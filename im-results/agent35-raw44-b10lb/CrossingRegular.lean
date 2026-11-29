@@ -11,6 +11,8 @@ This asymmetry is essential to soundness.
 namespace BB6Coverage.Agent35.CrossingRegular
 open BB6Coverage Agent35.CrossingHistory Agent35.ScanInvariant
 
+abbrev Word := List Bool
+
 structure Edge where
   src : Nat
   x : Bool
@@ -19,16 +21,16 @@ structure Edge where
   deriving DecidableEq, Repr
 
 /-- A path consumes one input bit and emits one output bit per edge. -/
-inductive Path (es : List Edge) : Nat → Bits → Bits → Nat → Prop
+inductive Path (es : List Edge) : Nat → List Bool → List Bool → Nat → Prop
   | nil (s : Nat) : Path es s [] [] s
-  | cons (e : Edge) {u v : Bits} {t : Nat}
+  | cons (e : Edge) {u v : List Bool} {t : Nat}
       (he : e ∈ es) (hp : Path es e.dst u v t) :
       Path es e.src (e.x::u) (e.y::v) t
 
 theorem path_chain {p : PartialMachine} {es : List Edge}
     (hist : Nat → History)
     (localValid : ∀ e ∈ es, Cell p (hist e.src) e.x (hist e.dst) e.y)
-    {s t : Nat} {u v : Bits} (hp : Path es s u v t) :
+    {s t : Nat} {u v : List Bool} (hp : Path es s u v t) :
     hist t = [] → Chain p (hist s) u v := by
   induction hp with
   | nil s =>
@@ -64,7 +66,7 @@ theorem domain_suffix (d : DFA) (es : List Edge) (finals : List Nat)
     (h0 : d.step 0 false = 0) (h1 : d.step 0 true = 0)
     (hd : d.ok 0 = false)
     (hclosed : rows.all (domainOK d es finals rows) = true)
-    (r : DomainRow) (hr : r ∈ rows) (w : Bits)
+    (r : DomainRow) (hr : r ∈ rows) (w : List Bool)
     (ha : d.ok (d.run r.q w) = true) :
     ∃ s ∈ r.states, ∃ n out,
       Path es s (w++List.replicate n false) out terminal := by
@@ -114,7 +116,7 @@ theorem domain_sound (d : DFA) (es : List Edge) (finals : List Nat)
     (hd : d.ok 0 = false)
     (hclosed : rows.all (domainOK d es finals rows) = true)
     (hroot : (⟨initial,[start]⟩ : DomainRow) ∈ rows)
-    (w : Bits) (ha : d.ok (d.run initial w) = true) :
+    (w : List Bool) (ha : d.ok (d.run initial w) = true) :
     ∃ n out, Path es start (w++List.replicate n false) out terminal := by
   obtain ⟨s,hs,n,out,hp⟩ := domain_suffix d es finals rows terminal
     zeroFinal h0 h1 hd hclosed ⟨initial,[start]⟩ hroot w ha
@@ -145,7 +147,7 @@ theorem image_suffix (d nxt : DFA) (es : List Edge) (terminal : Nat)
     (h0 : d.step 0 false = 0) (h1 : d.step 0 true = 0)
     (hd : d.ok 0 = false)
     (hclosed : rows.all (imageOK d nxt es terminal rows) = true)
-    {s : Nat} {u v : Bits} (hp : Path es s u v terminal)
+    {s : Nat} {u v : List Bool} (hp : Path es s u v terminal)
     (r : ImageRow) (hr : r ∈ rows) (hh : r.h = s)
     (ha : d.ok (d.run r.i u) = true) :
     nxt.ok (nxt.run r.o v) = true := by
@@ -172,6 +174,22 @@ theorem image_suffix (d nxt : DFA) (es : List Edge) (terminal : Nat)
       have hn : (⟨i,nxt.step r.o e.y,e.dst⟩ : ImageRow) ∈ rows := by
         simpa [hsrc,hi,i] using heok
       exact ih hp ⟨i,nxt.step r.o e.y,e.dst⟩ hn rfl ha
+
+/-- States outside the acceptance array reject by definition, so checking
+only its finite index range suffices for right-zero padding closure. -/
+theorem pad_of_finite (d : DFA)
+    (h : (List.range d.accept.size).all
+      (fun s => if d.ok s then d.ok (d.step s false) else true) = true) :
+    ∀ s, d.ok s = true → d.ok (d.step s false) = true := by
+  intro s hs
+  have hlt : s < d.accept.size := by
+    by_contra hn
+    unfold DFA.ok Array.getD at hs
+    split at hs
+    · contradiction
+    · contradiction
+  have hh := List.all_eq_true.mp h s (List.mem_range.mpr hlt)
+  simpa [hs] using hh
 
 theorem accept_zeros (d : DFA)
     (hpad : ∀ s, d.ok s = true → d.ok (d.step s false) = true)
@@ -201,7 +219,7 @@ theorem phase_step (p : PartialMachine) (d nxt : DFA)
     (hdomroot : (⟨initial,[start]⟩ : DomainRow) ∈ domains)
     (himg : images.all (imageOK d nxt es terminal images) = true)
     (himgroot : (⟨initial,nxt.step nextInitial false,start⟩ : ImageRow) ∈ images)
-    (w : Bits) (ha : d.ok (d.run initial w) = true) :
+    (w : List Bool) (ha : d.ok (d.run initial w) = true) :
     ∃ n v, Chain p [(1,1)] (w++List.replicate n false) v ∧
       nxt.ok (nxt.run nextInitial (false::v)) = true := by
   obtain ⟨n,v,hp⟩ := domain_sound d es finals domains start terminal initial
