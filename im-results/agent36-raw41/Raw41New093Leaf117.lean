@@ -27,13 +27,13 @@ def B (l : List Bool) : Z0 := ⟨1,P++l,[]⟩
 /-- The 294-step return is uniform over every untouched suffix. -/
 theorem push (L : List Bool) : run0 table 294 (B L) = some (B (O++L)) := by rfl
 
-def family (n : Nat) : Z0 := B (rep O n ++ [true,true,true,true,true,true,true,true])
+def family (n : Nat) : Z0 := B (rep O n ++ [true])
 
 theorem growth (n : Nat) : run0 table 294 (family n) = some (family (n+1)) := by
-  simpa only [family,rep,List.append_assoc] using push (rep O n ++ [true,true,true,true,true,true,true,true])
+  simpa only [family,rep,List.append_assoc] using push (rep O n ++ [true])
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by
-  apply never_of_growth table family 315 (fun _ => 294) _ _ growth m hm
+  apply never_of_growth table family 21 (fun _ => 294) _ _ growth m hm
   · rfl
   · intro n; omega
 #print axioms push
