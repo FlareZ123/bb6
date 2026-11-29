@@ -90,7 +90,7 @@ theorem dScan (v : V) (j r : Nat) :
     (dPair v) r ([false]++ones (j+1)) ([false]++ones (j+1))
   have hs' : run0 (p v) (2*r) (DReady j r) =
       some ⟨3,[true]++tt r++[false]++ones (j+1),[false]++ones (j+1)⟩ := by
-    simpa only [DReady,tt,List.nil_append,List.append_assoc] using hs
+    simpa only [DReady,tt,List.nil_append,List.append_assoc,List.cons_append,List.nil_append] using hs
   have he : run0 (p v) 1
       ⟨3,[true]++tt r++[false]++ones (j+1),[false]++ones (j+1)⟩ =
         some (DStop j r) := by cases v <;> rfl
@@ -116,7 +116,7 @@ theorem eScan (v : V) (j r : Nat) :
 
 theorem eExit (v : V) (j r : Nat) :
     run0 (p v) 1 (EDone j r) = some (F (j+1) r) := by
-  cases v <;> cases r <;> rfl
+  cases v <;> cases r <;> simp [F, EDone, tt, ones, rep, List.append_assoc] <;> rfl
 
 theorem innerStep (v : V) (j r : Nat) :
     run0 (p v) (4*r+5+delta v) (F j (r+1)) = some (F (j+1) r) := by
@@ -198,7 +198,7 @@ def endCost (v : V) (j : Nat) : Nat :=
 
 theorem startPhase (v : V) (n : Nat) :
     run0 (p v) (startCost v) (G v n) = some (F 0 (n+1)) := by
-  cases v <;> rfl
+  cases v <;> simp [G, F, startCost, isPair, tt, ones, rep, List.append_assoc] <;> rfl
 
 theorem lastEnter (v : V) (j : Nat) :
     run0 (p v) 2 (finalD j) = some ⟨4,tt (j+1),[false,true]⟩ := by
@@ -214,14 +214,14 @@ theorem finishE (v : V) (j : Nat) :
         some ⟨4,[],tt (j+1)++[false,true]⟩ := by
       simpa only [tt,List.nil_append,List.append_nil] using hs
     have he : run0 (p v) 1 ⟨4,[],tt (j+1)++[false,true]⟩ = some (G v j) := by
-      cases v <;> simp [isPair] at hv <;> rfl
+      cases v <;> simp [isPair] at hv <;> simp [G, F, isPair, tt, ones, rep, List.append_assoc] <;> rfl
     simpa only [endCost,hv,Bool.false_eq_true,if_false] using join0 hs' he
   | true =>
     have hs := sweepL (p v) 4 [] [] [true,true] [true,true] 2
       (ePair v) j [true,true] [false,true]
     have hs' : run0 (p v) (2*j) ⟨4,tt (j+1),[false,true]⟩ =
         some ⟨4,[true,true],tt j++[false,true]⟩ := by
-      simpa only [tt,List.nil_append,rep_snoc] using hs
+      simpa only [tt,List.nil_append,rep_snoc,rep] using hs
     have he : run0 (p v) 1 ⟨4,[true,true],tt j++[false,true]⟩ = some (G v j) := by
       cases v <;> simp [isPair] at hv <;> rfl
     simpa [endCost,hv] using join0 hs' he
