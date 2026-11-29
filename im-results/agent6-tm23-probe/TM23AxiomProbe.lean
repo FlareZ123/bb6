@@ -8,7 +8,6 @@ open BB6Coverage
 #print axioms BusyBeaver.M_1RB0LA_1RC0RB_1LD1RB_0LA0LE_HHH1LF_1LA1LC.is_not_halt
 #print axioms BusyBeaver.IsNotHalt.of_reachesPlus_invariant
 #print axioms ConjectureMachines.isNotHalt_toBB_iff_not_halts
-#print axioms BB6.ConjectureBridge.reachable_live_implies_never
 #print axioms BB6.ConjectureBridge.not_halts_to_agent8
 
 namespace BB6.Agent6TM23AxiomProbe
