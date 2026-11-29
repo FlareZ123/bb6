@@ -222,6 +222,112 @@ theorem both_safe :
     (∀ m, compatible sourceX m → WeightedBound 7014 m) ∧
     (∀ m, compatible sourceY m → WeightedBound 7014 m) := ⟨safeX,safeY⟩
 
+/-- Canonical E representative of the eight-slot growing-block cylinder.
+    F relabeling is handled by the canonical TNF split, not a new assumption. -/
+def sourceG : PartialMachine := fun s =>
+  match s.1.val,s.2 with
+  | 0,false => some (some ⟨true,true,1⟩)
+  | 1,false => some (some ⟨true,true,2⟩)
+  | 1,true => some (some ⟨true,true,4⟩)
+  | 2,false => some (some ⟨false,true,3⟩)
+  | 2,true => some (some ⟨false,true,0⟩)
+  | 3,false => some (some ⟨true,false,3⟩)
+  | 3,true => some (some ⟨false,false,2⟩)
+  | 4,true => some (some ⟨false,true,1⟩)
+  | _,_ => none
+
+def familyG (n : Nat) : Z0 :=
+  ⟨0,[false,false]++rep [false] n,rep V (n+1)⟩
+
+theorem gBegin (L R : List Bool) :
+    run0 sourceG 1 ⟨0,[false]++L,[true]++R⟩ =
+      some ⟨1,[true,true]++L,R⟩ := rfl
+
+theorem gRight (L R : List Bool) :
+    run0 sourceG 2 ⟨1,[true]++L,V++R⟩ =
+      some ⟨1,[true]++U++L,R⟩ := rfl
+
+theorem gRightCap (L : List Bool) :
+    run0 sourceG 3 ⟨1,[true]++L,[true]⟩ =
+      some ⟨2,[false,true,false,true]++L,[]⟩ := rfl
+
+theorem gBackStart (L : List Bool) :
+    run0 sourceG 4 ⟨2,[false]++W++L,[]⟩ =
+      some ⟨2,[false]++L,[false]++V⟩ := rfl
+
+theorem gBack (L R : List Bool) :
+    run0 sourceG 4 ⟨2,[false]++W++L,[false]++R⟩ =
+      some ⟨2,[false]++L,[false]++V++R⟩ := rfl
+
+theorem gBackEnd (L R : List Bool) :
+    run0 sourceG 5 ⟨2,[false,true,true]++L,[false]++R⟩ =
+      some ⟨0,[false,false]++L,V++R⟩ := rfl
+
+theorem gGrowth (n : Nat) :
+    run0 sourceG (6*n+13) (familyG n) = some (familyG (n+1)) := by
+  let L := [false]++rep [false] n
+  have h1 : run0 sourceG 1 (familyG n) =
+      some ⟨1,[true,true]++L,rep V n++[true]⟩ := by
+    rw [← yRotateV n]
+    simpa only [familyG,L,rep,V,List.append_assoc] using
+      gBegin ([false]++rep [false] n) ([true]++rep V n)
+  have h2 : run0 sourceG (2*n)
+      ⟨1,[true,true]++L,rep V n++[true]⟩ =
+      some ⟨1,[true]++rep U n++[true]++L,[true]⟩ := by
+    have H := sweepR sourceG 1 [true] [] V U 2 gRight n ([true]++L) [true]
+    simpa only [List.nil_append,List.append_assoc] using H
+  have h3 : run0 sourceG 3
+      ⟨1,[true]++rep U n++[true]++L,[true]⟩ =
+      some ⟨2,[false]++W++rep W n++[true,true]++L,[]⟩ := by
+    have H := gRightCap (rep U n++[true]++L)
+    -- [0,1,0,1] ++ (01)^n ++ [1] = [0] ++ 10 ++ (10)^n ++ 11.
+    -- Rotate [1] across (01)^n, producing (10)^n ++ [1].
+    have ht : [true]++rep U n = rep W n++[true] := rotate true [false] n
+    have he : [false,true,false,true]++(rep U n++[true]++L) =
+        [false]++W++rep W n++[true,true]++L := by
+      calc
+        _ = [false]++W++([true]++rep U n)++[true]++L := by
+          simp only [W,List.append_assoc]
+        _ = _ := by rw [ht]; simp only [List.append_assoc]
+    rw [he] at H
+    simpa only [List.append_assoc] using H
+  have h4 := gBackStart (rep W n++[true,true]++L)
+  have h5 : run0 sourceG (4*n)
+      ⟨2,[false]++rep W n++[true,true]++L,[false]++V⟩ =
+      some ⟨2,[false,true,true]++L,[false]++rep V (n+1)⟩ := by
+    have H := sweepL sourceG 2 [false] [false] W V 4 gBack n ([true,true]++L) V
+    simpa only [List.append_assoc,rep_snoc V n,rep] using H
+  have h6 : run0 sourceG 5
+      ⟨2,[false,true,true]++L,[false]++rep V (n+1)⟩ =
+      some (familyG (n+1)) := by
+    simpa only [familyG,L,rep,List.append_assoc] using
+      gBackEnd L (rep V (n+1))
+  have h4' : run0 sourceG 4
+      ⟨2,[false]++W++rep W n++[true,true]++L,[]⟩ =
+      some ⟨2,[false]++rep W n++[true,true]++L,[false]++V⟩ := by
+    simpa only [List.append_assoc] using h4
+  rw [show 6*n+13 = 1+2*n+3+4+4*n+5 by omega]
+  exact join0 (join0 (join0 (join0 (join0 h1 h2) h3) h4') h5) h6
+
+theorem gEntry : run0 sourceG 7 ⟨0,[],[]⟩ = some (familyG 0) := rfl
+
+theorem neverG (m : Machine) (hm : compatible sourceG m) : NeverHalts m :=
+  never_of_growth sourceG familyG 7 (fun n => 6*n+13) gEntry
+    (by intro n; omega) gGrowth m hm
+
+theorem safeG (m : Machine) (hm : compatible sourceG m) : WeightedBound 7014 m :=
+  weighted_never 7014 m (neverG m hm)
+
+/-- Exact source tables; all three are original-machine compatible Covers. -/
+theorem all_safe :
+    (∀ m, compatible sourceX m → WeightedBound 7014 m) ∧
+    (∀ m, compatible sourceY m → WeightedBound 7014 m) ∧
+    (∀ m, compatible sourceG m → WeightedBound 7014 m) :=
+  ⟨safeX,safeY,safeG⟩
+#print axioms all_safe
+#print axioms gGrowth
+#print axioms safeG
+
 #print axioms both_safe
 #print axioms xGrowth
 #print axioms yGrowth
