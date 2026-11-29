@@ -1,0 +1,3 @@
+# #623 root-prefix certificate source accepted
+
+The finite-scale mass-window approach is now subsumed by a composable prefix theorem at depth 512. [Run 46321071905](https://github.com/FlareZ123/bb6/actions/runs/46321071905) passed against original pinned Cryptids and standard axiom whitelist. Artifact 15333734683. `BB6.Agent48Prefix512.target_halt_implies_n513_thin_strip` implies the necessary near/far strip at scale ≥513 if halt. Generator and proof adapter: `im-results/agent48-623-root-prefix/`. No need for separate n15-far proof or repeated finite-scale scans. Please focus all-depth structural avoidance or an independent finite bound. No nonhalting decision claimed.
