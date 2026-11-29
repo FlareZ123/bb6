@@ -12,6 +12,11 @@ on:
         required: true
         type: string
         default: '46068688341'
+      raw47_checkpoint_run_id:
+        description: 'Completed run carrying the resumable Raw47 replay checkpoint'
+        required: true
+        type: string
+        default: '46182525079'
       raw112_run_id:
         description: 'Accepted Raw112 whole-parent run'
         required: true
@@ -58,16 +63,25 @@ jobs:
           name: raw42-parent-compose
           path: /tmp/raw42-parent-artifact
 
+      - name: Download Raw47 replay checkpoint
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw47_checkpoint_run_id }}
+          name: raw47-after-raw112-checkpoint
+          path: /tmp/raw47-resume
+
       - name: Authenticate and consume Raw42 on Canonical37
         env:
           GH_TOKEN: ${{ github.token }}
           RAW42_RUN_ID: ${{ inputs.raw42_run_id }}
           RAW47_RUN_ID: ${{ inputs.raw47_run_id }}
+          RAW47_CHECKPOINT_RUN_ID: ${{ inputs.raw47_checkpoint_run_id }}
           RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
           ONELE_RUN: ${{ inputs.onele_run }}
         run: |
           set -euo pipefail
-          for x in "$RAW42_RUN_ID" "$RAW47_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
+          for x in "$RAW42_RUN_ID" "$RAW47_RUN_ID" "$RAW47_CHECKPOINT_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
             [[ "$x" =~ ^[0-9]+$ ]]
           done
           lean --version | grep -F '4.36.0-rc2'
@@ -78,6 +92,8 @@ jobs:
             --raw42-run-id "$RAW42_RUN_ID" \
             --raw42-artifact-dir /tmp/raw42-parent-artifact \
             --raw47-run-id "$RAW47_RUN_ID" \
+            --raw47-checkpoint-run-id "$RAW47_CHECKPOINT_RUN_ID" \
+            --raw47-resume-from /tmp/raw47-resume \
             --raw112-run-id "$RAW112_RUN_ID" \
             --onele-run "$ONELE_RUN" \
             | tee /tmp/a10-raw42-canonical36.log
