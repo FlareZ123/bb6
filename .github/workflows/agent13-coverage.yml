@@ -78,7 +78,8 @@ permissions:
 jobs:
   check:
     if: >-
-      inputs.target != 'weighted-tnf-raw61-prefix-sharded'
+      inputs.target != 'weighted-tnf-f412-tree-a1'
+      && inputs.target != 'weighted-tnf-raw61-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw63-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw10-box28-saved-banks'
@@ -8702,3 +8703,31 @@ jobs:
           path: /tmp/a9-raw55-sibling/
           if-no-files-found: error
           retention-days: 30
+
+  f412_tree_a1:
+    if: inputs.target == 'weighted-tnf-f412-tree-a1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        label: ${{ fromJSON(inputs.raw_id) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify complete or explicitly conditional F412 A1 subtree
+        env:
+          LABEL: ${{ matrix.label }}
+        run: |
+          set -euo pipefail
+          case "$LABEL" in 0LC|0LD|0LE|0LF|0RE|1LA|1LC|1LD|1LE|1LF|1RA|1RD|1RE|1RF) ;; *) exit 2 ;; esac
+          root=im-results/agent26-proof-witness
+          work=/tmp/a26-f412-tree-a1
+          python tools/lean_compile_closure.py --workdir "$work" --jobs 4 "$root/F412TreeA1$LABEL.lean" | tee "$work.log"
+          python im-results/agent4-raw109/audit_axioms.py "$work.log" "BB6.Agent26F412TreeA1${LABEL}.parent_sound"
