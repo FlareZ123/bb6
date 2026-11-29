@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb"]
+        options: ["none", "f412-f1-tree", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -85,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download accepted Canonical77 dependency bundle for Raw40 source closures
-        if: ${{ startsWith(inputs.preparation_profile, 'raw40-') && inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw40-') && inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw40-e0-manifest' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -93,7 +93,7 @@ jobs:
           name: canonical77-certified
           path: /tmp/a47-canonical
       - name: Download accepted Raw40 eight-E0 closure for ten-family integration
-        if: ${{ inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean' }}
+        if: ${{ (inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') || (inputs.preparation_profile == 'raw40-e0-manifest' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -288,6 +288,9 @@ jobs:
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40C1LC1RAAll.lean"
             test -f im-results/agent19-raw40-cut/prepare_a1lc_1ra_discovery.py
             test -f im-results/agent19-raw40-cut/prepare_a1lc_0lc.py
+          elif [[ "$PREPARATION_PROFILE" == "raw40-e0-manifest" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean"
+            test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean) ;;
@@ -568,7 +571,7 @@ jobs:
           test -s Raw40Round5Pump.lean
           sha256sum Raw40Round4Pump.lean Raw40Round5Pump.lean
       - name: Build checked Canonical77 dependency manifest for Raw40 source closures
-        if: ${{ startsWith(inputs.preparation_profile, 'raw40-') && inputs.preparation_profile != 'raw40-a1lc-enumerate' }}
+        if: ${{ startsWith(inputs.preparation_profile, 'raw40-') && inputs.preparation_profile != 'raw40-a1lc-enumerate' && inputs.preparation_profile != 'raw40-e0-manifest' }}
         run: |
           set -euo pipefail
           python im-results/agent10-tnf-raw87/generate.py
@@ -855,6 +858,9 @@ jobs:
             if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0Refinement.lean ]]; then
               overrides+=(--source-root /tmp/raw40-merged/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-merged/manifest.json --precompiled-dir /tmp/raw40-merged/compiled)
+            elif [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightManifest.lean ]]; then
+              overrides+=(--source-root /tmp/raw40-e0-eight/compiled)
+              precompiled+=(--precompiled-manifest /tmp/raw40-e0-eight/manifest.json --precompiled-dir /tmp/raw40-e0-eight/compiled)
             elif [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightCount.lean ]]; then
               overrides+=(--source-root /tmp/raw40-e0-seven/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-e0-seven/manifest.json --precompiled-dir /tmp/raw40-e0-seven/compiled)
