@@ -16,7 +16,7 @@ The successful source gate also checks the exact parent-literal agreement `liter
 `BB6.Agent29Raw47AfterRaw112.sound_integrated`
 gives the global fixed-score disjunction at 6,766,859 with those 37 residual parents. Its companion
 `BB6.Agent29Raw47AfterRaw112.exact_at_champion_score`
-proves that if all 37 residual parents receive Covers at that score, then the six-state Busy Beaver value is exactly 6,766,859. The theorem is conditional: the 37 Covers are still open, so no exact BB(6) value is claimed.
+proves `BB6.Coverage.ExactBB6 (BB6ChampionArithmetic.proposedTM63Moves + 7)` assuming `Cover (WeightedBound (BB6ChampionArithmetic.proposedTM63Moves + 7)) e.2` for every `e ∈ roster37`. The exact attained champion score is the recursive integer `proposedTM63Moves + 7`, as established in [the champion attainment result](2026-11-24-champion-exact-attainment.md). **6,766,859 is the weighted reduction threshold for the already classified complement, not the champion score.** The 37 Covers at the champion score remain open, so no unconditional exact BB(6) value is claimed.
 
 ## Proof chain
 
