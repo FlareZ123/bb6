@@ -7156,12 +7156,7 @@
       "edges": 16
     }
   ],
-  "unresolved": [
-    {
-      "id": 52,
-      "table": "1RB1RE_1RC0RF_0RD0LA_1LD1LA_0RD0LC_---1RE"
-    }
-  ],
+  "unresolved": [],
   "source": {
     "enumerator": "297e96aef60c2268ecbe3a4410c50adaf2b30337",
     "far": "45b6d1b68f7a21321cecd814c32d2d4bd0b43350",
@@ -7194,5 +7189,15 @@
       ],
       "increment": 84
     }
-  }
+  },
+  "proofs": [
+    {
+      "id": 52,
+      "table": "1RB1RE_1RC0RF_0RD0LA_1LD1LA_0RD0LC_---1RE",
+      "namespace": "BB6Coverage.Agent42Raw40A1REE10LCSplice.M52"
+    }
+  ],
+  "modules": [
+    "Raw40A1REE10LCSplice"
+  ]
 }
