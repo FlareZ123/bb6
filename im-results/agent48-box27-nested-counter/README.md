@@ -56,4 +56,15 @@ D(0 V^n L,0R) reaches D(0L,P^n 0R) in 11n moves by induction using the 11-step a
 
 For H_k(T0) the 154-step atom adds V U in front of F_k and leaves T0. Apply the 9-step prefix, one 11-step D(0V L,0R) atom and one 8-step D(0U L,0R) atom. This leaves D(F_k,ZZ P Z T0)=D(F_k,P^2 T0). Apply the first sweep to finish N(Z P^(k−1) P^2 T0)=N(P^(k+1) T1). Additional cost 9+11+8+9(k−1)+5=9k+24, total 9k+178.
 
-This proves the full inductive invariant for arbitrary k, not a finite simulation claim. Use the existing 12/19 external certificate bank and its proved symmetry adapters. Integrate the locally checked theorem with the other row's automata proof and complete child tree. No standalone workflow is needed.
+This proves the full inductive invariant for arbitrary k, not a finite simulation claim. The exact row theorem has since passed the original-source Lean audit (CI run 46244140472). Agent49's generator now consumes it directly via fromNever, together with the first-FAR automata proof. Use the existing manual agent49-box27-12v19-far.yml source-closure workflow; no separate workflow is needed.
+
+
+## 2026-11-29 source and integration status
+
+- **Row theorem accepted:** [CI 46244140472](https://github.com/FlareZ123/bb6/actions/runs/46244140472) compiled the exact source and dependency closure and passed the axiom audit. The audited theorem is BB6.Agent48Box27Nested.never.
+- **Full child generated:** 339,426 nodes, 13 direct known leaves, two synthesized growth leaves, maximum observed live halt 1,681, proposed weighted bound 1,687. These are discovery outputs, not a theorem until the source closure passes.
+- **Full child source audit:** [CI 46245535510](https://github.com/FlareZ123/bb6/actions/runs/46245535510) is the current complete-child run. It consumes Agent49's direct-table fromNever integration.
+- **Parent reduction:** Box27D12V19Canonical120.lean proves the exact conditional 121-to-120 reduction, assuming a ChildBound B19 12 19. generate_12v19_canonical120.py instantiates it from the accepted child discovery log.
+- The first generic adapter attempt [CI 46245589229](https://github.com/FlareZ123/bb6/actions/runs/46245589229) stopped at source discovery because generated Box27SliceSource was missing from that job. The manual workflow has been updated to regenerate slice sources and consume the complete-child artifact before compiling the source-backed Canonical120 adapter.
+
+Until the complete-child and source-backed Canonical120 jobs pass, do not claim a full 12/19 child theorem, a 120-key parent reduction, Raw10 Box27 closure, or any global BB(6) upper bound.
