@@ -7,6 +7,7 @@ quotient is checked by the original Lean kernel. No proof holes are emitted.
 import argparse
 import gzip
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -89,7 +90,7 @@ end Leaf{i}
 
 def main():
     global NS, PREFIX, OPEN
-    ap=argparse.ArgumentParser();ap.add_argument('output',type=Path);ap.add_argument('--b1',default='1LC');ap.add_argument('--c1');ap.add_argument('--witnesses',type=Path);ap.add_argument('--tree',type=Path);ap.add_argument('--threshold',type=int,default=145);ap.add_argument('--module-nodes',type=int,default=3000);ap.add_argument('--pump-emitter',type=Path,default=HERE.parent/'agent19-raw40-cut'/'emit_autopump.py');ap.add_argument('--ngram-group-size',type=int,default=32);ap.add_argument('--ngram-max-bytes',type=int,default=0);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('output',type=Path);ap.add_argument('--b1',default='1LC');ap.add_argument('--c1');ap.add_argument('--witnesses',type=Path);ap.add_argument('--tree',type=Path);ap.add_argument('--threshold',type=int,default=145);ap.add_argument('--module-nodes',type=int,default=3000);ap.add_argument('--pump-emitter',type=Path,default=HERE.parent/'agent19-raw40-cut'/'emit_autopump.py');ap.add_argument('--ngram-group-size',type=int,default=32);ap.add_argument('--ngram-max-bytes',type=int,default=0);ap.add_argument('--allow-unresolved',action='store_true',help='emit checked frontier, not a complete Cover, with explicit witness miss roster');a=ap.parse_args()
     if a.ngram_group_size < 1 or a.ngram_max_bytes < 0: ap.error('invalid ngram module limits')
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
     options={'b1':a.b1}
@@ -104,6 +105,11 @@ def main():
     W=json.loads(gzip.decompress(wpath.read_bytes()) if wpath.suffix=='.gz' else wpath.read_text()) if wpath else dict(pump=[],far=[],deep=[],counter=[],cycle=[])
     fixed={};B=max([data['stats']['maxQuery']]+[r[2] for r in W.get('last',[])])+6
     def write(name,imports,body,opened=True):
+        if a.allow_unresolved:
+            # A partial cut must never claim closedCut. Strip only the generated
+            # closedness declarations, retaining each independent check proof.
+            body=re.sub(r'^theorem cut[^\n]*_each_closed\b[\s\S]*?(?=^theorem |\Z)', '', body, flags=re.M)
+            body=re.sub(r'^theorem cut[^\n]*_closed\b[\s\S]*?(?=^(?:def |theorem )|\Z)', '', body, flags=re.M)
         (out/(name+'.lean')).write_text(''.join(f'import {m}\n' for m in sorted(set(imports)))+(OPEN if opened else '')+body+(f'\nend {NS}\n' if opened else ''))
     # Compact exact witness data, checked by the same kernel as ordinary leaves.
     for j in range(0,len(W['pump']),16):
@@ -119,7 +125,14 @@ def main():
     for i,t,mod,p,n in W.get('external',[]):fixed[t]=(mod,p,n)
     cycles={t:f'.closed (.cycle {e} {k} {str(r).lower()} ({b}))' for _,t,e,k,r,b in W['cycle']}
     lasts={t:f'.closed (.last {n} {slot(j)})' for _,t,n,j in W.get('last',[])}
-    assert set(fixed)|set(cycles)|set(lasts)=={t[0] for t in data['hard']}
+    witnessed=set(fixed)|set(cycles)|set(lasts)
+    roster={t[0] for t in data['hard']}
+    missing=roster-witnessed
+    assert witnessed <= roster
+    if a.allow_unresolved:
+        assert missing == {row[1] for row in W['miss']}, 'explicit remaining roster mismatch'
+    else:
+        assert not missing, 'complete cover requested with unresolved leaves'
     root=data['root'];p0=slots(root);cut0=data['cut'];base=PREFIX+'Base'
     support=[]
     for j,x in enumerate(p0):
@@ -161,6 +174,7 @@ theorem support : TNFSupport parent initialCut := by
                 if kind=='u' and tab in lasts:return lasts[tab]
                 if kind=='u' and tab in fixed:
                     mod,pf,nf=fixed[tab];imports.add(mod);return f'.closed (.proven {pf} {nf})'
+                if kind=='u' and a.allow_unresolved and tab in missing:return '.unresolved'
                 raise ValueError((tab,t))
             _,n,j,kids=t;assert p[j]=='---';xs=[]
             for i,ct in enumerate(kids):
@@ -193,7 +207,7 @@ theorem support : TNFSupport parent initialCut := by
             mod=name+'NG'+str(j);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+''.join(group),False);imports.add(mod)
         write(name,imports,'\n'.join(body));modules.append(name);return name
     top=emit_module(data['tree'],p0,cut0,'parent','Root',data['tree'][0]=='b')
-    write(PREFIX+'Assembled',[top],f'''theorem frontier (m : Machine) (hm : TNFQuotientCompatible parent m) :
+    assembly=f'''theorem frontier (m : Machine) (hm : TNFQuotientCompatible parent m) :
     WeightedBound bound m ∨ ∃ e ∈ residuals parent initialCut cutRoot, TNFQuotientCompatible e.2 m :=
   Agent46CanonicalCut.sound bound parent initialCut cutRoot (by decide) support root_ok nohalt cutRoot_checked m hm
 
@@ -214,7 +228,10 @@ theorem complete (m : Machine) (hm : compatible parent m) : WeightedBound bound 
 theorem cover : Cover (WeightedBound bound) parent := Cover.leaf parent complete
 #check cover
 #print axioms cover
-''')
+'''
+    if a.allow_unresolved:
+        assembly=assembly.split('\ntheorem complete (',1)[0]+'\n#check frontier\n#print axioms frontier\n'
+    write(PREFIX+'Assembled',[top],assembly)
     print(json.dumps({'stats':data['stats'],'mass':data['mass'],'bound':B,'modules':len(list(out.glob('*.lean'))),'part_modules':len(modules)}))
 
 if __name__=='__main__':main()
