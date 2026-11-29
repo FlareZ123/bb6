@@ -79,3 +79,7 @@ certificate and the source-level check; acceptance pending the corrected focused
 A complete exact Cover would discharge the literal mass 25^6 =
 244,140,625 of Raw30 (0.16% of its 25^8 cylinder). No global roster
 removal or complete Cover is asserted at this checkpoint.
+
+## Independent exact symbolic macro validation
+
+Run `node check_unary_macros.js` from this dossier. The checker applies the literal transition rules to finite nearest-first words with opaque L/R suffix markers; it aborts on any read or removal of an unknown tail. All 44 exact finite macro equations, including authentic blank entries for all seven growth tables, passed in the JavaScript runtime. Because the unknown suffix is never read, the accepted equations hold for every substitution of finite Boolean words. Together with the displayed arithmetic induction this is an independent nonhalting argument. It does not substitute for the repository's Lean source gate or whole-child Cover. Checker commit d43c0d91a104f060020bb48a67ecf8781e0cee23.
