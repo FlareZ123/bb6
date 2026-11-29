@@ -75,16 +75,19 @@ function traceFast(p, lim = 200) {
 
   for (let n = 0; n <= lim; n++) {
     for (const side of [0, 1]) {
-      const near = side ? r : l, far = side ? l : r, key = q + ":" + c + ":" + near;
-      for (const i of seen[side].get(key) || []) {
+      const near = side ? r : l, far = side ? l : r, stateKey = q * 2 + c;
+      let byNear = seen[side].get(stateKey);
+      if (!byNear) { byNear = new Map(); seen[side].set(stateKey, byNear); }
+      const previous = byNear.get(near) || [];
+      for (const i of previous) {
         const [px, pl, pr] = hist[i];
         if (side ? x < px : x > px) continue;
         const ext = side ? px - rangeMin(i, n - 1) : rangeMax(i, n - 1) - px;
         if (((far ^ (side ? pl : pr)) & ((1n << BigInt(ext)) - 1n)) === 0n)
           return ["ray", side, i, n - i, ext];
       }
-      if (!seen[side].has(key)) seen[side].set(key, []);
-      seen[side].get(key).push(n);
+      previous.push(n);
+      byNear.set(near, previous);
     }
     const v = p[2 * q + c];
     if (v === 0) return ["halt", n];
@@ -139,6 +142,7 @@ for (let i = 0; i < unresolved.length; i++) {
   const p = unresolved[i];
   const slot = p.findIndex(v => v === 25);
   const cylinder = traceFast(p, 100000);
+  console.log("B1=14 residual " + i + ": partial " + JSON.stringify(cylinder));
   if (cylinder[0] !== "open") {
     cylindersClosed++;
     bump(cylinderCounts, cylinder[0]);
@@ -176,7 +180,7 @@ const stats = {
   weightedBoundIfAllHalting: maxHalt + 6,
   openAt10k,
   openAt100k,
-  traceEngine: "exact sparse-RMQ ray replay with original-predicate sampling",
+  traceEngine: "exact nested-BigInt-key sparse-RMQ ray replay with original-predicate sampling",
   validationSamples
 };
 fs.writeFileSync(path.join(dir, "e4b14-exhaust-stats.json"), JSON.stringify(stats, null, 2) + "\n");
