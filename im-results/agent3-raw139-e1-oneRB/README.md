@@ -26,9 +26,9 @@ Original C++ replay.cpp (blob 6246cc5516f3e90e5f04e0e00c5bb2b71416f36b) at cutof
 |22|39754|5335|1 unresolved leaf|
 |23|22014|3168|1370|
 
-Fourteen candidate-complete children, not source-accepted; code 10 includes a candidate first halt query at 942634 ordinary transitions, independently observed by exact finite simulation, requiring a verified long trace. Remaining six hard leaves (all one-hole tables) are:
+Fourteen candidate-complete children, not source-accepted; code 10 includes a candidate first halt query at 942634 ordinary transitions, independently observed by exact finite simulation, requiring a verified long trace. The original six hard leaves (all one-hole tables) are listed below. Three code-5 leaves with F0 as their only hole now have an all-time mathematical nonhalting proof; see [two-cell excursion counter](ExcursionCounterNonhalting.md). Their paper decisions are **not yet source-accepted Lean Covers**. The other three remain mathematically unresolved:
 - code 5: [7,12,11,14,14,5,0,16,20,7,24,13], [7,12,11,14,14,5,0,16,20,7,24,7], [7,20,11,2,14,5,24,16,1,7,12,0], [7,12,11,14,14,5,0,16,22,7,24,15]
 - code 9: [7,6,11,17,14,9,20,16,24,7,22,2]
 - code 22: [7,17,11,21,14,22,24,16,3,7,18,8]
 
-None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. The existing manual agent3-onelb-compose workflow can now check the two smaller complete candidate banks E1RBC104 and E1RBC108. The others remain uncompiled. No complete E1=1RB Cover or global Canonical decrement is claimed.
+None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. The existing manual agent3-onelb-compose workflow can now check the two smaller complete candidate banks E1RBC104 and E1RBC108. The others remain uncompiled. The three paper-proved cylinders are not yet consumed by the source checker; the complete C1=5 child remains open. No complete E1=1RB Cover or global Canonical decrement is claimed.
