@@ -66,7 +66,7 @@ theorem exceptional12_source :
       ObsEq
         (run packetCost
           (BB6.Agent31PacketSource.packet (64*t12+33) 2 13 ys))
-        (BB6.Agent31PacketSource.packet (3*k12+3) 6 1 ys) := by
+        (BB6.Agent31PacketSource.packet (3*k12+3) 2 7 ys) := by
     have ha : c12.a = 64*t12+33 := rfl
     have hq : c12.q=2 := rfl
     have hp : c12.p=13 := rfl
@@ -76,22 +76,22 @@ theorem exceptional12_source :
   have hfirst := two_return_packet t12 5
   have hA :
       ObsEq
-        (run (BB6.Agent35APacketUnary.duration k12 6 0)
-          (BB6.Agent31PacketSource.packet (3*k12+3) 6 1 ys))
+        (run (BB6.Agent35APacketUnary.duration k12 2 2)
+          (BB6.Agent31PacketSource.packet (3*k12+3) 2 7 ys))
         (DRegularSource.sourceSection s12) := by
-    have hout : 8*k12+29+2*6+8*0=8*k12+41 := by omega
+    have hout : 8*k12+29+2*2+8*2=8*k12+49 := by omega
     simpa only [s12,hout] using (a_packet_unary_obs k12 2 2)
   let twoTime := BB6.Agent31SecondSource.firstCost t12 5 +
     BB6.Agent31SecondSource.secondCost t12
-  let aTime := BB6.Agent35APacketUnary.duration k12 6 0
+  let aTime := BB6.Agent35APacketUnary.duration k12 2 2
   have h01 := source_chain twoTime packetCost
     (DRegularSource.sourceSection e12)
     (BB6.Agent31PacketSource.packet (64*t12+33) 2 13 ys)
-    (BB6.Agent31PacketSource.packet (3*k12+3) 6 1 ys)
+    (BB6.Agent31PacketSource.packet (3*k12+3) 2 7 ys)
     hfirst hn
   have h02 := source_chain (twoTime+packetCost) aTime
     (DRegularSource.sourceSection e12)
-    (BB6.Agent31PacketSource.packet (3*k12+3) 6 1 ys)
+    (BB6.Agent31PacketSource.packet (3*k12+3) 2 7 ys)
     (DRegularSource.sourceSection s12)
     h01 hA
   exact ⟨twoTime+packetCost+aTime,h02⟩
