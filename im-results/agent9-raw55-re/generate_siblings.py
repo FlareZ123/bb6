@@ -23,7 +23,7 @@ from emit_ngram import emit as emit_ngram
 B = SPEC["bound"]
 # The Z family fixes both E1 and C1, unlike the six-hole E1 siblings.
 C1 = SPEC.get("c1")
-PARENT_TEXT = SPEC.get("parent", f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------")
+PARENT_TEXT = SPEC["parent"] if C1 is not None else f"1RB---_1RC---_0RD---_1LD0RE_---{SPEC['move']}_------"
 MOVES = [w+d+q for w,d,q in product("01","LR","ABCDEF")]
 PREFIX = "Raw55"+TAG
 NS = "BB6.Agent9"+PREFIX+"Audit"
@@ -90,6 +90,11 @@ def generate():
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
+            if TAG.startswith("Z") and kind.startswith("k"):
+                ns = "BB6.Agent9Raw55ZeroRCRecursion"
+                cert[i] = f".proven ({ns}.table .{kind}) ({ns}.never .{kind})"
+                modules[i] = "Raw55ZeroRCRecursion"
+                continue
             ns="BB6.Agent9"+PREFIX
             if TAG == "RB":
                 ns = "BB6Coverage.Agent25Raw55RB"
