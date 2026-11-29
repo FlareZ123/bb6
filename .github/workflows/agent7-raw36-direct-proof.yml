@@ -477,6 +477,32 @@ jobs:
           set -euo pipefail
           [[ "$(cat /tmp/d100-source/source-revision.txt)" == "$EXPECTED_REVISION" ]]
           (cd /tmp/d100-source && sha256sum --strict --check source-manifest.sha256)
+          # Only the original D100 preparation used decide for unreachable
+          # TNF children whose proposition contains an undecidable Cover.
+          # Authenticate the original artifact before this proof-only overlay.
+          repair_opts=()
+          if [[ "$EXPECTED_REVISION" == 518e86201d51bdeebf587ee5ac7d2beb00e1a797 ]]; then
+            python - <<'PY'
+          import hashlib,json,re
+          from pathlib import Path
+          root=Path('/tmp/d100-source')
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          changes=[]
+          for p in sorted(root.glob('Raw36D100Semantic*.lean')):
+              old=p.read_bytes()
+              new,n=re.subn(rb'(?m)^    \(by decide\)$',b'    (by exact True.intro)',old)
+              if n:
+                  p.write_bytes(new)
+                  changes.append({'module':p.stem,'replacements':n,'before':digest(old),'after':digest(new)})
+          assert changes, 'expected unreachable-child proof repairs'
+          receipt={'original_source_manifest_sha256':digest((root/'source-manifest.sha256').read_bytes()),
+                   'rule':'standalone skipped-child decide -> True.intro',
+                   'changes':changes}
+          (root/'skip-proof-repair.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          print('Repaired',sum(x['replacements'] for x in changes),'skipped-child proofs in',len(changes),'modules')
+          PY
+            repair_opts=(--provenance-input /tmp/d100-source/skip-proof-repair.json)
+          fi
           lean --version | grep -F '4.36.0-rc2'
           if [[ "$D100_TARGET" == all ]]; then
             root=Raw36D100SemanticCover
@@ -567,7 +593,7 @@ jobs:
             --provenance-input /tmp/d100-source/source-manifest.sha256 \
             --provenance-input /tmp/d100-source/source-revision.txt \
             --provenance-input /tmp/d100-source/d100-generation.json \
-            "${reuse[@]}" "/tmp/d100-source/$root.lean" 2>&1 | tee /tmp/d100-audit.log
+            "${reuse[@]}" "${repair_opts[@]}" "/tmp/d100-source/$root.lean" 2>&1 | tee /tmp/d100-audit.log
           # A reused root emits no #print axioms during compilation; audit
           # the imported theorem unconditionally in a fresh tiny module.
           printf 'import %s\n#print axioms %s\n' "$root" "$theorem" > /tmp/D100ImportedAudit.lean
