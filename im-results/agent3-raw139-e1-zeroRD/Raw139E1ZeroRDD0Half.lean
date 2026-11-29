@@ -55,7 +55,7 @@ theorem accepted22 : Cover (WeightedBound largeBound) (child 22) := by
 
 /-- Exact E1=0RD parent reduction: twelve ordinary transition codes remain. -/
 theorem cover_of_residual (h : ∀ i ∈ residual, Cover (WeightedBound largeBound) (child i)) :
-    Cover (WeightedBound largeBound) parent := by
+    Cover (WeightedBound largeBound) BB6.Agent3Raw139E1ZeroRDD0Split.parent := by
   apply parent_cover largeBound (Nat.le_trans (show 11 ≤ finiteBound by decide) finite_le_large)
   intro i
   have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 ∨ i = 8 ∨ i = 9 ∨ i = 10 ∨ i = 11 ∨ i = 12 ∨ i = 13 ∨ i = 14 ∨ i = 15 ∨ i = 16 ∨ i = 17 ∨ i = 18 ∨ i = 19 ∨ i = 20 ∨ i = 21 ∨ i = 22 ∨ i = 23 := by
@@ -91,8 +91,8 @@ theorem cover_of_residual (h : ∀ i ∈ residual, Cover (WeightedBound largeBou
 
 theorem champion_cover_of_residual
     (h : ∀ i ∈ residual, Cover (WeightedBound largeBound) (child i)) :
-    Cover (WeightedBound (BB6ChampionArithmetic.proposedTM63Moves + 7)) parent :=
-  lift_hybrid_cover parent (cover_of_residual h)
+    Cover (WeightedBound (BB6ChampionArithmetic.proposedTM63Moves + 7)) BB6.Agent3Raw139E1ZeroRDD0Split.parent :=
+  lift_hybrid_cover BB6.Agent3Raw139E1ZeroRDD0Split.parent (cover_of_residual h)
 
 #print axioms residual_count
 #print axioms residual_nodup
