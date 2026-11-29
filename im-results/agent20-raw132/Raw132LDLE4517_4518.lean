@@ -83,26 +83,22 @@ theorem rep_add_local (P : List Bool) (m n : Nat) :
 theorem gap_a_succ (n : Nat) :
     gap (.a (n+1)) = [false,false,false,false,false] ++ gap (.a n) := by
   unfold gap extra
-  rw [show 5*(n+1)=5+5*n by omega,rep_add_local]
-  rfl
+  rw [show 5*(n+1)=5+5*n by omega,rep_add_local] <;> rfl
 
 theorem gap_b_succ (n : Nat) :
     gap (.b (n+1)) = [false,false,false,false,false] ++ gap (.b n) := by
   unfold gap extra
-  rw [show 3+5*(n+1)=5+(3+5*n) by omega,rep_add_local]
-  rfl
+  rw [show 3+5*(n+1)=5+(3+5*n) by omega,rep_add_local] <;> rfl
 
 theorem ones_inc (b : Width) :
     ones (incWidth b) = [true,true,true,true,true] ++ ones b := by
   cases b with
   | a n =>
     unfold incWidth ones extra
-    rw [show 5*(n+1)=5+5*n by omega,rep_add_local]
-    rfl
+    rw [show 5*(n+1)=5+5*n by omega,rep_add_local] <;> rfl
   | b n =>
     unfold incWidth ones extra
-    rw [show 3+5*(n+1)=5+(3+5*n) by omega,rep_add_local]
-    rfl
+    rw [show 3+5*(n+1)=5+(3+5*n) by omega,rep_add_local] <;> rfl
 
 theorem encode_inc (w : Word) :
     encode (incWord w) = [true,true,true,true,true] ++ encode w := by
@@ -158,20 +154,17 @@ theorem stopLong (v : Bool) (L R : List Bool) :
 theorem stopLongA (v : Bool) (n : Nat) (w : Word) (L : List Bool) :
     run0 (table v) 30 ⟨3,frameD ++ L,gap (.a (n+1)) ++ encode w⟩ =
       some ⟨5,L,[false] ++ encode (.cons (.b 0) (.a n) w)⟩ := by
-  rw [gap_a_succ]
-  cases v <;> rfl
+  rw [gap_a_succ] <;> cases v <;> rfl
 
 theorem stopLongB (v : Bool) (n : Nat) (w : Word) (L : List Bool) :
     run0 (table v) 30 ⟨3,frameD ++ L,gap (.b (n+1)) ++ encode w⟩ =
       some ⟨5,L,[false] ++ encode (.cons (.b 0) (.b n) w)⟩ := by
-  rw [gap_b_succ]
-  cases v <;> rfl
+  rw [gap_b_succ] <;> cases v <;> rfl
 
 theorem stopMerge (v : Bool) (w : Word) (L : List Bool) :
     run0 (table v) 28 ⟨3,frameD ++ L,gap (.b 0) ++ encode w⟩ =
       some ⟨5,L,[false] ++ encode (incWord w)⟩ := by
-  rw [encode_inc]
-  cases w <;> cases v <;> rfl
+  rw [encode_inc] <;> cases w <;> cases v <;> rfl
 
 theorem stopEnd (v : Bool) (L : List Bool) :
     run0 (table v) 30 ⟨3,frameD ++ L,[]⟩ =
