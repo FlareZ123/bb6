@@ -72,7 +72,7 @@ def main() -> None:
         raise RuntimeError("Raw36 five-live parent bridge failed Lean source compilation")
     assert "sorryAx" not in log and "native_decide" not in log
 
-    observed = dict(re.findall(r"'([^']+)' depends on axioms: \\[([^\\]]*)\\]", log))
+    observed = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log))
     assert set(observed) == EXPECTED_THEOREMS, (set(observed), EXPECTED_THEOREMS, log)
     profiles = {}
     for theorem, raw in observed.items():
