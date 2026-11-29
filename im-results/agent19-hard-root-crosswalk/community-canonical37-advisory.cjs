@@ -2,7 +2,7 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),ROOT=process.cwd(),L="ABCDEF";
 const F={manifest:"im-results/agent13-roster-convergence/canonical-124.json",audit:"im-results/agent50-raw47-canonical41/canonical40-raw-index-audit.json",index:"im-results/agent19-hard-root-crosswalk/community-input-index.json"};
-const P={manifest:"3a131a18edd89b56eb5e61edf9fb52ce8e2a0f73",audit:"cff29b7847e7c45174af54e08fb31b864e989261",index:"907d23fc05411817eaa80a60fe53a8577eb37d53"};
+const P={manifest:"3a131a18edd89b56bf7f8cf9cd6229961652829f",audit:"cff29b7847e7c45174af54e08fb31b864e989261",index:"907d23fc05411817eaa80a60fe53a8577eb37d53"};
 function assert(x,m){if(!x)throw Error(m);}
 function blobSha(b){return crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob "+b.length+"\0"),b])).digest("hex");}
 function readPinned(rel,expected){const b=fs.readFileSync(path.join(ROOT,rel));assert(blobSha(b)===expected,"Pinned blob mismatch: "+rel);return b.toString("utf8");}
