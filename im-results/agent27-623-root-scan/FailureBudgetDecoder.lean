@@ -318,4 +318,57 @@ theorem mem_terminalRow_iff (q a d : Nat) :
 #print axioms mem_iff_drain_none
 #print axioms desc_width
 #print axioms desc_at_depth_zero
+
+/-- The decoder emits at most one budget per available ternary depth,
+    even before removing duplicates or checking the original source. -/
+theorem failureBudgets_length_le_depth (ell : Nat) : ∀ b : Nat,
+    2*b≤3^ell → (failureBudgets b).length≤ell := by
+  induction ell with
+  | zero =>
+    intro b hb
+    have h : b=0 := by simp at hb; omega
+    subst b
+    rw [failureBudgets]
+    simp
+  | succ k ih =>
+    intro b hb
+    rw [failureBudgets]
+    by_cases hz : b=0
+    · simp [hz]
+    · simp only [if_neg hz]
+      by_cases h0 : b%3=0
+      · simp only [if_pos h0]
+        have hc : Child b (b/3-1) := by unfold Child; omega
+        have hlen := ih (b/3-1) (child_depth hc hb)
+        have hfilter := List.length_filterMap_le
+          (fun a : Nat => if a=0 then none else some (a-1)) (failureBudgets (b/3-1))
+        omega
+      · simp only [if_neg h0]
+        by_cases h1 : b%3=1
+        · simp only [if_pos h1,List.length_cons,List.length_map]
+          have hc : Child b (b/3) := by unfold Child; omega
+          have hh := ih (b/3) (child_depth hc hb)
+          omega
+        · simp only [if_neg h1]
+          have hc : Child b (b/3+1) := by unfold Child; omega
+          have hh := ih (b/3+1) (child_depth hc hb)
+          split <;> simp only [List.length_cons,List.length_map] <;> omega
+
+theorem terminalCandidates_length_le (q ell : Nat) (h : 2*(q+3)≤3^ell) :
+    (terminalCandidates q).length≤4*ell+5 := by
+  have h1 := failureBudgets_length_le_depth ell (q+3) h
+  have h2 := failureBudgets_length_le_depth ell (q+2) (by omega)
+  have h3 := failureBudgets_length_le_depth ell (q-1) (by omega)
+  have h4 := failureBudgets_length_le_depth ell (q+1) (by omega)
+  simp only [terminalCandidates,List.length_append,List.length_map,List.length_cons,List.length_nil]
+  omega
+
+theorem terminalRow_length_le (q ell : Nat) (h : 2*(q+3)≤3^ell) :
+    (terminalRow q).length≤4*ell+5 := by
+  exact Nat.le_trans (List.length_filter_le _ _) (terminalCandidates_length_le q ell h)
+
+#print axioms failureBudgets_length_le_depth
+#print axioms terminalCandidates_length_le
+#print axioms terminalRow_length_le
+
 end BB6.Agent27FailureBudgetDecoder
