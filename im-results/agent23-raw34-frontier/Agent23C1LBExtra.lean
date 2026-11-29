@@ -1,11 +1,11 @@
-import Agent23C1LBBinary
+import Agent23C1LBBinary2
 import WeightedSymmetry
 
 namespace BB6.Agent23C1LBExtra
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50Raw34Plan BB6.Agent16WeightedSymmetry
 
 inductive Kind where
-  | a | b | c | d | e
+  | a | b | c | d | e | f | g | h | i
 
 def target : Kind → PartialMachine
   | .a => BB6.Agent23C1LBNestedA.pA
@@ -13,6 +13,10 @@ def target : Kind → PartialMachine
   | .c => BB6.Agent23C1LBNested.pC
   | .d => BB6.Agent23C1LBBinary.p false
   | .e => BB6.Agent23C1LBBinary.p true
+  | .f => BB6.Agent23C1LBBinary2.p .a
+  | .g => BB6.Agent23C1LBBinary2.p .b
+  | .h => BB6.Agent23C1LBBinary2.p .c
+  | .i => BB6.Agent23C1LBBinary2.p .d
 
 theorem never (k : Kind) (m : Machine) (h : compatible (target k) m) : NeverHalts m := by
   cases k with
@@ -21,6 +25,10 @@ theorem never (k : Kind) (m : Machine) (h : compatible (target k) m) : NeverHalt
   | c => exact BB6.Agent23C1LBNested.neverC m h
   | d => exact BB6.Agent23C1LBBinary.never false m h
   | e => exact BB6.Agent23C1LBBinary.never true m h
+  | f => exact BB6.Agent23C1LBBinary2.never .a m h
+  | g => exact BB6.Agent23C1LBBinary2.never .b m h
+  | h => exact BB6.Agent23C1LBBinary2.never .c m h
+  | i => exact BB6.Agent23C1LBBinary2.never .d m h
 
 def ef : StatePerm := swapStates (4 : Fin 6) 5
 
