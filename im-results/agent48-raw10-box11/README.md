@@ -6,6 +6,8 @@ Fixed codes: [8,25,11,25,17,13,11,25,25,25,25,25], with holes denoted by 25. B1 
 
 **Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed as whole branches. E0=2 has six fully checked B1 subrectangles (0,2,10,13,1,17), and E0=3 has seven fully checked B1 subrectangles plus a sweep bank. The largest local weighted bound is now 3005. The computed Box11 residual mass is 737,874,425 of 2,148,437,500, conditional on the exact lifted remainder census below; no full Box11 or global verdict.
 
+**New executable cover, not yet Lean accepted:** [E0=4, B1=16](E4B16.md) covers all 9,765,625 completions at weighted bound 4261, with 33,529 partition leaves and no unresolved leaves. The [standalone checker](e4b16-replay.cjs) verifies exact traces and inductive finite invariants, including four special n-grams and 16 width-two Block-FAR certificates. The formal census above is unchanged pending source certification.
+
 ## E0=2: two uniform growth families and one halt branch
 
 [Box11E2Sweep.lean](Box11E2Sweep.lean) proves the two complete B1=2 and B1=10 subrectangles, and B1=0 at weighted bound 13. Each has five free slots, hence exactly 25^5=9,765,625 completions. All three are disjoint from the earlier Box12 lift, which did not contain E0=2, and from the E0=3 coverage.
