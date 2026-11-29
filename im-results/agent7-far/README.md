@@ -175,3 +175,6 @@ The emitted FAR data objects use start state 0. The trusted checker `Data.fastVa
 ## Raw0 macro and simulation work
 
 See [the two-stack simulation and frontier-growth notes](raw0-macro/README.md) and the reproducible [C++ simulator](raw0-macro/raw0_stack_sim.cpp). This is intermediate computational evidence, not a publishable proof.
+
+
+Agent 45's earlier DFA-8 composed runs were also inspected: F344 original UNSAT/reflected UNKNOWN; F368 both UNKNOWN; neither emitted candidates. Receipts are in raw0-dfa8-compose/.

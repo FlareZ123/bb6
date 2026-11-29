@@ -1,0 +1,19 @@
+{
+  "schema": "bb6-far-outcome-v1",
+  "target": "1RB0RC_0LA0LC_1LD0RB_1LE---_1RF0LB_1RA0RF",
+  "encoding": "compose",
+  "search_completed": true,
+  "orientation_results": [
+    {"line": 1, "dfa_size": 8, "reflected": false, "timeout_ms": 300000, "status": "unsat"},
+    {"line": 1, "dfa_size": 8, "reflected": true, "timeout_ms": 300000, "status": "unknown", "reason": "timeout"}
+  ],
+  "candidate_count": 0,
+  "checked_hit_count": 0,
+  "outcome": "no_candidate_emitted",
+  "machine_verdict": "undecided; a bounded search miss is not a machine verdict",
+  "candidates": [],
+  "interpretation": "UNSAT applies only to the encoded finite-automata certificate size/orientation; UNKNOWN is unresolved. No-candidate output does not prove nonhalting.",
+  "workflow_run_id": 46199712850,
+  "artifact_id": 15285432893,
+  "solver_timeout_ms_per_orientation": 300000
+}
