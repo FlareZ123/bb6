@@ -51,32 +51,33 @@ def main():
             assert len(manifests) == 1, (label, module, len(manifests))
             manifest_path, manifest = manifests[0]
             if label == "raw54-root8-conditional-source-audit":
-                # This legacy artifact records source paths for the seven
-                # Agent13 coverage modules but predates source-copy packaging.
-                # The workflow has just reconstructed and hash-checked these
-                # exact sources with unpack.py; restore them at the paths the
-                # old manifest names so the normal merge verifier can audit
-                # the original source hashes rather than skipping provenance.
+                # This legacy artifact records Agent13 source paths but
+                # predates source-copy packaging. The workflow has just
+                # reconstructed and hash-checked these sources with unpack.py.
+                # Key by the manifest's source-path basename (not module name),
+                # then restore the exact relative path for the normal verifier.
                 unpacked = REPO / "im-results/agent13-coverage"
-                coverage_modules = {
-                    "BB6Coverage", "SparseCoverage", "LassoCoverage",
-                    "ShiftCoverage", "StateClosed", "InvariantCoverage",
-                    "TreeCoverage", "FiniteTapeCoverage", "FiniteTapeShift",
-                    "FiniteLeafChecks", "LeafDemo",
+                coverage_sources = {
+                    "BB6Coverage.lean", "SparseCoverage.lean", "LassoCoverage.lean",
+                    "ShiftCoverage.lean", "StateClosed.lean", "InvariantCoverage.lean",
+                    "TreeCoverage.lean", "FiniteTapeCoverage.lean", "FiniteTapeShift.lean",
+                    "FiniteLeafChecks.lean", "LeafDemo.lean",
                 }
                 for entry in manifest.get("modules", []):
-                    module = entry["module"]
-                    if module not in coverage_modules:
+                    relative = Path(entry["source_path"])
+                    if relative.name not in coverage_sources:
                         continue
-                    source = dst / entry["source_path"]
+                    source_name = relative.name
+                    source = dst / relative
                     expected = entry["source_sha256"]
                     if not source.exists() or lc.sha256_file(source) != expected:
-                        fallback = unpacked / (module + ".lean")
-                        assert fallback.is_file(), (module, fallback)
-                        assert lc.sha256_file(fallback) == expected, (module, "unpacked source hash")
+                        fallback = unpacked / source_name
+                        assert fallback.is_file(), (source_name, fallback)
+                        assert lc.sha256_file(fallback) == expected, (source_name, "unpacked source hash")
                         source.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copy2(fallback, source)
-                    assert lc.sha256_file(source) == expected, (module, "restored source hash")
+                        print(f"Restored legacy source {source_name} from unpack.py", flush=True)
+                    assert lc.sha256_file(source) == expected, (source_name, "restored source hash")
             assert manifest["claim"]["theorem"] == expected_theorem, (label, manifest["claim"])
             assert manifest["claim"]["weighted_bound"] == bound, (label, manifest["claim"])
             provenance.append({
