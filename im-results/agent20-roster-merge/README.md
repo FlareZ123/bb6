@@ -306,6 +306,29 @@ The parent-level Raw8/Raw10 graph is bidirectional. Do **not** infer that both p
 
 **Residual leaf destinations remain pending.** These addresses identify parent candidates, not current residual boxes. Agent49 should test the 12 Raw8/Raw10 endpoint literals against the current `raw8Remainder` and Raw10 remainder consumer, report the exact residual-box signature or existing checked cylinder for each endpoint, and choose a one-way subcut. Agent19 should replace these advisory parent candidates with the authenticated Agent40 export and join each literal to its exact current leaf path. Until that is done, no target leaf is claimed discharged.
 
+### Current residual-box destinations for the Raw8/Raw10 candidates
+
+The exact current box lists were reconstructed using the same first-mismatch `subtractMany` semantics in `BoxComplement.lean`, with the source-defined certificate order. The reconstruction matches the Lean list lengths: Raw8 has 68 SideWitness cylinders and 208 remainder boxes; Raw10 has 65 SideWitness cylinders plus the held, cycle, and halt cylinders and 41 remainder boxes. The 12 endpoints match none of the corresponding certificates and each fits exactly one residual box.
+
+| Community group | Transfer direction | Lean theorem | Source residual box (0-based) | Target residual box (0-based) |
+|---|---|---|---:|---:|
+| H031 | 8→10 | `BB6.RosterMacro.G31_17_5.WeightedTransfer` | 0 (10 free slots) | 16 (9 free slots) |
+| H070 | 8→10 | `BB6.RosterMacro.G70_37_8.WeightedTransfer` | 0 (10 free slots) | 16 (9 free slots) |
+| H070 | 8→10 | `BB6.RosterMacro.G70_9_8.WeightedTransfer` | 0 (10 free slots) | 16 (9 free slots) |
+| H139 | 8→10 | `BB6.RosterMacro.G139_18_3.WeightedTransfer` | 0 (10 free slots) | 36 (8 free slots) |
+| H177 | 8→10 | `BB6.RosterMacro.G177_8_0.WeightedTransfer` | 0 (10 free slots) | 16 (9 free slots) |
+| H192 | 8→10 | `BB6.RosterMacro.G192_8_22.WeightedTransfer` | 0 (10 free slots) | 16 (9 free slots) |
+| H031 | 10→8 | `BB6.RosterMacro.G31_1_7.WeightedTransfer` | 16 (9 free slots) | 0 (10 free slots) |
+| H070 | 10→8 | `BB6.RosterMacro.G70_8_19.WeightedTransfer` | 16 (9 free slots) | 0 (10 free slots) |
+| H070 | 10→8 | `BB6.RosterMacro.G70_44_15.WeightedTransfer` | 16 (9 free slots) | 0 (10 free slots) |
+| H192 | 10→8 | `BB6.RosterMacro.G192_11_3.WeightedTransfer` | 16 (9 free slots) | 0 (10 free slots) |
+| H192 | 10→8 | `BB6.RosterMacro.G192_9_13.WeightedTransfer` | 16 (9 free slots) | 0 (10 free slots) |
+| H192 | 10→8 | `BB6.RosterMacro.G192_19_6.WeightedTransfer` | 16 (9 free slots) | 0 (10 free slots) |
+
+All six Raw8→Raw10 source literals lie in `raw8Remainder[0]` (10 free slots). Five Raw10 targets lie in `raw10RemainderWithCycleAndHalt[16]` (9 free slots); the remaining target lies in `[36]` (8 free slots). The reverse six edges map from Raw10 box 16/36 into Raw8 box 0. These are **points inside broad residual rectangles, not current singleton one-halt leaves**. Isolating each point would require refining the containing rectangle; the resulting first-mismatch complement may create additional sibling boxes. Consequently these 12 transfers do not yet yield a net reduction in open-box obligations, and must not be presented as an already-consumable paired Cover cut.
+
+This is a computational routing result, not yet a kernel-checked membership theorem. The source files are `SideWitnessCore.lean` (`ac7d46305493540f177cd483a5836b7f85de5776`), `MultiParentBoxBridge.lean` (`2016b916c4bfa5a28769b0e7648abf363ef96ef5`), `Raw10FixedLeaves.lean` (`1c1c5880b454ce24b39ff22d495305cfa2dc554a`), `CrossRouteHeldLeaf.lean` (`719b8058d886d2f5e4496bb38f4cd032cf1bf7a6`), `Raw10BoxCombinedConsumer.lean` (`cb494293ad7a113ee1e3aafda55e757c8ef7c433`), and `BoxComplement.lean` (`114248587dca1e64bfe9394395def864295a2078`). A future consumer must prove the exact `Fits`/membership facts and preserve every other residual box.
+
 ## Limitations
 
 - The 181 macro edges are within the 506 retained community groups; they are not the separate cross-group search.
