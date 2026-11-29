@@ -6,6 +6,11 @@ on:
         type: choice
         options: [bundle, raw11-extra28, raw11-eight, raw11-final]
         default: bundle
+      bundle_directory:
+        description: Optional single im-results directory for a small local source bundle
+        type: string
+        required: false
+        default: ''
       eight_run:
         description: Original-source accepted eight-child workflow run ID
         type: string
@@ -37,14 +42,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Package repository Lean sources
+        env:
+          BUNDLE_DIRECTORY: ${{ inputs.bundle_directory }}
         run: |
-          tar -czf /tmp/bb6-source.tar.gz \
-            --exclude=.git \
-            --exclude=agents \
-            --exclude=communications \
-            --exclude=results \
-            --exclude=resources \
-            -C "$GITHUB_WORKSPACE" .
+          set -euo pipefail
+          if [ -n "$BUNDLE_DIRECTORY" ]; then
+            [[ "$BUNDLE_DIRECTORY" =~ ^im-results/[A-Za-z0-9._-]+$ ]]
+            test -d "$BUNDLE_DIRECTORY"
+            git rev-parse HEAD > /tmp/bb6-source-revision.txt
+            tar -czf /tmp/bb6-source.tar.gz -C "$GITHUB_WORKSPACE" "$BUNDLE_DIRECTORY" -C /tmp bb6-source-revision.txt
+          else
+            tar -czf /tmp/bb6-source.tar.gz \
+              --exclude=.git \
+              --exclude=agents \
+              --exclude=communications \
+              --exclude=results \
+              --exclude=resources \
+              -C "$GITHUB_WORKSPACE" .
+          fi
           ls -lh /tmp/bb6-source.tar.gz
       - uses: actions/upload-artifact@v4
         with:
