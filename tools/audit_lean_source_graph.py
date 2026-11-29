@@ -189,6 +189,16 @@ def main() -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered, encoding="utf-8")
     print(rendered, end="")
+    summary = {
+        "status": report["status"],
+        "root_module": report["root_module"],
+        "resolved_module_count": report["resolved_module_count"],
+        "import_edge_count": report["import_edge_count"],
+        "missing": report["missing"][:50],
+        "ambiguous": report["ambiguous"][:50],
+        "cycles": report["cycles"][:50],
+    }
+    print("[source-graph-summary] " + json.dumps(summary, sort_keys=True), flush=True)
     return 0 if report["status"] == "pass" else 1
 
 
