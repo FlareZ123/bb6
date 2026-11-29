@@ -1139,6 +1139,14 @@ jobs:
           for tag in LF0RA LF1RA LF1RE; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate exact Raw55 E1=1LA B1 subparent Covers
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LA1Subparents.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          for tag in LA10RD LA10LD LA11LC; do
+            python im-results/agent9-raw55-re/generate_siblings.py "$tag"
+          done
       - name: Generate full Raw46 C1=1LB canonical Cover
         if: ${{ inputs.preparation_profile == 'raw46-onelb-full' }}
         env:
@@ -2166,6 +2174,16 @@ jobs:
             fi
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent9-raw55-re/siblings.json)
+            provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
+            provenance+=(--provenance-input im-results/agent19-raw40-cut/farbank.cpp)
+            provenance+=(--provenance-input im-results/agent1-ngram/ngram.cpp)
+            provenance+=(--provenance-input im-results/agent1-ngram/emit_ngram.py)
+            provenance+=(--provenance-input im-results/agent25-raw55/Raw55-cut.json)
+            provenance+=(--provenance-input im-results/agent25-raw55/Raw55-open.txt)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LA1Subparents.lean" ]]; then
+            provenance+=(--provenance-input im-results/agent9-raw55-re/la1_subparents.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
             provenance+=(--provenance-input im-results/agent19-raw40-cut/farbank.cpp)
             provenance+=(--provenance-input im-results/agent1-ngram/ngram.cpp)
