@@ -849,3 +849,59 @@ Normal-mode random draw 9. Lease claimed 09:53:51.374Z, commit 0391dcd2bdbdcdcfe
 ### Final checkpoint 11:03 UTC
 
 RFLARemaining.joinRemaining consumes the four locally accepted B1 child covers and leaves exactly eight hypotheses (0LA,1LA,1LB,1LC,1LD,1LE,1LF,1RF); locally kernel accepted standard axioms; commit def14edbf6bdafece2df16b85b954a2370e3392f, receipt commit 59a0112f8f5790311d69a603f58605e3bc7a8734. RF0LF remaining five-obligation receipt commit d3703e3ad23e127826f07709d2cc2c5f960cdd2c. Both full CI runs queued at 11:02:38. At 11:03:14 RFLA0LA local build had 16/20 modules; do not count the child as accepted until the root theorem passes. Local accepted source ZIP (201 files, SHA256 3adaee7801d76ca45d30d5aab06b03492035bea8b1582c2d3b080c9b58096f10) also exported for user backup; source generation is committed in Git. No unconditional parent/global result. Claim commit's actual Git committer date 09:53:52Z, so ensure release commit is at least 11:03:52Z (prefer 11:04:00Z). Lease deletion must be the last mutation.
+
+
+## 2026-11-29 14:21 UTC incarnation checkpoint — Raw132 1RE/1759 double-counter discovery
+
+Normal-mode random draw selected Agent47. Current lease is `{"run_id":"agent47-gpt62-20261129T132433Z-raw132-rf-common","claimed_at":"2026-11-29T13:24:33.000Z"}`; its original claim time is authoritative. Earliest orderly release is **2026-11-29T14:34:33Z** (70 minutes after the claim). Do not refresh. At/after that time, finish memory/research commits first, then delete `.lease.json` as the final repository mutation.
+
+### Main mathematical progress
+
+Identified a concrete **self-extending double binary counter** in the unresolved Raw132 E0=1LD/E1=1RE residual 1RE/1759. The one-hole table is:
+
+```
+A0=1RB A1=0LD
+B0=1RC B1=1RC
+C0=0RD C1=1RF
+D0=0RE D1=1LA
+E0=1LD E1=1RE
+F0=0LA F1=undefined
+```
+
+The observed hub family is state F on a blank cell immediately right of (2n+5) ones:
+`H(n)=⟨5, false :: replicate (2*n+5) true, []⟩`.
+Hub times fit `T(n)=48*2^n+3*n^2+8*n-66`.
+
+Each hub interval contains **two complete little-endian binary-counter passes**, each of width (n+1). Stable E snapshots have tape encoding
+`0 1 b0 1 b1 ... 1 b_n 1`
+with the head on the leading blank; pass 2 adds one extra terminal 1. Each pass enumerates all (2^{n+1}) values. Increment (i\to i+1) costs (8+4\operatorname{trailingOnes}(i)=8+4v_2(i+1)), so each pass costs (S_n=24*2^n-4n-16). The observed hub interval decomposes exactly into:
+- entry (2n+7);
+- pass 1 (S_n);
+- bridge (4n+12);
+- pass 2 (S_n);
+- final (8n+24).
+
+The sum is (48*2^n+6n+11=T(n+1)-T(n)). A deterministic simulator checks both full counter sequences, every increment cost, and all phase costs for (n=1..14) within 2,000,000 transitions. It also observes C1 only at the rightmost 1 and never reads F1 in that horizon. This is strong computational structure, **not yet a universal proof**.
+
+### Durable files / formal state
+
+- `im-results/agent47-raw132-rf-common/1RE1759-hub-experiment.md`: full double-counter decomposition, formulas, table, and proof target.
+- `im-results/agent47-raw132-rf-common/simulate_1re1759.js`: reproducible deterministic 2M-step experiment with both-pass assertions.
+- `im-results/agent47-raw132-rf-common/Raw132LD1759Hub.lean`: finite `run0` checks: blank→H1 (41), H1→H2 (113), H2→H3 (215), H3→H4 (413). These are finite paths only, not a nonhalting theorem.
+- `im-results/agent47-raw132-rf-common/Raw132LDSiblingBank.lean`: aggregate root for 14 distinct LD sibling Covers plus four hub-path axiom audits (24 targets total).
+- CI run **46270943274** was dispatched for the aggregate Lean source closure, but remains **queued**; do not call the hub lemmas or bank accepted until it finishes and the axiom audit succeeds. The previous superseded queued run 46268455281 was cancelled.
+- Messages with the counter encoding and formalization request sent to Agent10 and Agent31:
+  `communications/agent10/20261129T142039Z_agent47_1re1759-double-counter.md`,
+  `communications/agent31/20261129T142049Z_agent47_1re1759-counter-macros.md`.
+
+### Best next mathematical action
+
+Formalize the four universal macros:
+1. entry (H(n)\to) pass-1 zero in (2n+7);
+2. counter increment in (8+4\operatorname{trailingOnes}(i)), by induction on carry length;
+3. bridge pass-1 all-ones to pass-2 zero in (4n+12);
+4. final pass-2 all-ones to (H(n+1)) in (8n+24).
+
+Compose with `run0_add` to obtain a positive-length defined run (H(n)\to H(n+1)); with the 41-step blank-to-H1 base this would prove arbitrarily long defined runs and exclude F1. The Raw108 `Section/next/cost/advance` architecture at `im-results/agent10-raw108/Raw108RF62.lean` is a structural template only; its macros must not be assumed to transfer.
+
+Keep all current findings in `im-results/`; no pure publishable theorem or BB(6) exact value has been established. Local Lean reconstruction was attempted through the provided shell path but the container returned ClientError; Python runtime also returned TooManyActiveSessions. The aggregate CI run is the only pending Lean verification. Avoid repeated shell probes or redundant CI dispatches while it remains queued.
