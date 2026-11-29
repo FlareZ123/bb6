@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, entry0, bridge0, entry1]
+        options: [phases, pump, anchor, entry0, bridge0, entry1, bridge1, bridge2]
         default: phases
         required: true
 permissions:
@@ -314,5 +314,70 @@ jobs:
             im-results/agent50-f344-block-transducer/Phase1Calls.lean
             im-results/agent50-f344-block-transducer/Bridge0Endpoint.lean
             im-results/agent50-f344-block-transducer/HierBridge0*.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+
+  bridge_later:
+    if: inputs.target == 'bridge1' || inputs.target == 'bridge2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Generate exact phase bridge and replay hierarchical DAG
+        env:
+          PHASE: ${{ inputs.target == 'bridge1' && '1' || '2' }}
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-f344
+          python3 "$d/generate_bridge_input.py" "$PHASE" /tmp/a50-f344/bridge.in /tmp/a50-f344/bridge.json
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o /tmp/a50-f344/replay
+          /tmp/a50-f344/replay /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.in 2> /tmp/a50-f344/replay.log
+          python3 "$d/verify_bridge_dag.py" /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.json
+          python3 "$d/gen_hier.py" /tmp/a50-f344/bridge.dag "$d" --tag "Bridge$PHASE" --chunk 64 --group 8 --max-width 4096
+          python3 "$d/gen_finite_calls.py" "$d" "$PHASE"
+          python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
+          python3 "$d/gen_bridge_endpoint.py" "$PHASE" /tmp/a50-f344/bridge.dag /tmp/a50-f344/bridge.json "$d/Phase${PHASE}Calls.lean" "$d/Bridge${PHASE}Endpoint.lean"
+      - name: Compile original-source bridge and audit all exact interfaces
+        env:
+          PHASE: ${{ inputs.target == 'bridge1' && '1' || '2' }}
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label "f344-bridge-$PHASE" \
+            "$d/Bridge${PHASE}Endpoint.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.bridge${PHASE}Summary_good"
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.bridge${PHASE}_exec"
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.bridge${PHASE}_entry"
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.phase${PHASE}_prefix"
+          target="$(sed -n 's/^#print axioms //p' "$d/Phase${PHASE}Calls.lean" | tail -n 1)"
+          test -n "$target"
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.Phase${PHASE}.$target"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-bridge-${{ inputs.target }}
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            /tmp/a50-f344/replay.log
+            /tmp/a50-f344/bridge.in
+            /tmp/a50-f344/bridge.json
+            /tmp/a50-f344/bridge.dag
+            im-results/agent50-f344-block-transducer/Phase${{ inputs.target == 'bridge1' && '1' || '2' }}Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+            im-results/agent50-f344-block-transducer/Bridge${{ inputs.target == 'bridge1' && '1' || '2' }}Endpoint.lean
+            im-results/agent50-f344-block-transducer/HierBridge${{ inputs.target == 'bridge1' && '1' || '2' }}*.lean
           retention-days: 60
           if-no-files-found: warn
