@@ -341,6 +341,7 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "raw112_parent_theorem": "BB6.Agent47Raw112.parent_cover",
                 "remaining_residual_count": 38,
                 "raw39_transport_mode": "chunked-kernel-replay",
+                "raw39_bridge_source_sha256": exporter.sha(work / "Raw39KernelBridge.lean"),
                 "exact_at_champion_score": "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score",
                 "accepted_predecessor": {
                     "canonical40": {
