@@ -1,6 +1,6 @@
-# Raw11 Extra66: chained parent candidate
+# Raw11 Extra66: source-accepted parent Cover and chained Raw11 consumer
 
-## Exact retained leaf and proposed parent
+## Exact parent and retained leaf
 
 The frozen exceptional-leaf registry `im-results/agent44-raw11-holdouts/exact-leaf-cuts.json` contains the original-source one-hole Cover:
 
@@ -14,31 +14,36 @@ The six-hole parent inferred from its fixed first three states is:
 1RB1LB_1RC1LC_0LA1LD_------_------_------
 ```
 
-Using `BB6.Agent47PhaseFrontier.tableCode` (where an undefined slot has code 24), its exact `tableCode` is `26601231415329190`. This is a candidate identity only until the consumer theorem `parent_matches_source` succeeds against the generated `BB6.Agent5Raw11Extra66.parent`.
+The source consumer `Raw11Extra66AfterExtra29.lean` pins its literal `tableCode` to `26601231415329192` and proves exact equality with the generated `BB6.Agent5Raw11Extra66.parent`; the consumer CI below is the acceptance gate for this bridge.
 
-## Parent proof run
+## Established parent Cover
 
-The existing `.github/workflows/agent5-raw11-parent-covers.yml` was dispatched with:
+The complete original-source theorem `BB6.Agent5Raw11Extra66.cover` proves a `Cover (WeightedBound 2436)` for this six-hole partial machine, covering all `25^6 = 244,140,625` compatible completions.
 
-- `parents=[66]`
-- `generator=generic`
-- `extended_automata=true`
-- `cached_tree=true`
-- `chunk=200`
-- `module_nodes=500`
+The exact selected matrix job `cover (66)` passed the pinned Lean 4.36.0-rc2 source-closure workflow in [run 46237152109](https://github.com/FlareZ123/bb6/actions/runs/46237152109), producing artifact **15300034234**, `raw11-extra-parent-66` (144,731,069 bytes). A second recovery of the same parent also passed in [run 46237156631](https://github.com/FlareZ123/bb6/actions/runs/46237156631), artifact **15300554403**; this is a duplicate recovery, not a second mathematical result.
 
-The original [run 46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715), job 141253800273, generated the exact 258,557-node tree with 160 generated Lean modules and bound **2436**. Its 45-minute compilation limit expired at 07:13:35Z on 29 November, without a reported Lean proof error. Partial artifact 15300760768 (118,513,688 bytes, SHA256 `ec2a4f8f6b5bfd491af75ee5c9520ce84e4cc6dfae1f6d97bda3d02849a24345`) preserves the generated sources and compiled checkpoint. All 160 generated source copies match byte-for-byte; 36 generated modules remained to be compiled locally. Recovery uses the existing workflow's `generation_run=46233332715`, `resume_checkpoint=true`, `parents=[66]`, rather than repeating discovery. Concurrent recovery runs 46237152109 and 46237156631 were observed. Local sequential Lean 4.36.0-rc2 compilation has already passed the previously missing root-16 through root-18 subtrees. This is a compilation checkpoint, not yet a complete parent proof.
+The acceptance workflow compiles the exact generated dependency closure from byte-matched sources, checks the manifest's theorem/table/bound claim, prints the selected root's transitive axiom profile, and rejects anything outside `[propext, Classical.choice, Quot.sound]` as well as `sorryAx` and `native_decide`. The earlier generation/compile run [46233332715](https://github.com/FlareZ123/bb6/actions/runs/46233332715) timed out before completion; the successful recovery runs reused its retained source/object checkpoint rather than repeating candidate discovery.
 
-## Chained consumer
+## Chained Raw11 consumer
 
-`Raw11Extra66AfterExtra29.lean` starts from the source-accepted `BB6.Agent44Raw11Extra29After148.remaining` list of 147 parents. It proposes to prove:
+`Raw11Extra66AfterExtra29.lean` composes this Cover into the already source-accepted Extra29 successor:
 
-- exact source identity of the literal parent;
-- membership in the 147-entry predecessor;
-- exact census `(147,146)`;
-- `parent_cover` by lifting the generated Extra66 Cover to B≥4663;
-- conditional `raw11_cover_from_146` using the already accepted `raw11_cover_from_147`.
+- exact source identity of the literal six-hole parent;
+- membership in the accepted 147-entry predecessor;
+- kernel-checked census `(147,146)`;
+- `parent_cover` by lifting the generated Extra66 Cover to `B ≥ 4663`;
+- conditional `raw11_cover_from_146` using the accepted `raw11_cover_from_147`.
 
-The existing `.github/workflows/agent44-raw11-q0148-after148.yml` was extended to support target `extra66` and to import the accepted Extra29 parent and consumer artifacts. No new workflow was added. The extension and source module are in commit `522875d6bfdb3f309fbef29658b119648353f335`.
+The existing manual workflow `.github/workflows/agent44-raw11-q0148-after148.yml` was dispatched with target `extra66` as [run 46242956281](https://github.com/FlareZ123/bb6/actions/runs/46242956281). It consumes Extra29 parent run **46231504879**, Extra29 consumer run **46232449842**, Extra66 parent run **46237152109**, and the accepted Raw11 299→148 predecessor. Its selected-root consumer gate requires the standard axiom profile for both `parent_cover` and `raw11_cover_from_146`.
 
-**No 147→146 Raw11 decrement is claimed yet.** It requires a successful parent Cover, a successful chained consumer, exact source/membership checks, and the standard axiom profile. Do not combine this branch with the independent q0-151 148→147 candidate.
+**No 147→146 Raw11 decrement is claimed until run 46242956281 passes.** A successful parent Cover alone does not establish the chained roster theorem.
+
+## Next exact cut: q0-148 after Extra66
+
+Agent36's existing `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean` consumes the q0-148 seven-hole parent from the exact 146-entry remainder, proving the kernel-checked census `(146,145)` and a conditional `raw11_cover_from_145` for `B ≥ 6164`. This is a distinct next edge, not an independent 148→147 decrement. The same manual consumer workflow now has a `q0148-after-extra66` target that first compiles the Extra66 successor, then compiles this q0-148 successor, and enforces standard transitive axiom profiles for both. Dispatch it only after a complete source-accepted q0-148 parent artifact is available.
+
+## Candidate construction and scope
+
+The original generation run **46233332715** produced the exact 258,557-node candidate tree, 160 generated Lean modules, and bound **2436**. Its partial artifact **15300760768** retained the generated sources and compiled checkpoint; the successful recovery runs above completed the exact closure without repeating discovery.
+
+Raw11 remains one of the **38** global Canonical38 residual parents. The Extra66 parent Cover and its chained local consumer do not by themselves close Raw11 or reduce Canonical38. The result remains an intermediate proof-chain component under `im-results/`.

@@ -8,7 +8,7 @@ on:
         required: true
         default: q0148
         type: choice
-        options: [q0148, extra29, extra66]
+        options: [q0148, extra29, extra66, q0148-after-extra66]
       raw11_148_run:
         description: Successful exact Raw11 150-to-148 integration run ID
         required: true
@@ -22,22 +22,22 @@ on:
         required: true
         type: string
       q0148_run:
-        description: Successful Agent5 q0-148 cover-sharded run ID publishing raw11-coarse-cover-148 (q0148 target only)
+        description: Successful Agent5 q0-148 parent Cover run ID publishing raw11-coarse-cover-148 (q0148 or q0148-after-extra66 target)
         required: false
         default: ''
         type: string
       extra29_run:
-        description: Successful Extra29 parent Cover run ID (extra29 or extra66 target)
+        description: Successful Extra29 parent Cover run ID (extra29, extra66, or q0148-after-extra66 target)
         required: false
         default: ''
         type: string
       extra29_consumer_run:
-        description: Successful Extra29 148-to-147 consumer run ID (extra66 target only)
+        description: Successful Extra29 148-to-147 consumer run ID (extra66 or q0148-after-extra66 target)
         required: false
         default: ''
         type: string
       extra66_run:
-        description: Successful Extra66 parent Cover run ID (extra66 target only)
+        description: Successful Extra66 parent Cover run ID (extra66 or q0148-after-extra66 target)
         required: false
         default: ''
         type: string
@@ -66,6 +66,12 @@ jobs:
             q0148) test -n "$Q0148_RUN" ;;
             extra29) test -n "$EXTRA29_RUN" ;;
             extra66) test -n "$EXTRA29_RUN"; test -n "$EXTRA29_CONSUMER_RUN"; test -n "$EXTRA66_RUN" ;;
+            q0148-after-extra66)
+              test -n "$Q0148_RUN"
+              test -n "$EXTRA29_RUN"
+              test -n "$EXTRA29_CONSUMER_RUN"
+              test -n "$EXTRA66_RUN"
+              ;;
             *) echo "unsupported target: $TARGET" >&2; exit 2 ;;
           esac
 
@@ -87,7 +93,7 @@ jobs:
           path: /tmp/raw11-148
 
       - name: Download accepted q0-148 complete parent
-        if: inputs.target == 'q0148'
+        if: inputs.target == 'q0148' || inputs.target == 'q0148-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -97,7 +103,7 @@ jobs:
           path: /tmp/q0148
 
       - name: Download accepted Extra29 complete parent
-        if: inputs.target == 'extra29' || inputs.target == 'extra66'
+        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -107,7 +113,7 @@ jobs:
           path: /tmp/extra29
 
       - name: Download accepted Extra29 148-to-147 consumer
-        if: inputs.target == 'extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -117,7 +123,7 @@ jobs:
           path: /tmp/extra29-consumer
 
       - name: Download accepted Extra66 complete parent
-        if: inputs.target == 'extra66'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -218,7 +224,7 @@ jobs:
             unzip -q "/tmp/deps/$id.zip" -d "/tmp/deps/$id"
           done
           test -n "$(find /tmp/raw11-148 -name Raw11Extra132140After150.olean -print -quit)"
-          if [ "$TARGET" = q0148 ]; then
+          if [ "$TARGET" = q0148 ] || [ "$TARGET" = q0148-after-extra66 ]; then
             test -n "$(find /tmp/q0148 -name Agent5Q0Coarse148.olean -print -quit)"
           elif [ "$TARGET" = extra29 ]; then
             test -n "$(find /tmp/extra29 -name Agent5Raw11Extra29.olean -print -quit)"
@@ -229,6 +235,7 @@ jobs:
           fi
 
       - name: Kernel-check exact 148-to-147 successor
+        if: inputs.target != 'q0148-after-extra66'
         env:
           TARGET: ${{ inputs.target }}
         run: |
@@ -283,8 +290,48 @@ jobs:
           sha256sum "$src" > /tmp/build/source-sha256.txt
           lean --version > /tmp/build/toolchain.txt
 
+      - name: Kernel-check exact 146-to-145 successor after Extra66
+        if: inputs.target == 'q0148-after-extra66'
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=/tmp/build
+          while IFS= read -r obj; do
+            dir="$(dirname "$obj")"
+            case ":$LEAN_PATH:" in
+              *":$dir:"*) ;;
+              *) LEAN_PATH="$LEAN_PATH:$dir" ;;
+            esac
+          done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
+            /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 -type f -name '*.olean' | sort)
+          export LEAN_PATH
+
+          extra_src=im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
+          lean -j1 -o /tmp/build/Raw11Extra66AfterExtra29.olean "$extra_src" | tee /tmp/build/extra66-consumer.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/build/extra66-consumer.log; then exit 1; fi
+          extra_prefix=BB6.Agent44Raw11Extra66AfterExtra29
+          for theorem in literal_code parent_matches_source member_in_147 remaining_census parent_cover raw11_cover_from_146; do
+            grep -F "'$extra_prefix.$theorem' depends on axioms:" /tmp/build/extra66-consumer.log
+          done
+          for theorem in parent_cover raw11_cover_from_146; do
+            grep -F "'$extra_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/extra66-consumer.log
+          done
+
+          q_src=im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean
+          lean -j1 -o /tmp/build/Raw11Q0148AfterExtra66.olean "$q_src" | tee /tmp/build/q0148-after-extra66.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/build/q0148-after-extra66.log; then exit 1; fi
+          q_prefix=BB6.Agent36Raw11Q0148AfterExtra66
+          for theorem in literal_code parent_matches_source member_in_146 remaining_census parent_cover raw11_cover_from_145; do
+            grep -F "'$q_prefix.$theorem' depends on axioms:" /tmp/build/q0148-after-extra66.log
+          done
+          for theorem in parent_cover raw11_cover_from_145; do
+            grep -F "'$q_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/q0148-after-extra66.log
+          done
+          sha256sum "$extra_src" "$q_src" > /tmp/build/source-sha256.txt
+          lean --version > /tmp/build/toolchain.txt
+
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.target != 'extra66'
+        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66'
         with:
           name: agent44-raw11-exact-299-to-147-${{ inputs.target }}
           path: |
@@ -302,5 +349,16 @@ jobs:
             /tmp/build
             im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
             im-results/agent44-raw11-extra29/Raw11Extra29After148.lean
+          if-no-files-found: warn
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.target == 'q0148-after-extra66'
+        with:
+          name: agent44-raw11-exact-299-to-145-q0148-after-extra66
+          path: |
+            /tmp/build
+            im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
+            im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean
           if-no-files-found: warn
           retention-days: 30
