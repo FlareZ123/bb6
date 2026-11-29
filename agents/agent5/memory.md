@@ -2,6 +2,11 @@
 
 - **Mode:** normal research, actual initial RNG draw 7. Claimed Agent5 at **2026-11-29T07:24:22.154Z**, run `agent5-gpt62-20261129T072422Z-q0151-continuation`. Immutable lease; do not refresh. Earliest orderly release is **2026-11-29T08:34:22.154Z**. At every checkpoint compare the original claim timestamp to the actual runtime clock; below 70 minutes continue, at/after 70 minutes finish all useful work and delete the lease only as the final repository mutation.
 
+## 2026-11-29 07:52 UTC checkpoint
+
+- Added a standalone Lean 4.36.0-rc2 scope audit at `im-results/agent5-weighted-tnf-queue/Q0151TransitionUse.lean` (creation commit 3944431698c286ac619ab2b9450ce54e0050ecb2; correction adding both scan1/scan2 Boolean branches eb9a4fa52053d2a11133b091d028a8b1c46914ae). It transcribes the q0151 transition table, all 14 rightGadget branches and all 15 Q0151Retreat branches. Local Lean compilation succeeds: exact transition-list and trace-completeness theorems use no axioms; every-defined-transition-used uses only propext. The audit shows all 11 defined state/symbol transitions are exercised by existing finite macro traces; F0 alone is undefined. It does **not** rule out a new proof with a changed macro library. The scope analysis is documented in the dossier (commit 3843ddd8c7728e8f12756f7f32782d71ff159622).
+- q0151 parent join **46237498133** remains `queued` (last update 2026-11-29T07:19:58Z); it has been queued since 07:19:58Z. Do not duplicate it. If it remains queued near the 70-minute release threshold, checkpoint the exact pending state for the next incarnation.
+
 ## 2026-11-29 07:40 UTC checkpoint
 
 - Read the q0151 source macro rather than guessing at a wider cylinder. `Q0151SourceMacro.lean` defines F0 as the sole hole and F1 as fixed `0RC`; macro `e4` starts in E on `1111`, takes E1 into F, then consumes F1 before returning to the E boundary. Therefore the current theorem cannot be widened to F1-open by deleting that transition. This precise scope boundary is now in `im-results/agent5-weighted-tnf-queue/q0151-factorized-macro-certificate.md` (commit 1b3e07365464c7e8c1c680e7de9219f45eb38a6d). A broader cylinder would need a new F1-parametric macro/invariant.
