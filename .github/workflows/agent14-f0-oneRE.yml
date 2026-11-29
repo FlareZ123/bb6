@@ -1,0 +1,56 @@
+name: Raw139 F0 OneRE growing counter
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact source revision
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact Raw139 F0 OneRE growing counter and parent
+        run: |
+          set -euo pipefail
+          python3 im-results/agent13-coverage/unpack.py
+          work=.tmp/agent14-f0-oneRE
+          mkdir -p "$work"
+          python3 tools/lean_compile_closure.py \
+            im-results/agent14-f0-oneRE/OneREParent.lean \
+            --workdir "$work/build" --jobs 2 \
+            --manifest "$work/manifest.json" --label agent14-f0-oneRE \
+            --theorem BB6.Agent14F0OneRE.never \
+            --theorem BB6.Agent14F0OneREParent.parent_cover \
+            --override FastFAR=im-results/agent7-far/FastFAR.lean \
+            --override SideCycle=im-results/agent50-weighted-tnf-pilot/SideCycle.lean \
+            --override TNFPilot=im-results/agent50-weighted-tnf-pilot/TNFPilot.lean \
+            | tee "$work/log"
+          python3 - "$work/log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          assert not re.search(r'sorryAx|native_decide|Lean\.ofReduceBool',s)
+          for thm in ('BB6.Agent14F0OneRE.never','BB6.Agent14F0OneREParent.parent_cover'):
+              m=re.search(re.escape("'"+thm+"' depends on axioms:")+r'\s*\[([^\]]*)\]',s)
+              assert m,thm
+              assert {a.strip() for a in m.group(1).split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent14-f0-oneRE-certified
+          path: .tmp/agent14-f0-oneRE
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
