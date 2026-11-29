@@ -43,21 +43,19 @@
   },
   {
     "file": "F412TreeF10RC.lean",
-    "open": [
-      "1RB---1LC0RE1RF0LD0RE1LB1RC1RA0LD0RC",
-      "1RB1RE1LC0LD1RF0LD0RE1LB1RC---1RA0RC",
-      "1RB0RD1LC1RC1RF0LD0RE1LB1RC---1RA0RC",
-      "1RB1RD1LC1RC1RF0LD0RE1LB1RC---1RA0RC"
-    ],
+    "open": [],
     "stats": {
       "window": 2007,
       "last": 451,
       "split": 107,
-      "external": 0,
-      "open": 4,
+      "external": 4,
+      "open": 0,
       "maxWidth": 12,
       "maxSteps": 1380,
-      "states": 100496
+      "states": 100496,
+      "visitBudget": 6000,
+      "maxK": 12,
+      "ngramCap": 120000
     }
   },
   {
