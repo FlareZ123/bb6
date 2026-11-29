@@ -116,8 +116,11 @@ def main():
     assert str(raw39_manifest["workflow"]["run_id"]) == str(onele_producer["run_id"])
     assert raw39_manifest["proof_source_revision"] == onele_producer["source_revision"]
     assert raw39la_entry["source_sha256"] and raw39la_entry["olean_sha256"]
+    object_merge_path = evidence / "object-merge.json"
+    assert object_merge_path.is_file(), object_merge_path
     shutil.copy2(parent_receipt_path, evidence / "raw39-parent-accepted.json")
     shutil.copy2(raw39_manifest_path, evidence / "raw39-la-source-manifest.json")
+    shutil.copy2(object_merge_path, evidence / "raw39-object-merge.json")
 
     # Preserve only the generated Raw39 replay sources before reclaiming the
     # bulky staging directory.  A later Canonical37 closure export needs these
