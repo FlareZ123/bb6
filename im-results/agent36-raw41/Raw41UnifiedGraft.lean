@@ -68,14 +68,16 @@ theorem unified_count : unifiedRemaining.length = 122 := by decide +kernel
 
 /-- Fixed-width base-26 key, independent of enumeration order. -/
 def unifiedTableKey (p : PartialMachine) : Nat :=
-  ((List.finRange 6).flatMap fun q => [p (q,false),p (q,true)]).foldl
+  ((([0,1,2,3,4,5] : List (Fin 6))).flatMap fun q => [p (q,false),p (q,true)]).foldl
     (fun a tr => 26*a + (match tr with
       | none => 0
       | some none => 1
       | some (some mv) => 2+12*mv.write.toNat+6*mv.right.toNat+mv.next.val)) 0
 
-theorem unified_key_census :
-    (unifiedRemaining.map fun e => unifiedTableKey e.2).mergeSort = [
+/-- Exact reference key census. No sort implementation is needed by the kernel:
+each of the 122 distinct expected literal keys must occur exactly once. Together
+with unified_count this exhausts the roster. -/
+def expectedUnifiedKeys : List Nat := [
   77621317290998624, 77621526118063200, 77622779080450656, 77623614388708960, 77624032042838112,
   77625285005225568, 77761442104823776, 77761443958318432, 77761445193981536, 77761445811813088,
   77761446429644640, 77761447665307744, 77903860309369952, 77904695617628256, 77905113271757408,
@@ -100,7 +102,18 @@ theorem unified_key_census :
   80302455387068512, 80584782164397992, 80584782164398668, 80584782164399344, 80584782164400696,
   80584782164401372, 80584782164403400, 80584782164404752, 80584782164405428, 80584782164406780,
   80584782164407456, 80584782164408132, 80584782164408808, 80584782164409484, 80584782164412188,
-  80584782164412864, 80584782164413540] := by decide +kernel
+  80584782164412864, 80584782164413540]
+
+def actualUnifiedKeys : List Nat :=
+  unifiedRemaining.map fun e => unifiedTableKey e.2
+
+theorem expected_key_count : expectedUnifiedKeys.length = 122 := by decide +kernel
+
+theorem expected_keys_unique : expectedUnifiedKeys.Nodup := by decide +kernel
+
+theorem unified_key_census :
+    expectedUnifiedKeys.all
+      (fun k => (actualUnifiedKeys.filter fun a => a == k).length == 1) = true := by decide +kernel
 
 theorem unified_sound : ∀ m, TNFQuotientCompatible parent m →
     WeightedBound 1500 m ∨ ∃ e ∈ unifiedRemaining, TNFQuotientCompatible e.2 m := by
@@ -126,6 +139,8 @@ theorem raw41_cover_from_122 (B : Nat) (hB : 1500 ≤ B)
 #print axioms boundary_on_sixteen_count
 #print axioms named_in_boundary
 #print axioms unified_count
+#print axioms expected_key_count
+#print axioms expected_keys_unique
 #print axioms unified_key_census
 #print axioms unified_sound
 #print axioms raw41_cover_from_122

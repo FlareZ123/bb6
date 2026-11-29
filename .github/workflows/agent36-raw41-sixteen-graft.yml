@@ -279,6 +279,24 @@ jobs:
           build_named 'survey/008' 'LB1RB' 96 '1RB0LB_1RC1RB_0RD---_1LD1RA_------_------'
           build_named 'survey/047' 'RB0RC' 173 '1RB0RB_1RC0RC_0RD---_1LD1RA_------_------'
           build_named 'survey/005' 'LB1LB' 207 '1RB0LB_1RC1LB_0RD---_1LD1RA_------_------'
+          git rev-parse HEAD > "$SRC/source-revision.txt"
+          echo "Core dependency: canonical77-certified from run 45554648116, artifact 14997966221" > "$SRC/core-dependency.txt"
+      - uses: actions/upload-artifact@v4
+        if: inputs.target == 'unified' && success()
+        with:
+          name: raw41-unified-predecessor
+          path: .tmp/agent36-raw41-newsixteen/
+          include-hidden-files: true
+          retention-days: 45
+      - name: Check exact cumulative roster and conditional parent adapter
+        if: inputs.target == 'unified'
+        run: |
+          set -euo pipefail
+          SRC=.tmp/agent36-raw41-newsixteen
+          D=im-results/agent47-raw41-cut
+          R=im-results/agent19-raw40-cut
+          A=im-results/agent36-raw41
+          export LEAN_PATH="$SRC:/tmp/canonical77:$D:$R:im-results/agent47-rooted-tnf:im-results/agent13-coverage:im-results/agent8-coverage-contract:im-results/agent50-weighted-tnf-pilot:im-results/agent31-three-hole-tnf:im-results/agent46-raw13-cut"
           lean -o "$SRC/Raw41UnifiedGraft.olean" "$A/Raw41UnifiedGraft.lean" 2>&1 | tee /tmp/a36-unified-graft.log
           grep -F "unified_count" /tmp/a36-unified-graft.log
           grep -F "raw41_cover_from_122" /tmp/a36-unified-graft.log
