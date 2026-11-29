@@ -84,6 +84,8 @@
       --raw43-work /tmp/a25-raw43-canonical35 \
       --linked-dir /tmp/canonical37-predecessor \
       --canonical37-run-id "$CANONICAL37_RUN_ID" \
+      --raw42-run-id "${{ inputs.raw42_run_id }}" \
+      --raw43-run-id "${{ inputs.raw43_run_id }}" \
       --raw49-base /tmp/raw49-base \
       --raw49-delta /tmp/raw49-delta \
       --raw49-witness /tmp/raw49-witness \
