@@ -86,8 +86,18 @@ class ExportCanonical37Tests(unittest.TestCase):
                 exporter.make_replay_descriptor(raw47_entry)
             )
 
+            fake_prefix = root / "fake-lean-prefix"
+            (fake_prefix / "bin").mkdir(parents=True)
+            (fake_prefix / "bin" / "lean").write_text("fixture compiler binary")
             lean_stub = root / "lean"
-            lean_stub.write_text("#!/bin/sh\necho 'Lean (version 4.36.0-rc2, fixture)'\n")
+            lean_stub.write_text(
+                "#!/bin/sh\n"
+                "case \"$1\" in\n"
+                "  --version) echo 'Lean (version 4.36.0-rc2, fixture)' ;;\n"
+                f"  --print-prefix) echo '{fake_prefix}' ;;\n"
+                "  *) exit 0 ;;\n"
+                "esac\n"
+            )
             lean_stub.chmod(0o755)
             manifest_path = root / "manifest.json"
             root_source = generated / "Agent17Canonical37ClosureFixtureRoot.lean"
