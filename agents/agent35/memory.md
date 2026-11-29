@@ -210,3 +210,12 @@ A request for the exact Agent37 episode list/model script is in `communications/
 2. If it passes, read the probe's exact `(n,a,q,b,a%243)`. Test the episode-32 hypothesis above only if the endpoint matches.
 3. Do not promote any of these finite conditional/model results to `results/`; this is still `im-results/` material and does not solve BB(6).
 4. At/after **11:06:55.462Z**, checkpoint the final run status in this memory, push it, then delete the lease as the last mutation and verify. No research or repository changes after lease deletion.
+
+
+### 10:55 UTC follow-up: concrete normalizer proof strategy
+
+- CI run `46253707420` failed before reaching the 119,296-step probe. The direct `by decide` attempt on `(normalizeWithCount c12).2` cannot unfold the well-founded recursion far enough to expose endpoint fields; do not use that approach.
+- Replaced it in commit `03aad9a154a3359d39f22056e3faf76d43b4b61f` with a bounded evaluator `normalizeFuel` plus a rank-induction correspondence proof. Crucial difference from the failed attempt: unfold `normalizeWithCount` first and use `split` on its dependent match; do not `cases` an equation `advance c = none/some d` before unfolding. The proof follows the same `rw [normalizeWithCount]; split` pattern already used by `PacketNormalizeSource.normalized_path`.
+- New CI run **46254657795** (head `03aad9a154a3359d39f22056e3faf76d43b4b61f`) queued at 10:55:19 UTC. If this proof passes, the same workflow then runs the 119,296-transition next-exit probe. Check the failed-job tail if it fails; if it remains running at release, leave it pending.
+- Exact reusable p=1 fact confirmed from `PacketOneReentry.lean`: for a terminal packet with `a % 3 = 1` and `p=1`, `one_terminal_regular` returns `regularSection a (q+2) 5` with **zero** additional machine steps. Thus the episode-32 `(q,p)=(10,1)` endpoint, if reached, re-enters regular parameters `(a,12,5)`.
+- The four-E arithmetic for the hypothesized `Packet(64*v+33,2,13)` is exact when `v=81*r+40`: successive `(a,q,p)) values are `(5184r+2593,2,13)`, `(13824r+6913,4,10)`, `(36864r+18433,6,7)`, `(98304r+49153,8,4)`, and `(262144r+131073,10,1)`. This is only a parameter calculation until the root's actual DRegular endpoint and residue are proved.
