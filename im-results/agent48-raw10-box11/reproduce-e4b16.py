@@ -25,14 +25,14 @@ def run(*args):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[13,15,16],default=16)
+    ap.add_argument('--branch',type=int,choices=[13,15,16,17],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={13:(402,26785,1040,1006,7,6,21),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={13:(402,26785,1040,1006,7,6,21),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
