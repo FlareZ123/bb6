@@ -128,6 +128,9 @@ jobs:
             lean -o "$X/D2Arithmetic.olean" "$X/D2Arithmetic.lean" 2>&1 | tee /tmp/d2-first-exception.log
             lean -o "$X/D2Q4Rejoin.olean" "$X/D2Q4Rejoin.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
             lean -o "$X/BlankD2ThreeRejoins.olean" "$X/BlankD2ThreeRejoins.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$X/D2HorizonArithmetic.olean" "$X/D2HorizonArithmetic.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$X/D2Horizon.olean" "$X/D2Horizon.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean "$X/ParametricRegularWidth.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
             if grep -Eq 'sorryAx|native_decide' /tmp/d2-first-exception.log; then
               echo "Forbidden axiom or native_decide in D2 three-excursion proof"
               exit 1
