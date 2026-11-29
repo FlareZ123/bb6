@@ -177,7 +177,7 @@ theorem never (v : Bool) (m : Machine) (hm : compatible (p v) m) : NeverHalts m 
   obtain ⟨t,z,ht,h,_⟩ := arbitrary v n
   have hz : (Agent50Zipper.zrun (p v) t start).map project = some z :=
     (run_project p t start).trans h
-  cases he : Agent50Zipper.zrun p t start with
+  cases he : Agent50Zipper.zrun (p v) t start with
   | none => simp [he] at hz
   | some w =>
     have H := Agent50Zipper.zrun_sound (p v) m hm t start w he
