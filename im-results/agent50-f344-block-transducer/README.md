@@ -46,6 +46,16 @@ It has 25 X positions, 25 Y positions, and 101 fixed positions. The 50 variable 
 0,4,6,7,11,12,15,16,18,22,24,25,28,29,31,32,34,35,37,38,41,42,46,47,50,51,53,54,57,58,60,61,63,65,67,68,70,74,75,78,79,81,84,86,87,89,90,92,93,96
 ```
 
+The corresponding 50-bit vectors (coordinates ordered by increasing block position, X=1 for block 5 and Y=1 for block 9) are:
+
+```
+n=10 00110001001111100000010010000100100001010111000000
+n=11 11000111001101100110011100010011011000111000110000
+n=12 00001010110101101101101000110000000111000011100100
+n=13 11110101000001010110101101001111110001011101100110
+n=14 00101101101110100011010000100110110010110001111101
+```
+
 This is a finite-snapshot observation only. It does not yet prove that the skeleton or fixed positions persist under every macro, nor does it identify the update on the 50 Boolean coordinates. The observed macro periods (84,338,672; 253,032,652; 759,078,504; 2,277,257,530) are near tripling but do not establish an exact recurrence.
 
 ## Exact finite block transducer
