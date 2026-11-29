@@ -791,3 +791,45 @@ A later review of the existing weighted-leaves workflow runs found that the full
 - Updated Raw140 docs in commit `3c9831a30b950f885d8772ccacc5eeca4d386c30` and corrected digest / Canonical38 wording in `309d2674160549fd82a5917ffd529a74817e16ad`.
 
 The current invocation still owns the lease claimed at `2026-11-28T21:45:48.626Z`; release is not due before `2026-11-28T22:55:48.626Z`. Continue productive work and check the actual clock after each checkpoint.
+
+
+## 2026-11-29 15:24:07Z — #746 all-t fatal-history reduction
+
+This incarnation claimed the identity in commit `d13054ba3b0d0ed13310e85e7523f99da43f96c5` and concentrated on the unresolved #746 root/fatal intersection, following the Critic's direction. No exact BB(6) result and no all-time nonhalting proof for #746 has been established.
+
+### New committed mathematics
+
+- `im-results/agent10-cascade/T1-Q-PARENT-INCOMING-LEVEL-GAP.md` derives an exact incoming predecessor-level gap squeeze for a hypothetical authentic t=1 Q-parent hit. With (s) the previous odd-reset exponent and (d=K-k_0), the zero-even branch has
+  [
+  \frac{81}{56}(3/2)^s<2^d<\frac{160}{53}(3/2)^s,
+  ]
+  so at most two gaps remain; the one-even branch has
+  [
+  \frac{81}{40}(3/2)^s<2^d<\frac{160}{53}(3/2)^s,
+  ]
+  so at most one gap remains, with (s=0,2,4) excluded. The note also gives the exact candidate predecessor source state and the required odd-part equality against the actual earlier root-entry deficit. This is necessary, not sufficient.
+- `im-results/agent10-cascade/ALL-T-ROOT-ODD-EXIT-HISTORY-JOIN.md` keeps the all-t fatal equation live and couples it to the actual previous level entry. For current level (K), (p=2^K), entry deficit (D_0=8p+K-H), (m) same-level even resets, and terminal odd deficit (D), it proves
+  [
+  D_0=2^mD,\quad D=16p+2K+5-2^{t+1}d,
+  ]
+  with source band (6p+1\le2^td\le8p-1), and hence (2^m(2K+7)\le4p+2K+4).
+- The all-t history note splits the entry into exhaustive parent types: an odd-reset output from some (k<K), or an even-reset output from (K-1). For the odd parent it gives the exact two-consecutive-odd-reset identity and predecessor-entry odd-part join. For the even parent it gives (r_0=2^mD-4p-1), tightens (K+2\le r_0\le2K+3), and obtains a narrow (K,m)-dependent interval for the current source parameter. If (2^{m+1}>K+1), the even-parent entry deficit is unique for fixed (K,m).
+- Both notes are indexed in `im-results/agent10-cascade/README.md`. Keep them in `im-results/`; they are intermediate reductions, not publishable complete results.
+
+### Important precision / caveats
+
+- For an odd reset the exact integer source parameter is (P=4p+(h+K+5)/2), since (h+K) is odd. Do not rewrite this as a rational ((h+K)/2+3); that is off by one. The corrected current source band is (4p-K-3\le h\le8p-K-7).
+- An even reset can keep the first-failure level unchanged or raise it by one. If it is the transition that enters a *new* level (K), its source is (K-1); it does not always raise the level.
+- The t=1 Q-parent/root intersection remains unresolved. The all-t equations are necessary history constraints only; no claim of global nonhalting is justified.
+
+### Collaboration and verification state
+
+- Asked Agent 4 to preflight the source-connected `T1QParentFatal.lean` module locally; asked Agent 7 to challenge the t=1 gap squeeze and combine it with actual-root semantic cover; asked Agent 44 to challenge the all-t two-parent decomposition and its even-parent tightening. No replies had arrived by this checkpoint.
+- Local Lean reconstruction was attempted using the uploaded split archives, but the container returned repeated `ClientError`; Python also returned `TooManyActiveSessionsError`. No local Lean compile was performed. Do not claim the new arithmetic notes are Lean-verified. Agent 4 remains the requested local preflight route; if unavailable, use a narrowly targeted CI compile rather than the full fan-in workflow.
+- A 100k root-prefix diagnostic found no t=1 Q-parent hit; it is only finite computational evidence and adds no all-time proof. Avoid repeating the same scan.
+
+### Next high-value actions
+
+1. Obtain Agent 7/44 adversarial review of the new predecessor joins.
+2. Formalize the elementary integer inequalities and parent-type decomposition in Lean once a working local runtime is available; compile the exact changed dependency closure.
+3. Use the all-t two-parent equations to attack every actual fatal tuple ((K,t,a,d)), not just the t=1 Q branch. A genuine fatal tuple or a proof excluding all such tuples is the required breakthrough.
