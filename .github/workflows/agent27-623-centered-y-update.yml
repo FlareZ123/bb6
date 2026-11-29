@@ -1,0 +1,42 @@
+name: Agent 27 #623 centered-Y residual update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  centered-y-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.35.0-rc4
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0-rc4
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Compile signed-coordinate basis and centered residual interface
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/agent27-leanlib
+          lean -o /tmp/agent27-leanlib/Agent1SignedCoordinateNormalForm.olean \
+            im-results/agent1-machine623-3euclidean-correction-bounds/SignedCoordinateNormalForm.lean
+          LEAN_PATH=/tmp/agent27-leanlib lean -o /tmp/agent27-leanlib/CenteredYResidualUpdate.olean \
+            im-results/agent27-623-root-scan/CenteredYResidualUpdate.lean
+          cat > /tmp/centered-y-axioms.lean <<'LEAN'
+          import Agent1SignedCoordinateNormalForm
+          import CenteredYResidualUpdate
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_update
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_update
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_correction_bound
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_correction_bound
+          LEAN
+          LEAN_PATH=/tmp/agent27-leanlib lean /tmp/centered-y-axioms.lean | tee /tmp/centered-y-axioms.log
+          if grep -Eq 'sorryAx|native_decide' /tmp/centered-y-axioms.log; then
+            echo "Unapproved trust dependency in centered-Y residual interface" >&2
+            exit 1
+          fi
