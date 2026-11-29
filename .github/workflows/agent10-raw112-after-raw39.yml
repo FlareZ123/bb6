@@ -145,6 +145,7 @@ jobs:
                                         "relevant_modules": mods, "conflicts": data.get("conflicts")}, indent=2, sort_keys=True))
                   else:
                       print(json.dumps({"evidence": name, "data": data}, indent=2, sort_keys=True))
+          print("[canonical37-inventory-summary-final] " + json.dumps(summary, sort_keys=True))
           PY
 
   consume:
