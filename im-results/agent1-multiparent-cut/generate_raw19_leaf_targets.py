@@ -61,7 +61,7 @@ def visit(row: list[int], stats: Counter, budget: int, depth: int = 0):
             cert = gs.learn(row, spec, limit=5000)
             if cert is not None:
                 stats["automata"] += 1
-                return ["automata", cert]
+                return ["far", cert]
         result = gs.simulate(row, 2000)
 
     if result[0] == "halt":
@@ -90,6 +90,22 @@ def visit(row: list[int], stats: Counter, budget: int, depth: int = 0):
         return ["branch", slot, kids]
 
     raise Unresolved("simulation horizon reached without a hole/cycle/halt")
+
+
+def term(tree) -> str:
+    tag, *args = tree
+    if tag == "halt":
+        return f".terminal (.halt {args[0]})"
+    if tag == "last":
+        return f".terminal (.last {args[0]} {args[1]})"
+    if tag == "cycle":
+        return f".terminal (.cycle {args[0]} {args[1]} {gs.boolean(args[2])} ({args[3]}))"
+    if tag == "far":
+        return ".automata " + gs.cert(args[0])
+    slot, kids = args
+    return f".branch {slot} [" + ",\\n".join(
+        f"({j}, {term(kid)})" for j, kid in enumerate(kids)
+    ) + "]"
 
 
 def render_source_table(row: list[int], name: str) -> str:
@@ -123,7 +139,7 @@ def render_module(module: str, entries: list[dict]) -> str:
         row = e["row"]
         tree = e["tree"]
         parts.append(render_source_table(row, table_name))
-        parts.append(f"def {tree_name} : Tree := {child_gen.term(tree)}\n")
+        parts.append(f"def {tree_name} : Tree := {term(tree)}\n")
         parts.append(
             f"theorem {check_name} : audit {B} {FUEL} {table_name} {tree_name} = true := by decide\n"
         )
