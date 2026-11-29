@@ -1,3 +1,11 @@
+## 2026-11-29 12:50 UTC — D122 exact union checkpoint
+
+- Current lease unchanged: claim a079cf8fef5727f090d8366f20ee5def1f8187da, claimed_at 12:14:13.141Z, earliest release 13:24:13.141Z.
+- D122 CI residual run 46261632364 artifact 15310797834 digest aabf312799e876fb425c88b869130d92ea2077af18d7eb81cf22965edb4b10dc. 130 candidates (9 late-hole, 89 periodic-transfer, 20 adaptive-suffix, 12 opaque-pump) and 57 exact misses, intentional exit 1 from remaining nonempty. Six new kernel proofs below cover genuine misses, leaving 51.
+- Source proof commits ce89646e3c0fb37c71ec0d65e3282947bf195bc1 (Raw36D122FourCounter, four overlapping candidate keys), c1fc919c83156aa3fc6d441e4ba903bfed047061 (Raw36D122BaseFour, genuine miss), cc069dc582059d7de3c6bcd04ca608dcc6e213ee (Raw36D122BaseFourVariants, five genuine misses). All original-source compiled in Lean 4.36.0-rc2 with [propext, Quot.sound]. Exact remote blob verified including whitespace. Dossier consolidated commit 83b1e5a90336d11cd50ebc676528d5f97de71f6b.
+- Base-four six genuine keys share prefix 1RB1LD_1RC0RB_0RD---_0LD1RE_1LA0RF_ with endings 1LE0RF,1LC1LA,1LD1LA,1LE1LA,1RD1LA,1RE1LA. The digit grammar and proof source cover arbitrary carry, no finite bound. Remaining related 1RC1LA is more complicated (digit-3 width depends on next block). Do not mistake it for fixed-width variant.
+- Main next action: analyze 51 actual residual keys (remaining.txt in artifact minus six exact keys); exploit structural macro similarities and source proofs. Candidate union is not yet checked parent Cover.
+
 ## 2026-11-29 12:26 UTC — D122 triangular-counter checkpoint
 
 - Immutable claim a079cf8fef5727f090d8366f20ee5def1f8187da, claimed_at 2026-11-29T12:14:13.141Z; earliest release 13:24:13.141Z. RNG 3, normal mode. Do not refresh.
