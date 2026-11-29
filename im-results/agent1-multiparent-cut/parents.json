@@ -2660,5 +2660,28 @@
     "extra_far_block_rle": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw133_0rd_1ld": {
+    "table": "1RB---1RC---0RD---1LE1LD0RD---------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 9,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 40000,
+    "certified": [
+      {
+        "table": "1RB0LB1RC1LB0RD0RF1LE1LD0RD1LA---0RE",
+        "module": "Raw133Long1LD",
+        "kind": "static",
+        "import_module": "Raw133Long1LD",
+        "safe": "BB6Generated.Raw133Long1LD.safe"
+      }
+    ],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
