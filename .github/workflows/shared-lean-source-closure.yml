@@ -141,7 +141,7 @@ jobs:
           name: compiled-lean-source-closure
           path: /tmp/raw40-e1-eighteen-precompiled
       - name: Download accepted Raw40 eight-E0 closure for ten-family integration
-        if: ${{ (inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') || (inputs.preparation_profile == 'raw40-e0-manifest' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean') }}
+        if: ${{ (inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') || (inputs.preparation_profile == 'raw40-e0-manifest' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean') || (inputs.preparation_profile == 'raw40-e0-child' && inputs.root == 'im-results/agent19-raw40-cut/Raw40TenFamilyE0NineLFCount.lean') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -425,7 +425,7 @@ jobs:
             fi
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|*/Raw40A0LEE01RDExact.lean|*/Raw40A0LEE01RCExact.lean|*/Raw40A0LEE01LAExact.lean|*/Raw40A0LEE01RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RAExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean) ;;
+              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|*/Raw40A0LEE01RDExact.lean|*/Raw40A0LEE01RCExact.lean|*/Raw40A0LEE01LAExact.lean|*/Raw40A0LEE01RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RAExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0NineLFCount.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
@@ -924,7 +924,7 @@ jobs:
             --provenance-input im-results/agent47-raw114-cut/Raw114CompleteData.lean \
             --provenance-input .tmp/a46/canonical-generator-arguments.txt
       - name: Merge accepted Canonical77 and Raw40 E0Eight closures for ten-family integration
-        if: ${{ inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean' }}
+        if: ${{ (inputs.preparation_profile == 'raw40-ten-family' && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') || (inputs.preparation_profile == 'raw40-e0-child' && inputs.root == 'im-results/agent19-raw40-cut/Raw40TenFamilyE0NineLFCount.lean') }}
         run: |
           set -euo pipefail
           test -s /tmp/a46-canonical-manifest.json
@@ -1066,6 +1066,7 @@ jobs:
             */Raw40A0LEE01RFExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1RF ;;
             */Raw40A0LEE00LAExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LA ;;
             */Raw40A0LEE00LFExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LF ;;
+            */Raw40TenFamilyE0NineLFCount.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LF ;;
             */Raw40A0LEE00RAExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0RA ;;
             */Raw40A0LEE01LCExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1LC ;;
             */Raw40A0LEE01LFExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1LF ;;
@@ -1350,9 +1351,10 @@ jobs:
             # prepare_a0la.py explicitly uses agent32-raw59's generator.
             # The raw42 FastBiDFA module has a different source identity.
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
-            if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0Refinement.lean ]]; then
+            if [[ "$PROOF_ROOT" == */Raw40TenFamilyE0Refinement.lean || "$PROOF_ROOT" == */Raw40TenFamilyE0NineLFCount.lean ]]; then
               overrides+=(--source-root /tmp/raw40-merged/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-merged/manifest.json --precompiled-dir /tmp/raw40-merged/compiled)
+              provenance+=(--provenance-input /tmp/raw40-merged/manifest.json)
             elif [[ "$PROOF_ROOT" == */Raw40TenFamilyE0EightManifest.lean ]]; then
               overrides+=(--source-root /tmp/raw40-e0-eight/compiled)
               precompiled+=(--precompiled-manifest /tmp/raw40-e0-eight/manifest.json --precompiled-dir /tmp/raw40-e0-eight/compiled)
