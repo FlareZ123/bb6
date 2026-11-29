@@ -12,10 +12,13 @@ the ten-family parent source integration.
 The table below distinguishes accepted universal child bounds from
 complete *discovery-level* candidates awaiting original-source closure.
 The sixteen-child bank has common bound 20,938 and proposed conditional
-residual count 58 (`Raw40E0Sixteen.lean`, `Raw40TenFamilyE0SixteenCount.lean`).
-Five further individual exact child audits have passed since E0Eight;
-the aggregate residual theorem still requires source acceptance. The 1LA
-attaining witness proves sharpness of the candidate common bound.
+residual count 58 (`Raw40E0Sixteen.lean`,
+`Raw40TenFamilyE0SixteenCount.lean`). Adding the discovery-closed 0LF
+child gives the stronger seventeen-child candidate
+(`Raw40E0SeventeenLF.lean`) at the same sharp bound, with proposed
+conditional residual count 57; original-source audit 46286855327 is pending.
+Five further individual exact child audits have passed since E0Eight.
+The 1LA attaining witness proves sharpness of the candidate common bound.
 
 All tables have fixed entries A0=1RB, B0=1RC, C0=0RD, D0=1LD, D1=1LA;
 A1 and E0 identify the child.
@@ -42,12 +45,13 @@ A1 and E0 identify the child.
 
 E0Four was accepted in [46191252714](https://github.com/FlareZ123/bb6/actions/runs/46191252714).
 The sixteen-child bank has complete frozen open-ID partitions; individual
-source acceptance is recorded in the table. The 0LF child is a separate
-ninth-child extension of the accepted E0Eight baseline, not part of the
-E0Sixteen candidate. No unaccepted aggregate count is treated as an
-established frontier reduction.
+source acceptance is recorded in the table. The 0LF child is now the
+seventeenth child in E0SeventeenLF. E0NineLF was an earlier attempt to
+test 0LF against E0Eight alone and is superseded by the full-bank join.
+No unaccepted aggregate count is treated as an established frontier
+reduction.
 
-## 0LE / 0LF: ninth-child exact cover candidate
+## 0LE / 0LF: seventeenth-child exact cover candidate
 
 The partial table is `1RB0LE_1RC---_0RD---_1LD1LA_0LF---_------`.
 Its frozen recipe partitions all 3,309 open leaves exactly once:
