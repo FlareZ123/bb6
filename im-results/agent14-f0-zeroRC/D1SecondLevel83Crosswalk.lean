@@ -24,7 +24,7 @@ theorem frontier82_length : frontier82.length = 82 := by
 theorem cover_of_frontier82 (B : Nat)
     (hB : 1191389403583 ≤ B)
     (h8 : Cover (WeightedBound 3000) BB6.Agent6D1EightReduce.p)
-    (h9 : Cover (WeightedBound 3000) BB6.Agent6NineReduce.p)
+    (h9 : Cover (WeightedBound 3000) BB6.Agent6D1NineReduce.p)
     (h60 : Cover (WeightedBound 3000) (c 0))
     (h64 : Cover (WeightedBound 3000) (c 4))
     (h66 : Cover (WeightedBound 3000) (c 6))
