@@ -4,7 +4,7 @@ The exact source domain is matched by [Box11Core.lean](Box11Core.lean), checked 
 
 Fixed codes: [8,25,11,25,17,13,11,25,25,25,25,25], with holes denoted by 25. B1 has the 20 values [0,1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24]; E0 has 11 values [0,2,3,4,12,18,20,21,22,23,24]. All other holes have 25 choices. Total mass 20*11*25^5 = 2,148,437,500.
 
-**Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed as whole branches. E0=2 and E0=3 have new unconditional source-connected subrectangle theorems (see below).
+**Proved:** the E0=halt subrectangle of 195,312,500 tables has weighted bound 11, since the fixed authentic prefix reaches E0 after five ordinary moves. The exact source-index match and source-restricted bound have standard axioms only. The other ten E0 branches remain unclosed as whole branches. E0=2 has six fully checked B1 subrectangles (0,2,10,13,1,17), and E0=3 has seven fully checked B1 subrectangles plus a sweep bank. The largest local weighted bound is now 3005. The computed Box11 residual mass is 737,874,425 of 2,148,437,500, conditional on the exact lifted remainder census below; no full Box11 or global verdict.
 
 ## E0=2: two uniform growth families and one halt branch
 
@@ -18,7 +18,7 @@ The original SweepPumping.never_of_growth theorem transports this unbounded live
 
 Local Lean 4.36.0-rc2 compiled the new module against the recovered original Box6/Box12 objects and exact Git blobs of Box11Core and Box11BranchCore. Both growth and never use only propext and Quot.sound; the two source weighted theorems additionally use Classical.choice. No sorryAx or native_decide. New module Git blob 840f2aadab08f9ed7b49260d98a81d2ebab63ce9. The dependency ZIP SHA256s are 783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9 (15158192432) and bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706 (15250836225). No hosted acceptance yet.
 
-The three new source-certified local domains have combined mass 29,296,875. The B1=13 branch is also completely covered below; 16 other B1 values at E0=2 remain unproved as whole branches.
+The three new source-certified local domains have combined mass 29,296,875. The B1=13,1,17 branches are also completely covered below; 14 other B1 values at E0=2 remain unproved as whole branches.
 
 ## E0=2, B1=13: complete source-weighted cover
 
@@ -129,7 +129,7 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 48,828,125. Combining this arithmetic census with the new proofs at weighted bound 1005 leaves 747,640,050 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 58,593,750. Combining this arithmetic census with the new proofs at weighted bound 3005 leaves 737,874,425 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
 
@@ -154,3 +154,17 @@ lean -j1 -o E2B1Cover.olean E2B1Cover.lean
 ```
 
 The archive also preserves complete computational candidate recipes for B1=3,8,12 (110,73,108 hard witnesses respectively), including a richer run-length DFA (width 1, modulus 2, cap 2, depth 3) for B1=3 leaf [8,24,11,3,17,13,11,21,2,25,20,4]. These candidates are not counted until their entire source-connected joins compile. The new checker CodePacked.lean is independently kernel-checked but did not speed the benchmark shard (9.34s versus 8.86s old); retain the established PackedFinite checker for production.
+
+## Additional E0=2 B1 branches: complete recipe and source gate
+
+`BB6.Agent48E2B17.source_weighted` is fully locally kernel checked at weighted bound **3005**, covering all 25^5 completions of B1=17. The 9801-leaf exact partition consists of 392 halts, 1874 last holes, 6472 translated rays, 638 n-grams, and 33 sparse Block-FAR leaves (28 width two, five width four). A previously unresolved partial table `[8,22,11,17,17,13,11,13,2,24,20,25]` reaches F1 after exactly 2363 ordinary moves; the bound includes the original last-hole and weighted blank-delay lemmas. All 11 grouped hard modules, external dispatcher, 56 finite-tree shards, five grouped joins and final Cover passed; final axiom audit `[propext, Classical.choice, Quot.sound]`. No hosted gate for this branch. Source closure digest over 146 generated `.lean` files, sorted name/NUL/bytes/NUL: `aca53dff26b4e557b3f4087c82fb2152b09a9bf0120d4e53f8a832a40ab5376a`.
+
+[Reproduction script](reproduce-e2-additional.py) preserves the exact sparse width recipes and late-hole tables for B1=14,15,17,21. Use the recovered work directory and two tool archives described above. The script additionally takes original OneRA common artifact 15177894575 (SHA256 pinned in the script) and compiles six width-specific sparse models after dropping an unused import. This removes dependence on transporting the generic binary archive to a local shell. `python reproduce-e2-additional.py 17 --oneRA-zip /path/to/artifact15177894575.zip --compile` rebuilds the checked branch. The three other recipes are computationally complete but do not yet count in the proof census:
+
+| B1 | Leaves | Sparse FAR | Candidate weighted bound | Source digest |
+|---:|---:|---:|---:|---|
+| 14 | 33401 | 120 | 10005 | `b68bbd57d9cd186f1dfbe288c2a18f128698cacc494ff2d1b73a47c2ac004c2e` |
+| 15 | 20401 | 37 | 1005 | `ffa94c8e445f52ec5fd0f47e600f499457c03635bba73b34102dd8e63bc4b611` |
+| 21 | 12951 | 34 | 5005 | `5898e88c4942703476e26ddeee1764a9b851179ac0e96eec8c0a8779dfd653ee` |
+
+The B1=14 exact late first-hole times are 7373 and 7139; B1=21 has 4152. Larger original bounds are necessary, and the witness is checked by the original `PackedFinite` proof rather than treated as a simulation-based classification. Richer DFA suffix signatures reduce all new sparse proofs to widths 2–4, including two reflected B14 certificates and one B21 reflection. The B1=3,8,12 preserved recipes from the prior section are now in a single manual pinned source gate, [run 46239089297](https://github.com/FlareZ123/bb6/actions/runs/46239089297) at `5b4b63a434a1052d532457f80ce8a186d4944ddc`. Do not duplicate that run; no hosted branch acceptance claimed while it runs.
