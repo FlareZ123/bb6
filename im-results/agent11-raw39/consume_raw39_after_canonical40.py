@@ -24,6 +24,7 @@ import consume_after_canonical40 as ca
 
 c = ca.c
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+RAW57_PRIOR_NS = "BB6.Agent31Canonical41Extra63R61R67R59R122"
 TEN_TARGETS = [
     "BB6.Agent11Raw39SoleObligation.literal_source_equality",
     "BB6.Agent11Raw39SoleObligation.parent_bound_of_oneLE",
@@ -65,6 +66,74 @@ def canonical_source(work):
     ensure(prior41["remaining_residual_count"]==41,"wrong Canonical41 predecessor")
     prior40,pin40=ca.restore_canonical40(work,linked,prior41,pin41)
     ensure(prior40["remaining_residual_count"]==40,"wrong Canonical40 predecessor")
+
+    # Recreate the generated Canonical40Extra57 source and bind it to the
+    # accepted Canonical40 delta object. Raw47's transitive closure needs this
+    # source even though the parent consumer only needed its .olean.
+    delta_path = work / "canonical40-raw57" / "metadata" / str(ca.RAW57_ARTIFACT) / "delta.json"
+    ensure(delta_path.is_file(), f"missing accepted Canonical40 delta report: {delta_path}")
+    delta_report = json.loads(delta_path.read_text())
+    raw57_parent = delta_report["parent"]
+    raw57_revision = raw57_parent["revision"]
+    has_revision = subprocess.run(
+        ["git", "cat-file", "-e", f"{raw57_revision}^{{commit}}"],
+        cwd=REPO, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    ).returncode == 0
+    if not has_revision:
+        subprocess.run(["git", "fetch", "--depth=1", "origin", raw57_revision],
+                       cwd=REPO, check=True)
+    raw57_source_rel = "im-results/agent1-raw57/Raw57ParentCover.lean"
+    raw57_source = REPO / raw57_source_rel
+    raw57_source_at_revision = subprocess.check_output(
+        ["git", "show", f"{raw57_revision}:{raw57_source_rel}"], cwd=REPO
+    )
+    raw57_source_sha = hashlib.sha256(raw57_source_at_revision).hexdigest()
+    ensure(sha(raw57_source) == raw57_source_sha,
+           "tracked Raw57ParentCover source differs from accepted Raw57 parent revision")
+    raw57_object = linked / "Raw57ParentCover.olean"
+    ensure(raw57_object.is_file(), "accepted Canonical40 environment lacks Raw57ParentCover.olean")
+    raw57_object_sha = sha(raw57_object)
+    ensure(delta_report["delta_objects"]["Raw57ParentCover.olean"] == raw57_object_sha,
+           "Raw57ParentCover object differs from accepted Canonical40 delta")
+    source, source_ns, source_names = c.extra.generate(
+        ["57"], prior41, RAW57_PRIOR_NS, work
+    )
+    ensure(source_ns == ca.RAW57_NS and source.name == "Canonical40Extra57.lean",
+           "unexpected generated Canonical40Extra57 source identity")
+    accepted_root = linked / "Canonical40Extra57.olean"
+    ensure(accepted_root.is_file() and sha(accepted_root) == delta_report["root_sha256"],
+           "Canonical40Extra57 object differs from accepted delta root")
+    source_check_dir = work / "canonical40-extra57-source-check"
+    source_check_dir.mkdir()
+    recompiled_root = source_check_dir / "Canonical40Extra57.olean"
+    source_log = c.a68.compile_module(
+        source, recompiled_root, dict(os.environ, LEAN_PATH=str(linked)),
+        evidence / "canonical40-extra57-source-check.log",
+    )
+    source_profiles = c.selected.gate(source_log, source_names)
+    ensure(set(source_profiles) == set(source_names), "incomplete Canonical40Extra57 axiom report")
+    ensure(all(set(v) <= ALLOWED for v in source_profiles.values()),
+           "nonstandard Canonical40Extra57 source axioms")
+    ensure(sha(recompiled_root) == delta_report["root_sha256"],
+           "regenerated Canonical40Extra57 source does not reproduce accepted .olean")
+    shutil.copy2(delta_path, evidence / "canonical40-raw57-delta.json")
+    canonical40_source_pin = {
+        "module": "Canonical40Extra57",
+        "source_path": source.name,
+        "source_sha256": sha(source),
+        "accepted_olean_sha256": delta_report["root_sha256"],
+        "recompiled_olean_sha256": sha(recompiled_root),
+        "canonical40_delta_run_id": ca.RAW57_RUN,
+        "canonical40_delta_artifact_id": ca.RAW57_ARTIFACT,
+        "canonical40_delta_artifact_sha256": ca.RAW57_DIGEST,
+        "canonical40_delta_source_revision": delta_report["source_revision"],
+        "canonical40_delta_report_sha256": sha(delta_path),
+        "raw57_parent": raw57_parent,
+        "raw57_parent_source_path": raw57_source_rel,
+        "raw57_parent_source_sha256": raw57_source_sha,
+        "raw57_parent_object_sha256": raw57_object_sha,
+    }
+
     targets=[
         "BB6.Agent11Raw39Canonical40Membership.parent_present",
         "BB6.Agent11Raw39Canonical40Membership.distinct_from_raw47",
@@ -98,6 +167,7 @@ def canonical_source(work):
     ensure(all(set(v)<=ALLOWED for v in profiles3.values()),
            "nonstandard loose-threshold axioms")
     return linked, {"canonical40":pin40,
+                    "canonical40_source_pin":canonical40_source_pin,
                     "membership":{k:v for k,v in profiles.items()},
                     "conditional":{k:v for k,v in profiles2.items()},
                     "loose_threshold":{k:v for k,v in profiles3.items()},
