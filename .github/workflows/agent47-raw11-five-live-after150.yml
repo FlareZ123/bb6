@@ -38,15 +38,6 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
 
-      - name: Checkout artifact identity auditor
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: audit-tools
-          sparse-checkout: |
-            tools/verify_lean_artifact_union.py
-          sparse-checkout-cone-mode: false
-
       - name: Download accepted Raw11 150 object
         uses: actions/download-artifact@v4
         with:
@@ -164,6 +155,15 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      - name: Checkout artifact identity auditor
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: audit-tools
+          sparse-checkout: |
+            tools/verify_lean_artifact_union.py
+          sparse-checkout-cone-mode: false
+
       - name: Download accepted Raw11 150 object
         uses: actions/download-artifact@v4
         with:
@@ -207,7 +207,7 @@ jobs:
           repository: FlareZ123/bb6
           run-id: 46105742866
           pattern: agent44-raw11-extra28-confirmed-*
-          merge-multiple: true
+          merge-multiple: false
           path: /tmp/extra28-eight
 
       - name: Download remaining accepted Extra28 child proof objects
@@ -217,7 +217,7 @@ jobs:
           repository: FlareZ123/bb6
           run-id: 46105738773
           pattern: agent44-raw11-extra28-child-*
-          merge-multiple: true
+          merge-multiple: false
           path: /tmp/extra28-four
 
       - name: Download accepted Raw11 148 predecessor
