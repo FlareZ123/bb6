@@ -1,0 +1,81 @@
+name: Agent 50 Raw0 six-child rooted frontier
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run_id:
+        description: Successful Agent34 parent bridge source gate
+        required: true
+        type: string
+        default: '46307895623'
+  workflow_run:
+    workflows: ['Agent 50 F344 finite suffix and prefix certificates']
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.id == 46307895623 && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: agent50-f344-parent-six
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PARENT_RUN: ${{ inputs.parent_run_id || github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore only successful exact source gates
+        run: |
+          set -euo pipefail
+          [[ "$PARENT_RUN" =~ ^[0-9]+$ ]]
+          root=/tmp/a50-parent-six
+          mkdir -p "$root/inputs" "$root/output"
+          for run in "$PARENT_RUN" 46290447078 46291278969 46290441579; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+          fetch() {
+            local run="$1" name="$2" dest="$3" expected="${4:-}"
+            local id
+            id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq ".artifacts[] | select(.name == \"$name\" and .expired == false) | .id")"
+            [[ "$id" =~ ^[0-9]+$ ]]
+            if [[ -n "$expected" ]]; then test "$id" = "$expected"; fi
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "$root/inputs/$dest"
+            printf '%s %s %s\n' "$run" "$id" "$name" >> "$root/output/artifacts.txt"
+          }
+          fetch "$PARENT_RUN" f344-agent34-parent-closure base
+          fetch 46290447078 f344-f1-0LC 0LC 15322622190
+          fetch 46290447078 f344-f1-0LD 0LD 15322692129
+          fetch 46290447078 f344-f1-0RD 0RD 15322572450
+          fetch 46290447078 f344-f1-1LD 1LD 15322611387
+          fetch 46291278969 f344-f1-1RE 1RE 15322709523
+          fetch 46290441579 f344-f1-onele 1LE 15322357410
+      - name: Compile the original-source join and audit the 69-cylinder theorem
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-parent-six
+          python3 im-results/agent50-f344-f1-siblings/compile_parent_six.py "$root/inputs" "$root/output" 2>&1 | tee "$root/output/audit.log"
+          for t in new_f1_1LE_table_eq new_f1_1LE_weighted new_f1_1LE_is_new raw0F344ParentResiduals6_count raw0F344ParentFrontier6_sound; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50F344F1.ParentExtensionSix.$t"
+          done
+          for t in raw0F344ParentResiduals5_count raw0F344ParentFrontier5_sound; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50F344F1.ParentExtension.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-parent-six-closure
+          path: |
+            /tmp/a50-parent-six/output/manifest.json
+            /tmp/a50-parent-six/output/audit.log
+            /tmp/a50-parent-six/output/artifacts.txt
+            /tmp/a50-parent-six/output/compiled/
+          retention-days: 60
+          if-no-files-found: warn
