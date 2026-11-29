@@ -1,30 +1,54 @@
 #!/usr/bin/env python3
-"""Reproduce one parameterized Raw15/Raw26 depth-three cut."""
+"""Reproduce a parameterized Raw15/Raw26 cut and its existing BlockFAR leaf inputs."""
 from __future__ import annotations
+import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
+
+def generate_certified_sources(cfg, out):
+    certified = cfg.get("certified", [])
+    if not certified:
+        return
+    generator = HERE.parent / "agent13-block-far" / "generate_multi.py"
+    spec = importlib.util.spec_from_file_location("bb6_generate_multi", generator)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load BlockFAR generator: {generator}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for target in certified:
+        target_out = out / ("q0-" + target["module"].lower())
+        target_out.mkdir(parents=True, exist_ok=True)
+        module.generate(
+            target["table"], target_out, width=3, cap=2, mod=4,
+            runs=target["runs"], flip=target["flip"], name=target["module"],
+            minimize_left=False, sparse=False
+        )
+
 def main():
     if len(sys.argv) != 3 or sys.argv[1] not in CONFIG:
         raise SystemExit("usage: run.py raw15|raw26 OUTPUT_DIR")
     name, out = sys.argv[1], Path(sys.argv[2]).resolve()
     cfg = CONFIG[name]
     out.mkdir(parents=True,exist_ok=True)
+    generate_certified_sources(cfg, out)
+    targets_file = out / "targets.txt"
+    targets_file.write_text("".join(t["table"] + "\n" for t in cfg.get("certified", [])))
     binary = out / "discover"
     side = HERE.parent / "agent32-linear-side-cycle"
     subprocess.run(["g++","-std=c++17","-O3","-I",str(side),
         str(HERE/"discover.cpp"),"-o",str(binary)],check=True)
     prefix = out / "root"
     subprocess.run([str(binary),cfg["table"],str(cfg["cut"]),str(cfg["limit"]),
-        str(cfg["depth"]),str(prefix)],check=True)
+        str(cfg["depth"]),str(targets_file),str(prefix)],check=True)
     subprocess.run([sys.executable,str(HERE/"emit.py"),name,str(prefix)+".tsv",
         str(out/"generated")],check=True)
     (out/"run.json").write_text(json.dumps({
-        "parent":name,"configuration":cfg,"tsv":str(prefix)+".tsv",
-        "open":str(prefix)+".open"
+        "parent":name,"configuration":cfg,"targets_file":str(targets_file),
+        "tsv":str(prefix)+".tsv","open":str(prefix)+".open"
     },indent=2)+"\n")
 if __name__ == "__main__":
     main()
