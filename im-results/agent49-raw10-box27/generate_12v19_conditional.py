@@ -28,6 +28,7 @@ def conditional_bank(prefix,proofs,out):
         for k in range(n):
             ns=f'BB6.Agent49.Box27D12V19Counters.{name}{k}'
             entries.append(f'fromNever B {ns}.p {ns}.never')
+    # Use the exact imported tables: their theorems already quantify over compatibility with those tables.
     entries.append('fromNever B BB6.Agent49.Box27D12V19FirstFAR.table BB6.Agent49.Box27D12V19FirstFAR.never')
     entries.append('fromNever B BB6.Agent48Box27Nested.p BB6.Agent48Box27Nested.never')
     fixed='def fixedBank (B : Nat) : Array (Certified B) := BB6.Agent49.Box27ReturnBank.bank B ++ #[\n  '+',\n  '.join(entries)+'\n]\n'
