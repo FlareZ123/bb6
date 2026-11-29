@@ -141,7 +141,7 @@ The current evidence and remaining steps are:
 
 ## Update: legacy base-eight source copies restored and frontier requeued (2026-11-29 21:02 UTC)
 
-- Run **46309520400** passed the module-index/composer preflight and reached artifact merge, then failed because the legacy base-eight artifact's manifest names `raw54-root8-complete/BB6Coverage.lean` but the artifact omits that source copy. The original source is reconstructed and hash-checked by the existing Agent13 `unpack.py` step; this is a packaging-format mismatch, not a theorem failure.
+- Run **46309520400** passed the module-index/composer preflight and reached artifact merge, then failed because the legacy base-eight artifact's manifest names `raw54-root8-complete/BB6Coverage.lean` but the artifact omits that source copy. The original sources are reconstructed and hash-checked by the existing Agent13 `unpack.py` step; this is a packaging-format mismatch, not a theorem failure.
 - Patched `next/compose_root8frontier.py` to restore the seven Agent13 coverage source files from `im-results/agent13-coverage/` into the exact relative paths recorded in the legacy manifest, verifying each SHA-256 before the normal merge verifier runs. The final proof manifest also records `unpack.py` and the reconstructed source files as provenance inputs. Commit: `283c44979cdc8d7f9c0e3013b70a3df45db86305`.
 - Re-dispatched `rootEightAssemble` as run **46309805757** on main head `b4c08793af9dac9be0cb8b79281e94a319c47b34`, with the same accepted 0LB/1RB/1LC/1RD child runs. It was queued at dispatch. Next check: does merge now pass source hashes, and then does Lean compile/audit the eight-child theorem?
 
