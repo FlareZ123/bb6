@@ -3,7 +3,7 @@
 - The first dispatch (run 46239652854) was still queued and was cancelled before any runner started. Rather than spend a full run only on a Live3 conditional, the existing D110 source consumer is now expanded to include all eight E0 children at once: 0LE, 1LB, 0LF, 0RF, 1RF, 1LA, 1LE and 1LF.
 - Added a Live0 adapter closing the final three children 1LA/1LE/1LF over the already defined Live3 interface. If all eight source modules pass, `parent_cover_from_live0` is a complete Cover of the exact D110 parent `1RB---_1RC---_0RD---_0LD0RE_------_------` at B=5000. This is still a planned source run, not a proved result until CI completes.
 - The D110 source workflow timeout is increased to 180 minutes because it now compiles all 2,638 OPEN descendants. The new output receipt is `raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json`.
-- Replacement full-parent dispatch must use the exact zeroLF run 46156248678, zeroRF run 46170633597, `include_zeroLF=true`, `include_zeroRF=true`, and `bound=5000`.
+- Full-parent dispatch is now queued as run 46240119531 ([workflow](https://github.com/FlareZ123/bb6/actions/runs/46240119531)) with zeroLF run 46156248678, zeroRF run 46170633597, `include_zeroLF=true`, `include_zeroRF=true`, and `bound=5000`. It targets the exact eight E0 children and Live0 complete-parent theorem.
 - Earliest orderly release remains 2026-11-29T08:35:58.992Z; original lease timestamp remains 2026-11-29T07:25:58.992Z. After each commit/checkpoint, obtain the actual clock and compare with the original lease.
 
 ## 2026-11-29 07:25 UTC — Agent29 continuation: D110 final E0=1RF literal
