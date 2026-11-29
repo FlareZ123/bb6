@@ -7,8 +7,8 @@ on:
         required: true
         type: string
       run_code6:
-        description: "Successful child run ID for B1=0LE"
-        required: true
+        description: "Successful child run ID for B1=0LE (blank: regenerate in this job)"
+        required: false
         type: string
       run_code8:
         description: "Successful child run ID for B1=0RA"
@@ -23,8 +23,8 @@ on:
         required: true
         type: string
       run_code18:
-        description: "Successful child run ID for B1=1LE"
-        required: true
+        description: "Successful child run ID for B1=1LE (blank: regenerate in this job)"
+        required: false
         type: string
       run_code24:
         description: "Successful child run ID for B1=1RE"
@@ -35,7 +35,7 @@ permissions:
 jobs:
   compose:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Download B1=1RA source-accepted child (existing)
@@ -60,6 +60,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/2
       - name: Download B1=0LE child
+        if: inputs.run_code6 != ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-6
@@ -88,6 +89,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/14
       - name: Download B1=1LE child
+        if: inputs.run_code18 != ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-18
@@ -101,6 +103,31 @@ jobs:
           run-id: ${{ inputs.run_code24 }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/24
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate only missing child sources at the current theorem revision
+        env:
+          RUN6: ${{ inputs.run_code6 }}
+          RUN18: ${{ inputs.run_code18 }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          if [ -z "$RUN6" ] || [ -z "$RUN18" ]; then
+            g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o /tmp/agent23-far
+          fi
+          if [ -z "$RUN6" ]; then
+            mkdir -p /tmp/children/6/imports
+            node im-results/agent23-raw34-frontier/generate-c1lb-b1child.mjs /tmp/children/6/imports /tmp/agent23-far 6 100
+          fi
+          if [ -z "$RUN18" ]; then
+            mkdir -p /tmp/children/18/imports
+            node im-results/agent23-raw34-frontier/generate-c1lb-b1child.mjs /tmp/children/18/imports /tmp/agent23-far 18 300
+          fi
       - name: Merge exact source imports and compose parent
         run: |
           set -euo pipefail
@@ -139,6 +166,8 @@ jobs:
             --provenance-input im-results/agent23-raw34-frontier/Raw34D1RDLive9.lean \
             --provenance-input im-results/agent23-raw34-frontier/generate-c1lb-b1child.mjs \
             --provenance-input im-results/agent23-raw34-frontier/select-whole-slices.mjs \
+            --provenance-input im-results/agent23-raw34-frontier/c1lb-growth-auto-bank.json.gz.b64 \
+            --provenance-input im-results/agent50-raw34-plan/far.cpp \
             "$W/imports/Raw34D1RDLive9.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           grep -F "'BB6.Agent23Raw34D1RDLive9.cover_from_live9'" "$W/closure.log"
