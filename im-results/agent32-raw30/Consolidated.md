@@ -46,3 +46,5 @@ not constitute the complete ZeroLE Cover.
 
 No global roster decrement or BB(6) upper bound follows from the
 consolidation alone.
+
+The generic ancestor-pruning module is scheduled for source acceptance against all seven immutable accepted root artifacts in [run 46270003058](https://github.com/FlareZ123/bb6/actions/runs/46270003058). For the exact consolidated module, reproduce the improved4 build as in [Next.md](Next.md), then compile `Raw30FrontierPrune.lean` and `Raw30Consolidated.lean` with `LEAN_PATH` containing `improved4/` and its entire dependency closure plus the seven accepted artifact module directories. Run `prune_frontier.py` independently before the Lean diagnostic evaluation. Do not substitute an older `Raw30.olean` with the same module name.
