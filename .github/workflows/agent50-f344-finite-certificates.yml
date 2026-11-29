@@ -849,7 +849,7 @@ jobs:
           if-no-files-found: warn
 
   suffix_source:
-    if: inputs.target == 'suffix_source'
+    if: inputs.target == 'suffix_source' || inputs.target == 'compressed_suffix'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -920,6 +920,7 @@ jobs:
           run-id: ${{ inputs.pump_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore final entry DAG
+        if: inputs.target == 'suffix_source'
         uses: actions/download-artifact@v4
         with:
           name: f344-pump-entry-hierarchical-dag
@@ -951,19 +952,40 @@ jobs:
             python3 "$d/gen_hier.py" "$root/bridge${p}-bridge.dag" "$d" --tag "Bridge$p" --chunk 64 --group 8 --max-width 4096
             python3 "$d/gen_bridge_endpoint.py" "$p" "$root/bridge${p}-bridge.dag" "$root/bridge${p}-bridge.json" "$d/Phase${p}Calls.lean" "$d/Bridge${p}Endpoint.lean"
           done
-          for f in bridge0.dag bridge0.json; do
-            find "$root/bridge0" -type f -name "$f" -exec cp {} "$root/" \;
-            test -s "$root/$f"
-          done
-          for f in pump-entry.dag pump-entry.json; do
-            find "$root/pump-entry" -type f -name "$f" -exec cp {} "$root/" \;
-            test -s "$root/$f"
-          done
-          python3 "$d/verify_bridge0_dag.py" "$root/bridge0.dag" "$root/bridge0.json"
-          python3 "$d/verify_pump_entry_dag.py" "$root/pump-entry.dag" "$root/pump-entry.json"
-          python3 "$d/gen_hier.py" "$root/bridge0.dag" "$d" --tag Bridge0 --chunk 64 --group 8 --max-width 4096
-          python3 "$d/gen_hier.py" "$root/pump-entry.dag" "$d" --tag EntryPump --chunk 64 --group 8 --max-width 8192
-          python3 "$d/gen_frontier_suffix.py" "$d" "$root/bridge0.dag" "$root/bridge0.json" "$root/pump-entry.dag" "$root/pump-entry.json"
+          if [ "${{ inputs.target }}" = compressed_suffix ]; then
+            find "$root/bridge0" -type f -name bridge0.json -exec cp {} "$root/bridge0.json" \;
+            test -s "$root/bridge0.json"
+            g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o "$root/replay"
+            python3 "$d/gen_cropped_bridge0.py" "$root/bridge0.json" "$root/crop.in"
+            "$root/replay" "$root/crop.dag" "$root/crop.in"
+            python3 "$d/gen_hier.py" "$root/crop.dag" "$d" --tag CroppedBridge0 --chunk 64 --group 8 --max-width 256
+            python3 "$d/gen_chunk_root.py" "$root/crop.dag" "$d" --tag CroppedBridge0 --chunk 128
+            python3 "$d/gen_cropped_bridge0.py" "$root/bridge0.json" "$d/CroppedBridge0Endpoint.lean" --dag "$root/crop.dag" --prefixes "$d/PhasePrefixes.lean"
+            python3 "$d/generate_pump_entry_input.py" "$root/pump.in" "$root/pump.json"
+            g++ -std=c++17 -O3 "$d/suffix_frontier_scan.cpp" -o "$root/scan"
+            "$root/scan" "$root/pump.in" "$root/pump.end" > "$root/frontiers.tsv"
+            python3 "$d/compress_suffix_gap.py" "$root/pump.in" "$root/frontiers.tsv" "$root/pump.end" "$root/plan-full.json"
+            python3 "$d/hybrid_plan.py" "$root/pump.in" "$root/pump.end" "$root/plan-full.json" "$root/plan.json"
+            python3 "$d/merge_gap_banks.py" "$root/plan.json" "$root/replay" "$root/gaps.dag" "$root/roots.json"
+            python3 "$d/gen_hier.py" "$root/gaps.dag" "$d" --tag SuffixGap --chunk 64 --group 8 --max-width 256
+            python3 "$d/gen_segmented_level.py" "$root/gaps.dag" "$d" --tag SuffixGap --width 512 --chunk 128 --group 4
+            python3 "$d/gen_compressed_pump_entry.py" "$root/plan.json" "$root/roots.json" "$d"
+            python3 "$d/gen_compressed_suffix.py" "$d" "$d/F344Suffix.lean"
+          else
+            for f in bridge0.dag bridge0.json; do
+              find "$root/bridge0" -type f -name "$f" -exec cp {} "$root/" \;
+              test -s "$root/$f"
+            done
+            for f in pump-entry.dag pump-entry.json; do
+              find "$root/pump-entry" -type f -name "$f" -exec cp {} "$root/" \;
+              test -s "$root/$f"
+            done
+            python3 "$d/verify_bridge0_dag.py" "$root/bridge0.dag" "$root/bridge0.json"
+            python3 "$d/verify_pump_entry_dag.py" "$root/pump-entry.dag" "$root/pump-entry.json"
+            python3 "$d/gen_hier.py" "$root/bridge0.dag" "$d" --tag Bridge0 --chunk 64 --group 8 --max-width 4096
+            python3 "$d/gen_hier.py" "$root/pump-entry.dag" "$d" --tag EntryPump --chunk 64 --group 8 --max-width 8192
+            python3 "$d/gen_frontier_suffix.py" "$d" "$root/bridge0.dag" "$root/bridge0.json" "$root/pump-entry.dag" "$root/pump-entry.json"
+          fi
       - name: Compile and audit exact frontier-to-pump theorem
         run: |
           set -euo pipefail
@@ -973,7 +995,11 @@ jobs:
             --manifest "$root/manifest.json" --label f344-frontier-suffix \
             --theorem BB6.Agent50F344Finite.frontier_to_pump \
             "$d/F344Suffix.lean" 2>&1 | tee "$root/audit.log"
-          for theorem in frontier_to_phase0_preEvent bridge0_entry frontier_to_phase1_preEvent bridge1_entry frontier_to_phase2_preEvent bridge2_entry frontier_to_phase3_preEvent entryPumpSummary_good entryPump_end_eq frontier_to_pump f344_never_from_frontier; do
+          extra='entryPumpSummary_good entryPump_end_eq'
+          if [ "${{ inputs.target }}" = compressed_suffix ]; then
+            extra='cropped_bridge0_good compressed_pump_entry_raw compressed_pump_entry'
+          fi
+          for theorem in frontier_to_phase0_preEvent bridge0_entry frontier_to_phase1_preEvent bridge1_entry frontier_to_phase2_preEvent bridge2_entry frontier_to_phase3_preEvent $extra frontier_to_pump f344_never_from_frontier; do
             python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344Finite.$theorem"
           done
       - uses: actions/upload-artifact@v4
@@ -1036,7 +1062,7 @@ jobs:
           # Original generated source is required as well as compiled objects.
           # The closure compiler independently checks all hashes and dependencies.
           find "$root/inputs" -type f -name '*.lean' \
-            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'AnchorMacro*.lean' -o -name 'AnchorGap*.lean' -o -name 'CompressedAnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'CroppedBridge0Endpoint.lean' -o -name 'HierCroppedBridge0W512*.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' \) -exec cp {} "$d/" \;
+            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'AnchorMacro*.lean' -o -name 'AnchorGap*.lean' -o -name 'CompressedAnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'CroppedBridge0Endpoint.lean' -o -name 'HierCroppedBridge0W512*.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' -o -name 'CroppedBridge0Endpoint.lean' -o -name 'HierCroppedBridge0*.lean' -o -name 'HierSuffixGap*.lean' -o -name 'SuffixGapSummary.lean' -o -name 'PumpEntryMacro*.lean' -o -name 'PumpEntryGapPart*.lean' -o -name 'PumpEntryJoin*.lean' -o -name 'CompressedPumpEntry*.lean' \) -exec cp {} "$d/" \;
           test -s "$d/F344Suffix.lean"
           if [ "${{ inputs.target }}" = compressed_join ]; then
             test -s "$d/CompressedAnchorEndpoint.lean"
@@ -1150,10 +1176,12 @@ jobs:
           python3 "$d/generate_pump_entry_input.py" "$root/pump.in" "$root/pump.json"
           g++ -std=c++17 -O3 "$d/suffix_frontier_scan.cpp" -o "$root/scan"
           "$root/scan" "$root/pump.in" "$root/pump.end" > "$root/frontiers.tsv"
-          python3 "$d/compress_suffix_gap.py" "$root/pump.in" "$root/frontiers.tsv" "$root/pump.end" "$root/plan.json"
+          python3 "$d/compress_suffix_gap.py" "$root/pump.in" "$root/frontiers.tsv" "$root/pump.end" "$root/plan-full.json"
+          python3 "$d/hybrid_plan.py" "$root/pump.in" "$root/pump.end" "$root/plan-full.json" "$root/plan.json"
           g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o "$root/replay"
           python3 "$d/merge_gap_banks.py" "$root/plan.json" "$root/replay" "$root/gaps.dag" "$root/roots.json"
-          python3 "$d/gen_hier.py" "$root/gaps.dag" "$d" --tag SuffixGap --chunk 64 --group 8 --max-width 512
+          python3 "$d/gen_hier.py" "$root/gaps.dag" "$d" --tag SuffixGap --chunk 64 --group 8 --max-width 256
+          python3 "$d/gen_segmented_level.py" "$root/gaps.dag" "$d" --tag SuffixGap --width 512 --chunk 128 --group 4
           python3 "$d/gen_compressed_pump_entry.py" "$root/plan.json" "$root/roots.json" "$d"
       - name: Compile original-source compressed pump entry and audit
         run: |
@@ -1181,6 +1209,7 @@ jobs:
             im-results/agent50-f344-block-transducer/SuffixGapSummary.lean
             im-results/agent50-f344-block-transducer/PumpEntryGapPart*.lean
             im-results/agent50-f344-block-transducer/PumpEntryMacro*.lean
+            im-results/agent50-f344-block-transducer/PumpEntryJoin*.lean
             im-results/agent50-f344-block-transducer/CompressedPumpEntry*.lean
           retention-days: 60
           if-no-files-found: warn
