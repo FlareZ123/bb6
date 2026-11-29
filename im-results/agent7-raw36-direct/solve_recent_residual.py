@@ -7,6 +7,7 @@ import hashlib, json, pathlib, sys
 HERE=pathlib.Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'agent18-raw36-d112-far'))
 sys.path.insert(0,str(HERE.parent/'agent7-opaque-tail-pump'))
+sys.path.insert(0,str(HERE.parent/'agent7-raw36-b1le'))
 from stack_candidates import replay
 from emit_periodic import mkpush,blockpush,prefix_blocks,gram_push,check
 from emit_trace_learn import load
