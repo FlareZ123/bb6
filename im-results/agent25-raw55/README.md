@@ -62,6 +62,8 @@ The intended result is 235 explicit five-hole residuals. The source theorem `BB6
 
 The combined source gate is workflow run **46275123786** (`agent10-raw112-after-raw39.yml`), dispatched with `raw47_full=true`, `raw47_transport=sweep-extension`, and `raw55_graft=true). It regenerates and compiles RA, RB, RE, LC and the Raw55 sweep consumer in the same dependency closure, then audits the Canonical37 graft. No 235-residual or Canonical37-graft claim should be treated as source-accepted until this run succeeds.
 
+A further independently source-accepted sibling exists: E1=1RD, run 46206898206. It is intentionally not included in the current four-branch gate, so 235 is a conservative residual count. After the current gate passes, adding its six residuals is a separate refinement to 229 Raw55 residuals (265 total Canonical37 obligations), without changing the accepted Canonical37 base.
+
 The standalone RB run **46272341244** was interrupted by a runner shutdown (exit 143) after six of eight BiDFA certificates compiled; it emitted no Lean error and did not reach the final theorem audit. The combined long-running workflow rechecks RB from source, so the interrupted run is not counted as acceptance.
 
 **Historical auxiliary:** `Raw55Agent31LegacyGraft.lean` passed pinned Lean CI run 45876672004, refining an older 124-entry roster. The former Canonical64 graft is also a historical route and is not the current global frontier.
