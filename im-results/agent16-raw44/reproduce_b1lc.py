@@ -88,23 +88,32 @@ end Leaf{i}
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('output',type=Path);ap.add_argument('--tree',type=Path);ap.add_argument('--threshold',type=int,default=145);ap.add_argument('--module-nodes',type=int,default=3000);ap.add_argument('--pump-emitter',type=Path,default=HERE.parent/'agent19-raw40-cut'/'emit_autopump.py');a=ap.parse_args()
+    global NS, PREFIX, OPEN
+    ap=argparse.ArgumentParser();ap.add_argument('output',type=Path);ap.add_argument('--b1',default='1LC');ap.add_argument('--c1');ap.add_argument('--witnesses',type=Path);ap.add_argument('--tree',type=Path);ap.add_argument('--threshold',type=int,default=145);ap.add_argument('--module-nodes',type=int,default=3000);ap.add_argument('--pump-emitter',type=Path,default=HERE.parent/'agent19-raw40-cut'/'emit_autopump.py');a=ap.parse_args()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    data=json.loads(a.tree.read_text() if a.tree else subprocess.check_output(['node',str(HERE/'canonical_search.cjs'),'{"b1":"1LC"}']))
-    assert data['root']=='1RB---_1RC1LC_0RD---_1LD1LB_------_------' and data['cut']==4 and not data['boundary'] and not data['stats']['known']
-    W=json.loads(gzip.decompress((HERE/'1LC-closed-witnesses.json.gz').read_bytes()));fixed={};B=data['stats']['maxQuery']+6
+    options={'b1':a.b1}
+    if a.c1: options['c1']=a.c1
+    stem=('Raw44B1LC' if a.b1=='1LC' else 'Raw44B1'+a.b1)+('C1'+a.c1 if a.c1 else '')
+    PREFIX=stem+'Closed'; NS='BB6.Agent16'+PREFIX
+    OPEN=OPEN.replace('BB6.Agent16Raw44B1LCClosed',NS)
+    data=json.loads(a.tree.read_text() if a.tree else subprocess.check_output(['node',str(HERE/'canonical_search.cjs'),json.dumps(options)]))
+    root='1RB---_1RC'+a.b1+'_0RD'+(a.c1 or '---')+'_1LD1LB_------_------'
+    assert data['root']==root and not data['boundary'] and not data['stats']['known']
+    wpath=a.witnesses or (HERE/'1LC-closed-witnesses.json.gz' if (a.b1,a.c1)==('1LC',None) else None)
+    W=json.loads(gzip.decompress(wpath.read_bytes()) if wpath.suffix=='.gz' else wpath.read_text()) if wpath else dict(pump=[],far=[],deep=[],counter=[],cycle=[])
+    fixed={};B=data['stats']['maxQuery']+6
     def write(name,imports,body,opened=True):
         (out/(name+'.lean')).write_text(''.join(f'import {m}\n' for m in sorted(set(imports)))+(OPEN if opened else '')+body+(f'\nend {NS}\n' if opened else ''))
     # Compact exact witness data, checked by the same kernel as ordinary leaves.
     for j in range(0,len(W['pump']),16):
-        rows=W['pump'][j:j+16];mod=f'Raw44B1LCPump{j//16:02}';tmp=out/(mod+'.jsonl');tmp.write_text(''.join(json.dumps(row)+'\n' for row in rows))
-        (out/(mod+'.lean')).write_text(subprocess.check_output([sys.executable,str(a.pump_emitter),str(tmp),'BB6.Agent16Raw44B1LCPump'],text=True));tmp.unlink()
-        for i,t,*_ in rows: fixed[t]=(mod,f'BB6.Agent16Raw44B1LCPump.Leaf{i}.table',f'BB6.Agent16Raw44B1LCPump.Leaf{i}.never')
-    mod='Raw44B1LCFARDirect';write(mod,['FastFAR'],'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace BB6.Agent16Raw44B1LCFAR\nopen BB6Coverage BB6Coverage.FAR\n'+''.join(far_src(*r) for r in W['far'])+'end BB6.Agent16Raw44B1LCFAR\n',False)
-    for i,t,*_ in W['far']: fixed[t]=(mod,f'BB6.Agent16Raw44B1LCFAR.Leaf{i}.table',f'BB6.Agent16Raw44B1LCFAR.Leaf{i}.never')
+        rows=W['pump'][j:j+16];mod=f'{stem}Pump{j//16:02}';tmp=out/(mod+'.jsonl');tmp.write_text(''.join(json.dumps(row)+'\n' for row in rows))
+        (out/(mod+'.lean')).write_text(subprocess.check_output([sys.executable,str(a.pump_emitter),str(tmp),'BB6.Agent16'+stem+'Pump'],text=True));tmp.unlink()
+        for i,t,*_ in rows: fixed[t]=(mod,f'BB6.Agent16{stem}Pump.Leaf{i}.table',f'BB6.Agent16{stem}Pump.Leaf{i}.never')
+    mod=stem+'FARDirect';write(mod,['FastFAR'],'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace BB6.Agent16'+stem+'FAR\nopen BB6Coverage BB6Coverage.FAR\n'+''.join(far_src(*r) for r in W['far'])+'end BB6.Agent16'+stem+'FAR\n',False)
+    for i,t,*_ in W['far']: fixed[t]=(mod,f'BB6.Agent16{stem}FAR.Leaf{i}.table',f'BB6.Agent16{stem}FAR.Leaf{i}.never')
     for i,t,k in W['deep']:
         r=json.loads(subprocess.check_output(['node','-e','const s=require(process.argv[1]); const p=process.argv[2].replaceAll("_","").match(/.../g).map(s.enc); console.log(JSON.stringify(s.ngram(p,Number(process.argv[3]),2000000)))',str(HERE/'canonical_search.cjs'),t,str(k)]));assert r['ok']
-        mod='Raw44B1LCDeep'+str(i);name=NS+'.Deep'+str(i);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+ngram_src(name,t,k,r['edges'],r['ids']),False);fixed[t]=(mod,name+'.table',name+'.never')
+        mod=stem+'Deep'+str(i);name=NS+'.Deep'+str(i);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+ngram_src(name,t,k,r['edges'],r['ids']),False);fixed[t]=(mod,name+'.table',name+'.never')
     for i,t,p,n in W['counter']:fixed[t]=('Raw44B1LC96Counter',p,n)
     cycles={t:f'.closed (.cycle {e} {k} {str(r).lower()} ({b}))' for _,t,e,k,r,b in W['cycle']}
     assert set(fixed)|set(cycles)=={t[0] for t in data['hard']}
@@ -170,7 +179,7 @@ theorem support : TNFSupport parent initialCut := by
         for j in range(0,len(ng),32):
             mod=name+'NG'+str(j//32);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+''.join(ng[j:j+32]),False);imports.add(mod)
         write(name,imports,'\n'.join(body));modules.append(name);return name
-    top=emit_module(data['tree'],p0,cut0,'parent','Root',True)
+    top=emit_module(data['tree'],p0,cut0,'parent','Root',data['tree'][0]=='b')
     write(PREFIX+'Assembled',[top],f'''theorem frontier (m : Machine) (hm : TNFQuotientCompatible parent m) :
     WeightedBound bound m ∨ ∃ e ∈ residuals parent initialCut cutRoot, TNFQuotientCompatible e.2 m :=
   Agent46CanonicalCut.sound bound parent initialCut cutRoot (by decide) support root_ok nohalt cutRoot_checked m hm
