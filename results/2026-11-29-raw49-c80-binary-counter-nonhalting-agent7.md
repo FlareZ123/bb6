@@ -41,7 +41,7 @@ operatorname{run}(C(n,w),,118+18n+8operatorname{lead}(w))
 ]
 for every (ngeq 0) and every finite binary word (w). This is not a bounded simulation: the proof decomposes the transition sequence into a setup, a rightward block sweep, a carry/erase phase, a leftward sweep, and a final return. The carry lemma is by induction on arbitrary (w), including the all-ones overflow case.
 
-The authentic blank run reaches (C(1,[1])) after exactly 124 primitive steps. Set (w_0=[1]), (w_{k+1}=operatorname{inc}(w_k)), and (C_k=C(k+1,w_k)). The recurrence gives an infinite sequence of defined runs from (C_0), each with strictly positive cost (at least 136 steps). Thus the partial machine's blank orbit never queries A1 and never halts. Every compatible total completion follows this same orbit.
+The authentic blank run reaches (C(1,[1])) after exactly 124 primitive steps. Set (w_0=[1]), (w_{k+1}=operatorname{inc}(w_k)), and (C_k=C(k+1,w_k)). The recurrence gives an infinite sequence of defined runs from (C_0), each with strictly positive cost (at least 136 steps). Along the actual blank-start sequence (n\\geq1), every macro has cost at least 136 steps (the general recurrence is positive for every (n\\geq0)). Thus the partial machine's blank orbit never queries A1 and never halts. Every compatible total completion follows this same orbit.
 
 ## Formal verification
 
