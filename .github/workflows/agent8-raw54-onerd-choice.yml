@@ -360,7 +360,11 @@ jobs:
             python "$D/next/compose_lc.py" prefix "$W" "$RUNS" /tmp/onelc-tree/tree.json 2>&1 | tee /tmp/onelc-join.log
             NS=BB6.Agent8Raw54.LCChoiceRootClosed.cover
           fi
-          python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS"
+          if [[ "$MODE" == lcAssemble ]]; then
+            python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS" "BB6.Agent8Raw54.root_cover_of_eight_and_remaining12_at"
+          else
+            python im-results/agent4-raw109/audit_axioms.py /tmp/onelc-join.log "$NS"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
