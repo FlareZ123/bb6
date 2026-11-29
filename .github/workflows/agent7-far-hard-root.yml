@@ -321,7 +321,7 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet z3-solver
           python3 im-results/agent50-f344-block-transducer/block_far_smt.py \
-            --min-dfa 1 --max-dfa 3 --timeout-ms 60000 \
+            --min-dfa 1 --max-dfa 1 --timeout-ms 30000 --no-reflect \
             --candidate-out /tmp/f344-block-far-candidate.json \
             > /tmp/f344-block-far-search.out 2> /tmp/f344-block-far-search.log
           cat /tmp/f344-block-far-search.log
