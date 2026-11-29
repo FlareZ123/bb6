@@ -1,0 +1,90 @@
+name: Agent6 Raw139 D0=19 exact child Covers
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Pinned repository source
+        required: true
+        type: string
+      core_run_id:
+        description: Run containing agent6-raw139-d9-core
+        required: true
+        type: string
+        default: '46137436779'
+      child_code:
+        description: E0 code
+        required: true
+        type: choice
+        options: ['0','4','8','9','10','16','18','20','21','22','23']
+        default: '21'
+      bound:
+        description: Weighted bound (40000, or larger for longer first arrivals)
+        required: true
+        type: string
+        default: '40000'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CODE: ${{ inputs.child_code }}
+      BOUND: ${{ inputs.bound }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent6-raw139-d9-core
+          run-id: ${{ inputs.core_run_id }}
+          github-token: ${{ github.token }}
+          path: .tmp/a6-d19
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate exact proof DAG
+        run: |
+          set -euo pipefail
+          work="$(realpath .tmp/a6-d19)"
+          dossier="$PWD/im-results/agent6-raw139-d1-zeroRD/d19-pipeline"
+          fast="$dossier/../d6-pipeline"
+          chmod +x "$work/pipeline/"{cert_census,strong,strong_emit}
+          cp "$fast/"{D1PackedTable,D1Direct,NGramSparseEdges}.lean "$work/core/"
+          cp "$dossier/../d10-pipeline/D1DirectTraceCycle.lean" "$work/core/"
+          python3 "$dossier/prepare_d19.py" "$work" "$CODE" "$BOUND" "$dossier"
+      - name: Kernel-check all certificate modules and parent
+        run: |
+          set -euo pipefail
+          work="$(realpath .tmp/a6-d19)"
+          core="$work/core"
+          root="$work/d19c$CODE"
+          ns="D19C$CODE"
+          export LEAN="$HOME/.elan/bin/lean"
+          export JOBS=2
+          mkdir -p "$root/extra"
+          for m in D1PackedTable D1Direct NGramSparseEdges D1DirectTraceCycle; do
+            (cd "$core" && LEAN_PATH="$core" "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$root/extra/$m.log"
+            cp "$core/$m.lean" "$core/$m.olean" "$root/extra/"
+          done
+          python3 "$work/pipeline/compile_groups.py" "$work" "$core" "$ns" | tee "$root/compile.log"
+          grep -F "FINAL" "$root/compile.log"
+          grep -F " 0 []" "$root/compile.log"
+          test -s "$root/src/${ns}Parent.olean"
+          grep -F "'$ns.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$root/src/logs/${ns}Parent.log"
+          ! grep -REq 'sorryAx|ofReduceBool' "$root/src/logs" "$root/extra"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent6-raw139-d19-c${{ inputs.child_code }}-certified
+          path: |
+            .tmp/a6-d19/d19c${{ inputs.child_code }}/src
+            .tmp/a6-d19/d19c${{ inputs.child_code }}/extra
+            .tmp/a6-d19/d19c${{ inputs.child_code }}/compile.log
+            .tmp/a6-d19/d19c${{ inputs.child_code }}/census.log
+            .tmp/a6-d19/d19c${{ inputs.child_code }}/recipes.tsv
+          retention-days: 14
