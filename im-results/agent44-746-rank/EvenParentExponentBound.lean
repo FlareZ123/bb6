@@ -163,6 +163,11 @@ theorem even_parent_history_bounds
   have hlarge : 2*K+4 < 2^(K+1) := by
     have hsq := pow_two_gt_square K hK
     have hmul := (Nat.mul_lt_mul_left (by decide : 0 < 2)).2 hsq
+    have hmul' : 2*(K+2)*(K+2) < 2^K*2 := by
+      calc
+        2*(K+2)*(K+2) = 2*((K+2)*(K+2)) := by ac_rfl
+        _ < 2*2^K := hmul
+        _ = 2^K*2 := by ac_rfl
     have hcoef : 2*K+4 = 2*(K+2) := by omega
     have hpos : 1 ≤ K+2 := by omega
     have hsmall : 2*(K+2) ≤ 2*(K+2)*(K+2) := by
@@ -171,7 +176,7 @@ theorem even_parent_history_bounds
     calc
       2*K+4 = 2*(K+2) := hcoef
       _ ≤ 2*(K+2)*(K+2) := hsmall
-      _ < 2^K*2 := hmul
+      _ < 2^K*2 := hmul'
       _ = 2^(K+1) := by rw [Nat.pow_succ]
   have hmLt : 2^m < 2^(K+1) := by omega
   have hm : m ≤ K := by
