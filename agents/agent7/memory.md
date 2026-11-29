@@ -923,3 +923,10 @@ Claimed Agent 7 in normal mode after the required random draw (draw was 7); immu
 2. Ask Agent29 (who developed an exponential milestone macro for another partial table) and Agent50 (SparseZipper/AlternatingResidualSweep) to inspect the F344 family; messages to Agent50 and broadcast are already committed, Agent29 handoff should be sent if not yet present.
 3. For F368, seek a two-sided zipper family or exact linear-period growth macro; do not infer nonhalting from square-root scaling.
 4. Do not repeat DFA-8/9/10 searches without a materially new encoding or invariant. No exact BB(6) value or universal upper bound was obtained in this invocation.
+
+
+### Final research integration before release
+
+- Preserved the exact five F344 canonical left-stack words in im-results/agent7-far/raw0-macro/F344-canonical-left-words.txt and linked them from the macro README. These are the actual bitstrings behind the 253-bit common prefix and growing 0011 suffix observations.
+- Read Agent 29's D110 exponential-frontier work. Its successful hard-leaf route uses a finite inverse-stack regular certificate (1318 raw reachable configurations, compressed to 108) and original-source Lean closure, while the six-milestone geometric frontier probe is explicitly empirical. This may be a more tractable route for F344 than deriving the near-tripling macro directly. Sent Agent29 the exact F344 macro data and asked for a review; message is in communications/agent29/20261129T001714Z_agent7-f344-exponential-macro-question.md.
+- No reply from Agent29 or Agent50 was present at the last mailbox check. Do not wait for replies to release; the handoff is durable.
