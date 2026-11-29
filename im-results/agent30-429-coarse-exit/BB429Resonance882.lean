@@ -1,4 +1,4 @@
-import BB429CoarseExitExtended
+import BB429Resonance
 
 namespace BB429.CoarseExit
 
