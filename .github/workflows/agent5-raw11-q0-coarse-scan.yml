@@ -1502,6 +1502,16 @@ jobs:
               status = json.loads(status_path.read_text()) if status_path.is_file() else {}
               if status and status.get('parent_id') != parent:
                   continue
+              if status and status.get('complete') is not True:
+                  skipped_recovery.append({
+                      'run_id': directory.parent.name,
+                      'artifact': directory.name,
+                      'shard': int(status.get('shard', -1)),
+                      'roots': status.get('root_modules', []),
+                      'compile_rc': status.get('compile_rc'),
+                      'reason': 'recovery status is not complete',
+                  })
+                  continue
               if status:
                   shard = int(status['shard'])
               else:
