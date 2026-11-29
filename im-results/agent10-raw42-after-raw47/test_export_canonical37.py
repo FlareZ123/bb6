@@ -388,7 +388,7 @@ class ExportCanonical37Tests(unittest.TestCase):
                 # Build the Canonical37 linked environment and final proof evidence.
                 for module, content_value in {
                     exporter.ROOT_MODULE: b"root-object",
-                    "Raw39KernelBridge": b"raw39-bridge-object",
+                    "Raw39Canonical40Bridge": b"raw39-bridge-object",
                     "Raw47KernelBridge": b"raw47-bridge-object",
                 }.items():
                     (canonical / f"{module}.olean").write_bytes(content_value)
@@ -418,15 +418,15 @@ class ExportCanonical37Tests(unittest.TestCase):
                     "Raw39LAComplete": generated / "Raw39LAComplete.lean",
                     "Canonical40Extra57": generated / "Canonical40Extra57.lean",
                     "Raw57ParentCover": raw57_source,
-                    "Raw39KernelBridge": generated / "Raw39KernelBridge.lean",
+                    "Raw39Canonical40Bridge": generated / "Raw39Canonical40Bridge.lean",
                     "Raw47KernelBridge": generated / "Raw47KernelBridge.lean",
                     raw39_stage: generated / f"{raw39_stage}.lean",
                     raw47_stage: generated / f"{raw47_stage}.lean",
                 }
                 imports = {
                     exporter.ROOT_MODULE: ["Raw47KernelBridge"],
-                    "Raw47KernelBridge": ["Raw39KernelBridge", raw47_stage],
-                    "Raw39KernelBridge": ["Raw39LAComplete", "Canonical40Extra57", raw39_stage],
+                    "Raw47KernelBridge": ["Raw39Canonical40Bridge", raw47_stage],
+                    "Raw39Canonical40Bridge": ["Raw39LAComplete", "Canonical40Extra57", raw39_stage],
                     "Raw39LAComplete": [],
                     "Canonical40Extra57": ["Raw57ParentCover"],
                     "Raw57ParentCover": [],
