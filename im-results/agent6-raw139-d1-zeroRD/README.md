@@ -64,9 +64,15 @@ D1=0RD cylinder.  The exported theorem uses only `propext`, `Classical.choice`,
 and `Quot.sound`.  This is a conditional frontier theorem rather than a claim that all
 102 grandchildren are already decided.
 
-## Strongest checked frontier: 82 explicit obligations
+## Strongest checked frontier: 81 explicit obligations
 
-**CI [46260953188](https://github.com/FlareZ123/bb6/actions/runs/46260953188) accepts [D1SecondLevel82Closed.lean](D1SecondLevel82Closed.lean)**, artifact 15310796964. It supplies the accepted D6 C2 weighted-3000 Cover to the 83-interface below. The only remaining hypotheses are Covers at B of the 82 exact entries of `BB6.Agent6D1SecondLevel82Closed.F.frontier`, for B ≥ 3000. D10 C6 also independently has a complete weighted-40000 Cover (CI 46260505441, artifact 15311051197); the 81-only wrapper [D1SecondLevel81Closed.lean](D1SecondLevel81Closed.lean) awaits integration gate 46267412879. Neither interface changes the global canonical37 roster.
+**CI [46267412879](https://github.com/FlareZ123/bb6/actions/runs/46267412879) accepts [D1SecondLevel81Closed.lean](D1SecondLevel81Closed.lean)**. At B ≥ 40000, its exact 81-entry frontier supplies all remaining Cover hypotheses. It integrates the independently accepted D10 C6 Cover. Remaining second-level entries: D0=2 (11), D0=6 (4), D0=10 (10), D0=16 (12), D0=17 (12), D0=18 (19), D0=19 (13). This is a conditional frontier theorem, not a full Raw139 or canonical roster closure.
+
+The [D19 pipeline](d19-pipeline/README.md) has reduced its 23,277 initial open candidates to four unresolved trajectories, nine exceptional candidates with replay witnesses, and eleven candidate-complete E0 branches. These are discovery claims until the exact child proof DAGs pass the kernel.
+
+### Accepted 82-obligation predecessor
+
+**CI [46260953188](https://github.com/FlareZ123/bb6/actions/runs/46260953188) accepts [D1SecondLevel82Closed.lean](D1SecondLevel82Closed.lean)**, artifact 15310796964. It supplies the accepted D6 C2 weighted-3000 Cover to the 83-interface below. The only remaining hypotheses are Covers at B of the 82 exact entries of `BB6.Agent6D1SecondLevel82Closed.F.frontier`, for B ≥ 3000. D10 C6 also independently has a complete weighted-40000 Cover (CI 46260505441, artifact 15311051197); the 81-only wrapper [D1SecondLevel81Closed.lean](D1SecondLevel81Closed.lean) passed integration gate 46267412879. Neither interface changes the global canonical37 roster.
 
 ### Accepted 83-obligation predecessor
 
