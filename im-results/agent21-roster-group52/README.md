@@ -48,7 +48,16 @@ Thus a single actual `WeightedBound` for member 0 supplies all four community-li
 - The generic `RosterWeighted.lean` dependency passed original-source closure in run 46295338688. The first group-52 root run (46296953331) exposed two syntactic clock-goal mismatches at the zero offsets; commit `85eb04c` normalizes those goals with `simpa`. The corrected root module passed original-source closure in [run 46297136997](https://github.com/FlareZ123/bb6/actions/runs/46297136997), satisfying the 18-profile threshold without `sorryAx`; the reported axioms are the standard `propext`, `Classical.choice`, and `Quot.sound`.
 - Even after source acceptance, this only collapses four literal obligations to one conditional representative obligation. It does not establish a bound for member 0, classify the remaining members of the 515-group list, authenticate a Canonical37 address, or change the accepted global roster.
 
-## Representative-machine exploration\n\nMember 0 (F301) has a reproducible deterministic blank-tape run of (10^9) transitions without a halt. The run records 49,999,958 visits to state E, all on symbol 0, and 319,972 returns to the A0 macro-checkpoint. Its left frontier expands in a recurring gap pattern. These are computational observations only, not a nonhalting proof. See [F301_exploration.md](F301_exploration.md), [the C++ simulator](F301_exploration.cpp), [the exact cycle-search tool](F301_cyclecheck.cpp), and [the billion-step checkpoint summary](F301_1e9_summary.txt).\n\n## Reproduction
+## Representative-machine decision programme
+
+Member 0 (F301) remains unresolved. Its previous billion-transition simulation and cycle search are documented in [F301_exploration.md](F301_exploration.md). The new work replaces primitive simulation by two exact, clock-preserving reductions:
+
+- [F301Section.lean](F301Section.lean), accepted in [original-source CI 46305319188](https://github.com/FlareZ123/bb6/actions/runs/46305319188) at commit `5b346f3a`. Four left cases and five right cases cover every A-section, including an arbitrary-length B1 sweep. The unique terminal pattern is `0 1^k 0 111` with primitive halt-attempt clock `k+5`. `blank_section_halt_iff_f301` proves equivalence to the literal's physical blank computation, and `all_group52_weighted_f301` conditionally transfers an all-time exclusion to all four group members.
+- [F301Phase.lean](F301Phase.lean) further collapses the entire odd-head phase using the left prefix code `00`, `01`, `100`, `101`, `11`, with only `01` and `101` continuing. Each consumes at least two left bits, hence the left normalization always terminates. After ten primitive steps the blank root is the even phase with both stacks empty and right head pair `01`. `EvenHalt` is exactly the remaining primitive halting clock, including the ten-step offset. Local model compilation succeeds without `sorryAx`; the original-source CI audit is pending.
+
+The remaining mathematical obligation is to prove that the even-phase recurrence avoids its unique fatal right pattern. Finite simulation, one-sided projections, and finite-window overapproximations do not establish this. No machine verdict or global roster decrement is claimed.
+
+## Reproduction
 
 Use the existing manual source-closure workflow; no new workflow is introduced:
 
@@ -59,4 +68,4 @@ Use the existing manual source-closure workflow; no new workflow is introduced:
 - minimum printed theorem profiles: 18
 - toolchain: Lean 4.36.0-rc2
 
-The local Lean 4.36.0-rc2 executable was reconstructed and version-checked. A local repository source checkout was unavailable because direct GitHub DNS resolution failed; therefore the exact transitive source compile and axiom audit are delegated to the one targeted existing manual CI run. Until the dependency and this root run succeed, the weighted declarations remain pending source acceptance.
+For F301Section.lean and F301Phase.lean use the same workflow and preparation profile, with theorem suffix `_f301` (eight targets) or `_phase301` (seven targets). The exact section proof is source-accepted; the even-phase proof awaits its own audit. The local Lean executable was reconstructed from the provided archive; local tests used copied source semantics because direct GitHub cloning was unavailable.
