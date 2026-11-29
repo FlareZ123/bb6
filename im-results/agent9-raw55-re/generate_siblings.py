@@ -12,6 +12,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
+        else json.loads((ROOT/"lf_more_subparents.json").read_text())[TAG] if TAG in ("LF0LC","LF1LC","LF0RF","LF1RD")
         else json.loads((ROOT/"siblings.json").read_text())[TAG])
 OUT = ROOT / ("generated-"+TAG.lower())
 OUT.mkdir(exist_ok=True)
