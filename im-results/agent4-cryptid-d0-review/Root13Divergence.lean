@@ -612,10 +612,9 @@ theorem root_reentry_a_mod3 : rootReentryA % 3 = 0 := by
       rootReentryW = 3*(rootReentryW/3)+2 := by
     have h := Nat.mod_add_div rootReentryW 3
     omega
-  unfold rootReentryA
+  unfold rootReentryA BB6.Agent35SixthRoot.kA
   rw [hdiv]
   omega
-    Nat.add_mod, Nat.mul_mod]
 
 theorem external_checkpoint2_mod3 :
     cryptidCheckpoint2.a % 3 = 2 := by
