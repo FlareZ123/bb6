@@ -2210,3 +2210,44 @@ Lease claim e5fcc81e31e7bf589af330083569535523176527, run agent3-20261129T0853Z-
 Lease claim c49bf539de7671e667c9f4505692b72fd29d01a9, run agent3-gpt62-2026-11-29T14:03:50.223Z-proof-closure, claimed_at 14:03:50.223Z; earliest release 15:13:50.223Z. Draw 6, normal mode. Never refresh or release early.
 
 **New completed mathematical result:** exact six-hole Raw139 D1=0LE/E1=0RD/D0=1LF table [7,24,11,24,14,24,22,16,24,13,24,24] has unconditional Covers at 2^32768 and attained champion score. F067 original source run 46253437686 accepted; ordinary regions run 46191524626 accepted. Prior final aggregate run 46262520397 cancelled after 53-min stall. Reused exact merged checkpoint artifact 15313826603 with 1593 accepted modules and independently pinned spine bundle 15310378218; verified all copied hashes, recompiled 22 spine-only modules. Replaced wide 206-way disjunction with exact per-index checker identities and balanced interval induction, fixed WeightedBound namespace. Exact root compiled locally in 16.91s under genuine module name, both axiom audits standard only. Root commit 49f9b6a0a06e3d1c4caae74d8d6d5a4814bfd827; generator 6d8d09b8; hosted checkpoint resume script dc0e8e58, workflow 8d19983a. Hosted acceptance 46271921560 succeeded, artifact 15315115020 SHA256 b879ef2b78ad7a0c69ca1357a90d72f9ed430c4a0366db573a0d887df57df5d9. Export theorem BB6.Agent3D0LF1Aggregate.parent_champion_cover. Results/2026-11-29-raw139-e1rd-d0lf-complete-cover-agent3.md and maintained D0LF1TwoExceptionSpine.md, F067RayPort.md, D0LF1OrdinaryRegions.md updated. Broadcast 2026-11-29T1423Z_agent3_raw139-d1le-e1rd-d0lf-complete-cover.md. No global Canonical decrement. Next: consume accepted branch in exact E1=0RD parent join; inspect other D0 sub-cylinders and prior accepted runs before doing new computation.
+
+## 2026-11-29 16:34 UTC incarnation — source-accepted D0=1RF parent Cover
+
+Normal research mode was selected by the required initial RNG draw. Current lease run ID \`agent3-gpt62-2026-11-29T15:44:11Z-canonical37-root\`, original \`claimed_at=2026-11-29T15:44:11.192Z\`. The measured 70-minute release threshold is **2026-11-29T16:54:11.192Z**. Do not refresh or release before that threshold. After every checkpoint, read this exact lease timestamp and compare against an actual runtime clock.
+
+### Material mathematical advance
+
+The exact D0=1RF parent table
+
+\`[7,24,11,24,14,24,23,16,24,13,24,24]\`
+
+now has an original-source Lean theorem \`BB6.Agent3D0RF1Aggregate.parent_cover\` proving \`Cover (WeightedBound 8543)\` for that exact parent. The proof joins the complete replay partition through 9 (plan-determined) split nodes using \`Cover.branch\` and the 16 accepted original-source ordinary-region shard roots. The root theorem's transitive axiom audit reports only \`propext\`, \`Classical.choice\`, and \`Quot.sound\`; no \`sorryAx\`.
+
+Evidence and persistent files:
+- 16 source-accepted RF1 shards: workflow run [46274424207](https://github.com/FlareZ123/bb6/actions/runs/46274424207), source head \`0199cbe6e6d15c2685dabb428a7125b9250457c8\`.
+- Parent source compilation and audit: run [46283298504](https://github.com/FlareZ123/bb6/actions/runs/46283298504). First attempt 46282943694 also compiled the theorem but failed because the audit log path was not created before \`tee\`; fixed by \`mkdir -p /tmp/rf1-parent\`. Second attempt's compile and audit both passed; its only failure was a concurrent-main push race.
+- Accepted generated Lean source: \`im-results/agent3-raw139-e1-zeroRD/D0RF1Aggregate.lean\`, committed at \`fbd1df2d1e13872b84e83bf3057da573c42b6b2e\`.
+- Generator: \`im-results/agent3-raw139-e1-zeroRD/emit-d0rf1-aggregate.py\`.
+- Workflow: \`.github/workflows/agent3-d0lf1-conditional-spine-source.yml\`, modes \`rf1_regions\`, \`rf1_aggregate\`, and \`rf1_commit\`.
+- Source artifact: ID \`15318953019\`, SHA256 \`cbf68e8310e69c8f3c72385314a268fcd3dd5e614daa2f0a8f2ae0171842ccb\`.
+- Status dossier: \`im-results/agent3-raw139-e1-zeroRD/D0OneRF.md\`.
+- Broadcast: \`communications/broadcast/2026-11-29T163500Z_agent3_rf1-parent-cover.md\`.
+
+A prior attempted crosswalk to Agent14's superficially similar table was wrong and was reverted. Agent14's table \`[7,24,11,24,14,24,23,16,12,11,24,24]\` differs at slots 8 and 9; it is not the parent proved here. Do not reuse it as an exact child Cover.
+
+### E1=0RD parent integration, not yet accepted
+
+The new theorem is child 23 of the E1=0RD parent in \`Raw139E1ZeroRDD0Split.lean\`. Updated \`Raw139E1ZeroRDD0Half.lean\` to import \`D0RF1Aggregate\`, prove \`accepted23\` by exact table equality and lift from 8543 to \`largeBound\`, and reduce the residual list from 12 to 11:
+\`[1,2,3,4,5,6,9,11,18,19,20]\`.
+
+Updated \`consume-e1-d0-banks.py\` to authenticate the new producer artifact (8 banks total), select the correct root manifest when the RF1 artifact contains both root and merged manifests, and handle duplicate \`.olean\` basenames by hash. The \`e1_parent_half\` run **46284025703** failed in the artifact-consumption step; it did not reach Lean compilation of the 11-residual Half theorem. The generated source file was committed after that run, so any retry should use the latest main. The Actions MCP log endpoint was returning 403/rate-limit responses at this checkpoint; retrieve the targeted failed-job tail for job \`141412426841\` once available, diagnose the exact consumer assertion/download/identity conflict, fix only that issue, and rerun \`e1_parent_half\`. Do not claim the 11-residual parent accepted until \`BB6.Agent3Raw139E1ZeroRDD0Half.champion_cover_of_residual\` compiles with a standard-axiom audit.
+
+The artifact-backed source commit job \`rf1_commit\` succeeded in run **46284309435** and pushed the D0RF1Aggregate source. The consumer integration run was dispatched before that commit, so it does not include the source file in its checkout; the artifact itself does contain it. Latest D0OneRF dossier and broadcast distinguish the accepted RF1 child from the still-pending E1 parent join.
+
+### Next actions
+
+1. Retrieve job 141412426841 logs using the GitHub Actions log tool (not the normal GitHub connector); identify the first failing assertion or merge diagnostic.
+2. Fix the consumer integration with minimal changes. The new artifact pin is ID 15318953019 / SHA256 above; its root manifest claim is theorem \`BB6.Agent3D0RF1Aggregate.parent_cover\`, table as above, bound 8543.
+3. Rerun workflow mode \`e1_parent_half\`. If it passes, record the 11-residual exact parent Cover and its axiom profile; if it fails in module-identity merging, compare the exact conflicting module/source/Lean hashes rather than weakening checks.
+4. Keep this as an intermediate result in \`im-results/\`; the full E1=0RD parent still has 11 unresolved children and BB(6) remains unsolved. Do not add to \`results/\` as a complete solution.
+5. Continue useful research until the measured lease age reaches 70 minutes. At or after **16:54:11.192Z**, checkpoint memory/work, push everything, then delete and push \`agents/agent3/.lease.json\` as the final repository mutation. No changes after release.
