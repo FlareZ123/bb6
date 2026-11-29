@@ -280,6 +280,45 @@ jobs:
                   check=True
               )
           PY
+          # Two recovered D112 children were built from different pinned
+          # timeout artifacts, but both manifests recorded the same runner-
+          # local provenance path. Namespace those pins by child run before
+          # merging; verify each reconstructed file against its recorded hash.
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          pins = {
+              "46276562620": ("15309248691", "a746898fa8be52376e831a0f26f4329655a7a4949f3761546db86b436e6246fe"),
+              "46276568151": ("15311670603", "6e11bd4fbf945b5ebb1ddd74bf9dcb844ab673babb5d65c1f3bf273e54667012"),
+          }
+          root = pathlib.Path("/tmp/d112-child-artifacts")
+          recovery = pathlib.Path("/tmp/d112-recovery")
+          recovery.mkdir(parents=True, exist_ok=True)
+          rewritten = 0
+          for manifest_path in sorted(root.rglob("manifest.json")):
+              run_id = manifest_path.parent.name
+              data = json.loads(manifest_path.read_text())
+              for item in data.get("provenance_inputs", []):
+                  if item.get("path") != "/tmp/d112-recovery/artifact-pin.txt":
+                      continue
+                  if run_id not in pins:
+                      raise SystemExit(f"unexpected D112 recovery pin in child {run_id}")
+                  artifact, digest = pins[run_id]
+                  content = f"{artifact} {digest}\n"
+                  actual = hashlib.sha256(content.encode()).hexdigest()
+                  if actual != item.get("sha256"):
+                      raise SystemExit(
+                          f"D112 recovery pin hash mismatch for {run_id}: "
+                          f"manifest={item.get('sha256')} reconstructed={actual}"
+                      )
+                  unique_path = recovery / f"artifact-pin-{run_id}.txt"
+                  unique_path.write_text(content)
+                  item["path"] = str(unique_path)
+                  rewritten += 1
+              manifest_path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+          if rewritten != 2:
+              raise SystemExit(f"expected to namespace two D112 recovery pins, found {rewritten}")
+          print(f"PASS: namespaced and hash-checked {rewritten} D112 recovery pins")
+          PY
           python tools/merge_lean_closure_manifests.py /tmp/d112-child-artifacts --output-dir /tmp/d112-merged/compiled --manifest /tmp/d112-merged/manifest.json --expected-manifests 14
           python3 - <<'PY'
           import json, pathlib
