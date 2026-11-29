@@ -272,25 +272,13 @@
   },
   {
     "file": "F412TreeF11RF.lean",
-    "open": [
-      "1RB1LB1LC1LD1RF0LD0RE1LB1RC---0LA1RF",
-      "1RB---1LC1LD1RF0LD0RE1LB1RC---0LD1RF",
-      "1RB0RD1LC0RD1RF0LD0RE1LB1RC---0RA1RF",
-      "1RB1RA1LC0RD1RF0LD0RE1LB1RC---0RA1RF",
-      "1RB1RD1LC0RD1RF0LD0RE1LB1RC---0RA1RF",
-      "1RB0RD1LC1LC1RF0LD0RE1LB1RC---0RA1RF",
-      "1RB1RD1LC1LC1RF0LD0RE1LB1RC---0RA1RF",
-      "1RB1RC1LC1LD1RF0LD0RE1LB1RC---1LA1RF",
-      "1RB1LD1LC1LA1RF0LD0RE1LB1RC---1LB1RF",
-      "1RB1RE1LC0LA1RF0LD0RE1LB1RC---1RA1RF",
-      "1RB---1LC1LD1RF0LD0RE1LB1RC1RE1RA1RF"
-    ],
+    "open": [],
     "stats": {
       "window": 2876,
       "last": 656,
       "split": 154,
-      "external": 0,
-      "open": 11,
+      "external": 11,
+      "open": 0,
       "maxWidth": 10,
       "maxSteps": 93,
       "states": 94872
