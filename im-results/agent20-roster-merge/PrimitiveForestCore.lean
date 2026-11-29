@@ -20,4 +20,17 @@ open BB6.ProofRosterReduction
 def weightedP (B : Nat) (s : String) : Prop :=
   WeightedBound B (toAgent8Machine (literal s))
 
+/-- Membership checking avoids the opaque string order used by mergeSort.
+    Multiplicities remain in the original/selected lists; the theorem only
+    needs membership of every original literal in the expansion. -/
+def byEdgesChecked (P : Bound) (xs ys : List String) (es : List (Edge P))
+    (he : xs.all (fun s => (expand P ys es).contains s) = true) :
+    GroupReduction P where
+  original := xs
+  selected := ys
+  sound := by
+    intro B h s hs
+    apply expand_sound P B ys es h s
+    exact List.contains_iff_mem.mp (List.all_eq_true.mp he s hs)
+
 end BB6.RosterPrimitive
