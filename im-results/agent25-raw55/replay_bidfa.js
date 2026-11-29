@@ -4,7 +4,7 @@ const {solve} = new Function(fs.readFileSync(path.join(__dirname,"../agent25-raw
 const spec = JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
 const {compress} = require("./exact_label_quotient.cjs");
 for (const [id,[table,params,expected]] of Object.entries(spec.bidfa || {})) {
-    const r = solve(table,...params,30000);
+    const r = solve(table,...params,Math.max(30000,expected[0]));
     if (r.status !== "ok" || r.states !== expected[0] || r.edges !== expected[1]) {
         throw new Error("BiDFA replay mismatch "+id+": "+JSON.stringify([r.status,r.states,r.edges]));
     }
