@@ -68,7 +68,7 @@ if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
     --provenance-input im-results/agent25-raw55/generate_rd.py \
     --provenance-input im-results/agent25-raw55/Raw55RDGrowth.lean \
     --provenance-input im-results/agent25-raw55/rb_candidate.json \
-    --provenance-input im-results/agent25-raw55/replay_bidfa.js \
+    --provenance-input im-results/agent25-raw55/exact_label_quotient.cjs --provenance-input im-results/agent25-raw55/replay_bidfa.js \
     --provenance-input im-results/agent25-raw43/discover_abstract.js \
     --provenance-input im-results/agent32-raw59/emit_rungram.py \
     --provenance-input im-results/agent32-raw59/FastBiDFA.lean \
@@ -1897,11 +1897,11 @@ if [ "$TAG" = LA ]; then spec="$root/la_candidate.json.gz"; fi
 if [ "$TAG" = RB1 ]; then spec="$root/rb1_candidate.json.gz"; fi
 extra=()
 if [ "$TAG" = LA ] || [ "$TAG" = RB1 ]; then
-  extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py --provenance-input im-results/agent1-ngram/ngram.cpp --provenance-input im-results/agent1-ngram/emit_ngram.py)
+  extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/exact_label_quotient.cjs --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py --provenance-input im-results/agent1-ngram/ngram.cpp --provenance-input im-results/agent1-ngram/emit_ngram.py)
 fi
 if [ "$TAG" = RB ]; then
   spec="im-results/agent25-raw55/rb_candidate.json"
-  extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
+  extra+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --provenance-input im-results/agent25-raw55/exact_label_quotient.cjs --provenance-input im-results/agent25-raw55/replay_bidfa.js --provenance-input im-results/agent25-raw43/discover_abstract.js --provenance-input im-results/agent32-raw59/emit_rungram.py)
 fi
 jobs=4
 # The two largest BiDFA leaves (158, 160) were still compiling when the
