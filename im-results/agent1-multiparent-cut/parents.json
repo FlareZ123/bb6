@@ -256,10 +256,200 @@
     "holes": 5,
     "query_steps": 7,
     "query_slot": 8,
-    "depth": 3,
+    "depth": 5,
     "limit": 1000,
     "bound": 1000,
-    "certified": [],
+    "certified": [
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF0LB0LB---",
+        "module": "Raw17ReSweepL0",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepL0.safe"
+      },
+      {
+        "table": "1RB1LE1RC0LC1LB0RD0RD0RE1LF0LB1RA---",
+        "module": "Raw17ReSweepL1",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepL1.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF---0RB0RE",
+        "module": "Raw17ReSweepR0",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepR0.safe"
+      },
+      {
+        "table": "1RB1RD1RC0LC1LB0RD0RD0RE1RF---0RB1LA",
+        "module": "Raw17ReSweepR1",
+        "kind": "static",
+        "import_module": "Raw17ReSweep",
+        "safe": "BB6Generated.Raw17ReSweepR1.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0LF1RE1LC1LF",
+        "module": "Raw17ReState00",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState00.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0LF0RE1RE1LF",
+        "module": "Raw17ReState01",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState01.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0LF1RE1RE1LF",
+        "module": "Raw17ReState02",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState02.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0RF0LE1LE1RF",
+        "module": "Raw17ReState03",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState03.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE0RF1LE1LE1RF",
+        "module": "Raw17ReState04",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState04.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE0LB0RF",
+        "module": "Raw17ReState05",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState05.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE0RE0LF",
+        "module": "Raw17ReState06",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState06.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE0RE1LF",
+        "module": "Raw17ReState07",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState07.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF0RF1LC1LC",
+        "module": "Raw17ReState08",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState08.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE1LC1LF",
+        "module": "Raw17ReState09",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState09.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE1LD0LF",
+        "module": "Raw17ReState10",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState10.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE1LD1LF",
+        "module": "Raw17ReState11",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState11.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF0RF1RE0LE",
+        "module": "Raw17ReState12",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState12.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF1RE1RE1LF",
+        "module": "Raw17ReState13",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState13.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1LF0LB1RF1LE",
+        "module": "Raw17ReState14",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState14.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF1LE0LE0RF",
+        "module": "Raw17ReState15",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState15.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF1LE0LE1RF",
+        "module": "Raw17ReState16",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState16.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF1RD0RB1LE",
+        "module": "Raw17ReState17",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState17.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF0LF1LE0RE",
+        "module": "Raw17ReState18",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState18.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF0LF1LE1LB",
+        "module": "Raw17ReState19",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState19.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF1LE1LE1RF",
+        "module": "Raw17ReState20",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState20.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF1LF1LE1LB",
+        "module": "Raw17ReState21",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState21.safe"
+      },
+      {
+        "table": "1RB---1RC0LC1LB0RD0RD0RE1RF0LE1LF0LB",
+        "module": "Raw17ReState22",
+        "kind": "static",
+        "import_module": "Raw17ReStateBank",
+        "safe": "BB6Generated.Raw17ReState22.safe"
+      }
+    ],
     "external_cycles": []
   },
   "raw17_0lc_0rd_0rd_0re_0rf": {
