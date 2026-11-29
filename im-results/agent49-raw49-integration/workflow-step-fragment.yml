@@ -19,6 +19,7 @@
     rm -rf /tmp/raw43-parent-artifact
 
 - name: Download Raw49 Progress97 base
+  id: raw49_download_base
   if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
   uses: actions/download-artifact@v4
   with:
@@ -28,6 +29,7 @@
     path: /tmp/raw49-base
 
 - name: Download Raw49 Progress95 delta
+  id: raw49_download_delta
   if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
   uses: actions/download-artifact@v4
   with:
@@ -37,6 +39,7 @@
     path: /tmp/raw49-delta
 
 - name: Download Raw49 transfer witness bank
+  id: raw49_download_witness
   if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
   uses: actions/download-artifact@v4
   with:
@@ -46,6 +49,7 @@
     path: /tmp/raw49-witness
 
 - name: Download Raw49 transfer child shards
+  id: raw49_download_shards
   if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
   uses: actions/download-artifact@v4
   with:
@@ -56,6 +60,7 @@
     merge-multiple: false
 
 - name: Download Raw49 accepted aggregate
+  id: raw49_download_aggregate
   if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
   uses: actions/download-artifact@v4
   with:
@@ -66,7 +71,7 @@
 
 - name: Transport and source-check Raw49 on Canonical35
   id: raw49_source_gate
-  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+  if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.raw49_download_base.outcome == 'success' && steps.raw49_download_delta.outcome == 'success' && steps.raw49_download_witness.outcome == 'success' && steps.raw49_download_shards.outcome == 'success' && steps.raw49_download_aggregate.outcome == 'success' }}
   env:
     GH_TOKEN: ${{ github.token }}
     CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
