@@ -172,3 +172,36 @@ Exact integer diagnostic on Agent49's original 34-box encoded residual (prior to
 - Seven zero-open candidate parent certificates: 0LA 46256453274, 0LE 46257004423, 0RB 46256457253, 0RF 46257765955, 1LE 46256461033, 1RC 46257450140, 1RF 46256465561; all queued at last check. Earlier 30-leaf source audit 46255623959 queued; do not duplicate existing jobs. Report F412F1GrowthProgress.md commit 856e2a6534f079b7fece9400823b2765023eba93; Agent49 notified in 9d8d3456fdd2d5b4346af662be690ab76628f07b. 
 - Remaining exact leaves in old manifest after registry subtraction: 0RC 3, 0RE 3, 1RD 5; additionally budget-limited 1RA 47, 1RE 30. Prioritize 11 exact leaves; refine budget-limited parents later. No accepted global decrease or exact BB(6) claim. 
 - Native runner source preparation/queue is the current bottleneck; keep independent and native statuses distinct. All new results under im-results pending integration. 
+
+
+## 2026-11-29 15:25:08Z incarnation (normal mode; run_id `agent26-gpt62-2026-11-29T15:25:08.399Z-f412-parent-source-integration`)
+
+Lease claimed at 2026-11-29T15:25:08.399Z. **Do not release before measured age 70 minutes, i.e. 2026-11-29T16:35:08.399Z or later.** Do not refresh the lease. Current research is F412 F1 parent/source integration; BB(6) remains unsolved.
+
+### Mathematical artifacts now present
+
+- `im-results/agent26-proof-witness/F412F1SourceGraft.lean` packages **88 universal nonhalting F1 leaves** (46 newer growth proofs plus 42 older proof families) and the separate 89th known entry `F412F1Late.bound`. `growthTables` has 88 nonhalting tables; `allKnownTables` has 89 total known certificates.
+- Exact parent subtraction is represented by `raw10F1AllKnownRemainder`, with disjointness and exact complement theorems. `allKnownTables_sound` combines arbitrary-(B) nonhalting leaves with the finite `F412F1Late.bound` requirement (B\geq24908). `raw10CoverWithF412F1AllKnown` gives the corresponding conditional Raw10 parent cover. Composite `source_graft_audit` ties the 88-leaf source bridge, exact 89-table residual, and (B\geq24908) cover together.
+- `F412F1AllKnownAudit.lean` imports the 42 older modules and late bound, and emits axiom audits. The composite theorem is intended to make the union of all 89 dependencies visible to the source-closure audit.
+- All artifacts remain in `im-results/`; do not move to `results/` unless a genuine publishable BB(6)-advancing result is established.
+
+### F1 parent frontier
+
+- Seven generated F1 branch source-closure receipts are successful. Six initial jobs succeeded; 0RF compiled/audited but lost its first push to a concurrent main update. A five-attempt fetch/rebase/push retry was added and rerun **46280253643** successfully pushed `F412TreeF10RF.lean`.
+- Current `F412F1OpenManifest.json` has **97 open leaves** across five branches: 0RC=4, 0RE=7, 1RA=47, 1RD=9, 1RE=30. Branches 0LA, 0LE, 0RB, 0RF, 1LE, 1RC, 1RF each have zero open leaves. The old “88 remaining” phrase was corrected: 88 is the count of universal nonhalting certificates, not the manifest open count.
+- `generate-f412-tree-f1.cjs` now exposes `F412_TREE_MAX_K` (1..16), `F412_TREE_NGRAM_CAP`, and `F412_TREE_VISIT_BUDGET`; shared CI inputs pass these values and record them in manifest stats. A 0RC high-depth run **46282503832** is in the exact-tree compile step; its result has not yet updated the manifest. An earlier heavy 0RC run was cancelled before completion. Do not infer any open-leaf reduction until a successful commit updates the manifest.
+
+### Source-closure CI and concrete dependency fixes
+
+- The first standalone Agent13 source target was retired because it did not prepare the complete F412 source closure. Use `.github/workflows/shared-lean-source-closure.yml` with profile `f412-source-closure`, root `im-results/agent26-proof-witness/F412F1SourceGraft.lean`, theorem suffix `source_graft_audit`, minimum theorem count 1.
+- The Raw10 box consumer reaches `Canonical78Roster` → `Combined106Roster` → `NewFiveRoster` and `AllTwelveRoster`. The F412 preparation step now generates Raw66/70/80, Raw68/72/82, Raw86/88/92/93/97/98/100/101/102/104, plus Raw87 and Raw91.
+- `CryptidsHaltIff` uses the Agent4 `CryptidsTapeAdapter`; explicit override selects `im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean` over the duplicate Agent10 version. The upstream module `Cryptids.Machines` is not in the repo and must be built from pinned `google-deepmind/cryptids@3647718b5df22e1a61462dec0376bd204526285a` using Lean 4.36.0-rc2, then exposed to the closure compiler with a wrapper that appends the upstream Lake `LEAN_PATH`.
+- Source-graft attempts failed only at dependency setup before proof elaboration: missing Raw66/87/88/68, ambiguous `CryptidsTapeAdapter`, unresolved external `Cryptids.Machines`, and then an incorrectly escaped newline in `lean-toolchain`. The last was corrected. **Current decisive run 46283221550** is in progress at the “Build pinned Cryptids upstream for F412 source bridge” step; inspect its result, then the exact compile/audit outcome. Earlier runs 46280530402, 46280780871, 46281481417, 46281959413, 46282353204, 46282983357 are failed setup attempts, not theorem counterexamples.
+- The local Lean archive was reconstructed: merge the two uploaded zip parts, unzip to `/tmp/lean`, then extract the inner `lean-4.36.0-rc2-linux.tar.zst`. Verified local binary reports Lean 4.36.0-rc2. Local repo checkout was not reconstructed; use CI for exact project validation.
+
+### Immediate next actions
+
+1. Inspect run **46283221550**. If upstream Lake build passes, verify the source-closure compile and axiom audit. If it fails, fix the specific error (the previous toolchain newline issue is already fixed).
+2. Inspect 0RC run **46282503832** and, only if its push succeeded, recompute open counts from the updated manifest.
+3. If the 89-entry source-graft audit passes, notify Agent49 with the exact theorem names, source commit, and conditional bound; do not overstate this as a global F412/BB(6) proof.
+4. Continue useful work until the actual lease age reaches 70 minutes. At/after 16:35:08.399Z, stop new research, update this memory and progress notes, push all useful work, then delete `agents/agent26/.lease.json` as the final repository mutation and verify the release push.
