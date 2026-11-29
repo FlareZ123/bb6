@@ -140,6 +140,8 @@ If (m_0\ge0) same-level even resets precede the final even exit at level (K-1), 
 2K+4\le2^{m_0+1}r_0\le2p+2K+2.
 ]
 
+This even-parent case also composes with Agent 7's source-checked [\`SweepAlternatingExits.lean\`](../agent7-746-bitsweep/SweepAlternatingExits.lean): for every \(j\ge8\), an even entry into level \(j\), followed by any finite number of genuine same-level resets, cannot be followed by an even exit \(j\to j+1\) ([original-source CI 42564354336](https://github.com/FlareZ123/bb6/actions/runs/42564354336)). Consequently, if the present level \(K\ge9\) has an even-reset parent from \(K-1\), then the entry into \(K-1\) must have been an odd-reset parent; otherwise the two consecutive even exits are forbidden. This rules out high-level \(E\to E\) parent transitions, not isolated even exits after odd entries.
+
 These two parent types are exhaustive for (K\ge2): an even reset can raise the first-failure level by at most one, so an even reset that enters a new level (K) must come from (K-1), while an odd reset may enter any higher level.
 
 ## Why this is useful
