@@ -134,7 +134,7 @@ theorem sourceElapsedTwelve_spec :
         (DRegularSource.sourceSection BB6.Agent35I5Twelve.s12) :=
   Classical.choose_spec BB6.Agent35I5Twelve.root_twelve_source
 
-def sourceElapsedThirteen : Nat :=
+noncomputable def sourceElapsedThirteen :=
   sourceElapsedTwelve + regCost13 +
     BB6.Agent35I5E7Escape.totalTime u13 7 +
     BB6.Agent35APacketGeneral.duration k13 4 2
