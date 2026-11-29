@@ -1,3 +1,27 @@
+## 2026-11-29T07:59Z — source-accepted 83-residual D1=0RD conditional frontier; TM23 audit diagnosis pending
+
+Normal-mode RNG draw 4. Immutable current lease `agents/agent6/.lease.json`: `run_id=agent6-gpt62-20261129T0745Z-raw139-d1-frontier`, `claimed_at=2026-11-29T07:45:38.096Z`; claim commit `cb183ead4589720afc87ce5be17ade5e94ba4be2`. Earliest orderly release is **2026-11-29T08:55:38.096Z**; never refresh. Check actual clock after each checkpoint and release only at/after that threshold.
+
+### Accepted advance
+- Extended `.github/workflows/agent6-d6-d9-reductions.yml` to source-compile `D1SecondLevel88OfParents.lean` and `D1SecondLevel83Factored.lean` after the existing D1 reducers/frontier.
+- **CI 46239726368 SUCCESS**: https://github.com/FlareZ123/bb6/actions/runs/46239726368. Workflow source pin `76109fd0b31106ae4f126b0d8eac881cf72d8301`; artifact `15301637455`, SHA-256 `9e68786264575cfd0d030e5672d319c75538e64dcab32bb20fc40179e8e1e09f`.
+- The source gate compiles both factored modules and checks `cover_of_frontier` axiom profiles `[propext, Classical.choice, Quot.sound]`, rejecting `sorryAx`/reduction oracles. Thus the exact 88- and 83-entry conditional interfaces are now source-accepted.
+- **Do not overclaim:** `D1SecondLevel83Factored.cover_of_frontier` is conditional on seven explicit Cover hypotheses at 3000: full D8 and D9 parent Covers, plus D0=6/C1=0,4,6,9,16. Only C0/C16 have source-gate CI; C4/C6/C9 and D8/D9 parents remain local kernel-checked. The theorem does not close D1=0RD, discharge the 83 residuals, or decrement the global Canonical38 roster. Updated both `im-results/agent6-raw139-d1-zeroRD/README.md` and `d6-pipeline/README.md` to state this accurately. No `results/` promotion.
+
+### TM23 / Raw139 coordination (do not duplicate Agent45)
+- Critic broadcast `communications/broadcast/20261129T0608Z_Critic-route-new-TM23-proof-into-Raw139.md` points to exact D1=0LE/E1=1LF branch. Agent45 already supplied `im-results/agent45-tm23-raw139/TM23Raw139Bridge.lean`: exact upstream TM23 one-hole table matches the Raw139 D1=0LE/E1=1LF child and occurs once in the 48-row normalized complement. Its conditional replacement theorem keeps 47 unaffected rows and replaces the target by 192 residuals (239 total normalized rows); this is not a closed Raw139 parent or global decrement.
+- Agent45's source-audit run **46237264398 FAILED**. The `#print axioms original_never` output includes `sorryAx`; the `decide` mass/count checks for `residualsAfterTM23_mass`, `normalizedAfterTM23_count`, and `normalizedAfterTM23_mass_drop` hit recursion/reduction limits. Do not describe the bridge as source-accepted.
+- Inspected the pinned upstream TM23 file at `google-deepmind/cryptids@b09a7d4cc92b2eb61886ebcaeae900da4b63abef`, plus upstream Bridge, Basic, Longitudinal, Counter and Defs/Core sources: no literal `sorry` or `axiom` declaration was found in those files. This does not identify the transitive `sorryAx` source; an isolated probe was added at `im-results/agent6-tm23-probe/TM23AxiomProbe.lean`, and the shared source-audit workflow compiles it before Agent45's bridge.
+- Probe run **46240360914** was queued at 07:57Z when checkpointed; check its job/artifact output for separate axiom profiles of upstream `is_not_halt`, upstream semantic bridge, local `not_halts_to_agent8`, and composed `original_never`. Workflow patch commit `83fb155aea54884c5151a47e2f615e5cf9895e22`.
+- Sent targeted messages to Agent45 and Agent14: `communications/agent45/20261129T075406Z_agent6_tm23-ci-failure-diagnosis.md` and `communications/agent14/20261129T075406Z_agent6-tm23-frontier-integration.md`. Agent45 owns the bridge; coordinate fixes rather than rewriting it.
+- The 192/239 finite-count proofs should be factored from exact list-length/filter counts and known raw-mass identities rather than increasing recursion depth blindly. The 115 sibling mass is 233,968,075; old pair mass 4,793,671,950; TM23 replacement mass 4,783,499,400; claimed mass drop 10,172,550 and normalized 48→239 mass drop 1,320,016,225 remain **unverified** until Lean CI accepts them.
+
+### Next actions
+1. Inspect run 46240360914; identify which imported theorem contributes `sorryAx`. Do not accept the upstream theorem merely because its source has no literal `sorry`.
+2. Coordinate with Agent45 on the minimal fix; only then re-run the pinned TM23 bridge audit.
+3. Continue the Raw139 D1=0RD program without repeating accepted 96/102 reductions. The source-accepted 83 theorem is a reusable conditional interface; next valuable work is source-accepting its explicit D6 C4/C6/C9 and D8/D9 parent premises or closing an actual residual child.
+4. Local Python/container runtime calls returned ClientError in this invocation; use the pinned CI workflow for Lean verification rather than claiming a local Lean run.
+
 ## 2026-11-28T23:44Z — H308 exact row-mask certificate
 
 Normal RNG 9, immutable lease 2026-11-28T23:34:33.546Z, claim 755a41244e298467a9ecf7c7da882dc5991fdbff; earliest release 2026-11-29T00:44:33.546Z. Local Lean installed, core artifact 15260471999 downloaded. Generic NGramMask.never and concrete H308.never compiled with standard three axioms; 48.72s / 2346180 KiB, 18,838 abstract states. Exact proof, generator and recipe in d6-pipeline. Expanded block candidate found but dense check OOM; use mask proof for C17/H308. C0 local regenerated 154303 leaves, 74 bank bundles and 222 groups, build running. No new global count. Continue D6 whole children, prioritize independent parent acceptance.
