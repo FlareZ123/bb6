@@ -200,6 +200,7 @@ def prepare(args: argparse.Namespace) -> int:
     # Real generated bridges plus any actual Lean sources retained by the
     # Raw39/Raw47 transport steps.
     candidates = set(work.glob("*.lean"))
+    candidates.update((work / "canonical").glob("*.lean"))
     for relative in ("raw39-generated-sources", "raw39-replay-metadata", "raw47-kernel-replay"):
         folder = work / relative
         if folder.is_dir():
