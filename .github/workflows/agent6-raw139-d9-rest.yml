@@ -153,6 +153,30 @@ jobs:
           fi
           python3 "$fast/patch_packed.py" Direct "$root/src/${ns}Group"*.lean
           python3 "$fast/merge_banks.py" "$root/src" "$ns" 24000 6
+          if [[ "$CODE" == 2 ]]; then
+            # H456's width-20 dense edge set and block alternative are both
+            # memory-expensive. The sparse n-gram checker closes the same table.
+            mkdir -p "$root/extra"
+            cp "$fast/NGramSparseEdges.lean" "$work/core/"
+            cp "$fast/emit_ngram_sparse.py" "$pipe/"
+            PYTHONPATH="$pipe" python3 - "$root" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          from emit_ngram_sparse import emit
+          root=Path(sys.argv[1])
+          c=next(c for c in map(json.loads,(root/'certs.jsonl').open()) if c['id']==456)
+          assert c['p']==[7,18,11,23,14,2,6,13,19,8,13,24] and c['k']==20 and len(c['states'])==1068
+          matches=[]
+          for p in (root/'src').glob('D6C2BankBundle*.lean'):
+              s,n=re.subn(r'namespace H456\n.*?\nend H456\n',lambda _:emit(c),p.read_text(),flags=re.S)
+              if n:
+                  assert n==1
+                  p.write_text('import NGramSparseEdges\n'+s)
+                  matches.append(p.name)
+          assert len(matches)==1, matches
+          print('Sparse n-gram H456 in',matches[0])
+          PY
+          fi
       - name: Diagnose generated C17 bank pressure
         if: ${{ inputs.diagnostic_only && inputs.d0_code == '9' }}
         run: |
@@ -181,6 +205,12 @@ jobs:
           root_abs="$(realpath "$work")"
           core_abs="$(realpath "$work/core")"
           (cd "$core_abs" && export LEAN_PATH="$core_abs" && "$LEAN" -j1 -o D1PackedTable.olean D1PackedTable.lean && "$LEAN" -j1 -o D1Direct.olean D1Direct.lean)
+          if [[ "$D0" == 6 && "$CODE" == 2 ]]; then
+            extra="$root_abs/d6c2/extra"
+            (cd "$core_abs" && LEAN_PATH="$core_abs" "$LEAN" -j1 -o NGramSparseEdges.olean NGramSparseEdges.lean) | tee "$extra/NGramSparseEdges.log"
+            grep -F "'BB6.Agent6NGramSparse.never' depends on axioms: [propext, Classical.choice, Quot.sound]" "$extra/NGramSparseEdges.log"
+            cp "$core_abs/NGramSparseEdges.lean" "$core_abs/NGramSparseEdges.olean" "$extra/"
+          fi
           if [[ "$D0" == 9 && "$CODE" == 17 ]]; then
             src="$root_abs/d9c17/src"
             export LEAN_PATH="$src:$core_abs"
