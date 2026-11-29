@@ -31,7 +31,7 @@ The four match sets have cardinalities 12, 6, 6 and 6. The union has exactly 30 
 - each remaining table has (25^5) literal completions; and
 - (241\cdot25^5 + 384\cdot25^5 = 25^7).
 
-If the 271-entry post-sweep frontier is confirmed to consist entirely of five-hole tables, the identity above means the source-conditional refinement retains 38.56% of the parent completion mass and removes 61.44%. The new `all_progress_residuals_five_hole` proof is the explicit kernel check for that premise; do not promote the mass percentage until its updated CI gate passes. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. It is also not yet a Canonical37 graft or a global roster decrement.
+If the 271-entry post-sweep frontier is confirmed by the new Lean theorem to consist entirely of five-hole tables, the identity above means the source-conditional refinement retains 38.56% of the parent completion mass and removes 61.44%. The raw `Raw55-open.txt` list independently has 274 rows, each with five undefined slots, and the three sweep tables are present in that list; the combined Lean proof is still pending. The refinement is **not** a Cover of the whole Raw55 parent: the 241 five-hole residual Covers remain open. It is also not yet a Canonical37 graft or a global roster decrement.
 
 ## Why this route is separate
 
