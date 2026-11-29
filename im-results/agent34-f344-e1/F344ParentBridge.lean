@@ -1,5 +1,7 @@
 import F344DeepJoin
 import F0Join
+import F344RootedGraft
+import F344RootedGraftExtension
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -7,6 +9,12 @@ set_option maxHeartbeats 0
 namespace BB6.Agent34F344ParentIntegration
 
 open BB6Coverage
+open BB6.Agent13BlankDelay
+open BB6.Agent31FourHoleFrontier
+open BB6.Agent31FourHoleRoster
+open BB6.Agent39F344RootedGraft
+open BB6.Agent50F344GraftExtension
+open BB6.Agent50TNFPilot
 
 /-- The F344 deep-parent's selected E1=0LB table is exactly the E1 branch
     used as the sole premise of Agent34's E1/F0 conditional parent joins. -/
@@ -30,6 +38,79 @@ theorem p5_bound :
     ∀ m, compatible BB6.Agent34F344F0.Join.p5 m → WeightedBound 7014 m :=
   BB6.Agent34F344F0.Join.p5_of_p7 p7_bound_as_e1
 
+/-- The F0Join table is exactly the authenticated Raw0 path table at step 8. -/
+theorem p5_table_eq_f344 :
+    BB6.Agent34F344F0.Join.p5 = f344_p5 := by
+  apply BB6.Agent31FourHoleRoster.sameTable_sound
+  decide +kernel
+
+theorem f344_p5_weighted :
+    ∀ m, compatible f344_p5 m → WeightedBound 7014 m := by
+  intro m hm
+  exact p5_bound m (by simpa [p5_table_eq_f344] using hm)
+
+/-- A weighted leaf closes the complete five-hole p5 cylinder. -/
+def f344_p5_certificate : WeightedTNFCertificate 7014 f344_p5 6 :=
+  WeightedTNFCertificate.weightedLeaf
+    (RawRootPath.rootRow f344_path5)
+    (support6 f344_p5)
+    (RawRootPath.noAssignedHalt f344_path5)
+    f344_p5_weighted
+
+/-- Keep the checked C0/D0/E0 off-path ray closures, expand the selected
+    F1=0RF branch, and close its entire F0 parent instead of descending to
+    the one-hole F344 table. -/
+def f344ParentFrontier : RootedFrontier 7014 f344_p1 :=
+  expandOnlyWithClosures f344_path1 3 f344_c0 f344_run3 f344_hole3
+    f344_halt_weight3 f344_c0_closedFor
+    (expandOnlyWithClosures f344_path2 4 f344_d0 f344_run4 f344_hole4
+      f344_halt_weight4 f344_d0_closedFor
+      (expandOnlyWithClosures f344_path3 5 f344_e0 f344_run5 f344_hole5
+        f344_halt_weight5 f344_e0_closedFor
+        (expandOnly f344_path4 6 f344_f1 f344_run6 f344_hole6
+          f344_halt_weight6
+          (RootedFrontier.closed f344_path5 f344_p5_certificate))))
+
+/-- Replace the entire selected F344 branch of the Raw0 split with the
+    five-hole weighted parent certificate. -/
+def raw0F344ParentFrontier : RootedFrontier 7014 raw0 :=
+  RootedFrontier.expand raw0_path raw0_knownRun_two raw0_second_hole
+    raw0_halt_weight
+    (fun mv =>
+      if hF344 : mv = f344_a1 then by
+        subst mv
+        exact f344ParentFrontier
+      else if hClosed : mv ∈ raw0ClosedMoves then
+        RootedFrontier.closed (raw0Child_path mv) (raw0ClosedCertificate mv hClosed)
+      else
+        RootedFrontier.residual (raw0Child_path mv))
+
+def raw0F344ParentResiduals : List (List Move × PartialMachine) :=
+  residuals raw0F344ParentFrontier
+
+/-- The parent closure leaves 16 untouched A1 cylinders and 77 off-path
+    cylinders from the four required refinements: 93 in total. -/
+theorem raw0F344ParentResiduals_count :
+    raw0F344ParentResiduals.length = 93 := by
+  simp [raw0F344ParentResiduals, raw0F344ParentFrontier, f344ParentFrontier,
+    expandOnlyWithClosures, expandOnly, f344_c0_closedFor,
+    f344_d0_closedFor, f344_e0_closedFor, residuals, allMoves,
+    raw0ClosedMoves]
+
+/-- Every completion of Raw0 is weighted-good or lies in one of the exact
+    93 residual cylinders after the p5 parent graft. -/
+theorem raw0F344ParentFrontier_sound :
+    ∀ m, compatible raw0 m →
+      WeightedBound 7014 m ∨
+        ∃ e ∈ raw0F344ParentResiduals, compatible e.2 m := by
+  intro m hm
+  rcases RootedFrontier.sound raw0F344ParentFrontier m hm with hBound |
+    ⟨address, q, hopen, hq⟩
+  · exact Or.inl hBound
+  · exact Or.inr ⟨(address, q),
+      by simpa [raw0F344ParentResiduals] using raw0OpenLeaf_mem_residuals hopen,
+      hq⟩
+
 #print axioms BB6.Agent34F344E1.Join.p6_bound
 #print axioms BB6.Agent34F344F0.Join.p5_bound
 #print axioms BB6.Agent34F344F0.Join.p5_of_p7
@@ -37,5 +118,9 @@ theorem p5_bound :
 #print axioms p7_table_eq_e1
 #print axioms p7_bound_as_e1
 #print axioms p5_bound
+#print axioms p5_table_eq_f344
+#print axioms f344_p5_weighted
+#print axioms raw0F344ParentResiduals_count
+#print axioms raw0F344ParentFrontier_sound
 
 end BB6.Agent34F344ParentIntegration
