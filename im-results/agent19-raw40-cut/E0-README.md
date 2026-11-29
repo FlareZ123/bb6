@@ -38,7 +38,7 @@ A1 and E0 identify the child.
 | 0LE | 1LA | 20938 | 3499 | 2959 | 531 | 0 | 0 | 9 | accepted 46258031869 |
 | 0LE | 1RF | 718 | 5723 | 5546 | 173 | 4 | 0 | 0 | candidate exact root prepared |
 | 0LE | 0LA | 5992 | 3503 | 2932 | 558 | 5 | 1 | 7 | source re-audit 46285493220 pending (46276325011 stopped before Lean at stale workflow validation) |
-| 0LE | 0LF | 2214 | 3309 | 2991 | 315 | 0 | 0 | 3 | exact child + E0NineLF join 46285955203 pending |
+| 0LE | 0LF | 2214 | 3309 | 2991 | 315 | 0 | 0 | 3 | exact child + E0SeventeenLF 74→57 audit 46286855327 pending |
 
 E0Four was accepted in [46191252714](https://github.com/FlareZ123/bb6/actions/runs/46191252714).
 The sixteen-child bank has complete frozen open-ID partitions; individual
@@ -61,13 +61,18 @@ and
 The exact child theorem is in `Raw40A0LEE00LFExact.lean`; recipe:
 `e0-0LE-0LF-recipe.json`.
 
-The aggregate `Raw40E0NineLF` composes this child with source-accepted
-E0Eight (run 46244836723). `Raw40TenFamilyE0NineLFCount.lean` attempts to
-prove the exact residual count 65 from the accepted 66-entry frontier.
-Run 46285955203 rebuilds the frozen child, compiles the exact witness and
-the aggregate, and audits `exact_weighted_count`. This remains conditional
-on the separate ten-family parent soundness theorem; the 65 count is not
-established until this source audit succeeds.
+The 0LF child is now composed with the full E0Sixteen candidate bank
+in `Raw40E0SeventeenLF.lean`; the count root
+`Raw40TenFamilyE0SeventeenLFCount.lean` attempts to prove a conditional
+74→57 residual reduction at the sharp common bound 20,938. The original
+E0NineLF runs 46285955203, 46286136548, and 46286294360 failed at source
+indexing because the accepted E0Eight artifact did not provide source text
+for generated module `Raw40A0LEE00REAll`. The revised workflow now
+materializes the eight E0Eight child sources as well as the nine new child
+sources before compiling the aggregate. Run 46286855327 uses that revised
+workflow and audits `source_accepted_v2`. The 57 count remains a candidate
+until this source audit succeeds, and any resulting frontier reduction
+remains conditional on the separate ten-family parent soundness theorem.
 
 ## 0LE / 0LA: arbitrary-carry proof and exact weighted candidate
 
