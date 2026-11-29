@@ -135,12 +135,22 @@ COUNTER14_ROWS=(
     (8,23,11,18,13,13,14,3,21,18,15,-1),
 )
 
+COUNTER20_ROWS=(
+    (8,1,11,-1,13,13,14,20,3,24,6,16),
+    (8,16,11,-1,13,13,14,20,23,4,6,21),
+    (8,1,11,-1,13,13,14,20,3,24,8,16),
+    (8,16,11,-1,13,13,14,20,23,4,8,21),
+    (8,1,11,24,13,13,14,20,3,4,20,-1),
+    (8,1,11,20,13,13,14,20,3,24,4,-1),
+)
+
 def initial_known_rows(d,v):
     known=KNOWN_ROWS
     if (d,v)==(12,17):
         from generate_sweep_bank import ROWS
         known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
     if (d,v)==(14,3):known=(*known,*COUNTER14_ROWS)
+    if (d,v)==(14,20):known=(*known,*COUNTER20_ROWS)
     return known
 
 def discover(d,s,v,dynamic_out=None):
