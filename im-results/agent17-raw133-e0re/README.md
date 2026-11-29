@@ -12,7 +12,7 @@ Exact parent `1RB---1RC---0RD---1LE---0RE1RD------`, first undefined D1 after 8 
 - `1RB1LF1RC1LD0RD0RB1LE0LA0RE1RD0LB---`, (width 2, runs 1, cap 1, modulus 2)
 - `1RB---1RC0RB0RD0RC1LE1LF0RE1RD1LA0LD`, (width 2, runs 4, cap 2, modulus 1)
 
-The exact six-hole candidate is undergoing source closure in [CI 46281274963](https://github.com/FlareZ123/bb6/actions/runs/46281274963), pinned at 82c2a98db1af143f2510af2d38f30e3c76dd771f. Local discovery is not source acceptance. Base source compiled locally (blob 005130352f248e1016d0673a4a583c6b4100b984).
+The exact six-hole cover is source-accepted, with successful [CI 46281274963](https://github.com/FlareZ123/bb6/actions/runs/46281274963), pinned at 82c2a98db1af143f2510af2d38f30e3c76dd771f. Artifact 15319583373 (`multiparent-raw133_0re_1rd-cut-certified`, SHA256 28ae13f72c5815ebb9e7ffe27934d13b1df8a60f8f668bc572914e8a4ae3b851) is the exact proof package. Base source compiled locally (blob 005130352f248e1016d0673a4a583c6b4100b984).
 
 ## Remaining children
 
@@ -44,3 +44,7 @@ The complete candidate target list leaves zero scanner residuals. Full generated
 ## E1=1LC six-hole candidate
 
 The exact parent `1RB---1RC---0RD---1LE---0RE1LC------` has D1 first queried at step 7. Of 5462 initial scanner leaves, ordinary FAR/late-state close 5451, extended block-RLE nine more. One of the last two, `1RB---1RC0RF0RD1LD1LE1LA0RE1LC0LD0RF`, is now locally Lean-proved nonhalting by the radix-four invariant of Raw133LeftOdoRE.lean (blob 13f795eb54cb6a47b0c91b1114bbd3c1722c611a). Unlike the earlier 0RD variant, its three ordinary digit increments and the blank extension are all seven primitive steps; the first canonical word is reached after 20 steps. The original 0RD proof's carry/reset induction applies with those exact changed replay times. The exported safe theorem has only standard axioms. The remaining holdout is `1RB0RF1RC0LB0RD1LA1LE1RD0RE1LC---1RA` with F0 undefined. At C1 checkpoints, simulations suggest all right one-runs are even; proving a closed invariant is outstanding.
+
+## E1=1RF partial bank
+
+Depth-six scanner: 10107 open, 6390 ordinary FAR, 3657 late-state, 56 extended FAR. Three finite last-hole runs have exact Lean sources `Raw133E0RE1RFFinite0.lean`, `Raw133E0RE1RFFinite1.lean`, `Raw133E0RE1RFFinite2.lean`, with query times 1794 (A1), 4760 (A1), 1712 (C1), all at bound 5000. One growth leaf remains `1RB0LA1RC---0RD1LF1LE0RA0RE1RF1LC0LA` (B1). At A0 checkpoints, the left ones occur in even runs; right runs have short odd exceptions near the head. This is a discovery observation, not a certificate. Need one new nonhalting proof before parent closure.
