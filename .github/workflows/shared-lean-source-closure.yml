@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
+        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -664,6 +664,10 @@ jobs:
             test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40A0RC.lean"
             test -f im-results/agent19-raw40-cut/prepare_a0rc.py
             test -f im-results/agent19-raw40-cut/a0rc-specs.json
+          elif [[ "$PREPARATION_PROFILE" == "raw40-a0rd-parent" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent19-raw40-cut/Raw40A0RD.lean"
+            test -f im-results/agent19-raw40-cut/prepare_a0rd.py
+            test -f im-results/agent19-raw40-cut/Raw40A0RDBase.lean
           elif [[ "$PREPARATION_PROFILE" == "raw40-a1lc-parent" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent19-raw40-cut/Raw40A1LCBase.lean|im-results/agent19-raw40-cut/Raw40A1LC.lean|im-results/agent19-raw40-cut/Raw40A1LC1RAExact.lean|im-results/agent42-raw40-crossing-splice/Raw40SevenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyCount.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyRefinement.lean|im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean) ;;
@@ -1087,7 +1091,7 @@ jobs:
             /tmp/raw44-b10ra-precompiled/manifest.json
 
       - name: Generate source-pinned three/four-hole coverage modules
-        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-e1-child' || inputs.preparation_profile == 'raw40-a0rc-parent' || inputs.preparation_profile == 'raw40-ten-family' || inputs.preparation_profile == 'raw46-onelb-full' || inputs.preparation_profile == 'raw46-after1lb0rb' || inputs.preparation_profile == 'raw46-after1lb0rb0ra' || inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra' || inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-f1-join' || inputs.preparation_profile == 'f412-source-closure' }}
+        if: ${{ inputs.preparation_profile == 'coverage-generators' || inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-e0-child' || inputs.preparation_profile == 'raw40-e1-child' || inputs.preparation_profile == 'raw40-a0rc-parent' || inputs.preparation_profile == 'raw40-a0rd-parent' || inputs.preparation_profile == 'raw40-ten-family' || inputs.preparation_profile == 'raw46-onelb-full' || inputs.preparation_profile == 'raw46-after1lb0rb' || inputs.preparation_profile == 'raw46-after1lb0rb0ra' || inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra' || inputs.preparation_profile == 'f412-f1-tree' || inputs.preparation_profile == 'f412-f1-join' || inputs.preparation_profile == 'f412-source-closure' }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
@@ -1410,6 +1414,17 @@ jobs:
           done
           test -s Raw40A0RC.lean
           sha256sum Raw40A0RC.lean
+      - name: Regenerate all Raw40 A0RD child sources from frozen banks
+        if: ${{ inputs.preparation_profile == 'raw40-a0rd-parent' }}
+        run: |
+          set -euo pipefail
+          cd im-results/agent19-raw40-cut
+          for child in 0LC 0LE 0RC 0RE 1LB 1LC 1LE 1RC 1RE; do
+            python3 prepare_a0rd.py "$child"
+            test -s "a0rd/$child/shards/Raw40C0RD${child}All.lean"
+          done
+          test -s Raw40A0RD.lean
+          sha256sum Raw40A0RD.lean
       - name: Regenerate source-pinned Raw40 historical exact child
         if: ${{ inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' }}
         env:
