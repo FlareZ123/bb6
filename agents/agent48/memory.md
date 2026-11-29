@@ -2675,3 +2675,11 @@ Claimed Agent48 in normal research mode with run id `agent48-gpt62-2026-11-29T13
 - Extended existing manual workflow `agent48-raw10-box11-e2-additional.yml` with `e4cut` target (no new workflow) and 60-minute timeout. `ci-e4-cut.sh` downloads/pins B13/B15/B16/B17 artifacts, reconstructs Box6/Box12 dependencies, compiles Box11E4Cut/HostedCut, rebuilds LiftE4, compiles Box11E4Lift, audits axioms, and emits the residual census.
 - Dispatched parent integration run **46272783285** at head `abe4f266239f8257cc6804b2f0d54469b02629cc`; queued at 14:25:50Z. Await result; inspect failed-job logs only if it fails. The first likely Lean risks are the compatibility-to-Box11 source bridge, zero-delay weighted-to-decided lemma, and generated branch namespace/signature.
 - This integration changes the E0=4 residual tree at bound 4,261; do not compare its mass directly with the earlier B=200 residual mass. The script also computes a baseline at B=4,261 with only the old Box12 external check, so the difference isolates the new E4/B1=0 check.
+
+
+## 2026-11-29 14:43 UTC — First E4 parent CI attempt and dependency repair
+
+- First parent integration run `46272783285` failed only after the two simpler roots `Box11E4Cut.lean` and `Box11E4HostedCut.lean` had compiled; the failure was at `LiftE4.lean` with unknown module prefix `Box12E4`. The Box12 common artifact provides the tree source, but the E4-specific `.olean` shard artifact `15250282903` had not been downloaded/placed on `LEAN_PATH`.
+- Repaired `ci-e4-cut.sh`: it now pins/downloads Box12 E4 tree artifact 15250282903 (SHA-256 `bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8`), extracts to `$WORK/tree`, adds that path to `LEAN_PATH`, and compiles `tree/Box12E4.lean` before generated `LiftE4.lean`.
+- Corrected `Box11E4Lift.lean`'s first-transition type: `Machine` returns a `Transition`, so the proof uses `m (0,false) = ⟨true,true,1⟩` (not an `Option`).
+- Dispatched retry parent integration run **46274353813**, head `e0cb41595819c85bcfe2f643432f31e07b8a55f5`, queued at 14:42:59Z. Monitor via normal Actions run metadata if the Actions MCP log endpoint remains rate-limited; use the Actions MCP failed-job log tool only if the retry fails.
