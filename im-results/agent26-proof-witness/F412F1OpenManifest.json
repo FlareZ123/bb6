@@ -178,20 +178,13 @@
   },
   {
     "file": "F412TreeF11RC.lean",
-    "open": [
-      "1RB0RE1LC0LC1RF0LD0RE1LB1RC---1RA1RC",
-      "1RB---1LC0LE1RF0LD0RE1LB1RC1LC0RA1RC",
-      "1RB---1LC1LD1RF0LD0RE1LB1RC0RE0RA1RC",
-      "1RB---1LC1LD1RF0LD0RE1LB1RC0RE1RA1RC",
-      "1RB---1LC1LD1RF0LD0RE1LB1RC1RF0RA1RC",
-      "1RB---1LC1LD1RF0LD0RE1LB1RC1RF1RA1RC"
-    ],
+    "open": [],
     "stats": {
       "window": 2990,
       "last": 501,
       "split": 152,
-      "external": 0,
-      "open": 6,
+      "external": 6,
+      "open": 0,
       "maxWidth": 12,
       "maxSteps": 90,
       "states": 101777
