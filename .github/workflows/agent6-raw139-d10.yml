@@ -15,7 +15,7 @@ on:
         description: C1 code
         required: true
         type: choice
-        options: ['0','1','2','3','5','6','7','16','17','18']
+        options: ['0','1','2','3','5','6','7','16','17','18','19']
         default: '6'
       bound:
         description: Weighted bound (40000, or larger for longer first arrivals)
@@ -57,6 +57,7 @@ jobs:
           cp "$fast/"{D1PackedTable,D1Direct,NGramSparseEdges}.lean "$work/core/"
           cp "$dossier/D1DirectTraceCycle.lean" "$work/core/"
           cp "$dossier/D1TenPump.lean" "$work/core/"
+          cp "$dossier/D1H1381.lean" "$work/core/"
           if [[ "$CODE" == 3 ]]; then
             python3 "$dossier/gen_d10_pump.py" "$work/core"
           fi
@@ -80,6 +81,11 @@ jobs:
               (cd "$core" && LEAN_PATH="$core" "$LEAN" -j1 -o "$m.olean" "$m.lean") | tee "$root/extra/$m.log"
               cp "$core/$m.lean" "$core/$m.olean" "$root/extra/"
             done
+          fi
+          if [[ "$CODE" == 19 ]]; then
+            (cd "$core" && LEAN_PATH="$core" "$LEAN" -j1 -o D1H1381.olean D1H1381.lean) | tee "$root/extra/D1H1381.log"
+            grep -F "'BB6.Agent6H1381.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$root/extra/D1H1381.log"
+            cp "$core/D1H1381.lean" "$core/D1H1381.olean" "$root/extra/"
           fi
           python3 "$work/pipeline/compile_groups.py" "$work" "$core" "$ns" | tee "$root/compile.log"
           grep -F "FINAL" "$root/compile.log"
