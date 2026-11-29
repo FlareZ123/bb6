@@ -2,6 +2,12 @@ name: Agent 36 sixteen new Raw41 canonical FAR graft (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Select original sixteen-bank check or cumulative local 122 cut'
+        type: choice
+        options: [sixteen, unified]
+        default: sixteen
 
 permissions:
   contents: read
@@ -10,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean 4.36 original checker
@@ -121,6 +127,48 @@ jobs:
           run-id: 46083148884
           name: raw41-target-131-auto
           path: /tmp/raw41-sources/131
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'unified'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46210066636
+          name: raw41-target-49-auto
+          path: /tmp/raw41-boundary/049
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'unified'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46210070619
+          name: raw41-target-54-auto
+          path: /tmp/raw41-boundary/054
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'unified'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46210073770
+          name: raw41-target-55-auto
+          path: /tmp/raw41-boundary/055
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'unified'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46109360478
+          name: raw41-target-94-auto
+          path: /tmp/raw41-boundary/094
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'unified'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46189804142
+          name: raw41-target-96-auto
+          path: /tmp/raw41-boundary/096
+      - uses: actions/download-artifact@v4
+        if: inputs.target == 'unified'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46109774799
+          name: raw41-target-112-auto
+          path: /tmp/raw41-boundary/112
       - name: Compile the exact local 153-to-137 quotient cut
         run: |
           set -euo pipefail
@@ -177,6 +225,78 @@ jobs:
           grep -F 'globalNewSixteen_sound' /tmp/a36-sixteengraft.log
           if grep -ER 'sorryAx|native_decide' /tmp/a36-*.log; then exit 1; fi
           echo 'CERTIFIED: sixteen FAR, symbolic AutoPump and finite first-hole complete children, local 153->137 and old global 229->213 Raw41 refinement.'
+      - name: Compile cumulative 31-cylinder local complement
+        if: inputs.target == 'unified'
+        run: |
+          set -euo pipefail
+          SRC=.tmp/agent36-raw41-newsixteen
+          D=im-results/agent47-raw41-cut
+          R=im-results/agent19-raw40-cut
+          A=im-results/agent36-raw41
+          export LEAN_PATH="$SRC:/tmp/canonical77:$D:$R:im-results/agent47-rooted-tnf:im-results/agent13-coverage:im-results/agent8-coverage-contract:im-results/agent50-weighted-tnf-pilot:im-results/agent31-three-hole-tnf:im-results/agent46-raw13-cut"
+          for t in 049 054 055 094 096 112; do
+            test "$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["remaining_after_manual"])' /tmp/raw41-boundary/$t/summary.json)" = 0
+            cp /tmp/raw41-boundary/$t/lean/*.lean "$SRC/"
+          done
+          for proof in Raw41New094Leaf66 Raw41New096Leaf39 Raw41New096Leaf47 Raw41New096Leaf83 Raw41New096Leaf92 Raw41New112Single Raw41New112Pair; do
+            lean -o "$SRC/$proof.olean" "$A/$proof.lean" 2>&1 | tee "/tmp/a36-$proof.log"
+          done
+          for t in 049 054 055 094 096 112; do
+            MOD=Raw41New$t
+            for suffix in Auto Base $(printf "Branch%02d\n" $(seq 0 23)) Closed; do
+              lean -o "$SRC/$MOD$suffix.olean" "$SRC/$MOD$suffix.lean" 2>&1 | tee "/tmp/a36-$MOD$suffix.log"
+            done
+          done
+          lean -o "$SRC/Raw41BoundarySixGraft.olean" "$A/Raw41BoundarySixGraft.lean" 2>&1 | tee /tmp/a36-boundary-graft.log
+          g++ -O3 -std=c++20 "$R/enumerate_canon.cpp" -o "$D/enumerate"
+          python3 "$D/materialize_evidence.py" 003 008 014 019 047
+          base64 -d "$A/child005.tar.xz.b64" > /tmp/child005.tar.xz
+          echo "1cfafac1026ee321f0d0303d7656db8fe0be354c7455c9da536c96eb505883ad  /tmp/child005.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/child005.tar.xz -C "$D"
+          for proof in Raw41LC0RAGrammar0 Raw41LC0RASweep2 Raw41LC0RACounter2 Raw41LB0LCCounter3 Raw41LB0LCSweep34 Raw41LB0LCSweep42 Raw41LC1LBSweepPair Raw41LC1LBSweep7 Raw41LC0LBSweep; do
+            lean -o "$SRC/$proof.olean" "$D/$proof.lean" 2>&1 | tee "/tmp/a36-$proof.log"
+          done
+          build_named() {
+            local folder="$1" mod="Raw41$2" bound="$3" table="$4"
+            ( cd "$D/$folder" && "$GITHUB_WORKSPACE/$D/enumerate" "$table" )
+            ( cd "$D" && python3 gen_children.py "$folder" "$mod" "$bound" "$table" --fast-empty )
+            if test -f "$D/${mod}Auto.lean"; then
+              lean -o "$SRC/${mod}Auto.olean" "$D/${mod}Auto.lean" 2>&1 | tee "/tmp/a36-${mod}Auto.log"
+            fi
+            for suffix in Base $(printf "Branch%02d\n" $(seq 0 23)) Closed; do
+              lean -o "$SRC/$mod$suffix.olean" "$D/$mod$suffix.lean" 2>&1 | tee "/tmp/a36-$mod$suffix.log"
+            done
+          }
+          build_named 'child4' 'LC0RA' 117 '1RB0LC_1RC---_0RD0RA_1LD1RA_------_------'
+          build_named 'child3' 'LB0LC' 109 '1RB0LB_1RC0LC_0RD---_1LD1RA_------_------'
+          build_named 'survey/019' 'LD0LC' 82 '1RB0LD_1RC0LC_0RD---_1LD1RA_------_------'
+          build_named 'survey/003' 'LB0RB' 156 '1RB0LB_1RC0RB_0RD---_1LD1RA_------_------'
+          build_named 'survey/014' 'LC1LB' 92 '1RB0LC_1RC---_0RD1LB_1LD1RA_------_------'
+          build_named 'child2' 'LC0LB' 229 '1RB0LC_1RC---_0RD0LB_1LD1RA_------_------'
+          build_named 'survey/008' 'LB1RB' 96 '1RB0LB_1RC1RB_0RD---_1LD1RA_------_------'
+          build_named 'survey/047' 'RB0RC' 173 '1RB0RB_1RC0RC_0RD---_1LD1RA_------_------'
+          build_named 'survey/005' 'LB1LB' 207 '1RB0LB_1RC1LB_0RD---_1LD1RA_------_------'
+          lean -o "$SRC/Raw41UnifiedGraft.olean" "$A/Raw41UnifiedGraft.lean" 2>&1 | tee /tmp/a36-unified-graft.log
+          grep -F "unified_count" /tmp/a36-unified-graft.log
+          grep -F "raw41_cover_from_122" /tmp/a36-unified-graft.log
+          if grep -ER "sorryAx|native_decide" /tmp/a36-*.log; then exit 1; fi
+          git rev-parse HEAD > "$SRC/source-revision.txt"
+          cp "$A/raw41-unified-complement.json" "$SRC/"
+          echo "Core dependency: canonical77-certified from run 45554648116, artifact 14997966221" > "$SRC/core-dependency.txt"
+          echo "CERTIFIED: Raw41 exact 122-child conditional local Cover adapter"
+      - uses: actions/upload-artifact@v4
+        if: inputs.target == 'unified' && success()
+        with:
+          name: raw41-unified-certified
+          path: .tmp/agent36-raw41-newsixteen/
+          include-hidden-files: true
+          retention-days: 45
+      - uses: actions/upload-artifact@v4
+        if: inputs.target == 'unified' && always()
+        with:
+          name: raw41-unified-audit
+          path: /tmp/a36-*.log
+          retention-days: 45
       - uses: actions/upload-artifact@v4
         if: always()
         with:
