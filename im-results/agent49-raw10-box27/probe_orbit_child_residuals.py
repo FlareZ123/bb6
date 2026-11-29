@@ -75,7 +75,10 @@ def deep_solve(row, blocks=1, N=None):
     result3 = search(row, 3, 6000, 6000, 3000, 60000)
     if result3[0] is not None:
         return result3
-    return None, result2[1] + result3[1], result3[2]
+    result4 = search(row, 4, 8000, 8000, 1000, 40000)
+    if result4[0] is not None:
+        return result4
+    return None, result2[1] + result3[1] + result4[1], result4[2]
 
 
 def main() -> None:
@@ -140,6 +143,7 @@ def main() -> None:
             "one_block": {"trace": 2000, "max_gap": 4000, "candidates": 1000, "path_nodes": 10000},
             "two_block": {"trace": 4000, "max_gap": 4000, "candidates": 2000, "path_nodes": 30000},
             "three_block": {"trace": 6000, "max_gap": 6000, "candidates": 3000, "path_nodes": 60000, "max_growth": 24},
+            "four_block": {"trace": 8000, "max_gap": 8000, "candidates": 1000, "path_nodes": 40000, "max_growth": 24},
         },
         "new_dynamic_proofs": len(real_dynamic_proofs),
         "unresolved_rows": len(unresolved_rows),
