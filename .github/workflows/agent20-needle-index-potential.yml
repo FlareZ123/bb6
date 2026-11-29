@@ -12,6 +12,11 @@ on:
         type: boolean
         required: false
         default: false
+      terminal_k:
+        description: 'Run the complete exact affine reverse scan for a fixed terminal exponent K'
+        type: string
+        required: false
+        default: ''
       cancellation_r12:
         description: 'Run exact GMP initial cancellation-feeder r=12 parent scan, not Lean'
         type: boolean
@@ -21,7 +26,7 @@ permissions:
   contents: read
 jobs:
   source-potential:
-    if: ${{ !inputs.cancellation_r12 && !inputs.cancellation_r13 && !inputs.cancellation_r13_child_high }}
+    if: ${{ !inputs.cancellation_r12 && !inputs.cancellation_r13 && !inputs.cancellation_r13_child_high && !inputs.terminal_k }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -189,4 +194,54 @@ jobs:
         with:
           name: agent20-r13-${{ strategy.job-index }}
           path: /tmp/needle13.log
+          if-no-files-found: warn
+
+  terminal-sparse-scan:
+    if: ${{ inputs.terminal_k != '' && !inputs.cancellation_r12 && !inputs.cancellation_r13 && !inputs.cancellation_r13_child_high }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact sparse affine terminal scanner
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++17 -fopenmp im-results/agent20-needle-coprime/terminal-sparse-scan.cpp -lgmpxx -lgmp -o /tmp/terminal-sparse-scan
+          sha256sum im-results/agent20-needle-coprime/terminal-sparse-scan.cpp im-results/agent20-needle-coprime/needle-modular.hpp im-results/agent20-needle-coprime/needle-sparse-exact.hpp
+          git rev-parse HEAD
+      - name: Exhaust all ordinary parent valuations and the unique large cancellation exception
+        env:
+          TERMINAL_K: ${{ inputs.terminal_k }}
+        run: |
+          set -euo pipefail
+          export OMP_NUM_THREADS=4
+          [[ "$TERMINAL_K" =~ ^[0-9]+$ ]]
+          /tmp/terminal-sparse-scan "$TERMINAL_K" - all 1 0 10000000 2>&1 | tee /tmp/terminal-sparse.log
+          python3 - <<'PY'
+          import os,pathlib,re
+          s=pathlib.Path('/tmp/terminal-sparse.log').read_text()
+          line=next(x for x in s.splitlines() if x.startswith('K='))
+          d=dict(re.findall(r'(\\w+)=([^\\s]*)',line))
+          K=int(os.environ['TERMINAL_K'])
+          assert int(d['K'])==K,(d['K'],K)
+          cut=int(d['ordinary'])
+          lo,hi=map(int,d['range'].split('..'))
+          assert (lo,hi)==(1,cut),(lo,hi,cut)
+          assert d['complete']=='1' and d['exceptionChecked']=='1',d
+          keys=('prime','lifted','rotation','sparse','exact')
+          assert sum(int(d[k]) for k in keys)==cut,d
+          print('PASS: complete exact affine terminal-parent scan', 'K=',K,'cut=',cut,'parents_m=',d['parents_m'])
+          if K==13*(9**13+5)-1:
+              a=(9**13+5)//2
+              assert int(d['exception'])==a,(d['exception'],a)
+              assert d['exceptionParent']=='1',d
+              print('PASS: r=13 cancellation feeder is the exact large-exception parent')
+          PY
+      - name: Preserve reproducible terminal scan log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent20-terminal-sparse-${{ inputs.terminal_k }}
+          path: /tmp/terminal-sparse.log
           if-no-files-found: warn
