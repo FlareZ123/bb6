@@ -124,6 +124,11 @@ KNOWN_INDEX={row:i for i,row in enumerate(KNOWN_ROWS)}
 
 def discover(d,s,v):
     root=ROOT.copy();root[6]=d;root[s]=v
+    known=KNOWN_ROWS
+    if (d,v)==(12,17):
+        from generate_sweep_bank import ROWS
+        known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
+    known_index_by_row={row:i for i,row in enumerate(known)}
     stats=Counter();maxhalt=0
     def visit(row,weight):
         nonlocal maxhalt
@@ -131,7 +136,7 @@ def discover(d,s,v):
         w=simulate(row,120)
         if w[0]=='timeout':
             key=tuple(row)
-            known_index=KNOWN_INDEX.get(key)
+            known_index=known_index_by_row.get(key)
             if known_index is not None: w=['known',known_index]
             else:
                 _,c=solve(key)
@@ -169,11 +174,13 @@ def emit(d,s,v,tree,B,out,limit=251,partlimit=600):
         if tag=='far':return '.automata '+cert(a[0])
         i,k=a;return f'.{tag} {i} ['+',\n'.join(f'({j}, {term(u)})' for j,u in enumerate(k))+']'
     core=prefix+'Core';imports='import Box27OrbitTree\nimport Box27EarlyTerminal\nimport Box27ReturnBank\n'
+    if (d,v)==(12,17):imports=imports.replace('Box27ReturnBank','Box27D12V17Bank')
     known=f'''def known : Array PartialMachine := BB6.Agent49.Box27ReturnBank.known {B}
 theorem knownGood (i : Nat) (q : PartialMachine)
     (h : known[i]? = some q) : Good {B} q :=
   BB6.Agent49.Box27ReturnBank.knownGood {B} i q h
 '''
+    if (d,v)==(12,17):known=known.replace('Box27ReturnBank','Box27D12V17Bank')
     (out/(core+'.lean')).write_text(imports+head+f'def base : PartialMachine := refine (BB6.Agent49.Box27EarlyTerminal.base {d}) (slot {s}) (decode {v})\n'+known+f'end {ns}\n')
     parts=[];buf=[];count=0;serial=0;joins=[]
     def flush():
