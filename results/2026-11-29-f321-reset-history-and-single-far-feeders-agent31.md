@@ -1,6 +1,6 @@
-# F321: complete small-anchor histories and all-parameter single-Far feeder reduction
+# F321: complete reset histories and arbitrary-length moving-target inverse obstruction
 
-**Status:** proved in Lean 4.36.0-rc2 against the existing source counter map and affine-chart definitions (standard axiom profiles, no sorryAx). F321 is still unresolved; this does not close Raw132 or determine BB(6). The new statements are uniform in the family parameter and do not rely on a finite root scan.
+**Status:** source-counter history, feeder and inverse-window theorems checked in Lean 4.36.0-rc2; the asymptotic counting and algorithmic bounds are separate paper derivations. F321 is still unresolved; this does not close Raw132 or determine BB(6). The new statements are uniform in the family parameter and do not rely on a finite root scan.
 
 ## 1. Complete history representation and separation
 
@@ -63,6 +63,31 @@ Put T=2^b, L=126k+300+21b and m=jb+s (0<=s<b). The denominator D=3T+1 divides Q*
 As b<=12k+13, L=O(k). Since 3^floor(m/b)<=2^(2 floor(m/b)), the inequality implies b<=2m/b+log2(92+96L). If b>=2 sqrt(m), then 2m/b<=b/2 and b<=2 log2(92+96L). Thus b=O(sqrt(k)+log(k)) and so is the number of candidate words in the at-most-one-interior-Far class. This asymptotic consequence is an elementary paper derivation of the exact Lean inequality.
 
 [feeder_candidates.py](../im-results/agent31-f321-reset-history/feeder_candidates.py) implements this sublinear candidate-count bound, exact integer reconstruction, and full local source-guard checks including the interior Far's output second >=3. It is a candidate generator, not a root-reachability decider. Its completeness for the stated class uses the new Lean equations and bound plus the previous Equal exclusion; Python implementation itself is not formally verified. The number of candidate words is sublinear in k; this is not a claim about bit complexity of big-integer arithmetic.
+
+## 5. Arbitrary-length moving-target predecessor obstruction
+
+The previous sections restrict short feeders. A complementary inverse-window theorem now allows arbitrarily many interior High and Far moves. For the dangerous family write
+
+    7A+42k+58=2^(24k+25), R=4A+6,
+    D=3A+1-2s, 0<=s<=A.
+
+A reached non-Equal producer must have s=0 mod 3. Far-to-one is s=0; MiddleOdd is s>0.
+
+**Source-checked inverse theorem.** For any even L<=24k+18, an authentic reached producer has a phase-valid H/F inverse word crossing weighted length L (H weight 1, F weight 2). The entire finite inverse test can be performed on the small virtual coordinates
+
+    x=42k+44, y=126k+146+14s.
+    H: (x,y) -> (x+y/2+7,y/2), when y is even;
+    F: (x,y) -> (x/4,y+3x/4+42), when x is divisible by 4.
+
+At even weight reject odd y. The exact root implication is formalized in [MovingTargetVirtual.lean](../im-results/agent31-f321-reset-history/MovingTargetVirtual.lean) (CI [46290960860](https://github.com/FlareZ123/bb6/actions/runs/46290960860)). The local converse, reconstruction of guarded source suffixes, and monotonicity in crossing depth are formalized in [MovingTargetVirtualExact.lean](../im-results/agent31-f321-reset-history/MovingTargetVirtualExact.lean) (CI [46291870400](https://github.com/FlareZ123/bb6/actions/runs/46291870400)). These theorems do not identify a valid local predecessor with an authentic root ancestor.
+
+**Paper counting and algorithmic consequences.** The detailed proof in [MovingTargetInverse.md](../im-results/agent31-f321-reset-history/MovingTargetInverse.md) gives the exact congruence for every crossing word:
+
+    21u k+7z s = (7v-58u)/2 mod 2^L,
+
+with u odd. There are O(phi^L) words, hence fixed-s producer parameters have count O(K^alpha), alpha=log_2(phi). The full second-coordinate roster at a fixed k has exponentially small relative size, using an additional valuation bound on z. A layer-based dynamic program runs in O(L(k+s+L+1)) state updates and O(k+s+L+1) stored states. It avoids constructing the enormous actual counters. The exact BigInt implementations are [moving_target_inverse.cjs](../im-results/agent31-f321-reset-history/moving_target_inverse.cjs) and [moving_target_virtual.cjs](../im-results/agent31-f321-reset-history/moving_target_virtual.cjs). A computational run excluded all Far-to-one parameters k=0..100000; this roster is not itself kernel certified.
+
+**General rational producer rays.** [RationalTargetRays.md](../im-results/agent31-f321-reset-history/RationalTargetRays.md) proves that for every fixed reduced rational slope qD=rA+b, 1<=r/q<=3, and fixed integer offset b, the number of candidate parameters k<=K is O_{q,r}(K^alpha+log K), uniformly in b. The proof uses the even-run structure of the binary inverse-word code to bound v2(r+(q+r)Q), even for mixed-parity slopes. It also extends to bounded-denominator and bounded-offset unions. These are paper results rather than Lean-checked asymptotics. The unresolved issue is authentic root reachability of the remaining sparse producers with arbitrary offsets and slopes.
 
 ## Reproduction
 
