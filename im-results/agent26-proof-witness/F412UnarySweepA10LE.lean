@@ -37,7 +37,7 @@ theorem sweep (m : Nat) :
     run0 p (4*m) (C m) = some (R m) := by
   have h := sweepR p (4 : Fin 6) [false] [false] pair pair 4
     (by intro L R; exact four L R) m [true] [false]
-  simpa only [C,R,List.append_assoc] using h
+  simpa only [C,R,List.append_assoc,List.cons_append,List.nil_append] using h
 
 /-- E0,C0,F0, from the right boundary to the left-going D1 sweep. -/
 theorem enterD (m : Nat) :
