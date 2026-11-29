@@ -143,7 +143,7 @@ theorem double_endpoint_large_return (u0 d s t : Nat) (z : Int)
   let j := 3*s+t
   let n := 2*(s+j)+8
   obtain ⟨k,p,hk,hkn,hrun,hp⟩ := double_endpoint_return u0 d s j n z hd hd8 hphase hV
-    hg hx hy hr hsep hbound hres
+    hg hx hy (by simpa [j, add_assoc] using hr) hsep hbound hres
   exact ⟨k,p,hk,by dsimp [j,n,lowL] at hkn; omega,hrun,hp⟩
 
 #print axioms third_large_budget
