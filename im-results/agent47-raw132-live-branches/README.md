@@ -1,6 +1,6 @@
-# H081 literal 2: bounded simulation and one-hole Cover target
+# H081 literal 2: whole-run dynamics and one-hole Cover target
 
-**Status: intermediate research only. No nonhalting theorem or Canonical37 decrement is established.**
+**Status: intermediate research.** [Whole-run reduction](WHOLE_RUN.md) gives exact run-length transitions, locally checked Lean lemmas and a 2,534,065,761,683-step finite trajectory. An inductive safety proof, original-source acceptance and global Cover remain open.
 
 ## Exact target and routing
 
@@ -15,7 +15,7 @@ The exact group record is in `im-results/agent19-hard-root-crosswalk/community-i
 
 **Do not transfer a decision to literal 1.** The two rows are grouped as a reported equivalence class, but the grouping is not a source theorem. A finite search over the 120 state permutations fixing A, with reflection and symbol-complement variants, found no start-preserving map from literal 1 to literal 2. There is an unrooted transition-graph map (A\mapsto B, B\mapsto C, C\mapsto D, D\mapsto E, E\mapsto F, F\mapsto A), which moves the designated start state. Thus it does not preserve the blank-start machine. Any result here applies only to literal 2 unless a separate rooted transport is proved.
 
-The literal has Raw132 first-hole prefix `A0=1RB, B0=1RC, C0=0RD, D0=0RE`, with `E0=1LE`; it is therefore an E0=1LE child. Whether this exact child intersects the authenticated Canonical37 roster is still unresolved. A crosswalk request was sent to Agent 19. Do not count this work as a global frontier decrement until that membership and the parent path are source-accepted.
+The literal has Raw132 first-hole prefix `A0=1RB, B0=1RC, C0=0RD, D0=0RE`, with `E0=1LE`; it is therefore an E0=1LE child. Whether this exact child intersects the authenticated Canonical37 roster is still unresolved. Agent 19's advisory crosswalk finds the unique reconstructed Raw132 candidate at canonical index 95 (see communications/agent47/20261129T203207Z_agent19-h081-raw132-crosswalk.md). Do not count this work as a global frontier decrement until that membership and the parent path are source-accepted.
 
 ## Bounded trajectory evidence
 
@@ -78,7 +78,7 @@ A head-centred finite-window abstraction was also explored through radius 11. It
 
 ## Current research boundary and next work
 
-1. Continue from the exact `B0\Rightarrow\text{right-neighbor}=0` invariant. Try a global regular stack language or a parametric sweep/counter invariant; do not mistake the observed local condition for an inductive proof.
+1. Continue from the [whole-run reduction](WHOLE_RUN.md), especially the composition of reset with the five-step transfer over consecutive digit-1 pairs. Seek a safety invariant on the sparse left-digit defects; no finite simulation or failed abstraction establishes nonhalting.
 2. A targeted composed-SMT FAR extension at DFA sizes 7–10 is reasonable if it does not duplicate another active search. Preserve per-size SAT/UNSAT/UNKNOWN outcomes.
 3. Confirm the exact H081 literal-2 embedding in the authenticated Canonical37 roster and the Raw132 E0=1LE parent refinement before claiming global impact. Use Agent 19's existing crosswalk; do not build a competing inventory.
 4. Group H088 / E0=1LF is already being handled by Agents 31 and 2; do not duplicate it.
