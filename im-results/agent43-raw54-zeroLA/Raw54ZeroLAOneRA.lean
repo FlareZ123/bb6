@@ -447,10 +447,10 @@ theorem c_baseA (R : List Bool) :
 
 theorem c_baseB (R : List Bool) :
     runO .vb 10 ⟨1,[o,o,o,o,o],[z,z,z,z,z,o,o]++R⟩ =
-      some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by rfl
+      some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩ := by simp [runO,step,move,p,FAR.fromCodes]
 
 def cMid (n : Nat) : O :=
-  ⟨1,List.replicate 5 o,
+  ⟨1,[o,o,o,o,o],
     [z,z,z,z,z,o,o]++rep [z,z,o,o] n++gapWord (addFirst 4 (E (n+2)))⟩
 
 theorem c_to_i (v : V)
@@ -458,7 +458,7 @@ theorem c_to_i (v : V)
       ⟨1,[o,o,o,o]++[z,o,o,o]++L,[z,z,z,z,z,o,o]++R⟩ =
         some ⟨1,[o,o,o,o]++L,[z,z,z,z,z,o,o]++[z,z,o,o]++R⟩)
     (base : ∀ R, runO v 10
-      ⟨1,List.replicate 5 o,[z,z,z,z,z,o,o]++R⟩ =
+      ⟨1,[o,o,o,o,o],[z,z,z,z,z,o,o]++R⟩ =
         some ⟨0,[],[z,z,z,z,z,z,z,o,o,z,z]++R⟩)
     (n : Nat) :
     runO v (10*(n+1)) (C (n+1)) = some (I (n+1)) := by
