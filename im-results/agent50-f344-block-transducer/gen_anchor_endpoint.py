@@ -33,6 +33,11 @@ def main() -> None:
     end_word = int(W[::-1], 2)
     seed = [int(c, 16) for c in SEED]
     seed_literal = "[" + ", ".join(map(str, seed)) + "]"
+    target_left_len = 40 + 4 * len(seed)
+    left_padding = 894 - target_left_len
+    right_padding = WIDTH - 894
+    if target_left_len != 684 or left_padding != 210 or right_padding != 130:
+        raise SystemExit(f"unexpected aligned anchor lengths: {(target_left_len, left_padding, right_padding)}")
     text = f"""import HierBlock
 import BlankPadding
 import HierAnchorW{WIDTH}
@@ -74,12 +79,12 @@ theorem anchor_start_eq :
 
 theorem anchor_end_left :
     ((word {WIDTH} anchorSummary.b.w).take anchorSummary.b.h).reverse =
-      (digit 6 ++ sixes 9 ++ false::anchorSuffix) ++ List.replicate {894-680} false := by
+      (digit 6 ++ sixes 9 ++ false::anchorSuffix) ++ List.replicate {left_padding} false := by
   decide
 
 theorem anchor_end_right :
     (word {WIDTH} anchorSummary.b.w).drop anchorSummary.b.h =
-      List.replicate {WIDTH-894} false := by
+      List.replicate {right_padding} false := by
   decide
 
 theorem anchor_end_eq :
