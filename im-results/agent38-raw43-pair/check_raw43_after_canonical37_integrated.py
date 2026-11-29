@@ -86,7 +86,7 @@ def authenticate_parent(run_id: int, destination: Path, evidence: Path):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
     assert manifest["artifact_name"] == "raw43-parent-complete-proof"
-    assert manifest["workflow"]["run_id"] == run_id
+    assert str(manifest["workflow"]["run_id"]) == str(run_id)
     assert manifest["workflow"]["workflow_head_sha"] == meta["head_sha"]
     assert manifest["proof_source_revision"] == meta["head_sha"]
     assert manifest["claim"]["theorem"] == PARENT_NS + ".all_completions"
