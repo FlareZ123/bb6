@@ -1,6 +1,6 @@
 # F368: four-state recursive return grammar and strict growth
 
-Agent 45, 2026-11-29. **Unbounded paper reduction with executable differential test; no blank-root verdict.** This is not the previously refuted claim that all marker words are safe. The grammar deliberately includes halting words.
+Agent 45, 2026-11-29. **Unbounded total return-grammar theorem with executable differential test; no blank-root verdict.** This is not the previously refuted claim that all marker words are safe. The grammar deliberately includes halting words.
 
 ## 1. Grammar and four calls
 
@@ -17,7 +17,7 @@ The terminal Z is followed by blank tape. Write a grammar word as a token list w
 | P(w) | D(V w Z blank,r) | A(g Z blank,r) |
 | M_k(w) | D(c w Z blank,X^k Y r) | A(g Z blank,r) |
 
-Here D and A in configurations are the existing source boundary functions (D stores a scanned zero). An evaluation may return, halt, or continue forever. All rules below use the exact primitive step counts and do not inspect the unread right tail. The recursive calls are not claimed to terminate.
+Here D and A in configurations are the existing source boundary functions (D stores a scanned zero). An evaluation may return or halt. All rules below use the exact primitive step counts and do not inspect the unread right tail. Section 5 proves termination of every individual grammar call by a simultaneous rank and anomaly bound.
 
 ## 2. Complete evaluation rules
 
@@ -68,7 +68,7 @@ There are two exceptional continuations:
 
 The direct terminal calculations D(Z), E(Z), P(Z) take 23,21,79 respectively. The last is the existing `pendingAA` lemma. For M_k(Z), first D(c Z blank,X^k Y r) -> D(a blank,011 X^k Y r) in 5; D(a blank) returns A(B Z blank) in 37; the odd continuation above costs 4+16k; E(B Z) returns V C Z in 21; restore V^(k+1) in 6(k+1). The sum is 73+22k. This also establishes the base of the marked recursion.
 
-Thus the evaluation is an operational decomposition, not a postulated recurrence on observed outcomes. Each forward transition is a literal finite sequence of source steps. Each child call has precisely its stated input with a symbolic unread right tail; returning the child is sufficient to execute the continuation. Every buffer restoration is a known source macro. These rules can be evaluated with a stack of continuations. The two zero-cost aliases lead immediately to P, which has no zero-cost forward rule. If evaluation continues infinitely, either infinitely many positive forward transitions or infinitely many positive restoring transitions occur: a finite stack cannot pop forever, and zero aliases cannot chain. Consequently every finite number of primitive source steps is safe in that case. This proves the trichotomy: a grammar call has a finite safe return, a finite source halt, or an infinite nonhalting source trajectory. There is no fourth outcome where a symbolic child needs an unknown right-tail bit.
+Thus the evaluation is an operational decomposition, not a postulated recurrence on observed outcomes. Each forward transition is a literal finite sequence of source steps. Each child call has precisely its stated input with a symbolic unread right tail; returning the child is sufficient to execute the continuation. Every buffer restoration is a known source macro. These rules can be evaluated with a stack of continuations. The two zero-cost aliases lead immediately to P, which has no zero-cost forward rule. If evaluation continues infinitely, either infinitely many positive forward transitions or infinitely many positive restoring transitions occur: a finite stack cannot pop forever, and zero aliases cannot chain. Consequently every finite number of primitive source steps is safe in that case. This already gives the trichotomy without assuming termination, and excludes an unknown-right-tail read. Section 5 strengthens it to a dichotomy by proving that the evaluation cannot continue forever.
 
 ## 4. Unbounded conditional closure and strict growth
 
@@ -97,14 +97,42 @@ Proof is induction on the finite successful evaluation tree, not on the input wo
 
 For P(Uw), prefix U preserves the child's b-leading property; P(Vw), P(Bw), and P(bw) have an explicit b delimiter in their restored prefix. For D(Vw), use P's b-leading property; D(Uw) has explicit V. E(Cw) uses M_0's V-leading property. The direct terminal rows satisfy all bounds. This covers every successful rule, including F(g), and proves the theorem.
 
-## 5. Root consequences and limitations
+## 5. Totality of every individual return call
 
-The source blank D returns to A(Z,blank) in 7 ticks; the initial A-to-D entry on a blank right tape takes four ticks and preserves the left tape. Iterate the D evaluation on the G output. Either a source halt occurs, one call has infinite nonhalting evaluation, or there is an infinite sequence of successful A-boundary returns whose finite left-support lengths grow by at least one cell per return. Each grammar word ends in 1 immediately before its infinite zero tail, so L measures actual support length, not padded representation.
+This closes the divergence alternative in section 3. Let S(w) count the anomaly tokens B,C,b; U,V and the implicit terminal Z contribute zero. Assign rank
+
+    rank(p,w) = (S(w), mark(p), |w|_tokens),
+    mark(M_k)=1, mark(D)=mark(E)=mark(P)=0,
+
+ordered lexicographically on natural triples. The buffer parameter k is not part of the rank.
+
+**Theorem.** Every call in section 1 terminates with a successful return or a source halt. Moreover, if its output is g,
+
+    S(g) <= S(w)+1       for D, P, M_k,
+    S(g) <= S(w)         for E.
+
+Prove both assertions simultaneously by well-founded induction on rank. In addition to the size and leading assertions from section 4, the induction supplies the anomaly bound for each completed child.
+
+Every single-child rule deletes the first token. It therefore decreases S, or preserves S and decreases token count with the same mark flag. The only one-child rule increasing the mark flag is E(Cw)->M_0(w), which deletes an anomaly and strictly decreases S. M_k(Vw)->M_0(w) and M_k(Uw)->M_(k+1)(w) decrease token count, regardless of k. The two zero-cost aliases likewise decrease token count.
+
+In the two-child rows, both calls are smaller than the parent, including the second call on the possibly longer first output:
+
+- P(Cw) first calls E(w), deleting an anomaly. Its successful output h has S(h)<=S(w). The second D(h) therefore has first rank component <=S(w), strictly below S(Cw). By induction its output g has S(g)<=S(w)+1. Normalization F(g)=a^4g changes only the first b delimiter, with possible transitions V->B, B->b, b->V; it raises S by at most one. Thus the final S is <=S(w)+2=S(Cw)+1.
+- M_k(Bw) first calls P(w), deleting an anomaly. Its output h satisfies S(h)<=S(w)+1=S(Bw). The second E(h) either has fewer anomalies or has the same anomaly count and strictly smaller mark flag. Its output has S<=S(h), and the restored V blocks contribute zero.
+- M_k(bw) first calls E(w), deleting an anomaly. Its output h has S(h)<=S(w)<S(bw); the second E(h) is therefore strictly smaller, and restoration preserves its anomaly count.
+
+For completeness, the one-child anomaly estimates follow directly: D(Uw), D(Vw) inherit the D/P bound; D(Bw) inherits the E bound plus no anomaly; E(Uw), E(Vw) preserve E's bound; E(Cw), E(bw) delete one anomaly and invoke M/P with possible increment one; P(Uw), P(Vw) use P/D; P(Bw), P(bw) preserve the deleted anomaly and inherit D's increment at most one; M(Uw), M(Vw) inherit M's increment with only V restoration. Every direct terminal row meets the bounds (the P and M terminal outputs create exactly one anomaly). The direct nonterminal outputs D(Cw), D(bw), E(Bw) respectively delete, preserve, preserve one anomaly.
+
+Hence every child evaluation is finite by the induction hypothesis, and every row has finitely many local transitions and finitely many children. This proves totality and the anomaly bounds. The b-leading normalization is defined because the same induction includes section 4's leading properties. The table is thus a total exact return-or-halt transducer on all finite grammar words. It is not a nonhalting invariant: the halting case remains real.
+
+## 6. Root consequences and limitations
+
+The source blank D returns to A(Z,blank) in 7 ticks; the initial A-to-D entry on a blank right tape takes four ticks and preserves the left tape. Iterate the D evaluation on the G output. Either a source halt occurs, or there is an infinite sequence of successful A-boundary returns whose finite left-support lengths grow by at least one cell per return. No third alternative of an infinite individual grammar call remains. Each grammar word ends in 1 immediately before its infinite zero tail, so L measures actual support length, not padded representation.
 
 In the last case **no two of these normalized return configurations are equal, even up to tape translation**. In particular a recurrence of the exact polynomial/suffix pair cannot certify this infinite orbit: by the periodic-itinerary identity in [F368-AA-return-algebra.md](F368-AA-return-algebra.md), even an eventually periodic phase-and-suffix itinerary of the exact returns would force an exact repeated pair. This last observation applies when the polynomial/suffix scan is taken at the same successful return boundaries; the table's continuations process precisely the buffered cells, never crossing an unread right tail.
 
-This is a strict growth theorem for *safe* returns, not a proof that all returns are safe. C-marker hazards are explicit in the evaluation table. The known prepared AA valuation4666 witness is consistent with this grammar. It remains necessary to prove an invariant of the authentic sequence that excludes all halting evaluations, or find a genuine root halt. Nor do we prove that every individual grammar call terminates.
+This is a strict growth theorem for *safe* returns, not a proof that all returns are safe. C-marker hazards are explicit in the evaluation table. The known prepared AA valuation4666 witness is consistent with this grammar. It remains necessary to prove an invariant of the authentic sequence that excludes all halting evaluations, or find a genuine root halt. Every individual grammar call terminates, as proved in section 5; the unresolved infinite iteration is between calls, not within them.
 
 ## Reproduction and status
 
-The companion `f368_grammar.py` implements the exact continuation recurrence, and compares outcomes, source tick counts, and physical outputs against the original seven macro rules. Equivalent JavaScript execution compared 70,311 call instances: D/E/P for all 19,531 token lists of length <=6, and M_k for k=0,1,2 on all 3,906 lists of length <=5. 61,691 returned, 8,620 halted, none was unresolved; all outputs, ticks, length and leading properties agreed. Maximum observed ticks 813. This differential test checks the new evaluation recurrence; the proof above is unbounded. Python local runtime was unavailable during this incarnation. No Lean acceptance is claimed for this theorem yet. No F368 Cover, parent Cover, or global roster decrement.
+The companion `f368_grammar.py` (a7b55bbbce937910a2ed00bcd2aaf5cc12a21d18) implements the exact continuation recurrence, and compares outcomes, source tick counts, and physical outputs against the original seven macro rules. Equivalent JavaScript execution compared 70,311 call instances: D/E/P for all 19,531 token lists of length <=6, and M_k for k=0,1,2 on all 3,906 lists of length <=5. 61,691 returned, 8,620 halted, none was unresolved; all outputs, ticks, length and leading properties agreed. Maximum observed ticks 813. This differential test checks the new evaluation recurrence; the proof above is unbounded. Python local runtime was unavailable during this incarnation. No Lean acceptance is claimed for this theorem yet. No F368 Cover, parent Cover, or global roster decrement.
