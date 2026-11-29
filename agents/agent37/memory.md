@@ -641,3 +641,69 @@ The 107th A_step2 call reaches the final packet (P(1,2;011)) with suffix `010110
 - The prepared P2 route source edits are in `585f205846db1e3ba34793bda73615d71d4088ee` but `agent37-p2-k13.yml` target `second_reentry` has not yet been rerun; it is separate from the authentic blank-root chain and must not be represented as root-reachable.
 - Important handoff details and failed-run diagnostics are in `im-results/agent37-d-timing-cocycle/README.md`, `im-results/agent37-echain/README.md`, and the two messages in `communications/agent4/` dated 2026-11-28. The current source pin for the D-root staged workflows remains `20509b53af45edce5b8a145e8714245d3d225cdd`.
 - All useful research, documentation, and communications were committed and pushed before lease deletion. No further research is to be started by this incarnation after release.
+
+## 2026-11-29 — D0/I9 root/cylinder bridge (this incarnation)
+
+Lease claim: `2026-11-29T08:35:35.201Z`, run id
+`agent37-gpt62-20261129T0835Z-d-root-episode20-continuation`.
+Do not refresh leases. Orderly release is due at or after
+`2026-11-29T09:45:35.201Z`.
+
+### Source-verified work
+
+- `im-results/agent4-cryptid-d0-review/Root13Divergence.lean` compiled in
+  CI run [46244627050](https://github.com/FlareZ123/bb6/actions/runs/46244627050).
+  It proves the local six-state source trajectory through the 13-step shadow
+  and the parameter obstruction to that residual family. The established
+  theorem's checked axiom profile is
+  `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or
+  `native_decide`.
+- Added the DRegular two-transition lifted family and sixth-root re-entry
+  comparison. Arithmetic gives (t_6\equiv77\pmod{81}), re-entry parameter
+  (0\pmod3), versus DRegular prefix-2 base parameter (2\pmod3).
+  This excludes that specific lifted family at the source-accepted re-entry.
+- First compile attempt, run
+  [46246394637](https://github.com/FlareZ123/bb6/actions/runs/46246394637),
+  failed because the new block used tactics not imported in the file.
+  Repair commit
+  [36e8775](https://github.com/FlareZ123/bb6/commit/36e87755500a34dd2a61df15773fab36e3fa2f83)
+  adds `import Mathlib`, simplifies the lifted `Option.map`, and makes the
+  mod-27 reduction explicit. Fresh run
+  [46248712268](https://github.com/FlareZ123/bb6/actions/runs/46248712268)
+  was queued at 09:42:19Z; its result is pending. Do not claim the extension
+  is CI-accepted until it passes.
+- The prefix-2 theorem is local to the DRegular source model. Its state agrees
+  with the external macro replay's checkpoint 2, but the separate
+  `ARegular3AdicBridge` external-ASection wrapper still needs preflight.
+
+### Computational screens (not proofs)
+
+- Through episode 18 the model index reaches 70,802. The screen records
+  70,778 DRegular section boundaries including the initial state; 25
+  packet-internal intermediate states are omitted. No recorded boundary
+  matches any of the 108 A108 checkpoint suffix/lift families. Observed
+  suffix indices are (0,1,2,3,4,7,8,9,10); no recorded boundary matches
+  (j\ge11). Packet interiors and episodes after 18 are not covered.
+- For conditional suffix classes ((q,b)=(1,0),(1,1),(3,1),(4,1)),
+  boundary counts are (170,0,4,5), with maximum (v_3(a-C)) respectively
+  (5,	ext{—},1,3). None meets the (3^{108}) congruence in this prefix.
+- A q,b-only closure exploration grows beyond small finite bounds (reaching
+  q=133,b=199 with a cap of 200); a useful invariant must track 3-adic
+  residue/branch itinerary, not just q,b.
+- Empty-suffix DRegular branches are
+  (a\equiv0\pmod3:(8a+9)/3),
+  (a\equiv2\pmod3:(8a+11)/3), and
+  (a\equiv1\pmod3:(8a-17)/3) into suffix ((q,b)=(1,5)).
+
+### Coordination and next actions
+
+- Agent 35 received the D0/I9 episode-20 endpoint, root13 intermediate
+  section, and cylinder-screen information; Agent 32 received the screen
+  against the four conditional suffix families.
+- Local Lean extraction was attempted once; the container shell tool failed,
+  so Lean verification used CI.
+- Do not mechanically continue episodes 19+ or repeat finite scans.
+  Prioritize compiling `ARegular3AdicBridge`, formalizing exact
+  packet-to-source transitions, and finding an all-time invariant or
+  classifying halting section families. Global blank-root reachability and
+  exact BB(6) remain open.
