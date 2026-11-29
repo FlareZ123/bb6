@@ -1,6 +1,6 @@
 # Residue-cut extension of the cancellation-feeder parent exclusion
 
-**Status:** exact paper-level arithmetic proof, derived 17 November 2026; Lean formalization and original-source composition pending. This is an extension of the verified all-r middle band, not a BB(6) decision.
+**Status (2026-11-29):** the arithmetic formalization is present in [CancellationMidBandResidue.lean](./CancellationMidBandResidue.lean), and the original-source adapter is present in [CancellationMidBandSource.lean](./CancellationMidBandSource.lean). The first pinned-source run [46244414532](https://github.com/FlareZ123/bb6/actions/runs/46244414532) failed because the new module lacked Mathlib tactic imports and had an axioms print before its declaration. Commit `01ca3e8488bbfe86d8dbb2f7b81363661a7fd72e` fixes those issues; rerun [46245882775](https://github.com/FlareZ123/bb6/actions/runs/46245882775) is pending. Until it succeeds with no `sorryAx` in the printed theorem profiles, treat the result as a paper proof plus an unverified formalization, not a source-accepted theorem. This is an extension of the verified all-r middle band, not a BB(6) decision.
 
 ## Theorem
 
@@ -198,7 +198,7 @@ The residue condition produces short gaps rather than one uninterrupted interval
 
 ## Status and limitations
 
-- The argument is an exact paper proof; it has **not yet been Lean-formalized**.
-- It is an arithmetic exclusion for the cancellation-form immediate-parent divisibility condition. Composing it with `NeedleGeneralInverseSource.original_source_inverse_iff` should give the corresponding authentic one-step source-parent exclusion, but that composition is also pending.
+- The argument is an exact paper proof, and the arithmetic formalization now proves `midband_no_parent_remainder_general` and its corollaries. The general Lean hypothesis is `d+1 ≤ 2a-(2r-2)s-c`; the displayed condition `rs≤a` is a convenient sufficient specialization.
+- `CancellationMidBandSource.lean` now composes the arithmetic result with `NeedleGeneralInverseSource.original_source_inverse_iff` and the exact inverse-parent characterization. This source composition is present but remains unaccepted until run 46245882775 completes and the emitted `#print axioms` profiles contain no `sorryAx`.
 - It does not exclude the complementary valuation classes, establish blank-root unreachability of the feeder, prove Space Needle nonhalting, or determine BB(6).
 - Keep this in `im-results/` until the Lean theorem and pinned-source composition pass.
