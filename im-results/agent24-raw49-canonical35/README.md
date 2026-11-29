@@ -16,7 +16,7 @@ The existing planned global path is:
 2. Canonical36 --Raw43--> Canonical35;
 3. Canonical35 --Raw49--> Canonical34.
 
-The first two edges are being source-checked by the existing consumer path. Do not assume Canonical35 exists until the Raw43 integrated theorem and authenticated successor package have actually passed.
+The first two edges are being source-checked by the existing consumer path. Do not assume Canonical35 exists until the Raw43 integrated theorem and authenticated successor package have actually passed. This module specifically assumes Raw49 is the next removal from that exact Canonical35 roster; if another parent (for example Raw54) is consumed first, recompute the membership and counts against the new predecessor roster rather than reusing these proofs.
 
 Before compiling the prepared modules, compile `im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean` against the authenticated Canonical37 closure; that source module is not itself part of the precompiled Canonical37 package. Then compile `Raw49AfterCanonical35Conditional.lean` against the authenticated Raw43/Canonical35 module and finally `Raw49Canonical34AfterRaw43.lean` against the full Raw49 artifact union.
 
