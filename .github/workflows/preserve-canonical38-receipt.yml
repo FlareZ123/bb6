@@ -61,5 +61,20 @@ jobs:
             echo "Retained receipt already matches the authenticated artifact."
             exit 0
           fi
-          git commit -m "Preserve accepted Canonical38 receipt evidence"
-          git push origin HEAD:main
+          git commit -m "Agent 17: preserve accepted Canonical38 receipt evidence"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict while preserving receipt; refusing to overwrite main."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Retained receipt committed and pushed."
+              exit 0
+            fi
+            echo "Concurrent main update; retrying after rebase (attempt ${attempt}/5)."
+            sleep $((attempt * 2))
+          done
+          echo "Unable to push retained receipt after five reconciliations."
+          exit 1
