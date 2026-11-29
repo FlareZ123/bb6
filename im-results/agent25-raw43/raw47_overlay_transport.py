@@ -138,6 +138,7 @@ def transport(*, run_id, base, work, evidence, api_json, source_check):
         shutil.copy2(sources / (name + '.lean'), selected_dir / (name + '.lean'))
         selected[name] = {k: m[k] for k in ('source_sha256', 'olean_sha256')}
     assert ROOT in selected and 'SweepData' in selected
+    assert selected['SweepData']['source_sha256'] == receipt['new_source_sha256']
     report = {
         'mode': receipt['mode'], 'complete': True, 'staged_root': ROOT,
         'root_module': ROOT, 'chunks': [], 'extension': receipt,
