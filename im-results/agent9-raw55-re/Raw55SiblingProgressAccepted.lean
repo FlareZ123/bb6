@@ -146,25 +146,54 @@ def holeCount (p : PartialMachine) : Nat :=
 theorem raw55_parent_hole_count :
     holeCount BB6.Agent25Raw55Cut.parent = 7 := by decide
 
-/-- Every leaf in the source-checked 274-entry cut has five holes. -/
-theorem all_cut_residuals_five_hole :
-    BB6.Agent25Raw55Cut.canonicalRemaining.all
-      (fun e => decide (holeCount e.2 = 5)) = true := by decide
+theorem filter_partition_length {α : Type} (p : α → Bool) (xs : List α) :
+    (xs.filter p).length + (xs.filter (fun x => !p x)).length = xs.length := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+      cases hp : p x <;> simp [hp, ih] <;> omega
 
-/-- Exactly three of the 274 five-hole cut leaves are the established sweep cylinders. -/
-theorem sweep_removed_count :
-    (BB6.Agent25Raw55Cut.canonicalRemaining.filter
-      (fun e => BB6.Agent25Raw55Progress.sweepMatch e.2)).length = 3 := by decide
+/-- The three explicit Raw55 sweep cylinders each have five undefined slots. -/
+theorem all_sweep_kinds_five_hole :
+    BB6.Agent25Raw55Progress.kinds.all
+      (fun k => decide (holeCount (BB6.Agent25Raw55Sweep.table k) = 5)) = true := by decide
 
-/-- The 271-entry post-sweep frontier inherits the five-hole property. -/
+/-- The 271-entry post-sweep frontier consists entirely of five-hole tables. -/
 theorem all_progress_residuals_five_hole :
     BB6.Agent25Raw55Progress.remaining.all
+      (fun e => decide (holeCount e.2 = 5)) = true := by decide
+
+/-- Every one of the 274 cut leaves is either a five-hole sweep cylinder or
+    a five-hole post-sweep residual. -/
+theorem all_cut_residuals_five_hole :
+    BB6.Agent25Raw55Cut.canonicalRemaining.all
       (fun e => decide (holeCount e.2 = 5)) = true := by
   apply List.all_eq_true.mpr
   intro e he
-  have he0 : e ∈ BB6.Agent25Raw55Cut.canonicalRemaining :=
-    (List.mem_filter.mp he).1
-  exact List.all_eq_true.mp all_cut_residuals_five_hole e he0
+  by_cases hs : BB6.Agent25Raw55Progress.sweepMatch e.2 = true
+  · obtain ⟨k, hk, hmatch⟩ := List.any_eq_true.mp hs
+    have heq := BB6.Agent25Raw55Progress.equalTable_sound hmatch
+    rw [heq]
+    exact List.all_eq_true.mp all_sweep_kinds_five_hole k hk
+  · have heRemaining : e ∈ BB6.Agent25Raw55Progress.remaining :=
+      List.mem_filter.mpr ⟨he, by simp [hs]⟩
+    exact List.all_eq_true.mp all_progress_residuals_five_hole e heRemaining
+
+/-- Exactly three of the 274 cut leaves are the established sweep cylinders. -/
+theorem sweep_removed_count :
+    (BB6.Agent25Raw55Cut.canonicalRemaining.filter
+      (fun e => BB6.Agent25Raw55Progress.sweepMatch e.2)).length = 3 := by
+  have hpart := filter_partition_length
+    (fun e : List Move × PartialMachine => BB6.Agent25Raw55Progress.sweepMatch e.2)
+    BB6.Agent25Raw55Cut.canonicalRemaining
+  have hremaining :
+      (BB6.Agent25Raw55Cut.canonicalRemaining.filter
+        (fun e => !BB6.Agent25Raw55Progress.sweepMatch e.2)).length = 271 := by
+    simpa [BB6.Agent25Raw55Progress.remaining] using
+      BB6.Agent25Raw55Progress.remaining_count
+  have hcut : BB6.Agent25Raw55Cut.canonicalRemaining.length = 274 :=
+    BB6.Agent25Raw55Cut.canonical_count
+  omega
 
 theorem progress_residual_holes (e : List Move × PartialMachine)
     (he : e ∈ BB6.Agent25Raw55Progress.remaining) :
