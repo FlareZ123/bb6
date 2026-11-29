@@ -1,6 +1,5 @@
 import Raw139NormalizedCertified20Finite
 import Raw139NormalizedCertified19Native
-import Raw139E0ZeroLF56AfterSource
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -17,7 +16,6 @@ open BB6.Agent14Raw139NormalizedE0ElevenCertifiedFinite
 open BB6.Agent14Raw139NormalizedCertified19Finite
 open BB6.Agent14Raw139NormalizedCertified19Native
 open BB6.Agent14Raw139NormalizedCertified20Finite
-open BB6.Agent14Raw139E0ZeroLF56AfterSource
 
 /-- All twenty exact normalized parent cylinders have Covers at the common
     cutoff 187,672,026.  The first nineteen are transported by the previously
@@ -39,20 +37,20 @@ theorem native_twenty_to_B (B : Nat) (hb : 187672026 ≤ B)
     (hC1ZeroLC : Cover (WeightedBound 321) c1ZeroLC)
     (hOneLA : Cover (WeightedBound 881057) e0OneLA)
     (hE0ZeroLC : Cover (WeightedBound 80377) e0ZeroLC)
-    (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA) :
+    (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA)
+    (hZeroLF : Cover (WeightedBound 19007) e0ZeroLF) :
     ∀ q ∈ sourceAcceptedTwenty, Cover (WeightedBound B) q := by
   have hNineteen : ∀ q ∈ sourceAcceptedNineteen,
       Cover (WeightedBound B) q :=
     native_nineteen_to_B B hb hSix hRF hRA hLB hLD hZeroRC
       hOneLC hF1ZeroLD hOneLF hC1ZeroLA hC1ZeroLC hOneLA
       hE0ZeroLC hC1ZeroRA
-  have hZeroLF : Cover (WeightedBound B) e0ZeroLF :=
-    normalized_zeroLF_cover B
-      (Nat.le_trans (by decide : 19007 ≤ 187672026) hb)
+  have hZeroLFAtB : Cover (WeightedBound B) e0ZeroLF :=
+    mono_cover (Nat.le_trans (by decide : 19007 ≤ 187672026) hb) hZeroLF
   intro q hq
   simp only [sourceAcceptedTwenty, prospectiveTwenty, List.mem_cons] at hq
   rcases hq with rfl | hq
-  · exact hZeroLF
+  · exact hZeroLFAtB
   · exact hNineteen q hq
 
 /-- Source-accepted 20/47 Raw139 conditional parent interface at the common
@@ -76,6 +74,7 @@ theorem raw139_p0_from_47_native (B : Nat) (hb : 187672026 ≤ B)
     (hOneLA : Cover (WeightedBound 881057) e0OneLA)
     (hE0ZeroLC : Cover (WeightedBound 80377) e0ZeroLC)
     (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA)
+    (hZeroLF : Cover (WeightedBound 19007) e0ZeroLF)
     (ha : ∀ r ∈ acceptedRows,
       Cover (WeightedBound B) (child r.1 r.2))
     (h47 : ∀ p ∈ normalizedAfterSourceAcceptedTwenty,
@@ -92,7 +91,7 @@ theorem raw139_p0_from_47_native (B : Nat) (hb : 187672026 ≤ B)
     (remainingTables_cover_from_47_certified B
       (native_twenty_to_B B hb hSix hRF hRA hLB hLD hZeroRC
         hOneLC hF1ZeroLD hOneLF hC1ZeroLA hC1ZeroLC hOneLA
-        hE0ZeroLC hC1ZeroRA)
+        hE0ZeroLC hC1ZeroRA hZeroLF)
       h47)
     hrc hre hf
 
