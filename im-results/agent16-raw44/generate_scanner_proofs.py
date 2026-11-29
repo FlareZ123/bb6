@@ -4,6 +4,7 @@ Discovery is untrusted; each generated Lean file checks every local rule,
 every finite product edge, the blank entry, and the positive-cost return.
 """
 import sys
+import subprocess
 from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here.parent/'agent35-raw44-b10lb'))
@@ -40,10 +41,33 @@ T={
 712:'1RB---_1RC0LB_0RD1RE_1LD1LB_1LB1RF_1RA0RC',
 716:'1RB---_1RC0LB_0RD1RE_1LD1LB_1RD1RF_1RA0RC'
 }
+def table_for(i):
+    if i in T:
+        return T[i]
+    # Resolve non-catalogued IDs from the frozen canonical B1=0LB hard roster.
+    # The hash pins both the exact search result and the interpretation of IDs.
+    code = (
+        "const d=require(process.argv[1])({b1:'0LB'});"
+        "const h=require('crypto').createHash('sha256').update(JSON.stringify(d.hard)).digest('hex');"
+        "if(h!=='c8db419a227c2d472a303998c440187d39b95d6a8585467956b7db19365aee41')"
+        "throw Error('frozen B1=0LB hard-roster hash mismatch: '+h);"
+        "const r=d.hard[Number(process.argv[2])];"
+        "if(!r)throw Error('hard-leaf ID outside frozen roster');"
+        "console.log(r[0]);"
+    )
+    table = subprocess.check_output(
+        ['node', '-e', code, str(here/'canonical_search.cjs'), str(i)],
+        cwd=here, text=True
+    ).strip()
+    if len(table.replace('_', '')) != 36:
+        raise ValueError(f'invalid canonical table for leaf {i}: {table!r}')
+    print(f'resolved frozen B1=0LB leaf {i}: {table}', file=sys.stderr)
+    return table
+
 def bits(s): return '['+','.join('o' if x=='1' else 'z' for x in s)+']'
 def app(s,v): return f'({bits(s)}++{v})'
 def b(x): return 'true' if x else 'false'
-def gen(i,d):
+def gen(i,d,table):
     l,(entry,seed),a,prefix,cost,rules,terms,start,dfa,acc=d
     def edge(buf,c):
         if buf=='C': return 'C',c,[]
@@ -81,7 +105,7 @@ def gen(i,d):
     print(i,'states',len(states),'edges',len(edges),'rows',len(rows),file=sys.stderr)
     ns=f'BB6Coverage.Agent16.Raw44Scan{i}'
     P=['import ScanRules','set_option maxRecDepth 1000000','set_option maxHeartbeats 0',f'namespace {ns}','open BB6Coverage Agent31Pump BB6Coverage.Agent35.ScanInvariant BB6Coverage.Agent35.ScanRules','', 'def table : PartialMachine := fun s => match s.1.val,s.2 with']
-    t=T[i].replace('_','')
+    t=table.replace('_','')
     for j in range(12):
         w=t[3*j:3*j+3]
         if w!='---': P.append(f'  | {j//2},{b(j%2)} => some (some ⟨{b(w[0]=="1")},{b(w[1]=="R")},{ord(w[2])-65}⟩)')
@@ -121,9 +145,10 @@ def gen(i,d):
 if __name__=='__main__':
     import json
     i=int(sys.argv[1])
+    table=table_for(i)
     if len(sys.argv)>2:
         d=json.loads(Path(sys.argv[2]).read_text())
     else:
-        p=parse(T[i]);res=discover(p,getstages(p));d=learn(res) if res is not None else None
+        p=parse(table);res=discover(p,getstages(p));d=learn(res) if res is not None else None
     if d is None:raise SystemExit('No inductive scanner candidate found')
-    print(gen(i,d),end='')
+    print(gen(i,d,table),end='')
