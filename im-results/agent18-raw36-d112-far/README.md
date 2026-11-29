@@ -1,46 +1,66 @@
-# Raw36 D1=1LA: all 74 previous discovery holdouts locally kernel-checked
+# Raw36 D1=1LA (D112): complete local leaf evidence; parent Cover pending source acceptance
 
-The last literal 1RB0LE_1RC1RC_0RD0RB_0LD1LA_1LF1LD_0LB--- (index 41) is proved nonhalting for every compatible completion by preserving the bottom six bits, then aligned six-bit blocks with delay two and parity. The discovery relation has 8784 rows; the incidence quotient has 1020 rows, 125 left and 40 right states. Lean 4.36.0-rc2 compiled BB6.Agent18Raw36D112Phase300.M41.never against the original dependency objects in artifact 15268397082, standard three axioms only. Source SHA256 e6d4c9684ae33e6e7c4f9122928fb7296811b73bb6a763d4408f2e0fd1d41f43; olean SHA256 5b9ff0743e7b59637994e96e34403b723ed3c1fcb660653a3a3b6e0ba944dcf2.
+## Mathematical target and status
 
-Run python emit_periodic.py OUT to generate all 48 periodic/block witnesses in 25 modules. Together with 22 trace-learned and four translated-cycle certificates these exhaust the prior 74 literal roster. All 3841 OPEN literals have candidate evidence; whole-parent Cover and global decrement still require inherited-bank and canonical-tree source integration.
+The exact partial machine is
 
-## Previous checkpoint (superseded residual count)
+`1RB---_1RC---_0RD---_0LD1LA_------_------`
 
-# Raw36 D1=1LA — ONE discovery holdout remains
+(the Raw36 parent’s direct D1=1LA child). Its canonical first-query census contains **3,841 OPEN one-hole literals**, with candidate weighted bound 1,015. The exact census is pinned by run **46122807180**, artifact **15254284649**, SHA-256 `cb699136a90a91f972542cdd62aa1340d42e58c39dfff867dce5e84444da7866`.
 
-**73 of the 74 previously unresolved literals are now proved nonhalting by local Lean source checks**. This follows two new abstraction families that are transferable to other Raw36 children.
+**All 3,841 OPEN literals now have candidate evidence, and all 74 former discovery holdouts have local Lean kernel-checked nonhalting certificates.** This is not yet a source-accepted whole-parent Cover. The remaining step is to regenerate the exact 3,841-leaf bank, emit the 14-child canonical source tree, compile its full transitive source closure against the accepted Raw36 D101 dependency objects, and pass the axiom audit. The intended theorem is `BB6.Agent18.d112_full_cover : Cover (WeightedBound 2600) d112parent`.
 
-* 22 trace-learned finite two-sided automata and four late exact translated cycles (first checkpoint cd1a1397d74ac14a3568eecd3419ff721ac53125).
-* 40 repeated-word compression certificates, including all 17 of the E1-hole family. Streaming stack pushes collapse repeated suffix words of a selected period once a threshold is reached, preserving a configurable repetition modulus. The finite closure is independently checked; there is no assumed correctness of the compression as a concrete simulator.
-* Seven block-language/phase-count certificates: one aligned two-bit block set, six modulo-six sliding four-bit Hamming-weight sets. These resolve binary-counter cases that defeated earlier generic abstractions.
+The last former holdout, sorted-roster index 41,
+`1RB0LE_1RC1RC_0RD0RB_0LD1LA_1LF1LD_0LB---`,
+is nonhalting for every compatible completion. Its proof preserves the bottom six bits and then aligned six-bit blocks with delay two and parity. The discovered relation has 8,784 rows; incidence quotienting yields 1,020 rows, with 125 left states and 40 right states. Lean 4.36.0-rc2 compiled `BB6.Agent18Raw36D112Phase300.M41.never` against the original dependency objects in artifact **15268397082**, with only `propext`, `Classical.choice`, and `Quot.sound`. Source SHA-256 `e6d4c9684ae33e6e7c4f9122928fb7296811b73bb6a763d4408f2e0fd1d41f43`; OLean SHA-256 `5b9ff0743e7b59637994e96e34403b723ed3c1fcb660653a3a3b6e0ba944dcf2`.
 
-All 47 newer theorems compiled locally in Lean 4.36.0-rc2 with original dependency objects from accepted artifact 15268397082; axiom profiles are the standard three. Incidence quotient reduces the large discovered relations to compact finite certificates. No new CI dispatched.
+## Exact partition of the 3,841 OPEN literals
 
-The sole residual literal (index 41 in the exact sorted 74-machine roster) is:
+The reproducible proof bank partitions the canonical OPEN roster into disjoint families:
 
-    1RB0LE_1RC1RC_0RD0RB_0LD1LA_1LF1LD_0LB---
+| Family | Count | Evidence |
+|---|---:|---|
+| Inherited D110 FAR reuse | 2,345 | 441 valid seed automata; exact output SHA `93d0c64957cdf26a0458e88c8e829d747d3b6d01257055ce41b511f0b6430eb5` |
+| One-edge FAR mutations | 31 | 31 unique tables from the exact 153-table complement |
+| Inherited structured quotients | 1,343 | 27 seed families; mapping SHA `4f65305134b5151243d7b1ae61ae1582bc4b25f0298d65ded52680999e7c9b8d` |
+| Generic/periodic additions | 24 | 3 generic, 6 periodic, 12 period-four, 3 period-five |
+| Trace-learned two-sided automata | 22 | Exact witnesses over the prior 74-machine roster |
+| Periodic/block-language automata | 48 | Exact residual roster after trace and cycle removal |
+| Late translated cycles | 4 | Exact source modules in `Raw36D112LateCycle.lean` |
+| Late-hole certificates | 24 | Exact `ZipThreeHoleAudit` source modules in `Raw36D112Last00..03.lean` |
+| **Total** | **3,841** | Exact, disjoint coverage of the canonical OPEN keys |
 
-It is a binary-counter-like machine. Concrete trace E0 visits have empty left stack, while right tape grows by runs of 011; F1 remains unobserved. This is evidence only. Next: derive an invariant or explicit counter macro.
+The former 74-machine residual is exactly the disjoint union of 22 trace-learned automata, 48 periodic/block-language automata, and four translated cycles. Its sorted-line SHA-256 is `d60bcc1439f1a933e2fbbf5677c3771eb834ab8a53e297f8d4985f7afc601340`. The 24 late-hole certificates are a separate part of the full 3,841-literal bank.
 
-Reproduce the 47 new witnesses: python emit_periodic.py OUT. It consumes periodic_specs.json and the previously authenticated roster, checks the exact reachable-row counts and generates 24 Lean modules Raw36D112Pump00–19, Raw36D112Phase00–02 and Raw36D112Phase200. Compile each original source against the accepted closure. Earlier 26 witnesses and historical reconstruction are described in the next section. Full D112 Cover remains unproved until the final literal and all inherited bank/tree checks are integrated; global roster is unchanged.
+## Reproducible source-generation inputs
 
-## Earlier checkpoint: 48 residual literals
+The generator consumes three pinned artifacts:
 
-Intermediate research. The exact canonical census at weighted candidate bound 1015 contains 3841 OPEN one-hole literals. The previous reuse and structured searches left 74 candidate holdouts; see [historical evidence](history-before-trace-learning.md). The original census is run 46122807180, artifact 15254284649, SHA256 cb699136a90a91f972542cdd62aa1340d42e58c39dfff867dce5e84444da7866.
+- D112 census: run **46122807180**, artifact **15254284649**, file SHA above.
+- D110 FAR bank: run **46153748009**, artifact **15266667082**; `found.tsv` SHA-256 `ed56aa2f9f27a140ad580d3b6f88a8bcfc70a5479eb32fdb29489663b0bdad67`.
+- D110 structured bank: run **46154479283**, artifact **15266524122**; `structured.json` SHA-256 `a56b0a2558ee5576ce2de4f40069a39349d06e10764ea4aec70a29ed2c9c5560`.
 
-## Current result
+The exact D110 FAR artifact contains 441 sorted unique seed codes. Their SHA-256 is `294e1afd759844ccac27409bc8e72d50d7df46f32b8966bd52625317058aafd5`. Replaying the seeds locally closes 2,345/3,841 literals and reproduces the pinned FAR mapping. Structured replay yields 1,343 matches and a 153-table complement with SHA-256 `6efc697700bd538cdd552bfa35913ba7e3cbb6df38aeda10c78225f5371af8d5`. The one-edge mutation shell closes exactly 31 of those 153, leaving 122 tables with SHA-256 `eca0fc8bd3a486f45cbbef0445dbd4f491d3117712b5400523c674bc4a07a273`.
 
-This incarnation independently reconstructed the precise 74-machine roster (SHA256 d60bcc1439f1a933e2fbbf5677c3771eb834ab8a53e297f8d4985f7afc601340) from the inherited banks. It obtained **26 additional nonhalting certificates** for every compatible completion of the respective partial machine:
+Two malformed pinned digests in the generator were corrected: `derive.py:CODES_SHA` (commit `2475f04`) and `reuse_structured.py:REMAIN_SHA` (commit `55a5426`). The latter was a 63-character SHA missing its final `5`. The failed run **46232811279** and diagnostic artifact **15299152401** document the two-stage failure; the diagnostic shows the FAR stage passed and the structured stage stopped only at the stale complement digest. The corrected shared source-closure run is **46233921285**. Do not restore either stale constant or repeat the corresponding discovery work.
 
-* Four exact translated half-line cycles checked using ZipAuditCore.zipCycle_sound (indices 22, 71, 72, 73 in the sorted 74 roster).
-* Twenty-two finite inverse-stack relation certificates independently checked by TwoSidedAutomata.never (indices 21, 26–40, 49, 57, 58, 60–62).
+The full generator is `prepare_cover.py`. It combines the pinned FAR/structured banks, mutation shell, generic/periodic families, 22 trace witnesses, 48 periodic/block witnesses, four cycle sources, and 24 last-hole sources. It checks exact disjointness against all 3,841 OPEN keys, then calls `generate_d112.py` to emit the 14 first-query child modules and `Raw36D112Cover.lean`. The census contains 4,502,181 canonical tree nodes. The existing workflow `.github/workflows/shared-lean-source-closure.yml` supports `preparation_profile=raw36-d112`; reuse it rather than creating another per-child workflow.
 
-The synthesis uses concrete trace prefix trees for each tape half; it merges states by finite-depth observed successor signatures, recent bits and depth modulo a small integer. Missing push edges are proposed heuristically. A separate least fixed-point replay closes push/pop incidence; the Lean checker independently checks all reachable abstract transitions and does not assume the trace is exhaustive. Unlike a symmetric hand-designed summary, the two learned DFAs are distinct. The actual certificate data is preserved, making rediscovery unnecessary.
+## Relation to the global Raw36 obligation
 
-All 26 nonhalting theorems compiled locally in Lean 4.36.0-rc2 against the accepted original-source dependency objects from artifact 15268397082 (run 46154682785, ZIP SHA256 6a902934fd4a9632d76c45352a9d20934d021c9900c628e12dc2ef680079ff64). Printed axiom profiles contain only propext, Classical.choice, Quot.sound. No new CI run or full parent Cover is claimed.
+`d112_root_eq` proves that D112 is exactly `BB6.Agent29Raw36.d1Child ⟨true,false,0⟩`, the 1LA member of the six live direct D1 premises in `../agent18-raw36-d101/Raw36ParentLive6D101.lean`. Once the D112 whole-child Cover is source-accepted, it can replace that one premise and yield a five-live conditional Raw36 parent theorem, leaving 0LA, 0LE, 0RE, 1LE, and 1RE. The Raw36 parent remains a retained Canonical38 root until all six direct D1 children are covered and the parent theorem is consumed. **No Canonical38 decrement or BB(6) upper bound is claimed here.**
 
 ## Reproduction
 
-Run python emit_trace_learn.py OUT to decode hash-pinned witnesses and generate four Lean modules Raw36D112Learn00–03 and the exact 74/48 literal rosters. Compile each using LEAN_PATH pointing at the accepted dependency directory. Compile Raw36D112LateCycle.lean separately. The 22 generated source hashes in order are 92c4a1b1767c9008d5cb648a416498abfa272fbed733ab0f2f7c9e57ef9aff9c, 57cde376172ef7623483b704ff2ee0ff5ae32731da8865cf04dbfb1b5f012e7a, 23eea6878d80a44a0505dba402cac51a68e21a7f1f04b9681c59dbcb003bd0cb, eb3196be76c92db5420c31c69b370446aed8e718f10171fffb2ffc41f8ca260a. LateCycle source SHA256 bbefaf1804fd4e53696fabf9a4b9bc0601d8d8cbd705a05d06793949c47fc066.
+Use the pinned artifacts above and run:
 
-The exact 48-machine residual SHA256 is e5d19697d18d57280ff8547f3191caa7216f58de9a80742062e13aaa6b41e80a. The remaining major cluster has 17 machines with E1 missing, common A–E transitions and varying F1. Full source-bank acceptance and tree integration remain required even after these 48 are solved. No global roster decrement is justified.
+```bash
+python prepare_cover.py \
+  --census /path/to/direct12.json.gz \
+  --reuse-found /path/to/d110-found.tsv \
+  --structured-seeds /path/to/structured.json \
+  --out generated \
+  --work /tmp/d112-work
+```
+
+For the residual subfamilies, `python emit_trace_learn.py OUT` reconstructs the 22 trace witnesses and exact 74/48 rosters; `python emit_periodic.py OUT` reconstructs the 48 periodic/block witnesses and their finite certificates. The generated Lean source must still be compiled against the accepted dependency closure and checked for the standard axiom profile before the parent Cover is treated as accepted.
