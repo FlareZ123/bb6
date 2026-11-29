@@ -51,7 +51,12 @@ def main():
     start_left = bools(start_data["left"])
     start_right = bools(start_data["right"])
     start_sentinel = bl(start_data["sentinel"])
-    start_left_target = f"({start_left} ++ ({start_sentinel} :: Phase3.finalBits))"
+    # Match the pre-event's exact normal form when the left prefix is empty.
+    start_left_target = (
+        f"({start_left} ++ ({start_sentinel} :: Phase3.finalBits))"
+        if start_data["left"]
+        else f"({start_sentinel} :: Phase3.finalBits)"
+    )
     start_left_pad = f"(entryPumpSummary.a.h - ({len(start_data['left']) + 1} + Phase3.finalBits.length))"
     start_right_pad = f"(8192 - entryPumpSummary.a.h - {len(start_data['right'])})"
     source = f"""import BlankPhase3
@@ -94,10 +99,10 @@ theorem entryPump_start_eq :
   refine ⟨rfl, ?_, ?_⟩
   · change WordEq (cfg {WIDTH} entryPumpSummary.a [] []).l {start_left_target}
     rw [entryPump_start_left_padded]
-    simpa using word_symm (word_append_zeros {start_left_target} {start_left_pad})
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros {start_left_target} {start_left_pad})
   · change WordEq (cfg {WIDTH} entryPumpSummary.a [] []).r {start_right}
     rw [entryPump_start_right_padded]
-    simpa using word_symm (word_append_zeros {start_right} {start_right_pad})
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros {start_right} {start_right_pad})
 
 def entryPumpEnd : Z0 := cfg {WIDTH} entryPumpSummary.b [] []
 def entryPumpTail : List Bool := entryPumpEnd.l.drop 153
@@ -121,7 +126,7 @@ theorem entryPump_end_eq :
     rfl
   · change WordEq entryPumpEnd.r []
     rw [entryPump_end_right]
-    simpa using word_symm (word_append_zeros [] ({WIDTH} - entryPumpSummary.b.h))
+    simpa only [List.nil_append, List.cons_append] using word_symm (word_append_zeros [] ({WIDTH} - entryPumpSummary.b.h))
 
 theorem blank_to_pump :
     EqExec ⟨0,[],[]⟩ (pumpFamily 1 pumpWindow pumpWord entryPumpTail 0) :=
