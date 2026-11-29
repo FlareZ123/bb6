@@ -7,7 +7,7 @@ name: D-root nineteenth reentry (split 512-step checkpoints)
         required: true
         default: "1"
         type: choice
-        options: ["1", "2", "3", "4a", "4b", "4c", "4d", "4e", "4f", "5a", "5b", "6"]
+        options: ["1", "2", "3", "4a", "4b", "4c", "4d", "4e", "4f", "5a", "5b", "5c", "6"]
       source_run_id:
         description: "Run ID containing the previous successful checkpoint artifact"
         required: true
@@ -123,7 +123,7 @@ jobs:
           fi
 
           T=im-results/agent37-d-timing-cocycle
-          for module in NineteenthBlock1.lean NineteenthBlock2.lean NineteenthBlock3.lean NineteenthTail5684.lean NineteenthFastBlock.lean NineteenthFastPrefix.lean NineteenthTerminalCertificate.lean DRegularSourceBlocked.lean NineteenthRootPrefix.lean BlankNineteenthRejoin.lean NineteenthReentryComplete.lean; do
+          for module in NineteenthBlock1.lean NineteenthBlock2.lean NineteenthBlock3.lean NineteenthTail5684.lean NineteenthFastBlock.lean NineteenthFastPrefix.lean NineteenthTerminalCertificate.lean DRegularSourceBlocked.lean NineteenthRootSegment.lean NineteenthRootPrefix.lean BlankNineteenthRejoin.lean NineteenthReentryComplete.lean; do
             cp "../extension/$T/$module" "$T/$module"
           done
 
@@ -138,8 +138,9 @@ jobs:
             4e) expected_artifact="d-root-stage3b4c"; required_modules=("$T/NineteenthFastBlock.olean"); source_file="$T/NineteenthFastPrefix.lean"; audit_decl="fast512_16_seed19" ;;
             4f) expected_artifact="d-root-stage3b4e"; required_modules=("$T/NineteenthFastPrefix.olean"); source_file="$T/NineteenthTerminalCertificate.lean"; audit_decl="" ;;
             5a) expected_artifact="d-root-stage3b4b"; required_modules=("$T/NineteenthTerminalCertificate.olean" "$T/NineteenthTail5684.olean" "im-results/agent2-cryptid-continuity/DRegularFast.olean" "im-results/agent25-cryptid-doublezero/OriginalRootChain.olean"); source_file="$T/DRegularSourceBlocked.lean"; audit_decl="source_transport_blocked" ;;
-            5b) expected_artifact="d-root-stage3b5a"; required_modules=("$T/DRegularSourceBlocked.olean" "$T/NineteenthTerminalCertificate.olean"); source_file="$T/NineteenthRootPrefix.lean"; audit_decl="blank_nineteenth_exception" ;;
-            6) expected_artifact="d-root-stage3b5b"; required_modules=("$T/NineteenthRootPrefix.olean" "$T/DRegularSourceBlocked.olean"); source_file="$T/BlankNineteenthRejoin.lean"; audit_decl="blank_nineteenth_reentry" ;;
+            5b) expected_artifact="d-root-stage3b5a"; required_modules=("$T/DRegularSourceBlocked.olean" "$T/NineteenthTerminalCertificate.olean"); source_file="$T/NineteenthRootSegment.lean"; audit_decl="" ;;
+            5c) expected_artifact="d-root-stage3b5b"; required_modules=("$T/NineteenthRootSegment.olean"); source_file="$T/NineteenthRootPrefix.lean"; audit_decl="" ;;
+            6) expected_artifact="d-root-stage3b5c"; required_modules=("$T/NineteenthRootPrefix.olean" "$T/DRegularSourceBlocked.olean"); source_file="$T/BlankNineteenthRejoin.lean"; audit_decl="blank_nineteenth_reentry" ;;
             *) echo "Unknown stage: $STAGE" >&2; exit 2 ;;
           esac
           if [[ "$PREVIOUS_ARTIFACT" != "$expected_artifact" ]]; then
@@ -177,7 +178,8 @@ jobs:
             4e) source_file="$T/NineteenthFastPrefix.lean"; audit_decl="fast512_16_seed19" ;;
             4f) source_file="$T/NineteenthTerminalCertificate.lean"; audit_decl="" ;;
             5a) source_file="$T/DRegularSourceBlocked.lean"; audit_decl="source_transport_blocked" ;;
-            5b) source_file="$T/NineteenthRootPrefix.lean"; audit_decl="blank_nineteenth_exception" ;;
+            5b) source_file="$T/NineteenthRootSegment.lean"; audit_decl="" ;;
+            5c) source_file="$T/NineteenthRootPrefix.lean"; audit_decl="" ;;
             6) source_file="$T/BlankNineteenthRejoin.lean"; audit_decl="blank_nineteenth_reentry" ;;
 
           esac
