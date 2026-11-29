@@ -50,6 +50,16 @@ on:
         required: false
         type: boolean
         default: false
+      raw44_canonical36:
+        description: 'Source-check the conditional Canonical36 consumer using Raw44 eight-child parent Cover'
+        required: false
+        type: boolean
+        default: false
+      raw44_parent_run_id:
+        description: 'Successful Raw44 parent run exporting compiled-lean-source-closure'
+        required: false
+        type: string
+        default: '46271992800'
       raw43_run_id:
         description: 'Successful source-accepted Raw43 whole-parent run'
         required: false
@@ -89,6 +99,11 @@ jobs:
         if: ${{ inputs.raw44_membership && (inputs.raw47_conditional || inputs.raw47_full || inputs.root_sibling_refinement || inputs.raw55_graft || inputs.raw43_direct_after_raw112) }}
         run: |
           echo 'Dispatch Raw44 membership alone so the exact Canonical38 source gate remains isolated.' >&2
+          exit 1
+      - name: Reject Canonical36 consumer without Raw44 membership
+        if: ${{ inputs.raw44_canonical36 && !inputs.raw44_membership }}
+        run: |
+          echo 'The Canonical36 consumer requires the Raw44 membership gate in the same authenticated Canonical38 root.' >&2
           exit 1
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -166,6 +181,59 @@ jobs:
             /tmp/a10-raw112-after-raw39/raw44-membership/
             im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean
             im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean
+          retention-days: 60
+          if-no-files-found: warn
+      - name: Download source-accepted Raw44 parent closure
+        if: ${{ inputs.raw44_canonical36 }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw44_parent_run_id }}
+          name: compiled-lean-source-closure
+          path: /tmp/raw44-parent-compiled
+      - name: Source-check conditional Canonical36 consumer
+        if: ${{ inputs.raw44_canonical36 }}
+        env:
+          RAW44_PARENT_RUN_ID: ${{ inputs.raw44_parent_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW44_PARENT_RUN_ID" =~ ^[0-9]+$ ]]
+          work=/tmp/a10-raw112-after-raw39
+          mapfile -t canonical_dirs < <(find "$work/canonical/parts" -type f -name Raw112Canonical38AfterRaw39.olean -printf '%h\\n')
+          test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one authenticated Canonical38 root, found ${#canonical_dirs[@]}" >&2; exit 1; }
+          canonical="${canonical_dirs[0]}"
+          mapfile -t raw44_dirs < <(find /tmp/raw44-parent-compiled -type f -name Raw44TopJoinB10RA.olean -printf '%h\\n')
+          test "${#raw44_dirs[@]}" -eq 1 || { echo "Expected one compiled Raw44 parent root, found ${#raw44_dirs[@]}" >&2; exit 1; }
+          raw44_root="${raw44_dirs[0]}"
+          test -s "$canonical/Raw112Canonical38AfterRaw39.olean"
+          test -s "$raw44_root/Raw44TopJoinB10RA.olean"
+          test -s /tmp/raw44-parent-compiled/manifest.json
+          out="$work/raw44-canonical36"
+          mkdir -p "$out"
+          LEAN_PATH="$canonical:$raw44_root" lean -j1 -o "$canonical/Raw44Canonical36FromEight.olean" \\
+            im-results/agent16-raw44/Raw44Canonical36FromEight.lean 2>&1 | tee "$out/compile.log"
+          ! grep -Eq 'sorryAx|native_decide|error:' "$out/compile.log"
+          for theorem in \\
+            BB6.Agent16Raw44Canonical36FromEight.raw44_occurs_once \\
+            BB6.Agent16Raw44Canonical36FromEight.count36 \\
+            BB6.Agent16Raw44Canonical36FromEight.raw44_removed \\
+            BB6.Agent16Raw44Canonical36FromEight.conditional_sound \\
+            BB6.Agent16Raw44Canonical36FromEight.conditional_exact_at_champion; do
+            python im-results/agent4-raw109/audit_axioms.py "$out/compile.log" "$theorem"
+          done
+          cp "$canonical/Raw44Canonical36FromEight.olean" "$out/"
+          cp /tmp/raw44-parent-compiled/manifest.json "$out/raw44-parent-manifest.json"
+          sha256sum im-results/agent16-raw44/Raw44Canonical36FromEight.lean \\
+            im-results/agent50-raw44-canonical38/Raw44Canonical38Membership.lean \\
+            im-results/agent29-raw47-after-raw112/Raw47Canonical37ConditionalAfterRaw112.lean \\
+            im-results/agent16-raw44/Raw44TopJoinB10RA.lean \\
+            /tmp/raw44-parent-compiled/manifest.json > "$out/source.sha256"
+      - name: Upload conditional Canonical36 frontier evidence
+        if: always() && inputs.raw44_canonical36
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw44-canonical36-frontier
+          path: /tmp/a10-raw112-after-raw39/raw44-canonical36/
           retention-days: 60
           if-no-files-found: warn
       - name: Download accepted Raw43 parent closure
