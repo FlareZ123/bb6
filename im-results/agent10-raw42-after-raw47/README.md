@@ -82,8 +82,9 @@ canonical37-kernel-closure.
 The export uses tools/lean_compile_closure.py in manifest-only mode to retain
 only modules with a complete compiled import closure. It records the pinned
 Lean 4.36.0-rc2 compiler identity, producer run and source revision, root
-theorem, Raw47 literal table and weighted bound. The packager hashes every
-object and source and preserves generated sources inside the artifact.
+theorem, Raw47 literal table and weighted bound. The packager hashes every object and tracked/bridge source, and preserves
+synthetic replay descriptors plus the complete replay metadata/tool receipts
+inside the artifact.
 
 The existing Raw42 consumer accepts optional canonical37_run_id. When set,
 it downloads the closure and verifies the successful producer run, artifact
@@ -93,12 +94,12 @@ conditional and final theorems. This path bypasses reconstruction of Raw39 and
 Raw112 and bypasses Raw47 checkpoint replay. The original checkpoint/replay
 path remains available as a fallback.
 
-**Validation status:** the earlier syntax/import and basic packager smoke
-[46214606973](https://github.com/FlareZ123/bb6/actions/runs/46214606973) passed,
-but it predates the replay-aware synthetic descriptor extension. The updated
-replay-aware fixture test and smoke run are pending. The direct-import path has
-not yet been exercised end-to-end: no successful producer run has emitted this
-artifact. Run 46209244730 was dispatched before this
+**Validation status:** replay-aware syntax/import checks and the fixture
+test for Raw39/Raw47 synthetic stage descriptors, metadata/tool packaging,
+object hashes, and provenance passed in
+[run 46216279723](https://github.com/FlareZ123/bb6/actions/runs/46216279723).
+The direct-import path has not yet been exercised end-to-end: no successful
+producer run has emitted this artifact. Run 46209244730 was dispatched before this
 export change and cannot produce the new closure artifact; it remains the
 single selected Raw47 consumer. Do not dispatch a duplicate Raw47 consumer
 merely to test packaging. The first subsequent successful raw47_full run will attempt to produce the
