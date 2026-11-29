@@ -1,6 +1,17 @@
-name: Agent15 Raw140-37 hard prefix and low-B return
+name: Agent15 Raw140-37 family source closure
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Independent exact-source acceptance target
+        required: true
+        type: choice
+        options:
+          - hard-prefix
+          - bzero
+          - deep-section
+          - mid-recurrence
+          - atail-bridge
 permissions:
   contents: read
 jobs:
@@ -15,23 +26,62 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Compile and audit symbolic hard prefix
+      - name: Generate shared dependencies
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
           python im-results/agent10-nov26-cryptids/generate_raw140_orbit_phases.py
           node im-results/agent10-nov26-cryptids/generate_raw140_variant_transfer.js
-          python im-results/agent10-nov26-cryptids/generate_raw140_37_section.py > im-results/agent10-nov26-cryptids/Raw14037Section.lean
-          node im-results/agent10-nov26-cryptids/generate_raw140_er_suffix.js
-          node im-results/agent10-nov26-cryptids/generate_raw140_37_er_entry.js
-          python im-results/agent15-raw140-hard-prefix/generate_raw14037_bzero.py > im-results/agent10-nov26-cryptids/Raw14037BZero.lean
-          python tools/lean_compile_closure.py --workdir /tmp/agent15-raw140-hard-prefix --jobs 3 \
-            im-results/agent15-raw140-hard-prefix/Raw14037HardPrefix.lean \
-            im-results/agent10-nov26-cryptids/Raw14037BZero.lean 2>&1 | tee /tmp/agent15-raw140-hard-prefix.log
-          for t in section0_to_section13 blank_to_section13 drain_endpoint section13_to_afterBank blank_to_afterBank blank_to_transferOut step_ext37 run_ext37 blank_to_transferOut_ext Raw14037BZero.b62_to_ar; do
-            python im-results/agent4-raw109/audit_axioms.py /tmp/agent15-raw140-hard-prefix.log "Raw14037HardPrefix.$t"
+      - name: Compile and audit selected proof
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          source_dir=im-results/agent15-raw140-hard-prefix
+          generator_dir=im-results/agent10-nov26-cryptids
+          case "$TARGET" in
+            hard-prefix)
+              node "$generator_dir/generate_raw140_double.js"
+              python "$generator_dir/generate_raw140_37_section.py" > "$generator_dir/Raw14037Section.lean"
+              node "$generator_dir/generate_raw140_er_suffix.js"
+              node "$generator_dir/generate_raw140_37_er_entry.js"
+              root="$source_dir/Raw14037HardPrefix.lean"
+              ns=Raw14037HardPrefix
+              names=(section0_to_section13 blank_to_section13 drain_endpoint section13_to_afterBank blank_to_afterBank blank_to_transferOut step_ext37 run_ext37 blank_to_transferOut_ext)
+              ;;
+            bzero)
+              python "$source_dir/generate_raw14037_bzero.py" > "$generator_dir/Raw14037BZero.lean"
+              root="$generator_dir/Raw14037BZero.lean"
+              ns=Raw14037BZero
+              names=(b62_to_ar)
+              ;;
+            deep-section)
+              root="$source_dir/Raw14037DeepSection.lean"
+              ns=Raw14037DeepSection
+              names=(macro_transferOut transferOut_run)
+              ;;
+            mid-recurrence)
+              root="$source_dir/Raw14037MidRecurrence.lean"
+              ns=Raw14037MidRecurrence
+              names=(step_0 step_25 jump jump_run)
+              ;;
+            atail-bridge)
+              node "$generator_dir/generate_raw140_double.js"
+              node "$generator_dir/generate_raw140_42_counter.js"
+              node "$generator_dir/generate_raw140_er_suffix.js"
+              root="$source_dir/Raw14037ATailBridge.lean"
+              ns=Raw14037ATailBridge
+              names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
+              ;;
+            *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
+          esac
+          log="/tmp/agent15-raw140-$TARGET.log"
+          python tools/lean_compile_closure.py --workdir "/tmp/agent15-raw140-$TARGET" --jobs 3 "$root" 2>&1 | tee "$log"
+          for t in "${names[@]}"; do
+            python im-results/agent4-raw109/audit_axioms.py "$log" "$ns.$t"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: agent15-raw140-hard-prefix-axioms
-          path: /tmp/agent15-raw140-hard-prefix.log
+          name: agent15-raw140-${{ inputs.target }}-axioms
+          path: /tmp/agent15-raw140-${{ inputs.target }}.log
