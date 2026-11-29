@@ -2869,7 +2869,16 @@
     "depth": 6,
     "limit": 15000,
     "bound": 20000,
-    "certified": [],
+    "certified": [
+      {
+        "table": "1RB0LA1RC---0RD---1RE0RE0RF1RA1LE1LF",
+        "module": "Raw134HardList",
+        "kind": "static",
+        "import_module": "Raw134HardList",
+        "safe": "BB6Generated.Raw134HardList.safe",
+        "list_far": true
+      }
+    ],
     "scan_depth_boundary": true,
     "auto_late_state_far": true,
     "extra_far_block_rle": true,

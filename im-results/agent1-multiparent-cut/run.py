@@ -11,6 +11,11 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
 
 def generate_certified_sources(cfg, out):
+    for target in cfg.get("certified", []):
+        if target.get("list_far"):
+            subprocess.run([sys.executable, str(HERE/"emit_list_far.py"),
+                str(out/"generated"), target["module"], target["table"],
+                str(cfg.get("bound", 1000))], check=True)
     if cfg.get("raw133_one_rf_macro"):
         subprocess.run([sys.executable, str(HERE/"generate_raw133_one_rf_macro.py"), str(out/"generated")], check=True)
     if cfg.get("generate_runblock"):
