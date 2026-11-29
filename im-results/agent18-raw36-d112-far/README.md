@@ -112,3 +112,20 @@ That root requires the merged fourteen-child D112 closure plus these accepted de
 
 The live-five join merges eight manifests (the D112 child closure plus these seven dependencies), selects each dependency manifest by its expected root module, and checks that the required module set is present before compilation. If this broader merge fails due to incompatible artifact identities, the D112-only root `generated/Raw36D112Cover.lean` remains a valid fallback using only the fourteen child closures.
 
+
+
+## 2026-11-29 16:09 UTC — 13 of 14 child gates accepted
+
+Recovery commit 67e795fe83404fb0a64c4dff3d35d857df162cef checks the pinned partial archive hashes, reconstructs dependency-closed manifests and forces the exact root rebuild and theorem/axiom audit. Kid04 recovery [46276562620](https://github.com/FlareZ123/bb6/actions/runs/46276562620) succeeded at 15:48:26 UTC. Kid16 [46276568151](https://github.com/FlareZ123/bb6/actions/runs/46276568151) is still compiling as of 16:09; its partial archive reconstruction succeeded.
+
+Successful child IDs in branch order, substituting Kid16 only upon success:
+00 46249799944; 01 46249824709; 04 46276562620; 07 46249831171;
+08 46250701889; 09 46250707007; 10 46250711510; 12 46250715565;
+13 46250749376; 14 46250753555; 16 46276568151 (pending);
+19 46250760976; 20 46250765178; 22 46250768562.
+Use raw36-d112-join with the successful ordered IDs, root
+im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean,
+theorem_suffix=d112_full_cover, minimum_theorems=1, preserve_compiled=true.
+Do not claim the parent Cover until this gate succeeds.
+
+Parallel new research: [D104 corrected census and residual certificates](../agent18-raw36-d104/README.md) invalidates the old D1=0LE candidate upper bound with a 1137-score kernel witness and leaves just one of 60,104 discovery OPENs without a candidate. No global frontier decrement is asserted.
