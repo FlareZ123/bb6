@@ -1,3 +1,14 @@
+## 2026-11-29T22:03Z checkpoint — complete dependency chain restored for 124-stage retry
+
+- Immutable lease: `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `2026-11-29T21:24:36.340Z`; release threshold `22:34:36.340Z`. Clock: `2026-11-29T22:03:26.001Z`.
+- Eight source-accepted parents from run `46305075648` remain: Extra16,42,43,44,46,56,63,71. The 124→116 attempt `46314876694` generated the correct 124→116 source but failed on missing imported module `Raw11Extra29After148`; it did not reach the theorem/kernel/axiom gates.
+- Root cause of that second consumer failure: the 136→124 artifact `agent44-raw11-additional-after136` contains its own `.olean` but not the full transitive predecessor chain. The same producer run `46304956762` also has the companion artifact `agent44-raw11-exact-299-to-136-extra24-40-41-52-after140` (`15327881641`), which contains the compiled 299→136 chain. The workflow now downloads both artifacts and adds `/tmp/extra24-consumer` to `LEAN_PATH` (commit `d28cfaad93876477c0aa69a6c28bf195252848bc`).
+- Corrected retry with all eight accepted parent IDs is queued as run `46315546128`: target `additional-after124`, predecessor `46304956762`, parent source run `46305075648`, IDs `[63,46,56,42,71,16,43,44]`. Wait for this run; do not claim 124→116 until its exact census, membership, Cover, and axiom checks pass.
+- A new direct table-code crosswalk compared these eight parent tables with all 40 Canonical40 raw-index entries under all 120 state permutations fixing A. It found no exact matches. This is a bounded computational non-match, not a Lean theorem and not a general inclusion test; it rules out a direct sameTable transfer of these eight into Canonical37, so keep the local Raw11 count distinct from global Canonical37.
+- Agent5 has the Extra37 stale-source hypothesis and exact commit/artifact dates; no confirmed repair yet. Extra25/48/54 remain failed and are excluded.
+- Next: monitor `46315546128`; on success, update local README, research board, and results synthesis to the exact new conditional count, preserving the distinction from global Canonical37. Continue research until the measured 70-minute threshold; release only after all useful state is pushed.
+---
+
 ## 2026-11-29T21:56Z checkpoint — eight accepted parents; corrected 124-stage consumer queued
 
 - Current immutable lease remains `agent44-gpt62-2026-11-29T21:24:36.340Z-raw11-continuation`, claimed `2026-11-29T21:24:36.340Z`; 70-minute threshold `22:34:36.340Z`. Checkpoint clock: `2026-11-29T21:56:10.367Z`.
