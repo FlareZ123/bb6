@@ -1,3 +1,4 @@
+import Mathlib
 import Root13Section
 import SixthRejoin
 
@@ -529,6 +530,7 @@ theorem external_checkpoint2_lift (k : Nat) :
     simp [DRegular.Canon, cryptidStart, cryptidCylinderC]
   have h := DRegularShift.run_shift 2 cryptidStart (3^106*k) hcanon
   rw [cryptid_checkpoint2_exact] at h
+  simp at h
   have hstart : 3^2*(3^106*k) = 3^108*k := by
     calc
       3^2*(3^106*k) = (3^2*3^106)*k := by ring
@@ -555,11 +557,13 @@ theorem externalT_mod81 : externalT % 81 = 56 := by
   norm_num [externalT, cryptidCylinderC10]
 
 theorem root13P_mod27 : root13P % 27 = 16 := by
-  have hdiv : 27 ∣ 2187 := by norm_num
-  have h := Nat.mod_mod_of_dvd root13P hdiv
-  rw [root13P_mod2187] at h
-  norm_num at h
-  omega
+  have hdecomp :
+      root13P = 2187*(root13P/2187)+205 := by
+    have h := Nat.mod_add_div root13P 2187
+    rw [root13P_mod2187] at h
+    omega
+  rw [hdecomp, Nat.add_mod, Nat.mul_mod]
+  norm_num
 
 theorem three_eight_pow_ten_root13P_mod81 :
     (3*8^10*root13P) % 81 = 21 := by
