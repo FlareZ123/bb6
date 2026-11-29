@@ -18,6 +18,25 @@ The deterministic first-query builder in `select-whole-slices.mjs` gives:
   `(24,25)`; the eight independent representatives are
   `{2,6,8,12,14,18,20,24}`.
 
+The deterministic builder's pre-CI planning counts (cap 300 unless noted)
+are:
+
+| B1 code | Nodes | Capped leaves | Ordinary bound |
+|---:|---:|---:|---:|
+| 2 (0LA) | 25,176 | 214 | 272 |
+| 6 (0LE, cap 100) | 49,951 | 872 | 101 |
+| 8 (0RA) | 16,576 | 328 | 116 |
+| 12 (0RE) | 22,101 | 129 | 90 |
+| 14 (1LA) | 23,376 | 882 | 115 |
+| 18 (1LE) | 49,526 | 2,125 | 292 |
+| 20 (1RA, existing) | 16,276 | 412 | 277 |
+| 24 (1RE) | 26,401 | 479 | 164 |
+
+These are deterministic builder measurements, not proof results; the manual
+workflow regenerates each plan and the FAR/Lean stages determine acceptance.
+Code 6 uses cap 100 because its cap-300 tree exceeds the interactive builder
+budget; the lower cap trades a smaller tree for more capped leaves.
+
 The B1=1RA child (code 20) already has an original-source Lean Cover at
 `WeightedBound 278`, accepted in
 [CI 46234126441](https://github.com/FlareZ123/bb6/actions/runs/46234126441).
