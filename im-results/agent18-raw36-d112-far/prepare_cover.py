@@ -40,8 +40,15 @@ def load_rows(path):
             rows.append((table, json.loads(value)))
     return rows
 
+def canonical_table(table):
+    raw = table.replace("_", "")
+    if not re.fullmatch(r"(?:---|[01][LR][A-F]){12}", raw):
+        raise ValueError(f"invalid literal table {table!r}")
+    return "_".join(raw[i:i+6] for i in range(0, 36, 6))
+
 def add_mapping(dst, src, label):
     for table, (module, namespace) in src.items():
+        table = canonical_table(table)
         if table in dst:
             raise ValueError(f"duplicate proof mapping for {table} ({label})")
         dst[table] = {"kind": "proven", "module": module, "namespace": namespace}
@@ -121,10 +128,27 @@ def main():
         raise ValueError(f"expected 2376 disjoint FAR keys, found {len(all_far_rows)}")
     all_far = far_work / "all_far.tsv"
     all_far.write_text("".join(f"{t}\t{code}\n" for t, code in all_far_rows))
-    far_map = {t: code for t, code in all_far_rows}
+    far_map = {canonical_table(t): code for t, code in all_far_rows}
+    if len(far_map) != 2376:
+        raise ValueError("FAR keys collide after canonical formatting")
+    rem153 = {canonical_table(t) for t in (struct_work / "remaining153.txt").read_text().splitlines()}
+    mutant_keys = {canonical_table(t) for t, _ in mutation_rows}
+    if not mutant_keys <= rem153:
+        raise ValueError("FAR mutation keys are outside the exact 153 complement")
+    remaining122 = "".join(t + "\n" for t in sorted(rem153 - mutant_keys))
+    if hashlib.sha256(remaining122.encode()).hexdigest() != "eca0fc8bd3a486f45cbbef0445dbd4f491d3117712b5400523c674bc4a07a273":
+        raise ValueError("FAR mutation shell does not reproduce the authenticated 122 complement")
 
     sys.path.insert(0, str(HERE.parent / "agent7-raw36-b1le"))
-    from stack_candidates import generate as generate_stack
+    from stack_candidates import generate as generate_stack_raw
+
+    # stack_candidates.emit indexes the 36-character flat table directly.
+    # The canonical search and all preserved recipes use underscore separators.
+    # Normalize the input before emitting; add_mapping restores the canonical key.
+    def generate_stack(rows, *args, **kwargs):
+        return generate_stack_raw(
+            [(canonical_table(t).replace("_", ""), v) for t, v in rows],
+            *args, **kwargs)
 
     proof_map = {}
     structured = json.loads((struct_work / "structured27.json").read_text())
@@ -183,6 +207,11 @@ def main():
 
     proofs = dict(proof_map)
     proofs.update(evidence)
+    # Check disjointness after canonicalization before expensive audit rendering.
+    data = json.loads(gzip.decompress(a.census.read_bytes()))
+    open_keys = {canonical_table(t) for t in data["opens"]}
+    if set(far_map) & set(proofs) or set(far_map) | set(proofs) != open_keys:
+        raise ValueError("exact canonical OPEN keys are not a disjoint full partition")
     far_json = a.work / "far.json"
     proofs_json = a.work / "proofs.json"
     far_json.write_text(json.dumps(far_map, sort_keys=True, separators=(",", ":")) + "\n")
