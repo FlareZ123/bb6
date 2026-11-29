@@ -239,6 +239,18 @@ class ExportCanonical37Tests(unittest.TestCase):
             canonical40_source.write_text(
                 "import Raw57ParentCover\ntheorem canonical40_extra : True := True.intro\n"
             )
+            # Raw57 generated data modules and retained Raw39 complete
+            # modules live below nested artifact directories. Preserve them.
+            nested_raw57 = canonical / "canonical40-raw57" / "sources"
+            nested_raw57.mkdir(parents=True)
+            (nested_raw57 / "Raw57LB1Data.lean").write_text(
+                "theorem Raw57LB1Data : True := True.intro\n"
+            )
+            nested_raw39 = canonical / "raw39-source" / "complete"
+            nested_raw39.mkdir(parents=True)
+            (nested_raw39 / "Raw391REComplete.lean").write_text(
+                "theorem Raw391REComplete : True := True.intro\n"
+            )
             canonical40_object = canonical / "Canonical40Extra57.olean"
             canonical40_object.write_bytes(b"canonical40-extra-object")
             raw57_parent_spec = {
@@ -357,6 +369,14 @@ class ExportCanonical37Tests(unittest.TestCase):
                 # Prepare writes the replay stage index, regenerates and checks
                 # Raw39LAComplete, copies replay metadata, and emits descriptors.
                 self.assertEqual(exporter.prepare(argparse.Namespace(work=work, output=generated)), 0)
+                self.assertEqual(
+                    (generated / "Raw57LB1Data.lean").read_text(),
+                    "theorem Raw57LB1Data : True := True.intro\n",
+                )
+                self.assertEqual(
+                    (generated / "Raw391REComplete.lean").read_text(),
+                    "theorem Raw391REComplete : True := True.intro\n",
+                )
                 stage_index = json.loads((evidence / "replay-stage-index.json").read_text())
                 self.assertEqual(
                     {entry["module"] for entry in stage_index["stage_modules"]},
