@@ -2051,6 +2051,9 @@ jobs:
             provenance+=(--provenance-input im-results/agent12-raw46/classify_raw46.cjs)
             provenance+=(--provenance-input im-results/agent1-multiparent-cut/generate_late_state_far.py)
             provenance+=(--provenance-input im-results/agent1-multiparent-cut/emit.py)
+            provenance+=(--provenance-input im-results/agent1-multiparent-cut/emit_closed_cut.py)
+            provenance+=(--provenance-input im-results/agent1-multiparent-cut/run.py)
+            provenance+=(--provenance-input .github/workflows/agent46-raw13-cut.yml)
             provenance+=(--provenance-input /tmp/raw46-six-merged/manifest.json)
             jobs=4
           elif [[ "$PREPARATION_PROFILE" == "f412-f1-tree" || "$PREPARATION_PROFILE" == "f412-f1-join" ]]; then
