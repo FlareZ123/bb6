@@ -202,7 +202,58 @@ jobs:
             --provenance-input im-results/agent5-weighted-tnf-queue/raw11-six-hole-131-last-automata.json \
             "${PROVENANCE_ARGS[@]}" | tee /tmp/raw11-parent.log
           if grep -Eq 'sorryAx|native_decide' /tmp/raw11-parent.log; then exit 1; fi
-          grep -F "BB6.$PREFIX.cover' depends on axioms:" /tmp/raw11-parent.log
+          # Audit the actual selected root, even if it was entirely reused from a
+          # checkpoint. Dependency reports or a manifest alone are not acceptance.
+          audit=/tmp/Raw11SelectedRootAudit.lean
+          printf '%s\n' \
+            "import $PREFIX" \
+            'open BB6Coverage BB6.Agent13BlankDelay BB6.Agent5PhaseTree' \
+            "example : Cover (WeightedBound $BOUND) BB6.$PREFIX.parent := BB6.$PREFIX.cover" \
+            "#print axioms BB6.$PREFIX.cover" > "$audit"
+          LEAN_PATH=/tmp/raw11-certified lean "$audit" | tee /tmp/raw11-root-audit.log
+          python - "$PREFIX" "$PARENT_TABLE" "$BOUND" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          prefix, table, bound = sys.argv[1:]
+          theorem = f"BB6.{prefix}.cover"
+          log = pathlib.Path("/tmp/raw11-root-audit.log")
+          lines = log.read_text().splitlines()
+          start = f"'{theorem}' depends on axioms: ["
+          empty = f"'{theorem}' does not depend on any axioms"
+          reports = [line.strip() for line in lines if line.strip().startswith(start) or line.strip() == empty]
+          if len(reports) != 1:
+              raise SystemExit(f"Expected one selected-root axiom report, got {reports!r}")
+          report = reports[0]
+          if report == empty:
+              axioms = []
+          elif report.endswith("]"):
+              axioms = [x.strip() for x in report[len(start):-1].split(",") if x.strip()]
+          else:
+              raise SystemExit(f"Malformed axiom report: {report}")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          if len(axioms) != len(set(axioms)) or not set(axioms) <= allowed:
+              raise SystemExit(f"Unapproved selected-root axiom profile: {axioms!r}")
+          root = pathlib.Path("/tmp/raw11-certified")
+          manifest_path = root / "manifest.json"
+          manifest = json.loads(manifest_path.read_text())
+          expected = {"theorem": theorem, "parent_table": table, "weighted_bound": int(bound)}
+          if manifest["claim"] != expected:
+              raise SystemExit(f"Manifest claim mismatch: {manifest['claim']!r} != {expected!r}")
+          sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          receipt = {
+              "schema_version": 1,
+              "status": "selected_root_accepted",
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "matrix_parent": os.environ["ID"],
+              "artifact_name": f"raw11-extra-parent-{os.environ['ID']}",
+              "proof_source_revision": manifest["proof_source_revision"],
+              "claim": expected,
+              "axioms": axioms,
+              "manifest_sha256": sha(manifest_path),
+              "root_audit_sha256": sha(log),
+          }
+          (root / "selected-root-acceptance.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -212,5 +263,6 @@ jobs:
             /tmp/raw11-certified
             /tmp/raw11-kids.log
             /tmp/raw11-parent.log
+            /tmp/raw11-root-audit.log
           if-no-files-found: warn
           retention-days: 30
