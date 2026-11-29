@@ -108,7 +108,9 @@ theorem group247_score_bound :
   rw [hlen] at hk
   have hb := BB6.Agent16.Group247Envelope.primitive_tower (by decide : 3 ≤ 52) hn
   rw [tm_eq_target_tm, target_tm_eq_target] at hreach hstop
-  exact ⟨k, by omega, c, hreach, hstop⟩
+  rw [show 4+n+3=n+7 by omega] at hk
+  have hk' : k+7 ≤ 32+32*n*(n+7)+6 := by omega
+  exact ⟨k, Nat.lt_of_le_of_lt hk' hb, c, hreach, hstop⟩
 
 end
 
