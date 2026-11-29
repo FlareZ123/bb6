@@ -51,7 +51,8 @@ theorem stage42 (p : Nat) (X : List Sym) :
   have h7 := stepR base 0 0 true (S 4) (S 3) 3 (S 3::Z) [S 6,S 2] (by rfl)
   have h8 := stepR base 0 4 false (S 6) (S 5) 3 (S 3::S 3::Z) [S 2] (by rfl)
   have h9 := sweepL base 4 (S 3) (S 1) 3 (p+2) X [S 5,S 2] (by rfl)
-  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 â¢
+  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9
+  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true]
   have h := join (join (join (join (join (join (join (join (join h0 h1) h2) h3) h4) h5) h6) h7) h8) h9
   simpa only [show 19*p+1+7+1+1+3+3+3+3+3+(p+2)*3=22*p+31 by omega] using h
 
@@ -70,7 +71,8 @@ theorem stage2 (p : Nat) (X : List Sym) :
   have h8 := stepL base 3 0 true (S 1) (S 3) 3 Z [S 2,S 2,S 1] (by rfl)
   have h9 := stepR base 0 4 false (S 2) (S 1) 3 (S 3::Z) [S 2,S 1] (by rfl)
   have h10 := sweepL base 4 (S 3) (S 1) 3 (p+1) X [S 1,S 2,S 1] (by rfl)
-  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true,Szero,right_zero,rep_cons] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 â¢
+  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true,Szero,right_zero,rep_cons] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true,Szero,right_zero,rep_cons]
   have h := join (join (join (join (join (join (join (join (join (join h0 h1) h2) h3) h4) h5) h6) h7) h8) h9) h10
   simpa only [show 19*p+1+7+1+1+7+1+3+3+3+3+(p+1)*3=22*p+33 by omega,rep_cons] using h
 
@@ -89,7 +91,8 @@ theorem stage21 (p : Nat) (X : List Sym) :
   have h8 := stepL base 1 3 false (S 5) (S 2) 3 Z [S 1,S 5] (by rfl)
   have h9 := stepL base 3 4 false (S 3) (S 5) 3 (U 3 p ++ X) [S 2,S 1,S 5] (by rfl)
   have h10 := sweepL base 4 (S 3) (S 1) 3 p X [S 5,S 2,S 1,S 5] (by rfl)
-  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 â¢
+  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
+  simp only [Z,U,List.replicate_succ,List.cons_append,ite_true,ite_false,Bool.false_eq_true]
   have h := join (join (join (join (join (join (join (join (join (join h0 h1) h2) h3) h4) h5) h6) h7) h8) h9) h10
   simpa only [show 19*(p+1)+1+1+1+7+1+1+7+3+3+3+p*3=22*(p+1)+25 by omega] using h
 
