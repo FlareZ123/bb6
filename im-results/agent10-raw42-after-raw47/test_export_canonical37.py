@@ -94,6 +94,7 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "source_revision": "fixture-revision",
                 "raw112_parent_theorem": "BB6.Agent47Raw112.parent_cover",
                 "remaining_residual_count": 38,
+                "raw39_transport_mode": "chunked-kernel-replay",
                 "exact_at_champion_score": "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score",
             }
             conditional = {
@@ -141,6 +142,7 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "exact_at_champion_score": exporter.ROOT_THEOREM,
                 "root_olean_sha256": exporter.sha(canonical / f"{exporter.ROOT_MODULE}.olean"),
                 "source_sha256": exporter.sha(root_source),
+                "raw47_transport": {"relocation": {"report": raw47_report}},
                 "theorems": {name: ["propext"] for name in required_theorems},
             }
             (evidence / exporter.EVIDENCE_FILES[2]).write_text(json.dumps(raw47))

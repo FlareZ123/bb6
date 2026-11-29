@@ -16,6 +16,13 @@ ROOT_THEOREM = "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score"
 RAW47_TABLE = "1RB---_1RC---_0RD---_1LD0RC_------_------"
 RAW47_RUN_ID = 46068688341
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+REQUIRED_THEOREMS = {
+    ROOT_THEOREM,
+    "BB6.Agent29Raw47AfterRaw112.literal_eq_accepted_parent",
+    "BB6.Agent29Raw47AfterRaw112.p47_source_cover",
+    "BB6.Agent29Raw47AfterRaw112.sound_integrated",
+    "BB6.Agent29Raw47AfterRaw112.count37",
+}
 STANDARD_PREFIXES = ("Lean", "Init", "Std", "Batteries", "Mathlib", "Cryptids", "BusyBeaver")
 EVIDENCE_FILES = (
     "raw112-after-raw39-canonical38.json",
@@ -223,6 +230,7 @@ def package(args: argparse.Namespace) -> int:
     assert raw112["source_revision"] == manifest["proof_source_revision"]
     assert raw112["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert raw112["remaining_residual_count"] == 38
+    assert raw112["raw39_transport_mode"] == raw39_replay["mode"]
     assert raw112["exact_at_champion_score"] == (
         "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score"
     )
@@ -238,6 +246,7 @@ def package(args: argparse.Namespace) -> int:
     assert raw47["raw47_accepted_run_id"] == RAW47_RUN_ID
     assert raw47["raw47_accepted_parent"]["table"] == RAW47_TABLE
     assert raw47["exact_at_champion_score"] == ROOT_THEOREM
+    assert raw47["raw47_transport"]["relocation"]["report"] == raw47_replay
     assert REQUIRED_THEOREMS <= set(raw47["theorems"])
     for theorem in REQUIRED_THEOREMS:
         assert set(raw47["theorems"][theorem]) <= ALLOWED, (theorem, raw47["theorems"][theorem])
@@ -281,6 +290,7 @@ def package(args: argparse.Namespace) -> int:
         chunk = next(item for item in report.get("chunks", []) if item["stage"] == module)
         assert chunk["olean_sha256"] == stage["stage_olean_sha256"]
         assert chunk.get("source_modules", []) == stage["source_modules"]
+        assert set(stage["tool_paths"]) == set(stage["tool_sha256"])
         for filename, relative in stage["tool_paths"].items():
             tool_file = evidence_dir / relative
             assert tool_file.is_file() and sha(tool_file) == stage["tool_sha256"][filename]
