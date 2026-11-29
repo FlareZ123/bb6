@@ -13,17 +13,17 @@ open BB6Coverage BB6.Agent13BlankDelay
 /-- q is an extension of p, checked literally over all twelve slots.
     Unlike table equality this allows a six-hole Cover to discharge every
     compatible descendant in a previously checked five-hole frontier. -/
-def extends (p q : PartialMachine) : Bool :=
+def isExtension (p q : PartialMachine) : Bool :=
   (List.finRange 6).all fun s => [false,true].all fun a =>
     match p (s,a) with
     | none => true
     | some t => decide (q (s,a) = some t)
 
-theorem extends_sound {p q : PartialMachine} (h : extends p q = true)
+theorem isExtension_sound {p q : PartialMachine} (h : isExtension p q = true)
     (m : Machine) (hm : compatible q m) : compatible p m := by
   intro slot t ht
   rcases slot with ⟨s,a⟩
-  unfold extends at h
+  unfold isExtension at h
   have hs := List.all_eq_true.mp h s (List.mem_finRange s)
   have ha := List.all_eq_true.mp hs a (by cases a <;> simp)
   rw [ht] at ha
@@ -31,7 +31,7 @@ theorem extends_sound {p q : PartialMachine} (h : extends p q = true)
 
 abbrev Entry := List Move × PartialMachine
 def prune (F : List Entry) (closed : List PartialMachine) : List Entry :=
-  F.filter fun e => !(closed.any fun p => extends p e.2)
+  F.filter fun e => !(closed.any fun p => isExtension p e.2)
 
 /-- Reuse an arbitrary earlier checked residual theorem. No repeated
     first-hole or decider checking; only exact ancestor inclusion. -/
@@ -40,13 +40,13 @@ theorem prune_sound (F : List Entry) (closed : List PartialMachine) (B : Nat)
     (hr : ∀ e ∈ prune F closed, ∀ m, compatible e.2 m → WeightedBound B m) :
     ∀ e ∈ F, ∀ m, compatible e.2 m → WeightedBound B m := by
   intro e he m hm
-  cases hh : closed.any (fun p => extends p e.2) with
+  cases hh : closed.any (fun p => isExtension p e.2) with
   | false =>
     apply hr e _ m hm
     exact List.mem_filter.mpr ⟨he,by simp [hh]⟩
   | true =>
     obtain ⟨p,hp,hpq⟩ := List.any_eq_true.mp hh
-    exact hc p hp m (extends_sound hpq m hm)
+    exact hc p hp m (isExtension_sound hpq m hm)
 
 def accepted : List PartialMachine := [
   BB6.Agent32Raw30ZeroLD.parent,
@@ -80,6 +80,6 @@ theorem refine_accepted (p : PartialMachine) (F : List Entry) (B : Nat)
     ∀ m, compatible p m → WeightedBound B m :=
   old (prune_sound F accepted B (accepted_cover B hB) rest)
 
-#print axioms extends_sound
+#print axioms isExtension_sound
 #print axioms refine_accepted
 end BB6.Agent32Raw30FrontierPrune
