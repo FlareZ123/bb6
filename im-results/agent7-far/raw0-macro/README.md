@@ -44,6 +44,8 @@ F368's visited interval at 1B is [-41,110, 8,600]. Its span divided by the squar
 
 ## F344: recurring four-cell frontier bursts
 
+Exact left-stack words for the five canonical states are preserved in [F344-canonical-left-words.txt](F344-canonical-left-words.txt).
+
 At the following canonical configurations the machine is in state B on a new blank cell at the right frontier (right stack empty). The left-stack length grows by four each time:
 
 | Step | State | Head | Left length | Right length | Period from previous canonical state |
