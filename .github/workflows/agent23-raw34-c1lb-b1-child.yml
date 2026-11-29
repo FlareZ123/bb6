@@ -67,7 +67,7 @@ jobs:
             STEM="Raw34D1RDC1LBB1Code${A}"
             ARTIFACT="a23-c1lb-b1-${A}"
             GENERATOR="$D/generate-c1lb-b1child.mjs"
-            EXTRA_PROVENANCE+=(--provenance-input "$D/c1lb-growth-witnesses.json")
+            EXTRA_PROVENANCE+=(--provenance-input "$D/c1lb-growth-auto-bank.json.gz.b64")
           fi
           W="/tmp/$ARTIFACT"
           mkdir -p "$W/imports"
@@ -85,31 +85,6 @@ jobs:
             "$W/imports/${STEM}.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
           grep -F "'BB6.Agent23${STEM}.cover'" "$W/closure.log"
-      - name: Preserve unresolved frontier on failure
-        if: failure()
-        env:
-          B1_CODE: ${{ inputs.b1_code }}
-          TARGET: ${{ inputs.target || 'C1LB' }}
-        run: |
-          set -euo pipefail
-          A="$B1_CODE"
-          if [ "$TARGET" = C1RA ]; then ARTIFACT="a23-c1ra-a1-${A}"; else ARTIFACT="a23-c1lb-b1-${A}"; fi
-          W="/tmp/$ARTIFACT"
-          if [ ! -f "$W/imports/unresolved.json" ] && [ ! -f "$W/generation.log" ] && [ ! -f "$W/closure.log" ]; then exit 0; fi
-          BRANCH="agent23-${ARTIFACT}-diagnostics-${GITHUB_RUN_ID}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          mkdir -p im-results/agent23-raw34-frontier/diagnostics
-          for FILE in imports/unresolved.json generation.log closure.log; do
-            if [ -f "$W/$FILE" ]; then
-              cp "$W/$FILE" "im-results/agent23-raw34-frontier/diagnostics/${ARTIFACT}-${GITHUB_RUN_ID}-${FILE##*/}"
-            fi
-          done
-          git add im-results/agent23-raw34-frontier/diagnostics/
-          git commit -m "Agent 23: preserve ${ARTIFACT} diagnostics"
-          git push origin "$BRANCH"
-          echo "Preserved diagnostics on branch $BRANCH" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
