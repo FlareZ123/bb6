@@ -1256,6 +1256,13 @@ jobs:
           path: /tmp/a50-compressed-suffix/compressed-entry
           run-id: ${{ inputs.compressed_pump_entry_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore source-checked compressed blank anchor
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-compressed-anchor
+          path: /tmp/a50-compressed-suffix/compressed-anchor
+          run-id: ${{ inputs.compressed_anchor_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore accepted translated pump source
         uses: actions/download-artifact@v4
         with:
@@ -1268,15 +1275,19 @@ jobs:
           set -euo pipefail
           d=im-results/agent50-f344-block-transducer
           root=/tmp/a50-compressed-suffix
-          for p in 0 1 2 3; do
+          for p in 1 2 3; do
             src="$(find "$root/phase$p" -type f -name "Phase${p}Calls.lean" -print -quit)"
             test -s "$src"
             cp "$src" "$d/Phase${p}Calls.lean"
           done
-          prefixes="$(find "$root/phase0" -type f -name PhasePrefixes.lean -print -quit)"
-          test -s "$prefixes"
-          cp "$prefixes" "$d/PhasePrefixes.lean"
-          for p in 1 2 3; do
+          anchor_phase0="$(find "$root/compressed-anchor" -type f -path '*/compiled/Phase0Calls.lean' -print -quit)"
+          anchor_prefixes="$(find "$root/compressed-anchor" -type f -path '*/compiled/PhasePrefixes.lean' -print -quit)"
+          test -s "$anchor_phase0"
+          test -s "$anchor_prefixes"
+          cp "$anchor_phase0" "$d/Phase0Calls.lean"
+          cp "$anchor_prefixes" "$d/PhasePrefixes.lean"
+          cmp "$d/Phase0Calls.lean" "$(find "$root/phase0" -type f -name Phase0Calls.lean -print -quit)"
+          for p in 0 1 2 3; do
             other="$(find "$root/phase$p" -type f -name PhasePrefixes.lean -print -quit)"
             test -s "$other"
             cmp "$d/PhasePrefixes.lean" "$other"
@@ -1298,6 +1309,15 @@ jobs:
           find "$root/compressed-entry" -type f -name '*.lean' -exec cp -n {} "$d/" \\;
           # The pump artifact supplies the generated HierPump source modules.
           find "$root/pump" -type f -name '*.lean' -exec cp -n {} "$d/" \\;
+          # Merge the two independently accepted closures first. This both
+          # supplies reusable oleans and rejects any shared-module drift
+          # before the frontier composition is compiled.
+          mkdir -p "$root/precompiled-inputs/anchor" "$root/precompiled-inputs/entry"
+          ln -s "$root/compressed-anchor/manifest.json" "$root/precompiled-inputs/anchor/manifest.json"
+          ln -s "$root/compressed-anchor/compiled" "$root/precompiled-inputs/anchor/compiled"
+          ln -s "$root/compressed-entry/manifest.json" "$root/precompiled-inputs/entry/manifest.json"
+          ln -s "$root/compressed-entry/compiled" "$root/precompiled-inputs/entry/compiled"
+          python tools/merge_lean_closure_manifests.py "$root/precompiled-inputs" --expected-manifests 2 --output-dir "$root/precompiled/compiled" --manifest "$root/precompiled/manifest.json"
           for f in bridge0.json; do
             find "$root/bridge0" -type f -name "$f" -exec cp {} "$root/" \\;
             test -s "$root/$f"
@@ -1315,8 +1335,8 @@ jobs:
           python3 "$d/gen_frontier_compressed_suffix.py" "$d" "$d/CroppedBridge0Endpoint.lean"
           python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 2 \
             --manifest "$root/manifest.json" --label f344-frontier-suffix \
-            --precompiled-manifest "$root/compressed-entry/manifest.json" \
-            --precompiled-dir "$root/compressed-entry/compiled" \
+            --precompiled-manifest "$root/precompiled/manifest.json" \
+            --precompiled-dir "$root/precompiled/compiled" \
             "$d/F344Suffix.lean" 2>&1 | tee "$root/audit.log"
           for theorem in frontier_to_phase0_preEvent bridge0_entry frontier_to_phase1_preEvent bridge1_entry frontier_to_phase2_preEvent bridge2_entry frontier_to_phase3_preEvent frontier_to_pump f344_never_from_frontier; do
             python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344Finite.$theorem"
