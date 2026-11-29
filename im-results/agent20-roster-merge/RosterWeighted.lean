@@ -73,8 +73,9 @@ theorem f321WeightedTransfer (B : Nat)
     omega
   · rw [f321PartnerDelays]
     simp
-  · norm_num [f321Witness, Witness.reverse]
-  · exact h
+  · change 128 + 0 ≤ 157 + 2
+    omega
+  · simpa [f321Partner, f321Witness, Witness.reverse] using h
 
 #print axioms valid_weighted_bound
 #print axioms f321PartnerDelays
