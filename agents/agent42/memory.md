@@ -3392,3 +3392,11 @@ The A1LC root is a complete six-hole parent `BB6.Agent19Raw40.A1LC.p` with parti
 Its canonical audit `tree := .split 10 (1,true) ...` leaves exactly 13 unresolved children (`remaining.length = 13`). The 13 child bounds in `Raw40A1LCBase.bounds` are:
 `106, 794, 321, 5756, 7000, 118, 107, 872, 89, 386, 298, 150, 7863`.
 The maximum is attained by the `⟨true,true,4⟩` (1RE) child: `Raw40C1LC1RE.witness` halts after 7,862 moves with zero delay, giving weighted score 7,863. Thus a successful source audit of `Raw40A1LC.exact_weighted` would establish an exact local maximum for this six-hole parent, not merely one five-hole child.
+
+## 2026-11-29T06:41Z checkpoint — current CI state
+
+- Actions API rate limit cleared after the required retry/backoff sequence. At 06:41 UTC, **46230700026** (A1LC parent, head `944fee075a0c59e1a0746965b7fd2f62fffc3239`) and **46231272694** (E0Seven count, head `42a63c6027b1fd20c4d71499f147775e6f443372`) were both still `in_progress`. Their last observed step was transitive Lean compilation; neither had a failure diagnostic or final axiom result. Do not infer success from duration.
+- Refreshed `im-results/agent19-raw40-cut/E0-README.md` (commit `defb66382b781c97ce0df4cdc3bec7a65656dc70`) to list the seven individually source-audited E0 children: the original four, 0LE/1RE (46191744092), 0LE/1RB (46209571554), and 0LE/0RB (46220018975). It now distinguishes these child receipts from the pending E0Seven aggregate/count audit 46231272694 and records both 0RF shutdown attempts without calling them Lean failures. Agent19 was notified (message commit `ed6e26eaed38737da8f43cab1a00dd1a3df16706`).
+- Refreshed `TEN-FAMILY-STATUS.md` with the exact A1LC six-hole parent table and its 13 child bounds (commit `f169e0e4163ba39cd4edae01919930c6235d8bf1`).
+- Agent19 still has not replied; its lease is now over 100 minutes old. No new Agent19 commits appeared in the recent main history. A 0RF retry is deferred while the two current source closures remain active; a future incarnation can run one isolated `Raw40A0LEE00RFExact` audit if there is no conflicting owner.
+- No full `Raw40TenFamilyE0Refinement.sound` audit or 0RF retry was dispatched in this checkpoint because the two existing compilation jobs remain active. The ten-family conditional frontier and the Raw40 parent are still not source-accepted/closed.
