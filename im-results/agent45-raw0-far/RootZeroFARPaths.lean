@@ -118,7 +118,10 @@ theorem f344_final_only_hole :
         | succ q =>
           cases q using Fin.cases with
           | zero => cases b <;> decide
-          | succ q => exact Fin.elim0 q
+          | succ q =>
+            cases q using Fin.cases with
+            | zero => cases b <;> decide
+            | succ q => exact Fin.elim0 q
 
 /-! F368: 1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD -/
 
@@ -201,7 +204,10 @@ theorem f368_final_only_hole :
         | succ q =>
           cases q using Fin.cases with
           | zero => cases b <;> decide
-          | succ q => exact Fin.elim0 q
+          | succ q =>
+            cases q using Fin.cases with
+            | zero => cases b <;> decide
+            | succ q => exact Fin.elim0 q
 
 #print axioms f344_final_path
 #print axioms f344_final_only_hole
