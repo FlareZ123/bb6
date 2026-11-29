@@ -670,7 +670,6 @@ jobs:
           du -sh "$closure"
       - uses: actions/upload-artifact@v4
         if: ${{ steps.export_canonical37.outcome == 'success' && inputs.raw47_full }}
-        continue-on-error: true
         with:
           name: canonical37-kernel-closure
           path: /tmp/a10-raw112-after-raw39/canonical37-closure/
