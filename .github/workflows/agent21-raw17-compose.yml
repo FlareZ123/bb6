@@ -31,6 +31,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           lean --version
 
+      - name: Probe Raw17 F1 block patterns
+        run: |
+          python3 im-results/agent21-multiparent-cut/block_pattern_probe.py \
+            --moves 0LB 0LC 0RB 0RC 1LB 1LC 1LF 1RA 1RC 1RD 1RE \
+            --steps 1200 --k 16 --top 6 \
+            | tee /tmp/raw17-block-patterns.json
+
       - name: Download outer cut artifact
         uses: actions/download-artifact@v4
         with:
@@ -57,6 +64,15 @@ jobs:
           test -n "$INNER_GEN"
           test -f "$OUTER_GEN/Raw17_0Lc_0Rd_0Rd_0Le_0Rf.lean"
           test -f "$INNER_GEN/Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le.lean"
+          echo "Inner run metadata:"
+          RUN_JSON="$(find /tmp/inner-artifact -type f -name run.json -print -quit)"
+          if [ -n "$RUN_JSON" ]; then cat "$RUN_JSON"; fi
+          echo "Inner open residuals (first 120 lines):"
+          OPEN_FILE="$(find /tmp/inner-artifact -type f -name '*.open' -print -quit)"
+          if [ -n "$OPEN_FILE" ]; then sed -n '1,120p' "$OPEN_FILE"; fi
+          echo "Inner diagnostics (first 80 lines):"
+          DIAG_FILE="$(find /tmp/inner-artifact -type f -name '*.diagnostics.tsv' -print -quit)"
+          if [ -n "$DIAG_FILE" ]; then sed -n '1,80p' "$DIAG_FILE"; fi
           if ! grep -q 'theorem parent_cover' "$INNER_GEN/Raw17_0Lc_0Rd_0Rd_0Le_0Rf_1Le.lean"; then
             echo "Inner cut has no complete parent_cover theorem; it still has residuals." >&2
             exit 3
@@ -85,5 +101,6 @@ jobs:
           path: |
             /tmp/a21-raw17-compose
             /tmp/a21-raw17-compose.log
+            /tmp/raw17-block-patterns.json
             im-results/agent21-multiparent-cut/Raw17_0Lc_0Rd_0Rd_0Le_0RfCompose.lean
           if-no-files-found: error
