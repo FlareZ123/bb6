@@ -635,6 +635,35 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
     exact cong_trans h4 (u_word_congr u hcoef p)
   exact ⟨wordU, hWordU (x, v)⟩
 
+
+/-- Iterating the positive vertical shift realizes every nonnegative multiple
+of six, while preserving the first coordinate modulo the mixed modulus. -/
+theorem positive_vertical_shift_multiple (k m t : Nat)
+    (hodd : m % 2 = 1) (x v : Int) :
+    ∃ w : List HF,
+      Cong (2 ^ k * m) m (runPair w (x, v))
+        (x, v + 6 * (t : Int)) := by
+  induction t with
+  | zero =>
+      refine ⟨[], ?_⟩
+      simp [Cong, ZCong, runPair]
+  | succ t ih =>
+      obtain ⟨w, hw⟩ := ih k m hodd x v
+      obtain ⟨z, hz⟩ := positive_vertical_shift k m hodd x
+        (v + 6 * (t : Int))
+      have hmM : m ∣ 2 ^ k * m := by
+        refine ⟨2 ^ k, ?_⟩
+        ring
+      have hpres := runPair_preserves hmM z
+        (runPair w (x, v)) (x, v + 6 * (t : Int)) hw
+      have hz' : Cong (2 ^ k * m) m
+          (runPair z (x, v + 6 * (t : Int)))
+          (x, v + 6 * ((t + 1 : Nat) : Int)) := by
+        simpa [Nat.cast_succ, Int.mul_add, Int.add_assoc] using hz
+      refine ⟨w ++ z, ?_⟩
+      rw [runPair_append]
+      exact cong_trans hpres hz'
+
 end BB6.Agent31F321ModularSteering
 
 #print axioms BB6.Agent31F321ModularSteering.odd_power_period
