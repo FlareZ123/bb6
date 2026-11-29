@@ -1052,6 +1052,14 @@ jobs:
           for tag in "${tags[@]}"; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate three further Raw55 LF exact child Covers
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LFExtraC.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          for tag in LF0RA LF1RA LF1RE; do
+            python im-results/agent9-raw55-re/generate_siblings.py "$tag"
+          done
       - name: Generate full Raw46 C1=1LB canonical Cover
         if: ${{ inputs.preparation_profile == 'raw46-onelb-full' }}
         env:
@@ -1988,15 +1996,17 @@ jobs:
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFSubparents.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFMoreSubparents.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFExtraA.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFExtraB.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFSubparents.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFMoreSubparents.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFExtraA.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFExtraB.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LFExtraC.lean" ]]; then
             if [[ "$PROOF_ROOT" != *Raw55LFSubparents.lean ]]; then
               overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
               provenance+=(--provenance-input im-results/agent32-raw59/emit_rungram.py)
               provenance+=(--provenance-input im-results/agent25-raw55/replay_bidfa.js)
               provenance+=(--provenance-input im-results/agent25-raw43/discover_abstract.js)
             fi
-            if [[ "$PROOF_ROOT" == *Raw55LFExtra?.lean ]]; then
+            if [[ "$PROOF_ROOT" == *Raw55LFExtra[AB].lean ]]; then
               provenance+=(--provenance-input im-results/agent9-raw55-re/lf_extra.json.gz.b64)
+            elif [[ "$PROOF_ROOT" == *Raw55LFExtraC.lean ]]; then
+              provenance+=(--provenance-input im-results/agent9-raw55-re/lf_remaining.json.gz.b64)
             fi
             if [[ "$PROOF_ROOT" == *LFMoreSubparents.lean ]]; then
               provenance+=(--provenance-input im-results/agent9-raw55-re/lf_more_subparents.json)
