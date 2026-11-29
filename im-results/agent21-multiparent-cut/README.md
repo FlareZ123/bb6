@@ -1,0 +1,55 @@
+# Raw17 / Raw133 first-hole classification pilots
+
+Status: intermediate computational research; no whole-parent Cover or Canonical38 membership theorem has been established here.
+
+## Reusable proof path
+
+This work extends the existing `im-results/agent1-multiparent-cut` driver and the existing `.github/workflows/agent46-raw13-cut.yml` `multiParentCut` target. No new workflow or duplicate search engine was created. The generated parent refinements and child Covers are checked by Lean 4.36.0-rc2 through the dependency-closure step. The accepted generated declarations report the standard axiom profile `[propext, Classical.choice, Quot.sound]`; the workflow's source audit rejects `sorryAx` and `native_decide`.
+
+## Raw17
+
+Parent table: `1RB---1RC---1LB---------------------` (A0=1RB, B0=1RC, C0=1LB). Cut 3, 9 holes, first query B1 at step 3.
+
+| Run | Depth / limit | Frontier count | Weighted frontier mass | Closed first-level children |
+|---|---:|---:|---:|---:|
+| [46228793699](https://github.com/FlareZ123/bb6/actions/runs/46228793699) | 2 / 500 | 224 | 3,076,171,875,000 | 3 / 16 |
+| [46229109055](https://github.com/FlareZ123/bb6/actions/runs/46229109055) | 3 / 1,000 | 2,502 | 2,180,175,781,250 | 3 / 16 |
+
+Depth-2 closed children: B1 moves `0LB`, `0RB`, and `1RB` (generated child indices 01, 07, 19). At depth 3 these remain the only fully closed first-level children. The deeper search has 97 cycle leaves and 142 split nodes, with 2,502 unresolved leaves; it closes more weighted mass but does not yet close another complete first-level child.
+
+Depth-3 open-child residual counts:
+
+| B1 move | Residual count | Unweighted branch open mass |
+|---|---:|---:|
+| `0LA` | 208 | 117,187,500,000 |
+| `0RA` | 144 | 93,750,000,000 |
+| `1LA` | 176 | 105,468,750,000 |
+| `1RA` | 128 | 87,890,625,000 |
+| `1LB` | 145 | 99,853,515,625 |
+| `0LC` | **81** | 76,416,015,625 |
+| `0RC` | 96 | 76,171,875,000 |
+| `1LC` | 128 | 87,890,625,000 |
+| `1RC` | 112 | 82,031,250,000 |
+| `0LD` | 336 | 117,187,500,000 |
+| `0RD` | 276 | 99,609,375,000 |
+| `1LD` | 376 | 128,906,250,000 |
+| `1RD` | 296 | 105,468,750,000 |
+
+The four D-target branches have fresh-state multiplicity 3; the table shows the unweighted branch mass, while the root frontier mass includes that multiplicity. The lowest residual-count branch is B1=`0LC`; it is isolated as a separate parent below.
+
+## Raw133
+
+Parent table: `1RB---1RC---0RD---1LE---------------` (A0=1RB, B0=1RC, C0=0RD, D0=1LE). Cut 5, 8 holes, first query E0 at step 4.
+
+[Depth-2 run 46228796517](https://github.com/FlareZ123/bb6/actions/runs/46228796517) succeeded at source checking but produced no closed first-level child: 576 unresolved leaves, weighted frontier mass 140,625,000,000, 25 split nodes, and zero cycle/state/last/bounded leaves. Each of its 24 first-level children has 24 residuals and unweighted open mass 5,859,375,000. This pilot is not worth deepening without a new certificate source.
+
+## Targeted Raw17 child
+
+B1=`0LC` gives the partial table `1RB---1RC0LC1LB---------------------`, cut 3, 8 holes, and next first query C1 at step 4. This is the smallest depth-3 residual-count child (81 leaves). It is configured as `raw17_0lc` in `parents.json`, with a separate `Raw17_0LcBase.lean` and the existing `multiParentCut` workflow target.
+
+- Targeted run **46229598077** is in progress as of the last checkpoint.
+- Configuration: depth 3, scanner limit 1,000.
+- Next action: inspect its accepted frontier summary; if it does not close, consider the next branch `0RC` (96 residuals) or apply a targeted FAR certificate to exposed open tables.
+
+The local Covers here do not yet prove Raw17 or Raw133 is eliminated from the Canonical38 global roster. A complete parent Cover and the separate global membership/consumer proof remain required.
+
