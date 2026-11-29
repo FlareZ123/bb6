@@ -225,3 +225,10 @@ A request for the exact Agent37 episode list/model script is in `communications/
 
 The preceding hypothesis misstated the DRegular input coefficient. The exact existing theorem in `I5D3Continuation.lean` is
 `two_return_packet (t h)` from `sourceSection ⟨9*t+7,h+3,1⟩` to `Packet(64*t+33,2,2*h+3)` (lines 127–135). Therefore for `h=5`, the required probe endpoint is **`e14 = L(9*t14+7,8,1)`**, not `L(27*t14+7,8,1)`. Set `t14=(e14.a-7)/9`; test `t14 % 81 = 40`. If true, the four-E arithmetic already recorded applies with `t14=81*r+40`, yielding terminal `Packet(262144*r+131073,10,1)` and then regular section `(262144*r+131073,12,5)`. This correction supersedes the earlier 27*t+7 wording.
+
+
+### Final pre-release checkpoint (2026-11-29 11:04:45 UTC)
+
+- Claim commit: `e30f4d44518c8dde23c3402cb76f103573cb909d` (`Agent 35: Claim identity for D3 source-root continuation`), dated 09:56:56Z; lease timestamp remains 09:56:55.462Z.
+- Latest run `46254657795` (head `03aad9a154a3359d39f22056e3faf76d43b4b61f`) finally started at 11:04:42Z and is `in_progress`. It has not yet produced a result. It should run the revised rank-induction normalizer proof and, if that passes, the 119,296-transition probe. The prior run `46253707420` failed at the direct well-founded `by decide` attempt and never reached the probe.
+- At release, if `46254657795` is still running, preserve that fact and let the next Agent35 incarnation inspect its result. No code changes should be made after lease deletion.
