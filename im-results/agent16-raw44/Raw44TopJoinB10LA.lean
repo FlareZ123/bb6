@@ -1,6 +1,7 @@
 import Raw44TopJoinFurther
 import Raw44B10LAClosed
 import Raw44B10RBClosedAssembled
+import Raw44B1RCClosed
 
 set_option maxHeartbeats 0
 namespace BB6.Agent16Raw44TopJoinB10LA
@@ -37,17 +38,32 @@ theorem cover_0RB (B : Nat) (hB : 675 ≤ B) :
     (BB6.Agent16Raw44B10RBClosed.complete m (eq_0RB ▸ hm) k d hk hd)
     hB
 
-/-- The remaining top-level Raw44 obligations after consuming B1=0LA and
-    B1=0RB, together with the already accepted 0RD and 1RC children. -/
-def pending : List Move :=
-  (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩).erase ⟨false,true,1⟩
+/-- The B1=0RC parent is the exact third top-level child. -/
+theorem eq_0RC :
+    child (some ⟨false,true,2⟩) = BB6.Agent16Raw44B1RCJoin.parent := by
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide +kernel
 
-theorem pending_count : pending.length = 10 := by decide +kernel
+theorem cover_0RC (B : Nat) (hB : 7107 ≤ B) :
+    Cover (WeightedBound B) (child (some ⟨false,true,2⟩)) := by
+  rw [eq_0RC]
+  exact BB6.Agent16Raw44B1RCJoin.cover_at B (by omega)
+
+/-- The remaining top-level Raw44 obligations after consuming B1=0LA,
+    B1=0RB and B1=0RC, together with the already accepted 0RD, 1RC and
+    1LC children. -/
+def pending : List Move :=
+  ((BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩).erase
+    ⟨false,true,1⟩).erase ⟨false,true,2⟩
+
+theorem pending_count : pending.length = 9 := by decide +kernel
 theorem pending_distinct : pending.Nodup := by decide +kernel
 
-/-- A stronger top-level Raw44 parent interface: the complete B1=0LA and
-    B1=0RB subtrees are discharged alongside the accepted 0RD and 1RC
-    children, leaving ten literal B1 child Covers. -/
+/-- A stronger top-level Raw44 parent interface: the complete B1=0LA,
+    B1=0RB and B1=0RC subtrees are discharged alongside the accepted 0RD,
+    1RC and 1LC children, leaving nine literal B1 child Covers. -/
 theorem complete (B : Nat) (hB : 7107 ≤ B)
     (h : ∀ v ∈ pending, Cover (WeightedBound B) (child (some v))) :
     Cover (WeightedBound B) parent := by
@@ -57,6 +73,17 @@ theorem complete (B : Nat) (hB : 7107 ≤ B)
     exact BB6.Agent16Raw44TopJoin.consume B
       (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩)
       ⟨false,true,1⟩ (cover_0RB B (by omega)) h
+  have hWithout0LA0RB : ∀ v ∈
+      (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩).erase ⟨false,true,1⟩,
+      Cover (WeightedBound B) (child (some v)) := by
+    exact BB6.Agent16Raw44TopJoin.consume B
+      (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩)
+      ⟨false,true,1⟩ (cover_0RB B (by omega)) h
+  have hWithout0LA : ∀ v ∈ BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩,
+      Cover (WeightedBound B) (child (some v)) := by
+    exact BB6.Agent16Raw44TopJoin.consume B
+      (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩)
+      ⟨false,true,2⟩ (cover_0RC B hB) hWithout0LA0RB
   have hAll : ∀ v ∈ BB6.Agent16Raw44TopJoinFurther.pending,
       Cover (WeightedBound B) (child (some v)) := by
     exact BB6.Agent16Raw44TopJoin.consume B
