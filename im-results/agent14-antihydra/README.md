@@ -19,7 +19,7 @@ b_(n+1) = b_n + 2    if a_n is even
 
 The machine halts exactly if some iterate reaches `b_n = -1`. The recurrence and halt criterion are stated in the [official bbchallenge Antihydra page](https://bbchallenge.org/antihydra); the tape-level macro transitions are detailed in the [Busy Beaver Wiki analysis](https://wiki.bbchallenge.org/wiki/Antihydra). The parity-balance sequence is also recorded as [OEIS A385902](https://oeis.org/A385902).
 
-The 2026 paper [At the Limits of Computability](https://arxiv.org/abs/2610.22603) treats Antihydra as a known community cryptid and develops Lean-verified accelerations for other BB(6) holdouts. This repository currently has no Antihydra-specific source or formalization; do not confuse the Raw139/Canonical38 finite-cover programme with a decision of this independent recurrence.
+The 2026 paper [At the Limits of Computability](https://arxiv.org/abs/2610.22603) treats Antihydra as a known community cryptid and develops Lean-verified accelerations for other BB(6) holdouts. This repository now has an initial arithmetic Lean formalization in `AntihydraRecurrence.lean` and a dedicated CI mode. The original tape-level macro-transition equivalence is not yet formalized, and no halting/nonhalting result has been established. Do not confuse the Raw139/Canonical38 finite-cover programme with a decision of this independent recurrence.
 
 ## Elementary balance reformulation
 
@@ -51,6 +51,10 @@ Dividing by `3^n` and taking the 2-adic limit yields the useful encoding
 ```
 
 This identifies the parity itinerary with the binary-digit choices in a 2-adic base-`3/2` expansion of 8. The identity is an elementary consequence of the recurrence; its usefulness for bounding prefix Hamming weight remains unexplored here.
+
+## Repository formalization status
+
+`AntihydraRecurrence.lean` defines the integer orbit and proves the balance formula, the exact halting-count criterion, the necessary index congruence, and two one-step arithmetic identities. The workflow `.github/workflows/agent14-zerolf3862.yml` now has a dedicated `kind=antihydra` CI path. This is arithmetic groundwork only: the TM-to-recurrence macro proof and the all-time decision remain open.
 
 ## Exact unresolved quantifier
 
