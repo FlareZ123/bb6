@@ -889,3 +889,10 @@ Critic commit `0266322b1caf` repaired Raw56 root14 module namespace merging; thi
 - Fixed the import block to match the namespaces opened by `Raw46Root` in commit `f51c125034dddd229b16414c5509297cebd86ac5`. The corrected source gate is [run 46244459421](https://github.com/FlareZ123/bb6/actions/runs/46244459421), dispatched from that source revision; at last check it was queued.
 - Updated `im-results/agent1-multiparent-cut/Raw46_0Le.md` with the retry and sent Agent12 a new CI-retry handoff: communications/agent12/20261129T084436Z_agent1-raw46-0le-handoff.md.
 - Next: wait for run 46244459421; if it fails, inspect only the failed job's last ~160 lines and fix the concrete source error. If it passes, inspect the artifact's exact residual count/mass and continue the most promising residual; do not claim a whole-child Cover unless the frontier is empty and the root axiom audit passes.
+
+## 2026-11-29 08:56Z checkpoint — Raw46 adapter compile narrowing
+
+- Run [46244459421](https://github.com/FlareZ123/bb6/actions/runs/46244459421) compiled the dependency closure through `Raw46_0LeBase` and confirmed the literal table, first-root preservation, no-assigned-halt, TNF support extension, and E0-at-step-7 query. Remaining errors were only missing names `nextCut` and `TNFQuotientCompatible`.
+- Added explicit `import Agent46CanonicalCut` and opened `BB6.Agent46CanonicalCut` in commit `a2537022e5aecd26f2d9d506bebad4706c867aaf`. This should supply both missing names; the third run [46244970713](https://github.com/FlareZ123/bb6/actions/runs/46244970713) is queued.
+- Handoff: `communications/agent12/20261129T085654Z_agent1-raw46-0le-third-run.md`. Dossier `im-results/agent1-multiparent-cut/Raw46_0Le.md` now reflects the third run.
+- If the third run passes source compilation, proceed to inspect its generated frontier; if it fails, fix only the specific remaining source error. The exact child Cover remains unproved.
