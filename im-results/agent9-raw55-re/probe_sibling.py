@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Reproducible first-hole and FAR probe for a Raw55 E1 sibling.
+"""Probe FAR certificates for one exact Raw55 canonical E1 sibling branch.
 
-The probe is deliberately separate from a Cover claim: it records the exact
-partition, source table list, and bounded FAR search output.  Lean acceptance
-still requires the generated certificate to be checked by the existing
-Raw55 sibling consumer.
+The maintained Raw55 cut is a quotient-aware PartialAudit.  This script takes
+its selected subtree verbatim and searches only its open canonical residual
+tables; re-running the raw 1000-step partition on the six-hole parent would
+produce a different, much larger refinement and is not the same task.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
-REPO = ROOT.parent.parent
 
 
 def sha(data: bytes) -> str:
@@ -80,31 +79,18 @@ def main():
     parent = f"1RB---_1RC---_0RD---_1LD0RE_---{args.move}_------"
     args.out.mkdir(parents=True, exist_ok=True)
 
+    root_tree_bytes = (IM / "agent25-raw55" / "Raw55-cut.json").read_bytes()
+    root_tree = json.loads(root_tree_bytes)
+    assert root_tree[0] == "split" and root_tree[2] == 9
+    branch = root_tree[3][moves.index(args.move)]
+    rows = collect_open(branch)
+    assert len(rows) == len(set(rows))
+    assert all(len(row.replace("_", "")) == 36 for row in rows)
+    branch_bytes = (json.dumps(branch, separators=(",", ":")) + "\n").encode()
+
     with tempfile.TemporaryDirectory(prefix="raw55-probe-") as tmp:
         work = Path(tmp)
-        partition_bin = work / "fast_partition"
         farbank_bin = work / "farbank"
-        subprocess.run([
-            "g++", "-std=c++20", "-O3",
-            str(IM / "agent2-tnf-raw124" / "fast_partition.cpp"),
-            "-o", str(partition_bin)
-        ], check=True)
-        prefix = work / "partition"
-        subprocess.run([str(partition_bin), parent, "1000", "32", str(prefix)], check=True)
-        open_bytes = prefix.with_suffix(".open").read_bytes()
-        tree_bytes = prefix.with_suffix(".json").read_bytes()
-        rows = open_bytes.decode().splitlines()
-        tree = json.loads(tree_bytes)
-        assert len(rows) == len(set(rows))
-        assert all(len(row.replace("_", "")) == 36 for row in rows)
-
-        root_tree = json.loads((IM / "agent25-raw55" / "Raw55-cut.json").read_text())
-        expected = collect_open(root_tree[3][moves.index(args.move)])
-        assert set(rows) == set(expected), (
-            f"fresh partition differs from the maintained Raw55 cut: "
-            f"{len(rows)} vs {len(expected)} open leaves"
-        )
-
         subprocess.run([
             "g++", "-std=c++20", "-O3",
             str(IM / "agent19-raw40-cut" / "farbank.cpp"),
@@ -124,10 +110,11 @@ def main():
         combined = dict(seeded_hits)
         combined.update(far_hits)
         missing = [i for i in range(len(rows)) if i not in combined]
-        codes = [combined[i] for i in sorted(combined)]
+        codes = sorted(set(combined.values()))
 
-        (args.out / "open.txt").write_bytes(open_bytes)
-        (args.out / "tree.json").write_bytes(tree_bytes)
+        (args.out / "open.txt").write_text("\n".join(rows) + ("\n" if rows else ""))
+        (args.out / "branch-tree.json").write_bytes(branch_bytes)
+        (args.out / "root-tree.sha256").write_text(sha(root_tree_bytes) + "\n")
         (args.out / "farbank-search.log").write_text(far_log)
         (args.out / "seed-bank.log").write_text(seeded_log)
         (args.out / "far-codes.txt").write_text("\n".join(codes) + ("\n" if codes else ""))
@@ -135,13 +122,13 @@ def main():
             "move": args.move,
             "parent": parent,
             "candidate_weighted_bound": 7014,
-            "partition": {
+            "source_cut_sha256": sha(root_tree_bytes),
+            "branch": {
                 "open_count": len(rows),
-                "tree_counts": stats(tree),
-                "tree_root": tree[:3],
-                "open_sha256": sha(open_bytes),
-                "tree_sha256": sha(tree_bytes),
-                "matches_maintained_raw55_cut": True,
+                "tree_counts": stats(branch),
+                "tree_root": branch[:3],
+                "open_sha256": sha(("".join(row + "\n" for row in rows)).encode()),
+                "branch_tree_sha256": sha(branch_bytes),
             },
             "far_search": {
                 "max_states": args.max_states,
@@ -158,11 +145,12 @@ def main():
                 "missing_indices": missing,
                 "missing_tables": [rows[i] for i in missing],
                 "codes": {str(i): combined[i] for i in sorted(combined)},
+                "unique_seed_codes": codes,
             },
             "interpretation": (
-                "Discovery evidence only. The exact table partition and FAR "
-                "codes must still be regenerated and checked by the existing "
-                "Lean Raw55 sibling source-acceptance workflow."
+                "Discovery evidence only. A complete parent Cover requires the "
+                "exact branch PartialAudit to be rebuilt with these FAR leaves "
+                "and source-checked by Lean."
             ),
         }
         (args.out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
