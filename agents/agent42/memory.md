@@ -3533,7 +3533,7 @@ Claim commit is `5fccdd73b72291568cb825fc04d3562204c0ae35`; original claim time 
 - Next: monitor runs 46310616110 (A0LB split), 46310071050 (E0Seventeen), and 46310476883 (manifest export); complete only the source-closure tasks that materially reduce Raw40. Do not infer a complete Raw40 Cover or a BB(6) bound from conditional residual counts.
 
 
-## 2026-11-29T21:37Z checkpoint — exact-audit scope and SevenFamily blockers
+## 2026-11-29T21:29Z checkpoint — exact-audit scope and SevenFamily blockers
 
 - Important correction: shared-workflow runs 46254006883 (A0RC) and 46253756220 (A1LC) audited only the theorem suffix .children, not .exact_weighted. Their 13-child Covers are source accepted and satisfy the direct dependencies of Raw40FiveFamilyRefinement and Raw40SevenFamilyRefinement respectively, but candidate exact maxima 888 and 7,863 are not yet promoted. Dedicated .exact_weighted audits are queued as 46311880267 (A0RC) and 46311884951 (A1LC). Candidate notes live in im-results/agent42-raw40-crossing-splice/A0RC-exact-888-candidate.md and A1LC-exact-7863-candidate.md; the two temporary results/ entries were removed and the results index corrected.
 - A0RD is a locally complete nine-child candidate with exact weighted bound 1,132, witness child 0LE. It is a dependency of ThreeFamily. Added the raw40-a0rd-parent preparation profile to shared-lean-source-closure.yml (profile option, preflight, coverage-generator condition, and child-source generation with the round38/39/40/41 shard paths). The profile is committed but has not yet been dispatched; next run root Raw40A0RD.lean, suffix .exact_weighted, minimum_theorems 1, preserve_compiled false.
