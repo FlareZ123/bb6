@@ -126,7 +126,7 @@ def f344Frontier (h : F344Never) : RootedFrontier 7014 f344_p1 :=
                   (RootedFrontier.closed f344_final_path (f344Certificate h)))))))))
 
 /-- The F344 graft is inserted into the existing Raw0 split. The seven
-    previously certified children stay closed; the other fifteen off-path
+    previously certified children stay closed; the other sixteen off-path
     A1 children stay residual, and F344 is replaced by its deeper frontier. -/
 def raw0F344Frontier (h : F344Never) : RootedFrontier 7014 raw0 :=
   RootedFrontier.expand raw0_path raw0_knownRun_two raw0_second_hole
