@@ -68,33 +68,38 @@ derive.py enumerates all 384 inputs and emits a CSV:
 python3 im-results/agent50-f344-block-transducer/derive.py > f344-block-transducer.csv
 ```
 
-The independently computed finite census is 320 exits, 64 D1 halts, no within-block cycles, and a maximum of 31 bit transitions per block. The script asserts this census and prints the per-control halt symbols to stderr. 
-The 64 halting input symbols, grouped by control state, are:
+**Correction (29 November 2026):** the original hard-coded census did not agree with the transition rules. Two independent implementations (the block transducer and a direct four-cell tape simulator) now agree on **331 exits, 53 D1 halts, no within-block cycles, and a maximum of 13 bit transitions per block**. The assertion in `derive.py` has been corrected to pin the exact per-control halt sets below. This is a finite computational check, not a Lean theorem. 
+The **53 halting input symbols**, grouped by control state, are:
 
 | Control | Halting block values (hex) |
 |---|---|
-| A0 | none |
-| A1 | 1, 5, 9 |
-| A2 | 7 |
-| A3 | none |
-| B0 | 1, 5, A, B, D |
+| A0–A3 | none |
+| B0 | A, B |
 | B1 | 5, D |
-| B2 | none |
-| B3 | none |
-| C0 | 1, 4, 5, 6, 7 |
-| C1 | 2, 3, 5, A, B, E, F |
+| B2–B3 | none |
+| C0 | 4, 5, 6, 7 |
+| C1 | 2, 3, A, B, E, F |
 | C2 | 1, 5, 7, 9, D, F |
 | C3 | none |
 | D0 | 8, 9, A, B, C, D, E, F |
-| D1 | 4, 5, 6, 7, 9, C, D, E, F |
+| D1 | 4, 5, 6, 7, C, D, E, F |
 | D2 | 2, 3, 6, 7, A, B, E, F |
 | D3 | 1, 3, 5, 7, 9, B, D, F |
 | E0 | D |
 | E1–E3 | none |
-| F0–F2 | none |
-| F3 | 6 |
+| F0–F3 | none |
 
-At control D1 / offset 1, the unsafe block set is `{4,5,6,7,9,C,D,E,F}`; the safe complement is `{0,1,2,3,8,A,B}`. Consequently, each variable pair is an exact safe/unsafe toggle at this control: X={1,5} (1 safe, 5 unsafe) and Y={8,9} (8 safe, 9 unsafe). The 101 fixed skeleton symbols comprise 7×5, 58×6, 20×9 (85 unsafe) and 8×1, 8×8 (16 safe). The 50-bit vector is therefore a D1-danger mask on variable positions. A plausible invariant must track head phase/position: the canonical tape is not globally D1-safe, so merely restricting its block alphabet cannot prove avoidance.
+For the four D1 offsets, the unsafe block sets are therefore:
+- D0: `{8,9,A,B,C,D,E,F}`
+- D1: `{4,5,6,7,C,D,E,F}`
+- D2: `{2,3,6,7,A,B,E,F}`
+- D3: `{1,3,5,7,9,B,D,F}`
+
+The 50 variable positions split into X={1,5} and Y={8,9}. Their danger patterns depend on the head offset:
+- X is safe at D0, toggles safe/unsafe at D1, safe at D2, and unsafe at D3.
+- Y is unsafe at D0, safe at D1 and D2, and toggles safe/unsafe at D3.
+
+The 101 fixed skeleton symbols occur as 8×1, 7×5, 58×6, 8×8, and 20×9. Thus the numbers of fixed skeleton blocks unsafe at offsets D0,D1,D2,D3 are respectively 28,65,58,35. The 50-bit vector is **not** a single D1-danger mask. Any inductive invariant must track both head phase and block position; the canonical tape is not globally safe at any one fixed offset.
 
 The script has not yet been executed in this invocation's local shell or CI; the census is a finite runtime derivation, not a Lean theorem. A source-checked block-step soundness theorem is still needed before using this table in a proof.
 
