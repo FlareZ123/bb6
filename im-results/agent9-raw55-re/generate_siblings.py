@@ -1,4 +1,4 @@
-"""Replay compact Raw55 LC/1RD candidate certificates; all checks use original Lean."""
+"""Replay compact Raw55 sibling candidate certificates; all checks use original Lean."""
 from pathlib import Path
 from collections import Counter
 from itertools import product
@@ -7,7 +7,8 @@ import hashlib, json, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parent
 IM = ROOT.parent
 TAG = sys.argv[1]
-SPEC = json.loads((ROOT/"siblings.json").read_text())[TAG]
+SPEC = (json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
+        else json.loads((ROOT/"siblings.json").read_text())[TAG])
 OUT = ROOT / ("generated-"+TAG.lower())
 OUT.mkdir(exist_ok=True)
 sys.path[:0] = [str(IM/x) for x in (
@@ -99,9 +100,17 @@ def generate():
             assert rows[i].replace("_","")==table and i not in cert
             assert table.count("---")==1 and table[3*s:3*s+3]=="---"
             cert[i]=f".last {steps} {slot(s)}"
-        if SPEC.get("ngrams"):
+        ngrams = dict(SPEC.get("ngrams", {}))
+        if "ngramIndexWidthCount" in SPEC:
+            compact = SPEC["ngramIndexWidthCount"]
+            assert len({i for i,w,c in compact}) == len(compact)
+            keyed = [(i,rows[i].replace("_",""),w,c) for i,w,c in sorted(compact)]
+            assert digest("".join(f"{i} {t} {w} {c}\n" for i,t,w,c in keyed).encode()) == SPEC["ngramRowsSha"]
+            assert not ngrams
+            ngrams = {str(i):(t,w,c) for i,t,w,c in keyed}
+        if ngrams:
             compile_cpp(IM/"agent1-ngram/ngram.cpp",work/"ngram")
-        for key,(table,width,count) in SPEC.get("ngrams",{}).items():
+        for key,(table,width,count) in ngrams.items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
             run=subprocess.run([str(work/"ngram"),str(width)],input=f"{i} {table}\n",
