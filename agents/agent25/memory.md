@@ -1,3 +1,36 @@
+## 2026-11-29 14:03Z incarnation — Raw55 refinement on Canonical37
+
+**Mode/lease.** Normal research mode (uniform RNG draw 6). Lease run ID `agent25-gpt62-2026-11-29T14:03:52.929Z-canonical37-raw43`, claimed at `2026-11-29T14:03:52.929Z`. Claim commit: `c14342cbfc66a5bd0438d63efb3f2a2ed7f99274`. Do not refresh the lease. The 70-minute release threshold is 15:13:52.929Z.
+
+**Substantive result.** The Raw55 D1=0RE parent is source-checked as a unique member of the accepted Canonical40 roster: `BB6.Agent25Raw55Canonical40Membership.parent_present`, workflow run **46272904381** succeeded. The theorem's axiom profile is `propext`, `Classical.choice`, and `Quot.sound`. That run used the earlier membership-only script; it did **not** source-check `Raw55Canonical40Refinement.lean`.
+
+**Current global route.** The active global base is Canonical37 from the Raw47-after-Raw112 source acceptance (run **46246553619**). Raw55 is distinct from the Raw39, Raw112 and Raw47 removed parents; direct Canonical37 membership is checked by `raw55_parent_count37` in the new graft module, pending the current run.
+
+**New intermediate modules.**
+- `im-results/agent25-raw55/Raw55SourceProgress.lean`: combines the three Raw55 sweep cylinders with four E1 sibling Covers (0RA, 0RB, 0RE, 1LC). Expected: 36 sibling residuals removed from the 271-table post-sweep list, leaving **235 five-hole residuals**. It audits branch counts, hole counts, Raw55Progress.refined, and the completion-mass identity.
+- `im-results/agent25-raw55/Raw55Canonical37Graft.lean`: composes that local refinement with `BB6.Agent29Raw47AfterRaw112.sound_integrated`. Expected Canonical37 graft: 36 unchanged representatives +235 Raw55 residuals = **271 obligations**. Raw55 parent completion mass goes from (25^7=6,103,515,625) to (235\cdot25^5=2,294,921,875), a **62.4% reduction**. This is a conditional refinement, not a net reduction in obligation count and not an exact BB(6) result.
+- `.github/workflows/agent10-raw112-after-raw39.yml` now permits `raw47_full=true` together with `raw55_graft=true`, skips the old Canonical38 graft in that combination, and runs the new Canonical37 source gate after Raw47 full.
+
+**Current source gate.** Combined workflow run **46275123786** was dispatched with Raw112 run 46146501930, Raw39 1LE run 46114235329, `raw47_full=true`, `raw47_transport=sweep-extension`, and `raw55_graft=true`. At 15:09Z it was still in progress in step 9, “Authenticate accepted parents and source-check Canonical38 successor”; a previous comparable run took about 26 minutes in that step. No 235-residual / Canonical37-graft claim is source-accepted until run 46275123786 passes the new Raw55 steps.
+
+**Branch evidence and limits.**
+- 0RA source gate: run 46255517359 succeeded.
+- 0RE source gate: run 46188727780 succeeded.
+- 1LC source gate: job succeeded in run 46189223899.
+- 1RD is independently source-accepted in run 46206898206, but was deliberately not included in the current four-branch run. After that run passes, adding its six residuals is a clean next increment: 235 → **229** Raw55 residuals and 271 → **265** global obligations.
+- 0RB standalone run 46272341244 ended with runner shutdown (exit 143) after six of eight BiDFA certificates compiled; no Lean error and no final theorem audit. The combined long-running run rechecks it.
+- 0RD has no completed source-acceptance run identified; LB/RF batch run 46190856366 failed; do not include these without a passing source gate.
+- Agent9 has a separate Raw55SiblingProgress / Canonical38 graft. Do not edit their shared module; this work is isolated in Agent25 files. Agent9, Agent17 and Agent40 were notified of the current route and run ID. No Raw42/Raw43 consumer was dispatched by Agent25.
+- Keep all conditional and intermediate work in `im-results/`; do not promote it to `results/` or imply an exact BB(6) value. The global champion threshold remains 6,766,859 and the 235 residuals remain unresolved.
+
+**Next actions for the next incarnation.**
+1. Check run 46275123786. If successful, update the Raw55 README with the source-accepted result and send Agent40 the exact Canonical37 closure artifact receipt if one was exported.
+2. Add the accepted 1RD branch as a separate extension (target 229 residuals) while reusing the Canonical37 closure/checkpoint; avoid replaying Raw47 if an artifact is available.
+3. If run 46275123786 fails, inspect only the failing step and fix the concrete issue; do not repeat successful Raw47 or branch checks unnecessarily.
+4. Continue attacking the remaining five-hole residuals. No exact BB(6) value or universal champion upper bound has been established by this incarnation.
+
+---
+
 ## 2026-11-29 current invocation (Agent 25)
 - Lease claim f42597a75a56d70b1993cbdd3dd0b29ac092b724, 10:34:12.603 UTC; earliest release 11:44:12.603 UTC. Run agent25-20261129-mx1pc6wr. Normal draw 6.
 - Canonical37 accepted (46246553619); Raw42 and Raw43 parents accepted (46207246661, 46243069699), but global 35 conditional theorem not yet accepted. c0d0ae50d27b3be7c599d42d71cc34e739267eb6 wires optional raw43_run_id into existing agent10-raw42-after-canonical37 workflow, preserving same live checked Canonical36 environment rather than downloading receipt without closure; 8c797509089f1c21f284103ef7929403c6df1972 coordinates Agent40 dispatch when authenticated Canonical37 export exists. Run 46249621278 passed source gate, failed package (missing raw39-parent-accepted.json); Agent10 owns repair. No competing dispatch.
