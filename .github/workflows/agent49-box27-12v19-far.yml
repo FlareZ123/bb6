@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "far14v19", "residual14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "far14v19", "residual14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b"]
         default: "proofs"
 permissions:
   contents: read
@@ -850,6 +850,66 @@ jobs:
             tag: '03'
           - v: 4
             tag: '04'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted Box27 source dependency closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/box27-child16v${{ matrix.tag }}/old
+      - name: Generate exact child 16/${{ matrix.v }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-child16v${{ matrix.tag }}
+          mkdir -p "$W/generated"
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+          python "$D/generate_orbit_child.py" 16 7 ${{ matrix.v }} "$W/generated" --synthesize 2>&1 | tee "$W/discovery.log"
+          python "$D/compact_join.py" "$W/generated/Box27Orbit16V${{ matrix.tag }}Source.lean"
+      - name: Compile and audit source child Cover
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-child16v${{ matrix.tag }}
+          B=$(sed -nE 's/.*theorem source_bound .* : WeightedBound ([0-9]+) m := by/\1/p' "$W/generated/Box27Orbit16V${{ matrix.tag }}Source.lean")
+          test -n "$B"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --theorem BB6.Agent49.Box27Orbit16V${{ matrix.tag }}.source_bound --parent-table "8,-1,11,-1,13,13,16,${{ matrix.v }},-1,-1,-1,-1" --weighted-bound "$B" --artifact-name raw10-box27-child16v${{ matrix.tag }} --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/compact_join.py" --provenance-input "$D/refined_far.py" --provenance-input "$D/dynamic_sweep_bank.py" "$W/generated/Box27Orbit16V${{ matrix.tag }}Source.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit16V${{ matrix.tag }}.bound BB6.Agent49.Box27Orbit16V${{ matrix.tag }}.source_bound
+      - name: Upload checked child closure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-child16v${{ matrix.tag }}
+          path: |
+            /tmp/box27-child16v${{ matrix.tag }}/closure/
+            /tmp/box27-child16v${{ matrix.tag }}/generated/
+            /tmp/box27-child16v${{ matrix.tag }}/discovery.log
+            /tmp/box27-child16v${{ matrix.tag }}/lean.log
+          if-no-files-found: error
+
+  siblings16b:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'siblings16b' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - v: 6
+            tag: '06'
+          - v: 7
+            tag: '07'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
