@@ -80,12 +80,12 @@ theorem bridge0_start_eq :
 
 theorem bridge0_end_eq :
     ZEq (cfg {WIDTH} bridge0Summary.b [] [])
-      (frontB 2 BB6.Agent50F344Finite.Phase1.initialBits) := by
+      (frontB 1 BB6.Agent50F344Finite.Phase1.initialBits) := by
   decide
 
 theorem bridge0_entry :
     EqExec (phase0_preEvent BB6.Agent50F344Finite.Phase0.finalBits)
-      (frontB 2 BB6.Agent50F344Finite.Phase1.initialBits) :=
+      (frontB 1 BB6.Agent50F344Finite.Phase1.initialBits) :=
   eqExec_padding bridge0_start_eq bridge0_end_eq (exec_eq bridge0_exec)
 
 def phase1_preEvent (t : List Bool) : Z0 := {phase1_goal}

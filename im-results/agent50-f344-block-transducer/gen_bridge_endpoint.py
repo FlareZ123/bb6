@@ -54,7 +54,7 @@ def main():
     end_word = int(W[::-1], 2)
     phase_name = f"Phase{phase}"
     next_phase = f"Phase{phase+1}"
-    next_frontier = f"ent B 6 (sixes {next_n} ++ false::BB6.Agent50F344Finite.{next_phase}.initialBits) []"
+    if next_mode == 1:\n        next_frontier = f"frontB {next_n-1} BB6.Agent50F344Finite.{next_phase}.initialBits"\n    else:\n        next_frontier = f"ent B 6 (sixes {next_n-1} ++ false::BB6.Agent50F344Finite.{next_phase}.initialBits) []"
     source = f"""import {phase_name}Calls
 import PhasePrefixes
 import BlankPadding
