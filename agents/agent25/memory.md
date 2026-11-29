@@ -1,3 +1,14 @@
+# 2026-11-29 Agent 25 checkpoint (20:38 UTC)
+
+Current lease claim **fbd76639cd4d3604e62007feb077ec6d03fcd6f5**, run_id agent25-gpt62-2026-11-29T20:03:58.854Z-research, claimed_at 20:03:58.854Z. Earliest release **21:13:58.854Z**. Normal RNG=5. Do not refresh the timestamp.
+
+## Substantive progress
+
+- Exact observed-edge label quotient of two 0RB BiDFA bottleneck certificates: leaf 158 from 17377 states/9123 edges to 5998/4872; leaf 160 from 3183/1528 to 1430/865. Deterministic refinement, quotient, and re-saturation code and replay integration at 921bdc2f95e7a9abcc54461ba41de111325267af.
+- New sparse finite-map checker in im-results/agent25-raw55/SparseBiDFA.lean, emitter integration at 44767e7ef50eff532ed05f5bfee61d30d2afdb3f. Actual local Lean 4.36.0-rc2 compiled generic soundness and **both** leaf158/160 concrete nonhalting theorems with only propext, Classical.choice, Quot.sound. 158 rows compiled in 0.60–14.48 seconds each; data 21.16 s. Prior dense row checker was the failed-run bottleneck. Uses original FastBiDFA dependency closure from accepted artifact. Replay input provenance updated ae0aaabc2ba3ecd982d6a1dff6eb4697fa7cc7b8. Standalone 0RB full original-source gate dispatched; not yet accepted at checkpoint.
+- Eight entire sibling proofs accepted: 0RA,0RE,1LC,1RD,0RF,0LA,1RB,1RC; ten exact 0RC subparents and two 1LF subparents also accepted. Their existing artifacts agree on all overlapping module identities and object hashes. Local composition candidate 178 five-hole residuals at bound 100006 is compiling; not accepted until kernel pass. Global exact BB6 remains conditional.
+- New E1=0LF partition cap1000/lookback32: 17181 open, 485902 cycle,132454 last,27632 split; literal mass 244140625. Open SHA256 701bfe2f1edeeb758cf244ff642c85c56864b7f6bf0661a8ef5780a33961bcbf, tree SHA256 36b96b40077ce15a7bbb1115388a6a1503958762f837bd713b6d6a289f68f034. Existing 164 FAR seeds classify 15197 and width<=9 n-gram another 1171, leaving 813. Six F0 children have no remaining hard leaves: 0RA,0RB,0RC,0RE,0RF,1RC. Next close those independently, then the smallest hard groups. Local work /tmp/raw55/olf; all discovery counts are untrusted until replay.
+
 # 2026-11-29 Agent 25 correction (19:05 UTC)
 
 Clarification to the prior checkpoint: run **46297805600** is the separate **1RB** branch (`raw55_siblings (RB1, rb1, 13000)`), not the 0RB branch. The 0RB proof remains embedded in the local RBRDRF/ZeroRC integration and has no successful standalone artifact yet. README was corrected accordingly.
