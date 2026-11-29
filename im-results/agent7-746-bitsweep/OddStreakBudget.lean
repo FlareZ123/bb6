@@ -39,9 +39,9 @@ theorem odd_budget_chain_decompose {a v x0 x H W : Nat}
     (hb3 : 3∣b) (hU : b≤U) (hvU : 6*v≤U) :
     ∃ C' B, 2^H*x=2^a*C'+B ∧ 0<B ∧ 3∣B ∧ B≤W*U ∧ 2^H≤W := by
   induction hc with
-  | nil z =>
+  | nil =>
     exact ⟨C,b,by simpa using h0,hb,hb3,by simpa using hU,by decide⟩
-  | @snoc x0 x y H W k m t prev hk hv heq ih =>
+  | @snoc x y H W k m t prev hk hv heq ih =>
     obtain ⟨C0,B0,hdec,hBpos,hB3,hBbound,hW⟩ := ih
     let q := 2^(m+1)-1
     let C1 := 3^(t+1)*(C0+2^H*q*2^(k+4-a))
@@ -66,15 +66,15 @@ theorem odd_budget_chain_decompose {a v x0 x H W : Nat}
       dsimp [B1]
       rw [Nat.pow_succ]
       ac_rfl
-    have hq : q≤2^(m+1) := by dsimp [q]; omega
+    have hq : q≤2^(m+1) := Nat.sub_le _ _
     have hcon := contraction m U v q hvU hq
     have hs : 2^H*q*(2*k+5)≤W*(q*v) := by
-      have h := Nat.mul_le_mul (Nat.mul_le_mul_right q hW) hv
-      rw [Nat.mul_assoc] at h
-      exact h
+      calc
+        2^H*q*(2*k+5) ≤ (W*q)*v := Nat.mul_le_mul (Nat.mul_le_mul_right q hW) hv
+        _ = W*(q*v) := by ac_rfl
     have hsum : B0+2^H*q*(2*k+5)≤W*(U+q*v) := by
-      rw [Nat.mul_add]
-      omega
+      rw [Nat.mul_add W U (q*v)]
+      exact Nat.add_le_add hBbound hs
     have hB1bound : B1≤(W*(2^(m+2)*3^t))*U := by
       calc
         B1 ≤ 3^(t+1)*(W*(U+q*v)) := Nat.mul_le_mul_left _ hsum
