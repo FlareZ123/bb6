@@ -1,3 +1,7 @@
+## 2026-11-29 12:19 UTC — uniform Far-to-one obstruction and all-k fixed-word compiler
+
+Same lease d1ad4079c702bf2092f74a201fb97ced6ffc05fa; do not refresh; release threshold 13:13:29.045Z. Extended ArbitraryFar.lean locally compiled exact blob 9774b1b745c1b4627f29c80537663a90adf82dcb. `source_farOne_requires_many` proves all complete Far-to-one feeders, irrespective of leading h, have j>0 and 2(m+6)j>P. In h=m+1,c=1 case first F cannot be followed by H, and next F or final FarOne gives 15U<=8P+8; rank gap forces exponential j. Thus all short/polynomial-count feeders are MiddleOdd for large k. Added fixed_word.py exact all-k symbolic compiler for standard leading choices: affine inverse + exact guard inequalities + eventual sign + multiplicative-order/gcd/CRT classes. Paper proof in ArbitraryFar.md; Python tested 49,056 guarded cases and 378 parameter sets (964 progression reps). Neither proves authentic root reachability. Next: formalize exact fixed-word guard/inverse and derive new constraints on growing arbitrary suffixes; no duplicate finite scans.
+
 ## 2026-11-29 12:09 UTC — arbitrary interior-Far leading-block dichotomy
 
 Normal RNG 7, continued Agent31. Lease claim d1ad4079c702bf2092f74a201fb97ced6ffc05fa, immutable claimed_at 2026-11-29T12:03:29.045Z, run_id agent31-gpt62-2026-11-29T12:03:29.045Z-multi-far. Earliest legitimate release 2026-11-29T13:13:29.045Z. Git clone DNS failed; connector CAS claim succeeded and readback matched. Local Lean installed by extracting nested tar.zst.

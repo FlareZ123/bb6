@@ -205,6 +205,103 @@ theorem source_feeder_dichotomy {k r c A D R : Nat}
   · exact Or.inl hj
   · exact Or.inr (arbitrary_far_feeder hc (by omega) hh hp hf hne hd).2.2.2.2.2
 
+/-- First packet information: either it has a nonempty High suffix, or
+    its Far output is already the next packet input (or the final state). -/
+theorem packets_first {j a d A D : Nat} (h : Packets j a d A D) (hj : 0<j) :
+    3*a+3≤d ∧
+    ((d-3*a)+2≤4*a+6 ∨ 3*(4*a+6)+3≤d-3*a ∨
+      (A=4*a+6 ∧ D=d-3*a)) := by
+  cases h with
+  | nil => omega
+  | cons hf hh ht =>
+    refine ⟨hf,?_⟩
+    cases hh with
+    | cons hg tail => exact Or.inl hg
+    | nil =>
+      cases ht with
+      | nil => exact Or.inr (Or.inr ⟨rfl,rfl⟩)
+      | cons hf' hh' ht' => exact Or.inr (Or.inl hf')
+
+/-- The Far-to-one boundary is exponentially expensive at every leading
+    High length, even the three standard choices. This is a necessary
+    condition for an arbitrary prepared feeder, not root reachability. -/
+theorem farOne_requires_many {k r c h j a d A D : Nat}
+    (hc : c=1∨c=2) (h0 : HighBlock h r c a d)
+    (hs : Packets j a d A D) (hD : D=3*A+1)
+    (hd : 7*(4*A+6)+168*k+190=2^(24*k+27)) :
+    let m := 24*k+21
+    let P := 2^m
+    0<j ∧ P<2*((m+6)*j) := by
+  dsimp only
+  let m := 24*k+21
+  let P := 2^m
+  have hpow : 2^(24*k+27)=64*P := by
+    change 2^(m+6)=64*2^m
+    rw [Nat.pow_add,show (2:Nat)^6=64 by decide,Nat.mul_comm]
+  rw [hpow] at hd
+  have ha : 7*A+42*k+58=16*P := by omega
+  have hcap : 7*(A+D+5)<64*P := by omega
+  have hsmall : 504*k+444<P := scale_large k
+  have hw := (highBalance h0).2
+  have hmon := packet_rank hs
+  have hupper := packet_upper hs hcap
+  have hj : 0<j := by
+    by_cases hp : j=0
+    · subst j
+      cases hs
+      have hlo : 5*P<d+3 := by omega
+      have hhi : d+3<8*P := by omega
+      by_cases hh : h≤m
+      · have hp := Nat.pow_le_pow_right (by decide : 0<2) hh
+        rcases hc with hc | hc <;> rw [hc] at hw <;> omega
+      · have hp := Nat.pow_le_pow_right (by decide : 0<2) (show m+1≤h by omega)
+        rw [Nat.pow_succ] at hp
+        rcases hc with hc | hc <;> rw [hc] at hw <;> omega
+    · omega
+  have hbound := (arbitrary_far_feeder hc hj h0 hs
+    (show CounterMove A D (4*A+6) 1 from by
+      have h := CounterMove.far A D (by omega) (by omega)
+      have he : D-3*A=1 := by omega
+      rwa [he] at h) (by omega) (by rw [hpow]; exact hd)).1
+  have ⟨hf,hfirst⟩ := packets_first hs hj
+  have hJ : P<2*((m+6)*j) := by
+    by_cases hh : h≤m
+    · have hp := Nat.pow_le_pow_right (by decide : 0<2) hh
+      have hW : d+3≤5*P := by
+        rcases hc with hc | hc <;> rw [hc] at hw <;> omega
+      have hr0 : 3*(a+d+5)≤4*(d+3) := by omega
+      have hfin : 7*(A+D+5)+168*k+190=64*P := by omega
+      omega
+    · have hh' : h=m+1 := by omega
+      have hc' : c=1 := by rcases hc with hc | hc <;> have := hbound.2 <;> omega
+      rw [hh',hc',Nat.pow_succ] at hw
+      have hW : d+3=8*P := by omega
+      have hsmallU : 15*(a+2)≤d+11 := by
+        rcases hfirst with hH | hF | he
+        · exfalso
+          have hcontra : 7*(a+d+5)≥64*P+7 := by omega
+          omega
+        · omega
+        · omega
+      have hr0 : 15*(a+d+5)≤128*P+8 := by omega
+      have hfin : 7*(A+D+5)+168*k+190=64*P := by omega
+      omega
+  exact ⟨hj,hJ⟩
+
+/-- Applies the Far-to-one obstruction to every literal interior source path. -/
+theorem source_farOne_requires_many {k r c A D : Nat}
+    (hc : c=1∨c=2) (hs : SourceInterior r c A D) (hD : D=3*A+1)
+    (hd : 7*(4*A+6)+168*k+190=2^(24*k+27)) :
+    ∃ j, InteriorRun j r c A D ∧ 0<j ∧ 2^(24*k+21)<2*((24*k+27)*j) := by
+  obtain ⟨j,hi⟩ := source_interior_count hs
+  obtain ⟨h,a,d,hh,hp⟩ := decompose hi
+  have hz := farOne_requires_many hc hh hp hD hd
+  exact ⟨j,hi,hz⟩
+
+#print axioms packets_first
+#print axioms farOne_requires_many
+#print axioms source_farOne_requires_many
+
 #print axioms source_interior_count
 #print axioms decompose
 #print axioms source_feeder_dichotomy
