@@ -517,7 +517,7 @@ jobs:
             esac
             test -f im-results/agent5-weighted-tnf-queue/generate_q151_finite.py
           elif [[ "$PREPARATION_PROFILE" == "d-four-root-total-replay" ]]; then
-            [[ "$PROOF_ROOT" == "im-results/agent36-cryptid-trace/DTotalReplayRoots.lean" || "$PROOF_ROOT" == "im-results/agent36-cryptid-trace/D3I5A108Probe.lean" ]]
+            [[ "$PROOF_ROOT" == "im-results/agent36-cryptid-trace/DTotalReplayRoots.lean" || "$PROOF_ROOT" == "im-results/agent36-cryptid-trace/D3I5A108Probe.lean" || "$PROOF_ROOT" == "im-results/agent36-cryptid-trace/D3A108Transfer.lean" ]]
             test -f "$PROOF_ROOT"
             test -f im-results/agent36-cryptid-trace/prepare-d-counted-roots.sh
             test -f im-results/agent32-d-route-dag/route-proof.tar.xz.b64
