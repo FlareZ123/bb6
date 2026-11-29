@@ -183,6 +183,10 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
             for stage, imports in headers.items():
                 if imports != stage_map[stage]['imports']:
                     raise ValueError('resumed object import mismatch at ' + stage)
+                # Preserve the exact descriptors required to export resumed stages.
+                write_lines(work / (stage + '.imports.txt'), imports)
+                write_lines(work / (stage + '.objects.txt'),
+                            [files[m] for m in stage_map[stage]['source_modules']])
 
     def checkpoint():
         report['chunks'] = [records[s['stage']] for s in stages if s['stage'] in records]
