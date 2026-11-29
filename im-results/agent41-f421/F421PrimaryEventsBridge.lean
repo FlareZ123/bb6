@@ -127,6 +127,18 @@ theorem tNext_eventStep
       rw [hnext, hstep]
       rw [hcross]
 
+/-- One source primary cycle preserves the primary invariant.  The
+    harmless dummy tail lets us reuse the exact source-cycle theorem. -/
+theorem tNext_primary
+    (k a b : Nat) (cs : List PC)
+    (hg : primary (k + 1) a b cs) :
+    let (a', b', ds) := tNext a b cs
+    primary k a' b' ds := by
+  have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨1, 0, true⟩ [] hg
+    (by omega) (by omega) (by simp [tailValid, clear]) (by simp [tailValid, clear])
+    rfl (by omega)
+  exact hcycle.1
+
 /-- The source primary invariant guarantees that the second drain is nonempty. -/
 theorem tNext_drain_nonempty
     (k a b : Nat) (cs : List PC)
@@ -135,7 +147,7 @@ theorem tNext_drain_nonempty
   have hcycle := primaryCycleExact k a b 3 2 cs [] [] ⟨1, 0, true⟩ [] hg
     (by omega) (by omega) (by simp [tailValid, clear]) (by simp [tailValid, clear])
     rfl (by omega)
-  have hprim := hcycle.1
+  have hprim := tNext_primary k a b cs hg
   intro hnil
   have hbad : primary k 0 0 [] := by
     simpa [tNext, hnil] using hprim
