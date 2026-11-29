@@ -399,7 +399,7 @@ jobs:
           github-token: ${{ github.token }}
           script: |
             for (const raw of [process.env.RAW46_FOUR_CHILD_RUN_ID, process.env.RAW46_1LA_RUN_ID]) {
-              if (!/^\\d+$/.test(raw || "")) {
+              if (!/^\d+$/.test(raw || "")) {
                 core.setFailed(`invalid Raw46 predecessor run ID: ${raw}`);
                 return;
               }
