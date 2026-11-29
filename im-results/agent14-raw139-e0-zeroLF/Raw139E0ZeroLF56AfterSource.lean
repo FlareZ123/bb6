@@ -8,6 +8,8 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent14Raw139E0ZeroLF56AfterSource
 
+set_option autoImplicit false
+
 open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent14Raw139Core
@@ -16,6 +18,9 @@ open BB6.Agent14Raw139NormalizedE0TenAcceptedFinite
 open BB6.Agent14Raw139NormalizedE0TenAcceptedConditional
 open BB6.Agent14Raw139NormalizedCertified20Finite
 open BB6.Agent14Raw139NormalizedCertified20Native
+open BB6.Agent14Raw139NormalizedE0OneRFFinite
+open BB6.Agent14Raw139NormalizedE0ElevenCertifiedFinite
+open BB6.Agent14Raw139NormalizedCertified19Finite
 
 /-- The source-certified six-hole ZeroLF parent coincides with exactly the
     same physical normalized E0 row, not with an informal code abbreviation. -/
@@ -88,10 +93,10 @@ theorem raw139_p0_from_47_native_source (B : Nat)
       (leaf (4, ⟨true, false, 2⟩)))
     (hF1ZeroLD : Cover (WeightedBound 124)
       (leaf (5, ⟨false, false, 3⟩)))
-    (hOneLF : Cover (WeightedBound 90794) e0OneLF)
-    (hC1ZeroLA : Cover (WeightedBound 266) c1ZeroLA)
-    (hC1ZeroLC : Cover (WeightedBound 321) c1ZeroLC)
-    (hOneLA : Cover (WeightedBound 881057) e0OneLA)
+    (hOneLF : Cover (WeightedBound 90794) BB6.Agent14Raw139NormalizedPostTwelve52.e0OneLF)
+    (hC1ZeroLA : Cover (WeightedBound 266) BB6.Agent14Raw139NormalizedPostTwelve51.c1ZeroLA)
+    (hC1ZeroLC : Cover (WeightedBound 321) BB6.Agent14Raw139NormalizedPostTwelve50.c1ZeroLC)
+    (hOneLA : Cover (WeightedBound 881057) BB6.Agent14Raw139NormalizedPostTwelve49.e0OneLA)
     (hE0ZeroLC : Cover (WeightedBound 80377) BB6.Agent14Raw139NormalizedPostTwelve48.e0ZeroLC)
     (hC1ZeroRA : Cover (WeightedBound 14876970) c1ZeroRA)
     (ha : ∀ r ∈ acceptedRows,
