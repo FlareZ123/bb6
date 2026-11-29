@@ -1,6 +1,6 @@
 # Corrected branch-29 parametric signed-tree certificates
 
-**Status:** two exact all-parameter symbolic certificates are established by the JavaScript checker. The Lean checker has been updated but its CI compilation and the soundness connection to Signed429.Closed are still pending.
+**Status:** corrected Node CI run 46275786116 passed the assertions for both exact all-parameter families and the 30 unresolved diagnostics. The corrected Lean checker compilation and the soundness connection to Signed429.Closed are still pending.
 
 ## Correction to the earlier report
 
@@ -55,7 +55,7 @@ For the other 29 residues in the 31/2048 roster, the corrected fixed-fuel splitt
 
 - JavaScript checker: **im-results/agent33-429-24/branch29_parametric_signed_tree.js**
 - Lean computation: **im-results/agent33-429-24/Branch29ParametricSignedTree.lean**, with theorems residue1023_closed and residue2047_odd_closed.
-- CI workflow: **.github/workflows/agent33-parametric-signed-tree.yml**. The corrected run is pending; do not cite the earlier wrong-parameter run.
+- CI workflow: **.github/workflows/agent33-parametric-signed-tree.yml**. Corrected run 46275786116 passed. Earlier runs 46274670449, 46273783060, and 46273627179 used the wrong parameter scaling and must not be cited.
 - The Lean family checker still needs a soundness theorem to BlockClosed / Signed429.signedCert / Signed429.Closed. The block-to-raw mapping is exact: F is one raw F edge; EF and SF are raw E/S followed by the forced F. The missing raw E/S branches in the opposite mod-8 cases must be shown to be Bad. After that, add the initial forced F and apply the existing branch-29 finite-precision source lift.
 
 ## Next actions
