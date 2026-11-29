@@ -50,12 +50,17 @@ def join(work, specifications, sources, theorem, label, parent=None):
             assert sha(target) == sha(src), target
             continue
         shutil.copy2(src, target)
+        if src.name == "Raw54RootEightCut.lean":
+            continue
         subprocess.run(["lean", "-o", target.with_suffix(".olean").name, target.name],
                        cwd=merged, env={**os.environ, "LEAN_PATH": str(merged)}, check=True)
     for src in merged.rglob("*.lean"):
         lc.OVERRIDES[".".join(src.relative_to(merged).with_suffix("").parts)] = str(src)
     path = merged / "manifest.json"
-    lc.compile_closure(roots=[merged / sources[-1].name], workdir=merged, jobs=1, lean="lean",
+    roots = [merged / sources[-1].name]
+    if (merged / "Raw54RootEightCut.lean").exists():
+        roots.append(merged / "Raw54RootEightCut.lean")
+    lc.compile_closure(roots=roots, workdir=merged, jobs=1, lean="lean",
                        extra_source_roots=[merged], manifest_path=path, manifest_only=True,
                        artifact_dir=merged, label=label,
                        provenance_inputs=[Path(__file__), receipt_path],
@@ -93,7 +98,8 @@ def main():
         specifications.append(
             (int(runs["residual"]), "raw54-onelc-closed-residual", None,
              "Raw54LCResidualClosed", None, "BB6.Agent8Raw54.LCResidualClosed.covered"))
-        sources = [D / "Raw54SortedSubset.lean", generated / "Raw54LCChoiceRoot.lean"]
+        sources = [D / "Raw54SortedSubset.lean", generated / "Raw54LCChoiceRoot.lean",
+                   D / "Raw54RootEightCut.lean"]
         sources += [generated / f"Raw54LCChoiceRootJoin{i:02d}.lean" for i in HEAVY]
         sources += [generated / "Raw54LCChoiceRootClosed.lean"]
         join(work, specifications, sources, "BB6.Agent8Raw54.LCChoiceRootClosed.cover",
