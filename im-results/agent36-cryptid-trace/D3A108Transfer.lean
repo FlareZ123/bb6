@@ -1,5 +1,5 @@
 import DTotalReplayRoots
-import RouteMembershipFull
+import RouteMembership
 
 namespace BB6.Agent36D3A108Transfer
 
