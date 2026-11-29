@@ -36,7 +36,7 @@ SPECS = [
 
 def git_blob_sha1(path: Path) -> str:
     data = path.read_bytes()
-    return hashlib.sha1(f"blob {len(data)}\\0".encode() + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
 def find_closure(root: Path, family: str) -> Path:
@@ -242,7 +242,7 @@ def main() -> int:
         "remaining_child_obligations": 152,
     }
     (workdir / "provenance.json").write_text(
-        json.dumps(provenance, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
     )
 
     command = [
@@ -292,7 +292,7 @@ def main() -> int:
         "axiom_audits": "passed",
     }
     (workdir / "proof-report.json").write_text(
-        json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     print(
         "[raw10-box33-partial] SOURCE ACCEPTED: nine child Covers composed; "
