@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry, compressed_suffix_source, compressed_suffix, deep_siblings, compressed_entry_only, deep_join]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1255,5 +1255,59 @@ jobs:
             /tmp/a50-deep/compiled/
             im-results/agent50-f344-block-transducer/F344C1*.lean
             im-results/agent50-f344-block-transducer/F344B1Cases.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  deep_join:
+    if: inputs.target == 'deep_join'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore accepted blank-to-pump closure
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-to-pump
+          path: /tmp/a50-deep-join/inputs/entry
+          run-id: '46278363408'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore accepted conditional deep-parent closure
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-deep-parent
+          path: /tmp/a50-deep-join/inputs/deep
+          run-id: '46278284442'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compose exact closures and check unconditional ancestor
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-deep-join
+          python tools/merge_lean_closure_manifests.py "$root/inputs" --expected-manifests 2 \
+            --output-dir "$root/merged" --manifest "$root/merged-manifest.json"
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 \
+            --source-root "$root/inputs/entry" --source-root "$root/inputs/deep" \
+            --precompiled-manifest "$root/merged-manifest.json" --precompiled-dir "$root/merged" \
+            --manifest "$root/manifest.json" --label f344-unconditional-deep-parent \
+            --theorem BB6.Agent50F344DeepJoin.p7_bound \
+            --parent-table '1RB0RC_0LA---_1LD---_1LE---_1RF0LB_1RA0RF' --weighted-bound 7014 \
+            --artifact-name f344-unconditional-deep-parent \
+            im-results/agent50-f344-block-transducer/F344DeepJoin.lean 2>&1 | tee "$root/audit.log"
+          for t in f344_table_eq f344_never p7_bound p8_bound; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344DeepJoin.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-unconditional-deep-parent
+          path: |
+            /tmp/a50-deep-join/manifest.json
+            /tmp/a50-deep-join/audit.log
+            /tmp/a50-deep-join/compiled/
           retention-days: 60
           if-no-files-found: warn
