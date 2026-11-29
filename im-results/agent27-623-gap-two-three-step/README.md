@@ -95,7 +95,7 @@ target \`four-ray-full\`, against pinned Cryptids
 showing all-time blank-root avoidance of these four cones.**
 
 
-## Fifth-predecessor scale-corrected eight-ray reduction (candidate; CI pending)
+## Fifth-predecessor scale-corrected eight-ray reduction (source CI accepted)
 
 The new [GenericSourceRayTransport.lean](GenericSourceRayTransport.lean),
 [EightRaySource.lean](EightRaySource.lean), and
@@ -144,3 +144,63 @@ conditional generic lemmas do not silently assume it.
 
 
 Latest end-to-end diagnostics: run 46167852806 compiled the complete upstream chain, the positive-source coupled envelope, the generic inverse-ray transport, and EightRaySource, then reached FifthRayPhysicalSource.lean. It failed only on a redundant omega after a max/min simp (line 94) and a multiplication-commutativity goal left by the hpow3 normalization (line 153). Both were corrected in commit 2c30edb037db9aa5c4c0f148878fdf0207fd64e1. The next full-chain run, 46168664107, was dispatched on that commit and was queued at 17:06 UTC. Until that run succeeds, the scale-corrected physical theorem is still a candidate, not source-CI accepted.
+
+
+## Exact four-predecessor inverse tree (source CI accepted)
+
+[FourStepAncestorTree.lean](FourStepAncestorTree.lean) now defines the
+four-fold exact inverse composition `ancestor4` with an explicit
+`Bool` alphabet. Every genuine four-transition large-first-even chain
+satisfying the four level-specific decoder budgets is represented by one of
+the **16** branch words. The accompanying theorem proves that all four
+target rows are unblocked; a blocked row at any level eliminates every
+branch through that row.
+
+The dedicated original-source workflow
+[agent27-623-four-step-tree.yml](../../.github/workflows/agent27-623-four-step-tree.yml)
+passed as [CI run 46244284060](https://github.com/FlareZ123/bb6/actions/runs/46244284060),
+using the pinned Cryptids revision
+`c86f15861709b76042998c5211c7b2f83991621b` and Lean 4.35.0-rc4.
+Its axiom audit rejects both `sorryAx` and `native_decide` for
+`four_step_chain_has_branch` and `four_step_chain_rows_unblocked`.
+The initial failure was only an omitted `Bool` annotation (Lean inferred
+`Nat`); the corrected source passed. This exact tree is an intermediate
+predecessor representation, not a new blank-root avoidance theorem.
+
+## Synchronization-only correction: D653 is not a common-reset failure of the root
+
+The common-reset/event product is **not** the right invariant to cite.
+The newer [live-reset regression](../agent1-623-live-reset-regression/README.md)
+exhibits D652→D653: the 263-state common-reset DFA rejects that target
+window. The authentic R start is
+`previous_pair=(1,0), carry=(-3,1)`. The older
+[common-reset event-product script](../agent1-623-bcorr-event-product/analyze_bcorr_event_product.js)
+still skips a row when no common reset is found and throws if any such
+failure exists, so its README's 9,968-row / zero-failure statement is stale
+against the current regression unless a newer reproducer supersedes it.
+
+This is **not** a failure of full-rectangle carry synchronization. The
+separate 70-state [synchronization-only DFA](../agent1-623-sync-only/README.md)
+accepts D653 and the finite 9,968-window replay. The exact criterion is the
+four modular inequalities in
+[ExactSynchronizationCriterion.md](../agent1-623-sync-only/ExactSynchronizationCriterion.md);
+the terminal bridge needs full-rectangle synchronization, not a common
+output-reset event or a nonmonochromatic-output witness. Keep these three
+notions distinct. The finite 9,968-window result is still only finite
+evidence; it is not an all-time proof.
+
+## Current root-only proof target
+
+The accepted eight-ray physical theorem reduces a genuine halt to the
+scale-corrected eight-ray cone. The synchronization-only criterion turns
+the desired root avoidance into four explicit modular inequalities, or
+equivalently avoidance of 20 affine 3-adic danger lines. The exact global
+`(U,V)` cocycle and its finite moving-window boundary carries are recorded
+in Agent 1's
+[TwoCoordinate3AdicCocycle.md](../agent1-623-sync-only/TwoCoordinate3AdicCocycle.md),
+[GlobalSignedPQBridge.md](../agent1-623-sync-only/GlobalSignedPQBridge.md),
+and [WindowQuotientInterface.md](../agent1-623-sync-only/WindowQuotientInterface.md).
+Synthetic cone-to-cone counterfamilies refute universal cone-level
+propagation, so the remaining proof must retain authentic blank-root
+history. Do not promote finite window scans or arbitrary-cone synchronization
+to an all-time invariant.
