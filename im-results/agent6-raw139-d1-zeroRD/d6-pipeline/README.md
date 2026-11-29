@@ -2,13 +2,22 @@
 
 ## Complete second-level child Covers
 
-The D0=6 normalized cylinder has ten hard C1 actions. **C1=4, C1=6 and C1=9 are completely closed at weighted bound 3000**, using the original-source TNF first-hole, translated-cycle, graph-closure, exact last-hole and FAR certificate checkers. The complete generated Lean banks and tree joins compiled in Lean 4.36.0-rc2 against accepted core artifact 15260471999 (run 46137436779); all three builds completed with zero errors and the exported theorems depend only on propext, Classical.choice, Quot.sound. This is local kernel acceptance of the newly generated source, not a fresh CI dependency rebuild.
+The D0=6 normalized cylinder has ten hard C1 actions. **C1=0, 4, 6, 9 and 16 are completely closed at weighted bound 3000**, using the original-source TNF first-hole, translated-cycle, graph-closure, exact last-hole and FAR certificate checkers. The complete generated Lean banks and tree joins compiled in Lean 4.36.0-rc2 against accepted core artifact 15260471999 (run 46137436779); all three local builds completed with zero errors and the exported theorems depend only on propext, Classical.choice, Quot.sound. C4/C6/C9 are local kernel acceptance; C0/C16 have full source-gate CI acceptance as listed below.
 
 | C1 | Terminal TNF leaves | Initially open | Final theorem |
 |---:|---:|---:|---|
 | 4 | 98,939 | 149 | `D6C4.cover : Cover (WeightedBound 3000) (FAR.fromCodes [7,24,11,24,14,4,6,13,24,24,24,24])` |
 | 6 | 138,142 | 223 | `D6C6.cover : Cover (WeightedBound 3000) (FAR.fromCodes [7,24,11,24,14,6,6,13,24,24,24,24])` |
 | 9 | 115,054 | 199 | `D6C9.cover : Cover (WeightedBound 3000) (FAR.fromCodes [7,24,11,24,14,9,6,13,24,24,24,24])` |
+
+C0 and C16 separately passed pinned source-gate CI, for exact tables `[7,24,11,24,14,c,6,13,24,24,24,24]` at weighted bound 3000:
+
+| Child | Theorem | Run / artifact |
+|---|---|---|
+| C0 | `D6C0.cover` | [46214412844](https://github.com/FlareZ123/bb6/actions/runs/46214412844), 15291133199 |
+| C16 | `D6C16.cover` | [46214730608](https://github.com/FlareZ123/bb6/actions/runs/46214730608), 15292411623 |
+
+Both archives were downloaded and parent signatures, axiom audits and SHA-256 checked. Digests respectively `37217738af8ee2086c0d5eb493272d9dab579e59fa7e7d3aad3ee8cf8cd8bb65` and `4904f0342aed63301bd17840aad7daa891d3311ee720bd097a1c55be7b768508`. [D1SecondLevel83Factored.lean](../D1SecondLevel83Factored.lean) locally proves the exact residual length 83 and uniform composition for B≥3000, with independently checked D8/D9 parent and five D6 child Covers as explicit inputs. It compiled using artifacts 15093190882, 15260946325 and 15260471999, plus exact D1ZeroRD and D1SecondLevel88OfParents sources. Standard axioms only. No monolithic source-gate join or global roster decrement is claimed.
 
 The discovery counts partition the generated tree; the formal covers are established by exact source checks rather than the counts. [D1ResidualFilter.lean](../D1ResidualFilter.lean) defines an exact finite-table equality subtraction and proves its soundness; its `cover_of_frontier` removes these two obligations from the original 102-element list, with a kernel-computed length of 100. [D1SecondLevel87OfParents.lean](../D1SecondLevel87OfParents.lean) composes the same two checked covers with the previous factored 89-obligation interface. Its length is 87, conditional on the D0=8 parent and five D0=9 child covers listed in that theorem, which earlier work already checked separately. [D1SecondLevel86OfParents.lean](../D1SecondLevel86OfParents.lean) additionally consumes C6, with kernel-computed length 86 and the same hypotheses. All three interfaces compiled locally using artifacts 15260946325, 15093190882 and 15260471999, and the exact repository source D1SecondLevel89OfParents.lean (blob 6a1516fd186858327531adf2b3ae46339ddfc81f). No global roster decrement or new CI source acceptance claimed.
 
@@ -58,7 +67,7 @@ The two late first-query leaves with two unassigned slots in the D1=0RD, D0=1LB 
 
 The action-code 1 child of the second table, left open by stage 1, has a width-14 n-gram closure with 2,190 reachable abstract states; the actual kernel checks the full certificate. The two covers use the existing packed exact first-hole TNF checker, including each immediate halt branch, all 24 ordinary actions, exact child table identities and the weighted bound. Both exported theorems print exactly `[propext, Classical.choice, Quot.sound]`. The bound 20,000 is chosen for integration with the rest of D0=6 (largest discovered late last-hole arrival 11,886), not as a sharp bound for these two leaves.
 
-Together with the previously checked `D1SixGrowth.cover` for C1=17 leaf 99, this resolves every former late exceptional D0=6 leaf at the mathematical witness level. The remaining seven D0=6 child bank and tree compositions are still missing. C4/C6/C9 have been consumed locally. The 96-residual source-accepted D1=0RD interface remains unchanged until a new pinned-source gate.
+Together with the previously checked `D1SixGrowth.cover` for C1=17 leaf 99, this resolves every former late exceptional D0=6 leaf at the mathematical witness level. Five D0=6 child bank and tree compositions remain (C2,C15,C17,C18,C19). The 96-residual source-accepted D1=0RD interface remains unchanged until a new pinned-source gate.
 
 ## Reproduction
 
@@ -76,7 +85,7 @@ lean -j1 -o D6Late17.olean D6Late17.lean
 lean -j1 -o D6Late19.olean D6Late19.lean
 ```
 
-The untrusted manifests specify deterministic discovery witnesses and the Lean checker rechecks them. Generated source SHA-256s:
+The two C17 manifest state counts for IDs 21 and 22 were swapped (actual 89 and 87); the old shared workflow consequently exited 2 before Lean for both C17 and C19. Commit 9ab657136c7da4f09fcfed6f02611c2d8635b533 fixes these counts and makes late generation child-local. Both corrected late subtrees were regenerated and compiled locally with standard axioms. Corrected C17 manifest SHA-256: `203196ab2998caf85c728b767667c28a8ce4d8535e0cb9bb2f38df67f91404ec`. C17 and C19 JSONL digests: `939e96cf5ffe95efecc832fed7b31d63378fa548fb6e28bac85feade7dd2ca6e` and `5c892365e5c19afa508790d3c15a11330cc9e8921ce4e6240f6d2246ccfebd16`. The untrusted manifests specify deterministic discovery witnesses and the Lean checker rechecks them. Generated source SHA-256s:
 
 - D6Late17.lean: `61fb3b405c1e8f0e4b6ac7eadb6eec07a070970fec8c7c18bf9dd21d63fb2d44`
 - D6Late19.lean: `e917550a4a9597ae47821f77134d56187de5b00d084e9d687e752e4aa747a9c1`
@@ -84,7 +93,7 @@ The untrusted manifests specify deterministic discovery witnesses and the Lean c
 
 ## Remaining D6 banks: compact block-FAR substitutions (discovery)
 
-For C0, all four original n-gram certificates larger than 1,000 states have deterministic block-FAR alternatives. [merge_banks.py](merge_banks.py) groups the generated two-certificate banks by 24,000 source bytes and at most six banks per bundle; C0's 239 banks become 74 bundles (222 groups and parent, 297 modules). This changes only module boundaries and imports. Reproduce C0 with prepare_d6.py, replace_alt.py from the D9 pipeline and the alt_large.py helper, then patch_packed.py Direct and merge_banks.py ROOT/d6c0/src D6C0 24000 6 before compile_groups.py. C0's complete tree has 154,303 terminal leaves. The four substituted nonhalting certificates (H2, H5, H185 and H206) independently compiled at 23:17 UTC in a single A6C0Alt namespace, all standard axioms. Extract each H namespace from its original generated two-certificate bank (not the bundles) and combine with the emit_lean.py HEADER. The resulting D6C0AltProof.lean SHA256 is 5525c9cd724fc15efa948bdbb60bc1a9db072bbcd3223f9d475e517a60c95217. Full C0 kernel closure is not claimed here. C0 alt.out SHA256: 5c256fa89dfb06a5ce14b7cf892a34d88b398d0f81b7a84ae7dbf2a7ec8bf12c.
+For C0, all four original n-gram certificates larger than 1,000 states have deterministic block-FAR alternatives. [merge_banks.py](merge_banks.py) groups the generated two-certificate banks by 24,000 source bytes and at most six banks per bundle; C0's 239 banks become 74 bundles (222 groups and parent, 297 modules). This changes only module boundaries and imports. Reproduce C0 with prepare_d6.py, replace_alt.py from the D9 pipeline and the alt_large.py helper, then patch_packed.py Direct and merge_banks.py ROOT/d6c0/src D6C0 24000 6 before compile_groups.py. C0's complete tree has 154,303 terminal leaves. The four substituted nonhalting certificates (H2, H5, H185 and H206) independently compiled at 23:17 UTC in a single A6C0Alt namespace, all standard axioms. Extract each H namespace from its original generated two-certificate bank (not the bundles) and combine with the emit_lean.py HEADER. The resulting D6C0AltProof.lean SHA256 is 5525c9cd724fc15efa948bdbb60bc1a9db072bbcd3223f9d475e517a60c95217. Full C0 kernel closure subsequently passed source CI as recorded above. C0 alt.out SHA256: 5c256fa89dfb06a5ce14b7cf892a34d88b398d0f81b7a84ae7dbf2a7ec8bf12c.
 
 The same search on the six other unresolved C1 branches found block-FAR alternatives for 198/199 large n-gram witnesses:
 
