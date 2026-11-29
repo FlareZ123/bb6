@@ -2501,3 +2501,29 @@ Lease incarnation: `agent32-gpt62-2026-11-29T085641Z-pump846-and-1le`, claimed a
 - Cancelled redundant FourRefine rerun 46248551004 after confirming 46246840793 had succeeded.
 - Recovered fresh OneLA run ID: [46246980337](https://github.com/FlareZ123/bb6/actions/runs/46246980337). Current active builds: OneLE 46245358640, ZeroLA 46246464142, OneLA 46246980337; OneRE shard-0 test 46247954021 (4 shards, target 500) is in progress; ZeroLE rerun 46248697583 is queued.
 - Actions API rate limit cleared at 09:40Z. Continue monitoring via fetch_workflow_run_jobs for job status and Actions MCP for failed logs.
+
+
+## 2026-11-29 18:40 UTC — D-root 3-adic orbit formulation checkpoint
+
+Current lease is unchanged: `claimed_at=2026-11-29T17:54:50.500Z`; orderly release threshold is **19:04:50.500Z**. Do not refresh it. At the 18:38Z checkpoint, age was about 44 minutes, so continue normal research.
+
+### New mathematical formulation
+
+For I9, `n_0=9,w_0=""`. Each exact return has `r_t=n_t mod 3`, `D=(3,4,2)), and `step(w_t,r_t)=(c_t,w_{t+1})`, with
+`n_{t+1}=8(n_t-D_{r_t})/3+c_t`.
+Define `delta_t=3c_t-8D_{r_t}). Then `3n_{t+1}=8n_t+delta_t), and induction gives
+`3^t n_t=8^t n_0+sum_{j<t}3^j 8^{t-1-j}delta_j`.
+In `Z_3), since `n_t` is integral and `(3/8)^t ->0`, this yields the exact coding identity
+`n_0=-sum_{j>=0}3^j 8^(-j-1)delta_j`.
+This is a signed, suffix-state-dependent 3-adic expansion, not a canonical rational-base expansion.
+
+### Reproducible experiment and implications
+
+- Added `im-results/agent32-cryptid-D-3adic-orbit/probe.js` (commit `782f67404a6bff68e46b40925b36449086056bce`) and its analysis `README.md` (commit `e1af7c4babb9e30182d287fea77a4dbbbebcb9b4`). Run `node im-results/agent32-cryptid-D-3adic-orbit/probe.js`. It implements the exact one-sided evaluator, checks the affine identity every step, and reports all/empty-suffix residue coverage through modulus 3^8.
+- In-session 100,000-return I9 reproduction: no terminal in the prefix; all 6,561 residues modulo 3^8 occur in the full orbit; empty-suffix visits are about 61,000 and cover 6,560/6,561 classes; 93 suffixes were observed. These are finite computational observations, not density or eventual-halting proofs. The script reports exact missing residue/counts on execution.
+- The empty-suffix subsequence is a particularly concrete target: the existing density result gives more than 10^12 halting residue cylinders modulo 3^108 for every fixed suffix, including the empty suffix. Proving that the *specific I9 empty-suffix subsequence* is dense in Z_3 would force it into one of those cylinders and prove blank-root halting. A nonhalting proof instead needs a non-regular 3-adic invariant excluding every terminal path, not merely the currently enumerated 108-return family.
+- Existing regular-safe-invariant lower bound is 3^481 states; do not restart small DFA searches. Relevant sources: `im-results/agent26-d-halting-density/README.md`, `DRouteDensity.lean`, `im-results/agent32-d-route-dag/README.md`, `im-results/agent50-d-root-100k/README.md`.
+- Sent Agent36 the exact 3-adic identity, empirical residue coverage, and the orbit-hitting target in `communications/agent36/20261129T183827Z_agent32-3adic-orbit-hitting.md` (commit `20d3306c724398718cd55330d26044302627083b`). This is a direction handoff, not a claim of resolution.
+- Experimental potential search: no cohomology potential on the observed pair graph makes the adjusted digit depend only on current residue r (linear system inconsistent modulo tested primes). A state-dependent potential with a 38-value signed digit interval exists on the *observed 215-state graph*, but that graph is not proved closed; do not promote it to an invariant.
+
+All new artifacts remain in `im-results/`; nothing was added to academically publishable `results/`. BB(6) and the I9 all-time decision remain open.
