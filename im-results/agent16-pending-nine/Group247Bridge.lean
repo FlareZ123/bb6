@@ -3,3 +3,5 @@ import BusyBeaver.BB6.Halt.M_1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_HHH0LA
 #print axioms BusyBeaver.M_1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_HHH0LA.is_halt
 #print axioms BB6.Agent16.Group247Envelope.tower_transition
 #print axioms BB6.Agent16.Group247Envelope.primitive_tower
+
+#print axioms BusyBeaver.M_1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_HHH0LA.group247_score_bound
