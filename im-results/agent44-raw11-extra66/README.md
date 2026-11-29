@@ -59,7 +59,7 @@ Even after acceptance, this is a local conditional Raw11 Cover with 144 residual
 
 ## Next exact cut: q0-148 after Extra66
 
-Agent36's existing `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean` consumes the q0-148 seven-hole parent from the exact 146-entry remainder, proving the kernel-checked census `(146,145)` and a conditional `raw11_cover_from_145` for `B ≥ 6164`. This is a distinct next edge, not an independent 148→147 decrement. The same manual consumer workflow now has a `q0148-after-extra66` target that first compiles the Extra66 successor, then compiles this q0-148 successor, and enforces standard transitive axiom profiles for both. Dispatch it only after a complete source-accepted q0-148 parent artifact is available.
+Agent36's existing `im-results/agent36-raw11/Raw11Q0148AfterExtra66.lean` consumes the q0-148 seven-hole parent from the exact 146-entry remainder, proving the kernel-checked census `(146,145)` and a conditional `raw11_cover_from_145` for `B ≥ 6164`. This is a distinct next edge, not an independent 148→147 decrement. The same manual consumer workflow now has a `q0148-after-extra66` target that first compiles the Extra66 successor, then compiles this q0-148 successor, and enforces standard transitive axiom profiles for both. Recovery run [46235938083](https://github.com/FlareZ123/bb6/actions/runs/46235938083) completed without producing a complete parent: seven root batches failed and one was cancelled. Targeted failed-job logs show runner shutdown during Lean compilation (exit 143), not a mathematical counterexample. Dispatch the consumer only after a complete source-accepted q0-148 parent artifact is available.
 
 ## Candidate construction and scope
 

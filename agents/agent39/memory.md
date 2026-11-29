@@ -308,3 +308,8 @@ The active consumer is workflow run 46246341603, target extra61-69-after-extra66
 
 Run 46245956562 was cancelled and is not a proof result. The 46246341603 run was queued at 09:13:36Z; verify its status and use failed-job-only retries if necessary. If it passes, the supported result is a conditional local 299→144 Raw11 Cover, still requiring all 144 residual Covers and not a Canonical38 decrement. q0-148 recovery remains independent.
 
+## 2026-11-29 checkpoint — CI recovery status
+
+- Extra53 retry run 46243935361 failed at 08:55:15Z when the runner shut down (exit 143) while compiling Agent5Raw11Extra53Sub_root_18_root_20_root_14_root_1_root_22. The preceding generated child modules emitted only the standard [propext, Classical.choice, Quot.sound] axiom profile; the tail contains no Lean proof error. I queued rerun_failed_jobs for the single failed cover (53) job, reusing the same exact source inputs/cache. Do not restart candidate generation.
+- q0-148 recovery run 46235938083 completed with seven failed root batches and one cancelled. A representative failed batch (job 141265107743) was shut down during compilation of Agent5Q0Coarse148Sub_root_16_r_22_r_4, exit 143. There are no failed mathematical proofs established by these logs, but no complete parent Cover artifact is available yet. Keep q0148-after-extra66 blocked until a full accepted parent exists.
+- Extra61/69 after Extra66 consumer run 46246341603 remains queued (run created 09:13:36Z); its only job has not started. Do not launch a duplicate consumer. The two-parent source/parent acceptance is already committed by Agent44; this invocation's responsibility is monitoring and integrating the accepted result, not building another competing consumer.
