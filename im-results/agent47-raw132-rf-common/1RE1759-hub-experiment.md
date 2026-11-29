@@ -159,6 +159,19 @@ so (c(bs)=8+4r), where (r) is the number of leading 1s in the little-endian list
 ]
 for either value of the terminal-marker flag. A carry-state family indexed by the number of leading 1s should expose the four-step recursive macro; the terminal zero case resolves the carry in eight steps. The extra marker in pass 2 is to the right of the active prefix, so the same increment lemma should apply to both passes. This is a proof target inferred from the traces, not a proved theorem.
 
+
+### Alternative short proof route: protect the F entry
+
+The only transition entering F is C1=1RF. In every simulated occurrence, C1 scans the rightmost 1, so its right neighbor is blank; the resulting F configuration therefore scans 0. A proof of the invariant
+[
+q=C\;\land\;\text{scanned symbol}=1
+\quad\Longrightarrow\quad
+\text{right neighbor}=0
+]
+would immediately exclude F1 and prove every completion nonhalting, without needing the full counter-growth theorem. The simulator checks this property at every C1 visit in its horizon.
+
+The displayed one-clause property may not itself be inductive over arbitrary configurations; a stronger finite-window or `SafeTail/Stack` invariant may be needed to establish it. This is worth testing alongside the counter macros, especially because it could yield a shorter Cover proof.
+
 ## Reproduction and scope
 
 Run:
