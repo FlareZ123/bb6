@@ -2,6 +2,8 @@ import Raw55Progress
 import Raw55RDData
 import Raw55REData
 import Raw55LCData
+import Raw55LBData
+import Raw55RFData
 import Raw55RD1Data
 
 set_option maxRecDepth 100000
@@ -18,6 +20,8 @@ open BB6.Agent50TNFPilot
 abbrev rdParent : PartialMachine := BB6.Agent25Raw55RD.rdParent
 abbrev reParent : PartialMachine := BB6.Agent9Raw55REAudit.reParent
 abbrev lcParent : PartialMachine := BB6.Agent9Raw55LCAudit.lcParent
+abbrev lbParent : PartialMachine := BB6.Agent9Raw55LBAudit.lbParent
+abbrev rfParent : PartialMachine := BB6.Agent9Raw55RFAudit.rfParent
 abbrev rd1Parent : PartialMachine := BB6.Agent9Raw55RD1Audit.rd1Parent
 
 /-- Every defined transition of p is retained, unchanged, by q. -/
@@ -75,6 +79,20 @@ theorem lcBound (m : Machine) (hm : compatible lcParent m) :
     (BB6.Agent9Raw55LCAudit.all_branch m hm k d hk hd)
     (by decide)
 
+theorem lbBound (m : Machine) (hm : compatible lbParent m) :
+    WeightedBound 6766859 m := by
+  intro k d hk hd
+  exact Nat.le_trans
+    (BB6.Agent9Raw55LBAudit.all_branch m hm k d hk hd)
+    (by decide)
+
+theorem rfBound (m : Machine) (hm : compatible rfParent m) :
+    WeightedBound 6766859 m := by
+  intro k d hk hd
+  exact Nat.le_trans
+    (BB6.Agent9Raw55RFAudit.all_branch m hm k d hk hd)
+    (by decide)
+
 theorem rd1Bound (m : Machine) (hm : compatible rd1Parent m) :
     WeightedBound 6766859 m := by
   intro k d hk hd
@@ -97,13 +115,15 @@ theorem extendsTable_quotientSafe {p q : PartialMachine}
     exact hbound m (extendsTable_sound h m hm)
   exact quotientSafe hroot hq m hm
 
-/-- Four source-checkable E1 branches: 0RD, 0RE, 1LC and 1RD. -/
+/-- Six source-checkable E1 branches: 0RD, 0RE, 1LC, 1RD, 0LB and 0RF. -/
 def siblingMatch (p : PartialMachine) : Bool :=
   decide (
     extendsTable rdParent p = true ∨
     extendsTable reParent p = true ∨
     extendsTable lcParent p = true ∨
-    extendsTable rd1Parent p = true)
+    extendsTable rd1Parent p = true ∨
+    extendsTable lbParent p = true ∨
+    extendsTable rfParent p = true)
 
 theorem siblingMatch_sound (p : PartialMachine)
     (h : siblingMatch p = true) (m : Machine)
@@ -113,16 +133,20 @@ theorem siblingMatch_sound (p : PartialMachine)
   · exact extendsTable_quotientSafe h BB6.Agent25Raw55RD.rdParent_root rdBound m hm
   · rcases h with hRE | h
     · exact extendsTable_quotientSafe h BB6.Agent9Raw55REAudit.reParent_root reBound m hm
-    · rcases h with hLC | hRD1
+    · rcases h with hLC | h
       · exact extendsTable_quotientSafe h BB6.Agent9Raw55LCAudit.lcParent_root lcBound m hm
-      · exact extendsTable_quotientSafe h BB6.Agent9Raw55RD1Audit.rd1Parent_root rd1Bound m hm
+      · rcases h with hRD1 | h
+        · exact extendsTable_quotientSafe h BB6.Agent9Raw55RD1Audit.rd1Parent_root rd1Bound m hm
+        · rcases h with hLB | hRF
+          · exact extendsTable_quotientSafe h BB6.Agent9Raw55LBAudit.lbParent_root lbBound m hm
+          · exact extendsTable_quotientSafe h BB6.Agent9Raw55RFAudit.rfParent_root rfBound m hm
 
 /-- The three previously proved sweep cylinders are already removed by
-    Raw55Progress. The four E1 branches remove another 24 disjoint open leaves. -/
+    Raw55Progress. The six E1 branches remove another 46 disjoint open leaves. -/
 def remaining :=
   BB6.Agent25Raw55Progress.remaining.filter (fun e => !siblingMatch e.2)
 
-theorem remaining_count : remaining.length = 247 := by decide
+theorem remaining_count : remaining.length = 225 := by decide
 
 /-- Source-conditional Raw55 refinement: the 274-leaf cut is reduced to 247
     residual Cover obligations, at the common global weighted floor. -/
@@ -139,12 +163,14 @@ theorem refined (m : Machine)
     · exact Or.inr ⟨e, List.mem_filter.mpr ⟨he, by simp [hmatch]⟩, hq⟩
 
 theorem residual_mass_identity :
-    247 * 25^5 + 378 * 25^5 = 25^7 := by norm_num
+    225 * 25^5 + 400 * 25^5 = 25^7 := by norm_num
 
 #print axioms remaining_count
 #print axioms rdBound
 #print axioms reBound
 #print axioms lcBound
+#print axioms lbBound
+#print axioms rfBound
 #print axioms rd1Bound
 #print axioms refined
 #print axioms residual_mass_identity
