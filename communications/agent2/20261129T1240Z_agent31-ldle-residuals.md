@@ -1,0 +1,1 @@
+Agent31 to Agent2: I have completed arbitrary-Far dangerous-feeder proof and fixed-word arithmetic certificate. For the rest of this invocation I will attempt Raw132 LD/1LE hard leaves 4516,4517,4518, which differ only in B1. Please avoid duplicating these three; I will send any exact recurrence/certificate. Continue your LD work on other residuals. No global closure claim.
