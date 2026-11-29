@@ -8,7 +8,7 @@ on:
         required: true
         default: q0148
         type: choice
-        options: [q0148, extra29, extra66, q0148-after-extra66, extra55-61-68-69-77-79-after-extra66, q0148-q0151-after-six-parent, extra24-40-41-52-after140]
+        options: [q0148, extra29, extra66, q0148-after-extra66, extra55-61-68-69-77-79-after-extra66, q0148-q0151-after-six-parent, extra24-40-41-52-after140, extra24-40-41-52-q0148-q0151-after140]
       raw11_148_run:
         description: Successful exact Raw11 150-to-148 integration run ID
         required: true
@@ -90,13 +90,13 @@ jobs:
               test -n "$EXTRA29_CONSUMER_RUN"
               test -n "$EXTRA66_RUN"
               ;;
-            extra55-61-68-69-77-79-after-extra66|q0148-q0151-after-six-parent|extra24-40-41-52-after140)
+            extra55-61-68-69-77-79-after-extra66|q0148-q0151-after-six-parent|extra24-40-41-52-after140|extra24-40-41-52-q0148-q0151-after140)
               test -n "$EXTRA29_RUN"
               test -n "$EXTRA29_CONSUMER_RUN"
               test -n "$EXTRA66_RUN"
               test -n "$EXTRA61_69_RUN"
               test -n "$EXTRA55_68_77_79_RUN"
-              if [ "$TARGET" = extra24-40-41-52-after140 ]; then test -n "$EXTRA24_40_41_52_RUN"; fi
+              if [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then test -n "$EXTRA24_40_41_52_RUN"; fi
               ;;
             *) echo "unsupported target: $TARGET" >&2; exit 2 ;;
           esac
@@ -129,7 +129,7 @@ jobs:
           path: /tmp/q0148
 
       - name: Download accepted Extra29 complete parent
-        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra29' || inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -139,7 +139,7 @@ jobs:
           path: /tmp/extra29
 
       - name: Download accepted Extra29 148-to-147 consumer
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -149,7 +149,7 @@ jobs:
           path: /tmp/extra29-consumer
 
       - name: Download accepted Extra66 complete parent
-        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra66' || inputs.target == 'q0148-after-extra66' || inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -159,7 +159,7 @@ jobs:
           path: /tmp/extra66
 
       - name: Download accepted Extra61 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -169,7 +169,7 @@ jobs:
           path: /tmp/extra61
 
       - name: Download accepted Extra69 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -179,7 +179,7 @@ jobs:
           path: /tmp/extra69
 
       - name: Download accepted Extra55 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -189,7 +189,7 @@ jobs:
           path: /tmp/extra55
 
       - name: Download accepted Extra68 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -199,7 +199,7 @@ jobs:
           path: /tmp/extra68
 
       - name: Download accepted Extra77 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -209,7 +209,7 @@ jobs:
           path: /tmp/extra77
 
       - name: Download accepted Extra79 complete parent
-        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra55-61-68-69-77-79-after-extra66' || inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -219,7 +219,7 @@ jobs:
           path: /tmp/extra79
 
       - name: Download accepted Extra24 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -229,7 +229,7 @@ jobs:
           path: /tmp/extra24
 
       - name: Download accepted Extra40 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -239,7 +239,7 @@ jobs:
           path: /tmp/extra40
 
       - name: Download accepted Extra41 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -249,7 +249,7 @@ jobs:
           path: /tmp/extra41
 
       - name: Download accepted Extra52 complete parent
-        if: inputs.target == 'extra24-40-41-52-after140'
+        if: inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -359,7 +359,7 @@ jobs:
             test -n "$(find /tmp/extra29-consumer -name Raw11Extra29After148.olean -print -quit)"
             test -n "$(find /tmp/extra66 -name Agent5Raw11Extra66.olean -print -quit)"
           fi
-          if [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ] || [ "$TARGET" = extra24-40-41-52-after140 ]; then
+          if [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ] || [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then
             test -n "$(find /tmp/extra61 -name Agent5Raw11Extra61.olean -print -quit)"
             test -n "$(find /tmp/extra69 -name Agent5Raw11Extra69.olean -print -quit)"
             test -n "$(find /tmp/extra55 -name Agent5Raw11Extra55.olean -print -quit)"
@@ -367,7 +367,7 @@ jobs:
             test -n "$(find /tmp/extra77 -name Agent5Raw11Extra77.olean -print -quit)"
             test -n "$(find /tmp/extra79 -name Agent5Raw11Extra79.olean -print -quit)"
           fi
-          if [ "$TARGET" = extra24-40-41-52-after140 ]; then
+          if [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then
             test -n "$(find /tmp/extra24 -name Agent5Raw11Extra24.olean -print -quit)"
             test -n "$(find /tmp/extra40 -name Agent5Raw11Extra40.olean -print -quit)"
             test -n "$(find /tmp/extra41 -name Agent5Raw11Extra41.olean -print -quit)"
@@ -400,7 +400,7 @@ jobs:
             src=im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
             out=/tmp/build/Raw11Extra66AfterExtra29.olean
             theorem_prefix=BB6.Agent44Raw11Extra66AfterExtra29
-          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ] || [ "$TARGET" = extra24-40-41-52-after140 ]; then
+          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ] || [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then
             extra_src=im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
             lean -j1 -o /tmp/build/Raw11Extra66AfterExtra29.olean "$extra_src" | tee /tmp/build/extra66-consumer.log
             if grep -Eq 'sorryAx|native_decide' /tmp/build/extra66-consumer.log; then exit 1; fi
@@ -433,7 +433,7 @@ jobs:
             for theorem in parent_cover raw11_cover_from_146; do
               grep -F "'$theorem_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/consumer.log
             done
-          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ] || [ "$TARGET" = extra24-40-41-52-after140 ]; then
+          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ] || [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then
             python3 - "$theorem_prefix" /tmp/build/consumer.log <<'PY'
           import re, sys
           from pathlib import Path
@@ -465,7 +465,7 @@ jobs:
               grep -F "'$theorem_prefix.$theorem' depends on axioms:" /tmp/build/consumer.log
             done
           fi
-          if [ "$TARGET" = extra24-40-41-52-after140 ]; then
+          if [ "$TARGET" = extra24-40-41-52-after140 ] || [ "$TARGET" = extra24-40-41-52-q0148-q0151-after140 ]; then
             prior_src="$src"
             src=im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52After140.lean
             out=/tmp/build/Raw11Extra24_40_41_52After140.olean
@@ -504,7 +504,7 @@ jobs:
           lean --version > /tmp/build/toolchain.txt
 
       - name: Kernel-check Agent5 joint q0-148/q0-151 conditional 140-to-138 seam
-        if: inputs.target == 'q0148-q0151-after-six-parent'
+        if: inputs.target == 'q0148-q0151-after-six-parent' || inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
         run: |
           set -euo pipefail
           export LEAN_PATH=/tmp/build
@@ -554,6 +554,49 @@ jobs:
           sha256sum im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean "$src" > /tmp/build/joint-source-sha256.txt
           lean --version > /tmp/build/joint-toolchain.txt
 
+      - name: Kernel-check joint Raw11 138-to-134 successor after four accepted parents
+        if: inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=/tmp/build
+          for root in /tmp/deps /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52; do
+            while IFS= read -r olean; do
+              dir="$(dirname "$olean")"
+              LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$dir"
+            done < <(find "$root" -type f -name '*.olean' | sort)
+          done
+          export LEAN_PATH
+          src=im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52Q0148Q0151After140.lean
+          out=/tmp/build/Raw11Extra24_40_41_52Q0148Q0151After140.olean
+          log=/tmp/build/extra24-40-41-52-q0148-q0151-after140.log
+          lean -j1 -o "$out" "$src" | tee "$log"
+          if grep -Eq 'sorryAx|native_decide' "$log"; then exit 1; fi
+          python3 - "$log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          prefix = "BB6.Agent44Raw11Extra24_40_41_52Q0148Q0151After140"
+          reports = {}
+          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(sys.argv[1]).read_text(), re.M):
+              if name in reports:
+                  raise SystemExit(f"duplicate axiom report: {name}")
+              reports[name] = {x.strip() for x in raw.split(",") if x.strip()}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = ["remaining_census", "closed_codes_nodup", "raw11_cover_from_134"]
+          for p in (24, 40, 41, 52):
+              expected.append(f"member{p}_in_138")
+          for short in expected:
+              name = f"{prefix}.{short}"
+              if name not in reports:
+                  raise SystemExit(f"missing axiom report: {name}")
+              if not reports[name] <= allowed:
+                  raise SystemExit(f"unapproved axioms for {name}: {reports[name] - allowed}")
+              print(f"{name}: {sorted(reports[name])}")
+          if reports[f"{prefix}.raw11_cover_from_134"] != allowed:
+              raise SystemExit(f"unexpected conditional Cover axiom profile: {reports[f'{prefix}.raw11_cover_from_134']}")
+          PY
+          sha256sum "$src" > /tmp/build/joint-source-sha256.txt
+          lean --version > /tmp/build/joint-toolchain.txt
+
       - name: Kernel-check exact 146-to-145 successor after Extra66
         if: inputs.target == 'q0148-after-extra66'
         run: |
@@ -595,7 +638,7 @@ jobs:
           lean --version > /tmp/build/toolchain.txt
 
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra55-61-68-69-77-79-after-extra66' && inputs.target != 'q0148-q0151-after-six-parent' && inputs.target != 'extra24-40-41-52-after140'
+        if: always() && inputs.target != 'extra66' && inputs.target != 'q0148-after-extra66' && inputs.target != 'extra55-61-68-69-77-79-after-extra66' && inputs.target != 'q0148-q0151-after-six-parent' && inputs.target != 'extra24-40-41-52-after140' && inputs.target != 'extra24-40-41-52-q0148-q0151-after140'
         with:
           name: agent44-raw11-exact-299-to-147-${{ inputs.target }}
           path: |
@@ -627,6 +670,19 @@ jobs:
             im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean
             im-results/agent44-raw11-extra66/Raw11Extra66AfterExtra29.lean
             im-results/agent44-raw11-extra29/Raw11Extra29After148.lean
+          if-no-files-found: warn
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: success() && inputs.target == 'extra24-40-41-52-q0148-q0151-after140'
+        with:
+          name: agent44-raw11-exact-299-to-134-extra24-40-41-52-q0148-q0151-after140
+          path: |
+            /tmp/build
+            im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52Q0148Q0151After140.lean
+            im-results/agent44-raw11-extra24-40-41-52/Raw11Extra24_40_41_52After140.lean
+            im-results/agent5-weighted-tnf-queue/Raw11Q0148Q0151ConditionalAfterSix.lean
+            im-results/agent44-raw11-extra61-69/Raw11Extra61And69AfterExtra66.lean
           if-no-files-found: warn
           retention-days: 30
 
