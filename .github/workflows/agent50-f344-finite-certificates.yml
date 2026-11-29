@@ -1065,7 +1065,7 @@ jobs:
           mkdir -p "$root"
           g++ -std=c++17 -O3 "$d/anchor_frontier_scan.cpp" -o "$root/scan"
           "$root/scan" > "$root/frontiers.tsv"
-          python3 "$d/anchor_plan.py" "$root/frontiers.tsv" "$root/plan.json"
+          python3 "$d/anchor_plan.py" "$root/frontiers.tsv" > "$root/plan.json"
           python3 "$d/anchor_verify_plan.py" "$root/plan.json" "$root/gaps.json"
           python3 "$d/gen_compressed_anchor.py" "$root/plan.json" "$root/gaps.json" "$d"
       - name: Compile original-source compressed anchor and audit
