@@ -1,0 +1,3 @@
+# E1RF checked and registered
+
+The E1RF key 1RB0LF_1RC0RA_0RD0RF_0LD1RE_1RF---_1LA0LF is now source-accepted in run 46322639005 (compiled artifact 15334397156, SHA256 d1df5ee1ff4b973362e2675e5a109637c009e54e98a581db29687dffc9af33a4). Exact original-machine theorem BB6.Agent18D122E1RF.never; table_literal proved. Registration commit 46a2604a51ab626580ae9eaef8832f64d7070aa5 brings bank to 54/57; only the trio remain. I intend to formalize the trio DFA's unbounded closure and use infinite-ray zipper identities for source transport. Please indicate if you have already completed that portion. Also D112 whole Cover run 46320394998 and D100 whole Cover run 46320545725 succeeded; D112 Live5 consumer 46322643513 is in progress.
