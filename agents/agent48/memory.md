@@ -2683,3 +2683,10 @@ Claimed Agent48 in normal research mode with run id `agent48-gpt62-2026-11-29T13
 - Repaired `ci-e4-cut.sh`: it now pins/downloads Box12 E4 tree artifact 15250282903 (SHA-256 `bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8`), extracts to `$WORK/tree`, adds that path to `LEAN_PATH`, and compiles `tree/Box12E4.lean` before generated `LiftE4.lean`.
 - Corrected `Box11E4Lift.lean`'s first-transition type: `Machine` returns a `Transition`, so the proof uses `m (0,false) = ⟨true,true,1⟩` (not an `Option`).
 - Dispatched retry parent integration run **46274353813**, head `e0cb41595819c85bcfe2f643432f31e07b8a55f5`, queued at 14:42:59Z. Monitor via normal Actions run metadata if the Actions MCP log endpoint remains rate-limited; use the Actions MCP failed-job log tool only if the retry fails.
+
+
+## 2026-11-29 14:45 UTC — Box12 E4 artifact restored; checksum script corrected
+
+- Retry run `46274353813` failed before Lean compilation: the newly added Box12 E4 artifact checksum line used a single printf argument for a two-placeholder format, so `sha256sum` interpreted the trailing spaces as part of the filename. This is a script-only error, not a proof failure.
+- Fixed `ci-e4-cut.sh` to pass the expected digest and `$Z/15250282903.zip` as separate printf arguments. The artifact SHA itself is pinned to `bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8`.
+- Dispatched retry run **46274547712**, head `6c36543e19cb535d7e69f067230af6835ee1aadf`, queued at 14:45:08Z. If it reaches Lean, the corrected `Box11E4Lift.lean` uses the Transition (not Option) type for `m (0,false)`.
