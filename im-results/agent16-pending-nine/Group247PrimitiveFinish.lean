@@ -1,4 +1,9 @@
 /- Composition from one sweep to a complete primitive halting run. -/
+private theorem clockRevAuxLen {α : Type} (u v : List α) : (List.reverseAux u v).length = u.length+v.length := by
+  induction u generalizing v with
+  | nil => simp [List.reverseAux]
+  | cons a u ih => simp [List.reverseAux]; omega
+
 private def ClockGood (u : List L2) (o : Out) : Prop :=
   match o with
   | .next u' => CReach tm (32*(u.length+4)) (recCfg u) (recCfg u') ∧ u'.length ≤ u.length+2
@@ -26,7 +31,7 @@ private theorem clockSweep (u : List L2) : ClockGood u (sweep u) := by
             (clock_rule_A_end (encL (List.reverseAux (v.map sig) w'))))))
           simp only [List.length_cons]
           omega
-        · simp only [List.length_reverseAux, List.length_map, List.length_cons]
+        · simp only [clockRevAuxLen, List.length_map, List.length_cons]
           omega
       | dhalt =>
         simp only [hm,CDGood] at hd
