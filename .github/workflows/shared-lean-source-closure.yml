@@ -299,7 +299,7 @@ jobs:
             test "$PROOF_ROOT" = "im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0EightManifest.lean"
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw40-e1-child" ]]; then
-            [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A[01]REE1[01][LR][A-F]Exact\.lean$ ]]
+            [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A[01]REE1[01][LR][A-F]Exact\.lean$ || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1Eighteen.lean" || "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1EighteenCount.lean" ]]
             test -f "$PROOF_ROOT"
             test -f im-results/agent42-raw40-crossing-splice/prepare_e1_child.py
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
@@ -755,10 +755,16 @@ jobs:
         run: |
           set -euo pipefail
           name=$(basename "$PROOF_ROOT")
-          [[ "$name" =~ ^Raw40A([01]RE)E1([01][LR][A-F])Exact\.lean$ ]]
-          family=${BASH_REMATCH[1]}
-          child=${BASH_REMATCH[2]}
-          RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_child.py "$family" "$child"
+          if [[ "$name" == Raw40E1Eighteen.lean ]]; then
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
+          elif [[ "$name" == Raw40E1EighteenCount.lean ]]; then
+            : # Structural roster count, independent of child proof generation.
+          else
+            [[ "$name" =~ ^Raw40A([01]RE)E1([01][LR][A-F])Exact\.lean$ ]]
+            family=${BASH_REMATCH[1]}
+            child=${BASH_REMATCH[2]}
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_child.py "$family" "$child"
+          fi
 
       - name: Rebuild frozen E0 child proofs
         if: ${{ inputs.preparation_profile == 'raw40-e0-child' || ((inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-ten-family') && inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40TenFamilyE0Refinement.lean') }}
