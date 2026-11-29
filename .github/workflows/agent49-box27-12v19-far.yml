@@ -1,0 +1,67 @@
+name: Agent 49 Box27 12/19 row-proof source audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "im-results/agent49-raw10-box27/Box27D12V19FirstFAR.lean"
+      - "im-results/agent49-raw10-box27/generate_12v19_first_far.py"
+      - "im-results/agent49-raw10-box27/README.md"
+      - "im-results/agent48-box27-nested-counter/Box27NestedCounter.lean"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Source-check the two 12/19 row proofs"
+        type: choice
+        options: ["proofs"]
+        default: "proofs"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof-modules:
+    if: ${{ github.event_name == 'push' || inputs.mode == 'proofs' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted Box27 source dependency closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/raw10-box27-12v19-far/old
+      - name: Rebuild and compare the deterministic 19-bit FAR certificate
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          W=/tmp/raw10-box27-12v19-far
+          mkdir -p "$W/generated"
+          python "$D/generate_12v19_first_far.py" --output "$W/generated/Box27D12V19FirstFAR.lean" 2>&1 | tee "$W/discovery.log"
+          cmp "$D/Box27D12V19FirstFAR.lean" "$W/generated/Box27D12V19FirstFAR.lean"
+          cp im-results/agent48-box27-nested-counter/Box27NestedCounter.lean "$W/generated/Box27NestedCounter.lean"
+      - name: Compile both all-time nonhalting proofs against the pinned source closure
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/raw10-box27-12v19-far
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --provenance-input "$D/generate_12v19_first_far.py" --provenance-input "$D/Box27D12V19FirstFAR.lean" --provenance-input "im-results/agent48-box27-nested-counter/Box27NestedCounter.lean" "$W/generated/Box27D12V19FirstFAR.lean" "$W/generated/Box27NestedCounter.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27D12V19FirstFAR.checked BB6.Agent49.Box27D12V19FirstFAR.never
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent48Box27Nested.advance BB6.Agent48Box27Nested.never
+      - name: Upload reproducible source closure and audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-12v19-row-proofs
+          path: |
+            /tmp/raw10-box27-12v19-far/closure/
+            /tmp/raw10-box27-12v19-far/generated/
+            /tmp/raw10-box27-12v19-far/discovery.log
+            /tmp/raw10-box27-12v19-far/lean.log
+          if-no-files-found: error
