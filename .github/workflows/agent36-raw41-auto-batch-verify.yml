@@ -56,7 +56,11 @@ jobs:
           lean -o "$SRC/Raw41LBLA.olean" "$D/Raw41LBLA.lean" 2>&1 | tee /tmp/a36-batch-lbla.log
           lean -o "$SRC/CanonicalPartial.olean" "$R/CanonicalPartial.lean" 2>&1 | tee /tmp/a36-batch-partial.log
           lean -o "$SRC/CanonicalEmpty.olean" "$D/CanonicalEmpty.lean" 2>&1 | tee /tmp/a36-batch-empty.log
-          if [ "$MOD" = Raw41New094 ]; then
+          if [ "$MOD" = Raw41New033 ]; then
+            for proof in Raw41New033Counter5 Raw41New033Counter6 Raw41New033PhasePair Raw41New033Leaf112 Raw41New033Leaf192; do
+              lean -o "$SRC/$proof.olean" "im-results/agent36-raw41/$proof.lean" 2>&1 | tee "/tmp/a36-batch-$proof.log"
+            done
+          elif [ "$MOD" = Raw41New094 ]; then
             lean -o "$SRC/Raw41New094Leaf66.olean" im-results/agent36-raw41/Raw41New094Leaf66.lean 2>&1 | tee /tmp/a36-batch-manual.log
           elif [ "$MOD" = Raw41New096 ]; then
             for leaf in 39 47 83 92; do
@@ -81,4 +85,11 @@ jobs:
         with:
           name: raw41-auto-batch-lean-${{ inputs.index }}
           path: /tmp/a36-batch-*.log
+          retention-days: 45
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw41-auto-batch-certified-${{ inputs.index }}
+          path: .tmp/a36-raw41-batch-check-${{ inputs.index }}/
+          include-hidden-files: true
           retention-days: 45
