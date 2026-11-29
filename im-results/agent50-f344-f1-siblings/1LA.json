@@ -1,0 +1,13 @@
+{
+  "move": "1LA",
+  "name": "OneLA",
+  "hard": 1968,
+  "nodes": 53329,
+  "sha256": {
+    "1LA.tsv": "9f72c3d1e455f3d3d3eddbbe4b301def5a9cd3feeb31578e9311a2ecbefbf18d",
+    "unknown.tsv": "2b0df9355ae13771e3ea8ac0301214eac901f043d92d77bc8df75b9b2ac61994",
+    "ngram.tsv": "c8a4c150c6640f35ddc218e1b3669372ee4024b23d368e7e5aab1b0408eb0e00",
+    "run.tsv": "2fa2cbd69fc1ebe46a3ea6cec2818fd48c5f352ce946c15e098506077e6420fb",
+    "runmiss.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
