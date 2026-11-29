@@ -1,0 +1,5 @@
+Upstream source: https://github.com/google-deepmind/cryptids
+Exact commit: 3647718b5df22e1a61462dec0376bd204526285a
+Lean toolchain: leanprover/lean4:v4.36.0-rc2
+Lake targets built: BusyBeaver.Basic BusyBeaver.Bridge Cryptids.Machines
+Purpose: provide the upstream Cryptids.Machines module required by the Agent4 CryptidsTapeAdapter in F412F1SourceGraft.lean.
