@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut, rootTenAssemble, rootNineAssemble]
+        options: [branches, assemble, zeroLA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut, rootTenAssemble, rootNineAssemble, rootEightAssemble]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -29,7 +29,7 @@ on:
         required: false
         default: '46270381279'
       child_runs:
-        description: 'JSON map for rootTen (0LB/1RB) or rootNine (0LB/1RB/1LC) assembly run IDs'
+        description: 'JSON map for rootTen (0LB/1RB), rootNine (+1LC), or rootEight (+1LC/1RD) assembly run IDs'
         required: false
         default: '{}'
 jobs:
@@ -924,5 +924,44 @@ jobs:
             /tmp/root-nine/compiled
             /tmp/root-nine/accepted-inputs.json
             /tmp/root-nine-join.log
+          if-no-files-found: warn
+          retention-days: 90
+
+  root-eight-assemble:
+    if: inputs.mode == 'rootEightAssemble'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Test Lean closure helper and root composer syntax
+        run: |
+          set -euo pipefail
+          python tools/test_lean_compile_module_index.py
+          python -m py_compile im-results/agent8-raw54/next/compose_root8frontier.py
+      - name: Consume the four certified child Covers and compile the eight-child root interface
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.child_runs }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent8-raw54/next/compose_root8frontier.py /tmp/root-eight "$RUNS" 2>&1 | tee /tmp/root-eight-join.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/root-eight-join.log BB6.Agent8Raw54.root_eight_complete_of_eight_at
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-root-eight-frontier-closed
+          path: |
+            /tmp/root-eight/compiled
+            /tmp/root-eight/accepted-inputs.json
+            /tmp/root-eight-join.log
           if-no-files-found: warn
           retention-days: 90
