@@ -51,6 +51,7 @@ theorem cscan (n : Nat) (L R : List Bool) :
       some (atR 2 (zeros (n+1) ++ L) R)
     have h := ih (false::L)
     have he : zeros (n+1) ++ L = zeros n ++ false::L := by
+      change bits false (n+1) ++ L = bits false n ++ false::L
       rw [bits_add false n 1]
       simp [bits,List.append_assoc]
     simpa only [he] using h
@@ -65,6 +66,7 @@ theorem dback (n : Nat) (L R : List Bool) :
       some ⟨3,L,ones (n+1) ++ R⟩
     have h := ih (true::R)
     have he : ones (n+1) ++ R = ones n ++ true::R := by
+      change bits true (n+1) ++ R = bits true n ++ true::R
       rw [bits_add true n 1]
       simp [bits,List.append_assoc]
     simpa only [he] using h
@@ -268,7 +270,7 @@ theorem rightSweep (n : Nat) (R : List Bool) :
     rw [List.append_assoc,rep_snoc]
     rfl
   rw [show 10*(n+1) = 10+10*n by omega]
-  simpa only [he] using H
+  simpa only [he, rep, List.append_assoc] using H
 
 theorem stepP (n k : Nat) :
     run0 table (8*(k+30)+26*(n+1)+378) (sectionP n k) =
