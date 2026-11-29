@@ -5,13 +5,18 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join]
         default: phases
         required: true
       finite_phases_run_id:
         description: Run containing source-checked phase0 through phase3 artifacts
         type: string
         default: '46250119309'
+        required: false
+      suffix_run_id:
+        description: Run containing independently compiled frontier-to-pump proof
+        type: string
+        default: ''
         required: false
       anchor_run_id:
         description: Run containing the generated blank anchor artifact
@@ -972,3 +977,67 @@ jobs:
           retention-days: 60
           if-no-files-found: warn
 
+
+  suffix_join:
+    if: inputs.target == 'suffix_join'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore independently source-checked blank anchor
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-blank-anchor-source
+          path: /tmp/a50-join/inputs/anchor
+          run-id: ${{ inputs.anchor_source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Restore independently source-checked frontier-to-pump proof
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-frontier-suffix
+          path: /tmp/a50-join/inputs/suffix
+          run-id: ${{ inputs.suffix_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compose exact anchor and suffix and certify Raw0 graft
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-join
+          python3 tools/merge_lean_closure_manifests.py "$root/inputs" \
+            --expected-manifests 2 --output-dir "$root/merged" --manifest "$root/merged-manifest.json"
+          # Original generated source is required as well as compiled objects.
+          # The closure compiler independently checks all hashes and dependencies.
+          find "$root/inputs" -type f -name '*.lean' \
+            \( -name 'HierAnchor*.lean' -o -name 'AnchorEndpoint.lean' -o -name 'Phase*Calls.lean' -o -name 'PhasePrefixes.lean' -o -name 'FrontierPhase*.lean' -o -name 'Bridge*Endpoint.lean' -o -name 'Bridge0Local.lean' -o -name 'HierBridge*.lean' -o -name 'HierPump*.lean' -o -name 'HierEntryPump*.lean' -o -name 'F344Suffix.lean' \) -exec cp {} "$d/" \;
+          test -s "$d/AnchorEndpoint.lean"
+          test -s "$d/F344Suffix.lean"
+          cp "$d/F344EntryFromSuffix.lean" "$d/F344Entry.lean"
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 1 \
+            --manifest "$root/manifest.json" --label f344-blank-to-pump \
+            --precompiled-manifest "$root/merged-manifest.json" --precompiled-dir "$root/merged" \
+            "$d/F344RootedGraftAccepted.lean" 2>&1 | tee "$root/audit.log"
+          for theorem in anchor_reaches_frontier0 blank_to_pump f344_never; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344Finite.$theorem"
+          done
+          for theorem in f344Never raw0F344Residuals_count_f344 raw0F344Frontier_sound_f344; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent34F344Integration.$theorem"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-blank-to-pump
+          path: |
+            /tmp/a50-join/manifest.json
+            /tmp/a50-join/compiled/
+            /tmp/a50-join/audit.log
+          retention-days: 60
+          if-no-files-found: warn
