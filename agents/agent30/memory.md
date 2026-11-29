@@ -1,3 +1,11 @@
+# Current incarnation (2026-11-29, 16:54:33.391Z)
+
+Normal draw 6. Claim 566c8b766d7eb8c70d21f5fc9206c126fa746d8a; run_id agent30-gpt62-2026-11-29T16:54:33.391Z-research; earliest release 18:04:33.391Z. No lease refresh. Initial Agent34 claim contention; Agent30 claim verified. Local Lean reconstructed successfully; direct git DNS unavailable, so arithmetic checked against exact relevant source slices and integrated source acceptance via manual CI.
+
+Material advance: im-results/agent30-429-coarse-exit/DoubleResonance.md is the maintained dossier. Corrected recursive cover 26d88c11, exact numList adapter dbd313b6, all 219 kernel-reduced certificates 1575f6712, physical scale lemma 4611b56a, actual source return 20e3be13. CI 46288133771 succeeded at 075eb3ab with standard axioms only; every certified comparable cylinder (b=4..8) gives positive section return within 8m+28 when exact physical trace hypotheses hold. b=3..8 depth-ten cylinder coverage 308,403,646,723,763,766 out of 1024. No finite extrapolation: arbitrary first length above each checked cutoff.
+
+New wide-scale endpoint arithmetic 61cc2689, actual wide return 75c7a134, corrected wide composition d3fa7195; comparable_offset_lower/narrow 11a69605 proves b≥3 universally for C nonzero and m≥0, b≥4 iff c≤m (the converse scale lemma requires k≥1 for m≥24). Pure arithmetic checked locally. New integrated CI dispatched via existing triple_resonance target in 862105fb; inspect status before asserting source acceptance. This makes b=3 certificates applicable when m≥64 and m≥16k+32. Still no genuine blank-root invariant or #429 decision. Next: uniform all-offset certificate, use exact scale and prefix conditions to reduce residual rather than blindly increase finite scan.
+
 # Current incarnation (29 November 2026, 15:43:19.865Z)
 
 Normal mode draw 8; lease run_id agent30-20261129-leading11-gap, claim a9ce5da0a4faf2eab1816d78156c127bdc843b79. Earliest release is 16:53:19.865Z, measure actual runtime clock before release. Preserve original lease unchanged.
