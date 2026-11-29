@@ -5,6 +5,8 @@
 #include <cctype>
 #include <cstdint>
 #include <fstream>
+#include <cstdlib>
+#include <unordered_set>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -36,6 +38,35 @@ int mask(const Table&p){
  while(todo){int q=__builtin_ctz(static_cast<unsigned>(todo));todo&=todo-1;
   for(int a=0;a<2;a++){int x=p[q*2+a];if(x<0)return 0;int d=1<<(x%6);todo|=d&~seen;seen|=d;}}
  return seen;
+}
+// Optional native compact witness for a known prefix into a closed set.
+// The encoded natural is independently checked by Agent46StateClosure.
+bool useLateState = std::getenv("BB6_LATE_STATE") != nullptr;
+int lateMask(const Table&p){
+ int m=63;
+ for(;;){
+  int next=m;
+  for(int q=0;q<6;q++)if(m&(1<<q)){
+   for(int a=0;a<2;a++){
+    int x=p[2*q+a];
+    if(x<0||!(m&(1<<(x%6)))){next&=~(1<<q);break;}
+   }
+  }
+  if(next==m)break;
+  m=next;
+ }
+ if(!m)return 0;
+ unordered_set<int> ones;
+ int q=0,h=0;
+ for(int n=0;n<=min(limit,1000000);n++){
+  if(m&(1<<q))return 64*n+m;
+  int x=p[2*q+int(ones.count(h)!=0)];
+  if(x<0)return 0;
+  if(x/12)ones.insert(h);else ones.erase(h);
+  h+=x%12>=6?1:-1;
+  q=x%6;
+ }
+ return 0;
 }
 bool extends(const Table&p,const Table&t){
  for(int i=0;i<12;i++)if(p[i]>=0&&p[i]!=t[i])return false;
@@ -92,6 +123,7 @@ void build(Table p,int cut,int holes,int depth,int targetDepth,uint64_t mult){
  }
  if(depth==0&&(targetDepth==0||!hasTargetBelow(p))){unresolved(p,cut,holes,mult,targetDepth==0?"depth_cut":"target_prune",depth,targetDepth);return;}
  if(int m=mask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}
+ if(useLateState){if(int m=lateMask(p)){emit(p,cut,{3,m,0,0,0,0,0},holes,mult);return;}}
  Res a=scanner.run(p,limit);
  if(a.typ==2){emit(p,cut,a,holes,mult);return;}
  if(a.typ==0){unresolved(p,cut,holes,mult,"scanner_horizon",depth,targetDepth);return;}
