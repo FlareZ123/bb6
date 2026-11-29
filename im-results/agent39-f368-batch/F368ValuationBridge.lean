@@ -56,7 +56,7 @@ theorem invariant_step {S : Type} {C : List S} {T : SuffixRule S} {K : Nat}
     (hclean : polyPhase P = false → ¬ Divisible (K+1) a.code) :
     Invariant C T K a.suffix (if polyPhase P then r+1 else 0) ∧
       ¬ Divisible (K+1-(if polyPhase P then r+1 else 0)) a.code := by
-  obtain ⟨t,v,hT,hi',hz⟩ := step H hi (polyPhase P) (guard hi.1 hn)
+  obtain ⟨t,v,hT,hi',hz⟩ := BoundedExcursion.step H hi (polyPhase P) (guard hi.1 hn)
   simp only [polyStep,hT,Option.map_some,Option.some.injEq] at hpoly
   subst a
   refine ⟨hi',?_⟩
@@ -102,7 +102,7 @@ theorem orbit_extends {S : Type} {C : List S} {T : SuffixRule S} {K P0 : Nat} {s
       Orbit T P0 s0 ((divX (polyNumerator P) <<< v.length) ^^^ polyValue 0 v)
         t (if polyPhase P then r+1 else 0) := by
   obtain ⟨hi,hn⟩ := orbit_invariant H h0 B h
-  obtain ⟨t,v,ht,_,_⟩ := step H hi (polyPhase P) (guard hi.1 hn)
+  obtain ⟨t,v,ht,_,_⟩ := BoundedExcursion.step H hi (polyPhase P) (guard hi.1 hn)
   let a : PolyResult S := ⟨(divX (polyNumerator P) <<< v.length) ^^^ polyValue 0 v,t,v.length+polyDelta P⟩
   have ha : polyStep T P s = some a := by simp [polyStep,ht,a]
   exact ⟨t,v,ht,Orbit.advance h ha⟩
