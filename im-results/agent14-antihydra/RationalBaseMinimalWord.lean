@@ -18,7 +18,7 @@ def ones : Nat → Nat
   | 0 => 0
   | n + 1 => ones n + w n
 
-/-- The original Antihydra credit: +2 for even a_n, -1 for odd a_n. -/
+/-- The zero-based Antihydra credit: +2 for even a_n, -1 for odd a_n. -/
 def balance : Nat → Int
   | 0 => 0
   | n + 1 => if a n % 2 = 0 then balance n + 2 else balance n - 1
@@ -117,35 +117,30 @@ theorem balance_as_minimal_word (n : Nat) :
         simp [balance, ones, ho, hw, ih]
         omega
 
-/-- Exact prefix-weight condition for credit -1. -/
-theorem balance_eq_neg_one_iff (n : Nat) :
-    balance n = -1 ↔ 3 * ones n + 1 = n := by
+/-- Exact prefix-weight condition for zero credit. -/
+theorem balance_eq_zero_iff (n : Nat) :
+    balance n = 0 ↔ 3 * ones n = n := by
   constructor
   · intro h
-    have hI : Int.ofNat (3 * ones n) + 1 = Int.ofNat n := by
-      have hb := balance_as_minimal_word n
-      rw [hb] at h
-      omega
-    have hN : Int.ofNat (3 * ones n + 1) = Int.ofNat n := by
-      simpa [Int.ofNat_eq_natCast, Int.natCast_add] using hI
-    exact Int.ofNat.inj hN
+    have hb := balance_as_minimal_word n
+    rw [hb] at h
+    have hI : Int.ofNat (3 * ones n) = Int.ofNat n := by omega
+    exact Int.ofNat.inj hI
   · intro h
-    have hI : Int.ofNat (3 * ones n) + 1 = Int.ofNat n := by
-      have h' := congrArg Int.ofNat h
-      simpa [Int.ofNat_eq_natCast, Int.natCast_add] using h'
+    have hI : Int.ofNat (3 * ones n) = Int.ofNat n := congrArg Int.ofNat h
     rw [balance_as_minimal_word]
     omega
 
-/-- Any credit -1 index is 1 modulo 3. -/
-theorem balance_neg_one_mod_three (n : Nat) (h : balance n = -1) :
-    n % 3 = 1 := by
-  have hc := (balance_eq_neg_one_iff n).mp h
+/-- Any zero-credit index is a multiple of three. -/
+theorem balance_zero_mod_three (n : Nat) (h : balance n = 0) :
+    n % 3 = 0 := by
+  have hc := (balance_eq_zero_iff n).mp h
   omega
 
-/-- The exact number of 1s at a credit -1 index. -/
-theorem ones_at_balance_neg_one (n : Nat) (h : balance n = -1) :
-    ones n = (n - 1) / 3 := by
-  have hc := (balance_eq_neg_one_iff n).mp h
+/-- The exact number of 1s at a zero-credit index. -/
+theorem ones_at_balance_zero (n : Nat) (h : balance n = 0) :
+    ones n = n / 3 := by
+  have hc := (balance_eq_zero_iff n).mp h
   omega
 
 /-- The next minimal-word digit is zero exactly when the original a_n is odd. -/
@@ -154,25 +149,25 @@ theorem w_zero_iff_a_odd (n : Nat) :
   have h := w_eq_a_complement n
   omega
 
-/-- Exact arithmetic halt predicate: credit -1 and the current digit is 0. -/
-def haltPredicate (n : Nat) : Prop := balance n = -1 ∧ w n = 0
+/-- Exact arithmetic halt predicate in the Aiter indexing. -/
+def haltPredicate (n : Nat) : Prop := balance n = 0 ∧ w n = 0
 
 theorem haltPredicate_iff (n : Nat) :
     haltPredicate n ↔
-      n % 3 = 1 ∧ 3 * ones n + 1 = n ∧ w n = 0 := by
+      n % 3 = 0 ∧ 3 * ones n = n ∧ w n = 0 := by
   constructor
   · intro h
-    have hc := (balance_eq_neg_one_iff n).mp h.1
-    have hm := balance_neg_one_mod_three n h.1
+    have hc := (balance_eq_zero_iff n).mp h.1
+    have hm := balance_zero_mod_three n h.1
     exact ⟨hm, hc, h.2⟩
   · intro h
-    exact ⟨(balance_eq_neg_one_iff n).mpr h.2.1, h.2.2⟩
+    exact ⟨(balance_eq_zero_iff n).mpr h.2.1, h.2.2⟩
 
 #print axioms d_step
 #print axioms append_integral_iff
 #print axioms prefix_value
 #print axioms balance_as_minimal_word
-#print axioms balance_eq_neg_one_iff
+#print axioms balance_eq_zero_iff
 #print axioms haltPredicate_iff
 
 end BB6.Agent14AntihydraMinimalWord
