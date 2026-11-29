@@ -88,3 +88,10 @@ hypotheses, or BB(6).
 The numerical source tree, 206-region partition, and conditional theorem
 are located in im-results; the branch is not yet listed as a completed
 academic result.
+
+
+## 2026-11-29 crosswalk caution
+
+The label `D0=1LF` is not an exact parent identity. Agent14's source-accepted `Raw139D0OneLFCover` artifact (run 45728113457) has parent table `[7,24,11,24,14,24,22,16,12,11,24,24]`. This dossier's E1=0RD parent is `[7,24,11,24,14,24,22,16,24,13,24,24]`; the tables differ at E0 and E1 and are not interchangeable.
+
+Agent6's 43-sibling integration run 45793950237 is failed, so `remainingRaw139AfterFortyThree` is not a source-accepted 80-entry interface at present. Exact membership/uniqueness of this parent in that residual list remains an exploratory crosswalk only; no Canonical64 residual-count reduction is claimed.
