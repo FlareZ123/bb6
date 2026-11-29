@@ -47,6 +47,7 @@ on:
           - depth2-r
           - depth2-s
           - depth2-t-probe
+          - depth2-t-residual-probe
           - depth2-u
           - depth2-v
           - depth2-w
@@ -174,6 +175,21 @@ jobs:
               ACTUAL="$(cd "$OUT"; sha256sum Raw45D2AutoT*.lean | sha256sum | cut -d' ' -f1)"
               echo "RAW45_D2_T_GENERATED_SHA256=$ACTUAL"
               echo "RAW45_D2_T_SOURCE_COUNT=$(find "$OUT" -name 'Raw45D2AutoT*.lean' | wc -l)"
+              exit 0
+              ;;
+            depth2-t-residual-probe)
+              python - <<'PY'
+import importlib.util
+spec = importlib.util.spec_from_file_location('raw45gen', 'im-results/agent24-raw45/generate_depth2_covers.py')
+g = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(g)
+p = g.parse('1RB0RE_1RC1LB_0RD0LA_1LD1RB_1RF1LE_---1RA')
+print('scan100=', g.scan(p, 100))
+for k in range(1, 9):
+    c = g.ngram(p, k)
+    print('ngram', k, 'accepted=', c is not None, 'states=', len(c[-1]) if c is not None else None)
+print('scan1000=', g.scan(p, 1000))
+PY
               exit 0
               ;;
             depth2-uvw-probe)
