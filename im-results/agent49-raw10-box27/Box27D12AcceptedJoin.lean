@@ -9,6 +9,7 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent49.Box27D12AcceptedJoin
 open BB6Coverage BB6.Agent13BlankDelay
+open BB6.Agent49Box BB6.Agent49BoxBridge
 open BB6.Agent49.Box27CanonicalFrontier
 open BB6.Agent49.Box27CanonicalD12Reduction (ChildBound liftBound)
 open BB6.Agent49.Box27Symmetry (ef efCode decode_surjective)
