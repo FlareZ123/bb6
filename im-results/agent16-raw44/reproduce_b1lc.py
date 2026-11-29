@@ -101,7 +101,7 @@ def main():
     assert data['root']==root and not data['boundary'] and not data['stats']['known']
     wpath=a.witnesses or (HERE/'1LC-closed-witnesses.json.gz' if (a.b1,a.c1)==('1LC',None) else None)
     W=json.loads(gzip.decompress(wpath.read_bytes()) if wpath.suffix=='.gz' else wpath.read_text()) if wpath else dict(pump=[],far=[],deep=[],counter=[],cycle=[])
-    fixed={};B=data['stats']['maxQuery']+6
+    fixed={};B=max([data['stats']['maxQuery']]+[r[2] for r in W.get('last',[])])+6
     def write(name,imports,body,opened=True):
         (out/(name+'.lean')).write_text(''.join(f'import {m}\n' for m in sorted(set(imports)))+(OPEN if opened else '')+body+(f'\nend {NS}\n' if opened else ''))
     # Compact exact witness data, checked by the same kernel as ordinary leaves.
@@ -116,7 +116,8 @@ def main():
         mod=stem+'Deep'+str(i);name=NS+'.Deep'+str(i);write(mod,['NGramCertificate','FARCheck'],'set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+ngram_src(name,t,k,r['edges'],r['ids']),False);fixed[t]=(mod,name+'.table',name+'.never')
     for i,t,p,n in W['counter']:fixed[t]=('Raw44B1LC96Counter',p,n)
     cycles={t:f'.closed (.cycle {e} {k} {str(r).lower()} ({b}))' for _,t,e,k,r,b in W['cycle']}
-    assert set(fixed)|set(cycles)=={t[0] for t in data['hard']}
+    lasts={t:f'.closed (.last {n} {slot(j)})' for _,t,n,j in W.get('last',[])}
+    assert set(fixed)|set(cycles)|set(lasts)=={t[0] for t in data['hard']}
     root=data['root'];p0=slots(root);cut0=data['cut'];base=PREFIX+'Base'
     support=[]
     for j,x in enumerate(p0):
@@ -155,6 +156,7 @@ theorem support : TNFSupport parent initialCut := by
                 if kind=='n':
                     assert t[1]==tab;tag=f'{NS}.NG{label}';ng.append(ngram_src(tag,*t[1:]));return f'.closed (.proven {tag}.table {tag}.never)'
                 if kind=='u' and tab in cycles:return cycles[tab]
+                if kind=='u' and tab in lasts:return lasts[tab]
                 if kind=='u' and tab in fixed:
                     mod,pf,nf=fixed[tab];imports.add(mod);return f'.closed (.proven {pf} {nf})'
                 raise ValueError((tab,t))
