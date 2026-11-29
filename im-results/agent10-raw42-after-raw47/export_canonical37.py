@@ -294,7 +294,6 @@ def prepare(args: argparse.Namespace) -> int:
         REPO / "im-results/agent11-raw39/Raw391REComplete.lean",
         REPO / "im-results/agent11-raw39/Raw390LEComplete.lean",
         REPO / "im-results/agent11-raw39/Raw391LEComplete.lean",
-        REPO / "im-results/agent47-raw112-cut/Raw112Data.lean",
         REPO / "im-results/agent31-three-hole-tnf/FourHoleData.lean",
     )
     for source in required_generated_sources:
@@ -319,6 +318,16 @@ def prepare(args: argparse.Namespace) -> int:
     canonical41_extra = reconstruct_canonical41_extra(output)
     print(json.dumps({"canonical41_extra_source": str(canonical41_extra),
                       "canonical41_extra_sha256": sha(canonical41_extra)}, sort_keys=True))
+    raw57_modules = (
+        "Raw57LA1Data", "Raw57LB0Data", "Raw57LB1Data", "Raw57LC0Data",
+        "Raw57LC1Data", "Raw57LD0Data", "Raw57LE1Data", "Raw57LF0Data",
+        "Raw57LF1Data", "Raw57RAData", "Raw57RA1Data", "Raw57RB0Data",
+        "Raw57RB1Data", "Raw57RC0Data", "Raw57RC1Data", "Raw57RE0Data",
+        "Raw57RE1Data", "Raw57RF0Data", "Raw57RF1Data",
+    )
+    missing_sources = [name for name in ("Raw112Data", *raw57_modules)
+                       if not (output / f"{name}.lean").is_file()]
+    assert not missing_sources, f"authenticated source archives incomplete: {missing_sources}"
 
     # Bind the explicit generated bridge override to the actual source-check
     # receipt, not to source-root precedence or a tracked proposal.
