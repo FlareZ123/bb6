@@ -37,14 +37,14 @@ private theorem three_pow_bound (t : Nat) :
 /-- The exact short even-parent deficit forces a small additive part in the
 child of the following odd reset. The dyadic precision and outgoing odd
 valuation are bounded uniformly for every admissible m and t. -/
-theorem even_parent_decomposition (K delta m D P t d : Nat)
+theorem even_parent_decomposition_with_budget (K delta m D P t d : Nat)
     (hK : 32≤K) (hdeltaLo : K+3≤delta) (hdeltaHi : delta≤2*K+4)
     (hD : 2^(K+2)+delta=2^m*D) (hDodd : D%2=1)
     (hP : 2*P+D=2^(K+4)+2*K+5)
     (hPt : P=2^t*d) :
     ∃ a b C : Nat, a≤K+1 ∧ 0<b ∧ 3∣b ∧ b≤3*(K+2)^2 ∧
       16*(K+2)^3<2^a ∧ 2^t≤K+2 ∧
-      3^(t+1)*d=2^a*C+b := by
+      2^K≤(K+2)^2*2^a ∧ 3^(t+1)*d=2^a*C+b := by
   have hgap := poly_gap K hK
   have hp1 : K+2≤(K+2)^5 := by
     have h := (Nat.pow_le_pow_iff_right (by omega : 1<K+2)).2
@@ -180,11 +180,32 @@ theorem even_parent_decomposition (K delta m D P t d : Nat)
       rw [←hpowAll,heq,hpowK] at hmul
       omega
     · omega
-  refine ⟨a,b,C,by dsimp [a,u]; omega,hbPos,hb3,hbBound,hQbig,h2tUpper,?_⟩
+  have hQlower : 2^K≤(K+2)^2*2^a := by
+    have hmul := Nat.mul_le_mul_right (2^a) (Nat.mul_le_mul hmUpper h2tUpper)
+    have heq : ((2*(K+2))*(K+2))*2^a=2*((K+2)^2*2^a) := by
+      rw [show (K+2)^2=(K+2)*(K+2) by rw [Nat.pow_succ,Nat.pow_one]]
+      ac_rfl
+    rw [←hpowAll,heq,hpowK] at hmul
+    omega
+  refine ⟨a,b,C,by dsimp [a,u]; omega,hbPos,hb3,hbBound,hQbig,h2tUpper,hQlower,?_⟩
   dsimp [b,C]
   rw [hdEq,Nat.mul_add]
   congr 1
   ac_rfl
+
+/-- Preserve the original decomposition interface for existing consumers. -/
+theorem even_parent_decomposition (K delta m D P t d : Nat)
+    (hK : 32≤K) (hdeltaLo : K+3≤delta) (hdeltaHi : delta≤2*K+4)
+    (hD : 2^(K+2)+delta=2^m*D) (hDodd : D%2=1)
+    (hP : 2*P+D=2^(K+4)+2*K+5)
+    (hPt : P=2^t*d) :
+    ∃ a b C : Nat, a≤K+1 ∧ 0<b ∧ 3∣b ∧ b≤3*(K+2)^2 ∧
+      16*(K+2)^3<2^a ∧ 2^t≤K+2 ∧
+      3^(t+1)*d=2^a*C+b := by
+  obtain ⟨a,b,C,ha,hb,hb3,hbU,hQ,ht,_,hx⟩ :=
+    even_parent_decomposition_with_budget K delta m D P t d hK hdeltaLo hdeltaHi
+      hD hDodd hP hPt
+  exact ⟨a,b,C,ha,hb,hb3,hbU,hQ,ht,hx⟩
 
 private theorem linear_square (K : Nat) (hK : 1≤K) :
     4*K+5≤(K+2)^2 := by
@@ -277,6 +298,7 @@ theorem even_parent_no_even_tail (K delta m D P t d L w : Nat)
   exact no_even_tail a w b C (3^(t+1)*d) L hb hb3 hx3 hsmall
     (by omega) hx hf
 
+#print axioms even_parent_decomposition_with_budget
 #print axioms even_parent_decomposition
 #print axioms even_parent_no_direct
 #print axioms even_parent_no_even_tail
