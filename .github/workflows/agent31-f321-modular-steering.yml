@@ -1,0 +1,33 @@
+name: Agent 31 F321 positive modular steering (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  modular-steering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check positive mixed-quotient vertical steering
+        run: |
+          set -euo pipefail
+          e=im-results/agent31-f321-bulk
+          a=im-results/agent2-f321-anchor-chart
+          r=im-results/agent31-f321-reset-history
+          log=/tmp/agent31-modular-steering.log
+          lean -o "$e/SourceCounter.olean" "$e/SourceCounter.lean" | tee "$log"
+          LEAN_PATH="$e:$a" lean -o "$a/PresburgerPullback.olean" "$a/PresburgerPullback.lean" | tee -a "$log"
+          LEAN_PATH="$e:$a" lean -o "$a/PeriodicGrowth.olean" "$a/PeriodicGrowth.lean" | tee -a "$log"
+          LEAN_PATH="$e:$a" lean -o "$a/TerminalRay.olean" "$a/TerminalRay.lean" | tee -a "$log"
+          LEAN_PATH="$e:$a:$r" lean -o "$r/ModularSteering.olean" "$r/ModularSteering.lean" | tee -a "$log"
+          ! grep -Eq 'sorryAx|native_decide' "$log"
