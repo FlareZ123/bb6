@@ -531,8 +531,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46278234571
-          name: raw10-box27-d12-accepted-join
+          run-id: 46287658872
+          name: raw10-box27-d12-complete-parent
           path: /tmp/box27-canonical117/inputs/d12
       - name: Download accepted D0=14 child 14/3
         uses: actions/download-artifact@v4
@@ -563,7 +563,7 @@ jobs:
           import json, sys
           from pathlib import Path
           expected = {
-              "d12": "Box27D12AcceptedJoin",
+              "d12": "Box27D12CompleteParent",
               "d14v03": "Box27Orbit14V03Source",
               "d14v04": "Box27Orbit14V04Source",
               "d14v20": "Box27Orbit14V20Source",
@@ -609,7 +609,7 @@ jobs:
             --source-root "$W/d14v18/generated"
             --source-root "$D"
           )
-          python tools/lean_compile_closure.py --workdir "$W/closure" "${sources[@]}" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117 --artifact-name raw10-box27-canonical117 --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27CanonicalAfter14V03V04V20.lean" --provenance-input "$D/Box27CanonicalD12Reduction.lean" "$D/Box27CanonicalAfter14V03V04V20.lean" 2>&1 | tee "$W/lean.log"
+          python tools/lean_compile_closure.py --workdir "$W/closure" "${sources[@]}" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 --theorem BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117 --theorem BB6.Agent49.Box27Orbit14V18.source_bound --parent-table "8,-1,11,-1,13,13,14,18,-1,-1,-1,-1" --weighted-bound 255 --artifact-name raw10-box27-canonical117 --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/compact_join.py" --provenance-input "$D/Box27CanonicalAfter14V03V04V20.lean" --provenance-input "$D/Box27CanonicalD12Reduction.lean" "$D/Box27CanonicalAfter14V03V04V20.lean" 2>&1 | tee "$W/lean.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27CanonicalAfter14V03V04V20.remainingCount117 BB6.Agent49.Box27CanonicalAfter14V03V04V20.cover_iff_remaining117
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27Orbit14V18.bound BB6.Agent49.Box27Orbit14V18.source_bound
       - name: Upload checked 117-key parent quotient
