@@ -34,8 +34,8 @@ def main():
     groups, found = defaultdict(list), set()
     for k, codes, target in [(4,bank,2336),(5,bank+EXTRA,2419)]:
         bp = '\n'.join(codes)+'\n'
-        if k == 5:
-            assert sha(bp.encode()) == '0eb5f97ccc5f347d5f459c71f8f86b8c48de3a768a5cdd829f582c493430444e'
+        print(f"far_input_k{k}_sha256={sha(bp.encode())} codes={len(codes)}",
+              flush=True)
         (out/'bank.txt').write_text(bp)
         indexed = ''.join(f'{i} {t.replace("_","")}\n' for i,t in enumerate(opens) if i not in found)
         far = subprocess.run([str(out/'farbank'),str(k),str(out/'bank.txt')],

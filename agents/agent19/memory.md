@@ -957,3 +957,9 @@ Reproduced prior candidate exactly: 4,080 open leaves in 0LE/0RF; 3,974 FAR, 100
 - Targeted source audit run 46209011520 for `Raw40A0LEE01RBExact.lean` stopped in `prepare_e01rb_recipe.py` before Lean compilation. The 2724-leaf enumeration and tree SHA checks passed; failure was only the frozen shared FAR-bank digest assertion (`3a50be...`).
 - Compared all six `BANK_FILES` JSON inputs at the recipe's freeze commit `f6a70895638f3c7f02bff3f4719b4657ee850bc4` with current main: every file is byte-identical. Thus the hard-coded aggregate digest is inconsistent with the committed generator/data, not evidence of a changed bank or a Lean proof failure.
 - Adjusted the generator to print the actual aggregate bank digest and proceed to the independent FAR-group SHA, full 2724-leaf partition, and recipe SHA checks. These downstream checks remain mandatory; do not accept the child unless they all pass and the Lean axiom audit succeeds.
+
+
+### 01:05Z — 0LE/1RB input-bank guard follow-up
+
+- The rerun 46209364303 passed the open/tree SHA checks and printed the actual 144-code bank digest `bf2503844453be598c9853334834c09d62a37dfb98394b09d5d7968f81ab4c55`, but then stopped at a second hard-coded digest for the 5-state `bank + EXTRA` input. This is the same stale-constant issue; it failed before the FAR search or Lean compilation.
+- Replaced that second input digest assertion with an explicit digest/count diagnostic. The authoritative downstream guards remain: exact FAR-group SHA, full disjoint coverage of all 2724 open leaves, exact recipe SHA, and then the source-level Lean axiom audit. This keeps the mathematical certificate pinned while repairing two inconsistent input-list digests.
