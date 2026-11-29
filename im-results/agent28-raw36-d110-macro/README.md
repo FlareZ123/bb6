@@ -43,7 +43,7 @@ export LEAN_PATH=/path/to/authenticated/SweepPumping/closure
 bash build.sh
 ```
 
-Requires Lean 4.36.0-rc2, C++17, Python 3. `build.sh` regenerates the exact certificate, balanced data modules, 16 independent finite checking modules, and `Raw36D110Fused.lean`. Import `Raw36D110Fused` for the theorem; an Audit.proven consumer must bind the exact `p` table. The archive contains readable sources and generators; generated data is not stored redundantly. The source artifact was checked locally against the seven-module original closure from [CI 46079464845, artifact 15236094425](https://github.com/FlareZ123/bb6/actions/runs/46079464845/artifacts/15236094425) (ZIP hash f44dc771c8d11189a074979c1ee2061e1b07d75946bc886dbe4fe3af7b0677d5). The local Lean version is exactly 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a.
+Requires Lean 4.36.0-rc2, C++17, Python 3. `build.sh` regenerates the exact certificate, balanced data modules, 16 independent finite checking modules, and `Raw36D110Fused.lean`. Import `Raw36D110Fused` for the theorem; an Audit.proven consumer must bind the exact `p` table. The archive contains readable sources and generators; generated data is not stored redundantly. The source artifact was checked locally against the seven-module original closure from GitHub Actions artifact 15236094425 (raw36-counter2-lean-proof) (ZIP hash f44dc771c8d11189a074979c1ee2061e1b07d75946bc886dbe4fe3af7b0677d5). The local Lean version is exactly 4.36.0-rc2, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a.
 
 Evidence pins (SHA256):
 - Decoded source archive: dffbca97117dacf8a0f9727496352af6c181946984c20dd0b324f1938f42429a.
