@@ -584,7 +584,7 @@ jobs:
                   raise SystemExit(f"duplicate axiom report: {name}")
               reports[name] = {x.strip() for x in raw.split(",") if x.strip()}
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          expected = ["closed_codes_nodup", "raw11_cover_from_remaining"]
+          expected = ["capped_codes", "capped_membership_vector", "remaining_census", "closed_codes_nodup", "total_open_parent_obligations", "raw11_cover_from_134"]
           for p in (24, 40, 41, 52):
               expected.append(f"member{p}_in_138")
           for short in expected:
@@ -594,8 +594,8 @@ jobs:
               if not reports[name] <= allowed:
                   raise SystemExit(f"unapproved axioms for {name}: {reports[name] - allowed}")
               print(f"{name}: {sorted(reports[name])}")
-          if reports[f"{prefix}.raw11_cover_from_remaining"] != allowed:
-              raise SystemExit(f"unexpected conditional Cover axiom profile: {reports[f'{prefix}.raw11_cover_from_remaining']}")
+          if reports[f"{prefix}.raw11_cover_from_134"] != allowed:
+              raise SystemExit(f"unexpected conditional Cover axiom profile: {reports[f'{prefix}.raw11_cover_from_134']}")
           PY
           sha256sum "$src" > /tmp/build/joint-source-sha256.txt
           lean --version > /tmp/build/joint-toolchain.txt
