@@ -55,8 +55,16 @@ The checked theorem `rooted_frontier` specializes to pairwise distinct depth-N t
 
 For fixed R and sufficiently large N, choose h=floor(log_4(R+7N)). This bounds the search frontier by O(N sqrt(R+N)), rather than an exponential. It does not bound all length-N factors of an infinite path, because those factors have different starting ranks. The quadratic lower factor-complexity theorem and this polynomial fixed-root frontier bound therefore do not contradict one another. This distinction is essential.
 
+## 5. Square-root survival sieve on the branch-29 affine parameter
+
+[DigitFeederCongruence.lean](DigitFeederCongruence.lean) proves the exact start (u,r)=(16t,64t+9), t=c-1, for every hypothetical infinite raw branch-29 feeder path, without discarding any initial digit after its forced first F. If t≤t' and two paths have the same n+2 binary marks, their types and rank gap L=64(t'-t) agree throughout. Iterating the height difference recurrence gives
+
+    4^(n+2) (v_(n+2)-u_(n+2)) = 16 (t'-t) (1+4q)
+
+for some natural q. Cancelling 16 and using gcd(4,1+4q)=1 shows 4^n divides t'-t. Thus each binary word of length n+2 selects at most one parameter residue modulo 4^n. In any interval of width 4^n, at most 2^(n+2) distinct parameters can have a safe digit path of length n+2, and hence at most that many can have an infinite raw path. This is a finite-family counting theorem (`feeder_parameter_count`), independent of the Bad guards beyond the safe digit abstraction, so every true infinite raw path must satisfy it. The resulting zero-density bound does not prove emptiness or a uniform depth cutoff. The three main theorems compile locally with standard axioms, and all committed source blobs match the local checked files.
+
 ## Reproduction and next research
 
-At the source folder, reconstruct SignedDrift.lean using reconstruct.py, then under Lean 4.36.0-rc2 with LEAN_PATH set to that folder run lean -o NAME.olean NAME.lean for SignedDrift, SignedBlockNat, PeriodExtraction, PeriodicGridPacking, SignedDigitClock, DigitDifferencePacking, DigitPeriodBound, DigitCycle, DigitFinitePeriod, DigitComplexity, DigitSourceComplexity, DigitFrontier in dependency order. The actual signed-source proof depends only on these modules, not on the earlier finite-power interface. All source files were committed, and the existing signed-lift manual finite_power_only workflow was extended for independent reproduction.
+At the source folder, reconstruct SignedDrift.lean using reconstruct.py, then under Lean 4.36.0-rc2 with LEAN_PATH set to that folder run lean -o NAME.olean NAME.lean for SignedDrift, SignedBlockNat, PeriodExtraction, PeriodicGridPacking, SignedDigitClock, DigitDifferencePacking, DigitPeriodBound, DigitCycle, DigitFinitePeriod, DigitComplexity, DigitSourceComplexity, DigitFrontier, DigitFeederCongruence in dependency order. The actual signed-source proof depends only on these modules, not on the earlier finite-power interface. All source files were committed, and the existing signed-lift manual finite_power_only workflow was extended for independent reproduction.
 
 The next useful question is a genuine source-specific **upper** complexity restriction or other global obstruction on the residual high-complexity trajectories. More fixed periods or further finite residue scans alone cannot settle that quantifier. For branch-29's authentic positive-root lift, it remains necessary to prove signed tree closure with the precision budget for all feeder parameters, or use a different complete root exclusion.
