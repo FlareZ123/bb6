@@ -102,8 +102,9 @@ theorem clearD_even (variant : Bool) (k : Nat) (r : Stream)
   | zero =>
     simpa [rep] using clearD_zero variant r hr
   | succ k ih =>
-    rw [show 2*(k+1)+5 = 2+(2*k+5) by omega, run_add,
-        clearD_pair variant (2*k) r, Option.bind_some]
+    rw [show 2*(k+1)+5 = 2+(2*k+5) by omega, run_add]
+    rw [show 2*(k+1) = 2*k+2 by omega]
+    rw [clearD_pair variant (2*k) r, Option.bind_some]
     have hr' : (rep false 2 r) 0 = false := by simp [rep]
     rw [ih (rep false 2 r) hr']
     rw [← Box33BinaryCounter.rep_add false (2*k) 2 r]
@@ -117,8 +118,9 @@ theorem clearD_odd (variant : Bool) (k : Nat) (r : Stream) :
   | zero =>
     simpa [rep] using clearD_one variant r
   | succ k ih =>
-    rw [show 2*(k+1)+6 = 2+(2*k+6) by omega, run_add,
-        clearD_pair variant (2*k+1) r, Option.bind_some]
+    rw [show 2*(k+1)+6 = 2+(2*k+6) by omega, run_add]
+    rw [show 2*(k+1)+1 = (2*k+1)+2 by omega]
+    rw [clearD_pair variant (2*k+1) r, Option.bind_some]
     rw [ih (rep false 2 r)]
     rw [← Box33BinaryCounter.rep_add false (2*k+1) 2 r]
     rw [show 2*k+1+2 = 2*(k+1)+1 by omega]
@@ -152,6 +154,7 @@ theorem enterOneRight (k : Nat) (ds : List Digit) :
 theorem carry (variant : Bool) (k : Nat) (ds : List Digit) :
     run variant 2 (atF k (.two :: ds)) =
       some (atF (k+1) ds) := by
+  rw [show 2*(k+1) = 2*k+2 by omega]
   simp [run, step, right, atF, encode, pair,
     Box33BinaryCounter.ones_succ, rep]
 
@@ -180,8 +183,9 @@ theorem oneReturnLeft (k : Nat) (ds : List Digit) :
 theorem pop_rep_false_push (n : Nat) (s : Stream) :
     pop (rep false n (push false s)) = rep false n s := by
   have h : rep false n (push false s) = rep false (n+1) s := by
-    rw [← Box33BinaryCounter.rep_add false n 1 s]
-    rfl
+    calc
+      rep false n (push false s) = rep false n (rep false 1 s) := rfl
+      _ = rep false (n+1) s := (Box33BinaryCounter.rep_add false n 1 s).symm
   rw [h]
   simp [rep]
 
@@ -193,6 +197,7 @@ theorem oneReturnRight (k : Nat) (ds : List Digit) :
   have hr : (push false (push true (push false (encode ds)))) 0 = false := rfl
   rw [clearD_even true k (push false (push true (push false (encode ds))) ) hr]
   rw [pop_rep_false_push]
+  simp only [root, atF]
   rw [encode_zeroes]
   rfl
 
@@ -209,8 +214,11 @@ theorem walk (variant : Bool) (ds : List Digit) (k : Nat) :
     ∃ n ds', 0 < n ∧ run variant n (atF k ds) = some (root ds') := by
   induction ds generalizing k with
   | nil =>
-    have h := zeroReturn variant k []
-    simpa [atF, encode, pair, Box33BinaryCounter.zero_push] using h
+    refine ⟨2*k+10, List.replicate k .zero ++ [.one], by omega, ?_⟩
+    have h : atF k [.zero] = atF k [] := by
+      simp [atF, encode, pair, Box33BinaryCounter.zero_push]
+    rw [← h]
+    exact zeroReturn variant k []
   | cons d ds ih =>
     cases d with
     | zero =>
@@ -231,11 +239,9 @@ theorem never_root (variant : Bool) (n : Nat) (ds : List Digit) :
     intro h
     obtain ⟨k, ds', hk, hr⟩ := walk variant ds 0
     by_cases hnk : n ≤ k
-    · have he : n+(k-n) = k := by omega
-      rw [← he, run_add, h] at hr
+    · rw [show k=n+(k-n) by omega, run_add, h] at hr
       contradiction
-    · have he : k+(n-k) = n := by omega
-      rw [← he, run_add, hr, Option.bind_some] at h
+    · rw [show n=k+(n-k) by omega, run_add, hr, Option.bind_some] at h
       exact ih (n-k) (by omega) ds' h
 
 def blank : Config := ⟨.A, zeros, false, zeros⟩
@@ -294,28 +300,31 @@ theorem project_step (variant : Bool) (z : BB6Coverage.Config) :
     simp [step,Box33Source.project,Box33Source.q,Box33Source.perm,hb] <;> rfl
 
 theorem project_run (variant : Bool) (n : Nat) (z : BB6Coverage.Config) :
-    (rawRun (table variant) n z).map project = run variant n (project z) := by
-  induction n generalizing z with
+    (BB6Coverage.run (table variant) n z).map project = run variant n (project z) := by
+  induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [rawRun,run,Option.bind_map]
-    rw [project_step variant z]
-    cases h : step variant (project z) <;> simp [ih,h]
+    rw [run_add variant n 1, ← ih]
+    simp only [BB6Coverage.run]
+    cases h : BB6Coverage.run (table variant) n z with
+    | none => rfl
+    | some c =>
+      simp only [Option.bind_some, Option.map_some]
+      rw [project_step]
+      simp [run]
 
 theorem compatible_never (variant : Bool) (m : BB6Coverage.Machine)
     (hm : BB6Coverage.compatible (partialTable variant) m) :
     BB6Coverage.NeverHalts m := by
-  intro n hn
-  have hblank : rawRun m n BB6Coverage.blank = none := by
-    simpa [BB6Coverage.haltsWithin] using hn
-  have htab : rawRun (table variant) n BB6Coverage.blank = none := by
-    apply rawRun_ext (partialTable variant) m (table variant) n BB6Coverage.blank hm
-    exact hblank
-  have hproj := congrArg (Option.map project) htab
-  rw [project_run] at hproj
-  have hblank' : run variant n blank = none := by
-    simpa [blank,project,Box33Source.project,Box33Source.q,Box33Source.perm] using hproj
-  exact (never_blank variant n) hblank'
+  have he : m = table variant := funext fun s => hm s _ rfl
+  rw [he]
+  intro n
+  have h := project_run variant n BB6Coverage.blank
+  have hblank : project BB6Coverage.blank = blank := rfl
+  rw [hblank] at h
+  cases hr : BB6Coverage.run (table variant) n BB6Coverage.blank with
+  | none => exact False.elim (never_blank variant n (by simpa [hr] using h.symm))
+  | some c => rfl
 
 #print axioms compatible_never
 end BB6.Agent13.Box33D18V12FrontierCounter
