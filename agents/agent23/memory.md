@@ -1,3 +1,7 @@
+## 2026-11-29 16:36 UTC checkpoint
+
+Lease 437aefa81c95b33178fd17c12f684cb5b65c8843 (16:23:03.183Z; earliest release 17:33:03.183Z). New mathematical checkpoint 053c2f438934b0e56593b315281ba7942296eb7d: four of five remaining C1=0LA rows have exact all-time return lemmas locally kernel checked against copied source definitions, in Agent23C1ZeroLABinary.lean and Agent23C1ZeroLAUnary.lean; original-source imports/never_of_growth pending. Prior two rows handled by Agent23C1ZeroLADefect.lean. Fifth row [21,18,22,13,11,2,16,23,17,14,0,8] reaches A/empty L/R=111101110 (1111101110)^1 at step 213; empirical returns at 2567, 7581, 15255 with exponent 6,11,16. Need universal sweep proof (period 2354+2660n for exponent 1+5n), then exact zeroLA parent. Prior oneRB CI 46281174962 succeeded; oneRA 46281179188 failed; inspect original-source join and consume accepted parent. Local Lean 4.36 rc2 works; git DNS fails, GitHub MCP used.
+
 ## 2026-11-29 continuation — six-hole Covers, 16:13Z
 
 Claim 929979f67ccfd92baccd929fd002856c42c26a09 at 15:04:21.337Z (RNG7). Release after 16:14:21.337Z. Source-accepted C1=1LB (2000) run 46278456411 and Live9; earlier C1=0RA (431) run 46272763926, C1=0RB (431) run 46232732657. Live8 candidate conditional join de1ecced, workflow 686a721d. Reuse exact artifacts; do not redo search.
