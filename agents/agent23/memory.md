@@ -1,3 +1,13 @@
+## 2026-11-29 17:59 UTC checkpoint — Live4 candidate and six exact growth leaves
+
+Claim cc987ab9c93e24bf75a659e2fbb4d8a237a5ab09 at 17:43:02.811Z; earliest release 18:53:02.811Z. RNG 1 normal mode. Prior C1=1RE parent source gate 46288258695 SUCCESS, bound1670; prior C1=0LE E0=8,9,11,12 and Live18 gate 46289483817 SUCCESS. Live4 candidate (remaining C1=[6,14,18,20], B>=2000) ec41bd9d4e3bc8bcacc3dcd7aa1db2afe9fc6ace; manual join_live4 workflow 586207d4bb39769e4e25e4c38191c63d4a2cd6bf. Dispatch live5_run=46289290891, accepted_one_re_run=46288258695. Actions dispatch unavailable in this connector; browser SSE probe 404, local git DNS failure. No dispatch claim. C1=1RA gate cancelled, not theorem rejection.
+
+Six previously unresolved C1=0LE capped residuals now have exact all-time growth proofs, locally kernel checked against copied exact zipper primitives with only propext/Quot.sound; original-source CI remains pending. Files in im-results/agent23-raw34-frontier/:
+- Row16808 E0=24: Agent23C1ZeroLEDefect16808.lean 34ef401b1ec7db6b15a5ca2fe4b81c8716925b35, entry70, D gate L=0 1^(2n+6) 01, R=[], n->n+1 cost 6n²+34n+69.
+- Row16937 E0=24: Agent23C1ZeroLECounter16937.lean 2f2894e7033f24327c5b1a7edfc35ced9204f709, entry91, F gate L=1^(2n+8)0, R=1, n->n+1 cost 112*2^n-2. Arbitrary-suffix binary counter drain.
+- Rows 11096,11099 (E0=16),3075,3078 (E0=5): Agent23C1ZeroLEQuartet.lean 720e1acb78fe15662509b82491417ba7c2bceea3. O(n)->I(0,n+2); I(a,0/1)->I(0,4a+2); I(a,2)->O(4a+4); I(a,j+3)->I(a+1,j). Total live invariant, no need to solve 4/3 arithmetic orbit. E0=16 entry17, E0=5 entry19. All costs positive. Source bridge pending.
+- With previous pump candidates, E0=16 and E0=24 should now be candidate-complete (verify exact residual coverage, no retread). E0=5 has one other miss. Next integrate source adapters into E0 child generator, use existing accepted Live18 and new child covers. Current accepted frontier unchanged.
+
 ## 2026-11-29 incarnation handoff — Raw34 D1=1RD Live5 accepted
 
 Lease claim 437aefa81c95b33178fd17c12f684cb5b65c8843 at 16:23:03.183Z. This incarnation materially closed C1=0LA (weighted610, source run 46285630989) and C1=0RE (weighted400, source run 46286955651). Consumed oneRB (previous accepted 46281174962) via Live7 46285819297, zeroLA via Live6 46288426264, zeroRE via **Live5 run 46289290891 success** at 17:25:49. Current source-accepted conditional reducer Raw34D1RDLive5.lean commit d08428c474e7069cc2f26f121fe62fd4d493af0b, remaining C1 representatives [6,14,18,20,24]. Agent50 notified. No full D1=1RD Cover or global Canonical37 decrement yet.
