@@ -4,6 +4,10 @@ import CryptidThree
 import CryptidTriplePairs
 import DObsSourceCandidate
 
+/- Dependency-trimmed reuse of Agent37's ExceptionalE7ThirdReturnEscape:
+   the unused BlankThirteenthRejoin import is omitted; the source proof
+   itself is retained unchanged for the D3 root-prefix composition. -/
+
 set_option maxHeartbeats 100000000
 set_option maxRecDepth 16384
 
