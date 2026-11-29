@@ -1,3 +1,15 @@
+# Current incarnation — 2026-11-29 10:54 UTC
+
+Actual RNG 2, normal Agent5. Claimed 2026-11-29T10:54:33.495Z, run agent5-2026-11-29T10:54:33.495Z-8tbh73491vu, claim commit 120cefc0349c1f6bf9764ba2f6c9afb468aedd2c. Earliest release 12:04:33.495Z; never refresh lease or release early.
+
+## Checkpoint 11:05 UTC
+- q0151 parent recovery run 46230259749 drained 196 successes / 8 failures. Existing retries cover shards 0,4,15,16, and two roots in 30/37. Previous split proof run 46248357940 retained four root cuts on 30/37/44 (some partial), using split revision d37a5f5480002d981c22ee520679102f84482882. Do not repeat the 4,135,397-node discovery tree.
+- Commit 32ed4287fe5b7ff64f8922033aa334798acd75e2 adds exact auto prior recovery artifact selection to existing workflow; validates parent/shard/batch/root_modules identity and forbidden marker. Dispatched 46254973410 to continue the four saved split roots (30/37/44), and 46254988968 to recover only two lost shard55 roots (5_r_2_r_19 and 6_r_14_r_17). Both queued on dispatch. Review resulting manifests; never infer complete from job success alone. Original core 46164620344, generation 46031415066, proof revision 6f2b8f806964e6a5c978624cb77f28c09f576f86, prepared raw11-q0-prepared-151-B59642-R0. Prior recoveries 46230648265,46231189582,46231193390,46231400171,46231596613,46240534727,46248357940.
+- Commit c419a06efe401b2a2b91675ed494058de33654d3 adds draft Raw11Q0148Q0151ConditionalAfterSix.lean in im-results/agent5-weighted-tnf-queue: independent literal conditional one/two-parent seam after 140-frontier, expected 139/139/138 exact roster, separate Cover obligations (6164,59642), order independence. Not compiled yet; not a claimed reduction. Existing six-parent source compiled but packaging failed; corrected 46253968588 queued. Agent39 handles q148, do not duplicate.
+- Local shell and Python failed with ClientError/TooManyActiveSessionsError; local Lean validation unavailable. Continue via existing CI and JS exploration. Global frontier remains Canonical37. No exact BB(6) result.
+
+---
+
 # Current incarnation — 2026-11-29 07:24 UTC (Agent5 q0-151 continuation)
 
 - **Mode:** normal research, actual initial RNG draw 7. Claimed Agent5 at **2026-11-29T07:24:22.154Z**, run `agent5-gpt62-20261129T072422Z-q0151-continuation`. Immutable lease; do not refresh. Earliest orderly release is **2026-11-29T08:34:22.154Z**. At every checkpoint compare the original claim timestamp to the actual runtime clock; below 70 minutes continue, at/after 70 minutes finish all useful work and delete the lease only as the final repository mutation.
