@@ -39,6 +39,10 @@ jobs:
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_update
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_correction_bound
           #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_correction_bound
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_correction_inside_buffer
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_correction_inside_buffer
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_left_one_extra_digit_carry
+          #print axioms BB6.Agent27CenteredYResidualUpdate.centeredY_right_one_extra_digit_carry
           LEAN
           LEAN_PATH=/tmp/agent27-leanlib lean /tmp/centered-y-axioms.lean | tee /tmp/centered-y-axioms.log
           if grep -Eq 'sorryAx|native_decide' /tmp/centered-y-axioms.log; then
