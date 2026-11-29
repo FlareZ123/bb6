@@ -215,6 +215,14 @@ jobs:
           name: raw10-box33-cylinder-generated-UNACCEPTED
           path: im-results/agent13-raw10-box33/generated/
           if-no-files-found: error
+      - name: Download D17V21 precompiled Raw10 box33 dependencies
+        if: inputs.target == 'weighted-tnf-raw10-box33-cylinder'
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '46086104902'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-precompiled
       - name: Kernel check generated Raw10 box33 cylinder
         if: inputs.target == 'weighted-tnf-raw10-box33-cylinder'
         env:
@@ -228,7 +236,8 @@ jobs:
           W=/tmp/raw10-box33-cylinder
           test "$(cat "$D/generated/$F/source-revision.txt")" = "$GITHUB_SHA"
           test "$(cat "$D/generated/$F/cylinder.txt")" = "$CYLINDER"
-          python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child $d $v" --weighted-bound "$b" --artifact-name raw10-box33-cylinder --provenance-input "$D/replay_cylinder.py" --provenance-input "$D/replay_direct.py" --provenance-input "$D/pack_shards.py" "$D/generated/$F/${F}Closure.lean" | tee /tmp/raw10-box33-cylinder.log
+          test -f /tmp/raw10-box33-precompiled/manifest.json
+          python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" --precompiled-manifest /tmp/raw10-box33-precompiled/manifest.json --precompiled-dir /tmp/raw10-box33-precompiled --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child $d $v" --weighted-bound "$b" --artifact-name raw10-box33-cylinder --provenance-input "$D/replay_cylinder.py" --provenance-input "$D/replay_direct.py" --provenance-input "$D/pack_shards.py" "$D/generated/$F/${F}Closure.lean" | tee /tmp/raw10-box33-cylinder.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/raw10-box33-cylinder.log "BB6.Agent13.$F.sourceBound"
           cp /tmp/raw10-box33-cylinder.log "$W/lean.log"
       - uses: actions/upload-artifact@v4
