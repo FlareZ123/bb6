@@ -1,5 +1,5 @@
 {
-  "status": "Candidate-only B1=0LB frontier bank derived from Agent38's exact literal registry; all source modules must be checked in the strict parent source closure before any acceptance claim.",
+  "status": "Candidate-only B1=0LB frontier bank plus nine separately source-accepted external theorem modules; strict 723-leaf replay and parent source closure remain pending.",
   "branch": "0LB",
   "pump": [],
   "far": [],
@@ -168,5 +168,101 @@
   "source_bank_sha": "c06fdad1bf87852ce9d1cd2370eb62f3301cf959",
   "candidate_literal_count": 22,
   "physical_completion_mass": 20350,
-  "note": "The 22 rows are exact table candidates, not accepted proofs. The strict canonical parent generator must establish that they cover the complete residual leaf set and compile every module."
+  "note": "The 22 rows are exact table candidates, not accepted proofs. The strict canonical parent generator must establish that they cover the complete residual leaf set and compile every module.",
+  "accepted_external": [
+    [
+      155,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_1RA1LC_---1RE",
+      "Raw44Scan155",
+      "BB6Coverage.Agent16.Raw44Scan155.table",
+      "BB6Coverage.Agent16.Raw44Scan155.never"
+    ],
+    [
+      214,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LC1LD",
+      "Raw44Scan214",
+      "BB6Coverage.Agent16.Raw44Scan214.table",
+      "BB6Coverage.Agent16.Raw44Scan214.never"
+    ],
+    [
+      215,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD0LA",
+      "Raw44B10LBTokenCounter",
+      "BB6.Agent38Raw44B10LBTokenCounter.table .m215",
+      "BB6.Agent38Raw44B10LBTokenCounter.never .m215"
+    ],
+    [
+      217,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LD1LD",
+      "Raw44B10LBTokenCounter",
+      "BB6.Agent38Raw44B10LBTokenCounter.table .m217",
+      "BB6.Agent38Raw44B10LBTokenCounter.never .m217"
+    ],
+    [
+      218,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RA_1LF0LA",
+      "Raw44B10LBTokenCounter",
+      "BB6.Agent38Raw44B10LBTokenCounter.table .m218",
+      "BB6.Agent38Raw44B10LBTokenCounter.never .m218"
+    ],
+    [
+      234,
+      "1RB1RD_1RC0LB_0RD0RE_1LD1LB_---1RF_1RA0LA",
+      "Raw44Scan234",
+      "BB6Coverage.Agent16.Raw44Scan234.table",
+      "BB6Coverage.Agent16.Raw44Scan234.never"
+    ],
+    [
+      271,
+      "1RB1RD_1RC0LB_0RD0RE_1LD1LB_---1RF_1RA1LD",
+      "Raw44Scan271",
+      "BB6Coverage.Agent16.Raw44Scan271.table",
+      "BB6Coverage.Agent16.Raw44Scan271.never"
+    ],
+    [
+      612,
+      "1RB1LD_1RC0LB_0RD1RE_1LD1LB_---0RF_0RB1RA",
+      "Raw44Scan612",
+      "BB6Coverage.Agent16.Raw44Scan612.table",
+      "BB6Coverage.Agent16.Raw44Scan612.never"
+    ],
+    [
+      619,
+      "1RB1LD_1RC0LB_0RD1RE_1LD1LB_---0RF_1RB1RA",
+      "Raw44Scan619",
+      "BB6Coverage.Agent16.Raw44Scan619.table",
+      "BB6Coverage.Agent16.Raw44Scan619.never"
+    ]
+  ],
+  "accepted_external_count": 9,
+  "accepted_external_audits": [
+    {
+      "leaves": [
+        155,
+        214,
+        234,
+        271,
+        612,
+        619
+      ],
+      "workflow_run": 46304520324,
+      "source_head": "37861e79f7a056cf09d7322a49c66c6edd69007f",
+      "source_commit": "a725fd216e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "leaves": [
+        215,
+        217,
+        218
+      ],
+      "workflow_run": 46300781577,
+      "source_file": "im-results/agent38-raw43-pair/Raw44B10LBProofAudit.lean",
+      "source_module": "im-results/agent38-raw43-pair/Raw44B10LBTokenCounter.lean"
+    }
+  ]
 }
