@@ -1,5 +1,5 @@
 name: Agent7 Raw36 direct D1 full original-source proof
-run-name: Direct D1=${{ inputs.index }} exact Lean source gate
+run-name: ${{ inputs.recipe }} D1=${{ inputs.index }} D100=${{ inputs.d100_target }} child=${{ inputs.child }}
 on:
   workflow_dispatch:
     inputs:
@@ -502,6 +502,25 @@ jobs:
           print('Repaired',sum(x['replacements'] for x in changes),'skipped-child proofs in',len(changes),'modules')
           PY
             repair_opts=(--provenance-input /tmp/d100-source/skip-proof-repair.json)
+            # The archived joint exposure wrapper omitted the namespace of
+            # WeightedBound. Repair only that import scope, preserving every
+            # proposition, witness, and previously accepted child's source.
+            python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('/tmp/d100-source/Raw36D100TwoBounds.lean')
+          old=p.read_bytes()
+          needle=b'open BB6Coverage\n'
+          assert old.count(needle)==1
+          new=old.replace(needle,b'open BB6Coverage BB6.Agent13BlankDelay\n')
+          p.write_bytes(new)
+          d=lambda b: hashlib.sha256(b).hexdigest()
+          (p.parent/'joint-scope-repair.json').write_text(json.dumps(
+              {'module':p.stem,'before':d(old),'after':d(new),
+               'rule':'open BB6.Agent13BlankDelay for WeightedBound'},
+              sort_keys=True,indent=2)+'\n')
+          PY
+            repair_opts+=(--provenance-input /tmp/d100-source/joint-scope-repair.json)
           fi
           lean --version | grep -F '4.36.0-rc2'
           if [[ "$D100_TARGET" == all ]]; then
