@@ -27,7 +27,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
+        options: ["none", "f412-f1-tree", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-branch", "raw46-after1lb0rb"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -38,6 +38,14 @@ on:
         description: "Accepted Raw46 C1=1LB source-closure run used for root assembly"
         type: string
         default: "46241012064"
+      f412_tree_move:
+        description: "F412 F1 tree move id (0..23) when preparation_profile=f412-f1-tree"
+        type: number
+        default: 22
+      f412_tree_visit_budget:
+        description: "Maximum visited nodes for the bounded F412 F1 tree search"
+        type: number
+        default: 6000
 
 permissions:
   actions: read
@@ -136,12 +144,33 @@ jobs:
           MIN_THEOREMS: ${{ inputs.minimum_theorems }}
           PREPARATION_PROFILE: ${{ inputs.preparation_profile }}
           RAW40_CHILD: ${{ inputs.raw40_child }}
+          F412_TREE_MOVE: ${{ inputs.f412_tree_move }}
+          F412_TREE_VISIT_BUDGET: ${{ inputs.f412_tree_visit_budget }}
         run: |
           set -euo pipefail
           [[ "$PROOF_ROOT" =~ ^im-results/[a-zA-Z0-9_./-]+\.lean$ ]]
           [[ "$PROOF_ROOT" != *..* ]]
           if [[ "$PREPARATION_PROFILE" == "none" || "$PREPARATION_PROFILE" == "coverage-generators" ]]; then
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "f412-f1-tree" ]]; then
+            [[ "$F412_TREE_MOVE" =~ ^[0-9]+$ ]]
+            [[ "$F412_TREE_VISIT_BUDGET" =~ ^[0-9]+$ ]]
+            test "$F412_TREE_MOVE" -ge 0
+            test "$F412_TREE_MOVE" -le 23
+            test "$F412_TREE_VISIT_BUDGET" -ge 5001
+            test "$F412_TREE_VISIT_BUDGET" -le 20000
+            move=$F412_TREE_MOVE
+            write=0
+            if (( move >= 12 )); then write=1; fi
+            rem=$((move % 12))
+            dir=L
+            if (( rem >= 6 )); then dir=R; fi
+            states=(A B C D E F)
+            state=${states[$((rem % 6))]}
+            expected="im-results/agent26-proof-witness/F412TreeF1${write}${dir}${state}.lean"
+            test "$PROOF_ROOT" = "$expected"
+            test -f im-results/agent26-proof-witness/generate-f412-tree-f1.cjs
+            test -f im-results/agent26-proof-witness/F412F1OpenManifest.json
           elif [[ "$PREPARATION_PROFILE" == "raw36-d112" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent18-raw36-d112-far/generated/Raw36D112Cover.lean|im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean) ;;
@@ -249,6 +278,40 @@ jobs:
           test "$MIN_THEOREMS" -le 10000
           git rev-parse HEAD
           if test -f "$PROOF_ROOT"; then sha256sum "$PROOF_ROOT"; fi
+      - name: Generate bounded F412 F1 finite tree
+        if: ${{ inputs.preparation_profile == 'f412-f1-tree' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+          F412_TREE_MOVE: ${{ inputs.f412_tree_move }}
+          F412_TREE_VISIT_BUDGET: ${{ inputs.f412_tree_visit_budget }}
+        run: |
+          set -euo pipefail
+          cd im-results/agent26-proof-witness
+          node generate-f412-tree-f1.cjs "$F412_TREE_MOVE" | tee /tmp/f412-f1-tree.jsonl
+          python3 - <<'PY'
+          import json, os, pathlib
+          root_name = pathlib.Path(os.environ["PROOF_ROOT"]).name
+          manifest = json.loads(pathlib.Path("F412F1OpenManifest.json").read_text())
+          entries = manifest if isinstance(manifest, list) else list(manifest.values())
+          baseline = next(x for x in entries if x.get("file") == root_name)
+          lines = pathlib.Path("/tmp/f412-f1-tree.jsonl").read_text().splitlines()
+          generated = json.loads(next(x for x in reversed(lines) if x.strip().startswith("{")))
+          assert generated["file"] == root_name, (generated["file"], root_name)
+          def frontier_volume(keys):
+              total = 0
+              for key in keys:
+                  if len(key) != 36:
+                      raise SystemExit(f"unexpected F412 table key length: {len(key)}")
+                  holes = sum(key[i:i+3] == "---" for i in range(0, 36, 3))
+                  total += 25 ** holes
+              return total
+          old_volume = frontier_volume(baseline["open"])
+          new_volume = frontier_volume(generated["open"])
+          if new_volume >= old_volume:
+              raise SystemExit(f"F412 F1 search did not reduce open-machine volume: {old_volume} -> {new_volume}")
+          print(f"PASS: {root_name} frontier volume {old_volume} -> {new_volume}; open leaves {len(baseline['open'])} -> {len(generated['open'])}; stats={generated['stats']}")
+          PY
+          test -s "$PROOF_ROOT"
       - name: Install pinned Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -677,6 +740,10 @@ jobs:
             provenance+=(--provenance-input im-results/agent13-coverage/BB6Coverage.lean.xz.b64)
             provenance+=(--provenance-input im-results/agent13-coverage/unpack.py)
             provenance+=(--provenance-input /tmp/raw46-oneLB-precompiled/manifest.json)
+          elif [[ "$PREPARATION_PROFILE" == "f412-f1-tree" ]]; then
+            provenance+=(--provenance-input im-results/agent26-proof-witness/generate-f412-tree-f1.cjs)
+            provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1OpenManifest.json)
+            provenance+=(--provenance-input im-results/agent26-proof-witness/F412F1UnaryFamily.lean)
           fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/lean-source-closure/compiled \
@@ -839,6 +906,23 @@ jobs:
           assert root["source_path"] == "im-results/agent12-raw46/Raw46RootAfter1LB0RB.lean"
           print("PASS: exact Raw46 root table, eight-child theorem and both child dependencies")
           PY
+      - name: Commit improved F412 F1 finite tree after kernel and axiom audit
+        if: ${{ success() && inputs.preparation_profile == 'f412-f1-tree' }}
+        env:
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          git config user.name "Agent 26"
+          git config user.email "agent26@users.noreply.github.com"
+          git add "$PROOF_ROOT"
+          if git diff --cached --quiet; then
+            echo "No improved F412 F1 tree source to commit"
+            exit 1
+          fi
+          git commit -m "Agent 26: extend F412 F1 finite-tree frontier"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
       - name: Commit generated Raw40 A1LC 1RA source after kernel and axiom audit
         if: ${{ inputs.preparation_profile == 'raw40-a1lc-child' }}
         run: |
@@ -913,6 +997,8 @@ jobs:
             /tmp/lean-source-closure/manifest.json
             /tmp/lean-source-closure/compile.log
             /tmp/lean-source-closure/axioms.log
+            /tmp/f412-f1-tree.jsonl
+            ${{ inputs.root }}
             /tmp/raw40-a1lc-1ra/
             im-results/agent18-raw36-d112-far/generated/
             im-results/agent5-weighted-tnf-queue/Q0151FiniteCertificate.lean
