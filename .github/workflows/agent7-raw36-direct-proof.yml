@@ -773,19 +773,20 @@ jobs:
           if [[ "$INDEX" == "22" ]]; then
             echo "D122 exact residual leaves:"
             cat /tmp/recent-source/missing.txt
-            cat > /tmp/recent-source/Raw36D122BaseFourAudit.lean <<'LEAN'
-          import Raw36D122BaseFour
-          import Raw36D122BaseFourSpecializations
-          #print axioms BB6.Agent29D122BaseFour.never
-          #print axioms BB6.Agent29D122BaseFourVariants.never
-          #print axioms BB6.Agent29D122BaseFourSpecializations.LC.never
-          #print axioms BB6.Agent29D122BaseFourSpecializations.LD.never
-          #print axioms BB6.Agent29D122BaseFourSpecializations.LE.never
-          #print axioms BB6.Agent29D122BaseFourSpecializations.RD.never
-          #print axioms BB6.Agent29D122BaseFourSpecializations.RE.never
-          LEAN
-            roots+=("/tmp/recent-source/Raw36D122BaseFourAudit.lean")
-            provenance+=(--provenance-input im-results/agent29-raw36-d122-counter/manual-extra-d122.json)
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path("im-results/agent29-raw36-d122-counter/manual-extra-d122.json").read_text())
+          assert rows and all(row[1][0] == "h" for row in rows)
+          modules = sorted({row[1][1] for row in rows})
+          theorem_names = sorted({row[1][2] + ".never" for row in rows})
+          lines = [f"import {name}" for name in modules]
+          lines += [""] + [f"#print axioms {name}" for name in theorem_names]
+          Path("/tmp/recent-source/Raw36D122ManualBankAudit.lean").write_text("\n".join(lines) + "\n")
+          print(f"Auditing {len(rows)} exact D122 proofs from {len(modules)} source modules")
+          PY
+          roots+=("/tmp/recent-source/Raw36D122ManualBankAudit.lean")
+          provenance+=(--provenance-input im-results/agent29-raw36-d122-counter/manual-extra-d122.json)
           fi
           read -r B table < <(python - "$report" "$TARGET" "$stem" <<'PY'
           import json,re,sys
