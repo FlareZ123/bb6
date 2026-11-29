@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-29T20:55:49.747Z",
+  "purpose": "Exact dependency manifest for the source-accepted Raw49 seven-hole parent Cover and its prepared Canonical35-to-34 consumer.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "source_revision": "3258817fa41ac69bc21342a23eb832dd7ff2ea36",
+  "parent_cover": {
+    "run_id": 46273928926,
+    "run_url": "https://github.com/FlareZ123/bb6/actions/runs/46273928926",
+    "conclusion": "success",
+    "theorem": "BB6.Agent7Raw49Complete.cover",
+    "weighted_bound": 7014
+  },
+  "dependencies": {
+    "progress97_base": {
+      "run_id": 46052879709,
+      "artifact_id": 15227592839,
+      "name": "raw49-progress-proof-97",
+      "size_bytes": 349480041,
+      "sha256": "sha256:fa3a5d7d8f9188df82d9e0a9482f79f9e6f6c5cf75ac8c9b2bf7c8e7d997a78a",
+      "expired": false
+    },
+    "progress95_delta": {
+      "run_id": 46065382754,
+      "artifact_id": 15230409306,
+      "name": "raw49-progress-95-delta",
+      "size_bytes": 65475899,
+      "sha256": "sha256:370d70ff915e5cb8be595f559e8ba1f60473576ab8248dc3b0c31d78666e7f96",
+      "expired": false
+    },
+    "common_witnesses": {
+      "run_id": 46273928926,
+      "artifact_id": 15315447411,
+      "name": "raw49-transfer-witnesses",
+      "size_bytes": 11674508,
+      "sha256": "sha256:54f76f88d3e53b839b5a8fbf227637fd7b6682943573df41d6f74c2335067410",
+      "expired": false
+    },
+    "child_shards": [
+      {
+        "index": 0,
+        "run_id": 46273928926,
+        "artifact_id": 15315858471,
+        "name": "raw49-transfer-child-0",
+        "size_bytes": 128212148,
+        "sha256": "sha256:aec16027bfe610af39be93c243cdcd4e0a12ae105b1e68ed53a0b12385babaf2",
+        "expired": false
+      },
+      {
+        "index": 1,
+        "run_id": 46273928926,
+        "artifact_id": 15316120882,
+        "name": "raw49-transfer-child-1",
+        "size_bytes": 94602513,
+        "sha256": "sha256:5ae9af6e7f0f0ce22da8b58a4971d70c2e6282a6105cd6a8fb6d2ba0787ff8d5",
+        "expired": false
+      },
+      {
+        "index": 2,
+        "run_id": 46273928926,
+        "artifact_id": 15315529326,
+        "name": "raw49-transfer-child-2",
+        "size_bytes": 79515659,
+        "sha256": "sha256:20ee6c964547a734c15c8f97d802578a12ec6fc3ba457769e4bd95ce3153ad47",
+        "expired": false
+      },
+      {
+        "index": 3,
+        "run_id": 46273928926,
+        "artifact_id": 15315569175,
+        "name": "raw49-transfer-child-3",
+        "size_bytes": 70153471,
+        "sha256": "sha256:17b06e81938d98f203c429645c47fc2c90286ba48febca4a7e858d1a9b534a22",
+        "expired": false
+      },
+      {
+        "index": 4,
+        "run_id": 46273928926,
+        "artifact_id": 15315883061,
+        "name": "raw49-transfer-child-4",
+        "size_bytes": 100518033,
+        "sha256": "sha256:0e690dea80f7ea6e2d76f90f469966fb0ec8c5f37c1fb285bc7037b1d18e7055",
+        "expired": false
+      },
+      {
+        "index": 5,
+        "run_id": 46273928926,
+        "artifact_id": 15315749080,
+        "name": "raw49-transfer-child-5",
+        "size_bytes": 90761480,
+        "sha256": "sha256:bbc852758350a884c460ad8114b8cde4939eadeb81f0d7bdcd5d6c57da69698d",
+        "expired": false
+      },
+      {
+        "index": 6,
+        "run_id": 46273928926,
+        "artifact_id": 15316820050,
+        "name": "raw49-transfer-child-6",
+        "size_bytes": 50802558,
+        "sha256": "sha256:e2f38eb902648e5d6f1a21d958c940c0fa5a3d8a751cb3ced185520ccb1b26da",
+        "expired": false
+      },
+      {
+        "index": 7,
+        "run_id": 46273928926,
+        "artifact_id": 15316432369,
+        "name": "raw49-transfer-child-7",
+        "size_bytes": 90942326,
+        "sha256": "sha256:03e7aba9f6f24eee677d3393b3d0817060ae03e1b8d1a28480e2cc8c496bb06a",
+        "expired": false
+      },
+      {
+        "index": 8,
+        "run_id": 46273928926,
+        "artifact_id": 15316762558,
+        "name": "raw49-transfer-child-8",
+        "size_bytes": 82188914,
+        "sha256": "sha256:7da3f2fbc77f1fc645866aaa967ee0933e2d2dbddd1134d0c2d23213a740ddaa",
+        "expired": false
+      },
+      {
+        "index": 9,
+        "run_id": 46273928926,
+        "artifact_id": 15315949917,
+        "name": "raw49-transfer-child-9",
+        "size_bytes": 71284809,
+        "sha256": "sha256:21936c13982284ebb9bd62f063a7d945dd0688f44a033c84b5cdf8d9815e0360",
+        "expired": false
+      },
+      {
+        "index": 10,
+        "run_id": 46273928926,
+        "artifact_id": 15316738586,
+        "name": "raw49-transfer-child-10",
+        "size_bytes": 112140118,
+        "sha256": "sha256:fdd6a5a2ef2f6f5a50d40a8dc17af302b150a47ab609831d899e76d06c061c2e",
+        "expired": false
+      },
+      {
+        "index": 11,
+        "run_id": 46273928926,
+        "artifact_id": 15316268133,
+        "name": "raw49-transfer-child-11",
+        "size_bytes": 89976559,
+        "sha256": "sha256:6722bf2f68979cdf659f89e7c4518c52ff110dea720f07096c6f0e30807a1bbd",
+        "expired": false
+      },
+      {
+        "index": 12,
+        "run_id": 46273928926,
+        "artifact_id": 15316849150,
+        "name": "raw49-transfer-child-12",
+        "size_bytes": 116084532,
+        "sha256": "sha256:b28e6e3b079ee7d95e8bf35a21cfcbcd6627978e4ed7a1fbf3bf593336e7ac47",
+        "expired": false
+      },
+      {
+        "index": 13,
+        "run_id": 46273928926,
+        "artifact_id": 15316483287,
+        "name": "raw49-transfer-child-13",
+        "size_bytes": 83510207,
+        "sha256": "sha256:d0ab0223a5a2327cc1d2fd16ecf1f4bc880103dd04339e184dc2f02ce333296b",
+        "expired": false
+      },
+      {
+        "index": 14,
+        "run_id": 46273928926,
+        "artifact_id": 15316273848,
+        "name": "raw49-transfer-child-14",
+        "size_bytes": 83671245,
+        "sha256": "sha256:b113d6163f0529e8ae3c7c4c7e5f6ae1dd92002b8563f631cac1bd8cfd2f3e95",
+        "expired": false
+      },
+      {
+        "index": 15,
+        "run_id": 46273928926,
+        "artifact_id": 15316573249,
+        "name": "raw49-transfer-child-15",
+        "size_bytes": 83704045,
+        "sha256": "sha256:566db9d1d91227a417c677d7a5391703ae9efdbf569feb23f9b120b371828883",
+        "expired": false
+      },
+      {
+        "index": 16,
+        "run_id": 46273928926,
+        "artifact_id": 15317103689,
+        "name": "raw49-transfer-child-16",
+        "size_bytes": 75303382,
+        "sha256": "sha256:2327cd9530aa416db09d543a9d0008256100020e852cb3ae7121edce331b7561",
+        "expired": false
+      },
+      {
+        "index": 17,
+        "run_id": 46273928926,
+        "artifact_id": 15317432706,
+        "name": "raw49-transfer-child-17",
+        "size_bytes": 100094435,
+        "sha256": "sha256:458bc22deacfe5c5c0e8d17ee7964b1b8291c43177a65215c1df073d489a1c0d",
+        "expired": false
+      },
+      {
+        "index": 18,
+        "run_id": 46273928926,
+        "artifact_id": 15318146983,
+        "name": "raw49-transfer-child-18",
+        "size_bytes": 108582448,
+        "sha256": "sha256:cf41272f4c19c578aac95a3d31b91ddb0619a55c30c767927f3ac4a9ac34cabc",
+        "expired": false
+      }
+    ],
+    "aggregate": {
+      "run_id": 46273928926,
+      "artifact_id": 15317864175,
+      "name": "raw49-transfer-aggregate",
+      "size_bytes": 246754,
+      "sha256": "sha256:928ff75f3a945e44cb5ce607738cec0489aa07f76e71d08ff027d888010d1e1f",
+      "expired": false
+    }
+  },
+  "reconstruction": {
+    "existing_workflow": ".github/workflows/agent7-raw49-transfer.yml",
+    "existing_join_script": "im-results/agent7-raw49-transfer/build_transfer.py",
+    "invocation": "python im-results/agent7-raw49-transfer/build_transfer.py join <base-dir> <delta-dir> <witness-dir> <output-dir> <child-shard-dir-0> ... <child-shard-dir-18>",
+    "required_child_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "lean_path_order": "child shard directories, then witness, delta, base",
+    "output": "Raw49Complete.lean and Raw49Complete.olean",
+    "trust_checks": "build_transfer.py rejects axiom profiles outside propext, Classical.choice, Quot.sound and rejects sorryAx/native_decide",
+    "warning": "The aggregate artifact is not dependency-closed. Preserve and provide the complete base+delta+witness+19-child+aggregate union."
+  },
+  "consumer_import_order": [
+    "Compile im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean against the authenticated Canonical37 closure.",
+    "Compile im-results/agent24-raw49-canonical35/Raw49AfterCanonical35Conditional.lean against the authenticated Raw43/Canonical35 module and the membership module.",
+    "Compile im-results/agent24-raw49-canonical35/Raw49Canonical34AfterRaw43.lean with Raw49Complete, Raw49Cut, and the complete Raw49 dependency union."
+  ]
+}

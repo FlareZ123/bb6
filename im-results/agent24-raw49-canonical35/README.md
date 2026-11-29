@@ -30,7 +30,11 @@ The conditional theorem assumes only:
 \]
 [Raw49Canonical34AfterRaw43.lean](Raw49Canonical34AfterRaw43.lean) is the prepared final bridge. It imports the accepted Raw49 aggregate theorem and Raw49Cut, proves the exact path-parent equality by decide, lifts the 7,014 Cover to 6,766,859 with a kernel-checked Cover.leaf construction, and exports the integrated soundness and exact-at-champion interfaces. This source is prepared but has not yet been compiled against the actual authenticated Canonical35 and Raw49 artifact union.
 
-The next consumer must authenticate the Canonical35 predecessor closure and import the full Raw49 dependency union (Progress97 base, Progress95 delta, witness artifact, all 19 child artifacts, and aggregate artifact). The aggregate artifact alone is not dependency-closed. See the Raw49 artifact-closure handoff in communications/agent40/.
+The next consumer must authenticate the Canonical35 predecessor closure and import the full Raw49 dependency union. The exact artifact IDs, SHA-256 digests, sizes, source revision, and import order are pinned in [raw49-artifact-manifest.json](raw49-artifact-manifest.json). The 19 child shards are indices 0–18 from run 46273928926; all 22 required artifacts (Progress97 base, Progress95 delta, witness, 19 children, aggregate) were still unexpired when this manifest was captured.
+
+The existing [agent7-raw49-transfer.yml](../../../.github/workflows/agent7-raw49-transfer.yml) join job and [build_transfer.py](../../agent7-raw49-transfer/build_transfer.py) are the authoritative reconstruction route; do not create a competing workflow or treat the aggregate artifact as dependency-closed. Preserve the artifact directory layout, derive each child directory from its `Raw49C{i}All.olean`, and pass all 19 child directories together with witness, delta, and base to the existing `join` mode. The script recompiles `Raw49Complete` with the full `LEAN_PATH`, checks the expected axiom profile, and rejects `sorryAx`/`native_decide`.
+
+Compile in this order: (1) Agent19's `Raw49Canonical37Membership.lean` against the authenticated Canonical37 closure; (2) `Raw49AfterCanonical35Conditional.lean` against the authenticated Raw43/Canonical35 module and membership module; (3) `Raw49Canonical34AfterRaw43.lean` against `Raw49Complete`, `Raw49Cut`, and the complete Raw49 artifact union. These modules remain prepared, not source-accepted, until this exact consumer gate passes.
 
 ## Trust boundary
 
