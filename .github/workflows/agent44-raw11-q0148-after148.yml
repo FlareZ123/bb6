@@ -600,17 +600,38 @@ jobs:
           sha256sum "$src" > /tmp/build/joint-source-sha256.txt
           lean --version > /tmp/build/joint-toolchain.txt
 
-          # This source leaf bank is tracked as Lean source, not included in the
-          # frozen proof-object bundles above. Compile it against the same pinned
-          # FastPhaseTree closure before importing its exact table identities.
-          leaf_dep_src=im-results/agent44-raw11-holdouts/Agent44Extra11Finite.lean
-          leaf_dep_out=/tmp/build/Agent44Extra11Finite.olean
-          leaf_dep_log=/tmp/build/agent44-extra11-finite.log
-          lean -j1 -o "$leaf_dep_out" "$leaf_dep_src" | tee "$leaf_dep_log"
-          if grep -Eq 'sorryAx|native_decide' "$leaf_dep_log"; then exit 1; fi
-          for theorem in L11.cover L12.cover L13.cover; do
-            grep -F "'BB6.Agent44Extra11Finite.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$leaf_dep_log"
+          # The 50-leaf registry imports 22 tracked source modules that are
+          # not present in the frozen checker-core artifact. Compile that exact
+          # source bank into /tmp/build against the accepted Fast/CachedPhaseTree
+          # objects before the crosswalk; do not mistake missing oleans for a
+          # negative membership result.
+          for m in Agent44Extra11Finite Agent44Extra13Hole00 Agent44Extra14Hole00 Agent44Extra19Finite Agent44Extra19Side Agent44Extra1Finite Agent44Extra25Finite Agent44Extra25Side Agent44Extra31 Agent44Extra37Growth Agent44Extra3Side Agent44Extra45Side Agent44Extra48Hole00 Agent44Extra49Finite Agent44Extra4Side Agent44Extra51Finite Agent44Extra59Hole00 Agent44Extra65Side Agent44Extra66Hole00 Agent44Extra67Side Agent44Extra6Finite Agent44Extra7Side; do
+            src="im-results/agent44-raw11-holdouts/$m.lean"
+            log="/tmp/build/leaf-$m.log"
+            lean -j1 -o "/tmp/build/$m.olean" "$src" | tee "$log"
+            if grep -Eq 'sorryAx|native_decide' "$log"; then exit 1; fi
           done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          logs = sorted(Path("/tmp/build").glob("leaf-Agent44*.log"))
+          if len(logs) != 22:
+              raise SystemExit(f"expected 22 source leaf logs, found {len(logs)}")
+          count = 0
+          for log in logs:
+              reports = re.findall(r"^'([^']+)' depends on axioms:\\s*\\[([^\\]]*)\\]", log.read_text(), re.M)
+              covers = [(name, {x.strip() for x in raw.split(",") if x.strip()})
+                        for name, raw in reports if name.endswith(".cover")]
+              if not covers:
+                  raise SystemExit(f"no Cover axiom report in {log.name}")
+              for name, axioms in covers:
+                  if not axioms <= allowed:
+                      raise SystemExit(f"unapproved axioms for {name}: {axioms - allowed}")
+                  print(f"{name}: {sorted(axioms)}")
+                  count += 1
+          print(f"PASS: {count} tracked source leaf Cover declarations use only standard axioms.")
+          PY
 
           leaf_src=im-results/agent44-raw11-holdouts/Raw11LeafCutCrosswalkAfter138.lean
           leaf_out=/tmp/build/Raw11LeafCutCrosswalkAfter138.olean
