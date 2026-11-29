@@ -393,17 +393,6 @@ jobs:
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 "$ROOT" | tee /tmp/a46-raw13.log
           fi
           if grep -Eq 'sorryAx|native_decide' /tmp/a46-raw13.log; then exit 1; fi
-      - name: Preserve parameterized first-hole cut proof closure
-        if: success() && inputs.target == 'multiParentCut'
-        uses: actions/upload-artifact@v4
-        with:
-          name: multiparent-${{ inputs.parent }}-cut-certified
-          path: |
-            im-results/agent1-multiparent-cut/run-${{ inputs.parent }}
-            /tmp/a46-raw13
-            /tmp/a46-raw13.log
-          if-no-files-found: error
-          retention-days: 30
       - name: Preserve Raw15/Raw26 Canonical38 membership proof closure
         if: success() && inputs.target == 'multiParentMembership'
         uses: actions/upload-artifact@v4
@@ -538,6 +527,17 @@ jobs:
           print(f"source_revision={source}")
           print(f"PASS: {len(expected)} exact root declarations, only standard Lean axioms")
           PY
+      - name: Preserve parameterized first-hole cut proof closure
+        if: success() && inputs.target == 'multiParentCut'
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiparent-${{ inputs.parent }}-cut-certified
+          path: |
+            im-results/agent1-multiparent-cut/run-${{ inputs.parent }}
+            /tmp/a46-raw13
+            /tmp/a46-raw13.log
+          if-no-files-found: error
+          retention-days: 30
       - name: Preserve compiled raw13 source closure
         if: inputs.target == 'branchBatch' || inputs.target == 'branch1420' || inputs.target == 'branch484' || inputs.target == 'branch540' || inputs.target == 'cut' || inputs.target == 'corridor' || inputs.target == 'ingest77' || inputs.target == 'd3frontier' || inputs.target == 'phase' || inputs.target == 'zeroLE5' || inputs.target == 'oneLE' || inputs.target == 'coupledEntry' || inputs.target == 'coupledLive' || inputs.target == 'coupledParent' || inputs.target == 'coupled3' || inputs.target == 'coupled4' || inputs.target == 'coupledNested' || inputs.target == 'coupled5Sibling' || inputs.target == 'coupled6Sibling' || inputs.target == 'coupled6Late' || inputs.target == 'coupled6Nested' || inputs.target == 'coupled6Extended' || inputs.target == 'coupled6RDSweep' || inputs.target == 'coupled6RBPattern' || inputs.target == 'coupled6Nested0RB' || inputs.target == 'coupled6Odd0RB' || inputs.target == 'coupled6MirroredCounter' || inputs.target == 'coupled6PhasedCounter' || inputs.target == 'coupled6GrowRadix' || inputs.target == 'coupled6UnaryRecursion'
         uses: actions/upload-artifact@v4
