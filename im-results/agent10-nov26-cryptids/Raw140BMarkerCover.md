@@ -101,7 +101,15 @@ first prep-shaped hits (all empirical; block exits / primitive cost):
 | `64462542` | no hit found | 50,000-block search | — |
 
 The exact `prep31` hits can use a right-frame generalization of the existing
-theorem (though the first hits above have empty suffix). The `prep32` hits
+theorem (though the first hits above have empty suffix).
+
+Do not extrapolate the sample `k=7` paths uniformly in the 5-bank size. For
+route `6421` at `r=0`, the simulator finds exact `prep31` at `k=7`
+(879 blocks / 2719 steps) and `k=8` (944 / 2924), finds no exact `prep31`
+within 20,000 blocks at `k=9`, and finds one at `k=10` (7401 / 21789).
+The route-to-prep behavior is therefore parameter-sensitive; a uniform
+symbolic bridge must account for the remaining 5-bank, not just the low-tail
+label. The `prep32` hits
 carry nonempty suffixes and cannot use the exact theorem without a stronger
 framed/extended transition. These data prioritize the ordinary cases but do
 not establish any infinite run.
