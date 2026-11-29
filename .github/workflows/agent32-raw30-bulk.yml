@@ -33,6 +33,10 @@ on:
         type: string
         description: Build this zero-based dependency-closed proof-DAG shard; blank selects a full build
         default: ''
+      shard_budget_seconds:
+        type: string
+        description: Compile for at most this many seconds per shard; 0 is unbounded
+        default: '300'
       shard_count:
         type: string
         description: Total number of deterministic proof-DAG shards
@@ -47,7 +51,7 @@ on:
         default: false
       shard_artifact_ids:
         type: string
-        description: Semicolon-separated immutable shard artifact IDs, in any order
+        description: Immutable artifact IDs for full assembly or resume of this exact shard
         default: ''
       shard_artifact_digests:
         type: string
@@ -68,6 +72,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.source_ref }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .raw30-orchestration
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            im-results/agent32-raw30/build_dag_shard.py
+            im-results/agent32-raw30/shard_checkpoint.py
       - name: Install exact Lean toolchain
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
@@ -92,7 +105,7 @@ jobs:
           tar -xJf "$d/hard-core.tar.xz" -C "$w/hard"
           cp "$w/hard/Raw30Counter2608.lean" "$w/"
           cp "$d/compact_packed.py" "$w/"
-          cp "$d/build_dag_shard.py" "$w/"
+          cp .raw30-orchestration/im-results/agent32-raw30/{build_dag_shard,shard_checkpoint}.py "$w/"
           cp "$d/dag_partition.py" "$w/"
           cp "$d/merge_dag_shards.py" "$w/"
           cp "$d/Raw30ZeroLBJoin.lean" "$w/"
@@ -141,6 +154,10 @@ jobs:
           SHARD_INDEX: ${{ inputs.shard_index }}
           SHARD_COUNT: ${{ inputs.shard_count }}
           SHARD_TARGET: ${{ inputs.shard_target }}
+          GH_TOKEN: ${{ github.token }}
+          SHARD_WALL_SECONDS: ${{ inputs.shard_budget_seconds }}
+          SHARD_RESUME_IDS: ${{ inputs.shard_artifact_ids }}
+          SHARD_RESUME_DIGESTS: ${{ inputs.shard_artifact_digests }}
           SHARD_ONLY: '1'
           LEAN_NUM_THREADS: 1
           JOBS: 2
@@ -313,6 +330,7 @@ jobs:
           path: |
             /tmp/raw30/proof/*.olean
             /tmp/raw30/proof/shard-plan.json
+            /tmp/raw30/proof/shard-checkpoint.json
             /tmp/raw30/shard.log
           retention-days: 30
       - uses: actions/upload-artifact@v4
