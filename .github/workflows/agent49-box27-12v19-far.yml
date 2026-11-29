@@ -128,13 +128,17 @@ jobs:
           run-id: 46244140472
           name: raw10-box27-12v19-row-proofs
           path: /tmp/raw10-box27-12v19-canonical120/old
+      - name: Unpack BB6Coverage source for the canonical parent proof
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
       - name: Compile the exact 121-to-120 conditional parent reduction
         run: |
           set -euo pipefail
           D=im-results/agent48-box27-nested-counter
           W=/tmp/raw10-box27-12v19-canonical120
           mkdir -p "$W/generated"
-          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root im-results/agent49-raw10-box27 --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --provenance-input "$D/Box27D12V19Canonical120.lean" --theorem BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120 "$D/Box27D12V19Canonical120.lean" 2>&1 | tee "$W/lean.log"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root im-results/agent13-coverage --source-root im-results/agent49-raw10-box27 --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --provenance-input "$D/Box27D12V19Canonical120.lean" --theorem BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120 "$D/Box27D12V19Canonical120.lean" 2>&1 | tee "$W/lean.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent48.Box27D12V19Canonical120.twelveNineteenWasResidual BB6.Agent48.Box27D12V19Canonical120.remainingCount120 BB6.Agent48.Box27D12V19Canonical120.cover_iff_remaining120
       - name: Upload Canonical120 source closure
         uses: actions/upload-artifact@v4
