@@ -66,13 +66,13 @@ theorem edge10_clock_group52 (n : Nat) :
 theorem edge20_clock_group52 (n : Nat) :
     HaltsAt (tick (literal member2)) n ↔
       HaltsAt (tick (literal member0)) (9 + n) :=
-  valid_clock edge20 edge20_valid_group52 n
+  by simpa [edge20, member2, member0] using (valid_clock edge20 edge20_valid_group52 n)
 
 /-- Exact halt-clock alignment for the third edge. -/
 theorem edge31_clock_group52 (n : Nat) :
     HaltsAt (tick (literal member3)) n ↔
       HaltsAt (tick (literal member1)) (3 + n) :=
-  valid_clock edge31 edge31_valid_group52 n
+  by simpa [edge31, member3, member1] using (valid_clock edge31 edge31_valid_group52 n)
 
 /-- Lower-level weighted blank-delay transport for member 1. -/
 theorem member1_bound_group52 (B : Nat)
