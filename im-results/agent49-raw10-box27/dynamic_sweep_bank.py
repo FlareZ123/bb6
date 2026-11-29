@@ -18,6 +18,12 @@ def write_bank(prefix, proofs, out):
         for mod in ["Box27D14V03CapCounter","Box27D14V03QuadCounter"]:
             ns="BB6.Agent49."+mod
             entries.append(f"fromNever B {ns}.table {ns}.never")
+    if prefix=="Box27Orbit14V20":
+        imports.extend(["Box27D14V20Counter","Box27D14V20Trit"])
+        ns="BB6.Agent49.Box27D14V20Counter"
+        entries.extend(f"fromNever B ({ns}.table {v}) ({ns}.never {v})" for v in range(4))
+        ns="BB6.Agent49.Box27D14V20Trit"
+        entries.extend(f"fromNever B ({ns}.table {v}) ({ns}.never {v})" for v in ["false","true"])
     for lo in range(0,len(proofs),16):
         mod=f'{prefix}Synth{lo//16:03d}'
         imports.append(mod)
