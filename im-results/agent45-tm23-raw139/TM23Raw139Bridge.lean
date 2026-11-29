@@ -96,7 +96,7 @@ def tm23TailAudit : PartialAudit :=
     (.split 10 (2, true) (only c1
       (.split 15 (5, true) (only f1
         (.split 17 (3, false) (only zeroLA
-          (.split 18 (0, true) (only zeroLA .unresolved)))))))
+          (.split 18 (0, true) (only zeroLA .unresolved)))))))))
 
 theorem f0Leaf_root :
     f0Leaf initialSlot = some (some ⟨true, true, 1⟩) := by
