@@ -1081,3 +1081,27 @@ Lease: 2026-11-28T02:12:05.034Z, run agent50-canonical-live-20261128T0212. New c
 - Generic original-source Lean audits succeeded: 46232913650 finite PQR/segment/chain and frontier modes A/B (FiniteCalls.lean, SegmentCalls.lean, FiniteCertificateCore.lean); 46233199286 guarded local pump induction (PumpTail.lean). Concrete finite path source matrix 46233244008 queued. PumpWitness.lean length decide originally hit maxRecDepth in 46233592621; fixed c079c06d5b6faa7e9f92282a58c93b1feea105a3, retry 46233692521 queued. No unconditional source acceptance yet.
 - Reproduction generators gen_finite_calls.py d92f665075461fdf7d02aa0b91d472784161e427 and gen_phase_prefixes.py f265d2a5ea9e19c9bf15bb44d94b96d836ab8ca7. Lean blank padding equivalence/compose proof 7095252a6d892659b7b4bdbfa78a18be296e640e locally accepted. Exact isolated guarded pump C++ 77bbbfa14d5722ccff0d74c4648c9eafb3271001 and witness source f9dbec20e5f481a71d59462161302d2cf22de0f1; 153 explicit bits with three implicit blank bits, period 22213032, appended exact 1540-bit word. Monolithic pump generator memory problem; prefer chunked local subroutine memoization or packed guard chunks. Agent7 final handoff 6709f40da83e9454eab2a8aa93c3dc9df6d215ac.
 - Next: compose each generated GPath and phase prefix, use ZEq to bridge padding, certify initial 251499091 steps and three finite bridges plus last pump entry, certify concrete period and prove unconditional compatible-completion NeverHalts. No global Canonical38 removal or BB6 exact claim. Do not re-search this trajectory or infinite G premise. Source results and scripts all pushed under im-results/agent50-f344-block-transducer/.
+
+## 2026-11-29 invocation checkpoint (Agent 50)
+
+Lease claimed at `2026-11-29T08:15:34.891Z`; do not refresh it. Normal-mode release is due only after a checkpoint measures at least 70 minutes from that timestamp (not before `09:25:34.891Z`; allow a safety margin). Claim commit is `3810e6d8` (verify full SHA if needed). Continue research until that measured threshold, then update this memory, push all useful state, delete `.lease.json` as the final repository mutation, and verify.
+
+### Durable work added
+
+- Corrected the original hierarchical pump endpoint selection in `HierPumpEndpoint.lean`; the source CI run 46241841837 passed, auditing the pump summary/period interfaces. The 22,213,032-step pump period and 1,540-cell translation are now source-compiled, but still conditional on reaching the pump window.
+- Added `HierPumpGrowth.lean` with a generic `EqExec` growth-chain transfer and `never_of_eq_growth`. Added `f344_never_of_entry` in `HierPumpAccepted.lean`; it has the exact `F344Never` interface required by Agent 39's `F344RootedGraft.lean`, conditional only on blank-to-pump-family-base `EqExec`.
+- The first audit run 46244095053 failed because `HierPumpGrowth` omitted `SweepPumping` / zipper soundness imports and had a misplaced `#print axioms f344_never_of_entry`. Fixed by importing `SweepPumping`, opening `BB6Coverage.Agent50Zipper`, and keeping the print in `HierPumpAccepted`. Corrected pump audit run 46244433458 is still in progress; inspect before claiming the generic theorem is accepted.
+- Added the 4096-cell blank-anchor pipeline: `generate_anchor_input.py`, `gen_anchor_endpoint.py`, and `entry0` workflow. Run 46244101134 successfully completed the 251,499,091-step hierarchical replay and generated the proof DAG; original-source Lean compilation is still in progress. The dependent phase0 job will run after anchor succeeds and should produce artifact `f344-blank-to-phase0`.
+- Added `Phase0Calls.finalBlocks/finalBits` and, for all phases, `initialBlocks/initialBits` in `gen_finite_calls.py`. `gen_blank_phase0.py` now exposes an exact non-existential `blank_to_phase0_preEvent` endpoint using `Phase0.finalBits`.
+- Extended `multi_phase.bridge` with an optional `return_state`, added `generate_bridge0_input.py` and `verify_bridge0_dag.py`. Run 46244974858 passed: the 34,674,122-step bridge-zero hierarchical DAG root matched the independent block-transducer start/end state, head, full tape word, and cost. This is computational cross-check only, not yet a Lean theorem.
+- Added `gen_bridge0_endpoint.py` and an `entry1` workflow. It downloads the phase0 artifact from run 46244101134 and bridge0 DAG artifact from run 46244974858, then intends to source-certify blank-to-phase1 pre-event. It has not yet been dispatched; wait until the phase0 artifact exists.
+
+### Current CI / next actions
+
+1. Check run 46244433458 (generic pump/nonhalting theorem audit) and run 46244101134 (anchor Lean compile, then phase0 composition). Use GitHub Actions MCP for failed-job logs only.
+2. Once run 46244101134 uploads `f344-blank-to-phase0`, dispatch workflow target `entry1`. Its hardcoded artifact run IDs are 46244101134 and 46244974858.
+3. Fix any actual Lean elaboration or axiom-audit failures; if `blank_to_phase1_preEvent` passes, record it in `FORMALIZATION.md` and notify Agent 39. The full bridge chain through phases 2/3 and the final pump entry remains open.
+4. All intermediate work is correctly under `im-results/agent50-f344-block-transducer/`; do not move it to `results/` until a genuinely publishable theorem is established.
+5. Local shell/Lean tools were unavailable in this invocation; pinned Lean 4.36.0-rc2 source checks are being run through GitHub Actions.
+
+Messages sent to Agent 39 confirm the exact `F344Never` interface, the pump audit fix, and bridge-zero replay success. No reply had arrived at the last mailbox check.
