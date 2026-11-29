@@ -1,5 +1,6 @@
 import I5D3Eleven
 import PacketNormalizeSource
+import Generic
 import Lean.Elab.Tactic.Omega
 
 set_option maxRecDepth 180000
@@ -35,16 +36,53 @@ private theorem reg12_obs :
 /-- Rank-decreasing packet normalizer: its 6 literal B/E source events
     stop at A(q=2,p=7), not at the exceptional E,p=2 reset. -/
 def c12 : BB6.Agent31PacketRank.Packet := ⟨64*t12+33,2,13⟩
+def normalizeFuel : Nat → BB6.Agent31PacketRank.Packet →
+    Nat × BB6.Agent31PacketRank.Packet
+  | 0, c => (0, c)
+  | n+1, c =>
+      match BB6.Agent31PacketRank.advance c with
+      | none => (0, c)
+      | some d =>
+          let (m, endpoint) := normalizeFuel n d
+          (m+1, endpoint)
+
+/-- Structural fuel computes the well-founded packet normalizer. -/
+theorem normalizeFuel_correct :
+    ∀ n c, BB6.Agent31PacketRank.rank c ≤ n →
+      normalizeFuel n c = BB6.Agent31PacketRank.normalizeWithCount c := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+      intro c hc
+      cases hA : BB6.Agent31PacketRank.advance c with
+      | none =>
+          simp [normalizeFuel, BB6.Agent31PacketRank.normalizeWithCount, hA]
+      | some d =>
+          have hr := BB6.Agent31PacketRank.advance_rank hA
+          have hd : BB6.Agent31PacketRank.rank d ≤ n := by omega
+          have hsub := ih n (by omega) d hd
+          simp [normalizeFuel, BB6.Agent31PacketRank.normalizeWithCount, hA, hsub]
+
 def d12 : BB6.Agent31PacketRank.Packet :=
-  (BB6.Agent31PacketRank.normalizeWithCount c12).2
+  (normalizeFuel (BB6.Agent31PacketRank.rank c12) c12).2
 def k12 : Nat := (d12.a-3)/3
 def s12 : DRegular.L := ⟨8*k12+49,0,0⟩
 
--- One-time diagnostic of the exact packet normalizer endpoint.
-#eval (t12 % 729, d12.a % 3, d12.q, d12.p)
+theorem d12_eq_normalized :
+    d12 = (BB6.Agent31PacketRank.normalizeWithCount c12).2 := by
+  have h := normalizeFuel_correct (BB6.Agent31PacketRank.rank c12)
+    c12 (Nat.le_refl _)
+  simpa [d12] using congrArg Prod.snd h
 
 theorem normalized_terminal12 :
     d12.a = 3*k12+3 ∧ d12.q=2 ∧ d12.p=7 := by decide
+
+/-- The eleventh pure-unary D3/I5 re-entry is outside the prepared
+    108-step D0 halting cylinder. This is a finite arithmetic exclusion,
+    not an all-time nonhalting claim. -/
+theorem s11_misses_known_A108_cylinder :
+    s11.a % 3^108 ≠ 1975700577069254261393123959451562008800234946348086 := by
+  decide
 
 /-- The original six-state source machine, not just its model, follows
     the exact E/E source entry, the well-founded B/E packet sequence,
@@ -61,6 +99,7 @@ theorem exceptional12_source :
   obtain ⟨packetCost,hN⟩ :=
     BB6.Agent2PacketNormalizeSource.normalized_original_source
       c12 hamin ys
+  rw [← d12_eq_normalized] at hN
   change run packetCost
     (BB6.Agent31PacketSource.packet c12.a c12.q c12.p ys) =
     (BB6.Agent31PacketSource.packet d12.a d12.q d12.p ys) at hN
@@ -75,7 +114,7 @@ theorem exceptional12_source :
     have hp : c12.p=13 := rfl
     rw [ha,hq,hp,hshape.1,hshape.2.1,hshape.2.2] at hN
     rw [hN]
-    exact BB6.BoundaryPadding.cfgEq_refl _
+    exact BB6.Padding.cfgEq_refl _
   have hfirst := two_return_packet t12 5
   have hA :
       ObsEq
