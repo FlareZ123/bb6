@@ -51,6 +51,12 @@ theorem parent_cover_from_live5_after_d112 (B : Nat) (hB : 2600 ≤ B)
   · exact h _ (List.mem_map.mpr ⟨_, by decide, rfl⟩)
   · exact h _ (List.mem_map.mpr ⟨_, by decide, rfl⟩)
 
+theorem parent_cover_from_live5_at_canonical38_floor
+    (h : ∀ p ∈ parentLiveAfter01_02_14_except1LA,
+      Cover (WeightedBound 6766859) p) :
+    Cover (WeightedBound 6766859) BB6.Agent29Raw36.parent := by
+  exact parent_cover_from_live5_after_d112 6766859 (by decide) h
+
 theorem after01_02_14_except1LA_count :
     parentLiveAfter01_02_14_except1LA.length = 5 := by
   decide
@@ -58,5 +64,6 @@ theorem after01_02_14_except1LA_count :
 #print axioms d112_same_source
 #print axioms d112_cover_at
 #print axioms parent_cover_from_live5_after_d112
+#print axioms parent_cover_from_live5_at_canonical38_floor
 #print axioms after01_02_14_except1LA_count
 end BB6.Agent18Raw36
