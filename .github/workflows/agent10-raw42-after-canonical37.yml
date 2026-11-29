@@ -150,6 +150,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         if: ${{ steps.export_canonical37_from_fallback.outcome == 'success' && inputs.canonical37_run_id == '' }}
+        continue-on-error: true
         with:
           name: canonical37-kernel-closure
           path: /tmp/a10-raw42-canonical36/canonical37-closure/
