@@ -117,7 +117,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
       refine ⟨_, ?_⟩
       simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
         K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-        Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+        Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
         List.replicate_succ, List.append_assoc, hp', hk'] using
         Raw140BMarkerLow.route62 (p - 1) q (U 5 (k - 2) ++ X)
     | s64 =>
@@ -126,7 +126,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
       refine ⟨_, ?_⟩
       simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
         K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-        Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+        Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
         List.replicate_succ, List.append_assoc, hp', hk'] using
         Raw140BMarkerLow.route64 (p - 1) q (U 5 (k - 3) ++ X)
     | s6221 =>
@@ -135,7 +135,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
       refine ⟨_, ?_⟩
       simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
         K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-        Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+        Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
         List.replicate_succ, List.append_assoc, hp', hk'] using
         Raw140BMarkerLow.route6221 (p - 1) q (U 5 (k - 2) ++ X)
     | s6421 =>
@@ -144,7 +144,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
       refine ⟨_, ?_⟩
       simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
         K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-        Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+        Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
         List.replicate_succ, List.append_assoc, hp', hk'] using
         Raw140BMarkerLow.route6421 (p - 1) q (U 5 (k - 4) ++ X)
     | s6405 =>
@@ -153,7 +153,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
       refine ⟨_, ?_⟩
       simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
         K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-        Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+        Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
         List.replicate_succ, List.append_assoc, hp', hk'] using
         Raw140BMarkerLow.route6405 (p - 1) q (U 5 (k - 4) ++ X)
     | s62542 =>
@@ -162,7 +162,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
       refine ⟨_, ?_⟩
       simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
         K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-        Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+        Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
         List.replicate_succ, List.append_assoc, hp', hk'] using
         Raw140BMarkerLow.route62542 (p - 1) q (U 5 (k - 4) ++ X)
   | succ n =>
@@ -175,7 +175,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
         refine ⟨_, ?_⟩
         simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
           K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-          Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+          Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
           List.replicate_succ, List.append_assoc, hp', hk'] using
           Raw140BMarkerLow.route64462 (p - 1) q (U 5 (k - 4) ++ X)
       | s64 =>
@@ -184,7 +184,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
         refine ⟨_, ?_⟩
         simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
           K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-          Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+          Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
           List.replicate_succ, List.append_assoc, hp', hk'] using
           Raw140BMarkerLow.route64464 (p - 1) q (U 5 (k - 4) ++ X)
       | s6221 =>
@@ -193,7 +193,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
         refine ⟨_, ?_⟩
         simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
           K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-          Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+          Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
           List.replicate_succ, List.append_assoc, hp', hk'] using
           Raw140BMarkerLow.route6446221 (p - 1) q (U 5 (k - 4) ++ X)
       | s6421 =>
@@ -202,7 +202,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
         refine ⟨_, ?_⟩
         simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
           K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-          Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+          Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
           List.replicate_succ, List.append_assoc, hp', hk'] using
           Raw140BMarkerLow.route6446421 (p - 1) q (U 5 (k - 6) ++ X)
       | s6405 =>
@@ -211,7 +211,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
         refine ⟨_, ?_⟩
         simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
           K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-          Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+          Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
           List.replicate_succ, List.append_assoc, hp', hk'] using
           Raw140BMarkerLow.route6446405 (p - 1) q (U 5 (k - 6) ++ X)
       | s62542 =>
@@ -220,7 +220,7 @@ theorem lowRaw (p q k n : Nat) (s : Tail) (X : List Sym)
         refine ⟨_, ?_⟩
         simpa [lowRawTarget, exceptional, lowJ, lowA, lowB, lowTail,
           K, left, Raw140SiblingBSeed.counter, Raw140Double.tailWord,
-          Raw140Double.trips, Raw140Double.word, U, List.replicate_add,
+          Raw140Double.trips, Raw140Double.triple, Raw140Double.word, U, List.replicate_add,
           List.replicate_succ, List.append_assoc, hp', hk'] using
           Raw140BMarkerLow.route64462542 (p - 1) q (U 5 (k - 5) ++ X)
     | succ n => omega
