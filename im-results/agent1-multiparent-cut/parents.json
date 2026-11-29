@@ -5165,5 +5165,37 @@
     "native_late_state": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw133_0rd_0ld": {
+    "table": "1RB---1RC---0RD---1LE0LD0RD---------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 9,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 1000,
+    "certified": [
+      {
+        "table": "1RB---1RC1RB0RD1RA1LE0LD0RD1LF0RA0LF",
+        "module": "Raw133Odometer",
+        "source_table": "sourceRB",
+        "kind": "static",
+        "import_module": "Raw133Odometer",
+        "safe": "BB6Generated.Raw133Odometer.safeRB"
+      },
+      {
+        "table": "1RB---1RC0LC0RD1RA1LE0LD0RD1LF0RA0LF",
+        "module": "Raw133Odometer",
+        "source_table": "sourceLC",
+        "kind": "static",
+        "import_module": "Raw133Odometer",
+        "safe": "BB6Generated.Raw133Odometer.safeLC"
+      }
+    ],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
   }
 }
