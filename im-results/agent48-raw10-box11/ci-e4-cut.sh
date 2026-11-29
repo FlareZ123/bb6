@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Join the four source-accepted E0=4 branch Covers through the exact Box11 cut.
+set -euo pipefail
+: "${GH_TOKEN:?GitHub Actions token}"
+ROOT="$(pwd)"
+D="$ROOT/im-results/agent48-raw10-box11"
+WORK=/tmp/box11-e4-cut
+Z=/tmp/box11-e4-zips
+mkdir -p "$WORK/deps" "$WORK/hosted" "$Z"
+
+# Reconstruct the exact upstream objects used by the branch gates.
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15158192432/zip" > "$Z/15158192432.zip"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15250836225/zip" > "$Z/15250836225.zip"
+printf '%s\n' \
+  '783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9  /tmp/box11-e4-zips/15158192432.zip' \
+  'bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706  /tmp/box11-e4-zips/15250836225.zip' | sha256sum -c -
+unzip -q "$Z/15158192432.zip" -d "$WORK/deps"
+unzip -p "$Z/15250836225.zip" | tar xz -C "$WORK"
+
+fetch_branch() {
+  local b="$1" id="$2" digest="$3" zip="$Z/E4B$b.zip" dir="$WORK/hosted/B$b"
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$zip"
+  printf '%s  %s\n' "$digest" "$zip" | sha256sum -c -
+  mkdir -p "$dir"
+  unzip -p "$zip" "E4B$b.tar.gz" | tar xz -C "$dir"
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$dir/E4B${b}Cover.log"
+}
+
+# These three artifacts were independently source-audited in run 46256354031.
+fetch_branch 13 15308933516 5ad0cf257f5487d13bdd1c6828f0b1f568a15d46bdd9c5c5f7cb99418c226ecc
+fetch_branch 15 15309467689 157d7914092dabcbb16eae4145c75386578bc3613abde7a3f173af6b0f435d9a
+fetch_branch 16 15308433411 fbb452e3bfa553f82f7e3e64555467484f6ffc57f00f1015be4b655ad48cd717
+
+# B17 is pinned to the exact dispatched source run and accepted artifact identity.
+B17_RUN=46270606631
+gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B17_RUN" > "$Z/b17-run.json"
+jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "71f81eaea9138efd3eae3e0da071033a88dfd4d4"' "$Z/b17-run.json" >/dev/null
+gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B17_RUN/artifacts" > "$Z/b17-artifacts.json"
+[[ "$(jq '[.artifacts[] | select(.name == "box11-e4-b17-checked" and .expired == false)] | length' "$Z/b17-artifacts.json")" == 1 ]]
+B17_ID="$(jq -r '.artifacts[] | select(.name == "box11-e4-b17-checked" and .expired == false) | .id' "$Z/b17-artifacts.json")"
+B17_DIGEST="$(jq -r '.artifacts[] | select(.name == "box11-e4-b17-checked" and .expired == false) | .digest' "$Z/b17-artifacts.json")"
+[[ "$B17_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$B17_ID/zip" > "$Z/E4B17.zip"
+[[ "sha256:$(sha256sum "$Z/E4B17.zip" | cut -d' ' -f1)" == "$B17_DIGEST" ]]
+mkdir -p "$WORK/hosted/B17"
+unzip -p "$Z/E4B17.zip" "E4B17.tar.gz" | tar xz -C "$WORK/hosted/B17"
+grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$WORK/hosted/B17/E4B17Cover.log"
+
+cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$WORK/"
+export LEAN_PATH="$WORK:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
+cd "$WORK"
+lean --version
+lean -j1 -o Box11E4Cut.olean Box11E4Cut.lean | tee Box11E4Cut.log
+grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Cut.log
+lean -j1 -o Box11E4HostedCut.olean Box11E4HostedCut.lean | tee Box11E4HostedCut.log
+grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4HostedCut.log
+mkdir -p /tmp/box11-e4-output
+tar czf /tmp/box11-e4-output/Box11E4HostedCut.tar.gz \
+  Box11E4Cut.{lean,olean,log} Box11E4HostedCut.{lean,olean,log}
+cp Box11E4HostedCut.log /tmp/box11-e4-output/
+printf 'Accepted E4 branch artifacts: B13, B15, B16, B17\\n' > /tmp/box11-e4-output/README.txt
+printf 'B17 run=%s artifact=%s digest=%s\\n' "$B17_RUN" "$B17_ID" "$B17_DIGEST" >> /tmp/box11-e4-output/README.txt
