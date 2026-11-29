@@ -113,6 +113,9 @@ def prepare(variant: str) -> Path:
 
     env = os.environ.copy()
     env.setdefault("RAW43_BIDFA_BATCH", "6")
+    # E1LA's root_00 local `decide` chunk exceeded Lean's 100000 recursion
+    # limit at 240 entries; smaller exact chunks preserve the same tree cover.
+    env.setdefault("RAW43_CHUNK", "120" if variant == "b0le_e1la" else "240")
     run(["python", str(HERE / "generate.py"), variant], env=env)
     generated = HERE / f"generated_{variant}"
     if not generated.is_dir():
