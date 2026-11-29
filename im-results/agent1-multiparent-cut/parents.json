@@ -48,7 +48,7 @@
   },
   "raw134rf": {
     "table": "1RB---1RC---0RD---1RE---0RF---------",
-    "cut": 5,
+    "cut": 6,
     "holes": 7,
     "query_steps": 5,
     "query_slot": 10,
