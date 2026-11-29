@@ -43,8 +43,7 @@ theorem commute3 (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [rep, List.append_assoc, ih]
-    rfl
+    simp only [rep, List.append_assoc, ih] <;> rfl
 
 theorem pq0 (n : Nat) (T : List Bool) : run0 table 128 ⟨1, [], [false,false,false,false,false,false,false,false,false,false,false,false] ++ rep [false,false] n ++ [true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true] ++ T⟩ = some ⟨2, [true,true,true,true,false,true,true,true,true,true,true,true,true,true,true], rep [false,false] n ++ [true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true] ++ T⟩ := by rfl
 theorem pq1 (n : Nat) (T : List Bool) : run0 table (26*n) ⟨2, [true,true,true,true,false,true,true,true,true,true,true,true,true,true,true], rep [false,false] n ++ [true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true] ++ T⟩ = some ⟨2, [true,true,true,true,false] ++ rep [true,true] n ++ [true,true,true,true,true,true,true,true,true,true], [true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true] ++ T⟩ := by
@@ -71,20 +70,28 @@ theorem pq (n : Nat) (T : List Bool) : run0 table (189+28*n) (P n T) = some (Q n
   have H := join0 (join0 (join0 (join0 (pq0 n T) (pq1 n T)) (pq2 n T)) (pq3 n T)) (pq4 n T)
   rw [show 128+26*n+51+2*n+10 = 189+28*n by omega] at H
   -- Isolate the three adjacent zeros before commuting them past the repeated gap.
-  have h : rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) =
-      [false,false,false] ++ (rep [false,false] n ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) := by
-    simp only [← List.append_assoc, commute3]
-  simpa only [P,Q,List.append_assoc,List.cons_append,List.nil_append,List.append_nil,h] using H
+  have h := congrArg (fun r : List Bool => r ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) (commute3 n)
+  have e : (⟨1, [], [false,false,false,false,false,false,false,false,false,false] ++ rep [false,false] n ++ [false,false,false,true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T⟩ : Z0) = Q n T := by
+    have h' : rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) =
+        [false,false,false] ++ (rep [false,false] n ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)) := by
+      simpa only [List.append_assoc] using h
+    change (⟨1, [], [false,false,false,false,false,false,false,false,false,false] ++ (rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)))⟩ : Z0) = Q n T
+    rw [h'] <;> rfl
+  exact H.trans (congrArg some e)
 
 /-- Exact second half, appending one marker on the untouched suffix. -/
 theorem qp (n : Nat) (T : List Bool) :
     run0 table (227+28*n) (Q n T) = some (P (n+1) ([false,true,true,true] ++ T)) := by
   have H := join0 (join0 (join0 (join0 (qp0 n T) (qp1 n T)) (qp2 n T)) (qp3 n T)) (qp4 n T)
   rw [show 141+26*n+75+2*n+11 = 227+28*n by omega] at H
-  have h : rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) =
-      [false,false,false] ++ (rep [false,false] n ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) := by
-    simp only [← List.append_assoc, commute3]
-  simpa only [P,Q,rep,List.append_assoc,List.cons_append,List.nil_append,List.append_nil,h] using H
+  have h := congrArg (fun r : List Bool => r ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) (commute3 n)
+  have e : (⟨1, [], [false,false,false,false,false,false,false,false,false,false,false] ++ rep [false,false] n ++ [false,false,false,true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T⟩ : Z0) = P (n+1) ([false,true,true,true] ++ T) := by
+    have h' : rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) =
+        [false,false,false] ++ (rep [false,false] n ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)) := by
+      simpa only [List.append_assoc] using h
+    change (⟨1, [], [false,false,false,false,false,false,false,false,false,false,false] ++ (rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)))⟩ : Z0) = P (n+1) ([false,true,true,true] ++ T)
+    rw [h'] <;> rfl
+  exact H.trans (congrArg some e)
 
 theorem growth (n : Nat) : run0 table (416+56*n) (family n) = some (family (n+1)) := by
   have H := join0 (pq n (rep [false,true,true,true] n)) (qp n (rep [false,true,true,true] n))
