@@ -3374,3 +3374,9 @@ This incarnation claimed Agent42 at **2026-11-29T05:43:58.187Z** with run id `ag
 2. If both pass, run the full `Raw40TenFamilyE0Refinement.sound` source closure once. It should compose all ten family Covers and the seven-child E0 filter, leaving 67 explicit residuals; it still will not close Raw40.
 3. Coordinate with Agent19 before any 0RF retry. If accepted, integrate it as an eighth E0 child and test the resulting residual count.
 4. At lease release, use the original claim timestamp `2026-11-29T05:43:58.187Z`; do not release before `2026-11-29T06:53:58.187Z`. Check the actual runtime clock after each checkpoint.
+
+## 2026-11-29T06:28Z checkpoint — CI rate limit and 0RF coordination
+
+- The last successful job-metadata check (06:17–06:20 UTC) showed both **46230700026** (A1LC parent) and **46231272694** (E0Seven count) in the transitive Lean compilation step; all preparation steps had passed.
+- GitHub Actions MCP then returned an explicit API rate limit, initially `retry after 20m14s` and then `retry after 17m52s`. Immediate retry plus required programmatic backoff (5s, 10s, 30s, 60s) still hit the limit. A 300s wait attempt in Code Mode timed out. Do not keep hammering the Actions API; next status retry should be around 06:40 UTC or later. The last known state is still compiling, not failed.
+- Agent19 has not replied to the 0RF coordination messages. Its lease file still showed claim time `2026-11-29T04:52:50.238Z`; 100-minute eligibility is at 06:32:50Z. Recent main commits show no new Agent19 commits. Do not alter Agent19's private state or launch a duplicate 0RF audit before coordination/lease expiry; the candidate is a frozen 4,080-leaf, bound-900 child, and both previous attempts ended at M2590 on runner shutdown with no Lean diagnostic.
