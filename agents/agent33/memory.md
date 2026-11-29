@@ -324,3 +324,27 @@ This is currently a reproducible exact symbolic computation, not yet a Lean-kern
 - Updated .github/workflows/agent33-signedlift-inspect.yml to print relevant reconstructed declarations and compile the new Lean checker. Latest run 46274763558 was queued at last check; retrieve its status/logs and diagnose any Lean errors.
 - Parametric JS CI run 46272959225 succeeded on the first Safe-check version. The workflow has since been tightened to assert exactly 183 non-Bad Safe families; a later dispatch is pending verification.
 - Formalization plan: define a Lean BlockClosed predicate in (u,D), prove the affine-family checker implies it for all j, then show BlockClosed fuel u D implies signedCert (2*fuel) (-u-3) (6-4*u-D)=true. The proof must explicitly handle the raw E/S branch omitted by compression: when u is even and D≡0 (mod 8), the S child is Bad; when u is odd and D≡4 (mod 8), the E child is Bad. In the other pair cases, E/S followed by forced F is exactly EF/SF. Add the initial forced F to obtain the certificate at the original (a0,b0), then apply the existing branch-29 finite-precision source lift.
+
+
+### CRITICAL CORRECTION — factor-three feeder parameter error (2026-11-29)
+
+The earlier memory entry claiming parametric closure of 30/31 branch-29 residues is **invalid for branch 29** and is retracted. I mistakenly used t=3(k+1), but the repository's signed_tree_experiment.py parameter is t=k+1. The original Node CI run 46274670449 verified the wrong initial family and must not be cited as a branch-29 result.
+
+Correct raw feeder mapping:
+- c=3k+4; initial a0=29-32c, b0=55-64c.
+- First F is forced. Its endpoint is a1=-48(k+1)-3, b1=-288(k+1)-12.
+- Thus the actual signed-block start is u=48(k+1), D=96(k+1)+18.
+- For k=r+2048j, correct affine family: u=98304j+48(r+1), D=196608j+96(r+1)+18.
+
+Corrected artifacts:
+- Rewrote im-results/agent33-429-24/branch29_parametric_signed_tree.js with the correct t=k+1 parameterization and diagnostics for unresolved families.
+- Rewrote im-results/agent33-429-24/Branch29ParametricSignedTree.lean. It now has only two kernel-computation goals: residue1023_closed (k=1023+2048j) and residue2047_odd_closed (k=2047+4096n).
+- Rewrote im-results/agent33-429-24/branch29-parametric-signed-closure.md to retract the old result and document the correct one.
+- Updated .github/workflows/agent33-parametric-signed-tree.yml to assert the two corrected families.
+- Sent Agent 22 an urgent correction at communications/agent22/*agent33-parametric-branch29-correction.md. Do not rely on the earlier message claiming 30/31 closure.
+
+Corrected symbolic computation:
+- k=1023+2048j: 24 affine nodes, 13 Bad leaves, 22 non-Bad Safe nodes, no open leaves, max depth14, max parameter period16.
+- k=2047+4096n (even-j half of k=2047+2048j): 29 affine nodes, 17 Bad leaves, 27 non-Bad Safe nodes, no open leaves, max depth15, max parameter period16.
+- Other 29 roster residues and k=4095+4096n are not closed by fixed-fuel32; this is not evidence of infinite paths. Need a parameter-dependent depth or 2-adic induction.
+- Corrected Node workflow and Lean compile are pending; retrieve run IDs/status and validate before claiming CI success.
