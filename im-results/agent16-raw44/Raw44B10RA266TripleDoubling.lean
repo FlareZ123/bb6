@@ -48,6 +48,7 @@ def stage (n : Nat) : Z0 := ⟨4,[false]++rep X (3*(n+1)),H⟩
 def body (j m : Nat) : Z0 := ⟨4,[],rep X (j+1)++o (3*m)⟩
 
 theorem prepPair (L R : List Bool) : run0 table 22 ⟨4,([false]++X)++X++L,H++R⟩ = some ⟨4,([false]++X)++L,H++TT++R⟩ := rfl
+
 theorem prepEnd (R : List Bool) : run0 table 17 ⟨4,[false]++X,H++R⟩ = some ⟨4,[],X++X++TT++R⟩ := rfl
 
 theorem prepareAux (k : Nat) :
@@ -67,6 +68,7 @@ theorem prepare (n : Nat) : run0 table (22*(3*n+2)+17) (stage n) = some (body 1 
   simpa only [show 3*n+2+1=3*(n+1) by omega,show 2*(3*(n+1))=3*(2*(n+1)) by omega] using prepareAux (3*n+2)
 
 theorem Astart (R : List Bool) : run0 table 3 ⟨4,[],X++R⟩ = some ⟨0,[false,false,true],[true]++R⟩ := rfl
+
 theorem rightY (L R : List Bool) : run0 table 2 ⟨0,[false,false]++L,Y++R⟩ = some ⟨0,[false,false]++Y++L,R⟩ := rfl
 
 theorem startSweep (j : Nat) (R : List Bool) :
@@ -81,7 +83,9 @@ theorem startSweep (j : Nat) (R : List Bool) :
   simpa only [rep,List.append_assoc] using G
 
 theorem Aturn (L R : List Bool) : run0 table 6 ⟨0,[false,false]++L,[true,true,true,true]++R⟩ = some ⟨4,rep Y 3++L,R⟩ := rfl
+
 theorem leftY (L R : List Bool) : run0 table 2 ⟨4,Y++L,R⟩ = some ⟨4,L,X++R⟩ := rfl
+
 theorem lastY (R : List Bool) : run0 table 2 ⟨4,[true],R⟩ = some ⟨4,[],X++R⟩ := rfl
 
 theorem inner (j m : Nat) : run0 table (4*j+17) (body j (m+1)) = some (body (j+3) m) := by
