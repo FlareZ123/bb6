@@ -8206,5 +8206,23 @@
       "b16ddc9da8c9b8c4cb10dc8f9677ed3b1335c9e8"
     ],
     "tests": 5000
+  },
+  "spliceEvidence": {
+    "1062": {
+      "table": "1RB1RE_1RC1RA_0RD1LF_1LD1LA_1LC0LB_---1LC",
+      "entry": 34,
+      "entryHead": -2,
+      "period": 39,
+      "shift": -1,
+      "side": "L",
+      "state": 2,
+      "cuts": [
+        [
+          1,
+          7
+        ]
+      ],
+      "increment": 16
+    }
   }
 }
