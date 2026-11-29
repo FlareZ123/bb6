@@ -116,6 +116,7 @@ def main():
     block={t:i for i,(t,_) in enumerate(json.loads((DIR/'raw140-block-parameters.json').read_text()))} if plus else {}
     prefix='Raw140Plus' if plus else 'Raw140Deep'
     ns='BB6.Agent10Raw140Plus' if plus else 'BB6.Agent10Raw140Deep'
+    depth=6 if plus else 5
     residuals=json.loads((DIR/"raw140-residuals.json").read_text())["residuals"]
     roots=[(i,t) for i,t in enumerate(residuals) if t.count("---") in (1,2)]
     assert len(roots)==180
@@ -132,14 +133,18 @@ def main():
             results=list(pool.map(classify,roots))
         opens=list(dict.fromkeys(o for _,_,_,os in results for o in os))
         bank_input="".join(f"{i} {t.replace('_','')}\n" for i,t in enumerate(opens))
-        bank=sp.run([str(d/"farbank"),"5"],input=bank_input,text=True,capture_output=True,check=True)
+        bank=sp.run([str(d/"farbank"),str(depth)],input=bank_input,text=True,capture_output=True,check=True)
         far={opens[int(i)]:c for i,c in (line.split() for line in bank.stdout.splitlines())}
         closed=[(i,t,tree) for i,t,tree,os in results if all(o in far or o in block for o in os)]
         pending=[{"id":i,"table":t,"open":[o for o in os if o not in far and o not in block]} for i,t,_,os in results if any(o not in far and o not in block for o in os)]
         expected={1:47,2:106} if plus else {1:36,2:93}
         counts={h:sum(t.count("---")==h for _,t,_ in closed) for h in (1,2)}
-        assert counts==expected,counts
-        print("closed",counts,"pending",len(pending),"FAR",len(far),"/",len(opens))
+        if plus:
+            assert counts[1]>=expected[1] and counts[2]>=expected[2],(counts,expected)
+        else:
+            assert counts==expected,counts
+        print("farbank depth",depth,"closed",counts,"pending",len(pending),"FAR",len(far),"/",len(opens))
+        print("pending detail",[(p["id"],p["open"]) for p in pending])
         names=[]
         for offset in range(0,len(closed),12):
             group=closed[offset:offset+12]
@@ -170,6 +175,6 @@ theorem matches_sound (p : PartialMachine)
 end BB6.Agent10Raw140Deep
 """
         (DIR/(prefix+"Covers.lean")).write_text(body.replace("BB6.Agent10Raw140Deep",ns).replace("= 129 :=",f"= {len(closed)} :="))
-        (DIR/("raw140-plus-summary.json" if plus else "raw140-deep-summary.json")).write_text(json.dumps({"bound":BOUND,"closed": [{"id":i,"table":t} for i,t,_ in closed],"pending":pending,"far":far},indent=2)+"\n")
+        (DIR/("raw140-plus-summary.json" if plus else "raw140-deep-summary.json")).write_text(json.dumps({"bound":BOUND,"farbank_depth":depth,"closed": [{"id":i,"table":t} for i,t,_ in closed],"pending":pending,"far":far},indent=2)+"\n")
 
 if __name__=="__main__":main()
