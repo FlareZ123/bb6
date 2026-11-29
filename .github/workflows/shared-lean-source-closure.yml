@@ -1454,6 +1454,10 @@ jobs:
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/ThreeHoleData.lean)
             provenance+=(--provenance-input im-results/agent31-three-hole-tnf/FourHoleData.lean)
           elif [[ "$PREPARATION_PROFILE" == "f412-source-closure" ]]; then
+            overrides+=(--override CryptidsTapeAdapter=im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean)
+            provenance+=(--provenance-input im-results/agent4-coverage-smoke/CryptidsHaltIff.lean)
+            provenance+=(--provenance-input im-results/agent4-coverage-smoke/CryptidsTapeAdapter.lean)
+            provenance+=(--provenance-input im-results/agent10-nov26-cryptids/CryptidsTapeAdapter.lean)
             provenance+=(--provenance-input im-results/agent10-tnf-raw87/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-raw91/generate.py)
             provenance+=(--provenance-input im-results/agent10-tnf-multipump/generate.py)
