@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from z3 import And, BitVec, BitVecVal, Bool, Extract, Implies, Or, SolverFor, ULT, is_true, sat, unsat
+from z3 import And, BitVec, BitVecVal, Bool, Extract, If, Implies, Or, SolverFor, ULT, is_true, sat
 
 from derive import STATE_NAMES, transduce
 
