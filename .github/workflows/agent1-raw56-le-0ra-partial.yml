@@ -258,6 +258,8 @@ jobs:
       - name: Reconstruct full 1800-residual canonical certificate
         run: |
           set -euo pipefail
+          git fetch --depth=1 origin 44833826ed12cd1734d55f56e5ac240929be14ce
+          git show 44833826ed12cd1734d55f56e5ac240929be14ce:im-results/agent32-raw59/emit_rungram.py > im-results/agent32-raw59/emit_rungram.py
           python im-results/agent1-raw56/le/prepare_le0la.py /tmp/raw56-le0la | tee /tmp/raw56-le0la-prepare.log
       - uses: actions/upload-artifact@v4
         with:
