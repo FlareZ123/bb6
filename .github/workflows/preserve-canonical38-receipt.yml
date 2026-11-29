@@ -1,0 +1,65 @@
+name: Preserve accepted Canonical38 receipt
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: Exact GitHub Actions artifact ID to preserve
+        required: true
+        default: "15286666702"
+      expected_run_id:
+        description: Expected producer run ID
+        required: true
+        default: "46182525079"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Download and authenticate the exact receipt bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_RUN_ID: ${{ inputs.expected_run_id }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}"
+          meta="$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}")"
+          name="$(jq -r .name <<<"${meta}")"
+          run_id="$(jq -r .workflow_run.id <<<"${meta}")"
+          digest="$(jq -r .digest <<<"${meta}")"
+          expires="$(jq -r .expires_at <<<"${meta}")"
+          [[ "${name}" == "canonical38-raw39-raw112-accepted-delta" ]]
+          [[ "${run_id}" == "${EXPECTED_RUN_ID}" ]]
+          [[ "${digest}" == "sha256:df741c9f0c859c493fa9c6d6a29d26d1307a134994cbd937b5621e6ff4683d55" ]]
+          curl -fL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/zip" -o /tmp/canonical38-receipt.zip
+          actual="sha256:$(sha256sum /tmp/canonical38-receipt.zip | cut -d' ' -f1)"
+          [[ "${actual}" == "${digest}" ]]
+          unzip -t /tmp/canonical38-receipt.zip >/dev/null
+          mkdir -p im-results/agent10-raw42-after-raw47/retained-evidence
+          cp /tmp/canonical38-receipt.zip im-results/agent10-raw42-after-raw47/retained-evidence/canonical38-accepted-receipt.zip
+          printf 'artifact_id=%s\nproducer_run_id=%s\nartifact_name=%s\nsha256=%s\nexpires_at=%s\n' \
+            "${ARTIFACT_ID}" "${run_id}" "${name}" "${digest#sha256:}" "${expires}" \
+            > im-results/agent10-raw42-after-raw47/retained-evidence/canonical38-accepted-receipt.txt
+
+      - name: Commit retained evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add im-results/agent10-raw42-after-raw47/retained-evidence/
+          if git diff --cached --quiet; then
+            echo "Retained receipt already matches the authenticated artifact."
+            exit 0
+          fi
+          git commit -m "Preserve accepted Canonical38 receipt evidence"
+          git push origin HEAD:main
