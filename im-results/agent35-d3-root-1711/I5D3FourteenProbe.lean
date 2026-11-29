@@ -36,11 +36,11 @@ def scanBlocks : Nat → Nat → DRegular.L → Option (Nat × DRegular.L)
           | some last => some (offset+stop,last)
           | none => some (offset,s)
 
-/-- Search at most 102400 further DRegular transitions after the thirteenth
+/-- Search at most 119296 further DRegular transitions after the thirteenth
     source re-entry. The reported state is the last regular section before
     the next exceptional packet. -/
 def report : Option (Nat × Nat × Nat × Nat × Nat) :=
-  match scanBlocks 200 0 BB6.Agent35I5Thirteen.s13 with
+  match scanBlocks 233 0 BB6.Agent35I5Thirteen.s13 with
   | none => none
   | some (n,s) => some (n,s.a,s.q,s.b,s.a%243)
 
