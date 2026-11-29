@@ -1,8 +1,10 @@
-import RouteMembership
+import RouteBridge
 
 namespace BB6.Agent36D3I5A108Probe
 
 open BB6.Agent32Route
+
+def smallLift (n d : Nat) : Nat := n % 3^d + 3^d
 
 /-
 Model-screening inputs only: residues emitted by the independent GMP trace_i5.cpp
@@ -21,7 +23,7 @@ theorem s12_residue_mod : s12ResidueModel % 3^108 = s12ResidueModel := by decide
 #print axioms s12_residue_mod
 
 #eval 3^108
-#eval routeTest (smallParameter s11ResidueModel 108) [] graph
-#eval routeTest (smallParameter s12ResidueModel 108) [] graph
+#eval routeTest (smallLift s11ResidueModel 108) [] graph
+#eval routeTest (smallLift s12ResidueModel 108) [] graph
 
 end BB6.Agent36D3I5A108Probe
