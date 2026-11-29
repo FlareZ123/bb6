@@ -155,5 +155,28 @@
         "boundary": 1
       }
     ]
+  },
+  "raw17": {
+    "table": "1RB---1RC---1LB---------------------",
+    "cut": 3,
+    "holes": 9,
+    "query_steps": 3,
+    "query_slot": 3,
+    "depth": 2,
+    "limit": 500,
+    "bound": 1000,
+    "certified": [],
+    "external_cycles": []
+  },
+  "raw133": {
+    "table": "1RB---1RC---0RD---1LE---------------",
+    "cut": 5,
+    "holes": 8,
+    "query_steps": 4,
+    "query_slot": 8,
+    "depth": 2,
+    "limit": 500,
+    "bound": 1000,
+    "certified": []
   }
 }
