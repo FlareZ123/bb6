@@ -36,3 +36,6 @@ The existing [Agent1 discovery engine](../agent1-multiparent-cut/discover.cpp) w
 ## Current target
 
 Agent20 will investigate E0=0RF, F0=1LE first, which has six holes. A full first-hole cycle scan at limit 10000 reports 4,498 open cylinders, a much smaller set than literal completion enumeration. These are discovery counts only; the complete child Cover is pending. No BB(6) upper bound, exact global value, or roster decrement follows.
+
+## RFLE child refinement
+[RFLE.md](RFLE.md) records the complete candidate census and three complete five-hole subchild Covers, two hard block8 invariants, and reproducible packed tools. [Raw132RFLE.lean](Raw132RFLE.lean) leaves exactly four F1 obligations (1LA,1LB,0LF,1LF) at weighted bound3000. The whole six-hole child remains open pending remaining checks.
