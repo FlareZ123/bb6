@@ -1,8 +1,20 @@
 import Agent46CanonicalCut
+import Q00400ASourceConsumer
+import Q00400BSourceConsumer
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent1Raw15
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot BB6.Agent46CanonicalCut
+theorem q00400a_safe :
+    ∀ m, compatible BB6Generated.Q00400A.sourceTable m → WeightedBound 1000 m := by
+  intro m hm
+  exact weighted_never 1000 m (BB6Generated.Q00400A.source_never m hm)
+theorem q00400b_safe :
+    ∀ m, compatible BB6Generated.Q00400B.sourceTable m → WeightedBound 1000 m := by
+  intro m hm
+  exact weighted_never 1000 m (BB6Generated.Q00400B.source_never m hm)
+#print axioms q00400a_safe
+#print axioms q00400b_safe
 def afterB : PartialMachine := refine root (1,false) (some ⟨true,true,2⟩)
 def parent : PartialMachine := refine afterB (2,false) (some ⟨false,false,1⟩)
 theorem parent_root : parent initialSlot = some (some ⟨true,true,1⟩) := by decide
