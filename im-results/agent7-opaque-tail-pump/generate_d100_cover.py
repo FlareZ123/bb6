@@ -299,6 +299,22 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
                 f"theorem cover : Cover (WeightedBound {bound}) rootTable := Cover.leaf rootTable bound",
                 "#print axioms cover"]
         write_module_source(out,root_module,[stem+f"Kid{i:02d}" for i in indices],body)
+    elif target == "covered":
+        remaining = [i for i in indices if i not in targets]
+        premises = [f"    (h{i:02d} : ∀ m, compatible (child {move(MOVES[i])}) m → WeightedBound {bound} m)"
+                    for i in remaining]
+        proofs = [f"(by exact kid{i:02d}_bound)" if i in targets
+                  else f"(by exact h{i:02d})" if i in remaining else "(by decide)"
+                  for i in range(24)]
+        body = ["theorem conditional",
+                *premises,
+                f"    : Cover (WeightedBound {bound}) rootTable := by",
+                "  apply Cover.leaf",
+                f"  exact splitBound24 {bound} rootTable {cut} {n} {slot(s)}",
+                "    (by decide) (by rfl) (by rfl) (by rfl)",
+                *("    "+pr for pr in proofs),
+                "#print axioms conditional"]
+        write_module_source(out,stem+"Partial",[stem+"Base"]+[stem+f"Kid{i:02d}" for i in targets],body)
     report = {"parent":norm(got["parent"]),"bound":bound,"census_digest":hashlib.sha256("\n".join(sorted(allkeys)).encode()).hexdigest(),"target":target,
               "complete_indices":complete,"missing_keys":len(allkeys-evidence.keys()),"generated_indices":targets,
               "indices":indices,"covered_keys":len(used),
