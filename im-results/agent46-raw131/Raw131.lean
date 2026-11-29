@@ -71,8 +71,8 @@ theorem parent_checked : check 1000 parent 5 parentCut = true := by
   · simp [h,kids_checked mv h]
   · simp [h]
 def frontier := residuals parent 5 parentCut
-theorem frontier_count : frontier.length = 3739 := by decide
-theorem frontier_mass : openMass 8 5 parentCut = 36513671875 := by decide
+theorem frontier_count : frontier.length = 3724 := by decide
+theorem frontier_mass : openMass 8 5 parentCut = 36367187500 := by decide
 theorem parent_refinement (T : Nat) (hT : 1000 ≤ T)
     (hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound T m)
     (m : Machine) (hm : compatible parent m) : WeightedBound T m :=
