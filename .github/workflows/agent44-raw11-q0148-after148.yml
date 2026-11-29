@@ -380,13 +380,13 @@ jobs:
             for theorem in parent_cover raw11_cover_from_146; do
               grep -F "'$theorem_prefix.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/build/consumer.log
             done
-          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ]; then
+          elif [ "$TARGET" = extra55-61-68-69-77-79-after-extra66 ] || [ "$TARGET" = q0148-q0151-after-six-parent ]; then
             python3 - "$theorem_prefix" /tmp/build/consumer.log <<'PY'
           import re, sys
           from pathlib import Path
           prefix, log = sys.argv[1:]
           reports = {}
-          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(sys.argv[1]).read_text(), re.M):
+          for name, raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", Path(log).read_text(), re.M):
               if name in reports:
                   raise SystemExit(f"duplicate axiom report: {name}")
               reports[name] = {x.strip() for x in raw.split(",") if x.strip()}
