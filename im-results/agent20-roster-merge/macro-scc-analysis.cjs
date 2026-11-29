@@ -180,7 +180,7 @@ summary.components = summary.sourceComponents + summary.nonSourceComponents;
 summary.unusedCandidateArcs = summary.candidateArcs - summary.forestEdges;
 summary.seedLowerBound = summary.sourceComponents;
 summary.seedUpperBound = summary.selectedRepresentatives;
-summary.minimumSeedSetCertified = summary.selectedMismatches.length === 0
+summary.minimumSeedSetVerifiedByScript = summary.selectedMismatches.length === 0
   && summary.unreachableVertices.length === 0
   && summary.seedLowerBound === summary.seedUpperBound;
 
@@ -207,7 +207,7 @@ if (process.argv.includes("--json")) console.log(JSON.stringify(indexPayload, nu
 if (process.argv.includes("--write-index")) {
   fs.writeFileSync(
     path.join(base, "macro-source-scc-index.json"),
-    JSON.stringify(indexPayload, null, 2) + "\\n",
+    JSON.stringify(indexPayload, null, 2) + "\n",
   );
 }
 if (!summary.minimumSeedSetCertified || nodeIndex.length !== 865 || sourceSccs.length !== 684) process.exitCode = 1;
