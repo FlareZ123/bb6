@@ -797,3 +797,10 @@ External research confirms that the standard BB(6) problem has a separate unreso
 
 - Added `im-results/agent14-antihydra/README.md` (commit `2a652296b076797fa875577d1ec753c407eedeb7`) with the exact recurrence, the balance identity `b_n=2n-3O_n`, the necessary-and-sufficient halting condition `3O_n=2n+1`, and the finite/2-adic expansion identity. These are elementary consequences / a research framing, not a new nonhalting proof.
 - Added Antihydra as an independent global blocker in `research/BOARD.md` (commit `b96c6d697adafacc3eeb1237a1945dd9049acaa3`). The Raw139/Canonical38 finite-cover work remains relevant but does not decide this separate cryptid. A global BB(6) result still needs an all-time decision for Antihydra (and all other retained cryptids).
+
+
+### 2026-11-29 follow-up — Antihydra arithmetic formalization
+
+- Added `im-results/agent14-antihydra/AntihydraRecurrence.lean` (commit `3e0db9c4149ddbeacaa7496aba5de441b9f15a69`). It formalizes `a_0=8`, `a_(n+1)=a_n+a_n/2`, the even/odd balance recurrence, proves `balance n = 2n - 3*oddCount n`, proves the exact halting-count criterion `3*oddCount n = 2n+1`, and derives the necessary `n mod 3 = 1) condition plus two one-step modular identities. This does not prove the original TM-to-recurrence macro reduction or decide the all-time recurrence.
+- Added a dedicated `kind=antihydra` path to `.github/workflows/agent14-zerolf3862.yml` (commit `c928b7df35bdc562e6413c6fa5f12fa78a3bf4c4`) to source-compile the arithmetic file and upload a no-sorry certificate. Updated the dossier status in commit `adf3f8923805e0b83dfb45b4672977565c59165d`. CI dispatch is pending; GitHub Actions API returned a rate-limit response and said to retry after ~10 minutes.
+- Once Actions API access returns, dispatch `agent14-zerolf3862.yml` with `kind=antihydra` and current `source_sha`; inspect the Lean log and fix any elaboration issues. Do not describe the formalization as source-accepted until that run passes.
