@@ -123,6 +123,7 @@ jobs:
           set -euo pipefail
           python -m py_compile \
             im-results/agent11-raw39/canonical40_source_inventory.py \
+            im-results/agent11-raw39/consume_raw39_after_canonical40.py \
             im-results/agent11-raw39/test_canonical40_source_inventory.py \
             tools/audit_lean_source_graph.py tools/test_audit_lean_source_graph.py
           python im-results/agent11-raw39/test_canonical40_source_inventory.py
