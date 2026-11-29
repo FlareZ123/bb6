@@ -146,11 +146,25 @@ def holeCount (p : PartialMachine) : Nat :=
 theorem raw55_parent_hole_count :
     holeCount BB6.Agent25Raw55Cut.parent = 7 := by decide
 
-/-- The complete 271-entry post-sweep frontier consists of five-hole tables;
-    this is the premise needed for the literal completion-mass accounting. -/
+/-- Every leaf in the source-checked 274-entry cut has five holes. -/
+theorem all_cut_residuals_five_hole :
+    BB6.Agent25Raw55Cut.canonicalRemaining.all
+      (fun e => decide (holeCount e.2 = 5)) = true := by decide
+
+/-- Exactly three of the 274 five-hole cut leaves are the established sweep cylinders. -/
+theorem sweep_removed_count :
+    (BB6.Agent25Raw55Cut.canonicalRemaining.filter
+      (fun e => BB6.Agent25Raw55Progress.sweepMatch e.2)).length = 3 := by decide
+
+/-- The 271-entry post-sweep frontier inherits the five-hole property. -/
 theorem all_progress_residuals_five_hole :
     BB6.Agent25Raw55Progress.remaining.all
-      (fun e => decide (holeCount e.2 = 5)) = true := by decide
+      (fun e => decide (holeCount e.2 = 5)) = true := by
+  apply List.all_eq_true.mpr
+  intro e he
+  have he0 : e ∈ BB6.Agent25Raw55Cut.canonicalRemaining :=
+    (List.mem_filter.mp he).1
+  exact List.all_eq_true.mp all_cut_residuals_five_hole e he0
 
 theorem progress_residual_holes (e : List Move × PartialMachine)
     (he : e ∈ BB6.Agent25Raw55Progress.remaining) :
@@ -159,7 +173,12 @@ theorem progress_residual_holes (e : List Move × PartialMachine)
   exact of_decide_eq_true h
 
 theorem all_residuals_five_hole :
-    remaining.all (fun e => decide (holeCount e.2 = 5)) = true := by decide
+    remaining.all (fun e => decide (holeCount e.2 = 5)) = true := by
+  apply List.all_eq_true.mpr
+  intro e he
+  have he0 : e ∈ BB6.Agent25Raw55Progress.remaining :=
+    (List.mem_filter.mp he).1
+  exact List.all_eq_true.mp all_progress_residuals_five_hole e he0
 
 theorem residual_holes (e : List Move × PartialMachine) (he : e ∈ remaining) :
     holeCount e.2 = 5 := by
