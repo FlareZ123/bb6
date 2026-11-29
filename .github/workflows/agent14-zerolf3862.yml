@@ -15,6 +15,7 @@ on:
           - zerolf
           - raw139-local
           - e0-counts
+          - antihydra
           - post53-source
           - post52-source
           - post50-source
@@ -44,6 +45,30 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile Antihydra recurrence and balance criterion
+        if: inputs.kind == 'antihydra'
+        run: |
+          set -euo pipefail
+          work=.tmp/agent14-antihydra
+          mkdir -p "$work/build"
+          python3 tools/lean_compile_closure.py im-results/agent14-antihydra/AntihydraRecurrence.lean \
+            --source-root im-results/agent14-antihydra \
+            --workdir /tmp/agent14-antihydra --jobs 1 \
+            --manifest "$work/manifest.json" --label agent14-antihydra-recurrence \
+            --theorem BB6.Agent14Antihydra.halts_iff_balance_condition \
+            --provenance-input im-results/agent14-antihydra/AntihydraRecurrence.lean \
+            | tee "$work/log"
+          ! grep -Eq 'sorryAx|native_decide|Lean\\.ofReduceBool' "$work/log"
+          grep -F "'BB6.Agent14Antihydra.halts_iff_balance_condition' depends on axioms:" "$work/log"
+          find /tmp/agent14-antihydra -name '*.olean' -exec cp '{}' "$work/build/" ';'
+      - uses: actions/upload-artifact@v4
+        if: inputs.kind == 'antihydra'
+        with:
+          name: agent14-antihydra-recurrence-certified
+          path: .tmp/agent14-antihydra
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
       - name: Generate exact 3862 proof shards
         if: inputs.kind == 'zerolf'
         run: |
