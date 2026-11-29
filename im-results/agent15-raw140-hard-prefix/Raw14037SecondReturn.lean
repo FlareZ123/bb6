@@ -1,5 +1,6 @@
 import Raw14037SymbolicDeep
 import Raw14037ReturnFront
+import Raw14037Section42
 
 namespace Raw14037SecondReturn
 open BB6BlockFAR Raw140Orbit Raw140Extra Raw140Double Raw140VariantTransfer
@@ -78,13 +79,17 @@ theorem bRight_to_second :
       (Raw14037BRight.K 1942 5722 0 .s6405 []) :=
     Raw14037BRight.iterate 215 7 394 6367 .s62542 [] (by decide) (by decide)
   have h2 : Reach base (Raw14037BRight.K 1942 5722 0 .s6405 [])
+      (boundary 4 false (U 5 5718) (U 1 1949 ++ [S 5,S 4,S 2])) :=
+    ⟨177157,Raw14037BLow.route6405 1942 (U 5 5718)⟩
+  have h42 : Reach base
+      (boundary 4 false (U 5 5718) (U 1 1949 ++ [S 5,S 4,S 2]))
       (boundary 4 false (U 5 5715) (U 1 1952 ++ [S 5,S 2,S 1,S 5])) :=
-    ⟨306012,Raw14037BLow.route6405 1942 (U 5 5715)⟩
+    ⟨128855,Raw14037Section42.normalize 1949 (U 5 5715)⟩
   have h3 : Reach base
       (boundary 4 false (U 5 5715) (U 1 1952 ++ [S 5,S 2,S 1,S 5]))
       (Raw14037ReturnFront.section2 1952 5714) :=
     ⟨19*1952+9,Raw14037SectionTail.finish 1952 (U 5 5714) [S 1,S 5]⟩
-  exact Reach.trans h0 (Reach.ext (fill_extends _ _) (Reach.trans h1 (Reach.trans h2 h3)))
+  exact Reach.trans h0 (Reach.ext (fill_extends _ _) (Reach.trans h1 (Reach.trans h2 (Reach.trans h42 h3))))
 
 theorem deep_to_second :
     Reach M37 Raw14037SymbolicDeep.deep.prim (Raw14037ReturnFront.section2 1952 5714) :=
