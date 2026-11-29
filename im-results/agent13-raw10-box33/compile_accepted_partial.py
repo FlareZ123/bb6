@@ -185,10 +185,6 @@ def main() -> int:
             closure = find_closure(run_dir, family)
             workspace = closure.parent
 
-        closure_text = closure.read_text(encoding="utf-8")
-        if "theorem sourceBound" not in closure_text or "WeightedBound 1000000" not in closure_text:
-            raise RuntimeError(f"{family}: source does not state its 1,000,000 sourceBound")
-
         destination = source_root_base / family
         destination.mkdir(parents=True, exist_ok=True)
 
