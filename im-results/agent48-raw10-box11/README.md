@@ -129,6 +129,28 @@ The following is the native Lean evaluation of the lifted Box12 witness trees at
 | 24 | 313,757 | 62,251,325 |
 | Total | 1,185,755 | 866,024,550 |
 
-The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 39,062,500. Combining this arithmetic census with the new proofs at weighted bound 1005 leaves 757,405,675 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
+The original lift computed complement has mass 1,282,412,950, about 59.7% of Box11. The E0=3 accepted union adds 69,556,375 certified tables; E0=2 adds a disjoint 48,828,125. Combining this arithmetic census with the new proofs at weighted bound 1005 leaves 747,640,050 of 2,148,437,500 tables in the residual domain, before any further checks. The numerical census remains an evaluation, not a kernel-checked count. The actual theorem uses the computed residual list, not the reported mass; no complete weighted bound on Box11 or global frontier reduction is claimed.
 
 Reproduction: recover the frozen Box12 source/object bundle via [recover-join.py](../agent48-raw10-box12/recover-join.py), copy Box11Core.lean, TreeLift.lean and Box11Lift.lean to its work directory, compile in that order using the same Lean and LEAN_PATH as the recovery, then run `python lift-box12.py --work <work>`. Compile the generated LiftE*.lean files; they each print their residual count and mass. The generator reconstructs split nodes from the original theorem source while reusing the accepted leaf-tree definitions. The proof is independent of generator correctness.
+
+## E0=2, B1=1: complete width-parametric Block-FAR cover
+
+The exact theorem `BB6.Agent48E2B1.source_weighted` has compiled locally on Lean 4.36.0-rc2 against the recovered accepted dependency objects, with axioms `[propext, Classical.choice, Quot.sound]` only. It covers all 25^5 = 9,765,625 completions with E0=2 and B1=1 at weighted bound 1005. The first-hole tree has 10,417 leaves: 434 assigned halts, 2,036 last-hole cases, 7,312 translated rays, 621 ordinary n-grams and 14 sparse Block-FAR witnesses (11 width-two, one width-three, one width-four, one reflected width-five). All hard theorems, 59 shards, 45 joins and the final source bridge passed. Generated 120-module source digest: 9865818ff87fc205550ad4f772080da7ffc4529f45f2586022243fb92a6571f0. No hosted gate yet.
+
+The [wide reproduction package](e2-wide-tools.json.zlib.b64) has raw JSON SHA256 ec7eddd07ffb25b7ec707ec8d2e843f397c1083fbc1f7db7b1040057b3383e77. Extract it as for the E2 tools above. Obtain `GenericBlock.lean` and `GenericSparseBlock.lean` from [the generic block source archive](../agent48-generic-block/source.tar.gz); remove the single unused line `import FastThreeHoleAudit` from GenericSparseBlock, which is absent in the recovered dependency bundle. The resulting SHA256 is 1c9e4457e80d746d29649cbedbb648b7e37e5fcfc62e5b8c87fbe1029e529f61; GenericBlock remains unchanged (cdcf5908768f7a66a6020af67112ab6c4d4e6fbaa4ab5efc9df3929881473fff). Both compile on the same dependencies. Run:
+
+```bash
+lean -j1 -o GenericBlock.olean GenericBlock.lean
+lean -j1 -o GenericSparseBlock.olean GenericSparseBlock.lean
+python scan.py 2 200 1
+python solve_e2.py 1
+python e2-wide.py 1
+python emit_e2.py 1
+python compile_e2.py E2B1 Hard 0 14 1
+lean -j1 -o E2B1External.olean E2B1External.lean
+python compile_e2.py E2B1 Shard 0 59 2
+python compile_e2.py E2B1 Join 0 45 1
+lean -j1 -o E2B1Cover.olean E2B1Cover.lean
+```
+
+The archive also preserves complete computational candidate recipes for B1=3,8,12 (110,73,108 hard witnesses respectively), including a richer run-length DFA (width 1, modulus 2, cap 2, depth 3) for B1=3 leaf [8,24,11,3,17,13,11,21,2,25,20,4]. These candidates are not counted until their entire source-connected joins compile. The new checker CodePacked.lean is independently kernel-checked but did not speed the benchmark shard (9.34s versus 8.86s old); retain the established PackedFinite checker for production.
