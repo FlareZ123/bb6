@@ -330,79 +330,26 @@ jobs:
           run-id: ${{ inputs.raw46_1ra_run_id }}
           name: multiparent-raw46_1ra-cut-certified
           path: /tmp/raw46-1ra-artifact
-      - name: Merge exact Raw46 C1=1LB and C1=0RA source closures
+      - name: Check Raw46 two-closure artifact payloads
         if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra' }}
         run: |
           set -euo pipefail
-          root=/tmp/raw46-merge-input
-          rm -rf "$root" /tmp/raw46-merged
-          mkdir -p "$root/oneLB" "$root/zeroRA"
-          cp -a /tmp/raw46-oneLB-precompiled/. "$root/oneLB/"
-          mapfile -t manifests < <(find /tmp/raw46-0ra-artifact -type f -name manifest.json | sort)
-          if [[ "${#manifests[@]}" -ne 1 ]]; then
-            printf 'Expected one Raw46 0RA source-closure manifest, found %s: %s\\n' "${#manifests[@]}" "${manifests[*]}"
-            exit 1
-          fi
-          ra_manifest=${manifests[0]}
-          ra_dir=$(dirname "$ra_manifest")
-          cp "$ra_manifest" "$root/zeroRA/manifest.json"
-          if [[ -d "$ra_dir/compiled" ]]; then
-            cp -a "$ra_dir/compiled" "$root/zeroRA/compiled"
-          else
-            cp -a "$ra_dir"/. "$root/zeroRA/"
-          fi
-          python tools/merge_lean_closure_manifests.py "$root" --output-dir /tmp/raw46-merged/compiled --manifest /tmp/raw46-merged/manifest.json --expected-manifests 2
-          python3 - <<'PY'
-          import json, pathlib
-          manifest=json.loads(pathlib.Path("/tmp/raw46-merged/manifest.json").read_text())
-          modules={entry["module"] for entry in manifest["modules"]}
-          required={"Raw46Root","Raw46OneLBData","Raw46_0Ra"}
-          missing=required-modules
-          if missing:
-              raise SystemExit(f"merged Raw46 closure is missing {sorted(missing)}")
-          print(f"PASS: merged exact 1LB and 0RA closures ({manifest['module_count']} modules)")
-          PY
-      - name: Merge exact Raw46 1LB 0RA 1RB 0RE 1RA source closures
+          test -s /tmp/raw46-oneLB-precompiled/manifest.json
+          test -d /tmp/raw46-oneLB-precompiled/compiled
+          test -n "$(find /tmp/raw46-0ra-artifact -type f -name Raw46_0Ra.olean -print -quit)"
+          test -n "$(find /tmp/raw46-0ra-artifact -type f -name Raw46_0Ra.lean -print -quit)"
+      - name: Check Raw46 five-closure artifact payloads
         if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra' }}
         run: |
           set -euo pipefail
-          root=/tmp/raw46-five-merge-input
-          rm -rf "$root" /tmp/raw46-five-merged
-          mkdir -p "$root/oneLB"
-          cp -a /tmp/raw46-oneLB-precompiled/. "$root/oneLB/"
-          stage_closure() {
-            local artifact_root="$1" destination="$2" label="$3"
-            mapfile -t manifests < <(find "$artifact_root" -type f -name manifest.json | sort)
-            if [[ "${#manifests[@]}" -ne 1 ]]; then
-              printf 'Expected one %s source-closure manifest, found %s: %s\\n' "$label" "${#manifests[@]}" "${manifests[*]}"
-              exit 1
-            fi
-            local manifest="${manifests[0]}"
-            local source_dir
-            source_dir=$(dirname "$manifest")
-            mkdir -p "$destination"
-            cp "$manifest" "$destination/manifest.json"
-            if [[ -d "$source_dir/compiled" ]]; then
-              cp -a "$source_dir/compiled" "$destination/compiled"
-            else
-              cp -a "$source_dir"/. "$destination/"
-            fi
-          }
-          stage_closure /tmp/raw46-0ra-artifact "$root/zeroRA" C1=0RA
-          stage_closure /tmp/raw46-1rb-artifact "$root/oneRB" C1=1RB
-          stage_closure /tmp/raw46-0re-artifact "$root/zeroRE" C1=0RE
-          stage_closure /tmp/raw46-1ra-artifact "$root/oneRA" C1=1RA
-          python tools/merge_lean_closure_manifests.py "$root" --output-dir /tmp/raw46-five-merged/compiled --manifest /tmp/raw46-five-merged/manifest.json --expected-manifests 5
-          python3 - <<'PY'
-          import json, pathlib
-          manifest=json.loads(pathlib.Path("/tmp/raw46-five-merged/manifest.json").read_text())
-          modules={entry["module"] for entry in manifest["modules"]}
-          required={"Raw46Root","Raw46OneLBData","Raw46_0RaBase","Raw46_0Ra","Raw46_1RbBase","Raw46_1Rb","Raw46_0ReBase","Raw46_0Re","Raw46_1RaBase","Raw46_1Ra"}
-          missing=required-modules
-          if missing:
-              raise SystemExit(f"merged Raw46 closure is missing {sorted(missing)}")
-          print(f"PASS: merged five exact Raw46 source closures ({manifest['module_count']} modules)")
-          PY
+          test -s /tmp/raw46-oneLB-precompiled/manifest.json
+          test -d /tmp/raw46-oneLB-precompiled/compiled
+          for pair in "raw46-0ra-artifact Raw46_0Ra" "raw46-1rb-artifact Raw46_1Rb" "raw46-0re-artifact Raw46_0Re" "raw46-1ra-artifact Raw46_1Ra"; do
+            read -r artifact module <<< "$pair"
+            root="/tmp/$artifact"
+            test -n "$(find "$root" -type f -name "$module.olean" -print -quit)"
+            test -n "$(find "$root" -type f -name "$module.lean" -print -quit)"
+          done
       - name: Download accepted Raw13 semantic dependency closure for Raw132 RFLE
         if: ${{ startsWith(inputs.preparation_profile, 'raw132-') && inputs.preparation_profile != 'raw132-rfle-1la-recover' }}
         uses: actions/download-artifact@v4
@@ -586,21 +533,20 @@ jobs:
             test -f "$PROOF_ROOT"
             test -f im-results/agent10-raw46-c1rb/generate.py
             test -f im-results/agent10-raw46-c1rb/spec.json
-            test -s /tmp/raw46-merge-input/zeroRA/manifest.json
-            test -s /tmp/raw46-merged/manifest.json
-            test -d /tmp/raw46-merged/compiled
+            test -s /tmp/raw46-oneLB-precompiled/manifest.json
+            test -d /tmp/raw46-oneLB-precompiled/compiled
+            test -n "$(find /tmp/raw46-0ra-artifact -type f -name Raw46_0Ra.olean -print -quit)"
           elif [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra1rb0re1ra" ]]; then
             test "$PROOF_ROOT" = "im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean"
             test -f "$PROOF_ROOT"
             test -f im-results/agent10-raw46-c1rb/generate.py
             test -f im-results/agent10-raw46-c1rb/spec.json
-            test -s /tmp/raw46-five-merge-input/oneLB/manifest.json
-            test -s /tmp/raw46-five-merge-input/zeroRA/manifest.json
-            test -s /tmp/raw46-five-merge-input/oneRB/manifest.json
-            test -s /tmp/raw46-five-merge-input/zeroRE/manifest.json
-            test -s /tmp/raw46-five-merge-input/oneRA/manifest.json
-            test -s /tmp/raw46-five-merged/manifest.json
-            test -d /tmp/raw46-five-merged/compiled
+            test -s /tmp/raw46-oneLB-precompiled/manifest.json
+            test -d /tmp/raw46-oneLB-precompiled/compiled
+            test -n "$(find /tmp/raw46-0ra-artifact -type f -name Raw46_0Ra.olean -print -quit)"
+            test -n "$(find /tmp/raw46-1rb-artifact -type f -name Raw46_1Rb.olean -print -quit)"
+            test -n "$(find /tmp/raw46-0re-artifact -type f -name Raw46_0Re.olean -print -quit)"
+            test -n "$(find /tmp/raw46-1ra-artifact -type f -name Raw46_1Ra.olean -print -quit)"
           elif [[ "$PREPARATION_PROFILE" == "raw132-branch" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent20-raw132/Raw132RFLC.lean) test -s im-results/agent20-raw132/prepare_branch.sh ;;
@@ -997,6 +943,117 @@ jobs:
           test -s "$out/Raw46C1RBData.lean"
           test -s "$out/raw46-groups.json"
           sha256sum "$root/spec.json" "$root/generate.py" "$out/Raw46C1RBData.lean" "$out/raw46-groups.json"
+      - name: Build exact Raw46 source-closure manifests and merge compiled cuts
+        if: ${{ inputs.preparation_profile == 'raw46-after1lb0rb0ra' || inputs.preparation_profile == 'raw46-after1lb0rb0ra1rb0re1ra' }}
+        env:
+          PREPARATION_PROFILE: ${{ inputs.preparation_profile }}
+        run: |
+          set -euo pipefail
+          stage_cut() {
+            local artifact_root="$1" module="$2" source_ref="$3" run_id="$4" theorem="$5" table="$6" artifact_name="$7" destination="$8" base_source="$9" label="${10}"
+            local olean artifact_dir worktree
+            olean=$(find "$artifact_root" -type f -name "$module.olean" -print -quit)
+            test -n "$olean"
+            artifact_dir=$(dirname "$olean")
+            test -s "$artifact_dir/$module.lean"
+            worktree="/tmp/raw46-source-$source_ref"
+            if ! git -C "$worktree" rev-parse --verify HEAD >/dev/null 2>&1; then
+              git fetch --no-tags origin "$source_ref"
+              git worktree add --detach "$worktree" "$source_ref"
+            fi
+            test "$(git -C "$worktree" rev-parse HEAD)" = "$source_ref"
+            mkdir -p "$destination/compiled" "$destination/work"
+            cat > "$destination/source-pin.txt" <<EOF
+          run_id=$run_id
+          source_ref=$source_ref
+          module=$module
+          theorem=$theorem
+          parent_table=$table
+          artifact_name=$artifact_name
+          EOF
+            (
+              cd "$worktree"
+              python tools/lean_compile_closure.py "$artifact_dir/$module.lean" \
+                --workdir "$destination/work" \
+                --source-root "$artifact_dir" \
+                --manifest "$destination/manifest.json" \
+                --manifest-only \
+                --artifact-dir "$artifact_dir" \
+                --label "$label" \
+                --theorem "$theorem" \
+                --parent-table "$table" \
+                --weighted-bound 7014 \
+                --artifact-name "$artifact_name" \
+                --jobs 8 \
+                --provenance-input "$artifact_dir/$module.lean" \
+                --provenance-input "$destination/source-pin.txt" \
+                --provenance-input "$worktree/$base_source" \
+                --provenance-input "$worktree/im-results/agent1-multiparent-cut/parents.json"
+            )
+            cp -a "$artifact_dir"/. "$destination/compiled/"
+          }
+          merge_generated_sources() {
+            local manifest="$1" compiled="$2" destination="$3"
+            rm -rf "$destination"
+            mkdir -p "$destination"
+            python3 - "$manifest" "$compiled" "$destination" <<'PY'
+          import json, pathlib, shutil, sys
+          manifest_path, compiled_path, destination = map(pathlib.Path, sys.argv[1:])
+          manifest=json.loads(manifest_path.read_text())
+          copied=[]
+          for entry in manifest["modules"]:
+              if entry.get("source_kind") == "tracked":
+                  continue
+              module=entry["module"]
+              relative=pathlib.Path(*module.split(".")).with_suffix(".lean")
+              source=compiled_path/relative
+              if not source.is_file():
+                  raise SystemExit(f"missing generated Raw46 source for {module}: {source}")
+              target=destination/relative
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(source,target)
+              copied.append(module)
+          print(f"PASS: staged {len(copied)} non-tracked generated Lean sources: {copied}")
+          PY
+          }
+          if [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra" ]]; then
+            root=/tmp/raw46-merge-input
+            rm -rf "$root" /tmp/raw46-merged
+            mkdir -p "$root/oneLB"
+            cp -a /tmp/raw46-oneLB-precompiled/. "$root/oneLB/"
+            stage_cut /tmp/raw46-0ra-artifact Raw46_0Ra 739f9b680eefad757c547043370bbd247caad089 46285861665 BB6.Agent1Raw46_0Ra.parent_cover "1RB---_1RC---_0RD0RA_1LD0LC_------_------" multiparent-raw46_0ra-cut-certified "$root/zeroRA" im-results/agent1-multiparent-cut/Raw46_0RaBase.lean "Raw46 C1=0RA full Cover"
+            python tools/merge_lean_closure_manifests.py "$root" --output-dir /tmp/raw46-merged/compiled --manifest /tmp/raw46-merged/manifest.json --expected-manifests 2
+            merge_generated_sources /tmp/raw46-merged/manifest.json /tmp/raw46-merged/compiled /tmp/raw46-merged-sources
+            python3 - <<'PY'
+          import json, pathlib
+          manifest=json.loads(pathlib.Path("/tmp/raw46-merged/manifest.json").read_text())
+          modules={entry["module"] for entry in manifest["modules"]}
+          required={"Raw46Root","Raw46OneLBData","Raw46_0RaBase","Raw46_0Ra"}
+          missing=required-modules
+          if missing: raise SystemExit(f"merged Raw46 closure is missing {sorted(missing)}")
+          print(f"PASS: merged exact 1LB and 0RA closures ({manifest['module_count']} modules)")
+          PY
+          elif [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra1rb0re1ra" ]]; then
+            root=/tmp/raw46-five-merge-input
+            rm -rf "$root" /tmp/raw46-five-merged
+            mkdir -p "$root/oneLB"
+            cp -a /tmp/raw46-oneLB-precompiled/. "$root/oneLB/"
+            stage_cut /tmp/raw46-0ra-artifact Raw46_0Ra 739f9b680eefad757c547043370bbd247caad089 46285861665 BB6.Agent1Raw46_0Ra.parent_cover "1RB---_1RC---_0RD0RA_1LD0LC_------_------" multiparent-raw46_0ra-cut-certified "$root/zeroRA" im-results/agent1-multiparent-cut/Raw46_0RaBase.lean "Raw46 C1=0RA full Cover"
+            stage_cut /tmp/raw46-1rb-artifact Raw46_1Rb 8eff7ade73dd240f6f585bbda5deff11ee354fd9 46260921847 BB6.Agent1Raw46_1Rb.parent_cover "1RB---_1RC---_0RD1RB_1LD0LC_------_------" multiparent-raw46_1rb-cut-certified "$root/oneRB" im-results/agent1-multiparent-cut/Raw46_1RbBase.lean "Raw46 C1=1RB full Cover"
+            stage_cut /tmp/raw46-0re-artifact Raw46_0Re 739f9b680eefad757c547043370bbd247caad089 46286707626 BB6.Agent1Raw46_0Re.parent_refinement "1RB---_1RC---_0RD0RE_1LD0LC_------_------" multiparent-raw46_0re-cut-certified "$root/zeroRE" im-results/agent1-multiparent-cut/Raw46_0ReBase.lean "Raw46 C1=0RE residual refinement"
+            stage_cut /tmp/raw46-1ra-artifact Raw46_1Ra 739f9b680eefad757c547043370bbd247caad089 46286711637 BB6.Agent1Raw46_1Ra.parent_refinement "1RB---_1RC---_0RD1RA_1LD0LC_------_------" multiparent-raw46_1ra-cut-certified "$root/oneRA" im-results/agent1-multiparent-cut/Raw46_1RaBase.lean "Raw46 C1=1RA residual refinement"
+            python tools/merge_lean_closure_manifests.py "$root" --output-dir /tmp/raw46-five-merged/compiled --manifest /tmp/raw46-five-merged/manifest.json --expected-manifests 5
+            merge_generated_sources /tmp/raw46-five-merged/manifest.json /tmp/raw46-five-merged/compiled /tmp/raw46-five-generated-sources
+            python3 - <<'PY'
+          import json, pathlib
+          manifest=json.loads(pathlib.Path("/tmp/raw46-five-merged/manifest.json").read_text())
+          modules={entry["module"] for entry in manifest["modules"]}
+          required={"Raw46Root","Raw46OneLBData","Raw46_0RaBase","Raw46_0Ra","Raw46_1RbBase","Raw46_1Rb","Raw46_0ReBase","Raw46_0Re","Raw46_1RaBase","Raw46_1Ra"}
+          missing=required-modules
+          if missing: raise SystemExit(f"merged Raw46 closure is missing {sorted(missing)}")
+          print(f"PASS: merged five exact Raw46 source closures ({manifest['module_count']} modules)")
+          PY
+          fi
       - name: Emit reusable Raw40 Round4 and Round5 pump proof modules
         if: ${{ inputs.preparation_profile == 'raw40-a0la' || inputs.preparation_profile == 'raw40-a0la-complete' || inputs.preparation_profile == 'raw40-round4' || inputs.preparation_profile == 'raw40-round5' || inputs.preparation_profile == 'raw40-a1lc-child' || inputs.preparation_profile == 'raw40-a1lc-parent' || inputs.preparation_profile == 'raw40-ten-family' }}
         run: |
@@ -1630,7 +1687,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent13-coverage/unpack.py)
             provenance+=(--provenance-input /tmp/raw46-oneLB-precompiled/manifest.json)
           elif [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra" ]]; then
-            overrides+=(--source-root /tmp/raw46-merged/compiled)
+            overrides+=(--source-root /tmp/raw46-merged-sources)
             precompiled+=(--precompiled-manifest /tmp/raw46-merged/manifest.json --precompiled-dir /tmp/raw46-merged/compiled)
             claims+=(--theorem BB6.Agent12Raw46.cover_of_seven)
             claims+=(--parent-table "1RB---_1RC---_0RD---_1LD0LC_------_------")
@@ -1656,7 +1713,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent13-coverage/unpack.py)
             provenance+=(--provenance-input /tmp/raw46-merged/manifest.json)
           elif [[ "$PREPARATION_PROFILE" == "raw46-after1lb0rb0ra1rb0re1ra" ]]; then
-            overrides+=(--source-root /tmp/raw46-five-merged/compiled)
+            overrides+=(--source-root /tmp/raw46-five-generated-sources)
             precompiled+=(--precompiled-manifest /tmp/raw46-five-merged/manifest.json --precompiled-dir /tmp/raw46-five-merged/compiled)
             claims+=(--theorem BB6.Agent12Raw46.cover_of_four)
             claims+=(--parent-table "1RB---_1RC---_0RD---_1LD0LC_------_------")
