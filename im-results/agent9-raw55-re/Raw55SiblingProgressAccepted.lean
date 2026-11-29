@@ -199,6 +199,8 @@ theorem residual_mass_identity :
 #print axioms rd1_branch_match_count
 #print axioms sibling_removed_count
 #print axioms raw55_parent_hole_count
+#print axioms all_progress_residuals_five_hole
+#print axioms progress_residual_holes
 #print axioms all_residuals_five_hole
 #print axioms residual_holes
 #print axioms raw55_parent_completion_mass
