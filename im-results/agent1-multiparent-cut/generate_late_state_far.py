@@ -53,9 +53,45 @@ SPECS = [("gram",k) for k in range(1,11)] + [
                                key=lambda s:(s[0]*(s[1]+s[2]-1),s))]
 
 
-def far(row):
-    for s in SPECS:
-        cert = gs.learn(row, getattr(gs,s[0])(*s[1:]), limit=20000)
+def block_rle(width, runs, cap, mod):
+    """Finite bit-push descriptor: collect fixed-width blocks from the
+    outermost nonzero cell, then remember a capped/periodic run suffix.
+    Initial exterior zero pushes stay at the blank descriptor.
+
+    This is only untrusted certificate discovery. The emitted inverse-push
+    graph and all reachable abstract states are checked by TwoSidedAutomata.
+    """
+    def push(x, b):
+        k, v, rs = x
+        if not k and not rs and not v and not b:
+            return x
+        a = 2*v+b
+        if k+1 < width:
+            return k+1, a, rs
+        if rs and rs[0][0] == a:
+            j = rs[0][1]
+            return 0, 0, ((a, j+1 if j < cap+mod-1 else cap),)+rs[1:]
+        return 0, 0, ((a,1),)+rs[:runs-1]
+    return (0,0,()), push
+
+
+# Opt-in fallback after the established descriptor bank. This order solves
+# all remaining 0RA and 1RB diagnostic leaves at small abstract-state counts.
+EXTRA_SPECS = [
+    ("block_rle", *s) for s in sorted(
+        product(range(2,7),range(1,6),range(1,5),range(1,6)),
+        key=lambda s:(s[0]*s[1]*(s[2]+s[3]-1),s))
+] + [
+    ("rle", *s) for s in sorted(
+        (s for s in product(range(1,8),repeat=3) if max(s)>4),
+        key=lambda s:(s[0]*(s[1]+s[2]-1),s))
+]
+
+
+def far(row, extra=False):
+    for s in SPECS + (EXTRA_SPECS if extra else []):
+        desc = block_rle(*s[1:]) if s[0] == "block_rle" else getattr(gs,s[0])(*s[1:])
+        cert = gs.learn(row, desc, limit=50000 if extra else 20000)
         if cert is not None:
             return s, cert
     return None
@@ -75,6 +111,7 @@ def table_source(name,row):
 def main():
     open_file, out, parent, limit = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], int(sys.argv[4])
     bound = int(sys.argv[5]) if len(sys.argv) > 5 else 1000
+    extra = len(sys.argv) > 6 and sys.argv[6] == "block-rle"
     generated = out / "generated"
     generated.mkdir(parents=True, exist_ok=True)
     targets, missing, stats = [], [], {"late_state":0,"far":0}
@@ -82,7 +119,7 @@ def main():
     for table in dict.fromkeys(open_file.read_text().split()):
         row = decode(table)
         state = enters(row,limit)
-        result = None if state else far(row)
+        result = None if state else far(row, extra)
         if state is None and result is None:
             missing.append(table)
             continue
