@@ -18,14 +18,13 @@ EXPECTED_CUT_BLOB = "217dcab4430b8d2019e55b03feee699e5a3792a3"
 MAIN_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted"
 COUNT_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.remaining_count_accepted"
 
-# Immutable source-accepted runs.  D17V12/V16/V18 also publish a small
-# generated-source artifact; the other runs publish the compiled closure
-# workspace, which contains the generated .lean sources.
+# Pinned child runs. D14V12 and D17V12/V16/V18 publish generated-source
+# artifacts; the other runs publish compiled closure workspaces with sources.
 SPECS = [
     ("46024510916", "Box33D12V14", "full", "9919966c448bb5c10bb1fa4cb8de2c0a197df752", "raw10-box33-cylinder"),
     ("45937806096", "Box33D12V16", "full", "65562d88e4d4c3537a54d3d18551dc09e3430079", "raw10-box33-cylinder"),
     ("45957455604", "Box33D14V6", "full", "dfb0cb370b3dae2bb4bb065f34691be50af7df04", "raw10-box33-cylinder"),
-    ("45937911302", "Box33D14V12", "full", "4958c53fd2ec194045510a2cd8caf8ae8aa3c6c0", "raw10-box33-cylinder"),
+    ("46231559465", "Box33D14V12", "generated", "56e20145ceeebeef4c700e0a5b4c3f3c7da8a6b3", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("45937907252", "Box33D14V17", "full", "f4edef37e4de6624c8b98a992a278fae586f9cd9", "raw10-box33-cylinder"),
     ("46204741888", "Box33D17V12", "generated", "5f086c5b1e96cea1971404284673721d78a6a03c", "raw10-box33-cylinder-generated-UNACCEPTED"),
     ("46109144219", "Box33D17V16", "generated", "b64f12d2ce20056fefd17785d93dfa5499536f08", "raw10-box33-cylinder-generated-UNACCEPTED"),
