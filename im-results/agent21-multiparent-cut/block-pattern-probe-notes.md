@@ -48,3 +48,29 @@ A second JavaScript prototype run using the same `K=16` compression and lookahea
 | `1RE` | state F, direction R, left block `10` | 4 steps | left exponent `k → k+1` |
 
 The `1LC` phase transitions are particularly suggestive of a three-phase affine return map. A rigorous proof must establish the exact represented tape configurations, the finite-step transition equations for every exponent in the invariant domain, and the base/exception cases. Do not promote these sampled rules to a theorem.
+## Exact symbolic candidate for F1=1LC
+
+Snapshots from the 1,200-step prototype give the following concrete tape forms (finite nonblank region shown; blanks extend infinitely outside):
+
+- `A(k)`: `1 0 [D>] 1^k`, first observed at step 14 with `k=1`.
+- `B(k)`: `1 0 0 [D>] 1^k`, first observed at step 25 with `k=2`.
+- `C(k)`: `1 1 0 [D>] 1^k`, first observed at step 33 with `k=2`.
+
+Here `[D>]` means state D with the head at the first cell of the right-hand block, reading a `1` and with the directed-head convention pointing right. The concrete sampled tape snapshots were:
+
+| Step | Head | One positions relative to the fixed origin | Pattern |
+|---:|---:|---|---|
+| 14 | 2 | `{0,2}` | `A(1)` |
+| 25 | 1 | `{-2,1,2}` | `B(2)` |
+| 33 | 1 | `{-2,-1,1,2}` | `C(2)` |
+| 50 | 0 | `{-2,0,1,2}` | `A(3)` |
+
+**Conjectured exact macro rules:**
+
+```text
+A(k) --11 steps--> B(k+1)
+B(k) -- 8 steps--> C(k)
+C(k) --17 steps--> A(k+1)
+```
+
+Thus `A(k)` returns to `A(k+2)` after 36 steps. If these three transition lemmas hold for every `k ≥ 1`, and the represented configurations never read the unassigned A1/E1 slots, then every completion of the F1=1LC partial table follows an infinite trajectory. This is a concrete target for a Lean fixed-arity pattern proof. The sampled base cases do not establish the quantified rules.
