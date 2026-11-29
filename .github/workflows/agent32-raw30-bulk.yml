@@ -238,7 +238,7 @@ jobs:
           lean -o Agent46AutoPump.olean Agent46AutoPump.lean 2>&1 | tee pump846-debug.log
           lean -o Raw30Pump846.olean Raw30Pump846.lean 2>&1 | tee -a pump846-debug.log
           if grep -Eq "sorryAx|native_decide" pump846-debug.log; then exit 1; fi
-          grep -E "BB6\.Agent32Raw30Pump846\.never\x27 depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" pump846-debug.log
+          grep -E "BB6[.]Agent32Raw30Pump846[.]never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" pump846-debug.log
       - uses: actions/upload-artifact@v4
         if: always() && inputs.diagnose_pump846 && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         with:
