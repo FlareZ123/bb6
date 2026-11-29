@@ -13433,32 +13433,12 @@
   ],
   "unresolved": [
     {
-      "id": 179,
-      "table": "1RB0RE_1RC1RA_0RD0RF_1LD1LA_0LD0LF_0LA---"
-    },
-    {
       "id": 916,
       "table": "1RB0RE_1RC0RA_0RD0RE_1LD1LA_1LE0LF_1LA---"
     },
     {
-      "id": 920,
-      "table": "1RB0RE_1RC0RA_0RD1RA_1LD1LA_1LE0LF_1LA---"
-    },
-    {
-      "id": 921,
-      "table": "1RB0RE_1RC0RA_0RD1RC_1LD1LA_1LE0LF_1LA---"
-    },
-    {
       "id": 922,
       "table": "1RB0RE_1RC0RA_0RD1RD_1LD1LA_1LE0LF_1LA---"
-    },
-    {
-      "id": 984,
-      "table": "1RB0RE_1RC1RE_0RD---_1LD1LA_1RA0LF_1LA1LE"
-    },
-    {
-      "id": 1056,
-      "table": "1RB0RE_1RC1LF_0RD0RC_1LD1LA_---0LF_1LB1RA"
     },
     {
       "id": 1237,
@@ -13467,18 +13447,6 @@
     {
       "id": 1238,
       "table": "1RB0RE_1RC0RA_0RD1RD_1LD1LA_1LE0LF_1LC---"
-    },
-    {
-      "id": 1518,
-      "table": "1RB0RE_1RC1RE_0RD---_1LD1LA_1RB0LF_1LE0LD"
-    },
-    {
-      "id": 1596,
-      "table": "1RB0RE_1RC1RA_0RD---_1LD1LA_1LE0LF_1RA1LB"
-    },
-    {
-      "id": 1795,
-      "table": "1RB0RE_1RC1RA_0RD---_1LD1LA_1LE0LF_1RC1LB"
     }
   ],
   "source": {
@@ -13491,5 +13459,178 @@
       "f04d11934112d44623bb3c2ae1d4cc7738002c58"
     ],
     "tests": 25000
+  },
+  "proofs": [
+    {
+      "id": 179,
+      "table": "1RB0RE_1RC1RA_0RD0RF_1LD1LA_0LD0LF_0LA---",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M179"
+    },
+    {
+      "id": 920,
+      "table": "1RB0RE_1RC0RA_0RD1RA_1LD1LA_1LE0LF_1LA---",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M920"
+    },
+    {
+      "id": 984,
+      "table": "1RB0RE_1RC1RE_0RD---_1LD1LA_1RA0LF_1LA1LE",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M984"
+    },
+    {
+      "id": 1056,
+      "table": "1RB0RE_1RC1LF_0RD0RC_1LD1LA_---0LF_1LB1RA",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M1056"
+    },
+    {
+      "id": 1518,
+      "table": "1RB0RE_1RC1RE_0RD---_1LD1LA_1RB0LF_1LE0LD",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M1518"
+    },
+    {
+      "id": 1596,
+      "table": "1RB0RE_1RC1RA_0RD---_1LD1LA_1LE0LF_1RA1LB",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M1596"
+    },
+    {
+      "id": 1795,
+      "table": "1RB0RE_1RC1RA_0RD---_1LD1LA_1LE0LF_1RC1LB",
+      "namespace": "BB6Coverage.Agent42Raw40E10LFSplice.M1795"
+    }
+  ],
+  "modules": [
+    "Raw40A0REE10LFSplice"
+  ],
+  "spliceEvidence": {
+    "179": {
+      "table": "1RB0RE_1RC1RA_0RD0RF_1LD1LA_0LD0LF_0LA---",
+      "entry": 48,
+      "entryHead": 6,
+      "period": 93,
+      "shift": 3,
+      "side": "R",
+      "state": 3,
+      "cuts": [
+        [
+          1,
+          7
+        ]
+      ],
+      "increment": 48
+    },
+    "920": {
+      "table": "1RB0RE_1RC0RA_0RD1RA_1LD1LA_1LE0LF_1LA---",
+      "entry": 797,
+      "entryHead": -9,
+      "period": 261,
+      "shift": -3,
+      "side": "L",
+      "state": 5,
+      "cuts": [
+        [
+          11,
+          14
+        ]
+      ],
+      "increment": 0
+    },
+    "984": {
+      "table": "1RB0RE_1RC1RE_0RD---_1LD1LA_1RA0LF_1LA1LE",
+      "entry": 470,
+      "entryHead": -10,
+      "period": 292,
+      "shift": -6,
+      "side": "L",
+      "state": 5,
+      "cuts": [
+        [
+          10,
+          16
+        ]
+      ],
+      "increment": 0
+    },
+    "1056": {
+      "table": "1RB0RE_1RC1LF_0RD0RC_1LD1LA_---0LF_1LB1RA",
+      "entry": 135,
+      "entryHead": -9,
+      "period": 157,
+      "shift": -5,
+      "side": "L",
+      "state": 0,
+      "cuts": [
+        [
+          1,
+          7
+        ]
+      ],
+      "increment": 60
+    },
+    "1518": {
+      "table": "1RB0RE_1RC1RE_0RD---_1LD1LA_1RB0LF_1LE0LD",
+      "entry": 27,
+      "entryHead": 3,
+      "period": 49,
+      "shift": 1,
+      "side": "R",
+      "state": 2,
+      "cuts": [
+        [
+          1,
+          5
+        ]
+      ],
+      "increment": 24
+    },
+    "1596": {
+      "table": "1RB0RE_1RC1RA_0RD---_1LD1LA_1LE0LF_1RA1LB",
+      "entry": 41,
+      "entryHead": 9,
+      "period": 57,
+      "shift": 5,
+      "side": "R",
+      "state": 4,
+      "cuts": [
+        [
+          2,
+          8
+        ]
+      ],
+      "increment": 28
+    },
+    "1795": {
+      "table": "1RB0RE_1RC1RA_0RD---_1LD1LA_1LE0LF_1RC1LB",
+      "entry": 49,
+      "entryHead": 9,
+      "period": 67,
+      "shift": 5,
+      "side": "R",
+      "state": 4,
+      "cuts": [
+        [
+          2,
+          8
+        ]
+      ],
+      "increment": 32
+    }
+  },
+  "late": [
+    {
+      "id": 921,
+      "table": "1RB0RE_1RC0RA_0RD1RC_1LD1LA_1LE0LF_1LA---",
+      "n": 16789,
+      "slot": 11,
+      "delay": 0,
+      "delayPath": []
+    }
+  ],
+  "bound": 16790,
+  "attainment": {
+    "id": 921,
+    "table": "1RB0RE_1RC0RA_0RD1RC_1LD1LA_1LE0LF_1LAHHH",
+    "n": 16789,
+    "slot": 11,
+    "delay": 0,
+    "delayPath": []
   }
 }
