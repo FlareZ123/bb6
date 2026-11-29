@@ -22,6 +22,11 @@ on:
         required: false
         type: string
         default: ''
+      raw43_run_id:
+        description: 'Optional accepted Raw43 parent; consume in the same verified workspace after Raw42'
+        required: false
+        type: string
+        default: ''
       raw112_run_id:
         description: 'Accepted Raw112 whole-parent run'
         required: true
@@ -95,9 +100,13 @@ jobs:
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
           RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
           ONELE_RUN: ${{ inputs.onele_run }}
+          RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
         run: |
           set -euo pipefail
           [[ "$RAW42_RUN_ID" =~ ^[0-9]+$ ]]
+          if [[ -n "$RAW43_RUN_ID" ]]; then
+            [[ "$RAW43_RUN_ID" =~ ^[0-9]+$ && -n "$CANONICAL37_RUN_ID" ]] || { echo 'Raw43 continuation requires a numeric accepted parent run and direct Canonical37 mode' >&2; exit 1; }
+          fi
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent10-raw42-after-raw47/consume.py
           python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py
@@ -187,6 +196,47 @@ jobs:
             /tmp/a10-raw42-canonical36/evidence/
             /tmp/a10-raw42-canonical36/raw42-kernel-replay/report.json
             /tmp/a10-raw42-canonical36.log
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+
+      # Preserve the independently accepted Canonical36 receipt above before
+      # attempting this optional successor; its linked objects are still live.
+      - name: Download source-accepted Raw43 parent closure
+        if: ${{ success() && inputs.raw43_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw43_run_id }}
+          name: raw43-parent-complete-proof
+          path: /tmp/raw43-parent-artifact
+
+      - name: Consume Raw43 on the same source-checked Canonical36
+        if: ${{ success() && inputs.raw43_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
+        run: |
+          set -euo pipefail
+          python -m py_compile im-results/agent25-raw43/consume_after_raw42.py
+          python -m py_compile im-results/agent25-raw43/dag_chunked_kernel_replay.py
+          python im-results/agent25-raw43/consume_after_raw42.py \
+            --raw42-work /tmp/a10-raw42-canonical36 \
+            --linked-dir /tmp/canonical37-predecessor \
+            --raw43-run-id "$RAW43_RUN_ID" \
+            --raw43-artifact-dir /tmp/raw43-parent-artifact \
+            --work /tmp/a25-raw43-canonical35 \
+            | tee /tmp/a25-raw43-canonical35.log
+          test -s /tmp/a25-raw43-canonical35/evidence/canonical35-raw43-after-raw42.json
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.raw43_run_id != '' }}
+        with:
+          name: canonical35-raw43-after-raw42
+          path: |
+            /tmp/a25-raw43-canonical35/evidence/
+            /tmp/a25-raw43-canonical35/raw43-kernel-replay/report.json
+            /tmp/a25-raw43-canonical35.log
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
