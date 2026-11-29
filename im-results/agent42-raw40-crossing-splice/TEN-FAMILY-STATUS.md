@@ -14,6 +14,8 @@ The eight-child E0 splice is now source-accepted. Run [46244836723](https://gith
 
 - `Raw40TenFamilyCount.count`: structural 115/189 count, source-accepted in run 46182712912.
 - `Raw40E0Four.prune_sound`: source-accepted in run 46191252714.
+- A1=0RB is now a source-accepted complete nine-child family: `Raw40A0RB.children`, `all_quotient`, and `exact_weighted` all passed the dedicated original-source audit in [CI 46140047648](https://github.com/FlareZ123/bb6/actions/runs/46140047648), artifact 15262011230. Its exact weighted maximum is 637; this discharges the A0RB dependency in `Raw40TenFamilyRefinement`.
+- A1=0LB remains a complete certificate candidate at bound 75,493,794, attained by `A0LB561`. The monolithic [CI 46256757746](https://github.com/FlareZ123/bb6/actions/runs/46256757746) was interrupted by runner shutdown (exit 143) during generated shard compilation, with no Lean diagnostic. A new [per-child split source audit](https://github.com/FlareZ123/bb6/actions/runs/46309238185) is running ten child closures independently before the parent join; until it succeeds, A0LB is not source accepted.
 - A1=0LE/E0=0RB exact weighted child bound 7,152: source-accepted in run 46220018975.
 - Seven-child E0 aggregate/count: source-accepted in run 46231272694; superseded by the eight-child result.
 - Eight-child E0 aggregate/count: source-accepted in run 46244836723. The eighth child is A1=0LE/E0=0RF; the earlier 0RF runner-shutdown attempts are superseded for this integrated source closure.
