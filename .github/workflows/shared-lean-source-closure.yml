@@ -1120,6 +1120,21 @@ jobs:
             */Raw40A0LEE00LFExact.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LF ;;
             */Raw40TenFamilyE0NineLFCount.lean) RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LF ;;
             */Raw40TenFamilyE0SeventeenLFCount.lean)
+              # Materialize the E0Eight source modules as well as its pinned
+              # compiled closure: the closure manifest alone does not supply
+              # source text for generated child modules in this workspace.
+              python3 prepare_a1le_e0.py
+              python3 prepare_e0_child.py 0LE 0RE
+              python3 prepare_e0_child.py 1LE 0RB
+              python3 prepare_e0_child.py 1LE 0RC
+              python3 prepare_e0re_recipe.py
+              python3 prepare_e0_child.py 0LE 1RE
+              python3 prepare_e01rb_recipe.py
+              python3 prepare_e0_child.py 0LE 1RB
+              python3 prepare_e00rb_recipe.py
+              python3 prepare_e0_child.py 0LE 0RB
+              python3 prepare_e0rf_recipe.py
+              python3 prepare_e0_child.py 0LE 0RF
               RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0RC
               RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 1LB
               RAW40_MAX_REC_DEPTH=1000000 python3 prepare_e0_child.py 0LE 0LB
