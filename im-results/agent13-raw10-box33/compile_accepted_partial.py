@@ -153,7 +153,7 @@ def main() -> int:
     if not artifacts_root.is_dir():
         raise FileNotFoundError(f"artifact directory not found: {artifacts_root}")
     if git_blob_sha1(CUT_SOURCE) != EXPECTED_CUT_BLOB:
-        raise RuntimeError("Box33D0Cut.lean changed since the nine accepted child runs")
+        raise RuntimeError("Box33D0Cut.lean changed since the pinned child runs")
 
     if workdir.exists():
         shutil.rmtree(workdir)
