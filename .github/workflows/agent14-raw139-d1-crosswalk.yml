@@ -53,6 +53,14 @@ jobs:
           github-token: ${{ github.token }}
           path: .tmp/core
 
+      - name: Download source-accepted OneRE and Agent48 closure
+        uses: actions/download-artifact@v4
+        with:
+          name: agent14-f0-oneRE-certified
+          run-id: 46265194917
+          github-token: ${{ github.token }}
+          path: .tmp/oneRE
+
       - name: Install pinned Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
@@ -71,7 +79,7 @@ jobs:
           src=im-results/agent14-f0-zeroRC
           a6=im-results/agent6-raw139-d1-zeroRD
           mkdir -p "$work/build"
-          export LEAN_PATH="$PWD/$work/build:$frontier83:$map:$base:$core"
+          export LEAN_PATH="$PWD/$work/build:$PWD/.tmp/oneRE/build:$frontier83:$map:$base:$core"
 
           python3 "$src/generate_exact.py" "$work/ZeroRCExact.lean" | tee "$work/generator.log"
           lean --version | tee "$work/lean-version.log"
@@ -86,9 +94,19 @@ jobs:
           lean -o "$work/build/D1SecondLevel83Factored.olean" "$a6/D1SecondLevel83Factored.lean" | tee "$work/D1SecondLevel83Factored.log"
           lean -o "$work/build/D1SecondLevel83Crosswalk.olean" "$src/D1SecondLevel83Crosswalk.lean" | tee "$work/D1SecondLevel83Crosswalk.log"
 
-          grep -F "'BB6.Agent14F0ZeroRCCrosswalk.rowRCParent_frontier_count' depends on axioms:" "$work/D1SecondLevel83Crosswalk.log"
-          grep -F "'BB6.Agent14F0ZeroRCCrosswalk.frontier82_length' depends on axioms:" "$work/D1SecondLevel83Crosswalk.log"
-          grep -F "'BB6.Agent14F0ZeroRCCrosswalk.cover_of_frontier82' depends on axioms:" "$work/D1SecondLevel83Crosswalk.log"
+          python3 - "$work/D1SecondLevel83Crosswalk.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for thm in ('BB6.Agent14F0ZeroRCCrosswalk.rowRCParent_frontier_count',
+                      'BB6.Agent14F0ZeroRCCrosswalk.frontier82_length',
+                      'BB6.Agent14F0ZeroRCCrosswalk.cover_of_frontier82'):
+              m=re.search(re.escape("'"+thm+"' depends on axioms:")+r'\\s*\\[([^\\]]*)\\]',s)
+              if m:
+                  assert {a.strip() for a in m.group(1).split(',') if a.strip()} <= allowed, (thm,m.group(0))
+              else:
+                  assert "'"+thm+"' does not depend on any axioms" in s, thm
+          PY
           ! grep -REq 'sorryAx|native_decide|Lean\\.ofReduceBool' "$work"
 
       - uses: actions/upload-artifact@v4
