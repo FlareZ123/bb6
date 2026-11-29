@@ -517,11 +517,11 @@ theorem t_word_congr {M m : Nat} (u : Int)
   have hsum := zCong_add_const hmul c
   have heq : hMap (gMap (hInvMap u (gInvMap (x, v)))) =
       (x, 2 * u * A + c) := by
-    dsimp [A, c, hMap, gMap, hInvMap, gInvMap]
     apply Prod.ext
-    · omega
-    · simp [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
+    · simp [hMap, gMap, hInvMap, gInvMap]
       omega
+    · simp [A, c, hMap, gMap, hInvMap, gInvMap,
+        Int.mul_assoc, Int.mul_sub, Int.mul_add]
   have htarget : tMap (x, v) = (x, A + c) := by
     simp [A, c, tMap]
     omega
@@ -534,7 +534,8 @@ theorem iter_t_pred2_congr {M m : Nat} (hmpos : 0 < m) (p : Pair) :
       iterMap tMap (2 * m - 2) p =
         (p.1, p.2 + ((2 * m - 2 : Nat) : Int) * (-3 * p.1 + 30)) := by
     change iterMap (fun p : Pair => (p.1, p.2 - 3 * p.1 + 30))
-      (2 * m - 2) p = _
+      (2 * m - 2) p =
+        (p.1, p.2 + ((2 * m - 2 : Nat) : Int) * (-3 * p.1 + 30))
     exact iter_t_formula (2 * m - 2) p
   rw [hformula]
   rcases p with ⟨x, v⟩
@@ -547,12 +548,16 @@ theorem iter_t_pred2_congr {M m : Nat} (hmpos : 0 < m) (p : Pair) :
   refine ⟨zCong_refl M x, ?_⟩
   refine ⟨2 * (-3 * x + 30), ?_⟩
   rw [hcast]
+  change (v + (2 * (m : Int) - 2) * (-3 * x + 30)) -
+      (v + 6 * x - 60) = (m : Int) * (2 * (-3 * x + 30))
   have hA : 6 * x - 60 = -2 * (-3 * x + 30) := by omega
   calc
-    (2 * (m : Int) - 2) * (-3 * x + 30) - (6 * x - 60)
-        = (2 * (m : Int) - 2) * (-3 * x + 30) + 2 * (-3 * x + 30) := by
-            rw [hA]
-            omega
+    (v + (2 * (m : Int) - 2) * (-3 * x + 30)) -
+        (v + 6 * x - 60)
+        = (2 * (m : Int) - 2) * (-3 * x + 30) - (6 * x - 60) := by omega
+    _ = (2 * (m : Int) - 2) * (-3 * x + 30) + 2 * (-3 * x + 30) := by
+          rw [hA]
+          omega
     _ = (2 * (m : Int)) * (-3 * x + 30) := by
           rw [← Int.add_mul]
           congr 1
@@ -570,11 +575,11 @@ theorem u_word_congr {M m : Nat} (u : Int)
   have hsum := zCong_add_const hmul c
   have heq : hMap (tMap (hInvMap u (tInv2Map (x, v)))) =
       (x, 2 * u * A + c) := by
-    dsimp [A, c, hMap, tMap, hInvMap, tInv2Map]
-    constructor
-    · omega
-    · simp [Int.mul_add, Int.mul_sub, Int.add_mul, Int.sub_mul]
+    apply Prod.ext
+    · simp [hMap, tMap, hInvMap, tInv2Map]
       omega
+    · simp [A, c, hMap, tMap, hInvMap, tInv2Map,
+        Int.mul_assoc, Int.mul_sub, Int.mul_add]
   have htarget : uMap (x, v) = (x, A + c) := by
     simp [A, c, uMap]
     omega
@@ -690,7 +695,7 @@ theorem positive_vertical_shift_multiple (k m t : Nat)
       have hz' : Cong (2 ^ k * m) m
           (runPair z (x, v + 6 * (t : Int)))
           (x, v + 6 * ((t + 1 : Nat) : Int)) := by
-        simpa [Nat.cast_succ, Int.mul_add, Int.add_assoc] using hz
+        simpa [Int.natCast_succ, Int.mul_add, Int.add_assoc] using hz
       refine ⟨w ++ z, ?_⟩
       rw [runPair_append]
       exact cong_trans hpres hz'
