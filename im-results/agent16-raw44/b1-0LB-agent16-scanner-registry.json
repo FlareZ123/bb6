@@ -44,6 +44,20 @@
       "Raw44Scan619",
       "BB6Coverage.Agent16.Raw44Scan619.table",
       "BB6Coverage.Agent16.Raw44Scan619.never"
+    ],
+    [
+      670,
+      "1RB1RF_1RC0LB_0RD1RE_1LD1LB_---1RA_0RC0RD",
+      "Raw44Debt670",
+      "BB6Coverage.Agent16.Raw44Debt670.table",
+      "BB6Coverage.Agent16.Raw44Debt670.never"
+    ],
+    [
+      679,
+      "1RB0RD_1RC0LB_0RD1RE_1LD1LB_0RF1RC_1RA---",
+      "Raw44Scan679",
+      "BB6Coverage.Agent16.Raw44Scan679.table",
+      "BB6Coverage.Agent16.Raw44Scan679.never"
     ]
   ],
   "source_audits": [
@@ -62,6 +76,20 @@
         155,
         214
       ]
+    },
+    {
+      "run": 46306064876,
+      "ids": [
+        670
+      ],
+      "source_blob": "a348f578bc60a09a79a7c6059b5335a98fbc88ae"
+    },
+    {
+      "run": 46306238712,
+      "ids": [
+        679
+      ],
+      "source_blob": "a7e72e95eb3f33903772b9ed378d6bcc4a23740b"
     }
   ],
   "source_export_run": 46304520324
