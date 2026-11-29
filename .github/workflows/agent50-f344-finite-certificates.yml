@@ -1146,7 +1146,7 @@ jobs:
           g++ -std=c++17 -O3 "$d/suffix_frontier_scan.cpp" -o "$root/scan"
           "$root/scan" "$root/pump.in" "$root/pump.end" > "$root/frontiers.tsv"
           python3 "$d/compress_suffix_gap.py" "$root/pump.in" "$root/frontiers.tsv" "$root/pump.end" "$root/plan.json"
-          g++ -std=c++17 -O3 "$d/hierarchical_replay.cpp" -o "$root/replay"
+          g++ -std=c++20 -O3 "$d/hierarchical_replay.cpp" -o "$root/replay"
           python3 "$d/merge_gap_banks.py" "$root/plan.json" "$root/replay" "$root/gaps.dag" "$root/roots.json"
           python3 "$d/gen_hier.py" "$root/gaps.dag" "$d" --tag SuffixGap --chunk 64 --group 8 --max-width 512
           python3 "$d/gen_compressed_pump_entry.py" "$root/plan.json" "$root/roots.json" "$d"
