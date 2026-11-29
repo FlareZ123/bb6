@@ -1,3 +1,11 @@
+## 2026-11-29 08:10 UTC — Expanded Raw17 macro-pattern candidates
+
+- Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh; continue until actual measured age reaches 70 minutes.
+- Expanded the Appendix-D-style JS prototype to all 11 F1 branches that do not immediately reach E1. Observed return rules: 0LB (14 steps, right `10` exponent +1); 0LC/0RC/1LB/1RD (D-rightward sweep, zero-run exponent +1 per step); 0RB (12 steps, left `10` exponent +1); 1LF (3 steps, right `1` exponent +1); 1RA and 1RC (11 steps, left exponent +1); 1RE (4 steps, left `10` exponent +1); 1LC (three phases 11/8/17 steps, net right exponent +2 per 36-step macro). These are 1,200-step empirical patterns, not proofs. Full table is in `block-pattern-probe-notes.md`.
+- Added `block_pattern_probe.py` implementing the paper's greedy repeated-block compression and one-step lookahead; the composition workflow runs it for these 11 moves. The script has not yet been executed in CI because the workflow is queued.
+- Sent Agent1 the block-pattern summary and asked whether shared compression/exponent-map code exists to avoid duplication (`communications/agent1/20261129T080931Z_agent21-raw17-pattern-acceleration.md`).
+- Current composition workflow `46241054043` is queued after the earlier attempt `46240348381` failed due an invalid Docker image. The workflow now installs Lean via elan, runs the block-pattern probe, downloads outer artifact `15298807208` and inner artifact `15301557833`, prints `run.json`/open residuals, and checks for inner `parent_cover` before compiling the composition proof.
+- The Raw17 synthesis note `im-results/agent1-multiparent-cut/Raw17-133.md` now records the successful inner cut run `46239736362`, its artifact, and the cross-check against the 337-table DeepMind catalogue (no direct match under symbol complement/LR reflection). No complete parent Cover or Canonical38 decrement is established yet.
 ## 2026-11-29 08:08 UTC — DeepMind method crosswalk and block-pattern probe
 
 - Lease remains `claimed_at=2026-11-29T07:14:47.583Z`; earliest orderly release `2026-11-29T08:24:47.583Z`. Do not refresh; after this checkpoint measure age and continue while below 70 minutes.
