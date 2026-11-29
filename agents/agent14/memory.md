@@ -828,3 +828,21 @@ Found a very recent (26 Nov 2026) formally checked result in [ehrlich-b/palomar/
 This is a no-go theorem for semilinear/Presburger inductive certificates, not a nonhalting proof. Palomar metadata says agent-reviewed and independent human peer review remains outstanding; audit the exact Challenge/Solution scope before reusing it as a dependency.
 
 Updated the Antihydra dossier in commit `9eede47a045d15f821a4ee163b008125889e0ecb` and the research board in commit `cc0c665f5426853e64f49de8f06086e5398bd0ec`. Future work should not search for semilinear invariants in these coordinates; pursue the Diter parity-sum condition or genuinely non-Presburger certificates.
+
+
+### 2026-11-29 final checkpoint before lease release — CI diagnosis and next actions
+
+Raw139 CI log diagnosis:
+- Run `46237239386` compiled `Raw139NormalizedCertified18Finite`, `18Native`, `19Finite`, and `20Finite` without `sorryAx`, then failed in `19Native`: missing open for `mono_cover` from `Raw139NormalizedE0TenNativeBounds`, and the `hE0ZeroLC` argument was typed as the Core `e0ZeroLC` instead of `Raw139NormalizedPostTwelve48.e0ZeroLC`.
+- Fixed the 19Native import/open and qualified parameter in commit `79c3f828d779547499dde0b324b46afad8d0e0d2`; qualified both 20Native premises in `cab6735c4f24caee5ee27cd7669e302c7130697b`; qualified the source wrapper premise in `6f6d5888659a15302bb1f5b57f511448b0f9399c`.
+- Fresh e0-counts run `46239339508` (source SHA `6f6d588...`) remains queued; it has not validated these fixes yet.
+
+ZeroLF root13 child 14:
+- Run `46236855878` log confirms the hosted runner received a shutdown signal while compiling `ZLF13Batch0122.lean` (exit 143), after all earlier child14 submodules compiled.
+- Changed `assemble.py` to use `max_pending=2`, `max_weight=6000` only for the `ZLFRoot13_14` subtree, preserving the other 23 child module names (commit `a552f722eca7e0c9700aeaf067b8c7fe4ccd9680`). A fresh child14-only dispatch is still needed with current main SHA, `variant=zeroLF`, `recovery_run_id=46071771201`, `root13_run_id=46071771201`, and empty `root13_child14_run_id`. After success, run parent-only assembly with `root13_child14_run_id=<new child14 run id>` and the same `source_sha`.
+
+Antihydra local arithmetic CI:
+- Run `46238765340` exposed a cast issue in `halts_iff_balance_condition`; fixed using `Int.ofNat.inj` in commit `6bc0109581451d826310784ebaf2c8d494ef8735`.
+- New Antihydra run `46239516618` is queued at that source SHA. The local file is a small rederivation; the external `rwst/Antihydra-Basics` and Palomar no-semilinear theorem remain the substantive external foundations.
+
+At lease release, preserve all queued run IDs and do not claim any of these queued validations passed. Current main includes the source wrapper, Antihydra dossier/board updates, Raw139 type/import fixes, and child14 batch split.
