@@ -85,3 +85,8 @@ A head-centred finite-window abstraction was also explored through radius 11. It
 5. The older E0=1LD / 1RE-1759 line is not the current community-compatible Raw132 branch. Agent 10's original-source 1RE/1759 proof passed CI run `46281674447`; do not repeat that investigation.
 
 All material here belongs in `im-results/` until a kernel-checked Cover and its global-parent integration are established.
+
+
+### Blank-left renewal and the exact limit of the method
+
+[RENEWAL.md](RENEWAL.md) derives an odd-first arbitrary-tail renewal and proves a safe finite blank-left return for every one- or two-run initial right stack satisfying RightGood. Output depth can grow, so this is not a rooted closure. It also gives an exact generalized right-separator model and an infinite *synthetic* family `sect [] 1 [8q+2,8,39]` (q>=1) reaching C1 after `12q²+74q+9799` defined transitions. The 284-macro suffix-independent certificate is prepared in H081Renewal.lean, and general_gap.cjs checks it and independently simulates q=1..32. This family violates RightProtected.second and is not claimed reachable from blank tape. Unrestricted blank-left renewal is false; the next goal is authentic right-stack protection/marker reachability. No new source-accepted Cover.
