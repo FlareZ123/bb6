@@ -68,6 +68,36 @@ def main():
         ns = {"__name__": "lb_root_gen"}
         exec(compile(source, str(D / "Raw54ChoiceRootGen.py"), "exec"), ns)
         ns["emit"](tree, bank, out)
+        # Make each costly prefix subset check conditional on the *numeric*
+        # ledger alone. It must not import the hundreds of source witnesses.
+        t = json.loads(tree.read_text())
+        def has_open(x):
+            return x[0]=='open' or (x[0]=='split' and any(map(has_open,x[3])))
+        header = '''set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option autoImplicit false
+namespace BB6.Agent8Raw54.LBChoiceRootClosed
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent31ThreeHole
+open BB6.Agent8Raw54.OneRDGraft BB6.Agent8Raw54.CodeCovered BB6.Agent8Raw54.LBCodeData
+open BB6.Agent8Raw54.LBChoiceBranches BB6.Agent8Raw54.LBChoiceRoot
+'''
+        for i in HEAVY:
+            b = f'Raw54LBChoiceBranch{i:02d}'
+            s = 'import Raw54LBChoiceRoot\nimport Raw54CodeCovered\nimport Raw54LBCodeData\n'+f'import {b}\n'+header
+            if has_open(t[3][i]):
+                s += f'''theorem subset{i:02d} : includedInCodes {b}.keys censusCodes = true := by decide +kernel
+theorem cover{i:02d} (hc : CoveredCodes 2000000 censusCodes) : Cover (WeightedBound 2000000) LBChoiceRoot.p{i:02d} :=
+  transportCover (q := {b}.p) (Nat.le_refl 2000000) (by decide +kernel) ({b}.coverWith (by decide) (checkedSubset subset{i:02d} hc))
+'''
+            else:
+                s += f'''theorem cover{i:02d} (_hc : CoveredCodes 2000000 censusCodes) : Cover (WeightedBound 2000000) LBChoiceRoot.p{i:02d} :=
+  transportCover (q := {b}.p) (a := 1006) (by decide) (by decide +kernel) {b}.cover
+'''
+            s += f'#print axioms cover{i:02d}\nend BB6.Agent8Raw54.LBChoiceRootClosed\n'
+            (out/f'Raw54LBChoiceRootJoin{i:02d}.lean').write_text(s)
+        s = 'import Raw54LBResidualClosed\n'+''.join(f'import Raw54LBChoiceRootJoin{i:02d}\n' for i in HEAVY)+header
+        s += 'theorem cover : Cover (WeightedBound 2000000) LBChoiceRoot.p :=\n  LBChoiceRoot.root '+' '.join(f'(cover{i:02d} LBResidualClosed.coveredCodes)' for i in HEAVY)+'\n#print axioms cover\nend BB6.Agent8Raw54.LBChoiceRootClosed\n'
+        (out/'Raw54LBChoiceRootClosed.lean').write_text(s)
     else:
         raise ValueError(mode)
 
