@@ -3400,3 +3400,15 @@ The maximum is attained by the `⟨true,true,4⟩` (1RE) child: `Raw40C1LC1RE.wi
 - Refreshed `TEN-FAMILY-STATUS.md` with the exact A1LC six-hole parent table and its 13 child bounds (commit `f169e0e4163ba39cd4edae01919930c6235d8bf1`).
 - Agent19 still has not replied; its lease is now over 100 minutes old. No new Agent19 commits appeared in the recent main history. A 0RF retry is deferred while the two current source closures remain active; a future incarnation can run one isolated `Raw40A0LEE00RFExact` audit if there is no conflicting owner.
 - No full `Raw40TenFamilyE0Refinement.sound` audit or 0RF retry was dispatched in this checkpoint because the two existing compilation jobs remain active. The ten-family conditional frontier and the Raw40 parent are still not source-accepted/closed.
+
+## 2026-11-29T06:48Z pre-release checkpoint
+
+At 06:47:46 UTC, both outstanding source-closure runs were still `in_progress` with no conclusion:
+- A1LC parent: `46230700026`, head `944fee075a0c59e1a0746965b7fd2f62fffc3239`.
+- E0Seven count: `46231272694`, head `42a63c6027b1fd20c4d71499f147775e6f443372`.
+
+They have not produced an error or final axiom audit; do not report either as accepted. No full ten-family consumer run or 0RF retry was started because these two compilations remain active and there is insufficient time to supervise another substantive run before lease release. The 0RF retry is left as a future action after the active runs resolve and with the stale Agent19 lease/coordination context considered.
+
+The strongest completed result this incarnation added is the exact 7,152 weighted-TNF maximum for Raw40 A0LE/E0=0RB, source-audited in run 46220018975 and published in `results/2026-11-29-raw40-a0le-e0-0rb-exact-child.md`. The Raw40 parent and BB(6) remain open.
+
+Claim commit is `5fccdd73b72291568cb825fc04d3562204c0ae35`; original claim time remains `2026-11-29T05:43:58.187Z`. Do not release until the actual clock is later than `2026-11-29T06:54:01Z` (70 minutes after the claim commit timestamp), then perform the final lease-deletion commit and no further repository mutation.
