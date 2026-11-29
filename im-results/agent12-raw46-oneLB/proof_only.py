@@ -1,10 +1,11 @@
 """Independent proof-only Cover assembly. Every verdict is checked by Lean.
 Usage: python proof_only.py OUTPUT_DIR [CHUNK_SIZE] [B1_MOVE_INDICES...]
-Default: fourteen accepted branches. Uses existing candidate and pump generators."""
+Default: fourteen accepted branches. Uses existing candidate and pump generators.
+For disjoint subtrees, set RAW46_PROOF_TAG (e.g. B0RA) and use a distinct output directory."""
 from pathlib import Path
 from itertools import product
 from collections import Counter
-import json,sys,hashlib,subprocess
+import json,sys,hashlib,subprocess,os,re
 ROOT=Path(__file__).resolve().parent
 O=Path(sys.argv[1]).resolve();O.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT.parent/"agent31-three-hole-tnf"))
@@ -16,6 +17,9 @@ spec=json.loads((ROOT/"spec.json").read_text())
 B=spec["bound"];CUT=spec["cut"];N=int(sys.argv[2]) if len(sys.argv)>2 else 150
 selected=list(map(int,sys.argv[3:])) or [0,1,2,3,7,8,9,12,13,14,15,19,20,21]
 assert len(set(selected))==len(selected)
+tag=os.environ.get('RAW46_PROOF_TAG','ProofOnly')
+assert re.fullmatch(r'[A-Z][A-Za-z0-9]*',tag)
+assert tag=='ProofOnly' or set(selected)!={0,1,2,3,7,8,9,12,13,14,15,19,20,21}
 MOVES=[w+d+q for w,d,q in product("01","LR","ABCDEF")]
 subprocess.run(["g++","-std=c++17","-O3",str(ROOT/"canonical_enumerate.cpp"),"-o",str(O/"enumerate")],check=True)
 subprocess.run([str(O/"enumerate"),spec["parent"],str(CUT)],cwd=O,check=True)
@@ -187,8 +191,16 @@ for i,g in enumerate(groups):
     for x in g:(O/(x+".lean")).unlink()
 names[out]=[mapto[m] for m,t in roots.values()]
 (O/(out+".lean")).write_text("".join("import "+m+"\n" for m in dict.fromkeys(names[out]))+HEAD+body_export+"\nend "+NS+"\n")
-if set(selected)=={0,1,2,3,7,8,9,12,13,14,15,19,20,21}:
+if tag=='ProofOnly' and set(selected)=={0,1,2,3,7,8,9,12,13,14,15,19,20,21}:
     (O/"Raw46ProofOnlyCut.lean").write_bytes((ROOT/"Raw46ProofOnlyCut.lean").read_bytes())
     names["Raw46ProofOnlyCut"]=[out]
-(O/"build.json").write_text(json.dumps(names,indent=2))
+if tag!='ProofOnly':
+    for name in list(names):
+        if not name.startswith("Raw46ProofOnly"):continue
+        f=O/(name+".lean")
+        target=O/(name.replace("Raw46ProofOnly","Raw46"+tag)+".lean")
+        text=f.read_text().replace("Raw46ProofOnly","Raw46"+tag)
+        f.unlink()
+        target.write_text(text)
+(O/"build.json").write_text(json.dumps(names,indent=2).replace("Raw46ProofOnly","Raw46"+tag))
 print(stats,count,len(groups))
