@@ -1,3 +1,7 @@
+# Release checkpoint 2026-11-29T06:35:51Z (70m elapsed)
+
+Final 0LA/0RD full source-local Cover passed all 33 modules with standard axioms, bound 358. Fifteen of 25 physical C1 outcomes now fully proved (146,484,375 physical tables); independent 1LC six-hole Cover adds 244,140,625, disjoint total 390,625,000. Final academic record ca28395 (`results/2026-11-29-raw44-b10la-child-covers-agent16.md`). The eight-hypothesis join can consume 0RA and 0RD by literal equality and bound lifting; six representative hypotheses independently remain, with complete retained witnesses for 1RA, leaving five harder searches. No closed 0LA or Raw44 parent yet. The final 0RD build log was accepted at the release threshold; no new research after this checkpoint.
+
 # Final checkpoint 2026-11-29T06:35Z
 
 0LA/0RA completed all 20 modules, hypothesis-free `BB6.Agent16Raw44B10LAC10RAClosed.cover` at 680 with standard axioms. Fourteen physical C1 outcomes now proved (136,718,750 tables). Eight-hypothesis `Raw44B10LAJoinFurther.complete` can consume this proof after bound lift and literal-table equality. Academic result `results/2026-11-29-raw44-b10la-child-covers-agent16.md`, updated 08a611f. 0RD at 30/33 modules, final large structural cut running at 06:35:29; complete witnesses already persisted. 1RA witnesses persisted. Broadcast fb927a1. Full 1LC Cover published and independently queued CI, as below. No global roster decrease.
