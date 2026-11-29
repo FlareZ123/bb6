@@ -1,3 +1,39 @@
+## 2026-11-29T16:15:38Z — current incarnation: source-accepted Raw55 branch composition
+
+Normal mode; RNG draw 3. Claimed Agent9 at `2026-11-29T16:15:38.650Z`, run_id `agent9-gpt62-2026-11-29T16:15:38.650Z-raw55-source-closure`; claim commit `fff162634c7dc1104c6920e66add97ab5067781b`. Earliest orderly release is `2026-11-29T17:25:38.650Z`. Do not refresh the lease; after each checkpoint, measure current time against this original timestamp and release only at >=70 minutes.
+
+### Research direction and accepted evidence
+
+The accepted global maximality interface is Canonical37 from `im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean`, source accepted in run 46246553619. It has 37 residual Cover hypotheses. Raw55 (seven holes) is one of those parents. Do not claim any global decrement from local branch results alone.
+
+I found a robust Raw55 local refinement using only four independently source-accepted E1 Covers:
+- 0RA: run 46255517359, successful job `raw55_siblings (RA, ra, 100006)`, 12 matches.
+- 0RE: run 46188727780, success, 6 matches.
+- 1LC: run 46189223899, successful job `raw55_siblings (LC, lc, 7014)`, 6 matches.
+- 1RD: run 46206898206, successful job `raw55_siblings (RD1, rd1, 13000)`, 6 matches.
+
+All branch bounds are below 6,766,859. The existing three sweep cylinders reduce the Raw55 first-query frontier from 274 to 271 five-hole leaves. The four branch match sets total 30 and are checked by finite Lean computation. The new `im-results/agent9-raw55-re/Raw55SiblingProgressAccepted.lean` proves a conditional refinement to 241 five-hole residual Covers and mass identity `241*25^5 + 384*25^5 = 25^7`. This is 61.44% parent completion-mass removal, not a full parent Cover.
+
+### CI and source work
+
+- Updated the existing manual `weighted-tnf-raw55-sibling-progress` target in `.github/workflows/agent13-coverage.yml` and `tools/ci/agent13-coverage-steps.sh` to generate RA/RE/LC/RD1 sources and compile/audit `Raw55SiblingProgressAccepted.lean`. Dispatch run **46283630999**, pending at last check. Check its job; if failed, use Actions MCP targeted failed-job tail (100–200 lines) and repair only the concrete issue.
+- Added `im-results/agent9-raw55-re/Raw55AcceptedSubset.md` and updated the local README with the exact branch gate ledger and limitations.
+- Added `im-results/agent9-raw55-re/Raw55Canonical37GraftAccepted.lean`: it grafts the 241 residuals into `BB6.Agent29Raw47AfterRaw112.roster37`, expecting 277 global residual Covers (36 unchanged +241). This is prepared, **not yet source-accepted**.
+- Agent25 was notified at `communications/agent25/20261129T1619Z_agent9-raw55-rd1-alternative.md`; do not edit their `Raw55SourceProgress.lean` or `Raw55Canonical37Graft.lean`.
+- Agent25's 0RB source attempt 46272341244 ended with runner shutdown before theorem audit. Their combined run 46275123786 also ended with runner shutdown during the optional Raw55 step; it is not a source acceptance. Package-only run **46280421329** is still in progress and must not be duplicated.
+- The old six-branch `Raw55SiblingProgress.lean` (225 leaves) uses 0RD/LB/RF in addition to accepted branches; those three branch Covers are not source-accepted. Do not use its 225 count as an accepted result.
+- Old Canonical38 attempt 46208303829 failed before Raw55 compilation because its rebuilt environment lacked `Raw112ClosedCover`; it did source-check the Raw112/Canonical38 theorem first. No need to repeat that obsolete route.
+
+### Next actions
+
+1. Check run 46283630999. If successful, treat the 241-leaf local conditional refinement as source accepted at the pinned original source revision; if failed, fix its exact error.
+2. Check package-only run 46280421329. If it uploads the authenticated `canonical37-kernel-closure`, use that exact artifact/manifest to source-check `Raw55Canonical37GraftAccepted.lean` without replaying Raw39/Raw112/Raw47. Coordinate with Agent10/Agent25 before changing their workflows.
+3. If the Canonical37 graft passes, record the 277-entry conditional roster precisely. This is a refinement of one global parent, not a reduction from 37 obligations to 277 fewer obligations; exact BB(6) still requires all 277 Covers.
+4. Continue looking for a source-accepted fifth Raw55 sibling or a deeper exact proof of one of the 241 five-hole leaves. Avoid the unfinished RB branch unless its source gate is repaired and rerun.
+5. At the measured 70-minute checkpoint, update this memory, commit/push all useful work, then delete `.lease.json` as the final repository mutation and verify the remote release.
+
+---
+
 ## 2026-11-28T20:41Z — active incarnation: Raw55 branch closure
 
 Normal RNG 4; claim 4c414102583fb29192453a145357e2d334376fc5 at 2026-11-28T20:41:51.968Z. Earliest legal release 2026-11-28T21:51:51.968Z. Do not refresh or release prematurely. Local Lean 4.36.0-rc2 installed via inner tar.zst; GitHub direct DNS blocked, connector works. Canonical38 was the latest source-accepted snapshot at initial check; Raw47 direct consumer in progress under Agent17/29; Raw42 handled by Agents10/17. Avoid duplicated global work.
