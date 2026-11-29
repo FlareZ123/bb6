@@ -63,6 +63,11 @@ on:
         required: false
         type: boolean
         default: false
+      verify_raw139_tm23:
+        description: 'Compile the pinned TM23 nonhalt proof and its exact one-hole Raw139 E1=1LF frontier refinement'
+        required: false
+        type: boolean
+        default: false
       verify_raw10_box16:
         description: 'Also compile source-authentic raw10 rectangle 16 at its exact 7,376 bound (requires rectangle 17 target)'
         required: false
@@ -119,6 +124,7 @@ jobs:
       DEPENDENCY_VERSION: ${{ inputs.dependency_version }}
       VERIFY_SIX_ROOT_GRAFT: ${{ inputs.verify_six_root_graft }}
       VERIFY_WEIGHTED_TNF_LEAVES: ${{ inputs.verify_weighted_tnf_leaves }}
+      VERIFY_RAW139_TM23: ${{ inputs.verify_raw139_tm23 }}
       SIMULATE_SECOND_F289: ${{ inputs.simulate_second_f289 }}
       VERIFY_F289_RLE_COST: ${{ inputs.verify_f289_rle_cost }}
     steps:
@@ -182,6 +188,26 @@ jobs:
             test "$UPSTREAM_SHA" = "3647718b5df22e1a61462dec0376bd204526285a"
             test "$LEAN_TOOLCHAIN" = "leanprover/lean4:v4.36.0-rc2"
             test "$DEPENDENCY_VERSION" = "v4.36.0-rc2"
+          fi
+          if [[ "$VERIFY_RAW139_TM23" == "true" ]]; then
+            test "$ORIGINAL_MODULE" = "BusyBeaver.BB6.NonHalt.M_1RB0LA_1RC0RB_1LD1RB_0LA0LE_HHH1LF_1LA1LC"
+            test -z "$EXTRA_ORIGINAL_MODULE"
+            test "$UPSTREAM_SHA" = "b09a7d4cc92b2eb61886ebcaeae900da4b63abef"
+            test "$LEAN_TOOLCHAIN" = "leanprover/lean4:v4.36.0-rc2"
+            test "$DEPENDENCY_VERSION" = "v4.36.0-rc2"
+            test "$DEPENDENCY_PATH" = "im-results/agent45-tm23-raw139/TM23LocalDeps.lean"
+            test "$BRIDGE_PATH" = "im-results/agent45-tm23-raw139/TM23Raw139Bridge.lean"
+            test -z "$EXTRA_DEPENDENCY_PATH"
+            test -z "$DEPENDENCY_MANIFEST"
+            test "${{ inputs.export_local_source_closure }}" != "true"
+            test "${{ inputs.verify_six_root_graft }}" != "true"
+            test "${{ inputs.verify_weighted_tnf_leaves }}" != "true"
+            test "${{ inputs.verify_raw10_box17 }}" != "true"
+            test "${{ inputs.verify_raw10_box16 }}" != "true"
+            test "${{ inputs.simulate_second_f289 }}" != "true"
+            test "${{ inputs.verify_f289_rle_cost }}" != "true"
+            test "${{ inputs.verify_f289_counted_roots }}" != "true"
+            test "${{ inputs.verify_f289_exact_graft }}" != "true"
           fi
           if [[ "${{ inputs.verify_raw10_box16 }}" == "true" ]]; then
             test "${{ inputs.verify_raw10_box17 }}" = "true"
@@ -714,8 +740,55 @@ jobs:
               exit 1
             fi
           done
+      - name: Compile TM23 Raw139 source leaf and descendant frontier
+        if: ${{ inputs.verify_raw139_tm23 }}
+        working-directory: /tmp/cryptids
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          work=/tmp/tm23-raw139-local
+          mkdir -p "$work" /tmp/cryptids-source-audit
+          for d in Mathlib Batteries Aesop Qq ProofWidgets Verso; do
+            src="/tmp/cryptids/.lake/build/lib/lean/$d"
+            if [[ -d "$src" && ! -e "$work/$d" ]]; then
+              ln -s "$src" "$work/$d"
+            fi
+          done
+          python3 tools/lean_compile_closure.py \
+            --workdir "$work" --jobs 8 \
+            --override CanonicalFrontier=im-results/agent47-rooted-tnf/CanonicalFrontier.lean \
+            --override TNFPilot=im-results/agent50-weighted-tnf-pilot/TNFPilot.lean \
+            --override FastFAR=im-results/agent7-far/FastFAR.lean \
+            --override SideCycle=im-results/agent50-weighted-tnf-pilot/SideCycle.lean \
+            --override WeightedTNFQueueOrbit=im-results/agent13-weighted-first-one/WeightedTNFQueueOrbit.lean \
+            --override FirstHolePath=im-results/agent8-cryptids-tnf-paths/FirstHolePath.lean \
+            --override FourHoleResidualRoster=im-results/agent31-three-hole-tnf/FourHoleResidualRoster.lean \
+            --override Raw139Normalized=im-results/agent6-raw139-normalized/Raw139Normalized.lean \
+            --override TerminalBridge=im-results/agent42-champion-terminal/TerminalBridge.lean \
+            "$DEPENDENCY_PATH" 2>&1 | tee /tmp/cryptids-source-audit/TM23LocalDeps.log
+          cd /tmp/cryptids
+          export LEAN_PATH="$work"
+          bridge_base="$(basename "$BRIDGE_PATH")"
+          cp "$GITHUB_WORKSPACE/$BRIDGE_PATH" "$bridge_base"
+          bridge_log="/tmp/cryptids-source-audit/${bridge_base%.lean}.log"
+          lake env lean -o ".lake/build/lib/lean/${bridge_base%.lean}.olean" "$bridge_base" 2>&1 | tee "$bridge_log"
+          if grep -Eq 'sorryAx|native_decide' "$bridge_log"; then
+            echo "::error::TM23 Raw139 bridge proof graph depends on sorryAx or native_decide"
+            exit 1
+          fi
+          echo "TM23's exact one-hole source proof, first-use path, and 48-row Raw139 frontier refinement compiled."
+
+      - name: Upload TM23 Raw139 source bridge evidence
+        if: ${{ always() && inputs.verify_raw139_tm23 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tm23-raw139-source-bridge
+          path: /tmp/cryptids-source-audit/
+          if-no-files-found: warn
+
       - name: Prove against unchanged source definitions and audit axioms
-        if: ${{ !inputs.export_local_source_closure && !inputs.verify_six_root_graft && !inputs.verify_raw10_box17 && !inputs.verify_raw10_box16 && !inputs.simulate_second_f289 && !inputs.verify_f289_rle_cost && !inputs.verify_f289_counted_roots }}
+        if: ${{ !inputs.export_local_source_closure && !inputs.verify_six_root_graft && !inputs.verify_raw10_box17 && !inputs.verify_raw10_box16 && !inputs.simulate_second_f289 && !inputs.verify_f289_rle_cost && !inputs.verify_f289_counted_roots && !inputs.verify_raw139_tm23 }}
         working-directory: /tmp/cryptids
         shell: bash
         run: |
