@@ -1,3 +1,4 @@
+import ZeroRB1069
 import OneRC3001
 import OneRDAlt
 import ZeroRE889
@@ -32,3 +33,5 @@ end Leaf3008
 end BB6.Agent34F344F1.OneRDAudit
 
 #print axioms BB6.Agent34F344F1.OneRC3001.never
+
+#print axioms BB6.Agent34F344F1.ZeroRB1069.never
