@@ -1,0 +1,21 @@
+{
+  "move": "1LD",
+  "name": "OneLD",
+  "hard": 1798,
+  "nodes": 45937,
+  "direct": {
+    "1339": [
+      "F1OneLD1339",
+      "BB6.Agent50F344F1.OneLD1339.never",
+      "1RB0RC0LA---1LD0RA1LE1RD1RF0LE0RC1LD"
+    ]
+  },
+  "sha256": {
+    "1LD.tsv": "db20c7b7777b7d108b4d7a59d7b18dd343d3f64029f646f1fe010a935be461b9",
+    "unknown.tsv": "508955a2d1861b2b6406a89977d8fa2962c3b7e33bead51cb99d26f8963cf3e3",
+    "ngram.tsv": "48daaf401b2ff83ee36141998497ff1c73e40679c0e90ee8cf6ccdfde885bbbf",
+    "run.tsv": "8a5cf1a6473b46506cfc2452a427580051f92ce1e623cfb5303e49c032df6d51",
+    "runmiss.tsv": "75357b4eb49fdbc4fd748b893cb03d42e1c2b7675fa1fc502675167118b66930"
+  },
+  "root_sha256": "caa1310af10d97d36afb08a7bf9ce2ced898a061be79043e71ce16dbb539f40e"
+}
