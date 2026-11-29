@@ -133,7 +133,8 @@ def main():
         # The seventh 0RF holdout is a finite-halting machine: 2,634 ordinary
         # transitions reach its unique undefined B1 slot.  Audit.last checks
         # this exact source query in Lean; the candidate simulator is not trusted.
-        assert halt_key[3:6]=="---" and halt_key[24:27]=="0RF"
+        # Keys are symbol-major (A0..F0, then A1..F1), so B1 is chars 9:12.
+        assert halt_key[9:12]=="---" and halt_key[24:27]=="0RF"
         fixture["data"][keys.index(halt_key)]=["l",2634,3]
         assert all(fixture["data"][keys.index(t)] is not None for t in zeroRF_keys)
     src=staging/"direct10-census.json"
