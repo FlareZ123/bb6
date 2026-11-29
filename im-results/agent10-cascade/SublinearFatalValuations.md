@@ -8,7 +8,7 @@
 t < eta*k.
 ```
 
-The last odd child may be directly fatal or followed by any number of same-level even resets and the final adjacent even level exit. In particular, no last odd exit with t>=eta*k is possible for sufficiently large k, for *any* eta>0. More generally an odd exit of any fixed positive fractional valuation cannot be followed by fatality within any fixed number of further odd level exits (provided the intervening level exits are odd).
+The last odd child may be directly fatal or followed by any number of same-level even resets and the final adjacent even level exit. In particular, no last odd exit with t>=eta*k is possible for sufficiently large k, for *any* eta>0. More generally an odd exit of any fixed positive fractional valuation cannot be followed by fatality within any fixed number of further odd level exits, allowing isolated intervening even level exits as well.
 
 This strengthens the near-maximal fixed-gap results [NearMaxDirectFatal.md](NearMaxDirectFatal.md) and [NearMaxEvenFatal.md](NearMaxEvenFatal.md) in asymptotic scope, but is non-effective and does not replace their explicit thresholds.
 
@@ -93,9 +93,23 @@ The base is Section 2, with s=0. Suppose the representation holds for x_{i+1}. B
 
 The first term merely shifts all existing dyadic exponents by O(L); the second expands into exactly four dyadic monomials whose coefficients have logarithmic size o(L), because s+t_i+1=o(L) and k_i<=L. The new sum is nonzero because x_i>0. Thus the representation propagates with s'=s+t_i+1=o(L). Apply (S) again to bound the valuation of the exit that produced x_i by o(L). Also k_{i+1}<=k_i+t_i+2 and k_{i+1}=L-o(L) imply k_i=L-o(L). This completes the fixed-distance induction.
 
-Taking j up to r-1 establishes the result. If an earlier even level exit lies between these odd exits, the displayed recurrence must be expanded to include it; the stated theorem assumes the last r odd exits are consecutive as level exits. Equivalently, the theorem applies to the final consecutive odd streak and its possible last adjacent even fatality. We do not claim the same result across arbitrary earlier intervening even level exits here.
+Taking j up to r-1 proves the consecutive-odd version. The next section removes that restriction.
 
-## 4. Interpretation
+## 4. Isolated even exits: full last-r-odd statement
+
+The original-source theorem [no_consecutive_even_level_exits](../agent7-746-bitsweep/SweepAlternatingExits.lean) forbids two consecutive successful even level exits starting at any level j>=7, with arbitrary intervening same-level paths; its hypotheses do not require fatality. Every even level exit increases the level by exactly one. Therefore an even-only segment ending at a level >=9 contains at most one level exit (otherwise its last two exits would violate the theorem).
+
+The exact even reset map at level k is x'=(A+x)/2, with A=2^(k+4)+2k+5. If there are m same-level resets followed by one even level exit, then all m+1 maps use the same A, so
+
+```
+x_before = 2^(m+1)*x_after -(2^(m+1)-1)*A.
+```
+
+If 3^s*x_after has a sparse dyadic representation as in Section 3, this formula, multiplied by 3^s, gives another such representation for x_before: shift the old exponents by m+1 and append at most four dyadic terms with coefficients involving 3^s and the linear offset 2k+5. The exponent m+1<=L+5 follows from the positive deficit formula, since the final deficit is a positive integer. No new ternary multiplier is required. The prior level is exactly one less.
+
+Now run Section 3 backwards. The final odd child and each backward-recovered odd source level is L-o(L); in particular it is >=9 for sufficiently large L. The preceding odd child is at that source level or one lower, according as the entry is odd or even. In the latter case apply the even inverse formula once. There are at most r-1 such intermediate even segments in addition to the final even tail already handled by F2. The number of dyadic terms is bounded by 3+8(r-1), still fixed as L grows. This proves the headline statement with no restriction on the intervening even level exits beyond genuine reset arithmetic.
+
+## 5. Interpretation
 
 The obstruction is considerably stronger than t<=k-13 or a lower bound of order k/log k on k-t: for every fixed eta>0 the entire last-odd range t>=eta*k is absent eventually. It extends to each fixed-depth odd inverse cone, not merely the final edge. The proof accommodates arbitrarily deep same-level even rays, exact resonance, and unbounded valuations elsewhere in the orbit.
 
