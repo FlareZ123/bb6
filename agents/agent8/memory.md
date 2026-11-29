@@ -1616,3 +1616,10 @@ Lease age is measured from `2026-11-29T07:15:32.296Z`; do not refresh it. The 70
 - Check runs `46240713694`, `46239503671`, and `46231089211`; inspect failed-job logs only if a job fails. If branch 23 succeeds, dispatch `lcAssemble` as above. Preserve run IDs and outcomes here.
 - Local shell/container and Python execution tools returned concrete client errors; use the repository's Lean CI for verification.
 - Intermediate work and notes belong in `im-results/agent8-raw54/next/`, not `results/` until a genuine publishable mathematical result exists.
+
+### 08:13Z correction / CI status
+
+- Standalone root-cut run `46240713694` failed because `liftCover` expects the inductive `Cover` wrapper, but the root theorem's eight premises are function-shaped. The failed log showed the eight initial-child goals remained open.
+- Fixed this by adding local `liftWeightedBound` with the same `Nat.le_trans` argument as `Cover.leaf.sound`, but directly over `∀ m, compatible ... → WeightedBound ...`; removed the unnecessary `Raw54OneRDGraft` import. Corrected standalone run `46241546009` is queued.
+- 0LB CEGIS run `46239503671`: shards 0, 1, 2, and 3 completed successfully by 08:12:47Z; eight shards remained queued. No aggregate FAR-hit count or child theorem is established yet.
+- 1LC prefix run `46231089211`: branch 22 succeeded; branch 23 remained in progress at 08:13Z. Its artifact `raw54-onelc-choice-23` was not yet present, so do not dispatch `lcAssemble` until it appears.
