@@ -179,7 +179,10 @@ jobs:
           assert source_sha == pin["source_sha256"], "Canonical40Extra57 source pin mismatch"
           delta = evidence / "canonical40-raw57-delta.json"
           assert delta.is_file() and hashlib.sha256(delta.read_bytes()).hexdigest() == pin["canonical40_delta_report_sha256"]
-          objects = list(work.rglob("Canonical40Extra57.olean"))
+          objects = [
+              path for path in (work / "canonical").rglob("Canonical40Extra57.olean")
+              if "canonical40-extra57-source-check" not in path.parts
+          ]
           assert len(objects) == 1, objects
           object_sha = hashlib.sha256(objects[0].read_bytes()).hexdigest()
           assert object_sha == pin["accepted_olean_sha256"] == pin["recompiled_olean_sha256"]
