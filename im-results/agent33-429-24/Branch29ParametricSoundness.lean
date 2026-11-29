@@ -185,3 +185,38 @@ theorem signedCert_mono (d : Nat) (a b : Int)
 #print axioms signedCert_mono
 
 end BB429Branch29Parametric
+
+
+/-- Evaluating a refined affine family is the same as substituting the
+Euclidean quotient and remainder of its parameter. -/
+theorem uAt_refine (f : Affine) (p r q : Nat) :
+    uAt (refine f p r) q = uAt f (p*q+r) := by
+  unfold uAt refine
+  calc
+    (f.uA*p)*q + (f.uA*r+f.uB)
+        = f.uA*(p*q) + (f.uA*r+f.uB) := by rw [Nat.mul_assoc]
+    _ = f.uA*(p*q+r)+f.uB := by
+      rw [Nat.mul_add]
+      ac_rfl
+
+theorem dAt_refine (f : Affine) (p r q : Nat) :
+    dAt (refine f p r) q = dAt f (p*q+r) := by
+  unfold dAt refine
+  calc
+    (f.dA*p)*q + (f.dA*r+f.dB)
+        = f.dA*(p*q) + (f.dA*r+f.dB) := by rw [Nat.mul_assoc]
+    _ = f.dA*(p*q+r)+f.dB := by
+      rw [Nat.mul_add]
+      ac_rfl
+
+/-- Unfolding the executable checker exposes, for every residue class,
+either a Bad leaf or a safe nonempty list of recursively certified blocks. -/
+theorem familyCert_spec (fuel : Nat) (f : Affine)
+    (h : familyCert (fuel+1) f = true) :
+    ∀ r ∈ List.range (period f),
+      let g := refine f (period f) r
+      bad g.uB g.dB = true ∨
+      (bad g.uB g.dB = false ∧ safeFamily g = true ∧
+        children g ≠ [] ∧
+        ∀ c ∈ children g, familyCert fuel c = true) := by
+  simpa [familyCert] using h
