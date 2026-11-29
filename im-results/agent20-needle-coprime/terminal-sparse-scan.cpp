@@ -21,7 +21,9 @@ static W log3ceil(U k){return (8*W(k)+4)/5;}
 static U ordinary(const Node&t,U K,U H){
   U lo=0,hi=K;
   while(lo<hi){U m=lo+(hi-lo)/2+1,q=t.n/m;
-    if(W(m)<W(H)+2*W(q)+2&&W(m)<W(H)+(8*(W(q)+1)+4)/5+1)lo=m;else hi=m-1;
+    // Use only the kernel-checked ordinary bound. The sharper 8/5
+    // rotation remains a sufficient rejection inside this complete range.
+    if(W(m)<W(H)+2*W(q)+2)lo=m;else hi=m-1;
   }
   return lo;
 }
