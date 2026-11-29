@@ -86,7 +86,7 @@ theorem growth (v : Bool) (n : Nat) :
 
 theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalts m :=
   never_of_growth (table v) phase 10 (fun n => if v then 8*n+20 else 12*n+22)
-    (entry v) (fun n => by cases v <;> omega) (growth v) m hm
+    (entry v) (fun n => by cases v <;> simp <;> omega) (growth v) m hm
 
 #print axioms entry
 #print axioms growth

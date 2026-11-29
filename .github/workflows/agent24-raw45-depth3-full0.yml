@@ -55,6 +55,7 @@ on:
           - depth2-xyz-ad-probe
           - b1lb-assembled
           - b1lc-assembled
+          - depth1-root-join
           - depth1-rc
           - depth1-lc
           - depth1-ld
@@ -116,6 +117,11 @@ jobs:
             residual15) TARGET="im-results/agent24-raw45/Raw45Depth3FullResidual15.lean" ;;
             parent124) TARGET="im-results/agent24-raw45/Raw45Depth2Parent124.lean" ;;
             connections) TARGET="im-results/agent24-raw45/Raw45Depth2Connections.lean" ;;
+            depth1-root-join)
+              TARGET="im-results/agent24-raw45/Raw45RootJoin.lean"
+              NS="BB6.Agent24Raw45RootJoin"
+              AXIOM_TARGETS=("$NS.checked" "$NS.cover_of_children")
+              ;;
             depth1-*)
               RAW45_TARGET="${{ inputs.target }}"
               source im-results/agent24-raw45/prepare_depth1.sh
