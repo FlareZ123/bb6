@@ -949,3 +949,8 @@ Keep all of this under im-results/; no academic results/ promotion, no Canonical
 - Current CI: 1RA branch run 46300689735 in progress; 0LF branch run 46302548196 in progress; parent join run 46302681068 queued.
 - `compose_zeroLA.py` now retains base child Covers 0LC, 0LE, 1RD at bound 1000. The queued join includes the 11 previously joined children plus 0RA, 1LF, 1RB; expected residual E0 moves are 1RA and 0LF. After both new branch gates succeed, rerun the join with their run IDs to close E1=0LA. Do not rederive the carry; inspect CI artifacts and then integrate the parent into the Raw54 root.
 - This is a reduction of one residual E1 hypothesis in the Raw54 root, not a full Raw54/Canonical37 closure yet.
+
+
+## 2026-11-29 21:11 UTC checkpoint
+
+Lease bf613bc4 at 20:53:04.125Z. Complete E1=0LA child receipt assembly repair bc895907, gate 46310166618 queued. All 19 child receipts listed in updated zeroLA README. Coherent anchor reduces recompilation from 2012 to 646 modules; local representative compiled. Parent remains conditional until gate succeeds. New work: whole-root E1=1RF, expanded bank 482 patterns, 519 initial unresolved after FAR, 476 after 20000-step scan. Local /tmp/a43-next; mutation search running. Coordinate root assembly with Agent8. No global decrement yet.
