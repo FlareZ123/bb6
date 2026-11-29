@@ -98,7 +98,7 @@ theorem clearD_even (variant : Bool) (k : Nat) (r : Stream)
     (hr : r 0 = false) :
     run variant (2*k+5) ⟨.D, ones (2*k), true, r⟩ =
       some ⟨.F, ones 1, false, pop (rep false (2*k) r)⟩ := by
-  induction k with
+  induction k generalizing r hr with
   | zero =>
     simpa [rep] using clearD_zero variant r hr
   | succ k ih =>
@@ -114,7 +114,7 @@ theorem clearD_even (variant : Bool) (k : Nat) (r : Stream)
 theorem clearD_odd (variant : Bool) (k : Nat) (r : Stream) :
     run variant (2*k+6) ⟨.D, ones (2*k+1), true, r⟩ =
       some ⟨.F, ones 1, false, pop (rep false (2*k+1) r)⟩ := by
-  induction k with
+  induction k generalizing r with
   | zero =>
     simpa [rep] using clearD_one variant r
   | succ k ih =>
@@ -154,8 +154,9 @@ theorem enterOneRight (k : Nat) (ds : List Digit) :
 theorem carry (variant : Bool) (k : Nat) (ds : List Digit) :
     run variant 2 (atF k (.two :: ds)) =
       some (atF (k+1) ds) := by
+  unfold atF
   rw [show 2*(k+1) = 2*k+2 by omega]
-  simp [run, step, right, atF, encode, pair,
+  simp [run, step, right, encode, pair,
     Box33BinaryCounter.ones_succ, rep]
 
 /-- Increment a zero digit. The k pending carry cells are emitted as k
@@ -238,10 +239,12 @@ theorem never_root (variant : Bool) (n : Nat) (ds : List Digit) :
   | ind n ih =>
     intro h
     obtain ⟨k, ds', hk, hr⟩ := walk variant ds 0
+    have hr' : run variant k (root ds) = some (root ds') := by
+      simpa [root] using hr
     by_cases hnk : n ≤ k
-    · rw [show k=n+(k-n) by omega, run_add, h] at hr
+    · rw [show k=n+(k-n) by omega, run_add, h] at hr'
       contradiction
-    · rw [show n=k+(n-k) by omega, run_add, hr, Option.bind_some] at h
+    · rw [show n=k+(n-k) by omega, run_add, hr', Option.bind_some] at h
       exact ih (n-k) (by omega) ds' h
 
 def blank : Config := ⟨.A, zeros, false, zeros⟩
