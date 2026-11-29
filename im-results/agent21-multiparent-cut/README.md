@@ -50,7 +50,9 @@ B1=`0LC` gives the partial table `1RB---1RC0LC1LB---------------------`, cut 3, 
 - Targeted run **46229598077** succeeded with depth 3 and scanner limit 1,000: 1,126 unresolved leaves, weighted frontier mass 55,351,562,500, 37 cycle leaves, and 58 split nodes.
 - It closes **11/16** C1 children. The five open children are `0RB` (1 residual), `0LD` (316), `0RD` (217), `1LD` (316), and `1RD` (276).
 - The lone `0RB` residual is exactly `1RB---1RC0LC1LB0RB------------------`. Its known transitions enter the closed B/C subsystem (B0=1RC, B1=0LC, C0=1LB, C1=0RB) after the initial A0=1RB step. I added a targeted BlockFAR certificate for this partial table, plus a source consumer and the Agent13 BlockFAR import override.
-- Targeted FAR-backed rerun **46230907785** is queued. The updated emitter will also generate `parent_cover` automatically if this leaves the Raw17_0Lc frontier empty.
+- FAR-backed run **46230907785** succeeded; artifact **15297922024**. The exact residual `1RB---1RC0LC1LB0RB------------------` was closed by one BlockFAR bounded leaf. The source consumer and proof closure compiled successfully.
+- The B1=`0LC` parent now has **12/16** C1 children covered: every move to existing states A/B/C is closed. Only the four fresh-state D branches remain open: `0LD` (316 residuals), `0RD` (217), `1LD` (316), `1RD` (276). The updated summary reports 1,125 unresolved leaves, weighted frontier mass 49,248,046,875, 37 cycle leaves, 58 split nodes, and one bounded leaf. `parent_cover_emitted=false` because those four D branches remain.
+- Next target: isolate C1=`0RD` (217 residuals), the smallest of the four fresh-state branches.
 
 The local Covers here do not yet prove Raw17 or Raw133 is eliminated from the Canonical38 global roster. A complete parent Cover and the separate global membership/consumer proof remain required.
 
