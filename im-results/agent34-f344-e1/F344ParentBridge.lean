@@ -35,7 +35,7 @@ theorem p7_table_eq_e1 :
 theorem p7_bound_as_e1 : BB6.Agent34F344E1.Join.P7Bound := by
   intro m hm
   have hp : compatible BB6.Agent50F344DeepParent.p7 m := by
-    rw [← p7_table_eq_e1]
+    rw [p7_table_eq_e1]
     exact hm
   exact BB6.Agent50F344DeepJoin.p7_bound m hp
 
