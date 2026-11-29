@@ -32,7 +32,11 @@ if [ "$TARGET" = weighted-tnf-raw55-sibling-progress ]; then
   python im-results/agent9-raw55-re/generate_siblings.py RB
   python im-results/agent9-raw55-re/generate_siblings.py RF
   python im-results/agent25-raw55/generate_rd.py
-  python tools/lean_compile_closure.py \
+  precompiled=()
+  if [ -s /tmp/raw55-precompiled/manifest.json ]; then
+    precompiled=(--precompiled-manifest /tmp/raw55-precompiled/manifest.json --precompiled-dir /tmp/raw55-precompiled)
+  fi
+  python tools/lean_compile_closure.py "${precompiled[@]}" \
     --source-root im-results/agent9-raw55-re/generated-ra \
     --source-root im-results/agent9-raw55-re/generated-re \
     --source-root im-results/agent9-raw55-re/generated-lc \
