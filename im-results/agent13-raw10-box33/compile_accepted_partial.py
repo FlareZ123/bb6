@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile ten pinned Raw10 rectangle-33 child proof inputs into a conditional parent Cover."""
+"""Compile pinned Raw10 rectangle-33 child proof inputs into a conditional parent Cover."""
 
 from __future__ import annotations
 
@@ -235,7 +235,7 @@ def main() -> int:
         "precompiled_run_id": "46086104902",
         "precompiled_manifest": str(precompiled_manifest),
         "precompiled_directory": str(precompiled_dir),
-        "remaining_child_obligations": 152,
+        "remaining_child_obligations": 161 - len(SPECS),
     }
     (workdir / "provenance.json").write_text(
         json.dumps(provenance, indent=2) + "\n", encoding="utf-8"
@@ -250,7 +250,7 @@ def main() -> int:
         "--precompiled-manifest", str(precompiled_manifest),
         "--precompiled-dir", str(precompiled_dir),
         "--theorem", MAIN_THEOREM,
-        "--label", "Raw10 rectangle-33 parent with nine accepted child Covers",
+        "--label", f"Raw10 rectangle-33 parent with {len(SPECS)} accepted child Covers",
         "--artifact-name", "raw10-box33-d0-accepted-partial",
         "--provenance-input", str(CUT_SOURCE),
         "--provenance-input", str(PARTIAL_SOURCE),
@@ -291,8 +291,8 @@ def main() -> int:
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        "[raw10-box33-partial] SOURCE ACCEPTED: nine child Covers composed; "
-        "152 conditional child obligations remain",
+        f"[raw10-box33-partial] SOURCE ACCEPTED: {len(SPECS)} child Covers composed; "
+        f"{161 - len(SPECS)} conditional child obligations remain",
         flush=True,
     )
     return 0
