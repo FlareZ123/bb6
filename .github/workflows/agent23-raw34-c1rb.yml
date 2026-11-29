@@ -1,0 +1,139 @@
+name: Agent23 Raw34 D1=1RD C1=0RB six-hole complete Cover
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the shared exact checker closure
+        run: |
+          set -euo pipefail
+          D=im-results/agent23-raw34-frontier
+          W=/tmp/a23-c1rb-prepare
+          mkdir -p "$W/imports"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python tools/lean_compile_closure.py --workdir "$W/build" --jobs 2 --manifest "$W/manifest.json" \
+            im-results/agent50-raw34-plan/Raw34CompactPlan.lean \
+            im-results/agent16-weighted-symmetry/WeightedSymmetry.lean \
+            "$D/Raw34TripleFLeftGrowth.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          g++ -O3 -std=c++17 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a23-c1rb-prepare
+          path: /tmp/a23-c1rb-prepare/
+          if-no-files-found: error
+          retention-days: 30
+
+  representatives:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        a: [6,12,14,18,24]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: a23-c1rb-prepare
+          path: /tmp/a23-c1rb-prepare
+      - name: Generate and source-check an entire five-hole representative
+        env:
+          ACTION: ${{ matrix.a }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent23-raw34-frontier
+          P=/tmp/a23-c1rb-prepare
+          W=/tmp/a23-c1rb-representative
+          mkdir -p "$W/imports"
+          chmod +x "$P/far"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          node "$D/generate-c1rb-representative.mjs" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --precompiled-manifest "$P/manifest.json" --precompiled-dir "$P/build" \
+            --manifest "$W/manifest.json" \
+            "$W/imports/Raw34D1RDC1RBB1_$ACTION.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDC1RBB1_$ACTION.cover'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-c1rb-rep-${{ matrix.a }}
+          path: /tmp/a23-c1rb-representative/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+
+  compose:
+    needs: representatives
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a23-c1rb-*
+          path: /tmp/a23-c1rb-artifacts
+      - name: Compose all 25 exact B1 children, including E/F conjugates
+        run: |
+          set -euo pipefail
+          A=/tmp/a23-c1rb-artifacts
+          W=/tmp/a23-c1rb-complete
+          D=im-results/agent23-raw34-frontier
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent50-raw47-depth3/merge_accepted_artifacts.py "$W" "$A/a23-c1rb-prepare" "$A"/a23-c1rb-rep-*
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
+            --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RD_C1RB.cover \
+            --parent-table '1RB---_1RC---_0RD0RB_1LC1RD_------_------' --weighted-bound 431 \
+            --artifact-name a23-c1rb-complete \
+            --provenance-input "$D/generate-c1rb-representative.mjs" \
+            --provenance-input "$D/c1rb-growth-witnesses.json" \
+            --provenance-input "$D/select-whole-slices.mjs" \
+            --provenance-input im-results/agent50-raw34-plan/far.cpp \
+            "$D/Raw34D1RD_C1RB.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RD_C1RB.cover'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-c1rb-complete
+          path: |
+            /tmp/a23-c1rb-complete/imports/
+            /tmp/a23-c1rb-complete/build/
+            /tmp/a23-c1rb-complete/manifest.json
+            /tmp/a23-c1rb-complete/closure.log
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
