@@ -67,12 +67,6 @@ theorem pending_distinct : pending.Nodup := by decide +kernel
 theorem complete (B : Nat) (hB : 7107 ≤ B)
     (h : ∀ v ∈ pending, Cover (WeightedBound B) (child (some v))) :
     Cover (WeightedBound B) parent := by
-  have hWithout0LA : ∀ v ∈
-      BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩,
-      Cover (WeightedBound B) (child (some v)) := by
-    exact BB6.Agent16Raw44TopJoin.consume B
-      (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩)
-      ⟨false,true,1⟩ (cover_0RB B (by omega)) h
   have hWithout0LA0RB : ∀ v ∈
       (BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩).erase ⟨false,true,1⟩,
       Cover (WeightedBound B) (child (some v)) := by
