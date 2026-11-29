@@ -119,6 +119,27 @@ Concrete observed decompositions:
 
 This is substantially more informative than merely observing exponential hub times: the dominant work is two identical binary enumerations, with explicit carry costs, separated and terminated by linear-length macros.
 
+
+### Arithmetic identities (conditional on the observed macros)
+
+Put (k=n+1). Since the increment from (i) to (i+1) costs (8+4v_2(i+1)),
+[
+\begin{aligned}
+S_n
+&=8(2^k-1)+4\sum_{j=1}^{2^k-1}v_2(j),\\
+\sum_{j=1}^{2^k-1}v_2(j)
+&=\sum_{r=1}^{k-1}(2^{k-r}-1)
+=2^k-k-1.
+\end{aligned}
+]
+Hence (S_n=12\cdot2^k-4k-12=24\cdot2^n-4n-16). This summation is a proved arithmetic identity; its application to the machine remains conditional on the empirically observed increment macro.
+
+If the five observed phase macros are established for every (n\geq1), then
+[
+T(n+1)-T(n)=48\cdot2^n+6n+11.
+]
+Together with (T(1)=41), summing this recurrence gives (T(n)=48\cdot2^n+3n^2+8n-66). The recurrence and closed form are therefore mathematically equivalent; only the machine-level macros remain to be proved.
+
 ## Reproduction and scope
 
 Run:
