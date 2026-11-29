@@ -103,3 +103,10 @@ Set m≥5, k=12m+5, t=0,…,m, r=0,1,2 and define q=τ(k+2)+18t+6r. Every q is o
 Combining the quantified theorems and the explicit injectivity statement yields at least (m+1)(4m+1) distinct immediate terminal configurations in the band, excluded from every authentic blank-root index, for every m≥5. It also excludes every other even-first state on each selected row. This extends the earlier fixed-gap terminal example per blocked row to a growing family and a whole-row exclusion. It is not an exhaustion of the fatal spectrum or a whole-machine decision.
 
 Verification boundary: the near-repunit arithmetic and generic root composition compile in Lean 4.36.0-rc2 against the normalized recurrence model, with only propext, Classical.choice, Quot.sound. The actual source adapter typechecks locally using interface stand-ins for Agent41's already accepted gap/exclusion theorems (these stand-ins are not committed). The full unchanged-source composition is pending the manual source workflow. The counting corollary is the elementary product of the explicit finite index ranges and the kernel-checked injection, rather than a separate finite-set cardinality theorem.
+
+
+## 2026-11-29 original-source gate status
+
+The first actual source-gate run (`46282859102`, with `source_bridge=true,failure_decoder=true`) exposed two elaboration errors in `mem_terminalRow_iff`: the simplifier retained the arithmetic guards `d+4<a` and `d+2<a`. The proof now supplies these guards explicitly by `omega` before simplifying the two failure-budget branches. The corrected source run is `46283476300`; its result must be checked before changing the status above.
+
+The failed run also printed `sorryAx` in `terminalTest_iff`. Do not attribute that axiom solely to the two later failed branches without inspecting the imported axiom profile: in particular check `FlatDrainChargeSource.full_bundle`, `flatB_eq_drainB`, and any earlier failed declarations. Until the corrected source gate reports no `sorryAx`, the exact terminal-row theorem is not source-accepted.
