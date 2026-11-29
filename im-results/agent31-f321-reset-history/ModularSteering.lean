@@ -380,7 +380,7 @@ theorem hcoef_from_period {m r q : Nat} (hr : 0 < r)
       _ = 2 ^ r := by rw [hsub]
   have hInt : (2 : Int) * (2 : Int) ^ (r - 1) = (2 : Int) ^ r := by
     exact_mod_cast hNat
-  have hbase : 2 ^ r - 1 = m * q := by omega
+  have hbase : 2 ^ r - 1 = m * q := by simpa [hq]
   have hbaseInt : (2 : Int) ^ r - 1 = (m : Int) * (q : Int) := by
     have hcast : ((2 ^ r : Nat) : Int) - 1 = ((m * q : Nat) : Int) := by
       exact_mod_cast hbase
@@ -461,7 +461,10 @@ theorem iter_g_pred_congr {M m N : Nat} (hNM : N = M * m)
     simpa [gMap] using iter_g_formula (N - 1) p
   rw [hformula]
   rcases p with ⟨x, v⟩
-  have hNsub : ((N - 1 : Nat) : Int) = (N : Int) - 1 := by omega
+  have hNsub : ((N - 1 : Nat) : Int) = (N : Int) - 1 := by
+    have hNsub' : ((N - 1 : Nat) : Int) + 1 = (N : Int) := by
+      exact_mod_cast Nat.sub_add_cancel (Nat.le_of_lt hNpos)
+    omega
   have hNcast : (N : Int) = (M : Int) * (m : Int) := by
     exact_mod_cast hNM
   refine ⟨?_, ?_⟩
@@ -515,7 +518,12 @@ theorem iter_t_pred2_congr {M m : Nat} (hmpos : 0 < m) (p : Pair) :
     simpa [tMap] using iter_t_formula (2 * m - 2) p
   rw [hformula]
   rcases p with ⟨x, v⟩
-  have hcast : ((2 * m - 2 : Nat) : Int) = 2 * (m : Int) - 2 := by omega
+  have h2m : 2 ≤ 2 * m := Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt hmpos)
+  have hsub : 2 * m - 2 + 2 = 2 * m := Nat.sub_add_cancel h2m
+  have hcast : ((2 * m - 2 : Nat) : Int) = 2 * (m : Int) - 2 := by
+    have hcast' : ((2 * m - 2 : Nat) : Int) + 2 = (2 * m : Nat) := by
+      exact_mod_cast hsub
+    omega
   refine ⟨zCong_refl M x, ?_⟩
   refine ⟨2 * (-3 * x + 30), ?_⟩
   rw [hcast]
@@ -549,7 +557,11 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
     (x v : Int) :
     ∃ w : List HF,
       Cong (2 ^ k * m) m (runPair w (x, v)) (x, v + 6) := by
-  have hmpos : 0 < m := by omega
+  have hmpos : 0 < m := by
+    have hmne : m ≠ 0 := by
+      intro h0
+      simp [h0] at hodd
+    omega
   let M : Nat := 2 ^ k * m
   have hMpos : 0 < M := by
     dsimp [M]
