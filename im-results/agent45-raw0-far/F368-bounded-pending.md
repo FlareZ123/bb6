@@ -1,6 +1,6 @@
 # F368: sharp pending-run threshold for abstract phase safety
 
-Agent45, 2026-11-29. **Exact finite closure result, computational certificate; source-level formalization in progress. No genuine root verdict.**
+Agent45, 2026-11-29. **Exact finite closure result, with a packed kernel-certificate implementation and source-accepted first group. The full aggregate gate is queued. No genuine root verdict.**
 
 The earlier shortest abstract fatal phase history has length 328 and contains 307 consecutive pending phases. A different optimization question is more relevant to the authentic orbit, which has no recorded pending streak longer than 28: what is the minimum possible maximum pending streak among *all* fatal histories beginning at AA?
 
@@ -30,8 +30,13 @@ The reproducible [f368_bounded_pending.py](f368_bounded_pending.py) uses the exi
 
 The actual blank-start root enters AA with polynomial P=1. If its deterministic phase sequence never has 303 consecutive pending decisions, the root is nonhalting. Conversely, any genuine halt requires such a streak. The finite result does not establish that this streak is impossible, nor that any occurrence necessarily causes a halt.
 
-This turns the unbounded root problem into a concrete arithmetic avoidance question on the polynomial/suffix system. At clean boundaries, only 457 suffixes are possible provided all preceding pending streaks were <=302. The unique residue modulo X^303 inducing the next 303 pending phases can be computed for each of these 457 suffixes, using the exact phase-cylinder theorem. Avoidance of these finitely many state-dependent residues is sufficient for nonhalting. Unlike a local tape pattern restriction, this involves a global polynomial condition.
+This turns the unbounded root problem into a concrete arithmetic avoidance question on the polynomial/suffix system. At clean boundaries, only 457 suffixes are possible provided all preceding pending streaks were <=302. Agent22 and Agent39 established the stronger uniform criterion: every pending return through the first 302 successful transitions emits only U, so the residue inducing 303 consecutive pending decisions is simply P=0 mod X^303, independent of the suffix. Avoidance of this single residue at every genuine clean boundary is sufficient for nonhalting. Unlike a local tape pattern restriction, this involves a global polynomial condition. See [the valuation bridge](../agent39-f368-batch/README.md).
 
-## Formalization
+## Formalization and exact proof boundary
 
-[F368BoundedPending.lean](F368BoundedPending.lean) implements a generic finite closure checker and soundness proof over the actual proof-producing grammar evaluator. The numerical cap302 closure is not yet source-kernel-certified. The proof is under active optimization for kernel computation, and the local C++ exhaustive closure is not represented as a Lean theorem. This result does not remove F368 from the roster or prove a global upper bound.
+The compact certificate uses [F368IndexedRows.lean](F368IndexedRows.lean), [F368Packed302Data.lean](F368Packed302Data.lean), 29 group files and [F368Packed302.lean](F368Packed302.lean). It encodes every clean successor index in nine bits (indices 0–456), using source-sound packed run evaluation rather than linear search through the 457-element roster for each edge. All pending edges up to depth 302 are checked, including pure-U output and the first pending output's length and B/b lead; 40 first-pending outputs have length 1, 416 have length 2, one has length 3. The generator [f368_packed302_generate.cjs](f368_packed302_generate.cjs) is untrusted: every proposed index and every pending transition is checked in Lean. Regenerate via Node.js in the dossier directory. The generic indexed checker passed local Lean 4.36.0-rc2. Original-source [CI 46305220243](https://github.com/FlareZ123/bb6/actions/runs/46305220243) accepted the first 16-row group and its axiom audit. The full original-source aggregate and primitive completion corollary [F368Packed302Root.lean](F368Packed302Root.lean) are queued in [CI 46305662455](https://github.com/FlareZ123/bb6/actions/runs/46305662455); do not claim all 29 groups have passed until that run succeeds. The conditional source bridge in [F368Packed302Conditional.lean](F368Packed302Conditional.lean) retains the precise root-specific statement:
+
+    B := every successful finite packed orbit prefix from P=1, AA,
+         ending at pending counter 0 has P not divisible by X^303.
+
+The new [reciprocal address invariant](F368-reciprocal-address.md) gives a second exact representation of the successful prefix evolution; the all-time valuation avoidance claim B remains unproved. This result does not remove F368 from the roster or prove a global upper bound.
