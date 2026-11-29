@@ -25,10 +25,10 @@ The exact facts are:
    `(A, [0,1], prefix ++ X)` to `(A, [0,1], prefix ++ block ++ X)`.
 3. In particular, for every `n ≥ 0`, 84 transitions take `family(n)` to `family(n+1)`.
 
-The second identity is a finite, definitional Lean computation with the untouched suffix quantified symbolically. Repeating the family recurrence gives live configurations at unbounded times `40 + 84n`. The missing A1 instruction is never queried along this orbit.
+The second identity is a finite, definitional Lean computation with the untouched suffix quantified symbolically. The zipper origin moves left four cells during the macro, exposing a new `0011` block before the untouched suffix; no scan of the suffix is needed. Repeating the family recurrence gives live configurations at unbounded times `40 + 84n`. The missing A1 instruction is never queried along this orbit. The Lean theorem `onlyHole` also proves that A1 is the unique undefined slot.
 
 The original-source Lean statements are:
-- `BB6.Agent19Raw49C80.never` in [Raw49C80.lean](Raw49C80.lean), using `never_of_growth`;
+- `BB6.Agent19Raw49C80.onlyHole` and `never` in [Raw49C80.lean](Raw49C80.lean), with `never` using `never_of_growth`;
 - `BB6.Agent19Raw49C80.opaqueTail` and `weighted` in [Raw49C80Weighted.lean](Raw49C80Weighted.lean).
 
 ## Exact Canonical37 parent link
@@ -46,7 +46,7 @@ These membership and refinement statements are staged Lean theorems, not yet sou
 - C80 nonhalting source-closure audit: **queued**, run [46269012640](https://github.com/FlareZ123/bb6/actions/runs/46269012640), pinned head `8187b325aec3b02a562fae6780972d0fe9b57e9f`. This is independent of the Canonical37 closure.
 - A preliminary prep-none roster membership probe is **queued**, run [46269837448](https://github.com/FlareZ123/bb6/actions/runs/46269837448). It is not the authoritative route because the Raw47/Raw112 source chain requires the authenticated Canonical37 kernel-closure artifact.
 - Canonical37 packaging run [46263994617](https://github.com/FlareZ123/bb6/actions/runs/46263994617) failed in `export_canonical37.py` because generated source `Canonical40Extra57` was absent from indexed roots. The membership and aggregate parent-link audits must wait for a repaired authenticated closure. The existing `agent46-raw13-cut.yml` `multiParentMembership` target downloads this closure but currently hardcodes the Raw15/Raw26 root; a generic root input is being coordinated with its owner.
-- The combined parent-link / weighted interface is in `Raw49C80ParentLink.lean`; its `aggregate` theorem packages the suffix pump, nonhalting, weighted bound, exact parent identity, refinement, and roster membership for one eventual source-closure audit.
+- The combined parent-link / weighted interface is in `Raw49C80ParentLink.lean`; its `aggregate` theorem packages the suffix pump, unique-hole identity, nonhalting, weighted bound, exact parent identity, refinement, and roster membership for one eventual source-closure audit.
 - The broader Raw49 transfer bank still needs source integration. In particular, its transfer directory still lacks the pinned `sweeps.b64` fixture. This C80 proof does not certify the other candidate children or close the Raw49 parent.
 
 ## Reproduction
