@@ -103,6 +103,77 @@ theorem tertiaryZeroPRuns (M S : Nat) (hM : 4≤M) (hS : S+1=M/2) :
   omega
 
 #print axioms tertiaryZeroPRuns
+
+
+/-!
+## Small-width source-linked obstruction to blind flexible iteration
+
+This is an exact arithmetic instance of the same tertiary source recurrence,
+not a claim about the BB(6) seed. It records the first odd terminal obstruction
+that a P-only flexible-safety proof must handle.
+-/
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
+theorem small128_sourcePFrame :
+    let (a1,b1,cs1) := tIter 63 (15,39,tertiaryPrimary 128)
+    let (a2,b2,ds) := tZeroNext a1 b1 cs1
+    a2 = 2*2^ds.length-1 ∧ ds.map Cell.p = epochPRuns 128 63 := by
+  rcases hi : tIter 63 (15,39,tertiaryPrimary 128) with ⟨a1,b1,cs1⟩
+  rcases he : tZeroNext a1 b1 cs1 with ⟨a2,b2,ds⟩
+  have hbase : primary 64 15 39 (tertiaryPrimary 128) := by
+    simpa using (tertiaryPrimaryGuard 128 (by decide : 4 ≤ 128))
+  have hslack := tIter_primarySlack 63 1 15 39 (tertiaryPrimary 128) hbase
+  have hprim1 : primary 1 a1 b1 cs1 := by
+    simpa [hi] using hslack
+  have hz := primaryZeroExact a1 b1 3 2 0 1 0 cs1 [] [] hprim1
+    (by decide) (by decide) (by decide) (by simp [tailValid]) (by simp [clear])
+  have ha : a2 = 2*2^ds.length-1 := by
+    simpa [he] using hz.1
+  have hp3 : pLower 3 ds := by
+    simpa [he] using hz.2.2.1
+  have hp1 : pLower 1 ds := by
+    intro c hc
+    have h := hp3 c hc
+    omega
+  have hvec := tertiaryZeroPRuns 128 63 (by decide) (by decide)
+  have hp : ds.map Cell.p = epochPRuns 128 63 := by
+    simpa [hi,he] using hvec hp1
+  exact ⟨ha,hp⟩
+
+/-- Exact P-run vector for the small source instance M=128, S=63. -/
+theorem small128_epochPRuns :
+    epochPRuns 128 63 =
+      [4988,2808,13229,64185,153544,49952,446009,117888,170240,
+       143872,164861,88064,53248,73728,32768] := by
+  unfold epochPRuns epochZeroHead epochHead pIter pStep zeroHead pDrain pShift
+  decide
+
+/-- The P-only flexible recurrence is safe for the first 80 cycles of this
+    source instance. -/
+theorem small128_pOnly_safe80 :
+    pOnlyFlexSafeIter 80 (epochPRuns 128 63) := by
+  rw [small128_epochPRuns]
+  decide
+
+/-- It is not safe for an 81st cycle: the first obstruction occurs at the
+    next drain, after exactly 80 safe flexible cycles. -/
+theorem small128_pOnly_not_safe81 :
+    ¬ pOnlyFlexSafeIter 81 (epochPRuns 128 63) := by
+  rw [small128_epochPRuns]
+  decide
+
+/-- Source-linked form of the 80-cycle result and its first failure. -/
+theorem small128_sourceP_flexible_boundary :
+    let (a1,b1,cs1) := tIter 63 (15,39,tertiaryPrimary 128)
+    let (a2,b2,ds) := tZeroNext a1 b1 cs1
+    pOnlyFlexSafeIter 80 (ds.map Cell.p) ∧
+      ¬ pOnlyFlexSafeIter 81 (ds.map Cell.p) := by
+  rcases small128_sourcePFrame with ⟨ha,hp⟩
+  rw [hp]
+  exact ⟨small128_pOnly_safe80,small128_pOnly_not_safe81⟩
+
 end BB6Coverage.Agent41F421.EpochWords
 
 namespace BB6Coverage.Agent41F421.Compressed
