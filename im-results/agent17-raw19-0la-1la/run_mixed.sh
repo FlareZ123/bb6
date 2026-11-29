@@ -31,7 +31,9 @@ unzip -oq bulk.zip -d bulkdeps
 unzip -oq packed.zip 'FastCut.*' 'PackedCut.*' 'PackedCycle.*' 'PackedZipper.*' -d packed
 unzip -oq original.zip -d original
 export LEAN_PATH="$w/bulkdeps:$w/packed:$w/original/tmp/a46-raw13:$w:$w/proof"
-lean -j1 -o MixedListCut.olean MixedListCut.lean
+lean -j1 -o MixedListCut.olean MixedListCut.lean >mixed.log
+cat mixed.log
+grep -F "'BB6.Agent1MixedListCut.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" mixed.log
 g++ -std=c++17 -O3 -I "$repo/im-results/agent32-linear-side-cycle" "$repo/im-results/agent1-multiparent-cut/discover.cpp" -o discover
 g++ -std=c++17 -O3 search.cpp -o search
 env -u BB6_LATE_STATE ./discover 1RB1LA1RC---0LC0LA------------------ 3 994 7 - - root
@@ -52,6 +54,8 @@ python compress.py more.cert more.min 9
 python compress.py hard.cert hard.min 2
 python emit.py proof 1500
 if [[ "$1" == assembly ]]; then
-  lean -j1 -o proof/A17HardLeaves.olean proof/A17HardLeaves.lean
+  lean -j1 -o proof/A17HardLeaves.olean proof/A17HardLeaves.lean >hard.log
+  cat hard.log
+  test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' hard.log)" -eq 17
 fi
-python build_mixed.py "$1" "$2" --shards 8
+python build_mixed.py proof "$1" --jobs "$2" --shards 8
