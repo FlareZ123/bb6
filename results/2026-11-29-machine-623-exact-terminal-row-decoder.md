@@ -6,7 +6,7 @@ This result concerns the six-state, two-symbol machine
 
 **1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA**
 
-(the exact target declaration is **BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA**). The table is a representative in the current 515-group community holdout roster and has three literal variants in the 1094-table equivalence roster. It is not one of the nine groups in the 29-November pending-proof overlay.
+(the exact target declaration is **BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA**). The table occurs verbatim in the [current 515-group community holdout roster](../resources/11-29-2026-BB6_holdouts_515.txt) and has three literal variants in the [1094-table equivalence roster](../resources/11-29-2026-BB6_holdouts_1094_eqv_515.txt). It is not one of the nine groups in the [29-November pending-proof overlay](../resources/11-29-26-new-holdout-reductions.txt).
 
 The theorem below is a complete characterization of **even-first-counter terminal states at each fixed minimum counter**. It is not a blank-root nonhalting proof and does not decide this machine.
 
