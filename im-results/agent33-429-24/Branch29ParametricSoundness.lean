@@ -328,7 +328,12 @@ theorem div_add_of_mod_zero (x y m : Nat) (hm : 0 < m)
     have h := Nat.mod_add_div y m
     simpa [hy] using h.symm
   have hsum : x+y = m*(x/m+y/m) := by
-    rw [hxEq,hyEq,Nat.mul_add]
+    calc
+      x+y = m*(x/m)+y := by
+        conv_lhs => rw [hxEq]
+      _ = m*(x/m)+m*(y/m) := by
+        conv_lhs => rw [hyEq]
+      _ = m*(x/m+y/m) := by rw [Nat.mul_add]
   rw [hsum]
   exact Nat.mul_div_cancel_left _ hm
 
@@ -339,12 +344,13 @@ theorem div_mul_of_mod_zero (x y m : Nat) (hm : 0 < m)
   have hxEq : x = m*(x/m) := by
     have h := Nat.mod_add_div x m
     simpa [hx] using h.symm
-  calc
-    (x*y)/m = (m*((x/m)*y))/m := by
-      rw [hxEq]
-      congr 1
-      ac_rfl
-    _ = (x/m)*y := Nat.mul_div_cancel_left _ hm
+  have hprod : x*y = m*((x/m)*y) := by
+    calc
+      x*y = (m*(x/m))*y := by
+        conv_lhs => rw [hxEq]
+      _ = m*((x/m)*y) := by ac_rfl
+  rw [hprod]
+  exact Nat.mul_div_cancel_left _ hm
 
 /-- The F-family is the exact affine image of one raw F edge. -/
 theorem fChild_at (g : Affine) (q : Nat)
@@ -375,7 +381,7 @@ theorem efChild_at (g : Affine) (q : Nat)
   have hDAq8 : (g.dA*q)%8=0 := by rw [Nat.mul_mod]; simp [hDA8]
   have hDAq4 : (g.dA*q)%4=0 := by rw [Nat.mul_mod]; simp [hDA4]
   have hDBplus8 : (g.dB+8)%8=0 := by omega
-   have hsumDiv8 :
+  have hsumDiv8 :
       (g.dA*q+g.dB+8)/8 = (g.dA/8)*q+(g.dB+8)/8 := by
     calc
       (g.dA*q+g.dB+8)/8
@@ -411,7 +417,7 @@ theorem sfChild_at (g : Affine) (q : Nat)
   have hDAq8 : (g.dA*q)%8=0 := by rw [Nat.mul_mod]; simp [hDA8]
   have hDAq4 : (g.dA*q)%4=0 := by rw [Nat.mul_mod]; simp [hDA4]
   have hDBplus20 : (g.dB+20)%8=0 := by omega
-   have hsumDiv8 :
+  have hsumDiv8 :
       (g.dA*q+g.dB+20)/8 = (g.dA/8)*q+(g.dB+20)/8 := by
     calc
       (g.dA*q+g.dB+20)/8
