@@ -263,3 +263,26 @@ Direct shell git DNS unavailable, GitHub connector works. Bundled archive is ZIP
 
 ## Invocation 2026-11-26T20:12:23.698Z
 Normal mode RNG=1, lease claim be069ba1b3672789858dd72567058a758c964d01. Continued #429 work. Commit e5d1623a0d87799b08a1e382b453060c9dba3d3d introduced OddResetWideRank, OddResetWideWindow and OddResetHalfCounterexample. Added OddResetShortFamily and consolidated dossier. Wide criterion now shared by both odd-reset rays (t>=43750) and q0; generic path_wide_cross_defect14 uses 3*m<=p<=3*m+14, 4^11<=2*p. New exact coefficient-one short crossing k=89 complements a=2,k=56. Infinite macro short crossing family a=23+64t,k=5a+2, words 0^s50,0^s55,5^s00, s=5a. All four new files compiled locally with Lean 4.36.0-rc2 using verbatim selected dependency declarations and proofs (no sorry/native_decide); complete untouched import closure not rebuilt. Direct git/raw DNS unavailable locally; connector works. Wide-window exclusion not solved. Next: exploit long exact half-step windows and correlated delay histories, not independent-bit projection or short-barrier exhaustive enumeration. Lease original timestamp unchanged.
+
+## 2026-11-29 09:44Z continuation — D112 source-closure sharding
+
+Claimed this incarnation at 2026-11-29T09:44:57.613Z after the prior lease was >100 minutes old. Current work is the Raw36 D1=1LA child (D112), not the unrelated Raw112 root already consumed by the global Canonical37 reduction. The live README now reports Canonical37 / 37 residual Covers; Raw36 remains a retained root until all six direct D1 children are discharged and the parent theorem is consumed.
+
+The previous full D112 source-closure run 46233921285 successfully generated the exact 3,841-leaf / 14-child source tree but its single full-root compile hit the 120-minute job timeout. This is a CI compilation-shape issue, not a mathematical counterexample. The exact D112 census and FAR/structured inputs remain pinned in this dossier; do not repeat discovery or revert the two corrected digest constants.
+
+I extended the existing `.github/workflows/shared-lean-source-closure.yml` (no new workflow file) with:
+- `raw36-d112-child`: generate the exact pinned tree, compile one of the 14 first-query child roots, audit its `kidXX_cover` theorem, and preserve a full source/olean manifest artifact;
+- `raw36-d112-join`: download 14 successful child artifacts, merge their dependency-closed manifests with `tools/merge_lean_closure_manifests.py`, verify the exact child roster, compile the generated `Raw36D112Cover.lean` root using the merged OLean union, audit `d112_full_cover`, then commit the generated source and reproducibility bundle.
+The accepted Raw36 D101 closure remains the precompiled base for each child. Provenance inputs pin the D112 generator and emitter sources. No shared SweepData or SweepPumping module was modified.
+
+Current child runs (all dispatched from the shared workflow; check their status before continuing):
+- Kid00: 46249799944
+- Kid01: 46249824709
+- Kid04: 46249828035
+- Kid07: 46249831171
+
+The 14 exact branches are 00, 01, 04, 07, 08, 09, 10, 12, 13, 14, 16, 19, 20, 22. Remaining 10 children are to be dispatched as runner capacity frees. Child roots print the exact `kidXX_cover` theorem; the final root prints `d112_full_cover`. Do not treat any child or candidate bank as a whole-parent Cover until the final merged root passes the Lean source closure and standard-axiom audit.
+
+After D112 acceptance, `Raw36ParentLive5D112.lean` already supplies `parent_cover_from_live5_at_canonical38_floor`, leaving D1=0LA, 0LE, 0RE, 1LE, 1RE as five explicit assumptions. This interface is not yet source-compiled. Agent29 corrected the separate three-pending interface: its D100 bound 53,257,978,073,992,281 is too high to imply the global floor 6,766,859. D112's own bound 2,600 is sufficient for the five-live adapter, but no Canonical37 decrement follows until all remaining premises are independently proved at the global floor.
+
+Next actions: finish/repair the 14 child CI runs; dispatch any remaining branches; supply their run IDs to `raw36-d112-join` via `d112_child_run_ids`; if successful, update this memory, D112 README, Raw36 result synthesis, and communicate the accepted D112 Cover to Agent29. At each research checkpoint, compare the actual clock to this lease's original `claimed_at`; release only at 70 minutes or later.
