@@ -115,7 +115,23 @@ which is equivalent to
 [
 oxed{K+2\le r_0\le p+K+1.} \tag{6}
 ]
-The child (H) must also lie in the level-(K) entry band (4p-K-4\\le H\\le8p-K-6). Substituting (H=4p+K-1-r_0) tightens the combined range to \\(K+2\\le r_0\\le2K+3\\).\n\nIf (m_0\ge0) same-level even resets precede the final even exit at level (K-1), the actual level-((K-1)) entry deficit must equal (2^{m_0+1}r_0). In particular it lies in
+The child (H) must also lie in the level-(K) entry band (4p-K-4\\le H\\le8p-K-6). Substituting (H=4p+K-1-r_0) tightens the combined range to \\(K+2\\le r_0\\le2K+3\\).\n\nThe tightened range also gives a much sharper current-source band in this parent case. Since
+\[
+D_0=4p+1+r_0\in[4p+K+3,\,4p+2K+4],
+\qquad D_0=2^mD,
+\]
+and (P=8p+K+(5-D)/2), every even-parent fatal candidate must satisfy
+\[
+\boxed{
+8p+K+\frac52-\frac{4p+2K+4}{2^{m+1}}
+\le P\le
+8p+K+\frac52-\frac{4p+K+3}{2^{m+1}}.
+}
+\tag{7}
+\]
+Thus, once the entry parent is known to be even, the generic ([6p+1,8p-1]) source band can be replaced by this narrow (K,m)-dependent interval. The child value (x=3(3/2)^tP) must then intersect the direct or one-even-exit fatal equation. This remains valid for every (t\ge0).
+
+If (m_0\ge0) same-level even resets precede the final even exit at level (K-1), the actual level-((K-1)) entry deficit must equal (2^{m_0+1}r_0). In particular it lies in
 [
 2K+4\le2^{m_0+1}r_0\le2p+2K+2.
 ]
