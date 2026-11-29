@@ -44,16 +44,34 @@ theorem sourceMatch_complete (b : Box Slot Transition)
   have ht := List.all_eq_true.mp hs (m s) (transitions_complete (m s))
   exact (of_decide_eq_true ht).mpr (hm s)
 
+theorem first_failure_from_none (m : Machine) (t : Nat)
+    (h : run m t blank = none) : ∃ n, HaltsAfter m n := by
+  induction t with
+  | zero => simp [run] at h
+  | succ t ih =>
+    cases hprev : run m t blank with
+    | none => exact ih hprev
+    | some d => exact ⟨t, ⟨by simp [hprev], h⟩⟩
+
+theorem exists_haltsAfter_of_not_never (m : Machine)
+    (h : ¬ NeverHalts m) : ∃ n, HaltsAfter m n := by
+  classical
+  unfold NeverHalts at h
+  obtain ⟨t, ht⟩ := Classical.not_forall.mp h
+  apply first_failure_from_none m t
+  cases hr : run m t blank <;> simp_all
+
 theorem weighted_to_decided (B : Nat) (m : Machine)
     (hfirst : m (0,false) = some ⟨true,true,1⟩)
     (h : WeightedBound B m) : DecidedBelow B m := by
-  intro n hn
-  have hzero : zeroNext m 0 = none := by
-    simp [zeroNext, hfirst]
-  have hd : 0 ∈ delays (zeroNext m) 0 :=
-    (mem_delays_iff hzero).mpr ⟨0, TerminalPath.stop 0 hzero⟩
-  have hb := h n 0 hn hd
-  omega
+  by_cases hn : NeverHalts m
+  · exact Or.inl hn
+  · obtain ⟨n, hh⟩ := exists_haltsAfter_of_not_never m hn
+    have hzero : zeroNext m 0 = none := by
+      simp [zeroNext, hfirst]
+    have hd : 0 ∈ delays (zeroNext m) 0 :=
+      (mem_delays_iff hzero).mpr ⟨0, TerminalPath.stop 0 hzero⟩
+    exact Or.inr ⟨n, by simpa using h n 0 hh hd, hh⟩
 
 theorem externalCheckE4_sound (p : PartialMachine)
     (hp : externalCheckE4 p = true) (m : Machine)
@@ -86,7 +104,9 @@ theorem externalCheckE4_sound (p : PartialMachine)
     have hi := BB6.Agent48Box11.initial_compatible m hmBase
     have hfirst : m (0,false) = some ⟨true,true,1⟩ := by
       have h := hi (0,false) (decode 8) (by decide +kernel)
-      simpa [BB6.Agent48Box11.initial, fromCodes, index, decode] using h
+      have hdecode : decode 8 = (some ⟨true,true,(1 : Fin 6)⟩ : Transition) := by
+        decide +kernel
+      exact h.trans hdecode
     rcases hbP with h0 | h13 | h15 | h16 | h17
     · have hq : m (1,true) = decode 0 := hpm (1,true) (decode 0) h0
       have hw : WeightedBound 4261 m := by
@@ -119,17 +139,17 @@ theorem externalCheckE4_sound (p : PartialMachine)
 
 def branchResidualsE4 (tree : Tree) : List (Array Nat) :=
   residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 8
-    BB6.Agent48Box11Lift.entry 4 tree
+    (BB6.Agent48Box11Lift.entry 4) tree
 
 theorem branch_sound_e4 (tree : Tree) (m : Machine)
     (hm : Fits BB6.Agent48Box11.baseBox m)
-    (hp : compatible (fromCodes (BB6.Agent48Box11Lift.entry 4)) m)
+    (hp : compatible (fromCodes ((BB6.Agent48Box11Lift.entry 4))) m)
     (h : ∀ ds ∈ branchResidualsE4 tree,
       compatible (fromCodes ds) m → DecidedBelow 4261 m) :
     DecidedBelow 4261 m :=
   residuals_sound 4261 externalCheckE4 externalCheckE4_sound
     BB6.Agent48Box11.baseBox (1,true) 8
-    BB6.Agent48Box11Lift.entry 4 tree (by rfl) m hm hp h
+    (BB6.Agent48Box11Lift.entry 4) tree (by rfl) m hm hp h
 
 theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
     (hm : Fits raw10Remainder[11]! m)
@@ -143,7 +163,7 @@ theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
 
 def residualE4BaseAt4261 : List (Array Nat) :=
   residuals 4261 externalCheck BB6.Agent48Box11.baseBox (1,true) 8
-    BB6.Agent48Box11Lift.entry 4 BB6.Agent48Box11Lift.liftedE4
+    (BB6.Agent48Box11Lift.entry 4) BB6.Agent48Box11Lift.liftedE4
 
 def residualE4At4261 : List (Array Nat) :=
   branchResidualsE4 BB6.Agent48Box11Lift.liftedE4
