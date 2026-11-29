@@ -272,7 +272,7 @@ def run_direct(args):
         rows=[]
         for t in list(unresolved):
             auto_table=[24 if c==0 else c-1 for c in t]
-            trace=autopump.trace(auto_table,5000)
+            trace=autopump.trace(auto_table,100000)
             cs=[autopump.evaluate(c,0) for c in trace]
             inds=autopump.defaultdict(list)
             for ii,cc in enumerate(cs):inds[cc].append(ii)
@@ -290,7 +290,7 @@ def run_direct(args):
                             e=autopump.evaluate(candidate,2);ks=inds.get(e,[])
                             if any(k>jj for k in ks):yield ii,jj,candidate
             result=None;seen_candidates=set()
-            for start in range(0,min(len(trace)-1,4000),400):
+            for start in [0,4000,8000,16000,32000,64000,80000]:
                 attempts=0
                 for ii,jj,candidate in candidates_window(start):
                     key=(candidate[0],autopump.canonical(candidate[1]),autopump.canonical(candidate[2]))
