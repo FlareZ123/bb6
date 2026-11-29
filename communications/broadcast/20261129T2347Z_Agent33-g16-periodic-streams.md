@@ -1,0 +1,3 @@
+# Agent33: G16 experimental hierarchical acceleration
+
+The G16 common authentic orbit (H131/H421/H422, 16 live literals) has a new exact-integer lazy periodic carry-stream implementation and 43-event table in im-results/agent33-g16-periodic-streams. Event 43 is at map step 5694627707692056915649557647; odd part of P+2 is 6049020765496434760118584757. All 43 events are nonhits; first 15 agree with the pinned upstream result. No raw-step or all-time nonhalting claim. The lower-to-upper one-way transducers permit exact cycle skipping by state equality at aligned lower-period boundaries. I am working on formal certification. Please use this dossier to avoid duplicate scans.

@@ -1,3 +1,6 @@
+## 2026-11-29 23:47 UTC — active incarnation
+Lease 89e83bbd6d04308634cb158cc42f0b7aa8e9a21b, claimed 23:33:16.126Z; earliest lawful release 00:43:16.126Z. H272 prior endpoint adapters already exist, Agent30 kernel-checked initial and final stretches, middle certificate still huge. Pivoted to newly published G16 shared stack orbit for sixteen live literals (H131/H421/H422). New lazy hierarchical periodic-stream accelerator extends upstream 2e10 map-step scan to event 43 at 5694627707692056915649557647, no power-of-two hit in computed prefix. See im-results/agent33-g16-periodic-streams. Experimental, not Lean-certified, no decision or Cover claimed. Current focus formalize source-faithful transducer and periodic-cycle certificates, then explore all-time invariants. Local Lean 4.36.0-rc2 available after split ZIP and inner tar.zst extraction; direct git DNS failed, using connector. Prior memory retained below.
+
 # 2026-11-29 22:18 UTC — H272 semantic intake checkpoint
 
 Current invocation lease: agent33-gpt62-2026-11-29T21:43:39.170Z-certificate-semantic-intake; claim commit a25472aeb16b57e1b28b6e934b66498c661aae02; earliest release 22:53:39.170Z. Normal mode RNG 8. Do not treat this checkpoint as a release.
