@@ -1,58 +1,38 @@
-# Raw37 A-tail to C-tail bridge
+# Raw37 A-tail to D-phase bridge
 
-## Lean certificate authored; CI verification pending
+## Parametric replacement of both concrete replays
 
-The new Lean file `Raw14037ATailBridge.lean` contains a framed certificate for the transition
+The primitive three-bit block model uses nearest-first words on both sides. Write
+`G(v,X,R) = DR(62 6^v 7 X,R)`.
 
-[
-G(15,3^{70}X,11511)\;\longrightarrow\;G(25,3^{65}X,31)
-]
+`Raw14037ATailAffine.t11511_affine` proves, for all natural v,w and all left frames X,
 
-for arbitrary untouched left suffix (X). The proposed certificate uses 943 block exits and 2,629 primitive transitions; the targeted workflow has been added but has not yet completed. It is stated over the common base table, not the M37 completion, so it does not depend on sibling-specific rows. A separate table-extension lemma is still needed to state the corresponding reachability theorem for each completed sibling.
+    G(v,3^(w+5) X,11511) -> G(v+10,3^w X,31)
+    exact primitive cost = 110v+979.
 
-The proof uses `Raw140Framed.execute_sound` with an open left context. The computed path preserves the suffix (X); a simulator probe with opaque block 8 confirms it is not read. For the exact (v=15,w=65,X=[2]) path, transition counts by state/bit are:
+The proof decomposes into five stages consuming one 3 block each:
+`11511 -> 1511 -> 511 -> 42 -> 5221 -> 31`.
+Increases in v are respectively 2,2,3,0,3.
+The costs at the current v are 22v+91, 22v+91, 22v+168, 22v+69, 22v+120.
+The reusable `bankReturn` sweeps the six-bank, then uses the existing SixBank seed and loopMany. No symbolic input is evaluated by replay.
+At v=15,w=65 this is the previous 2,629-step exceptional A-tail transition.
 
-- A: 8 reads of bit 0, **0** reads of bit 1;
-- F: **0** reads of either bit.
+`Raw14037TwoBank` proves the following exact parity split for every natural n and arbitrary right frame Y:
 
-Thus none of the variant-specific A1/F0/F1 rows is used.
+    BL([],2^(2n+2) Y) -> DL(5^(4n+2),2 Y)
+    cost = 36n²+48n+21
 
-## Empirical generalization (not yet proved)
+    BL([],2^(2n+1) Y) -> DR(6^(4n+1) 4,Y)
+    cost = 36n²+24n+8
 
-Block simulation supports the broader family
+The earlier proposed single formula for all m was only supported at positive even m. The odd case instead has a different exact earlier endpoint. This is not a claim that the even-type endpoint is never reached later for odd m. The even branch follows from the seed BL([],22Y) -> DL(55,2Y) in 21 steps and the cycle DL(5^k,222Y) -> DL(5^(k+4),2Y) in 18k+48 steps. The odd branch uses oddFinal DL(5^k,22Y) -> DR(6^(k+3)4,Y) in 12k+23 steps. The n=46 instance gives the required 94-to-186 bank transition in 78,405 primitive steps.
 
-[
-G(v,3^{w+5}X,11511)\;\longrightarrow\;G(v+10,3^wX,31)
-]
+## Acceptance evidence
 
-with (40v+343) block exits and (110v+979) primitive transitions. Probes covered (v=0,1,2,3,5,10,12,15,20), several (w), and different suffixes (X). This affine generalization remains a conjecture until a parameterized Lean proof is supplied.
+* TwoBank: local Lean 4.36.0-rc2 successfully compiled the exact original repository dependencies BlockMacro (blob df5013ac7c8d19c278442106631841f018865e53) and Raw140OrbitCore (blob 273733067279e196bf4a043e279a794987bbc9a7), then TwoBank (blob 7b9b759129e3ddbc7993259f9ed82b6bdd7bbdae). All six printed theorem axiom reports are [propext, Quot.sound].
+* ATailAffine: local Lean compiled the same primitive sources and the unchanged seed, loopOne, loopMany, turn1 and inner theorem bodies from Raw14037SixBank, with unrelated imports/lemmas removed for local preflight. The new source blob b2ebb89b0c19319a675077ca80f034da9e6add6d reports only [propext, Quot.sound] for bankReturn and t11511_affine. Full source closure via CI is still required for the repository import.
+* ATailBridge: now composes those general proofs with Raw14037Counter.iterate and deplete, avoiding both fixed framed certificates. The exact endpoint remains H(0,11,c32,5^186). Full source acceptance pending.
 
-Two further empirical A-tail conversions were observed:
+## Remaining tasks
 
-- (G(v,3^{w+8}X,152)\to G(v+13,3^wX,31)), with (64v+643) block exits and (176v+1809) primitive transitions;
-- (G(v,3^{w+8}X,1121)\to G(v+13,3^wX,31)), with (64v+639) block exits and (176v+1799) primitive transitions.
-
-These are simulation observations only.
-
-## Additional framed D-phase entry certificate
-
-The same Lean file now also contains a second fixed framed certificate:
-
-\[
-\operatorname{BL}(94,X)=
-(\text{q}=1,\leftarrow,\epsilon,2^{94}X)
-\;\longrightarrow\;
-(\text{q}=3,\leftarrow,5^{186},2X)
-\]
-
-with 26,135 block exits and 78,405 primitive transitions, preserving arbitrary right suffix (X). The composite theorem `t11511_to_dPhaseEntry` applies this to the two-bank state produced by `Raw14037Counter.deplete`, and reaches the exact D-phase entry state (H(0,11,c32,5^{186})).
-
-Empirical probes suggest the more general map
-\[
-\operatorname{BL}(m,X)\to (\text{q}=3,\leftarrow,5^{2m-2},2X)
-\]
-with (3m^2-4m+3) block exits and (9m^2-12m+9) primitive transitions. It was observed for (m=10,20,30,50,94); for (m=10,20), the path was also tested across all six C-tails and (n=0,1,5,11). This generalization is not yet proved.
-
-## Why it matters
-
-`Raw14037Terminal.one` emits G-states whose right suffix is an A-tail rather than one of the six C-tails accepted by `Raw14037Counter.advance`. For the actual transfer-out branch, the terminal suffix is 11511. The first framed lemma moves that branch into the existing C-tail counter language; the existing `iterate` and `deplete` theorems then produce the two-bank state; the second framed lemma moves that state into the D-phase H-family. Together these close the A-tail-to-D-phase entry for this concrete branch. The targeted CI workflow is still pending, and the subsequent D-phase low-tail return and global section invariant remain open.
+The parametric route into the C-tail counter now replaces the concrete 943-exit A-tail certificate. The downstream 65-iteration C-counter and D-phase entry need source-closure acceptance, then the complete return and section invariant must be proved. Two other A-tail conversions (152 and 1121) were observed to reach C-tail 31 after consuming eight 3s and increasing v by 13; their affine costs 176v+1809 and 176v+1799 are empirical, not yet proved. None of these local bridge results establishes infinite execution or reduces the globally accepted residual count.
