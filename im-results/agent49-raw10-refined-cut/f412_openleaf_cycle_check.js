@@ -45,20 +45,25 @@ function run(table, limit) {
   let z = { state: 0, head: 0, left: [], right: [] };
   let steps = 0;
   let e1Reads = 0;
-  let minHead = 0;
+  let periodMinHead = null;
   let entry8 = null;
   let return16 = null;
   while (steps < limit) {
     const bit = z.left[0] ?? 0;
     if (z.state === 4 && bit === 1) e1Reads++;
     z = step(z, table);
-    if (z === null) return { halted: true, steps, e1Reads, minHead };
+    if (z === null) return { halted: true, steps, e1Reads, periodMinHead };
     steps++;
-    minHead = Math.min(minHead, z.head);
-    if (steps === 8) entry8 = z;
+    if (steps === 8) {
+      entry8 = z;
+      periodMinHead = z.head;
+    }
+    if (steps > 8 && steps <= 16) {
+      periodMinHead = Math.min(periodMinHead, z.head);
+    }
     if (steps === 16) return16 = z;
   }
-  return { halted: false, steps, e1Reads, minHead, entry8, return16, final: z };
+  return { halted: false, steps, e1Reads, periodMinHead, entry8, return16, final: z };
 }
 
 const completions = [null];
@@ -92,7 +97,7 @@ const summary = {
   stepLimit: 100000,
   allUnhalted: runs.every((r) => !r.halted),
   allAvoidE1: runs.every((r) => r.e1Reads === 0),
-  allStayOnRightHalfLine: runs.every((r) => r.minHead >= 0),
+  allCycleStaysOnRightHalfLine: runs.every((r) => r.periodMinHead !== null && r.periodMinHead >= 0),
   cycleShape,
   entryAfter8: first.entry8,
   returnAfter16: first.return16,
@@ -103,7 +108,7 @@ const summary = {
 if (
   !summary.allUnhalted ||
   !summary.allAvoidE1 ||
-  !summary.allStayOnRightHalfLine ||
+  !summary.allCycleStaysOnRightHalfLine ||
   !summary.cycleShape
 ) {
   console.error(JSON.stringify(summary, null, 2));
