@@ -8,6 +8,11 @@ on:
         required: false
         default: "main"
         type: string
+      even_parent_only:
+        description: "Compile and audit the even-parent exponent-bound module, then stop before the t=1 consumer"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -55,6 +60,17 @@ jobs:
           done
           lean -o "$b/ResetChain.olean" "$b/ResetChain.lean"
           lean -o "$r/LevelDeficitDynamics.olean" "$r/LevelDeficitDynamics.lean"
+          lean -o "$r/EvenParentExponentBound.olean" "$r/EvenParentExponentBound.lean" 2>&1 | tee "$RUNNER_TEMP/even-parent-bound.log"
+          if grep -Eq 'sorryAx|native_decide' "$RUNNER_TEMP/even-parent-bound.log"; then
+            echo "FAIL: even-parent bound source contains an untrusted axiom or native_decide."
+            exit 1
+          fi
+          if [ "${{ inputs.even_parent_only }}" = "true" ]; then
+            grep -F "'CascadeLevelDeficit.even_parent_history_bounds' depends on axioms:" "$RUNNER_TEMP/even-parent-bound.log"
+            grep -F "'CascadeLevelDeficit.even_parent_odd_exit_exponent_bound' depends on axioms:" "$RUNNER_TEMP/even-parent-bound.log"
+            echo "PASS: exact LevelDeficitDynamics source and even-parent exponent-bound module."
+            exit 0
+          fi
           lean -o "$b/T1QParentFatal.olean" "$b/T1QParentFatal.lean"
           cat > "$r/LevelDeficitAxiomAudit.lean" <<'EOF'
           import LevelDeficitDynamics
