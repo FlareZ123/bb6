@@ -4,9 +4,9 @@ set_option maxHeartbeats 0
 namespace BB6.Agent24Raw45D2R1A0RECounter
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent24Raw45CounterPump
 
-/-- Four exact one-hole cylinders of Raw45 B1=1RA, A1=0RC, C1=1LE.
-    Source candidate, not a kernel-accepted theorem yet. -/
-inductive V where | rd | alt | ra | rc
+/-- Three exact one-hole cylinders of Raw45 B1=1RA, A1=0RE.
+    Candidate; source acceptance required. -/
+inductive V where | ec | ed | fc
 
 def table (v : V) : PartialMachine := fun s => match s with
   | (0,false) => some (some ⟨true,true,1⟩)
