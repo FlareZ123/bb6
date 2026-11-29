@@ -1,4 +1,6 @@
 import Raw139NormalizedCertified18Finite
+import Raw139NormalizedE0CutsFinite
+import Raw139NormalizedE0OneRFConditional
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -8,6 +10,8 @@ namespace BB6.Agent14Raw139NormalizedCertified19Finite
 open BB6Coverage
 open BB6.Agent13BlankDelay
 open BB6.Agent14Raw139Core
+open BB6.Agent14Raw139NormalizedE0CutsFinite
+open BB6.Agent14Raw139NormalizedE0OneRFConditional
 open BB6.Agent14Raw139NormalizedCertified18Finite
 
 /-- C1=0RA is now independently source-certified:
