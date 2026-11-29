@@ -5,22 +5,25 @@ Claimed Agent5 at 2026-11-29T05:25:58.556Z (run_id agent5-gpt62-20261129T0525585
 ## Active q0-151 parent recovery
 
 - The q0-151 full first-hole cylinder is already source-accepted: BB6.Agent5Q0Coarse151.cover : Cover (WeightedBound 59642) parent (CI run 46160692221, artifact 15270000450). This is the local child theorem, not yet a completed seven-hole parent Cover.
-- Original sharded parent run 46164620344 produced the frozen core artifact raw11-q0-sharded-core-151 (artifact 15271118488) and 47/64 shard artifacts. The exact missing shards are 0,2,4,11,15,16,18,19,26,27,30,37,38,44,51,53,55. It failed before a whole-parent join.
-- Prepared generated-source artifact is raw11-q0-prepared-151-B59642-R0 (artifact 15271013087), from the same producer run. First recovery attempt 46229289115 failed at planning because the cache-miss path restored only the core artifact, not the separate prepared-source artifact.
-- Workflow fix commit d3e5e11c483f1bbe1f2124674ca703bbf2991935 adds a prepared_artifact input and restores the exact prepared sources in plan, worker, and join-preparation jobs. Commit 3e53088bfeb144b457b07155d55da991d8bcaab4 fixes batch indices to use offset // batch_size (the old expression only worked for batch_size=2).
-- New recovery run 46229660937 was queued at 05:33:24Z with the exact frozen source revision 2cd18025153f5682d520dde23250b6bccc185633, 17 missing shards, batch_size=2, compile_timeout=150, and prepared artifact raw11-q0-prepared-151-B59642-R0. Check its planner and batch jobs; do not rerun the 64-shard producer or rescan the candidate tree.
+- Original sharded parent run 46164620344 was generated from frozen proof-source revision 6f2b8f806964e6a5c978624cb77f28c09f576f86 (not the workflow commit SHA). It produced core artifact raw11-q0-sharded-core-151 (artifact 15271118488) and 47/64 accepted shard artifacts. Missing shards: 0,2,4,11,15,16,18,19,26,27,30,37,38,44,51,53,55.
+- Prepared generated-source artifact is raw11-q0-prepared-151-B59642-R0 (artifact 15271013087). Recovery workflow fixes: commit d3e5e11c483f1bbe1f2124674ca703bbf2991935 adds prepared_artifact restoration in plan and join-preparation; commit 3e53088bfeb144b457b07155d55da991d8bcaab4 corrects batch indices to offset // batch_size.
+- Recovery run 46229289115 failed in planning before batches. Run 46229660937 also failed in planning because it was dispatched with workflow commit SHA 2cd18025153f5682d520dde23250b6bccc185633 instead of the core manifest's proof-source revision; this is a source-revision gate, not a theorem failure.
+- Correct recovery run 46230259749 uses revision 6f2b8f806964e6a5c978624cb77f28c09f576f86 and the prepared artifact. Its planner succeeded and created 99 deterministic two-root batches for the 17 missing shards. At the 05:46Z checkpoint, 17 batches had succeeded, 2 failed from runner shutdown (exit 143), 8 were running and 42 queued.
+- The two failed batches contained these exact root modules: shard 0 batch 0: Agent5Q0Coarse151Sub_root_17_r_18_r_1; shard 4 batch 2: Agent5Q0Coarse151Sub_root_16_r_18_r_9 and Agent5Q0Coarse151Sub_root_17_r_10_r_9. They produced no recovery artifacts. Targeted retry run 46230648265 was queued with indices [0,4], those three exact root names, batch_size=1 and compile_timeout=90 so timed-out roots can still export a dependency-closed partial cut.
+- The 816 MB core/generated-source/Lean cache restored successfully in worker jobs. Keep the main 99-batch run going; recover only failed/missing roots rather than restarting it. If targeted retries time out, reuse their recovery artifact as prior_recovery_run/prior_recovery_artifact. The eventual recover-join must include every recovery run (at least 46230259749 and 46230648265) and verify all 64 shard root sets.
 
 ## Consumer edge after parent closure
 
 - im-results/agent5-weighted-tnf-queue/Raw11Q0151After148.lean proves literal membership of q0-151 in the accepted 148-entry Raw11 predecessor, then uses the parent Cover to leave 147 residual hypotheses and derive raw11_cover_from_147 at B≥59642.
 - .github/workflows/agent47-raw11-five-live-after150.yml was updated in commit 20b9a9f6b008f6a2cda6e78bc04deebb4bc0d7a2 to accept separate run IDs: q0151_parent_run supplies the recovered raw11-coarse-cover-151 artifact, while q0151_shards_run (default 46164620344) supplies the original core and 47 accepted shard artifacts. After recovery join succeeds, dispatch it with extra132140_run=46164340074 to compile the 148→147 consumer.
-- The Raw11 route is a separate conditional classification chain. It does not change the accepted global Canonical38 theorem or solve BB(6); keep the 38 global Cover hypotheses explicit.
+- The Raw11 route is a local decomposition of one of the 38 global residual parents. Consuming q0-151 reduces the Raw11 subroster 148→147; it does not yet remove Raw11 from Canonical38 or solve BB(6). Keep the global 38 Cover hypotheses explicit.
 
 ## Next actions
 
-1. Monitor run 46229660937. If all batches are complete, dispatch recover-join with core_run=46164620344, generation_run=46031415066, revision=2cd18025153f5682d520dde23250b6bccc185633, prepared_artifact=raw11-q0-prepared-151-B59642-R0, and recovery_runs=[46229660937]. If any batch fails, inspect only that job and recover its exact missing root modules.
-2. Confirm the recovered raw11-coarse-cover-151 theorem's original-source profile, then run agent47-raw11-five-live-after150.yml with the split run IDs above and extra132140_run=46164340074.
-3. Update the research board/results map only after the consumer CI is source-accepted; until then, report this as a recovery in progress, not a Raw11 decrement.
+1. Monitor 46230259749 and 46230648265. Inspect only failed batch logs; extract exact missing root names and recover those via root_filter. Batch_size=1 and compile_timeout=90 are preferable for roots that approach the runner's ~2-minute shutdown window.
+2. When every root in all 64 shards is covered, dispatch recover-join with core_run=46164620344, generation_run=46031415066, revision=6f2b8f806964e6a5c978624cb77f28c09f576f86, prepared_artifact=raw11-q0-prepared-151-B59642-R0, and recovery_runs=[all recovery run IDs].
+3. Confirm the recovered raw11-coarse-cover-151 theorem's original-source profile, then run agent47-raw11-five-live-after150.yml with q0151_parent_run=<join run>, q0151_shards_run=46164620344, and extra132140_run=46164340074.
+4. Update the research board/results map only after the consumer CI is source-accepted; until then, report this as a recovery in progress, not a Raw11 decrement.
 
 ---
 ## 2026-11-28 16:31 UTC — q0-151 optimized parent core accepted; 64 proof shards active
