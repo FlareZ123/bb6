@@ -252,7 +252,9 @@ theorem low (p q k n : Nat) (s : Tail) (X : List Sym)
   by_cases he : exceptional n s = true
   · simpa [lowRawTarget, frontier, he] using hraw
   · have he' : exceptional n s = false := by
-      cases exceptional n s <;> simp_all
+      cases h : exceptional n s with
+      | false => rfl
+      | true => exact (he h).elim
     exact Reach.trans hraw (collectFrom p q k n s X hn hk he')
 
 /-- High B-counter plus the low phase, for sibling 43. -/
@@ -260,7 +262,7 @@ theorem high43_frontier (p n : Nat) (s : Tail) (X : List Sym)
     (h : 3 * rounds n s + 7 ≤ p) :
     ∃ n' s', n' < 2 ∧
       6*n' + rank s' = 6*n + rank s - 11*rounds n s ∧
-      Reach M43 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
+      Reach Raw140VariantTransfer.M43 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
         (frontier (1+6*rounds n s) (3*rounds n s)
           (p-3*rounds n s) n' s' X) := by
   obtain ⟨n',s',hn',hbal,hhigh⟩ :=
@@ -275,7 +277,7 @@ theorem high74_frontier (p n : Nat) (s : Tail) (X : List Sym)
     (h : 3 * rounds n s + 7 ≤ p) :
     ∃ n' s', n' < 2 ∧
       6*n' + rank s' = 6*n + rank s - 11*rounds n s ∧
-      Reach M74 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
+      Reach Raw140VariantTransfer.M74 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
         (frontier (1+6*rounds n s) (3*rounds n s)
           (p-3*rounds n s) n' s' X) := by
   obtain ⟨n',s',hn',hbal,hhigh⟩ :=
@@ -296,7 +298,7 @@ theorem exceptionalPost (X : List Sym) :
   have h1 : Reach base
       (boundary 4 true (S 2 :: U 6 7 ++ S 7 :: X) (S 3 :: S 3 :: S 1 :: []))
       (boundary 1 false (U 6 7 ++ S 7 :: X) (S 2 :: S 2 :: S 3 :: S 2 :: [])) := by
-    refine ⟨_, ?_⟩
+    refine ⟨54, ?_⟩
     simpa [Raw140VariantTransfer.Mbase] using
       Raw14042CounterLocal.prep31 (U 6 7 ++ S 7 :: X)
   exact Reach.trans h0 h1
@@ -319,7 +321,7 @@ theorem lowPost (p q k n : Nat) (s : Tail) (X : List Sym)
   · have hp' : p = (p-1) + 1 := by omega
     have hsplit : U 3 p = S 3 :: U 3 (p-1) := by
       rw [hp']
-      simp [U]
+      simp only [U, List.replicate_succ]
     have hpost := exceptionalPost
       (U 3 (p-1) ++ S 1 :: (U 3 (q+3) ++ U 5 (k-3) ++ X))
     exact Reach.trans hlow (by
@@ -333,7 +335,7 @@ theorem high43_post (p n : Nat) (s : Tail) (X : List Sym)
     (h : 3 * rounds n s + 7 ≤ p) :
     ∃ n' s', n' < 2 ∧
       6*n' + rank s' = 6*n + rank s - 11*rounds n s ∧
-      Reach M43 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
+      Reach Raw140VariantTransfer.M43 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
         (frontier2 (1+6*rounds n s) (3*rounds n s)
           (p-3*rounds n s) n' s' X) := by
   obtain ⟨n',s',hn',hbal,hhigh⟩ :=
@@ -348,7 +350,7 @@ theorem high74_post (p n : Nat) (s : Tail) (X : List Sym)
     (h : 3 * rounds n s + 7 ≤ p) :
     ∃ n' s', n' < 2 ∧
       6*n' + rank s' = 6*n + rank s - 11*rounds n s ∧
-      Reach M74 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
+      Reach Raw140VariantTransfer.M74 (boundary 1 true (U 5 p ++ X) (counter (n+1) s))
         (frontier2 (1+6*rounds n s) (3*rounds n s)
           (p-3*rounds n s) n' s' X) := by
   obtain ⟨n',s',hn',hbal,hhigh⟩ :=
