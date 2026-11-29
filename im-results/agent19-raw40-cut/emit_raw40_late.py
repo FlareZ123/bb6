@@ -35,7 +35,7 @@ def family (n : Nat) : Z0 := ⟨{q},{bl(l)},pre++rep period n++tailWord⟩
             source+=f'  have h := {segments[0]}\n'
             for label in segments[1:]:
                 source+=f'  have h := join0 h {label}\n'
-            source+='  simpa [family] using h\n'
+            source+='  simpa [family, rep] using h\n'
         source+=f'''theorem pump (R : List Bool) : run0 table {cost} ⟨{q},{bl(l)},pre++R⟩ = some ⟨{q},{bl(l)},pre++period++R⟩ := by rfl
 theorem epoch (n : Nat) : run0 table {cost} (family n) = some (family (n+1)) := by
   simpa only [family,rep,List.append_assoc] using pump (rep period n++tailWord)
