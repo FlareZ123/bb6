@@ -26,7 +26,11 @@ def literal : PartialMachine := fun s => match s.1.val,s.2 with
   | 5,true => some (some ⟨false,false,5⟩)
   | _,_ => none
 
-theorem table_literal : table = literal := rfl
+theorem table_literal : table = literal := by
+  funext s
+  rcases s with ⟨⟨v,hv⟩,b⟩
+  have h : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 := by omega
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> cases b <;> rfl
 
 def ray (l : List Bool) : BB6.Agent18E1RFTape.Ray := fun n => l.getD n false
 
