@@ -1,6 +1,6 @@
 # Raw46 C1=0LE — targeted first-hole continuation
 
-**Status:** source cut queued (run [46243979088](https://github.com/FlareZ123/bb6/actions/runs/46243979088)); no accepted refinement or Cover yet. This is an intermediate result, not a Raw46 parent Cover or a Canonical38 decrement.
+**Status:** corrected source cut queued (run [46244459421](https://github.com/FlareZ123/bb6/actions/runs/46244459421)); no accepted refinement or Cover yet. The first attempt (run 46243979088) failed on an invalid namespace open in the adapter; commit f51c125 removed it and aligned imports with Raw46Root. This is an intermediate result, not a Raw46 parent Cover or a Canonical38 decrement.
 
 Canonical38 Raw46 residual: `1RB---1RC---0RD---1LD0LC------------`
 
