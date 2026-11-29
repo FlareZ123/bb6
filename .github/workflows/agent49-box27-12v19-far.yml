@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "far14v19", "child14v04", "child14v03", "child14v20"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "probe14v19", "far14v19", "residual14v19", "child14v04", "child14v03", "child14v20"]
         default: "proofs"
 permissions:
   contents: read
@@ -709,4 +709,79 @@ jobs:
             /tmp/box27-d14v19/closure/
             /tmp/box27-d14v19/generation.log
             /tmp/box27-d14v19/lean.log
+          if-no-files-found: error
+
+  residual14v19:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'residual14v19' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download the exact 14/19 residual roster
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46291205524
+          name: raw10-box27-d14v19-residual-roster
+          path: /tmp/box27-d14v19-residual/residuals
+      - name: Download the accepted Box27 source dependency closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/box27-d14v19-residual/old
+      - name: Download prior FAR search diagnostics
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46298710172
+          name: raw10-box27-d14v19-far
+          path: /tmp/box27-d14v19-residual/previous
+      - name: Prepare the original BB6 source modules
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          D=im-results/agent49-raw10-box27
+          for part in '' 03 22 23 24; do
+            python "$D/generate_slice${part}.py"
+          done
+      - name: Check the generic exact one-hole and monotone-audit lemmas
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-d14v19-residual
+          python tools/lean_compile_closure.py --workdir "$W/preflight" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --source-root "$D" --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/preflight/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" "$D/Box27Residual.lean" 2>&1 | tee "$W/preflight.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/preflight.log" BB6.Agent49.Box27Residual.audit_mono BB6.Agent49.Box27Residual.oneHole_iff
+      - name: Generate new FAR certificates and the exact conditional complement
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-d14v19-residual
+          python "$D/generate_14v19_residual.py" "$W/residuals" "$W/previous" "$W/generated" 2>&1 | tee "$W/generation.log"
+      - name: Compile the original-source conditional equivalence
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-d14v19-residual
+          mapfile -t THEOREMS < "$W/generated/theorems.txt"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --source-root "$D" --source-root im-results/agent48-box27-nested-counter --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/preflight/manifest.json" --precompiled-dir "$W/preflight" --theorem BB6.Agent49.Box27Orbit14V19.source_iff --label "Exact D14/D19 one-halt residual equivalence" --artifact-name raw10-box27-d14v19-residual-proof --provenance-input "$D/generate_14v19_residual.py" --provenance-input "$D/Box27Residual.lean" --provenance-input "$W/generated/residual-status.json" "$W/generated/Box27Orbit14V19Source.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" "${THEOREMS[@]}"
+      - name: Upload D14/D19 automata and source-check results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box27-d14v19-residual-proof
+          path: |
+            /tmp/box27-d14v19-residual/generated/
+            /tmp/box27-d14v19-residual/closure/
+            /tmp/box27-d14v19-residual/preflight.log
+            /tmp/box27-d14v19-residual/generation.log
+            /tmp/box27-d14v19-residual/lean.log
           if-no-files-found: error
