@@ -13,7 +13,7 @@ theorem parent_support : TNFSupport parent 6 := by
   have h : TNFSupport prev 5 := BB6.Agent1Raw133.child_support ⟨false,true,3⟩
   exact refine_support prev (3,true) ⟨true,true,5⟩ 5 6 h (by decide) (by decide) (by decide)
 theorem parent_query :
-    BB6.Agent10ZipAudit.zipQueryOK 1000 parent 6 (5,false) = true := by decide
+    BB6.Agent10ZipAudit.zipQueryOK 2000 parent 6 (5,false) = true := by decide
 def child (mv : Move) : PartialMachine := refine parent (5,false) (some mv)
 theorem child_support (mv : Move) : TNFSupport (child mv) (nextCut 6 mv) := by
   change TNFSupport (child mv) (max 6 (mv.next.val+1))
