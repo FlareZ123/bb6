@@ -396,3 +396,8 @@ Additional continuity after the 10:13 checkpoint:
 - In run `46251012236`, the split overlay completed successfully for the targeted roots. Two of the seven root jobs have now completed successfully and uploaded recovery artifacts: shard 17 / root `Agent5Q0Coarse148Sub_root_2_r_5_r_18` → artifact `15307112164` (8.52 MB), and shard 19 / root `Agent5Q0Coarse148Sub_root_18_r_22_r_4` → artifact `15307925727` (7.39 MB). Five root jobs remain queued. The successful job conclusion and artifact existence are positive, but only the eventual `recover-join` coverage gate establishes that the required root module is actually present.
 - The corrected six-parent run `46253968588` remains queued on the verified namespace+multiline-parser head. Do not duplicate it.
 - Current next move when the remaining root jobs finish: run the exact join with recovery runs `46190374838`, `46234663330`, `46235938083`, `46251012236`, plus any per-root follow-ups needed by the join's missing-root report.
+
+### 10:59Z queue update
+
+- q0-148 recovery run `46251012236` now has two completed successful root artifacts (shards 17 and 19), one more root job (shard 6) in progress, and four still queued. The split overlay has succeeded on the running jobs. No join has yet certified the new artifacts' root-module presence.
+- Corrected six-parent run `46253968588` remains queued. The next useful action is to let the already-dispatched jobs finish; no further duplicate dispatches are justified.
