@@ -48,6 +48,11 @@ for line in (ROOT/'recipes.tsv').read_text().splitlines():
   if NS=='D10C0' and i==283:
    body += [f'theorem sharp : Cover (WeightedBound {n+1}) ctr :=',f'  last_cover {n+1} {p} packed 6 {n} {sb} {last} (by decide) (by decide) (by decide) (by decide) {lastproof} (by decide +kernel)', '#print axioms sharp']
   body += suffix(i);manifest.append((i,kind,n,s,p,z));(OUT/f'{NS}Late{i}.lean').write_text(header+'\n'.join(body)+'\n')
+ elif kind=='gap1381':
+  assert p==[7,1,11,24,14,19,10,13,20,16,23,3] and i==1381
+  body=prefix(i,p)+[f'theorem cover : Cover (WeightedBound {B}) ctr := BB6.Agent6H1381.cover {B}']+suffix(i)
+  (OUT/f'{NS}Late{i}.lean').write_text('import D1H1381\n'+header+'\n'.join(body)+'\n')
+  manifest.append((i,kind,p))
  elif kind=='pump':
   code=int(a[2]);assert p==[7,19,11,code,14,3,10,13,23,16,1,24] and code in (7,8)
   body=prefix(i,p)+[f'theorem cover : Cover (WeightedBound {B}) ctr := BB6.Agent6D1TenPump.P{code}.cover {B}']+suffix(i)
