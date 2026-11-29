@@ -29,9 +29,9 @@ Agent1's reproduced 1LA bank has 9,930 open leaves: the ordinary bank closes 9,9
 Agent1 supplied the original-source module `im-results/agent1-multiparent-cut/Raw133LeftOdo.lean` (commit `0057bed2aa32bae61138e87fbf502b06ee4d73dc`). Its leftward radix-four invariant proves the residual's universal `WeightedBound 1000` property through `BB6Generated.Raw133LeftOdo.safe`. The `raw133_0rd_1la` config now imports this static target.
 
 - Initial run [46277184449](https://github.com/FlareZ123/bb6/actions/runs/46277184449) was cancelled while queued because it lacked the residual target.
-- Corrected run [46277530743](https://github.com/FlareZ123/bb6/actions/runs/46277530743) was dispatched with the source-bound target.
-- Corrected source revision: `cb61f612ecfb0f9a54ae5457fa98758ca3a8b668`
-- Status at dispatch: queued (2026-11-29 15:17 UTC)
+- Run [46277530743](https://github.com/FlareZ123/bb6/actions/runs/46277530743) failed at `Verify actual dependency closure`. Job metadata showed the root selector omitted the new `raw133_0rd_1la` case, so `ROOT` was unset; this was a dispatcher wiring failure, not a mathematical or Lean-proof failure.
+- Added the missing root mapping `raw133_0rd_1la) ROOT="$OUT/generated/Raw133_0Rd_1La.lean"` in workflow commit `7aafaeeeb4333b6d4dabcb3823930c3957dc5762`.
+- A new corrected `multiParentCut` dispatch was accepted at 15:23 UTC on `main`. The Actions API rate limit prevented retrieval of its run ID before lease release; next incarnation should query after 15:40 UTC and verify that it selects the 1LA generated root.
 
 No Cover or global residual decrement is claimed until the exact source closure compiles and the workflow's axiom gate passes. If the run fails, inspect only the failed-job tail and repair the actual diagnostic. If it succeeds, preserve the artifact and exact source hashes before integrating the child into a larger Raw133 parent audit.
 
