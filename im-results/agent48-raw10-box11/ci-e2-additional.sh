@@ -5,6 +5,7 @@ set -euo pipefail
 : "${GH_TOKEN:?GitHub Actions token}"
 ROOT="$(pwd)"
 D="$ROOT/im-results/agent48-raw10-box11"
+E="${E:-2}"
 WORK=/tmp/box11-e2
 mkdir -p "$WORK/deps" /tmp/box11-zips
 for id in 15158192432 15250836225; do
@@ -30,8 +31,15 @@ for m in Box11Core Box11BranchCore Box11Join; do
   lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
 done
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
-python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "E2B${B}Cover.log"
-P="E2B$B"
+P="E${E}B$B"
+if [[ "$E" == 4 && "$B" == 16 ]]; then
+  python3 "$D/reproduce-e4b16.py" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
+elif [[ "$E" == 2 ]]; then
+  python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
+else
+  echo "unsupported branch E=$E B=$B" >&2
+  exit 2
+fi
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
 mkdir -p /tmp/box11-e2-output
 tar czf "/tmp/box11-e2-output/${P}.tar.gz" "${P}"*.lean "${P}"*.olean "${P}Cover.log" Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
