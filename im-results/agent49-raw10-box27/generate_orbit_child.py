@@ -122,7 +122,7 @@ def ef_conjugate(row):
 KNOWN_ROWS=tuple(x for row in (*COUNTER_ROWS,HARD,*SWEEP_ROWS) for x in (row,ef_conjugate(row)))
 KNOWN_INDEX={row:i for i,row in enumerate(KNOWN_ROWS)}
 
-def discover(d,s,v):
+def discover(d,s,v,dynamic_out=None):
     root=ROOT.copy();root[6]=d;root[s]=v
     known=KNOWN_ROWS
     if (d,v)==(12,17):
@@ -130,6 +130,7 @@ def discover(d,s,v):
         known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
     known_index_by_row={row:i for i,row in enumerate(known)}
     stats=Counter();maxhalt=0
+    dynamic_proofs=[]
     def visit(row,weight):
         nonlocal maxhalt
         stats['nodes']+=1;mass=weight*25**row.count(-1)
@@ -148,6 +149,16 @@ def discover(d,s,v):
                         w=simulate(row,2000)
                         if w[0]=='hole' and row.count(-1)==1 and 0 not in row:w=['last',w[1],w[2]]
                         if w[0]=='timeout':raise RuntimeError(('rescue mismatch',key,u))
+                    elif dynamic_out is not None:
+                        import sweep_synth as synth
+                        res,_,_=synth.solve(key,1)
+                        if res is None:res,_,_=synth.solve(key,2)
+                        if res is None:raise RuntimeError(('unresolved sweep',key))
+                        idx=len(known)+len(dynamic_proofs)
+                        dynamic_proofs.append((key,res))
+                        known_index_by_row[key]=idx
+                        w=['known',idx]
+                        print('synthesized',idx,key,'entry/cost',res[0],res[2:4],flush=True)
                     else:raise RuntimeError(('unresolved',key))
         tag=w[0]
         if tag=='hole':
@@ -159,9 +170,12 @@ def discover(d,s,v):
         if tag in ('halt','last'):maxhalt=max(maxhalt,w[-1])
         stats[tag]+=1;stats[tag+'_mass']+=mass;return list(w)
     t=visit(root,1);assert sum(stats[k] for k in ('halt_mass','cycle_mass','last_mass','far_mass','known_mass'))==25**6
+    if dynamic_out is not None:
+        from dynamic_sweep_bank import write_bank
+        write_bank(f'Box27Orbit{d:02d}V{v:02d}',dynamic_proofs,dynamic_out)
     print(d,s,v,dict(stats),'max live halt',maxhalt,flush=True);return t,max(255,maxhalt+6)
 
-def emit(d,s,v,tree,B,out,limit=251,partlimit=600):
+def emit(d,s,v,tree,B,out,limit=251,partlimit=600,dynamic=False):
     prefix=f'Box27Orbit{d:02d}V{v:02d}';ns=f'BB6.Agent49.{prefix}';out=Path(out);out.mkdir(parents=True,exist_ok=True)
     head=f'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace {ns}\nopen BB6Coverage BB6.Agent13BlankDelay\nopen BB6.Agent49.Box27Slice (Good split_good)\nopen BB6.Agent49.Box27OrbitTree (Tree audit audit_sound split_ef_good representative)\nopen BB6.Agent13.Box17 (decode slot)\n'
     def size(t):return 1+sum(size(c) for c in t[2]) if t[0] in ('branch','orbit') else 1
@@ -181,6 +195,9 @@ theorem knownGood (i : Nat) (q : PartialMachine)
   BB6.Agent49.Box27ReturnBank.knownGood {B} i q h
 '''
     if (d,v)==(12,17):known=known.replace('Box27ReturnBank','Box27D12V17Bank')
+    elif dynamic:
+        imports=imports.replace('Box27ReturnBank',prefix+'Bank')
+        known=known.replace('Box27ReturnBank',prefix+'Bank')
     (out/(core+'.lean')).write_text(imports+head+f'def base : PartialMachine := refine (BB6.Agent49.Box27EarlyTerminal.base {d}) (slot {s}) (decode {v})\n'+known+f'end {ns}\n')
     parts=[];buf=[];count=0;serial=0;joins=[]
     def flush():
@@ -212,4 +229,7 @@ end {ns}
 '''
     (out/(prefix+'Source.lean')).write_text(source);print(prefix,len(parts),serial,len(joins),flush=True)
 if __name__=='__main__':
-    d,s,v=map(int,sys.argv[1:4]);t,B=discover(d,s,v);emit(d,s,v,t,B,sys.argv[4])
+    d,s,v=map(int,sys.argv[1:4]);out=sys.argv[4]
+    dynamic='--synthesize' in sys.argv[5:]
+    if dynamic and (d,v)==(12,17):raise ValueError('use the explicit 12/17 bank')
+    t,B=discover(d,s,v,out if dynamic else None);emit(d,s,v,t,B,out,dynamic=dynamic)

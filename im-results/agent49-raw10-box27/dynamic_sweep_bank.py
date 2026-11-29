@@ -1,0 +1,44 @@
+"""Emit a Lean proof bank for discovered linear growth leaves.
+
+Discovery is untrusted. Each literal symbolic atom and the resulting growth
+theorem is checked by Lean, and OrbitTree checks exact row equality at use.
+"""
+from pathlib import Path
+import sweep_synth as synth
+
+def write_bank(prefix, proofs, out):
+    out=Path(out)
+    imports=['Box27ReturnBank']
+    entries=[]
+    for lo in range(0,len(proofs),16):
+        mod=f'{prefix}Synth{lo//16:03d}'
+        imports.append(mod)
+        source=synth.HEADER
+        for i,(row,res) in enumerate(proofs[lo:lo+16],start=lo):
+            source+=synth.emit(row,res,i)
+            ns=f'BB6.Agent49.{mod}.R{i:03d}'
+            entries.append(f'fromNever B {ns}.p {ns}.never')
+        source+='end BB6.Agent49.Box27LinearSweeps\n'
+        (out/(mod+'.lean')).write_text(source.replace('Box27LinearSweeps',mod))
+    mod=prefix+'Bank'
+    source=''.join(f'import {m}\n' for m in imports)+f'''set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace BB6.Agent49.{mod}
+open BB6Coverage BB6.Agent49.Box27ProofBank
+
+def bank (B : Nat) : Array (Certified B) := BB6.Agent49.Box27ReturnBank.bank B ++ #[
+  '''+',\n  '.join(entries)+f'''
+]
+
+def known (B : Nat) : Array PartialMachine := tables B (bank B)
+
+theorem knownGood (B : Nat) :
+    ∀ (i : Nat) (q : PartialMachine), (known B)[i]? = some q →
+      BB6.Agent49.Box27Slice.Good B q := by
+  intro i q h
+  exact tables_good B (bank B) i q h
+
+#print axioms knownGood
+end BB6.Agent49.{mod}
+'''
+    (out/(mod+'.lean')).write_text(source)
