@@ -33,7 +33,7 @@ function replay(tree,extra=[]){
  if(hash!=='c8db419a227c2d472a303998c440187d39b95d6a8585467956b7db19365aee41')throw Error('roster mismatch '+hash);
  const read=n=>fs.readFileSync(path.join(__dirname,n),'utf8'),unzip=s=>JSON.parse(zlib.gunzipSync(Buffer.from(s,'base64')));
  const old=unzip(fs.readFileSync(path.join(base,'b1-0LB-partial-pump-bank.json.gz.b64'),'utf8')),ext=JSON.parse(fs.readFileSync(path.join(base,'b1-0LB-frontier-witnesses.json'),'utf8'));
- const rows=JSON.parse(read('long-descriptors.json')).concat(JSON.parse(read('multi-descriptors.json')),JSON.parse(read('large-descriptors.json')),extra);
+ const rows=JSON.parse(read('long-descriptors.json')).concat(JSON.parse(read('multi-descriptors.json')),JSON.parse(read('large-descriptors.json')).filter(r=>[610,616,622].includes(r[0])),extra);
  const pump=[...old.pump,...unzip(read('pump-new.json.gz.b64')),...rows.map(([i,e,a,b,k,f])=>rebuild(i,hard[i][0],e,a,b,k,f))];
  const far=read('far-new.tsv').trim().split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>{let [i,t,r,d]=l.split(/\s+/);return [+i,t,Boolean(+r),[...d].map(Number)]});
  far.push([248,hard[248][0],false,[0,1,2,1,0,3,4,1,5,3,0,3]],[641,hard[641][0],false,[0,1,2,3,4,4,5,6,7,4,8,4,4,0,7,4,4,9,4,4]]);
