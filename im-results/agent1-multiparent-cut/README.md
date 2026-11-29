@@ -40,3 +40,6 @@ A successful source check establishes a conditional parent refinement at any tar
 ## Raw17 and Raw133
 
 See [Raw17-133.md](Raw17-133.md) for the exact parent tables, repository descendant audit, and source-accepted first-hole cuts. Raw17 closes 3/16 first-level children and leaves 224 residual cylinders (weighted mass 3,076,171,875,000); its four fresh-state D branches dominate the frontier. Raw133 closes 0/24 and leaves 576 residual cylinders (mass 140,625,000,000), with no cycle or state closures. Both exact frontier_count/frontier_mass theorems are kernel-checked; prioritize Raw17 depth 3 and defer Raw133 without a new certificate source.
+
+
+- Raw17 D1=0RE: see [the 0RE parent report](Raw17_0Lc_0Rd_0Rd_0Re.md) and [its E0=0RF subroot](Raw17_0Lc_0Rd_0Rd_0Re_0Rf.md). The parent cut closes 20/24 E0 children and leaves 480 residual cylinders (mass 300,000); the 0RF subroot closes 23/24 F0 children and leaves 24 residuals (mass 600), with only F0=1LE open. These are conditional refinements, not a complete Raw17 Cover or Canonical38 membership proof.
