@@ -32,9 +32,8 @@ theorem transfer_to_c31 :
 theorem c31_to_dDrain :
     Reach M37 (Raw14037Counter.G 343 (U 3 977 ++ [S 2]) [S 3,S 1])
       (Raw14037DPhase.H 2 162 .c32 (U 6 2648 ++ [S 4])) := by
-  open Raw14042Counter in
   have h0 : Reach base (Raw14037Counter.G 343 (U 3 977 ++ [S 2]) [S 3,S 1])
-      (Raw14037Counter.G 1320 [S 2] (T 162 ++ cword .c35221)) :=
+      (Raw14037Counter.G 1320 [S 2] (Raw14042Counter.T 162 ++ Raw14042Counter.cword .c35221)) :=
     Raw14037Counter.iterate 977 343 0 .c31 [S 2]
   have h1 : Reach base
       (Raw14037Counter.G 1320 [S 2] (Raw14042Counter.T 162 ++ Raw14042Counter.cword .c35221))
