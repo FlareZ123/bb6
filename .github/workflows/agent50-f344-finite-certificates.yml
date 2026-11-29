@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1039,5 +1039,57 @@ jobs:
             /tmp/a50-join/manifest.json
             /tmp/a50-join/compiled/
             /tmp/a50-join/audit.log
+          retention-days: 60
+          if-no-files-found: warn
+
+  compressed_anchor:
+    if: inputs.target == 'compressed_anchor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Generate compressed blank-root certificates
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-compressed
+          mkdir -p "$root"
+          g++ -std=c++17 -O3 "$d/anchor_frontier_scan.cpp" -o "$root/scan"
+          "$root/scan" > "$root/frontiers.tsv"
+          python3 "$d/anchor_plan.py" "$root/frontiers.tsv" "$root/plan.json"
+          python3 "$d/anchor_verify_plan.py" "$root/plan.json" "$root/gaps.json"
+          python3 "$d/gen_compressed_anchor.py" "$root/plan.json" "$root/gaps.json" "$d"
+      - name: Compile original-source compressed anchor and audit
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a50-compressed
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 2 \
+            --manifest "$root/manifest.json" --label f344-compressed-anchor \
+            "$d/CompressedAnchorEndpoint.lean" 2>&1 | tee "$root/audit.log"
+          python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent50F344Finite.compressed_anchor_entry
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-compressed-anchor
+          path: |
+            /tmp/a50-compressed/manifest.json
+            /tmp/a50-compressed/compiled/
+            /tmp/a50-compressed/audit.log
+            /tmp/a50-compressed/frontiers.tsv
+            /tmp/a50-compressed/plan.json
+            /tmp/a50-compressed/gaps.json
+            im-results/agent50-f344-block-transducer/AnchorMacro*.lean
+            im-results/agent50-f344-block-transducer/AnchorGap*.lean
+            im-results/agent50-f344-block-transducer/CompressedAnchorEndpoint.lean
           retention-days: 60
           if-no-files-found: warn
