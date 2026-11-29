@@ -25,6 +25,9 @@ def table : PartialMachine := fun s =>
 def prefix : List Bool := [false,false,false,false,false,true,true,true]
 def block : List Bool := [false,false,true,true]
 
+/-- A1 is the unique undefined entry of the exact C80 partial table. -/
+theorem onlyHole (s : Fin 6 × Bool) : table s = none ↔ s = (0,true) := by decide
+
 /-- At the recurrent A/0 checkpoint, the left stack is [0,1] and
     the right stack is 00000111 followed by n copies of 0011. -/
 def family (n : Nat) : Z0 :=
@@ -45,6 +48,7 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   never_of_growth table family 40 (fun _ => 84) entry
     (by intro n; omega) growth m hm
 
+#print axioms onlyHole
 #print axioms entry
 #print axioms growth
 #print axioms never
