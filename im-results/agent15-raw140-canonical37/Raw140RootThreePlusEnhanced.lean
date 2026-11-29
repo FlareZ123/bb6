@@ -5,7 +5,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 /-!
-Combine the 153 source-audited one-/two-hole Raw140 root cylinders with the
+Combine the 153 source-audited one- and two-hole Raw140 root cylinders with the
 93 source-audited three-hole cylinders. The two exact table rosters are
 checked against the post-plus 661-leaf roster; no count arithmetic or raw
 index is used to infer membership. This leaves 568 conditional obligations
@@ -26,9 +26,9 @@ def matchesThreePlus (p : PartialMachine) : Bool :=
 def remaining := prior.filter fun e => !matchesThreePlus e.2
 
 theorem exact_members :
-    (BB6.Agent15Raw140ThreeRoot.closed ++
-      BB6.Agent15Raw140ThreeRootEnhanced.closed).all
-      (fun c => prior.any (fun e => tableOK e.2 c.table)) = true := by decide +kernel
+    ((BB6.Agent15Raw140ThreeRoot.closed.map (fun c => c.table)) ++
+      (BB6.Agent15Raw140ThreeRootEnhanced.closed.map (fun c => c.table))).all
+      (fun p => prior.any (fun e => tableOK e.2 p)) = true := by decide +kernel
 
 theorem remaining_count : remaining.length = 568 := by decide +kernel
 
