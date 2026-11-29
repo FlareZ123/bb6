@@ -8,6 +8,8 @@ This directory contains a dependency-free JavaScript BigInt replay of the high-l
 
 It is a finite computational diagnostic, not a nonhalting proof.
 
+The exact table is present in the current 515-representative community holdout roster and has three literal variants in the 1094-table equivalence roster. It is not one of the nine groups with pending community proofs, so it remains in the active 506-group frontier. See [the current resource routing](../../../resources/START_HERE.md) and [research board](../../../research/BOARD.md).
+
 ## Complete terminal-row decoder
 
 [FailureBudgetDecoder.md](FailureBudgetDecoder.md) gives the exact all-budget failure list for each block count and a width-two dependency theorem. Its terminalRow(q) enumerates every even-first-counter immediate halter with min(a,d)=q, including diagonal and off-cone cases. The local normalized-model Lean proof passes with standard axioms; original-source closure is pending. The blank-root reachability problem remains open.
