@@ -52,6 +52,9 @@ def main(treefile,out,fixture_file,limit=300,index=1,child=None):
         extra=dict(json.loads((ROOT/'d110-later-extra.json').read_text()))
         assert not set(direct)&set(extra)
         direct.update(extra)
+        sweep_source=lzma.decompress(base64.b64decode((ROOT/'Raw36D110SweepHard6.lean.xz.b64').read_text()))
+        assert hashlib.sha256(sweep_source).hexdigest()=='f9fe96dd077d6aeed1debc5dcba25b7d65e0bbc525a25763caaeec9e1ceafd35'
+        (out/'Raw36D110SweepHard6.lean').write_bytes(sweep_source)
         assert set(direct)<=set(keys)
         assert all(v is None or v==direct[t] for t,v in rows if t in direct)
         rows=[(t,direct.get(t,v)) for t,v in rows]
@@ -105,6 +108,8 @@ theorem b1Child_nohalt (mv : Move) : weightedTNFNoAssignedHalt (b1Child mv) :=
                     manual = {
                         '1RB1LF1RC0RE0RD1RA0LD0LB1LF---0LA1LC':
                             ('Raw36D101Hard10','BB6.Agent7Raw36D101Hard10'),
+                        '1RB0LF1RC1RD0RD0RA0LD0RE1RF---1LA0LC':
+                            ('Raw36D110SweepHard6','BB6.Agent29Raw36D110SweepHard6'),
                         '1RB0LA1RC---0RD0LA0LD0RE0RF1RA1LF1LC':
                             ('Raw36D110Hard11','BB6.Agent29Raw36D110Hard11'),
                     }
