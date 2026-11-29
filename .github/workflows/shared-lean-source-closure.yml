@@ -1102,21 +1102,25 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, shutil
           artifacts = {
-              "d101": pathlib.Path("/tmp/d112-deps"),
-              "d102": pathlib.Path("/tmp/d112-d102"),
-              "d114": pathlib.Path("/tmp/d112-d114"),
-              "b101": pathlib.Path("/tmp/d112-b101"),
-              "b104": pathlib.Path("/tmp/d112-b104"),
-              "b116": pathlib.Path("/tmp/d112-b116"),
-              "b122": pathlib.Path("/tmp/d112-b122"),
+              "d101": (pathlib.Path("/tmp/d112-deps"), "Raw36D101"),
+              "d102": (pathlib.Path("/tmp/d112-d102"), "Raw36D102"),
+              "d114": (pathlib.Path("/tmp/d112-d114"), "Raw36D114"),
+              "b101": (pathlib.Path("/tmp/d112-b101"), "Raw36B101"),
+              "b104": (pathlib.Path("/tmp/d112-b104"), "Raw36B104"),
+              "b116": (pathlib.Path("/tmp/d112-b116"), "Raw36B116"),
+              "b122": (pathlib.Path("/tmp/d112-b122"), "Raw36B122"),
           }
           base = pathlib.Path("/tmp/d112-precompiled")
-          for name, root in artifacts.items():
-              manifests = list(root.rglob("manifest.json"))
-              if len(manifests) != 1:
-                  raise SystemExit(f"{name}: expected one manifest.json, found {manifests}")
-              manifest_path = manifests[0]
-              data = json.loads(manifest_path.read_text())
+          for name, (root, expected_root) in artifacts.items():
+              matches = []
+              for candidate in root.rglob("manifest.json"):
+                  data = json.loads(candidate.read_text())
+                  roots = {entry.get("module") for entry in data.get("roots", [])}
+                  if expected_root in roots:
+                      matches.append((candidate, data))
+              if len(matches) != 1:
+                  raise SystemExit(f"{name}: expected one manifest rooted at {expected_root}, found {[str(x[0]) for x in matches]}")
+              manifest_path, data = matches[0]
               source = manifest_path.parent / "compiled"
               if not source.is_dir():
                   source = manifest_path.parent
