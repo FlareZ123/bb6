@@ -1374,17 +1374,25 @@ jobs:
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
           D=im-results/agent49-raw10-box27
-          case "$RAW_ID" in 4|18|20) V="$RAW_ID";; *) V=20;; esac
+          case "$RAW_ID" in 4|17|18|20) V="$RAW_ID";; *) V=20;; esac
           printf -v VV '%02d' "$V"
           MOD="Box27Orbit12V$VV"
           W=/tmp/raw10-box27-child12v20
           mkdir -p "$W/generated"
+          BOUND=255
+          if [ "$V" = 17 ]; then
+            BOUND=391
+            python "$D/generate_sweep_bank.py" "$W/generated"
+          fi
           for part in '' 03 22 23 24; do
             python "$D/generate_slice${part}.py"
           done
           python "$D/generate_orbit_child.py" 12 7 "$V" "$W/generated" 2>&1 | tee "$W/discovery.log"
           python "$D/compact_join.py" "$W/generated/${MOD}Source.lean"
-          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --theorem BB6.Agent49.${MOD}.source_bound --parent-table "8,-1,11,-1,13,13,12,$V,-1,-1,-1,-1" --weighted-bound 255 --artifact-name raw10-box27-child12v$VV --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/Box27ReturnBank.lean" --provenance-input "$D/PUMP-ROWS.txt" "$W/generated/${MOD}Source.lean" 2>&1 | tee "$W/lean.log"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --jobs 4 --manifest "$W/closure/manifest.json" --theorem BB6.Agent49.${MOD}.source_bound --parent-table "8,-1,11,-1,13,13,12,$V,-1,-1,-1,-1" --weighted-bound "$BOUND" --artifact-name raw10-box27-child12v$VV --provenance-input "$D/generate_orbit_child.py" --provenance-input "$D/Box27ReturnBank.lean" --provenance-input "$D/PUMP-ROWS.txt" "$W/generated/${MOD}Source.lean" 2>&1 | tee "$W/lean.log"
+          if [ "$V" = 17 ]; then
+            python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27D12V17Bank.knownGood
+          fi
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.${MOD}.bound BB6.Agent49.${MOD}.source_bound BB6.Agent49.Box27ReturnBank.knownGood BB6Coverage.Agent31Pump.Counter0011.never BB6Coverage.Agent31Pump.Counter0178.never BB6Coverage.Agent31Pump.Counter0383.never BB6.Agent49.Box27D14V18Alternating.never BB6.Agent49.Box27D12V20Alternating.never BB6.Agent49.Box27D12V20Sweeps.never BB6.Agent49.Box27D12V20Sweeps.neverThird
       - uses: actions/upload-artifact@v4
         if: inputs.target == 'weighted-tnf-raw10-box27-child12v20'
