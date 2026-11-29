@@ -246,3 +246,13 @@ Current lease-age checkpoint: continue until the original 70-minute threshold **
 - Local Lean 4.36.0-rc2 is now installed and version-verified; full repository compilation still relies on CI.
 
 The lease is unchanged; the mandatory 70-minute release threshold remains **2026-11-29T06:25:54.644Z**. Continue productive work until that measured threshold, then perform orderly release.
+
+
+### Last targeted search before lease release: E0 → F0
+
+- The `raw17_0lc_0rd_0rd_0le` run **46232721177** succeeded (artifact 15298657084): 432 unresolved leaves, weighted frontier mass 270,000, 98 cycle leaves, 23 split nodes. It closes **20/24** E0 children, namely all 20 transitions to existing states A-E. The only open moves introduce final state F: 0LF(48), 0RF(24), 1LF(216), 1RF(144).
+- Isolated the smallest fresh-state branch E0=`0RF` as `raw17_0lc_0rd_0rd_0le_0rf`: table `1RB---1RC0LC1LB0RD0RD0LE0RF---------`, cut6, 4 holes, first query F0 at step8, depth3, limit1000. Base `Raw17_0Lc_0Rd_0Rd_0Le_0RfBase.lean`; run **46233013464** is queued.
+- The fresh-state ladder hypothesis is now supported at three consecutive levels: Raw17_0LC C1 children close all transitions to A/B/C; the D1 parent closes all transitions to A-D; the E0 parent closes all transitions to A-E. Only new-state transitions remain at each of these local nodes. This remains an empirical pattern across these finite Covers, not a general theorem.
+- At F0 all six states A-F have already been introduced; there is no fresh-state transition. If this targeted run closes all 24 F0 children, its updated emitter should generate a complete local `parent_cover` theorem. This is the best immediate opportunity to test the ladder's terminal case.
+
+Lease threshold remains **2026-11-29T06:25:54.644Z**. At this memory checkpoint the elapsed age was about 65 minutes; continue until the actual clock reaches 70 minutes, then release orderly.
