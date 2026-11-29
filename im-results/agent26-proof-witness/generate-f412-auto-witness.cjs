@@ -9,7 +9,7 @@ function emitAuto(data){
     const ps=w.split("."),i=ps.findIndex(x=>x.includes(":"));if(i<0||ps.filter(x=>x.includes(":")).length!==1)throw Error("expected single repeat");
     const [P,a,b]=ps[i].split(":");return [ps.slice(0,i).join(""),P,+a,+b,ps.slice(i+1).join("")];
   }
-  function equality(w1,w2){
+  function equalitySingle(w1,w2){
     const uvs=[single(w1),single(w2)];let [[u1,P1,a1,b1,v1],[u2,P2,a2,b2,v2]]=uvs;
     let X1=P1.repeat(a1),X2=P2.repeat(a2),t1=P1.repeat(b1)+v1,t2=P2.repeat(b2)+v2,reverse=false;
     if(!u2.startsWith(u1)){if(!u1.startsWith(u2))throw Error("prefix");[u1,u2,X1,X2,t1,t2]=[u2,u1,X2,X1,t2,t1];reverse=true;}
@@ -20,6 +20,26 @@ function emitAuto(data){
       S.push(`  have e${j} : ${expr(w)} = ${normalized} := by\n    simpa only [List.nil_append,List.append_nil,List.append_assoc,List.cons_append,Nat.add_zero,show 1*n=n by omega] using h${j}`);
     }
     S.push("  rw [e1,e2]");if(reverse)S.push("  symm");S.push(`  exact extendPrefix ${bits(u1)} ${bits(X1)} ${bits(X2)} ${bits(W)} ${bits(t2)} (by rfl) n`);return S.join("\n");
+  }
+  function equality(w1,w2){
+    if(w1===w2)return "  rfl";
+    if(w1.split(".").filter(x=>x.includes(":")).length===1)return equalitySingle(w1,w2);
+    function cuts(w){
+      const ps=w.split("."),ii=ps.map((x,i)=>x.includes(":")?i:-1).filter(i=>i>=0);
+      if(ii.length!==2)return [];
+      const [i,j]=ii,mid=ps.slice(i+1,j).join(""),pre=ps.slice(0,i).join(""),suf=ps.slice(j+1).join("");
+      const join=(...parts)=>parts.filter(Boolean).join(".");
+      return Array.from({length:mid.length+1},(_,t)=>[join(pre,ps[i],mid.slice(0,t)),join(mid.slice(t),ps[j],suf)]);
+    }
+    const ev=(w,n)=>w.split(".").map(x=>{const [p,a,b]=x.split(":");return a===undefined?p:p.repeat(+a*n + +b)}).join("");
+    const indent=s=>s.split("\n").map(x=>"  "+x).join("\n");
+    for(const [a,b] of cuts(w1))for(const [c,d] of cuts(w2)){
+      if(![0,1,2].every(n=>ev(a,n)===ev(c,n)&&ev(b,n)===ev(d,n)))continue;
+      let ha,hb;try{ha=a===c?"  rfl":equalitySingle(a,c);hb=b===d?"  rfl":equalitySingle(b,d)}catch(e){continue;}
+      const norm="simp only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append]";
+      return `  have ha : ${expr(a)} = ${expr(c)} := by\n${indent(ha)}\n  have hb : ${expr(b)} = ${expr(d)} := by\n${indent(hb)}\n  calc\n    ${expr(w1)} = (${expr(a)}) ++ (${expr(b)}) := by ${norm}\n    _ = (${expr(c)}) ++ (${expr(d)}) := by rw [ha,hb]\n    _ = ${expr(w2)} := by ${norm}`;
+    }
+    throw Error("cannot partition multi-repeat words");
   }
   const cases=[];let cur;
   for(const line of data.split(/\r?\n/)){if(!line.trim()||line.startsWith("#"))continue;const a=line.trim().split(/\s+/);if(a.length===4){if(cur)throw Error("missing END");cur={id:a[0],key:a[1],t:a[2],start:a[3],stages:[]};}else if(a[0]==="END"){cur.target=a[1];cases.push(cur);cur=null;}else{if(!cur||a.length!==2)throw Error("bad stage");cur.stages.push(a);}}
