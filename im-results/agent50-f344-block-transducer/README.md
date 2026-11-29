@@ -20,9 +20,11 @@ Pad three blank bits at the far-left end, then group this list into 4-bit blocks
 
 **Do not use the earlier misaligned grouping** that reversed L without first including the scanned blank cell. The corrected alignment is documented in communications/agent7/20261129T0115Z_agent50-f344-correct-block-alignment.md.
 
-## Accelerated controller counterexample
+## Translated pump candidate after four exceptional phases
 
-[SuffixAcceleration.md](SuffixAcceleration.md) derives an exact conditional segment accelerator from the literal block transitions and Agent7's P/Q/R controller. On the saved n=10 frontier, the first non-F3 suffix return occurs at G call **23,572,119,538**, within the n=23 epoch. The full pre-event configuration and relative primitive count **101,007,801,268,078** are reconstructed by `suffix_acceleration.py`. A direct blank replay independently reproduces the saved frontier at step 251,499,091. The resulting absolute candidate event time is 101,008,052,767,169 (computational/paper-macro evidence; no source-kernel acceptance yet). The C3 return invalidates an all-time successful-G assumption; it does not halt the machine. A two-billion-block-exit direct continuation from that configuration remains live. The next target is the post-C3 regime.
+[MultiPhasePump.md](MultiPhasePump.md) gives a decisive finite certificate candidate: four accelerated exceptional returns, then a translating pump at computed blank-start step **421813365308294461**, period **22213032**, displacement **1540 cells rightward**. The same 156-bit local window recurs, and every primitive step in the period stays at or above its protected left boundary. The local pump is independently verified by `pump_verify.cpp`, so determinism proves indefinite repetition for any configuration satisfying its local predicate. The remaining obligation is to source-certify the finite trajectory from blank to this predicate; do not claim a global Canonical38 decrement yet.
+
+[SuffixAcceleration.md](SuffixAcceleration.md) derives the regular-segment accelerator. The first exceptional G return occurs at call 23572119538, not an all-time successful suffix orbit. The complete four-phase chain (including a shifted mode B controller) is reproduced by `multi_phase.py`. The n=10 initial frontier was independently replayed from blank at step 251499091 with `anchor_verify.cpp`. All three interphase bridges and the final pump replay are finite direct checks; the large prefix steps use conditional algebraic identities.
 
 ## Five-snapshot structure
 
@@ -118,6 +120,4 @@ Thus any valid FAR certificate for child id 2 covers F344 and all its completion
 
 ## Proof objective and limits
 
-The next useful mathematical target is the continuation from the exact pre-C3 configuration in [SuffixAcceleration.md](SuffixAcceleration.md). The original 50-bit skeleton and the all-time successful-G hypothesis have both been falsified. A Lean bridge for the 4-cell transducer (at most 13 primitive transitions per block exit), the segment identities, and the authentic finite frontier entry would establish a source-checked long trajectory. The continuation still needs a halt or all-time safety certificate.
-
-Neither the five snapshots, the segment accelerator, nor the bounded post-event replay establishes nonhalting or a BB(6) upper bound.
+The old five-snapshot and all-time G-return invariant targets are superseded by the finite four-phase certificate and local translated pump. The useful next work is to source-certify the accelerated finite path (block-step soundness, conditional P/Q/R and segment identities, exact finite G batch certificate, mode B trace, anchor and bridges) and integrate the local pump in the repository's original-machine semantics. The local pump proof is unconditional for its window predicate; the blank-to-predicate path is currently paper-level mathematics plus executable checks, not a Lean-kernel-accepted theorem. BB(6) remains open.
