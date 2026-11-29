@@ -43,7 +43,7 @@ on:
         type: string
         default: ''
       prior_recovery_artifact:
-        description: Exact raw11-q0-sharded-recovery artifact name to resume
+        description: Exact recovery artifact name, or auto for the identical recover-batches shard/batch layout
         type: string
         default: ''
       prepared_artifact:
@@ -978,7 +978,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.prior_recovery_run }}
-          name: ${{ inputs.prior_recovery_artifact }}
+          name: ${{ inputs.prior_recovery_artifact == 'auto' && format('raw11-q0-sharded-recovery-{0}-{1}-batch-{2}', inputs.parent_id, matrix.shard, matrix.batch) || inputs.prior_recovery_artifact }}
           path: /tmp/prior-recovery
       - name: Install Lean 4.36.0-rc2
         run: |
@@ -1035,6 +1035,21 @@ jobs:
           PRECOMPILED=/tmp/coarse-core
           if [ -n "$PRIOR_RECOVERY_RUN" ]; then
             test -n "$PRIOR_RECOVERY_ARTIFACT"
+            if [ "$PRIOR_RECOVERY_ARTIFACT" = auto ]; then
+              # Batch indices are relative to the filtered root roster. A changed
+              # filter can silently change the meaning of the same artifact name.
+              python - <<'PY'
+              import json, os, pathlib
+              p = pathlib.Path('/tmp/prior-recovery/recovery-status.json')
+              status = json.loads(p.read_text())
+              expected = (int(os.environ['ID']), int(os.environ['SHARD']), int(os.environ['BATCH']), json.loads(os.environ['ROOTS_JSON']))
+              actual = (status['parent_id'], status['shard'], status['batch'], status['root_modules'])
+              if actual != expected:
+                  raise SystemExit(f'auto resume requires identical batch identity: {actual!r} != {expected!r}')
+              if status.get('forbidden_axiom_marker'):
+                  raise SystemExit('prior artifact contains forbidden axiom marker')
+              PY
+            fi
             python im-results/agent5-weighted-tnf-queue/shard-coarse-proof.py merge /tmp/coarse-core /tmp/coarse-precompiled-union /tmp/prior-recovery
             PRECOMPILED=/tmp/coarse-precompiled-union
           else
