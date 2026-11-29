@@ -21,6 +21,11 @@ on:
         type: choice
         options: [raw15, raw26]
         default: raw15
+      canonical37_run_id:
+        description: Successful run carrying canonical37-kernel-closure for multiParentMembership
+        type: string
+        required: false
+        default: ''
 permissions:
   actions: read
   contents: write
@@ -102,11 +107,45 @@ jobs:
             --provenance-input im-results/agent47-raw114-cut/long_sweep.py \
             --provenance-input im-results/agent47-raw114-cut/Raw114CompleteData.lean \
             --provenance-input .tmp/a46/canonical-generator-arguments.txt
+      - name: Download Canonical37 closure for Raw15/Raw26 membership
+        if: inputs.target == 'multiParentMembership' && inputs.canonical37_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.canonical37_run_id }}
+          name: canonical37-kernel-closure
+          path: /tmp/canonical37-predecessor
+      - name: Authenticate source-accepted Canonical37 closure
+        if: inputs.target == 'multiParentMembership' && inputs.canonical37_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$CANONICAL37_RUN_ID" =~ ^[0-9]+$ ]]
+          python im-results/agent13-coverage/unpack.py
+          mkdir -p /tmp/a46-canonical37-verify
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "im-results/agent10-raw42-after-raw47")
+          import consume
+          receipt, predecessor, _ = consume.verify_canonical37(
+              int(os.environ["CANONICAL37_RUN_ID"]),
+              Path("/tmp/canonical37-predecessor"),
+              Path("/tmp/a46-canonical37-verify"),
+          )
+          Path("/tmp/a46-canonical37-verify/receipt.json").write_text(
+              json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+          )
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          PY
       - name: Verify actual dependency closure
         env:
           TARGET: ${{ inputs.target }}
           BRANCHES: ${{ inputs.branches }}
           PARENT: ${{ inputs.parent }}
+          CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
@@ -325,6 +364,8 @@ jobs:
             # incompatible with the distinct same-named raw42 module.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 \
               --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean "$ROOT" | tee /tmp/a46-raw13.log
+          elif [ "$TARGET" = multiParentMembership ] && [ -n "$CANONICAL37_RUN_ID" ]; then
+            python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 --source-root /tmp/canonical37-predecessor/sources --precompiled-manifest /tmp/canonical37-predecessor/manifest.json --precompiled-dir /tmp/canonical37-predecessor "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw15 ]; then
             # Q00400A/B are generated against Agent13's BlockFAR implementation.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 4 \
@@ -352,6 +393,7 @@ jobs:
           path: |
             /tmp/a46-raw13
             /tmp/a46-raw13.log
+            /tmp/a46-canonical37-verify
           if-no-files-found: error
           retention-days: 30
       - name: Preserve raw13 phase-BiDFA sample and proof sources
