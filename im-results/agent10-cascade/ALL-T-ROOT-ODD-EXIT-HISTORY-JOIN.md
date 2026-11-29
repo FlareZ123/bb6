@@ -115,12 +115,12 @@ which is equivalent to
 [
 oxed{K+2\le r_0\le p+K+1.} \tag{6}
 ]
-If (m_0\ge0) same-level even resets precede the final even exit at level (K-1), the actual level-((K-1)) entry deficit must equal (2^{m_0+1}r_0). In particular it lies in
+The child (H) must also lie in the level-(K) entry band (4p-K-4\\le H\\le8p-K-6). Substituting (H=4p+K-1-r_0) tightens the combined range to \\(K+2\\le r_0\\le2K+3\\).\n\nIf (m_0\ge0) same-level even resets precede the final even exit at level (K-1), the actual level-((K-1)) entry deficit must equal (2^{m_0+1}r_0). In particular it lies in
 [
 2K+4\le2^{m_0+1}r_0\le2p+2K+2.
 ]
 
-These two parent types are exhaustive for (K\ge2): an even reset raises the first-failure level by exactly one, whereas an odd reset may enter any higher level.
+These two parent types are exhaustive for (K\ge2): an even reset can raise the first-failure level by at most one, so an even reset that enters a new level (K) must come from (K-1); whereas an odd reset may enter any higher level.
 
 ## Why this is useful
 
