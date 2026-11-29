@@ -44,6 +44,13 @@ boundary 4 true
 The two exceptional routes instead reach the BL marked C-counter
 `23 2^7 31`.
 
+The existing `Raw140DoubleOnes.drain` is a promising next tool for the ordinary
+cases, but it is **not directly applicable yet**: its suffix automaton expects
+`trip115 n ++ tailWord s`, where `Raw140ERSuffix.Tail` has words
+`542, 152, 1121, 5215, 1155, 11511`. The new low exits end in `215`, `42`,
+or `2222`. A separate, kernel-checked suffix transduction is needed before
+using `drain`; do not silently identify these alphabets.
+
 ## Exceptional normalization
 
 `generate_raw140_marker_exception.py` generates a fixed, frame-preserving 143-step proof:
