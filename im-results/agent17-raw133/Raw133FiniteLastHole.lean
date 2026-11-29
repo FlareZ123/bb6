@@ -9,15 +9,26 @@ This is one last-hole leaf, not the complete six-hole parent Cover. -/
 namespace BB6.Agent17Raw133FiniteLastHole
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent10ZipAudit
 
-def parent : PartialMachine := fun s =>
-  match s.1.val, s.2 with
-  | 0,false => some (some ⟨true,true,1⟩)
-  | 1,false => some (some ⟨true,true,2⟩)
-  | 2,false => some (some ⟨false,true,3⟩)
-  | 3,false => some (some ⟨true,false,4⟩)
-  | 3,true => some (some ⟨false,true,5⟩)
-  | 4,false => some (some ⟨false,true,3⟩)
-  | _,_ => none
+def empty : PartialMachine := fun _ => none
+def parent0 := refine empty (0,false) (some ⟨true,true,1⟩)  -- A0=1RB
+def parent1 := refine parent0 (1,false) (some ⟨true,true,2⟩) -- B0=1RC
+def parent2 := refine parent1 (2,false) (some ⟨false,true,3⟩) -- C0=0RD
+def parent3 := refine parent2 (3,false) (some ⟨true,false,4⟩) -- D0=1LE
+def parent4 := refine parent3 (3,true) (some ⟨false,true,5⟩) -- D1=0RF
+def parent : PartialMachine := refine parent4 (4,false) (some ⟨false,true,3⟩) -- E0=0RD
+
+theorem empty_nohalt : weightedTNFNoAssignedHalt empty := by
+  intro s
+  simp [empty]
+
+theorem parent_nohalt : weightedTNFNoAssignedHalt parent :=
+  weightedTNFNoAssignedHalt_refine parent4 (4,false) ⟨false,true,3⟩
+    (weightedTNFNoAssignedHalt_refine parent3 (3,true) ⟨false,true,5⟩
+      (weightedTNFNoAssignedHalt_refine parent2 (3,false) ⟨true,false,4⟩
+        (weightedTNFNoAssignedHalt_refine parent1 (2,false) ⟨false,true,3⟩
+          (weightedTNFNoAssignedHalt_refine parent0 (1,false) ⟨true,true,2⟩
+            (weightedTNFNoAssignedHalt_refine empty (0,false) ⟨true,true,1⟩
+              empty_nohalt))))
 
 def afterF0 := refine parent (5,false) (some ⟨true,false,5⟩)
 def afterF1 := refine afterF0 (5,true) (some ⟨true,true,0⟩)
@@ -28,36 +39,6 @@ def finiteTable := refine afterB1 (2,true) (some ⟨true,true,3⟩)
 theorem finite_root :
     finiteTable initialSlot = some (some ⟨true,true,1⟩) := by
   decide
-
-theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
-  intro s
-  rcases s with ⟨q,b⟩
-  have hq : q.val < 6 := q.isLt
-  by_cases h0 : q.val = 0
-  · have hq0 : q = 0 := Fin.ext h0
-    subst q
-    cases b <;> simp [parent]
-  · by_cases h1 : q.val = 1
-    · have hq1 : q = 1 := Fin.ext h1
-      subst q
-      cases b <;> simp [parent]
-    · by_cases h2 : q.val = 2
-      · have hq2 : q = 2 := Fin.ext h2
-        subst q
-        cases b <;> simp [parent]
-      · by_cases h3 : q.val = 3
-        · have hq3 : q = 3 := Fin.ext h3
-          subst q
-          cases b <;> simp [parent]
-        · by_cases h4 : q.val = 4
-          · have hq4 : q = 4 := Fin.ext h4
-            subst q
-            cases b <;> simp [parent]
-          · by_cases h5 : q.val = 5
-            · have hq5 : q = 5 := Fin.ext h5
-              subst q
-              cases b <;> simp [parent]
-            · omega
 
 theorem finite_nohalt : weightedTNFNoAssignedHalt finiteTable :=
   weightedTNFNoAssignedHalt_refine afterB1 (2,true) ⟨true,true,3⟩
