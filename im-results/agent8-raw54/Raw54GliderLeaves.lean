@@ -258,6 +258,66 @@ def oneRF_cover (B : Nat) : Cover (WeightedBound B) oneRF :=
 def oneRD_cover (B : Nat) : Cover (WeightedBound B) oneRD :=
   coverOfNever B oneRD oneRD_never
 
+/-- E1=0LF reaches a stable six-step cycle after a six-step transient.
+    The four unmentioned slots remain arbitrary. -/
+def zeroLFFamily (_n : Nat) : Z0 :=
+  ⟨4,[true,false],[false,true,true]⟩
+
+theorem zeroLFEntry (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨false,false,5⟩))
+    (hF0 : p (5,false) = some (some ⟨false,true,0⟩))
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB0 : p (1,false) = some (some ⟨true,true,2⟩))
+    (hC1 : p (2,true) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩)) :
+    run0 p 6 ⟨4,[true],[false,true,true]⟩ =
+      some ⟨4,[true,false],[false,true,true]⟩ := by
+  simp [run0, step0, move0, hE1, hF0, hA0, hB0, hC1, hD1]
+
+theorem zeroLFPump (p : PartialMachine)
+    (hE1 : p (4,true) = some (some ⟨false,false,5⟩))
+    (hF0 : p (5,false) = some (some ⟨false,true,0⟩))
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB0 : p (1,false) = some (some ⟨true,true,2⟩))
+    (hC1 : p (2,true) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩)) :
+    run0 p 6 (zeroLFFamily 0) = some (zeroLFFamily 0) := by
+  simp [run0, step0, move0, zeroLFFamily, hE1, hF0, hA0, hB0, hC1, hD1]
+
+theorem zeroLFSeed (p : PartialMachine)
+    (hA0 : p (0,false) = some (some ⟨true,true,1⟩))
+    (hB0 : p (1,false) = some (some ⟨true,true,2⟩))
+    (hC0 : p (2,false) = some (some ⟨false,true,3⟩))
+    (hD0 : p (3,false) = some (some ⟨true,false,3⟩))
+    (hD1 : p (3,true) = some (some ⟨false,false,4⟩))
+    (hE1 : p (4,true) = some (some ⟨false,false,5⟩))
+    (hF0 : p (5,false) = some (some ⟨false,true,0⟩))
+    (hC1 : p (2,true) = some (some ⟨true,false,3⟩)) :
+    run0 p 12 ⟨0,[],[]⟩ = some (zeroLFFamily 0) := by
+  rw [show 12 = 6 + 6 by omega, run0_add]
+  rw [blankSeed p hA0 hB0 hC0 hD0 hD1]
+  simpa [zeroLFFamily] using zeroLFEntry p hE1 hF0 hA0 hB0 hC1 hD1
+
+/-- E1=0LF, F0=0RA and C1=1LD: four other slots remain free. -/
+abbrev zeroLF : PartialMachine :=
+  refine (refine (rootChild ⟨false,false,5⟩) (5,false) (some ⟨false,true,0⟩))
+    (2,true) (some ⟨true,false,3⟩)
+
+theorem zeroLF_never (m : Machine) (hm : compatible zeroLF m) : NeverHalts m := by
+  apply never_of_growth zeroLF zeroLFFamily 12 (fun _ => 6)
+  · simpa [zeroLFFamily] using
+      zeroLFSeed zeroLF (by decide) (by decide) (by decide) (by decide)
+        (by decide) (by decide) (by decide) (by decide)
+  · intro n
+    omega
+  · intro n
+    simpa [zeroLFFamily] using
+      zeroLFPump zeroLF (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  · exact hm
+
+def zeroLF_cover (B : Nat) : Cover (WeightedBound B) zeroLF :=
+  coverOfNever B zeroLF zeroLF_never
+
 #print axioms leftPump
 #print axioms rightPump
 #print axioms oneLA_never
@@ -268,5 +328,7 @@ def oneRD_cover (B : Nat) : Cover (WeightedBound B) oneRD :=
 #print axioms oneLB_cover
 #print axioms oneLE_cover
 #print axioms oneRA_cover
+#print axioms zeroLF_never
+#print axioms zeroLF_cover
 
 end BB6.Agent28Raw54Gliders
