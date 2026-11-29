@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Archive/reimport additive successor closures after existing source gates.
+
+A delta preserves an already accepted theorem's import environment. It does
+not establish a new Cover, replay declarations, or authenticate a remote run.
+Call the existing source/parent authentication gates first and retain their
+artifact identities. Reimport requires independently obtained manifest pins.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+STAGES = {
+    42: (37, 36, "agent10-raw42-after-raw47", "Raw42AfterCanonical37Conditional",
+         "Raw42KernelBridge", "Raw42Canonical36AfterRaw47", "canonical36-raw42-after-raw47.json"),
+    43: (36, 35, "agent25-raw43", "Raw43AfterCanonical36Conditional",
+         "Raw43KernelBridge", "Raw43Canonical35AfterRaw42", "canonical35-raw43-after-raw42.json"),
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(path):
+    with Path(path).open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def safe(path):
+    p = Path(path)
+    require(not p.is_absolute() and p.parts and ".." not in p.parts, f"unsafe path: {path}")
+    return p
+
+
+def module_path(module):
+    require(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*", module),
+            f"unsupported module name: {module}")
+    return Path(module.replace(".", "/") + ".olean")
+
+
+def copy(src, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+
+
+def link(src, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    require(not dst.exists(), f"refusing to replace {dst}")
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def base_objects(base, manifest_pin):
+    manifest = base / "manifest.json"
+    require(sha(manifest) == manifest_pin, "base manifest pin mismatch")
+    m = read(manifest)
+    receipt = read(base / "closure_receipt.json")
+    require(receipt["manifest_sha256"] == manifest_pin and receipt["remaining_residual_count"] == 37,
+            "base receipt is not Canonical37")
+    out = {}
+    for entry in m["modules"]:
+        rel = safe(entry["olean_path"])
+        require(rel == module_path(entry["module"]), f"object/module path mismatch: {rel}")
+        require(rel.as_posix() not in out, f"duplicate base object: {rel}")
+        obj = base / rel
+        require(sha(obj) == entry["olean_sha256"], f"base object mismatch: {rel}")
+        out[rel.as_posix()] = entry["olean_sha256"]
+    require(len(out) == m["module_count"], "base module count mismatch")
+    return out
+
+
+def inventory(root):
+    return {p.relative_to(root).as_posix(): sha(p) for p in sorted(root.rglob("*"))
+            if p.is_file() and p != root / "delta.json"}
+
+
+def verify_delta(directory, pin, prev_pin, remaining, objects):
+    path = directory / "delta.json"
+    require(sha(path) == pin, f"delta pin mismatch: {directory}")
+    d = read(path)
+    require(d["schema_version"] == 1 and d["predecessor_manifest_sha256"] == prev_pin,
+            "wrong predecessor manifest")
+    require(d["previous_residual_count"] == remaining and d["remaining_residual_count"] == remaining - 1,
+            "wrong roster edge")
+    matches = [(raw, stage) for raw, stage in STAGES.items() if stage[0] == remaining]
+    require(len(matches) == 1, "unsupported successor roster")
+    raw, stage = matches[0]
+    final, receipt_name = stage[5], stage[6]
+    expected_theorem = "BB6." + ("Agent10" if raw == 42 else "Agent25") + final + ".exact_at_champion_score"
+    require(d["root"] == final + ".olean" and d["theorem"] == expected_theorem,
+            "wrong successor root identity")
+    require(inventory(directory) == d["files"], "delta file inventory mismatch")
+    receipt_path = directory / "evidence" / receipt_name
+    receipt = read(receipt_path)
+    require(sha(receipt_path) == d["source_receipt_sha256"] and
+            receipt["source_revision"] == d["source_revision"] and
+            receipt["exact_at_champion_score"] == d["theorem"] and
+            receipt["axioms"] == d["axioms"] and
+            receipt["root_sha256" if raw == 42 else "root_olean_sha256"] == d["root_sha256"],
+            "source receipt mismatch")
+    require(d["predecessor_objects"] == objects, "delta base inventory mismatch")
+    added = {}
+    for e in d["new_modules"]:
+        rel = module_path(e["module"]).as_posix()
+        require(rel not in objects and rel not in added, f"non-additive module: {rel}")
+        require(d["files"].get("objects/" + rel) == e["olean_sha256"], f"missing object: {rel}")
+        require(d["files"].get(e["source_path"]) == e["source_sha256"], f"missing source: {rel}")
+        added[rel] = e["olean_sha256"]
+    require(set(added) == {p[len("objects/"):] for p in d["files"] if p.startswith("objects/")},
+            "delta object set mismatch")
+    require(d["root"] in added and added[d["root"]] == d["root_sha256"], "missing successor root")
+    return d, {**objects, **added}
+
+
+def load_chain(base, base_pin, deltas, pins):
+    require(len(deltas) == len(pins), "one pin per delta required")
+    objects = base_objects(base, base_pin)
+    prev_pin, remaining = base_pin, 37
+    chain = []
+    for directory, pin in zip(deltas, pins):
+        d, objects = verify_delta(directory, pin, prev_pin, remaining, objects)
+        chain.append(d)
+        prev_pin, remaining = pin, d["remaining_residual_count"]
+    return objects, chain
+
+
+def audit_import(linked, root, axioms, log):
+    module = Path(root).with_suffix("").as_posix().replace("/", ".")
+    require(module_path(module).as_posix() == root, "invalid audit root")
+    require(axioms and all(set(a) <= ALLOWED for a in axioms.values()), "unapproved axioms")
+    for name in axioms:
+        module_path(name)  # the same restricted identifier syntax
+    with tempfile.TemporaryDirectory(prefix="successor-audit-") as tmp:
+        source = Path(tmp) / "Audit.lean"
+        source.write_text("import " + module + "\n" + "".join(
+            f"#check {name}\n#print axioms {name}\n" for name in sorted(axioms)))
+        proc = subprocess.run(["lean", "Audit.lean"], cwd=tmp,
+                              env={**os.environ, "LEAN_PATH": str(linked.resolve())},
+                              text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    log.write_text(proc.stdout)
+    require(proc.returncode == 0, f"fresh import failed: {log}")
+    for name, expected in axioms.items():
+        pattern = re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]"
+        matches = re.findall(pattern, proc.stdout)
+        if matches:
+            require(len(matches) == 1, f"duplicate axiom print for {name}")
+            actual = {a.strip() for a in matches[0].split(",") if a.strip()}
+        else:
+            require("'" + name + "' does not depend on any axioms" in proc.stdout,
+                    f"missing axiom print: {name}")
+            actual = set()
+        require(actual == set(expected), f"axiom profile changed: {name}: {actual}")
+
+
+def materialize(base, base_pin, deltas, pins, target):
+    objects, chain = load_chain(base, base_pin, deltas, pins)
+    target.mkdir(parents=True, exist_ok=False)
+    base_map = base_objects(base, base_pin)
+    for rel in base_map:
+        link(base / rel, target / rel)
+    for directory, d in zip(deltas, chain):
+        for e in d["new_modules"]:
+            rel = module_path(e["module"])
+            link(directory / "objects" / rel, target / rel)
+    require({p.relative_to(target).as_posix(): sha(p) for p in target.rglob("*.olean")} == objects,
+            "reconstructed object inventory mismatch")
+    if chain:
+        d = chain[-1]
+        audit_import(target, d["root"], d["axioms"], target / "import-audit.log")
+    return chain
+
+
+def index_objects(tool, linked, paths, work):
+    listing = work / "object-index-input.txt"
+    listing.write_text("".join(str(linked / p) + "\n" for p in sorted(paths)))
+    sysroot = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
+    raw = subprocess.check_output([str(tool), "index", str(listing)], text=True,
+                                  env={**os.environ, "LEAN_PATH": str(linked), "LEAN_SYSROOT": str(sysroot)})
+    index = {}
+    for line in raw.splitlines():
+        item = json.loads(line)
+        rel = Path(item["path"]).relative_to(linked).as_posix()
+        require(rel not in index, f"duplicate indexed object: {rel}")
+        index[rel] = item["imports"]
+    require(set(index) == set(paths), "native object index does not match delta")
+    return index, sysroot
+
+
+def export(args):
+    raw = args.raw
+    before, after, folder, cond, bridge, final, receipt_name = STAGES[raw]
+    repo, linked, work, output = (p.resolve() for p in (args.repo, args.linked, args.work, args.output))
+    prior = [p.resolve() for p in args.delta]
+    objects, chain = load_chain(linked, args.base_pin, prior, args.delta_pin)
+    require((chain[-1]["remaining_residual_count"] if chain else 37) == before, "wrong export predecessor")
+    receipt_path = work / "evidence" / receipt_name
+    receipt = read(receipt_path)
+    require(receipt["previous_residual_count"] == before and receipt["remaining_residual_count"] == after,
+            "receipt roster edge mismatch")
+    root = final + ".olean"
+    root_sha = receipt["root_sha256" if raw == 42 else "root_olean_sha256"]
+    theorem = receipt["exact_at_champion_score"]
+    require(theorem == "BB6." + ("Agent10" if raw == 42 else "Agent25") + final + ".exact_at_champion_score",
+            "unexpected exact theorem")
+    axioms = receipt["axioms"]
+    require(theorem in axioms and all(set(a) <= ALLOWED for a in axioms.values()), "receipt axiom gate failed")
+    require(sha(linked / root) == root_sha, "successor root hash mismatch")
+    if raw == 42:
+        require(receipt["canonical37_predecessor"]["manifest_sha256"] == args.base_pin, "unauthenticated base pin")
+    else:
+        require(receipt["raw42_predecessor_sha256"] == chain[-1]["source_receipt_sha256"], "wrong Raw42 receipt")
+    require(receipt["source_revision"] == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
+            "source revision mismatch")
+    require(os.environ.get("GITHUB_SHA", receipt["source_revision"]) == receipt["source_revision"], "workflow revision mismatch")
+    actual = {p.relative_to(linked).as_posix(): p for p in linked.rglob("*.olean")}
+    require(set(objects) <= set(actual), "predecessor object disappeared")
+    require(all(sha(actual[p]) == digest for p, digest in objects.items()), "predecessor object changed")
+    added = sorted(set(actual) - set(objects))
+    require(root in added, "root absent from additive delta")
+    output.mkdir(parents=True, exist_ok=False)
+    meta = output / "evidence"
+    meta.mkdir()
+    copy(receipt_path, meta / receipt_name)
+    parent = receipt[f"raw{raw}_parent"]
+    manifests = list(args.parent_artifact.resolve().rglob("manifest.json"))
+    require(len(manifests) == 1 and sha(manifests[0]) == parent["manifest_sha256"], "parent manifest pin mismatch")
+    manifest = read(manifests[0])
+    producer = {e["module"]: e for e in manifest["modules"]}
+    require(len(producer) == manifest["module_count"], "producer manifest duplicates")
+    copy(manifests[0], meta / "parent-manifest.json")
+    # Retain the full exact producer source closure; unlike compiled objects,
+    # these compress well and allow reconstruction after artifact expiration.
+    for module, e in sorted(producer.items()):
+        rel = module_path(module).with_suffix(".lean")
+        src = manifests[0].parent / rel
+        require(sha(src) == e["source_sha256"], f"producer source mismatch {module}")
+        copy(src, output / "producer-sources" / rel)
+    replay = work / f"raw{raw}-kernel-replay"
+    report = read(replay / "report.json")
+    require(report["complete"], "incomplete native replay")
+    require(report["staged_root"] == receipt["transport"]["staged_root"], "replay root mismatch")
+    stages = {c["stage"]: c for c in report.get("chunks", [])}
+    for p in sorted(replay.glob("*")):
+        if p.is_file() and (p.name in {"report.json", "relocation.txt", "module-index.jsonl", "producer-objects.txt", "affected-objects.txt"} or p.name.endswith((".imports.txt", ".objects.txt"))):
+            copy(p, meta / "replay" / p.name)
+    tool = work / "kernel-tool" / "kernelstage"
+    for name in ("KernelStage.lean", "KernelStage.c"):
+        copy(tool.parent / name, meta / "kernel-tool" / name)
+    index, sysroot = index_objects(tool, linked, added, meta)
+    exact_sources = {cond: repo / "im-results" / folder / (cond + ".lean"),
+                     bridge: work / (bridge + ".lean"),
+                     final: (work / (final + ".lean") if raw == 42 else repo / "im-results" / folder / (final + ".lean"))}
+    entries = []
+    for rel in added:
+        module = Path(rel).with_suffix("").as_posix().replace("/", ".")
+        require(module_path(module).as_posix() == rel, f"invalid module path {rel}")
+        imports = index[rel]
+        for dep in imports:
+            p = module_path(dep)
+            require(p.as_posix() in actual or (sysroot / "lib" / "lean" / p).is_file(), f"missing import {module}: {dep}")
+        digest = sha(actual[rel])
+        source_rel = Path("sources") / module_path(module).with_suffix(".lean")
+        source_out = output / source_rel
+        source_out.parent.mkdir(parents=True, exist_ok=True)
+        if module in exact_sources:
+            copy(exact_sources[module], source_out)
+            kind = "checked-source"
+        elif module in stages:
+            stage = stages[module]
+            require(stage["olean_sha256"] == digest, f"replay object mismatch {module}")
+            require((replay / (module + ".imports.txt")).read_text().splitlines() == imports,
+                    f"replay imports mismatch {module}")
+            source_out.write_text("-- Native kernel replay descriptor; not a compilable reproduction of declarations.\n" +
+                                  "-- " + json.dumps(stage, sort_keys=True) + "\n" +
+                                  "".join("import " + dep + "\n" for dep in imports))
+            kind = "kernel-replay-descriptor"
+        else:
+            e = producer[module]
+            require(e["olean_sha256"] == digest, f"non-replay producer object mismatch {module}")
+            source_rel = Path("producer-sources") / module_path(module).with_suffix(".lean")
+            source_out = output / source_rel
+            kind = "producer-source"
+        copy(actual[rel], output / "objects" / rel)
+        entries.append({"module": module, "olean_sha256": digest, "imports": imports,
+                        "source_kind": kind, "source_path": source_rel.as_posix(), "source_sha256": sha(source_out)})
+    require(all(m in producer for stage in stages.values() for m in stage["source_modules"]),
+            "native replay references unknown producer source")
+    d = {"schema_version": 1, "source_revision": receipt["source_revision"],
+         "workflow_run_id": os.environ.get("GITHUB_RUN_ID"), "artifact_name": f"canonical{after}-kernel-delta",
+         "previous_residual_count": before, "remaining_residual_count": after,
+         "predecessor_manifest_sha256": args.delta_pin[-1] if prior else args.base_pin,
+         "predecessor_objects": objects, "source_receipt_sha256": sha(receipt_path),
+         "root": root, "root_sha256": root_sha, "theorem": theorem, "axioms": axioms,
+         "parent": parent, "kernel_stage_binary_sha256": sha(tool), "new_modules": entries,
+         "files": inventory(output)}
+    write(output / "delta.json", d)
+    pin = sha(output / "delta.json")
+    with tempfile.TemporaryDirectory(prefix="successor-reimport-") as temp:
+        fresh = Path(temp) / "linked"
+        materialize(linked, args.base_pin, prior + [output], args.delta_pin + [pin], fresh)
+        copy(fresh / "import-audit.log", meta / "import-audit.log")
+        print((fresh / "import-audit.log").read_text())
+    # The import audit used the same archived object bytes; include its exact
+    # transcript in the final manifest, then validate the final inventory.
+    d["files"] = inventory(output)
+    write(output / "delta.json", d)
+    pin = sha(output / "delta.json")
+    verify_delta(output, pin, d["predecessor_manifest_sha256"], before, objects)
+    print(f"PASS: Canonical{after} additive delta ({len(entries)} modules); delta.json sha256={pin}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for cmd in ("export", "reimport"):
+        p = sub.add_parser(cmd)
+        p.add_argument("--base-pin", required=True)
+        p.add_argument("--delta", type=Path, action="append", default=[])
+        p.add_argument("--delta-pin", action="append", default=[])
+        p.add_argument("--linked", type=Path, required=True)
+        p.add_argument("--output", type=Path, required=True)
+        if cmd == "export":
+            p.add_argument("--raw", type=int, choices=STAGES, required=True)
+            p.add_argument("--repo", type=Path, default=Path.cwd())
+            p.add_argument("--work", type=Path, required=True)
+            p.add_argument("--parent-artifact", type=Path, required=True)
+    a = parser.parse_args()
+    if a.command == "export":
+        export(a)
+    else:
+        materialize(a.linked.resolve(), a.base_pin, [p.resolve() for p in a.delta], a.delta_pin, a.output.resolve())
+
+
+if __name__ == "__main__":
+    main()
