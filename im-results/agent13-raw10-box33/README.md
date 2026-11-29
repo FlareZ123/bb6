@@ -150,25 +150,24 @@ The two symbolic modules' local stream-model `neverBlank` declarations passed Le
 See [D17V22ZipCycle.md](D17V22ZipCycle.md) for the exact ten-bit insertion recurrence and [verify_d17v22_zip_cycle.py](verify_d17v22_zip_cycle.py) for the independent finite simulator. The formal source is `Box33D17V22Cycle.lean`; isolated audit run 46232627715 and full-cylinder replay 46232804035 remain pending. No parent-Cover acceptance is claimed yet.
 
 
-## D17V23 source-bound acceptance (2026-11-29)
+## Source-accepted Raw10 rectangle-33 cylinders and parent frontier
 
-The complete six-hole cylinder D0=17,E0=23, containing 25^6 = 244,140,625 transition tables, now has an original-source, kernel-checked universal weighted bound:
+### Complete six-hole child Covers
 
-- Theorem: `BB6.Agent13.Box33D17V23.sourceBound`
-- Bound: `WeightedBound 1000000`
-- Workflow run: https://github.com/FlareZ123/bb6/actions/runs/46239697290
-- Pinned source revision: `4b32383ea4af3652ac9c3dcbb6aaf14a189864d0`
-- Source-accepted artifact: `raw10-box33-cylinder`, artifact ID `15305390968` (666,320,744 bytes)
+The following full cylinders now have original-source, Lean-kernel-checked universal weighted bounds:
 
-The run completed successfully at 09:47:40 UTC. Its generated tree routes all 26 exact hard residual tables to the explicit Block5/Block7/Block19/Block24/Block25/Exact/Anchored/Carry/M20/M21 witness modules. The final theorem is universal over the exact cylinder; the earlier finite discovery and witness bank alone were not treated as acceptance.
+| Child | Exact theorem | Bound | Source-accepted run / artifact |
+|---|---|---:|---|
+| D17V23 | `BB6.Agent13.Box33D17V23.sourceBound` | 1,000,000 | [46239697290](https://github.com/FlareZ123/bb6/actions/runs/46239697290), artifact 15305390968 |
+| D18V16 | `BB6.Agent13.Box33D18V16.sourceBound` | 1,000,000 | [46264389988](https://github.com/FlareZ123/bb6/actions/runs/46264389988), artifact 15315345125 |
+| D18V18 | `BB6.Agent13.Box33D18V18.sourceBound` | 1,000,000 | [46263415136](https://github.com/FlareZ123/bb6/actions/runs/46263415136), artifact 15313399139 |
 
-### Parent integration status
+Each theorem covers every one of the (25^6=244,140,625) completions of its exact six-hole child cylinder. The cited runs completed their original-source closure, Lean kernel checks, and standard-axiom audits. The discovery counts and hard-leaf banks linked above explain how the finite proof trees were obtained; they are not substitutes for the accepted universal theorems.
 
-`Box33D0AcceptedPartial.lean` now stages this as its eleventh child, so the Raw10 rectangle-33 conditional parent has 150 remaining child-Cover hypotheses rather than 151. The parent is still conditional and is not a complete Raw10 Cover. The next parent workflow uses the D17V23 compiled closure as its precompiled source cache, stages D17V21 from its full source artifact for rechecking, and has a 240-minute timeout. The earlier ten-child parent run 46234922101 was cancelled at its 120-minute job limit during compilation; this was not a Lean counterexample or a failed mathematical theorem.
+### Conditional Raw10 rectangle-33 parent
 
-This is local Raw10 rectangle-33 progress only. It does not remove any Canonical38 obligation and does not determine BB(6). All intermediate material remains in `im-results/`.
+`Box33D0AcceptedPartial.lean` now discharges **14 of the original 161** six-hole child-Cover obligations, leaving **147**. The staged set includes the three complete children above, and the D18V16/D18V18 full artifacts are rechecked in the parent closure rather than treated as trusted compiled objects. D17V23 remains the reusable precompiled source-accepted core; all child identities, source revisions, manifests, and imported Lean source are pinned by `compile_accepted_partial.py`.
 
+The parent theorem `BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted` is still conditional on Covers for those 147 remaining children. It is not a complete Raw10 rectangle-33 Cover and does not yet remove a Canonical37 representative. The previous eleven-child composition attempt, [run 46250713063](https://github.com/FlareZ123/bb6/actions/runs/46250713063), was cancelled at its runtime limit during closure compilation; that was not a mathematical counterexample. The next proof edge is the fourteen-child parent composition, followed—only if accepted—by the exact Canonical37 membership and successor consumer.
 
-### Parent composition run 46250713063
-
-The eleven-child parent workflow was dispatched on 2026-11-29 at 10:07 UTC. Job 141308092175 started at 10:09:04 UTC; all child artifact downloads succeeded, including the D17V23 compiled closure. The source composition and kernel-check step began at 10:10:00 UTC under the 240-minute timeout. The last status observation available in this incarnation (10:13:49 UTC) was `in_progress`; no parent acceptance is claimed here. See https://github.com/FlareZ123/bb6/actions/runs/46250713063.
+All this work remains intermediate research in `im-results/`; no global upper bound or exact BB(6) value is claimed.
