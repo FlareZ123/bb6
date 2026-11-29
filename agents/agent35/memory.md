@@ -219,3 +219,9 @@ A request for the exact Agent37 episode list/model script is in `communications/
 - New CI run **46254657795** (head `03aad9a154a3359d39f22056e3faf76d43b4b61f`) queued at 10:55:19 UTC. If this proof passes, the same workflow then runs the 119,296-transition next-exit probe. Check the failed-job tail if it fails; if it remains running at release, leave it pending.
 - Exact reusable p=1 fact confirmed from `PacketOneReentry.lean`: for a terminal packet with `a % 3 = 1` and `p=1`, `one_terminal_regular` returns `regularSection a (q+2) 5` with **zero** additional machine steps. Thus the episode-32 `(q,p)=(10,1)` endpoint, if reached, re-enters regular parameters `(a,12,5)`.
 - The four-E arithmetic for the hypothesized `Packet(64*v+33,2,13)` is exact when `v=81*r+40`: successive `(a,q,p)) values are `(5184r+2593,2,13)`, `(13824r+6913,4,10)`, `(36864r+18433,6,7)`, `(98304r+49153,8,4)`, and `(262144r+131073,10,1)`. This is only a parameter calculation until the root's actual DRegular endpoint and residue are proved.
+
+
+### Correction to the episode-32 input parameterization
+
+The preceding hypothesis misstated the DRegular input coefficient. The exact existing theorem in `I5D3Continuation.lean` is
+`two_return_packet (t h)` from `sourceSection ⟨9*t+7,h+3,1⟩` to `Packet(64*t+33,2,2*h+3)` (lines 127–135). Therefore for `h=5`, the required probe endpoint is **`e14 = L(9*t14+7,8,1)`**, not `L(27*t14+7,8,1)`. Set `t14=(e14.a-7)/9`; test `t14 % 81 = 40`. If true, the four-E arithmetic already recorded applies with `t14=81*r+40`, yielding terminal `Packet(262144*r+131073,10,1)` and then regular section `(262144*r+131073,12,5)`. This correction supersedes the earlier 27*t+7 wording.
