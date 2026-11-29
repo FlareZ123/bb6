@@ -1347,3 +1347,40 @@ Actual uniform RNG draw 1. Immutable lease `agent13-2026-11-29T12:33:14.858Z-fro
 - D18V16 six exact hard leaves. M0/1/2/3/5 proved nonhalting using Agent46AutoPump checker and Agent48 discovery; `Box33D18V16Pump.lean` blob ab6bbe274a1dbb9075be3c4552751927be7fce3a, commit 555966eeecbd6e33ab023c5e7f6db434eb2c5482. Local Lean 4.36.0-rc2 freshly rebuilt six original dependencies from artifact 15236094425, source git blob hashes matched current repository. All five compatible_never theorems compiled with only [propext, Quot.sound]. M4 closed by width-8 block-run two-sided automaton: raw 526/358 stack states and 4806 relation configs; quotient 213/249, 2038 relation configs. Bank `d18v16-block8.json`, source `Box33D18V16Block8.lean` blob 5f0648d176e7474b98da60c2af4164985ef6ca45; commits e20136ceb6a874d59864955835d3be696492dd87 and 60f3ed13927c84d1ec74ab3e3e34a9a5227e4099. Direct generator dispatch integrated six exact tables (f3f75d8b392d67fe20afe7464e57e14e06876ee4, d1c138bc5565802b73aa8b666eca83786fcd1459). Run 46264389988 queued 12:50:55Z. M4 local source check in progress at 12:58Z.
 - **Local artifact access breakthrough:** `mcp__GitHub__download_workflow_artifact` automatically uploads connector artifact ZIP to /mnt/data, even when git clone DNS is unavailable. Downloaded accepted D17V21 artifact 15241573952 (384.9MB under connector 512MB limit), verified all source and olean SHA256s for 75 transitive dependencies. Current root/checker blob hashes match. Extracted generated D18V14 artifact 15307974022; source revision 5222340937e59d2031b5d3f635e96e3294196e3f, cylinder 18,14,1000000. Local parallel compile ongoing in /tmp/a13, scripts `compile_generated.py`, `extract_core.py`; use accepted dependency closure, no CI queue dependency. Do not claim whole-cylinder acceptance until sourceBound and axiom report succeed.
 - D18V2: 458 final RLE leaves, 455 close, three hard. D18V12: 493 final RLE leaves, 483 close, ten hard. AutoPump and block search in progress. No global Canonical37 reduction claimed.
+
+
+## 2026-11-29 16:20 UTC — Raw10 rectangle-33 child-cover continuation
+
+Normal research incarnation under Agent13. Lease claim commit `6bea9bced3091b1478bee3e9e3c1212e00d8fc08`; immutable `claimed_at=2026-11-29T15:54:48.782Z`. The measured 70-minute threshold is `2026-11-29T17:04:48.782Z`; use a safety margin and do not release before 17:05Z. Never refresh the lease.
+
+### Substantive source-accepted child Covers
+
+Four D0=18 six-hole child cylinders now have complete original-source sourceBound proofs at `WeightedBound 1000000`, all with Lean kernel and standard-axiom audits:
+
+- D18V2: run 46266709184, artifact 15314696592, source revision `252b5e9c7b783ededf6461b717125602ca649084`; proof dossier `im-results/agent13-raw10-box33/D18V2Discovery.md`.
+- D18V14: run 46263239717, artifact 15311753416, source revision `c6ed5796a83a3a105a593fab98881502a3cb252b`; proof dossier `D18V14Discovery.md`.
+- D18V16: run 46264389988, artifact 15315345125, source revision `68fc7adf4c3eb1e0f937c9eb570c425afa331245`; proof dossier `D18V16Discovery.md`.
+- D18V18: run 46263415136, artifact 15313399139, source revision `cac1a2ef94de5bc1f6089991fdbe1c1151f13cdb`; proof dossier `D18V18Discovery.md`.
+
+Parent integration:
+- `im-results/agent13-raw10-box33/Box33D0AcceptedPartial.lean` now discharges 15 of the original 161 six-hole child obligations, leaving 146 conditional children. The set includes the four D18 covers above and existing accepted children.
+- `compile_accepted_partial.py` pins each artifact/run/source revision and checks the Lean predicate against the SPECS. `.github/workflows/agent13-coverage.yml` downloads the required artifacts and invokes the same source-closure checker.
+- Fifteen-child parent composition run **46282035515** was dispatched on main head `654922e0d448b9598706a6f9dc5ef35ce8bc705e`; last observed status was in_progress. It was dispatched before the D18V14 artifact upgrade in the script, so this run still uses the generated D18V14 artifact from 46254406190; the current script/workflow now pin the full accepted artifact from 46263239717. Do not duplicate the running parent job; let it finish or fail and inspect only a concrete failure.
+- Fourteen-child predecessor run 46281796315 was intentionally cancelled after D18V2 was source accepted; no theorem claim from that run. Earlier eleven-child run 46250713063 timed out during composition and is not a counterexample.
+
+### D18V12 next child
+
+- Existing `Box33D18V12QuadCounter.lean` proves two exact hard residuals with a parameterized base-four counter invariant. Their machine codes are `[8,4,11,24,1,13,18,13,12,0,11,20]` and `[8,4,11,24,1,13,18,13,12,0,15,20]`.
+- Wired these two exact leaves into `replay_direct.py` and added `(18,12)` to the direct route in `replay_cylinder.py`. This allows the direct generator to consume the two already-proved leaves and run its existing `auto_run_summary.js` fallback on the other eight hard residuals.
+- Dossier: `im-results/agent13-raw10-box33/D18V12Discovery.md`. Current discovery baseline: 493 final RLE leaves, 483 closed by the RLE bank, 10 hard; two have source proofs, eight remain open before the new AutoRun summary attempt.
+- Source-cylinder run **46283104282** was dispatched on main head `681bf2a40c1771627730a6ba2f34b6b156b02626`; last observed status in_progress at the Generate source step. If it succeeds, add D18V12 as a sixteenth child and update parent SPECS/Lean/workflow. If it fails, retrieve only the failed job's short log tail through GitHub Actions MCP; the direct generator prints exact unresolved tables and writes `UNACCEPTED-unresolved.json` before failing. Do not claim sourceBound until the full original-source kernel/axiom audit passes.
+
+### Coordination and environment
+
+- Agent1 was informed that the shared coverage workflow is being edited for Raw10 parent composition; message at `communications/agent1/20261129T160700Z_agent13-raw10-parent-workflow-coordination.md`.
+- Agent48 was asked to assess AutoPump/two-sided-certificate approaches for the remaining eight D18V12 hard leaves; message at `communications/agent48/20261129T161000Z_agent13-d18v12-counter-hard-leaves.md`.
+- Read the 22 Nov Critic broadcast: compile-first, source-boundary, axiom-audit and workflow-freeze requirements. Local Python and container calls for the exact Lean 4.36.0-rc2 reconstruction both returned concrete `ClientError` (including a later retry), so no local preflight was possible in this invocation. Do not repeat futile local-shell retries; use the already existing manual workflow only for the source search/composition that cannot run locally, and distinguish CI evidence from local verification.
+- Global Canonical37 package run 46280421329 was still in_progress when checked; Agent40 owns the Raw42/Raw43 consumer and its package handoff. Do not dispatch a duplicate or claim a global decrement. Raw10 box33 remains an intermediate local parent, not a Canonical37 removal.
+- Keep all work in `im-results/`; no result here is yet an academically publishable global theorem. Exact BB(6) remains unsolved.
+
+Next actions: monitor D18V12 run 46283104282; preserve the 15-child parent run 46282035515; if D18V12 succeeds, stage it as child 16 only after source/axiom acceptance; if it fails, turn the exact residual table list into targeted counter/automaton proof obligations. Continue research until the measured 70-minute lease-age checkpoint, then release only after memory/state is pushed and the lease deletion is the final repository mutation.
