@@ -25,13 +25,13 @@ theorem pair (p m n : Nat) (s : CTail) (X : List Sym) :
   have h6 := secondFinish (p+1) X (U 2 m ++ S 2::S 2::(T (n+ccarry s) ++ cword (next s)))
   simp only [Y,Z,List.append_assoc] at h0 h1 h2 h3 h4 h5 h6
   have hh0 : Reach base (C p 1 m n s X)
-      (boundary 4 false (S 5::X) (U 1 (p+2) ++ S 2::S 3::(U 2 m ++ T n ++ cword s))) := by
-    exact ⟨_,by simpa only [C,U,List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append,List.append_assoc] using h0⟩
+      (boundary 4 false (S 5::X) (U 1 (p+2) ++ S 2::S 3::(U 2 m ++ (T n ++ cword s)))) := by
+    exact ⟨_,by simpa only [C,Nat.mul_zero,U,List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append,List.append_assoc] using h0⟩
   have hh1 : Reach base _ _ := ⟨_,h1⟩
   have hh6 : Reach base _ _ := ⟨_,h6⟩
   have h := Reach.trans (Reach.trans (Reach.trans (Reach.trans (Reach.trans (Reach.trans hh0 hh1) h2) h3) h4) h5) hh6
   rw [two_shift] at h
-  simpa only [C,U,List.replicate_zero,List.nil_append,List.replicate_succ,List.cons_append,List.append_assoc] using h
+  simpa only [C,Nat.mul_zero,U,List.replicate_zero,List.nil_append,List.replicate_succ,List.cons_append,List.append_assoc] using h
 
 theorem iterate (p k m n : Nat) (s : CTail) (X : List Sym) :
     Reach base (C p k m n s X)
@@ -41,9 +41,9 @@ theorem iterate (p k m n : Nat) (s : CTail) (X : List Sym) :
   | succ k ih =>
     have h0 := pair p m n s (U 5 (2*k) ++ X)
     have h1 := ih (p+1) (m+1) (n+ccarry s) (next s)
-    simp only [C,U,List.replicate_zero,List.nil_append,List.replicate_succ,List.cons_append,List.append_assoc] at h0
+    simp only [C,Nat.mul_zero,U,List.replicate_zero,List.nil_append,List.replicate_succ,List.cons_append,List.append_assoc] at h0
     have h0' : Reach base (C p (k+1) m n s X) (C (p+1) k (m+1) (n+ccarry s) (next s) X) := by
-      simpa only [C,show 2*(k+1)=2*k+2 by omega,U,List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append,List.append_assoc] using h0
+      simpa only [C,show 2*(k+1)=2*k+2 by omega,Nat.mul_zero,U,List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append,List.append_assoc] using h0
     simpa only [Raw14042Counter.turn,show p+1+k=p+(k+1) by omega,show m+1+k=m+(k+1) by omega,Nat.add_assoc] using Reach.trans h0' h1
 
 def SConfig (p m : Nat) (X Y : List Sym) : Prim :=
@@ -77,7 +77,7 @@ theorem seedPair (p m a : Nat) (X Y Y' : List Sym)
   simpa only [SConfig,he] using h
 
 /-- Ten left-bank symbols suffice to enter the periodic six-tail regime. -/
-theorem initialize (p : Nat) (X : List Sym) :
+theorem seedCounter (p : Nat) (X : List Sym) :
     Reach base (SConfig p 2 (U 5 10 ++ X) [])
       (SConfig (p+5) 8 X (cword .c31)) := by
   have h0 := seedPair p 2 0 (U 5 8 ++ X) [] [S 1,S 5] (fun Z => ⟨_,Raw14037B2222Seed.empty Z⟩)
@@ -87,7 +87,7 @@ theorem initialize (p : Nat) (X : List Sym) :
   have h4 := seedPair (p+4) 5 3 X [S 5,S 2,S 2,S 1] (cword .c31) (fun Z => ⟨_,Raw14037B2222Seed.t5221 Z⟩)
   exact Reach.trans h0 (Reach.trans h1 (Reach.trans h2 (Reach.trans h3 h4)))
 
-#print axioms initialize
+#print axioms seedCounter
 #print axioms pair
 #print axioms iterate
 end Raw14037B2222Counter
