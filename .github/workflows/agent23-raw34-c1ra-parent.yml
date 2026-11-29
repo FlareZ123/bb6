@@ -22,6 +22,16 @@ on:
         required: false
         type: string
         default: '46285630989'
+      live6_run:
+        description: Accepted Live6 artifact run; consume C1=0RE
+        required: false
+        type: string
+        default: ''
+      accepted_zero_re_run:
+        description: Accepted C1=0RE artifact run
+        required: false
+        type: string
+        default: '46286955651'
       accepted_one_rb_run:
         description: Accepted C1=1RB artifact run
         required: false
@@ -37,7 +47,7 @@ permissions:
   actions: read
 jobs:
   compose:
-    if: inputs.live9_run == '' && inputs.live8_run == '' && inputs.live7_run == ''
+    if: inputs.live9_run == '' && inputs.live8_run == '' && inputs.live7_run == '' && inputs.live6_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -111,7 +121,7 @@ jobs:
           compression-level: 1
           retention-days: 30
   join_live8:
-    if: inputs.live9_run != '' && inputs.live8_run == '' && inputs.live7_run == ''
+    if: inputs.live9_run != '' && inputs.live8_run == '' && inputs.live7_run == '' && inputs.live6_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -162,7 +172,7 @@ jobs:
           retention-days: 30
 
   join_live7:
-    if: inputs.live8_run != '' && inputs.live7_run == ''
+    if: inputs.live8_run != '' && inputs.live7_run == '' && inputs.live6_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -213,7 +223,7 @@ jobs:
           retention-days: 30
 
   join_live6:
-    if: inputs.live7_run != ''
+    if: inputs.live7_run != '' && inputs.live6_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -260,5 +270,56 @@ jobs:
             /tmp/a23-d1rd-live6/build/
             /tmp/a23-d1rd-live6/manifest.json
             /tmp/a23-d1rd-live6/closure.log
+          compression-level: 1
+          retention-days: 30
+
+  join_live5:
+    if: inputs.live6_run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: a23-d1rd-live6
+          run-id: ${{ inputs.live6_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/live6
+      - uses: actions/download-artifact@v4
+        with:
+          name: a23-c1rb-complete
+          run-id: ${{ inputs.accepted_zero_re_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/c1zerore
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Join exact accepted child Covers
+        run: |
+          set -euo pipefail
+          D=im-results/agent23-raw34-frontier
+          W=/tmp/a23-d1rd-live5
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent50-raw47-depth3/merge_accepted_artifacts.py "$W" /tmp/live6 /tmp/c1zerore
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --precompiled-manifest "$W/reusable.json" --precompiled-dir "$W/reusable" \
+            --manifest "$W/manifest.json" --artifact-name a23-d1rd-live5 \
+            --provenance-input "$D/Raw34D1RDLive5.lean" \
+            "$D/Raw34D1RDLive5.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDLive5.cover_from_live5'" "$W/closure.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a23-d1rd-live5
+          path: |
+            /tmp/a23-d1rd-live5/imports/
+            /tmp/a23-d1rd-live5/build/
+            /tmp/a23-d1rd-live5/manifest.json
+            /tmp/a23-d1rd-live5/closure.log
           compression-level: 1
           retention-days: 30
