@@ -1,0 +1,17 @@
+{
+  "residualCylinders": 24,
+  "possibleCompletions": 600,
+  "cylindersClosed": 0,
+  "cylindersSplit": 24,
+  "completionCount": 600,
+  "cylinderCounts": {},
+  "completionCounts": {
+    "open": 600
+  },
+  "maxHalt": 0,
+  "weightedBoundIfAllHalting": 6,
+  "openAt10k": 600,
+  "openAt100k": 600,
+  "traceEngine": "exact nested-BigInt-key sparse-RMQ ray replay with original-predicate sampling",
+  "validationSamples": 144
+}
