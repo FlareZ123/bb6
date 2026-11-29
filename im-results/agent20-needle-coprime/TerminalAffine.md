@@ -43,3 +43,7 @@ Small regression (all reverse trees K=2..16) compared each node against material
 These are finite exact arithmetic exclusions via the established original-source inverse correspondence, not formal finite Lean certificates and not an all-K nonhalting proof. The all-depth theorem addresses the regular sector as well as the cancellation sector; its per-node ordinary count is O(H+sqrt(n)), plus at most one exceptional m>=4. This is a genuine generalization of the terminal-only quadratic feeder lists and the earlier cancellation-specific affine audit. No total worst-case DFS complexity improvement is claimed.
 
 Next: exploit the coefficient-size dependence and normalized correction to control the all-depth root-reaching word uniformly. Avoid scanning more arbitrary exponents merely to produce larger finite numbers.
+
+## Scanner completeness note
+
+The current `terminal-sparse-scan.cpp` computes its ordinary cutoff using only the kernel-checked condition $m < H+2\lfloor n/m\rfloor+2$ from `two_term_cancellation`. The $8/5$ estimate remains only inside the per-candidate two-term rotation rejection, where it is a sufficient size bound and cannot shrink the enumerated range. An earlier scanner revision intersected the $8/5$ estimate into the global cutoff without a matching source theorem; its terminal scan was cancelled and must not be cited. The corrected fixed-terminal scan uses the conservative cutoff and separately checks the unique large cancellation exception.
