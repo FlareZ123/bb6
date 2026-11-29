@@ -1,0 +1,75 @@
+# G16: exact hierarchical carry streams and modulus-five period rigidity
+
+**Status:** exact arithmetic reformulation and reproducible new finite orbit evidence for the common G16 stack map. No all-time halt/nonhalt verdict. The upstream Rocq theorem transports the hit predicate to 16 literal six-state machines; local source transport remains open. Local Lean source proofs are separately tracked below.
+
+Pinned external specification: [Spec.v](https://github.com/Yeyito777/bbchallenge-discoveries/blob/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16/rocq/theories/Spec.v), [upstream reduction](https://github.com/Yeyito777/bbchallenge-discoveries/tree/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16). The common orbit starts at [9,10], rightmost run first; the reported upstream direct run reached 2e10 map steps. A top event with parameter P is a hit exactly when Q=P+2 is a power of two. H131, H421, H422 collectively contain the 16 tables. No native table proof is claimed here.
+
+## 1. Exact sparse event semantics
+
+For ordinary level state x, incoming signals are quiet, addition A(a), or carry C(c), where c is the previous r/2 (the implementation uses signed offset k=c-2). Quiet leaves x unchanged; A(a) adds a and emits quiet. For C(c), set r=max(0,x+c-2) as in the upstream Nat specification. If r is even, replace x by r/2+2 and emit C(r/2). If odd, replace x by (r+9)/2 and emit A((r+3)/2). At the rightmost level the incoming stream is always C(4), since r=x+2. At the top, quiet/add act normally and the first incoming C(c) gives P=x+c and Q=P+2.
+
+For a nonhit, write Q=2^v w with w odd >=3. The top's new entries in rightmost-first order are Q/2, ..., Q/2^v, (w+5)/2, (w-1)/2. The first v+1 entries are now ordinary and the final one is the new top. This follows exactly by substituting Q=P+2 into the source top recursion, which halves Q at each even stage and splits at the odd stage. Lower ordinary levels are causally independent of upper states, so their output stream can be reused after the top grows.
+
+A finite input word needs only its duration, carry times, the sum of addition amounts between successive carries, carry values, and trailing addition sum. An ordinary level transduces this word exactly: between carries the state accumulates the sum and emits quiet, while each carry uses the displayed rule. Concatenation adds the trailing sum of the left word to the first carry's preceding sum in the right word (or accumulates the trailing sum if no right carry exists). A suffix may be taken immediately after any carry, the only cut used by the top-event algorithm. Thus there is no ambiguity from discarding individual addition timestamps.
+
+If an input stream is prefix U followed by a repeated nonempty-duration word W, process U once. If W contains no carries, the output forever after U is quiet (even if the ordinary level grows indefinitely). Otherwise the boundary state after W has a bound x' <= floor(x/2)+K, for K the sum of addition amounts and c+9 over carries in W. Each carry contracts by at least this bound and noncarrying steps are additions. Therefore a boundary state x <= B remains <= B for B=max(initial boundary x,2K), so some boundary state repeats. Determinism proves the corresponding output words repeat forever. This establishes eventual periodicity of each ordinary output stream without assuming it from the measured periods.
+
+The first carry in a prefix, or failing that in its repeated period, gives the next top event exactly. If both lack carries then the upper stack never again has a top event; combined with a checked nohit prefix this would prove nonhalting. A resource cutoff is NOT such a trap.
+
+## 2. Modulus-five structure (unbounded arithmetic theorem)
+
+For ordinary x>=2 the Nat subtraction does not clip, even if c=0. All newly created ordinary entries are >=3 and every ordinary update preserves x>=2. Consequently a carry satisfies the exact identity
+
+    2x' = x+c+2 + 5*((x+c) mod 2).
+    x' mod 5 = 3*(x+c+2) mod 5.
+
+Quiet/add give the identity/translation modulo 5. On a fixed input word W with N carries the state map F therefore induces the affine permutation r -> (3^N r+b) mod 5.
+
+**Residue-class monotonicity.** If y>=x>=2 and x=y mod5, then a carry preserves both the residue equality and the order: if unequal, y-x>=5 and the two parity correction terms differ by at most 5. Addition and quiet also preserve both. So F is order-preserving between each residue class and its image class.
+
+**Exact period multiplier.** Suppose an eventual boundary cycle of F has least period d. Its residue cycle has least period e dividing d. The map F^e is order-preserving on the starting residue class. A periodic orbit of a monotone self-map of a totally ordered set is a fixed point: any strict first move would propagate a strict inequality back to the original point. Thus F^e(x)=x and d=e. Over F5 a nonzero affine multiplier different from 1 has a unique fixed point and is conjugate to multiplication by that multiplier (order dividing 4); multiplier 1 gives a translation of order 1 or 5. Hence each ordinary-level eventual period is the input period multiplied by **1, 2, 4 or 5**. This is a theorem about the boundary state and a valid output period, not a claim the latter is necessarily the minimal time period.
+
+In particular an eventual output cycle cannot require an arbitrary empirically guessed multiplier. The proof assumes the incoming stream is already periodic and includes the ordinary-state lower bound; it does not imply the entire dynamic stack is eventually periodic.
+
+## 3. Exact quotient and trap characterization
+
+Write x=5q+r, 0<=r<5. For C(c), let r' = 3(r+c+2) mod5 and K=(r+c+2-2r')/5 (an integer, possibly negative). The identity above gives
+
+    2q' = q+K+e, e=(q+K) mod2,
+    q' = ceil((q+K)/2).
+
+An addition A(a) sends r'=(r+a) mod5 and q'=q+floor((r+a)/5). The sequence of residues is independent of q. Integer shifts and the identity ceil((ceil(X/D)+k)/2)=ceil((X+kD)/(2D)) for integer X,k and positive D show that a word of N carries, for any fixed starting residue, acts by a single ceiling contraction
+
+    q' = ceil((q+B)/2^N),
+
+for a signed integer B determined by the word and starting residue. One can compute B sequentially: start D=1,B=0; addition quotient shift k adds Dk to B; a carry with K adds DK to B and doubles D. At residue-return boundaries with D=2^N>1, a fixed quotient is characterized by
+
+    B <= (D-1)q <= B+D-1.
+
+Therefore there is one fixed integer quotient unless B is divisible by D-1, in which case there are two adjacent candidates. Restrict to valid ordinary x>=2. Since the initial residue returns and the full word is repeated, these are all possible fixed states in that residue class.
+
+Moreover the carry parity bits e_i in processing order, weighted by 2^(i-1), satisfy
+
+    D q' = q + B + E,   E = sum_i 2^(i-1)e_i, 0<=E<D.
+
+At a fixed point E=(D-1)q-B. The output is entirely carrying iff E=0 and entirely noncarrying (all odd) iff E=D-1. Thus an all-odd periodic trap is possible only on the upper of the two adjacent fixed quotient candidates when B is divisible by D-1. The lower candidate is the all-even output cycle. For a single fixed residue-return word a mixed-parity cycle corresponds to the unique intermediate residue E. This is an exact criterion, not a probabilistic estimate. It does not assert that the authentic trajectory reaches the upper fixed candidate, or that one exists at any authentic level.
+
+A related useful normal form uses shifted ordinary coordinates z=x-3. When carry propagates from updated lower level z_prev, the next ordinary z satisfies 2z'=z+z_prev+5e; e=parity(z+z_prev). If e=1, the next higher level receives addition z'; if e=0 it receives a carry. At the rightmost level the boundary z_prev=3. At a top event Q=x_top+x_penult' (equivalently z_top+z_penult'+6). This may help formulate further invariants.
+
+## 4. Computed prefix and reproducibility
+
+- `accelerate.js`: initial exact compressed-word implementation; reproduces all 15 published events.
+- `sparse.js`: sparse carry-word implementation. `node sparse.js 35` with `G16_EVENT_LIMIT=5000000` reproduces [top-events-35.json](top-events-35.json): 35 events through t=300394941754877738191, with 4,335,660 individual ordinary carry transformations at that event. The 35th value is P=925395755306217076599.
+- `hybrid.js`: fix a known periodic anchor and execute only its carries through the upper dynamic tail, using a separate direct stack implementation. `node hybrid.js 34 10000000 6000000` reproduces [top-events-42.json](top-events-42.json). There are 42 top events and no hit through **2558421964123419594293004430** macro transitions; the 42nd event is t=36766525393085439591471543, P=47025042897810913124897710. The anchor is at the state after event 34 (t=90247333037487966351, stack length 69), with repeated lower stream of duration 184467440737095516160000000, 721028 carries per period. The 10M-carry limit is an ordinary finite cutoff, not a trap. The horizon is the number of transitions strictly before the next unprocessed anchor carry, or the last completed boundary.
+- Times t are 1-based transition numbers, so topP(orbit(t-1))=Some P. No hidden floating-point arithmetic: all state, timing and carry values are BigInt. Counts used as array indices or resource bounds are small machine integers.
+- The first 15 event pairs (t,P) agree exactly with the upstream report. The first hybrid event agrees with sparse lifting. Beyond these, the trace is new computational evidence conditional on the faithful model and correct implementation, not a kernel-certified finite prefix. No extrapolation or primitive-step bound.
+
+## 5. Proof status and next steps
+
+`CarryStream.lean` is a direct Lean natural-number translation of the local arithmetic spec, with single-step factorization, word concatenation, periodic replay, half-contraction and conditional no-carry trap. Shared source closure run 46324894845 dispatched; check actual result before treating as compiled. `ModFive.lean` formalizes the key carry identity, residue equality/order preservation, and the residue-return fixed-point lemma; not yet compiled at the time of writing. The algebraic derivations in §§2–3 do not assert a source-accepted global TM theorem.
+
+Promising research:
+- exploit phase-specific contraction and the exact 1/2/4/5 multipliers to keep periodic words compressed and avoid materializing huge periods;
+- use the quotient trap characterization and actual residue-return states to certify any permanently silent upper level;
+- establish a root-specific all-time invariant excluding Q a power of two, or find an actual hit;
+- formalize the full sparse prefix checker and source transport. A finite prefix, however long, does not settle G16 or the universal BB(6) upper bound.
