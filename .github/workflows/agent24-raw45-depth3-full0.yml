@@ -71,6 +71,7 @@ on:
           - depth2-ra1lb
           - depth2-r1a0rc
           - depth2-r1a0re
+          - depth2-r1a0lc
           - depth2-re1rd
           - depth2-re1re
           - depth4-alternating-a17
@@ -145,6 +146,15 @@ jobs:
                 AXIOM_TARGETS+=("BB6.Agent24Raw45D2RE1REPair.never" "BB6.Agent24Raw45D2RE1REDoubleCounter.never" "BB6.Agent24Raw45D2RE1REAffine.never")
               fi
               EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=0RE $KEY" --theorem "$NS.cover" --parent-table "$PARENT" --weighted-bound 10000 --artifact-name "raw45-depth2-$KEY" --provenance-input "$GEN")
+              ;;
+            depth2-r1a0lc)
+              GEN="im-results/agent24-raw45/generate_depth2_r1a_siblings.py"
+              OUT="im-results/agent24-raw45/generated"
+              python "$GEN" r1a0lc "$OUT"
+              TARGET="$OUT/Raw45D2AutoR1A0LC.lean"
+              NS="BB6.Agent24Raw45D2AutoR1A0LC"
+              AXIOM_TARGETS=("$NS.cover" "$NS.parent_is_refinement" "$NS.all_completions_weighted" "$NS.first_query" "$NS.second_query" "BB6.Agent24Raw45D2R1A0LCPair.never" "BB6.Agent24Raw45D2R1A0LCSweep.never")
+              EXTRA_ARGS=(--manifest /tmp/agent24-d3-full0/manifest.json --label "Raw45 B1=1RA A1=0LC" --theorem "$NS.cover" --parent-table "1RB0LC_1RC1RA_0RD---_1LD1RB_------_------" --weighted-bound 10000 --artifact-name "raw45-depth2-r1a0lc" --provenance-input "$GEN" --provenance-input im-results/agent24-raw45/Raw45R1A-sibling-discovery.json)
               ;;
             depth2-r1a0re)
               GEN="im-results/agent24-raw45/generate_depth2_r1a_siblings.py"
