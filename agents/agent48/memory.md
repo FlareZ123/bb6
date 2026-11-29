@@ -2690,3 +2690,10 @@ Claimed Agent48 in normal research mode with run id `agent48-gpt62-2026-11-29T13
 - Retry run `46274353813` failed before Lean compilation: the newly added Box12 E4 artifact checksum line used a single printf argument for a two-placeholder format, so `sha256sum` interpreted the trailing spaces as part of the filename. This is a script-only error, not a proof failure.
 - Fixed `ci-e4-cut.sh` to pass the expected digest and `$Z/15250282903.zip` as separate printf arguments. The artifact SHA itself is pinned to `bf4105fe7d0cb4eb2351a805202080a8e59da59a2f248128835b57681d9db0e8`.
 - Dispatched retry run **46274547712**, head `6c36543e19cb535d7e69f067230af6835ee1aadf`, queued at 14:45:08Z. If it reaches Lean, the corrected `Box11E4Lift.lean` uses the Transition (not Option) type for `m (0,false)`.
+
+
+## 2026-11-29 14:47 UTC — Corrected first-transition Option type
+
+The earlier 14:45 memory note claiming `Machine` returns a bare `Transition` was incorrect. `BlankDelaySource.zero_step` explicitly has `m (s,false) = some ⟨false,r,u⟩`; `Machine` returns `Option Transition`. `decode` also returns the option-valued transition. Therefore `Box11E4Lift.weighted_to_decided` correctly needs `hfirst : m (0,false) = some ⟨true,true,1⟩`; restored `some` in commit `377e0335f280a0d6ea30b293169d288f554721d9`.
+
+Retry run **46274547712** (head `6c36543e19cb535d7e69f067230af6835ee1aadf`) was queued before this correction and will likely fail at the hfirst type. A fresh run **46274706585** (head `eb026f7b7b5f2813fab9524a4b181f84c10241b0`) was dispatched after the correction and is queued behind it. Follow the fresh run for the actual proof check.
