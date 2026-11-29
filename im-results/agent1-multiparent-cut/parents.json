@@ -623,7 +623,8 @@
     "bound": 7014,
     "certified": [],
     "auto_late_state_far": true,
-    "auto_late_state_far_limit": 1000
+    "auto_late_state_far_limit": 1000,
+    "compositional_partial_summary": true
   },
   "raw17_0lc_0rd_1rd": {
     "table": "1RB---1RC0LC1LB0RD1RD---------------",
