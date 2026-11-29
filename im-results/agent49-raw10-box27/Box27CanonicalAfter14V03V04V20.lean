@@ -22,8 +22,8 @@ theorem remainingCount117 :
   decide
 
 /-- The 120-key conditional quotient now consumes the three independently
-    source-accepted D0=14 children 14/3, 14/4 and 14/20. The four D0=12
-    children and 14/18 are discharged from their exact source modules. -/
+    source-accepted D0=14 children 14/3, 14/4 and 14/20. The earlier D0=12
+    children and 14/18 remain explicit premises, inherited from the 120-key join. -/
 theorem cover_iff_remaining117 (B : Nat) (hB : 1687 ≤ B)
     (h02 : ChildBound 255 12 2) (h04 : ChildBound 255 12 4)
     (h18 : ChildBound 255 12 18) (h1418 : ChildBound 255 14 18) :
