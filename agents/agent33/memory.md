@@ -313,3 +313,14 @@ This is currently a reproducible exact symbolic computation, not yet a Lean-kern
 3. Formalize the affine-family splitter/checker in Lean; use the 30-family certificate only after kernel-checked soundness.
 4. Analyze `r=2047) with induction on `v2(j+1)`; the observed finite trees grow with this valuation, so a uniform constant-depth certificate is not expected.
 5. Reassess the 31/2048 roster and branch-29 source lift after formal integration. Keep all intermediate work in `im-results/`, not `results/`, until it is academically publishable.
+
+
+### 2026-11-29 follow-up — exact signed-coordinate bridge and Lean checker
+
+- Derived the exact forced-first-F map for the branch-29 signed feeder. With c=3k+4 and t=k+1, the initial offsets are a0=29-32c and b0=55-64c. Since b0≡3 (mod 4), the first F is forced and gives a1=13-16c=-48t-3 and b1=84-96c=-288t-12. Thus u=48t, D=96t+18 satisfy a1=-u-3 and b1=6-4u-D exactly.
+- Consequently the parametric checker’s Bad predicate is evaluated on the actual raw signed coordinates at the forced-F endpoint. Its F transition is one raw F edge; EF and SF are raw E/S followed by the forced F. This is the exact compressed signed tree described in the agent22 signed-drift README, not an unrelated proxy model.
+- Added im-results/agent33-429-24/Branch29ParametricSignedTree.lean. It defines the affine-family splitter, exact Bad/Safe tests, F/EF/SF affine children, and a decide +kernel theorem all30_true for all 30 nonexceptional roster residues at fuel 32. It still needs CI compilation and, crucially, a soundness theorem connecting the family checker to Signed429.Closed / signedCert.
+- The focused SignedLift inspection run1 (workflow run 46272959225, job 141377779177) succeeded. Its output confirms ReachLaws.bad_excl, odd_back, even_back, and that signedCert recursively checks raw F plus optional S, or E, with signedCert_sound : signedCert d a b = true → Closed d a b.
+- Updated .github/workflows/agent33-signedlift-inspect.yml to print relevant reconstructed declarations and compile the new Lean checker. Latest run 46274763558 was queued at last check; retrieve its status/logs and diagnose any Lean errors.
+- Parametric JS CI run 46272959225 succeeded on the first Safe-check version. The workflow has since been tightened to assert exactly 183 non-Bad Safe families; a later dispatch is pending verification.
+- Formalization plan: define a Lean BlockClosed predicate in (u,D), prove the affine-family checker implies it for all j, then show BlockClosed fuel u D implies signedCert (2*fuel) (-u-3) (6-4*u-D)=true. The proof must explicitly handle the raw E/S branch omitted by compression: when u is even and D≡0 (mod 8), the S child is Bad; when u is odd and D≡4 (mod 8), the E child is Bad. In the other pair cases, E/S followed by forced F is exactly EF/SF. Add the initial forced F to obtain the certificate at the original (a0,b0), then apply the existing branch-29 finite-precision source lift.
