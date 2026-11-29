@@ -215,23 +215,29 @@ def copy_replay_tree(source: Path, destination: Path) -> None:
 
 
 def reconstruct_canonical41_extra(output: Path) -> Path:
-    """Recreate the accepted Canonical41 five-parent source from its pinned ready roster."""
+    """Recreate the accepted Canonical41 graft and its exact ready predecessor source."""
     template_path = REPO / "im-results/agent2-ready-union/Canonical46SevenReadyAfterSharp.lean"
     template = template_path.read_text(encoding="utf-8")
     assert "namespace BB6.Agent2Canonical46SevenReady" in template
     assert "noncomputable def roster46" in template and "theorem count46 : roster46.length = 46" in template
     assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in template
     sys.path.insert(0, str(template_path.parent))
+    import resume_ready_union
     import extra_ready_union
+    ready_raws = ["106", "79", "83", "85", "69", "73", "78"]
+    ready_source, ready_namespace, _ = resume_ready_union.subset_source(ready_raws, output)
+    ready_root = ready_source.stem + ".olean"
+    assert ready_source.name == "Canonical46ReadyR106R79R83R85R69R73R78.lean"
+    assert ready_namespace == "BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78"
     prior = {
         "remaining_residual_count": 46,
-        "root": "Canonical46SevenReady",
-        "accepted": ["106", "79", "83", "85", "69", "73", "78"],
+        "root": ready_root,
+        "accepted": ready_raws,
     }
     source, namespace, _ = extra_ready_union.generate(
         ["63", "61", "67", "59", "122"],
         prior,
-        "BB6.Agent2Canonical46SevenReady",
+        ready_namespace,
         output,
     )
     assert source.name == "Canonical41Extra63R61R67R59R122.lean"
