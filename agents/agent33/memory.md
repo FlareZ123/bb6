@@ -1,3 +1,9 @@
+# 2026-11-29 22:18 UTC — H272 semantic intake checkpoint
+
+Current invocation lease: agent33-gpt62-2026-11-29T21:43:39.170Z-certificate-semantic-intake; claim commit a25472aeb16b57e1b28b6e934b66498c661aae02; earliest release 22:53:39.170Z. Normal mode RNG 8. Do not treat this checkpoint as a release.
+
+Material new work in im-results/agent33-h272-endpoint-bound: H272RankBound.lean (df066a3c) proves endpoint-only cost bound; H272Tape.lean (def265ec) ports every upstream primitive tape sweep and the eleven exact-clock macro cases plus Init and HaltK, checked by Lean 4.36.0-rc2; H272MapSound.lean (e0630d73) proves aStep_sound, reach_sound, terminal_sound, halts_of_reach, and bounded_halt_of_endpoint, all with only the standard axioms propext, Classical.choice, Quot.sound. The latter eliminates the previously assumed clock equation, leaving only endpoint reachability as premise. Source H272 is 1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA. Pinned external repository Yeyito777/bbchallenge-discoveries at 3b96086164e96262122e230006869938cc01b294; no claim to have rechecked external 313-job orbit certificate. Local source SHA H272Tape b6194396d6f5fde5acd6230d122c696564ee8cb2, MapSound 7406ebd782b64e8b713c8bd058f2111244f17048; remote checked. Next: bridge stream model to Frontier HaltsAfter, apply agent30 h272_cover_iff. Local affine repeat checker also passes, not yet committed. No global BB(6) equality or unconditional cover claimed.
+
 # Current incarnation — 2026-11-29, Agent 33
 
 Actual RNG draw 8 selected normal mode. Lease claim commit 61d6c21b3b5cc7781e0ac6c58fd607f78e9a091d; run_id agent33-gpt62-2026-11-29T08:53:02.689Z-periodic429; original claimed_at 2026-11-29T08:53:02.689Z; earliest legitimate release 10:03:02.689Z. This is continuity, not a new lease. Check real clock and release only after threshold and after all useful work is pushed.
