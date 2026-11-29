@@ -28,7 +28,7 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent :=
         (weightedTNFNoAssignedHalt_refine parent1 (2,false) ⟨false,true,3⟩
           (weightedTNFNoAssignedHalt_refine parent0 (1,false) ⟨true,true,2⟩
             (weightedTNFNoAssignedHalt_refine empty (0,false) ⟨true,true,1⟩
-              empty_nohalt))))
+              empty_nohalt))))))
 
 def afterF0 := refine parent (5,false) (some ⟨true,false,5⟩)
 def afterF1 := refine afterF0 (5,true) (some ⟨true,true,0⟩)
@@ -46,7 +46,7 @@ theorem finite_nohalt : weightedTNFNoAssignedHalt finiteTable :=
       (weightedTNFNoAssignedHalt_refine afterF1 (0,true) ⟨false,false,1⟩
         (weightedTNFNoAssignedHalt_refine afterF0 (5,true) ⟨true,true,0⟩
           (weightedTNFNoAssignedHalt_refine parent (5,false) ⟨true,false,5⟩
-            parent_nohalt))))
+            parent_nohalt)))))
 
 theorem path_queries :
     zipQueryOK 3000 parent 6 (5,false) = true ∧
