@@ -399,13 +399,16 @@ jobs:
               for p in files:
                   q=dst/p.name
                   if not q.exists(): shutil.copy2(p,q)
-          for name in ('Raw56LE1RCPartialFrontier','Raw56LE23011Cover','Raw56LE23125Bound'):
+          for name in ('Raw56LE1RCPartialFrontier','Raw56LE23011Cover','Raw56LE23125Bound',
+                       'FourHoleRootFrontier','TNFPilot','SideCycle','AlternatingResidualSweep'):
               assert (dst/(name+'.olean')).is_file(),name
           PY
           cp im-results/agent1-raw56/le/Raw56LE1RCFour.lean /tmp/le1rc-four/union/
           cp im-results/agent1-raw56/le/Raw56LE1RCSingle.lean /tmp/le1rc-four/union/
+          cp im-results/agent31-three-hole-tnf/FourHoleResidualRoster.lean /tmp/le1rc-four/union/
           export LEAN_PATH=/tmp/le1rc-four/union
           cd /tmp/le1rc-four/union
+          lean -o FourHoleResidualRoster.olean FourHoleResidualRoster.lean 2>&1 | tee roster.log
           python - <<'PY'
           import base64, gzip, hashlib, os
           from pathlib import Path
@@ -434,13 +437,16 @@ jobs:
           python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" single.log \
             --require BB6.Agent11Raw56.LE1RCSingle.count1 \
             --require BB6.Agent11Raw56.LE1RCSingle.sound1
-          cat source-proofs.log four.log single.log > combined.log
+          cat roster.log source-proofs.log four.log single.log > combined.log
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' combined.log
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: raw56-le1rc-four-source-accepted
           path: |
+            /tmp/le1rc-four/union/FourHoleResidualRoster.lean
+            /tmp/le1rc-four/union/FourHoleResidualRoster.olean
+            /tmp/le1rc-four/union/roster.log
             /tmp/le1rc-four/union/Raw56LE1RCFour.lean
             /tmp/le1rc-four/union/Raw56LE1RCFour.olean
             /tmp/le1rc-four/union/four.log
@@ -451,6 +457,9 @@ jobs:
         with:
           name: raw56-le1rc-single-source-accepted
           path: |
+            /tmp/le1rc-four/union/FourHoleResidualRoster.lean
+            /tmp/le1rc-four/union/FourHoleResidualRoster.olean
+            /tmp/le1rc-four/union/roster.log
             /tmp/le1rc-four/union/Raw56LE1RCFour.lean
             /tmp/le1rc-four/union/Raw56LE1RCFour.olean
             /tmp/le1rc-four/union/Raw56LE1RCSingle.lean
