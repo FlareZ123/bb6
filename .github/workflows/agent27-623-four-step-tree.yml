@@ -1,0 +1,64 @@
+name: Agent 27 #623 exact four-step predecessor tree
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  four-step-tree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install source-pinned Lean 4.35.0-rc4
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0-rc4
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Clone authentic #623 source revision
+        run: |
+          git clone --quiet https://github.com/google-deepmind/cryptids.git /tmp/cryptids
+          cd /tmp/cryptids
+          git checkout --quiet c86f15861709b76042998c5211c7b2f83991621b
+          test "$(git rev-parse HEAD)" = c86f15861709b76042998c5211c7b2f83991621b
+
+      - name: Restore Mathlib cache and compile original machine
+        working-directory: /tmp/cryptids
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build BusyBeaver.BB6.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+
+      - name: Compile exact source decoder and four-step ancestor tree
+        working-directory: /tmp/cryptids
+        run: |
+          set -euo pipefail
+          log=/tmp/agent27-four-step-tree.log
+          : > "$log"
+          compile() {
+            cp "$GITHUB_WORKSPACE/$1" "$2.lean"
+            lake env lean -o ".lake/build/lib/lean/$2.olean" "$2.lean" 2>&1 | tee -a "$log"
+          }
+          p=im-results/agent49-parity623
+          q=im-results/agent41-623-3euclidean
+          r=im-results/agent27-623-gap-two-three-step
+          compile "$p/Parity623Source.lean" Agent49ParitySource
+          compile "$p/FlatDrainSource.lean" Agent49FlatDrainSource
+          compile "$p/DrainCorrectionGrowth.lean" Agent49DrainCorrectionGrowth
+          compile "$p/InverseWindowSource.lean" Agent49InverseWindowSource
+          compile "$q/DrainImageDecoder.lean" DrainImageDecoder
+          compile "$q/DrainImageGates.lean" DrainImageGates
+          compile "$q/DrainImageSource.lean" DrainImageSource
+          compile "$q/ExactParentRays.lean" ExactParentRays
+          compile "$q/ExactAncestorTree.lean" ExactAncestorTree
+          compile "$r/FourStepAncestorTree.lean" FourStepAncestorTree
+          printf 'import FourStepAncestorTree\n#print axioms BB6.Agent27FourStepAncestorTree.four_step_chain_has_branch\n#print axioms BB6.Agent27FourStepAncestorTree.four_step_chain_rows_unblocked\n' > FourStepAncestorTreeAxiomAudit.lean
+          lake env lean FourStepAncestorTreeAxiomAudit.lean 2>&1 | tee -a "$log"
+          if grep -Eq 'sorryAx|native_decide' "$log"; then
+            echo "Unapproved trust dependency in exact four-step ancestor-tree closure" >&2
+            exit 1
+          fi
