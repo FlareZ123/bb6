@@ -100,7 +100,7 @@ def extraCheck (B : Nat) (p : PartialMachine) : ExtraCert → Bool
   | .counter16937 => sameTable p BB6.Agent23C1ZeroLE.Counter16937.p
   | .growth3131 => sameTable p BB6.Agent23C1ZeroLE.Growth3131.p
   | .growth11724 => sameTable p BB6.Agent23C1ZeroLEGrowth11724.p
-  | .growth11809 => sameTable p BB6.Agent23C1ZeroLEGrowth11809.p
+  | .growth11809 => sameTable p BB6.Agent23C1ZeroLE.Growth11809.p
 theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     (h : extraCheck B p c = true) : Cover (WeightedBound B) p := by
   cases c with
@@ -130,9 +130,9 @@ theorem extraSound (B : Nat) (p : PartialMachine) (c : ExtraCert)
     rw [he]
     exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLEGrowth11724.never m hm))
   | growth11809 =>
-    have he : p = BB6.Agent23C1ZeroLEGrowth11809.p := sameTable_sound _ _ h
+    have he : p = BB6.Agent23C1ZeroLE.Growth11809.p := sameTable_sound _ _ h
     rw [he]
-    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLEGrowth11809.never m hm))
+    exact .leaf _ (fun m hm => weighted_of_never B m (BB6.Agent23C1ZeroLE.Growth11809.never m hm))
 #print axioms extraSound
 end ${ns}`);
 const bits=s=>"["+[...s].map(b=>b==="1"?"true":"false").join(",")+"]";
