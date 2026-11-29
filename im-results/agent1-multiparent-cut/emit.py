@@ -77,6 +77,8 @@ def main():
         raise SystemExit("usage: emit.py PARENT ROOT.tsv OUTPUT_DIR")
     name, tsv, output = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     cfg = CONFIG[name]
+    global B
+    B = int(cfg.get("bound", B))
     output.mkdir(parents=True, exist_ok=True)
     lines = iter(tsv.read_text().splitlines())
     target_path = output.parent / "targets.json"
