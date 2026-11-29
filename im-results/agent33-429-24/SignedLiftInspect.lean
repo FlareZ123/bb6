@@ -13,3 +13,6 @@ import SignedSource
 #print Signed429.Closed
 #print Signed429.ReachLaws
 #print Signed429.signedCert
+#print Signed429.allowed
+#print Signed429.aa
+#print Signed429.bb
