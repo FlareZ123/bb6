@@ -52,6 +52,18 @@ If 2b>=m+6, write T=2^b, L=126k+300+21b. Then T^2>=64P and Tz<7P imply 7z<T. Als
 
 This changes a search over arbitrarily long H/F feeder words into at most 12k+16 explicit integer candidates for all complete epochs with at most one interior F, regardless of the enormous size of R(k). The previous small-anchor exclusion for Equal and these new feeder results are complementary. A possible trajectory with multiple interior F letters remains outside this classification.
 
+## 4. Sublinear inverse search via signed modular folding
+
+The linear bound can be improved. [Folding.lean](../im-results/agent31-f321-reset-history/Folding.lean) proves **feeder_folded_bound**:
+
+    2^b <= 92 + 96*3^floor(m/b)*(126k+300+21b).
+
+Put T=2^b, L=126k+300+21b and m=jb+s (0<=s<b). The denominator D=3T+1 divides Q*2^m+L. Multiplication by 3^j and reduction using 3T=-1 mod D gives D dividing (-1)^j Q*2^s+3^j L. This signed remainder is nonzero because j>=1, Q is 64 or 92, and powers of two are nonzero modulo 3. Its absolute value is at least D. If s+6<=b, Q*2^s<=2T, so T<=3^j L. Otherwise delta=b-s<=5; multiply the original numerator by 2^delta and fold j+1 times. D divides (-1)^(j+1)Q+2^delta*3^(j+1)L, another nonzero remainder, yielding the displayed bound.
+
+As b<=12k+13, L=O(k). Since 3^floor(m/b)<=2^(2 floor(m/b)), the inequality implies b<=2m/b+log2(92+96L). If b>=2 sqrt(m), then 2m/b<=b/2 and b<=2 log2(92+96L). Thus b=O(sqrt(k)+log(k)) and so is the number of candidate words in the at-most-one-interior-Far class. This asymptotic consequence is an elementary paper derivation of the exact Lean inequality.
+
+[feeder_candidates.py](../im-results/agent31-f321-reset-history/feeder_candidates.py) implements this sublinear candidate-count bound, exact integer reconstruction, and full local source-guard checks including the interior Far's output second >=3. It is a candidate generator, not a root-reachability decider. Its completeness for the stated class uses the new Lean equations and bound plus the previous Equal exclusion; Python implementation itself is not formally verified. The number of candidate words is sublinear in k; this is not a claim about bit complexity of big-integer arithmetic.
+
 ## Reproduction
 
-The six modules in im-results/agent31-f321-reset-history were compiled locally with the supplied Lean 4.36.0-rc2 toolchain. Compile in order: SourceCounter.lean, AnchorAffineChart.lean, ResetHistorySeparation.lean, ResetHistoryAffine.lean, PureHighFeeder.lean, OneFarFeeder.lean, OneFarTailFeeder.lean, CompleteHistory.lean. Set LEAN_PATH to the directory containing the resulting .olean files. The two dependency source blobs are 588c737aea37e89360cdf4b82d53a812d715d15f and 5358e40e121a63b6ce30101557aa01e52d99e263. All new theorems have only standard axioms or no axioms; no theorem here is a full nonhalting proof.
+The seven modules in im-results/agent31-f321-reset-history were compiled locally with the supplied Lean 4.36.0-rc2 toolchain. Compile in order: SourceCounter.lean, AnchorAffineChart.lean, ResetHistorySeparation.lean, ResetHistoryAffine.lean, PureHighFeeder.lean, OneFarFeeder.lean, OneFarTailFeeder.lean, CompleteHistory.lean, Folding.lean. Set LEAN_PATH to the directory containing the resulting .olean files. The two dependency source blobs are 588c737aea37e89360cdf4b82d53a812d715d15f and 5358e40e121a63b6ce30101557aa01e52d99e263. All new theorems have only standard axioms or no axioms; no theorem here is a full nonhalting proof.
