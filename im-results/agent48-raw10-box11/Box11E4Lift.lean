@@ -1,0 +1,146 @@
+import LiftE4
+import E4B13Cover
+import E4B15Cover
+import E4B16Cover
+import E4B17Cover
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+namespace BB6.Agent48Box11E4Lift
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent49BoxBridge BB6.Agent48Box12
+open BB6.Agent48TreeLift BB6.Agent48Box11Lift
+open BB6.Agent49Box (Box Fits)
+open BB6.Agent49Box6 (index decode code fromCodes partialEq_sound)
+
+-- A partial table is eligible for the E4 external certificate only when
+-- every fixed entry is allowed by Box11 and both restricted coordinates
+-- (B1 and E0) are fixed to one of the certified values.
+def baseBoxCheck (p : PartialMachine) : Bool :=
+  slots.all fun s =>
+    match p s with
+    | none => decide (index s ≠ 3 ∧ index s ≠ 8 ∧ BB6.Agent48Box11.initial s = none)
+    | some t => decide (t ∈ BB6.Agent48Box11.baseBox s)
+
+def e4BranchCheck (p : PartialMachine) : Bool :=
+  decide (
+    p (4,false) = some (decode 4) ∧
+    (p (1,true) = some (decode 13) ∨
+     p (1,true) = some (decode 15) ∨
+     p (1,true) = some (decode 16) ∨
+     p (1,true) = some (decode 17)) ∧
+    baseBoxCheck p = true)
+
+def externalCheckE4 (p : PartialMachine) : Bool :=
+  externalCheck p || e4BranchCheck p
+
+theorem sourceMatch_complete (b : Box Slot Transition)
+    (h : BB6.Agent48Box11.sourceMatch b = true) (m : Machine)
+    (hm : Fits BB6.Agent48Box11.baseBox m) : Fits b m := by
+  intro s
+  have hs := List.all_eq_true.mp h s (slots_complete s)
+  have ht := List.all_eq_true.mp hs (m s) (transitions_complete (m s))
+  exact (of_decide_eq_true ht).mpr (hm s)
+
+theorem weighted_to_decided (B : Nat) (m : Machine)
+    (hfirst : m (0,false) = some ⟨true,true,1⟩)
+    (h : WeightedBound B m) : DecidedBelow B m := by
+  intro n hn
+  have hzero : zeroNext m 0 = none := by
+    simp [zeroNext, hfirst]
+  have hd : 0 ∈ delays (zeroNext m) 0 :=
+    (mem_delays_iff hzero).mpr ⟨0, TerminalPath.stop 0 hzero⟩
+  have hb := h n 0 hn hd
+  omega
+
+theorem externalCheckE4_sound (p : PartialMachine)
+    (hp : externalCheckE4 p = true) (m : Machine)
+    (hpm : compatible p m) : DecidedBelow 4261 m := by
+  by_cases hold : externalCheck p = true
+  · exact externalCheck_sound 4261 p hold m hpm
+  · have hnew : e4BranchCheck p = true := by
+      simp [externalCheckE4, hold] at hp
+      exact hp
+    have hspec := of_decide_eq_true hnew
+    rcases hspec with ⟨heP, hbP, hbaseP⟩
+    have hbaseAll := List.all_eq_true.mp hbaseP
+    have hmBase : Fits BB6.Agent48Box11.baseBox m := by
+      intro s
+      have hs := hbaseAll s (slots_complete s)
+      cases hpS : p s with
+      | none =>
+        have hc := of_decide_eq_true (by simpa [baseBoxCheck, hpS] using hs)
+        rcases hc with ⟨h3, h8, hi⟩
+        simp [BB6.Agent48Box11.baseBox, hi, h3, h8]
+        exact transitions_complete (m s)
+      | some t =>
+        have hmem : t ∈ BB6.Agent48Box11.baseBox s :=
+          of_decide_eq_true (by simpa [baseBoxCheck, hpS] using hs)
+        have hmEq := hpm s t hpS
+        simpa [hmEq] using hmem
+    have hmRaw : Fits raw10Remainder[11]! m :=
+      sourceMatch_complete _ BB6.Agent48Box11.sourceIndex11 m hmBase
+    have he : m (4,false) = decode 4 := hpm (4,false) (decode 4) heP
+    have hi := BB6.Agent48Box11.initial_compatible m hmBase
+    have hfirst : m (0,false) = some ⟨true,true,1⟩ := by
+      have h := hi (0,false) (decode 8) (by decide +kernel)
+      simpa [BB6.Agent48Box11.initial, fromCodes, index, decode] using h
+    rcases hbP with h13 | h15 | h16 | h17
+    · have hq : m (1,true) = decode 13 := hpm (1,true) (decode 13) h13
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B13.source_weighted m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 15 := hpm (1,true) (decode 15) h15
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B15.source_weighted m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 16 := hpm (1,true) (decode 16) h16
+      have hw : WeightedBound 4261 m :=
+        BB6.Agent48E4B16.source_weighted m hmRaw he hq
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 17 := hpm (1,true) (decode 17) h17
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B17.source_weighted m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+
+def branchResidualsE4 (tree : Tree) : List (Array Nat) :=
+  residuals 4261 externalCheckE4 BB6.Agent48Box11.baseBox (1,true) 8
+    BB6.Agent48Box11Lift.entry 4 tree
+
+theorem branch_sound_e4 (tree : Tree) (m : Machine)
+    (hm : Fits BB6.Agent48Box11.baseBox m)
+    (hp : compatible (fromCodes (BB6.Agent48Box11Lift.entry 4)) m)
+    (h : ∀ ds ∈ branchResidualsE4 tree,
+      compatible (fromCodes ds) m → DecidedBelow 4261 m) :
+    DecidedBelow 4261 m :=
+  residuals_sound 4261 externalCheckE4 externalCheckE4_sound
+    BB6.Agent48Box11.baseBox (1,true) 8
+    BB6.Agent48Box11Lift.entry 4 tree (by rfl) m hm hp h
+
+theorem source_branch_sound_e4 (tree : Tree) (m : Machine)
+    (hm : Fits raw10Remainder[11]! m)
+    (he : m (4,false) = decode 4)
+    (h : ∀ ds ∈ branchResidualsE4 tree,
+      compatible (fromCodes ds) m → DecidedBelow 4261 m) :
+    WeightedBound 4266 m := by
+  have hb := BB6.Agent48Box11.sourceMatch_sound _ BB6.Agent48Box11.sourceIndex11 m hm
+  have hp := BB6.Agent48Box11Lift.entry_compatible 4 m hb (by decide) he
+  exact ordinary_weighted 4266 4261 (by decide) m (branch_sound_e4 tree m hb hp h)
+
+def residualE4At4261 : List (Array Nat) :=
+  branchResidualsE4 BB6.Agent48Box11Lift.liftedE4
+
+#eval (residualE4At4261.length, (residualE4At4261.map BB6.Agent48Box11Lift.mass).sum)
+#eval List.map (fun b =>
+  let xs := residualE4At4261.filter (fun cs => cs[3]! == b)
+  (b, xs.length, (xs.map BB6.Agent48Box11Lift.mass).sum)) [1,2,3,4,8,10,12,14,18,19,20,21,22,23,24]
+
+#print axioms externalCheckE4_sound
+#print axioms source_branch_sound_e4
+end BB6.Agent48Box11E4Lift
