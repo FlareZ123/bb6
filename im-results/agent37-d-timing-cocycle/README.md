@@ -149,6 +149,46 @@ The intermediate proofs are [BlankFourteenthRejoin.lean](BlankFourteenthRejoin.l
 The [ExceptionalE7ThirdReturnEscape.lean](ExceptionalE7ThirdReturnEscape.lean) module formalizes the general `q≥3`, `t=3u+1` three-return E/E/E source route, reaching the off-L packet `I_(8*(64u+31)+9)(P4 0 1^(2q-6) 0 1^6)` through EAllDouble, full_E_three, and full_E_triple_pairs; this source theorem passed CI [43761344093](https://github.com/FlareZ123/bb6/actions/runs/43761344093). Root transports exist for [BlankEighteenthRejoin.lean](BlankEighteenthRejoin.lean), [BlankNineteenthRejoin.lean](BlankNineteenthRejoin.lean), and [BlankTwentiethEscape.lean](BlankTwentiethEscape.lean). Episode 18's E/B return is now source-verified in [44289033894](https://github.com/FlareZ123/bb6/actions/runs/44289033894); The monolithic stage-3b run [44289702591](https://github.com/FlareZ123/bb6/actions/runs/44289702591) ended with runner shutdown (exit 143) before any Lean diagnostic. The replacement split audit passed checkpoints 1 [44307926048](https://github.com/FlareZ123/bb6/actions/runs/44307926048), 2 [44325524818](https://github.com/FlareZ123/bb6/actions/runs/44325524818), and 3 [44326644032](https://github.com/FlareZ123/bb6/actions/runs/44326644032), preserving artifacts `d-root-stage3b1`, `d-root-stage3b2`, and `d-root-stage3b3`. Checkpoint 4 run [44327168149](https://github.com/FlareZ123/bb6/actions/runs/44327168149) ended with runner shutdown (exit 143) before preserving an artifact or producing a Lean diagnostic; the complete nineteenth reentry therefore remains unverified. Episode 20's E/E/E root transport remains pending.
 
 
+
+## Current authentic blank-root frontier: D0/I9
+
+This is the current status of the original six-state blank-root chain for seed I9. The DRegular model is used only through its checked source contract; the claims below distinguish original-source transport from finite model replay.
+
+### Source-certified frontier
+
+- The prior source chain reaches the eighteenth reentry (the stage-4b predecessor artifact, run [46199096480](https://github.com/FlareZ123/bb6/actions/runs/46199096480), artifact `d-root-stage3b4b`). Its embedded source pin is `20509b53af45edce5b8a145e8714245d3d225cdd`.
+- The nineteenth regular segment is now kernel-compiled as an original-source lift. In `NineteenthRootPrefix.lean`, theorem `blank_nineteenth_exception` composes the eighteenth reentry with 9,780 DRegular returns and proves
+  `ObsEq (run exception19Time blank) (DRegularSource.sourceSection ⟨9*t19+10,9,1⟩)`.
+  The segment is factored through `DRegularSourceBlocked.source_transport_blocked` and `NineteenthRootSegment.blank_nineteenth_segment`. The successful stage-5c run is [46237564621](https://github.com/FlareZ123/bb6/actions/runs/46237564621), artifact `d-root-stage3b5c` (artifact id `15300569181`), source pin `20509b53af45edce5b8a145e8714245d3d225cdd`, extension pin `d5c5e2164dbc280846a72621ff50e0234ba4643a`. The source files for the blocked transport, nineteenth segment, prefix, and eighteenth reentry were compared with the current main branch and are unchanged from that artifact's extension snapshot.
+- This proves the blank root reaches the nineteenth exceptional section `L(9*t19+10,9,1)` at DRegular section index 80,582. It does **not** yet prove the subsequent E/A packet reentry.
+
+### Immediate next edge
+
+`BlankNineteenthRejoin.lean` states the next original-source E/A packet and reentry to `L(64*t19+113,0,0)`, with theorem `blank_nineteenth_reentry` and an explicit axiom audit. Stage 6 has been dispatched as run [46253982304](https://github.com/FlareZ123/bb6/actions/runs/46253982304), using the exact stage-5c artifact and source/extension pins above. At the time of this update the run is queued; do not treat the reentry as accepted until that run succeeds and its audit is inspected.
+
+### Episode 20: model endpoint versus source proof
+
+The checked-in `root20_suffix_cylinder_screen.mjs` recurrence gives a model-only 2,040-return continuation from the nineteenth reentry to `L(9*t20+7,5,1)), at section index 82,624, with `t20 % 27 = 4`. Writing the unary parameter as `a20), the exact replay has 116,920 bits and
+`a20 % 3^30 = 160036607982175`; its decimal SHA-256 is
+`4ac952cb933a95845be5a03d0e8353f59006eaa06a48dbc0f4de3119bfe1b6cb`.
+This is a reproducible finite model endpoint, not yet an original-source blank-root theorem.
+
+The next source wrappers are already present:
+- `BlankTwentiethEscape.lean` lifts the 2,040-return segment and composes it with the separately checked EEE escape theorem `exceptional_EEE_escape` from `ExceptionalE7ThirdReturnEscape.lean`.
+- `BlankTwentiethRejoin.lean` composes that escape with the guarded E packet and targets `L(8*k20+9,8,5)`.
+
+Neither blank-root wrapper is accepted yet. After stage 6, use stages 3c and 3d of `.github/workflows/agent25-eleventh-root.yml` with the resulting `d-root-stage3b6` artifact; inspect the exact source and extension pins before dispatch. Do not substitute the finite screen for these source proofs.
+
+### Global status
+
+No halting cylinder has been reached by this source chain, and no all-time avoidance proof has been established. The other authentic seeds I5, I15 and I39 remain unresolved. The Cryptid D family therefore remains open, and this work establishes neither a BB(6) lower-bound improvement nor a universal upper bound or exact BB(6) value.
+
+---
+
+## Historical route attempts (superseded; not current status)
+
+The following material preserves earlier route designs, finite candidates, failed/cancelled runs, and their then-current status. It is retained for technical provenance only. The current proof status is the section above; historical “pending” statements below must not be read as the current frontier.
+
 ## Blank-root continuation through the thirtieth exceptional section
 
 The original-source D-start blank-root chain is now kernel-checked through the **eighteenth exceptional reentry**. The twelfth and thirteenth reentries were previously verified in CI [42089877845](https://github.com/FlareZ123/bb6/actions/runs/42089877845) and [42306192563](https://github.com/FlareZ123/bb6/actions/runs/42306192563). The earlier root audit [43394857303](https://github.com/FlareZ123/bb6/actions/runs/43394857303) compiled the fourteenth, fifteenth, and sixteenth reentries before runner shutdown; the dedicated stage-2b16 run [43534820371](https://github.com/FlareZ123/bb6/actions/runs/43534820371) independently recompiled episode 16. Stage-2b17i [43760695437](https://github.com/FlareZ123/bb6/actions/runs/43760695437) compiled `blank_seventeenth_reentry`, and stage-2b17j [43761344093](https://github.com/FlareZ123/bb6/actions/runs/43761344093) compiled its E7 escape. The eighteenth split checkpoints [44078315654](https://github.com/FlareZ123/bb6/actions/runs/44078315654), [44288454765](https://github.com/FlareZ123/bb6/actions/runs/44288454765), and [44289033894](https://github.com/FlareZ123/bb6/actions/runs/44289033894) respectively compiled the arithmetic certificate, `blank_eighteenth_exception`, and `blank_eighteenth_reentry`, with the standard-axiom gate passing. Episodes 19–30 and `Seed31Probe` remain unverified; the finite prefix is not an all-time nonhalting decision.
