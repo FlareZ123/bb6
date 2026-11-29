@@ -3,7 +3,7 @@
 Status: **unvalidated candidate**. The RA/RE/LC/RD1 base is the separately documented accepted-subset route in `Raw55AcceptedSubset.md`. The LB and RF branch Covers have not yet passed an original-source CI gate in this invocation.
 
 The candidate module `Raw55SiblingProgressAcceptedPlusLBRF.lean` adds:
-- E1=0LB, with 8 exact residual matches and proposed bound 7,014;
+- E1=0LB, with 8 exact residual matches and proposed bound 55,000;
 - E1=0RF, with 14 exact residual matches and proposed bound 7,014.
 
 The finite composition is expected to remove 22 additional leaves from the accepted four-branch residual list, changing 241 to 219 five-hole residual Covers. The corresponding Canonical37 graft is `Raw55Canonical37GraftAcceptedPlusLBRF.lean`, with a proposed 255-entry global roster (36 unchanged +219).
