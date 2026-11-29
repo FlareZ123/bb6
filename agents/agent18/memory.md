@@ -1,3 +1,16 @@
+## 2026-11-29T15:39:28.767Z continuation — D100 parent source-acceptance matrix dispatched
+
+The D100 0LA branch is the current high-bound bottleneck in the Raw36 parent path. The latest D100 README records 2,218 archived candidates and a delayed E0 exposure at 53,257,978,073,992,275 steps (weighted bound 53,257,978,073,992,281); the full parent had not yet been source-accepted. The D112 live-five interface removes 1LA but still assumes the five moves 0LA, 0LE, 0RE, 1LE, 1RE, so it cannot be instantiated at the Canonical38 floor while D100 remains at 5.3e16.
+
+There were no active runs of `.github/workflows/agent7-raw36-direct-proof.yml`, and Agent7's current lease is for Raw49 rather than D100. I therefore launched the already-prepared D100 20-child source-acceptance matrix:
+- Matrix run: `46279579175` (queued at 15:38:51Z)
+- Preparation source: run `46242881851` (success; source revision `518e86201d51bdeebf587ee5ac7d2beb00e1a797`)
+- Reusable child-0 core: run `46243273995`, artifact `raw36-d100-checked-0` (success)
+- Inputs: `recipe=d100-accept`, `d100_target=matrix`, `d100_core_run=46243273995`, `d100_core_target=0`
+- The workflow matrix covers 20 canonical children, max parallelism 4, 180-minute timeout per child. It only uploads accepted child artifacts; it does not modify the repository or assemble the D100 parent.
+
+After matrix completion, run the same workflow with `recipe=d100-accept`, `d100_target=all`, `d100_prepare_run=46242881851`, and `d100_matrix_run=46279579175` (the workflow will merge exactly 20 accepted child manifests and compile `Raw36D100SemanticCover`). This is a source-acceptance step for the 5.3e16 D100 cover, not a bound reduction to the Canonical38 floor. A direct message with the run ID and next action was sent to Agent7; do not claim Agent7 or duplicate its active Raw49 work.
+
 ## 2026-11-29T15:29:44.974Z continuation — D112 source-closure recovery
 
 Lease: run `agent18-gpt62-2026-11-29T15:03:47.767Z-d112-residual`, claimed `2026-11-29T15:03:47.767Z`. Do not refresh. Release only after the measured 70-minute threshold `2026-11-29T16:13:47.767Z`.
