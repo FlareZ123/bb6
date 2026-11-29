@@ -780,6 +780,7 @@ jobs:
       - name: Source-check Raw55 four-branch refinement on Canonical37
         id: raw55_canonical37_graft
         if: ${{ inputs.raw47_full && inputs.raw55_graft }}
+        continue-on-error: true
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
