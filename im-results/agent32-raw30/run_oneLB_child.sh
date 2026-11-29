@@ -4,6 +4,7 @@ set -euo pipefail
 label=${1:?branch label}
 case "$label" in
   OneLBOneLC) root="1RB---1RC1LC0RD1LB1LB---------------"; nodes=87805; open=6806; ng=5931; runs=875 ;;
+  OneLBOneLD) root="1RB---1RC1LD0RD1LB1LB---------------"; nodes=128021; open=1389; ng=1265; runs=123 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -25,9 +26,19 @@ test "$(wc -l < "$prefix.tsv")" = "$nodes"
 test "$(wc -l < "$prefix.open")" = "$open"
 test "$(wc -l < "$prefix.ngram")" = "$ng"
 test "$(wc -l < "$prefix.run")" = "$runs"
-test ! -s "$prefix.final"
 : > "$prefix-late.tsv"
 : > extra-child.manifest
+if [[ "$label" == OneLBOneLD ]]; then
+  "$LEAN" -o Raw30OneLBOneLDGrowth.olean Raw30OneLBOneLDGrowth.lean
+  cat > extra-child.manifest <<'EOF'
+1RB0RF1RC1LD0RD1LB1LB0LE0LA1LA0RC--- Raw30OneLBOneLDGrowth BB6.Agent32Raw30OneLBOneLDGrowth never
+EOF
+  cut -d' ' -f1 extra-child.manifest | sort > expected-final
+  sort "$prefix.final" > actual-final
+  diff -u expected-final actual-final
+else
+  test ! -s "$prefix.final"
+fi
 python3 extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra-child.manifest
 python3 build_dag.py proof "${JOBS:-2}"
 (cd proof; export LEAN_PATH=.:..:../deps; "$LEAN" -o "Raw30${label}Root.olean" "Raw30${label}Root.lean")

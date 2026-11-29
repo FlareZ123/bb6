@@ -1,10 +1,10 @@
 # Raw30/1LB/1RD — complete candidate cut and three source-accepted growth theorems
 
-**Current status:** all three unary-growth nonhalting theorems are source accepted: [46270290594](https://github.com/FlareZ123/bb6/actions/runs/46270290594), artifact 15313829162, SHA-256 `51e5c9a42ff5620114eee176b14785f4a4f60660e3d40374450226f29053dd95`. The independent full candidate census below additionally resolves every open leaf using finite automata, with the whole-child Lean gate still outstanding.
+**Current status:** all three unary-growth nonhalting theorems are source accepted: [46270290594](https://github.com/FlareZ123/bb6/actions/runs/46270290594), artifact 15313829162, SHA-256 `51e5c9a42ff5620114eee176b14785f4a4f60660e3d40374450226f29053dd95`. The independent full candidate census below additionally resolves every open leaf using finite automata, with the whole-child Lean gate now passed: [46273302713](https://github.com/FlareZ123/bb6/actions/runs/46273302713), artifact 15314709857, SHA-256 `2dff68c4b215e88a9f150dc7ee5b2d4be6fc6f6a1e144b8208cf5433e90e9b90`.
 
 The following three literal partial tables have an unassigned A1 slot.
 They have exact inductive nonhalting arguments for every completion,
-independent of the still-open whole 1LB/1RD Cover. The shared growth
+independent of the whole 1LB/1RD Cover. The shared growth
 source is [Raw30OneLBOneRDGrowth.lean](Raw30OneLBOneRDGrowth.lean).
 Its focused source check is run
 [46269998520](https://github.com/FlareZ123/bb6/actions/runs/46269998520);

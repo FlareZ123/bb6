@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD]
         default: OneRD
         required: true
       compact:
@@ -117,9 +117,12 @@ jobs:
             cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
           elif [[ '${{ inputs.branch }}' == OneLBOneRD ]]; then
             cp "$d/run_oneLB_oneRD.sh" "$w/run_extended.sh"
-          elif [[ '${{ inputs.branch }}' == OneLBOneLC ]]; then
+          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py} "$w/"
+            if [[ '${{ inputs.branch }}' == OneLBOneLD ]]; then
+              cp "$d/Raw30OneLBOneLDGrowth.lean" "$w/"
+            fi
           fi
       - uses: actions/upload-artifact@v4
         if: inputs.prepare_only
