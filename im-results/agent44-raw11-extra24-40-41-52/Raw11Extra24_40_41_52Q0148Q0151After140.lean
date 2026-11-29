@@ -70,6 +70,12 @@ theorem remaining_census : (prior.length, remaining.length) = (138, 134) := by
 theorem closed_codes_nodup : (closed.map tableCode).Nodup := by
   decide +kernel
 
+/-- The 134 residual Covers plus the two separately named q-parent Covers
+    account for 136 open parent obligations in total. -/
+theorem total_open_parent_obligations : remaining.length + 2 = 136 := by
+  have h := remaining_census
+  omega
+
 theorem raw11_cover_from_134 (B : Nat) (hB : 59642 ≤ B)
     (h148 : Cover (WeightedBound 6164) q0148)
     (h151 : Cover (WeightedBound 59642) q0151)
@@ -93,6 +99,7 @@ theorem raw11_cover_from_134 (B : Nat) (hB : 59642 ≤ B)
 #check member52_in_138
 #check remaining_census
 #check closed_codes_nodup
+#check total_open_parent_obligations
 #check raw11_cover_from_134
 #print axioms member24_in_138
 #print axioms member40_in_138
@@ -100,6 +107,7 @@ theorem raw11_cover_from_134 (B : Nat) (hB : 59642 ≤ B)
 #print axioms member52_in_138
 #print axioms remaining_census
 #print axioms closed_codes_nodup
+#print axioms total_open_parent_obligations
 #print axioms raw11_cover_from_134
 
 end BB6.Agent44Raw11Extra24_40_41_52Q0148Q0151After140
