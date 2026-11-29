@@ -120,7 +120,7 @@ theorem total_source_step (w : List Bool) (s : List Tok) (hn : uvLead s = false)
     have hs := blockSuffixReturn w (gTape s)
       (word (splitBlocks g).1 (gTape (splitBlocks g).2)) blank n hr
     refine Or.inr ⟨4+((blockScan false w).ticks+n+2*(bitWords (blockScan false w).out).length),
-      (blockScan false w).out ++ (splitBlocks g).1,(splitBlocks g).2,by omega,⟨g,by simpa only [p] using hg,rfl⟩,?_⟩
+      (blockScan false w).out ++ (splitBlocks g).1,(splitBlocks g).2,by omega,⟨g,by cases hp : (blockScan false w).phase <;> simpa [p,hp] using hg,rfl⟩,?_⟩
     have hc := run_comp (ValuationHazard.Ablank (word w (gTape s))) hs
     unfold atReturn word at *
     rw [bitWords_append,pairs_append]
