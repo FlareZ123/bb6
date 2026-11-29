@@ -296,4 +296,13 @@ theorem target_halt_implies_far_n13_far_n14_or_deeper
           split <;> omega
         exact ⟨t,u,v,14,hroot,by omega,hlo,hhi,Or.inr (Or.inl ⟨rfl,hgap⟩)⟩
 
+#print axioms root_run_56
+#print axioms root_run_57
+#print axioms root_run_58
+#print axioms root_run_59
+#print axioms n14_near_mass_bounds
+#print axioms n14_near_ratio_root_excluded
+#print axioms no_n14_near_thin_strip_root
+#print axioms target_halt_implies_far_n13_far_n14_or_deeper
+
 end BB6.Agent27N13NearMassGap
