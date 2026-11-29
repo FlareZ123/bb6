@@ -2,6 +2,10 @@ name: Agent23 Raw34 D1=1RD C1=1LB complete six-hole Cover
 on:
   workflow_dispatch:
     inputs:
+      resume_run:
+        description: "Failed parent run with reusable compiled children (blank: normal assembly)"
+        required: false
+        type: string
       run_code2:
         description: "Successful child run ID for B1=0LA"
         required: true
@@ -39,6 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download B1=1RA source-accepted child (existing)
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1ra
@@ -46,6 +51,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/20
       - name: Download C1RB artifact for shared E/F symmetry source
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1rb-complete
@@ -53,6 +59,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/c1rb
       - name: Download B1=0LA child
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-2
@@ -60,7 +67,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/2
       - name: Download B1=0LE child
-        if: inputs.run_code6 != ''
+        if: inputs.resume_run == '' && inputs.run_code6 != ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-6
@@ -68,6 +75,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/6
       - name: Download B1=0RA child
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-8
@@ -75,6 +83,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/8
       - name: Download B1=0RE child
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-12
@@ -82,6 +91,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/12
       - name: Download B1=1LA child
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-14
@@ -89,7 +99,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/14
       - name: Download B1=1LE child
-        if: inputs.run_code18 != ''
+        if: inputs.resume_run == '' && inputs.run_code18 != ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-18
@@ -97,6 +107,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/children/18
       - name: Download B1=1RE child
+        if: inputs.resume_run == ''
         uses: actions/download-artifact@v4
         with:
           name: a23-c1lb-b1-24
@@ -110,6 +121,7 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Regenerate only missing child sources at the current theorem revision
+        if: inputs.resume_run == ''
         env:
           RUN6: ${{ inputs.run_code6 }}
           RUN18: ${{ inputs.run_code18 }}
@@ -129,6 +141,7 @@ jobs:
             node im-results/agent23-raw34-frontier/generate-c1lb-b1child.mjs /tmp/children/18/imports /tmp/agent23-far 18 300
           fi
       - name: Merge exact source imports and compose parent
+        if: inputs.resume_run == ''
         run: |
           set -euo pipefail
           W=/tmp/a23-c1lb-parent
@@ -167,6 +180,50 @@ jobs:
             --provenance-input im-results/agent23-raw34-frontier/generate-c1lb-b1child.mjs \
             --provenance-input im-results/agent23-raw34-frontier/select-whole-slices.mjs \
             --provenance-input im-results/agent23-raw34-frontier/c1lb-growth-auto-bank.json.gz.b64 \
+            --provenance-input im-results/agent50-raw34-plan/far.cpp \
+            "$W/imports/Raw34D1RDLive9.lean" 2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDC1LB.cover'" "$W/closure.log"
+          grep -F "'BB6.Agent23Raw34D1RDLive9.cover_from_live9'" "$W/closure.log"
+      - name: Download previous failed parent artifact
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: a23-c1lb-live9
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/previous-parent
+      - name: Reuse dependency-closed compiled children and check corrected parent
+        if: inputs.resume_run != ''
+        run: |
+          set -euo pipefail
+          D=im-results/agent23-raw34-frontier
+          W=/tmp/a23-c1lb-parent
+          OLD=/tmp/previous-parent/a23-c1lb-parent
+          if [ ! -d "$OLD/build" ]; then OLD=/tmp/previous-parent; fi
+          test -d "$OLD/build"
+          test -d "$OLD/imports"
+          mkdir -p "$W/imports"
+          cp -a "$OLD/imports/." "$W/imports/"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          cp "$D/Raw34D1RDC1LB.lean" "$D/Raw34D1RDLive10.lean" "$D/Raw34D1RDLive9.lean" "$W/imports/"
+          # The failed root is never imported from the old object directory.
+          # Retain only dependency-closed objects with byte-identical copied Lean sources.
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" \
+            --manifest-only --allow-missing-objects --require-source-copy --artifact-dir "$OLD/build" \
+            --manifest "$W/reusable.json" "$W/imports/Raw34D1RDLive9.lean"
+          python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
+            --precompiled-manifest "$W/reusable.json" --precompiled-dir "$OLD/build" \
+            --manifest "$W/manifest.json" --theorem BB6.Agent23Raw34D1RDC1LB.cover \
+            --parent-table '1RB---_1RC---_0RD1LB_1LC1RD_------_------' --weighted-bound 2000 \
+            --artifact-name a23-c1lb-live9 \
+            --provenance-input "$D/Raw34D1RDC1LB.lean" \
+            --provenance-input "$D/Raw34D1RDLive10.lean" \
+            --provenance-input "$D/Raw34D1RDLive9.lean" \
+            --provenance-input "$D/generate-c1lb-b1child.mjs" \
+            --provenance-input "$D/select-whole-slices.mjs" \
+            --provenance-input "$D/c1lb-growth-auto-bank.json.gz.b64" \
             --provenance-input im-results/agent50-raw34-plan/far.cpp \
             "$W/imports/Raw34D1RDLive9.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
