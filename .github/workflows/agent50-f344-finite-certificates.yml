@@ -1,0 +1,59 @@
+name: Agent 50 F344 finite suffix and prefix certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        phase: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Regenerate exact finite certificate
+        env:
+          PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          python3 "$d/gen_finite_calls.py" "$d" "$PHASE"
+          python3 "$d/gen_phase_prefixes.py" "$d/PhasePrefixes.lean"
+          sha256sum "$d/Phase${PHASE}Calls.lean" "$d/PhasePrefixes.lean"
+      - name: Compile source closure and audit certificate theorems
+        env:
+          PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          mkdir -p /tmp/a50-f344
+          python tools/lean_compile_closure.py --workdir /tmp/a50-f344/compiled --jobs 1 \
+            --manifest /tmp/a50-f344/manifest.json --label "f344-finite-phase-$PHASE" \
+            "$d/Phase${PHASE}Calls.lean" "$d/PhasePrefixes.lean" 2>&1 | tee /tmp/a50-f344/audit.log
+          target="$(sed -n 's/^#print axioms //p' "$d/Phase${PHASE}Calls.lean")"
+          test -n "$target"
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.Phase${PHASE}.$target"
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-f344/audit.log "BB6.Agent50F344Finite.phase${PHASE}_prefix"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-finite-phase-${{ matrix.phase }}
+          path: |
+            /tmp/a50-f344/manifest.json
+            /tmp/a50-f344/audit.log
+            im-results/agent50-f344-block-transducer/Phase*Calls.lean
+            im-results/agent50-f344-block-transducer/PhasePrefixes.lean
+          retention-days: 60
+          if-no-files-found: warn
