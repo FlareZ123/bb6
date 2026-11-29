@@ -92,6 +92,31 @@ Local output, 2026-11-29:
 
 The finite experiment is exact arithmetic, not a kernel-certified exhaustive unbounded exclusion. It covers only the named first words and second lengths at most 64. A survivor is not necessarily source-reachable.
 
+## High-digit exclusion: six unbounded arithmetic families
+
+[BB429LeadingGap.lean](BB429LeadingGap.lean) was checked locally in Lean 4.36.0-rc2 with only standard axioms. Every Cantor word below 4^n has three times its value below 4^n, including arbitrary zero padding. Put A=4^k, H=4^ell, J=4^(2ell-k-2), where k and ell are the highest nonzero positions of C and B. When C begins with 10 (or is C=1), 12A<=c<=53A/4; H<=B<=4H/3. If 99*243*B²<=100F<=101*243*B², the theorem leading_gap_no_third proves that a hypothetical D=F/(216c) would obey 4J/3<D<4J, contradicting the Cantor gap. This is valid for every length satisfying 2ell>=k+2.
+
+The checked leading_gap_error_budget proves the needed relative error whenever |L|<=Lmax, 0<=P'<=S*B, B>=1 and 100(81+4Lmax+75c+cS)<=243B. For fixed first C, take the following explicit bounds from the digit definitions:
+
+    Lmax=9c²+6Q+c(23+4N+8(ell+1))
+    S=42ell+69
+    T(ell)=100(81+4Lmax+75c+cS).
+
+Indeed M<=2(ell+1), the nonnegative second digit cost is <=18ell+45+12M, and Q,N>=0. Since T is positive affine in ell, if 243*4^ell>=T(ell) and T(ell+1)-T(ell)<=3T(ell), induction shows the budget at every larger ell. Thus every fixed leading-10 first word admits a finite cutoff. The kernel-checked generic gap and budget are separate from these digit-bound substitutions and the finite enumeration.
+
+For the following six first words, evaluating this budget and completing the finite exact search below the cutoff excludes the third Cantor equation **at every second-word length**, under B=1 mod4 and the positive integer scale condition m>=1. This is a paper/computational corollary, not a formally packaged finite enumeration.
+
+| Mask | c | N | Q | cutoff ell | 243*4^ell | T(ell) | Short-search survivors |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|13|1|21|7|3981312|1709500|0|
+|9|781|3|9903|12|4076863488|2313667300|0|
+|11|829|5|10353|12|4076863488|2601387300|0|
+|33|12301|3|231471|16|1043677052928|547133252100|0|
+|41|13069|5|242889|16|1043677052928|617460652100|0|
+|43|13117|7|243435|16|1043677052928|622036231300|0|
+
+Reproduce each short search with triple_resonance_search.py --first-masks MASK --max-length CUTOFF --min-scale 1. For all six rows 2ell>=k+2 and T's slope=7400c<=3T(ell); all remaining longer words are excluded by the gap, not by extrapolating finite evidence. The short-search survivors column counts prefix and scale checks before the final Cantor test. This gives a finite decision procedure for any fixed leading-10 C, with the unbounded high-length sector proved away. It does not handle arbitrary leading-11 first words or give authentic-root closure.
+
 ## Next
 
 Prove exclusion of F(B)=216cD without a word-length cap, or characterize its solutions and subsequent return. Leading Cantor gaps give a potential complementary high-digit filter to the rigorous low-digit sieve. The authentic root must still be shown to re-enter a closed family; even the uniform return theorem alone does not establish this. Preserve this work as an intermediate result rather than promote it to a resolved holdout.
