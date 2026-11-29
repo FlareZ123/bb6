@@ -67,6 +67,8 @@ jobs:
         env:
           CANONICAL_ROOT: ${{ steps.roots.outputs.canonical }}
           RAW58_ROOT: ${{ steps.roots.outputs.raw58 }}
+          CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
+          RAW58_RUN_ID: ${{ inputs.raw58_run_id }}
         run: |
           set -euo pipefail
           out=/tmp/raw58-canonical36
@@ -130,12 +132,6 @@ jobs:
           (out / "evidence.json").write_text(json.dumps(data, indent=2) + "\n")
           PY
           cat "$out/evidence.json"
-        env:
-          CANONICAL_ROOT: ${{ steps.roots.outputs.canonical }}
-          RAW58_ROOT: ${{ steps.roots.outputs.raw58 }}
-          CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
-          RAW58_RUN_ID: ${{ inputs.raw58_run_id }}
-
       - name: Upload Raw58 Canonical36 frontier evidence
         if: always()
         uses: actions/upload-artifact@v4
