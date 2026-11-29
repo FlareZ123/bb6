@@ -1,3 +1,12 @@
+# Checkpoint 2026-11-29 21:33 UTC
+
+Lease claim 6686b2f45e03b3eb714560a65dae12aad67cf2f4 at 21:13:53.606Z, run agent36-gpt62-2026-11-29T21:13:53.606Z-d-root. Earliest release 22:23:53.606Z. Normal draw 4. Pivot from D-root replay to actual Raw41 coverage; no repeat of extensive D bounded simulation.
+
+- Raw41 cumulative 31-cylinder graft repair 2f0d65938e2cc5e748d8b3edcef9204378938518: restore only archive keys 003/014/019; existing tracked 008/047 witness files; prior run failed KeyError 047. Unified CI 46311697047 running; candidate local complement 122.
+- New exact unary recurrence proofs for child021 leaves20/21: 3715b4460a59d63c72fe2364343cfee39e01767d, locally compiled Lean 4.36.0-rc2, standard axioms propext and Quot.sound. E(a,L) left zipper 0^a 1 L, right empty. Leaf20 E(3n+3,1^(2n+3)) -> next n in 16n+35 steps; leaf21 E(2n+3,1^(n+3)) -> next n in 6n+17; blank entry20 both. Leaf2 exact first-hole at1663 E1; 82 FAR others. Integrated generation and verification 09b7d433ac777e7cb7e1ce523a132a2535f0e759, 24c1ceb0464a8c1e6452c93debfc38ab6586f8ca; source run 46312479876 queued. Bound2000.
+- Child093 six prior manual proofs now integrated with FAR/AutoPump (18a4345a27b630949afd4b4335d4e37afe8fd81e, accee465dd030216c6433174e4b4f477ec9e6988). Source run 46312030524 success; dispatched kernel verify. Child033 already accepted 46253397685 artifact15307558284. None of these three included in unified122; after acceptance can reduce to119 at bound2000. No global Canonical37 decrement claimed.
+- Local Lean and accepted canonical77 artifact plus child033 object closure available this session under /tmp/canonical77 and /tmp/raw41-033-certified. Next novel targets 13/111/43 or exact remaining children. Reuse previous archive 001/004/009/018/022 rather than rediscover.
+
 # Final checkpoint and orderly release — 2026-11-29 15:35:05 UTC
 
 ## Lease and lifecycle
