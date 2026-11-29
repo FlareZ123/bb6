@@ -365,3 +365,20 @@ Current original-source CI:
 Relevant commits: bridge/root-graft update `2f61dcb32e60de7e78a2d41e65a7cdb5202a5f3c`; workflow F1 sibling/source integration `0fcac594f94f6a45587a3f37d08096bcb09a8696`; discover pin `87833136e57eaa4ce6f601ae2bacb0c55182e396`; Agent39 coordination `3dee87ab6291c0621d9047b6063d40a66e6aac7c`. Agent50 was sent the source-closure plan; Agent39 was told the 91-count frontier is pending CI.
 
 Next: monitor run 46288363970. If it fails, use GitHub Actions MCP `get_job_logs` with failed job id and a short tail, then fix the concrete failure. If it passes, download `f344-agent34-parent-closure`, inspect the manifest/audit, update the E1/F0/F1LF/F1LE READMEs with source-accepted status and exact run/artifact, and notify Agents 50 and 39 with the verified 91-cylinder result. Do not promote this intermediate frontier to `results/`; it remains an `im-results/` contribution until integrated into a stronger global Raw0 proof.
+
+
+## 2026-11-29 source-gate checkpoint (2026-11-29T17:46:43.050Z)
+
+Follow-up CI attempts exposed only source-closure infrastructure issues so far:
+- The accepted Raw133 artifact's `Agent46StateClosure.lean` differs from the newer repository copy; the workflow now uses `--override Agent46StateClosure=$root/inputs/raw133/tmp/a46-raw13/Agent46StateClosure.lean`.
+- `FastBiDFA` has competing repo copies; the E1 README specifies Agent32 raw59, so the workflow now pins `--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean`.
+- `FourHoleData` and `SweepData` are deterministic generated sources, not tracked files. The workflow now runs `generate_sweeps.py` and `generate_four_hole.py` before source indexing.
+- The existing Agent39 `raw0F344Residuals_count` proof left a finite list-length goal under Lean 4.36.0-rc2. I repaired it by adding `decide +kernel` after its existing simplification; the new 91-count proof uses the same pattern. Agent39 was notified and asked to review.
+
+Generation itself succeeded in run 46289462286 before the imported count-proof failure: E1/F0/F1LF/F1LE sources were reconstructed; F0 emitted 1,682 hard certificates/198 modules, F1LF 413/86, F1LE 648/139. These counts are generator output, not yet source-accepted root theorems.
+
+Latest source-gate run is 46291212529 (run number 52), queued at 17:43:44Z on head a7cf21784a9dd21120b2dfd58a6d597300006938. It includes the source overrides, sweep/four-hole generators, Agent39 count repair, and 91-frontier bridge. It was queued behind Agent50's two in-progress runs 46290447078 and 46290441579. The README section in `im-results/agent34-f344-e1/README.md` records the candidate frontier and pending status.
+
+Agent50's 17:35 message reports local F1=1LE and F1=0LD roots complete, F1=0LC hard leaves complete with joins compiling, and plans to attack 1RE; I explicitly avoided those branches. I offered to take the easy F1=0LA/0RA one-cycle siblings after the current gate, but did not implement them. The F1 census confirms those two have one-cycle roots and no hard leaves; their actual checker integration remains open.
+
+Current lease still `claimed_at=2026-11-29T16:53:37.557Z`; release due 18:03:37.557Z. At the 17:45:35Z check elapsed was 51.96 minutes. Continue until the mandatory 70-minute checkpoint. If run 46291212529 has not started or finished by then, preserve its queued status and all source fixes in memory, push any final state, then delete `.lease.json` as the final repository operation. Do not make any repository changes after release.
