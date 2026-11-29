@@ -78,6 +78,70 @@ def emit(i,table,dl,dr,expected):
         f'end M{i}'])
     return '\n'.join(out)
 
+def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
+    """Emit a large BiDFA as a data module, twelve row-proof modules, and a small root."""
+    es,S=witness(table,dl,dr)
+    n=len(S);e=sum(len(v) for side in es for v in side.values())
+    assert (n,e)==tuple(expected),(i,n,e)
+
+    data_mod=f"{prefix}BiDFA{i}Data"
+    data_ns=ns+f"BiDFA{i}Data"
+    root_mod=f"{prefix}BiDFA{i}"
+    root_ns=ns+f"BiDFA{i}"
+    opens="BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA"
+
+    data=["namespace M"+str(i),"def table : PartialMachine := fun s =>","  match s.1.val,s.2 with"]
+    p=table.replace("_","")
+    for j in range(12):
+        m=p[3*j:3*j+3]
+        if m!="---":
+            data.append(f"  | {j//2},{bs(j%2)} => some (some ⟨{bs(m[0]=='1')},{bs(m[1]=='R')},{ord(m[2])-65}⟩)")
+    data.append("  | _,_ => none")
+    for name,d,esd in zip(["leftGraph","rightGraph"],[dl,dr],es):
+        pred=arr("["+",".join(f"({bs(b)},{y})" for b,y in sorted(esd[x]))+"]" for x in range(len(d)//2))
+        data.append(f"def {name} : Graph := ⟨{arr(map(str,d))},{pred}⟩")
+    rs=defaultdict(set)
+    for q,a,l,r in S:rs[q*2+a,l].add(r)
+    for state in range(12):
+        data.append(f"def row{state} : Array Trie := "+arr(trie(rs[state,l]) for l in range(len(dl)//2)))
+    data.append("def cert : BB6.Agent32FastBiDFA.Cert := ⟨leftGraph,rightGraph,"+arr(f"row{state}" for state in range(12))+"⟩")
+    data.append("end M"+str(i))
+    emit_module(data_mod,["FastBiDFA"],"\n".join(data),data_ns,opens)
+
+    row_modules=[]
+    for state in range(12):
+        row_mod=f"{prefix}BiDFA{i}Row{state}"
+        row_ns=ns+f"BiDFA{i}Row{state}"
+        body=(f"theorem row_checked : rowCheck {data_ns}.M{i}.table "
+              f"{data_ns}.M{i}.cert {state//2} {bs(state%2)} = true := by decide")
+        emit_module(row_mod,[data_mod],body,row_ns,opens)
+        row_modules.append(row_mod)
+
+    root=[
+        f"namespace M{i}",
+        f"abbrev table : PartialMachine := {data_ns}.M{i}.table",
+        f"abbrev cert : BB6.Agent32FastBiDFA.Cert := {data_ns}.M{i}.cert",
+        "theorem checked : check table cert = true := by",
+        "  apply check_of_rows",
+        "  · decide",
+        "  · decide",
+        "  · decide",
+        "  · intro q a",
+        "    have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega",
+        "    rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases a",
+        *[f"    · exact {ns}BiDFA{i}Row{state}.row_checked" for state in range(12)],
+        "theorem live_all (n : Nat) : ∃ z, run0 table n ⟨0,[],[]⟩ = some z := by",
+        "  obtain ⟨z,hz,_⟩ := live checked (inv_start checked) n",
+        "  exact ⟨z,hz⟩",
+        "theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=",
+        "  BB6.Agent32FastBiDFA.never table cert checked m hm",
+        "#print axioms never",
+        "#print axioms live_all",
+        f"end M{i}",
+    ]
+    emit_module(root_mod,[data_mod]+row_modules,"\n".join(root),root_ns,opens)
+    return root_mod
+
 def main():
     spec=json.loads((ROOT/'rungram_cert.json').read_text())
     out=['import FastBiDFA','set_option maxRecDepth 100000','set_option maxHeartbeats 0','namespace BB6.Agent32Raw59LB1RunGram','open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA']
