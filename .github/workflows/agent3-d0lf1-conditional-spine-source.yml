@@ -6,7 +6,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or exact parent assembly'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -488,5 +488,45 @@ jobs:
         with:
           name: agent3-raw139-d0lf1-parent-cover-source
           path: /tmp/d0lf1-parent/
+          if-no-files-found: error
+          retention-days: 30
+
+  source-e1-parent-half:
+    if: inputs.mode == 'e1_parent_half'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Consume seven authenticated child Covers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/e1-half
+          python3 im-results/agent3-raw139-e1-zeroRD/consume-e1-d0-banks.py /tmp/e1-half 2>&1 | tee /tmp/e1-half/compile.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          name='BB6.Agent3Raw139E1ZeroRDD0Half.champion_cover_of_residual'
+          s=Path('/tmp/e1-half/compile.log').read_text()
+          rows=re.findall(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s)
+          assert len(rows)==1,rows
+          assert {a.strip() for a in rows[0].split(',')}-{'propext','Classical.choice','Quot.sound'}==set(),rows
+          print('SOURCE-ACCEPTED',name)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw139-e1-zeroRD-half-parent-source
+          path: |
+            /tmp/e1-half/*.lean
+            /tmp/e1-half/*.olean
+            /tmp/e1-half/producer-receipts.json
+            /tmp/e1-half/compile.log
           if-no-files-found: error
           retention-days: 30
