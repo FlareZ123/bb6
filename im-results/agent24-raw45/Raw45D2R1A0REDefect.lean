@@ -112,7 +112,7 @@ theorem finish (a j : Nat) :
   | succ j ih =>
     have h1 : run0 table (4*a+12) (defect a (j+1)) =
         some (defect (a+2) j) := by
-      simpa only [defect,rep,Z,List.append_assoc,List.cons_append] using
+      simpa only [defect,rep,Z,List.append_assoc,List.cons_append,List.nil_append] using
         shift a ([false]++rep Z j++[true,true])
     have H := join0 h1 (ih (a+2))
     have e : a+2+2*j+3 = a+2*(j+1)+3 := by omega
