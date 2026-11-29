@@ -67,5 +67,13 @@
   "branch": 14,
   "ordinaryBound": 878,
   "unresolvedCount": 24,
-  "detailCount": 92
+  "detailCount": 92,
+  "witnessCount": 2063,
+  "witnessCounts": {
+    "ngram": 1971,
+    "far": 73,
+    "last": 15,
+    "ngramx": 3,
+    "ray": 1
+  }
 }
