@@ -1,0 +1,13 @@
+# Raw132 E0=1LD: hard-leaf candidate witnesses
+# IDs correspond to 1-based lines of LD-residuals.tsv (excluding header).
+# FAR: reflection flag then DFA transitions. Pair: independently parameterized stack summaries.
+18 far 00102310400
+17 far 00102310402
+19 far 00102131412
+15 far 001230122
+1 pair run 2 3 2 2 4 block 3 2 1 4 0 495
+12 pair block 1 8 1 5 6 block 3 8 3 1 1 5897
+14 pair block 3 2 3 1 0 block 3 2 2 1 0 3793
+16 pair block 3 8 1 1 0 block 3 8 1 5 5 2732
+4 pair block 2 7 2 2 3 block 2 7 2 3 0 11968
+2 pair run 3 2 3 1 4 pref=0 mod=3 run 4 3 1 2 1 pref=9 mod=6 575
