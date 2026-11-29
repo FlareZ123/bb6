@@ -26,6 +26,40 @@ open BB6.Agent27ThreeStepN13Source
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
+theorem root_run_56 : run 56 = some (HighLevelState.D 8576616 959138) := by
+  decide +kernel
+
+theorem root_run_57 : run 57 = some (HighLevelState.D 7617466 2877458) := by
+  decide +kernel
+
+theorem root_run_58 : run 58 = some (HighLevelState.D 4740000 8632418) := by
+  decide +kernel
+
+theorem root_run_59 : run 59 = some (HighLevelState.D 3892414 14220033) := by
+  decide +kernel
+
+theorem root_run_60 : run 60 = some (HighLevelState.D 10327618 11677272) := by
+  decide +kernel
+
+theorem root_run_61 : run 61 = some (HighLevelState.D 1349644 30982903) := by
+  decide +kernel
+
+theorem root_run_62 : run 62 = some (HighLevelState.D 29633260 4048956) := by
+  decide +kernel
+
+theorem root_run_63 : run 63 = some (HighLevelState.D 25584296 12146906) := by
+  decide +kernel
+
+theorem root_run_64 : run 64 = some (HighLevelState.D 13437378 36440768) := by
+  decide +kernel
+
+theorem root_run_65 : run 65 = some (HighLevelState.D 23003382 40312177) := by
+  decide +kernel
+
+theorem root_run_66 : run 66 = some (HighLevelState.D 17308788 69010188) := by
+  decide +kernel
+
+
 /-- The n=13 near 7:4 strip forces the total root mass into this narrow
 interval.  The constants are exact integer roundings of
 (11*m ± 350)/4 over 3^12-3 ≤ m ≤ 3^13-4. -/
@@ -242,34 +276,6 @@ theorem no_n13_thin_strip_root (t u v : Nat)
 
 /-- Since all n=13 root strips are empty, any target halt has scale n≥14;
 the n=14 near branch is also removed, leaving n=14 far or n≥15. -/
-theorem target_halt_implies_far_n14_or_deeper
-    (hh : BusyBeaver.IsHalt target) :
-    ∃ t u v n, run t = some (HighLevelState.D u v) ∧
-      14 <= n ∧ 3^(n-1)-3 <= min u v ∧ min u v+3 < 3^n ∧
-      ((n = 14 ∧ absDiff (max u v) (13*min u v) <= 579) ∨
-       (15 <= n ∧ thinStrip u v n)) := by
-  obtain ⟨t,u,v,n,hroot,hn,hlo,hhi,hcase⟩ :=
-    target_halt_implies_far_n13_or_deeper hh
-  rcases hcase with h13far | h14plus
-  · have ⟨h13,hgap⟩ := h13far
-    subst n
-    have h13lo : 3^12-3 = 531438 := by decide
-    have h13hi : 3^13 = 1594323 := by decide
-    rw [h13lo] at hlo
-    rw [h13hi] at hhi
-    have hmhi : min u v <= 1594319 := by omega
-    exact (n13_far_ratio_root_excluded t u v hroot hlo hmhi hgap).elim
-  · obtain ⟨h14,hs⟩ := h14plus
-    by_cases h15 : 15 <= n
-    · exact ⟨t,u,v,n,hroot,by omega,hlo,hhi,Or.inr ⟨h15,hs⟩⟩
-    · have hn14 : n = 14 := by omega
-      subst n
-      have hfar := no_n14_near_thin_strip_root t u v hroot hlo hhi hs
-      have hgap : absDiff (max u v) (13*min u v) <= 579 := by
-        unfold absDiff
-        split <;> omega
-      exact ⟨t,u,v,14,hroot,by omega,hlo,hhi,Or.inl ⟨rfl,hgap⟩⟩
-
 /-! ## n=14 near-strip extension
 
 The same mass-window argument eliminates the n=14 near 7:4 strip.  Only
@@ -277,19 +283,6 @@ four additional root checkpoints are needed; the existing n=11/n=12
 module supplies steps 52--55 and step 51.
 -/
 
-theorem root_run_56 : run 56 = some (HighLevelState.D 8576616 959138) := by
-  decide +kernel
-
-theorem root_run_57 : run 57 = some (HighLevelState.D 7617466 2877458) := by
-  decide +kernel
-
-theorem root_run_58 : run 58 = some (HighLevelState.D 4740000 8632418) := by
-  decide +kernel
-
-theorem root_run_59 : run 59 = some (HighLevelState.D 3892414 14220033) := by
-  decide +kernel
-
-/-- The n=14 near 7:4 strip forces the total root mass into this interval. -/
 theorem n14_near_mass_bounds (m L : Nat)
     (hmLo : 1594320 <= m) (hmHi : m <= 4782965)
     (hgap : absDiff (4*L) (7*m) <= 373) :
@@ -427,6 +420,34 @@ theorem target_halt_implies_far_n13_far_n14_or_deeper
           split <;> omega
         exact ⟨t,u,v,14,hroot,by omega,hlo,hhi,Or.inr (Or.inl ⟨rfl,hgap⟩)⟩
 
+theorem target_halt_implies_far_n14_or_deeper
+    (hh : BusyBeaver.IsHalt target) :
+    ∃ t u v n, run t = some (HighLevelState.D u v) ∧
+      14 <= n ∧ 3^(n-1)-3 <= min u v ∧ min u v+3 < 3^n ∧
+      ((n = 14 ∧ absDiff (max u v) (13*min u v) <= 579) ∨
+       (15 <= n ∧ thinStrip u v n)) := by
+  obtain ⟨t,u,v,n,hroot,hn,hlo,hhi,hcase⟩ :=
+    target_halt_implies_far_n13_or_deeper hh
+  rcases hcase with h13far | h14plus
+  · have ⟨h13,hgap⟩ := h13far
+    subst n
+    have h13lo : 3^12-3 = 531438 := by decide
+    have h13hi : 3^13 = 1594323 := by decide
+    rw [h13lo] at hlo
+    rw [h13hi] at hhi
+    have hmhi : min u v <= 1594319 := by omega
+    exact (n13_far_ratio_root_excluded t u v hroot hlo hmhi hgap).elim
+  · obtain ⟨h14,hs⟩ := h14plus
+    by_cases h15 : 15 <= n
+    · exact ⟨t,u,v,n,hroot,by omega,hlo,hhi,Or.inr ⟨h15,hs⟩⟩
+    · have hn14 : n = 14 := by omega
+      subst n
+      have hfar := no_n14_near_thin_strip_root t u v hroot hlo hhi hs
+      have hgap : absDiff (max u v) (13*min u v) <= 579 := by
+        unfold absDiff
+        split <;> omega
+      exact ⟨t,u,v,14,hroot,by omega,hlo,hhi,Or.inl ⟨rfl,hgap⟩⟩
+
 #print axioms root_run_56
 #print axioms root_run_57
 #print axioms root_run_58
@@ -548,28 +569,6 @@ theorem target_halt_implies_n15_or_deeper
 
 /-! ## n=15 near-strip extension -/
 
-theorem root_run_60 : run 60 = some (HighLevelState.D 10327618 11677272) := by
-  decide +kernel
-
-theorem root_run_61 : run 61 = some (HighLevelState.D 1349644 30982903) := by
-  decide +kernel
-
-theorem root_run_62 : run 62 = some (HighLevelState.D 29633260 4048956) := by
-  decide +kernel
-
-theorem root_run_63 : run 63 = some (HighLevelState.D 25584296 12146906) := by
-  decide +kernel
-
-theorem root_run_64 : run 64 = some (HighLevelState.D 13437378 36440768) := by
-  decide +kernel
-
-theorem root_run_65 : run 65 = some (HighLevelState.D 23003382 40312177) := by
-  decide +kernel
-
-theorem root_run_66 : run 66 = some (HighLevelState.D 17308788 69010188) := by
-  decide +kernel
-
-/-- The n=15 near 7:4 strip forces the total root mass into this interval. -/
 theorem n15_near_mass_bounds (m L : Nat)
     (hmLo : 4782966 <= m) (hmHi : m <= 14348903)
     (hgap : absDiff (4*L) (7*m) <= 396) :
