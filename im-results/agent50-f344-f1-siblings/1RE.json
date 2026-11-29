@@ -1,0 +1,31 @@
+{
+  "move": "1RE",
+  "name": "OneRE",
+  "hard": 2036,
+  "nodes": 64321,
+  "direct": {
+    "919": [
+      "F1OneRE919",
+      "BB6.Agent50F344F1.OneRE919.never",
+      "1RB0RC0LA---1LD0RE1LE1LC1RF0LD1RA1RE"
+    ],
+    "1472": [
+      "F1OneRE1472",
+      "BB6.Agent50F344F1.OneRE1472.never",
+      "1RB0RC0LA---1LD1RD1LE1RA1RF0LE0RC1RE"
+    ],
+    "1482": [
+      "F1OneRE1482",
+      "BB6.Agent50F344F1.OneRE1482.never",
+      "1RB0RC0LA---1LD1RD1LE1RA1RF0LE1LD1RE"
+    ]
+  },
+  "sha256": {
+    "1RE.tsv": "7049032026d21f08ce0a3620a9adce989ea74d2045476620b2bfaae055112dfb",
+    "unknown.tsv": "904a08ad75038e64c43483642acea8e496e059f49961901a5822265e1dc6301d",
+    "ngram.tsv": "2f7f4fb5b1a1e0ad55f4aae517bc719858e613b38d853904c75e0847f27728e7",
+    "run.tsv": "69bc14c3b0e21421d5dbb7e7ee2846513a91dde9d853b3423313b4e05347c4a5",
+    "runmiss.tsv": "702e07adf2c4ed1609796d02d0f70e460c33a4f5cdc45257fd8a212863b8ff94"
+  },
+  "root_sha256": "dc2454b996aa154a96951dc4ea1a0d00f5eab3c7f92ed19ccd513af6c10608fa"
+}
