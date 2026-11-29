@@ -10,6 +10,8 @@ D0=1LD, D1=1LA. A1 and E0 identify the particular five-hole child.
 | 1LE | 0RE | 671 | 1655 | 1604 | 46 | 1 | 4 | 0 |
 | 0LE | 0RE | 689 | 1282 | 1193 | 89 | 0 | 0 | 0 |
 | 0LE | 1RE | 9475 | 2048 | 1865 | 180 | 0 | 1 | 2 |
+| 0LE | 1RB | 3107 | 2724 | 2419 | 298 | 0 | 5 | 2 |
+| 0LE | 0RB | 7152 | 2655 | 2442 | 207 | 0 | 4 | 2 |
 | 1LE | 0RB | 5091 | 2101 | 1977 | 117 | 1 | 4 | 2 |
 | 1LE | 0RC | 5643 | 2364 | 2259 | 93 | 0 | 10 | 2 |
 
@@ -21,7 +23,15 @@ Raw40E0Four.prune_sound is source-accepted by CI run
 [46191252714](https://github.com/FlareZ123/bb6/actions/runs/46191252714).
 The fifth exact child A1=0LE, E0=1RE is source-accepted by
 [46191744092](https://github.com/FlareZ123/bb6/actions/runs/46191744092);
-its current source is byte-identical to the audited run revision.
+its current source is byte-identical to the audited run revision. The sixth
+child A1=0LE, E0=1RB is source-accepted by
+[46209571554](https://github.com/FlareZ123/bb6/actions/runs/46209571554),
+and the seventh child A1=0LE, E0=0RB by
+[46220018975](https://github.com/FlareZ123/bb6/actions/runs/46220018975).
+Thus seven individual E0 child exact proofs now have original-source audits.
+The E0Seven aggregate and 67-residual count are under audit in
+[46231272694](https://github.com/FlareZ123/bb6/actions/runs/46231272694);
+do not claim the aggregate or its parent consumer until that audit passes.
 These are local Raw40 results, not a global Cover.
 
 The universal upper bounds apply to TNFQuotientCompatible completions
@@ -40,9 +50,9 @@ delay zero:
 The 5090/5642 move witnesses use the zipper simulation and its proved
 transport to the ordinary machine semantics, reducing kernel normalization.
 
-## Sixth child: A1=0LE, E0=0RF
+## Next candidate: A1=0LE, E0=0RF
 
-The complete candidate audit has 4,080 open canonical leaves: 3,974 FAR, 100 compact, five translated cycles, and one symbolic nonhalting proof (leaf 811, previously locally kernel-checked). The ordinary 899-move witness `1RB0LE_1RC0RA_0RD0RE_1LD1LA_0RF0LA_1RAHHH` reaches its first halt at step 900 with zero blank delay. A fresh local replay independently confirmed the exact first halt and each of the five translated-cycle records. The full enumeration and all compact assignments were reproduced; the frozen recipe covers all open IDs exactly once. Candidate weighted maximum 900; universal Lean audit and exactness theorem are pending, so this child is not included in the four accepted local bounds above.
+The complete candidate audit has 4,080 open canonical leaves: 3,974 FAR, 100 compact, five translated cycles, and one symbolic nonhalting proof (leaf 811, previously locally kernel-checked). The ordinary 899-move witness `1RB0LE_1RC0RA_0RD0RE_1LD1LA_0RF0LA_1RAHHH` reaches its first halt at step 900 with zero blank delay. A fresh local replay independently confirmed the exact first halt and each of the five translated-cycle records. The full enumeration and all compact assignments were reproduced; the frozen recipe covers all open IDs exactly once. Candidate weighted maximum 900; universal Lean audit and exactness theorem are pending, so this child is not included in the seven source-accepted child proofs above. Two original-source attempts, [46220113579](https://github.com/FlareZ123/bb6/actions/runs/46220113579) and [46220898477](https://github.com/FlareZ123/bb6/actions/runs/46220898477), reached compact ID M2590 and then ended with runner shutdown / exit 143, without a Lean diagnostic. This is an infrastructure interruption, not a mathematical counterexample.
 
 `prepare_e0rf_recipe.py` reconstructs the exact recipe using pinned enumeration and FAR-assignment hashes, frozen compact parameters and the checksum-restored leaf-811 proof. Then `prepare_e0_child.py 0LE 0RF` produces the same kind of original-source audit as the four preceding children. `Raw40A0LEE00RFExact.lean` supplies the explicit attainment witness and exactness theorem candidate. Use the existing shared source-closure workflow with this root and `.exact_weighted`, minimum 1. No new workflow or global roster decrement.
 
@@ -55,9 +65,11 @@ theorem_suffix=.exact_weighted, minimum_theorems=1.
 For the combined root Raw40E0Four.lean choose theorem_suffix=.prune_sound,
 minimum_theorems=1. Run 46191252714 source-accepted that theorem.
 For Raw40E0Five.lean and Raw40TenFamilyE0Count.lean use the same
-raw40-e0-child profile; it regenerates the additional 0LE/1RE recipe.
-The count target is conditional on the ten-family candidate list and
-does not replace its still-required soundness proof. No new workflow.
+raw40-e0-child profile; the count root regenerates the required E0 recipes.
+The current seven-child count target is `.prune_sound_and_count_seven`,
+minimum 1, run 46231272694. The count is conditional on the ten-family
+candidate list and does not replace its still-required soundness proof.
+No new workflow.
 
 Source generation uses the checked-in enumerator, frozen certificate
 recipes, compact generator and certify_modular.py. All open leaf IDs
@@ -96,9 +108,11 @@ Raw40E0Four.prune_sound takes an arbitrary canonical frontier and ambient
 bound B >= 5643, and is source-accepted by CI 46191252714 with the
 standard Lean axiom profile. Raw40E0Five extends the filter with the
 source-accepted A1=0LE/E0=1RE child at ambient bound B >= 9475.
-Raw40TenFamilyE0Count states the resulting 69-entry count on the
-ten-family candidate list; it does not prove that list sound. The
-full Raw40TenFamilyE0Refinement still needs source-closure acceptance.
+Raw40TenFamilyE0Count now states the seven-child 67-entry count on the
+ten-family candidate list. Its original-source audit is run 46231272694
+and remains pending; the count is conditional and does not prove that list
+sound. Raw40TenFamilyE0Refinement composes E0Seven with the ten-family parent
+refinement, but still needs full source-closure acceptance.
 No parent or global roster decrement is claimed.
 
 This is substantive progress on Raw40 coverage, not a determination of
