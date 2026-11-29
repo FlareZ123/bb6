@@ -21,7 +21,7 @@ def preCost (v h : Nat) : Nat :=
 theorem ee_to_a (v h : Nat) :
     ObsEq (run (preCost v h)
       (DRegularSource.sourceSection ⟨9*(3*v)+7,h+3,1⟩))
-      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*h+3) ys) := by
+      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*h+3) BB6.Agent35APacketGeneral.ys) := by
   have ha : 64*(3*v)+33 = 3*k v+3 := by
     dsimp [k]
     omega
@@ -41,7 +41,7 @@ theorem q_mod0_source (v u : Nat) :
   have hA :
       ObsEq
         (run (BB6.Agent35PacketAZero.duration (k v) 2 (2*u+1))
-          (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u)+3) ys))
+          (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u)+3) BB6.Agent35APacketGeneral.ys))
         (DRegularSource.sourceSection (outZero v u)) := by
     have hp : 2*(3*u)+3 = 3*(2*u+1) := by omega
     rw [hp]
@@ -52,7 +52,7 @@ theorem q_mod0_source (v u : Nat) :
     have hAobs :
         ObsEq
           (run (BB6.Agent35PacketAZero.duration (k v) 2 (2*u+1))
-            (BB6.Agent31PacketSource.packet (3*k v+3) 2 (3*(2*u+1)) ys))
+            (BB6.Agent31PacketSource.packet (3*k v+3) 2 (3*(2*u+1)) BB6.Agent35APacketGeneral.ys))
           (DRegularSource.sourceSection
             ⟨8*k v+17+2*2+8*(2*u+1),0,0⟩) := by
       rw [hAraw]
@@ -63,7 +63,7 @@ theorem q_mod0_source (v u : Nat) :
       (preCost v (3*u))
       (BB6.Agent35PacketAZero.duration (k v) 2 (2*u+1))
       (DRegularSource.sourceSection ⟨9*(3*v)+7,3*u+3,1⟩)
-      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u)+3) ys)
+      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u)+3) BB6.Agent35APacketGeneral.ys)
       (DRegularSource.sourceSection (outZero v u))
       hpre hA)
 
@@ -81,7 +81,7 @@ theorem q_mod1_source (v u : Nat) :
   have hA :
       ObsEq
         (run (BB6.Agent35APacketGeneral.duration (k v) 2 (2*u+1))
-          (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+1)+3) ys))
+          (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+1)+3) BB6.Agent35APacketGeneral.ys))
         (DRegularSource.sourceSection (outOne v u)) := by
     have hp : 2*(3*u+1)+3 = 3*(2*u+1)+2 := by omega
     rw [hp]
@@ -94,7 +94,7 @@ theorem q_mod1_source (v u : Nat) :
       (preCost v (3*u+1))
       (BB6.Agent35APacketGeneral.duration (k v) 2 (2*u+1))
       (DRegularSource.sourceSection ⟨9*(3*v)+7,3*u+4,1⟩)
-      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+1)+3) ys)
+      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+1)+3) BB6.Agent35APacketGeneral.ys)
       (DRegularSource.sourceSection (outOne v u))
       hpre hA)
 
@@ -112,7 +112,7 @@ theorem q_mod2_source (v u : Nat) :
   have hA :
       ObsEq
         (run (BB6.Agent35APacketUnary.duration (k v) 2 (2*u+2))
-          (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+2)+3) ys))
+          (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+2)+3) BB6.Agent35APacketGeneral.ys))
         (DRegularSource.sourceSection (outTwo v u)) := by
     have hp : 2*(3*u+2)+3 = 3*(2*u+2)+1 := by omega
     rw [hp]
@@ -125,7 +125,7 @@ theorem q_mod2_source (v u : Nat) :
       (preCost v (3*u+2))
       (BB6.Agent35APacketUnary.duration (k v) 2 (2*u+2))
       (DRegularSource.sourceSection ⟨9*(3*v)+7,3*u+5,1⟩)
-      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+2)+3) ys)
+      (BB6.Agent31PacketSource.packet (3*k v+3) 2 (2*(3*u+2)+3) BB6.Agent35APacketGeneral.ys)
       (DRegularSource.sourceSection (outTwo v u))
       hpre hA)
 
