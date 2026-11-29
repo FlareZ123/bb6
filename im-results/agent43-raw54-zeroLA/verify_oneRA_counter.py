@@ -87,6 +87,9 @@ def I(n):
 def Q(n):
     return cfg((3, 3) + (2,)*n + add_first(E(n+1), 4))
 
+def J(n):
+    return cfg((7,) + (2,)*(n+1) + (0,) + E(n+1))
+
 def D(n):
     # rawstep's left string includes the current cell; the Lean O.l stack
     # starts immediately to its left. At this boundary the current cell is 1.
@@ -109,7 +112,10 @@ def verify(limit=50):
             assert run(p, P(n), prefix) == D(n), (name, n, "P->D")
             assert run(p, D(n), carry) == I(n), (name, n, "D->I")
             assert run(p, I(n), 7) == Q(n), (name, n, "I->Q")
-            assert run(p, Q(n), qi) == P(n+1), (name, n, "Q->P")
+            qj = 14*n + 41 if name == "A" else 16*n + 43
+            assert run(p, Q(n), qj) == J(n), (name, n, "Q->J")
+            assert run(p, J(n), 7) == P(n+1), (name, n, "J->P")
+            assert qj + 7 == qi
         print(f"{name}: seed and all three macros verified for n < {limit}")
     print("All checks are finite computational evidence, not a proof.")
 
