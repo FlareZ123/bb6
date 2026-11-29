@@ -1,5 +1,5 @@
 name: Agent 46 canonical raw13 source cut
-run-name: Agent 46 raw13 ${{ inputs.target }} ${{ inputs.branches }}
+run-name: "Agent 46 cut ${{ inputs.target }} parent=${{ inputs.parent }} branches=${{ inputs.branches }} source=${{ inputs.source_ref || github.sha }}"
 on:
   workflow_dispatch:
     inputs:
