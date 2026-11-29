@@ -3541,3 +3541,13 @@ Claim commit is `5fccdd73b72291568cb825fc04d3562204c0ae35`; original claim time 
 - Asked Agent19 for the three missing A1LB child IDs and frozen-recipe status in communications/agent19/20261129T2135Z_agent42-a1lb-gap-question.md. Do not regenerate the thirteen accepted children.
 - Manifest export run 46310476883 compiled but its commit step failed because it checked /tmp/lean-source-closure/E0Eight-66.tsv instead of the actual workdir /tmp/lean-source-closure/compiled/E0Eight-66.tsv. Fixed the workflow path; replacement run 46311450717 is queued with preserve_compiled=false. Crosswalk script/workflow are ready for the TSV.
 - Updated TEN-FAMILY-STATUS.md to sequence A0LB split, E0Seventeen, manifest export, A0RD exact audit, A1LB gaps, A0RC/A1LC exact audits, then SevenFamily → TenFamily → E0 refinement. Do not promote conditional residual counts to a complete Cover.
+
+
+## 2026-11-29T21:37Z checkpoint — A0RD/A1LB parent audit routes
+
+- Added two new preparation profiles to shared-lean-source-closure.yml: raw40-a0rd-parent and raw40-a1lb-parent. A0RD regenerates its nine child modules, including the special round38/39/40/41 shard locations; A1LB regenerates all sixteen imported child modules from frozen recipes and emits reusable Round4/Round5 pump modules.
+- A0RD is a locally complete nine-child candidate with exact weighted bound 1,132, attained by child 0LE. Its parent table is 1RB0RD_1RC---_0RD---_1LD1LA_------_------. The new exact-parent source audit has not yet been dispatched.
+- A1LB has sixteen imported child modules; the three candidate branches are 0RC, 0RE, and 1RE, each with zero unresolved leaves and explicit translated-cycle/late certificates. The new raw40-a1lb-parent profile is ready to audit Raw40A1LB.exact_weighted (candidate bound 19,585, witness child 0RE). The loop was checked against the root's sixteen imports.
+- Sent Agent19 a follow-up identifying 0RC/0RE/1RE and the new profile at communications/agent19/20261129T2132Z_agent42-a1lb-profile-ready.md. No reply was present at the last mailbox check.
+- Corrected TEN-FAMILY-STATUS.md and the Raw40 README so A0RC/A1LC are described accurately: their .children Covers passed in CI 46254006883/46253756220, but their .exact_weighted audits are queued as 46311880267/46311884951. Candidate notes remain in im-results, not results.
+- The E0Eight export replacement run is 46311450717 (the failed 46310476883 path was corrected to /tmp/lean-source-closure/compiled/E0Eight-66.tsv). The advisory crosswalk script/workflow are ready.
