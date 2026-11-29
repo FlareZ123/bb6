@@ -166,7 +166,7 @@ class ExportCanonical37Tests(unittest.TestCase):
             root_source.parent.mkdir(parents=True, exist_ok=True)
             root_source.write_text("theorem exact_at_champion_score : True := True.intro\n")
             (work / "Raw39KernelBridge.lean").write_text(
-                "import Raw39LAComplete\nimport A10Raw39SliceChunk0000\n"
+                "import Raw39LAComplete\nimport Canonical40Extra57\nimport A10Raw39SliceChunk0000\n"
             )
             (work / "Raw47KernelBridge.lean").write_text(
                 "import Raw39KernelBridge\nimport A50Raw47SliceChunk0000\n"
@@ -208,6 +208,53 @@ class ExportCanonical37Tests(unittest.TestCase):
             (evidence / "raw39-parent-accepted.json").write_text(json.dumps(raw39_parent))
             (evidence / "raw39-la-source-manifest.json").write_text(json.dumps(raw39_source_manifest))
             (evidence / "raw39-object-merge.json").write_text(json.dumps(raw39_object_merge))
+
+            # Canonical40Extra57 is generated from the accepted Raw57 parent.
+            raw57_source_rel = "im-results/agent1-raw57/Raw57ParentCover.lean"
+            raw57_source = repo / raw57_source_rel
+            raw57_source.parent.mkdir(parents=True, exist_ok=True)
+            raw57_source.write_text("theorem raw57_parent_cover : True := True.intro\n")
+            raw57_object = canonical / "Raw57ParentCover.olean"
+            raw57_object.write_bytes(b"raw57-parent-object")
+            canonical40_source = canonical / "Canonical40Extra57.lean"
+            canonical40_source.write_text(
+                "import Raw57ParentCover\ntheorem canonical40_extra : True := True.intro\n"
+            )
+            canonical40_object = canonical / "Canonical40Extra57.olean"
+            canonical40_object.write_bytes(b"canonical40-extra-object")
+            raw57_parent_spec = {
+                "run_id": "789",
+                "artifact_id": 23456,
+                "artifact_sha256": "d" * 64,
+                "revision": "fixture-revision",
+                "label": "Raw57 parent",
+                "theorem": "BB6.Agent29Raw57.literal_cover",
+            }
+            canonical40_delta = {
+                "source_revision": "fixture-revision",
+                "parent": raw57_parent_spec,
+                "root_sha256": exporter.sha(canonical40_object),
+                "delta_objects": {
+                    "Raw57ParentCover.olean": exporter.sha(raw57_object),
+                },
+            }
+            (evidence / "canonical40-raw57-delta.json").write_text(json.dumps(canonical40_delta))
+            canonical40_source_pin = {
+                "module": "Canonical40Extra57",
+                "source_path": "Canonical40Extra57.lean",
+                "source_sha256": exporter.sha(canonical40_source),
+                "accepted_olean_sha256": exporter.sha(canonical40_object),
+                "recompiled_olean_sha256": exporter.sha(canonical40_object),
+                "canonical40_delta_run_id": 46075158700,
+                "canonical40_delta_artifact_id": 15234886499,
+                "canonical40_delta_artifact_sha256": "e" * 64,
+                "canonical40_delta_source_revision": "fixture-revision",
+                "canonical40_delta_report_sha256": exporter.sha(evidence / "canonical40-raw57-delta.json"),
+                "raw57_parent": raw57_parent_spec,
+                "raw57_parent_source_path": raw57_source_rel,
+                "raw57_parent_source_sha256": exporter.sha(raw57_source),
+                "raw57_parent_object_sha256": exporter.sha(raw57_object),
+            }
 
             # Native KernelStage chunk modules have no source .lean files.
             # Their imports/object metadata and tool files provide provenance.
@@ -264,6 +311,14 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "remaining_residual_count": 38,
                 "raw39_transport_mode": "chunked-kernel-replay",
                 "exact_at_champion_score": "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score",
+                "accepted_predecessor": {
+                    "canonical40": {
+                        "run_id": 46075158700,
+                        "artifact_id": 15234886499,
+                        "artifact_sha256": "e" * 64,
+                    },
+                    "canonical40_source_pin": canonical40_source_pin,
+                },
             }
             conditional = {
                 "source_revision": "fixture-revision",
@@ -321,6 +376,8 @@ class ExportCanonical37Tests(unittest.TestCase):
                 # Add the bridge, generated Raw39 source, and synthetic stage sources.
                 source_paths = {
                     "Raw39LAComplete": generated / "Raw39LAComplete.lean",
+                    "Canonical40Extra57": generated / "Canonical40Extra57.lean",
+                    "Raw57ParentCover": raw57_source,
                     "Raw39KernelBridge": generated / "Raw39KernelBridge.lean",
                     "Raw47KernelBridge": generated / "Raw47KernelBridge.lean",
                     raw39_stage: generated / f"{raw39_stage}.lean",
@@ -329,8 +386,10 @@ class ExportCanonical37Tests(unittest.TestCase):
                 imports = {
                     exporter.ROOT_MODULE: ["Raw47KernelBridge"],
                     "Raw47KernelBridge": ["Raw39KernelBridge", raw47_stage],
-                    "Raw39KernelBridge": ["Raw39LAComplete", raw39_stage],
+                    "Raw39KernelBridge": ["Raw39LAComplete", "Canonical40Extra57", raw39_stage],
                     "Raw39LAComplete": [],
+                    "Canonical40Extra57": ["Raw57ParentCover"],
+                    "Raw57ParentCover": [],
                     raw39_stage: [],
                     raw47_stage: [raw39_stage],
                 }
@@ -342,8 +401,10 @@ class ExportCanonical37Tests(unittest.TestCase):
                     modules.append({
                         "module": module,
                         "olean_path": f"{module}.olean",
-                        "source_path": str(source_path),
-                        "source_kind": "external",
+                        "source_path": (
+                            raw57_source_rel if module == "Raw57ParentCover" else str(source_path)
+                        ),
+                        "source_kind": "tracked" if module == "Raw57ParentCover" else "external",
                         "source_sha256": exporter.sha(source_path),
                         "olean_sha256": exporter.sha(object_path),
                         "project_imports": imports[module],
@@ -403,6 +464,7 @@ class ExportCanonical37Tests(unittest.TestCase):
             self.assertEqual(receipt["raw39_replay_chunk_count"], 1)
             self.assertEqual(receipt["checkpoint_chunk_count"], 1)
             self.assertEqual(receipt["raw39_la_source_pin"]["object_merge_mode"], "identical-object")
+            self.assertEqual(receipt["canonical40_source_pin"], canonical40_source_pin)
             self.assertEqual(set(receipt["evidence_sha256"]), set(exporter.EVIDENCE_FILES))
             self.assertTrue((output / "evidence/replay-tools/raw39/KernelStage.lean").is_file())
             self.assertTrue((output / "evidence/replay-metadata/raw47/A50Raw47SliceChunk0000.imports.txt").is_file())
