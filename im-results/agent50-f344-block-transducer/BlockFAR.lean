@@ -247,25 +247,25 @@ def zero {d Q A : Nat} (C : T d Q A) (s : Node (Fin d) Q) : Prop :=
 def rule {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
     (l : Fin d) (q : Fin Q) (a : Fin A) : Prop :=
   match p (q,a) with
-  | none => C.edge a (some (l,q)) none
+  | none => edge C a (some (l,q)) none
   | some mv =>
     if mv.right then
-      C.edge a (some (l,q)) (some (C.push l mv.write, mv.next))
+      edge C a (some (l,q)) (some (push C l mv.write, mv.next))
     else
       ∀ (j : Fin d) (b : Fin A) (v t : Node (Fin d) Q),
-        C.push j b = l →
-        C.edge b (some (j,mv.next)) v →
-        C.edge mv.write v t →
-        C.edge a (some (l,q)) t
+        push C j b = l →
+        edge C b (some (j,mv.next)) v →
+        edge C mv.write v t →
+        edge C a (some (l,q)) t
 
 def valid {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
     (blank : Fin A) (startQ : Fin Q) : Prop :=
-  C.push C.start blank = C.start ∧
-  C.zero none ∧
-  (∀ s, C.zero s ↔ ∃ t, C.edge blank s t ∧ C.zero t) ∧
-  (∀ a, C.edge a none none) ∧
-  ¬ C.zero (some (C.start,startQ)) ∧
-  (∀ l q a, C.rule p l q a)
+  push C C.start blank = C.start ∧
+  zero C none ∧
+  (∀ s, zero C s ↔ ∃ t, edge C blank s t ∧ zero C t) ∧
+  (∀ a, edge C a none none) ∧
+  ¬ zero C (some (C.start,startQ)) ∧
+  (∀ l q a, rule C p l q a)
 
 instance nodeForall {d Q : Nat} (P : Node (Fin d) Q → Prop) [DecidablePred P] :
     Decidable (∀ x, P x) :=
@@ -291,34 +291,34 @@ instance nodeExists {d Q : Nat} (P : Node (Fin d) Q → Prop) [DecidablePred P] 
       | some x => exact Or.inr ⟨x.1,x.2,h⟩)
 
 instance {d Q A : Nat} (C : T d Q A) (a : Fin A)
-    (s t : Node (Fin d) Q) : Decidable (C.edge a s t) := by
+    (s t : Node (Fin d) Q) : Decidable (edge C a s t) := by
   unfold edge
   infer_instance
 
 instance {d Q A : Nat} (C : T d Q A) (s : Node (Fin d) Q) :
-    Decidable (C.zero s) := by
+    Decidable (zero C s) := by
   unfold zero
   infer_instance
 
 instance {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
-    (l : Fin d) (q : Fin Q) (a : Fin A) : Decidable (C.rule p l q a) := by
+    (l : Fin d) (q : Fin Q) (a : Fin A) : Decidable (rule C p l q a) := by
   unfold rule
   cases hp : p (q,a) with
   | none => infer_instance
   | some mv => cases hd : mv.right <;> infer_instance
 
 instance {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
-    (blank : Fin A) (startQ : Fin Q) : Decidable (C.valid p blank startQ) := by
+    (blank : Fin A) (startQ : Fin Q) : Decidable (valid C p blank startQ) := by
   unfold valid
   infer_instance
 
 def cert {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
-    (blank : Fin A) (startQ : Fin Q) (h : C.valid p blank startQ) :
+    (blank : Fin A) (startQ : Fin Q) (h : valid C p blank startQ) :
     Certificate (Fin d) p blank startQ where
   start := C.start
-  push := C.push
-  edge := C.edge
-  zero := C.zero
+  push := push C
+  edge := edge C
+  zero := zero C
   blank_push := h.1
   stop_zero := h.2.1
   zero_equiv := h.2.2.1
@@ -342,7 +342,7 @@ def cert {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
     exact hr j b v t hl hv ht
 
 theorem sound {d Q A : Nat} (C : T d Q A) (p : PartialMachine Q A)
-    (blank : Fin A) (startQ : Fin Q) (h : C.valid p blank startQ) :
+    (blank : Fin A) (startQ : Fin Q) (h : valid C p blank startQ) :
     ∀ n, ∃ c, run p n (blankConfig blank startQ) = some c :=
   never (cert C p blank startQ h)
 
