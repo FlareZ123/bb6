@@ -180,6 +180,14 @@ jobs:
           run-id: 46154682785
           name: raw36-direct01-original-cover450
           path: /tmp/d112-deps
+      - name: Download accepted Raw36 shared source closure for D112
+        if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46154682785
+          name: raw36-direct01-common
+          path: /tmp/d112-common
       - name: Download accepted Raw36 D102 closure for live-five parent join
         if: ${{ inputs.preparation_profile == 'raw36-d112-join' && inputs.root == 'im-results/agent18-raw36-d112-far/Raw36ParentLive5D112.lean' }}
         uses: actions/download-artifact@v4
@@ -1459,10 +1467,12 @@ jobs:
           cp /tmp/d112-merged/manifest.json /tmp/d112-precompiled/children/manifest.json
           mkdir -p /tmp/d112-precompiled/children/compiled
           cp -a /tmp/d112-merged/compiled/. /tmp/d112-precompiled/children/compiled/
+          cp /tmp/d112-common/common-manifest.json /tmp/d112-common/manifest.json
           python3 - <<'PY'
           import json, pathlib, shutil
           artifacts = {
               "d101": (pathlib.Path("/tmp/d112-deps"), "Raw36D101"),
+              "common": (pathlib.Path("/tmp/d112-common"), "Raw36Kid00"),
               "d102": (pathlib.Path("/tmp/d112-d102"), "Raw36D102"),
               "d114": (pathlib.Path("/tmp/d112-d114"), "Raw36D114"),
               "b101": (pathlib.Path("/tmp/d112-b101"), "Raw36B101"),
@@ -1505,13 +1515,13 @@ jobs:
           python tools/merge_lean_closure_manifests.py /tmp/d112-precompiled \
             --output-dir /tmp/d112-combined/compiled \
             --manifest /tmp/d112-combined/manifest.json \
-            --expected-manifests 8
+            --expected-manifests 9
           python3 - <<'PY'
           import json
           data = json.load(open("/tmp/d112-combined/manifest.json"))
           modules = {entry["module"] for entry in data.get("modules", [])}
           required = {"Raw36D101", "Raw36D102", "Raw36D114", "Raw36B101",
-                      "Raw36B104", "Raw36B116", "Raw36B122"}
+                      "Raw36B104", "Raw36B116", "Raw36B122", "Raw36Kid00"}
           missing = sorted(required - modules)
           if missing:
               raise SystemExit(f"live-five dependency closure is missing: {missing}")
@@ -1716,6 +1726,7 @@ jobs:
               fi
             fi
             overrides+=(--source-root /tmp/d112-deps)
+            overrides+=(--source-root /tmp/d112-common)
             overrides+=(--source-root im-results/agent18-raw36-d112-far)
             overrides+=(--source-root im-results/agent18-raw36-d112-far/generated)
             overrides+=(--source-root im-results/agent18-raw36-d101)
