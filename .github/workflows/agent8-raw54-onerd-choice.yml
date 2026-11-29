@@ -7,7 +7,7 @@ on:
         required: true
         default: branches
         type: choice
-        options: [branches, assemble, zeroLA, zeroLAOneRA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rootCut, rootTenAssemble, rootNineAssemble, rootEightAssemble]
+        options: [branches, assemble, zeroLA, zeroLAOneRA, zeroLB, packedLC, lcLedger, lcPrefix, lcJoin, lcAssemble, lbPrefix, lbLedger, lbAssemble, rbLedger, rbPrefix, rbRoot, rbRootRepair, rootCut, rootTenAssemble, rootNineAssemble, rootEightAssemble]
       branch_runs:
         description: 'Assembly: JSON mapping of all eleven move codes to accepted workflow run IDs'
         required: false
@@ -28,6 +28,10 @@ on:
         description: 'Successful rbLedger run supplying the frozen 272-key residual Cover'
         required: false
         default: '46270381279'
+      rb_root_failed_run_id:
+        description: 'Failed rbRoot run whose compiled modules are reused for the one-module repair'
+        required: false
+        default: '46277071840'
       child_runs:
         description: 'JSON map for rootTen (0LB/1RB), rootNine (+1LC), or rootEight (+1LC/1RD) assembly run IDs'
         required: false
@@ -997,4 +1001,118 @@ jobs:
             /tmp/raw54-zero-la-oneRA
             /tmp/raw54-zero-la-oneRA.log
           if-no-files-found: ignore
+          retention-days: 90
+
+  # Repair only the failed final module from the previous 1RB root run; reuse its
+  # 157 compiled root modules and the exact ledger artifact instead of replaying them.
+  rb-root-repair:
+    if: inputs.mode == 'rbRootRepair'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerb-choice-closed
+          run-id: ${{ inputs.rb_root_failed_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/rb-reuse-root
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw54-onerb-code-ledger
+          run-id: ${{ inputs.rb_ledger_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/rb-reuse-ledger
+      - name: Repair the census namespace and compile only the missing final module
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          ROOT_SOURCE=$(find /tmp/rb-reuse-root -name Raw54RBChoiceBranchClosed.lean -print -quit)
+          ROOT_GENERATED=$(dirname "$ROOT_SOURCE")
+          ROOT_COMPILED=$(find /tmp/rb-reuse-root -name Raw54RBChoiceBranch.olean -print -quit | xargs -r dirname)
+          LEDGER_SOURCE=$(find /tmp/rb-reuse-ledger -name Raw54RBResidualClosed.lean -print -quit)
+          LEDGER_GENERATED=$(dirname "$LEDGER_SOURCE")
+          LEDGER_MANIFEST=$(find /tmp/rb-reuse-ledger -path '*/compiled/manifest.json' -print -quit)
+          LEDGER_COMPILED=$(dirname "$LEDGER_MANIFEST")
+          TREE=$(find /tmp/rb-reuse-ledger -name tree.json -print -quit)
+          BANK=$(find /tmp/rb-reuse-ledger -name bank.txt -print -quit)
+          test -f "$ROOT_SOURCE"
+          test -f "$ROOT_COMPILED/Raw54RBChoiceBranch.olean"
+          test -f "$LEDGER_SOURCE"
+          test -f "$LEDGER_COMPILED/Raw54RBResidualClosed.olean"
+          test -f "$LEDGER_COMPILED/Raw54CodeCovered.olean"
+          test -f "$LEDGER_MANIFEST"
+          test -f "$TREE"
+          test -f "$BANK"
+          python - "$ROOT_SOURCE" <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path(sys.argv[1])
+          s = p.read_text()
+          old = "BB6.Agent8Raw54.RBResidualClosed.censusCodes"
+          new = "BB6.Agent8Raw54.RBCodeData.censusCodes"
+          assert s.count(old) == 1, f"expected one stale namespace reference, found {s.count(old)}"
+          p.write_text(s.replace(old, new))
+          PY
+          while IFS= read -r -d '' src; do
+            rel="${src#"$LEDGER_COMPILED"/}"
+            mkdir -p "$ROOT_COMPILED/$(dirname "$rel")"
+            if [ ! -f "$ROOT_COMPILED/$rel" ]; then cp "$src" "$ROOT_COMPILED/$rel"; fi
+          done < <(find "$LEDGER_COMPILED" -type f -name '*.olean' -print0)
+          rm -f "$ROOT_COMPILED/manifest.json" "$ROOT_COMPILED/precompiled-manifest.json"
+          python tools/lean_compile_closure.py \
+            --source-root "$ROOT_GENERATED" \
+            --source-root "$LEDGER_GENERATED" \
+            --workdir "$ROOT_COMPILED" \
+            --manifest "$ROOT_COMPILED/precompiled-manifest.json" \
+            --manifest-only --artifact-dir "$ROOT_COMPILED" --allow-missing-objects \
+            "$ROOT_SOURCE" 2>&1 | tee /tmp/rb-root-repair-manifest.log
+          NS=BB6.Agent8Raw54.RBChoiceBranches.Raw54RBChoiceBranchClosed.cover
+          python tools/lean_compile_closure.py \
+            --source-root "$ROOT_GENERATED" \
+            --source-root "$LEDGER_GENERATED" \
+            --workdir "$ROOT_COMPILED" \
+            --jobs 2 \
+            --manifest "$ROOT_COMPILED/manifest.json" \
+            --precompiled-manifest "$ROOT_COMPILED/precompiled-manifest.json" \
+            --precompiled-dir "$ROOT_COMPILED" \
+            --label "Raw54 E1=1RB complete child Cover (artifact repair)" \
+            --theorem "$NS" \
+            --parent-table '1RB---_1RC---_0RD---_1LD0LE_---1RB_------' \
+            --weighted-bound 100000 \
+            --provenance-input "$TREE" \
+            --provenance-input "$BANK" \
+            --provenance-input "im-results/agent8-raw54/next/one-rb-recipes.json" \
+            --provenance-input "im-results/agent8-raw54/next/one-rb-far.tsv" \
+            --provenance-input "$LEDGER_SOURCE" \
+            "$ROOT_SOURCE" 2>&1 | tee /tmp/rb-root-repair.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/rb-root-repair.log "$NS"
+          mkdir -p /tmp/rb-root/generated /tmp/rb-root/compiled /tmp/rb-ledger/compiled /tmp/rb-ledger/generated
+          cp -a "$ROOT_GENERATED/." /tmp/rb-root/generated/
+          cp -a "$ROOT_COMPILED/." /tmp/rb-root/compiled/
+          cp "$LEDGER_MANIFEST" /tmp/rb-ledger/compiled/manifest.json
+          cp "$LEDGER_SOURCE" /tmp/rb-ledger/generated/Raw54RBResidualClosed.lean
+          cp /tmp/rb-root-repair.log /tmp/rb-root/check.log
+          cp /tmp/rb-root-repair-manifest.log /tmp/rb-root/manifest-repair.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-onerb-choice-closed
+          path: |
+            /tmp/rb-root/generated
+            /tmp/rb-root/compiled
+            /tmp/rb-root/check.log
+            /tmp/rb-root/manifest-repair.log
+            /tmp/rb-ledger/compiled/manifest.json
+            /tmp/rb-ledger/generated/Raw54RBResidualClosed.lean
+          if-no-files-found: warn
           retention-days: 90
