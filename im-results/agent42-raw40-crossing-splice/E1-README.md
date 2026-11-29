@@ -1,20 +1,23 @@
 # Raw40 E1 discovery and local frontier
 
-**Status: substantial discovery and a 38-child Lean composition candidate; no accepted E1 source Cover yet.** The strongest global interface remains Canonical37. This document records only the disjoint Raw40 E1 branch (A1=0RE and A1=1RE); Agent19 owns the separate E0 campaign.
+**Status: 39/39 canonical E1 children classified at discovery level.** 24 child bounds source-accepted through the first 18-child root and shards 01/02. The remaining 15 child bounds and the complete join still require source acceptance. The strongest global interface remains Canonical37. Agent19 owns the separate E0 campaign.
 
 ## Current mathematical interface
 
-Two exact, disjoint child rosters are composed in Raw40E1ThirtyEight.lean:
+- `Raw40E1Eighteen`: source-accepted CI 46266314349, 18 A0RE/E1 children at weighted bound 9373.
+- Shards 01 and 02: source-accepted CIs 46299211256 and 46299215966, six more children.
+- Remaining 14 children from the original 20-child extension: partitioned into shards 03–13. Monolithic 38-child run 46281916243 failed on runner shutdown; shard acceptance avoids repeating the monolith.
+- Final child A1RE/E1=0LE: all 1561 open discovery leaves now classified (1293 FAR, 266 compact, one late halt, one source-accepted nonhalt). [ID1468 proof](ID1468-analysis.md). Its candidate exact weighted maximum is 6052, with the attaining witness and its compatibility/halting/delay proof locally kernel-checked in `Raw40E1LastWitness.lean`. The child upper bound is CI 46320305228 pending.
+- `Raw40E1ThirtyNineCount.lean`: locally kernel-checked exact roster has 39 E1 entries; filtering all 39 leaves 150 of the original 189 and no E1 entry. This is a structural theorem, not an upper-bound theorem. The three omitted A1RE siblings 0RA, 1LA, 1RD are absent from the canonical residual roster; no separate search is required.
 
-- **18 A0RE/E1 children** in Raw40E1EighteenCount.closed. Their structural filter reduces the original 189-entry Raw40 canonical frontier to 171 entries. The structural count theorem passed CI 46266309544. The aggregate original-source proof root Raw40E1Eighteen.lean is run 46266314349 and remains in progress; do not report its child Covers as source accepted until the root and axiom audit finish.
-- **20 additional children** in Raw40E1TwentyCount.extra: A0RE/E1=0LF plus 19 A1RE/E1 children. Their exact discovery JSONs all have empty unresolved lists. The structural candidate count reduces 189 to 169 by this group alone, and to **151 after both groups**. The 20-child and combined 38-child theorems have not yet passed source acceptance.
-- **Combined candidate theorem:** Raw40E1ThirtyEight.local_refined states that every machine compatible with the original Raw40 parent either satisfies WeightedBound 41678 or belongs to the exact 151-entry remainingAll frontier. This is a conditional local frontier refinement, not a complete Raw40 parent Cover and not a Canonical37 decrement.
+The intended final local theorem bounds every compatible machine by 41678 or identifies one of the 150 non-E1 canonical cylinders. This is not a Raw40 parent Cover or global Canonical37 decrement.
 
-The 38-child roster consists of:
+## Complete E1 roster
+
 - A0RE/E1: 0LA, 0LB, 0LE, 0LF, 0RB, 0RC, 0RD, 0RE, 0RF, 1LA, 1LB, 1LC, 1LE, 1LF, 1RB, 1RC, 1RD, 1RE, 1RF.
-- A1RE/E1: 0LA, 0LB, 0LC, 0LD, 0LF, 0RB, 0RC, 0RD, 0RE, 0RF, 1LB, 1LC, 1LD, 1LE, 1LF, 1RB, 1RC, 1RE, 1RF.
+- A1RE/E1: 0LA, 0LB, 0LC, 0LD, 0LE, 0LF, 0RB, 0RC, 0RD, 0RE, 0RF, 1LB, 1LC, 1LD, 1LE, 1LF, 1RB, 1RC, 1RE, 1RF.
 
-The A0RE/E1=0LF child is the nineteenth A0RE child and is deliberately in the 20-child extension, not in the 18-child list. The two lists are disjoint.
+The first 18 and original 20 remain disjoint; 1RE/0LE is the 39th child.
 
 ## Twenty-child discovery roster
 
@@ -46,17 +49,6 @@ The 20 exact JSON rosters in e1-<family>-<child>-discovery.json have the followi
 
 All 20 children have unresolved=[] in their JSON. The common candidate bound for this group is 41,678. The 18-child A0RE group uses 9,373; the combined theorem uses the larger 41,678 threshold.
 
-## Remaining E1 gaps
-
-The A1RE/E1=0LE child has been reduced from 32 unclassified leaves to exactly one. Its current JSON reports 1,561 open leaves: 1,293 FAR, 266 compact, one late halting witness, and one unresolved leaf. The late witness establishes a candidate bound of 6,052 for the classified part, not for the entire child.
-
-The remaining unresolved literal table is ID 1468:
-
-1RB1RE_1RC1RC_0RD0RA_1LD1LA_1RF0LE_1RB---
-
-This leaf is not included in the 38-child roster and remains in the 151-entry frontier. Do not treat the 6,052 witness as an upper bound for the whole 0LE child until ID 1468 is resolved.
-
-Three other A1RE/E1 siblings (0RA, 1LA, 1RD) are not in the 38-child roster. Consequently this is not a complete A1RE/E1 branch Cover. The exact next mathematical target is ID 1468; after that, address the omitted siblings and consume the remaining 151 obligations in the Raw40 parent.
 
 ## Asymmetric finite-state certificates
 
@@ -72,12 +64,13 @@ The following trace-context automata closed four former A0RE/E1=0LF holdouts and
 
 The trace-derived automata are untrusted discovery data. The exact literal open-leaf roster is independently regenerated by the C++ canonical enumerator. prepare_e1_child.py regenerates FAR, compact, analytic, cycle and late certificates; the generated Lean FastBiDFA/source modules must compile and pass the transitive axiom audit before any child is promoted.
 
+
 ## Reproducibility and source acceptance
 
-- enumerate_shared.js is a discovery optimization that shares the first-hole trace prefix; enumerate_canon.cpp is the independent roster authority. Preserve exact literal tables and IDs.
-- trace_context.js derives variable-length stack-context automata from finite traces only. A trace is not a proof; closed saturation plus the original-source Lean checker is required.
-- prepare_e1_child.py regenerates one complete child and refuses any JSON with unresolved leaves. prepare_e1_eighteen.py regenerates the 18 A0RE children plus their exact witness modules.
-- prepare_e1_twenty.py already exists (commit 0001b0b20e94) and deterministically regenerates the 20 additional All modules. The shared workflow .github/workflows/shared-lean-source-closure.yml now accepts Raw40E1ThirtyEight.lean and runs both child generators (commit 8594ffe0f75d). It reuses the successful Raw40E1Eighteen compiled-closure artifact from run 46266314349, so only the 20 additional children and the joined root need compilation. This is the intended single mathematical-join acceptance path; no new workflow file is needed. The 38-child source run was dispatched as CI 46281916243 at 16:04 UTC and is queued; it reuses the successful 18-child compiled-closure artifact.
-- CI 46266309544 successfully checked the 18-child structural count. CI 46266314349 completed successfully on 2026-11-29 15:58 UTC: the Raw40E1Eighteen root compiled and its printed-theorem axiom audit passed. This source-accepts the 18 A0RE/E1 children at WeightedBound 9,373 and refines the original 189-entry frontier to 171. Its dependency-closed compiled artifact is 971,894,307 bytes. The 20-child and 38-child aggregate theorems are not yet source-accepted. See [ID1468 exploratory analysis](ID1468-analysis.md) for the remaining 0LE holdout and the failed finite-context approaches.
+- `enumerate_shared.js` shares first-hole trace prefixes; `enumerate_canon.cpp` independently regenerates the literal roster.
+- `trace_context.js` supplies untrusted discovery candidates; closed saturation and source proof are required.
+- `prepare_e1_child.py` regenerates the child certificates and rejects unresolved rosters; `prepare_e1_shard.py` materializes only children in the selected shard.
+- The original 18-child source closure (971894307 bytes) was accepted in CI 46266314349. The 11 MB structural compiled artifact from CI 46266309544 supports local checks of the original-source count and new witness with Lean 4.36.0-rc2. Count and witness blobs: `c291ed360a11c8ca0f8fbb2adbce87878ca6f59e`, `37ba8cf68e5a019dbb7fd6f57accd87d00da582a`.
+- New full-child consumer: `Raw40A1REE10LEExact.lean`. It combines the generated upper proof with the independent lower witness.
 
-The E1 work remains intermediate research under im-results/. It is not a publishable Raw40 parent result, does not reduce Canonical37, and does not determine BB(6).
+E1 remains intermediate research under im-results/. No global frontier decrement is claimed until Raw40 itself has a source-accepted Cover.
