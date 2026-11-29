@@ -209,7 +209,7 @@ def copy_replay_tree(source: Path, destination: Path) -> None:
         shutil.copytree(
             source,
             destination,
-            ignore=shutil.ignore_patterns("objects", "*.olean"),
+            ignore=shutil.ignore_patterns("objects", "*.olean", "selected-sources"),
             dirs_exist_ok=True,
         )
 
@@ -258,6 +258,14 @@ def prepare(args: argparse.Namespace) -> int:
         folder = work / relative
         if folder.is_dir():
             candidates.update(folder.rglob("*.lean"))
+    raw47_report = json.loads((evidence / "raw47-kernel-replay-report.json").read_text())
+    selected = raw47_report.get("selected_producer_modules", {})
+    selected_dir = work / "raw47-kernel-replay" / "selected-sources"
+    for name, entry in selected.items():
+        source = selected_dir / (name + ".lean")
+        assert sha(source) == entry["source_sha256"], name
+        candidates = {p for p in candidates if p.name != source.name}
+        candidates.add(source)
     for source in sorted(candidates):
         destination = output / source.name
         if destination.exists():
@@ -344,6 +352,42 @@ def prepare(args: argparse.Namespace) -> int:
     return 0
 
 
+def validate_overlay_evidence(evidence: Path, report: dict, module_map: dict) -> None:
+    """Bind the checked conservative extension to exact exported modules."""
+    if report.get("mode") != "authenticated-sweepdata-conservative-extension":
+        return
+    assert report["complete"] is True and report["chunks"] == []
+    metadata = evidence / "replay-metadata" / "raw47"
+    ext_path = metadata / "extension-receipt.json"
+    assert sha(ext_path) == report["extension_receipt_sha256"]
+    ext = json.loads(ext_path.read_text())
+    assert ext == report["extension"]
+    assert ext["old_sha256"] == "44d38be4c8eb842f03159932301c6c7b0c990d936a5673ba8c5874a31244e655"
+    assert ext["new_sha256"] == "31d80edeb0bb7cec3eae0324349dc25da29adfaa9e32f8576223912dd45976e9"
+    assert ext["old_kernel_declarations_preserved"] == 174
+    assert ext["new_kernel_declarations"] == 52
+    assert ext["other_objects_checked"] == ext["project_objects_checked"] + ext["stdlib_objects_checked"]
+    assert ext["stdlib_objects_checked"] > 0
+    assert sha(metadata / "other-objects.txt") == ext["other_object_list_sha256"]
+    assert sha(metadata / "other-object-sha256.tsv") == ext["other_object_inventory_sha256"]
+    manifest_path = metadata / "raw47-source-manifest.json"
+    assert sha(manifest_path) == report["producer_manifest_sha256"]
+    producer = json.loads(manifest_path.read_text())
+    assert str(producer["workflow"]["run_id"]) == "46068688341"
+    assert producer["proof_source_revision"] == "5bd193066b82be12e3fa5e1e74477a3ff3ca5193"
+    assert producer["claim"] == {"theorem": "BB6.Agent50Raw47Complete.cover",
+        "parent_table": RAW47_TABLE, "weighted_bound": 143977}
+    entries = {m["module"]: m for m in producer["modules"]}
+    assert len(entries) == producer["module_count"]
+    selected = report["selected_producer_modules"]
+    assert {"SweepData", "Raw47Complete"} <= set(selected) <= set(module_map)
+    assert selected["SweepData"]["olean_sha256"] == ext["new_sha256"]
+    assert selected["SweepData"]["source_sha256"] == ext["new_source_sha256"]
+    for name, pin in selected.items():
+        for key in ("source_sha256", "olean_sha256"):
+            assert pin[key] == entries[name][key] == module_map[name][key], (name, key)
+
+
 def package(args: argparse.Namespace) -> int:
     canonical = args.canonical_dir.resolve()
     manifest_path = args.manifest.resolve()
@@ -411,6 +455,7 @@ def package(args: argparse.Namespace) -> int:
     modules = manifest["modules"]
     module_map = {entry["module"]: entry for entry in modules}
     assert len(module_map) == len(modules)
+    validate_overlay_evidence(evidence_dir, raw47_replay, module_map)
     canonical40_pin = validate_canonical40_source_pin(evidence_dir, raw112, module_map)
     stage_map = {item["module"]: item for item in stage_index["stage_modules"]}
     assert len(stage_map) == len(stage_index["stage_modules"])
