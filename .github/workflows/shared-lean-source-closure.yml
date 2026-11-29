@@ -933,15 +933,6 @@ jobs:
           name=$(basename "$PROOF_ROOT")
           if [[ "$name" == Raw40E1Eighteen.lean ]]; then
             RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
-          elif [[ "$name" == Raw40E1EighteenCount.le- name: Rebuild frozen E1 child proofs
-        if: ${{ inputs.preparation_profile == 'raw40-e1-child' }}
-        env:
-          PROOF_ROOT: ${{ inputs.root }}
-        run: |
-          set -euo pipefail
-          name=$(basename "$PROOF_ROOT")
-          if [[ "$name" == Raw40E1Eighteen.lean ]]; then
-            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e1_eighteen.py
           elif [[ "$name" == Raw40E1EighteenCount.lean ]]; then
             : # Structural roster count, independent of child proof generation.
           elif [[ "$name" == Raw40E1ThirtyEight.lean ]]; then
