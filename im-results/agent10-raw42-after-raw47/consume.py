@@ -214,6 +214,7 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     assert modules and len(modules) == manifest["module_count"]
     module_map = {entry["module"]: entry for entry in modules}
     assert len(module_map) == len(modules)
+    canonical37_export.validate_overlay_evidence(evidence_dir, replay, module_map)
     assert "Raw47Canonical37AfterRaw112" in module_map
     assert any(
         root["module"] == "Raw47Canonical37AfterRaw112"
@@ -303,7 +304,9 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
     subprocess.run(
         [
             sys.executable,
-            str(REPO / "tools/lean_compile_closure.py"),
+            str(REPO / "im-results/agent25-raw43/overlay_manifest.py"),
+            str(evidence_dir / "raw47-kernel-replay-report.json"),
+            str(downloaded / "sources"),
             "--manifest-only",
             "--allow-missing-objects",
             "--artifact-dir",
