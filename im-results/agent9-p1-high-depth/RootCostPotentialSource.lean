@@ -110,7 +110,7 @@ theorem source_oddCone_wall_root_cost_identity
     rw [hcost]
     omega
   have hid := restart_wall_identity_additive
-    (2^n) n 1 (d-1) es hwalk hwallWalk
+    (2^n) n 1 (d-1) m es hwalk hcost hwallWalk
   simpa [es, hcost] using hid
 
 /-- Once the total source cost is at least n, the root-cost identity fixes
@@ -124,7 +124,10 @@ theorem source_oddCone_wall_root_cost_mod
   let es := (oddConeDepths h).map Nat.succ
   have hid := source_oddCone_wall_root_cost_identity n b d m hn h hwall
   have hdiv : 2^n ∣ 2^m*(m+n+3) := by
-    exact Nat.dvd_mul_of_dvd_left (Nat.pow_dvd_pow 2 hmn) _
+    obtain ⟨q,hq⟩ := Nat.pow_dvd_pow 2 hmn
+    refine ⟨q*(m+n+3), ?_⟩
+    rw [hq]
+    ring
   have hpowmod : (2^m*(m+n+3)) % 2^n = 0 :=
     Nat.mod_eq_zero_of_dvd hdiv
   have hPgt : 1 < 2^n := by
