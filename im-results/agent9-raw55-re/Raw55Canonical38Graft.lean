@@ -13,6 +13,7 @@ open BB6.Agent19CanonicalPartial
 open BB6.Agent31FourHoleRoster
 open BB6.Agent47CanonicalFrontier
 open BB6.Agent47CanonicalRefinement
+open BB6.Agent31StableParentBatch
 open BB6.Agent50TNFPilot
 open BB6ChampionArithmetic
 
