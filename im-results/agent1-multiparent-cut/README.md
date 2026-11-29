@@ -7,12 +7,12 @@ This pilot reuses the exact persistent side scanner from Agent32's Raw30 work an
 | Parent | Literal table | Fixed transitions | Holes | First blank-start query | Introduced-state cut |
 |---|---|---:|---:|---|---:|
 | Raw15 | 1RB_---_1RC_---_0LB_---_---_---_---_---_---_--- | 3 | 9 | B1 after 3 transitions | 3 (A–C) |
-| Raw19 | 1RB_---_1RC_---_0LC_---_---_---_---_---_---_--- | 3 | 9 | C1 after 3 transitions | 3 (A–D) |
+| Raw19 | 1RB_---_1RC_---_0LC_---_---_---_---_---_---_--- | 3 | 9 | C1 after 3 transitions | 3 (A–D) |\n| Raw21 | 1RB_---_1RC_---_1LC_---_---_---_---_---_---_--- | 3 | 9 | C1 after 3 transitions | 3 (A–D) |
 | Raw26 | 1RB_---_1RC_---_0RD_---_1LA_---_---_---_---_--- | 4 | 8 | B1 after 5 transitions | 4 (A–D) |
 
 The tables are taken from the current Canonical40 reconstruction and the current Canonical38 routing snapshot. These files deliberately keep each local cut separate from the global membership gate; a later consumer must prove exact membership in the source-accepted Canonical38 roster before using a local result to alter the global theorem.
 
-The quotient cut enumerates targets with state index at most the current introduced-state cut. The least fresh label represents all still-unused labels with multiplicity 6-cut. Raw15 and Raw19 therefore have 16 canonical root branches and a three-label fresh-state multiplicity; Raw26 has 20 canonical root branches and a two-label fresh-state multiplicity. This multiplicity is reflected in openMass and must not be dropped when comparing residual counts.
+The quotient cut enumerates targets with state index at most the current introduced-state cut. The least fresh label represents all still-unused labels with multiplicity 6-cut. Raw15, Raw19, and Raw21 therefore have 16 canonical root branches and a three-label fresh-state multiplicity; Raw26 has 20 canonical root branches and a two-label fresh-state multiplicity. This multiplicity is reflected in openMass and must not be dropped when comparing residual counts.
 
 ## Reproduction
 
@@ -33,4 +33,4 @@ A successful source check establishes a conditional parent refinement at any tar
 ## Current results
 
 - Raw15 and Raw26: see [REPORT.md](REPORT.md) for the exact source-checked first-level child Covers. Raw15 has seven complete child Covers among 16 quotient branches; Raw26 has eight among 20. Both parent refinement theorems retain explicit residual frontiers and are conditional, not complete parent Covers.
-- Raw19: see [Raw19.md](Raw19.md) for the depth-3/depth-4 source-checked parent refinement. It closes 8 of 16 first-level children, with 16,365 residual cylinders and exact weighted residual mass 815,654,296,875 after depth 4. The parent Cover and Canonical38 membership remain open.
+- Raw19: see [Raw19.md](Raw19.md) for the depth-3/depth-4 source-checked parent refinement. It closes 8 of 16 first-level children, with 16,365 residual cylinders and exact weighted residual mass 815,654,296,875 after depth 4.\n- Raw21: see [Raw21.md](Raw21.md) for the depth-4 source-checked parent refinement. It closes 4 of 16 first-level children, with 24,694 residual cylinders and exact weighted residual mass 1,186,230,468,750.\n\nThe Raw19 and Raw21 parent Covers and their Canonical38 memberships remain open.

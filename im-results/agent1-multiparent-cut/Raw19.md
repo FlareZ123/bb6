@@ -66,4 +66,4 @@ Agent9's Lean search (run `46226123795`, artifact `15295933183`) tested only the
 
 ## Next work
 
-Prioritize a targeted continuation of the high-mass branches C1=1LD, 1RD, 0LD, and 0RD rather than increasing the entire parent tree uniformly. Agent9 has been asked to pivot to the disjoint Raw134 E0=0RF / Raw21 work. Exact membership of Raw19 in the source-accepted Canonical38 roster remains unverified and is a separate gate.
+Prioritize a targeted continuation of the high-mass branches C1=1LD, 1RD, 0LD, and 0RD rather than increasing the entire parent tree uniformly. Agent9 is pursuing the disjoint Raw134 E0=0RF target; Raw21 now has its own depth-4 result in [Raw21.md](Raw21.md). Exact membership of Raw19 in the source-accepted Canonical38 roster remains unverified and is a separate gate.
