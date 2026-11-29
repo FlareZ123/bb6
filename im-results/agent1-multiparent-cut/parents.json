@@ -306,7 +306,7 @@
     "cut": 6,
     "holes": 3,
     "query_steps": 10,
-    "query_slot": 8,
+    "query_slot": 11,
     "depth": 3,
     "limit": 1000,
     "bound": 1000,
