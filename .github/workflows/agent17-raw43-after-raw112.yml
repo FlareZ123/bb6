@@ -1,0 +1,97 @@
+name: Agent17 Raw43 direct after Raw112 Canonical38
+
+on:
+  workflow_dispatch:
+    inputs:
+      raw112_run_id:
+        description: 'Successful source-accepted Raw112 parent run'
+        required: true
+        type: string
+        default: '46146501930'
+      onele_run:
+        description: 'Accepted Raw39 1LE source run'
+        required: true
+        type: string
+        default: '46114235329'
+      raw43_run_id:
+        description: 'Successful source-accepted Raw43 whole-parent run'
+        required: true
+        type: string
+        default: '46243069699'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  consume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+
+      - name: Authenticate and reconstruct accepted Raw112 Canonical38
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
+          ONELE_RUN: ${{ inputs.onele_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW112_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$ONELE_RUN" =~ ^[0-9]+$ ]]
+          lean --version | grep -F '4.36.0-rc2'
+          python -m py_compile im-results/agent10-raw112-canonical38/consume.py
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent10-raw112-canonical38/consume.py \
+            --work /tmp/a10-raw112-after-raw39 \
+            --raw112-run-id "$RAW112_RUN_ID" \
+            --onele-run "$ONELE_RUN" \
+            --chunk-size 64 \
+            | tee /tmp/a10-raw112-after-raw39.log
+          test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
+          rm -rf /tmp/a10-raw112-after-raw39/raw112-parent
+
+      - name: Download accepted Raw43 parent closure
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.raw43_run_id }}
+          name: raw43-parent-complete-proof
+          path: /tmp/raw43-parent-artifact
+
+      - name: Source-check direct Raw43 38-to-37 integration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW43_RUN_ID" =~ ^[0-9]+$ ]]
+          python -m py_compile im-results/agent17-raw43-after-raw112/consume.py
+          python im-results/agent17-raw43-after-raw112/consume.py \
+            --canonical-work /tmp/a10-raw112-after-raw39 \
+            --raw43-run-id "$RAW43_RUN_ID" \
+            --raw43-artifact-dir /tmp/raw43-parent-artifact \
+            --work /tmp/a17-raw43-after-raw112 \
+            | tee /tmp/a17-raw43-after-raw112.log
+          test -s /tmp/a17-raw43-after-raw112/evidence/raw43-after-raw112-canonical37.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: raw43-after-raw112-canonical37-evidence
+          path: |
+            /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
+            /tmp/a17-raw43-after-raw112/evidence/
+            /tmp/a17-raw43-after-raw112.log
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
