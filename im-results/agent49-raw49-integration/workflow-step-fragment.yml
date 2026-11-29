@@ -1,4 +1,14 @@
-# Agent40 integration fragment. Insert after upload_canonical35_delta.
+# Agent40 integration fragment.
+# Add the preflight syntax-check step to the existing preflight job.
+# Insert the main block after upload_canonical35_delta and before the existing handoff gate.
+
+# Preflight-job addition:
+# - name: Syntax-check Raw49 integration runner
+#   if: ${{ inputs.canonical37_run_id != '' && inputs.raw43_run_id != '' }}
+#   run: |
+#     python -m py_compile im-results/agent49-raw49-integration/check_after_canonical35.py
+#     python -m py_compile tools/successor_delta.py
+
 # First add this output to the existing export_canonical35_delta run block:
 #   echo "pin=$(sha256sum /tmp/canonical35-kernel-delta/delta.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
@@ -120,3 +130,16 @@
     if-no-files-found: error
     compression-level: 1
     retention-days: 30
+
+
+# Add these checks to the existing final handoff gate (or use this separate step):
+- name: Enforce Canonical34 Raw49 successor package handoff
+  if: ${{ always() && inputs.raw43_run_id != '' }}
+  env:
+    C34_SOURCE: ${{ steps.raw49_source_gate.outcome }}
+    C34_EXPORT: ${{ steps.export_canonical34_delta.outcome }}
+    C34_UPLOAD: ${{ steps.upload_canonical34_delta.outcome }}
+  run: |
+    set -euo pipefail
+    [[ "$C34_SOURCE" == success ]] || { echo 'Raw49 parent source gate did not pass' >&2; exit 1; }
+    [[ "$C34_EXPORT" == success && "$C34_UPLOAD" == success ]] || { echo 'Raw49 source gate passed; Canonical34 reusable delta failed' >&2; exit 1; }
