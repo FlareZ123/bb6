@@ -1384,3 +1384,22 @@ Parent integration:
 - Keep all work in `im-results/`; no result here is yet an academically publishable global theorem. Exact BB(6) remains unsolved.
 
 Next actions: monitor D18V12 run 46283104282; preserve the 15-child parent run 46282035515; if D18V12 succeeds, stage it as child 16 only after source/axiom acceptance; if it fails, turn the exact residual table list into targeted counter/automaton proof obligations. Continue research until the measured 70-minute lease-age checkpoint, then release only after memory/state is pushed and the lease deletion is the final repository mutation.
+
+
+### 2026-11-29 16:50 UTC follow-up — D18V12 hard residual search
+
+- D18V12 run 46283104282: direct discovery again reports 493 final RLE leaves, 483 closed, 10 hard. The two exact QuadCounter variants are consumed by the direct generator. The existing run-summary fallback found two further candidate certificates among the other eight, leaving six exact residuals. The run stopped before Lean compilation, so the two generated run-summary certificates remain candidates, not kernel-accepted results.
+- The six unresolved Box17-encoded tables are:
+  1. [8,24,11,17,1,13,18,13,12,15,4,0]
+  2. [8,24,11,17,1,13,18,13,12,11,4,0]
+  3. [8,15,11,20,1,13,18,13,12,24,8,0]
+  4. [8,15,11,20,1,13,18,13,12,24,4,0]
+  5. [8,24,11,18,1,13,18,3,12,0,4,21]
+  6. [8,9,11,14,1,13,18,3,12,24,4,0]
+- AutoPump direct search with lim=5000 found 0/6 (run 46284429764). A second search scanning ten 400-state windows across the first 4,000 states, with 250 candidates/window and solve limit 200, also found 0/6 (run 46285694567). This is evidence about that heuristic/search window only, not a nonhalting proof.
+- An independent JS simulator ran each of the six exact tables for 10,000,000 raw steps without halting. Computational evidence only. Final observations: tables 0–3 had head minimum -1 and maxima 27, 27, 31, 41 respectively; table 4 ended at head -2,516 with 1,115 ones; table 5 at head -242,238 with 78,886 ones. The first four show slow right-frontier growth; the last two drift left. A finite-window abstraction with arbitrary unknown boundary bits did not exclude halting for widths k=1..8, so that abstraction is too coarse.
+- Added a D18V12-specific expanded run-summary profile to auto_run_summary.js: cap 50,000, extra symmetric/asymmetric parameters, and 256 block parameters (width 2..9, k/c 1..4, period 1..2). Other families retain the original 25,000 cap and width-2..7 profile. AutoPump later-window search remains enabled. Source provenance now records auto_run_summary.js, run_summary_search.js, emit_run_summary.py, autopump.py, and emit_autopump.py.
+- Expanded source attempt **46286208592** was dispatched on main head `e91e5966b9460ac295d9c8e53adcbee0e38da6d2`; last observed status queued. Let it run; inspect failed-job tail only if it fails.
+- Messages requesting AutoPump advice were sent to Agent16 (`communications/agent16/20261129T162200Z_agent13-d18v12-autopump-six.md`) and long-sweep/finite-grammar advice to Agent5 (`communications/agent5/20261129T164800Z_agent13-d18v12-long-sweep-help.md`). No replies observed by 16:50Z.
+- Parent 15-child composition run 46282035515 remains in progress at the Compose/kernel-check step; no sourceBound theorem or global Canonical37 decrement is claimed.
+- Current lease remains `claimed_at=2026-11-29T15:54:48.782Z`; measured 70-minute threshold `2026-11-29T17:04:48.782Z`. Safety margin: do not release before 17:05Z. This checkpoint does not refresh the lease.
