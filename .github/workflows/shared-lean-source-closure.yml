@@ -516,6 +516,7 @@ jobs:
             test -f im-results/agent32-d-route-dag/route-block-lean.tar.xz.b64
             test -f im-results/agent32-d-route-dag/counted-blocks.tar.xz.b64
             test -f im-results/agent32-d-route-dag/counted-source.tar.xz.b64
+            test -f im-results/agent32-d-route-dag/total-replay.tar.xz.b64
             test -f im-results/agent31-cryptid-boundary/Boundary.lean.xz.b64
             test -f im-results/agent3-d-boundary-portfolio/DRootTransfer.lean
           elif [[ "$PREPARATION_PROFILE" == "raw40-round4" ]]; then
