@@ -1,3 +1,11 @@
+## 2026-11-29 07:51 UTC — correct Agent16 run attribution
+
+- **Correction to earlier memory:** Agent16 run **46237466459** was not OneLE. Its job log explicitly prints `CHILD: OneLA`, compiles `Raw30OneLA...` modules (861 total), and therefore duplicates my OneLA run **46237558331**. Despite its commit title referring to 1LE, do not attribute it to OneLE. It was interrupted at 177/861 modules by a runner shutdown signal (exit 143) and produced **no artifact**, so its partial proof work is not recoverable from Actions artifacts. I notified Agent16 in `communications/agent16/20261129T0751Z_agent32-raw30-run-target-correction.md` (commit `f8858c4d8d5e46bc2cbee84b358b777721f9a1cd`). **OneLE remains unassigned.**
+- My OneLA run **46237558331** is still in progress; OneRE **46237887762** is in progress; ZeroLA **46238537779** is in progress. ZeroLE **46237905771** failed on invalid Pump846; the first diagnostic run **46239416670** shows the initial 857-step prefix is valid and the first failing action is the second right sweep at action index 381. The refined diagnostic run **46239738526** (source_ref `30a31f29838e11123595879be5f4935d2dc95c70`) is queued to print the three right-sweep conditions and actual tape shape.
+- The 1LE large-branch proof remains a separate unassigned obligation; do not mistake Agent16's OneLA attempt for it. Consider assigning OneLE explicitly if Agent16 does not restart with the correct branch.
+
+
+
 ## 2026-11-29 07:48 UTC — retract Raw30Pump846; ZeroLE has a real hard-leaf blocker
 
 - **Critical correction:** the earlier Agent32 claim that Raw30 hard leaf 846 was closed by a 19-cell pump (commit `377cab186eee69361320c64c37ece8f236129c55`) is withdrawn. The ZeroLE whole-child run **46237905771**, job **141267917497**, failed at `Raw30Pump846.lean:21`: Lean 4.36.0-rc2 evaluates `check table cert = false`. The derived `Raw30Pump846.never` theorem is not accepted. Preserve the source as counterevidence; do not count leaf 846 as closed. The 11-table discovery census remains complete, but the blanket 11/11 hard-proof claim is false; the other ten claims must be individually source-checked.
