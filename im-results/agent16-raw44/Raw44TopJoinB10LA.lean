@@ -9,20 +9,20 @@ open BB6.Agent16Raw44Top (parent child)
 /-- The B1=0LA top-level outcome is exactly the six-hole parent handled by
     the completed 25-way B10LA classification. -/
 theorem eq_0LA :
-    child (some ⟨false,true,0⟩) = BB6.Agent16Raw44B10LAC1Easy.parent := by
+    child (some ⟨false,false,0⟩) = BB6.Agent16Raw44B10LAC1Easy.parent := by
   funext s
   rcases s with ⟨q,b⟩
   have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide +kernel
 
 theorem cover_0LA (B : Nat) (hB : 7107 ≤ B) :
-    Cover (WeightedBound B) (child (some ⟨false,true,0⟩)) := by
+    Cover (WeightedBound B) (child (some ⟨false,false,0⟩)) := by
   rw [eq_0LA]
   exact BB6.Agent16Raw44B10LAClosed.complete B hB
 
 /-- The remaining top-level Raw44 obligations after consuming B1=0LA. -/
 def pending : List Move :=
-  BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,true,0⟩
+  BB6.Agent16Raw44TopJoinFurther.pending.erase ⟨false,false,0⟩
 
 theorem pending_count : pending.length = 11 := by decide +kernel
 theorem pending_distinct : pending.Nodup := by decide +kernel
@@ -36,7 +36,7 @@ theorem complete (B : Nat) (hB : 7107 ≤ B)
   have hAll : ∀ v ∈ BB6.Agent16Raw44TopJoinFurther.pending,
       Cover (WeightedBound B) (child (some v)) := by
     exact BB6.Agent16Raw44TopJoin.consume B
-      BB6.Agent16Raw44TopJoinFurther.pending ⟨false,true,0⟩ (cover_0LA B hB) h
+      BB6.Agent16Raw44TopJoinFurther.pending ⟨false,false,0⟩ (cover_0LA B hB) h
   exact BB6.Agent16Raw44TopJoinFurther.complete B (by omega) hAll
 
 #print axioms complete
