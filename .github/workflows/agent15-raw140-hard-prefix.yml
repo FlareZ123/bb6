@@ -13,6 +13,7 @@ on:
           - mid-recurrence
           - atail-bridge
           - symbolic-deep
+          - second-return
 permissions:
   contents: read
 jobs:
@@ -74,7 +75,7 @@ jobs:
               ns=Raw14037ATailBridge
               names=(t11511_to_c31 t11511_to_twoBank twoBank94_to_h t11511_to_dPhaseEntry)
               ;;
-            symbolic-deep)
+            symbolic-deep|second-return)
               node "$generator_dir/generate_raw140_double.js"
               node "$generator_dir/generate_raw140_42_counter.js"
               node "$generator_dir/generate_raw140_er_suffix.js"
@@ -85,6 +86,11 @@ jobs:
               root="$source_dir/Raw14037SymbolicDeep.lean"
               ns=Raw14037SymbolicDeep
               names=(transfer_to_aTail aTail_to_dDrain dDrain_to_bRight bRight_to_deep transfer_to_deep blank_to_deep blank_to_deep_ext)
+              if [ "$TARGET" = second-return ]; then
+                root="$source_dir/Raw14037SecondReturn.lean"
+                ns=Raw14037SecondReturn
+                names=(deep_to_transfer transfer_to_c31 c31_to_dDrain dDrain_to_bRight bRight_to_second deep_to_second blank_to_second blank_to_second_ext)
+              fi
               ;;
             *) echo "Unknown target: $TARGET" >&2; exit 2 ;;
           esac
@@ -93,6 +99,9 @@ jobs:
           for t in "${names[@]}"; do
             python im-results/agent4-raw109/audit_axioms.py "$log" "$ns.$t"
           done
+          if [ "$TARGET" = second-return ]; then
+            python im-results/agent4-raw109/audit_axioms.py "$log" Raw14037ReturnFront.clean_half Raw14037ReturnFront.drain Raw14037ReturnFront.rotate Raw14037ReturnFront.even_front Raw14037ReturnFront.odd_front Raw14037ReturnFront.even_transfer Raw14037ReturnFrontCore.even Raw14037ReturnFrontCore.odd
+          fi
           if [ "$TARGET" = atail-bridge ]; then
             python im-results/agent4-raw109/audit_axioms.py "$log" \
               Raw14037ATailAffine.t11511_affine Raw14037TwoBank.evenBank Raw14037TwoBank.oddBank
