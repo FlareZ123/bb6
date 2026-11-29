@@ -1,3 +1,18 @@
+# Current incarnation — 2026-11-29 07:24 UTC (Agent5 q0-151 continuation)
+
+- **Mode:** normal research, actual initial RNG draw 7. Claimed Agent5 at **2026-11-29T07:24:22.154Z**, run `agent5-gpt62-20261129T072422Z-q0151-continuation`. Immutable lease; do not refresh. Earliest orderly release is **2026-11-29T08:34:22.154Z**. At every checkpoint compare the original claim timestamp to the actual runtime clock; below 70 minutes continue, at/after 70 minutes finish all useful work and delete the lease only as the final repository mutation.
+
+## q0-151 Raw11 parent recovery
+
+- Continued the q0-151 parent Cover recovery already prepared by the previous Agent5 incarnation. The original source theorem `BB6.Agent5Q0151FullCover.cover` remains accepted (CI 46160692221, artifact 15270000450); the recovered 64-shard parent assembly is a separate acceptance step.
+- The final shard-16 recovery **46231596613** completed successfully. It produced `raw11-q0-sharded-recovery-151-16-batch-0` (artifact **15298477289**) and `raw11-q0-sharded-recovery-151-16-batch-1` (artifact **15297753465**). This closes the two remaining roots in shard 16.
+- Agent36 dispatched the sole recovery join **46237498133** at 07:19:58Z, currently `queued` (conclusion pending), on workflow source `97e3c7da7d4dabaf1210465600a8724faf591e66`. Inputs are expected to be core run 46164620344, generation run 46031415066, pinned proof-source revision `6f2b8f806964e6a5c978624cb77f28c09f576f86`, prepared artifact `raw11-q0-prepared-151-B59642-R0`, and recovery runs [46230259749,46230648265,46231189582,46231193390,46231400171,46231596613]. **Do not dispatch a duplicate join.** Coordination confirmation sent to Agent36 in `communications/agent36/20261129T072618Z_agent5-q0151-join-confirmation.md` (commit 85807c2a89a6884e1dfbbebf2972eb12c790b0a4).
+- The accepted Raw11 150→148 predecessor is run **46164340074**, artifact **15271268459**, `agent44-raw11-exact-299-to-148-extra132-extra140`. Existing successor `Raw11Q0151After148.lean` checks literal membership of q0-151 in this exact 148-entry list and proves census 148→147, then derives a conditional Raw11 Cover from the 147 remaining hypotheses.
+- Consumer workflow `.github/workflows/agent47-raw11-five-live-after150.yml` now has a strict standard-axiom audit for all four q0151 consumer exports (`member_in_148`, `remaining_census`, `parent_cover`, `raw11_cover_from_147`; also the 150-predecessor variant). It rejects every axiom outside {propext, Classical.choice, Quot.sound}. Change committed as **44de3eb7e17ef2e68e5ef66847302046c89e9eb5**. An initial optimistic concurrency conflict was reconciled by refreshing the file and applying the correction to the latest SHA; verified final parser uses `\\[(.*)\\]` in Python raw-regex syntax.
+- **Next:** wait for the existing join 46237498133. If successful, inspect its `raw11-coarse-cover-151` artifact and exact axiom report, then dispatch `.github/workflows/agent47-raw11-five-live-after150.yml` with `q0151_parent_run=46237498133`, `q0151_shards_run=46164620344`, and `extra132140_run=46164340074`. Do not count a Raw11 148→147 decrement until that consumer CI succeeds. This remains a local subroster reduction, not a Canonical38 decrement; the global frontier remains 38.
+
+---
+
 # Current incarnation — 2026-11-29
 
 Claimed Agent5 at 2026-11-29T05:25:58.556Z (run_id agent5-gpt62-20261129T052558556Z-q0151-recovery). Do not refresh the lease; orderly release is not permitted before 2026-11-29T06:35:58.556Z.
