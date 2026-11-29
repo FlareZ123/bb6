@@ -297,4 +297,18 @@ Proof.
     { repeat apply Z.mul_le_mono_nonneg_r; lia. }
     nia.
 Qed.
+Theorem chain_score_bound : chain i0 i1 i0 ->
+  exists n ch, c0 -->> n / ch /\ halted tm ch /\ (Z.of_nat n+2 < 2^193)%Z.
+Proof.
+  intros H.
+  assert (HM: Z.of_nat (Z.to_nat (2*L)) = (2*L)%Z).
+  { apply Z2Nat.id. unfold L. lia. }
+  destruct (chain_raw_bound (Z.to_nat (2*L)) H ltac:(rewrite HM; lia))
+    as [n [ch [Hn [HH HB]]]].
+  exists n,ch. split; [exact Hn|]. split; [exact HH|].
+  rewrite HM in HB.
+  assert (2 + L*32*(2*L+1)*(2*L+1)+2 < 2^193)%Z by (unfold L; vm_compute; reflexivity).
+  lia.
+Qed.
+Print Assumptions chain_score_bound.
 End Bounded273.
