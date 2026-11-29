@@ -7,6 +7,11 @@ on:
         type: choice
         options: [zeroRB, oneRB, oneRA]
         default: zeroRB
+      resume_run:
+        description: Previous representative artifacts for incremental exact source reuse
+        required: false
+        type: string
+        default: ''
 
 env:
   TARGET: ${{ inputs.target }}
@@ -74,6 +79,13 @@ jobs:
         with:
           name: a23-c1rb-prepare
           path: /tmp/a23-c1rb-prepare
+      - uses: actions/download-artifact@v4
+        if: inputs.resume_run != ''
+        with:
+          name: a23-c1rb-rep-${{ matrix.a }}
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/a23-c1rb-resume
       - name: Generate and source-check an entire five-hole representative
         env:
           ACTION: ${{ matrix.a }}
@@ -97,8 +109,19 @@ jobs:
             STEM=Raw34D1RDC1OneRAA1Code$ACTION
           fi
           node "$D/$GENERATOR" "$W/imports" "$P/far" "$ACTION" | tee "$W/generation.log"
+          REUSE_MANIFEST="$P/manifest.json"
+          REUSE_DIR="$P/build"
+          if [[ -d /tmp/a23-c1rb-resume/build ]]; then
+            # A changed generated source, and its dependents, are rechecked.
+            # Identical objects from the old run remain eligible for reuse.
+            REUSE_DIR=/tmp/a23-c1rb-resume/build
+            REUSE_MANIFEST="$W/reusable.json"
+            python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" \
+              --manifest-only --allow-missing-objects --require-source-copy \
+              --artifact-dir "$REUSE_DIR" --manifest "$REUSE_MANIFEST" "$W/imports/$STEM.lean"
+          fi
           python tools/lean_compile_closure.py --workdir "$W/build" --source-root "$W/imports" --jobs 2 \
-            --precompiled-manifest "$P/manifest.json" --precompiled-dir "$P/build" \
+            --precompiled-manifest "$REUSE_MANIFEST" --precompiled-dir "$REUSE_DIR" \
             --manifest "$W/manifest.json" \
             "$W/imports/$STEM.lean" 2>&1 | tee "$W/closure.log"
           python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
