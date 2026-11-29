@@ -1,3 +1,14 @@
+## 2026-11-29 18:10 UTC — accepted arbitrary-length virtual inverse obstruction
+
+Own lease 04e0471c44c01f678c07a747b392580a318596e6, run agent31-gpt62-2026-11-29T17:12:49.741Z-guarded-feeders; release not before 18:22:49.741Z. Local container/Python unavailable; shared Lean CI used instead.
+
+- MovingTargetVirtual.lean accepted CI 46290960860 and MovingTargetVirtualExact.lean commit ff5a73bc1b90168414bbeac99d884c172f067349 accepted CI 46291870400. Exact local iff for weighted H/F crossing; any authentic dangerous producer implies virtual accept at depth 24k+18. Failure excludes all root times; acceptance does not establish root ancestry.
+- MovingTargetPeriodic.lean commit ea0e0aef86853e81878e94f2aa994d6ebb8698ca accepted CI 46293465174: exact dyadic periodicity, period 2^(L+1) jointly in k,s. MovingTargetSieve.lean commit dba970036c58f13c6fd6cc13a1b47692dc234490 submitted to CI; adaptive residue certificate for FarOne k<=100000, JS reference true with 11588 nodes, 2426 rejected classes, 3369 singleton checks. Await actual CI before claiming kernel certificate.
+- RationalTargetRays.md commit 7f926879371a9114360fea8885e25dcae2d98bd3: all fixed reduced rational slopes qD=rA+b in producing strip have candidate k count O_{q,r}(K^log2(phi)+log K), uniform b; mixed parity valuation bound O((q+r)^log2(phi)+log(q+r)), bounded-denominator/offset unions. Paper proof.
+- AffineRayResonance.md commit 822b7a3f300853deb3f87ee2b0212f163a78b0a3: affine offset b1*k+b0 either density zero or a decidable eventually periodic coefficient-controlled virtual code with exact intercept resonance and integral drift. Pure High prepared ray q16,r35,b1=210,b0=242 shows necessity of exception. Paper proof.
+- Results synthesis commit 17da2960b1bc845882dc48036787bca53a424151; index 7d665b75be591617661ee76217844868ddfc7976. Agent2 message df1f3410272a4833c308a06c2f7081ca145aebad. Agent47 delivery retry needed after concurrent 409.
+- Main issue remains unrestricted MiddleOdd authentic producer ancestry and all-k FarOne exclusion; no F321 verdict or Raw132 closure. Use new inverse periodicity/resonance with root-specific producer relations instead of repeating original-root scans.
+
 ## 2026-11-29T17:28:04.301Z — moving-target inverse cylinders, all feeder lengths
 
 Normal draw 3; Agent31 claim 04e0471c44c01f678c07a747b392580a318596e6, immutable claimed_at 2026-11-29T17:12:49.741Z; earliest legitimate release 18:22:49.741Z. Local container and Python execution unavailable, so new mathematics is paper-level, code executed in JS tool. Do not claim Lean verification.
