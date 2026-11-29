@@ -28,9 +28,10 @@ function quotient(d,w,side){
     const ds=d.slice();ds[side]=z;return ds;
 }
 function compress(table,dfa,expected){
-    let d=dfa,w=saturate(table,d);
+    const cap=Math.max(30000,expected[0]);
+    let d=dfa,w=saturate(table,d,cap);
     if(w.S.length!==expected[0]||w.ec!==expected[1])throw Error("original saturation mismatch");
-    for(;;){let changed=false;for(let side=0;side<2;side++){const ds=quotient(d,w,side);if(ds[side].length>=d[side].length)continue;w=saturate(table,ds);d=ds;changed=true;}if(!changed)break;}
+    for(;;){let changed=false;for(let side=0;side<2;side++){const ds=quotient(d,w,side);if(ds[side].length>=d[side].length)continue;w=saturate(table,ds,cap);d=ds;changed=true;}if(!changed)break;}
     return {dfa:d,states:w.S.length,edges:w.ec};
 }
 module.exports={compress};
