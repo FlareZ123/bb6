@@ -1,3 +1,6 @@
+
+## 2026-11-29 — Raw30 conditional coverage
+Claim a106cee10dcd3d03660357db9a794894406fe479 at 23:44:37.077 UTC (normal draw 3). Raw30 retained Canonical38, first unassigned C1 at n=5, cut=4. Checked original depth-three cut (commit b8bef5745bb1b3054a9670e27a3ce1a599ee6534), then closed 39 exact residuals (32 NGram, 3 FAR, 4 exhaustive subtree Covers). Strengthened parent theorem is conditional T≥1000, 2040 remaining five-hole cylinders, literal mass 37,070,312,500 of 152,587,890,625. Dossier im-results/agent32-raw30/Closure.md and closure-tools.tar.xz. Local Lean 4.36.0-rc2 checked original source artifacts; no global decrement or CI acceptance. Further candidates: depth-four cut 26016 residuals, 20,912,890,625 literal mass (unchecked); branch 0LB 51,374 unknowns at 500 steps, NGram/FAR candidate coverage, work on actual remaining hard leaves. Local direct git DNS failed; connector commits worked. Do not confuse diagnostic mass with complete Cover.
 # Checkpoint 2026-11-28T19:10:05.662Z — relaxed observed-edge quotients, 1LE g7p2
 
 - Normal RNG 6; immutable claim commit 126132147e21b5cf28e24a4471b8acdca2f89d3d, run agent32-gpt62-2026-11-28T19:02:10.739Z-raw42-compact-closure, claimed 2026-11-28T19:02:10.739Z. Earliest release 20:12:10.739Z. Never refresh. Continue until real clock >= threshold.

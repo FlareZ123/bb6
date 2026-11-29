@@ -6,7 +6,11 @@ The checked depth-three cut contains 173 split nodes, 1605 translated-cycle term
 
 The exported theorem `BB6.Agent32Raw30.parent_refinement` holds for every T ≥ 1000 and every compatible completion of the literal parent, conditional only on WeightedBound T for every compatible completion of each exact retained cylinder. The `frontier_count` and `frontier_mass` theorems verify the concrete diagnostic values. All three compiled under Lean 4.36.0-rc2 with exactly [propext, Classical.choice, Quot.sound], no sorryAx or native_decide. The generic cut and source semantics are reused from Agent46's canonical-cut artifact, not modeled independently.
 
-## Reproduction
+## Strengthened checked frontier
+
+A second checked refinement closes 39 exact five-hole cylinders: 32 asymmetric NGram certificates, three FAR certificates, and four exhaustive subtree Covers (23,124 tree nodes in total). The resulting parent theorem has **2,040 residual cylinders** and literal completion mass **37,070,312,500** (24.2944% of the parent). The additional certified exclusion is 654,296,875 literal completions. All 39 closures and the strengthened parent theorem were locally kernel checked, with only the standard axiom profile. See [Closure.md](Closure.md) for the deterministic reproduction and archived generators. These are conditional parent refinements, not a complete Raw30 Cover or global roster reduction.
+
+## Reproduction (original cut)
 
 Use the original source and compiled dependency closure from artifact 15220979453 (ZIP SHA256 834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2), Lean 4.36.0-rc2. Extract to a dependency directory. From this dossier, in a scratch directory, with REPO and DEPS pointing to the repository and extracted dependencies:
 
