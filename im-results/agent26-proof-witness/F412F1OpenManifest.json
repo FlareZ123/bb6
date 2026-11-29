@@ -181,26 +181,19 @@
   },
   {
     "file": "F412TreeF11RD.lean",
-    "open": [
-      "1RB---1LC0LE1RF0LD0RE1LB1RC1LC0RA1RD",
-      "1RB---1LC0LF1RF0LD0RE1LB1RC0LD0RA1RD",
-      "1RB---1LC0LF1RF0LD0RE1LB1RC1RC0RA1RD",
-      "1RB---1LC0LF1RF0LD0RE1LB1RC1RE0RA1RD",
-      "1RB---1LC0RC1RF0LD0RE1LB1RC0LB0RA1RD",
-      "1RB---1LC0RC1RF0LD0RE1LB1RC0LE0RA1RD",
-      "1RB---1LC0RC1RF0LD0RE1LB1RC0RE0RA1RD",
-      "1RB---1LC0RC1RF0LD0RE1LB1RC1LE0RA1RD",
-      "1RB---1LC0RC1RF0LD0RE1LB1RC1RE0RA1RD"
-    ],
+    "open": [],
     "stats": {
       "window": 3355,
       "last": 777,
       "split": 180,
-      "external": 0,
-      "open": 9,
+      "external": 9,
+      "open": 0,
       "maxWidth": 10,
       "maxSteps": 284,
-      "states": 142703
+      "states": 142703,
+      "visitBudget": 6000,
+      "maxK": 12,
+      "ngramCap": 120000
     }
   },
   {
