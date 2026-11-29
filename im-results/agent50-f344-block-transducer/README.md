@@ -171,3 +171,11 @@ At this point, no blank-to-pump EqExec or unconditional F344 nonhalting theorem 
 The direct anchor run `46244101134` completed the exact 251,499,091-step replay and generated the proof DAG, but its 90-minute Lean source-compilation step was cancelled at 10:21:44Z. Its always-on upload succeeded: artifact `f344-blank-anchor`, ID `15306018207`, size 703,857,473 bytes. Thus the expensive replay/generation is preserved.
 
 A no-replay source fallback is queued as run `46252214098` (`target=anchor_source`, source artifact run `46244101134`, 180-minute timeout). It restores the exact generated `AnchorEndpoint.lean` and `HierAnchor*.lean` sources and compiles their original-source closure, preserving a compiled OLEAN cache and manifest in `f344-blank-anchor-source`. On success, dispatch `target=entry0` with `anchor_source_run_id=46252214098`; the existing phase0 job reuses that cache through `--precompiled-manifest` and `--precompiled-dir`.
+
+
+### Follow-up status (2026-11-29 10:29Z)
+
+- All four finite phase source jobs (phase0–phase3) passed in run `46250119309`, including original-source compilation and axiom audits.
+- Both corrected bridge source runs failed during original-source compilation: bridge1 `46250601346`, bridge2 `46250605159`. The empty-right-tail simplification was corrected, so these are new failures; inspect the failed-job tails before changing the generator again. No bridge source acceptance is claimed.
+- The no-replay anchor source fallback `46252214098` is now running against the preserved 703 MB artifact.
+- The generic arbitrary-left-tail pump source gate remains green (`46249520860`).
