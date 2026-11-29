@@ -31,6 +31,21 @@ jobs:
           lean -DmaxRecDepth=30000 -DmaxHeartbeats=50000000 -o im-results/agent18-429-root-invariants/SignedFRunParity.olean im-results/agent18-429-root-invariants/SignedFRunParity.lean
           p=im-results/agent22-429-signed-drift
           python "$p/reconstruct.py"
+          python - <<'PY'
+          import pathlib, re
+          terms = re.compile(r"safe|block|bad|closed|reachlaws|signedcert|cu|cd|feeder|source|odd_back|even_back", re.I)
+          for name in ("SignedDrift.lean", "SignedLift.lean"):
+              path = pathlib.Path("im-results/agent22-429-signed-drift") / name
+              lines = path.read_text().splitlines()
+              print(f"=== relevant declarations in {name} ===")
+              for i, line in enumerate(lines):
+                  if re.match(r"^(def|inductive|structure|theorem|abbrev)\\s", line) and terms.search(line):
+                      print(f"--- line {i+1}: {line}")
+                      for j in range(i+1, min(i+36, len(lines))):
+                          if re.match(r"^(def|inductive|structure|theorem|abbrev)\\s", lines[j]):
+                              break
+                          print(lines[j])
+          PY
           lean -o "$p/SignedDrift.olean" "$p/SignedDrift.lean"
           lean -o "$p/SignedLift.olean" "$p/SignedLift.lean"
           lean -DmaxRecDepth=30000 -DmaxHeartbeats=50000000 -o "$p/SignedSource.olean" "$p/SignedSource.lean"
