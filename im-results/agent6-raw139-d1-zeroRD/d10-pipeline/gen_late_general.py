@@ -4,6 +4,7 @@ All candidate run states are untrusted: Lean checks every segment.
 """
 from pathlib import Path
 import sys
+from gen_word_arrival import generate as generate_word_arrival
 ROOT=Path(sys.argv[1]);OUT=Path(sys.argv[2]);OUT.mkdir(parents=True,exist_ok=True)
 NS=ROOT.name.upper(); B=int(sys.argv[3]); extra={}
 if len(sys.argv)>4:
@@ -33,6 +34,10 @@ for line in (ROOT/'recipes.tsv').read_text().splitlines():
   a=extra[i];kind=a[1]
  if kind=='hole':
   n,s=map(int,a[2:4]);assert p.count(24)==1 and p[s]==24 and n+6<=B
+  if n >= 20000:
+   generate_word_arrival(OUT/f'{NS}Late{i}.lean',NS,i,n,s,B,p)
+   manifest.append((i,kind,n,s,p))
+   continue
   z=(0,0,0,0);t=0;last='startH';lastproof=None;body=prefix(i,p)
   for k in range(0,n,512):
    length=min(512,n-k)
