@@ -109,14 +109,17 @@ theorem siblingMatch_sound (p : PartialMachine)
     (h : siblingMatch p = true) (m : Machine)
     (hm : TNFQuotientCompatible p m) :
     WeightedBound 6766859 m := by
-  simp only [siblingMatch, decide_eq_true_eq] at h
-  rcases h with hRA | h
-  · exact extendsTable_quotientSafe h BB6.Agent9Raw55RAAudit.raParent_root raBound m hm
-  · rcases h with hRE | h
-    · exact extendsTable_quotientSafe h BB6.Agent9Raw55REAudit.reParent_root reBound m hm
-    · rcases h with hLC | hRD1
-      · exact extendsTable_quotientSafe h BB6.Agent9Raw55LCAudit.lcParent_root lcBound m hm
-      · exact extendsTable_quotientSafe h BB6.Agent9Raw55RD1Audit.rd1Parent_root rd1Bound m hm
+  change decide (
+    extendsTable raParent p = true ∨
+    extendsTable reParent p = true ∨
+    extendsTable lcParent p = true ∨
+    extendsTable rd1Parent p = true) = true at h
+  have hbranches := of_decide_eq_true h
+  rcases hbranches with hRA | hRE | hLC | hRD1
+  · exact extendsTable_quotientSafe hRA BB6.Agent9Raw55RAAudit.raParent_root raBound m hm
+  · exact extendsTable_quotientSafe hRE BB6.Agent9Raw55REAudit.reParent_root reBound m hm
+  · exact extendsTable_quotientSafe hLC BB6.Agent9Raw55LCAudit.lcParent_root lcBound m hm
+  · exact extendsTable_quotientSafe hRD1 BB6.Agent9Raw55RD1Audit.rd1Parent_root rd1Bound m hm
 
 /-- The three previously proved sweep cylinders are already removed by
     Raw55Progress. The four accepted E1 branches remove 30 more open leaves. -/
