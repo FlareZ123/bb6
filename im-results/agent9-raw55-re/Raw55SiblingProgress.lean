@@ -148,6 +148,21 @@ def remaining :=
 
 theorem remaining_count : remaining.length = 225 := by decide
 
+/-- Exact residual leaves covered by each complete E1 branch parent. -/
+def branchMatches (p : PartialMachine) :=
+  BB6.Agent25Raw55Progress.remaining.filter (fun e => extendsTable p e.2)
+
+theorem rd_branch_match_count : (branchMatches rdParent).length = 6 := by decide
+theorem re_branch_match_count : (branchMatches reParent).length = 6 := by decide
+theorem lc_branch_match_count : (branchMatches lcParent).length = 6 := by decide
+theorem rd1_branch_match_count : (branchMatches rd1Parent).length = 6 := by decide
+theorem lb_branch_match_count : (branchMatches lbParent).length = 8 := by decide
+theorem rf_branch_match_count : (branchMatches rfParent).length = 14 := by decide
+
+theorem sibling_removed_count :
+    (BB6.Agent25Raw55Progress.remaining.filter (fun e => siblingMatch e.2)).length = 46 := by
+  decide
+
 /-- Number of undefined transition slots in a six-state partial machine. -/
 def holeCount (p : PartialMachine) : Nat :=
   (List.finRange 6).foldl (fun n i =>
@@ -192,6 +207,13 @@ theorem residual_mass_identity :
     225 * 25^5 + 400 * 25^5 = 25^7 := by norm_num
 
 #print axioms remaining_count
+#print axioms rd_branch_match_count
+#print axioms re_branch_match_count
+#print axioms lc_branch_match_count
+#print axioms rd1_branch_match_count
+#print axioms lb_branch_match_count
+#print axioms rf_branch_match_count
+#print axioms sibling_removed_count
 #print axioms raw55_parent_hole_count
 #print axioms all_residuals_five_hole
 #print axioms residual_holes
