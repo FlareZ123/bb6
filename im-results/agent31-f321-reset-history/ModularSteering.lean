@@ -212,12 +212,12 @@ def runPair (w : List HF) (p : Pair) : Pair := runXY w p.1 p.2
 
 theorem runPair_append (u w : List HF) (p : Pair) :
     runPair (u ++ w) p = runPair w (runPair u p) := by
-  induction u with
+  induction u generalizing p with
   | nil => rfl
   | cons z u ih =>
       change runPair (u ++ w) (stepMap z p) =
         runPair w (runPair u (stepMap z p))
-      exact ih
+      exact ih (stepMap z p)
 
 theorem runPair_preserves {M m : Nat} (hmM : m ∣ M) :
     ∀ (w : List HF) (p q : Pair), Cong M m p q →
@@ -552,39 +552,10 @@ theorem positive_vertical_shift (k m : Nat) (hodd : m % 2 = 1)
   have hcoef2 : ZCong m (4 * u * u) 1 := hcoef_square hcoef
   have hWordH : CongRun M m wordH (hInvMap u) := by
     have hrep := congrun_repeat hmM congrun_high (L - 1)
-    have hcoeffNat := dvd_pow_shift hrpos hMpos hbase
-    rcases hcoeffNat with ⟨a, ha⟩
-    have hpowle : 2 ^ (r - 1) ≤ 2 ^ (L - 1) := by
-      apply Nat.pow_le_pow_right
-      · decide
-      · omega
-    have hcoeffNat' : 2 ^ (L - 1) = 2 ^ (r - 1) + m * a := by
-      omega
-    have hcoeffInt : (2 : Int) ^ (L - 1) =
-        (2 : Int) ^ (r - 1) + (m : Int) * (a : Int) := by
-      exact_mod_cast hcoeffNat'
     intro p
     have h1 : Cong M m (runPair wordH p) (iterMap hMap (L - 1) p) := by
       simpa [wordH, L] using hrep p
-    have h2 : Cong M m (iterMap hMap (L - 1) p) (hInvMap u p) := by
-      rw [iter_h_formula]
-      rcases p with ⟨xx, vv⟩
-      refine ⟨?_, ?_⟩
-      · refine ⟨(r : Int), ?_⟩
-        have hL : ((L - 1 : Nat) : Int) + 1 = (M : Int) * (r : Int) := by
-          dsimp [L]
-          exact_mod_cast Nat.sub_add_cancel (by omega : 1 ≤ M * r)
-        simp [hInvMap]
-        omega
-      · refine ⟨(a : Int) * vv, ?_⟩
-        calc
-          (2 : Int) ^ (L - 1) * vv - u * vv
-              = ((2 : Int) ^ (L - 1) - u) * vv := by rw [Int.sub_mul]
-          _ = (m : Int) * ((a : Int) * vv) := by
-              rw [hcoeffInt]
-              dsimp [u]
-              ac_rfl
-    exact cong_trans h1 h2
+    exact cong_trans h1 (iter_h_to_inv hMpos hrpos hbase p)
   have hWordG : CongRun M m wordG gMap := by
     have hHH := congrun_append hmM hWordH hWordH
     have hHHF := congrun_append hmM hHH congrun_far
