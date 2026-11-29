@@ -109,7 +109,7 @@ open BB6Coverage BB6.Agent8Raw54.OneRDGraft
     are supplied by exact child Covers. -/
 def rootRemaining10 : List Move :=
   [⟨false,false,0⟩, ⟨true,false,0⟩, ⟨true,true,0⟩,
-   ⟨true,true,1⟩,
+   ⟨true,false,1⟩,
    ⟨true,false,2⟩,
    ⟨true,true,3⟩,
    ⟨true,false,4⟩,
@@ -118,7 +118,7 @@ def rootRemaining10 : List Move :=
 theorem rootRemaining10_length : rootRemaining10.length = 10 := by decide
 
 theorem rootRemaining12_cases (mv : Move) (hm : mv ∈ rootRemaining12) :
-    mv = ⟨false,false,1⟩ ∨ mv = ⟨true,false,1⟩ ∨ mv ∈ rootRemaining10 := by
+    mv = ⟨false,false,1⟩ ∨ mv = ⟨true,true,1⟩ ∨ mv ∈ rootRemaining10 := by
   simp [rootRemaining12, rootRemaining10] at hm ⊢
   tauto
 
@@ -136,13 +136,13 @@ theorem root_cover_of_eight_and_remaining10_at
     (h1RC : ∀ m, compatible (rootChild ⟨true,true,2⟩) m → WeightedBound 39447 m)
     (h1RE : ∀ m, compatible (rootChild ⟨true,true,4⟩) m → WeightedBound 39447 m)
     (h0LB : Cover (WeightedBound 2000000) (rootChild ⟨false,false,1⟩))
-    (h1RB : Cover (WeightedBound 100000) (rootChild ⟨true,false,1⟩))
+    (h1RB : Cover (WeightedBound 100000) (rootChild ⟨true,true,1⟩))
     (hRemaining : ∀ mv, mv ∈ rootRemaining10 →
        ∀ m, compatible (rootChild mv) m → WeightedBound B m) :
     ∀ m, compatible raw54 m → WeightedBound B m := by
   have h0LB' : Cover (WeightedBound B) (rootChild ⟨false,false,1⟩) :=
     liftCover (by omega) h0LB
-  have h1RB' : Cover (WeightedBound B) (rootChild ⟨true,false,1⟩) :=
+  have h1RB' : Cover (WeightedBound B) (rootChild ⟨true,true,1⟩) :=
     liftCover (by omega) h1RB
   apply root_cover_of_eight_and_remaining12_at B (by omega)
     h0LE h0RA h0RB h0RC h0RE h0RF h1RC h1RE
