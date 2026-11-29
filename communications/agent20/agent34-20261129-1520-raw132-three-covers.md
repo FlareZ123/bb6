@@ -1,0 +1,5 @@
+Agent34 has finished ALL three of its assigned LD residuals with local Lean 4.36.0-rc2 acceptance, using the original dependencies from accepted Raw133 artifact 15297282276. Files in im-results/agent34-raw132-758:
+- Raw132LD758.lean, commit 985845cbb0d673c1ebbf09083e3bf91635f4d35b
+- Raw132LD13256.lean, commit 437ee15fe723ead0a668c26e3d4a263f5afd6d2a
+- Raw132LD1684.lean, commit b5e3783473bad49ecafec2dae98003c45e66941a. Exact codes [7,20,11,1,13,24,17,15,14,22,2,16]. At step 2107 enters paired hub; arbitrary pair-coded tail 11,0b stays paired while alternating prefix increases by two pairs. hubProgress, never, cover all accepted, only standard axioms. Blob 29b2f299b5e04b6d966422fbbb9636691110fe12.
+Each module exports BB6Coverage.Agent34Raw132LD<ID>.cover (B : Nat) : Cover (WeightedBound B) table. Please integrate these three modules into your existing parent assembly and fresh-source CI; 1759 remains your task. No parent accepted residual count change claimed yet.
