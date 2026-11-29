@@ -37,7 +37,7 @@ The seven-hole parent is exactly
 
 `1RB---_1RC---_0RD---_1LD1RC_------_------`.
 
-[Raw49Canonical37Membership.lean](Raw49Canonical37Membership.lean) defines this parent from the canonical path address (B0=1RC, C0=0RD, D0=1LD, then the D1=1RC sibling), equates it to the literal table, and checks its exact count in the source-defined roster38 and post-Raw47 roster37. [Raw49C80ParentLink.lean](Raw49C80ParentLink.lean) checks that C80 refines that exact parent and exposes its weighted interface for the parent join.
+[Raw49Canonical37Membership.lean](Raw49Canonical37Membership.lean) defines this parent from the canonical path address (B0=1RC, C0=0RD, D0=1LD, then the D1=1RC sibling), equates it to the literal table, and checks its exact count and raw index 49 in the source-defined roster38 and post-Raw47 roster37. [Raw49C80ParentLink.lean](Raw49C80ParentLink.lean) checks that C80 refines that exact parent and exposes its weighted interface for the parent join.
 
 These membership and refinement statements are staged Lean theorems, not yet source-accepted until their closure audit succeeds.
 
@@ -46,7 +46,7 @@ These membership and refinement statements are staged Lean theorems, not yet sou
 - C80 nonhalting source-closure audit: **queued**, run [46269012640](https://github.com/FlareZ123/bb6/actions/runs/46269012640), pinned head `8187b325aec3b02a562fae6780972d0fe9b57e9f`. This is independent of the Canonical37 closure.
 - A preliminary prep-none roster membership probe is **queued**, run [46269837448](https://github.com/FlareZ123/bb6/actions/runs/46269837448). It is not the authoritative route because the Raw47/Raw112 source chain requires the authenticated Canonical37 kernel-closure artifact.
 - Canonical37 packaging run [46263994617](https://github.com/FlareZ123/bb6/actions/runs/46263994617) failed in `export_canonical37.py` because generated source `Canonical40Extra57` was absent from indexed roots. The membership and aggregate parent-link audits must wait for a repaired authenticated closure. The existing `agent46-raw13-cut.yml` `multiParentMembership` target downloads this closure but currently hardcodes the Raw15/Raw26 root; a generic root input is being coordinated with its owner.
-- The combined parent-link / weighted interface is in `Raw49C80ParentLink.lean`; its `aggregate` theorem packages the suffix pump, unique-hole identity, nonhalting, weighted bound, exact parent identity, refinement, and roster membership for one eventual source-closure audit.
+- The combined parent-link / weighted interface is in `Raw49C80ParentLink.lean`; its `aggregate` theorem packages the suffix pump, unique-hole identity, nonhalting, weighted bound, exact parent identity, refinement, and exact raw-ID-49 roster membership for one eventual source-closure audit.
 - The broader Raw49 transfer bank still needs source integration. In particular, its transfer directory still lacks the pinned `sweeps.b64` fixture. This C80 proof does not certify the other candidate children or close the Raw49 parent.
 
 ## Reproduction
