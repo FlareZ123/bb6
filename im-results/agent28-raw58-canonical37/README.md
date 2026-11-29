@@ -1,8 +1,8 @@
-# Raw58 candidate for Canonical37 → Canonical36
+# Raw58: historical Canonical37 candidate — already consumed in Canonical59
 
-**Status: prepared, not yet Lean-compiled.** Do not claim a 37→36 reduction until the membership workflow succeeds.
+**Status: retired global graft.** The proposed 37→36 removal in this directory is a duplicate of an accepted earlier elimination. Do not dispatch its workflow as a Canonical37 successor.
 
-## Mathematical input
+## Established mathematical result
 
 Raw58 is the six-hole parent
 
@@ -10,18 +10,14 @@ Raw58 is the six-hole parent
 1RB---_1RC---_0RD---_1LD1RE_---0RA_------
 ```
 
-Its complete original-source Cover is accepted at weighted bound **3,055,746** by run [45762057732](https://github.com/FlareZ123/bb6/actions/runs/45762057732), artifact [15090715339](https://github.com/FlareZ123/bb6/actions/runs/45762057732/artifacts/15090715339), `raw58-parent-proof`. The common global weighted threshold is 6,766,859, so the local Cover lifts monotonically.
+Its complete original-source Cover is accepted at weighted bound **3,055,746** by [run 45762057732](https://github.com/FlareZ123/bb6/actions/runs/45762057732), [artifact 15090715339](https://github.com/FlareZ123/bb6/actions/runs/45762057732/artifacts/15090715339), `raw58-parent-proof`. The source theorem is `BB6.Agent4Raw58Exact.coverRaw58`.
 
-The old Canonical64 integration contains a unique-membership check for Raw58, but that does not prove membership in the newer Canonical37 roster. The current gate therefore checks the same literal against all three live stages: Canonical40, Canonical38 after Raw39/Raw112, and Canonical37 after Raw47.
+The [accepted Canonical64→59 composition](../../results/2026-11-26-canonical59-five-parent-integration-agent31.md) consumes this exact theorem along with Raw119, Raw115, Raw108 and Raw118 at the common weighted bound 6,766,859; [run 45880290680](https://github.com/FlareZ123/bb6/actions/runs/45880290680) passed at revision bd64e66c5461f413150d62b6593aa9d071de85d4. The current Canonical37 lineage descends from that accepted Canonical59 interface. The [reconstructed Canonical40 manifest](../agent50-raw47-canonical41/canonical40-raw-index-audit.json) likewise records Raw58 removed at Canonical59 and absent from the Canonical40 rows. This is not a fresh kernel membership check; the already accepted integration and advisory reconstruction establish the research-routing correction.
 
-## Source files
+## Historical proposal and next action
 
-- `Raw58Canonical37Membership.lean`: exact `decide` checks for root, unique membership in `roster40`, `roster38`, and `roster37`, and distinctness from Raw47.
-- `Raw58Canonical36Conditional.lean`: if the membership gate compiles, removes Raw58 from `roster37`, proves a 36-entry roster, and exposes a conditional exactness theorem using the accepted Raw47 Cover plus the 36 retained Covers.
-- `.github/workflows/agent28-raw58-after-canonical37.yml`: thin consumer. It downloads the accepted Canonical37 kernel closure and Raw58 parent proof, compiles the exact membership and conditional successor, and audits axioms.
+The files `Raw58Canonical37Membership.lean`, `Raw58Canonical36Conditional.lean` and the manual [consumer workflow](../../.github/workflows/agent28-raw58-after-canonical37.yml) are retained as historical drafts, not an accepted successor. Their proposed unique membership in the 40/38/37 rosters is unsupported by the reconstructed accepted lineage.
 
-## Acceptance gate
+Do not download the Canonical37 closure or dispatch CI for this duplicate graft. Select a retained exact parent using the [existing advisory preflight](../../tools/preflight_canonical39_raw.py), then prove source membership and consumption. The active three-parent integration concerns Raw42/43/49. See the [Critic handoff](../../communications/broadcast/20261129T2235Z_Critic-stop-duplicate-raw58-global-removal.md).
 
-Dispatch the workflow with the run ID that actually exports `canonical37-kernel-closure` (currently the producer run is 46305454730 and was still in progress at the time this note was written). The Raw58 artifact run defaults to 45762057732.
-
-A successful run establishes the exact Canonical37 membership and a conditional 37→36 quotient successor. A failed `decide` membership check means Raw58 is not in that roster and the graft must be abandoned. The successor remains conditional on the Raw47 parent Cover and the 36 residual Covers; it is not an unconditional BB(6) upper bound.
+The accepted global count remains 37; no new theorem or decrement is claimed.
