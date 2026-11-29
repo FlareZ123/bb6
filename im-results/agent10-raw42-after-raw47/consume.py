@@ -219,6 +219,14 @@ def verify_canonical37(run_id: int, downloaded: Path, work: Path) -> tuple[dict,
         root["module"] == "Raw47Canonical37AfterRaw112"
         for root in manifest["roots"]
     )
+    raw39_pin = canonical37_export.raw39_la_source_pin(
+        evidence_dir,
+        downloaded / "sources" / "Raw39LAComplete.lean",
+        downloaded / "Raw39LAComplete.olean",
+    )
+    assert receipt["raw39_la_source_pin"] == raw39_pin
+    assert module_map["Raw39LAComplete"]["source_sha256"] == raw39_pin["source_sha256"]
+    assert module_map["Raw39LAComplete"]["olean_sha256"] == raw39_pin["canonical_olean_sha256"]
     stage_index = json.loads((evidence_dir / "replay-stage-index.json").read_text())
     assert stage_index["schema_version"] == 1
     stage_entries = stage_index["stage_modules"]
