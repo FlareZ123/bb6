@@ -5,7 +5,7 @@ on:
       target:
         description: Certificate to check
         type: choice
-        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join]
+        options: [phases, pump, anchor, anchor_source, entry0, bridge0, entry1, bridge1, bridge2, entry2, entry3, pump_entry, entry_pump, suffix_source, suffix_join, compressed_anchor, compressed_join, compressed_pump_entry]
         default: phases
         required: true
       finite_phases_run_id:
@@ -1110,5 +1110,72 @@ jobs:
             im-results/agent50-f344-block-transducer/AnchorMacro*.lean
             im-results/agent50-f344-block-transducer/AnchorGap*.lean
             im-results/agent50-f344-block-transducer/CompressedAnchorEndpoint.lean
+          retention-days: 60
+          if-no-files-found: warn
+
+  compressed_pump_entry:
+    if: inputs.target == 'compressed_pump_entry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and hydrate coverage source
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Restore exact phase 3 source
+        uses: actions/download-artifact@v4
+        with:
+          name: f344-finite-phase-3
+          path: /tmp/a34-compressed-entry/phase3
+          run-id: ${{ inputs.finite_phases_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate compressed macro and shared gap certificates
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a34-compressed-entry
+          find "$root/phase3" -type f -name Phase3Calls.lean -exec cp {} "$d/" \;
+          test -s "$d/Phase3Calls.lean"
+          python3 "$d/generate_pump_entry_input.py" "$root/pump.in" "$root/pump.json"
+          g++ -std=c++17 -O3 "$d/suffix_frontier_scan.cpp" -o "$root/scan"
+          "$root/scan" "$root/pump.in" "$root/pump.end" > "$root/frontiers.tsv"
+          python3 "$d/compress_suffix_gap.py" "$root/pump.in" "$root/frontiers.tsv" "$root/pump.end" "$root/plan.json"
+          g++ -std=c++17 -O3 "$d/hierarchical_replay.cpp" -o "$root/replay"
+          python3 "$d/merge_gap_banks.py" "$root/plan.json" "$root/replay" "$root/gaps.dag" "$root/roots.json"
+          python3 "$d/gen_hier.py" "$root/gaps.dag" "$d" --tag SuffixGap --chunk 64 --group 8 --max-width 512
+          python3 "$d/gen_compressed_pump_entry.py" "$root/plan.json" "$root/roots.json" "$d"
+      - name: Compile original-source compressed pump entry and audit
+        run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-block-transducer
+          root=/tmp/a34-compressed-entry
+          python tools/lean_compile_closure.py --workdir "$root/compiled" --jobs 2 \
+            --manifest "$root/manifest.json" --label f344-compressed-pump-entry \
+            "$d/CompressedPumpEntryInterface.lean" 2>&1 | tee "$root/audit.log"
+          for theorem in compressed_pump_entry_raw compressed_pump_entry; do
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344Finite.$theorem"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-compressed-pump-entry
+          path: |
+            /tmp/a34-compressed-entry/manifest.json
+            /tmp/a34-compressed-entry/compiled/
+            /tmp/a34-compressed-entry/audit.log
+            /tmp/a34-compressed-entry/plan.json
+            /tmp/a34-compressed-entry/roots.json
+            /tmp/a34-compressed-entry/frontiers.tsv
+            im-results/agent50-f344-block-transducer/HierSuffixGap*.lean
+            im-results/agent50-f344-block-transducer/SuffixGapSummary.lean
+            im-results/agent50-f344-block-transducer/PumpEntryGapPart*.lean
+            im-results/agent50-f344-block-transducer/PumpEntryMacro*.lean
+            im-results/agent50-f344-block-transducer/CompressedPumpEntry*.lean
           retention-days: 60
           if-no-files-found: warn
