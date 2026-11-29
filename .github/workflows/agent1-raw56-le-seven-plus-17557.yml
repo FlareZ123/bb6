@@ -285,7 +285,7 @@ jobs:
           cp im-results/agent4-raw56-1rf/Raw56E1LEAfter1RF.lean /tmp/after1rf/union/
           export LEAN_PATH=/tmp/after1rf/union
           cd /tmp/after1rf/union
-          lean -o Raw56E1LEAfter1RF.olean Raw56E1LEAfter1RF.lean 2>&1 | tee after1rf.log
+          lean --trust=0 -o Raw56E1LEAfter1RF.olean Raw56E1LEAfter1RF.lean 2>&1 | tee after1rf.log
           ! grep -Eq 'sorryAx|native_decide|(^| )error:' after1rf.log
           python "$GITHUB_WORKSPACE/im-results/agent1-raw57/check_axioms.py" after1rf.log \
             --require BB6.Agent4Raw56.E1LE.eq1RF \
