@@ -23,67 +23,67 @@ def lift {A B : Nat} {p : PartialMachine} (h : A ≤ B)
     (c : Cover (WeightedBound A) p) : Cover (WeightedBound B) p :=
   .leaf p (fun m hm k d hk hd => Nat.le_trans (c.sound m hm k d hk hd) h)
 
-theorem child1_cover : Cover (WeightedBound 431) (child 1) := by exact compactCheck_sound 431 (child 1) (.basic (.halt 10)) (by decide +kernel)
+theorem child1_cover : Cover (WeightedBound 2000) (child 1) := by exact compactCheck_sound 2000 (child 1) (.basic (.halt 10)) (by decide +kernel)
 
-theorem child2_cover : Cover (WeightedBound 431) (child 2) := by exact BB6.Agent23Raw34D1RDC1LBB1Code2.cover
+theorem child2_cover : Cover (WeightedBound 2000) (child 2) := by exact lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code2.cover
 
-theorem child3_cover : Cover (WeightedBound 431) (child 3) := by exact compactCheck_sound 431 (child 3) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child3_cover : Cover (WeightedBound 2000) (child 3) := by exact compactCheck_sound 2000 (child 3) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child4_cover : Cover (WeightedBound 431) (child 4) := by exact compactCheck_sound 431 (child 4) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child4_cover : Cover (WeightedBound 2000) (child 4) := by exact compactCheck_sound 2000 (child 4) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child5_cover : Cover (WeightedBound 431) (child 5) := by exact compactCheck_sound 431 (child 5) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child5_cover : Cover (WeightedBound 2000) (child 5) := by exact compactCheck_sound 2000 (child 5) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child6_cover : Cover (WeightedBound 431) (child 6) := by exact BB6.Agent23Raw34D1RDC1LBB1Code6.cover
+theorem child6_cover : Cover (WeightedBound 2000) (child 6) := by exact BB6.Agent23Raw34D1RDC1LBB1Code6.cover
 
-theorem child7_cover : Cover (WeightedBound 431) (child 7) := by
+theorem child7_cover : Cover (WeightedBound 2000) (child 7) := by
   have he : renamePartial ef (child 7) = child 6 := sameTable_sound _ _ (by decide)
-  exact .leaf _ (weighted_cover_transport 431 ef (by decide) he
+  exact .leaf _ (weighted_cover_transport 2000 ef (by decide) he
     BB6.Agent23Raw34D1RDC1LBB1Code6.cover.sound)
 
-theorem child8_cover : Cover (WeightedBound 431) (child 8) := by exact BB6.Agent23Raw34D1RDC1LBB1Code8.cover
+theorem child8_cover : Cover (WeightedBound 2000) (child 8) := by exact lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code8.cover
 
-theorem child9_cover : Cover (WeightedBound 431) (child 9) := by exact compactCheck_sound 431 (child 9) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child9_cover : Cover (WeightedBound 2000) (child 9) := by exact compactCheck_sound 2000 (child 9) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child10_cover : Cover (WeightedBound 431) (child 10) := by exact compactCheck_sound 431 (child 10) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child10_cover : Cover (WeightedBound 2000) (child 10) := by exact compactCheck_sound 2000 (child 10) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child11_cover : Cover (WeightedBound 431) (child 11) := by exact compactCheck_sound 431 (child 11) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child11_cover : Cover (WeightedBound 2000) (child 11) := by exact compactCheck_sound 2000 (child 11) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child12_cover : Cover (WeightedBound 431) (child 12) := by exact BB6.Agent23Raw34D1RDC1LBB1Code12.cover
+theorem child12_cover : Cover (WeightedBound 2000) (child 12) := by exact lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code12.cover
 
-theorem child13_cover : Cover (WeightedBound 431) (child 13) := by
+theorem child13_cover : Cover (WeightedBound 2000) (child 13) := by
   have he : renamePartial ef (child 13) = child 12 := sameTable_sound _ _ (by decide)
-  exact .leaf _ (weighted_cover_transport 431 ef (by decide) he
-    BB6.Agent23Raw34D1RDC1LBB1Code12.cover.sound)
+  exact .leaf _ (weighted_cover_transport 2000 ef (by decide) he
+    (lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code12.cover).sound)
 
-theorem child14_cover : Cover (WeightedBound 431) (child 14) := by exact BB6.Agent23Raw34D1RDC1LBB1Code14.cover
+theorem child14_cover : Cover (WeightedBound 2000) (child 14) := by exact lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code14.cover
 
-theorem child15_cover : Cover (WeightedBound 431) (child 15) := by exact compactCheck_sound 431 (child 15) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child15_cover : Cover (WeightedBound 2000) (child 15) := by exact compactCheck_sound 2000 (child 15) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child16_cover : Cover (WeightedBound 431) (child 16) := by exact compactCheck_sound 431 (child 16) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child16_cover : Cover (WeightedBound 2000) (child 16) := by exact compactCheck_sound 2000 (child 16) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child17_cover : Cover (WeightedBound 431) (child 17) := by exact compactCheck_sound 431 (child 17) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child17_cover : Cover (WeightedBound 2000) (child 17) := by exact compactCheck_sound 2000 (child 17) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child18_cover : Cover (WeightedBound 431) (child 18) := by exact BB6.Agent23Raw34D1RDC1LBB1Code18.cover
+theorem child18_cover : Cover (WeightedBound 2000) (child 18) := by exact BB6.Agent23Raw34D1RDC1LBB1Code18.cover
 
-theorem child19_cover : Cover (WeightedBound 431) (child 19) := by
+theorem child19_cover : Cover (WeightedBound 2000) (child 19) := by
   have he : renamePartial ef (child 19) = child 18 := sameTable_sound _ _ (by decide)
-  exact .leaf _ (weighted_cover_transport 431 ef (by decide) he
+  exact .leaf _ (weighted_cover_transport 2000 ef (by decide) he
     BB6.Agent23Raw34D1RDC1LBB1Code18.cover.sound)
 
-theorem child20_cover : Cover (WeightedBound 431) (child 20) := by exact lift (by decide : 278 ≤ 431) BB6.Agent23Raw34D1RDC1LBB1RA.cover
+theorem child20_cover : Cover (WeightedBound 2000) (child 20) := by exact lift (by decide : 278 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1RA.cover
 
-theorem child21_cover : Cover (WeightedBound 431) (child 21) := by exact compactCheck_sound 431 (child 21) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child21_cover : Cover (WeightedBound 2000) (child 21) := by exact compactCheck_sound 2000 (child 21) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child22_cover : Cover (WeightedBound 431) (child 22) := by exact compactCheck_sound 431 (child 22) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child22_cover : Cover (WeightedBound 2000) (child 22) := by exact compactCheck_sound 2000 (child 22) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child23_cover : Cover (WeightedBound 431) (child 23) := by exact compactCheck_sound 431 (child 23) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
+theorem child23_cover : Cover (WeightedBound 2000) (child 23) := by exact compactCheck_sound 2000 (child 23) (.basic (.closed 1 [1,2,3])) (by decide +kernel)
 
-theorem child24_cover : Cover (WeightedBound 431) (child 24) := by exact BB6.Agent23Raw34D1RDC1LBB1Code24.cover
+theorem child24_cover : Cover (WeightedBound 2000) (child 24) := by exact lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code24.cover
 
-theorem child25_cover : Cover (WeightedBound 431) (child 25) := by
+theorem child25_cover : Cover (WeightedBound 2000) (child 25) := by
   have he : renamePartial ef (child 25) = child 24 := sameTable_sound _ _ (by decide)
-  exact .leaf _ (weighted_cover_transport 431 ef (by decide) he
-    BB6.Agent23Raw34D1RDC1LBB1Code24.cover.sound)
+  exact .leaf _ (weighted_cover_transport 2000 ef (by decide) he
+    (lift (by decide : 431 ≤ 2000) BB6.Agent23Raw34D1RDC1LBB1Code24.cover).sound)
 
 def rows : List (List Nat) := [
   [21,0,22,1,11,15,16,23,0,0,0,0],
@@ -140,11 +140,11 @@ def nodes : Array (PlanNode CompactCert) := #[
   .residual 23,
   .residual 24
 ]
-theorem checked : checkWith nodes rows (compactCheck 431) 2 0 parent = true := by decide +kernel
+theorem checked : checkWith nodes rows (compactCheck 2000) 2 0 parent = true := by decide +kernel
 
 /-- Complete six-hole Cover for the D1=1RD, C1=1LB Raw34 cylinder. -/
-theorem cover : Cover (WeightedBound 431) parent := by
-  apply checkWith_sound nodes rows (compactCheck 431) (compactCheck_sound 431) _ 2 0 parent checked
+theorem cover : Cover (WeightedBound 2000) parent := by
+  apply checkWith_sound nodes rows (compactCheck 2000) (compactCheck_sound 2000) _ 2 0 parent checked
   intro j row hj
   have hm := List.mem_of_getElem? hj
   simp only [rows,List.mem_cons,List.not_mem_nil,or_false] at hm
