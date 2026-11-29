@@ -168,7 +168,7 @@ def generate():
             assert rows[i].replace("_","")==table and i not in cert
             cert[i]=f".cycle {e} {k} {str(bool(r)).lower()} ({b})"
         if SPEC.get("bidfa"):
-            from emit_rungram import emit as emit_bidfa
+            from emit_rungram import emit as emit_bidfa, emit_sharded as emit_bidfa_sharded
             replay = subprocess.run(
                 ["node",str(IM/"agent25-raw55/replay_bidfa.js"),str(IM/"agent25-raw55/rb_candidate.json")],
                 capture_output=True,text=True,check=True)
@@ -179,8 +179,11 @@ def generate():
                 assert SPEC["bidfa"][str(i)][0]==table and SPEC["bidfa"][str(i)][2]==expected
                 mod = f"{PREFIX}BiDFA{i}"
                 ns = NS+f"BiDFA{i}"
-                emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,
-                     "BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA")
+                if TAG == "RB" and i in (158,160):
+                    emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit)
+                else:
+                    emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,
+                         "BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA")
                 cert[i] = f".proven {ns}.M{i}.table {ns}.M{i}.never"
                 modules[i] = mod
                 seen_bidfa.add(str(i))
