@@ -208,7 +208,7 @@ def main() -> None:
             "nodes": gs.size(tree),
         })
 
-    gen_dir = out / "generated" / "BB6Generated"
+    gen_dir = out / "generated"
     gen_dir.mkdir(parents=True, exist_ok=True)
     groups = {}
     for e in generated:
