@@ -85,7 +85,7 @@ private theorem step_eq_of_not_B1 (z : Z0)
     | cons a l =>
         cases a with
         | false => simp [step0,table,move0]
-        | true => simp_all [step0,table,move0]
+        | true => simp_all [step0,table,move0] <;> rfl
 
 private theorem block_eq_false_true (z : Z0) (hz : Safe z) :
     block false z = block true z := by
@@ -113,7 +113,19 @@ private theorem block_eq_false_true (z : Z0) (hz : Safe z) :
                     | nil => simp [block,cost,run0,step0,table,move0]
                     | cons x r => cases x <;> simp [block,cost,run0,step0,table,move0]
   · have hstep := step_eq_of_not_B1 z hB
-    simp [block,cost,hB,run0]
+    have hcostA : cost false z = 1 := by
+      unfold cost
+      split
+      · rename_i h
+        exact False.elim (hB h)
+      · rfl
+    have hcostB : cost true z = 1 := by
+      unfold cost
+      split
+      · rename_i h
+        exact False.elim (hB h)
+      · rfl
+    simp [block,hcostA,hcostB,run0]
     exact hstep
 
 theorem block_eq (b c : Bool) (z : Z0) (hz : Safe z) :
