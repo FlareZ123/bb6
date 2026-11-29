@@ -1,4 +1,3 @@
-import Mathlib
 import Root13Section
 import SixthRejoin
 
@@ -533,9 +532,9 @@ theorem external_checkpoint2_lift (k : Nat) :
   simp at h
   have hstart : 3^2*(3^106*k) = 3^108*k := by
     calc
-      3^2*(3^106*k) = (3^2*3^106)*k := by ring
+      3^2*(3^106*k) = (3^2*3^106)*k := by omega
       _ = 3^(2+106)*k := by rw [← Nat.pow_add]
-      _ = 3^108*k := by norm_num
+      _ = 3^108*k := by decide
   simpa [hstart] using h
 
 private def rootReentryW : Nat := BB6.Agent25SixthRoot.t6 / 27
@@ -554,7 +553,7 @@ theorem root_reentry_original :
     BB6.Agent35SixthRoot.blank_sixth_reentry
 
 theorem externalT_mod81 : externalT % 81 = 56 := by
-  norm_num [externalT, cryptidCylinderC10]
+  decide [externalT, cryptidCylinderC10]
 
 theorem root13P_mod27 : root13P % 27 = 16 := by
   have hdecomp :
@@ -563,7 +562,7 @@ theorem root13P_mod27 : root13P % 27 = 16 := by
     rw [root13P_mod2187] at h
     omega
   rw [hdecomp, Nat.add_mod, Nat.mul_mod]
-  norm_num
+  omega
 
 theorem three_eight_pow_ten_root13P_mod81 :
     (3*8^10*root13P) % 81 = 21 := by
@@ -573,11 +572,11 @@ theorem three_eight_pow_ten_root13P_mod81 :
     omega
   have hdiv : 81 ∣ 3*8^10*(27*(root13P/27)) := by
     refine ⟨8^10*(root13P/27), ?_⟩
-    ring
+    omega
   have hz := Nat.mod_eq_zero_of_dvd hdiv
-  have hc : (3*8^10*16) % 81 = 21 := by norm_num
+  have hc : (3*8^10*16) % 81 = 21 := by decide
   rw [hp, Nat.mul_add, Nat.add_mod, hz, hc]
-  norm_num
+  omega
 
 /-- The source-certified root's sixth re-entry parameter has a definite
     residue modulo 3^2, obtained by lifting the exact first-ten shadow. -/
@@ -586,7 +585,7 @@ theorem root_t6_mod81 :
   rw [root_t_delta]
   rw [Nat.add_mod, externalT_mod81,
     three_eight_pow_ten_root13P_mod81]
-  norm_num
+  omega
 
 theorem root_reentry_w_mod3 : rootReentryW % 3 = 2 := by
   have ht27 := BB6.Agent35SixthRoot.true_root_t_mod27
@@ -604,7 +603,7 @@ theorem root_reentry_w_mod3 : rootReentryW % 3 = 2 := by
     have h := Nat.mod_add_div rootReentryW 3
     omega
   rw [hw] at hmul
-  norm_num [Nat.mul_add, Nat.add_mod, Nat.mul_mod] at hmul
+  simp [Nat.mul_add, Nat.add_mod, Nat.mul_mod] at hmul
   omega
 
 theorem root_reentry_a_mod3 : rootReentryA % 3 = 0 := by
@@ -615,12 +614,12 @@ theorem root_reentry_a_mod3 : rootReentryA % 3 = 0 := by
     omega
   unfold rootReentryA
   rw [hdiv]
-  norm_num [BB6.Agent35SixthRoot.kA, Nat.mul_add,
+  omega
     Nat.add_mod, Nat.mul_mod]
 
 theorem external_checkpoint2_mod3 :
     cryptidCheckpoint2.a % 3 = 2 := by
-  norm_num [cryptidCheckpoint2]
+  decide [cryptidCheckpoint2]
 
 /-- The authentic root re-enters the same regular suffix as external
     checkpoint 2, but its unary parameter is 0 mod 3 whereas every member
@@ -631,14 +630,14 @@ theorem root_reentry_not_external_checkpoint2_lift (k : Nat) :
   intro h
   have hdiv : 3 ∣ 8^2*(3^106*k) := by
     refine ⟨8^2*(3^105*k), ?_⟩
-    have hp : 3^106 = 3*3^105 := by norm_num [pow_succ]
+    have hp : 3^106 = 3*3^105 := by decide
     rw [hp]
-    ring
+    omega
   have hz := Nat.mod_eq_zero_of_dvd hdiv
   have hmod := congrArg (fun n : Nat => n%3) h
   rw [root_reentry_a_mod3, Nat.add_mod,
     external_checkpoint2_mod3, hz] at hmod
-  norm_num at hmod
+  omega
 
 #print axioms root13_to_sixth_original
 #print axioms eeb_source
