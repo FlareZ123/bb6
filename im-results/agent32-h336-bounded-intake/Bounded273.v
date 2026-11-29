@@ -101,7 +101,7 @@ Proof.
   nia.
 Qed.
 Lemma high_arith k b B X :
-  k<=X -> b+k<=X -> B<=X ->
+  1<=X -> k<=X -> b+k<=X -> B<=X ->
   4*k*(b+k)+5*k+8*B+33 <= budget X.
 Proof.
   intros. unfold budget.
