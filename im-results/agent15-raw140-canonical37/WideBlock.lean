@@ -422,4 +422,59 @@ theorem finish_query (M : Table) (W : Nat) (hW : 0 < W) (c : Config) (r : Row)
 #print axioms advance_sound
 #print axioms replay_sound
 #print axioms finish_query
+
+/-- A checked row is shareable by arbitrarily many exact trace chunks.
+    The proof is irrelevant to computation; the kernel checks it only once. -/
+structure CheckedRow (M : Table) (W : Nat) where
+  data : Row
+  checked : data.check M W = true
+
+def CheckedRow.advance {M : Table} {W : Nat} (r : CheckedRow M W) (c : Config) : Option (Nat × Config) :=
+  if r.data.matches c && decide (r.data.out.kind ≠ .query) then
+    some (r.data.out.steps,c.next r.data.out)
+  else none
+
+theorem CheckedRow.advance_sound {M : Table} {W : Nat} (hW : 0 < W) (r : CheckedRow M W)
+    (c : Config) (k : Nat) (d : Config) (h : r.advance c = some (k,d)) :
+    run M k (c.render W) = some (d.render W) := by
+  by_cases hm : r.data.matches c = true
+  · by_cases hk : r.data.out.kind = .query
+    · simp [CheckedRow.advance,hm,hk] at h
+    · simp [CheckedRow.advance,hm,hk] at h
+      obtain ⟨rfl,rfl⟩ := h
+      rw [← next_render W c r.data.out hW hk]
+      exact (r.data.sound M W c hW r.checked hm).1
+  · simp [CheckedRow.advance,hm] at h
+
+def replayChecked {M : Table} {W : Nat} : List (CheckedRow M W) → Config → Option (Nat × Config)
+  | [],c => some (0,c)
+  | r::rs,c => do
+    let (k,d) ← r.advance c
+    let (t,e) ← replayChecked rs d
+    some (k+t,e)
+
+theorem replayChecked_sound {M : Table} {W : Nat} (hW : 0 < W)
+    (rs : List (CheckedRow M W)) (c : Config) (k : Nat) (d : Config)
+    (h : replayChecked rs c = some (k,d)) : run M k (c.render W) = some (d.render W) := by
+  induction rs generalizing c k d with
+  | nil =>
+    simp [replayChecked] at h
+    obtain ⟨rfl,rfl⟩ := h
+    rfl
+  | cons r rs ih =>
+    cases he : r.advance c with
+    | none => simp [replayChecked,he] at h
+    | some pair =>
+      obtain ⟨s,e⟩ := pair
+      cases ht : replayChecked rs e with
+      | none => simp [replayChecked,he,ht] at h
+      | some pair =>
+        obtain ⟨t,f⟩ := pair
+        simp [replayChecked,he,ht] at h
+        obtain ⟨rfl,rfl⟩ := h
+        rw [run_add,r.advance_sound hW c s e he]
+        exact ih e t f ht
+
+#print axioms CheckedRow.advance_sound
+#print axioms replayChecked_sound
 end BB6WideBlock
