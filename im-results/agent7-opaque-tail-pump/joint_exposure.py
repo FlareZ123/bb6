@@ -33,7 +33,7 @@ def build(out):
         names[slot]=(ns,info["namespace"],n+6)
     s=["import Raw36D100BoundF0","import Raw36D100BoundB1",
        "namespace BB6.Agent7D100TwoBounds",
-       "open BB6Coverage"]
+       "open BB6Coverage BB6.Agent13BlankDelay"]
     for slot in ("F0","B1"):
         bns,ins,b=names[slot]
         s += [f"theorem bound{slot} (m : Machine) (hm : compatible {ins}.table m) :",
