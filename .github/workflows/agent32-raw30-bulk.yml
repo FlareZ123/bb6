@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE, ZeroLDZeroLA, ZeroLDZeroLB, ZeroLDOneLB, ZeroLDOneRD, ZeroLDZeroRE, ZeroLDOneLA]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE, ZeroLDZeroLA, ZeroLDZeroLB, ZeroLDOneLB, ZeroLDOneRD, ZeroLDZeroRE, ZeroLDOneLA, ZeroLDZeroLE]
         default: OneRD
         required: true
       compact:
@@ -117,7 +117,7 @@ jobs:
             cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
           elif [[ '${{ inputs.branch }}' == OneLBOneRD ]]; then
             cp "$d/run_oneLB_oneRD.sh" "$w/run_extended.sh"
-          elif [[ '${{ inputs.branch }}' == ZeroLDOneLA || '${{ inputs.branch }}' == ZeroLDOneRD || '${{ inputs.branch }}' == ZeroLDZeroRE || '${{ inputs.branch }}' == ZeroLDZeroLA || '${{ inputs.branch }}' == ZeroLDZeroLB || '${{ inputs.branch }}' == ZeroLDOneLB ]]; then
+          elif [[ '${{ inputs.branch }}' == ZeroLDZeroLE || '${{ inputs.branch }}' == ZeroLDOneLA || '${{ inputs.branch }}' == ZeroLDOneRD || '${{ inputs.branch }}' == ZeroLDZeroRE || '${{ inputs.branch }}' == ZeroLDZeroLA || '${{ inputs.branch }}' == ZeroLDZeroLB || '${{ inputs.branch }}' == ZeroLDOneLB ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py,BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30ZeroLDOneRDGrowth.lean,splice_raw30_cut.py} "$w/"
             cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
