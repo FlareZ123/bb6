@@ -40,9 +40,9 @@ theorem rep_add (b : Bool) (n k : Nat) (t : Side) :
     rw [show n+1+k=n+k+1 by omega,rep_succ,rep_succ,ih]
 theorem rep_push (b : Bool) (n : Nat) (t : Side) :
     rep b n (push b t) = push b (rep b n t) := by
-  rw [← rep_succ, ← rep_succ, ← rep_add]
-  congr 1
-  omega
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [rep_succ,ih]
 @[simp] theorem rep_false_zero (n : Nat) : rep false n zero = zero := by
   induction n with
   | zero => rfl
@@ -89,7 +89,7 @@ theorem embed_move (h : Int) (z : Z) (v : Move) :
           have hc : x<h := by omega
           have hd : x ≠ h := by omega
           have hi : (h+(-1)-x-1).toNat+1=(h-x-1).toNat := by omega
-          simp [hb,hc,hd,pop,hi]
+          simp [hb,hc,hd,pop] <;> congr 1 <;> omega
         · by_cases hb : x=h-1
           · subst x
             have hc : ¬ h-1 < h+(-1) := by omega
@@ -105,7 +105,7 @@ theorem embed_move (h : Int) (z : Z) (v : Move) :
               have he : ¬ x < h := by omega
               have hi : (x-(h+(-1))).toNat = (x-h-1).toNat+1+1 := by omega
               have hj : (x-h-1).toNat+1=(x-h).toNat := by omega
-              simp [hd,he,hc,hi,hj,push,pop]
+              simp [hd,he,hc,hi,push,pop] <;> congr 1 <;> omega
       · change Config.mk s (h+1) _ = Config.mk s (h+1) _
         congr 1
         funext x
@@ -199,7 +199,7 @@ theorem left_sweep (m : Machine) (q : Fin 6) (n : Nat) (b : Bool) (l r : Side)
     have h := join (left_one m q q true true true (rep true n (push b l)) r hm)
       (ih (push true r))
     rw [rep_push] at h
-    exact h
+    simpa only [show 1+(n+1)=n+1+1 by omega,rep_succ] using h
 
 @[simp] theorem embed_blank : embed 0 ⟨0,zero,zero⟩ = blank := by
   change Config.mk 0 0 _ = Config.mk 0 0 _
