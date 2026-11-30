@@ -112,6 +112,7 @@ jobs:
           python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
           python tools/test_audit_lean_source_graph.py
           python tools/test_canonical37_export_checkpoint.py
+          python tools/test_canonical37_acceptance_checkpoint.py
 
   inspect_canonical37_inventory:
     if: ${{ inputs.inspect_inventory_run_id != '' && !inputs.preflight_only }}
@@ -228,6 +229,7 @@ jobs:
           python tools/test_audit_lean_source_graph.py
           python -m py_compile tools/canonical37_export_checkpoint.py tools/test_canonical37_export_checkpoint.py
           python tools/test_canonical37_export_checkpoint.py
+          python tools/test_canonical37_acceptance_checkpoint.py
       - name: Authenticate accepted parents and source-check Canonical38 successor
         env:
           GH_TOKEN: ${{ github.token }}
@@ -877,6 +879,29 @@ jobs:
             "${resume_args[@]}" \
             | tee /tmp/a29-raw47-after-raw112.log
           test -s /tmp/a10-raw112-after-raw39/evidence/raw47-after-raw112-canonical37.json
+      - name: Preserve source-accepted Canonical37 before source preparation
+        id: checkpoint_canonical37_acceptance
+        if: ${{ always() && inputs.raw47_transport == 'sweep-extension' && steps.raw47_full.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python tools/canonical37_acceptance_checkpoint.py create \
+            --work /tmp/a10-raw112-after-raw39 \
+            --output /tmp/canonical37-acceptance-checkpoint \
+            --run-id "$GITHUB_RUN_ID" \
+            --source-revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.checkpoint_canonical37_acceptance.outcome == 'success' }}
+        continue-on-error: true
+        with:
+          name: canonical37-sweep-extension-acceptance-checkpoint
+          path: /tmp/canonical37-acceptance-checkpoint/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 7
+      - name: Reclaim local early checkpoint copy
+        if: ${{ always() && inputs.raw47_transport == 'sweep-extension' }}
+        run: rm -rf /tmp/canonical37-acceptance-checkpoint
       - name: Source-check Raw55 four-branch refinement on Canonical37
         id: raw55_canonical37_graft
         if: ${{ inputs.raw47_full && inputs.raw55_graft }}
