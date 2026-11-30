@@ -203,7 +203,8 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "namespace BB6.Agent2Canonical46SevenReady\n"
                 "noncomputable def roster46 := []\n"
                 "theorem count46 : roster46.length = 46 := by omega\n"
-                "def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\n"
+                "abbrev readyParents : List PartialMachine :=\n"
+                "  [p106, p79, p83, p85, p69, p73, p78]\n"
             )
             resume_ready_stub = [
                 "from pathlib import Path",
