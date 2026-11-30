@@ -44,7 +44,7 @@ theorem error_dvd_iff (d b x : Nat) :
       omega
     refine ⟨((x : Int)-k).natAbs, ?_⟩
     have ha := congrArg Int.natAbs hi
-    simpa [Int.natAbs_mul] using ha.symm
+    simpa [Int.natAbs_mul, Int.natAbs_add_of_nonneg (show 0 ≤ (x : Int) by omega) (show 0 ≤ (b : Int) by omega)] using ha.symm
 
 theorem odd_error_divisibility_certificate (x : Nat) (w : List Signal)
     (hx : 2 ≤ x) :
@@ -86,15 +86,15 @@ theorem silent_repeat_certificate (x : Nat) (w : List Signal) (n : Nat)
       change d * oddError (oddSummary w).1 b y = oddError (oddSummary w).1 b x at hs
       change oddError (oddSummary w).1 b y = d^n*k at hk
       refine ⟨k, ?_⟩
-      rw [← hs, hk, pow_succ, Int.mul_comm (d^n) d, Int.mul_assoc]
+      rw [← hs, hk, Int.pow_succ', Int.mul_assoc]
     · rintro ⟨k,hk⟩
       have he : oddError (oddSummary w).1 b x = d*(d^n*k) := by
-        simpa only [pow_succ, Int.mul_comm (d^n) d, Int.mul_assoc] using hk
+        simpa only [Int.pow_succ', Int.mul_assoc] using hk
       have hf := (odd_error_divisibility_certificate x w hx).mpr ⟨d^n*k,he⟩
       have hs := odd_error_step_certificate x w hx hf
       change d * oddError (oddSummary w).1 b y = oddError (oddSummary w).1 b x at hs
       have hc : oddError (oddSummary w).1 b y = d^n*k :=
-        Int.mul_left_cancel hd (hs.trans he)
+        Int.eq_of_mul_eq_mul_left hd (hs.trans he)
       exact ⟨hf,(ih y hy).mpr ⟨k,hc⟩⟩
 
 end Agent22.G16
