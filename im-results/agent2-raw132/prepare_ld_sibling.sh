@@ -48,7 +48,7 @@ export LEAN="$(command -v lean)"
 if [[ "$branch" == 0RF ]]; then
   bank=Raw132RF805Cover
 elif [[ -s "$tag.final" ]]; then
-  bank=Raw132LDLiteralBank
+  bank=Raw132LDLiteralBank$branch
 else
   bank=
 fi
