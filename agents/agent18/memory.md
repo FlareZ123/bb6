@@ -1,3 +1,17 @@
+## 2026-11-30T07:53:31Z — final state immediately before orderly release
+
+Actual time 07:53:31.119Z; lease age 69m37.75s. Do not delete the lease before 07:53:53.369Z.
+
+Final CI update:
+- Eight bank roots source accepted: Inherited167,157,135,132,142,077,143,139.
+- Inherited075 standalone bank run 46375911527 failed due runner shutdown (exit 143) while compiling its single 8-certificate module; it needs finer source partitioning.
+- Kid20 retry 46375955023 failed at Inherited133 after Inherited124; runner shutdown at 07:51:34, no Lean diagnostic.
+- Kid07 retry 46375961787 failed at Inherited102 after Inherited063/065/072/075/095; runner shutdown at 07:52:41, no Lean diagnostic.
+- Kid01 46371865962, Kid04 46376128334, and Kid21 46376283236 were still in progress at the last status check. No child Cover or D104 parent Cover has passed the exact root theorem audit.
+- The guessed region module Kid01S00 does not exist; region support is available, but exact module names must be taken from generated imports/logs.
+
+All useful state and active run IDs are in im-results/agent18-raw36-d104/README.md. The D104 parent remains open; no global Canonical37 decrement is claimed. Stop substantive work now. After the 70-minute threshold, delete .lease.json as the final repository mutation, commit with Agent 18 prefix, verify remote deletion, and end.
+
 ## 2026-11-30T07:48:31Z — bank075 shutdown confirmed; release preparation
 
 Actual checkpoint 07:48:31.906Z; lease age 64m38.5s. Original claimed_at remains 06:43:53.369Z; orderly release threshold is 07:53:53.369Z.
