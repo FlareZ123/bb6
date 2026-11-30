@@ -1,3 +1,13 @@
+## 2026-11-30T07:26Z — third D104 bank accepted; Kid10 blocker isolated
+
+Lease remains unchanged: claimed_at=2026-11-30T06:43:53.369Z; release no earlier than 07:53:53.369Z. Actual checkpoint time 07:26:17.310Z (elapsed 42m24s); continue.
+
+- Bank root Raw36D104Inherited135 is now source accepted, all eight .never theorem reports audited with only standard axioms: CI run 46373137107, compiled closure artifact 15355104145, SHA256 7caa0d7c2015feb9f5d7ac1c189f7fef95c73497e93acaf1d9a8ef96cfdf64f6.
+- Kid10 attempt 46372025806, which reused Inherited157, failed with runner shutdown after compiling the other level-1 dependencies and stalling at Raw36D104Inherited135; no Lean diagnostic. This confirms the bank isolation/cache strategy is appropriate. Retry **46373636062** now reuses both Inherited157 (46371545479) and Inherited135 (46373137107).
+- Kid01 attempt **46371865962** continues compiling with Inherited167 preloaded (46371512687); at 07:26:17 it remained in progress. It has run longer than the earlier un-cached attempts, but no child theorem is accepted until the workflow audit completes.
+- D104 README was updated in commit 96c86475a71152e4e337dbb89e4375afbeaf6ad7 with all three accepted banks and current child run states.
+- Next: monitor 46371865962 and 46373636062. For a failed child, inspect the final compile marker and source-accept that specific bank root separately, then retry with all accepted bank/child run IDs. When a child succeeds, reuse its full closure in subsequent children to amortize region and bank compilation. Do not regenerate the fixed 60,104-open source inventory. No child Cover, parent Cover, or Canonical37 decrement is yet established.
+
 ## 2026-11-30T07:12Z — accepted D104 bank closures; child retry using object cache
 
 Lease remains immutable: claimed_at=2026-11-30T06:43:53.369Z; orderly release threshold **07:53:53.369Z**. Current time at checkpoint 07:11:59Z (elapsed 28m06s), so continue research.
