@@ -80,8 +80,10 @@ theorem gap_contraction_certificate (x y : Nat) (w : List Signal)
       have h := carry_gap_excess x y c hx hxy hr
       have hh := Nat.mul_le_mul_left 2 hi
       have hh' := Nat.le_trans hh h
-      simpa [runOrd, carryCount, isCarry, Nat.add_comm, Nat.pow_succ,
-        Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hh'
+      change 2^(1+carryCount w) * gapExcess (runOrd (ordinary x (.carry c)).1 w).1
+        (runOrd (ordinary y (.carry c)).1 w).1 ≤ gapExcess x y
+      rw [Nat.add_comm 1 (carryCount w), Nat.pow_succ, Nat.mul_comm (2^(carryCount w)) 2, Nat.mul_assoc]
+      exact hh'
 
 /-- For a starting interval of width at most 5*2^A within one residue
 class, the image interval contains at most two states, differing by five. -/
@@ -92,16 +94,17 @@ theorem bounded_residue_gap_certificate (x y : Nat) (w : List Signal)
   have hb := gap_contraction_certificate x y w hx hxy hr
   have ho := runOrd_same_residue_order x y w hx hxy hr
   have hp : 0 < (2:Nat)^(carryCount w) := Nat.pow_pos (by decide)
-  by_contra hn
-  have he : 1 ≤ gapExcess (runOrd x w).1 (runOrd y w).1 := by
-    unfold gapExcess
+  by_cases hn : (runOrd y w).1 ≤ (runOrd x w).1+5
+  · exact hn
+  · have he : 1 ≤ gapExcess (runOrd x w).1 (runOrd y w).1 := by
+      unfold gapExcess
+      omega
+    have hm := Nat.mul_le_mul_left ((2:Nat)^(carryCount w)) he
+    rw [Nat.mul_one] at hm
+    have hs : gapExcess x y < (2:Nat)^(carryCount w) := by
+      unfold gapExcess
+      omega
     omega
-  have hm := Nat.mul_le_mul_left ((2:Nat)^(carryCount w)) he
-  rw [Nat.mul_one] at hm
-  have hs : gapExcess x y < (2:Nat)^(carryCount w) := by
-    unfold gapExcess
-    omega
-  omega
 
 theorem bounded_residue_image_certificate (lo hi x : Nat) (w : List Signal)
     (hlo : 2 ≤ lo) (hlx : lo ≤ x) (hxh : x ≤ hi)
