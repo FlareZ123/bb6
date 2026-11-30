@@ -34,7 +34,6 @@ theorem odd_numerator_seam_growth (v u t m A B : Nat)
   have hm : 2^(m+1)=2*M := by rw [Nat.pow_succ]; dsimp [M]; omega
   have hp : 2^(m+t+2)=4*M*T := by
     rw [show m+t+2=2+m+t by omega,Nat.pow_add,Nat.pow_add]
-    rfl
   let Q := B+A*(2*M-1)*v
   have hQ : A*M*v≤Q := by
     have hmul := Nat.mul_le_mul_right v (Nat.mul_le_mul_left A (show M≤2*M-1 by omega))
@@ -62,7 +61,11 @@ theorem odd_numerator_seam_growth (v u t m A B : Nat)
           _ = A*((2*M-1)+1)*v := by rw [Nat.mul_add,Nat.mul_one,Nat.add_mul]
           _ = _ := by rw [show (2*M-1)+1=2*M by omega]; ac_rfl
       have h3Q : 3*Q=3*B+3*(A*(2*M-1)*v) := by dsimp [Q]; rw [Nat.mul_add]
-      omega
+      have hb' : 2*(A*v)≤3*B := by simpa only [Nat.mul_assoc] using hb
+      have hAm : A*v≤A*M*v := by
+        simpa only [Nat.mul_one] using Nat.mul_le_mul_right v (Nat.mul_le_mul_left A hM)
+      have hmul' : 5*(A*M*v)≤3*Q := by omega
+      simpa only [Nat.mul_assoc] using hmul'
     have hpos : 0<S*v := Nat.mul_pos hS (by omega)
     have hr' : 8*(T*u)≤9*(S*v) := by simpa only [Nat.mul_assoc] using hratio
     have hs' : 4*(T*u)<5*(S*v) := by omega
