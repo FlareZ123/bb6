@@ -63,10 +63,15 @@ EOF
 elif [[ "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
-  python3 alternating_run_cert.py 1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF 4 3 8 OneLBZeroREAlt
-  "$LEAN" -o Raw30OneLBZeroREAlt.olean Raw30OneLBZeroREAlt.lean
+  python3 specialize.py 2
+  sed 's/WIDTH/2/g' BlockPair.template.lean > BlockPair2.lean
+  for mod in BlockMacro2 BlockFAR2 BlockFARBridge2 BlockPair2; do
+    "$LEAN" -o "$mod.olean" "$mod.lean"
+  done
+  python3 block_pair_cert.py 1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF 2 0:4:2:4 0:4:2:4 OneLBZeroREBlock
+  "$LEAN" -o Raw30OneLBZeroREBlock.olean Raw30OneLBZeroREBlock.lean
   cat > extra-child.manifest <<'EOF'
-1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF Raw30OneLBZeroREAlt BB6.Agent32Raw30OneLBZeroREAlt.M0 safe
+1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF Raw30OneLBZeroREBlock BB6.Agent32Raw30OneLBZeroREBlock never
 EOF
 elif [[ "$label" == OneLBOneRA ]]; then
   python3 specialize.py 2
