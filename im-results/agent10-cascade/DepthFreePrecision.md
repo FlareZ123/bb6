@@ -1,6 +1,6 @@
 # Depth-free valuation budget for fatal odd suffixes (#746)
 
-**Status:** new all-length paper theorem on the exact reset dynamics, with the five central cross-multiplied inequalities locally kernel-checked in Lean 4.36.0-rc2 in [DepthFreePrecision.lean](DepthFreePrecision.lean). The exact integer [regression](depth_free_precision.py) exercises ordinary, primary-restart and secondary-cancellation branches. The full source bridge and final induction are paper-level, not a new original-machine Lean decision.
+**Status:** new all-length paper theorem on the exact reset dynamics, with the five central cross-multiplied inequalities locally kernel-checked in Lean 4.36.0-rc2 in [DepthFreePrecision.lean](DepthFreePrecision.lean). The exact integer [regression](depth_free_precision.py) exercises ordinary, primary-restart and secondary-cancellation branches. The entire signed one-step propagation and arbitrary-length induction are now locally kernel-checked in [DepthFreeStep.lean](DepthFreeStep.lean), and both fatal terminal implications plus a new successful-even-return dichotomy in [DepthFreeTerminal.lean](DepthFreeTerminal.lean). The original-machine source adapter is still pending.
 
 ## Theorem
 
@@ -102,3 +102,23 @@ The five pure inequalities (ordinary_budget, primary_budget, secondary_budget, c
      'primary': 139, 'safe even return': 63, 'secondary': 134}
 
 Counts are branch events, not independent machine decisions. The regression is finite, and the prepared examples are not asserted blank-reachable. The exact fatal-index cutoff remains 50,000; no new Cover or canonical roster decrement follows. The immediate mathematical leverage is a valuation-sensitive, same-level-depth-free pruning test and a large conditional odd-exit-count barrier. To decide the root one still needs authentic control of long low-valuation odd suffixes or an all-time invariant.
+
+## 6. Successful even returns: a signed depth-free dichotomy
+
+If the last represented child at level L subsequently has a successful adjacent even level exit, let n be the count of same-level resets plus the even exit. The exact narrow band [TernarySuffixSource.lean](TernarySuffixSource.lean) gives
+
+    x + 2^n q = 2^(L+4)+v,     v<q≤2v, v=2L+5.
+
+Whenever B(2v+1)<A, the signed representation forces b=v. Otherwise 0<|b−v|≤B<A and the divisibility of the displayed equation by the smaller of A and 2^n forces 2^n≤B. The residual b−v+2^n q has magnitude ≤B(2v+1)<A and is divisible by A, so vanishes, giving C=M even, contrary to the oddness of C. At b=v one has A | 2^n q and A≤2^n(2v). Since B=2v and A₀ B≤A B₀ F*, cancellation yields A₀≤2^n B₀ F*. Thus for an arbitrary odd suffix either
+
+    A₀≤B₀ F*(2v+1)   or   A₀≤2^n B₀ F*.
+
+For a genuine even entry J≥32 this implies the coarse necessary disjunction
+
+    2^J≤4(J+2)^4 3^(V+r)(2v+1)^(r+1)
+    or
+    2^J≤4(J+2)^4 3^(V+r)(2v+1)^r 2^n.
+
+This improves the old mixed-depth bound in the cheap-valuation regime. In particular if V=o(J) and r=o(J/log J), the first alternative is impossible for all sufficiently large J and the closing block must have n≥(1-o(1))J. This remains a prepared-entry theorem; it does not show that the authentic orbit has a high even entry or a bounded valuation sum.
+
+[DepthFreeEven.lean](DepthFreeEven.lean) proves the exact signed resonance and closing-depth bound. [DepthFreeStep.lean](DepthFreeStep.lean) now proves the complete three-branch one-step theorem and arbitrary-length propagation for the abstract exact OddExit relation. [DepthFreeTerminal.lean](DepthFreeTerminal.lean) combines those with the existing signed fatal lemmas to prove both fatal-budget theorems and the successful-return dichotomy. All locally compiled under Lean 4.36.0-rc2 with axioms only among propext, Classical.choice, Quot.sound. No sorry, no native_decide. The original-source bridge remains a separate obligation; this is not a new Cover or blank-root decision.
