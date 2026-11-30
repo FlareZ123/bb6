@@ -138,7 +138,7 @@ theorem line_d_sound {l : Line} {n j k : Nat}
     subst k
     simp
     exact rch_refl _
-  · obtain ⟨ha,hd⟩ := Bool.and_eq_true_iff_mp h
+  · obtain ⟨ha,hd⟩ := Bool.and_eq_true_iff.mp h
     have ha' := line_guard_sound ha hj
     have hd' := line_guard_sound hd hj
     rw [line_map_at] at hd'
