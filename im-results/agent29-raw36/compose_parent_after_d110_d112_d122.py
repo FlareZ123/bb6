@@ -40,6 +40,14 @@ def successful_run(run_id: int, workflow_path: str):
     return run
 
 
+def current_run(run_id: int, workflow_path: str):
+    run = gh_json(f"repos/FlareZ123/bb6/actions/runs/{run_id}")
+    assert run["id"] == run_id
+    assert run["status"] == "in_progress", (run_id, run.get("status"), run.get("conclusion"))
+    assert run["path"] == workflow_path, (run_id, run["path"], workflow_path)
+    return run
+
+
 def artifact_for_run(run_id: int, name: str):
     data = gh_json(f"repos/FlareZ123/bb6/actions/runs/{run_id}/artifacts?per_page=100")
     rows = [a for a in data["artifacts"] if a["name"] == name and not a["expired"]]
@@ -121,7 +129,7 @@ def main():
     assert not work.exists(), work
     inputs.mkdir(parents=True, exist_ok=True)
 
-    d110_run = successful_run(
+    d110_run = current_run(
         args.d110_run, ".github/workflows/agent29-raw36-d110-two-children-source.yml"
     )
     d112_run = successful_run(
