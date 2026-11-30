@@ -27,14 +27,19 @@ def main():
     a.add_argument("--leaf",type=int,required=True)
     a.add_argument("--table",type=str,default=None,help="Exact optional one-hole table (use instead of built-in child084 pair)")
     a.add_argument("--seconds",type=int,default=45)
+    a.add_argument("--limit",type=int,default=20000)
+    a.add_argument("--maxsteps",type=int,default=250)
+    a.add_argument("--maxsweeps",type=int,default=12)
+    a.add_argument("--maxinc",type=int,default=8)
     a.add_argument("--out",type=Path,required=True)
     x=a.parse_args()
     table=x.table or TWO_HARD[x.leaf]
     assert len(table.replace("_",""))==36
-    print(f"Raw41 child084 leaf{x.leaf}: {table}",flush=True)
+    print(f"Raw41 open leaf{x.leaf}: {table}",flush=True)
     import time
     start=time.monotonic()
-    result=infer(table.replace("_",""),limit=20000,budget=x.seconds)
+    result=infer(table.replace("_",""),limit=x.limit,budget=x.seconds,
+                 maxsteps=x.maxsteps,maxsweeps=x.maxsweeps,maxinc=x.maxinc)
     elapsed=time.monotonic()-start
     x.out.parent.mkdir(parents=True,exist_ok=True)
     if not result or result[0]=="hole":
