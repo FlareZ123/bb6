@@ -40,14 +40,30 @@ At the half candidate, write (k=2r=x) and (a=2m-1). The good shift necessarily s
 ```
 In particular (3N\mid C) in the high sector as well. Both sectors have (m<3N), and (2L) is invertible modulo (3N) by induction on the affine history. Therefore the exceptional index must equal the same residue (m_0). This supersedes the former (8r+4) exception roster, retaining its proof as an independent baseline.
 
+## Stronger uniform shallow-history cutoff
+
+For \(x<2r\) and \(16(2r+2)^2L^2<3^{2r}\), the quadratic inequality holds with **no exceptional index**. In particular this holds simultaneously for all histories with \(r\ge18,\ 0<2x\le r\).
+
+The recurrence gives \(d\ge-2xL\) and \(L\le5^x\). Under a good rotation, \(3N\mid C,\ C<0,\ x<m\), so \(3N\le K=-C\le4Lm\) and \(a\le Lm\). The high-sector candidate requires \(x=2r\), excluded. In the low sector write \(k=2r\) and the same rotated exponents \(p,q,B,U,s\). Then \(q\le(k+1)L\); the size condition implies
+\[
+(k+1)(x+3+2(k+1)L)+x<m,\quad (2x+7)L^2+5L<N.
+\]
+If \(B=s\), set \(J=a/m\le L\). The integer \(J(d+5L)-5L=JC+LN\) is divisible by \(N\) and has absolute value below \(N\), forcing \(JC=-LN\), contradicting \(3N\mid C,\ 3\nmid L\).
+If \(U=s<B\), put \(t=B-s\); the rotated equality gives \(2^t\le3^q+3\le2^{2q+1}\). Then \(0<(k+1)t+x<m\), whereas \(qm=(k+1)pm+(k+1)t+x\), impossible.
+If \(U=B<s\), put \(t=s-B\). Since \(K\ge N,\ p\le q\), the equality gives \(2^t\le(2+2^x)3^q\le2^{x+2+2q}\). Thus \(x<kt<m\), while \(qm+kt=(k+1)pm+x\), impossible.
+Finally \(L^2\le5^r\) if \(2x\le r\), and induction proves \(16(2r+2)^2 5^r<3^{2r}\) for \(r\ge18\).
+
+The restored ShallowRotation.lean exports history_lower, low_shallow_rotated, shallow_width_excluded, affine_denominator_upper, uniform_shallow_quadratic, all checked locally with standard axioms. This is a uniform shallow-history theorem, not a blank-root decision.
+
 ## Formal evidence and remaining work
 
-The four files restored by `python restore_high_rotation.py` contain:
+The five files restored by `python restore_high_rotation.py` contain:
 - `HighRotationArithmetic.lean`: affine-history inequality and four resonance cases.
 - `HighRotationBridge.lean`: exact affine source equation and exclusion of (m=a).
 - `HighRotationHalf.lean`: exact correction equation of the half candidate.
 - `HighRotationRoster.lean`: `affine_coprime_three`, `all_large_correction`, `single_exception_cover` (the claim above).
+- `ShallowRotation.lean`: uniform_shallow_quadratic and its four supporting exported theorems.
 
-All 22 exported declarations checked locally in Lean 4.36.0-rc2 against verbatim required dependency declaration bodies. Only propext, Classical.choice and Quot.sound. The full unmodified dependency-closure CI gate is `agent46-needle-three.yml`, target `affine-rigidity`; its acceptance remains pending. The proof is in exact affine inverse arithmetic; it is not yet independently recompiled with the pinned upstream Cryptids source. The ordinary quadratic-width sector and the unbounded genuine-root quantifier remain. Apply the single-residue candidate generator to exact inverse search and carry the cutoff through the original high-level inverse equivalence.
+All 27 exported declarations checked locally in Lean 4.36.0-rc2 against verbatim required dependency declaration bodies. Only propext, Classical.choice and Quot.sound. The full unmodified dependency-closure CI gate is `agent46-needle-three.yml`, target `affine-rigidity`; its acceptance remains pending (first 22-declaration run 46326971055; expanded target checks all 27). The proof is in exact affine inverse arithmetic; it is not yet independently recompiled with the pinned upstream Cryptids source. The ordinary quadratic-width sector and the unbounded genuine-root quantifier remain. Apply the single-residue candidate generator to exact inverse search and carry the cutoff through the original high-level inverse equivalence.
 
 Raw source SHA-256 values are checked in the restoration script.

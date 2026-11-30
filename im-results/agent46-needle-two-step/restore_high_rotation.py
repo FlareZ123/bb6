@@ -11,6 +11,7 @@ hashes = {
     "HighRotationBridge.lean": "570a496231fdc5905a0b69d9837eb3abc00989f496a651992885e1aedded98df",
     "HighRotationHalf.lean": "ba7ca7a18929f018584c85147242cbaa13ae5b5cc01d0eca2be61a8fc784ef2c",
     "HighRotationRoster.lean": "bd0cd23932f5fb4f170a66118eb1f9bdbe01a0381458a77d3ac42cf7a241973e",
+    "ShallowRotation.lean": "280deadaf6cfae9d8c92271677d1a3af6970a2f7402a88af800b0d662f7972f7",
 }
 for name, expected in hashes.items():
     raw = lzma.decompress(base64.b64decode((root / (name + ".xz.b64")).read_bytes()))

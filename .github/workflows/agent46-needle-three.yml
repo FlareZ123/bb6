@@ -171,7 +171,7 @@ jobs:
           done
           cd "$target"
           python restore_high_rotation.py
-          for module in HighRotationArithmetic HighRotationBridge AffineThreeAdic HighRotationHalf HighRotationRoster; do
+          for module in HighRotationArithmetic HighRotationBridge AffineThreeAdic HighRotationHalf HighRotationRoster ShallowRotation; do
             lean -o "$module.olean" "$module.lean" | tee "$module.log"
           done
           python - <<'PY'
@@ -179,9 +179,9 @@ jobs:
           from pathlib import Path
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           seen = set()
-          for p in Path(".").glob("HighRotation*.log"):
+          for p in [*Path(".").glob("HighRotation*.log"), Path("ShallowRotation.log")]:
               for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", p.read_text()):
                   assert set(axioms.split(", ")) <= allowed, (name, axioms)
                   seen.add(name)
-          assert len(seen) == 22, seen
+          assert len(seen) == 27, seen
           PY
