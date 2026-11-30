@@ -9,6 +9,13 @@ gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15175093456/zip" > /tmp/a3-e1
 unzip -q /tmp/a3-e1-core.zip -d /tmp/a3-e1-core
 python3 im-results/agent3-raw139-e0-oneLB/merge-bank.py "$work/reuse" "$work/imports" /tmp/a3-e1-core
 case "$kind" in
+ E1RBC100) code=0; B=11145;;
+ E1RBC102) code=2; B=11977;;
+ E1RBC110) code=10; B=942640;;
+ E1RBC115) code=15; B=4423;;
+ E1RBC120) code=20; B=803;;
+ E1RBC121) code=21; B=1199;;
+ E1RBC123) code=23; B=1370;;
  E1RBC104) code=4; B=799;;
  E1RBC105) code=5; B=0;;
  E1RBC109) code=9; B=0;;
