@@ -1,4 +1,4 @@
-name: Agent 36 Raw41 child084 remaining affine sweep search (manual)
+name: Agent 36 Raw41 child013 remaining affine sweep search (manual)
 
 on:
   workflow_dispatch:
@@ -9,23 +9,53 @@ permissions:
 jobs:
   infer:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        leaf: [8, 14]
+        include:
+          - leaf: 21
+            table: "1RB0LC_1RC---_0RD0RE_1LD1RA_0LF0LE_1LC1RB"
+          - leaf: 86
+            table: "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"
+          - leaf: 167
+            table: "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"
+          - leaf: 233
+            table: "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"
     steps:
       - uses: actions/checkout@v4
-      - name: Infer source-checkable symbolic pump from original code
+      - name: Verify exact original child013 open-leaf index
+        env:
+          LEAF: ${{ matrix.leaf }}
+          TABLE: ${{ matrix.table }}
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 im-results/agent19-raw40-cut/enumerate_canon.cpp -o /tmp/raw41-enum
+          mkdir -p /tmp/raw41-child013
+          (cd /tmp/raw41-child013 && /tmp/raw41-enum '1RB0LC_1RC---_0RD0RE_1LD1RA_------_------' > enum.log)
+          python3 - <<'PY'
+          import os
+          leaf=int(os.environ["LEAF"])
+          expected=os.environ["TABLE"]
+          rows=open("/tmp/raw41-child013/open.txt").read().splitlines()
+          assert len(rows)==269, len(rows)
+          assert rows[leaf]==expected, (leaf, rows[leaf], expected)
+          print(f"verified child013 open leaf {leaf}: {expected}", flush=True)
+          PY
+      - name: Search source-checkable affine AutoPump invariant
+        env:
+          LEAF: ${{ matrix.leaf }}
+          TABLE: ${{ matrix.table }}
         run: |
           set -euo pipefail
           python3 im-results/agent36-raw41/probe_auto.py \
-            --leaf ${{ matrix.leaf }} --seconds 60 \
-            --out raw41-auto-leaf-${{ matrix.leaf }}.json
-          cat raw41-auto-leaf-${{ matrix.leaf }}.json | head -c 1000
+            --leaf "$LEAF" --table "$TABLE" --seconds 95 \
+            --out "raw41-auto-child013-leaf-$LEAF.json"
+          cat "raw41-auto-child013-leaf-$LEAF.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw41-auto-leaf-${{ matrix.leaf }}
-          path: raw41-auto-leaf-${{ matrix.leaf }}.json
-          retention-days: 30
+          name: raw41-auto-child013-leaf-${{ matrix.leaf }}
+          path: raw41-auto-child013-leaf-${{ matrix.leaf }}.json
+          retention-days: 45
