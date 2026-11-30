@@ -2,8 +2,12 @@ name: Agent40 Raw34 pair full endgame closure
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        type: choice
+        options: [sparse, expanded]
+        default: sparse
       parent_run_id:
-        description: Run ID containing the source-accepted Raw34 3,233-row parent Cover artifact
+        description: Run ID containing the exact Raw34 3,233-row generated candidate parent source artifact
         required: true
         type: string
         default: "46175041055"
@@ -17,6 +21,7 @@ permissions:
   actions: read
 jobs:
   close-parent:
+    if: inputs.mode == 'expanded'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -181,6 +186,132 @@ jobs:
         with:
           name: raw34-pair-full-endgame-source
           path: /tmp/a40-raw34-endgame/
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+
+  close-sparse-parent:
+    if: inputs.mode == 'sparse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download exact candidate split plan (independently checked below)
+        uses: actions/download-artifact@v4
+        with:
+          name: raw34-pair-final3233-source
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.parent_run_id }}
+          path: /tmp/a40-raw34-parent
+      - name: Download accepted FAR4 witnesses
+        uses: actions/download-artifact@v4
+        with:
+          name: raw34-far3233-source
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.far_run_id }}
+          path: /tmp/a50-raw34-far
+      - name: Compact residual proof tree and solve only sparse FAR misses
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          P=/tmp/a40-raw34-parent
+          F=/tmp/a50-raw34-far
+          W=/tmp/a40-raw34-sparse
+          mkdir -p "$W/generated" "$W/cylinder"
+          cp "$P"/generated/Raw34PairD1LF_F0LDDepth6*.lean "$W/generated/"
+          cp "$F/hard3233.txt" "$W/hard3233.txt"
+          cp "$F/far.jsonl" "$W/far4.jsonl"
+          python im-results/agent40-raw34-pair-depth8/generate_sparse_endgame.py \
+            --expanded "$P/generated" --hard "$W/hard3233.txt" \
+            --output "$W/generated" --shard-size 25 | tee "$W/compact-generation.json"
+          python im-results/agent40-raw34-pair-depth8/emit_sparse_endgame_index.py --output "$W/generated"
+          g++ -O3 -std=c++20 im-results/agent50-raw34-plan/far.cpp -o "$W/far"
+          python - "$W" <<'PY'
+          import json,sys
+          from pathlib import Path
+          w=Path(sys.argv[1])
+          lines=(w/'hard3233.txt').read_text().splitlines()
+          rows=[list(map(int,l.split())) for l in lines]
+          assert len(rows)==3233 and all(r[0]==i and len(r)==13 for i,r in enumerate(rows))
+          records=[json.loads(x) for x in (w/'far4.jsonl').read_text().splitlines()]
+          assert len(records)==3233 and all(x['id']==i for i,x in enumerate(records))
+          sparse=[r for r in rows if (r[0]<1960 and r[1:].count(1)==2) or r[0]>=1960]
+          assert len(sparse)==1313
+          misses=[r[0] for r in sparse if not records[r[0]].get('d')]
+          assert len(misses)==76 and 2071 in misses
+          (w/'sparse-miss5.txt').write_text('\n'.join(lines[i] for i in misses if i!=2071)+'\n')
+          print('75 sparse FAR5 candidates; growth2071 handled by exact symbolic proof')
+          PY
+          "$W/far" 5 < "$W/sparse-miss5.txt" > "$W/far5.jsonl" 2> "$W/far5.log"
+          python - "$W" <<'PY'
+          import json,sys
+          from pathlib import Path
+          w=Path(sys.argv[1])
+          lines=(w/'hard3233.txt').read_text().splitlines()
+          records=[json.loads(x) for x in (w/'far5.jsonl').read_text().splitlines()]
+          assert len(records)==75
+          misses=[x['id'] for x in records if not x.get('d')]
+          (w/'sparse-miss6.txt').write_text(''.join(lines[i]+'\n' for i in misses))
+          print('Sparse FAR6 candidates:',misses)
+          PY
+          if test -s "$W/sparse-miss6.txt"; then
+            "$W/far" 6 < "$W/sparse-miss6.txt" > "$W/far6.jsonl" 2> "$W/far6.log"
+          else
+            touch "$W/far6.jsonl"
+          fi
+          python im-results/agent50-raw34-far3233/generate_sparse_cylinders.py \
+            --hard "$W/hard3233.txt" --far4 "$W/far4.jsonl" \
+            --far5 "$W/far5.jsonl" --far6 "$W/far6.jsonl" \
+            --output "$W/cylinder" --shard-size 16 | tee "$W/cylinder-generation.json"
+          cp "$W"/cylinder/*.lean "$W/generated/"
+          python - "$W" <<'PY'
+          import json,sys
+          from pathlib import Path
+          w=Path(sys.argv[1])
+          a=json.loads((w/'generated/manifest.json').read_text())
+          b=json.loads((w/'cylinder/manifest.json').read_text())
+          assert a['row_count']==4274 and a['sparse_count']==b['rows']==1313
+          assert b['cylinderCompletions']==56825
+          assert b['orderedSha256']=='19f7daabf9c563cf6777729d4132797cfa03497923a9f05fcf53d3d1bbd486b5'
+          PY
+      - name: Kernel-check exact sparse pair parent and E/F conjugate
+        run: |
+          set -euo pipefail
+          W=/tmp/a40-raw34-sparse
+          python tools/lean_compile_closure.py --workdir "$W/build" \
+            --source-root "$W/generated" --jobs 4 \
+            --manifest "$W/closure-manifest.json" \
+            --artifact-name raw34-pair-sparse-closed \
+            im-results/agent40-raw34-pair-depth8/Raw34PairSparseClosed.lean \
+            2>&1 | tee "$W/closure.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/closure.log"
+          python - "$W/closure.log" <<'PY'
+          import re,sys
+          log=open(sys.argv[1]).read()
+          assert 'sorryAx' not in log and 'native_decide' not in log
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for theorem in ['root_rows_eq','sparse_rows_eq','cover','pair_cover','conjugate_cover']:
+              name='BB6.Agent40Raw34SparseEndgame.'+theorem
+              match=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",log)
+              if match:
+                  assert set(re.findall(r"[A-Za-z][A-Za-z0-9_.]*",match.group(1)))<=allowed
+              else:
+                  assert f"'{name}' does not depend on any axioms" in log,name
+          print('PASS: both exact 244,140,625-table subparents have WeightedBound 133 Covers')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw34-pair-sparse-closed
+          path: /tmp/a40-raw34-sparse/
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
