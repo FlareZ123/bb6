@@ -1970,6 +1970,11 @@ jobs:
             im-results/agent20-raw132/Raw132RFLEFull.lean) bash im-results/agent20-raw132/build_rfle_full.sh ;;
             *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
           esac
+      - name: Generate exact cached WideBlock trace for Raw140 late query
+        if: ${{ inputs.root == 'im-results/agent15-raw140-canonical37/Raw140725WideCover.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent15-raw140-canonical37/generate_wide_query.py
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:
@@ -1983,6 +1988,11 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PROOF_ROOT" == "im-results/agent15-raw140-canonical37/Raw140725WideCover.lean" ]]; then
+            overrides+=(--override BlockMacro=im-results/agent13-block-far/BlockMacro.lean)
+            overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
+            provenance+=(--provenance-input im-results/agent15-raw140-canonical37/generate_wide_query.py)
+          fi
           if [[ "$PREPARATION_PROFILE" == "raw36-d104" ]]; then
             overrides+=(--source-root /tmp/d104-base/compiled)
             overrides+=(--source-root im-results/agent18-raw36-d104)
