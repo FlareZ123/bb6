@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE]
         default: OneRD
         required: true
       compact:
@@ -117,7 +117,7 @@ jobs:
             cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
           elif [[ '${{ inputs.branch }}' == OneLBOneRD ]]; then
             cp "$d/run_oneLB_oneRD.sh" "$w/run_extended.sh"
-          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD || '${{ inputs.branch }}' == OneLBZeroLD || '${{ inputs.branch }}' == OneLBZeroLA || '${{ inputs.branch }}' == OneLBZeroRA || '${{ inputs.branch }}' == OneLBOneRA || '${{ inputs.branch }}' == OneLBZeroRE || '${{ inputs.branch }}' == OneLBOneLA ]]; then
+          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD || '${{ inputs.branch }}' == OneLBZeroLD || '${{ inputs.branch }}' == OneLBZeroLA || '${{ inputs.branch }}' == OneLBZeroRA || '${{ inputs.branch }}' == OneLBOneRA || '${{ inputs.branch }}' == OneLBZeroRE || '${{ inputs.branch }}' == OneLBOneLA || '${{ inputs.branch }}' == OneLBZeroLE || '${{ inputs.branch }}' == OneLBOneLE || '${{ inputs.branch }}' == OneLBOneRE ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py} "$w/"
             if [[ '${{ inputs.branch }}' == OneLBOneLD ]]; then
@@ -129,8 +129,11 @@ jobs:
             elif [[ '${{ inputs.branch }}' == OneLBOneRA ]]; then
               cp "$d/"{BlockPair.template.lean,Raw30OneLBOneRAMacro0.lean,Raw30OneLBOneRAMacro1.lean} "$w/"
               cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
-            elif [[ '${{ inputs.branch }}' == OneLBZeroRE || '${{ inputs.branch }}' == OneLBOneLA ]]; then
+            elif [[ '${{ inputs.branch }}' == OneLBZeroRE ]]; then
               cp "$d/alternating_run_cert.py" "$w/"
+            elif [[ '${{ inputs.branch }}' == OneLBOneLA || '${{ inputs.branch }}' == OneLBZeroLE || '${{ inputs.branch }}' == OneLBOneLE || '${{ inputs.branch }}' == OneLBOneRE ]]; then
+              cp "$d/"{BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30OneLBRecursiveGrowth.lean} "$w/"
+              cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
             elif [[ '${{ inputs.branch }}' == OneLBZeroLA ]]; then
               cp "$d/"{BlockPair.template.lean,Raw30OneLBZeroLAMacro6.lean,Raw30OneLBZeroLAMacro9.lean,check_zeroLA_macro.sh} "$w/"
               cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
