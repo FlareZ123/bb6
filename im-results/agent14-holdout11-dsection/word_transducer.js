@@ -4,10 +4,11 @@
  * Each rule is a direct prefix-word translation of one of the
  * source-proved D0CapGrammar / D0CapRestart constructors.
  *
- * Deliberate restriction: a zero/short-two restart is accepted only
- * when the inner augmented normal output starts 111100. Then its
- * plain reparse is plainFour 0, at cost 15. No general restart is
- * presumed safe. A failed transducer path is inconclusive.
+ * Two exact restart families are fused into the graph: a first-pass
+ * output starting 111100 (plainFour 0 reparse), or an augFour 0
+ * first pass whose four output ones are fed to the plain mode.
+ * Other restarts require optional bounded-depth composition.
+ * Failure to accept is inconclusive.
  */
 "use strict";
 const S="111100", P="001111", F="1111", K="00001111", J="00110011";
@@ -51,6 +52,13 @@ rule("AN",10,1,F,P,J,"PT");
 rule("PT",10,1,"",P,P+K,"PN");
 rule("PN",10,1,"",P,J,"PT");
 rule("PT",4,1,"","",K,"PN",{loop:false});
+// Fused unrestricted-depth restart chain: AN first-pass augFour 0
+// maps 111100 b to 1111 b. Feed those four virtual ones directly
+// to the second plain pass. No composed graph depth is required.
+rule("AN",6,2,F,P,P+K,"PN",{tail:"111111001100111100",virtual:F});
+rule("PN",6,2,"",P,P+K,"PN",{tail:"111111001100111100",virtual:F});
+rule("AT",6,2,"",P,P+J,"PT",{tail:"111111001100111100",virtual:F});
+rule("PT",6,2,"",P,P+J,"PT",{tail:"111111001100111100",virtual:F});
 
 function rawGraph(extras=[]){
  const names=["top","AN","AT","PN","PT",C], g=names.map(()=>[]);
