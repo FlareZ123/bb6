@@ -5,7 +5,7 @@ set_option maxHeartbeats 0
 
 namespace CascadeAllGateThirdFork
 
-open CascadeRayDepthResidue CascadeRayPeriod
+open CascadeRayDepthResidue CascadeRayDepthHensel CascadeRayPeriod
 open CascadeForcedThirdValuation CascadeResetInverse
 
 /-- The canonical even ray of a surviving #746 fatal gate. -/
@@ -49,9 +49,8 @@ private theorem c_small (n : Nat) (hn : 257≤n) :
           2*(m+1+257)+3 ≤ 2*(2*(m+257)+3) := hlin
           _ < 2*(2^(m+196)) := hmul
           _ = 2^(m+1+196) := hpow.symm
-  have hsplit : n=(n-257)+257 := by omega
   calc
-    2*n+3 = 2*((n-257)+257)+3 := by rw [hsplit]
+    2*n+3 = 2*((n-257)+257)+3 := by omega
     _ < 2^((n-257)+196) := h (n-257)
     _ = 2^(n-61) := by congr 1; omega
 
@@ -70,7 +69,7 @@ private theorem c_mul_pow_bound52 (n j : Nat)
       _ = 2^((n-61)+52) := by rw [←Nat.pow_add]
       _ = 2^(n-9) := by congr 1; omega
   rw [h3] at h2
-  exact lt_of_le_of_lt h1 h2
+  omega
 
 private theorem c_mul_pow_bound53 (n j : Nat)
     (hn : 257≤n) (hj : j≤53) :
@@ -121,7 +120,7 @@ private theorem ray_sub_bound (n j : Nat)
 
 private theorem ray_sum (n j : Nat)
     (hn : 257≤n) (hj : j≤53) :
-    2*rayState n j+5+2*(2*n+3)*2^j = 8*2^n+2*n+3 := by
+    2*rayState n j+5+2*((2*n+3)*2^j) = 8*2^n+2*n+3 := by
   have hb := ray_sub_bound n j hn hj
   have hsub :
       (4*2^n+n-1-(2*n+3)*2^j)+(2*n+3)*2^j =
@@ -140,8 +139,9 @@ private theorem signedZ_eq_ray (n j : Nat)
     exact_mod_cast hsum
   have hterm :
       2*(2:Int)^j*(2*n+3:Int) =
-        ((2*(2*n+3)*2^j : Nat) : Int) := by
+        ((2*((2*n+3)*2^j) : Nat) : Int) := by
     push_cast
+    simp [Int.add_assoc]
     ac_rfl
   have hpow : (2:Int)^(j+1)=2*(2:Int)^j := by
     rw [Int.pow_succ]
@@ -195,7 +195,7 @@ theorem every_surviving_gate_has_early_tthree_parent (n : Nat)
   obtain ⟨j,hj52,hjEven,huniq⟩ :=
     unique_early_tthree_ray_index n hn hsector
   let X := 2*rayState n j+5
-  let z := 2*(2*n+3)*2^j
+  let z := 2*((2*n+3)*2^j)
   have hsum := ray_sum n j hn (by omega)
   have hXeq : X+z=8*2^n+2*n+3 := by
     simpa [X,z] using hsum
@@ -208,7 +208,7 @@ theorem every_surviving_gate_has_early_tthree_parent (n : Nat)
       omega
     dsimp [z]
     calc
-      2*(2*n+3)*2^j = 2*((2*n+3)*2^j) := by omega
+      2*((2*n+3)*2^j) = 2*((2*n+3)*2^j) := rfl
       _ < 2*2^(n-9) := hmul
       _ = 2^(n-8) := hpow
   have hmul256 : 256*z<256*2^(n-8) :=
