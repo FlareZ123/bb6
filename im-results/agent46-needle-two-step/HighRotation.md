@@ -57,14 +57,16 @@ The restored ShallowRotation.lean exports history_lower, low_shallow_rotated, sh
 
 ## Formal evidence and remaining work
 
-The five files restored by `python restore_high_rotation.py` contain:
+The six files restored by `python restore_high_rotation.py` contain:
 - `HighRotationArithmetic.lean`: affine-history inequality and four resonance cases.
 - `HighRotationBridge.lean`: exact affine source equation and exclusion of (m=a).
 - `HighRotationHalf.lean`: exact correction equation of the half candidate.
 - `HighRotationRoster.lean`: `affine_coprime_three`, `all_large_correction`, `single_exception_cover` (the claim above).
 - `ShallowRotation.lean`: uniform_shallow_quadratic and its four supporting exported theorems.
 
-All 27 exported declarations checked locally in Lean 4.36.0-rc2 against verbatim required dependency declaration bodies. Only propext, Classical.choice and Quot.sound. The full unmodified dependency-closure CI gate is `agent46-needle-three.yml`, target `affine-rigidity`; its acceptance remains pending (first 22-declaration run 46326971055; expanded target checks all 27). The proof is in exact affine inverse arithmetic; it is not yet independently recompiled with the pinned upstream Cryptids source. The ordinary quadratic-width sector and the unbounded genuine-root quantifier remain. The candidate generator below implements the cutoff; carry the cutoff through the original high-level inverse equivalence and improve the ordinary-sector search.
+- `AffineExactInverse.lean`: seven theorems formalizing the exact positive-cofactor and full-denominator test, physical bound, uniform coefficient widths, complete arithmetic candidate cover, and transport of the source transition relation.
+
+All 34 exported declarations checked locally in Lean 4.36.0-rc2 against verbatim required dependency declaration bodies. Only propext, Classical.choice and Quot.sound. The full unmodified dependency-closure CI gate is `agent46-needle-three.yml`, target `affine-rigidity`; [The first 22-declaration run passed](https://github.com/FlareZ123/bb6/actions/runs/46326971055); the subsequent 27-declaration run was dispatched, and the latest target checks all 34. The proof is in exact affine inverse arithmetic; it is not yet independently recompiled with the pinned upstream Cryptids source. The ordinary quadratic-width sector and the unbounded genuine-root quantifier remain. The candidate generator below implements the cutoff; the seven new declarations include `transport_single_exception`, which takes the exact statements of `SpaceNeedleClosed.highLevelNext_iff_oddTower` and `oddTower_factor` as explicit hypotheses. Specializing the transport theorem to the original Cryptids source requires its pinned toolchain; that last import-level check is pending. The proposed specialization is in `HighRotationOriginalSource.lean`; it has not been compiled with the original Cryptids dependency. Improve the ordinary-sector search.
 
 ## Executable exact inverse cover
 
