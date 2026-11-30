@@ -78,6 +78,10 @@ on:
         description: "D104 generated-source artifact run; empty generates once and uploads it before child checking"
         type: string
         default: ""
+      d104_child_run_ids:
+        description: "Comma-separated successful D104 child runs to reuse; final parent join requires all 15"
+        type: string
+        default: ""
       d112_child_run_ids:
         description: "Comma-separated run IDs for all 14 successful raw36-d112-child closures"
         type: string
@@ -1778,6 +1782,17 @@ jobs:
           assert d["branches"] == [1,4,5,7,10,11,12,13,14,16,17,20,21,22,23]
           print("PASS: exact D104 source inventory; Lean proof gate remains")
           PY
+      - name: Authenticate and merge accepted D104 child closures
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_child_run_ids != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D104_CHILD_RUN_IDS: ${{ inputs.d104_child_run_ids }}
+          PROOF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          python3 im-results/agent18-raw36-d104/merge_child_closures.py \
+            --run-ids "$D104_CHILD_RUN_IDS" --target "$PROOF_ROOT" \
+            --base /tmp/d104-base --out /tmp/d104-merged
       - name: Generate exact D112 3,841-leaf source tree and parent Cover
         if: ${{ inputs.preparation_profile == 'raw36-d112' || inputs.preparation_profile == 'raw36-d112-child' || inputs.preparation_profile == 'raw36-d112-join' }}
         env:
@@ -2025,7 +2040,14 @@ jobs:
             overrides+=(--source-root im-results/agent18-raw36-d112-far)
             overrides+=(--source-root im-results/agent29-raw36)
             overrides+=(--source-root im-results/agent31-three-hole-tnf)
-            precompiled+=(--precompiled-manifest /tmp/d104-base/manifest.json --precompiled-dir /tmp/d104-base/compiled)
+            if [[ -s /tmp/d104-merged/manifest.json ]]; then
+              precompiled+=(--precompiled-manifest /tmp/d104-merged/manifest.json --precompiled-dir /tmp/d104-merged/compiled)
+              provenance+=(--provenance-input /tmp/d104-merged/manifest.json)
+              provenance+=(--provenance-input /tmp/d104-merged/receipt.json)
+              provenance+=(--provenance-input im-results/agent18-raw36-d104/merge_child_closures.py)
+            else
+              precompiled+=(--precompiled-manifest /tmp/d104-base/manifest.json --precompiled-dir /tmp/d104-base/compiled)
+            fi
             provenance+=(--provenance-input /tmp/d104-base/manifest.json)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/SHA256SUMS)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/tree-summary.json)
