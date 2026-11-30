@@ -19,6 +19,8 @@ sys.path.insert(0, str(HERE.parent / "agent32-raw42"))
 sys.path.insert(0, str(HERE.parent / "agent50-raw47-canonical41"))
 import check_canonical39_after_raw39 as raw39
 import consume_after_canonical40 as raw47
+sys.path.insert(0, str(HERE.parent / "agent10-raw42-after-raw47"))
+from raw112_import_root import resolve_raw112_import_root
 
 NS = "BB6.Agent29Raw47AfterRaw112"
 REQUIRED = [
@@ -53,9 +55,17 @@ def main():
     assert prior_path.is_file(), "first source-check the authentic 38->37 conditional cut"
     prior = json.loads(prior_path.read_text())
     assert prior["remaining_residual_count_conditional_on_raw47_cover"] == 37
-    roots = list(work.rglob("Raw47Canonical37ConditionalAfterRaw112.olean"))
-    assert len(roots) == 1, [str(x) for x in roots]
-    linked = roots[0].parent
+    raw112_receipt = json.loads(
+        (evidence / "raw112-after-raw39-canonical38.json").read_text()
+    )
+    assert prior["predecessor_source_revision"] == raw112_receipt["source_revision"]
+    linked, _ = resolve_raw112_import_root(work, raw112_receipt)
+
+    # The acceptance checkpoint has already authenticated its previous
+    # sweep-extension overlay and replay metadata. Rebuild both from the
+    # checked base objects so no stale overlay or duplicate output survives.
+    shutil.rmtree(linked / "raw47-sweep-extension", ignore_errors=True)
+    shutil.rmtree(work / "raw47-kernel-replay", ignore_errors=True)
 
     # The accepted Raw112 parent object family was already copied into the
     # common linked kernel environment. Reclaim its redundant download tree

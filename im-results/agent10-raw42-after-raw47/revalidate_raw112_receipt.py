@@ -112,10 +112,15 @@ def main() -> None:
     root_sha256 = raw39.sha(root)
     assert all(set(axioms) <= ALLOWED for axioms in profiles.values()), profiles
 
-    for candidate in candidates:
-        replacement = candidate.with_name(candidate.name + ".revalidated")
-        shutil.copy2(root, replacement)
-        os.replace(replacement, candidate)
+    if root_sha256 != original_root_sha256:
+        raise ValueError(
+            "revalidated Raw112 root differs from the checkpoint-authenticated source receipt: "
+            f"expected {original_root_sha256}, observed {root_sha256}"
+        )
+    original_profiles = receipt["theorems"]
+    assert set(profiles) == set(original_profiles)
+    for theorem, axioms in profiles.items():
+        assert set(axioms) == set(original_profiles[theorem]), theorem
     shutil.rmtree(revalidation_linked)
     source.unlink()
 
