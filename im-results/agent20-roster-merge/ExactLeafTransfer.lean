@@ -1,4 +1,4 @@
-import HardRootLeaves
+import FirstHolePath
 import MacroForestPart04
 import MacroReverseClock
 
@@ -7,25 +7,70 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent20ExactLeaf
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent8TNFPath
-open BB6.Agent19HardRoot
 open BB6.RosterMacro
 
 abbrev machine (s : String) : Machine :=
   BB6.CoverageAdapter.toAgent8Machine (BB6.RosterMerge.literal s)
 
+/-- Lightweight form of Agent19's oneHalt_cover_iff: avoid importing the
+    entire historical Canonical77 roster just to use a single leaf. -/
 theorem leaf_iff (B : Nat) (m : Machine) (s : Slot)
-    (h : oneHaltCheck m s = true) :
+    (hs : m s = none) (ho : ∀ t, t ≠ s → ∃ v, m t = some v) :
     Cover (WeightedBound B) (forgetHaltRows m) ↔ WeightedBound B m := by
-  obtain ⟨hh,ho⟩ := oneHaltCheck_sound m s h
-  exact oneHalt_cover_iff B m s hh ho
+  constructor
+  · intro h
+    have hc := weightedTNFDefaultCompletion_compatible (forgetHaltRows m)
+    rw [forgetHaltRows_defaultCompletion] at hc
+    exact h.sound m hc
+  · intro hb
+    apply Cover.leaf
+    intro m' hm
+    cases he : m' s with
+    | none =>
+      have heq : m' = m := by
+        funext t
+        by_cases ht : t = s
+        · subst t; exact he.trans hs.symm
+        · obtain ⟨v,hv⟩ := ho t ht
+          exact (hm t _ (by simp [forgetHaltRows,hv])).trans hv.symm
+      rwa [heq]
+    | some v =>
+      apply weighted_never
+      apply all_ordinary_never
+      intro t
+      by_cases ht : t = s
+      · subst t; exact ⟨v,he⟩
+      · obtain ⟨w,hw⟩ := ho t ht
+        exact ⟨w,hm t _ (by simp [forgetHaltRows,hw])⟩
+
+def OneHalt (m : Machine) (s : Slot) : Prop :=
+  ∀ q : Fin 6, ∀ b : Bool, m (q,b) = none ↔ (q,b) = s
+instance (m : Machine) (s : Slot) : Decidable (OneHalt m s) := by
+  unfold OneHalt
+  infer_instance
+
+theorem checked_leaf_iff (B : Nat) (m : Machine) (s : Slot)
+    (h : OneHalt m s) : Cover (WeightedBound B) (forgetHaltRows m) ↔ WeightedBound B m := by
+  apply leaf_iff B m s
+  · exact (h s.1 s.2).mpr (Prod.eta s)
+  · intro t ht
+    cases he : m t with
+    | none => exact False.elim (ht ((h t.1 t.2).mp (by simpa using he)))
+    | some v => exact ⟨v,rfl⟩
 
 /-- Source leaf Cover, not an assertion of a known source bound. -/
 theorem transfer_leaf (B : Nat) (target source : Machine) (t s : Slot)
-    (ht : oneHaltCheck target t = true) (hs : oneHaltCheck source s = true)
+    (ht : OneHalt target t) (hs : OneHalt source s)
     (edge : WeightedBound B source → WeightedBound B target)
     (h : Cover (WeightedBound B) (forgetHaltRows source)) :
     Cover (WeightedBound B) (forgetHaltRows target) :=
-  (leaf_iff B target t ht).mpr (edge ((leaf_iff B source s hs).mp h))
+  (checked_leaf_iff B target t ht).mpr (edge ((checked_leaf_iff B source s hs).mp h))
+
+def literal (xs : List Transition) : Machine :=
+  fun s => xs[2*s.1.val + (if s.2 then 1 else 0)]?.getD none
+
+def P1 : Machine := literal [some ⟨true,true,1⟩, some ⟨true,true,3⟩, some ⟨false,false,2⟩, some ⟨true,true,0⟩, some ⟨true,false,0⟩, some ⟨true,false,2⟩, some ⟨true,true,0⟩, some ⟨true,false,4⟩, some ⟨true,true,5⟩, some ⟨false,false,3⟩, none, some ⟨false,true,4⟩]
+def Sheep : Machine := literal [some ⟨true,true,1⟩, some ⟨true,false,0⟩, some ⟨false,false,2⟩, some ⟨false,true,2⟩, some ⟨true,false,4⟩, some ⟨true,true,3⟩, some ⟨true,true,4⟩, some ⟨true,true,2⟩, some ⟨true,false,5⟩, some ⟨false,false,0⟩, none, some ⟨true,false,4⟩]
 
 def p1Sibling : Machine :=
   literal [some ⟨true,true,1⟩, some ⟨true,true,3⟩,
@@ -78,16 +123,6 @@ theorem p1Sibling_path : FirstHolePath (forgetHaltRows p1Sibling) 6 :=
 theorem sheep139_path : FirstHolePath (forgetHaltRows sheep139) 6 :=
   checked_from_root _ sheep139_schedule (by decide)
 
-theorem p1Sibling_parent : compatible p8 p1Sibling :=
-  (parentCheck_iff _ _).mp (by decide)
-theorem sheep139_parent : compatible p139 sheep139 :=
-  (parentCheck_iff _ _).mp (by decide)
-
-theorem p1Sibling_leaf_parent : ∀ m, compatible (forgetHaltRows p1Sibling) m → compatible p8 m :=
-  leaf_extends_parent _ _ (ordinaryParentCheck_sound _ (by decide)) p1Sibling_parent
-theorem sheep139_leaf_parent : ∀ m, compatible (forgetHaltRows sheep139) m → compatible p139 m :=
-  leaf_extends_parent _ _ (ordinaryParentCheck_sound _ (by decide)) sheep139_parent
-
 theorem p1_from_sibling (B : Nat)
     (h : Cover (WeightedBound B) (forgetHaltRows p1Sibling)) :
     Cover (WeightedBound B) (forgetHaltRows P1) := by
@@ -95,6 +130,7 @@ theorem p1_from_sibling (B : Nat)
   intro hb
   rw [← p1_eq]
   apply G112_0_3.WeightedTransfer B
+  change WeightedBound B (machine G112_0_3.cert.second)
   rwa [p1Sibling_eq]
 
 theorem sheep139_from_sheep (B : Nat)
@@ -104,6 +140,7 @@ theorem sheep139_from_sheep (B : Nat)
   intro hb
   rw [← sheep139_eq]
   apply G103_1_0.WeightedTransfer B
+  change WeightedBound B (machine G103_1_0.cert.second)
   rwa [sheep_eq]
 
 /-- Both directions at the unweighted decision level, independent of B. -/
@@ -117,14 +154,14 @@ theorem machine_halts_iff (c : Certificate) (h : RulesCheck c)
     obtain ⟨n,hn⟩ := hh.mp ⟨k+1,
       (BB6.CoverageAdapter.halts_agree (BB6.RosterMerge.literal c.first) k).mpr hk⟩
     cases n with
-    | zero => simp [BB6.Coverage.HaltsAt, BB6.Coverage.run] at hn
+    | zero => have dead := hn.1; simp [BB6.Coverage.run] at dead
     | succ n =>
       exact ⟨n,(BB6.CoverageAdapter.halts_agree (BB6.RosterMerge.literal c.second) n).mp hn⟩
   · rintro ⟨k,hk⟩
     obtain ⟨n,hn⟩ := hh.mpr ⟨k+1,
       (BB6.CoverageAdapter.halts_agree (BB6.RosterMerge.literal c.second) k).mpr hk⟩
     cases n with
-    | zero => simp [BB6.Coverage.HaltsAt, BB6.Coverage.run] at hn
+    | zero => have dead := hn.1; simp [BB6.Coverage.run] at dead
     | succ n =>
       exact ⟨n,(BB6.CoverageAdapter.halts_agree (BB6.RosterMerge.literal c.first) n).mp hn⟩
 
