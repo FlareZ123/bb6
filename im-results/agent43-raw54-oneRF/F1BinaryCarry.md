@@ -1,6 +1,6 @@
 # Final Raw54 E1=1RF F1 cylinder: binary carry
 
-**Paper-level inductive nonhalting proof, exact finite-window checks passed; not yet Lean-certified.** For 1RB0LD_1RC1LA_0RD0RE_1LD0LE_1RA1RF_0RA---, every compatible completion avoids F1 forever from the blank tape. This resolves the last exceptional one-hole cylinder at the mathematical level (25 completions). The complete E1=1RF parent still requires ordinary-bank replay and source composition.
+**Original-source Lean-certified nonhalting proof.** [Raw54RootOneRFBinaryCarry.lean](Raw54RootOneRFBinaryCarry.lean) passed [Lean audit 46328944768](https://github.com/FlareZ123/bb6/actions/runs/46328944768), exact source revision 33c50d38188b7490c7dc5d67d7d9ae334aa44247; the exported uniform theorem is BB6.Agent43.Raw54RootOneRF.BinaryCarry.cover B. For 1RB0LD_1RC1LA_0RD0RE_1LD0LE_1RA1RF_0RA---, every compatible completion avoids F1 forever from the blank tape. This resolves the last exceptional one-hole cylinder at the mathematical level (25 completions). The complete E1=1RF parent still requires ordinary-bank replay and source composition.
 
 ## Coordinates and finite evidence
 
@@ -72,4 +72,4 @@ The seed row checks 700 original transitions from C(0^15 L,0^15 R) to S(3,B_0,L,
 
 ## Integration
 
-Port the finite rows to arbitrary-tail run0 lemmas (Lean rfl), define an inductive grammar type, prove carry and four phases with join0 and repeated scan/pop induction, then use the PairedSweep padding-to-blank bridge. Source acceptance and complete bank replay are still necessary before claiming the whole E1=1RF Cover. No global Canonical37 decrement or exact BB(6) is established by this leaf alone.
+The source port implements the bitword of the gap grammar after deleting its initial 100. The zero and one constructors prepend 0100 and 0001 respectively, making the carry induction literal. The twenty finite-window rules, scans, pops, four phases, epoch, seed, and original-machine nonhalting bridge are now accepted. Complete ordinary-bank replay and parent composition remain necessary before claiming the whole E1=1RF Cover. No global Canonical37 decrement or exact BB(6) is established by this leaf alone.
