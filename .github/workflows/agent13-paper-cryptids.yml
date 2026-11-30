@@ -40,8 +40,8 @@ jobs:
           import json, os
           x=json.load(open('im-results/agent13-raw10-box33/paper-cryptids-auto-summary.json'))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write('found='+str(len(x['found']))+'\\n')
-              f.write('missing='+str(len(x['missing']))+'\\n')
+              f.write('found='+str(len(x['found']))+chr(10))
+              f.write('missing='+str(len(x['missing']))+chr(10))
           print('automaton certificates found:',len(x['found']),'unresolved:',len(x['missing']))
           PY
 
