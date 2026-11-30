@@ -54,9 +54,13 @@ def main():
             group_before, group_start, count, parts = after,t,0,[]
     imports = ''.join(f'import {m}\n' for m,_,_ in groups)
     output = [imports,HEADER]
+    prev, prior = 0, '⟨0,0,0⟩'
     for i, (_,t,after) in enumerate(groups):
-        proof = 'hGroup0' if i == 0 else f'joinP hPrefix{i-1} hGroup{i}'
-        output.append(f'theorem hPrefix{i} : runP p {t} ⟨0,0,0⟩ = some {after} := {proof}\n')
+        if i == 0:
+            output.append(f'theorem hPrefix{i} : runP p {t} ⟨0,0,0⟩ = some {after} := hGroup0\n')
+        else:
+            output.append(f'theorem hPrefix{i} : runP p {t} ⟨0,0,0⟩ = some {after} := by\n  have H := @joinP p {prev} {t-prev} ⟨0,0,0⟩ {prior} {after} hPrefix{i-1} hGroup{i}\n  rw [show {prev}+{t-prev} = {t} by rfl] at H\n  exact H\n')
+        prev, prior = t, after
     output.append(f'theorem packed_entry : runP p {END} (encode start) = some {after} := hPrefix{group-1}\n#print axioms packed_entry\n'+TAIL)
     Path('H1142PackedTrace.lean').write_text(''.join(output))
     print('\n'.join(m for m,_,_ in groups))
