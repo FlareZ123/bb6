@@ -28,15 +28,17 @@ function micro(t){
 // symbol, and a paired edge matches exactly one intermediate bit.
 function compose(first,second,limit=400000){
  const a=micro(first),b=micro(second),N=b.states.length,states=[],edges=[],accept=[],ids=new Map();
- const add=(p,q)=>{const k=p*N+q;if(!ids.has(k)){if(states.length>=limit)throw Error("composition limit "+limit);ids.set(k,states.length);states.push([p,q]);edges.push([]);accept.push(a.accept[p]&&b.accept[q])}return ids.get(k)};
- add(0,0);
+ // Between paired symbols first-only edges can be moved before all
+ // second-only edges: their component states are independent.
+ const add=(p,q,phase)=>{const k=2*(p*N+q)+phase;if(!ids.has(k)){if(states.length>=limit)throw Error("composition limit "+limit);ids.set(k,states.length);states.push([p,q,phase]);edges.push([]);accept.push(a.accept[p]&&b.accept[q])}return ids.get(k)};
+ add(0,0,0);
  for(let i=0;i<states.length;i++){
-   const [p,q]=states[i];
+   const [p,q,phase]=states[i];
    for(const x of a.edges[p]){
-     if(!x.out)edges[i].push({v:add(x.v,q),read:x.read,out:""});
-     else for(const y of b.edges[q])if(x.out===y.read)edges[i].push({v:add(x.v,y.v),read:x.read,out:y.out});
+     if(!x.out){if(phase===0)edges[i].push({v:add(x.v,q,0),read:x.read,out:""});}
+     else for(const y of b.edges[q])if(x.out===y.read)edges[i].push({v:add(x.v,y.v,0),read:x.read,out:y.out});
    }
-   for(const y of b.edges[q])if(!y.read)edges[i].push({v:add(p,y.v),read:"",out:y.out});
+   for(const y of b.edges[q])if(!y.read)edges[i].push({v:add(p,y.v,1),read:"",out:y.out});
  }
  return trim({states,edges,accept});
 }
