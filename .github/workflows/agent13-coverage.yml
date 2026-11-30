@@ -7464,6 +7464,13 @@ jobs:
           run-id: '46263415136'
           github-token: ${{ github.token }}
           path: /tmp/raw10-box33-accepted-artifacts/46263415136
+      - name: Download accepted D18V22 source closure
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder
+          run-id: '46348261549'
+          github-token: ${{ github.token }}
+          path: /tmp/raw10-box33-accepted-artifacts/46348261549
       - name: Reconstruct hash-pinned Agent13 coverage sources
         run: python im-results/agent13-coverage/unpack.py
       - name: Reconstruct hash-pinned D17V12 macro sources
@@ -7472,7 +7479,7 @@ jobs:
           python im-results/agent13-raw10-box33/unpack_i_relay.py
           python im-results/agent13-raw10-box33/unpack_i_invariant.py
           python im-results/agent13-raw10-box33/unpack_d_macro.py
-      - name: Compose and kernel-check the fifteen-child partial parent
+      - name: Compose and kernel-check the sixteen-child partial parent
         run: |
           set -euo pipefail
           python im-results/agent13-raw10-box33/compile_accepted_partial.py \
