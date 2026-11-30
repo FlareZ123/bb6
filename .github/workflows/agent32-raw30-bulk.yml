@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA]
         default: OneRD
         required: true
       compact:
@@ -117,7 +117,7 @@ jobs:
             cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
           elif [[ '${{ inputs.branch }}' == OneLBOneRD ]]; then
             cp "$d/run_oneLB_oneRD.sh" "$w/run_extended.sh"
-          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD || '${{ inputs.branch }}' == OneLBZeroLD || '${{ inputs.branch }}' == OneLBZeroLA || '${{ inputs.branch }}' == OneLBZeroRA ]]; then
+          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD || '${{ inputs.branch }}' == OneLBZeroLD || '${{ inputs.branch }}' == OneLBZeroLA || '${{ inputs.branch }}' == OneLBZeroRA || '${{ inputs.branch }}' == OneLBOneRA ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py} "$w/"
             if [[ '${{ inputs.branch }}' == OneLBOneLD ]]; then
@@ -126,6 +126,9 @@ jobs:
               cp "$d/Raw30OneLBZeroLDGrowth.lean" "$w/"
             elif [[ '${{ inputs.branch }}' == OneLBZeroRA ]]; then
               cp "$d/Raw30OneLBZeroRAGrowth.lean" "$w/"
+            elif [[ '${{ inputs.branch }}' == OneLBOneRA ]]; then
+              cp "$d/"{BlockPair.template.lean,Raw30OneLBOneRAMacro0.lean,Raw30OneLBOneRAMacro1.lean} "$w/"
+              cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
             elif [[ '${{ inputs.branch }}' == OneLBZeroLA ]]; then
               cp "$d/"{BlockPair.template.lean,Raw30OneLBZeroLAMacro6.lean,Raw30OneLBZeroLAMacro9.lean,check_zeroLA_macro.sh} "$w/"
               cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
