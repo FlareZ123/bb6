@@ -167,6 +167,8 @@ The following full cylinders now have original-source, Lean-kernel-checked unive
 
 Each theorem covers every one of the (25^6=244,140,625) completions of its exact six-hole child cylinder. The cited runs completed their original-source closure, Lean kernel checks, and standard-axiom audits. The discovery counts and hard-leaf banks linked above explain how the finite proof trees were obtained; they are not substitutes for the accepted universal theorems.
 
+The D18V21 and D18V23 full-cylinder replays are currently running (workflow runs [46372193088](https://github.com/FlareZ123/bb6/actions/runs/46372193088) and [46373783635](https://github.com/FlareZ123/bb6/actions/runs/46373783635)); D18V21 has reached its Lean kernel check. For D18V23, the final direct-replay census has 15 known tables (4 hand-written plus 11 auto-generated proof modules) and zero unresolved exact tables, but the full source/kernel audit is still pending. See [the D18V21/V22/V23 discovery note](D18V21V22V23Discovery.md) and [the exact D18V23 residual census](D18V23ResidualTables.json).
+
 ### Conditional Raw10 rectangle-33 parent
 
 `Box33D0AcceptedPartial.lean` now discharges **16 of the original 161** six-hole child-Cover obligations, leaving **145**. The staged set includes the six complete children above, and the D18V16/D18V18/D18V22 full artifacts are rechecked in the parent closure rather than treated as trusted compiled objects. D17V23 remains the reusable precompiled source-accepted core; all child identities, source revisions, manifests, and imported Lean source are pinned by `compile_accepted_partial.py`.

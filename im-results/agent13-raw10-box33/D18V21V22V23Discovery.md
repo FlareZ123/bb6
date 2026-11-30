@@ -16,10 +16,11 @@ All nine hard tables have exact source-level Lean proofs (standard axioms propex
 - Full replay 46335446676, dispatched 01:32 UTC. All nine exact tables wired in replay_direct.py.
 
 ## V23
-Extended finite-summary discovery finds candidates for m0,2,3,4,5,7,9,10,11,12,13 (indices in deterministic residual order). Candidate state counts respectively 3837,40,83,844,48,40,942,1588,215,509,572. Other four have kernel-checked source proofs:
+The final direct-replay census now contains **15 exact residual tables**: four hand-written source proofs and eleven auto-generated proof modules. The eleven formerly listed as candidates (m0,2,3,4,5,7,9,10,11,12,13) were all found by `auto_run_summary`; the final manifest has `unresolved=[]` and `auto_missing=[]`. The complete table/module mapping and search counts are preserved in [D18V23ResidualTables.json](D18V23ResidualTables.json).
 - Box33D18V23Counter.lean (m6,8,14): D/F root with low flag and radix-four packets [0,lo,hi] or [lo,hi,hi], positive carry/reset macros.
 - Box33D18V23Last.lean (m1): fixed left marker 011 and flag plus packets [lo,lo,hi], entry 11. Exponentially lengthening sweeps are counter overflow.
-Both wired, extended profile enabled, full replay 46336547563 dispatched 01:43 UTC.
+- AutoRun modules Box33D18V23AutoRun0 through Box33D18V23AutoRun10 cover the other eleven exact tables; their individual trace counts are in the JSON census.
+The first full replay 46336547563 was cancelled before the source/kernel closure completed. A fresh full replay at weighted bound 1,000,000 is running as workflow 46373783635 (dispatched 07:26 UTC). Treat D18V23 as **not source-accepted** until that run's Lean kernel and standard-axiom audit succeed.
 
 ## V22
 Residual machine list in deterministic RLE failure order, encoding 0=halt and 1+4*q+2*w+r for other transitions (q A=0...F=5).
