@@ -94,6 +94,7 @@ def main():
     ap.add_argument('--second',type=int,required=True)
     ap.add_argument('--bound',type=int,required=True)
     ap.add_argument('--work')
+    ap.add_argument('--export-only',action='store_true')
     args=ap.parse_args()
     global FIXED,TARGETS,BOUND,HARD
     d,v,BOUND=args.d0,args.second,args.bound

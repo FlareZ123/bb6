@@ -56,6 +56,17 @@ def run_direct(args):
         p=work/(name+'.cpp');p.write_text(src)
         call('g++','-O3','-std=c++17',p,'-o',work/name)
     call(work/'scan',d,slot,v);call(work/'classify',-1)
+    if getattr(args,'export_only',False):
+        def rows(name):
+            p=work/name
+            return [list(map(int,line.split())) for line in p.open() if line.strip()] if p.exists() else []
+        data={'family':family,'d0':d,'second':v,'bound':B,'slot':slot,'root':list(root),
+              'hard':rows('hard-1.txt'),'open':rows('open-1.txt'),
+              'directtree':(work/'directtree.txt').read_text() if (work/'directtree.txt').exists() else ''}
+        out.mkdir(parents=True,exist_ok=True)
+        (out/'residuals.json').write_text(json.dumps(data,indent=2)+'\\n')
+        print('exported residual census',len(data['hard']),'hard rows',len(data['open']),'open rows',flush=True)
+        return
     sys.path[:0]=[str(BASE),str(BRANCH)]
     import finish,greedy
     from domain_lag_rle import run

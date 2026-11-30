@@ -85,6 +85,7 @@ jobs:
       && inputs.target != 'weighted-tnf-raw67-prefix-sharded'
       && inputs.target != 'weighted-tnf-raw10-box28-saved-banks'
       && inputs.target != 'weighted-tnf-raw10-box33-accepted-partial'
+      && inputs.target != 'weighted-tnf-raw10-box33-export-d18v23-candidates'
       && inputs.target != 'weighted-tnf-raw10-box28-d16-recover'
       && inputs.target != 'weighted-tnf-raw10-box28-d14-link'
       && inputs.target != 'weighted-tnf-raw10-family6-sharded'
@@ -7494,3 +7495,29 @@ jobs:
             im-results/agent13-raw10-box33/Box33D0AcceptedPartial.lean
             im-results/agent13-raw10-box33/compile_accepted_partial.py
           if-no-files-found: error
+
+  box33_d18v23_candidate_export:
+    if: inputs.target == 'weighted-tnf-raw10-box33-export-d18v23-candidates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export D18V23 residual tables without compiling the cylinder
+        run: |
+          set -euo pipefail
+          python im-results/agent13-raw10-box33/replay_cylinder.py --d0 18 --second 23 --bound 1000000 --export-only
+          cp im-results/agent13-raw10-box33/generated/Box33D18V23/residuals.json im-results/agent13-raw10-box33/D18V23ResidualTables.json
+          python -m json.tool im-results/agent13-raw10-box33/D18V23ResidualTables.json >/dev/null
+      - name: Commit reproducible D18V23 residual census
+        run: |
+          set -euo pipefail
+          git config user.name 'Agent 13'
+          git config user.email 'agent13@users.noreply.github.com'
+          git add im-results/agent13-raw10-box33/D18V23ResidualTables.json
+          git commit -m 'Agent 13: preserve D18V23 residual table census'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
