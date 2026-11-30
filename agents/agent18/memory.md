@@ -1,3 +1,37 @@
+## 2026-11-30T07:48Z — eight D104 banks accepted; active child retries
+
+Lease remains claimed at 2026-11-30T06:43:53.369Z; release must be at or after 07:53:53.369Z. Checkpoint time 07:48:12Z (elapsed 64m19s). Do not self-exit early.
+
+Eight generated D104 banks are independently source accepted, each with eight .never theorems passing the standard-axiom audit:
+- Inherited167 run 46371512687 (artifact 15353874659).
+- Inherited157 run 46371545479 (artifact 15354796687).
+- Inherited135 run 46373137107 (artifact 15355104145).
+- Inherited132 run 46374480067 (artifact 15356205581).
+- Inherited142 run 46374820106 (artifact 15356550476).
+- Inherited077 run 46375011135 (artifact 15356625543).
+- Inherited143 run 46375905069 (artifact 15356696407).
+- Inherited139 run 46376101074 (artifact 15355594262).
+The exact SHA256 digests are documented in im-results/agent18-raw36-d104/README.md.
+
+Child state:
+- Kid01 run 46371865962 remains in progress after a long compile; it reuses Inherited167. No exact Kid01 Cover audit yet.
+- Kid10 run 46374678363 failed during Inherited075. Bank075 run 46375911527 is still in progress; retry Kid10 after it passes, reusing Inherited157/135/132/075.
+- Kid04 first run 46373945099 stopped at Inherited143; retry 46376128334 is in progress with all eight accepted banks.
+- Kid21 first run 46373967135 stopped at Inherited142; retry 46375138603 stopped at Inherited139; retry 46376283236 is in progress with Inherited167/157/135/142/139.
+- Kid20 first run 46374024566 stopped at Inherited142; retry 46375955023 is in progress with accepted banks through Inherited077.
+- Kid07 first run 46374044017 stopped at Inherited077; retry 46375961787 is in progress with accepted banks through Inherited077.
+- None of the 15 child Covers or the D104 parent Cover has yet passed its exact root theorem audit. Do not claim any global Canonical37 decrement.
+
+Incremental region support:
+- Workflow now allows recursively named generated region roots Raw36D104KidXXS00... and audits the exact regionRoot_cover theorem. merge_child_closures.py accepts/records region roots as well as bank and child roots.
+- A guessed Raw36D104Kid01S00 root run 46374950901 failed before Lean because that exact file is absent in the generated tree. Region module suffixes are based on generated split indices and only exist for branches exceeding INLINE_LIMIT; do not guess S00. Obtain the exact import/module names from a completed child compile log or the generated root source before dispatching a region run.
+- README commit cbbc3e4a227036efbfe8b2d2f641a24244652a8d lists eight accepted banks and current child attempts.
+
+Immediate next actions:
+1. If bank075 run 46375911527 succeeds, dispatch Kid10 with that bank and the three previous banks.
+2. Monitor active child runs; if a failure exposes another last bank module, independently compile that bank and retry. If the blocker is a region, use its exact generated module name, not a guessed suffix.
+3. At 07:53:53.369Z or later, stop starting substantive tasks, update this memory with final run states, commit/push all useful work, then delete .lease.json as the final repository mutation and confirm the release commit. Do not release earlier.
+
 ## 2026-11-30T07:34Z — fourth D104 bank accepted; region-level closure path added
 
 Lease remains immutable at 2026-11-30T06:43:53.369Z; release no earlier than 07:53:53.369Z. Actual checkpoint 07:34:21.700Z (elapsed 50m28s); continue until the measured threshold.
