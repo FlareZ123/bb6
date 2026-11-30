@@ -4,7 +4,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 namespace BB6.Agent2Raw132LDParent
-open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent50TNFPilot
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut
 open BB6.Agent20Raw132
 
 def p : PartialMachine := child ⟨true,false,3⟩
@@ -42,44 +42,64 @@ theorem cover_of_children (B : Nat) (hB : 1000 ≤ B)
     (compatible_quotient_of_compatible p m hm)
 
 theorem eq_1LA : next ⟨true,false,0⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,2,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_1LB : next ⟨true,false,1⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,6,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_1LC : next ⟨true,false,2⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,10,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_0LE : next ⟨false,false,4⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,16,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_1LE : next ⟨true,false,4⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,18,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_1RE : next ⟨true,true,4⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,19,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_0LF : next ⟨false,false,5⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,20,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_0RF : next ⟨false,true,5⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,21,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_1LF : next ⟨true,false,5⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,22,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 theorem eq_1RF : next ⟨true,true,5⟩ = FAR.fromCodes [7,24,11,24,13,24,17,24,14,23,24,24] := by
-  apply tableOK_sound
-  decide
+  funext s
+  rcases s with ⟨q,b⟩
+  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl
 
 /-- Typed literal interface consumed by the generated child Covers. -/
 structure E1Covers (B : Nat) : Prop where
