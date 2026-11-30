@@ -430,5 +430,29 @@
       "Raw36D122E1RFColumn",
       "BB6.Agent18D122E1RF"
     ]
+  ],
+  [
+    "1RB0LF_1RC0RB_0RD0RF_0LD1RE_1LA---_1LA0LF",
+    [
+      "h",
+      "TrioMacroSound",
+      "BB6.Agent7TrioSound.I"
+    ]
+  ],
+  [
+    "1RB0LF_1RC0RB_0RD0RF_0LD1RE_1LF---_1LA0LF",
+    [
+      "h",
+      "TrioMacroSound",
+      "BB6.Agent7TrioSound.II"
+    ]
+  ],
+  [
+    "1RB0LE_1RC0RB_0RD0RE_0LD1RE_1LA1RF_0LA---",
+    [
+      "h",
+      "TrioMacroSound",
+      "BB6.Agent7TrioSound.III"
+    ]
   ]
 ]
