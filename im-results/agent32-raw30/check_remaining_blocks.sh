@@ -20,7 +20,7 @@ EOF
     late_count=14 ;;
   ZeroLDOneRD)
     cat > block-hard.manifest <<'EOF'
-1RB---1RC0LE0RD0LD1LB1RD1RF0LC0RF0RA 8 4 2
+1RB---1RC0LE0RD0LD1LB1RD1RF0LC0RF0RA 12 1:3:2:1 1:3:2:1
 EOF
     "$LEAN" -o Raw30ZeroLDOneRDGrowth.olean Raw30ZeroLDOneRDGrowth.lean
     echo '1RB1RE1RC1LE0RD0LD1LB1RD1LC1RF---0RA Raw30ZeroLDOneRDGrowth BB6.Agent32Raw30ZeroLDOneRDGrowth never' >> extra-child.manifest
