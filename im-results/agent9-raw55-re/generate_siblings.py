@@ -22,6 +22,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
+        else json.loads((ROOT/"lf0le_complete.json").read_text()) if TAG == "LF0LE"
         else json.loads((ROOT/"lf_more_subparents.json").read_text())[TAG] if TAG in ("LF0LC","LF1LC","LF0RF","LF1RD")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_extra.json.gz.b64").read_text())))[TAG] if TAG in ("LF0LF","LF0RB","LF0RC","LF1LE","LF1LF","LF1RB","LF1RC","LF1RF")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_remaining.json.gz.b64").read_text())))[TAG] if TAG in ("LF0RA","LF1RA","LF1RE")
@@ -72,10 +73,10 @@ def generate():
         work = Path(tmp)
         sweep_modules = {}
         recipe_batches = ([SPEC["recipes"][i:i+12] for i in range(0, len(SPEC["recipes"]), 12)]
-                          if TAG in ("LA","RB1") else [SPEC["recipes"]])
+                          if TAG in ("LA","RB1","LF0LE") else [SPEC["recipes"]])
         for j, batch in enumerate(recipe_batches):
-            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG in ("LA","RB1") else "")
-            ns = SWEEPS+(f"Batch{j:02}" if TAG in ("LA","RB1") else "")
+            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG in ("LA","RB1","LF0LE") else "")
+            ns = SWEEPS+(f"Batch{j:02}" if TAG in ("LA","RB1","LF0LE") else "")
             recipes = work/"recipes.jsonl"
             recipes.write_text("".join(json.dumps(rec)+"\n" for rec in batch))
             subprocess.run([sys.executable,str(IM/"agent7-raw49/emit_sweep_recipes.py"),
@@ -122,6 +123,17 @@ def generate():
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
+            if TAG == "LF0LE":
+                if kind in ("ldle", "ldre", "lfre"):
+                    ns, mod, arg = "BB6.Agent9Raw55LF0LE", "Raw55LF0LEThreeSweeps", "."+kind
+                elif kind in ("k261", "k266", "k2628"):
+                    ns, mod, arg = "BB6.Agent9Raw55LF0LECarry", "Raw55LF0LECarry", "."+kind
+                else:
+                    assert kind in ("pairFalse", "pairTrue")
+                    ns, mod, arg = "BB6.Agent9Raw55LF0LEPairCarry", "Raw55LF0LEPairCarry", str(kind=="pairTrue").lower()
+                cert[i] = f".proven ({ns}.table {arg}) ({ns}.never {arg})"
+                modules[i] = mod
+                continue
             if TAG.startswith("Z") and kind.startswith("k"):
                 ns = "BB6.Agent9Raw55ZeroRCRecursion"
                 cert[i] = f".proven ({ns}.table .{kind}) ({ns}.never .{kind})"

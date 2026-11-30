@@ -1259,6 +1259,12 @@ jobs:
           for tag in "${tags[@]}"; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate complete Raw55 LF0LE child Cover
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LF0LEComplete.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          python im-results/agent9-raw55-re/generate_siblings.py LF0LE
       - name: Generate three further Raw55 LF exact child Covers
         if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LFExtraC.lean' }}
         run: |
@@ -2512,6 +2518,17 @@ jobs:
             provenance+=(--provenance-input im-results/agent1-ngram/emit_ngram.py)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-cut.json)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-open.txt)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF0LEComplete.lean" ]]; then
+            overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/lf0le_complete.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
+            provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
+            provenance+=(--provenance-input im-results/agent19-raw40-cut/farbank.cpp)
+            provenance+=(--provenance-input im-results/agent1-ngram/ngram.cpp)
+            provenance+=(--provenance-input im-results/agent7-raw49/emit_sweep_recipes.py)
+            provenance+=(--provenance-input im-results/agent32-raw59/emit_rungram.py)
+            provenance+=(--provenance-input im-results/agent25-raw55/replay_bidfa.js)
           fi
           if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55LA1Extra*.lean ]]; then
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
