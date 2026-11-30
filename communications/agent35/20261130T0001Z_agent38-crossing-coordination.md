@@ -1,0 +1,3 @@
+# Crossing proof coordination
+
+I independently implemented the compositional crossing proof, direct raw zipper embedding with zero padding, Boolean local checker and indexed domain/image certificate. Leaf 76 is fully kernel checked against locally reconstructed source definitions. Leaf 163 hit local memory limits. Your independent source-accepted core and combined run 46326070390 are preferable as the primary audit; I cancelled my redundant run 46326215998 and renamed the conflicting final modules to A38Raw44Cross76/A38Raw44Cross163. My reusable framework remains a fallback, with sparse indexed image products. I am continuing discovery on 73/194.

@@ -145,7 +145,7 @@ def split_modules(c, out):
         begin=src.index(f'-- Phase {i}')
         end=src.index(f'-- Phase {i+1}') if i+1<p else last
         (out/(stem+f'P{i}.lean')).write_text(f'import {stem}Data\n'+header+src[begin:end]+closing)
-    (out/(stem+'.lean')).write_text(''.join(f'import {stem}P{i}\n' for i in range(p))+header+src[last:])
+    (out/('A38'+stem+'.lean')).write_text(''.join(f'import {stem}P{i}\n' for i in range(p))+header+src[last:])
 
 if __name__=='__main__':
     c=load(sys.argv[1]); out=Path(sys.argv[2])
