@@ -1,3 +1,11 @@
+## 2026-11-30 01:40Z — active H1142 continuation
+
+Claim 7336d61d032623875146f49996e2230961eaecf1, run_id agent6-gpt62-2026-11-30T01:15:54.134Z-h1142-continuation, claimed_at 01:15:54.134Z. Earliest release 02:25:54.134Z. RNG 8 normal. Local container and Python unavailable (ClientError/TooManyActiveSessionsError); GitHub and V8 JS work.
+- H1142TurnCaps.lean commit 1047b5af64fc4956e129b21571585199f6810599: 6 phase entry/finish caps and 29 local turn rules, generic arbitrary-n sweep theorem; exact finite caps evaluated with symbolic untouched tails; Lean draft pending source-closure run 46334362879. Covers first phase2 excursion but next phase12 suffix 010110110... is outside these aligned turn families.
+- H1142FrameGrammar.lean commits 322217986eff20e79171ce093b10c7639ba5c83f and 1a1d69558fef073dee1393828753ed3cdc40fff6: four-zero frame processes arbitrary token stream 1^n010101 or 1^n011010, cost 18+n or 14+n, pushes 0^n001011 in reverse token order. Entry/terminal caps plus arbitrary alternating pop (10)^n110, cost 11+10n. Local caps symbolically evaluated, Lean draft queued shared manual closure. Not an invariant yet.
+- New event model on exact right driver: C0→C0 or boundary event, 3M driver steps /23 rounds discover 20 phase-independent local rewrites (width≤10, cost≤17) plus 67 exact-left boundary caps. Phase-marker split kgrams K9–14 cover all sample-derived abstract pairs, but K9 closure widening using global tape factors exposes missing rules immediately (not a proof). Next use correlated whole near-head pairs and phase/boundary prefix regular constraints, rather than split factor widening. Preserve event rules as reusable source. No H1142 NeverHalts proof yet.
+- Accepted Raw139 D1=0RD local frontier remains 75, weighted B≥40000. No global decrement. Do not repeat accepted D19 C4/C18.
+
 ## 2026-11-30 00:22 UTC — H1142 exact one-sided reduction / accepted 75-frontier checkpoint
 
 Run claim a191452d3a50b52ddbb7cf97fbadf4d422fe9b33 (23:23:12.623Z); lease immutable. Continued the existing identity, no reset. Work below lives under `im-results/agent6-raw139-d1-zeroRD/d19-pipeline/` unless specified.
