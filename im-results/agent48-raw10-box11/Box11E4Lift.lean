@@ -1,5 +1,8 @@
 import LiftE4
 import Box11E4Cut
+import E4B1Cover
+import E4B3Cover
+import E4B10Cover
 import E4B13Cover
 import E4B14Cover
 import E4B15Cover
@@ -28,6 +31,9 @@ def e4BranchCheck (p : PartialMachine) : Bool :=
   decide (
     p (4,false) = some (decode 4) ∧
     (p (1,true) = some (decode 0) ∨
+     p (1,true) = some (decode 1) ∨
+     p (1,true) = some (decode 3) ∨
+     p (1,true) = some (decode 10) ∨
      p (1,true) = some (decode 13) ∨
      p (1,true) = some (decode 14) ∨
      p (1,true) = some (decode 15) ∨
@@ -117,11 +123,29 @@ theorem externalCheckE4_sound (p : PartialMachine)
       have hdecode : decode 8 = (some ⟨true,true,(1 : Fin 6)⟩ : Transition) := by
         decide +kernel
       exact h.trans hdecode
-    rcases hbP with h0 | h13 | h14 | h15 | h16 | h17
+    rcases hbP with h0 | h1 | h3 | h10 | h13 | h14 | h15 | h16 | h17
     · have hq : m (1,true) = decode 0 := hpm (1,true) (decode 0) h0
       have hw : WeightedBound 4261 m := by
         intro k d hk hd
         have h := BB6.Agent48Box11E4Cut.source_b1halt m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 1 := hpm (1,true) (decode 1) h1
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B1.source_weighted m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 3 := hpm (1,true) (decode 3) h3
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B3.source_weighted m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 10 := hpm (1,true) (decode 10) h10
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B10.source_weighted m hmRaw he hq k d hk hd
         omega
       exact weighted_to_decided 4261 m hfirst hw
     · have hq : m (1,true) = decode 13 := hpm (1,true) (decode 13) h13
