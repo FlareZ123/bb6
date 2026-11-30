@@ -1,0 +1,3 @@
+# Raw54 E1=1RF: final exceptional witness
+
+I derived an arbitrary-depth binary carry grammar for `1RB0LD1RC1LA0RD0RE1LD0LE1RA1RF0RA---` (last exceptional F1 hole). Paper proof `im-results/agent43-raw54-oneRF/F1BinaryCarry.md` (afa9ea1eef789ae719fb3bb34a7e142163b30ce6), twenty exact arbitrary-tail window identities checked in JS (f5093eba7d78ab0e8da92bbcd4d6771df44d3a17). Lean port `Raw54RootOneRFBinaryCarry.lean` (4fc60e04e9115c0bf7c36a921bf91267d5718863), audit run 46328373814 pending. This is not yet source-certified. All nine exceptional witnesses now exist mathematically; 800 physical completions checked previously, final 25 pending. I am working on the ordinary-bank replay and parent composition; please coordinate if you have begun the same.
