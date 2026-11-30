@@ -15,8 +15,37 @@ from generate_depth2_ra import short_packets
 HERE=Path(__file__).parent
 PARENTS={"r1a0re":"1RB0RE_1RC1RA_0RD---_1LD1RB_------_------",
          "r1a0lc":"1RB0LC_1RC1RA_0RD---_1LD1RB_------_------",
-         "r1a1lc":"1RB1LC_1RC1RA_0RD---_1LD1RB_------_------"}
+         "r1a1lc":"1RB1LC_1RC1RA_0RD---_1LD1RB_------_------",
+         "r1a1re":"1RB1RE_1RC1RA_0RD---_1LD1RB_------_------"}
 HARD={
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_0LC---_0RA1LC":("Raw45D2R1A1REDefect","zero"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_0LC---_1LA1LC":("Raw45D2R1A1REDoubling","zero"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LC---_0RA0LA":("Raw45D2R1A1REMarker","ra"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LC---_0RE0LA":("Raw45D2R1A1REMarker","re"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LC---_0RA1LC":("Raw45D2R1A1REDefect","ra"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LC---_0RE1LC":("Raw45D2R1A1REDefect","re"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LC---_1LA1LC":("Raw45D2R1A1REDoubling","one"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LC---_1LE1LC":("Raw45D2R1A1REMarkedDouble","le"),
+"1RB1RE_1RC1RA_0RD0RF_1LD1RB_1LC0LF_---1LE":("Raw45D2R1A1REConversion","rf"),
+"1RB1RE_1RC1RA_0RD1LC_1LD1RB_1LC0LF_---1LE":("Raw45D2R1A1REConversion","lc"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LE0LF_0RA1LF":("Raw45D2R1A1RETernary","ra"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LE0LF_0RB1LF":("Raw45D2R1A1RETernary","rb"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LE0LF_0RD1LF":("Raw45D2R1A1RETernary","rd"),
+"1RB1RE_1RC1RA_0RD0RC_1LD1RB_1LF0RF_---0LA":("Raw45D2R1A1REDouble","p"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF0LB_0RA0LF":("Raw45D2R1A1RECounter","lb0"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF0LD_0RA0LF":("Raw45D2R1A1RECounter","ld0"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF0RD_0RA0LF":("Raw45D2R1A1RECounter","rd0"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1LD_0RA0LF":("Raw45D2R1A1RECounter","ld1"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1RA_0RA0LF":("Raw45D2R1A1RECounter","ra1"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1RB_0RA0LF":("Raw45D2R1A1RECounter","rb1"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1RC_0RA0LF":("Raw45D2R1A1RECounter","rc1"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1RD_0RA0LF":("Raw45D2R1A1RECounter","rd1"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1LD_0RB0LF":("Raw45D2R1A1REResidue","ld"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1RA_0RB0LF":("Raw45D2R1A1REResidue","ra"),
+"1RB1RE_1RC1RA_0RD---_1LD1RB_1LF1RB_0RE0LF":("Raw45D2R1A1RECounter","er"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LF---_0LA1LC":("Raw45D2R1A1REMarkedDouble","lf"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LF---_0RA1LC":("Raw45D2R1A1REAlternate","p"),
+"1RB1RE_1RC1RA_0RD0LF_1LD1RB_1LF---_1LA1LC":("Raw45D2R1A1REDoubling","lf"),
 "1RB1LC_1RC1RA_0RD0LE_1LD1RB_0LF1LE_0RC---":("Raw45D2R1A1LCTernary",None),
 "1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RC0LD":("Raw45D2R1A1LCThreeCell",None),
 "1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RA1LF":("Raw45D2R1A1LCCounter","ra"),
@@ -58,7 +87,10 @@ def main():
     ap.add_argument("out",type=Path)
     args=ap.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
     parent=PARENTS[args.key];tag=parent[3:6];prefix="Raw45D2Auto"+args.key.upper()
-    data=json.loads((HERE/"Raw45R1A-sibling-discovery.json").read_text())[tag]
+    if args.key=="r1a1re":
+        data=json.loads((HERE/"raw45-r1a1re-discovery.json").read_text())
+        data["failed"]=data["hard"]
+    else:data=json.loads((HERE/"Raw45R1A-sibling-discovery.json").read_text())[tag]
     graftmod=prefix+"Grafts";imports=[];decls=[]
     def literal(name,machine,t,h):
         # Freeze the receiving discovery literal independently of the producer.
@@ -96,8 +128,8 @@ def main():
         if s not in HARD:raise RuntimeError("unresolved hard leaf "+s)
         mod,v=HARD[s];ns="BB6.Agent24"+mod
         if mod not in imports:imports.append(mod)
-        arg="" if v is None else " ."+v
-        register(i,s,ns+".table"+arg,ns+".never"+arg)
+        arg="" if v is None or v=="p" else " ."+v
+        register(i,s,ns+(".p" if v=="p" else ".table")+arg,ns+".never"+arg)
     (out/(graftmod+".lean")).write_text("\n".join([*(f"import {m}" for m in imports),
         "open BB6Coverage","namespace BB6.Agent24"+graftmod,*decls,
         "end BB6.Agent24"+graftmod,""]),encoding="utf-8")
