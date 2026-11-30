@@ -64,17 +64,17 @@ theorem clearE (v : V) (n : Nat) (l r : Stream) :
   induction n generalizing l with
   | zero => rfl
   | succ n ih =>
-    rw [show n+1=1+n by omega,run_add]
-    have hs : run v 1 ⟨.E,l,true,rep true (n+1) r⟩ =
+    rw [run]
+    have hs : step v ⟨.E,l,true,rep true (n+1) r⟩ =
         some ⟨.E,push false l,true,rep true n r⟩ := by
       cases v <;> rfl
-    rw [hs,Option.bind_some,ih,← rep_add]
+    rw [hs,Option.bind_some,ih,rep_add false n 1]
     rfl
 
 theorem leftCarry (v : V) (k : Nat) (s r : Stream) :
     run v 1 (LP k (push true s) r) = some (LP (k+1) s r) := by
   unfold LP
-  rw [show k+1+3=(k+3)+1 by omega, Nat.add_comm (k+3) 1,rep_add]
+  rw [show k+1+3=1+(k+3) by omega,rep_add true 1 (k+3)]
   cases v <;> rfl
 
 theorem leftStop (v : V) (k : Nat) (s r : Stream) :
@@ -104,9 +104,7 @@ theorem leftWalk (v : V) (k : Nat) (l : List Bool) (r : Stream) :
       rw [run_add]
       change (run v 1 (LP k (push true (bits l)) r)).bind (run v n) = _
       rw [leftCarry,Option.bind_some,h]
-      congr 1
-      change rep false (k+1+1) (bits (inc l)) = rep false (k+1) (push false (bits (inc l)))
-      rw [rep_add]
+      rw [rep_add false (k+1) 1]
       rfl
 
 theorem leftEnter (v : V) (l r : List Bool) :
@@ -126,7 +124,7 @@ def RP (k : Nat) (l : Stream) (b : Bool) (r : Stream) : Config :=
 theorem rightCarry (v : V) (k : Nat) (l r : Stream) (b : Bool) :
     run v 5 (RP k l true (pre [false,false,b] r)) = some (RP (k+1) l b r) := by
   unfold RP
-  rw [show 3*(k+1)+3=3+(3*k+3) by omega,rep_add]
+  rw [show 3*(k+1)+3=3+(3*k+3) by omega,rep_add true 3 (3*k+3)]
   cases v <;> rfl
 
 theorem clearA (v : V) (n : Nat) (l r : Stream) :
@@ -138,7 +136,7 @@ theorem clearA (v : V) (n : Nat) (l r : Stream) :
     rw [show n+1+1=1+(n+1) by omega,run_add]
     have hs : run v 1 ⟨.A,rep true (n+1) (push false l),true,r⟩ =
         some ⟨.A,rep true n (push false l),true,push false r⟩ := by cases v <;> rfl
-    rw [hs,Option.bind_some,ih,rep_add]
+    rw [hs,Option.bind_some,ih,show 1+(n+1)=(n+1)+1 by omega,rep_add false (n+1) 1]
     rfl
 
 theorem rightStop (v : V) (k : Nat) (l r : Stream) :
@@ -161,8 +159,8 @@ theorem rightWalk (v : V) (k : Nat) (l : Stream) (d : List Bool) :
   | nil =>
     refine ⟨1+((3*k+3)+4),by omega,?_⟩
     have h := rightStop v k l zeros
-    rw [show 3*k+2=3*k+2 by rfl,rep_add] at h
-    simpa [bits,inc,enc,pre] using h
+    rw [rep_add false (3*k) 2] at h
+    exact h
   | cons b ds ih =>
     cases b
     · refine ⟨1+((3*k+3)+4),by omega,?_⟩
