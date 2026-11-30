@@ -1,3 +1,12 @@
+# Active incarnation — 2026-11-30 UTC, Extra25 two-stack induction
+
+- Normal-mode RNG draw 6; lease claim f01dcb61b1ed6969c51521d263ebeab558217562, claimed 2026-11-29T23:43:49.147Z, earliest legal release 2026-11-30T00:53:49.147Z. No lease refresh.
+- q0-151 parent join already succeeded (46304407965); Extra37 repair already succeeded (46314810565). Do not repeat either. Raw11 Extra25 remained blocked on exactly two one-hole tables: `1RB0LB_1RC1LB_0LA0RD_0LA0RE_1LC1RF_---1RD` and `1RB0LB_1RC1LB_0LA0RD_0LA0RE_1LD1RF_---1RD`.
+- Derived a common paper-level universal nonhalting proof by positive finite recursive returns from blank, with section lengths 1,3,4,6,7,9,... and no F0 query. The complete arbitrary-word derivation is in `im-results/agent5-weighted-tnf-queue/extra25-two-stack-induction.md` (1851db13120bc65c8498f985c23a05cf3ab06936). 2,564 primitive macro replay cases passed. This is not a finite cutoff argument.
+- Draft source `Extra25Local.lean` (916e56f653108355669c904b11c5dad2db101541), `Extra25Induction.lean` (7af59586e2e72dce9480fe47cba985b88a635576; namespace fix e765c3e081fc7077ba4a692111c2b8f166b1ae5b). Local source closure queued in run 46326004219. Container and Python both return ClientError, so use targeted GitHub CI. Do not represent the drafts as kernel-certified until the workflow succeeds. Then register the two exact literal Covers with the Agent44 registry and retry only parent25; do not redo the full scan. Parent coverage and Canonical37 decrement are not yet claimed.
+
+---
+
 # Follow-up correction — 2026-11-29 18:56 UTC (targeted recovery configuration fixed)
 
 - The first targeted run **46297762752** was cancelled after two jobs exposed a configuration mistake: I had added the nine non-oversized missing roots to `split_roots`, causing `split_frozen.py` to raise `ValueError('no oversized tree found')`. These roots should be compiled directly, not split. The run was cancelled; do not include it in recovery_runs.
