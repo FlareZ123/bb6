@@ -1,6 +1,54 @@
 # Aggregate ternary precision budget after any high-valuation exit (#746)
 
-**Status:** paper theorems conditional on the published two-logarithm bounds as specialized in Agent 7's [HeightSensitiveSafetyWindow.md](../agent7-746-bitsweep/HeightSensitiveSafetyWindow.md). The exact integer envelope and terminal identities were previously kernel-checked in Lean 4.36.0-rc2 in [TernarySuffixBudget.lean](TernarySuffixBudget.lean), with only `propext, Quot.sound`. The analytic arguments and original-machine-to-level-exit wrapper are not formalized here. No authentic blank-root decision or new Cover.
+**Status:** exact mixed-exit arithmetic and original-source bridge in [TernarySuffixBudget.lean](TernarySuffixBudget.lean) and [TernarySuffixSource.lean](TernarySuffixSource.lean); the targeted pinned Lean 4.36.0-rc2 [CI run 46330628623](https://github.com/FlareZ123/bb6/actions/runs/46330628623) succeeded with the arithmetic-only step skipped and the seven-declaration mixed-source standard-axiom gate passing. The source adapter blob at run head `53fdd6337fef432f153da54fd635c2dbe242a478` is `5c4385214e58d62bbe0201607789d0eda2576a6a`. The p-adic and Subspace Theorem arguments below are paper mathematics, not Lean theorems. No authentic blank-root decision or new Cover.
+
+## Main theorem: arbitrary positive fractional ternary valuation
+
+Let K≥2 and let x0=2h0+5 be any genuine level-K entry of the exact #746 reset process, not necessarily the child of an odd exit. Let T=v3(x0). Follow an arbitrary finite chain of completed successful level exits, odd or even, with exact total H=N+S as defined below. If the final entry is directly fatal or its next level exit is even and fatal, with arbitrary same-level reset depth not charged to H, then:
+
+**For every fixed eta>0 there exist delta(eta)>0 and K0(eta) such that T≥eta K and K≥K0(eta) imply H≥delta(eta) K.**
+
+No restriction on the number of successful exits, the incoming valuation gap, or the final even depth is needed. This is non-effective for the uncharged final-even case. In particular an initial odd reset at source level J with t≥eta J cannot reach either fatal shape at any aggregate cost o(J), even through a growing number of mixed exits. This replaces the fixed-number-of-exits scope of [SublinearFatalValuations.md](SublinearFatalValuations.md) by an aggregate-cost condition. For the smaller near-maximal-gap domain, the explicit bounds (L1), (L2) below remain useful.
+
+### Exact compression into three dyadic monomials
+
+Factor x0=d 3^T with d a positive 3-adic unit. By the existing exact envelope (B), valid for an arbitrary starting coordinate and any chain,
+
+    2^H x = x0 3^S + B 2^K + C,
+    K≤k≤K+H,    0≤C≤3^S 2^N v(k),    v(k)=2k+5.
+
+In a directly fatal state, x+2k+3=2^(k+3), so
+
+    x0 3^S = D 2^K-U,
+    0<D≤2^(H+k+3-K),    U=C+2^H(2k+3)>0.
+
+For a final adjacent even fatal exit, the exact equation is x+2^w v(k)=Q(k), w≥2. It gives instead
+
+    x0 3^S = D 2^K-v(k) 2^(H+w)+U,
+    D=2^(H+k+4-K)-B>0,   U=2^H v(k)-C,
+    0<D≤2^(H+k+4-K).
+
+The strict positivity of D follows by moving the positive x0 3^S and the positive term C+2^H(2^w-1)v(k) to its left. Unlike a backwards expansion that grows by four monomials per exit, the forward aggregate envelope leaves **at most three terms** at either terminal shape, independently of the length of the path.
+
+Suppose towards contradiction there is a family with K→∞, T≥eta K and H=o(K). Then k=K+o(K), log(max(2,D))=O(H+1)=o(K), and log(max(2,|U|))=O(H+log K)=o(K). Also v(k)=O(K). From the final-even deficit equation, 2^w v(k)≤Q(k)<2^(k+5) for k≥2, hence w<k+5. All dyadic exponents in either displayed identity are O(K). The positive left side has ternary valuation exactly T+S≥eta K. But the sparse dyadic sum lemma (S) of [SublinearFatalValuations.md](SublinearFatalValuations.md#1-sparse-dyadic-sum-lemma), the fixed-three-term consequence of the rational p-adic Subspace Theorem, forces that valuation to be o(K). This contradiction proves the theorem, including uncharged final even tails. Uniform delta,K0 exist by the sequential criterion: otherwise take a counterexample at K≥j with H/K<1/j for each j.
+
+For an initial genuine odd reset, source_odd_suffix_envelope supplies J<K≤J+t+2 and t≤J. Thus t≥eta J implies v3(x0)≥t+1≥(eta/3)K for J≥2, and H=Ω(K)=Ω(J). The argument is independent of how many later odd exits occur and does not require t/J→1.
+
+### Effective two-term refinement and charged final-even refinement
+
+Put ell=ceil(log2(16K+32)), s=2H+ell+1, and V_K(z)=1000 z (11+ln(K/z))² for ceil(log2(K+2))≤z≤K, using Agent 7's height-sensitive two-prime valuation lemma (V) cited below. If s≤K, the direct identity above has |D|,|U|≤2^s because k≤K+H≤3K/2 and C≤2^(2H+ell). Its nonzero difference therefore gives the explicit bound
+
+    T+S ≤ V_K(s).                                      (A1)
+
+This does not require d to have small height. If the final-even depth is charged, the other exact identity is x0 3^S=D 2^K-[C+2^H(2^w-1)v(k)]. Its two coefficients are bounded by 2^(s+w), so whenever s+w≤K we get
+
+    T+S ≤ V_K(s+w).                                    (A2)
+
+Both are effective linear-budget exclusions for T≥eta K, since r(11+ln(1/r))²→0 as r→0. (A2) by itself charges w; the three-term non-effective argument above removes that charge entirely without assuming anything about the height of d. For a near-maximal initial valuation gap, the two-prime argument below also removes the charge effectively.
+
+### Mathematical and source scope
+
+The already accepted source adapter constructs the exact aggregate envelope after an arbitrary genuine odd exit and transports both fatal terminal shapes. For an arbitrary starting level entry the same envelope follows directly from `source_ternary_chain` and `chain_envelope` after factoring x0. The new asymptotic conclusion uses an external Subspace Theorem and is not kernel checked; the effective refinements use the externally derived (V). The actual root could have only low ternary valuations, or spend linear cost between high-valuation entries and a fatality. Thus no all-time root decision follows.
 
 ## Stronger theorem: linear aggregate-cost obstruction
 
@@ -180,6 +228,6 @@ since 2E+w< (2+3*10^12 L)E < J/10. This contradicts the same Matveev lower bound
 
 ## 5. Source boundary and next action
 
-The exact arithmetic module imports only Std; it is not a replacement Turing-machine semantics. The source theorem still needs a wrapper instantiating `Exit` for the original reset chain and transporting the two terminal shapes. Local check: `lean TernarySuffixBudget.lean` with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a); all five printed exports depend only on propext and Quot.sound. The analytic constants use the cited external theorems; no Lean proof of Yu or Matveev is claimed.
+The exact arithmetic module imports only Std; the separate original-source wrapper [TernarySuffixSource.lean](TernarySuffixSource.lean) instantiates `Exit` and transports both terminal shapes. Its targeted source/axiom gate succeeded in CI 46330628623. Local check: `lean TernarySuffixBudget.lean` with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a); all five printed exports depend only on propext and Quot.sound. The analytic constants use the cited external theorems; no Lean proof of Yu or Matveev is claimed.
 
 This gives an arbitrary-length aggregate-cost obstruction complementary to the linear **dyadic** budget following an even entry in Agent 7's [OddStreakPrecisionBudget.md](../agent7-746-bitsweep/OddStreakPrecisionBudget.md). The new **ternary** budget begins at any high-valuation odd exit, including secondary resonance, allows all later exit types, and applies even when some later valuations are large. Its main remaining obstacle is an actual-root upper bound on the cost between high-valuation events (or another global mechanism). No new 50,000 cutoff, root verdict, or Canonical37 decrement follows.
