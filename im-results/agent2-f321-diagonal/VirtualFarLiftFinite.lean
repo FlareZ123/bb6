@@ -50,9 +50,12 @@ theorem lift_F6_unreachable {k A D t : Nat}
     ¬ CounterReach 1 1 t A D := by
   apply lift_depth_excludes (j:=6) (b:=4096*k+4290) (s0:=0)
     first65536_uniform (by omega) (by omega) _ _ hA hD hlo
-  · rw [show (4:Nat)^6=4096 by decide]
+  · clear hk0 hk1 hA hD hlo
+    rw [show (4:Nat)^6=4096 by decide]
+    simp [Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc]
+  · clear hk0 hk1 hA hD hlo
+    simp only [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_zero, Nat.add_zero]
     omega
-  · omega
 
 #print axioms lift_depth_excludes
 #print axioms first65536_uniform
