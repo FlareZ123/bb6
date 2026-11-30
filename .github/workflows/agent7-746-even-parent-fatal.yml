@@ -78,6 +78,7 @@ jobs:
             build('TernarySuffixSource')
             build('EvenReturnBudget')
             build('LongOddEvenReturn')
+            build('ShortOddEvenReturn')
             path=roots[0]/'TernarySuffixSource.lean'
             audit=subprocess.run(['lean',str(path)],env=env,check=True,text=True,capture_output=True).stdout
             print(audit,flush=True)
@@ -101,6 +102,13 @@ jobs:
               if not m: raise RuntimeError('missing target '+name)
               if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
             print('PASS: 6 exact long odd-even-return budget declarations')
+            audit=subprocess.run(['lean',str(roots[0]/'ShortOddEvenReturn.lean')],env=env,check=True,text=True,capture_output=True).stdout
+            print(audit,flush=True)
+            for name in ['second_odd_resonance_parameters','source_odd_zero_valuation_address','source_second_odd_resonance','source_even_parent_two_odd_resonance']:
+              m=re.search(r"'CascadeFastReturn\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+              if not m: raise RuntimeError('missing target '+name)
+              if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
+            print('PASS: 4 exact short odd-even-return declarations')
           else:
             build('EvenParentFatalSource')
             build('OddStreakSource')

@@ -170,6 +170,94 @@ theorem source_second_odd_resonance
   simp at heq'
   exact ⟨hm,ht',hL,by dsimp [V] at heq'; omega⟩
 
+private theorem val_bound_linear (J s : Nat) (hJ : 32≤J) (hs : 2^s≤J+2) :
+    2*s+8<J := by
+  have hbig (n : Nat) : 2*(n+5)+11≤2^(n+5) := by
+    induction n with
+    | zero => decide
+    | succ n ih =>
+      rw [show n+1+5=n+5+1 by omega,Nat.pow_succ]
+      omega
+  by_cases h : s<5
+  · omega
+  · have hh := hbig (s-5)
+    rw [show s-5+5=s by omega] at hh
+    omega
+
+/-- Full source classification of a cheap gap containing exactly two odd
+level exits: both same-level depths vanish, the second valuation vanishes,
+and the first valuation divides the shifted closing seam. -/
+theorem source_even_parent_two_odd_resonance
+    (j a entry h u m h2 u2 m2 z v r : Nat)
+    (hj : 32≤j+1)
+    (ha : firstFailIndex a=j) (hae : bitOutcome a=some entry)
+    (heven : (a+j)%2=0) (hentry : firstFailIndex entry=j+1)
+    (hpath : SameLevelPath (j+1) entry h m)
+    (ho : bitOutcome h=some u) (hodd : (h+(j+1))%2=1)
+    (hp2 : SameLevelPath (firstFailIndex u) u h2 m2)
+    (ho2 : bitOutcome h2=some u2) (hodd2 : (h2+firstFailIndex h2)%2=1)
+    (htail : SameLevelPath (firstFailIndex u2) u2 z r)
+    (hz : bitOutcome z=some v) (hv : firstFailIndex v=firstFailIndex u2+1)
+    (hlast : (z+firstFailIndex z)%2=0)
+    (hcheap : (j+3)^2*((2^(m2+2)*3^(oddExitValuation h2))*
+      ((max (3*(j+3)^2) (6*(2*firstFailIndex u2+5))+(2*firstFailIndex u2+5))*
+       (2*(2*firstFailIndex u2+5)+1)))<2^(j+1)) :
+    m=0 ∧ m2=0 ∧ oddExitValuation h2=0 ∧
+      firstFailIndex u2=firstFailIndex u+1 ∧
+      3^(oddExitValuation h+2)∣(2*firstFailIndex u2+11) := by
+  obtain ⟨delta,D,P,t,d,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
+    even_parent_odd_source_data j a entry h u m ha hae heven hentry hpath ho hodd
+  obtain ⟨prec,b,C,f,e,hprec,hbp,hb3,hbU,hQ,ht,hQlower,hx',hprecEq,hC,hbEq,hdelta,hc,he,hf⟩ :=
+    even_parent_exact_decomposition_with_budget (j+1) delta m D P t d hj
+      (by omega) hhi hD hDodd hP hfactor
+  let L := firstFailIndex u2
+  let U := max (3*(j+3)^2) (6*(2*L+5))
+  let W := 2^(m2+2)*3^(oddExitValuation h2)
+  let V := 2*L+5
+  have h0 : 2*u+5=2^prec*C+b := hx.trans hx'
+  have hbU' : b≤U := by
+    change b≤max (3*(j+3)^2) (6*(2*L+5))
+    exact Nat.le_trans (by simpa [show j+1+2=j+3 by omega] using hbU)
+      (Nat.le_max_left _ _)
+  have hvU : 6*V≤U := Nat.le_max_right _ _
+  rw [show j+1+2=j+3 by omega] at hQlower
+  have hgap : W*((U+V)*(2*V+1))<2^prec := by
+    change (j+3)^2*(W*((U+V)*(2*V+1)))<2^(j+1) at hcheap
+    by_cases hh : 2^prec≤W*((U+V)*(2*V+1))
+    · have hmul := Nat.mul_le_mul_left ((j+3)^2) hh
+      omega
+    · omega
+  obtain ⟨hm2,ht2,hL,hbval⟩ := source_second_odd_resonance u h2 u2 m2 prec C b U z v r
+    (by omega) (by omega) h0 hbp hb3 hbU' hvU hp2 ho2 hodd2 htail hz hv hlast hgap
+  have hkh := same_level_path_last (j+1) entry h m hpath
+  have hodd' : (h+firstFailIndex h)%2=1 := by simpa only [hkh] using hodd
+  have hcap := source_odd_address_cap h u ho hodd'
+  have htEq : oddExitValuation h=t := by
+    -- The exact source data uses stripTwos of the same P.
+    dsimp [oddExitValuation]
+    rw [hkh]
+    rfl
+  rw [hkh,htEq] at hcap
+  have hJlin := val_bound_linear (j+1) t hj ht
+  have hm : m=0 := by
+    by_cases hm : m=0
+    · exact hm
+    · have hpow : 2≤2^m := (Nat.pow_le_pow_iff_right (by decide : 1<2)).2 (by omega : 1≤m)
+      have hele := Nat.mul_le_mul_right e hpow
+      rw [←hdelta] at hele
+      have hlow : j+4≤2^(t+1)*f := by omega
+      have hpow23 : 2^(t+1)≤3^(t+1) := Nat.pow_le_pow_left (by decide) _
+      have hfLe := Nat.mul_le_mul_right f hpow23
+      rw [←hbEq] at hfLe
+      omega
+  have hdiv : 3^(oddExitValuation h+2)∣(2*firstFailIndex u2+11) := by
+    rw [htEq]
+    refine ⟨f,?_⟩
+    have hmul : 3*b=3^(t+2)*f := by rw [hbEq,Nat.pow_succ]; ac_rfl
+    omega
+  exact ⟨hm,hm2,ht2,hL,hdiv⟩
+
+#print axioms source_even_parent_two_odd_resonance
 #print axioms second_odd_resonance_parameters
 #print axioms source_odd_zero_valuation_address
 #print axioms source_second_odd_resonance
