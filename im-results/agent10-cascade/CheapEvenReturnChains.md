@@ -1,8 +1,10 @@
-# Uniform four-gap bound for cheap even-return chains (#746)
+# Sharp two-gap bound for cheap even-return chains (#746)
 
 **Status:** elementary paper proof, extending [LongOddEvenReturn.md](LongOddEvenReturn.md) and the earlier sharp one-odd [AlternatingEvenReturnRigidity.md](AlternatingEvenReturnRigidity.md). No claim of root nonhalting, a new global Cover, or a longer authentic finite cutoff.
 
-## Theorem
+**Main result:** no three consecutive gaps are cheap, and two consecutive cheap gaps occur in an infinite prepared family (Section 6). Sections 1–5 establish the preliminary four-gap bound and the ingredients for the sharp result. The source long-gap obstruction is kernel-checked, while the complete sharp mixed-chain result is paper-level.
+
+## Theorem (preliminary)
 
 Consider consecutive successful even level exits, beginning with an even entry at level J>=32. Each gap starts with the first subsequent odd exit and ends with the next successful even exit. Call the gap *cheap* when its additional odd-exit weights satisfy the strict inequality
 
