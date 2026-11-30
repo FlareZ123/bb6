@@ -4,7 +4,7 @@ Parent [7,24,11,24,14,24,24,16,24,7,24,24], seven holes. The C1 query is at prim
 
 ## Remaining hard leaf: code 22
 
-The exact E-boundary return grammar reduces the sole unresolved hard leaf to avoidance of two parity-dependent regular cylinders. [C1Code22Boundary.md](C1Code22Boundary.md) gives the nine-case macro, invariant and evidence boundary; [C1Code22Boundary.lean](C1Code22Boundary.lean) is locally checked against copied original zipper definitions, with original-source acceptance and all-time avoidance still open. No new Cover is asserted.
+The exact E-boundary return grammar reduces the sole unresolved hard leaf to avoidance of two parity-dependent regular cylinders. [C1Code22Boundary.md](C1Code22Boundary.md) gives the nine-case macro, invariant and evidence boundary; [C1Code22Boundary.lean](C1Code22Boundary.lean) was source accepted in run 46366343661; [C1Code22Physical.lean](C1Code22Physical.lean) supplies the proposed exact physical Cover equivalence (source audit pending). All-time avoidance remains open. No new Cover is asserted.
 
 ## Candidate banks
 

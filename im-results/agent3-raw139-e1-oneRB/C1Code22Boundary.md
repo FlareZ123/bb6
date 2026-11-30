@@ -47,11 +47,9 @@ It does not by itself prove that orbit avoids them.
 [C1Code22Boundary.lean](C1Code22Boundary.lean) proves the exact
 zipper traces by induction on L, the Good invariant, parity criterion,
 cost bound, exhaustive four-bit-padded classifier, and root entry.
-Local Lean 4.36.0-rc2 accepted the file using a minimal shim with
-the verbatim repository definitions of fromCodes, ZConfig, zstep and
-zrun. This checkpoint imports the original ExcursionCounterSource;
-original dependency closure/physical-tape padding bridge still require
-checking. No Cover is asserted.
+The original dependency closure was accepted by [run 46366343661](https://github.com/FlareZ123/bb6/actions/runs/46366343661), pinned commit `bdcf3952c1345fbb2acc76dcfb95aa1e0f29c97a`. Compiled closure artifact 15352842730 (SHA256 170fe8de28113ccc2ba46928c217661716d75a86bbf8caaca8fe90e0c993cfe4); the selected macro_sound theorem passed the standard-axiom audit.
+
+[C1Code22Physical.lean](C1Code22Physical.lean) adds the right-zero padding lemma and total trace iteration. Its proposed `cover_iff_safe` theorem is an exact equivalence between the original physical-tape `Cover NeverHalts machine` and avoidance of D0 at every macro index. A hole yields an exact halting witness for the completion setting D0 to halt, with score trace.steps+1. The proof elaborated locally against an interface shim; original-source CI is required before acceptance. No unconditional Cover is asserted.
 
 ## Productive next step
 
@@ -64,5 +62,4 @@ all 25 completions. Initial experiments reach over 5,000 minimized
 DFA states at depth 30 without hitting the authentic root; the
 languages have not stabilized. Unrestricted prepared right suffixes
 can actually reach D0, so treating a fixed observed renewal prefix
-as universally safe is invalid. The next work is the full physical
-source bridge and stronger closure, not more primitive traces.
+as universally safe is invalid. The next work is stronger closure, not more primitive traces. The physical source bridge is written and awaits source acceptance.
