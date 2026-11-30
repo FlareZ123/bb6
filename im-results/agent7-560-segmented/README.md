@@ -104,3 +104,25 @@ configurations, not a splice of incompatible examples. It disproves
 nonhalting for all large odd leading counters even with *empty* tail.
 It does not imply that the single authentic root E(5,[]) halts, or
 supply a bound on its eventual running time. No blank-root claim.
+
+The 42-era depth is also **optimal among all prepared odd n>=65 with
+empty tail**. The minimumDepth() checker exhausts all 32 odd residue
+classes modulo 64 for each breadth-first tail state. It accepts only
+uniform affine rules, and checks that returned counters are at least
+their input throughout each ray. Thus no actual n>=65 can leave the
+analyzed domain. No halting class occurs at depths 0 through 40; the
+first occurs at depth 41 (42nd era), with the same tail as above.
+The search examines 2,818 uniform classes across 93 discovered tails.
+The explicit arithmetic progression attains this lower bound; the BFS
+alone would be only an overapproximation. This is a finite exhaustive
+arithmetic theorem, still not a blank-root verdict.
+
+A faster exact search is in `chunk-search.js`: compose the affine
+numerator/denominator maps within a block, consuming only the known low
+bits of the full leading integer for branch choices. At the end of a
+block reconstruct the full integer exactly. Monotonicity checks keep
+n>=65. A deadline-limited local run completed 6,307,346 odd eras in
+18 seconds, with 938 uniform ray classes, maximum tail length 5,
+3,743,014-bit leading counter, tail [0], and leading residue 49 mod 64.
+These are finite-prefix results; the exact number of eras is reproducible
+by setting the CLI argument to 6307346 (without a deadline).
