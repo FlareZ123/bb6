@@ -116,7 +116,8 @@ theorem carry (s : Code) (L R : List Bool) :
   | b7 => rfl
   | b8 => rfl
   | b9 => rfl
-  | z s => exact carry0 L (word s++R)
+  | z s =>
+    simpa only [word,inc,cost,pad,List.replicate_zero,List.nil_append,List.append_assoc] using carry0 L (word s++R)
   | o s ih =>
     have a := scan3 (Zb++L) (word s++zeros (pad s)++R)
     have b := ih (Q++L) R
@@ -133,15 +134,18 @@ theorem pops (n : Nat) (L R : List Bool) :
     run0 p (22*n) (A0 (I++rep Q n++L) (I++R)) = some (A0 (I++L) (I++rep U n++R)) := by
   exact sweepL p 0 (false::I) I Q U 22 pop3 n L R
 
-theorem rotateV (n : Nat) (L : List Bool) : rep V n++Zb++L = Zb++rep Q n++L := by
-  rw [← List.append_assoc]
+theorem rotateV (n : Nat) (L : List Bool) : rep V n++(Zb++L) = Zb++(rep Q n++L) := by
   have e : rep V n++Zb = Zb++rep Q n := (rotate false (bits "111") n).symm
-  rw [e,List.append_assoc]
+  rw [← List.append_assoc,e,List.append_assoc]
 
 theorem zeros_add (a b : Nat) : zeros (a+b) = zeros a++zeros b := by
-  simp [List.replicate_add]
+  induction a with
+  | zero => simp
+  | succ a ih =>
+    rw [show a+1+b=a+b+1 by omega]
+    simp only [List.replicate_succ,List.cons_append,ih]
 
-theorem zeros_join (a b : Nat) (R : List Bool) : zeros a++zeros b++R = zeros (a+b)++R := by
+theorem zeros_join (a b : Nat) (R : List Bool) : zeros a++(zeros b++R) = zeros (a+b)++R := by
   rw [zeros_add,List.append_assoc]
 
 abbrev sect (n : Nat) (L R : List Bool) : Z0 := A0 (I++L) (I++rep U n++R)
@@ -211,9 +215,7 @@ theorem epoch (n : Nat) (s : Code) (L R : List Bool) :
   have d := phase4 (n+2) s L R
   have h := join0 abc (by exact d)
   rw [show 323+104*n+cost s=(48+26*n)+(68+26*(n+1))+(48+26*(n+1))+(55+26*(n+2)+cost s) by omega]
-  exact h
-
-theorem seed_0 (L R : List Bool) : run0 p 100 ⟨0,bits "0000000000000000"++L,bits "000000000000000"++R⟩ = some ⟨0,bits "10100000000000"++L,bits "00100110000000000"++R⟩ := by rfl
+  simpa only [frontier,zeros_join,List.append_assoc] using h (L R : List Bool) : run0 p 100 ⟨0,bits "0000000000000000"++L,bits "000000000000000"++R⟩ = some ⟨0,bits "10100000000000"++L,bits "00100110000000000"++R⟩ := by rfl
 theorem seed_1 (L R : List Bool) : run0 p 100 ⟨0,bits "10100000000000"++L,bits "00100110000000000"++R⟩ = some ⟨5,bits "011000000000"++L,bits "1010000001010100000"++R⟩ := by rfl
 theorem seed_2 (L R : List Bool) : run0 p 100 ⟨5,bits "011000000000"++L,bits "1010000001010100000"++R⟩ = some ⟨4,bits "001110111011100000"++L,bits "0101010100000"++R⟩ := by rfl
 theorem seed_3 (L R : List Bool) : run0 p 100 ⟨4,bits "001110111011100000"++L,bits "0101010100000"++R⟩ = some ⟨4,bits "10111011100000"++L,bits "01000000000001001"++R⟩ := by rfl
