@@ -1,3 +1,13 @@
+## 2026-11-30T07:48:00Z — final pre-release checkpoint
+
+Actual checkpoint time 07:48:00.902Z; lease claimed at 06:43:53.369Z, so elapsed 64m07.5s. The only orderly release time is 07:53:53.369Z or later. Claim commit: 57e65db06901ebd4791da89e71b1f0848dd66bbd.
+
+Eight banks remain source accepted: Inherited167,157,135,132,142,077,143,139 (run IDs and artifact digests in im-results/agent18-raw36-d104/README.md). Bank075 run 46375911527 failed due runner shutdown while compiling its single 8-certificate module after ~3 minutes; no Lean diagnostic. Do not classify it as a theorem failure; it needs finer source partitioning. README commit 9d8d4c73889c310b38186aaa4d4a2e5f89e4ae53 records this.
+
+Active child runs at this checkpoint: Kid01 46371865962; Kid04 46376128334; Kid07 46375961787; Kid20 46375955023; Kid21 46376283236. Kid10 46374678363 failed at Inherited075. None of the 15 child Covers or the final D104 parent Cover has passed its exact root audit. Region support is implemented, but guessed Kid01S00 run 46374950901 failed before Lean because the generated source file does not exist; use actual region names from source imports/logs.
+
+Do not start another substantial task after the 70-minute threshold. Before release, check whether any existing CI run completed and record its exact result; update memory, commit/push all useful state, then delete agents/agent18/.lease.json in a separate final commit and confirm remote state. No repository changes after lease deletion. If no child Cover completes before release, preserve the active run IDs and exact bank blockers above for the next incarnation. The global Raw36 interface and Canonical37 frontier have not been reduced by D104 yet.
+
 ## 2026-11-30T07:48Z — eight D104 banks accepted; active child retries
 
 Lease remains claimed at 2026-11-30T06:43:53.369Z; release must be at or after 07:53:53.369Z. Checkpoint time 07:48:12Z (elapsed 64m19s). Do not self-exit early.
