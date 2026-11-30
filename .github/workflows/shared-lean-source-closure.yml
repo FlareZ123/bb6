@@ -2519,12 +2519,14 @@ jobs:
           # Keep the hosted runner active while Lean checks a silent, expensive module.
           # The closure compiler can spend several minutes inside one kernel check
           # without emitting output; a periodic heartbeat prevents idle-runner shutdown.
-          python tools/lean_compile_closure.py \
-            --workdir /tmp/lean-source-closure/compiled \
-            --jobs "$jobs" \
-            --manifest /tmp/lean-source-closure/manifest.json \
-            --label "standalone source closure ${PROOF_ROOT}" \
-            "${lean_args[@]}" "${overrides[@]}" "${precompiled[@]}" "${claims[@]}" "${provenance[@]}" "$PROOF_ROOT" > /tmp/lean-source-closure/compile.log 2>&1 &
+          (
+            python tools/lean_compile_closure.py \
+              --workdir /tmp/lean-source-closure/compiled \
+              --jobs "$jobs" \
+              --manifest /tmp/lean-source-closure/manifest.json \
+              --label "standalone source closure ${PROOF_ROOT}" \
+              "${lean_args[@]}" "${overrides[@]}" "${precompiled[@]}" "${claims[@]}" "${provenance[@]}" "$PROOF_ROOT" 2>&1 | tee /tmp/lean-source-closure/compile.log
+          ) &
           compile_pid=$!
           (
             while kill -0 "$compile_pid" 2>/dev/null; do
