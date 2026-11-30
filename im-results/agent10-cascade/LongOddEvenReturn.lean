@@ -64,7 +64,9 @@ theorem odd_numerator_seam_growth (v u t m A B : Nat)
       have h3Q : 3*Q=3*B+3*(A*(2*M-1)*v) := by dsimp [Q]; rw [Nat.mul_add]
       omega
     have hpos : 0<S*v := Nat.mul_pos hS (by omega)
-    have hstrict : 4*T*u<5*S*v := by omega
+    have hr' : 8*(T*u)≤9*(S*v) := by simpa only [Nat.mul_assoc] using hratio
+    have hs' : 4*(T*u)<5*(S*v) := by omega
+    have hstrict : 4*T*u<5*S*v := by simpa only [Nat.mul_assoc] using hs'
     have hproduct := Nat.mul_lt_mul_of_pos_left hstrict (Nat.mul_pos hA (by omega : 0<M))
     have hbound := Nat.mul_le_mul_left S hmul
     change A*2^(m+t+2)*u < 3^(t+1)*(B+A*(2^(m+1)-1)*v)
@@ -109,7 +111,7 @@ theorem excess_numerator_no_even (a H k x C B q n : Nat)
     · omega
   have hsize' : (b+(2*k+5))*(2*(2*k+5)+1)<2^(a-H) := by
     have hs : 2^H*((b+(2*k+5))*(2*(2*k+5)+1))<2^H*2^(a-H) := by
-      rw [←hpow,←Nat.mul_assoc,Nat.mul_add,←hb']
+      rw [←hpow,←Nat.mul_assoc,Nat.mul_add (2^H) b (2*k+5),←hb']
       exact hsize
     by_cases ht : 2^(a-H)≤(b+(2*k+5))*(2*(2*k+5)+1)
     · have hle := Nat.mul_le_mul_left (2^H) ht
@@ -272,7 +274,7 @@ theorem source_two_more_odd_even_budget
       simpa only [Nat.mul_one] using h
     have hH : H2≤a := (Nat.pow_le_pow_iff_right (by decide : 1<2)).1 (by omega)
     have hsum : B2+2^H2*V≤W2*(U+V) := by
-      rw [Nat.mul_add]
+      rw [Nat.mul_add W2 U V]
       exact Nat.add_le_add hB2 (Nat.mul_le_mul_right V hW2)
     have hsize : (B2+2^H2*V)*(2*V+1)<2^a := by
       have h := Nat.mul_le_mul_right (2*V+1) hsum
@@ -287,6 +289,47 @@ theorem source_two_more_odd_even_budget
       hH (by omega) hhigh' hBlt hsize hd2 hqlo hqhi heq)
   · omega
 
+/-- Actual even-parent entrance: three or more successful odd exits force
+the full preceding mixed-cost budget before the next successful even exit. -/
+theorem source_even_parent_long_odd_return_budget
+    (j a entry h u m p h1 u1 m1 h2 u2 m2 H W z v r : Nat)
+    (hj : 32≤j+1)
+    (ha : firstFailIndex a=j) (hae : bitOutcome a=some entry)
+    (heven : (a+j)%2=0) (hentry : firstFailIndex entry=j+1)
+    (hpath : SameLevelPath (j+1) entry h m)
+    (ho : bitOutcome h=some u) (hodd : (h+(j+1))%2=1)
+    (hs : SourceOddStreak u p H W)
+    (hp1 : SameLevelPath (firstFailIndex p) p h1 m1)
+    (ho1 : bitOutcome h1=some u1) (hodd1 : (h1+firstFailIndex h1)%2=1)
+    (hp2 : SameLevelPath (firstFailIndex u1) u1 h2 m2)
+    (ho2 : bitOutcome h2=some u2) (hodd2 : (h2+firstFailIndex h2)%2=1)
+    (htail : SameLevelPath (firstFailIndex u2) u2 z r)
+    (hz : bitOutcome z=some v) (hv : firstFailIndex v=firstFailIndex u2+1)
+    (hlast : (z+firstFailIndex z)%2=0) :
+    let W1 := W*(2^(m1+2)*3^(oddExitValuation h1))
+    let W2 := W1*(2^(m2+2)*3^(oddExitValuation h2))
+    let L := firstFailIndex u2
+    let U := max (3*(j+3)^2) (6*(2*L+5))
+    2^(j+1)≤(j+3)^2*(W2*((U+(2*L+5))*(2*(2*L+5)+1))) := by
+  obtain ⟨delta,D,P,t,d,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
+    even_parent_odd_source_data j a entry h u m ha hae heven hentry hpath ho hodd
+  obtain ⟨prec,b,C,hprec,hbp,hb3,hbU,hQ,ht,hQlower,hx'⟩ :=
+    even_parent_decomposition_with_budget (j+1) delta m D P t d hj
+      (by omega) hhi hD hDodd hP hfactor
+  let L := firstFailIndex u2
+  let U := max (3*(j+3)^2) (6*(2*L+5))
+  have h0 : 2*u+5=2^prec*C+b := hx.trans hx'
+  have hbU' : b≤U := by
+    change b≤max (3*(j+3)^2) (6*(2*L+5))
+    exact Nat.le_trans (by simpa [show j+1+2=j+3 by omega] using hbU)
+      (Nat.le_max_left _ _)
+  have hvU : 6*(2*L+5)≤U := Nat.le_max_right _ _
+  have hbound := source_two_more_odd_even_budget u p h1 u1 m1 h2 u2 m2 H W prec C b U z v r
+    (by omega) (by omega) h0 hbp hb3 hbU' hvU hs hp1 ho1 hodd1 hp2 ho2 hodd2 htail hz hv hlast
+  rw [show j+1+2=j+3 by omega] at hQlower
+  exact Nat.le_trans hQlower (Nat.mul_le_mul_left ((j+3)^2) hbound)
+
+#print axioms source_even_parent_long_odd_return_budget
 #print axioms odd_numerator_step
 #print axioms source_two_more_odd_even_budget
 #print axioms odd_numerator_seam_growth
