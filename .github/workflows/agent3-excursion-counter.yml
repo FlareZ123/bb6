@@ -16,6 +16,7 @@ on:
           - quotient
           - moving-crossing
           - moving-root
+          - moving-checker
 permissions:
   contents: read
 jobs:
@@ -142,3 +143,25 @@ jobs:
         with:
           name: moving-root-proof
           path: /tmp/moving-root.log
+
+  moving-checker:
+    if: ${{ inputs.mode == 'moving-checker' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python tools/lean_compile_closure.py --workdir /tmp/moving-checker --jobs 4 --theorem BB6.Agent3C1Code22MovingRoot.Path.sound im-results/agent3-raw139-e1-oneRB/C1Code22MovingChecker.lean | tee /tmp/moving-checker.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/moving-checker.log BB6.Agent3C1Code22MovingRoot.Path.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moving-checker-proof
+          path: /tmp/moving-checker.log
