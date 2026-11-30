@@ -105,3 +105,88 @@ If there were five consecutive cheap gaps, their indices would be 0,1,2,3,4. App
 ## Consequence for the original research program
 
 The high-level reset language admits no infinite trajectory of cheap even gaps, even if one allows arbitrarily many odd exits per gap a priori. If infinitely many even exits occur, every block of five gaps contains at least one expensive odd segment. The earlier sharp no-three-consecutive-one-odd result is recovered in spirit but does not alone imply this mixed-gap conclusion. The new bound is not claimed sharp. It still leaves the possibilities of an eventual all-odd trajectory or an infinite sequence of expensive gaps, so cannot by itself decide #746.
+
+
+## 6. Sharpening: the optimal bound is TWO, not four
+
+The preliminary four-gap bound above is not sharp. The remaining short-valuation cases and a mixed binary/ternary divisibility argument exclude every chain of three cheap gaps. This sharpens the earlier purely one-odd result to the full mixed language.
+
+### 6.1 No low-valuation two-odd successor to the exceptional first gap
+
+The only exception left by section 3 was a two-odd gap of s=0 or1 immediately following gap 0 of type one-odd m=1,s=0. In that exceptional first gap D_0=11 (AlternatingEvenReturnRigidity.md), and v_1=v_0+6, w_1=v_0+12. Equation (C) for the proposed next gap becomes
+
+    s=0:  7 v_0 = 99*2^e_0+15,
+    s=1: 23 v_0 = 297*2^e_0+21.
+
+The first requires 2^e_0=-1 mod7, impossible because 2 has odd order 3 mod7. The second requires 2^e_0=-1 mod23, impossible because 2^11=1 mod23 and 11 is odd. Thus (E) strengthens to s_i>=2 for **every i>=1**.
+
+As a result, section 5 applies to any triple of successive cheap gaps, including the first three: its second shifted-seam transition must be zero. Consequently the middle gap is two-odd, with valuation s>=2, and the last gap is one-odd with d=3. We now exclude this last possibility.
+
+### 6.2 Exact parameters of the remaining mixed triple
+
+Write v_0,v_1,v_2 for the three seams, and d=v_1-v_0 divided by 2. The middle two-odd gap has m=0, first coefficient C=3^(s+2) and first exponent a=J+1-s. Its first level increment Delta is determined exactly by the high coefficient:
+
+    Delta = floor(log_2 C)-s-2.
+
+Indeed x=2^a C+b, with b+v<2^a by the cheap-prefix bound. The lower and upper seams are 8*2^k-(2k+3) and 16*2^k-(2k+5), respectively. Since C is odd and the scaled seam coefficients are even powers of two, the additive residue cannot move this high term across either seam. The same formula applies to a one-odd gap with m=0.
+
+Here d=Delta+2 is a positive multiple of 3. For s=2,3,4 the values of Delta are 2,2,3, respectively, so d is 4,4,5 and impossible. Hence s>=5. The final one-odd gap has d_last=3, i.e. first level increment 2. Its valuation t is therefore 2 or3: the formula gives Delta=2 precisely at t=2,3, while for t>=4 the dominant ratio 3^(t+2)/2^(t-1) is already larger than 64 and is strictly increasing. The zero shifted-seam transition is
+
+    w=v_1+6=v_2.
+
+Put M=2^g, g=Delta+s+3<=2s+5. The middle odd deficit core is D_1=5M-3C; the strict first-child upper band gives M>C, so D_1>2*3^(s+2).
+
+The first shifted-seam transition into the middle two-odd gap is necessarily nonzero, because a zero transition can only *enter* a one-odd gap. From (F),
+
+    3^T_0 <= s+7,  D_0<=10(s+7).
+
+As s>=5, D_1>4D_0 and D_1>4d. By (A) for the middle gap, v_1>=2^e_1 D_1>=D_1>4d, so v_0=v_1-2d>v_1/2. Applying (A) also to the first gap,
+
+    2^e_0 D_0 > v_0/2 > v_1/4 >= 2^e_1 D_1/4 > 2^e_1 D_0.
+
+Thus e_0>e_1. This comparison uses actual narrow-band deficits, not a statistical estimate of their depths.
+
+### 6.3 The middle valuation is bounded by a two-power elimination
+
+Let A=3^(s+2), B=2^(s+1), R=3^(t+1), S=2^(t+1). The two exact binary relations (C) now read
+
+    A*2^e_0 D_0 = (A-B)w-A(2d+5),
+    R*2^e_1 D_1 = (R-S)w-5R.
+
+Eliminate w to get
+
+    (R-S)A*2^e_0 D_0 - R(A-B)*2^e_1 D_1
+       = 5R(A-B)-(R-S)A(2d+5) = Z.                 (G)
+
+Since t=2 or3 and d>=6, Z<0: (R-S)(2d+5)>5R in both cases. Also
+
+    0<|Z|< 3^(s+6)(2s+13)<2^(4s+25).
+
+Because e_0>e_1, (G) gives 2^e_1 | Z, so e_1<4s+25.
+
+On the other hand, w is divisible by A. The second binary relation and D_1=5*2^g-3^(s+3) give
+
+    2^(e_1+g) = -1 mod 3^(s+1-t).
+
+Indeed R divides w and w/R is divisible by 3^(s+1-t); the 3^(s+3) term in D_1 vanishes modulo this power and 5 is invertible. The elementary order of 2 modulo 3^h is 2*3^(h-1), so the exponent e_1+g is an odd multiple of 3^(s-t). (The order formula follows from v3(2^(2n)-1)=1+v3(n), or directly from binomial induction.) Consequently
+
+    e_1 >= 3^(s-t)-g >= 3^(s-3)-2s-5.
+
+For every s>=7 this exceeds 4s+25: at s=7, 3^(s-3)=81>6s+30=72, and the strict inequality is preserved by increasing s. This contradicts (G). Hence s=5 or6.
+
+### 6.4 The final two valuations contradict one binary congruence
+
+For s=5 or6, Delta=4, d=6, and g=s+7=12 or13. The exact congruence on e_1+g above gives the following minimum nonnegative e_1:
+
+| s | t | e_1+g is odd multiple of | minimum e_1 |
+|---|---|---|---|
+| 5 | 2 | 27 | 15 |
+| 5 | 3 | 9 | 15 (9 is below g, next is 27) |
+| 6 | 2 | 81 | 68 |
+| 6 | 3 | 27 | 14 |
+
+In each case e_0>e_1>=14, and the powers 2^(s+1),2^(t+1) are divisible by 8. Both binary relations therefore force v_0+1 and v_1+1 divisible by 8, while their difference v_1-v_0=2d=12 is not divisible by 8. Contradiction.
+
+**Theorem (sharp): No THREE consecutive high even-return gaps can all be cheap.** The two-gap prepared one-odd family at J=64024 and its infinite extensions in AlternatingEvenReturnRigidity.md satisfies the strict cheapness inequalities for all sufficiently large family parameters, so two consecutive cheap gaps really occur. In particular every three consecutive high even-return gaps contains one whose odd-prefix weight violates the precision budget, even when no bound is imposed on its final even-reset block.
+
+This closes the mixed short-gap combinatorial question at the level of paper mathematics. It does not close the original blank orbit: both indefinitely expensive odd segments and a permanently all-odd trajectory remain open possibilities.
