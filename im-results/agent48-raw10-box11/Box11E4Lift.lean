@@ -1,6 +1,7 @@
 import LiftE4
 import Box11E4Cut
 import E4B13Cover
+import E4B14Cover
 import E4B15Cover
 import E4B16Cover
 import E4B17Cover
@@ -28,6 +29,7 @@ def e4BranchCheck (p : PartialMachine) : Bool :=
     p (4,false) = some (decode 4) ∧
     (p (1,true) = some (decode 0) ∨
      p (1,true) = some (decode 13) ∨
+     p (1,true) = some (decode 14) ∨
      p (1,true) = some (decode 15) ∨
      p (1,true) = some (decode 16) ∨
      p (1,true) = some (decode 17)) ∧
@@ -115,7 +117,7 @@ theorem externalCheckE4_sound (p : PartialMachine)
       have hdecode : decode 8 = (some ⟨true,true,(1 : Fin 6)⟩ : Transition) := by
         decide +kernel
       exact h.trans hdecode
-    rcases hbP with h0 | h13 | h15 | h16 | h17
+    rcases hbP with h0 | h13 | h14 | h15 | h16 | h17
     · have hq : m (1,true) = decode 0 := hpm (1,true) (decode 0) h0
       have hw : WeightedBound 4261 m := by
         intro k d hk hd
@@ -126,6 +128,12 @@ theorem externalCheckE4_sound (p : PartialMachine)
       have hw : WeightedBound 4261 m := by
         intro k d hk hd
         have h := BB6.Agent48E4B13.source_weighted m hmRaw he hq k d hk hd
+        omega
+      exact weighted_to_decided 4261 m hfirst hw
+    · have hq : m (1,true) = decode 14 := hpm (1,true) (decode 14) h14
+      have hw : WeightedBound 4261 m := by
+        intro k d hk hd
+        have h := BB6.Agent48E4B14.source_weighted m hm he hq k d hk hd
         omega
       exact weighted_to_decided 4261 m hfirst hw
     · have hq : m (1,true) = decode 15 := hpm (1,true) (decode 15) h15

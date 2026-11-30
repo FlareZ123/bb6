@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Join the four source-accepted E0=4 branch Covers through the exact Box11 cut.
+# Join the five source-accepted E0=4 branch Covers through the exact Box11 cut.
 set -euo pipefail
 : "${GH_TOKEN:?GitHub Actions token}"
 ROOT="$(pwd)"
@@ -36,6 +36,13 @@ fetch_branch 13 15308933516 5ad0cf257f5487d13bdd1c6828f0b1f568a15d46bdd9c5c5f7cb
 fetch_branch 15 15309467689 157d7914092dabcbb16eae4145c75386578bc3613abde7a3f173af6b0f435d9a
 fetch_branch 16 15308433411 fbb452e3bfa553f82f7e3e64555467484f6ffc57f00f1015be4b655ad48cd717
 
+# B14 contains arbitrary-tail sweep proofs and their extra source dependencies.
+B14_RUN=46322383929
+gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B14_RUN" > "$Z/b14-run.json"
+jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "f2b52967a7748bfab29bece4442da1173341f762"' "$Z/b14-run.json" >/dev/null
+fetch_branch 14 15335525774 c1ee58239a062ed9f8945c4d9f73543b2132cf5345da90c850dbcaa41d26430e
+unzip -p "$Z/E4B14.zip" E4B14-sweep-deps.tar.gz | tar xz -C "$WORK/hosted/B14"
+
 # B17 is pinned to the exact dispatched source run and accepted artifact identity.
 B17_RUN=46270606631
 gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B17_RUN" > "$Z/b17-run.json"
@@ -50,7 +57,7 @@ grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.so
 
 cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$D/Box11E4Lift.lean" \
   "$D/TreeLift.lean" "$D/Box11Lift.lean" "$D/ExportE4Summary.lean" "$D/lift-box12.py" "$WORK/"
-export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
+export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
 cd "$WORK"
 lean --version
 lean -j1 -o Box11E4Cut.olean Box11E4Cut.lean | tee Box11E4Cut.log
@@ -58,7 +65,7 @@ grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E
 lean -j1 -o Box11E4HostedCut.olean Box11E4HostedCut.lean | tee Box11E4HostedCut.log
 grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4HostedCut.log
 
-# Rebuild the Box12 residual tree and inject the four E4 branch proofs as a
+# Rebuild the Box12 residual tree and inject the five E4 branch proofs as a
 # source-sound external check. This gives an exact post-E4 residual census.
 lean -j1 -o TreeLift.olean TreeLift.lean | tee TreeLift.log
 lean -j1 -o Box11Lift.olean Box11Lift.lean | tee Box11Lift.log
@@ -77,5 +84,6 @@ tar czf /tmp/box11-e4-output/Box11E4HostedCut.tar.gz \
   tree/Box12E4.{lean,olean} Box12E4.log \
   LiftE4.{lean,olean,log} Box11E4Lift.{lean,olean,log} ExportE4Summary.{lean,log} e4-residual-summary.csv
 cp Box11E4HostedCut.log LiftE4.log Box11E4Lift.log ExportE4Summary.log e4-residual-summary.csv /tmp/box11-e4-output/
-printf 'Accepted E4 branch artifacts: B13, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
+printf 'Accepted E4 branch artifacts: B13, B14, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
 printf 'B17 run=%s artifact=%s digest=%s\n' "$B17_RUN" "$B17_ID" "$B17_DIGEST" >> /tmp/box11-e4-output/README.txt
+printf 'B14 run=%s artifact=15335525774 digest=sha256:c1ee58239a062ed9f8945c4d9f73543b2132cf5345da90c850dbcaa41d26430e\n' "$B14_RUN" >> /tmp/box11-e4-output/README.txt

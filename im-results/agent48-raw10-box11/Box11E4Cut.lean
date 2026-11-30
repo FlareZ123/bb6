@@ -7,7 +7,7 @@ open BB6.Agent49Box (Fits)
 open BB6.Agent49Box6 (code decode code_ok fromCodes)
 open BB6.Agent48Box11Branch (entry source_compatible)
 
-def remainingB1 : List Nat := [1,2,3,4,8,10,12,14,18,19,20,21,22,23,24]
+def remainingB1 : List Nat := [1,2,3,4,8,10,12,18,19,20,21,22,23,24]
 
 theorem source_b1halt (m : Machine) (hm : Fits raw10Remainder[11]! m)
     (he : m (4,false) = decode 4) (hq : m (1,true) = decode 0) :
@@ -16,11 +16,11 @@ theorem source_b1halt (m : Machine) (hm : Fits raw10Remainder[11]! m)
   exact ordinary_weighted 13 8 (by decide) m
     (haltCheck_sound 8 (fromCodes (entry 0 4)) 7 (by decide +kernel) m hi)
 
--- Candidate branch premises are intentionally explicit; no source-acceptance
--- claim is made for the four executable E4 inventories.
+-- Each complete B1 branch is supplied by its source-bound proof.
 theorem cut (m : Machine) (hm : Fits raw10Remainder[11]! m)
     (he : m (4,false) = decode 4)
     (h13 : m (1,true) = decode 13 → WeightedBound 407 m)
+    (h14 : m (1,true) = decode 14 → WeightedBound 883 m)
     (h15 : m (1,true) = decode 15 → WeightedBound 591 m)
     (h16 : m (1,true) = decode 16 → WeightedBound 4261 m)
     (h17 : m (1,true) = decode 17 → WeightedBound 710 m)
@@ -30,15 +30,18 @@ theorem cut (m : Machine) (hm : Fits raw10Remainder[11]! m)
   have hr : m (1,true) ∈ BB6.Agent48Box11.b1Codes.map decode := by
     simpa [BB6.Agent48Box11.baseBox, BB6.Agent48Box11.initial, BB6.Agent49Box6.index, BB6.Agent49Box6.fromCodes] using hb (1,true)
   obtain ⟨b, hb, hq⟩ := List.mem_map.mp hr
-  have hc : b = 0 ∨ b = 13 ∨ b = 15 ∨ b = 16 ∨ b = 17 ∨ b ∈ remainingB1 := by
+  have hc : b = 0 ∨ b = 13 ∨ b = 14 ∨ b = 15 ∨ b = 16 ∨ b = 17 ∨ b ∈ remainingB1 := by
     simp only [BB6.Agent48Box11.b1Codes, remainingB1, List.mem_cons, List.mem_nil_iff, or_false] at hb ⊢
     omega
-  rcases hc with rfl | rfl | rfl | rfl | rfl | hr
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | hr
   · intro k d hk hd
     have h := source_b1halt m hm he hq.symm k d hk hd
     omega
   · intro k d hk hd
     have h := h13 hq.symm k d hk hd
+    omega
+  · intro k d hk hd
+    have h := h14 hq.symm k d hk hd
     omega
   · intro k d hk hd
     have h := h15 hq.symm k d hk hd
