@@ -4,7 +4,7 @@
 
 Use the source-accepted normalized grammar and polynomial dynamics in [F368GrammarTotal.lean](../agent45-raw0-far/F368GrammarTotal.lean), [F368PolyDynamics.lean](../agent45-raw0-far/F368PolyDynamics.lean) and [F368PhaseCylinder.lean](../agent45-raw0-far/F368PhaseCylinder.lean). For each fixed normalized suffix s, a monic code P in F2[z] determines a prepared return configuration. By the [weighted reset](../agent45-raw0-far/F368-weighted-reset.md) and the source-accepted [328-phase fatal cylinder](../agent45-raw0-far/F368-short-hazard.md), **every residue class modulo (1+z)^a contains a whole fatal subcylinder**. More explicitly, preserve the first a phase decisions, reset the resulting suffix with clean decisions (or halt earlier), and append the fatal AA word. The [mixed-modulus theorem](MixedModulusBarrier.md) is a stronger version of this fact. A language of prepared codes all of whose returns succeed can therefore contain no full (1+z)-adic cylinder.
 
-Here we prove an effective necessary condition on an *arbitrary* finite-state automaton language of such safe codes. The result is not restricted to automata testing fixed windows or polynomial residues.
+Here we prove an effective necessary condition on an *arbitrary* finite-state automaton language of such safe codes, and a stronger temporal-limit condition for a regular inductive invariant. The finite tests below exclude 31-state safe languages at one genuine AA word and 64-state all-time invariants. The result is not restricted to automata testing fixed windows or polynomial residues.
 
 ## 1. Productive SCC loop rank
 
@@ -101,13 +101,169 @@ The necessary length bound is 48,143, strictly smaller than 63,159. Consequently
 
 The calculation was executed using exact JavaScript BigInt arithmetic in the connector runtime; no shell, local Lean, or CI gate was available for this new theorem. The simulator was used to recover a coefficient word for a *new* linear-algebra certificate, not to extend the already much longer safe finite prefix.
 
-## 5. Unbounded root-specific consequence
+## 5. Homogeneous Cartier dependence of any regular all-time invariant
 
-Suppose a safe regular invariant for the capped orbit exists, so only finitely many suffix languages are needed. By the [reciprocal address theorem](../agent45-raw0-far/F368-reciprocal-address.md), an infinite successful orbit has a formal address W(t) such that R_n=[(1+t)^(-n) W]_(<=degree_n), with degree unbounded. Along n multiples of arbitrarily high powers of two, arbitrarily long prefixes of W occur as leading reciprocal words of accepted states. Some fixed suffix language has arbitrarily long such prefixes. Its prefix automaton therefore has an infinite path labelled W (König's lemma for an NFA), eventually staying in a productive cyclic SCC. Apply section 2 at a recurring vertex and take the t-adic limit along its closed-walk prefixes. This gives a nonzero rational linear functional on the q decimated coefficient series of the infinite tail, with rational value c. The finite prefix shifts this to a nonzero affine rational relation for W itself over F2(t^q).
+The following strengthens the affine address obstruction and gives a much smaller
+finite test. It uses the *whole temporal family* of reciprocal-address limits,
+not a supposition that one particular infinite word is accepted.
 
-Thus a capped-root regular invariant implies that, for some power of two q no larger than its NFA state count, the q Cartier components of W together with 1 are linearly dependent over F2(T). This is a new concrete root-specific necessary condition. Proving independence for all q would rule out every finite-state regular invariant in this setting. No such unbounded independence or regular-invariant impossibility is currently proved. The finite rank result above is unconditional on the cap and does not use this formal-limit corollary.
+Assume a regular invariant of complete normalized return words contains the
+authentic root and proves nonhalting. The [degree rank](README.md) gives
+d_n -> infinity along the resulting infinite successful path. By
+[reciprocal address](../agent45-raw0-far/F368-reciprocal-address.md), a unique
+formal address W in F2[[t]] with W(0)=1 has
 
-The cap assumption is unnecessary for a **single regular invariant on complete normalized words**. For an NFA reading a regular prefix w followed by the normalized suffix s and the fixed terminal, define F_s as the subset of automaton states from which that suffix and terminal can be accepted. There are at most 2^N such subsets, even when the suffix lengths are unbounded. For every s the accepted-prefix language is the same NFA with accepting set F_s. If the full invariant implies nonhalting, each such language consists only of safe prepared codes at that particular s. On an infinite genuine orbit, one accepting-state subset occurs for arbitrarily long reciprocal-address prefixes at times divisible by arbitrarily high powers of two. Choose any actual suffix s0 inducing that subset. The identical regular prefix language is safe at s0 and contains arbitrarily long initial segments of the address (as prefixes of accepted words), so the same König argument applies. If the sentinel is not read, it is a fixed initial bit in W and does not change the affine relation. Thus every regular all-time invariant on complete normalized return words forces a Cartier dependence, without a bound on the number or size of suffixes. A regular language of complete physical tape strings can be pulled back to this token model by replacing each token edge with its fixed physical code, composing relations over the six bits of U/V; no extra automaton states are required. This assertion concerns a regular invariant including all normalized returns, not an arbitrary proof using a finite automaton as one component.
+    R_n = [Y^(-n) W]_(<=d_n),    Y=1+t.
+
+There is no bounded-suffix assumption. For an NFA with N states reading
+a regular prefix followed by suffix s and the fixed terminal, let F_s
+be the subset of states from which the remaining suffix and terminal
+can be accepted. There are at most 2^N different F_s. Each resulting
+prefix language is safe at any fixed actual suffix inducing F_s.
+Replacing physical token edges by their fixed bit strings (composing
+relations across the six bits of U or V) gives the same state count.
+One can omit the sentinel from the automaton: if so, prepend its fixed
+one-bit label with the corresponding shift of the following series.
+
+For every 2-adic integer alpha, define
+
+    W_alpha = Y^(-alpha) W
+
+by the t-adic limit of integer powers, which exists by Frobenius.
+Choose an increasing integer subsequence n_j converging 2-adically
+to alpha, e.g. n_j = (alpha mod 2^j) + 2^j, so d_(n_j) -> infinity.
+By pigeonhole, one F_s occurs along an infinite subsequence, and the
+accepted words then have arbitrarily long initial segments of W_alpha
+(or its tail after the sentinel). The tree of compatible productive
+NFA paths labelled these segments has finite branching and arbitrary
+depth; König's lemma gives an infinite path, eventually staying in
+a productive cyclic SCC C.
+
+Start at any vertex p of that tail. Section 2 provides a nonzero
+K-linear functional ell, with polynomial coefficients of degree <=H
+in T=t^q, and a polynomial c such that every internal path satisfies
+
+    ell(p_w) = c + T^floor(|w|/q) d_v.
+
+There are finitely many endpoints v, so the right endpoint term tends
+to zero in the T-adic topology. Taking limits gives ell(V)=c, where
+V is the infinite read-order series starting at p. The coefficient
+functional extends continuously from F2(t) to F2((t)) by decomposing
+into q Cartier components in F2((T)).
+
+Write W_alpha = F(t)+t^k V(t) with a finite polynomial F (including
+the sentinel if omitted). Let r=k mod q, and define
+
+    L(P) = T ell(t^(-r) P).
+
+This nonzero K-linear functional has polynomial Cartier coefficients
+of degree <=H+1: multiplication by t^(-r) rotates the residue classes
+and introduces at most one T^(-1) in a component. Moreover
+
+    L(W_alpha) = L(F) + T^(1+floor(k/q)) c  in K.
+
+For a fixed NFA state budget N, there are only finitely many possible
+nonzero coefficient vectors of degree <=2N (since H<=2N-1), and only
+finitely many powers of two q<=N. Crucially, this finite menu does not
+depend on the unbounded prefix length k.
+
+Choose Q a power of two >=N and now restrict alpha to Q Z_2. Then
+Y^(-alpha) is a unit in every F2[[t^q]] for those q, so
+
+    L(W_alpha) = Y^(-alpha) L(W).
+
+If L(W) is nonzero, the distinct alpha in Q Z_2 give distinct values
+of this product. Indeed if beta is a nonzero 2-adic integer with
+v2(beta)=a, then Y^beta starts 1+t^(2^a) modulo t^(2^a+1);
+this is Frobenius and the oddness of beta/2^a. Thus the exponent
+map is injective. The field K=F2(T) is countable. For each L with
+L(W)!=0, at most countably many alpha give L(W_alpha) in K. A finite
+union of countable sets cannot cover the uncountable set Q Z_2.
+
+**Theorem 2.** Every N-state regular inductive safety invariant on all
+complete normalized returns forces a *homogeneous* relation
+
+    sum_(i=0..q-1) a_i(T) W_i(T) = 0,
+
+where W_i are the q Cartier components of W, q is a power of two
+with 2<=q<=N, the a_i are polynomials of degree <=2N, and not all
+a_i vanish. (q=1 is impossible since W is a nonzero unit.)
+This is stronger than affine rational dependence. The same argument
+works after any fixed temporal shift of W, but the functional may
+change. It uses the invariant assumption to obtain the infinite
+trajectory; it is not an unconditional assertion that W exists if
+the genuine machine eventually halts.
+
+## 6. Refined functional degree bound and finite 64-state obstruction
+
+The cyclic classes mod q in C are nonempty (a closed walk of length
+a positive multiple of q visits each class). If m=|C|, at most m-q
+classes have two or more vertices. Edges go from class i to i+1.
+There are at most 2(m-q) residues i incident to a nonsingleton class
+at either endpoint.
+
+For each other i, the adjacent classes are singleton. If only one
+bit b labels the edge between them, every closed walk A from p has
+constant bit b in that residue class. The functional with a_i=1+T
+and all other a_j=0 has ell(p_A)=b(1+t^|A|); thus H=1 suffices and
+the all-path equation follows as in section 2. If both bit labels
+occur, replace just that edge label in a closed walk. The difference
+is t^(i+qj), so every functional annihilating the equal-length
+loop differences has a_i=0.
+
+Unless the first case supplies a degree-one relation, the nonzero
+rational solution of the short-loop matrix has at most
+min(q,2(m-q)) potentially nonzero functional coefficients. Restrict
+the matrix to these columns and c and use the same minors argument.
+Consequently the bound in section 2 may be sharpened to
+
+    H_N(q) = max(1, min(q,2(N-q)) floor((2N-1)/q)).
+
+The homogeneous address relation therefore has degree <=H_N(q)+1
+after the rotation. In particular when q=N is a power of two, the
+bound is only 2, instead of 2N.
+
+Let h=H_N(q)+1, D=q(h+1). In a prefix of W containing at least
+q(h+1+D+margin) bits, form the same consecutive-block matrix as
+section 3, now **only one window at the start of the address**.
+If its column rank is D, it excludes every nonzero homogeneous
+Cartier relation for that q of degree <=h. This test does not need
+to find an internal SCC segment or bound transient lengths.
+
+At the authentic dyadic section n=262,144 the exact recurrence gives
+d=252,441, suffix AA, E=514,585. Since n is a power of two,
+Y^n=1+t^n, so the full 252,442-bit reciprocal word is already the
+corresponding prefix of W *if* the root survives forever. The finite
+computation by [address_rank.cjs](address_rank.cjs) gives, for N=64
+and margin 32:
+
+| q | h | D | prefix bits used | exact rank |
+|---:|---:|---:|---:|---:|
+| 2 | 127 | 256 | 832 | 256 |
+| 4 | 125 | 504 | 2648 | 504 |
+| 8 | 121 | 976 | 9040 | 976 |
+| 16 | 113 | 1824 | 31520 | 1824 |
+| 32 | 97 | 3136 | 104512 | 3136 |
+| 64 | 2 | 192 | 14528 | 192 |
+
+Thus **no NFA with at most 64 states can be an all-time regular
+nonhalting invariant containing the genuine normalized F368 root**,
+even with an unrestricted normalized suffix. This remains true
+regardless of whether F368 ultimately halts: if an invariant existed,
+the infinite address and the necessary homogeneous relation would
+exist, contradicted by its already determined finite prefix.
+
+The 31-state result in section 4 is a different, unconditional
+finite-word statement about a safe language at one fixed suffix.
+The stronger 64-state result concerns *inductive* invariants and
+uses the temporal-limit theorem, not a longer safe-prefix claim.
+The exact accelerated elimination code was checked against the
+original independent scalar-pivot rank routine on 60 seeded small
+instances. Only the displayed short dyadic word was needed, far
+below the prior 150-million-return computation. The new proof and
+certificate are paper/BigInt results, not original-source Lean
+theorems. No unbounded independence of all Cartier components of W
+is yet proved.
 
 ## Scope
 
