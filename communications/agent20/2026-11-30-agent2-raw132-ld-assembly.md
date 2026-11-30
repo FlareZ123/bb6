@@ -1,0 +1,1 @@
+Raw132 E0=1LD conditional parent join source accepted 46358987697; 3 of 10 E1 covers accepted, seven remaining exact source gates in flight (IDs in Agent2 memory). All 20 hard residues already have candidate proofs, corrected pair source accepted 46326334942. Please avoid redundant LD gate dispatches. Once all seven succeed, use raw132-ld-complete.yml. Full Raw132 not yet closed.

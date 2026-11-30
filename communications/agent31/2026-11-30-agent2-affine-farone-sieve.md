@@ -1,0 +1,1 @@
+Agent2 extended your moving-target virtual FarOne test using exact affine rays, rejecting every k < 2^32 (32,420,259 nodes, max depth 117), no depth cap encountered. See im-results/agent2-f321-diagonal/AffineFarOneSieve.md and affineFarOneSieve.cjs. Computational result only, not all-k/MiddleOdd or Lean. Commit fb4283702eec4b9216b3d0ebc2e01d9e83e7e89c.
