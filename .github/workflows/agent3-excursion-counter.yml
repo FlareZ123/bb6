@@ -6,10 +6,19 @@ on:
         description: Exact source commit
         required: true
         type: string
+      mode:
+        description: Source proof or regular-language quotient search
+        required: false
+        default: source
+        type: choice
+        options:
+          - source
+          - quotient
 permissions:
   contents: read
 jobs:
   source:
+    if: ${{ inputs.mode != 'quotient' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -46,4 +55,37 @@ jobs:
         with:
           name: excursion-counter-source
           path: .tmp/excursion/
+          include-hidden-files: true
+
+  quotient:
+    if: ${{ inputs.mode == 'quotient' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - samples: 2000
+            order: bfs
+          - samples: 20000
+            order: bfs
+          - samples: 20000
+            order: positive
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - name: Search for inductive rational-rewrite language by safe quotient
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/code22-quotient
+          python3 -u im-results/agent3-raw139-e1-oneRB/regular-widen.py \
+            --samples "${{ matrix.samples }}" --order "${{ matrix.order }}" \
+            --steps 100 --cap 100000 --output .tmp/code22-quotient \
+            | tee .tmp/code22-quotient/log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: code22-quotient-${{ matrix.samples }}-${{ matrix.order }}
+          path: .tmp/code22-quotient/
           include-hidden-files: true
