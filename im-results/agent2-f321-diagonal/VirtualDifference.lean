@@ -97,7 +97,11 @@ theorem diff_start_dvd {L w a b v} (h : DiffRun L w a b)
   calc
     a = (2:Int)^weight w*b-code w*L := by omega
     _ = _ := by
-      conv_lhs => rw [hw,Int.pow_add,hq]
+      have hp : (2:Int)^weight w=(2:Int)^v*(2:Int)^(weight w-v) := by
+        calc
+          _ = (2:Int)^(v+(weight w-v)) := congrArg (fun k : Nat => (2:Int)^k) hw
+          _ = _ := Int.pow_add ..
+      rw [hp,hq]
       simp only [Int.mul_sub,Int.mul_assoc]
       rw [show code w*((2:Int)^v*q)=(2:Int)^v*(code w*q) by ac_rfl]
 
