@@ -159,6 +159,42 @@ theorem exact_reduction (m : Machine) (hm : compatible table m) (hhalt : m (5,tr
     NeverHalts m ↔ ∀ c, Reach c → (advance c).isSome = true :=
   ⟨safe_reach_of_never m hm hhalt,fun h => never_of_safe_reach h m hm⟩
 
+/-- The A-right bad branch is unreachable: every return to A has
+    a zero in the cell immediately to its left. -/
+def aLeftZero : Frame → Prop
+  | .a l _ => l.headD false = false
+  | _ => True
+
+theorem advance_aLeftZero {c d : Frame} {n : Nat}
+    (h : advance c = some (n,d)) : aLeftZero d := by
+  fun_cases advance c <;> simp only [advance,Option.some.injEq,Prod.mk.injEq,reduceCtorEq] at h
+  all_goals obtain ⟨rfl,rfl⟩ := h; trivial
+
+theorem reachable_aLeftZero {c : Frame} (h : Reach c) : aLeftZero c := by
+  cases h with
+  | seed => trivial
+  | step _ hstep => exact advance_aLeftZero hstep
+
+def eDanger : Frame → Prop
+  | .e (true::true::true::_) _ => True
+  | _ => False
+
+/-- Only the E-left triple-one cylinder needs to be excluded in a
+    future nonhalting argument. -/
+theorem safe_iff_no_eDanger {c : Frame} (h : Reach c) :
+    (advance c).isSome = true ↔ ¬ eDanger c := by
+  have hz := reachable_aLeftZero h
+  fun_cases advance c <;> simp [advance,aLeftZero,eDanger] at hz ⊢
+
+theorem reduction_single_danger (m : Machine) (hm : compatible table m)
+    (hhalt : m (5,true) = none) :
+    NeverHalts m ↔ ∀ c, Reach c → ¬ eDanger c := by
+  rw [exact_reduction m hm hhalt]
+  exact ⟨fun h c hc => (safe_iff_no_eDanger hc).mp (h c hc),
+    fun h c hc => (safe_iff_no_eDanger hc).mpr (h c hc)⟩
+
+#print axioms reachable_aLeftZero
+#print axioms reduction_single_danger
 #print axioms advance_sound
 #print axioms advance_bad
 #print axioms exact_reduction
