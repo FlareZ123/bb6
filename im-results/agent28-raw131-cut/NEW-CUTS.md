@@ -9,3 +9,7 @@ Use the exact existing search.cpp, emit.py, Raw131CompleteBase.lean and Raw131Kn
 The exact aggregate theorem BB6.Agent28Raw131.newCuts_frontier was checked locally against the generated oleans and the original source dependency artifact; its hypothesis omits exactly those frontier entries for which the existing proved tableOK filter matches one of the fourteen literal tables. This may be composed with nine_frontier. No revised exact parent frontier length or global representative decrement has been kernel-checked.
 
 The wider search produced 140 candidate complete cuts total; candidates not in the checked manifests are not accepted proofs.
+
+## 01:34 UTC checkpoint
+
+The aggregate now has 40 additional kernel-checked five-hole cylinders (23 earlier FAR3 candidates and 17 FAR4 discoveries), all at weighted bound 1000: 390,625,000 normalized completions. The manifest and aggregate theorem are updated together. The exact original parent-frontier count remains to be checked; no global Canonical37 decrement is claimed.

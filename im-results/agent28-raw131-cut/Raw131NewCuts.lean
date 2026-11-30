@@ -9,10 +9,36 @@ import Raw131Closed00665
 import Raw131Closed01192
 import Raw131Closed00659
 import Raw131Closed01268
+import Raw131Closed00678
+import Raw131Closed02318
+import Raw131Closed02377
+import Raw131Closed02379
+import Raw131Closed01746
+import Raw131Closed00661
+import Raw131Closed03500
+import Raw131Closed01209
+import Raw131Closed01327
+import Raw131Closed01202
+import Raw131Closed01397
+import Raw131Closed02181
+import Raw131Closed03621
 import Raw131Closed01730
 import Raw131Closed01290
 import Raw131Closed01281
 import Raw131Closed02796
+import Raw131Closed02806
+import Raw131Closed01280
+import Raw131Closed02805
+import Raw131Closed01278
+import Raw131Closed00898
+import Raw131Closed02387
+import Raw131Closed01287
+import Raw131Closed02798
+import Raw131Closed01172
+import Raw131Closed01275
+import Raw131Closed01801
+import Raw131Closed01237
+import Raw131Closed01802
 
 namespace BB6.Agent28Raw131
 open BB6Coverage BB6.Agent13BlankDelay
@@ -28,10 +54,36 @@ def newCuts : List (BoundEntry 1000) := [
   ⟨R01192.p, R01192.bound⟩,
   ⟨R00659.p, R00659.bound⟩,
   ⟨R01268.p, R01268.bound⟩,
+  ⟨R00678.p, R00678.bound⟩,
+  ⟨R02318.p, R02318.bound⟩,
+  ⟨R02377.p, R02377.bound⟩,
+  ⟨R02379.p, R02379.bound⟩,
+  ⟨R01746.p, R01746.bound⟩,
+  ⟨R00661.p, R00661.bound⟩,
+  ⟨R03500.p, R03500.bound⟩,
+  ⟨R01209.p, R01209.bound⟩,
+  ⟨R01327.p, R01327.bound⟩,
+  ⟨R01202.p, R01202.bound⟩,
+  ⟨R01397.p, R01397.bound⟩,
+  ⟨R02181.p, R02181.bound⟩,
+  ⟨R03621.p, R03621.bound⟩,
   ⟨R01730.p, R01730.bound⟩,
   ⟨R01290.p, R01290.bound⟩,
   ⟨R01281.p, R01281.bound⟩,
-  ⟨R02796.p, R02796.bound⟩]
+  ⟨R02796.p, R02796.bound⟩,
+  ⟨R02806.p, R02806.bound⟩,
+  ⟨R01280.p, R01280.bound⟩,
+  ⟨R02805.p, R02805.bound⟩,
+  ⟨R01278.p, R01278.bound⟩,
+  ⟨R00898.p, R00898.bound⟩,
+  ⟨R02387.p, R02387.bound⟩,
+  ⟨R01287.p, R01287.bound⟩,
+  ⟨R02798.p, R02798.bound⟩,
+  ⟨R01172.p, R01172.bound⟩,
+  ⟨R01275.p, R01275.bound⟩,
+  ⟨R01801.p, R01801.bound⟩,
+  ⟨R01237.p, R01237.bound⟩,
+  ⟨R01802.p, R01802.bound⟩]
 
 theorem newCuts_frontier {α : Type} {T : Nat} (hT : 1000 ≤ T)
     (frontier : List (α × PartialMachine))
