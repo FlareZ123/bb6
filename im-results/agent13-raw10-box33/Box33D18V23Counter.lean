@@ -282,7 +282,7 @@ theorem never_blank (v : V) (n : Nat) : run v n blank ≠ none := by
     rw [show n+(t-n)=t by omega,hr,hn] at h
     contradiction
   · have h := run_add v t (n-t) blank
-    rw [show t+(n-t)=n by omega,hn,hr] at h
+    rw [show t+(n-t)=n by omega,hr,hn] at h
     exact never_root v _ true [] (by simp [valid]) h.symm
 
 open BB6Coverage
