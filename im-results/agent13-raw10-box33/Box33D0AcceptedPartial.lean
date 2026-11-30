@@ -14,6 +14,7 @@ import Box33D18V2Closure
 import Box33D18V14Closure
 import Box33D18V16Closure
 import Box33D18V18Closure
+import Box33D18V22Closure
 
 namespace BB6.Agent13.Box33D0AcceptedPartial
 
@@ -26,7 +27,7 @@ theorem weaken {a b : Nat} {m : Machine} (hle : a ≤ b)
   intro k l hk hl
   exact Nat.le_trans (h k l hk hl) hle
 
-/-- Fifteen residual six-hole cylinders with pinned source-proof inputs;
+/-- Sixteen residual six-hole cylinders with pinned source-proof inputs;
     the parent CI job compiles and audits these dependencies together. -/
 def acceptedChild (d v : Fin 25) : Prop :=
   (d.val = 12 ∧ v.val = 14) ∨
@@ -43,20 +44,21 @@ def acceptedChild (d v : Fin 25) : Prop :=
   (d.val = 18 ∧ v.val = 2) ∨
   (d.val = 18 ∧ v.val = 14) ∨
   (d.val = 18 ∧ v.val = 16) ∨
-  (d.val = 18 ∧ v.val = 18)
+  (d.val = 18 ∧ v.val = 18) ∨
+  (d.val = 18 ∧ v.val = 22)
 
 /-- The original 161-child residual list with the fifteen staged cylinders removed. -/
 def remainingAccepted (d : Fin 25) : List (Fin 25) :=
   (remaining d).filter (fun v => !(decide (acceptedChild d v)))
 
 theorem remaining_count_accepted :
-    (retained.map fun d => (remainingAccepted d).length).sum = 146 := by
+    (retained.map fun d => (remainingAccepted d).length).sum = 145 := by
   decide
 
 theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     (m : Machine) (hm : compatible (child d v) m) :
     WeightedBound 1000000 m := by
-  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
   · rcases h with ⟨hd, hv⟩
     have hd' : d = (12 : Fin 25) := Fin.ext hd
     have hv' : v = (14 : Fin 25) := Fin.ext hv
@@ -147,9 +149,15 @@ theorem accepted_bound (d v : Fin 25) (h : acceptedChild d v)
     subst d
     subst v
     exact BB6.Agent13.Box33D18V18.sourceBound m hm
+  · rcases h with ⟨hd, hv⟩
+    have hd' : d = (18 : Fin 25) := Fin.ext hd
+    have hv' : v = (22 : Fin 25) := Fin.ext hv
+    subst d
+    subst v
+    exact BB6.Agent13.Box33D18V22.sourceBound m hm
 
-/-- Raw10 rectangle-33 is now conditional on 146, rather than 161,
-    six-hole child Covers; the fifteen staged child certificates are discharged here. -/
+/-- Raw10 rectangle-33 is now conditional on 145, rather than 161
+    six-hole child Covers; the sixteen staged child certificates are discharged here. -/
 theorem source_upper_accepted
     (hOpen : ∀ d ∈ retained, ∀ v ∈ remainingAccepted d, ∀ m,
       compatible (child d v) m → WeightedBound 1000000 m) :

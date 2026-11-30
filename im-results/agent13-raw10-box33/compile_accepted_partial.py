@@ -20,8 +20,8 @@ MAIN_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.source_upper_accepted"
 COUNT_THEOREM = "BB6.Agent13.Box33D0AcceptedPartial.remaining_count_accepted"
 
 # Pinned child runs. Generated-source artifacts are recompiled in the parent;
-# D17V23 supplies the reusable accepted core; D17V21, D18V2, D18V16 and D18V18
-# are staged from full source artifacts and rechecked in the parent closure.
+# D17V23 supplies the reusable accepted core; D17V21, D18V2, D18V16, D18V18
+# and D18V22 are staged from full source artifacts and rechecked in the parent closure.
 SPECS = [
     ("46024510916", "Box33D12V14", "full", "9919966c448bb5c10bb1fa4cb8de2c0a197df752", "raw10-box33-cylinder"),
     ("45937806096", "Box33D12V16", "full", "65562d88e4d4c3537a54d3d18551dc09e3430079", "raw10-box33-cylinder"),
@@ -38,6 +38,7 @@ SPECS = [
     ("46266709184", "Box33D18V2", "full", "252b5e9c7b783ededf6461b717125602ca649084", "raw10-box33-cylinder"),
     ("46264389988", "Box33D18V16", "full", "68fc7adf4c3eb1e0f937c9eb570c425afa331245", "raw10-box33-cylinder"),
     ("46263415136", "Box33D18V18", "full", "cac1a2ef94de5bc1f6089991fdbe1c1151f13cdb", "raw10-box33-cylinder"),
+    ("46348261549", "Box33D18V22", "full", "204a89800d6e6dcc8311900c9c425b9f4d847198", "raw10-box33-cylinder"),
 ]
 
 def assert_child_specs_match_lean() -> None:
