@@ -79,12 +79,7 @@ theorem carrySource_lp (r : Nat) (s : List Nat) (hs : LastPositive s) :
       · simp only [carrySource,if_pos he]
         exact lp_cons _ (ih _ ht)
       · simp only [carrySource,if_neg he]
-        cases xs with
-        | nil =>
-          have hb := lp_single_pos b ht
-          exact lp_cons _ (lp_single _ (by omega))
-        | cons c ys =>
-          exact lp_cons _ (lp_cons _ (lp_tail b c ys ht))
+        exact lp_cons _ (lp_cons _ ht)
 
 theorem drive_lp (s : List Nat) (e : Signal) (hs : LastPositive s) :
     LastPositive (drive e s).1 := by
@@ -147,7 +142,6 @@ theorem runDrive_prefix (pre s : List Nat) (w : List Signal)
     simp only [List.cons_append,runBlock]
     rw [runDrive_cons a (pre++s) w (lp_append pre s hs),
       ih (runOrd a w).2]
-    rfl
 
 theorem runDrive_trace (s : List Nat) (w : List Signal) :
     (runDrive s w).2 = traceTop s w := by
