@@ -8,13 +8,18 @@ on:
         required: false
         default: ""
         type: string
+      only_leaf:
+        description: Optional single canonical leaf index to search
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   infer:
-    if: ${{ inputs.collect_from_run == '' }}
+    if: ${{ inputs.collect_from_run == '' && (inputs.only_leaf == '' || format('{0}', matrix.leaf) == inputs.only_leaf) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -38,7 +43,7 @@ jobs:
             table: "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"
             entry: 83
             q: 5
-            left: '"0"'
+            left: '"1"'
             right: '["1001001001","001","00"]'
     steps:
       - uses: actions/checkout@v4
