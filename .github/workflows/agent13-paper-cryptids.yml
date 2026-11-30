@@ -1,0 +1,94 @@
+name: Agent 13 BB6 cryptid automaton search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reconstruct shared Lean source core
+        run: python im-results/agent13-coverage/unpack.py
+
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Search finite two-sided automaton invariants
+        id: discover
+        run: |
+          set -euo pipefail
+          W=/tmp/bb6-paper-cryptids
+          mkdir -p "$W"
+          node im-results/agent13-raw10-box33/auto_run_summary.js im-results/agent13-raw10-box33/paper-cryptids-11.json "$W" BB6PaperCryptids
+          cp "$W/auto-run-manifest.json" im-results/agent13-raw10-box33/paper-cryptids-auto-summary.json
+          python - <<'PY'
+          import json, os
+          x=json.load(open('im-results/agent13-raw10-box33/paper-cryptids-auto-summary.json'))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('found='+str(len(x['found']))+'\\n')
+              f.write('missing='+str(len(x['missing']))+'\\n')
+          print('automaton certificates found:',len(x['found']),'unresolved:',len(x['missing']))
+          PY
+
+      - name: Compile and audit generated nonhalting certificates
+        if: steps.discover.outputs.found != '0'
+        run: |
+          set -euo pipefail
+          W=/tmp/bb6-paper-cryptids-check
+          mapfile -t SOURCES < <(find /tmp/bb6-paper-cryptids -maxdepth 1 -name '*.lean' -print | sort)
+          mapfile -t THEOREMS < <(python - <<'PY'
+          import json
+          x=json.load(open('im-results/agent13-raw10-box33/paper-cryptids-auto-summary.json'))
+          for e in x['found']:
+              print(e['namespace']+'.compatible_never')
+          PY
+          )
+          ARGS=()
+          for t in "${THEOREMS[@]}"; do ARGS+=(--theorem "$t"); done
+          python tools/lean_compile_closure.py --workdir "$W" --jobs 4 --manifest "$W/manifest.json" "${ARGS[@]}" "${SOURCES[@]}" | tee /tmp/bb6-paper-cryptids-check.log
+          for t in "${THEOREMS[@]}"; do
+              python im-results/agent4-raw109/audit_axioms.py /tmp/bb6-paper-cryptids-check.log "$t"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bb6-paper-cryptids-auto-summary
+          path: |
+            /tmp/bb6-paper-cryptids/
+            /tmp/bb6-paper-cryptids-check/
+            im-results/agent13-raw10-box33/paper-cryptids-auto-summary.json
+          if-no-files-found: warn
+
+      - name: Commit machine-checked invariant certificates
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p im-results/agent13-raw10-box33/paper-cryptids-generated
+          shopt -s nullglob
+          GEN=(/tmp/bb6-paper-cryptids/*.lean /tmp/bb6-paper-cryptids/*.json)
+          if (( ${#GEN[@]} )); then
+              cp "${GEN[@]}" im-results/agent13-raw10-box33/paper-cryptids-generated/
+          fi
+          git config user.name 'Agent 13'
+          git config user.email 'agent13@users.noreply.github.com'
+          git add im-results/agent13-raw10-box33/paper-cryptids-auto-summary.json im-results/agent13-raw10-box33/paper-cryptids-generated/
+          git commit -m 'Agent 13: add finite-automaton proofs for BB6 cryptids' || true
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
