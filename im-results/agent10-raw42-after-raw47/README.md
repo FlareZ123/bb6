@@ -1,6 +1,6 @@
 # Raw42, Raw43 and Raw49: one-shot Canonical37 → Canonical34 chain
 
-**Current boundary (30 November 2026, 14:45Z): Raw47 source acceptance is complete, but the dependency-closed Canonical37 export is not. The global roster remains 37.** BB(6) remains unresolved.
+**Current boundary (30 November 2026, 15:01Z): Raw47 source acceptance is complete, but the dependency-closed Canonical37 export is not. The global roster remains 37.** BB(6) remains unresolved.
 
 ## Accepted predecessor and current producer
 
@@ -12,7 +12,7 @@ Recovery run [46385198642](https://github.com/FlareZ123/bb6/actions/runs/4638519
 
 Commit [638fc8e](https://github.com/FlareZ123/bb6/commit/638fc8eb6979ce7acbe2cb6554931974e0327709) fixes the resume workflow by separating the run-head authentication pin (`acceptance_source_revision`) from the checkpoint/proof pin (`acceptance_proof_source_revision`). The existing Raw112 revalidation now also receives the original proof revision, while run/artifact authentication continues to use the workflow-run head SHA.
 
-Recovery run [46441806530](https://github.com/FlareZ123/bb6/actions/runs/46441806530) is now running on main at the fix commit. It reuses the already accepted checkpoint; it does not rerun the Raw47 proof computation. The next gates are checkpoint identity/inventory validation, Raw112 revalidation against its original source, Raw47 source re-acceptance at the current revision, generated-source preparation, source-graph audit, and the final `canonical37-kernel-closure` upload. Do not dispatch the global consumer until that exact closure artifact exists and its source/manifest receipt is authenticated.
+Recovery run [46441806530](https://github.com/FlareZ123/bb6/actions/runs/46441806530), on the 638fc8 workflow fix, authenticated the producer and Raw112 parent artifact, downloaded the exact 27,562,269,913-byte checkpoint, and **passed checkpoint identity plus full inventory validation**. It then failed at Raw112 revalidation because the script assumed `Raw112Canonical38AfterRaw39.lean` was Git-tracked at proof revision `808ca...`; that generated integration source is instead preserved in the authenticated checkpoint's `evidence/Raw112Canonical38AfterRaw39.lean`. Its checkpointed SHA-256 is `fdd1bfde20b54d3ad8503fec52680ed922ab2a792d777118c4173e1a65a38b39` (3,173 bytes). This is a bad revalidation-path assumption, not a source mismatch or theorem failure. Commit [e109f7f](https://github.com/FlareZ123/bb6/commit/e109f7f26006c08591a770ac4bae2486ac364b5c) changes the revalidator to bind the source to the already verified `checkpoint.json` inventory and recompile that preserved source. Recovery run [46445440963](https://github.com/FlareZ123/bb6/actions/runs/46445440963) is now running on the corrected script with the same separate workflow-head and proof-source pins. It reuses the original accepted checkpoint and does not rerun the Raw47 proof computation. If it passes revalidation, continue with Raw47 source re-acceptance, generated-source preparation, source-graph audit, and the final `canonical37-kernel-closure` upload. Do not dispatch the global consumer until that exact closure artifact exists and its source/manifest receipt is authenticated.
 
 ## Exact parent Covers ready for consumption
 
@@ -32,8 +32,8 @@ The existing manual workflow `.github/workflows/agent10-raw42-after-canonical37.
 
 A fresh read-only preflight [run 46380305013](https://github.com/FlareZ123/bb6/actions/runs/46380305013) passed on the current source revision. It checks Raw42/Raw43 exact membership against the accepted Canonical37 snapshot and syntax-checks the Raw49 integration runner and successor-delta exporter. It is a preflight only, not a theorem or a consumer run.
 
-Once recovery run 46441806530 completes successfully and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
-- `canonical37_run_id=46441806530`
+Once recovery run 46445440963 completes successfully and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
+- `canonical37_run_id=46445440963`
 - `raw42_run_id=46207246661`
 - `raw43_run_id=46243069699`
 - `preflight_only=false`
