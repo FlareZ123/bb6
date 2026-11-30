@@ -170,6 +170,13 @@
       "Raw44Multi594PackedFinal",
       "BB6Coverage.Agent16.Raw44Multi594Packed.table",
       "BB6Coverage.Agent16.Raw44Multi594Packed.never"
+    ],
+    [
+      500,
+      "1RB0RD_1RC0LB_0RD1RE_1LD1LB_0RF0RA_0LD---",
+      "Raw44Carry500",
+      "BB6Coverage.Agent16.Raw44Carry500.table",
+      "BB6Coverage.Agent16.Raw44Carry500.never"
     ]
   ],
   "source_audits": [
@@ -328,6 +335,14 @@
       ],
       "source_audit_head": "30b31100b17ec606aa1235d29396239b7756f554",
       "source_blob": "aa49d11391c5f5925aa883185e7fc26b62d6b9dd"
+    },
+    {
+      "run": 46337677229,
+      "ids": [
+        500
+      ],
+      "source_audit_head": "6f87a0dc184b18bc8908ac222f23cee6486ea4e5",
+      "source_blob": "73040747ac3194ce00e881dabf8c881a8e40b939"
     }
   ],
   "source_export_run": 46304520324
