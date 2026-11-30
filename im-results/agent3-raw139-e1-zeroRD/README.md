@@ -1,9 +1,41 @@
 # Raw139 D1=0LE / E1=0RD exact parent closure
 
-Parent: `[7,24,11,24,14,24,24,16,24,13,24,24]`. The first unassigned transition is D0 at time 5. The complete ordinary-code partition has 24 children plus the halt alternative.
+**Complete original-source parent Cover accepted.** The exact table
+`[7,24,11,24,14,24,24,16,24,13,24,24]` has its first unassigned
+transition at D0, time 5. All 24 ordinary choices and the halt sibling are
+covered. [Raw139E1ZeroRDD0Full.lean](Raw139E1ZeroRDD0Full.lean) establishes
+`BB6.Agent3Raw139E1ZeroRDD0Full.parent_cover` at weighted bound 2^32768
+and `champion_cover` at the attained champion score. Both passed the
+original-source Lean 4.36.0-rc2 compilation and standard-axiom gates in
+[run 46310206166](https://github.com/FlareZ123/bb6/actions/runs/46310206166)
+(source revision `cc47b4ccc3a8d724effc9c2acb06b9509250c182`,
+artifact **15330990498**, SHA-256
+`b474ee6c0677e39dfd27d272322ff533958d821de61f581d988fa486f6553864`).
 
-**Current status:** the original Lean source checker has accepted the conditional [five-residual join](Raw139E1ZeroRDD0Five.lean), [run 46299979788](https://github.com/FlareZ123/bb6/actions/runs/46299979788). All five remaining child Covers now have successful original-source compilation and standard-axiom audits (runs 46300531348, 46300536270, 46301467429, 46301472259 and 46301476989; exact artifact digests are in [D0CompleteBanks.md](D0CompleteBanks.md)). The full 19-artifact parent source-closure consumer is implemented and dispatched as [run 46310206166](https://github.com/FlareZ123/bb6/actions/runs/46310206166); the complete parent Cover is not yet accepted. The [normalized membership bridge](Raw139E1ZeroRDNormalized.lean) is locally kernel-checked against Agent14's accepted 47-row interface: one unique row can be removed once this exact parent Cover is supplied.
+The producer authenticates all 19 child-Cover artifact banks, checks their
+exact partial tables and native thresholds, and composes the unconditional
+parent theorem. See [D0CompleteBanks.md](D0CompleteBanks.md) for the
+producer bank inventory; [D0LF1TwoExceptionSpine.md](D0LF1TwoExceptionSpine.md)
+and [D0OneRF.md](D0OneRF.md) describe the two largest child closures.
 
-See [D0CompleteBanks.md](D0CompleteBanks.md) for producer artifacts, candidate bounds, and reproduction; [D0LF1TwoExceptionSpine.md](D0LF1TwoExceptionSpine.md) and [D0OneRF.md](D0OneRF.md) describe the two largest previously source-accepted child closures. The other accepted child artifacts are pinned by [consume-e1-d0-banks.py](consume-e1-d0-banks.py).
+## Current normalized integration
 
-No global Canonical roster reduction or BB(6) upper bound is claimed. All unresolved source-check obligations remain explicit.
+Agent14's [source-accepted 45-row local interface](../agent14-f0-zeroRC/BothF0Normalized.lean)
+is the appropriate successor to the older 47-row bridge. The new
+[Raw139E1ZeroRD44.lean](Raw139E1ZeroRD44.lean) expresses exact unique
+literal membership, the proposed 44-row complement, and a generic
+reinsertion theorem. [Raw139E1ZeroRD44Champion.lean](Raw139E1ZeroRD44Champion.lean)
+supplies the actual accepted parent Cover at the champion score while
+retaining the twenty earlier parent Covers, all accepted sibling-row
+premises and the terminal p7 Cover. These new modules are **submitted
+source, not yet kernel-accepted**.
+
+The existing manual dispatcher modes `e1_normalized44` and
+`e1_normalized44_full` check the small receiving interface first, then
+compose the exact two artifact closures. Their [consumer](consume-e1-d0-normalized.py)
+pins the producer revisions, ZIP digests, Lean binary and source/object
+identities; conflicts fail closed. The old 47→46 and Canonical64 crosswalk
+are historical alternative interfaces, not additional global decrements.
+
+No complete Raw139 p0 Cover, global Canonical37 roster reduction or BB(6)
+upper bound is claimed.

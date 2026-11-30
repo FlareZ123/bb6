@@ -6,7 +6,7 @@ on:
       mode:
         description: 'Conditional spine, ordinary-region bank, or D0=1RF exact parent aggregation'
         type: choice
-        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, e1_parent_five, e1_parent_full, e1_parent_crosswalk, rf1_regions, rf1_aggregate, rf1_commit]
+        options: [spine, ordinary, f067, aggregate, bundle, spine_bundle, aggregate_resume, e1_parent_half, e1_parent_five, e1_parent_full, e1_parent_crosswalk, e1_normalized44, e1_normalized44_full, rf1_regions, rf1_aggregate, rf1_commit]
         default: spine
       ordinary_run_id:
         description: 'Successful 16-shard original-source ordinary audit run'
@@ -615,6 +615,42 @@ jobs:
             /tmp/e1-crosswalk/manifest.json
             /tmp/e1-crosswalk/parent-artifact-receipt.json
             /tmp/e1-crosswalk/compile.log
+          if-no-files-found: error
+          retention-days: 30
+
+  source-e1-normalized44:
+    if: inputs.mode == 'e1_normalized44' || inputs.mode == 'e1_normalized44_full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Consume exact normalized Raw139 producer closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/normalized44
+          args=()
+          if [[ "$MODE" == e1_normalized44_full ]]; then args+=(--full); fi
+          python3 im-results/agent3-raw139-e1-zeroRD/consume-e1-d0-normalized.py /tmp/normalized44 "${args[@]}" 2>&1 | tee /tmp/normalized44/compile.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw139-${{ inputs.mode }}-thin-delta
+          path: |
+            /tmp/normalized44/manifest.json
+            /tmp/normalized44/merged-manifest.json
+            /tmp/normalized44/producer-receipts.json
+            /tmp/normalized44/compile.log
+            /tmp/normalized44/build/Raw139E1ZeroRD44*.lean
+            /tmp/normalized44/build/Raw139E1ZeroRD44*.olean
           if-no-files-found: error
           retention-days: 30
 
