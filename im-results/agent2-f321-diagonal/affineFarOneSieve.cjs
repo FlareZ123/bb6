@@ -10,9 +10,9 @@ function congruence(a,b,m) {
   for(let t=0;t<q;t++) if((a+b*t)%m===0) return [t,q];
   throw Error("unreachable linear congruence");
 }
-function sieve(lo,hi,cap=256) {
+function sieve(lo,hi,cap=256,s=0) {
   if(!Number.isSafeInteger(lo)||!Number.isSafeInteger(hi)||
-     lo<0||lo>=hi||hi>2**38||!Number.isInteger(cap)||cap<1||cap>1024)
+     lo<0||lo>=hi||hi>2**38||!Number.isInteger(cap)||cap<1||cap>1024||!Number.isSafeInteger(s)||s<0||s>2**38)
     throw Error("bad interval or cap");
   let nodes=0, leaves=0, singletonNodes=0, maxP=0, maxK=lo,
       maxWitness="", fail=null;
@@ -53,12 +53,12 @@ function sieve(lo,hi,cap=256) {
     }
     if(!live) leaves++;
   }
-  dfs(lo,1,42*lo+44,42,126*lo+146,126,0);
-  return {lo,hi,cap,nodes,leaves,singletonNodes,maxP,maxK,maxWitness,fail,ms:Date.now()-start};
+  dfs(lo,1,42*lo+44,42,126*lo+146+14*s,126,0);
+  return {lo,hi,cap,s,nodes,leaves,singletonNodes,maxP,maxK,maxWitness,fail,ms:Date.now()-start};
 }
 // Independent explicit-coordinate evaluator; intended for small regression intervals.
-function direct(k) {
-  const todo=[[42*k+44,126*k+146,0]],seen=new Set();
+function direct(k,s=0) {
+  const todo=[[42*k+44,126*k+146+14*s,0]],seen=new Set();
   let maxP=0;
   while(todo.length) {
     const [x,y,p]=todo.pop();
@@ -87,7 +87,7 @@ if(require.main===module) {
     console.log(JSON.stringify({test:"10000 singletons plus joint interval",maxP,joint}));
   } else {
     const lo=Number(process.argv[2]??0),hi=Number(process.argv[3]??2**32);
-    const r=sieve(lo,hi);
+    const r=sieve(lo,hi,256,Number(process.argv[4]??0));
     console.log(JSON.stringify(r));
     if(r.fail)process.exitCode=1;
   }
