@@ -1,6 +1,6 @@
-# H272: independently checked compressed initial prefix and final stretch
+# H272: compressed forward reachability and canonical reset ancestry
 
-**Status:** two concrete endpoint-to-endpoint reachability theorems, not a complete blank-to-halt proof. Uses Agent33's arithmetic map and affine word checker. No new global Cover or machine decision.
+**Status:** kernel-checked initial prefix, its middle continuation, and terminal stretch; not a complete blank-to-halt proof. New exact canonical ancestry obstruction at arbitrarily high ranks. Uses Agent33's arithmetic map. No new global Cover or machine decision.
 
 The pinned upstream [final_stretch_J.sh](https://github.com/Yeyito777/bbchallenge-discoveries/blob/3b96086164e96262122e230006869938cc01b294/bb6-holdout/bb6-orbit/certs/final_stretch_J.sh) proposes merged reset state (22,2166395068749415480946728222). The exact Lean theorem `H272FinalStretch.checkedPath` proves `Rch (22,2166395068749415480946728222) (1083197534374707740536733690,1083197534374707740536733693)`. This is the actual published final stretch, not an invented test point. Its proof does not assume the upstream orbit result. Its start still needs to be reached from (6,1).
 
@@ -25,7 +25,47 @@ for f in H272PointRLE H272EndpointRLE H272NumericRoute; do lean -o "$f.olean" "$
 for i in $(seq 0 24); do lean -o "H272InitialPrefix$i.olean" "H272InitialPrefix$i.lean" || exit 1; done
 lean H272InitialPrefix.lean
 ```
-The theorem uses kernel reduction, not native_decide. The prefix and final stretch are disjoint: the route from (6,6440847205) to (22,2166395068749415480946728222) remains unproved in Lean.
+The theorem uses kernel reduction, not native_decide.
+
+## Reset-interval continuation (2026-11-30)
+
+**New checked endpoint:** the rank-coordinate theorem `H272Reset1000.checkedPath` connects (a,b)=(6,6440847205) to (6,19574889177). Rank S=a+b moves from 6440847211 to 19574889183. All 38 generated modules (27 independent-sized table files, 10 route files and final theorem) compiled locally with Lean 4.36.0-rc2 using `decide +kernel`, no native_decide; final axioms propext, Quot.sound. The generator accounts for 3,772,510,412 macro applications, but the theorem establishes reachability, **not** the exact count. This is a continuation of the already checked initial prefix. The remaining middle gap is from (6,19574889177) to (22,2166395068749415480946728222).
+
+The new rank coordinate makes every source letter triangular affine: (S,b)↦(S+d,xS+yb+c). [H272Region](H272Region.lean), [Blocks](H272RegionBlocks.lean), [Loop](H272RegionLoop.lean) and [DAG](H272RegionDAG.lean) certify exact integer guard transport, composition, repetitions and backward-referenced table reuse. The DAG checker is a valid generic calculus, but evaluating a large table in one kernel reduction was too expensive; separate proofs or the specialized reset summary calculus are preferable.
+
+[H272ResetLine](H272ResetLine.lean) checks a source word across an affine rank line modulo four using two endpoints, including closed-form D runs. [H272ResetSweep](H272ResetSweep.lean) certifies an entire reset interval once, not once per starting rank. [H272ResetPhase](H272ResetPhase.lean) combines a list of sound sweep summaries, checks interval containment, and applies an arbitrary number of identical rank-stride repeats. [generate_reset.py](generate_reset.py) is an untrusted exact-integer interval discovery generator; cache entries never replace proof checks. Pilot: 1000 blocks use 2677 distinct sweeps, 8048 cache hits; discovery took 0.57 s, compared with 3.69 s in the earlier two-dimensional region prototype (different phase segmentation; not an exact equal-work speedup). A 100-block direct certificate reached (22,19327408686) before the larger continuation.
+
+Reproduce in a directory containing these sources and Agent33's pinned H272RankBound.lean (Git blob ba71724d6e63ca30445bfa9d67c80d462f68b3ee):
+
+```sh
+export LEAN_PATH=.
+for f in H272RankBound H272Region H272RegionBlocks H272RegionLoop H272ResetLine H272ResetSweep H272ResetPhase; do
+  lean -o "$f.olean" "$f.lean" || exit 1
+done
+python3 generate_reset.py 6 6440847205 68719476736 1000 H272Reset1000 . --compact --shard 100 --batch 100
+while read -r hash file; do test "$(git hash-object "$file")" = "$hash" || exit 1; done < reset-middle.blob-hashes
+for i in $(seq 0 26); do f=H272Reset1000Table$i; lean -o "$f.olean" "$f.lean" || exit 1; done
+for i in $(seq 0 9); do f=H272Reset1000Part$i; lean -o "$f.olean" "$f.lean" || exit 1; done
+lean H272Reset1000.lean
+```
+
+The 38 exact checked source hashes are in [reset-middle.blob-hashes](reset-middle.blob-hashes); bulky generated sources are regenerated. All theorem inputs use the exact pinned arithmetic aStep. No source-level external machine theorem is claimed here.
+
+## New canonical reset-to-reset ancestry obstruction
+
+The previous deep-barrier theorem allowed long prepared nonreset pasts. The new [H272CanonicalAncestry](H272CanonicalAncestry.lean), [H272CanonicalPredecessor](H272CanonicalPredecessor.lean), and [H272CanonicalFamily](H272CanonicalFamily.lean) establish **three consecutive genuine canonical X reset-to-reset ancestors**, uniformly at arbitrarily high rank, of a divergent seed from the prior barrier family.
+
+Let S=a+b, e=3b−S. On the low-side section S≡3, b≡1 (mod 4), UDVD sends (S,e) to (S+24,16e−360) under S≥100, e≤24, S+16e≥339. Thus e after j cycles is 24+16^j(e−24). The exit UDVX is valid when S+4e≥69 and S+16e≤333 (with the same section, S≥100 and e≤24); it resets to a=22 at rank S+41.
+
+Write T=84·2^k−3k, d=3k+44+24j. For k≡0 (mod 4), 2^k≥4, δ≥0 divisible by four and q=δ+d, the exact path D^(k+1) (UDVD)^j UDVX connects reset rank T−q to T−δ provided
+
+* q≤28·2^k+8;
+* 8q·16^j≤T−δ−14;
+* T−δ+10≤32q·16^j.
+
+Take h≥0, F=16^h, k=80F, j=20F−h−2, d=720F−24h−4. Then 2^k=256F·16^j, and all conditions hold for q=td, δ=(t−1)d, t=1,2,3. Consequently the four reset ranks T−3d,T−2d,T−d,T are distinct, positive at arbitrary high scale and all divisible by four, so each has a=22,b≡2 (mod 4). The final T is exactly the earlier divergent seed's rank. These are actual arithmetic paths, not merely residue matches. This is a uniform infinite family, not finite extrapolation. It excludes canonical predecessor-depth tests of depth up to three as sufficient conditions for global termination; it does **not** establish arbitrary reset-depth obstruction or genuine blank ancestry.
+
+Compile these three modules after H272ResetSweep.lean. All the printed axioms of the new theorems are standard (propext, Classical.choice, Quot.sound), including `family_arbitrarily_high`. Source hashes: H272CanonicalAncestry aafe151317b79e89a56169e315ce356df46c604d, H272CanonicalPredecessor 3e2f0d575fb3d064d2dd24eb325268c49fb7d9e5, H272CanonicalFamily 749138167620ca7e23c2773d0b56b955683122b5.
 
 ## Rank-only shortcut is false
 
@@ -46,4 +86,4 @@ All four printed axiom profiles in this module contain only propext, Classical.c
 
 [H272PositiveClock.lean](H272PositiveClock.lean) proves the clock numerator of every invariant-preserving arithmetic transition is at least 6. Induction gives a lower bound of 6 times the macro count, and `unbounded_clock` proves that unbounded reachable rank forces arbitrarily large clock numerators. Exact source blob 270786e7a36a474f921972ccbe4e729a23b62c8e, checked with standard axioms only. Physical nonhalting for the prepared configurations requires the source macro simulation; this is not a blank-orbit decision.
 
-**Next decision edge:** optimize region reuse and source-boundary intake for the intervening orbit, not further disconnected finite scans or universal rank-only barriers. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
+**Next decision edge:** exploit interval reuse and the actual long repeated reset phases to bridge the intervening orbit; a root-restricted invariant must distinguish the explicit divergent canonical ancestors. Do not rely on universal rank/residue or shallow predecessor tests. Do not claim full H272 closure from this suffix. Agent33's endpoint-to-raw adapter and Agent30's Raw133 path remain the receiving interface. The earlier exact-score adapter is a distinct conditional route.
