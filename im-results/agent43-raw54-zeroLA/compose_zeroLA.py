@@ -30,7 +30,7 @@ def module(move):
 def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
-def merge(inputs, runs, out):
+def merge(inputs, runs, out, anchor_override=None):
     out.mkdir(parents=True, exist_ok=False)
     variants, receipts, revisions, base = {}, {}, set(), None
     for move, run in sorted(runs.items(), key=lambda item: int(item[1]), reverse=True):
@@ -111,7 +111,9 @@ def merge(inputs, runs, out):
         return {n: selected[n] for n in relevant}, reusable & relevant
 
     best = None
-    for anchor in receipts:
+    if anchor_override is not None:
+        assert anchor_override in receipts
+    for anchor in ([anchor_override] if anchor_override is not None else receipts):
         chosen, reusable = choose(anchor)
         score = (len(reusable), -len(chosen))
         print("Anchor", anchor, "reuse", len(reusable), "rebuild", len(chosen)-len(reusable), flush=True)
