@@ -42,7 +42,7 @@ function dfs(r,stride,a,b,c,d,p,h,f,w){
    }
  }
  const H=linear(c,d,p%2===0?2n:4n);
- if(H){const [j,q]=H;dfs(r+stride*j,stride*q,a+b*j+(c+d*j)/2n,b*q+d*q/2n,(c+d*j)/2n,d*q/2n,p+1,h+1,f,w+"H")}
+ if(H){const [j,q]=H;dfs(r+stride*j,stride*q,a+b*j+(c+d*j)/2n+7n,b*q+d*q/2n,(c+d*j)/2n,d*q/2n,p+1,h+1,f,w+"H")}
  const F=linear(a,b,p%2===0?8n:4n);
  if(F){const [j,q]=F;dfs(r+stride*j,stride*q,(a+b*j)/4n,b*q/4n,c+d*j+3n*(a+b*j)/4n+42n,d*q+3n*b*q/4n,p+2,h,f+1,w+"F")}
 }
