@@ -11,6 +11,11 @@ on:
         required: false
         default: false
         type: boolean
+      depth_free_only:
+        description: Compile and audit the signed arbitrary-length depth-free source adapter
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -28,7 +33,7 @@ jobs:
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check new arithmetic
-        if: ${{ !inputs.ternary_suffix_only }}
+        if: ${{ !inputs.ternary_suffix_only && !inputs.depth_free_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -49,6 +54,7 @@ jobs:
         shell: bash
         env:
           TERNARY_ONLY: ${{ inputs.ternary_suffix_only }}
+          DEPTH_FREE_ONLY: ${{ inputs.depth_free_only }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -74,7 +80,17 @@ jobs:
             subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True)
             active.remove(name)
             done.add(name)
-          if os.environ.get('TERNARY_ONLY') == 'true':
+          if os.environ.get('DEPTH_FREE_ONLY') == 'true':
+            build('DepthFreeSource')
+            audit=subprocess.run(['lean',str(roots[0]/'DepthFreeSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
+            print(audit,flush=True)
+            names=['source_depth_free_fatal','source_depth_free_direct_fatal','source_depth_free_even_fatal','source_depth_free_even_return','source_depth_free_odd_exit','source_depth_free_initial','source_depth_free_chain','source_depth_free_weight_bound']
+            for name in names:
+              m=re.search(r"'CascadeFastReturn\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+              if not m: raise RuntimeError('missing target '+name)
+              if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
+            print('PASS: 8 exact signed depth-free source declarations')
+          elif os.environ.get('TERNARY_ONLY') == 'true':
             build('TernarySuffixSource')
             build('EvenReturnBudget')
             build('LongOddEvenReturn')
