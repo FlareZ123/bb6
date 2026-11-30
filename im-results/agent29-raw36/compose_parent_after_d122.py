@@ -186,6 +186,7 @@ def main():
         "status": "source-checked conditional Raw36 parent interface after complete D122 Cover",
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"],
                                                    cwd=REPO, text=True).strip(),
+        "bridge_source_revision": os.environ.get("BRIDGE_SOURCE_REVISION"),
         "d122": d122,
         "raw36_parent": RAW36_TABLE,
         "raw36_parent_theorem": "BB6.Agent29Raw36D122Parent.parent_cover_from_five_direct_and_full_d122",
