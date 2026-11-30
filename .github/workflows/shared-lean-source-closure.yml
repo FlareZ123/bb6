@@ -1154,6 +1154,11 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
           python im-results/agent31-three-hole-tnf/generate_four_hole.py
+      - name: Merge exact source-accepted Raw40 E1 child closures
+        if: ${{ inputs.root == 'im-results/agent42-raw40-crossing-splice/Raw40E1AcceptedThirty.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent42-raw40-crossing-splice/merge_e1_accepted.sh
       - name: Merge accepted Raw55 0LF exact child closures
         if: ${{ inputs.root == 'im-results/agent25-raw55/Raw55OLFUnion.lean' }}
         env:
@@ -2015,6 +2020,13 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1AcceptedThirty.lean" ]]; then
+            overrides+=(--source-root /tmp/raw40-e1-accepted/merged/compiled)
+            overrides+=(--override FastBiDFA=/tmp/raw40-e1-accepted/merged/compiled/FastBiDFA.lean)
+            precompiled+=(--precompiled-manifest /tmp/raw40-e1-accepted/merged/manifest.json --precompiled-dir /tmp/raw40-e1-accepted/merged/compiled)
+            provenance+=(--provenance-input /tmp/raw40-e1-accepted/merged/manifest.json)
+            provenance+=(--provenance-input im-results/agent42-raw40-crossing-splice/merge_e1_accepted.sh)
+          fi
           if [[ "$PROOF_ROOT" == "im-results/agent15-raw140-canonical37/Raw140FinalFourCovers.lean" ]]; then
             overrides+=(--override BlockMacro=im-results/agent13-block-far/BlockMacro.lean)
             overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
