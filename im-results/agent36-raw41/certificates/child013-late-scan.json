@@ -1,0 +1,33 @@
+{
+  "method": "exact C++ blank prefix simulator; discovery only",
+  "proof_status": "not a Lean theorem",
+  "limit": 100000000,
+  "studied": 3,
+  "late_count": 0,
+  "rows": [
+    {
+      "canonical_index": 13,
+      "leaf": 86,
+      "status": "UNRESOLVED",
+      "first_hole_time_or_limit": 100000000,
+      "hole_slot_or_current_slot": 0,
+      "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"
+    },
+    {
+      "canonical_index": 13,
+      "leaf": 167,
+      "status": "UNRESOLVED",
+      "first_hole_time_or_limit": 100000000,
+      "hole_slot_or_current_slot": 3,
+      "table": "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"
+    },
+    {
+      "canonical_index": 13,
+      "leaf": 233,
+      "status": "UNRESOLVED",
+      "first_hole_time_or_limit": 100000000,
+      "hole_slot_or_current_slot": 8,
+      "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"
+    }
+  ]
+}
