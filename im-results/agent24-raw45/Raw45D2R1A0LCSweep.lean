@@ -229,7 +229,9 @@ private theorem finishBaseOdd (n : Nat) :
       have hr : [true]++rep I (n+2) = rep I (n+2)++[true] := by
         simpa only [I,List.cons_append,List.nil_append] using rotate true [true] (n+2)
       change [true]++(rep I (n+2)++[true]) = _
-      rw [← List.append_assoc,hr,List.append_assoc,rep_snoc]
+      rw [← List.append_assoc,hr,List.append_assoc]
+      change rep I (n+2) ++ I = rep I (n+3)
+      rw [rep_snoc]
       rfl
     change SideEq (true::(rep I (n+2)++B .fBase1)) (rep I (n+3))
     rw [e]

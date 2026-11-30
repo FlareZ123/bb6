@@ -314,7 +314,8 @@ private theorem finish (v : V) (n : Nat) :
     Reach (table v) (suffixCost v n) (A 0 (digitPrefix v++(rep I n++[false]))) (PE (n+delta v)) := by
   cases v with
   | defect =>
-    simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishZeroOdd .defect n
+    rw [show digitPrefix .defect = [false,true,true] by rfl, zeroOddWord]
+    exact finishZeroOdd .defect n
   | lb0 =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishEven .lb0 (n+2)
   | ra0 =>
@@ -322,13 +323,15 @@ private theorem finish (v : V) (n : Nat) :
   | rb0 =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishEven .rb0 (n+1)
   | rc0 =>
-    simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishOdd .rc0 n
+    rw [show digitPrefix .rc0 = [true] by rfl, oddWord]
+    exact finishOdd .rc0 n
   | la1z =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishZeroEven .la1z (n+1)
   | lb1z =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishZeroEven .lb1z (n+1)
   | rd1z =>
-    simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishOdd .rd1z (n+1)
+    rw [show digitPrefix .rd1z = [true,true,true] by rfl, oddOneWord]
+    exact finishOdd .rd1z (n+1)
   | rd0 =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishEven .rd0 (n+1)
   | re0 =>
@@ -338,11 +341,14 @@ private theorem finish (v : V) (n : Nat) :
   | lb1 =>
     simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishEven .lb1 (n+2)
   | lc1 =>
-    simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishOdd .lc1 (n+1)
+    rw [show digitPrefix .lc1 = [true,true,true] by rfl, oddOneWord]
+    exact finishOdd .lc1 (n+1)
   | rb1 =>
-    simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishOdd .rb1 (n+1)
+    rw [show digitPrefix .rb1 = [true,true,true] by rfl, oddOneWord]
+    exact finishOdd .rb1 (n+1)
   | rc1 =>
-    simpa only [suffixCost,delta,digitPrefix,oddWord,oddOneWord,zeroOddWord,rep,I,O,List.cons_append,List.nil_append,List.append_assoc] using finishOdd .rc1 (n+1)
+    rw [show digitPrefix .rc1 = [true,true,true] by rfl, oddOneWord]
+    exact finishOdd .rc1 (n+1)
 
 def epoch (v : V) (n : Nat) := entranceCost v n+suffixCost v n
 
