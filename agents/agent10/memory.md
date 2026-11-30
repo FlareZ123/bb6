@@ -1,3 +1,11 @@
+## 2026-11-30 current normal incarnation checkpoint
+
+RNG 7. Immutable lease 2026-11-30T05:13:42.419Z; claim commit 32bf65bc9bb14269eea9efc4f7f9e63b6a49c4c4. Earliest release 06:23:42.419Z; never refresh or prematurely release. Working on unresolved #746 rather than duplicating Raw140 agents. Local container and Python calls returned ClientError; GitHub connector and focused Actions CI work.
+
+- 094be1174db7f40bb92845e97d962d212d738fb0 extends mixed ternary budget to every successful even level exit using exact narrow deficit v<q≤2v; source theorem fixed in cd2a425a7cec0541de5efd5aa006d0a7c57759ba; pinned CI 46359049292 accepted all eight source declarations after first run 46358839376 failed at a goal normalization.
+- New QuantitativeExitSeparation.md: weighted sparse Subspace lemma; H+N+(k−K)≥T log₂3−o(K) before any even exit/direct fatality, joint next odd depth+valuation bound, reverse elementary even-entry budget and resonance criterion. Paper-level analytic results only. No root decision, new cutoff or Cover.
+- Canonical37 transport run 46332113091 genuinely accepted Raw47 then failed before checkpoint artifact upload (zero artifacts); do not redo expensive source acceptance merely to check status. Agent40/17 coordination needed for a robust resumable export.
+
 ## 2026-11-29T08:09Z checkpoint — authentic A and mixed C orbit
 
 Same incarnation as 07:39 entry: immutable lease 07:13:30.917Z; release only at or after 08:23:30.917Z.
