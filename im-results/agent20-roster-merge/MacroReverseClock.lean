@@ -25,7 +25,7 @@ theorem PotentialRules.toRules {m t : SimpleMachine} {R : Rel}
   intro q p hr w hw
   obtain ⟨a,b,ha,hb,hal,hbl,ho⟩ := h q p hr w hw
   refine ⟨a,b,ha,hb,hal,hbl,?_,ho.localOutcome⟩
-  exact hal.trans (by simpa using Nat.mul_le_mul_left limit (show 1 ≤ b by omega))
+  exact Nat.le_trans hal (by simpa using Nat.mul_le_mul_left limit (show 1 ≤ b by omega))
 
 /-- A successful rooted prefix transports existential halting in both directions,
     irrespective of the prefix lengths or potential credit. -/
