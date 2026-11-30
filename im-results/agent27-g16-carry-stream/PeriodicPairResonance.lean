@@ -89,12 +89,10 @@ theorem late_periodic_exception (H N p b r j : Nat)
   let A : Int := 2*(W+(H:Int)*V)+(H:Int)*(2:Int)^r+l*(H:Int)*(2:Int)^(r+1)
   have hmain : L=(H:Int)*(2:Int)^j+(2:Int)^b*A := by
     have h := congrArg (fun x:Int => (H:Int)*x) hm
-    dsimp only at h
     rw [Int.pow_add,show b+r+1=b+(r+1) by omega,Int.pow_add] at h
     dsimp [L,A]
     simp only [Int.pow_succ,Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at h ⊢
     have hw' := congrArg (fun x:Int => 2*x) hw
-    dsimp only at hw'
     simp only [Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at hw'
     omega
   obtain ⟨C,hC,hA⟩ := phase_odd_factor N r hN hr W V l htr
@@ -112,7 +110,7 @@ theorem late_periodic_exception (H N p b r j : Nat)
     rw [hC'] at h
     dsimp [A] at h
     dsimp [z,y]
-    simp only [Int.pow_succ,Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_neg,Int.neg_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at h ⊢
+    simp only [Int.pow_succ,Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_neg,Int.neg_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm,Int.mul_one,Int.one_mul] at h ⊢
     omega
   have hZ : z+V=(2:Int)^r*y := by dsimp [z]; omega
   have hn : (H:Int)≠0 := by omega
