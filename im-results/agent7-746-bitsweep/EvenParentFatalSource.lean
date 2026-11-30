@@ -5,12 +5,13 @@ namespace CascadeFastReturn
 open CascadeBitSweep
 
 /-- Exact arithmetic extracted from a genuine even entry and odd reset. -/
-theorem even_parent_odd_source_data (j a entry h u m : Nat)
+theorem even_parent_odd_source_data_exact (j a entry h u m : Nat)
     (ha : firstFailIndex a=j) (hae : bitOutcome a=some entry)
     (heven : (a+j)%2=0) (hentry : firstFailIndex entry=j+1)
     (hpath : SameLevelPath (j+1) entry h m)
     (ho : bitOutcome h=some u) (hodd : (h+(j+1))%2=1) :
     ∃ delta D P t d : Nat,
+      t=(stripTwos (4*2^(j+1)+(h+(j+1))/2+3)).1 ∧
       j+4≤delta ∧ delta≤2*(j+1)+4 ∧
       2^((j+1)+2)+delta=2^m*D ∧ D%2=1 ∧
       2*P+D=2^((j+1)+4)+2*(j+1)+5 ∧
@@ -62,7 +63,22 @@ theorem even_parent_odd_source_data (j a entry h u m : Nat)
     exact CascadeResetInverse.odd_output_equation t d hdodd hP7
   have hraise := bitOutcome_odd_address_increases h u ho (by rw [hk]; exact hodd)
   rw [hk] at hraise
-  exact ⟨delta,D,P,t,d,hlo,by omega,hD,hDodd,hP,hfactor,hPupper,by omega,hxeq⟩
+  exact ⟨delta,D,P,t,d,rfl,hlo,by omega,hD,hDodd,hP,hfactor,hPupper,by omega,hxeq⟩
+
+theorem even_parent_odd_source_data (j a entry h u m : Nat)
+    (ha : firstFailIndex a=j) (hae : bitOutcome a=some entry)
+    (heven : (a+j)%2=0) (hentry : firstFailIndex entry=j+1)
+    (hpath : SameLevelPath (j+1) entry h m)
+    (ho : bitOutcome h=some u) (hodd : (h+(j+1))%2=1) :
+    ∃ delta D P t d : Nat,
+      j+4≤delta ∧ delta≤2*(j+1)+4 ∧
+      2^((j+1)+2)+delta=2^m*D ∧ D%2=1 ∧
+      2*P+D=2^((j+1)+4)+2*(j+1)+5 ∧
+      P=2^t*d ∧ P≤8*2^(j+1) ∧
+      j+2≤firstFailIndex u ∧ 2*u+5=3^(t+1)*d := by
+  obtain ⟨delta,D,P,t,d,_,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
+    even_parent_odd_source_data_exact j a entry h u m ha hae heven hentry hpath ho hodd
+  exact ⟨delta,D,P,t,d,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩
 
 /-- Every same-level depth and outgoing valuation, directly on the source. -/
 theorem even_parent_odd_no_direct_fatal (j a entry h u m : Nat)
