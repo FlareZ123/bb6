@@ -1,0 +1,94 @@
+name: Agent29 Raw36 D122 parent integration
+
+on:
+  workflow_dispatch:
+    inputs:
+      d122_run_id:
+        description: "Successful recent-accept D1=22 child=all run"
+        required: true
+        type: string
+        default: "46363982710"
+      prepare_run_id:
+        description: "Successful recent-prepare run supplying the exact source revision"
+        required: true
+        type: string
+        default: "46329561306"
+      d101_run_id:
+        description: "Accepted D101 producer run used to reconstruct the six-live Raw36 parent"
+        required: true
+        type: string
+        default: "46154682785"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim SDK disk for authenticated Lean closures
+        run: |
+          set -euo pipefail
+          df -h /
+          for p in /usr/local/lib/android /usr/share/dotnet /usr/local/share/powershell; do
+            if [[ -d "$p" ]]; then sudo rm -rf "$p"; fi
+          done
+          df -h /
+      - name: Require successful D122 and preparation runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D122_RUN: ${{ inputs.d122_run_id }}
+          PREPARE_RUN: ${{ inputs.prepare_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$D122_RUN" =~ ^[0-9]+$ && "$PREPARE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$D122_RUN" \
+            --jq '[.conclusion,.path] | @tsv' > /tmp/d122-run.tsv
+          IFS=$'\t' read -r conclusion workflow < /tmp/d122-run.tsv
+          [[ "$conclusion" == success && "$workflow" == '.github/workflows/agent7-raw36-direct-proof.yml' ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREPARE_RUN" \
+            --jq '[.conclusion,.path] | @tsv' > /tmp/d122-prepare.tsv
+          IFS=$'\t' read -r conclusion workflow < /tmp/d122-prepare.tsv
+          [[ "$conclusion" == success && "$workflow" == '.github/workflows/agent7-raw36-direct-proof.yml' ]]
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Compose and source-check the five-live Raw36 parent interface
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D122_RUN: ${{ inputs.d122_run_id }}
+          PREPARE_RUN: ${{ inputs.prepare_run_id }}
+          D101_RUN: ${{ inputs.d101_run_id }}
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          python -m py_compile im-results/agent29-raw36/compose_parent_after_d122.py
+          python -u im-results/agent29-raw36/compose_parent_after_d122.py \
+            --d122-run "$D122_RUN" \
+            --prepare-run "$PREPARE_RUN" \
+            --d101-run "$D101_RUN" \
+            --inputs /tmp/d122-parent-archives \
+            --work /tmp/d122-parent-work 2>&1 | tee /tmp/d122-parent-bridge.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw36-parent-live5-after-d122
+          path: |
+            /tmp/d122-parent-work/raw36-parent-live5-after-d122.json
+            /tmp/d122-parent-work/raw36-parent-live5-after-d122.log
+            /tmp/d122-parent-work/d122-imported-audit.log
+            /tmp/d122-parent-work/raw36-live6-after-d101.json
+            /tmp/d122-parent-work/d101-live6-source.log
+            /tmp/d122-parent-work/Raw36ParentLive6D101.lean
+            /tmp/d122-parent-work/Raw36ParentLive6D101.olean
+            /tmp/d122-parent-work/Raw36ParentLive5AfterD122.lean
+            /tmp/d122-parent-work/Raw36ParentLive5AfterD122.olean
+          if-no-files-found: warn
+          retention-days: 60
