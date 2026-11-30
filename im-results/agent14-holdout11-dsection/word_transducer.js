@@ -1,0 +1,205 @@
+/*
+ * H011 marker-five restricted return transducer.
+ * Nearest-first binary words, with implicit zero padding at EOF.
+ * Each rule is a direct prefix-word translation of one of the
+ * source-proved D0CapGrammar / D0CapRestart constructors.
+ *
+ * Deliberate restriction: a zero/short-two restart is accepted only
+ * when the inner augmented normal output starts 111100. Then its
+ * plain reparse is plainFour 0, at cost 15. No general restart is
+ * presumed safe. A failed transducer path is inconclusive.
+ */
+"use strict";
+const S="111100", P="001111", F="1111", K="00001111", J="00110011";
+const rules=[];
+function rule(mode,n,g,pre,rep,post,child,extra={}) {
+  rules.push({mode,tail:"1".repeat(n)+"0".repeat(g),pre,rep,post,child,loop:true,virtual:"",drop:"",...extra});
+}
+const C="copy";
+rule("AN",4,2,"",S,F,C);
+rule("PN",4,2,"",P,"",C);
+for(const m of ["AT","PT"]) rule(m,6,3,"",P,P,C);
+rule("AT",2,7,"",P,P,C);
+rule("PT",8,7,"",P,P+P,C);
+rule("AN",2,4,"",S,S,"AN");
+rule("AT",2,4,"",P,P,"AT");
+rule("PN",8,4,"",P,P+"00","AN");
+rule("PT",8,4,"",P,P+P,"AT");
+rule("AN",2,2,"",S,F,"AN");
+rule("PN",8,2,"00",S,F,"AN");
+rule("AT",2,2,"","",F,"AT",{loop:false});
+rule("AT",8,2,"00",S,F+F,"AT");
+rule("PT",8,2,P,"",F,"AT",{loop:false});
+rule("PT",14,2,P+"00",S,F+F,"AT");
+rule("PT",2,2,"","",F,"AT",{loop:false});
+// Exactly one zero: consume the next 1 and feed it back together
+// with the four virtual ones required by zeroOneJump.
+rule("AT",6,1,"",P,"00","AN",{tail:"11111101",virtual:"11111"});
+rule("AN",6,1,F,P,"","AT",{tail:"11111101",virtual:"11111"});
+rule("PT",6,1,"",P,"00","AN",{tail:"11111101",virtual:"11111"});
+rule("PN",6,1,"",P,"","AT",{tail:"11111101",virtual:"11111"});
+rule("AN",6,2,F,P,K,"PN");
+rule("AT",6,2,"",P,J,"PT");
+rule("PN",6,2,"",P,K,"PN");
+rule("PT",6,2,"",P,J,"PT");
+// Certified restricted restart: plainFour 0 on the first-pass output.
+rule("AN",6,2,F,P,P+K,"AN",{tail:"111111001100",drop:S});
+rule("PN",6,2,"",P,P+K,"AN",{tail:"111111001100",drop:S});
+rule("AT",4,1,"",P,K,"PN");
+rule("AN",4,1,"","","110011","PT",{loop:false});
+rule("AN",10,1,F,P,J,"PT");
+rule("PT",10,1,"",P,P+K,"PN");
+rule("PN",10,1,"",P,J,"PT");
+rule("PT",4,1,"","",K,"PN",{loop:false});
+
+function rawGraph(){
+ const names=["top","AN","AT","PN","PT",C], g=names.map(()=>[]);
+ const id=s=>names.indexOf(s);
+ const node=s=>{names.push(s);g.push([]);return names.length-1};
+ const edge=(u,v,read="",write="",virtual="",drop="")=>g[u].push({v,read,write,virtual,drop});
+ edge(id("top"),id("AN"),"",F);
+ edge(id("top"),id("AT"),"",S+F,"","00");
+ for(const [i,r] of rules.entries()){
+   const a=node("rule"+i), b=node("call"+i);
+   edge(id(r.mode),a,"",r.pre);
+   if(r.loop)edge(a,a,"111111",r.rep);
+   edge(a,b,r.tail,r.post);
+   edge(b,id(r.child),"","",r.virtual,r.drop);
+ }
+ edge(id(C),id(C),"0","0");
+ edge(id(C),id(C),"1","1");
+ return {g,names,copy:id(C)};
+}
+function eatDrop(out,drop) {
+ let k=Math.min(out.length,drop.length);
+ if(out.slice(0,k)!==drop.slice(0,k))return null;
+ return [out.slice(k),drop.slice(k)];
+}
+// Macro edge graph. A transition may elect to read implicit zero bits
+// only at physical EOF: all future external input reads are disabled.
+function transducer(){
+ const raw=rawGraph(), states=[], edges=[], accept=[], idx=new Map();
+ const add=(q,v,d,e)=>{
+   const key=[q,v,d,e?1:0].join("|");
+   if(!idx.has(key)){idx.set(key,states.length);states.push({q,v,d,e});edges.push([])}
+   return idx.get(key);
+ };
+ add(0,"","",false);
+ for(let i=0;i<states.length;i++){
+   const {q,v,d,e}=states[i];
+   accept[i]=q===raw.copy && v==="" && /^0*$/.test(d);
+   if(q===raw.copy&&e)continue;
+   for(const a of raw.g[q]){
+     let read=a.read, virt=v;
+     const k=Math.min(read.length,virt.length);
+     if(read.slice(0,k)!==virt.slice(0,k))continue;
+     read=read.slice(k);virt=virt.slice(k);
+     const o=eatDrop(a.write,d);if(!o)continue;
+     const [out,dd]=o, v2=a.virtual+virt, d2=a.drop+dd;
+     // The virtual and drop buffers are finite by construction.
+     if(v2.length>5||d2.length>6)throw Error("unbounded buffer "+v2+" "+d2);
+     if(e){
+       if(!/^0*$/.test(read))continue;
+       edges[i].push({v:add(a.v,v2,d2,true),read:"",out});
+     }else{
+       edges[i].push({v:add(a.v,v2,d2,false),read,out});
+       // A truncated macro input can consume implicit zero padding.
+       for(let j=0;j<read.length;j++){
+         if(/^0+$/.test(read.slice(j)))edges[i].push({v:add(a.v,v2,d2,true),read:read.slice(0,j),out});
+       }
+     }
+   }
+ }
+ return {states,edges,accept};
+}
+// Expand read labels into one-bit transitions. Output can be a string.
+function expand(t){
+ const g=t.edges.map(()=>[]),a=t.accept.slice();
+ for(let i=0;i<t.edges.length;i++)for(const e of t.edges[i]){
+   let u=i;
+   for(let j=0;j<e.read.length-1;j++){const z=g.length;g.push([]);a.push(false);g[u].push({v:z,c:+e.read[j],out:""});u=z}
+   g[u].push({v:e.v,c:e.read.length?+e.read[e.read.length-1]:-1,out:e.out});
+ }
+ return {g,a};
+}
+// DFA object {delta:[[q0,q1],...], accept:[bool,...], start:int}.
+function run(d,w){let q=d.start;for(const b of w)q=d.delta[q][+b];return q}
+function accepts(d,w){return d.accept[run(d,w)]}
+function liveStates(d){
+ const rev=d.delta.map(()=>[]), live=d.accept.slice(), queue=[];
+ for(let q=0;q<d.delta.length;q++){for(const v of d.delta[q])rev[v].push(q);if(live[q])queue.push(q)}
+ for(let i=0;i<queue.length;i++)for(const v of rev[queue[i]])if(!live[v]){live[v]=true;queue.push(v)}
+ return live;
+}
+function minimize(d){
+ // Moore refinement; state counts in this experiment are modest.
+ let cl=d.accept.map(x=>x?1:0), prev=-1;
+ while(true){
+   const keys=new Map(),ncl=[];
+   for(let q=0;q<cl.length;q++){
+     const k=[cl[q],cl[d.delta[q][0]],cl[d.delta[q][1]]].join(",");
+     if(!keys.has(k))keys.set(k,keys.size);
+     ncl[q]=keys.get(k);
+   }
+   cl=ncl;if(keys.size===prev)break;prev=keys.size;
+ }
+ const reps=[];for(let q=0;q<cl.length;q++)reps[cl[q]]=q;
+ return {start:cl[d.start],delta:reps.map(q=>d.delta[q].map(v=>cl[v])),accept:reps.map(q=>d.accept[q])};
+}
+function preimage(t,d,limit=20000){
+ const N=d.delta.length,live=liveStates(d),cache=new Map();
+ function outgoing(x){
+   if(cache.has(x))return cache.get(x);
+   const q=Math.floor(x/N),r=x%N, a=[[],[],[]];
+   for(const e of t.g[q]){
+     let s=r;for(const c of e.out)s=d.delta[s][+c];
+     if(live[s])a[e.c+1].push(e.v*N+s);
+   }
+   cache.set(x,a);return a;
+ }
+ function closure(xs){
+   const s=new Set(xs),q=[...s];
+   for(let i=0;i<q.length;i++)for(const y of outgoing(q[i])[0])if(!s.has(y)){s.add(y);q.push(y)}
+   return q.sort((a,b)=>a-b);
+ }
+ const states=[], map=new Map(), delta=[],accept=[];
+ function add(s){
+   const key=s.join(",");
+   if(!map.has(key)){if(states.length>=limit)throw Error("preimage subset limit "+limit);map.set(key,states.length);states.push(s)}
+   return map.get(key);
+ }
+ add(closure(live[d.start]?[d.start]:[]));
+ for(let i=0;i<states.length;i++){
+   const s=states[i],b=[[],[]];
+   accept[i]=s.some(x=>t.a[Math.floor(x/N)]&&d.accept[x%N]);
+   for(const x of s){const a=outgoing(x);b[0].push(...a[1]);b[1].push(...a[2])}
+   delta[i]=b.map(z=>add(closure(z)));
+ }
+ const md=minimize({delta,accept,start:0});
+ return {dfa:md,raw:states.length,products:cache.size};
+}
+function counterexample(a,b){
+ const N=b.delta.length,init=a.start*N+b.start,q=[init],prev=new Map([[init,null]]);
+ for(let i=0;i<q.length;i++){
+   const x=q[i],u=Math.floor(x/N),v=x%N;
+   if(a.accept[u]&&!b.accept[v]){
+     let w="",z=x;while(prev.get(z)!==null){const [p,c]=prev.get(z);w=c+w;z=p}return w;
+   }
+   for(let c=0;c<2;c++){const y=a.delta[u][c]*N+b.delta[v][c];if(!prev.has(y)){prev.set(y,[x,c]);q.push(y)}}
+ }
+ return null;
+}
+function intersection(a,b){
+ const N=b.delta.length,states=[],map=new Map(),delta=[],accept=[];
+ const add=(u,v)=>{const x=u*N+v;if(!map.has(x)){map.set(x,states.length);states.push(x)}return map.get(x)};
+ add(a.start,b.start);
+ for(let i=0;i<states.length;i++){
+   const x=states[i],u=Math.floor(x/N),v=x%N;
+   accept[i]=a.accept[u]&&b.accept[v];delta[i]=[0,1].map(c=>add(a.delta[u][c],b.delta[v][c]));
+ }
+ return minimize({delta,accept,start:0});
+}
+function val(w){let n=0n;for(let i=w.length-1;i>=0;i--)n=2n*n+BigInt(w[i]);return n}
+function word(n){return n===0n?"":n.toString(2).split("").reverse().join("")}
+const all={start:0,delta:[[0,0]],accept:[true]};
+module.exports={rules,transducer,expand,minimize,preimage,counterexample,intersection,accepts,run,all,val,word};
