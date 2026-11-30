@@ -235,3 +235,7 @@ inverse and nonperiodicity obstruction clarify which arithmetic
 approaches can be useful. No finite simulation, heuristic sink
 probability, or periodic residue approximation supplies a
 blank-root verdict. The exact BB(6) maximum remains open.
+
+## Lean status (2026-11-30 01:10 UTC)
+
+The arithmetic `FloorClock.lean` source closure passed on Lean 4.36.0-rc2 in [run 46330980738](https://github.com/FlareZ123/bb6/actions/runs/46330980738), head `388488e47db84529c1d9cd0acad081071a2e3ed3`. This verifies the floor-clock quotient and first-return reachability theorem against the transcribed arithmetic rules. It is not a new original-source nonhalting theorem. The additional `ClockIntervals.lean` interval/inverse formalization has separate queued run 46331476265; no acceptance claimed for that file yet.
