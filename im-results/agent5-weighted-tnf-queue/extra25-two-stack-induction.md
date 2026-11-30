@@ -63,3 +63,37 @@ The left word 1 is represented as 01 with an implicit blank zero, and P1=1. The 
 An independent set-based primitive simulator replayed both elementary sweep identities and both derived return laws on both exact machines: 2,564 parameter/tail cases, up to k=7 for elementary sweeps and k=5 for derived returns, maximum checked primitive segment length 1,931. These finite checks support the derivation but are not the universal argument. For example from the blank-tail section with t=1 the positive-run costs for n=1,3,4,6,7,9,10,12 are 17,35,43,101,109,273,281,723. The proof above relies on arbitrary-word identities and strong induction, not the finite tests.
 
 Next: implement a source-level zipper version of Sweep/push and Pop, with canonical blank padding (or use the existing infinite-tape/packed correspondence); prove the mutually inductive laws and the blank seed, then generate the two literal Cover exports and register them for Extra25's exact retained parent tree. A full parent Cover must be checked independently, and only a source-connected consumer can change Raw11/global residuals.
+
+
+## Exact primitive step clocks (additional analytic consequence)
+
+Let (E_k(t)) denote the cost of the Even return and (A_k(t,j)) the cost of the Odd return, following the particular constructive proof above (not necessarily the first occurrence of its endpoint). Define integers (e_0=8, e_1=34), and for (k\ge1),
+
+```
+e_(k+1) = 3 e_k - e_(k-1) + 6.
+```
+
+The constructive return clocks are
+
+```
+E_k(t) = t + e_k                  (k >= 1)
+A_k(t,j) = t + e_k + 8 + 6j        (k >= 0).
+```
+
+Proof: the Pop cost is t+16+6j, giving A_0. The k=1 push costs 17 or 19, then the respective Pop costs (t+1)+16 or (t+1)+16+6(j+1), giving E_1 and A_1. For k>=2 the construction has push cost 3k+16+2s, then returns E_i(3) for i=1,...,k-2, E_(k-1)(1), and finally A_(k-1)(t+1,0) for Even or A_(k-1)(t+1,j+1) for Odd. The latter costs differ by 6(j+1) and the initial pushes differ by 2. Thus A_k-E_k=8+6j. Substituting gives
+
+```
+e_k = 6k+20 + sum_(i=1)^(k-2) e_i + 2 e_(k-1),    k>=2.
+```
+
+Subtract successive equations to obtain e_(k+1)=3e_k-e_(k-1)+6 for k>=2; k=1 follows from e_2=100. This proves the clocks by the same strong induction as the tape laws.
+
+Set f_k=e_k+6. Then f_0=14, f_1=40, f_(k+1)=3f_k-f_(k-1); for convenience let f_(-1)=2. The blank-to-family(k) primitive clock is exactly
+
+```
+T_k = f_(k+1) - f_(k-1) - 22 - 2k.
+```
+
+Indeed T_0=16 and T_(k+1)-T_k=A_k(1,0)+E_(k+1)(1)=f_k+f_(k+1)-2. The displayed expression satisfies that difference by the recurrence. Equivalently f_k=7 L_(2k)+19 F_(2k), with Lucas L_0=2,L_1=1 and Fibonacci F_0=0,F_1=1. Consequently T_k grows as Theta(((3+sqrt(5))/2)^k), whereas the number of nonblank cells at that section is 3k+2. The families therefore give exact exponentially separated returns with linear section support.
+
+Independent primitive replay of both tables checked the first thirteen epochs (k=0..12) at times 16,68,212,594,1598,4230,11124,29176,76440,200182,524146,1372298,3592792. At the final epoch each machine has exactly 38 marked cells (37 in the D run and one two cells left of the head). This verifies the finite sample only; the clock formula itself follows from the constructive induction above. No extra cutoff or conjectural asymptotic is used.
