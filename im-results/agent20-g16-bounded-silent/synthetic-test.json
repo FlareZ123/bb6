@@ -1,0 +1,13 @@
+{
+  "randomWords": 4000,
+  "initialStateChecks": 197544,
+  "repeatDoublings": 100000,
+  "logicalCarries": "2^100000",
+  "summary": [
+    "11",
+    "11",
+    "1",
+    "0"
+  ],
+  "fixed": "11"
+}
