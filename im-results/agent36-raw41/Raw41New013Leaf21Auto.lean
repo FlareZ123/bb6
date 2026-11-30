@@ -34,7 +34,9 @@ def cert : Cert := ⟨20,⟨0,
     List.replicate 21 Action.step,
   40,79⟩
 
-#eval decide (run0 table cert.entry ⟨0,[],[]⟩ = some (cert.family.eval 0))
+#eval (run0 table cert.entry ⟨0,[],[]⟩).map (fun z => (z.q,z.l,z.r))
+#eval let z := cert.family.eval 0; (z.q,z.l,z.r)
+#eval (traceRun table (List.replicate 3 Action.step) cert.family).map (fun r => (r.a,r.b,r.z.q,r.z.l,r.z.r))
 #eval (traceRun table cert.ops cert.family).map (fun r => (r.a,r.b,decide (r.z.norm = (cert.family.grow cert.increment).norm)))
 #eval check table cert
 
