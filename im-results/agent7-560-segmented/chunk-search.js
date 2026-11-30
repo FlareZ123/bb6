@@ -22,10 +22,16 @@ function search(N=10000000,W=2048,deadline=Infinity,probe=false){
    let S=0,P=1n,C=0n,x=n&((1n<<BigInt(W))-1n);
    while(i<N&&S<=W-(probe?43:6)){
      if(probe&&!tail.length){
-       let y=(x-2893089970569n)&((1n<<43n)-1n),v=0;
-       while(v<43&&!(y&1n)){v++;y>>=1n;}
-       if(v>best){best=v;witness={i,residue:String(x&((1n<<43n)-1n)),bitsLower:n.toString(2).length,v};}
-       if(v===43)return {i,match:true,best,witness};
+       const H=(1n<<43n)-1n,first=2893089970569n;
+       const targets=((x-first)&((1n<<33n)-1n))===0n
+         ? [513678088585n,694066715017n,first,7110747855241n,7797942622601n]
+         : [first]; // all five residues share their low 33 bits
+       for(const target of targets){
+         let y=(x-target)&H,v=0;
+         while(v<43&&!(y&1n)){v++;y>>=1n;}
+         if(v>best){best=v;witness={i,residue:String(x&H),bitsLower:n.toString(2).length,v,target:String(target)};}
+         if(v===43)return {i,match:true,best,witness};
+       }
      }
      const r=x&63n,key=tail.join(",")+":"+r;
      let q=cache.get(key);if(!q){q=rule(r,tail);cache.set(key,q);}
