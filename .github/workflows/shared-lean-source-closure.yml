@@ -145,7 +145,7 @@ permissions:
 jobs:
   source-proof:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (startsWith(inputs.preparation_profile, 'raw36-d112') || inputs.preparation_profile == 'raw36-d104') && 360 || 120 }}
+    timeout-minutes: ${{ (startsWith(inputs.preparation_profile, 'raw36-d112') || inputs.preparation_profile == 'raw36-d104') && 360 || (inputs.preparation_profile == 'raw132-branch' && inputs.root == 'im-results/agent2-raw132/Raw132LD1LE.lean') && 180 || 120 }}
     steps:
       - uses: actions/checkout@v4
       - name: Download accepted B1=0LA parent closure for B1=0RA join
@@ -3187,6 +3187,10 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Remove Raw132 branch dependency symlinks before artifact upload
+        if: ${{ always() && inputs.preparation_profile == 'raw132-branch' }}
+        run: |
+          rm -f "${{ runner.temp }}/raw132-branch/deps" "${{ runner.temp }}/raw132-branch/packed"
       - name: Remove Raw132 dependency symlinks before artifact upload
         if: ${{ always() && inputs.preparation_profile == 'raw132-rfle-1la' }}
         run: |
