@@ -2,12 +2,13 @@ import G16WeightedLeaves
 import G16Dominance
 import G16ChampionCutoff
 import G16CrossModels
+import G16DepthChampion
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
 namespace G16AllOriginal
-open BB6Coverage BB6.Agent47WeightedHalt G16CountedFamily G16OrbitBridge
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent8TNFPath BB6.Agent19HardRoot BB6.Agent47WeightedHalt G16CountedFamily G16OrbitBridge
 open G16Bridge G16AllRules G16LiteralRoutes G16WeightedLeaves G16Dominance
 open G16ChampionCutoff G16ClockBound BB6ChampionArithmetic
 
@@ -88,6 +89,17 @@ theorem champion_of_noLateHit
   exact first_hit_le_champion (c:=slow) (by constructor <;> decide) false n 0 hs
     (h n hs hb) (by decide)
 
+/-- It suffices to exclude hits above the full champion's depth threshold. -/
+theorem champion_of_noDeepHit
+    (h : ∀ n, PrefixSafe n → ¬safe (specStep (sAt n)).2 →
+      12*(sAt n).length+40≤2*G16ChampionCutoff.preLastRight 3 7 6 63) :
+    Covers (proposedTM63Moves+7) := by
+  apply (covers_iff_slow _).mpr
+  intro n hs hb
+  exact G16DepthChampion.first_hit_le_champion_of_depth (c:=slow)
+    (by constructor <;> decide) false n 0 hs hb (by decide) (h n hs hb)
+
+#print axioms champion_of_noDeepHit
 #print axioms covers_iff_slow
 #print axioms covers_iff_m10
 #print axioms covers_iff_m13
