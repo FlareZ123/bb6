@@ -5,6 +5,13 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroLDOneRD)
+    cat > block-hard.manifest <<'EOF'
+1RB---1RC0LE0RD0LD1LB1RD1RF0LC0RF0RA 8 4 2
+EOF
+    "$LEAN" -o Raw30ZeroLDOneRDGrowth.olean Raw30ZeroLDOneRDGrowth.lean
+    echo '1RB1RE1RC1LE0RD0LD1LB1RD1LC1RF---0RA Raw30ZeroLDOneRDGrowth BB6.Agent32Raw30ZeroLDOneRDGrowth never' >> extra-child.manifest
+    late_count=0 ;;
   ZeroLDZeroRE)
     cat > block-hard.manifest <<'EOF'
 1RB---1RC0LB0RD0LD1LB0RE1LD0RF1LF0LA 2 3 3
