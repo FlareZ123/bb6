@@ -9,7 +9,7 @@ Use (N=3^{2r}), (2a=N+5), (A=2^a), (E=(2r+1)a), (c=2^x), and ((A+3)P+N=A^{2r}). 
 C = d + L(5-2m)
 (L,x,d) -> (L(2^m+3), x+m, 2^m C).
 ```
-The legal-edge condition gives (D=2^m+3mid cAP+C). Let (H_2,H_3) bound the absolute values of (C-cN,3C) by (2^{H_2},2^{H_3}), strictly. At a nonroot node ((x>0)), for (r\ge3), every legal index satisfies
+The legal-edge condition gives `D = 2^m + 3` divides `cAP+C`. Let (H_2,H_3) bound the absolute values of (C-cN,3C) by (2^{H_2},2^{H_3}), strictly. At a nonroot node ((x>0)), for (r\ge3), every legal index satisfies
 ```
 5m² ≤ 5(x+1+H₂+H₃+22)m + 8(E+a)
 or
@@ -64,6 +64,14 @@ The five files restored by `python restore_high_rotation.py` contain:
 - `HighRotationRoster.lean`: `affine_coprime_three`, `all_large_correction`, `single_exception_cover` (the claim above).
 - `ShallowRotation.lean`: uniform_shallow_quadratic and its four supporting exported theorems.
 
-All 27 exported declarations checked locally in Lean 4.36.0-rc2 against verbatim required dependency declaration bodies. Only propext, Classical.choice and Quot.sound. The full unmodified dependency-closure CI gate is `agent46-needle-three.yml`, target `affine-rigidity`; its acceptance remains pending (first 22-declaration run 46326971055; expanded target checks all 27). The proof is in exact affine inverse arithmetic; it is not yet independently recompiled with the pinned upstream Cryptids source. The ordinary quadratic-width sector and the unbounded genuine-root quantifier remain. Apply the single-residue candidate generator to exact inverse search and carry the cutoff through the original high-level inverse equivalence.
+All 27 exported declarations checked locally in Lean 4.36.0-rc2 against verbatim required dependency declaration bodies. Only propext, Classical.choice and Quot.sound. The full unmodified dependency-closure CI gate is `agent46-needle-three.yml`, target `affine-rigidity`; its acceptance remains pending (first 22-declaration run 46326971055; expanded target checks all 27). The proof is in exact affine inverse arithmetic; it is not yet independently recompiled with the pinned upstream Cryptids source. The ordinary quadratic-width sector and the unbounded genuine-root quantifier remain. The candidate generator below implements the cutoff; carry the cutoff through the original high-level inverse equivalence and improve the ordinary-sector search.
+
+## Executable exact inverse cover
+
+[affine_inverse_cover.py](affine_inverse_cover.py) implements the quadratic bound with uniform strict coefficient widths across the physical interval, followed by the single-residue test and the high/low exact correction filters. A genuine history is initialized by `History(r)` and extended only with checked inverse edges. `History.cover()` gives the inclusive scan bound and optional isolated index; `History.parents()` enumerates legal parents. It uses the specialized existing root cutoff for r≥8 and the full physical interval in small cases where the relevant theorem does not apply.
+
+The exact edge check tests divisibility modulo **L D**, not merely D, so no coprimality with the history denominator is assumed. It evaluates the feeder polynomial by modular recurrence, and tests the positive-cofactor condition by sparse signed-power comparison without constructing the full feeder. It may still allocate integers of size proportional to m and the history coefficients, and the ordinary-sector scan remains exponential in r. This is a Python implementation of the mathematical cover, not a formally verified executable.
+
+Reproduce with `python test_affine_inverse_cover.py` (Python 3.10+). Local run: 10,000 deterministic sparse-sign comparisons, 107,458 direct inverse index checks, and every affine child compared with its direct integer counterpart over eight genuine histories comprising the complete reverse trees for r=1,2,3,4. All passed. These small cases are regression checks, not new holdout decisions.
 
 Raw source SHA-256 values are checked in the restoration script.
