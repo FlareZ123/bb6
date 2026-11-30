@@ -23,7 +23,7 @@ function analyze(s,x){
 }
 function run(n=35){
  const rows=[];
- sparseG16({limit:5000000}).solve(n,()=>{},(i,s,x,t,depth)=>{rows.push({i,depth,t,x,p:s.p.ev.length,N:s.q.ev.length,len:s.q.len,...analyze(s,x)});return false;});
+ sparseG16({limit:5000000,onLevel:({s,x,t,m,i})=>rows.push({i,depth:m,t,x,p:s.p.ev.length,N:s.q.ev.length,len:s.q.len,...analyze(s,x)})}).solve(n,()=>{});
  return {n:rows.length,empty:rows.filter(r=>r.empty).length,rows};
 }
 if(require.main===module)console.log(JSON.stringify(run(Number(process.argv[2]||35)),(_,v)=>typeof v==="bigint"?v.toString():v,2));
