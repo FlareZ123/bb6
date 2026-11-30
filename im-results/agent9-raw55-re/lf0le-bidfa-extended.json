@@ -1,0 +1,133 @@
+{
+  "bidfa": {
+    "845": [
+      "1RB---1RC0RF0RD0LB1LD0RE0RA1LF0LE0LA",
+      [
+        {
+          "width": 2,
+          "k": 2,
+          "c": 1,
+          "m": 1
+        },
+        {
+          "width": 2,
+          "k": 2,
+          "c": 1,
+          "m": 1
+        }
+      ],
+      [
+        150,
+        29
+      ]
+    ],
+    "1371": [
+      "1RB1RC1RC0RA0RD0LB1LD0RE1LA1LF0LE---",
+      [
+        {
+          "width": 2,
+          "k": 2,
+          "c": 1,
+          "m": 1
+        },
+        {
+          "width": 2,
+          "k": 2,
+          "c": 1,
+          "m": 1
+        }
+      ],
+      [
+        107,
+        25
+      ]
+    ],
+    "1395": [
+      "1RB1LE1RC0RB0RD0RC1LD0RE1LA1LF0LE---",
+      [
+        [
+          5,
+          1,
+          2,
+          4,
+          4
+        ],
+        [
+          5,
+          1,
+          2,
+          4,
+          4
+        ]
+      ],
+      [
+        1443,
+        140
+      ]
+    ],
+    "1633": [
+      "1RB1RC1RC1LC0RD0RA1LD0RE1LB1LF0LE---",
+      [
+        {
+          "width": 2,
+          "k": 2,
+          "c": 1,
+          "m": 2
+        },
+        {
+          "width": 2,
+          "k": 2,
+          "c": 1,
+          "m": 2
+        }
+      ],
+      [
+        89,
+        44
+      ]
+    ],
+    "1987": [
+      "1RB---1RC0RC0RD0LE1LD0RE1RA1LF0LE1LF",
+      [
+        {
+          "width": 5,
+          "k": 2,
+          "c": 2,
+          "m": 2
+        },
+        {
+          "width": 5,
+          "k": 2,
+          "c": 2,
+          "m": 2
+        }
+      ],
+      [
+        17842,
+        856
+      ]
+    ]
+  },
+  "missing": [
+    [
+      261,
+      "1RB---1RC1LB0RD0RC1LD0RE0LA1LF0LE1LA"
+    ],
+    [
+      266,
+      "1RB---1RC1LE0RD0RC1LD0RE0LA1LF0LE1LB"
+    ],
+    [
+      1388,
+      "1RB0LE1RC0RB0RD0RC1LD0RE1LA1LF0LE---"
+    ],
+    [
+      1391,
+      "1RB0RE1RC0RB0RD0RC1LD0RE1LA1LF0LE---"
+    ],
+    [
+      2628,
+      "1RB---1RC1LB0RD0RC1LD0RE1RB1LF0LE1LA"
+    ]
+  ]
+}
