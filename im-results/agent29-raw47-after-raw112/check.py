@@ -14,7 +14,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "agent32-raw42"))
+sys.path.insert(0, str(HERE.parent / "agent10-raw42-after-raw47"))
 import check_canonical39_after_raw39 as raw39
+from raw112_import_root import resolve_raw112_import_root
 
 NS = "BB6.Agent29Raw47AfterRaw112Conditional"
 REQUIRED = [
@@ -39,9 +41,7 @@ def main():
     assert predecessor["raw112_parent_theorem"] == "BB6.Agent47Raw112.parent_cover"
     assert predecessor["exact_at_champion_score"] == (
         "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score")
-    candidates = list(work.rglob("Raw112Canonical38AfterRaw39.olean"))
-    assert len(candidates) == 1, [str(p) for p in candidates]
-    linked = candidates[0].parent
+    linked, _ = resolve_raw112_import_root(work, predecessor)
     source = HERE / "Raw47Canonical37ConditionalAfterRaw112.lean"
     root, profiles = raw39.source_check(source, linked, work / "evidence", REQUIRED)
     report = {

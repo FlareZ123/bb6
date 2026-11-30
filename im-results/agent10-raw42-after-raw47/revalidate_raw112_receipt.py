@@ -16,8 +16,11 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+
+from raw112_import_root import MODULE, resolve_raw112_import_root
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -78,29 +81,53 @@ def main() -> None:
     assert len(inventory) == len(manifest["files"])
     source_row = inventory.get(CHECKPOINT_SOURCE_REL)
     assert source_row is not None, f"checkpoint omits {CHECKPOINT_SOURCE_REL}"
-    source = evidence / "Raw112Canonical38AfterRaw39.lean"
-    assert source.is_file()
-    source_sha256 = raw39.sha(source)
-    assert source.stat().st_size == source_row["size"]
+    checkpoint_source = evidence / "Raw112Canonical38AfterRaw39.lean"
+    assert checkpoint_source.is_file()
+    source_sha256 = raw39.sha(checkpoint_source)
+    assert checkpoint_source.stat().st_size == source_row["size"]
     assert source_sha256 == source_row["sha256"], "Raw112 theorem source differs from authenticated checkpoint inventory"
 
-    candidates = list(work.rglob("Raw112Canonical38AfterRaw39.olean"))
-    assert len(candidates) == 1, [str(path) for path in candidates]
-    linked = candidates[0].parent
-    assert (linked / "Raw112ClosedCover.olean").is_file()
+    # Authenticate the original canonical import root and every duplicate copy
+    # before compiling. The Raw47 sweep-extension overlay is a second copy, not
+    # the parent import root to use for this source revalidation.
+    linked, candidates = resolve_raw112_import_root(work, receipt, manifest)
+    original_root_sha256 = receipt["roots"][MODULE]
+    parent_cover_sha256 = raw39.sha(linked / "Raw112ClosedCover.olean")
 
-    root, profiles = raw39.source_check(source, linked, evidence, TARGETS)
+    # compile_one writes <source-stem>.olean into its linked directory and
+    # requires that output not to exist. Build a hard-linked import view without
+    # the existing Raw112 root, compile there, then replace every authenticated
+    # copy with the newly checked object so later consumers see one identity.
+    source = work / "Raw112Canonical38AfterRaw39.lean"
+    shutil.copy2(checkpoint_source, source)
+    revalidation_linked = work / "raw112-revalidation-linked"
+    revalidation_linked.mkdir()
+    for object_path in linked.glob("*.olean"):
+        if object_path.name == MODULE:
+            continue
+        os.link(object_path, revalidation_linked / object_path.name)
+
+    root, profiles = raw39.source_check(source, revalidation_linked, evidence, TARGETS)
+    assert root.name == MODULE
+    root_sha256 = raw39.sha(root)
     assert all(set(axioms) <= ALLOWED for axioms in profiles.values()), profiles
+
+    for candidate in candidates:
+        replacement = candidate.with_name(candidate.name + ".revalidated")
+        shutil.copy2(root, replacement)
+        os.replace(replacement, candidate)
+    shutil.rmtree(revalidation_linked)
+    source.unlink()
 
     current_revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=REPO, text=True,
     ).strip()
     roots = dict(receipt.get("roots", {}))
-    roots[root.name] = raw39.sha(root)
+    roots[MODULE] = root_sha256
     receipt["original_source_revision"] = args.original_source_revision
     receipt["source_revision"] = current_revision
-    receipt["source_sha256"] = raw39.sha(source)
-    receipt["root_olean_sha256"] = raw39.sha(root)
+    receipt["source_sha256"] = source_sha256
+    receipt["root_olean_sha256"] = root_sha256
     receipt["roots"] = roots
     receipt["theorems"] = profiles
     receipt["revalidation"] = {
@@ -116,7 +143,13 @@ def main() -> None:
         "theorem_source_checkpoint_path": CHECKPOINT_SOURCE_REL,
         "theorem_source_sha256": source_sha256,
         "checkpoint_manifest_sha256": raw39.sha(manifest_path),
+        "pre_revalidation_root_sha256": original_root_sha256,
+        "root_olean_sha256": root_sha256,
+        "raw112_parent_cover_olean_sha256": parent_cover_sha256,
+        "raw112_import_root": linked.relative_to(work).as_posix(),
+        "duplicate_object_paths": sorted(path.relative_to(work).as_posix() for path in candidates),
     }
+    resolve_raw112_import_root(work, receipt)
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(json.dumps(receipt["revalidation"], indent=2, sort_keys=True))
 

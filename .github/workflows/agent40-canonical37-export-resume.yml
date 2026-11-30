@@ -33,6 +33,11 @@ on:
         required: true
         type: string
         default: "27562269913"
+      preflight_only:
+        description: "Run focused regression tests without downloading the large acceptance checkpoint"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +48,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test Canonical37 export and Raw112 import-root selection
+        run: |
+          set -euo pipefail
+          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py im-results/agent10-raw42-after-raw47/revalidate_raw112_receipt.py im-results/agent10-raw42-after-raw47/raw112_import_root.py im-results/agent10-raw42-after-raw47/test_export_canonical37.py im-results/agent10-raw42-after-raw47/test_raw112_import_root.py im-results/agent29-raw47-after-raw112/check.py
+          python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
+          python im-results/agent10-raw42-after-raw47/test_raw112_import_root.py
+          python -m py_compile tools/canonical37_acceptance_checkpoint.py tools/canonical37_export_checkpoint.py tools/audit_lean_source_graph.py
+
   resume_canonical37_export:
+    if: ${{ inputs.preflight_only != true }}
+    needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -123,12 +146,6 @@ jobs:
               "isolated_failure_step": 43,
           }, indent=2, sort_keys=True))
           PY
-      - name: Test Canonical37 export and source recovery
-        run: |
-          set -euo pipefail
-          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py im-results/agent10-raw42-after-raw47/test_export_canonical37.py im-results/agent10-raw42-after-raw47/revalidate_raw112_receipt.py
-          python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
-          python -m py_compile tools/canonical37_acceptance_checkpoint.py tools/canonical37_export_checkpoint.py tools/audit_lean_source_graph.py
       - name: Download exact accepted Canonical37 checkpoint by artifact ID
         uses: actions/download-artifact@v4
         with:
