@@ -1,0 +1,108 @@
+# Finite classification of all newborn-pair power gates under an ultimately periodic driver
+
+**New paper-level theorem.** For any fixed ultimately periodic grouped input word, *all* possible first-even indices at which an arbitrarily large prepared pair `(x,x-3)` can produce a power-of-two top gate lie in an explicit finite computable set. The finite set has a logarithmic-in-amplitude cutoff plus at most one exceptional position per period phase. For a purely periodic word there are no late exceptions. This is a family result over **all initial x>=4**, not just the observed orbit or one parity cylinder. It is not an all-time decision of G16: a new lower driver is created at every authentic birth.
+
+The necessary Mersenne condition for a specified finite top-pair itinerary is due to [Agent 8](../agent8-g16-stream/README.md#arithmetic-obstructions). The advance here is the exact converse and a finite bound on all admissible itinerary lengths despite an unbounded, ultimately periodic input and unbounded prepared x.
+
+## 1. Grouped input and exact first-even congruence
+
+Use CarryStream's natural c convention. Combine additions before a carry into a>=0, and let u=a+c+4>=4 be the mass of the grouped input. For the first (ordinary) digit x the parity test is x+u modulo 2, since r=x+a+c-2=x+u-6. If odd then
+
+    x'=(x+u+3)/2,
+    y'=y+(x+u-3)/2.
+
+If even, the ordinary digit becomes (x+u-2)/2 and the carry reaches the top. Starting from y=x-3, validity holds for x>=4 and every odd update preserves positivity. Define
+
+    F_k = sum_(i=1..k) u_i,
+    W_k = sum_(i=1..k) 2^(i-1) u_i,
+    D = 2^k, M = 2D-1.
+
+All first k inputs are odd iff x + W_k + 3(D-1) ≡ 0 mod D. Indeed the affine odd update gives this numerator divided by D, and its divisibility by D implies every earlier divisibility by truncation modulo 2^i. The first even input is precisely at k iff
+
+    x ≡ -W_k - 3(D-1) + D/2  (mod D).
+
+Equivalently replace the last odd constant u_k+3 by the even constant u_k-2; their difference 5 at weight D/2 changes exactly the required parity. Every residue class has arbitrarily large valid x, so this specifies the exact set of x with that itinerary.
+
+A separate consequence for a purely periodic word of N groups, H=2^N-1 and W=W_N: the first even index equals
+
+    1 + v2(H(x-3)-W)
+
+unless the integer inside v2 is zero, in which case no carry ever reaches the top. Proof: the infinite 2-adic weighted sum of u is -W/H; the first k odd condition is exactly H(x-3)-W ≡ 0 mod 2^k. H is odd. This strengthens the previous complete-period divisibility bound to the exact carry position.
+
+## 2. Exact Mersenne equivalence, not just obstruction
+
+At the final even input the next top parameter Q=P+2 satisfies
+
+    D Q = (2D-1)x + D(F_k-4) - W_k - 3(D/2-1).
+
+To see this, conservation over the first k-1 odd steps gives y_{k-1}=y+x+F_{k-1}-x_{k-1}. The top gate is y_{k-1}+(x_{k-1}+u_k-2)/2. Substitute y=x-3 and the odd affine solution for x_{k-1}. Reducing modulo M, with inverse of D equal to 2, gives
+
+    Q ≡ F_k + 1 - 2W_k - D (mod M).                 (1)
+
+As x increases by D within the exact first-even residue class, Q increases by M. Since the order of 2 modulo M is precisely k+1, a power-of-two Q is possible for some valid x iff the least nonnegative residue in (1) belongs to {1,2,4,...,2^k}. In that case there are infinitely many such x: take exponent j plus arbitrarily large multiples of k+1, and solve the affine progression for x. This is an exact equivalence. No final gate valuation is assumed.
+
+## 3. Uniform bound for an ultimately periodic grouped word
+
+Let the fixed input word be U followed by W repeated forever. Use p=length(U), N=length(W)>0, H=2^N-1; let B>=4 bound every mass u_i. Write F_U,W_U for the ordinary and weighted sums of U, S,W_W for those of one period, and F_r,W_r for those of its first r entries (0<=r<N). Every k>=max(1,p) has a unique decomposition
+
+    k=p+qN+r, b=p+qN, q>=0, 0<=r<N,
+    F_k=F_U+qS+F_r,
+    H W_k = H W_U - 2^p W_W + 2^b (W_W+H W_r).
+
+Assume the Mersenne condition holds at k. There exist integers 0<=j<=k and l such that
+
+    F_k + 1 - 2W_k - 2^k = 2^j + l(2^(k+1)-1).
+
+Since W_k>=F_k and W_k<=B(2^k-1), the left side is negative, and comparison with 2^j<=2^k gives
+
+    -(B+1) <= l <= -1.
+
+Multiplying by H and rearranging gives
+
+    L = H 2^j + 2^b A,                               (2)
+    L = H(F_k+1-2W_U+l) + 2^(p+1) W_W,
+    A = 2(W_W+H W_r) + H 2^r + l H 2^(r+1).
+
+The key is **A is never zero** for any phase r and any integer l. If A=0, reducing mod H forces H | W_W (H odd). Put z=W_W/H. Because W_W≡W_r mod 2^r and H≡-1 mod 2^r, z+W_r is divisible by 2^r. But then A/H is 2^r times an odd integer, not zero. This includes r=0 and N=1.
+
+The explicit upper bound
+
+    |L| <= H B (k + 2^(p+2) + 2)
+
+follows from F_k<=kB, W_U<=B(2^p-1), W_W<=HB and |l|<=B+1.
+
+Choose any integer K>=max(1,p,N-1) such that
+
+    2^(K-N+1) > 2^(2N) B (K + 2^(p+2) + 2).        (3)
+
+Such K exists and the inequality holds for every k>=K, because the ratio of its left to right side strictly increases with k. Since b>=k-N+1 and (H+1)H<2^(2N), (3) implies
+
+    (H+1)|L| < 2^b.
+
+Suppose L≠0 in (2). Reducing (2) modulo 2^b forces j<b (otherwise L would be a nonzero multiple of 2^b with magnitude less than 2^b). Since H is odd, v2(|L|)=j, hence 2^j<=|L|. Consequently
+
+    |L-H 2^j| <= (H+1)|L| < 2^b.
+
+By (2) this forces A=0, contradiction. Therefore **every admissible k>=K must have L=0**. The cutoff is linear in period and transient lengths up to logarithmic terms, and logarithmic in mass bound B; it is not proportional to B.
+
+## 4. Exact late exceptions and their finite number
+
+If L=0, reduction mod H forces H | W_W. When this divisibility fails there are no exceptions. Otherwise set z=W_W/H, and for each phase define the positive integer
+
+    y_r=(z+W_r)/2^r.
+
+The divisibility above proves this is an integer. Equation (2) now reads 0=H 2^j+2^(b+r)H(2y_r+1+2l). Since 0<=j<=k=b+r, it requires j=k and 2y_r+1+2l=-1, that is l=-y_r-1. Substitution into L=0 yields exactly
+
+    q S = 2W_U - 2^(p+1) z + y_r - F_U - F_r.       (4)
+
+Since S>0, for each r there is at most one nonnegative integer q satisfying (4). Conversely, such a q with k>=1 gives L=0, l=-y_r-1, A=-H2^r and hence the exact Mersenne equality with j=k. No appeal to asymptotics is needed for this converse. The original l bound follows from y_r being a convex weighted average of masses in [4,B], though it is unnecessary for the converse.
+
+When p=0, the right hand side of (4) is -2z+y_r-F_r<=-z<0, since y_r <= z+F_r. Thus there are **no late exceptions for a purely periodic word**.
+
+The complete algorithm: test (1) for k=1,...,K-1; if H|W_W, also test the at most N exact candidates (4) (the converse already certifies them). If the resulting finite set is empty, no prepared newborn pair with x>=4 ever hits under this fixed input word; pairs with no first even input also cannot hit. If nonempty, each k describes infinitely many explicit hitting prepared pairs. This is stronger than deciding one given x or running a finite prefix.
+
+## 5. Reproducible check, limitations and next use
+
+[periodic-pair.js](periodic-pair.js) implements (1), (3), (4) and reconstructs exact first-even residue classes. It checks 1,000 deterministic generated ultimately periodic words, 44,944 first-even itineraries and exact forward two-digit gate computations. A concrete late exception is U=[33,20,27,38], W=[16,7], K=17, k=51, j=51. Thus dropping the transient term or assuming all late indices impossible would be false. This is an arithmetic prepared-family example, not a G16 root counterexample.
+
+The theorem is useful for classifying potential hits of each fixed lower driver, rather than attempting unbounded search over pair sizes or first-carry delays. The root problem still requires the actual relation of the lower driver and the freshly born top digit: lower words vary as the stack grows. The present theorem does not establish such a relation, permanent silence, raw-table transport, a new Cover, or the value of BB(6).
