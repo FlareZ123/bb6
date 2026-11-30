@@ -20,6 +20,7 @@ theorem down_bit_obstruction (a j S R : Nat)
       rw [show a+2=(a+1)+1 by omega,Nat.pow_succ]
       omega
     rw [Nat.mod_eq_of_lt hm]
+    intro he
     omega
   · have hd := pow_dvd (a+2) j (by omega)
     have hz := Nat.mod_eq_zero_of_dvd hd
@@ -79,7 +80,6 @@ theorem folded_down_no_gate (a k j S L R : Nat) (t : Int)
     rw [show a+2=(a+1)+1 by omega,Nat.pow_succ]
     omega
   have hmod := congrArg (fun x : Nat => x%M) hsum
-  dsimp only at hmod
   rw [Nat.add_mod (2*L) (2^j) M, Nat.add_mod (2^k) S M,
     hz,Nat.zero_add,Nat.mod_mod,Nat.mod_eq_of_lt hSL] at hmod
   have hbits' : (2*L)%M=R := hbits
@@ -121,7 +121,6 @@ theorem zero_bit_nonintegral (N a B W : Nat)
     rw [Nat.pow_succ]
     omega
   have hh := congrArg (fun x:Nat => x%M) hsum
-  dsimp only at hh
   rw [Nat.add_mod W z M,Nat.mul_mod (2^N) z M,hD,Nat.zero_mul,Nat.zero_mod,
     Nat.mod_eq_of_lt hzM] at hh
   have hlt : W%M+z<M := by
