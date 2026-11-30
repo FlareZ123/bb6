@@ -26,7 +26,9 @@ theorem dyadic_separation (H j k : Nat) (L C : Int)
     simpa using Nat.mul_le_mul_right L.natAbs (show 1≤H+1 by omega)
   have hsmall := Nat.lt_of_le_of_lt hle hgap
   have hj : j < k := by
-    by_contra! hn
+    by_cases hy : j<k
+    · exact hy
+    have hn : k≤j := by omega
     let a : Int := (H:Int)*(2:Int)^(j-k)+C
     have hf : L = (2:Int)^k*a := by
       rw [heq,pow_split k j hn]
@@ -48,12 +50,15 @@ theorem dyadic_separation (H j k : Nat) (L C : Int)
     rw [hf,hz,Int.mul_zero]
   have hJ := abs_pow_multiple j a ha
   rw [← hf] at hJ
-  by_contra! hC
+  by_cases hC : C=0
+  · exact hC
   have hCsize := abs_pow_multiple k C hC
   have hdiff : L-(H:Int)*(2:Int)^j = (2:Int)^k*C := by omega
   have htri := Int.natAbs_sub_le L ((H:Int)*(2:Int)^j)
-  rw [hdiff,Int.natAbs_mul,Int.natAbs_pow] at htri
-  change ((2:Int)^k*C).natAbs ≤ L.natAbs+H*2^j at htri
+  rw [hdiff] at htri
+  have hR : ((H:Int)*(2:Int)^j).natAbs = H*2^j := by
+    simp [Int.natAbs_mul,Int.natAbs_pow]
+  rw [hR] at htri
   have hmul := Nat.mul_le_mul_left H hJ
   have hsum : L.natAbs + H*L.natAbs = (H+1)*L.natAbs := by
     rw [Nat.add_mul]
@@ -99,7 +104,6 @@ theorem phase_odd_factor (N r : Nat) (hN : 0<N) (hr : r≤N)
   rw [hsum,Int.pow_succ]
   dsimp [C]
   simp only [Int.mul_add,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm]
-  omega
 
 /-- The large-index case of the periodic-pair Mersenne equation. Its
     explicit assumptions are exactly those proved by the weighted sums. -/
@@ -109,11 +113,13 @@ theorem late_resonance (H j k : Nat) (L C : Int)
     (heq : L=(H:Int)*(2:Int)^j+(2:Int)^k*C) :
     L=0 ∧ j=k ∧ C=-(H:Int) := by
   have hz : L=0 := by
-    by_contra! hn
+    by_cases hn : L=0
+    · exact hn
     have h := dyadic_separation H j k L C hn hgap heq
     omega
   have hjk : j=k := by
-    by_contra! hn
+    by_cases hn : j=k
+    · exact hn
     have hpos : 0<k-j := by omega
     have hf : (2:Int)^j*((H:Int)+(2:Int)^(k-j)*C)=0 := by
       rw [Int.mul_add,← Int.mul_assoc,← Int.pow_add]
