@@ -1,0 +1,70 @@
+name: Agent 13 compose recovered Box33 child proofs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-recovered-v12
+          run-id: '46348447282'
+          github-token: ${{ github.token }}
+          path: /tmp/v12
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-recovered-v21
+          run-id: '46348447282'
+          github-token: ${{ github.token }}
+          path: /tmp/v21
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/merged
+          python - <<'PY'
+          from pathlib import Path
+          import json,shutil
+          m=Path('/tmp/merged')
+          for v,rev in [(12,'5ca9d54353f8e83517b48238b7487f7829d49c45'),(21,'f0d18da11a72637a911f713dfe1baa41ef486ded')]:
+              roots=list(Path(f'/tmp/v{v}').rglob('manifest.json'))
+              roots=[p for p in roots if json.loads(p.read_text()).get('proof_source_revision')==rev]
+              assert len(roots)==1, roots
+              manifest=json.loads(roots[0].read_text())
+              assert manifest['weighted_bound']==1000000
+              for f in roots[0].parent.rglob('*.olean'):
+                  dest=m/f.relative_to(roots[0].parent)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  if dest.exists():
+                      # Both original checked closures must have identical source for shared modules.
+                      src=f.with_suffix('.lean')
+                      assert src.exists(),src
+                      other=dest.with_suffix('.lean')
+                      assert other.exists() and other.read_bytes()==src.read_bytes(),str(src)
+                  else:
+                      shutil.copy2(f,dest)
+                      src=f.with_suffix('.lean')
+                      if src.exists(): shutil.copy2(src,dest.with_suffix('.lean'))
+              assert (m/f'Box33D18V{v}Closure.olean').exists()
+          PY
+          D=im-results/agent13-raw10-box33
+          LEAN_PATH=/tmp/merged lean -o /tmp/merged/Box33D0RecoveredPair.olean "$D/Box33D0RecoveredPair.lean" | tee /tmp/transfer.log
+          for thm in recovered_bound remaining_count transfer; do
+            python im-results/agent4-raw109/audit_axioms.py /tmp/transfer.log "BB6.Agent13.Box33D0RecoveredPair.$thm"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box33-recovered-pair-transfer
+          path: |
+            /tmp/transfer.log
+            /tmp/merged/Box33D0RecoveredPair.olean
+            im-results/agent13-raw10-box33/Box33D0RecoveredPair.lean
