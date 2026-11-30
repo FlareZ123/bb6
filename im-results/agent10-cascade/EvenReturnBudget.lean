@@ -162,7 +162,7 @@ theorem source_odd_streak_even_return_budget (j a entry h u m endH H W z v r : N
     rw [hres] at heq
     have hs : 2^(prec-H)*C'+2^(r+1)*q=2^(prec-H)*Y := by omega
     have hd : 2^(prec-H)∣2^(prec-H)*C' := ⟨C',rfl⟩
-    exact (Nat.dvd_add_iff_right hd).2 ⟨Y,hs.symm⟩
+    exact (Nat.dvd_add_iff_right hd).2 ⟨Y,hs⟩
   have hle := Nat.le_of_dvd (Nat.mul_pos (Nat.pow_pos (by decide)) (show 0<q by omega)) hdiv
   have hpow : 2^prec=2^H*2^(prec-H) := by
     rw [←Nat.pow_add,show H+(prec-H)=prec by omega]
