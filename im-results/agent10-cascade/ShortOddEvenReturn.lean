@@ -279,7 +279,7 @@ theorem one_odd_resonance_parameters (J m t e f v : Nat)
       have hel := Nat.mul_le_mul_right e hpow
       have hlow : 4*2^(t+1)*f≥6*J+16 := by
         have h4 := congrArg (fun n : Nat => 4*n) he
-        rw [Nat.mul_add,Nat.mul_assoc] at h4
+        rw [Nat.mul_add,←Nat.mul_assoc] at h4
         omega
       have hpoweq : 4*2^(t+1)*f=8*2^t*f := by
         rw [Nat.pow_succ,show (8:Nat)=4*2 by decide]; ac_rfl
