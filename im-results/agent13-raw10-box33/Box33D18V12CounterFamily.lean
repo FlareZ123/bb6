@@ -420,15 +420,24 @@ def table (v : V) : Machine := fun s => match s with
 def partialTable (v : V) : PartialMachine := fun s => some (table v s)
 abbrev project := Box33Source.project false
 
+theorem map_step (m : Machine) (z : BB6Coverage.Config) :
+    (rawStep m z).map project =
+      match m (readSlot z) with
+      | none => none
+      | some mv => some (if mv.right then C9Pair.right (Box33Source.q false mv.next) mv.write (project z)
+                         else C9Pair.left (Box33Source.q false mv.next) mv.write (project z)) := by
+  unfold rawStep
+  cases h : m (readSlot z) with
+  | none => rfl
+  | some mv => simp only [Option.map_some, project, Box33Source.project_applyMove]
+
 theorem project_step (v : V) (z : BB6Coverage.Config) :
     (rawStep (table v) z).map project = step v (project z) := by
+  rw [map_step]
   rcases z with ⟨s,h,t⟩
   have hs : s=0 ∨ s=1 ∨ s=2 ∨ s=3 ∨ s=4 ∨ s=5 := by omega
   rcases hs with rfl|rfl|rfl|rfl|rfl|rfl <;> cases hb : t h <;> cases v <;>
-    simp [rawStep,readSlot,table,hb,isQuad]
-  all_goals
-    simp only [project,Box33Source.project_applyMove]
-    simp [step,isQuad,Box33Source.project,Box33Source.q,Box33Source.perm,hb] <;> rfl
+    simp only [readSlot,project,Box33Source.project,hb] <;> rfl
 
 theorem project_run (v : V) (n : Nat) (z : BB6Coverage.Config) :
     (BB6Coverage.run (table v) n z).map project = run v n (project z) := by
