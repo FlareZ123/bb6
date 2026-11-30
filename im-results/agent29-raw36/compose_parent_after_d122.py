@@ -23,6 +23,8 @@ EXPECTED_THEOREMS = {
     "BB6.Agent29Raw36D122Parent.d122_same_source",
     "BB6.Agent29Raw36D122Parent.d122_cover_at",
     "BB6.Agent29Raw36D122Parent.parent_cover_from_five_direct_and_full_d122",
+    "BB6.Agent29Raw36D122Parent.parent_cover_from_four_direct_and_full_d110",
+    "BB6.Agent29Raw36D122Parent.combined_live_count",
     "BB6.Agent29Raw36D122Parent.direct_live_count",
 }
 
@@ -192,13 +194,18 @@ def main():
         "raw36_parent_theorem": "BB6.Agent29Raw36D122Parent.parent_cover_from_five_direct_and_full_d122",
         "remaining_direct_d1_moves": ["0LA", "1LA", "0LE", "0RE", "1LE"],
         "remaining_direct_d1_cover_count": 5,
+        "combined_interface_theorem": "BB6.Agent29Raw36D122Parent.parent_cover_from_four_direct_and_full_d110",
+        "combined_interface_remaining_direct_d1_moves": ["0LA", "1LA", "0LE", "1LE"],
+        "combined_interface_remaining_direct_d1_cover_count": 4,
+        "combined_interface_additional_cover_assumption": "D1=0RE (D110) parent Cover at the same weighted bound",
+        "combined_interface_conditional": True,
         "conditional": True,
         "d101_producer_run_id": args.d101_run,
         "d101_live6_consumer": prior,
         "source_sha256": file_sha(target),
         "olean_sha256": file_sha(work / (target.stem + ".olean")),
         "axioms": profiles,
-        "scope_warning": "This is a five-premise conditional Raw36 interface, not a complete Raw36 Cover or a Canonical37 decrement.",
+        "scope_warning": "The D122-only interface has five direct D1 premises. The combined interface has four direct D1 premises plus an explicit D1=0RE (D110) parent Cover premise; it is not a complete Raw36 Cover or a Canonical37 decrement.",
     }
     (work / "raw36-parent-live5-after-d122.json").write_text(
         json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
