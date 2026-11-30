@@ -55,7 +55,9 @@ jobs:
         run: |
           set -euo pipefail
           g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/period-cache.cpp -o /tmp/g16-cache
-          /tmp/g16-cache 15 3 20000000 1000000 20 /tmp/g16-small.checkpoint > /tmp/g16-small.jsonl
+          /tmp/g16-cache 30 3 20000000 1000000 20 /tmp/g16-small.checkpoint > /tmp/g16-small.jsonl
+          /tmp/g16-cache 30 3 20000 1000000 20 /tmp/g16-resume.checkpoint > /tmp/g16-before.jsonl
+          /tmp/g16-cache 30 3 20000000 1000000 20 /tmp/g16-after.checkpoint /tmp/g16-resume.checkpoint > /tmp/g16-after.jsonl
           python3 - <<'PY'
           import json
           base='im-results/agent27-g16-carry-stream/native-run-46328114913.json'
@@ -64,7 +66,12 @@ jobs:
           keys=('index','t','P','m','v','odd','hit')
           assert len(actual)==20, len(actual)
           for a,b in zip(actual,expected): assert all(a[k]==b[k] for k in keys), (a,b)
-          print('20 exact top-event tuples agree with recorded native trace')
+          cut=int(open('/tmp/g16-resume.checkpoint').read().splitlines()[-1].split()[0])
+          before=[r for l in open('/tmp/g16-before.jsonl') if (r:=json.loads(l))['type']=='event']
+          after=[r for l in open('/tmp/g16-after.jsonl') if (r:=json.loads(l))['type']=='event' and r['index']>cut]
+          combined=before+after
+          assert len(combined)==20 and all(all(a[k]==b[k] for k in keys) for a,b in zip(combined,expected)), (cut, len(combined))
+          print('20 exact top-event tuples agree with recorded native trace; checkpoint/resume also matches')
           PY
       - name: Search with exact fixed-anchor period cache
         if: inputs.mode == 'period-cache'
@@ -86,4 +93,7 @@ jobs:
             /tmp/g16-log.jsonl
             /tmp/g16-small.jsonl
             /tmp/g16-period.checkpoint
+            /tmp/g16-resume.checkpoint
+            /tmp/g16-before.jsonl
+            /tmp/g16-after.jsonl
           retention-days: 14
