@@ -39,7 +39,10 @@ theorem totalNever (m : Machine) (htotal : ∀ s, m s≠none) : NeverHalts m := 
       have ht := htotal (readSlot c)
       cases he : m (readSlot c) with
       | none => exact False.elim (ht he)
-      | some t => simp [run,hc,rawStep,he]
+      | some t =>
+        change ((run m n blank).bind (rawStep m)).isSome=true
+        rw [hc]
+        simp only [Option.bind_some,rawStep,he,Option.map_some,Option.isSome_some]
 
 /-- At the last undefined slot, the halt replacement halts on the next
     attempt; every nonhalt replacement is syntactically total. -/
@@ -53,7 +56,9 @@ theorem decided (p : PartialMachine) (s : Slot) (n B : Nat)
     refine ⟨n,hn,?_⟩
     obtain ⟨c,hc,hr⟩ := hentry m hm
     constructor
-    · simp [hc]
+    · change (run m n blank).isSome=true
+      rw [hc]
+      rfl
     · rw [run_append,hc]
       change rawStep m c=none
       rw [rawStep,hr,hh]
