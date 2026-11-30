@@ -141,3 +141,15 @@ Two independent short certificates avoid scanning a potentially huge number of g
 2. Let B bound the period masses, and suppose N>bitlen(B). If H divides W_W then W_W=(2^N-1)z with 4<=z<=B, and its N low bits are those of 2^N-z. Every bit at position >=bitlen(B) and <N is one. Thus a single zero bit at such a position, computed from the first few period masses by the weighted-bit recurrence, certifies H does not divide W_W. This rules out *all* late exceptions without constructing the full weighted sum or inspecting the entire period.
 
 Together these yield finite certificates for the empty candidate set in which the numeric evidence can be only O(log(KB)) groups of the start and period, plus the certified periodic-driver description and mass bound. The method does not remove the requirement to establish the authentic periodic-driver description itself.
+
+## 8. Important non-inductivity counterexamples
+
+Do not try to close G16 merely by showing the current pair driver's candidate set is empty. This property is **not preserved under the new ordinary level after a safe birth**, even for a constant driver and even if the first birth is odd (no geometric runs).
+
+For a constant mass u, the condition reduces to (k+1)u+1−2^k modulo 2^(k+1)−1. When 2^k>(k+1)u+1, its positive residue is 2^k+(k+1)u, strictly greater than 2^k and below the modulus, so it cannot be a power residue. This inequality persists for larger k. Exact finite checks give empty candidate sets for u=5,8,23,26,50,65,71,113,128,131,170,173,176 (within 4<=u<200). Nevertheless:
+
+- Constant u=128, pair (10,7): first gate Q=75 (safe, odd) at group 1, then a hit Q=256 at group 4. The source states after groups 1,2,3 are [68,40,37], [97,71,105], [114,182,105]. This driver even has a compatible periodic flux total 128=8*16.
+- Constant u=65, pair (66,63): Q=192 at group 2 (oddpart 3, safe), then Q=8 at group 3. The second hit follows a six-geometric-run expansion.
+- Constant u=8, pair (5,2): Q=14,13,219,267 at groups 2,5,34,57, then Q=256 at group 62. The base mass 8 alone is not an all-prepared-pair global invariant.
+
+The first two are independently represented by literal source arithmetic in [PairClosureCounterexamples.lean](PairClosureCounterexamples.lean). None claims a G16 authentic root counterexample. These demonstrate that a successful inductive theorem must exploit genuine reachability constraints relating the born pair, its lower prefix and future driver, not merely a local all-x exclusion or conserved flux.
