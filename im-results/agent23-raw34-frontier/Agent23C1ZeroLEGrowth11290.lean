@@ -47,10 +47,9 @@ theorem FStep (e : Bool) (n : Nat) (R : List Bool) :
   have h := join0 h1 (join0 h2 (join0 h3 h4))
   have hc : 1+(2*(n+1)+(5+2*n)) = 4*n+8 := by omega
   have hr := rotateT n ([false,false,true,false,true]++R)
-  change rep [true,true] n ++ true :: ([false,false,true,false,true]++R) =
-    true :: (rep [true,true] n ++ ([false,false,true,false,true]++R)) at hr
+  simp only [tt,List.append_assoc,List.cons_append,List.nil_append] at hr
   rw [hr] at h
-  simpa only [F,tt,List.append_assoc,List.cons_append,List.nil_append,hc] using h
+  simpa only [F,tt,List.append_assoc,List.cons_append,List.nil_append,hc, Bool.false_eq_true,if_false] using h
 
 theorem FEnd (e : Bool) (R : List Bool) :
     run0 p 5 (F e 0 R) = some ⟨3,[],[true,false,true,false,true]++R⟩ := by cases e <;> rfl
@@ -100,7 +99,7 @@ theorem returnStep (n : Nat) (V : List Bool) :
   have hr := rotateT (n+1) ([false,false,true,true,false,true]++V)
   simp only [tt,rep,List.append_assoc,List.cons_append,List.nil_append] at hr
   rw [hr] at h
-  simpa only [costG,G,F,tt,rep,List.append_assoc,List.cons_append,List.nil_append] using h
+  simpa only [costG,G,F,tt,rep,List.append_assoc,List.cons_append,List.nil_append, if_true] using h
 
 def family (n : Nat) := G (n+1) (rep [true] (n+1))
 def cost (n : Nat) := costG (n+1)
