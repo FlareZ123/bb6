@@ -116,6 +116,9 @@ def run_direct(args):
             ((8,24,11,6,1,13,18,19,2,9,4,0),'Box33D18V2Pump','BB6.Agent13.Box33D18V2Pump.M2'),
         ]):
             nm=f'v18v2m{i}';known[t]=nm;known_specs[nm]=(mod,qual,'')
+    if (d,v)==(18,3):
+        known[(8,1,11,24,1,13,18,0,3,18,20,23)]='v18v3m0'
+        known_specs['v18v3m0']=('Box33D18V3M0','BB6.Agent13.Box33D18V3M0',' .m')
     if (d,v)==(18,12):
         # Two exact base-four counter leaves are already source proved.
         for i,(b,t) in enumerate([
