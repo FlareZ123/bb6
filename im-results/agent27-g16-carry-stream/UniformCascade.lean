@@ -71,7 +71,7 @@ def zeroTail : Nat → Nat → Option (List Nat)
 theorem odd_nonhit (p : Nat) (h : p%2≠0) : NonhitP p := by
   intro k hk
   cases k with
-  | zero => simp at hk
+  | zero => omega
   | succ k => rw [Nat.pow_succ] at hk; omega
 
 theorem half_power_iff (p : Nat) (hp : 0<p) (he : p%2=0) :
@@ -79,7 +79,7 @@ theorem half_power_iff (p : Nat) (hp : 0<p) (he : p%2=0) :
   constructor
   · rintro ⟨k,hk⟩
     cases k with
-    | zero => simp at hk
+    | zero => omega
     | succ k =>
       refine ⟨k,?_⟩
       rw [Nat.pow_succ] at hk
@@ -292,14 +292,14 @@ theorem runUniform_zero_iff (w : List Signal) :
     cases e with
     | quiet =>
       cases hr : runUniform 0 es with
-      | none => simp [runUniform,uniformOrd,firstActivation,hr] at *; exact ih
-      | some r => simp [runUniform,uniformOrd,firstActivation,hr] at *; exact ih
+      | none => simpa [runUniform,uniformOrd,firstActivation,hr] using ih
+      | some r => simpa [runUniform,uniformOrd,firstActivation,hr] using ih
     | add n =>
       cases n with
       | zero =>
         cases hr : runUniform 0 es with
-        | none => simp [runUniform,uniformOrd,firstActivation,hr] at *; exact ih
-        | some r => simp [runUniform,uniformOrd,firstActivation,hr] at *; exact ih
+        | none => simpa [runUniform,uniformOrd,firstActivation,hr] using ih
+        | some r => simpa [runUniform,uniformOrd,firstActivation,hr] using ih
       | succ n =>
         obtain ⟨q,r,hq,hqp⟩ := runUniform_pos (n+1) es (by omega)
         simp [runUniform,uniformOrd,firstActivation,hq]
