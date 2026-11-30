@@ -80,22 +80,22 @@ theorem preEven (v : V) (k d : Nat) (s : Stream) (hd : d=0 ∨ d=2 ∨ d=4) :
   rcases hd with rfl|rfl|rfl <;> cases v <;> rfl
 
 theorem preOne (v : V) (k : Nat) (s : Stream) :
-    run v 9 (phase v k (packet 1 s)) =
-      some ⟨.D,ones (4*k+2),true,pre [false,true] s⟩ := by
+    run v 9 (phase v k (packet 1 (push false s))) =
+      some ⟨.D,ones (4*k+2),true,push false (push true (push false s))⟩ := by
   cases v <;> rfl
 
 theorem preThree (v : V) (k : Nat) (s : Stream) :
     run v 6 (phase v k (packet 3 s)) =
-      some ⟨.D,ones (4*k+1),true,pre [false,true,true] s⟩ := by
+      some ⟨.D,ones (4*k+1),true,push false (push true (push true s))⟩ := by
   cases v <;> rfl
 
 theorem inc (v : V) (k d : Nat) (s : Stream) (hd : d < 5) :
-    ∃ n, 0 < n ∧ run v n (phase v k (packet d s)) =
-      some (root v (rep false (4*k) (packet (d+1) s))) := by
+    ∃ n, 0 < n ∧ run v n (phase v k (packet d (push false s))) =
+      some (root v (rep false (4*k) (packet (d+1) (push false s)))) := by
   have he : d=0 ∨ d=1 ∨ d=2 ∨ d=3 ∨ d=4 := by omega
   rcases he with rfl|rfl|rfl|rfl|rfl
   · refine ⟨3+(3*(4*k+1)+4),by omega,?_⟩
-    rw [run_add,preEven v k 0 s (by decide),Option.bind_some,clearD,root,
+    rw [run_add,preEven v k 0 (push false s) (by decide),Option.bind_some,clearD,root,
       show 4*k+1=1+4*k by omega,rep_add]
     rfl
   · refine ⟨9+(3*(4*k+2+1)+4),by omega,?_⟩
@@ -103,7 +103,7 @@ theorem inc (v : V) (k d : Nat) (s : Stream) (hd : d < 5) :
       show 4*k+2+1=1+(4*k+2) by omega,rep_add,rep_add]
     rfl
   · refine ⟨3+(3*(4*k+1)+4),by omega,?_⟩
-    rw [run_add,preEven v k 2 s (by decide),Option.bind_some,clearD,root,
+    rw [run_add,preEven v k 2 (push false s) (by decide),Option.bind_some,clearD,root,
       show 4*k+1=1+4*k by omega,rep_add]
     rfl
   · refine ⟨6+(3*(4*k+1+1)+4),by omega,?_⟩
@@ -111,13 +111,18 @@ theorem inc (v : V) (k d : Nat) (s : Stream) (hd : d < 5) :
       show 4*k+1+1=1+(4*k+1) by omega,rep_add,rep_add]
     rfl
   · refine ⟨3+(3*(4*k+1)+4),by omega,?_⟩
-    rw [run_add,preEven v k 4 s (by decide),Option.bind_some,clearD,root,
+    rw [run_add,preEven v k 4 (push false s) (by decide),Option.bind_some,clearD,root,
       show 4*k+1=1+4*k by omega,rep_add]
     rfl
 
 def encode : List Nat → Stream
   | [] => zeros
   | d::ds => packet d (encode ds)
+
+theorem encode_head (ds : List Nat) : ∃ s, encode ds = push false s := by
+  cases ds with
+  | nil => exact ⟨zeros,Box33BinaryCounter.zero_push.symm⟩
+  | cons d ds => exact ⟨pre [d % 2 == 1,decide (4 ≤ d),decide (d ≥ 2)] (encode ds),rfl⟩
 
 theorem encode_prefix (k : Nat) (ds : List Nat) :
     encode (List.replicate k 0 ++ ds) = rep false (4*k) (encode ds) := by
@@ -148,15 +153,18 @@ theorem walk (v : V) (ds : List Nat) (k : Nat) (hv : valid ds) :
   | nil =>
     obtain ⟨n,hn,hr⟩ := inc v k 0 zeros (by decide)
     refine ⟨n,List.replicate k 0 ++ [1],hn,valid_prefix k 1 [] (by decide) (by simp [valid]),?_⟩
+    rw [Box33BinaryCounter.zero_push] at hr
     rw [← phase_zero v k,encode_prefix]
     exact hr
   | cons d ds ih =>
     have hd : d < 6 := hv d (by simp)
     have ht : valid ds := fun x hx => hv x (by simp [hx])
     by_cases h : d < 5
-    · obtain ⟨n,hn,hr⟩ := inc v k d (encode ds) h
-      exact ⟨n, List.replicate k 0 ++ (d+1)::ds,hn,valid_prefix k (d+1) ds (by omega) ht,
-        by rw [encode,encode_prefix]; exact hr⟩
+    · obtain ⟨s,hs⟩ := encode_head ds
+      obtain ⟨n,hn,hr⟩ := inc v k d s h
+      refine ⟨n,List.replicate k 0 ++ (d+1)::ds,hn,valid_prefix k (d+1) ds (by omega) ht,?_⟩
+      rw [encode,encode_prefix,encode,hs]
+      exact hr
     · have he : d = 5 := by omega
       subst d
       obtain ⟨n,es,hn,he,hr⟩ := ih (k+1) ht
