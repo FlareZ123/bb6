@@ -37,14 +37,16 @@ private theorem three_pow_bound (t : Nat) :
 /-- The exact short even-parent deficit forces a small additive part in the
 child of the following odd reset. The dyadic precision and outgoing odd
 valuation are bounded uniformly for every admissible m and t. -/
-theorem even_parent_decomposition_with_budget (K delta m D P t d : Nat)
+theorem even_parent_exact_decomposition_with_budget (K delta m D P t d : Nat)
     (hK : 32≤K) (hdeltaLo : K+3≤delta) (hdeltaHi : delta≤2*K+4)
     (hD : 2^(K+2)+delta=2^m*D) (hDodd : D%2=1)
     (hP : 2*P+D=2^(K+4)+2*K+5)
     (hPt : P=2^t*d) :
-    ∃ a b C : Nat, a≤K+1 ∧ 0<b ∧ 3∣b ∧ b≤3*(K+2)^2 ∧
+    ∃ a b C f e : Nat, a≤K+1 ∧ 0<b ∧ 3∣b ∧ b≤3*(K+2)^2 ∧
       16*(K+2)^3<2^a ∧ 2^t≤K+2 ∧
-      2^K≤(K+2)^2*2^a ∧ 3^(t+1)*d=2^a*C+b := by
+      2^K≤(K+2)^2*2^a ∧ 3^(t+1)*d=2^a*C+b ∧
+      a=K+1-m-t ∧ C=3^(t+1)*(2^(m+2)-1) ∧ b=3^(t+1)*f ∧
+      delta=2^m*e ∧ 2^(t+1)*f+e=2*K+5 ∧ e%2=1 ∧ 0<f := by
   have hgap := poly_gap K hK
   have hp1 : K+2≤(K+2)^5 := by
     have h := (Nat.pow_le_pow_iff_right (by omega : 1<K+2)).2
@@ -187,11 +189,34 @@ theorem even_parent_decomposition_with_budget (K delta m D P t d : Nat)
       ac_rfl
     rw [←hpowAll,heq,hpowK] at hmul
     omega
-  refine ⟨a,b,C,by dsimp [a,u]; omega,hbPos,hb3,hbBound,hQbig,h2tUpper,hQlower,?_⟩
-  dsimp [b,C]
-  rw [hdEq,Nat.mul_add]
-  congr 1
-  ac_rfl
+  have hxEq : 3^(t+1)*d=2^a*C+b := by
+    dsimp [b,C]
+    rw [hdEq,Nat.mul_add]
+    congr 1
+    ac_rfl
+  have hc2 : 2^(t+1)*f+e=2*K+5 := by
+    rw [hf] at hcEq
+    rw [Nat.pow_succ]
+    calc
+      (2^t*2)*f+e=2*(2^t*f)+e := by ac_rfl
+      _ = _ := hcEq
+  exact ⟨a,b,C,f,e,by dsimp [a,u]; omega,hbPos,hb3,hbBound,hQbig,h2tUpper,hQlower,hxEq,
+    rfl,rfl,rfl,he,hc2,heOdd,hfPos⟩
+
+
+/-- Compatibility projection for the previously accepted budget interface. -/
+theorem even_parent_decomposition_with_budget (K delta m D P t d : Nat)
+    (hK : 32≤K) (hdeltaLo : K+3≤delta) (hdeltaHi : delta≤2*K+4)
+    (hD : 2^(K+2)+delta=2^m*D) (hDodd : D%2=1)
+    (hP : 2*P+D=2^(K+4)+2*K+5)
+    (hPt : P=2^t*d) :
+    ∃ a b C : Nat, a≤K+1 ∧ 0<b ∧ 3∣b ∧ b≤3*(K+2)^2 ∧
+      16*(K+2)^3<2^a ∧ 2^t≤K+2 ∧
+      2^K≤(K+2)^2*2^a ∧ 3^(t+1)*d=2^a*C+b := by
+  obtain ⟨a,b,C,f,e,ha,hb,hb3,hbU,hQ,ht,hQlower,hx,_,_,_,_,_,_,_⟩ :=
+    even_parent_exact_decomposition_with_budget K delta m D P t d hK hdeltaLo hdeltaHi
+      hD hDodd hP hPt
+  exact ⟨a,b,C,ha,hb,hb3,hbU,hQ,ht,hQlower,hx⟩
 
 /-- Preserve the original decomposition interface for existing consumers. -/
 theorem even_parent_decomposition (K delta m D P t d : Nat)
@@ -298,6 +323,7 @@ theorem even_parent_no_even_tail (K delta m D P t d L w : Nat)
   exact no_even_tail a w b C (3^(t+1)*d) L hb hb3 hx3 hsmall
     (by omega) hx hf
 
+#print axioms even_parent_exact_decomposition_with_budget
 #print axioms even_parent_decomposition_with_budget
 #print axioms even_parent_decomposition
 #print axioms even_parent_no_direct
