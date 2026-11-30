@@ -26,7 +26,7 @@ jobs:
           mkdir -p .tmp/excursion
           export LEAN_PATH="$PWD/.tmp/excursion"
           lean --version
-          for file in im-results/agent8-coverage-contract/Frontier.lean im-results/agent7-far/FAR.lean im-results/agent7-far/FARCheck.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterCore.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterSource.lean im-results/agent3-raw139-e1-oneRB/C1Code9Sweep.lean; do
+          for file in im-results/agent8-coverage-contract/Frontier.lean im-results/agent7-far/FAR.lean im-results/agent7-far/FARCheck.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterCore.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterSource.lean im-results/agent3-raw139-e1-oneRB/C1Code9Sweep.lean im-results/agent3-raw139-e1-oneRB/C1Code5Nested.lean; do
             name="$(basename "$file" .lean)"
             lean -o ".tmp/excursion/$name.olean" "$file" 2>&1 | tee ".tmp/excursion/$name.log"
           done
@@ -35,11 +35,12 @@ jobs:
           grep -F "coverThree' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
           python3 - <<'PY'
           import re
-          log = open(".tmp/excursion/C1Code9Sweep.log").read()
-          m = re.search(r"'BB6.Agent3C1Code9Sweep\.cover' depends on axioms: \[([^\]]*)\]", log)
-          assert m and {a.strip() for a in m.group(1).split(",")} <= {"propext", "Classical.choice", "Quot.sound"}, log
+          for mod in ["C1Code9Sweep","C1Code5Nested"]:
+              log = open(f".tmp/excursion/{mod}.log").read()
+              m = re.search(r"'BB6.Agent3"+mod+r"\.cover' depends on axioms: \[([^\]]*)\]", log)
+              assert m and {a.strip() for a in m.group(1).split(",")} <= {"propext", "Classical.choice", "Quot.sound"}, log
           PY
-          ! grep -E 'sorryAx|uses .sorry.' .tmp/excursion/ExcursionCounterSource.log .tmp/excursion/C1Code9Sweep.log
+          ! grep -E 'sorryAx|uses .sorry.' .tmp/excursion/ExcursionCounterSource.log .tmp/excursion/C1Code9Sweep.log .tmp/excursion/C1Code5Nested.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
