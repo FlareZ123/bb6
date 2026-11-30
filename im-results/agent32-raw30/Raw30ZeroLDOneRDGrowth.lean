@@ -138,6 +138,7 @@ theorem more (a b c : Nat) :
   have h4 := mFinish (P b ++ L) (O (2*c+2))
   have h := join0 h123 h4
   rw [show 7+5*b+5+3*(b+1)+7=8*b+22 by omega] at h
+  unfold cfg
   rw [show 2*(c+1)+1=(2*c+2)+1 by omega]
   simpa only [cfg,L,List.append_assoc,O,rep,List.cons_append,List.nil_append] using h
 
@@ -205,7 +206,9 @@ def cost (u v : Nat) :=
 
 theorem epoch (u v : Nat) :
     run0 table (cost u v) (returnSection u v) = some (returnSection (v+1) u) := by
-  have h := join0 (drain (3*u) (2*v+1) 0) (reset u v)
+  have h1 := drain (3*u) (2*v+1) 0
+  rw [Nat.zero_add] at h1
+  have h := join0 h1 (reset u v)
   exact h
 
 def orbit : Nat → Nat × Nat
