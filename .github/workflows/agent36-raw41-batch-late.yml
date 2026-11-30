@@ -7,6 +7,16 @@ on:
         description: Maximum primitive transitions per unresolved one-hole machine
         type: string
         default: '2000000'
+      child013_only:
+        description: Scan only the three unresolved child013 leaves
+        type: boolean
+        default: false
+        required: false
+      collect_from_run:
+        description: Existing child013 late-scan run ID to collect without rerunning
+        type: string
+        default: ""
+        required: false
 
 permissions:
   contents: read
@@ -14,6 +24,7 @@ permissions:
 
 jobs:
   scan:
+    if: ${{ inputs.collect_from_run == '' && inputs.child013_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -43,3 +54,75 @@ jobs:
           name: raw41-late-${{ matrix.shard }}
           path: .tmp/a36-late-${{ matrix.shard }}.json
           retention-days: 30
+  late-scan-child013:
+    if: ${{ inputs.collect_from_run == '' && inputs.child013_only == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the three unresolved child013 leaves
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/child013-late
+          python3 - <<'PY'
+          import json
+          obj={
+            "shard":0,
+            "rows":[{
+              "canonical_index":13,
+              "opens":269,
+              "far":256,
+              "missing":[
+                {"leaf":86,"table":"1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"},
+                {"leaf":167,"table":"1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"},
+                {"leaf":233,"table":"1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"}
+              ]
+            }]
+          }
+          with open(".tmp/child013-late/batch.json","w") as f:
+            json.dump(obj,f,indent=2)
+          PY
+      - name: Run exact C++ first-hole timer
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 im-results/agent36-raw41/simulate_missing.cpp -o .tmp/child013-late/simulator
+          python3 im-results/agent36-raw41/scan_missing_late.py \
+            --batch .tmp/child013-late/batch.json \
+            --simulator .tmp/child013-late/simulator \
+            --limit ${{ inputs.limit }} \
+            --out .tmp/child013-late/result.json
+          cat .tmp/child013-late/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw41-late-child013
+          path: .tmp/child013-late/result.json
+          retention-days: 45
+  collect-child013-late:
+    if: ${{ inputs.collect_from_run != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.collect_from_run }}
+          name: raw41-late-child013
+          path: .tmp/child013-late
+      - name: Preserve late-scan evidence
+        run: |
+          set -euo pipefail
+          mkdir -p im-results/agent36-raw41/certificates
+          cp .tmp/child013-late/result.json im-results/agent36-raw41/certificates/child013-late-scan.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add im-results/agent36-raw41/certificates/child013-late-scan.json
+          if git diff --cached --quiet; then
+            echo "Late-scan evidence unchanged."
+            exit 0
+          fi
+          git pull --rebase origin main
+          git commit -m "Agent 36: preserve child013 exact late-hole scan"
+          git push origin HEAD:main
