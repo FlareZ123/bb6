@@ -1,10 +1,79 @@
 # Aggregate ternary precision budget after any high-valuation exit (#746)
 
-**Status:** paper theorem with explicit effective constants from Yu and Matveev. The integer propagation and terminal identities are independently kernel-checked in Lean 4.36.0-rc2 in [TernarySuffixBudget.lean](TernarySuffixBudget.lean), using only `propext, Quot.sound`. The analytic estimates and original-machine-to-level-exit wrapper are not formalized here. No authentic blank-root decision or new Cover.
+**Status:** paper theorems conditional on the published two-logarithm bounds as specialized in Agent 7's [HeightSensitiveSafetyWindow.md](../agent7-746-bitsweep/HeightSensitiveSafetyWindow.md). The exact integer envelope and terminal identities were previously kernel-checked in Lean 4.36.0-rc2 in [TernarySuffixBudget.lean](TernarySuffixBudget.lean), with only `propext, Quot.sound`. The analytic arguments and original-machine-to-level-exit wrapper are not formalized here. No authentic blank-root decision or new Cover.
 
-This strengthens the [growing high-valuation safety window](HighValuationSafetyWindow.md): the cost of an arbitrarily long mixed odd/even suffix can be bounded directly by the **sum** of its exact depths and valuations, without iterating an envelope estimate at each exit.
+## Stronger theorem: linear aggregate-cost obstruction
 
-## Theorem (explicit aggregate fatal budget)
+Keep the original literal, coordinates, initial exit and successful mixed suffix of the theorem below, with
+`E = g+H+ceil(log2(16J+32))+10`.
+For every J≥2 and E≤J, let F=11+ln(J/E). Then a directly fatal final entry requires
+
+    J ≤ 4000 E F².                                      (L1)
+
+A final adjacent even fatal exit, allowing arbitrarily many preceding same-level resets not charged to H, requires
+
+    J ≤ 5,000,000 E F⁴.                                 (L2)
+
+In particular, **if the initial gap g=o(J), every fatal mixed suffix has H=Ω(J)**, strengthening the previous Ω(J/log J) estimate. More explicitly, neither fatal route is possible when E≤10^(-14) J, and direct fatality alone is impossible when E≤10^(-7) J. These constants are conservative; they are not useful finite-index cutoffs at present. If E>J, the linear budget is already exceeded. These are necessary conditions on *actual fatal suffixes*, not a bound on the actual root trajectory or proof that high-valuation exits occur.
+
+### Proof
+
+Use the exact aggregate envelope (B) below, not the iterated envelope in Agent 7's safety-window theorem. Write M=T+S, H=N+S, v=2k+5, and ell=ceil(log2(16J+32)). The needed external lemma is (V) of [HeightSensitiveSafetyWindow.md](../agent7-746-bitsweep/HeightSensitiveSafetyWindow.md#2-uniform-two-prime-height-sensitive-valuation-lemma):
+
+    v_p(P a^m-Q) ≤ 1000 s (11+ln(J/s))²
+
+for (p,a)=(2,3) or (3,2), ceil(log2(J+2))≤s≤J, 1≤m≤3J, integer coefficients |P|,|Q|≤2^s, and nonzero difference. This lemma includes signed/zero coefficients and multiplicatively dependent rational ratios. It is a paper consequence of Bugeaud–Laurent, not a Lean theorem. We use it only at the final entry.
+
+Suppose first that J>4000 E F², or for the even case suppose J>5,000,000 E F⁴. In either case F≥11 and E<J/100. The initial source band and envelope give
+
+    J/2 ≤ T ≤ M ≤ 2J+1 ≤ 3J,
+    J<K≤2J+2≤3J,   K≤k≤K+H≤3J+2,
+    0<d<2^(g+3)≤2^E,
+    C≤3^S 2^N v≤2^(2H+ell),
+    |2^H v-C|≤2^(2H+ell+1)≤2^(2E).
+
+The following coefficient bounds use the full slack in E, including +10. For direct fatality, the exact fatal identity from the previous theorem gives
+
+    d 3^M = D1 2^K-U1,
+    0<D1≤2^(H+k+3-K)≤2^(2H+3),
+    0<U1=C+2^H(2k+3)≤2^(2H+ell+1).
+
+Both coefficients are ≤2^(2E). Use (V) with p=3, a=2, m=K, s=2E. Its size and exponent hypotheses hold, and the integer difference is strictly positive. We obtain
+
+    J/2≤T≤v3(d 3^M)≤2000 E F²<J/2,
+
+a contradiction. This proves (L1).
+
+For the final adjacent even fatal route, the exact deficit identity gives
+
+    2^(H+w) v = D 2^K + U - d 3^M,
+    D=2^(H+k+4-K)-B, U=2^H v-C, w≥2.
+
+The difference U-d 3^M is nonzero since d≥1, M≥J/2, and |U|≤2^(2E)<3^(J/2). Apply (V) with p=2, a=3, m=M and s=2E. Its valuation is at most A=2000 E F²<K. Adding the term D 2^K therefore does not change this valuation, regardless of D's sign. Since v is odd, **H+w≤A**, obtained without assuming any bound on the final same-level run.
+
+The other fatal identity now reads
+
+    d 3^M = D2 2^K-U2,
+    0<D2≤2^(H+k+4-K)≤2^(2H+4),
+    0<U2=C+2^H(2^w-1)v≤2^(2H+ell+w+1).
+
+Use (V) at p=3, a=2, m=K, s=2E+w. Both coefficients are ≤2^s. We have s≤2E+A<J, s≥ceil(log2(J+2)), and 11+ln(J/s)≤F. The difference is strictly positive, so
+
+    J/2≤T≤v3(d 3^M)
+      ≤1000(2E+w)F²
+      ≤1000(2E+2000 E F²)F²
+      <2,500,000 E F⁴
+      <J/2.
+
+This proves (L2). The direct fatal route cannot occur later in a same-level even run because that run strictly increases x away from the unique lower-endpoint fatal coordinate.
+
+### Explicit linear consequence
+
+For r=E/J in (0,1], the function r(11+ln(1/r))^j is strictly increasing for j=2,4, since its derivative is F^(j-1)(F-j)>0. Thus for r≤10^(-14) the right-hand ratio in (L2) is at most 5,000,000·10^(-14)·44^4<1 (using ln 10<2.31). Likewise for r≤10^(-7) the right-hand ratio in (L1) is at most 4000·10^(-7)·28²<1. Hence any fatal route requires E>10^(-14)J. For g=o(J), ell+10=o(J) as well, giving H≥(10^(-14)/2)J for all sufficiently large members of such a family.
+
+The new theorem needs no per-exit depth/valuation bound and no iteration of the p-adic constant. It complements Agent 7's growing safety *window* (which bounds the number of exits unconditionally after a near-maximal exit): an arbitrary number of cheap mixed exits is safe until their aggregate cost becomes linear. The earlier Yu/Matveev theorem below can still be quantitatively sharper when E is polynomially small relative to J. Neither proves that the actual root remains inside a safe budget indefinitely.
+
+## Earlier explicit aggregate fatal budget (Yu and Matveev)
 
 Use the exact #746 literal `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` and coordinates x=2h+5, G(k)=2^(k+3)-2k-3, v(k)=2k+5, Q(k)=2^(k+4)+v(k). An initial odd exit at level J>=2 has P=2^t d, d positive odd, 6*2^J+1<=P<=8*2^J-1. Put g=J-t>=0, T=t+1. Its child has x0=d*3^T at level K with J<K<=J+t+2.
 
