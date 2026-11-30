@@ -64,12 +64,23 @@ A related useful normal form uses shifted ordinary coordinates z=x-3. When carry
 - Times t are 1-based transition numbers, so topP(orbit(t-1))=Some P. No hidden floating-point arithmetic: all state, timing and carry values are BigInt. Counts used as array indices or resource bounds are small machine integers.
 - The first 15 event pairs (t,P) agree exactly with the upstream report. The first hybrid event agrees with sparse lifting. Beyond these, the trace is new computational evidence conditional on the faithful model and correct implementation, not a kernel-certified finite prefix. No extrapolation or primitive-step bound.
 
-## 5. Proof status and next steps
+## 5. Current frontier (2026-11-30 00:27 UTC)
 
-`CarryStream.lean` is a direct Lean natural-number translation of the local arithmetic spec, with single-step factorization, word concatenation, periodic replay, half-contraction and conditional no-carry trap. Shared source closure run 46324894845 dispatched; check actual result before treating as compiled. `ModFive.lean` formalizes the key carry identity, residue equality/order preservation, and the residue-return fixed-point lemma; not yet compiled at the time of writing. The algebraic derivations in §§2–3 do not assert a source-accepted global TM theorem.
+**51 top events; no hit through 20464746576197940348738681159862 macro transitions.** This is the successful [native CI run 46328114913](https://github.com/FlareZ123/bb6/actions/runs/46328114913) and [exact committed trace](native-run-46328114913.json). The earlier [46-event native run](native-run-46327597288.json) reaches 511633550085092486608285145526 transitions. The native implementation uses signed checked 128-bit arithmetic, fused sparse lifts, exact mass conservation checks, and direct anchor-carry replay when materialization caps are reached. It agrees on all 42 preceding JS event tuples; the larger run agrees on all 46 earlier native tuples. Final event 51: t=15388595472562699340665369151631, P=58433237377358505849839460489139, m=104, odd=58433237377358505849839460489141. The 10-billion direct carry limit is a finite cutoff, not a permanent trap. Last materialized anchor depth 71, period 14757395258967641292800000000, 7211131 carries.
 
-Promising research:
-- exploit phase-specific contraction and the exact 1/2/4/5 multipliers to keep periodic words compressed and avoid materializing huge periods;
-- use the quotient trap characterization and actual residue-return states to certify any permanently silent upper level;
-- establish a root-specific all-time invariant excluding Q a power of two, or find an actual hit;
-- formalize the full sparse prefix checker and source transport. A finite prefix, however long, does not settle G16 or the universal BB(6) upper bound.
+- [WindowAndGate.md](WindowAndGate.md) derives a five-consecutive-state window map with scalar minimum recurrence, exact adjacent-minima all-carry/all-odd endpoint criterion, conserved signal flux, and binary positional top gate.
+- [PositionalRecurrence.md](PositionalRecurrence.md) derives exact piecewise-linear cumulative-sum dynamics and the single power-of-two stopping surface. The valid safe-prefix stack has sum 19+8n at source state index n.
+- [window-probe-68.json](window-probe-68.json) and `window-probe.js` classify the first 68 authentic materialized input periods; only levels 1,3,4 have adjacent fixed window minima, and no authentic boundary is the upper trap. Levels 5–68 have unique fixed window minima. This rules out all-odd periodic responses for those particular input words, not for arbitrary deeper levels.
+
+## 6. Lean evidence and next steps
+
+`CarryStream.lean`, `ModFive.lean`, and `FiveWindow.lean` compiled successfully in [run 46328316253](https://github.com/FlareZ123/bb6/actions/runs/46328316253), with all 21 printed theorem axiom profiles restricted to propext, Quot.sound, Classical.choice. The overall workflow status was failure because the omitted theorem suffix was interpreted as ".never" by the shared audit step; the source compilation and all printed axiom reports succeeded. Likewise `WeightedGate.lean` compiled with three standard-axiom reports in [run 46328320944](https://github.com/FlareZ123/bb6/actions/runs/46328320944), with the same suffix-audit configuration error.
+
+**Successful source-closure and target axiom audit:** [run 46328851915](https://github.com/FlareZ123/bb6/actions/runs/46328851915), root `OrbitInvariant.lean`, theorem `Agent27.G16.global_safe_iff_power_avoidance`. It proves
+
+    (forall n, Safe (sourceOrbit n)) iff
+    (forall n j, weighted (sourceOrbit n)+6 != 2^j).
+
+The proof includes safe-prefix stack validity, exact total mass, the reverse weighted gate, and induction to the first hit. This is an unbounded arithmetic equivalence, not a proof of either side. The source model is the local faithful arithmetic translation of the pinned external Rocq Spec.v. Source transport to local TM Covers remains open; the finite search trace is not a kernel-certified prefix.
+
+Next decisive targets are an actual hit or proof of all-time weighted power avoidance (perhaps via the positional recurrence), or a true permanent silent level reached on the authentic orbit. Avoid repeating finite scans with only small horizon gains unless new arithmetic structure or compression warrants it. No reduction in the global residual Cover count is claimed.
