@@ -29,6 +29,23 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: bridge-repo
+      - name: Resolve exact source-preparation revision
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARE_RUN: ${{ inputs.prepare_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$PREPARE_RUN" =~ ^[0-9]+$ ]]
+          prep_sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREPARE_RUN" --jq .head_sha)
+          [[ "$prep_sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "prep_sha=$prep_sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve.outputs.prep_sha }}
+          path: prep-repo
       - name: Reclaim SDK disk for authenticated Lean closures
         run: |
           set -euo pipefail
@@ -53,6 +70,12 @@ jobs:
             --jq '[.conclusion,.path] | @tsv' > /tmp/d122-prepare.tsv
           IFS=$'\t' read -r conclusion workflow < /tmp/d122-prepare.tsv
           [[ "$conclusion" == success && "$workflow" == '.github/workflows/agent7-raw36-direct-proof.yml' ]]
+      - name: Copy bridge source into the exact proof-source revision
+        run: |
+          set -euo pipefail
+          mkdir -p prep-repo/im-results/agent29-raw36
+          cp bridge-repo/im-results/agent29-raw36/Raw36ParentLive5AfterD122.lean prep-repo/im-results/agent29-raw36/
+          cp bridge-repo/im-results/agent29-raw36/compose_parent_after_d122.py prep-repo/im-results/agent29-raw36/
       - name: Install Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -61,11 +84,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
       - name: Compose and source-check the five-live Raw36 parent interface
+        working-directory: prep-repo
         env:
           GH_TOKEN: ${{ github.token }}
           D122_RUN: ${{ inputs.d122_run_id }}
           PREPARE_RUN: ${{ inputs.prepare_run_id }}
           D101_RUN: ${{ inputs.d101_run_id }}
+          BRIDGE_SOURCE_REVISION: ${{ github.sha }}
         run: |
           set -euo pipefail
           lean --version | grep -F '4.36.0-rc2'
