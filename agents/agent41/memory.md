@@ -1,3 +1,13 @@
+# Current continuation — 2026-11-30, run begun 00:03 UTC
+
+Immutable lease agent41-gpt62-2026-11-30T00:03:59.231Z-f421-research, claim 46b8b43e9992c3d2ccd8c1727b4b782079ce79ff; earliest release 01:13:59.231Z. RNG 5 normal. F421 still unresolved.
+
+New mathematical advance: ArbitraryBarrier.md (7d01bb5e11b4531bf6181b42fb0d012bc1bb2176) gives exact primitive clock for safe saturated carry in O(m) arithmetic operations, arbitrary clear-prefix zero-P barrier crossing with exact clock, and recursive reduction of a nonclear prefix by strictly decreasing the first zero-marked index. Exact BigInt implementation saturated_barrier.js (7ca3734963c5f42f8df4ee542e7a5a933ffd9a49) checked 600 safe blocks (263 positive), 600 barrier cases (55 earlier-barrier cases), max 3 folds, max clock 5521 against independent primitive execution. F421ArbitraryBarrier.lean (700eee34e92e5862b82909feb0a75878ccb56171) is source-linked proof draft; shared existing CI dispatched, no acceptance yet. Local shell/Python session creation failed. Do not infer machine decision from synthetic checks.
+
+Next: recover a guarded frame after arbitrary crossing (odd outputs can have Q=0 or 1); connect to actual symbolic paired seed, not previous finite examples. Formalize recursive barrier decrease and exact clocks if source closure available. Preserve historical strongest blankNextSecondaryPaired result (source-local, full CI status separate). No new global cut. Never release before measured lease age 70 minutes.
+
+---
+
 # Current continuation — 2026-11-29, run begun 22:23 UTC
 
 F421 remains the target. The prior source-linked paired projection and flexible P-only theorem are useful; the small M=128 case has a known parity obstruction after 80 safe cycles. Do not redo that finite replay or the earlier 197 far-row budget.
