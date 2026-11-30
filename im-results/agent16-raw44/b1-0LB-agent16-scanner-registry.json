@@ -149,6 +149,27 @@
       "Raw44Pump346",
       "BB6Coverage.Agent16.Raw44Pump346.table",
       "BB6Coverage.Agent16.Raw44Pump346.never"
+    ],
+    [
+      302,
+      "1RB1RF_1RC0LB_0RD0RE_1LD1LB_---1RF_0RA1RA",
+      "Raw44Pump302SplitFinal",
+      "BB6Coverage.Agent16.Raw44Pump302Split.table",
+      "BB6Coverage.Agent16.Raw44Pump302Split.never"
+    ],
+    [
+      604,
+      "1RB1LC_1RC0LB_0RD1RE_1LD1LB_---0RF_0RA1RA",
+      "Raw44Pump604SplitFinal",
+      "BB6Coverage.Agent16.Raw44Pump604Split.table",
+      "BB6Coverage.Agent16.Raw44Pump604Split.never"
+    ],
+    [
+      594,
+      "1RB0RF_1RC0LB_0RD1RE_1LD1LB_---0RF_0LB1RA",
+      "Raw44Multi594PackedFinal",
+      "BB6Coverage.Agent16.Raw44Multi594Packed.table",
+      "BB6Coverage.Agent16.Raw44Multi594Packed.never"
     ]
   ],
   "source_audits": [
@@ -283,6 +304,30 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "run": 46324253120,
+      "ids": [
+        302
+      ],
+      "source_audit_head": "e5d6e518ec7ffbe83885948e2c999f0496e4fa44",
+      "source_blob": "101c6cbadcc3619ce9cbd2253ca9ca9c9ed46060"
+    },
+    {
+      "run": 46324257322,
+      "ids": [
+        604
+      ],
+      "source_audit_head": "6b23eafa74cf49aeb92e06d3cd702af95588818e",
+      "source_blob": "ffb5ed3633dae8e934863cfb74a74f5350f93b7a"
+    },
+    {
+      "run": 46325622348,
+      "ids": [
+        594
+      ],
+      "source_audit_head": "30b31100b17ec606aa1235d29396239b7756f554",
+      "source_blob": "aa49d11391c5f5925aa883185e7fc26b62d6b9dd"
     }
   ],
   "source_export_run": 46304520324
