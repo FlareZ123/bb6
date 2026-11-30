@@ -1,0 +1,102 @@
+name: Agent 13 recover completed Box33 child manifests
+run-name: "Box33 completed-source manifest recovery"
+
+# Both pinned runs completed the full Lean closure before a nonexistent
+# provenance filename made the manifest-writing stage fail. Do not re-run
+# discovery or compilation. Reconstruct the manifest only from the exact
+# revision, exact generated sources, and the original compiler workspace.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - v: 12
+            run: '46332746674'
+            revision: '5ca9d54353f8e83517b48238b7487f7829d49c45'
+            modules: 333
+          - v: 21
+            run: '46335446676'
+            revision: 'f0d18da11a72637a911f713dfe1baa41ef486ded'
+            modules: 528
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+      - name: Install original compiler
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-UNACCEPTED-diagnostics
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: /tmp/recover
+      - name: Recover original-source manifest and audit already compiled theorem
+        env:
+          V: ${{ matrix.v }}
+          REVISION: ${{ matrix.revision }}
+          EXPECTED_MODULES: ${{ matrix.modules }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent13-raw10-box33
+          F=Box33D18V${V}
+          W=/tmp/recover/tmp/raw10-box33-cylinder
+          LOG=/tmp/recover/tmp/raw10-box33-cylinder.log
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          test -d "$W"
+          test -f "$LOG"
+          grep -F "[lean-closure] SUCCESS: compiled $EXPECTED_MODULES project modules from 1 root(s)" "$LOG"
+          python im-results/agent4-raw109/audit_axioms.py "$LOG" "BB6.Agent13.$F.sourceBound"
+          mapfile -t gen < <(find /tmp/recover -type f -name source-revision.txt | grep "/generated/$F/")
+          test "${#gen[@]}" -eq 1
+          G=$(dirname "${gen[0]}")
+          test "$(cat "$G/source-revision.txt")" = "$REVISION"
+          test "$(cat "$G/cylinder.txt")" = "18,$V,1000000"
+          mkdir -p "$D/generated/$F"
+          cp -a "$G/." "$D/generated/$F/"
+          python im-results/agent13-coverage/unpack.py
+          python tools/lean_compile_closure.py --manifest-only --allow-missing-objects --require-source-copy \
+            --workdir "$W" --artifact-dir "$W" --manifest "$W/manifest.json" \
+            --theorem "BB6.Agent13.$F.sourceBound" --parent-table "Box33D0.child 18 $V" \
+            --weighted-bound 1000000 --artifact-name "raw10-box33-cylinder-recovered-v$V" \
+            --provenance-input "$D/replay_cylinder.py" \
+            --provenance-input "$D/replay_direct.py" \
+            --provenance-input "$D/pack_shards.py" \
+            --provenance-input "$D/auto_run_summary.js" \
+            --provenance-input "$D/run_summary_search.js" \
+            --provenance-input "$D/emit_run_summary.js" \
+            --provenance-input im-results/agent48-raw139-f1-oneLA/autopump.py \
+            --provenance-input im-results/agent19-raw40-cut/emit_autopump.py \
+            "$D/generated/$F/${F}Closure.lean"
+          python - "$W/manifest.json" "$EXPECTED_MODULES" "$REVISION" "${F}Closure" <<'PY'
+          import json,sys
+          m=json.load(open(sys.argv[1]))
+          assert m["module_count"]==int(sys.argv[2]), (m["module_count"],sys.argv[2])
+          assert m["proof_source_revision"]==sys.argv[3]
+          assert any(x["module"]==sys.argv[4] for x in m["modules"])
+          PY
+          printf 'import %sClosure\n#print axioms BB6.Agent13.%s.sourceBound\n' "$F" "$F" > /tmp/recovered-audit.lean
+          LEAN_PATH="$W" lean /tmp/recovered-audit.lean | tee "$W/recovered-audit.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/recovered-audit.log" "BB6.Agent13.$F.sourceBound"
+          cp "$LOG" "$W/lean.log"
+          printf '%s\n' "${{ matrix.run }}" > "$W/original-kernel-run.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw10-box33-cylinder-recovered-v${{ matrix.v }}
+          path: |
+            /tmp/recover/tmp/raw10-box33-cylinder/
+            im-results/agent13-raw10-box33/generated/Box33D18V${{ matrix.v }}/
+          if-no-files-found: error
