@@ -1,0 +1,10 @@
+# Exact first-hole consumption: P1 and Sheep
+
+Status: **source candidates, not yet Lean accepted**. The imported weighted transfers themselves were accepted in 46306596020. The new modules do not assert any new machine decision, known bound, or exhaustive-parent closure.
+
+- H112: source `1RB1RD_0LC0LA_1LA1LC_1RA1LE_1RF0LD_---0RE` → target P1 `1RB1RD_0LC1RA_1LA1LC_1RA1LE_1RF0LD_---0RE`, both Raw8, theorem `G112_0_3.WeightedTransfer`. Both last holes F0; source first-use trace ends at step 45, target at step 37.
+- H103: source Sheep `1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE` → target `1RB1LA_1RC0RE_1LD0LA_---1LC_1LC1RF_1RC1RE`, Raw8 → Raw139, theorem `G103_1_0.WeightedTransfer`. Source last hole F0, target D0; first-use traces end at steps 100 and 92.
+- ExactLeafTransfer.lean proposes a generic one-halt-cylinder Cover consumer and concrete source/target equality and first-hole checks. It imports the actual bank and HardRootLeaves, not a second proof of the same transfers. Both premises remain conditional.
+- MacroReverseClock.lean adds a generic existential halting iff from accepted potential certificates, dropping potential inequalities while retaining synchronized local outcomes. The proof uses positive bounded segment lengths, matching terminal macros, matching live configurations, the genuine prefixes and reflections. This makes nonhalting propagation symmetric, **not** same-B weighted-bound propagation symmetric. The exact leaf module proposes the two source-level decision equivalences.
+- Neither first-hole path membership alone nor point compatibility establishes that a leaf occurs on a currently exhaustive residual cut. Do not subtract a broad box or claim a parent closed on these grounds. Feed the theorem into a cut where the exact leaf already appears, and retain the source leaf obligation. 
+- CI: shared standalone source closure, root ExactLeafTransfer.lean, suffix _decision_iff, minimum 2. Also audit the two _from_ weighted theorems and exact paths before using them.
