@@ -1,6 +1,6 @@
 # Three-odd gaps between even exits require large preceding precision loss (#746)
 
-**Status:** the exact three-or-more odd-exit budget obstruction (G), including the genuine even-entry/source adapter, is kernel-checked in [LongOddEvenReturn.lean](LongOddEvenReturn.lean) and [EvenReturnBudget.lean](EvenReturnBudget.lean): [CI 46363099719](https://github.com/FlareZ123/bb6/actions/runs/46363099719), pinned 424876eaca2e34391dba8e0b2531091f6cb0f9ab. The logarithmic corollary and sharp two-odd family are paper mathematics. No root decision or Cover.
+**Status:** the exact three-or-more odd-exit budget obstruction (G), including the genuine even-entry/source adapter, is kernel-checked in [LongOddEvenReturn.lean](LongOddEvenReturn.lean) and [EvenReturnBudget.lean](EvenReturnBudget.lean): [CI 46363099719](https://github.com/FlareZ123/bb6/actions/runs/46363099719), pinned 424876eaca2e34391dba8e0b2531091f6cb0f9ab. The exact one- and two-odd cheap gap parameter classifications are now also kernel-checked in [ShortOddEvenReturn.lean](ShortOddEvenReturn.lean), [CI 46364688676](https://github.com/FlareZ123/bb6/actions/runs/46364688676) at 4f9c45309f3859f4a6fd3f048f95689386d6db26. The logarithmic corollary and sharp two-odd family are paper mathematics. No root decision or Cover.
 
 ## Exact result
 
