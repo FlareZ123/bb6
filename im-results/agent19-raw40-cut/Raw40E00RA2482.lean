@@ -176,8 +176,9 @@ theorem returnE (d : Digit) (n : Nat) (R : List Bool) :
   have hw : [true]++rep O n++(info d).l++(info d).r++R =
       rep O n++code (info d).u++code (info d).v++R := by
     calc
-      _ = (rep O n++[true])++(info d).l++(info d).r++R := by rw [one_comm]
-      _ = rep O n++([true]++(info d).l++(info d).r)++R := by simp only [List.append_assoc]
+      _ = ([true]++rep O n)++((info d).l++(info d).r++R) := by simp only [List.append_assoc]
+      _ = (rep O n++[true])++((info d).l++(info d).r++R) := by rw [one_comm]
+      _ = rep O n++(([true]++(info d).l++(info d).r)++R) := by simp only [List.append_assoc]
       _ = _ := by rw [pair]; simp only [List.append_assoc]
   simpa only [hw] using HHH
 
