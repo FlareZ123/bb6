@@ -131,6 +131,7 @@ jobs:
           run-id: ${{ inputs.acceptance_run_id }}
           github-token: ${{ github.token }}
           path: /tmp/a10-raw112-after-raw39
+          merge-multiple: true
       - name: Verify restored Raw47-accepted Canonical37 checkpoint
         env:
           ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
@@ -138,7 +139,7 @@ jobs:
         run: |
           set -euo pipefail
           python tools/canonical37_acceptance_checkpoint.py verify \
-            --work /tmp/a10-raw112-after-raw39 \
+            --input /tmp/a10-raw112-after-raw39 \
             --run-id "$ACCEPTANCE_RUN_ID" \
             --source-revision "$ACCEPTANCE_SOURCE_REVISION"
           lean --version | grep -F '4.36.0-rc2'
