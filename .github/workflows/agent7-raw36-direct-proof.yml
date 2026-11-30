@@ -48,7 +48,7 @@ on:
         type: string
         default: '46122807180'
       child:
-        description: 'all for whole direct D1 parent, or one B1 action index 0..23 for a standalone source-checked child'
+        description: 'all, covered, matrix (D122 recent-accept), or one action index 0..23'
         type: string
         default: 'all'
       far_run_id:
@@ -698,9 +698,14 @@ jobs:
           path: /tmp/recent-generation.log
           if-no-files-found: warn
   recent-accept:
-    if: inputs.recipe == 'recent-accept'
+    if: inputs.recipe == 'recent-accept' && (inputs.child != 'matrix' || inputs.index == '22')
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        target: ${{ fromJSON(inputs.child == 'matrix' && '["17","12","13","14","23","16","5","0","15","1","4","2","11"]' || format('["{0}"]', inputs.child)) }}
     steps:
       - name: Resolve successful source preparation revision
         id: resolve
@@ -732,6 +737,24 @@ jobs:
           run-id: ${{ inputs.d100_core_run }}
           github-token: ${{ github.token }}
           path: /tmp/recent-core
+      - uses: actions/download-artifact@v4
+        if: inputs.d100_matrix_run != '' && matrix.target == 'all' && inputs.index == '22'
+        with:
+          pattern: raw36-recent-22-checked-*
+          run-id: ${{ inputs.d100_matrix_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/recent-matrix
+      - name: Collect repaired recent child artifacts
+        if: inputs.d100_repair_runs != '' && matrix.target == 'all' && inputs.index == '22'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPAIR_RUNS: ${{ inputs.d100_repair_runs }}
+        run: |
+          set -euo pipefail
+          for r in $REPAIR_RUNS; do
+            [[ "$r" =~ ^[0-9]+$ ]]
+            gh run download "$r" --pattern 'raw36-recent-22-checked-*' --dir "/tmp/recent-matrix/repair-$r"
+          done
       - name: Install exact Lean 4.36.0-rc2
         run: |
           set -euo pipefail
@@ -742,7 +765,7 @@ jobs:
       - name: Accept exact weighted direct child or conditional parent
         env:
           INDEX: ${{ inputs.index }}
-          TARGET: ${{ inputs.child }}
+          TARGET: ${{ matrix.target }}
           EXPECTED: ${{ steps.resolve.outputs.head }}
         run: |
           set -euo pipefail
@@ -770,7 +793,7 @@ jobs:
           test -s "/tmp/recent-source/$root.lean"
           roots=("/tmp/recent-source/$root.lean")
           provenance=(--provenance-input "$report" --provenance-input /tmp/recent-source/source-manifest.sha256)
-          if [[ "$INDEX" == "22" ]]; then
+          if [[ "$INDEX" == "22" && ( "$TARGET" == all || "$TARGET" == covered ) ]]; then
             echo "D122 exact residual leaves:"
             cat /tmp/recent-source/missing.txt
           python - <<'PY'
@@ -783,6 +806,7 @@ jobs:
           lines = [f"import {name}" for name in modules]
           lines += [""] + [f"#print axioms {name}" for name in theorem_names]
           Path("/tmp/recent-source/Raw36D122ManualBankAudit.lean").write_text("\n".join(lines) + "\n")
+          Path("/tmp/recent-manual-theorems.txt").write_text("\n".join(theorem_names) + "\n")
           print(f"Auditing {len(rows)} exact D122 proofs from {len(modules)} source modules")
           PY
           roots+=("/tmp/recent-source/Raw36D122ManualBankAudit.lean")
@@ -811,6 +835,48 @@ jobs:
           if [[ -d /tmp/recent-core ]]; then
             reuse=(--precompiled-manifest /tmp/recent-core/manifest.json --precompiled-dir /tmp/recent-core)
           fi
+          if [[ -d /tmp/recent-matrix ]]; then
+            # All 13 nontrivial D122 children must have the same exact
+            # preparation revision, literal child table, and weighted bound.
+            # The other 11 children are compiled from source at the join.
+            python - <<'PY'
+          import json,re
+          from pathlib import Path
+          from itertools import product
+          src=Path('/tmp/recent-source')
+          report=json.loads((src/'d122-generation.json').read_text())
+          p=report['parent']
+          assert p=='1RB---1RC---0RD---0LD1RE------------'
+          assert report['target']=='all' and report['missing_keys']==0 and report['covered_keys']==4868
+          assert report['indices']==list(range(24)) and report['generated_indices']==report['indices']
+          required={int(i) for i,n in report['child_open_counts'].items() if n>0}
+          assert required=={0,1,2,4,5,11,12,13,14,15,16,17,23}
+          m=re.search(r'refine rootTable \((\d+),(true|false)\) \(some mv\)',(src/'Raw36D122SemanticBase.lean').read_text())
+          assert m
+          s=2*int(m[1])+int(m[2]=='true')
+          assert p[3*s:3*s+3]=='---'
+          moves=[''.join(x) for x in product('01','LR','ABCDEF')]
+          seen=set()
+          revision=(src/'source-revision.txt').read_text().strip()
+          for mf in Path('/tmp/recent-matrix').rglob('manifest.json'):
+              d=json.loads(mf.read_text())
+              assert d['proof_source_revision']==revision
+              claim=d['claim']
+              match=re.fullmatch(r'BB6\.Agent7Raw36D122\.kid(\d\d)_bound',claim['theorem'])
+              assert match,mf
+              i=int(match[1])
+              assert i in required and i not in seen
+              q=p[:3*s]+moves[i]+p[3*s+3:]
+              assert claim['parent_table']=='_'.join(q[j:j+6] for j in range(0,36,6)),(mf,claim)
+              assert claim['weighted_bound']==report['bound']
+              seen.add(i)
+          assert seen==required,(seen,required)
+          PY
+            python tools/merge_lean_closure_manifests.py /tmp/recent-matrix \
+              --output-dir /tmp/recent-merged --manifest /tmp/recent-merged/manifest.json \
+              --expected-manifests 13
+            reuse=(--precompiled-manifest /tmp/recent-merged/manifest.json --precompiled-dir /tmp/recent-merged)
+          fi
           python tools/lean_compile_closure.py \
             --workdir /tmp/recent-checked --source-root /tmp/recent-source --jobs 3 \
             --manifest /tmp/recent-checked/manifest.json --theorem "$theorem" \
@@ -820,30 +886,24 @@ jobs:
           printf 'import %s\n#print axioms %s\n' "$root" "$theorem" > /tmp/RecentImportedAudit.lean
           LEAN_PATH=/tmp/recent-checked lean /tmp/RecentImportedAudit.lean | tee -a /tmp/recent-audit.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/recent-audit.log "$theorem"
-          if [[ "$INDEX" == "22" ]]; then
-            for theorem_name in \
-              BB6.Agent29D122BaseFour.never \
-              BB6.Agent29D122BaseFourVariants.never \
-              BB6.Agent29D122BaseFourSpecializations.LC.never \
-              BB6.Agent29D122BaseFourSpecializations.LD.never \
-              BB6.Agent29D122BaseFourSpecializations.LE.never \
-              BB6.Agent29D122BaseFourSpecializations.RD.never \
-              BB6.Agent29D122BaseFourSpecializations.RE.never; do
+          if [[ "$INDEX" == "22" && ( "$TARGET" == all || "$TARGET" == covered ) ]]; then
+            # Always audit the imported manual proofs, including reused objects.
+            LEAN_PATH=/tmp/recent-checked lean /tmp/recent-source/Raw36D122ManualBankAudit.lean | tee -a /tmp/recent-audit.log
+            while IFS= read -r theorem_name; do
               python im-results/agent4-raw109/audit_axioms.py /tmp/recent-audit.log "$theorem_name"
-            done
-            cp /tmp/recent-source/Raw36D122BaseFourAudit.lean /tmp/recent-checked/
+            done < /tmp/recent-manual-theorems.txt
           fi
           cp /tmp/recent-audit.log /tmp/recent-checked/audit.log
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: raw36-recent-${{ inputs.index }}-checked-${{ inputs.child }}
+          name: raw36-recent-${{ inputs.index }}-checked-${{ matrix.target }}
           path: /tmp/recent-checked/
           if-no-files-found: error
           retention-days: 60
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: raw36-recent-${{ inputs.index }}-diagnostic-${{ inputs.child }}
+          name: raw36-recent-${{ inputs.index }}-diagnostic-${{ matrix.target }}
           path: /tmp/recent-audit.log
           if-no-files-found: warn
