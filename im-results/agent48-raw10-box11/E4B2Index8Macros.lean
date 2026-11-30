@@ -23,40 +23,44 @@ def markFrame (L R : List Bool) : Z0 :=
 
 theorem lP (L R : List Bool) :
     run0 table 2 (c (P++L) R) = some (c L (PR++R)) := by
-  simpa only [c,P,PR,List.append_assoc] using leftP L R
+  simpa only [c,P,PR,List.append_assoc,List.cons_append,List.nil_append] using leftP L R
 theorem lU (L R : List Bool) :
     run0 table 8 (c (U++L) R) = some (c L (UR++R)) := by
-  simpa only [c,U,UR,List.append_assoc] using leftU L R
+  simpa only [c,U,UR,List.append_assoc,List.cons_append,List.nil_append] using leftU L R
 theorem rP (L R : List Bool) :
     run0 table 2 (a0 L (PR++R)) = some (a0 (P++L) R) := by
-  simpa only [a0,P,PR,List.append_assoc] using rightP L R
+  simpa only [a0,P,PR,List.append_assoc,List.cons_append,List.nil_append] using rightP L R
 theorem rZ (L R : List Bool) :
     run0 table 4 (a0 L (UR++R)) = some (a0 (ZB++L) R) := by
-  simpa only [a0,ZB,UR,List.append_assoc] using rightZ L R
+  simpa only [a0,ZB,UR,List.append_assoc,List.cons_append,List.nil_append] using rightZ L R
 theorem zero (L R : List Bool) :
     run0 table 6 (c (ZB++L) R) = some (a0 (U++L) R) := by
-  simpa only [c,a0,ZB,U,List.append_assoc] using zeroTurn L R
+  simpa only [c,a0,ZB,U,List.append_assoc,List.cons_append,List.nil_append] using zeroTurn L R
 
 theorem leftPSweep (n : Nat) (L R : List Bool) :
     run0 table (2*n) (c (rep P n++L) R) = some (c L (rep PR n++R)) := by
-  simpa only [c,List.nil_append,List.append_assoc] using
-    (sweepL table 2 [true] [] P PR 2 (by intro L R
-      simpa only [c,List.nil_append,List.append_assoc] using lP L R) n L R)
+  simpa only [c,List.nil_append,List.append_assoc,List.cons_append] using
+    (sweepL table 2 [true] [] P PR 2 (by
+      intro L R
+      simpa only [c,List.nil_append,List.append_assoc,List.cons_append] using lP L R) n L R)
 theorem leftUSweep (n : Nat) (L R : List Bool) :
     run0 table (8*n) (c (rep U n++L) R) = some (c L (rep UR n++R)) := by
-  simpa only [c,List.nil_append,List.append_assoc] using
-    (sweepL table 2 [true] [] U UR 8 (by intro L R
-      simpa only [c,List.nil_append,List.append_assoc] using lU L R) n L R)
+  simpa only [c,List.nil_append,List.append_assoc,List.cons_append] using
+    (sweepL table 2 [true] [] U UR 8 (by
+      intro L R
+      simpa only [c,List.nil_append,List.append_assoc,List.cons_append] using lU L R) n L R)
 theorem rightPSweep (n : Nat) (L R : List Bool) :
     run0 table (2*n) (a0 L (rep PR n++R)) = some (a0 (rep P n++L) R) := by
-  simpa only [a0,List.nil_append,List.append_assoc] using
-    (sweepR table 0 [false] [] PR P 2 (by intro L R
-      simpa only [a0,List.nil_append,List.append_assoc] using rP L R) n L R)
+  simpa only [a0,List.nil_append,List.append_assoc,List.cons_append] using
+    (sweepR table 0 [false] [] PR P 2 (by
+      intro L R
+      simpa only [a0,List.nil_append,List.append_assoc,List.cons_append] using rP L R) n L R)
 theorem rightZSweep (n : Nat) (L R : List Bool) :
     run0 table (4*n) (a0 L (rep UR n++R)) = some (a0 (rep ZB n++L) R) := by
-  simpa only [a0,List.nil_append,List.append_assoc] using
-    (sweepR table 0 [false] [] UR ZB 4 (by intro L R
-      simpa only [a0,List.nil_append,List.append_assoc] using rZ L R) n L R)
+  simpa only [a0,List.nil_append,List.append_assoc,List.cons_append] using
+    (sweepR table 0 [false] [] UR ZB 4 (by
+      intro L R
+      simpa only [a0,List.nil_append,List.append_assoc,List.cons_append] using rZ L R) n L R)
 
 theorem prefixLeft (j : Nat) (W : List Bool) :
     run0 table (2+2*j) (a j W) = some (c W (rep PR j++[true])) := by
@@ -67,7 +71,7 @@ theorem prefixRight (j : Nat) (W : List Bool) :
     run0 table (2*j+2) (a0 W (rep PR j++[true])) = some (a (j+1) W) := by
   have h0 := rightPSweep j W [true]
   have h1 : run0 table 2 (a0 (rep P j++W) [true]) = some (a (j+1) W) := by
-    simpa only [a,a0,P,rep,List.append_assoc] using rightEnd (rep P j++W)
+    simpa only [a,a0,P,rep,List.append_assoc,List.cons_append,List.nil_append] using rightEnd (rep P j++W)
   exact join0 h0 h1
 
 theorem normal (j k : Nat) (L : List Bool) :
@@ -100,14 +104,16 @@ theorem normalMarked (j k : Nat) (L : List Bool) :
 
 theorem overflowZSweep (n : Nat) (L R : List Bool) :
     run0 table (4*n) (ov L (rep UR n++R)) = some (ov (rep ZB n++L) R) := by
-  simpa only [ov,List.append_assoc] using
-    (sweepR table 0 [true,false,true] [false] UR ZB 4 (by intro L R
-      simpa only [UR,ZB,List.append_assoc] using overflowZ L R) n L R)
+  simpa only [ov,List.append_assoc,List.cons_append,List.nil_append] using
+    (sweepR table 0 [true,false,true] [false] UR ZB 4 (by
+      intro L R
+      simpa only [UR,ZB,List.append_assoc,List.cons_append,List.nil_append] using overflowZ L R) n L R)
 theorem overflowPSweep (n : Nat) (L R : List Bool) :
     run0 table (12*n) (ov L (rep (PR++PR) n++R)) = some (ov (rep U n++L) R) := by
-  simpa only [ov,List.append_assoc] using
-    (sweepR table 0 [true,false,true] [false] (PR++PR) U 12 (by intro L R
-      simpa only [PR,U,List.append_assoc] using overflowPair L R) n L R)
+  simpa only [ov,List.append_assoc,List.cons_append,List.nil_append] using
+    (sweepR table 0 [true,false,true] [false] (PR++PR) U 12 (by
+      intro L R
+      simpa only [PR,U,List.append_assoc,List.cons_append,List.nil_append] using overflowPair L R) n L R)
 
 theorem rep_double (B : List Bool) (n : Nat) :
     rep B (2*n) = rep (B++B) n := by
@@ -116,7 +122,7 @@ theorem rep_double (B : List Bool) (n : Nat) :
   | succ n ih =>
     rw [show 2*(n+1)=2*n+2 by omega]
     change B ++ (B ++ rep B (2*n)) = (B++B) ++ rep (B++B) n
-    rw [ih,List.append_assoc]
+    rw [ih,List.append_assoc,List.cons_append,List.nil_append]
 
 theorem rep_odd (B : List Bool) (n : Nat) :
     rep B (2*n+1) = rep (B++B) n ++ B := by
@@ -131,7 +137,7 @@ theorem overflowPrep (j n : Nat) :
   have h1 := leftUSweep n S R
   have h2 : run0 table 13 (c S (rep UR n++R)) =
       some (ov S (rep UR n++R)) := by
-    simpa only [c,ov,S,List.append_assoc] using overflowStart (rep UR n++R)
+    simpa only [c,ov,S,List.append_assoc,List.cons_append,List.nil_append] using overflowStart (rep UR n++R)
   have h3 := overflowZSweep n S R
   have h := join0 (join0 (join0 h0 h1) h2) h3
   rwa [show (2+2*j)+8*n+13+4*n=15+2*j+12*n by omega] at h
@@ -144,7 +150,7 @@ theorem evenOverflow (m n : Nat) :
   have h1 := overflowPSweep m (rep ZB n++S) [true]
   have h2 : run0 table 12 (ov (rep U m++(rep ZB n++S)) [true]) =
       some (a 1 (rep U (m+1)++(rep ZB n++S))) := by
-    simpa only [ov,a,a0,P,U,rep,List.append_assoc,List.nil_append] using
+    simpa only [ov,a,a0,P,U,rep,List.append_assoc,List.cons_append,List.nil_append] using
       overflowEvenEnd (rep U m++(rep ZB n++S))
   have h := join0 (join0 h0 h1) h2
   rwa [show (15+2*(2*m)+12*n)+12*m+12=27+16*m+12*n by omega] at h
@@ -156,11 +162,11 @@ theorem oddOverflow (m n : Nat) :
   rw [rep_odd PR m] at h0
   have h0' : run0 table (15+2*(2*m+1)+12*n) (a (2*m+1) (rep U n++S)) =
       some (ov (rep ZB n++S) (rep (PR++PR) m++(PR++[true]))) := by
-    simpa only [List.append_assoc] using h0
+    simpa only [List.append_assoc,List.cons_append,List.nil_append] using h0
   have h1 := overflowPSweep m (rep ZB n++S) (PR++[true])
   have h2 : run0 table 19 (ov (rep U m++(rep ZB n++S)) (PR++[true])) =
       some (special (rep U (m+1)++(rep ZB n++S))) := by
-    simpa only [ov,special,PR,U,rep,List.append_assoc] using
+    simpa only [ov,special,PR,U,rep,List.append_assoc,List.cons_append,List.nil_append] using
       overflowOddEnd (rep U m++(rep ZB n++S))
   have h := join0 (join0 h0' h1) h2
   rwa [show (15+2*(2*m+1)+12*n)+12*m+19=36+16*m+12*n by omega] at h
@@ -176,7 +182,7 @@ theorem specialInit (k : Nat) (L : List Bool) :
   have h3 := rightZSweep k (U++L) tailR
   have h4 : run0 table 16 (a0 (rep ZB k++(U++L)) tailR) =
       some (a 1 (U++(P++(rep ZB k++(U++L))))) := by
-    simpa only [a0,a,P,U,rep,tailR,List.nil_append,List.append_assoc] using
+    simpa only [a0,a,P,U,rep,tailR,List.nil_append,List.append_assoc,List.cons_append] using
       markedFinish (rep ZB k++(U++L))
   have h := join0 (join0 (join0 (join0 h0 h1) h2) h3) h4
   rwa [show 9+8*k+6+4*k+16=31+12*k by omega] at h
@@ -191,7 +197,7 @@ theorem markedOverflowPrep (j n : Nat) :
   have h3 := leftUSweep n S (PR++(UR++R))
   have h4 : run0 table 13 (c S (rep UR n++(PR++(UR++R)))) =
       some (ov S (rep UR n++(PR++(UR++R)))) := by
-    simpa only [c,ov,S,List.append_assoc] using
+    simpa only [c,ov,S,List.append_assoc,List.cons_append,List.nil_append] using
       overflowStart (rep UR n++(PR++(UR++R)))
   have h5 := overflowZSweep n S (PR++(UR++R))
   have h := join0 (join0 (join0 (join0 (join0 h0 h1) h2) h3) h4) h5
@@ -206,28 +212,29 @@ theorem markedOddOverflow (m n : Nat) :
   have h0 := markedOverflowPrep (2*(m+1)+1) n
   have h1 : run0 table 14 (ov (rep ZB n++S) (PR++(UR++R))) =
       some (markFrame (rep ZB n++S) R) := by
-    simpa only [ov,markFrame,PR,UR,List.append_assoc] using
+    simpa only [ov,markFrame,PR,UR,List.append_assoc,List.cons_append,List.nil_append] using
       markerCreate (rep ZB n++S) R
   have hR : R = (PR++PR)++(rep (PR++PR) m++(PR++[true])) := by
-    simp only [R,rep_odd,rep,List.append_assoc]
-  have h1' := h1
-  rw [hR] at h1'
+    change rep PR (2*(m+1)+1)++[true] = _
+    rw [rep_odd PR (m+1)]
+    simp only [rep,List.append_assoc]
   have h2 : run0 table 12
       (markFrame (rep ZB n++S) ((PR++PR)++(rep (PR++PR) m++(PR++[true])))) =
       some (ov (N++(U++(rep ZB n++S))) (rep (PR++PR) m++(PR++[true]))) := by
-    simpa only [markFrame,ov,PR,N,U,List.append_assoc] using
+    simpa only [markFrame,ov,PR,N,U,List.append_assoc,List.cons_append,List.nil_append] using
       markerPair (rep ZB n++S) (rep (PR++PR) m++(PR++[true]))
   have h3 := overflowPSweep m (N++(U++(rep ZB n++S))) (PR++[true])
   have h4 : run0 table 19 (ov (rep U m++(N++(U++(rep ZB n++S)))) (PR++[true])) =
       some (special (rep U (m+1)++(N++(U++(rep ZB n++S))))) := by
-    simpa only [ov,special,PR,U,rep,List.append_assoc] using
+    simpa only [ov,special,PR,U,rep,List.append_assoc,List.cons_append,List.nil_append] using
       overflowOddEnd (rep U m++(N++(U++(rep ZB n++S))))
   have h0' := h0
   change run0 table (25+2*(2*(m+1)+1)+12*n)
     (a (2*(m+1)+1) (U++(P++(rep U n++S)))) =
       some (ov (rep ZB n++S) (PR++(UR++R))) at h0'
-  have h := join0 (join0 (join0 (join0 h0' h1) (by
-    simpa only [← hR] using h2)) h3) h4
+  have h01 := join0 h0' h1
+  rw [hR] at h01
+  have h := join0 (join0 (join0 h01 h2) h3) h4
   rwa [show (25+2*(2*(m+1)+1)+12*n)+14+12+12*m+19=76+16*m+12*n by omega] at h
 
 theorem terminalMarker (k : Nat) (L : List Bool) :
@@ -239,7 +246,7 @@ theorem terminalMarker (k : Nat) (L : List Bool) :
   have h1 := leftUSweep k (N++L) tailR
   have h2 : run0 table 8 (c (N++L) (rep UR k++tailR)) =
       some ⟨4,[true]++L,[false,true,false,true,true,false]++(rep UR k++tailR)⟩ := by
-    simpa only [c,N,List.append_assoc] using markerHit L (rep UR k++tailR)
+    simpa only [c,N,List.append_assoc,List.cons_append,List.nil_append] using markerHit L (rep UR k++tailR)
   have h := join0 (join0 h0 h1) h2
   rwa [show 9+8*k+8=17+8*k by omega] at h
 
