@@ -22,7 +22,7 @@ permissions:
 jobs:
   compose:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (inputs.child_code == 'E1D0ZeroLE' || inputs.child_code == 'E1D0ZeroRF' || inputs.child_code == 'E1D0OneLA' || inputs.child_code == 'E1D0OneRA' || inputs.child_code == 'E1D0ZeroLB' || inputs.child_code == 'E1D0ZeroLF' || startsWith(inputs.child_code, 'E1RBC1')) && 180 || 65 }}
+    timeout-minutes: ${{ (inputs.child_code == 'E1D0ZeroLE' || inputs.child_code == 'E1D0ZeroRF' || inputs.child_code == 'E1D0OneLA' || inputs.child_code == 'E1D0OneRA' || inputs.child_code == 'E1D0ZeroLB' || inputs.child_code == 'E1D0ZeroLF' || startsWith(inputs.child_code, 'E1RBC1') || inputs.child_code == 'E1RBFull') && 180 || 65 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,6 +95,37 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CODE: ${{ inputs.child_code }}
         run: bash im-results/agent3-raw139-e1-oneRB/check-cylinder.sh "$CODE"
+      - name: Compose pinned E1=1RB child bank set
+        if: ${{ inputs.child_code == 'E1RBFull' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          d=im-results/agent3-raw139-e1-oneRB
+          mkdir -p .tmp/a3-e1rb-full
+          python3 "$d/consume-e1rb-banks.py" .tmp/a3-e1rb-full "$d/accepted-e1rb-pins.json" | tee .tmp/a3-e1rb-full/log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('.tmp/a3-e1rb-full')
+          t='BB6.Agent3Raw139E1OneRBFull.'+('cover_of_remaining' if json.loads((p/'remaining.json').read_text()) else 'weighted')
+          import subprocess
+          subprocess.run(['python3','im-results/agent4-raw109/audit_axioms.py',str(p/'log'),t],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && inputs.child_code == 'E1RBFull' }}
+        with:
+          name: raw139-E1RB-composed
+          include-hidden-files: true
+          path: |
+            .tmp/a3-e1rb-full/manifest.json
+            .tmp/a3-e1rb-full/producer-receipts.json
+            .tmp/a3-e1rb-full/merged-manifest.json
+            .tmp/a3-e1rb-full/pins.json
+            .tmp/a3-e1rb-full/remaining.json
+            .tmp/a3-e1rb-full/Raw139E1OneRBFull.lean
+            .tmp/a3-e1rb-full/compiled/Raw139E1OneRBFull.olean
+            .tmp/a3-e1rb-full/log
       - name: Join five accepted E1=1RB C1 banks
         if: ${{ inputs.child_code == 'E1RBJoin' }}
         env:
