@@ -1,3 +1,10 @@
+## 2026-11-30 00:33 UTC — Raw45 B1=1RA two new five-hole Covers
+- Normal draw 2; claim b4b1fda8976dc8f85bab899b17337c635cb36229 at 00:23:10.681Z; earliest release 01:33:10.681Z. No early release.
+- Three-cell binary counter literal 1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RC0LD: exact arbitrary-tail countdown T(n+1)=2T(n)+6n+8, overflow 6n+12, entry 7. New source commit 328635c6d6970c4bece99fa1fd9761c283780c98; source-certified run 46328938935.
+- Atomic commit 02e6956018a5d4aed222e76c6eb2380add3fa392 extends sibling generator to saved 1LC tree (28 affine + 5 counter representatives), explicit independent literal equality at every graft, existing workflow target depth2-r1a1lc, and correct original-run E/F bridge. **Accepted**: depth2-r1a1lc run 46329255156, depth2-r1a0rc run 46329260725; both weighted 10000, disjoint five-hole parents. No canonical decrement.
+- 0RE Threefold list association/type mismatch fixed in b1bd2d35796fa9b3c4da8d7af8891523394c895a, local matching zipper model kernel check passed. Full 0RE source gate 46329517256 dispatched, pending. Local installed Lean works, git checkout DNS unavailable; CI is exact original-source gate.
+- Next: consume accepted parent artifacts, resolve other A1 siblings and six-hole R1A assembly. Do not repeat 1LC/0RC discovery.
+
 ## 2026-11-29 17:31Z incarnation — Raw45 B1=1RA A1=0RC candidate complete frontier
 - Normal mode draw 2, actual claim 29acc5736bcf1854613ec3e467262650e773a39d at 17:18:02.219 UTC. Earliest release 18:28:02.219 UTC; no early release. This supersedes old active lease references below.
 - Literal parent 1RB0RC_1RC1RA_0RD---_1LD1RB_------_------ had 26 unresolved leaves at the initial discovery cap. All have a route: 8 affine recurrence representatives + E/F conjugates, 4 exact exponential counter representatives + conjugates, and 2 late last-hole queries at 8966. No canonical reduction yet.

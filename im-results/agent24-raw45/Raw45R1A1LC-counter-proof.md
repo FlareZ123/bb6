@@ -1,6 +1,6 @@
 # Raw45 B1=1RA / A1=1LC — five remaining counter representatives
 
-Parent `1RB1LC_1RC1RA_0RD---_1LD1RB_------_------`. The saved sibling discovery key 1LC has 28 affine and five hard representatives (plus E/F conjugates). This note supplies all-time recurrence arguments for the hard representatives. Status: mathematical derivation + finite JS packet/epoch testing, not Lean acceptance and not a full parent Cover. Replay: [Raw45R1A1LC-counter-replay.mjs](Raw45R1A1LC-counter-replay.mjs).
+Parent `1RB1LC_1RC1RA_0RD---_1LD1RB_------_------`. The saved sibling discovery key 1LC has 28 affine and five hard representatives (plus E/F conjugates). This note supplies all-time recurrence arguments for the hard representatives. Status: complete original-source five-hole Cover, weighted bound 10000, accepted in [run 46329255156](https://github.com/FlareZ123/bb6/actions/runs/46329255156), pinned source [02e69560](https://github.com/FlareZ123/bb6/commit/02e6956018a5d4aed222e76c6eb2380add3fa392). The three-cell theorem independently passed [run 46328938935](https://github.com/FlareZ123/bb6/actions/runs/46328938935). Replay: [Raw45R1A1LC-counter-replay.mjs](Raw45R1A1LC-counter-replay.mjs).
 
 All configurations are interpreted on a two-sided infinitely zero-padded tape. The left zipper includes the scanned cell. Put (P(N)=(A,1^N,\epsilon)). All five literal tables reach P(4) after 7 moves from blank.
 
@@ -66,4 +66,4 @@ A(Z^k blank) -> A(I^(k+1) blank) in 6k+12.
 ```
 For arbitrary suffix R, induction now yields A(I^m R)->A(Z^m R) with S(0)=0 and S(m+1)=2S(m)+6m+8: clear m digits, carry at position m, clear the restored m digits again. Blank entry is A(empty), then S(m)+6m+12 advances from A(I^m) to A(I^(m+1)). All iterations use only defined rows, never E0.
 
-The five exact representative tables are the entire hard list in the saved 1LC discovery. Their E/F conjugates inherit nonhalting via the source permutation theorem. The remaining work is original-source formalization and literal graft into the 1LC parent tree, not a new discovery search.
+The five exact representative tables are the entire hard list in the saved 1LC discovery. Their E/F conjugates inherit nonhalting via the source permutation theorem. All five representatives are formalized in `Raw45D2R1A1LCCounter.lean`, `Raw45D2R1A1LCTernary.lean` and `Raw45D2R1A1LCThreeCell.lean`. The three-cell proof uses exact arbitrary-tail carry and overflow identities and an inductive countdown. `generate_depth2_r1a_siblings.py 1LC` binds each source theorem to its independent frozen literal by kernel equality and includes all E/F conjugates. The complete source audit closes this five-hole parent; it does not close the six-hole B1=1RA ancestor or decrement the canonical roster.
