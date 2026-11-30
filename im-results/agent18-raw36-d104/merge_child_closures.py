@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reuse independently source-accepted D104 child/bank closures in a Cover.
+"""Reuse independently source-accepted D104 child/bank/region closures.
 
 The source inventory is fixed by the existing D104 generated-source artifact.
-Every reused run must be a successful exact child or generated-bank audit from
-the shared manual workflow. Download one archive at a time and keep only one
-copy of each object. The ordinary closure compiler still validates every reused
-dependency identity against the actual source graph and freshly compiles the
-requested root.
+Every reused run must be a successful exact child, generated-bank, or generated
+region audit from the shared manual workflow. Download one archive at a time
+and keep only one copy of each object. The ordinary closure compiler still
+validates every reused dependency identity against the actual source graph and
+freshly compiles the requested root.
 """
 from __future__ import annotations
 
