@@ -128,8 +128,8 @@ jobs:
           script = Path("im-results/agent10-raw42-after-raw47/export_canonical37.py")
           text = script.read_text()
           old = '    assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in template'
-          new = ('    normalized_template = " ".join(template.split())\\n'
-                 '    assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in normalized_template')
+          new = """    normalized_template = " ".join(template.split())
+              assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in normalized_template"""
           if old in text:
               text = text.replace(old, new)
           elif new not in text:
@@ -138,9 +138,11 @@ jobs:
 
           test = Path("im-results/agent10-raw42-after-raw47/test_export_canonical37.py")
           text = test.read_text()
-          old_fixture = '"def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\\\\n"'
-          new_fixture = ('"abbrev readyParents : List PartialMachine :=\\\\n"\\n'
-                         '                "  [p106, p79, p83, p85, p69, p73, p78]\\\\n"')
+          old_fixture = r'"def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\n"'
+          new_fixture = (
+              r'"abbrev readyParents : List PartialMachine :=\n"' + "\n" +
+              r'                "  [p106, p79, p83, p85, p69, p73, p78]\n"'
+          )
           if old_fixture in text:
               text = text.replace(old_fixture, new_fixture)
           elif new_fixture not in text:
@@ -162,9 +164,9 @@ jobs:
           ACCEPTANCE_SOURCE_REVISION: ${{ inputs.acceptance_source_revision }}
         run: |
           set -euo pipefail
-          python tools/canonical37_acceptance_checkpoint.py verify \\
-            --work /tmp/a10-raw112-after-raw39 \\
-            --run-id "$ACCEPTANCE_RUN_ID" \\
+          python tools/canonical37_acceptance_checkpoint.py verify \
+            --work /tmp/a10-raw112-after-raw39 \
+            --run-id "$ACCEPTANCE_RUN_ID" \
             --source-revision "$ACCEPTANCE_SOURCE_REVISION"
           lean --version | grep -F '4.36.0-rc2'
       - name: Restore exact Raw57 and Raw112 generated source archives
@@ -197,22 +199,22 @@ jobs:
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
           generated="$work/canonical37-generated-sources"
-          mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\\n')
+          mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
           test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one Canonical37 import root under work" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
           echo "Canonical37 import root: $canonical"
           mkdir -p "$work/canonical37-closure"
-          python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \\
+          python im-results/agent10-raw42-after-raw47/export_canonical37.py prepare \
             --work "$work" --output "$generated"
       - name: Build authenticated sweep-extension export checkpoint
         id: checkpoint_canonical37
         run: |
           set -euo pipefail
           work=/tmp/a10-raw112-after-raw39
-          python tools/canonical37_export_checkpoint.py create \\
-            --work "$work" \\
-            --output "/tmp/canonical37-export-checkpoint" --hardlink-stage \\
-            --run-id "$GITHUB_RUN_ID" \\
+          python tools/canonical37_export_checkpoint.py create \
+            --work "$work" \
+            --output "/tmp/canonical37-export-checkpoint" --hardlink-stage \
+            --run-id "$GITHUB_RUN_ID" \
             --source-revision "${{ inputs.acceptance_source_revision }}"
           du -sh "/tmp/canonical37-export-checkpoint"
       - uses: actions/upload-artifact@v4
@@ -232,47 +234,47 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           closure="$work/canonical37-closure"
           generated="$work/canonical37-generated-sources"
-          mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\\n')
+          mapfile -t canonical_dirs < <(find "$work" -type f -name Raw47Canonical37AfterRaw112.olean -printf '%h\n')
           test "${#canonical_dirs[@]}" -eq 1 || { echo "Expected one Canonical37 import root under work" >&2; exit 1; }
           canonical="${canonical_dirs[0]}"
-          python tools/audit_lean_source_graph.py \\
-            --root im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean \\
-            --source-root "$generated" \\
-            --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \\
-            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \\
-            --selected-producer-report "$work/evidence/raw47-kernel-replay-report.json" \\
-            --output "$work/canonical37-source-inventory.json" \\
+          python tools/audit_lean_source_graph.py \
+            --root im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean \
+            --source-root "$generated" \
+            --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
+            --selected-producer-report "$work/evidence/raw47-kernel-replay-report.json" \
+            --output "$work/canonical37-source-inventory.json" \
             | tee "$work/canonical37-source-inventory.log"
-          python im-results/agent25-raw43/overlay_manifest.py \\
-            "$work/evidence/raw47-kernel-replay-report.json" "$generated" \\
-            --source-root "$generated" \\
-            --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \\
-            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \\
-            --workdir "$work/canonical37-manifest-work" \\
-            --manifest-only --allow-missing-objects \\
-            --artifact-dir "$canonical" \\
-            --manifest "$closure/manifest.json" \\
-            --label "Accepted Raw39+Raw112+Raw47 Canonical37" \\
-            --theorem BB6.Agent29Raw47AfterRaw112.exact_at_champion_score \\
-            --parent-table '1RB---_1RC---_0RD---_1LD0RC_------_------' \\
-            --weighted-bound 6766859 \\
-            --artifact-name canonical37-kernel-closure \\
-            --provenance-input "$work/evidence/raw112-after-raw39-canonical38.json" \\
-            --provenance-input "$work/evidence/raw47-conditional-after-raw112-canonical37.json" \\
-            --provenance-input "$work/evidence/raw47-after-raw112-canonical37.json" \\
-            --provenance-input "$work/evidence/raw39-replay-report.json" \\
-            --provenance-input "$work/evidence/raw47-kernel-replay-report.json" \\
-            --provenance-input "$work/evidence/replay-stage-index.json" \\
-            --provenance-input "$work/evidence/raw39-parent-accepted.json" \\
-            --provenance-input "$work/evidence/raw39-la-source-manifest.json" \\
-            --provenance-input "$work/evidence/raw39-object-merge.json" \\
-            --provenance-input "$work/evidence/canonical40-raw57-delta.json" \\
+          python im-results/agent25-raw43/overlay_manifest.py \
+            "$work/evidence/raw47-kernel-replay-report.json" "$generated" \
+            --source-root "$generated" \
+            --override "Raw39Canonical40Bridge=$generated/Raw39Canonical40Bridge.lean" \
+            --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean \
+            --workdir "$work/canonical37-manifest-work" \
+            --manifest-only --allow-missing-objects \
+            --artifact-dir "$canonical" \
+            --manifest "$closure/manifest.json" \
+            --label "Accepted Raw39+Raw112+Raw47 Canonical37" \
+            --theorem BB6.Agent29Raw47AfterRaw112.exact_at_champion_score \
+            --parent-table '1RB---_1RC---_0RD---_1LD0RC_------_------' \
+            --weighted-bound 6766859 \
+            --artifact-name canonical37-kernel-closure \
+            --provenance-input "$work/evidence/raw112-after-raw39-canonical38.json" \
+            --provenance-input "$work/evidence/raw47-conditional-after-raw112-canonical37.json" \
+            --provenance-input "$work/evidence/raw47-after-raw112-canonical37.json" \
+            --provenance-input "$work/evidence/raw39-replay-report.json" \
+            --provenance-input "$work/evidence/raw47-kernel-replay-report.json" \
+            --provenance-input "$work/evidence/replay-stage-index.json" \
+            --provenance-input "$work/evidence/raw39-parent-accepted.json" \
+            --provenance-input "$work/evidence/raw39-la-source-manifest.json" \
+            --provenance-input "$work/evidence/raw39-object-merge.json" \
+            --provenance-input "$work/evidence/canonical40-raw57-delta.json" \
             im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean
-          python im-results/agent10-raw42-after-raw47/export_canonical37.py package \\
-            --canonical-dir "$canonical" \\
-            --manifest "$closure/manifest.json" \\
-            --evidence-dir "$work/evidence" \\
-            --checkpoint-report "$work/evidence/raw47-kernel-replay-report.json" \\
+          python im-results/agent10-raw42-after-raw47/export_canonical37.py package \
+            --canonical-dir "$canonical" \
+            --manifest "$closure/manifest.json" \
+            --evidence-dir "$work/evidence" \
+            --checkpoint-report "$work/evidence/raw47-kernel-replay-report.json" \
             --output-dir "$closure"
           cp "$work/canonical37-source-inventory.json" "$closure/canonical37-source-inventory.json"
           du -sh "$closure"
