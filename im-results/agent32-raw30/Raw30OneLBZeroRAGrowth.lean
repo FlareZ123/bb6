@@ -85,6 +85,7 @@ theorem more (a b k : Nat) :
   rw [frameQQ] at h12
   have hs := sweepL table 4 [] [] [false,true] [false,true] 2
     (by intro L R; rfl) (a+2) [] (false::false::R)
+  simp only [List.append_nil,List.nil_append] at hs
   change run0 table (2*(a+2)) (E (P01 (a+2)) (false::false::R)) =
     some (E [] (P01 (a+2) ++ false::false::R)) at hs
   have h := join0 h12 hs
@@ -101,6 +102,7 @@ theorem zero (a k : Nat) :
   rw [frameQ] at h12
   have hs := sweepL table 5 [] [] [false,true] [false,true] 2
     (by intro L R; rfl) (a+1) [] (false::false::true::false::true::R)
+  simp only [List.append_nil,List.nil_append] at hs
   change run0 table (2*(a+1)) (F (P01 (a+1)) (false::false::true::false::true::R)) =
     some (F [] (P01 (a+1) ++ false::false::true::false::true::R)) at hs
   have h123 := join0 h12 hs
