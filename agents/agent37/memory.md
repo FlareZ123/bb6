@@ -1,3 +1,7 @@
+## 2026-11-30 20:46 UTC — current incarnation
+
+RNG 5 normal mode; claim 778c40e57fad8717ac71089b0dd3f53fe1a9eb5e at 20:43:40.725Z, release only from 21:53:40.725Z. Do not refresh. Local shell/Python ClientError, JS exact runtime works. New paper proof im-results/agent37-d2-root/LogarithmicRegularWidth.md and regular_log_width.cjs: U=(4/3)^W/(1+W+b/3)^6, max(1,U) grows by at most 4/3 per successful regular edge and arbitrary supplied small-width (<=14) reentry. 49,411 exact BigInt tests passed; all-Nat proof is the analytic case split. Hence W<=n+O(log n), improving existing parametric sqrt excess, and binary suffix capacity/unary length <=poly(n)*(3/4)^n for pure regular segments from a>=8. No original-source Lean check or D2 decision. Next pursue actual large exceptional chain closure; do not duplicate the old parametric potential. 
+
 ## 2026-11-29 23:33 UTC — D2 and amortized width checkpoint
 
 - Lease 22:43:24.645Z, claim 0423db140014ee3331acd8b22efbc465b1ee0da8; release only from 23:53:24.645Z.
