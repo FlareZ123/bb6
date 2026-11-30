@@ -86,7 +86,7 @@ private theorem c_mul_pow_bound53 (n j : Nat)
       _ = 2^((n-61)+53) := by rw [←Nat.pow_add]
       _ = 2^(n-8) := by congr 1; omega
   rw [h3] at h2
-  exact lt_of_le_of_lt h1 h2
+  omega
 
 private theorem pow_big (n : Nat) (hn : 257≤n) :
     16*n+256 < 2^n := by
@@ -134,7 +134,7 @@ private theorem signedZ_eq_ray (n j : Nat)
   have hsum := ray_sum n j hn hj
   have hsumI :
       (2*rayState n j+5 : Int) +
-        ((2*(2*n+3)*2^j : Nat) : Int) =
+        ((2*((2*n+3)*2^j) : Nat) : Int) =
         8*(2:Int)^n+2*n+3 := by
     exact_mod_cast hsum
   have hterm :
@@ -223,6 +223,10 @@ theorem every_surviving_gate_has_early_tthree_parent (n : Nat)
     calc
       256*z <256*2^(n-8) := hmul256
       _ =2^n := hpow256
+  have hzpos :0<z := by
+    dsimp [z]
+    have hpowpos :0<2^j := Nat.pow_pos (by decide : 0<(2:Nat))
+    omega
   have hXlow :511*2^n<64*X := by omega
   have hXhigh :X<8*2^n+2*n+3 := by omega
   have hSigned :signedZ n j=(X:Int) := by
