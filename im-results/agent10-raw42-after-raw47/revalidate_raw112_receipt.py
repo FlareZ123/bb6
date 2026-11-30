@@ -96,8 +96,9 @@ def main() -> None:
 
     # compile_one writes <source-stem>.olean into its linked directory and
     # requires that output not to exist. Build a hard-linked import view without
-    # the existing Raw112 root, compile there, then replace every authenticated
-    # copy with the newly checked object so later consumers see one identity.
+    # the existing Raw112 root, compile there, and require the new object to
+    # reproduce the accepted hash. Leave checkpoint objects untouched so
+    # dependent accepted theorem objects remain linked to the same inputs.
     source = work / "Raw112Canonical38AfterRaw39.lean"
     shutil.copy2(checkpoint_source, source)
     revalidation_linked = work / "raw112-revalidation-linked"
