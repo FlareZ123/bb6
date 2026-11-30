@@ -26,7 +26,7 @@ theorem ordinary_residue (x : Nat) (e : Signal) (hx : 2 ≤ x) :
     (ordinary x e).1 % 5 = residueStep (x%5) e := by
   cases e with
   | quiet => simp [ordinary, residueStep]
-  | add n => simp [ordinary, residueStep]; omega
+  | add n => simp [ordinary, residueStep]
   | carry c =>
     have h := carry_twice x c hx
     simp only [residueStep]
@@ -100,32 +100,33 @@ theorem residue_return_fixed (F : Nat → Nat) (x n : Nat)
     | succ k ih =>
       have hh := hmod (orbitN F x k) x ih.1 hx ih.2
       exact ⟨hpres _ ih.1, hh.trans hr⟩
-  by_contra hne
-  have hcases : x<F x ∨ F x<x := by omega
-  cases n with
-  | zero => omega
-  | succ n =>
-    rcases hcases with hlt | hlt
-    · have hUp : ∀ k, F x ≤ orbitN F x (k+1) := by
-        intro k
-        induction k with
-        | zero => rfl
-        | succ k ih =>
-          have hh := hp (k+1)
-          have hle : x≤orbitN F x (k+1) := by omega
-          exact hmono x _ hx hle hh.2.symm
-      have hh := hUp n
-      omega
-    · have hDown : ∀ k, orbitN F x (k+1) ≤ F x := by
-        intro k
-        induction k with
-        | zero => rfl
-        | succ k ih =>
-          have hh := hp (k+1)
-          have hle : orbitN F x (k+1)≤x := by omega
-          exact hmono _ x hh.1 hle hh.2
-      have hh := hDown n
-      omega
+  by_cases hne : F x = x
+  · exact hne
+  · have hcases : x<F x ∨ F x<x := by omega
+    cases n with
+    | zero => omega
+    | succ n =>
+      rcases hcases with hlt | hlt
+      · have hUp : ∀ k, F x ≤ orbitN F x (k+1) := by
+          intro k
+          induction k with
+          | zero => rfl
+          | succ k ih =>
+            have hh := hp (k+1)
+            have hle : x≤orbitN F x (k+1) := by omega
+            exact hmono x _ hx hle hh.2.symm
+        have hh := hUp n
+        omega
+      · have hDown : ∀ k, orbitN F x (k+1) ≤ F x := by
+          intro k
+          induction k with
+          | zero => rfl
+          | succ k ih =>
+            have hh := hp (k+1)
+            have hle : orbitN F x (k+1)≤x := by omega
+            exact hmono _ x hh.1 hle hh.2
+        have hh := hDown n
+        omega
 
 theorem period_residue_return_fixed (w : List Signal) (x n : Nat)
     (hx : 2 ≤ x) (hr : (runOrd x w).1%5=x%5) (hn : 0<n)
