@@ -83,6 +83,29 @@ theorem periodic_states_close (x y : Nat) (w : List Signal)
   · dsimp [b] at hb
     exact ⟨by omega,by omega⟩
 
+
+/-- A five-wide uncertainty interval around the reference response is
+    wholly disjoint from the dyadic multiples if both circular margins
+    exceed five. This is the uniform local-state residue certificate. -/
+theorem window_no_multiple (q x y D : Nat)
+    (hx : x≤q) (hy : y≤q) (hclose : Close 5 x y)
+    (hlo : 5<(q-x)%D) (hhi : (q-x)%D+5<D) :
+    (q-y)%D≠0 := by
+  intro hzero
+  rcases hclose with ⟨hxy,hyx⟩
+  have ha := Nat.mod_add_div (q-x) D
+  have hb := Nat.mod_add_div (q-y) D
+  rw [hzero,Nat.zero_add] at hb
+  by_cases h : (q-y)/D ≤ (q-x)/D
+  · have hm := Nat.mul_le_mul_left D h
+    omega
+  · have hh : (q-x)/D+1≤(q-y)/D := by omega
+    have hm := Nat.mul_le_mul_left D hh
+    rw [Nat.mul_add,Nat.mul_one] at hm
+    omega
+
 end Agent27.G16.FixedDepth
 #print axioms Agent27.G16.FixedDepth.periodic_states_close
 #print axioms Agent27.G16.FixedDepth.run_close_half
+
+#print axioms Agent27.G16.FixedDepth.window_no_multiple
