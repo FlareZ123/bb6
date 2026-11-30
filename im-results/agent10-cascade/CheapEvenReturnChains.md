@@ -2,7 +2,7 @@
 
 **Status:** elementary paper proof, extending [LongOddEvenReturn.md](LongOddEvenReturn.md) and the earlier sharp one-odd [AlternatingEvenReturnRigidity.md](AlternatingEvenReturnRigidity.md). No claim of root nonhalting, a new global Cover, or a longer authentic finite cutoff.
 
-**Main result:** no three consecutive gaps are cheap, and two consecutive cheap gaps occur in an infinite prepared family (Section 6). Sections 1–5 establish the preliminary four-gap bound and the ingredients for the sharp result. The source long-gap obstruction is kernel-checked, while the complete sharp mixed-chain result is paper-level.
+**Main result:** no three consecutive gaps are cheap, and two consecutive cheap gaps occur in an infinite prepared family (Section 6). Sections 1–5 establish the preliminary four-gap bound and the ingredients for the sharp result. The source long-gap obstruction and both exact short-gap parameter classifications are kernel-checked (respectively [CI 46363099719](https://github.com/FlareZ123/bb6/actions/runs/46363099719) and [CI 46364688676](https://github.com/FlareZ123/bb6/actions/runs/46364688676)), while the complete sharp mixed-chain result is paper-level.
 
 ## Theorem (preliminary)
 
