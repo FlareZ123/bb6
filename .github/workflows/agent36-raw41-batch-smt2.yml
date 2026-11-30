@@ -13,6 +13,31 @@ on:
         required: false
         default: ""
         type: string
+      hard_only:
+        description: Search only leaves 86 and 167, excluding already found leaf233
+        required: false
+        default: false
+        type: boolean
+      min_dfa:
+        description: Minimum DFA state count
+        required: false
+        default: "6"
+        type: string
+      max_dfa:
+        description: Maximum DFA state count
+        required: false
+        default: "8"
+        type: string
+      timeout_ms:
+        description: Per solver-call timeout in milliseconds
+        required: false
+        default: "60000"
+        type: string
+      outer_timeout:
+        description: Per-leaf subprocess timeout in seconds
+        required: false
+        default: "300"
+        type: string
 
 permissions:
   contents: read
@@ -63,27 +88,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install SMT dependency
         run: python3 -m pip install --user z3-solver
-      - name: Prepare the three exact unresolved child013 leaves
+      - name: Prepare exact unresolved child013 leaves
+        env:
+          HARD_ONLY: ${{ inputs.hard_only }}
         run: |
           set -euo pipefail
           mkdir -p .tmp/raw41-smt-target-13
           python3 - <<'PY'
-          import json
-          obj = {
-            "shard": 0,
-            "rows": [{
-              "canonical_index": 13,
-              "opens": 269,
-              "far": 256,
-              "missing": [
-                {"leaf": 86, "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"},
-                {"leaf": 167, "table": "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"},
-                {"leaf": 233, "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"}
-              ]
-            }]
-          }
-          with open(".tmp/raw41-smt-target-13/batch.json", "w") as f:
-            json.dump(obj, f, indent=2)
+          import json, os
+          missing = [
+            {"leaf": 86, "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"},
+            {"leaf": 167, "table": "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"},
+            {"leaf": 233, "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"}
+          ]
+          if os.environ.get("HARD_ONLY","false").lower()=="true":
+            missing = missing[:2]
+          obj = {"shard":0,"rows":[{"canonical_index":13,"opens":269,"far":256,"missing":missing}]}
+          with open(".tmp/raw41-smt-target-13/batch.json","w") as f:
+            json.dump(obj,f,indent=2)
           PY
       - name: SMT-synthesize and source-reconstruct remaining child013 leaves
         run: |
@@ -92,7 +114,8 @@ jobs:
             --batch .tmp/raw41-smt-target-13/batch.json \
             --index 13 \
             --out .tmp/raw41-smt-target-13/output \
-            --min-dfa 6 --max-dfa 8 --timeout-ms 60000 \
+            --min-dfa ${{ inputs.min_dfa }} --max-dfa ${{ inputs.max_dfa }} \
+            --timeout-ms ${{ inputs.timeout_ms }} --outer-timeout ${{ inputs.outer_timeout }} \
             --source-screen "Exact child013 C++ leaf enumeration; 256/269 <=5-state FAR; AutoPump misses 86,167,233"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -116,12 +139,13 @@ jobs:
       - name: Preserve SMT synthesis evidence
         run: |
           set -euo pipefail
-          mkdir -p im-results/agent36-raw41/certificates/child013-smt
-          cp -a .tmp/child013-smt/. im-results/agent36-raw41/certificates/child013-smt/
+          DEST="im-results/agent36-raw41/certificates/child013-smt/run-${{ inputs.collect_from_run }}"
+          mkdir -p "$DEST"
+          cp -a .tmp/child013-smt/. "$DEST/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main
-          git add im-results/agent36-raw41/certificates/child013-smt
+          git add im-results/agent36-raw41/certificates/child013-smt/run-${{ inputs.collect_from_run }}
           if git diff --cached --quiet; then
             echo "No new SMT evidence to preserve."
             exit 0
