@@ -57,11 +57,21 @@ acceptance or global frontier decrement is claimed.
 
 ## Source-closure execution
 
-The complete generated tree was packaged in CI run [46319102770](https://github.com/FlareZ123/bb6/actions/runs/46319102770), artifact 15333199710 (`raw36-d104-generated-source`, SHA256 `e4a9c61b8edcb033ee0e859d426397cc0d3ffbc4450969fdced02c81558ecd92`). The subsequent Kid01 compiler was interrupted by runner shutdown (exit 143), not by a reported Lean rejection. Reuse this exact generated source; no new census is needed.
+The exact generated tree remains packaged in CI run [46319102770](https://github.com/FlareZ123/bb6/actions/runs/46319102770), artifact 15333199710 (SHA256 `e4a9c61b8edcb033ee0e859d426397cc0d3ffbc4450969fdced02c81558ecd92`). Reuse this inventory; do not repeat the census or regenerate the tree without a demonstrated need.
 
-The shared manual workflow profile `raw36-d104` accepts `d104_prepare_run_id=46319102770`. The first focused acceptance target is `Raw36D104Kid10.lean` (76,921 nodes / 22 regions), run [46330979737](https://github.com/FlareZ123/bb6/actions/runs/46330979737), queued at dispatch. This is not an acceptance claim.
+The first full Kid01 attempts (46319102770 and 46369952031) reached the 12-module first dependency layer, printed standard-axiom theorem reports, then were terminated by runner shutdown before advancing to the region/root layer. The second attempt streamed output and emitted 20-second heartbeats; the heartbeats did not prevent shutdown. This is a compilation/runner bottleneck, not a Lean rejection or a counterexample.
 
-For later child runs pass successful prior child run IDs, comma-separated, in `d104_child_run_ids`. The new `merge_child_closures.py` authenticates source inventory, exact child roots, accepted run metadata and dependency object digests, and merges reusable compiled closures. The final `Raw36D104Cover.lean` run requires all 15 child IDs if using the merged-cache route: 01,04,05,07,10,11,12,13,14,16,17,20,21,22,23. It still recompiles the requested root against the validated dependency graph and checks its axioms. No candidate or cached object alone proves the parent Cover.
+The shared manual workflow profile `raw36-d104` now accepts exact generated bank roots `Raw36D104InheritedNNN` and `Raw36D104ExtraNNN` in addition to the 15 child roots and final parent. Bank roots are independently audited for every printed `.never` theorem. D104 child and parent roots audit their exact Cover theorem and no longer inherit the generic 23-theorem minimum. The workflow emits streamed compiler output and heartbeats. `merge_child_closures.py` authenticates both bank and child artifacts by workflow/run identity, generated inventory hash, exact root source hash, manifest identity and every OLean digest; it records bank roots separately. Its `d104_child_run_ids` input accepts either kind of reusable closure. The final parent join still requires exactly the 15 child roots.
+
+Two previously troublesome banks are now independently source accepted with standard Lean axioms:
+- `Raw36D104Inherited167`: [CI run 46371512687](https://github.com/FlareZ123/bb6/actions/runs/46371512687), compiled closure artifact 15353874659, SHA256 `ae8a1a9a93adf2c9e84907158c14858401fcb9ae9c88149b5ff51b8dbc42fe0d`; all eight `.never` reports passed.
+- `Raw36D104Inherited157`: [CI run 46371545479](https://github.com/FlareZ123/bb6/actions/runs/46371545479), compiled closure artifact 15354796687, SHA256 `f9e4f191a844ce7c7049f63625a79f37f19b10ea51874b83bdd18a3b5c2416a3`; all eight `.never` reports passed.
+
+Current child attempts (not yet accepted at this README revision):
+- Kid01: [CI run 46371865962](https://github.com/FlareZ123/bb6/actions/runs/46371865962), reuses Inherited167 through `d104_child_run_ids=46371512687`.
+- Kid10: [CI run 46372025806](https://github.com/FlareZ123/bb6/actions/runs/46372025806), reuses Inherited157 through `d104_child_run_ids=46371545479`.
+
+Once a child run succeeds, pass its run ID along with any relevant bank IDs to later child runs so their dependency-closed OLean objects are reused. The final `Raw36D104Cover.lean` run must merge all 15 successful child IDs: 01,04,05,07,10,11,12,13,14,16,17,20,21,22,23. It freshly compiles and audits the exact root theorem `BB6.Agent18D104Cut.d104_full_cover`; a candidate census, bank proof, or cached object alone does not prove the parent. No D104 parent Cover or global frontier decrement is claimed.
 
 ## Remaining research
 The former million-step/suffix-language investigation is superseded by the
