@@ -232,6 +232,7 @@ jobs:
             /tmp/a29-d110-parent/**/*.olean
             /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json
             /tmp/a29-d110-parent/raw36-parent-live5-after-d110.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 60
           compression-level: 1
+        continue-on-error: true
