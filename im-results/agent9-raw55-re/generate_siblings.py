@@ -252,6 +252,16 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
                 modules[i] = mod
                 seen_bidfa.add(str(i))
             assert seen_bidfa==set(SPEC["bidfa"])
+        if TAG == "LA11LF":
+            # Exact final open in the frozen B1=1LF partition. Bind the
+            # standalone source theorem to the receiving audit literal.
+            i = 11
+            expected = "1RB0LE_1RC1LF_0RD0RC_1LD0RE_0LB1LA_---0LA"
+            assert rows[i].replace("_","") == expected.replace("_","")
+            assert i not in cert
+            ns = "BB6.Agent9Raw55LA11LF"
+            cert[i] = f".proven {ns}.table {ns}.never"
+            modules[i] = "Raw55LA11LFSweep"
         assert set(cert)==set(range(len(rows)))
         stats=Counter()
         sizes={}
