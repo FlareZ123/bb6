@@ -1970,6 +1970,13 @@ jobs:
             im-results/agent20-raw132/Raw132RFLEFull.lean) bash im-results/agent20-raw132/build_rfle_full.sh ;;
             *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
           esac
+      - name: Generate two final four-hole Raw140 grafts
+        if: ${{ inputs.root == 'im-results/agent15-raw140-canonical37/Raw140FinalFourCovers.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent15-raw140-canonical37/generate_482_pump.py
+          python im-results/agent15-raw140-canonical37/generate_wide_query.py
+          python im-results/agent15-raw140-canonical37/generate_final_four.py
       - name: Generate framed pumping orbit for Raw140 leaf 482
         if: ${{ inputs.root == 'im-results/agent15-raw140-canonical37/Raw140482PumpCover.lean' }}
         run: |
@@ -1993,6 +2000,14 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PROOF_ROOT" == "im-results/agent15-raw140-canonical37/Raw140FinalFourCovers.lean" ]]; then
+            overrides+=(--override BlockMacro=im-results/agent13-block-far/BlockMacro.lean)
+            overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
+            provenance+=(--provenance-input im-results/agent15-raw140-canonical37/generate_final_four.py)
+            provenance+=(--provenance-input im-results/agent15-raw140-canonical37/generate_482_pump.py)
+            provenance+=(--provenance-input im-results/agent15-raw140-canonical37/generate_wide_query.py)
+            provenance+=(--provenance-input im-results/agent15-raw140-canonical37/four-root-witnesses.json.zlib.b64)
+          fi
           if [[ "$PROOF_ROOT" == "im-results/agent15-raw140-canonical37/Raw140482PumpCover.lean" ]]; then
             overrides+=(--override BlockMacro=im-results/agent13-block-far/BlockMacro.lean)
             overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
