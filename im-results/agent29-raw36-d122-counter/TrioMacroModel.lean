@@ -725,7 +725,7 @@ theorem drop_apply (k n : Nat) (s : Stream) : drop k s n = s (k+n) := by
 theorem prefix_add (s : Stream) (k n : Nat) :
     front s (k+n) = front s k ++ front (drop k s) n := by
   induction k generalizing s with
-  | zero => rfl
+  | zero => simp [front,drop]
   | succ k ih => simp [Nat.succ_add,front,drop,ih]
 
 theorem prefix_take (s : Stream) (k n : Nat) (h : k ≤ n) :
@@ -814,7 +814,7 @@ theorem copy_accept (p : Triple) (hp : p ∈ cert) (hq : p.mode = .d)
     let r : Rule := ⟨[s 0],[s 0],.d⟩
     have hr : r ∈ rules p.mode := by
       rw [hq]
-      cases s 0 <;> simp [r,rules]
+      cases h : s 0 <;> simp [r,rules,h]
     obtain ⟨b,hb,hp'⟩ := edge p hp r hr a ha
     have hs' : Accepted a (tail s) := accepted_drop (k := 1) ha hs
     obtain ⟨c,hc⟩ := ih ⟨a,b,.d⟩ hp' rfl (tail s) hs'
@@ -829,8 +829,8 @@ theorem total_bounded (fuel : Nat) (p : Triple) (s : Stream) (k : Nat)
     (hp : p ∈ cert) (hs : Accepted p.input s) (hk : Cutoff s k)
     (hf : 3*k + rank p.mode ≤ fuel) :
     ∃ t j, Eval p.mode s t ∧ Accepted p.output t ∧ Cutoff t j := by
-  induction fuel using Nat.strong_induction_on generalizing p s k with
-  | h fuel ih =>
+  induction fuel using Nat.strongRecOn generalizing p s k with
+  | ind fuel ih =>
     by_cases hd : p.mode = .d
     · exact ⟨s,k,(by rw [hd]; exact Eval.copy s),copy_accept p hp hd s hs,hk⟩
     · obtain ⟨a,ha⟩ := hs 3
