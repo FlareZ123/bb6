@@ -110,7 +110,7 @@ theorem residue_return_fixed (F : Nat → Nat) (x n : Nat)
       · have hUp : ∀ k, F x ≤ orbitN F x (k+1) := by
           intro k
           induction k with
-          | zero => rfl
+          | zero => exact Nat.le_refl _
           | succ k ih =>
             have hh := hp (k+1)
             have hle : x≤orbitN F x (k+1) := by omega
@@ -120,7 +120,7 @@ theorem residue_return_fixed (F : Nat → Nat) (x n : Nat)
       · have hDown : ∀ k, orbitN F x (k+1) ≤ F x := by
           intro k
           induction k with
-          | zero => rfl
+          | zero => exact Nat.le_refl _
           | succ k ih =>
             have hh := hp (k+1)
             have hle : orbitN F x (k+1)≤x := by omega
