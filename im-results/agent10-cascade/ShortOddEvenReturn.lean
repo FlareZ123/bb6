@@ -255,7 +255,7 @@ theorem source_even_parent_two_odd_resonance
   have hdiv : 3^(oddExitValuation h+2)∣(2*firstFailIndex u2+11) := by
     rw [htEq]
     refine ⟨f,?_⟩
-    have hmul : 3*b=3^(t+2)*f := by rw [hbEq,show t+2=(t+1)+1 by omega,Nat.pow_succ (a:=3) (n:=t+1)]; ac_rfl
+    have hmul : 3*b=3^(t+2)*f := by rw [hbEq,show t+2=(t+1)+1 by omega,Nat.pow_succ 3 (t+1)]; ac_rfl
     omega
   exact ⟨hm,hm2,ht2,hL,hdiv⟩
 
