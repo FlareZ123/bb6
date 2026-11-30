@@ -69,7 +69,11 @@ else
   echo "unsupported branch E=$E B=$B" >&2
   exit 2
 fi
-grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
+if [[ "${TARGET:-}" == "e4b2partial" ]]; then
+  grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
+else
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
+fi
 mkdir -p /tmp/box11-e2-output
 tar czf "/tmp/box11-e2-output/${P}.tar.gz" "${P}"*.lean "${P}"*.olean "${P}Cover.log" Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
 cp "${P}Cover.log" /tmp/box11-e2-output/
