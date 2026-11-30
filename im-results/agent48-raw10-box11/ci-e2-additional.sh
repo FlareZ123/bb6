@@ -40,9 +40,10 @@ if [[ "${TARGET:-}" == "e4extrafar" ]]; then
   for m in GenericBlock GenericSparseBlock; do
     lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
   done
-  python3 "$D/reproduce-extra-far.py" | tee ExtraFAR.log
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
+  python3 "$D/reproduce-extra-far.py" "$B" /tmp/box11-zips/15177894575.zip | tee ExtraFAR.log
   mkdir -p /tmp/box11-e2-output
-  tar czf /tmp/box11-e2-output/ExtraFAR.tar.gz ExtraFAR*.lean ExtraFAR*.olean Generic{Block,SparseBlock}.{lean,olean} ExtraFAR.log
+  tar czf /tmp/box11-e2-output/ExtraFAR.tar.gz ExtraFAR*.lean ExtraFAR*.olean Generic{Block,SparseBlock}.{lean,olean} OneRASparse*.lean OneRASparse*.olean ExtraFAR.log
   exit
 fi
 if [[ "${TARGET:-}" == "e2cut" ]]; then
