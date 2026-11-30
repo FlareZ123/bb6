@@ -22,7 +22,8 @@ theorem character (n m : Nat) (C : Int) (hm : 3≤m)
       jacobiSym.mod_left' hc
     _ = (-1:Int)^n := by
       rw [jacobiSym.pow_left,jacobiSym.at_two ho,ZMod.χ₈_nat_eq_if_mod_eight]
-      simp [h8]
+      have h2 : den m % 2 = 1 := by omega
+      simp [h8,h2]
 
 /-- Reduces the astronomically large modulus to at most four times the
     magnitude of the affine correction, for either sign of that correction. -/
@@ -75,7 +76,7 @@ theorem affine_parent_character (n L b q w : Nat) (d : Int) (hw : 2≤w)
         rw [hf]; dsimp [C]; ring
       _ = (den (w+1):Int)*((L:Int)*(2*(q:Int)+3)) := by
         rw [hp]
-        simp only [den,Nat.cast_add,Nat.cast_pow,Nat.cast_ofNat,pow_succ]
+        simp only [den,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,pow_succ]
         ring
   exact reduced_character n (w+1) C (by omega) ⟨_,he⟩
 
