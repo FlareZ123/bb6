@@ -253,7 +253,7 @@ theorem every_surviving_gate_has_early_tthree_parent (n : Nat)
         rw [show (2:Nat)^3=8 by decide]
         exact Nat.mul_comm _ _
   have hbandLow :6*2^(n-3)+1≤8*d := by
-    rw [←hp8]
+    have hmul :511*2^n<64*(81*d) := by simpa [hd] using hXlow
     omega
   have hbandHigh :8*d≤8*2^(n-3)-1 := by
     rw [←hp8]
