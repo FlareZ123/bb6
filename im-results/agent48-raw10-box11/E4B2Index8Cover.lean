@@ -34,7 +34,10 @@ theorem totalNever (m : Machine) (htotal : ∀ s, m s≠none) : NeverHalts m := 
   | zero => rfl
   | succ n ih =>
     cases hc : run m n blank with
-    | none => simp [hc] at ih
+    | none =>
+      change (run m n blank).isSome=true at ih
+      rw [hc] at ih
+      contradiction
     | some c =>
       have ht := htotal (readSlot c)
       cases he : m (readSlot c) with
