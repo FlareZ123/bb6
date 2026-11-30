@@ -60,5 +60,23 @@ function verify(){
  }
  throw Error("no halt");
 }
-if(require.main===module)console.log(JSON.stringify(verify(),(_,x)=>typeof x==="bigint"?x.toString():x,2));
-module.exports={verify};
+
+// Exhaust all 32 odd residues modulo 64 for every abstract tail before
+// the first halting depth. Monotonicity keeps every n>=65 in the domain.
+function minimumDepth(){
+ let Q=[{tail:[],depth:0}],seen=new Set([""]),classes=0;
+ for(let i=0;i<Q.length;i++){
+   const {tail,depth}=Q[i];
+   for(let r=1n;r<64n;r+=2n){
+     const q=nextOddClass(64n,r,tail);classes++;
+     if(q.halt)return {minimum:depth+1,tail,r:Number(r),classes,states:Q.length};
+     if(q.sink)continue;
+     if(!q.a||q.a[0]<64n||q.a[0]+q.a[1]<64n+r)throw Error("ray outside inductive domain");
+     const key=q.tail.join(",");
+     if(!seen.has(key)){seen.add(key);Q.push({tail:q.tail,depth:depth+1});}
+   }
+ }
+ return {never:true,classes,states:Q.length};
+}
+if(require.main===module)console.log(JSON.stringify({ray:verify(),minimum:minimumDepth()},(_,x)=>typeof x==="bigint"?x.toString():x,2));
+module.exports={verify,minimumDepth};
