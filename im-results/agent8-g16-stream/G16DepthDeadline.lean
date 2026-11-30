@@ -762,4 +762,20 @@ theorem allSafe_of_late_depth (n : Nat) (hs : G16OrbitBridge.PrefixSafe n)
 
 #print axioms permanent_silence
 #print axioms allSafe_of_late_depth
+
+/-- Pure power-of-two envelope, useful for exact symbolic score comparisons. -/
+theorem first_hit_exp (n : Nat) (hs : G16OrbitBridge.PrefixSafe n)
+    (hb : ¬G16Bridge.safe (G16Bridge.specStep (G16OrbitBridge.sAt n)).2) :
+    n+1≤2^(4*(G16OrbitBridge.sAt n).length+7) := by
+  let m := (G16OrbitBridge.sAt n).length
+  have h := first_hit_depth n hs hb
+  change n+1≤128*m*5^m at h
+  have hd : 2*deadline m≤2^(4*m+7) := by
+    rw [show 4*m+7=(4*m+6)+1 by omega,Nat.pow_succ]
+    exact Nat.le_trans (Nat.le_of_eq (Nat.mul_comm _ _)) (Nat.mul_le_mul_right 2 (deadline_exp m))
+  unfold deadline at hd
+  rw [← Nat.mul_assoc,← Nat.mul_assoc] at hd
+  exact Nat.le_trans h hd
+
+#print axioms first_hit_exp
 end G16DepthDeadline

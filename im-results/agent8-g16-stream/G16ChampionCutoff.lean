@@ -129,4 +129,78 @@ theorem first_hit_le_champion {c : Clock} (H : Bounded c) (fam : Bool)
 
 #print axioms champion_lower
 #print axioms first_hit_le_champion
+
+private theorem nextRight_pos (b : Nat) (hb : 1≤b) : 1≤nextRight b := by
+  have h : 2^1≤2^b := Nat.pow_le_pow_right (by decide) hb
+  unfold nextRight
+  omega
+
+private theorem section_right_pos (n m a b : Nat) (hb : 1≤b) :
+    1≤(sectionResult n m a b).right := by
+  induction n with
+  | zero => exact hb
+  | succ n ih => rw [sectionResult_right_snoc]; exact nextRight_pos _ ih
+
+private theorem section_last_lower (n m a b : Nat) (hn : 1≤n) (hb : 1≤b) :
+    4^((sectionResult (n-1) m a b).right)≤(sectionResult n m a b).cost := by
+  cases n with
+  | zero => omega
+  | succ n =>
+    simp only [Nat.succ_sub_one]
+    rw [sectionResult_cost_snoc]
+    have h := increment_lower ((sectionResult n m a b).marker%3) 1
+      (sectionResult n m a b).exponent (sectionResult n m a b).right
+      (section_right_pos n m a b hb)
+    omega
+
+private theorem reset_pos (L a : Nat) : 1≤resetIndex L a := by
+  unfold resetIndex
+  have hL : 1≤2^L := Nat.pow_pos (by decide)
+  have ha : 1≤2^a := Nat.pow_pos (by decide)
+  have h : 3≤(4*2^L-1)*2^a := by
+    have h' := Nat.mul_le_mul (show 3≤4*2^L-1 by omega) ha
+    simpa using h'
+  omega
+
+/-- Right parameter of the final successful decrement stage of the full
+    three-section champion. The expression is symbolic: it is not evaluated. -/
+def preLastRight (L n a b : Nat) : Nat :=
+  let f := sectionResult n 2 a b
+  let L1 := L+f.exponent+2
+  let g := sectionResult (resetIndex L f.exponent) 2 f.right (nextRight f.right)
+  (sectionResult (resetIndex L1 g.exponent-1) 2 g.right (nextRight g.right)).right
+
+private theorem lastRight_le_score (r L n a b : Nat) (hb : 1≤b) :
+    4^(preLastRight L n a b)≤scoreExpr r L n a b+7 := by
+  let f := sectionResult n 2 a b
+  let L1 := L+f.exponent+2
+  let g := sectionResult (resetIndex L f.exponent) 2 f.right (nextRight f.right)
+  have hf : 1≤f.right := section_right_pos n 2 a b hb
+  have hg : 1≤g.right := section_right_pos _ _ _ _ (nextRight_pos _ hf)
+  have h := section_last_lower (resetIndex L1 g.exponent) 2 g.right (nextRight g.right)
+    (reset_pos _ _) (nextRight_pos _ hg)
+  change 4^(preLastRight L n a b)≤(sectionResult (resetIndex L1 g.exponent) 2 g.right (nextRight g.right)).cost at h
+  apply Nat.le_trans h
+  let j := sectionResult (resetIndex L1 g.exponent) 2 g.right (nextRight g.right)
+  change j.cost≤r+f.cost+resetCost L f.exponent f.right+g.cost+
+    resetCost L1 g.exponent g.right+j.cost+terminalCost (L1+g.exponent+2) j.exponent+7
+  omega
+
+/-- A symbolic lower bound from the final decrement of the full champion,
+    rather than the second decrement of its initial seven-stage section. -/
+theorem champion_final_lower : 4^(preLastRight 3 7 6 63)≤proposedTM63Moves+7 :=
+  Eq.mp (congrArg (fun x : Nat => 4^(preLastRight 3 7 6 63)≤x+7) scoreExpr_root)
+    (lastRight_le_score 27959 3 7 6 63 (by decide))
+
+/-- Exponents up to the logarithm of the full symbolic champion may be
+    used without evaluating its enormous intermediate natural numbers. -/
+theorem first_hit_le_final {c : Clock} (H : Bounded c) (fam : Bool)
+    (n D e : Nat) (hs : PrefixSafe n) (hn : n≤2^e) (hd : D≤1)
+    (he : 6≤e) (hcompare : 19+e*3≤2*preLastRight 3 7 6 63) :
+    timeAt c fam (n+1)+1+D≤proposedTM63Moves+7 :=
+  first_hit_le_bound H fam n D (2^e) (proposedTM63Moves+7) hs hn hd (large_pow e he)
+    (Nat.le_trans (pow_compare e _ hcompare) champion_final_lower)
+
+#print axioms champion_final_lower
+#print axioms first_hit_le_final
 end G16ChampionCutoff
