@@ -133,7 +133,7 @@ theorem externalCheckE4_sound (p : PartialMachine)
     · have hq : m (1,true) = decode 14 := hpm (1,true) (decode 14) h14
       have hw : WeightedBound 4261 m := by
         intro k d hk hd
-        have h := BB6.Agent48E4B14.source_weighted m hm he hq k d hk hd
+        have h := BB6.Agent48E4B14.source_weighted m hmRaw he hq k d hk hd
         omega
       exact weighted_to_decided 4261 m hfirst hw
     · have hq : m (1,true) = decode 15 := hpm (1,true) (decode 15) h15
