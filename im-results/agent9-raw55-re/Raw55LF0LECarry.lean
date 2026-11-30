@@ -220,7 +220,7 @@ theorem closed (k : Kind) (z : Z0) (h : Inv k z) :
 
 theorem never (k : Kind) (m : Machine) (hm : compatible (table k) m) :
     NeverHalts m := by
-  cases k
+  cases k with
   | k261 =>
     exact never_of_closed (table .k261) (Inv .k261) 49
       (frame 4 [true,true,false,false,false,false,true]) (by rfl)
