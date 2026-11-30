@@ -36,3 +36,7 @@ None of these literals matched the expanded current community roster under the 2
 ## New C1=0RC hard-leaf decision
 
 The sole code-9 leaf `[7,6,11,17,14,9,20,16,24,7,22,2]` now has an all-time mathematical nonhalting proof via a quadratic-time two-run sweep; see [C1Code9Sweep.md](C1Code9Sweep.md). Its authentic root reaches the growing family S(n) at the 18-step prefix and each return has exact cost 3n²+15n+14. The proof avoids E0 for every n and therefore all completions. This is not yet a Lean Cover or a complete C1-code-9 replay-tree graft.
+
+## New remaining code-5 decision
+
+The exact leaf `[7,20,11,2,14,5,24,16,1,7,12,0]` now has an all-time mathematical proof by nested binary-counter increments, unwind and overflow; see [C1Code5NestedCounter.md](C1Code5NestedCounter.md). In particular the authentic E-on-marker counter visits every positive integer and never queries D0. This is a mathematical decision, not yet an original-source Lean Cover. Together with the source-accepted three excursion leaves and the new code-9 mathematical decision, only the code-22 leaf remains mathematically unresolved among the original six hard leaves. All replay-tree grafts and the whole parent are still pending.
