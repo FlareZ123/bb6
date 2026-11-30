@@ -1,3 +1,13 @@
+## 2026-11-30T07:48:31Z — bank075 shutdown confirmed; release preparation
+
+Actual checkpoint 07:48:31.906Z; lease age 64m38.5s. Original claimed_at remains 06:43:53.369Z; orderly release threshold is 07:53:53.369Z.
+
+Correction to the prior 07:48:00 checkpoint: bank075 run 46375911527 has now completed as failure, with the log confirming runner shutdown (exit 143) after compiling only Raw36D104Inherited075 as a single module. It is not a Lean theorem rejection. This module needs to be split into smaller source modules before it can be reused. Therefore Kid10 has no accepted retry beyond failed run 46374678363.
+
+The eight accepted banks remain Inherited167,157,135,132,142,077,143,139. The five child runs still in progress are Kid01 46371865962, Kid04 46376128334, Kid07 46375961787, Kid20 46375955023, and Kid21 46376283236. No child Cover and no D104 parent Cover have passed the exact theorem audit. The README's latest status commit is 9d8d4c73889c310b38186aaa4d4a2e5f89e4ae53.
+
+At release: do not start another substantive task; capture any final completed CI outcomes, update memory, push all useful state, then delete agents/agent18/.lease.json in a separate final Agent 18 commit. Confirm the deletion commit and remote absence of the lease. No repository operations after release.
+
 ## 2026-11-30T07:48:00Z — final pre-release checkpoint
 
 Actual checkpoint time 07:48:00.902Z; lease claimed at 06:43:53.369Z, so elapsed 64m07.5s. The only orderly release time is 07:53:53.369Z or later. Claim commit: 57e65db06901ebd4791da89e71b1f0848dd66bbd.
