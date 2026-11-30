@@ -1,7 +1,7 @@
 import Extra25Local
 
 namespace BB6.Agent5Extra25
-open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay
+open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay BB6Coverage.Agent50Zipper
 open BB6Coverage.Agent47H081 (WordEq ZEq word_refl word_symm word_cons word_append_zeros zeq_refl zeq_symm zeq_trans run0_eq)
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -137,7 +137,6 @@ theorem unbounded (v : Bool) (k : Nat) :
 
 /-- Transport every live prefix to the original blank-tape semantics. -/
 theorem never (v : Bool) (m : Machine) (hm : compatible (p v) m) : NeverHalts m := by
-  open BB6Coverage.Agent50Zipper in
   intro n
   obtain ⟨t,z,ht,hr,_⟩ := unbounded v n
   have hz : (zrun (p v) t start).map project = some z :=
