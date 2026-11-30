@@ -260,12 +260,14 @@ theorem firstHitThrough (n : Nat)
     · exact ih he
     · obtain ⟨i,hi,hb⟩ := h
       have hie : i=n+1 := by
-        by_contra hne
+        apply Classical.byContradiction
+        intro hne
         exact he ⟨i,by omega,hb⟩
       subst i
       refine ⟨n+1,?_,hb⟩
       intro j hj
-      by_contra hbad
+      apply Classical.byContradiction
+      intro hbad
       exact he ⟨j,by omega,hbad⟩
 
 theorem halts_iff_firstHit {m fam f a c} (H : RawRules m fam f a c)
@@ -276,10 +278,12 @@ theorem halts_iff_firstHit {m fam f a c} (H : RawRules m fam f a c)
   constructor
   · intro hk
     have hb : ∃ n, ¬safe (specStep (sAt n)).2 := by
-      by_contra hh
+      apply Classical.byContradiction
+      intro hh
       have hs : ∀ n, safe (specStep (sAt n)).2 := by
         intro n
-        by_contra hn
+        apply Classical.byContradiction
+        intro hn
         exact hh ⟨n,hn⟩
       have hn := neverOfAllSafe H ht hs (k+1)
       rw [hk.2] at hn
@@ -298,7 +302,8 @@ theorem never_iff_allSafe {m fam f a c} (H : RawRules m fam f a c)
   classical
   constructor
   · intro hn n
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     obtain ⟨i,hi,hh⟩ := firstHitThrough n ⟨n,Nat.le_refl n,h⟩
     have hz := haltAtFirstHit H i hi hh
     have hn' := hn (timeAt c fam (i+1)+1)
