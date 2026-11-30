@@ -28,29 +28,29 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
   all_goals cases a <;> decide
 
-/-- Seven immediate translated cycles; thirteen canonical residual choices. -/
+/-- Eleven immediate translated cycles; nine canonical residual choices. -/
 def cut : Cut := .split 6 (3,true) (byCutMove [
   .unresolved,
-  .closed (.cycle 7 7 false (1)),
+  .unresolved,
   .closed (.cycle 7 5 false (1)),
+  .closed (.cycle 8 4 false (0)),
+  .unresolved,
+  .unresolved,
+  .closed (.cycle 0 7 true (0)),
+  .closed (.cycle 1 6 true (1)),
+  .closed (.cycle 2 5 true (2)),
+  .closed (.cycle 3 4 false (3)),
   .unresolved,
   .unresolved,
   .unresolved,
   .unresolved,
-  .closed (.cycle 1 7 true (1)),
-  .closed (.cycle 4 4 true (2)),
+  .closed (.cycle 8 2 false (0)),
+  .closed (.cycle 8 4 false (0)),
   .unresolved,
   .unresolved,
-  .unresolved,
-  .unresolved,
-  .closed (.cycle 8 3 false (0)),
-  .unresolved,
-  .unresolved,
-  .unresolved,
-  .unresolved,
-  .unresolved,
-  .closed (.cycle 1 7 true (1)),
-  .closed (.cycle 5 2 false (3)),
+  .closed (.cycle 0 7 true (0)),
+  .closed (.cycle 1 6 true (1)),
+  .closed (.cycle 2 5 true (2)),
   .unresolved,
   .unresolved,
   .unresolved])
