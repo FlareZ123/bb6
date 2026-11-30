@@ -1,0 +1,102 @@
+{
+  "raw46_1le": {
+    "table": "1RB---1RC---0RD1LE1LD0LC------------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 8,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 120000,
+    "certified": [
+      {
+        "table": "1RB1RF1RC---0RD1LE1LD0LC0RA1LE1RA1RD",
+        "module": "Raw46HardLE",
+        "source_table": "ternary",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.safeTernary"
+      },
+      {
+        "table": "1RB0LF1RC1RE0RD1LE1LD0LC1LA0RB0RE---",
+        "module": "Raw46HardLE",
+        "source_table": "late0",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.safe0"
+      },
+      {
+        "table": "1RB1LF1RC1RE0RD1LE1LD0LC1LA0RB1RB---",
+        "module": "Raw46HardLE",
+        "source_table": "late1",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.safe1"
+      },
+      {
+        "table": "1RB---1RC1RE0RD1LE1LD0LC1LF0RB1RB1LA",
+        "module": "Raw46HardLE",
+        "source_table": "late2",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.safe2"
+      },
+      {
+        "table": "1RB---1RC1RE0RD1LE1LD0LC1LF0RB0RF1LA",
+        "module": "Raw46HardLE",
+        "source_table": "late3",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.safe3"
+      },
+      {
+        "table": "1RB0RE1RC0RF0RD1LE1LD0LC1RA0LE0LD---",
+        "module": "Raw46HardLE",
+        "source_table": "shortLate",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.shortLateSafe"
+      },
+      {
+        "table": "1RB0LF1RC---0RD1LE1LD0LC1RF1RA0LA0RE",
+        "module": "Raw46HardLE",
+        "source_table": "longCycle",
+        "kind": "static",
+        "import_module": "Raw46HardLE",
+        "safe": "BB6Generated.Raw46HardLE.longCycleSafe"
+      }
+    ],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "extra_far_context_quotient": true,
+    "native_late_state": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
+  },
+  "raw46_1re": {
+    "table": "1RB---1RC---0RD1RE1LD0LC------------",
+    "cut": 5,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 8,
+    "depth": 6,
+    "limit": 1000,
+    "bound": 120000,
+    "certified": [
+      {
+        "table": "1RB1RD1RC1RA0RD1RE1LD0LC0LF---0RB1LF",
+        "module": "Raw46HardRE",
+        "source_table": "ternary",
+        "kind": "static",
+        "import_module": "Raw46HardRE",
+        "safe": "BB6Generated.Raw46HardRE.safeTernary"
+      }
+    ],
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "extra_far_context_quotient": true,
+    "native_late_state": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500
+  }
+}
