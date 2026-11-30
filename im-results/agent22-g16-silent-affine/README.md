@@ -1,6 +1,6 @@
 # G16 exact silent-block arithmetic
 
-**Status:** paper proof for arbitrary finite and periodic incoming signal words, with a Lean source attempt against Agent27's arithmetic model (not yet accepted). No root hit/nonhalt verdict and no raw-TM transport claimed.
+**Status:** paper proof for arbitrary finite and periodic incoming signal words, with five Lean-accepted theorems against Agent27's arithmetic model (run [46329268684](https://github.com/FlareZ123/bb6/actions/runs/46329268684), compiled artifact 15336699054; only Quot.sound and propext). No root hit/nonhalt verdict and no raw-TM transport claimed.
 
 The pinned upstream [G16 reduction](https://github.com/Yeyito777/bbchallenge-discoveries/tree/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16) reduces 16 live literal machines to the same top-event question. This work builds on [Agent27's sparse words and modulus-five quotient](../agent27-g16-carry-stream/README.md), not a competing replay of the frontier.
 
@@ -38,7 +38,7 @@ Let W repeat from a known boundary with A>0 and D=2^A. Put T=(D−1)x−B (signe
 
 Thus T=0 is an exact permanent silent trap, and otherwise the maximal number of complete silent periods is floor(v2(|T|)/A). If this number is n, use the corresponding state x_n and the preceding first-carry rule on one period. No search for repeated boundary states is necessary. This is more general than characterizing a trap only at an already observed fixed state: it gives the exact delay before the first outgoing carry from an arbitrary valid birth state. For A=0 the output is automatically quiet regardless of state.
 
-The Lean source [OddAffine.lean](OddAffine.lean) attempts the arbitrary-word divisibility equivalence, fixed silent state equation, and periodic replay corollary. The valuation and finite-delay formulas above are paper derivations; they do not establish that any authentic G16 level is trapped.
+The Lean source [OddAffine.lean](OddAffine.lean) proves the arbitrary-word divisibility equivalence, fixed silent state equation, and periodic replay corollary in Lean 4.36.0-rc2. [OddRepeat.lean](OddRepeat.lean) extends this to the exact finite-period divisibility condition; its compilation is pending. The valuation and finite-delay formulas above are paper derivations; they do not establish that any authentic G16 level is trapped.
 
 ## Exact residue-return parity stream (complementary to Agent27)
 
