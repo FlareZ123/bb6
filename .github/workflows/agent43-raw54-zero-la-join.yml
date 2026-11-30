@@ -1,16 +1,29 @@
-name: Agent 43 Raw54 zero-LA source join
+name: Agent 43 Raw54 source replay and join
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Source replay mode
+        type: choice
+        options: [join, oneRFprepare, oneRFbranch]
+        default: join
+      one_rf_prepared_run:
+        type: string
+        default: ''
+      one_rf_branches:
+        type: string
+        default: '[0]'
       branch_runs:
         description: JSON map of E0 moves to successful source-gate run IDs
-        required: true
+        required: false
+        default: '{}'
         type: string
 permissions:
   contents: read
   actions: read
 jobs:
   join:
+    if: inputs.mode == 'join'
     runs-on: ubuntu-latest
     timeout-minutes: 85
     steps:
@@ -61,3 +74,68 @@ jobs:
             /tmp/zero-la-union/Raw54ZeroLAJoined.lean
             /tmp/zero-la-join.log
           if-no-files-found: ignore
+
+  one-rf-prepare:
+    if: inputs.mode == 'oneRFprepare'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct frozen discovery and partition exact cut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent43-raw54-oneRF/prepare-parent.sh "$GITHUB_WORKSPACE" /tmp/one-rf-prepared
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw54-one-rf-prepared
+          path: /tmp/one-rf-prepared
+          if-no-files-found: error
+          retention-days: 90
+  one-rf-branch:
+    if: inputs.mode == 'oneRFbranch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        idx: ${{ fromJSON(inputs.one_rf_branches) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.one_rf_prepared_run }}
+          name: raw54-one-rf-prepared
+          path: /tmp/one-rf-prepared
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and kernel-check exact branch Cover
+        env:
+          IDX: ${{ matrix.idx }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent43-raw54-oneRF
+          P=/tmp/one-rf-prepared
+          W=/tmp/one-rf-generated
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python "$D/emit-parent-branch.py" "$P" "$W" "$IDX"
+          N=$(printf '%02d' "$IDX")
+          MOD="Raw54OneRFChoiceBranch${N}Closed"
+          NS="BB6.Agent43.Raw54RootOneRF.ChoiceBranches.$MOD.cover"
+          TABLE=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["table"])' "$P/branch-$N.json")
+          python tools/lean_compile_closure.py --source-root "$W" --source-root "$P/RootOneRF" --workdir /tmp/one-rf-compiled --jobs 2 --manifest /tmp/one-rf-compiled/manifest.json --theorem "$NS" --parent-table "$TABLE" --weighted-bound 100000 --artifact-name "raw54-one-rf-branch-$IDX" --provenance-input "$P/branch-$N.json" --provenance-input "$P/oneRF-residuals.json" "$W/$MOD.lean" 2>&1 | tee /tmp/one-rf-branch.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/one-rf-branch.log "$NS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-one-rf-branch-${{ matrix.idx }}
+          path: |
+            /tmp/one-rf-compiled
+            /tmp/one-rf-branch.log
+          if-no-files-found: ignore
+          retention-days: 90
