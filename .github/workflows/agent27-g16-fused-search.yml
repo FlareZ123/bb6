@@ -2,6 +2,23 @@ name: Agent 27 G16 fused stream search
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Search implementation
+        type: choice
+        options: [fused, period-cache]
+        default: fused
+      split:
+        description: Number of lower levels in period cache
+        default: '4'
+      records:
+        description: Maximum cached output records
+        default: '25000000'
+      depth:
+        description: Fixed anchor depth for period cache
+        default: '71'
+      target:
+        description: Top event cutoff for period cache
+        default: '100'
       carries:
         description: Direct anchor-carry limit
         default: '500000000'
@@ -20,8 +37,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build exact checked arithmetic search
+        if: inputs.mode == 'fused'
         run: g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/native.cpp -o /tmp/g16
       - name: Search
+        if: inputs.mode == 'fused'
         shell: bash
         env:
           G16_CARRIES: ${{ inputs.carries }}
@@ -30,9 +49,41 @@ jobs:
         run: |
           set -o pipefail
           timeout 420s /tmp/g16 100 "$G16_CAP" "$G16_CARRIES" "$G16_WORK" 2>&1 | tee /tmp/g16-log.jsonl
+      - name: Build period cache and check known event prefix
+        if: inputs.mode == 'period-cache'
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/period-cache.cpp -o /tmp/g16-cache
+          /tmp/g16-cache 15 3 20000000 1000000 20 /tmp/g16-small.checkpoint > /tmp/g16-small.jsonl
+          python3 - <<'PY'
+          import json
+          base='im-results/agent27-g16-carry-stream/native-run-46328114913.json'
+          expected=[r for r in json.load(open(base))['rows'] if r['type']=='event']
+          actual=[r for l in open('/tmp/g16-small.jsonl') if (r:=json.loads(l))['type']=='event']
+          keys=('index','t','P','m','v','odd','hit')
+          assert len(actual)==20, len(actual)
+          for a,b in zip(actual,expected): assert all(a[k]==b[k] for k in keys), (a,b)
+          print('20 exact top-event tuples agree with recorded native trace')
+          PY
+      - name: Search with exact fixed-anchor period cache
+        if: inputs.mode == 'period-cache'
+        shell: bash
+        env:
+          G16_DEPTH: ${{ inputs.depth }}
+          G16_SPLIT: ${{ inputs.split }}
+          G16_CARRIES: ${{ inputs.carries }}
+          G16_RECORDS: ${{ inputs.records }}
+          G16_TARGET: ${{ inputs.target }}
+        run: |
+          set -o pipefail
+          timeout 420s /tmp/g16-cache "$G16_DEPTH" "$G16_SPLIT" "$G16_CARRIES" "$G16_RECORDS" "$G16_TARGET" /tmp/g16-period.checkpoint 2>&1 | tee /tmp/g16-log.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: g16-fused-search-log
-          path: /tmp/g16-log.jsonl
+          path: |
+            /tmp/g16-log.jsonl
+            /tmp/g16-small.jsonl
+            /tmp/g16-period.checkpoint
           retention-days: 14
