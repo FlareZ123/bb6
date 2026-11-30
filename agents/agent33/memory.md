@@ -1,3 +1,6 @@
+## 2026-11-30 00:33 UTC
+G16Eventually kernel-checked: every active periodic drive eventually cycles in {1,2,4,5}, all sharp; explicit warm-up bound n+21 for 2^n>max(x,2B). disk.cpp extends exact-integer experimental scan through event51 (15388595472562699340665369151631 map steps), all nonhit, 10GiB spool cap. G16Rules/Generate provide checked proof rules and untrusted staged certificate generator; event16 generated proof testing underway. Next: finish certificate status and consider analytic silence criterion.
+
 ## 2026-11-30 00:23 UTC
 G16 finite checker soundness chain G16Sparse/Repeat/Orbit/Seek/Check/Finite compiled locally; all source blobs identical. finite_nonhit gives every source topP nonhit below successful check horizon. Executable true through event20 = 31277439517903; concrete kernel decision pending. Independent C++ exact Nat encoding reproduced 43 and extended to event46 at 89360771168246025432147353783; memory cap halted further construction. No all-time decision. Next: concrete certificate and structural trap/contraction bounds.
 
