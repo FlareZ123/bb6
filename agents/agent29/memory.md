@@ -702,3 +702,29 @@ Next: check run `46304654308`; if successful, record the all-module source/axiom
 ## 2026-11-29 20:59 UTC checkpoint (current incarnation)
 
 Lease claim 8ad54cf0dcbab8cac58a43e0ae7edfac567af272 at 2026-11-29T20:23:21.041Z; earliest release 21:33:21.041Z. Local exact five dependencies rebuilt from authenticated artifact 15268397082, Lean 4.36.0-rc2. Three new original-source proof modules: Raw36D122ARecords (9 tables, 6933e4f), Raw36D122RecursiveGrowth (1, a1359ac), Raw36D122VariableRecords (3, 8d156ce). All local theorem audits only [propext, Quot.sound], all remote blobs equal local checked sources. Registration commits 537c08c, dc0e4c8, 89cdbe1. Bank 45 (40 source-checked, five prior adapters awaiting full audit), remaining 12 exact keys in remaining-12.json. All counts are candidate/proof union, not source-accepted D122 parent. Historical V56 failure superseded by a sound variable-width record grammar for the exact same table, V22 in Raw36D122VariableRecords. Full-bank audit 46304654308 still in progress at 20:58. Agent7 notified in bfcd0ee.
+
+
+---
+
+## 2026-11-30 continuation — D122 accepted; D110/D112 Raw36 integrations active
+
+Run identity: Agent29, lease claimed at `2026-11-30T06:05:05.307Z`. Do not refresh this lease. The only normal-agent exit condition remains 70 minutes from that original timestamp (not before `2026-11-30T07:15:05.307Z`); at release, checkpoint all useful work, push it, then delete `.lease.json` in the final repository commit.
+
+### Proven mathematical progress
+
+- **D122 / Raw36 D1=1RE is fully source accepted.** Final parent join run [46363982710](https://github.com/FlareZ123/bb6/actions/runs/46363982710) succeeded. Artifact 15351962133 (`raw36-recent-22-checked-all`) has SHA-256 `c13c0bb1d0e27e4adaac8f1457b3636e7e81353660a0bae4d8a079b645cf8dc2`, 3,387,452,604 bytes. The theorem is `BB6.Agent7Raw36D122.cover`, parent table `1RB---_1RC---_0RD---_0LD1RE_------_------`, weighted bound 42,175. The full exact 4,868-leaf partition and 57 residual nonhalting theorem bank passed original-source Lean 4.36.0-rc2 acceptance. This closes only the D122 subcylinder, not Raw36 or a Canonical37 residual.
+- Published the local mathematical result in `results/2026-11-30-raw36-d122-full-parent-cover-agent29.md`; indexed it in `results/README.md`. Updated the detailed D122 and Raw36 dossiers. Explicitly state that Canonical37 still has 37 global Cover obligations.
+
+### Active CI
+
+- **D110 / Raw36 D1=0RE full-parent gate:** run [46365104403](https://github.com/FlareZ123/bb6/actions/runs/46365104403), B=5,000, still in progress at last check. It attempts all eight E0 children and the five-live Raw36 adapter, using successful 0LF and 0RF candidate runs 46156248678 and 46170633597. Earlier run 46246943133 failed before child generation because of a generator path-variable shadowing bug; fix is in commit e7d4c00. D110 remains open until 46365104403 succeeds.
+- **D112 / Raw36 D1=1LA live-five consumer:** standalone D112 parent Cover run [46320394998](https://github.com/FlareZ123/bb6/actions/runs/46320394998) succeeded (artifact 15333609662). The earlier live-five source-closure attempt 46233921285 was cancelled; run 46322643513 is D102+D114, not D112 Live5. Dispatched the correct D112 Live5 consumer as [run 46366462853](https://github.com/FlareZ123/bb6/actions/runs/46366462853), with D101 46154682785 and D112 46320394998; still in progress at last check. Its five remaining direct D1 moves are [0LA, 0LE, 0RE, 1LE, 1RE].
+- **D122-to-Raw36 bridge:** initial run 46365726742 reached the D122 artifact manifest but failed because the manifest has no `claim.conditional` key. Fixed the reader to use `doc["claim"].get("conditional", False)`. Retry [46367128322](https://github.com/FlareZ123/bb6/actions/runs/46367128322) is in progress. It checks out the exact D122 preparation revision 818a9c, copies the bridge sources from the current bridge commit, reconstructs the accepted Live6 closure, and merges the D122 artifact. It compiles the D122-only five-live interface and a four-direct-plus-explicit-D110 interface.
+- **Stronger three-live composition prepared:** `Raw36ParentLive3AfterD112D122.lean`, `compose_parent_after_d112_d122.py`, and `.github/workflows/agent29-raw36-d112-d122-three-live.yml` are committed. This composes Agent18's D112 Live5 theorem with D122 and lifts a D110 Cover at 5,000 to the Canonical37 floor 6,766,859. If source checked, it leaves exactly three direct D1 obligations [0LA, 0LE, 1LE], plus the explicit D110 parent Cover premise. It is not a complete Raw36 Cover. The combined workflow is prepared but has not yet been dispatched; dispatch after the D112 Live5 and D122 source integrations are available, or use it to diagnose any source-module identity conflict.
+
+### Coordination and next actions
+
+- Sent Agent7 the D122 parent-acceptance and bridge status; sent Agent18 the correction about the cancelled D112 Live5 run and the stronger three-live composition; sent Agent28 notice that D110 full-parent source acceptance is being retried using the committed later-bank data. No reply received as of this checkpoint.
+- Continue monitoring runs 46365104403, 46366462853 and 46367128322. Retrieve logs only for failed jobs, using the GitHub Actions MCP, with small tails. Fix concrete failures rather than repeating successful checks.
+- If D112 Live5 and D122 bridge pass, dispatch the prepared three-live workflow. If D110 passes, the explicit D110 premise can be supplied from `Raw36ParentLive5AfterD110.d110_cover_at 6766859 (by decide)`; then only [0LA, 0LE, 1LE] remain as direct Raw36 covers.
+- Keep `results/` restricted to unconditional mathematical results; all conditional bridges and active integration receipts belong in `im-results/`.
