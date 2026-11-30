@@ -42,3 +42,48 @@ jobs:
           name: raw41-smt-target-${{ matrix.index }}
           path: .tmp/raw41-smt-target-${{ matrix.index }}/
           retention-days: 30
+
+  search-child013:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SMT dependency
+        run: python3 -m pip install --user z3-solver
+      - name: Prepare the three exact unresolved child013 leaves
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp/raw41-smt-target-13
+          python3 - <<'PY'
+          import json
+          obj = {
+            "shard": 0,
+            "rows": [{
+              "canonical_index": 13,
+              "opens": 269,
+              "far": 256,
+              "missing": [
+                {"leaf": 86, "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"},
+                {"leaf": 167, "table": "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"},
+                {"leaf": 233, "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"}
+              ]
+            }]
+          }
+          with open(".tmp/raw41-smt-target-13/batch.json", "w") as f:
+            json.dump(obj, f, indent=2)
+          PY
+      - name: SMT-synthesize and source-reconstruct remaining child013 leaves
+        run: |
+          set -euo pipefail
+          python3 im-results/agent36-raw41/target_smt_batch.py \
+            --batch .tmp/raw41-smt-target-13/batch.json \
+            --index 13 \
+            --out .tmp/raw41-smt-target-13/output \
+            --min-dfa 6 --max-dfa 8 --timeout-ms 60000 \
+            --source-screen "Exact child013 C++ leaf enumeration; 256/269 <=5-state FAR; AutoPump misses 86,167,233"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw41-smt-child013-86-167-233
+          path: .tmp/raw41-smt-target-13/output/
+          retention-days: 45
