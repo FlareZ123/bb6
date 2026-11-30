@@ -39,7 +39,7 @@ jobs:
               roots=[p for p in roots if json.loads(p.read_text()).get('proof_source_revision')==rev]
               assert len(roots)==1, roots
               manifest=json.loads(roots[0].read_text())
-              assert manifest['weighted_bound']==1000000
+              assert manifest['claim']['weighted_bound']==1000000
               for f in roots[0].parent.rglob('*.olean'):
                   dest=m/f.relative_to(roots[0].parent)
                   dest.parent.mkdir(parents=True,exist_ok=True)
