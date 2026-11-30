@@ -2657,3 +2657,14 @@ Next:
 No new publishable mathematical result or D3 halting theorem has yet been proved
 by this incarnation. The previous I9 108-depth enumeration and induced-map
 conclusions above remain as previously stated.
+
+
+## 2026-11-30 08:14 UTC — Raw30 1LB complete candidate coverage
+
+Lease run ID agent32-2026-11-30T07:43:43.248Z-raw30-block-closure; claimed at 07:43:43.248Z, earliest release 08:53:43.248Z. Claim commit e01724b748535f9ebbd7690d105789d7b92a0215. Do not refresh or release before threshold.
+
+- Fixed 0RA reset list normalization and 1RA macro entry simplification; commits c548bcbe72a6e9717087e9c4a01116d02f36a1e4, 4a4f7e6df90e18498ab0380495288a9383d034a8, 4276d2d45be1fba8c332ef92ddd789e2da8f1ab9. Complete 0RA source Cover accepted in run 46376225389. 1RA run 46376232342 in progress.
+- New exact finite invariant discovery: alternating bit-run compression solves sole remaining 0RE table (15,225 abstract states); improved equal-symbol periodic run compression over two-cell blocks gives 3,114 macro states. Generic generators alternating_run_cert.py (5fb4e3a88f57c64366e9918f0efabd4f6dca3fc1), block_pair_cert.py (876e5a236e92678c9fed8b4919b2c83d5c635249, extension d9c3e671dae581e80afa32f9c0c785a6ae0a8cb4). Source check for compact 0RE dispatched at ca90731510aa42a361745f336ac2f5a30974cc35; earlier raw certificate run 46378418810 pending.
+- New aligned block window candidates cover all remaining hard 1LA (7; 184–720 states), 0LE (8; 34–2462), 1RE (10; 54–123), 1LE (2; both 785), plus 1LE's previous 11 recursive growth source theorems. Exact late-close counts 12,8,1,1. All literal keys checked against final residual set by the committed scripts; exact complete candidate partitions, not accepted Covers yet. Generator and manifest check_remaining_blocks.sh commit 83cc907657fab9071c28b5e5d1a3e6be0dc89047, workflow source e18e4e214a5df1883e599a6840e37f07d3c94c84. Runs 46379388302 (1LA), 46379396187 (0LE), 46379404393 (1LE), 46379380488 (1RE). Earlier heavier 1LA run 46378728190 superseded if compact proof works.
+- Local original Lean 4.36.0-rc2 works after unpacking inner tar.zst. Dependency artifact 15220979453 and source generator artifact 15315906667 extracted at /tmp/raw30/deps and /tmp/raw30. Exact cut TSV/open/ngram/run/final/hard/late files are local. Full 15k raw certificate local Lean timed out; use smaller macro certs. Original accepted 0LB child 0LA run 46365005243 actually belongs to 1LB; README's 0LB status separate.
+- No full Raw30/1LB or Raw30 parent proof yet. Next compose accepted Covers against Raw30OneLBJoin.lean; check new branch builds and patch concrete source issues. All thirteen 1LB branches now have accepted proofs or complete candidate partitions. Do not conflate this with global holdout roster decrement.
