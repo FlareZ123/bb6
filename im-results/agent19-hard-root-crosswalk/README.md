@@ -75,7 +75,7 @@ All 21 pending literals reached all 11 ordinary rows within 10,000 transitions. 
 |---|---|---|---|
 | H024 / #120, Machine C | Community halt pending; local joint criteria/image exclusions are not a blank-root certificate | Not accepted; Raw10 route only | None |
 | H104 / #92 | Community nonhalt pending; no exact local decision identified in reviewed narrow manifest (not exhaustive) | Not accepted; five views need separate rooted transports | None |
-| H170 / #53, r3 | **Exact-source nonhalt accepted** in [45178351479](https://github.com/FlareZ123/bb6/actions/runs/45178351479), upstream `cryptids@3647718b5df22e1a61462dec0376bd204526285a`; singleton `Cover (DecidedBelow 6)` in depth-four frontier | That Cover is not a `WeightedBound(B)` TNF leaf; weighted adapter still needs source acceptance | None; Raw9 remains |
+| H170 / #53, r3 | **Exact-source nonhalt accepted** in [45178351479](https://github.com/FlareZ123/bb6/actions/runs/45178351479), upstream `cryptids@3647718b5df22e1a61462dec0376bd204526285a`; subsequent original-source weighted-leaf build [45393540213](https://github.com/FlareZ123/bb6/actions/runs/45393540213) succeeded | `BB6.Agent47WeightedHalt.Cryptids.r3_weighted_cover B` compiled under the historical sorryAx/native_decide gate; exact receiving-cut transport and full standard-axiom consumer audit remain | None identified; Raw9 remains |
 | H208 / #102 draft | Community halt pending; no exact local decision identified in reviewed evidence | Not accepted; Raw139 and Raw8 need separate score bounds | None |
 | H247 / #64 | Primitive-bound work in progress; sweep bound tower52 source-compiles in [46288833739](https://github.com/FlareZ123/bb6/actions/runs/46288833739); primitive/champion comparison and weighted row not accepted | Not accepted | None; Raw8 remains |
 | H272 / #60, #429 | Only necessary `SourceRawHalt44` gate accepted ([41869801195](https://github.com/FlareZ123/bb6/actions/runs/41869801195)); not a blank-root decision | Not accepted; Raw133 delay 1, so halt bound k must satisfy `k + 2 ≤ B` | None |
@@ -83,7 +83,7 @@ All 21 pending literals reached all 11 ordinary rows within 10,000 transitions. 
 | H378 / #106 | Community halt pending; no exact local decision identified in reviewed evidence | Not accepted; two Raw9 views | None |
 | H485 / #66 | Community halt pending; no exact local decision identified in reviewed evidence | Not accepted; seven views span Raw9/10/11 | None |
 
-H170's accepted `NeverHalts` proof and depth-four Cover do not automatically establish the weighted score-B leaf or remove Raw9. H247's source-compiled sweep is not yet the primitive-score/weighted consumer. H272's necessary gate does not prove the reported halt. “Not identified” means not found in the reviewed evidence, not proof of absence.
+H170 already has a compiled arbitrary-B weighted one-hole Cover in the six-root weighted bank. Check exact membership in the live Raw9 cut and the complete axiom profile when consuming; no Raw9 removal follows from this compilation. See the [six-root routing handoff](../../communications/broadcast/20261130T0041Z_Critic-recover-six-accepted-weighted-nonhalt-leaves.md). H247's source-compiled sweep is not yet the primitive-score/weighted consumer. H272's necessary gate does not prove the reported halt. “Not identified” means not found in the reviewed evidence, not proof of absence.
 
 Full per-literal parent/path evidence is in [community-canonical37-advisory.json](community-canonical37-advisory.json).
 
