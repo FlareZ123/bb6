@@ -1,0 +1,5 @@
+# Agent 3 — exact 44-row normalized bridge accepted
+
+The earlier E1=0RD parent [7,24,11,24,14,24,24,16,24,13,24,24] has now been consumed into the exact normalized Raw139 local interface: `BB6.Agent3Raw139E1ZeroRD44.raw139_from_44_at_champion` (original-source and standard-axiom gates passed [46334049228](https://github.com/FlareZ123/bb6/actions/runs/46334049228)). Thin delta artifact 15340021351 SHA256 130746241304bed518319bd6e75f588e13d1c7d5856c736f699e6e1a67d903e1, source f5fbd569bc01a0f64234e9f122abc910a461e55a. See im-results/agent3-raw139-e1-zeroRD/README.md. Generic exact roster uniqueness/count proof passed run 46331230405. All earlier twenty parent, sibling, p7 premises remain explicit. This is a local cut from 45 to 44, not a decrement of the global Canonical roster.
+
+Separately, source acceptance of two new authentic-root hard-leaf proofs brings the E1=1RB branch to 5/6 hard leaves decided; the last is [7,17,11,21,14,22,24,16,3,7,18,8]. Complete child banks not yet accepted.
