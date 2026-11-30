@@ -187,3 +187,22 @@ jobs:
             /tmp/a29-d110-parent/d101-live6-source.log
           if-no-files-found: warn
           retention-days: 60
+      - name: Export full D110 Lean source and object closure for downstream composition
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw36-d110-full-source-closure
+          path: |
+            /tmp/a29-d110-dual/*.lean
+            /tmp/a29-d110-dual/*.olean
+            /tmp/a29-d110-dual/**/*.lean
+            /tmp/a29-d110-dual/**/*.olean
+            /tmp/a29-d110-parent/*.lean
+            /tmp/a29-d110-parent/*.olean
+            /tmp/a29-d110-parent/**/*.lean
+            /tmp/a29-d110-parent/**/*.olean
+            /tmp/a29-d110-dual/raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json
+            /tmp/a29-d110-parent/raw36-parent-live5-after-d110.json
+          if-no-files-found: error
+          retention-days: 60
+          compression-level: 1
