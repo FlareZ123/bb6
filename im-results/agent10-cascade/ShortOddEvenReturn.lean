@@ -263,4 +263,149 @@ theorem source_even_parent_two_odd_resonance
 #print axioms second_odd_resonance_parameters
 #print axioms source_odd_zero_valuation_address
 #print axioms source_second_odd_resonance
+/-- One-odd resonance allows only the exceptional depth-one zero valuation
+or a depth-zero positive valuation.  The bound uses the exact source band,
+not a search over small parameters. -/
+theorem one_odd_resonance_parameters (J m t e f v : Nat)
+    (hJ : 32≤J) (hlo : J+3≤2^m*e) (hhi : 2^m*e≤2*J+4)
+    (he : 2^(t+1)*f+e=2*J+5)
+    (hvlo : 2*J+7≤v) (hvhi : v≤2*J+2*t+9)
+    (hres : v=3^(t+1)*f) :
+    (m=1 ∧ t=0) ∨ (m=0 ∧ 0<t) := by
+  have hm : m≤1 := by
+    by_cases hm : m≤1
+    · exact hm
+    · have hpow : 4≤2^m := (Nat.pow_le_pow_iff_right (by decide : 1<2)).2 (by omega : 2≤m)
+      have hel := Nat.mul_le_mul_right e hpow
+      have hlow : 4*2^(t+1)*f≥6*J+16 := by
+        have h4 := congrArg (fun n : Nat => 4*n) he
+        rw [Nat.mul_add,Nat.mul_assoc] at h4
+        omega
+      have hpoweq : 4*2^(t+1)*f=8*2^t*f := by
+        rw [Nat.pow_succ,show (8:Nat)=4*2 by decide]; ac_rfl
+      rw [hpoweq] at hlow
+      have hmul := Nat.mul_le_mul_left (3^(t+1)) hlow
+      have hmul' : 3^(t+1)*(6*J+16)≤8*2^t*v := by
+        rw [hres]
+        simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using hmul
+      have hcap : v≤(2*J+5)+2*t+4 := by omega
+      have hratio := Nat.le_trans (Nat.mul_le_mul_left (8*2^t) hcap)
+        (shifted_ratio (2*J+5) t 4 (by omega) (by omega))
+      have hstrict : 9*(2*J+5)<3*(6*J+16) := by omega
+      have hbad := Nat.mul_lt_mul_of_pos_left hstrict (Nat.pow_pos (by decide : 0<3) : 0<3^t)
+      rw [Nat.pow_succ] at hmul'
+      have hbad' : 9*3^t*(2*J+5)<3^t*3*(6*J+16) := by
+        simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using hbad
+      omega
+  rcases (show m=0 ∨ m=1 by omega) with h | h
+  · right
+    refine ⟨h,?_⟩
+    by_cases ht : t=0
+    · rw [h] at hlo
+      rw [ht] at he hres
+      simp at hlo he hres
+      omega
+    · omega
+  · left
+    refine ⟨h,?_⟩
+    by_cases ht : t=0
+    · exact ht
+    · let q := t-1
+      have hq : t=q+1 := by dsimp [q]; omega
+      rw [h] at hhi
+      simp at hhi
+      have hlow : J+3≤2^(t+1)*f := by omega
+      have hp : 2^(t+1)=4*2^q := by
+        rw [hq,show q+1+1=q+2 by omega,Nat.pow_add]; simp [Nat.mul_comm]
+      have hp3 : 3^(t+1)=9*3^q := by
+        rw [hq,show q+1+1=q+2 by omega,Nat.pow_add]; simp [Nat.mul_comm]
+      rw [hp] at hlow
+      rw [hp3] at hres
+      have hmul := Nat.mul_le_mul_left (2*(9*3^q)) hlow
+      have hmul' : 18*3^q*(J+3)≤8*2^q*v := by
+        rw [hres]
+        rw [show (18:Nat)=2*9 by decide,show (8:Nat)=2*4 by decide]
+        simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using hmul
+      have hcap : v≤(2*J+5)+2*q+6 := by omega
+      have hratio := Nat.le_trans (Nat.mul_le_mul_left (8*2^q) hcap)
+        (shifted_ratio (2*J+5) q 6 (by omega) (by omega))
+      have hstrict : 9*(2*J+5)<18*(J+3) := by omega
+      have hbad := Nat.mul_lt_mul_of_pos_left hstrict (Nat.pow_pos (by decide : 0<3) : 0<3^q)
+      have hbad' : 9*3^q*(2*J+5)<18*3^q*(J+3) := by
+        simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using hbad
+      omega
+
+/-- Source classification of a cheap gap with exactly one odd exit. -/
+theorem source_even_parent_one_odd_resonance
+    (j a entry h u m z v r : Nat)
+    (hj : 32≤j+1)
+    (ha : firstFailIndex a=j) (hae : bitOutcome a=some entry)
+    (heven : (a+j)%2=0) (hentry : firstFailIndex entry=j+1)
+    (hpath : SameLevelPath (j+1) entry h m)
+    (ho : bitOutcome h=some u) (hodd : (h+(j+1))%2=1)
+    (htail : SameLevelPath (firstFailIndex u) u z r)
+    (hz : bitOutcome z=some v) (hv : firstFailIndex v=firstFailIndex u+1)
+    (hlast : (z+firstFailIndex z)%2=0)
+    (hcheap : (j+3)^2*((max (3*(j+3)^2) (6*(2*firstFailIndex u+5))+
+      (2*firstFailIndex u+5))*(2*(2*firstFailIndex u+5)+1))<2^(j+1)) :
+    ((m=1 ∧ oddExitValuation h=0 ∧ (j+1)%3=1) ∨
+     (m=0 ∧ 0<oddExitValuation h)) ∧
+      3^(oddExitValuation h+1)∣2*firstFailIndex u+5 := by
+  obtain ⟨delta,D,P,t,d,htExact,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
+    even_parent_odd_source_data_exact j a entry h u m ha hae heven hentry hpath ho hodd
+  obtain ⟨prec,b,C,f,e,hprec,hbp,hb3,hbU,hQ,ht,hQlower,hx',hprecEq,hC,hbEq,hdelta,hc,he,hf⟩ :=
+    even_parent_exact_decomposition_with_budget (j+1) delta m D P t d hj
+      (by omega) hhi hD hDodd hP hfactor
+  let L := firstFailIndex u
+  let U := max (3*(j+3)^2) (6*(2*L+5))
+  let V := 2*L+5
+  have h0 : 2*u+5=2^prec*C+b := hx.trans hx'
+  have hbU' : b≤U := by
+    change b≤max (3*(j+3)^2) (6*(2*L+5))
+    exact Nat.le_trans (by simpa [show j+1+2=j+3 by omega] using hbU)
+      (Nat.le_max_left _ _)
+  rw [show j+1+2=j+3 by omega] at hQlower
+  have hgap : (U+V)*(2*V+1)<2^prec := by
+    change (j+3)^2*((U+V)*(2*V+1))<2^(j+1) at hcheap
+    by_cases hh : 2^prec≤(U+V)*(2*V+1)
+    · have hmul := Nat.mul_le_mul_left ((j+3)^2) hh
+      omega
+    · omega
+  have hsize : (b+V)*(2*V+1)<2^prec :=
+    Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ (by omega : b+V≤U+V)) hgap
+  obtain ⟨q,hqlo,hqhi,_,heven⟩ := source_ternary_even_exit_deficit_band u z v r htail hz hlast hv
+  change V<q at hqlo
+  change q≤2*V at hqhi
+  change (2*u+5)+2^(r+1)*q=2^(L+4)+V at heven
+  obtain ⟨Y,hY⟩ := Nat.pow_dvd_pow 2 (show prec≤L+4 by omega)
+  rw [h0,hY] at heven
+  have hres := dyadic_even_return_resonance prec (r+1) b V q C Y
+    hbp (by dsimp [V]; omega) hqlo hqhi hsize heven
+  have hkh := same_level_path_last (j+1) entry h m hpath
+  have hodd' : (h+firstFailIndex h)%2=1 := by simpa only [hkh] using hodd
+  have hcap := source_odd_address_cap h u ho hodd'
+  have htEq : oddExitValuation h=t := by
+    dsimp [oddExitValuation]
+    rw [hkh]
+    exact htExact.symm
+  rw [hkh,htEq] at hcap
+  have hcase := one_odd_resonance_parameters (j+1) m t e f V hj
+    (by omega) (by omega) hc (by dsimp [V,L]; omega)
+    (by dsimp [V,L]; omega) (hres.symm.trans hbEq)
+  have hdiv : 3^(t+1)∣V := ⟨f,hres.symm.trans hbEq⟩
+  rw [htEq]
+  refine ⟨?_,hdiv⟩
+  rcases hcase with ⟨hm,ht0⟩ | ⟨hm,htpos⟩
+  · left
+    have hu := source_odd_zero_valuation_address h u ho hodd' (htEq.trans ht0)
+    rw [hkh] at hu
+    rw [ht0] at hdiv
+    simp at hdiv
+    change 3∣2*firstFailIndex u+5 at hdiv
+    omega
+  · exact Or.inr ⟨hm,htpos⟩
+
+#print axioms one_odd_resonance_parameters
+#print axioms source_even_parent_one_odd_resonance
+
 end CascadeFastReturn
