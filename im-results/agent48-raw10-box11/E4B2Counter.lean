@@ -110,6 +110,16 @@ theorem frem2 (L R : List Bool) :
 
 theorem seed : run0 table 952 ⟨0,[],[]⟩ = some ⟨0,[false,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false,false,false,true,true,true,false,false,false,true,true,true,false,false,false,true,true,true,false,false,false,true,true,true,false,false,false,true,true,true,false,true,true],[]⟩ := by rfl
 
+theorem emarker (L R : List Bool) :
+    run0 table 8 ⟨4,[false,false,true,true,true] ++ L,[false,true,false,true,true,false,true,true] ++ R⟩ =
+      some ⟨4,[false,true,false,true,true,false,true,true,true] ++ L,[false,true,true,true] ++ R⟩ := by rfl
+
+theorem finalMarker (R : List Bool) :
+    run0 table 6 ⟨5,[true,false,true,true],[false,false,true] ++ R⟩ =
+      some ⟨4,[true,true],[false,true,false,true,true] ++ R⟩ := by rfl
+
+#print axioms emarker
+#print axioms finalMarker
 #print axioms seed
 #print axioms ereturn
 #print axioms eoverlast
