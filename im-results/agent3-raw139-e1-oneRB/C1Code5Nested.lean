@@ -184,7 +184,11 @@ theorem unwindNext {N : Nat} (B : Bank N) (o : Overflow N) : Unwind N := by
   | zero => exact ⟨6,rfl⟩
   | succ n =>
     have h₁ : Reach (cfg 4 (true::l) (false::Z (n+1) (false::true::r)))
-        (cfg 4 (false::true::l) (true::false::true::Z n (true::r))) := ⟨5,rfl⟩
+        (cfg 4 (false::true::l) (true::false::true::Z n (true::r))) := by
+      refine ⟨5,?_⟩
+      change zrun machine 5 (cfg 4 (true::l) (false::false::false::Z n (false::true::r))) = _
+      rw [z_push]
+      rfl
     have h₂ := countOne B n (by omega) (false::true::l) (true::r)
     have h₃ := o (false::true::l) r
     have h₄ : Reach (cfg 0 (false::true::l) (true::Z (n+1) (true::r)))
