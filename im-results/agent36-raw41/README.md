@@ -1,5 +1,34 @@
 # Raw41 descendant coverage
 
+## 30 November 2026: cumulative local interface and child013 frontier
+
+### Source-accepted cumulative local 122 interface
+
+[Raw41UnifiedGraft.lean](Raw41UnifiedGraft.lean) passed original-source Lean CI [46322721536](https://github.com/FlareZ123/bb6/actions/runs/46322721536), source revision `61b72930c2d7c6c2a4e4f91d3b38b7e3d18d6c30`. The cumulative exact roster now has `unifiedRemaining.length = 122`: 16 new local cylinders, six boundary cylinders, and nine named descendant cylinders have been removed from the original 153-entry Raw41 local roster. The exact key census, `unified_sound`, and conditional `raw41_cover_from_122` all compile. The latter still requires Cover for each of the 122 retained children at `WeightedBound 1500`.
+
+This is a stronger local interface than the earlier sixteen-cylinder (153→137) checkpoint, but it is **not** a Raw41 parent Cover and does **not** decrement global Canonical37. The global sixteen-cylinder quotient remains 213 residual representatives at `WeightedBound 7014`; the BB(6) upper-bound adapter is still conditional on those global Covers. Artifact `raw41-unified-certified` is the source-closure checkpoint; `raw41-unified-audit` preserves the exact roster/axiom audit.
+
+### Child013: ten of thirteen FAR residual leaves now have source-accepted nonhalting proofs
+
+The target child is `1RB0LC_1RC---_0RD0RE_1LD1RA_------_------`. The original C++ canonical enumerator yields 269 open leaves. The prior five-state FAR screen left indices `[0,1,2,3,10,21,48,86,115,119,167,223,233]` for non-FAR treatment.
+
+The existing manual proof sources cover indices 0, 1, 2, 3, 10, 48, 115, 119, and 223. The additional [Raw41New013Leaf21Auto.lean](Raw41New013Leaf21Auto.lean) proves leaf 21. Combined source closure [run 46374495152](https://github.com/FlareZ123/bb6/actions/runs/46374495152) passed with seven distinct root `.never` theorem profiles, all using only `propext` and `Quot.sound`. The parameterized BlockTransfer theorem covers three indices and Leaf115119 covers two, so the seven theorem declarations establish ten individual leaf proofs.
+
+Leaf 21 is the one-hole table `1RB0LC_1RC---_0RD0RE_1LD1RA_0LF0LE_1LC1RB`. Its kernel-checked AutoPump family enters at step 20 with state A, left tape `0(1011)^n101110`, and empty right tape; increment is 1 and the exact return cost is `40n+79`. The certificate uses three primitive steps, a 30-step left sweep, 55 primitive steps, a 10-step right sweep, and 21 primitive steps. The JSON fixture is preserved at [certificates/child013-leaf21-autopump.json](certificates/child013-leaf21-autopump.json).
+
+Three leaves remain unresolved after the source-accepted work:
+
+| Leaf | Exact one-hole table | Missing transition |
+|---:|---|---|
+| 86 | `1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB` | E1 |
+| 167 | `1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF` | E1 |
+| 233 | `1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB` | E1 |
+
+The 95-second baseline AutoPump search did not find certificates for these three. Deeper correlated-sweep AutoPump search is running in [CI 46374602575](https://github.com/FlareZ123/bb6/actions/runs/46374602575); independent 6–8-state FAR SMT synthesis is running in [CI 46373547152](https://github.com/FlareZ123/bb6/actions/runs/46373547152). Neither is a result until its candidate is checked by the original Lean source gate. [Raw41New013FirstFour.lean](Raw41New013FirstFour.lean) is an individual-leaf proof harness, not a complete child Cover.
+
+Closing child013 would reduce the local Raw41 interface from 122 to 121 retained children. It would still not close Raw41 or reduce the global Canonical37 frontier.
+
+
 ## Accepted sixteen-cylinder graft (2026-11-28)
 
 The source-checked composition in [Raw41NewSixteenGraft.lean](Raw41NewSixteenGraft.lean) passed original-source Lean CI [46083968178](https://github.com/FlareZ123/bb6/actions/runs/46083968178), source revision `e5ada191d58f758d73f28adbb0307808ea45bdde`. It proves:
