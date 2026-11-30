@@ -87,7 +87,37 @@ function searchMerged(data, options = {}) {
   let G=automaton(),A;try{A=saturate(G)}catch(e){return {status:String(e),words:[...words],neq,log}}
   let row={iter,words:words.size,neq:neq.length,trie:G.trie,dfa:G.W.length,nfa:A.E.length,edges:A.edgeCount,rules:A.rules.length,rounds:A.rounds,seedBad:!!A.w};
   if(!A.w){log.push(row);report(row);return {status:"CANDIDATE",words:[...words],neq,log,dfa:G.W,trans:G.T,nfa:A.E.map(e=>e.map(m=>[...m.keys()])),controls:[...A.ctrls]}}
+  function bad(p,r){
+   if(p===A.stop)return true;let a=new Set([p]);for(let b of r){let z=new Set;for(let u of a)for(let v of A.E[u][+b].keys()){if(v===A.stop)return true;z.add(v)}a=z;if(!a.size)return false}
+   let todo=[...a];for(let k=0;k<todo.length;k++){let u=todo[k];if(u===A.stop)return true;for(let v of A.E[u][0].keys())if(!a.has(v)){a.add(v);todo.push(v)}}return false
+  }
+  function ctl(id,l){let u=G.read(G.start,l);return u<0?A.stop:A.ctrls.get(id+"/"+u)??A.stop}
   let path=A.w,L="",R=data.seed,id=51,div=null,steps=0;
+  // Refine at the actual bad-to-good frontier, not an arbitrary early
+  // spurious branch of an accepting path. Batch every bad alternative.
+  const realRules=Array.from({length:102},(_,i)=>[...data.boundary.filter(x=>x.src===i),...(long.has(i)?data.interior.map(x=>({...x,src:i,dst:i})):[])]);
+  let p0=ctl(id,L);
+  for(let n=0;n<(options.frontier??20000);n++){
+   let x=realRules[id].find(x=>(x.exact?L===x.a:L.startsWith(x.a))&&R.padEnd(x.b.length,"0").startsWith(x.b));
+   if(!x){div={error:"authentic cap missing",id,L,R:R.slice(0,100),steps:n};break}
+   let nl=x.c+L.slice(x.a.length),nr=x.d+R.padEnd(x.b.length,"0").slice(x.b.length),q=ctl(x.dst,nl);
+   if(G.read(G.start,nl)<0){let before=words.size;words.add(nl);div={steps:n,id,x,missingActual:nl,added:words.size-before};break}
+   if(!bad(q,nr)){
+    let before=neq.length,examples=[];
+    for(let z of A.rules){
+     if(z.p!==p0||!R.padEnd(z.x.b.length,"0").startsWith(z.x.b))continue;
+     let rr=z.x.d+R.padEnd(z.x.b.length,"0").slice(z.x.b.length);
+     if(!bad(z.q,rr))continue;
+     let alt=z.x.a+G.W[z.u];if(L===alt)continue;
+     if(!neq.some(([a,b])=>a===L&&b===alt||a===alt&&b===L)){words.add(L);words.add(alt);neq.push([L,alt]);if(examples.length<3)examples.push(alt)}
+    }
+    div={steps:n,id,x,actual:L,examples,added:neq.length-before};break
+   }
+   L=nl;R=nr;id=x.dst;p0=q;
+  }
+  // If the whole tested authentic prefix remains abstractly bad, use the
+  // finite saturation witness to find a valid distinguishing pair.
+  if(!div){L="";R=data.seed;id=51;
   while(path.length&&steps<200000){
    let at=path.findIndex(e=>e.why!==null);
    if(at<0){div={error:"no derivation"};break}
@@ -95,13 +125,13 @@ function searchMerged(data, options = {}) {
    if(w.bad){div={error:"real or uncovered event",id,L,R:R.slice(0,100),steps};break}
    let {r,path:out}=w,x=r.x;
    if(x.src!==id||!(x.exact?L===x.a:L.startsWith(x.a))||!R.padEnd(x.b.length,"0").startsWith(x.b)){div={error:"guard mismatch",id,L,R:R.slice(0,100),x,steps};break}
-   let tail=L.slice(x.a.length),old=G.read(G.start,tail),actual=x.c+tail,actualState=G.read(G.start,actual),chosen=r.q===A.stop?-1:A.info[r.q].u;
+   let tail=L.slice(x.a.length),actual=x.c+tail,actualState=G.read(G.start,actual),chosen=r.q===A.stop?-1:A.info[r.q].u;
    if(actualState<0){let before=words.size;words.add(actual);div={steps,id,x,missingActual:actual,added:words.size-before};break}
    if(actualState!==chosen){let alternative=x.a+G.W[r.u],before=neq.length;words.add(L);words.add(alternative);
     if(L===alternative){div={error:"identical alternative",steps,id,x,L};break}
     neq.push([L,alternative]);div={steps,id,x,actual:L,alternative,actualOut:actualState,chosenOut:chosen,added:neq.length-before};break}
    L=actual;R=x.d+R.padEnd(x.b.length,"0").slice(x.b.length);id=x.dst;path=[...out,...path.slice(at+1)];steps++;
-  }
+  }}
   row.div=div??{error:"witness limit",steps};log.push(row);report(row);
   if(!div||div.error||!div.added)return {status:"blocked",words:[...words],neq,log}
  }
