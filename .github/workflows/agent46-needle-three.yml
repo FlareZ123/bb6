@@ -15,6 +15,7 @@ on:
           - r14-dyadic
           - terminal-jacobi
           - dyadic-bound
+          - weighted-digits
         default: all
 
 permissions:
@@ -288,3 +289,17 @@ jobs:
           for name,axioms in a:
               assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound',''},(name,axioms)
           PY
+
+  weighted-digits:
+    if: ${{ inputs.target == 'weighted-digits' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and compare weighted digit screen
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          g++ -std=c++17 -O3 -Wall -Wextra im-results/agent46-needle-two-step/weighted-digits-test.cpp -lgmpxx -lgmp -o /tmp/weighted-digits
+          /tmp/weighted-digits
