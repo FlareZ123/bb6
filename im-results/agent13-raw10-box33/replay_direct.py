@@ -56,17 +56,6 @@ def run_direct(args):
         p=work/(name+'.cpp');p.write_text(src)
         call('g++','-O3','-std=c++17',p,'-o',work/name)
     call(work/'scan',d,slot,v);call(work/'classify',-1)
-    if getattr(args,'export_only',False):
-        def rows(name):
-            p=work/name
-            return [list(map(int,line.split())) for line in p.open() if line.strip()] if p.exists() else []
-        data={'family':family,'d0':d,'second':v,'bound':B,'slot':slot,'root':list(root),
-              'hard':rows('hard-1.txt'),'open':rows('open-1.txt'),
-              'directtree':(work/'directtree.txt').read_text() if (work/'directtree.txt').exists() else ''}
-        out.mkdir(parents=True,exist_ok=True)
-        (out/'residuals.json').write_text(json.dumps(data,indent=2)+chr(10))
-        print('exported residual census',len(data['hard']),'hard rows',len(data['open']),'open rows',flush=True)
-        return
     sys.path[:0]=[str(BASE),str(BRANCH)]
     import finish,greedy
     from domain_lag_rle import run
@@ -324,6 +313,7 @@ def run_direct(args):
         else:
             unresolved.append(t)
     auto_files={}
+    auto_manifest={'found':[],'missing':[]}
     if unresolved:
         # Discover proof-carrying candidate leaves; never treat success as a
         # trusted verdict. The generated exact source modules are imported
@@ -333,6 +323,7 @@ def run_direct(args):
         inp=adir/'input.json';inp.write_text(json.dumps(unresolved))
         call('node',HERE/'auto_run_summary.js',inp,adir,family)
         manifest=json.loads((adir/'auto-run-manifest.json').read_text())
+        auto_manifest=manifest
         for i,record in enumerate(manifest['found']):
             t=tuple(record['table']);nm=f'auto{i}';mod=record['module']
             known[t]=nm;known_specs[nm]=(mod,record['namespace'],'')
@@ -340,6 +331,20 @@ def run_direct(args):
         for f in adir.iterdir():
             if f.suffix in {'.lean','.json'}:auto_files[f.name]=f.read_text()
         unresolved=[tuple(t) for t in manifest['missing']]
+
+    if getattr(args,'export_only',False):
+        late_counts={tag:sum(1 for z in late.values() if z[0]==tag) for tag in sorted({z[0] for z in late.values()})}
+        data={'family':family,'d0':d,'second':v,'bound':B,'slot':slot,'root':list(root),
+              'known':[{'table':list(t),'name':nm} for t,nm in sorted(known.items())],
+              'unresolved':[list(t) for t in unresolved],
+              'auto_found':auto_manifest.get('found',[]),
+              'auto_missing':auto_manifest.get('missing',[]),
+              'late_counts':late_counts}
+        out.mkdir(parents=True,exist_ok=True)
+        (out/'residuals.json').write_text(json.dumps(data,indent=2)+chr(10))
+        print('exported final residual census',len(data['unresolved']),'unresolved exact tables',
+              len(data['known']),'known tables',flush=True)
+        return
 
     if unresolved and (d,v)==(18,12):
         # AutoPump is an independent proof search over the remaining exact
