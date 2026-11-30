@@ -83,3 +83,10 @@ Consult the [full research log](FULL_RESEARCH_LOG.md) for exact formulas, except
 [ThreeTokenPeriod.md](ThreeTokenPeriod.md) proves an unbounded exclusion of every full token period of length three, extending the length-two result. For A≥7, the negative beta cycle has three distinct reduced numerator magnitudes within 14r, and powers-of-three divisibility of two of them forces a second denominator lower bound. Combined with the first-difference upper bound, the total valuation must be below 300. Lean checks 45,150 aggregate pairs, leaving only (A,D)=(6,5), and rejects all 21,952 token triples for that pair. Both arithmetic modules passed Lean 4.36.0-rc2; the exact reset-to-periodic constraints remain paper-level. No rooted verdict.
 
 **Compact alternative:** [ThreeTokenPeriodCompact.md](ThreeTokenPeriodCompact.md) preserves the second proof of the previously established full three-token exclusion; its single combined lower bound reduces the finite check to 590 caps and 1,331 triples. Both original proof modules and the distinct compact namespace are retained.
+
+
+## 30 November 2026 — depth-free precision, large losses, and fast exact root computation
+
+[DepthFreePrecision.md](DepthFreePrecision.md) removes all same-level depths from the necessary fatal suffix budget, with full source CI [46406969667](https://github.com/FlareZ123/bb6/actions/runs/46406969667). [HighLossTriple.md](HighLossTriple.md) improves the asymptotic bound for bounded valuations using the ternary divisibility obstruction to three consecutive large normalized losses; the core arithmetic is kernel-checked, aggregation paper-level.
+
+[AffineSplitRoot.md](AffineSplitRoot.md) describes the new exact quasi-linear-in-typical-bit-growth divide-and-conquer simulator. 500 million resets completed in 368.475 s, final level 389,267,655; only three initial even level exits, no halt. The recursive source certificate soundness theorem passed [46410996494](https://github.com/FlareZ123/bb6/actions/runs/46410996494); no reflected executable checker or actual 500m kernel trace yet. Do not update the formal 50,000 cutoff or claim a Cover on this basis.

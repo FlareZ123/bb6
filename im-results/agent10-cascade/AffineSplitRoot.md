@@ -1,6 +1,6 @@
 # Exact divide-and-conquer root simulation of #746
 
-**Status:** new exact algorithm and reproducible finite computational result. [AffineSplitCore.lean](AffineSplitCore.lean) kernel-checks eight central modular, affine and enclosure arithmetic lemmas locally in Lean 4.36.0-rc2, all standard axioms. The C++ implementation and finite output are not a kernel-certified trace. Original-source adapter still pending at this checkpoint.
+**Status:** new exact algorithm and reproducible finite computational result. [AffineSplitCore.lean](AffineSplitCore.lean) kernel-checks eight central modular, affine and enclosure arithmetic lemmas locally in Lean 4.36.0-rc2, all standard axioms. The C++ implementation and finite output are not a kernel-certified trace. Original-source leaf bridge and recursive certificate theorem now accepted in pinned CI.
 
 ## Algorithm
 
@@ -51,7 +51,7 @@ Exact reference equality at 10,000 transitions. Earlier 100k reference count and
 | 10,000,000 | 7,779,353 | 7,779,357 | 4,995,848 | 3 | 21 | 19,992,232 | 72811620b9f2c58f | 5.962 |
 | 100,000,000 | 77,843,256 | 77,843,260 | 49,993,701 | 3 | 26 | 199,980,825 | 1de9a64eaaa98a11 | 62.243 |
 
-These first four runs used the identical arithmetic with the final nonfatal endpoint check inferred from its exact reconstructed low64 (it differs from the exact gate's low64); the committed revision adds an explicit endpoint rejection and a pre-shift level-advance guard. The observed three even level exits are all the known initial exits. Since no future reset height or level can decrease, the exact run gives computational fatal-index exclusion below its final level; the existing separately kernel-certified 50,000 cutoff is unchanged. No claim of all-time nonhalt, no Cover, no canonical decrement. A larger run is being attempted synchronously during this incarnation.
+These first four runs used the identical arithmetic with the final nonfatal endpoint check inferred from its exact reconstructed low64 (it differs from the exact gate's low64); the committed revision adds an explicit endpoint rejection and a pre-shift level-advance guard. The observed three even level exits are all the known initial exits. Since no future reset height or level can decrease, the exact run gives computational fatal-index exclusion below its final level; the existing separately kernel-certified 50,000 cutoff is unchanged. No claim of all-time nonhalt, no Cover, no canonical decrement. The 500m run below completed successfully.
 
 ## Next useful direction
 
@@ -65,4 +65,12 @@ Completed locally with the guarded exact implementation on 2026-11-30:
 steps=500000000 level=389267655 bits=389267659 odd=249985530 odd_level_exits=249985530 even_level_exits=3 max_t=29 total_denominator_bits=999981010 final_low64=0xe7fd8817b6179381 seconds=368.475
 ```
 
-The finite computation still sees only the three initial even level exits. No all-time extrapolation is asserted. The exact source leaf bridge is in AffineSplitSource.lean; its CI audit is pending. This run is not a kernel-checked certificate trace.
+The finite computation still sees only the three initial even level exits. No all-time extrapolation is asserted. The exact source leaf bridge is in AffineSplitSource.lean; its original-source CI audit passed (46410650321). This run is not a kernel-checked certificate trace.
+
+## Original-source certificate soundness (accepted)
+
+- [AffineSplitSource.lean](AffineSplitSource.lean): unified reset, exact low-bit leaf and interval leaf, pinned source CI [46410650321](https://github.com/FlareZ123/bb6/actions/runs/46410650321).
+- [AffineSplitCertificate.lean](AffineSplitCertificate.lean): inductive certificate tree, exact level-band invariant independent of rounded enclosure, low-residue midpoint and affine join, and `certificate_sound` for arbitrary finite length against CascadeFastReturn.runBit. Pinned full-source CI [46410996494](https://github.com/FlareZ123/bb6/actions/runs/46410996494) succeeded, standard axioms only.
+- [AffineScaledBounds.lean](AffineScaledBounds.lean): local pinned Lean arithmetic for shift-based floor/ceil and rounded gate comparisons, avoiding huge powers during numerical checks; propext and Quot.sound only.
+
+The soundness theorem is a certificate *specification*, not yet an executable reflected checker or a certificate for the 500m run. A future checker should use these bounds, truncate midpoint high seam coefficients before shifting, and avoid constructing a full proof tree in memory. The 500m scan is reproducible exact external computation, not a formal update to the kernel-certified cutoff.
