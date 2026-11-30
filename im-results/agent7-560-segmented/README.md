@@ -1,0 +1,86 @@
+# #560: affine odd-return quotient of the segmented rules
+
+Literal: `1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA`.
+Source: [upstream segmented certificate, pin 745c4e27](https://github.com/google-deepmind/cryptids/blob/745c4e27153c4f748f3304625e65228bec127145/BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1LCHHH_1LF1LD_1RE0LD_0RC0RE_1LC1RA.lean).
+This is an arithmetic/algorithmic advance, not a Lean nonhalting theorem or blank-root verdict.
+
+Use upstream modes AL,B0,CL,CL1,D0,D1, abbreviated a,b,C,c,D,d. Left
+stack entries are natural zero-run lengths; right entries (z,o) encode
+0^z 1^(o+2). P denotes (0,0), Q denotes (0,1).
+
+## Two exact bulk identities
+
+Write E(n,T)=C(n::T,[]). The authentic upstream initialization is
+c([0],[]); the exact mode equations give E(2,[]) and then E(5,[]).
+
+For every k>=0 and arbitrary finite T:
+
+  E(2k+1,T) -> E(2,[0,0] ++ 1^(k+1) ++ T).
+
+Here 1^j denotes a list of j copies of counter value 1, not raw tape bits.
+Proof: CL's 2-decrement sweep builds P^k. Its one-case adds P and
+enters D0 with left 1::T. D0 consumes all k+1 P's, prepending k+1
+ones; D0 empty goes CL1, CL1 one goes D1, D1 empty goes AL with
+right [(1,0)]. AL removes one from the leading 1 and prepends zero;
+B0's z=1 case prepends zero, then consumes the two-one run.
+This gives the claimed E(2,...), with no D1 positive-z case.
+
+For every k>=0 and arbitrary T:
+
+  E(2k,[0,0,1,1] ++ T) -> E(2k+6,[0,0] ++ T).
+
+Proof: CL sweeps 2k, then CL zero goes AL with right Q::P^k.
+AL consumes the two leading zeros and the first 1, so B0 has
+left [0,0,1]++T and right (2,1)::P^k. B0 z=2 goes CL with
+Q::P^k, CL zero enters AL with left [0,1]++T and right
+Q::Q::P^k. AL consumes the zero and next 1, yielding B0 with
+left [0,0]++T and right (1,1)::Q::P^k. B0 z=1 prepends a
+zero, consumes both three-one runs and all k two-one runs,
+giving the asserted result.
+
+Consequently all repeated pairs of leading ones in an odd-root era
+can be swept in one arithmetic step. This is the central new
+acceleration; no finite cutoff on k is assumed.
+
+## Uniform affine rays, not fitted extrapolation
+
+`accelerate.js` implements the exact segmented equations with
+run-length stacks and the second identity. `affine.js` instead
+executes those same rules on an affine ray n=M*k+r for every k>=1,
+with constant tail. Each stack value and repetition count is an
+affine integer in k. Equality/inequality tests are accepted only
+when proved uniform using the slope and value at k=1; division by
+two is allowed only with even slope; multiplication requires a
+constant operand. Adjacent runs merge only on exact affine equality.
+A nonuniform or nonaffine operation refuses the class.
+
+Thus a returned affine rule is valid on the entire input ray.
+The procedure is a symbolic arithmetic checker, not an externally
+verified Lean certificate. The exact source bridge remains the
+upstream segmented theorem and the two algebraic identities above.
+
+`check-prefix.js` starts at the authentic E(5,[]) and caches exact
+ray rules for M=64. In the local JS execution environment, the first
+1,000,000 odd-return epochs required 698 distinct ray rules, no
+nonuniform-branch refusals and no halting or infinite sink. At
+the final epoch the leading counter has 178,642 decimal digits
+and tail [3]; maximum finite tail length observed was 5. This is a
+finite prefix only, but it is checked by uniform symbolic rules
+rather than guessed affine extrapolation.
+
+Reproduce: node check-prefix.js 1000000.
+
+## Obstruction to a residue-free tail invariant
+
+If all odd leading counters are admitted at each new tail, the
+tail graph from [] has a path to [0,1,0,0,0]. The checker supplies
+the explicit sequence of tails by trying n=101,103,105,107 at
+each edge. At the latter tail, n=103 reaches the halting branch.
+Indeed the uniform symbolic check proves that every n=64k+39,
+k>=1, with this tail reaches halt. This is a prepared configuration,
+not the blank-root trajectory. The graph is an overapproximation:
+one cannot splice arbitrary leading counters at different edges.
+
+The resulting research question is to constrain the coupled affine
+counter and tail evolution, not to prove a false residue-free
+grammar invariant. No global roster reduction is claimed.
