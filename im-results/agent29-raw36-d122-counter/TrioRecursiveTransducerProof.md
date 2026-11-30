@@ -5,7 +5,7 @@ Exact literals (transition order A0,A1,...,F0,F1):
 - II: `1RB0LF_1RC0RB_0RD0RF_0LD1RE_1LF---_1LA0LF`
 - III: `1RB0LE_1RC0RB_0RD0RE_0LD1RE_1LA1RF_0LA---`
 
-**Status:** original-transition paper argument plus finite, independently checkable regular-language certificate. The certificate checker was executed in JavaScript Code Mode and returned 224 DFA states, 3 seed states, 476 reachable product states and 545 edges. Not yet checked by Lean or registered in the parent Cover. These are the three remaining keys of remaining-4.json other than E1RFColumnTransducer.md.
+**Status:** original-transition paper nonhalting proof with an executable exact-source-window and regular-language certificate. The new [normalized source checker](TrioNormalizedSourceCertificate.cjs) checks 48 arbitrary-context primitive windows (16 per literal), 280 reachable macro-boundary product states, 350 macro edges and 412 accepted three-token lookaheads. It also certifies termination of every active all-zero-tail scan and derives exact primitive costs of the root map. Independent 64-epoch literal replays agree with the costs. **Not yet Lean-accepted or registered in the parent Cover.** These are the three remaining keys of remaining-4.json other than E1RFColumnTransducer.md.
 
 ## 1. Original local evaluator
 
@@ -87,6 +87,88 @@ The same file contains an untrusted synthesized 224-state partial deterministic 
 
 The verified counts are 224 DFA states, 3 states on the seed path, 476 reachable triples and 545 checked edges. Reproduce with node TrioRecursiveTransducerCertificate.cjs. These finite checks imply for every eventually-zero D stream that G is defined and its output lies in D, since every finite consumed input prefix and each emitted output prefix follows a checked product path; defined eventual-zero inputs reach copy and produce eventual-zero outputs. Inductively G^n(0^infinity) is defined for all n, regardless of finite simulation horizon. By sections 1-3 the actual blank run has arbitrarily many positive-length pairs of root returns for all three exact source tables. Every completion of their sole hole follows these same prefixes and hence never halts.
 
-## 5. Scope and reproducibility
+## 5. Normalized exact source bridge and weighted macro theorem
 
-The automaton was obtained by forward regular-language widening: union the seed/current prefix language with the exact G image, merge states with equal 12-step future behavior, determinize and minimize, iterate to a fixed point. Search is not trusted; the independent small finite product check is the certificate. The 224-state table is deliberately retained verbatim rather than asserted from observed words. No global decrement, parent Cover, or kernel acceptance is claimed. Local shell and Python could not initialize in this invocation. A Lean translation should first prove the mutual H/K original transition identities, then use a finite product graph checker or a checked finite relation for closure, and connect the root seed and two-return map to the existing Cover interfaces. All three use one common mathematical certificate.
+A useful strengthening is to extend every H call through the clearing of its
+left boundary 1. Use a cut between the left and right rays, write the known
+left word nearest-first and the right word nearest-first, and designate the
+head side L or R. The normalized call is
+
+    (C,R; 1 L, s) --> (f,L; L, 0 H(s)),
+
+where f=F for I/II and f=E for III. The head at the end is on the first
+cell of L, which need not have been read. This removes the variable return
+state from the earlier bridge and is valid for arbitrary outer tape rays.
+The first three base windows are C,R;1|00 -> f,L;empty|010,
+C,R;1|010 -> f,L;empty|0101, and C,R;1|110 -> f,L;empty|0100.
+Their respective costs are (6,6,4) for I/II and (6,6,6) for III.
+
+The recursive 100,1010,10110 cases enter the inner C call with left
+prefixes 1011,10011,100011 respectively, in 5,6,7 transitions.
+For 100, after the normalized inner call the window f,L;011|0
+unwinds to f,L;empty|0010 in 3 or 5 transitions.
+For 1010 and 10110 the first normalized call leaves f,L;0011|0 or
+f,L;00011|0; both reenter C in 4 transitions, with left prefix
+10111 or 101011. The second normalized call leaves f,L;0111|0
+or f,L;01011|0, which unwind to f,L;empty|00010 and
+f,L;empty|001010 in 4/5 transitions for I/II or 8/7 for III.
+All unknown contexts are preserved.
+
+Let h(s) be the number of primitive transitions of the normalized H
+call; k(s)=h(s)+h(H(s)). Write (a,b,c,z,f)=(8,14,16,4,3)
+for I/II and (10,18,18,6,5) for III. Here f is the cost of
+clearing and unwinding one additional root frame. The H macro rows
+from section 2 have additive costs, in their listed order,
+
+    6, 6, 6, z, a+h(w), b+k(w), c+k(w).
+
+The K rows have costs
+
+    6+a+h(w), 6+b+k(w), 6+c+k(w), 6+b+k(w),
+    6+c+k(w), z+a+h(w), a+6+h(w), b+6+k(w), c+6+k(w).
+
+The four G rows have costs z+a+h(w), a+6+h(w), b+6+k(w),
+c+6+k(w). The flag U raises the leading output token of H without
+any additional primitive machine call. These identities follow by
+composing the normalized windows; every cost is positive for an
+active H or K call.
+
+For the authentic root, enter the first frame in 3 transitions, each
+100 block in 5, execute the normalized H, unwind the first frame in 2,
+unwind each additional frame in f, then write the new left 1 in 1.
+One root return therefore costs 6+(5+f)p+h(s).
+The two-return map R(p,w)->R(p+1,G(w)) has exact cost
+
+    18+b+2(5+f)p+k(up(w)).
+
+This equals 32+16p+k(up(w)) for I/II and
+36+20p+k(up(w)) for III. The seed cost is 10 or 12.
+
+### Macro-boundary certificate
+
+Instead of scanning buffered single-token states, the normalized checker
+uses G,H,K,U,D, where D is the identity on the remaining stream.
+For each reachable triple (input DFA state, output DFA state, mode),
+it checks (i) every accepted length-three lookahead has exactly one
+matching macro rule and (ii) every allowed rule prefix leads to a
+valid output prefix and another reachable triple. The complete graph has
+280 vertices and 350 edges; 412 accepted lookaheads are checked.
+The six DFA states permitting an infinite zero suffix are
+0,1,3,117,125,220. From every reachable macro triple with such an
+input state, at most five additional zero tokens reach D, and the
+output state then permits an infinite zero suffix. Copy-mode closure
+checks all three possible digits. Thus for every accepted eventually-zero
+input, the scan is finite, the output remains accepted and eventually
+zero, and the exact source calls have finite positive primitive costs.
+This is an unbounded induction, not a finite-epoch observation.
+
+Run `node TrioNormalizedSourceCertificate.cjs`. It uses the earlier
+untrusted DFA as data, reconstructs the macro product, and independently
+checks every literal source window with opaque tails. The exact output
+of the separate 64-epoch regression is 57,376 primitive transitions for
+I/II and 70,076 for III, ending with token-prefix length 111 in each.
+The regression is supplementary, not a premise of the proof.
+
+## 6. Scope and reproducibility
+
+The automaton was obtained by forward regular-language widening: union the seed/current prefix language with the exact G image, merge states with equal 12-step future behavior, determinize and minimize, iterate to a fixed point. Search is not trusted; the independent small finite product check is the certificate. The 224-state table is deliberately retained verbatim rather than asserted from observed words. No global decrement, parent Cover, or kernel acceptance is claimed. Local shell and Python could not initialize in this invocation. The normalized windows now give a smaller source-interface target for Lean: prove these 16 arbitrary-ray rules by reduction, prove macro product closure and finite scan, compose the H/K induction and the root map, and transport the resulting live primitive runs through SweepPumping. The proof is not yet kernel-accepted. All three use one common mathematical certificate.
