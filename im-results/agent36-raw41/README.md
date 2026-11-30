@@ -24,7 +24,11 @@ Three leaves remain unresolved after the source-accepted work:
 | 167 | `1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF` | E1 |
 | 233 | `1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB` | E1 |
 
-The 95-second baseline AutoPump search did not find certificates for these three. Deeper correlated-sweep AutoPump search is running in [CI 46374602575](https://github.com/FlareZ123/bb6/actions/runs/46374602575); independent 6–8-state FAR SMT synthesis is running in [CI 46373547152](https://github.com/FlareZ123/bb6/actions/runs/46373547152). Neither is a result until its candidate is checked by the original Lean source gate. [Raw41New013FirstFour.lean](Raw41New013FirstFour.lean) is an individual-leaf proof harness, not a complete child Cover.
+The 95-second baseline and the deeper blind AutoPump search (100,000 simulation limit, 300-second budget, 500 action cap, 24 sweep cap) produced no fixtures for these three. A targeted periodic-family search from concrete tape snapshots is running in [CI 46376729079](https://github.com/FlareZ123/bb6/actions/runs/46376729079), using a 10,000-action cap, 100 sweeps, and 1,000-step individual sweeps.
+
+The first 6–8-state FAR SMT run [46373547152](https://github.com/FlareZ123/bb6/actions/runs/46373547152) found a candidate for leaf 233: DFA code `101625344444401`. The independent `check_smt_log.py` gate reported `SOURCE_FAR_VALID`; this is a candidate, not yet a Lean theorem. Leaf 86 hit the per-leaf timeout and leaf 167 had no candidate in the searched 6–8-state range. A stronger 9–10-state search for leaves 86 and 167 is running in [CI 46376910367](https://github.com/FlareZ123/bb6/actions/runs/46376910367).
+
+The exact C++ late-first-hole scan [46376251933](https://github.com/FlareZ123/bb6/actions/runs/46376251933) ran each of the three leaves for 100,000,000 transitions without reaching the missing E1 transition. This is computational evidence only, not a nonhalting proof. The leaf-233 candidate still needs integration through `close_candidate.py` and the original Lean source-closure gate. [Raw41New013FirstFour.lean](Raw41New013FirstFour.lean) is an individual-leaf proof harness, not a complete child Cover.
 
 Closing child013 would reduce the local Raw41 interface from 122 to 121 retained children. It would still not close Raw41 or reduce the global Canonical37 frontier.
 
