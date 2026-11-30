@@ -75,6 +75,38 @@ mkdir -p "$WORK/hosted/B17"
 unzip -p "$Z/E4B17.zip" "E4B17.tar.gz" | tar xz -C "$WORK/hosted/B17"
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$WORK/hosted/B17/E4B17Cover.log"
 
+# Reuse the exact accepted predecessor closure; do not rebuild its tree.
+if [[ "${E4_EXTENSION:-0}" == 1 ]]; then
+  PREV_RUN=46333398645
+  gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREV_RUN" > "$Z/e4-prev-run.json"
+  jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "9339334dc569f3ebf3111d1d2147737e73cdaad8"' "$Z/e4-prev-run.json" >/dev/null
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15339447026/zip" > "$Z/e4-prev.zip"
+  printf '%s  %s\n' '06ab977e55695cfd316b5d1f0d5e9e8ef278b833c5982c44612cd2a3485706c3' "$Z/e4-prev.zip" | sha256sum -c -
+  unzip -p "$Z/e4-prev.zip" Box11E4HostedCut.tar.gz | tar xz -C "$WORK"
+  grep -F "source_branch_sound_e4' depends on axioms: [propext, Classical.choice, Quot.sound]" "$WORK/Box11E4Lift.log"
+  for row in '12 46331236923 10cc5e62f952f726ce84ae68b2b9123b9022111f 15338684037 794ae69d2ff6a01a4684fb533034164072083099afc78c15c493d35d33b71adf' \
+             '19 46331855382 4fe28e9745f196b053de87d67fccc60ce1515faf 15338843588 2b17f6d5334aef6385fc275a89d15158bfce3fad117959bec07d8eb5d402f998' \
+             '20 46333235504 fb47e8fa88536a2b47f697c0255d7306e6e18fe4 15341094662 07677ce5366163c7f2a9573f2026ac63e0fe7ab0502824ac554c05eb274ec584'; do
+    read -r b run rev id digest <<< "$row"
+    gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$Z/b${b}-run.json"
+    jq -e --arg rev "$rev" '.status == "completed" and .conclusion == "success" and .head_sha == $rev' "$Z/b${b}-run.json" >/dev/null
+    fetch_branch "$b" "$id" "$digest"
+    if [[ "$b" == 12 || "$b" == 20 ]]; then
+      unzip -p "$Z/E4B$b.zip" "E4B$b-sweep-deps.tar.gz" | tar xz -C "$WORK/hosted/B$b"
+    fi
+  done
+  cp "$D/Box11E4Extend.lean" "$WORK/"
+  export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17:$WORK/hosted/B12:$WORK/hosted/B19:$WORK/hosted/B20"
+  cd "$WORK"
+  lean --version
+  lean -j1 -o Box11E4Extend.olean Box11E4Extend.lean | tee Box11E4Extend.log
+  grep -F "source_branch_sound_extend' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Extend.log
+  grep -F "source_branch_sound_next' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Extend.log
+  mkdir -p /tmp/box11-e4-output
+  cp Box11E4Extend.{lean,olean,log} /tmp/box11-e4-output/
+  exit 0
+fi
+
 cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$D/Box11E4Lift.lean" \
   "$D/TreeLift.lean" "$D/Box11Lift.lean" "$D/ExportE4Summary.lean" "$D/lift-box12.py" "$WORK/"
 export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
