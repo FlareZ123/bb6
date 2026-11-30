@@ -2,6 +2,19 @@
 
 The upstream axiom-free common-orbit reduction for 16 live community literals (H131/H421/H422) is pinned at [Spec.v, 8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b](https://github.com/Yeyito777/bbchallenge-discoveries/blob/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16/rocq/theories/Spec.v), with [analysis/REPORT.md](https://github.com/Yeyito777/bbchallenge-discoveries/blob/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16/analysis/REPORT.md). From seed [9,10], halt corresponds to a top event with P+2 a power of two.
 
+## 2026-11-30 mathematical and source-proof advance
+
+The local Lean 4.36.0-rc2 kernels accept the following new structural results (standard axioms only):
+
+- [G16CrossModels](G16CrossModels.lean) equates the Agent27 and Agent33 orbit models with the clocked model, transports verified prefixes, and reduces global safety to weighted power avoidance.
+- [G16Dominance](G16Dominance.lean) gives exact clock dominance: M10/M13 are the slowest actual clocks, with normalization delays included. This reduces all sixteen score conditions to a single actual clock.
+- [G16DepthDeadline](G16DepthDeadline.lean) proves that a first hit at index n and depth m satisfies n+1 <= 128*m*5^m. A safe prefix reaching n >= 128*m*5^m at its current depth certifies permanent absence of top events. In particular unbounded safe evolution with top events requires unbounded depth.
+- [G16DepthChampion](G16DepthChampion.lean) uses the final decrement of the full symbolic champion, not just its first section. Any exceeding first hit requires 2*preLastRight 3 7 6 63 < 12*(sAt n).length+40. The depth exclusion alone is sufficient for champion-bound coverage.
+- [G16SymbolicTape](G16SymbolicTape.lean) and [G16PackedTape](G16PackedTape.lean) are sound compact source checkers; arbitrary affine parameters and opaque tape tails are supported. The bitset checker accepts all 16 blank-root runs locally in 6.92 seconds. [G16GenerateCompactRules.js](G16GenerateCompactRules.js) emits all 16 explicit compact modules, ~9KB per literal. The earlier uncompressed generator remains available for reproducibility.
+- [G16AllOriginal](G16AllOriginal.lean) is the integrated original-literal cover reduction, currently **pending full source acceptance** in [run 46487593544](https://github.com/FlareZ123/bb6/actions/runs/46487593544). Earlier legacy audit [46476960338](https://github.com/FlareZ123/bb6/actions/runs/46476960338) was still running when the compact audit was dispatched. No unconditional Cover or Canonical37 decrement is claimed.
+
+Priority: prove authentic weighted power avoidance, or rule out first hits above the symbolic depth threshold, or find a genuine finite-depth trap. Avoid mere finite simulation or redoing accepted arithmetic. The compact source bridge closes only the conditional reduction, not the dynamical question.
+
 ## Current result and evidence boundaries
 
 * **Finite computational horizon:** first 46 top events, none a hit. Event 46 is at zero-based map index 89360771168246025432147353782, P=156989931467884466903898958895, depth 98. The arbitrary-precision implementation reaches event 45 (index 27269912060147762654638877110, P=36013016085867621271218425545, depth 97); the checked unsigned-128 adaptation reproduces its entire prefix and reaches 46. The first 15 events agree with the upstream published indices (subtract one), P and depth. The earlier direct simulation was 20 billion steps. These are exact finite computations, not all-time proofs.
