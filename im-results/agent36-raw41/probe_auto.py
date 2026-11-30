@@ -31,6 +31,7 @@ def main():
     a.add_argument("--maxsteps",type=int,default=250)
     a.add_argument("--maxsweeps",type=int,default=12)
     a.add_argument("--maxinc",type=int,default=8)
+    a.add_argument("--max-sweep-steps",type=int,default=100)
     a.add_argument("--out",type=Path,required=True)
     x=a.parse_args()
     table=x.table or TWO_HARD[x.leaf]
@@ -39,7 +40,8 @@ def main():
     import time
     start=time.monotonic()
     result=infer(table.replace("_",""),limit=x.limit,budget=x.seconds,
-                 maxsteps=x.maxsteps,maxsweeps=x.maxsweeps,maxinc=x.maxinc)
+                 maxsteps=x.maxsteps,maxsweeps=x.maxsweeps,maxinc=x.maxinc,
+                 max_sweep_steps=x.max_sweep_steps)
     elapsed=time.monotonic()-start
     x.out.parent.mkdir(parents=True,exist_ok=True)
     if not result or result[0]=="hole":
