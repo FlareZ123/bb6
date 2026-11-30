@@ -1,0 +1,31 @@
+name: Raw55 unsolved LF subparent witness discovery
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Exact unclassified F0 child
+        required: true
+        type: choice
+        options:
+          - LF0LA
+          - LF0LB
+          - LF1LA
+          - LF1LB
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Candidate search (no proof authority)
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python im-results/agent9-raw55-re/discover_lf_new.py "$TAG"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw55-lf-discovery
+          path: im-results/agent9-raw55-re/lf*_discovery.json
+          if-no-files-found: warn
