@@ -134,6 +134,8 @@ def main():
     d112_run = successful_run(
         args.d112_d122_run, ".github/workflows/agent29-raw36-d112-d122-three-live.yml"
     )
+    checkout_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    assert d110_run["head_sha"] == checkout_sha, (d110_run["head_sha"], checkout_sha)
 
     d110_child_receipt_path = d110_work / "raw36-d110-e0le-1lb-0lf-0rf-1rf-1la-1le-1lf-accepted.json"
     d110_parent_receipt_path = d110_parent_work / "raw36-parent-live5-after-d110.json"
@@ -144,6 +146,7 @@ def main():
     assert d110["B"] == 5000 and d110["remaining_E0_cover_count"] == 0, d110
     assert set(d110["E0_children_closed"]) == EXPECTED_D110_CHILDREN, d110["E0_children_closed"]
     assert d110["parent_theorem"] == "BB6.Agent29Raw36D110Live0.parent_cover_from_live0"
+    assert d110_parent["source_revision"] == d110_run["head_sha"]
     assert d110_parent["d110_weighted_bound"] == 5000
     assert d110_parent["remaining_direct_d1_cover_count"] == 5
     assert d110_parent["raw36_parent_theorem"] == (
@@ -162,6 +165,7 @@ def main():
     d112_receipt_path = d112_root / "raw36-parent-live3-after-d112-d122.json"
     assert d112_receipt_path.is_file(), d112_receipt_path
     d112 = json.loads(d112_receipt_path.read_text(encoding="utf-8"))
+    assert d112["bridge_source_revision"] == d112_run["head_sha"]
     assert d112["status"] == "source-checked conditional Raw36 three-live interface at Canonical37 floor"
     assert d112["conditional"] is True
     assert d112["weighted_bound"] == 6766859
