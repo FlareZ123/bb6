@@ -1,0 +1,54 @@
+# D18V21 / V22 / V23 first-hole discovery and proof closure (2026-11-30)
+
+Each child fixes D0=18 and E0=v in Raw10 box33. Each has 25^6=244140625 completions. Discovery uses the existing first-hole traversal, n-gram closure, extended trace (2048-step cap), and RLE abstraction. Local discovery replicas are untrusted; the independent source replay is authoritative. No coverage credit until the entire weighted cylinder proof checks.
+
+| E0 | ngram failures / open | Extended trace open / halt / side / cycle / hole | RLE certified candidates / open | residual exact machines |
+|---|---:|---:|---:|---:|
+| 21 | 1051 / 19150 | 918 / 130 / 3 / 0 / 0 | 909 / 918 | 9 |
+| 22 | 1816 / 25659 | 1505 / 341 / 50 / 16 / 4 | 1482 / 1505 | 23 |
+| 23 | 1243 / 27841 | 1158 / 175 / 24 / 6 / 5 | 1143 / 1158 | 15 |
+
+## V21
+All nine hard tables have exact source-level Lean proofs (standard axioms propext and Quot.sound).
+- Box33D18V21Counter.lean: m0,6,7,8; base-four packet [0,lo,hi], parametric carry and reset.
+- Box33D18V21Unary.lean: m3,4,5; unary growth, m3 P(5k+3) -> P(5k+5) -> P(5k+8), m4/5 P(5k+2) -> P(5k+7).
+- Box33D18V21Blocks.lean: m1,2; root A with left blank and right word 001110 (11110)^(n+2) 1110 (11110)^(n+1) 11 (full right includes scanned bit). 18 composed sweep identities, repeat word 00110 on left. Entry 272/294, root n -> n+1.
+- Full replay 46335446676, dispatched 01:32 UTC. All nine exact tables wired in replay_direct.py.
+
+## V23
+Extended finite-summary discovery finds candidates for m0,2,3,4,5,7,9,10,11,12,13 (indices in deterministic residual order). Candidate state counts respectively 3837,40,83,844,48,40,942,1588,215,509,572. Other four have kernel-checked source proofs:
+- Box33D18V23Counter.lean (m6,8,14): D/F root with low flag and radix-four packets [0,lo,hi] or [lo,hi,hi], positive carry/reset macros.
+- Box33D18V23Last.lean (m1): fixed left marker 011 and flag plus packets [lo,lo,hi], entry 11. Exponentially lengthening sweeps are counter overflow.
+Both wired, extended profile enabled, full replay 46336547563 dispatched 01:43 UTC.
+
+## V22
+Residual machine list in deterministic RLE failure order, encoding 0=halt and 1+4*q+2*w+r for other transitions (q A=0...F=5).
+```
+0 8 15 11 7 1 13 18 6 22 0 8 24
+1 8 1 11 20 1 13 18 6 22 0 6 24
+2 8 9 11 20 1 13 18 11 22 0 4 24
+3 8 0 11 18 1 13 18 7 22 24 15 20
+4 8 1 11 0 1 13 18 5 22 2 4 20
+5 8 0 11 20 1 13 18 13 22 4 5 18
+6 8 0 11 20 1 13 18 9 22 4 5 18
+7 8 0 11 24 1 13 18 19 22 9 4 17
+8 8 1 11 13 1 13 18 24 22 0 3 16
+9 8 1 11 3 1 13 18 24 22 0 3 16
+10 8 9 11 0 1 13 18 16 22 24 7 14
+11 8 9 11 7 1 13 18 24 22 0 3 14
+12 8 22 11 4 1 13 18 15 22 11 0 6
+13 8 22 11 4 1 13 18 15 22 9 0 6
+14 8 16 11 0 1 13 18 24 22 17 19 4
+15 8 0 11 16 1 13 18 24 22 7 9 4
+16 8 0 11 24 1 13 18 19 22 12 15 4
+17 8 0 11 24 1 13 18 19 22 12 11 4
+18 8 0 11 24 1 13 18 17 22 17 19 4
+19 8 0 11 24 1 13 18 17 22 9 19 4
+20 8 0 11 24 1 13 18 13 22 9 15 4
+21 8 0 11 24 1 13 18 13 22 3 15 4
+22 8 6 11 14 1 13 18 5 22 0 4 3
+```
+- m0 observed halt after 25926 nonhalting transitions (halt read next), wired as late witness; must check by replay.
+- m1,3,4,7,10,12,22 finite-summary candidates state counts 80,75,166,37,80,161,61. Extended profile enabled.
+- m14,16,17,18,19 proved by Box33D18V22Counter.lean, locally checked exact file blob 8975dfab2a8f2b674fef94489439233f057294bb, axioms propext and Quot.sound, commit 81880814. Root E scan 0 with blank left and right flag plus digit list, [lo,lo,hi] for m14, [0,lo,hi] otherwise; m16/17 flag stays true, others toggle. Three-transition carry loop, reset either D->E->C->D (m16/17), E erasure (m14/18), D->E->C->D left erasure in groups of 3 (m19). Integrated commit 27b3fd4e.
+- Remaining exactly m2,5,6,8,9,11,13,15,20,21 (10). m20 and m21 enter the same A carry phase as m16..19 but clear via D1 and shift root one position, with E1/C1 interactions restoring or changing the flag. m15 also has low flag and a digit pattern, not yet fully derived. These are candidates for further symbolic counter proofs. No full V22 replay dispatched because residual is not closed.
