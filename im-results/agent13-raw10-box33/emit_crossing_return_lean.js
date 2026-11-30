@@ -100,10 +100,10 @@ lang=lang.replace(/def table : List \(Nat × Nat\) := \[[^\n]*\]/,"def table : L
   .replace(/def accepts : List Nat := \[[^\n]*\]/,"def accepts : List Nat := ["+D.A.flatMap((a,i)=>a?[i]:[]).join(",")+"]")
   .replace("List.replicate 8 false","List.replicate "+pad+" false");
 let cc="def cert : List PState := [\n"+cert.map(([q,s])=>"  ("+q+",["+s.map(x=>"("+x.join(",")+")").join(",")+"])").join(",\n")+"\n]\n";
-lang=lang.slice(0,lang.indexOf("def cert "))+cc+lang.slice(lang.indexOf("def acceptPair"));
 lang=lang.replaceAll("[(6,0)]","[("+start+",0)]").replaceAll("Path 6 0","Path "+start+" 0")
   .replace("theorem seed_good : good []","theorem seed_good : good "+bits(seed))
   .replaceAll("Box33D18V22M2Language",langName);
+lang=lang.slice(0,lang.indexOf("def cert "))+cc+lang.slice(lang.indexOf("def acceptPair"));
 let template=readTemplate("Box33D18V22M2.lean");
 let src=template.slice(0,template.indexOf("def step ")).replaceAll("Box33D18V22M2Language",langName).replaceAll("Box33D18V22M2",moduleName).replace(".m2",".m").replace("where | m2","where | m");
 src+="def step (v : V) (c : Config) : Option Config :=\n  match v,c.q,c.a with\n";
