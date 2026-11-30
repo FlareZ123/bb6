@@ -127,7 +127,11 @@ jobs:
             lean -o "$b/TerminalDeepConeBarrier.olean" "$b/TerminalDeepConeBarrier.lean"
             lean -o "$b/ForcedThirdValuationSource.olean" "$b/ForcedThirdValuationSource.lean"
             lean -o "$b/HenselNinePacket.olean" "$b/HenselNinePacket.lean"
-            echo "Finished focused original-source terminal leaf proof and axiom audit."
+            lean -o "$g/SignedRayPeriod.olean" "$g/SignedRayPeriod.lean"
+            lean -o "$g/RayDepthHensel.olean" "$g/RayDepthHensel.lean"
+            lean -o "$g/RayDepthResidue.olean" "$g/RayDepthResidue.lean"
+            lean -o "$b/AllGateThirdFork.olean" "$b/AllGateThirdFork.lean"
+            echo "Finished terminal source proof, all-gate Hensel-selected t=3 parent, and axiom audit."
             exit 0
           fi
           lean -o "$g/OddRayDeep.olean" "$g/OddRayDeep.lean"
