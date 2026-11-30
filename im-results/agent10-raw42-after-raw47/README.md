@@ -32,8 +32,8 @@ The existing manual workflow `.github/workflows/agent10-raw42-after-canonical37.
 
 A fresh read-only preflight [run 46380305013](https://github.com/FlareZ123/bb6/actions/runs/46380305013) passed on the current source revision. It checks Raw42/Raw43 exact membership against the accepted Canonical37 snapshot and syntax-checks the Raw49 integration runner and successor-delta exporter. It is a preflight only, not a theorem or a consumer run.
 
-Once recovery run 46385198642 completes successfully and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
-- `canonical37_run_id=46385198642`
+Once recovery run 46441806530 completes successfully and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
+- `canonical37_run_id=46441806530`
 - `raw42_run_id=46207246661`
 - `raw43_run_id=46243069699`
 - `preflight_only=false`
