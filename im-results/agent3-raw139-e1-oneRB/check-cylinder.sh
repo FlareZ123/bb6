@@ -10,6 +10,13 @@ unzip -q /tmp/a3-e1-core.zip -d /tmp/a3-e1-core
 python3 im-results/agent3-raw139-e0-oneLB/merge-bank.py "$work/reuse" "$work/imports" /tmp/a3-e1-core
 case "$kind" in
  E1RBC104) code=4; B=799;;
+ E1RBC105) code=5; B=0;;
+ E1RBC109) code=9; B=0;;
+ E1RBC106) code=6; B=367;;
+ E1RBC113) code=13; B=2290;;
+ E1RBC117) code=17; B=12086;;
+ E1RBC118) code=18; B=2876;;
+ E1RBC119) code=19; B=1023;;
  E1RBC108) code=8; B=392;;
  *) exit 2;;
 esac
@@ -20,7 +27,9 @@ g++ -std=c++17 -O3 im-results/agent48-raw139-e0-0re/replay.cpp -o "$work/replay"
 node "$src/discover-grafts.cjs" "$work/partition.json" "$work/bank.json" "$code"
 export PYTHONPATH="$PWD/im-results/agent48-raw139-f1-oneRA"
 python3 "$src/emit-grafts.py" "$work/partition.json" "$work/bank.json" "$work/imports" "$code" 600 "$B"
+B=$(cat "$work/actual-bound.txt")
 cp "$base"/UnaryGrow{,Bridge,Reflect}.lean "$work/imports/"
+cp "$src"/ExcursionCounter{Core,Source}.lean "$src"/C1Code{5Nested,9Sweep}.lean "$work/imports/"
 root="A3E1OneRBC1Code${cc}Cover"
 ns="BB6.Agent3Raw139E1OneRBC1Code${cc}"
 python3 tools/lean_compile_closure.py "$work/imports/$root.lean" \

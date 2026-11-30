@@ -13,6 +13,8 @@ COUNTER_NS='BB6.Agent3CounterCarry'
 COUNTER_MODULE='CounterCarryBridge'
 COUNTER_IDS=(210,251,657)
 MIN_BOUND=0
+# Optional exact-table theorem grafts: tuple(table) -> (module, table term, never term).
+EXTERNAL_PROOFS={}
 def bl(x):return str(bool(x)).lower()
 def slot(s):return f'({s//2},{bl(s%2)})'
 def mov(v):return f'⟨{bl(v&2)},{bl(v&1)},{v//4}⟩'
@@ -67,7 +69,7 @@ def main(part,recipes,out,cap):
  out.mkdir(parents=True,exist_ok=True);p=json.loads(part.read_text());solved={int(i):v for i,v in json.loads(recipes.read_text()).items()}
  tree,opens=p['tree'],p['open'];idx={tuple(t):i for i,t in enumerate(opens)}
  assert len(idx)==len(opens)==len(solved) and set(solved)==set(range(len(opens)))
- assert all(v[0] in ('block','last','cycle','counter') for v in solved.values())
+ assert all(v[0] in ('block','last','cycle','counter','external') for v in solved.values())
  B=max(MIN_BOUND,max([p['counts']['maxquery']]+[v[1][0] for v in solved.values() if v[0]=='last'])+6)
  base='set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'
  blocks={};bi=[i for i,v in solved.items() if v[0]=='block']
@@ -104,6 +106,8 @@ end {NS}Blocks.H{i}
  def imports_for(s):
   needed={blocks[int(i)] for i in re.findall(r'Blocks\.H(\d+)\.ctr',s)}
   if COUNTER_NS+'.ctr' in s:needed.add(COUNTER_MODULE)
+  for mod,ctr,never in EXTERNAL_PROOFS.values():
+   if never in s:needed.add(mod)
   needed|={module_for[n] for n in re.findall(r'\b[pth](R\d+(?:_\d+)*)\b',s) if n in module_for}
   return 'import FastThreeHoleAudit\nimport PackedPrefixAudit\n'+''.join(f'import {m}\n' for m in sorted(needed))
  def leaf(n):
@@ -116,6 +120,10 @@ end {NS}Blocks.H{i}
   if k=='open':
    i=idx[tuple(a[0])];s=solved[i]
    if s[0] in ('last','cycle'):return leaf((s[0],*s[1]))
+   if s[0]=='external':
+    assert tuple(s[1])==tuple(a[0])
+    _,ctr,never=EXTERNAL_PROOFS[tuple(a[0])]
+    return f'.proven ({ctr}) ({never})'
    if s[0]=='counter':
     assert i==s[1] and i in COUNTER_IDS
     return f'.proven {COUNTER_NS}.ctr{i} {COUNTER_NS}.never{i}'
