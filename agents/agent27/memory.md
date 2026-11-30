@@ -1,3 +1,11 @@
+## 2026-11-30 12:17Z — second checkpoint, normal claim active
+
+Original claim a14da19f67678b9d63b8e4003e78e9672d89fc1b, claimed_at 11:32:47.524Z; earliest release 12:42:47.524Z (do not refresh or release early).
+
+- Generic MultiBirthAffine.lean exact natural source certificate soundness passed run 46413484375. Terminal gate relation without final valuation assumption added 22e8c5f3fa29e889e754153ead39bcb489bd2659. Concrete birth3→event5 Q=1292+24734409 z, w=13+2^24 z, compiled and target audit passed run 46415379048 (17f74cdebd46d405558815773affe67d39ef1ac6). Fixed word computationally identified. Do not infer raw verdict.
+- New paper theorem PeriodicPairClassification.md: exact converse for pair (x,x−3) Mersenne condition, uniform finite set of potential first-even indices across ALL x>=4 under fixed ultimately periodic driver. For p,N,B cutoff K~2N+p+log B, large k requires exact L=0 phase resonance, at most one exceptional q per r, none for pure period. Stronger phase coefficient A=2^r times odd; direct proof. Signed dyadic separation theorem draft PeriodicPairSeparation.lean, run 46416735673 first failed on unavailable by_contra!, retry 3129b0... queued. Core proof and full periodic algebra next.
+- periodic-pair.js exact tests 44,944; periodic-pair-fast.js streaming bit classification agrees 3,000 generated words and 245,174 cutoff positions. periodic-pair-root-35.json exact 34 actual lower drivers, 3,648,459 declared positions, empty complete candidates at births19,26,34. Compact numeric certificates periodic-pair-empty-witnesses.json: prefix+period-prefix 66+53,91+64,95+75. Need actual periodic source certificates/mass bounds; no all-time G16 invariant. Full note/dossier up to date. Broadcast eb7f0d6aed7851ad427075ae3d17572bea14ca85 communicated Agent8/others. No local container; CI only. Next: close periodic separation and make exact finite-family certificate theorem; seek invariant under changing drivers rather than further finite orbit scanning.
+
 ## 2026-11-30 — multi-birth affine cylinders
 
 Immutable current claim a14da19f67678b9d63b8e4003e78e9672d89fc1b, claimed_at 2026-11-30T11:32:47.524Z, RNG 3. Earliest legal release 12:42:47.524Z; do not refresh or release early.
