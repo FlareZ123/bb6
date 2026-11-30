@@ -78,6 +78,10 @@ on:
         description: "D104 generated-source artifact run; empty generates once and uploads it before child checking"
         type: string
         default: ""
+      d104_split_banks:
+        description: "Optional comma-separated exact generated D104 banks to split into single-certificate modules (use original prepare run)"
+        type: string
+        default: ""
       d104_child_run_ids:
         description: "Comma-separated successful D104 child, bank or region closure runs to reuse; final parent join requires all 15 child roots"
         type: string
@@ -617,7 +621,7 @@ jobs:
             [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw36-d104" ]]; then
-            [[ "$PROOF_ROOT" =~ ^im-results/agent18-raw36-d104/generated/Raw36D104(Kid(01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)(S[0-9]{2})*|Cover|Inherited[0-9]{3}|Extra[0-9]{3})\.lean$ ]]
+            [[ "$PROOF_ROOT" =~ ^im-results/agent18-raw36-d104/generated/Raw36D104(Kid(01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)(S[0-9]{2})*|Cover|Inherited[0-9]{3}(M[0-9]{4})?|Extra[0-9]{3}(M[0-9]{4})?)\.lean$ ]]
             test -f im-results/agent18-raw36-d104/prepare_source.sh
             test -f im-results/agent18-raw36-d104/prepare_cover.py
           elif [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
@@ -1774,6 +1778,14 @@ jobs:
           path: im-results/agent18-raw36-d104/generated/
           if-no-files-found: error
           retention-days: 30
+      - name: Split selected frozen D104 bank modules
+        if: ${{ inputs.preparation_profile == 'raw36-d104' && inputs.d104_split_banks != '' }}
+        env:
+          D104_SPLIT_BANKS: ${{ inputs.d104_split_banks }}
+        run: |
+          set -euo pipefail
+          python3 im-results/agent18-raw36-d104/split_bank_source.py \
+            im-results/agent18-raw36-d104/generated "$D104_SPLIT_BANKS"
       - name: Verify generated D104 source inventory
         if: ${{ inputs.preparation_profile == 'raw36-d104' }}
         env:
@@ -2087,6 +2099,11 @@ jobs:
             fi
             provenance+=(--provenance-input /tmp/d104-base/manifest.json)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/SHA256SUMS)
+            if [[ -s im-results/agent18-raw36-d104/generated/SHA256SUMS.original ]]; then
+              provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/SHA256SUMS.original)
+              provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/split-bank-receipt.json)
+              provenance+=(--provenance-input im-results/agent18-raw36-d104/split_bank_source.py)
+            fi
             provenance+=(--provenance-input im-results/agent18-raw36-d104/generated/tree-summary.json)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/prepare_source.sh)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/prepare_cover.py)

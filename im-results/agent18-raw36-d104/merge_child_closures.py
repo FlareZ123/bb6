@@ -26,7 +26,7 @@ SOURCE_PREFIX = "im-results/agent18-raw36-d104/generated/"
 CHILDREN = {f"Raw36D104Kid{i:02d}" for i in
             (1, 4, 5, 7, 10, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23)}
 PARENT = "Raw36D104Cover"
-BANK_ROOT = re.compile(r"Raw36D104(?:Inherited|Extra)[0-9]{3}")
+BANK_ROOT = re.compile(r"Raw36D104(?:Inherited|Extra)[0-9]{3}(?:M[0-9]{4})?")
 REGION_ROOT = re.compile(
     r"Raw36D104Kid(?:01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)(?:S[0-9]{2})+"
 )
@@ -62,6 +62,13 @@ def main():
     require(len(set(ids)) == len(ids) <= 1000, "duplicate/excess run IDs")
     generated = args.target.parent
     inventory_hash = digest(generated / "SHA256SUMS")
+    allowed_inventories = {inventory_hash}
+    original = generated / "SHA256SUMS.original"
+    if original.exists():
+        receipt = json.loads((generated / "split-bank-receipt.json").read_text())
+        require(receipt["original_inventory_sha256"] == digest(original),
+                "derived inventory has inconsistent original receipt")
+        allowed_inventories.add(digest(original))
     out = args.out.resolve()
     compiled = out / "compiled"
     compiled.mkdir(parents=True, exist_ok=True)
@@ -119,7 +126,7 @@ def main():
                         "manifest source revision mismatch")
                 require({r["module"] for r in manifest["roots"]} == {root}, "manifest root mismatch")
                 require(any(p["path"].endswith(SOURCE_PREFIX + "SHA256SUMS")
-                            and p["sha256"] == inventory_hash
+                            and p["sha256"] in allowed_inventories
                             for p in manifest.get("provenance_inputs", [])),
                         f"{root}: generated source inventory differs")
                 entries = {e["module"]: e for e in manifest["modules"]}

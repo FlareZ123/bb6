@@ -86,6 +86,36 @@ The guessed region root `Raw36D104Kid01S00` did not exist in the generated tree 
 
 Once a child run succeeds, pass its run ID along with any relevant bank IDs to later child runs so their dependency-closed OLean objects are reused. The final `Raw36D104Cover.lean` run must merge all 15 successful child IDs: 01,04,05,07,10,11,12,13,14,16,17,20,21,22,23. It freshly compiles and audits the exact root theorem `BB6.Agent18D104Cut.d104_full_cover`; a candidate census, bank proof, or cached object alone does not prove the parent. No D104 parent Cover or global frontier decrement is claimed.
 
+## Focused bank-splitting route (source prepared; not accepted)
+
+The inherited bank `Raw36D104Inherited075` contains certificates M600–M607.
+The independent bank run 46375911527 was terminated before its root audit.
+Rather than rediscover any certificates, `split_bank_source.py` transforms
+the verified original generated-source artifact into eight individual Lean
+modules and a thin import wrapper retaining the original module and theorem
+names. Each certificate body, machine table and namespace is preserved
+byte-for-byte. The original and derived source inventories are separately
+hashed. A previous accepted bank can be reused only if its exact root
+source still matches and the ordinary compiler validates its full dependency
+identities against the new source graph.
+
+Use the existing shared manual profile `raw36-d104` with
+`d104_prepare_run_id=46319102770` and
+`d104_split_banks=Raw36D104Inherited075`. Target the wrapper, or individual
+modules `Raw36D104Inherited075M0600` through
+`Raw36D104Inherited075M0607` if a single certificate remains the bottleneck.
+The wrapper must freshly report all eight exact `.never` axioms. A child
+retry using this wrapper must use the identical split input and source
+inventory. Do not mix incompatible objects from the old wrapper and the
+new one. No generated source, child Cover, or parent Cover is declared
+accepted merely by this transformation.
+
+Kid04 retry 46376128334 has now failed at the Inherited134 dependency
+layer with runner shutdown/exit 143 and no reported Lean theorem diagnostic.
+Kid01 46371865962 and Kid21 46376283236 also completed as failure; the
+retrieval of their logs returned HTTP 404. No child root acceptance is
+established by these attempts.
+
 ## Remaining research
 The former million-step/suffix-language investigation is superseded by the
 source-accepted binary-counter proof in `Raw36D104BinaryCounter.lean`. It
