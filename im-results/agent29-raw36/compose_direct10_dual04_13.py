@@ -6,7 +6,7 @@ avoiding identity collisions between the E0=0LE, E0=1LB and optional
 E0=0LF candidate families. Every generated witness is rechecked by Lean.
 All producer modules are checked by Lean; no candidate result is trusted.
 """
-import argparse,base64,hashlib,io,json,lzma,os,shutil,subprocess,sys,tarfile,zipfile
+import argparse,base64,hashlib,io,json,lzma,os,shutil,subprocess,sys,tarfile,zipfile,tempfile,time
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
@@ -14,6 +14,42 @@ sys.path.insert(0,str(HERE))
 import compose_accepted as base
 from compose_direct10_child04 import read_parent_banks,run_lean,check_axioms
 from emit_direct10_eight import MOVES
+
+def run_lean(work,name):
+    """Compile one module while emitting a heartbeat during silent kernel work."""
+    env=dict(os.environ,LEAN_PATH=str(work))
+    source=work/(name+".lean")
+    assert source.is_file(),source
+    started=time.monotonic()
+    with tempfile.TemporaryFile(mode="w+t",encoding="utf-8") as stdout_file, \
+         tempfile.TemporaryFile(mode="w+t",encoding="utf-8") as stderr_file:
+        process=subprocess.Popen(
+            ["lean","-o",name+".olean",name+".lean"],
+            cwd=work,env=env,text=True,stdout=stdout_file,stderr=stderr_file)
+        next_heartbeat=20
+        while process.poll() is None:
+            time.sleep(1)
+            elapsed=time.monotonic()-started
+            if elapsed>=next_heartbeat and process.poll() is None:
+                print(f"HEARTBEAT: Lean still compiling {name}; elapsed {int(elapsed)}s",flush=True)
+                next_heartbeat+=20
+        returncode=process.wait()
+        stdout_file.seek(0)
+        stdout=stdout_file.read()
+        stderr_file.seek(0)
+        stderr=stderr_file.read()
+    log=stdout+(("\\n"+stderr) if stderr else "")
+    with (work/"direct10-source-build.log").open("a") as stream:
+        stream.write("### "+name+"\\n"+log+"\\n")
+    print("COMPILE",name,"returncode",returncode,flush=True)
+    if stdout:
+        print(stdout[-11000:],flush=True)
+    if returncode:
+        if stderr:
+            print(stderr[-13000:],file=sys.stderr,flush=True)
+        raise RuntimeError("source Lean rejected "+name)
+    assert "sorryAx" not in stdout+stderr
+    return stdout
 LITERAL="1RB---_1RC1LC_0RD1RF_0LD0RE_1LB1RA_1RE0LF"
 HARD_RF="1RB0LA_1RC---_0RD0LA_0LD0RE_0RF1RA_1LF1LC"
 def main():
