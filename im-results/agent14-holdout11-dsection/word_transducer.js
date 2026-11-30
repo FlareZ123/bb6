@@ -52,7 +52,7 @@ rule("PT",10,1,"",P,P+K,"PN");
 rule("PN",10,1,"",P,J,"PT");
 rule("PT",4,1,"","",K,"PN",{loop:false});
 
-function rawGraph(){
+function rawGraph(extras=[]){
  const names=["top","AN","AT","PN","PT",C], g=names.map(()=>[]);
  const id=s=>names.indexOf(s);
  const node=s=>{names.push(s);g.push([]);return names.length-1};
@@ -66,9 +66,24 @@ function rawGraph(){
    edge(a,b,r.tail,r.post);
    edge(b,id(r.child),"","",r.virtual,r.drop);
  }
+ // A composed restart consumes the entire recursive suffix. The final
+ // node is distinct from copy: no extra suffix may be read after it.
+ const done=node("done");
+ for(const {mode,pre,post,child} of extras){
+   const a=node("generalRestart:"+mode), b=node("generalCall:"+mode);
+   edge(id(mode),a,"",pre);
+   edge(a,a,"111111",P);
+   edge(a,b,"111111001100",post);
+   const nodes=child.states.map((_,j)=>node("composed:"+mode+":"+j));
+   edge(b,nodes[0]);
+   for(let i=0;i<child.states.length;i++){
+     if(child.accept[i])edge(nodes[i],done);
+     for(const e of child.edges[i])edge(nodes[i],nodes[e.v],e.read,e.out);
+   }
+ }
  edge(id(C),id(C),"0","0");
  edge(id(C),id(C),"1","1");
- return {g,names,copy:id(C)};
+ return {g,names,copy:id(C),done};
 }
 function eatDrop(out,drop) {
  let k=Math.min(out.length,drop.length);
@@ -77,17 +92,17 @@ function eatDrop(out,drop) {
 }
 // Macro edge graph. A transition may elect to read implicit zero bits
 // only at physical EOF: all future external input reads are disabled.
-function transducer(){
- const raw=rawGraph(), states=[], edges=[], accept=[], idx=new Map();
+function transducer(mode="top",extras=[]){
+ const raw=rawGraph(extras), states=[], edges=[], accept=[], idx=new Map();
  const add=(q,v,d,e)=>{
    const key=[q,v,d,e?1:0].join("|");
    if(!idx.has(key)){idx.set(key,states.length);states.push({q,v,d,e});edges.push([])}
    return idx.get(key);
  };
- add(0,"","",false);
+ add(raw.names.indexOf(mode),"","",false);
  for(let i=0;i<states.length;i++){
    const {q,v,d,e}=states[i];
-   accept[i]=q===raw.copy && v==="" && /^0*$/.test(d);
+   accept[i]=(q===raw.copy||q===raw.done) && v==="" && /^0*$/.test(d);
    if(q===raw.copy&&e)continue;
    for(const a of raw.g[q]){
      let read=a.read, virt=v;
