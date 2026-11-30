@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -184,19 +185,23 @@ def validate_payload(root: Path, run_id: str, source_revision: str) -> dict:
     }
 
 
-def copy_payload(source: Path, destination: Path, payload_roots: list[str]) -> None:
+def copy_payload(source: Path, destination: Path, payload_roots: list[str], hardlink_stage: bool = False) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     for name in payload_roots:
         src = source / name
         dst = destination / name
+        require(not src.is_symlink(), f"symlink payload: {src}")
         if src.is_dir():
-            shutil.copytree(src, dst)
+            if hardlink_stage:
+                for p in src.rglob('*'):
+                    require(not p.is_symlink(), f"symlink payload: {p}")
+            shutil.copytree(src, dst, copy_function=os.link if hardlink_stage else shutil.copy2)
         else:
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
+            (os.link if hardlink_stage else shutil.copy2)(src, dst)
 
 
-def create_checkpoint(work: Path, output: Path, run_id: str, source_revision: str) -> dict:
+def create_checkpoint(work: Path, output: Path, run_id: str, source_revision: str, hardlink_stage: bool = False) -> dict:
     work = work.resolve()
     output = output.resolve()
     require(output != work and output not in work.parents, "checkpoint output must not replace or contain the work root")
@@ -205,7 +210,7 @@ def create_checkpoint(work: Path, output: Path, run_id: str, source_revision: st
     validate_payload(work, run_id, source_revision)
     payload_roots = list(REQUIRED_ROOTS)
     payload_roots.extend(name for name in OPTIONAL_ROOTS if (work / name).exists())
-    copy_payload(work, output, payload_roots)
+    copy_payload(work, output, payload_roots, hardlink_stage)
     acceptance = validate_payload(output, run_id, source_revision)
     files = inventory(output, payload_roots)
     manifest = {
@@ -278,6 +283,7 @@ def main() -> int:
     create.add_argument("--output", type=Path, required=True)
     create.add_argument("--run-id", required=True)
     create.add_argument("--source-revision", required=True)
+    create.add_argument("--hardlink-stage", action="store_true")
     verify = sub.add_parser("verify")
     verify.add_argument("--input", type=Path, required=True)
     verify.add_argument("--run-id")
@@ -287,7 +293,7 @@ def main() -> int:
     restore.add_argument("--run-id")
     args = parser.parse_args()
     if args.command == "create":
-        manifest = create_checkpoint(args.work, args.output, args.run_id, args.source_revision)
+        manifest = create_checkpoint(args.work, args.output, args.run_id, args.source_revision, args.hardlink_stage)
     elif args.command == "verify":
         manifest = verify_checkpoint(args.input, args.run_id)
     else:

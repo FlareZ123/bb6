@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -96,7 +97,7 @@ def validate(work, revision):
             "source_sha256": full["source_sha256"]}
 
 
-def create(work, output, run_id, revision):
+def create(work, output, run_id, revision, hardlink_stage=False):
     work, output = work.resolve(), output.resolve()
     require(run_id.isdigit(), "invalid producing run id")
     require(work != output and work not in output.parents and output not in work.parents,
@@ -105,9 +106,24 @@ def create(work, output, run_id, revision):
     acceptance = validate(work, revision)
     roots = list(ROOTS) + [name for name in OPTIONAL_ROOTS if (work / name).exists()]
     # Inventory the source first: do not follow symlinks while copying.
-    files = inventory(work, roots)
-    copy_payload(work, output, roots)
-    require(inventory(output, roots) == files, "checkpoint copy changed")
+    if hardlink_stage:
+        # The same runner uploads before any later mutation. Do not allocate
+        # another multi-gigabyte physical copy or scan the full tree twice.
+        for name in roots:
+            src, dst = work / name, output / name
+            require(not src.is_symlink(), f"symlink payload: {src}")
+            if src.is_dir():
+                for p in src.rglob("*"):
+                    require(not p.is_symlink(), f"symlink payload: {p}")
+                shutil.copytree(src, dst, copy_function=os.link)
+            else:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                os.link(src, dst)
+        files = inventory(output, roots)
+    else:
+        files = inventory(work, roots)
+        copy_payload(work, output, roots)
+        require(inventory(output, roots) == files, "checkpoint copy changed")
     manifest = {"schema_version": 1, "artifact_name": NAME, "run_id": run_id,
                 "proof_source_revision": revision, "payload_roots": roots,
                 "acceptance": acceptance, "files": files}
@@ -151,13 +167,14 @@ def main():
         if command == "create":
             p.add_argument("--work", type=Path, required=True)
             p.add_argument("--output", type=Path, required=True)
+            p.add_argument("--hardlink-stage", action="store_true")
         else:
             p.add_argument("--input", type=Path, required=True)
             if command == "restore":
                 p.add_argument("--work", type=Path, required=True)
     a = parser.parse_args()
     if a.command == "create":
-        m = create(a.work, a.output, a.run_id, a.source_revision)
+        m = create(a.work, a.output, a.run_id, a.source_revision, a.hardlink_stage)
     elif a.command == "verify":
         m = verify(a.input, a.run_id, a.source_revision)
     else:

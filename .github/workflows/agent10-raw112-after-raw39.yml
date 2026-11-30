@@ -80,6 +80,16 @@ on:
         required: false
         type: string
         default: ''
+      canonical38_checkpoint_only:
+        description: 'Stop after accepted Canonical38 and upload thin resumable linked kernel'
+        required: false
+        type: boolean
+        default: false
+      canonical38_resume_run_id:
+        description: 'Successful checkpoint-only run containing canonical38-accepted-kernel-checkpoint'
+        required: false
+        type: string
+        default: ''
       preflight_only:
         description: 'Run Canonical37 exporter and checkpoint tests without starting proof computation'
         required: false
@@ -113,6 +123,7 @@ jobs:
           python tools/test_audit_lean_source_graph.py
           python tools/test_canonical37_export_checkpoint.py
           python tools/test_canonical37_acceptance_checkpoint.py
+          python tools/test_canonical38_accepted_checkpoint.py
 
   inspect_canonical37_inventory:
     if: ${{ inputs.inspect_inventory_run_id != '' && !inputs.preflight_only }}
@@ -181,6 +192,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
+      - name: Reject incompatible Canonical38 checkpoint inputs
+        env:
+          CHECKPOINT_ONLY: ${{ inputs.canonical38_checkpoint_only }}
+          CHECKPOINT_RESUME: ${{ inputs.canonical38_resume_run_id }}
+          RAW47_FULL: ${{ inputs.raw47_full }}
+          RAW47_CONDITIONAL: ${{ inputs.raw47_conditional }}
+          RAW47_TRANSPORT: ${{ inputs.raw47_transport }}
+          OPTIONAL_MODE: ${{ inputs.root_sibling_refinement || inputs.raw55_graft || inputs.raw43_direct_after_raw112 || inputs.raw44_membership || inputs.raw44_canonical36 || inputs.raw44_canonical36_seven || inputs.resume_run_id != '' }}
+        run: |
+          set -eu
+          if [[ "$CHECKPOINT_ONLY" == true ]]; then
+            [[ -z "$CHECKPOINT_RESUME" && "$RAW47_FULL" == false && "$RAW47_CONDITIONAL" == false && "$OPTIONAL_MODE" == false ]]
+          elif [[ -n "$CHECKPOINT_RESUME" ]]; then
+            [[ "$CHECKPOINT_RESUME" =~ ^[0-9]+$ && "$RAW47_FULL" == true && "$RAW47_TRANSPORT" == sweep-extension && "$OPTIONAL_MODE" == false ]]
+          fi
       - name: Reject mixed global-consumer and optional refinement modes
         if: ${{ inputs.raw47_full && inputs.root_sibling_refinement }}
         run: |
@@ -230,7 +256,61 @@ jobs:
           python -m py_compile tools/canonical37_export_checkpoint.py tools/test_canonical37_export_checkpoint.py
           python tools/test_canonical37_export_checkpoint.py
           python tools/test_canonical37_acceptance_checkpoint.py
+          python tools/test_canonical38_accepted_checkpoint.py
+      - name: Restore authenticated Canonical38 checkpoint without parent replay
+        if: ${{ inputs.canonical38_resume_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKPOINT_RUN: ${{ inputs.canonical38_resume_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$CHECKPOINT_RUN" =~ ^[0-9]+$ ]]
+          repo="$GITHUB_REPOSITORY"
+          gh api "repos/$repo/actions/runs/$CHECKPOINT_RUN" > /tmp/canonical38-run.json
+          gh api "repos/$repo/actions/runs/$CHECKPOINT_RUN/artifacts?per_page=100" > /tmp/canonical38-artifacts.json
+          read -r revision artifact digest < <(python - <<'PY'
+          import json, re
+          from pathlib import Path
+          run = json.loads(Path("/tmp/canonical38-run.json").read_text())
+          assert run["status"] == "completed" and run["conclusion"] == "success"
+          assert run["path"].split("@")[0] == ".github/workflows/agent10-raw112-after-raw39.yml"
+          revision = run["head_sha"]
+          assert re.fullmatch("[0-9a-f]{40}", revision)
+          matches = [a for a in json.loads(Path("/tmp/canonical38-artifacts.json").read_text())["artifacts"]
+                     if a["name"] == "canonical38-accepted-kernel-checkpoint" and not a["expired"]]
+          assert len(matches) == 1
+          art = matches[0]
+          digest = art["digest"]
+          assert re.fullmatch("sha256:[0-9a-f]{64}", digest)
+          print(revision, art["id"], digest.removeprefix("sha256:"))
+          PY
+          )
+          gh api "repos/$repo/actions/artifacts/$artifact/zip" > /tmp/canonical38-checkpoint.zip
+          echo "$digest  /tmp/canonical38-checkpoint.zip" | sha256sum -c -
+          python - <<'PY'
+          import stat, zipfile
+          from pathlib import Path, PurePosixPath
+          out = Path("/tmp/a10-raw112-after-raw39")
+          assert not out.exists()
+          with zipfile.ZipFile("/tmp/canonical38-checkpoint.zip") as z:
+              names = set()
+              for member in z.infolist():
+                  p = PurePosixPath(member.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and "\\" not in member.filename
+                  assert member.filename not in names and not stat.S_ISLNK(member.external_attr >> 16)
+                  names.add(member.filename)
+              z.extractall(out)
+          PY
+          rm /tmp/canonical38-checkpoint.zip
+          python tools/canonical38_accepted_checkpoint.py verify \
+            --work /tmp/a10-raw112-after-raw39 --run-id "$CHECKPOINT_RUN" --source-revision "$revision"
+          git fetch --depth=1 origin "$revision"
+          git checkout --detach "$revision"
+          test "$(git rev-parse HEAD)" = "$revision"
+          lean --version | grep -F '4.36.0-rc2'
+          echo "PASS: resumed exact accepted Canonical38 at $revision"
       - name: Authenticate accepted parents and source-check Canonical38 successor
+        if: ${{ inputs.canonical38_resume_run_id == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
@@ -251,7 +331,7 @@ jobs:
           test -s /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
           cat /tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json
       - name: Require Raw39 source metadata for Canonical37 export
-        if: ${{ inputs.raw47_full }}
+        if: ${{ inputs.raw47_full || inputs.canonical38_checkpoint_only }}
         run: |
           set -euo pipefail
           evidence=/tmp/a10-raw112-after-raw39/evidence
@@ -291,6 +371,22 @@ jobs:
           assert object_sha == pin["accepted_olean_sha256"] == pin["recompiled_olean_sha256"]
           print(f"PASS: authenticated Canonical40Extra57 source/object pair ({source_sha}, {object_sha})")
           PY
+      - name: Stage thin source-accepted Canonical38 checkpoint
+        if: ${{ inputs.canonical38_checkpoint_only }}
+        run: |
+          set -euo pipefail
+          python tools/canonical38_accepted_checkpoint.py create \
+            --work /tmp/a10-raw112-after-raw39 --output /tmp/canonical38-checkpoint \
+            --run-id "$GITHUB_RUN_ID" --source-revision "$(git rev-parse HEAD)"
+          du -sh /tmp/canonical38-checkpoint
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.canonical38_checkpoint_only }}
+        with:
+          name: canonical38-accepted-kernel-checkpoint
+          path: /tmp/canonical38-checkpoint/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 14
       - name: Source-check exact Raw44 membership in authenticated Canonical37
         if: ${{ inputs.raw44_membership }}
         run: |
@@ -887,9 +983,9 @@ jobs:
           set -euo pipefail
           python tools/canonical37_acceptance_checkpoint.py create \
             --work /tmp/a10-raw112-after-raw39 \
-            --output /tmp/canonical37-acceptance-checkpoint \
+            --output /tmp/canonical37-acceptance-checkpoint --hardlink-stage \
             --run-id "$GITHUB_RUN_ID" \
-            --source-revision "$GITHUB_SHA"
+            --source-revision "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.checkpoint_canonical37_acceptance.outcome == 'success' }}
         continue-on-error: true
@@ -1039,6 +1135,7 @@ jobs:
           compression-level: 1
           retention-days: 30
       - name: Restore exact Raw57 and Raw112 generated source archives
+        if: ${{ !inputs.canonical38_checkpoint_only }}
         uses: actions/download-artifact@v4
         with:
           name: raw57-rc2-sources
@@ -1046,12 +1143,14 @@ jobs:
           github-token: ${{ github.token }}
           path: /tmp/a10-raw112-after-raw39/canonical/raw57-source-archive
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.canonical38_checkpoint_only }}
         with:
           name: raw112-generated-sources
           run-id: '45751911115'
           github-token: ${{ github.token }}
           path: /tmp/a10-raw112-after-raw39/canonical/raw112-source-archive
       - name: Regenerate accepted Raw39 and deterministic TNF source prerequisites
+        if: ${{ !inputs.canonical38_checkpoint_only }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
@@ -1088,9 +1187,9 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           python tools/canonical37_export_checkpoint.py create \
             --work "$work" \
-            --output "/tmp/canonical37-export-checkpoint" \
+            --output "/tmp/canonical37-export-checkpoint" --hardlink-stage \
             --run-id "$GITHUB_RUN_ID" \
-            --source-revision "$GITHUB_SHA"
+            --source-revision "$(git rev-parse HEAD)"
           du -sh "/tmp/canonical37-export-checkpoint"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.checkpoint_canonical37.outcome == 'success' }}
