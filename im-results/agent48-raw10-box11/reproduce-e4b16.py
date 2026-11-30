@@ -25,26 +25,26 @@ def run(*args):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[1,3,10,12,13,14,15,16,17,23],default=16)
+    ap.add_argument('--branch',type=int,choices=[1,3,10,12,13,14,15,16,17,19,23],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
     leaves=json.loads(P(stem+'.json').read_text())
-    if b in (1,3,12,23):
+    if b in (1,3,12,19,23):
         compact=json.loads((HERE/(stem+'-compact.json')).read_text())
         rows=sorted(tuple(t) for t,w in leaves if w[0]=='open')
         assert hashlib.sha256(json.dumps(rows,separators=(',',':')).encode()).hexdigest()==compact['row_hash']
         codes=zlib.decompress(base64.b64decode(compact['codes']))
         assert len(codes)==len(rows)
         raw=json.dumps([(t,compact['recipes'][i]) for t,i in zip(rows,codes)])
-        if args.compile and b!=23:
+        if args.compile and b in (1,3,12):
             run('lean','-j1','-o',prefix+'Sweep.olean',prefix+'Sweep.lean')
     elif b==10:
         raw=zlib.decompress(base64.b64decode((HERE/(stem+'-witnesses.json.zlib.b64')).read_text()))
