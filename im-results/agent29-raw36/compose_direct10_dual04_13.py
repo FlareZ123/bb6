@@ -38,9 +38,9 @@ def run_lean(work,name):
         stdout=stdout_file.read()
         stderr_file.seek(0)
         stderr=stderr_file.read()
-    log=stdout+(("\\n"+stderr) if stderr else "")
+    log=stdout+(("\n"+stderr) if stderr else "")
     with (work/"direct10-source-build.log").open("a") as stream:
-        stream.write("### "+name+"\\n"+log+"\\n")
+        stream.write("### "+name+"\n"+log+"\n")
     print("COMPILE",name,"returncode",returncode,flush=True)
     if stdout:
         print(stdout[-11000:],flush=True)
