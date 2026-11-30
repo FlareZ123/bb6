@@ -213,7 +213,11 @@ theorem source_ternary_even_exit_deficit_band (entry h u m : Nat)
     dsimp [D0,deficitAt,CascadeTernaryBudget.Q,CascadeTernaryBudget.v]
     rw [hpow]; omega
   have hscale : 2^(m+1)*(2*D)=2*D0 := by rw [hD]; ac_rfl
-  exact ⟨2*D,hqlo,hqhi,by omega,by rw [hscale]; omega⟩
+  refine ⟨2*D,hqlo,hqhi,by omega,?_⟩
+  change (2*entry+5)+2^(m+1)*(2*D)=CascadeTernaryBudget.Q k
+  calc
+    _ = 2*D0+(2*entry+5) := by rw [hscale]; ac_rfl
+    _ = _ := hD0eq
 
 /-- Every successful even level exit has exactly the abstract exit equation. -/
 theorem source_even_budget_exit (entry h u m : Nat)
