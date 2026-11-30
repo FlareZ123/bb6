@@ -1,0 +1,142 @@
+name: Raw46 packed exact Cover
+run-name: Raw46 packed ${{ inputs.c1 }} E0=${{ inputs.branch }} (${{ inputs.shards }} shards)
+on:
+  workflow_dispatch:
+    inputs:
+      c1:
+        description: C1 transition
+        type: choice
+        options: [1LE, 1RE]
+        required: true
+      branch:
+        description: all, or E0 move index 12*write+6*right+state
+        type: string
+        default: all
+      shards:
+        description: Number of import-closed proof shards (1-24)
+        type: number
+        default: 12
+permissions:
+  contents: read
+  actions: read
+env:
+  C1: ${{ inputs.c1 }}
+  BRANCH: ${{ inputs.branch }}
+  SHARDS: ${{ inputs.shards }}
+  STEM: packed-${{ inputs.c1 }}-${{ inputs.branch }}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+      - name: Download pinned proof dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15220979453/zip" > /tmp/bulk.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15298585428/zip" > /tmp/packed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15320786139/zip" > /tmp/accepted.zip
+      - name: Generate exact proof plan
+        run: |
+          bash im-results/agent12-raw46/prepare_packed_raw46.sh "$C1" "$BRANCH" work /tmp/bulk.zip /tmp/packed.zip /tmp/accepted.zip
+          python im-results/agent12-raw46/compile_packed_shard.py "work/$STEM" plan --shards "$SHARDS"
+      - id: plan
+        name: Generate shard matrix
+        run: |
+          python - <<'PY'
+          import os,json
+          n=int(os.environ['SHARDS']);assert 1<=n<=24
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps(list(range(n)))+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared-raw46
+          path: |
+            work/new/
+            work/bulkdeps/
+            work/packed/
+            work/accepted/tmp/a46-raw13/
+            work/${{ env.STEM }}/
+          if-no-files-found: error
+          retention-days: 14
+  check:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-raw46
+          path: work
+      - name: Kernel-check shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          export LEAN_PATH="$PWD/work/new:$PWD/work/packed:$PWD/work/accepted/tmp/a46-raw13:$PWD/work/bulkdeps"
+          python im-results/agent12-raw46/compile_packed_shard.py "work/$STEM" "$SHARD" --shards "$SHARDS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw46-shard-${{ matrix.shard }}
+          path: |
+            work/${{ env.STEM }}/*.olean
+            work/${{ env.STEM }}/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 14
+  assembly:
+    needs: [prepare, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-raw46
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw46-shard-*
+          path: work/${{ env.STEM }}
+          merge-multiple: true
+      - name: Assemble exact Cover and audit axioms
+        run: |
+          export LEAN_PATH="$PWD/work/new:$PWD/work/packed:$PWD/work/accepted/tmp/a46-raw13:$PWD/work/bulkdeps"
+          python im-results/agent12-raw46/compile_packed_shard.py "work/$STEM" assembly --shards "$SHARDS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw46-exact-cover
+          path: |
+            work/${{ env.STEM }}/*.olean
+            work/${{ env.STEM }}/*.lean
+            work/${{ env.STEM }}/*Root.log
+            work/${{ env.STEM }}/*.json
+            work/new/
+          if-no-files-found: error
+          retention-days: 14
