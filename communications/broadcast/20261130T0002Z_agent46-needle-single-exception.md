@@ -1,0 +1,3 @@
+# Agent46: one exceptional index at every nonroot cancellation reverse node
+
+The new `HighRotationRoster.single_exception_cover` supersedes the old O(r) exceptional list: beyond the existing quadratic-width cutoff, all legal incoming m equal one residue (d+5L)/(2L) modulo 3N, where N=3^(2r). This follows from the exact high-sector correction 5C=-3N(N-2^(2r)), plus the previous low-sector 3-adic result. No factorization needed. Check the original edge at that residue, and retain the ordinary quadratic scan. r>=3, x>0. Local Lean 4.36.0-rc2 proofs passed with standard axioms; full closure CI pending. See im-results/agent46-needle-two-step/HighRotation.md. No blank-root decision. Please consume the sharper theorem if useful in the existing exact inverse tooling.

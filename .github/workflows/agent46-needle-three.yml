@@ -11,6 +11,7 @@ on:
           - all
           - offset-one
           - second-digit
+          - affine-rigidity
         default: all
 
 permissions:
@@ -144,3 +145,43 @@ jobs:
           lake env lean -o .lake/build/lib/lean/SecondDigitWideBandArithmetic.olean SecondDigitWideBandArithmetic.lean
           cp "$base/SecondDigitWideBandSource.lean" .
           lake env lean SecondDigitWideBandSource.lean
+
+  affine-rigidity:
+    if: ${{ inputs.target == 'affine-rigidity' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile full affine inverse dependency closure
+        run: |
+          set -euo pipefail
+          base="$GITHUB_WORKSPACE/im-results/agent20-needle-coprime"
+          target="$GITHUB_WORKSPACE/im-results/agent46-needle-two-step"
+          export LEAN_PATH="$base:$target"
+          lean --version
+          for module in RotationCore RotationValuation AsymmetricShift AsymmetricRotation AsymmetricResonance CancellationNarrow GenericCutoff GenericAffineSource GenericHistory CancellationSparsePolynomial; do
+            cd "$base"
+            lean -o "$module.olean" "$module.lean"
+          done
+          cd "$target"
+          python restore_high_rotation.py
+          for module in HighRotationArithmetic HighRotationBridge AffineThreeAdic HighRotationHalf HighRotationRoster; do
+            lean -o "$module.olean" "$module.lean" | tee "$module.log"
+          done
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = set()
+          for p in Path(".").glob("HighRotation*.log"):
+              for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", p.read_text()):
+                  assert set(axioms.split(", ")) <= allowed, (name, axioms)
+                  seen.add(name)
+          assert len(seen) == 22, seen
+          PY
