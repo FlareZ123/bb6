@@ -13,7 +13,15 @@ function check(P){
    if(q.haltQuery!==expected||q.marks.length!==3||q.marks[1][0]!==372+106*(a+b)||q.marks[1][1]!==w1.toString()||q.marks[2][0]!==604+212*a+106*b||q.marks[2][1]!==w2.toString())throw Error("hazard family discrepancy "+[a,b,t]);
    count++;
  }
- return {count,formula:"802+242*a+136*b"};
+ let direct=0;
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let m=0;m<5;m++)for(const t of [1n,15n,37n]){
+   const h=run(6*m+2,1,t),x=run(8,4,h);
+   for(const [s,k] of [[B(a,h),28+30*a+14*m],[B(a,run(12,2,B(b,x))),154+30*(a+b)+14*m]]){
+     const q=P.primitive(s);if(q.haltQuery!==k)throw Error("direct hazard discrepancy "+[a,b,m,t]);
+     direct++;
+   }
+ }
+ return {count,formula:"802+242*a+136*b",direct,directFormulas:["28+30*a+14*m","154+30*(a+b)+14*m"]};
 }
 module.exports={check};
 if(typeof require!=="undefined"&&require.main===module)console.log(check(require("./ordinary_certificate")));
