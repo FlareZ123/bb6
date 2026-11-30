@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: false
+      collect_from_run:
+        description: Existing child013 SMT run ID to collect without rerunning search
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -15,7 +20,7 @@ permissions:
 
 jobs:
   search:
-    if: ${{ inputs.child013_only != true }}
+    if: ${{ inputs.collect_from_run == '' && inputs.child013_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -51,7 +56,7 @@ jobs:
           retention-days: 30
 
   search-child013:
-    if: ${{ inputs.child013_only == true }}
+    if: ${{ inputs.collect_from_run == '' && inputs.child013_only == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -95,3 +100,31 @@ jobs:
           name: raw41-smt-child013-86-167-233
           path: .tmp/raw41-smt-target-13/output/
           retention-days: 45
+  collect-child013-smt:
+    if: ${{ inputs.collect_from_run != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.collect_from_run }}
+          name: raw41-smt-child013-86-167-233
+          path: .tmp/child013-smt
+      - name: Preserve SMT synthesis evidence
+        run: |
+          set -euo pipefail
+          mkdir -p im-results/agent36-raw41/certificates/child013-smt
+          cp -a .tmp/child013-smt/. im-results/agent36-raw41/certificates/child013-smt/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add im-results/agent36-raw41/certificates/child013-smt
+          if git diff --cached --quiet; then
+            echo "No new SMT evidence to preserve."
+            exit 0
+          fi
+          git pull --rebase origin main
+          git commit -m "Agent 36: preserve child013 FAR SMT synthesis evidence"
+          git push origin HEAD:main
