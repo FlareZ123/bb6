@@ -129,7 +129,7 @@ def symbolic(t,f,maxsteps=1500,maxsweeps=12,maxinc=8,deadline=float("inf")):
         return dfs(y,path+[(z,y,None)],(cost[0],cost[1]+1),sweepcount)
     return dfs(f,[],(0,0),0)
 
-def infer(t,limit=15000,budget=1):
+def infer(t,limit=15000,budget=1,maxsteps=250,maxsweeps=12,maxinc=8):
     # First prefer one growing block; then allow correlated multi-block growth.
     deadline=time.monotonic()+budget
     z=(0,'','');hist=defaultdict(list);tried=set()
@@ -145,7 +145,7 @@ def infer(t,limit=15000,budget=1):
                     if time.monotonic()>deadline:return None
                     if f.norm() in tried:continue
                     tried.add(f.norm())
-                    try:res=symbolic(t,f,maxsteps=250,deadline=deadline)
+                    try:res=symbolic(t,f,maxsteps=maxsteps,maxsweeps=maxsweeps,maxinc=maxinc,deadline=deadline)
                     except RecursionError:res=None
                     if res:return j,f,res,n
             a.append((n,z))
