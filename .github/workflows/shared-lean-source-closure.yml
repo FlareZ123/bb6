@@ -1970,6 +1970,11 @@ jobs:
             im-results/agent20-raw132/Raw132RFLEFull.lean) bash im-results/agent20-raw132/build_rfle_full.sh ;;
             *) bash im-results/agent20-raw132/prepare_branch.sh "$(basename "$PROOF_ROOT")" ;;
           esac
+      - name: Generate framed pumping orbit for Raw140 leaf 482
+        if: ${{ inputs.root == 'im-results/agent15-raw140-canonical37/Raw140482PumpCover.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent15-raw140-canonical37/generate_482_pump.py
       - name: Generate exact cached WideBlock trace for Raw140 late query
         if: ${{ inputs.root == 'im-results/agent15-raw140-canonical37/Raw140725WideCover.lean' }}
         run: |
@@ -1988,6 +1993,11 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PROOF_ROOT" == "im-results/agent15-raw140-canonical37/Raw140482PumpCover.lean" ]]; then
+            overrides+=(--override BlockMacro=im-results/agent13-block-far/BlockMacro.lean)
+            overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
+            provenance+=(--provenance-input im-results/agent15-raw140-canonical37/generate_482_pump.py)
+          fi
           if [[ "$PROOF_ROOT" == "im-results/agent15-raw140-canonical37/Raw140725WideCover.lean" ]]; then
             overrides+=(--override BlockMacro=im-results/agent13-block-far/BlockMacro.lean)
             overrides+=(--override BlockFAR=im-results/agent13-block-far/BlockFAR.lean)
