@@ -78,10 +78,10 @@ theorem root_or_pred (u v : Nat) (hu : 0<u) (hv : 0<v)
       have hp0 : VPhase x y := by unfold VPhase; dsimp [x]; omega
       have hxu : x/4=u := by dsimp [x]; omega
       have hyv : y+3*(x/4)+42=v := by dsimp [x,y]; omega
-      have hp1 : VPhase (x/4) (y+3*(x/4)+42) := by rw [hxu,hyv]; exact hp
+      have hp1 : VPhase (x/4) (y+3*(x/4)+42) := by rw [hyv,hxu]; exact hp
       refine ⟨.far,x,y,?_⟩
       have h := Step.far hx hy hp0 he hp1
-      rwa [hxu,hyv] at h
+      rwa [hyv,hxu] at h
     · left; unfold Root; omega
 
 /-- Backwards ancestry, recording the letters in reverse chronological order. -/
