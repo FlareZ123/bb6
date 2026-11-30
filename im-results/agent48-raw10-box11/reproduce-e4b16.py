@@ -50,20 +50,30 @@ def make_conditional(prefix,B,residuals):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,23],default=16)
+    ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,23,24],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
     leaves=json.loads(P(stem+'.json').read_text())
     late_splits={}
-    if b==2:
+    if b==24:
+        a=json.loads((HERE/'e4b24-stage1.json').read_text())
+        c=json.loads((HERE/'e4b24-stage2.json').read_text())
+        late=json.loads((HERE/'e4b24-late.json').read_text())
+        g=json.loads((HERE/'e4b24-growth.json').read_text())
+        assert Counter(r['kind'] for r in g)=={'sweep':26,'open':10}
+        assert Counter(r['kind'] for r in late)=={'last':13,'open':36}
+        raw=json.dumps(a['recipes']+c['recipes']+[(r['table'],['last',r['table'].index(25),r['step']]) for r in late if r['kind']=='last']+[(r['table'],['sweep'] if r['kind']=='sweep' else ['residual']) for r in g])
+        if args.compile:
+            run('lean','-j1','-o','E4B24Sweep.olean','E4B24Sweep.lean')
+    elif b==2:
         a=json.loads((HERE/'e4b2-stage1.json').read_text())
         c=json.loads((HERE/'e4b2-stage2.json').read_text())
         g=json.loads((HERE/'e4b2-growth.json').read_text())
@@ -142,7 +152,7 @@ def main():
     assert len(leaves)==nleaf and len(recipe)==nopen
     assert opened==recipe.keys(), (len(opened),len(opened-recipe.keys()),len(recipe.keys()-opened))
     counts=Counter(w[0] for w in recipe.values())
-    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':{1:1,3:2,4:16,12:1,14:24,20:6}[b]} if b in (1,3,4,12,14,20) else {}),**({'halt':1} if b==20 else {}),**({'residual':4} if b==2 else {})},counts
+    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':{1:1,3:2,4:16,12:1,14:24,20:6,24:26}[b]} if b in (1,3,4,12,14,20,24) else {}),**({'halt':1} if b==20 else {}),**({'residual':{2:4,24:10}[b]} if b in (2,24) else {})},counts
     wide=load('e4wide',P('e2-wide.py'))
     solved=[];left=[]
     for t,w in leaves:
@@ -164,10 +174,10 @@ def main():
             P(name+'.lean').write_text(s)
             print(name,d,n,len(s),flush=True)
         elif w[0]=='residual':
-            assert b==2
+            assert b in (2,24)
             solved.append((t,['external']))
         elif w[0]=='sweep':
-            assert b in (1,3,4,12,14,20)
+            assert b in (1,3,4,12,14,20,24)
             solved.append((t,['external']))
         else:
             if w[0]=='ray': w[1]=bool(w[1])
@@ -196,7 +206,7 @@ def main():
         src=src.replace('w=discover(t,200);assert',f'w=("split",{late_splits!r}[t]) if t in {late_splits!r} else discover(t,200);assert')
     P('emit_e4.py').write_text(src)
     run(sys.executable,'emit_e4.py',b)
-    if b in (1,3,4,12,14,20):
+    if b in (1,3,4,12,14,20,24):
         ep=P(prefix+'External.lean')
         module='E4B14MultiSweep' if b==14 else prefix+'Sweep'
         body=ep.read_text().replace('import Box11Join\n',f'import Box11Join\nimport {module}\n',1)
@@ -206,9 +216,9 @@ def main():
             body=body.replace('import Box11Join\n','import Box11Join\nimport E4B4Nested\n',1)
             extra+=' ++ [⟨fromCodes #[8,2,11,4,17,13,11,23,4,25,1,23],BB6.Agent48E4B4Nested.never⟩]'
         ep.write_text(body.replace(line,line+extra))
-    if b==2:
+    if b in (2,24):
         residuals=[t for t,w in recipe.items() if w[0]=='residual']
-        assert len(residuals)==4 and all(t.count(25)==1 for t in residuals)
+        assert len(residuals)=={2:4,24:10}[b] and all(t.count(25)==1 for t in residuals)
         make_conditional(prefix,B,residuals)
     pack=P('pack-e2.py').read_text()
     assert 'E2B' in pack
@@ -223,7 +233,7 @@ def main():
         for stage in ('HardPack','Shard','JoinPack'):
             n=len(list(P('.').glob(prefix+stage+'*.lean')))
             assert n>0
-            run(sys.executable,'compile_e2.py',prefix,stage,0,n,2 if stage=='Shard' or (b in (2,4) and stage=='HardPack') else 1)
+            run(sys.executable,'compile_e2.py',prefix,stage,0,n,2 if stage=='Shard' or (b in (2,4,24) and stage=='HardPack') else 1)
             if stage=='HardPack':
                 run('lean','-j1','-o',prefix+'External.olean',prefix+'External.lean')
         run('lean','-j1','-o',prefix+'Cover.olean',prefix+'Cover.lean')
