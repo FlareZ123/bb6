@@ -6,7 +6,7 @@ const {emit}=require("./emit_run_summary.js");
 const [input,output,family]=process.argv.slice(2);
 if(!/^[A-Za-z][A-Za-z0-9]*$/.test(family))throw Error("invalid Lean module stem");
 const machines=JSON.parse(fs.readFileSync(input,"utf8"));
-const extended=family==="Box33D18V12";
+const extended=["Box33D18V12","Box33D18V23","Box33D18V22"].includes(family);
 const cap=extended?50000:25000;
 const symmetricBase=[[2,3,1,0],[3,3,1,0],[3,3,3,3],[4,3,1,0],[3,4,1,0],[4,4,1,0],[3,3,1,1],[3,3,1,2],[3,3,1,3],[4,3,1,2],[5,5,3,1,1,0],[4,5,3,1,1,0],[5,4,3,1,1,0],[4,4,2,1,1,0],[4,3,4,1,1,0],[5,4,4,1,1,0]];
 const symmetricExtra=[[5,4,2,0],[6,4,2,0],[6,5,2,0],[7,5,2,0],[6,6,2,0],[7,6,2,0],[5,5,3,1,1,0],[6,5,3,1,1,0],[6,6,3,1,1,0],[7,5,3,1,1,0],[7,6,3,1,1,0],[5,4,4,1,1,0],[6,4,4,1,1,0],[6,5,4,1,1,0]];
