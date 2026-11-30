@@ -2,7 +2,7 @@
 // Exact sparse transducer for G16 Spec.v, pinned at 8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b.
 // A finite word stores carry times, sum of additions since the previous carry,
 // signed carry offset, and sum of trailing additions. All arithmetic is BigInt.
-function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{},onPair=()=>{},onLevel=()=>{}}={}){
+function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{},onPair=()=>{},onLevel=()=>{},onLift=()=>{}}={}){
   let work=0, peak=0;
   const empty={len:0n,ev:[],tail:0n};
   function append(a,b){
@@ -51,7 +51,7 @@ function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{},o
   }
   function solve(n,callback,anchor){
     let s={p:empty,q:{len:1n,ev:[{at:0n,k:2n,add:0n}],tail:0n}}, x=10n,t=0n,m=2;
-    onLevel({s,x:19n,t,m:1,i:0});s=lift(s,9n);onLevel({s,x:10n,t,m:2,i:0});
+    onLevel({s,x:19n,t,m:1,i:0});onLift({s,x:9n,z:19n,m:1});s=lift(s,9n);onLevel({s,x:10n,t,m:2,i:0});
     for(let i=0;i<n;i++){
       if(anchor&&anchor(i,s,x,t,m))return;
       let f=first(s,x);if(!f){callback({trap:true,t,m,work,peak});return;}
@@ -60,9 +60,9 @@ function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{},o
       if(hit||odd<=0n||i+1===n)return;
       s=after(s,f.dt);
       onBirth({i:i+1,s,w:odd,v,t});
-      let y=f.Q,z=f.Q+2n;for(let j=0;j<v;j++){y/=2n;s=lift(s,y);m++;z-=y;onLevel({s,x:z,t,m,i:i+1});}
+      let y=f.Q,z=f.Q+2n;for(let j=0;j<v;j++){y/=2n;onLift({s,x:y,z,m});s=lift(s,y);m++;z-=y;onLevel({s,x:z,t,m,i:i+1});}
       onPair({i:i+1,s,x:(odd+5n)/2n,t});
-      s=lift(s,(odd+5n)/2n);m++;x=(odd-1n)/2n;onLevel({s,x,t,m,i:i+1});
+      onLift({s,x:(odd+5n)/2n,z,m});s=lift(s,(odd+5n)/2n);m++;x=(odd-1n)/2n;onLevel({s,x,t,m,i:i+1});
     }
   }
   return {solve};
