@@ -1265,6 +1265,30 @@ jobs:
           for tag in "${tags[@]}"; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Prepare newly discovered complete Raw55 LF children
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && (inputs.root == 'im-results/agent9-raw55-re/Raw55LF0LAComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF0LBComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LAComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LBComplete.lean') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          case "$LF_ROOT" in
+            *LF0LAComplete.lean) tag=LF0LA; id=46403666158;;
+            *LF0LBComplete.lean) tag=LF0LB; id=46403650752;;
+            *LF1LAComplete.lean) tag=LF1LA; id=46403679636;;
+            *LF1LBComplete.lean) tag=LF1LB; id=46403657841;;
+            *) exit 1;;
+          esac
+          mkdir -p /tmp/raw55-lf-discovery
+          if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name raw55-lf-discovery --dir /tmp/raw55-lf-discovery; then
+            bank="/tmp/raw55-lf-discovery/${tag,,}_discovery.json"
+          else
+            python im-results/agent9-raw55-re/discover_lf_new.py "$tag"
+            bank="im-results/agent9-raw55-re/${tag,,}_discovery.json"
+          fi
+          python im-results/agent9-raw55-re/prepare_lf_new.py "$tag" "$bank"
+          python im-results/agent25-raw55/generate.py
+          python im-results/agent9-raw55-re/generate_siblings.py "$tag"
       - name: Generate complete Raw55 LF0LE child Cover
         if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent9-raw55-re/Raw55LF0LEComplete.lean' }}
         run: |
@@ -2541,6 +2565,15 @@ jobs:
             provenance+=(--provenance-input im-results/agent1-ngram/emit_ngram.py)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-cut.json)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-open.txt)
+          fi
+          if [[ "$PROOF_ROOT" =~ Raw55(LF0LA|LF0LB|LF1LA|LF1LB)Complete\.lean$ ]]; then
+            tag="${BASH_REMATCH[1]}"
+            overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/${tag,,}_complete.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/lf_new_supplement.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/discover_lf_new.py)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/prepare_lf_new.py)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF0LEComplete.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF0RAComplete.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF1RAComplete.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF1REComplete.lean" ]]; then
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)

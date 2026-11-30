@@ -22,7 +22,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
-        else json.loads((ROOT/"lf0le_complete.json").read_text()) if TAG == "LF0LE"
+        else json.loads((ROOT/(TAG.lower()+"_complete.json")).read_text()) if TAG in ("LF0LE","LF0LA","LF0LB","LF1LA","LF1LB")
         else json.loads((ROOT/"lf_more_subparents.json").read_text())[TAG] if TAG in ("LF0LC","LF1LC","LF0RF","LF1RD")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_extra.json.gz.b64").read_text())))[TAG] if TAG in ("LF0LF","LF0RB","LF0RC","LF1LE","LF1LF","LF1RB","LF1RC","LF1RF")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_remaining.json.gz.b64").read_text())))[TAG] if TAG in ("LF0RA","LF1RA","LF1RE")
@@ -73,10 +73,10 @@ def generate():
         work = Path(tmp)
         sweep_modules = {}
         recipe_batches = ([SPEC["recipes"][i:i+12] for i in range(0, len(SPEC["recipes"]), 12)]
-                          if TAG in ("LA","RB1","LF0LE") else [SPEC["recipes"]])
+                          if TAG in ("LA","RB1","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") else [SPEC["recipes"]])
         for j, batch in enumerate(recipe_batches):
-            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG in ("LA","RB1","LF0LE") else "")
-            ns = SWEEPS+(f"Batch{j:02}" if TAG in ("LA","RB1","LF0LE") else "")
+            mod = PREFIX+"Sweeps"+(f"Batch{j:02}" if TAG in ("LA","RB1","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") else "")
+            ns = SWEEPS+(f"Batch{j:02}" if TAG in ("LA","RB1","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") else "")
             recipes = work/"recipes.jsonl"
             recipes.write_text("".join(json.dumps(rec)+"\n" for rec in batch))
             subprocess.run([sys.executable,str(IM/"agent7-raw49/emit_sweep_recipes.py"),
@@ -258,7 +258,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
                 ns = NS+f"BiDFA{i}"
                 if TAG == "RB" and i in (158,160):
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit)
-                elif TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE") and expected[0]>=1000:
+                elif TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") and expected[0]>=1000:
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit,sparse=True)
                 else:
                     emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,
