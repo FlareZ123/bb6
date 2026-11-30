@@ -58,7 +58,7 @@ theorem cellRun_sound (r : List (Q × Q)) (q p : Q) (a b : Bool)
       cases d
       · simp [cellRun,hi] at hc
         rcases hc with ⟨rfl,rfl,rfl⟩
-        exact ⟨w,1,by decide,instr_left q a c t hi,hr⟩
+        exact ⟨w,1,by decide,(fun l => instr_left q a c t hi l w),hr⟩
       · simp [cellRun,hi] at hc
   | cons v r ih =>
     rcases v with ⟨u,v⟩
@@ -69,10 +69,11 @@ theorem cellRun_sound (r : List (Q × Q)) (q p : Q) (a b : Bool)
       cases d
       · simp [cellRun,hi] at hc
         rcases hc with ⟨rfl,rfl,rfl⟩
-        exact ⟨w,1,by decide,instr_left q a c t hi,hr⟩
+        exact ⟨w,1,by decide,(fun l => instr_left q a c t hi l w),hr⟩
       · by_cases he : u=t
         · subst u
-          simp [cellRun,hi] at hc
+          rw [cellRun,hi] at hc
+          simp only [if_pos rfl] at hc
           rcases hr with ⟨w1,n1,hn1,h1,hr⟩
           obtain ⟨mid,n2,hn2,h2,hs⟩ := ih v p c b s w1 z hc hr
           refine ⟨mid,1+(n1+n2),by omega,?_,hs⟩
@@ -109,7 +110,8 @@ theorem localCheck_sound (p r : List (Q × Q)) (a b : Bool)
     | some x =>
       rcases x with ⟨q,c,r'⟩
       simp [localCheck,he] at hc
-      rcases hc with ⟨rfl,hc⟩
+      obtain ⟨hq,hc⟩ := hc
+      subst q
       obtain ⟨mid,n,hn,h,hs⟩ := cellRun_sound r u v a c r' w z he hr
       exact ⟨push c mid,n,hn,h,ih r' c b mid z hc hs⟩
 
