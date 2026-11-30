@@ -1,6 +1,6 @@
 # RA5388: all-completion nonhalting by a modular regular invariant
 
-**Claim (paper derivation + executable finite certificate, not yet Lean-accepted):** every completion of the single missing B1 transition of `1RB0RC_1RC---_0RD1RA_1LD1LE_1LF0RA_0LA0LF` is nonhalting from the blank tape. This is frozen E10RA residual 5388, not a new community-roster verdict. The primitive table, exact positive return macros, and finite inductive stack-language closure are all given below. The certificate was generated and audited in a JavaScript runtime; original-source Lean integration and parent Cover assembly remain outstanding.
+**Original-source kernel theorem (local Lean 4.36.0-rc2):** every completion of the single missing B1 transition of `1RB0RC_1RC---_0RD1RA_1LD1LE_1LF0RA_0LA0LF` is nonhalting from the blank tape. This is frozen E10RA residual 5388, not a new community-roster verdict. The primitive table, exact positive return macros, and finite inductive stack-language closure are all given below. The earlier JavaScript certificate is retained as discovery evidence; the independent exact-list Lean proof below closes the local one-hole family. Parent Cover assembly remains outstanding.
 
 ## Sections and exact primitive macros
 
@@ -18,7 +18,7 @@ All concatenations below are literal binary tape words, and V is an arbitrary un
 | 0101 0^infinity | D0 escapes indefinitely to the left | 5+3 moves reach the blank-left sweep |
 | 1 V | E(G_n(0 V),4) | n+6 odd; n+16 even |
 
-The last row starts at E1; the others start at E0. The blank tape reaches E(0,4) in 15 transitions. All listed finite macros avoid B1, including the internal E1 return.
+The last row starts at E1; the others start at E0. The blank tape reaches the exact zipper E(00,4) in 15 transitions (equivalent to E(0,4) as a tape). All listed finite macros avoid B1, including the internal E1 return.
 
 ### Arbitrary-length derivation
 
@@ -40,6 +40,14 @@ Executed output: 312 pushdown rules, 17 saturation iterations, 281 NFA edges, 19
 
 By induction on section returns, all reachable sections belong to this regular overapproximation. Either a D escape occurs, or the positive-cost macros supply arbitrarily long defined primitive prefixes. In both cases no completion can reach its B1 hole and no other transition halts.
 
-## Acceptance and next step
+## Accepted local original-source proof
 
-Source checker commit 93e92674d6e6e0e994d9319adf821bef37cf57a6. Local shell and Python returned ClientError before executing commands, so no Lean binary or original source dependency artifact could be loaded in this invocation. This is not a Lean compiler failure. The paper/finite-certificate proof has no admitted dynamical branch but needs original-source formalization: encode the NFA closure rules (or a compact reverse DFA), prove the macro equations using SweepPumping.run0 / sweepR / sweepL / join0 and the exact blank entry, then use arbitrary live prefixes and compatible to export Cover NeverHalts p. Existing exact artifact 15314498291 is the known sibling base. Do not count this as an accepted local parent Cover or global roster decrement. RA3522 and RA5542 still require decisions; RF aggregate assembly remains separate.
+[Raw56RA5388DFA.lean](Raw56RA5388DFA.lean) encodes the 33-state reverse DFA; state 0 absorbs additional trailing blank zeros. Its read operation folds the nearest-first finite left word from its distant end. The period identities `pair^5 = pair^2` and `zero^11 = zero^5` are verified by kernel `decide` on every state. Consequently the grow obligations require only k=0..4, and scan only k=0..10; strong induction reducing k by 3 or 6 proves closure for all lengths. The forbidden-prefix implications are proved on every state and residue. No automata-generation or minimization correctness assumption is imported.
+
+[Raw56RA5388Exact.lean](Raw56RA5388Exact.lean) proves literal primitive sweep identities via `SweepPumping.sweepR`, `sweepL`, `rotate`, and `join0`. Unlike the earlier unaccepted `Raw56RA5388.lean` candidate, this implementation requires no `RunStack` or `ZEq` layer: it proves the three short blank-left cases directly and retains exact finite lists. `Inv` includes a D-state all-zero-left escape, whose single-step successor remains in the invariant. `advance` gives a positive-cost live successor; `arbitrary` obtains arbitrarily long defined partial-machine runs from the exact step-15 blank entry; `never` transports the runs to every compatible original machine using `zrun_sound`. The exported theorem is `BB6.Agent4Raw56.RA5388Exact.cover_never : Cover NeverHalts BB6.Agent4Raw56.RA5388Exact.p`.
+
+Both modules compiled locally in Lean 4.36.0-rc2 against the existing original-source artifact 15314498291 (ZIP SHA256 `130bc2410dd91f4a7762411a44566e4bbf149a23550d2fed643d2d4575f14e55`). Local source Git blob hashes `ea38fb972deb60d28f9f0065cdca5318695daac3` and `e3bf821d66deb7d232929722fcd66c37bbb7a630`; SHA256 `57531ea161f0fca147de94f6f3bd165c8037bb7ae5049e7fa56854aa57e9df0d` and `ce5c34069c56465aea5cd6cb56c826b9a826d7616c8964cf78599d075d1a6ffb`. `advance`, `arbitrary`, `never`, `cover_never` and all DFA closure declarations print only `[propext, Classical.choice, Quot.sound]`. Sweep identities print `[propext, Quot.sound]`. No `sorryAx`, `native_decide`, or nonstandard oracle.
+
+Reproduce with the artifact extracted into BASE, current directory containing these two Lean files, and `LEAN_PATH=.:$BASE`: `lean -o Raw56RA5388DFA.olean Raw56RA5388DFA.lean` then `lean -o Raw56RA5388Exact.olean Raw56RA5388Exact.lean`.
+
+The exact local 5388 leaf is now mathematically closed. RA3522 and RA5542 remain open; RF aggregate assembly remains separate. Before parent consumption derive the literal from the frozen E10RA manifest and type the certificate against it; no parent Cover, community decision, or global Canonical37 decrement is claimed. The older `Raw56RA5388.lean` candidate (commit 0c23990713043b6ef4d67db6ad93d2d72cbff148) is retained, not used as a dependency.
