@@ -72,7 +72,7 @@ def main():
         assert ids[t]==i and i not in certs
         # 805's standalone proof has an existing accepted exact source closure.
         if a.branch=='0RF': module,theorem='Raw132RF805Cover','BB6.Agent2Raw132RF805Cover.cover_805'
-        else:module,theorem='Raw132LDLiteralBank',f'BB6.Agent2Raw132LDLiteralBank.cover_{i}'
+        else:module,theorem='Raw132LDLiteralBank'+a.branch,f'BB6.Agent2Raw132LDLiteralBank.cover_{i}'
         certs[i]=('hard',(module,theorem))
     assert set(certs)==set(ids.values()),(set(certs)^set(ids.values()))
     e=LDEmitter(a.out,prefix,a.bound,a.chunk,certs,ids)
