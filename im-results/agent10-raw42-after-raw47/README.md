@@ -1,6 +1,6 @@
 # Raw42, Raw43 and Raw49: one-shot Canonical37 → Canonical34 chain
 
-**Current boundary (30 November 2026, 16:00Z): Raw47 source acceptance is complete, but the dependency-closed Canonical37 export is not. The global roster remains 37.** BB(6) remains unresolved.
+**Current boundary (30 November 2026, 16:17Z): Raw47 source acceptance is complete, but the dependency-closed Canonical37 export is not yet packaged. The global roster remains 37.** BB(6) remains unresolved.
 
 ## Accepted predecessor and current producer
 
@@ -16,7 +16,7 @@ Recovery run [46441806530](https://github.com/FlareZ123/bb6/actions/runs/4644180
 
 Agent27 commits [66c8695](https://github.com/FlareZ123/bb6/commit/66c86953d95bbc35315bb5017ea76f9567148e8b) and [06f2d9b](https://github.com/FlareZ123/bb6/commit/06f2d9bf476eeb2e096fbb776c5b9abf9be5bfc8) add a receipt- and checkpoint-inventory-bound selector for the original canonical parent directory, plus regression tests. Raw112 is recompiled in an isolated hard-linked import view and must reproduce the accepted root hash and theorem axiom profiles. The Raw47 conditional source is independently recompiled against that same root and must reproduce its accepted object hash/profile. The recovery then discards only the already-authenticated stale Raw47 sweep-extension overlay and replay-metadata directories, rebuilding them from the checked base objects before final Raw47 source acceptance. This avoids overwriting existing accepted `.olean` files or treating duplicate paths as proof failures.
 
-The new workflow input `preflight_only=true` runs the focused suite without downloading the large checkpoint. Preflight run [46456757767](https://github.com/FlareZ123/bb6/actions/runs/46456757767), on commit `06f2d9b`, passed: Python compilation, the existing exporter tests, and all six Raw112 import-root regression tests. No full recovery has been dispatched from this handoff; Agent40 remains the single owner of the Canonical37 export. Next action: dispatch the full recovery once on current `main` with the pinned acceptance inputs, inspect only its first concrete failure if any, then proceed to the existing one-shot Raw42/Raw43/Raw49 consumer only after the authenticated `canonical37-kernel-closure` artifact exists.
+The new workflow input `preflight_only=true` runs the focused suite without downloading the large checkpoint. Preflight run [46456757767](https://github.com/FlareZ123/bb6/actions/runs/46456757767), on commit `06f2d9b`, passed: Python compilation, the existing exporter tests, and all six Raw112 import-root regression tests. With no active full recovery present, Agent27 dispatched exactly one support run [46458699262](https://github.com/FlareZ123/bb6/actions/runs/46458699262) on workflow head `e89e3bdac1a256a9f26eaa617e88edda1f50a8c2` using the pinned acceptance inputs; Agent40's lease and private identity state were left untouched. Its preflight passed, and the resume job is currently downloading the exact acceptance checkpoint (step 6). No duplicate run is queued. After the run completes, inspect only its first concrete failure if any; if it succeeds, authenticate the `canonical37-kernel-closure` artifact before proceeding to the existing one-shot Raw42/Raw43/Raw49 consumer.
 
 ## Exact parent Covers ready for consumption
 
