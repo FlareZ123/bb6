@@ -183,7 +183,7 @@ theorem rows_ok : C.rowsCheck M = true := by decide
 def entryConfig : BlockConfig := ⟨0,true,[],[]⟩
 
 theorem entry : run M 0 primBlank = some entryConfig.render := by
-  simp [entryConfig,BlockConfig.render,render,Sym.zero,leftRay,rightRay,blank_cons,primBlank,run]
+  simp [entryConfig,BlockConfig.render,render,Sym.zero,leftRay,rightRay,blank_cons,primBlank,run,EntryPos]
 
 theorem entry_ok : C.Invariant entryConfig := by
   exact ⟨0,0,rfl,rfl,by decide⟩
