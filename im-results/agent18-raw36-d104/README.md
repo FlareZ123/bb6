@@ -55,6 +55,14 @@ acceptance or global frontier decrement is claimed.
    dependency objects. FAR candidates must go through the FAR checker,
    not the Python discovery implementation.
 
+## Source-closure execution
+
+The complete generated tree was packaged in CI run [46319102770](https://github.com/FlareZ123/bb6/actions/runs/46319102770), artifact 15333199710 (`raw36-d104-generated-source`, SHA256 `e4a9c61b8edcb033ee0e859d426397cc0d3ffbc4450969fdced02c81558ecd92`). The subsequent Kid01 compiler was interrupted by runner shutdown (exit 143), not by a reported Lean rejection. Reuse this exact generated source; no new census is needed.
+
+The shared manual workflow profile `raw36-d104` accepts `d104_prepare_run_id=46319102770`. The first focused acceptance target is `Raw36D104Kid10.lean` (76,921 nodes / 22 regions), run [46330979737](https://github.com/FlareZ123/bb6/actions/runs/46330979737), queued at dispatch. This is not an acceptance claim.
+
+For later child runs pass successful prior child run IDs, comma-separated, in `d104_child_run_ids`. The new `merge_child_closures.py` authenticates source inventory, exact child roots, accepted run metadata and dependency object digests, and merges reusable compiled closures. The final `Raw36D104Cover.lean` run requires all 15 child IDs if using the merged-cache route: 01,04,05,07,10,11,12,13,14,16,17,20,21,22,23. It still recompiles the requested root against the validated dependency graph and checks its axioms. No candidate or cached object alone proves the parent Cover.
+
 ## Remaining research
 The former million-step/suffix-language investigation is superseded by the
 source-accepted binary-counter proof in `Raw36D104BinaryCounter.lean`. It
