@@ -36,13 +36,20 @@ if [[ "${TARGET:-}" == "e2cut" ]]; then
 fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
 P="E${E}B$B"
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 || "$B" == 4 ) ]]; then
   for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
     m="$(basename "$src" .lean)"
     cp "$src" "$m.lean"
     lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
   done
-  if [[ "$B" == 14 ]]; then
+  if [[ "${TARGET:-}" == "e4b4nested" ]]; then
+    cp "$D/E4B4Nested.lean" .
+    lean -j1 -o E4B4Nested.olean E4B4Nested.lean | tee E4B4Nested.log
+    grep -F "never' depends on axioms: [propext, Classical.choice, Quot.sound]" E4B4Nested.log
+    mkdir -p /tmp/box11-e2-output
+    cp E4B4Nested.{lean,olean,log} /tmp/box11-e2-output/
+    exit 0
+  elif [[ "$B" == 14 ]]; then
     cp "$D/E4B14Sweep.lean" .
     python3 "$D/emit-multisweep.py" "$D/e4b14-multisweep.json" E4B14MultiSweep.lean
   else
