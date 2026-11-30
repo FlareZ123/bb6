@@ -1,6 +1,6 @@
 # Three-odd gaps between even exits require large preceding precision loss (#746)
 
-**Status:** new elementary exact-source arithmetic theorem (paper proof); not a blank-root decision. The stronger budget excludes long cheap gaps before the final even-reset block, irrespective of that block's length.
+**Status:** the exact three-or-more odd-exit budget obstruction (G), including the genuine even-entry/source adapter, is kernel-checked in [LongOddEvenReturn.lean](LongOddEvenReturn.lean) and [EvenReturnBudget.lean](EvenReturnBudget.lean): [CI 46363099719](https://github.com/FlareZ123/bb6/actions/runs/46363099719), pinned 424876eaca2e34391dba8e0b2531091f6cb0f9ab. The logarithmic corollary and sharp two-odd family are paper mathematics. No root decision or Cover.
 
 ## Exact result
 
