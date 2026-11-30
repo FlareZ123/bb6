@@ -137,6 +137,8 @@ theorem carryValid (r x : Nat) (t : List Nat) (hr : 2≤r)
         simpa [specCarry,he] using hs
       have h := ih (x+r/2-2) q (by omega) hv.2 hn
       simp only [specCarry,he,ite_true]
+      change Valid ((r/2+2)::(specCarry (x+r/2-2) (q::ll)).1) ∧
+        2≤((r/2+2)::(specCarry (x+r/2-2) (q::ll)).1).length
       exact ⟨valid_cons (by omega) h.1,by simpa only [List.length_cons] using Nat.le_trans h.2 (Nat.le_succ _)⟩
     · simp only [specCarry,he,ite_false,List.cons_append,List.nil_append]
       exact ⟨valid_cons (by omega) (valid_bump x ((r+3)/2) (q::ll) hv),by simp⟩
@@ -176,7 +178,7 @@ def timeAt (c : Clock) (fam : Bool) : Nat → Nat
 theorem atValid (n : Nat) (hs : PrefixSafe n) :
     Valid (sAt n) ∧ 2≤(sAt n).length := by
   induction n with
-  | zero => exact ⟨⟨by decide,by decide⟩,by decide⟩
+  | zero => exact ⟨⟨by decide,by change 1≤10; decide⟩,by decide⟩
   | succ n ih =>
     have h := ih (fun i hi => hs i (by omega))
     exact stepValid _ h.1 h.2 (hs n (by omega))
@@ -239,6 +241,73 @@ theorem neverOfAllSafe {m fam f a c} (H : RawRules m fam f a c)
     have hnone := run_none_add m blank n (timeAt c fam n-n) he
     rw [← heq,hr] at hnone
     contradiction
+
+
+/-- A finite unsafe witness has a first unsafe index, without deciding the
+    entire (infinite) orbit. -/
+theorem firstHitThrough (n : Nat)
+    (h : ∃ i, i≤n ∧ ¬safe (specStep (sAt i)).2) :
+    ∃ i, PrefixSafe i ∧ ¬safe (specStep (sAt i)).2 := by
+  classical
+  induction n with
+  | zero =>
+    obtain ⟨i,hi,hb⟩ := h
+    have h0 : i=0 := by omega
+    subst i
+    exact ⟨0,fun _ hi => False.elim (by omega),hb⟩
+  | succ n ih =>
+    by_cases he : ∃ i, i≤n ∧ ¬safe (specStep (sAt i)).2
+    · exact ih he
+    · obtain ⟨i,hi,hb⟩ := h
+      have hie : i=n+1 := by
+        by_contra hne
+        exact he ⟨i,by omega,hb⟩
+      subst i
+      refine ⟨n+1,?_,hb⟩
+      intro j hj
+      by_contra hbad
+      exact he ⟨j,by omega,hbad⟩
+
+theorem halts_iff_firstHit {m fam f a c} (H : RawRules m fam f a c)
+    (ht : 1≤c.tail) (k : Nat) :
+    HaltsAfter m k ↔ ∃ n, PrefixSafe n ∧ ¬safe (specStep (sAt n)).2 ∧
+      k=timeAt c fam (n+1) := by
+  classical
+  constructor
+  · intro hk
+    have hb : ∃ n, ¬safe (specStep (sAt n)).2 := by
+      by_contra hh
+      have hs : ∀ n, safe (specStep (sAt n)).2 := by
+        intro n
+        by_contra hn
+        exact hh ⟨n,hn⟩
+      have hn := neverOfAllSafe H ht hs (k+1)
+      rw [hk.2] at hn
+      contradiction
+    obtain ⟨n,hn⟩ := hb
+    obtain ⟨i,hi,hh⟩ := firstHitThrough n ⟨n,Nat.le_refl n,hn⟩
+    exact ⟨i,hi,hh,halting_time_unique m k _ hk (haltAtFirstHit H i hi hh)⟩
+  · intro h
+    obtain ⟨n,hs,hh,rfl⟩ := h
+    exact haltAtFirstHit H n hs hh
+
+def AllSafe : Prop := ∀ n, safe (specStep (sAt n)).2
+
+theorem never_iff_allSafe {m fam f a c} (H : RawRules m fam f a c)
+    (ht : 1≤c.tail) : NeverHalts m ↔ AllSafe := by
+  classical
+  constructor
+  · intro hn n
+    by_contra h
+    obtain ⟨i,hi,hh⟩ := firstHitThrough n ⟨n,Nat.le_refl n,h⟩
+    have hz := haltAtFirstHit H i hi hh
+    have hn' := hn (timeAt c fam (i+1)+1)
+    rw [hz.2] at hn'
+    contradiction
+  · exact neverOfAllSafe H ht
+
+#print axioms halts_iff_firstHit
+#print axioms never_iff_allSafe
 
 #print axioms haltAtFirstHit
 #print axioms neverOfAllSafe
