@@ -73,7 +73,9 @@ theorem grow (n : Nat) :
     exact h5
   have h6 := bridge (rep Q (n+2))
   have h7 := sweepR table 2 [false] [true] Q T 4 right_one (n+2) [true] []
-  have h7' := h7
+  have h7' : run0 table (4*(n+2)) ⟨2,[false,true],[true]++rep Q (n+2)⟩ =
+      some ⟨2,[false]++rep T (n+2)++[true],[true]⟩ := by
+    simpa using h7
   have h8 : run0 table 4 ⟨2,[false]++rep T (n+2)++[true],[true]⟩ =
       some (C (n+3)) := by
     simpa only [C,rep,List.append_assoc] using last (rep T (n+2)++[true])
