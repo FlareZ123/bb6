@@ -1,12 +1,23 @@
 # F126: exact two-pass section reduction
 
-**Machine** `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA`, historical family F126, zero-based representative 174 of `resources/11-29-2026-BB6_holdouts_515.txt`. No whole-machine classification is claimed. The strongest new acceleration is the exact odd-wide two-branch macro below, reducing long stretches of the authentic orbit to an expanding arithmetic recurrence plus a finite run-word stack.
+**Machine** `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA`, historical family F126, zero-based representative 174 of `resources/11-29-2026-BB6_holdouts_515.txt`. No whole-machine classification is claimed. The strongest general reduction is the strict-growth normalized section, which isolates section availability as the only remaining sufficient hypothesis. The odd-wide two-branch macro remains useful for efficient concrete iteration.
 
 ## Source results
 
 - `F126GapDrain.lean` (d1aca7f, [source audit 46301862326](https://github.com/FlareZ123/bb6/actions/runs/46301862326)): arbitrary-tail parity rules for four preceding zeros; even unary length y adds six ones at cost 5y+8, odd y replaces it with 1^6 0^(y-2) 1^3 at cost 5y+10.
 - `F126SweepTransducer.lean` (aeb237d, [accepted audit 46304124022](https://github.com/FlareZ123/bb6/actions/runs/46304124022)): 22 exact lemmas, including both left frames, short gaps, four-zero and implicit blank turns, arbitrary unary right sweeps, and B conversion.
 - `F126RightPass.lean`, `F126LeftPass.lean`, `F126Section.lean` (f2db8f4, 9b7b4c7, 8429d91): arbitrary-length pass relations and section-invariant criterion. Local typechecking used a temporary interface stub for coverage dependencies; the real transitive [source audit 46304637410](https://github.com/FlareZ123/bb6/actions/runs/46304637410) succeeded. The full section criterion is now accepted.
+
+## Strict-growth normalized section
+
+[F126Normalized.lean](F126Normalized.lean), source commit [88465787](https://github.com/FlareZ123/bb6/commit/88465787ba565a93d832cf3cb443e8cc5e0f84f9), locally compiled with Lean 4.36.0-rc2 against the original accepted compiled dependency closure from [audit 46318463579](https://github.com/FlareZ123/bb6/actions/runs/46318463579), artifact 15332552189. All nine exported theorem audits contain only `propext` and/or `Quot.sound`. Fresh pinned source-closure audit dispatched.
+
+Let y be the leading one-run length, initially **20 at primitive clock 374**, tape word [20,1,14]. For every completed ordinary Section, the left pass preserves or increases the oldest buffer atom n ≥ y−1. The final right-pass A action gives at least n+3 ≥ y+2 leading ones; its B action instead gives 1^3 0^(n−2) 1 T. For y≥20, set q=floor((n−10)/4), r=(n−10) mod 4. The established arbitrary-tail odd reset and even batch compose into the exact normalization
+```
+1^3 0^(n-2) 1 T -> 1^(20+6q) 0^r 1 T
+cost = 151 + clock(8,q) = 151 + 108q + 15q(q-1).
+```
+The reset branch satisfies 3y ≤ 2y'+2; both branches give y' ≥ y+2. The indexed normalized reachability theorem gives y_i ≥ 20+2i. The theorem `never_if_sections_total` connects the single remaining hypothesis (existence of an ordinary Section at **every normalized reachable word**) to original-machine NeverHalts. This eliminates the need to prove growth or handle transient three-one heads in the all-time invariant. It does not establish availability of the ordinary Section, hence does not decide F126. The remaining obstruction is short-gap interior runs, in particular repeated F1 shortening.
 
 ## Arithmetic description
 
