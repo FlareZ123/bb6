@@ -6,6 +6,9 @@ open BB6.Agent31F321Density
 open BB6.Agent31F321ArbitraryFar
 set_option maxHeartbeats 1000000
 
+private theorem noEqual {A D R C : Nat} (hf : CounterMove A D R C)
+    (hR : R=4*A+6) (hc : C=1) : A≠D := by cases hf <;> omega
+
 /-- Uniform quantitative obstruction for every non-Equal dangerous-anchor
     producer, including MiddleOdd offsets s>0. No root assumption, no
     bound on the number of interior Far packets. -/
@@ -42,7 +45,7 @@ theorem nearFar_packet_bound {k s r c h j a d A D : Nat}
       rw [Nat.pow_succ] at hp
       rcases hc with hc | hc <;> rw [hc] at hw <;> omega
   · have hj' : 0<j := by omega
-    have hne : A≠D := by cases hf <;> omega
+    have hne : A≠D := noEqual hf rfl rfl
     have hbound := (arbitrary_far_feeder hc hj' h0 hs hf hne
       (by rw [hpow]; exact hd)).1
     have ⟨hf0,hfirst⟩ := packets_first hs hj'
@@ -91,8 +94,13 @@ theorem nearFar_twice {k s r c h j a d A D : Nat}
     0<j ∧ 2^(24*k+21)<2*((24*k+27)*j) := by
   have hb := nearFar_packet_bound hc h0 hs hf hD hd
   dsimp only at hb
+  rw [show 24*k+21+6=24*k+27 by omega] at hb
   have hscale := scale_small k
-  constructor <;> omega
+  constructor
+  · by_cases hj : j=0
+    · subst j; simp at hb; omega
+    · omega
+  · omega
 
 /-- A wider near-Far strip, 4*s≤P, still forces an exponential
     interior Far count at every leading High length. -/
@@ -105,8 +113,13 @@ theorem nearFar_sixteen {k s r c h j a d A D : Nat}
     0<j ∧ 2^(24*k+21)<16*((24*k+27)*j) := by
   have hb := nearFar_packet_bound hc h0 hs hf hD hd
   dsimp only at hb
+  rw [show 24*k+21+6=24*k+27 by omega] at hb
   have hscale := scale_small k
-  constructor <;> omega
+  constructor
+  · by_cases hj : j=0
+    · subst j; simp at hb; omega
+    · omega
+  · omega
 
 /-- Direct literal source-interior form of the offset/Far-count tradeoff. -/
 theorem source_nearFar_bound {k s r c A D : Nat}
