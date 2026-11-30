@@ -79,12 +79,12 @@ jobs:
             path=roots[0]/'TernarySuffixSource.lean'
             audit=subprocess.run(['lean',str(path)],env=env,check=True,text=True,capture_output=True).stdout
             print(audit,flush=True)
-            names=['source_odd_factor_band','source_odd_address_cap','source_odd_valuation_cap','source_even_exit_scaled_eq','source_odd_suffix_envelope','source_ternary_direct_fatal_eq','source_ternary_even_fatal_eq']
+            names=['source_odd_factor_band','source_odd_address_cap','source_odd_valuation_cap','source_even_exit_scaled_eq','source_ternary_even_exit_deficit_band','source_odd_suffix_envelope','source_ternary_direct_fatal_eq','source_ternary_even_fatal_eq']
             for name in names:
               m=re.search(r"'CascadeFastReturn\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
               if not m: raise RuntimeError('missing target '+name)
               if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
-            print('PASS: 7 exact mixed-exit source adapter declarations')
+            print('PASS: 8 exact mixed-exit source adapter declarations')
           else:
             build('EvenParentFatalSource')
             build('OddStreakSource')

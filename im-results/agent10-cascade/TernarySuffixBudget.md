@@ -1,6 +1,53 @@
 # Aggregate ternary precision budget after any high-valuation exit (#746)
 
-**Status:** exact mixed-exit arithmetic and original-source bridge in [TernarySuffixBudget.lean](TernarySuffixBudget.lean) and [TernarySuffixSource.lean](TernarySuffixSource.lean); the targeted pinned Lean 4.36.0-rc2 [CI run 46330628623](https://github.com/FlareZ123/bb6/actions/runs/46330628623) succeeded with the arithmetic-only step skipped and the seven-declaration mixed-source standard-axiom gate passing. The source adapter blob at run head `53fdd6337fef432f153da54fd635c2dbe242a478` is `5c4385214e58d62bbe0201607789d0eda2576a6a`. The p-adic and Subspace Theorem arguments below are paper mathematics, not Lean theorems. No authentic blank-root decision or new Cover.
+**Status:** exact mixed-exit arithmetic and original-source bridge in [TernarySuffixBudget.lean](TernarySuffixBudget.lean) and [TernarySuffixSource.lean](TernarySuffixSource.lean); the targeted pinned Lean 4.36.0-rc2 [CI run 46330628623](https://github.com/FlareZ123/bb6/actions/runs/46330628623) succeeded with the arithmetic-only step skipped and the seven-declaration mixed-source standard-axiom gate passing. The source adapter blob at run head `53fdd6337fef432f153da54fd635c2dbe242a478` is `5c4385214e58d62bbe0201607789d0eda2576a6a`. The p-adic and Subspace Theorem arguments below are paper mathematics, not Lean theorems. The strongest new theorem excludes any next even level exit (fatal or not) at sublinear prior cost after an arbitrary fixed fractional ternary-valuation entry. The new source band declaration `source_ternary_even_exit_deficit_band` is a draft pending focused compiler acceptance. No authentic blank-root decision or new Cover.
+
+## Stronger exit-separation theorem: the next even exit need not be fatal
+
+The prior fatal-suffix result actually excludes **every** even level exit after a cheap suffix of a high-ternary-valuation entry. This is a restriction on the successful orbit, not just on a hypothetical halting endpoint.
+
+**Theorem.** For each fixed eta>0 there are delta>0 and K0 such that, for every genuine level-K entry x0 with v3(x0)>=eta K and K>=K0, if a finite chain of completed successful level exits has aggregate cost H=N+S and its next level exit is even, then H>=delta K. The depth of that next even exit is uncharged. The original direct-fatal obstruction also holds. In particular, the first even level exit after an odd exit with t>=eta J requires linear prior successful cost and must be preceded by at least one odd level exit, for sufficiently large J. All statements are conditional on the starting high-valuation event, not claims that the authentic orbit contains one.
+
+### Exact even-entry band and three-term compression
+
+Let x be the entry at level k, let z be the coordinate after m same-level resets, and let y=(Q(k)+z)/2 be the next even level exit, of level k+1. Put n=m+1 and q=Q(k)-y. The source entry band is G(k)<=z<G(k+1), where G(k+1)=2^(k+4)-v(k); the child satisfies y>=G(k+1). Consequently
+
+    v(k)<q<=2v(k),    q positive even,
+    x+2^n q=Q(k).                                      (E1)
+
+The first inequality follows from Q(k)-z>2v(k); the second from Q(k)-y<=2v(k). Thus q is small for *every* genuine even level exit, not merely the fatal one (which has q=2v(k)). In particular 2^n q<Q(k), so n=O(k). This is an exact source consequence of the accepted even-exit equation and first-failure band, with no simulation or bound on m.
+
+Substitute (E1) in the previously accepted aggregate envelope (B), writing H=N+S, M=T+S, x0=d*3^T and v=v(k):
+
+    d*3^M = D*2^K - q*2^(H+n) + U,
+    D=2^(H+k+4-K)-B,     U=2^H*v-C.                     (E2)
+
+Here 0<D<=2^(H+k+4-K), since
+D*2^K=d*3^M+C+2^H*(2^n*q-v)>0. If H=o(K), k=K+o(K), the coefficients D,q,U have logarithmic size o(K), and the exponents are O(K), independently of n. The nonzero left side has v3>=eta K. The same fixed-three-term sparse dyadic lemma (S) contradicts this. The sequential criterion yields uniform delta,K0. This argument handles even exits whose child is perfectly nonfatal.
+
+### Effective near-maximal initial valuation case
+
+The same explicit bound (L2) below holds for an arbitrary next even level exit, with no charge for n. With E,F,J as in (L2), suppose J>5,000,000 E F^4. Its proof already bounds the nonzero difference U-d*3^M by v2(U-d*3^M)<=A=2000 E F²<K. By (E2), H+n+v2(q)<=A, hence n<=A. Rewrite (E2) as d*3^M=D*2^K-U2 with U2=C+2^H*(2^n*q-v)>0. Since q<=2v<16J+32 under the assumed small-cost inequalities, U2<=2^(2H+ell+n+1). Both coefficients are <=2^(2E+n), and 2E+n<=2E+A<J. The same p=3 application of (V) yields J/2<=T<=1000(2E+n)F²<2,500,000 E F^4<J/2. This proves the claimed effective extension; no new logarithmic-form constant is needed.
+
+### Two other large events excluded before the budget is spent
+
+There is also a useful non-effective separation from near-maximal *successful odd exits*. With the same high-valuation start and H=o(K), let the next exit be odd at level k after m same-level resets, n=m+1, valuation t and odd parameter d1. Neither n=k-o(K) nor t=k-o(K) can occur on an unbounded sequence. In fact:
+
+* For n near k, put q=(Q(k)-x)/2^n. The exact same-level deficit formula makes q a positive odd integer, and log2 q<=k+5-n=o(K). Identity (E2) still holds (q need not be <=2v); D is bounded in absolute value by 2^(2H+5) for sufficiently large K, using B*2^K<=2^H*x<2^H*Q(k) and v<2^K. The three-term lemma again contradicts v3(d*3^M)>=eta K.
+* For t near k, the strict source band gives d1<2^(k-t+3), so d1 has subexponential height. The exact odd equation 2^(n+t+1)*d1=x+(2^n-1)*Q(k) yields
+
+      d*3^M = D*2^K + d1*2^(H+n+t+1)
+               - 2^(H+n+k+4) - v*2^(H+n) + U.
+
+  There are only five dyadic terms, with subexponential coefficients and O(K) exponents even if n is large. Applying (S) with five terms gives the contradiction.
+
+Equivalently, there are positive eta-dependent constants c,K1 such that if H<=cK and K>=K1, every next successful odd exit has n<=(1-c)k and t<=(1-c)k (reduce c if necessary). This does not bound general intermediate n or t by o(K).
+
+### Fixed-number-of-odd-exits corollary without a cost assumption
+
+Before an arbitrary even level exit, the preceding entry x=Q(k)-2^n q has a three-term dyadic representation with O(k) exponents and O(log k)-height coefficients by (E1). Therefore v3(x)=o(k) uniformly by (S). The backward induction of [SublinearFatalValuations.md](SublinearFatalValuations.md#3-induction-backwards-through-an-arbitrary-fixed-number-of-odd-exits) applies with this new terminal base, not only the fatal F1/F2 bases. For every fixed r, the last r odd exits before **any** sufficiently high even level exit must all have t=o(their source level), uniformly; at most one intervening even level exit occurs between consecutive odd exits at high levels by the accepted no-consecutive-even theorem. In particular any fixed positive fractional high-valuation odd exit forces an unbounded number of subsequent odd level exits before the next even exit, regardless of the cost of those exits.
+
+These necessary conditions change the structure of the remaining root problem: high ternary precision cannot be cheaply refreshed by an even entry, and cannot be immediately followed by another near-maximal odd valuation. They do not prove a global upper bound on the cost or guarantee any high-valuation events on the authentic root. The new analytic assertions are paper arguments; the extended source lemma below is a compiler-preflight draft until its pinned acceptance check passes. The already accepted seven-declaration adapter remains valid.
 
 ## Main theorem: arbitrary positive fractional ternary valuation
 
@@ -50,7 +97,7 @@ Both are effective linear-budget exclusions for T≥eta K, since r(11+ln(1/r))²
 
 The already accepted source adapter constructs the exact aggregate envelope after an arbitrary genuine odd exit and transports both fatal terminal shapes. For an arbitrary starting level entry the same envelope follows directly from `source_ternary_chain` and `chain_envelope` after factoring x0. The new asymptotic conclusion uses an external Subspace Theorem and is not kernel checked; the effective refinements use the externally derived (V). The actual root could have only low ternary valuations, or spend linear cost between high-valuation entries and a fatality. Thus no all-time root decision follows.
 
-## Stronger theorem: linear aggregate-cost obstruction
+## Explicit theorem: linear aggregate-cost obstruction
 
 Keep the original literal, coordinates, initial exit and successful mixed suffix of the theorem below, with
 `E = g+H+ceil(log2(16J+32))+10`.

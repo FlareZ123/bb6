@@ -164,6 +164,57 @@ theorem source_even_exit_scaled_eq (entry h u m : Nat)
   rw [Nat.mul_add]
   omega
 
+/-- Exact narrow deficit band of every genuine even level exit, not only a
+    fatal even exit. The entire preceding same-level run remains unbounded. -/
+theorem source_ternary_even_exit_deficit_band (entry h u m : Nat)
+    (hp : SameLevelPath (firstFailIndex entry) entry h m)
+    (ho : bitOutcome h=some u)
+    (heven : (h+firstFailIndex h)%2=0)
+    (hlevel : firstFailIndex u=firstFailIndex entry+1) :
+    let k := firstFailIndex entry
+    ∃ q : Nat, CascadeTernaryBudget.v k < q ∧
+      q ≤ 2*CascadeTernaryBudget.v k ∧ q%2=0 ∧
+      (2*entry+5)+2^(m+1)*q=CascadeTernaryBudget.Q k := by
+  let k := firstFailIndex entry
+  have hk := same_level_path_last k entry h m hp
+  have heven' : (h+k)%2=0 := by simpa only [hk] using heven
+  have hlast := bitOutcome_even_deficit_halves h k u hk heven' ho
+  have hpath := same_level_path_exact_deficit k entry h m hp
+  have hpre := (firstFailIndex_spec h).2
+  rw [hk] at hpre
+  have hentry := (firstFailIndex_spec entry).2
+  change entry+k+5<8*2^k at hentry
+  have hpost := even_edge_below_eight h u ho heven
+  rw [hk] at hpost
+  have hlow := firstFailIndex_low u
+  rw [hlevel] at hlow
+  change 4*2^(k+1)≤u+(k+1)+4 at hlow
+  rw [Nat.pow_succ] at hlow
+  let D0 := deficitAt k entry
+  let D := deficitAt k u
+  have hpreD : deficitAt k h+h=8*2^k+k := by
+    dsimp [deficitAt]; omega
+  have hpostD : D+u=8*2^k+k := by
+    dsimp [D,deficitAt]; omega
+  have hD : D0=2^(m+1)*D := by
+    change D0=2^m*deficitAt k h at hpath
+    rw [hpath,hlast,Nat.pow_succ]
+    ac_rfl
+  have hqlo : CascadeTernaryBudget.v k<2*D := by
+    change 2*k+5<2*D
+    change deficitAt k h=2*D at hlast
+    omega
+  have hqhi : 2*D≤2*CascadeTernaryBudget.v k := by
+    change 2*D≤2*(2*k+5)
+    omega
+  have hpow : 2^(k+4)=16*2^k := by
+    rw [Nat.pow_add,show (2:Nat)^4=16 by decide,Nat.mul_comm]
+  have hD0eq : 2*D0+(2*entry+5)=CascadeTernaryBudget.Q k := by
+    dsimp [D0,deficitAt,CascadeTernaryBudget.Q,CascadeTernaryBudget.v]
+    rw [hpow]; omega
+  have hscale : 2^(m+1)*(2*D)=2*D0 := by rw [hD]; ac_rfl
+  exact ⟨2*D,hqlo,hqhi,by omega,by rw [hscale]; omega⟩
+
 /-- Every successful even level exit has exactly the abstract exit equation. -/
 theorem source_even_budget_exit (entry h u m : Nat)
     (hp : SameLevelPath (firstFailIndex entry) entry h m)
@@ -280,6 +331,7 @@ theorem source_ternary_even_fatal_eq (entry z u r : Nat)
 #print axioms source_odd_address_cap
 #print axioms source_odd_valuation_cap
 #print axioms source_even_exit_scaled_eq
+#print axioms source_ternary_even_exit_deficit_band
 #print axioms source_odd_suffix_envelope
 #print axioms source_ternary_direct_fatal_eq
 #print axioms source_ternary_even_fatal_eq
