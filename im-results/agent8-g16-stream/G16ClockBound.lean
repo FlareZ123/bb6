@@ -296,5 +296,112 @@ theorem section_cost {c : Clock} (H : Bounded c) (fam : Bool)
       have hsum : (16*M)*M+(16*M)*M=(32*M)*M := by rw [← Nat.add_mul]; congr 1; omega
       omega
 
+/-- The sum of the arithmetic stack is exactly linear until the first hit. -/
+theorem top_mass (fuel p : Nat) (hf : p≤fuel) (hp : 1≤p) (hn : noPower p) :
+    (top fuel p).sum=p+4 := by
+  induction fuel generalizing p with
+  | zero => omega
+  | succ fuel ih =>
+    rw [top]
+    by_cases he : p%2=0
+    · rw [if_pos he]
+      have h2 : p≠2 := fun h => hn ⟨2,by simp [h]⟩
+      have hr := ih (p/2-1) (by omega) (by omega) (noPower_even he hn)
+      simp only [List.sum_cons,hr]
+      omega
+    · rw [if_neg he]
+      simp
+      omega
+
+theorem carry_mass (r x : Nat) (t : List Nat) (hr : 2≤r)
+    (hv : Valid (x::t)) (hs : safe (specCarry r (x::t)).2) :
+    (specCarry r (x::t)).1.sum=r+x+t.sum+6 := by
+  induction t generalizing r x with
+  | nil =>
+    by_cases he : r%2=0
+    · have hn : noPower (x+r/2) := by simpa [specCarry,he,safe] using hs
+      have h := top_mass (x+r/2) (x+r/2) (by omega) (by omega) hn
+      simp only [specCarry,he,ite_true,List.sum_cons,List.sum_nil,h]
+      omega
+    · simp [specCarry,he]
+      omega
+  | cons q ll ih =>
+    by_cases he : r%2=0
+    · have hx : 3≤x := hv.1
+      have hn : safe (specCarry (x+r/2-2) (q::ll)).2 := by
+        simpa [specCarry,he] using hs
+      have h := ih (x+r/2-2) q (by omega) hv.2 hn
+      simp only [specCarry,he,ite_true]
+      change ((r/2+2)::(specCarry (x+r/2-2) (q::ll)).1).sum=_
+      simp only [List.sum_cons,h]
+      omega
+    · simp [specCarry,he]
+      omega
+
+theorem step_mass (s : List Nat) (hv : Valid s) (hl : 2≤s.length)
+    (hs : safe (specStep s).2) : (specStep s).1.sum=s.sum+8 := by
+  cases s with
+  | nil => simp at hl
+  | cons x t =>
+    cases t with
+    | nil => simp at hl
+    | cons q ll =>
+      have h := carry_mass (x+2) q ll (by omega) hv.2 hs
+      change (specCarry (x+2) (q::ll)).1.sum=(x::q::ll).sum+8
+      rw [h]
+      simp only [List.sum_cons]
+      omega
+
+theorem at_mass (n : Nat) (hs : PrefixSafe n) : (sAt n).sum=19+8*n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have hp : PrefixSafe n := fun i hi => hs i (by omega)
+    have hv := atValid n hp
+    have h := step_mass _ hv.1 hv.2 (hs n (by omega))
+    rw [sAt,h,ih hp]
+    omega
+
+theorem section_at {c : Clock} (H : Bounded c) (fam : Bool) (n : Nat)
+    (hs : PrefixSafe n) :
+    (clockStep c fam (sAt n)).cost+1≤32*(39+8*n)*(39+8*n) := by
+  have hv := atValid n hs
+  have h := section_cost H fam (sAt n) hv.1 hv.2
+  rw [at_mass n hs,show 19+8*n+20=39+8*n by omega] at h
+  exact h
+
+/-- Bound every cumulative clock by the maximum section charge times
+    the number of sections. This is valid at the first unsafe section too. -/
+theorem time_bound {c : Clock} (H : Bounded c) (fam : Bool) (n : Nat)
+    (hs : PrefixSafe n) :
+    timeAt c fam (n+1)+1≤1411+(n+1)*(32*(39+8*n)*(39+8*n)) := by
+  let P := fun i : Nat => 32*(39+8*i)*(39+8*i)
+  have hmono : ∀ i j, i≤j → P i≤P j := by
+    intro i j h
+    have hb : 39+8*i≤39+8*j := by omega
+    exact Nat.mul_le_mul (Nat.mul_le_mul_left 32 hb) hb
+  change timeAt c fam (n+1)+1≤1411+(n+1)*P n
+  induction n with
+  | zero =>
+    have h := section_at H fam 0 hs
+    have h0 := H.start
+    change timeAt c fam 0+(clockStep c fam (sAt 0)).cost+1≤_
+    rw [timeAt]
+    simp only [Nat.zero_add,Nat.one_mul]
+    change (clockStep c fam (sAt 0)).cost+1≤P 0 at h
+    omega
+  | succ n ih =>
+    have hp : PrefixSafe n := fun i hi => hs i (by omega)
+    have h := ih hp
+    have hsec := section_at H fam (n+1) hs
+    change (clockStep c fam (sAt (n+1))).cost+1≤P (n+1) at hsec
+    have hm := Nat.mul_le_mul_left (n+1) (hmono n (n+1) (by omega))
+    rw [timeAt]
+    rw [show n+1+1=n+1+1 by rfl,Nat.add_mul,Nat.one_mul]
+    omega
+
+#print axioms at_mass
+#print axioms time_bound
+
 #print axioms section_cost
 end G16ClockBound
