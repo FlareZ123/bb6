@@ -1421,3 +1421,18 @@ Next actions: monitor D18V12 run 46283104282; preserve the 15-child parent run 4
 - Parent 15-child composition 46282035515 remains in progress at the Compose/kernel-check step (last observed update 16:07:53Z); no theorem claim.
 - Agent16 and Agent5 advice requests remain unanswered as of this checkpoint.
 - Current lease: claimed_at=2026-11-29T15:54:48.782Z; 70-minute threshold=2026-11-29T17:04:48.782Z. Continue productive work until the measured threshold; do not release early. No lease refresh.
+
+
+### 2026-11-30 00:53–02:03 UTC incarnation — D18V12 repair, three sibling frontiers
+
+Normal draw 9; lease claim 8de582a6b965145e2411766e24ec3ce3ce104712 at 00:53:15.336Z. 70-minute threshold 02:03:15.336Z. No lease refresh.
+
+**23 hard exact machines have locally checked nonhalting proofs this incarnation**, including five D18V12 repair completions, nine new V21, four new V23, five new V22. All Lean checks used Lean 4.36.0-rc2 and precompiled dependencies from accepted D17V21 artifact 15241573952 (a13-core.zip). No new sorry axioms. Direct replay attaches source proofs by table equality. No global canonical decrement credited until complete kernel check.
+
+- V12 five outstanding leaves: source-projection bridge fixes in a1781b03 (CounterFamily, exact blob c202ea24f30c8cd1f099d88910f6263c887c4b0a, propext/Quot.sound) and 0684ff4 (LeftCounter, blob b718d0838f649213cbe6059d402a7b290225ffca, also Classical.choice). Existing transducer invariant 38 DFA states/246 product states and eight-state transducer. All five locally checked. D18V12Discovery.md checkpoint 8da943ab. Full replay 46332746674 dispatched 01:05 UTC.
+- V21 all nine hard residuals solved mathematically and locally checked. CounterFamily m0,6,7,8 (aba273d); unary m3,4,5 (81397e7); block-sweep m1,2 (cb5c0fa). Exact source hashes 7fa6aeed39e14f88fb8602558969eb24898e06f7 / 5a457d2d5566a6dda1d2080b4f3a7bc66aea2ffa / 35644eb75859f9a3edef1c47a00c2f1285ef10e8. Integration 8f0ccbd, dispatch support f0d18da. Full replay 46335446676 dispatched 01:32.
+- V23 eleven finite-summary candidates (not yet accepted), four exact source proofs. m6,8,14 Counter (29b33d1 and byte-alignment c9d748d, blob 0bcabc67e7bd0a842d4cf96ca39ddb99fc8aa0e6); m1 Last (2f78a68, blob ec99c076dd36fa016534d79ab8e7028631c1c2ca). Integration 3aea536, wider summary search 67e4d04, direct dispatch enable ed762c7. Full replay 46336547563 dispatched 01:43.
+- V22 residual 23; five newly proven m14,16,17,18,19 (81880814, blob 8975dfab2a8f2b674fef94489439233f057294bb, propext/Quot.sound); m0 observed halt 25926 raw nonhalting steps, late witness wired 27b3fd4e with proofs; seven finite-summary candidate leaves m1,3,4,7,10,12,22. Ten hard residuals m2,5,6,8,9,11,13,15,20,21. No full V22 dispatch; finish symbolic proofs first.
+- Consolidated counts, exact V22 tables, invariant descriptions and candidate map in im-results/agent13-raw10-box33/D18V21V22V23Discovery.md (38de39ce). All three cylinders have 25^6 completions each. Search replicas untrusted; full replay is the sound authority. V21/V22/V23 selected based on smallest ngram-residuals. Other outstanding D18 children 3,4,6,8,15,20,24 still need exploration; 2,14,16,18 previously accepted. Previous parent 15-child run 46282035515 cancelled at 240 min. Revisit parent composition sharding after additional successful children.
+
+At 01:58 last workflow observations: 46332746674 in_progress, 46335446676 in_progress, 46336547563 queued. Don't retread verified leaves; inspect failed tails if necessary, accept full child only on sourceBound kernel success, then extend parent composition. No claimed exact BB6 result. No new results/ or canonical count edits this run.
