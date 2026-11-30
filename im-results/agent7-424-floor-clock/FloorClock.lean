@@ -85,17 +85,19 @@ def burst (a d : Nat) : State :=
   else stripNext a 0 d
 
 theorem burst_reach (a d : Nat) : Reach (.a a 0 d) (burst a d) := by
-  have h := stripNext_reach a 0 d
-  unfold burst
-  split
-  · split
-    next a' c' d' e =>
-      rw [e] at h
-      exact Reach.trans h (stripNext_reach a' c' d')
-    next s e =>
-      rw [e] at h
-      exact h
-  · exact h
+  by_cases h0 : a%2=0
+  · cases h1 : stripNext a 0 d with
+    | a a' c' d' =>
+      have h := stripNext_reach a 0 d
+      rw [h1] at h
+      simpa [burst,h0,h1] using Reach.trans h (stripNext_reach a' c' d')
+    | run a' =>
+      have h := stripNext_reach a 0 d
+      simpa [burst,h0,h1] using h
+    | halt =>
+      have h := stripNext_reach a 0 d
+      simpa [burst,h0,h1] using h
+  · simpa [burst,h0] using stripNext_reach a 0 d
 
 theorem burst0 (k d : Nat) :
     burst (4*k) d =
@@ -203,28 +205,26 @@ theorem clock_eq (z B : Nat) (hz : 6 ≤ z) (hb : e z ≤ B) :
     have h3 : left (znext z)=6*k+8 := by simp only [left,h1,h0,znext,e,k] at *; omega
     have h4 : 3*znext z-17=6*k+7 := by simp only [left,h0,znext,e,k] at *; omega
     rw [h2,h0,Nat.sub_zero,burst0]
-    simp only [clock,w,h0,h1,Nat.sub_zero,Nat.add_zero,enc,h3,terminal,h,if_pos rfl,h4]
-    split <;> rename_i hh
+    by_cases hh : 3 ≤ B
     · have b0 : B ≠ 0 := by omega
       have b1 : B ≠ 1 := by omega
       have b2 : B ≠ 2 := by omega
-      simp [b0,b1,b2]
+      simp [clock,w,h0,h1,enc,h3,terminal,h,h4,hh,b0,b1,b2]
     · have q : B=0 ∨ B=1 ∨ B=2 := by omega
-      rcases q with rfl|rfl|rfl <;> rfl
+      rcases q with rfl|rfl|rfl <;> simp [clock,w,h0,h1,enc,h3,terminal,h,h4]
   · have h0 : e z=1 := by simp only [e]; omega
     have h1 : e (znext z)=1 := by simp only [e,znext]; omega
     have h2 : left z=4*k+1 := by omega
     have h3 : left (znext z)=6*k+7 := by simp only [left,h1,h0,znext,e,k] at *; omega
     have h4 : 3*znext z-15=6*k+6 := by simp only [left,h0,znext,e,k] at *; omega
     rw [h2,h0,burst1]
-    simp only [clock,w,h0,h1,enc,h3,terminal,h,if_neg (by decide : (1:Nat)≠0),if_pos rfl,h4]
-    split <;> rename_i hh
+    by_cases hh : 3 ≤ B
     · have b0 : B-1 ≠ 0 := by omega
       have b1 : B-1 ≠ 1 := by omega
-      simp [b0,b1]
+      simp [clock,w,h0,h1,enc,h3,terminal,h,h4,hh,b0,b1]
       omega
     · have q : B=1 ∨ B=2 := by omega
-      rcases q with rfl|rfl <;> rfl
+      rcases q with rfl|rfl <;> simp [clock,w,h0,h1,enc,h3,terminal,h,h4]
   · have h0 : e z=0 := by simp only [e]; omega
     have h1 : e (znext z)=1 := by simp only [e,znext]; omega
     have h2 : left z=4*k+2 := by omega
@@ -232,30 +232,28 @@ theorem clock_eq (z B : Nat) (hz : 6 ≤ z) (hb : e z ≤ B) :
     have h4 : 3*znext z-20=6*k+7 := by simp only [left,h0,znext,e,k] at *; omega
     have h5 : 3*znext z-15=6*k+12 := by simp only [left,h0,znext,e,k] at *; omega
     rw [h2,h0,Nat.sub_zero,burst2]
-    simp only [clock,w,h0,h1,enc,h3,terminal,h,if_neg (by decide : (2:Nat)≠0),if_neg (by decide : (2:Nat)≠1),if_pos rfl,h4,h5]
-    split <;> rename_i hh
+    by_cases hh : 4 ≤ B
     · have b0 : B ≠ 0 := by omega
       have b1 : B ≠ 1 := by omega
       have b2 : B ≠ 2 := by omega
       have b3 : B ≠ 3 := by omega
-      simp [b0,b1,b2,b3]
+      simp [clock,w,h0,h1,enc,h3,terminal,h,h4,h5,hh,b0,b1,b2,b3]
       omega
     · have q : B=0 ∨ B=1 ∨ B=2 ∨ B=3 := by omega
-      rcases q with rfl|rfl|rfl|rfl <;> rfl
+      rcases q with rfl|rfl|rfl|rfl <;> simp [clock,w,h0,h1,enc,h3,terminal,h,h4,h5]
   · have h0 : e z=1 := by simp only [e]; omega
     have h1 : e (znext z)=0 := by simp only [e,znext]; omega
     have h2 : left z=4*k+3 := by omega
     have h3 : left (znext z)=6*k+8 := by simp only [left,h1,h0,znext,e,k] at *; omega
     have h4 : 3*znext z-17=6*k+7 := by simp only [left,h0,znext,e,k] at *; omega
     rw [h2,h0,burst3]
-    simp only [clock,w,h0,h1,Nat.add_zero,enc,h3,Nat.sub_zero,terminal,h,if_neg (by decide : (3:Nat)≠0),if_neg (by decide : (3:Nat)≠1),if_neg (by decide : (3:Nat)≠2),h4]
-    split <;> rename_i hh
+    by_cases hh : 2 ≤ B
     · have b0 : B-1 ≠ 0 := by omega
-      simp [b0]
+      simp [clock,w,h0,h1,enc,h3,terminal,h,h4,hh,b0]
       omega
     · have q : B=1 := by omega
       subst B
-      rfl
+      simp [clock,w,h0,h1,enc,h3,terminal,h,h4]
 
 theorem clock_reach (z B : Nat) (hz : 6 ≤ z) (hb : e z ≤ B) :
     Reach (enc z B) (clock z B) := by
