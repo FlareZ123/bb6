@@ -122,3 +122,22 @@ Indeed the unreduced residue F+1-h_k-2l_k-2^k is negative and >-3*2^k; adding tw
 It agreed on the complete candidate lists for 3,000 generated words (245,174 total conservative cutoff positions), including the k=51 late exception. [periodic-pair-root.js](periodic-pair-root.js) reconstructs the exact prepared pair driver after the geometric birth digits have been absorbed into the lower transducer, and then classifies *every possible prepared pair* for that fixed lower driver. [Receipt](periodic-pair-root-35.json): 34 drivers, 3,648,459 total cutoff positions; largest period 360,479 active groups, largest cutoff 1,447,642. At births **19, 26, 34 the complete candidate set is empty**: for each of these three particular infinite drivers, no initial pair (x,x-3), x>=4, can ever have a power-of-two gate at its next carry, regardless of its magnitude or delay. On 14 of 34 drivers the authentic first-even index is not in the complete candidate set; 20 remain possible at their actual index as expected from earlier single-pair experiments. The other prepared hits are possibilities, not actual hits. Run `node periodic-pair-root.js 35 5000000` from this directory to regenerate the receipt.
 
 This is a stronger universal-in-x conclusion at the three listed birth phases than a local residue exclusion along the observed trajectory. It does not close G16 globally: after the next safe split the lower driver is changed. A future invariant must account for that change, not infer global closure from the three empty candidate sets.
+
+## 7. Sharper dyadic factor and short certificates
+
+The periodic coefficient A in (2) has exact 2-adic valuation r, not merely A≠0. In fact W_W≡W_r mod 2^r and H≡-1 mod 2^r, so
+
+    t_r=(W_W+H W_r)/2^r
+
+is always integral. Hence A=2^r C_r with C_r=2t_r+H(1+2l) odd. Equation (2) is therefore exactly
+
+    L=H 2^j+2^k C_r, C_r odd.
+
+The separation proof works with exponent k rather than b, so the sufficient cutoff can be tightened to 2^K>2^(2N) B(K+2^(p+2)+2). For L≠0, a general dyadic separation lemma suffices: if |L|(H+1)<2^k and L=H2^j+2^k C, then j<k, 2^j divides L, and |2^k C|<=|L|+H 2^j<2^k, forcing C=0. This does not even require H odd. Here C_r is odd, contradiction. The older conservative cutoff (3) remains valid and is used in the existing saved root receipt.
+
+Two independent short certificates avoid scanning a potentially huge number of groups:
+
+1. In the bit-stream algorithm of section 6, after the first 1-to-0 transition entirely in the high bit segment, all future prefixes through the declared K are impossible: the high segment contains both bits, is not 0*1*, and can never satisfy any of the three required patterns. The current top bit must first be moved into the lower high segment, so test its current position before stopping. Only the prefix up to this witness needs inspection.
+2. Let B bound the period masses, and suppose N>bitlen(B). If H divides W_W then W_W=(2^N-1)z with 4<=z<=B, and its N low bits are those of 2^N-z. Every bit at position >=bitlen(B) and <N is one. Thus a single zero bit at such a position, computed from the first few period masses by the weighted-bit recurrence, certifies H does not divide W_W. This rules out *all* late exceptions without constructing the full weighted sum or inspecting the entire period.
+
+Together these yield finite certificates for the empty candidate set in which the numeric evidence can be only O(log(KB)) groups of the start and period, plus the certified periodic-driver description and mass bound. The method does not remove the requirement to establish the authentic periodic-driver description itself.
