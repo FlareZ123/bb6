@@ -172,3 +172,5 @@ positive representative of every resulting ray is already in the domain
 of each uniform rule. This covers k>=0, not just k>=1. Thus the result is
 both necessary and sufficient within the prepared domain, not merely
 five examples. Reproduce with node all-minimal.js.
+
+The final all-five probe extended the authentic prefix to 6,801,798 odd eras (945 uniform classes, 4,036,410-bit counter, tail [2], n mod64=3). No halt or shortest-path class match was found; the best 2-adic agreement remains 21. Reproduce: `node chunk-search.js 6801798 512 probe`. All five target residues share 6871947657 modulo 2^33, permitting the inexpensive early filter used in the final probe.
