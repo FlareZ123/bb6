@@ -16,6 +16,11 @@ on:
         required: false
         default: false
         type: boolean
+      affine_split_only:
+        description: Compile exact source interval and low-bit certificate lemmas
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -33,7 +38,7 @@ jobs:
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check new arithmetic
-        if: ${{ !inputs.ternary_suffix_only && !inputs.depth_free_only }}
+        if: ${{ !inputs.ternary_suffix_only && !inputs.depth_free_only && !inputs.affine_split_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -55,6 +60,7 @@ jobs:
         env:
           TERNARY_ONLY: ${{ inputs.ternary_suffix_only }}
           DEPTH_FREE_ONLY: ${{ inputs.depth_free_only }}
+          AFFINE_SPLIT_ONLY: ${{ inputs.affine_split_only }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -80,7 +86,17 @@ jobs:
             subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True)
             active.remove(name)
             done.add(name)
-          if os.environ.get('DEPTH_FREE_ONLY') == 'true':
+          if os.environ.get('AFFINE_SPLIT_ONLY') == 'true':
+            build('AffineSplitSource')
+            audit=subprocess.run(['lean',str(roots[0]/'AffineSplitSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
+            print(audit,flush=True)
+            names=['unified_bitOutcome','low_leaf_sound','interval_low_leaf']
+            for name in names:
+              m=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+              if not m: raise RuntimeError('missing target '+name)
+              if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
+            print('PASS: 3 exact source interval/low-bit declarations')
+          elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
             build('DepthFreeSource')
             audit=subprocess.run(['lean',str(roots[0]/'DepthFreeSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
             print(audit,flush=True)

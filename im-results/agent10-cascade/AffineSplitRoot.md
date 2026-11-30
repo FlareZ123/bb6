@@ -56,3 +56,13 @@ These first four runs used the identical arithmetic with the final nonfatal endp
 ## Next useful direction
 
 Use the fast exact simulator to obtain a large authentic valuation/deficit history and design a compressed proof checker or a genuine all-time invariant. Do not treat the observed absence of even exits or finite valuation maximum as inductive facts. A source-adapted modular/interval leaf theorem and recursive checker can connect exact traces to the verified source equations; running C++ alone does not discharge that obligation.
+
+## 500 million reset run
+
+Completed locally with the guarded exact implementation on 2026-11-30:
+
+```
+steps=500000000 level=389267655 bits=389267659 odd=249985530 odd_level_exits=249985530 even_level_exits=3 max_t=29 total_denominator_bits=999981010 final_low64=0xe7fd8817b6179381 seconds=368.475
+```
+
+The finite computation still sees only the three initial even level exits. No all-time extrapolation is asserted. The exact source leaf bridge is in AffineSplitSource.lean; its CI audit is pending. This run is not a kernel-checked certificate trace.
