@@ -5,8 +5,8 @@
  * source-proved D0CapGrammar / D0CapRestart constructors.
  *
  * Two exact restart families are fused into the graph: a first-pass
- * output starting 111100 (plainFour 0 reparse), or an augFour 0
- * first pass whose four output ones are fed to the plain mode.
+ * output starting 111100 (plainFour 0 reparse), or a first pass
+ * of arbitrary augTwoNormal 0 carries ending in augFour 0.
  * Other restarts require optional bounded-depth composition.
  * Failure to accept is inconclusive.
  */
@@ -249,7 +249,7 @@ function lengthCertificate(t=transducer()){
  const q=[],seen=new Set(),increments=new Set();let lo=0,hi=0;
  function add(v,d,ib,ob){
    if(!live[v])return;
-   if(d< -1||d>16)throw Error("lag violated: "+[v,d,ib,ob]);
+   if(d< -1||d>18)throw Error("lag violated: "+[v,d,ib,ob]);
    const k=[v,d,ib,ob].join(",");
    if(!seen.has(k)){seen.add(k);q.push([v,d,ib,ob])}
  }
