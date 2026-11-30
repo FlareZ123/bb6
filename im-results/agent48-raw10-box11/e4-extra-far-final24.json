@@ -1,0 +1,74 @@
+{
+  "status": "finite closure checked in JS; Lean source acceptance pending",
+  "params": [
+    "width",
+    "cap",
+    "mod",
+    "depth",
+    "reflect"
+  ],
+  "rows": [
+    {
+      "b": 24,
+      "i": 7,
+      "table": [
+        8,
+        2,
+        11,
+        24,
+        17,
+        13,
+        11,
+        18,
+        4,
+        9,
+        20,
+        25
+      ],
+      "params": [
+        7,
+        2,
+        3,
+        4,
+        false
+      ],
+      "stats": [
+        313,
+        880,
+        1084,
+        40
+      ]
+    },
+    {
+      "b": 24,
+      "i": 47,
+      "table": [
+        8,
+        20,
+        11,
+        24,
+        17,
+        13,
+        11,
+        19,
+        4,
+        9,
+        2,
+        25
+      ],
+      "params": [
+        7,
+        2,
+        2,
+        5,
+        true
+      ],
+      "stats": [
+        480,
+        1517,
+        1957,
+        5
+      ]
+    }
+  ]
+}
