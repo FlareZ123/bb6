@@ -129,9 +129,7 @@ jobs:
             elif [[ '${{ inputs.branch }}' == OneLBOneRA ]]; then
               cp "$d/"{BlockPair.template.lean,Raw30OneLBOneRAMacro0.lean,Raw30OneLBOneRAMacro1.lean} "$w/"
               cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
-            elif [[ '${{ inputs.branch }}' == OneLBZeroRE ]]; then
-              cp "$d/alternating_run_cert.py" "$w/"
-            elif [[ '${{ inputs.branch }}' == OneLBOneLA || '${{ inputs.branch }}' == OneLBZeroLE || '${{ inputs.branch }}' == OneLBOneLE || '${{ inputs.branch }}' == OneLBOneRE ]]; then
+            elif [[ '${{ inputs.branch }}' == OneLBZeroRE || '${{ inputs.branch }}' == OneLBOneLA || '${{ inputs.branch }}' == OneLBZeroLE || '${{ inputs.branch }}' == OneLBOneLE || '${{ inputs.branch }}' == OneLBOneRE ]]; then
               cp "$d/"{BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30OneLBRecursiveGrowth.lean} "$w/"
               cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
             elif [[ '${{ inputs.branch }}' == OneLBZeroLA ]]; then
