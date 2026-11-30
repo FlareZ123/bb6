@@ -1275,6 +1275,7 @@ jobs:
             *ExtraC.lean) tags=(LA10LF LA11LA LA11RE);;
             *ExtraD.lean) tags=(LA11LB);;
             *ExtraE.lean) tags=(LA11RA LA11RF);;
+            *ExtraF.lean) python im-results/agent9-raw55-re/recover_la11lf.py; tags=(LA11LF);;
             *) exit 1;;
           esac
           for tag in "${tags[@]}"; do
@@ -2504,7 +2505,11 @@ jobs:
           fi
           if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55LA1Extra*.lean ]]; then
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
-            if [[ "$PROOF_ROOT" == *Raw55LA1ExtraE.lean ]]; then
+            if [[ "$PROOF_ROOT" == *Raw55LA1ExtraF.lean ]]; then
+              provenance+=(--provenance-input im-results/agent9-raw55-re/la11lf_candidate.json)
+              provenance+=(--provenance-input im-results/agent9-raw55-re/recover_la11lf.py)
+              provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LA11LFSweep.lean)
+            elif [[ "$PROOF_ROOT" == *Raw55LA1ExtraE.lean ]]; then
               provenance+=(--provenance-input im-results/agent9-raw55-re/la1_ra_rf.json.gz.b64)
               provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LA11RACounter.lean)
             else
@@ -3167,6 +3172,7 @@ jobs:
             im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean
             im-results/agent10-raw46-c1rb/generated/
             im-results/agent8-g16-stream/generated/
+            im-results/agent9-raw55-re/la11lf_candidate.json
           if-no-files-found: ignore
           retention-days: 30
 
