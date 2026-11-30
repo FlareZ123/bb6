@@ -76,7 +76,22 @@ def emit(table,w,ld,rd,label,cap=20000):
     data=[vec(lis(f'({old},{sym(x)})' for old,x in sorted(edges[side][i])) for i in range(len(states[side]))) for side in range(2)]
     data+=[vec(lis(f'⟨⟨{q},{b(d)},{sym(a)},{r}⟩,{dst}⟩' for q,d,a,r,dst in sorted(rows[i])) for i in range(len(states[0])))]
     lines.append('def C : Cert := ⟨'+','.join(data)+'⟩')
-    lines += ['theorem zeroL : (0,Sym.zero) ∈ atEdge C.left 0 := by decide','theorem zeroR : (0,Sym.zero) ∈ atEdge C.right 0 := by decide','theorem rows_ok : C.rowsCheck M = true := by decide','theorem entry_ok : C.Invariant blockBlank := by','  exact ⟨0,0,rfl,rfl,by decide⟩','theorem entry : run M 0 primBlank = some blockBlank.render := by','  rw [render_blank]; rfl','theorem never (m : BB6Coverage.Machine) (hm : BB6Coverage.compatible table m) :','    BB6Coverage.NeverHalts m :=','  transfer_never M m hm (C.forever_from_entry M zeroL zeroR rows_ok blockBlank entry_ok 0 entry)','#print axioms never',f'end {ns}']
+    # Split kernel reduction into independently checked row ranges.  This avoids
+    # a single giant decide proof retaining every reduction in memory.
+    row_proofs=[]
+    if n <= 300:
+        row_proofs=['theorem rows_ok : C.rowsCheck M = true := by decide']
+    else:
+        chunks=[(i,min(16,len(states[0])-i)) for i in range(0,len(states[0]),16)]
+        for j,(i,k) in enumerate(chunks):
+            row_proofs.append(f'theorem rows_chunk{j} : (List.range\' {i} {k}).all (C.rowsAt M) = true := by decide')
+        ranges=' ++ '.join(f"List.range' {i} {k}" for i,k in chunks)
+        hs=', '.join(f'rows_chunk{j}' for j in range(len(chunks)))
+        row_proofs.extend(['theorem rows_ok : C.rowsCheck M = true := by',
+            f'  change (List.range {len(states[0])}).all (C.rowsAt M) = true',
+            f"  rw [show List.range {len(states[0])} = {ranges} by decide]",
+            f'  simp only [List.all_append, {hs}, Bool.true_and]'])
+    lines += ['theorem zeroL : (0,Sym.zero) ∈ atEdge C.left 0 := by decide','theorem zeroR : (0,Sym.zero) ∈ atEdge C.right 0 := by decide',*row_proofs,'theorem entry_ok : C.Invariant blockBlank := by','  exact ⟨0,0,rfl,rfl,by decide⟩','theorem entry : run M 0 primBlank = some blockBlank.render := by','  rw [render_blank]; rfl','theorem never (m : BB6Coverage.Machine) (hm : BB6Coverage.compatible table m) :','    BB6Coverage.NeverHalts m :=','  transfer_never M m hm (C.forever_from_entry M zeroL zeroR rows_ok blockBlank entry_ok 0 entry)','#print axioms never',f'end {ns}']
     Path('Raw30'+label+'.lean').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':
     def parse(x):
