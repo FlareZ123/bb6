@@ -36,6 +36,26 @@ fetch_branch 13 15308933516 5ad0cf257f5487d13bdd1c6828f0b1f568a15d46bdd9c5c5f7cb
 fetch_branch 15 15309467689 157d7914092dabcbb16eae4145c75386578bc3613abde7a3f173af6b0f435d9a
 fetch_branch 16 15308433411 fbb452e3bfa553f82f7e3e64555467484f6ffc57f00f1015be4b655ad48cd717
 
+# B1: source-accepted fixed recipe gate.
+B1_RUN=46330884296
+gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B1_RUN" > "$Z/b1-run.json"
+jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "9d2fab7b4dfda2b86652786273b74656701bdc2e"' "$Z/b1-run.json" >/dev/null
+fetch_branch 1 15337599766 9aa90d372316a492dc4f8a0d25c0f9fd2ef03f7e3041ef16d846b51cc0e7fd84
+unzip -p "$Z/E4B1.zip" E4B1-sweep-deps.tar.gz | tar xz -C "$WORK/hosted/B1"
+
+# B3: source-accepted fixed recipe gate.
+B3_RUN=46330888592
+gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B3_RUN" > "$Z/b3-run.json"
+jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "9d2fab7b4dfda2b86652786273b74656701bdc2e"' "$Z/b3-run.json" >/dev/null
+fetch_branch 3 15339085443 301f9facd268e25a1dd2e238dd3a0fb31642c5395f6b4141f6f790400c505a3b
+unzip -p "$Z/E4B3.zip" E4B3-sweep-deps.tar.gz | tar xz -C "$WORK/hosted/B3"
+
+# B10: source-accepted fixed recipe gate.
+B10_RUN=46330572816
+gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B10_RUN" > "$Z/b10-run.json"
+jq -e '.status == "completed" and .conclusion == "success" and .head_sha == "a7e288dbaf1b1b00a4dc604013beca6d2698b43d"' "$Z/b10-run.json" >/dev/null
+fetch_branch 10 15338606255 987c78638a9217e0af6cb73ae0f95b5fd7fd4dee0e82fadbc168953324aab564
+
 # B14 contains arbitrary-tail sweep proofs and their extra source dependencies.
 B14_RUN=46322383929
 gh api "repos/$GITHUB_REPOSITORY/actions/runs/$B14_RUN" > "$Z/b14-run.json"
@@ -57,7 +77,7 @@ grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.so
 
 cp "$D/Box11E4Cut.lean" "$D/Box11E4HostedCut.lean" "$D/Box11E4Lift.lean" \
   "$D/TreeLift.lean" "$D/Box11Lift.lean" "$D/ExportE4Summary.lean" "$D/lift-box12.py" "$WORK/"
-export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
+export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17"
 cd "$WORK"
 lean --version
 lean -j1 -o Box11E4Cut.olean Box11E4Cut.lean | tee Box11E4Cut.log
@@ -65,7 +85,7 @@ grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E
 lean -j1 -o Box11E4HostedCut.olean Box11E4HostedCut.lean | tee Box11E4HostedCut.log
 grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4HostedCut.log
 
-# Rebuild the Box12 residual tree and inject the five E4 branch proofs as a
+# Rebuild the Box12 residual tree and inject the eight E4 branch proofs as a
 # source-sound external check. This gives an exact post-E4 residual census.
 lean -j1 -o TreeLift.olean TreeLift.lean | tee TreeLift.log
 lean -j1 -o Box11Lift.olean Box11Lift.lean | tee Box11Lift.log
@@ -84,6 +104,9 @@ tar czf /tmp/box11-e4-output/Box11E4HostedCut.tar.gz \
   tree/Box12E4.{lean,olean} Box12E4.log \
   LiftE4.{lean,olean,log} Box11E4Lift.{lean,olean,log} ExportE4Summary.{lean,log} e4-residual-summary.csv
 cp Box11E4HostedCut.log LiftE4.log Box11E4Lift.log ExportE4Summary.log e4-residual-summary.csv /tmp/box11-e4-output/
-printf 'Accepted E4 branch artifacts: B13, B14, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
+printf 'Accepted E4 branch artifacts: B1, B3, B10, B13, B14, B15, B16, B17\n' > /tmp/box11-e4-output/README.txt
 printf 'B17 run=%s artifact=%s digest=%s\n' "$B17_RUN" "$B17_ID" "$B17_DIGEST" >> /tmp/box11-e4-output/README.txt
 printf 'B14 run=%s artifact=15335525774 digest=sha256:c1ee58239a062ed9f8945c4d9f73543b2132cf5345da90c850dbcaa41d26430e\n' "$B14_RUN" >> /tmp/box11-e4-output/README.txt
+printf 'B1 run=%s artifact=15337599766 digest=sha256:9aa90d372316a492dc4f8a0d25c0f9fd2ef03f7e3041ef16d846b51cc0e7fd84\n' "$B1_RUN" >> /tmp/box11-e4-output/README.txt
+printf 'B3 run=%s artifact=15339085443 digest=sha256:301f9facd268e25a1dd2e238dd3a0fb31642c5395f6b4141f6f790400c505a3b\n' "$B3_RUN" >> /tmp/box11-e4-output/README.txt
+printf 'B10 run=%s artifact=15338606255 digest=sha256:987c78638a9217e0af6cb73ae0f95b5fd7fd4dee0e82fadbc168953324aab564\n' "$B10_RUN" >> /tmp/box11-e4-output/README.txt
