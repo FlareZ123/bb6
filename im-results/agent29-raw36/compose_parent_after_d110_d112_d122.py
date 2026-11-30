@@ -12,7 +12,6 @@ from pathlib import Path, PurePosixPath
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 BRIDGE = HERE / "Raw36ParentLive3AfterD110D112D122.lean"
-D110_ARTIFACT = "raw36-d110-full-source-closure"
 D112_D122_ARTIFACT = "raw36-parent-live3-after-d112-d122"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXPECTED_THEOREMS = {
@@ -208,7 +207,6 @@ def main():
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
         "d110_run_id": args.d110_run,
         "d110_run_head_sha": d110_run["head_sha"],
-        "d110_artifact_name": D110_ARTIFACT,
         "d110_parent_receipt": d110_parent,
         "d112_d122_run_id": args.d112_d122_run,
         "d112_d122_run_head_sha": d112_run["head_sha"],
