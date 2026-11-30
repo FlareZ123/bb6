@@ -12,15 +12,21 @@ function rule(r,tail){
  if(!s)throw Error("noncontracting rule precision");
  return {p,c,s,tail:q.tail};
 }
-function search(N=10000000,W=2048,deadline=Infinity){
+function search(N=10000000,W=2048,deadline=Infinity,probe=false){
  let n=5n,tail=[],cache=new Map(),i=0,maxTail=0;
  while(i<N&&n<64n){
    const t=nextOdd(n,tail);if(!t.n)return {i,terminal:t};n=t.n;tail=t.tail;i++;
  }
- let chunks=0;
+ let chunks=0,best=-1,witness=null;
  while(i<N&&Date.now()<deadline){
    let S=0,P=1n,C=0n,x=n&((1n<<BigInt(W))-1n);
-   while(i<N&&S<=W-6){
+   while(i<N&&S<=W-(probe?43:6)){
+     if(probe&&!tail.length){
+       let y=(x-2893089970569n)&((1n<<43n)-1n),v=0;
+       while(v<43&&!(y&1n)){v++;y>>=1n;}
+       if(v>best){best=v;witness={i,residue:String(x&((1n<<43n)-1n)),bitsLower:n.toString(2).length,v};}
+       if(v===43)return {i,match:true,best,witness};
+     }
      const r=x&63n,key=tail.join(",")+":"+r;
      let q=cache.get(key);if(!q){q=rule(r,tail);cache.set(key,q);}
      if(!q.p)return {i,terminal:q,n:((P*n+C)>>BigInt(S)).toString(),tail};
@@ -32,7 +38,7 @@ function search(N=10000000,W=2048,deadline=Infinity){
    }
    n=(P*n+C)>>BigInt(S);chunks++;
  }
- return {i,chunks,classes:cache.size,maxTail,bits:n.toString(2).length,tail,nMod64:Number(n&63n)};
+ return {i,chunks,best,witness,classes:cache.size,maxTail,bits:n.toString(2).length,tail,nMod64:Number(n&63n)};
 }
-if(require.main===module)console.log(JSON.stringify(search(Number(process.argv[2]??10000000),Number(process.argv[3]??2048)),null,2));
+if(require.main===module)console.log(JSON.stringify(search(Number(process.argv[2]??10000000),Number(process.argv[3]??2048),Infinity,process.argv[4]==='probe'),null,2));
 module.exports={search};
