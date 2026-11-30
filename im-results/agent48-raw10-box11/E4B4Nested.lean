@@ -120,7 +120,11 @@ theorem carry_finish (j n : Nat) (L : List Bool) :
         (by intro L R; rfl) n (U++L) ([false,true]++rep O j))
   have h1 : run0 table 1
       ⟨0,[true,false,false,false,false]++rep ZB n++(U++L),[false,true]++rep O j⟩ =
-      some ⟨0,[false]++(rep ZB (n+1)++U++L),[true]++rep O j⟩ := by rfl
+      some ⟨0,[false]++(rep ZB (n+1)++U++L),[true]++rep O j⟩ := by
+    have h : run0 table 1
+        ⟨0,[true,false,false,false,false]++rep ZB n++(U++L),[false,true]++rep O j⟩ =
+        some ⟨0,[false,false,false,false,false,false]++rep ZB n++(U++L),[true]++rep O j⟩ := by rfl
+    simpa only [rep,ZB,List.append_assoc] using h
   exact join0 (join0 h0 h1) (prefix_right j (rep ZB (n+1)++U++L))
 
 /-- Carry through a nonempty run of one blocks to the next zero block. -/
@@ -179,12 +183,12 @@ theorem good_all (j n : Nat) :
 theorem good_true_rep (j n : Nat) (bs : List Bool) :
     good j (true :: (List.replicate n true ++ false :: bs)) =
       aEven j (U++rep U n++ZB++enc bs) := by
-  simp only [good,enc,enc_rep,ite_true,ite_false,List.append_assoc]
+  simp [good,enc,enc_rep,List.append_assoc]
 
 theorem good_zeros (j n : Nat) (bs : List Bool) :
     good j (false :: (List.replicate n false ++ bs)) =
       aOdd j (rep ZB (n+1)++enc bs) := by
-  simp only [good,enc,enc_rep,ite_false,rep,List.append_assoc]
+  simp [good,enc,enc_rep,rep,List.append_assoc]
 
 theorem leading_true (bs : List Bool) :
     (∃ n, bs = List.replicate n true) ∨
@@ -207,7 +211,7 @@ theorem next (j : Nat) (bs : List Bool) :
   · cases n with
     | zero =>
       refine ⟨20+10*j,j+1,true::rest,by omega,?_⟩
-      simpa only [List.replicate_zero,List.nil_append,good,enc,ite_true,ite_false] using
+      simpa [List.replicate_zero,List.nil_append,good,enc] using
         odd_step j (enc rest)
     | succ n =>
       refine ⟨26+10*j+10*n,j,false::(List.replicate n false++true::rest),by omega,?_⟩
@@ -244,7 +248,8 @@ theorem never (m : Machine)
     have H := zrun_sound table m hm t start z h
     rw [start_embed] at H
     rw [show t=n+(t-n) by omega,run_append] at H
-    cases he : run m n blank with
+    change (run m n BB6Coverage.blank).bind (run m (t-n)) = some (embed z) at H
+    cases he : run m n BB6Coverage.blank with
     | none => simp [he] at H
     | some c => rfl
 

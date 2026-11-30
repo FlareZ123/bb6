@@ -45,7 +45,7 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
   if [[ "${TARGET:-}" == "e4b4nested" ]]; then
     cp "$D/E4B4Nested.lean" .
     lean -j1 -o E4B4Nested.olean E4B4Nested.lean | tee E4B4Nested.log
-    grep -F "never' depends on axioms: [propext, Classical.choice, Quot.sound]" E4B4Nested.log
+    grep -E "never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" E4B4Nested.log
     mkdir -p /tmp/box11-e2-output
     cp E4B4Nested.{lean,olean,log} /tmp/box11-e2-output/
     exit 0
