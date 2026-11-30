@@ -45,7 +45,11 @@ def emit_long_last(p, name, table, steps, slot_index, bound, slot_text, audit):
         block = f"b_{name}_{j}"
         k = n - states[j-1][0]
         out.append(f"theorem {block} : {ns}.prun {p} {k} {prev} = some {z} := by decide\n")
-        out.append(f"theorem {run} : {ns}.prun {p} {n} ({ns}.pack {start}) = some {z} :=\n  {helper}.append r_{name}_{j-1} {block}\n")
+        if steps >= 30000:
+            prior_n = states[j-1][0]
+            out.append(f"theorem {run} : {ns}.prun {p} {n} ({ns}.pack {start}) = some {z} :=\n  BB6.Agent9Raw55IndexedLongQuery.append_at {p} {prior_n} {k} {n} ({ns}.pack {start}) {prev} {z} (by decide) r_{name}_{j-1} {block}\n")
+        else:
+            out.append(f"theorem {run} : {ns}.prun {p} {n} ({ns}.pack {start}) = some {z} :=\n  {helper}.append r_{name}_{j-1} {block}\n")
     j = len(states)-1
     out.append(f"theorem c_{name} : zipCheck {bound} {p} t_{name} = true :=\n  {helper}.last_of_run {bound} {p} {steps} {slot_text} z_{name}_{j} r_{name}_{j}\n    (by decide) (by decide) (by decide) (by decide)\n")
     return "".join(out)

@@ -1,6 +1,6 @@
 # Raw55 E1=1LA, B1=1LF leaf 11: two-phase sweep recurrence
 
-**Mathematical claim.** Every completion of `1RB0LE_1RC1LF_0RD0RC_1LD0RE_0LB1LA_---0LA` is nonhalting. The sole unspecified transition F0 is never queried. This is a paper-level constructive proof with an original-source Lean proof candidate, [Raw55LA11LFSweep.lean](Raw55LA11LFSweep.lean). The exact source gate is required before consuming it in a Cover. Local container and Python execution returned ClientError before any command ran; the shared standalone source-closure workflow is the intended focused compiler fallback.
+**Mathematical claim.** Every completion of `1RB0LE_1RC1LF_0RD0RC_1LD0RE_0LB1LA_---0LA` is nonhalting. The sole unspecified transition F0 is never queried. The constructive proof is formalized in [Raw55LA11LFSweep.lean](Raw55LA11LFSweep.lean) and source-accepted by [Lean gate 46397984741](https://github.com/FlareZ123/bb6/actions/runs/46397984741), pinned to commit `804d3487896c5d67543742c27a03ee9d572e145f`. This discharges this exact partial table, not the full B1 child.
 
 ## Exact section map
 

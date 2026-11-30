@@ -298,7 +298,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
             if t[0]=="open":
                 i = index[t[1]]
                 if i in long_lasts:
-                    return {"Raw55LongQuery"}
+                    return {"Raw55IndexedLongQuery"} if long_lasts[i][0] >= 30000 else {"Raw55LongQuery"}
                 return {modules[i]} if i in modules else set()
             if t[0]=="split":
                 return set().union(*(deps(k) for k in t[3]))
