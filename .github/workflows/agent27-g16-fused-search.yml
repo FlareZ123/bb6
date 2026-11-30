@@ -1,0 +1,24 @@
+name: Agent 27 G16 fused stream search
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact checked arithmetic search
+        run: g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/native.cpp -o /tmp/g16
+      - name: Search
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 420s /tmp/g16 100 4000000 500000000 1000000000 2>&1 | tee /tmp/g16-log.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g16-fused-search-log
+          path: /tmp/g16-log.jsonl
+          retention-days: 14
