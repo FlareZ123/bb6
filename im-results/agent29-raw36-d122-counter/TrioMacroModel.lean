@@ -600,10 +600,14 @@ theorem pick_spec {w : List Digit} {rs : List Rule} {r : Rule}
   | nil => simp [pick] at h
   | cons x xs ih =>
     by_cases hx : x.input = w.take x.input.length
-    · have e : x = r := by simpa [pick,hx] using h
+    · have e : x = r := by
+        rw [pick,if_pos hx] at h
+        exact Option.some.inj h
       subst r
       exact ⟨by simp,hx⟩
-    · have hh : pick w xs = some r := by simpa [pick,hx] using h
+    · have hh : pick w xs = some r := by
+        rw [pick,if_neg hx] at h
+        exact h
       obtain ⟨hm,he⟩ := ih hh
       exact ⟨by simp [hm],he⟩
 
@@ -702,9 +706,9 @@ def prepend {α : Type} : List α → (Nat → α) → Nat → α
   | [], s => s
   | x::xs, s => push x (prepend xs s)
 
-def prefix (s : Stream) : Nat → List Digit
+def front (s : Stream) : Nat → List Digit
   | 0 => []
-  | n+1 => s 0 :: prefix (tail s) n
+  | n+1 => s 0 :: front (tail s) n
 
 def drop : Nat → Stream → Stream
   | 0, s => s
@@ -719,32 +723,32 @@ theorem drop_apply (k n : Nat) (s : Stream) : drop k s n = s (k+n) := by
     omega
 
 theorem prefix_add (s : Stream) (k n : Nat) :
-    prefix s (k+n) = prefix s k ++ prefix (drop k s) n := by
+    front s (k+n) = front s k ++ front (drop k s) n := by
   induction k generalizing s with
   | zero => rfl
-  | succ k ih => simp [Nat.succ_add,prefix,drop,ih]
+  | succ k ih => simp [Nat.succ_add,front,drop,ih]
 
 theorem prefix_take (s : Stream) (k n : Nat) (h : k ≤ n) :
-    (prefix s n).take k = prefix s k := by
+    (front s n).take k = front s k := by
   induction k generalizing s n with
   | zero => rfl
   | succ k ih =>
     cases n with
     | zero => omega
-    | succ n => simp [prefix,ih (tail s) n (by omega : k ≤ n)]
+    | succ n => simp [front,ih (tail s) n (by omega : k ≤ n)]
 
-theorem prefix_drop (s : Stream) (k : Nat) : prepend (prefix s k) (drop k s) = s := by
+theorem prefix_drop (s : Stream) (k : Nat) : prepend (front s k) (drop k s) = s := by
   induction k generalizing s with
   | zero => rfl
-  | succ k ih => simp [prefix,drop,prepend,ih]
+  | succ k ih => simp [front,drop,prepend,ih]
 
-theorem prefix_three (s : Stream) : prefix s 3 = [s 0,s 1,s 2] := rfl
+theorem prefix_three (s : Stream) : front s 3 = [s 0,s 1,s 2] := rfl
 
 def Accepted (a : Nat) (s : Stream) : Prop :=
-  ∀ n, ∃ b, walk a (prefix s n) = some b
+  ∀ n, ∃ b, walk a (front s n) = some b
 
 theorem accepted_drop {a b : Nat} {s : Stream} {k : Nat}
-    (h : walk a (prefix s k) = some b) (hs : Accepted a s) :
+    (h : walk a (front s k) = some b) (hs : Accepted a s) :
     Accepted b (drop k s) := by
   intro n
   obtain ⟨c,hc⟩ := hs (k+n)
@@ -758,7 +762,7 @@ theorem accepted_push {a b : Nat} {x : Digit} {s : Stream}
   | zero => exact ⟨a,rfl⟩
   | succ n =>
     obtain ⟨c,hc⟩ := hs n
-    exact ⟨c,by simpa [prefix,walk,h] using hc⟩
+    exact ⟨c,by simpa [front,walk,h] using hc⟩
 
 theorem accepted_prepend {a b : Nat} (u : List Digit) (s : Stream)
     (h : walk a u = some b) (hs : Accepted b s) : Accepted a (prepend u s) := by
@@ -812,10 +816,10 @@ theorem copy_accept (p : Triple) (hp : p ∈ cert) (hq : p.mode = .d)
       rw [hq]
       cases s 0 <;> simp [r,rules]
     obtain ⟨b,hb,hp'⟩ := edge p hp r hr a ha
-    have hs' : Accepted a (tail s) := accepted_drop ha hs
+    have hs' : Accepted a (tail s) := accepted_drop (k := 1) ha hs
     obtain ⟨c,hc⟩ := ih ⟨a,b,.d⟩ hp' rfl (tail s) hs'
     refine ⟨c,?_⟩
-    change walk p.output ([s 0] ++ prefix (tail s) n) = some c
+    change walk p.output ([s 0] ++ front (tail s) n) = some c
     rw [walk_append,hb]
     exact hc
 
@@ -828,14 +832,14 @@ theorem total_bounded (fuel : Nat) (p : Triple) (s : Stream) (k : Nat)
   induction fuel using Nat.strong_induction_on generalizing p s k with
   | h fuel ih =>
     by_cases hd : p.mode = .d
-    · exact ⟨s,k,hd ▸ Eval.copy s,copy_accept p hp hd s hs,hk⟩
+    · exact ⟨s,k,(by rw [hd]; exact Eval.copy s),copy_accept p hp hd s hs,hk⟩
     · obtain ⟨a,ha⟩ := hs 3
       rw [prefix_three] at ha
       obtain ⟨r,hr⟩ := select_rule p hp (s 0) (s 1) (s 2) a ha
       obtain ⟨hm,he⟩ := pick_spec hr
       obtain ⟨hlen,hmax⟩ := rule_length p.mode r hm
       let m := r.input.length
-      have hin : r.input = prefix s m := by
+      have hin : r.input = front s m := by
         rw [← prefix_three] at he
         exact he.trans (prefix_take s m 3 hmax)
       obtain ⟨a',ha'⟩ := hs m
@@ -863,11 +867,11 @@ theorem total_bounded (fuel : Nat) (p : Triple) (s : Stream) (k : Nat)
 
 def zeroStream : Stream := fun _ => .zero
 
-theorem zero_prefix (n : Nat) : prefix zeroStream n = List.replicate n Digit.zero := by
+theorem zero_prefix (n : Nat) : front zeroStream n = List.replicate n Digit.zero := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    change Digit.zero :: prefix zeroStream n = _
+    change Digit.zero :: front zeroStream n = _
     rw [ih]
     rfl
 
@@ -876,7 +880,9 @@ theorem zero_walk (n : Nat) : ∃ a, walk 3 (List.replicate n Digit.zero) = some
   | zero => exact ⟨3,rfl⟩
   | succ n ih =>
     obtain ⟨a,ha⟩ := ih
-    exact ⟨a,by simpa [List.replicate_succ,walk,dstep,dfa] using ha⟩
+    exact ⟨a,by
+      rw [List.replicate_succ,walk,show dstep 3 .zero = some 3 from rfl]
+      exact ha⟩
 
 theorem seed_accepted : Accepted 0 zeroStream := by
   intro n
@@ -888,7 +894,11 @@ theorem seed_accepted : Accepted 0 zeroStream := by
     | zero => exact ⟨1,rfl⟩
     | succ n =>
       obtain ⟨a,ha⟩ := zero_walk n
-      exact ⟨a,by simpa [List.replicate_succ,walk,dstep,dfa] using ha⟩
+      exact ⟨a,by
+        rw [List.replicate_succ,walk,show dstep 0 .zero = some 1 from rfl]
+        change walk 1 (List.replicate (n+1) Digit.zero) = some a
+        rw [List.replicate_succ,walk,show dstep 1 .zero = some 3 from rfl]
+        exact ha⟩
 
 theorem g_total (s : Stream) (k : Nat) (hs : Accepted 0 s) (hk : Cutoff s k) :
     ∃ t j, Eval .g s t ∧ Accepted 0 t ∧ Cutoff t j :=
