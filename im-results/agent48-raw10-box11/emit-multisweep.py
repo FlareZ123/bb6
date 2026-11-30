@@ -34,6 +34,45 @@ def bit(b):return 'true' if b=='1' else 'false'
 def lit(s):return '['+','.join(map(bit,s))+']'
 def expr(x):return ' ++ '.join(lit(s) if isinstance(s,str) else f'rep {lit(s.word)} n' for s in x) or '[]'
 def state(z):return f'⟨{z[0]},{expr(z[1])},{expr(z[2])}⟩'
+def unpack(xs):
+    fixed=[''];blocks=[]
+    for x in xs:
+        if isinstance(x,Rep):blocks.append(x.word);fixed.append('')
+        else:fixed[-1]+=x
+    return tuple(fixed),tuple(blocks)
+def pack(t):
+    f,b=t
+    return norm([v for x,y in zip(f,b) for v in [x,Rep(y)]]+[f[-1]])
+def rotate(t,i):
+    f,b=t;w=b[i]
+    assert w and f[i+1] and f[i+1][0]==w[0],(t,i)
+    v=w[0]
+    return f[:i]+(f[i]+v,f[i+1][1:])+f[i+2:],b[:i]+(w[1:]+v,)+b[i+1:]
+def align_proof(name,left,right):
+    a,b=unpack(left),unpack(right)
+    assert len(a[1])==len(b[1])
+    L=[];R=[]
+    for i in range(len(a[1])):
+        assert len(a[1][i])==len(b[1][i])
+        while len(a[0][i])<len(b[0][i]):
+            u=rotate(a,i);L.append((a,u,i,True));a=u
+        while len(b[0][i])<len(a[0][i]):
+            u=rotate(b,i);R.append((u,b,i,False));b=u
+        assert a[0][i]==b[0][i] and a[1][i]==b[1][i]
+    assert a==b
+    steps=L+R[::-1]
+    assert steps
+    out=[f'theorem {name} (n : Nat) : ({expr(left)} : List Bool) = {expr(right)} := by','  calc']
+    for j,(x,y,i,fwd) in enumerate(steps):
+        f,w=x if fwd else y
+        pre=pack((f[:i+1],w[:i]))
+        post=pack(((f[i+1][1:],)+f[i+2:],w[i+1:]))
+        v=w[i][0];old=w[i];new=old[1:]+v
+        h=f'cut_eq ({expr(pre)}) {lit(v)} {lit(old)} {lit(new)} ({expr(post)}) (by rfl) n'
+        if not fwd:h=f'({h}).symm'
+        out += [f'    {expr(pack(x)) if j==0 else "_"} = {expr(pack(y))} := by',
+            f'      simpa only [List.append_assoc,List.append_nil,List.nil_append,List.cons_append] using {h}']
+    return out
 def emit_row(row,local):
     i,p,entry,q,l,r,actions,*cuts=row
     start=(q,norm(x if isinstance(x,str) else Rep(x[0]) for x in l),norm(x if isinstance(x,str) else Rep(x[0]) for x in r));z=start
@@ -64,16 +103,13 @@ def emit_row(row,local):
             proof=f'  simpa only [List.append_assoc,List.append_nil,List.nil_append,List.cons_append] using\n    (sweep{d} table {q} {lit(lp)} {lit(rp)} {lit(I)} {lit(O)} {k} (by intro L R; rfl) n ({expr(L)}) ({expr(R)}))'
         costs.append(c);out += [f'theorem h{j} (n : Nat) : run0 table ({c}) {state(src)} = some {state(z)} := by',proof]
     target=(start[0],shift(start[1]),shift(start[2]))
+    assert z[0]==target[0]
     cutproof=[]
-    if cuts:
-        side,pre,d,pword,qword,post=cuts[0]
-        k=1 if side=='L' else 2
-        lhs=norm([pre,Rep(pword),d+post]);rhs=norm([pre+d,Rep(qword),post])
-        assert z[k]==lhs and target[k]==rhs and pword+d==d+qword
-        assert z[0]==target[0] and z[3-k]==target[3-k]
-        cutproof=[f'    have hc : ({expr(lhs)} : List Bool) = {expr(rhs)} := by',f'      simpa only [List.append_assoc,List.cons_append,List.nil_append,List.append_nil] using cut_eq {lit(pre)} {lit(d)} {lit(pword)} {lit(qword)} {lit(post)} (by rfl) n','    rw [hc]']
-    else:
-        assert z==target,(i,z)
+    for k in (1,2):
+        if z[k]!=target[k]:
+            name=f'heTape{k}'
+            out+=align_proof(name,z[k],target[k])
+            cutproof.append(f'    rw [{name} n]')
     out += [f'theorem grow (n : Nat) : run0 table ({slope}*n+{constant}) (family n) = some (family (n+1)) := by','  have h := h0 n']
     for j in range(1,len(actions)):out.append(f'  have h := join0 h (h{j} n)')
     out += [f'  have hc : {" + ".join(costs)} = {slope}*n+{constant} := by omega','  rw [hc] at h',f'  have he : ({state(z)} : Z0) = family (n+1) := by',*cutproof,'    simp only [family,rep,List.append_assoc,List.cons_append] <;> rfl','  rw [he] at h','  exact h']
