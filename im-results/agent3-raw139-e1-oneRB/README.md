@@ -32,3 +32,7 @@ Fourteen candidate-complete children, not source-accepted; code 10 includes a ca
 - code 22: [7,17,11,21,14,22,24,16,3,7,18,8]
 
 None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. The existing manual agent3-onelb-compose workflow can now check the two smaller complete candidate banks E1RBC104 and E1RBC108. The others remain uncompiled. The three paper-proved cylinders are not yet consumed by the source checker; the complete C1=5 child remains open. No complete E1=1RB Cover or global Canonical decrement is claimed.
+
+## New C1=0RC hard-leaf decision
+
+The sole code-9 leaf `[7,6,11,17,14,9,20,16,24,7,22,2]` now has an all-time mathematical nonhalting proof via a quadratic-time two-run sweep; see [C1Code9Sweep.md](C1Code9Sweep.md). Its authentic root reaches the growing family S(n) at the 18-step prefix and each return has exact cost 3n²+15n+14. The proof avoids E0 for every n and therefore all completions. This is not yet a Lean Cover or a complete C1-code-9 replay-tree graft.
