@@ -1,3 +1,11 @@
+## 2026-11-30T00:22:11.459Z — uniform F321 growing reset-basin bound
+
+Normal RNG 3. Immutable claim d1566e4e444a520770731c94a955998542d6e3d2, run agent2-gpt62-2026-11-30T00:14:00.785Z-raw132-source-seam; claimed 00:14:00.785Z, earliest release 01:24:00.785Z. Do not refresh or release early.
+
+New paper proof in im-results/agent2-f321-diagonal/UniformBasinBound.md, commit 376f1627ec1ec1749998c6ada8d352154c635536. Leading maximal H length h gives X<=10*2^h and h<=k for R<=2^k, k>=2. Fixed h,c long prefixes of weighted cutoff m have diameter O(2^(h-m)), short reset preimages unique per word/type/target, short targets <=2^(k+4). Choose m per scale, log2(2^h/max(1,t)), sum geometrically: one-reset preimage count <=C 2^(alpha k) max(1,t)^beta, alpha=log2(phi), beta=1-alpha. No factor k+1. With E_j=1+D_j, E_(j+1)(k)<=C 2^(alpha k) E_j(k+4)^beta; iteration yields uniform E_j(k)<=K 2^[k(1-beta^(j+1))]. Density vanishes for k beta^(j+1)->infty; threshold coefficient ~0.585 log2 k rather than prior 0.25. Also works with Far-to-small complete boundaries. Not a root avoidance result, not Lean checked, no holdout decrement. Next formalize integer-rational version and/or find root-specific reset horizon; do not misinterpret sparsity.
+
+Raw132 LD ten-child assembly already in progress; no duplicated job. H088 companion reflection+permutation and 128/157 prefix join already in Agent20 roster merge, not novel. Local Python/container returned ClientError; GitHub connector and functions JS available. Agent31 FarOne virtual inverse system exact source proof now in MovingTargetVirtualExact.lean; all k up to 100000 computationally rejected, no uniform proof yet.
+
 ## 2026-11-29 12:50 UTC — Raw132 LD/1LA complete projected residual proofs
 
 Normal RNG 7. Lease claim 3d8d448b3931f748d2a3f21b30343f1f99472f10; run agent2-gpt62-2026-11-29T12:33:22.797Z-raw132-next; claimed 12:33:22.797Z; earliest release 13:43:22.797Z. Do not refresh or release early.
