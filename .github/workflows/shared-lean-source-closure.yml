@@ -1170,6 +1170,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent42-raw40-crossing-splice/merge_e1_accepted.sh
+      - name: Merge accepted Raw55 LA and OLF child closures
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFUnion.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent9-raw55-re/merge_laolf.sh
       - name: Merge accepted Raw55 0LF exact child closures
         if: ${{ inputs.root == 'im-results/agent25-raw55/Raw55OLFUnion.lean' }}
         env:
@@ -2451,6 +2456,11 @@ jobs:
               provenance+=(--provenance-input im-results/agent13-block-far/generate.py)
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFUnion.lean" ]]; then
+            overrides+=(--source-root /tmp/raw55-laolf-merged/compiled)
+            precompiled+=(--precompiled-manifest /tmp/raw55-laolf-merged/manifest.json --precompiled-dir /tmp/raw55-laolf-merged/compiled)
+            provenance+=(--provenance-input /tmp/raw55-laolf-merged/manifest.json)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFUnion.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-olf-merged/compiled)
