@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA]
         default: OneRD
         required: true
       compact:
@@ -117,13 +117,16 @@ jobs:
             cp "$d/run_oneLB_zeroRD.sh" "$w/run_extended.sh"
           elif [[ '${{ inputs.branch }}' == OneLBOneRD ]]; then
             cp "$d/run_oneLB_oneRD.sh" "$w/run_extended.sh"
-          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD || '${{ inputs.branch }}' == OneLBZeroLD ]]; then
+          elif [[ '${{ inputs.branch }}' == OneLBOneLC || '${{ inputs.branch }}' == OneLBOneLD || '${{ inputs.branch }}' == OneLBZeroLD || '${{ inputs.branch }}' == OneLBZeroLA ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py} "$w/"
             if [[ '${{ inputs.branch }}' == OneLBOneLD ]]; then
               cp "$d/Raw30OneLBOneLDGrowth.lean" "$w/"
             elif [[ '${{ inputs.branch }}' == OneLBZeroLD ]]; then
               cp "$d/Raw30OneLBZeroLDGrowth.lean" "$w/"
+            elif [[ '${{ inputs.branch }}' == OneLBZeroLA ]]; then
+              cp "$d/"{BlockPair.template.lean,Raw30OneLBZeroLAMacro6.lean,Raw30OneLBZeroLAMacro9.lean,check_zeroLA_macro.sh} "$w/"
+              cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
             fi
           fi
       - uses: actions/upload-artifact@v4
@@ -240,7 +243,7 @@ jobs:
           echo "Inspection complete; intentional nonzero exit exposes failed-job tail."
           exit 1
       - name: Kernel-check repaired Raw30Pump846 original-source nonhalting theorem
-        if: inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        if: inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && inputs.branch != 'OneLBZeroLA' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         env:
           LEAN_NUM_THREADS: 1
         run: |
@@ -255,7 +258,7 @@ jobs:
           if grep -Eq "sorryAx|native_decide" pump846-debug.log; then exit 1; fi
           grep -E "BB6[.]Agent32Raw30Pump846[.]never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" pump846-debug.log
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        if: always() && inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && inputs.branch != 'OneLBZeroLA' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         with:
           name: raw30-pump846-source
           path: |
@@ -315,6 +318,33 @@ jobs:
             /tmp/raw30/Raw30OneLBOneRDGrowth.lean
             /tmp/raw30/Raw30OneLBOneRDGrowth.olean
             /tmp/raw30/oneRD-growth.log
+          retention-days: 30
+      - name: Check two aligned macro-block invariants for 1LB/0LA
+        if: inputs.diagnose_pump846 && inputs.branch == 'OneLBZeroLA' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          cd /tmp/raw30
+          bash check_zeroLA_macro.sh 2>&1 | tee zeroLA-macro.log
+          if grep -Eq 'sorryAx|native_decide' zeroLA-macro.log; then exit 1; fi
+          for w in 6 9; do
+            grep -E "BB6[.]Agent32Raw30OneLBZeroLAMacro${w}[.]never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" zeroLA-macro.log
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.diagnose_pump846 && inputs.branch == 'OneLBZeroLA' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        with:
+          name: raw30-onelb-zerola-macro
+          path: |
+            /tmp/raw30/BlockPair*.lean
+            /tmp/raw30/BlockPair*.olean
+            /tmp/raw30/BlockMacro*.lean
+            /tmp/raw30/BlockMacro*.olean
+            /tmp/raw30/BlockFAR*.lean
+            /tmp/raw30/BlockFAR*.olean
+            /tmp/raw30/Raw30OneLBZeroLAMacro*.lean
+            /tmp/raw30/Raw30OneLBZeroLAMacro*.olean
+            /tmp/raw30/zeroLA-macro.log
           retention-days: 30
       - name: Assemble source-accepted Raw30/0LB child Covers
         if: inputs.assemble_zeroLB && !inputs.prepare_only && !inputs.assemble_shards
