@@ -196,7 +196,7 @@ theorem good_progress (w : List Bool) (h : good w) :
   have ha : accepts.contains (drun 0 w) = true := List.contains_iff_mem.mpr h
   rw [ha] at hc
   simp at hc
-  obtain ⟨⟨t,q⟩,hm,he⟩ := List.any_eq_true.mp hc.2
+  obtain ⟨t,q,hm,he⟩ := hc.2
   simp only [acceptPair,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem] at he
   rcases he with ⟨rfl,hq⟩
   rw [← runP_append] at hm
