@@ -59,14 +59,14 @@ theorem pushToken (i : Phase) (t : PushToken) (L R : List Bool) :
     have hg := joinRight h g
     have f := tokenEndLong i (rep [false] n ++ (bits "001011" ++ L)) R
     have H := joinRight hg f
-    simpa only [tokenInput,tokenOutput,tokenCost,Prod.fst,Prod.snd,Bool.false_eq_true,ite_false,List.append_assoc,
+    simpa [tokenInput,tokenOutput,tokenCost,List.append_assoc,
       show 8+n+10=18+n by omega] using H
   · have h := tokenStart i L (rep [true] n ++ (bits "011010" ++ R))
     have g := tokenD_ones i n (bits "001011" ++ L) (bits "011010" ++ R)
     have hg := joinRight h g
     have f := tokenEndShort i (rep [false] n ++ (bits "001011" ++ L)) R
     have H := joinRight hg f
-    simpa only [tokenInput,tokenOutput,tokenCost,Prod.fst,Prod.snd,ite_true,List.append_assoc,
+    simpa [tokenInput,tokenOutput,tokenCost,List.append_assoc,
       show 8+n+6=14+n by omega] using H
 
 def tokenInputs : List PushToken → List Bool
@@ -111,8 +111,8 @@ theorem pushFrameStream01 (i : Phase) (ts : List PushToken) (L R : List Bool) :
   have h := pushFrameEntry i L (tokenInputs ts ++ (bits "01" ++ R))
   have g := pushTokenStream i ts (bits "000101101" ++ L) (bits "01" ++ R)
   have H := joinRight h g
-  simpa only [List.append_assoc,← List.append_assoc frame4 (bits "01") R,
-    show frame4 ++ bits "01" = fwdFrame by rfl] using H
+  rw [← List.append_assoc frame4 (bits "01") R, show frame4 ++ bits "01" = fwdFrame by rfl] at H
+  simpa only [List.append_assoc] using H
 
 theorem pushFrameStream00 (i : Phase) (ts : List PushToken) (L R : List Bool) :
     rightRun (44+tokenCosts ts+16)
