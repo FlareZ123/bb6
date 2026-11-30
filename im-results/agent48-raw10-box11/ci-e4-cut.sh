@@ -86,7 +86,8 @@ if [[ "${E4_EXTENSION:-0}" == 1 ]]; then
   grep -F "source_branch_sound_e4' depends on axioms: [propext, Classical.choice, Quot.sound]" "$WORK/Box11E4Lift.log"
   for row in '12 46331236923 10cc5e62f952f726ce84ae68b2b9123b9022111f 15338684037 794ae69d2ff6a01a4684fb533034164072083099afc78c15c493d35d33b71adf' \
              '19 46331855382 4fe28e9745f196b053de87d67fccc60ce1515faf 15338843588 2b17f6d5334aef6385fc275a89d15158bfce3fad117959bec07d8eb5d402f998' \
-             '20 46333235504 fb47e8fa88536a2b47f697c0255d7306e6e18fe4 15341094662 07677ce5366163c7f2a9573f2026ac63e0fe7ab0502824ac554c05eb274ec584'; do
+             '20 46333235504 fb47e8fa88536a2b47f697c0255d7306e6e18fe4 15341094662 07677ce5366163c7f2a9573f2026ac63e0fe7ab0502824ac554c05eb274ec584' \
+             '23 46502967464 2c933677f17ea8fb9c5bc551833000e72a10bf59 15421840427 7550879765e88f5ffd5930ebcb8246ec428eadf8adfed9c9746dd5a64121bca0'; do
     read -r b run rev id digest <<< "$row"
     gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$Z/b${b}-run.json"
     jq -e --arg rev "$rev" '.status == "completed" and .conclusion == "success" and .head_sha == $rev' "$Z/b${b}-run.json" >/dev/null
@@ -96,7 +97,7 @@ if [[ "${E4_EXTENSION:-0}" == 1 ]]; then
     fi
   done
   cp "$D/Box11E4Extend.lean" "$WORK/"
-  export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17:$WORK/hosted/B12:$WORK/hosted/B19:$WORK/hosted/B20"
+  export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17:$WORK/hosted/B12:$WORK/hosted/B19:$WORK/hosted/B20:$WORK/hosted/B23"
   cd "$WORK"
   lean --version
   lean -j1 -o Box11E4Extend.olean Box11E4Extend.lean | tee Box11E4Extend.log

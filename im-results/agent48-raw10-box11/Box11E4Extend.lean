@@ -2,6 +2,7 @@ import Box11E4Lift
 import E4B12Cover
 import E4B19Cover
 import E4B20Cover
+import E4B23Cover
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -46,7 +47,7 @@ theorem source_branch_sound_extend (B : Nat) (bs : List Nat)
     intro k d hk hd
     exact Nat.le_trans (hold k d hk hd) hB
 
-def nextCodes : List Nat := [12,19,20]
+def nextCodes : List Nat := [12,19,20,23]
 def nextResiduals (tree : Tree) : List (Array Nat) :=
   extendedResiduals nextCodes tree
 
@@ -59,13 +60,16 @@ theorem source_branch_sound_next (tree : Tree) (m : Machine)
   apply source_branch_sound_extend 15310 nextCodes (by decide) tree m hm he _ h
   intro b hb hq
   simp only [nextCodes, List.mem_cons, List.mem_nil_iff, or_false] at hb
-  rcases hb with rfl | rfl | rfl
+  rcases hb with rfl | rfl | rfl | rfl
   · intro k d hk hd
     have hh := BB6.Agent48E4B12.source_weighted m hm he hq k d hk hd
     omega
   · exact BB6.Agent48E4B19.source_weighted m hm he hq
   · intro k d hk hd
     have hh := BB6.Agent48E4B20.source_weighted m hm he hq k d hk hd
+    omega
+  · intro k d hk hd
+    have hh := BB6.Agent48E4B23.source_weighted m hm he hq k d hk hd
     omega
 
 def remaining := nextResiduals BB6.Agent48Box11Lift.liftedE4
@@ -75,7 +79,7 @@ def remaining := nextResiduals BB6.Agent48Box11Lift.liftedE4
   let n := remaining.length
   let mass := (remaining.map BB6.Agent48Box11Lift.mass).sum
   IO.println s!"E4 extension residual cylinders={n}, mass={mass}"
-  if n != 101967 || mass != 76703175 then
+  if n != 89092 || mass != 67028500 then
     throw (IO.userError "E4 extension census differs from the accepted predecessor projection")
 
 #print axioms source_branch_sound_extend
