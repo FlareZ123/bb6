@@ -9,7 +9,7 @@ theorem correction_bound (B S Q t k : Int) (hB : 0 < B) (ht : 0 < t)
     (hS : 2*|S| ≤ t*B*B) (hQ : |S-Q*B| < t*B)
     (he : S=k*(B+3)) : |k-Q| < 3*t := by
   have hB3 : 0 ≤ B+3 := by omega
-  have hK : 2*|k|*B ≤ t*B*B := by
+  have hK : 2*|k| *B ≤ t*B*B := by
     rw [he,abs_mul,abs_of_nonneg hB3] at hS
     nlinarith [abs_nonneg k]
   have hK2 : 2*|k| ≤ t*B := by
@@ -17,11 +17,11 @@ theorem correction_bound (B S Q t k : Int) (hB : 0 < B) (ht : 0 < t)
     have hh := mul_pos (sub_pos.mpr h) hB
     nlinarith
   have hEq : (k-Q)*B = (S-Q*B)-3*k := by rw [he]; ring
-  have hAbs : |(k-Q)*B| ≤ |S-Q*B|+3*|k| := by
+  have hAbs : |(k-Q)*B| ≤ |S-Q*B| +3*|k| := by
     rw [hEq]
     calc
-      |S-Q*B-3*k| ≤ |S-Q*B-0|+|0-3*k| := abs_sub_le _ _ _
-      _ = |S-Q*B|+3*|k| := by simp [abs_mul]
+      |S-Q*B-3*k| ≤ |S-Q*B-0| +|0-3*k| := abs_sub_le _ _ _
+      _ = |S-Q*B| +3*|k| := by simp [abs_mul]
   rw [abs_mul,abs_of_pos hB] at hAbs
   by_contra! h
   have hh := mul_le_mul_of_nonneg_right h hB.le
@@ -38,8 +38,8 @@ theorem correction_mod (B S Q k M inv : Int)
     rw [he]
     exact (Int.ModEq.refl (n:=M) k).mul hD
   have hi : inv*(k*3) ≡ k [ZMOD M] := by
-    rw [show inv*(k*3)=k*(inv*3) by ring, ← mul_one k]
-    exact (Int.ModEq.refl (n:=M) k).mul hI
+    rw [show inv*(k*3)=k*(inv*3) by ring]
+    simpa only [mul_one] using (Int.ModEq.refl (n:=M) k).mul hI
   exact (((Int.ModEq.refl (n:=M) inv).mul hs).trans hi).symm.sub
     (Int.ModEq.refl (n:=M) Q)
 
