@@ -26,10 +26,10 @@ def cert : Cert := ⟨20,⟨0,
   (.periodic [false] [true,false,true,true] (.lit [true,false,true,true,true,false])),
   (.lit [])⟩,1,
   List.replicate 3 Action.step ++
-    [Action.left [false,false,true,true] [] [true,false,true,true] [false,false,true,true]
+    [.left [false,false,true,true] [] [true,false,true,true] [false,false,true,true]
       (.lit [true,false,true,true,true,false]) (.lit []) 30] ++
     List.replicate 55 Action.step ++
-    [Action.right [true] [false,false,false,true,true,false,false,true,true]
+    [.right [true] [false,false,false,true,true,false,false,true,true]
       [false,false,true,true] [false,true,true,true] (.lit [false]) (.lit []) 10] ++
     List.replicate 21 Action.step,
   40,79⟩
