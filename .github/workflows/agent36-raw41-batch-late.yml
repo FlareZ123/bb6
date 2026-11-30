@@ -118,11 +118,11 @@ jobs:
           cp .tmp/child013-late/result.json im-results/agent36-raw41/certificates/child013-late-scan.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add im-results/agent36-raw41/certificates/child013-late-scan.json
           if git diff --cached --quiet; then
             echo "Late-scan evidence unchanged."
             exit 0
           fi
-          git pull --rebase origin main
           git commit -m "Agent 36: preserve child013 exact late-hole scan"
           git push origin HEAD:main
