@@ -84,3 +84,23 @@ one cannot splice arbitrary leading counters at different edges.
 The resulting research question is to constrain the coupled affine
 counter and tail evolution, not to prove a false residue-free
 grammar invariant. No global roster reduction is claimed.
+
+## A consistent prepared-root halting progression
+
+The residue-free path is in fact realizable as a whole by a single infinite
+arithmetic progression of prepared inputs. `prepared-halt.js` constructs
+and then independently replays a sequence of 42 exact uniform affine-ray
+rules. For every integer k>=1,
+
+    E(8796093022208*k + 2893089970569, [])
+
+halts. The modulus is 2^43. After 41 odd returns the leading counter is
+145891985508683145612*k + 47984785858715315903, with tail
+[0,1,0,0,0]; the 42nd era reaches the halting transition. Every edge
+has a uniform input residue constraint, and the final replay checks that
+the entire current affine ray is contained in the required class and
+has parameter >=1. This is an actual family of halting prepared
+configurations, not a splice of incompatible examples. It disproves
+nonhalting for all large odd leading counters even with *empty* tail.
+It does not imply that the single authentic root E(5,[]) halts, or
+supply a bound on its eventual running time. No blank-root claim.
