@@ -27,6 +27,9 @@ CHILDREN = {f"Raw36D104Kid{i:02d}" for i in
             (1, 4, 5, 7, 10, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23)}
 PARENT = "Raw36D104Cover"
 BANK_ROOT = re.compile(r"Raw36D104(?:Inherited|Extra)[0-9]{3}")
+REGION_ROOT = re.compile(
+    r"Raw36D104Kid(?:01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)(?:S[0-9]{2})+"
+)
 ARTIFACT = "compiled-lean-source-closure"
 
 
@@ -52,8 +55,8 @@ def main():
     parser.add_argument("--out", required=True, type=pathlib.Path)
     args = parser.parse_args()
     target = args.target.stem
-    require(target in CHILDREN | {PARENT} or BANK_ROOT.fullmatch(target),
-            f"unexpected D104 target {target}")
+    require(target in CHILDREN | {PARENT} or BANK_ROOT.fullmatch(target)
+            or REGION_ROOT.fullmatch(target), f"unexpected D104 target {target}")
     ids = args.run_ids.split(",")
     require(all(re.fullmatch(r"[1-9][0-9]*", x) for x in ids), "invalid run ID list")
     require(len(set(ids)) == len(ids) <= 1000, "duplicate/excess run IDs")
@@ -65,6 +68,7 @@ def main():
     require(not (out / "manifest.json").exists(), "refusing stale output manifest")
     observed_children = set()
     observed_banks = set()
+    observed_regions = set()
     pins = []
     merge_tool = pathlib.Path(__file__).resolve().parents[2] / "tools/merge_lean_closure_manifests.py"
     with tempfile.TemporaryDirectory(prefix="d104-inputs-", dir=out.parent) as tmp:
@@ -89,6 +93,9 @@ def main():
             elif BANK_ROOT.fullmatch(root):
                 require(root not in observed_banks, f"duplicate bank root {root}")
                 observed_banks.add(root)
+            elif REGION_ROOT.fullmatch(root):
+                require(root not in observed_regions, f"duplicate region root {root}")
+                observed_regions.add(root)
             else:
                 raise ValueError(f"wrong D104 dependency root {root}")
             artifacts = api(f"repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
@@ -149,7 +156,7 @@ def main():
     (out / "receipt.json").write_text(json.dumps({
         "target": target, "generated_inventory_sha256": inventory_hash,
         "child_roots": sorted(observed_children), "bank_roots": sorted(observed_banks),
-        "accepted_artifacts": pins,
+        "region_roots": sorted(observed_regions), "accepted_artifacts": pins,
     }, indent=2, sort_keys=True) + "\n")
     print("D104 child cache ready; requested root must still pass Lean", flush=True)
 
