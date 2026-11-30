@@ -61,9 +61,9 @@ theorem safe_sound {fuel p hi : Nat} {R : Ray} {t n : Nat}
     have hbase : R.r≤param R t := by unfold param; omega
     have hr : R.r<hi := by omega
     have hp : p<24*R.r+18 := by
-      by_contra hn
-      have hn' : 24*R.r+18≤p := by omega
-      simp [safe,Nat.not_le.mpr hr,hn'] at h
+      by_cases hbad : 24*R.r+18≤p
+      · simp [safe,Nat.not_le.mpr hr,hbad] at h
+      · omega
     simp only [safe,if_neg (Nat.not_le.mpr hr),if_neg (Nat.not_le.mpr hp),
       Bool.and_eq_true] at h
     rcases h with ⟨hH,hF⟩
