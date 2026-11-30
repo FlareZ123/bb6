@@ -557,6 +557,13 @@ jobs:
           [[ "$PROOF_ROOT" != *..* ]]
           if [[ "$PREPARATION_PROFILE" == "none" || "$PREPARATION_PROFILE" == "coverage-generators" ]]; then
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "g16-counted-rules" ]]; then
+            case "$PROOF_ROOT" in
+              im-results/agent8-g16-stream/G16AllRules.lean|im-results/agent8-g16-stream/G16AllOriginal.lean|im-results/agent8-g16-stream/G16WeightedLeaves.lean) ;;
+              *) exit 1 ;;
+            esac
+            test -f "$PROOF_ROOT"
+            test -f im-results/agent8-g16-stream/G16GenerateRules.js
           elif [[ "$PREPARATION_PROFILE" == "raw133-one-rf-macro" ]]; then
             [[ "$PROOF_ROOT" == "im-results/agent1-multiparent-cut/Raw133OneRfCertificate.lean" ]]
             test -f "$PROOF_ROOT"
@@ -2030,6 +2037,14 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PREPARATION_PROFILE" == "g16-counted-rules" ]]; then
+            for n in $(seq 2 16); do
+              printf -v id '%02d' "$n"
+              overrides+=(--override "G16M${id}Rules=im-results/agent8-g16-stream/generated/G16M${id}Rules.lean")
+            done
+            provenance+=(--provenance-input im-results/agent8-g16-stream/G16GenerateRules.js)
+            provenance+=(--provenance-input im-results/agent8-g16-stream/primitive-clock-receipt.json)
+          fi
           if [[ "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1AcceptedThirty.lean" ]]; then
             overrides+=(--source-root /tmp/raw40-e1-accepted/merged/compiled)
             overrides+=(--override FastBiDFA=/tmp/raw40-e1-accepted/merged/compiled/FastBiDFA.lean)
