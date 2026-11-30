@@ -209,7 +209,7 @@ theorem wordRun (v : Variant) (w : Word) (L : List Bool) :
     have hc : carryCost v + pushCost v*(n+1) + k + 15*(n+1) + 12 =
         carryCost v + (pushCost v*(n+1) + (k + (15*(n+1) + 12))) := by omega
     rw [hc] at h
-    simpa only [encode,next,rep,ones4,triple,z2,z12,List.append_assoc,List.cons_append] using h
+    simpa only [encode,next,rep,ones4,triple,z2,z12,List.append_assoc,List.cons_append,List.nil_append] using h
 
 def config (v : Variant) (n : Nat) (w : Word) : Z0 :=
   ⟨left v,[],z6 ++ rep triple n ++ encode w⟩
