@@ -17,6 +17,7 @@ on:
           - moving-crossing
           - moving-root
           - moving-checker
+          - moving-pump
 permissions:
   contents: read
 jobs:
@@ -165,3 +166,29 @@ jobs:
         with:
           name: moving-checker-proof
           path: /tmp/moving-checker.log
+
+  moving-pump:
+    if: ${{ inputs.mode == 'moving-pump' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          d=im-results/agent3-raw139-e1-oneRB
+          node "$d/emit-moving-pump.js" "$d/code22-moving-pump-certificate.json" "$d/generated-moving"
+          python im-results/agent13-coverage/unpack.py
+          python tools/lean_compile_closure.py --workdir /tmp/moving-pump --jobs 4 --theorem BB6.Agent3C1Code22MovingRoot.pump_cover "$d/generated-moving/C1Code22PumpCover.lean" | tee /tmp/moving-pump.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/moving-pump.log BB6.Agent3C1Code22MovingRoot.pump_cover
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moving-pump-proof
+          path: |
+            /tmp/moving-pump.log
+            im-results/agent3-raw139-e1-oneRB/generated-moving/
