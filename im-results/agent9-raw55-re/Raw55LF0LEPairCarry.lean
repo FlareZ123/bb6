@@ -3,7 +3,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent9Raw55LF0LEPairCarry
 open BB6Coverage BB6Coverage.Agent31Pump
-open BB6.Agent9Raw55LF0LECarry (never_of_closed ones zeros section)
+open BB6.Agent9Raw55LF0LECarry (never_of_closed ones zeros frame)
 
 def table (right : Bool) : PartialMachine := fun s =>
   match s.1.val,s.2 with
@@ -74,21 +74,21 @@ theorem carry (right : Bool) {P : List Bool} (h : Word P) (R : List Bool) :
     exact ⟨passCost right+t+8,pair0++Q,c,Word.d0 hQ,join0 (join0 a b) e⟩
 
 theorem prepare (right : Bool) (n : Nat) (P : List Bool) :
-    run0 (table right) (n+2) (section n P) =
+    run0 (table right) (n+2) (frame n P) =
       some ⟨3,P,true::true::ones n⟩ := by
   have h := sweepL (table right) 3 [] [] [false] [true] 1
     (by intro L R; cases right <;> rfl) (n+2) P []
-  simpa only [Nat.one_mul,List.nil_append,List.append_nil,section,ones,zeros,rep,List.cons_append] using h
+  simpa only [Nat.one_mul,List.nil_append,List.append_nil,frame,ones,zeros,rep,List.cons_append] using h
 
 theorem finish (right : Bool) (n : Nat) (P : List Bool) :
-    run0 (table right) (n+2) ⟨2,true::P,ones n⟩ = some (section (n+1) P) := by
+    run0 (table right) (n+2) ⟨2,true::P,ones n⟩ = some (frame (n+1) P) := by
   have a := sweepR (table right) 2 [true] [] [true] [false] 1
     (by intro L R; cases right <;> rfl) n P []
   simp only [Nat.one_mul,List.nil_append,List.append_nil,List.cons_append,zeros,ones] at a
   have b : run0 (table right) 2 ⟨2,true::(rep [false] n ++ P),[]⟩ =
       some ⟨3,false::false::false::(rep [false] n ++ P),[]⟩ := by cases right <;> rfl
   have h := join0 a b
-  simpa only [section,zeros,rep,List.cons_append,List.nil_append,ones] using h
+  simpa only [frame,zeros,rep,List.cons_append,List.nil_append,ones] using h
 
 def firstCarryCost (right : Bool) := if right then 10 else 8
 def firstEnd1Cost (right : Bool) := if right then 20 else 18
@@ -122,7 +122,7 @@ theorem middle (right : Bool) {P : List Bool} (h : Word P) (n : Nat) :
       exact ⟨firstCarryCost right+t+8+7,n,pair1++Q,by omega,Word.d1 hQ,join0 g f⟩
     · exact ⟨firstCarryCost right+t+8,n+1,pair0++Q,by omega,Word.d0 hQ,g⟩
 
-def Inv (z : Z0) : Prop := ∃ n P, Word P ∧ z = section n P
+def Inv (z : Z0) : Prop := ∃ n P, Word P ∧ z = frame n P
 
 theorem closed (right : Bool) (z : Z0) (h : Inv z) :
     ∃ t w, 0 < t ∧ run0 (table right) t z = some w ∧ Inv w := by
@@ -130,13 +130,13 @@ theorem closed (right : Bool) (z : Z0) (h : Inv z) :
   obtain ⟨t,j,Q,ht,hQ,b⟩ := middle right hP n
   have a := prepare right n P
   have c := finish right j Q
-  exact ⟨n+2+t+(j+2),section (j+1) Q,by omega,join0 (join0 a b) c,⟨j+1,Q,hQ,rfl⟩⟩
+  exact ⟨n+2+t+(j+2),frame (j+1) Q,by omega,join0 (join0 a b) c,⟨j+1,Q,hQ,rfl⟩⟩
 
 def entry (right : Bool) := if right then 55 else 53
 
 theorem never (right : Bool) (m : Machine) (hm : compatible (table right) m) :
     NeverHalts m :=
-  never_of_closed (table right) Inv (entry right) (section 3 (pair0++end1))
+  never_of_closed (table right) Inv (entry right) (frame 3 (pair0++end1))
     (by cases right <;> rfl) ⟨3,_,Word.d0 Word.e1,rfl⟩ (closed right) m hm
 
 #print axioms never

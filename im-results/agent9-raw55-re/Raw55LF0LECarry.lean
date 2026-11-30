@@ -86,7 +86,7 @@ theorem never_of_closed (p : PartialMachine) (I : Z0 → Prop)
 
 def ones (n : Nat) := rep [true] n
 def zeros (n : Nat) := rep [false] n
-def section (n : Nat) (P : List Bool) : Z0 := ⟨3,zeros (n+2) ++ P,[]⟩
+def frame (n : Nat) (P : List Bool) : Z0 := ⟨3,zeros (n+2) ++ P,[]⟩
 
 theorem dstep (k : Kind) (L R : List Bool) :
     run0 (table k) 1 ⟨3,[false]++L,R⟩ = some ⟨3,L,[true]++R⟩ := by
@@ -97,21 +97,21 @@ theorem cstep (k : Kind) (L R : List Bool) :
       some ⟨2,[true]++[false]++L,R⟩ := by cases k <;> rfl
 
 theorem prepare (k : Kind) (n : Nat) (P : List Bool) :
-    run0 (table k) (n+2) (section n P) =
+    run0 (table k) (n+2) (frame n P) =
       some ⟨3,P,true::true::ones n⟩ := by
   have h := sweepL (table k) 3 [] [] [false] [true] 1
     (by intro L R; simpa only [List.nil_append] using dstep k L R) (n+2) P []
-  simpa only [Nat.one_mul,List.nil_append,List.append_nil,section,ones,zeros,rep,List.cons_append] using h
+  simpa only [Nat.one_mul,List.nil_append,List.append_nil,frame,ones,zeros,rep,List.cons_append] using h
 
 theorem finish (k : Kind) (n : Nat) (P : List Bool) :
-    run0 (table k) (n+2) ⟨2,true::P,ones n⟩ = some (section (n+1) P) := by
+    run0 (table k) (n+2) ⟨2,true::P,ones n⟩ = some (frame (n+1) P) := by
   have a := sweepR (table k) 2 [true] [] [true] [false] 1
     (by intro L R; simpa only [List.nil_append] using cstep k L R) n P []
   simp only [Nat.one_mul,List.nil_append,List.append_nil,List.cons_append,zeros,ones] at a
   have b : run0 (table k) 2 ⟨2,true::(rep [false] n ++ P),[]⟩ =
       some ⟨3,false::false::false::(rep [false] n ++ P),[]⟩ := by cases k <;> rfl
   have h := join0 a b
-  simpa only [section,zeros,rep,List.cons_append,List.nil_append,ones] using h
+  simpa only [frame,zeros,rep,List.cons_append,List.nil_append,ones] using h
 
 theorem carryBinary (k : Kind) (hk : k = .k261 ∨ k = .k2628)
     (X R : List Bool) :
@@ -208,7 +208,7 @@ theorem middle {k : Kind} {P : List Bool} (h : Payload k P) (n : Nat) :
     exact ⟨10+t+9,n+2,_,by omega,Payload.a2628 Y,join0 (join0 a b) c⟩
 
 def Inv (k : Kind) (z : Z0) : Prop :=
-  ∃ n P, Payload k P ∧ z = section n P
+  ∃ n P, Payload k P ∧ z = frame n P
 
 theorem closed (k : Kind) (z : Z0) (h : Inv k z) :
     ∃ t w, 0 < t ∧ run0 (table k) t z = some w ∧ Inv k w := by
@@ -216,22 +216,22 @@ theorem closed (k : Kind) (z : Z0) (h : Inv k z) :
   obtain ⟨t,j,Q,ht,hQ,b⟩ := middle hP n
   have a := prepare k n P
   have c := finish k j Q
-  exact ⟨n+2+t+(j+2),section (j+1) Q,by omega,join0 (join0 a b) c,⟨j+1,Q,hQ,rfl⟩⟩
+  exact ⟨n+2+t+(j+2),frame (j+1) Q,by omega,join0 (join0 a b) c,⟨j+1,Q,hQ,rfl⟩⟩
 
 theorem never (k : Kind) (m : Machine) (hm : compatible (table k) m) :
     NeverHalts m := by
   cases k
   | k261 =>
     exact never_of_closed (table .k261) (Inv .k261) 49
-      (section 4 [true,true,false,false,false,false,true]) (by rfl)
+      (frame 4 [true,true,false,false,false,false,true]) (by rfl)
       ⟨4,_,Payload.a261 [true],rfl⟩ (closed .k261) m hm
   | k266 =>
     exact never_of_closed (table .k266) (Inv .k266) 21
-      (section 2 [true,true,false,true,true]) (by rfl)
+      (frame 2 [true,true,false,true,true]) (by rfl)
       ⟨2,_,Payload.b266 Digits.nil,rfl⟩ (closed .k266) m hm
   | k2628 =>
     exact never_of_closed (table .k2628) (Inv .k2628) 49
-      (section 4 [true,false,false,false,false,true]) (by rfl)
+      (frame 4 [true,false,false,false,false,true]) (by rfl)
       ⟨4,_,Payload.a2628 [true],rfl⟩ (closed .k2628) m hm
 
 #print axioms never
