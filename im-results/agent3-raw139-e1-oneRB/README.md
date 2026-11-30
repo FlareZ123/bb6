@@ -12,30 +12,30 @@ Original C++ replay.cpp (blob 6246cc5516f3e90e5f04e0e00c5bb2b71416f36b) at cutof
 
 | C1 code | Split nodes at cutoff 140 | OPEN leaves | Candidate bound |
 |---:|---:|---:|---:|
-|0|25337|1309|11145|
+|0|25337|1309|source accepted, 11145 (46400029716)|
 |2|34293|4363|11977|
-|4|19609|449|799|
+|4|19609|449|source accepted, 799|
 |5|29170|6745|source accepted (46334237470)|
 |6|18484|937|source accepted (46370513656), bound 367|
-|8|11988|815|392|
+|8|11988|815|source accepted, 392|
 |9|23467|3067|source accepted (46334233511)|
 |10|20683|12417|942640|
-|13|16745|1277|2290|
-|15|13275|2547|4423|
-|17|10559|1136|12086|
-|18|19996|1111|2876|
-|19|11838|1794|1023|
+|13|16745|1277|source accepted, 2290|
+|15|13275|2547|source accepted, 4423 (46400054524)|
+|17|10559|1136|source accepted, 12086|
+|18|19996|1111|source accepted, 2876|
+|19|11838|1794|source accepted, 1023|
 |20|34606|2328|803|
 |21|27191|3306|1199|
 |22|39754|5335|hard leaf source accepted; whole cylinder replay pending|
 |23|22014|3168|1370|
 
-Fourteen previously candidate-complete children; codes 4, 5, 6, 8 and 9 are source accepted. code 10 includes a candidate first halt query at 942634 ordinary transitions, independently observed by exact finite simulation, requiring a verified long trace. The original six hard leaves (all one-hole tables) are listed below. All six of the original hard leaves are now source-accepted Lean Covers. Three code-5 leaves with F0 as their only hole use the [two-cell excursion counter](ExcursionCounterNonhalting.md); the remaining code-5 leaf and code-9 leaf use new proofs below. Code 22 was the final mathematical obstruction, now source accepted:
+Eleven of the seventeen residual child cylinders now have source-accepted Covers; all seventeen are mathematically candidate-complete. code 10 includes a candidate first halt query at 942634 ordinary transitions, independently observed by exact finite simulation, requiring a verified long trace. The original six hard leaves (all one-hole tables) are listed below. All six of the original hard leaves are now source-accepted Lean Covers. Three code-5 leaves with F0 as their only hole use the [two-cell excursion counter](ExcursionCounterNonhalting.md); the remaining code-5 leaf and code-9 leaf use new proofs below. Code 22 was the final mathematical obstruction, now source accepted:
 - code 5: [7,12,11,14,14,5,0,16,20,7,24,13], [7,12,11,14,14,5,0,16,20,7,24,7], [7,20,11,2,14,5,24,16,1,7,12,0], [7,12,11,14,14,5,0,16,22,7,24,15]
 - code 9: [7,6,11,17,14,9,20,16,24,7,22,2]
 - code 22: [7,17,11,21,14,22,24,16,3,7,18,8]
 
-None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. Five exact child Covers (codes 4, 5, 6, 8, 9) are accepted. The code-6 artifact is 15355388483, SHA256 eac2c704689761268d48db8983671c95e53d8eb24d79076465144e98adca285e. The new `Raw139E1OneRBC1Join.lean` and `consume-five-banks.py` compose those five exact Covers at the common bound 1048576, leaving twelve hypotheses [0,2,10,13,15,17,18,19,20,21,22,23]. This join is source accepted in run 46398666262. Four additional child Covers 13, 17, 18, 19 are source accepted in runs 46395620539, 46395637018, 46395629490, 46395613771 respectively. The accepted pin list is `accepted-e1rb-pins.json`; the remaining seven candidate-complete children 0,2,10,15,20,21,23 are in flight, and the code-22 whole-cylinder graft is now enabled and dispatched. All identified hard leaves have been formally decided; the remaining work is kernel composition and certification of whole cylinders. No complete E1=1RB Cover or global Canonical decrement is claimed.
+None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. Five exact child Covers (codes 4, 5, 6, 8, 9) are accepted. The code-6 artifact is 15355388483, SHA256 eac2c704689761268d48db8983671c95e53d8eb24d79076465144e98adca285e. The new `Raw139E1OneRBC1Join.lean` and `consume-five-banks.py` compose those five exact Covers at the common bound 1048576, leaving twelve hypotheses [0,2,10,13,15,17,18,19,20,21,22,23]. This join is source accepted in run 46398666262. Four additional child Covers 13, 17, 18, 19 are source accepted in runs 46395620539, 46395637018, 46395629490, 46395613771 respectively. Additional source-accepted Covers are code 0 (run 46400029716) and code 15 (run 46400054524); all eleven exact pins are in `accepted-e1rb-pins.json`. The six outstanding full-cylinder runs are code2 46400037671, code10 46400046565, code20 46400061980, code21 46400069920, code23 46400077482, code22 46404288613. After these succeed, append exact ZIP digest pins and dispatch `E1RBFull` in `agent3-onelb-compose.yml`; the generalized composer generates a single all-17 theorem and full closure. The proposed normalized 44→43 receiving theorem in `Raw139E1OneRB43.lean` retains both RD and RB Covers explicitly. Its first check lacked generated dependency ZeroRCExact; the corrected `consume-normalized43.py` uses the same pinned normalized producer closure as the previously accepted 44-row interface. This receiving theorem is pending, not a certified roster change. All identified hard leaves have been formally decided; the remaining work is kernel composition and certification of whole cylinders. No complete E1=1RB Cover or global Canonical decrement is claimed.
 
 ## New C1=0RC hard-leaf decision
 
