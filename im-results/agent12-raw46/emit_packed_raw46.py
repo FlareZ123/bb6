@@ -94,7 +94,7 @@ def generate(tree,certs,out,prefix,ns,base,branch,budget):
         if node.typ==3:return f'.state {n}'
         if node.typ==5:
             mod,src,safe=HARD[node.table];imports.add(mod)
-            return f'.bounded {codes(node.table)} {BOUND} (fun m hm => BB6Generated.{mod}.{safe} m (by have h : FAR.fromCodes {codes(node.table)} = BB6Generated.{mod}.{src} := tableOK_sound _ _ (by decide); rwa [← h]))'
+            return f'.bounded {codes(node.table)} {BOUND} (fun m hm => BB6Generated.{mod}.{safe} m (by have h : FAR.fromCodes {codes(node.table)} = BB6Generated.{mod}.{src} := tableOK_sound _ _ (by decide); rw [h] at hm; exact hm))'
         return f'.split {n} {slot(s)} [\n'+',\n'.join(f'({mvterm(a)},{emit_node(c,external,imports)})' for a,c in node.kids)+']'
     def part(node):
         external={};cost=node.cost
