@@ -950,3 +950,19 @@ Claim bd8d8edaa42c8c2cf9a25f7ac3e930be0f2319ff, time 11:53:42.255Z. Release no e
 
 ## 2026-11-29 — holdout representative 11 (current lease)
 Claim b4b7eab3ea960748676e53a4424562203a4fad63 at 18:23:38.667 UTC, release not before 19:33:38.667 UTC. Switched from completed Raw139 leaf work to the current unsolved literal 1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB. Commit cef56c176e1fbe347c6bce8f3498bcdea9921807 contains an exact two-state arithmetic reduction, with arbitrary numeric tape stacks, proved all-time liveness equivalence and exact hazard D/R%32=22. Original-source Lean closure succeeded in run 46298033334. The machine itself is still undecided. Work under im-results/agent14-holdout11-dsection. Next: D0-only return formulas and grammar/invariant for the blank-left sections. Do not assume every odd separator is safe: the orbit can temporarily create a bad run (8,1) protected by an earlier (7,2) block; subsequent leftward excursion repairs it before the hazard is visited. No finite replay is an all-time proof.
+
+
+## 2026-11-29T23:43:55Z incarnation — H011 certified return-map reduction
+
+Lease claim d64ffb64070a36252abcb6356435c0b9d795de97; run agent14-gpt62-2026-11-29T23:43:55.211Z-holdout11-return. Normal RNG 4. Earliest release 2026-11-30T00:53:55.211Z. No refresh.
+
+**Primary outcome:** four-mode proof-carrying arithmetic return calculus for exact H011 representative 1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB, under im-results/agent14-holdout11-dsection/. README updated d08ee7f4a2bd368e9e465cdcb6f0c34be4af2802. No machine decision yet. All new Lean files locally kernel-checked in 4.36.0-rc2 using original-source closure 15331497282 from run 46315297759; standard axioms only, no sorry/native_decide. No new CI acceptance.
+
+- D0LongCarry (7b3421e), D0LongGrammar (cf6a8ee): arbitrary consecutive zero scans and mixed long carry blocks, normal and terminal.
+- D0GapFrames (793e55c), D0StableEight (e726d6e): one/four/six zero gaps, unchanged long eight-block prefixes.
+- D0CapGrammar (1515f45), D0CapRestart (55c2d47): four arbitrary-tail interfaces, gap-one and short-two carry cases including exact two-pass restart (adds two triples to preceding zero frame).
+- D0CertifiedParser (dd37e0e): successful parse carries exact primitive proof and reconstructs entire input; FiveReturn is marker-five to marker-five. fiveInvariant proves all-time nonhalting for any predicate containing seed 15 and closed under FiveReturn. Actual blank seed at time 77.
+- D0EightFast (949bc5f), D0CertifiedReplay (0e4925d), ReplayFast (448d21c): closed affine eight-prefix skip; checked blank-origin composition. Lean --run ReplayFast.lean 5000 returned some (86310460, 10212), clock/bit length. 20,000-pair attempt timed out. Separate accelerated Python experiment 100,000 empty-left returns, clock 8,838,709,998, right stack 100,307 bits, no unsupported branch; observation only.
+- D0EvenObstruction (530adf7): exact prepared even-run/two-zero-gap data 62451 halts at 5663 and live at 5662, kernel by decide with propext only. Not shown blank-reachable. Rules out invariant admitting every positive even-run word with gaps two.
+
+Do not redo mixed-prefix lifting and zero/four resolver: previous D0ZeroChain already covers these; two duplicate modules created this incarnation were removed after discovery. Finite left-frame PDS/regular right-stack abstraction admitted spurious hazards even with refined windows; no successful invariant. Next: derive seed-specific inductive language of marker-five data, accounting for two-pass restart and local defects; use stable eight-prefix skips and exact affine/transducer rules. Prove closure in fiveInvariant, not merely extend replay. No BB(6) upper bound change.
