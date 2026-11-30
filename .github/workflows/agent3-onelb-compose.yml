@@ -100,6 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p .tmp/a3-e1rb-join
           python3 im-results/agent3-raw139-e1-oneRB/consume-five-banks.py .tmp/a3-e1rb-join | tee .tmp/a3-e1rb-join/log
           grep -F "'BB6.Agent3Raw139E1OneRBC1Join.cover_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/a3-e1rb-join/log
@@ -111,6 +112,7 @@ jobs:
           path: |
             .tmp/a3-e1rb-join/manifest.json
             .tmp/a3-e1rb-join/producer-receipts.json
+            .tmp/a3-e1rb-join/merged-manifest.json
             .tmp/a3-e1rb-join/compiled/Raw139E1OneRBC1*.olean
             im-results/agent3-raw139-e1-oneRB/Raw139E1OneRBC1*.lean
             .tmp/a3-e1rb-join/log

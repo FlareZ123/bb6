@@ -16,7 +16,7 @@ Original C++ replay.cpp (blob 6246cc5516f3e90e5f04e0e00c5bb2b71416f36b) at cutof
 |2|34293|4363|11977|
 |4|19609|449|799|
 |5|29170|6745|source accepted (46334237470)|
-|6|18484|937|367|
+|6|18484|937|source accepted (46370513656), bound 367|
 |8|11988|815|392|
 |9|23467|3067|source accepted (46334233511)|
 |10|20683|12417|942640|
@@ -30,12 +30,12 @@ Original C++ replay.cpp (blob 6246cc5516f3e90e5f04e0e00c5bb2b71416f36b) at cutof
 |22|39754|5335|1 unresolved leaf|
 |23|22014|3168|1370|
 
-Fourteen previously candidate-complete children (codes 4 and 8 source accepted; the two additional grafts 5 and 9 are also now accepted); code 10 includes a candidate first halt query at 942634 ordinary transitions, independently observed by exact finite simulation, requiring a verified long trace. The original six hard leaves (all one-hole tables) are listed below. Five of the original six hard leaves are now source-accepted Lean Covers. Three code-5 leaves with F0 as their only hole use the [two-cell excursion counter](ExcursionCounterNonhalting.md); the remaining code-5 leaf and code-9 leaf use new proofs below. Only code 22 remains mathematically unresolved:
+Fourteen previously candidate-complete children; codes 4, 5, 6, 8 and 9 are source accepted. code 10 includes a candidate first halt query at 942634 ordinary transitions, independently observed by exact finite simulation, requiring a verified long trace. The original six hard leaves (all one-hole tables) are listed below. Five of the original six hard leaves are now source-accepted Lean Covers. Three code-5 leaves with F0 as their only hole use the [two-cell excursion counter](ExcursionCounterNonhalting.md); the remaining code-5 leaf and code-9 leaf use new proofs below. Only code 22 remains mathematically unresolved:
 - code 5: [7,12,11,14,14,5,0,16,20,7,24,13], [7,12,11,14,14,5,0,16,20,7,24,7], [7,20,11,2,14,5,24,16,1,7,12,0], [7,12,11,14,14,5,0,16,22,7,24,15]
 - code 9: [7,6,11,17,14,9,20,16,24,7,22,2]
 - code 22: [7,17,11,21,14,22,24,16,3,7,18,8]
 
-None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. Four exact child Covers (codes 4, 5, 8, 9) are accepted. The existing manual agent3-onelb-compose workflow supports further candidate-complete children 6, 13, 17, 18 and 19. The remaining thirteen child Covers have not been established; the code-22 hard leaf is the sole remaining mathematical obstruction identified in the candidate banks. No complete E1=1RB Cover or global Canonical decrement is claimed.
+None of these literals matched the expanded current community roster under the 24 A/B-fixing permutations. This is routing evidence only, not a decision. Prioritize available external certificates or generalizable proofs. Five exact child Covers (codes 4, 5, 6, 8, 9) are accepted. The code-6 artifact is 15355388483, SHA256 eac2c704689761268d48db8983671c95e53d8eb24d79076465144e98adca285e. The new `Raw139E1OneRBC1Join.lean` and `consume-five-banks.py` compose those five exact Covers at the common bound 1048576, leaving twelve hypotheses [0,2,10,13,15,17,18,19,20,21,22,23]. This join is not yet source accepted: initial run 46395606771 lacked the reconstructed original BB6Coverage source, corrected by the standard hash-checked unpack. Further candidate-complete children 13, 17, 18 and 19 are undergoing the existing manual source check (runs 46395620539, 46395637018, 46395629490 and 46395613771 respectively). The remaining twelve child Covers have not been established; the code-22 hard leaf is the sole remaining mathematical obstruction identified in the candidate banks. No complete E1=1RB Cover or global Canonical decrement is claimed.
 
 ## New C1=0RC hard-leaf decision
 

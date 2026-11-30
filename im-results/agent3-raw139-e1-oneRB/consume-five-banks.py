@@ -3,6 +3,7 @@
 import hashlib, json, os, pathlib, re, shutil, subprocess, sys, zipfile
 P=pathlib.Path
 ROOT=P.cwd()
+subprocess.run([sys.executable,"im-results/agent13-coverage/unpack.py"],check=True)
 SRC=ROOT/"im-results/agent3-raw139-e1-oneRB"
 OUT=P(sys.argv[1]).resolve()
 OUT.mkdir(parents=True,exist_ok=True)
