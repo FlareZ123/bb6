@@ -1,4 +1,4 @@
-name: Agent 36 Raw41 child013 deep affine sweep search (manual)
+name: Agent 36 Raw41 child013 targeted periodic-family AutoPump search (manual)
 
 on:
   workflow_dispatch:
@@ -24,10 +24,22 @@ jobs:
         include:
           - leaf: 86
             table: "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"
+            entry: 544
+            q: 2
+            left: '["11110111011101110111011101110111","0111","011"]'
+            right: '""'
           - leaf: 167
             table: "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF"
+            entry: 36
+            q: 0
+            left: '["01011110","1110","1"]'
+            right: '""'
           - leaf: 233
             table: "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB"
+            entry: 83
+            q: 5
+            left: '"0"'
+            right: '["1001001001","001","00"]'
     steps:
       - uses: actions/checkout@v4
       - name: Verify exact original child013 open-leaf index
@@ -52,18 +64,24 @@ jobs:
         env:
           LEAF: ${{ matrix.leaf }}
           TABLE: ${{ matrix.table }}
+          ENTRY: ${{ matrix.entry }}
+          Q: ${{ matrix.q }}
+          LEFT: ${{ matrix.left }}
+          RIGHT: ${{ matrix.right }}
         run: |
           set -euo pipefail
-          python3 im-results/agent36-raw41/probe_auto.py \
-            --leaf "$LEAF" --table "$TABLE" --seconds 300 --limit 100000 \
-            --maxsteps 500 --maxsweeps 24 --maxinc 16 \
-            --out "raw41-auto-child013-deep-leaf-$LEAF.json"
-          cat "raw41-auto-child013-deep-leaf-$LEAF.json"
+          python3 im-results/agent36-raw41/probe_auto_targeted.py \
+            --leaf "$LEAF" --table "$TABLE" --entry "$ENTRY" --q "$Q" \
+            --left "$LEFT" --right "$RIGHT" --seconds 300 \
+            --maxsteps 10000 --maxsweeps 100 --maxinc 16 \
+            --max-sweep-steps 1000 \
+            --out "raw41-auto-child013-targeted-leaf-$LEAF.json"
+          cat "raw41-auto-child013-targeted-leaf-$LEAF.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw41-auto-child013-deep-leaf-${{ matrix.leaf }}
-          path: raw41-auto-child013-deep-leaf-${{ matrix.leaf }}.json
+          name: raw41-auto-child013-targeted-leaf-${{ matrix.leaf }}
+          path: raw41-auto-child013-targeted-leaf-${{ matrix.leaf }}.json
           retention-days: 45
   collect:
     if: ${{ inputs.collect_from_run != '' }}
@@ -76,7 +94,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.collect_from_run }}
-          pattern: raw41-auto-child013-deep-leaf-*
+          pattern: raw41-auto-child013-targeted-leaf-*
           merge-multiple: true
           path: .tmp/child013-deep-auto
       - name: Persist found AutoPump fixtures
