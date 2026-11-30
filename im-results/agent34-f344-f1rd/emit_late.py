@@ -4,10 +4,10 @@ import json,pathlib,sys
 from collections import defaultdict
 out,data,tools=(pathlib.Path(p).resolve() for p in sys.argv[1:4])
 config=json.loads(pathlib.Path(sys.argv[4]).read_text())
-move=config['move']; name=config['name']; prefix='F1'+name
+move=config['move']; name=config['name']; prefix=config.get('prefix','F1'+name)
 bound=config.get('bound',7014)
 close_call='close' if bound==7014 else f'close_at {bound}'
-ns='BB6.Agent50F344F1.'+name
+ns=config.get('namespace','BB6.Agent50F344F1.'+name)
 out.mkdir(parents=True,exist_ok=True);sys.path.insert(0,str(tools))
 import emit_packed132 as ep
 import run42
@@ -118,6 +118,6 @@ theorem closed : ∀ m, compatible table m → WeightedBound {bound} m := by
 end {module}
 '''
     level=maxlevel+1;write(module,body,imports,level);return module,level
-root=ep.parse(iter((data/(move+'.tsv')).read_text().splitlines()),'1RB0RC0LA---1LD---1LE---1RF------'+move)
+root=ep.parse(iter((data/(move+'.tsv')).read_text().splitlines()),config.get('parent','1RB0RC0LA---1LD---1LE---1RF------'+move))
 assert root.size==config['nodes'];emit_tree(root,config.get('threshold',240),prefix)
 (out/(prefix+'order.txt')).write_text('\n'.join(order)+'\n');(out/(prefix+'levels.json')).write_text(json.dumps(levels));print('generated',len(certs),'hard certs,',len(order),'modules,',len(levels),'levels; root',root.size)
