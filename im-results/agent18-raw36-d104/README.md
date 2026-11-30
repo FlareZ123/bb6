@@ -63,7 +63,7 @@ The first full Kid01 attempts (46319102770 and 46369952031) reached the 12-modul
 
 The shared manual workflow profile `raw36-d104` now accepts exact generated bank roots `Raw36D104InheritedNNN` / `Raw36D104ExtraNNN` and recursively named region roots `Raw36D104KidXXS00...` in addition to the 15 child roots and final parent. Bank roots are independently audited for every printed `.never` theorem; region roots are audited for their exact `regionRoot_cover` theorem; D104 child and parent roots audit their exact Cover theorem and no longer inherit the generic 23-theorem minimum. The workflow emits streamed compiler output and heartbeats. `merge_child_closures.py` authenticates bank, region and child artifacts by workflow/run identity, generated inventory hash, exact root source hash, manifest identity and every OLean digest; it records the three root classes separately. Its `d104_child_run_ids` input accepts any of these reusable closures. The final parent join still requires exactly the 15 child roots.
 
-Seven generated bank roots are independently source accepted with standard Lean axioms; each has all eight `.never` reports audited:
+Eight generated bank roots are independently source accepted with standard Lean axioms; each has all eight `.never` reports audited:
 - `Raw36D104Inherited167`: [run 46371512687](https://github.com/FlareZ123/bb6/actions/runs/46371512687), artifact 15353874659, SHA256 `ae8a1a9a93adf2c9e84907158c14858401fcb9ae9c88149b5ff51b8dbc42fe0d`.
 - `Raw36D104Inherited157`: [run 46371545479](https://github.com/FlareZ123/bb6/actions/runs/46371545479), artifact 15354796687, SHA256 `f9e4f191a844ce7c7049f63625a79f37f19b10ea51874b83bdd18a3b5c2416a3`.
 - `Raw36D104Inherited135`: [run 46373137107](https://github.com/FlareZ123/bb6/actions/runs/46373137107), artifact 15355104145, SHA256 `7caa0d7c2015feb9f5d7ac1c189f7fef95c73497e93acaf1d9a8ef96cfdf64f6`.
@@ -71,16 +71,17 @@ Seven generated bank roots are independently source accepted with standard Lean 
 - `Raw36D104Inherited142`: [run 46374820106](https://github.com/FlareZ123/bb6/actions/runs/46374820106), artifact 15356550476, SHA256 `b3aebd3dc2ade319504920f96a649d1a0041e6e14736752a6fa392bd829048f9`.
 - `Raw36D104Inherited077`: [run 46375011135](https://github.com/FlareZ123/bb6/actions/runs/46375011135), artifact 15356625543, SHA256 `221adba2ff9b10cdb74a738ca55375c3758b7016e4c3f258205eb6da74d17858`.
 - `Raw36D104Inherited143`: [run 46375905069](https://github.com/FlareZ123/bb6/actions/runs/46375905069), artifact 15356696407, SHA256 `b4c1cd5a7a8c9316ee66040f06de9e55c05f574cc791eb8f736ad4baa07c1098`.
+- `Raw36D104Inherited139`: [run 46376101074](https://github.com/FlareZ123/bb6/actions/runs/46376101074), artifact 15355594262, SHA256 `2170aa22347070ce45f48751bdf0a5cbf2f124c2ccf0bbc0f12b902a1e2bba78`.
 
 Current child attempts (none accepted as of this update):
 - Kid01: [run 46371865962](https://github.com/FlareZ123/bb6/actions/runs/46371865962), reuses Inherited167; still compiling.
 - Kid10: runs 46372025806 and 46373636062 failed at Inherited135 and Inherited132 respectively. [Retry 46374678363](https://github.com/FlareZ123/bb6/actions/runs/46374678363) preloaded Inherited157/135/132 and reached Inherited075; bank075 run 46375911527 is still compiling.
-- Kid04: run 46373945099 reached Inherited143; [retry 46376128334](https://github.com/FlareZ123/bb6/actions/runs/46376128334) preloads the seven accepted banks, including Inherited143.
-- Kid21: run 46373967135 reached Inherited142; retry 46375138603 preloaded Inherited142 and reached Inherited139. Bank139 run 46376101074 is still compiling.
-- Kid20: first run 46374024566 reached Inherited142; [retry 46375955023](https://github.com/FlareZ123/bb6/actions/runs/46375955023) preloads the six accepted banks through Inherited077.
-- Kid07: first run 46374044017 reached Inherited077; [retry 46375961787](https://github.com/FlareZ123/bb6/actions/runs/46375961787) preloads the six accepted banks through Inherited077.
+- Kid04: run 46373945099 reached Inherited143; [retry 46376128334](https://github.com/FlareZ123/bb6/actions/runs/46376128334) preloads all eight accepted banks through Inherited139.
+- Kid21: run 46373967135 reached Inherited142; retry 46375138603 preloaded Inherited142 and reached Inherited139. Bank139 is now accepted; [retry 46376283236](https://github.com/FlareZ123/bb6/actions/runs/46376283236) preloads Inherited167/157/135/142/139.
+- Kid20: first run 46374024566 reached Inherited142; [retry 46375955023](https://github.com/FlareZ123/bb6/actions/runs/46375955023) preloads the accepted banks through Inherited077.
+- Kid07: first run 46374044017 reached Inherited077; [retry 46375961787](https://github.com/FlareZ123/bb6/actions/runs/46375961787) preloads the accepted banks through Inherited077.
 
-The guessed region root `Raw36D104Kid01S00` did not exist in the generated tree (run 46374950901 failed at the source-file existence check, before Lean). The region-root workflow support is in place, but use actual module names from child import/compile logs rather than assuming S00.
+The guessed region root `Raw36D104Kid01S00` did not exist in the generated tree (run 46374950901 failed at the source-file existence check, before Lean). Region-root support is present, but use actual module names from child import/compile logs rather than assuming S00.
 
 
 Once a child run succeeds, pass its run ID along with any relevant bank IDs to later child runs so their dependency-closed OLean objects are reused. The final `Raw36D104Cover.lean` run must merge all 15 successful child IDs: 01,04,05,07,10,11,12,13,14,16,17,20,21,22,23. It freshly compiles and audits the exact root theorem `BB6.Agent18D104Cut.d104_full_cover`; a candidate census, bank proof, or cached object alone does not prove the parent. No D104 parent Cover or global frontier decrement is claimed.
