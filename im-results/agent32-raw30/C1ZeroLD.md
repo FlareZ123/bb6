@@ -76,3 +76,13 @@ Counts: 958561 nodes (15913 open, 196543 last-hole, 685785 cycles, 20380 state c
 ```
 
 0LA full gate 46411706927 succeeded at 12:17, artifact 15378240558, digest f0c56c55cb673348a3cb523fc092cf536a48b28e25ecf260565edc4e7ccd33d6. Three children now accepted at bound 2000. New parent composition dispatched from 75d1baca40012eadf427c42def88294b2cce3a12.
+
+## 12:29 UTC update
+
+The 1LE holdout is now candidate-classified: width 3, asymmetric equal-run blocks L=0:6:3:3, R=0:8:2:3, 2250 joint states. Thus all 34 hard leaves have candidates (25 block + 9 late). Integrated manifest and child scanner at a81dc7afcdb6aa0e0e2bfd7907088cb84415e91d, gate 46418342517, bound 20000. The earlier UNRESOLVED marker in the 1LE list is superseded by this candidate. All nine nontrivial 0LD children have been scanned, eight discovery-complete, only 1RE has one remaining hard table.
+
+Three accepted children compose at bound 20000 in run 46417629318 (source 75d1baca40012eadf427c42def88294b2cce3a12), six canonical children remain, literal residual mass 10*25^6 = 2,441,406,250 (40% of 0LD). Neither the remaining candidates nor the conditional composition remove Raw30 from the top-level roster.
+
+1RD width-12 full run 46416119349 was killed by runner shutdown during the 2781-row block proof, not a reported theorem error. New emitter splits large rowsCheck reductions into 16-row ranges, final proof combines checked chunks with List.all_append; source 4817898bfaa278d21053d7c30d7da9cb47cc1e07, run 46417942256. This is an experimental proof-engineering change, not yet validated at this update.
+
+For final 1RE table 1RB0LE1RC0RF0RD0LD1LB1RE1LA0LC0RA---, F0-return traces show left outward tape typically 01^a(001^b)*, with a mostly 1..4 and tail b mostly 2 or 4. Right outward tape is isolated ones separated by 1..3 zeros. Naive product of these regular constraints is NOT inductive: e.g. L=0100110011111111100111111, R=000101000101 gives adjacent right ones after 22 steps. Joint phase/gap constraints are required. Search with wider asymmetric aligned run blocks and new variable-length (ones-run,zeros-run) token compression did not find a certificate within bounded trials. Do not treat this observation as a proof.
