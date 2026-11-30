@@ -26,6 +26,7 @@ def main():
     pa.add_argument("--max-dfa",type=int,default=8)
     pa.add_argument("--source-screen",default="CI 46080134973")
     pa.add_argument("--timeout-ms",type=int,default=30000)
+    pa.add_argument("--outer-timeout",type=int,default=300)
     a=pa.parse_args()
     obj=json.loads(a.batch.read_text())
     row=next(x for x in obj["rows"] if x["canonical_index"]==a.index)
@@ -40,7 +41,7 @@ def main():
               "--min-dfa",str(a.min_dfa),"--max-dfa",str(a.max_dfa),
               "--timeout-ms",str(a.timeout_ms)]
         try:
-            r=subprocess.run(args,capture_output=True,text=True,timeout=300)
+            r=subprocess.run(args,capture_output=True,text=True,timeout=a.outer_timeout)
             raw=r.stdout
             stderr=r.stderr[-4000:]
             (a.out/f"smt-{n}.log").write_text(r.stdout+"\n"+r.stderr)
