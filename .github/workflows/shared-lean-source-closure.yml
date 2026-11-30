@@ -617,7 +617,7 @@ jobs:
             [[ "$PROOF_ROOT" == im-results/agent26-proof-witness/*.lean ]]
             test -f "$PROOF_ROOT"
           elif [[ "$PREPARATION_PROFILE" == "raw36-d104" ]]; then
-            [[ "$PROOF_ROOT" =~ ^im-results/agent18-raw36-d104/generated/Raw36D104(Kid(01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)|Cover|Inherited[0-9]{3}|Extra[0-9]{3})\.lean$ ]]
+            [[ "$PROOF_ROOT" =~ ^im-results/agent18-raw36-d104/generated/Raw36D104(Kid(01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)(S[0-9]{2})*|Cover|Inherited[0-9]{3}|Extra[0-9]{3})\.lean$ ]]
             test -f im-results/agent18-raw36-d104/prepare_source.sh
             test -f im-results/agent18-raw36-d104/prepare_cover.py
           elif [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
@@ -2588,6 +2588,9 @@ jobs:
               declarations[name]=set()
           if profile == 'raw36-d104':
               root_name = pathlib.Path(os.environ['PROOF_ROOT']).stem
+              region_match = re.fullmatch(
+                  r'Raw36D104Kid(?:01|04|05|07|10|11|12|13|14|16|17|20|21|22|23)(?:S[0-9]{2})+',
+                  root_name)
               if root_name == 'Raw36D104Cover':
                   expected = 'BB6.Agent18D104Cut.d104_full_cover'
                   required = 1
@@ -2595,6 +2598,14 @@ jobs:
                   if expected not in declarations:
                       raise SystemExit(f'missing exact D104 parent theorem report: {expected}')
                   targets = {expected: declarations[expected]}
+              elif region_match:
+                  required = 1
+                  suffix = '_cover'
+                  targets = {name: deps for name, deps in declarations.items()
+                             if name.endswith('.regionRoot_cover')}
+                  if len(targets) != len(listed):
+                      raise SystemExit(
+                          f'D104 region root reports {len(targets)} of {len(listed)} printed regionRoot_cover theorems')
               elif root_name.startswith('Raw36D104Kid'):
                   child = root_name.removeprefix('Raw36D104Kid')
                   expected = f'BB6.Agent18Raw36D104Kid{child}.kid{child}_cover'
