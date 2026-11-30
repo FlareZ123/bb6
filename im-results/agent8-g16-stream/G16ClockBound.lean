@@ -203,8 +203,9 @@ theorem top_cost {c : Clock} (H : Bounded c) (fam : Bool)
         have hloc := lsEven_local H fam M j hM (by omega)
         have hpred : p/2-1=j+1 := by dsimp [j]; omega
         have hcross : p/2+1-2=j+1 := by dsimp [j]; omega
-        simp only [passCost,hcross,hpred] at hrec
+        simp only [passCost,hcross] at hrec
         change lsEvenCost c fam j+(clockTop c fam fuel (p/2-1) ((p/2+1)::rr)).cost≤_
+        rw [hpred] at hrec ⊢
         have hsum : (16*M)*(j+1)+(16*M)*(j+3)=(16*M)*p := by rw [← Nat.mul_add]; congr 1; omega
         omega
       · rw [if_neg he]
@@ -279,7 +280,7 @@ theorem section_cost {c : Clock} (H : Bounded c) (fam : Bool)
     | cons q ll =>
       let M := (x::q::ll).sum+20
       have hM : 20≤M := by dsimp [M]; omega
-      have hU : x+2+q+ll.sum≤M := by dsimp [M]; simp only [List.sum_cons]; omega
+      have hU : x+2+q+ll.sum≤M := by dsimp [M]; omega
       have hcarry := carry_cost H fam M (x+2) q ll [] hM (by omega) hv.2 hU
       have htail : tailCost c fam (x-3)≤20*M := by
         have ht := H.tail
