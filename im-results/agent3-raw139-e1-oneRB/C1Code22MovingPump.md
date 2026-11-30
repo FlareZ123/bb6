@@ -45,3 +45,36 @@ It returned `PASS {"histories":902,"finitePaths":48,"phases":18,"cells":29180}` 
 The emitter `emit-moving-pump.js` builds kernel-checkable source from this certificate; the workflow mode `moving-pump` generates and compiles it against original semantic modules, and audits the theorem `BB6.Agent3C1Code22MovingRoot.pump_cover` (ordinary axioms only). The source-accepted generic checker and exact root bridge are not enough alone: record the concrete replay outcome separately.
 
 The proof produces the all-completion nonhalting leaf consumed by the C1=22 graft, not a whole-cylinder Cover. The graft script replaces this exact one-hole table only, checks its identity and compiles the entire original ordered replay-tree cylinder. A source-accepted full C1=22 Cover and all other residual branch Covers are required before claiming E1=1RB coverage or any global Canonical decrement.
+
+## Exact growth and primitive clock
+
+A locally checked cell with p left-boundary excursion pairs and r right-boundary excursion pairs performs exactly p+r primitive moves: p moves exit left and r moves enter right. Thus the sum over the finite path counts every primitive step in the five excursions exactly once, with the initial right entries already included in the 30 local steps. This supplies an exact clock, not merely an asymptotic bound.
+
+The finite prefix has total duration 110798 steps after the initial 71, so the first phase-0 root is at time 110869. Summing the fixed-segment cell costs and the two loop-segment cell costs gives phase durations a_i+b_i n:
+
+| i | a_i | b_i |
+|--:|--:|--:|
+|0|2579|864|
+|1|5955|2106|
+|2|2697|864|
+|3|3211|864|
+|4|2665|864|
+|5|5483|2106|
+|6|5839|2106|
+|7|2813|864|
+|8|6359|2106|
+|9|3011|864|
+|10|3381|864|
+|11|3255|864|
+|12|6651|2106|
+|13|3097|864|
+|14|9703|3348|
+|15|7003|2106|
+|16|3245|864|
+|17|10771|3348|
+
+One full 18-phase cycle takes 87718+27972n steps. Consequently at the phase-0 root with parameter n the exact primitive time is
+
+    T(n) = 110869 + 87718 n + 13986 n(n-1).
+
+The head coordinate is -149-54n. The suffix length is 405+164n, its two pump blocks containing 36 and 33 ones, respectively. The rightmost one is at 259+110n and the tape contains 173+69n ones. These statements follow directly from the finite certificate and pumping induction; they are not separately formalized in Lean. Direct original-machine simulation through 84 root returns matched all predicted return times, including T(2)=314277, as a limited independent sanity check.
