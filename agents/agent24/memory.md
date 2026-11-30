@@ -1,3 +1,10 @@
+## 2026-11-30 00:46 UTC — four accepted R1A siblings; 1RE counter family
+- Original lease remains b4b1fda8976dc8f85bab899b17337c635cb36229, 00:23:10.681Z, release >=01:33:10.681Z.
+- B1=1RA/A1=0RE complete source Cover accepted 46329517256 after b1bd2d35796fa9b3c4da8d7af8891523394c895a. A1=0LC complete source Cover accepted 46330019563 after 22ad91998461916f24dc50605623a4fdd5b4f089. Both weighted 10000. Together with 0RC and 1LC this certifies four separate five-hole cylinders (and 0RF by E/F conjugacy once joined). No canonical decrement.
+- Remaining distinct five-hole representatives: A1=0LE,1LE,1RE; standard 100/1500 cycle/1..6 ngram discovery had 261,283,96 open literal leaves respectively. 1RE synthesis discovered 68 affine candidates, leaving 28 hard. Extended cycle cap 9994 / ngram widths 7,8 still leaves those 28 open.
+- New nine-variant framed counter `im-results/agent24-raw45/Raw45D2R1A1RECounter.lean` commit 53fdd6337fef432f153da54fd635c2dbe242a478, exact-source audit **46330638023 success**. Width 2–6, arbitrary-tail reset / put and overflow, all-time growth. This removes 9 of 28 hard leaves once grafted. Variants lb0,ld0,rd0,ld1,ra1,rb1,rc1,rd1,er; all C1-hole. Other 19 still require proof. Preserve affine discovery and exact literal bindings before generating 1RE Cover.
+- No exact BB(6) result claimed.
+
 ## 2026-11-30 00:33 UTC — Raw45 B1=1RA two new five-hole Covers
 - Normal draw 2; claim b4b1fda8976dc8f85bab899b17337c635cb36229 at 00:23:10.681Z; earliest release 01:33:10.681Z. No early release.
 - Three-cell binary counter literal 1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RC0LD: exact arbitrary-tail countdown T(n+1)=2T(n)+6n+8, overflow 6n+12, entry 7. New source commit 328635c6d6970c4bece99fa1fd9761c283780c98; source-certified run 46328938935.
