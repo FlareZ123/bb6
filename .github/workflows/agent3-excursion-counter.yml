@@ -19,6 +19,7 @@ on:
           - moving-checker
           - moving-pump
           - normalized43
+          - normalized43-champion
 permissions:
   contents: read
   actions: read
@@ -196,9 +197,9 @@ jobs:
             im-results/agent3-raw139-e1-oneRB/generated-moving/
 
   normalized43:
-    if: ${{ inputs.mode == 'normalized43' }}
+    if: ${{ inputs.mode == 'normalized43' || inputs.mode == 'normalized43-champion' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -210,11 +211,20 @@ jobs:
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
           mkdir -p /tmp/e1rb43
-          python im-results/agent3-raw139-e1-oneRB/consume-normalized43.py /tmp/e1rb43 | tee /tmp/e1rb43.log
+          args=()
+          if [[ "$MODE" == normalized43-champion ]]; then args+=(--champion); fi
+          python im-results/agent3-raw139-e1-oneRB/consume-normalized43.py /tmp/e1rb43 "${args[@]}" 2>&1 | tee /tmp/e1rb43.log
         env:
           GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw139-e1rb-conditional-43
-          path: /tmp/e1rb43.log
+          name: raw139-e1rb-${{ inputs.mode }}
+          path: |
+            /tmp/e1rb43.log
+            /tmp/e1rb43/manifest.json
+            /tmp/e1rb43/merged-manifest.json
+            /tmp/e1rb43/producer-receipts.json
+            /tmp/e1rb43/build/Raw139E1OneRB43*.lean
+            /tmp/e1rb43/build/Raw139E1OneRB43*.olean
