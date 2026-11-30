@@ -87,8 +87,8 @@ function bridgeProof(g,name,A,B){
  let args=[g.p,g.x,g.m,g.y,g.s,g.u,g.up,g.v,g.vp].map(s=>"("+lit(s)+")").join(" ");
  return "theorem "+name+" (n : Nat) : "+pump(A)+" n = "+pump(B)+" n := by\n"+
  "  have h := bridge_eq "+args+" "+g.d+" "+g.e+" (by decide +kernel) (by decide +kernel) n\n"+
- "  simp only [Bool.false_eq_true,ite_false,ite_true,List.append_assoc] at h\n"+
- "  simpa only [pump,List.append_assoc] using h\n";
+ "  simp only [Bool.false_eq_true,ite_false,ite_true,List.append_assoc,List.cons_append,List.nil_append] at h\n"+
+ "  simpa only [pump,List.append_assoc,List.cons_append,List.nil_append] using h\n";
 }
 for(let i=0;i<18;i++){
  let t=c.transitions[i],name=pre+"Phase"+i,body="",names=t.parts.map((_,j)=>"phasePath"+i+"s"+j);
@@ -98,19 +98,20 @@ for(let i=0;i<18;i++){
  let next=(i+1)%18,n2=i===17?"(n+1)":"n",ys=t.parts.map(x=>x.y);
  body+="theorem phase"+i+" (n : Nat) : ∃ z, pre [true,false,true] z = bits ("+fdef(next)+" "+n2+") ∧ RChain history (bits ("+fdef(i)+" n)) z := by\n"+
  "  have h := "+names[0]+".append (("+names[1]+".repeat n).append ("+names[2]+".append (("+names[3]+".repeat n).append "+names[4]+")))\n"+
- "  change Path H "+c.start+" 0 ("+pump(t.xs)+" n) ("+pump(ys)+" n) at h\n"+
- "  have hr := bridge_path h\n"+
+ "  have hp : Path H "+c.start+" 0 ("+pump(t.xs)+" n) ("+pump(ys)+" n) := by\n"+
+ "    simpa only [pump,List.append_assoc] using h\n"+
+ "  have hr := bridge_path hp\n"+
  "  rw [phaseX"+i+"] at hr\n"+
  "  have hx : "+pump(t.cx)+" n = "+fdef(i)+" n ++ List.replicate "+c.pad+" false := by\n"+
- "    simp only ["+fdef(i)+",pump,List.append_assoc] <;> rfl\n"+
+ "    simp only ["+fdef(i)+",pump,List.append_assoc,List.cons_append,List.nil_append] <;> rfl\n"+
  "  rw [hx,pre_zero_pad] at hr\n"+
  "  refine ⟨bits ("+pump(ys)+" n), ?_, hr⟩\n"+
  "  rw [bits_pre]\n"+
  "  have hy : [true,false,true] ++ "+pump(ys)+" n = "+pump(t.ys)+" n := by\n"+
- "    simp only [pump,List.append_assoc] <;> rfl\n"+
+ "    simp only [pump,List.append_assoc,List.cons_append,List.nil_append] <;> rfl\n"+
  "  rw [hy,phaseY"+i+"]\n"+
  "  have hz : "+pump(t.cy)+" n = "+fdef(next)+" "+n2+" ++ List.replicate "+t.opad+" false := by\n"+
- "    simp only ["+fdef(next)+",pump,repeatWord,List.append_assoc] <;> rfl\n"+
+ "    simp only ["+fdef(next)+",pump,repeatWord,List.append_assoc,List.cons_append,List.nil_append] <;> rfl\n"+
  "  rw [hz,pre_zero_pad]\n";
  proofMods.push(name);write(name,edgeModules,body);
 }
