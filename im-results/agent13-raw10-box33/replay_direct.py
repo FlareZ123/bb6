@@ -154,6 +154,7 @@ def run_direct(args):
             known_specs[nm]=(mod,f'BB6.Agent13.{mod}',f' .m{i}')
         # Source-checked shared radix-four families (2026-11-30).
         for i,t,suffix in [
+            (2,[8,9,11,20,1,13,18,11,22,0,4,24],'M2'),
             (5,[8,0,11,20,1,13,18,13,22,4,5,18],'LeftRadix'),
             (6,[8,0,11,20,1,13,18,9,22,4,5,18],'LeftRadix'),
             (8,[8,1,11,13,1,13,18,24,22,0,3,16],'QuadRadix'),
