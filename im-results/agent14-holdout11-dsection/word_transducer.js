@@ -14,7 +14,7 @@
 const S="111100", P="001111", F="1111", K="00001111", J="00110011";
 const rules=[];
 function rule(mode,n,g,pre,rep,post,child,extra={}) {
-  rules.push({mode,tail:"1".repeat(n)+"0".repeat(g),pre,rep,post,child,loop:true,virtual:"",drop:"",...extra});
+  rules.push({mode,tail:"1".repeat(n)+"0".repeat(g),pre,rep,post,child,loop:true,virtual:"",drop:"",gen:false,...extra});
 }
 const C="copy";
 rule("AN",4,2,"",S,F,C);
@@ -52,19 +52,20 @@ rule("AN",10,1,F,P,J,"PT");
 rule("PT",10,1,"",P,P+K,"PN");
 rule("PN",10,1,"",P,J,"PT");
 rule("PT",4,1,"","",K,"PN",{loop:false});
-// Fused unrestricted-depth restart chain: AN first-pass augFour 0
-// maps 111100 b to 1111 b. Feed those four virtual ones directly
-// to the second plain pass. No composed graph depth is required.
-rule("AN",6,2,F,P,P+K,"PN",{tail:"111111001100111100",virtual:F});
-rule("PN",6,2,"",P,P+K,"PN",{tail:"111111001100111100",virtual:F});
-rule("AT",6,2,"",P,P+J,"PT",{tail:"111111001100111100",virtual:F});
-rule("PT",6,2,"",P,P+J,"PT",{tail:"111111001100111100",virtual:F});
+// Fused restart whose first AN pass consists of any number of
+// augTwoNormal 0 carries, then augFour 0. Each 1100 contributes
+// four virtual ones; the final 111100 contributes four and switches
+// back to the actual suffix. The second pass is the ordinary P parser.
+rule("AN",6,2,F,P,P+K,"PN",{tail:"111111001100",gen:true});
+rule("PN",6,2,"",P,P+K,"PN",{tail:"111111001100",gen:true});
+rule("AT",6,2,"",P,P+J,"PT",{tail:"111111001100",gen:true});
+rule("PT",6,2,"",P,P+J,"PT",{tail:"111111001100",gen:true});
 
 function rawGraph(extras=[]){
  const names=["top","AN","AT","PN","PT",C], g=names.map(()=>[]);
  const id=s=>names.indexOf(s);
  const node=s=>{names.push(s);g.push([]);return names.length-1};
- const edge=(u,v,read="",write="",virtual="",drop="")=>g[u].push({v,read,write,virtual,drop});
+ const edge=(u,v,read="",write="",virtual="",drop="",gen=false)=>g[u].push({v,read,write,virtual,drop,gen});
  edge(id("top"),id("AN"),"",F);
  edge(id("top"),id("AT"),"",S+F,"","00");
  for(const [i,r] of rules.entries()){
@@ -72,7 +73,7 @@ function rawGraph(extras=[]){
    edge(id(r.mode),a,"",r.pre);
    if(r.loop)edge(a,a,"111111",r.rep);
    edge(a,b,r.tail,r.post);
-   edge(b,id(r.child),"","",r.virtual,r.drop);
+   edge(b,id(r.child),"","",r.virtual,r.drop,r.gen);
  }
  // A composed restart consumes the entire recursive suffix. The final
  // node is distinct from copy: no extra suffix may be read after it.
@@ -102,33 +103,46 @@ function eatDrop(out,drop) {
 // only at physical EOF: all future external input reads are disabled.
 function transducer(mode="top",extras=[]){
  const raw=rawGraph(extras), states=[], edges=[], accept=[], idx=new Map();
- const add=(q,v,d,e)=>{
-   const key=[q,v,d,e?1:0].join("|");
-   if(!idx.has(key)){idx.set(key,states.length);states.push({q,v,d,e});edges.push([])}
+ const add=(q,v,d,e,h)=>{
+   const key=[q,v,d,e?1:0,h?1:0].join("|");
+   if(!idx.has(key)){idx.set(key,states.length);states.push({q,v,d,e,h});edges.push([])}
    return idx.get(key);
  };
- add(raw.names.indexOf(mode),"","",false);
+ // Match a required parser input chunk against the generated virtual
+ // prefix. An active generator reads 1100 -> 1111, or terminates by
+ // reading 111100 -> 1111. At most one partial four-bit batch remains.
+ function readChoices(read,virt,h){
+   const k=Math.min(read.length,virt.length);
+   if(read.slice(0,k)!==virt.slice(0,k))return [];
+   read=read.slice(k);virt=virt.slice(k);
+   if(!read.length)return [{read:"",virt,h}];
+   if(!h)return [{read,virt:"",h:false}];
+   const out=[];
+   for(const [prefix,active] of [["1100",true],["111100",false]])
+     for(const c of readChoices(read,"1111",active))
+       out.push({read:prefix+c.read,virt:c.virt,h:c.h});
+   return out;
+ }
+ add(raw.names.indexOf(mode),"","",false,false);
  for(let i=0;i<states.length;i++){
-   const {q,v,d,e}=states[i];
-   accept[i]=(q===raw.copy||q===raw.done) && v==="" && /^0*$/.test(d);
+   const {q,v,d,e,h}=states[i];
+   accept[i]=(q===raw.copy||q===raw.done) && v==="" && !h && /^0*$/.test(d);
    if(q===raw.copy&&e)continue;
-   for(const a of raw.g[q]){
-     let read=a.read, virt=v;
-     const k=Math.min(read.length,virt.length);
-     if(read.slice(0,k)!==virt.slice(0,k))continue;
-     read=read.slice(k);virt=virt.slice(k);
+   for(const a of raw.g[q])for(const c of readChoices(a.read,v,h)){
+     const read=c.read,virt=c.virt;
      const o=eatDrop(a.write,d);if(!o)continue;
      const [out,dd]=o, v2=a.virtual+virt, d2=a.drop+dd;
-     // The virtual and drop buffers are finite by construction.
+     if(a.gen&&(c.h||virt.length))throw Error("overlapping virtual generators");
+     const h2=c.h||a.gen;
+     // Finite buffers, independent of the number of short carries.
      if(v2.length>5||d2.length>6)throw Error("unbounded buffer "+v2+" "+d2);
      if(e){
        if(!/^0*$/.test(read))continue;
-       edges[i].push({v:add(a.v,v2,d2,true),read:"",out});
+       edges[i].push({v:add(a.v,v2,d2,true,h2),read:"",out});
      }else{
-       edges[i].push({v:add(a.v,v2,d2,false),read,out});
-       // A truncated macro input can consume implicit zero padding.
+       edges[i].push({v:add(a.v,v2,d2,false,h2),read,out});
        for(let j=0;q!==raw.copy&&j<read.length;j++){
-         if(/^0+$/.test(read.slice(j)))edges[i].push({v:add(a.v,v2,d2,true),read:read.slice(0,j),out});
+         if(/^0+$/.test(read.slice(j)))edges[i].push({v:add(a.v,v2,d2,true,h2),read:read.slice(0,j),out});
        }
      }
    }
@@ -251,7 +265,7 @@ function lengthCertificate(t=transducer()){
  const delta={AN:-2,AT:-3,PN:-6,PT:-3,copy:0};
  for(const r of rules){
    if(r.loop&&r.rep.length!==6)throw Error("nonzero cycle weight");
-   if(r.pre.length+r.post.length-r.tail.length+r.virtual.length-r.drop.length+delta[r.child]!==delta[r.mode])throw Error("bad mode potential");
+   if(r.pre.length+r.post.length-r.tail.length+r.virtual.length-r.drop.length-(r.gen?2:0)+delta[r.child]!==delta[r.mode])throw Error("bad mode potential");
  }
  return {macroStates:n,coaccessible:live.filter(Boolean).length,weightedReachable:q.length,minLag:lo,maxLag:hi,canonicalIncrements:[...increments].sort((a,b)=>a-b)};
 }
