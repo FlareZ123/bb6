@@ -12,6 +12,9 @@ function hazardDFA(A,W){
  g[2][1].push(2);g[2][2].push(2);
  // Exact sharp witness or its arbitrary-tail cylinder.
  g[4][0].push(0,5);path(5,3,E+S+run(12,2)+run(12,2)+"1111");path(3,2,"00");
+ // Direct augmented one-gap hazard and the C/B*/X scan cone.
+ const h=node(),c=node();g[0][0].push(h);path(h,h,"111111");path(h,2,"1101");
+ path(0,c,run(12,2));path(c,c,S);path(c,h,run(8,4));
  return W.determinize(g,acc,[4],A.minimize);
 }
 function shortest(d){
@@ -22,7 +25,7 @@ function shortest(d){
  }
  return null;
 }
-function backward(A,W,O,B,depth=7){
+function backward(A,W,O,B,depth=6){
  const t=A.expand(A.transducer()),H=hazardDFA(A,W);let U=H,rows=[];
  for(let i=0;i<=depth;i++){
    const o=A.intersection(U,O.ordinary()),w=shortest(o);
