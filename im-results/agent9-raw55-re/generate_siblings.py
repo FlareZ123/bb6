@@ -258,6 +258,8 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
                 ns = NS+f"BiDFA{i}"
                 if TAG == "RB" and i in (158,160):
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit)
+                elif TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE") and expected[0]>=1000:
+                    emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit,sparse=True)
                 else:
                     emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,
                          "BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram BB6.Agent32FastBiDFA")

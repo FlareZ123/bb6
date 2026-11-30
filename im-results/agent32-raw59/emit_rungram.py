@@ -84,7 +84,7 @@ def nmap(xs):
     if set(xs)=={0}:return f'(.leaf {xs[0]})'
     return '(.branch '+nmap({k//2:v for k,v in xs.items() if k%2==0})+' '+nmap({k//2:v for k,v in xs.items() if k%2==1})+')'
 
-def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
+def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module,sparse=False):
     """Emit a large BiDFA as a data module, twelve row-proof modules, and a small root."""
     es,S=witness(table,dl,dr)
     n=len(S);e=sum(len(v) for side in es for v in side.values())
@@ -94,7 +94,7 @@ def emit_sharded(i,table,dl,dr,expected,prefix,ns,emit_module):
     data_ns=ns+f"BiDFA{i}Data"
     root_mod=f"{prefix}BiDFA{i}"
     root_ns=ns+f"BiDFA{i}"
-    sparse = prefix == "Raw55RB" and i in (158,160)
+    sparse = sparse or (prefix == "Raw55RB" and i in (158,160))
     checker = "SparseBiDFA" if sparse else "FastBiDFA"
     checker_ns = "BB6.Agent25SparseBiDFA" if sparse else "BB6.Agent32FastBiDFA"
     opens="BB6Coverage BB6Coverage.Agent31Pump BB6.Agent1NGram "+checker_ns
