@@ -53,10 +53,11 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     cp "$D/E4B14Sweep.lean" .
     python3 "$D/emit-multisweep.py" "$D/e4b14-multisweep.json" E4B14MultiSweep.lean
   else
+    if [[ "$B" == 4 ]]; then cp "$D/E4B4Nested.lean" .; fi
     python3 "$D/emit-multisweep.py" "$D/e4b${B}-multisweep.json" "${P}Sweep.lean" --branch "$B"
   fi
 fi
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 ) ]]; then
   python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 elif [[ "$E" == 2 ]]; then
   python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
@@ -69,6 +70,6 @@ mkdir -p /tmp/box11-e2-output
 tar czf "/tmp/box11-e2-output/${P}.tar.gz" "${P}"*.lean "${P}"*.olean "${P}Cover.log" Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
 cp "${P}Cover.log" /tmp/box11-e2-output/
 
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 || "$B" == 4 ) ]]; then
   tar czf "/tmp/box11-e2-output/${P}-sweep-deps.tar.gz" RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
 fi

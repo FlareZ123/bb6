@@ -5,7 +5,7 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested]
+        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4]
         default: e2
       b1:
         description: 'B1 code for the E0=4 replay census'
@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        b: ${{ fromJSON(inputs.target == 'e4b4nested' && '[4]' || inputs.target == 'e4b12' && '[12]' || inputs.target == 'e4b19' && '[19]' || inputs.target == 'e4b20' && '[20]' || inputs.target == 'e4b23' && '[23]' || inputs.target == 'e4b1' && '[1]' || inputs.target == 'e4b3' && '[3]' || inputs.target == 'e4b10' && '[10]' || inputs.target == 'e4b16' && '[16]' || inputs.target == 'e4b13' && '[13]' || inputs.target == 'e4b14' && '[14]' || inputs.target == 'e4b15' && '[15]' || inputs.target == 'e4b17' && '[17]' || inputs.target == 'e4' && '[13,15,16]' || inputs.target == 'e2cut' && '[0]' || '[16,18,19,23]') }}
+        b: ${{ fromJSON((inputs.target == 'e4b4nested' || inputs.target == 'e4b4') && '[4]' || inputs.target == 'e4b12' && '[12]' || inputs.target == 'e4b19' && '[19]' || inputs.target == 'e4b20' && '[20]' || inputs.target == 'e4b23' && '[23]' || inputs.target == 'e4b1' && '[1]' || inputs.target == 'e4b3' && '[3]' || inputs.target == 'e4b10' && '[10]' || inputs.target == 'e4b16' && '[16]' || inputs.target == 'e4b13' && '[13]' || inputs.target == 'e4b14' && '[14]' || inputs.target == 'e4b15' && '[15]' || inputs.target == 'e4b17' && '[17]' || inputs.target == 'e4' && '[13,15,16]' || inputs.target == 'e2cut' && '[0]' || '[16,18,19,23]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 65
     env:
