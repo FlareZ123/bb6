@@ -1,0 +1,116 @@
+# Aggregate ternary precision budget after any high-valuation exit (#746)
+
+**Status:** paper theorem with explicit effective constants from Yu and Matveev. The integer propagation and terminal identities are independently kernel-checked in Lean 4.36.0-rc2 in [TernarySuffixBudget.lean](TernarySuffixBudget.lean), using only `propext, Quot.sound`. The analytic estimates and original-machine-to-level-exit wrapper are not formalized here. No authentic blank-root decision or new Cover.
+
+This strengthens the [growing high-valuation safety window](HighValuationSafetyWindow.md): the cost of an arbitrarily long mixed odd/even suffix can be bounded directly by the **sum** of its exact depths and valuations, without iterating an envelope estimate at each exit.
+
+## Theorem (explicit aggregate fatal budget)
+
+Use the exact #746 literal `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` and coordinates x=2h+5, G(k)=2^(k+3)-2k-3, v(k)=2k+5, Q(k)=2^(k+4)+v(k). An initial odd exit at level J>=2 has P=2^t d, d positive odd, 6*2^J+1<=P<=8*2^J-1. Put g=J-t>=0, T=t+1. Its child has x0=d*3^T at level K with J<K<=J+t+2.
+
+Consider **any finite subsequent chain of successful level exits**, each with m_i>=0 preceding same-level even resets. Put n_i=m_i+1, a_i=0 for an even exit, a_i=t_i+1 for an odd exit, N=sum n_i, S=sum a_i, H=N+S. Let k,x denote the last entry. Set
+
+    E = g+H+ceil(log2(16J+32))+10,
+    L = ln(4J+10).
+
+If x is directly fatal or its next level exit is even and fatal (with arbitrary intervening same-level resets), then
+
+    J <= 10^14 E L.                                      (A)
+
+Thus for initial gap g=o(J/log J), every fatal suffix costs H=Omega(J/log J). This bound includes an arbitrary final same-level even run and final even fatal exit **without charging them to H**. If the preceding successful exits all have n_i+a_i<=b, a fatal suffix needs Omega(J/(b log J)) such exits when g=o(J/log J). This is conditional on the cost bound; it is not asserted for the actual root. The explicit constant is intentionally conservative and far too large for present finite cutoffs.
+
+## 1. Exact chain envelope, no step-count restriction
+
+Both genuine level exits obey
+
+    2^(n+a)*y = 3^a [x+(2^n-1)Q(k)],
+    1<=n, k<k'<=k+a+1.
+
+This combines the odd and even formulas in HighValuationSafetyWindow.md. Inductively there are nonnegative integers B,C with
+
+    2^H*x = d*3^(T+S)+B*2^K+C,
+    K<=k<=K+H,
+    C <= 3^S*2^N*v(k).                                  (B)
+
+Initially N=S=B=C=0, k=K. The exact update is
+
+    B' = 3^a [B+(2^n-1)2^H 2^(k+4-K)],
+    C' = 3^a [C+(2^n-1)2^H v(k)].
+
+For the bound on C', note 2^H=2^N*2^S<=2^N*3^S. Therefore
+
+    C+(2^n-1)2^H*v(k) <= 3^S*2^(N+n)*v(k),
+
+and v(k)<=v(k'). The level bound follows from n>=1. The key is to fold every accumulated power of three into the *exponent* T+S of one fixed odd coefficient d. The correction bound grows with the aggregate cost rather than the number of exits or an iterated worst-case factor. Lean theorems `small_step`, `extend`, `chain_envelope` establish (B) for the abstract exact exit equations, with no bound on chain length.
+
+## 2. Uniform small-cost assumptions and explicit logarithmic-form estimates
+
+Suppose for contradiction that 10^14 E L<J. Then E<J/100, T>=J/2, J<K<=2J+2, k<=3J+2 and T+S<=2J+1. In particular v(k)<16J+32. The source band after dividing by 2^t gives d<2^(g+3)<=2^E, and d is odd. Put ell=ceil(log2(16J+32)). From (B),
+
+    C <= 2^(N+2S+ell) <= 2^(2H+ell),
+    |2^H*v(k)-C| <= 2^(2H+ell+1) <= 2^(2E).
+
+We use the following two explicit consequences of published logarithmic-form bounds. Every logarithm except log2 is natural.
+
+* Yu's two-base rational theorem, p=2 (Lemma 3.1 of Berczes–Hajdu–Luca–Pink, [Results in Mathematics 78 (2023), 116](https://doi.org/10.1007/s00025-023-01871-0)), applied to 3 and d/U with exponents T+S and 1, gives
+
+      v2(d*3^(T+S)-U) < 3*10^12 E L
+
+  for odd nonzero U with |U|<=2^(2E), provided the difference is nonzero. The constant is bounded by 19*35^6*(9/2)*6*(6/5)*2 < 3*10^12, using 20 sqrt(3)<35, ln 2>2/3, ln 3<6/5, ln(2e^5)<6, and height of d/U at most 2E ln 2<2E. The theorem permits rational nonzero bases (including negative ones) and does not require multiplicative independence. If U is even or zero the difference is odd and the same upper bound holds.
+
+* Matveev's rational real product-minus-one theorem (Theorem 3 of [On a variant of Pillai's problem with factorials and S-units](https://doi.org/10.1007/s11139-023-00787-1)) applied to d/D,3,2 with exponents 1,T+S,-K gives, for 0<D<=2^(2E) and nonzero Lambda=(d/D)*3^(T+S)*2^(-K)-1,
+
+      ln|Lambda| > -10^12 E L.
+
+  Indeed 1.4*30^6*3^4.5<1.5*10^11, the respective logarithmic heights can be bounded by 2E,6/5,1, and 1+ln(max(T+S,K))<2L. Unit factors may be omitted; the weaker three-factor numerical constant remains valid.
+
+These estimates are used **only at the final entry**. There is no iteration of their large constants.
+
+## 3. Direct fatality
+
+For a directly fatal entry, x+(2k+3)=2^(k+3). Substitute (B):
+
+    d*3^(T+S) + U1 = D1*2^K,
+    U1=C+2^H*(2k+3)>0,
+    D1=2^(H+k+3-K)-B>0.
+
+Here U1<=2^(2E), D1<=2^(2H+3)<=2^(2E). Positivity of D1 follows from the exact equality, and Lambda=-U1/(D1*2^K) is nonzero. Hence
+
+    ln|Lambda| <= (2E-K)ln 2 < -J/2,
+
+contradicting Matveev's bound ln|Lambda| > -10^12 E L > -J/100. The generic identity and positivity are kernel-checked in `fatal_identity`.
+
+## 4. Final even fatality with unrestricted final depth
+
+For an adjacent even fatal exit following any same-level even run, the established F2 equation is
+
+    x+(2^w-1)*v(k)=2^(k+4), w>=2,
+    Q(k)-x=2^w*v(k).
+
+Multiplying the latter by 2^H and substituting (B) gives
+
+    2^(H+w)*v(k) =
+      [2^(H+k+4-K)-B]*2^K + U - d*3^(T+S),
+    U=2^H*v(k)-C.
+
+This is `even_fatal_deficit` in the Lean core. Since |U|<=2^(2E) and d*3^(T+S)>=3^(J/2)>2^(2E), their difference is nonzero. By Yu its 2-adic valuation is <3*10^12 E L<K. The other summand is divisible by 2^K, so the valuation of the entire right-hand side equals that of the difference. Since v(k) is odd, this proves
+
+    H+w < 3*10^12 E L.
+
+In particular it bounds w **without including the final run in the hypothesis on H**. Substitution into the first fatal equation now gives
+
+    d*3^(T+S) + U2 = D2*2^K,
+    U2=C+2^H*(2^w-1)*v(k)>0,
+    D2=2^(H+k+4-K)-B>0.
+
+We have U2<=2^(2E+w), D2<=2^(2H+4)<=2^(2E). Thus the nonzero real form satisfies
+
+    ln|Lambda| <= (2E+w-K)ln 2 < -J/2,
+
+since 2E+w< (2+3*10^12 L)E < J/10. This contradicts the same Matveev lower bound. The contradiction establishes (A) for both fatal shapes. An intermediate same-level reset cannot first hit the lower endpoint G(k) because it strictly increases x.
+
+## 5. Source boundary and next action
+
+The exact arithmetic module imports only Std; it is not a replacement Turing-machine semantics. The source theorem still needs a wrapper instantiating `Exit` for the original reset chain and transporting the two terminal shapes. Local check: `lean TernarySuffixBudget.lean` with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a); all five printed exports depend only on propext and Quot.sound. The analytic constants use the cited external theorems; no Lean proof of Yu or Matveev is claimed.
+
+This gives an arbitrary-length aggregate-cost obstruction complementary to the linear **dyadic** budget following an even entry in Agent 7's [OddStreakPrecisionBudget.md](../agent7-746-bitsweep/OddStreakPrecisionBudget.md). The new **ternary** budget begins at any high-valuation odd exit, including secondary resonance, allows all later exit types, and applies even when some later valuations are large. Its main remaining obstacle is an actual-root upper bound on the cost between high-valuation events (or another global mechanism). No new 50,000 cutoff, root verdict, or Canonical37 decrement follows.
