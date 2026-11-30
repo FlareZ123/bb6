@@ -1,6 +1,6 @@
 # Compact forward reset-path certificate: #746 fatal indices through 50,000
 
-**Original-source accepted (24 November 2026):** no height `4*2^n-n-4` for any `n≤50000` is reachable from the authentic blank-root reset height 2. [OriginalGate50001.lean](OriginalGate50001.lean) gives the exact remaining halting gate n≥50001 and n mod6∈{4,5}. This bounded exclusion does not decide the infinite residual family or BB(6).
+**Historical original-source checkpoint (24 November 2026), superseded:** no height `4*2^n-n-4` for any `n≤50000` is reachable from the authentic blank-root reset height 2. [OriginalGate50001.lean](OriginalGate50001.lean) records that earlier 50,000 proof. The stronger accepted 250,000 source cutoff and exact remaining halting criterion are now documented in [HighBound250000.md](HighBound250000.md). Neither finite exclusion decides the infinite residual family or BB(6).
 
 ## Mathematical mechanism
 
