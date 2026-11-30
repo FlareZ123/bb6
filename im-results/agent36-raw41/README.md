@@ -4,7 +4,7 @@
 
 ### Source-accepted cumulative local 122 interface
 
-[Raw41UnifiedGraft.lean](Raw41UnifiedGraft.lean) passed original-source Lean CI [46322721536](https://github.com/FlareZ123/bb6/actions/runs/46322721536), source revision `61b72930c2d7c6c2a4e4f91d3b38b7e3d18d6c30`. The cumulative exact roster now has `unifiedRemaining.length = 122`: 16 new local cylinders, six boundary cylinders, and nine named descendant cylinders have been removed from the original 153-entry Raw41 local roster. The exact key census, `unified_sound`, and conditional `raw41_cover_from_122` all compile. The latter still requires Cover for each of the 122 retained children at `WeightedBound 1500`.
+[Raw41UnifiedGraft.lean](Raw41UnifiedGraft.lean) passed original-source Lean CI [46322721536](https://github.com/FlareZ123/bb6/actions/runs/46322721536), source revision `61b72930c3142e952a0fd1eb24f7b5a23812feea`. The cumulative exact roster now has `unifiedRemaining.length = 122`: 16 new local cylinders, six boundary cylinders, and nine named descendant cylinders have been removed from the original 153-entry Raw41 local roster. The exact key census, `unified_sound`, and conditional `raw41_cover_from_122` all compile. The latter still requires Cover for each of the 122 retained children at `WeightedBound 1500`.
 
 This is a stronger local interface than the earlier sixteen-cylinder (153→137) checkpoint, but it is **not** a Raw41 parent Cover and does **not** decrement global Canonical37. The global sixteen-cylinder quotient remains 213 residual representatives at `WeightedBound 7014`; the BB(6) upper-bound adapter is still conditional on those global Covers. Artifact `raw41-unified-certified` is the source-closure checkpoint; `raw41-unified-audit` preserves the exact roster/axiom audit.
 
