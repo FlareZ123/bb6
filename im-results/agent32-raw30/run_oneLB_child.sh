@@ -14,6 +14,7 @@ case "$label" in
   OneLBZeroLE) root="1RB---1RC0LE0RD1LB1LB---------------"; nodes=718297; open=17979; ng=17132; runs=831 ;;
   OneLBOneLE) root="1RB---1RC1LE0RD1LB1LB---------------"; nodes=901057; open=25774; ng=23803; runs=1957 ;;
   OneLBOneRE) root="1RB---1RC1RE0RD1LB1LB---------------"; nodes=286945; open=8396; ng=7977; runs=408 ;;
+  ZeroLDOneLA) root="1RB---1RC---0RD0LD1LB1LA------------"; nodes=397217; open=5997; ng=5033; runs=941 ;;
   ZeroLDOneRD) root="1RB---1RC---0RD0LD1LB1RD------------"; nodes=162341; open=4145; ng=3939; runs=204 ;;
   ZeroLDZeroRE) root="1RB---1RC---0RD0LD1LB0RE------------"; nodes=265969; open=5259; ng=5005; runs=244 ;;
   ZeroLDZeroLA) root="1RB---1RC---0RD0LD1LB0LA------------"; nodes=137501; open=2660; ng=2177; runs=483 ;;
@@ -33,6 +34,14 @@ g++ -std=c++17 -O3 discover.cpp -o discover
 g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
+bound=2000
+if [[ "$label" == ZeroLDOneLA ]]; then
+  bound=20000
+  late_split="1RB0LA1RC1RE0RD0LD1LB1LA1RF---0RB---"
+  ./discover "$late_split" 20000 8 "$prefix-splice"
+  test "$(wc -l < "$prefix-splice.tsv")" = 25
+  python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$late_split"
+fi
 ./ngram 8 10000 < "$prefix.open" > "$prefix.ngram" 2> "$prefix.remaining"
 ./run_fast < "$prefix.remaining" > "$prefix.params" 2> "$prefix.final"
 python3 replay_run.py "$prefix.remaining" "$prefix.params" > "$prefix.run"
@@ -65,7 +74,7 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+elif [[ "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 specialize.py 2
@@ -92,6 +101,6 @@ fi
 { cut -d' ' -f1 extra-child.manifest; cut -d' ' -f1 "$prefix-late.tsv"; } | sort > expected-final
 awk '{print $2}' "$prefix.final" | sort > actual-final
 diff -u expected-final actual-final
-python3 extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra-child.manifest
+python3 extend_packed.py proof 600 "$root" "$label" "$prefix" "$bound" extra-child.manifest
 python3 build_dag.py proof "${JOBS:-2}"
 (cd proof; export LEAN_PATH=.:..:../deps; "$LEAN" -o "Raw30${label}Root.olean" "Raw30${label}Root.lean")
