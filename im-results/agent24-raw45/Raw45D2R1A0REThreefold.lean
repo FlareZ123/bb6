@@ -81,10 +81,9 @@ private theorem prelude (L : List Bool) :
 private theorem toA (n : Nat) :
     run0 table 20 (C 0 (2*n)) =
       some ⟨0,rep P (n+2),[false,true,true]⟩ := by
-  have H := prelude (rep I (2*n))
-  have hp := pair n
-  rw [hp] at H
-  simpa only [C,rep,I,P,O,List.nil_append,List.cons_append,List.append_assoc] using H
+  change run0 table 20 ⟨2,true::true::rep I (2*n),[]⟩ = _
+  rw [pair n]
+  exact prelude (rep P n)
 
 private theorem packetA (L R : List Bool) :
     run0 table 4 ⟨0,P++L,[false]++R⟩ =
@@ -92,7 +91,10 @@ private theorem packetA (L R : List Bool) :
 private theorem drainA (n : Nat) :
     run0 table (4*(n+2)) ⟨0,rep P (n+2),[false,true,true]⟩ =
       some ⟨0,[],[false,true]++rep I (2*n+5)⟩ := by
-  have H := sweepL table 0 [] [false] P P 4 packetA (n+2) [] P
+  have H : run0 table (4*(n+2)) ⟨0,rep P (n+2),[false]++P⟩ =
+      some ⟨0,[],[false]++(rep P (n+2)++P)⟩ := by
+    simpa only [List.nil_append,List.append_nil,List.append_assoc] using
+      sweepL table 0 [] [false] P P 4 packetA (n+2) [] P
   have e : rep P (n+2)++P = rep P (n+3) := by
     rw [rep_snoc]; rfl
   have f : rep P (n+3) = [true]++rep I (2*n+5) := by
@@ -100,10 +102,8 @@ private theorem drainA (n : Nat) :
     have h : 2*(n+3)=2*n+6 := by omega
     rw [h]
     rfl
-  have htail : rep P (n+2) ++ P = [true] ++ rep I (2*n+5) := by
-    rw [e,f]
-  rw [htail] at H
-  simpa only [List.cons_append] using H
+  rw [e,f] at H
+  exact H
 
 private theorem enterC (R : List Bool) :
     run0 table 2 ⟨0,[],[false,true]++R⟩ =
