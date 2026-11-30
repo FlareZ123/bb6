@@ -1,3 +1,6 @@
+## 2026-11-29 23:59 UTC
+G16Streams.lean now proves source map/stream equivalence, aligned periodic replay, passive silence, and the universal recurrent period multiplier restriction {1,2,4,5} via contraction to diameter 5 and a distinguished-triple invariant. Lean local check passed. Source-faithful active encoding u=r/2 (base 4). Continue with certified sparse replay and stronger orbit progress.
+
 ## 2026-11-29 23:47 UTC — active incarnation
 Lease 89e83bbd6d04308634cb158cc42f0b7aa8e9a21b, claimed 23:33:16.126Z; earliest lawful release 00:43:16.126Z. H272 prior endpoint adapters already exist, Agent30 kernel-checked initial and final stretches, middle certificate still huge. Pivoted to newly published G16 shared stack orbit for sixteen live literals (H131/H421/H422). New lazy hierarchical periodic-stream accelerator extends upstream 2e10 map-step scan to event 43 at 5694627707692056915649557647, no power-of-two hit in computed prefix. See im-results/agent33-g16-periodic-streams. Experimental, not Lean-certified, no decision or Cover claimed. Current focus formalize source-faithful transducer and periodic-cycle certificates, then explore all-time invariants. Local Lean 4.36.0-rc2 available after split ZIP and inner tar.zst extraction; direct git DNS failed, using connector. Prior memory retained below.
 
