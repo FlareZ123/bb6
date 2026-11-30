@@ -95,6 +95,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CODE: ${{ inputs.child_code }}
         run: bash im-results/agent3-raw139-e1-oneRB/check-cylinder.sh "$CODE"
+      - name: Join five accepted E1=1RB C1 banks
+        if: ${{ inputs.child_code == 'E1RBJoin' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .tmp/a3-e1rb-join
+          python3 im-results/agent3-raw139-e1-oneRB/consume-five-banks.py .tmp/a3-e1rb-join | tee .tmp/a3-e1rb-join/log
+          grep -F "'BB6.Agent3Raw139E1OneRBC1Join.cover_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/a3-e1rb-join/log
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && inputs.child_code == 'E1RBJoin' }}
+        with:
+          name: raw139-E1RB-twelve-residual
+          include-hidden-files: true
+          path: |
+            .tmp/a3-e1rb-join/manifest.json
+            .tmp/a3-e1rb-join/producer-receipts.json
+            .tmp/a3-e1rb-join/compiled/Raw139E1OneRBC1*.olean
+            im-results/agent3-raw139-e1-oneRB/Raw139E1OneRBC1*.lean
+            .tmp/a3-e1rb-join/log
       - uses: actions/upload-artifact@v4
         if: ${{ success() && (startsWith(inputs.child_code, 'E1D0') || startsWith(inputs.child_code, 'E1RBC1')) }}
         with:
