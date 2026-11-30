@@ -5,7 +5,7 @@
  */
 function search(data, options = {}) {
  const report=options.report??(()=>{}), max=options.max??20, maxNodes=options.maxNodes??150000;
- const long=new Set([2,12,18,29,39,48]), labels=[...new Set(data.boundary.flatMap(x=>[x.src,x.dst]))].sort((a,b)=>a-b);
+ const labels=[...new Set(data.boundary.flatMap(x=>[x.src,x.dst]))].sort((a,b)=>a-b), long=new Set(labels.filter(i=>i<51));
  let P=new Set(options.patterns??["","#"]);
  function add(w){let n=P.size;for(let i=0;i<=w.length;i++)for(let j=i;j<=w.length;j++)P.add(w.slice(i,j));return P.size-n}
  if(!options.patterns){for(let n=0;n<=3;n++)for(let j=0;j<2**n;j++){let w=n?j.toString(2).padStart(n,"0"):"";add(w);add(w+"#")}}
