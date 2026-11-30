@@ -21,8 +21,8 @@ theorem brun_append (M x y : Nat) (u v : List Signal) :
     simp only [List.nil_append,BRun]
     constructor
     · intro h
-      exact ⟨x, (brun_start h).1, (brun_start h).2, rfl, h⟩
-    · rintro ⟨z,_,_,rfl,h⟩
+      exact ⟨x, ⟨(brun_start h).1, (brun_start h).2, rfl⟩, h⟩
+    · rintro ⟨z,⟨_,_,rfl⟩,h⟩
       exact h
   | cons e es ih =>
     simp only [List.cons_append,BRun,ih]
@@ -55,32 +55,34 @@ theorem empty_exact (M : Nat) (hm : 2≤M) :
 theorem add_exact (M a : Nat) (hm : 2+a≤M) :
     Exact M [.add a] (some ⟨2,2+a,1,M-(2+a)⟩) := by
   intro x y
-  simp only [BRun,ordinary,isCarry,Graph]
+  change (2≤x ∧ x≤M ∧ false=false ∧ 2≤x+a ∧ x+a≤M ∧ y=x+a) ↔
+    ∃ i≤M-(2+a), x=2+1*i ∧ y=2+a+i
   constructor
-  · intro h
+  · rintro ⟨hx,hxm,_,hy,hym,hxy⟩
     exact ⟨x-2,by omega,by omega,by omega⟩
   · rintro ⟨i,hi,hx,hy⟩
-    change i≤M-(2+a) at hi
-    simp at hx hy
-    omega
+    exact ⟨by omega,by omega,rfl,by omega,by omega,by omega⟩
 
 theorem add_empty (M a : Nat) (hm : M<2+a) :
     Exact M [.add a] none := by
   intro x y
-  simp only [BRun,ordinary,isCarry]
-  omega
+  change (2≤x ∧ x≤M ∧ false=false ∧ 2≤x+a ∧ x+a≤M ∧ y=x+a) ↔ False
+  constructor
+  · rintro ⟨hx,hxm,_,hy,hym,hxy⟩
+    omega
+  · intro h
+    exact h.elim
 
 theorem quiet_exact (M : Nat) (hm : 2≤M) :
     Exact M [.quiet] (some ⟨2,2,1,M-2⟩) := by
   intro x y
-  simp only [BRun,ordinary,isCarry,Graph]
+  change (2≤x ∧ x≤M ∧ false=false ∧ 2≤x ∧ x≤M ∧ y=x) ↔
+    ∃ i≤M-2, x=2+1*i ∧ y=2+i
   constructor
-  · intro h
+  · rintro ⟨hx,hxm,_,_,_,hxy⟩
     exact ⟨x-2,by omega,by omega,by omega⟩
   · rintro ⟨i,hi,hx,hy⟩
-    change i≤M-2 at hi
-    simp at hx hy
-    omega
+    exact ⟨by omega,by omega,rfl,by omega,by omega,by omega⟩
 
 theorem brun_carry (M c x y : Nat) :
     BRun M x [.carry c] y ↔
@@ -114,7 +116,11 @@ theorem carry_empty (M c x0 y0 : Nat) (hx0 : 2≤x0) (hx1 : x0≤3)
   intro x y
   rw [brun_carry]
   change (2≤x ∧ x≤M ∧ 2≤y ∧ y≤M ∧ 2*y=x+c+7) ↔ False
-  omega
+  constructor
+  · rintro ⟨hx,hxm,hy,hym,hxy⟩
+    omega
+  · intro h
+    exact h.elim
 
 theorem exact_singleton {M w p} (hp : Exact M w (some p)) (hk : p.last=0) :
     Exact M w (some ⟨p.x0,p.y0,1,0⟩) := by
@@ -143,17 +149,19 @@ theorem match_indices (p q : Prog) (i0 j0 k i j : Nat)
   have hleft : j0≤j := by
     rcases hlo with hz|hh
     · omega
-    · by_contra hn
-      have hj' : j≤j0-1 := by omega
-      have hm' := Nat.mul_le_mul_left q.stride hj'
-      omega
+    · by_cases hn : j0≤j
+      · exact hn
+      · have hj' : j≤j0-1 := by omega
+        have hm' := Nat.mul_le_mul_left q.stride hj'
+        omega
   have hright : j≤j0+k := by
     rcases hhi with hz|hh
     · omega
-    · by_contra hn
-      have hj' : j0+k+1≤j := by omega
-      have hm' := Nat.mul_le_mul_left q.stride hj'
-      omega
+    · by_cases hn : j≤j0+k
+      · exact hn
+      · have hj' : j0+k+1≤j := by omega
+        have hm' := Nat.mul_le_mul_left q.stride hj'
+        omega
   let t := j-j0
   have ht : j=j0+t := by dsimp [t]; omega
   refine ⟨t,by dsimp [t]; omega,ht,?_⟩
