@@ -5,7 +5,7 @@
  */
 function searchMerged(data, options = {}) {
  const report=options.report??(()=>{}), max=options.max??20, maxNodes=options.maxNodes??150000;
- const long=new Set([2,12,18,29,39,48]), labels=[...new Set(data.boundary.flatMap(x=>[x.src,x.dst]))].sort((a,b)=>a-b);
+ const labels=[...new Set(data.boundary.flatMap(x=>[x.src,x.dst]))].sort((a,b)=>a-b), long=new Set(labels.filter(i=>i<51));
  let words=new Set(options.words??[""]), neq=options.neq??[];
  // Seed the trie from exact event observations, not from guessed patterns.
  if(!options.words){
