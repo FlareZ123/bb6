@@ -122,7 +122,8 @@ for mod in sorted(entries):
 cmd.append(str(P/(root+".lean")))
 proc = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 print(proc.stdout, flush=True)
-proc.check_returncode()
+if proc.returncode:
+        raise SystemExit(proc.returncode)
 for thm in ["target_is_row", "target_occurs_once", "afterE1_count", "raw139_from_44"]:
     audit(proc.stdout, "BB6.Agent3Raw139E1ZeroRD44."+thm)
 if FULL:
