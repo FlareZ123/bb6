@@ -11,7 +11,7 @@ def recovered (d v : Fin 25) : Prop :=
   d.val = 18 ∧ (v.val = 12 ∨ v.val = 21)
 
 def remainingRecovered (d : Fin 25) : List (Fin 25) :=
-  (remaining d).filter (fun v => !(decide (recovered d v)))
+  (remaining d).filter (fun v => !(d.val == 18 && (v.val == 12 || v.val == 21)))
 
 theorem remaining_count : (retained.map fun d => (remainingRecovered d).length).sum = 159 := by decide
 
