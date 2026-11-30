@@ -23,7 +23,7 @@ theorem minStep_window (m x : Nat) (e : Signal) (hm : 2 ≤ m)
       (ordinary x e).1 ≤ minStep m e+4 := by
   cases e with
   | quiet => simpa [minStep, ordinary] using And.intro hlo hhi
-  | add a => simp [minStep, ordinary]; omega
+  | add a => simp [minStep, ordinary] <;> omega
   | carry c =>
     have h := carry_twice x c (by omega)
     simp only [minStep]
@@ -98,9 +98,9 @@ theorem adjacent_step_endpoints (m : Nat) (e : Signal) (hm : 2 ≤ m)
       isCarry (ordinary (m+5) e).2 = false := by
   cases e with
   | quiet => simp [ordinary,minStep,isCarry]
-  | add a => simp [ordinary,minStep,isCarry]; omega
+  | add a => simp [ordinary,minStep,isCarry] <;> omega
   | carry c =>
-    have he : (m+c-2)%2=0 := by simp only [minStep] at hg; omega
+    have he : (m+c-2)%2=0 := by simp only [minStep] at hg <;> omega
     have ho : (m+5+c-2)%2≠0 := by omega
     simp [ordinary,minStep,isCarry,he,ho] <;> omega
 
@@ -148,7 +148,7 @@ theorem noCarry_step_upper (m : Nat) (e : Signal) (hm : 2 ≤ m)
       minStep (m+1) e = minStep m e+1 := by
   cases e with
   | quiet => simp [ordinary,minStep]
-  | add a => simp [ordinary,minStep]; omega
+  | add a => simp [ordinary,minStep] <;> omega
   | carry c =>
     have ho : (m+5+c-2)%2≠0 := by
       intro he
