@@ -14,10 +14,15 @@ on:
         type: string
         default: "15359505751"
       acceptance_source_revision:
-        description: "Proof source revision pinned by the accepted receipts"
+        description: "Workflow-run head SHA used to authenticate the producing run and artifact"
         required: true
         type: string
         default: "f74b764bf271fec93df0107c5a1ef7c1fc8441c5"
+      acceptance_proof_source_revision:
+        description: "Proof source revision recorded in the acceptance checkpoint and source receipts"
+        required: true
+        type: string
+        default: "808ca87221663ea0f96308c7aab2af865d071de4"
       acceptance_artifact_digest:
         description: "GitHub Actions artifact archive digest"
         required: true
@@ -60,14 +65,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
           ACCEPTANCE_ARTIFACT_ID: ${{ inputs.acceptance_artifact_id }}
-          ACCEPTANCE_SOURCE_REVISION: ${{ inputs.acceptance_source_revision }}
+          ACCEPTANCE_WORKFLOW_HEAD_SHA: ${{ inputs.acceptance_source_revision }}
           ACCEPTANCE_ARTIFACT_DIGEST: ${{ inputs.acceptance_artifact_digest }}
           ACCEPTANCE_ARTIFACT_SIZE: ${{ inputs.acceptance_artifact_size }}
         run: |
           set -euo pipefail
           [[ "$ACCEPTANCE_RUN_ID" =~ ^[0-9]+$ ]]
           [[ "$ACCEPTANCE_ARTIFACT_ID" =~ ^[0-9]+$ ]]
-          [[ "$ACCEPTANCE_SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$ACCEPTANCE_WORKFLOW_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
           repo="$GITHUB_REPOSITORY"
           gh api "repos/$repo/actions/runs/$ACCEPTANCE_RUN_ID" > /tmp/acceptance-run.json
           gh api "repos/$repo/actions/runs/$ACCEPTANCE_RUN_ID/jobs?per_page=100" > /tmp/acceptance-jobs.json
@@ -81,11 +86,11 @@ jobs:
           artifact = json.loads(Path("/tmp/acceptance-artifact.json").read_text())
           run_id = int(os.environ["ACCEPTANCE_RUN_ID"])
           artifact_id = int(os.environ["ACCEPTANCE_ARTIFACT_ID"])
-          revision = os.environ["ACCEPTANCE_SOURCE_REVISION"]
+          workflow_head_sha = os.environ["ACCEPTANCE_WORKFLOW_HEAD_SHA"]
           assert run["id"] == run_id
           assert run["status"] == "completed" and run["conclusion"] == "failure"
           assert run["path"].split("@")[0] == ".github/workflows/agent10-raw112-after-raw39.yml"
-          assert run["head_branch"] == "main" and run["head_sha"] == revision
+          assert run["head_branch"] == "main" and run["head_sha"] == workflow_head_sha
           matches = [job for job in jobs if job["name"] == "consume"]
           assert len(matches) == 1, [job["name"] for job in jobs]
           steps = {step["number"]: step for step in matches[0]["steps"]}
@@ -106,10 +111,10 @@ jobs:
           assert artifact["size_in_bytes"] == int(os.environ["ACCEPTANCE_ARTIFACT_SIZE"])
           assert artifact["expired"] is False
           assert artifact["workflow_run"]["id"] == run_id
-          assert artifact["workflow_run"]["head_sha"] == revision
+          assert artifact["workflow_run"]["head_sha"] == workflow_head_sha
           print(json.dumps({
               "authenticated_run": run_id,
-              "head_sha": revision,
+              "workflow_head_sha": workflow_head_sha,
               "artifact_id": artifact_id,
               "artifact_name": artifact["name"],
               "digest": artifact["digest"],
@@ -135,13 +140,13 @@ jobs:
       - name: Verify restored Raw47-accepted Canonical37 checkpoint
         env:
           ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
-          ACCEPTANCE_SOURCE_REVISION: ${{ inputs.acceptance_source_revision }}
+          ACCEPTANCE_PROOF_SOURCE_REVISION: ${{ inputs.acceptance_proof_source_revision }}
         run: |
           set -euo pipefail
           python tools/canonical37_acceptance_checkpoint.py verify \
             --input /tmp/a10-raw112-after-raw39 \
             --run-id "$ACCEPTANCE_RUN_ID" \
-            --source-revision "$ACCEPTANCE_SOURCE_REVISION"
+            --source-revision "$ACCEPTANCE_PROOF_SOURCE_REVISION"
           lean --version | grep -F '4.36.0-rc2'
       - name: Authenticate accepted Raw112 parent artifact from checkpoint receipt
         env:
@@ -160,7 +165,7 @@ jobs:
       - name: Revalidate Raw112 source theorem at current workflow revision
         run: |
           set -euo pipefail
-          python im-results/agent10-raw42-after-raw47/revalidate_raw112_receipt.py --work /tmp/a10-raw112-after-raw39 --original-source-revision "${{ inputs.acceptance_source_revision }}" --checkpoint-run-id "${{ inputs.acceptance_run_id }}" --run-json /tmp/raw112-parent-run.json --artifact-json /tmp/raw112-parent-artifact.json
+          python im-results/agent10-raw42-after-raw47/revalidate_raw112_receipt.py --work /tmp/a10-raw112-after-raw39 --original-source-revision "${{ inputs.acceptance_proof_source_revision }}" --checkpoint-run-id "${{ inputs.acceptance_run_id }}" --run-json /tmp/raw112-parent-run.json --artifact-json /tmp/raw112-parent-artifact.json
       - name: Re-source-check Raw47 conditional after revalidated Raw112
         run: |
           set -euo pipefail
