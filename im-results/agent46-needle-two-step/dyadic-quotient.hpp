@@ -53,9 +53,9 @@ inline Verdict test(U m,const std::vector<Term>& terms) {
   }
   // Exact check by sparse signed carry, using original two-term helper.
   // Q is formed only if the necessary low-word condition passed.
-  std::vector<std::pair<U,Z>> v;
-  for(const auto& t:terms) v.emplace_back(t.s,t.c);
-  v.emplace_back(m,-k); v.emplace_back(0,-3*k);
+  needle_sparse::Terms v;
+  for(const auto& t:terms) v.push_back({t.s,t.c});
+  v.push_back({m,-k}); v.push_back({0,-3*k});
   return needle_sparse::sign(v)==0 ? Verdict::divisible : Verdict::equality_reject;
 }
 }
