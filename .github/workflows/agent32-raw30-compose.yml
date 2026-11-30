@@ -1,8 +1,12 @@
 name: Raw30 exact parent composition
-run-name: "Raw30 1LB parent composition source=${{ inputs.source_ref }}"
+run-name: "Raw30 ${{ inputs.parent }} parent composition source=${{ inputs.source_ref }}"
 on:
   workflow_dispatch:
     inputs:
+      parent:
+        type: choice
+        options: [OneLB, ZeroLD]
+        default: OneLB
       source_ref:
         type: string
         required: true
@@ -26,19 +30,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LEAN_NUM_THREADS: 1
+          PARENT: ${{ inputs.parent }}
         run: |
           set -euo pipefail
           w=/tmp/raw30-compose
           d=im-results/agent32-raw30
           mkdir -p "$w/deps" "$w/objects"
-          cp "$d/"{Raw30OneLBJoin.lean,assemble_oneLB.py,oneLB-accepted.tsv} "$w/"
+          key="${PARENT,}"
+          cp "$d/Raw30${PARENT}Join.lean" "$d/assemble_$key.py" "$d/$key-accepted.tsv" "$w/"
           cd "$w"
           gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > deps.zip
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  deps.zip' | sha256sum -c -
           unzip -q deps.zip -d deps
           rm deps.zip
-          python3 assemble_oneLB.py oneLB-accepted.tsv
-          while read -r code label id digest run; do
+          python3 "assemble_$key.py" "$key-accepted.tsv"
+          while read -r code label id digest run bound; do
             [[ "$code" == \#* || -z "$code" ]] && continue
             gh api "repos/FlareZ123/bb6/actions/artifacts/$id/zip" > child.zip
             echo "$digest  child.zip" | sha256sum -c -
@@ -57,20 +63,20 @@ jobs:
                   shutil.move(str(src),str(dest))
           PY
             rm -rf stage child.zip
-          done < oneLB-accepted.tsv
+          done < "$key-accepted.tsv"
           export LEAN_PATH=.:objects:deps
           lean --version
-          lean -o Raw30OneLBJoin.olean Raw30OneLBJoin.lean 2>&1 | tee compose.log
-          lean -o Raw30OneLBRemaining.olean Raw30OneLBRemaining.lean 2>&1 | tee -a compose.log
+          lean -o "Raw30${PARENT}Join.olean" "Raw30${PARENT}Join.lean" 2>&1 | tee compose.log
+          lean -o "Raw30${PARENT}Remaining.olean" "Raw30${PARENT}Remaining.lean" 2>&1 | tee -a compose.log
           if grep -Eq 'sorryAx|native_decide' compose.log; then exit 1; fi
-          grep -F "BB6.Agent32Raw30OneLBJoin.cover_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]" compose.log
+          grep -F "BB6.Agent32Raw30${PARENT}Join.cover_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]" compose.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw30-oneLB-parent-composition
+          name: raw30-${{ inputs.parent }}-parent-composition
           path: |
-            /tmp/raw30-compose/Raw30OneLB*.lean
-            /tmp/raw30-compose/Raw30OneLB*.olean
-            /tmp/raw30-compose/oneLB-accepted.tsv
+            /tmp/raw30-compose/Raw30${{ inputs.parent }}*.lean
+            /tmp/raw30-compose/Raw30${{ inputs.parent }}*.olean
+            /tmp/raw30-compose/*-accepted.tsv
             /tmp/raw30-compose/compose.log
           retention-days: 30
