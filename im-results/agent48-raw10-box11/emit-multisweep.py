@@ -35,7 +35,7 @@ def lit(s):return '['+','.join(map(bit,s))+']'
 def expr(x):return ' ++ '.join(lit(s) if isinstance(s,str) else f'rep {lit(s.word)} n' for s in x) or '[]'
 def state(z):return f'⟨{z[0]},{expr(z[1])},{expr(z[2])}⟩'
 def emit_row(row,local):
-    i,p,entry,q,l,r,actions=row
+    i,p,entry,q,l,r,actions,*cuts=row
     start=(q,norm(x if isinstance(x,str) else Rep(x[0]) for x in l),norm(x if isinstance(x,str) else Rep(x[0]) for x in r));z=start
     out=[f'namespace Row{i}','def table : PartialMachine := fun (q,b) => match q.val,b with']
     for j,v in enumerate(p):
@@ -63,10 +63,20 @@ def emit_row(row,local):
             c=f'{k}*n';slope+=k
             proof=f'  simpa only [List.append_assoc,List.append_nil,List.nil_append,List.cons_append] using\n    (sweep{d} table {q} {lit(lp)} {lit(rp)} {lit(I)} {lit(O)} {k} (by intro L R; rfl) n ({expr(L)}) ({expr(R)}))'
         costs.append(c);out += [f'theorem h{j} (n : Nat) : run0 table ({c}) {state(src)} = some {state(z)} := by',proof]
-    assert z==(start[0],shift(start[1]),shift(start[2])),(i,z)
+    target=(start[0],shift(start[1]),shift(start[2]))
+    cutproof=[]
+    if cuts:
+        side,pre,d,pword,qword,post=cuts[0]
+        k=1 if side=='L' else 2
+        lhs=norm([pre,Rep(pword),d+post]);rhs=norm([pre+d,Rep(qword),post])
+        assert z[k]==lhs and target[k]==rhs and pword+d==d+qword
+        assert z[0]==target[0] and z[3-k]==target[3-k]
+        cutproof=[f'    have hc : ({expr(lhs)} : List Bool) = {expr(rhs)} := by',f'      simpa only [List.append_assoc,List.cons_append,List.nil_append,List.append_nil] using cut_eq {lit(pre)} {lit(d)} {lit(pword)} {lit(qword)} {lit(post)} (by rfl) n','    rw [hc]']
+    else:
+        assert z==target,(i,z)
     out += [f'theorem grow (n : Nat) : run0 table ({slope}*n+{constant}) (family n) = some (family (n+1)) := by','  have h := h0 n']
     for j in range(1,len(actions)):out.append(f'  have h := join0 h (h{j} n)')
-    out += [f'  have hc : {" + ".join(costs)} = {slope}*n+{constant} := by omega','  rw [hc] at h',f'  have he : ({state(z)} : Z0) = family (n+1) := by','    simp only [family,rep,List.append_assoc,List.cons_append] <;> rfl','  rw [he] at h','  exact h']
+    out += [f'  have hc : {" + ".join(costs)} = {slope}*n+{constant} := by omega','  rw [hc] at h',f'  have he : ({state(z)} : Z0) = family (n+1) := by',*cutproof,'    simp only [family,rep,List.append_assoc,List.cons_append] <;> rfl','  rw [he] at h','  exact h']
     if not local:
         arr='#['+','.join(map(str,p))+']'
         out += [f'theorem table_eq : table = fromCodes {arr} := by','  funext s; rcases s with ⟨q,b⟩','  have h : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by','    have hq := q.isLt; omega','  rcases h with h|h|h|h|h|h <;> subst q <;> cases b <;> rfl',f'theorem never (m : Machine) (hm : compatible (fromCodes {arr}) m) : NeverHalts m := by','  rw [← table_eq] at hm',f'  exact never_of_growth table family {entry} (fun n => {slope}*n+{constant}) seed (by intro n; omega) grow m hm','#print axioms never']
@@ -75,15 +85,18 @@ def emit_row(row,local):
 def main():
     local='--local' in sys.argv
     rows=json.loads(Path(sys.argv[1]).read_text())
-    out=['import '+('SweepModel' if local else 'E4B14Sweep'),'namespace BB6.Agent48E4B14MultiSweep','open BB6Coverage BB6Coverage.Agent31Pump'+('' if local else ' BB6.Agent49Box6 BB6.Agent48Box11Branch'),'set_option maxRecDepth 100000','set_option maxHeartbeats 0']
+    branch=int(sys.argv[sys.argv.index('--branch')+1]) if '--branch' in sys.argv else 14
+    ns='BB6.Agent48E4B14MultiSweep' if branch==14 else f'BB6.Agent48E4B{branch}Sweep'
+    out=['import '+('SweepModel' if local else ('E4B14Sweep' if branch==14 else 'SweepPumping\nimport Box11BranchCore')),'namespace '+ns,'open BB6Coverage BB6Coverage.Agent31Pump'+('' if local else ' BB6.Agent49Box6 BB6.Agent48Box11Branch'),'set_option maxRecDepth 100000','set_option maxHeartbeats 0']
+    if branch!=14:out.append("theorem commute_rep (p d q : List Bool) (h : p ++ d = d ++ q) (n : Nat) :\n    rep p n ++ d = d ++ rep q n := by\n  induction n with\n  | zero => simp [rep]\n  | succ n ih =>\n    simp only [rep, List.append_assoc, ih, ← List.append_assoc p d (rep q n), h]\n\ntheorem cut_eq (pre d p q post : List Bool) (h : p ++ d = d ++ q) (n : Nat) :\n    pre ++ rep p n ++ (d ++ post) = (pre ++ d) ++ rep q n ++ post := by\n  calc\n    _ = pre ++ (rep p n ++ d) ++ post := by simp only [List.append_assoc]\n    _ = _ := by rw [commute_rep p d q h n]; simp only [List.append_assoc]\n")
     out += [emit_row(row,local) for row in rows]
     if not local:
-        out += ['def bank : List NeverRow := BB6.Agent48E4B14Sweep.bank ++ [']
+        out += ['def bank : List NeverRow := '+('BB6.Agent48E4B14Sweep.bank ++ ' if branch==14 else '')+'[']
         for i,p,*_ in rows:out.append('  ⟨fromCodes #['+','.join(map(str,p))+f'],Row{i}.never⟩'+(',' if i!=rows[-1][0] else ''))
         out += [']','theorem bank_sound (B : Nat) (p : PartialMachine) (h : ext bank p = true)','    (m : Machine) (hm : compatible p m) : BB6Coverage.DecidedBelow B m :=','  ext_sound bank B p h m hm','#print axioms bank_sound']
-        roster=json.loads(Path(sys.argv[1]).with_name('e4b14-unresolved.json').read_text())
-        assert len(roster)==24 and all(p.count(25)==1 for p in roster) and len(set(map(tuple,roster)))==24
+        roster=json.loads(Path(sys.argv[1]).with_name('e4b14-unresolved.json').read_text()) if branch==14 else [r[1] for r in rows]
+        assert (branch!=14 or len(roster)==24) and all(p.count(25)==1 for p in roster) and len(set(map(tuple,roster)))==len(roster)
         for j,p in enumerate(roster):
             out += [f'theorem residual{j} : ext bank (fromCodes #[{",".join(map(str,p))}]) = true := by decide +kernel']
-    out += ['end BB6.Agent48E4B14MultiSweep',''];Path(sys.argv[2]).write_text('\n'.join(out))
+    out += ['end '+ns,''];Path(sys.argv[2]).write_text('\n'.join(out))
 if __name__=='__main__':main()
