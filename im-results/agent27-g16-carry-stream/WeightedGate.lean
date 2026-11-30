@@ -42,9 +42,10 @@ theorem carryP_weighted_iff (xs : List Nat) (r P : Nat)
         rw [hp]
         omega
       · rw [carryPSource,if_neg he]
-        simp only [Option.none_ne_some, false_iff]
         rw [hp]
-        omega
+        constructor
+        · intro h; cases h
+        · intro h; omega
 
 theorem sourceTopP_weighted_iff (a b P : Nat) (xs : List Nat)
     (hok : OrdinaryOK (b::xs)) :
