@@ -120,11 +120,11 @@ jobs:
           cp -a .tmp/child013-smt/. im-results/agent36-raw41/certificates/child013-smt/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add im-results/agent36-raw41/certificates/child013-smt
           if git diff --cached --quiet; then
             echo "No new SMT evidence to preserve."
             exit 0
           fi
-          git pull --rebase origin main
           git commit -m "Agent 36: preserve child013 FAR SMT synthesis evidence"
           git push origin HEAD:main
