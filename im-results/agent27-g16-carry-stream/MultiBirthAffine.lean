@@ -79,7 +79,7 @@ theorem top_expand (v w fuel : Nat) (hw : w%2=1) (hp : 3≤w)
       have ho : (w-2)%2≠0 := by omega
       have h1 : (w-2+1)/2+3=(w+5)/2 := by omega
       have h2 : (w-2+1)/2=(w-1)/2 := by omega
-      simp [top,ho,natExpand,h1,h2]
+      simp [top,ho,natExpand,h2] <;> omega
   | succ v ih =>
     have hpow : 0<(2:Nat)^v := Nat.pow_pos (by decide)
     have hmul := Nat.mul_le_mul_right w (show 1≤(2:Nat)^v by omega)
@@ -146,16 +146,16 @@ inductive SymOrd : Aff → ASig → Aff → ASig → Prop
 theorem SymOrd.sound {x y : Aff} {e f : ASig} (h : SymOrd x e y f) (z : Nat) :
     ordinary (x.eval z) (e.eval z) = (y.eval z,f.eval z) := by
   cases h with
-  | quiet x => rfl
-  | add x n => simp [ordinary,ASig.eval]
-  | even x c hb hs he =>
+  | quiet => rfl
+  | add n => simp [ordinary,ASig.eval]
+  | even c hb hs he =>
     have hr := rem_eval x c z hb
     have hp := Aff.eval_parity (remA x c) z hs
     have hh := Aff.eval_half (remA x c) z hs
     simp only [ASig.eval,ordinary]
     rw [← hr,hp,if_pos he]
     simp [Aff.eval_addC,hh]
-  | odd x c hb hs ho =>
+  | odd c hb hs ho =>
     have hr := rem_eval x c z hb
     have hp := Aff.eval_parity (remA x c) z hs
     have h9 := Aff.eval_half ((remA x c).addC 9) z (by exact hs)
@@ -190,13 +190,14 @@ theorem SymDrive.sound {e : ASig} {xs ys : List Aff} {p : Option Aff}
     have hodd : w.eval z%2=1 := (Aff.eval_parity w z hs).trans hw
     have hpos : 3≤w.eval z := Nat.le_trans hp (Aff.le_eval w z)
     have hP : a.eval z+c.eval z=2^v*w.eval z-2 := by omega
-    have ht : top (a.eval z+c.eval z) (a.eval z+c.eval z) =
+    have ht : G16.top (a.eval z+c.eval z) (a.eval z+c.eval z) =
         natExpand v (w.eval z) := by
       rw [hP]
       exact top_expand v _ _ hodd hpos (Nat.le_refl _)
     simp only [ASig.eval,List.map_cons,List.map_nil,drive,Option.map_some,
       Aff.eval_plus,ht,map_expand v w z hs hp]
   | cons h1 h2 ih =>
+    simp only [List.map_cons] at ih
     simp only [List.map_cons,drive_cons,h1.sound z,ih]
 
 def driveWord : List Nat → List Signal → List Nat × List (Option Nat)
