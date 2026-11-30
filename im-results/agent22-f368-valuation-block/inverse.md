@@ -1,6 +1,6 @@
 # F368: exact reverse cylinders for capped clean blocks
 
-**Paper theorem and exact BigInt computation. No original-source Lean acceptance of the new inverse theorem, no blank-root verdict.** The forward recurrence and 457-state cap302 graph are the existing [valuation-block model](README.md) and [Agent45 closure](../agent45-raw0-far/F368-bounded-pending.md). This is an inverse of actual polynomial dynamics, not a new phase-only safety scan.
+**Paper theorem and exact BigInt computation. No original-source Lean acceptance of the new inverse theorem, no blank-root verdict.** The forward recurrence and 457-state cap302 graph are the existing [valuation-block model](README.md) and [Agent45 closure](../agent45-raw0-far/F368-bounded-pending.md). The individual edge inverse and finite concrete-target decidability were already established in [degree-drift.md](degree-drift.md). The new contributions here are arbitrary-path image composition, the exact root path degree criterion, incoming-label fan-in counts, and forced hazard-chain minimum degrees.
 
 ## Exact two-sided cylinder bijection
 
