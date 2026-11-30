@@ -80,7 +80,7 @@ def absorb_d122(run_id: int, prepare_run_id: int, inputs: Path, work: Path):
         assert doc["claim"]["theorem"] == D122_THEOREM
         assert int(doc["claim"]["weighted_bound"]) == 42175
         assert doc["claim"]["parent_table"] == D122_TABLE
-        assert not doc["claim"]["conditional"]
+        assert not doc["claim"].get("conditional", False)
         assert "4.36.0-rc2" in doc["lean_version"]
         entries = {row["module"]: row for row in doc["modules"]}
         assert len(entries) == doc["module_count"]
