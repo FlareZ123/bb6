@@ -35,7 +35,11 @@ theorem carry27_eq (r : Nat) (xs : List Nat) :
         simp [specCarry,Agent27.G16.carrySource,Agent27.G16.carryPSource,he,top27_eq]
     | cons b zs =>
       by_cases he : r%2=0
-      · simp [specCarry,Agent27.G16.carrySource,Agent27.G16.carryPSource,he,ih]
+      · have h := ih (a+r/2-2)
+        rw [specCarry, if_pos he]
+        change (((r/2+2) :: (specCarry (a+r/2-2) (b::zs)).1, (specCarry (a+r/2-2) (b::zs)).2)) = _
+        rw [h]
+        simp [Agent27.G16.carrySource,Agent27.G16.carryPSource,he]
       · simp [specCarry,Agent27.G16.carrySource,Agent27.G16.carryPSource,he]
 
 theorem carry33_eq (r : Nat) (xs : List Nat) :

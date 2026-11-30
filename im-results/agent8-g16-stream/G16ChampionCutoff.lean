@@ -46,28 +46,37 @@ private theorem second_increment_lower (n m a b : Nat) (hb : 1≤nextRight b) :
     4^(nextRight b)≤(sectionResult (n+2) m a b).cost :=
   Nat.le_trans (increment_lower _ _ _ _ hb) (second_increment_le n m a b)
 
-private theorem first_le_total (root L n a b : Nat) :
+def scoreExpr (root L n a b : Nat) : Nat :=
     let f := sectionResult n 2 a b
     let L1 := L+f.exponent+2
     let g := sectionResult (resetIndex L f.exponent) 2 f.right (nextRight f.right)
     let L2 := L1+g.exponent+2
     let j := sectionResult (resetIndex L1 g.exponent) 2 g.right (nextRight g.right)
-    f.cost≤root+f.cost+resetCost L f.exponent f.right+g.cost+
-      resetCost L1 g.exponent g.right+j.cost+terminalCost L2 j.exponent+7 := by
-  dsimp only
+    root+f.cost+resetCost L f.exponent f.right+g.cost+
+      resetCost L1 g.exponent g.right+j.cost+terminalCost L2 j.exponent
+
+theorem scoreExpr_root : scoreExpr 27959 3 7 6 63 = proposedTM63Moves := by rfl
+
+private theorem first_le_total (root L n a b : Nat) :
+    (sectionResult n 2 a b).cost≤scoreExpr root L n a b+7 := by
+  dsimp only [scoreExpr]
   omega
 
-theorem champion_lower : 4^(nextRight 63)≤proposedChampionScore :=
-  Nat.le_trans (second_increment_lower 5 2 6 63 (by decide))
+private theorem first_le_champion : (sectionResult 7 2 6 63).cost ≤ proposedTM63Moves+7 :=
+  Eq.mp (congrArg (fun x : Nat => (sectionResult 7 2 6 63).cost ≤ x+7) scoreExpr_root)
     (first_le_total 27959 3 7 6 63)
 
-/-- A cutoff large enough that numerical enumeration cannot be a practical
-    plan, but useful for a structural first-hit upper-bound theorem. -/
-def horizon : Nat := 2^(2^62)
+theorem champion_lower : 4^(nextRight 63)≤proposedTM63Moves+7 :=
+  Nat.le_trans (second_increment_lower 5 2 6 63 (by decide)) first_le_champion
 
-private theorem horizon_large : 64≤horizon := by
-  change 2^6≤2^(2^62)
-  exact Nat.pow_le_pow_right (by decide) (by decide)
+/-- The symbolic cutoff; use notation rather than a reducible closed constant,
+    so the kernel never needs to normalize the enormous power. -/
+scoped notation "horizon" => (2^(2^62) : Nat)
+
+private theorem large_pow (e : Nat) (he : 6≤e) : 64≤2^e :=
+  Nat.pow_le_pow_right (by decide : 0<2) he
+
+private theorem horizon_large : 64≤horizon := large_pow (2^62) (by decide)
 
 private theorem poly_cutoff (H n : Nat) (hH : 64≤H) (hN : n≤H) :
     1412+(n+1)*(32*(39+8*n)*(39+8*n))≤2^19*H^3 := by
@@ -100,12 +109,23 @@ private theorem pow_compare (e b : Nat) (h : 19+e*3≤2*b) :
 private theorem cutoff_below_champion : 2^19*horizon^3≤4^(nextRight 63) :=
   pow_compare (2^62) (nextRight 63) (by decide)
 
+private theorem first_hit_le_poly {c : Clock} (H : Bounded c) (fam : Bool)
+    (n D : Nat) (hs : PrefixSafe n) (hd : D≤1) :
+    timeAt c fam (n+1)+1+D≤1412+(n+1)*(32*(39+8*n)*(39+8*n)) := by
+  have h := time_bound H fam n hs
+  omega
+
+private theorem first_hit_le_bound {c : Clock} (H : Bounded c) (fam : Bool)
+    (n D X B : Nat) (hs : PrefixSafe n) (hn : n≤X) (hd : D≤1)
+    (hX : 64≤X) (hB : 2^19*X^3≤B) : timeAt c fam (n+1)+1+D≤B :=
+  Nat.le_trans (first_hit_le_poly H fam n D hs hd)
+    (Nat.le_trans (poly_cutoff X n hX hn) hB)
+
 theorem first_hit_le_champion {c : Clock} (H : Bounded c) (fam : Bool)
     (n D : Nat) (hs : PrefixSafe n) (hn : n≤horizon) (hd : D≤1) :
-    timeAt c fam (n+1)+1+D≤proposedChampionScore := by
-  have h := time_bound H fam n hs
-  have h1 : timeAt c fam (n+1)+1+D≤1412+(n+1)*(32*(39+8*n)*(39+8*n)) := by omega
-  exact Nat.le_trans h1 (Nat.le_trans (poly_cutoff horizon n horizon_large hn) (Nat.le_trans cutoff_below_champion champion_lower))
+    timeAt c fam (n+1)+1+D≤proposedTM63Moves+7 :=
+  first_hit_le_bound H fam n D horizon (proposedTM63Moves+7) hs hn hd horizon_large
+    (Nat.le_trans cutoff_below_champion champion_lower)
 
 #print axioms champion_lower
 #print axioms first_hit_le_champion
