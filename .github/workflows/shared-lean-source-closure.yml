@@ -1170,6 +1170,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent42-raw40-crossing-splice/merge_e1_accepted.sh
+      - name: Merge accepted Raw55 46-child closures
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Accepted46.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent9-raw55-re/merge_accepted.sh 46401727508 46399953951 46403991007 46403299577 46404007845 46404016578
       - name: Merge accepted Raw55 LA and OLF child closures
         if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFUnion.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean' }}
         env:
@@ -2508,6 +2513,12 @@ jobs:
               provenance+=(--provenance-input im-results/agent13-block-far/generate.py)
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Accepted46.lean" ]]; then
+            overrides+=(--source-root /tmp/raw55-accepted-merged/compiled)
+            overrides+=(--override FastBiDFA=/tmp/raw55-accepted-merged/compiled/FastBiDFA.lean)
+            precompiled+=(--precompiled-manifest /tmp/raw55-accepted-merged/manifest.json --precompiled-dir /tmp/raw55-accepted-merged/compiled)
+            provenance+=(--provenance-input /tmp/raw55-accepted-merged/manifest.json)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFUnion.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-laolf-merged/compiled)
