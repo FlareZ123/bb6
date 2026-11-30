@@ -67,11 +67,13 @@ def solve(item):
     except Exception as e:print(i,'discovery error',repr(e),flush=True)
     return dict(index=i,table=p,kind='open')
 if __name__=='__main__':
-    rows=json.loads((D/'e4b4-stage2.json').read_text())['unresolved']
-    assert len(rows)==26
+    b=int(sys.argv[1]) if len(sys.argv)>1 else 4
+    assert b in (2,4)
+    rows=json.loads((D/f'e4b{b}-stage2.json').read_text())['unresolved']
+    assert len(rows)=={2:9,4:26}[b]
     results=[]
     with concurrent.futures.ProcessPoolExecutor(max_workers=4) as ex:
         for fut in concurrent.futures.as_completed([ex.submit(solve,x) for x in enumerate(rows)]):
             r=fut.result();results.append(r)
             print(r['index'],r['kind'],flush=True)
-            (D/'e4b4-growth.json').write_text(json.dumps(sorted(results,key=lambda x:x['index']),separators=(',',':'))+'\n')
+            (D/f'e4b{b}-growth.json').write_text(json.dumps(sorted(results,key=lambda x:x['index']),separators=(',',':'))+'\n')
