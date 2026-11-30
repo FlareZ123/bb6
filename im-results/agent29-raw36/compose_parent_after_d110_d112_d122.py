@@ -193,6 +193,8 @@ def main():
         raise RuntimeError("final D110+D112+D122 Raw36 source compilation failed")
     assert "sorryAx" not in log and "native_decide" not in log
     observed = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log))
+    for theorem in re.findall(r"'([^']+)' does not depend on any axioms", log):
+        observed[theorem] = ""
     assert set(observed) == EXPECTED_THEOREMS, (set(observed), EXPECTED_THEOREMS, log)
     profiles = {}
     for theorem, raw in observed.items():
