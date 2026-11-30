@@ -20,7 +20,12 @@ private theorem depthResidue_even (n k : Nat) :
   | zero =>
       simp [depthResidue]
   | succ k ih =>
-      simp [depthResidue, depthPeriod, ih, Nat.mul_mod]
+      dsimp [depthResidue]
+      rw [Nat.add_mod, ih]
+      have hper : depthPeriod k % 2 = 0 := by
+        simp [depthPeriod, Nat.mul_mod]
+      rw [Nat.mul_mod]
+      simp [hper]
 
 /-- Elementary growth needed to place all 27 Hensel lifts well inside
     the physical high-output window, uniformly from n=257 onward. -/
@@ -43,8 +48,7 @@ private theorem c_small (n : Nat) (hn : 257≤n) :
         have hpow : 2^(m+1+196)=2*(2^(m+196)) := by
           calc
             2^(m+1+196) = 2^((m+196)+1) := by congr 1; omega
-            _ = 2^(m+196)*2 := by rw [Nat.pow_succ]
-            _ = 2*2^(m+196) := Nat.mul_comm _ _
+            _ = 2*2^(m+196) := by rw [Nat.pow_succ]
         calc
           2*(m+1+257)+3 ≤ 2*(2*(m+257)+3) := hlin
           _ < 2*(2^(m+196)) := hmul
@@ -122,11 +126,14 @@ private theorem ray_sum (n j : Nat)
     (hn : 257≤n) (hj : j≤53) :
     2*rayState n j+5+2*((2*n+3)*2^j) = 8*2^n+2*n+3 := by
   have hb := ray_sub_bound n j hn hj
-  have hsub :
-      (4*2^n+n-1-(2*n+3)*2^j)+(2*n+3)*2^j =
-        4*2^n+n-1 := Nat.sub_add_cancel hb
-  dsimp [rayState]
-  omega
+  calc
+    2*rayState n j+5+2*((2*n+3)*2^j)
+        = 2*(rayState n j+(2*n+3)*2^j)+5 := by omega
+    _ = 2*(4*2^n+n-1)+5 := by
+      change 2*((4*2^n+n-1-(2*n+3)*2^j)+(2*n+3)*2^j)+5 =
+        2*(4*2^n+n-1)+5
+      rw [Nat.sub_add_cancel hb]
+    _ = 8*2^n+2*n+3 := by omega
 
 private theorem signedZ_eq_ray (n j : Nat)
     (hn : 257≤n) (hj : j≤53) :
@@ -205,7 +212,6 @@ theorem every_surviving_gate_has_early_tthree_parent (n : Nat)
   have hzsmall : z<2^(n-8) := by
     have hpow : 2*2^(n-9)=2^(n-8) := by
       rw [show n-8=(n-9)+1 by omega, Nat.pow_succ]
-      omega
     dsimp [z]
     calc
       2*((2*n+3)*2^j) = 2*((2*n+3)*2^j) := rfl
@@ -233,9 +239,10 @@ theorem every_surviving_gate_has_early_tthree_parent (n : Nat)
     simpa [X] using signedZ_eq_ray n j hn (by omega)
   have hdivI : (81:Int)∣(X:Int) := by
     have hpow : (3:Int)^4=81 := by decide
+    have hdiv : (3:Int)^4∣signedZ n j :=
+      (huniq j (by omega)).2 rfl
     rw [←hpow, ←hSigned]
-    exact (depthResidue_unique_in_period n 3 j hsector
-      (by simpa [depthPeriod] using (show j<54 from by omega))).mpr rfl
+    exact hdiv
   have hdivNat :81∣X := by exact_mod_cast hdivI
   obtain ⟨d,hd⟩ := hdivNat
   have hXodd :X%2=1 := by simp [X]
