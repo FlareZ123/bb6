@@ -67,6 +67,13 @@ def main():
     else:
         raw=(HERE/(stem+'-witnesses.json')).read_text()
     recipe={tuple(t):w for t,w in json.loads(raw)}
+    if b==23:
+        # The previous non-reflected FAR witness at Hard100 exhausted a runner.
+        # The exact same partial table admits a 5-state/26-node reflected
+        # certificate (73 saturation events). Preserve all partition rows.
+        hard100=(8,2,11,23,17,13,11,25,4,11,4,23)
+        assert recipe[hard100]==['far',2,2,2,3,False]
+        recipe[hard100]=['far',2,2,1,2,True]
     if b==14:
         replacements={
           (8,21,11,14,17,13,11,1,4,20,25,10):['far',2,2,1,2,False],
