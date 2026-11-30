@@ -60,11 +60,12 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
   done
   if [[ "${TARGET:-}" == "e4b2index8" ]]; then
     node "$D/verify-e4b2-index8.cjs" | tee E4B2Index8-check.log
-    cp "$D/E4B2Index8.lean" .
+    cp "$D/E4B2Index8.lean" "$D/E4B2Index8Macros.lean" .
     lean -j1 -o E4B2Index8.olean E4B2Index8.lean | tee E4B2Index8.log
-    if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' E4B2Index8.log; then exit 1; fi
+    lean -j1 -o E4B2Index8Macros.olean E4B2Index8Macros.lean | tee E4B2Index8Macros.log
+    if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' E4B2Index8.log E4B2Index8Macros.log; then exit 1; fi
     mkdir -p /tmp/box11-e2-output
-    cp E4B2Index8.{lean,olean,log} E4B2Index8-check.log /tmp/box11-e2-output/
+    cp E4B2Index8.{lean,olean,log} E4B2Index8Macros.{lean,olean,log} E4B2Index8-check.log /tmp/box11-e2-output/
     exit 0
   elif [[ "${TARGET:-}" == "e4b2counter" ]]; then
     cp "$D/E4B2Counter.lean" .
