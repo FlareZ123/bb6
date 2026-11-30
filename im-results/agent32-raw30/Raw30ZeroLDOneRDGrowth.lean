@@ -94,8 +94,8 @@ theorem leftPhase (a b c : Nat) :
   have h := join0 (by simpa only [List.append_assoc] using h1) h2
   rw [o3] at h
   have hr : O (3*b) ++ R = O (3*b+3) ++ [false] ++ O (2*c+2) := by
-    rw [oadd (3*b) 3, List.append_assoc]
-    change O (3*b) ++ R = O (3*b) ++ (O 3 ++ [false] ++ O (2*c+2))
+    rw [oadd (3*b) 3]
+    simp only [List.append_assoc]
     rfl
   rw [hr] at h
   simpa only [cfg,List.append_assoc] using h
@@ -138,14 +138,15 @@ theorem more (a b c : Nat) :
   have h4 := mFinish (P b ++ L) (O (2*c+2))
   have h := join0 h123 h4
   rw [show 7+5*b+5+3*(b+1)+7=8*b+22 by omega] at h
-  simpa only [cfg,L,List.append_assoc] using h
+  rw [show 2*(c+1)+1=(2*c+2)+1 by omega]
+  simpa only [cfg,L,List.append_assoc,O,rep,List.cons_append,List.nil_append] using h
 
 theorem dPhase (n : Nat) (R : List Bool) :
     run0 table n (D [true,false] (O n ++ R)) =
       some (D (O (n+1) ++ [false]) R) := by
   have h := sweepR table 3 [true] [] [true] [true] 1
     (by intro L R; rfl) n [false] R
-  simpa only [Nat.one_mul,O,rep,List.cons_append,List.nil_append] using h
+  simpa only [D,Nat.one_mul,O,rep,List.cons_append,List.nil_append] using h
 
 theorem toPure (b c : Nat) :
     run0 table (8*b+22) (cfg 0 b c) =
@@ -155,8 +156,8 @@ theorem toPure (b c : Nat) :
   have h12 := join0 h1 (mEdge R)
   have hr : [true,true,true] ++ R =
       true::(O (3*b+5) ++ [false] ++ O (2*c+2)) := by
-    dsimp [R]
-    rw [show 3*b+5=2+(3*b+3) by omega,oadd]
+    change [true,true,true] ++ (O (3*b+3) ++ [false] ++ O (2*c+2)) = _
+    rw [show 3*b+5=(3*b+3)+1+1 by omega]
     rfl
   rw [hr] at h12
   have h123 := join0 h12 (mDStart (O (3*b+5) ++ [false] ++ O (2*c+2)))
@@ -186,7 +187,7 @@ theorem reset (u v : Nat) :
   have h := join0 h123 h4
   rw [show 8*(2*v+1)+22+3*(2*u+1)+11+7=
     8*(2*v+1)+22+3*(2*u+1)+18 by omega] at h
-  simpa only [cfg,L,List.append_assoc] using h
+  simpa only [cfg,L,List.append_assoc,O,rep,Nat.mul_zero,Nat.zero_add,List.cons_append,List.nil_append] using h
 
 theorem drain (a b c : Nat) :
     run0 table ((8*b+22)*a) (cfg a b c) = some (cfg 0 b (c+a)) := by
@@ -198,19 +199,19 @@ theorem drain (a b c : Nat) :
     rw [Nat.mul_succ,Nat.add_comm ((8*b+22)*a)]
     exact h
 
-def section (u v : Nat) := cfg (3*u) (2*v+1) 0
+def returnSection (u v : Nat) := cfg (3*u) (2*v+1) 0
 def cost (u v : Nat) :=
   (8*(2*v+1)+22)*(3*u) + (8*(2*v+1)+22+3*(2*u+1)+18)
 
 theorem epoch (u v : Nat) :
-    run0 table (cost u v) (section u v) = some (section (v+1) u) := by
+    run0 table (cost u v) (returnSection u v) = some (returnSection (v+1) u) := by
   have h := join0 (drain (3*u) (2*v+1) 0) (reset u v)
   exact h
 
 def orbit : Nat → Nat × Nat
   | 0 => (0,0)
   | n+1 => ((orbit n).2+1,(orbit n).1)
-def family (n : Nat) := section (orbit n).1 (orbit n).2
+def family (n : Nat) := returnSection (orbit n).1 (orbit n).2
 theorem entry : run0 table 52 ⟨0,[],[]⟩ = some (family 0) := by rfl
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   never_of_growth table family 52 (fun n => cost (orbit n).1 (orbit n).2) entry
