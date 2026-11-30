@@ -1,4 +1,6 @@
 #include "dyadic-quotient.hpp"
+#include "weighted-digits.hpp"
+#include "needle-jacobi.hpp"
 #include "../agent20-needle-coprime/needle-modular.hpp"
 #include <iostream>
 #include <random>
@@ -75,7 +77,23 @@ static bool rotation(U m,bool feeder){
     if(good(h,E,1)&&good(h,a,HD)&&good(h,0,HC))return true;
   return false;
 }
+// Fast path for the raw-power-cache regime. The original pinned r14 scan
+// predates this change; its logged counts remain unchanged.
+static bool raw_word_reject(U m,bool feeder,nm::Cache&c1,nm::Cache&c2){
+  U e=feeder?E:n,k=e/m,s=e%m;
+  if(m<25000 || k>50000000 || k>64*m)return false;
+  long C=5-2*long(m);
+  dyadic::WeightedDigits w(m);
+  if(!w.add_signed(c1.get(k),s,1,k))return false;
+  if(feeder){
+    U j=a/m;
+    if(!w.add_signed(c2.get(j),a%m,C-long(N),j))return false;
+    if(!w.add_signed(Z(1),0,3*C,0))return false;
+  }else if(!w.add_signed(Z(1),0,C,0))return false;
+  return w.rejected();
+}
 static dyadic::Verdict sparse(U m,bool feeder,nm::Cache&c1,nm::Cache&c2){
+  if(raw_word_reject(m,feeder,c1,c2))return dyadic::Verdict::low_reject;
   Z C=5-2*Z(m);
   if(!feeder) {
     Z p=coeff(n,m,c1);nm::fold(p,m);nm::fold(C,m);
@@ -108,7 +126,7 @@ int main(int argc,char**argv){
       if((f+C)%p)mark[m-lo]|=2;
     }
   }
-  std::array<std::array<U,6>,2> counts{};
+  std::array<std::array<U,7>,2> counts{};
   nm::Cache t1,t2,f1,f2;
   for(U m=lo;m<=hi;m++){
     for(unsigned j=0;j<2;j++){
@@ -116,6 +134,7 @@ int main(int argc,char**argv){
       auto &c=counts[j];bool feeder=j!=0;
       if(mark[m-lo]&(1<<j)){c[0]++;continue;}
       if(m>=64&&rotation(m,feeder)){c[1]++;continue;}
+      if(!feeder&&!needle_jacobi::terminal_maybe(n,m)){c[6]++;continue;}
       if(m>=64){
         auto v=feeder?sparse(m,true,f1,f2):sparse(m,false,t1,t2);
         if(v==dyadic::Verdict::low_reject){c[2]++;continue;}
@@ -129,7 +148,7 @@ int main(int argc,char**argv){
     auto &c=counts[j];U total=0;for(U v:c)total+=v;
     U end=j?std::min(hi,cf):hi;
     assert(total==(end>=lo?end-lo+1:0));
-    std::cout<<"COUNTS "<<(j?"feeder":"terminal")<<" "<<lo<<" "<<end;
+    std::cout<<"COUNTS_V2 "<<(j?"feeder":"terminal")<<" "<<lo<<" "<<end;
     for(U v:c)std::cout<<" "<<v;
     std::cout<<" total="<<total<<"\n";
   }
