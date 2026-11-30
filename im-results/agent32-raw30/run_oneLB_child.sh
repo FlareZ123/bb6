@@ -6,6 +6,8 @@ case "$label" in
   OneLBOneLC) root="1RB---1RC1LC0RD1LB1LB---------------"; nodes=87805; open=6806; ng=5931; runs=875 ;;
   OneLBOneLD) root="1RB---1RC1LD0RD1LB1LB---------------"; nodes=128021; open=1389; ng=1265; runs=123 ;;
   OneLBZeroLD) root="1RB---1RC0LD0RD1LB1LB---------------"; nodes=96709; open=861; ng=804; runs=55 ;;
+  OneLBZeroLA) root="1RB---1RC0LA0RD1LB1LB---------------"; nodes=189313; open=2432; ng=2258; runs=171 ;;
+  OneLBZeroRA) root="1RB---1RC0RA0RD1LB1LB---------------"; nodes=94241; open=1589; ng=1509; runs=79 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -40,8 +42,24 @@ elif [[ "$label" == OneLBZeroLD ]]; then
 1RB1RF1RC0LD0RD1LB1LB1LE0RA0LE1RA--- Raw30OneLBZeroLDGrowth BB6.Agent32Raw30OneLBZeroLDGrowth.RA never
 1RB1RF1RC0LD0RD1LB1LB1LE0RF0LE1RA--- Raw30OneLBZeroLDGrowth BB6.Agent32Raw30OneLBZeroLDGrowth.RF never
 EOF
+elif [[ "$label" == OneLBZeroLA ]]; then
+  bash check_zeroLA_macro.sh
+  cat > extra-child.manifest <<'EOF'
+1RB0LE1RC0LA0RD1LB1LB0RF1RB0LB1RA--- Raw30OneLBZeroLAMacro6 BB6.Agent32Raw30OneLBZeroLAMacro6 never
+1RB0LE1RC0LA0RD1LB1LB1RE1RF0LC0RA--- Raw30OneLBZeroLAMacro9 BB6.Agent32Raw30OneLBZeroLAMacro9 never
+EOF
+  ./discover "1RB1LE1RC0LA0RD1LB1LB1RF0RB0LE0RC---" 1000 8 "$prefix-late"
+elif [[ "$label" == OneLBZeroRA ]]; then
+  "$LEAN" -o Raw30OneLBZeroRAGrowth.olean Raw30OneLBZeroRAGrowth.lean
+  cat > extra-child.manifest <<'EOF'
+1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
+EOF
 fi
 cut -d' ' -f1 extra-child.manifest | sort > expected-final
+if [[ "$label" == OneLBZeroLA ]]; then
+  echo "1RB1LE1RC0LA0RD1LB1LB1RF0RB0LE0RC---" >> expected-final
+  sort -o expected-final expected-final
+fi
 awk '{print $2}' "$prefix.final" | sort > actual-final
 diff -u expected-final actual-final
 python3 extend_packed.py proof 600 "$root" "$label" "$prefix" 2000 extra-child.manifest
