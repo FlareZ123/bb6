@@ -335,7 +335,7 @@ theorem root_return (v : Variant) (p : Nat) (s t : Ray) (h : HCall v s t) :
   change run v 1 (lCfg (f v) (push false zeros) _) = _ at h5
   rw [push_zero_ray] at h5
   have H := join (join (join (join (join h0 h1) h2) h3) h4) h5
-  have eq : push true (repeatWord (bw "010") (p+1) t) =
+  have eq : prepend (bw "1") (repeatWord (bw "010") (p+1) t) =
       prepend (bw "10") (repeatWord (bw "100") p (prepend (bw "10") t)) := by
     change prepend (bw "10") (prepend (bw "10") (repeatWord (bw "010") p t)) = _
     rw [rotate10]
@@ -413,7 +413,7 @@ theorem never_of_ray (v : Variant) (h : ∀ n, ∃ z, run v n blankRay = some z)
   intro n
   obtain ⟨z,hz⟩ := h n
   have H : ((Agent50Zipper.zrun (table v) n start).map project).map liftZ = some z := by
-    rw [run_project,lift_run,lift_blank]
+    rw [run_project,lift_run]
     exact hz
   cases hr : Agent50Zipper.zrun (table v) n start with
   | none => simp [hr] at H
