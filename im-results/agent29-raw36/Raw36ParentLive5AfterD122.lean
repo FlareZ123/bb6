@@ -22,7 +22,7 @@ def parentLiveAfterD122 : List PartialMachine :=
   d1LiveAfterD122.map d1Child
 
 theorem d122_same_source :
-    d1Child ⟨true,true,4⟩ = BB6.Agent7Raw36D122.cover := by rfl
+    d1Child ⟨true,true,4⟩ = BB6.Agent7Raw36D122.rootTable := by rfl
 
 theorem d122_cover_at (B : Nat) (hB : 42175 ≤ B) :
     Cover (WeightedBound B) (d1Child ⟨true,true,4⟩) := by
