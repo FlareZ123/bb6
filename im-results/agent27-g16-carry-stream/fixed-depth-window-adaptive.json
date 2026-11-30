@@ -1,0 +1,700 @@
+{
+  "n": 68,
+  "safe": 66,
+  "rows": [
+    {
+      "m": 1,
+      "child": 2,
+      "min": "1",
+      "D": "8",
+      "N": 1,
+      "count": 1,
+      "examples": [
+        {
+          "i": 0,
+          "dist": "1",
+          "Q": "25",
+          "x": "10"
+        }
+      ],
+      "adaptiveExponent": 5
+    },
+    {
+      "m": 2,
+      "child": 3,
+      "min": "5",
+      "D": "32",
+      "N": 2,
+      "count": 1,
+      "examples": [
+        {
+          "i": 0,
+          "dist": "5",
+          "Q": "57",
+          "x": "20"
+        }
+      ],
+      "adaptiveExponent": 6
+    },
+    {
+      "m": 3,
+      "child": 4,
+      "min": "11",
+      "D": "64",
+      "N": 1,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 5
+    },
+    {
+      "m": 4,
+      "child": 5,
+      "min": "9",
+      "D": "256",
+      "N": 2,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 6
+    },
+    {
+      "m": 5,
+      "child": 6,
+      "min": "24",
+      "D": "512",
+      "N": 2,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 7
+    },
+    {
+      "m": 6,
+      "child": 7,
+      "min": "86",
+      "D": "1024",
+      "N": 3,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 5
+    },
+    {
+      "m": 7,
+      "child": 8,
+      "min": "143",
+      "D": "4096",
+      "N": 7,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 6
+    },
+    {
+      "m": 8,
+      "child": 9,
+      "min": "111",
+      "D": "16384",
+      "N": 14,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 7
+    },
+    {
+      "m": 9,
+      "child": 10,
+      "min": "564",
+      "D": "32768",
+      "N": 14,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 9
+    },
+    {
+      "m": 10,
+      "child": 11,
+      "min": "1104",
+      "D": "65536",
+      "N": 15,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 9
+    },
+    {
+      "m": 11,
+      "child": 12,
+      "min": "3947",
+      "D": "262144",
+      "N": 33,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 9
+    },
+    {
+      "m": 12,
+      "child": 13,
+      "min": "3420",
+      "D": "1048576",
+      "N": 68,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 10
+    },
+    {
+      "m": 13,
+      "child": 14,
+      "min": "4600",
+      "D": "1048576",
+      "N": 175,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 11
+    },
+    {
+      "m": 14,
+      "child": 15,
+      "min": "10033",
+      "D": "4194304",
+      "N": 351,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 12
+    },
+    {
+      "m": 15,
+      "child": 16,
+      "min": "1428",
+      "D": "16777216",
+      "N": 703,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 14
+    },
+    {
+      "m": 16,
+      "child": 17,
+      "min": "15847",
+      "D": "67108864",
+      "N": 1436,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 17,
+      "child": 18,
+      "min": "47203",
+      "D": "67108864",
+      "N": 723,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 14
+    },
+    {
+      "m": 18,
+      "child": 19,
+      "min": "81754",
+      "D": "67108864",
+      "N": 355,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 14
+    },
+    {
+      "m": 19,
+      "child": 20,
+      "min": "158230",
+      "D": "67108864",
+      "N": 178,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 13
+    },
+    {
+      "m": 20,
+      "child": 21,
+      "min": "237155",
+      "D": "134217728",
+      "N": 182,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 12
+    },
+    {
+      "m": 21,
+      "child": 22,
+      "min": "920992",
+      "D": "268435456",
+      "N": 184,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 12
+    },
+    {
+      "m": 22,
+      "child": 23,
+      "min": "338773",
+      "D": "268435456",
+      "N": 99,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 11
+    },
+    {
+      "m": 23,
+      "child": 24,
+      "min": "465263",
+      "D": "1073741824",
+      "N": 197,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 24,
+      "child": 25,
+      "min": "725157",
+      "D": "4294967296",
+      "N": 386,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 11
+    },
+    {
+      "m": 25,
+      "child": 26,
+      "min": "18587807",
+      "D": "8589934592",
+      "N": 379,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 26,
+      "child": 27,
+      "min": "3295490",
+      "D": "34359738368",
+      "N": 747,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 27,
+      "child": 28,
+      "min": "55277937",
+      "D": "137438953472",
+      "N": 1480,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 17
+    },
+    {
+      "m": 28,
+      "child": 29,
+      "min": "51807305",
+      "D": "137438953472",
+      "N": 736,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 14
+    },
+    {
+      "m": 29,
+      "child": 30,
+      "min": "16202183",
+      "D": "137438953472",
+      "N": 1845,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 30,
+      "child": 31,
+      "min": "62033368",
+      "D": "549755813888",
+      "N": 3708,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 20
+    },
+    {
+      "m": 31,
+      "child": 32,
+      "min": "122811567",
+      "D": "549755813888",
+      "N": 1874,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 13
+    },
+    {
+      "m": 32,
+      "child": 33,
+      "min": "775965948",
+      "D": "549755813888",
+      "N": 927,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 16
+    },
+    {
+      "m": 33,
+      "child": 34,
+      "min": "242815993",
+      "D": "2199023255552",
+      "N": 1840,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 34,
+      "child": 35,
+      "min": "72498224",
+      "D": "2199023255552",
+      "N": 4603,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 17
+    },
+    {
+      "m": 35,
+      "child": 36,
+      "min": "112023179",
+      "D": "8796093022208",
+      "N": 9218,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 20
+    },
+    {
+      "m": 36,
+      "child": 37,
+      "min": "1100621118",
+      "D": "17592186044416",
+      "N": 9188,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 16
+    },
+    {
+      "m": 37,
+      "child": 38,
+      "min": "243145059",
+      "D": "17592186044416",
+      "N": 23016,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 38,
+      "child": 39,
+      "min": "347156443",
+      "D": "17592186044416",
+      "N": 57616,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 22
+    },
+    {
+      "m": 39,
+      "child": 40,
+      "min": "28354020",
+      "D": "17592186044416",
+      "N": 28767,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 19
+    },
+    {
+      "m": 40,
+      "child": 41,
+      "min": "2376224840",
+      "D": "70368744177664",
+      "N": 57632,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 19
+    },
+    {
+      "m": 41,
+      "child": 42,
+      "min": "117269767",
+      "D": "70368744177664",
+      "N": 28802,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 19
+    },
+    {
+      "m": 42,
+      "child": 43,
+      "min": "830508347",
+      "D": "70368744177664",
+      "N": 14222,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 43,
+      "child": 44,
+      "min": "2318497786",
+      "D": "70368744177664",
+      "N": 7174,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 17
+    },
+    {
+      "m": 44,
+      "child": 45,
+      "min": "21812943650",
+      "D": "140737488355328",
+      "N": 7286,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 16
+    },
+    {
+      "m": 45,
+      "child": 46,
+      "min": "15738072679",
+      "D": "281474976710656",
+      "N": 7225,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 16
+    },
+    {
+      "m": 46,
+      "child": 47,
+      "min": "19311978737",
+      "D": "1125899906842624",
+      "N": 14406,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 15
+    },
+    {
+      "m": 47,
+      "child": 48,
+      "min": "3665739686",
+      "D": "2251799813685248",
+      "N": 14406,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 48,
+      "child": 49,
+      "min": "225047859746",
+      "D": "4503599627370496",
+      "N": 14427,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 49,
+      "child": 50,
+      "min": "510326650585",
+      "D": "4503599627370496",
+      "N": 7278,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 19
+    },
+    {
+      "m": 50,
+      "child": 51,
+      "min": "15350918601",
+      "D": "9007199254740992",
+      "N": 7273,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 17
+    },
+    {
+      "m": 51,
+      "child": 52,
+      "min": "797114820450",
+      "D": "36028797018963968",
+      "N": 14577,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 17
+    },
+    {
+      "m": 52,
+      "child": 53,
+      "min": "241434041884",
+      "D": "36028797018963968",
+      "N": 7292,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 19
+    },
+    {
+      "m": 53,
+      "child": 54,
+      "min": "300465455101",
+      "D": "36028797018963968",
+      "N": 18217,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 54,
+      "child": 55,
+      "min": "267589784334",
+      "D": "144115188075855872",
+      "N": 36481,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 55,
+      "child": 56,
+      "min": "2116723153653",
+      "D": "576460752303423488",
+      "N": 72946,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 27
+    },
+    {
+      "m": 56,
+      "child": 57,
+      "min": "2568178833075",
+      "D": "576460752303423488",
+      "N": 36457,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 21
+    },
+    {
+      "m": 57,
+      "child": 58,
+      "min": "40089860993810",
+      "D": "576460752303423488",
+      "N": 18341,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 58,
+      "child": 59,
+      "min": "8341644843434",
+      "D": "2305843009213693952",
+      "N": 36582,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 20
+    },
+    {
+      "m": 59,
+      "child": 60,
+      "min": "14440818253328",
+      "D": "2305843009213693952",
+      "N": 18230,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 60,
+      "child": 61,
+      "min": "63734035721324",
+      "D": "4611686018427387904",
+      "N": 18324,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 61,
+      "child": 62,
+      "min": "30092252622325",
+      "D": "4611686018427387904",
+      "N": 9122,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 16
+    },
+    {
+      "m": 62,
+      "child": 63,
+      "min": "1361838299616850",
+      "D": "9223372036854775808",
+      "N": 9061,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 21
+    },
+    {
+      "m": 63,
+      "child": 64,
+      "min": "842841082501798",
+      "D": "36893488147419103232",
+      "N": 18090,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 20
+    },
+    {
+      "m": 64,
+      "child": 65,
+      "min": "985280284422888",
+      "D": "73786976294838206464",
+      "N": 18084,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 18
+    },
+    {
+      "m": 65,
+      "child": 66,
+      "min": "231084117534676",
+      "D": "73786976294838206464",
+      "N": 45157,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 20
+    },
+    {
+      "m": 66,
+      "child": 67,
+      "min": "243816220187900",
+      "D": "295147905179352825856",
+      "N": 90309,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 24
+    },
+    {
+      "m": 67,
+      "child": 68,
+      "min": "2353991500459303",
+      "D": "1180591620717411303424",
+      "N": 180459,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 22
+    },
+    {
+      "m": 68,
+      "child": 69,
+      "min": "3996941268142190",
+      "D": "4722366482869645213696",
+      "N": 360479,
+      "count": 0,
+      "examples": [],
+      "adaptiveExponent": 23
+    }
+  ]
+}
