@@ -126,3 +126,27 @@ n>=65. A deadline-limited local run completed 6,307,346 odd eras in
 3,743,014-bit leading counter, tail [0], and leading residue 49 mod 64.
 These are finite-prefix results; the exact number of eras is reproducible
 by setting the CLI argument to 6307346 (without a deadline).
+
+## Obstruction to fixed-modulus tail invariants on the authentic root
+
+Let R=2893089970569 and H=2^43. The authentic odd-root orbit at
+index 1,452,732 (zero-based from E(5,[])) has empty tail and
+leading n congruent to 5040223394185 modulo H. Its bit length is
+at least 861313. Thus v2(n-R)=21. This witness is obtained from
+exact uniform affine rays and low-bit chunk composition, not a
+heuristic residue extrapolation. Reproduce using
+
+    node chunk-search.js 1452733 2048 probe
+
+For every positive modulus m=2^v*u with u odd and v<=21, the
+Chinese remainder theorem gives arbitrarily large k>=1 such that
+H*k+R is congruent to this authentic n modulo m: the 2-primary
+congruence is already satisfied, and H is invertible modulo u.
+All of those prepared empty-tail configurations halt by the theorem
+above. Therefore no inductive safe set specified solely by membership
+of (n mod m, exact tail) can contain the authentic orbit and exclude
+all halting configurations. This also rules out such an eventual
+residue-tail invariant above any size threshold no greater than the
+witness n (provided it covers the authentic witness). The argument
+permits an arbitrary odd part u and as many as 21 bits of 2-primary
+precision; it does not exclude finer or non-modular invariants.
