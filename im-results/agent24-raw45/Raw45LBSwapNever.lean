@@ -26,12 +26,10 @@ theorem swapNever {p : PartialMachine}
   have hb : renameConfig swapEF blank = blank := by rfl
   have hr := rename_run swapEF m blank n
   rw [hb] at hr
-  rw [hr] at h
-  cases he : run m n blank with
-  | none =>
-      have hfalse : False := by simpa [he,blank] using h
-      exact False.elim hfalse
-  | some c => rfl
+  change (run (renameTable swapEF m) n blank).isSome = true at h
+  change (run m n blank).isSome = true
+  rw [hr, Option.isSome_map] at h
+  exact h
 
 #print axioms swapNever
 end BB6.Agent24Raw45LBSwapNever

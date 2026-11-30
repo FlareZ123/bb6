@@ -14,8 +14,14 @@ from generate_depth2_ra import short_packets
 
 HERE=Path(__file__).parent
 PARENTS={"r1a0re":"1RB0RE_1RC1RA_0RD---_1LD1RB_------_------",
-         "r1a0lc":"1RB0LC_1RC1RA_0RD---_1LD1RB_------_------"}
+         "r1a0lc":"1RB0LC_1RC1RA_0RD---_1LD1RB_------_------",
+         "r1a1lc":"1RB1LC_1RC1RA_0RD---_1LD1RB_------_------"}
 HARD={
+"1RB1LC_1RC1RA_0RD0LE_1LD1RB_0LF1LE_0RC---":("Raw45D2R1A1LCTernary",None),
+"1RB1LC_1RC1RA_0RD0RE_1LD1RB_---0RF_0RC0LD":("Raw45D2R1A1LCThreeCell",None),
+"1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RA1LF":("Raw45D2R1A1LCCounter","ra"),
+"1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RB1LF":("Raw45D2R1A1LCCounter","rb"),
+"1RB1LC_1RC1RA_0RD1RE_1LD1RB_---0LF_0RD1LF":("Raw45D2R1A1LCCounter","rd"),
 "1RB0LC_1RC1RA_0RD0LE_1LD1RB_1LF0RE_1LC---":("Raw45D2R1A0LCPair","defect"),
 "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_0LB---":("Raw45D2R1A0LCPair","lb0"),
 "1RB0LC_1RC1RA_0RD1LE_1LD1RB_0LF1LC_0RA---":("Raw45D2R1A0LCPair","ra0"),
@@ -54,16 +60,26 @@ def main():
     parent=PARENTS[args.key];tag=parent[3:6];prefix="Raw45D2Auto"+args.key.upper()
     data=json.loads((HERE/"Raw45R1A-sibling-discovery.json").read_text())[tag]
     graftmod=prefix+"Grafts";imports=[];decls=[]
+    def literal(name,machine,t,h):
+        # Freeze the receiving discovery literal independently of the producer.
+        # The kernel must prove equality of all twelve slots before grafting.
+        decls.extend([base.table(name,base.parse(machine)),
+            f"theorem {name}_literal : {name} = {t} := by\n"
+            "  funext s\n  rcases s with ⟨q,b⟩\n"
+            "  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega\n"
+            "  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> decide",
+            f"theorem {name}_never : ∀ m, compatible {name} m → NeverHalts m := by\n"
+            f"  rw [{name}_literal]\n  exact {h}"])
     def register(i,machine,t,h):
         name=f"g{i:03d}"
-        decls.extend([f"def {name} : PartialMachine := {t}",
-            f"theorem {name}_never : ∀ m, compatible {name} m → NeverHalts m := {h}"])
+        literal(name,machine,t,h)
         ext.EXTERNAL[machine]=f"{graftmod}:{name}:{name}_never"
         # For LC parent only: its E/F conjugate also lies in same parent.
         if swap(parent)==parent and swap(machine)!=machine:
             if "Raw45LBSwapNever" not in imports:imports.append("Raw45LBSwapNever")
-            decls.extend([f"def {name}s : PartialMachine := BB6.Agent24Raw45SwapWeighted.swapPartial {name}",
-              f"theorem {name}s_never : ∀ m, compatible {name}s m → NeverHalts m := BB6.Agent24Raw45LBSwapNever.swapNever {name}_never"])
+            literal(name+"s",swap(machine),
+                f"BB6.Agent24Raw45SwapWeighted.swapPartial {name}",
+                f"BB6.Agent24Raw45LBSwapNever.swapNever {name}_never")
             ext.EXTERNAL[swap(machine)]=f"{graftmod}:{name}s:{name}s_never"
     for i,record in enumerate(data["solved"]):
         s=record["s"];p=base.parse(s)
