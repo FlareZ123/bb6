@@ -109,7 +109,7 @@ theorem zero (a k : Nat) :
   have h := join0 h123 (finish (P01 (a+1) ++ false::false::true::false::true::R))
   rw [qrot] at h
   rw [show 3+2*a+9+2*(a+1)+7=4*a+21 by omega] at h
-  exact h
+  simpa [cfg, P10, Ones, rep, R, List.append_assoc] using h
 
 structure Params where
   a : Nat
