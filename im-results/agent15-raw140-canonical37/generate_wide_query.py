@@ -96,19 +96,15 @@ def emit(table, width, chunk, cap, out, stem, row_group, trace_group):
         s+='  exact h\n';write(name,s)
     s=header([*groups,cache[last//row_group]])
     prefix=steps-final_cost
-    s+=f'theorem prefix : BB6BlockFAR.run machine {prefix} (c0.render {width}) = some (c{len(chunks)}.render {width}) := by\n'
+    s+=f'theorem prefix_run : BB6BlockFAR.run machine {prefix} (c0.render {width}) = some (c{len(chunks)}.render {width}) := by\n'
     s+='  have h := batch0\n'
     for j in range(1,len(groups)):s+=f'  have h := join machine {width} _ _ _ _ _ h batch{j}\n'
     s+='  exact h\n'
     s+=f'''theorem primitive_query : ∃ x, BB6BlockFAR.run machine {steps} primBlank = some x ∧
-    x.q = {query_q} ∧ x.r 0 = {bools(query_b)} ∧ machine x.q (x.r 0) = none := by
-  obtain ⟨x,h,hq,hb,hm⟩ := finish_query machine {width} (by decide) c{len(chunks)} r{last}.data r{last}.checked (by decide +kernel) (by decide)
-  refine ⟨x,?_,hq,hb,hm⟩
-  have hp := prefix
-  rw [show c0.render {width} = primBlank from render_blank {width}] at hp
-  rw [show {steps} = {prefix}+{final_cost} by decide,BB6BlockFAR.run_add,hp]
-  exact h
-#print axioms prefix
+    x.q = {query_q} ∧ x.r 0 = {bools(query_b)} ∧ machine x.q (x.r 0) = none :=
+  finish_from_blank machine {width} {prefix} {steps} (by decide) c{len(chunks)} r{last} {query_q} {bools(query_b)}
+    prefix_run (by decide +kernel) (by decide) (by decide) (by decide) (by decide)
+#print axioms prefix_run
 #print axioms primitive_query
 '''
     write(stem,s)

@@ -477,4 +477,21 @@ theorem replayChecked_sound {M : Table} {W : Nat} (hW : 0 < W)
 
 #print axioms CheckedRow.advance_sound
 #print axioms replayChecked_sound
+
+/-- Compose a long checked prefix with an exact final local query. Keeping
+    the primitive length abstract here prevents elaboration from unfolding
+    millions of primitive recursive calls at a concrete numeral. -/
+theorem finish_from_blank (M : Table) (W n N : Nat) (hW : 0 < W)
+    (c : Config) (r : CheckedRow M W) (q : Q) (b : Bool)
+    (hp : run M n (Config.blank.render W) = some (c.render W))
+    (hm : r.data.matches c = true) (hk : r.data.out.kind = .query)
+    (hn : n+r.data.out.steps=N) (hq : r.data.out.q=q)
+    (hb : r.data.out.a.testBit r.data.out.i=b) :
+    ∃ x, run M N primBlank = some x ∧ x.q=q ∧ x.r 0=b ∧ M x.q (x.r 0)=none := by
+  obtain ⟨x,hr,hs,ha,hh⟩ := finish_query M W hW c r.data r.checked hm hk
+  refine ⟨x,?_,hs.trans hq,ha.trans hb,hh⟩
+  rw [← hn,← render_blank W,run_add,hp]
+  exact hr
+
+#print axioms finish_from_blank
 end BB6WideBlock
