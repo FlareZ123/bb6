@@ -36,3 +36,7 @@ Each of the v halving digits contributes V/2 to the weighted total; the last two
 ## What remains
 
 The authentic root is V_0=15, V_1=35 (s=[9,10]). The desired global statement is that the last coordinate never lies on a power of two. This is equivalent to all-time safety, not just a necessary condition, because validity is guaranteed up to the first hit and the preceding equations apply there. A proof of power avoidance or an actual hit would decide the G16 orbit. No such proof or hit is claimed here. A promising direction is to exploit the cumulative-sum map with the known eventual periodicity of every fixed ordinary prefix; naive modular tests on the recorded top values alone are not an invariant. See WindowAndGate.md for the complementary all-odd trap criterion.
+
+## Executable alternate map
+
+`positional.js` implements the cumulative-coordinate equations directly using BigInt, with exact halving checks. `node positional-test.js 30000` compares against separate literal source arithmetic. The authentic initial 30,000 transitions agree state by state (8 top events). An additional deterministic generated test (seed 123456789, 50,000 valid stacks of lengths 2–15 and digits up to 401) agrees on all next-state/hit outputs, including 4,788 top events and 27 actual hit cases. These tests are evidence about the implementation, not an all-time proof. The unbounded arithmetic equivalence itself passed Lean source closure and target axiom audit in run 46328851915.
