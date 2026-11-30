@@ -175,7 +175,7 @@ theorem word_block_growth (n r : Nat) (b v u g : Nat → Nat)
   simp only [Nat.add_zero] at hd
   have hdist : b j-b i≤Δ := by
     have h1 := hmono 0 i (by omega) (by dsimp [L]; omega)
-    have h2 := hmono j L (by dsimp [L]; omega)
+    have h2 := hmono j L (by dsimp [L]; omega) (by omega)
     dsimp [Δ]; omega
   have hdiff : 0<b j-b i := by have := hs i j hij (by dsimp [L]; omega); omega
   have hp := Nat.le_trans (Nat.le_of_dvd hdiff hd) hdist
