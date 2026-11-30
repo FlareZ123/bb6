@@ -132,7 +132,7 @@ theorem pass {m fam f a c} (H : RawRules m fam f a c)
     have hp : n+pick fam 1 2+pick fam 1 0=n+2 := by
       cases fam <;> simp [pick] <;> omega
     rw [hp] at hj
-    simpa only [passCost, Nat.add_sub_cancel, List.reverse_cons, List.append_assoc,
+    simpa only [passCost, RS, Nat.add_sub_cancel, List.reverse_cons, List.append_assoc,
       List.singleton_append, List.cons_append, List.nil_append] using hj
 
 def evenStageCost (c : Clock) (fam : Bool) (x j : Nat) :=
