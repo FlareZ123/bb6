@@ -251,8 +251,7 @@ theorem never (m : Machine)
     change (run m n BB6Coverage.blank).bind (run m (t-n)) = some (embed z) at H
     cases he : run m n BB6Coverage.blank with
     | none =>
-      have he' : run m n (emptyAt 0) = none := he
-      rw [he'] at H
+      rw [he] at H
       contradiction
     | some c => rfl
 
