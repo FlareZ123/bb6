@@ -8,6 +8,7 @@ case "$label" in
   OneLBZeroLD) root="1RB---1RC0LD0RD1LB1LB---------------"; nodes=96709; open=861; ng=804; runs=55 ;;
   OneLBZeroLA) root="1RB---1RC0LA0RD1LB1LB---------------"; nodes=189313; open=2432; ng=2258; runs=171 ;;
   OneLBZeroRA) root="1RB---1RC0RA0RD1LB1LB---------------"; nodes=94241; open=1589; ng=1509; runs=79 ;;
+  OneLBOneRA) root="1RB---1RC1RA0RD1LB1LB---------------"; nodes=111829; open=2493; ng=2138; runs=353 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -53,6 +54,16 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   "$LEAN" -o Raw30OneLBZeroRAGrowth.olean Raw30OneLBZeroRAGrowth.lean
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
+EOF
+elif [[ "$label" == OneLBOneRA ]]; then
+  python3 specialize.py 2
+  sed 's/WIDTH/2/g' BlockPair.template.lean > BlockPair2.lean
+  for mod in BlockMacro2 BlockFAR2 BlockFARBridge2 BlockPair2 Raw30OneLBOneRAMacro0 Raw30OneLBOneRAMacro1; do
+    "$LEAN" -o "$mod.olean" "$mod.lean"
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB1RE1RC1RA0RD1LB1LB---1LE0LF0RA1LF Raw30OneLBOneRAMacro0 BB6.Agent32Raw30OneLBOneRAMacro0 never
+1RB1RE1RC1RA0RD1LB1LB---1LE0LF0RB1LF Raw30OneLBOneRAMacro1 BB6.Agent32Raw30OneLBOneRAMacro1 never
 EOF
 fi
 cut -d' ' -f1 extra-child.manifest | sort > expected-final
