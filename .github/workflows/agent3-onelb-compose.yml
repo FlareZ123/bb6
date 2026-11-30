@@ -124,7 +124,9 @@ jobs:
             .tmp/a3-e1rb-full/pins.json
             .tmp/a3-e1rb-full/remaining.json
             .tmp/a3-e1rb-full/Raw139E1OneRBFull.lean
-            .tmp/a3-e1rb-full/compiled/Raw139E1OneRBFull.olean
+            .tmp/a3-e1rb-full/compiled/**/*.olean
+            .tmp/a3-e1rb-full/sources/**/*.lean
+            im-results/agent3-raw139-e1-oneRB/Raw139E1OneRBC1Split.lean
             .tmp/a3-e1rb-full/log
       - name: Join five accepted E1=1RB C1 banks
         if: ${{ inputs.child_code == 'E1RBJoin' }}
