@@ -23,22 +23,53 @@ def load(name,path):
 def run(*args):
     subprocess.run([str(x) for x in args],check=True)
 
+def make_conditional(prefix,B,residuals):
+    """Reuse the original literal checks; thread exact residual hypotheses
+    through machine-local source soundness and the checked 25-way joins."""
+    ep=P(prefix+'External.lean')
+    src=ep.read_text().replace('import Box11Join','import Box11Conditional',1)
+    src=src.replace('open BB6Coverage','open BB6.Agent48Box11Conditional BB6Coverage',1)
+    codes='['+','.join('#['+','.join(map(str,t))+']' for t in residuals)+']'
+    old=f'def extCheck := ext rows\ntheorem extCheck_sound : ∀ p, extCheck p = true → ∀ m, compatible p m → DecidedBelow {B} m := fun p h m hm => ext_sound rows {B} p h m hm'
+    assert old in src
+    src=src.replace(old,f'def residualCodes : List (Array Nat) := {codes}\ndef extCheck := conditionalExt rows residualCodes\ntheorem extCheck_sound (m : Machine) (hr : ResidualH {B} residualCodes m) : ∀ p, extCheck p = true → compatible p m → DecidedBelow {B} m := conditionalExt_sound rows residualCodes {B} m hr')
+    ep.write_text(src)
+    for p in list(P('.').glob(prefix+'Shard*.lean'))+list(P('.').glob(prefix+'Join*.lean')):
+        src=p.read_text().replace('open BB6Coverage','open BB6.Agent48Box11Conditional BB6Coverage',1)
+        src=src.replace(f') : DecidedBelow {B} m :=',f') (hr : ResidualH {B} residualCodes m) : DecidedBelow {B} m :=')
+        if 'Shard' in p.stem:
+            src=src.replace(f'fastTree_sound {B} extCheck extCheck_sound ',f'fastTree_sound_at {B} extCheck m (extCheck_sound m hr) ').replace(' m hm hp\n',' hm hp\n')
+        else:
+            src=src.replace(f'Array (BoundRow {B})',f'Array (CondBoundRow {B} residualCodes)').replace(': joinCheck ',': condJoinCheck ').replace('  joinRows_sound ','  condJoinRows_sound ').replace(' m hm hp\n',' m hm hp hr\n')
+        p.write_text(src)
+    p=P(prefix+'Cover.lean')
+    src=p.read_text().replace('open BB6Coverage','open BB6.Agent48Box11Conditional BB6Coverage',1).replace('theorem source_weighted ','theorem source_weighted_conditional ').replace('#print axioms source_weighted','#print axioms source_weighted_conditional')
+    src=src.replace(') : BB6.Agent13BlankDelay.WeightedBound',f') (hr : ResidualH {B} residualCodes m) : BB6.Agent13BlankDelay.WeightedBound')
+    src=src.replace(' m hdom hp)',' m hdom hp hr)')
+    p.write_text(src)
+
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[1,3,4,10,12,13,14,15,16,17,19,20,23],default=16)
+    ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,23],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
     leaves=json.loads(P(stem+'.json').read_text())
     late_splits={}
-    if b==4:
+    if b==2:
+        a=json.loads((HERE/'e4b2-stage1.json').read_text())
+        c=json.loads((HERE/'e4b2-stage2.json').read_text())
+        g=json.loads((HERE/'e4b2-growth.json').read_text())
+        assert Counter(r['kind'] for r in g)=={'last':5,'open':4}
+        raw=json.dumps(a['recipes']+c['recipes']+[(r['table'],['last',r['table'].index(25),r['step']] if r['kind']=='last' else ['residual']) for r in g])
+    elif b==4:
         a=json.loads((HERE/'e4b4-stage1.json').read_text())
         c=json.loads((HERE/'e4b4-stage2.json').read_text())
         g=json.loads((HERE/'e4b4-growth.json').read_text())
@@ -111,7 +142,7 @@ def main():
     assert len(leaves)==nleaf and len(recipe)==nopen
     assert opened==recipe.keys(), (len(opened),len(opened-recipe.keys()),len(recipe.keys()-opened))
     counts=Counter(w[0] for w in recipe.values())
-    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':{1:1,3:2,4:16,12:1,14:24,20:6}[b]} if b in (1,3,4,12,14,20) else {}),**({'halt':1} if b==20 else {})},counts
+    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':{1:1,3:2,4:16,12:1,14:24,20:6}[b]} if b in (1,3,4,12,14,20) else {}),**({'halt':1} if b==20 else {}),**({'residual':4} if b==2 else {})},counts
     wide=load('e4wide',P('e2-wide.py'))
     solved=[];left=[]
     for t,w in leaves:
@@ -132,6 +163,9 @@ def main():
             s=s.replace('import GenericSparseBlock\nimport FARBi',imports).replace('open BB6.GenericBlock',f'open BB6.Agent48Sparse{k}').replace(f'ActiveData {k-1} ','ActiveData ')
             P(name+'.lean').write_text(s)
             print(name,d,n,len(s),flush=True)
+        elif w[0]=='residual':
+            assert b==2
+            solved.append((t,['external']))
         elif w[0]=='sweep':
             assert b in (1,3,4,12,14,20)
             solved.append((t,['external']))
@@ -172,6 +206,10 @@ def main():
             body=body.replace('import Box11Join\n','import Box11Join\nimport E4B4Nested\n',1)
             extra+=' ++ [⟨fromCodes #[8,2,11,4,17,13,11,23,4,25,1,23],BB6.Agent48E4B4Nested.never⟩]'
         ep.write_text(body.replace(line,line+extra))
+    if b==2:
+        residuals=[t for t,w in recipe.items() if w[0]=='residual']
+        assert len(residuals)==4 and all(t.count(25)==1 for t in residuals)
+        make_conditional(prefix,B,residuals)
     pack=P('pack-e2.py').read_text()
     assert 'E2B' in pack
     P('pack-e4.py').write_text(pack.replace('E2B','E4B'))
@@ -185,7 +223,7 @@ def main():
         for stage in ('HardPack','Shard','JoinPack'):
             n=len(list(P('.').glob(prefix+stage+'*.lean')))
             assert n>0
-            run(sys.executable,'compile_e2.py',prefix,stage,0,n,2 if stage=='Shard' or (b==4 and stage=='HardPack') else 1)
+            run(sys.executable,'compile_e2.py',prefix,stage,0,n,2 if stage=='Shard' or (b in (2,4) and stage=='HardPack') else 1)
             if stage=='HardPack':
                 run('lean','-j1','-o',prefix+'External.olean',prefix+'External.lean')
         run('lean','-j1','-o',prefix+'Cover.olean',prefix+'Cover.lean')
