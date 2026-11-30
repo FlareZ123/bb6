@@ -1,6 +1,6 @@
 # Exact moving-root double-pump certificate for Raw139 C1 code 22
 
-**Status:** independently checked finite certificate and mathematical unbounded induction; source-accepted generic Lean semantic bridge and local crossing checker; concrete kernel replay in run 46402909190. This resolves the only identified mathematical hard leaf in the E1=1RB C1 candidate banks, but does not by itself establish the full C1=22 cylinder or remove a Canonical representative.
+**Status:** full original-source Lean 4.36.0-rc2 certificate accepted and ordinary-axiom audit passed in [run 46403626124](https://github.com/FlareZ123/bb6/actions/runs/46403626124), checkout `90c294e93b44f5a2f4b05377974dd28bf7137c3c`; artifact 15371592345, SHA256 fbb3125eb1c6269335879b6d63fe6b9696a63a25dfe06e5a127c66c0848ab9cc. This resolves the only identified mathematical hard leaf in the E1=1RB C1 candidate banks, but does not by itself establish the full C1=22 cylinder or remove a Canonical representative.
 
 ## Machine and statement
 
@@ -42,7 +42,7 @@ It returned `PASS {"histories":902,"finitePaths":48,"phases":18,"cells":29180}` 
 
 ## Lean replay and downstream
 
-The emitter `emit-moving-pump.js` builds kernel-checkable source from this certificate; the workflow mode `moving-pump` generates and compiles it against original semantic modules, and audits the theorem `BB6.Agent3C1Code22MovingRoot.pump_cover` (ordinary axioms only). The source-accepted generic checker and exact root bridge are not enough alone: record the concrete replay outcome separately.
+The emitter `emit-moving-pump.js` builds kernel-checkable source from this certificate; the workflow mode `moving-pump` generates and compiles it against original semantic modules, and audits the theorem `BB6.Agent3C1Code22MovingRoot.pump_cover` (ordinary axioms only). The concrete original-source replay passed, including the unconditional theorem and standard-axiom audit. Thus this is a formal Cover, not a conditional certificate or extrapolation. Initial replay 46402909190 failed on append-normalization elaboration, corrected in 90c294e9.
 
 The proof produces the all-completion nonhalting leaf consumed by the C1=22 graft, not a whole-cylinder Cover. The graft script replaces this exact one-hole table only, checks its identity and compiles the entire original ordered replay-tree cylinder. A source-accepted full C1=22 Cover and all other residual branch Covers are required before claiming E1=1RB coverage or any global Canonical decrement.
 
