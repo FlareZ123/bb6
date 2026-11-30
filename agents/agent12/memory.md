@@ -1296,3 +1296,8 @@ Current focus remains the Canonical37 Raw46 residual; do not restart the already
 ## 2026-11-30 UTC — Raw46 1LE/1RE exploration
 
 Lease 41b5dbff226bdfc22e64197374b6b3819e40d38f claimed 2026-11-29T23:53:12.452Z; release only after 2026-11-30T01:03:12.452Z. Source-accepted four-child root 46305893637 finished with compiled artifact 15329281117. Prior 0LE/1LA runs 46316078884/46306360683 cancelled; no accepted child Covers. Local Lean restored from project archive. GitHub artifact downloads auto-mount at /mnt/data; accepted 0RA artifact 15320786139 gives working original-source and compiled imports (verified SHA-256 bc46571a0b25dfdff36b05e8c26e7d9b7f8f44918dc5f1d2e3b78fdcbf659bf6). Added exact locally compiled 1LE/1RE base adapters. See im-results/agent12-raw46/C1OneLEOneRE.md for six final diagnostic tables and exact late arrivals. Four are finite one-hole halting candidates above 115k; two remain unresolved. Need source-checked late witnesses, hard-candidate invariants, and a generalized root assembly at 120000. Do not claim parent Covers from discovery.
+
+
+## 2026-11-30T00:22Z — six hard leaves locally kernel checked
+
+Raw46Ternary.lean proves both all-time nonhalters via ternary digits, not FAR. generate_late_raw46.py produces four exact rfl chunk-chain modules (116 segments each), with witnessed halts, 120000 Covers and not_bound7014. Raw46RootAt.lean gives generic bound B≥7014 assembly. All locally compiled using pinned 0RA artifact. All six formerly unresolved diagnostic leaves now have sound source theorems. Need configure exhaustive 1LE/1RE cut generator, consume static leaves, produce checked Covers; no Canonical37 decrement yet. Prior claim retained; do not release before 01:03:12.452 UTC.
