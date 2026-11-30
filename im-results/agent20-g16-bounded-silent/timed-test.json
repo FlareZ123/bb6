@@ -1,0 +1,14 @@
+{
+  "randomWords": 1000,
+  "checks": 50620,
+  "logicalSilentPrefix": "2^4096",
+  "dagNodes": 4099,
+  "seekVisits": 2,
+  "silentVisits": 1,
+  "firstCarry": {
+    "index": "2^4096 (zero-based)",
+    "state": "9",
+    "carry": "7",
+    "passive": "8 * 2^4096"
+  }
+}
