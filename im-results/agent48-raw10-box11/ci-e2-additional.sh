@@ -34,6 +34,17 @@ if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" ]]; then
   cp "$D/Box11Conditional.lean" .
   lean -j1 -o Box11Conditional.olean Box11Conditional.lean | tee Box11Conditional.log
 fi
+if [[ "${TARGET:-}" == "e4extrafar" ]]; then
+  tar xzf "$ROOT/im-results/agent48-generic-block/source.tar.gz" -C "$WORK"
+  sed -i '/^import FastThreeHoleAudit$/d' GenericSparseBlock.lean
+  for m in GenericBlock GenericSparseBlock; do
+    lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+  done
+  python3 "$D/reproduce-extra-far.py" | tee ExtraFAR.log
+  mkdir -p /tmp/box11-e2-output
+  tar czf /tmp/box11-e2-output/ExtraFAR.tar.gz ExtraFAR*.lean ExtraFAR*.olean Generic{Block,SparseBlock}.{lean,olean} ExtraFAR.log
+  exit
+fi
 if [[ "${TARGET:-}" == "e2cut" ]]; then
   bash "$D/ci-e2-cut.sh" "$D"
   exit
