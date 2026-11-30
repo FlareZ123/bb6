@@ -18,6 +18,7 @@ on:
           - moving-root
           - moving-checker
           - moving-pump
+          - normalized43
 permissions:
   contents: read
 jobs:
@@ -192,3 +193,25 @@ jobs:
           path: |
             /tmp/moving-pump.log
             im-results/agent3-raw139-e1-oneRB/generated-moving/
+
+  normalized43:
+    if: ${{ inputs.mode == 'normalized43' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python tools/lean_compile_closure.py --workdir /tmp/e1rb43 --jobs 4 --theorem BB6.Agent3Raw139E1OneRB43.raw139_from_43_smallRB im-results/agent3-raw139-e1-oneRB/Raw139E1OneRB43.lean | tee /tmp/e1rb43.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/e1rb43.log BB6.Agent3Raw139E1OneRB43.raw139_from_43_smallRB
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw139-e1rb-conditional-43
+          path: /tmp/e1rb43.log
