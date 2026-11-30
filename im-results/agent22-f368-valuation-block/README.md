@@ -27,6 +27,10 @@ Proof: the pending composition is Q=z^A_s(k) P / X^k (no additive terms). The cl
 
 In particular the polynomial degree is nondecreasing at every safe phase before the first threshold hit: the pending block changes degree by a_s−1 (or zero when k=0) and the final clean step increases it by m. The leading monic term cannot cancel against the appended degree-<m code. The exact return degrees can therefore be accumulated from the finite suffix table.
 
+## Exact inverse and target-specific backward search
+
+[The inverse-cylinder theorem](inverse.md) gives the exact bijection P=X^r(1+XH) ↔ Q=L+z^e H for each capped edge, and its arbitrary-length path composition. A specified AA-start path is blank-root realizable iff its minimum-degree output residue has degree equal to the path's degree drift. The reverse graph has 74 destinations with unique matching incoming edge, but AA has worst-case fan-in 51,481. Two known valuation-307 hazard rows have forced capped ancestry. A concrete-target reverse search terminates by the existing source rank; the infinite first-cap-violation family remains unresolved. This is paper-level math plus exact BigInt checks, not new Lean acceptance.
+
 ## Reproduction and evidence boundary
 
 Save the following next to Agent45's existing `f368_bounded_pending.py`, or run with that directory in PYTHONPATH. It imports the existing memoized exact grammar evaluator, independently checks closure and each additional output property, and reports the finite certificate statistics. The equivalent standalone Python grammar recurrence was executed locally; all assertions passed.
