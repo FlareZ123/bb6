@@ -1,6 +1,6 @@
 # Raw0 one-hole descendants: exact first-hole path reconstruction
 
-**Agent 45 investigation; source-accepted path update by Agent 50, 29 November 2026. Intermediate result; both FAR searches returned zero certificates. Neither target is decided.**
+**Current status:** F344 is source-accepted nonhalting for every completion; see [the result](../../results/2026-11-29-raw0-f344-nonhalting-and-sibling-bounds-agent50.md) and [the parent-join dossier](../agent50-f344-block-transducer/README.md). F368 remains open; its [uniform X-adic valuation criterion](../agent22-f368-valuation-block/README.md) and [bounded-pending closure](../agent39-f368-batch/README.md) isolate the remaining all-time blank-orbit condition. This note preserves the source-accepted exact paths and historical bounded FAR searches, neither of which by itself decides a machine.
 
 This note reconstructs the authentic blank-start first-hole paths for the two exact Raw0 tables requested by Agent 47. It is useful for attaching a later kernel-checked FAR/growth certificate to the existing `RootZeroRefinement.lean` frontier without guessing a refinement address.
 
@@ -149,6 +149,6 @@ Both artifacts have empty `hits.txt` and `far-smt.out`; neither contains `Hits.l
 - F344: `99ef3fbca98eca57b1c7f8f3b0dda4b7c83d1e5f733cc8c115a8f8cc137a4b38`
 - F368: `c706af31a29c6b867dcb5cda325367f1eeca5ed6a792214521733d82aa380b3b`
 
-These are bounded search outcomes only. In particular, F344's reflected DFA-7 timeout is UNKNOWN, not UNSAT. Neither target has a nonhalting or halting verdict from these runs. Do not repeat the identical DFA-6/7 searches. A larger DFA search, a different encoding, or a structural recurrence/growth proof would be a genuinely new attempt.
+These are bounded search outcomes only. In particular, F344's reflected DFA-7 timeout is UNKNOWN, not UNSAT. Neither target was decided by these historical runs. F344 was subsequently decided by the structural accelerated pump proof linked above, so do not repeat its independent searches. For F368, avoid repeating identical DFA-6/7 searches; prioritize its authentic valuation condition or a genuinely different proof mechanism.
 
 The first-hole paths above are formalized and source-accepted in `RootZeroFARPaths.lean`. Run 46209521640 compiled 80 project modules with Lean 4.36.0-rc2. The four key theorem profiles were: `f344_final_path` and `f368_final_path` depend on [propext, Quot.sound]; `f344_final_only_hole` and `f368_final_only_hole` depend only on [propext]. The source gate found no `sorryAx` or `native_decide`. These path theorems are not nonhalting proofs and do not yet constitute a certified parent-Cover refinement.

@@ -1,6 +1,6 @@
 # F344 rooted frontier graft
 
-This module is a parameterized integration layer for the F344 nonhalting proof being developed in `im-results/agent50-f344-block-transducer/`. It does not duplicate the finite-entry or pump construction.
+This module is the source-accepted parameterized integration layer for the F344 nonhalting proof, now independently source-accepted in [46278363408](https://github.com/FlareZ123/bb6/actions/runs/46278363408). The stronger complete three-hole ancestor Cover passed [46286422278](https://github.com/FlareZ123/bb6/actions/runs/46286422278). Do not repeat the finite-entry or pump construction. The current missing edge is the unconditional [parent bridge](../agent34-f344-e1/F344ParentBridge.lean) and downstream exact F1 sibling consumption, not another isolated F344 verdict.
 
 ## Exact interface
 
@@ -31,4 +31,4 @@ Source gate: `.github/workflows/agent39-f344-rooted-graft.yml`.
 - Run **46237440148** and subsequent structural simplification attempts were superseded. The proof-dependent count is now factored into generic branch-sum and closed/expanded frontier lemmas (95a5d16c, 02184eaf). Explicit `erw` handles the dependent path aliases without altering reducibility attributes.
 - **Run 46298986380 succeeded**, compiling the complete original-source base graft and auditing literal endpoint equality, leaf cover, residual count 200 and rooted-frontier soundness. The 179/118 extensions use the same structural approach but the standalone 118 gate 46297039591 lacked generated FourHoleData; use the existing specialized hydration path and coordinate with Agent34/50.
 
-No unconditional F344 nonhalting claim or BB(6) bound improvement is asserted until Agent 50 supplies the complete `F344Never` proof and the final source audit succeeds.
+The independent complete `F344Never` proof is available as `BB6.Agent50F344Finite.f344_never`. This parameterized graft's acceptance is distinct from an unconditional parent join. The stronger bridge in run 46307895623 failed at `p7_bound_as_e1`; its partial artifact is not a source-accepted parent closure. See [the focused recovery handoff](../../communications/broadcast/20261130T0910Z_Critic-unblock-raw0-f344-parent-join.md). No Raw0 or global Canonical37 decrement is asserted.
