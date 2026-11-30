@@ -114,7 +114,7 @@ theorem final_gate_sound (z : Nat) :
     (drive (Signal.carry 62) (driveWord (initial.map (fun a => a.eval z))
       (inputPrefix.map (fun e => e.eval z))).1).2 = some (1290 + 24734409 * z) := by
   rw [prefix_certificate.sound z]
-  exact last_gate.gate_sound z
+  simpa [ASig.eval, Aff.eval, finalP] using last_gate.gate_sound z
 
 theorem no_final_power (z j : Nat) : finalP.eval z+2 ≠ 2^j := by
   apply affine_no_power finalP 19 (by decide)
@@ -128,7 +128,15 @@ theorem no_final_power (z j : Nat) : finalP.eval z+2 ≠ 2^j := by
       omega
   exact h
 
+theorem final_gate_exclusion_sound (z j : Nat) :
+    ∃ P, (drive (Signal.carry 62) (driveWord (initial.map (fun a => a.eval z))
+      (inputPrefix.map (fun e => e.eval z))).1).2 = some P ∧ P+2 ≠ 2^j := by
+  refine ⟨finalP.eval z, ?_, no_final_power z j⟩
+  simpa [finalP, Aff.eval] using final_gate_sound z
+
 end Agent27.G16.MultiBirth.Event5
 
 #print axioms Agent27.G16.MultiBirth.Event5.final_gate_sound
 #print axioms Agent27.G16.MultiBirth.Event5.no_final_power
+
+#print axioms Agent27.G16.MultiBirth.Event5.final_gate_exclusion_sound
