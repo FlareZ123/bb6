@@ -2,6 +2,10 @@
 
 Parent [7,24,11,24,14,24,24,16,24,7,24,24], seven holes. The C1 query is at primitive time 6. The original-source `Raw139E1OneRBC1Split.lean` was compiled locally with Lean 4.36.0-rc2 against shared source artifact 15175093456. Seven exact ordinary choices (1,3,7,11,12,14,16) are proven nonhalting at every weighted bound; the halt alternative is bounded by 12. The remaining 17 ordinary child Covers suffice for the parent Cover. The three audited theorems use only standard axioms.
 
+## Remaining hard leaf: code 22
+
+The exact E-boundary return grammar reduces the sole unresolved hard leaf to avoidance of two parity-dependent regular cylinders. [C1Code22Boundary.md](C1Code22Boundary.md) gives the nine-case macro, invariant and evidence boundary; [C1Code22Boundary.lean](C1Code22Boundary.lean) is locally checked against copied original zipper definitions, with original-source acceptance and all-time avoidance still open. No new Cover is asserted.
+
 ## Candidate banks
 
 Original C++ replay.cpp (blob 6246cc5516f3e90e5f04e0e00c5bb2b71416f36b) at cutoff 140 and FAR2, independently reclassifying exact ordered open tables with block FAR / physical trace witnesses. For a later multi-hole first query, the new graft procedure replaces just the relevant OPEN node by a 24-way split. It preserves all ordinary children, uses the original halt-sibling rule, and feeds the entire grafted tree to the existing kernel checker. No standalone candidate is accepted as a proof.
