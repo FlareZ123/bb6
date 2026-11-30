@@ -1,0 +1,80 @@
+{
+  "randomWords": 6000,
+  "checks": 607280,
+  "fixedChecks": 607280,
+  "logicalCarries": "2^100000",
+  "fixed": [
+    {
+      "first": "10",
+      "last": "10",
+      "stride": "5"
+    },
+    {
+      "first": "6",
+      "last": "11",
+      "stride": "5"
+    },
+    {
+      "first": "7",
+      "last": "7",
+      "stride": "5"
+    },
+    {
+      "first": "8",
+      "last": "8",
+      "stride": "5"
+    },
+    {
+      "first": "9",
+      "last": "9",
+      "stride": "5"
+    }
+  ],
+  "summary": [
+    {
+      "lo": "1",
+      "hi": "20",
+      "r": "0",
+      "base": "2",
+      "count": "0",
+      "first": "0",
+      "step": "1"
+    },
+    {
+      "lo": "1",
+      "hi": "19",
+      "r": "1",
+      "base": "1",
+      "count": "1",
+      "first": "2",
+      "step": "1"
+    },
+    {
+      "lo": "0",
+      "hi": "19",
+      "r": "2",
+      "base": "1",
+      "count": "0",
+      "first": "0",
+      "step": "1"
+    },
+    {
+      "lo": "0",
+      "hi": "19",
+      "r": "3",
+      "base": "1",
+      "count": "0",
+      "first": "0",
+      "step": "1"
+    },
+    {
+      "lo": "0",
+      "hi": "19",
+      "r": "4",
+      "base": "1",
+      "count": "0",
+      "first": "0",
+      "step": "1"
+    }
+  ]
+}
