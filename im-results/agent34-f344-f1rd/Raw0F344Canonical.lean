@@ -1,6 +1,5 @@
 import Raw131Adapter
 import FARCheck
-import RootZeroRefinement
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -13,22 +12,20 @@ def p0 : PartialMachine := FAR.fromCodes [7,24,0,24,24,24,24,24,24,24,24,24]
 /-- Exact six-hole F1 parent reached at step 6 on the selected F344 path. -/
 def p4 : PartialMachine := FAR.fromCodes [7,9,0,24,14,24,18,24,23,24,24,24]
 
-theorem raw0_eq : BB6.Agent47RootZero.raw0 = p0 := by
-  apply BB6.Agent31FourHoleRoster.sameTable_sound
-  decide +kernel
-
 theorem root : p0 initialSlot = some (some ⟨true,true,1⟩) := rfl
 
 theorem support : TNFSupport p0 2 := by
-  rw [← raw0_eq]
-  unfold BB6.Agent47RootZero.raw0
-  apply refine_support _ _ _ 2 2
-  · exact firstOneCylinder_tnf_support
-  all_goals decide
+  intro s t h
+  rcases s with ⟨q,a⟩
+  have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases a <;> simp [p0,FAR.fromCodes] at h ⊢ <;> subst t <;> simp
 
 theorem nohalt : weightedTNFNoAssignedHalt p0 := by
-  rw [← raw0_eq]
-  exact weightedTNFNoAssignedHalt_refine _ _ _ firstOneCylinder_no_assigned_halt
+  intro s
+  rcases s with ⟨q,a⟩
+  unfold p0 FAR.fromCodes
+  split
+  next n h => split <;> simp
 
 /-- Common score cap accommodates the 14413 late-hole obstruction in 1RF. -/
 def B : Nat := 14413
@@ -73,11 +70,10 @@ theorem open_checked : check B p0 2 openCut = true := by decide +kernel
 
 theorem open_count : (residuals p0 2 openCut).length = 33 := by rfl
 
-theorem open_sound : ∀ m, compatible BB6.Agent47RootZero.raw0 m →
+theorem open_sound : ∀ m, compatible p0 m →
     WeightedBound B m ∨
       ∃ e ∈ residuals p0 2 openCut, TNFQuotientCompatible e.2 m := by
   intro m hm
-  rw [raw0_eq] at hm
   exact sound B p0 2 openCut (by decide) support root nohalt open_checked m
     (compatible_quotient_of_compatible _ _ hm)
 
@@ -92,15 +88,13 @@ theorem closed_f1_count (h : F1Bound) :
     (residuals p0 2 (closedF1Cut h)).length = 32 := by rfl
 
 theorem closed_f1_sound (h : F1Bound) :
-    ∀ m, compatible BB6.Agent47RootZero.raw0 m →
+    ∀ m, compatible p0 m →
       WeightedBound B m ∨
       ∃ e ∈ residuals p0 2 (closedF1Cut h), TNFQuotientCompatible e.2 m := by
   intro m hm
-  rw [raw0_eq] at hm
   exact sound B p0 2 (closedF1Cut h) (by decide) support root nohalt (closed_f1_checked h) m
     (compatible_quotient_of_compatible _ _ hm)
 
-#print axioms raw0_eq
 #print axioms open_checked
 #print axioms open_count
 #print axioms open_sound
