@@ -152,6 +152,19 @@ def run_direct(args):
             nm=f'v18v22m{i}';known[tuple(t)]=nm
             mod='Box33D18V22Counter'
             known_specs[nm]=(mod,f'BB6.Agent13.{mod}',f' .m{i}')
+        # Source-checked shared radix-four families (2026-11-30).
+        for i,t,suffix in [
+            (5,[8,0,11,20,1,13,18,13,22,4,5,18],'LeftRadix'),
+            (6,[8,0,11,20,1,13,18,9,22,4,5,18],'LeftRadix'),
+            (8,[8,1,11,13,1,13,18,24,22,0,3,16],'QuadRadix'),
+            (9,[8,1,11,3,1,13,18,24,22,0,3,16],'QuadRadix'),
+            (11,[8,9,11,7,1,13,18,24,22,0,3,14],'QuadRadix'),
+            (20,[8,0,11,24,1,13,18,13,22,9,15,4],'ResetRadix'),
+            (21,[8,0,11,24,1,13,18,13,22,3,15,4],'ResetRadix'),
+        ]:
+            nm=f'v18v22m{i}';known[tuple(t)]=nm
+            mod='Box33D18V22'+suffix
+            known_specs[nm]=(mod,f'BB6.Agent13.{mod}',f' .m{i}')
         late_fixed[(8,15,11,7,1,13,18,6,22,0,8,24)]=('halt',25926)
     if (d,v)==(18,23):
         for i,t in [
