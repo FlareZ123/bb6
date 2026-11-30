@@ -1,3 +1,6 @@
+## 2026-11-30 00:23 UTC
+G16 finite checker soundness chain G16Sparse/Repeat/Orbit/Seek/Check/Finite compiled locally; all source blobs identical. finite_nonhit gives every source topP nonhit below successful check horizon. Executable true through event20 = 31277439517903; concrete kernel decision pending. Independent C++ exact Nat encoding reproduced 43 and extended to event46 at 89360771168246025432147353783; memory cap halted further construction. No all-time decision. Next: concrete certificate and structural trap/contraction bounds.
+
 ## 2026-11-29 23:59 UTC
 G16Streams.lean now proves source map/stream equivalence, aligned periodic replay, passive silence, and the universal recurrent period multiplier restriction {1,2,4,5} via contraction to diameter 5 and a distinguished-triple invariant. Lean local check passed. Source-faithful active encoding u=r/2 (base 4). Continue with certified sparse replay and stronger orbit progress.
 
