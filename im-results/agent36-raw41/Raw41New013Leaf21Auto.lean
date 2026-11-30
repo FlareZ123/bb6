@@ -34,6 +34,10 @@ def cert : Cert := ⟨20,⟨0,
     List.replicate 21 Action.step,
   40,79⟩
 
+#eval decide (run0 table cert.entry ⟨0,[],[]⟩ = some (cert.family.eval 0))
+#eval (traceRun table cert.ops cert.family).map (fun r => (r.a,r.b,decide (r.z.norm = (cert.family.grow cert.increment).norm)))
+#eval check table cert
+
 theorem checked : check table cert = true := by decide +kernel
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
