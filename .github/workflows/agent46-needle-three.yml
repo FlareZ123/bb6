@@ -14,6 +14,7 @@ on:
           - affine-rigidity
           - r14-dyadic
           - terminal-jacobi
+          - dyadic-bound
         default: all
 
 permissions:
@@ -250,6 +251,40 @@ jobs:
           s=open('jacobi.log').read()
           a=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)
           assert len(a)==5,a
+          for name,axioms in a:
+              assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound',''},(name,axioms)
+          PY
+
+  dyadic-bound:
+    if: ${{ inputs.target == 'dyadic-bound' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0-rc4
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Cryptids mathlib environment
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/google-deepmind/cryptids.git /tmp/cryptids
+          git -C /tmp/cryptids checkout --quiet ced8f9f44f67a167d5ecc03e687b048c67926371
+          cd /tmp/cryptids
+          lake exe cache get
+      - name: Check exact quotient correction theorem
+        working-directory: /tmp/cryptids
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/im-results/agent46-needle-two-step/DyadicQuotient.lean" .
+          lake env lean DyadicQuotient.lean | tee dyadic.log
+          python - <<'PY'
+          import re
+          s=open('dyadic.log').read()
+          a=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)
+          assert len(a)==3,a
           for name,axioms in a:
               assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound',''},(name,axioms)
           PY
