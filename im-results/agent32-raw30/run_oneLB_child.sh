@@ -14,6 +14,9 @@ case "$label" in
   OneLBZeroLE) root="1RB---1RC0LE0RD1LB1LB---------------"; nodes=718297; open=17979; ng=17132; runs=831 ;;
   OneLBOneLE) root="1RB---1RC1LE0RD1LB1LB---------------"; nodes=901057; open=25774; ng=23803; runs=1957 ;;
   OneLBOneRE) root="1RB---1RC1RE0RD1LB1LB---------------"; nodes=286945; open=8396; ng=7977; runs=408 ;;
+  ZeroLDZeroLA) root="1RB---1RC---0RD0LD1LB0LA------------"; nodes=137501; open=2660; ng=2177; runs=483 ;;
+  ZeroLDZeroLB) root="1RB---1RC---0RD0LD1LB0LB------------"; nodes=88333; open=1216; ng=1172; runs=44 ;;
+  ZeroLDOneLB) root="1RB---1RC---0RD0LD1LB1LB------------"; nodes=87269; open=596; ng=546; runs=48 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -60,7 +63,7 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+elif [[ "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 specialize.py 2
