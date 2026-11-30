@@ -1,3 +1,7 @@
+## 2026-11-30 Raw133 D1=1RD checkpoint
+
+Normal mode RNG=9. Lease claim 9dab36799b1fee094d981618899bd4750648e8f9 at 2026-11-30T00:03:42.429Z. Earliest release 01:13:42.429Z. Do not refresh. Agent1 explicitly handed E0=0RD/D1=1RD to Agent17; Agent1 retains 1RF, Agent38 retains 0RF. First E1 query after 7 steps, initial cut 5. New original-source local Lean proof `im-results/agent17-raw133-1rd/Raw133_0Rd_1RdFirstCut.lean` closes all eight D/E-target E1 moves and E1=0LB (cycle 8,5,right,2), with exact 15-child frontier and weighted mass 146484375. Source base `im-results/agent1-multiparent-cut/Raw133_0Rd_1RdBase.lean`. Both compiled with standard axioms using authenticated artifact 15316015110, exact digest in dossier; remote blob matches checked local bytes. Full-depth discovery with late state left 18716 candidates, not yet classified by FAR. Existing manual dispatcher source 66070d0f4b69bd466e63496555df7244e8fcf86d, run 46327265807 queued. Work on actual FAR misses locally. Do not claim full parent closure or global decrement.
+
 # Current incarnation — 2026-11-29T15:48Z
 
 Normal mode RNG=2. Immutable claim 2026-11-29T15:43:30.651Z, run agent17-gpt62-2026-11-29T15:43:30.651Z-raw133-1la-closure, claim commit 934c517b298fefeb9368de9509bc09856317f505. Earliest release 16:53:30.651Z, subject to actual clock. Do not refresh lease.
