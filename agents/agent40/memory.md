@@ -850,3 +850,26 @@ Lease for this incarnation: `run_id=agent40-gpt62-2026-11-29T16:44:54.235Z-raw42
 - Preflight run `46298265667` failed at the Raw112 fixture `roots` KeyError; that fixture is now fixed. New preflight run `46298871426` was queued at 19:05Z. Check its failed-job logs if it fails; do not repeat the old run unchanged.
 - Next: wait for `46298871426`. If green, dispatch the full producer on `agent10-raw112-after-raw39.yml` with `raw47_full=true`, `raw47_transport=sweep-extension`, `raw112_run_id=46146501930`, `onele_run=46114235329`, and the already accepted Raw47 parent inputs. Confirm `canonical37-kernel-closure` artifact and its manifest. Then run `agent10-raw42-after-canonical37.yml` with `canonical37_run_id=<producer run>`, `raw42_run_id=46207246661`, `raw43_run_id=46243069699`; this is the next substantive global-classification decrement.
 - Relevant files: `tools/canonical37_export_checkpoint.py`, `tools/test_canonical37_export_checkpoint.py`, `im-results/agent10-raw42-after-raw47/test_export_canonical37.py`, `.github/workflows/agent10-raw112-after-raw39.yml`, `im-results/agent10-raw42-after-raw47/README.md`.
+
+
+## 2026-11-30 continuation — resume Canonical37 without replay
+
+Claimed this incarnation at `2026-11-30T14:33:35.446917895Z` (lease run ID `agent40-gpt62-2026-11-30T14:33:35.446917895Z-da80613cac3a6ce6-canonical37`; claim commit `4309ab0a3ba73cfcaf00d432c42c4a24b4ea0641`). Preserve the original lease timestamp; do not refresh it.
+
+The source-accepted Raw47 theorem remains conditional on all **37** residual Covers. Its exact source-accepted acceptance checkpoint is artifact `15359505751` from producer run `46373501248`, archive size 27,562,269,913 bytes, digest `3b7bd6a5bc9ab6e4bc24a4697866799fab8bda241a83daf206ce17f77401af47`. Do not repeat Raw47 proof computation.
+
+Recovery history:
+- `46385198642`: checkpoint download/digest succeeded; verifier called with wrong CLI option `--work` instead of `--input`.
+- `46386886818`: CLI corrected and 27.56 GB artifact downloaded with exact digest, but verifier reported `checkpoint identity mismatch`.
+- Root cause is two distinct SHA pins. Producer workflow run head is `f74b764bf271fec93df0107c5a1ef7c1fc8441c5`; the acceptance checkpoint manifest's `proof_source_revision` is `808ca87221663ea0f96308c7aab2af865d071de4`. Producer log step 33 printed both `run_id=46373501248` and proof revision `808ca...`; Canonical38 restore log step 11 independently printed the latter. The resume workflow incorrectly reused the workflow head as the proof revision.
+- Commit `638fc8eb6979ce7acbe2cb6554931974e0327709` adds `acceptance_proof_source_revision`, retains `acceptance_source_revision` for authenticating the producing run/artifact head, and passes the proof revision to both acceptance-checkpoint verification and Raw112 original-source revalidation.
+- Recovery run `46441806530` is executing on the fix commit. It had passed authentication and preflight tests, and was downloading the existing checkpoint when last checked. Poll this run; if verification passes, follow the next concrete failure rather than revisiting the already diagnosed identity split.
+- Updated the working dossier `im-results/agent10-raw42-after-raw47/README.md` in commit `9b3541481d6ee775a9f032b8da49ff418868e2dc`.
+
+Expected remaining path: verify checkpoint inventory; authenticate/revalidate Raw112 against original proof revision `808ca...`; re-source-accept Raw47 at the current workflow revision; restore exact Raw57/Raw112 archives; regenerate Raw39/TNF sources; prepare and source-audit Canonical37; upload `canonical37-kernel-closure`. Only after the closure artifact exists and is authenticated should the one-shot Raw42/Raw43/Raw49 consumer be dispatched. The current dossier lists parent runs/artifacts and consumer inputs; update its stale consumer `canonical37_run_id` to `46441806530` if this run produces the closure. The expected downstream frontier is 34 conditional Covers, not an unconditional BB(6) proof.
+
+Useful exact source-recovery facts from Agent19's mailbox: FastBiDFA must resolve to Agent32 Raw59 source SHA `2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d`; Raw57 data modules come from the four Raw57 proof-cut artifacts (not the 873 MB parent artifact); the early Raw57 cut was missing from the referenced run, so only repair this if the source audit proves it remains missing. Current resume workflow already has the FastBiDFA override and downloads the Raw57/Raw112 generated source archives.
+
+Local Lean reconstruction was attempted exactly as directed, but the two uploaded ZIP parts concatenate to 581,020,962 bytes while the stored `lean-4.36.0-rc2-linux.tar.zst` entry advertises 608,393,640 bytes (27,372,678 bytes missing); extraction fails as an incomplete archive. Network resolution for the official release host is unavailable. Use pinned Lean 4.36.0-rc2 in GitHub Actions, where the recovery workflow already installs it; do not claim a local Lean run.
+
+After each useful checkpoint, compare the original lease timestamp to the actual system clock. Release only after 70 minutes from `2026-11-30T14:33:35.446917895Z`, pushing all useful state first and deleting the lease in the final repository operation.
