@@ -17,7 +17,7 @@ def fill (b : Bool) : Nat → List Bool → List Bool
 
 @[simp] theorem fill_push (b : Bool) (n : Nat) (r : List Bool) :
     fill b n (b::r) = b::fill b n r := by
-  induction n <;> simp [fill,*]
+  induction n <;> simp [fill, *]
 
 def pairs : Nat → List Bool → List Bool
   | 0,l => l
@@ -29,10 +29,10 @@ def alt : Nat → List Bool → List Bool
 
 @[simp] theorem pairs_push (n : Nat) (l : List Bool) :
     pairs n (true::false::l) = true::false::pairs n l := by
-  induction n <;> simp [pairs,*]
+  induction n <;> simp [pairs, *]
 
 theorem pairs_head (n : Nat) : pairs n [true] = true::alt n [] := by
-  induction n <;> simp [pairs,alt,*]
+  induction n <;> simp [pairs,alt, *]
 
 theorem zrun_append (p : PartialMachine) (a b : Nat) (c : ZConfig) :
     zrun p (a+b) c = (zrun p a c).bind (zrun p b) := by

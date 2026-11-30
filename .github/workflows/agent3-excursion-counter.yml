@@ -33,7 +33,12 @@ jobs:
           grep -F "coverOne' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
           grep -F "coverTwo' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
           grep -F "coverThree' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
-          grep -F "BB6.Agent3C1Code9Sweep.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/C1Code9Sweep.log
+          python3 - <<'PY'
+          import re
+          log = open(".tmp/excursion/C1Code9Sweep.log").read()
+          m = re.search(r"'BB6.Agent3C1Code9Sweep\.cover' depends on axioms: \[([^\]]*)\]", log)
+          assert m and {a.strip() for a in m.group(1).split(",")} <= {"propext", "Classical.choice", "Quot.sound"}, log
+          PY
           ! grep -E 'sorryAx|uses .sorry.' .tmp/excursion/ExcursionCounterSource.log .tmp/excursion/C1Code9Sweep.log
       - uses: actions/upload-artifact@v4
         if: always()
