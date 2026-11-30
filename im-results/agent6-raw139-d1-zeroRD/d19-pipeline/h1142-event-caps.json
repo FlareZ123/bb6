@@ -202,6 +202,16 @@
       "exact": false,
       "q0": 2,
       "q1": 2
+    },
+    {
+      "a": "1",
+      "b": "01101001",
+      "c": "10000",
+      "d": "0000",
+      "cost": 12,
+      "exact": false,
+      "q0": 2,
+      "q1": 2
     }
   ],
   "boundary": [
@@ -1010,5 +1020,12 @@
       "q1": 2
     }
   ],
-  "K": 9
+  "K": 9,
+  "extension": {
+    "first_missing_event_index": 636691,
+    "first_missing_phase": 12,
+    "completed_rounds_at_missing": 29,
+    "extended_event_limit": 6000000,
+    "completed_rounds_at_limit": 89
+  }
 }
