@@ -24,6 +24,7 @@ def main():
     pa.add_argument("--out",type=Path,required=True)
     pa.add_argument("--min-dfa",type=int,default=6)
     pa.add_argument("--max-dfa",type=int,default=8)
+    pa.add_argument("--source-screen",default="CI 46080134973")
     pa.add_argument("--timeout-ms",type=int,default=30000)
     a=pa.parse_args()
     obj=json.loads(a.batch.read_text())
@@ -55,7 +56,7 @@ def main():
                  "status":"timeout"}
             print(f"child{a.index} leaf{leaf['leaf']}: timed out",flush=True)
         records.append(rec)
-    result={"source_screen":"CI 46080134973","proof_status":"SMT search only",
+    result={"source_screen":a.source_screen,"proof_status":"SMT search only",
       "index":a.index,"original_open_leaves":row["opens"],
       "previous_far":row["far"],"rows":records}
     (a.out/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
