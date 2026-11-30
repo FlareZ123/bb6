@@ -62,7 +62,6 @@ theorem safeDepth_sound {bound fuel p hi : Nat} {R : Ray} {t n : Nat}
           y (highRay R (t%q) q) (t/q))%2=(p+1)%2 := by
         rw [hx',hy']; exact high_parity hs he
       have hbound := ih hchild (by rw [hk']; exact hk) hpar hcross
-      rw [hk'] at hbound
       omega
     · let q := period R.b (fmod p)
       have hq : 0<q := period_pos _ _
@@ -85,7 +84,6 @@ theorem safeDepth_sound {bound fuel p hi : Nat} {R : Ray} {t n : Nat}
           y (farRay R (t%q) q) (t/q))%2=(p+2)%2 := by
         rw [hx',hy']; exact far_parity hs he
       have hbound := ih hchild (by rw [hk']; exact hk) hpar hcross
-      rw [hk'] at hbound
       omega
 
 /-- Uniform depth bound for the entire offset ray, independently of k. -/
