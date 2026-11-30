@@ -5,6 +5,12 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroLDOneLB)
+    cat > block-hard.manifest <<'EOF'
+1RB---1RC1RE0RD0LD1LB1LB1RA1LF0RA0LF 3 1 1
+1RB---1RC1RE0RD0LD1LB1LB1RA1LF0RE0LF 3 1 1
+EOF
+    late_count=0 ;;
   OneLBOneLA)
     cat > block-hard.manifest <<'EOF'
 1RB0LA1RC1LA0RD1LB1LB0RE0RF0LB0LA--- 2 4 3
