@@ -64,7 +64,13 @@ D1=0RD cylinder.  The exported theorem uses only `propext`, `Classical.choice`,
 and `Quot.sound`.  This is a conditional frontier theorem rather than a claim that all
 102 grandchildren are already decided.
 
-## Strongest checked frontier: 77 explicit obligations
+## Strongest checked frontier: 75 explicit obligations
+
+The source gate [46325578652](https://github.com/FlareZ123/bb6/actions/runs/46325578652), dispatched with source pin `60ab6dc63cf7e9466895e86dbe8be1b2b21c6c9c` and `d19_frontier=c21-c9-c16-c4-c18`, succeeded. Artifact **15335643147** (SHA-256 `0b13f4939b0551639d4985ec382673661bfb24955777e32c18eab8a2d4251906`) contains the exact joins through [D1SecondLevel76Closed.lean](D1SecondLevel76Closed.lean) and [D1SecondLevel75Closed.lean](D1SecondLevel75Closed.lean). The latter requires only Covers at B for its 75 exact residual entries, for B ≥ 40000, and supplies a Cover of the complete normalized D1=0RD cylinder. D19 E0=4 and E0=18 are supplied by the independently accepted child gates [46313033670](https://github.com/FlareZ123/bb6/actions/runs/46313033670) (artifact 15332115164) and [46313042968](https://github.com/FlareZ123/bb6/actions/runs/46313042968) (artifact 15332049425). No `sorryAx` or `ofReduceBool` accepted.
+
+Remaining second-level obligations: D0=2 (11), D0=6 (4), D0=10 (9), D0=16 (12), D0=17 (12), D0=18 (19), D0=19 (8: E0=0,2,6,8,10,20,22,23). This is a conditional reduction inside Raw139, not a global Canonical37 roster decrement.
+
+## Accepted 77-obligation predecessor
 
 The source gate [46312917281](https://github.com/FlareZ123/bb6/actions/runs/46312917281), using the pinned join source `563f04f442386a141bf6956ff5fd6fb62d0c6bd0`, succeeded. Artifact **15330817271** (SHA-256 `fdccc900fb3f94c510ad60f735848c20f69be2a2c5bfcdd7be8fa06320ab1aa4`) contains the composition. [D1SecondLevel77Closed.lean](D1SecondLevel77Closed.lean) proves `F.frontier.length = 77` and `cover_of_frontier`: for B ≥ 40000, Covers at B for every exact residual suffice for a Cover of the normalized D1=0RD cylinder. It consumes D19 E0=21,9,16 through exact table equality and weighted-bound monotonicity. This is a local conditional theorem, not a full Raw139 or Canonical37 decrement.
 
