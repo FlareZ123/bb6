@@ -206,7 +206,10 @@ theorem wordRun (v : Variant) (w : Word) (L : List Bool) :
     simp only [List.append_assoc] at h0 h1 hk h2 h3
     have h := join0 (join0 (join0 (join0 h0 h1) hk) h2) h3
     refine ⟨carryCost v + (pushCost v*(n+1) + (k + (15*(n+1) + 12))),?_⟩
-    simpa only [encode,next,rep,ones4,triple,z2,z12,List.append_assoc] using h
+    have hc : carryCost v + pushCost v*(n+1) + k + 15*(n+1) + 12 =
+        carryCost v + (pushCost v*(n+1) + (k + (15*(n+1) + 12))) := by omega
+    rw [hc] at h
+    simpa only [encode,next,rep,ones4,triple,z2,z12,List.append_assoc,List.cons_append] using h
 
 def config (v : Variant) (n : Nat) (w : Word) : Z0 :=
   ⟨left v,[],z6 ++ rep triple n ++ encode w⟩
@@ -251,8 +254,9 @@ theorem never (v : Variant) (m : Machine) (hm : compatible (table v) m) : NeverH
     have H := zrun_sound (table v) m hm t start z h
     rw [start_embed] at H
     rw [show t=n+(t-n) by omega,run_append] at H
+    change (run m n blank).bind (run m (t-n)) = some (embed z) at H
     cases he : run m n blank with
-    | none => simp [he] at H
+    | none => rw [he] at H; contradiction
     | some c => rfl
 
 #print axioms wordRun
