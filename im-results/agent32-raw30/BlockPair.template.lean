@@ -86,7 +86,7 @@ theorem Cert.closed (C : Cert) (M : Table)
   rw [hrowkey] at H
   simp only at H
   cases he : blockExit M c.q c.dir (c.r.headD Sym.zero) with
-  | none => simp [he] at H
+  | none => rw [he] at H; contradiction
   | some e =>
     refine ⟨e,rfl,?_⟩
     rw [he] at H
@@ -101,7 +101,7 @@ theorem Cert.closed (C : Cert) (M : Table)
       · simpa [BlockConfig.next,hd] using hp
       · simpa [BlockConfig.next,hd] using hnext
     | false =>
-      simp only [hd,ite_false,Bool.and_eq_true,decide_eq_true_eq] at H
+      simp only [hd,Bool.false_eq_true,ite_false,Bool.and_eq_true,decide_eq_true_eq] at H
       obtain ⟨p,hp,hedge⟩ := pop C.left hL c.l l hl
       have hnext := List.all_eq_true.mp H.2 (p,c.l.headD Sym.zero) hedge
       refine ⟨p,row.dest,?_,?_,?_⟩
