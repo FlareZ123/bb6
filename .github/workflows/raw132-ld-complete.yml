@@ -1,0 +1,59 @@
+name: Raw132 exact LD parent assembly (accepted children)
+run-name: Raw132 LD final Cover
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Successful Raw132LDParent.lean source audit run ID
+        type: string
+        required: true
+      child_runs:
+        description: "Ten space-separated branch=run_id pairs (1LC is Raw132LDLC)"
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46037817669
+          name: raw13-closure-certified
+          path: /tmp/raw132-deps
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46227430444
+          name: raw30-packed-OneRD
+          path: /tmp/raw132-raw30
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check all eleven source runs and consume exact child Covers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT_RUN: ${{ inputs.parent_run }}
+          CHILD_RUNS: ${{ inputs.child_runs }}
+        run: |
+          set -euo pipefail
+          read -r -a child_ids <<< "$CHILD_RUNS"
+          bash im-results/agent2-raw132/prepare_ld_complete.sh "$PARENT_RUN" "${child_ids[@]}"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw132-ld-complete-cover
+          path: |
+            ${{ runner.temp }}/raw132-ld-complete/Raw132LDComplete.olean
+            ${{ runner.temp }}/raw132-ld-complete/root.log
+            ${{ runner.temp }}/raw132-ld-complete/accepted-children.tsv
+            ${{ runner.temp }}/raw132-ld-complete/parent-source-sha
+            im-results/agent2-raw132/Raw132LDComplete.lean
+          retention-days: 30
