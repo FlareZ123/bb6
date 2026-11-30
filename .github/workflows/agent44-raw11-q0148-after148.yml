@@ -72,6 +72,11 @@ on:
         required: false
         default: ''
         type: string
+      after116_q0151_run:
+        description: Optional accepted coarse q0-151 parent run; consume directly from the pinned 116-entry successor
+        required: false
+        default: ''
+        type: string
       additional_prior_run:
         description: Source run for the 136-to-124 accepted parent batch
         required: false
@@ -799,6 +804,26 @@ jobs:
           sha256sum "$extra_src" "$q_src" > /tmp/build/source-sha256.txt
           lean --version > /tmp/build/toolchain.txt
 
+      - name: Download source-accepted 116-entry predecessor for q0-151 cut
+        if: inputs.target == 'additional-after124' && inputs.after116_q0151_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: 46322999531
+          name: agent44-raw11-additional-after124
+          path: /tmp/accepted116
+
+      - name: Download accepted coarse q0-151 parent Cover
+        if: inputs.target == 'additional-after124' && inputs.after116_q0151_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: FlareZ123/bb6
+          run-id: ${{ inputs.after116_q0151_run }}
+          name: raw11-coarse-cover-151
+          path: /tmp/q0-coarse151
+
       - name: Consume additional selected-root-accepted Extra parents
         if: (inputs.target == 'extra24-40-41-52-after140' || inputs.target == 'additional-after124') && inputs.additional_extra_run != ''
         env:
@@ -806,6 +831,7 @@ jobs:
           TARGET: ${{ inputs.target }}
           RUN_ID: ${{ inputs.additional_extra_run }}
           IDS: ${{ inputs.additional_extra_ids }}
+          AFTER116_Q0151_RUN: ${{ inputs.after116_q0151_run }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/additional-extra
@@ -819,6 +845,15 @@ jobs:
               "https://api.github.com/repos/FlareZ123/bb6/actions/artifacts/$artifact/zip" -o "/tmp/additional-extra/$id.zip"
             unzip -q "/tmp/additional-extra/$id.zip" -d "/tmp/additional-extra/$id"
           done
+          if [ -n "$AFTER116_Q0151_RUN" ]; then
+            test "$TARGET" = additional-after124
+            test "$RUN_ID" = 46305075648
+            test "$IDS" = '[16,42,43,44,46,56,63,71]'
+            test -s "$(find /tmp/accepted116 -name Raw11AdditionalAfter124.olean -print -quit)"
+            cp "$(find /tmp/accepted116 -name Raw11AdditionalAfter124.olean -print -quit)" /tmp/build/
+            echo 'Reusing the exact accepted 116-entry predecessor, not recompiling it.'
+            exit 0
+          fi
           if [ "$TARGET" = additional-after124 ]; then
             src=/tmp/build/Raw11AdditionalAfter124.lean
             out=/tmp/build/Raw11AdditionalAfter124.olean
@@ -862,8 +897,64 @@ jobs:
           sha256sum "$src" > /tmp/build/additional-source-sha256.txt
           printf '%s\n' "$RUN_ID" "$IDS" > /tmp/build/additional-inputs.txt
 
+      - name: Consume source-accepted q0-151 from exact 116-entry roster
+        if: inputs.target == 'additional-after124' && inputs.after116_q0151_run != ''
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=/tmp/build
+          while IFS= read -r obj; do
+            dir="$(dirname "$obj")"
+            case ":$LEAN_PATH:" in *":$dir:"*) ;; *) LEAN_PATH="$LEAN_PATH:$dir" ;; esac
+          done < <(find /tmp/deps /tmp/q0152 /tmp/q0151 /tmp/root53 /tmp/base \
+            /tmp/raw11-150 /tmp/raw11-148 /tmp/extra28-eight /tmp/extra28-four /tmp/extra132 /tmp/extra140 \
+            /tmp/q0148 /tmp/extra29 /tmp/extra29-consumer /tmp/extra66 /tmp/extra55 /tmp/extra61 /tmp/extra68 /tmp/extra69 /tmp/extra77 /tmp/extra79 /tmp/extra24 /tmp/extra40 /tmp/extra41 /tmp/extra52 /tmp/additional-base /tmp/additional-base-extra /tmp/extra24-consumer /tmp/additional-extra /tmp/q0-coarse151 -type f -name '*.olean' | sort)
+          export LEAN_PATH
+          test -n "$(find /tmp/q0-coarse151 -name Agent5Q0Coarse151.olean -print -quit)"
+          if ! find /tmp/deps /tmp/q0-coarse151 -name Q0RosterConsume.olean -print -quit | grep -q .; then
+            lean -j1 -o /tmp/build/Q0RosterConsume.olean im-results/agent5-weighted-tnf-queue/Q0RosterConsume.lean | tee /tmp/build/q0roster.log
+          fi
+          dir=im-results/agent39-q0148-recovery
+          for module in Raw11Q0ConditionalAfter116 Raw11Q0After116_151; do
+            lean -j1 -o "/tmp/build/$module.olean" "$dir/$module.lean" | tee "/tmp/build/$module.log"
+          done
+          python - <<'PY'
+          import pathlib,re
+          base=pathlib.Path('/tmp/build')
+          specs={
+              'Raw11Q0ConditionalAfter116': ['code148','code151','distinct_parents','member148','member151','census','cover_from_115_q0148','cover_from_115_q0151','cover_from_114'],
+              'Raw11Q0After116_151': ['parent_matches_source','accepted_parent','cover_from_remaining'],
+          }
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for module, names in specs.items():
+              log=(base/(module+'.log')).read_text()
+              assert not re.search(r'sorryAx|native_decide',log)
+              reports={}
+              for name,raw in re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log,re.M):
+                  assert name not in reports
+                  reports[name]={x.strip() for x in raw.split(',') if x.strip()}
+              for name in re.findall(r"^'([^']+)' does not depend on any axioms",log,re.M):
+                  assert name not in reports
+                  reports[name]=set()
+              for short in names:
+                  name='BB6.Agent39'+module+'.'+short
+                  assert name in reports, name
+                  assert reports[name]<=allowed, (name,reports[name])
+                  if short.startswith('cover_from_') or short=='accepted_parent':
+                      assert reports[name]==allowed,(name,reports[name])
+                  print(name,sorted(reports[name]))
+          print('Accepted exact 116-to-115 successor; q0-148 remains an obligation.')
+          PY
+          sha256sum "$dir/Raw11Q0ConditionalAfter116.lean" "$dir/Raw11Q0After116_151.lean" > /tmp/build/q0-151-after116-source-sha256.txt
+
       - uses: actions/upload-artifact@v4
-        if: success() && inputs.target == 'additional-after124' && inputs.additional_extra_run != ''
+        if: success() && inputs.target == 'additional-after124' && inputs.after116_q0151_run != ''
+        with:
+          name: agent39-raw11-exact-299-to-115-q0151
+          path: /tmp/build
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: success() && inputs.target == 'additional-after124' && inputs.additional_extra_run != '' && inputs.after116_q0151_run == ''
         with:
           name: agent44-raw11-additional-after124
           path: /tmp/build
