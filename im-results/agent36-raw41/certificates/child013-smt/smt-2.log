@@ -1,0 +1,15 @@
+
+SMT target line=2 code=1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF encoding=compose
+trying dfa=6 reflected=0 timeout_ms=60000
+UNSAT dfa=6 reflected=0
+trying dfa=6 reflected=1 timeout_ms=60000
+UNSAT dfa=6 reflected=1
+trying dfa=7 reflected=0 timeout_ms=60000
+UNKNOWN dfa=7 reflected=0 reason=timeout
+trying dfa=7 reflected=1 timeout_ms=60000
+UNSAT dfa=7 reflected=1
+trying dfa=8 reflected=0 timeout_ms=60000
+UNKNOWN dfa=8 reflected=0 reason=timeout
+trying dfa=8 reflected=1 timeout_ms=60000
+UNKNOWN dfa=8 reflected=1 reason=timeout
+NO_SMT_CERTIFICATE

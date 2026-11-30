@@ -1,0 +1,29 @@
+{
+  "source_screen": "Exact child013 C++ leaf enumeration; 256/269 <=5-state FAR; AutoPump misses 86,167,233",
+  "proof_status": "SMT search only",
+  "index": 13,
+  "original_open_leaves": 269,
+  "previous_far": 256,
+  "rows": [
+    {
+      "open_leaf": 86,
+      "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB",
+      "candidate": null,
+      "status": "timeout"
+    },
+    {
+      "open_leaf": 167,
+      "table": "1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF",
+      "candidate": "NO_SMT_CANDIDATE",
+      "solver_rc": 0,
+      "stderr_tail": "SMT target line=2 code=1RB0LC_1RC1LF_0RD0RE_1LD1RA_1LF---_0LB0LF encoding=compose\ntrying dfa=6 reflected=0 timeout_ms=60000\nUNSAT dfa=6 reflected=0\ntrying dfa=6 reflected=1 timeout_ms=60000\nUNSAT dfa=6 reflected=1\ntrying dfa=7 reflected=0 timeout_ms=60000\nUNKNOWN dfa=7 reflected=0 reason=timeout\ntrying dfa=7 reflected=1 timeout_ms=60000\nUNSAT dfa=7 reflected=1\ntrying dfa=8 reflected=0 timeout_ms=60000\nUNKNOWN dfa=8 reflected=0 reason=timeout\ntrying dfa=8 reflected=1 timeout_ms=60000\nUNKNOWN dfa=8 reflected=1 reason=timeout\nNO_SMT_CERTIFICATE\n"
+    },
+    {
+      "open_leaf": 233,
+      "table": "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB",
+      "candidate": "SOURCE_FAR_VALID line=3 table=1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB code=101625344444401",
+      "solver_rc": 0,
+      "stderr_tail": "SMT target line=3 code=1RB0LC_1RC0LF_0RD0RE_1LD1RA_1RF---_1LF0LB encoding=compose\ntrying dfa=6 reflected=0 timeout_ms=60000\nUNSAT dfa=6 reflected=0\ntrying dfa=6 reflected=1 timeout_ms=60000\nUNSAT dfa=6 reflected=1\ntrying dfa=7 reflected=0 timeout_ms=60000\nUNKNOWN dfa=7 reflected=0 reason=timeout\ntrying dfa=7 reflected=1 timeout_ms=60000\n"
+    }
+  ]
+}
