@@ -58,7 +58,11 @@ jobs:
           lean -o "$SRC/Raw41LBLA.olean" "$D/Raw41LBLA.lean" 2>&1 | tee /tmp/a36-batch-lbla.log
           lean -o "$SRC/CanonicalPartial.olean" "$R/CanonicalPartial.lean" 2>&1 | tee /tmp/a36-batch-partial.log
           lean -o "$SRC/CanonicalEmpty.olean" "$D/CanonicalEmpty.lean" 2>&1 | tee /tmp/a36-batch-empty.log
-          if [ "$MOD" = Raw41New021 ]; then
+          if [ "$MOD" = Raw41New013 ]; then
+            for proof in Raw41New013BinaryCarry Raw41New013BlockTransfer Raw41New013Leaf10 Raw41New013Leaf115119 Raw41New013Leaf223 Raw41New013Leaf48; do
+              lean -o "$SRC/$proof.olean" "im-results/agent36-raw41/$proof.lean" 2>&1 | tee "/tmp/a36-batch-$proof.log"
+            done
+          elif [ "$MOD" = Raw41New021 ]; then
             lean -o "$SRC/Raw41New021UnaryPair.olean" im-results/agent36-raw41/Raw41New021UnaryPair.lean 2>&1 | tee /tmp/a36-batch-021-unary.log
           elif [ "$MOD" = Raw41New033 ]; then
             for proof in Raw41New033Counter5 Raw41New033Counter6 Raw41New033PhasePair Raw41New033Leaf112 Raw41New033Leaf192; do
