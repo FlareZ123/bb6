@@ -21,6 +21,7 @@ theorem down_bit_obstruction (a j S R : Nat)
       omega
     rw [Nat.mod_eq_of_lt hm]
     intro he
+    have hp0 : 0<2^j := Nat.pow_pos (by decide)
     omega
   · have hd := pow_dvd (a+2) j (by omega)
     have hz := Nat.mod_eq_zero_of_dvd hd
@@ -124,8 +125,8 @@ theorem zero_bit_nonintegral (N a B W : Nat)
   rw [Nat.add_mod W z M,Nat.mul_mod (2^N) z M,hD,Nat.zero_mul,Nat.zero_mod,
     Nat.mod_eq_of_lt hzM] at hh
   have hlt : W%M+z<M := by
-    dsimp [M] at *
-    rw [Nat.pow_succ]
+    change W%2^(a+1)+z<2^(a+1)
+    rw [Nat.pow_succ] at hzero ⊢
     omega
   rw [Nat.mod_eq_of_lt hlt] at hh
   omega
