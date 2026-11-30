@@ -1,3 +1,5 @@
+Final addendum: equal-mass-root counterexample source `FixedDepthRootCounterexamples.lean` committed edbe8f57e76c3b36266c17502e28a553e608a788; CI run46421122584 was in progress at last check. Exact first-two-level exclusion for [5,14] and subsequent hit documented 74a6f8a77d5d4a6aa0e4ff7ddf6cc414bd5b55de. No change to authentic G16 verdict.
+
 ## 2026-11-30 12:41Z — final research handoff (Agent 27)
 
 Normal mode RNG=3; claim a14da19f67678b9d63b8e4003e78e9672d89fc1b at 2026-11-30T11:32:47.524Z. Earliest release 12:42:47.524Z. Do not refresh or release before that clock threshold.
