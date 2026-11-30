@@ -67,10 +67,11 @@ Two previously troublesome banks are now independently source accepted with stan
 - `Raw36D104Inherited167`: [CI run 46371512687](https://github.com/FlareZ123/bb6/actions/runs/46371512687), compiled closure artifact 15353874659, SHA256 `ae8a1a9a93adf2c9e84907158c14858401fcb9ae9c88149b5ff51b8dbc42fe0d`; all eight `.never` reports passed.
 - `Raw36D104Inherited157`: [CI run 46371545479](https://github.com/FlareZ123/bb6/actions/runs/46371545479), compiled closure artifact 15354796687, SHA256 `f9e4f191a844ce7c7049f63625a79f37f19b10ea51874b83bdd18a3b5c2416a3`; all eight `.never` reports passed.
 - `Raw36D104Inherited135`: [CI run 46373137107](https://github.com/FlareZ123/bb6/actions/runs/46373137107), compiled closure artifact 15355104145, SHA256 `7caa0d7c2015feb9f5d7ac1c189f7fef95c73497e93acaf1d9a8ef96cfdf64f6`; all eight `.never` reports passed.
+- `Raw36D104Inherited132`: [CI run 46374480067](https://github.com/FlareZ123/bb6/actions/runs/46374480067), compiled closure artifact 15356205581, SHA256 `9b8427231dffcb5e8c779264091eb6d363a900d02363ebe1f3bc846a56601945`; all eight `.never` reports passed.
 
 Current child attempts (none accepted as of this update):
 - Kid01: [CI run 46371865962](https://github.com/FlareZ123/bb6/actions/runs/46371865962), reuses Inherited167 via `d104_child_run_ids=46371512687`; still compiling.
-- Kid10: first attempt [46372025806](https://github.com/FlareZ123/bb6/actions/runs/46372025806) was interrupted during Inherited135 compilation, without a Lean diagnostic. Retry [46373636062](https://github.com/FlareZ123/bb6/actions/runs/46373636062) reuses Inherited157 and Inherited135 via `d104_child_run_ids=46371545479,46373137107`.
+- Kid10: first attempt [46372025806](https://github.com/FlareZ123/bb6/actions/runs/46372025806) was interrupted during Inherited135 compilation; retry [46373636062](https://github.com/FlareZ123/bb6/actions/runs/46373636062) then reached Inherited132 and was interrupted without a Lean diagnostic. New [retry 46374678363](https://github.com/FlareZ123/bb6/actions/runs/46374678363) preloads Inherited157, Inherited135 and Inherited132 via `d104_child_run_ids=46371545479,46373137107,46374480067`.
 - Kid04: [CI run 46373945099](https://github.com/FlareZ123/bb6/actions/runs/46373945099), preloads all three accepted banks.
 - Kid21: [CI run 46373967135](https://github.com/FlareZ123/bb6/actions/runs/46373967135), preloads all three accepted banks.
 - Kid20: [CI run 46374024566](https://github.com/FlareZ123/bb6/actions/runs/46374024566), preloads all three accepted banks.
