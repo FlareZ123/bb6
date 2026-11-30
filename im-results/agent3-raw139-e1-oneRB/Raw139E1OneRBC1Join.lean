@@ -49,7 +49,7 @@ theorem accepted9 : Cover (WeightedBound bound) (child 9) := by
 
 theorem cover_of_remaining
     (h : ∀ i ∈ remaining, Cover (WeightedBound bound) (child i)) :
-    Cover (WeightedBound bound) parent := by
+    Cover (WeightedBound bound) BB6.Agent3Raw139E1OneRBC1Split.parent := by
   apply cover_of_residual bound (by decide)
   intro i hi
   have hc : i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 8 ∨ i = 9 ∨ i ∈ remaining := by
