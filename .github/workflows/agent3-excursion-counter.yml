@@ -26,14 +26,15 @@ jobs:
           mkdir -p .tmp/excursion
           export LEAN_PATH="$PWD/.tmp/excursion"
           lean --version
-          for file in im-results/agent8-coverage-contract/Frontier.lean im-results/agent7-far/FAR.lean im-results/agent7-far/FARCheck.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterCore.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterSource.lean; do
+          for file in im-results/agent8-coverage-contract/Frontier.lean im-results/agent7-far/FAR.lean im-results/agent7-far/FARCheck.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterCore.lean im-results/agent3-raw139-e1-oneRB/ExcursionCounterSource.lean im-results/agent3-raw139-e1-oneRB/C1Code9Sweep.lean; do
             name="$(basename "$file" .lean)"
             lean -o ".tmp/excursion/$name.olean" "$file" 2>&1 | tee ".tmp/excursion/$name.log"
           done
           grep -F "coverOne' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
           grep -F "coverTwo' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
           grep -F "coverThree' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/ExcursionCounterSource.log
-          ! grep -E 'sorryAx|uses .sorry.' .tmp/excursion/ExcursionCounterSource.log
+          grep -F "BB6.Agent3C1Code9Sweep.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" .tmp/excursion/C1Code9Sweep.log
+          ! grep -E 'sorryAx|uses .sorry.' .tmp/excursion/ExcursionCounterSource.log .tmp/excursion/C1Code9Sweep.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
