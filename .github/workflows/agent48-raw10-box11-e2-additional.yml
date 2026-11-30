@@ -5,7 +5,7 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4]
+        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover]
         default: e2
       b1:
         description: 'B1 code for the E0=4 replay census'
@@ -17,7 +17,7 @@ permissions:
   actions: read
 jobs:
   branch:
-    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' }}
+    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -146,13 +146,13 @@ jobs:
           if-no-files-found: error
 
   e4b4discover:
-    if: ${{ inputs.target == 'e4b4discover' || inputs.target == 'e4b2discover' }}
+    if: ${{ inputs.target == 'e4b4discover' || inputs.target == 'e4b2discover' || inputs.target == 'e4b24discover' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - name: Discover exact growth recipes on the frozen open cylinders
-        run: python3 im-results/agent48-raw10-box11/discover-e4b4.py "${{ inputs.target == 'e4b2discover' && '2' || '4' }}"
+        run: python3 im-results/agent48-raw10-box11/discover-e4b4.py "${{ inputs.target == 'e4b24discover' && '24' || inputs.target == 'e4b2discover' && '2' || '4' }}"
       - name: Preserve discovery results
         run: |
           set -euo pipefail

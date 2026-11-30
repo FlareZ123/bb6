@@ -68,12 +68,16 @@ def solve(item):
     return dict(index=i,table=p,kind='open')
 if __name__=='__main__':
     b=int(sys.argv[1]) if len(sys.argv)>1 else 4
-    assert b in (2,4)
+    assert b in (2,4,24)
     rows=json.loads((D/f'e4b{b}-stage2.json').read_text())['unresolved']
-    assert len(rows)=={2:9,4:26}[b]
+    assert len(rows)=={2:9,4:26,24:49}[b]
+    jobs=list(enumerate(rows))
+    if b==24:
+        late=json.loads((D/'e4b24-late.json').read_text())
+        jobs=[(r['index'],r['table']) for r in late if r['kind']=='open']
     results=[]
     with concurrent.futures.ProcessPoolExecutor(max_workers=4) as ex:
-        for fut in concurrent.futures.as_completed([ex.submit(solve,x) for x in enumerate(rows)]):
+        for fut in concurrent.futures.as_completed([ex.submit(solve,x) for x in jobs]):
             r=fut.result();results.append(r)
             print(r['index'],r['kind'],flush=True)
             (D/f'e4b{b}-growth.json').write_text(json.dumps(sorted(results,key=lambda x:x['index']),separators=(',',':'))+'\n')
