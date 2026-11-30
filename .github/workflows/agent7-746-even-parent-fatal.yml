@@ -21,6 +21,11 @@ on:
         required: false
         default: false
         type: boolean
+      affine_executable:
+        description: Additionally check the proof-carrying affine evaluator
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -61,6 +66,7 @@ jobs:
           TERNARY_ONLY: ${{ inputs.ternary_suffix_only }}
           DEPTH_FREE_ONLY: ${{ inputs.depth_free_only }}
           AFFINE_SPLIT_ONLY: ${{ inputs.affine_split_only }}
+          AFFINE_EXECUTABLE: ${{ inputs.affine_executable }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -100,6 +106,14 @@ jobs:
             m=re.search(r"'BB6\.Agent10\.AffineSplit\.certificate_sound' depends on axioms: \[([^\]]*)\]",audit,re.S)
             if not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('certificate axiom audit failed')
             print('PASS: exact source leaf and recursive certificate soundness')
+            if os.environ.get('AFFINE_EXECUTABLE') == 'true':
+              build('AffineExecutable')
+              audit=subprocess.run(['lean',str(roots[0]/'AffineExecutable.lean')],env=env,check=True,text=True,capture_output=True).stdout
+              print(audit,flush=True)
+              for name in ['rootLevel_sound','rootLevel_fatal_exclusion']:
+                m=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+                if not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('executable axiom audit failed: '+name)
+              print('PASS: proof-carrying executable and source cutoff')
           elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
             build('DepthFreeSource')
             audit=subprocess.run(['lean',str(roots[0]/'DepthFreeSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
