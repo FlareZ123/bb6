@@ -25,6 +25,7 @@ SOURCE_PREFIX = "im-results/agent18-raw36-d104/generated/"
 CHILDREN = {f"Raw36D104Kid{i:02d}" for i in
             (1, 4, 5, 7, 10, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23)}
 PARENT = "Raw36D104Cover"
+BANK_ROOT = re.compile(r"Raw36D104(?:Inherited|Extra)[0-9]{3}")
 ARTIFACT = "compiled-lean-source-closure"
 
 
@@ -50,19 +51,19 @@ def main():
     parser.add_argument("--out", required=True, type=pathlib.Path)
     args = parser.parse_args()
     target = args.target.stem
-    require(target in CHILDREN | {PARENT}, f"unexpected D104 target {target}")
+    require(target in CHILDREN | {PARENT} or BANK_ROOT.fullmatch(target),
+            f"unexpected D104 target {target}")
     ids = args.run_ids.split(",")
     require(all(re.fullmatch(r"[1-9][0-9]*", x) for x in ids), "invalid run ID list")
-    require(len(set(ids)) == len(ids) <= len(CHILDREN), "duplicate/excess run IDs")
-    if target == PARENT:
-        require(len(ids) == len(CHILDREN), "full parent join requires all fifteen child runs")
+    require(len(set(ids)) == len(ids) <= 1000, "duplicate/excess run IDs")
     generated = args.target.parent
     inventory_hash = digest(generated / "SHA256SUMS")
     out = args.out.resolve()
     compiled = out / "compiled"
     compiled.mkdir(parents=True, exist_ok=True)
     require(not (out / "manifest.json").exists(), "refusing stale output manifest")
-    observed = set()
+    observed_children = set()
+    observed_banks = set()
     pins = []
     merge_tool = pathlib.Path(__file__).resolve().parents[2] / "tools/merge_lean_closure_manifests.py"
     with tempfile.TemporaryDirectory(prefix="d104-inputs-", dir=out.parent) as tmp:
@@ -80,9 +81,15 @@ def main():
             require(title.startswith("Lean closure: " + SOURCE_PREFIX)
                     and title.endswith(".lean"), f"wrong source target {run_id}: {title}")
             root = title.removeprefix("Lean closure: " + SOURCE_PREFIX).removesuffix(".lean")
-            require(root in CHILDREN and root != target and root not in observed,
-                    f"wrong/duplicate child root {root}")
-            observed.add(root)
+            require(root != target, f"target root {root} cannot be its own dependency")
+            if root in CHILDREN:
+                require(root not in observed_children, f"duplicate child root {root}")
+                observed_children.add(root)
+            elif BANK_ROOT.fullmatch(root):
+                require(root not in observed_banks, f"duplicate bank root {root}")
+                observed_banks.add(root)
+            else:
+                raise ValueError(f"wrong D104 dependency root {root}")
             artifacts = api(f"repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
             candidates = [a for a in artifacts if a["name"] == ARTIFACT and not a["expired"]]
             require(len(candidates) == 1, f"expected one live accepted closure for {run_id}")
@@ -134,13 +141,14 @@ def main():
             archive.unlink()
             print(f"Authenticated {root}: {len(entries)} dependency objects", flush=True)
         if target == PARENT:
-            require(observed == CHILDREN, "incomplete exact D104 child roster")
+            require(observed_children == CHILDREN, "incomplete exact D104 child roster")
         subprocess.run(["python3", str(merge_tool), str(scratch),
                         "--output-dir", str(compiled), "--manifest", str(out / "manifest.json"),
                         "--expected-manifests", str(1 + len(ids))], check=True)
     (out / "receipt.json").write_text(json.dumps({
         "target": target, "generated_inventory_sha256": inventory_hash,
-        "child_roots": sorted(observed), "accepted_artifacts": pins,
+        "child_roots": sorted(observed_children), "bank_roots": sorted(observed_banks),
+        "accepted_artifacts": pins,
     }, indent=2, sort_keys=True) + "\n")
     print("D104 child cache ready; requested root must still pass Lean", flush=True)
 
