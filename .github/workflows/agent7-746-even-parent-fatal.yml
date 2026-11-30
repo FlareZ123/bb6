@@ -87,7 +87,7 @@ jobs:
             active.remove(name)
             done.add(name)
           if os.environ.get('AFFINE_SPLIT_ONLY') == 'true':
-            build('AffineSplitSource')
+            build('AffineSplitCertificate')
             audit=subprocess.run(['lean',str(roots[0]/'AffineSplitSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
             print(audit,flush=True)
             names=['unified_bitOutcome','low_leaf_sound','interval_low_leaf']
@@ -95,7 +95,11 @@ jobs:
               m=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
               if not m: raise RuntimeError('missing target '+name)
               if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
-            print('PASS: 3 exact source interval/low-bit declarations')
+            audit=subprocess.run(['lean',str(roots[0]/'AffineSplitCertificate.lean')],env=env,check=True,text=True,capture_output=True).stdout
+            print(audit,flush=True)
+            m=re.search(r"'BB6\.Agent10\.AffineSplit\.certificate_sound' depends on axioms: \[([^\]]*)\]",audit,re.S)
+            if not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('certificate axiom audit failed')
+            print('PASS: exact source leaf and recursive certificate soundness')
           elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
             build('DepthFreeSource')
             audit=subprocess.run(['lean',str(roots[0]/'DepthFreeSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
