@@ -118,39 +118,12 @@ jobs:
               "isolated_failure_step": 43,
           }, indent=2, sort_keys=True))
           PY
-      - name: Patch and test whitespace-tolerant Canonical41 source reconstruction
+      - name: Test Canonical37 export and source recovery
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${{ inputs.acceptance_source_revision }}"
-          python - <<'PY'
-          from pathlib import Path
-
-          script = Path("im-results/agent10-raw42-after-raw47/export_canonical37.py")
-          text = script.read_text()
-          old = '    assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in template'
-          new = """    normalized_template = " ".join(template.split())
-              assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in normalized_template"""
-          if old in text:
-              text = text.replace(old, new)
-          elif new not in text:
-              raise SystemExit("unexpected Canonical41 readyParents assertion; refusing an unreviewed source rewrite")
-          script.write_text(text)
-
-          test = Path("im-results/agent10-raw42-after-raw47/test_export_canonical37.py")
-          text = test.read_text()
-          old_fixture = r'"def readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]\n"'
-          new_fixture = (
-              r'"abbrev readyParents : List PartialMachine :=\n"' + "\n" +
-              r'                "  [p106, p79, p83, p85, p69, p73, p78]\n"'
-          )
-          if old_fixture in text:
-              text = text.replace(old_fixture, new_fixture)
-          elif new_fixture not in text:
-              raise SystemExit("unexpected Canonical41 test fixture; refusing an unreviewed source rewrite")
-          test.write_text(text)
-          PY
-          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py im-results/agent10-raw42-after-raw47/test_export_canonical37.py
+          python -m py_compile im-results/agent10-raw42-after-raw47/export_canonical37.py im-results/agent10-raw42-after-raw47/test_export_canonical37.py im-results/agent10-raw42-after-raw47/revalidate_raw112_receipt.py
           python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
+          python -m py_compile tools/canonical37_acceptance_checkpoint.py tools/canonical37_export_checkpoint.py tools/audit_lean_source_graph.py
       - name: Download exact accepted Canonical37 checkpoint by artifact ID
         uses: actions/download-artifact@v4
         with:
@@ -169,6 +142,34 @@ jobs:
             --run-id "$ACCEPTANCE_RUN_ID" \
             --source-revision "$ACCEPTANCE_SOURCE_REVISION"
           lean --version | grep -F '4.36.0-rc2'
+      - name: Authenticate accepted Raw112 parent artifact from checkpoint receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r raw112_run raw112_artifact < <(python - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path("/tmp/a10-raw112-after-raw39/evidence/raw112-after-raw39-canonical38.json").read_text())
+          print(receipt["raw112_run_id"], receipt["raw112_artifact_id"])
+          PY
+          )
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$raw112_run" > /tmp/raw112-parent-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$raw112_artifact" > /tmp/raw112-parent-artifact.json
+      - name: Revalidate Raw112 source theorem at current workflow revision
+        run: |
+          set -euo pipefail
+          python im-results/agent10-raw42-after-raw47/revalidate_raw112_receipt.py --work /tmp/a10-raw112-after-raw39 --original-source-revision "${{ inputs.acceptance_source_revision }}" --checkpoint-run-id "${{ inputs.acceptance_run_id }}" --run-json /tmp/raw112-parent-run.json --artifact-json /tmp/raw112-parent-artifact.json
+      - name: Re-source-check Raw47 conditional after revalidated Raw112
+        run: |
+          set -euo pipefail
+          python im-results/agent29-raw47-after-raw112/check.py --work /tmp/a10-raw112-after-raw39
+      - name: Re-source-accept complete Raw47 Cover at current workflow revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent29-raw47-after-raw112/full.py --work /tmp/a10-raw112-after-raw39 --raw47-run-id 46068688341 --sweep-extension
       - name: Restore exact Raw57 and Raw112 generated source archives
         uses: actions/download-artifact@v4
         with:
@@ -215,7 +216,7 @@ jobs:
             --work "$work" \
             --output "/tmp/canonical37-export-checkpoint" --hardlink-stage \
             --run-id "$GITHUB_RUN_ID" \
-            --source-revision "${{ inputs.acceptance_source_revision }}"
+            --source-revision "$(git rev-parse HEAD)"
           du -sh "/tmp/canonical37-export-checkpoint"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.checkpoint_canonical37.outcome == 'success' }}
