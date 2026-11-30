@@ -25,14 +25,25 @@ function shortest(d){
  }
  return null;
 }
+// Explicit ordinary-word portion of the first six backward levels.
+function ordinaryUnsafe(A,W,O){
+ const run=(n,g)=>"1".repeat(n)+"0".repeat(g),S=run(8,2),E=run(20,2),C=run(12,2),F=run(4,2);
+ const g=[[[],[],[]]],acc=[false];
+ function node(){g.push([[],[],[]]);acc.push(false);return g.length-1}
+ function path(u,v,w){for(let i=0;i<w.length;i++){let z=i===w.length-1?v:node();g[u][1+ +w[i]].push(z);u=z}}
+ const end=node(),tail=node();acc[end]=acc[tail]=true;g[tail][1].push(tail);g[tail][2].push(tail);path(end,tail,"00");
+ for(const w of [E+S+C+C+"1111",F+C+S+C+C+"1111"])path(0,end,w);
+ return A.intersection(W.determinize(g,acc,[0],A.minimize),O.ordinary());
+}
 function backward(A,W,O,B,depth=6){
- const t=A.expand(A.transducer()),H=hazardDFA(A,W);let U=H,rows=[];
+ const t=A.expand(A.transducer()),H=hazardDFA(A,W);let U=H,rows=[],explicit=ordinaryUnsafe(A,W,O);
  for(let i=0;i<=depth;i++){
    const o=A.intersection(U,O.ordinary()),w=shortest(o);
+   if(i>=1&&i<=6&&(A.counterexample(o,explicit)!==null||A.counterexample(explicit,o)!==null))throw Error("ordinary cylinder equality failed "+i);
    rows.push({depth:i,states:U.delta.length,seedInUnsafe:A.accepts(U,"1111"),ordinaryIntersection:o.delta.length,shortestOrdinary:w,shortestRuns:w===null?null:B.rle(A.val(w)),haltQuery:w===null?null:O.primitive(A.val(w)).haltQuery});
    if(i<depth)U=W.union(U,A.preimage(t,U,60000).dfa,A,60000);
  }
  return {rows,unsafe:U};
 }
-module.exports={hazardDFA,shortest,backward};
+module.exports={hazardDFA,shortest,ordinaryUnsafe,backward};
 if(typeof require!=="undefined"&&require.main===module){const r=backward(require("./word_transducer"),require("./word_forward"),require("./ordinary_certificate"),require("./word_invariant_search"));console.log(JSON.stringify(r.rows,null,2));}
