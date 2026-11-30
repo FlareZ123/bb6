@@ -54,7 +54,6 @@ theorem excursion_of_cap {i j : Phase} {q z : Q} {P B O V U : List Bool}
   simp only [List.append_assoc] at hgt hb
   have hgb := joinRight hgt hb
   have hf := phase.finish (rep alt6 (n+1) ++ (U ++ R))
-  simp only [List.append_assoc] at hgb hf
   simpa only [List.append_assoc] using joinRight hgb hf
 
 theorem phaseCap2 : PhaseCap 2 3 3 0 (bits "01010101") (bits "1") (bits "000010010010101") 10 84 := by
