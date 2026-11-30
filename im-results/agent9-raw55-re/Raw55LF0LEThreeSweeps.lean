@@ -107,8 +107,7 @@ theorem lastStep (kind : Kind) (n : Nat) :
     some (family n) := by
   change some (⟨0,[],false::(rep outputBlock n ++ [false,true,false,true,true])⟩ : Z0)
     = some (family n)
-  rw [returnWord]
-  rfl
+  rw [returnWord] <;> rfl
 
 theorem growth (kind : Kind) (k : Nat) :
     run0 (table kind) (cost kind k) (family k) = some (family (k+1)) := by
