@@ -126,7 +126,7 @@ theorem carryValid (r x : Nat) (t : List Nat) (hr : 2≤r)
     · have hn : noPower (x+r/2) := by simpa [specCarry,he,safe] using hs
       have h := topValid (x+r/2) (x+r/2) (by omega) (by omega) hn
       simp only [specCarry,he,ite_true]
-      exact ⟨valid_cons (by omega) h.1,by simp; omega⟩
+      exact ⟨valid_cons (by omega) h.1,by simpa only [List.length_cons] using Nat.le_trans h.2 (Nat.le_succ _)⟩
     · simp only [specCarry,he,ite_false,List.append_nil]
       change 1≤x at hv
       exact ⟨⟨by omega,by change 1≤x+(r+3)/2; omega⟩,by simp⟩
@@ -137,7 +137,7 @@ theorem carryValid (r x : Nat) (t : List Nat) (hr : 2≤r)
         simpa [specCarry,he] using hs
       have h := ih (x+r/2-2) q (by omega) hv.2 hn
       simp only [specCarry,he,ite_true]
-      exact ⟨valid_cons (by omega) h.1,by simp; omega⟩
+      exact ⟨valid_cons (by omega) h.1,by simpa only [List.length_cons] using Nat.le_trans h.2 (Nat.le_succ _)⟩
     · simp only [specCarry,he,ite_false,List.cons_append,List.nil_append]
       exact ⟨valid_cons (by omega) (valid_bump x ((r+3)/2) (q::ll) hv),by simp⟩
 
@@ -176,7 +176,7 @@ def timeAt (c : Clock) (fam : Bool) : Nat → Nat
 theorem atValid (n : Nat) (hs : PrefixSafe n) :
     Valid (sAt n) ∧ 2≤(sAt n).length := by
   induction n with
-  | zero => decide
+  | zero => exact ⟨⟨by decide,by decide⟩,by decide⟩
   | succ n ih =>
     have h := ih (fun i hi => hs i (by omega))
     exact stepValid _ h.1 h.2 (hs n (by omega))
@@ -236,7 +236,7 @@ theorem neverOfAllSafe {m fam f a c} (H : RawRules m fam f a c)
   | some z => simp
   | none =>
     have heq : timeAt c fam n = n+(timeAt c fam n-n) := by omega
-    have hnone := run_none_add m n (timeAt c fam n-n) blank he
+    have hnone := run_none_add m blank n (timeAt c fam n-n) he
     rw [← heq,hr] at hnone
     contradiction
 
