@@ -2,11 +2,13 @@
 """Revalidate the accepted Raw112 source theorem at a new exporter workflow revision.
 
 The large Canonical37 acceptance checkpoint preserves the original Raw112
-parent object and source receipt. This script authenticates that pinned parent
-artifact, verifies that the theorem source itself is byte-identical to the
-original proof revision, recompiles the Raw112 successor in the restored
-kernel environment, and writes a receipt distinguishing original and
-revalidated revisions. It does not rerun Raw39's expensive parent transport.
+parent object, theorem source, and source receipt. This script authenticates
+that pinned parent artifact, binds the theorem source to the checkpoint's
+verified file inventory (the generated integration source need not be
+Git-tracked at the predecessor proof revision), recompiles the Raw112
+successor in the restored kernel environment, and writes a receipt
+distinguishing original and revalidated revisions. It does not rerun Raw39's
+expensive parent transport.
 """
 from __future__ import annotations
 
@@ -32,7 +34,7 @@ TARGETS = [
     "BB6.Agent10Raw112Canonical38AfterRaw39.sound_at",
     "BB6.Agent10Raw112Canonical38AfterRaw39.exact_at_champion_score",
 ]
-SOURCE_REL = "im-results/agent10-raw112-canonical38/Raw112Canonical38AfterRaw39.lean"
+CHECKPOINT_SOURCE_REL = "evidence/Raw112Canonical38AfterRaw39.lean"
 
 
 def main() -> None:
@@ -66,15 +68,21 @@ def main() -> None:
     assert not artifact["expired"]
     assert artifact["workflow_run"]["id"] == parent_run_id
 
-    source = REPO / SOURCE_REL
-    old_blob = subprocess.check_output(
-        ["git", "rev-parse", f"{args.original_source_revision}:{SOURCE_REL}"],
-        cwd=REPO, text=True,
-    ).strip()
-    current_blob = subprocess.check_output(
-        ["git", "hash-object", str(source)], cwd=REPO, text=True,
-    ).strip()
-    assert old_blob == current_blob, "Raw112 theorem source changed since original acceptance"
+    manifest_path = work / "checkpoint.json"
+    assert manifest_path.is_file()
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["artifact_name"] == "canonical37-sweep-extension-acceptance-checkpoint"
+    assert manifest["run_id"] == str(args.checkpoint_run_id)
+    assert manifest["proof_source_revision"] == args.original_source_revision
+    inventory = {row["path"]: row for row in manifest["files"]}
+    assert len(inventory) == len(manifest["files"])
+    source_row = inventory.get(CHECKPOINT_SOURCE_REL)
+    assert source_row is not None, f"checkpoint omits {CHECKPOINT_SOURCE_REL}"
+    source = evidence / "Raw112Canonical38AfterRaw39.lean"
+    assert source.is_file()
+    source_sha256 = raw39.sha(source)
+    assert source.stat().st_size == source_row["size"]
+    assert source_sha256 == source_row["sha256"], "Raw112 theorem source differs from authenticated checkpoint inventory"
 
     candidates = list(work.rglob("Raw112Canonical38AfterRaw39.olean"))
     assert len(candidates) == 1, [str(path) for path in candidates]
@@ -105,7 +113,9 @@ def main() -> None:
         "raw112_parent_artifact_digest": artifact["digest"],
         "raw112_parent_artifact_name": artifact["name"],
         "raw112_parent_artifact_size": artifact["size_in_bytes"],
-        "theorem_source_git_blob": current_blob,
+        "theorem_source_checkpoint_path": CHECKPOINT_SOURCE_REL,
+        "theorem_source_sha256": source_sha256,
+        "checkpoint_manifest_sha256": raw39.sha(manifest_path),
     }
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(json.dumps(receipt["revalidation"], indent=2, sort_keys=True))
