@@ -39,9 +39,9 @@ theorem parent_cover_from_three_direct_and_full_d110_d122
     Cover (WeightedBound 6766859) BB6.Agent29Raw36.parent := by
   apply BB6.Agent18Raw36.parent_cover_from_live5_at_canonical38_floor
   intro p hp
-  unfold BB6.Agent18Raw36.parentLiveAfterD112 at hp
+  unfold BB6.Agent18Raw36.parentLiveAfter01_02_14_except1LA at hp
   rcases List.mem_map.mp hp with ⟨mv,hm,rfl⟩
-  simp only [BB6.Agent18Raw36.d1LiveAfterD112,
+  simp only [BB6.Agent18Raw36.d1LiveAfter01_02_14_except1LA,
     List.mem_cons, List.not_mem_nil, or_false] at hm
   rcases hm with rfl | rfl | rfl | rfl | rfl
   · exact hD1 _ (List.mem_map.mpr ⟨_,by decide,rfl⟩)
