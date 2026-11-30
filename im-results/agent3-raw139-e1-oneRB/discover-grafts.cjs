@@ -14,7 +14,7 @@ const extra=[];
 for(let w of [2,3,4])for(let flip of [false,true])for(let r=1;r<=5;r++)for(let cap of [1,2,3])for(let m of [1,2,3,4,5,6,7])extra.push([w,cap,m,r,flip,false]);
 for(let w of [2,3,4])for(let flip of [false,true])for(let r=1;r<=7;r++)for(let m of [1,2,3,4,5,6,7])extra.push([w,1,m,r,flip,true]);
 extra.sort((x,y)=>2**x[0]*x[1]*x[2]*x[3]-2**y[0]*y[1]*y[2]*y[3]);
-const exactExternal=new Set(["7,12,11,14,14,5,0,16,20,7,24,13","7,12,11,14,14,5,0,16,20,7,24,7","7,12,11,14,14,5,0,16,22,7,24,15","7,20,11,2,14,5,24,16,1,7,12,0","7,6,11,17,14,9,20,16,24,7,22,2"]);
+const exactExternal=new Set(["7,12,11,14,14,5,0,16,20,7,24,13","7,12,11,14,14,5,0,16,20,7,24,7","7,12,11,14,14,5,0,16,22,7,24,15","7,20,11,2,14,5,24,16,1,7,12,0","7,6,11,17,14,9,20,16,24,7,22,2","7,17,11,21,14,22,24,16,3,7,18,8"]);
 function resolve(t,status,depth=0){
  if(exactExternal.has(t.join(',')))return ['external',t];
  if(depth>3)return ['unresolved',t,status];

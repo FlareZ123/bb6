@@ -15,6 +15,7 @@ case "$kind" in
  E1RBC115) code=15; B=4423;;
  E1RBC120) code=20; B=803;;
  E1RBC121) code=21; B=1199;;
+ E1RBC122) code=22; B=0;;
  E1RBC123) code=23; B=1370;;
  E1RBC104) code=4; B=799;;
  E1RBC105) code=5; B=0;;
@@ -37,6 +38,9 @@ python3 "$src/emit-grafts.py" "$work/partition.json" "$work/bank.json" "$work/im
 B=$(cat "$work/actual-bound.txt")
 cp "$base"/UnaryGrow{,Bridge,Reflect}.lean "$work/imports/"
 cp "$src"/ExcursionCounter{Core,Source}.lean "$src"/C1Code{5Nested,9Sweep}.lean "$work/imports/"
+if [[ "$code" == 22 ]]; then
+  node "$src/emit-moving-pump.js" "$src/code22-moving-pump-certificate.json" "$work/imports"
+fi
 root="A3E1OneRBC1Code${cc}Cover"
 ns="BB6.Agent3Raw139E1OneRBC1Code${cc}"
 python3 tools/lean_compile_closure.py "$work/imports/$root.lean" \

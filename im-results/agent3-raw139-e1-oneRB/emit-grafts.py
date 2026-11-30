@@ -10,6 +10,7 @@ sys.path.insert(0,str(BASE.parent/"agent3-raw139-e1-zeroRD"))
 import emit
 ORDER=emit.ORDER
 EXTERNAL = {
+    (7,17,11,21,14,22,24,16,3,7,18,8): ("C1Code22PumpCover", "BB6.Agent3C1Code22.machine", "BB6.Agent3C1Code22MovingRoot.pump_never"),
     (7,12,11,14,14,5,0,16,20,7,24,13): ("ExcursionCounterSource", "BB6.Agent3ExcursionCounter.table .one", "BB6.Agent3ExcursionCounter.never .one"),
     (7,12,11,14,14,5,0,16,20,7,24,7): ("ExcursionCounterSource", "BB6.Agent3ExcursionCounter.table .two", "BB6.Agent3ExcursionCounter.never .two"),
     (7,12,11,14,14,5,0,16,22,7,24,15): ("ExcursionCounterSource", "BB6.Agent3ExcursionCounter.table .three", "BB6.Agent3ExcursionCounter.never .three"),

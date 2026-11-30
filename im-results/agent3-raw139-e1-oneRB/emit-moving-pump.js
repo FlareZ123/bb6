@@ -135,7 +135,10 @@ last+=`
 open BB6Coverage
 theorem pump_cover : Cover NeverHalts BB6.Agent3C1Code22.machine :=
   cover_of_invariant PumpGood PumpGood.pre0 pump_progress
+theorem pump_never (m : Machine) (hm : compatible BB6.Agent3C1Code22.machine m) : NeverHalts m :=
+  pump_cover.sound m hm
 #print axioms pump_cover
+#print axioms pump_never
 `;
 write(pre+"Cover",proofMods,last);
 console.log("wrote",1+edgeModules.length+proofMods.length+1,"modules;",edges.size,"distinct local checks");
