@@ -104,7 +104,7 @@ function transducer(){
      }else{
        edges[i].push({v:add(a.v,v2,d2,false),read,out});
        // A truncated macro input can consume implicit zero padding.
-       for(let j=0;j<read.length;j++){
+       for(let j=0;q!==raw.copy&&j<read.length;j++){
          if(/^0+$/.test(read.slice(j)))edges[i].push({v:add(a.v,v2,d2,true),read:read.slice(0,j),out});
        }
      }
@@ -203,3 +203,34 @@ function val(w){let n=0n;for(let i=w.length-1;i>=0;i--)n=2n*n+BigInt(w[i]);retur
 function word(n){return n===0n?"":n.toString(2).split("").reverse().join("")}
 const all={start:0,delta:[[0,0]],accept:[true]};
 module.exports={rules,transducer,expand,minimize,preimage,counterexample,intersection,accepts,run,all,val,word};
+
+/* Exhaustive finite certificate of bounded lag and canonical growth. */
+function lengthCertificate(t=transducer()){
+ const n=t.states.length,rev=Array.from({length:n},()=>[]),live=t.accept.slice(),queue=[];
+ for(let i=0;i<n;i++){if(live[i])queue.push(i);for(const e of t.edges[i])rev[e.v].push(i)}
+ for(let i=0;i<queue.length;i++)for(const j of rev[queue[i]])if(!live[j]){live[j]=true;queue.push(j)}
+ const q=[],seen=new Set(),increments=new Set();let lo=0,hi=0;
+ function add(v,d,ib,ob){
+   if(!live[v])return;
+   if(d< -1||d>16)throw Error("lag violated: "+[v,d,ib,ob]);
+   const k=[v,d,ib,ob].join(",");
+   if(!seen.has(k)){seen.add(k);q.push([v,d,ib,ob])}
+ }
+ add(0,0,-1,-1);
+ for(let i=0;i<q.length;i++){
+   const [v,d,ib,ob]=q[i];lo=Math.min(lo,d);hi=Math.max(hi,d);
+   if(t.accept[v]&&ib===1){
+     if(ob!==1||d<2)throw Error("canonical growth violated: "+q[i]);
+     increments.add(d);
+   }
+   for(const e of t.edges[v])add(e.v,d+e.out.length-e.read.length,e.read.length?+e.read.at(-1):ib,e.out.length?+e.out.at(-1):ob);
+ }
+ const delta={AN:-2,AT:-3,PN:-6,PT:-3,copy:0};
+ for(const r of rules){
+   if(r.loop&&r.rep.length!==6)throw Error("nonzero cycle weight");
+   if(r.pre.length+r.post.length-r.tail.length+r.virtual.length-r.drop.length+delta[r.child]!==delta[r.mode])throw Error("bad mode potential");
+ }
+ return {macroStates:n,coaccessible:live.filter(Boolean).length,weightedReachable:q.length,minLag:lo,maxLag:hi,canonicalIncrements:[...increments].sort((a,b)=>a-b)};
+}
+module.exports.lengthCertificate=lengthCertificate;
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(lengthCertificate(),null,2));
