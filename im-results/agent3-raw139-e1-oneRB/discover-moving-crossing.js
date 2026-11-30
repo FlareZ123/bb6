@@ -62,6 +62,8 @@ function product(D,lim=options.limit,cap=options.cap){
   }
   return {bad,states:Q.length,cert:Q.map(([q,s])=>[q,s.map(x=>[Math.floor(x/k),x%k])])};
 }
+module.exports={obs,G,E,run,options};
+if(require.main===module){
 fs.mkdirSync(options.output,{recursive:true});
 fs.writeFileSync(path.join(options.output,"graph.json"),JSON.stringify({options,obs,E}));
 const P=new Set(),N=new Set();function add(set,w){for(let i=0;i<4;i++)set.add(norm(w)+"0".repeat(i))}
@@ -83,3 +85,5 @@ for(let i=0;i<options.iterations;i++){
   if(i%20===0)fs.writeFileSync(path.join(options.output,"samples.json"),JSON.stringify({P:[...P],N:[...N]}));
 }
 throw Error("no inductive candidate; not a nonhalting claim");
+
+}
