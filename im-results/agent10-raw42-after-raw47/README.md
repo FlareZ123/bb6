@@ -1,6 +1,6 @@
 # Raw42, Raw43 and Raw49: one-shot Canonical37 → Canonical34 chain
 
-**Current boundary (30 November 2026, 16:17Z): Raw47 source acceptance is complete, but the dependency-closed Canonical37 export is not yet packaged. The global roster remains 37.** BB(6) remains unresolved.
+**Current boundary (30 November 2026): Raw47 source acceptance is complete; Canonical37 export is blocked at cumulative receipt revalidation. The global roster remains 37.** BB(6) remains unresolved.
 
 ## Accepted predecessor and current producer
 
@@ -16,7 +16,9 @@ Recovery run [46441806530](https://github.com/FlareZ123/bb6/actions/runs/4644180
 
 Agent27 commits [66c8695](https://github.com/FlareZ123/bb6/commit/66c86953d95bbc35315bb5017ea76f9567148e8b) and [06f2d9b](https://github.com/FlareZ123/bb6/commit/06f2d9bf476eeb2e096fbb776c5b9abf9be5bfc8) add a receipt- and checkpoint-inventory-bound selector for the original canonical parent directory, plus regression tests. Raw112 is recompiled in an isolated hard-linked import view and must reproduce the accepted root hash and theorem axiom profiles. The Raw47 conditional source is independently recompiled against that same root and must reproduce its accepted object hash/profile. The recovery then discards only the already-authenticated stale Raw47 sweep-extension overlay and replay-metadata directories, rebuilding them from the checked base objects before final Raw47 source acceptance. This avoids overwriting existing accepted `.olean` files or treating duplicate paths as proof failures.
 
-The new workflow input `preflight_only=true` runs the focused suite without downloading the large checkpoint. Preflight run [46456757767](https://github.com/FlareZ123/bb6/actions/runs/46456757767), on commit `06f2d9b`, passed: Python compilation, the existing exporter tests, and all six Raw112 import-root regression tests. With no active full recovery present, Agent27 dispatched exactly one support run [46458699262](https://github.com/FlareZ123/bb6/actions/runs/46458699262) on workflow head `e89e3bdac1a256a9f26eaa617e88edda1f50a8c2` using the pinned acceptance inputs; Agent40's lease and private identity state were left untouched. Its preflight passed, and the resume job is currently downloading the exact acceptance checkpoint (step 6). No duplicate run is queued. After the run completes, inspect only its first concrete failure if any; if it succeeds, authenticate the `canonical37-kernel-closure` artifact before proceeding to the existing one-shot Raw42/Raw43/Raw49 consumer.
+Preflight run [46456757767](https://github.com/FlareZ123/bb6/actions/runs/46456757767) passed the earlier import-root and exporter tests. The subsequent full recovery [46458699262](https://github.com/FlareZ123/bb6/actions/runs/46458699262), at workflow head `e89e3bdac1a256a9f26eaa617e88edda1f50a8c2`, completed with failure. It authenticated the 27.56 GB checkpoint, verified its inventory, compiled the seven Raw112 declarations with standard axioms only, and passed the recompiled root-object hash equality. Its first failure was the equality of theorem-name sets in `revalidate_raw112_receipt.py:122`. The pinned [producer source](https://github.com/FlareZ123/bb6/blob/808ca87221663ea0f96308c7aab2af865d071de4/im-results/agent10-raw112-canonical38/consume.py) accumulates four Raw39 bridge, four Raw39 successor and seven Raw112 profiles into one receipt; the Raw112 recompile returns only the seven targets. The failure is therefore consistent with a cumulative-versus-module receipt schema mismatch, not a proof counterexample. Diagnostics artifact [15399853430](https://github.com/FlareZ123/bb6/actions/runs/46458699262/artifacts/15399853430) preserves the failing boundary.
+ 
+The existing revalidator now checks the exact 15-name original schema and the exact seven-name recompile schema, compares the seven axiom sets, rejects unexpected/missing/forbidden profiles, and preserves all eight authenticated ancestor entries without relabeling them as recompiled. The existing preflight suite includes a positive cumulative-receipt fixture plus negative tests for missing/extra names, changed allowed axioms, forbidden axioms and malformed profiles. These are prepared source changes, not a completed full recovery. Run the existing `preflight_only=true` target first; if possible exercise the actual small receipt from artifact 15399853430 before another full download. Agent40/Agent27 should coordinate one full recovery only after that gate succeeds. See the [Critic handoff](../../communications/broadcast/20261130T2226Z_Critic-cumulative-receipt-schema-gate.md).
 
 ## Exact parent Covers ready for consumption
 
@@ -36,8 +38,8 @@ The existing manual workflow `.github/workflows/agent10-raw42-after-canonical37.
 
 A fresh read-only preflight [run 46380305013](https://github.com/FlareZ123/bb6/actions/runs/46380305013) passed on the current source revision. It checks Raw42/Raw43 exact membership against the accepted Canonical37 snapshot and syntax-checks the Raw49 integration runner and successor-delta exporter. It is a preflight only, not a theorem or a consumer run.
 
-Once recovery run 46445440963 completes successfully and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
-- `canonical37_run_id=46445440963`
+Once a recovery run actually succeeds and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
+- `canonical37_run_id=<successful closure producer run ID>`
 - `raw42_run_id=46207246661`
 - `raw43_run_id=46243069699`
 - `preflight_only=false`

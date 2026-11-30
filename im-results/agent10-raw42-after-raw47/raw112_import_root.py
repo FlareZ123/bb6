@@ -23,6 +23,41 @@ def _require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
+def merge_revalidated_profiles(
+    original: dict, recompiled: dict, targets: list[str], ancestors: list[str],
+    allowed: set[str],
+) -> dict:
+    """Refresh only this module's profiles in a cumulative accepted receipt.
+
+    The Raw112 producer also records the earlier Raw39 bridge and successor
+    profiles. Those authenticated ancestor entries are not outputs of the
+    Raw112-only recompile. Keep them intact, while requiring exact key sets
+    for both the original producer and this revalidation.
+    """
+    target_set, ancestor_set = set(targets), set(ancestors)
+    _require(len(target_set) == len(targets) and
+             len(ancestor_set) == len(ancestors) and
+             not target_set.intersection(ancestor_set),
+             "invalid overlapping or duplicate profile contract")
+    expected = target_set | ancestor_set
+    for label, profiles, names in (
+        ("original cumulative receipt", original, expected),
+        ("recompiled module", recompiled, target_set),
+    ):
+        _require(isinstance(profiles, dict), f"{label}: expected a profile map")
+        actual = set(profiles)
+        _require(actual == names,
+                 f"{label}: missing {sorted(names - actual)}, unexpected {sorted(actual - names)}")
+        for theorem, axioms in profiles.items():
+            _require(isinstance(axioms, list) and all(isinstance(a, str) for a in axioms)
+                     and set(axioms) <= allowed,
+                     f"{label}: invalid or forbidden axioms for {theorem}: {axioms!r}")
+    for theorem in targets:
+        _require(set(recompiled[theorem]) == set(original[theorem]),
+                 f"recompiled axiom profile differs from accepted receipt: {theorem}")
+    return {**original, **recompiled}
+
+
 def _inventory_map(manifest: dict) -> dict[str, dict]:
     rows = manifest.get("files")
     _require(isinstance(rows, list), "checkpoint manifest has no file inventory")

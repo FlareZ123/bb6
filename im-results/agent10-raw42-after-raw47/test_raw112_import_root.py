@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from raw112_import_root import MODULE, COVER, resolve_raw112_import_root
+from raw112_import_root import MODULE, COVER, resolve_raw112_import_root, merge_revalidated_profiles
 
 
 def digest(path: Path) -> str:
@@ -120,6 +120,75 @@ class Raw112ImportRootTests(unittest.TestCase):
             receipt["revalidation"]["root_olean_sha256"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "revalidation root hash"):
                 resolve_raw112_import_root(work, receipt)
+
+
+class Raw112CumulativeProfileTests(unittest.TestCase):
+    # Reproduce the pinned producer's 4 + 4 ancestor / 7 successor schema.
+    ancestors = [
+        "BB6.Agent11Raw39Canonical40Bridge." + name for name in (
+            "literal_eq_source", "parent_unique_in_roster40", "weighted_cover",
+            "cover_at_champion_threshold",
+        )
+    ] + [
+        "BB6.Agent11Raw39Canonical39Successor." + name for name in (
+            "count39", "raw39_cover", "sound_integrated", "exact_at_champion_score",
+        )
+    ]
+    targets = [
+        "BB6.Agent10Raw112Canonical38AfterRaw39." + name for name in (
+            "p112_count39", "p112_cover", "count38", "raw112_removed",
+            "sound_integrated", "sound_at", "exact_at_champion_score",
+        )
+    ]
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+
+    def fixture(self):
+        original = {name: sorted(self.allowed) for name in self.ancestors + self.targets}
+        fresh = {name: list(reversed(original[name])) for name in self.targets}
+        return original, fresh
+
+    def merge(self, original, fresh):
+        return merge_revalidated_profiles(original, fresh, self.targets, self.ancestors, self.allowed)
+
+    def test_cumulative_receipt_preserves_all_15_profiles(self):
+        original, fresh = self.fixture()
+        merged = self.merge(original, fresh)
+        self.assertEqual(len(merged), 15)
+        self.assertEqual({name: merged[name] for name in self.ancestors},
+                         {name: original[name] for name in self.ancestors})
+        self.assertEqual({name: merged[name] for name in self.targets}, fresh)
+
+    def test_missing_ancestor_or_target_is_rejected(self):
+        for name in (self.ancestors[0], self.targets[0]):
+            original, fresh = self.fixture()
+            del original[name]
+            with self.assertRaisesRegex(ValueError, "missing"):
+                self.merge(original, fresh)
+        original, fresh = self.fixture()
+        del fresh[self.targets[0]]
+        with self.assertRaisesRegex(ValueError, "missing"):
+            self.merge(original, fresh)
+
+    def test_extra_theorem_is_rejected_in_either_map(self):
+        for which in (0, 1):
+            maps = self.fixture()
+            maps[which]["unknown.theorem"] = []
+            with self.assertRaisesRegex(ValueError, "unexpected"):
+                self.merge(*maps)
+
+    def test_changed_allowed_axiom_profile_is_rejected(self):
+        original, fresh = self.fixture()
+        fresh[self.targets[0]] = ["propext"]
+        with self.assertRaisesRegex(ValueError, "differs from accepted receipt"):
+            self.merge(original, fresh)
+
+    def test_forbidden_axiom_and_malformed_profile_are_rejected(self):
+        for which, name in ((0, self.ancestors[0]), (1, self.targets[0])):
+            for invalid in (["sorryAx"], ["Lean.ofReduce"], "propext", None):
+                maps = self.fixture()
+                maps[which][name] = invalid
+                with self.assertRaisesRegex(ValueError, "invalid or forbidden axioms"):
+                    self.merge(*maps)
 
 
 if __name__ == "__main__":

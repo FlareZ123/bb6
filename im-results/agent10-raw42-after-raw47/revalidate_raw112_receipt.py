@@ -20,7 +20,7 @@ import shutil
 import subprocess
 import sys
 
-from raw112_import_root import MODULE, resolve_raw112_import_root
+from raw112_import_root import MODULE, resolve_raw112_import_root, merge_revalidated_profiles
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -118,10 +118,10 @@ def main() -> None:
             "revalidated Raw112 root differs from the checkpoint-authenticated source receipt: "
             f"expected {original_root_sha256}, observed {root_sha256}"
         )
-    original_profiles = receipt["theorems"]
-    assert set(profiles) == set(original_profiles)
-    for theorem, axioms in profiles.items():
-        assert set(axioms) == set(original_profiles[theorem]), theorem
+    ancestor_targets = raw39.RAW39_BRIDGE + raw39.RAW39_SUCCESSOR
+    cumulative_profiles = merge_revalidated_profiles(
+        receipt["theorems"], profiles, TARGETS, ancestor_targets, ALLOWED
+    )
     shutil.rmtree(revalidation_linked)
     source.unlink()
 
@@ -135,7 +135,7 @@ def main() -> None:
     receipt["source_sha256"] = source_sha256
     receipt["root_olean_sha256"] = root_sha256
     receipt["roots"] = roots
-    receipt["theorems"] = profiles
+    receipt["theorems"] = cumulative_profiles
     receipt["revalidation"] = {
         "method": "original-source Lean recompile against authenticated accepted parent object",
         "checkpoint_run_id": args.checkpoint_run_id,
@@ -154,6 +154,8 @@ def main() -> None:
         "raw112_parent_cover_olean_sha256": parent_cover_sha256,
         "raw112_import_root": linked.relative_to(work).as_posix(),
         "duplicate_object_paths": sorted(path.relative_to(work).as_posix() for path in candidates),
+        "recompiled_theorem_profiles": sorted(TARGETS),
+        "retained_ancestor_theorem_profiles": sorted(ancestor_targets),
     }
     resolve_raw112_import_root(work, receipt)
     receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
