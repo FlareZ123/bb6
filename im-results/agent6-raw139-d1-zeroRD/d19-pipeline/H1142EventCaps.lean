@@ -1082,7 +1082,15 @@ def boundaryEvent66 : BoundaryEvent where
   d := bits "1"
   cost := 1
   positive := by decide
-  sound := by intro R; rfl
+  sound := by
+    intro R
+    have hp : pairAt (50 : Phase) = (1,2) := by decide +kernel
+    have hn : nextPhase (50 : Phase) = 0 := by decide +kernel
+    change (if (1 : Q) = (pairAt (50 : Phase)).1 then
+      some (⟨nextPhase (50 : Phase),(pairAt (50 : Phase)).2,[],true::R⟩ : RightState)
+      else none) = some ⟨0,2,[],true::R⟩
+    rw [hp,hn]
+    rfl
 
 def interiorEvents : List InteriorEvent := [interiorEvent0, interiorEvent1, interiorEvent2, interiorEvent3, interiorEvent4, interiorEvent5, interiorEvent6, interiorEvent7, interiorEvent8, interiorEvent9, interiorEvent10, interiorEvent11, interiorEvent12, interiorEvent13, interiorEvent14, interiorEvent15, interiorEvent16, interiorEvent17, interiorEvent18, interiorEvent19]
 
