@@ -84,13 +84,13 @@ theorem stopSplit (L R : List Bool) :
 theorem forward (n : Nat) (L R : List Bool) :
     run0 table (5*n) (B ([false,false]++L) (true :: (rep triple n++R))) =
       some (B ([false,false]++rep frame n++L) (true::R)) := by
-  simpa only [List.append_assoc] using
+  simpa only [List.append_assoc,List.cons_append,List.nil_append] using
     sweepR table 1 [false,false] [true] triple frame 5 pushOne n L R
 
 theorem backward (n : Nat) (L R : List Bool) :
     run0 table (7*n) (B (rep frame n++L) R) =
       some (B L (rep triple n++R)) := by
-  simpa only [List.nil_append,List.append_assoc] using
+  simpa only [List.nil_append,List.append_assoc,List.cons_append] using
     sweepL table 1 [] [] frame triple 7 popOne n L R
 
 theorem scanFinish (n : Nat) (L w v : List Bool)
@@ -119,20 +119,20 @@ theorem scan (ts : List Token) (n : Nat) (L : List Bool) :
       obtain ⟨k,hk⟩ := ih m ([true,true,true,true,true,true]++X)
       have hu := popP X (rep triple m++tape (carry ts))
       refine ⟨28+k+6,?_⟩
-      simpa only [tape,carry,List.append_assoc] using join0 (join0 hp hk) hu
+      simpa only [tape,carry,List.append_assoc,List.cons_append,List.nil_append] using join0 (join0 hp hk) hu
     | q m =>
       refine ⟨36,?_⟩
-      simpa only [tape,carry,rep,triple,List.append_assoc] using
+      simpa only [tape,carry,rep,triple,List.append_assoc,List.cons_append,List.nil_append] using
         stopQ X (rep triple m++tape ts)
     | long m =>
       have hp := pushLong X (rep triple m++tape ts)
       obtain ⟨k,hk⟩ := ih m ([true,true,true,false,true,true,true]++X)
       have hu := popLong X (rep triple m++tape (carry ts))
       refine ⟨19+k+11,?_⟩
-      simpa only [tape,carry,List.append_assoc] using join0 (join0 hp hk) hu
+      simpa only [tape,carry,List.append_assoc,List.cons_append,List.nil_append] using join0 (join0 hp hk) hu
     | split m =>
       refine ⟨32,?_⟩
-      simpa only [tape,carry,rep,triple,List.append_assoc] using
+      simpa only [tape,carry,rep,triple,List.append_assoc,List.cons_append,List.nil_append] using
         stopSplit X (rep triple m++tape ts)
 
 def phase (n : Nat) (ts : List Token) : Z0 :=
@@ -156,7 +156,7 @@ theorem growth (n : Nat) (ts : List Token) :
   have h2 := exitScan (rep triple n++tape (carry ts))
   have h3 := nextPhase (rep triple n++tape (carry ts))
   refine ⟨50+k+9+61,by omega,?_⟩
-  simpa only [phase,rep,triple,List.append_assoc] using join0 (join0 (join0 h1 hk) h2) h3
+  simpa only [phase,rep,triple,List.append_assoc,List.cons_append,List.nil_append] using join0 (join0 (join0 h1 hk) h2) h3
 
 theorem entry : run0 table 740 ⟨0,[],[]⟩ = some (phase 3 [.q 1,.long 2]) := by decide +kernel
 
