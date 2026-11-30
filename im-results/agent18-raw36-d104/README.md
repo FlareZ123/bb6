@@ -75,7 +75,7 @@ Eight generated bank roots are independently source accepted with standard Lean 
 
 Current child attempts (none accepted as of this update):
 - Kid01: [run 46371865962](https://github.com/FlareZ123/bb6/actions/runs/46371865962), reuses Inherited167; still compiling.
-- Kid10: runs 46372025806 and 46373636062 failed at Inherited135 and Inherited132 respectively. [Retry 46374678363](https://github.com/FlareZ123/bb6/actions/runs/46374678363) preloaded Inherited157/135/132 and reached Inherited075; bank075 run 46375911527 is still compiling.
+- Kid10: runs 46372025806 and 46373636062 failed at Inherited135 and Inherited132 respectively. Retry 46374678363 preloaded Inherited157/135/132 and reached Inherited075. Bank075 run 46375911527 was then independently attempted, but its single 8-certificate module exceeded the runner window and was terminated without a Lean diagnostic. It needs finer source partitioning before another retry; do not classify this as a theorem failure.
 - Kid04: run 46373945099 reached Inherited143; [retry 46376128334](https://github.com/FlareZ123/bb6/actions/runs/46376128334) preloads all eight accepted banks through Inherited139.
 - Kid21: run 46373967135 reached Inherited142; retry 46375138603 preloaded Inherited142 and reached Inherited139. Bank139 is now accepted; [retry 46376283236](https://github.com/FlareZ123/bb6/actions/runs/46376283236) preloads Inherited167/157/135/142/139.
 - Kid20: first run 46374024566 reached Inherited142; [retry 46375955023](https://github.com/FlareZ123/bb6/actions/runs/46375955023) preloads the accepted banks through Inherited077.
