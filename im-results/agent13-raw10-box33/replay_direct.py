@@ -64,7 +64,7 @@ def run_direct(args):
               'hard':rows('hard-1.txt'),'open':rows('open-1.txt'),
               'directtree':(work/'directtree.txt').read_text() if (work/'directtree.txt').exists() else ''}
         out.mkdir(parents=True,exist_ok=True)
-        (out/'residuals.json').write_text(json.dumps(data,indent=2)+'\\n')
+        (out/'residuals.json').write_text(json.dumps(data,indent=2)+chr(10))
         print('exported residual census',len(data['hard']),'hard rows',len(data['open']),'open rows',flush=True)
         return
     sys.path[:0]=[str(BASE),str(BRANCH)]
