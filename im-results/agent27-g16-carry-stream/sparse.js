@@ -2,7 +2,7 @@
 // Exact sparse transducer for G16 Spec.v, pinned at 8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b.
 // A finite word stores carry times, sum of additions since the previous carry,
 // signed carry offset, and sum of trailing additions. All arithmetic is BigInt.
-function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{}}={}){
+function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{},onPair=()=>{}}={}){
   let work=0, peak=0;
   const empty={len:0n,ev:[],tail:0n};
   function append(a,b){
@@ -61,6 +61,7 @@ function sparseG16({limit=2000000,maxCycle=1000,onPeriod=()=>{},onBirth=()=>{}}=
       s=after(s,f.dt);
       onBirth({i:i+1,s,w:odd,v,t});
       let y=f.Q;for(let j=0;j<v;j++){y/=2n;s=lift(s,y);m++;}
+      onPair({i:i+1,s,x:(odd+5n)/2n,t});
       s=lift(s,(odd+5n)/2n);m++;x=(odd-1n)/2n;
     }
   }
