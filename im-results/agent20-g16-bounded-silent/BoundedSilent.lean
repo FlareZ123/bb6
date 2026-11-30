@@ -54,6 +54,7 @@ theorem compose_sound {u v : List Signal} {p q : Prog}
     (hi : i+q.stride*k≤p.last) (hj : j+k≤q.last) :
     Sound (u++v) ⟨p.x0+p.stride*i,q.y0+j,p.stride*q.stride,k⟩ := by
   intro t ht
+  change t ≤ k at ht
   have hit : i+q.stride*t≤p.last :=
     Nat.le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left q.stride ht) i) hi
   have hjt : j+t≤q.last := by omega
@@ -79,6 +80,7 @@ theorem singleton_sound {w : List Signal} {p : Prog}
     (hp : Sound w p) (i : Nat) (hi : i≤p.last) :
     Sound w ⟨p.x0+p.stride*i,p.y0+i,1,0⟩ := by
   intro j hj
+  change j ≤ 0 at hj
   have hz : j=0 := by omega
   subst j
   simpa using hp i hi
