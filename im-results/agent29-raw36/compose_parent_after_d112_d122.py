@@ -35,6 +35,8 @@ from compose_parent_after_d122 import absorb_d122
 def parse_axioms(log: str, expected: set[str], label: str):
     assert "sorryAx" not in log and "native_decide" not in log, label
     observed = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log))
+    for theorem in re.findall(r"'([^']+)' does not depend on any axioms", log):
+        observed[theorem] = ""
     assert set(observed) == expected, (label, set(observed), expected, log)
     profiles = {}
     for theorem, raw in observed.items():
