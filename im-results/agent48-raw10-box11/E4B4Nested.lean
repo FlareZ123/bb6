@@ -124,7 +124,7 @@ theorem carry_finish (j n : Nat) (L : List Bool) :
     have h : run0 table 1
         ⟨0,[true,false,false,false,false]++rep ZB n++(U++L),[false,true]++rep O j⟩ =
         some ⟨0,[false,false,false,false,false,false]++rep ZB n++(U++L),[true]++rep O j⟩ := by rfl
-    simpa only [rep,ZB,List.append_assoc] using h
+    simpa only [rep,ZB,List.append_assoc,List.cons_append,List.nil_append] using h
   exact join0 (join0 h0 h1) (prefix_right j (rep ZB (n+1)++U++L))
 
 /-- Carry through a nonempty run of one blocks to the next zero block. -/
@@ -250,7 +250,10 @@ theorem never (m : Machine)
     rw [show t=n+(t-n) by omega,run_append] at H
     change (run m n BB6Coverage.blank).bind (run m (t-n)) = some (embed z) at H
     cases he : run m n BB6Coverage.blank with
-    | none => simp [he] at H
+    | none =>
+      have he' : run m n (emptyAt 0) = none := he
+      rw [he'] at H
+      contradiction
     | some c => rfl
 
 #print axioms odd_step
