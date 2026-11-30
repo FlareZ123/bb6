@@ -60,13 +60,14 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
   done
   if [[ "${TARGET:-}" == "e4b2index8" ]]; then
     node "$D/verify-e4b2-index8.cjs" | tee E4B2Index8-check.log
-    cp "$D/E4B2Index8.lean" "$D/E4B2Index8Macros.lean" "$D/E4B2Index8Clock.lean" .
+    cp "$D/E4B2Index8.lean" "$D/E4B2Index8Macros.lean" "$D/E4B2Index8Clock.lean" "$D/E4B2Index8Root.lean" .
     lean -j1 -o E4B2Index8.olean E4B2Index8.lean | tee E4B2Index8.log
     lean -j1 -o E4B2Index8Macros.olean E4B2Index8Macros.lean | tee E4B2Index8Macros.log
     lean -j1 -o E4B2Index8Clock.olean E4B2Index8Clock.lean | tee E4B2Index8Clock.log
-    if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' E4B2Index8.log E4B2Index8Macros.log E4B2Index8Clock.log; then exit 1; fi
+    lean -j1 -o E4B2Index8Root.olean E4B2Index8Root.lean | tee E4B2Index8Root.log
+    if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' E4B2Index8.log E4B2Index8Macros.log E4B2Index8Clock.log E4B2Index8Root.log; then exit 1; fi
     mkdir -p /tmp/box11-e2-output
-    cp E4B2Index8.{lean,olean,log} E4B2Index8Macros.{lean,olean,log} E4B2Index8Clock.{lean,olean,log} E4B2Index8-check.log /tmp/box11-e2-output/
+    cp E4B2Index8.{lean,olean,log} E4B2Index8Macros.{lean,olean,log} E4B2Index8Clock.{lean,olean,log} E4B2Index8Root.{lean,olean,log} E4B2Index8-check.log /tmp/box11-e2-output/
     exit 0
   elif [[ "${TARGET:-}" == "e4b2counter" ]]; then
     cp "$D/E4B2Counter.lean" .

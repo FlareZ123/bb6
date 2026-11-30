@@ -75,7 +75,7 @@ theorem incVal (bs : List Bool) (h : value bs+1<2^bs.length) :
   | nil => simp [value] at h
   | cons b bs ih =>
     cases b with
-    | false => simp [inc,value]
+    | false => simp [inc,value,Nat.add_comm]
     | true =>
       simp only [value,List.length_cons,Nat.pow_succ,ite_true] at h
       have hh : value bs+1<2^bs.length := by omega
@@ -112,7 +112,7 @@ theorem incPrefix (k : Nat) (bs : List Bool) :
 theorem popTruePrefix (k : Nat) (bs : List Bool) :
     pop (List.replicate k true++bs)=k+pop bs := by
   induction k with
-  | zero => rfl
+  | zero => simp
   | succ k ih =>
     simp only [List.replicate_succ,List.cons_append,pop,ite_true,ih]
     omega
@@ -152,7 +152,7 @@ theorem normalInc (marked : Bool) (j : Nat) (bs : List Bool)
       cases b with
       | false =>
         refine ⟨10+4*j,?_,?_⟩
-        · simpa only [conf,ite_true,encM,inc,Bool.false_eq_true,ite_false,rep,List.nil_append] using normal j 0 (P++enc rest)
+        · simpa only [conf,ite_true,encM,inc,Bool.false_eq_true,ite_false,rep,List.nil_append,Nat.mul_zero,Nat.add_zero] using normal j 0 (P++enc rest)
         · simp only [charge,flag,ite_true,inc,pop,low,Bool.false_eq_true,ite_false,Nat.zero_add]
           omega
       | true =>
