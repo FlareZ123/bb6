@@ -122,7 +122,7 @@ theorem rep_double (B : List Bool) (n : Nat) :
   | succ n ih =>
     rw [show 2*(n+1)=2*n+2 by omega]
     change B ++ (B ++ rep B (2*n)) = (B++B) ++ rep (B++B) n
-    rw [ih,List.append_assoc,List.cons_append,List.nil_append]
+    rw [ih,List.append_assoc]
 
 theorem rep_odd (B : List Bool) (n : Nat) :
     rep B (2*n+1) = rep (B++B) n ++ B := by
