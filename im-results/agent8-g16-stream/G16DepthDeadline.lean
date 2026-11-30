@@ -699,4 +699,67 @@ theorem first_hit_depth (n : Nat) (hs : G16OrbitBridge.PrefixSafe n)
 
 #print axioms root_event_deadline
 #print axioms first_hit_depth
+
+private theorem step_length_of_noevent (s : List Nat) (hv : Agent27.G16.Valid s)
+    (hl : 2≤s.length) (he : topP s=none) : (step s).length=s.length := by
+  obtain ⟨xs,a,rfl,hx,ha⟩ := split_valid s hv
+  have hn := nonempty_prefix hl
+  obtain ⟨b,hb⟩ := track_prefix xs a 1 hn (by
+    intro i hi
+    have hi0 : i=0 := by omega
+    subst i
+    exact he)
+  change step (xs.reverse++[a])=(atState xs 1).reverse++[b] at hb
+  rw [hb,List.length_append,List.length_reverse,state_length]
+  simp
+
+/-- An orbit reaching its depth deadline without a hit and without
+    sufficient growth has no future top event at all. The statement
+    certifies infinite behavior using a finite root prefix. -/
+theorem permanent_silence (n : Nat) (hs : G16OrbitBridge.PrefixSafe n)
+    (hlate : 128*(G16OrbitBridge.sAt n).length*5^(G16OrbitBridge.sAt n).length≤n) :
+    ∀ k, (G16Bridge.specStep (G16OrbitBridge.sAt (n+k))).2=none := by
+  have hInv : ∀ k, G16OrbitBridge.PrefixSafe (n+k) ∧ (root (n+k)).length=(root n).length := by
+    intro k
+    induction k with
+    | zero => simpa using And.intro hs (show (root n).length=(root n).length from rfl)
+    | succ k ih =>
+      have he : topP (root (n+k))=none := by
+        by_cases hn : topP (root (n+k))=none
+        · exact hn
+        · have hb := root_event_deadline (n+k) ih.1 (by rwa [← root_event])
+          rw [← root_eq,ih.2,root_eq] at hb
+          omega
+      have hnext : G16OrbitBridge.PrefixSafe (n+(k+1)) := by
+        intro i hi
+        by_cases hj : i<n+k
+        · exact ih.1 i hj
+        · have hi' : i=n+k := by omega
+          subst i
+          rw [← root_event,he]
+          trivial
+      have hv := root_valid_mass (n+k) ih.1
+      refine ⟨hnext,?_⟩
+      rw [show n+(k+1)=n+k+1 by omega,root_succ,step_length_of_noevent _ hv.1 hv.2.1 he,ih.2]
+  intro k
+  have hi := hInv k
+  by_cases hn : (G16Bridge.specStep (G16OrbitBridge.sAt (n+k))).2=none
+  · exact hn
+  · have hb := root_event_deadline (n+k) hi.1 hn
+    rw [← root_eq,hi.2,root_eq] at hb
+    omega
+
+/-- A finite verified prefix past the depth-dependent deadline is an
+    unconditional nonhalting certificate, not a bounded nonhit result. -/
+theorem allSafe_of_late_depth (n : Nat) (hs : G16OrbitBridge.PrefixSafe n)
+    (hlate : 128*(G16OrbitBridge.sAt n).length*5^(G16OrbitBridge.sAt n).length≤n) :
+    G16OrbitBridge.AllSafe := by
+  intro i
+  by_cases hi : i<n
+  · exact hs i hi
+  · rw [show i=n+(i-n) by omega,permanent_silence n hs hlate]
+    trivial
+
+#print axioms permanent_silence
+#print axioms allSafe_of_late_depth
 end G16DepthDeadline
