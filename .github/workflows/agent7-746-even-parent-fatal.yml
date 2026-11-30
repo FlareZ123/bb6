@@ -6,6 +6,11 @@ on:
         description: Exact source commit SHA
         required: true
         type: string
+      ternary_suffix_only:
+        description: Compile and audit the mixed-exit ternary source adapter only
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -23,6 +28,7 @@ jobs:
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check new arithmetic
+        if: ${{ !inputs.ternary_suffix_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -41,6 +47,8 @@ jobs:
           echo "PASS: new arithmetic at pinned source"
       - name: Compile exact original-source dependency closure
         shell: bash
+        env:
+          TERNARY_ONLY: ${{ inputs.ternary_suffix_only }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -66,8 +74,20 @@ jobs:
             subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True)
             active.remove(name)
             done.add(name)
-          build('EvenParentFatalSource')
-          build('OddStreakSource')
-          if (roots[-1]/'SignedOddSource.lean').is_file(): build('SignedOddSource')
-          build('PrimaryResonanceOddTail')
+          if os.environ.get('TERNARY_ONLY') == 'true':
+            build('TernarySuffixSource')
+            path=roots[0]/'TernarySuffixSource.lean'
+            audit=subprocess.run(['lean',str(path)],env=env,check=True,text=True,capture_output=True).stdout
+            print(audit,flush=True)
+            names=['source_odd_factor_band','source_odd_address_cap','source_odd_valuation_cap','source_even_exit_scaled_eq','source_odd_suffix_envelope','source_ternary_direct_fatal_eq','source_ternary_even_fatal_eq']
+            for name in names:
+              m=re.search(r"'CascadeFastReturn\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+              if not m: raise RuntimeError('missing target '+name)
+              if set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('unapproved axioms: '+m[0])
+            print('PASS: 7 exact mixed-exit source adapter declarations')
+          else:
+            build('EvenParentFatalSource')
+            build('OddStreakSource')
+            if (roots[-1]/'SignedOddSource.lean').is_file(): build('SignedOddSource')
+            build('PrimaryResonanceOddTail')
           PY
