@@ -1279,6 +1279,20 @@ jobs:
           for tag in LF0RA LF1RA LF1RE; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate one exact Raw55 LF residual child
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && (inputs.root == 'im-results/agent9-raw55-re/Raw55LF0RAComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1RAComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1REComplete.lean') }}
+        env:
+          LF_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          case "$LF_ROOT" in
+            *LF0RAComplete.lean) tag=LF0RA;;
+            *LF1RAComplete.lean) tag=LF1RA;;
+            *LF1REComplete.lean) tag=LF1RE;;
+            *) exit 1;;
+          esac
+          python im-results/agent9-raw55-re/generate_siblings.py "$tag"
       - name: Generate further exact Raw55 E1=1LA children
         if: ${{ inputs.preparation_profile == 'coverage-generators' && startsWith(inputs.root, 'im-results/agent9-raw55-re/Raw55LA1Extra') }}
         env:
@@ -1292,6 +1306,8 @@ jobs:
             *ExtraC.lean) tags=(LA10LF LA11LA LA11RE);;
             *ExtraD.lean) tags=(LA11LB);;
             *ExtraE.lean) tags=(LA11RA LA11RF);;
+            *ExtraERA.lean) tags=(LA11RA);;
+            *ExtraERF.lean) tags=(LA11RF);;
             *ExtraF.lean) python im-results/agent9-raw55-re/recover_la11lf.py; tags=(LA11LF);;
             *) exit 1;;
           esac
@@ -2526,9 +2542,13 @@ jobs:
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-cut.json)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-open.txt)
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF0LEComplete.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF0LEComplete.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF0RAComplete.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF1RAComplete.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF1REComplete.lean" ]]; then
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
-            provenance+=(--provenance-input im-results/agent9-raw55-re/lf0le_complete.json)
+            if [[ "$PROOF_ROOT" == *LF0LEComplete.lean ]]; then
+              provenance+=(--provenance-input im-results/agent9-raw55-re/lf0le_complete.json)
+            else
+              provenance+=(--provenance-input im-results/agent9-raw55-re/lf_remaining.json.gz.b64)
+            fi
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent2-tnf-raw124/fast_partition.cpp)
             provenance+=(--provenance-input im-results/agent19-raw40-cut/farbank.cpp)
@@ -2543,7 +2563,7 @@ jobs:
               provenance+=(--provenance-input im-results/agent9-raw55-re/la11lf_candidate.json)
               provenance+=(--provenance-input im-results/agent9-raw55-re/recover_la11lf.py)
               provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LA11LFSweep.lean)
-            elif [[ "$PROOF_ROOT" == *Raw55LA1ExtraE.lean ]]; then
+            elif [[ "$PROOF_ROOT" == *Raw55LA1ExtraE*.lean ]]; then
               provenance+=(--provenance-input im-results/agent9-raw55-re/la1_ra_rf.json.gz.b64)
               provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LA11RACounter.lean)
             else
