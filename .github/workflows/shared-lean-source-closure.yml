@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-a1lb-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw36-d104", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108"]
+        options: ["none", "raw133-one-rf-macro", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-a1lb-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw36-d104", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108", "g16-counted-rules"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -2007,6 +2007,16 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent15-raw140-canonical37/generate_wide_query.py
+      - name: Generate the fifteen remaining G16 counted source-rule modules
+        if: ${{ inputs.preparation_profile == 'g16-counted-rules' }}
+        run: |
+          set -euo pipefail
+          cd im-results/agent8-g16-stream
+          mkdir -p generated
+          for n in $(seq 2 16); do
+            printf -v id '%02d' "$n"
+            node G16GenerateRules.js "$n" > "generated/G16M${id}Rules.lean"
+          done
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:
@@ -3072,6 +3082,7 @@ jobs:
             im-results/agent12-raw46/Raw46RootAfter1LB0RB0RA.lean
             im-results/agent12-raw46/Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean
             im-results/agent10-raw46-c1rb/generated/
+            im-results/agent8-g16-stream/generated/
           if-no-files-found: ignore
           retention-days: 30
 
