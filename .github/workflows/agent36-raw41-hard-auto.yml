@@ -100,11 +100,11 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add im-results/agent36-raw41/certificates/child013-leaf*-autopump.json
           if git diff --cached --quiet; then
             echo "No new source-checkable AutoPump fixtures found."
             exit 0
           fi
-          git pull --rebase origin main
           git commit -m "Agent 36: preserve deep child013 AutoPump candidates"
           git push origin HEAD:main
