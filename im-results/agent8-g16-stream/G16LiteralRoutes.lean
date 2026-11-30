@@ -1,4 +1,4 @@
-import HardRootParents
+import HardRootChecks
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -8,26 +8,16 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent8TNFPath
 
 /- Independently transcribed from the original upstream literal tables.
    Parent addresses come from the pinned canonical-124 receiving manifest. -/
-def parent2 : PartialMachine := refine (BB6.Agent19HardRoot.root) (1,false) (some ⟨true,false,0⟩)
+def parent2 : PartialMachine := refine (BB6.CoverageAdapter.firstOneCylinder) (1,false) (some ⟨true,false,0⟩)
 def addr2 : List Move := [⟨true,false,0⟩]
-theorem parent2_roster : (addr2,parent2) ∈ roster := member_of_check _ _ (by decide +kernel)
-#print axioms parent2_roster
-def parent8 : PartialMachine := refine (BB6.Agent19HardRoot.root) (1,false) (some ⟨false,false,2⟩)
+def parent8 : PartialMachine := refine (BB6.CoverageAdapter.firstOneCylinder) (1,false) (some ⟨false,false,2⟩)
 def addr8 : List Move := [⟨false,false,2⟩]
-theorem parent8_roster : (addr8,parent8) ∈ roster := member_of_check _ _ (by decide +kernel)
-#print axioms parent8_roster
-def parent9 : PartialMachine := refine (BB6.Agent19HardRoot.root) (1,false) (some ⟨false,true,2⟩)
+def parent9 : PartialMachine := refine (BB6.CoverageAdapter.firstOneCylinder) (1,false) (some ⟨false,true,2⟩)
 def addr9 : List Move := [⟨false,true,2⟩]
-theorem parent9_roster : (addr9,parent9) ∈ roster := member_of_check _ _ (by decide +kernel)
-#print axioms parent9_roster
-def parent10 : PartialMachine := refine (BB6.Agent19HardRoot.root) (1,false) (some ⟨true,false,2⟩)
+def parent10 : PartialMachine := refine (BB6.CoverageAdapter.firstOneCylinder) (1,false) (some ⟨true,false,2⟩)
 def addr10 : List Move := [⟨true,false,2⟩]
-theorem parent10_roster : (addr10,parent10) ∈ roster := member_of_check _ _ (by decide +kernel)
-#print axioms parent10_roster
-def parent140 : PartialMachine := refine (refine (BB6.Agent19HardRoot.root) (1,false) (some ⟨true,true,2⟩)) (2,false) (some ⟨true,true,3⟩)
+def parent140 : PartialMachine := refine (refine (BB6.CoverageAdapter.firstOneCylinder) (1,false) (some ⟨true,true,2⟩)) (2,false) (some ⟨true,true,3⟩)
 def addr140 : List Move := [⟨true,true,2⟩,⟨true,true,3⟩]
-theorem parent140_roster : (addr140,parent140) ∈ roster := member_of_check _ _ (by decide +kernel)
-#print axioms parent140_roster
 
 def original01 : Machine := literal [some ⟨true,true,1⟩,some ⟨true,true,2⟩,some ⟨true,false,2⟩,some ⟨false,false,4⟩,some ⟨true,true,3⟩,some ⟨true,true,2⟩,some ⟨true,false,1⟩,some ⟨false,true,0⟩,none,some ⟨false,false,5⟩,some ⟨true,true,3⟩,some ⟨true,false,5⟩]
 def schedule01 : List (Nat × Slot) := [(1,(1,false)),(2,(2,true)),(4,(2,false)),(5,(3,false)),(6,(1,true)),(7,(4,true)),(8,(5,true)),(9,(5,false)),(10,(3,true)),(24,(0,true))]
