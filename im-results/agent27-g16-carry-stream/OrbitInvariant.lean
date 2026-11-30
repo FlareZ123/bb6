@@ -204,7 +204,9 @@ theorem valid_hit_iff_power (a b : Nat) (xs : List Nat)
         omega
       · omega
     let k := j-(b::xs).length
-    have hk : 1≤k := by dsimp [k]; omega
+    have hk : 1≤k := by
+      change 1≤j-(b::xs).length
+      omega
     have hkpow : 2≤(2:Nat)^k := by
       have hh : (2:Nat)^1≤2^k := Nat.pow_le_pow_right (by omega) hk
       simpa using hh
@@ -212,7 +214,9 @@ theorem valid_hit_iff_power (a b : Nat) (xs : List Nat)
     have hP : P+2=2^k := by dsimp [P]; omega
     refine ⟨P,k,(sourceTopP_weighted_iff a b P xs hok).mpr ?_,hP⟩
     rw [hP,← Nat.pow_add,hj]
-    have hsum : k+(b::xs).length=j := by dsimp [k]; omega
+    have hsum : k+(b::xs).length=j := by
+      change j-(b::xs).length+(b::xs).length=j
+      omega
     rw [hsum]
 
 theorem orbit_hit_iff_weighted_power (n : Nat)
@@ -238,13 +242,23 @@ theorem global_safe_iff_power_avoidance :
     obtain ⟨P,k,hP,hk⟩ :=
       (orbit_hit_iff_weighted_power n (by intro i hi; exact hs i)).mpr ⟨j,hj⟩
     exact hs n P hP k hk
-  · intro h n
-    induction n using Nat.strong_induction_on with
-    | h n ih =>
-      intro P hP k hk
-      obtain ⟨j,hj⟩ :=
-        (orbit_hit_iff_weighted_power n ih).mp ⟨P,k,hP,hk⟩
-      exact h n j hj
+  · intro h
+    have hs : ∀ n : Nat, ∀ i<n, Safe (sourceOrbit i) := by
+      intro n
+      induction n with
+      | zero => intro i hi; omega
+      | succ n ih =>
+        intro i hi
+        by_cases hil : i<n
+        · exact ih i hil
+        · have he : i=n := by omega
+          subst i
+          intro P hP k hk
+          obtain ⟨j,hj⟩ :=
+            (orbit_hit_iff_weighted_power n ih).mp ⟨P,k,hP,hk⟩
+          exact h n j hj
+    intro n
+    exact hs (n+1) n (by omega)
 
 end Agent27.G16
 
