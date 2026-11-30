@@ -9,6 +9,7 @@ case "$label" in
   OneLBZeroLA) root="1RB---1RC0LA0RD1LB1LB---------------"; nodes=189313; open=2432; ng=2258; runs=171 ;;
   OneLBZeroRA) root="1RB---1RC0RA0RD1LB1LB---------------"; nodes=94241; open=1589; ng=1509; runs=79 ;;
   OneLBOneRA) root="1RB---1RC1RA0RD1LB1LB---------------"; nodes=111829; open=2493; ng=2138; runs=353 ;;
+  OneLBZeroRE) root="1RB---1RC0RE0RD1LB1LB---------------"; nodes=187993; open=4256; ng=4132; runs=123 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -54,6 +55,12 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   "$LEAN" -o Raw30OneLBZeroRAGrowth.olean Raw30OneLBZeroRAGrowth.lean
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
+EOF
+elif [[ "$label" == OneLBZeroRE ]]; then
+  python3 alternating_run_cert.py 1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF 4 3 8 OneLBZeroREAlt
+  "$LEAN" -o Raw30OneLBZeroREAlt.olean Raw30OneLBZeroREAlt.lean
+  cat > extra-child.manifest <<'EOF'
+1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF Raw30OneLBZeroREAlt BB6.Agent32Raw30OneLBZeroREAlt.M0 safe
 EOF
 elif [[ "$label" == OneLBOneRA ]]; then
   python3 specialize.py 2
