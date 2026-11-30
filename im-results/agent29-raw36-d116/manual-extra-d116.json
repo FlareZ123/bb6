@@ -1,0 +1,26 @@
+[
+  [
+    "1RB---_1RC0RB_0RD1LC_0LD1LE_0LF0LA_1RA0LC",
+    [
+      "h",
+      "D116BinaryTrio",
+      "BB6.Agent29D116BinaryTrio.LC"
+    ]
+  ],
+  [
+    "1RB---_1RC0RB_0RD1LC_0LD1LE_0LF0LA_1RA0LD",
+    [
+      "h",
+      "D116BinaryTrio",
+      "BB6.Agent29D116BinaryTrio.LD"
+    ]
+  ],
+  [
+    "1RB---_1RC0RB_0RD1LC_0LD1LE_0LF0LA_1RA0RD",
+    [
+      "h",
+      "D116BinaryTrio",
+      "BB6.Agent29D116BinaryTrio.RD"
+    ]
+  ]
+]
