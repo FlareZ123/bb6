@@ -170,7 +170,7 @@ theorem firstOverflow (j k : Nat) :
   let R := rep P (j+1)
   have h0 : run0 table (13+2*j+14*k) (a j (rep U (k+1)++S))=
       some (f S (rep (Q++Q) k++(Q++R))) := by
-    simpa only [rep,List.append_assoc] using carryPrep j k S
+    simpa only [rep,R,List.append_assoc] using carryPrep j k S
   have h1 : run0 table 7 (f S (rep (Q++Q) k++(Q++R)))=
       some (f [] (Q++(rep (Q++Q) k++(Q++R)))) := by
     simpa only [f,S,Q,List.append_nil,List.append_assoc,List.cons_append,List.nil_append] using
@@ -235,8 +235,10 @@ theorem second0 (m k : Nat) :
       some (e0 L ((Q++Q)++(rep (Q++Q) m++P))) := by
     have h : run0 table 6 (f (ZB++L) (rep Q (2*m+1)++P))=
         some (e0 L (rep Q (2*(m+1))++P)) := by
-      have he : 2*(m+1)=(2*m+1)+1 := by omega
-      rw [he,rep]
+      have he : rep Q (2*(m+1))=Q++rep Q (2*m+1) := by
+        rw [show 2*(m+1)=(2*m+1)+1 by omega]
+        rfl
+      rw [he]
       simpa only [f,ZB,e0,Q,List.append_assoc,List.cons_append,List.nil_append] using
         fzero L (rep Q (2*m+1)++P)
     rw [BB6.Agent48E4B2Index8.rep_double] at h
@@ -271,8 +273,10 @@ theorem second2 (m k : Nat) :
       some (e1 L ((Q++Q)++(rep (Q++Q) m++(Q++P)))) := by
     have h : run0 table 6 (f ([true]++(ZB++L)) (rep Q (2*m+2)++P))=
         some (e1 L (rep Q (2*(m+1)+1)++P)) := by
-      have he : 2*(m+1)=2*m+2 := by omega
-      rw [he,rep]
+      have he : rep Q (2*(m+1)+1)=Q++rep Q (2*m+2) := by
+        rw [show 2*(m+1)+1=(2*m+2)+1 by omega]
+        rfl
+      rw [he]
       simpa only [f,ZB,e1,Q,List.append_assoc,List.cons_append,List.nil_append] using
         frem1 L (rep Q (2*m+2)++P)
     rw [BB6.Agent48E4B2Index8.rep_odd] at h
@@ -301,7 +305,7 @@ theorem markerPrep (j k : Nat) (L : List Bool) :
   let R := rep (Q++Q) k++(Q++rep P (j+1))
   have h0 : run0 table (13+2*j+14*k) (a j (rep U (k+1)++(M++L)))=
       some (f (M++L) R) := by
-    simpa only [rep,List.append_assoc] using carryPrep j k (M++L)
+    simpa only [rep,R,List.append_assoc] using carryPrep j k (M++L)
   have h1 : run0 table 7 (f (M++L) R)=some (f (Q++([true]++L)) (Q++R)) := by
     simpa only [f,M,Q,List.append_assoc,List.cons_append,List.nil_append] using
       f011 (Q++([true]++L)) R
