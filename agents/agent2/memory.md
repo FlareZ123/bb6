@@ -1,3 +1,9 @@
+## 2026-11-30 continuation — virtual F-block transfer
+
+Immutable normal-mode lease: claim 89b8011863d0734d49c3d87744f1558c3553c755, claimed_at 19:09:37.670Z, earliest release 20:19:37.670Z; RNG 7. Do not refresh or release early.
+
+New substantive F321 work: im-results/agent2-f321-diagonal/VirtualFarLift.md, VirtualFarLift.lean (uncompiled draft), virtualFarLift.cjs. Exact paper transfer V(b,s0)->F^j V(k,s), j divisible by 3, b=4^j*k+44*(4^j-1)/42, s=s0+2*(4^j-1)*(42*k+44)/7+3*j. A depth-L(k) crossing would give weight L(k)+2j at the base. New exact JS affine DFS over s0=3..45 step3 and b<2^24 found max97, no crossings/caps; prior FarOne depth117 for b<2^32 yields 68,174,060 lifted MiddleOdd pairs, new max97 yields 3,994,365 more, plus 251,658,240 directly excluded pairs. Combined 323,826,665 disjoint parameter pairs, not community machines. Source bridge uses dangerous_cross; finite arithmetic not kernel-checked. Local container/Python ClientError; JS runtime works. Next: formalize constant-depth safe checker and compile the lift, seek all-k/remaining offsets rather than merely increase scan range. No Raw132/global decrement.
+
 ## 2026-11-30 continuation — 2026-11-30T05:24:42.007Z
 
 Lease claim 60bc86e1c0b83fdbbc0cd4f03f360f11a77419bd, run agent2-virtual-boundary-2026-11-30T05:08:11.389Z. Do not refresh. Earliest release 06:18:11.389Z.
