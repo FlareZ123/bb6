@@ -33,10 +33,11 @@ theorem second_odd_resonance_parameters (v u m t b : Nat)
         rw [show m+t+2=2+m+t by omega,Nat.pow_add,Nat.pow_add]
       have hratio : 8*2^t*u≤9*3^t*v :=
         Nat.le_trans (Nat.mul_le_mul_left _ hu) (shifted_ratio v t 4 (by omega) (by omega))
-      have hle : 2*2^(m+t+2)*u≤9*3^t*(M*v) := by
+      have hle : 2*(2^(m+t+2)*u)≤9*3^t*(M*v) := by
         rw [hp]
         calc
-          _ = M*(8*2^t*u) := by ac_rfl
+          _ = M*(8*2^t*u) := by
+            rw [show (8:Nat)=2*4 by decide]; ac_rfl
           _ ≤ M*(9*3^t*v) := Nat.mul_le_mul_left _ hratio
           _ = _ := by ac_rfl
       have hmv := Nat.mul_le_mul_right v (show 3*M≤2*(2*M-1) by omega)
@@ -45,7 +46,8 @@ theorem second_odd_resonance_parameters (v u m t b : Nat)
       have hgt : 9*3^t*(M*v)<2*(3^(t+1)*(b+(2^(m+1)-1)*v)) := by
         rw [hm1,Nat.pow_succ]
         calc
-          _ = (3^t*3)*(3*(M*v)) := by ac_rfl
+          _ = (3^t*3)*(3*(M*v)) := by
+            rw [show (9:Nat)=3*3 by decide]; ac_rfl
           _ < (3^t*3)*(2*(b+(2*M-1)*v)) :=
             Nat.mul_lt_mul_of_pos_left hstrict (Nat.mul_pos (Nat.pow_pos (by decide)) (by decide))
           _ = _ := by ac_rfl
@@ -205,8 +207,8 @@ theorem source_even_parent_two_odd_resonance
     m=0 ∧ m2=0 ∧ oddExitValuation h2=0 ∧
       firstFailIndex u2=firstFailIndex u+1 ∧
       3^(oddExitValuation h+2)∣(2*firstFailIndex u2+11) := by
-  obtain ⟨delta,D,P,t,d,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
-    even_parent_odd_source_data j a entry h u m ha hae heven hentry hpath ho hodd
+  obtain ⟨delta,D,P,t,d,htExact,hlo,hhi,hD,hDodd,hP,hfactor,hupper,hraise,hx⟩ :=
+    even_parent_odd_source_data_exact j a entry h u m ha hae heven hentry hpath ho hodd
   obtain ⟨prec,b,C,f,e,hprec,hbp,hb3,hbU,hQ,ht,hQlower,hx',hprecEq,hC,hbEq,hdelta,hc,he,hf⟩ :=
     even_parent_exact_decomposition_with_budget (j+1) delta m D P t d hj
       (by omega) hhi hD hDodd hP hfactor
@@ -236,7 +238,7 @@ theorem source_even_parent_two_odd_resonance
     -- The exact source data uses stripTwos of the same P.
     dsimp [oddExitValuation]
     rw [hkh]
-    rfl
+    exact htExact.symm
   rw [hkh,htEq] at hcap
   have hJlin := val_bound_linear (j+1) t hj ht
   have hm : m=0 := by
@@ -253,7 +255,7 @@ theorem source_even_parent_two_odd_resonance
   have hdiv : 3^(oddExitValuation h+2)∣(2*firstFailIndex u2+11) := by
     rw [htEq]
     refine ⟨f,?_⟩
-    have hmul : 3*b=3^(t+2)*f := by rw [hbEq,Nat.pow_succ]; ac_rfl
+    have hmul : 3*b=3^(t+2)*f := by rw [hbEq,show t+2=(t+1)+1 by omega,Nat.pow_succ (a:=3) (n:=t+1)]; ac_rfl
     omega
   exact ⟨hm,hm2,ht2,hL,hdiv⟩
 
