@@ -150,3 +150,25 @@ residue-tail invariant above any size threshold no greater than the
 witness n (provided it covers the authentic witness). The argument
 permits an arbitrary odd part u and as many as 21 bits of 2-primary
 precision; it does not exclude finer or non-modular invariants.
+
+## Complete minimum-depth prepared halting set
+
+The exhaustive shortest-path composition in `all-minimal.js` strengthens
+the previous single progression to an exact classification: for every odd
+n>=65, E(n,[]) halts within 42 odd-return eras iff n modulo 2^43 is one of
+
+    513678088585, 694066715017, 2893089970569,
+    7110747855241, 7797942622601.
+
+In each class the halting era is exactly 42. The checker discovers 94
+abstract tails through the minimum depth, exhausts disjoint symbolic
+residue rules (splitting M=4 into larger powers of two only when needed),
+and retains all five shortest labeled paths. Any minimum-length halt
+path must visit each tail at its BFS minimum depth: otherwise its shorter
+abstract prefix would give an abstract halt before depth 42, excluded by
+the exhaustive BFS. Compose the necessary and sufficient congruence at
+each edge; all five paths are compatible, yield modulus 2^43, and the
+positive representative of every resulting ray is already in the domain
+of each uniform rule. This covers k>=0, not just k>=1. Thus the result is
+both necessary and sufficient within the prepared domain, not merely
+five examples. Reproduce with node all-minimal.js.
