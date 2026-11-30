@@ -45,7 +45,7 @@ if [[ "$E" == 4 && "$B" == 14 ]]; then
   cp "$D/E4B14Sweep.lean" .
   python3 "$D/emit-multisweep.py" "$D/e4b14-multisweep.json" E4B14MultiSweep.lean
 fi
-if [[ "$E" == 4 && ( "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 ) ]]; then
   python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 elif [[ "$E" == 2 ]]; then
   python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
