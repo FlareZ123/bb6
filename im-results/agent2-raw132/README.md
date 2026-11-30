@@ -1,6 +1,8 @@
-# Raw132 E0=1LD/E1=1LC child
+# Raw132 E0=1LD — exact sibling coverage
 
-**Status: source-accepted Cover**
+**1LC status: source-accepted Cover. Other nine E1 children: candidate source generated, source audits pending.**
+
+See [new exact run-stack obstruction and full sibling assembly path](LD-run-stack-and-sibling-joins.md), [generation counts](LD-E1-generation.tsv), and [final assembly target](Raw132LDComplete.lean). Two incorrectly encoded hard residuals 10147/14341 have new literal proofs; the original-source bridge compiled, final adapter audit queued. Do not consume the old misencoded aliases.
 
 **Status:** the exact six-hole child Cover is source-accepted at weighted bound 100000. `BB6.Agent20Raw132LDLC.exact_cover` certifies all 25^6 = 244,140,625 literal completions of the E0=1LD/E1=1LC child.
 
