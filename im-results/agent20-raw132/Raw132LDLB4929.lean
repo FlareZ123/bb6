@@ -78,7 +78,7 @@ theorem pq (n : Nat) (T : List Bool) : run0 table (189+28*n) (P n T) = some (Q n
     simp only [List.append_assoc]
     change (⟨1, [], [false,false,false,false,false,false,false,false,false,false] ++ (rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,true,true,true,false,false,false,false,false,false,true,true,true] ++ T)))⟩ : Z0) = Q n T
     rw [h']
-    simp only [Q, List.append_assoc]
+    simp only [Q, List.append_assoc, List.cons_append, List.nil_append]
   exact H.trans (congrArg some e)
 
 /-- Exact second half, appending one marker on the untouched suffix. -/
@@ -94,7 +94,7 @@ theorem qp (n : Nat) (T : List Bool) :
     simp only [List.append_assoc]
     change (⟨1, [], [false,false,false,false,false,false,false,false,false,false,false] ++ (rep [false,false] n ++ ([false,false,false] ++ ([true,true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true,false,true,true,true] ++ T)))⟩ : Z0) = P (n+1) ([false,true,true,true] ++ T)
     rw [h']
-    simp only [P, rep, List.append_assoc]
+    simp only [P, rep, List.append_assoc, List.cons_append, List.nil_append]
   exact H.trans (congrArg some e)
 
 theorem growth (n : Nat) : run0 table (416+56*n) (family n) = some (family (n+1)) := by
