@@ -1,4 +1,4 @@
-import CarryStream
+import WeightedGate
 
 namespace Agent27.G16
 
@@ -134,7 +134,7 @@ theorem orbit_valid_mass (n : Nat) (hs : ∀ i<n, Safe (sourceOrbit i)) :
     Valid (sourceOrbit n) ∧ 2≤(sourceOrbit n).length ∧
       (sourceOrbit n).sum=19+8*n := by
   induction n with
-  | zero => decide
+  | zero => simp [sourceOrbit,Valid]
   | succ n ih =>
     have hi := ih (by intro i h; exact hs i (by omega))
     have hsafe := hs n (by omega)
@@ -158,9 +158,101 @@ theorem orbit_valid_mass (n : Nat) (hs : ∀ i<n, Safe (sourceOrbit i)) :
         rw [h] at hsum
         omega
 
+theorem valid_ordinary (s : List Nat) (h : Valid s) : OrdinaryOK s := by
+  induction s with
+  | nil => exact False.elim h
+  | cons a ys ih =>
+    cases ys with
+    | nil => trivial
+    | cons b zs =>
+      have ha : 2≤a ∧ Valid (b::zs) := h
+      exact ⟨ha.1,ih ha.2⟩
+
+theorem valid_weighted_ge (s : List Nat) (h : Valid s) :
+    2^(s.length-1) ≤ weighted s := by
+  induction s with
+  | nil => exact False.elim h
+  | cons a ys ih =>
+    cases ys with
+    | nil => simpa [weighted,Valid] using h
+    | cons b zs =>
+      have ha : 2≤a ∧ Valid (b::zs) := h
+      have ht := ih ha.2
+      have he : 2^((a::b::zs).length-1) =
+          2*2^((b::zs).length-1) := by
+        simp [List.length_cons,Nat.pow_succ,Nat.mul_comm]
+      rw [he]
+      simp only [weighted] at *
+      omega
+
+theorem valid_hit_iff_power (a b : Nat) (xs : List Nat)
+    (hv : Valid (a::b::xs)) :
+    (∃ P k : Nat, sourceTopP (a::b::xs)=some P ∧ P+2=2^k) ↔
+      ∃ j : Nat, weighted (a::b::xs)+6=2^j := by
+  have ht : 2≤a ∧ Valid (b::xs) := hv
+  have hok := valid_ordinary (b::xs) ht.2
+  constructor
+  · exact power_gate a b xs hok
+  · intro hp
+    obtain ⟨j,hj⟩ := hp
+    have hb : 2^((b::xs).length) ≤ weighted (a::b::xs) := by
+      simpa using valid_weighted_ge (a::b::xs) hv
+    have hjgt : (b::xs).length < j := by
+      by_cases hle : j≤(b::xs).length
+      · have hh : (2:Nat)^j ≤ 2^((b::xs).length) :=
+          Nat.pow_le_pow_right (by omega) hle
+        omega
+      · omega
+    let k := j-(b::xs).length
+    have hk : 1≤k := by dsimp [k]; omega
+    have hkpow : 2≤(2:Nat)^k := by
+      have hh : (2:Nat)^1≤2^k := Nat.pow_le_pow_right (by omega) hk
+      simpa using hh
+    let P := 2^k-2
+    have hP : P+2=2^k := by dsimp [P]; omega
+    refine ⟨P,k,(sourceTopP_weighted_iff a b P xs hok).mpr ?_,hP⟩
+    rw [hP,← Nat.pow_add,hj]
+    have hsum : k+(b::xs).length=j := by dsimp [k]; omega
+    rw [hsum]
+
+theorem orbit_hit_iff_weighted_power (n : Nat)
+    (hs : ∀ i<n, Safe (sourceOrbit i)) :
+    (∃ P k : Nat, sourceTopP (sourceOrbit n)=some P ∧ P+2=2^k) ↔
+      ∃ j : Nat, weighted (sourceOrbit n)+6=2^j := by
+  have hv := orbit_valid_mass n hs
+  cases h : sourceOrbit n with
+  | nil => rw [h] at hv; simp at hv
+  | cons a ys =>
+    cases ys with
+    | nil => rw [h] at hv; simp at hv
+    | cons b xs =>
+      exact valid_hit_iff_power a b xs (h ▸ hv.1)
+
+-- All-time nonhalting of the arithmetic source is exactly power avoidance
+-- of a single weighted integer on its authentic orbit.
+theorem global_safe_iff_power_avoidance :
+    (∀ n : Nat, Safe (sourceOrbit n)) ↔
+      (∀ n j : Nat, weighted (sourceOrbit n)+6 ≠ 2^j) := by
+  constructor
+  · intro hs n j hj
+    obtain ⟨P,k,hP,hk⟩ :=
+      (orbit_hit_iff_weighted_power n (by intro i hi; exact hs i)).mpr ⟨j,hj⟩
+    exact hs n P hP k hk
+  · intro h n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro P hP k hk
+      obtain ⟨j,hj⟩ :=
+        (orbit_hit_iff_weighted_power n ih).mp ⟨P,k,hP,hk⟩
+      exact h n j hj
+
 end Agent27.G16
 
 #print axioms Agent27.G16.top_valid_mass
 #print axioms Agent27.G16.carry_valid_mass
 #print axioms Agent27.G16.source_valid_mass
 #print axioms Agent27.G16.orbit_valid_mass
+
+#print axioms Agent27.G16.valid_hit_iff_power
+#print axioms Agent27.G16.orbit_hit_iff_weighted_power
+#print axioms Agent27.G16.global_safe_iff_power_avoidance
