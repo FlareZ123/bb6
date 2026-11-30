@@ -5,14 +5,39 @@
 #undef main
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 
 struct PeriodSearch : Search {
   std::size_t eventIndex=0,split=4,maxRecords=25000000,recordCount=0;
+  std::size_t maxDiskRecords=125000000,diskRecords=0;
+  uint64_t diskHits=0; I baseMass=0,periodMass=0;
+  std::string cacheDir; bool stoppedByWork=false;
   uint64_t logical=0,cacheHits=0,cacheMisses=0,periods=0;
   std::size_t target=100;
   std::string checkpoint;
   struct Cached {std::vector<I> end; Word output;};
   std::map<std::vector<I>,Cached> cache;
+  struct DiskCached {std::vector<I> end; I len,tail; std::size_t count; std::string file;};
+  std::map<std::vector<I>,DiskCached> disk;
+  I tailMass(){I z=0;for(auto x:tail)z=plus(z,x);return z;}
+  void checkMass(){if(tailMass()!=plus(baseMass,times(I(periods),periodMass)))throw std::logic_error("fixed-anchor boundary mass");}
+  Word readDisk(const DiskCached &d){
+    Word w;w.len=d.len;w.tail=d.tail;w.ev.resize(d.count);
+    std::ifstream f(d.file,std::ios::binary);
+    if(!f)throw std::runtime_error("disk cache open");
+    if(d.count)f.read(reinterpret_cast<char*>(w.ev.data()),std::streamsize(d.count*sizeof(Event)));
+    if(!f||f.peek()!=std::char_traits<char>::eof())throw std::runtime_error("disk cache read");
+    return w;
+  }
+  void storeDisk(std::vector<I> key,std::vector<I> end,const Word &w){
+    if(cacheDir.empty()||w.ev.size()>maxDiskRecords-diskRecords||disk.size()>=100000)return;
+    std::string file=cacheDir+"/"+std::to_string(disk.size())+".bin";
+    std::ofstream f(file,std::ios::binary|std::ios::trunc);
+    if(!f)throw std::runtime_error("disk cache create");
+    if(!w.ev.empty())f.write(reinterpret_cast<const char*>(w.ev.data()),std::streamsize(w.ev.size()*sizeof(Event)));
+    f.close();if(!f)throw std::runtime_error("disk cache write");
+    diskRecords+=w.ev.size();disk.emplace(std::move(key),DiskCached{std::move(end),w.len,w.tail,w.ev.size(),std::move(file)});
+  }
 
   void printEvent(I at,I Q,std::size_t size,unsigned v,I odd){
     std::cout<<"{\"type\":\"event\",\"index\":"<<eventIndex
@@ -58,6 +83,7 @@ struct PeriodSearch : Search {
       t=at;s=after(s,z.dt);reanchorTo(wanted);
     }
     checkPeriod(*s.q);
+    baseMass=plus(tailMass(),mass(s.p));periodMass=mass(*s.q);
     std::cout<<"{\"type\":\"fixed-anchor\",\"t\":\""<<dec(t)
       <<"\",\"depth\":"<<depth<<",\"index\":"<<eventIndex
       <<",\"period\":\""<<dec(s.q->len)<<"\",\"carries\":"<<s.q->ev.size()
@@ -88,18 +114,24 @@ struct PeriodSearch : Search {
   bool onePeriod(){
     const auto&w=*s.q;
     if(w.ev.size()>maxDirect-logical)return false;
-    logical+=w.ev.size();
     if(tail.size()<=split){
+      logical+=w.ev.size();
       if(!upper(w,0,t))return false;
     }else{
       std::vector<I> key(tail.begin(),tail.begin()+split);
       auto it=cache.find(key);
       if(it!=cache.end()){
-        ++cacheHits;
+        logical+=w.ev.size();++cacheHits;
         std::copy(it->second.end.begin(),it->second.end.end(),tail.begin());
         if(!upper(it->second.output,split,t))return false;
+      }else if(auto di=disk.find(key);di!=disk.end()){
+        logical+=w.ev.size();++diskHits;
+        auto out=readDisk(di->second);
+        std::copy(di->second.end.begin(),di->second.end.end(),tail.begin());
+        if(!upper(out,split,t))return false;
       }else{
-        ++cacheMisses;
+        if(work>maxWork||w.ev.size()>maxWork-work){stoppedByWork=true;return false;}
+        logical+=w.ev.size();++cacheMisses;
         auto end=key;
         Word out=run(w,end,w.ev.size(),work);
         I before=mass(w),after=mass(out);
@@ -110,12 +142,13 @@ struct PeriodSearch : Search {
         if(out.ev.size()<=maxRecords-recordCount&&cache.size()<100000){
           out.ev.shrink_to_fit();
           recordCount+=out.ev.size();cache.emplace(std::move(key),Cached{std::move(end),std::move(out)});
-        }
+        }else storeDisk(std::move(key),std::move(end),out);
       }
     }
-    t=plus(t,w.len);++periods;return true;
+    t=plus(t,w.len);++periods;checkMass();return true;
   }
   void save(){
+    checkMass();
     // A checkpoint is a complete upper state at an unrotated anchor-period boundary.
     // The original anchor must be deterministically reconstructed before resuming.
     if(!checkpoint.empty()){
@@ -129,7 +162,7 @@ struct PeriodSearch : Search {
       <<",\"t\":\""<<dec(t)<<"\",\"periods\":"<<periods
       <<",\"logical\":"<<logical<<",\"work\":"<<work
       <<",\"cacheHits\":"<<cacheHits<<",\"cacheMisses\":"<<cacheMisses
-      <<",\"cacheRecords\":"<<recordCount<<"}"<<std::endl;
+      <<",\"cacheRecords\":"<<recordCount<<",\"diskHits\":"<<diskHits<<",\"diskRecords\":"<<diskRecords<<"}"<<std::endl;
   }
   static I parse(const std::string&x){
     if(x.empty())throw std::runtime_error("empty decimal");
@@ -153,6 +186,7 @@ struct PeriodSearch : Search {
     for(std::size_t k=0;k<size;++k){if(!(row>>x))throw std::runtime_error("checkpoint tail");I a=parse(x);if(a<(k+1==size?1:2))throw std::runtime_error("checkpoint state");restored.push_back(a);}
     if(row>>x)throw std::runtime_error("checkpoint trailing data");
     tail=std::move(restored);eventIndex=i;t=parse(ts);periods=p;logical=l;
+    checkMass();
     if(eventIndex>=target)throw std::runtime_error("checkpoint already at target");
   }
   void solveCached(std::size_t wanted,const std::string&resumeFile){
@@ -167,7 +201,7 @@ struct PeriodSearch : Search {
     if(s.q->ev.empty()){std::cout<<"{\"type\":\"silent-anchor\"}"<<std::endl;return;}
     save();
     while(eventIndex<target&&logical<=maxDirect&&s.q->ev.size()<=maxDirect-logical){
-      if(!onePeriod())return;
+      if(!onePeriod()){if(stoppedByWork){save();std::cout<<"{\"type\":\"work-cutoff\"}"<<std::endl;}return;}
       if(periods%16==0)save();
     }
     save();
@@ -183,7 +217,10 @@ int main(int argc,char**argv){
   if(argc>5)g.target=std::stoull(argv[5]);
   if(argc>6)g.checkpoint=argv[6];
   std::string resumeFile=argc>7?argv[7]:"";
-  g.cap=8000000;g.maxWork=5000000000ULL;
+  if(argc>8)g.cacheDir=argv[8];
+  if(argc>9)g.maxDiskRecords=std::stoull(argv[9]);
+  if(!g.cacheDir.empty())std::filesystem::create_directories(g.cacheDir);
+  g.cap=8000000;g.maxWork=12000000000ULL;
   if(!wanted||!g.split||!g.target)throw std::runtime_error("zero argument");
   g.solveCached(wanted,resumeFile);
  }catch(const std::exception&e){std::cerr<<"STOP: "<<e.what()<<"\n";return 2;}
