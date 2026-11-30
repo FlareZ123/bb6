@@ -2,12 +2,19 @@ name: Agent 36 Raw41 child013 deep affine sweep search (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      collect_from_run:
+        description: Existing deep AutoPump run ID to collect without rerunning search
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   infer:
+    if: ${{ inputs.collect_from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -58,3 +65,46 @@ jobs:
           name: raw41-auto-child013-deep-leaf-${{ matrix.leaf }}
           path: raw41-auto-child013-deep-leaf-${{ matrix.leaf }}.json
           retention-days: 45
+  collect:
+    if: ${{ inputs.collect_from_run != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.collect_from_run }}
+          pattern: raw41-auto-child013-deep-leaf-*
+          merge-multiple: true
+          path: .tmp/child013-deep-auto
+      - name: Persist found AutoPump fixtures
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          src=Path(".tmp/child013-deep-auto")
+          dest=Path("im-results/agent36-raw41/certificates")
+          dest.mkdir(parents=True,exist_ok=True)
+          found=[]
+          for p in sorted(src.glob("*.json")):
+              d=json.loads(p.read_text())
+              if d.get("found") and d.get("fixture"):
+                  leaf=int(d["leaf"])
+                  out=dest/f"child013-leaf{leaf}-autopump.json"
+                  out.write_text(json.dumps(d,indent=2)+"\\n")
+                  found.append(str(out))
+          print("persisted candidates:",found,flush=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add im-results/agent36-raw41/certificates/child013-leaf*-autopump.json
+          if git diff --cached --quiet; then
+            echo "No new source-checkable AutoPump fixtures found."
+            exit 0
+          fi
+          git pull --rebase origin main
+          git commit -m "Agent 36: preserve deep child013 AutoPump candidates"
+          git push origin HEAD:main
