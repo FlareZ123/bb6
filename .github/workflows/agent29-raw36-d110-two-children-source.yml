@@ -28,6 +28,11 @@ on:
         required: false
         type: string
         default: "2004"
+      d112_d122_run_id:
+        description: "Optional successful D112+D122 three-live source-closure run to compose in the same D110 workspace"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -105,6 +110,10 @@ jobs:
             echo "E0=0RF finite-halting witness requires bound >= 2635."
             exit 2
           fi
+          if [[ -n "${{ inputs.d112_d122_run_id }}" && ( "${{ inputs.include_zeroLF }}" != "true" || "${{ inputs.include_zeroRF }}" != "true" ) ]]; then
+            echo "D112+D122 final composition requires the complete eight-child D110 Cover."
+            exit 2
+          fi
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile \
             im-results/agent29-raw36/generate_direct10_multi.py \
@@ -148,6 +157,22 @@ jobs:
             --inputs /tmp/a29-d110-parent-archives \
             --work /tmp/a29-d110-parent \
             --d101-run 46154682785
+      - name: Compose final three-live Raw36 interface with D110, D112 and D122
+        if: ${{ inputs.d112_d122_run_id != '' && inputs.include_zeroLF && inputs.include_zeroRF }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D112_D122_RUN: ${{ inputs.d112_d122_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$D112_D122_RUN" =~ ^[0-9]+$ ]]
+          python -m py_compile im-results/agent29-raw36/compose_parent_after_d110_d112_d122.py
+          python -u im-results/agent29-raw36/compose_parent_after_d110_d112_d122.py \
+            --d110-run "$GITHUB_RUN_ID" \
+            --d112-d122-run "$D112_D122_RUN" \
+            --d110-work /tmp/a29-d110-dual \
+            --d110-parent-work /tmp/a29-d110-parent \
+            --inputs /tmp/a29-d110-final-inputs \
+            --work /tmp/a29-d110-final
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -185,6 +210,10 @@ jobs:
             /tmp/a29-d110-parent/Raw36ParentLive6D101.olean
             /tmp/a29-d110-parent/raw36-live6-after-d101.json
             /tmp/a29-d110-parent/d101-live6-source.log
+            /tmp/a29-d110-final/raw36-parent-live3-after-d110-d112-d122.json
+            /tmp/a29-d110-final/raw36-parent-live3-after-d110-d112-d122.log
+            /tmp/a29-d110-final/modules/Raw36ParentLive3AfterD110D112D122.lean
+            /tmp/a29-d110-final/modules/Raw36ParentLive3AfterD110D112D122.olean
           if-no-files-found: warn
           retention-days: 60
       - name: Export full D110 Lean source and object closure for downstream composition
