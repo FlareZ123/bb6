@@ -1,4 +1,4 @@
-name: Agent 36 Raw41 child013 remaining affine sweep search (manual)
+name: Agent 36 Raw41 child013 deep affine sweep search (manual)
 
 on:
   workflow_dispatch:
@@ -12,11 +12,9 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix:
         include:
-          - leaf: 21
-            table: "1RB0LC_1RC---_0RD0RE_1LD1RA_0LF0LE_1LC1RB"
           - leaf: 86
             table: "1RB0LC_1RC0LF_0RD0RE_1LD1RA_1LA---_0LA1LB"
           - leaf: 167
@@ -43,19 +41,20 @@ jobs:
           assert rows[leaf]==expected, (leaf, rows[leaf], expected)
           print(f"verified child013 open leaf {leaf}: {expected}", flush=True)
           PY
-      - name: Search source-checkable affine AutoPump invariant
+      - name: Search deeper correlated affine AutoPump invariants
         env:
           LEAF: ${{ matrix.leaf }}
           TABLE: ${{ matrix.table }}
         run: |
           set -euo pipefail
           python3 im-results/agent36-raw41/probe_auto.py \
-            --leaf "$LEAF" --table "$TABLE" --seconds 95 \
-            --out "raw41-auto-child013-leaf-$LEAF.json"
-          cat "raw41-auto-child013-leaf-$LEAF.json"
+            --leaf "$LEAF" --table "$TABLE" --seconds 300 --limit 100000 \
+            --maxsteps 500 --maxsweeps 24 --maxinc 16 \
+            --out "raw41-auto-child013-deep-leaf-$LEAF.json"
+          cat "raw41-auto-child013-deep-leaf-$LEAF.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw41-auto-child013-leaf-${{ matrix.leaf }}
-          path: raw41-auto-child013-leaf-${{ matrix.leaf }}.json
+          name: raw41-auto-child013-deep-leaf-${{ matrix.leaf }}
+          path: raw41-auto-child013-deep-leaf-${{ matrix.leaf }}.json
           retention-days: 45
