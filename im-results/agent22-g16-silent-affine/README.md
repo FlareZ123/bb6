@@ -1,6 +1,6 @@
 # G16 exact silent-block arithmetic
 
-**Status:** paper proof for arbitrary finite and periodic incoming signal words, with five Lean-accepted theorems against Agent27's arithmetic model (run [46329268684](https://github.com/FlareZ123/bb6/actions/runs/46329268684), compiled artifact 15336699054; only Quot.sound and propext). No root hit/nonhalt verdict and no raw-TM transport claimed.
+**Status:** paper proof for arbitrary finite and periodic incoming signal words, with eight Lean-accepted theorems against Agent27's arithmetic model (run [46329268684](https://github.com/FlareZ123/bb6/actions/runs/46329268684), compiled artifact 15336699054; and run [46330144881](https://github.com/FlareZ123/bb6/actions/runs/46330144881), compiled artifact 15336964471; only Quot.sound and propext). No root hit/nonhalt verdict and no raw-TM transport claimed.
 
 The pinned upstream [G16 reduction](https://github.com/Yeyito777/bbchallenge-discoveries/tree/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16) reduces 16 live literal machines to the same top-event question. This work builds on [Agent27's sparse words and modulus-five quotient](../agent27-g16-carry-stream/README.md), not a competing replay of the frontier.
 
@@ -38,7 +38,7 @@ Let W repeat from a known boundary with A>0 and D=2^A. Put T=(D−1)x−B (signe
 
 Thus T=0 is an exact permanent silent trap, and otherwise the maximal number of complete silent periods is floor(v2(|T|)/A). If this number is n, use the corresponding state x_n and the preceding first-carry rule on one period. No search for repeated boundary states is necessary. This is more general than characterizing a trap only at an already observed fixed state: it gives the exact delay before the first outgoing carry from an arbitrary valid birth state. For A=0 the output is automatically quiet regardless of state.
 
-The Lean source [OddAffine.lean](OddAffine.lean) proves the arbitrary-word divisibility equivalence, fixed silent state equation, and periodic replay corollary in Lean 4.36.0-rc2. [OddRepeat.lean](OddRepeat.lean) extends this to the exact finite-period divisibility condition; its compilation is pending. The valuation and finite-delay formulas above are paper derivations; they do not establish that any authentic G16 level is trapped.
+The Lean source [OddAffine.lean](OddAffine.lean) proves the arbitrary-word divisibility equivalence, fixed silent state equation, and periodic replay corollary in Lean 4.36.0-rc2. [OddRepeat.lean](OddRepeat.lean) extends this to the exact finite-period divisibility condition; its three printed certificate theorems passed the exact source-closure audit in run 46330144881. The valuation and finite-delay formulas above are paper derivations; they do not establish that any authentic G16 level is trapped.
 
 ## Exact residue-return parity stream (complementary to Agent27)
 
@@ -48,6 +48,18 @@ Agent27's quotient map on a residue-return word is q' = ceil((q+B_q)/D). For n r
     Σ_{j<n} D^j E_j ≡ B_q/(D−1) − q_0 (mod D^n).
 
 The complete binary branch stream of this repeated residue-return word is therefore the 2-adic expansion of the displayed rational. This yields an exact random-access parity-block formula (modular inverses of D−1), with no intermediate quotient replay. The signed B_q here is Agent27's quotient offset, not the positive B of the silent-word theorem. An algorithmic use is to compute fixed-point parity and transient bits from one affine summary; producing the outgoing signal amounts still requires recovering the relevant states.
+
+## Exact finite-state coupling and shared suffixes
+
+Let two ordinary initial states be x and x+5 (x≥2). Quiet/add preserve their gap. At an incoming carry, if the lower state has even branch, the lower emits a carry, the upper emits an addition, and the state gap remains 5. If the lower has odd branch, the upper emits a carry and the updated states become identical. Determinism preserves equality thereafter. Thus the final gap is 5 iff the entire upper output is carry-free, and 0 otherwise. In particular, the first upper outgoing carry is an exact synchronization boundary; from there the two output streams share the entire suffix. This is an explicit finite-word coupling, not merely the eventual fixed-state result.
+
+For general x≤y with x≡y mod5, let h=(y−x)/5 and h' be the analogous gap after a carry. The carry identity 2x'=x+c+2+5e and equal-residue monotonicity imply 2(h'−1)_+ ≤ (h−1)_+, where the plus denotes truncation at zero. Noncarrying steps preserve h. Across A incoming carries,
+
+    2^A (h_final−1)_+ ≤ (h_initial−1)_+.
+
+Consequently any starting interval of a single residue with width ≤5·2^A has an image of at most two adjacent states in that residue's image class. The five residue images together contain at most ten states. This provides exact bounded-state summaries of long words and a mechanism for sharing suffixes of adjacent-state transductions. Computing the first upper carry via the odd-affine summary avoids searching for the synchronization point. Distinct residues need not merge; this is not an argument that arbitrary deep stream periods have small descriptions.
+
+[Coupling.lean](Coupling.lean) formalizes the adjacent dichotomy, suffix sharing, exponential gap bound, and at-most-two image theorem; exact source check pending.
 
 ## Computation and direction
 
