@@ -108,9 +108,12 @@ theorem central_strip_many {k s r c h j a d A D : Nat}
   have hb := leading_band hc h0 hs hj hf hD hd
   dsimp only at hb
   rw [show 24*k+21+6=24*k+27 by omega] at hb
+  change P<5*((24*k+27)*j)
   rcases hb with ⟨_,hcount⟩ | ⟨_,_,hoff⟩
-  · omega
-  · omega
+  · change 52*P≤21*((24*k+27)*j)+504*k+570+42*s at hcount
+    omega
+  · change 14*s+168*k+204≤8*P at hoff
+    omega
 
 theorem source_central_strip_many {k s r c A D : Nat}
     (hc : c=1∨c=2) (hs : SourceInterior r c A D)
