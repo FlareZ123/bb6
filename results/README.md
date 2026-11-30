@@ -25,6 +25,8 @@ The accepted **Canonical37** chain extends [Canonical38](2026-11-28-canonical38-
 
 ## Structural results on unresolved roots
 
+- **[Raw139 final E1=1RB/C1 code-22 hard leaf: exact double-pump nonhalting](2026-11-30-raw139-code22-double-pump-nonhalting.md)** — unconditional source-accepted Lean Cover for all 25 completions of `[7,17,11,21,14,22,24,16,3,7,18,8]` (run 46403626124, artifact 15371592345). The 48-prefix and 18-phase certificate uses two simultaneous loops, gives exact quadratic primitive time and linear tape growth, and resolves the last identified mathematical obstruction in the E1=1RB C1 candidate banks. Whole-cylinder graft and parent composition remain separate pending checks; no Raw139 or global Canonical decrement.
+
 - [F321: no eventually periodic authentic branch itinerary](2026-11-29-f321-no-eventual-periodic-itinerary-agent2.md) — all fixed-word periods, including arbitrarily long mixed High/Far words and reset-containing words, are excluded for an infinite authentic run. The affine-growth and odd-period lemmas are locally source-kernel checked; the even-period and reset arguments are paper proofs. F321 and the Raw132 parent remain open.
 
 - [F321: no Presburger inductive safety invariant](2026-11-29-f321-no-presburger-inductive-safety-agent2.md) — exact congruence steering and terminal-ray lifting, combined with aperiodicity, exclude every finite affine/congruence inductive set containing the authentic seed. Paper proof; a non-Presburger or nonuniform certificate remains possible. No root verdict or global decrement.
