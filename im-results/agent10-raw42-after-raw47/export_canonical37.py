@@ -220,7 +220,8 @@ def reconstruct_canonical41_extra(output: Path) -> Path:
     template = template_path.read_text(encoding="utf-8")
     assert "namespace BB6.Agent2Canonical46SevenReady" in template
     assert "noncomputable def roster46" in template and "theorem count46 : roster46.length = 46" in template
-    assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in template
+    normalized_template = " ".join(template.split())
+    assert "readyParents : List PartialMachine := [p106, p79, p83, p85, p69, p73, p78]" in normalized_template
     sys.path.insert(0, str(template_path.parent))
     import resume_ready_union
     import extra_ready_union
