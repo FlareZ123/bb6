@@ -11,6 +11,11 @@ on:
         required: true
         default: "2"
         type: string
+      far_overrides:
+        description: Optional comma-separated original-index:validated-DFA-code overrides for child013
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -23,12 +28,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.index != '13' }}
         with:
           github-token: ${{ github.token }}
           run-id: 46082958378
           name: raw41-batch-auto-${{ inputs.shard }}
           path: .tmp/raw41-source-auto
       - name: Generate exact canonical proof plus all symbolic invariants
+        env:
+          FAR_OVERRIDES: ${{ inputs.far_overrides }}
         run: |
           set -euo pipefail
           extra=()
@@ -66,13 +74,34 @@ jobs:
               --manual "21:Raw41New021UnaryPair:(BB6.Agent36Raw41Child021.table true):BB6.Agent36Raw41Child021.never21" \
               --out .tmp/raw41-target-21-auto
             test "$(python3 -c 'import json;print(json.load(open(".tmp/raw41-target-21-auto/summary.json"))["remaining_after_manual"])')" = 0
+          elif [ '${{ inputs.index }}' = 13 ]; then
+            for fixture in im-results/agent36-raw41/certificates/child013-*-autopump.json; do
+              if [ -f "$fixture" ]; then extra+=(--auto-json "$fixture"); fi
+            done
+            if [ -n "$FAR_OVERRIDES" ]; then extra+=(--far-override "$FAR_OVERRIDES"); fi
+            extra+=(--manual "0:Raw41New013BlockTransfer:(BB6.Agent36Raw41Child013BlockTransfer.table .lc):(BB6.Agent36Raw41Child013BlockTransfer.never .lc)")
+            extra+=(--manual "1:Raw41New013BinaryCarry:BB6.Agent36Raw41Child013BinaryCarry.table:BB6.Agent36Raw41Child013BinaryCarry.never")
+            extra+=(--manual "2:Raw41New013BlockTransfer:(BB6.Agent36Raw41Child013BlockTransfer.table .ld):(BB6.Agent36Raw41Child013BlockTransfer.never .ld)")
+            extra+=(--manual "3:Raw41New013BlockTransfer:(BB6.Agent36Raw41Child013BlockTransfer.table .lf):(BB6.Agent36Raw41Child013BlockTransfer.never .lf)")
+            extra+=(--manual "10:Raw41New013Leaf10:BB6.Agent36Raw41Child013Leaf10.table:BB6.Agent36Raw41Child013Leaf10.never")
+            extra+=(--manual "48:Raw41New013Leaf48:BB6.Agent36Raw41Child013Leaf48.table:BB6.Agent36Raw41Child013Leaf48.never")
+            extra+=(--manual "115:Raw41New013Leaf115119:(BB6.Agent36Raw41Child013Leaf115119.table false):(BB6.Agent36Raw41Child013Leaf115119.never false)")
+            extra+=(--manual "119:Raw41New013Leaf115119:(BB6.Agent36Raw41Child013Leaf115119.table true):(BB6.Agent36Raw41Child013Leaf115119.never true)")
+            extra+=(--manual "223:Raw41New013Leaf223:BB6.Agent36Raw41Child013Leaf223.table:BB6.Agent36Raw41Child013Leaf223.never")
+            python3 im-results/agent36-raw41/close_candidate.py \
+              --index 13 --dfa 5 --time 900 --min-bound 1500 \
+              --out .tmp/raw41-target-13-auto "${extra[@]}"
           else
             python3 im-results/agent36-raw41/close_auto_batch.py \
               --batch "$batch" \
               --index ${{ inputs.index }} \
               --out .tmp/raw41-target-${{ inputs.index }}-auto "${extra[@]}"
           fi
-          ls -lh .tmp/raw41-target-${{ inputs.index }}-auto/lean/
+          if [ -d ".tmp/raw41-target-${{ inputs.index }}-auto/lean" ]; then
+            ls -lh ".tmp/raw41-target-${{ inputs.index }}-auto/lean/"
+          else
+            cat ".tmp/raw41-target-${{ inputs.index }}-auto/summary.json"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
