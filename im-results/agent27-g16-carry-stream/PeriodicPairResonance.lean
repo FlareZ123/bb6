@@ -94,7 +94,7 @@ theorem late_periodic_exception (H N p b r j : Nat)
     simp only [Int.pow_succ,Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at h ⊢
     have hw' := congrArg (fun x:Int => 2*x) hw
     simp only [Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at hw'
-    omega
+    grind
   obtain ⟨C,hC,hA⟩ := phase_odd_factor N r hN hr W V l htr
   have hA' : A=(2:Int)^r*C := by simpa [A, hH] using hA
   have hmain' : L=(H:Int)*(2:Int)^j+(2:Int)^(b+r)*C := by
@@ -111,7 +111,7 @@ theorem late_periodic_exception (H N p b r j : Nat)
     dsimp [A] at h
     dsimp [z,y]
     simp only [Int.pow_succ,Int.mul_add,Int.mul_sub,Int.sub_mul,Int.mul_neg,Int.neg_mul,Int.mul_assoc,Int.mul_left_comm,Int.mul_comm,Int.mul_one,Int.one_mul] at h ⊢
-    omega
+    grind
   have hZ : z+V=(2:Int)^r*y := by dsimp [z]; omega
   have hn : (H:Int)≠0 := by omega
   have hLf : (H:Int)*(F+1-2*U+l+(2:Int)^(p+1)*z)=(H:Int)*0 := by
