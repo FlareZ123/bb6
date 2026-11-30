@@ -1,0 +1,199 @@
+name: Raw30 parallel proof DAG
+run-name: "Raw30 parallel ${{ inputs.branch }} source=${{ inputs.source_ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        type: choice
+        options: [OneLBZeroLE, OneLBOneLE]
+        required: true
+      source_ref:
+        type: string
+        required: true
+        description: Exact source commit containing the candidate and checker
+      shard_count:
+        type: number
+        default: 24
+      shard_target:
+        type: number
+        default: 80
+      budget_seconds:
+        type: number
+        default: 1500
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare once, including checked base and hard leaf modules
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHILD: ${{ inputs.branch }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30
+          d=im-results/agent32-raw30
+          mkdir -p "$w/deps" "$w/hard"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30/deps.zip' | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          rm "$w/deps.zip"
+          for f in zeroLD-tools packed-tools extension-tools; do tar -xJf "$d/$f.tar.xz" -C "$w"; done
+          tar -xJf "$d/hard-core.tar.xz" -C "$w/hard"
+          cp "$w/hard/Raw30Counter2608.lean" "$w/"
+          cp im-results/agent13-raw120-late1341/PackedZipper.lean "$w/"
+          cp im-results/agent3-tnf-raw120/PackedCycle.lean "$w/"
+          cp "$d/"{compact_packed.py,build_dag_shard.py,shard_checkpoint.py,dag_partition.py,merge_dag_shards.py,Raw30ZeroLBJoin.lean,run_fast.cpp,replay_run.py,BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30OneLBRecursiveGrowth.lean} "$w/"
+          cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
+          cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
+          cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
+          cd "$w"
+          python3 compact_packed.py
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('run_extended.sh')
+          s=p.read_text()
+          old='python3 build_dag.py proof "${JOBS:-2}"'
+          assert s.count(old)==1
+          p.write_text(s.replace(old, 'echo "Prepared exact generated DAG"; exit 0'))
+          PY
+          bash run_extended.sh "$CHILD" 2>&1 | tee prepare.log
+          test -s proof/modules.json
+          test -z "$(find proof -name '*.olean' -print -quit)"
+          tar --zstd -cf /tmp/raw30-prepared.tar.zst -C /tmp raw30
+      - id: plan
+        env:
+          SHARD_COUNT: ${{ inputs.shard_count }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          n=int(os.environ['SHARD_COUNT'])
+          assert 1<=n<=64
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps(list(range(n))),file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw30-prepared-dag
+          path: /tmp/raw30-prepared.tar.zst
+          compression-level: 0
+          retention-days: 30
+  shard:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        index: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw30-prepared-dag
+          path: /tmp/raw30-input
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile bounded import-closed shard
+        env:
+          SOURCE_REF: ${{ inputs.source_ref }}
+          CHILD: ${{ inputs.branch }}
+          COMPACT: 'true'
+          SHARD_INDEX: ${{ matrix.index }}
+          SHARD_COUNT: ${{ inputs.shard_count }}
+          SHARD_TARGET: ${{ inputs.shard_target }}
+          SHARD_WALL_SECONDS: ${{ inputs.budget_seconds }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          tar --zstd -xf /tmp/raw30-input/raw30-prepared.tar.zst -C /tmp
+          cd /tmp/raw30
+          python3 build_dag_shard.py proof 2 "$SHARD_INDEX" "$SHARD_COUNT" "$SHARD_TARGET" 2>&1 | tee shard.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-${{ inputs.branch }}-parallel-shard-${{ matrix.index }}
+          path: |
+            /tmp/raw30/proof/*.olean
+            /tmp/raw30/proof/shard-plan.json
+            /tmp/raw30/proof/shard-checkpoint.json
+            /tmp/raw30/shard.log
+          retention-days: 30
+      - name: Require complete shard before automatic composition
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/raw30/proof/shard-checkpoint.json')
+          assert p.exists() and json.loads(p.read_text())['complete'], 'Partial shard saved; resume exact plan'
+          PY
+  assemble:
+    needs: [prepare, shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw30-prepared-dag
+          path: /tmp/raw30-input
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Merge exact shards and kernel-check original child root
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          CHILD: ${{ inputs.branch }}
+          COMPACT: 'true'
+          SHARD_COUNT: ${{ inputs.shard_count }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          tar --zstd -xf /tmp/raw30-input/raw30-prepared.tar.zst -C /tmp
+          cd /tmp/raw30
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > artifacts.json
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          prefix='raw30-'+os.environ['CHILD']+'-parallel-shard-'
+          rows=[r for r in json.loads(Path('artifacts.json').read_text())['artifacts'] if r['name'].startswith(prefix)]
+          assert len(rows)==int(os.environ['SHARD_COUNT'])
+          assert {int(r['name'][len(prefix):]) for r in rows}==set(range(len(rows)))
+          Path('ids.txt').write_text(';'.join(str(r['id']) for r in rows))
+          assert all(r['digest'].startswith('sha256:') for r in rows)
+          Path('digests.txt').write_text(';'.join(r['digest'][7:] for r in rows))
+          PY
+          python3 merge_dag_shards.py proof "$(cat ids.txt)" "$(cat digests.txt)" 2>&1 | tee check.log
+          python3 build_dag.py proof 2 2>&1 | tee -a check.log
+          (cd proof; export LEAN_PATH=.:..:../deps; lean -o "Raw30${CHILD}Root.olean" "Raw30${CHILD}Root.lean") 2>&1 | tee -a check.log
+          if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+          grep -F "BB6.Agent32Raw30${CHILD}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-packed-${{ inputs.branch }}
+          path: |
+            /tmp/raw30/proof/
+            /tmp/raw30/*.lean
+            /tmp/raw30/*.olean
+            /tmp/raw30/*.tsv
+            /tmp/raw30/*.ngram
+            /tmp/raw30/*.run
+            /tmp/raw30/check.log
+          retention-days: 30
