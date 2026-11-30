@@ -44,7 +44,8 @@ theorem rooted_halts_iff (m t : SimpleMachine) (R : Rel) (radius limit ratio : N
       by_cases h : a<n
       · exact h
       · have alive := RosterMerge.prefix_live m a n _ x hx (by omega)
-        simp [alive] at hn
+        have dead := hn.1
+        simp [alive] at dead
     have he : a+(n-a)=n := by omega
     have hn' := (halt_after_prefix m _ a x hx (n-a)).mp (he.symm ▸ hn)
     obtain ⟨k,hk⟩ := hh.mp ⟨n-a,(prepared_halt_iff m x _).mpr hn'⟩
@@ -54,7 +55,8 @@ theorem rooted_halts_iff (m t : SimpleMachine) (R : Rel) (radius limit ratio : N
       by_cases h : b<n
       · exact h
       · have alive := RosterMerge.prefix_live t b n _ y hy (by omega)
-        simp [alive] at hn
+        have dead := hn.1
+        simp [alive] at dead
     have he : b+(n-b)=n := by omega
     have hn' := (halt_after_prefix t _ b y hy (n-b)).mp (he.symm ▸ hn)
     obtain ⟨k,hk⟩ := hh.mpr ⟨n-b,(prepared_halt_iff t y _).mpr hn'⟩
