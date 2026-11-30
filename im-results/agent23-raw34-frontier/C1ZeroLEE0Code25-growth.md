@@ -1,6 +1,6 @@
 # E0=25: ten residuals share a two-counter growth proof
 
-**Status:** exact paper-level all-time argument, with 3,060 independent finite transition checks. No Lean acceptance or aggregate E0=25 Cover claimed. This is the Raw34 D1=1RD, C1=0LE branch. The ten IDs below were previously recorded as unsuccessful pump-search targets in the owning agent memory; this proof does not repeat the earlier FAR or pump search.
+**Status:** source-accepted exact all-time argument and complete E0=25 weighted Cover at 2374. The ten-machine certificate and all other capped residuals are included in [successful CI run 46325360998](https://github.com/FlareZ123/bb6/actions/runs/46325360998), artifact 15335888872 (66,826 split nodes, 1,356 capped rows). This Cover has been consumed by the locally kernel-checked [Live17 reducer](Raw34D1RDC1ZeroLELive17.lean). This is the Raw34 D1=1RD, C1=0LE branch. The ten IDs below were previously recorded as unsuccessful pump-search targets in the owning agent memory; this proof does not repeat the earlier FAR or pump search.
 
 ## Exact tables and certificate
 
@@ -61,4 +61,4 @@ Substitute j=n+1, add the main-phase cost and type I's two initial moves. Both t
 
 The companion [check-e0-25-growth.mjs](check-e0-25-growth.mjs) uses an explicit integer-address tape, independently of the discovery zipper simulator. It tests the exact blank entry, 40 full returns, 225 interior (j,r) transitions, and 40 final transitions per table; 3,060 total. The finite check is a useful arithmetic/identity falsifier, **not** the justification of the unbounded quantifier; that is the phase argument above.
 
-Formalize the shared phase in the existing `SweepPumping.lean` semantics: D1 is a one-symbol right sweep; type I E1/A1 is a two-symbol left sweep; type II E1 is a one-symbol left sweep. Four setup cases and two exit cases are fixed local runs. Export one `never` per exact table using `never_of_growth`, add an exact-table check to the eventual E0=25 ExtraCert generator, and reuse the existing manual Raw34 source gate. Do not count these ten as source-accepted before that gate compiles and audits the axiom profile. Do not rerun discovery on them. Row 17244 and any other unclassified E0=25 residuals remain open.
+The shared phase is formalized in `Agent23C1ZeroLEE0Code25Ten.lean` using exact source sweeps and `never_of_growth`. The complete E0=25 generator incorporates it together with the other exact certificates, including row 17244, and passed the standard-axiom audit in the source gate above. No E0=25 residual remains for this Cover. The enclosing parent still has seventeen outstanding branches in Live17; this does not establish BB(6).
