@@ -1063,16 +1063,16 @@ jobs:
           work=/tmp/a10-raw112-after-raw39
           python tools/canonical37_export_checkpoint.py create \
             --work "$work" \
-            --output "$work/canonical37-export-checkpoint" \
+            --output "/tmp/canonical37-export-checkpoint" \
             --run-id "$GITHUB_RUN_ID" \
             --source-revision "$GITHUB_SHA"
-          du -sh "$work/canonical37-export-checkpoint"
+          du -sh "/tmp/canonical37-export-checkpoint"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.checkpoint_canonical37.outcome == 'success' }}
         continue-on-error: true
         with:
           name: canonical37-sweep-extension-export-checkpoint
-          path: /tmp/a10-raw112-after-raw39/canonical37-export-checkpoint/
+          path: /tmp/canonical37-export-checkpoint/
           if-no-files-found: error
           compression-level: 1
           retention-days: 7
