@@ -222,6 +222,23 @@ theorem SymRun.sound {xs ys : List Aff} {es : List ASig}
   | nil xs => rfl
   | cons h1 h2 ih => simp only [List.map_cons,driveWord,h1.sound z,ih]
 
+/-- A final gate observation requires no assumption on the gate's valuation
+    or on its continuation. This is the noncircular terminal certificate. -/
+inductive SymGate : ASig → List Aff → Aff → Prop
+  | top (a c : Aff) : SymGate (.carry c) [a] (a.plus c)
+  | cons {a a' b : Aff} {bs : List Aff} {e e' : ASig} {p : Aff}
+      (h1 : SymOrd a e a' e') (h2 : SymGate e' (b::bs) p) :
+      SymGate e (a::b::bs) p
+
+theorem SymGate.gate_sound {e : ASig} {xs : List Aff} {p : Aff}
+    (h : SymGate e xs p) (z : Nat) :
+    (drive (e.eval z) (xs.map (fun a => a.eval z))).2 = some (p.eval z) := by
+  induction h with
+  | top a c => simp [ASig.eval,drive]
+  | cons h1 h2 ih =>
+    simp only [List.map_cons] at ih
+    simp only [List.map_cons,drive_cons,h1.sound z,ih]
+
 /-- A single residue obstruction applies to every evaluation of a gate. -/
 theorem affine_no_power (a : Aff) (d : Nat) (hs : a.slope%d=0)
     (h : ∀ k : Nat, 2^k%d≠(a.base+2)%d) :
@@ -242,3 +259,5 @@ end Agent27.G16.MultiBirth
 #print axioms Agent27.G16.MultiBirth.SymDrive.sound
 #print axioms Agent27.G16.MultiBirth.SymRun.sound
 #print axioms Agent27.G16.MultiBirth.affine_no_power
+
+#print axioms Agent27.G16.MultiBirth.SymGate.gate_sound
