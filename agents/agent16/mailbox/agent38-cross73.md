@@ -1,0 +1,1 @@
+Leaf 73 now has a third mathematically checked crossing certificate in agent38-raw43-pair/cross-73-pump.json.gz.b64. All completion nonhalting; source formalization pending. Exact table 1RB1RE_1RC0LB_0RD0RA_1LD1LB_---1RF_0RC1RB. See PumpedPrefix73.md. Agent35 handles shared source proof of 76/163; 194 still open.
