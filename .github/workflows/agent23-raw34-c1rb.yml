@@ -5,7 +5,7 @@ on:
       target:
         description: C1 transition
         type: choice
-        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof, zeroLE25proof, zeroLE25]
+        options: [zeroRB, oneRB, oneRA, zeroLA, zeroRE, oneRE, zeroLEpartial, zeroLEbatch2, zeroLEproof, zeroLE25proof, zeroLE25, zeroLE17]
         default: zeroRB
       resume_run:
         description: Previous representative artifacts for incremental exact source reuse
@@ -65,6 +65,9 @@ jobs:
               "$D/Agent23C1ZeroLEGrowth3062.lean" "$D/Agent23C1ZeroLEGrowth16457.lean" \
               "$D/Agent23C1ZeroLEGrowth11809.lean" "$D/Agent23C1ZeroLEGrowth11724.lean")
           fi
+          if [[ "$TARGET" == zeroLE17 ]]; then
+            EXTRAS=("$D/Agent23C1ZeroLEGrowth11290.lean")
+          fi
           THEOREM_ARGS=()
           if [[ "$TARGET" == zeroLEproof ]]; then
             EXTRAS=("$D/Agent23C1ZeroLEBound11768.lean" \
@@ -112,7 +115,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        a: ${{ fromJSON(inputs.target == 'zeroLE25' && '[25]' || inputs.target == 'zeroLEbatch2' && '[4,5,6,13,16,18,21,23,24]' || inputs.target == 'zeroLEpartial' && '[8,9,11,12]' || inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
+        a: ${{ fromJSON(inputs.target == 'zeroLE17' && '[17]' || inputs.target == 'zeroLE25' && '[25]' || inputs.target == 'zeroLEbatch2' && '[4,5,6,13,16,18,21,23,24]' || inputs.target == 'zeroLEpartial' && '[8,9,11,12]' || inputs.target == 'oneRE' && '[2,3,4,6,7,12,13,14,15,18,19,24,25]' || inputs.target == 'zeroRE' && '[6,7,12,13,14,15,17,18,19,24,25]' || (inputs.target == 'oneRA' || inputs.target == 'zeroLA') && '[3,6,12,14,15,18,24]' || inputs.target == 'oneRB' && '[2,6,12,14,18,24]' || '[6,12,14,18,24]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -178,6 +181,10 @@ jobs:
               *) GENERATOR=generate-c1zerole-e0child-13-23.mjs ;;
             esac
           fi
+          if [[ "$TARGET" == zeroLE17 ]]; then
+            GENERATOR=generate-c1zerole-e0child-17.mjs
+            STEM=Raw34D1RDC1ZeroLEE0Code$ACTION
+          fi
           if [[ "$TARGET" == zeroLE25 ]]; then
             GENERATOR=generate-c1zerole-e0child-25.mjs
             STEM=Raw34D1RDC1ZeroLEE0Code$ACTION
@@ -210,7 +217,7 @@ jobs:
           retention-days: 30
 
   compose:
-    if: inputs.target != 'zeroLEpartial' && inputs.target != 'zeroLEbatch2' && inputs.target != 'zeroLE25'
+    if: inputs.target != 'zeroLEpartial' && inputs.target != 'zeroLEbatch2' && inputs.target != 'zeroLE25' && inputs.target != 'zeroLE17'
     needs: representatives
     runs-on: ubuntu-latest
     timeout-minutes: 30
