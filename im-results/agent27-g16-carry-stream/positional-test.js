@@ -31,3 +31,15 @@ for(let t=1;t<=n;t++){
   v=a.v;s=b.s;
   if(t===n)console.log("PASS "+n+" source states, "+events+" top events");
 }
+
+let seed=123456789,hits=0,tops=0;
+function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;}
+for(let i=0;i<50000;i++){
+  let n=2+rnd(14),s=Array.from({length:n},(_,j)=>BigInt((j===n-1?1:2)+rnd(400)));
+  let a=step(prefix(s)),b=direct(s);
+  assert.equal(a.hit,b.hit);assert.equal(a.P,b.P);
+  if(a.P!==undefined)tops++;
+  if(a.hit){hits++;continue;}
+  assert.deepEqual(unprefix(a.v),b.s);
+}
+console.log("PASS 50000 generated valid stacks, "+tops+" top events, "+hits+" hits");
