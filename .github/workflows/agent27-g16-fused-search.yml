@@ -1,6 +1,16 @@
 name: Agent 27 G16 fused stream search
 on:
   workflow_dispatch:
+    inputs:
+      carries:
+        description: Direct anchor-carry limit
+        default: '500000000'
+      cap:
+        description: Maximum materialized carry records per lift
+        default: '4000000'
+      work:
+        description: Total lifting work limit
+        default: '1000000000'
 permissions:
   contents: read
 jobs:
@@ -13,9 +23,13 @@ jobs:
         run: g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/native.cpp -o /tmp/g16
       - name: Search
         shell: bash
+        env:
+          G16_CARRIES: ${{ inputs.carries }}
+          G16_CAP: ${{ inputs.cap }}
+          G16_WORK: ${{ inputs.work }}
         run: |
           set -o pipefail
-          timeout 420s /tmp/g16 100 4000000 500000000 1000000000 2>&1 | tee /tmp/g16-log.jsonl
+          timeout 420s /tmp/g16 100 "$G16_CAP" "$G16_CARRIES" "$G16_WORK" 2>&1 | tee /tmp/g16-log.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
