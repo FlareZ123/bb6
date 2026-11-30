@@ -1,0 +1,11 @@
+# Raw133 E0=0RD / D1=1RD: exact first cut and deep closure
+
+**Original-source local Lean result:** the six-hole cylinder `1RB---1RC---0RD---1LE1RD0RD---------` first queries E1 after seven primitive transitions. Its initial support is A–E. Eight E1 ordinary moves into D/E are universally nonhalting, since after three blank steps the state enters the forward-closed set {D,E}. The exact E1=0LB branch also closes by a right-side translated cycle (entry 8, period 5, boundary 2). The E1 halt is handled by the checked weighted first-hole rule.
+
+[Raw133_0Rd_1RdFirstCut.lean](Raw133_0Rd_1RdFirstCut.lean) proves the exact remaining list of 15 five-hole cylinders, of physical mass 146,484,375 = 15·25^5 (60% of the original six-hole mass), together with a conditional join at every weighted threshold T ≥ 1000. This closes the other 40% in the weighted sense, including the E1 immediate-halt cylinder; no full six-hole Cover is claimed yet.
+
+The source base is [Raw133_0Rd_1RdBase.lean](../agent1-multiparent-cut/Raw133_0Rd_1RdBase.lean). Both modules compiled with Lean 4.36.0-rc2 against the accepted Raw133 dependency artifact 15316015110 (SHA-256 84ec04ee076bac9f0cc11545ddeab9af6b64e3f75a56c2beef69b7a7ad746811). Git blob identities of the compiled base and cut are 20325feb5938130cfeeb359d78f946014b46324f and da030b48fd542f8ecbba4f9f94674f3813c5346e, verified against remote files. The five printed theorems use only propext, Quot.sound and (for the weighted cut) Classical.choice.
+
+## Deep-cut next proof edge
+
+The existing multiParentCut dispatcher has target parent `raw133_0rd_1rd`: six holes, cap/weighted bound 1000, native late-state closure, FAR and block-RLE with context quotient. The exact source gate [46327265807](https://github.com/FlareZ123/bb6/actions/runs/46327265807) is dispatched at source revision 66070d0f4b69bd466e63496555df7244e8fcf86d. A local exploratory run of the shared side-cycle algorithm with late-state closure found 18,716 unresolved leaves of physical mass 3,105,500; this is discovery only. The formal generated root must independently check all certificates and publish its exact remaining list or unconditional parent_cover. Do not consume this child into the nine-child E0=0RD join before the latter is source-accepted. The other Raw133 obligations and global roster remain unchanged.
