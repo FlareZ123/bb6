@@ -61,3 +61,16 @@ and followed by any tail has the same prepared halt query 11097. Taking a canoni
 This sharpens the required invariant: no predicate that contains an entire ordinary-word cylinder of this form can establish all-time nonhalting. The actual seed has not been shown to reach any member of the hazard cone.
 
 The symbolic derivation above has not yet been transcribed into a kernel-checked Lean theorem in this incarnation; [hazard_family.js](hazard_family.js) independently checks the exact two return words, two clocks and halt formula for 180 diverse parameter choices. Those checks corroborate the derivation but are not its proof.
+
+## Two more direct parametric hazard cones
+
+For every a,b,m ≥ 0 and every positive tail t, let H_m = 1^(6m+2) 0. The following marker-five words halt exactly at the given primitive query, counting the undefined last query:
+
+| Input | Exact halt query |
+|---|---|
+| B^a H_m t | 28 + 30a + 14m |
+| B^a C B^b X H_m t | 154 + 30(a+b) + 14m |
+
+Proof: after the initial merge (16 steps), scan a stable B blocks (30a). In the first case the remaining H_m t is in augmented mode. Its run length is 6m+5 after the three carried ones. triplePump with 2m+1 consumes 6m+3 ones, costs 14m+7, and leaves the two-one/one-zero/one hazard. d0Hazard costs 5 queries. In the second case C first consumes 71 steps and enters plain mode. The B^b X sequence costs 55+30b and enters augmented mode, exactly as in the third attempted return above. Apply the same triplePump and hazard argument. These uniform equations are derived from the same source-proved lemmas; no assumption on subsequent tail bits beyond its initial one is necessary.
+
+Independent primitive simulation checked 480 parameter/tail combinations for the two formulas. These cones can seed exact backward reachability independently of the earlier two-return family. For the sharp ordinary cylinder, the simulator additionally verifies that every state-D empty-left configuration has head position ≤1, so all marker tests inspect cells within the preserved region; the arbitrary-tail extension cannot introduce extra marker returns.
