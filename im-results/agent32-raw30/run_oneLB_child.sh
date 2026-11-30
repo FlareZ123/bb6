@@ -11,6 +11,9 @@ case "$label" in
   OneLBOneRA) root="1RB---1RC1RA0RD1LB1LB---------------"; nodes=111829; open=2493; ng=2138; runs=353 ;;
   OneLBZeroRE) root="1RB---1RC0RE0RD1LB1LB---------------"; nodes=187993; open=4256; ng=4132; runs=123 ;;
   OneLBOneLA) root="1RB---1RC1LA0RD1LB1LB---------------"; nodes=230345; open=3907; ng=3435; runs=453 ;;
+  OneLBZeroLE) root="1RB---1RC0LE0RD1LB1LB---------------"; nodes=718297; open=17979; ng=17132; runs=831 ;;
+  OneLBOneLE) root="1RB---1RC1LE0RD1LB1LB---------------"; nodes=901057; open=25774; ng=23803; runs=1957 ;;
+  OneLBOneRE) root="1RB---1RC1RE0RD1LB1LB---------------"; nodes=286945; open=8396; ng=7977; runs=408 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -57,32 +60,8 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == OneLBOneLA ]]; then
-  cat > hard-runs.manifest <<'EOF'
-1RB0LA1RC1LA0RD1LB1LB0RE0RF0LB0LA--- 6 5 2
-1RB0LA1RC1LA0RD1LB1LB0RE1RF0LB0RC--- 6 5 2
-1RB0LA1RC1LA0RD1LB1LB0RE1RF0LB1RC--- 6 5 2
-1RB0LA1RC1LA0RD1LB1LB0RE1RF0LF1RC--- 6 5 2
-1RB0LA1RC1LA0RD1LB1LB1RE0RF0LE1RA--- 3 4 2
-1RB0LA1RC1LA0RD1LB1LB1RE0RF0RB1RA--- 4 4 2
-1RB0LA1RC1LA0RD1LB1LB1RE0RF1RB1RA--- 3 4 2
-EOF
-  j=0
-  while read -r table k t m; do
-    name="OneLBOneLARun$j"
-    python3 alternating_run_cert.py "$table" "$k" "$t" "$m" "$name" 20000 run
-    "$LEAN" -o "Raw30$name.olean" "Raw30$name.lean"
-    echo "$table Raw30$name BB6.Agent32Raw30$name.M0 safe" >> extra-child.manifest
-    j=$((j+1))
-  done < hard-runs.manifest
-  while read -r id table; do
-    if ! grep -q "^$table " hard-runs.manifest; then
-      ./discover "$table" 20000 8 late-candidate
-      test "$(wc -l < late-candidate.tsv)" = 1
-      awk '$3 != 0 {print}' late-candidate.tsv >> "$prefix-late.tsv"
-    fi
-  done < "$prefix.final"
-  test "$(wc -l < "$prefix-late.tsv")" = 12
+elif [[ "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+  bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 alternating_run_cert.py 1RB0RA1RC0RE0RD1LB1LB---1RA0LF1LE1LF 4 3 8 OneLBZeroREAlt
   "$LEAN" -o Raw30OneLBZeroREAlt.olean Raw30OneLBZeroREAlt.lean
