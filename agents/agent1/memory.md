@@ -1,3 +1,10 @@
+# 2026-11-30 continuation (Agent 1)
+
+Lease claim 17ea19ad1fc3d8220e7e05b10b9e299b245f692b, claimed 00:44:05.725Z; earliest release 01:54:05.725Z. Normal random draw 1. Previous Raw133 full source run 46320474788 was cancelled; hard leaf accepted separately, no full Cover.
+
+Working on disjoint Raw134 E0=0RF/F0=1LD. See im-results/agent1-multiparent-cut/Raw134-0RF-1LD.md, Raw134LdSection.lean and raw134_ld_frontier.tsv. Full-depth candidate discovery concentrated on 40 C1-hole cylinders, including two exact macro systems. 13 section lemmas checked against a local copied computational model, original-source check pending. Local Lean installed from supplied archives; direct git DNS unavailable. No accepted Cover or global decrement. Pursue coupled invariant, not additional indiscriminate FAR sweeps.
+
+---
 # Current checkpoint — 2026-11-29T23:08:12.225Z
 
 - Same immutable Agent1 lease; release not before 2026-11-30T00:03:57.372Z.
