@@ -5,8 +5,11 @@ on:
       mode:
         description: Source replay mode
         type: choice
-        options: [join, oneRFprepare, oneRFbranch]
+        options: [join, zeroLArebase, oneRFprepare, oneRFbranch, oneRFjoin]
         default: join
+      zero_la_rebase_moves:
+        type: string
+        default: '["1RB","1RA","0LF","0RA"]'
       one_rf_prepared_run:
         type: string
         default: ''
@@ -137,5 +140,104 @@ jobs:
           path: |
             /tmp/one-rf-compiled
             /tmp/one-rf-branch.log
+          if-no-files-found: ignore
+          retention-days: 90
+
+  zero-la-rebase:
+    if: inputs.mode == 'zeroLArebase'
+    name: zero-la-branch (${{ matrix.move }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        move: ${{ fromJSON(inputs.zero_la_rebase_moves) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebase exact drifted child and audit original theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOVE: ${{ matrix.move }}
+        run: |
+          set -euo pipefail
+          case "$MOVE" in
+            1RB) RUN=46244202033; MOD=Raw54ZeroLAOneRBCutRoot;;
+            1RA) RUN=46300689735; MOD=Raw54ZeroLAOneRACutRoot;;
+            0LF) RUN=46302957263; MOD=Raw54ZeroLAZeroLFCutRoot;;
+            0RA) RUN=46263682783; MOD=Raw54ZeroLAZeroRACutRoot;;
+            *) exit 2;;
+          esac
+          mkdir -p /tmp/rebase-input/0LA "/tmp/rebase-input/$MOVE"
+          gh run download 46212976979 -n raw54-zero-la-0LA -D /tmp/rebase-input/0LA
+          gh run download "$RUN" -n "raw54-zero-la-$MOVE" -D "/tmp/rebase-input/$MOVE"
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent43-raw54-zeroLA/rebase_zeroLA.py "$MOVE" /tmp/rebase-input /tmp/rebase-union /tmp/rebase-compiled 2>&1 | tee /tmp/rebase.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/rebase.log "BB6.Agent43.Raw54ZeroLA.$MOD.bound"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-zero-la-${{ matrix.move }}
+          path: |
+            /tmp/rebase-compiled
+            /tmp/rebase.log
+          if-no-files-found: ignore
+          retention-days: 90
+  one-rf-join:
+    if: inputs.mode == 'oneRFjoin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted exact branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_RUNS: ${{ inputs.branch_runs }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          runs=json.loads(os.environ["BRANCH_RUNS"])
+          assert runs and set(runs)<={str(i) for i in range(24)}
+          for idx,run in runs.items():
+              assert re.fullmatch("[0-9]+",str(run))
+              data=json.loads(subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/jobs"]))
+              jobs=[j for j in data["jobs"] if j["name"]==f"one-rf-branch ({idx})"]
+              assert len(jobs)==1 and jobs[0]["conclusion"]=="success",(idx,run,jobs)
+              out=Path("/tmp/one-rf-children")/idx
+              out.mkdir(parents=True)
+              subprocess.run(["gh","run","download",str(run),"-n",f"raw54-one-rf-branch-{idx}","-D",str(out)],check=True)
+          PY
+      - name: Compose accepted child roots and audit exact parent
+        env:
+          BRANCH_RUNS: ${{ inputs.branch_runs }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent43-raw54-oneRF/compose_oneRF.py /tmp/one-rf-children /tmp/one-rf-union /tmp/one-rf-joined "$BRANCH_RUNS" 2>&1 | tee /tmp/one-rf-join.log
+          targets=(BB6.Agent43.Raw54RootOneRF.Joined.conditional_bound)
+          if [ "$(python -c 'import json,os;print(len(json.loads(os.environ["BRANCH_RUNS"])))')" = 24 ]; then
+            targets+=(BB6.Agent43.Raw54RootOneRF.Joined.bound BB6.Agent43.Raw54RootOneRF.Joined.cover)
+          fi
+          python im-results/agent4-raw109/audit_axioms.py /tmp/one-rf-join.log "${targets[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-one-rf-joined
+          path: |
+            /tmp/one-rf-joined
+            /tmp/one-rf-union/Raw54OneRFJoined.lean
+            /tmp/one-rf-join.log
           if-no-files-found: ignore
           retention-days: 90
