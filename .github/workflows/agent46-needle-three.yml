@@ -12,6 +12,7 @@ on:
           - offset-one
           - second-digit
           - affine-rigidity
+          - r14-dyadic
         default: all
 
 permissions:
@@ -185,3 +186,35 @@ jobs:
                   seen.add(name)
           assert len(seen) == 34, seen
           PY
+
+  r14-dyadic:
+    if: ${{ inputs.target == 'r14-dyadic' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and regression-test exact scanner
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          g++ -std=c++17 -O3 -Wall -Wextra im-results/agent46-needle-two-step/needle-r14-fast.cpp -lgmpxx -lgmp -o /tmp/needle-r14
+          /tmp/needle-r14 --selftest
+      - name: Exhaustively scan assigned interval
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          lo=$((SHARD*3200000+1))
+          hi=$(((SHARD+1)*3200000))
+          if ((hi>25309118)); then hi=25309118; fi
+          /tmp/needle-r14 "$lo" "$hi" 10000000 | tee "r14-$SHARD.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r14-dyadic-${{ matrix.shard }}
+          path: r14-${{ matrix.shard }}.log
