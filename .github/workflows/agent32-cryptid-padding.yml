@@ -134,6 +134,11 @@ jobs:
             lean -o "$X/D2FourthArithmetic.olean" "$X/D2FourthArithmetic.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
             lean -o "$X/D2Q4LongRejoin.olean" "$X/D2Q4LongRejoin.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
             lean -o "$X/BlankD2FourthRejoin.olean" "$X/BlankD2FourthRejoin.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$Z/EFirstAPacket.olean" "$Z/EFirstAPacket.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$Z/AOnePacketBoundarySource.olean" "$Z/AOnePacketBoundarySource.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$X/D2FifthSixthArithmetic.olean" "$X/D2FifthSixthArithmetic.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$X/D2EARejoin.olean" "$X/D2EARejoin.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
+            lean -o "$X/BlankD2SixRejoins.olean" "$X/BlankD2SixRejoins.lean" 2>&1 | tee -a /tmp/d2-first-exception.log
             if grep -Eq 'sorryAx|native_decide' /tmp/d2-first-exception.log; then
               echo "Forbidden axiom or native_decide in D2 three-excursion proof"
               exit 1
