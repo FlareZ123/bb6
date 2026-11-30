@@ -66,8 +66,7 @@ theorem triples (k : Nat) : O (3*k) = rep T k := by
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [show 3*(k+1)=3+3*k by omega,O_add,ih]
-    rfl
+    rw [show 3*(k+1)=3+3*k by omega,O_add,ih] <;> rfl
 
 theorem dBlock (v : Bool) (L R : List Bool) :
     run0 (p v) 3 (atD L (T++R)) = some (atD (W++L) R) := by
@@ -161,8 +160,7 @@ theorem tokenSweep (v : Bool) (j : Nat) (L R : List Bool) :
     have h2 := ih (true::true::L)
     have H := join0 h1 h2
     have e : O (2*j)++true::true::L = O (2*(j+1))++L := by
-      rw [show 2*(j+1)=2*j+2 by omega,O_add,List.append_assoc]
-      rfl
+      rw [show 2*(j+1)=2*j+2 by omega,O_add,List.append_assoc] <;> rfl
     rw [e] at H
     rw [show 4*(j+1)=4+4*j by omega]
     simpa only [rep,List.append_assoc] using H
@@ -176,8 +174,7 @@ theorem enc_ones (j : Nat) (B : List Bool) :
   induction j with
   | zero => rfl
   | succ j ih =>
-    simp only [O_succ,List.cons_append,enc,flag,if_true,ih,rep,U]
-    rfl
+    simp only [O_succ,List.cons_append,enc,flag,if_true,ih,rep,U] <;> rfl
 
 theorem enc_zero_head (B : List Bool) : enc B = false::(enc B).tail := by
   cases B with
@@ -203,8 +200,7 @@ theorem pop (v : Bool) (P B : List Bool) (t j : Nat) :
     rw [← List.append_assoc (O 2) (O t),← O_add,
         ← List.append_assoc (O (2*j)) (O (2+t)),← O_add,
         ← List.append_assoc (O 1) (O (2*j+(2+t))),← O_add]
-    congr 3
-    omega
+    rw [show 1+(2*j+(2+t))=t+2+2*j+1 by omega]
   rw [eL] at h3
   have H := join0 (join0 (join0 h1 h2) h3) h4
   apply exactReach (by omega : 0 < 6+4*j+4+(t+2+2*j+4))
