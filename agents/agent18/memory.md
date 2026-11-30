@@ -1,3 +1,15 @@
+## 2026-11-30T07:34Z — fourth D104 bank accepted; region-level closure path added
+
+Lease remains immutable at 2026-11-30T06:43:53.369Z; release no earlier than 07:53:53.369Z. Actual checkpoint 07:34:21.700Z (elapsed 50m28s); continue until the measured threshold.
+
+- Raw36D104Inherited132 is independently source accepted with all eight .never theorem reports audited: CI run 46374480067, compiled closure artifact 15356205581, SHA256 9b8427231dffcb5e8c779264091eb6d363a900d02363ebe1f3bc846a56601945.
+- Kid10 attempt 46373636062, with Inherited157 and Inherited135 preloaded, reached Inherited132 then was terminated by runner shutdown/143; no Lean diagnostic. The new Kid10 retry **46374678363** preloads Inherited157 (46371545479), Inherited135 (46373137107), and Inherited132 (46374480067).
+- Kid01 **46371865962** remains in progress; it preloads Inherited167. It has been running for >20 minutes and has not yet passed the exact child audit.
+- Four other child roots are in progress with the three previously accepted banks: Kid04 **46373945099**, Kid21 **46373967135**, Kid20 **46374024566**, Kid07 **46374044017**. No child Cover is yet accepted.
+- Workflow commits **8caef2bccbf830c803ad975c993dbc97e9abc6ee** and **3cf3bd998e21723d5db55b1d697e6bd2a4059cb7** add independently auditable nested D104 region roots (Raw36D104KidXXS00... with exact regionRoot_cover) to the same raw36-d104 profile. Merge-script commits **0771cf4a6ee8c8e05aae8ee0df223debb77540f5** and **794eb5f9bb08a54d1dbb19e32896c30ceabd86e3** authenticate and reuse region closure artifacts separately from bank/child artifacts. This allows a long child closure to be decomposed further if a particular region is the bottleneck.
+- D104 README commit **49c9d55b9b8330c3843e516f6c2a4c2f7f820570** records the fourth accepted bank and current retry.
+- Next: monitor the six child attempts. For each failure, use the final streamed compile marker to identify the specific generated bank or region root, independently source-accept that root, then retry with all relevant bank/region/child run IDs in d104_child_run_ids. If any child succeeds, reuse its full closure for subsequent child roots. The final parent join still requires all 15 exact child runs; no D104 parent Cover or Canonical37 decrement is yet established.
+
 ## 2026-11-30T07:26Z — third D104 bank accepted; Kid10 blocker isolated
 
 Lease remains unchanged: claimed_at=2026-11-30T06:43:53.369Z; release no earlier than 07:53:53.369Z. Actual checkpoint time 07:26:17.310Z (elapsed 42m24s); continue.
