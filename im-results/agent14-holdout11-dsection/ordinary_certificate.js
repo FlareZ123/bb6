@@ -20,14 +20,14 @@ function inverseWitness(t,d,w,A,limit=2000000){
 }
 function primitive(s,max=1000000){
  const table=[[1,1,1],[0,0,1],[1,1,2],[0,0,0],[1,1,3],null,[0,1,4],[1,0,3],[1,0,5],[0,1,5],[1,0,0],[1,1,1]];
- let l=0n,r=2n*(128n*s+31n),q=3,marks=[];
+ let l=0n,r=2n*(128n*s+31n),q=3,marks=[],head=0,minHead=0,maxHead=0;
  for(let n=0;n<max;n++){
    if(q===3&&l===0n&&r%256n===62n)marks.push([n,((r/2n-31n)/128n).toString()]);
    const a=table[2*q+Number(r%2n)];
-   if(!a)return {haltQuery:n+1,successfulSteps:n,state:q,l:l.toString(),r:r.toString(),marks};
+   if(!a)return {haltQuery:n+1,successfulSteps:n,state:q,l:l.toString(),r:r.toString(),marks,minHead,maxHead};
    let [w,d,q2]=a;
-   if(d){l=BigInt(w)+2n*l;r/=2n}else{r=l%2n+2n*BigInt(w)+4n*(r/2n);l/=2n}
-   q=q2;
+   if(d){l=BigInt(w)+2n*l;r/=2n;head++}else{r=l%2n+2n*BigInt(w)+4n*(r/2n);l/=2n;head--}
+   minHead=Math.min(minHead,head);maxHead=Math.max(maxHead,head);q=q2;
  }
  throw Error("primitive simulation cutoff");
 }
@@ -48,6 +48,7 @@ function certify(A,W,B){
  }
  const data=A.val(words[0]),p=primitive(data);
  if(data!==17582000165471911935n||p.haltQuery!==11097||p.marks.length!==21)throw Error("unexpected primitive obstruction");
+ if(p.minHead!==-43||p.maxHead!==73||7+words[0].length+2!==p.maxHead)throw Error("suffix-locality head certificate failed");
  if(!A.accepts(ordinary(),words[0]))throw Error("witness outside ordinary language");
  for(let i=0;i<words.length;i++)if(p.marks[i][1]!==A.val(words[i]).toString())throw Error("primitive/transducer discrepancy at "+i);
  return {returnHorizon:20,images:langs.map(d=>d.delta.length),domainStates:domain.delta.length,witness:data.toString(),witnessRuns:B.rle(data),lastRuns:B.rle(A.val(bad)),primitive:p};
