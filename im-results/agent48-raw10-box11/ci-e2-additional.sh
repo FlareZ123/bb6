@@ -58,7 +58,13 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     cp "$src" "$m.lean"
     lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
   done
-  if [[ "${TARGET:-}" == "e4b4nested" ]]; then
+  if [[ "${TARGET:-}" == "e4b2counter" ]]; then
+    cp "$D/E4B2Counter.lean" .
+    lean -j1 -o E4B2Counter.olean E4B2Counter.lean | tee E4B2Counter.log
+    mkdir -p /tmp/box11-e2-output
+    cp E4B2Counter.{lean,olean,log} /tmp/box11-e2-output/
+    exit 0
+  elif [[ "${TARGET:-}" == "e4b4nested" ]]; then
     cp "$D/E4B4Nested.lean" .
     lean -j1 -o E4B4Nested.olean E4B4Nested.lean | tee E4B4Nested.log
     grep -E "never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" E4B4Nested.log
