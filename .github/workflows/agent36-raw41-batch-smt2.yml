@@ -2,6 +2,12 @@ name: Agent 36 Raw41 secondary holdout FAR SMT targeted closure (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      child013_only:
+        description: Run only the newly targeted child013 holdouts
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -9,6 +15,7 @@ permissions:
 
 jobs:
   search:
+    if: ${{ inputs.child013_only != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -44,6 +51,7 @@ jobs:
           retention-days: 30
 
   search-child013:
+    if: ${{ inputs.child013_only == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
