@@ -14,6 +14,7 @@ case "$label" in
   OneLBZeroLE) root="1RB---1RC0LE0RD1LB1LB---------------"; nodes=718297; open=17979; ng=17132; runs=831 ;;
   OneLBOneLE) root="1RB---1RC1LE0RD1LB1LB---------------"; nodes=901057; open=25774; ng=23803; runs=1957 ;;
   OneLBOneRE) root="1RB---1RC1RE0RD1LB1LB---------------"; nodes=286945; open=8396; ng=7977; runs=408 ;;
+  ZeroLDOneRE) root="1RB---1RC---0RD0LD1LB1RE------------"; nodes=394273; open=8658; ng=8135; runs=511 ;;
   ZeroLDOneLE) root="1RB---1RC---0RD0LD1LB1LE------------"; nodes=958561; open=15913; ng=14605; runs=1274 ;;
   ZeroLDZeroLE) root="1RB---1RC---0RD0LD1LB0LE------------"; nodes=529225; open=7327; ng=6826; runs=493 ;;
   ZeroLDOneLA) root="1RB---1RC---0RD0LD1LB1LA------------"; nodes=397217; open=5997; ng=5033; runs=941 ;;
@@ -37,7 +38,7 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
-if [[ "$label" == ZeroLDOneLE ]]; then bound=20000; fi
+if [[ "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE ]]; then bound=20000; fi
 if [[ "$label" == ZeroLDOneLA ]]; then
   bound=20000
   late_split="1RB0LA1RC1RE0RD0LD1LB1LA1RF---0RB---"
@@ -77,7 +78,7 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+elif [[ "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 specialize.py 2

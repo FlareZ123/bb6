@@ -5,6 +5,18 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroLDOneRE)
+    bash check_pair_run.sh
+    echo '1RB0LE1RC0RF0RD0LD1LB1RE1LA0LC0RA--- Raw30ZeroLDOneREPairRun BB6.Agent32Raw30ZeroLDOneREPairRun never' >> extra-child.manifest
+    cat > block-hard.manifest <<'EOF'
+1RB0LB1RC0LC0RD0LD1LB1RE1LA1RF1RB--- 3 2 4
+1RB0LF1RC---0RD0LD1LB1RE1LA1RB0LA0RC 4 3 4
+1RB---1RC0LF0RD0LD1LB1RE1RD0RA0RA0LB 4 3 4
+1RB0LB1RC1LF0RD0LD1LB1RE1RD---0RF1RA 2 3 3
+1RB1RA1RC0LC0RD0LD1LB1RE0RF---1LD0RA 3 0:4:2:4 0:3:2:4
+1RB---1RC0LC0RD0LD1LB1RE1LF1RA---0LB 3 2 4
+EOF
+    late_count=5 ;;
   ZeroLDOneLE)
     cat > block-hard.manifest <<'EOF'
 1RB---1RC0LC0RD0LD1LB1LE1RF0LB0RA1RF 3 0:6:3:3 0:8:2:3
