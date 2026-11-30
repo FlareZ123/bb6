@@ -6,7 +6,7 @@
  *
  * Two exact restart families are fused into the graph: a first-pass
  * output starting 111100 (plainFour 0 reparse), or a first pass
- * of arbitrary augTwoNormal 0 carries ending in augFour 0.
+ * of arbitrary ordinary augmented two-gap carries ending in augFour.
  * Other restarts require optional bounded-depth composition.
  * Failure to accept is inconclusive.
  */
@@ -52,10 +52,10 @@ rule("AN",10,1,F,P,J,"PT");
 rule("PT",10,1,"",P,P+K,"PN");
 rule("PN",10,1,"",P,J,"PT");
 rule("PT",4,1,"","",K,"PN",{loop:false});
-// Fused restart whose first AN pass consists of any number of
-// augTwoNormal 0 carries, then augFour 0. Each 1100 contributes
-// four virtual ones; the final 111100 contributes four and switches
-// back to the actual suffix. The second pass is the ordinary P parser.
+// Fused restart whose first AN pass consists of ordinary two-gap
+// augTwoNormal carries ending in augFour. Six input ones emit
+// 111100, a 1100 carry emits 1111, and a 111100 resolver emits
+// 1111 and switches back to the actual suffix. The second pass is P.
 rule("AN",6,2,F,P,P+K,"PN",{tail:"111111001100",gen:true});
 rule("PN",6,2,"",P,P+K,"PN",{tail:"111111001100",gen:true});
 rule("AT",6,2,"",P,P+J,"PT",{tail:"111111001100",gen:true});
@@ -118,8 +118,8 @@ function transducer(mode="top",extras=[]){
    if(!read.length)return [{read:"",virt,h}];
    if(!h)return [{read,virt:"",h:false}];
    const out=[];
-   for(const [prefix,active] of [["1100",true],["111100",false]])
-     for(const c of readChoices(read,"1111",active))
+   for(const [prefix,emit,active] of [["111111","111100",true],["1100","1111",true],["111100","1111",false]])
+     for(const c of readChoices(read,emit,active))
        out.push({read:prefix+c.read,virt:c.virt,h:c.h});
    return out;
  }
@@ -127,12 +127,12 @@ function transducer(mode="top",extras=[]){
  for(let i=0;i<states.length;i++){
    const {q,v,d,e,h}=states[i];
    accept[i]=(q===raw.copy||q===raw.done) && v==="" && !h && /^0*$/.test(d);
-   if(q===raw.copy&&e)continue;
+   if(q===raw.copy&&e&&!v.length&&!h)continue;
    for(const a of raw.g[q])for(const c of readChoices(a.read,v,h)){
      const read=c.read,virt=c.virt;
      const o=eatDrop(a.write,d);if(!o)continue;
      const [out,dd]=o, v2=a.virtual+virt, d2=a.drop+dd;
-     if(a.gen&&(c.h||virt.length))throw Error("overlapping virtual generators");
+     if(a.gen&&(c.h||virt.length))continue;
      const h2=c.h||a.gen;
      // Finite buffers, independent of the number of short carries.
      if(v2.length>5||d2.length>6)throw Error("unbounded buffer "+v2+" "+d2);
