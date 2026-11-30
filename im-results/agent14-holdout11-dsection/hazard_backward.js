@@ -4,15 +4,15 @@
  */
 function hazardDFA(A,W){
  const run=(n,g)=>"1".repeat(n)+"0".repeat(g),S=run(8,2),E=run(20,2),D=run(6,2),F=run(4,2),G=run(4,1);
- const g=Array.from({length:4},()=>[[],[],[]]),acc=[false,false,true,true];
+ const g=Array.from({length:6},()=>[[],[],[]]),acc=[false,false,true,true,false,false];
  function node(){g.push([[],[],[]]);acc.push(false);return g.length-1}
  function path(u,v,w){for(let i=0;i<w.length;i++){let z=i===w.length-1?v:node();g[u][1+ +w[i]].push(z);u=z}}
  // Parametric hazard family B* E B* D A G 1 (0|1)*.
  path(0,0,S);path(0,1,E);path(1,1,S);path(1,2,D+F+G+"1");
  g[2][1].push(2);g[2][2].push(2);
  // Exact sharp witness or its arbitrary-tail cylinder.
- path(0,3,E+S+run(12,2)+run(12,2)+"1111");path(3,2,"00");
- return W.determinize(g,acc,[0],A.minimize);
+ g[4][0].push(0,5);path(5,3,E+S+run(12,2)+run(12,2)+"1111");path(3,2,"00");
+ return W.determinize(g,acc,[4],A.minimize);
 }
 function shortest(d){
  let q=[d.start],map=new Map([[d.start,null]]);
