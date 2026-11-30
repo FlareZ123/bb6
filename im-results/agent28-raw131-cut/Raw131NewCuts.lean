@@ -28,6 +28,7 @@ import Raw131Closed01396
 import Raw131Closed03732
 import Raw131Closed00980
 import Raw131Closed02014
+import Raw131Closed01994
 import Raw131Closed01730
 import Raw131Closed01290
 import Raw131Closed01281
@@ -51,6 +52,7 @@ import Raw131Closed01729
 import Raw131Closed01743
 import Raw131Closed03081
 import Raw131Closed00725
+import Raw131Closed03083
 
 namespace BB6.Agent28Raw131
 open BB6Coverage BB6.Agent13BlankDelay
@@ -85,6 +87,7 @@ def newCuts : List (BoundEntry 1000) := [
   ⟨R03732.p, R03732.bound⟩,
   ⟨R00980.p, R00980.bound⟩,
   ⟨R02014.p, R02014.bound⟩,
+  ⟨R01994.p, R01994.bound⟩,
   ⟨R01730.p, R01730.bound⟩,
   ⟨R01290.p, R01290.bound⟩,
   ⟨R01281.p, R01281.bound⟩,
@@ -107,7 +110,8 @@ def newCuts : List (BoundEntry 1000) := [
   ⟨R01729.p, R01729.bound⟩,
   ⟨R01743.p, R01743.bound⟩,
   ⟨R03081.p, R03081.bound⟩,
-  ⟨R00725.p, R00725.bound⟩]
+  ⟨R00725.p, R00725.bound⟩,
+  ⟨R03083.p, R03083.bound⟩]
 
 theorem newCuts_frontier {α : Type} {T : Nat} (hT : 1000 ≤ T)
     (frontier : List (α × PartialMachine))
