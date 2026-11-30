@@ -101,7 +101,7 @@ lang=lang.replace(/def table : List \(Nat × Nat\) := \[[^\n]*\]/,"def table : L
   .replace("List.replicate 8 false","List.replicate "+pad+" false");
 let cc="def cert : List PState := [\n"+cert.map(([q,s])=>"  ("+q+",["+s.map(x=>"("+x.join(",")+")").join(",")+"])").join(",\n")+"\n]\n";
 lang=lang.slice(0,lang.indexOf("def cert "))+cc+lang.slice(lang.indexOf("def acceptPair"));
-lang=lang.replaceAll("(6,0)","("+start+",0)").replaceAll("Path 6 0","Path "+start+" 0")
+lang=lang.replaceAll("[(6,0)]","[("+start+",0)]").replaceAll("Path 6 0","Path "+start+" 0")
   .replace("theorem seed_good : good []","theorem seed_good : good "+bits(seed))
   .replaceAll("Box33D18V22M2Language",langName);
 let template=readTemplate("Box33D18V22M2.lean");
