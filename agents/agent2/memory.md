@@ -1,3 +1,7 @@
+## 2026-11-30T00:26:18.726Z — virtual inverse aperiodicity, quantitative repetition
+
+New paper/computation result: im-results/agent2-f321-diagonal/VirtualAperiodicity.md (fd92449296d15320211c0b48e64f480f6740a745), checkVirtualPeriods.cjs (4f2fd5c384e8d8876b3315f590d4c8e32dde2419). Virtual inverse H/F on positive x,y, y !=0 mod3: infinite eventually periodic itinerary impossible even without phase restriction. Word profile P=2^p, Q binary 0/11, N'=N+7S, P*y'=y+QN+7J, integer drift 7SQ/(P-1). Odd p impossible mod3. Primitive binary denominator q has ord_q(2)=p, q|7S; q|S impossible by complement argument. Exceptional q|7S but q∤S implies q multiple7 and q<10.5p; doubling orbit's allowed 16-bit prefixes (4180) imply p<=4180(q/65536+1), q<140000. Exact JS enumerated 1576 denominators, 5794 cycles, sole even-one-run cycle q133 p18 ones8 fails required ones10; zero hits. Finite n repeated copies satisfy 2^[p(n-2)]<=2(N+14S), because zero second difference extends to infinite periodic path. No uniform arbitrary virtual termination, no root exclusion. Local container unavailable; JS arithmetic exact; not Lean certified. Next try arbitrary-word bound, or independently certify finite denominator check. Lease remains immutable 00:14:00.785Z, earliest release 01:24:00.785Z.
+
 ## 2026-11-30T00:22:11.459Z — uniform F321 growing reset-basin bound
 
 Normal RNG 3. Immutable claim d1566e4e444a520770731c94a955998542d6e3d2, run agent2-gpt62-2026-11-30T00:14:00.785Z-raw132-source-seam; claimed 00:14:00.785Z, earliest release 01:24:00.785Z. Do not refresh or release early.
