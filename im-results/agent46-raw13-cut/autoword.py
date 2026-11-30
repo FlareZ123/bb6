@@ -109,17 +109,19 @@ def family(z1,z2,multi=False):
 
 def target(f,d):return C(f.q,f.l.grow(d),f.r.grow(d))
 
-def symbolic(t,f,maxsteps=1500,maxsweeps=12,maxinc=8,deadline=float("inf")):
+def symbolic(t,f,maxsteps=1500,maxsweeps=12,maxinc=8,max_sweep_steps=100,deadline=float("inf")):
     # Branching search: finite step or apply a complete unknown repeat sweep.
     # Prioritize accelerated states, and check exact normalization only.
     targets={target(f,d).norm():d for d in range(1,maxinc+1)}
-    seen=set()
+    seen={}
     def dfs(z,path,cost,sweepcount):
         if z.norm() in targets and path:return targets[z.norm()],path,cost
         if time.monotonic()>deadline:return None
-        if len(path)>=maxsteps or sweepcount>maxsweeps or z in seen:return None
-        seen.add(z)
-        for y,info in sweeps(t,z):
+        if len(path)>=maxsteps or sweepcount>maxsweeps:return None
+        key=(z,sweepcount)
+        if key in seen and seen[key]<=len(path):return None
+        seen[key]=len(path)
+        for y,info in sweeps(t,z,maxsteps=max_sweep_steps):
             if y==z: continue
             r=dfs(y,path+[(z,y,info)],(cost[0]+info[5],cost[1]),sweepcount+1)
             if r:return r
@@ -129,7 +131,7 @@ def symbolic(t,f,maxsteps=1500,maxsweeps=12,maxinc=8,deadline=float("inf")):
         return dfs(y,path+[(z,y,None)],(cost[0],cost[1]+1),sweepcount)
     return dfs(f,[],(0,0),0)
 
-def infer(t,limit=15000,budget=1,maxsteps=250,maxsweeps=12,maxinc=8):
+def infer(t,limit=15000,budget=1,maxsteps=250,maxsweeps=12,maxinc=8,max_sweep_steps=100):
     # First prefer one growing block; then allow correlated multi-block growth.
     deadline=time.monotonic()+budget
     z=(0,'','');hist=defaultdict(list);tried=set()
@@ -145,7 +147,7 @@ def infer(t,limit=15000,budget=1,maxsteps=250,maxsweeps=12,maxinc=8):
                     if time.monotonic()>deadline:return None
                     if f.norm() in tried:continue
                     tried.add(f.norm())
-                    try:res=symbolic(t,f,maxsteps=maxsteps,maxsweeps=maxsweeps,maxinc=maxinc,deadline=deadline)
+                    try:res=symbolic(t,f,maxsteps=maxsteps,maxsweeps=maxsweeps,maxinc=maxinc,max_sweep_steps=max_sweep_steps,deadline=deadline)
                     except RecursionError:res=None
                     if res:return j,f,res,n
             a.append((n,z))
