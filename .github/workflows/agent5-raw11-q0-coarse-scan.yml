@@ -9,7 +9,7 @@ on:
         required: true
         default: legacy
         type: choice
-        options: [legacy, full, full-prefix, resume, roster, pumps, cover, counter, pair143, roster143, ten143, cached, cover-sharded, recover-shards, recover-batches, recover-join, frame150, linear151, sweep150, double150, glider151, glider148, far-hard, far-hard-alt, mitm-synth, grammar-sweep, grammar-epoch, short150-pilot, short150-batch, exact-one-hole, long-sweep, cycle149, block149]
+        options: [legacy, full, full-prefix, resume, roster, pumps, cover, counter, pair143, roster143, ten143, cached, cover-sharded, recover-shards, recover-batches, recover-join, recover-final, frame150, linear151, sweep150, double150, glider151, glider148, far-hard, far-hard-alt, mitm-synth, grammar-sweep, grammar-epoch, short150-pilot, short150-batch, exact-one-hole, long-sweep, cycle149, block149]
       generation_run:
         description: Retained full-scan run with candidate tree artifacts
         type: string
@@ -39,7 +39,7 @@ on:
         type: string
         default: ''
       prior_recovery_run:
-        description: Optional run ID containing a partial recovery artifact to resume
+        description: Optional partial recovery run, or completed coarse union run for recover-final
         type: string
         default: ''
       prior_recovery_artifact:
@@ -1781,17 +1781,33 @@ jobs:
 
   recover-join:
     needs: recover-join-prepare
-    if: inputs.mode == 'recover-join'
+    if: ${{ always() && !cancelled() && ((inputs.mode == 'recover-join' && needs.recover-join-prepare.result == 'success') || (inputs.mode == 'recover-final' && inputs.prior_recovery_run != '' && needs.recover-join-prepare.result == 'skipped')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.revision || github.sha }}
       - uses: actions/download-artifact@v4
+        if: inputs.mode == 'recover-join'
         with:
           name: raw11-q0-coarse-union-${{ inputs.parent_id }}
           path: /tmp
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'recover-final'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.prior_recovery_run }}
+          name: raw11-q0-coarse-union-${{ inputs.parent_id }}
+          path: /tmp
+      - name: Require exact retained union inputs
+        run: |
+          set -euo pipefail
+          test -s /tmp/recovery-inputs.json
+          test -s /tmp/coarse-union/manifest.json
+          test -s /tmp/coarse-generated/manifest.json
+          test -s /tmp/coarse-candidate/summary.json
+          test -s /tmp/coarse-candidate/tree.json
       - name: Install Lean 4.36.0-rc2
         run: |
           set -euo pipefail
