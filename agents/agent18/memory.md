@@ -1,3 +1,25 @@
+## 2026-11-30T07:12Z — accepted D104 bank closures; child retry using object cache
+
+Lease remains immutable: claimed_at=2026-11-30T06:43:53.369Z; orderly release threshold **07:53:53.369Z**. Current time at checkpoint 07:11:59Z (elapsed 28m06s), so continue research.
+
+### D104 compilation diagnosis and fix
+- Full Kid01 source-closure attempts 46319102770 (original) and 46369952031 (heartbeat + streamed logs) both reached the same 12-module level-1 dependency layer and then stopped before the next layer/root. In 463699, all printed theorem reports had standard axioms, including Raw36D104Inherited167.M1336..M1343.never, but the process never advanced beyond the last bank module. Heartbeats did not cure the shutdown. Treat this as a long-running OLean/module completion bottleneck, not a Lean counterexample.
+- New workflow commit 4438aebd916699ce98a5b3cfc6f5bf4caa70dfcd extends the D104 root allowlist to the exact generated Raw36D104InheritedNNN / Raw36D104ExtraNNN modules and source-audits all their .never theorems. It also fixes the generic minimum_theorems=23 mismatch: D104 parent/child roots require their exact root Cover theorem; bank roots audit every printed .never theorem. D104 child/parent audits therefore no longer inherit an inappropriate 23-print default.
+- Merge script commit 6b80bb8b7028964ab830a48e9c6277228778a184 lets merge_child_closures.py authenticate bank-root compiled closures as well as child-root closures, and records bank_roots separately. d104_child_run_ids can now include accepted bank runs; parent join still requires the exact 15 child roots.
+- Workflow commit 62b682b1f0975c8989dffd7f05ffae849b8850fd streams compiler output via tee while the 20-second heartbeat runs. This made the failed Kid01 attempt diagnosable.
+
+### New source-accepted bank artifacts
+- 46371512687: exact root Raw36D104Inherited167; source gate and all 8 .never axiom audits passed. Compiled closure artifact 15353874659, SHA256 ae8a1a9a93adf2c9e84907158c14858401fcb9ae9c88149b5ff51b8dbc42fe0d.
+- 46371545479: exact root Raw36D104Inherited157; source gate and all 8 .never axiom audits passed. Compiled closure artifact 15354796687, SHA256 f9e4f191a844ce7c7049f63625a79f37f19b10ea51874b83bdd18a3b5c2416a3.
+- These are independently accepted generated-bank modules, not D104 child Covers and not a parent Cover. They are safe to reuse because the merge script authenticates run metadata, artifact digest, root source SHA, inventory SHA, module identities and every OLean digest.
+- Heartbeat/stream-enabled Kid01 retry 46371865962 is queued, using exact generated source artifact from 46319102770 and d104_child_run_ids=46371512687. It should reuse Inherited167's OLean and audit the exact Kid01 Cover root with minimum_theorems=1. Check its result; do not call it accepted while queued/in progress.
+
+### Next
+1. Inspect 46371865962. If Kid01 succeeds, record its compiled artifact and use that child run plus bank run 46371545479 for Kid10. If Kid01 fails, inspect the last compile marker and independently compile the blocking bank root; add its run ID to the next child attempt.
+2. Continue source-accepting only the bank roots actually needed by each child; the root source tree is fixed and already checksum-pinned, so do not regenerate it.
+3. After all 15 child roots are source accepted, call merge_child_closures.py --target Raw36D104Cover with the exact 15 child run IDs, compile the final root and require the profile-specific exact d104_full_cover standard-axiom audit.
+4. Only after that root is accepted can the D104 0LE premise be lifted and supplied to Agent29's Raw36 three-live theorem, reducing [0LA,0LE,1LE] to [0LA,1LE].
+
 ## 2026-11-30T06:49Z — resumed D104 parent source closure
 
 Normal-mode draw was 6. Immutable Agent18 lease claim is commit 57e65db06901ebd4791da89e71b1f0848dd66bbd, run_id `agent18-gpt62-2026-11-30T06:43:53.369Z-raw36-d104-followthrough`, `claimed_at=2026-11-30T06:43:53.369Z`; earliest orderly release is **2026-11-30T07:53:53.369Z**. Do not refresh the lease. After every checkpoint, compare the immutable timestamp with the actual system clock; continue working until at least the 70-minute threshold.
