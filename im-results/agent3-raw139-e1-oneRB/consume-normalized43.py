@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check the 45->44 local normalized Raw139 seam, optionally consuming the full parent."""
+"""Check the normalized Raw139 44->43 seam; --champion consumes the accepted RD parent."""
 import hashlib, json, os, re, subprocess, sys, zipfile
 from pathlib import Path
 
 OUT = Path(sys.argv[1]).resolve()
-FULL = False
+FULL = len(sys.argv) == 3 and sys.argv[2] == "--champion"
+assert len(sys.argv) == 2 or FULL
 OUT.mkdir(parents=True, exist_ok=True)
 BUILD = OUT / "build"
 BUILD.mkdir(exist_ok=True)
@@ -107,13 +108,13 @@ merged.update(label="Pinned normalized Raw139 producer union",
 merged_manifest = OUT / "merged-manifest.json"
 merged_manifest.write_text(json.dumps(merged, indent=2))
 (OUT / "producer-receipts.json").write_text(json.dumps(receipts, indent=2))
-root = "Raw139E1OneRB43"
-name = "BB6.Agent3Raw139E1OneRB43.raw139_from_43_smallRB"
+root = "Raw139E1OneRB43Champion" if FULL else "Raw139E1OneRB43"
+name = "BB6.Agent3Raw139E1OneRB43." + ("raw139_from_43_at_champion_of_RB" if FULL else "raw139_from_43_smallRB")
 cmd = [sys.executable, "tools/lean_compile_closure.py",
        "--workdir", str(BUILD), "--jobs", "2", "--manifest", str(OUT/"manifest.json"),
        "--source-root", str(BUILD), "--precompiled-manifest", str(merged_manifest),
        "--precompiled-dir", str(BUILD), "--label", "Raw139 exact normalized conditional 44 to 43",
-       "--theorem", name, "--parent-table", "[7,24,11,24,14,24,24,16,24,7,24,24]",
+       "--theorem", name, "--parent-table", "[7,24,11,24,14,24,24,24,24,24,24,24]" if FULL else "[7,24,11,24,14,24,24,16,24,7,24,24]",
        "--artifact-name", "raw139-normalized43-thin-delta",
        "--provenance-input", str(Path(__file__).resolve())]
 for mod in sorted(entries):
@@ -126,8 +127,9 @@ if proc.returncode:
 for thm in ["target_is_row", "target_occurs_once", "afterE1RB_count", "raw139_from_43_smallRB"]:
     audit(proc.stdout, "BB6.Agent3Raw139E1OneRB43."+thm)
 if FULL:
-    for thm in ["exact_target_eq", "target_at_champion", "raw139_from_44_at_champion"]:
-        audit(proc.stdout, "BB6.Agent3Raw139E1ZeroRD44."+thm)
+    audit(proc.stdout, name)
+    # The RD source proof is audited in its producer; the final theorem audit
+    # above checks its transitive use even when the producer objects are reused.
 m = json.loads((OUT/"manifest.json").read_text())
 assert m["claim"]["theorem"] == name
 assert m["precompiled_core"]["reused_module_count"] > 0
