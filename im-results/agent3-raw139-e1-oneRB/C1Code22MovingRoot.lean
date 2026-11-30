@@ -2,7 +2,7 @@ import Box33SourceBridge
 import C1Code22Physical
 
 namespace BB6.Agent3C1Code22MovingRoot
-open BB6.Agent13.C9Pair
+open C9Pair
 open BB6.Agent13.Box33BinaryCounter (zeros)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 8000000
@@ -129,8 +129,8 @@ theorem map_step (z : BB6Coverage.Config) :
     (rawStep table z).map project =
       match table (readSlot z) with
       | none => none
-      | some mv => some (if mv.right then BB6.Agent13.C9Pair.right (BB6.Agent13.Box33Source.q false mv.next) mv.write (project z)
-                         else BB6.Agent13.C9Pair.left (BB6.Agent13.Box33Source.q false mv.next) mv.write (project z)) := by
+      | some mv => some (if mv.right then C9Pair.right (BB6.Agent13.Box33Source.q false mv.next) mv.write (project z)
+                         else C9Pair.left (BB6.Agent13.Box33Source.q false mv.next) mv.write (project z)) := by
   unfold rawStep
   cases h : table (readSlot z) with
   | none => rfl
