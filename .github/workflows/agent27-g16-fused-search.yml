@@ -13,6 +13,12 @@ on:
       records:
         description: Maximum cached output records
         default: '25000000'
+      disk_records:
+        description: Maximum disk-backed output records
+        default: '125000000'
+      resume_run_id:
+        description: Prior period-cache artifact run ID (blank starts from root)
+        default: ''
       depth:
         description: Fixed anchor depth for period cache
         default: '71'
@@ -30,12 +36,21 @@ on:
         default: '1000000000'
 permissions:
   contents: read
+  actions: read
 jobs:
   search:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Recover pinned complete period-boundary checkpoint
+        if: inputs.mode == 'period-cache' && inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: g16-fused-search-log
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/g16-resume-input
       - name: Build exact checked arithmetic search
         if: inputs.mode == 'fused'
         run: g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/native.cpp -o /tmp/g16
@@ -56,6 +71,7 @@ jobs:
           set -euo pipefail
           g++ -std=c++17 -O3 -Wall -Wextra im-results/agent27-g16-carry-stream/period-cache.cpp -o /tmp/g16-cache
           /tmp/g16-cache 30 3 20000000 1000000 20 /tmp/g16-small.checkpoint > /tmp/g16-small.jsonl
+          /tmp/g16-cache 30 3 20000000 0 20 /tmp/g16-small-disk.checkpoint '' /tmp/g16-small-disk 1000000 > /tmp/g16-small-disk.jsonl
           /tmp/g16-cache 30 3 20000 1000000 20 /tmp/g16-resume.checkpoint > /tmp/g16-before.jsonl
           /tmp/g16-cache 30 3 20000000 1000000 20 /tmp/g16-after.checkpoint /tmp/g16-resume.checkpoint > /tmp/g16-after.jsonl
           python3 - <<'PY'
@@ -66,6 +82,8 @@ jobs:
           keys=('index','t','P','m','v','odd','hit')
           assert len(actual)==20, len(actual)
           for a,b in zip(actual,expected): assert all(a[k]==b[k] for k in keys), (a,b)
+          disk=[r for l in open('/tmp/g16-small-disk.jsonl') if (r:=json.loads(l))['type']=='event']
+          assert len(disk)==20 and all(all(a[k]==b[k] for k in keys) for a,b in zip(disk,expected))
           cut=int(open('/tmp/g16-resume.checkpoint').read().splitlines()[-1].split()[0])
           before=[r for l in open('/tmp/g16-before.jsonl') if (r:=json.loads(l))['type']=='event']
           after=[r for l in open('/tmp/g16-after.jsonl') if (r:=json.loads(l))['type']=='event' and r['index']>cut]
@@ -82,9 +100,17 @@ jobs:
           G16_CARRIES: ${{ inputs.carries }}
           G16_RECORDS: ${{ inputs.records }}
           G16_TARGET: ${{ inputs.target }}
+          G16_DISK_RECORDS: ${{ inputs.disk_records }}
+          G16_RESUME_RUN: ${{ inputs.resume_run_id }}
         run: |
           set -o pipefail
-          timeout 420s /tmp/g16-cache "$G16_DEPTH" "$G16_SPLIT" "$G16_CARRIES" "$G16_RECORDS" "$G16_TARGET" /tmp/g16-period.checkpoint 2>&1 | tee /tmp/g16-log.jsonl
+          resume=""
+          if [[ -n "$G16_RESUME_RUN" ]]; then
+            resume=/tmp/g16-resume-input/g16-period.checkpoint
+            test -s "$resume" || exit 1
+          fi
+          df -h /tmp
+          timeout 420s /tmp/g16-cache "$G16_DEPTH" "$G16_SPLIT" "$G16_CARRIES" "$G16_RECORDS" "$G16_TARGET" /tmp/g16-period.checkpoint "$resume" /tmp/g16-disk "$G16_DISK_RECORDS" 2>&1 | tee /tmp/g16-log.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -92,6 +118,7 @@ jobs:
           path: |
             /tmp/g16-log.jsonl
             /tmp/g16-small.jsonl
+            /tmp/g16-small-disk.jsonl
             /tmp/g16-period.checkpoint
             /tmp/g16-resume.checkpoint
             /tmp/g16-before.jsonl
