@@ -1,6 +1,8 @@
 """Generate exact aligned-block pair invariants for the original BlockPair checker.
 Usage: python3 block_pair_cert.py TABLE WIDTH LEFT_DEPTH RIGHT_DEPTH LABEL [CAP]
 All certificates start in a blank block at its leftmost cell. No trace limit.
+Depth may be an integer window size or mode:k:threshold:period, where mode 0
+extends equal-symbol runs and mode 1 extends bitwise-complement runs.
 """
 import sys
 from collections import defaultdict,deque
@@ -21,8 +23,16 @@ def discover(table,w,ld,rd,cap):
         return q,h==w,b
     states=[[()],[()]];ids=[{():0},{():0}];depth=[ld,rd]
     def push(side,old,b):
-        z=(states[side][old]+(b,))[-depth[side]:]
-        while z and z[0]==0:z=z[1:]
+        par=depth[side];prev=states[side][old]
+        if isinstance(par,int):
+            z=(prev+(b,))[-par:]
+            while z and z[0]==0:z=z[1:]
+        else:
+            mode,k,t,m=par
+            if not prev and b==0:z=()
+            elif prev and ((prev[-1][0]==b) if mode==0 else (prev[-1][0]^b)==(2**w-1)):
+                n=prev[-1][1];z=prev[:-1]+((b,n+1 if n<t+m-1 else t),)
+            else:z=(prev+((b,1),))[-k:]
         if z not in ids[side]:ids[side][z]=len(states[side]);states[side].append(z)
         return ids[side][z]
     edges=[defaultdict(set),defaultdict(set)];waiting=[defaultdict(list),defaultdict(list)]
@@ -69,4 +79,9 @@ def emit(table,w,ld,rd,label,cap=20000):
     lines += ['theorem zeroL : (0,Sym.zero) ∈ atEdge C.left 0 := by decide','theorem zeroR : (0,Sym.zero) ∈ atEdge C.right 0 := by decide','theorem rows_ok : C.rowsCheck M = true := by decide','theorem entry_ok : C.Invariant blockBlank := by','  exact ⟨0,0,rfl,rfl,by decide⟩','theorem entry : run M 0 primBlank = some blockBlank.render := by','  rw [render_blank]; rfl','theorem never (m : BB6Coverage.Machine) (hm : BB6Coverage.compatible table m) :','    BB6Coverage.NeverHalts m :=','  transfer_never M m hm (C.forever_from_entry M zeroL zeroR rows_ok blockBlank entry_ok 0 entry)','#print axioms never',f'end {ns}']
     Path('Raw30'+label+'.lean').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':
-    emit(sys.argv[1],*map(int,sys.argv[2:5]),sys.argv[5],int(sys.argv[6]) if len(sys.argv)>6 else 20000)
+    def parse(x):
+        if ':' not in x:return int(x)
+        mode,k,t,m=map(int,x.split(':'))
+        assert mode in (0,1) and min(k,t,m)>0
+        return mode,k,t,m
+    emit(sys.argv[1],int(sys.argv[2]),parse(sys.argv[3]),parse(sys.argv[4]),sys.argv[5],int(sys.argv[6]) if len(sys.argv)>6 else 20000)
