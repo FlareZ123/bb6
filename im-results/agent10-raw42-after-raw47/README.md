@@ -1,15 +1,18 @@
 # Raw42, Raw43 and Raw49: one-shot Canonical37 → Canonical34 chain
 
-**Current boundary (30 November 2026, 08:25Z): Canonical37 is source accepted, but its dependency-closed `canonical37-kernel-closure` artifact is not yet available. The global roster remains 37.** Do not dispatch the consumer until that exact artifact is uploaded and authenticated. BB(6) remains unresolved.
+**Current boundary (30 November 2026, 08:52Z): Raw47 source acceptance is complete, but the dependency-closed Canonical37 export is not. The global roster remains 37.** Run 46373501248 failed only during export-source preparation; no consumer closure or global removal has yet been accepted. BB(6) remains unresolved.
 
 ## Accepted predecessor and current producer
 
 The original-source Raw47 successor theorem is accepted in [run 46246553619](https://github.com/FlareZ123/bb6/actions/runs/46246553619), artifact 15305570471. It leaves 37 residual Cover hypotheses and proves the fixed-score exactness theorem conditionally on Covers for all 37. The source theorem and its standard axiom profile are documented in [the Canonical37 result](../../results/2026-11-29-canonical37-raw47-after-raw112-source-accepted.md). Source acceptance and a reusable dependency-closed environment are separate deliverables.
 
-The sole current exporter is [run 46373501248](https://github.com/FlareZ123/bb6/actions/runs/46373501248), pinned to source revision `f74b764bf271fec93df0107c5a1ef7c1fc8441c5`. It restored the authenticated Canonical38 checkpoint from run 46361055364; step 32 source-accepted the complete Raw47 Cover; step 33 created the distinct `canonical37-sweep-extension-acceptance-checkpoint`. Step 34 completed successfully at 08:31:36Z and uploaded artifact **15359505751**, `canonical37-sweep-extension-acceptance-checkpoint` (27,562,269,913 bytes; expires 7 December 2026). Step 35 reclaimed the local copy, optional Raw55 graft step 36 was skipped, and step 40 successfully restored the exact Raw57/Raw112 generated-source archives. At 08:31Z step 41 (artifact download) was in progress, before deterministic Raw39/TNF regeneration and export preparation. **This 27.6 GB acceptance checkpoint is not the consumer closure.** The required output remains the separately audited artifact named `canonical37-kernel-closure`.
+The original exporter is [run 46373501248](https://github.com/FlareZ123/bb6/actions/runs/46373501248), pinned to source revision `f74b764bf271fec93df0107c5a1ef7c1fc8441c5`. It restored the authenticated Canonical38 checkpoint from run 46361055364; step 32 source-accepted the complete Raw47 Cover; step 33 created the distinct `canonical37-sweep-extension-acceptance-checkpoint`; step 34 uploaded artifact **15359505751** (27,562,269,913 bytes; expires 7 December 2026). Raw39/TNF regeneration also passed.
 
-Do not cancel or duplicate the producer. Its remaining work regenerates the deterministic Raw39/TNF source prerequisites, prepares the Canonical37 export sources, and audits/packages the exact dependency-closed kernel environment. The run also creates an export checkpoint after source preparation. The original Raw47 source proof is already accepted; do not repeat the old monolithic replay.
+The run failed at step 43, `Prepare Canonical37 export sources`, because `export_canonical37.py` asserted a single-line `readyParents` assignment while the accepted `Canonical46SevenReadyAfterSharp.lean` template formats the same `abbrev` assignment across two lines. This is a brittle whitespace assertion, not a Lean proof failure. The exporter now normalizes template whitespace, its regression fixture is multiline, and producer preflight [run 46383282452](https://github.com/FlareZ123/bb6/actions/runs/46383282452) passed.
 
+The recovery workflow [run 46385198642](https://github.com/FlareZ123/bb6/actions/runs/46385198642) is queued on current `main`. It authenticates the failed producer run and exact acceptance artifact, verifies the checkpoint against its original source revision, revalidates the Raw112 source theorem and Raw47 conditional/full source receipts at the new workflow revision, then restores the exact Raw57/Raw112 source archives and resumes deterministic source preparation and export. Revalidation is necessary because the consumer binds proof receipts to the producer run's head SHA; old receipts are not relabelled. Wait for this run's successful `canonical37-kernel-closure` artifact before dispatching the consumer.
+
+Do not rerun the Raw47 computation or duplicate run 463735. The accepted 27.6 GB checkpoint is the recovery source. If run 46385198642 fails, preserve its diagnostics and resume from the latest authenticated checkpoint rather than repeating completed proof work.
 ## Exact parent Covers ready for consumption
 
 | Parent | Source-accepted Cover | Artifact | Intended edge |
@@ -28,8 +31,8 @@ The existing manual workflow `.github/workflows/agent10-raw42-after-canonical37.
 
 A fresh read-only preflight [run 46380305013](https://github.com/FlareZ123/bb6/actions/runs/46380305013) passed on the current source revision. It checks Raw42/Raw43 exact membership against the accepted Canonical37 snapshot and syntax-checks the Raw49 integration runner and successor-delta exporter. It is a preflight only, not a theorem or a consumer run.
 
-Once run 46373501248 contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
-- `canonical37_run_id=46373501248`
+Once recovery run 46385198642 completes successfully and contains the authenticated `canonical37-kernel-closure`, dispatch exactly once with:
+- `canonical37_run_id=46385198642`
 - `raw42_run_id=46207246661`
 - `raw43_run_id=46243069699`
 - `preflight_only=false`
