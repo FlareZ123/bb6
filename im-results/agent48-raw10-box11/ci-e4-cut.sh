@@ -97,9 +97,21 @@ if [[ "${E4_EXTENSION:-0}" == 1 ]]; then
     fi
   done
   cp "$D/Box11E4Extend.lean" "$WORK/"
+  cp "$D/Box11E4Replace.lean" "$WORK/"
   export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17:$WORK/hosted/B12:$WORK/hosted/B19:$WORK/hosted/B20:$WORK/hosted/B23"
   cd "$WORK"
   lean --version
+  if [[ "${E4_REPLACE:-0}" == 1 ]]; then
+    gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15420084032/zip" > "$Z/e4-ext.zip"
+    printf '%s  %s\n' 'a6d4c0daa82d62d91ba5512b5c1f43a7631ed7f750e36a9bba135f6212eb8c20' "$Z/e4-ext.zip" | sha256sum -c -
+    unzip -o -q "$Z/e4-ext.zip" -d "$WORK"
+    lean -j1 -o Box11E4Replace.olean Box11E4Replace.lean | tee Box11E4Replace.log
+    grep -F "source_branch_sound_replace' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Replace.log
+    grep -F "conditional_weighted_weaken' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Replace.log
+    mkdir -p /tmp/box11-e4-output
+    cp Box11E4Replace.{lean,olean,log} /tmp/box11-e4-output/
+    exit 0
+  fi
   lean -j1 -o Box11E4Extend.olean Box11E4Extend.lean | tee Box11E4Extend.log
   grep -F "source_branch_sound_extend' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Extend.log
   grep -F "source_branch_sound_next' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4Extend.log
