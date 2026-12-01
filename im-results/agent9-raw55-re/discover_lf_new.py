@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discover exact witnesses for a previously unclassified Raw55 E1=1LF child.
+"""Discover exact witnesses for a previously unclassified Raw55 canonical child.
 This is candidate discovery, not a proof. The receiving Lean generator
 must replay all certificates and verify the frozen partition.
 """
@@ -9,8 +9,20 @@ from collections import Counter
 from recover_la11lf import ROOT, IM, build, run, sha, table, seed_pool
 
 tag=sys.argv[1]
-assert tag in ("LF0LA","LF0LB","LF1LA","LF1LB")
-parent=f"1RB---_1RC---_0RD---_1LD0RE_---1LF_{tag[2:]}---"
+if tag in ("LF0LA","LF0LB","LF1LA","LF1LB"):
+    parent=f"1RB---_1RC---_0RD---_1LD0RE_---1LF_{tag[2:]}---"
+    move="1LF"
+    key={"f0":tag[2:]}
+elif tag.startswith("LB1C"):
+    # Exact C1 canonical residuals of E1=1LB, distinct from E1=0LB.
+    c=tag[4:]
+    parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
+    roster=set((IM/"agent25-raw55/Raw55-open.txt").read_text().splitlines())
+    assert parent in roster, (tag,parent)
+    move="1LB"
+    key={"c1":c}
+else:
+    raise ValueError(f"unrecognized exact child {tag}")
 out=ROOT/(tag.lower()+"_discovery.json")
 with tempfile.TemporaryDirectory(prefix="raw55-lf-new-") as tmp:
     w=Path(tmp)
@@ -31,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix="raw55-lf-new-") as tmp:
             for c in t[3]: visit(c)
     visit(tree)
     assert len(rows)==len(set(rows))==counts["open"]
-    spec=dict(move="1LF",f0=tag[2:],parent=parent,bound=55000,root=tree[1:3],
+    spec=dict(move=move,**key,parent=parent,bound=55000,root=tree[1:3],
               counts=dict(counts),openSha=sha(op),treeSha=sha(tr),seeds=[],far=0,
               recipes=[],counters={},late={},ngrams={},bidfa={},lateCycles={})
     ids=set(range(len(rows)))
