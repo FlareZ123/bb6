@@ -6,6 +6,8 @@ The [exact low-sector 3-adic valuation](AffineThreeAdic.md), [Agent20's all-hist
 
 ## Terminal-power inverse ancestry
 
+[Unbounded-depth exact cancellations](DeepCancellation.md) gives a complete paper-level classification for repeated index-one histories: arbitrarily large exact cancellation extensions exist iff the history length is 3 modulo 4. It provides exact periodic witnesses and a general fixed-history modular decision. This prohibits removing the large-exception branch merely because the inverse depth is large; no actual blank reachability claim.
+
 [History-forced cancellation factors](ForcedCancellation.md) proves a new paper-level all-depth prime-power restriction on the small cancellation exponent; the exact cyclic certificate rules out all second large cancellations after first indices 1 through 20, uniformly in the terminal exponent. It also records exact partial r15 ancestry. [Complete r14 reverse tree](R14CompleteTree.md) is already established; no r15 or machine verdict is claimed.
 
 ## Retained derivations for the earlier two-step programme
