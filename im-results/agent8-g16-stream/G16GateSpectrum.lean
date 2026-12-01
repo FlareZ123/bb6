@@ -103,18 +103,21 @@ theorem interval_bounds (ss : List Nat) (l : Nat) (b h : Int) :
     have hlast : ∀ (ws : List Nat) (a : Nat) (x : Int), x≤gateLast ws a x := by
       intro ws
       induction ws with
-      | nil => intro a x; exact le_rfl
+      | nil => intro a x; omega
       | cons w ws ih2 =>
         intro a x
         simp only [gateLast]
-        exact le_trans (le_of_lt (gateEnd_inc w a x)) (ih2 _ _)
+        have h1 := gateEnd_inc w a x
+        have h2 := ih2 (minimum w a) (gateEnd w a x)
+        omega
     simp only [gateLast]
     rcases hi with rfl|hi
     · simp at hl hh
       have hm : 0 < minimum s l := by unfold minimum; omega
-      exact ⟨by omega,le_trans hh (hlast _ _ _)⟩
+      have ht := hlast ss (minimum s l) (gateEnd s l b)
+      exact ⟨by omega,by omega⟩
     · have htail := ih (minimum s l) (gateEnd s l b) ⟨i,hi,hl,hh⟩
-      exact ⟨lt_trans hinc htail.1,htail.2⟩
+      exact ⟨by omega,htail.2⟩
 
 theorem early_two (e n x : Nat) (hx : 17≤x ∧ x≤19) :
     x+8*n ≠ 2^e := by
