@@ -16,6 +16,11 @@ on:
         required: false
         default: false
         type: boolean
+      packing_only:
+        description: Compile the adaptive global packing arithmetic lemmas only
+        required: false
+        default: false
+        type: boolean
       affine_split_only:
         description: Compile exact source interval and low-bit certificate lemmas
         required: false
@@ -53,7 +58,7 @@ jobs:
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check new arithmetic
-        if: ${{ !inputs.ternary_suffix_only && !inputs.depth_free_only && !inputs.affine_split_only }}
+        if: ${{ !inputs.ternary_suffix_only && !inputs.depth_free_only && !inputs.affine_split_only && !inputs.packing_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -75,6 +80,7 @@ jobs:
         env:
           TERNARY_ONLY: ${{ inputs.ternary_suffix_only }}
           DEPTH_FREE_ONLY: ${{ inputs.depth_free_only }}
+          PACKING_ONLY: ${{ inputs.packing_only }}
           AFFINE_SPLIT_ONLY: ${{ inputs.affine_split_only }}
           AFFINE_EXECUTABLE: ${{ inputs.affine_executable }}
           AFFINE_ROOT_STEPS: ${{ inputs.affine_root_steps }}
@@ -104,7 +110,16 @@ jobs:
             subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True)
             active.remove(name)
             done.add(name)
-          if os.environ.get('AFFINE_SPLIT_ONLY') == 'true':
+          if os.environ.get('PACKING_ONLY') == 'true':
+            build('PrecisionLossPacking')
+            audit=subprocess.run(['lean',str(roots[0]/'PrecisionLossPacking.lean')],env=env,check=True,text=True,capture_output=True).stdout
+            print(audit,flush=True)
+            for name in ['difference','small_difference','span_bound']:
+              m=re.search(r"'BB6\.Agent10\.PrecisionLossPacking\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+              noaxioms=re.search(r"'BB6\.Agent10\.PrecisionLossPacking\."+name+r"' does not depend on any axioms",audit)
+              if not noaxioms and (not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}): raise RuntimeError('packing axiom audit failed: '+name)
+            print('PASS: valuation-adaptive packing arithmetic',flush=True)
+          elif os.environ.get('AFFINE_SPLIT_ONLY') == 'true':
             build('AffineSplitCertificate')
             audit=subprocess.run(['lean',str(roots[0]/'AffineSplitSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
             print(audit,flush=True)
