@@ -110,7 +110,10 @@ struct Hierarchy : Search {
     struct statvfs v{};
     if(statvfs("/tmp",&v)!=0)throw std::runtime_error("disk space query");
     U free=U(v.f_bavail)*v.f_frsize;
-    if(U(packedCap)+1073741824ULL>free)throw std::runtime_error("packed cache exceeds safe disk budget");
+    if(free<=1073741824ULL)throw std::runtime_error("packed cache disk reserve");
+    if(U(packedCap)+1073741824ULL>free)packedCap=size_t(free-1073741824ULL);
+    std::cout<<"{\"type\":\"packed-capacity\",\"bytes\":"<<packedCap
+             <<",\"disk_free\":"<<dec(I(free))<<"}"<<std::endl;
     packedFd=open(packedFile.c_str(),O_CREAT|O_TRUNC|O_RDWR,0600);
     if(packedFd<0||ftruncate(packedFd,off_t(packedCap)))throw std::runtime_error("packed cache allocation");
     void* p=mmap(nullptr,packedCap,PROT_READ|PROT_WRITE,MAP_SHARED,packedFd,0);
