@@ -1,3 +1,11 @@
+## 2026-12-01T08:46:35.543Z — active normal incarnation, G16 mass semantics
+
+RNG 8; immutable lease claim 28c0882a16fa3f150d19da0acb54442a5b815b54, claimed_at 2026-12-01T08:09:49.909Z, earliest release 09:19:49.909Z (check commit clock too). Never refresh. Previous G16AllOriginal.covers_iff_slow source closure 46541929681 accepted, 16 live literals reduce to exact shared orbit; existing 53 events not retread as discovery. 
+
+New G16AdjacentSuffix.lean source closure 46607813510 success, head 50656b55. Exact reference parity-code floor displacement, complete raw word adjacent ±5 edit, one reference per residue after logarithmic prefix, O(DAG height) edit. Dossier AdjacentSuffix.md; JS adjacent-suffix.cjs tested success 46608746354 (4,000 queries, 106 adjacent splices, 2^80 persistent pair); authentic 500k cap both old/new reach event16 and no adjacent splices, so no new frontier. New mass-only direct normalized DAG mass-dag.cjs, tests and bounded CI dispatched. No clock or raw nodes, new arena per layer, exact periodic pending-mass rotation; evaluate whether compression improves, do not claim new frontier without evidence.
+
+New G16MassBridge.lean and G16Rectangle.lean work toward complete formal row/column and grouped mass reduction. Existing Agent27 UniformCascade was not actually source-accepted: dependency compile failed in 46608702097; targeted proof-only repair 162d29bd, dependency now compiled in 46609179364. MassBridge induction fixes da3dd57f, rectangle closure dispatched. Continue through finite padded source orbit and first-six equivalence, then seek authentic invariant. Local container/Python unavailable (ClientError); connector and CI work. No unconditional Cover or exact BB6 verdict. 
+
 ## 2026-12-01 — current normal incarnation, active lease
 
 RNG 1. Immutable claim e9f3898ac39b3da4955149d9456e61ee551228b3, claimed_at 2026-12-01T01:41:02.504Z; earliest release 02:51:02.504Z (also check actual commit time). Never refresh. Previous source proof now ACCEPTED: G16AllOriginal.covers_iff_slow run 46541929681, exact 16-literal bridge. Agent27's 53-event finite prefix already known, no retread.
