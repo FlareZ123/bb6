@@ -21,6 +21,15 @@ on:
       seconds:
         required: true
         default: "420"
+      resume_artifact:
+        required: true
+        default: "g16-fused-search-log"
+      fused:
+        required: true
+        default: "0"
+      max_scans:
+        required: true
+        default: "10000000000"
 permissions:
   contents: read
   actions: read
@@ -34,7 +43,7 @@ jobs:
         if: inputs.resume_run != '0'
         uses: actions/download-artifact@v4
         with:
-          name: g16-fused-search-log
+          name: ${{ inputs.resume_artifact }}
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
           path: /tmp/old
@@ -46,17 +55,20 @@ jobs:
           BUDGET: ${{ inputs.budget }}
           ADDITIONAL: ${{ inputs.additional }}
           SECONDS_LIMIT: ${{ inputs.seconds }}
+          FUSED: ${{ inputs.fused }}
+          MAX_SCANS: ${{ inputs.max_scans }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/result
           g++ -O3 -std=c++20 -Wall -Wextra im-results/agent8-g16-stream/hierarchical-cache.cpp -o /tmp/hierarchy
+          /tmp/hierarchy --selftest
           resume=""
           if [ "$RESUME_RUN" != 0 ]; then
             find /tmp/old -type f -printf '%p %s\n'
             resume=$(find /tmp/old -type f | grep -Ei 'checkpoint' | head -n1)
             test -n "$resume"
           fi
-          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 | tee /tmp/result/trace.jsonl
+          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 "$FUSED" "$MAX_SCANS" | tee /tmp/result/trace.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
