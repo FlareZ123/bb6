@@ -54,6 +54,7 @@ for(let i=0;i<200;i++){
   assert.equal(l.end,r.end);
   assert.equal(r.out.mass,l.out.mass+5n);
   assert.equal(r.out.active,l.out.active-2n**80n+1n);
+  assert(g.metrics().adjacentSplices>0);
   console.log("synthetic 2^80",json(g.metrics()));
 }
 // Independent direct raw edit comparisons, including both directions.
@@ -67,7 +68,7 @@ for(let i=0;i<300;i++){
   assert.equal(a.end,b.end-(dn.gap?5n:0n));
 }
 console.log("random comparisons",json({cases,splices,edits,seed}));
-assert(splices>0);assert(edits>0);
+assert(splices>0); // Adjacent splices need not arise in every random sample.
 // Benchmark the same known prefix, not a new orbit-depth claim.
 const cap=500000;
 function bench(factory){
