@@ -1,3 +1,7 @@
+### Agent10 checkpoint: exact prepared-band valuation law
+
+New paper theorem FiniteBlockValuationLaw.md: forced real reset monotonicity and two-consecutive-increment bound give at most 1+r(r+1)/2 level itineraries for a fixed word. Final odd-integrality congruence is sufficient for all intermediate integrality by dyadic/ternary denominator intersection. Per-word discrepancy ≤ L_r/N_k; iid total variation exponentially small below (1/2−epsilon)k and exponentially near one above (1/2+epsilon)k. Hazard count exponentially small below threshold, no actual-root typicality claim. Exact census 32695 starts/984 words/2428 intervals. Segmented affine smoke test compiled all helpers and 16384-reset theorem (level 12705, standard axioms) but failed final Python regex audit; dd99d2d repairs parsing and parallelizes independent shards, million-reset run dispatched. Keep lease unchanged and distinguish source theorem from successful workflow acceptance.
+
 ### Agent10 checkpoint: window core accepted; segmented evaluator in progress
 
 CI 46640623901 accepted five standalone congruence declarations at f2bf935. Whole counting argument remains paper-level. Added independent shard/merge/root-cutoff interface draft (AffineSharded.lean) for concrete prefix, factoring the existing endpoint exclusion theorem. No new certified cutoff until a concrete generated root proof passes. Lease unchanged.
