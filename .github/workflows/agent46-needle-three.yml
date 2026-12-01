@@ -20,7 +20,33 @@ on:
           - weighted-digits
           - deep-cancellation
           - deep-cancellation-source
+          - needle-forward-recursive
         default: all
+      forward_updates:
+        description: "Additional updates (1 to 500000000)"
+        required: false
+        type: string
+        default: "100000000"
+      forward_prior_run:
+        description: "Optional run ID containing a prior needle-forward-checkpoint artifact"
+        required: false
+        type: string
+        default: ""
+      forward_offset:
+        description: "Prior update index, from b0=6"
+        required: false
+        type: string
+        default: "100000000"
+      forward_sha256:
+        description: "Expected SHA-256 of prior canonical binary"
+        required: false
+        type: string
+        default: "627e09c5bb1fbf93fe18ed3f2a2feaff45a16f139282364e07831337766acce1"
+      forward_prior_max:
+        description: "Maximum v2 already observed in prior prefix"
+        required: false
+        type: string
+        default: "25"
 
 permissions:
   contents: read
@@ -402,3 +428,57 @@ jobs:
           cp "$GITHUB_WORKSPACE/im-results/agent46-needle-two-step/DeepCancellationSource.lean" .
           lake env lean DeepCancellationSource.lean | tee /tmp/deep-cancel-source.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/deep-cancel-arith.log /tmp/deep-cancel-source.log
+
+  needle-forward-recursive:
+    if: ${{ inputs.target == 'needle-forward-recursive' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify exact recursive forward solver
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          g++ -O3 -std=c++17 -Wall -Wextra im-results/agent46-needle-two-step/needle-recursive-forward.cpp -lgmpxx -lgmp -o /tmp/needle-recursive
+          /tmp/needle-recursive --selftest
+      - name: Authenticate published or previously computed checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_RUN: ${{ inputs.forward_prior_run }}
+          OFFSET: ${{ inputs.forward_offset }}
+          EXPECTED: ${{ inputs.forward_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$OFFSET" =~ ^[0-9]+$ && "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          if [[ -z "$PRIOR_RUN" ]]; then
+            [[ "$OFFSET" == 100000000 && "$EXPECTED" == 627e09c5bb1fbf93fe18ed3f2a2feaff45a16f139282364e07831337766acce1 ]]
+            curl --fail --location --retry 3 'https://raw.githubusercontent.com/oohzaim1-afk/space-needle-100M/96e50a6ad829fa43e4ecfdf881b6679e599ef0b4/data/final_term_100M.bin' -o /tmp/needle-input.bin
+          else
+            [[ "$PRIOR_RUN" =~ ^[0-9]+$ ]]
+            gh run download "$PRIOR_RUN" --repo "$GITHUB_REPOSITORY" --name needle-forward-checkpoint --dir /tmp/needle-prior
+            mv /tmp/needle-prior/term.bin /tmp/needle-input.bin
+            grep -q "^FINAL index=$OFFSET " /tmp/needle-prior/trace.log
+            grep -q ' halt=0 ' /tmp/needle-prior/trace.log
+          fi
+          echo "$EXPECTED  /tmp/needle-input.bin" | sha256sum -c -
+      - name: Extend genuine shifted-counter trajectory
+        env:
+          N: ${{ inputs.forward_updates }}
+          OFFSET: ${{ inputs.forward_offset }}
+          PREVIOUS_MAX: ${{ inputs.forward_prior_max }}
+        run: |
+          set -euo pipefail
+          [[ "$N" =~ ^[1-9][0-9]{0,8}$ && "$OFFSET" =~ ^[0-9]+$ && "$PREVIOUS_MAX" =~ ^[0-9]+$ ]]
+          (( N<=500000000 ))
+          mkdir -p needle-output
+          /usr/bin/time -v /tmp/needle-recursive --run "$N" /tmp/needle-input.bin needle-output/term.bin "$OFFSET" "$PREVIOUS_MAX" 2>&1 | tee needle-output/trace.log
+          (cd needle-output && sha256sum term.bin | tee SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: needle-forward-checkpoint
+          path: needle-output
+          retention-days: 90
