@@ -143,7 +143,7 @@ private theorem left_base_lead {m : Bool} {L : List Bool} {ns : List Nat}
 private theorem prefix_grow (a k d : Nat) (L : List Bool) :
     ones (2*d)++(ones a++rep pair k++L) = ones a++rep pair (k+d)++L := by
   simp only [pair_ones,←List.append_assoc,←ones_add]
-  rw [show 2*d+a+2*k=a+2*(k+d) by omega]
+  rw [show 2*d+(a+2*k)=a+2*(k+d) by omega]
 
 /-- Every checked section at a small head lifts uniformly to any larger
     head of the same parity. No giant unary tape needs to be evaluated. -/
