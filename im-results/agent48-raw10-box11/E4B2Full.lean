@@ -37,7 +37,7 @@ theorem residual_weighted (ds : Array Nat)
   simp only [List.mem_cons, List.mem_nil_iff, or_false] at hd
   rcases hd with rfl | rfl | rfl | rfl
   · exact never_weighted m (BB6.Agent48ExtraFARB2I1.never m hp)
-  · exact BB6.Agent48E4B2Counter.weighted cap (by rfl) m hp
+  · exact BB6.Agent48E4B2Counter.weighted cap (Nat.le_refl _) m hp
   · exact never_weighted m (BB6.Agent48ExtraFARB2I7.never m hp)
   · exact BB6.Agent48E4B2Index8.weighted cap
       (Nat.le_trans (by decide +kernel : BB6.Agent48E4B2Index8.firstHole+6 ≤ 2^132)
