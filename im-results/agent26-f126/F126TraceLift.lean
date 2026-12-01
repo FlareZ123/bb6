@@ -1,5 +1,5 @@
 import F126RunOrbit
-import F126SmallGap
+
 
 namespace BB6.Agent26F126TraceLift
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent26F126GapDrain
@@ -7,6 +7,7 @@ open BB6.Agent26F126RightPass BB6.Agent26F126LeftPass
 open BB6.Agent26F126Section BB6.Agent26F126Normalized
 open BB6.Agent26F126HeadArithmetic BB6.Agent26F126RunModel
 open BB6.Agent26F126RunOrbit BB6.Agent26F126HeadLift
+open BB6.Agent26F126SweepTransducer
 
 def grow (w : Word) (d : Nat) : Word := ⟨w.u+d,w.mode,w.rs⟩
 
@@ -215,7 +216,15 @@ theorem even_gate (u g x : Nat) (rs : Runs) (hu : 4≤u) :
     simp only [List.append_assoc]
     rfl
   rw [he]
-  exact BB6.Agent26F126SmallGap.even_tip_two_halt (u-4) (zeros g++ones x++tapeTail rs)
+  let k := u-4
+  let L := zeros g++ones x++tapeTail rs
+  have h0 := start_even k ([false,true,true,false]++L)
+  have h1 : run0 p 8 (frameA ([false,true,true,false]++L) (one3++rep pair k))=none := by rfl
+  have h : run0 p ((9+8*k)+8)
+      (rightBlank (one4++rep pair k++([false,true,true,false]++L))) = none := by
+    rw [run0_add,h0]
+    exact h1
+  simpa only [k,L,List.append_assoc,show 9+8*(u-4)+8=17+8*(u-4) by omega] using h
 
 #print axioms render_grow
 #print axioms next_lift
