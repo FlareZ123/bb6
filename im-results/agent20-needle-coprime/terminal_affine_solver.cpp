@@ -79,25 +79,43 @@ static U unique_exception(const Node& x,U H,U K,U cut) {
     return (m>=min_m && m<=K)?m:0;
 }
 
+// Agent46 permanent history-weight barrier and local physical bound:
+// see ../agent46-needle-two-step/DeepCancellationReset.md.
+// n=N+S, N=K+1, L>=2^S. Avoid machine-word multiplication overflow.
+static bool history_barrier(const Node& x,U K) {
+    if(x.n<=K) throw std::logic_error("invalid terminal exponent history");
+    U S=x.n-K-1;
+    return Z(S)*S>=2*Z(x.n);
+}
+static U local_physical_cap(const Node& x,U K) {
+    // b<2^(n-bits(L))+1 follows from d<2L; any parent at m
+    // requires b>2^m+1. Hence m<n-bits(L).
+    U B=bits(x.L);
+    if(x.n<B || x.n-B<2) throw std::logic_error("invalid affine node size");
+    return std::min(K,x.n-B-1);
+}
 static std::vector<Parent> parents(const Node& x,U K) {
     assert(x.n>0 && x.L>0 && mpz_odd_p(x.L.get_mpz_t()) && mpz_even_p(x.d.get_mpz_t()) && x.d<2*x.L);
-    Z absd=abs(x.d); U H=bits(absd+x.L*(2*Z(K)+5));
-    U cut=ordinary_cut(x,H,K);
+    U M=local_physical_cap(x,K);
+    Z absd=abs(x.d); U H=bits(absd+x.L*(2*Z(M)+5));
+    U cut=ordinary_cut(x,H,M);
     std::vector<Parent> out;
     Parent p;
     for(U m=1;m<=cut;++m) if(exact_parent(x,m,p)) out.push_back(std::move(p));
-    U m=unique_exception(x,H,K,cut);
+    U m=history_barrier(x,K)?0:unique_exception(x,H,M,cut);
     if(m && exact_parent(x,m,p)) out.push_back(std::move(p));
     return out;
 }
 
 // Small regression only: materialized independent inverse equation.
-static void regression(U maxK) {
-    for(U K=2;K<=maxK;++K) {
+static U regression_one(U K) {
+    U skipped=0;
+    {
         std::vector<Node> stack{{K+1,1,0}};
         while(!stack.empty()) {
             Node x=std::move(stack.back()); stack.pop_back();
             Z b=(pow2(x.n)+x.d)/(2*x.L);
+            skipped+=history_barrier(x,K);
             auto pp=parents(x,K);
             std::vector<U> exact;
             for(U m=1;m<=K;++m) {
@@ -115,7 +133,14 @@ static void regression(U maxK) {
             }
         }
     }
-    std::cout<<"complete regression through K="<<maxK<<" passed\n";
+    return skipped;
+}
+static void regression(U maxK) {
+    U skipped=0;
+    for(U K=2;K<=maxK;++K) skipped+=regression_one(K);
+    for(U K:{171UL,2201UL}) skipped+=regression_one(K);
+    if(!skipped) throw std::runtime_error("regression did not exercise the history barrier");
+    std::cout<<"complete regression through K="<<maxK<<" plus K=171,2201 passed; barrier nodes="<<skipped<<"\n";
 }
 
 int main(int argc,char**argv) {

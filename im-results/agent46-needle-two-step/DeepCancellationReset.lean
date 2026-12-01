@@ -28,21 +28,24 @@ theorem late_cancel_small (n S L m k : Nat)
     rw [Nat.pow_mul]
     exact Nat.pow_le_pow_left (by decide : (3:Nat)≤2^2) k
   have hs : S<2*k := by
-    by_contra h
-    have hh : 2^(2*k)≤2^S := Nat.pow_le_pow_right (by decide : (0:Nat)<2) (by omega)
-    omega
+    by_cases h : S<2*k
+    · exact h
+    · have hh : 2^(2*k)≤2^S := Nat.pow_le_pow_right (by decide : (0:Nat)<2) (by omega)
+      omega
   have hnpos : 0<n := by rw [he]; exact Nat.mul_pos hk hm
   have hS : 0<S := by
-    by_contra h
-    have hz : S=0 := by omega
-    rw [hz] at hn
+    by_cases h : 0<S
+    · exact h
+    · have hz : S=0 := by omega
+      rw [hz] at hn
+      omega
+  by_cases h : m<S
+  · exact h
+  · have hms : S≤m := by omega
+    have h1 := Nat.mul_le_mul_left k hms
+    have h2 := Nat.mul_lt_mul_of_pos_right hs hS
+    have h3 : 2*k*S≤2*n := by rw [he,Nat.mul_assoc]; omega
     omega
-  by_contra h
-  have hms : S≤m := by omega
-  have h1 := Nat.mul_le_mul_left k hms
-  have h2 := Nat.mul_lt_mul_of_pos_right hs hS
-  have h3 : 2*k*S≤2*n := by rw [he,Nat.mul_assoc]; omega
-  omega
 
 theorem late_cancel_inside_bit_bound (n S L m k H : Nat)
     (hL : 2^S≤L) (hc : L<3^k) (hn : 2*n≤S*S)
@@ -50,9 +53,10 @@ theorem late_cancel_inside_bit_bound (n S L m k H : Nat)
     (hH : 3^k<2^H) : m<H := by
   have hsmall := late_cancel_small n S L m k hL hc hn hm hk he
   have hs : S<H := by
-    by_contra h
-    have hh : 2^H≤2^S := Nat.pow_le_pow_right (by decide : (0:Nat)<2) (by omega)
-    omega
+    by_cases h : S<H
+    · exact h
+    · have hh : 2^H≤2^S := Nat.pow_le_pow_right (by decide : (0:Nat)<2) (by omega)
+      omega
   omega
 
 /-- A large cancellation establishes the barrier. -/
@@ -82,9 +86,10 @@ theorem rational_cutoff_reset (n S m k H : Nat)
     2*(n+m)≤(S+m)*(S+m) := by
   have h2 : 2^k≤3^k := Nat.pow_le_pow_left (by decide : (2:Nat)≤3) k
   have hK : k<H := by
-    by_contra h
-    have hh : 2^H≤2^k := Nat.pow_le_pow_right (by decide : (0:Nat)<2) (by omega)
-    omega
+    by_cases h : k<H
+    · exact h
+    · have hh : 2^H≤2^k := Nat.pow_le_pow_right (by decide : (0:Nat)<2) (by omega)
+      omega
   exact cancellation_reset n S m k he (by omega)
 
 #print axioms denominator_size_step

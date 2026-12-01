@@ -367,6 +367,11 @@ jobs:
           lean +leanprover/lean4:v4.36.0-rc2 im-results/agent46-needle-two-step/DeepCancellationArithmetic.lean | tee /tmp/deep-cancellation.log
           lean +leanprover/lean4:v4.36.0-rc2 im-results/agent46-needle-two-step/DeepCancellationReset.lean | tee -a /tmp/deep-cancellation.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/deep-cancellation.log
+      - name: Exact affine solver regression
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 im-results/agent20-needle-coprime/terminal_affine_solver.cpp -lgmpxx -lgmp -o /tmp/terminal-affine
+          /tmp/terminal-affine --regression 24
 
   deep-cancellation-source:
     if: ${{ inputs.target == 'deep-cancellation-source' }}
