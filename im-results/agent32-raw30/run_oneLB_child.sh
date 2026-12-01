@@ -25,6 +25,7 @@ case "$label" in
   ZeroLDOneLB) root="1RB---1RC---0RD0LD1LB1LB------------"; nodes=87269; open=596; ng=546; runs=48 ;;
   OneLCZeroRA) root="1RB---1RC---0RD1LC1LB0RA------------"; nodes=169901; open=4945; ng=4544; runs=400 ;;
   OneLCZeroRB) root="1RB---1RC---0RD1LC1LB0RB------------"; nodes=136521; open=4468; ng=4209; runs=256 ;;
+  OneLCOneRA) root="1RB---1RC---0RD1LC1LB1RA------------"; nodes=243229; open=15910; ng=14299; runs=1594 ;;
   OneLCOneLA) root="1RB---1RC---0RD1LC1LB1LA------------"; nodes=163969; open=9838; ng=8889; runs=942 ;;
   OneLCOneRB) root="1RB---1RC---0RD1LC1LB1RB------------"; nodes=131525; open=7187; ng=6578; runs=604 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
@@ -83,6 +84,32 @@ elif [[ "$label" == OneLBZeroLA ]]; then
 1RB0LE1RC0LA0RD1LB1LB1RE1RF0LC0RA--- Raw30OneLBZeroLAMacro9 BB6.Agent32Raw30OneLBZeroLAMacro9 never
 EOF
   ./discover "1RB1LE1RC0LA0RD1LB1LB1RF0RB0LE0RC---" 1000 8 "$prefix-late"
+elif [[ "$label" == OneLCOneRA ]]; then
+  for t in 1RB0RE1RC1LF0RD1LC1LB1RA---1RD0LB0LF 1RB1RE1RC1RA0RD1LC1LB1RA---0LF1LC1LE; do
+    ./discover "$t" 2000 8 "$prefix-single"
+    test "$(wc -l < "$prefix-single.tsv")" = 1
+    cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  done
+  for mod in Radix Binary Overlap FAR; do
+    "$LEAN" -o Raw30OneLCOneRA$mod.olean Raw30OneLCOneRA$mod.lean
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB0LC1RC1RE0RD1LC1LB1RA---1RF1RA0LC Raw30OneLCOneRARadix BB6.Agent32Raw30OneLCOneRARadix.R0 never
+1RB0LC1RC1RE0RD1LC1LB1RA---1RF1RA1LD Raw30OneLCOneRARadix BB6.Agent32Raw30OneLCOneRARadix.R1 never
+1RB1LE1RC1RE0RD1LC1LB1RA---1RF1RA0LC Raw30OneLCOneRARadix BB6.Agent32Raw30OneLCOneRARadix.R2 never
+1RB0RE1RC---0RD1LC1LB1RA1LF0RE0LF1RA Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B0 never
+1RB0RE1RC---0RD1LC1LB1RA1LF0RE0LF1LC Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B1 never
+1RB0RE1RC---0RD1LC1LB1RA1LF1RE1RB0LF Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B2 never
+1RB0RE1RC---0RD1LC1LB1RA1LF1RE0LC0LF Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B3 never
+1RB0RE1RC---0RD1LC1LB1RA1LF1RE0LD0LF Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B4 never
+1RB1RE1RC---0RD1LC1LB1RA1LF0RE0LF1RB Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B5 never
+1RB1RE1RC---0RD1LC1LB1RA1LF0RE0LF0LC Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B6 never
+1RB1RE1RC---0RD1LC1LB1RA1LF0RE0LF0LD Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B7 never
+1RB1RE1RC0LB0RD1LC1LB1RA---0RF1LB1RF Raw30OneLCOneRABinary BB6.Agent32Raw30OneLCOneRABinary.B8 never
+1RB1RE1RC0LC0RD1LC1LB1RA1RD0RF---0LD Raw30OneLCOneRAOverlap BB6.Agent32Raw30OneLCOneRAOverlap never
+1RB1RE1RC0LC0RD1LC1LB1RA1RD0RF---1LD Raw30OneLCOneRAFAR BB6.Agent32Raw30OneLCOneRAFAR.F0 never
+1RB1RE1RC---0RD1LC1LB1RA1RA1RF1LF0LC Raw30OneLCOneRAFAR BB6.Agent32Raw30OneLCOneRAFAR.F1 never
+EOF
 elif [[ "$label" == OneLCOneLA ]]; then
   for t in 1RB1RE1RC1RA0RD1LC1LB1LA1LE0LF---0LA 1RB1LF1RC1LE0RD1LC1LB1LA1LD1RE---0LC 1RB1LF1RC1RE0RD1LC1LB1LA---1RA0RC0LD 1RB1LF1RC1RE0RD1LC1LB1LA1LD1RE---0LC 1RB0LD1RC1RE0RD1LC1LB1LA1RB1RF---0LD 1RB1LE1RC1RE0RD1LC1LB1LA1RB1RF---0LD; do
     ./discover "$t" 20000 8 "$prefix-single"

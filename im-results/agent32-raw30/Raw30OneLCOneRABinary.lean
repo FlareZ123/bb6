@@ -251,14 +251,14 @@ theorem splitSuffix (R : List Bool) :
 theorem epoch (v : V) (R : List Bool) :
     ∃ k, 0 < k ∧ run0 (table v) k (C R) = some (C (inc R)) := by
   rcases splitSuffix R with ⟨n,W,h1,h2⟩ | ⟨n,h1,h2⟩
-  · rw [h1,h2]
+  · rw [h2,h1]
     have a := prepare v (O n ++ false::W)
     have b := forward v n (false::W)
     have c := turnExplicit v (rep [mark v] n ++ frame v) W
     have d := backward v n (true::W)
     have e := finish v (Z n ++ true::W)
     exact ⟨_,by omega,join0 (join0 (join0 (join0 a b) c) d) e⟩
-  · rw [h1,h2]
+  · rw [h2,h1]
     have a := prepare v (O n)
     have b := forward v n []
     rw [List.append_nil] at b
