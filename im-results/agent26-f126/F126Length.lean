@@ -16,7 +16,7 @@ def bit (b : Bool) : Nat := if b then 1 else 0
 private theorem rep_len (P : List Bool) (k : Nat) :
     (rep P k).length = k*P.length := by
   induction k with
-  | zero => rfl
+  | zero => simp [rep]
   | succ k ih =>
     rw [rep,List.length_append,ih,Nat.succ_mul]
     omega
@@ -35,8 +35,8 @@ private theorem rep_len (P : List Bool) (k : Nat) :
 theorem left_account {m : Bool} {L : List Bool} {ns : List Nat}
     {phase : Bool} {base : List Bool} {buf : List Nat}
     (h : BB6.Agent26F126LeftPass.Pass m L ns phase base buf) :
-    base.length + mass buf + bit phase = L.length + mass ns + bit m + 3 ∨
-    base.length + mass buf + bit phase = L.length + mass ns + bit m + 7 := by
+    base.length + mass buf + bit phase + bit m = L.length + mass ns + 3 ∨
+    base.length + mass buf + bit phase + bit m = L.length + mass ns + 7 := by
   induction h with
   | aTurn L n ns => simp [mass,bit,one6,zero4]; omega
   | fTurn L ns => simp [mass,bit,one5,zero4]; omega
@@ -71,12 +71,12 @@ theorem section_account {w out : List Bool} (h : Section w out) :
   | even k L phase base out buf hl hr =>
     have H := left_account hl
     have J := right_account hr
-    simp [mass,bit,one4] at H ⊢
+    simp [mass,bit,one4] at H J ⊢
     omega
   | odd k L phase base out buf hl hr =>
     have H := left_account hl
     have J := right_account hr
-    simp [mass,bit,one3] at H ⊢
+    simp [mass,bit,one3] at H J ⊢
     omega
 
 theorem section_length {w out : List Bool} (h : Section w out) :
@@ -92,7 +92,7 @@ private theorem lead_le_len (w : List Bool) : lead w ≤ w.length := by
 private theorem lead_ones' (n : Nat) (L : List Bool) :
     lead (ones n++L) = n+lead L := by
   induction n with
-  | zero => rfl
+  | zero => simp [ones,rep]
   | succ n ih =>
     change lead (true::(ones n++L)) = n+1+lead L
     rw [lead,ih]
@@ -108,7 +108,6 @@ theorem normalized_interior {w v : List Bool} (h : OddNormalized w v) :
   cases h with
   | direct out h hg =>
     have H := section_length h
-    have Ho := lead_le_len out
     unfold interior
     omega
   | reset out n tail h hn hn10 ho hs =>
@@ -117,8 +116,7 @@ theorem normalized_interior {w v : List Bool} (h : OddNormalized w v) :
     simp [one3] at H
     obtain ⟨_,hr⟩ := reset_odd_gap n tail hn10 ho
     unfold interior
-    rw [hr,lead_ones']
-    simp only [List.length_append,ones_len,zeros_len,List.length_cons]
+    simp only [hr,List.append_assoc,lead_ones',List.length_append,ones_len,zeros_len,List.length_cons]
     omega
 
 /-- At the authentic clock-374 root the interior has 15 cells.
