@@ -113,13 +113,15 @@ theorem bound${i} (w : List Nat) (hw : Represents p${i} q${i} w) (hl : w.lengthâ
   if(short)s+=`  have he : rem${i}.length=${n0} := by decide
   have ho : out${i}.length=${n} := by decide
   have h := short_length_bound rem_pref${i} rem_run${i} hw (by rw [he]; exact hl)
-  simpa [ho] using h
+  rw [ho] at h
+  exact h
 
 `;
   else s+=`  have he : p${i}.length+${r.s}*q${i}.length+${m}*(${r.c}*q${i}.length)+rem${i}.length=${n0} := by decide
   have ho : p${i+1}.length+${m}*q${i+1}.length+out${i}.length=${n} := by decide
   have h := output_length_bound (m:=${m}) seed${i} cycle${i} rem_run${i} rem_pref${i} hw (by rw [he]; exact hl)
-  simpa [ho] using h
+  rw [ho] at h
+  exact h
 
 `;
 }
