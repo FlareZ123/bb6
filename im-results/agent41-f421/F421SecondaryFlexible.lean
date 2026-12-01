@@ -1,7 +1,7 @@
 import F421SecondaryInduction
 
 namespace BB6Coverage.Agent41F421.EpochWords
-open F421TertiaryGuard (drain QBudget)
+open F421TertiaryGuard (Cell drain QBudget)
 
 /-- Frame invariants, independent of positional P divisibility. -/
 def sFrame (a b : Nat) (cs : List PC) : Prop :=
@@ -138,9 +138,6 @@ theorem secondaryFlexibleCycle (a b x y : Nat) (cs : List PC) (lo hi : List TC) 
     exact ⟨⟨ha',hb',hp',hq',by rw [lenDs]; omega⟩,reachesWeak (by omega) step⟩
 
 #print axioms secondaryFlexibleCycle
-end BB6Coverage.Agent41F421.EpochWords
-
-
 /-!
 ## Exact P-only quotient for flexible secondary cycles
 
@@ -352,3 +349,8 @@ theorem sFlexNext_pOnlyProjection (a b : Nat) (cs : List PC) :
   simp only [flexPValues]
   rw [hp.1,hp.2]
   simp [trimQ]
+
+#print axioms pOnlyDrainProjection
+#print axioms sDrainSafe_iff_pOnlyDrainSafe
+#print axioms sFlexNext_pOnlyProjection
+end BB6Coverage.Agent41F421.EpochWords
