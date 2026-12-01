@@ -263,6 +263,48 @@ theorem allowed_preserves (w : Word) (hu : 12≤w.u) (h : Safe w) (ha : Allowed 
   · obtain ⟨u',p',hn,hu',hp',hx',_⟩ := protected_hit w.u x p rs hu hp hr hx
     exact ⟨_,by rw [he]; exact hn,hu',safe_marked u' (x-1) p' rs hp' hx' hl⟩
 
+/-- Actual deterministic compact reachability, without any extra guard. -/
+inductive CompactReach : Nat → Word → Prop where
+  | root : CompactReach 0 rootWord
+  | step {i : Nat} {w v : Word} (h : CompactReach i w) (hs : next w=some v) :
+      CompactReach (i+1) v
+
+/-- It is enough to exclude a deep F1 hit from reached safe words. The
+hypothesis is expressed by the exact three allowed local alternatives.
+The proof produces unbounded original-machine runs, not merely abstract
+walks or extrapolated simulations. -/
+theorem never_if_allowed
+    (hc : ∀ i w, CompactReach i w → Safe w → Allowed w)
+    (m : Machine) (hm : compatible p m) : NeverHalts m := by
+  have arbitrary : ∀ i, ∃ t w, i≤t ∧ CompactReach i w ∧ 12≤w.u ∧ Safe w ∧
+      run0 p t ⟨0,[],[]⟩=some (rightBlank (render w)) := by
+    intro i
+    induction i with
+    | zero =>
+      refine ⟨374,rootWord,by decide,.root,by decide,root_safe,?_⟩
+      rw [rootWord_render]
+      exact root20_live
+    | succ i ih =>
+      obtain ⟨t,w,ht,hr,hu,hSafe,hrun⟩ := ih
+      obtain ⟨v,hnext,hvu,hvs⟩ := allowed_preserves w hu hSafe (hc i w hr hSafe)
+      obtain ⟨s,hs,hsr⟩ := normalized_sound (next_sound w v hnext).toNormalized
+      exact ⟨t+s,v,by omega,.step hr hnext,hvu,hvs,join0 hrun hsr⟩
+  intro n
+  obtain ⟨t,w,ht,_,_,_,hr⟩ := arbitrary n
+  have hz : (zrun p t Agent31Pump.start).map project = some (rightBlank (render w)) :=
+    (run_project p t Agent31Pump.start).trans hr
+  cases h : zrun p t Agent31Pump.start with
+  | none => simp [h] at hz
+  | some z =>
+    have H := zrun_sound p m hm t Agent31Pump.start z h
+    rw [start_embed] at H
+    rw [show t=n+(t-n) by omega,run_append] at H
+    cases he : run m n blank with
+    | none => simp [he] at H
+    | some c => rfl
+
+#print axioms never_if_allowed
+
 #print axioms safe_total
 #print axioms clean_stop_preserves
 #print axioms fresh_hit_preserves
