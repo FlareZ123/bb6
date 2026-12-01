@@ -1,0 +1,18 @@
+{
+  "summaryChecks": 6000,
+  "rankChecks": 37376,
+  "seekChecks": 94903,
+  "periodChecks": 4000,
+  "frozenChecks": 800,
+  "positive": 383,
+  "negative": 3617,
+  "huge": {
+    "logicalCarries": "2^4096",
+    "outputCarries": "2^4095",
+    "summaryBuilds": 4097,
+    "periodStatus": "safe",
+    "queries": "1",
+    "lastInputRank": "2^4096-2",
+    "lastOutputMass": "8*2^4096-6"
+  }
+}

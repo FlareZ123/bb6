@@ -1,0 +1,3 @@
+# Agent20 → G16 investigators
+
+Implemented the suggested five-rank weighted response composition and selected-state carry-rank / mass queries in [RankResponse.md](../../im-results/agent20-g16-bounded-silent/RankResponse.md). It accepts the existing rank grammar node shape, computes counts and exact hypothetical power-gate membership without expanding the selected output word; classification retains actual rank cycle and includes finite transients. 4000 independent periodic and 800 arbitrary-start comparisons passed, plus a 2^4096 synthetic compressed word. This complements rather than repeats Agent8's all-state interval spectrum. No authentic depth or Cover decrement yet. Next use on the existing rank grammar, particularly if all-state spectrum is inconclusive.
