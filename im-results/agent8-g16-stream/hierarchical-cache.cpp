@@ -6,6 +6,11 @@
 #include <chrono>
 #include <fstream>
 #include <sstream>
+#include <cstring>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/mman.h>
+#include <sys/statvfs.h>
 #define main g16_unused_native_main
 #include "../agent27-g16-carry-stream/native.cpp"
 #undef main
@@ -62,6 +67,57 @@ struct Hierarchy : Search {
   uint64_t fusedHits=0,fusedMisses=0;
   struct FusedEntry {std::vector<I> end; BP out;};
   std::map<std::vector<I>,FusedEntry> fusedCache;
+  // A second fused tier uses exact immutable blocks with 24-bit original
+  // ranks and 96-bit masses. Disk-backed mmap keeps the cache evictable
+  // without throwing away expensive phase computations.
+  struct PackedEntry {
+    std::vector<I> end;
+    size_t off=0,n=0;
+    I tail=0;
+  };
+  size_t packedWidth=0,packedCap=0,packedUsed=0;
+  uint64_t packedHits=0,packedMisses=0,packedOversize=0;
+  std::string packedFile;
+  int packedFd=-1;
+  unsigned char* packedMap=nullptr;
+  std::map<std::vector<I>,PackedEntry> packedCache;
+  ~Hierarchy(){
+    if(packedMap)munmap(packedMap,packedCap);
+    if(packedFd>=0)close(packedFd);
+    if(!packedFile.empty())unlink(packedFile.c_str());
+  }
+  static constexpr size_t packedStride=15;
+  static bool encodable(I u,uint32_t rank){
+    return u>=0 && (U(u)>>96)==0 && rank<(1u<<24);
+  }
+  static void encode(unsigned char* p,I u,uint32_t rank){
+    if(!encodable(u,rank))throw std::logic_error("packed range");
+    uint64_t lo=uint64_t(U(u));uint32_t hi=uint32_t(U(u)>>64);
+    // Hosted Linux runner is little-endian; explicit byte layout for ranks.
+    std::memcpy(p,&lo,8);std::memcpy(p+8,&hi,4);
+    p[12]=rank&255;p[13]=(rank>>8)&255;p[14]=(rank>>16)&255;
+  }
+  static std::pair<I,uint32_t> decode(const unsigned char* p){
+    uint64_t lo;uint32_t hi;std::memcpy(&lo,p,8);std::memcpy(&hi,p+8,4);
+    return {I((U(hi)<<64)|lo),uint32_t(p[12])|(uint32_t(p[13])<<8)|(uint32_t(p[14])<<16)};
+  }
+  void initPacked(){
+    if(!packedWidth)return;
+    if(!fusedWidth||packedWidth<=fusedWidth||packedFile.empty()||!packedCap)
+      throw std::runtime_error("invalid packed tier");
+    uint16_t endian=1;if(*reinterpret_cast<unsigned char*>(&endian)!=1)
+      throw std::runtime_error("packed cache requires little-endian host");
+    struct statvfs v{};
+    if(statvfs("/tmp",&v)!=0)throw std::runtime_error("disk space query");
+    U free=U(v.f_bavail)*v.f_frsize;
+    if(U(packedCap)+1073741824ULL>free)throw std::runtime_error("packed cache exceeds safe disk budget");
+    packedFd=open(packedFile.c_str(),O_CREAT|O_TRUNC|O_RDWR,0600);
+    if(packedFd<0||ftruncate(packedFd,off_t(packedCap)))throw std::runtime_error("packed cache allocation");
+    void* p=mmap(nullptr,packedCap,PROT_READ|PROT_WRITE,MAP_SHARED,packedFd,0);
+    if(p==MAP_FAILED)throw std::runtime_error("packed mmap");
+    packedMap=static_cast<unsigned char*>(p);
+    madvise(packedMap,packedCap,MADV_SEQUENTIAL);
+  }
   std::chrono::steady_clock::time_point begin;
   I tailMass(){I z=0;for(auto x:tail)z=plus(z,x);return z;}
   void checkMass(){if(tailMass()!=plus(baseMass,times(I(periods),periodMass)))throw std::logic_error("boundary mass");}
@@ -200,16 +256,20 @@ struct Hierarchy : Search {
           throw std::logic_error("fused regression signal");
       }
     }
-    std::cout<<"1000 fused timed/mass differential tests passed"<<std::endl;
+    for(int test=0;test<10000;++test){
+      I u=I((U(r()&0xffffffffULL)<<64)|r());uint32_t rank=r()&0xffffff;
+      unsigned char p[packedStride];encode(p,u,rank);
+      auto [v,q]=decode(p);
+      if(u!=v||rank!=q)throw std::logic_error("packed roundtrip");
+    }
+    std::cout<<"1000 fused timed/mass differential tests and 10000 packed roundtrips passed"<<std::endl;
   }
-  bool upper(BP b,const Word& anchor,size_t k,I base){
+  bool upperRecord(I u,uint32_t rank,const Word& anchor,size_t k,I base){
     if(k>=tail.size())throw std::logic_error("upper offset");
-    for(size_t j=0;j<b->records();++j){
-      I u=b->u[j];
       for(size_t i=k;i<tail.size();++i){
         I z=plus(tail[i],u);
         if(i+1==tail.size()){
-          if(!top(plus(plus(base,anchor.ev[b->rank[j]].at),1),minus(z,2)))return false;
+          if(!top(plus(plus(base,anchor.ev[rank].at),1),minus(z,2)))return false;
           break;
         }
         if(tail[i]<2||z<4)throw std::logic_error("upper ordinary state");
@@ -217,8 +277,48 @@ struct Hierarchy : Search {
         tail[i]=y;u=minus(z,y);
         if(odd){tail[i+1]=plus(tail[i+1],u);break;}
       }
-    }
+    return true;
+  }
+  bool upper(BP b,const Word& anchor,size_t k,I base){
+    for(size_t j=0;j<b->records();++j)
+      if(!upperRecord(b->u[j],b->rank[j],anchor,k,base))return false;
     tail[k]=plus(tail[k],b->tail);return true;
+  }
+  bool packedPeriod(BP root,const Word& anchor,I base){
+    if(packedWidth>=tail.size())throw std::logic_error("packed width");
+    std::vector<I> key(tail.begin(),tail.begin()+packedWidth);
+    auto it=packedCache.find(key);
+    if(it!=packedCache.end()){
+      ++packedHits;
+      const auto& e=it->second;
+      std::copy(e.end.begin(),e.end.end(),tail.begin());
+      const unsigned char* p=packedMap+e.off;
+      for(size_t j=0;j<e.n;++j,p+=packedStride){
+        auto [u,r]=decode(p);
+        if(!upperRecord(u,r,anchor,packedWidth,base))return false;
+      }
+      tail[packedWidth]=plus(tail[packedWidth],e.tail);return true;
+    }
+    ++packedMisses;
+    // Lower-tier output carries retain original anchor ranks, including
+    // the exact passive tail. Reuse it for all upper-tier phase variants.
+    BP b=fusedAnchor(root);
+    std::vector<I> xs(tail.begin()+fusedWidth,tail.begin()+packedWidth);
+    b=fusedRun(b,xs);
+    std::copy(xs.begin(),xs.end(),tail.begin()+fusedWidth);
+    bool fits=b->records()<=(packedCap-packedUsed)/packedStride;
+    if(fits)for(size_t j=0;j<b->records();++j)
+      if(!encodable(b->u[j],b->rank[j])){fits=false;break;}
+    if(fits){
+      PackedEntry e;
+      e.end.assign(tail.begin(),tail.begin()+packedWidth);
+      e.off=packedUsed;e.n=b->records();e.tail=b->tail;
+      unsigned char* p=packedMap+packedUsed;
+      for(size_t j=0;j<e.n;++j,p+=packedStride)encode(p,b->u[j],b->rank[j]);
+      packedUsed+=e.n*packedStride;
+      packedCache.emplace(std::move(key),std::move(e));
+    }else ++packedOversize;
+    return upper(b,anchor,packedWidth,base);
   }
   static I parse(const std::string&x){
     if(x.empty())throw std::runtime_error("empty decimal");
@@ -253,7 +353,7 @@ struct Hierarchy : Search {
     }
     std::cout<<"{\"type\":\"period-boundary\",\"index\":"<<eventIndex
       <<",\"t\":\""<<dec(t)<<"\",\"periods\":"<<periods<<",\"logical\":"<<logical
-      <<",\"scans\":"<<scans<<",\"fused_hits\":"<<fusedHits<<",\"fused_misses\":"<<fusedMisses<<",\"fused_records\":"<<fusedRecords<<",\"stage_stats\":[";
+      <<",\"scans\":"<<scans<<",\"fused_hits\":"<<fusedHits<<",\"fused_misses\":"<<fusedMisses<<",\"fused_records\":"<<fusedRecords<<",\"packed_hits\":"<<packedHits<<",\"packed_misses\":"<<packedMisses<<",\"packed_bytes\":"<<packedUsed<<",\"packed_oversize\":"<<packedOversize<<",\"stage_stats\":[";
     bool first=true;
     for(auto& q:stages){if(!first)std::cout<<",";first=false;
       std::cout<<"["<<q.hits<<","<<q.misses<<","<<q.scans<<","<<q.records<<","<<q.evictions<<"]";}
@@ -264,7 +364,7 @@ struct Hierarchy : Search {
     if(!res.empty())resume(res);
     else{logical=s.p.ev.size();if(!upper(convert(s.p),s.p,0,t))return;t=plus(t,s.p.len);}
     if(s.q->ev.empty()){std::cout<<"{\"type\":\"silent-anchor\"}"<<std::endl;return;}
-    BP root=convert(*s.q);stages.resize(split);
+    BP root=convert(*s.q);stages.resize(split);initPacked();
     if(fusedWidth){fusedBudget=budget;budget=0;}
     // Capacity weights favor the expensive initial layers without starving
     // later layers. Record counts exclude the fixed input and transient block.
@@ -274,10 +374,14 @@ struct Hierarchy : Search {
     begin=std::chrono::steady_clock::now();uint64_t start=periods;save();
     while(periods-start<additional&&eventIndex<target&&scans<maxScans&&
       std::chrono::steady_clock::now()-begin<std::chrono::seconds(seconds)){
-      BP b=root;size_t k=0;
-      if(fusedWidth && fusedWidth<tail.size()){b=fusedAnchor(root);k=fusedWidth;}
-      if(!fusedWidth)for(;k<split&&k+1<tail.size();++k){b=layer(b,tail[k],stages[k]);}
-      if(!upper(b,*s.q,k,t))return;
+      if(packedWidth&&packedWidth<tail.size()){
+        if(!packedPeriod(root,*s.q,t))return;
+      }else{
+        BP b=root;size_t k=0;
+        if(fusedWidth && fusedWidth<tail.size()){b=fusedAnchor(root);k=fusedWidth;}
+        if(!fusedWidth)for(;k<split&&k+1<tail.size();++k){b=layer(b,tail[k],stages[k]);}
+        if(!upper(b,*s.q,k,t))return;
+      }
       logical+=s.q->ev.size();t=plus(t,s.q->len);++periods;
       if((periods-start)%128==0)save();
     }
@@ -299,6 +403,9 @@ int main(int argc,char**argv){
   if(argc>8)g.target=std::stoull(argv[8]);
   if(argc>9)g.fusedWidth=std::stoull(argv[9]);
   if(argc>10)g.maxScans=std::stoull(argv[10]);
+  if(argc>11)g.packedWidth=std::stoull(argv[11]);
+  if(argc>12)g.packedCap=std::stoull(argv[12]);
+  if(argc>13)g.packedFile=argv[13];
   if(!depth||!g.split||!budget)throw std::runtime_error("zero argument");
   g.solveHierarchy(depth,resume,budget);
  }catch(const std::exception&e){std::cerr<<"STOP: "<<e.what()<<"\n";return 2;}
