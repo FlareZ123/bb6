@@ -96,3 +96,7 @@ For the normalized seed [1], d=10, initial credit 2^68-513, evolve lifetimes and
     0,1,0,0,1,0,1,6,0,5,6,13.
 
 This is only a counterexample to the **sufficient magnitude guard**, not a source obstruction. Some failures are within a few positional units of the conservative bound, while others are substantially below it. Therefore do not seek a universal all-power-of-two version of that simple guard; either certify the specific huge horizon or use finer protected/drain bounds and nested recovery.
+
+Reproduce the diagnostic with `node gadget_credit.js diagnostic 4096`.
+
+A slightly sharper sufficient magnitude bound is available without changing the recurrence. In the first-sweep induction with k remaining rounds, use protected P >= (3k+1)s+1 rather than (3k+2)s. For k>=1, the first residual is at least 2s+2, so the intervening decrement and the second drain leave residual >=2. With final compressed scale u<=s, the restored P is >=(3k-3)s+u+1 >= (3(k-1)+1)u+1. All Q and unprotected-row arguments are unchanged. The initial restoration then only needs protected P >= (3K+2)s+1. This small improvement may remove borderline magnitude tests, but does not eliminate the genuinely small low-gap even groups in the diagnostic.
