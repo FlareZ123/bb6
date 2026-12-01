@@ -11,6 +11,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <sys/statvfs.h>
+#include <zstd.h>
 #define main g16_unused_native_main
 #include "../agent27-g16-carry-stream/native.cpp"
 #undef main
@@ -72,11 +73,15 @@ struct Hierarchy : Search {
   // without throwing away expensive phase computations.
   struct PackedEntry {
     std::vector<I> end;
-    size_t off=0,n=0;
+    size_t off=0,n=0,bytes=0;
+    bool compressed=false;
     I tail=0;
   };
   size_t packedWidth=0,packedCap=0,packedUsed=0;
   uint64_t packedHits=0,packedMisses=0,packedOversize=0;
+  uint64_t packedRawBytes=0,packedCompressedEntries=0,packedRawEntries=0;
+  bool packedZstd=false;
+  std::vector<unsigned char> packedScratch,packedEncoded;
   std::string packedFile;
   int packedFd=-1;
   unsigned char* packedMap=nullptr;
@@ -100,6 +105,36 @@ struct Hierarchy : Search {
   static std::pair<I,uint32_t> decode(const unsigned char* p){
     uint64_t lo;uint32_t hi;std::memcpy(&lo,p,8);std::memcpy(&hi,p+8,4);
     return {I((U(hi)<<64)|lo),uint32_t(p[12])|(uint32_t(p[13])<<8)|(uint32_t(p[14])<<16)};
+  }
+  // Encode strictly increasing anchor ranks as deltas. The underlying
+  // fixed-size 96-bit mass/24-bit delta representation is lossless.
+  static bool encodeBlock(BP b,std::vector<unsigned char>& raw){
+    if(b->records()>SIZE_MAX/packedStride)return false;
+    raw.resize(b->records()*packedStride);uint32_t prev=0;
+    for(size_t j=0;j<b->records();++j){
+      uint32_t rank=b->rank[j];
+      if((j&&rank<=prev)||!encodable(b->u[j],rank))return false;
+      encode(raw.data()+j*packedStride,b->u[j],rank-prev);prev=rank;
+    }
+    return true;
+  }
+  static const unsigned char* decodeBlock(const unsigned char* p,size_t bytes,size_t n,
+      bool compressed,std::vector<unsigned char>& raw){
+    if(n>SIZE_MAX/packedStride)throw std::logic_error("packed block overflow");
+    size_t expected=n*packedStride;
+    if(!compressed){if(bytes!=expected)throw std::logic_error("packed raw length");return p;}
+    raw.resize(expected);
+    size_t got=ZSTD_decompress(raw.data(),raw.size(),p,bytes);
+    if(ZSTD_isError(got)||got!=expected)throw std::logic_error("packed zstd decode");
+    return raw.data();
+  }
+  static size_t compressBlock(const std::vector<unsigned char>& raw,
+      std::vector<unsigned char>& encoded){
+    if(raw.empty())return 0;
+    encoded.resize(ZSTD_compressBound(raw.size()));
+    size_t got=ZSTD_compress(encoded.data(),encoded.size(),raw.data(),raw.size(),1);
+    if(ZSTD_isError(got))throw std::logic_error("packed zstd encode");
+    return got;
   }
   void initPacked(){
     if(!packedWidth)return;
@@ -265,7 +300,27 @@ struct Hierarchy : Search {
       auto [v,q]=decode(p);
       if(u!=v||rank!=q)throw std::logic_error("packed roundtrip");
     }
-    std::cout<<"1000 fused timed/mass differential tests and 10000 packed roundtrips passed"<<std::endl;
+    uint64_t compressedBytes=0,rawBytes=0;
+    for(int test=0;test<1000;++test){
+      auto b=std::make_shared<MBlock>();uint32_t rank=0;size_t n=1+r()%512;
+      for(size_t j=0;j<n;++j){
+        rank+=1+r()%1024;
+        I u=(test&1)?I((U(r()&0xffffffffULL)<<64)|r()):I((U(12345)<<64)+(j%13)*17);
+        b->rank.push_back(rank);b->u.push_back(u);
+      }
+      std::vector<unsigned char> raw,enc,decoded;
+      if(!encodeBlock(b,raw))throw std::logic_error("block test encoding");
+      size_t bytes=compressBlock(raw,enc);
+      const auto* p=decodeBlock(enc.data(),bytes,n,true,decoded);
+      if(decoded!=raw)throw std::logic_error("block zstd byte roundtrip");
+      uint32_t prev=0;
+      for(size_t j=0;j<n;++j){
+        auto [u,d]=decode(p+j*packedStride);prev+=d;
+        if(u!=b->u[j]||prev!=b->rank[j])throw std::logic_error("block semantic roundtrip");
+      }
+      rawBytes+=raw.size();compressedBytes+=bytes;
+    }
+    std::cout<<"1000 fused timed/mass differential tests, 10000 packed roundtrips, 1000 zstd delta block roundtrips passed; synthetic raw="<<rawBytes<<" compressed="<<compressedBytes<<std::endl;
   }
   bool upperRecord(I u,uint32_t rank,const Word& anchor,size_t k,I base){
     if(k>=tail.size())throw std::logic_error("upper offset");
@@ -295,10 +350,13 @@ struct Hierarchy : Search {
       ++packedHits;
       const auto& e=it->second;
       std::copy(e.end.begin(),e.end.end(),tail.begin());
-      const unsigned char* p=packedMap+e.off;
+      const unsigned char* p=decodeBlock(packedMap+e.off,e.bytes,e.n,e.compressed,packedScratch);
+      uint32_t rank=0;
       for(size_t j=0;j<e.n;++j,p+=packedStride){
-        auto [u,r]=decode(p);
-        if(!upperRecord(u,r,anchor,packedWidth,base))return false;
+        auto [u,d]=decode(p);
+        if((j&&d==0)||uint64_t(rank)+d>=anchor.ev.size())throw std::logic_error("packed rank delta");
+        rank+=d;
+        if(!upperRecord(u,rank,anchor,packedWidth,base))return false;
       }
       tail[packedWidth]=plus(tail[packedWidth],e.tail);return true;
     }
@@ -309,18 +367,26 @@ struct Hierarchy : Search {
     std::vector<I> xs(tail.begin()+fusedWidth,tail.begin()+packedWidth);
     b=fusedRun(b,xs);
     std::copy(xs.begin(),xs.end(),tail.begin()+fusedWidth);
-    bool fits=b->records()<=(packedCap-packedUsed)/packedStride;
-    if(fits)for(size_t j=0;j<b->records();++j)
-      if(!encodable(b->u[j],b->rank[j])){fits=false;break;}
+    bool fits=encodeBlock(b,packedScratch);
     if(fits){
-      PackedEntry e;
-      e.end.assign(tail.begin(),tail.begin()+packedWidth);
-      e.off=packedUsed;e.n=b->records();e.tail=b->tail;
-      unsigned char* p=packedMap+packedUsed;
-      for(size_t j=0;j<e.n;++j,p+=packedStride)encode(p,b->u[j],b->rank[j]);
-      packedUsed+=e.n*packedStride;
-      packedCache.emplace(std::move(key),std::move(e));
-    }else ++packedOversize;
+      size_t rawBytes=packedScratch.size(),bytes=rawBytes;
+      const unsigned char* data=packedScratch.data();bool compressed=false;
+      if(packedZstd&&rawBytes){
+        size_t z=compressBlock(packedScratch,packedEncoded);
+        if(z<bytes){bytes=z;data=packedEncoded.data();compressed=true;}
+      }
+      fits=bytes<=packedCap-packedUsed;
+      if(fits){
+        PackedEntry e;
+        e.end.assign(tail.begin(),tail.begin()+packedWidth);
+        e.off=packedUsed;e.n=b->records();e.tail=b->tail;e.bytes=bytes;e.compressed=compressed;
+        if(bytes)std::memcpy(packedMap+packedUsed,data,bytes);
+        packedUsed+=bytes;packedRawBytes+=rawBytes;
+        if(compressed)++packedCompressedEntries;else ++packedRawEntries;
+        packedCache.emplace(std::move(key),std::move(e));
+      }
+    }
+    if(!fits)++packedOversize;
     return upper(b,anchor,packedWidth,base);
   }
   static I parse(const std::string&x){
@@ -356,7 +422,7 @@ struct Hierarchy : Search {
     }
     std::cout<<"{\"type\":\"period-boundary\",\"index\":"<<eventIndex
       <<",\"t\":\""<<dec(t)<<"\",\"periods\":"<<periods<<",\"logical\":"<<logical
-      <<",\"scans\":"<<scans<<",\"fused_hits\":"<<fusedHits<<",\"fused_misses\":"<<fusedMisses<<",\"fused_records\":"<<fusedRecords<<",\"packed_hits\":"<<packedHits<<",\"packed_misses\":"<<packedMisses<<",\"packed_bytes\":"<<packedUsed<<",\"packed_oversize\":"<<packedOversize<<",\"stage_stats\":[";
+      <<",\"scans\":"<<scans<<",\"fused_hits\":"<<fusedHits<<",\"fused_misses\":"<<fusedMisses<<",\"fused_records\":"<<fusedRecords<<",\"packed_hits\":"<<packedHits<<",\"packed_misses\":"<<packedMisses<<",\"packed_bytes\":"<<packedUsed<<",\"packed_oversize\":"<<packedOversize<<",\"packed_raw_bytes\":"<<packedRawBytes<<",\"packed_compressed_entries\":"<<packedCompressedEntries<<",\"packed_raw_entries\":"<<packedRawEntries<<",\"stage_stats\":[";
     bool first=true;
     for(auto& q:stages){if(!first)std::cout<<",";first=false;
       std::cout<<"["<<q.hits<<","<<q.misses<<","<<q.scans<<","<<q.records<<","<<q.evictions<<"]";}
@@ -409,6 +475,7 @@ int main(int argc,char**argv){
   if(argc>11)g.packedWidth=std::stoull(argv[11]);
   if(argc>12)g.packedCap=std::stoull(argv[12]);
   if(argc>13)g.packedFile=argv[13];
+  if(argc>14){std::string codec=argv[14];if(codec!="raw"&&codec!="zstd")throw std::runtime_error("invalid codec");g.packedZstd=codec=="zstd";}
   if(!depth||!g.split||!budget)throw std::runtime_error("zero argument");
   g.solveHierarchy(depth,resume,budget);
  }catch(const std::exception&e){std::cerr<<"STOP: "<<e.what()<<"\n";return 2;}
