@@ -111,6 +111,12 @@ jobs:
           run-id: ${{ inputs.one_rf_prepared_run }}
           name: raw54-one-rf-prepared
           path: /tmp/one-rf-prepared
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw36-direct01-common
+          run-id: '46154682785'
+          github-token: ${{ github.token }}
+          path: /tmp/one-rf-core
       - name: Install pinned Lean
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
@@ -126,12 +132,13 @@ jobs:
           W=/tmp/one-rf-generated
           python im-results/agent13-coverage/unpack.py
           python im-results/agent31-three-hole-tnf/generate_sweeps.py
+          python im-results/agent31-three-hole-tnf/generate_four_hole.py
           python "$D/emit-parent-branch.py" "$P" "$W" "$IDX"
           N=$(printf '%02d' "$IDX")
           MOD="Raw54OneRFChoiceBranch${N}Closed"
           NS="BB6.Agent43.Raw54RootOneRF.ChoiceBranches.$MOD.cover"
           TABLE=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["table"])' "$P/branch-$N.json")
-          python tools/lean_compile_closure.py --source-root "$W" --source-root "$P/RootOneRF" --workdir /tmp/one-rf-compiled --jobs 2 --manifest /tmp/one-rf-compiled/manifest.json --theorem "$NS" --parent-table "$TABLE" --weighted-bound 100000 --artifact-name "raw54-one-rf-branch-$IDX" --provenance-input "$P/branch-$N.json" --provenance-input "$P/oneRF-residuals.json" "$W/$MOD.lean" 2>&1 | tee /tmp/one-rf-branch.log
+          python tools/lean_compile_closure.py --source-root "$W" --source-root "$P/RootOneRF" --workdir /tmp/one-rf-compiled --jobs 2 --precompiled-manifest /tmp/one-rf-core/common-manifest.json --precompiled-dir /tmp/one-rf-core --manifest /tmp/one-rf-compiled/manifest.json --theorem "$NS" --parent-table "$TABLE" --weighted-bound 100000 --artifact-name "raw54-one-rf-branch-$IDX" --provenance-input "$P/branch-$N.json" --provenance-input "$P/oneRF-residuals.json" "$W/$MOD.lean" 2>&1 | tee /tmp/one-rf-branch.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/one-rf-branch.log "$NS"
       - uses: actions/upload-artifact@v4
         if: always()
