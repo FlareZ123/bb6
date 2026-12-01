@@ -7,7 +7,7 @@ open BB6Coverage BB6Coverage.Agent31Pump
 def O (n : Nat) : List Bool := rep [true] n
 theorem oadd (a b : Nat) : O (a+b) = O a ++ O b := by
   induction a with
-  | zero => rfl
+  | zero => simp [O, rep]
   | succ a ih =>
     rw [Nat.succ_add]
     change true::O (a+b) = true::O a ++ O b
@@ -87,7 +87,7 @@ theorem clear110 (v : Bool) (k : Nat) (R : List Bool) :
   have hr : O (2*k+2)++false::true::R = true::true::(O (2*k)++false::true::R) := by rfl
   rw [hr] at h2
   have H := join0 h2 (finish v (O (2*k)++false::true::R))
-  have ht : (if v then 5 else 7)+(2*k+2)+3=(if v then 10 else 12)+2*k := by cases v <;> omega
+  have ht : (if v then 5 else 7)+(2*k+2)+3=(if v then 10 else 12)+2*k := by cases v <;> simp <;> omega
   rw [ht] at H
   rw [push1 (2*k) (false::true::R)] at H
   exact H
@@ -221,7 +221,7 @@ theorem clear101 (v : Bool) (k : Nat) (R : List Bool) :
   have hr : O (3*k+3)++false::R = true::true::(true::(O (3*k)++false::R)) := by rfl
   rw [hr] at h2
   have H := join0 h2 (finish v (true::(O (3*k)++false::R)))
-  have ht : (if v then 4 else 6)+(3*k+3)+3=(if v then 10 else 12)+3*k := by cases v <;> omega
+  have ht : (if v then 4 else 6)+(3*k+3)+3=(if v then 10 else 12)+3*k := by cases v <;> simp <;> omega
   rw [ht] at H
   rw [push2 (3*k) (false::R)] at H
   exact H
@@ -350,7 +350,7 @@ theorem clear101 (v : Bool) (k : Nat) (R : List Bool) :
   have hr : O (3*k+4)++false::R = true::true::(true::true::(O (3*k)++false::R)) := by rfl
   rw [hr] at h2
   have H := join0 h2 (finish v (true::true::(O (3*k)++false::R)))
-  have ht : (if v then 4 else 6)+(3*k+4)+4=(if v then 12 else 14)+3*k := by cases v <;> omega
+  have ht : (if v then 4 else 6)+(3*k+4)+4=(if v then 12 else 14)+3*k := by cases v <;> simp <;> omega
   rw [ht] at H
   rw [push2 (3*k) (false::R)] at H
   exact H
