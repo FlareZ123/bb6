@@ -278,16 +278,101 @@ private theorem reach40 : Reach checkpoint40 := by
   apply replay_reach reach39 (cs := [false,false,false,false,false,false,false,true,false,false,true,true,false,true,false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,true,true,false,true,false,false,false,false,true,false,false,false,false,false,false,false,false,true,false,false])
   decide
 
-def checkpoint41 : Word := (false, [(1,2),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
-private theorem reach41 : Reach checkpoint41 := by
-  apply replay_reach reach40 (cs := [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false])
-  decide
+def step2561 : Word := (false, [(1,22),(58,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2561 : Reach step2561 := by
+  apply replay_reach reach40 (cs := [false])
+  decide +kernel
+
+def step2562 : Word := (false, [(1,30),(54,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2562 : Reach step2562 := by
+  apply replay_reach reachStep2561 (cs := [false])
+  decide +kernel
+
+def step2563 : Word := (false, [(1,38),(50,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2563 : Reach step2563 := by
+  apply replay_reach reachStep2562 (cs := [false])
+  decide +kernel
+
+def step2564 : Word := (false, [(1,46),(46,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2564 : Reach step2564 := by
+  apply replay_reach reachStep2563 (cs := [false])
+  decide +kernel
+
+def step2565 : Word := (false, [(1,54),(42,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2565 : Reach step2565 := by
+  apply replay_reach reachStep2564 (cs := [false])
+  decide +kernel
+
+def step2566 : Word := (false, [(1,62),(38,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2566 : Reach step2566 := by
+  apply replay_reach reachStep2565 (cs := [false])
+  decide +kernel
+
+def step2567 : Word := (false, [(1,70),(34,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2567 : Reach step2567 := by
+  apply replay_reach reachStep2566 (cs := [false])
+  decide +kernel
+
+def step2568 : Word := (false, [(1,78),(30,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2568 : Reach step2568 := by
+  apply replay_reach reachStep2567 (cs := [false])
+  decide +kernel
+
+def step2569 : Word := (false, [(1,86),(26,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2569 : Reach step2569 := by
+  apply replay_reach reachStep2568 (cs := [false])
+  decide +kernel
+
+def step2570 : Word := (false, [(1,94),(22,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2570 : Reach step2570 := by
+  apply replay_reach reachStep2569 (cs := [false])
+  decide +kernel
+
+def step2571 : Word := (false, [(1,102),(18,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2571 : Reach step2571 := by
+  apply replay_reach reachStep2570 (cs := [false])
+  decide +kernel
+
+def step2572 : Word := (false, [(1,110),(14,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2572 : Reach step2572 := by
+  apply replay_reach reachStep2571 (cs := [false])
+  decide +kernel
+
+def step2573 : Word := (false, [(1,118),(10,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2573 : Reach step2573 := by
+  apply replay_reach reachStep2572 (cs := [false])
+  decide +kernel
+
+def step2574 : Word := (false, [(1,126),(6,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2574 : Reach step2574 := by
+  apply replay_reach reachStep2573 (cs := [false])
+  decide +kernel
+
+def step2575 : Word := (false, [(1,134),(2,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2575 : Reach step2575 := by
+  apply replay_reach reachStep2574 (cs := [false])
+  decide +kernel
+
+def step2576 : Word := (false, [(1,177),(1,4),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2576 : Reach step2576 := by
+  apply replay_reach reachStep2575 (cs := [false])
+  decide +kernel
+
+def step2577 : Word := (false, [(3,182),(1,3),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2577 : Reach step2577 := by
+  apply replay_reach reachStep2576 (cs := [true])
+  decide +kernel
+
+def step2578 : Word := (false, [(1,2),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
+private theorem reachStep2578 : Reach step2578 := by
+  apply replay_reach reachStep2577 (cs := [false])
+  decide +kernel
 
 /-- A reachable word in the independent-choice relaxation admits neither
     choice of the next normalized section. It begins with even head, gap
     one, run two: the A1 crossing requires at least three. -/
 theorem relaxed_not_total : ∃ w : Word, Reach w ∧ next false w = none ∧ next true w = none := by
-  exact ⟨checkpoint41,reach41,by decide,by decide⟩
+  exact ⟨step2578,reachStep2578,by decide,by decide⟩
 
 #print axioms relaxed_not_total
 end BB6.Agent26F126RelaxedCounterexample
