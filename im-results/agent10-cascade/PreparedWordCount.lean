@@ -39,16 +39,17 @@ theorem dyadic_increment_width_cert (A P d e : Nat) (hP : 0<P)
     d≤e+1 ∧ e≤d+1 := by
   have aux (i j : Nat) (hil : 12*A<16*(P*2^i))
       (hju : 7*(P*2^j)<16*A) : j≤i+1 := by
-    by_contra hn
-    have hij : i+2≤j := by omega
-    have hp := Nat.pow_le_pow_right (by decide : 0<2) hij
-    rw [Nat.pow_add] at hp
-    change 2^i*4≤2^j at hp
-    have hm := Nat.mul_le_mul_left P hp
-    have hmul : P*(2^i*4)=4*(P*2^i) := by ac_rfl
-    rw [hmul] at hm
-    have hx : 0<P*2^i := Nat.mul_pos hP (Nat.pow_pos (by decide))
-    omega
+    by_cases hn : j≤i+1
+    · exact hn
+    · have hij : i+2≤j := by omega
+      have hp := Nat.pow_le_pow_right (by decide : 0<2) hij
+      rw [Nat.pow_add] at hp
+      change 2^i*4≤2^j at hp
+      have hm := Nat.mul_le_mul_left P hp
+      have hmul : P*(2^i*4)=4*(P*2^i) := by ac_rfl
+      rw [hmul] at hm
+      have hx : 0<P*2^i := Nat.mul_pos hP (Nat.pow_pos (by decide))
+      omega
   exact ⟨aux e d hel hdu,aux d e hdl heu⟩
 
 /-- Every exact forced reset in its source and target bands obeys the
@@ -133,8 +134,9 @@ theorem mass_eq_of_mono_cert (n : Nat) (f g : Fin n → Nat)
 theorem mass_strict_cert (n : Nat) (f g : Fin n → Nat)
     (h : ∀ i, f i≤g i) (hne : f≠g) : mass n f<mass n g := by
   have hm := mass_mono_cert n f g h
-  by_contra hn
-  exact hne (mass_eq_of_mono_cert n f g h (by omega))
+  by_cases hn : mass n f<mass n g
+  · exact hn
+  · exact False.elim (hne (mass_eq_of_mono_cert n f g h (by omega)))
 
 theorem chain_rank_cert (n M : Nat) (f : Nat → Fin n → Nat)
     (h : ∀ i, i<M → ∀ j, f i j≤f (i+1) j)
