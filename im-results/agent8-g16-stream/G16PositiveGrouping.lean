@@ -68,7 +68,7 @@ theorem source_valid3 (a b : Nat) (xs : List Nat) (hv : Valid3 (a::b::xs))
 theorem orbit_valid3 (n : Nat) (hs : ∀ i<n, Safe (sourceOrbit i)) :
     Valid3 (sourceOrbit n) := by
   induction n with
-  | zero => decide +kernel
+  | zero => simp [sourceOrbit, Valid3]
   | succ n ih =>
     have hpre : ∀ i<n, Safe (sourceOrbit i) := fun i hi => hs i (by omega)
     have hv := ih hpre
@@ -97,8 +97,10 @@ theorem ordinary_good (x : Nat) (e : Signal) (hx : 3≤x) (he : GoodSignal e) :
   | add n => simp [ordinary,GoodSignal]; omega
   | carry c =>
     have hc : 2≤c := he
-    unfold ordinary
-    split <;> simp [GoodSignal] <;> omega
+    simp only [ordinary]
+    by_cases h : (x+c-2)%2=0
+    · simp [h,GoodSignal]; omega
+    · simp [h,GoodSignal]; omega
 
 theorem runOrd_good (w : List Signal) (x : Nat) (hx : 3≤x)
     (hw : ∀ e∈w, GoodSignal e) :
