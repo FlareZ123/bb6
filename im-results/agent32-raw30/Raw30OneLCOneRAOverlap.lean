@@ -32,6 +32,7 @@ theorem ones_add (a b : Nat) : O (a+b) = O a ++ O b := by
     rw [Nat.succ_add]
     change true :: O (a+b) = true :: O a ++ O b
     rw [ih]
+    rfl
 
 theorem sweep (n : Nat) (R : List Bool) :
     run0 table n ⟨2,O n ++ [false],R⟩ = some (C (O n ++ R)) := by
@@ -53,7 +54,7 @@ theorem clear10 (k : Nat) (R : List Bool) :
       some ⟨2,O (3*k+2) ++ [false],false::false::R⟩ := by rfl
   have H := join0 h (sweep (3*k+2) (false::false::R))
   rw [show 3*k+2=(3*k+1)+1 by omega,ones_add] at H
-  simpa only [List.append_assoc] using H
+  simpa only [List.append_assoc,show O 1 = [true] by rfl,List.cons_append,List.nil_append] using H
 
 theorem clear00 (k : Nat) (R : List Bool) :
     run0 table (4+(3*k+2)) (A k true (false::false::R)) =
@@ -62,7 +63,7 @@ theorem clear00 (k : Nat) (R : List Bool) :
       some ⟨2,O (3*k+2) ++ [false],false::true::R⟩ := by rfl
   have H := join0 h (sweep (3*k+2) (false::true::R))
   rw [show 3*k+2=(3*k+1)+1 by omega,ones_add] at H
-  simpa only [List.append_assoc] using H
+  simpa only [List.append_assoc,show O 1 = [true] by rfl,List.cons_append,List.nil_append] using H
 
 theorem advance (k : Nat) (x : Bool) (R : List Bool) :
     run0 table 3 (A k true (false::true::x::R)) = some (A (k+1) x R) := by
@@ -105,7 +106,7 @@ theorem blankFirst (k : Nat) :
       some ⟨2,O (3*k+2) ++ [false],[false,true]⟩ := by rfl
   have H := join0 h (sweep (3*k+2) [false,true])
   rw [show 3*k+2=(3*k+1)+1 by omega,ones_add] at H
-  simpa only [List.append_assoc] using H
+  simpa only [List.append_assoc,show O 1 = [true] by rfl,List.cons_append,List.nil_append] using H
 
 theorem advanceBlank (k : Nat) :
     run0 table 3 (A k true [false,true]) = some (A (k+1) false []) := by
@@ -152,7 +153,7 @@ theorem entry : run0 table 49 ⟨0,[],[]⟩ = some (family 0) := by rfl
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   never_of_growth table family 49 epochCost entry
-    (by intro n; unfold epochCost; omega) growth m hm
+    (by intro n; simp only [epochCost]; omega) growth m hm
 
 #print axioms carry
 #print axioms never
