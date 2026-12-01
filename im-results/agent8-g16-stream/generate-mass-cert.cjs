@@ -3,7 +3,10 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const outdir=process.argv[2]||".";
-const depth=Number(process.argv[3]||32);
+const depth=Number(process.argv[3]||32),reuse=Number(process.argv[4]||0);
+if(reuse!==0&&reuse!==32)throw Error("reuse accepted depth32 or zero");
+if(reuse>=depth)throw Error("reuse must precede depth");
+fs.mkdirSync(outdir,{recursive:true});
 if(!Number.isInteger(depth)||depth<1||depth>100)throw Error("depth");
 function run(x,a,w){
   const out=[];
@@ -51,8 +54,8 @@ function count(rows,k,detail=false){
   return detail?res:n;
 }
 const rows=tower(depth);
-let cuts=[12,24,32].filter(x=>x<depth);cuts.push(depth);
-let lo=0,prev="G16MassPeriodicCert";
+let cuts=[12,24,32].filter(x=>x<depth&&x>reuse);cuts.push(depth);
+let lo=reuse,prev=reuse?"G16MassDepth"+reuse:"G16MassPeriodicCert";
 for(const hi of cuts){
   const name="G16MassDepth"+hi;
   let s=`import ${prev}
@@ -155,5 +158,5 @@ theorem source_safe_${ntime} : prefixSafe ${ntime} := by
 #print axioms source_safe_${ntime}
 end G16MassHorizon
 `;
-fs.writeFileSync(path.join(outdir,"G16MassHorizon.lean"),s);
+fs.writeFileSync(path.join(outdir,reuse?"G16MassHorizon"+depth+".lean":"G16MassHorizon.lean"),s);
 console.log(JSON.stringify({depth,k:k.toString(),sourceRows:ntime.toString(),counts:detail.map(z=>[z.n0.toString(),z.n.toString()])}));
