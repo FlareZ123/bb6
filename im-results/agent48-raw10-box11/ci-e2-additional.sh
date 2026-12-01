@@ -34,6 +34,10 @@ if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" ]]; then
   cp "$D/Box11Conditional.lean" .
   lean -j1 -o Box11Conditional.olean Box11Conditional.lean | tee Box11Conditional.log
 fi
+if [[ "${TARGET:-}" == "e4b2join" ]]; then
+  bash "$D/ci-e4-b2-join.sh" "$D"
+  exit
+fi
 if [[ "${TARGET:-}" == "e4extrafar" ]]; then
   tar xzf "$ROOT/im-results/agent48-generic-block/source.tar.gz" -C "$WORK"
   sed -i '/^import FastThreeHoleAudit$/d' GenericSparseBlock.lean
