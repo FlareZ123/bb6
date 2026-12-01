@@ -50,14 +50,14 @@ def make_conditional(prefix,B,residuals):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,23,24],default=16)
+    ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,22,23,24],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     args=ap.parse_args()
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={22:(10548,138337,8809,8355,75,29,350),24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
@@ -111,6 +111,16 @@ def main():
         raw=json.dumps([(t,compact['recipes'][i]) for t,i in zip(rows,codes)])
         if args.compile and b in (1,3,12,20):
             run('lean','-j1','-o',prefix+'Sweep.olean',prefix+'Sweep.lean')
+    elif b==22:
+        base={tuple(t):w for t,w in json.loads((HERE/(stem+'-witnesses.json')).read_text())}
+        repair=json.loads((HERE/(stem+'-repair.json')).read_text())['rows']
+        special={tuple(r['table']) for r in repair if r['kind']=='special'}
+        missing={tuple(r['table']) for r in repair if r['kind']=='open'}
+        assert special=={t for t,w in base.items() if w[0]=='ngramx'}
+        assert len(special)==68 and len(missing)==54 and not missing & base.keys()
+        assert missing==set(map(tuple,json.loads((HERE/(stem+'-unresolved.json')).read_text())))
+        base.update((tuple(r['table']),r['recipe']) for r in repair)
+        raw=json.dumps(list(base.items()))
     elif b==10:
         raw=zlib.decompress(base64.b64decode((HERE/(stem+'-witnesses.json.zlib.b64')).read_text()))
         assert hashlib.sha256(raw).hexdigest()=='823d5eff68870627142c894fd248f9626f28957c25710fee8c46f32d37d7fb5d'
@@ -166,11 +176,12 @@ def main():
         elif w[0]=='far':
             _,k,ncap,nmod,depth,*flags=w
             rev=bool(flags and flags[0])
-            assert k in (2,3,4)
+            assert k in (2,3,4) or (b==22 and k==6)
             i=len(left);left.append(t);name=f'{prefix}Hard{i}'
             s,d,n=wide.wide_cert(t,name,k,rev,nmod,ncap,depth)
-            imports=f'import OneRASparse{k}'+('\nimport FARBi' if rev else '')
-            s=s.replace('import GenericSparseBlock\nimport FARBi',imports).replace('open BB6.GenericBlock',f'open BB6.Agent48Sparse{k}').replace(f'ActiveData {k-1} ','ActiveData ')
+            if k in (2,3,4):
+                imports=f'import OneRASparse{k}'+('\nimport FARBi' if rev else '')
+                s=s.replace('import GenericSparseBlock\nimport FARBi',imports).replace('open BB6.GenericBlock',f'open BB6.Agent48Sparse{k}').replace(f'ActiveData {k-1} ','ActiveData ')
             P(name+'.lean').write_text(s)
             print(name,d,n,len(s),flush=True)
         elif w[0]=='residual':
