@@ -16,6 +16,7 @@ on:
           - f421-next-secondary-seed-proof
           - f421-primary-events-bridge-proof
           - f421-mixed-four-proof
+          - f421-secondary-deadline-proof
         default: certify
 permissions:
   contents: read
@@ -202,7 +203,7 @@ jobs:
           retention-days: 14
 
   f421-interval-proof:
-    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' || inputs.task == 'f421-exact-secondary-proof' || inputs.task == 'f421-next-secondary-seed-proof' || inputs.task == 'f421-primary-events-bridge-proof' || inputs.task == 'f421-mixed-four-proof' }}
+    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' || inputs.task == 'f421-exact-secondary-proof' || inputs.task == 'f421-next-secondary-seed-proof' || inputs.task == 'f421-primary-events-bridge-proof' || inputs.task == 'f421-mixed-four-proof' || inputs.task == 'f421-secondary-deadline-proof' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -216,7 +217,7 @@ jobs:
       - name: Generate original and interval certificates
         run: |
           python3 im-results/agent13-coverage/unpack.py
-          if [[ "${{ inputs.task }}" != "f421-mixed-four-proof" ]]; then
+          if [[ "${{ inputs.task }}" != "f421-mixed-four-proof" && "${{ inputs.task }}" != "f421-secondary-deadline-proof" ]]; then
             cd im-results/agent41-f421
             python3 compressed_trace.py F421SeedTrace.lean
             python3 pending_generate.py --chunk 512 --out pending-data
@@ -242,6 +243,9 @@ jobs:
           elif [[ "${{ inputs.task }}" == "f421-mixed-four-proof" ]]; then
             target=BB6Coverage.Agent41F421.EpochWords.secondaryFlexiblePrefix
             root=im-results/agent41-f421/F421MixedFour.lean
+          elif [[ "${{ inputs.task }}" == "f421-secondary-deadline-proof" ]]; then
+            target=BB6Coverage.Agent41F421.EpochWords.Deadline.prefixTailSource
+            root=im-results/agent41-f421/F421SecondaryDeadline.lean
           fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
