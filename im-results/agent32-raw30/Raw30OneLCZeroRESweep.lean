@@ -102,7 +102,8 @@ theorem growth (n : Nat) :
     run0 table (epoch n) (family n) = some (family (n+1)) := by
   have h := descend n []
   have hp : O (2*n+2)++[true] = O (2*n+3) := by
-    rw [show 2*n+3=(2*n+2)+1 by omega,oadd,oone]
+    change O (2*n+2)++O 1 = O (2*n+3)
+    exact (oadd (2*n+2) 1).symm
   rw [hp] at h
   exact join0 (join0 h (lastAdvance n)) (blankReturn (n+1))
 
@@ -234,7 +235,7 @@ theorem positive (k n : Nat) : 0 < cost k n := by
 def family (n : Nat) : Z0 := A 0 (n+1)
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   never_of_growth table family 19 (fun n => cost 0 (n+1)) (by rfl)
-    (fun n => positive 0 (n+1)) (fun n => complete 0 (n+1)) m hm
+    (fun n => positive 0 (n+1)) (by intro n; simpa only [family,Nat.zero_add] using complete 0 (n+1)) m hm
 end Linear
 
 #print axioms Double.never
