@@ -353,8 +353,8 @@ theorem odd_normalized_exists {w out : List Bool} (h : Section w out) (hw : 20 �
 
 theorem OddNormalized.toNormalized {w v : List Bool} (h : OddNormalized w v) : Normalized w v := by
   cases h with
-  | direct out h hg => exact .direct out h hg
-  | reset out n tail h hn hn10 ho hs => exact .reset out n tail h hn hn10 hs
+  | direct out h hg => exact .direct _ h hg
+  | reset out n tail h hn hn10 ho hs => exact .reset _ n tail h hn hn10 hs
 
 inductive OddReach : Nat → List Bool → Prop where
   | root : OddReach 0 root20
