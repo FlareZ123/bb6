@@ -113,6 +113,34 @@ theorem rightChain_sound (fuel : Nat) (rows : List Row) (far near : List Pair)
     obtain ⟨m,hm⟩ := rightCheck_sound fuel r.before r.after r.near far h.1
     exact ih r.near h.2 (rplan_sound hm s)
 
+/-- The zipper's explicitly represented tape length never decreases:
+    crossing an implicit blank extends it rather than deleting a cell. -/
+theorem move0_size_mono (mv : Move) (s : Z0) :
+    s.l.length + s.r.length ≤ (move0 mv s).l.length + (move0 mv s).r.length := by
+  rcases s with ⟨q,l,r⟩
+  cases hd : mv.right <;> cases l <;> cases r <;> simp [move0,hd] <;> omega
+
+theorem run0_size_mono {n : Nat} {s t : Z0} (h : run0 p n s = some t) :
+    s.l.length + s.r.length ≤ t.l.length + t.r.length := by
+  induction n generalizing s with
+  | zero => simp [run0] at h; subst t; omega
+  | succ n ih =>
+    change (((p (s.q,s.l.headD false)).bind id).map (fun mv => move0 mv s)).bind (run0 p n) = some t at h
+    cases ha : (p (s.q,s.l.headD false)).bind id with
+    | none => rw [ha] at h; contradiction
+    | some mv =>
+      rw [ha] at h
+      have hr : run0 p n (move0 mv s) = some t := h
+      exact Nat.le_trans (move0_size_mono mv s) (ih hr)
+
+/-- Even an excursion from an implicitly blank right half explicitly
+    represents at least one right cell upon its return. -/
+theorem RExc.output_nonempty {a z : Q} {u v : List Bool} {n : Nat}
+    (h : RExc a z u v n) : v ≠ [] := by
+  intro hv
+  have hm := run0_size_mono (h.2 [])
+  simp [hv] at hm
+
 def rightFuture : Nat → Phase → Q → List Pair
   | 0,_,_ => []
   | n+1,i,q => (q,(pairAt i).1) :: rightFuture n (nextPhase i) (pairAt i).2
@@ -138,8 +166,45 @@ theorem interleave_scripts (n : Nat) (i : Phase) (q : Q) {l l' r r' : List Bool}
         | @cons _ _ _ _ midR _ kr hR hRs =>
           obtain ⟨k,z,hk,hRun⟩ := ih (nextPhase i) c hLs hRs
           refine ⟨kr+kl+k,z,by have := hL.1; have := hR.1; omega,?_⟩
-          exact join0 (join0 (hR.2 l) (hL.2 (midR.headD false) midR.tail)) hRun
+          have hn := hR.output_nonempty
+          cases midR with
+          | nil => exact False.elim (hn rfl)
+          | cons b r => exact join0 (join0 (hR.2 l) (hL.2 b r)) hRun
 
+def rightEnd : Nat → Phase → Q → Q
+  | 0,_,q => q
+  | n+1,i,_ => rightEnd n (nextPhase i) (pairAt i).2
+
+/-- Interleave independent certified half-tape scripts. Each round executes
+at least two original steps. Unlike the driver-survival reduction, this
+interface lets the right side be proved cell by cell across a whole block
+of boundary crossings, without a separate time trace. -/
+theorem interleave_scripts_endpoint (n : Nat) (i : Phase) (q : Q) {l l' r r' : List Bool}
+    (hl : Script (future n i) l l') (hr : RScript (rightFuture n i q) r r') :
+    ∃ k, 2*n ≤ k ∧ run0 p k (cfg q (r.headD false::l) r.tail) =
+      some (cfg (rightEnd n i q) (r'.headD false::l') r'.tail) := by
+  induction n generalizing i q l l' r r' with
+  | zero => cases hl; cases hr; exact ⟨0,by omega,rfl⟩
+  | succ n ih =>
+    change Script (pairAt i :: future n (nextPhase i)) l l' at hl
+    change RScript ((q,(pairAt i).1) :: rightFuture n (nextPhase i) (pairAt i).2) r r' at hr
+    cases hpair : pairAt i with
+    | mk a c =>
+      rw [hpair] at hl hr
+      cases hl with
+      | @cons _ _ _ _ midL _ kl hL hLs =>
+        cases hr with
+        | @cons _ _ _ _ midR _ kr hR hRs =>
+          obtain ⟨k,hk,hRun⟩ := ih (nextPhase i) c hLs hRs
+          refine ⟨kr+kl+k,by have := hL.1; have := hR.1; omega,?_⟩
+          have hn := hR.output_nonempty
+          cases midR with
+          | nil => exact False.elim (hn rfl)
+          | cons b r =>
+            simpa [rightEnd,hpair] using join0 (join0 (hR.2 l) (hL.2 b r)) hRun
+
+#print axioms RExc.output_nonempty
 #print axioms rightChain_sound
 #print axioms interleave_scripts
+#print axioms interleave_scripts_endpoint
 end BB6.Agent6H1142.Interaction
