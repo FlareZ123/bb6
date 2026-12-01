@@ -145,11 +145,13 @@ jobs:
           end BB6.Agent10.AffineSplit
           """)
                 print(f'Checking concrete kernel equality: {steps} resets, level {level}',flush=True)
-                audit=subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True,text=True,capture_output=True).stdout
+                result=subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                audit=result.stdout
                 print(audit,flush=True)
+                result.check_returncode()
                 for name in ['concrete_root_evaluation','concrete_fatal_exclusion']:
-                  m=re.search(r"'BB6\\.Agent10\\.AffineSplit\\."+name+r"' depends on axioms: \\[([^\\]]*)\\]",audit,re.S)
-                  noaxioms=re.search(r"'BB6\\.Agent10\\.AffineSplit\\."+name+r"' does not depend on any axioms",audit)
+                  m=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
+                  noaxioms=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' does not depend on any axioms",audit)
                   if not noaxioms and (not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}): raise RuntimeError('concrete root axiom audit failed: '+name)
                 print('PASS: concrete affine root prefix and exact fatal-index cutoff',flush=True)
           elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
