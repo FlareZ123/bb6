@@ -66,7 +66,12 @@ cat "$tag.final"
 hardmap="$ROOT/$prefix.hard.tsv"
 python3 emit_e0_branch.py --tag "$tag" --prefix "$prefix" --table "$table" --out proof --hard-map "$hardmap"
 mkdir -p hardproof
-export LEAN="$(command -v lean)"
+# Resolve the pinned compiler serially before spawning parallel Lean jobs.
+# Elan's lazy installer races when multiple children invoke its shim.
+(cd "$REPO"; elan run leanprover/lean4:v4.36.0-rc2 lean --version)
+export LEAN="$(cd "$REPO"; elan which lean)"
+test -x "$LEAN"
+"$LEAN" --version | grep -F '4.36.0-rc2'
 if [[ "$prefix" == Raw132E01LCD10RF ]]; then
   # The exact two hard leaves have an accepted original-source closure.
   # Authenticate and reuse its compiled dependencies, not another proof search.
@@ -79,7 +84,7 @@ if [[ "$prefix" == Raw132E01LCD10RF ]]; then
 elif [[ -s "$hardmap" ]]; then
   mapfile -t roots < <(awk '{print $3}' "$hardmap" | sort -u)
   for mod in "${roots[@]}"; do
-    (cd "$REPO"; python tools/lean_compile_closure.py --workdir "$WORK/hardproof" --jobs 2 --manifest "$WORK/hardproof-$mod.json" "$ROOT/$mod.lean") 2>&1 | tee "$WORK/hardproof-$mod.log"
+    (cd "$REPO"; python tools/lean_compile_closure.py --lean "$LEAN" --workdir "$WORK/hardproof" --jobs 2 --manifest "$WORK/hardproof-$mod.json" "$ROOT/$mod.lean") 2>&1 | tee "$WORK/hardproof-$mod.log"
   done
 fi
 python3 group_trees.py proof 90000
