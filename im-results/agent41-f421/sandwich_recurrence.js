@@ -163,7 +163,10 @@ function makeSandwich(V,N,S,E){
       phase="turn";g=turn(g,validate);
       phase="second";
       for(round=0n;round<K;round++)g=secondRound(g,validate);
-      phase="finish";return {status:"decremented",K,post:finish(g,post.xs,post.U,validate)};
+      phase="finish";
+      const p=finish(g,post.xs,post.U,validate);
+      if(p.barrier!==post.barrier-2n*(K+1n)||p.tailP!==post.tailP-1n||p.middle.length!==f||p.middle.some((r,i)=>!r.mark||r.p!==post.middle[i].p-S2(i)||r.q!==post.middle[i].q))throw Error("affine middle endpoint mismatch");
+      return {status:"decremented",K,post:p};
     }catch(e){if(!String(e).startsWith("Error: guard:"))throw e;return {status:"guard",phase,round,error:String(e),K}}
   }
   return {drain,restore,carry,firstRound,turn,shortRestore,secondRound,finish,continueSandwich,stats:()=>({edgeChecks,drainChecks,maxDrain:String(maxDrain)})};
