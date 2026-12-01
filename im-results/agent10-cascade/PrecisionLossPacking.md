@@ -2,6 +2,8 @@
 
 ## Statement and scope
 
+**Stronger successor:** [Multi-window dyadic packing](PrecisionWindowCongruence.md) proves a depth-free lower bound of order J/sqrt(log J log log J) for fatal suffixes with valuation sum below J/log₂3, an unbounded-factor improvement over the order J/log J derived here. The finite adjacent-pair bounds below remain useful independently.
+
 This is a paper-level consequence of the exact signed odd-exit recurrence, not a new Lean theorem or a resolution of #746. It improves the coefficient in the depth-free sublinear-valuation obstruction from 1 to 2. In particular it is stronger than the bounded-valuation triple estimate. All same-level depths, including the final even depth, remain unrestricted.
 
 Consider a family of genuine even-entry histories at levels J tending to infinity. After the first odd exit let there be r further odd exits, with total additional valuation V = sum t_i. If V=o(J), a fatal direct or adjacent-even ending necessarily satisfies
