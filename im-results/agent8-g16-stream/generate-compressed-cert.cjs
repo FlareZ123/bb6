@@ -111,31 +111,67 @@ for(let i=0;i<D;i++){
   if(!P.n&&Q.n){s+=c;seed=a.cat(p,a.rep(q,s));sr=get(seed,0n);P=sr.o}
   check(P.n&&Q.n,"silent output: separate trap certificate required");
   check(sr.x===x&&sr.b===A&&cr.x===x&&cr.b===A,"closed pair");
-  check(seed.n<=BigInt(CAP)&&cycle.n<=BigInt(CAP),"expanded local rank cap at depth "+i);
-  const ds=direct(seed,0n,0n),dc=direct(cycle,x,A);
-  check(ds.x===x&&ds.b===A&&dc.x===x&&dc.b===A&&equalWord(P,ds.out)&&equalWord(Q,dc.out),"independent direct row");
+  // Independent expanded check where affordable. Above the cap, exact
+  // transfer and rank proof terms, not an expanded reference scan, certify
+  // the row. The rank operations below consume compressed input nodes.
+  if(seed.n<=BigInt(CAP)){
+    const ds=direct(seed,0n,0n);
+    check(ds.x===x&&ds.b===A&&equalWord(P,ds.out),"independent direct seed");
+  }
+  if(cycle.n<=BigInt(CAP)){
+    const dc=direct(cycle,x,A);
+    check(dc.x===x&&dc.b===A&&equalWord(Q,dc.out),"independent direct cycle");
+  }
   const hseed="seed"+i,hcycle="cycle"+i;
   proofs[i].push("theorem "+hseed+" : Eval (cat "+p.name+" (rep "+q.name+" "+s+")) 0 "+x+" "+A+" "+P.name+" := "+sr.proof,
        "theorem "+hcycle+" : G16MassWords.run "+x+" "+A+" (list (rep "+q.name+" "+c+"))=("+x+","+A+",list "+Q.name+") :=\n  eval_with_pending "+cr.proof+" "+A,
        "theorem layer"+i+" {d : Nat} (h : DepthCert d (list "+P.name+") (list "+Q.name+")) : DepthCert (d+1) (list "+p.name+") (list "+q.name+") :=\n  cert_step (u:="+p.head+") (by rfl) (by decide) (by decide) "+hseed+" "+hcycle+" h");
-  rows.push({i,a,b,E,p,q,P,Q,seed,cycle,s,c,x,A,hseed,hcycle,sranks:ds.ranks,cranks:dc.ranks});
+  rows.push({i,a,b,E,p,q,P,Q,seed,cycle,s,c,x,A,hseed,hcycle,});
   console.log(JSON.stringify({depth:i+1,p:P.n.toString(),q:Q.n.toString(),head:P.head.toString(),nodes:b.size(),queries:E.size(),scalar:E.scalar(),seed:seed.n.toString(),cycle:cycle.n.toString()}));
   a=b;p=P;q=Q;
 }
-function rankCount(a,n){let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m]<=n)l=m+1;else h=m}return BigInt(l)}
+// Count active emissions within the first n input groups without expanding
+// the full block. Initial pending mass cannot change this count.
+function rankCount(E,w,x,n){
+  check(n>=0n&&n<=w.n,"rank prefix range");
+  if(n===0n)return 0n;
+  if(n===w.n)return E.get(w,x).o.n;
+  if(w.us){let c=0n;for(let i=0;i<Number(n);i++){
+    const z=x+w.us[i],e=z&1n;x=(z-2n+5n*e)/2n;if(!e)c++;
+  }return c}
+  if(n<=w.a.n)return rankCount(E,w.a,x,n);
+  const l=E.get(w.a,x);
+  return l.o.n+rankCount(E,w.b,l.x,n-w.a.n);
+}
+// Select the exact 1-based input position of the j-th active emission.
+// Each interior step uses one cached transfer for its left child.
+function selectRank(E,w,x,j){
+  check(j>0n&&j<=E.get(w,x).o.n,"rank select range");
+  let off=0n;
+  while(!w.us){
+    const l=E.get(w.a,x);
+    if(j<=l.o.n)w=w.a;
+    else{j-=l.o.n;off+=w.a.n;x=l.x;w=w.b}
+  }
+  for(let i=0;i<w.us.length;i++){
+    const z=x+w.us[i],e=z&1n;x=(z-2n+5n*e)/2n;
+    if(!e&&--j===0n)return off+BigInt(i+1);
+  }
+  throw Error("rank select invariant");
+}
 function count(k,details=false){let n=k+3n,res=[];
   for(const r of rows){let n0=n,short=n<=r.seed.n,m=0n,rem;
-    if(short){rem=n;n=rankCount(r.sranks,Number(rem))}
-    else{let off=n-r.seed.n;m=off/r.cycle.n;rem=off%r.cycle.n;n=r.P.n+m*r.Q.n+rankCount(r.cranks,Number(rem))}
+    if(short){rem=n;n=rankCount(r.E,r.seed,0n,rem)}
+    else{let off=n-r.seed.n;m=off/r.cycle.n;rem=off%r.cycle.n;n=r.P.n+m*r.Q.n+rankCount(r.E,r.cycle,r.x,rem)}
     if(details)res.push({r,n0,n,short,m,rem})
   }return details?res:n}
 // Invert rank in each exact periodic row; the least input length that
 // produces j outputs is one indexed active emission, including seed/cycle.
 function inverseRank(r,j){
   check(j>0n,"positive output rank");
-  if(j<=r.P.n)return BigInt(r.sranks[Number(j-1n)]);
+  if(j<=r.P.n)return selectRank(r.E,r.seed,0n,j);
   const off=j-r.P.n-1n,m=off/r.Q.n,v=off%r.Q.n;
-  return r.seed.n+m*r.cycle.n+BigInt(r.cranks[Number(v)]);
+  return r.seed.n+m*r.cycle.n+selectRank(r.E,r.cycle,r.x,v+1n);
 }
 let first=1n;
 for(let i=D-1;i>=0;i--)first=inverseRank(rows[i],first);
