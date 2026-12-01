@@ -6,6 +6,8 @@ The [exact low-sector 3-adic valuation](AffineThreeAdic.md), [Agent20's all-hist
 
 ## Terminal-power inverse ancestry
 
+[Repeated index-three classification](RepeatedThreeCancellation.md) proves the exact criterion s=10 mod22 and either 5|s or (s=0 mod4 and 11^s|8^(5(s+1))+243). Every s=10 mod110 has arbitrarily large legal cancellation extensions. An exact 128-digit 11-adic lift excludes the other branch up to 2*H_128, but not all unbounded s. This illustrates full-denominator prime-power obstructions, not blank reachability.
+
 [Unbounded-depth exact cancellations](DeepCancellation.md) gives a complete paper-level classification for repeated index-one histories: arbitrarily large exact cancellation extensions exist iff the history length is 3 modulo 4. It provides exact periodic witnesses and a general fixed-history modular decision. This prohibits removing the large-exception branch merely because the inverse depth is large; no actual blank reachability claim.
 
 [History-forced cancellation factors](ForcedCancellation.md) proves a new paper-level all-depth prime-power restriction on the small cancellation exponent; the exact cyclic certificate rules out all second large cancellations after first indices 1 through 20, uniformly in the terminal exponent. It also records exact partial r15 ancestry. [Complete r14 reverse tree](R14CompleteTree.md) is already established; no r15 or machine verdict is claimed.
