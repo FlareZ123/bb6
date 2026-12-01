@@ -167,6 +167,21 @@ theorem safe_heads_of_witness (d : Nat) (k : Nat)
   · exact sixAvoid_of_pref d (root_prefix_le j k h) hs
   · exact lift_aux d _ _ (root_prefix_le k j (by omega)) hs hne
 
+/-- Local splitting identities used by a certificate generator. The
+semantic words need not be unfolded when proving a compressed prefix. -/
+theorem split_cat_left {l r p s : Word} (h : list l=list p++list s) :
+    list (cat l r)=list p++list (cat s r) := by
+  rw [list_cat,h,list_cat,List.append_assoc]
+
+theorem split_cat_right {l r p s : Word} (h : list r=list p++list s) :
+    list (cat l r)=list (cat l p)++list s := by
+  rw [list_cat,h,list_cat,List.append_assoc]
+
+theorem root_length (k : Nat) : (rootPrefix k).length=3+k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [rootPrefix,List.length_append,ih,Nat.add_assoc]
+
 #print axioms run_pending
 #print axioms eval_cat
 #print axioms cert_step
