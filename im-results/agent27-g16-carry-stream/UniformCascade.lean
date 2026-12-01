@@ -54,9 +54,9 @@ theorem uniformOrd_pos (x : Nat) (e : Signal) (hx : 0<x) :
     have hz : x+c≠0 := by omega
     by_cases he : (x+c)%2=0
     · exact ⟨(x+c)/2+1,.carry ((x+c)/2-1),
-        by simp [uniformOrd,hz,he],by omega⟩
+        by simp [uniformOrd,hz,he] <;> omega,by omega⟩
     · exact ⟨(x+c+7)/2,.add ((x+c+1)/2),
-        by simp [uniformOrd,hz,he],by omega⟩
+        by simp [uniformOrd,hz,he] <;> omega,by omega⟩
 
 -- Activate as many initially zero layers as the current carry requires.
 -- The fuel bounds only the finite zero suffix, not the existing stack.
@@ -133,12 +133,13 @@ theorem zeroTail_none_iff (f p : Nat) (hf : p≤f) :
     zeroTail f p=none ↔ ∃ k : Nat, p+2=2^k := by
   constructor
   · intro h
-    by_contra hn
-    have hs : NonhitP p := by
-      intro k hk
-      exact hn ⟨k,hk⟩
-    rw [zeroTail_safe f p hf hs] at h
-    cases h
+    by_cases hn : ∃ k : Nat, p+2=2^k
+    · exact hn
+    · have hs : NonhitP p := by
+        intro k hk
+        exact hn ⟨k,hk⟩
+      rw [zeroTail_safe f p hf hs] at h
+      cases h
   · exact zeroTail_hit f p hf
 
 def extendZero (fuel : Nat) : Signal → Option (List Nat)
@@ -167,10 +168,11 @@ theorem uniformStack_single_carry (fuel x c : Nat) :
     uniformStack fuel [x] (.carry c)=zeroTail (fuel+1) (x+c) := by
   by_cases hz : x+c=0
   · simp [uniformStack,uniformOrd,zeroTail,hz]
-  · by_cases he : (x+c)%2=0
-    · simp [uniformStack,uniformOrd,zeroTail,hz,he,extendZero]
+  · have hn : ¬(x=0 ∧ c=0) := by omega
+    by_cases he : (x+c)%2=0
+    · simp [uniformStack,uniformOrd,zeroTail,hz,hn,he,extendZero]
     · have ha : (x+c+1)/2≠0 := by omega
-      simp [uniformStack,uniformOrd,zeroTail,hz,he,extendZero,ha]
+      simp [uniformStack,uniformOrd,zeroTail,hz,hn,he,extendZero,ha]
 
 def DriveSafe (s : List Nat) (e : Signal) : Prop :=
   ∀ p, (drive e s).2=some p → NonhitP p
@@ -205,8 +207,11 @@ theorem uniformStack_safe (fuel : Nat) (s : List Nat) (e : Signal)
         simp only [List.sum_cons] at hf ⊢
         omega
       have hrec := ih (ordinary x e).2 hval.2 hsafe hbound
-      rw [drive_cons]
-      simp [uniformStack,uniformOrd_agree x e hval.1,hrec]
+      rw [drive_cons,uniformStack,uniformOrd_agree x e hval.1]
+      change (uniformStack fuel (y::ys) (ordinary x e).2).map
+        (fun zs => (ordinary x e).1::zs) = _
+      rw [hrec]
+      rfl
 
 theorem uniformStack_hit (fuel : Nat) (s : List Nat) (e : Signal)
     (hv : Valid s) (hf : s.sum+signalMass e≤fuel)
@@ -236,7 +241,11 @@ theorem uniformStack_hit (fuel : Nat) (s : List Nat) (e : Signal)
         simp only [List.sum_cons] at hf ⊢
         omega
       have hrec := ih (ordinary x e).2 hval.2 hbound hhit
-      simp [uniformStack,uniformOrd_agree x e hval.1,hrec]
+      rw [uniformStack,uniformOrd_agree x e hval.1]
+      change (uniformStack fuel (y::ys) (ordinary x e).2).map
+        (fun zs => (ordinary x e).1::zs) = none
+      rw [hrec]
+      rfl
 
 theorem uniformStack_none_iff (fuel : Nat) (s : List Nat) (e : Signal)
     (hv : Valid s) (hf : s.sum+signalMass e≤fuel) :
@@ -244,12 +253,13 @@ theorem uniformStack_none_iff (fuel : Nat) (s : List Nat) (e : Signal)
       ∃ p k : Nat, (drive e s).2=some p ∧ p+2=2^k := by
   constructor
   · intro h
-    by_contra hn
-    have hs : DriveSafe s e := by
-      intro p hp k hk
-      exact hn ⟨p,k,hp,hk⟩
-    rw [uniformStack_safe fuel s e hv hs hf] at h
-    cases h
+    by_cases hn : ∃ p k : Nat, (drive e s).2=some p ∧ p+2=2^k
+    · exact hn
+    · have hs : DriveSafe s e := by
+        intro p hp k hk
+        exact hn ⟨p,k,hp,hk⟩
+      rw [uniformStack_safe fuel s e hv hs hf] at h
+      cases h
   · exact uniformStack_hit fuel s e hv hf
 
 theorem source_uniform_hit_iff (a b fuel : Nat) (xs : List Nat)
