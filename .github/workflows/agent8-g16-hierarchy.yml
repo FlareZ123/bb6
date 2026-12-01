@@ -27,6 +27,14 @@ on:
       fused:
         required: true
         default: "0"
+      packed_width:
+        description: Optional second-tier fused width (0 disables)
+        required: true
+        default: "0"
+      packed_bytes:
+        description: Maximum disk-backed packed cache bytes
+        required: true
+        default: "0"
       max_scans:
         required: true
         default: "10000000000"
@@ -57,6 +65,8 @@ jobs:
           SECONDS_LIMIT: ${{ inputs.seconds }}
           FUSED: ${{ inputs.fused }}
           MAX_SCANS: ${{ inputs.max_scans }}
+          PACKED_WIDTH: ${{ inputs.packed_width }}
+          PACKED_BYTES: ${{ inputs.packed_bytes }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/result
@@ -68,7 +78,7 @@ jobs:
             resume=$(find /tmp/old -type f | grep -Ei 'checkpoint' | head -n1)
             test -n "$resume"
           fi
-          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 "$FUSED" "$MAX_SCANS" | tee /tmp/result/trace.jsonl
+          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 "$FUSED" "$MAX_SCANS" "$PACKED_WIDTH" "$PACKED_BYTES" /tmp/g16-packed-cache.bin | tee /tmp/result/trace.jsonl
           if test -s /tmp/result/checkpoint.txt; then
             echo "FINAL_CHECKPOINT $(tail -n1 /tmp/result/checkpoint.txt)"
           fi
