@@ -60,3 +60,17 @@ g++ -O3 -std=c++17 -Wall -Wextra needle-recursive-forward.cpp -lgmpxx -lgmp -o n
 sha256sum term.bin
 ```
 The arithmetic argument proves the algorithm, not a verified C++ implementation. The full machine is still undecided. Larger finite prefixes do not bound all future valuations, prove nonhalting, or consume a Canonical37 hypothesis.
+
+## Continuation to one billion updates (2026-12-01)
+
+| Index after updates from 6 | Bit length | Final valuation | FNV | SHA-256 of canonical value |
+|---:|---:|---:|---|---|
+| 700,000,000 | 658,809,226 | 1 | 60f927444c5ba7d7 | 2c2f778be16a9a1fecfdf55db3921114d86357bbdb3024b572ac6d789e6742f7 |
+| 1,000,000,000 | 941,155,704 | 3 | 4cfe8f73bc280fd9 | 9ce0c7b1a78e8b4b6e02cff3e7fcecfd00cded07411e2a2bd3d0f0f5549acbfb |
+
+- 200M–700M: [run 46652582333](https://github.com/FlareZ123/bb6/actions/runs/46652582333), [artifact 15491340971](https://github.com/FlareZ123/bb6/actions/runs/46652582333/artifacts/15491340971), 178.09s wall, 941800 KiB RSS, total S=1,000,016,501. New record v=26 at input index 204266298, v=27 at 245963948.
+- 700M–1B: [run 46653623501](https://github.com/FlareZ123/bb6/actions/runs/46653623501), [artifact 15490383069](https://github.com/FlareZ123/bb6/actions/runs/46653623501/artifacts/15490383069), 119.36s wall, 1209540 KiB RSS, total S=600,005,999, one full-counter block. New record v=28 at input index 788473435. Final counter is not a power of two. Artifact ZIP SHA-256 7d05143f4afbd845836842c8f549de0f1ff123c055e84acfa3f11fa1ef189913. Both jobs independently authenticated their previous endpoint and reran the C++ selftests before continuation.
+
+## Kernel-checked endpoint certificate
+
+[NeedleEndpointCertificate.lean](NeedleEndpointCertificate.lean), accepted [CI 46653645293](https://github.com/FlareZ123/bb6/actions/runs/46653645293), proves a stronger converse than bit-budget sufficiency: for valuation word w, if every v in w has 2^(v+1)<=p, a natural endpoint c is reached by that exact successful word iff 2^S(w)*c=L(w)*p+C(w). Here C is the signed affine correction. Oddness of the suffix multiplier lets the final divisibility force the first edge's exact valuation; strict growth propagates the initial guard. The weaker convenient guard 2^S(w)<=p suffices. This theorem checks the arithmetic semantics, not the billion-step C++ run. No claim of global nonhalting or exact BB6.
