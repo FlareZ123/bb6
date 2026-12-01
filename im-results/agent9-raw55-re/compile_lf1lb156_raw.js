@@ -43,19 +43,25 @@ function normalize(a){
   while(j+1<a.length&&!sym(a[j+1])&&a[j+1]===a[j].block[0]){a=rotate(a,j,1);j++}
  }return a;
 }
-function compile(cert,model){
+function compile(cert,model,knownCaps=null){
  let {q,L,R}=initialBits(model.initial),states=[{q,L,R}],events=[],caps=[],capMap=new Map(),baseCost=0,varCost=0,rotations=0,ord=0;
  const record=(event)=>{events.push(event);states.push({q,L:[...L],R:[...R]})};
  let ordinaryStart=0,ordinary=0;
  function flush(){if(ordinary){record({kind:"one",cost:ordinary});ordinary=0}}
- function doRotate(side,j,dir){flush();let a=side?R:L,x=rotate(a,j,dir);check(x,"invalid bit rotation");if(side)R=x;else L=x;record({kind:"rotate",side,j,dir});rotations++}
+ function doRotate(side,j,dir,n=1){flush();let a=side?R:L,k=j,x=a[j];check(sym(x)&&n>0&&n<=x.block.length,"rotation length");for(let i=0;i<n;i++,k+=dir){a=rotate(a,k,dir);check(a,"invalid bit rotation")}if(side)R=a;else L=a;record({kind:"rotate",side,j,dir,n});rotations+=n}
+ function expose(side){
+  let a=side?R:L,x=a[0];if(!sym(x))return false;
+  let n=0;while(n<x.block.length&&n<64&&a[n+1]===x.block[n])n++;
+  if(!n)return false;doRotate(side,0,1,n);return true;
+ }
  function ordinaryStep(){
   for(let tries=0;tries<3;tries++){
    let l=[...L],r=[...R],s;
    try{s=step(q,l,r)}catch(e){
     if(e.message!=="protected")throw e;
-    if(sym(L[0])&&rotate(L,0,1)){doRotate(0,0,1);continue}
-    if(sym(R[0])&&rotate(R,0,1)){doRotate(1,0,1);continue}
+    if(knownCaps){if(expose(0)||expose(1))continue}
+    else {if(sym(L[0])&&rotate(L,0,1)){doRotate(0,0,1);continue}
+    if(sym(R[0])&&rotate(R,0,1)){doRotate(1,0,1);continue}}
     throw Error("ordinary blocked: "+JSON.stringify({q,L:L.slice(0,10),R:R.slice(0,10)}))
    }
    q=s;L=l;R=r;ordinary++;baseCost++;ord++;if(ordinary===128)flush();return;
@@ -75,7 +81,17 @@ function compile(cert,model){
     for(let k=0;k<n;k++,j++){let p=w[j],x=w[j+1];check(sym(p)&&x===p.block[0],"token rotation");w[j]=x;w[j+1]={id:p.id,block:[...p.block.slice(1),x]}}
     // No raw operation required: both words denote identical tapes.
    }else{
-    flush();let c=cert.caps[h[1]],p=tryCap(q,L,R,c);
+    flush();let c=cert.caps[h[1]],p=null;
+    if(knownCaps){
+      let source=c.side?R:L,j=source.findIndex(x=>sym(x)&&x.id===c.id);
+      check(j>=0,"raw source absent");
+      while(j>0){let n=Math.min(j,source[j].block.length);doRotate(c.side,j,-1,n);j-=n;source=c.side?R:L}
+      let target=c.side?L:R;
+      let cap=knownCaps.find(x=>x.q===q&&x.side===c.side&&x.id===c.id&&x.cost===c.cost&&eq(x.I,source[0].block)&&eq(x.F,target.slice(0,x.F.length)));
+      check(cap,"raw cap mismatch");
+      let a=source.slice(1),b=[...cap.F,{id:c.id,block:cap.O},...target.slice(cap.F.length)];
+      p={L:c.side?b:a,R:c.side?a:b,cap};
+    }else p=tryCap(q,L,R,c);
     if(!p){
      let a=c.side?R:L,j=a.findIndex(x=>sym(x)&&x.id===c.id);
      for(let dir of [1,-1]){
@@ -96,6 +112,18 @@ function compile(cert,model){
  }
  flush();
  let expected=initialBits(()=>model.initial(1));
+ if(knownCaps){
+  let init=initialBits(model.initial);
+  expected={q:0,L:init.L.flatMap(x=>sym(x)?[...x.block,x]:[x]),R:init.R.flatMap(x=>sym(x)?[...x.block,x]:[x])};
+  for(let side of [0,1]){
+   let target=side?expected.R:expected.L,a=side?R:L;
+   for(let j=0;j<target.length;j++)if(sym(target[j])){
+    let k=a.findIndex(x=>sym(x)&&x.id===target[j].id);
+    while(k!==j){let dir=k<j?1:-1,n=Math.min(Math.abs(k-j),a[k].block.length);doRotate(side,k,dir,n);k+=dir*n;a=side?R:L}
+   }
+   check(eq(a,target),"exact endpoint alignment");
+  }
+ }
  return {status:"done",q,L,R,expected,normalized:eq(normalize(L),normalize(expected.L))&&eq(normalize(R),normalize(expected.R)),baseCost,varCost,events,states,caps,rotations,ord};
 }
 module.exports={compile,initialBits,normalize,rotate,step};
