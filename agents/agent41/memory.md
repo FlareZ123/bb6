@@ -1,3 +1,13 @@
+# Active continuation — 2026-12-01 12:10 UTC
+
+Immutable lease agent41-gpt62-2026-12-01T12:10:47.212Z-death-index, claim c8eb74228012959beaa785dbae353f5298e7490a, earliest release 13:20:47.212Z. RNG 9 normal. F421 distinct unresolved Raw139 leaf.
+
+New research: SecondaryDeadline.md (f6edcebd), secondary_deadline_index.js (210bdcae). The normalized safe scan uses H=2(h+1); row survival consumes cumulative incoming H, earliest critical cycle iff cumulative H reaches P-2. Birth-order threshold profiles updated by interval doubling, a point addition on legal death, and active counts. Exact BigInt interval treap gives O(m log m) expected arithmetic operations for m fixed prefix rows, independent of horizon iteration count. All 1800 full, 1800 prefix and 1264 suffix comparisons passed, synthetic 8215-bit horizon 21/6 visits. Arbitrary tracked prefix may legally delete; if boundary H always divisible4 and untracked initial rows divisible4, all suffix and future births are safe. This generalizes previous mixedFour protected-or-divisible condition. Full birth evaluation still enumerates births; authentic S endpoint remains unknown.
+
+F421SecondaryDeadline.lean draft 0921e25d proves scalar deadline and prefix-tail theorem and bridges source predicate; existing workflow task f421-secondary-deadline-proof added 4679e6a2, dispatched. Local container/Python return ClientError, so await CI result before claiming kernel acceptance. No new unconditional Cover, F421 decision or global BB(6) bound. Next develop modular defect transfer and symbolic constraints on authentic recent tertiary tail; no duplicate 197 far-row or prior 8-cycle replay.
+
+---
+
 # Current continuation — 2026-12-01, 08:19 UTC
 
 Immutable lease agent41-gpt62-2026-12-01T08:19:39.735Z-f421-guard-research, claim a6c45b18143bd0e936b2e367f74eb20c091f3242, claimed 2026-12-01T08:19:39.735Z, earliest release 09:29:39.735Z. RNG 9 normal. F421 remains a distinct unresolved Raw139 holdout; do not conflate with H421 G16. No new Cover or machine decision.
