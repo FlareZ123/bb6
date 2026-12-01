@@ -203,9 +203,7 @@ theorem three_one_actual_chain (z : Nat) :
   have hk : k=2*(k/2) := by omega
   have hp : X^k=2^(k*m) := by
     dsimp [X]
-    rw [←Nat.pow_mul]
-    congr 1
-    omega
+    rw [←Nat.pow_mul,Nat.mul_comm m k]
   obtain ⟨G,hG,hGpos⟩ := even_difference X (k/2) (by omega)
   rw [←hk] at hG
   let W := (X-3)*G
@@ -240,8 +238,8 @@ theorem three_one_actual_chain (z : Nat) :
     rw [hu,Nat.pow_succ,Nat.mul_mod,hX2]
     try simp
   have hpow3 : 3^k%2=1 := by
-    rw [pow_period 3 1 2 k (by decide) (by decide)]
-    try simp
+    rw [pow_period 3 1 2 k (by decide) (by decide),Nat.mod_one]
+    try decide
   have hD2 : D%2=1 := by dsimp [D]; omega
   have hQodd : Q%2=1 := by
     have hh := congrArg (fun n : Nat => n%2) hW
@@ -264,23 +262,40 @@ theorem three_one_actual_chain (z : Nat) :
   have hq : 1≤q := by
     have hh : 2^8≤T := by
       dsimp [T]
-      apply Nat.pow_le_pow_right (by decide)
-      have hh := Nat.mul_le_mul hk2 hml
-      omega
+      have he : 8≤k*m-4 := by
+        have hh := Nat.mul_le_mul hk2 hml
+        omega
+      exact Nat.pow_le_pow_right (by decide) he
     omega
   have hT16 : 2^(k*m)=16*T := by
     have hh : k*m=4+(k*m-4) := by omega
     calc
       2^(k*m)=2^(4+(k*m-4)) := congrArg (fun n : Nat => 2^n) hh
-      _=16*T := by rw [Nat.pow_add]; rfl
+      _=16*T := by rw [Nat.pow_add] <;> rfl
   let b1 := 50*q+1
   let b2 := 20*q+1
   let b3 := 8*q+1
   let b4 := 2^(m-1)*Q
   refine ⟨m,b1,b2,b3,b4,hzl,hml,?_,?_,?_,?_,he,hkm⟩
-  · refine ⟨by decide,b1,?_,?_,?_,?_⟩ <;> dsimp [b1] at * <;> omega
-  · refine ⟨by decide,b2,?_,?_,?_,?_⟩ <;> dsimp [b1,b2] at * <;> omega
-  · refine ⟨by decide,b3,?_,?_,?_,?_⟩ <;> dsimp [b2,b3] at * <;> omega
+  · change legalParent T b1 1
+    refine ⟨by decide,b1,?_,?_,?_,?_⟩
+    · dsimp [b1]; omega
+    · dsimp [b1]; omega
+    · change 2*T+5=5*(50*q+1)+2
+      omega
+    · simp
+  · refine ⟨by decide,b2,?_,?_,?_,?_⟩
+    · dsimp [b2]; omega
+    · dsimp [b2]; omega
+    · change 2*(50*q+1)+5=5*(20*q+1)+2
+      omega
+    · simp
+  · refine ⟨by decide,b3,?_,?_,?_,?_⟩
+    · dsimp [b3]; omega
+    · dsimp [b3]; omega
+    · change 2*(20*q+1)+5=5*(8*q+1)+2
+      omega
+    · simp
   · refine ⟨by omega,Q,hQl,hQodd,?_,rfl⟩
     have hh : 125*(D*Q)+250*m=2000*q+875 := by
       rw [hT16,ht] at hsum
