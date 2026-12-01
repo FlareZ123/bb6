@@ -69,7 +69,7 @@ jobs:
           mkdir -p /tmp/result im-results/agent8-g16-stream/generated
           G=im-results/agent8-g16-stream/generated
           node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-compressed-cert.cjs "$G" "$D" "$CHUNK" "$RANK_CAP" | tee /tmp/result/generate.log
-          cp "$G/receipt.json" /tmp/result/receipt.json
+          cp "$G/compressed-receipt.json" /tmp/result/receipt.json
           python tools/lean_compile_closure.py --workdir /tmp/g16-compiled --jobs 2 --manifest /tmp/result/manifest.json --label "G16 compressed source closure" "$G/G16MassCompHorizon.lean" 2>&1 | tee /tmp/result/compile.log
           python - <<'PY'
           import re, pathlib
