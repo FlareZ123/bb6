@@ -104,6 +104,7 @@ theorem next_lift (w v : Word) (h : next w=some v) (d : Nat) :
       next hy =>
         have hflag : isReset w=false := by simp [isReset,ho,hy]
         rw [hflag]
+        simp only [Bool.false_eq_true,if_false]
         split at h
         next hg =>
           have hv := Option.some.inj h
