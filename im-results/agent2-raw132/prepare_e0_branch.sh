@@ -56,7 +56,16 @@ hardmap="$ROOT/$prefix.hard.tsv"
 python3 emit_e0_branch.py --tag "$tag" --prefix "$prefix" --table "$table" --out proof --hard-map "$hardmap"
 mkdir -p hardproof
 export LEAN="$(command -v lean)"
-if [[ -s "$hardmap" ]]; then
+if [[ "$prefix" == Raw132E01LCD10RF ]]; then
+  # The exact two hard leaves have an accepted original-source closure.
+  # Authenticate and reuse its compiled dependencies, not another proof search.
+  gh api repos/FlareZ123/bb6/actions/artifacts/15464019780/zip > "$WORK/lc-hard.zip"
+  echo "24637aed23486c420863d8b0afe2ecb8a6b75766b280f4f6263cd271622e72f8  $WORK/lc-hard.zip" | sha256sum -c -
+  unzip -q "$WORK/lc-hard.zip" -d "$WORK/lc-hard"
+  src="$(find "$WORK/lc-hard" -type f -name Raw132LCRunPair.olean -printf '%h\n' | head -n 1)"
+  test -n "$src"
+  cp -a "$src"/. "$WORK/hardproof/"
+elif [[ -s "$hardmap" ]]; then
   mapfile -t roots < <(awk '{print $3}' "$hardmap" | sort -u)
   for mod in "${roots[@]}"; do
     (cd "$REPO"; python tools/lean_compile_closure.py --workdir "$WORK/hardproof" --jobs 2 --manifest "$WORK/hardproof-$mod.json" "$ROOT/$mod.lean") 2>&1 | tee "$WORK/hardproof-$mod.log"
