@@ -7,7 +7,8 @@ TOOLS="$REPO/im-results/agent20-raw132/raw132-packed-tools.tar.gz"
 HELP="$REPO/im-results/agent47-raw132-rfla"
 prefix="$1"
 case "$prefix" in
-  Raw132E01LCD10RF) table=1RB---1RC---0RD---0RE0RF1LC---------; cut=6 ;;
+  Raw132E01LCD1[01][LR][A-F]) move="${prefix#Raw132E01LCD1}"; table="1RB---1RC---0RD---0RE${move}1LC---------"; cut=5
+    [[ "$move" != *F ]] || cut=6 ;;
   *) echo "unknown literal root: $prefix" >&2; exit 2 ;;
 esac
 tag="$prefix"
