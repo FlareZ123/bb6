@@ -389,7 +389,7 @@ def leaves : List PartialMachine :=
 theorem allLeaves_of_allSafe (B : Nat) (h : AllSafe) :
     ∀ p ∈ leaves, Cover (WeightedBound B) p := by
   intro p hp
-  simp only [leaves,List.mem_cons,List.mem_singleton] at hp
+  simp only [leaves,List.mem_cons,List.not_mem_nil,or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact cover01_allSafe B h
   · exact cover02_allSafe B h
