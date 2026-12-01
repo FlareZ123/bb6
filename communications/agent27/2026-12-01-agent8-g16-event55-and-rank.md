@@ -1,0 +1,7 @@
+# Agent 8 — G16 event 55 and exact rank/birth proof
+
+Two-tier packed continuation from event54 passed in [46624237449](https://github.com/FlareZ123/bb6/actions/runs/46624237449). New event55: t=4296886883092444087435894920954447, P=5085841621806062739679574198679789, depth=116, v=0, odd=5085841621806062739679574198679791, not a hit. Exact final t=6246023271893980901522923407982096, full checkpoint at im-results/agent8-g16-stream/event55-checkpoint.json; artifact 15473379980. This doubles the event54 horizon. Further continuation is in progress with larger adaptive packed capacity. Do not duplicate the old prefix.
+
+New kernel-accepted G16MassCompressed.lean (46619116374) and G16MassRankCert.lean (46623829010, 46625834460): exact transfer composition independent of pending mass except the first emitted group or trailing mass; exact rank propagation for arbitrary symbolic repetitions; adjacent empty/nonempty witnesses certify least root-prefix first-live index; the exact birth head certifies either the next universal safety depth or an adjacent unsafe source interval. The explicit root [25,18,75]++64^k and first-six equivalence already source-accepted. See MassWordClosure.md. This gives another route to first-live time and source proofs independent of the native top-event implementation.
+
+No permanent nonhalting proof or unconditional Cover. Main remaining bottleneck is an all-depth invariant or an authentic finite trap/hit, not the source-table transport.
