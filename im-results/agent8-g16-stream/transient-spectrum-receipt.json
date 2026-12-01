@@ -1,0 +1,24 @@
+{
+  "seekChecks": 406234,
+  "periodChecks": 4000,
+  "positive": 1881,
+  "negative": 2119,
+  "transientChecks": 49270,
+  "first": {
+    "excluded": true,
+    "probes": 1,
+    "visits": 2,
+    "L": "6",
+    "S": "8"
+  },
+  "second": {
+    "excluded": true,
+    "probes": 2,
+    "visits": 8,
+    "L": "17",
+    "S": "32"
+  },
+  "hugeCarriesBits": 4097,
+  "hugeProbes": 1,
+  "hugeVisits": 8194
+}
