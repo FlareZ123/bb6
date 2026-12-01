@@ -257,10 +257,10 @@ private theorem fatal_nat_bound (N : Nat) : N+4≤4*2^N := by
 
 /-- The output level alone is enough for a source-level finite cutoff:
     a certified endpoint at level k excludes every fatal index <k. -/
-theorem rootLevel_fatal_exclusion (n k N : Nat) (hc : rootLevel n=some k)
+theorem endpoint_fatal_exclusion (n k N z : Nat)
+    (hz : CascadeFastReturn.runBit 2 n=some z) (hl : gate k≤2*z+5)
     (hN : N<k) (j : Nat) (hj : j≤N) :
     ¬ CascadeSweep.ReachC (2,0) (4*2^j-j-4,0) := by
-  obtain ⟨z,hz,hl,_⟩ := rootLevel_sound n k hc
   have hmono : gate N<gate k := gate_lt_of_lt N k hN
   have hgt : gate N<2*z+5 := Nat.lt_of_lt_of_le hmono hl
   have he : gate N=2*CascadeResetShield.fatal N+5 := by
@@ -271,6 +271,13 @@ theorem rootLevel_fatal_exclusion (n k N : Nat) (hc : rootLevel n=some k)
   have hf : CascadeResetShield.fatal N<z := by omega
   exact CascadePeriodic.source_fatal_exclusion_of_path z N (runBit_path 2 n z hz) hf j hj
 
+theorem rootLevel_fatal_exclusion (n k N : Nat) (hc : rootLevel n=some k)
+    (hN : N<k) (j : Nat) (hj : j≤N) :
+    ¬ CascadeSweep.ReachC (2,0) (4*2^j-j-4,0) := by
+  obtain ⟨z,hz,hl,_⟩ := rootLevel_sound n k hc
+  exact endpoint_fatal_exclusion n k N z hz hl hN j hj
+
+#print axioms endpoint_fatal_exclusion
 #print axioms lowHigh_eq
 #print axioms lowSum_eq
 #print axioms midpointLow_eq
