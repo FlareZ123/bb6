@@ -110,7 +110,7 @@ theorem phase2 (n : Nat) :
   have ht : 37*n+116+(109*n+77)=146*n+193 := by omega
   rw [ht] at h
   simpa only [phase,List.append_assoc,show F++[false,false,false,false,true]=P++X0 by rfl,
-    ← List.append_assoc (rep P n) P X0,rep_snoc P n,← rep] using h
+    ← List.append_assoc (rep P n) P X0,rep_snoc P n,rep] using h
 
 def family (k : Nat) : Z0 := phase k X0
 theorem entry : run0 table 86 ⟨0,[],[]⟩ = some (family 0) := by rfl
