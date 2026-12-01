@@ -7,7 +7,7 @@ here="$repo/im-results/agent12-raw46"
 mv="$1"; branch="$2"; work=$(realpath -m "$3")
 bulk=$(realpath "$4"); packed=$(realpath "$5"); accepted=$(realpath "$6")
 case "$mv" in 1LE|1RE) ;; *) exit 2 ;; esac
-case "$branch" in all|[0-9]|1[0-9]|2[0-3]) ;; *) exit 2 ;; esac
+case "$branch" in common|all|[0-9]|1[0-9]|2[0-3]) ;; *) exit 2 ;; esac
 printf '%s  %s\n' \
   834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2 "$bulk" \
   10c723efc5db5cfba581811e58fe41880f4d545f5a248f9d0b968fef39dabd5d "$packed" \
@@ -25,16 +25,35 @@ cp "$here"/{classify_raw46.cjs,packed_scan.cjs,packed_learner.cpp,emit_packed_ra
 cp "$repo/im-results/agent1-multiparent-cut"/Raw46_1{Le,Re}Base.lean new/
 cp "$repo/im-results/agent1-multiparent-cut/raw19-0la-0rd/MixedListCut.lean" new/
 cp "$here"/{Raw46Ternary,Raw46HardLE,Raw46HardRE,Raw46E0BaseRefine,Raw46RootAt}.lean new/
-for i in 0 1 2 3; do python "$here/generate_late_raw46.py" --index "$i" --out "new/Raw46Late$i.lean"; done
+needhard=0
+if [[ "$branch" == common ]]; then
+  needhard=1
+else
+  g++ -std=c++17 -O3 -o packed_learner packed_learner.cpp
+  node packed_scan.cjs "$mv" "$branch"
+  stem="packed-$mv-$branch"
+  ./packed_learner "$stem.open" "$stem.cert" "$stem.missing"
+  test ! -s "$stem.missing"
+  if awk '$3==5 {found=1} END{exit !found}' "$stem.tsv"; then needhard=1; fi
+fi
+names=(MixedListCut Raw46_1LeBase Raw46_1ReBase)
+if [[ "$needhard" == 1 ]]; then
+  names+=(Raw46Ternary)
+  if [[ "$mv" == 1LE ]]; then
+    for i in 0 1 2 3; do
+      python "$here/generate_late_raw46.py" --index "$i" --out "new/Raw46Late$i.lean"
+      names+=("Raw46Late$i")
+    done
+    names+=(Raw46HardLE)
+  else
+    names+=(Raw46HardRE)
+  fi
+fi
 (
   cd new
-  for name in MixedListCut Raw46_1LeBase Raw46_1ReBase Raw46RootAt Raw46E0BaseRefine Raw46Ternary Raw46Late0 Raw46Late1 Raw46Late2 Raw46Late3 Raw46HardLE Raw46HardRE; do
+  for name in "${names[@]}"; do
     lean -j1 -o "$name.olean" "$name.lean" | tee "$name.log"
   done
 )
-g++ -std=c++17 -O3 -o packed_learner packed_learner.cpp
-node packed_scan.cjs "$mv" "$branch"
-stem="packed-$mv-$branch"
-./packed_learner "$stem.open" "$stem.cert" "$stem.missing"
-test ! -s "$stem.missing"
-python emit_packed_raw46.py "$mv" "$branch" --budget 1500
+if [[ "$branch" == common ]]; then exit 0; fi
+python emit_packed_raw46.py "$mv" "$branch" --budget ${7:-600}

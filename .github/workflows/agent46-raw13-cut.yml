@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed]
         default: core
       branches:
         description: Catalogue keys for branchBatch (max 4); oneLA selects the Raw19 0LA/1LA mixedCut
@@ -19,7 +19,7 @@ on:
       parent:
         description: Retained parent for the parameterized first-hole cut
         type: choice
-        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1rd, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw134rf, raw134rf_1le, raw134rf_0lf]
+        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw46_1le, raw46_1re, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1rd, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw134rf, raw134rf_1le, raw134rf_0lf]
         default: raw15
       canonical37_run_id:
         description: Successful run carrying canonical37-kernel-closure for multiParentMembership
@@ -36,7 +36,7 @@ permissions:
   contents: write
 jobs:
   check:
-    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover'
+    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1165,5 +1165,140 @@ jobs:
             /tmp/raw19-sibling-*/*.unknown
             /tmp/raw19-sibling-*/*.log
             /tmp/raw19-sibling-*/report.json
+          retention-days: 30
+          if-no-files-found: error
+
+
+  raw46-packed-plan:
+    if: inputs.target == 'raw46Packed'
+    runs-on: ubuntu-latest
+    outputs:
+      mv: ${{ steps.plan.outputs.mv }}
+      branches: ${{ steps.plan.outputs.branches }}
+    steps:
+      - id: plan
+        env:
+          PARENT: ${{ inputs.parent }}
+          SELECTED: ${{ inputs.branches }}
+        run: |
+          python - <<'PY'
+          import json, os
+          parent=os.environ["PARENT"]
+          mv={"raw46_1le":"1LE","raw46_1re":"1RE"}[parent]
+          cycles={"1LE":{1,2,3,4,8,9,14,15,16,21},"1RE":{2,3,9,15,21}}[mv]
+          allowed=set(range(24))-cycles
+          raw=os.environ["SELECTED"].strip()
+          selected=[int(x) for x in raw.replace(","," ").split()] if raw else sorted(allowed)
+          assert selected and len(selected)==len(set(selected)) and set(selected)<=allowed
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("mv="+mv,file=f)
+              print("branches="+json.dumps(sorted(selected)),file=f)
+          PY
+
+  raw46-packed-branches:
+    if: inputs.target == 'raw46Packed'
+    needs: raw46-packed-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        branch: ${{ fromJSON(needs.raw46-packed-plan.outputs.branches) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check one exact five-hole cylinder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MV: ${{ needs.raw46-packed-plan.outputs.mv }}
+          BRANCH: ${{ matrix.branch }}
+          JOBS: 2
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/r46-zips
+          for id in 15220979453 15298585428 15320786139; do
+            gh api "repos/FlareZ123/bb6/actions/artifacts/$id/zip" > "/tmp/r46-zips/$id.zip"
+          done
+          git rev-parse HEAD > /tmp/raw46-source-ref
+          D="$PWD/im-results/agent12-raw46"
+          bash "$D/prepare_packed_raw46.sh" "$MV" "$BRANCH" /tmp/r46-work /tmp/r46-zips/15220979453.zip /tmp/r46-zips/15298585428.zip /tmp/r46-zips/15320786139.zip 600
+          export LEAN_PATH="$(cat /tmp/r46-work/lean-path.txt)"
+          P="/tmp/r46-work/packed-$MV-$BRANCH"
+          python "$D/build_packed_raw46.py" "$P"
+          grep -F "'BB6.Agent12Packed.R46${MV}K${BRANCH}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$P/R46${MV}K${BRANCH}Root.log"
+          cp /tmp/raw46-source-ref "$P/source-ref.txt"
+          cd "$P"
+          sha256sum -- *.lean *.olean plan.json source-ref.txt > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw46-packed-${{ needs.raw46-packed-plan.outputs.mv }}-k${{ matrix.branch }}
+          path: /tmp/r46-work/packed-${{ needs.raw46-packed-plan.outputs.mv }}-${{ matrix.branch }}/
+          retention-days: 30
+          if-no-files-found: error
+
+  raw46-packed-join:
+    if: inputs.target == 'raw46Packed'
+    needs: [raw46-packed-plan, raw46-packed-branches]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw46-packed-${{ needs.raw46-packed-plan.outputs.mv }}-k*
+          path: /tmp/r46-branches
+      - name: Assemble exact checked branches and report residuals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MV: ${{ needs.raw46-packed-plan.outputs.mv }}
+          SELECTED: ${{ needs.raw46-packed-plan.outputs.branches }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/r46-zips
+          for id in 15220979453 15298585428 15320786139; do
+            gh api "repos/FlareZ123/bb6/actions/artifacts/$id/zip" > "/tmp/r46-zips/$id.zip"
+          done
+          D="$PWD/im-results/agent12-raw46"
+          git rev-parse HEAD > /tmp/raw46-source-ref
+          bash "$D/prepare_packed_raw46.sh" "$MV" common /tmp/r46-work /tmp/r46-zips/15220979453.zip /tmp/r46-zips/15298585428.zip /tmp/r46-zips/15320786139.zip
+          export LEAN_PATH="$(cat /tmp/r46-work/lean-path.txt)"
+          mapfile -t branches < <(python -c 'import json,os;print(*json.loads(os.environ["SELECTED"]),sep="\n")')
+          for k in "${branches[@]}"; do
+            P="/tmp/r46-branches/raw46-packed-$MV-k$k"
+            cmp /tmp/raw46-source-ref "$P/source-ref.txt"
+            (cd "$P"; sha256sum -c SHA256SUMS >/dev/null)
+            export LEAN_PATH="$P:$LEAN_PATH"
+          done
+          mkdir -p /tmp/r46-join
+          python "$D/join_packed_raw46.py" "$MV" /tmp/r46-join "${branches[@]}"
+          cp /tmp/raw46-source-ref /tmp/r46-join/source-ref.txt
+          printf '%s\n' "$SELECTED" > /tmp/r46-join/branches.json
+          cd /tmp/r46-join
+          NAME="Raw46Packed${MV}Join"
+          lean -j1 -o "$NAME.olean" "$NAME.lean" | tee "$NAME.log"
+          grep -F "'BB6.Agent12Raw46Packed${MV}.refine' depends on axioms: [propext, Classical.choice, Quot.sound]" "$NAME.log"
+          if grep -Fq 'theorem frontier_empty' "$NAME.lean"; then
+            grep -F "'BB6.Agent12Raw46Packed${MV}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$NAME.log"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw46-packed-${{ needs.raw46-packed-plan.outputs.mv }}-joined
+          path: |
+            /tmp/r46-join/
+            /tmp/r46-work/new/
           retention-days: 30
           if-no-files-found: error
