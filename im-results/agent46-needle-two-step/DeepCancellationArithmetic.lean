@@ -128,4 +128,168 @@ theorem three_one_progression (z : Nat) :
 
 #print axioms repeated_one_necessary
 #print axioms three_one_progression
+
+/-- Difference-of-even-powers factorization with a positive geometric
+cofactor, proved in naturals rather than by cancelling a modular denominator. -/
+private theorem even_difference (X h : Nat) (hX : 3≤X) :
+    ∃ G : Nat, X^(2*h)=3^(2*h)+(X+3)*(X-3)*G ∧ (0<h → 1≤G) := by
+  have hsq : X^2=9+(X+3)*(X-3) := by
+    obtain ⟨u,hu⟩ : ∃ u : Nat, X=u+3 := ⟨X-3,by omega⟩
+    rw [hu]
+    simp only [Nat.add_sub_cancel]
+    grind
+  induction h with
+  | zero => exact ⟨0,by simp,by omega⟩
+  | succ h ih =>
+    obtain ⟨G,hG,_⟩ := ih
+    refine ⟨3^(2*h)+G*X^2,?_,?_⟩
+    · have hp : 2*(h+1)=2*h+2 := by omega
+      rw [hp,Nat.pow_add X,Nat.pow_add 3,hG]
+      have h3 : (3:Nat)^2=9 := by decide
+      rw [h3]
+      calc
+        (3^(2*h)+(X+3)*(X-3)*G)*X^2
+            = 3^(2*h)*X^2+(X+3)*(X-3)*G*X^2 := by grind
+        _ = 3^(2*h)*9+(X+3)*(X-3)*(3^(2*h)+G*X^2) := by grind
+    · intro _
+      have hp : 0<3^(2*h) := Nat.pow_pos (by decide)
+      omega
+
+private theorem le_three_pow (n : Nat) : n≤3^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.pow_succ]
+    have hp : 0<3^n := Nat.pow_pos (by decide)
+    omega
+
+/-- Exact shifted-counter inverse edge in the convention of
+TerminalAffineRotation. The odd quotient is explicitly required. -/
+def legalParent (b p m : Nat) : Prop :=
+  1≤m ∧ ∃ Q : Nat, 3≤Q ∧ Q%2=1 ∧
+    2*b+5=(2^m+3)*Q+2*m ∧ p=2^(m-1)*Q
+
+/-- Every nonnegative progression parameter gives a genuine four-edge
+inverse chain from a terminal power of two, with unbounded last index.
+This is arithmetic; the original-machine correspondence is separate. -/
+theorem three_one_actual_chain (z : Nat) :
+    let k := 1172+2500*z
+    ∃ m b1 b2 b3 b4 : Nat,
+      z≤m ∧ 82≤m ∧
+      legalParent (2^(k*m-4)) b1 1 ∧ legalParent b1 b2 1 ∧
+      legalParent b2 b3 1 ∧ legalParent b3 b4 m ∧
+      3^k+859=250*m ∧ (k*m)%100=4 := by
+  let k := 1172+2500*z
+  obtain ⟨m,he,hm,hkm,hmod⟩ := three_one_progression z
+  change 3^k+859=250*m at he
+  change (k*m)%100=4 at hkm
+  change 2^(k*m)%125=3^k%125 at hmod
+  have hml : 82≤m := by omega
+  have hzl : z≤m := by
+    have hh := le_three_pow k
+    dsimp [k] at hh
+    omega
+  have hk2 : 2≤k := by dsimp [k]; omega
+  have hkEven : k%2=0 := by dsimp [k]; omega
+  have hkm4 : 4≤k*m := by
+    have hh := Nat.mul_le_mul hk2 hml
+    omega
+  let X := 2^m
+  let D := X+3
+  have hX : 378≤X := by
+    have hh : 2^9≤2^m := Nat.pow_le_pow_right (by decide) (by omega)
+    dsimp [X]
+    omega
+  have hk : k=2*(k/2) := by omega
+  have hp : X^k=2^(k*m) := by
+    dsimp [X]
+    rw [←Nat.pow_mul]
+    congr 1
+    omega
+  obtain ⟨G,hG,hGpos⟩ := even_difference X (k/2) (by omega)
+  rw [←hk] at hG
+  let W := (X-3)*G
+  have hW : X^k=3^k+D*W := by
+    dsimp [D,W]
+    simpa [Nat.mul_assoc] using hG
+  have hD125 : D%125=82 := by
+    dsimp [D,X]
+    rw [Nat.add_mod,pow_period 2 100 125 m (by decide) (by decide),hm]
+    try decide
+  have hW125 : W%125=0 := by
+    have hh := congrArg (fun n : Nat => n%125) hW
+    rw [hp,hmod,Nat.add_mod (3^k) (D*W),Nat.mul_mod D W,hD125] at hh
+    omega
+  let Q := W/125
+  have hQ : W=125*Q := by
+    have hh := Nat.div_add_mod W 125
+    dsimp [Q]
+    omega
+  have hQl : 3≤Q := by
+    have hg : 1≤G := hGpos (by omega)
+    have hh := Nat.mul_le_mul_left (X-3) hg
+    dsimp [W] at hQ
+    omega
+  have hX2 : X%2=0 := by
+    dsimp [X]
+    obtain ⟨u,hu⟩ : ∃ u : Nat, m=u+1 := ⟨m-1,by omega⟩
+    rw [hu,Nat.pow_succ,Nat.mul_mod]
+    try simp
+  have hpow2 : X^k%2=0 := by
+    obtain ⟨u,hu⟩ : ∃ u : Nat, k=u+1 := ⟨k-1,by omega⟩
+    rw [hu,Nat.pow_succ,Nat.mul_mod,hX2]
+    try simp
+  have hpow3 : 3^k%2=1 := by
+    rw [pow_period 3 1 2 k (by decide) (by decide)]
+    try simp
+  have hD2 : D%2=1 := by dsimp [D]; omega
+  have hQodd : Q%2=1 := by
+    have hh := congrArg (fun n : Nat => n%2) hW
+    rw [hQ,Nat.add_mod (3^k) (D*(125*Q)),Nat.mul_mod D (125*Q),
+      Nat.mul_mod 125 Q,hpow2,hpow3,hD2] at hh
+    omega
+  have hsum : 2^(k*m)=3^k+D*(125*Q) := by rw [←hp,hW,hQ]
+  let T := 2^(k*m-4)
+  have htmod : T%125=1 := by
+    dsimp [T]
+    rw [pow_period 2 100 125 (k*m-4) (by decide) (by decide)]
+    have hh : (k*m-4)%100=0 := by omega
+    rw [hh]
+    try decide
+  let q := T/125
+  have ht : T=125*q+1 := by
+    have hh := Nat.div_add_mod T 125
+    dsimp [q]
+    omega
+  have hq : 1≤q := by
+    have hh : 2^8≤T := by
+      dsimp [T]
+      apply Nat.pow_le_pow_right (by decide)
+      have hh := Nat.mul_le_mul hk2 hml
+      omega
+    omega
+  have hT16 : 2^(k*m)=16*T := by
+    have hh : k*m=4+(k*m-4) := by omega
+    calc
+      2^(k*m)=2^(4+(k*m-4)) := congrArg (fun n : Nat => 2^n) hh
+      _=16*T := by rw [Nat.pow_add]; rfl
+  let b1 := 50*q+1
+  let b2 := 20*q+1
+  let b3 := 8*q+1
+  let b4 := 2^(m-1)*Q
+  refine ⟨m,b1,b2,b3,b4,hzl,hml,?_,?_,?_,?_,he,hkm⟩
+  · refine ⟨by decide,b1,?_,?_,?_,?_⟩ <;> dsimp [b1] at * <;> omega
+  · refine ⟨by decide,b2,?_,?_,?_,?_⟩ <;> dsimp [b1,b2] at * <;> omega
+  · refine ⟨by decide,b3,?_,?_,?_,?_⟩ <;> dsimp [b2,b3] at * <;> omega
+  · refine ⟨by omega,Q,hQl,hQodd,?_,rfl⟩
+    have hh : 125*(D*Q)+250*m=2000*q+875 := by
+      rw [hT16,ht] at hsum
+      have ha : D*(125*Q)=125*(D*Q) := by ac_rfl
+      rw [ha] at hsum
+      omega
+    change 2*(8*q+1)+5=D*Q+2*m
+    omega
+
+#print axioms three_one_actual_chain
+
 end BB6.Agent46DeepCancellation
