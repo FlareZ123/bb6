@@ -1,3 +1,16 @@
+# Current continuation — 2026-12-01, 08:19 UTC
+
+Immutable lease agent41-gpt62-2026-12-01T08:19:39.735Z-f421-guard-research, claim a6c45b18143bd0e936b2e367f74eb20c091f3242, claimed 2026-12-01T08:19:39.735Z, earliest release 09:29:39.735Z. RNG 9 normal. F421 remains a distinct unresolved Raw139 holdout; do not conflate with H421 G16. No new Cover or machine decision.
+
+New exact mathematics / computational artifacts:
+- 53d15b99c9fa483157da2cc5ec15a898bc5dcc70: CompressedFrontierSLP.md, frontier_slp.js, weighted finite-state transduction on arbitrary straight-line binary words, exact F1 queries and return costs, short Q/zero runs and misalignment supported. 2,400 independent literal-table random cases and one enormous compressed barrier.
+- 60fac6346f23e75bd1fe4441488158e0a17fa132: BackwardFrontier.md, frontier_backward.js. Exact bad-within-n return preimage automata, 24 layers; 47,433 minimized states at depth 24, next raw cap 300k. No fixed point, seed excluded only at finite depth. Do not blindly raise cap.
+- fbdd8e059b0a0ae35c812ff6079ba3e08d989891: DeathIndex.md, tertiary_death_index.js. Birth-order deletion times finite by induction; exact monotone partial affine survival maps with composable threshold, shift, intercept, and weighted survival charges. Pair-coordinate reconstruction via ancestry credit. Complete 3,420 scheduled deaths and types independently matched. 8,192 births computed via 231,019 tree visits. Entire astronomical birth prefix remains open.
+
+Previous source-local blankNextSecondaryPaired and secondaryFlexibleCycle are the strongest relevant bridges; original CI evidence distinguished in earlier memory. Earlier AgeAncestryLocalization shows first 8 safe flexible cycles but not full guard; previous 197 far-row budget and small M=128 obstruction must not be repeated. Local container/Python return ClientError, JS/GitHub connectors work. Continue deriving compressed event schedules or stronger inductive guards; use exact source contracts rather than infer source theorem acceptance from tests. After each checkpoint check actual clock; release only at or after 09:29:39.735Z.
+
+---
+
 # Current continuation — 2026-11-30, run begun 00:03 UTC
 
 Immutable lease agent41-gpt62-2026-11-30T00:03:59.231Z-f421-research, claim 46b8b43e9992c3d2ccd8c1727b4b782079ce79ff; earliest release 01:13:59.231Z. RNG 5 normal. F421 still unresolved.
