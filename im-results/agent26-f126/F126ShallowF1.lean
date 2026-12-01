@@ -6,7 +6,7 @@ open BB6.Agent26F126RightPass BB6.Agent26F126LeftPass BB6.Agent26F126Section BB6
 
 private theorem ones_add (a b : Nat) : ones (a+b) = ones a++ones b := by
   induction a with
-  | zero => rfl
+  | zero => simp [ones,rep]
   | succ a ih =>
     rw [Nat.succ_add]
     change true::ones (a+b) = (true::ones a)++ones b
@@ -44,29 +44,32 @@ private theorem left_shallow (g : Gap) (j n : Nat) (tail : List Bool) :
   have H := BB6.Agent26F126LeftPass.Pass.step g j false (target tail) n []
     false ([true,true,true,false]++tail) ((2*j+g.base)::(g.extra++[n]))
     (BB6.Agent26F126LeftPass.Pass.fOne tail ((2*j+g.base)::(g.extra++[n])))
-  simpa only [Bool.not_false,List.append_nil,if_false] using H
+  simpa [Bool.not_false,List.append_assoc] using H
 
 private theorem right_tip (n : Nat) (tail : List Bool) :
     BB6.Agent26F126RightPass.Pass false [n] ([true,true,true,false]++tail)
       (ones (n+3)++false::tail) := by
-  rw [ones_add]
-  exact .aCons n [] ([true,true,false]++tail) _ (.bNil _)
+  rw [ones_add,List.append_assoc]
+  change BB6.Agent26F126RightPass.Pass false [n] (true::true::true::false::tail)
+    (ones n++true::true::true::false::tail)
+  exact .aCons n [] _ _ (.bNil _)
 
 private theorem right_no_extra (a k : Nat) (tail : List Bool) :
     BB6.Agent26F126RightPass.Pass false [a,k+2] ([true,true,true,false]++tail)
       (one3++zeros k++true::(ones (a+3)++false::tail)) := by
-  rw [ones_add]
-  exact .aCons a [k+2] ([true,true,false]++tail) _
-    (.bCons k [] (ones a++[true,true,true,false]++tail) _ (.aNil _))
+  rw [ones_add,List.append_assoc (ones a) (ones 3) (false::tail)]
+  change BB6.Agent26F126RightPass.Pass false [a,k+2] (true::true::true::false::tail)
+    (one3++zeros k++true::(ones a++true::true::true::false::tail))
+  exact .aCons a [k+2] _ _ (.bCons k [] _ _ (.aNil _))
 
 private theorem right_extra (a n : Nat) (tail : List Bool) :
     BB6.Agent26F126RightPass.Pass false [a,2,n] ([true,true,true,false]++tail)
       (ones (n+a+7)++false::tail) := by
   rw [show n+a+7=n+(4+(a+3)) by omega,ones_add,ones_add,ones_add]
   simp only [List.append_assoc]
-  exact .aCons a [2,n] ([true,true,false]++tail) _
-    (.bCons 0 [n] (ones a++[true,true,true,false]++tail) _
-      (.aCons n [] ([true,true,true]++ones a++[true,true,true,false]++tail) _ (.bNil _)))
+  change BB6.Agent26F126RightPass.Pass false [a,2,n] (true::true::true::false::tail)
+    (ones n++true::true::true::true::(ones a++true::true::true::false::tail))
+  exact .aCons a [2,n] _ _ (.bCons 0 [n] _ _ (.aCons n [] _ _ (.bNil _)))
 
 private theorem lead_tip (m : Bool) (k : Nat) (L : List Bool) (hL : lead L=0) :
     lead (tip m k++L) = (if m then 3 else 4)+2*k := by
@@ -119,15 +122,15 @@ theorem no_extra_hit (g : Gap) (k j : Nat) (tail : List Bool)
   · change Section (one4++rep pair k++(Gap.a1.prefix++rep pair j++target tail)) _
     refine .even k _ false ([true,true,true,false]++tail) _ [2*j+4,2*k+3] ?_ ?_
     · exact left_shallow .a1 j (2*k+3) tail
-    · simpa only [show 2*k+1+2=2*k+3 by omega] using right_no_extra (2*j+4) (2*k+1) tail
+    · simpa only [Gap.base,show 2*k+1+2=2*k+3 by omega] using right_no_extra (2*j+4) (2*k+1) tail
   · change Section (one3++rep pair k++(Gap.f2.prefix++rep pair j++target tail)) _
     refine .odd k _ false ([true,true,true,false]++tail) _ [2*j+5,2*k+3] ?_ ?_
     · exact left_shallow .f2 j (2*k+3) tail
-    · simpa only [show 2*k+1+2=2*k+3 by omega] using right_no_extra (2*j+5) (2*k+1) tail
+    · simpa only [Gap.base,show 2*k+1+2=2*k+3 by omega] using right_no_extra (2*j+5) (2*k+1) tail
   · change Section (one3++rep pair k++(Gap.f3.prefix++rep pair j++target tail)) _
     refine .odd k _ false ([true,true,true,false]++tail) _ [2*j+4,2*k+3] ?_ ?_
     · exact left_shallow .f3 j (2*k+3) tail
-    · simpa only [show 2*k+1+2=2*k+3 by omega] using right_no_extra (2*j+4) (2*k+1) tail
+    · simpa only [Gap.base,show 2*k+1+2=2*k+3 by omega] using right_no_extra (2*j+4) (2*k+1) tail
 
 theorem no_extra_normalized (g : Gap) (k j : Nat) (tail : List Bool)
     (hg : g = .a1 ∨ g = .f2 ∨ g = .f3) (hk : 10 ≤ 2*k+3) :
@@ -203,17 +206,17 @@ theorem rank_le_three (a : Prefix) : rank a ≤ 3 := by
   | tip h => cases h <;> decide
   | one h g x =>
     cases h <;> cases g with
-    | zero => decide
+    | zero => simp [rank]
     | succ g =>
       cases g with
-      | zero => simp [rank]; split <;> omega
+      | zero => simp [rank] <;> split <;> omega
       | succ g =>
         cases g with
-        | zero => simp [rank]; split <;> omega
+        | zero => simp [rank] <;> split <;> omega
         | succ g =>
           cases g with
-          | zero => simp [rank]; split <;> omega
-          | succ g => decide
+          | zero => simp [rank] <;> split <;> omega
+          | succ g => simp [rank]
 
 theorem at_most_three_hits {a b : Prefix} {n : Nat} (h : Hits a n b) :
     n ≤ 3 := by
