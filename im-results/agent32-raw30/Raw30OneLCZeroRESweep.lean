@@ -84,14 +84,15 @@ theorem descend (k : Nat) (R : List Bool) :
   induction k generalizing R with
   | zero => exact clear0 (true::R)
   | succ k ih =>
-    have h := join0 (join0 (join0 (ih (true::true::R)) (reset k R))
-      (ih (false::true::R))) (advance k (true::R))
+    have h2 := reset k R
     have hp : O (2*(k+1)+2)=O (2*k+2)++[true,true] := by
       rw [show 2*(k+1)+2=(2*k+2)+2 by omega,oadd,otwo]
     have hr : O (2*k+3)++false::true::R = O (2*k+2)++true::false::true::R := by
       rw [show 2*k+3=(2*k+2)+1 by omega,oadd,oone,List.append_assoc]
       rfl
-    -- The intermediate reset is exactly the second recursive entry.
+    rw [hr] at h2
+    have h := join0 (join0 (join0 (ih (true::true::R)) h2)
+      (ih (false::true::R))) (advance k (true::R))
     simpa only [cost,hp,List.append_assoc,List.cons_append,List.nil_append] using h
 
 def family (n : Nat) : Z0 := A 0 (O (2*n+3))
@@ -164,10 +165,8 @@ theorem reduce (k n : Nat) :
     rw [show 2*(n+1)+1=2*n+3 by omega,pairO]
     -- C0 has just crossed the two initial bits; O (2*n+1) remains.
     have hp : O (2*n+3) = true::true::(O (2*n)++[true]) := by
-      rw [show 2*n+3=(2*n+2)+1 by omega]
-      simp only [ocons,push1]
-      rw [show O (2*n+2)=true::true::O (2*n) by rfl]
-      simp only [List.cons_append]
+      rw [show 2*n+3=2*n+2+1 by omega,oadd,oone]
+      rfl
     rw [hp]
     simp only [List.cons_append,List.append_assoc]
     rfl
