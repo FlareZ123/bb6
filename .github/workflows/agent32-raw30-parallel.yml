@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneLBZeroLE, OneLBOneLE]
+        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE]
         required: true
       source_ref:
         type: string
@@ -19,7 +19,11 @@ on:
         default: 80
       budget_seconds:
         type: number
-        default: 1500
+        default: 240
+      resume_run_ids:
+        type: string
+        description: Semicolon-separated previous completed runs of the identical source, child, count and target
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -29,15 +33,25 @@ jobs:
     timeout-minutes: 45
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.source_ref }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .raw30-orchestration
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: im-results/agent32-raw30/parallel_resume.py
       - name: Install exact Lean toolchain
+        if: inputs.resume_run_ids == ''
         run: |
           curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Prepare once, including checked base and hard leaf modules
+        if: inputs.resume_run_ids == ''
         env:
           GH_TOKEN: ${{ github.token }}
           CHILD: ${{ inputs.branch }}
@@ -56,7 +70,8 @@ jobs:
           cp "$w/hard/Raw30Counter2608.lean" "$w/"
           cp im-results/agent13-raw120-late1341/PackedZipper.lean "$w/"
           cp im-results/agent3-tnf-raw120/PackedCycle.lean "$w/"
-          cp "$d/"{compact_packed.py,build_dag_shard.py,shard_checkpoint.py,dag_partition.py,merge_dag_shards.py,Raw30ZeroLBJoin.lean,run_fast.cpp,replay_run.py,BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30OneLBRecursiveGrowth.lean} "$w/"
+          cp "$d/"{compact_packed.py,build_dag_shard.py,shard_checkpoint.py,dag_partition.py,merge_dag_shards.py,Raw30ZeroLBJoin.lean,run_fast.cpp,replay_run.py,BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30OneLBRecursiveGrowth.lean,Raw30ZeroLDOneRDGrowth.lean,splice_raw30_cut.py,pair-run-certificate.js,emit_pair_run.py,check_pair_run.sh} "$w/"
+          cp im-results/agent32-raw59/{MaskMap.lean,MaskBiDFA.lean,emit_mask.py} "$w/"
           cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
           cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
           cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
@@ -76,23 +91,24 @@ jobs:
           tar --zstd -cf /tmp/raw30-prepared.tar.zst -C /tmp raw30
       - id: plan
         env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          CHILD: ${{ inputs.branch }}
           SHARD_COUNT: ${{ inputs.shard_count }}
-        run: |
-          python3 - <<'PY'
-          import os,json
-          n=int(os.environ['SHARD_COUNT'])
-          assert 1<=n<=64
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              print('matrix='+json.dumps(list(range(n))),file=f)
-          PY
+          SHARD_TARGET: ${{ inputs.shard_target }}
+          RESUME_RUN_IDS: ${{ inputs.resume_run_ids }}
+        run: python3 .raw30-orchestration/im-results/agent32-raw30/parallel_resume.py
       - uses: actions/upload-artifact@v4
         with:
           name: raw30-prepared-dag
-          path: /tmp/raw30-prepared.tar.zst
+          path: |
+            /tmp/raw30-prepared.tar.zst
+            /tmp/raw30-resume.json
           compression-level: 0
           retention-days: 30
   shard:
     needs: prepare
+    if: needs.prepare.outputs.has_work == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -111,6 +127,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compile bounded import-closed shard
         env:
+          GH_TOKEN: ${{ github.token }}
           SOURCE_REF: ${{ inputs.source_ref }}
           CHILD: ${{ inputs.branch }}
           COMPACT: 'true'
@@ -123,6 +140,9 @@ jobs:
           set -euo pipefail
           tar --zstd -xf /tmp/raw30-input/raw30-prepared.tar.zst -C /tmp
           cd /tmp/raw30
+          cp /tmp/raw30-input/raw30-resume.json resume.json
+          export SHARD_RESUME_IDS="$(python3 -c 'import json,os; print(";".join(str(x["id"]) for x in json.load(open("resume.json"))["restore"][os.environ["SHARD_INDEX"]]))')"
+          export SHARD_RESUME_DIGESTS="$(python3 -c 'import json,os; print(";".join(x["sha256"] for x in json.load(open("resume.json"))["restore"][os.environ["SHARD_INDEX"]]))')"
           python3 build_dag_shard.py proof 2 "$SHARD_INDEX" "$SHARD_COUNT" "$SHARD_TARGET" 2>&1 | tee shard.log
       - uses: actions/upload-artifact@v4
         if: always()
@@ -144,6 +164,7 @@ jobs:
           PY
   assemble:
     needs: [prepare, shard]
+    if: always() && needs.prepare.result == 'success' && (needs.shard.result == 'success' || needs.shard.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -168,16 +189,24 @@ jobs:
           tar --zstd -xf /tmp/raw30-input/raw30-prepared.tar.zst -C /tmp
           cd /tmp/raw30
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" > artifacts.json
+          cp /tmp/raw30-input/raw30-resume.json resume.json
           python3 - <<'PY'
-          import json,os
+          import json,os,re
           from pathlib import Path
+          resume=json.loads(Path('resume.json').read_text())
+          n=int(os.environ['SHARD_COUNT'])
+          assert resume['source_ref']==os.environ['SOURCE_REF'] and resume['branch']==os.environ['CHILD'] and resume['shard_count']==n
           prefix='raw30-'+os.environ['CHILD']+'-parallel-shard-'
-          rows=[r for r in json.loads(Path('artifacts.json').read_text())['artifacts'] if r['name'].startswith(prefix)]
-          assert len(rows)==int(os.environ['SHARD_COUNT'])
-          assert {int(r['name'][len(prefix):]) for r in rows}==set(range(len(rows)))
-          Path('ids.txt').write_text(';'.join(str(r['id']) for r in rows))
-          assert all(r['digest'].startswith('sha256:') for r in rows)
-          Path('digests.txt').write_text(';'.join(r['digest'][7:] for r in rows))
+          merged={int(i):r for i,r in resume['complete'].items()}
+          for r in json.loads(Path('artifacts.json').read_text())['artifacts']:
+              if not r['name'].startswith(prefix): continue
+              i=int(r['name'][len(prefix):])
+              assert i not in merged and i in resume['work']
+              assert re.fullmatch(r'sha256:[0-9a-f]{64}',r['digest'])
+              merged[i]={'id':r['id'],'sha256':r['digest'][7:]}
+          assert set(merged)==set(range(n))
+          Path('ids.txt').write_text(';'.join(str(merged[i]['id']) for i in range(n)))
+          Path('digests.txt').write_text(';'.join(merged[i]['sha256'] for i in range(n)))
           PY
           python3 merge_dag_shards.py proof "$(cat ids.txt)" "$(cat digests.txt)" 2>&1 | tee check.log
           python3 build_dag.py proof 2 2>&1 | tee -a check.log
@@ -196,4 +225,5 @@ jobs:
             /tmp/raw30/*.ngram
             /tmp/raw30/*.run
             /tmp/raw30/check.log
+            /tmp/raw30/resume.json
           retention-days: 30
