@@ -13,6 +13,8 @@ GadgetCredit.md 7a4e2c2b + 343279b4, gadget_credit.js 8bd901a6: normalized suffi
 
 Final diagnostic: exact additive credit of normalized seed [1] at small power-of-two t finds some even groups below sufficient 3t positional P budget (e.g. t4096, 13 groups); this is not a guard failure of actual execution, and rules out claiming the coarse magnitude condition universally. Specific huge horizon or finer protected/drain bounds needed.
 
+Diagnostic reproducible via node gadget_credit.js diagnostic 4096 (9cbd9b33). Sharper sufficient first-sweep invariant protected P >= (3k+1)s+1; initial restoration requires (3K+2)s+1. Proof appended to GadgetCredit.md; does not eliminate all low-gap even exceptions.
+
 Exploratory finite-automaton proof search: sample-derived run/pair-run partial grammar forward closure failed or capped; deterministic congruence widening of exact backward bad automata preserving rejection of 450 observed blank frontiers made no merges through depth15 (2429 states), not a general regular-invariant impossibility. Avoid repeating these naive searches. Actual first 20k literal frontier words had no 111, no 100011 or leading 0011; local triple creation requires 100011 (noninitial terminal) or leading 0011, not a closed invariant. Focus on the exact new sandwich recurrence.
 
 ---
