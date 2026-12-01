@@ -14,7 +14,7 @@
 | 1LE | candidate complete | 958561 nodes, 15913 open, 14605 ngram, 1274 run, 25 block, 9 late; run 46418342517 lost runner after 473/3694 modules (exit 143) |
 | 1RE | candidate complete, last isolated leaf source accepted | 394273 nodes, 8658 open, 8135 ngram, 511 run, 6 block, 5 late, 1 pair-run. [PairRunCertificate.md](PairRunCertificate.md) |
 
-The latest previously checked conditional composition [46417629318](https://github.com/FlareZ123/bb6/actions/runs/46417629318) consumes three Covers and leaves six canonical children (literal mass 10 × 25^6, 40%). The updated [accepted manifest](zeroLD-accepted.tsv) adds 0RE and 1RD. The exact four residual moves for the next composition are **1LA, 0LE, 1LE, 1RE** (move codes 2,16,18,19). Their multiplicity-weighted mass is 7 × 25^6 = 1,708,984,375, 28% of this branch. This is a calculation of the proposed join; until it passes the parent source gate the accepted composition still has six residuals.
+The new five-child conditional composition [46585575627](https://github.com/FlareZ123/bb6/actions/runs/46585575627) passed the exact original-source parent gate. It imports the five accepted child Covers and proves `BB6.Agent32Raw30ZeroLDJoin.cover_of_remaining` at bound B ≥ 20000, with exactly **four** residual moves: **1LA, 0LE, 1LE, 1RE** (codes 2,16,18,19). The checked multiplicity-weighted mass is 7 × 25^6 = 1,708,984,375, 28% of this branch. Artifact 15457127242, ZIP SHA-256 `fe8414fa9a75e9e59035843e4f1270b4c55e972df3dee93c00b7a7beb2b9fbbd`. The immediately preceding four-child composition [46485845531](https://github.com/FlareZ123/bb6/actions/runs/46485845531) had five residuals (32%); the earlier three-child composition had six (40%).
 
 ## Mathematical nonhalting certificates
 
@@ -23,7 +23,7 @@ The latest previously checked conditional composition [46417629318](https://gith
 
 ## Next missing proof edge
 
-Compose the five accepted child Covers at bound 20000 using `agent32-raw30-compose.yml`; then prioritize the exact 1RE exhaustive child using `run_oneLB_child.sh` and the existing packed proof generator. The large 1LE gate failed because of runner shutdown, not a Lean theorem diagnostic. Use resumable, short dependency-closed shards rather than re-running the same monolithic build. No top-level Raw30 or Canonical37 decrement is claimed.
+The five-child composition is accepted. Prioritize the exact 1RE exhaustive child using the prepared-once resumable parallel gate [46585984054](https://github.com/FlareZ123/bb6/actions/runs/46585984054), source 4c8e0ee408d08503d8d0c68b7da944840eb4c969, 24 shards, target 60, budget 240s. Do not rediscover its certificates. The large 1LE gate failed because of runner shutdown, not a Lean theorem diagnostic. Use resumable, short dependency-closed shards rather than re-running the same monolithic build. No top-level Raw30 or Canonical37 decrement is claimed.
 
 ## Detailed candidate rosters and historical counterevidence
 
