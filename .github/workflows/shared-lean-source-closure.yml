@@ -787,6 +787,7 @@ jobs:
               im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) test -s im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
               im-results/agent2-raw132/Raw132LDLC.lean) test -s im-results/agent2-raw132/prepare_ldlc.sh ;;
               im-results/agent2-raw132/Raw132LD[01][LR][A-F].lean) test -s im-results/agent2-raw132/prepare_ld_sibling.sh ;;
+              im-results/agent2-raw132/Raw132E01LCD10RF.lean) test -s im-results/agent2-raw132/prepare_e0_branch.sh ;;
               *) exit 1 ;;
             esac
             test -s "$PROOF_ROOT"
@@ -2064,6 +2065,7 @@ jobs:
           case "$PROOF_ROOT" in
             im-results/agent2-raw132/Raw132LDLC.lean) bash im-results/agent2-raw132/prepare_ldlc.sh ;;
             im-results/agent2-raw132/Raw132LD[01][LR][A-F].lean) name="$(basename "$PROOF_ROOT" .lean)"; bash im-results/agent2-raw132/prepare_ld_sibling.sh "${name#Raw132LD}" ;;
+            im-results/agent2-raw132/Raw132E01LCD10RF.lean) name="$(basename "$PROOF_ROOT" .lean)"; bash im-results/agent2-raw132/prepare_e0_branch.sh "$name" ;;
             im-results/agent47-raw132-rfla/Raw132RFLA.lean) bash im-results/agent47-raw132-rfla/prepare_rfla.sh ;;
             im-results/agent47-raw132-rf0lf/Raw132RF0LF.lean) bash im-results/agent47-raw132-rf0lf/prepare_rf0lf.sh ;;
             im-results/agent47-raw132-rfld/Raw132RFLD.lean) bash im-results/agent47-raw132-rfld/prepare_rfld.sh ;;
