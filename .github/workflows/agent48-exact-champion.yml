@@ -5,7 +5,7 @@ on:
       audit:
         description: Source audit to run
         type: choice
-        options: [champion, f412-bound, parent, rc-triple, ra-rd, ra-cover, remaining-cover, f1-zeroRD, f1-oneLF]
+        options: [champion, box11-power, f412-bound, parent, rc-triple, ra-rd, ra-cover, remaining-cover, f1-zeroRD, f1-oneLF]
         default: champion
 permissions:
   contents: read
@@ -26,6 +26,13 @@ jobs:
       - name: Compile F412 score bound against exact champion source closure
         if: inputs.audit == 'f412-bound'
         run: bash im-results/agent48-counted-inc0/reproduce-exact-champion.sh im-results/agent26-proof-witness/F412ChampionBound.lean
+      - name: Check uniform champion power threshold
+        if: inputs.audit == 'box11-power'
+        run: |
+          set -euo pipefail
+          bash im-results/agent48-counted-inc0/reproduce-exact-champion.sh im-results/agent48-raw10-box11/ChampionPowerThreshold.lean | tee /tmp/a48-power.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a48-power.log BB6.Agent48ChampionPowerThreshold.champion_ge_pow
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a48-power.log BB6.Agent48ChampionPowerThreshold.champion_ge_pow677300
       - name: Compile champion parent cover and audit sibling proofs
         if: inputs.audit == 'parent'
         run: bash im-results/agent48-champion-root/reproduce-parent.sh
