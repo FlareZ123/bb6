@@ -26,12 +26,22 @@ on:
         required: false
         default: false
         type: boolean
+      affine_root_steps:
+        description: Concrete affine root prefix reset count (0 disables)
+        required: false
+        default: "0"
+        type: string
+      affine_expected_level:
+        description: Expected exact endpoint level for the kernel equality
+        required: false
+        default: "0"
+        type: string
 permissions:
   contents: read
 jobs:
   arithmetic:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,6 +77,8 @@ jobs:
           DEPTH_FREE_ONLY: ${{ inputs.depth_free_only }}
           AFFINE_SPLIT_ONLY: ${{ inputs.affine_split_only }}
           AFFINE_EXECUTABLE: ${{ inputs.affine_executable }}
+          AFFINE_ROOT_STEPS: ${{ inputs.affine_root_steps }}
+          AFFINE_EXPECTED_LEVEL: ${{ inputs.affine_expected_level }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -114,6 +126,32 @@ jobs:
                 m=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' depends on axioms: \[([^\]]*)\]",audit,re.S)
                 if not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}: raise RuntimeError('executable axiom audit failed: '+name)
               print('PASS: proof-carrying executable and source cutoff')
+              steps=int(os.environ.get('AFFINE_ROOT_STEPS','0'))
+              level=int(os.environ.get('AFFINE_EXPECTED_LEVEL','0'))
+              if steps:
+                if not 1<=steps<=1000000 or not 1<=level<=4000000: raise ValueError('invalid concrete affine prefix request')
+                path=roots[0]/'AffineConcreteRoot.lean'
+                path.write_text(f"""import AffineExecutable
+          namespace BB6.Agent10.AffineSplit
+          set_option maxHeartbeats 0
+          set_option maxRecDepth 4096
+          #eval rootLevel {steps}
+          theorem concrete_root_evaluation : rootLevel {steps}=some {level} := by decide
+          theorem concrete_fatal_exclusion (j : Nat) (hj : j<{level}) :
+              ¬ CascadeSweep.ReachC (2,0) (4*2^j-j-4,0) :=
+            rootLevel_fatal_exclusion {steps} {level} j concrete_root_evaluation hj j (Nat.le_refl j)
+          #print axioms concrete_root_evaluation
+          #print axioms concrete_fatal_exclusion
+          end BB6.Agent10.AffineSplit
+          """)
+                print(f'Checking concrete kernel equality: {steps} resets, level {level}',flush=True)
+                audit=subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,check=True,text=True,capture_output=True).stdout
+                print(audit,flush=True)
+                for name in ['concrete_root_evaluation','concrete_fatal_exclusion']:
+                  m=re.search(r"'BB6\\.Agent10\\.AffineSplit\\."+name+r"' depends on axioms: \\[([^\\]]*)\\]",audit,re.S)
+                  noaxioms=re.search(r"'BB6\\.Agent10\\.AffineSplit\\."+name+r"' does not depend on any axioms",audit)
+                  if not noaxioms and (not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}): raise RuntimeError('concrete root axiom audit failed: '+name)
+                print('PASS: concrete affine root prefix and exact fatal-index cutoff',flush=True)
           elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
             build('DepthFreeSource')
             audit=subprocess.run(['lean',str(roots[0]/'DepthFreeSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
@@ -165,3 +203,12 @@ jobs:
             if (roots[-1]/'SignedOddSource.lean').is_file(): build('SignedOddSource')
             build('PrimaryResonanceOddTail')
           PY
+      - name: Preserve concrete affine source and compiled proof
+        if: ${{ inputs.affine_root_steps != '0' && inputs.affine_split_only && inputs.affine_executable }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent10-affine-root-${{ inputs.affine_root_steps }}
+          path: |
+            im-results/agent10-cascade/AffineConcreteRoot.lean
+            im-results/agent10-cascade/AffineConcreteRoot.olean
+          if-no-files-found: error
