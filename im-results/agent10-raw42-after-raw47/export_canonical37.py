@@ -227,9 +227,11 @@ def reconstruct_canonical41_extra(output: Path) -> Path:
     import extra_ready_union
     ready_raws = ["106", "79", "83", "85", "69", "73", "78"]
     ready_source, ready_namespace, _ = resume_ready_union.subset_source(ready_raws, output)
+    # The accepted ready producer and its restore_ready receipt use
+    # "Ready" + "R".join(raws), with no leading R before the first raw ID.
     ready_root = ready_source.stem + ".olean"
-    assert ready_source.name == "Canonical46ReadyR106R79R83R85R69R73R78.lean"
-    assert ready_namespace == "BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78"
+    assert ready_source.name == "Canonical46Ready106R79R83R85R69R73R78.lean"
+    assert ready_namespace == "BB6.Agent2Canonical46Ready106R79R83R85R69R73R78"
     prior = {
         "remaining_residual_count": 46,
         "root": ready_root,
@@ -346,7 +348,7 @@ def prepare(args: argparse.Namespace) -> int:
         "Raw57RB1Data", "Raw57RC0Data", "Raw57RC1Data", "Raw57RE0Data",
         "Raw57RE1Data", "Raw57RF0Data", "Raw57RF1Data",
     )
-    missing_sources = [name for name in ("Raw112Data", "Canonical46ReadyR106R79R83R85R69R73R78", *raw57_modules)
+    missing_sources = [name for name in ("Raw112Data", "Canonical46Ready106R79R83R85R69R73R78", *raw57_modules)
                        if not (output / f"{name}.lean").is_file()]
     assert not missing_sources, f"authenticated source archives incomplete: {missing_sources}"
 

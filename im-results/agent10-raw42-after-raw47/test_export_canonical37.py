@@ -20,6 +20,37 @@ SPEC.loader.exec_module(exporter)
 
 
 class ExportCanonical37Tests(unittest.TestCase):
+    def test_real_canonical41_source_generator_contract(self) -> None:
+        # Keep the integration fixture below, but independently exercise the
+        # actual checked-in producer modules, not stubs that echo our own
+        # expectations. A fresh interpreter isolates the fixture's sys.modules.
+        # This needs no Lean objects, external downloads or API credentials.
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            script = (
+                "import sys\n"
+                "from pathlib import Path\n"
+                "sys.path.insert(0, sys.argv[1])\n"
+                "import export_canonical37 as exporter\n"
+                "result = exporter.reconstruct_canonical41_extra(Path(sys.argv[2]))\n"
+                "print(result.name)\n"
+            )
+            subprocess.run(
+                [sys.executable, "-c", script, str(MODULE_PATH.parent), str(output)],
+                cwd=exporter.REPO,
+                check=True,
+            )
+            ready = output / "Canonical46Ready106R79R83R85R69R73R78.lean"
+            extra = output / "Canonical41Extra63R61R67R59R122.lean"
+            self.assertTrue(ready.is_file())
+            self.assertTrue(extra.is_file())
+            self.assertIn("namespace BB6.Agent2Canonical46Ready106R79R83R85R69R73R78",
+                          ready.read_text())
+            self.assertEqual(extra.read_text().splitlines()[0],
+                             "import Canonical46Ready106R79R83R85R69R73R78")
+            self.assertIn("namespace BB6.Agent31Canonical41Extra63R61R67R59R122",
+                          extra.read_text())
+
     def test_manifest_helper_resolves_synthetic_replay_imports(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -211,9 +242,9 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "",
                 "def subset_source(raws, output):",
                 "    assert raws == ['106', '79', '83', '85', '69', '73', '78']",
-                "    source = Path(output) / 'Canonical46ReadyR106R79R83R85R69R73R78.lean'",
-                "    source.write_text('namespace BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78\\n')",
-                "    return source, 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78', []",
+                "    source = Path(output) / 'Canonical46Ready106R79R83R85R69R73R78.lean'",
+                "    source.write_text('namespace BB6.Agent2Canonical46Ready106R79R83R85R69R73R78\\n')",
+                "    return source, 'BB6.Agent2Canonical46Ready106R79R83R85R69R73R78', []",
             ]
             (ready_dir / "resume_ready_union.py").write_text("\n".join(resume_ready_stub) + "\n")
             extra_ready_stub = [
@@ -222,10 +253,10 @@ class ExportCanonical37Tests(unittest.TestCase):
                 "def generate(raws, prior, prior_ns, output):",
                 "    assert raws == ['63', '61', '67', '59', '122']",
                 "    assert prior['remaining_residual_count'] == 46",
-                "    assert prior['root'] == 'Canonical46ReadyR106R79R83R85R69R73R78.olean'",
-                "    assert prior_ns == 'BB6.Agent2Canonical46ReadyR106R79R83R85R69R73R78'",
+                "    assert prior['root'] == 'Canonical46Ready106R79R83R85R69R73R78.olean'",
+                "    assert prior_ns == 'BB6.Agent2Canonical46Ready106R79R83R85R69R73R78'",
                 "    source = Path(output) / 'Canonical41Extra63R61R67R59R122.lean'",
-                "    source.write_text('import Canonical46ReadyR106R79R83R85R69R73R78\\n')",
+                "    source.write_text('import Canonical46Ready106R79R83R85R69R73R78\\n')",
                 "    return source, 'BB6.Agent31Canonical41Extra63R61R67R59R122', []",
             ]
             (ready_dir / "extra_ready_union.py").write_text("\n".join(extra_ready_stub) + "\n")
