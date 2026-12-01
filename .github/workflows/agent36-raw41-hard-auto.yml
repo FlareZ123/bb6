@@ -19,7 +19,8 @@ permissions:
 
 jobs:
   infer:
-    if: ${{ inputs.collect_from_run == '' && (inputs.only_leaf == '' || format('{0}', matrix.leaf) == inputs.only_leaf) }}
+    # Job-level if runs before matrix expansion; select a leaf at step level.
+    if: ${{ inputs.collect_from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -47,7 +48,9 @@ jobs:
             right: '["1001001001","001","00"]'
     steps:
       - uses: actions/checkout@v4
+        if: ${{ inputs.only_leaf == '' || format('{0}', matrix.leaf) == inputs.only_leaf }}
       - name: Verify exact original child013 open-leaf index
+        if: ${{ inputs.only_leaf == '' || format('{0}', matrix.leaf) == inputs.only_leaf }}
         env:
           LEAF: ${{ matrix.leaf }}
           TABLE: ${{ matrix.table }}
@@ -66,6 +69,7 @@ jobs:
           print(f"verified child013 open leaf {leaf}: {expected}", flush=True)
           PY
       - name: Search deeper correlated affine AutoPump invariants
+        if: ${{ inputs.only_leaf == '' || format('{0}', matrix.leaf) == inputs.only_leaf }}
         env:
           LEAF: ${{ matrix.leaf }}
           TABLE: ${{ matrix.table }}
@@ -83,7 +87,7 @@ jobs:
             --out "raw41-auto-child013-targeted-leaf-$LEAF.json"
           cat "raw41-auto-child013-targeted-leaf-$LEAF.json"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && (inputs.only_leaf == '' || format('{0}', matrix.leaf) == inputs.only_leaf) }}
         with:
           name: raw41-auto-child013-targeted-leaf-${{ matrix.leaf }}
           path: raw41-auto-child013-targeted-leaf-${{ matrix.leaf }}.json
