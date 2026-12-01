@@ -91,7 +91,7 @@ theorem mixedFourFrameStep (k : Nat) (ps : List Nat)
   have hxd : ¬x-1≤2*0+1 := by omega
   have hyd : ¬y-1≤2*1+1 := by omega
   have e : pOnlyDrain 0 ((x::y::zs).map (·-1)) =
-      (x-2::y-4::ys,H) := by
+      ((x-2)::(y-4)::ys,H) := by
     simp only [List.map_cons,pOnlyDrain,ite_eq_right hxd,Nat.mul_zero,Nat.zero_add]
     simp only [show 2*1+1=3 by decide,ite_eq_right (show ¬y-1≤3 by omega),he]
     congr 2 <;> omega
@@ -107,7 +107,7 @@ theorem mixedFourFrameStep (k : Nat) (ps : List Nat)
       pOnlyDrainSafe 3 (zs.map (·-1))
     exact ⟨by omega,fun _ => by omega,fun _ => by omega,h.1⟩
   · let birth := (2*2^(x::y::zs).length-1)+3+2*H
-    have hpow : 2^(x::y::zs).length=4*2^zs.length := by
+    have hpow : 2^(zs.length+1+1)=4*2^zs.length := by
       simp only [List.length_cons,Nat.pow_succ]
       omega
     have hpos : 1≤2^zs.length := Nat.pow_pos (by decide)
