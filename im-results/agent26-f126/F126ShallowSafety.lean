@@ -77,8 +77,8 @@ theorem rank_zero_cross (p : Post) (x n : Nat) (rs : Runs)
   | one3 a =>
     have ha : 6≤a := hp
     have ho : a%2=1 := by
-      unfold Post.rank at hr
-      split at hr <;> omega
+      change (if a%2=0 then 1 else 0)=0 at hr
+      by_cases hh : a%2=0 <;> simp [hh] at hr <;> omega
     have hpar : (a-2)%2=1 := by omega
     exact ⟨!((x-3)%2==1),2*((x-3)/2)+Gap.a1.base,Gap.a1.extra++(2*((a-2)/2)+Gap.a3.base)::(Gap.a3.extra++[n]),by simp [Post.mode,Post.runs,scan,pick,need,hx,show 2≤a by omega,hpar]⟩
 
