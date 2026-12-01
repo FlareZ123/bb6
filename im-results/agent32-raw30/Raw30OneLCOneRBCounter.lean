@@ -141,4 +141,16 @@ theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalt
 #print axioms carry
 #print axioms growth
 #print axioms never
+namespace ZeroLC
+def table := BB6.Agent32Raw30OneLCOneRBCounter.table false
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneLCOneRBCounter.never false m hm
+end ZeroLC
+namespace OneLE
+def table := BB6.Agent32Raw30OneLCOneRBCounter.table true
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneLCOneRBCounter.never true m hm
+end OneLE
+#print axioms ZeroLC.never
+#print axioms OneLE.never
 end BB6.Agent32Raw30OneLCOneRBCounter

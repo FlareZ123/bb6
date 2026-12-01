@@ -33,8 +33,7 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
     cylinder; ten canonical residual choices. -/
 def cut : Cut := .split 10 (3,true) (byCutMove [
   .closed (.cycle 6 7 false (2)),
-  .bounded BB6.Agent32Raw30OneLCZeroLBGrowth.table 0 (fun m hm =>
-    weighted_never 0 m (BB6.Agent32Raw30OneLCZeroLBGrowth.never m hm)),
+  .bounded BB6.Agent32Raw30OneLCZeroLBGrowth.table 0 (fun m hm => weighted_never 0 m (BB6.Agent32Raw30OneLCZeroLBGrowth.never m hm)),
   .closed (.cycle 7 7 false (1)),
   .closed (.cycle 7 6 false (1)),
   .unresolved,

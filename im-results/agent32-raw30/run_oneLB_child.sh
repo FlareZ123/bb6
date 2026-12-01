@@ -25,6 +25,7 @@ case "$label" in
   ZeroLDOneLB) root="1RB---1RC---0RD0LD1LB1LB------------"; nodes=87269; open=596; ng=546; runs=48 ;;
   OneLCZeroRA) root="1RB---1RC---0RD1LC1LB0RA------------"; nodes=169901; open=4945; ng=4544; runs=400 ;;
   OneLCZeroRB) root="1RB---1RC---0RD1LC1LB0RB------------"; nodes=136521; open=4468; ng=4209; runs=256 ;;
+  OneLCOneRB) root="1RB---1RC---0RD1LC1LB1RB------------"; nodes=131525; open=7187; ng=6578; runs=604 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -75,6 +76,20 @@ elif [[ "$label" == OneLBZeroLA ]]; then
 1RB0LE1RC0LA0RD1LB1LB1RE1RF0LC0RA--- Raw30OneLBZeroLAMacro9 BB6.Agent32Raw30OneLBZeroLAMacro9 never
 EOF
   ./discover "1RB1LE1RC0LA0RD1LB1LB1RF0RB0LE0RC---" 1000 8 "$prefix-late"
+elif [[ "$label" == OneLCOneRB ]]; then
+  t=1RB1LE1RC0RE0RD1LC1LB1RB0RF0LD1RA---
+  ./discover "$t" 10000 8 "$prefix-single"
+  test "$(wc -l < "$prefix-single.tsv")" = 1
+  cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  for mod in Counter Sweep FAR; do
+    "$LEAN" -o Raw30OneLCOneRB$mod.olean Raw30OneLCOneRB$mod.lean
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB0LC1RC1RE0RD1LC1LB1RB---1RF1RA0LC Raw30OneLCOneRBCounter BB6.Agent32Raw30OneLCOneRBCounter.ZeroLC never
+1RB1LE1RC1RE0RD1LC1LB1RB---1RF1RA0LC Raw30OneLCOneRBCounter BB6.Agent32Raw30OneLCOneRBCounter.OneLE never
+1RB0LA1RC0RE0RD1LC1LB1RB0RF0LD1RA--- Raw30OneLCOneRBSweep BB6.Agent32Raw30OneLCOneRBSweep never
+1RB1LF1RC1RE0RD1LC1LB1RB1RF1RA---0LC Raw30OneLCOneRBFAR BB6.Agent32Raw30OneLCOneRBFAR never
+EOF
 elif [[ "$label" == OneLCZeroRB ]]; then
   for t in 1RB1RE1RC1RA0RD1LC1LB0RB---0LF1RA1LE 1RB1RE1RC1RA0RD1LC1LB0RB---0LF1LB1LE 1RB1RE1RC1RA0RD1LC1LB0RB---0LF0LC1LE; do
     ./discover "$t" 20000 8 "$prefix-single"

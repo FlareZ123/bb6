@@ -5,7 +5,7 @@ on:
     inputs:
       parent:
         type: choice
-        options: [OneLB, ZeroLD]
+        options: [OneLB, ZeroLD, OneLC]
         default: OneLB
       source_ref:
         type: string
@@ -38,6 +38,7 @@ jobs:
           mkdir -p "$w/deps" "$w/objects"
           key="${PARENT,}"
           cp "$d/Raw30${PARENT}Join.lean" "$d/assemble_$key.py" "$d/$key-accepted.tsv" "$w/"
+          if [[ "$PARENT" == OneLC ]]; then cp "$d/Raw30OneLCZeroLBGrowth.lean" "$w/"; fi
           cd "$w"
           gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > deps.zip
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  deps.zip' | sha256sum -c -
@@ -66,6 +67,7 @@ jobs:
           done < "$key-accepted.tsv"
           export LEAN_PATH=.:objects:deps
           lean --version
+          if [[ "$PARENT" == OneLC ]]; then lean -o Raw30OneLCZeroLBGrowth.olean Raw30OneLCZeroLBGrowth.lean; fi
           lean -o "Raw30${PARENT}Join.olean" "Raw30${PARENT}Join.lean" 2>&1 | tee compose.log
           lean -o "Raw30${PARENT}Remaining.olean" "Raw30${PARENT}Remaining.lean" 2>&1 | tee -a compose.log
           if grep -Eq 'sorryAx|native_decide' compose.log; then exit 1; fi

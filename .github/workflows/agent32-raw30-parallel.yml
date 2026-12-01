@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB]
+        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB]
         required: true
       source_ref:
         type: string
@@ -75,6 +75,7 @@ jobs:
           cp "$d/"{Raw30Pump220,Raw30Pump248,Raw30Pump846,Raw30Pump2005,Raw30Gap1167,Raw30Nested1965,Raw30Nested2016}.lean "$w/"
           cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
           if [[ "$CHILD" == OneLCZeroRA ]]; then cp "$d/Raw30OneLCZeroRAFAR.lean" "$w/"; fi
+          if [[ "$CHILD" == OneLCOneRB ]]; then cp "$d/"{Raw30OneLCOneRBCounter,Raw30OneLCOneRBSweep,Raw30OneLCOneRBFAR}.lean "$w/"; fi
           cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
           cd "$w"
           python3 compact_packed.py
