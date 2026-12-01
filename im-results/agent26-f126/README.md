@@ -71,3 +71,28 @@ Run `python im-results/agent26-f126/section_exact.py --sections 10000 --check 10
 This is finite computational evidence, not a nonhalting proof. The simulator returns None for insufficient short runs, not necessarily a halting decision. For a whole-machine result prove `Section` closure of an invariant containing root, then apply `never_of_section_invariant`.
 
 Do not restart naive simulation or assume every interior block stays even. At 438171 in a separate 1M-macro run an odd interior length 19 appeared; later length 11 appeared. The F1 turn shortens an interior run by one; repeated short-gap interaction is the mathematical obstruction. Broad arbitrary-even-tail invariants are not closed at every section. Bounded run-length residue abstractions with two-stack ngram refill and section-level k-gram saturation did not close (small unsafe artificial branches or resource limit). A better direction is regular-language post-image for the entire run-word transduction with phase-sensitive automaton state merging, or a structural invariant tracking the F1-turn debt. Streaming transduction is possible: process the left scan buffer in reverse buffer order, guess parity of its first right-sweep phase, alternate phases and verify the guess at the turn; output counts via affine shifts, merging adjacent ones across zero gaps. This avoids two-stack abstraction losing prefix correlation.
+
+
+## 2026-12-01 — accepted source reductions and a decisive obstruction
+
+The machine remains unresolved. The following advances are on the actual source-linked section relation, not inferred from bounded simulations:
+
+- [F126Normalized.lean](F126Normalized.lean), audit [46732325447](https://github.com/FlareZ123/bb6/actions/runs/46732325447): `section_growth_odd`, `reset_odd_gap`, `OddReach`, and `never_if_odd_sections_total`. Every reset converts an unchanged odd oldest atom; after normalization its emitted gap is 1 or 3. No even-gap merge needs to be included in this branch.
+- [F126FreshBlocks.lean](F126FreshBlocks.lean), audit [46735045802](https://github.com/FlareZ123/bb6/actions/runs/46735045802): `right_fresh` and `section_fresh` show that each complete newly created inner one-run has length at least six. A residue is the unchanged suffix after a wide turn, empty on a blank turn, or the suffix after an F1 turn removes one one and leaves gap one. Therefore the safety obligation can be concentrated on repeated F1 shortening of surviving marked blocks.
+- [F126ShallowF1.lean](F126ShallowF1.lean), audit [46733211355](https://github.com/FlareZ123/bb6/actions/runs/46733211355): exact arbitrary-tail F1 equations for zero/one preceding crossing and a strict prefix rank 0–3. The chain of consecutive shallow hits is bounded by three; this is **not** a universal bound on F1 debt when deeper hits or intervening sections occur.
+- [F126HeadArithmetic.lean](F126HeadArithmetic.lean), audit [46735615403](https://github.com/FlareZ123/bb6/actions/runs/46735615403): write u=floor((y+5)/2), so the oldest atom is 2u−5, and the head is 2u−4 (A/even) or 2u−5 (F/odd). Root u=12. In every reset, the new coordinate is **3 floor(u/2)** and the emitted gap is **1+2(u mod 2)**. In the direct branch, if the new head is 2u−5+D, its coordinate is u+floor(D/2) and its parity is (D+1) mod 2. This retains the crucial arithmetic correlation that free resets discard.
+
+### Independent reset choices are not a sound totality target
+
+The exact arithmetic relaxation retaining all interior run lengths but replacing the actual reset law by a free choice of gap 1 or 3 has a reachable unsupported section. Reproduce:
+
+```sh
+node im-results/agent26-f126/deep_f1_nondet_witness.cjs
+node im-results/agent26-f126/nondet_reset_counterexample.cjs
+```
+
+The latter checks a complete 2578-section root replay. At section index 808 an F1 hit with two preceding crossings reduces a marked run of length six; later hits at indices 2575, 2576 and 2577 reduce it from five to four to three to two. The final relaxed word starts with even head, gap one, run two, gap 302, run six. A1 needs three ones. Both choices are unsupported. This is a counterexample to **totality of the independent-choice relaxation**, not a halting witness for F126. Indeed the witness already chooses gap 3 at the first reset, where actual u=12 forces gap 1.
+
+The exact-unary streaming transducer, regular post-image, prefix abstractions, modular run grammars and ICE experiments are preserved here for reuse, but **do not resume a closure search for the free-reset model**: any sound invariant containing its root and closed under all such choices necessarily contains the counterexample. Eight million random relaxed sections did not find this obstruction; targeted marked-block search did. A separate experimental Lean replay file is provided; its kernel audit must succeed before treating that particular replay as formally certified.
+
+Recommended next approach: retain the exact integer head coordinate in the streaming section transducer, separate the finite tape rewrite from the arithmetic update, and derive a marked-block debt bound conditioned on the forced reset sequence. The exact head coordinate and fresh-block theorem supply the appropriate starting lemmas. Avoid a merely larger finite residue abstraction that independently guesses discarded high bits without proving the required correlations. No BB(6) cover or holdout count has changed.
