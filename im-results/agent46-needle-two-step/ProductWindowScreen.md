@@ -31,7 +31,9 @@ window-product.hpp implements arbitrary-width weighted windows and an exact guar
 
 Illustrative 200-candidate feeder benchmark around m=5,000,000: full separate modular reduction 19.02 s, guarded screen 1.14 s (all 200 rejected, includes cache setup). Not a controlled same-load performance study. The small-m regime is still dominated by full modular work; the scanner switches to window screening at m=2,500,000.
 
-## r=14 target
+## r=14 target (completed 2026-12-01)
+
+**Complete two-node reverse tree proved computationally.** See [R14CompleteTree.md](R14CompleteTree.md) for all interval counts, exceptional arithmetic and precise scope. The historical scan description follows.
 
 The earlier run 46330714682 completed all ordinary terminal indices 9,600,001..25,309,118 and feeder indices 9,600,001..23,614,017, all with zero parents, before cancellation. The new manually dispatched run 46463697436 at commit 221ddf89cf55a687ac8c07c3931186885af864c3 scans only m=1..9,600,000 for both targets in 16 disjoint 600,000-index shards. At 16:46 UTC 12 of 16 jobs completed; do not claim a complete tree until all counts and coverage are available.
 
