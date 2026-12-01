@@ -37,7 +37,7 @@ theorem last_mass (ss : List Nat) (l : Nat) (q : Int) :
   induction ss generalizing l q with
   | nil => simp [gateLast,mass,envelopeWord]
   | cons s ss ih =>
-    simp only [gateLast,mass,envelopeWord,Nat.cast_add,Nat.cast_ofNat]
+    simp only [gateLast,mass,envelopeWord]
     have he : gateEnd s l (q-(l:Int)) = q+(s:Int)+6-(minimum s l:Int) := by
       unfold gateEnd minimum
       omega
@@ -78,9 +78,9 @@ theorem gates_append (u v : List Nat) (x : Nat) (q : Int) :
   induction u generalizing x q with
   | nil => simp [gates,word,mass]
   | cons s u ih =>
-    simp only [List.cons_append,gates,word,mass,Nat.cast_add,Nat.cast_ofNat]
-    rw [show q+(s:Int)+6+(mass u:Int)=q+((s:Int)+6+(mass u:Int)) by omega]
-    by_cases hp : (x+s)%2=0 <;> simp only [hp,if_pos,if_false,List.cons_append] <;> rw [ih] <;> congr 2 <;> omega
+    simp only [List.cons_append,gates,word,mass]
+    rw [show q+((s+6+mass u:Nat):Int)=q+(s:Int)+6+(mass u:Int) by omega]
+    by_cases hp : (x+s)%2=0 <;> simp [hp,ih,List.cons_append]
 
 theorem envelope_append (u v : List Nat) (l : Nat) :
     envelopeWord (u++v) l=envelopeWord v (envelopeWord u l) := by
@@ -137,9 +137,10 @@ theorem repeated_guard (ss : List Nat) (l x n : Nat) (q h : Int)
       rw [hq,shift_wide] at hi
       obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hi
       refine ⟨j+1,by omega,k,hk,?_,?_⟩
-      · simp only [Nat.cast_add,Nat.cast_one,Int.add_mul,Int.one_mul]
-        simpa [Int.add_assoc] using (show k.1+(mass ss:Int)+(j:Int)*(mass ss:Int)≤h from hl)
-      · simp only [Nat.cast_add,Nat.cast_one,Int.add_mul,Int.one_mul]
+      · rw [show ((j+1:Nat):Int)=(j:Int)+1 by omega,Int.add_mul,Int.one_mul]
+        have hl' : k.1+(mass ss:Int)+(j:Int)*(mass ss:Int)≤h := hl
+        omega
+      · rw [show ((j+1:Nat):Int)=(j:Int)+1 by omega,Int.add_mul,Int.one_mul]
         have hh' : h≤k.2+(mass ss:Int)+(j:Int)*(mass ss:Int) := hh
         omega
 
