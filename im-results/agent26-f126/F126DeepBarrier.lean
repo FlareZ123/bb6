@@ -42,7 +42,7 @@ theorem barrier_three (u a x : Nat) (rs : Runs) (hu : 12≤u) :
   simp [next,ordinary,barrierWord,proper,scan,pick,need,Gap.base,Gap.extra,
     wideTurn,turnBuf,turnSize,right,hu,
     show 2*u-5≠2 by omega,show 2*u-5-2=2*u-7 by omega,
-    show 5+a+1=a+6 by omega]
+    show 0<5+a by omega,show 5+a+1=a+6 by omega]
 
 /-- A gap-one front collapses the barrier, reducing to the existing
 shallow protected-marker family, again with no shortening of x. -/
@@ -52,7 +52,7 @@ theorem barrier_one (u a x : Nat) (rs : Runs) (hu : 12≤u) :
   simp [next,ordinary,barrierWord,proper,scan,pick,need,Gap.base,Gap.extra,
     wideTurn,turnBuf,turnSize,right,hu,
     show 2*u-5≠2 by omega,show 2*u-5-2=2*u-7 by omega,
-    show 7+(6+a)+1=a+14 by omega]
+    show 0<6+a by omega,show 0<a+14 by omega,show 7+(6+a)+1=a+14 by omega]
 
 theorem reset_prefix_safe (v b a x : Nat) (rs : Runs)
     (hb : b=1 ∨ b=3) (ha : 6≤a) (hx : 5≤x) (hl : Long rs) :
