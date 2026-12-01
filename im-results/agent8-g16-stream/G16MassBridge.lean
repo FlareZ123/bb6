@@ -171,7 +171,7 @@ theorem virgin_columns_safe (n : Nat) (w : List Signal) :
       try simp only [hn,true_and,hr,Option.bind_some]
       cases hc : columns (List.replicate n 0) out with
       | none => simp [hc]
-      | some q => rcases q with ⟨ys,z⟩; simp [hc]
+      | some q => rcases q with ⟨ys,z⟩; simp [hc,hn]
 
 #print axioms groups_head_zero
 #print axioms groups_runUniform
