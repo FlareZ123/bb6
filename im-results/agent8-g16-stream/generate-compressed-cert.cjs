@@ -7,35 +7,42 @@ const outdir=process.argv[2]||".",D=Number(process.argv[3]||60),
 if(!Number.isInteger(D)||D<1||D>150||!Number.isInteger(CHUNK)||CHUNK<8||CHUNK>1024||
    !Number.isInteger(CAP)||CAP<100)throw Error("arguments");
 fs.mkdirSync(outdir,{recursive:true});
-let lines=[],wid=0,tid=0,eid=0,sid=0,mod="G16MassCompressed";
-const push=s=>lines.push(s);
+let lines=[],wid=0,tid=0,eid=0,sid=0;
+const defs=[],proofs=[];
+const push=(...s)=>lines.push(...s);
+const pad=i=>String(i).padStart(3,"0");
+const wordMod=i=>"G16MassCompWord"+pad(i);
+const layerMod=i=>"G16MassCompLayer"+pad(i);
 const fmt=us=>"["+us.join(",")+"]";
 const check=(x,m)=>{if(!x)throw Error(m)};
 const nil={id:0,name:"w0",n:0n,sum:0n,us:[],head:null,lenProof:"len0"};
-function start(){lines=["import "+mod,"","set_option maxRecDepth 1000000",
-  "set_option maxHeartbeats 0","","namespace G16MassCompGen",
-  "open G16MassCompressed G16MassWords G16MassBridge G16MassRoot G16MassPeriodicCert G16MassLengthCert",""];}
-function finish(name){lines.push("end G16MassCompGen","");fs.writeFileSync(path.join(outdir,name+".lean"),lines.join("\n"));mod=name}
-function tail(expr,n,deps=null){let t={name:"t"+(++tid),n,deps,proof:null};push("def "+t.name+" : List Nat := "+expr);return t}
+function writeMod(name,imports,body){
+  const header=[...imports.map(x=>"import "+x),"","set_option maxRecDepth 1000000",
+    "set_option maxHeartbeats 0","","namespace G16MassCompGen",
+    "open G16MassCompressed G16MassWords G16MassBridge G16MassRoot G16MassPeriodicCert G16MassLengthCert",""];
+  fs.writeFileSync(path.join(outdir,name+".lean"),header.concat(body,["end G16MassCompGen",""]).join("\n"));
+}
+function tail(idx,expr,n,deps=null){let t={idx,name:"t"+(++tid),n,deps,proof:null};defs[idx].push("def "+t.name+" : List Nat := "+expr);return t}
 function node(head,t,body){let w={id:++wid,name:"w"+wid,head,t,n:t.n+1n,...body};
-  push("def "+w.name+" : Word := some ("+head+","+t.name+")");return w}
+  defs[t.idx].push("def "+w.name+" : Word := some ("+head+","+t.name+")");return w}
 function tailLen(t){if(t.proof)return t.proof;t.proof=t.name+"_len";
-  if(!t.deps)push("theorem "+t.proof+" : "+t.name+".length="+t.n+" := by decide");
+  if(!t.deps)defs[t.idx].push("theorem "+t.proof+" : "+t.name+".length="+t.n+" := by decide");
   else{let [a,b]=t.deps,pa=tailLen(a),pb=tailLen(b);
-    push("theorem "+t.proof+" : "+t.name+".length="+t.n+" := by\n  simp only ["+t.name+",List.length_append,List.length_cons,"+pa+","+pb+"] <;> decide")}
+    defs[t.idx].push("theorem "+t.proof+" : "+t.name+".length="+t.n+" := by\n  simp only ["+t.name+",List.length_append,List.length_cons,"+pa+","+pb+"] <;> decide")}
   return t.proof}
 function len(w){if(w.lenProof)return w.lenProof;let t=tailLen(w.t);
-  w.lenProof=w.name+"_len";push("theorem "+w.lenProof+" : (list "+w.name+").length="+w.n+" := by\n  change "+w.t.name+".length+1="+w.n+"\n  rw ["+t+"] <;> decide");return w.lenProof}
+  w.lenProof=w.name+"_len";defs[w.t.idx].push("theorem "+w.lenProof+" : (list "+w.name+").length="+w.n+" := by\n  change "+w.t.name+".length+1="+w.n+"\n  rw ["+t+"] <;> decide");return w.lenProof}
 function arena(){
+  const idx=defs.length;defs.push([]);
   const cache=new Map(),shifted=new Map();
   function leaf(us){if(!us.length)return nil;
     const k="l:"+us.join(","),old=cache.get(k);if(old)return old;
-    const t=tail(fmt(us.slice(1)),BigInt(us.length-1)),w=node(us[0],t,{us,sum:us.reduce((a,b)=>a+b,0n)});
+    const t=tail(idx,fmt(us.slice(1)),BigInt(us.length-1)),w=node(us[0],t,{us,sum:us.reduce((a,b)=>a+b,0n)});
     cache.set(k,w);return w}
   function cat(a,b){if(!a.n)return b;if(!b.n)return a;
     if(a.us&&b.us&&a.us.length+b.us.length<=CHUNK)return leaf(a.us.concat(b.us));
     const k="c:"+a.id+","+b.id,old=cache.get(k);if(old)return old;
-    const t=tail(a.t.name+"++"+b.head+"::"+b.t.name,a.n+b.n-1n,[a.t,b.t]);
+    const t=tail(idx,a.t.name+"++("+b.head+"::"+b.t.name+")",a.n+b.n-1n,[a.t,b.t]);
     const w=node(a.head,t,{a,b,sum:a.sum+b.sum});cache.set(k,w);return w}
   // A bumped word shares its exact Lean tail definition. The simulation
   // decomposition is changed only along its left spine.
@@ -44,7 +51,7 @@ function arena(){
     let body=w.us?{us:[w.head+d,...w.us.slice(1)]}:{a:bump(w.a,d),b:w.b};
     const v=node(w.head+d,w.t,{...body,sum:w.sum+d});shifted.set(k,v);return v}
   function rep(w,k){let r=nil;for(let i=0;i<k;i++)r=cat(r,w);return r}
-  return {leaf,cat,bump,rep,size:()=>cache.size+shifted.size}
+  return {idx,leaf,cat,bump,rep,size:()=>cache.size+shifted.size}
 }
 function* values(w){const s=[w];while(s.length){const v=s.pop();if(!v.n)continue;
   if(v.us)yield* v.us;else s.push(v.b,v.a)}}
@@ -53,12 +60,12 @@ function direct(w,x,a,collect=true){let out=[],ranks=[],j=0;for(const u of value
   if(!e){if(collect)out.push(a);ranks.push(j);a=0n}}
   return {x,b:a,out,ranks}}
 function evaluator(b){
-  const memo=new Map();let scalar=0;
+  const memo=new Map();let scalar=0;const pr=proofs[b.idx-1];
   function get(w,x){
     if(!w.n)return {x,b:0n,o:nil,proof:"(eval_nil "+x+")"};
     const key=w.id+","+x,old=memo.get(key);if(old)return old;
     let r,proof;
-    if(w.us){const d=direct(w,x,0n);scalar+=w.us.length;r={x:d.x,b:d.b,o:b.leaf(d.out)};proof="by unfold Eval; decide"}
+    if(w.us){const d=direct(w,x,0n);scalar+=w.us.length;r={x:d.x,b:d.b,o:b.leaf(d.out)};proof="rfl"}
     else{
       const l=get(w.a,x),rr=get(w.b,l.x);
       r={x:rr.x,b:rr.o.n?rr.b:l.b+rr.b,o:b.cat(l.o,b.bump(rr.o,l.b))};
@@ -66,7 +73,7 @@ function evaluator(b){
     }
     check(r.x+r.b+r.o.sum===x+w.sum,"transfer flux");
     r.proof="ev"+(++eid);
-    push("theorem "+r.proof+" : Eval "+w.name+" "+x+" "+r.x+" "+r.b+" "+r.o.name+" := "+proof);
+    pr.push("theorem "+r.proof+" : Eval "+w.name+" "+x+" "+r.x+" "+r.b+" "+r.o.name+" := "+proof);
     memo.set(key,r);return r
   }
   return {get,size:()=>memo.size,scalar:()=>scalar}
@@ -83,14 +90,15 @@ function split(a,w,n){
     const t=split(a,w.b,n-w.a.n);p=a.cat(w.a,t.p);s=t.s;
     proof="split_cat_right (l:="+w.a.name+") (r:="+w.b.name+") (p:="+t.p.name+") (s:="+s.name+") "+t.proof
   }
-  const id="sp"+(++sid);push("theorem "+id+" : list "+w.name+"=list "+p.name+"++list "+s.name+" := "+proof);
+  const id="sp"+(++sid);proofs[a.idx].push("theorem "+id+" : list "+w.name+"=list "+p.name+"++list "+s.name+" := "+proof);
   return {p,s,proof:id}
 }
 function equalWord(w,us){if(w.n!==BigInt(us.length))return false;let j=0;for(const u of values(w))if(u!==us[j++])return false;return true}
-start();push("def w0 : Word := none","theorem len0 : (list w0).length=0 := rfl");
+writeMod("G16MassCompCommon",["G16MassCompressed"],["def w0 : Word := none","theorem len0 : (list w0).length=0 := rfl"]);
 let a=arena(),p=a.leaf([25n,18n,75n]),q=a.leaf([64n]),rows=[];
 for(let i=0;i<D;i++){
   check(p.n&&p.head!==6n&&q.n,"gate or silence at depth "+i);
+  proofs.push([]);
   const b=arena(),E=evaluator(b),get=E.get,t=get(p,0n),seen=new Map();
   let x=t.x,A=t.b,s=-1,c=-1;
   for(let j=0;j<64;j++){
@@ -107,12 +115,12 @@ for(let i=0;i<D;i++){
   const ds=direct(seed,0n,0n),dc=direct(cycle,x,A);
   check(ds.x===x&&ds.b===A&&dc.x===x&&dc.b===A&&equalWord(P,ds.out)&&equalWord(Q,dc.out),"independent direct row");
   const hseed="seed"+i,hcycle="cycle"+i;
-  push("theorem "+hseed+" : Eval (cat "+p.name+" (rep "+q.name+" "+s+")) 0 "+x+" "+A+" "+P.name+" := "+sr.proof,
+  proofs[i].push("theorem "+hseed+" : Eval (cat "+p.name+" (rep "+q.name+" "+s+")) 0 "+x+" "+A+" "+P.name+" := "+sr.proof,
        "theorem "+hcycle+" : G16MassWords.run "+x+" "+A+" (list (rep "+q.name+" "+c+"))=("+x+","+A+",list "+Q.name+") :=\n  eval_with_pending "+cr.proof+" "+A,
        "theorem layer"+i+" {d : Nat} (h : DepthCert d (list "+P.name+") (list "+Q.name+")) : DepthCert (d+1) (list "+p.name+") (list "+q.name+") :=\n  cert_step (u:="+p.head+") (by rfl) (by decide) (by decide) "+hseed+" "+hcycle+" h");
   rows.push({i,a,b,E,p,q,P,Q,seed,cycle,s,c,x,A,hseed,hcycle,sranks:ds.ranks,cranks:dc.ranks});
   console.log(JSON.stringify({depth:i+1,p:P.n.toString(),q:Q.n.toString(),head:P.head.toString(),nodes:b.size(),queries:E.size(),scalar:E.scalar(),seed:seed.n.toString(),cycle:cycle.n.toString()}));
-  finish("G16MassComp"+String(i).padStart(3,"0"));start();a=b;p=P;q=Q;
+  a=b;p=P;q=Q;
 }
 function rankCount(a,n){let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m]<=n)l=m+1;else h=m}return BigInt(l)}
 function count(k,details=false){let n=k+3n,res=[];
@@ -127,6 +135,7 @@ while(h-k>1n){let m=(h+k)/2n;if(count(m)===0n)k=m;else h=m}
 const detail=count(k,true);
 for(const z of detail){
   const {r,n0,n,short,m,rem}=z,i=r.i,W=short?r.seed:r.cycle;
+  lines=proofs[i];
   const sp=split(r.a,W,rem),rr=r.E.get(sp.p,short?0n:r.x);
   const a0=short?0n:r.A,o=r.b.bump(rr.o,a0),pend=rr.o.n?rr.b:a0+rr.b;
   check((short?o.n:r.P.n+m*r.Q.n+o.n)===n,"partial count");
@@ -139,9 +148,6 @@ for(const z of detail){
     push("  have h := short_length_bound "+pr+" "+er+" hw (by rw ["+lr+"]; exact hl)","  rw ["+lo+"] at h","  exact h");
   }else{
     const lp=len(r.p),lq=len(r.q),lP=len(r.P),lQ=len(r.Q);
-    // len() emits declarations, so insert them before the bound theorem.
-    const idx=lines.findIndex(s=>s.startsWith("theorem bound"+i+" "));
-    const bline=lines[idx];lines.splice(idx,1);lines.push(bline);
     push("  have he : (list "+r.p.name+").length+"+r.s+"*(list "+r.q.name+").length+"+m+"*("+r.c+"*(list "+r.q.name+").length)+(list "+sp.p.name+").length="+n0+" := by\n    rw ["+lp+","+lq+","+lr+"] <;> decide",
          "  have ho : (list "+r.P.name+").length+"+m+"*(list "+r.Q.name+").length+(list "+o.name+").length="+n+" := by\n    rw ["+lP+","+lQ+","+lo+"] <;> decide",
          "  have hs : G16MassWords.run 0 0 (list "+r.p.name+"++repeatWord (list "+r.q.name+") "+r.s+")=("+r.x+","+r.A+",list "+r.P.name+") := by simpa only [Eval,list_cat,list_rep] using "+r.hseed,
@@ -149,6 +155,7 @@ for(const z of detail){
          "  have h := output_length_bound (m:="+m+") hs hc "+er+" "+pr+" hw (by rw [he]; exact hl)","  rw [ho] at h","  exact h")
   }
 }
+lines=[];
 for(let i=D-1;i>=0;i--){
   const z=detail[i],r=z.r;
   push("theorem finish"+i+" (w : List Nat) (hw : Represents (list "+r.p.name+") (list "+r.q.name+") w) (hl : w.length≤"+z.n0+") : iter "+(D-i)+" w=[] := by",
@@ -164,7 +171,9 @@ push("theorem depth_cert : DepthCert "+D+" (list "+root.p.name+") (list "+root.q
   "theorem root_safe_depth : ∀ k,sixAvoid "+D+" (rootPrefix k) :=\n  cert_root_safe "+D+" depth_cert",
   "theorem source_safe : prefixSafe "+N+" := by\n  exact root_prefixSafe_of_empty "+k+" "+D+" (root_safe_depth "+k+") (finish0 (rootPrefix "+k+") (root_repr "+k+") (by rw [G16MassCompressed.root_length]; decide))",
   "#print axioms root_safe_depth","#print axioms source_safe","#check source_safe");
-finish("G16MassCompHorizon");
+for(let i=0;i<defs.length;i++)writeMod(wordMod(i),["G16MassCompCommon"],defs[i]);
+for(let i=0;i<proofs.length;i++)writeMod(layerMod(i),[wordMod(i),wordMod(i+1)],proofs[i]);
+writeMod("G16MassCompHorizon",proofs.map((_,i)=>layerMod(i)),lines);
 const receipt={depth:D,chunk:CHUNK,k:k.toString(),sourceRows:N.toString(),nextK:h.toString(),nodes:wid,transfers:eid,splits:sid,counts:detail.map(z=>[z.n0.toString(),z.n.toString()])};
 fs.writeFileSync(path.join(outdir,"compressed-receipt.json"),JSON.stringify(receipt,null,2)+"\n");
 console.log(JSON.stringify(receipt));
