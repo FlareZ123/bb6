@@ -6,6 +6,8 @@ The [exact low-sector 3-adic valuation](AffineThreeAdic.md), [Agent20's all-hist
 
 ## Terminal-power inverse ancestry
 
+[Permanent quadratic history-weight barrier](DeepCancellationReset.md) proves that each terminal reverse path contains **at most one genuinely large cancellation** outside either accepted ordinary cutoff. Once 2n<=S^2 (S=sum of prior indices), every cancellation is smaller than the correction bit bound, and the inequality persists under all subsequent edges. A large cancellation establishes the barrier immediately. This is an all-depth lossless pruning rule, not a root decision.
+
 [Repeated index-three classification](RepeatedThreeCancellation.md) proves the exact criterion s=10 mod22 and either 5|s or (s=0 mod4 and 11^s|8^(5(s+1))+243). Every s=10 mod110 has arbitrarily large legal cancellation extensions. An exact 128-digit 11-adic lift excludes the other branch up to 2*H_128, but not all unbounded s. This illustrates full-denominator prime-power obstructions, not blank reachability.
 
 [Unbounded-depth exact cancellations](DeepCancellation.md) gives a complete paper-level classification for repeated index-one histories: arbitrarily large exact cancellation extensions exist iff the history length is 3 modulo 4. It provides exact periodic witnesses and a general fixed-history modular decision. This prohibits removing the large-exception branch merely because the inverse depth is large; no actual blank reachability claim.

@@ -365,6 +365,7 @@ jobs:
         run: |
           set -euo pipefail
           lean +leanprover/lean4:v4.36.0-rc2 im-results/agent46-needle-two-step/DeepCancellationArithmetic.lean | tee /tmp/deep-cancellation.log
+          lean +leanprover/lean4:v4.36.0-rc2 im-results/agent46-needle-two-step/DeepCancellationReset.lean | tee -a /tmp/deep-cancellation.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/deep-cancellation.log
 
   deep-cancellation-source:
