@@ -1,0 +1,64 @@
+name: Agent8 G16 hierarchical cache
+on:
+  workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Run containing prior exact anchor checkpoint (0 starts anew)
+        required: true
+        default: "46335012421"
+      depth:
+        required: true
+        default: "71"
+      split:
+        required: true
+        default: "16"
+      budget:
+        required: true
+        default: "120000000"
+      additional:
+        required: true
+        default: "200000"
+      seconds:
+        required: true
+        default: "420"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch prior exact checkpoint
+        if: inputs.resume_run != '0'
+        uses: actions/download-artifact@v4
+        with:
+          name: g16-fused-search-log
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/old
+      - name: Build and run
+        env:
+          RESUME_RUN: ${{ inputs.resume_run }}
+          DEPTH: ${{ inputs.depth }}
+          SPLIT: ${{ inputs.split }}
+          BUDGET: ${{ inputs.budget }}
+          ADDITIONAL: ${{ inputs.additional }}
+          SECONDS_LIMIT: ${{ inputs.seconds }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/result
+          g++ -O3 -std=c++20 -Wall -Wextra im-results/agent8-g16-stream/hierarchical-cache.cpp -o /tmp/hierarchy
+          resume=""
+          if [ "$RESUME_RUN" != 0 ]; then
+            find /tmp/old -type f -printf '%p %s\n'
+            resume=$(find /tmp/old -type f | grep -Ei 'checkpoint' | head -n1)
+            test -n "$resume"
+          fi
+          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 | tee /tmp/result/trace.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g16-hierarchy
+          path: /tmp/result
