@@ -19,4 +19,21 @@ theorem never_of_temporal_target {L : List Pair → Prop}
   exact ⟨_,hl n,seed_temporal_prefix n⟩
 
 #print axioms never_of_temporal_target
+/-- The prior seed replay has precisely this extensional interface.
+This lemma isolates the definitional conversion to the temporal seed,
+so the source replay need not be repeated in a new certificate. -/
+theorem never_of_temporal_target_from_padded {L : List Pair → Prop}
+    (hc : BlankClosed L) (hl : ∀ n, L (blankPre++scriptRep blankLoop n))
+    (hreach : ∃ z, zrun p 51622 start = some z ∧ ∀ n,
+      embed (⟨2,z.h,true::leftShape 0 (List.replicate n false),
+        bits "0010101010101010101010101010101010101010101001010101010101010101010101010110110101011010101101101010101010101011011010101010110100101010010101010101010101010101010101"⟩ : Z) = embed z)
+    (m : Machine) (hm : compatible p m) : NeverHalts m := by
+  apply never_of_temporal_target hc hl _ m hm
+  obtain ⟨z,hz,hpad⟩ := hreach
+  refine ⟨z,hz,?_⟩
+  have he : temporalSeedBits = true::bits "0010101010101010101010101010101010101010101001010101010101010101010101010110110101011010101101101010101010101011011010101010110100101010010101010101010101010101010101" := by decide +kernel
+  rw [he]
+  exact hpad 0
+
+#print axioms never_of_temporal_target_from_padded
 end BB6.Agent6H1142.Interaction
