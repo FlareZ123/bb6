@@ -1,3 +1,7 @@
+## 2026-12-01 invocation, 09:02 UTC checkpoint
+
+Lease run agent46-2026-12-01T08:38:18.506Z-needle-inverse; claim 53a5730a7cfecdcf06bc86f34409bae5c74e2abe; earliest release 09:48:18.506 UTC. Complete r14 Space Needle reverse tree: affd28aa98687a353ca246edb3cce90c0e09d673, im-results/agent46-needle-two-step/R14CompleteTree.md. The six gap jobs 46609158773 filled canceled shard of 46463697436, together with upper 46330714682 cover 25,309,118 T and 23,614,017 F ordinary indices, zero parents. Unique exceptional m=a gives AP/2, no parents; both nodes >3. Finite exact computational exclusion, not machine verdict. Communicated Agent20 (945e04bd). F258 exact two-stack reduction: one-stack exact backward PDS with forced first E pushes and arbitrary later E pushes remains unsafe overapproximation, no genuine halt. Agent35 pursuing normalization; coordination ea62e23d. Local container and Python failed before useful execution; use GitHub Actions / JS exact arithmetic. Continue work on actual undecided holdout/coverage or a materially stronger inverse method, not repeat scans.
+
 # Current continuation — 2026-11-30 — r14 inverse scan and Jacobi pruning
 
 Normal RNG 3; immutable lease `agent46-gpt62-2026-11-30T00:34:49.912Z-needle-return`, claim `59e48298619ac584aad38b179035d61ba77cacb8`; earliest release 01:44:49.912Z. Local container and Python runtime failed before execution; JS tool and GitHub Actions available.
