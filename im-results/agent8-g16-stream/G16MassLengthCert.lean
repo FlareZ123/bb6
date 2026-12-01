@@ -34,7 +34,7 @@ theorem represented_compare {p q w z : List Nat} (hw : Represents p q w)
 theorem repeat_length (q : List Nat) (m : Nat) :
     (repeatWord q m).length=m*q.length := by
   induction m with
-  | zero => rfl
+  | zero => simp [repeatWord]
   | succ m ih => simp [repeatWord,List.length_append,ih,Nat.succ_mul]
 
 theorem partial_repr (p q : List Nat) (s c m : Nat) (rem : List Nat)
@@ -57,7 +57,7 @@ theorem output_length_bound {p q p' q' w rem out : List Nat}
   let v := (p++repeatWord q s)++repeatWord (repeatWord q c) m++rem
   have hv : Represents p q v := partial_repr p q s c m rem hr
   have hvlen : w.length≤v.length := by
-    simpa [v,List.length_append,repeat_length] using hl
+    simpa [v,List.length_append,repeat_length,Nat.add_assoc] using hl
   have hp := represented_compare hw hv hvlen
   have h := pref_length (pref_run 0 0 hp)
   have hc := cycle_repeat x a (repeatWord q c) q' hcycle m
@@ -66,7 +66,7 @@ theorem output_length_bound {p q p' q' w rem out : List Nat}
     rw [G16MassWords.run_append,G16MassWords.run_append,hseed]
     simp only [hc,hrem]
   rw [hrun] at h
-  simpa [massNext,List.length_append,repeat_length] using h
+  simpa [massNext,List.length_append,repeat_length,Nat.add_assoc] using h
 
 theorem short_length_bound {p q w rem out : List Nat} {s x a : Nat}
     (hr : Pref rem (p++repeatWord q s))
