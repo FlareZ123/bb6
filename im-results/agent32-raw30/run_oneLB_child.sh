@@ -27,6 +27,7 @@ case "$label" in
   OneLCZeroRB) root="1RB---1RC---0RD1LC1LB0RB------------"; nodes=136521; open=4468; ng=4209; runs=256 ;;
   OneLCOneRA) root="1RB---1RC---0RD1LC1LB1RA------------"; nodes=243229; open=15910; ng=14299; runs=1594 ;;
   OneLCOneLA) root="1RB---1RC---0RD1LC1LB1LA------------"; nodes=163969; open=9838; ng=8889; runs=942 ;;
+  OneLCOneRD) root="1RB---1RC---0RD1LC1LB1RD------------"; nodes=133133; open=16997; ng=16508; runs=482 ;;
   OneLCOneRB) root="1RB---1RC---0RD1LC1LB1RB------------"; nodes=131525; open=7187; ng=6578; runs=604 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
@@ -54,6 +55,12 @@ fi
 if [[ "$label" == OneLCOneLA ]]; then
   late_split="1RB---1RC0RE0RD1LC1LB1LA---0RF1LF0LC"
   ./discover "$late_split" 20000 8 "$prefix-splice"
+  test "$(wc -l < "$prefix-splice.tsv")" = 25
+  python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$late_split"
+fi
+if [[ "$label" == OneLCOneRD ]]; then
+  late_split="1RB---1RC0LE0RD1LC1LB1RD---0LF1RF0RD"
+  ./discover "$late_split" 10000 8 "$prefix-splice"
   test "$(wc -l < "$prefix-splice.tsv")" = 25
   python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$late_split"
 fi
@@ -119,6 +126,22 @@ elif [[ "$label" == OneLCOneLA ]]; then
   "$LEAN" -o Raw30OneLCOneLARuns.olean Raw30OneLCOneLARuns.lean
   cat > extra-child.manifest <<'EOF'
 1RB0LC1RC0RE0RD1LC1LB1LA---1RF1RA1LF Raw30OneLCOneLARuns BB6.Agent32Raw30OneLCOneLARuns never
+EOF
+elif [[ "$label" == OneLCOneRD ]]; then
+  t=1RB0LE1RC1LE0RD1LC1LB1RD---0LF0LA0RC
+  ./discover "$t" 10000 8 "$prefix-single"
+  test "$(wc -l < "$prefix-single.tsv")" = 1
+  cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  for mod in Sweep Counter; do
+    "$LEAN" -o Raw30OneLCOneRD$mod.olean Raw30OneLCOneRD$mod.lean
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB---1RC0LE0RD1LC1LB1RD0RF0LB1RF0RA Raw30OneLCOneRDSweep BB6.Agent32Raw30OneLCOneRDSweep never
+1RB0RE1RC0LE0RD1LC1LB1RD0RF0LE1RA--- Raw30OneLCOneRDCounter BB6.Agent32Raw30OneLCOneRDCounter.V0 never
+1RB1RE1RC0LE0RD1LC1LB1RD0RF0LE1RA--- Raw30OneLCOneRDCounter BB6.Agent32Raw30OneLCOneRDCounter.V1 never
+1RB0RF1RC0LE0RD1LC1LB1RD0RF0LE1RA--- Raw30OneLCOneRDCounter BB6.Agent32Raw30OneLCOneRDCounter.V2 never
+1RB1RF1RC0LE0RD1LC1LB1RD0RF0LE1RA--- Raw30OneLCOneRDCounter BB6.Agent32Raw30OneLCOneRDCounter.V3 never
+1RB---1RC1LE0RD1LC1LB1RD0RE1RF1RA0LB Raw30OneLCOneRDCounter BB6.Agent32Raw30OneLCOneRDCounter.Alt never
 EOF
 elif [[ "$label" == OneLCOneRB ]]; then
   t=1RB1LE1RC0RE0RD1LC1LB1RB0RF0LD1RA---
