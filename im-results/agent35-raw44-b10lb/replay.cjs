@@ -38,7 +38,7 @@ function mergeSourceOverlay(external, registry, hard, hash, sourceRoot=base){
   if(!Number.isInteger(i)||i<0||i>=hard.length||hard[i][0]!==t)throw Error('source registry literal mismatch '+i);
   if(ids.has(i))throw Error('duplicate external witness '+i);
   if(!mod||!table||!never)throw Error('incomplete source registry row '+i);
-  const candidates=[path.join(sourceRoot,mod+'.lean'),path.join(sourceRoot,'../agent38-raw43-pair',mod+'.lean')];
+  const candidates=[sourceRoot,path.join(sourceRoot,'split-packed'),...['594','601','647'].map(n=>path.join(sourceRoot,'multi-packed-'+n)),path.join(sourceRoot,'../agent38-raw43-pair'),path.join(sourceRoot,'../agent35-raw44-b10lb')].map(root=>path.join(root,mod+'.lean'));
   if(!candidates.some(f=>fs.existsSync(f)))throw Error('missing source module '+mod);
   ids.add(i);external.push(row);
  }
