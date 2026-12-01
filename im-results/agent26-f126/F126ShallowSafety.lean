@@ -146,7 +146,7 @@ theorem next_hit_decreases (u x : Nat) (p : Post) (rs : Runs)
     have ho : a%2=1 := by
       change 0<(if a%2=1 then 2 else 0) at hr
       by_cases hh : a%2=1 <;> simp [hh] at hr <;> omega
-    have hn := hit_one1 u a x rs hu ha ho hx
+    have hn := hit_one1 u a x rs hu (by omega) ho hx
     by_cases h : u%2=0
     · refine ⟨3*(u/2),.one1 (a+5),?_,by omega,?_,?_⟩
       · simpa [marked,Post.mode,Post.runs,h] using hn
@@ -164,7 +164,7 @@ theorem next_hit_decreases (u x : Nat) (p : Post) (rs : Runs)
     have he : a%2=0 := by
       change 0<(if a%2=0 then 1 else 0) at hr
       by_cases hh : a%2=0 <;> simp [hh] at hr <;> omega
-    exact ⟨u+a/2+3,.tip false,hit_one3 u a x rs hu ha he hx,by omega,trivial,by simp [Post.rank,he]⟩
+    exact ⟨u+a/2+3,.tip false,hit_one3 u a x rs hu (by omega) he hx,by omega,trivial,by simp [Post.rank,he]⟩
 
 /-- The debt budget x≥3+rank is inductive through every further hit, so
 the marker still has at least three ones when eventually crossed. -/
