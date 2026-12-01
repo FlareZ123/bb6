@@ -58,7 +58,9 @@ theorem clearY (v : Bool) (k : Nat) (R : List Bool) :
       some ⟨2,O (4*k+3+1) ++ [false],false::R⟩ := by cases v <;> rfl
   have hh := join0 h (sweep v (4*k+3+1) (false::R))
   rw [ones_add (4*k+3) 1] at hh
-  simpa only [List.append_assoc,List.cons_append,List.nil_append] using hh
+  rw [List.append_assoc] at hh
+  change run0 (table v) (yCost v+(4*k+3+1)) (F k false (true::R)) = some (C (O (4*k+3) ++ true::false::R)) at hh
+  exact hh
 
 theorem advance (v : Bool) (k : Nat) (x : Bool) (R : List Bool) :
     run0 (table v) 4 (F k false (false::true::true::x::R)) =
