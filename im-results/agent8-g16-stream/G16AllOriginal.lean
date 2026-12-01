@@ -46,7 +46,7 @@ theorem covers_iff_slow (B : Nat) :
   · intro h
     exact (cover10_iff_score B).mp (h _ (by simp [leaves]))
   · intro h p hp
-    simp only [leaves,List.mem_cons,List.mem_singleton] at hp
+    simp only [leaves,List.mem_cons,List.not_mem_nil,or_false] at hp
     rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     · exact (cover01_iff_score B).mpr (score1 (by constructor <;> decide) 0 B (by decide) h)
     · exact (cover02_iff_score B).mpr (score1 (by constructor <;> decide) 0 B (by decide) h)
