@@ -210,6 +210,7 @@ jobs:
           Path('digests.txt').write_text(';'.join(merged[i]['sha256'] for i in range(n)))
           PY
           python3 merge_dag_shards.py proof "$(cat ids.txt)" "$(cat digests.txt)" 2>&1 | tee check.log
+          export LEAN="$(command -v lean)"
           python3 build_dag.py proof 2 2>&1 | tee -a check.log
           (cd proof; export LEAN_PATH=.:..:../deps; lean -o "Raw30${CHILD}Root.olean" "Raw30${CHILD}Root.lean") 2>&1 | tee -a check.log
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
