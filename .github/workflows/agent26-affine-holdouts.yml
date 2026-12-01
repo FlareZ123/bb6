@@ -1,8 +1,18 @@
 name: Agent26 residue-closed affine holdout search
 on:
   workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [affine, f126-orbit]
+        default: affine
+      sections:
+        description: Exact F126 normalized-section budget (only for f126-orbit)
+        type: number
+        default: 400000000
 jobs:
   search:
+    if: inputs.task == 'affine'
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -64,3 +74,55 @@ jobs:
             im-results/agent26-affine-sweep/HoldoutAffineShard*.json
             /tmp/affine-manifest.json
             /tmp/affine-lean.log
+
+  f126-orbit:
+    if: inputs.task == 'f126-orbit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      SECTIONS: ${{ inputs.sections }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact recursive F126 orbit, with source-pinned diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=im-results/agent26-f126/experiments
+          mkdir -p "$D"
+          export OUTPUT="$D/recursive-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          node - <<'JS'
+          const fs=require('fs');
+          const {run}=require('./im-results/agent26-f126/recursive_orbit.cjs');
+          const n=Number(process.env.SECTIONS);
+          if(!Number.isSafeInteger(n)||n<1||n>400000000)throw Error('invalid section budget');
+          const a=run(2000,1,128),b=run(2000,512,8192);
+          for(const k of ['i','resets','direct','pairs','length','checksum','prefix','mode','bits','low','u'])
+            if(JSON.stringify(a[k])!==JSON.stringify(b[k]))throw Error('block mismatch '+k);
+          const data={source_revision:process.env.GITHUB_SHA,run_id:process.env.GITHUB_RUN_ID,requested:n,result:run(n,512,16777216)};
+          fs.writeFileSync(process.env.OUTPUT,JSON.stringify(data,null,2)+'\n');
+          console.log(JSON.stringify({i:data.result.i,fail:data.result.fail,nUncovered:data.result.nUncovered,nOutside:data.result.nOutside,bits:data.result.bits,elapsedMs:data.result.elapsedMs}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f126-exact-recursive-orbit
+          path: im-results/agent26-f126/experiments/recursive-*.json
+          if-no-files-found: ignore
+      - name: Preserve unique experimental result for the research owner
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="im-results/agent26-f126/experiments/recursive-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Agent 26: preserve exact F126 recursive orbit experiment ${GITHUB_RUN_ID}"
+          for delay in 1 2 4 8 16; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$delay"
+          done
+          exit 1
