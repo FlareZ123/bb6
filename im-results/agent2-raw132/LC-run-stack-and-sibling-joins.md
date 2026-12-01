@@ -1,0 +1,26 @@
+# Raw132 E0=1LC: exact D1 sibling proof program
+
+## Two hard one-hole literals closed
+
+The initial D1=0RF discovery run 46602883908 stopped at precisely two unresolved one-hole tables, whose E1 slot is unassigned:
+
+| ID | Literal | Lean result |
+|---|---|---|
+|2006|1RB0LA1RC1RA0RD0LB0RE0RF1LC---1LF0LA|Raw132LCRunPair.cover2006|
+|2009|1RB0LA1RC1RA0RD1RB0RE0RF1LC---1LF0LA|Raw132LCRunPair.cover2009|
+
+Both are now source-accepted in [run 46604054211](https://github.com/FlareZ123/bb6/actions/runs/46604054211), pinned 46529c0cad8c46023bbe5a63f62818040da9586a. The proof uses an exact finite two-stack inductive invariant, not bounded primitive simulation.
+
+At A0 represent the left half, nearest-first, as concatenated blocks 1^k0 and the right half as concatenated blocks 0^z1^o, excluding the current zero. The deterministic generator simulates a finite local window comprising at most one left block and two right blocks. Unknown tails are represented by sentinels. Successful local rules return to A0 without accessing the sentinel, and align output blocks before the untouched tails. The Lean bridge checks every rule with universally quantified tails using definitional equality of primitive transitions and bit-equivalence (identifies trailing blank zeros). Closure explores three-block prefixes with whole-stack edge validity, accounting for every possible exposed suffix after popping one left block and two right blocks. Empty suffixes are explicit. This is an overapproximation of the unbounded orbit, not a finite tape cutoff.
+
+For 2006 the certificate has 366 states, 63 left edges, 276 right edges, and 102 exact primitive contexts. For 2009: 306 states, 48 left edges, 223 right edges, and 87 contexts. Positive macro costs and closure establish arbitrarily long assigned-transition runs, hence every compatible completion never halts. The Covers hold at any weighted bound B, including 0. No E1 assignment is needed.
+
+Source: gen_lc_run_cert.js, Raw132LCRunKernel.lean, Raw132LCRunCert.lean, Raw132LCRunBridge.lean, Raw132LCRunPair.lean. Original-source run artifact 15464174624, compiled artifact 15464019780 (SHA256 24637aed23486c420863d8b0afe2ecb8a6b75766b280f4f6263cd271622e72f8).
+
+## Exact first-hole parent reduction
+
+[Run 46604515205](https://github.com/FlareZ123/bb6/actions/runs/46604515205) accepted Raw132E0Parents.lean, with six distinct exact reductions (E0=1LA,1LB,1LC,0LE,0LF,1RF). LC D1 is queried after 6 transitions. Its fourteen immediate cycle children are closed, leaving 1LA,1LB,1LD,0LE,1LE,1RE,0LF,0RF,1LF,1RF; halting choice is covered by the weighted first-hole theorem. The LC equality for D1=0RF is checked. These are conditional reductions only, not complete E0 Covers.
+
+## Next assembly
+
+The exact D1=0RF candidate generation artifact 15464149047 is reused without repeating discovery. The hard roster is Raw132E01LCD10RF.hard.tsv. The generic packed emitter verifies that the accepted literal proofs match each outstanding table, rejects any unproved or stale leaf, and generates the entire cut proof at weighted bound 100000. The other nine D1 children were dispatched using the same gate at 08:12Z. A completed six-hole Cover requires success of each actual root theorem, not just scanner success. No decrement of Raw132 or Canonical37 claimed.
