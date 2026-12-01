@@ -5,8 +5,17 @@ on:
       mode:
         description: Source replay mode
         type: choice
-        options: [join, zeroLArebase, oneRFprepare, oneRFbranch, oneRFjoin]
+        options: [join, zeroLArebase, zeroLArebaseShards, zeroLArebaseAssemble, oneRFprepare, oneRFbranch, oneRFjoin]
         default: join
+      zero_la_shard_count:
+        type: string
+        default: '4'
+      zero_la_shard_indices:
+        type: string
+        default: '[0,1,2,3]'
+      zero_la_shard_run:
+        type: string
+        default: ''
       zero_la_rebase_moves:
         type: string
         default: '["1RB","1RA","0LF","0RA"]'
@@ -195,6 +204,102 @@ jobs:
             /tmp/rebase.log
           if-no-files-found: ignore
           retention-days: 90
+  zero-la-rebase-shard:
+    if: inputs.mode == 'zeroLArebaseShards'
+    name: zero-la-1RA-shard (${{ matrix.idx }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        idx: ${{ fromJSON(inputs.zero_la_shard_indices) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download exact previously accepted source closures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rebase-input/{0LA,1RA}
+          gh run download 46212976979 -n raw54-zero-la-0LA -D /tmp/rebase-input/0LA
+          gh run download 46300689735 -n raw54-zero-la-1RA -D /tmp/rebase-input/1RA
+      - name: Rebase independent original cut branches
+        env:
+          SHARD: ${{ matrix.idx }}
+          COUNT: ${{ inputs.zero_la_shard_count }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent43-raw54-zeroLA/rebase_zeroLA_sharded.py /tmp/rebase-input /tmp/rebase-union /tmp/rebase-compiled --count "$COUNT" --shard "$SHARD" 2>&1 | tee /tmp/rebase-shard.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw54-zero-la-1RA-shard-${{ matrix.idx }}
+          path: |
+            /tmp/rebase-compiled
+            /tmp/rebase-shard.log
+          if-no-files-found: error
+          retention-days: 90
+  zero-la-rebase-assemble:
+    if: inputs.mode == 'zeroLArebaseAssemble'
+    name: zero-la-branch (1RA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download accepted shard and original source closures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD_RUN: ${{ inputs.zero_la_shard_run }}
+          COUNT: ${{ inputs.zero_la_shard_count }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rebase-input/{0LA,1RA}
+          gh run download 46212976979 -n raw54-zero-la-0LA -D /tmp/rebase-input/0LA
+          gh run download 46300689735 -n raw54-zero-la-1RA -D /tmp/rebase-input/1RA
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          run = os.environ["SHARD_RUN"]
+          count = int(os.environ["COUNT"])
+          assert run.isdecimal() and 2 <= count <= 12
+          jobs = json.loads(subprocess.check_output(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/jobs"]))["jobs"]
+          for i in range(count):
+              found = [j for j in jobs if j["name"] == f"zero-la-1RA-shard ({i})"]
+              assert len(found) == 1 and found[0]["conclusion"] == "success", (i, found)
+              target = Path("/tmp/rebase-shards") / str(i)
+              target.mkdir(parents=True)
+              subprocess.run(["gh", "run", "download", run, "-n", f"raw54-zero-la-1RA-shard-{i}", "-D", str(target)], check=True)
+          PY
+      - name: Assemble coherent closure and audit original exact child
+        env:
+          SHARD_RUN: ${{ inputs.zero_la_shard_run }}
+          COUNT: ${{ inputs.zero_la_shard_count }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent43-raw54-zeroLA/rebase_zeroLA_sharded.py /tmp/rebase-input /tmp/rebase-union /tmp/rebase-compiled --count "$COUNT" --receipts /tmp/rebase-shards --run "$SHARD_RUN" 2>&1 | tee /tmp/rebase.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/rebase.log BB6.Agent43.Raw54ZeroLA.Raw54ZeroLAOneRACutRoot.bound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw54-zero-la-1RA
+          path: |
+            /tmp/rebase-compiled
+            /tmp/rebase.log
+          if-no-files-found: ignore
+          retention-days: 90
+
   one-rf-join:
     if: inputs.mode == 'oneRFjoin'
     runs-on: ubuntu-latest
