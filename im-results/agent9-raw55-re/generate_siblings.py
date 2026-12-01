@@ -127,6 +127,12 @@ def generate():
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
+            if TAG == "OLF1RE":
+                assert kind == f"M{i}" and i in (66,103,106,108,149,380,381,466,610,787)
+                ns = "BB6.Agent9Raw55OLF1RE"
+                cert[i] = f".proven {ns}.{kind}.table {ns}.{kind}.never"
+                modules[i] = PREFIX+kind if i in (149,380,610) else PREFIX+"Counter"
+                continue
             if TAG == "LF1LB":
                 assert (i,kind,table) in (
                     (156,"Epoch156","1RB0RF1RC0LB0RD1RA1LD0RE---1LF1LB1RA"),
