@@ -22,7 +22,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
-        else json.loads((ROOT/(TAG.lower()+"_complete.json")).read_text()) if TAG in ("LF0LE","LF0LA","LF0LB","LF1LA","LF1LB")
+        else json.loads((ROOT/(TAG.lower()+"_complete.json")).read_text()) if TAG in ("LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") or TAG.startswith("LB1C")
         else json.loads((ROOT/"lf_more_subparents.json").read_text())[TAG] if TAG in ("LF0LC","LF1LC","LF0RF","LF1RD")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_extra.json.gz.b64").read_text())))[TAG] if TAG in ("LF0LF","LF0RB","LF0RC","LF1LE","LF1LF","LF1RB","LF1RC","LF1RF")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_remaining.json.gz.b64").read_text())))[TAG] if TAG in ("LF0RA","LF1RA","LF1RE")
@@ -94,7 +94,11 @@ def generate():
         rows=raw.decode().splitlines()
         assert len(rows)==len(set(rows))==SPEC["counts"]["open"]
         tree=json.loads(treebytes)
-        assert tree[:3]==["split",*SPEC.get("root",[12 if TAG=="LC" else 8,8])]
+        if tree[0] == "split":
+            assert tree[:3]==["split",*SPEC.get("root",[12 if TAG=="LC" else 8,8])]
+        else:
+            # An automaton can prove the parent itself before the first split.
+            assert TAG.startswith("LB1C") and tree == ["open",PARENT_TEXT] and SPEC["root"] == tree[1:3]
         if COMPACT is not None:
             for key in ("ngrams","late","lateCycles"):
                 SPEC[key] = {i:[rows[int(i)].replace("_",""),*v] for i,v in SPEC[key].items()}
@@ -215,7 +219,7 @@ def generate():
             assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
             mod=f"{PREFIX}NGram{i}"
             namespace=NS+f"NGram{i}"
-            if (TAG in ("LA","RB1") or F0 is not None or B1 is not None) and count >= 3000:
+            if (TAG in ("LA","RB1") or TAG.startswith("LB1C") or F0 is not None or B1 is not None) and count >= 3000:
                 # Large state sets are kernel-checked one state/symbol row at a time.
                 data_mod, data_ns = mod+"Data", namespace+"Data"
                 data = emit_ngram(str(i),rows[i],proof).split(f"\ntheorem ok{i} :",1)[0]
@@ -270,7 +274,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
                 ns = NS+f"BiDFA{i}"
                 if TAG == "RB" and i in (158,160):
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit)
-                elif TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") and expected[0]>=1000:
+                elif (TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") or TAG.startswith("LB1C")) and expected[0]>=1000:
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit,sparse=True)
                 else:
                     emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,
@@ -295,7 +299,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         # Exact long last-hole runs must not be reduced inside a monolithic
         # prefixCheck. Preserve the audit tree and split only their ancestors.
         long_lasts = {int(key): (steps, s) for key, (_, steps, s)
-                      in SPEC["late"].items() if (TAG in ("LB","RB1") or F0 is not None or B1 is not None) and steps >= 10000}
+                      in SPEC["late"].items() if (TAG in ("LB","RB1") or TAG.startswith("LB1C") or F0 is not None or B1 is not None) and steps >= 10000}
         long_nodes = set()
         def inspect(t):
             tag=t[0];stats[tag]+=1
