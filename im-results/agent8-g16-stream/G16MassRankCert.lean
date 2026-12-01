@@ -140,6 +140,42 @@ theorem firstLive_hit_boundary (d k : Nat)
   have hf := (all_sixAvoid_iff_bounded (rootPrefix (k+1)) (rootPrefix_good _)).mpr hb'
   exact ((sixAvoid_succ_end d _).mp (hf (d+1))).2 hh
 
+/-- Nonempty finite prefixes of an ultimately periodic stream with a
+nonempty seed have exactly its first mass. -/
+theorem represented_head_exact {p q w : List Nat} {u : Nat}
+    (hp : p.head?=some u) (hw : Represents p q w) (hn : w≠[]) :
+    w.head?=some u := by
+  obtain ⟨k,t,ht⟩ := hw
+  cases p with
+  | nil => simp at hp
+  | cons v vs =>
+    cases w with
+    | nil => exact False.elim (hn rfl)
+    | cons a as =>
+      simp only [List.head?_cons,Option.some.injEq] at hp ⊢
+      simp only [List.cons_append,List.cons.injEq] at ht
+      omega
+
+/-- At the first-live input index, the exact head of the new layer
+suffices for the next universal safety depth or for the adjacent
+unsafe source interval. -/
+theorem birth_head_safe_or_hit {d k u : Nat} {p q : List Nat}
+    (hs : ∀j,sixAvoid d (rootPrefix j))
+    (hf : FirstLive d (k+1))
+    (hr : Represents p q (iter d (rootPrefix (k+1))))
+    (hu : p.head?=some u) :
+    (u≠6 → ∀j,sixAvoid (d+1) (rootPrefix j)) ∧
+    (u=6 → prefixSafe (15+8*k) ∧ ¬ prefixSafe (15+8*(k+1))) := by
+  have hh := represented_head_exact hu hr hf.1
+  constructor
+  · intro hn
+    exact next_depth_of_head d (k+1) u hs hh hn
+  · intro he
+    subst u
+    exact firstLive_hit_boundary d k hs (hf.2 k (by omega)) hh
+
+#print axioms represented_head_exact
+#print axioms birth_head_safe_or_hit
 #print axioms output_length_exact
 #print axioms next_depth_of_head
 #print axioms firstLive_of_adjacent
