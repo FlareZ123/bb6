@@ -1,0 +1,47 @@
+{
+  "result": {
+    "cases": 9,
+    "comparedRows": 361,
+    "comparedDeaths": 3059,
+    "completeSchedules": 3420,
+    "maxDeathBits": 246
+  },
+  "largeReport": {
+    "births": 8192,
+    "endpointRows": 988,
+    "kindCounts": {
+      "A": 4044,
+      "B1": 2460,
+      "B2": 1688
+    },
+    "maxDeathBits": 979,
+    "maxBirthRank": 988,
+    "treeVisits": 231019,
+    "last": [
+      [
+        8188,
+        "54",
+        "184",
+        "1"
+      ],
+      [
+        8189,
+        "14",
+        "56",
+        "1"
+      ],
+      [
+        8190,
+        "22",
+        "40",
+        "1"
+      ],
+      [
+        8191,
+        "5",
+        "4",
+        "1"
+      ]
+    ]
+  }
+}
