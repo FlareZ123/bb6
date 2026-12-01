@@ -88,3 +88,11 @@ For the projected next sandwich in §4, n=m, its leaders automatically meet the 
 Consequently only the initial/protected-prefix exceptional groups and even-ancestry groups whose maximum ancestral old birth width is less than i+1+f require additional magnitude tests. This is a sufficient localization, not a claim that the exceptional groups satisfy the bound.
 
 For the constructed nested case, the first nine projected rows are completely explicit without any lifetime oracle: P=q_(i+1)(0), Q=p_i(0)-2^57*2^i. All nine satisfy the new sufficient guard (only row zero is protected). All normalized suffix Q satisfy it automatically; the row at index 9 involves the single initial suffix ancestor, which always stays in the first unprotected group (rank 10). Its permanent credit is 2^68-513; adding any other credits only increases it. Therefore P_9>=2^68-1537=295147905179352824319 > 3*2^66=(3K+3)*2^9, independently of its parity. Its Q is the affine protected p_9(0)-2^57*2^9, also meeting the required budget. Thus all ten initial-prefix-derived rows pass. Beyond them only low-birth-width-gap even-ancestry groups need a P test. Thus the enormous next first sweep has been reduced to a specific ancestry/width predicate, rather than a raw paired-coordinate evolution. The second sweep still has its own near guard.
+
+### Small power-of-two diagnostic: the sufficient condition is not universal
+
+For the normalized seed [1], d=10, initial credit 2^68-513, evolve lifetimes and additive group credits for t=2^k. For each new-only group at local suffix rank j (global rank d+j), test its even Q against the proposed next-sandwich P bound 3t*2^(d+j-1). The exact failing-group counts for t=2,4,8,16,32,64,128,256,512,1024,2048,4096 are respectively
+
+    0,1,0,0,1,0,1,6,0,5,6,13.
+
+This is only a counterexample to the **sufficient magnitude guard**, not a source obstruction. Some failures are within a few positional units of the conservative bound, while others are substantially below it. Therefore do not seek a universal all-power-of-two version of that simple guard; either certify the specific huge horizon or use finer protected/drain bounds and nested recovery.
