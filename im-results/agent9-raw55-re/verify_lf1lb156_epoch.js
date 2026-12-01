@@ -38,7 +38,7 @@ function macro(q,l,r){
  gap(-4);inc(1);return [1,8,0];
 }
 function initial(extra=0){
- return {L:[1,2],R:[3,603,203,...rep([203,303],4+11*extra),V("U",rep([203,303],11)),...rep([503],15+36*extra),V("D",rep([503],36)),203,306,103,503,903,206]};
+ return {L:[1,2],R:[3,603,203,...rep([203,303],2),V("U",rep([203,303],11)),...rep([203,303],2+11*extra),...rep([503],7),V("D",rep([503],36)),...rep([503],8+36*extra),203,306,103,503,903,206]};
 }
 function material(a,n){return a.flatMap(x=>variable(x)?rep(x.block,n):[x])}
 function normalized(a){
