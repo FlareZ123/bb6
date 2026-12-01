@@ -35,6 +35,10 @@ on:
         description: Maximum disk-backed packed cache bytes
         required: true
         default: "0"
+      packed_codec:
+        type: choice
+        options: [raw, zstd]
+        default: zstd
       max_scans:
         required: true
         default: "10000000000"
@@ -67,10 +71,11 @@ jobs:
           MAX_SCANS: ${{ inputs.max_scans }}
           PACKED_WIDTH: ${{ inputs.packed_width }}
           PACKED_BYTES: ${{ inputs.packed_bytes }}
+          PACKED_CODEC: ${{ inputs.packed_codec }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/result
-          g++ -O3 -std=c++20 -Wall -Wextra im-results/agent8-g16-stream/hierarchical-cache.cpp -o /tmp/hierarchy
+          g++ -O3 -std=c++20 -Wall -Wextra im-results/agent8-g16-stream/hierarchical-cache.cpp -lzstd -o /tmp/hierarchy
           /tmp/hierarchy --selftest
           resume=""
           if [ "$RESUME_RUN" != 0 ]; then
@@ -78,7 +83,7 @@ jobs:
             resume=$(find /tmp/old -type f | grep -Ei 'checkpoint' | head -n1)
             test -n "$resume"
           fi
-          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 "$FUSED" "$MAX_SCANS" "$PACKED_WIDTH" "$PACKED_BYTES" /tmp/g16-packed-cache.bin | tee /tmp/result/trace.jsonl
+          /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 "$FUSED" "$MAX_SCANS" "$PACKED_WIDTH" "$PACKED_BYTES" /tmp/g16-packed-cache.bin "$PACKED_CODEC" | tee /tmp/result/trace.jsonl
           if test -s /tmp/result/checkpoint.txt; then
             echo "FINAL_CHECKPOINT $(tail -n1 /tmp/result/checkpoint.txt)"
           fi
