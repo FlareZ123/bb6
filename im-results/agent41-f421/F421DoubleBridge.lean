@@ -13,8 +13,8 @@ theorem bridgeEvenStream (q : Nat) :
   rw [fwordsO0]
   simp only [rep,P,List.cons_append,List.nil_append]
   congr 2
-  rw [←List.append_assoc [false],rotateQ]
-  rw [List.append_assoc]
+  change ([false]++rep P q)++[true]=rep Q (q+1)
+  rw [rotateQ,List.append_assoc]
   change rep Q q++Q=rep Q (q+1)
   exact (rep_snoc Q q).symm
 
@@ -40,16 +40,20 @@ theorem doubleBridgeReturn (a q r : Nat) (ss ts us : List Seg) (U : List Bool) :
   have h0 : [true]++outs bs0=fwords ps0++[true] := streamAll a ss
   have h1 : [true]++outs bs1=fwords ps1 := by
     change [true]++outs (bs0++bridgeBlocks q)=fwords (ps0++(.o1::List.replicate (q+1) .o0))
-    rw [outsAppend,←List.append_assoc,h0,List.append_assoc,bridgeEvenStream,fwordsAppend]
+    rw [outsAppend,←List.append_assoc,h0,List.append_assoc,bridgeEvenStream]
+    simp only [ps0,fwordsAppend,List.append_assoc]
   have h2 : [true]++outs bs2=fwords ps2 := by
     change [true]++outs (bs1++blocks ts)=fwords (ps1++oddPairs ts)
-    rw [outsAppend,←List.append_assoc,h1,oddStreamMany,fwordsAppend]
+    rw [outsAppend,←List.append_assoc,h1,oddStreamMany]
+    simp only [ps1,fwordsAppend,List.append_assoc]
   have h3 : [true]++outs bs3=fwords ps3++[true] := by
     change [true]++outs (bs2++bridgeBlocks r)=fwords (ps2++List.replicate (r+1) .z1)++[true]
-    rw [outsAppend,←List.append_assoc,h2,bridgeStream,fwordsAppend,List.append_assoc]
+    rw [outsAppend,←List.append_assoc,h2,bridgeStream]
+    simp only [ps2,fwordsAppend,List.append_assoc]
   have hs : [true]++outs bs=fwords ps++[true] := by
     change [true]++outs (bs3++blocks us)=fwords (ps3++pairs us)++[true]
-    rw [outsAppend,←List.append_assoc,h3,List.append_assoc,streamMany,fwordsAppend,List.append_assoc]
+    rw [outsAppend,←List.append_assoc,h3,List.append_assoc,streamMany]
+    simp only [ps3,fwordsAppend,List.append_assoc]
   have hstream := congrArg List.reverse hs
   have hs' : (outs bs).reverse++[true]=[true]++pairWords ps.reverse := by
     simpa only [List.reverse_append,List.reverse_cons,List.reverse_nil,List.nil_append,fwordsReverse] using hstream
