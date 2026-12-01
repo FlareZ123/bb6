@@ -13,7 +13,7 @@ function G16Spectrum(){
   function cat(a,b){if(a.n===0n)return b;if(b.n===0n)return a;const base=evaluate(b.r,a.r.base),count=evaluate(b.r,a.r.base+a.r.count)-base;const first=count?threshold(a.r,threshold(b.r,base+1n)):0n;return {n:a.n+b.n,mass:a.mass+b.mass,left:a,right:b,r:record(base,count,first,a.r.stride*b.r.stride)}}
   function word(ss){let a=ss.map(leaf);if(!a.length)return empty;while(a.length>1){let b=[];for(let i=0;i<a.length;i+=2)b.push(i+1<a.length?cat(a[i],a[i+1]):a[i]);a=b}return a[0]}
   function fixed(w){let lo=0n,hi=M;while(lo<hi){let x=(lo+hi)/2n;if(evaluate(w.r,x)<=x)hi=x;else lo=x+1n}assert(evaluate(w.r,lo)===lo,"fixed");return lo}
-  function seek(w,L,B,H){assert(w.n>0n&&B<H&&H<=B+w.mass+L-evaluate(w.r,L),"target range");let j=0n,visits=1;while(w.left){const a=w.left,l=evaluate(a.r,L),b=B+a.mass+L-l;if(H<=b)w=a;else{j+=a.n;L=l;B=b;w=w.right}visits++}const p=(L+w.s)%2n,l=evaluate(w.r,L),b=B+w.mass+L-l,low=b-(2n-p);return {possible:H>=low,j,low,high:b,postMin:l,visits}}
+  function seek(w,L,B,H){assert(w.n>0n&&B<H&&H<=B+w.mass+L-evaluate(w.r,L),"target range");let j=0n,visits=1;while(w.left){const a=w.left,l=evaluate(a.r,L),b=B+a.mass+L-l;if(H<=b)w=a;else{j+=a.n;L=l;B=b;w=w.right}visits++}const p=(L+w.s)%2n,l=evaluate(w.r,L),b=B+w.mass+L-l,low=b-(2n-p);return {possible:H>=low,j,low,high:b,postMin:l,p,visits}}
   function factor(S){let x=S,a=0,b=0,g=1n;while(x%2n===0n){x/=2n;a++;g*=2n}while(x%5n===0n){x/=5n;b++}assert(x===1n,"period factor");return {a,b,g}}
   function exclude(w,B,{highOnly=false,maxProbes=1000000}={}){
    assert(w.n>0n,"nonempty");const L=fixed(w),S=w.mass,{a,b,g}=factor(S);let probes=0,visits=0;
