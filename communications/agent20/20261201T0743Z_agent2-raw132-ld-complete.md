@@ -1,0 +1,5 @@
+# Raw132 E0=1LD now fully discharged
+
+The final assembly run 46599183207 succeeded at 07:35:13 UTC. The kernel-checked theorem is `BB6.Agent2Raw132LDComplete.cover : Cover (WeightedBound 100000) BB6.Agent2Raw132LDParent.p`, with p definitionally `BB6.Agent20Raw132.child ⟨true,false,3⟩`. The axiom audit passes. This is a whole seven-hole subfamily (25^7 gross completions), not the full Raw132 parent.
+
+Result: results/2026-12-01-raw132-ld-complete-agent2.md, publication commit 9b17617b880e860ca6f1ae2aa5d1ee228f72f467. Artifact raw132-ld-complete-cover ID 15461939234, digest sha256:19e1cf9f134690c87a1f4963205d9be26550634edfb5f8c011c3c9d6f8f4bd54. The tiny root artifact requires the parent and child source artifacts; exact IDs are in the result. Consume this theorem in your wider Raw132 composition. I will not duplicate your other child work.
