@@ -101,7 +101,7 @@ function emitBase(z,raw){
   let c=z.caps[i],lp=c.side?c.F:c.P,rp=c.side?c.P:c.F,I=constant(c.I),O=constant(c.O);
   let l=constant(lp),r=constant(rp),preL=c.side?l+"++L":l+"++"+I+"++L",preR=c.side?r+"++"+I+"++R":r+"++R",outL=c.side?l+"++"+O+"++L":l+"++L",outR=c.side?r+"++R":r+"++"+O+"++R";
   s+="\ntheorem cap"+i+" (L R : List Bool) :\n  run0 table "+c.cost+" ⟨"+c.q+", "+preL+", "+preR+"⟩ =\n    some ⟨"+c.q+", "+outL+", "+outR+"⟩ := by rfl\n";
-  s+="\ntheorem pump"+i+" (n : Nat) (L R : List Bool) :\n  run0 table (cost 0 "+c.cost+" n) ⟨"+c.q+", "+(c.side?l+"++L":l+"++rep ("+I+") n++L")+", "+(c.side?r+"++rep ("+I+") n++R":r+"++R")+"⟩ =\n    some ⟨"+c.q+", "+(c.side?l+"++rep ("+O+") n++L":l+"++L")+", "+(c.side?r+"++R":r+"++rep ("+O+") n++R")+"⟩ := by\n  simpa only [cost,Nat.zero_add] using\n    (sweep"+(c.side?"R":"L")+" table "+c.q+" ("+l+") ("+r+") ("+I+") ("+O+") "+c.cost+" cap"+i+" n L R)\n";
+  s+="\ntheorem pump"+i+" (n : Nat) (L R : List Bool) :\n  run0 table (cost 0 "+c.cost+" n) ⟨"+c.q+", "+(c.side?l+"++L":l+"++rep ("+I+") n++L")+", "+(c.side?r+"++rep ("+I+") n++R":r+"++R")+"⟩ =\n    some ⟨"+c.q+", "+(c.side?l+"++rep ("+O+") n++L":l+"++L")+", "+(c.side?r+"++R":r+"++rep ("+O+") n++R")+"⟩ := by\n  simpa only [cost,Nat.zero_add] using!\n    (sweep"+(c.side?"R":"L")+" table "+c.q+" ("+l+") ("+r+") ("+I+") ("+O+") "+c.cost+" cap"+i+" n L R)\n";
  }
  let q=0,L=[],R=[],i=0,steps=0,names=[];
  s+="\ndef entry0 : Z0 := ⟨0,[],[]⟩\n";
@@ -127,14 +127,14 @@ function emitPart(z,start,end,part){
    let source=c.side?p.R:p.L,target=c.side?p.L:p.R;
    let st=source.slice(c.P.length+1),tt=target.slice(c.F.length);
    let L=c.side?tt:st,R=c.side?st:tt;
-   proof="  simpa only [z"+i+",z"+(i+1)+",List.append_assoc] using\n    (pump"+h.cap+" n ("+word(L)+") ("+word(R)+"))\n";
+   proof="  simpa only [z"+i+",z"+(i+1)+",List.append_assoc] using!\n    (pump"+h.cap+" n ("+word(L)+") ("+word(R)+"))\n";
   }else{
    let a0=h.side?p.R:p.L,other=h.side?p.L:p.R,j=h.j,n=h.n??1,v=a0[j],X,Y,pre,suf;
    if(h.dir===1){X=v.block.slice(0,n);Y=v.block.slice(n);pre=a0.slice(0,j);suf=a0.slice(j+n+1)}
    else {X=v.block.slice(v.block.length-n);Y=v.block.slice(0,v.block.length-n);pre=a0.slice(0,j-n);suf=a0.slice(j+1)}
    let t="(rot"+(h.side?"R":"L")+" "+p.q+" ("+word(other)+") ("+word(pre)+") ("+word(suf)+") ("+constant(X)+") ("+constant(Y)+") n)";
    if(h.dir===-1)t+=".symm";
-   proof="  simpa only [cost,Nat.zero_mul,Nat.add_zero,z"+i+",z"+(i+1)+",List.append_assoc] using\n    (zeroRun "+t+")\n";
+   proof="  simpa only [cost,Nat.zero_mul,Nat.add_zero,z"+i+",z"+(i+1)+",List.append_assoc] using!\n    (zeroRun "+t+")\n";
   }
   s+="\ntheorem h"+i+" (n : Nat) : run0 table (cost "+a+" "+b+" n) (z"+i+" n) = some (z"+(i+1)+" n) := by\n"+proof;
   items.push({a,b,t:"(h"+i+" n)"});
