@@ -149,9 +149,10 @@ function generate(z,raw,chunk=128){
  for(let i=0,j=0;i<z.events.length;i+=chunk,j++){
   let p=emitPart(z,i,Math.min(i+chunk,z.events.length),j);files[p.name]=p.text;parts.push(p);
  }
- let all=sumJoin(parts);
+ let all=sumJoin(parts), last="P"+(parts.length-1)+".z"+z.events.length;
  let s=header(parts.map(p=>p.name.slice(0,-5)))+
-   "\ntheorem growth (n : Nat) : run0 table (129982+119328*n) (family n) = some (family (n+1)) := by\n  exact "+all.t+"\n"+
+   "\ntheorem endpoint (n : Nat) : "+last+" n = family (n+1) := by\n  simp only ["+last+", family, rep, List.append_assoc, List.nil_append]\n  rfl\n"+
+   "\ntheorem growth (n : Nat) : run0 table (129982+119328*n) (family n) = some (family (n+1)) := by\n  have h := "+all.t+"\n  rw [endpoint n] at h\n  exact h\n"+
    "\ntheorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=\n  never_of_growth table family 19533 (fun n => 129982+119328*n) entry (by intro n; omega) growth m hm\n\n#print axioms never\n";
  files[PREFIX+"Epoch.lean"]=s+foot(NS);
  return {files,parts:parts.length,a:all.a,b:all.b};
