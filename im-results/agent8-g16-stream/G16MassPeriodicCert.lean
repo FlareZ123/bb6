@@ -37,12 +37,12 @@ theorem pref_run (x a : Nat) {w v : List Nat} (h : Pref w v) :
   rw [G16MassWords.run_append]
   rcases hw : G16MassWords.run x a w with ⟨y,b,ws⟩
   rcases ht : G16MassWords.run y b t with ⟨z,c,ts⟩
-  exact ⟨ts,rfl⟩
+  exact ⟨ts,by simp [ht]⟩
 
 theorem pref_repeat (p q : List Nat) (a b : Nat) (h : a≤b) :
     Pref (p++repeatWord q a) (p++repeatWord q b) := by
   refine ⟨repeatWord q (b-a),?_⟩
-  rw [←List.append_assoc,←repeat_add]
+  rw [List.append_assoc,←repeat_add]
   congr 2
   omega
 
@@ -71,7 +71,7 @@ theorem lift_rep {p q p' q' w : List Nat} {s c x a : Nat}
   have hrun := pref_run 0 0 hpre
   rw [repeat_add,←List.append_assoc,←repeat_mul,G16MassWords.run_append,hseed] at hrun
   have hh := cycle_repeat x a (repeatWord q c) q' hcycle k
-  rw [hh] at hrun
+  simp only [hh] at hrun
   exact ⟨k,hrun⟩
 
 theorem represented_head {p q w : List Nat} {u : Nat}
