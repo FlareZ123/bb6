@@ -11,7 +11,7 @@ function run(limit, B=4096) {
  G[0]=1;X[0]=14;
  const grow=()=>{cap*=2;let g=new Uint32Array(cap),x=new Uint32Array(cap),d=new Uint8Array(cap),h=new Uint32Array(cap);g.set(G);x.set(X);d.set(D);h.set(H);G=g;X=x;D=d;H=h};
  const push=(g,x,born)=>{if(g<=0||x<=0||g>0xffffffff||x>0xffffffff)throw Error("bad run");if(len===cap)grow();G[len]=g;X[len]=x;D[len]=0;H[len]=born;len++};
- const mask=(1n<<BigInt(B))-1n,P=3n**BigInt(B);let start=Date.now(),buf=[],hitCounts=Array(8).fill(0),crossCounts=Array(12).fill(0),firstSmall=[],streak=0,maxZeroStreak=0;
+ const mask=(1n<<BigInt(B))-1n,P=3n**BigInt(B);let start=Date.now(),buf=[],hitCounts=Array(8).fill(0),crossCounts=Array(12).fill(0),firstSmall=[],hitDepthCounts=Array(12).fill(0),deepEvents=[],streak=0,maxZeroStreak=0;
  function stop(m,g,x,v,j){return {fail:i,mode:m,g,x,low:v.toString(),j,maxDebt,minTarget,events,firstSmall,prefix:Array.from({length:Math.min(len,10)},(_,k)=>[G[len-1-k],X[len-1-k],D[len-1-k]])}}
  while(i<limit){
   // If u=Q*2^B+v initially, after j resets the full coordinate is
@@ -25,6 +25,7 @@ function run(limit, B=4096) {
     if(!len||G[a]>=4){y=m?5:6;phase=m;if(!m)buf[buf.length-1]++;if(len){if(G[a]===4){y+=X[a];len--}else G[a]-=4}break}
     const g=G[a],x=X[a];
     if(m&&g===1){
+     hitDepthCounts[Math.min(11,cross)]++; if(cross>=2 && deepEvents.length<30)deepEvents.push({i,cross,x,debt:D[a],born:H[a],buf:[...buf],mode,low:(v&65535n).toString(16),prefix:Array.from({length:Math.min(len,6)},(_,k)=>[G[len-1-k],X[len-1-k],D[len-1-k]])});
      if(x<2)return stop(m,g,x,v,j);
      y=3;phase=0;X[a]--;
      if(D[a]===255)throw Error("debt overflow");
@@ -57,7 +58,7 @@ function run(limit, B=4096) {
  }
  let length=0,checksum=0,prefix=[];for(let a=len-1;a>=0;a--){length+=G[a]+X[a];checksum=(Math.imul(checksum,65599)+G[a]*17+X[a])|0;if(prefix.length<12)prefix.push([G[a],X[a],D[a]])}
  if(length>15+10*i)throw Error("interior bound exceeded");
- return {i,resets,direct,maxDebt,minTarget,maxCross,events,firstSmall,hitCounts,crossCounts,pairs:len,length,checksum,prefix,mode,bits:u.toString(2).length,low:(u&((1n<<128n)-1n)).toString(16),u:i<=2000?u.toString():undefined,maxZeroStreak,elapsedMs:Date.now()-start,batches}
+ return {i,resets,direct,maxDebt,minTarget,maxCross,events,firstSmall,hitCounts,hitDepthCounts,deepEvents,crossCounts,pairs:len,length,checksum,prefix,mode,bits:u.toString(2).length,low:(u&((1n<<128n)-1n)).toString(16),u:i<=2000?u.toString():undefined,maxZeroStreak,elapsedMs:Date.now()-start,batches}
 }
 module.exports={run};
 if(require.main===module){

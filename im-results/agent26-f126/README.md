@@ -126,3 +126,21 @@ For a fixed finite interior rewrite trace with k resets, each intervening direct
 The 2578-section relaxed counterexample prescribes 2476 resets. The unique compatible residue r in [0,2^2476) is the explicit integer in `F126PreparedWitness.seed` (2476 bits). Starting from the *same* [gap 1, run 14] interior and an even head with coordinate r, 41 checked chunks using kernel `decide` give the genuine deterministic trace to the final configuration with even head, gap1, run2, gap302, run6, etc. The exact suffix-parametric E0 gate then supplies `prepared_halting_family`: for every natural d, the original partial machine halts from the prepared configuration with coordinate **r+2^2476 d** and that same interior. Its endpoint coordinate before the gate is terminal.u+3^2476 d (terminal.u has 3924 bits).
 
 This proves that no uniform claim of survival based only on the normalized root interior and a sufficiently large unrestricted head can hold. It does NOT prove blank-root halting, nor BB(6) attainment: r is odd and the genuine u=12 is even, so the trace is incompatible at the very first reset. Any nonhalting proof must retain some genuine arithmetic head/tape correlation. The earlier finite relaxation obstruction is subsumed by this stronger original-machine family. The unused legacy lemma `F126SmallGap.f2_one_wide` failed source compilation; the exact even-tip gate is isolated and reproved within F126TraceLift to avoid that unrelated dependency.
+
+## Shallow-marker safety and actual deep-turn obstruction
+
+F126ShallowSafety.lean accepted source 92d5a1fedeb484e34682eae9352c1648a66575df, audit 46752528289: rank zero crosses immediately; positive rank hit strictly decreases rank while preserving x≥3+rank. Thus shallow-origin markers cannot be postponed between hits. F126RunTotal.lean compiled transitively in 46753849040, proves guard completeness on positive runs at u≥12, but the overall run failed in the later closure file. F126ShallowClosure.lean and F126DeepCriterion.lean remain intermediate attempts, not accepted. The no-deep sufficient condition is **experimentally false on the actual root**.
+
+30,000,000 sections, B=16384, 151 seconds: 28,447,036 resets, 1,552,964 directs, 5,463,443 pairs, 130,935,231 interior cells, head bit length 16,640,453, low128 bb3822612f338bc8c631ce84f4a6ef3a, checksum 778168675, maxCross4, max reset zero streak21. F1 depth histogram [2987,3000,7,0,...], debt histogram [0,2999,2995,0,...], max debt2, minimum surviving target4. All seven deep hits depth2 and fresh. Rows (i,x,buffer oldest-first with dummy19, old low16):
+
+|i|x|buffer|low16|
+|---:|---:|---|---|
+|509520|12|19,2,6,22|016f|
+|3408719|12|19,2,6,8|d084|
+|10750519|12|19,2,6,28|df1e|
+|18242732|6|19,6,2,6|e492|
+|18811930|6|19,6,2,20|a39b|
+|20738083|6|19,6,2,20|4c8d|
+|28765174|6|19,2,6,22|a38e|
+
+Reproduce: node exact_batched_orbit.cjs 30000000 16384. Experimental, not kernel-certified root reachability. [oldest,6,2,a] at F1 emits a normalized one-prefix marker with prefix length a+14 (existing rank); [oldest,2,6,a] emits a two-prefix marker with first block 6, second gap 4 and block a+4. The latter needs postponement-safe rank. Do not assume observed patterns universal. Prepared family proves arithmetic coupling essential. No blank-root decision.
