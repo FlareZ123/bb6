@@ -3,6 +3,7 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  OneLCOneRE) root="1RB---1RC---0RD1LC1LB1RE------------"; nodes=679081; open=47933; ng=43810; runs=4060 ;;
   OneLCZeroLE) root="1RB---1RC---0RD1LC1LB0LE------------"; nodes=316825; open=19540; ng=18853; runs=675 ;;
   OneLBOneLC) root="1RB---1RC1LC0RD1LB1LB---------------"; nodes=87805; open=6806; ng=5931; runs=875 ;;
   OneLBOneLD) root="1RB---1RC1LD0RD1LB1LB---------------"; nodes=128021; open=1389; ng=1265; runs=123 ;;
@@ -46,7 +47,7 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
-if [[ "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA || "$label" == OneLCOneRD ]]; then bound=20000; fi
+if [[ "$label" == OneLCOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA || "$label" == OneLCOneRD ]]; then bound=20000; fi
 if [[ "$label" == ZeroLDOneLA ]]; then
   bound=20000
   late_split="1RB0LA1RC1RE0RD0LD1LB1LA1RF---0RB---"
@@ -199,7 +200,7 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == OneLCZeroLE || "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+elif [[ "$label" == OneLCOneRE || "$label" == OneLCZeroLE || "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 specialize.py 2

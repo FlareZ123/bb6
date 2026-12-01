@@ -2,6 +2,10 @@
 
 **Current boundary:** four accepted child Covers (0RA,1LA,0RB,1RB) consumed in [46662216856](https://github.com/FlareZ123/bb6/actions/runs/46662216856), artifact 15495620876, SHA-256 `e568c9c65f7469036a29fcbeb6c1c6596ac3e7ce5dacbecc7f3d3dca14d0bc85`. The exact remaining codes are 3,15,16,17,18,19: D1=1RA,1RD,0LE,0RE,1LE,1RE; mass 10 × 25^6 = 2,441,406,250 (40%). 1LA passed [46659415824](https://github.com/FlareZ123/bb6/actions/runs/46659415824), 1RB passed [46624120081](https://github.com/FlareZ123/bb6/actions/runs/46624120081), and 0RB passed [46591672694](https://github.com/FlareZ123/bb6/actions/runs/46591672694). See [C1OneLCOneRD.md](C1OneLCOneRD.md) for the new six growth proofs. No top-level Raw30 decision yet.
 
+## D1=1RE candidate-complete (Agent50)
+
+See [C1OneLCOneRE.md](C1OneLCOneRE.md): 679081 exact discovery nodes; 47933 open leaves, all candidate-classified; eight direct binary-counter growth proofs. Lean root acceptance pending.
+
 ## D1=0LE candidate-complete (Agent50)
 
 See [C1OneLCZeroLE.md](C1OneLCZeroLE.md) for all 12 hard-leaf witnesses and the packed proof path. All 19,540 open leaves have candidates; no root acceptance yet. The accepted residual count above is unchanged.

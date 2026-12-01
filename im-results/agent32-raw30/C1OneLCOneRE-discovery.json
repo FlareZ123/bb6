@@ -209,102 +209,221 @@
       "code": "00102343103"
     }
   ],
-  "unresolved": [
+  "blocks": [
     {
       "id": 2,
-      "table": "1RB1RF1RC0LB0RD1LC1LB1RE0RA0LA1RD---"
+      "table": "1RB1RF1RC0LB0RD1LC1LB1RE0RA0LA1RD---",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 642
     },
     {
       "id": 3,
-      "table": "1RB1LD1RC0RF0RD1LC1LB1RE---0RA1RA0LD"
+      "table": "1RB1LD1RC0RF0RD1LC1LB1RE---0RA1RA0LD",
+      "w": 2,
+      "l": [
+        0,
+        4,
+        2,
+        2
+      ],
+      "r": [
+        0,
+        4,
+        2,
+        2
+      ],
+      "n": 1362
     },
     {
       "id": 5,
-      "table": "1RB1RF1RC0LB0RD1LC1LB1RE0RA1LA---1RD"
-    },
-    {
-      "id": 12,
-      "table": "1RB1LF1RC---0RD1LC1LB1RE0LE1RA1LE0RF"
+      "table": "1RB1RF1RC0LB0RD1LC1LB1RE0RA1LA---1RD",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 642
     },
     {
       "id": 26,
-      "table": "1RB0LB1RC0LA0RD1LC1LB1RE0RF1RD1RB---"
+      "table": "1RB0LB1RC0LA0RD1LC1LB1RE0RF1RD1RB---",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 522
     },
     {
       "id": 27,
-      "table": "1RB1RF1RC0LB0RD1LC1LB1RE0LA1RD0RA---"
+      "table": "1RB1RF1RC0LB0RD1LC1LB1RE0LA1RD0RA---",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 548
     },
     {
       "id": 28,
-      "table": "1RB---1RC0LB0RD1LC1LB1RE0RA1RD------"
+      "table": "1RB---1RC0LB0RD1LC1LB1RE0RA1RD------",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 522
     },
     {
       "id": 29,
-      "table": "1RB1RF1RC0LB0RD1LC1LB1RE1LA1RD---0RA"
+      "table": "1RB1RF1RC0LB0RD1LC1LB1RE1LA1RD---0RA",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 548
     },
     {
       "id": 30,
-      "table": "1RB---1RC0LB0RD1LC1LB1RE0LF1RD0RA1RF"
+      "table": "1RB---1RC0LB0RD1LC1LB1RE0LF1RD0RA1RF",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 548
     },
     {
       "id": 31,
-      "table": "1RB---1RC0LB0RD1LC1LB1RE0RF1RD1RB---"
+      "table": "1RB---1RC0LB0RD1LC1LB1RE0RF1RD1RB---",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 522
     },
     {
       "id": 33,
-      "table": "1RB0RA1RC0LB0RD1LC1LB1RE1RF1RD0LA---"
+      "table": "1RB0RA1RC0LB0RD1LC1LB1RE1RF1RD0LA---",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 550
     },
     {
       "id": 34,
-      "table": "1RB---1RC0LB0RD1LC1LB1RE1RF1RD0LF0RA"
+      "table": "1RB---1RC0LB0RD1LC1LB1RE1RF1RD0LF0RA",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 550
     },
     {
       "id": 35,
-      "table": "1RB---1RC0LF0RD1LC1LB1RE0RA1RD---0LB"
+      "table": "1RB---1RC0LF0RD1LC1LB1RE0RA1RD---0LB",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 522
     },
     {
       "id": 36,
-      "table": "1RB---1RC0LF0RD1LC1LB1RE0RA1RD1RC0LF"
-    },
-    {
-      "id": 37,
-      "table": "1RB1RA1RC---0RD1LC1LB1RE1LF0RE0LF1RA"
-    },
-    {
-      "id": 38,
-      "table": "1RB1RB1RC---0RD1LC1LB1RE1LF0RE0LF1RA"
-    },
-    {
-      "id": 39,
-      "table": "1RB0LF1RC---0RD1LC1LB1RE1LF0RE0LF1RA"
-    },
-    {
-      "id": 40,
-      "table": "1RB0RF1RC---0RD1LC1LB1RE1LF0RE0LF1RA"
-    },
-    {
-      "id": 41,
-      "table": "1RB1RF1RC---0RD1LC1LB1RE1LF0RE0LF1RA"
+      "table": "1RB---1RC0LF0RD1LC1LB1RE0RA1RD1RC0LF",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 522
     },
     {
       "id": 44,
-      "table": "1RB---1RC0LB0RD1LC1LB1RE0RA0LF1RD1RF"
+      "table": "1RB---1RC0LB0RD1LC1LB1RE0RA0LF1RD1RF",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 642
     },
     {
       "id": 46,
-      "table": "1RB1RA1RC0LB0RD1LC1LB1RE---0RF1RA0LF"
-    },
-    {
-      "id": 48,
-      "table": "1RB0LA1RC---0RD1LC1LB1RE1RA0RF1LA1RF"
-    },
-    {
-      "id": 49,
-      "table": "1RB0LA1RC---0RD1LC1LB1RE1RB0RF1LA1RF"
+      "table": "1RB1RA1RC0LB0RD1LC1LB1RE---0RF1RA0LF",
+      "w": 3,
+      "l": 3,
+      "r": 4,
+      "n": 869
     },
     {
       "id": 62,
-      "table": "1RB---1RC0LB0RD1LC1LB1RE0RA1RF1LB1RE"
+      "table": "1RB---1RC0LB0RD1LC1LB1RE0RA1RF1LB1RE",
+      "w": 4,
+      "l": 3,
+      "r": 4,
+      "n": 522
+    }
+  ],
+  "binary": [
+    {
+      "id": 12,
+      "table": "1RB1LF1RC---0RD1LC1LB1RE0LE1RA1LE0RF",
+      "entry": 51,
+      "base": [
+        true
+      ],
+      "cost": 24
+    },
+    {
+      "id": 37,
+      "table": "1RB1RA1RC---0RD1LC1LB1RE1LF0RE0LF1RA",
+      "entry": 51,
+      "base": [
+        false,
+        true
+      ],
+      "cost": 22
+    },
+    {
+      "id": 38,
+      "table": "1RB1RB1RC---0RD1LC1LB1RE1LF0RE0LF1RA",
+      "entry": 47,
+      "base": [
+        true
+      ],
+      "cost": 22
+    },
+    {
+      "id": 39,
+      "table": "1RB0LF1RC---0RD1LC1LB1RE1LF0RE0LF1RA",
+      "entry": 49,
+      "base": [
+        true
+      ],
+      "cost": 22
+    },
+    {
+      "id": 40,
+      "table": "1RB0RF1RC---0RD1LC1LB1RE1LF0RE0LF1RA",
+      "entry": 51,
+      "base": [
+        true
+      ],
+      "cost": 22
+    },
+    {
+      "id": 41,
+      "table": "1RB1RF1RC---0RD1LC1LB1RE1LF0RE0LF1RA",
+      "entry": 53,
+      "base": [
+        false,
+        true
+      ],
+      "cost": 22
+    },
+    {
+      "id": 48,
+      "table": "1RB0LA1RC---0RD1LC1LB1RE1RA0RF1LA1RF",
+      "entry": 45,
+      "base": [
+        false,
+        true
+      ],
+      "cost": 20
+    },
+    {
+      "id": 49,
+      "table": "1RB0LA1RC---0RD1LC1LB1RE1RB0RF1LA1RF",
+      "entry": 41,
+      "base": [
+        true
+      ],
+      "cost": 20
     }
   ]
 }
