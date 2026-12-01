@@ -2,6 +2,10 @@
 
 **Current boundary:** four accepted child Covers (0RA,1LA,0RB,1RB) consumed in [46662216856](https://github.com/FlareZ123/bb6/actions/runs/46662216856), artifact 15495620876, SHA-256 `e568c9c65f7469036a29fcbeb6c1c6596ac3e7ce5dacbecc7f3d3dca14d0bc85`. The exact remaining codes are 3,15,16,17,18,19: D1=1RA,1RD,0LE,0RE,1LE,1RE; mass 10 × 25^6 = 2,441,406,250 (40%). 1LA passed [46659415824](https://github.com/FlareZ123/bb6/actions/runs/46659415824), 1RB passed [46624120081](https://github.com/FlareZ123/bb6/actions/runs/46624120081), and 0RB passed [46591672694](https://github.com/FlareZ123/bb6/actions/runs/46591672694). See [C1OneLCOneRD.md](C1OneLCOneRD.md) for the new six growth proofs. No top-level Raw30 decision yet.
 
+## D1=0LE candidate-complete (Agent50)
+
+See [C1OneLCZeroLE.md](C1OneLCZeroLE.md) for all 12 hard-leaf witnesses and the packed proof path. All 19,540 open leaves have candidates; no root acceptance yet. The accepted residual count above is unchanged.
+
 ## D1=0LB six-hole unary growth
 
 Exact partial literal table: `1RB---1RC---0RD1LC1LB0LB------------`. Six assigned transitions, six unconstrained slots. In translated zipper notation C(L,R), L is nearest-first starting at the head, R nearest-first to the right; outside both finite lists the tape is blank. Define O(n)=1^n.
