@@ -716,7 +716,7 @@ jobs:
             fi
           elif [[ "$PREPARATION_PROFILE" == "raw40-e0-child" ]]; then
             case "$PROOF_ROOT" in
-              im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|*/Raw40A0LEE01RDExact.lean|*/Raw40A0LEE01RCExact.lean|*/Raw40A0LEE01LAExact.lean|*/Raw40A0LEE01RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RAExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0NineLFCount.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0SeventeenLFCount.lean) ;;
+              im-results/agent42-raw40-crossing-splice/Raw40A1LEE0[01][LR][A-F]Exact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00REExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A1LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01REExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LBExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LBExact.lean|*/Raw40A0LEE01RDExact.lean|*/Raw40A0LEE01RCExact.lean|*/Raw40A0LEE01LAExact.lean|*/Raw40A0LEE01RFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE00RAExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LCExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01LFExact.lean|im-results/agent19-raw40-cut/Raw40A0LEE01RAExact.lean|im-results/agent19-raw40-cut/Raw40E0Four.lean|im-results/agent19-raw40-cut/Raw40E0Five.lean|im-results/agent19-raw40-cut/Raw40E0Six.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0Count.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0EightCount.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0NineLFCount.lean|im-results/agent19-raw40-cut/Raw40TenFamilyE0SeventeenLFCount.lean) ;;
               *) exit 1 ;;
             esac
             test -f "$PROOF_ROOT"
@@ -1757,6 +1757,10 @@ jobs:
           PROOF_ROOT: ${{ inputs.root }}
         run: |
           set -euo pipefail
+          if [[ "$PROOF_ROOT" =~ ^im-results/agent42-raw40-crossing-splice/Raw40A(1LE)E0([01][LR][A-F])Exact\.lean$ ]]; then
+            RAW40_MAX_REC_DEPTH=1000000 python3 im-results/agent42-raw40-crossing-splice/prepare_e0_child.py "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+            exit 0
+          fi
           cd im-results/agent19-raw40-cut
           case "$PROOF_ROOT" in
             */Raw40A1LEE00REExact.lean) python3 prepare_a1le_e0.py ;;
