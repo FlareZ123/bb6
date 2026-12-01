@@ -2,6 +2,19 @@ name: Agent 8 G16 mass-only DAG
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        type: choice
+        options: [search, cert]
+        default: search
+      depth:
+        description: Certificate depth
+        default: '40'
+      chunk:
+        description: Leaf chunk size
+        default: '128'
+      rank_cap:
+        description: Maximum explicit cycle rank count
+        default: '2000000'
       cap:
         description: Per-depth arena node cap
         required: true
@@ -15,6 +28,7 @@ permissions:
   contents: read
 jobs:
   test:
+    if: inputs.mode == 'search'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -32,3 +46,45 @@ jobs:
         with:
           name: g16-mass-dag
           path: /tmp/g16-mass-dag.jsonl
+
+  cert:
+    if: inputs.mode == 'cert'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and verify exact compositional certificates
+        env:
+          D: ${{ inputs.depth }}
+          CHUNK: ${{ inputs.chunk }}
+          RANK_CAP: ${{ inputs.rank_cap }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/result im-results/agent8-g16-stream/generated
+          G=im-results/agent8-g16-stream/generated
+          node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-compressed-cert.cjs "$G" "$D" "$CHUNK" "$RANK_CAP" | tee /tmp/result/generate.log
+          cp "$G/receipt.json" /tmp/result/receipt.json
+          python tools/lean_compile_closure.py --workdir /tmp/g16-compiled --jobs 2 --manifest /tmp/result/manifest.json --label "G16 compressed source closure" "$G/G16MassCompHorizon.lean" 2>&1 | tee /tmp/result/compile.log
+          python - <<'PY'
+          import re, pathlib
+          s=pathlib.Path('/tmp/result/compile.log').read_text()
+          for n in ('root_safe_depth','source_safe'):
+              m=re.search(r"'G16MassCompGen\."+n+r"' depends on axioms: \[(.*?)\]",s)
+              if not m:
+                  assert "'G16MassCompGen."+n+"' does not depend on any axioms" in s,n
+              else:
+                  assert set(m.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g16-compressed-cert
+          path: |
+            /tmp/result
+            im-results/agent8-g16-stream/generated
