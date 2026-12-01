@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA]
+        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD]
         required: true
       source_ref:
         type: string
@@ -78,6 +78,7 @@ jobs:
           if [[ "$CHILD" == OneLCOneRA ]]; then cp "$d/"{Raw30OneLCOneRARadix,Raw30OneLCOneRABinary,Raw30OneLCOneRAOverlap,Raw30OneLCOneRAFAR}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCOneLA ]]; then cp "$d/Raw30OneLCOneLARuns.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCOneRB ]]; then cp "$d/"{Raw30OneLCOneRBCounter,Raw30OneLCOneRBSweep,Raw30OneLCOneRBFAR}.lean "$w/"; fi
+          if [[ "$CHILD" == OneLCOneRD ]]; then cp "$d/"{Raw30OneLCOneRDSweep,Raw30OneLCOneRDCounter}.lean "$w/"; fi
           cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
           cd "$w"
           python3 compact_packed.py
