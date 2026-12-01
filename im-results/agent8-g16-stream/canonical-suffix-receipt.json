@@ -1,0 +1,29 @@
+{
+  "tested": 6000,
+  "phaseTests": 101424,
+  "smallStats": {
+    "groupNodes": 38835,
+    "rawNodes": 57998,
+    "canonical": 15072,
+    "arbitrary": 15370,
+    "directSteps": 277661,
+    "splices": 6925,
+    "suffixDrops": 15072,
+    "normalized": 38915
+  },
+  "huge": {
+    "logicalCarries": "2^1024",
+    "outActive": "2^1023",
+    "state": "9",
+    "rawHeight": 2047,
+    "groupHeight": 2044,
+    "groupNodes": 4094,
+    "rawNodes": 3078,
+    "canonical": 1023,
+    "arbitrary": 1023,
+    "directSteps": 28628,
+    "splices": 1022,
+    "suffixDrops": 1023,
+    "normalized": 2052
+  }
+}
