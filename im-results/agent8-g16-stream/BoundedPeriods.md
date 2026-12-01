@@ -1,6 +1,6 @@
 # G16: unbounded eventual periods and vanishing carry density
 
-**Result (paper theorem, kernel-checked arithmetic and finite trace lemmas):** In an all-safe G16 orbit with unbounded stack depth, the eventual periods of the successive causal driver streams cannot remain bounded. Along the usual synchronized period chain, the fraction of active phases tends to zero, and mean grouped carry mass tends to infinity. This rules out an infinite deep all-pass constant-period regime, but does not exclude all future power-of-two gates. It is not a new unconditional Cover. The original source-closure bridge is [G16AllOriginal.lean](G16AllOriginal.lean).
+**Result (paper tower theorem, kernel-checked finite-chain theorem):** In an all-safe G16 orbit with unbounded stack depth, the eventual periods of the successive causal driver streams cannot remain bounded. Along the usual synchronized period chain, the fraction of active phases tends to zero, and mean grouped carry mass tends to infinity. This rules out an infinite deep all-pass constant-period regime, but does not exclude all future power-of-two gates. It is not a new unconditional Cover. The original source-closure bridge is [G16AllOriginal.lean](G16AllOriginal.lean).
 
 ## 1. Virgin layers and grouped mass
 
@@ -59,7 +59,7 @@ Neither of these two latter inputs can have TWO consecutive safe eventually all-
 * Pure M: W=2-M, so M=2 mod 5 and M>=7. The first response has a nonzero parity code. By (D) its output ends in an overshoot. For another all-pass lift that output would have to be one of the two exceptional forms above. All states of an eventually all-pass pure M response are <=M-2: a strict excess above M-2 survives every constant-input update. If the first output is 2M-2 and settles, conservation after n>=1 inputs gives nM-(M-2)=2M-2, i.e. (n-1)M=2M-4, impossible for M>=7. If the first output is 8, n>=2 implies mass >=M+2>8, and n=1 gives (M+2)/2=8, i.e. M=14, inconsistent with the residue.
 * [5] M^omega: W=7-2M, hence M=1 mod 5. The initial odd phase yields state 4 and pending passive mass 1. Its output cannot be pure M: stripping all trailing constant phases would leave a trace through [5] alone with zero pending, impossible. Hence by (D) its output ends in an overshoot. If the first output settles at 2M-2, after the initial 5 and n>=1 constants conservation gives (n-1)M=2M-9, impossible for M=6 and for M>=11. If the first output is 8, n>=2 implies mass >=M+7>8 (state <=M-2 after the first input), and n=1 gives M/2+4=8, i.e. M=8, inconsistent with the residue.
 
-The four arithmetic impossibilities and classification of exceptional shapes have kernel proofs in G16BoundedPeriods.lean.
+The four arithmetic impossibilities and classification of exceptional shapes have kernel proofs in G16BoundedPeriods.lean. Their exact composition, including the executable trace bridge, trimming, constant-tail cap, both special-case two-lift exclusions, the rank induction, and the impossibility of an infinite sequence of settled lifts, is now kernel-checked in [G16AllPassChain.lean](G16AllPassChain.lean), especially `chain_bound` and `no_infinite_settles`.
 
 Consequently any chain of consecutive virgin eventually all-pass lifts with fixed eventual constant grouped mass M is finite, and has length at most |p|+3 from the initial trimmed prefix p: strict descents until the first overshoot, at most one more lift to a special input, and at most one further lift. All masses must satisfy the safe-emission bounds of section 1. This is a uniform finite bound in the input prefix length, not an observed bound.
 
@@ -83,12 +83,14 @@ Hence the steady active density tends to zero, and the conserved mean grouped ma
 
 ## 6. Reproduction and precise boundary
 
-Locally compiled with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), using only Std and the new arithmetic module:
+Locally compiled with Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), using the local modules and Std:
 
     lean -o G16BoundedPeriods.olean G16BoundedPeriods.lean
     LEAN_PATH=. lean -o G16BoundedPeriodsTrace.olean G16BoundedPeriodsTrace.lean
+    LEAN_PATH=. lean -o G16MassWords.olean G16MassWords.lean
+    LEAN_PATH=. lean -o G16AllPassChain.olean G16AllPassChain.lean
 
-All printed targets used only propext, Classical.choice, Quot.sound or subsets, with no sorryAx/native_decide. The end-to-end periodic-tower corollary and the source emission-mass argument in section 1 are paper proofs; source composition and explicit formalization of the infinite chain remain to be done. No CI acceptance for these new files is claimed.
+All printed targets used only propext, Classical.choice, Quot.sound or subsets, with no sorryAx/native_decide. The end-to-end periodic-tower corollary and the source emission-mass argument in section 1 are paper proofs; the source-to-abstract tower composition remains to be done, but the infinite constant-tail chain contradiction itself is now kernel-checked. No CI acceptance for these new files is claimed.
 
 Run check_bounded_periods.py for independent deterministic arithmetic regressions. It checked 118,580 input prefixes/tails (including the exceptional cases, exhaustive short small-mass prefixes and seeded longer words). Longest observed chain: four lifts, p=(8,14,14), M=13. Tests support the lemmas, but are not the theorem.
 
