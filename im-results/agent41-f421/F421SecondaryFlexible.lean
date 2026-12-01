@@ -265,6 +265,7 @@ theorem qBudget_allLower (k B : Nat) :
     · subst d
       exact hc
     · have h := ih (2*B) htail d hMem
+      have hm : k*B≤k*(2*B) := Nat.mul_le_mul_left k (by omega)
       omega
 
 /-- Exact P-only form of sDrainSafe, using the Q budget only to discharge
