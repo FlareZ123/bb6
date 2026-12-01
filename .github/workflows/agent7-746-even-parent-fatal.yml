@@ -47,7 +47,7 @@ on:
         default: "0"
         type: string
       affine_chunk:
-        description: Maximum reset transitions per independent kernel equality
+        description: Reset transitions per equality; prefix high: for high-only summaries
         required: false
         default: "256"
         type: string
@@ -184,13 +184,16 @@ jobs:
                 print('PASS: concrete affine root prefix and exact fatal-index cutoff',flush=True)
               sharded=int(os.environ.get('AFFINE_SHARDED_STEPS','0'))
               if sharded:
-                chunk=int(os.environ.get('AFFINE_CHUNK','256'))
+                raw_chunk=os.environ.get('AFFINE_CHUNK','256')
+                high_only=raw_chunk.startswith('high:')
+                chunk=int(raw_chunk[5:] if high_only else raw_chunk)
                 if not 1<=sharded<=10000000 or not 1<=chunk<=8192:
                   raise ValueError('invalid sharded affine request')
-                build('AffineSharded')
+                build('HighSharded' if high_only else 'AffineSharded')
                 out=pathlib.Path('affine-generated')
-                exe=pathlib.Path('/tmp/generate_affine_sharded')
-                subprocess.run(['g++','-O3','-std=c++20',str(roots[0]/'generate_affine_sharded.cpp'),'-lgmpxx','-lgmp','-o',str(exe)],check=True)
+                generator='generate_high_sharded' if high_only else 'generate_affine_sharded'
+                exe=pathlib.Path('/tmp')/generator
+                subprocess.run(['g++','-O3','-std=c++20',str(roots[0]/(generator+'.cpp')),'-lgmpxx','-lgmp','-o',str(exe)],check=True)
                 subprocess.run([str(exe),str(sharded),str(chunk),str(max(8192,chunk)),str(out)],check=True)
                 info=dict(line.split('=',1) for line in (out/'manifest.txt').read_text().splitlines())
                 expected=int(os.environ.get('AFFINE_EXPECTED_LEVEL','0'))

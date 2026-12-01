@@ -57,6 +57,8 @@ static mpz_class trunc(const mpz_class& x,u64 bits){
     mpz_fdiv_r_2exp(y.get_mpz_t(),x.get_mpz_t(),bits);
     return y;
 }
+// Optional untrusted trace consumer; null in the ordinary simulator.
+static void (*tokenObserver)(unsigned,unsigned)=nullptr;
 static Aff leaf(const mpz_class& low,u64 bits,State& s){
     const u64 k=s.k,v=2*k+5;
     // lo > floor(exact lower gate) certifies x != G(k).
@@ -85,6 +87,7 @@ static Aff leaf(const mpz_class& low,u64 bits,State& s){
         throw std::runtime_error("uncertain level at step "+std::to_string(s.steps));
     unsigned delta=unsigned(j-k);
     if(delta>=64)throw std::runtime_error("unexpected level advance");
+    if(tokenObserver)tokenObserver(a,delta);
     s.lo=l>>delta;s.hi=ceil_shift(u,delta);
     if(s.hi>17*UNIT||s.lo<UNIT)
         throw std::runtime_error("bad normalized interval");
