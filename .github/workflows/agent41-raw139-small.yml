@@ -15,6 +15,7 @@ on:
           - f421-exact-secondary-proof
           - f421-next-secondary-seed-proof
           - f421-primary-events-bridge-proof
+          - f421-mixed-four-proof
         default: certify
 permissions:
   contents: read
@@ -201,7 +202,7 @@ jobs:
           retention-days: 14
 
   f421-interval-proof:
-    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' || inputs.task == 'f421-exact-secondary-proof' || inputs.task == 'f421-next-secondary-seed-proof' || inputs.task == 'f421-primary-events-bridge-proof' }}
+    if: ${{ inputs.task == 'f421-interval-proof' || inputs.task == 'f421-crossing-proof' || inputs.task == 'f421-exact-secondary-proof' || inputs.task == 'f421-next-secondary-seed-proof' || inputs.task == 'f421-primary-events-bridge-proof' || inputs.task == 'f421-mixed-four-proof' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -215,10 +216,12 @@ jobs:
       - name: Generate original and interval certificates
         run: |
           python3 im-results/agent13-coverage/unpack.py
-          cd im-results/agent41-f421
-          python3 compressed_trace.py F421SeedTrace.lean
-          python3 pending_generate.py --chunk 512 --out pending-data
-          python3 compose.py pending-data 32750 512
+          if [[ "${{ inputs.task }}" != "f421-mixed-four-proof" ]]; then
+            cd im-results/agent41-f421
+            python3 compressed_trace.py F421SeedTrace.lean
+            python3 pending_generate.py --chunk 512 --out pending-data
+            python3 compose.py pending-data 32750 512
+          fi
       - name: Compile exact source closure and audit endpoint
         run: |
           set -euo pipefail
@@ -236,6 +239,9 @@ jobs:
           elif [[ "${{ inputs.task }}" == "f421-primary-events-bridge-proof" ]]; then
             target=BB6Coverage.Agent41F421.Compressed.blankNextSecondaryPaired
             root=im-results/agent41-f421/F421PairedSource.lean
+          elif [[ "${{ inputs.task }}" == "f421-mixed-four-proof" ]]; then
+            target=BB6Coverage.Agent41F421.EpochWords.secondaryFlexiblePrefix
+            root=im-results/agent41-f421/F421MixedFour.lean
           fi
           python3 tools/lean_compile_closure.py \
             --workdir /tmp/a41-interval \
