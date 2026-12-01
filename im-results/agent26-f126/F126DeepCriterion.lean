@@ -141,8 +141,9 @@ theorem safe_nodeep_allowed (w : Word) (hs : Safe w) (hd : NoDeep w) :
     · exact Or.inl hstop
     · right; left
       have hk : k≤1 := by
-        by_contra hn
-        exact hd ⟨k,x,tail,by omega,hh⟩
+        by_cases h : k≤1
+        · exact h
+        · exact False.elim (hd ⟨k,x,tail,by omega,hh⟩)
       cases w with
       | mk u mode rs => exact shallow_fresh u hh hk hx hl
   · exact Or.inr (Or.inr hp)

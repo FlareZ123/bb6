@@ -144,3 +144,5 @@ F126ShallowSafety.lean accepted source 92d5a1fedeb484e34682eae9352c1648a66575df,
 |28765174|6|19,2,6,22|a38e|
 
 Reproduce: node exact_batched_orbit.cjs 30000000 16384. Experimental, not kernel-certified root reachability. [oldest,6,2,a] at F1 emits a normalized one-prefix marker with prefix length a+14 (existing rank); [oldest,2,6,a] emits a two-prefix marker with first block 6, second gap 4 and block a+4. The latter needs postponement-safe rank. Do not assume observed patterns universal. Prepared family proves arithmetic coupling essential. No blank-root decision.
+
+Final audit 46754682295 compiled RunTotal and ShallowClosure dependencies, failing only at unsupported `by_contra` syntax in DeepCriterion.safe_nodeep_allowed. Replaced with core `by_cases`; final revision not audited, since no-deep is empirically false and the priority is the deeper rank.
