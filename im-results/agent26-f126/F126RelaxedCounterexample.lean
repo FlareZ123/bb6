@@ -280,93 +280,93 @@ private theorem reach40 : Reach checkpoint40 := by
 
 def step2561 : Word := (false, [(1,22),(58,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2561 : Reach step2561 := by
-  apply replay_reach reach40 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reach40 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, checkpoint40, step2561]
 
 def step2562 : Word := (false, [(1,30),(54,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2562 : Reach step2562 := by
-  apply replay_reach reachStep2561 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2561 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2561, step2562]
 
 def step2563 : Word := (false, [(1,38),(50,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2563 : Reach step2563 := by
-  apply replay_reach reachStep2562 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2562 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2562, step2563]
 
 def step2564 : Word := (false, [(1,46),(46,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2564 : Reach step2564 := by
-  apply replay_reach reachStep2563 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2563 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2563, step2564]
 
 def step2565 : Word := (false, [(1,54),(42,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2565 : Reach step2565 := by
-  apply replay_reach reachStep2564 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2564 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2564, step2565]
 
 def step2566 : Word := (false, [(1,62),(38,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2566 : Reach step2566 := by
-  apply replay_reach reachStep2565 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2565 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2565, step2566]
 
 def step2567 : Word := (false, [(1,70),(34,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2567 : Reach step2567 := by
-  apply replay_reach reachStep2566 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2566 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2566, step2567]
 
 def step2568 : Word := (false, [(1,78),(30,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2568 : Reach step2568 := by
-  apply replay_reach reachStep2567 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2567 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2567, step2568]
 
 def step2569 : Word := (false, [(1,86),(26,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2569 : Reach step2569 := by
-  apply replay_reach reachStep2568 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2568 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2568, step2569]
 
 def step2570 : Word := (false, [(1,94),(22,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2570 : Reach step2570 := by
-  apply replay_reach reachStep2569 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2569 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2569, step2570]
 
 def step2571 : Word := (false, [(1,102),(18,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2571 : Reach step2571 := by
-  apply replay_reach reachStep2570 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2570 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2570, step2571]
 
 def step2572 : Word := (false, [(1,110),(14,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2572 : Reach step2572 := by
-  apply replay_reach reachStep2571 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2571 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2571, step2572]
 
 def step2573 : Word := (false, [(1,118),(10,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2573 : Reach step2573 := by
-  apply replay_reach reachStep2572 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2572 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2572, step2573]
 
 def step2574 : Word := (false, [(1,126),(6,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2574 : Reach step2574 := by
-  apply replay_reach reachStep2573 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2573 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2573, step2574]
 
 def step2575 : Word := (false, [(1,134),(2,36),(1,5),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2575 : Reach step2575 := by
-  apply replay_reach reachStep2574 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2574 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2574, step2575]
 
 def step2576 : Word := (false, [(1,177),(1,4),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2576 : Reach step2576 := by
-  apply replay_reach reachStep2575 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2575 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2575, step2576]
 
 def step2577 : Word := (false, [(3,182),(1,3),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2577 : Reach step2577 := by
-  apply replay_reach reachStep2576 (cs := [true])
-  first | rfl | decide
+  apply Reach.step reachStep2576 (c := true)
+  first | rfl | decide | simp [next, left, right, bump, step2576, step2577]
 
 def step2578 : Word := (false, [(1,2),(302,6),(2,19),(1,6),(336,6),(2,19),(1,6),(16,6),(2,6),(116,6),(2,6),(2,6),(2,6),(52,6),(2,6),(2,6),(12,6),(16,6),(2,6),(32,6),(2,6),(12,6)])
 private theorem reachStep2578 : Reach step2578 := by
-  apply replay_reach reachStep2577 (cs := [false])
-  first | rfl | decide
+  apply Reach.step reachStep2577 (c := false)
+  first | rfl | decide | simp [next, left, right, bump, step2577, step2578]
 
 /-- A reachable word in the independent-choice relaxation admits neither
     choice of the next normalized section. It begins with even head, gap
