@@ -14,6 +14,7 @@ on:
           - affine-rigidity
           - r14-dyadic
           - r14-window-low
+          - r14-window-gap
           - terminal-jacobi
           - dyadic-bound
           - weighted-digits
@@ -310,14 +311,14 @@ jobs:
           /tmp/needle-r14-v2 20000001 20000016 1000
 
   r14-window-low:
-    if: ${{ inputs.target == 'r14-window-low' }}
+    if: ${{ inputs.target == 'r14-window-low' || inputs.target == 'r14-window-gap' }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
       fail-fast: false
       max-parallel: 16
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        shard: ${{ fromJSON(inputs.target == 'r14-window-gap' && '[0,1,2,3,4,5]' || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Compile hybrid exact scanner and test guarded windows
@@ -330,12 +331,18 @@ jobs:
       - name: Scan one previously unfinished interval
         env:
           SHARD: ${{ matrix.shard }}
+          TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
-          lo=$((SHARD*600000+1))
-          hi=$(((SHARD+1)*600000))
+          if [[ "$TARGET" == r14-window-gap ]]; then
+            lo=$((1800001+SHARD*100000))
+            hi=$((1800000+(SHARD+1)*100000))
+          else
+            lo=$((SHARD*600000+1))
+            hi=$(((SHARD+1)*600000))
+          fi
           /tmp/needle-r14-window "$lo" "$hi" 10000000 | tee "r14-window-$SHARD.log"
       - uses: actions/upload-artifact@v4
         with:
-          name: r14-window-low-${{ matrix.shard }}
+          name: ${{ inputs.target }}-${{ matrix.shard }}
           path: r14-window-${{ matrix.shard }}.log
