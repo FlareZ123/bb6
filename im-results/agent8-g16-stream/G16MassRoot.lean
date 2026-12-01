@@ -159,8 +159,7 @@ theorem prefixSafe_of_rows (n N : Nat) (hN : 2*(19+8*n)<N)
       by_cases hn : Safe (sourceOrbit n)
       · exact hn
       · have hr := row_source_hit _ N hv.1 hv.2.1 hn (by omega)
-        rw [←h1] at h
-        simp [hp,rows,hr] at h
+        simp [hh,rows,hr] at h
 
 theorem prefixSafe_iff_rectangle (n N : Nat) (hN : 2*(19+8*n)<N) :
     prefixSafe n ↔
@@ -189,8 +188,8 @@ theorem columns_seed (n d : Nat) :
   rw [←hm,←virgin_columns_safe]
   simp only [List.cons_append,List.nil_append,columns,ha,hb,Option.bind_some]
   cases hc : columns (List.replicate d 0) v with
-  | none => simp [hc]
-  | some p => rcases p with ⟨ys,z⟩; simp [hc]
+  | none => simp [hb,hc]
+  | some p => rcases p with ⟨ys,z⟩; simp [hb,hc]
 
 theorem prefixSafe_iff_mass (n d : Nat) (hd : 2*(19+8*n)<d+2) :
     prefixSafe n ↔ massSafe d (massSeed n) := by
@@ -220,7 +219,8 @@ theorem firstPrefix_exact (k : Nat) :
   | zero => exact seed_first15
   | succ k ih =>
     rw [show 15+8*(k+1)=(15+8*k)+8 by omega,replicate_plus,G16MassWords.run_append,ih]
-    simp [cycle_first8,firstPrefix]
+    have hc : G16MassWords.run 7 0 [8,8,8,8,8,8,8,8]=(7,0,[23,9,23,9]) := by decide
+    simp [hc,firstPrefix]
 
 theorem secondPrefix_exact (k : Nat) :
     G16MassWords.run 10 0 (firstPrefix k)=(14,0,rootPrefix k) := by
@@ -293,7 +293,7 @@ theorem sixAvoid_iff_massSafe (d : Nat) (w : List Nat) (hg : GoodWord w) :
 
 theorem rootPrefix_good (k : Nat) : GoodWord (rootPrefix k) := by
   induction k with
-  | zero => decide
+  | zero => simp [rootPrefix,GoodWord]
   | succ k ih =>
     cases h : rootPrefix k with
     | nil => simp [rootPrefix,h,GoodWord]
