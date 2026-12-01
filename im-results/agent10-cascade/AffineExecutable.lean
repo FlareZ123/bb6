@@ -38,7 +38,8 @@ def lowSum (k xl m : Nat) : Nat :=
 theorem lowSum_eq (k xl m : Nat) : lowSum k xl m=(xl+seam k)%2^m := by
   unfold lowSum seam
   rw [lowHigh_eq,Nat.mul_one,show 2^(k+4)=16*2^k by rw [Nat.pow_add]; simp [Nat.mul_comm]]
-  rw [Nat.add_mod (xl+(16*2^k)%2^m),add_mod_right_mod,←Nat.add_mod]
+  rw [show xl+(16*2^k)%2^m+(2*k+5) = (xl+(2*k+5))+(16*2^k)%2^m by ac_rfl,
+    add_mod_right_mod]
   congr 1
   omega
 
@@ -145,7 +146,7 @@ def checkLeaf (p k xl m l u : Nat) : Option (Checked p k xl m l u 1) := by
       have hgu' : u1*2^k<P*gate (k+d+1) := gateCeil_upper p k (k+d+1) u1 (by omega) hgu
       have hf : fl*2^k≤P*(2*k+5) := (scaledFloor_bounds p k (2*k+5)).1
       have hc : P*(2*k+5)≤fu*2^k := scaledCeil_bound p k (2*k+5)
-      exact some ⟨⟨a,a*(2*k+5),a,H,k,k+d⟩,l2,u2,rfl,by omega,
+      exact some ⟨⟨a,a*(2*k+5),a,H,k,k+d⟩,l2,u2,rfl,by change k≤k+d; omega,
         Cert.leaf hlo' hH hm hv' hf hc hl hu hgl' hgu' hrl hru⟩
   else none
 
@@ -198,7 +199,7 @@ theorem rootChecked_sound (n : Nat)
     ∃ z, CascadeFastReturn.runBit 2 n=some z ∧
       gate c.f.k1≤2*z+5 ∧ 2*z+5<gate (c.f.k1+1) := by
   obtain ⟨z,hz,_,_,hl,hu⟩ := certificate_sound c.cert (by decide) 2
-    (by decide) (by decide) (by rfl)
+    (by decide) (by unfold Encl; decide) (by rfl)
   exact ⟨z,hz,hl,hu⟩
 
 theorem rootLevel_sound (n k : Nat) (h : rootLevel n=some k) :
@@ -229,47 +230,45 @@ theorem runBit_path (h n z : Nat) (hr : CascadeFastReturn.runBit h n=some z) :
       have hp := CascadeResetInverse.reset_parent_necessary y z hs
       exact CascadeResetShield.path_trans (ih y he) (.step hp (.refl z))
 
+private theorem gate_step_lt (i : Nat) : gate i<gate (i+1) := by
+  unfold gate
+  have hp : 1≤2^i := Nat.one_le_pow _ _ (by decide)
+  have hb := gate_bound' i
+  have hb' := gate_bound' (i+1)
+  rw [Nat.pow_succ] at hb' ⊢
+  omega
+
+private theorem gate_lt_of_lt (N k : Nat) (h : N<k) : gate N<gate k := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    by_cases he : N=k
+    · subst k
+      exact gate_step_lt N
+    · exact Nat.lt_trans (ih (by omega)) (gate_step_lt k)
+
+private theorem fatal_nat_bound (N : Nat) : N+4≤4*2^N := by
+  induction N with
+  | zero => decide
+  | succ N ih =>
+    rw [Nat.pow_succ]
+    have hp : 1≤2^N := Nat.one_le_pow _ _ (by decide)
+    omega
+
 /-- The output level alone is enough for a source-level finite cutoff:
     a certified endpoint at level k excludes every fatal index <k. -/
 theorem rootLevel_fatal_exclusion (n k N : Nat) (hc : rootLevel n=some k)
     (hN : N<k) (j : Nat) (hj : j≤N) :
     ¬ CascadeSweep.ReachC (2,0) (4*2^j-j-4,0) := by
   obtain ⟨z,hz,hl,_⟩ := rootLevel_sound n k hc
-  have hb : 2*N+3≤8*2^N := gate_bound' N
-  have hb' : 2*k+3≤8*2^k := gate_bound' k
-  have hpow : 2^N<2^k := Nat.pow_lt_pow_right (by decide) hN
-  have hmono : gate N<gate k := by
-    have hstep (i : Nat) : gate i<gate (i+1) := by
-      unfold gate
-      have hp : 1≤2^i := Nat.one_le_pow _ _ (by decide)
-      have hb := gate_bound' i
-      rw [Nat.pow_succ]
-      omega
-    induction k with
-    | zero => omega
-    | succ k ih =>
-      by_cases he : N=k
-      · subst k; exact hstep N
-      · exact Nat.lt_trans (ih (by omega)) (hstep k)
-  have hf : CascadeResetShield.fatal N<z := by
-    unfold gate at hl hmono
-    unfold CascadeResetShield.fatal
-    have hsmall : N+4≤4*2^N ∨ N≤1 := by
-      induction N with
-      | zero => omega
-      | succ N ih =>
-        rw [Nat.pow_succ]
-        have hp : 1≤2^N := Nat.one_le_pow _ _ (by decide)
-        omega
-    rcases hsmall with hs|hs
-    · omega
-    · cases N with
-      | zero => simp at *
-      | succ N =>
-        have h0 : N=0 := by omega
-        subst N
-        simp at *
-        omega
+  have hmono : gate N<gate k := gate_lt_of_lt N k hN
+  have hgt : gate N<2*z+5 := Nat.lt_of_lt_of_le hmono hl
+  have he : gate N=2*CascadeResetShield.fatal N+5 := by
+    unfold gate CascadeResetShield.fatal
+    have hb := fatal_nat_bound N
+    omega
+  rw [he] at hgt
+  have hf : CascadeResetShield.fatal N<z := by omega
   exact CascadePeriodic.source_fatal_exclusion_of_path z N (runBit_path 2 n z hz) hf j hj
 
 #print axioms lowHigh_eq
