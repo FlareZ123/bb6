@@ -60,7 +60,7 @@ def oBlock : List Bool := [false,false,false,true,true]
 def zBlock : List Bool := [false,false,false,false,false]
 
 def left (n : Nat) : List Bool := [true,true,true] ++ rep S n
-def section (n : Nat) (T : List Bool) : Z0 :=
+def counterFrame (n : Nat) (T : List Bool) : Z0 :=
   ⟨0,false::left n,zeros 10++T⟩
 
 /-- A1 erases a known run of ones and leaves the next cell unqueried. -/
@@ -132,9 +132,9 @@ theorem leftWord (n : Nat) :
     rfl
 
 theorem leftStage (n : Nat) (T : List Bool) :
-    run0 table (100+36*n) (section n T) =
+    run0 table (100+36*n) (counterFrame n T) =
       some (atR 2 (left (n+1)) (header++T)) := by
-  have h0 : run0 table 10 (section n T) =
+  have h0 : run0 table 10 (counterFrame n T) =
       some ⟨0,ones 4++rep S n,[false,true,true]++zeros 7++T⟩ := by rfl
   have h1 : run0 table 4 ⟨0,ones 4++rep S n,[false,true,true]++zeros 7++T⟩ =
       some ⟨0,rep S n,zeros 3++G++zeros 7++T⟩ := by rfl
@@ -243,8 +243,8 @@ theorem evenAfter (k : Nat) (L Y : List Bool) :
 theorem evenRun (n k : Nat) (T Y : List Bool)
     (stop : ∀ X, run0 table 22 (atR 0 (frame++X) T) =
       some ⟨0,ones 5++X,ones 2++Y⟩) :
-    run0 table (172+36*n+36*k) (section n (rep eBlock k++T)) =
-      some (section (n+1) (rep zBlock k++oBlock++Y)) := by
+    run0 table (172+36*n+36*k) (counterFrame n (rep eBlock k++T)) =
+      some (counterFrame (n+1) (rep zBlock k++oBlock++Y)) := by
   let L := left (n+1)
   have h0 := leftStage n (rep eBlock k++T)
   have h1 := rightEntry L (rep eBlock k++T)
@@ -257,8 +257,8 @@ theorem evenRun (n k : Nat) (T Y : List Bool)
 theorem oddRun (n k : Nat) (T Y : List Bool)
     (stop : ∀ X, run0 table 21 (atR 0 (frame++X) T) =
       some ⟨0,ones 2++X,ones 4++Y⟩) :
-    run0 table (168+36*n+24*k) (section n (rep oBlock k++T)) =
-      some (section (n+1) (rep eBlock k++ones 4++Y)) := by
+    run0 table (168+36*n+24*k) (counterFrame n (rep oBlock k++T)) =
+      some (counterFrame (n+1) (rep eBlock k++ones 4++Y)) := by
   let L := left (n+1)
   have h0 := leftStage n (rep oBlock k++T)
   have h1 := rightEntry L (rep oBlock k++T)
@@ -296,7 +296,7 @@ theorem oddSplit {T : List Bool} (h : OWord T) :
     · exact Or.inr ⟨k+1,V,hV,by rw [hk]; simp only [rep,List.append_assoc]⟩
 
 def Inv (z : Z0) : Prop :=
-  ∃ (n : Nat) (T : List Bool), z = section n T ∧ (OWord T ∨ EWord T)
+  ∃ (n : Nat) (T : List Bool), z = counterFrame n T ∧ (OWord T ∨ EWord T)
 
 theorem closed (z : Z0) (hz : Inv z) :
     ∃ (t : Nat) (w : Z0), 0 < t ∧ run0 table t z = some w ∧ Inv w := by
@@ -306,14 +306,14 @@ theorem closed (z : Z0) (hz : Inv z) :
     · have hrun := oddRun n (k+1) [] [] (by
         intro X
         simpa only [List.append_nil] using oStopLast X)
-      refine ⟨168+36*n+24*(k+1), section (n+1) (rep eBlock (k+1)++ones 4),
+      refine ⟨168+36*n+24*(k+1), counterFrame (n+1) (rep eBlock (k+1)++ones 4),
         by omega, ?_, ?_⟩
       · simpa only [List.append_nil] using hrun
       · exact ⟨n+1,_,rfl,Or.inr (EWord.last (k+1))⟩
     · have hrun := oddRun n k (zBlock++W) (false::W) (by
         intro X
         exact oStop X (false::W))
-      refine ⟨168+36*n+24*k,section (n+1) (rep eBlock k++mark++W),
+      refine ⟨168+36*n+24*k,counterFrame (n+1) (rep eBlock k++mark++W),
         by omega, ?_, ⟨n+1,_,rfl,Or.inr (EWord.more k hW)⟩⟩
       exact hrun
   · cases he with
@@ -321,20 +321,20 @@ theorem closed (z : Z0) (hz : Inv z) :
       have hrun := evenRun n k (ones 4) [] (by
         intro X
         simpa only [List.append_nil] using eStopLast X)
-      refine ⟨172+36*n+36*k,section (n+1) (rep zBlock k++oBlock),
+      refine ⟨172+36*n+36*k,counterFrame (n+1) (rep zBlock k++oBlock),
         by omega, ?_, ⟨n+1,_,rfl,Or.inl (oddPrefix k OWord.single)⟩⟩
       simpa only [List.append_nil] using hrun
     | @more k W hW =>
-      refine ⟨172+36*n+36*k,section (n+1) (rep zBlock k++oBlock++W),
+      refine ⟨172+36*n+36*k,counterFrame (n+1) (rep zBlock k++oBlock++W),
         by omega, evenRun n k (mark++W) W (fun X => eStop X W), ?_⟩
       exact ⟨n+1,_,rfl,Or.inl (oddPrefix k (OWord.one hW))⟩
 
-theorem entry : run0 table 132 ⟨0,[],[]⟩ = some (section 0 (ones 4)) := by rfl
+theorem entry : run0 table 132 ⟨0,[],[]⟩ = some (counterFrame 0 (ones 4)) := by rfl
 
 theorem arbitrary (k : Nat) :
     ∃ (t : Nat) (z : Z0), k ≤ t ∧ run0 table t ⟨0,[],[]⟩ = some z ∧ Inv z := by
   induction k with
-  | zero => exact ⟨132,section 0 (ones 4),by omega,entry,
+  | zero => exact ⟨132,counterFrame 0 (ones 4),by omega,entry,
       ⟨0,ones 4,rfl,Or.inr (EWord.last 0)⟩⟩
   | succ k ih =>
     obtain ⟨t,z,ht,hr,hz⟩ := ih
