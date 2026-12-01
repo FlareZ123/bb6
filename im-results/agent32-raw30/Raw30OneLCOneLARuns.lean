@@ -45,7 +45,7 @@ theorem transfer (n : Nat) (L R : List Bool) :
       some (F (true::false::(O n ++ L)) R) := by
   have h := sweepR table 5 [false,true,false] [] [true] [true] 9
     (by intro L R; exact transferOne L R) n L R
-  simpa only [F,O,List.nil_append,List.append_assoc] using h
+  simpa only [F,O,List.cons_append,List.nil_append,List.append_assoc] using h
 
 theorem rootTransfer (n : Nat) (R : List Bool) :
     run0 table (9+9*n) (F [true] (O (n+1) ++ R)) =
