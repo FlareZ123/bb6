@@ -72,3 +72,7 @@ Run `node deep-cancellation.js`; compare deep-cancellation.json. The script chec
 ## Consequence for research
 
 The large-exception branch of the exact affine terminal inverse solver cannot simply be dropped at some fixed depth or after a long run of ordinary index-one inverses. There exist legal terminal ancestries with arbitrarily long such prefixes followed by arbitrarily large m. This does **not** show that any of these histories connect to the actual blank root 3. It isolates the remaining requirement: an authentic-root invariant, not a uniform prohibition of large exceptions over all terminal powers. The ordinary candidate search and all-time blank reachability remain open.
+
+## Kernel verification update (2026-12-01)
+
+[DeepCancellationArithmetic.lean](DeepCancellationArithmetic.lean) checks the necessary repeated-index-one classification for all s, the exact progression k=1172+2500z at s=3, and a genuine four-edge chain using the full quotient, oddness, positivity, and an unbounded last index m>=z. Successful targeted Lean 4.36.0-rc2 run [46638861574](https://github.com/FlareZ123/bb6/actions/runs/46638861574) at cce1b1c5573e6b378ec404b8c5af875a39b8f604. The general sufficiency theorem for all s=3 mod4 remains paper-level. The new original-source bridge DeepCancellationSource.lean is pending separate CI.
