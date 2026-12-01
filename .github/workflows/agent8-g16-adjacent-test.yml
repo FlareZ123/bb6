@@ -1,0 +1,13 @@
+name: Agent 8 G16 adjacent suffix regression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact regression and bounded benchmark
+        run: node --max-old-space-size=4096 im-results/agent8-g16-stream/adjacent-suffix-test.cjs
