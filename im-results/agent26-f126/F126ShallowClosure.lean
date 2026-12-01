@@ -5,7 +5,7 @@ namespace BB6.Agent26F126ShallowClosure
 open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent26F126GapDrain
 open BB6.Agent26F126LeftPass BB6.Agent26F126RunModel
 open BB6.Agent26F126HeadArithmetic BB6.Agent26F126RunOrbit
-open BB6.Agent26F126Normalized
+open BB6.Agent26F126Normalized BB6.Agent26F126FreshBlocks BB6Coverage.Agent50Zipper
 open BB6.Agent26F126ShallowSafety (Post marked scan_long rank_zero_available protected_hit hit_tip hit_one1 hit_one3)
 open BB6.Agent26F126RunTotal
 
@@ -28,11 +28,11 @@ theorem safe_valid {w : Word} (h : Safe w) : Valid w.rs := by
     all_goals
       rcases hg with rfl|hg
       · simp [Post.good] at hp
-        first | exact ⟨by decide,by omega⟩ | exact ⟨by decide,by omega⟩
+        first | exact ⟨by simp,by simp at * <;> omega⟩ | exact ⟨by simp,by simp at * <;> omega⟩
       · first
         | exact long_valid hl gx hg
         | rcases hg with rfl|hg
-          · exact ⟨by decide,by omega⟩
+          · exact ⟨by simp,by simp at * <;> omega⟩
           · exact long_valid hl gx hg
 
 /-- Even a deep F1 hit cannot fail on the step that first creates the
@@ -191,6 +191,12 @@ private theorem hit_f3 (u a x : Nat) (rs : Runs) (hu : 12≤u) (ha : 2≤a)
     show 2*u-5≠2 by omega,show 2*u-5-2=2*u-7 by omega,
     show a+2+3+1=a+6 by omega]
 
+private theorem post_rank_le_two (p : Post) : p.rank≤2 := by
+  cases p with
+  | tip m => cases m <;> decide
+  | one1 a => change (if a%2=1 then 2 else 0)≤2; split <;> decide
+  | one3 a => change (if a%2=0 then 1 else 0)≤2; split <;> decide
+
 private theorem safe_marked (u x : Nat) (p : Post) (rs : Runs)
     (hp : p.good) (hx : 3+p.rank≤x) (hl : Long rs) : Safe (marked u p x rs) := by
   exact Or.inr ⟨p,x,rs,rfl,hp,hx,hl⟩
@@ -211,11 +217,11 @@ theorem fresh_hit_preserves (w : Word) (hu : 12≤w.u) (h : FreshHit w) :
     by_cases hbit : u%2=0
     · simpa [marked,Post.mode,Post.runs,hbit] using
         safe_marked (3*(u/2)) (x-1) (.one1 (a+5)) rs (by change 6≤a+5; omega)
-          (by have he : (a+5)%2=0 := by omega; simp [Post.rank,he]; omega) hl
+          (by have hh := post_rank_le_two (.one1 (a+5)); omega) hl
     · have hbit' : u%2=1 := by omega
       simpa [marked,Post.mode,Post.runs,hbit'] using
         safe_marked (3*(u/2)) (x-1) (.one3 (a+5)) rs (by change 6≤a+5; omega)
-          (by have he : (a+5)%2=0 := by omega; simp [Post.rank,he]; omega) hl
+          (by have hh := post_rank_le_two (.one3 (a+5)); omega) hl
   | a2 u a x rs ha hp hx hl =>
     change 12≤u at hu
     exact ⟨_,hit_a2 u a x rs hu ha hp hx,by change 12≤u+a/2+3; omega,
@@ -231,22 +237,22 @@ theorem fresh_hit_preserves (w : Word) (hu : 12≤w.u) (h : FreshHit w) :
     by_cases hbit : u%2=0
     · simpa [marked,Post.mode,Post.runs,hbit] using
         safe_marked (3*(u/2)) (x-1) (.one1 (a+5)) rs (by change 6≤a+5; omega)
-          (by have he : (a+5)%2=1 := by omega; simp [Post.rank,he]; omega) hl
+          (by have hh := post_rank_le_two (.one1 (a+5)); omega) hl
     · have hbit' : u%2=1 := by omega
       simpa [marked,Post.mode,Post.runs,hbit'] using
         safe_marked (3*(u/2)) (x-1) (.one3 (a+5)) rs (by change 6≤a+5; omega)
-          (by have he : (a+5)%2=1 := by omega; simp [Post.rank,he]; omega) hl
+          (by have hh := post_rank_le_two (.one3 (a+5)); omega) hl
   | f3 u a x rs ha hp hx hl =>
     change 12≤u at hu
     refine ⟨_,hit_f3 u a x rs hu ha hp hx,by change 12≤3*(u/2); omega,?_⟩
     by_cases hbit : u%2=0
     · simpa [marked,Post.mode,Post.runs,hbit] using
         safe_marked (3*(u/2)) (x-1) (.one1 (a+6)) rs (by change 6≤a+6; omega)
-          (by have he : (a+6)%2=0 := by omega; simp [Post.rank,he]; omega) hl
+          (by have hh := post_rank_le_two (.one1 (a+6)); omega) hl
     · have hbit' : u%2=1 := by omega
       simpa [marked,Post.mode,Post.runs,hbit'] using
         safe_marked (3*(u/2)) (x-1) (.one3 (a+6)) rs (by change 6≤a+6; omega)
-          (by have he : (a+6)%2=0 := by omega; simp [Post.rank,he]; omega) hl
+          (by have hh := post_rank_le_two (.one3 (a+6)); omega) hl
 
 /-- The remaining global obligation: every reached safe word must stop
 cleanly, shorten a fresh shallow target, or continue an active protected
