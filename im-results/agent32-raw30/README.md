@@ -10,6 +10,8 @@
 | 1LB | Eleven source-accepted child Covers consumed in [46409842160](https://github.com/FlareZ123/bb6/actions/runs/46409842160), artifact 15373668665; `BB6.Agent32Raw30OneLBJoin.cover_of_remaining` | B1=0LE,1LE, mass 4 × 25^6 = 976,562,500 (16%). Candidate classification complete; prepared DAG/shard artifacts survive failed runs 46410214660 and 46410221664. |
 | 0LD | Five child Covers consumed in [46585575627](https://github.com/FlareZ123/bb6/actions/runs/46585575627), artifact 15457127242; standard-axiom `BB6.Agent32Raw30ZeroLDJoin.cover_of_remaining` | The checked exact conditional frontier is D1=1LA,0LE,1LE,1RE, mass 7 × 25^6 (28%). Every child is discovery-complete, including the final isolated 1RE leaf, source accepted in [46485651944](https://github.com/FlareZ123/bb6/actions/runs/46485651944). See [C1ZeroLD.md](C1ZeroLD.md). |
 
+| 1LC | Exact ten-residual conditional cut, nine cycles and one six-hole unary growth theorem, accepted in [46587837566](https://github.com/FlareZ123/bb6/actions/runs/46587837566); artifact 15457319549 | D1=0RA,1LA,1RA,0RB,1RB,1RD,0LE,0RE,1LE,1RE; mass 14 × 25^6 (56%). Final 0RA hard literal has a small reflected three-state FAR candidate; [C1OneLC.md](C1OneLC.md). |
+
 These are separate branches; a child Cover or isolated nonhalting theorem does not dispose of a top-level representative. The next priority is a source-accepted exact parent composition, and consuming the 1RE hard-leaf theorem in its full six-hole cut, not another discovery census.
 
 ## Proven mathematical infrastructure

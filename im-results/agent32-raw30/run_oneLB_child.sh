@@ -23,6 +23,7 @@ case "$label" in
   ZeroLDZeroLA) root="1RB---1RC---0RD0LD1LB0LA------------"; nodes=137501; open=2660; ng=2177; runs=483 ;;
   ZeroLDZeroLB) root="1RB---1RC---0RD0LD1LB0LB------------"; nodes=88333; open=1216; ng=1172; runs=44 ;;
   ZeroLDOneLB) root="1RB---1RC---0RD0LD1LB1LB------------"; nodes=87269; open=596; ng=546; runs=48 ;;
+  OneLCZeroRA) root="1RB---1RC---0RD1LC1LB0RA------------"; nodes=169901; open=4945; ng=4544; runs=400 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
 prefix="${label,}"
@@ -73,6 +74,11 @@ elif [[ "$label" == OneLBZeroLA ]]; then
 1RB0LE1RC0LA0RD1LB1LB1RE1RF0LC0RA--- Raw30OneLBZeroLAMacro9 BB6.Agent32Raw30OneLBZeroLAMacro9 never
 EOF
   ./discover "1RB1LE1RC0LA0RD1LB1LB1RF0RB0LE0RC---" 1000 8 "$prefix-late"
+elif [[ "$label" == OneLCZeroRA ]]; then
+  "$LEAN" -o Raw30OneLCZeroRAFAR.olean Raw30OneLCZeroRAFAR.lean
+  cat > extra-child.manifest <<'EOF'
+1RB1RD1RC0LE0RD1LC1LB0RA0LB1LF1LE--- Raw30OneLCZeroRAFAR BB6.Agent32Raw30OneLCZeroRAFAR never
+EOF
 elif [[ "$label" == OneLBZeroRA ]]; then
   "$LEAN" -o Raw30OneLBZeroRAGrowth.olean Raw30OneLBZeroRAGrowth.lean
   cat > extra-child.manifest <<'EOF'
