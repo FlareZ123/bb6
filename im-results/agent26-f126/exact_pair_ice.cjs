@@ -1,6 +1,22 @@
 "use strict";
 const {bitModel}=require("./exact_unary_transducer.cjs");
 const U=require("./structural_guard.cjs");
+function teacherBatch(m,d,cap=200000,batch=100){
+ let suffix=new Map,rev=d.map(()=>[]),q0=[];for(let i=0;i<d.length;i++){if(d[i].accept){suffix.set(i,[]);q0.push(i)}for(let [t,j] of d[i].t)rev[j].push([i,t])}
+ for(let k=0;k<q0.length;k++)for(let [i,t] of rev[q0[k]])if(!suffix.has(i)){suffix.set(i,[t,...suffix.get(q0[k])]);q0.push(i)}
+ let q=[],ix=new Set;function get(i,s,o,parent,t,e){let k=i+"/"+m.key(s)+"/"+o;if(ix.has(k))return;ix.add(k);q.push({i,s,o,parent,t,e})}
+ const adv=(o,ts)=>{for(let t of ts){if(o<0)return -1;o=d[o].t.get(t)??-1}return o};
+ function input(k,t,suf=[]){let a=[t];while(k>=0){a.push(q[k].t);k=q[k].parent}return a.reverse().concat(suf)}
+ function output(k,e){let a=[e];while(k>=0){a.push(q[k].e);k=q[k].parent}return a.reverse().flat()}
+ let cex=[],seen=new Set;function record(x){let k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);cex.push(x)}}
+ for(let [h,i] of d[0].t)for(let s of m.init(h))get(i,s,0,-1,h,[]);
+ for(let k=0;k<q.length;k++){if(q.length>cap)return {cap:q.length,cex,products:q.length};let a=q[k];
+ for(let [t,j] of d[a.i].t){let r=m.step(a.s,t);if(r.bad){record({negative:input(k,t,suffix.get(j)),reason:r.bad});continue}
+ for(let b of r.out){let o=adv(a.o,b.e);if(b.s.z===2){if(!d[j].accept)throw Error("ended early");if(o<0||!d[o].accept)record({imp:[input(k,t),output(k,b.e)]});}else get(j,b.s,o,k,t,b.e)}}
+ if(cex.length>=batch)return {cex,products:q.length}
+ }
+ return {closed:cex.length===0,cex,products:q.length}
+}
 function learnPairs(m,U,opts={}){
  let cutG=opts.cutG??5,modG=opts.modG??2,cutX=opts.cutX??6,modX=opts.modX??6,min=opts.min??4;
  const rounds=opts.rounds??2000,seedRuns=opts.seedRuns??20,seedSteps=opts.seedSteps??100,mergeMode=opts.mergeMode??0;
@@ -65,12 +81,12 @@ function learnPairs(m,U,opts={}){
  const hist=[],lasts=[];
  const ret=(more={})=>({...more,hist:hist.slice(-10),counts:{P:P.size,N:N.size,I:I.size},lasts:lasts.slice(-5),samples:{P:[...P.values()],N:[...N.values()],I:[...I.values()]}});
  for(let i=0;i<rounds;i++){
- let b=build();if(b.error)return ret({error:b.error});let d=unary(b.d),a=U.teacher(m,d,opts.teacherCap??200000);
- hist.push({i,states:d.length,abstract:b.d.length,trie:b.trie,P:P.size,N:N.size,I:I.size,products:a.products,kind:a.closed?"closed":a.cap?"cap":a.negative?"negative":"imp"});
- if(a.closed||a.cap)return ret({closed:!!a.closed,cap:a.cap,dfa:d.map(x=>[+x.accept,[...x.t]]),pairDfa:b.d.map(x=>[+x.accept,[...x.t]])});
- if(a.negative){let w=enc(U.runs(a.negative));if(N.has(wk(w)))throw Error("repeated negative");put(N,w);lasts.push({negative:w,reason:a.reason})}
- else{let [w,v]=a.imp.map(x=>enc(U.runs(x)));if(!gok(v)){if(N.has(wk(w)))throw Error("repeated guard negative");put(N,w);lasts.push({guard:w,v})}
- else{let k=wk(w)+"=>"+wk(v);if(I.has(k))throw Error("repeated implication");I.set(k,[w,v]);lasts.push({imp:[w,v]})}}
+ let b=build();if(b.error)return ret({error:b.error});let d=unary(b.d),a=teacherBatch(m,d,opts.teacherCap??200000,opts.batch??100);
+ hist.push({i,states:d.length,abstract:b.d.length,trie:b.trie,P:P.size,N:N.size,I:I.size,products:a.products,kind:a.closed?"closed":a.cap?"cap":"batch",cex:a.cex.length});
+ if(a.closed||(a.cap&&!a.cex.length))return ret({closed:!!a.closed,cap:a.cap,dfa:d.map(x=>[+x.accept,[...x.t]]),pairDfa:b.d.map(x=>[+x.accept,[...x.t]])});
+ for(let x of a.cex){if(x.negative){let w=enc(U.runs(x.negative));put(N,w);lasts.push({negative:w,reason:x.reason})}
+ else{let [w,v]=x.imp.map(x=>enc(U.runs(x)));if(!gok(v)){put(N,w);lasts.push({guard:w,v})}
+ else{let k=wk(w)+"=>"+wk(v);I.set(k,[w,v]);lasts.push({imp:[w,v]})}}}
  }
  return ret()
 }
