@@ -27,6 +27,7 @@ case "$label" in
   OneLCZeroRB) root="1RB---1RC---0RD1LC1LB0RB------------"; nodes=136521; open=4468; ng=4209; runs=256 ;;
   OneLCOneRA) root="1RB---1RC---0RD1LC1LB1RA------------"; nodes=243229; open=15910; ng=14299; runs=1594 ;;
   OneLCOneLA) root="1RB---1RC---0RD1LC1LB1LA------------"; nodes=163969; open=9838; ng=8889; runs=942 ;;
+  OneLCZeroRE) root="1RB---1RC---0RD1LC1LB0RE------------"; nodes=470449; open=18336; ng=17189; runs=1129 ;;
   OneLCOneRD) root="1RB---1RC---0RD1LC1LB1RD------------"; nodes=133133; open=16997; ng=16508; runs=482 ;;
   OneLCOneRB) root="1RB---1RC---0RD1LC1LB1RB------------"; nodes=131525; open=7187; ng=6578; runs=604 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
@@ -126,6 +127,30 @@ elif [[ "$label" == OneLCOneLA ]]; then
   "$LEAN" -o Raw30OneLCOneLARuns.olean Raw30OneLCOneLARuns.lean
   cat > extra-child.manifest <<'EOF'
 1RB0LC1RC0RE0RD1LC1LB1LA---1RF1RA1LF Raw30OneLCOneLARuns BB6.Agent32Raw30OneLCOneLARuns never
+EOF
+elif [[ "$label" == OneLCZeroRE ]]; then
+  for t in 1RB1RE1RC---0RD1LC1LB0RE1LF1RA0LA0LF 1RB1RE1RC0LB0RD1LC1LB0RE1RF1RA1RD--- 1RB---1RC0LF0RD1LC1LB0RE0LB1RD0LE0LA 1RB0LB1RC0LA0RD1LC1LB0RE1RF1RE1RD--- 1RB1RA1RC1RE0RD1LC1LB0RE---0LF1RA1LF 1RB1RF1RC---0RD1LC1LB0RE1LE1LF1RA0LF; do
+    ./discover "$t" 10000 8 "$prefix-single"
+    test "$(wc -l < "$prefix-single.tsv")" = 1
+    cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  done
+  "$LEAN" -o Raw30OneLCOneRDCounter.olean Raw30OneLCOneRDCounter.lean
+  for mod in Radix Binary Sweep; do
+    "$LEAN" -o Raw30OneLCZeroRE$mod.olean Raw30OneLCZeroRE$mod.lean
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB1RF1RC1RA0RD1LC1LB0RE---1LA1LE0LC Raw30OneLCZeroRERadix BB6.Agent32Raw30OneLCZeroRERadix.Pair.V0 never
+1RB1RF1RC1RA0RD1LC1LB0RE---1LA1LF0LC Raw30OneLCZeroRERadix BB6.Agent32Raw30OneLCZeroRERadix.Pair.V1 never
+1RB1LB1RC1RF0RD1LC1LB0RE---1LA1RA0LC Raw30OneLCZeroRERadix BB6.Agent32Raw30OneLCZeroRERadix.Triple.V0 never
+1RB0LC1RC1RF0RD1LC1LB0RE---1LA1RA0LC Raw30OneLCZeroRERadix BB6.Agent32Raw30OneLCZeroRERadix.Triple.V1 never
+1RB1LB1RC1RF0RD1LC1LB0RE---0LF1RA0LC Raw30OneLCZeroRERadix BB6.Agent32Raw30OneLCZeroRERadix.TripleFrame.V0 never
+1RB0LC1RC1RF0RD1LC1LB0RE---0LF1RA0LC Raw30OneLCZeroRERadix BB6.Agent32Raw30OneLCZeroRERadix.TripleFrame.V1 never
+1RB1RA1RC---0RD1LC1LB0RE1LF1RE1RA0LF Raw30OneLCZeroREBinary BB6.Agent32Raw30OneLCZeroREBinary.V0 never
+1RB1RB1RC---0RD1LC1LB0RE1LF1RE1RA0LF Raw30OneLCZeroREBinary BB6.Agent32Raw30OneLCZeroREBinary.V1 never
+1RB0RF1RC---0RD1LC1LB0RE1LF1RE1RA0LF Raw30OneLCZeroREBinary BB6.Agent32Raw30OneLCZeroREBinary.V2 never
+1RB1RF1RC---0RD1LC1LB0RE1LF1RE1RA0LF Raw30OneLCZeroREBinary BB6.Agent32Raw30OneLCZeroREBinary.V3 never
+1RB1LF1RC0RF0RD1LC1LB0RE0LE1RA---0LD Raw30OneLCZeroRESweep BB6.Agent32Raw30OneLCZeroRESweep.Double never
+1RB1LF1RC0LF0RD1LC1LB0RE---1RD1LA1RC Raw30OneLCZeroRESweep BB6.Agent32Raw30OneLCZeroRESweep.Linear never
 EOF
 elif [[ "$label" == OneLCOneRD ]]; then
   t=1RB0LE1RC1LE0RD1LC1LB1RD---0LF0LA0RC
