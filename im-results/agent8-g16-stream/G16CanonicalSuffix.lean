@@ -85,13 +85,13 @@ theorem run_append (xs ys : List Nat) (a : Nat) :
 
 /-- Exact suffix reuse for a compressed transduction: only the short
     distinguishing prefix needs arbitrary-state expansion. -/
-theorem canonical_splice (prefix suffix : List Nat) (M x : Nat)
-    (hx : 3≤x) (hM : x≤M) (hcap : M≤5*2^prefix.length) :
+theorem canonical_splice (u v : List Nat) (M x : Nat)
+    (hx : 3≤x) (hM : x≤M) (hcap : M≤5*2^u.length) :
     ∃ b, (b=lowRep x ∨ b=highRep M x) ∧
-      run (prefix++suffix) x =
-      ((run suffix (word prefix b)).1,
-        (run prefix x).2++(run suffix (word prefix b)).2) := by
-  rcases cap_endpoint_selection prefix M x hx hM hcap with h|h
+      run (u++v) x =
+      ((run v (word u b)).1,
+        (run u x).2++(run v (word u b)).2) := by
+  rcases cap_endpoint_selection u M x hx hM hcap with h|h
   · exact ⟨lowRep x,Or.inl rfl,by rw [run_append,h]⟩
   · exact ⟨highRep M x,Or.inr rfl,by rw [run_append,h]⟩
 
