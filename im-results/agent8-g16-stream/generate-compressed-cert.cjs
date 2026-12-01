@@ -19,7 +19,7 @@ const nil={id:0,name:"w0",n:0n,sum:0n,us:[],head:null,lenProof:"len0"};
 function writeMod(name,imports,body){
   const header=[...imports.map(x=>"import "+x),"","set_option maxRecDepth 1000000",
     "set_option maxHeartbeats 0","","namespace G16MassCompGen",
-    "open G16MassCompressed G16MassWords G16MassBridge G16MassRoot G16MassPeriodicCert G16MassLengthCert",""];
+    "open G16MassCompressed G16MassWords G16MassBridge G16MassRoot G16MassPeriodicCert G16MassLengthCert G16MassRankCert",""];
   fs.writeFileSync(path.join(outdir,name+".lean"),header.concat(body,["end G16MassCompGen",""]).join("\n"));
 }
 function tail(idx,expr,n,deps=null){let t={idx,name:"t"+(++tid),n,deps,proof:null};defs[idx].push("def "+t.name+" : List Nat := "+expr);return t}
@@ -94,7 +94,7 @@ function split(a,w,n){
   return {p,s,proof:id}
 }
 function equalWord(w,us){if(w.n!==BigInt(us.length))return false;let j=0;for(const u of values(w))if(u!==us[j++])return false;return true}
-writeMod("G16MassCompCommon",["G16MassCompressed"],["def w0 : Word := none","theorem len0 : (list w0).length=0 := rfl"]);
+writeMod("G16MassCompCommon",["G16MassRankCert"],["def w0 : Word := none","theorem len0 : (list w0).length=0 := rfl"]);
 let a=arena(),p=a.leaf([25n,18n,75n]),q=a.leaf([64n]),rows=[];
 for(let i=0;i<D;i++){
   check(p.n&&p.head!==6n&&q.n,"gate or silence at depth "+i);
@@ -129,9 +129,22 @@ function count(k,details=false){let n=k+3n,res=[];
     else{let off=n-r.seed.n;m=off/r.cycle.n;rem=off%r.cycle.n;n=r.P.n+m*r.Q.n+rankCount(r.cranks,Number(rem))}
     if(details)res.push({r,n0,n,short,m,rem})
   }return details?res:n}
-let k=0n,h=1n;check(count(k)===0n,"depth not enough");
-while(count(h)===0n)h*=2n;
-while(h-k>1n){let m=(h+k)/2n;if(count(m)===0n)k=m;else h=m}
+// Invert rank in each exact periodic row; the least input length that
+// produces j outputs is one indexed active emission, including seed/cycle.
+function inverseRank(r,j){
+  check(j>0n,"positive output rank");
+  if(j<=r.P.n)return BigInt(r.sranks[Number(j-1n)]);
+  const off=j-r.P.n-1n,m=off/r.Q.n,v=off%r.Q.n;
+  return r.seed.n+m*r.cycle.n+BigInt(r.cranks[Number(v)]);
+}
+let first=1n;
+for(let i=D-1;i>=0;i--)first=inverseRank(rows[i],first);
+check(first>3n,"depth not enough");
+const h=first-3n,k=h-1n;
+check(count(k)===0n&&count(h)===1n,"adjacent inverse rank");
+const finalLines=[];
+
+function exactWitness(k,tag){
 const detail=count(k,true);
 for(const z of detail){
   const {r,n0,n,short,m,rem}=z,i=r.i,W=short?r.seed:r.cycle;
@@ -139,41 +152,49 @@ for(const z of detail){
   const sp=split(r.a,W,rem),rr=r.E.get(sp.p,short?0n:r.x);
   const a0=short?0n:r.A,o=r.b.bump(rr.o,a0),pend=rr.o.n?rr.b:a0+rr.b;
   check((short?o.n:r.P.n+m*r.Q.n+o.n)===n,"partial count");
-  const er="remrun"+i,pr="rempref"+i,lr=len(sp.p),lo=len(o);
+  const er="remrun"+tag+i,pr="rempref"+tag+i,lr=len(sp.p),lo=len(o);
   push("theorem "+er+" : G16MassWords.run "+(short?0n:r.x)+" "+a0+" (list "+sp.p.name+")=("+rr.x+","+pend+",list "+o.name+") :=\n  eval_with_pending "+rr.proof+" "+a0);
   const full=short?"list "+r.p.name+"++repeatWord (list "+r.q.name+") "+r.s:"repeatWord (list "+r.q.name+") "+r.c;
   push("theorem "+pr+" : Pref (list "+sp.p.name+") ("+full+") := by\n  refine ⟨list "+sp.s.name+",?_⟩\n  have he : list "+(short?"(cat "+r.p.name+" (rep "+r.q.name+" "+r.s+"))":"(rep "+r.q.name+" "+r.c+")")+"=list "+sp.p.name+"++list "+sp.s.name+" := "+sp.proof+"\n  simpa only [list_cat,list_rep] using he");
-  push("theorem bound"+i+" (w : List Nat) (hw : Represents (list "+r.p.name+") (list "+r.q.name+") w) (hl : w.length≤"+n0+") : (massNext w).length≤"+n+" := by");
+  push("theorem rank"+tag+i+" (w : List Nat) (hw : Represents (list "+r.p.name+") (list "+r.q.name+") w) (hl : w.length="+n0+") : (massNext w).length="+n+" := by");
   if(short){
-    push("  have h := short_length_bound "+pr+" "+er+" hw (by rw ["+lr+"]; exact hl)","  rw ["+lo+"] at h","  exact h");
+    push("  have h := short_length_exact "+pr+" "+er+" hw (by rw ["+lr+"]; exact hl)","  rw ["+lo+"] at h","  exact h");
   }else{
     const lp=len(r.p),lq=len(r.q),lP=len(r.P),lQ=len(r.Q);
     push("  have he : (list "+r.p.name+").length+"+r.s+"*(list "+r.q.name+").length+"+m+"*("+r.c+"*(list "+r.q.name+").length)+(list "+sp.p.name+").length="+n0+" := by\n    rw ["+lp+","+lq+","+lr+"] <;> decide",
          "  have ho : (list "+r.P.name+").length+"+m+"*(list "+r.Q.name+").length+(list "+o.name+").length="+n+" := by\n    rw ["+lP+","+lQ+","+lo+"] <;> decide",
          "  have hs : G16MassWords.run 0 0 (list "+r.p.name+"++repeatWord (list "+r.q.name+") "+r.s+")=("+r.x+","+r.A+",list "+r.P.name+") := by simpa only [Eval,list_cat,list_rep] using "+r.hseed,
          "  have hc : G16MassWords.run "+r.x+" "+r.A+" (repeatWord (list "+r.q.name+") "+r.c+")=("+r.x+","+r.A+",list "+r.Q.name+") := by simpa only [list_rep] using "+r.hcycle,
-         "  have h := output_length_bound (m:="+m+") hs hc "+er+" "+pr+" hw (by rw [he]; exact hl)","  rw [ho] at h","  exact h")
+         "  have h := output_length_exact (m:="+m+") hs hc "+er+" "+pr+" hw (by rw [he]; exact hl)","  rw [ho] at h","  exact h")
   }
 }
-lines=[];
+lines=finalLines;
 for(let i=D-1;i>=0;i--){
   const z=detail[i],r=z.r;
-  push("theorem finish"+i+" (w : List Nat) (hw : Represents (list "+r.p.name+") (list "+r.q.name+") w) (hl : w.length≤"+z.n0+") : iter "+(D-i)+" w=[] := by",
-    "  have h := bound"+i+" w hw hl");
-  if(i===D-1)push("  have he : (massNext w).length=0 := by omega","  cases hh : massNext w with","  | nil => simp [iter,hh]","  | cons u us => simp [hh] at he");
+  push("theorem finish"+tag+i+" (w : List Nat) (hw : Represents (list "+r.p.name+") (list "+r.q.name+") w) (hl : w.length="+z.n0+") : (iter "+(D-i)+" w).length="+detail.at(-1).n+" := by",
+    "  have h := rank"+tag+i+" w hw hl");
+  if(i===D-1)push("  exact h");
   else push("  have hs : G16MassWords.run 0 0 (list "+r.p.name+"++repeatWord (list "+r.q.name+") "+r.s+")=("+r.x+","+r.A+",list "+r.P.name+") := by simpa only [Eval,list_cat,list_rep] using "+r.hseed,
     "  have hc : G16MassWords.run "+r.x+" "+r.A+" (repeatWord (list "+r.q.name+") "+r.c+")=("+r.x+","+r.A+",list "+r.Q.name+") := by simpa only [list_rep] using "+r.hcycle,
     "  have hr := lift_rep (by decide : 0<"+r.c+") hs hc hw",
-    "  exact finish"+(i+1)+" (massNext w) hr h");
+    "  exact finish"+tag+(i+1)+" (massNext w) hr h");
 }
+return detail;
+}
+const detail=exactWitness(k,'A');
+const next=exactWitness(h,'B');
+lines=finalLines;
 const root=rows[0],last=rows.at(-1),N=15n+8n*k;
 push("theorem depth_cert : DepthCert "+D+" (list "+root.p.name+") (list "+root.q.name+") :=\n  "+Array.from({length:D},(_,i)=>"layer"+i+" (").join("")+"DepthCert.zero (list "+last.P.name+") (list "+last.Q.name+")"+")".repeat(D),
   "theorem root_safe_depth : ∀ k,sixAvoid "+D+" (rootPrefix k) :=\n  cert_root_safe "+D+" depth_cert",
-  "theorem source_safe : prefixSafe "+N+" := by\n  exact root_prefixSafe_of_empty "+k+" "+D+" (root_safe_depth "+k+") (finish0 (rootPrefix "+k+") (root_repr "+k+") (by rw [G16MassCompressed.root_length]; decide))",
-  "#print axioms root_safe_depth","#print axioms source_safe","#check source_safe");
+  "theorem root_empty : iter "+D+" (rootPrefix "+k+")=[] := List.length_eq_zero_iff.mp (finishA0 (rootPrefix "+k+") (root_repr "+k+") (by rw [G16MassCompressed.root_length]; decide))",
+  "theorem root_live : iter "+D+" (rootPrefix "+h+")≠[] := by\n  intro he\n  have hl := finishB0 (rootPrefix "+h+") (root_repr "+h+") (by rw [G16MassCompressed.root_length]; decide)\n  rw [he] at hl\n  simp at hl",
+  "theorem first_live : FirstLive "+D+" "+h+" := firstLive_of_adjacent "+D+" "+k+" root_empty root_live",
+  "theorem source_safe : prefixSafe "+N+" := root_prefixSafe_of_empty "+k+" "+D+" (root_safe_depth "+k+") root_empty",
+  "#print axioms root_safe_depth","#print axioms source_safe","#print axioms first_live","#check source_safe","#check first_live");
 for(let i=0;i<defs.length;i++)writeMod(wordMod(i),["G16MassCompCommon"],defs[i]);
 for(let i=0;i<proofs.length;i++)writeMod(layerMod(i),[wordMod(i),wordMod(i+1)],proofs[i]);
 writeMod("G16MassCompHorizon",proofs.map((_,i)=>layerMod(i)),lines);
-const receipt={depth:D,chunk:CHUNK,k:k.toString(),sourceRows:N.toString(),nextK:h.toString(),nodes:wid,transfers:eid,splits:sid,counts:detail.map(z=>[z.n0.toString(),z.n.toString()])};
+const receipt={depth:D,chunk:CHUNK,k:k.toString(),sourceRows:N.toString(),nextK:h.toString(),nodes:wid,transfers:eid,splits:sid,counts:detail.map(z=>[z.n0.toString(),z.n.toString()]),nextCounts:next.map(z=>[z.n0.toString(),z.n.toString()])};
 fs.writeFileSync(path.join(outdir,"compressed-receipt.json"),JSON.stringify(receipt,null,2)+"\n");
 console.log(JSON.stringify(receipt));
