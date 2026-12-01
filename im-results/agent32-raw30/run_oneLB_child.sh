@@ -25,6 +25,7 @@ case "$label" in
   ZeroLDOneLB) root="1RB---1RC---0RD0LD1LB1LB------------"; nodes=87269; open=596; ng=546; runs=48 ;;
   OneLCZeroRA) root="1RB---1RC---0RD1LC1LB0RA------------"; nodes=169901; open=4945; ng=4544; runs=400 ;;
   OneLCZeroRB) root="1RB---1RC---0RD1LC1LB0RB------------"; nodes=136521; open=4468; ng=4209; runs=256 ;;
+  OneLCOneLA) root="1RB---1RC---0RD1LC1LB1LA------------"; nodes=163969; open=9838; ng=8889; runs=942 ;;
   OneLCOneRB) root="1RB---1RC---0RD1LC1LB1RB------------"; nodes=131525; open=7187; ng=6578; runs=604 ;;
   *) echo "unsupported child: $label" >&2; exit 1 ;;
 esac
@@ -41,10 +42,16 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
-if [[ "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB ]]; then bound=20000; fi
+if [[ "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA ]]; then bound=20000; fi
 if [[ "$label" == ZeroLDOneLA ]]; then
   bound=20000
   late_split="1RB0LA1RC1RE0RD0LD1LB1LA1RF---0RB---"
+  ./discover "$late_split" 20000 8 "$prefix-splice"
+  test "$(wc -l < "$prefix-splice.tsv")" = 25
+  python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$late_split"
+fi
+if [[ "$label" == OneLCOneLA ]]; then
+  late_split="1RB---1RC0RE0RD1LC1LB1LA---0RF1LF0LC"
   ./discover "$late_split" 20000 8 "$prefix-splice"
   test "$(wc -l < "$prefix-splice.tsv")" = 25
   python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$late_split"
@@ -76,6 +83,16 @@ elif [[ "$label" == OneLBZeroLA ]]; then
 1RB0LE1RC0LA0RD1LB1LB1RE1RF0LC0RA--- Raw30OneLBZeroLAMacro9 BB6.Agent32Raw30OneLBZeroLAMacro9 never
 EOF
   ./discover "1RB1LE1RC0LA0RD1LB1LB1RF0RB0LE0RC---" 1000 8 "$prefix-late"
+elif [[ "$label" == OneLCOneLA ]]; then
+  for t in 1RB1RE1RC1RA0RD1LC1LB1LA1LE0LF---0LA 1RB1LF1RC1LE0RD1LC1LB1LA1LD1RE---0LC 1RB1LF1RC1RE0RD1LC1LB1LA---1RA0RC0LD 1RB1LF1RC1RE0RD1LC1LB1LA1LD1RE---0LC 1RB0LD1RC1RE0RD1LC1LB1LA1RB1RF---0LD 1RB1LE1RC1RE0RD1LC1LB1LA1RB1RF---0LD; do
+    ./discover "$t" 20000 8 "$prefix-single"
+    test "$(wc -l < "$prefix-single.tsv")" = 1
+    cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  done
+  "$LEAN" -o Raw30OneLCOneLARuns.olean Raw30OneLCOneLARuns.lean
+  cat > extra-child.manifest <<'EOF'
+1RB0LC1RC0RE0RD1LC1LB1LA---1RF1RA1LF Raw30OneLCOneLARuns BB6.Agent32Raw30OneLCOneLARuns never
+EOF
 elif [[ "$label" == OneLCOneRB ]]; then
   t=1RB1LE1RC0RE0RD1LC1LB1RB0RF0LD1RA---
   ./discover "$t" 10000 8 "$prefix-single"

@@ -4,7 +4,7 @@
 
 ## Exact branch
 
-Parent: `1RB---1RC---0RD1LC1LB1LA------------`. The existing canonical first-hole scanner at depth 8, 500 ordinary moves, produces 163945 nodes: 108978 side cycles, 5820 closed states, 6832 splits, 32494 last-hole terminals, and 9821 initially open leaves. Of the latter 8871 close by asymmetric bit-window search and 942 by symmetric run/block search. Seven of the eight exceptional tables are finite last-hole queries:
+Parent: `1RB---1RC---0RD1LC1LB1LA------------`. The existing canonical first-hole scanner at depth 8, 500 ordinary moves, produces 163945 nodes: 108978 side cycles, 5820 closed states, 6832 splits, 32494 last-hole terminals, and 9821 initially open leaves. Of the latter 8871 close by asymmetric bit-window search and 942 by symmetric run/block search. Seven of the eight exceptional tables reach an unassigned transition at a finite time (six have one hole, one has two):
 
 | Table | Hole | Ordinary prefix |
 |---|---|---:|
@@ -16,7 +16,7 @@ Parent: `1RB---1RC---0RD1LC1LB1LA------------`. The existing canonical first-hol
 | `1RB0LD1RC1RE0RD1LC1LB1LA1RB1RF---0LD` | F0 | 13064 |
 | `1RB1LE1RC1RE0RD1LC1LB1LA1RB1RF---0LD` | F0 | 18966 |
 
-The second listed table has **two holes** (A1 and E0), so its finite query must be expanded, not classified as a last-hole halt. The scan used a state-reachability closure and recorded the first actual E0 query. The two-hole continuation is a separate finite subtree obligation; see below. Other rows have one hole. All finite prefixes were independently primitive-step simulated. A bound of 20000 is sufficient for the six one-hole terminal checks.
+The second listed table has **two holes** (A1 and E0), so its finite query is expanded, not classified as a last-hole halt. The exact late split at time 2368 gives 25 nodes: one split, three cycles, three last-hole terminals and 18 NGram candidates (all close at discovery level). Splicing this cut gives **163969 nodes, 9838 open, 8889 NGram, 942 run/block**, leaving six late one-hole terminal candidates and the single recursive-run proof below. All finite prefixes were independently primitive-step simulated. The source emitter uses weighted bound 20000. The exact all-table inventory checks are mandatory.
 
 The remaining live table is `1RB0LC1RC0RE0RD1LC1LB1LA---1RF1RA1LF`, E0 unassigned. Exhaustive accessible FAR DFA search of sizes 1–5 failed (42182 forward/reflected candidates). It has a recursive run-length orbit rather than a finite periodic phase.
 
@@ -57,4 +57,4 @@ Transfer the first run a by 9a moves. For each initial pair 2,d, identity 2 and 
 
 Run `node discover_children.js 1RB---1RC---0RD1LC1LB1LA------------` for the deterministic candidate census. The independent exact zipper regression `oneLC_oneLA_runs.js` validates the finite macro words with opaque tails, including the sweep endpoints, and checks the recurrence against primitive execution for the first 200 root returns. The arbitrary-depth grammar proof above, not the finite regression, establishes nonhalting. Lean proof uses the original SweepPumping source semantics. It has not yet been compiled in this incarnation because the local container is unavailable.
 
-Do not dispatch the full child before the **two-hole late-query** branch is expanded and every resulting hard literal is closed, and the recursive run lemma is kernel-accepted. Candidate scan counts do not establish a Cover.
+The reproducible 396 macro checks and first 200 root returns (through ordinary time 281926) passed. The two-hole late-query branch is now discovery-complete; the full source emitter splices and checks it. Candidate scan counts do not establish a Cover. The focused run-language lemma must pass before dispatching the full child.

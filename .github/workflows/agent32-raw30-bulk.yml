@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE, ZeroLDZeroLA, ZeroLDZeroLB, ZeroLDOneLB, ZeroLDOneRD, ZeroLDZeroRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, ZeroLDOneRE, OneLCZeroLB, OneLCZeroRA, OneLCZeroRB, OneLCOneRB]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE, ZeroLDZeroLA, ZeroLDZeroLB, ZeroLDOneLB, ZeroLDOneRD, ZeroLDZeroRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, ZeroLDOneRE, OneLCZeroLB, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA]
         default: OneRD
         required: true
       compact:
@@ -122,6 +122,9 @@ jobs:
             cp "$d/"{run_fast.cpp,replay_run.py,BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30ZeroLDOneRDGrowth.lean,splice_raw30_cut.py,pair-run-certificate.js,emit_pair_run.py,check_pair_run.sh} "$w/"
             cp im-results/agent32-raw59/{MaskMap.lean,MaskBiDFA.lean,emit_mask.py} "$w/"
             cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
+          elif [[ '${{ inputs.branch }}' == OneLCOneLA ]]; then
+            cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
+            cp "$d/"{run_fast.cpp,replay_run.py,splice_raw30_cut.py,Raw30OneLCOneLARuns.lean} "$w/"
           elif [[ '${{ inputs.branch }}' == OneLCOneRB ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py,Raw30OneLCOneRBCounter.lean,Raw30OneLCOneRBSweep.lean,Raw30OneLCOneRBFAR.lean} "$w/"
@@ -170,6 +173,24 @@ jobs:
             im-results/agent32-raw30/*.tar.xz
             im-results/agent32-raw30/Raw30*.lean
           retention-days: 7
+      - name: Check 1LC/1LA recursive safe run language
+        if: inputs.diagnose_pump846 && inputs.branch == 'OneLCOneLA'
+        run: |
+          set -euo pipefail
+          cd /tmp/raw30
+          export LEAN_PATH=.:deps
+          lean -o Raw30OneLCOneLARuns.olean Raw30OneLCOneLARuns.lean 2>&1 | tee runs.log
+          if grep -Eq 'sorryAx|native_decide' runs.log; then exit 1; fi
+          grep -E "BB6[.]Agent32Raw30OneLCOneLARuns[.]never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" runs.log
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.diagnose_pump846 && inputs.branch == 'OneLCOneLA'
+        with:
+          name: raw30-onelc-onela-runs
+          path: |
+            /tmp/raw30/Raw30OneLCOneLARuns.lean
+            /tmp/raw30/Raw30OneLCOneLARuns.olean
+            /tmp/raw30/runs.log
+          retention-days: 30
       - name: Check 1LC/1RB recursive radix-four counters
         if: inputs.diagnose_pump846 && inputs.branch == 'OneLCOneRB'
         run: |
@@ -305,7 +326,7 @@ jobs:
           echo "Inspection complete; intentional nonzero exit exposes failed-job tail."
           exit 1
       - name: Kernel-check repaired Raw30Pump846 original-source nonhalting theorem
-        if: inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && inputs.branch != 'OneLBZeroLA' && inputs.branch != 'ZeroLDOneRD' && inputs.branch != 'ZeroLDOneRE' && inputs.branch != 'OneLCZeroLB' && inputs.branch != 'OneLCZeroRA' && inputs.branch != 'OneLCOneRB' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        if: inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && inputs.branch != 'OneLBZeroLA' && inputs.branch != 'ZeroLDOneRD' && inputs.branch != 'ZeroLDOneRE' && inputs.branch != 'OneLCZeroLB' && inputs.branch != 'OneLCZeroRA' && inputs.branch != 'OneLCOneRB' && inputs.branch != 'OneLCOneLA' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         env:
           LEAN_NUM_THREADS: 1
         run: |
@@ -320,7 +341,7 @@ jobs:
           if grep -Eq "sorryAx|native_decide" pump846-debug.log; then exit 1; fi
           grep -E "BB6[.]Agent32Raw30Pump846[.]never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" pump846-debug.log
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && inputs.branch != 'OneLBZeroLA' && inputs.branch != 'ZeroLDOneRE' && inputs.branch != 'OneLCZeroLB' && inputs.branch != 'OneLCZeroRA' && inputs.branch != 'OneLCOneRB' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
+        if: always() && inputs.diagnose_pump846 && inputs.branch != 'OneLBZeroRD' && inputs.branch != 'OneLBOneRD' && inputs.branch != 'OneLBZeroLA' && inputs.branch != 'ZeroLDOneRE' && inputs.branch != 'OneLCZeroLB' && inputs.branch != 'OneLCZeroRA' && inputs.branch != 'OneLCOneRB' && inputs.branch != 'OneLCOneLA' && !inputs.prepare_only && !inputs.assemble_zeroLB && !inputs.assemble_shards
         with:
           name: raw30-pump846-source
           path: |
