@@ -1,12 +1,12 @@
 "use strict";
 // Sound finite abstraction of F126 normalized sections; a failed check is not a halt.
-function createModel(K=10){
- if(K<8||K%2)throw Error("K must be even and >=8");
- const C=K+2,BASE=4+C*C,S=2,E=3;
+function createModel(K=10,M=2){
+ if(K<8||M<2||M%2||K%M)throw Error("K must be >=8 and divisible by the even modulus M");
+ const C=K+M,BASE=4+C*C,S=2,E=3;
  const pair=(g,x)=>4+C*g+x,decode=t=>[Math.floor((t-4)/C),(t-4)%C];
- const cls=n=>n<K?n:K+(n%2),big=n=>n>=K;
- function shift(a,d){let l=a+d;if(l<0)throw Error("negative");if(!big(a))return [cls(l)];let o=[];for(let i=l;i<K;i+=2)o.push(i);o.push(K+l%2);return o}
- function add(a,b){if(!big(a)&&!big(b))return [cls(a+b)];let l=a+b,o=[];for(let i=l;i<K;i+=2)o.push(i);o.push(K+l%2);return o}
+ const cls=n=>n<K?n:K+(n%M),big=n=>n>=K;
+ function shift(a,d){let l=a+d;if(l<0)throw Error("negative");if(!big(a))return [cls(l)];let o=[];for(let i=l;i<K;i+=M)o.push(i);o.push(K+l%M);return o}
+ function add(a,b){if(!big(a)&&!big(b))return [cls(a+b)];let l=a+b,o=[];for(let i=l;i<K;i+=M)o.push(i);o.push(K+l%M);return o}
  // g=-1 is a head accumulator; a then denotes parity only. Otherwise a is a length class.
  const key=s=>s.z?String(s.z):[s.m,s.n,s.p,s.g,s.a].join(",");
  const init=h=>[0,1].map(p=>({m:h,n:-2,p,g:-1,a:0,z:0}));
@@ -55,7 +55,7 @@ function createModel(K=10){
   for(let i=1;i<w.length;i++){let nz=[];for(let a of z){let r=step(a.s,w[i]);if(r.bad)bad=r.bad;for(let b of r.out)nz.push({s:b.s,e:[...a.e,...b.e]});if(nz.length>cap)throw Error("word output cap")}z=nz}
   return {bad,words:[...new Set(z.filter(a=>a.s.z===2).map(a=>a.e.join(",")))]}
  }
- return {K,C,BASE,S,E,pair,decode,cls,key,init,step,word,outputs}
+ return {K,M,C,BASE,S,E,pair,decode,cls,key,init,step,word,outputs}
 }
 
 function concrete(w){
@@ -73,10 +73,10 @@ function concrete(w){
  return out
 }
 
-function testModel(K=10,N=2000){
- const m=createModel(K);let seed=123456789,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n},safe=0,bad=0;
+function testModel(K=10,N=2000,M=2){
+ const m=createModel(K,M);let seed=123456789,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n},safe=0,bad=0;
  for(let i=0;i<N;i++){let w=[20+rand(100)];for(let j=rand(7);j>0;j--)w.push(1+rand(18),1+rand(24));let v=concrete(w),r=m.outputs(m.word(w));if(v===null){if(!r.bad)throw Error("missed unsafe "+w);bad++}else{if(!r.words.includes(m.word(v).join(",")))throw Error("missed output "+w+" -> "+v);safe++}}
- return {K,safe,bad}
+ return {K,M,safe,bad}
 }
 
 function search(K=10,k=2,nodeCap=250000,edgeCap=5000000,rounds=30){
