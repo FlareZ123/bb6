@@ -1,6 +1,6 @@
 # Raw30 / C1=0LD: exact six-hole child Covers
 
-**Current mathematical boundary (1 December 2026).** The first D1 query is at ordinary step 6. The kernel-checked first-query join (`Raw30ZeroLDJoin.lean`, run [46413993396](https://github.com/FlareZ123/bb6/actions/runs/46413993396)) closes eleven canonical ordinary choices by side cycle and retains exactly nine canonical children. Each fresh-state E choice has literal multiplicity two. Six whole-child Covers are source accepted: five at weighted bound 2000 and 1RE at 20000. All nine children are now discovery-complete, including the final hard F1-hole leaf of 1RE, which has an original-source nonhalting certificate. Whole-parent closure is still open.
+**Current mathematical boundary (1 December 2026).** The first D1 query is at ordinary step 6. The kernel-checked first-query join (`Raw30ZeroLDJoin.lean`, run [46413993396](https://github.com/FlareZ123/bb6/actions/runs/46413993396)) closes eleven canonical ordinary choices by side cycle and retains exactly nine canonical children. Each fresh-state E choice has literal multiplicity two. Eight whole-child Covers are source accepted: six at weighted bound 2000 and 1LA,1RE at 20000. All nine children are now discovery-complete, including the final hard F1-hole leaf of 1RE, which has an original-source nonhalting certificate. Whole-parent closure is still open.
 
 | D1 | Canonical cut status | Source evidence / exact candidate census |
 | --- | --- | --- |
@@ -9,8 +9,8 @@
 | 1LB | accepted Cover | [46411720966](https://github.com/FlareZ123/bb6/actions/runs/46411720966) |
 | 1RD | accepted Cover | [46417942256](https://github.com/FlareZ123/bb6/actions/runs/46417942256), artifact 15379553113, SHA-256 `fe7a619138746f3dcd1bac7498d614bcbf2ec34a49b823ce39c22b6a2a23750d` |
 | 0RE | accepted Cover | [46413009355](https://github.com/FlareZ123/bb6/actions/runs/46413009355) |
-| 1LA | candidate complete | 397217 nodes, 5997 open, 5033 ngram, 941 run, 9 block, 14 late; cancelled run 46414415053 |
-| 0LE | candidate complete | 529225 nodes, 7327 open, 6826 ngram, 493 run, 6 block, 2 late; cancelled run 46416387799 |
+| 1LA | accepted Cover | [46590732222](https://github.com/FlareZ123/bb6/actions/runs/46590732222), artifact 15460178882, bound 20000. |
+| 0LE | accepted Cover | [46659491302](https://github.com/FlareZ123/bb6/actions/runs/46659491302), artifact 15493654102, bound 2000. |
 | 1LE | candidate complete | 958561 nodes, 15913 open, 14605 ngram, 1274 run, 25 block, 9 late; run 46418342517 lost runner after 473/3694 modules (exit 143) |
 | 1RE | accepted full Cover | [46589714374](https://github.com/FlareZ123/bb6/actions/runs/46589714374), artifact 15458642637, bound 20000. 394273 nodes, 8658 open. |
 
@@ -23,7 +23,7 @@ The preceding five-child conditional composition [46585575627](https://github.co
 
 ## Next missing proof edge
 
-The six-child composition is accepted. Prioritize the three remaining exact six-hole children 1LA, 0LE, 1LE via the prepared-once resumable parallel gate. Do not rediscover their already complete candidates. The large 1LE gate failed because of runner shutdown, not a Lean theorem diagnostic. Use resumable, short dependency-closed shards rather than re-running the same monolithic build. No top-level Raw30 or Canonical37 decrement is claimed.
+The eight-child composition passed [46662226886](https://github.com/FlareZ123/bb6/actions/runs/46662226886), artifact 15494378433, SHA-256 `e08a4c6e0474618cbb16fc994eedbcaa1a2439e55c86fd4a3289b2ba3b23213e`. The only residual D1=1LE (code 18) has mass 2 × 25^6 = 488,281,250 (8%). The prepared-once parallel gate is running as 46663998761. Do not rediscover their already complete candidates. The large 1LE gate failed because of runner shutdown, not a Lean theorem diagnostic. Use resumable, short dependency-closed shards rather than re-running the same monolithic build. No top-level Raw30 or Canonical37 decrement is claimed.
 
 ## Detailed candidate rosters and historical counterevidence
 
