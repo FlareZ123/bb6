@@ -25,13 +25,27 @@ ln -sfn "$depsdir" deps; ln -sfn "$packdir" packed
 cp "$REPO/im-results/agent32-raw42/run42.py" .
 cp "$ROOT"/{emit_e0_branch.py,emit_ld_sibling.py} .
 cp "$HELP"/{group_trees.py,build_rfla.py} .
-g++ -O3 -std=c++17 "$REPO/im-results/agent1-ngram/ngram.cpp" -o ngram
-./discover "$table" "$cut" 10000 6 - - "$tag"
-awk '{print NR-1,$1}' "$tag.open" > "$tag-input.txt"
-./ngram 10 < "$tag-input.txt" > "$tag.ngram" 2> "$tag.remaining"
-python3 run42.py < "$tag.remaining" > "$tag.run" 2> "$tag.run-open"
-./ngram 12 < "$tag.run-open" > "$tag.extra-ngram" 2> "$tag.final"
-sha256sum "$tag.tsv" "$tag-input.txt" "$tag.ngram" "$tag.run" "$tag.extra-ngram" "$tag.final" > discovery.sha256
+# The pilot discovery completed; reuse its exact diagnostic artifact instead
+# of rescanning. The artifact digest identifies the whole original zip.
+if [[ "$prefix" == Raw132E01LCD10RF ]]; then
+  gh api repos/FlareZ123/bb6/actions/artifacts/15464149047/zip > "$WORK/discovery-pilot.zip"
+  echo "135e61db405840858d34018c0ffa76ddeca1dfd5c854f13fa48f7da6621e31c3  $WORK/discovery-pilot.zip" | sha256sum -c -
+  unzip -q "$WORK/discovery-pilot.zip" -d "$WORK/recovered"
+  recovered="$(find "$WORK/recovered" -type f -name "$tag.final" -printf '%h\n' | head -n 1)"
+  test -n "$recovered"
+  for f in "$tag.tsv" "$tag-input.txt" "$tag.ngram" "$tag.run" "$tag.extra-ngram" "$tag.final" discovery.sha256; do
+    cp "$recovered/$f" .
+  done
+  sha256sum -c discovery.sha256
+else
+  g++ -O3 -std=c++17 "$REPO/im-results/agent1-ngram/ngram.cpp" -o ngram
+  ./discover "$table" "$cut" 10000 6 - - "$tag"
+  awk '{print NR-1,$1}' "$tag.open" > "$tag-input.txt"
+  ./ngram 10 < "$tag-input.txt" > "$tag.ngram" 2> "$tag.remaining"
+  python3 run42.py < "$tag.remaining" > "$tag.run" 2> "$tag.run-open"
+  ./ngram 12 < "$tag.run-open" > "$tag.extra-ngram" 2> "$tag.final"
+  sha256sum "$tag.tsv" "$tag-input.txt" "$tag.ngram" "$tag.run" "$tag.extra-ngram" "$tag.final" > discovery.sha256
+fi
 wc -l "$tag.tsv" "$tag-input.txt" "$tag.ngram" "$tag.run" "$tag.extra-ngram" "$tag.final"
 cat "$tag.final"
 # The generator enforces exact roster equality. No unproved residual can
