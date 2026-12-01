@@ -58,6 +58,10 @@ struct Hierarchy : Search {
   I baseMass=0,periodMass=0;
   std::string checkpoint;
   std::vector<Stage> stages;
+  size_t fusedWidth=0,fusedBudget=0,fusedRecords=0;
+  uint64_t fusedHits=0,fusedMisses=0;
+  struct FusedEntry {std::vector<I> end; BP out;};
+  std::map<std::vector<I>,FusedEntry> fusedCache;
   std::chrono::steady_clock::time_point begin;
   I tailMass(){I z=0;for(auto x:tail)z=plus(z,x);return z;}
   void checkMass(){if(tailMass()!=plus(baseMass,times(I(periods),periodMass)))throw std::logic_error("boundary mass");}
@@ -130,6 +134,74 @@ struct Hierarchy : Search {
     b->rank.shrink_to_fit();b->u.shrink_to_fit();
     stage.put(key,x,b);return b;
   }
+  // Fused transducer of k ordinary layers. The only interlayer
+  // communication is a carry or passive addition; pending output groups
+  // are accumulated only at the final layer.
+  BP fusedRun(BP in,std::vector<I>& xs){
+    if(xs.empty())throw std::logic_error("empty fused layer");
+    I before=in->mass;for(I x:xs)before=plus(before,x);
+    auto b=std::make_shared<MBlock>();b->id=nextId++;
+    size_t reserve=in->records();for(size_t i=0;i<xs.size();++i)reserve=reserve/2+8;
+    b->rank.reserve(reserve);b->u.reserve(reserve);
+    I pending=0,total=0;
+    scans+=in->records();
+    for(size_t j=0;j<in->records();++j){
+      I u=in->u[j];
+      for(size_t i=0;i<xs.size();++i){
+        I z=plus(xs[i],u);if(xs[i]<2||z<4)throw std::logic_error("fused ordinary state");
+        bool odd=z&1;I y=plus(z,odd?3:-2)/2;
+        u=minus(z,y);xs[i]=y;
+        if(i+1==xs.size()){
+          pending=plus(pending,u);
+          if(!odd){b->rank.push_back(in->rank[j]);b->u.push_back(pending);total=plus(total,pending);pending=0;}
+          break;
+        }
+        if(odd){xs[i+1]=plus(xs[i+1],u);break;}
+      }
+    }
+    xs[0]=plus(xs[0],in->tail);b->tail=pending;b->mass=plus(total,pending);
+    I after=b->mass;for(I x:xs)after=plus(after,x);
+    if(before!=after)throw std::logic_error("fused flux");
+    b->rank.shrink_to_fit();b->u.shrink_to_fit();return b;
+  }
+  BP fusedAnchor(BP root){
+    if(fusedWidth>=tail.size())throw std::logic_error("fused width");
+    std::vector<I> key(tail.begin(),tail.begin()+fusedWidth);
+    auto it=fusedCache.find(key);
+    if(it!=fusedCache.end()){
+      ++fusedHits;std::copy(it->second.end.begin(),it->second.end.end(),tail.begin());
+      return it->second.out;
+    }
+    ++fusedMisses;auto xs=key;BP b=fusedRun(root,xs);
+    std::copy(xs.begin(),xs.end(),tail.begin());
+    if(b->records()<=fusedBudget-fusedRecords&&fusedCache.size()<100000){
+      fusedRecords+=b->records();fusedCache.emplace(std::move(key),FusedEntry{std::move(xs),b});
+    }
+    return b;
+  }
+  // Exact deterministic cross-check against the prior timed sparse
+  // transducer, including trailing passive mass and rank reconstruction.
+  void selftest(){
+    uint64_t rng=0x9e3779b97f4a7c15ULL;
+    auto r=[&](){rng^=rng<<13;rng^=rng>>7;rng^=rng<<17;return rng;};
+    for(int test=0;test<1000;++test){
+      Word w;I at=0;size_t n=1+r()%128;
+      for(size_t j=0;j<n;++j){at=plus(at,1+r()%10);w.ev.push_back({at,I(r()%300)-2,I(r()%100)});}
+      w.len=at+1+r()%7;w.tail=r()%100;
+      std::vector<I> a(1+r()%12);for(I& x:a)x=2+r()%300;
+      auto b=a;uint64_t start=work;
+      Word expected=run(w,a,w.ev.size(),start);
+      BP actual=fusedRun(convert(w),b);
+      if(a!=b||actual->tail!=expected.tail||actual->records()!=expected.ev.size())
+        throw std::logic_error("fused regression state");
+      for(size_t i=0;i<actual->records();++i){
+        auto e=expected.ev[i];
+        if(w.ev[actual->rank[i]].at!=e.at||actual->u[i]!=plus(plus(e.k,e.add),6))
+          throw std::logic_error("fused regression signal");
+      }
+    }
+    std::cout<<"1000 fused timed/mass differential tests passed"<<std::endl;
+  }
   bool upper(BP b,const Word& anchor,size_t k,I base){
     if(k>=tail.size())throw std::logic_error("upper offset");
     for(size_t j=0;j<b->records();++j){
@@ -181,7 +253,7 @@ struct Hierarchy : Search {
     }
     std::cout<<"{\"type\":\"period-boundary\",\"index\":"<<eventIndex
       <<",\"t\":\""<<dec(t)<<"\",\"periods\":"<<periods<<",\"logical\":"<<logical
-      <<",\"scans\":"<<scans<<",\"stage_stats\":[";
+      <<",\"scans\":"<<scans<<",\"fused_hits\":"<<fusedHits<<",\"fused_misses\":"<<fusedMisses<<",\"fused_records\":"<<fusedRecords<<",\"stage_stats\":[";
     bool first=true;
     for(auto& q:stages){if(!first)std::cout<<",";first=false;
       std::cout<<"["<<q.hits<<","<<q.misses<<","<<q.scans<<","<<q.records<<","<<q.evictions<<"]";}
@@ -193,6 +265,7 @@ struct Hierarchy : Search {
     else{logical=s.p.ev.size();if(!upper(convert(s.p),s.p,0,t))return;t=plus(t,s.p.len);}
     if(s.q->ev.empty()){std::cout<<"{\"type\":\"silent-anchor\"}"<<std::endl;return;}
     BP root=convert(*s.q);stages.resize(split);
+    if(fusedWidth){fusedBudget=budget;budget=0;}
     // Capacity weights favor the expensive initial layers without starving
     // later layers. Record counts exclude the fixed input and transient block.
     std::vector<double> weights;double sum=0;
@@ -202,7 +275,8 @@ struct Hierarchy : Search {
     while(periods-start<additional&&eventIndex<target&&scans<maxScans&&
       std::chrono::steady_clock::now()-begin<std::chrono::seconds(seconds)){
       BP b=root;size_t k=0;
-      for(;k<split&&k+1<tail.size();++k){b=layer(b,tail[k],stages[k]);}
+      if(fusedWidth && fusedWidth<tail.size()){b=fusedAnchor(root);k=fusedWidth;}
+      if(!fusedWidth)for(;k<split&&k+1<tail.size();++k){b=layer(b,tail[k],stages[k]);}
       if(!upper(b,*s.q,k,t))return;
       logical+=s.q->ev.size();t=plus(t,s.q->len);++periods;
       if((periods-start)%128==0)save();
@@ -214,6 +288,7 @@ struct Hierarchy : Search {
 int main(int argc,char**argv){
  try {
   Hierarchy g;g.cap=8000000;g.maxWork=12000000000ULL;
+  if(argc>1&&std::string(argv[1])=="--selftest"){g.selftest();return 0;}
   size_t depth=argc>1?std::stoull(argv[1]):71;
   if(argc>2)g.split=std::stoull(argv[2]);
   size_t budget=argc>3?std::stoull(argv[3]):120000000;
@@ -222,6 +297,8 @@ int main(int argc,char**argv){
   if(argc>6)g.checkpoint=argv[6];
   std::string resume=argc>7?argv[7]:"";
   if(argc>8)g.target=std::stoull(argv[8]);
+  if(argc>9)g.fusedWidth=std::stoull(argv[9]);
+  if(argc>10)g.maxScans=std::stoull(argv[10]);
   if(!depth||!g.split||!budget)throw std::runtime_error("zero argument");
   g.solveHierarchy(depth,resume,budget);
  }catch(const std::exception&e){std::cerr<<"STOP: "<<e.what()<<"\n";return 2;}
