@@ -1271,6 +1271,14 @@ jobs:
           for tag in "${tags[@]}"; do
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
+      - name: Generate exact affine epoch for Raw55 LF1LB hard leaves
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && (inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LBHardLeaves.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LBComplete.lean') }}
+        run: |
+          set -euo pipefail
+          cd im-results/agent9-raw55-re
+          node verify_lf1lb156_epoch.js
+          node emit_lf1lb156_lean.js
+          test -s Raw55LF1LB156Epoch.lean
       - name: Prepare newly discovered complete Raw55 LF children
         if: ${{ inputs.preparation_profile == 'coverage-generators' && (inputs.root == 'im-results/agent9-raw55-re/Raw55LF0LAComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF0LBComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LAComplete.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LBComplete.lean') }}
         env:
@@ -2578,6 +2586,12 @@ jobs:
             provenance+=(--provenance-input im-results/agent1-ngram/emit_ngram.py)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-cut.json)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55-open.txt)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF1LBHardLeaves.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LF1LBComplete.lean" ]]; then
+            provenance+=(--provenance-input im-results/agent9-raw55-re/lf1lb156_epoch_certificate.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/verify_lf1lb156_epoch.js)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/compile_lf1lb156_raw.js)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/emit_lf1lb156_lean.js)
           fi
           if [[ "$PROOF_ROOT" =~ Raw55(LF0LA|LF0LB|LF1LA|LF1LB)Complete\.lean$ ]]; then
             tag="${BASH_REMATCH[1]}"
