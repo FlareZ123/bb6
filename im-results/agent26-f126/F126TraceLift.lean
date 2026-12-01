@@ -104,7 +104,6 @@ theorem next_lift (w v : Word) (h : next w=some v) (d : Nat) :
       next hy =>
         have hflag : isReset w=false := by simp [isReset,ho,hy]
         rw [hflag]
-        simp only [if_false]
         split at h
         next hg =>
           have hv := Option.some.inj h
@@ -161,10 +160,10 @@ theorem count_lift (steps : Nat) (w v : Word) (k d : Nat)
         cases hr : isReset w
         · simp [countWalk,he,hc,hr] at h
           obtain ⟨rfl,rfl⟩ := h
-          have hs := next_lift w w' he (2^k*d)
+          have hs := next_lift w w' he (2^k'*d)
           simp only [hr,if_false] at hs
           obtain ⟨s,hpos,hsr⟩ := normalized_sound hs.toNormalized
-          obtain ⟨t,ht,htr⟩ := ih w' v k d hc
+          obtain ⟨t,ht,htr⟩ := ih w' v' k' d hc
           exact ⟨s+t,by omega,join0 hsr htr⟩
         · simp [countWalk,he,hc,hr] at h
           obtain ⟨hk,rfl⟩ := h
@@ -172,7 +171,7 @@ theorem count_lift (steps : Nat) (w v : Word) (k d : Nat)
           have hs := next_lift w w' he (2^k'*d)
           simp only [hr,if_true] at hs
           obtain ⟨s,hpos,hsr⟩ := normalized_sound hs.toNormalized
-          obtain ⟨t,ht,htr⟩ := ih w' v k' (3*d) hc
+          obtain ⟨t,ht,htr⟩ := ih w' v' k' (3*d) hc
           have h2 : 2^(k'+1)*d=2*(2^k'*d) := by rw [Nat.pow_succ]; ac_rfl
           have h3 : 3^(k'+1)*d=3^k'*(3*d) := by rw [Nat.pow_succ]; ac_rfl
           have hjoin : 3*(2^k'*d)=2^k'*(3*d) := by ac_rfl
@@ -201,7 +200,8 @@ theorem count_append (a b : Nat) (w mid v : Word) (k l : Nat)
         obtain ⟨hk,rfl⟩ := h1
         have h := ih w' k' hc
         rw [Nat.succ_add]
-        simp [countWalk,he,h,hk,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+        simp only [countWalk,he,h,Option.some.injEq,Prod.mk.injEq, and_true]
+        omega
 
 /-- At the final even-tip gate, any positive second gap guarantees an
     E0 undefined query. The tail and large coordinate are unconstrained. -/
