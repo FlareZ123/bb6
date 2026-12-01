@@ -50,8 +50,7 @@ theorem right_fresh {phase : Bool} {ns : List Nat} {L out T : List Bool}
     · refine ⟨n+y,rest,?_,?_,ha⟩
       · simp at hy ⊢
         omega
-      · rw [← List.append_assoc,← ones_add] at *
-        rw [hw]
+      · rw [hw,ones_add,List.append_assoc]
   | bCons k ns L out h ih =>
     obtain ⟨y,rest,hy,hw,ha⟩ := hg
     have Hns : ∀ m ∈ ns, 2≤m := by
@@ -95,13 +94,11 @@ theorem left_atoms {mode : Bool} {L : List Bool} {ns : List Nat}
     intro n hn
     cases g <;> simp [Gap.base,Gap.extra] at hn
     all_goals
-      rcases hn with rfl | hn
-      · omega
-      · first
-        | exact hns n hn
-        | rcases hn with rfl | hn
-          · omega
-          · exact hns n hn
+      have ha : 2≤a := hns a (by simp)
+      by_cases hm : n ∈ as
+      · exact hns n (by simp [hm])
+      · simp [hm] at hn
+        omega
 
 /-- The residual suffix records the exact source cut. A wide turn consumes
     four zeros; F1 keeps its zero but removes exactly one one. No other
