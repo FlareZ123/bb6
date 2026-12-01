@@ -142,8 +142,9 @@ def wideTurn (m : Bool) (n : Nat) (ns : List Nat) (g x : Nat) (rs : Runs) : Turn
 private theorem wide_input (g x : Nat) (rs : Runs) (hg : 4≤g) :
     tapeTail ((g,x)::rs) = zero4++(zeros (g-4)++(ones x++tapeTail rs)) := by
   have hz : zeros g=zero4++zeros (g-4) := by
-    conv_lhs => rw [show g=4+(g-4) by omega,zeros_add]
-    rfl
+    calc
+      zeros g = zeros (4+(g-4)) := congrArg zeros (by omega)
+      _ = _ := by rw [zeros_add]; rfl
   simp only [tapeTail,hz,List.append_assoc]
 
 private theorem wide_output (m : Bool) (n : Nat) (ns : List Nat)
@@ -215,8 +216,11 @@ theorem scan_sound (m : Bool) (n : Nat) (ns : List Nat) (rs : Runs)
           subst t
           have hw : tapeTail ((1,x)::rs)=[false,true]++(ones (x-1)++tapeTail rs) := by
             have he : ones x=ones 1++ones (x-1) := by
-              conv_lhs => rw [show x=1+(x-1) by omega,ones_add]
-            simp [tapeTail,he,zeros,rep,ones,List.append_assoc]
+              calc
+                ones x = ones (1+(x-1)) := congrArg ones (by omega)
+                _ = _ := ones_add _ _
+            simp only [tapeTail,he,List.append_assoc]
+            rfl
           rw [hw]
           exact .fOne _ (n::ns)
         next hx => simp at h
