@@ -47,7 +47,7 @@ on:
         default: "0"
         type: string
       affine_chunk:
-        description: Reset transitions per equality; prefix high: for high-only summaries
+        description: "Reset transitions per equality; prefix high: for high-only summaries"
         required: false
         default: "256"
         type: string
