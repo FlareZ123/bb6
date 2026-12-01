@@ -117,10 +117,12 @@ for(let i=0;i<D;i++){
   if(seed.n<=BigInt(CAP)){
     const ds=direct(seed,0n,0n);
     check(ds.x===x&&ds.b===A&&equalWord(P,ds.out),"independent direct seed");
+    checkRanks(E,seed,0n,ds.ranks);
   }
   if(cycle.n<=BigInt(CAP)){
     const dc=direct(cycle,x,A);
     check(dc.x===x&&dc.b===A&&equalWord(Q,dc.out),"independent direct cycle");
+    checkRanks(E,cycle,x,dc.ranks);
   }
   const hseed="seed"+i,hcycle="cycle"+i;
   proofs[i].push("theorem "+hseed+" : Eval (cat "+p.name+" (rep "+q.name+" "+s+")) 0 "+x+" "+A+" "+P.name+" := "+sr.proof,
@@ -158,6 +160,16 @@ function selectRank(E,w,x,j){
     if(!e&&--j===0n)return off+BigInt(i+1);
   }
   throw Error("rank select invariant");
+}
+function checkRanks(E,w,x,ranks){
+  const n=BigInt(ranks.length);
+  check(rankCount(E,w,x,w.n)===n,"full rank");
+  for(let i=0;i<32&&n>0n;i++){
+    const j=1n+(n-1n)*BigInt(i)/31n;
+    const pos=selectRank(E,w,x,j);
+    check(pos===BigInt(ranks[Number(j-1n)]),"independent rank select");
+    check(rankCount(E,w,x,pos)===j&&rankCount(E,w,x,pos-1n)===j-1n,"adjacent rank");
+  }
 }
 function count(k,details=false){let n=k+3n,res=[];
   for(const r of rows){let n0=n,short=n<=r.seed.n,m=0n,rem;
