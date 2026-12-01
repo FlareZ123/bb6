@@ -58,7 +58,7 @@ function evaluator(b){
     if(!w.n)return {x,b:0n,o:nil,proof:"(eval_nil "+x+")"};
     const key=w.id+","+x,old=memo.get(key);if(old)return old;
     let r,proof;
-    if(w.us){const d=direct(w,x,0n);scalar+=w.us.length;r={x:d.x,b:d.b,o:b.leaf(d.out)};proof="by decide"}
+    if(w.us){const d=direct(w,x,0n);scalar+=w.us.length;r={x:d.x,b:d.b,o:b.leaf(d.out)};proof="by unfold Eval; decide"}
     else{
       const l=get(w.a,x),rr=get(w.b,l.x);
       r={x:rr.x,b:rr.o.n?rr.b:l.b+rr.b,o:b.cat(l.o,b.bump(rr.o,l.b))};
