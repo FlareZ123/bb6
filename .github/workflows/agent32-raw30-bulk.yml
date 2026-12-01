@@ -6,7 +6,7 @@ on:
       branch:
         type: choice
         description: Exact Raw30/0LB or Raw30/1LB B1 child
-        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE, ZeroLDZeroLA, ZeroLDZeroLB, ZeroLDOneLB, ZeroLDOneRD, ZeroLDZeroRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, ZeroLDOneRE, OneLCZeroLB, OneLCZeroRA]
+        options: [ZeroLD, OneLC, OneLD, OneRD, ZeroLA, OneLA, ZeroRE, ZeroLE, OneRE, OneLE, OneLBZeroRD, OneLBOneRD, OneLBOneLC, OneLBOneLD, OneLBZeroLD, OneLBZeroLA, OneLBZeroRA, OneLBOneRA, OneLBZeroRE, OneLBOneLA, OneLBZeroLE, OneLBOneLE, OneLBOneRE, ZeroLDZeroLA, ZeroLDZeroLB, ZeroLDOneLB, ZeroLDOneRD, ZeroLDZeroRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, ZeroLDOneRE, OneLCZeroLB, OneLCZeroRA, OneLCZeroRB]
         default: OneRD
         required: true
       compact:
@@ -122,6 +122,9 @@ jobs:
             cp "$d/"{run_fast.cpp,replay_run.py,BlockPair.template.lean,block_pair_cert.py,check_remaining_blocks.sh,Raw30ZeroLDOneRDGrowth.lean,splice_raw30_cut.py,pair-run-certificate.js,emit_pair_run.py,check_pair_run.sh} "$w/"
             cp im-results/agent32-raw59/{MaskMap.lean,MaskBiDFA.lean,emit_mask.py} "$w/"
             cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
+          elif [[ '${{ inputs.branch }}' == OneLCZeroRB ]]; then
+            cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
+            cp "$d/"{run_fast.cpp,replay_run.py} "$w/"
           elif [[ '${{ inputs.branch }}' == OneLCZeroRA ]]; then
             cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
             cp "$d/"{run_fast.cpp,replay_run.py,Raw30OneLCZeroRAFAR.lean} "$w/"

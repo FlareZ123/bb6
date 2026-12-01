@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA]
+        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB]
         required: true
       source_ref:
         type: string

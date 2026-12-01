@@ -25,3 +25,15 @@ The exact translated cycle witness triples (start, period, direction, boundary c
 ### Final hard literal: small reflected FAR
 
 An exhaustive accessible-canonical DFA scan found a reflected three-state FAR witness, transitions [0,1,2,0,0,1], with only the distinguished halt NFA state in its zero-closure. See [Raw30OneLCZeroRAFAR.lean](Raw30OneLCZeroRAFAR.lean). The earlier bit-window, aligned block and symmetric run searches were not sufficient; this much smaller certificate supersedes speculative recurrence analysis. The exact reflected FAR theorem passed [46588920902](https://github.com/FlareZ123/bb6/actions/runs/46588920902). The entire 169901-node child Cover is still pending. The packed emitter consumes the exact literal through the manifest rather than accepting an unverified solver result.
+
+## D1=0RB discovery complete
+
+The exact root `1RB---1RC---0RD1LC1LB0RB------------` has 136521 nodes: 4468 open, 21405 last-hole, 100531 cycles, 4428 closed state, 5689 splits. Of open leaves, 4209 asymmetric NGram and 256 symmetric run/block candidates. The three exceptional literals have actual finite last-hole queries at 15044, 15872 and 16148 ordinary moves respectively:
+
+| Literal | Hole step |
+| --- | ---: |
+| `1RB1RE1RC1RA0RD1LC1LB0RB---0LF1RA1LE` | 15044 |
+| `1RB1RE1RC1RA0RD1LC1LB0RB---0LF1LB1LE` | 15872 |
+| `1RB1RE1RC1RA0RD1LC1LB0RB---0LF0LC1LE` | 16148 |
+
+A small exact ordinary-step simulator found these finite queries after FAR exhaustive d<=5 failed on all three. No nonhalting proof should be sought for them. The packed workflow regenerates last-hole witnesses with limit 20000 and consumes them at weighted bound 20000. All candidates classified; complete source proof not yet accepted.
