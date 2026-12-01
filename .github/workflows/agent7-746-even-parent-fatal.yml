@@ -41,6 +41,16 @@ on:
         required: false
         default: "0"
         type: string
+      affine_sharded_steps:
+        description: Independently kernel-checked affine root steps (0 disables)
+        required: false
+        default: "0"
+        type: string
+      affine_chunk:
+        description: Maximum reset transitions per independent kernel equality
+        required: false
+        default: "256"
+        type: string
 permissions:
   contents: read
 jobs:
@@ -85,6 +95,8 @@ jobs:
           AFFINE_EXECUTABLE: ${{ inputs.affine_executable }}
           AFFINE_ROOT_STEPS: ${{ inputs.affine_root_steps }}
           AFFINE_EXPECTED_LEVEL: ${{ inputs.affine_expected_level }}
+          AFFINE_SHARDED_STEPS: ${{ inputs.affine_sharded_steps }}
+          AFFINE_CHUNK: ${{ inputs.affine_chunk }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -170,6 +182,36 @@ jobs:
                   noaxioms=re.search(r"'BB6\.Agent10\.AffineSplit\."+name+r"' does not depend on any axioms",audit)
                   if not noaxioms and (not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}): raise RuntimeError('concrete root axiom audit failed: '+name)
                 print('PASS: concrete affine root prefix and exact fatal-index cutoff',flush=True)
+              sharded=int(os.environ.get('AFFINE_SHARDED_STEPS','0'))
+              if sharded:
+                chunk=int(os.environ.get('AFFINE_CHUNK','256'))
+                if not 1<=sharded<=10000000 or not 1<=chunk<=8192:
+                  raise ValueError('invalid sharded affine request')
+                build('AffineSharded')
+                out=pathlib.Path('affine-generated')
+                exe=pathlib.Path('/tmp/generate_affine_sharded')
+                subprocess.run(['g++','-O3','-std=c++20',str(roots[0]/'generate_affine_sharded.cpp'),'-lgmpxx','-lgmp','-o',str(exe)],check=True)
+                subprocess.run([str(exe),str(sharded),str(chunk),str(max(8192,chunk)),str(out)],check=True)
+                info=dict(line.split('=',1) for line in (out/'manifest.txt').read_text().splitlines())
+                expected=int(os.environ.get('AFFINE_EXPECTED_LEVEL','0'))
+                if expected and int(info['level'])!=expected:
+                  raise RuntimeError(f"generated level {info['level']} differs from expected {expected}")
+                env['LEAN_PATH']=str(out)+':'+env['LEAN_PATH']
+                for module in (out/'modules.txt').read_text().splitlines():
+                  if not re.fullmatch(r'AffineGenerated(?:Shard[0-9]+|Root)',module):
+                    raise RuntimeError('invalid generated module name')
+                  path=out/(module+'.lean')
+                  print('CHECK SHARD',module,flush=True)
+                  result=subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                  print(result.stdout,flush=True)
+                  result.check_returncode()
+                  if 'sorryAx' in result.stdout or 'uses sorry' in result.stdout:
+                    raise RuntimeError('generated proof uses sorry')
+                  if module=='AffineGeneratedRoot':
+                    m=re.search(r"'BB6\\.Agent10\\.AffineSplit\\.Generated\\.sharded_root_cutoff_cert' depends on axioms: \\[([^\\]]*)\\]",result.stdout,re.S)
+                    if not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}:
+                      raise RuntimeError('generated root axiom audit failed')
+                print('PASS: independently checked affine root cutoff',info,flush=True)
           elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
             build('DepthFreeSource')
             audit=subprocess.run(['lean',str(roots[0]/'DepthFreeSource.lean')],env=env,check=True,text=True,capture_output=True).stdout
@@ -229,4 +271,11 @@ jobs:
           path: |
             im-results/agent10-cascade/AffineConcreteRoot.lean
             im-results/agent10-cascade/AffineConcreteRoot.olean
+          if-no-files-found: error
+      - name: Preserve independently checked affine shards
+        if: ${{ inputs.affine_sharded_steps != '0' && inputs.affine_split_only && inputs.affine_executable }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent10-affine-sharded-${{ inputs.affine_sharded_steps }}
+          path: affine-generated/
           if-no-files-found: error
