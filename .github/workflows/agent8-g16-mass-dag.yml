@@ -74,7 +74,7 @@ jobs:
           python - <<'PY'
           import re, pathlib
           s=pathlib.Path('/tmp/result/compile.log').read_text()
-          for n in ('root_safe_depth','source_safe'):
+          for n in ('root_safe_depth','source_safe','first_live'):
               m=re.search(r"'G16MassCompGen\."+n+r"' depends on axioms: \[(.*?)\]",s)
               if not m:
                   assert "'G16MassCompGen."+n+"' does not depend on any axioms" in s,n
