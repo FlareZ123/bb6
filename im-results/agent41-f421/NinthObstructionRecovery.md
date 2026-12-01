@@ -110,3 +110,41 @@ The near list is the K-th iterate of the explicit one-round recurrence. The opaq
 Run `node im-results/agent41-f421/ninth_obstruction_cross.js` from the repository root. Tests use the independent exact compressed frontier engine (which was separately validated against literal source transitions) and saturated carry formulas. Results at commits e827505 and cad0107: six constructed scales, 10,088 principal returns checked (99 word/clock checks, 3 very long blocks skipped by the independent-check cap), 12 gadget rounds with source checks, four complete far sweeps with 156 arithmetic gadget rounds, scalar endpoint matched every round, largest symbolic sweep 44-bit. These are synthetic inputs satisfying the conditional frame, not the authentic enormous endpoint. Far sweep safety is the induction in section 4, not inferred from examples.
 
 Next: handle the first return after all represented far marks clear (including the boundary case of a unit separator), then determine whether repeated sweeps can supply a new epoch-level invariant. The authentic ninth-cycle criterion's counts remain unresolved; the complementary safe-ninth case still needs an independent long-horizon argument. A proof of F421 or of BB(6) would require substantially more.
+
+
+## 6. The complete far sweep can reach the original secondary marker
+
+A stronger source Q bound excludes the potential unit separator. In the exact source projection, let (j=|F|-2) be W's zero-head index. The crossDirect list for the secondary frame has its i-th P equal to the Q of source row i; its following Q+1 equals the P of source row i (nextPRuns_cross). For (j\ge1) the predecessor paired row has P (8\,2^{j-1} w-1), where (w\ge2) by the normalized zero step. Since (B=4\,2^j), the initial Q of W is (Bw-1\ge2B-1). If (j=0) the predecessor is the third fixed row, whose zero-step P is (24M-21-12S=36S+27\ge2B-1) (M=2(S+1), B=4). The first eight flexible cycles subtract precisely their positional threshold from W's P, leave its Q unchanged (no preceding deletions and full Q gain/trim), and preserve its rank. Thus at the ninth frame (q_W\ge2B-1). The separator after crossing has P (r'-1\ge3B-3); after (K\le2B-1) far carries it is at least (B-2\ge2). The other far P runs remain >=3. This uses the actual paired source relation, not the generic QBudget 1 1 alone.
+
+The near safety horizon also covers round K+1, since (K+1\le2B\le4B-2). Perform that round's near short drain, odd E and inner full drain. Write its clear inner list as C, leaders A,D. Let the now-clear farther list have nearest P (h_1+1\ge2). Its opaque remainder is (P0P^{y-1}stail(X,U)). The next source return has **two bridges**, not the previous single bridge: after the regular segments through the farther rows and terminal unit P, the second is (Q^{h_2}0) with (h_2=y-1\ge1), using (0P^{y-1}=Q^{y-1}0).
+
+For lists of actual-length regular segments (s=(q,p)\) with (q\ge2,p\ge1), let
+```
+I(s)=Q^q P^p
+E(s)=Z Q^q P^(p-1)
+O(s)=P^q Z Q^(p-1)
+costE(s)=8q+4p, costO(s)=4q+8p-4.
+```
+Extend each by concatenation or summation over lists. The exact two-bridge even D identity is
+```
+P^A I(ss) Q^h1 0 I(ts) Q^h2 0 I(us) Z V
+ -> P^(A+1) E(ss) Z Q^h1 O(ts) P^h2 E(us) Q V
+clock = 4A+costE(ss)+8h1+costO(ts)+4h2+costE(us)+10.
+```
+
+Proof: the even pairing of the left-scan output begins with pending bit 1. An ordinary segment entered with that pending bit emits the even pairs and keeps 1. The bridge output is (P^h1) (P^h followed by the single bit 1). Entering it with pending 1 gives (1P^h1=11Q^h), producing Z and Q^h and no pending bit. With no pending bit, regular segments emit the odd pairs; a second bridge emits P^h and restores pending 1. The final regular segment list and D turn therefore have the even alignment. The first bridge adds input length 2h+1 and right pair cost 6h+2, i.e. 8h+3; the second adds 2h+1 and 2h, i.e. 4h+1. Together with the ordinary even-return overhead 6 this gives the displayed clock. This is the source decomposition underlying F421DoubleBridge.lean (draft under targeted CI audit).
+
+Take ss to be the segments of the clear inner C with terminal P=1, ts the segments of the farther list ending at its unit P, and us the clear original secondary-tail rows before the first marked target. The original secondary-tail guard supplies (q=z\ge2,p=r\ge2). Thus the displayed identity terminates exactly at that tail marker, not at an undefined source transition. Its second even bounce clears the leading Z, leaving the following explicit **new frontier**:
+
+```
+P^(A+2) Q^(D+1) marked(dec(C))
+    Z Q^h1
+    O(ts)
+    P^(y-1) stail(X',U)
+```
+
+Here (X'=sTouch(lo)++sTarget(c)::hi) is exactly the original secondary marker decrement (same as sDecrement); the original counter has decreased by one, and its tail budget is preserved. The near list is positive, the first marked zero-P barrier has Q=h1>=1, and the farther odd-output middle has a farthest Q of zero. It is not yet a regular secondary frame. This supplies a full original-tail decrement through the ninth-cycle exception, **without assuming a return to the former regular epoch invariant**.
+
+The implementation afterSweepTail and twoBridge in ninth_obstruction_cross.js (c39e8fde) now reproduce four complete tail crossings at constructed scales. Totals: 18,284 principal returns, 111 exact word/clock checks, 7 long blocks over the independent test cap, 156 arithmetic sweep rounds, and four tail decrements. All checked word and clock equalities passed. At the authentic S the near list remains symbolic; this proves conditional existence of the crossing and the structure of the successor, not an actual evaluated authentic successor or a full nonhalting proof.
+
+The new barrier/crossed-middle shape makes the next question precise: a recursive "barrier sandwich" invariant should allow repeated original-tail decrements. The complementary no-ninth-obstruction branch and the true four event counts are still open.
