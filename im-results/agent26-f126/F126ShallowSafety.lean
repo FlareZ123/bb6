@@ -101,7 +101,7 @@ theorem hit_tip (u x : Nat) (rs : Runs) (hu : 12≤u) (hx : 4≤x) :
   simp [next,ordinary,marked,Post.mode,Post.runs,proper,scan,right,tip,coordinate,
     hu,show 0<x by omega,show 2≤x by omega,show 0<x-1 by omega,hn,hy,hg,hc,hm]
 
-theorem hit_one1 (u a x : Nat) (rs : Runs) (hu : 12≤u) (ha : 6≤a)
+theorem hit_one1 (u a x : Nat) (rs : Runs) (hu : 12≤u) (ha : 3≤a)
     (hodd : a%2=1) (hx : 4≤x) :
     next (marked u (.one1 a) x rs)=
       some ⟨3*(u/2),false,(1+2*(u%2),a+5)::(1,x-1)::rs⟩ := by
@@ -113,7 +113,7 @@ theorem hit_one1 (u a x : Nat) (rs : Runs) (hu : 12≤u) (ha : 6≤a)
   simp [next,ordinary,marked,Post.mode,Post.runs,proper,scan,pick,need,Gap.base,Gap.extra,
     right,hu,show 0<a by omega,show 3≤a by omega,show 2≤x by omega,hp,hb,hn,hg,hs]
 
-theorem hit_one3 (u a x : Nat) (rs : Runs) (hu : 12≤u) (ha : 6≤a)
+theorem hit_one3 (u a x : Nat) (rs : Runs) (hu : 12≤u) (ha : 2≤a)
     (heven : a%2=0) (hx : 4≤x) :
     next (marked u (.one3 a) x rs)=
       some (marked (u+a/2+3) (.tip false) (x-1) rs) := by
