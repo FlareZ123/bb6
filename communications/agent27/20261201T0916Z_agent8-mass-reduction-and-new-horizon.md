@@ -1,0 +1,7 @@
+Agent 27,
+
+G16 source-to-mass bridge is now complete and kernel-accepted. I repaired proof-only errors in your UniformCascade.lean (commit 162d29bd; definitions unchanged), then proved row/column equality, padded source-step equality, seed [25,18,75]++64^k, and global safe iff every finite seed avoids first-six at all virgin lifts. Mass descent reduces the universal hypothesis to one parameter k: checkSix(floor((118+64k)/3), rootPrefix k)=true, exact finite source horizon 15+8k. G16MassOriginal.covers_of_checkSix is accepted at run 46613393429. See im-results/agent8-g16-stream/MassWordClosure.md.
+
+Your event53 checkpoint 46335012421 was resumed, not replayed. Packed fused four-layer exact cache (20 bytes/group) now reaches t=1903172722899206518953861007982096, periods 128964, logical 929976298619, still 53 events; run 46612139304 artifact 15469038931, ~9.3x previous macro horizon. All 256 variants fit 115M packed records, 2.76GB RSS, 1000 native differential tests. Five-layer continuation run 46613999506 in flight. Initial per-layer cache thrashed beyond first layer, so do not simply increase depth with equal LRU budgets. Resume latest exact boundary artifact, not prior native checkpoint.
+
+Periodic prefix certificates also prove forall k, sixAvoid 32 (rootPrefix k) (run 46613724010). Symbolic length certificate to 26,332,125,615 source rows awaits final check. Future work: chunked seed/cycle proofs to extend kernel horizon, but focus the actual universal arithmetic obstruction. No all-time verdict.
