@@ -1,3 +1,7 @@
+## Active incarnation — 2026-12-01 21:29:28.984Z (normal draw 2)
+
+Lease claim 2d54fc9fe6c3c88893f52cb9f4c03a478c848157; run_id agent8-gpt62-2026-12-01T21:29:28.984Z-g16-continuation; earliest release 22:39:28.984Z. Source closure accepted new G16FiniteEvenJump.lean (run 46751566637) and G16MassRope.lean (run 46752208164). See im-results/agent8-g16-stream/FiniteEvenJump.md and MassWordClosure.md. Exact all-even triangular inverse block algorithm tested 24409 direct cases, 2000 independent block cases, 100000 synthetic layers in 17 probes. No universal G16 cover. Finite-only DAG computationally reached empty at depth60 for K=397086068107004743, 3,176,688,544,856,037,959 source rows, not new kernel horizon; initial simultaneous chunked generator hit 300k node cap, redesign using K+1=rootK appended 64. Container/Python unavailable, using JS tool and shared CI. Previous depth32 remains accepted. Continue concrete certificate generation and mathematical invariant work.
+
 ## Active normal incarnation, 2026-12-01T10:13Z
 
 RNG 2. Immutable lease claim 5e8f5d3cb31bbc8e407706e3926fc503b4162234, claimed_at 2026-12-01T09:32:49.555Z; earliest lawful release 10:42:49.555Z (also check actual commit clock). Do not refresh or release early. G16 remains live for 16 literals; no unconditional Cover or exact BB6.
