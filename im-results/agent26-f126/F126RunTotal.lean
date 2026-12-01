@@ -65,7 +65,7 @@ theorem scan_ready (m : Bool) (n : Nat) (ns : List Nat) (rs : Runs) (t : Turn)
         next h2 =>
           have he := Option.some.inj hs
           subst t
-          exact ⟨by rfl,valid_cons (by decide) (by omega) hr⟩
+          exact ⟨by change 3≤3; exact Nat.le_refl 3,valid_cons (by decide) (by omega) hr⟩
         next h2 => simp at hs
       next h1 =>
         split at hs
