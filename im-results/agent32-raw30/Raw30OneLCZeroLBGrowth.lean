@@ -42,7 +42,7 @@ theorem sweepRight (n : Nat) :
   have hs := sweepR table 2 [false] [] [true] [true] 3
     (by intro L R; rfl) n [true] []
   simp only [List.append_nil,List.nil_append] at hs
-  rw [rep_snoc [true] n] at hs
+  rw [List.append_assoc [false] (rep [true] n) [true], rep_snoc [true] n] at hs
   exact hs
 
 /-- Exact all-n growth, no bounded simulation extrapolation. -/
