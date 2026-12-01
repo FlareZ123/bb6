@@ -50,7 +50,7 @@ function makeRecovery(S,E){
   function oddD(a,b,cs,x,h,ts,U,C){
     const ds=cross(b,x,cs),tin=[],tout=[];
     let extra=4n*h;
-    for(const [q,p] of ts){tin.push(...Q(q),...P(p));tout.push(...Z,...Q(q),...P(p-1n));extra+=4n*q+8n*(p-1n)+4n}
+    for(const [q,p] of ts){tin.push(...Q(q),...P(p));tout.push(...Z,...Q(q),...P(p-1n));extra+=8n*q+4n*p}
     const V=cat(P(h),tout,Q(1n),U),cost=oddCost(a,ds,extra);
     C.test("odd D",w(a,b,cs,cat(P(x),Q(h),zero,tin,Z,U)),w(1n,a+1n,ds,V),1n,cost);
     return {a:1n,b:a+1n,cs:ds,U:V,cost};
