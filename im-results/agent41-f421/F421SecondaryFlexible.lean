@@ -193,7 +193,7 @@ theorem pOnlyDrainSafe_iff (h carry : Nat) (cs : List PC)
     guarded h cs ∧ pLower 3 (drain h carry cs).1 ↔
       pOnlyDrainSafe h (flexPValues cs) := by
   induction cs generalizing h carry with
-  | nil => simp [guarded, pOnlyDrainSafe, pLower, drain]
+  | nil => simp [MergedDrain.guarded, pOnlyDrainSafe, flexPValues, pLower, drain]
   | cons c cs ih =>
     have hqc : 2 ≤ c.q := hq c (by simp)
     have hqt : ∀ d ∈ cs, 2 ≤ d.q := by
@@ -273,9 +273,11 @@ theorem sDrainSafe_iff_pOnlyDrainSafe (cs : List PC)
     (hq : QBudget 1 1 cs) :
     sDrainSafe cs ↔
       pOnlyDrainSafe 0 ((flexPValues cs).map (fun p => p-1)) := by
-  have hqd : QBudget 0 1 (dec cs) := decQBudget 1 1 cs hq
-  have hqdec : ∀ c ∈ dec cs, 2 ≤ c.q :=
-    qBudget_allLower 0 1 hqd
+  have hqd : QBudget 1 1 (dec cs) := decQBudget 1 1 cs hq
+  have hqdec : ∀ c ∈ dec cs, 2 ≤ c.q := by
+    intro c hc
+    have hb := qBudget_allLower 1 1 hqd c hc
+    omega
   have hsafe := pOnlyDrainSafe_iff 0 0 (dec cs) hqdec
   have hdec : flexPValues (dec cs) =
       (flexPValues cs).map (fun p => p-1) := by
@@ -332,6 +334,12 @@ instance (n : Nat) (ps : List Nat) :
     Decidable (pOnlyFlexSafeIter n ps) :=
   pOnlyFlexSafeIterDecidable n ps
 
+theorem trimQ_pValues (B : Nat) (cs : List PC) :
+    (trimQ B cs).map Cell.p=cs.map Cell.p := by
+  induction cs generalizing B with
+  | nil => rfl
+  | cons c cs ih => simp [trimQ,ih]
+
 /-- The P-only successor exactly projects sFlexNext; no Q coordinate is
     needed to compute its P list or the next leading counter. -/
 theorem sFlexNext_pOnlyProjection (a b : Nat) (cs : List PC) :
@@ -348,7 +356,7 @@ theorem sFlexNext_pOnlyProjection (a b : Nat) (cs : List PC) :
   simp only [flexPValues] at hp
   simp only [flexPValues]
   rw [hp.1,hp.2]
-  simp [trimQ]
+  simp [trimQ_pValues]
 
 #print axioms pOnlyDrainProjection
 #print axioms sDrainSafe_iff_pOnlyDrainSafe
