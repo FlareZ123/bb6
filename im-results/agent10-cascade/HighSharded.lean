@@ -89,6 +89,15 @@ theorem root_odd_integral_cert (q : Summary) (h : rootResidueOK q) :
     (by omega) hm (Nat.mod_eq_of_lt hlt)
   exact ⟨y,ho,hy.symm⟩
 
+private theorem fatal_nat_bound (N : Nat) : N+4≤4*2^N := by
+  induction N with
+  | zero => decide
+  | succ N ih =>
+    rw [Nat.pow_succ]
+    have hp : 1≤2^N := Nat.one_le_pow _ _ (by decide)
+    omega
+
+
 /-- A successful final high-safe test excludes the endpoint fatal index
     as well, not only smaller levels. All claims use the original grammar. -/
 theorem root_high_cutoff_cert (p : Segment) (hc : p.Good)
@@ -114,6 +123,7 @@ theorem root_high_cutoff_cert (p : Segment) (hc : p.Good)
   have hlt : CascadeResetShield.fatal p.finish.k<u := by
     unfold Valid at hv
     unfold CascadeResetShield.fatal
+    have hbnd := fatal_nat_bound p.finish.k
     omega
   exact source_fatal_exclusion_of_path u p.finish.k hpath.toShield hlt j hj
 
