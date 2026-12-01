@@ -44,13 +44,14 @@ theorem edge_of_div (v p : Nat) (hp : 2^(v+1)≤p)
   have hc : (2^(v+1)).Coprime 3 := (show (2:Nat).Coprime 3 by decide).pow_left _
   obtain ⟨t,ht⟩ := cancel_pow2 (v+1) 3 ((p:Int)-(2:Int)^v) hc hd3
   have hb : (2:Int)^(v+1)≤(p:Int) := by exact_mod_cast hp
-  have hpos : 0<(2:Int)^v := Int.pow_pos (by decide) _
+  have hpos : 0<(2:Int)^v := Int.pow_pos (by decide : (0:Int)<2)
   rw [Int.pow_succ] at ht hb
   have ht1 : 1≤t := by
-    by_contra h
-    have hh : (2:Int)^v*2*t≤0 :=
-      Int.mul_nonpos_of_nonneg_of_nonpos (by omega) (by omega)
-    omega
+    by_cases h : 1≤t
+    · exact h
+    · have hh : (2:Int)^v*2*t≤0 :=
+        Int.mul_nonpos_of_nonneg_of_nonpos (by omega) (by omega)
+      omega
   let q := (t-1).toNat
   have hq : (q:Int)=t-1 := Int.toNat_of_nonneg (by omega)
   refine ⟨q,?_⟩
@@ -80,6 +81,7 @@ theorem path_of_affine (w : List Nat) (p c : Nat)
   induction w generalizing p c with
   | nil =>
     simp [S,L,correction] at he
+    have hcp : c=p := by exact_mod_cast he
     subst c
     exact Path.nil p
   | cons v w ih =>
@@ -101,7 +103,7 @@ theorem path_of_affine (w : List Nat) (p c : Nat)
       dsimp [D] at hfirst
       grind
     have hnonzero : (2:Int)^(v+1)≠0 := by
-      exact Int.ne_of_gt (Int.pow_pos (by decide) _)
+      exact Int.ne_of_gt (Int.pow_pos (by decide : (0:Int)<2))
     have hrest : (2:Int)^S w*(c:Int)=(L w:Int)*(b:Int)+correction w := by
       rcases Int.mul_eq_zero.mp hrestmul with hz|hz
       · exact False.elim (hnonzero hz)
