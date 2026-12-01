@@ -1,4 +1,8 @@
-# Raw30 / C1=1LC / D1=0LB: six-hole unary growth
+# Raw30 / C1=1LC: exact residual cut and six-hole growth
+
+**Current boundary:** four accepted child Covers (0RA,1LA,0RB,1RB) consumed in [46662216856](https://github.com/FlareZ123/bb6/actions/runs/46662216856), artifact 15495620876, SHA-256 `e568c9c65f7469036a29fcbeb6c1c6596ac3e7ce5dacbecc7f3d3dca14d0bc85`. The exact remaining codes are 3,15,16,17,18,19: D1=1RA,1RD,0LE,0RE,1LE,1RE; mass 10 × 25^6 = 2,441,406,250 (40%). 1LA passed [46659415824](https://github.com/FlareZ123/bb6/actions/runs/46659415824), 1RB passed [46624120081](https://github.com/FlareZ123/bb6/actions/runs/46624120081), and 0RB passed [46591672694](https://github.com/FlareZ123/bb6/actions/runs/46591672694). See [C1OneLCOneRD.md](C1OneLCOneRD.md) for the new six growth proofs. No top-level Raw30 decision yet.
+
+## D1=0LB six-hole unary growth
 
 Exact partial literal table: `1RB---1RC---0RD1LC1LB0LB------------`. Six assigned transitions, six unconstrained slots. In translated zipper notation C(L,R), L is nearest-first starting at the head, R nearest-first to the right; outside both finite lists the tape is blank. Define O(n)=1^n.
 
@@ -36,7 +40,7 @@ The exact root `1RB---1RC---0RD1LC1LB0RB------------` has 136521 nodes: 4468 ope
 | `1RB1RE1RC1RA0RD1LC1LB0RB---0LF1LB1LE` | 15872 |
 | `1RB1RE1RC1RA0RD1LC1LB0RB---0LF0LC1LE` | 16148 |
 
-A small exact ordinary-step simulator found these finite queries after FAR exhaustive d<=5 failed on all three. No nonhalting proof should be sought for them. The packed workflow regenerates last-hole witnesses with limit 20000 and consumes them at weighted bound 20000. All candidates classified; complete source proof not yet accepted.
+A small exact ordinary-step simulator found these finite queries after FAR exhaustive d<=5 failed on all three. No nonhalting proof should be sought for them. The packed workflow regenerates last-hole witnesses with limit 20000 and consumes them at weighted bound 20000. All candidates classified; the full child Cover passed 46591672694 at bound 20000.
 
 ## D1=1RB: two exact counter recurrences (source pending)
 
@@ -46,4 +50,4 @@ For both counters the canonical family at A0 has 4(n+1) consecutive ones immedia
 
 ### Last 1RB literal: periodic seven-cell sweep
 
-The remaining F1-hole machine has an exact three-phase recurrence, not chaotic growth. Let P=0000001, Q=0110101; at C0 beyond the left end, the right stack is 11 P^(n+1) S, where S cycles 001 -> 00001 -> P -> 001, and in the last phase n increases by 2. Initial section n=1,S=001 at t=297. B1 rightward sweep consumes P and pushes Q behind frame 11 in 35 steps; C0 leftward sweep consumes Q and writes P behind right frame 11100001 in 37 steps. Three right-end macros cost 63,97,115, and the final left-end macro costs 11. The respective phase costs are 72n+111, 72n+145, 72n+237. Thus k-th whole epoch has n=2k+1 and cost 432k+709. The proof uses arbitrary untouched tails and existing proved sweep lemmas; exact source [Raw30OneLCOneRBSweep.lean](Raw30OneLCOneRBSweep.lean). A five-state FAR witness is encoded in [Raw30OneLCOneRBFAR.lean](Raw30OneLCOneRBFAR.lean). Together with both accepted counter variants and the late 622 terminal, all five exceptional literals now have candidates. Full child and the new sweep/FAR source gates pending.
+The remaining F1-hole machine has an exact three-phase recurrence, not chaotic growth. Let P=0000001, Q=0110101; at C0 beyond the left end, the right stack is 11 P^(n+1) S, where S cycles 001 -> 00001 -> P -> 001, and in the last phase n increases by 2. Initial section n=1,S=001 at t=297. B1 rightward sweep consumes P and pushes Q behind frame 11 in 35 steps; C0 leftward sweep consumes Q and writes P behind right frame 11100001 in 37 steps. Three right-end macros cost 63,97,115, and the final left-end macro costs 11. The respective phase costs are 72n+111, 72n+145, 72n+237. Thus k-th whole epoch has n=2k+1 and cost 432k+709. The proof uses arbitrary untouched tails and existing proved sweep lemmas; exact source [Raw30OneLCOneRBSweep.lean](Raw30OneLCOneRBSweep.lean). A five-state FAR witness is encoded in [Raw30OneLCOneRBFAR.lean](Raw30OneLCOneRBFAR.lean). Together with both accepted counter variants and the late 622 terminal, all five exceptional literals now have candidates. The full child Cover passed 46624120081 at bound 2000.
