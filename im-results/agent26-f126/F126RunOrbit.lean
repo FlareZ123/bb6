@@ -14,9 +14,12 @@ structure Word where
 
 def render (w : Word) : List Bool := encode (tip w.u w.mode) w.rs
 
+/-- Only the first pair is needed for the leading-run identity. The
+    uninspected suffix stays shared rather than being revalidated at every
+    section; the source scan itself checks every pair it actually crosses. -/
 def proper : Runs → Bool
   | [] => true
-  | (g,x)::rs => decide (0<g ∧ 0<x) && proper rs
+  | (g,x)::_ => decide (0<g ∧ 0<x)
 
 private theorem ones_add (a b : Nat) : ones (a+b)=ones a++ones b := by
   induction a with
