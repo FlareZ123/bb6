@@ -103,7 +103,7 @@ theorem interval_bounds (ss : List Nat) (l : Nat) (b h : Int) :
     have hlast : ∀ (ws : List Nat) (a : Nat) (x : Int), x≤gateLast ws a x := by
       intro ws
       induction ws with
-      | nil => intro a x; omega
+      | nil => intro a x; simp [gateLast]
       | cons w ws ih2 =>
         intro a x
         simp only [gateLast]
