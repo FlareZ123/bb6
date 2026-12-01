@@ -69,6 +69,9 @@ jobs:
             test -n "$resume"
           fi
           /usr/bin/time -v /tmp/hierarchy "$DEPTH" "$SPLIT" "$BUDGET" "$ADDITIONAL" "$SECONDS_LIMIT" /tmp/result/checkpoint.txt "$resume" 100 "$FUSED" "$MAX_SCANS" | tee /tmp/result/trace.jsonl
+          if test -s /tmp/result/checkpoint.txt; then
+            echo "FINAL_CHECKPOINT $(tail -n1 /tmp/result/checkpoint.txt)"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
