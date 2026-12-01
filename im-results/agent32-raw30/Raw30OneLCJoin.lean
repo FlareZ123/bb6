@@ -60,9 +60,9 @@ def cut : Cut := .split 10 (3,true) (byCutMove [
 
 def frontier := residuals parent 4 cut
 
-def openMoves : List Move := [⟨false,false,0⟩,⟨true,false,0⟩,⟨false,false,1⟩,⟨true,false,1⟩,⟨true,true,3⟩,⟨false,false,4⟩,⟨false,true,4⟩,⟨true,false,4⟩,⟨true,true,4⟩]
+def openMoves : List Move := [⟨false,true,0⟩,⟨true,false,0⟩,⟨true,true,0⟩,⟨false,true,1⟩,⟨true,true,1⟩,⟨true,true,3⟩,⟨false,false,4⟩,⟨false,true,4⟩,⟨true,false,4⟩,⟨true,true,4⟩]
 
-def openCodes : List Nat := [0,2,4,6,15,16,17,18,19]
+def openCodes : List Nat := [1,2,3,5,7,15,16,17,18,19]
 
 def child (c : Nat) : PartialMachine := FAR.fromCodes (codes.set 7 c)
 
