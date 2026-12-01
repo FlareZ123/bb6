@@ -197,20 +197,30 @@ jobs:
                 if expected and int(info['level'])!=expected:
                   raise RuntimeError(f"generated level {info['level']} differs from expected {expected}")
                 env['LEAN_PATH']=str(out)+':'+env['LEAN_PATH']
-                for module in (out/'modules.txt').read_text().splitlines():
+                from concurrent.futures import ThreadPoolExecutor
+                modules=(out/'modules.txt').read_text().splitlines()
+                if not modules or modules[-1]!='AffineGeneratedRoot' or len(set(modules))!=len(modules):
+                  raise RuntimeError('invalid generated module manifest')
+                def check_shard(module):
                   if not re.fullmatch(r'AffineGenerated(?:Shard[0-9]+|Root)',module):
                     raise RuntimeError('invalid generated module name')
                   path=out/(module+'.lean')
                   print('CHECK SHARD',module,flush=True)
                   result=subprocess.run(['lean','-o',str(path.with_suffix('.olean')),str(path)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                  print(result.stdout,flush=True)
+                  print('CHECKED',module,result.stdout,flush=True)
                   result.check_returncode()
                   if 'sorryAx' in result.stdout or 'uses sorry' in result.stdout:
                     raise RuntimeError('generated proof uses sorry')
                   if module=='AffineGeneratedRoot':
-                    m=re.search(r"'BB6\\.Agent10\\.AffineSplit\\.Generated\\.sharded_root_cutoff_cert' depends on axioms: \\[([^\\]]*)\\]",result.stdout,re.S)
-                    if not m or set(x.strip() for x in m[1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}:
+                    tag="'BB6.Agent10.AffineSplit.Generated.sharded_root_cutoff_cert' depends on axioms: ["
+                    lines=[line for line in result.stdout.splitlines() if line.startswith(tag) and line.endswith(']')]
+                    if len(lines)!=1 or set(x.strip() for x in lines[0][len(tag):-1].split(',') if x.strip())-{'propext','Classical.choice','Quot.sound'}:
                       raise RuntimeError('generated root axiom audit failed')
+                workers=min(4,len(os.sched_getaffinity(0)))
+                print('independent shard workers',workers,flush=True)
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                  list(pool.map(check_shard,modules[:-1]))
+                check_shard(modules[-1])
                 print('PASS: independently checked affine root cutoff',info,flush=True)
           elif os.environ.get('DEPTH_FREE_ONLY') == 'true':
             build('DepthFreeSource')
