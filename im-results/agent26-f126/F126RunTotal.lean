@@ -65,7 +65,7 @@ theorem scan_ready (m : Bool) (n : Nat) (ns : List Nat) (rs : Runs) (t : Turn)
         next h2 =>
           have he := Option.some.inj hs
           subst t
-          exact ⟨by decide,valid_cons (by decide) (by omega) hr⟩
+          exact ⟨by rfl,valid_cons (by decide) (by omega) hr⟩
         next h2 => simp at hs
       next h1 =>
         split at hs
@@ -90,10 +90,10 @@ theorem right_prefix (phase : Bool) (buf : List Nat) (y : Nat) (rs : Runs)
     have hn : 2≤n := hb n (by simp)
     have hns : ∀ a ∈ ns, 2≤a := by intro a ha; exact hb a (by simp [ha])
     cases phase
-    · have hready : (if true then 5 else 3)≤n+y := by simp at hy ⊢; omega
+    · have hready : (if true then 5 else 3)≤n+y := by simp at hy ⊢ <;> omega
       simpa [right] using ih true (n+y) rs hready hns
     · by_cases he : n=2
-      · have hready : (if false then 5 else 3)≤y+4 := by simp at hy ⊢; omega
+      · have hready : (if false then 5 else 3)≤y+4 := by simp at hy ⊢ <;> omega
         simpa [right,he] using ih false (y+4) rs hready hns
       · obtain ⟨pre,hpre,hl,hlead⟩ := ih false 3 ((n-2,y+1)::rs) (by decide) hns
         refine ⟨pre++[(n-2,y+1)],?_,?_,?_⟩
@@ -143,10 +143,10 @@ theorem right_last (phase : Bool) (buf : List Nat) (y : Nat) (rs : Runs)
     | cons b bs =>
       have ht : (b::bs).getLast?=some n := by simpa only [List.getLast?_cons_cons] using hlast
       cases phase
-      · have hready : (if true then 5 else 3)≤a+y := by simp at hy ⊢; omega
+      · have hready : (if true then 5 else 3)≤a+y := by simp at hy ⊢ <;> omega
         simpa [right] using ih true (a+y) rs ht hready hbs
       · by_cases he : a=2
-        · have hready : (if false then 5 else 3)≤y+4 := by simp at hy ⊢; omega
+        · have hready : (if false then 5 else 3)≤y+4 := by simp at hy ⊢ <;> omega
           simpa [right,he] using ih false (y+4) rs ht hready hbs
         · simpa [right,he] using ih false 3 ((a-2,y+1)::rs) ht (by decide) hbs
 
@@ -182,12 +182,12 @@ theorem next_of_scan (w : Word) (t : Turn) (hu : 12≤w.u) (hv : Valid w.rs)
     have hne : z.1≠3 := by omega
     refine ⟨⟨coordinate z.1,z.1%2==1,z.2⟩,?_,?_,hvalid⟩
     · simp [next,hu,hproper,hordinary,hne,hg,hproper']
-    · unfold coordinate
+    · change 12≤(z.1+5)/2
       omega
   · have htail : Valid tail := by
       rw [hz] at hvalid
       exact valid_tail hvalid
-    refine ⟨⟨3*(w.u/2),false,(1+2*(w.u%2),x)::tail⟩,?_,by omega,?_⟩
+    refine ⟨⟨3*(w.u/2),false,(1+2*(w.u%2),x)::tail⟩,?_,by change 12≤3*(w.u/2); omega,?_⟩
     · simp [next,hu,hproper,hordinary,hz,show 0<x by omega]
     · exact valid_cons (by omega) (by omega) htail
 
