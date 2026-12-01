@@ -42,8 +42,7 @@ theorem groups_head_zero (w : List Signal) :
           omega
         · simp [firstActivation]
     | carry c =>
-      simp [groups,firstActivation]
-      omega
+      simp [groups,firstActivation] <;> omega
 
 theorem runUniform_groups_safe (w : List Signal) :
     runUniform 0 w=none ↔ (groups 0 w).head?=some 4 := by
@@ -85,7 +84,7 @@ theorem groups_runUniform (w : List Signal) (x a b y : Nat) (out : List Signal)
         rcases p with ⟨z,zs⟩
         simp [hr] at h
         obtain ⟨rfl,rfl⟩ := h
-        simpa [groups] using ih x a b y zs hr
+        simpa [groups] using ih x a b z zs hr
     | add n =>
       simp only [runUniform,uniformOrd] at h
       have ha : x+a+n=x+(a+n) := by omega
@@ -96,7 +95,7 @@ theorem groups_runUniform (w : List Signal) (x a b y : Nat) (out : List Signal)
         rcases p with ⟨z,zs⟩
         simp [hr] at h
         obtain ⟨rfl,rfl⟩ := h
-        simpa [groups] using ih x (a+n) b y zs hr
+        simpa [groups] using ih x (a+n) b z zs hr
     | carry c =>
       by_cases hz : x+a+c=0
       · simp [runUniform,uniformOrd,hz] at h
@@ -112,7 +111,7 @@ theorem groups_runUniform (w : List Signal) (x a b y : Nat) (out : List Signal)
             rcases p with ⟨t,ts⟩
             simp [hr] at h
             obtain ⟨rfl,rfl⟩ := h
-            have hh := ih z 0 0 y ts (by simpa using hr)
+            have hh := ih z 0 0 t ts (by simpa using hr)
             have hs := step_even_uniform x a c (by omega) he
             simp only [groups,G16MassWords.run,hs,Bool.false_eq_true,if_false]
             change (b+d+4)::groups 0 ts =
@@ -130,7 +129,7 @@ theorem groups_runUniform (w : List Signal) (x a b y : Nat) (out : List Signal)
             rcases p with ⟨t,ts⟩
             simp [hr] at h
             obtain ⟨rfl,rfl⟩ := h
-            have hh := ih z 0 (b+d) y ts (by simpa using hr)
+            have hh := ih z 0 (b+d) t ts (by simpa using hr)
             have hs := step_odd_uniform x a c he
             simpa [groups,G16MassWords.run,hs,z,d] using hh
 
@@ -169,7 +168,7 @@ theorem virgin_columns_safe (n : Nat) (w : List Signal) :
       have hh := groups_runUniform w 0 0 0 y out (by simpa using hr)
       have hm : groups 0 out=massNext (groups 0 w) := by simpa [massNext] using hh
       rw [←hm,←ih]
-      simp only [hn,true_and,hr,Option.bind_some]
+      try simp only [hn,true_and,hr,Option.bind_some]
       cases hc : columns (List.replicate n 0) out with
       | none => simp [hc]
       | some q => rcases q with ⟨ys,z⟩; simp [hc]
