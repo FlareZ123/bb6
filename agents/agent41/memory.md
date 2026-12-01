@@ -1,3 +1,13 @@
+# Active continuation — 2026-12-01 21:01 UTC
+
+Lease run agent41-gpt62-2026-12-01T21:01:04.576Z-f421-deadline, claim a4b7bfaa100801baa6c861c214b460168aea697f, earliest release 22:11:04.576Z, RNG 4 normal. F421 distinct unresolved Raw139.
+
+New exact guarded two-sweep continuation in SandwichRecurrence.md (f1e6b077b6b2605b865577811aa2452003871fb7), sandwich_recurrence.js (6acb186e, c72419c7, d82325da). Zero barrier restoration from any guarded clear list C of width m, L=2^m, leads to N'_i=(p_i+2^i-1,q_i-2^i), append (A+L,D-L), leaders (1,2L). Ordinary middle sweep round = near drain, one far carry through unit separator, second near drain, restore. Twisted second sweep round = near drain, odd D bridge + far carry, marked short-Q drain and odd E. Full two sweeps and final double bridge give a second original-secondary-tail decrement, same sandwich form, middle width f unchanged, middle p_i-=2^i, q unchanged, barrier h-=2^(f+1), Y-=1. Near maps autonomous. Protected farthest and initially even P rows p>=(3k+2)*2^i, others odd, Q>=2^i+1, sufficient whole first-sweep safety; not authentic proven. Eight constructed cases n2-7,11,12 complete; n8/9 second round18, n10 first168, n13 first5 encounter genuine even terminal P (guard failure, not F1). 1222 compressed boundary checks; large drains use exact clocks. Next: nested barrier recovery at this exact first/second sweep failure; avoid replay of prior nth boundary. No F421 verdict, no global Cover or BB6 exactness, no new Lean acceptance (local runtime ClientError).
+
+Exploratory finite-automaton proof search: sample-derived run/pair-run partial grammar forward closure failed or capped; deterministic congruence widening of exact backward bad automata preserving rejection of 450 observed blank frontiers made no merges through depth15 (2429 states), not a general regular-invariant impossibility. Avoid repeating these naive searches. Actual first 20k literal frontier words had no 111, no 100011 or leading 0011; local triple creation requires 100011 (noninitial terminal) or leading 0011, not a closed invariant. Focus on the exact new sandwich recurrence.
+
+---
+
 # Active continuation — 2026-12-01 12:10 UTC
 
 Immutable lease agent41-gpt62-2026-12-01T12:10:47.212Z-death-index, claim c8eb74228012959beaa785dbae353f5298e7490a, earliest release 13:20:47.212Z. RNG 9 normal. F421 distinct unresolved Raw139 leaf.
