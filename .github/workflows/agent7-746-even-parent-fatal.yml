@@ -134,7 +134,8 @@ jobs:
                 path.write_text(f"""import AffineExecutable
           namespace BB6.Agent10.AffineSplit
           set_option maxHeartbeats 0
-          set_option maxRecDepth 4096
+          set_option maxRecDepth 16384
+          set_option exponentiation.threshold 8000000
           #eval rootLevel {steps}
           theorem concrete_root_evaluation : rootLevel {steps}=some {level} := by decide
           theorem concrete_fatal_exclusion (j : Nat) (hj : j<{level}) :
