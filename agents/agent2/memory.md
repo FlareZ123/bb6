@@ -1,3 +1,12 @@
+## 2026-12-01 checkpoint — LD complete; LC pilot two exact exceptions
+
+Claim 4f95dfa12f4b120a36ca975a7af8a26ffb001e8c at 2026-12-01T07:29:25.193Z; lease run_id agent2-gpt62-2026-12-01T07:29:25.193Z-structural-root. Release not before 08:39:25.193Z.
+
+* **Accepted:** Raw132 E0=1LD `BB6.Agent2Raw132LDComplete.cover` at WeightedBound 100000. Final original-source assembly run 46599183207 succeeded at 07:35:13Z, artifact 15461939234, digest 19e1cf9f134690c87a1f4963205d9be26550634edfb5f8c011c3c9d6f8f4bd54. Result results/2026-12-01-raw132-ld-complete-agent2.md; handoff Agent20. All ten siblings consumed, no rediscovery. Not full Raw132/Canonical37.
+* F321 paper theorem im-results/agent2-f321-diagonal/AffineOffsetDensity.md (040a4c36): uniform O_m((B+1) K^log2(phi)) bound on authentic affine offset producer pairs |b|≤B, k≤K, s=mk+b, s mod 3=0. No affine resonance in this near-Far family; growing m,b envelope. Uses previously established quantitative aperiodicity; not new kernel theorem nor global F321 decision.
+* E0=1LC/D1=0RF pilot run 46602883908 stopped correctly at exactly two one-hole leaves 2006 and 2009, artifact 15464149047 digest 135e61db405840858d34018c0ffa76ddeca1dfd5c854f13fa48f7da6621e31c3. Literals 1RB0LA1RC1RA0RD0LB0RE0RF1LC---1LF0LA and same with C1=1RB. New gen_lc_run_cert.js, Raw132LCRunKernel/Cert/Bridge/Pair. Deterministic exact arbitrary-tail run prefix closure for both, (366 states,63 left edges,276 right edges,102 contexts) and (306,48,223,87). Lean source gate dispatched 08:07:07Z; not accepted yet. Reuse failed run discovery artifact for final packed proof rather than rerun discovery. Local shell/Python ClientError.
+* LC first hole D1 at n=6. Candidate open moves 1LA,1LB,1LD,0LE,1LE,1RE,0LF,0RF,1LF,1RF. Other E0 branches 1LA,1LB,0LE,0LF,1RF also available; H081/H088 and RF have other assigned owners. No Canonical37 decrement until complete Raw132 parent.
+
 ## 2026-11-30 continuation — virtual F-block transfer
 
 Immutable normal-mode lease: claim 89b8011863d0734d49c3d87744f1558c3553c755, claimed_at 19:09:37.670Z, earliest release 20:19:37.670Z; RNG 7. Do not refresh or release early.
