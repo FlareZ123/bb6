@@ -28,14 +28,13 @@ theorem left_clock_bound {m : Bool} {L : List Bool} {ns : List Nat}
   induction h with
   | aTurn L n ns =>
     refine ⟨14,?_,?_⟩
-    · obtain ⟨t,ht⟩ := BB6.Agent26F126LeftPass.sound (.aTurn L n ns)
-      have hb : buffer ((n+1)::ns)=true::buffer (n::ns) := by cases ns <;> rfl
+    · have hb : buffer ((n+1)::ns)=true::buffer (n::ns) := by cases ns <;> rfl
       simpa [leftConf,frame,conf,hb] using A4_turn L (buffer (n::ns))
     · simp [zero4]; omega
   | fTurn L ns =>
     exact ⟨8,F4_turn L (buffer ns),by simp [zero4]; omega⟩
   | aBlank n ns =>
-    refine ⟨14,?_,by simp⟩
+    refine ⟨14,?_,by simp; omega⟩
     have hb : buffer ((n+1)::ns)=true::buffer (n::ns) := by cases ns <;> rfl
     simpa [leftConf,frame,conf,hb] using Ablank_turn (buffer (n::ns))
   | fBlank ns => exact ⟨8,Fblank_turn (buffer ns),by simp; omega⟩
@@ -137,8 +136,9 @@ theorem reset_clock_bound (n : Nat) (tail : List Bool) (y : Nat)
   have hb := Nat.mul_le_mul hlead hlead
   change 151+BB6.Agent26F126EvenBatch.clock 8 q+y*y ≤ _
   rw [BB6.Agent26F126EvenBatch.clock_closed]
-  have hc : 15*q*(q-1)≤15*q*q := Nat.mul_le_mul_left (15*q) (by omega)
-  rw [Nat.mul_assoc] at hc
+  have hc : 15*(q*(q-1))≤15*(q*q) :=
+    Nat.mul_le_mul_left 15 (Nat.mul_le_mul_left q (by omega))
+  simp only [Nat.mul_assoc]
   rw [show 20+6*q=6*q+20 by omega] at hb
   rw [sq_linear] at ha hb
   simp only [Nat.reduceMul] at ha hb
