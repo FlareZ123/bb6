@@ -187,7 +187,7 @@ theorem three_one_actual_chain (z : Nat) :
   have hml : 82≤m := by omega
   have hzl : z≤m := by
     have hh := le_three_pow k
-    dsimp [k] at hh
+    have hkz : 250*z≤k := by dsimp [k]; omega
     omega
   have hk2 : 2≤k := by dsimp [k]; omega
   have hkEven : k%2=0 := by dsimp [k]; omega
@@ -265,7 +265,7 @@ theorem three_one_actual_chain (z : Nat) :
       have he : 8≤k*m-4 := by
         have hh := Nat.mul_le_mul hk2 hml
         omega
-      exact Nat.pow_le_pow_right (by decide) he
+      exact Nat.pow_le_pow_right (show (0:Nat)<2 by decide) he
     omega
   have hT16 : 2^(k*m)=16*T := by
     have hh : k*m=4+(k*m-4) := by omega
