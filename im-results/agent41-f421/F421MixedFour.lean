@@ -153,7 +153,7 @@ theorem secondaryFlexiblePrefix (k a b x y : Nat) (cs : List PC) (xs : List TC) 
     rw [hn] at hstep
     have hproj := sFlexNext_pOnlyProjection a b cs
     rw [hn] at hproj
-    have hP := congrArg Prod.snd hproj
+    have hP : (pOnlyFlexStep a (flexPValues cs)).2=flexPValues cs1 := congrArg Prod.snd hproj
     have hnext : pOnlyFlexSafeIter k (flexPValues cs1) := by
       rw [←hP,hf.1]
       simpa only [flexPValues,List.length_map] using hp.2
