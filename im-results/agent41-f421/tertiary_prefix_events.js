@@ -50,20 +50,20 @@ function build(K,check=false){let T=new Tree(K),xs=[{id:0,w:5n,v:4n,c:1n}],small
   for(let i=1;i<K;i++){let e=sparseStep(T,i);small+=e.small;if(check){xs=simpleStep(xs,i);if(!same(T.rows(),xs))throw Error("birth mismatch "+i)}}
   return {T,small};
 }
-function skipTo(T,t,S,check=false){let events=0,small=0,skips=0,xs=check?T.rows():null;
+function skipTo(T,t,S,check=false,onEvent=null){let events=0,small=0,skips=0,xs=check?T.rows():null;
   while(t<S&&T.ct[1]){
     let k=(T.mn[1]-2n)/3n;if(k>S-t)k=S-t;
     if(k>0n){T.apply(1,1n,-3n*k,2n*k);t+=k;skips++;if(check)for(let x of xs){x.w-=3n*k;x.v+=2n*k}}
     if(t===S)break;
-    let before=T.ct[1],e=sparseStep(T);events++;small+=e.small;t++;
+    let before=T.ct[1],e=sparseStep(T);events++;small+=e.small;t++;if(onEvent)onEvent(t,e.deleted);
     if(T.ct[1]>=before||e.deleted!==before-T.ct[1])throw Error("event must delete");
     if(check){xs=simpleStep(xs);if(!same(T.rows(),xs))throw Error("event mismatch "+t)}
   }
   return {t,events,small,skips,rows:T.rows()};
 }
-function run(K,exp,check=false){let S=(1n<<BigInt(exp))-1n;
+function run(K,exp,check=false,onEvent=null){let S=(1n<<BigInt(exp))-1n;
   if(BigInt(K-1)>S)throw Error("cutoff after target");
-  let {T,small}=build(K,check),initial=T.ct[1],s=skipTo(T,BigInt(K-1),S,check);
+  let {T,small}=build(K,check),initial=T.ct[1],s=skipTo(T,BigInt(K-1),S,check,onEvent);
   let zero=simpleStep(s.rows,null,true);
   return {K,exp,initial,buildSmall:small,...s,zero};
 }
