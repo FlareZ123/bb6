@@ -41,7 +41,7 @@ for(let i=0;i<200;i++){
   const g=createAdjacentG16();
   let w=g.leaf(1n,3n);
   for(let i=0;i<80;i++)w=g.cat(w,w);
-  const c=g.prepare(16n),lo=c.query(w,5n),hi=c.query(w,10n);
+  const c=g.prepare(32n),lo=c.query(w,5n),hi=c.query(w,10n);
   assert.equal(lo.end,5n);assert.equal(hi.end,10n);
   assert.equal(lo.out.active,2n**80n);assert.equal(hi.out.active,0n);
   assert.equal(hi.out.mass,7n*2n**80n);
