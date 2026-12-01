@@ -130,20 +130,64 @@ function makeRecovery(S,E){
     const x=E.createEngine();if(!x.equalParts(x.parts(h.U),w(0n,0n,farNew,U)))throw Error("far carry mismatch");
     return {...g,a:h.a,b:h.b,near:h.cs,far:farNew,cost:g.cost+cost,stats:C.stats()};
   }
-  return {firstBoundary,gadgetRound,shortDrain,checker,w,row};
+  // Pure arithmetic projection of one gadget round; independent of word operations.
+  // Does not evaluate the far carry or claim the opaque suffix can be crossed.
+  function gadgetScalar(cs){
+    const n=cs.length, s=i=>1n<<BigInt(i);
+    if(!n||cs[0].q!==0n)throw Error("bad farthest short-Q row");
+    let ids=[],Qbar=[],bbar=2n*s(n)-1n,carry=0n;
+    for(let i=0;i<n;i++){
+      const c=cs[i],r=c.p-2n*s(i)+1n;
+      if(!c.mark||r<0n||(i>0&&c.q<1n))throw Error("bad short-drain guard");
+      if(r===0n){carry+=c.q+s(i);continue}
+      if(r<3n)throw Error("short surviving P");
+      ids.push(i);Qbar.push(carry+c.q+s(i));carry=0n;
+    }
+    bbar+=carry;
+    if(ids[0]!==0||Qbar[0]!==1n)throw Error("farthest row must survive");
+    const m=ids.length;
+    return ids.map((i,j)=>row(cs[i].p-2n*s(i)+s(j),Qbar[j]-s(j),true))
+      .concat([row(2n*s(n)+s(m)-1n,bbar-s(m),true)]);
+  }
+  // Sufficient arithmetic certificate for the COMPLETE marked far sweep.
+  // The near list is a symbolic iterate, not evaluated when K is astronomical.
+  function sweepCertificate(g){
+    const {near,far,B}=g;
+    if(g.a!==1n||g.b!==128n||near.length!==7||B<4n||near[6].p!==127n||
+       near[0].q!==0n||near.slice(1).some(c=>c.q<1n)||near.some(c=>!c.mark))throw Error("bad initial gadget");
+    for(let i=0;i<6;i++)if(near[i].p<2n+(1n<<BigInt(i))*(4n*B-1n))throw Error("insufficient protected row budget");
+    const K=(1n<<BigInt(far.length))-1n;
+    if(!far.length||K>2n*B-1n||far.some((c,i)=>!c.mark||c.q<2n||c.p<(2n<<BigInt(i))))throw Error("bad far sweep budget");
+    const endpoint=far.map((c,i)=>row(c.p-(2n<<BigInt(i))+1n,c.q+(1n<<BigInt(i))));
+    return {rounds:K,nearSafeThrough:4n*B-2n,far:endpoint,nearInitial:near,nearRecurrence:"gadgetScalar",opaque:g.U};
+  }
+  function evaluateSweep(g,maxRounds=4096n){
+    const cert=sweepCertificate(g);if(cert.rounds>maxRounds)throw Error("symbolic sweep exceeds evaluation cap");
+    const C=checker(false);
+    for(let i=0n;i<cert.rounds;i++){
+      const scalar=gadgetScalar(g.near);
+      g=gadgetRound(g,C);
+      if(!same(scalar,g.near)||g.b!==(1n<<BigInt(g.near.length)))throw Error("gadget scalar mismatch");
+    }
+    if(!same(cert.far,g.far))throw Error("far sweep mismatch");
+    return g;
+  }
+  return {firstBoundary,gadgetRound,shortDrain,checker,w,row,gadgetScalar,sweepCertificate,evaluateSweep};
 }
 function verify(S,E){
   const A=makeRecovery(S,E),{row}=A;
-  let cases=0,returns=0,checks=0,skips=0,rounds=0,maxWidth=0;
+  let cases=0,returns=0,checks=0,skips=0,rounds=0,maxWidth=0,fullSweeps=0,sweepRounds=0,maxSymbolicBits=0;
   for(const n of [2,3,4,8,24,64]){
     const B=1n<<BigInt(n),far=Array.from({length:n},(_,i)=>{const t=1n<<BigInt(i);return row(i>=2&&i%3===2?2n*t:8n*t+5n,2n+3n*t)});
     const near=[28n,8n,80n,96n,128n].map((p,i)=>row(p*B,7n+(5n*B<<BigInt(i))));
     const C=A.checker(true,2048);
     let g=A.firstBoundary(far,row(2n*B-1n,5n*B+9n),near,128n*B-1n,192n*B+7n,48n*B+11n,64n*B+19n,[["1101011",1n]],C);
-    for(let i=0;i<2;i++){g=A.gadgetRound(g,C);rounds++;maxWidth=Math.max(maxWidth,g.near.length)}
+    const cert=A.sweepCertificate(g);maxSymbolicBits=Math.max(maxSymbolicBits,cert.rounds.toString(2).length);
+    if(n<=8){const end=A.evaluateSweep(g);fullSweeps++;sweepRounds+=Number(cert.rounds);maxWidth=Math.max(maxWidth,end.near.length)}
+    for(let i=0;i<2;i++){const scalar=A.gadgetScalar(g.near);g=A.gadgetRound(g,C);if(scalar.some((c,j)=>c.p!==g.near[j].p||c.q!==g.near[j].q))throw Error('scalar mismatch');rounds++;maxWidth=Math.max(maxWidth,g.near.length)}
     const z=C.stats();cases++;returns+=z.returns;checks+=z.checks;skips+=z.skips;
   }
-  return {cases,returns,checks,skips,rounds,maxWidth};
+  return {cases,returns,checks,skips,rounds,maxWidth,fullSweeps,sweepRounds,maxSymbolicBits};
 }
 if(typeof module!=="undefined")module.exports={makeRecovery,verify};
 if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(verify(require("./saturated_barrier.js"),require("./frontier_slp.js"))));
