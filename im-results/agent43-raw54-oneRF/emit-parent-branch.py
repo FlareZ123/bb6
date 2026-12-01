@@ -119,6 +119,39 @@ end {ns}
     (out/(module+".lean")).write_text(text)
     return module,ns,len(names)
 
+def emit_direct_cycle(out,idx,table,tree):
+    """Short whole-cylinder side cycles need no generated FAR or ledger."""
+    _,entry,period,right,bound=tree
+    assert type(right) is bool and period>0 and entry+period<=500
+    mod=f"Raw54OneRFChoiceBranch{idx:02d}"
+    ns=f"{NS}.ChoiceBranches"
+    body=f"""import ZeroLAPrefix
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace {ns}.{mod}
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent43.Raw54ZeroLA
+def p : PartialMachine := FAR.fromCodes {far_codes(table)}
+def tree : Cut := .closed (.cycle {entry} {period} {str(right).lower()} ({bound}))
+theorem checked : check {B} p 6 tree = true :=
+  (prefixCheck_eq _ _ _ _).symm.trans (by decide)
+theorem cover : Cover (WeightedBound {B}) p := Cover.leaf p (fun m hm =>
+  complete {B} p tree (by decide) (codes_nohalt _) checked (by decide) m hm)
+#print axioms cover
+end {ns}.{mod}
+"""
+    (out/(mod+".lean")).write_text(body)
+    closed=mod+"Closed"
+    (out/(closed+".lean")).write_text(f"""import {mod}
+namespace {ns}.{closed}
+open BB6Coverage BB6.Agent13BlankDelay
+theorem cover : Cover (WeightedBound {B}) {ns}.{mod}.p := {ns}.{mod}.cover
+#print axioms cover
+end {ns}.{closed}
+""")
+    print(json.dumps({"root":closed+".lean","theorem":f"{ns}.{closed}.cover",
+                      "table":table,"residual_leaves":0,"direct_cycle":tree},
+                     sort_keys=True),flush=True)
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("prepared",type=Path);p.add_argument("out",type=Path);p.add_argument("idx",type=int)
@@ -132,6 +165,9 @@ def main():
     obj=json.loads(tree_path.read_text())
     expected=ROOT[:30]+MOVES[idx]+ROOT[33:]
     assert obj["table"]==expected
+    if obj["tree"][0]=="cycle":
+        emit_direct_cycle(out,idx,expected,obj["tree"])
+        return
     ledger=json.loads((prepared/"oneRF-residuals.json").read_text())
     os.chdir(out)
     mod,ns,count=emit_ledger(out,idx,obj["tree"],ledger)
