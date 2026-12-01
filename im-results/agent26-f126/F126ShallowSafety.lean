@@ -19,12 +19,12 @@ theorem scan_long (rs : Runs) (h : Long rs) (m : Bool) (n : Nat) (ns : List Nat)
     have hx : 6≤x := hgx.2
     have hl : Long rs := by intro a ha; exact h a (by simp [ha])
     by_cases hw : 4≤g
-    · exact ⟨_,by simp [scan,hw]⟩
+    · exact ⟨wideTurn m n ns g x rs,by simp [scan,hw]⟩
     · have hcases : g=1 ∨ g=2 ∨ g=3 := by omega
       rcases hcases with rfl|rfl|rfl <;> cases m
       all_goals
         simp [scan,pick,need,show 2≤x by omega,show 3≤x by omega,show 4≤x by omega]
-        first | exact ih hl _ _ _ | exact ⟨_,rfl⟩
+        try exact ih hl _ _ _
 
 /-- A surviving marker after a shallow hit is either at the tip, or has
 one preceding complete run with gap one or three and even head mode. -/
@@ -65,22 +65,22 @@ theorem rank_zero_cross (p : Post) (x n : Nat) (rs : Runs)
   cases p with
   | tip m =>
     cases m
-    · simp [Post.mode,Post.runs,scan,pick,need,hx]
+    · exact ⟨!((x-3)%2==1),2*((x-3)/2)+Gap.a1.base,Gap.a1.extra++[n],by simp [Post.mode,Post.runs,scan,pick,need,hx]⟩
     · simp [Post.rank] at hr
   | one1 a =>
     have ha : 6≤a := hp
     have he : a%2=0 := by
-      unfold Post.rank at hr
-      split at hr <;> omega
+      change (if a%2=1 then 2 else 0)=0 at hr
+      by_cases hh : a%2=1 <;> simp [hh] at hr <;> omega
     have hpar : (a-3)%2=1 := by omega
-    simp [Post.mode,Post.runs,scan,pick,need,hx,show 3≤a by omega,hpar]
+    exact ⟨!((x-3)%2==1),2*((x-3)/2)+Gap.a1.base,Gap.a1.extra++(2*((a-3)/2)+Gap.a1.base)::(Gap.a1.extra++[n]),by simp [Post.mode,Post.runs,scan,pick,need,hx,show 3≤a by omega,hpar]⟩
   | one3 a =>
     have ha : 6≤a := hp
     have ho : a%2=1 := by
       unfold Post.rank at hr
       split at hr <;> omega
     have hpar : (a-2)%2=1 := by omega
-    simp [Post.mode,Post.runs,scan,pick,need,hx,show 2≤a by omega,hpar]
+    exact ⟨!((x-3)%2==1),2*((x-3)/2)+Gap.a1.base,Gap.a1.extra++(2*((a-2)/2)+Gap.a3.base)::(Gap.a3.extra++[n]),by simp [Post.mode,Post.runs,scan,pick,need,hx,show 2≤a by omega,hpar]⟩
 
 /-- Consequently the rank-zero marker can never cause a missing scan if
 the unprocessed tail consists of long blocks. -/
@@ -143,7 +143,9 @@ theorem next_hit_decreases (u x : Nat) (p : Post) (rs : Runs)
     · exact ⟨u+1,.tip false,hit_tip u x rs hu hx,by omega,trivial,by decide⟩
   | one1 a =>
     have ha : 6≤a := hp
-    have ho : a%2=1 := by unfold Post.rank at hr; split at hr <;> omega
+    have ho : a%2=1 := by
+      change 0<(if a%2=1 then 2 else 0) at hr
+      by_cases hh : a%2=1 <;> simp [hh] at hr <;> omega
     have hn := hit_one1 u a x rs hu ha ho hx
     by_cases h : u%2=0
     · refine ⟨3*(u/2),.one1 (a+5),?_,by omega,?_,?_⟩
@@ -159,7 +161,9 @@ theorem next_hit_decreases (u x : Nat) (p : Post) (rs : Runs)
         simp [Post.rank,ho,he]
   | one3 a =>
     have ha : 6≤a := hp
-    have he : a%2=0 := by unfold Post.rank at hr; split at hr <;> omega
+    have he : a%2=0 := by
+      change 0<(if a%2=0 then 1 else 0) at hr
+      by_cases hh : a%2=0 <;> simp [hh] at hr <;> omega
     exact ⟨u+a/2+3,.tip false,hit_one3 u a x rs hu ha he hx,by omega,trivial,by simp [Post.rank,he]⟩
 
 /-- The debt budget x≥3+rank is inductive through every further hit, so
