@@ -1,6 +1,6 @@
 # Exact finite mass-word decision by maximal all-even blocks
 
-**Status:** new paper proof and executable exact decision algorithm for every finite good G16 mass word. The source-facing [first-six criterion](MassWordClosure.md) already exists. This accelerates its finite checker; it does not prove the universal root quantifier. The accompanying Lean module is a pending check of the core one-layer equivalence, not yet a formal acceptance of the matrix algorithm.
+**Status:** new paper proof and executable exact decision algorithm for every finite good G16 mass word. The source-facing [first-six criterion](MassWordClosure.md) already exists. This accelerates its finite checker; it does not prove the universal root quantifier. The accompanying [Lean module](G16FiniteEvenJump.lean) is kernel-accepted for the core one-layer equivalence and inverse pair identities ([run 46751566637](https://github.com/FlareZ123/bb6/actions/runs/46751566637)); the full matrix algorithm is a paper proof and tested implementation.
 
 ## 1. Triangular all-even inverse
 
@@ -41,7 +41,7 @@ For k>=1 and a>0, goodness of its second group requires the second centered coor
 
     node finite-even-jump.cjs
 
-The exact functions were executed directly in the JavaScript tool runtime before committing. The deterministic test suite compared first-hit/empty depths with the direct unaccelerated transducer on 24,409 finite words (exhaustive short small words plus 2,000 seeded words), and independently compared the all-even block image and length criterion on 2,000 cases. A constructed 100,000-layer all-even prefix was jumped in 17 probes and one ordinary mixed lift, with exact empty depth 100001. The 100,000-step witness is synthetic, not an authentic source horizon. No local Lean executable was available in this invocation (runtime ClientError). The direct whole-word triangular equivalence and inverse pair identities are the intended kernel-facing core for the existing shared manual source-closure workflow.
+The exact functions were executed directly in the JavaScript tool runtime before committing. The deterministic test suite compared first-hit/empty depths with the direct unaccelerated transducer on 24,409 finite words (exhaustive short small words plus 2,000 seeded words), and independently compared the all-even block image and length criterion on 2,000 cases. A constructed 100,000-layer all-even prefix was jumped in 17 probes and one ordinary mixed lift, with exact empty depth 100001. The 100,000-step witness is synthetic, not an authentic source horizon. No local Lean executable was available in this invocation (runtime ClientError). The direct whole-word triangular equivalence and inverse pair identities are the kernel-accepted core of this method.
 
 ## 4. Authentic application and remaining obligation
 
