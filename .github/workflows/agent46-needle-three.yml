@@ -18,6 +18,7 @@ on:
           - terminal-jacobi
           - dyadic-bound
           - weighted-digits
+          - deep-cancellation
         default: all
 
 permissions:
@@ -346,3 +347,21 @@ jobs:
         with:
           name: ${{ inputs.target }}-${{ matrix.shard }}
           path: r14-window-${{ matrix.shard }}.log
+
+  deep-cancellation:
+    if: ${{ inputs.target == 'deep-cancellation' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic
+        run: |
+          set -euo pipefail
+          lean +leanprover/lean4:v4.36.0-rc2 im-results/agent46-needle-two-step/DeepCancellationArithmetic.lean | tee /tmp/deep-cancellation.log
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/deep-cancellation.log
