@@ -47,7 +47,7 @@ on:
         default: "0"
         type: string
       affine_chunk:
-        description: "Reset transitions per equality; prefix high: for high-only summaries"
+        description: "Resets per equality; high: for high-only, parallel: for four-job high-only"
         required: false
         default: "256"
         type: string
@@ -55,6 +55,7 @@ permissions:
   contents: read
 jobs:
   arithmetic:
+    if: ${{ !startsWith(inputs.affine_chunk, 'parallel:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -291,4 +292,102 @@ jobs:
         with:
           name: agent10-affine-sharded-${{ inputs.affine_sharded_steps }}
           path: affine-generated/
+          if-no-files-found: error
+
+  high-parallel-prepare:
+    if: ${{ startsWith(inputs.affine_chunk, 'parallel:') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install pinned Lean
+        run: |
+          set -eu
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate exact trace certificate and compile common dependencies
+        env:
+          STEPS: ${{ inputs.affine_sharded_steps }}
+          CHUNK: ${{ inputs.affine_chunk }}
+          EXPECTED: ${{ inputs.affine_expected_level }}
+        run: |
+          set -eu
+          lean --version
+          git rev-parse HEAD
+          python3 im-results/agent10-cascade/verify_high_parallel.py prepare --steps "$STEPS" --chunk "${CHUNK#parallel:}" --expected "$EXPECTED"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent10-high-parallel-input
+          path: high-parallel/
+          if-no-files-found: error
+  high-parallel-check:
+    needs: high-parallel-prepare
+    if: ${{ startsWith(inputs.affine_chunk, 'parallel:') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install pinned Lean
+        run: |
+          set -eu
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent10-high-parallel-input
+          path: high-parallel/
+      - name: Kernel-check assigned independent shards
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -eu
+          python3 im-results/agent10-cascade/verify_high_parallel.py check --group "$GROUP" --groups 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent10-high-parallel-shard-${{ matrix.group }}
+          path: high-parallel/shards/
+          if-no-files-found: error
+  high-parallel-join:
+    needs: [high-parallel-prepare, high-parallel-check]
+    if: ${{ startsWith(inputs.affine_chunk, 'parallel:') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install pinned Lean
+        run: |
+          set -eu
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent10-high-parallel-input
+          path: high-parallel/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent10-high-parallel-shard-*
+          merge-multiple: true
+          path: high-parallel/generated/
+      - name: Join exact summaries and audit root theorem
+        run: |
+          set -eu
+          python3 im-results/agent10-cascade/verify_high_parallel.py finish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent10-high-parallel-root-${{ inputs.affine_sharded_steps }}
+          path: high-parallel/
           if-no-files-found: error
