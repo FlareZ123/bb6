@@ -12,7 +12,7 @@ For a successful closing even exit the same conclusion holds when r>=2 and J avo
 
     n >= J - (r/2) log_2 J - o(J).
 
-These are uniform necessary conditions on genuine histories, not claims about the actual root orbit's asymptotic valuations.
+These are uniform necessary conditions on genuine histories, not claims about the actual root orbit's asymptotic valuations. The valuation-adaptive version below additionally handles linear valuation budgets and improves the finite packing bound.
 
 ## Exact input
 
@@ -91,6 +91,59 @@ By (P), log_2(A_p/B_p)>=delta J/2-o(J), so the strict signed guard A_p>B_p(2U+1)
 At the final child, the source-certified signed terminal guard excludes both direct fatality and adjacent-even fatality. This contradicts the assumed subsequence, proving the coefficient 2 for fatal histories.
 
 For the successful-even variant use the sparse primary-restart classification of PrimaryRestartLevels.md: outside its exceptional J set no primary restart can occur while guarded. The positive initial residue and ordinary propagation imply b_r>v_r for r>=2 (LongOddEvenReturn.md). The guarded successful-even resonance instead requires b_r=v_r, a contradiction. At exceptional J, the signed successful-even lemma gives A_r<=2^n(2v_r), B_r=2v_r, hence A_0<=2^n B_0 prod(s_i g_i). Insert (P) and the first-odd bounds to obtain the asserted closing-depth lower bound.
+
+## Valuation-adaptive packing and a linear-budget extension
+
+The finite bound above can be sharpened considerably. Fix a single valuation t (not all t<=T), set R=(3/2)^(t+1)=s/a, and suppose
+
+    Y>=64R,
+    8RU/X+2(t+2)<=Y/32.
+
+Then the number of selected indices of exactly that valuation is at most
+
+    (1+ceil(64RU/Y))(1+floor(12U/X+2(t+2))).            (A)
+
+In the previous difference identity divide both sides by the common coefficient a=2^(t+1). The left side is an integer multiple of min(W_(j+1),W_(i+1))>=Y/8. The right side becomes
+
+    (R-1)(v_j-v_i)+R(q_j-q_i)-2(d_j-d_i).
+
+Use bins of width Y/(64R); the modulus argument again forces exact zero. Now divide the resulting identity by R-1: since R>=3/2, R/(R-1)<=3 and 1/(R-1)<=2. Consequently the span within a bin is bounded by
+
+    v_j-v_i <=24U/X+4(t+2),
+
+independently of R. This proves (A). The valuation exponent is charged only once, and with base 3/2 rather than base 3.
+
+Define c=log_2(3/2), and for a history of r further odd exits define the truncated valuation surcharge
+
+    W_J = sum_(i<r) min(c(t_i+1), log_2 J).
+
+A stronger general necessary asymptotic inequality for fatal histories is
+
+    J <= V log_2 3 + (r/2) log_2 J + W_J/2 + o(J),     (B)
+
+on every family with r=O(J/log J) and V<=gamma J for fixed gamma<1. The error is uniform across represented prefixes under these bounds. The claim is nontrivial only below V log_2 3≈J; the assumed gamma<1 is harmless in that regime. The same inequality is necessary for a successful closing even exit with r>=2 and nonexceptional J; at exceptional J add its closing depth n to the right side.
+
+Proof of (B): the level cap gives L<=J+V+2r+O(log J) and hence U=Theta(J), U<=2v_0 eventually. Let lambda_i=log_U max(1,g_i) as before, and ell_i=log_U R_i=c(t_i+1)/log_2 U. A bad adjacent pair is one satisfying
+
+    lambda_i+lambda_(i+1)>1+min(ell_i,1)+epsilon.
+
+For fixed epsilon>0 and sufficiently large U no such pair exists when ell_i>=1-epsilon/2, since each lambda<=1+O(1/log U). All remaining bad pairs have t_i=O(log U). As before round down on a fixed grid of mesh at most epsilon/8 and cap at one: each bad pair has thresholds alpha,beta in (0,1] with alpha+beta>=1+ell_i+epsilon/2 and each threshold at least ell_i+epsilon/2. For t_i fixed, set X=U^alpha, Y=U^beta, R=U^ell_i. Then the hypotheses of (A) hold uniformly for sufficiently large U: Y/R>=U^(epsilon/2), RU/(XY)<=U^(-epsilon/2), and t_i+2=O(log U). The count in (A) is O((log U+1)U^(2+ell_i-alpha-beta))=O((log U+1)U^(1-epsilon/2)). There are O(log U) valuations and only finitely many grid pairs. Thus the total bad-pair count is o(J/log J), even if valuations are distributed adversarially.
+
+Summing the nonbad adjacent inequalities and using the O(1) bound on the lambdas for bad pairs and endpoints, for each represented prefix p<=r,
+
+    log_2 prod_(i<p) g_i
+      <= (p/2) log_2 J
+         + (1/2) sum_(i<p) min(c(t_i+1),log_2 J) + o(J).
+
+As before, the arbitrary fixed epsilon is removed by a uniform limsup argument using r=O(J/log J). In passing from log_2 U to log_2 J the accumulated error is O(r)=o(J), including for the truncated surcharge. Multiplication by the s_i contributes V_p log_2 3+o(J), where V_p is the prefix valuation sum.
+
+To justify the guard bootstrap, suppose the right side of (B), excluding o(J), is <=(1-delta)J along a subsequence. Every represented prefix uses at most its own valuation charge V_p log_2 3 and its own truncated surcharge. Hence log_2(A_p/B_p)>=delta J-o(J). At a secondary cancellation, adding log_2 s_p=(t_p+1)log_2 3 is still bounded by the *full* valuation charge V log_2 3+o(J), since V_p+t_p<=V. Thus even a linear individual outgoing valuation cannot interrupt the guarded propagation. At the final child use the same source-certified fatal guard, or the successful-even resonance and sparse early-restart classification. The contradiction proves (B), including the closing-depth variant by the ratio identity.
+
+Two explicit consequences:
+- If V<=gamma J and gamma<1/(log_2 3+c/2), then r log_2 J/J >= 2-(2log_2 3+c)gamma-o(1). Since 2log_2 3+c=3log_2 3-1, this improves the earlier depth-free coefficient 1-gamma log_2 3 for gamma<1/(2log_2 3-1).
+- If nearly all the linear valuation budget is concentrated in o(J/log J) exits while the sum over the remaining exits is o(J), then W_J=o(J), giving r log_2 J/J >= 2(1-gamma log_2 3)-o(1) for every fixed gamma<1/log_2 3. Large valuations are paid for at base 3 in the primary precision budget but cannot simultaneously incur a proportional normalized-loss surcharge.
+
+In particular the coefficient-2 theorem follows from this stronger version when V=o(J). This is an exact deterministic charging argument, not an assumed distribution of valuations.
 
 ## Consequence for research
 
