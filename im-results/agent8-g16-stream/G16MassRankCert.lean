@@ -132,7 +132,8 @@ theorem firstLive_hit_boundary (d k : Nat)
   intro h
   have hb := (prefixSafe_iff_bounded_six (k+1)).mp h
   -- A finite word is safe iff all its depths are safe.
-  have hf := (all_sixAvoid_iff_bounded (rootPrefix (k+1)) (rootPrefix_good _)).mpr hb
+  have hb' : sixAvoid ((rootPrefix (k+1)).sum/3) (rootPrefix (k+1)) := by simpa [rootPrefix_sum] using hb
+  have hf := (all_sixAvoid_iff_bounded (rootPrefix (k+1)) (rootPrefix_good _)).mpr hb'
   exact ((sixAvoid_succ_end d _).mp (hf (d+1))).2 hh
 
 #print axioms output_length_exact
