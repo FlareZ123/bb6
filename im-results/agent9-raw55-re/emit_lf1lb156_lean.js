@@ -152,7 +152,7 @@ function generate(z,raw,chunk=128){
  let all=sumJoin(parts), last="P"+(parts.length-1)+".z"+z.events.length;
  let s=header(parts.map(p=>p.name.slice(0,-5)))+
    "\ntheorem endpoint (n : Nat) : "+last+" n = family (n+1) := by\n  simp only ["+last+", family, rep, List.append_assoc, List.nil_append]\n  rfl\n"+
-   "\ntheorem growth (n : Nat) : run0 table (129982+119328*n) (family n) = some (family (n+1)) := by\n  have h := "+all.t+"\n  rw [endpoint n] at h\n  exact h\n"+
+   "\ntheorem growth (n : Nat) : run0 table (129982+119328*n) (family n) = some (family (n+1)) := by\n  have raw : run0 table (cost "+all.a+" "+all.b+" n) (P0.z0 n) = some ("+last+" n) := by\n    exact "+all.t+"\n  calc\n    run0 table (129982+119328*n) (family n) = some ("+last+" n) := raw\n    _ = some (family (n+1)) := congrArg some (endpoint n)\n"+
    "\ntheorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=\n  never_of_growth table family 19533 (fun n => 129982+119328*n) entry (by intro n; omega) growth m hm\n\n#print axioms never\n";
  files[PREFIX+"Epoch.lean"]=s+foot(NS);
  return {files,parts:parts.length,a:all.a,b:all.b};
