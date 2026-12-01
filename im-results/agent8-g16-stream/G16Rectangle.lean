@@ -26,10 +26,10 @@ theorem rows_nil (w : List Signal) : rows w []=some ([],w) := by
 /-- Fubini identity for the causal rectangle. Failure in either traversal
 means a local undefined update; the other traversal must also fail. -/
 theorem rows_cons (w : List Signal) (x : Nat) (xs : List Nat) :
-    rows w (x::xs) = do
+    rows w (x::xs) = (do
       let (y,out) ← runUniform x w
       let (ys,z) ← rows out xs
-      pure (y::ys,z) := by
+      pure (y::ys,z)) := by
   induction w generalizing x xs with
   | nil => rfl
   | cons e es ih =>
@@ -93,7 +93,7 @@ theorem row_length (xs ys : List Nat) (e z : Signal)
         rcases q with ⟨ts,g⟩
         simp [row,hu,hr] at h
         obtain ⟨rfl,rfl⟩ := h
-        simpa using ih ts f z hr
+        simpa using ih ts f g hr
 
 theorem row_zero_safe (k p : Nat) (hk : p<k) (hs : NonhitP p) :
     ∃ j, row (List.replicate k 0) (.carry p)=
@@ -167,7 +167,10 @@ theorem row_pad_safe (s : List Nat) (e : Signal) (k : Nat)
       obtain ⟨j,hj⟩ := ih (ordinary x e).2 hval.2 hsafe hb
       refine ⟨j,?_⟩
       rw [drive_cons]
-      simp [row,List.cons_append,uniformOrd_agree x e hval.1,hj]
+      rw [List.cons_append,row,uniformOrd_agree x e hval.1]
+      change (row ((y::ys)++List.replicate k 0) (ordinary x e).2).bind _ = _
+      rw [hj]
+      rfl
 
 theorem row_pad_hit (s : List Nat) (e : Signal) (k : Nat)
     (hv : Valid s) (hh : ∃ p n : Nat,(drive e s).2=some p ∧ p+2=2^n)
@@ -196,7 +199,10 @@ theorem row_pad_hit (s : List Nat) (e : Signal) (k : Nat)
         simp only [List.sum_cons] at hk ⊢
         omega
       have h := ih (ordinary x e).2 hval.2 hhit hb
-      simp [row,List.cons_append,uniformOrd_agree x e hval.1,h]
+      rw [List.cons_append,row,uniformOrd_agree x e hval.1]
+      change (row ((y::ys)++List.replicate k 0) (ordinary x e).2).bind _ = _
+      rw [h]
+      rfl
 
 #print axioms rows_columns
 #print axioms row_pad_safe
