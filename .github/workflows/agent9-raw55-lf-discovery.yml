@@ -1,16 +1,11 @@
-name: Raw55 unsolved LF subparent witness discovery
+name: Raw55 exact subparent witness discovery
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Exact unclassified F0 child
+        description: Exact unclassified canonical child (LF... or LB1C...)
         required: true
-        type: choice
-        options:
-          - LF0LA
-          - LF0LB
-          - LF1LA
-          - LF1LB
+        type: string
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -27,5 +22,5 @@ jobs:
         if: always()
         with:
           name: raw55-lf-discovery
-          path: im-results/agent9-raw55-re/lf*_discovery.json
+          path: im-results/agent9-raw55-re/*_discovery.json
           if-no-files-found: warn
