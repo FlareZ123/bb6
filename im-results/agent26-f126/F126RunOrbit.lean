@@ -81,7 +81,7 @@ theorem ordinary_sound (w : Word) (y : Nat) (rs : Runs)
         cases mode
         · have hi : render ⟨u,false,runs⟩=one4++rep pair k++tapeTail runs := by
             simp only [render,tip,Bool.false_eq_true,if_false,encode,pair_ones]
-            rw [show one4=ones 4 by rfl, ←List.append_assoc,←ones_add]
+            rw [show one4=ones 4 by rfl, ←ones_add]
             congr 1
             dsimp [k] at *
             omega
@@ -89,7 +89,7 @@ theorem ordinary_sound (w : Word) (y : Nat) (rs : Runs)
           exact .even k _ _ _ _ _ hl hr
         · have hi : render ⟨u,true,runs⟩=one3++rep pair k++tapeTail runs := by
             simp only [render,tip,if_true,encode,pair_ones]
-            rw [show one3=ones 3 by rfl,←List.append_assoc,←ones_add]
+            rw [show one3=ones 3 by rfl,←ones_add]
             congr 1
             dsimp [k] at *
             omega
