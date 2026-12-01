@@ -81,5 +81,28 @@ function selftest(){
   }
   return {cases,steps,groups,projectionChecks};
 }
-if(typeof module!=="undefined")module.exports={lifetimes,lifeStep,creditInterval,sandwichProjection,selftest};
-if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(selftest()));
+
+function powerTwoDiagnostic(max=4096){
+  const d=10;
+  let xs=[{x:1n,credit:s(68)-513n,initial:true}],out=[];
+  for(let t=1;t<=max;t++){
+    const n=xs.length;let D=0,Y=[],credit=0n,initial=false;
+    for(const a of xs){
+      credit+=a.credit;initial ||= a.initial;
+      if(a.x===1n){D++;continue}
+      Y.push({x:(a.x-1n)*s(D),credit,initial});credit=0n;initial=false;
+    }
+    Y.push({x:s(D+1),credit:credit+s(d+n+1)-1n,initial});xs=Y;
+    if((t&(t-1))===0){
+      let failed=0;
+      for(let j=0;j<xs.length;j++){
+        const a=xs[j],P=a.credit-s(d+j);
+        if(!a.initial&&P%2n===0n&&P<3n*BigInt(t)*s(d+j-1))failed++;
+      }
+      out.push({t,width:xs.length,failed});
+    }
+  }
+  return out;
+}
+if(typeof module!=="undefined")module.exports={lifetimes,lifeStep,creditInterval,sandwichProjection,selftest,powerTwoDiagnostic};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(process.argv[2]==="diagnostic"?powerTwoDiagnostic(Number(process.argv[3]||4096)):selftest()));
