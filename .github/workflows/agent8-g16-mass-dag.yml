@@ -4,11 +4,14 @@ on:
     inputs:
       mode:
         type: choice
-        options: [search, cert, explicit]
+        options: [search, cert, explicit, finite]
         default: search
       depth:
         description: Certificate depth
         default: '40'
+      k:
+        description: Adjacent finite root index K
+        default: '276820143759'
       chunk:
         description: Leaf chunk size
         default: '128'
@@ -48,7 +51,7 @@ jobs:
           path: /tmp/g16-mass-dag.jsonl
 
   cert:
-    if: inputs.mode == 'cert' || inputs.mode == 'explicit'
+    if: inputs.mode == 'cert' || inputs.mode == 'explicit' || inputs.mode == 'finite'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -65,6 +68,8 @@ jobs:
           D: ${{ inputs.depth }}
           CHUNK: ${{ inputs.chunk }}
           RANK_CAP: ${{ inputs.rank_cap }}
+          K: ${{ inputs.k }}
+          CAP: ${{ inputs.cap }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/result im-results/agent8-g16-stream/generated
@@ -73,6 +78,10 @@ jobs:
             node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-mass-cert.cjs "$G" "$D" 32 | tee /tmp/result/generate.log
             tail -n1 /tmp/result/generate.log > /tmp/result/receipt.json
             ROOT="$G/G16MassHorizon$D.lean"
+          elif [ "$MODE" = finite ]; then
+            node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-finite-rope.cjs "$G" "$D" "$K" "$CAP" | tee /tmp/result/generate.log
+            cp "$G/rope-receipt.json" /tmp/result/receipt.json
+            ROOT="$G/G16RopeHorizon.lean"
           else
             node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-compressed-cert.cjs "$G" "$D" "$CHUNK" "$RANK_CAP" | tee /tmp/result/generate.log
             cp "$G/compressed-receipt.json" /tmp/result/receipt.json
@@ -86,6 +95,8 @@ jobs:
               d=os.environ['D']
               n=json.loads(pathlib.Path('/tmp/result/receipt.json').read_text())['sourceRows']
               names=[f'G16MassDepth.root_safe_depth{d}',f'G16MassHorizon.source_safe_{n}']
+          elif os.environ['MODE']=='finite':
+              names=['G16RopeGen.'+n for n in ('root_safe_depth','source_safe','first_live')]
           else:
               names=['G16MassCompGen.'+n for n in ('root_safe_depth','source_safe','first_live')]
           for n in names:
