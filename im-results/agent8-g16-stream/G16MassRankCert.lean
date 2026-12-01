@@ -12,7 +12,7 @@ theorem represented_eq {p q w z : List Nat} (hw : Represents p q w)
   simp only [List.length_append] at he
   have hn : t.length=0 := by omega
   have ht0 : t=[] := List.length_eq_zero_iff.mp hn
-  simpa [ht0] using ht
+  simpa [ht0] using ht.symm
 
 /-- Exact rank propagation through a checked seed, a symbolic number
 of cycles, and a checked partial cycle. -/
@@ -58,7 +58,9 @@ theorem sixAvoid_succ_end (d : Nat) (w : List Nat) :
   induction d generalizing w with
   | zero => simp [sixAvoid,iter]
   | succ d ih =>
-    simp only [sixAvoid,iter,ih]
+    change (w.head?≠some 6 ∧ sixAvoid (d+1) (massNext w)) ↔
+      (w.head?≠some 6 ∧ sixAvoid d (massNext w)) ∧ (iter d (massNext w)).head?≠some 6
+    rw [ih]
     constructor
     · rintro ⟨h,hs,hh⟩
       exact ⟨⟨h,hs⟩,hh⟩
@@ -83,7 +85,7 @@ theorem next_depth_of_head (d k h : Nat)
     | cons u us =>
       simp [hw] at he
       simp only [hw,List.cons_append] at ht
-      rw [←ht] at hh
+      rw [ht] at hh
       simp at hh
       omega
   · have hp := iter_pref d (root_prefix_le k j (by omega))
@@ -94,7 +96,7 @@ theorem next_depth_of_head (d k h : Nat)
     | cons u us =>
       simp [hw] at hh
       simp only [hw,List.cons_append] at ht
-      rw [←ht] at he
+      rw [ht] at he
       simp at he
       omega
 
@@ -115,10 +117,12 @@ theorem firstLive_of_adjacent (d k : Nat)
 
 theorem firstLive_unique {d k j : Nat} (hk : FirstLive d k)
     (hj : FirstLive d j) : k=j := by
-  by_contra h
-  rcases Nat.lt_or_gt_of_ne h with h'|h'
-  · exact hk.1 (hj.2 k h')
-  · exact hj.1 (hk.2 j h')
+  by_cases h : k=j
+  · exact h
+  · exfalso
+    by_cases h' : k<j
+    · exact hk.1 (hj.2 k h')
+    · exact hj.1 (hk.2 j (by omega))
 
 /-- If all earlier heads are universally safe and this depth is born
 at k+1, the preceding k-prefix is safe at every depth. If the newborn
