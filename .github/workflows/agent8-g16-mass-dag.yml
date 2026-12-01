@@ -1,0 +1,34 @@
+name: Agent 8 G16 mass-only DAG
+on:
+  workflow_dispatch:
+    inputs:
+      cap:
+        description: Per-depth arena node cap
+        required: true
+        default: '500000'
+      shape:
+        description: Rope shape
+        type: choice
+        options: [plain, avl]
+        default: plain
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact cross-check and capped search
+        shell: bash
+        env:
+          G16_CAP: ${{ inputs.cap }}
+          G16_SHAPE: ${{ inputs.shape }}
+        run: |
+          set -o pipefail
+          node --max-old-space-size=6144 im-results/agent8-g16-stream/mass-dag-test.cjs "$G16_CAP" "$G16_SHAPE" | tee /tmp/g16-mass-dag.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g16-mass-dag
+          path: /tmp/g16-mass-dag.jsonl
