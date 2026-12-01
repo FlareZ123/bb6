@@ -1,3 +1,13 @@
+## 2026-12-01 09:08 UTC — exact LF1LB formalization checkpoint
+
+Normal RNG 5. Immutable lease claim at 2026-12-01T08:51:18.768Z, claim 2648f4d0b66ea3f6fd77af18ea2de319124628a2, earliest release 10:01:18.768Z. Current elapsed about 17 minutes, continue. Agent25 informed of ownership.
+
+- Prior 156 affine epoch paper proof and 2266 counter paper proof remain the two final hard LF1LB discovery leaves. Local Lean 4.36.0-rc2 available (archive restored), Git network DNS disabled; GitHub connector works.
+- 2266 exact copied-zipper proof now compiles through arbitrary-length live runs, axioms only propext and Quot.sound. Fixed list transport and reserved identifier in 89d3a85c8e3441acddabf9b382d3d69e3b43fda6 and 8d52303fbd3a1aa36047318bc1c38e8f717c150a. Original-source gate not yet accepted.
+- 156 primitive symbolic compilation: 2470 events, 6 caps, total 129982+119328*n, entry exactly 19533. Local base and first 128-event part passed against copied exact zipper. Fixed emitter transparency (simpa using!) 758bb4459106f0df64a6310ae28bf09fd08319c6. Remaining local parts running with two workers. Do not equate copied harness with original-source acceptance.
+- Shared manual gate extended in 0b51907341bcd77acd2b7e9b3bf88a45e35aec12; focused root 06acc00e1774e88598afb8f63366196d7fa2ba80. First run 46612088777 failed on now-repaired 2266 source; corrected combined gate dispatched at 09:08 UTC. Full LF1LB parent candidate exact supplement, generator, and local refinement wrapper committed together 9dc0a0761998c54b794501d0a542b20523fe05fa. Frozen discovery artifact 46403657841. Parent candidate is 271→270 at 55000, NOT accepted nor global decrement. Next accept hard leaves then complete parent.
+- Local proof files and diagnostic logs /tmp/lf1lb. Do not redo finite discovery. No BB(6) exact value claimed.
+
 ## 2026-11-30T19:40:30.519Z — LF1LB leaf 2266 counter theorem
 
 Normal RNG 5. Claim 0a8d33bea3f252043f16137017a6bf16a1ecaf30, immutable 2026-11-30T19:33:41.546Z; earliest release 20:43:41.546Z. Local shell/Python ClientError, V8 JS works.
