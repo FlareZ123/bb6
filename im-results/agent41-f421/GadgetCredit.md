@@ -64,3 +64,27 @@ This expresses the symbolic near list of the next sandwich entirely in terms of 
 Run `node gadget_credit.js` in this directory. The deterministic independent credit/ancestry arithmetic test covers 24 synthetic protected prefixes, 3,072 gadget rounds, 71,491 current ancestry groups, and five full post-sweep sandwich projections compared against afterSweepTail. All passed. These tests are checks of exact identities, not the proof by induction and not a computation of the authentic astronomical configuration.
 
 The remaining hard problem is a compressed lifetime/ancestry oracle at time 2^57 (even for the constructed case) or the still-larger authentic horizon. The existing lifeIter formalization and event-driven evaluator FastLifetime.md can now be reused rather than constructing a new paired evaluator. Width grows rapidly in ordinary replay; the symbolic reduction does not pretend otherwise. No F421 decision or BB(6) value is implied.
+
+## 6. A one-shot sufficient guard for the next sandwich's first sweep
+
+Let a new sandwich have near width n, odd leader a>=1, b>=3*2^n, middle width f>=2 and K=2^f-1; assume the middle and separator budgets in SandwichRecurrence. A sufficient condition for its entire initial restore and first K-round sweep is:
+
+    q_i>=2^i+1 for every initial near row;
+    p_i>=1 for every row;
+    p_i>=(3K+3)*2^i for i=0 and every even-P row.
+
+Proof: protect row zero and all even-P rows. In the first marked drain the visit cap v at old rank i is at most 2^(i+1)-1. A protected row has positive residual >=2; an unprotected row has odd P, so either deletes legally or has positive even residual >=2. If a surviving row compresses from old rank i to j, the incoming carry clock is at least 2^j-1 (each earlier survivor doubles the clock plus one, and deletion never decreases it), so its Q increases by at least 2^j. Its clear Q is therefore at least 2^i+1+2^j. This proves the strict swapped drain's Q and P budgets: each nonterminal next clear row has Q>=2^(j+1), the final leading Q is at least the initial b, and every surviving clear P>=2. The restoration formula subtracts 2^j from the clear Q, so the restored row still has Q>=2^j+1. A protected row's restored P is at least
+
+    (3K+3)*2^i - (2^(i+1)-1) + 2^j - 1
+      >= (3K+2)*2^j.
+
+An unprotected surviving row has j>=1 since row zero survives, and its restored P is odd (odd initial P minus odd visits plus 2^j-1). The new birth P is odd since a is odd and its scale L>=2; its Q>=b-L>=2L>=L+1. Thus the restored list meets the protected first-sweep invariant proved in SandwichRecurrence §3 for K rounds. No initial restore or first-sweep events need to be enumerated.
+
+For the projected next sandwich in §4, n=m, its leaders automatically meet the conditions: old gadget width >=m, so b'=2^(old width+1)+2^m>=3*2^m; a' is odd. Its initial Q rows are p^+_i; every normalized suffix row at i>=2 has p^+_i>=2^(i+1)-1>=2^i+1. Its initial P rows are q^+_(i+1). For new-only ancestry groups of positive rank these P are odd exactly for odd ancestry counts. Even groups with at least one ancestor born when the old total near width was >=i+1+f are automatically protected, because that single credit gives
+
+    P >= 2^(i+f+2)-1-2^(i+1)
+      >= (3K+3)*2^i   (f>=2).
+
+Consequently only the initial/protected-prefix exceptional groups and even-ancestry groups whose maximum ancestral old birth width is less than i+1+f require additional magnitude tests. This is a sufficient localization, not a claim that the exceptional groups satisfy the bound.
+
+For the constructed nested case, the first nine projected rows are completely explicit without any lifetime oracle: P=q_(i+1)(0), Q=p_i(0)-2^57*2^i. All nine satisfy the new sufficient guard (only row zero is protected). All normalized suffix Q satisfy it automatically; the row at index 9 involves the single initial suffix ancestor and remains to be evaluated. Beyond that only low-birth-width-gap even-ancestry groups need a P test. Thus the enormous next first sweep has been reduced to a specific ancestry/width predicate, rather than a raw paired-coordinate evolution. The second sweep still has its own near guard.
