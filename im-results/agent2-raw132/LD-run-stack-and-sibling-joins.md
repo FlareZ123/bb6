@@ -1,5 +1,7 @@
 # Raw132 / E0=1LD: exact run-stack obstruction and full candidate child coverage
 
+**Current proof boundary (1 December 2026):** The exact first-hole parent interface and all ten literal E1 child source-closure runs report success. The existing final assembly workflow is now running for the first time, [46599183207](https://github.com/FlareZ123/bb6/actions/runs/46599183207). It must import the actual artifacts and kernel-check `BB6.Agent2Raw132LDComplete.cover` before this entire seven-hole parent can be called covered at weighted bound 100,000. No Raw132 or Canonical37 decrement is claimed.
+
 ## New mathematical certificate
 
 Two actual residual transition tables (not the historical misencoded aliases):
@@ -31,14 +33,25 @@ Files:
 - `Raw132LDRunBridge.lean`: local exact primitive transitions, blank-tail equivalence, live prefix theorem.
 - `Raw132LDExactPair.lean`: final literal weighted Cover adapters.
 
-Original-source run 46324858113 compiled the kernel, certificate and bridge, but failed on the final blank rewrite. Revision af1d85a corrects the adapter; independent original-source audit 46326334942 was queued. Do not declare the final exact pair source-accepted before this audit passes.
+Original-source run 46324858113 compiled the kernel, certificate and bridge, but failed on the final blank rewrite. Revision af1d85a corrected the adapter; the independent original-source audit [46326334942](https://github.com/FlareZ123/bb6/actions/runs/46326334942) completed successfully.
 
 ## Consuming the entire E0=1LD branch
 
 Existing 1LC child accepted in 46311922666. All other nine sibling trees have been generated from the same pinned packed checker emitter (cut 5/6 respected). The complete input leaf roster is matched exactly by machine table and ID; 4,058,145 nodes, 87,271 open leaves: 82,905 NGram, 4,346 run42, 20 hard. The source-generation log has zero unmatched candidate leaves. See `LD-E1-generation.tsv` for per-child counts and discovery digests, `LD-residuals.tsv` for literal hard leaves. These counts are computational generation evidence, not a kernel accepted parent.
 
-The exact hard bank is split into per-child modules so unrelated proof failures do not block independent source builds. Each declaration is explicitly typed against literal transition codes. Aggregate audit initially failed in pre-existing 4929 and 21/44/11861 proof compositions. Corrected list/time normalization in bf17bf6/8ef4fe7, with focused local Lean tests; new original-source audit dispatched. The 0LF and 0RF source builds are 46325510529 and 46325506597.
+The exact hard bank is split into per-child modules so unrelated proof failures do not block independent source builds. Each declaration is explicitly typed against literal transition codes. The exact first-hole E1 interface at primitive step 6, with 14 immediate ordinary cycles and ten deep children, was accepted in [46358987697](https://github.com/FlareZ123/bb6/actions/runs/46358987697). The exact child source gates now all report success:
 
-`Raw132LDParent.lean` implements the first-hole E1 split at primitive step 6, immediate cycles for 14 canonical moves, and a typed ten-child interface. Initial parent audit failed because of namespace ambiguity and missing helper; corrected 54154f1, audit 46326761916. The complete assembly target `Raw132LDComplete.lean` consumes the ten child declarations. Once the parent and ten child source audits are accepted, run workflow `raw132-ld-complete.yml` with the accepted run IDs. Its script checks success and exact child names, imports all source-accepted artifacts, and axiom-audits the assembled Cover.
+| E1 | Successful source run |
+|---|---:|
+|1LA|46359081089|
+|1LB|46359085926|
+|1LC|46311922666|
+|0LE|46359075629|
+|1LE|46495137218|
+|1RE|46359115680|
+|0LF|46325510529|
+|0RF|46325506597|
+|1LF|46359110153|
+|1RF|46359091531|
 
-No full Raw132 LD parent Cover, canonical decrement or exact BB(6) value is claimed yet. Next actions: accept repaired hard bank and parent, finish pilot, dispatch remaining seven E1 roots through shared raw132-branch, then final assembly. Do not regenerate unneeded discoveries.
+The original 1LE run 46359105645 was cancelled; the later successful run 46495137218 supersedes it. The prepared `Raw132LDComplete.lean` consumes these exact ten declarations at weighted bound 100,000. The first dispatch of `raw132-ld-complete.yml` is [46599183207](https://github.com/FlareZ123/bb6/actions/runs/46599183207), with the table above and parent run 46358987697. The assembly checks source-run names, imports the actual proof objects and audits the transitive axiom profiles. Individual successful runs are not a substitute for this final join. If accepted, the resulting Cover discharges exactly E0=1LD of Raw132 (25^7 = 6,103,515,625 gross physical completions), not the full eight-hole Raw132 parent. Agent20 owns the wider Raw132 composition; deliver the final checked theorem to that owner rather than starting duplicate classification.
