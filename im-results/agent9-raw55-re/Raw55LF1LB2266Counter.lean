@@ -29,7 +29,7 @@ abbrev zeros := bits false
 theorem rep_add (P : List Bool) (a c : Nat) :
     rep P (a+c) = rep P a ++ rep P c := by
   induction a with
-  | zero => rfl
+  | zero => simp [rep]
   | succ a ih =>
     rw [Nat.succ_add]
     simp only [rep,ih,List.append_assoc]
@@ -39,10 +39,9 @@ theorem rep_units (b : Bool) (m k : Nat) :
   induction k with
   | zero => simp [rep]
   | succ k ih =>
-    rw [show m*(k+1)=m+m*k by rw [Nat.mul_succ,Nat.add_comm]]
-    rw [rep_add]
-    change bits b m ++ rep (bits b m) k = _
-    rw [ih]
+    change bits b m ++ rep (bits b m) k = bits b (m*(k+1))
+    rw [ih, show m*(k+1)=m+m*k by rw [Nat.mul_succ,Nat.add_comm]]
+    exact (rep_add [b] m (m*k)).symm
 
 /-- Scanned-inclusive right notation, translated to the exact source zipper. -/
 def atR (q : Fin 6) (L R : List Bool) : Z0 :=
@@ -73,10 +72,9 @@ theorem erase (n : Nat) (L R : List Bool) :
     change run0 table n ⟨0,ones n++L,false::R⟩ =
       some ⟨0,L,zeros (n+1)++R⟩
     have h := ih (false::R)
-    have he : zeros (n+1)++R = zeros n++false::R := by
-      rw [rep_add]
-      simp only [rep,List.append_assoc,List.nil_append]
-    simpa only [he] using h
+    have he : zeros (n+1) = zeros n++[false] := (rep_snoc [false] n).symm
+    rw [he,List.append_assoc]
+    exact h
 
 /-- The scan is in R for this generic framed rightward transfer. -/
 theorem rightSweepAt (F I O : List Bool) (k : Nat)
@@ -93,7 +91,7 @@ theorem rightSweepAt (F I O : List Bool) (k : Nat)
       simpa only [rep,List.append_assoc] using one L (rep I n++R)
     have H := join0 h1 (ih (O++L))
     rw [Nat.mul_succ,Nat.add_comm (k*n) k]
-    have he : rep O n++O++L = rep O (n+1)++L := by
+    have he : rep O n++(O++L) = rep O (n+1)++L := by
       rw [← List.append_assoc,rep_snoc]
       rfl
     simpa only [he,List.append_assoc] using H
@@ -153,6 +151,7 @@ theorem leftStage (n : Nat) (T : List Bool) :
   have h10 : run0 table 2 (atR 0 (base++rep S n) ([false,false]++header++T)) =
       some (atR 2 (left (n+1)) (header++T)) := by rfl
   rw [show 100+36*n = (((((((((10+4)+14*n)+20)+4*n)+36)+8)+14*n)+20)+4*n)+2 by omega]
+  simp only [List.append_assoc] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 ⊢
   exact join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0
     (join0 (join0 h0 h1) h2) h3) h4) h5) h6) h7) h8) h9) h10
 
@@ -196,15 +195,16 @@ theorem popAll (k : Nat) (L U : List Bool) :
     some ⟨0,false::L,zeros 10++rep eBlock (k+1)++U⟩ := by
   induction k generalizing U with
   | zero =>
-    exact join0 (pop (ones 8++false::L) U)
+    have J := join0 (pop (ones 8++false::L) U)
       (erase 9 (false::L) ([false,true,true,false,false,false]++U))
+    exact J
   | succ k ih =>
     have h0 := pop (rep mark (k+1)++ones 8++false::L) U
     have h1 := erase 5 (false::(rep mark k++ones 8++false::L))
       ([false,true,true,false,false,false]++U)
     have h2 := ih (eBlock++U)
     have J := join0 (join0 h0 h1) h2
-    have he : rep eBlock (k+1)++eBlock++U = rep eBlock (k+1+1)++U := by
+    have he : rep eBlock (k+1)++(eBlock++U) = rep eBlock (k+1+1)++U := by
       rw [← List.append_assoc,rep_snoc]
       rfl
     rw [show 15*(k+1)+19 = (10+5)+(15*k+19) by omega]
@@ -220,7 +220,8 @@ theorem oddAfter (k : Nat) (L Y : List Bool) :
     have h0 := erase 6 (false::(rep mark k++ones 8++false::L)) (ones 4++Y)
     have h1 := popAll k L (ones 4++Y)
     rw [show 15*(k+1)+10 = 6+(15*k+19) by omega]
-    exact join0 h0 h1
+    have J := join0 h0 h1
+    simpa only [List.append_assoc] using! J
 
 theorem evenAfter (k : Nat) (L Y : List Bool) :
     run0 table (13+5*k)
@@ -231,10 +232,11 @@ theorem evenAfter (k : Nat) (L Y : List Bool) :
       ones 5++rep (ones 5) k++ones 8++false::L := by
     rw [show 13+5*k=5+5*k+8 by omega]
     simp only [rep_units,rep_add,List.append_assoc]
-  have hr : zeros (13+5*k)++ones 2++Y =
+  have hr : zeros (13+5*k)++(ones 2++Y) =
       zeros 10++rep zBlock k++oBlock++Y := by
-    change zeros (13+5*k)++ones 2++Y =
-      zeros 10++rep (zeros 5) k++zeros 3++ones 2++Y
+    simp only [List.append_assoc]
+    change zeros (13+5*k)++(ones 2++Y) =
+      zeros 10++(rep (zeros 5) k++(zeros 3++(ones 2++Y)))
     rw [show 13+5*k=10+5*k+3 by omega]
     simp only [rep_units,rep_add,List.append_assoc]
   rw [hl,hr] at h
@@ -252,6 +254,7 @@ theorem evenRun (n k : Nat) (T Y : List Bool)
   have h3 := stop (rep (ones 5) k++ones 8++false::L)
   have h4 := evenAfter k L Y
   rw [show 172+36*n+36*k = (((100+36*n)+37)+31*k)+22+(13+5*k) by omega]
+  simp only [List.append_assoc] at h0 h1 h2 h3 h4 ⊢
   exact join0 (join0 (join0 (join0 h0 h1) h2) h3) h4
 
 theorem oddRun (n k : Nat) (T Y : List Bool)
@@ -266,6 +269,7 @@ theorem oddRun (n k : Nat) (T Y : List Bool)
   have h3 := stop (rep mark k++ones 8++false::L)
   have h4 := oddAfter k L Y
   rw [show 168+36*n+24*k = (((100+36*n)+37)+9*k)+21+(15*k+10) by omega]
+  simp only [List.append_assoc] at h0 h1 h2 h3 h4 ⊢
   exact join0 (join0 (join0 (join0 h0 h1) h2) h3) h4
 
 inductive OWord : List Bool → Prop
@@ -315,7 +319,7 @@ theorem closed (z : Z0) (hz : Inv z) :
         exact oStop X (false::W))
       refine ⟨168+36*n+24*k,counterFrame (n+1) (rep eBlock k++mark++W),
         by omega, ?_, ⟨n+1,_,rfl,Or.inr (EWord.more k hW)⟩⟩
-      exact hrun
+      simpa only [List.append_assoc] using! hrun
   · cases he with
     | last k =>
       have hrun := evenRun n k (ones 4) [] (by
@@ -326,8 +330,9 @@ theorem closed (z : Z0) (hz : Inv z) :
       simpa only [List.append_nil] using hrun
     | @more k W hW =>
       refine ⟨172+36*n+36*k,counterFrame (n+1) (rep zBlock k++oBlock++W),
-        by omega, evenRun n k (mark++W) W (fun X => eStop X W), ?_⟩
-      exact ⟨n+1,_,rfl,Or.inl (oddPrefix k (OWord.one hW))⟩
+        by omega, ?_, ?_⟩
+      · simpa only [List.append_assoc] using! evenRun n k (mark++W) W (fun X => eStop X W)
+      · exact ⟨n+1,_,rfl,Or.inl (by simpa only [List.append_assoc] using! oddPrefix k (OWord.one hW))⟩
 
 theorem entry : run0 table 132 ⟨0,[],[]⟩ = some (counterFrame 0 (ones 4)) := by rfl
 
