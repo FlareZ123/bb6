@@ -123,6 +123,18 @@ def generate():
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
+            if TAG == "LF1LB":
+                assert (i,kind,table) in (
+                    (156,"Epoch156","1RB0RF1RC0LB0RD1RA1LD0RE---1LF1LB1RA"),
+                    (2266,"Counter2266","1RB0LA1RC1RA0RD0RB1LD0RE1RF1LF1LB---"),
+                )
+                if kind == "Epoch156":
+                    ns, mod = "BB6.Agent9Raw55LF1LB156", "Raw55LF1LB156Epoch"
+                else:
+                    ns, mod = "BB6.Agent9Raw55LF1LB2266", "Raw55LF1LB2266Counter"
+                cert[i] = f".proven {ns}.table {ns}.never"
+                modules[i] = mod
+                continue
             if TAG == "LF0LE":
                 if kind in ("ldle", "ldre", "lfre"):
                     ns, mod, arg = "BB6.Agent9Raw55LF0LE", "Raw55LF0LEThreeSweeps", "."+kind

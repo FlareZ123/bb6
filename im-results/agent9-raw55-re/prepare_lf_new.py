@@ -8,7 +8,7 @@ base=json.loads(Path(sys.argv[2]).read_text())
 assert base["f0"]==tag[2:] and base["move"]=="1LF"
 sup=json.loads((root/"lf_new_supplement.json").read_text())[tag]
 missing=dict(base.pop("missing"))
-for kind in ("bidfa","late"):
+for kind in ("bidfa","late","counters"):
     for key,wit in sup.get(kind,{}).items():
         assert int(key) in missing and missing.pop(int(key))==wit[0]
         assert key not in base[kind]
