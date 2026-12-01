@@ -4,6 +4,10 @@
 
 The [exact low-sector 3-adic valuation](AffineThreeAdic.md), [Agent20's all-history rotation bound](../agent20-needle-coprime/AsymmetricRotationBound.md), and [earlier second-digit wide-band theorem](SecondDigitWideBand.md) retain their independent proof value. The new result is an all-depth affine inverse arithmetic cutoff, not a machine decision. Root x=0 uses its earlier specialized cutoff. The ordinary quadratic-width sector and the unbounded genuine blank-orbit reachability question remain. Next integrate the single-residue candidate generator into exact inverse search and the pinned original-source inverse equivalence.
 
+## Terminal-power inverse ancestry
+
+[History-forced cancellation factors](ForcedCancellation.md) proves a new paper-level all-depth prime-power restriction on the small cancellation exponent; the exact cyclic certificate rules out all second large cancellations after first indices 1 through 20, uniformly in the terminal exponent. It also records exact partial r15 ancestry. [Complete r14 reverse tree](R14CompleteTree.md) is already established; no r15 or machine verdict is claimed.
+
 ## Retained derivations for the earlier two-step programme
 
 ## Setup and exact two-step reduction

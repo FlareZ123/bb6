@@ -1,0 +1,267 @@
+{
+  "rows": [
+    {
+      "j": 1,
+      "L": "5",
+      "order9": "2",
+      "classes": [
+        "1"
+      ],
+      "order2": "4",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 2,
+      "L": "7",
+      "order9": "3",
+      "classes": [],
+      "order2": "3",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 3,
+      "L": "11",
+      "order9": "5",
+      "classes": [],
+      "order2": "10",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 4,
+      "L": "19",
+      "order9": "9",
+      "classes": [],
+      "order2": "18",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 5,
+      "L": "35",
+      "order9": "6",
+      "classes": [],
+      "order2": "12",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 6,
+      "L": "67",
+      "order9": "11",
+      "classes": [],
+      "order2": "66",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 7,
+      "L": "131",
+      "order9": "65",
+      "classes": [],
+      "order2": "130",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 8,
+      "L": "259",
+      "order9": "9",
+      "classes": [],
+      "order2": "36",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 9,
+      "L": "515",
+      "order9": "34",
+      "classes": [
+        "6"
+      ],
+      "order2": "204",
+      "forced": [
+        [
+          "17",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 10,
+      "L": "1027",
+      "order9": "39",
+      "classes": [],
+      "order2": "156",
+      "forced": [
+        [
+          "13",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 11,
+      "L": "2051",
+      "order9": "438",
+      "classes": [],
+      "order2": "876",
+      "forced": [],
+      "survivors": []
+    },
+    {
+      "j": 12,
+      "L": "4099",
+      "order9": "683",
+      "classes": [],
+      "order2": "4098",
+      "forced": [
+        [
+          "683",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 13,
+      "L": "8195",
+      "order9": "370",
+      "classes": [],
+      "order2": "740",
+      "forced": [
+        [
+          "5",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 14,
+      "L": "16387",
+      "order9": "195",
+      "classes": [],
+      "order2": "780",
+      "forced": [
+        [
+          "5",
+          1
+        ],
+        [
+          "13",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 15,
+      "L": "32771",
+      "order9": "3277",
+      "classes": [],
+      "order2": "32770",
+      "forced": [
+        [
+          "5",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 16,
+      "L": "65539",
+      "order9": "32769",
+      "classes": [],
+      "order2": "65538",
+      "forced": [
+        [
+          "11",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 17,
+      "L": "131075",
+      "order9": "11130",
+      "classes": [],
+      "order2": "22260",
+      "forced": [
+        [
+          "5",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 18,
+      "L": "262147",
+      "order9": "43691",
+      "classes": [
+        "30297"
+      ],
+      "order2": "262146",
+      "forced": [
+        [
+          "43691",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 19,
+      "L": "524291",
+      "order9": "31150",
+      "classes": [],
+      "order2": "62300",
+      "forced": [
+        [
+          "5",
+          2
+        ],
+        [
+          "7",
+          1
+        ]
+      ],
+      "survivors": []
+    },
+    {
+      "j": 20,
+      "L": "1048579",
+      "order9": "1377",
+      "classes": [],
+      "order2": "2754",
+      "forced": [],
+      "survivors": []
+    }
+  ],
+  "r15": {
+    "N": "205891132094649",
+    "a": "102945566047327",
+    "n": "3088366981419810",
+    "terminal": {
+      "through": 5000,
+      "parents": [
+        "3"
+      ]
+    },
+    "feeder": {
+      "through": 5000,
+      "parents": []
+    },
+    "index3Child": {
+      "through": 10000,
+      "parents": []
+    }
+  }
+}
