@@ -28,8 +28,16 @@ theorem rootSecond2 : run0 table 8126501 (big 1015808 (rep ZB 20++S))=
 
 theorem rootMarkedStart : run0 table 2063780550533 ⟨0,[],[]⟩=
     some (a 0 (U++(rep ZB (338602+1)++(M++(rep ZB (18+1)++S))))) := by
-  exact join0 (join0 (join0 (join0 (join0 (join0 rootSeed rootFill0) rootOverflow0)
-    rootSecond0) rootFill1) rootOverflow1) rootSecond2
+  -- Elaborate each join without the enormous numeral-indexed expected type.
+  -- Then normalize only the scalar clock, not the symbolic tape or run0.
+  have h0 := join0 rootSeed rootFill0
+  have h1 := join0 h0 rootOverflow0
+  have h2 := join0 h1 rootSecond0
+  have h3 := join0 h2 rootFill1
+  have h4 := join0 h3 rootOverflow1
+  have h5 := join0 h4 rootSecond2
+  rw [show 952+4158+485+370+2063764291094+8126973+8126501=2063780550533 by decide +kernel] at h5
+  exact h5
 
 /-- All remaining marked phases are finite; the prefix has at most the
     indicated primitive length. The huge word and huge clock remain symbolic. -/
