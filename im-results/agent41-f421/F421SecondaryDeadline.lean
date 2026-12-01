@@ -188,7 +188,8 @@ theorem flexAdvanceSource (xs : List Nat) (hs : safeScan 2 xs) :
   simp only [pOnlyFlexStep,he,Prod.snd,flexAdvance,hz]
   have hpow : 0<(2:Nat)^xs.length := Nat.pow_pos (by decide)
   rw [←hj]
-  congr 1 <;> omega
+  have hb : 2*2^xs.length-1+3+2*j=2*2^xs.length+2*(j+1) := by omega
+  rw [hb]
 
 theorem flexSafeSource (k : Nat) (xs : List Nat) (hs : flexSafe 2 k xs) :
     pOnlyFlexSafeIter k xs := by
