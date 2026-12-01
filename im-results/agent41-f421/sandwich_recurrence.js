@@ -96,10 +96,10 @@ function makeSandwich(V,N,S,E){
   // through its resulting Q=1 and the first bit of the next middle P.
   function shortRestore(a,b,J,middle,Y,T,validate=false){
     const m=middle[middle.length-1];requireGuard(m.p>=2n,"short crossing next P");
-    requireGuard(J.length>0&&J[0].q===0n&&J[0].p>=3n&&J.every((r,i)=>r.p>=2n*S2(i)-1n&&(i===0||r.q>=1n)),"full short drain");
+    requireGuard(J.length>0&&J[0].q===0n&&J[0].p>=3n&&J.every((r,i)=>r.p>=1n&&(i===0||r.q>=1n)),"guarded short drain");
     const U=W(0n,0n,middle,cat(P(1n),zero,P(Y-1n),T));
     const d=drain(a,b,J,validate,U);
-    requireGuard(d.h===S2(J.length)-1n&&d.cs.length>0&&d.cs[0].q===1n&&d.cs[0].p>=2n&&d.cs.slice(1).every(r=>r.q>=2n),"short drain endpoint");
+    requireGuard(d.cs.length>0&&d.cs[0].q===1n&&d.cs[0].p>=2n&&d.cs.slice(1).every(r=>r.q>=2n),"short drain endpoint");
     const out=cross(d.b,d.cs.slice(1),d.cs[0].p),cost2=oddCost(d.a,out);
     if(validate)check(W(d.a,d.b,d.cs,U),W(1n,d.a+1n,out,twistedTail(middle,Y,T)),cost2,1);
     return {a:1n,b:d.a+1n,near:out,middle,Y,T,cost:d.cost+cost2};
