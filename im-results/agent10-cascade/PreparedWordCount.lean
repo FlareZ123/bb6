@@ -180,4 +180,120 @@ theorem itinerary_count_cert (n M : Nat) (f : Nat → Fin n → Nat)
 #print axioms mass_add_cert
 #print axioms itinerary_count_cert
 
+/-- The gate scale is super-doubling, while the seam scale is
+    sub-doubling.  These exact identities remove the quadratic loss in
+    counting forced level itineraries. -/
+private theorem gate_sub_bound (k : Nat) : 2*k+3≤8*2^k := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    rw [Nat.pow_succ]
+    omega
+
+theorem gate_succ_cert (k : Nat) : gate (k+1)=2*gate k+2*k+1 := by
+  have hb := gate_sub_bound k
+  unfold gate
+  rw [Nat.pow_succ]
+  omega
+
+theorem gate_mono_cert (k j : Nat) (h : k≤j) : gate k≤gate j := by
+  induction j with
+  | zero =>
+    have hk : k=0 := by omega
+    subst k
+    exact Nat.le_refl _
+  | succ j ih =>
+    by_cases hj : k≤j
+    · have h1 := ih hj
+      rw [gate_succ_cert]
+      omega
+    · have hk : k=j+1 := by omega
+      subst k
+      exact Nat.le_refl _
+
+theorem seam_succ_cert (k : Nat) : seam (k+1)+2*k+3=2*seam k := by
+  unfold seam
+  rw [Nat.pow_succ]
+  omega
+
+theorem seam_mono_cert (k j : Nat) (h : k≤j) : seam k≤seam j := by
+  have hp := Nat.pow_le_pow_right (by decide : 0<2) h
+  unfold seam
+  omega
+
+/-- All coordinates may be scaled by the same denominator D, so the
+    comparison applies to the actual forced rational maps as well. -/
+theorem first_pair_ratio_cert (D k x y : Nat) (hD : 0<D)
+    (hx : D*gate k≤x) (hy : y<D*gate (k+1)) :
+    y+D*seam k<2*(x+D*seam k) := by
+  have hs : gate (k+1)<2*gate k+seam k := by
+    rw [gate_succ_cert]
+    unfold seam
+    have hp : 1≤2^k := Nat.one_le_pow _ _ (by decide)
+    omega
+  have hm := Nat.mul_lt_mul_of_pos_left hs hD
+  rw [Nat.mul_add,Nat.mul_left_comm D 2] at hm
+  omega
+
+theorem ratio_level_width_cert (D k j x y : Nat) (hD : 0<D)
+    (hx : x<D*gate (k+1)) (hy : D*gate j≤y) (hr : y<2*x) :
+    j≤k+1 := by
+  by_cases hj : j≤k+1
+  · exact hj
+  · have h1 := gate_mono_cert (k+1+1) j (by omega)
+    rw [gate_succ_cert (k+1)] at h1
+    have h2 : 2*gate (k+1)≤gate j := by omega
+    have hm := Nat.mul_le_mul_left D h2
+    rw [Nat.mul_left_comm D 2] at hm
+    omega
+
+theorem ratio_preserved_cert (D k j x y : Nat) (hkj : k≤j)
+    (hjk : j≤k+1) (hr : y<2*x) :
+    y+D*seam j<2*(x+D*seam k) := by
+  have hs : seam j≤2*seam k := by
+    have h1 := seam_mono_cert j (k+1) hjk
+    have h2 := seam_succ_cert k
+    omega
+  have hm := Nat.mul_le_mul_left D hs
+  rw [Nat.mul_left_comm D 2] at hm
+  omega
+
+theorem forced_pair_mono_cert (D k j x y : Nat) (hxy : x≤y) (hkj : k≤j) :
+    x+D*seam k≤y+D*seam j := by
+  have h := Nat.mul_le_mul_left D (seam_mono_cert k j hkj)
+  omega
+
+theorem scaled_multiplier_ratio_cert (P x y : Nat) (hP : 0<P) (h : y<2*x) :
+    P*y<2*(P*x) := by
+  have hm := Nat.mul_lt_mul_of_pos_left h hP
+  rwa [Nat.mul_left_comm P 2] at hm
+
+theorem mass_ones_cert (n : Nat) : mass n (fun _ => 1)=n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [mass,ih]
+    omega
+
+/-- If the width of every one of n coordinates is at most one,
+    a chain of distinct ordered itineraries has at most n+1 elements. -/
+theorem linear_itinerary_count_cert (n M : Nat) (f : Nat → Fin n → Nat)
+    (h : ∀ i, i<M → ∀ j, f i j≤f (i+1) j)
+    (hne : ∀ i, i<M → f i≠f (i+1))
+    (hw : ∀ j, f M j≤f 0 j+1) : M≤n := by
+  have hi := itinerary_count_cert n M f (fun _ => 1) h hne hw
+  rwa [mass_ones_cert] at hi
+
+#print axioms gate_succ_cert
+#print axioms gate_mono_cert
+#print axioms seam_succ_cert
+#print axioms seam_mono_cert
+#print axioms first_pair_ratio_cert
+#print axioms ratio_level_width_cert
+#print axioms ratio_preserved_cert
+#print axioms forced_pair_mono_cert
+#print axioms scaled_multiplier_ratio_cert
+#print axioms mass_ones_cert
+#print axioms linear_itinerary_count_cert
+
 end BB6.Agent10.PreparedWordCount
