@@ -1,4 +1,12 @@
-# Current incarnation — 2026-11-29T22:35Z
+# Current incarnation — 2026-12-01T21:11Z
+
+Normal draw 2, Agent26 lease claim `7e8867afafe3caabf0fe1685f2d67ff52da8731f`, run_id `agent26-f126-2026-12-01T20:50:40.284Z`, claimed at 20:50:40.284Z. Earliest release 22:00:40.284Z; measure actual UTC after every checkpoint, no refresh or early release. Local container/Python return ClientError, JS Code Mode and source-closure CI work.
+
+- F126Length.lean source commit 697c7c3a6ccde4ef08dcfa1e87d2ae99bfea05c1, accepted run 46744508653. Ordinary Section length gain exactly 2,3,6,7; OddNormalized interior grows ≤10; authentic OddReach interior ≤15+10i. First corrected compiler run 46743934606 compiled all seven standard-axiom declarations but default suffix .never failed workflow acceptance; explicit suffix account passed.
+- F126HeadLift.lean source commit 0c1d82b0ab721dd79c940ed434748b45fd463c04, accepted run 46745125814. Lift oldest atom uniformly through left/right scan; direct output gets extra leading ones, reset output gets extra gap zeros. Section lifts from small head to any larger same-parity head. This permits symbolic integer heads in replay.
+- Next: prove executable compact run-list evaluator sound using exact left/right pass relations. Then use real arithmetic reset coordinates rather than nondeterministic choices. Prior 2578-section relaxed counterexample has 2476 resets and 102 direct steps; its unique compatible initial residue excludes authentic u=12 at first reset. Prepared-state halting may be certifiable using head-lift, but does not classify the blank root. No BB(6) decision.
+
+# Historical incarnation — 2026-11-29T22:35Z
 
 Normal mode RNG=5; claimed eligible Agent26 at 22:14:06.194Z in commit c0744aa655d7c087f2e81d80620d5efd91070556. Immutable run_id agent26-gpt62-2026-11-29T22:14:06.194Z-f126-section; earliest release 23:24:06.194Z after actual clock check. Local Python/container failed to allocate sessions throughout so far, but JS code mode and GitHub Actions work.
 

@@ -1,6 +1,6 @@
 # F126: exact two-pass section reduction
 
-**Machine** `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA`, historical family F126, zero-based representative 174 of `resources/11-29-2026-BB6_holdouts_515.txt`. No whole-machine classification is claimed. The strongest general reduction is the strict-growth normalized section, which isolates section availability as the only remaining sufficient hypothesis. The odd-wide two-branch macro remains useful for efficient concrete iteration.
+**Machine** `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA`, historical family F126, zero-based representative 174 of `resources/11-29-2026-BB6_holdouts_515.txt`. No whole-machine classification is claimed. The strongest general reduction is the strict-growth normalized section, which isolates section availability as the only remaining sufficient hypothesis, with linear interior-size control and uniform head lifting. The odd-wide two-branch macro remains useful for efficient concrete iteration.
 
 ## Source results
 
@@ -18,6 +18,11 @@ Let y be the leading one-run length, initially **20 at primitive clock 374**, ta
 cost = 151 + clock(8,q) = 151 + 108q + 15q(q-1).
 ```
 The reset branch satisfies 3y ≤ 2y'+2; both branches give y' ≥ y+2. The indexed normalized reachability theorem gives y_i ≥ 20+2i. The theorem `never_if_sections_total` connects the single remaining hypothesis (existence of an ordinary Section at **every normalized reachable word**) to original-machine NeverHalts. This eliminates the need to prove growth or handle transient three-one heads in the all-time invariant. It does not establish availability of the ordinary Section, hence does not decide F126. The remaining obstruction is short-gap interior runs, in particular repeated F1 shortening.
+
+## Interior-size control and uniform head lifting (source accepted)
+
+- [F126Length.lean](F126Length.lean), source commit `697c7c3a6ccde4ef08dcfa1e87d2ae99bfea05c1`, accepted [audit 46744508653](https://github.com/FlareZ123/bb6/actions/runs/46744508653). Charge each buffer atom n by n+1, including the oldest. For left input suffix L and buffer ns, output base and buffer buf, input mode m and final phase p, the identity is |base|+mass(buf)+bit(p)+bit(m)=|L|+mass(ns)+3 or +7. Right pass satisfies |out|+(bit(p)+|buf|)%2=|base|+mass(buf)+bit(p). Consequently every ordinary Section adds exactly 2,3,6, or 7 tape cells. After reset normalization the interior (all tape cells except the leading unary head) grows by at most ten cells. The authentic root gives **interior(w_i) ≤ 15+10i** and |w_i| ≤ lead(w_i)+15+10i at every OddReach index i. This controls the non-head data independently of the size of the growing unary head; it does not assert totality.
+- [F126HeadLift.lean](F126HeadLift.lean), source commit `0c1d82b0ab721dd79c940ed434748b45fd463c04`, accepted [audit 46745125814](https://github.com/FlareZ123/bb6/actions/runs/46745125814). The left scan commutes with adding d to its oldest buffer atom; the right scan lifts by adding d to the leading run in a direct section or to the emitted positive gap in a reset section. Hence a checked small-head Section lifts by 2d extra initial ones with precisely those output changes. `grow_direct` and `grow_reset` are source-level lifting theorems, not extrapolated simulations. This enables compact certificates in which the large head is carried as an integer, while the actual section proof uses a small head.
 
 ## Arithmetic description
 
