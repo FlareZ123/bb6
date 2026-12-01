@@ -143,7 +143,10 @@ theorem never_if_deep_allowed
   have hz : (zrun p t Agent31Pump.start).map project = some (rightBlank (render w)) :=
     (run_project p t Agent31Pump.start).trans hr
   cases h : zrun p t Agent31Pump.start with
-  | none => simp at hz
+  | none =>
+    simp at hz
+    obtain ⟨z,hz,_⟩ := hz
+    rw [h] at hz <;> contradiction
   | some z =>
     have H := zrun_sound p m hm t Agent31Pump.start z h
     rw [start_embed] at H
