@@ -1,0 +1,228 @@
+// Exact hierarchical cache at the fixed periodic anchor. Each stage key is
+// (immutable input block identity, initial ordinary state), not the full tail.
+// Ranks refer to original anchor carry records, so event time is preserved.
+#include <list>
+#include <unordered_map>
+#include <chrono>
+#include <fstream>
+#include <sstream>
+#define main g16_unused_native_main
+#include "../agent27-g16-carry-stream/native.cpp"
+#undef main
+
+struct MBlock {
+  uint64_t id=0;
+  I tail=0, mass=0;
+  std::vector<uint32_t> rank;
+  std::vector<I> u;
+  size_t records() const { return u.size(); }
+};
+using BP=std::shared_ptr<const MBlock>;
+struct Key {
+  uint64_t id;
+  I x;
+  bool operator==(const Key& k) const {return id==k.id && x==k.x;}
+};
+struct KH {
+  size_t operator()(const Key& k) const {
+    U v=U(k.x);uint64_t a=uint64_t(v),b=uint64_t(v>>64);
+    auto h=[](uint64_t x){x^=x>>30;x*=0xbf58476d1ce4e5b9ULL;x^=x>>27;x*=0x94d049bb133111ebULL;return x^(x>>31);};
+    return h(k.id)^h(a)^h(b+0x9e3779b97f4a7c15ULL);
+  }
+};
+struct Stage {
+  struct Entry {I end; BP out; std::list<Key>::iterator order;};
+  std::unordered_map<Key,Entry,KH> cache;
+  std::list<Key> lru;
+  size_t limit=0,records=0;
+  uint64_t hits=0,misses=0,scans=0,evictions=0;
+  bool get(Key k,I &x,BP& out){
+    auto it=cache.find(k); if(it==cache.end()){++misses;return false;}
+    ++hits;lru.splice(lru.end(),lru,it->second.order);
+    x=it->second.end;out=it->second.out;return true;
+  }
+  void put(Key k,I x,BP out){
+    size_t n=out->records();if(n>limit)return;
+    while(!lru.empty()&&(records>limit-n||cache.size()>=200000)){
+      auto it=cache.find(lru.front());records-=it->second.out->records();
+      cache.erase(it);lru.pop_front();++evictions;
+    }
+    lru.push_back(k);auto it=std::prev(lru.end());cache.emplace(k,Entry{x,out,it});records+=n;
+  }
+};
+
+struct Hierarchy : Search {
+  std::size_t eventIndex=0,split=16,target=100;
+  uint64_t logical=0,periods=0,nextId=1,scans=0,maxScans=10000000000ULL;
+  uint64_t additional=100000,seconds=300;
+  I baseMass=0,periodMass=0;
+  std::string checkpoint;
+  std::vector<Stage> stages;
+  std::chrono::steady_clock::time_point begin;
+  I tailMass(){I z=0;for(auto x:tail)z=plus(z,x);return z;}
+  void checkMass(){if(tailMass()!=plus(baseMass,times(I(periods),periodMass)))throw std::logic_error("boundary mass");}
+  bool top(I at,I Q){
+    if(Q<1)throw std::logic_error("top gate nonpositive");
+    I w=Q;unsigned v=0;while(!(w&1)){w/=2;++v;}
+    ++eventIndex;
+    std::cout<<"{\"type\":\"event\",\"index\":"<<eventIndex
+      <<",\"t\":\""<<dec(at)<<"\",\"P\":\""<<dec(minus(Q,2))
+      <<"\",\"m\":"<<depth+tail.size()<<",\"v\":"<<v<<",\"odd\":\""<<dec(w)
+      <<"\",\"hit\":"<<(w==1?"true":"false")<<"}"<<std::endl;
+    if(w==1||eventIndex==target){t=at;return false;}
+    tail.pop_back();I q=Q;
+    for(unsigned j=0;j<v;j++){q/=2;tail.push_back(q);}
+    tail.push_back(plus(w,5)/2);tail.push_back(minus(w,1)/2);return true;
+  }
+  void reanchorTo(std::size_t wanted){
+    while(tail.size()>1&&depth<wanted){
+      bool ok=false;
+      for(auto k:std::vector<std::size_t>{1,2,3,4,6,8}){
+        if(k>=tail.size()||k>wanted-depth||failed.count(k))continue;
+        try{
+          std::vector<I> lower(tail.begin(),tail.begin()+k);
+          auto z=lift(s,std::move(lower));s=std::move(z);
+          tail.erase(tail.begin(),tail.begin()+k);depth+=k;failed.clear();ok=true;break;
+        }catch(const Limit&){failed.insert(k);}
+      }
+      if(!ok)break;
+    }
+  }
+  bool initialize(size_t wanted){
+    s={Word{},std::make_shared<Word>(Word{1,0,{{0,2,0}}})};tail={9,10};
+    reanchorTo(wanted);
+    while(depth<wanted){
+      auto z=next();if(!z.hitEvent)throw std::runtime_error("anchor not reached");
+      I at=plus(t,z.dt);if(!top(at,z.Q))return false;
+      t=at;s=after(s,z.dt);reanchorTo(wanted);
+    }
+    checkPeriod(*s.q);baseMass=plus(tailMass(),mass(s.p));periodMass=mass(*s.q);
+    std::cout<<"{\"type\":\"fixed-anchor\",\"t\":\""<<dec(t)<<"\",\"depth\":"<<depth
+      <<",\"index\":"<<eventIndex<<",\"period\":\""<<dec(s.q->len)
+      <<"\",\"carries\":"<<s.q->ev.size()<<",\"prefix\":\""<<dec(s.p.len)<<"\"}"<<std::endl;
+    return true;
+  }
+  BP convert(const Word& w){
+    if(w.ev.size()>UINT32_MAX)throw std::runtime_error("anchor rank overflow");
+    auto b=std::make_shared<MBlock>();b->id=nextId++;b->tail=w.tail;b->mass=mass(w);
+    b->rank.reserve(w.ev.size());b->u.reserve(w.ev.size());
+    for(size_t j=0;j<w.ev.size();++j){const auto&e=w.ev[j];I u=plus(plus(e.k,e.add),6);
+      if(u<4)throw std::logic_error("invalid grouped mass");
+      b->rank.push_back(uint32_t(j));b->u.push_back(u);}
+    return b;
+  }
+  // Exact grouped transduction of one block, retaining only event ranks.
+  BP layer(BP in,I& x,Stage& stage){
+    Key key{in->id,x};BP cached;if(stage.get(key,x,cached))return cached;
+    auto b=std::make_shared<MBlock>();b->id=nextId++;
+    I original=x,pending=0,total=0;
+    b->u.reserve(in->records()/2+16);b->rank.reserve(in->records()/2+16);
+    scans+=in->records();stage.scans+=in->records();
+    for(size_t j=0;j<in->records();++j){
+      I z=plus(x,in->u[j]);if(x<2||z<4)throw std::logic_error("ordinary state");
+      bool odd=z&1;I y=plus(z,odd?3:-2)/2;
+      I m=minus(z,y);x=y;
+      pending=plus(pending,m);
+      if(!odd){b->rank.push_back(in->rank[j]);b->u.push_back(pending);total=plus(total,pending);pending=0;}
+    }
+    x=plus(x,in->tail);b->tail=pending;b->mass=plus(total,pending);
+    if(plus(original,in->mass)!=plus(x,b->mass))throw std::logic_error("layer flux");
+    b->rank.shrink_to_fit();b->u.shrink_to_fit();
+    stage.put(key,x,b);return b;
+  }
+  bool upper(BP b,const Word& anchor,size_t k,I base){
+    if(k>=tail.size())throw std::logic_error("upper offset");
+    for(size_t j=0;j<b->records();++j){
+      I u=b->u[j];
+      for(size_t i=k;i<tail.size();++i){
+        I z=plus(tail[i],u);
+        if(i+1==tail.size()){
+          if(!top(plus(plus(base,anchor.ev[b->rank[j]].at),1),minus(z,2)))return false;
+          break;
+        }
+        if(tail[i]<2||z<4)throw std::logic_error("upper ordinary state");
+        bool odd=z&1;I y=plus(z,odd?3:-2)/2;
+        tail[i]=y;u=minus(z,y);
+        if(odd){tail[i+1]=plus(tail[i+1],u);break;}
+      }
+    }
+    tail[k]=plus(tail[k],b->tail);return true;
+  }
+  static I parse(const std::string&x){
+    if(x.empty())throw std::runtime_error("empty decimal");
+    I n=0;std::size_t j=x[0]=='-';
+    if(j==x.size())throw std::runtime_error("invalid decimal");
+    for(;j<x.size();++j){if(x[j]<'0'||x[j]>'9')throw std::runtime_error("invalid decimal");n=plus(times(n,10),x[j]-'0');}
+    return x[0]=='-'?minus(0,n):n;
+  }
+  void resume(const std::string&file){
+    std::ifstream f(file);std::string line,last;
+    while(std::getline(f,line))if(!line.empty())last=line;
+    if(last.empty())throw std::runtime_error("missing checkpoint");
+    std::istringstream row(last);
+    std::string ts,ps,x;size_t d,c,size,i;uint64_t p,l;
+    if(!(row>>i>>ts>>p>>l>>d>>ps>>c>>size))throw std::runtime_error("checkpoint header");
+    if(d!=depth||parse(ps)!=s.q->len||c!=s.q->ev.size()||i<eventIndex||size==0)throw std::runtime_error("checkpoint anchor mismatch");
+    if(parse(ts)!=plus(plus(t,s.p.len),times(I(p),s.q->len)))throw std::runtime_error("checkpoint clock mismatch");
+    if(U(p)*U(c)+U(s.p.ev.size())!=U(l))throw std::runtime_error("checkpoint carry count mismatch");
+    std::vector<I> restored;
+    for(size_t k=0;k<size;++k){if(!(row>>x))throw std::runtime_error("checkpoint tail");I a=parse(x);if(a<(k+1==size?1:2))throw std::runtime_error("checkpoint state");restored.push_back(a);}
+    if(row>>x)throw std::runtime_error("checkpoint trailing data");
+    tail=std::move(restored);eventIndex=i;t=parse(ts);periods=p;logical=l;checkMass();
+  }
+  void save(){
+    checkMass();
+    if(!checkpoint.empty()){
+      std::ofstream f(checkpoint,std::ios::app);
+      if(!f)throw std::runtime_error("checkpoint open");
+      f<<eventIndex<<" "<<dec(t)<<" "<<periods<<" "<<logical<<" "<<depth<<" "<<dec(s.q->len)<<" "<<s.q->ev.size()<<" "<<tail.size();
+      for(auto x:tail)f<<" "<<dec(x);f<<"\n";
+      if(!f)throw std::runtime_error("checkpoint write");
+    }
+    std::cout<<"{\"type\":\"period-boundary\",\"index\":"<<eventIndex
+      <<",\"t\":\""<<dec(t)<<"\",\"periods\":"<<periods<<",\"logical\":"<<logical
+      <<",\"scans\":"<<scans<<",\"stage_stats\":[";
+    bool first=true;
+    for(auto& q:stages){if(!first)std::cout<<",";first=false;
+      std::cout<<"["<<q.hits<<","<<q.misses<<","<<q.scans<<","<<q.records<<","<<q.evictions<<"]";}
+    std::cout<<"]}"<<std::endl;
+  }
+  void solveHierarchy(size_t wanted,std::string res,size_t budget){
+    if(!initialize(wanted))return;
+    if(!res.empty())resume(res);
+    else{logical=s.p.ev.size();if(!upper(convert(s.p),s.p,0,t))return;t=plus(t,s.p.len);}
+    if(s.q->ev.empty()){std::cout<<"{\"type\":\"silent-anchor\"}"<<std::endl;return;}
+    BP root=convert(*s.q);stages.resize(split);
+    // Capacity weights favor the expensive initial layers without starving
+    // later layers. Record counts exclude the fixed input and transient block.
+    std::vector<double> weights;double sum=0;
+    for(size_t j=0;j<split;++j){double a=j<4?12.0:j<8?6.0:j<12?3.0:1.0;weights.push_back(a);sum+=a;}
+    for(size_t j=0;j<split;++j)stages[j].limit=size_t(double(budget)*weights[j]/sum);
+    begin=std::chrono::steady_clock::now();uint64_t start=periods;save();
+    while(periods-start<additional&&eventIndex<target&&scans<maxScans&&
+      std::chrono::steady_clock::now()-begin<std::chrono::seconds(seconds)){
+      BP b=root;size_t k=0;
+      for(;k<split&&k+1<tail.size();++k){b=layer(b,tail[k],stages[k]);}
+      if(!upper(b,*s.q,k,t))return;
+      logical+=s.q->ev.size();t=plus(t,s.q->len);++periods;
+      if((periods-start)%128==0)save();
+    }
+    save();
+  }
+};
+
+int main(int argc,char**argv){
+ try {
+  Hierarchy g;g.cap=8000000;g.maxWork=12000000000ULL;
+  size_t depth=argc>1?std::stoull(argv[1]):71;
+  if(argc>2)g.split=std::stoull(argv[2]);
+  size_t budget=argc>3?std::stoull(argv[3]):120000000;
+  if(argc>4)g.additional=std::stoull(argv[4]);
+  if(argc>5)g.seconds=std::stoull(argv[5]);
+  if(argc>6)g.checkpoint=argv[6];
+  std::string resume=argc>7?argv[7]:"";
+  if(argc>8)g.target=std::stoull(argv[8]);
+  if(!depth||!g.split||!budget)throw std::runtime_error("zero argument");
+  g.solveHierarchy(depth,resume,budget);
+ }catch(const std::exception&e){std::cerr<<"STOP: "<<e.what()<<"\n";return 2;}
+}
