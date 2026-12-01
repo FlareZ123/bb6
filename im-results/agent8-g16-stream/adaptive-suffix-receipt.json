@@ -1,0 +1,65 @@
+{
+  "tested": 6000,
+  "phaseTests": 175728,
+  "maxRefs": 6,
+  "smallStats": {
+    "groupNodes": 62829,
+    "rawNodes": 57031,
+    "canonical": 14448,
+    "arbitrary": 34348,
+    "directSteps": 182939,
+    "splices": 3260,
+    "suffixDrops": 2664,
+    "normalized": 57031
+  },
+  "huge": {
+    "logicalCarries": "2^1024",
+    "outActive": "2^1023",
+    "state": "9",
+    "rawHeight": 1025,
+    "groupHeight": 1024,
+    "groupNodes": 3074,
+    "rawNodes": 1029,
+    "canonical": 1022,
+    "arbitrary": 1023,
+    "directSteps": 7158,
+    "splices": 0,
+    "suffixDrops": 0,
+    "normalized": 1029
+  },
+  "root": {
+    "matched": 16,
+    "runtimeMs": 1631,
+    "error": "Error: grammar node cap",
+    "last": {
+      "i": 16,
+      "t": "26332125623",
+      "P": "101462065370",
+      "m": 35,
+      "v": 2,
+      "odd": "25365516343",
+      "hit": false,
+      "period": "137438953472000",
+      "periodCarries": "9218",
+      "prefixCarries": "107",
+      "groupNodes": 106370,
+      "rawNodes": 132508,
+      "canonical": 2828,
+      "arbitrary": 5815,
+      "directSteps": 185262,
+      "splices": 7,
+      "suffixDrops": 7,
+      "normalized": 132508
+    },
+    "stats": {
+      "groupNodes": 217101,
+      "rawNodes": 282899,
+      "canonical": 5319,
+      "arbitrary": 10802,
+      "directSteps": 390456,
+      "splices": 8,
+      "suffixDrops": 8,
+      "normalized": 270626
+    }
+  }
+}
