@@ -97,7 +97,8 @@ theorem adjacent_lower (ss : List Nat) (a : Nat) :
   | cons s ss ih =>
     by_cases h : (a+s)%2=0
     · obtain ⟨hy,hl,hu⟩ := pass_step s a h
-      simp [run,hy,hl,hu,lowerEdit,← ih (active s a)]
+      have hrec := ih (active s a)
+      simp [run,hy,hl,hu,lowerEdit,hrec]
     · obtain ⟨hy,hl,hu⟩ := merge_step s a h
       simp [run,hy,hl,hu,lowerEdit]
 
