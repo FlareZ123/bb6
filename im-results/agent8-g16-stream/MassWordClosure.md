@@ -47,3 +47,8 @@ The earlier native event-53 search (run 46335012421) ended at macro time 2046408
 ## Next substantive target
 
 The all-depth gate avoidance remains the mathematical bottleneck. Use the exact finite checker and periodic prefix/length certificate to transport a genuinely new inductive invariant; do not repeat original-table reduction, ordinary-state adjacency, or the known native prefix. For search, the packed four-layer cycle fits memory and supports exact continuation; deeper layers' phase multiplicity can cause cache explosion. For formal depth extension, generate chunked seed and cycle certificates, so kernel reductions operate on bounded pieces rather than enormous explicit lists. A numeric no-hit horizon, however large, cannot alone close G16 at the champion's astronomical score.
+
+
+### Scaling the kernel certificates
+
+The full period in the generator is deliberately explicit at depth 32. For extension, split each seed/cycle input into bounded leaves (e.g. 128–512 groups). A leaf certificate contains the exact incoming (x,a), outgoing (x',a'), and emitted groups, checked by ordinary `decide`. Join adjacent leaves by `run_append` in a balanced binary tree, preserving the intermediate pending mass rather than resetting it. The resulting output list is represented by the same tree; independently check the next layer's chunk partition using list append identities. This avoids a single kernel reduction on a million groups and avoids replaying any symbolic repeated cycle. The certificate format is purely local: no trust in generator, native compiler, or external simulation. Only the finite source horizon moves; this does not solve all-time first-six avoidance.
