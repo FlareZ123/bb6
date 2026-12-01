@@ -26,11 +26,22 @@ ln -sfn "$depsdir" deps; ln -sfn "$packdir" packed
 cp "$REPO/im-results/agent32-raw42/run42.py" .
 cp "$ROOT"/{emit_e0_branch.py,emit_ld_sibling.py} .
 cp "$HELP"/{group_trees.py,build_rfla.py} .
-# The pilot discovery completed; reuse its exact diagnostic artifact instead
+# All seven unresolved LC branch discoveries and the pilot completed; reuse their exact diagnostic artifacts instead
 # of rescanning. The artifact digest identifies the whole original zip.
-if [[ "$prefix" == Raw132E01LCD10RF ]]; then
-  gh api repos/FlareZ123/bb6/actions/artifacts/15464149047/zip > "$WORK/discovery-pilot.zip"
-  echo "135e61db405840858d34018c0ffa76ddeca1dfd5c854f13fa48f7da6621e31c3  $WORK/discovery-pilot.zip" | sha256sum -c -
+artifact_id=""; artifact_sha=""
+case "$prefix" in
+  Raw132E01LCD10RF) artifact_id="15464149047"; artifact_sha="135e61db405840858d34018c0ffa76ddeca1dfd5c854f13fa48f7da6621e31c3" ;;
+  Raw132E01LCD11RF) artifact_id="15464883157"; artifact_sha="31359dc3e9cf182164d44b6a322f403c44b53b9d973e7b4282c47a9ee1a06327" ;;
+  Raw132E01LCD11LF) artifact_id="15465472203"; artifact_sha="00b13054c797c62237e31ca7b2927428f5762f468fe72119a188d75df89909d7" ;;
+  Raw132E01LCD11RE) artifact_id="15466470434"; artifact_sha="18d968f3205eb9af865f4aba27fd3ddaa28bff6175c324bb4e98ddac9a5fb129" ;;
+  Raw132E01LCD11LE) artifact_id="15465546775"; artifact_sha="4b8f7eb085ab17b24d1c57876ff6ba577baf5aac7eca0beb4443dcf8b510a3e0" ;;
+  Raw132E01LCD10LE) artifact_id="15465636511"; artifact_sha="ffbbd8de8d8052dfa8abe09904443e809cf37e74eb5f4087f29e4101b1cafc5e" ;;
+  Raw132E01LCD11LB) artifact_id="15464938531"; artifact_sha="7f0ca3069c318785726d3c185e12221dbb5ee57abde7b7e0d30c06b6e7418cdc" ;;
+  Raw132E01LCD11LA) artifact_id="15464444457"; artifact_sha="99dc4e56fa19ea3ba99a25b5edb573738fc445c8f4b6298cdd3f0469c6f8f896" ;;
+esac
+if [[ -n "$artifact_id" ]]; then
+  gh api "repos/FlareZ123/bb6/actions/artifacts/$artifact_id/zip" > "$WORK/discovery-pilot.zip"
+  echo "$artifact_sha  $WORK/discovery-pilot.zip" | sha256sum -c -
   unzip -q "$WORK/discovery-pilot.zip" -d "$WORK/recovered"
   recovered="$(find "$WORK/recovered" -type f -name "$tag.final" -printf '%h\n' | head -n 1)"
   test -n "$recovered"
