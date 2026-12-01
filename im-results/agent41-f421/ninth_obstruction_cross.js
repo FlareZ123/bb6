@@ -172,22 +172,74 @@ function makeRecovery(S,E){
     if(!same(cert.far,g.far))throw Error("far sweep mismatch");
     return g;
   }
-  return {firstBoundary,gadgetRound,shortDrain,checker,w,row,gadgetScalar,sweepCertificate,evaluateSweep};
+  // Two bridge blocks toggle pairing alignment twice, restoring even D.
+  function segments(b,cs,x){
+    let out=[];
+    for(const c of cs.slice().reverse()){out.push([b,c.p]);b=c.q}
+    out.push([b,x]);return out;
+  }
+  const inSeg=ss=>ss.flatMap(([q,p])=>cat(Q(q),P(p)));
+  const outSeg=ss=>ss.flatMap(([q,p])=>cat(Z,Q(q),P(p-1n)));
+  const oddSeg=ss=>ss.flatMap(([q,p])=>cat(P(q),Z,Q(p-1n)));
+  const rcost=ss=>ss.reduce((s,[q,p])=>s+8n*q+4n*p,0n);
+  const ocost=ss=>ss.reduce((s,[q,p])=>s+4n*q+8n*p-4n,0n);
+  function twoBridge(a,ss,h1,ts,h2,us,U,C){
+    if(h1<1n||h2<1n||ss.concat(ts,us).some(([q,p])=>q<2n||p<1n))throw Error("bad two-bridge guard");
+    const input=cat(P(a),inSeg(ss),Q(h1),zero,inSeg(ts),Q(h2),zero,inSeg(us),Z,U);
+    const output=cat(P(a+2n),Q(1n),outSeg(ss).slice(1),Z,Q(h1),oddSeg(ts),P(h2),outSeg(us),Q(1n),U);
+    // outSeg(ss) begins Z; the second return removes that Z and inserts Q.
+    const cost=8n*a+20n+rcost(ss)+8n*h1+ocost(ts)+4n*h2+rcost(us);
+    C.test("two-bridge D and bounce",input,output,2n,cost);
+    return {input,output,cost};
+  }
+  function tailParts(xs,U){
+    return cat(xs.flatMap(c=>cat(c.mark?Z:[],Q(c.z),P(c.r))),U);
+  }
+  // With the represented far marks cleared, the next gadget round consumes
+  // one marker of the ORIGINAL secondary tail, via a double bridge.
+  function afterSweepTail(g,y,xs,U,C=checker(false)){
+    const {a,b,near,far}=g;
+    if(!far.length||far.some(c=>c.mark||c.p<2n||c.q<2n)||y<2n||
+       xs.some(c=>c.z<2n||c.r<2n))throw Error("bad post-sweep frame");
+    const idx=xs.findIndex(c=>c.mark);if(idx<0)throw Error("no tail marker");
+    const engine=E.createEngine(),eq=(ps,qs)=>engine.equalParts(engine.parts(ps),qs);
+    if(!eq(g.U,cat(P(1n),zero,P(y-1n),tailParts(xs,U))))throw Error("opaque suffix mismatch");
+    const d=shortDrain(a,b,near,w(0n,0n,far,g.U),C);
+    const q=d.cs[0],mc=mergeClear(d.b,d.cs.slice(1)),sep=far[far.length-1];
+    if(q.p<3n||mc.cs.some(c=>c.p<3n))throw Error("short surviving P");
+    const after=cat(Q(sep.q),w(0n,0n,far.slice(0,-1),g.U));
+    const e=oddE(d.a,mc.b,mc.cs,q.p,cat(zero,P(sep.p-1n),after),C);
+    const f=fullDrain(e.a,e.b,e.cs,cat(P(1n),Q(sep.p-1n),zero,after),C);
+    const rem=far.slice().reverse(),ts=rem.map((c,i)=>[c.q,i+1<rem.length?rem[i+1].p:1n]);
+    const lo=xs.slice(0,idx),target=xs[idx],hi=xs.slice(idx+1);
+    const ss=segments(f.b,f.cs,1n),us=lo.map(c=>[c.z,c.r]);
+    const V=cat(Q(target.z),P(target.r),tailParts(hi,U));
+    const h=twoBridge(f.a,ss,sep.p-1n,ts,y-1n,us,V,C);
+    if(!eq(w(f.a,f.b,f.cs,cat(P(1n),Q(sep.p-1n),zero,after)),h.input))throw Error("two-bridge input mismatch");
+    const nearNew=f.cs.map(c=>row(c.p-1n,c.q,true));
+    const middle=ts.map(([p,q])=>row(p,q-1n,true)).reverse();
+    const xsNew=lo.map(c=>({...c,r:c.r-1n,mark:true})).concat([{...target,z:target.z+1n,mark:false}],hi);
+    const farNew=cat(w(0n,0n,middle,cat(P(y-1n),tailParts(xsNew,U))));
+    const expected=cat(w(f.a+2n,f.b+1n,nearNew,cat(Z,Q(sep.p-1n),farNew)));
+    if(!eq(h.output,expected))throw Error("two-bridge endpoint mismatch");
+    return {a:f.a+2n,b:f.b+1n,near:nearNew,barrier:sep.p-1n,middle,tailP:y-1n,xs:xsNew,U,word:expected,cost:g.cost+d.cost+e.cost+f.cost+h.cost,stats:C.stats()};
+  }
+  return {firstBoundary,gadgetRound,shortDrain,checker,w,row,gadgetScalar,sweepCertificate,evaluateSweep,twoBridge,tailParts,afterSweepTail};
 }
 function verify(S,E){
   const A=makeRecovery(S,E),{row}=A;
-  let cases=0,returns=0,checks=0,skips=0,rounds=0,maxWidth=0,fullSweeps=0,sweepRounds=0,maxSymbolicBits=0;
+  let cases=0,returns=0,checks=0,skips=0,rounds=0,maxWidth=0,fullSweeps=0,sweepRounds=0,maxSymbolicBits=0,tailCrossings=0;
   for(const n of [2,3,4,8,24,64]){
     const B=1n<<BigInt(n),far=Array.from({length:n},(_,i)=>{const t=1n<<BigInt(i);return row(i>=2&&i%3===2?2n*t:8n*t+5n,2n+3n*t)});
     const near=[28n,8n,80n,96n,128n].map((p,i)=>row(p*B,7n+(5n*B<<BigInt(i))));
-    const C=A.checker(true,2048);
-    let g=A.firstBoundary(far,row(2n*B-1n,5n*B+9n),near,128n*B-1n,192n*B+7n,48n*B+11n,64n*B+19n,[["1101011",1n]],C);
+    const C=A.checker(true,2048),y=64n*B+19n,xs=[{z:7n,r:5n,mark:false},{z:3n,r:6n,mark:true},{z:8n,r:9n,mark:true}],U=[["1101011",1n]];
+    let g=A.firstBoundary(far,row(2n*B-1n,5n*B+9n),near,128n*B-1n,192n*B+7n,48n*B+11n,y,A.tailParts(xs,U),C);
     const cert=A.sweepCertificate(g);maxSymbolicBits=Math.max(maxSymbolicBits,cert.rounds.toString(2).length);
-    if(n<=8){const end=A.evaluateSweep(g);fullSweeps++;sweepRounds+=Number(cert.rounds);maxWidth=Math.max(maxWidth,end.near.length)}
+    if(n<=8){const end=A.evaluateSweep(g);fullSweeps++;sweepRounds+=Number(cert.rounds);maxWidth=Math.max(maxWidth,end.near.length);A.afterSweepTail(end,y,xs,U,C);tailCrossings++}
     for(let i=0;i<2;i++){const scalar=A.gadgetScalar(g.near);g=A.gadgetRound(g,C);if(scalar.some((c,j)=>c.p!==g.near[j].p||c.q!==g.near[j].q))throw Error('scalar mismatch');rounds++;maxWidth=Math.max(maxWidth,g.near.length)}
     const z=C.stats();cases++;returns+=z.returns;checks+=z.checks;skips+=z.skips;
   }
-  return {cases,returns,checks,skips,rounds,maxWidth,fullSweeps,sweepRounds,maxSymbolicBits};
+  return {cases,returns,checks,skips,rounds,maxWidth,fullSweeps,sweepRounds,maxSymbolicBits,tailCrossings};
 }
 if(typeof module!=="undefined")module.exports={makeRecovery,verify};
 if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(verify(require("./saturated_barrier.js"),require("./frontier_slp.js"))));
