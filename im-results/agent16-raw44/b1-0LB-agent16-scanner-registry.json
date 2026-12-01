@@ -177,6 +177,20 @@
       "Raw44Carry500",
       "BB6Coverage.Agent16.Raw44Carry500.table",
       "BB6Coverage.Agent16.Raw44Carry500.never"
+    ],
+    [
+      601,
+      "1RB1LC_1RC0LB_0RD1RE_1LD1LB_---0RF_0LB1RA",
+      "Raw44Multi601PackedFinal",
+      "BB6Coverage.Agent16.Raw44Multi601Packed.table",
+      "BB6Coverage.Agent16.Raw44Multi601Packed.never"
+    ],
+    [
+      647,
+      "1RB0RF_1RC0LB_0RD1RE_1LD1LB_---1LF_0LB1RA",
+      "Raw44Multi647PackedFinal",
+      "BB6Coverage.Agent16.Raw44Multi647Packed.table",
+      "BB6Coverage.Agent16.Raw44Multi647Packed.never"
     ]
   ],
   "source_audits": [
@@ -343,6 +357,22 @@
       ],
       "source_audit_head": "6f87a0dc184b18bc8908ac222f23cee6486ea4e5",
       "source_blob": "73040747ac3194ce00e881dabf8c881a8e40b939"
+    },
+    {
+      "run": 46338302747,
+      "ids": [
+        601
+      ],
+      "source_audit_head": "d8617c486982807fa1c0c4d08b24d1ce4ff0e02a",
+      "source_blob": "9b7de497d9b671628e97251428a3896c9de2ff92"
+    },
+    {
+      "run": 46338307273,
+      "ids": [
+        647
+      ],
+      "source_audit_head": "d8617c486982807fa1c0c4d08b24d1ce4ff0e02a",
+      "source_blob": "49ac5b8ea6759256f966b25d48c887bccf80cc96"
     }
   ],
   "source_export_run": 46304520324
