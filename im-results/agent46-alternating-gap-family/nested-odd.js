@@ -33,7 +33,7 @@ function oddPrefix(f,G,L,step,stats,depth=0){
   }
   stats.calls++;const q=step(f,G),kind=classify(q.G);
   if(kind!=="odd")return {G,r,cost,gates,stop:kind};
-  G=q.G;r++;cost+=q.cost;if(q.gate!==null)gates[q.gate]=(gates[q.gate]||0n)+1n;
+  G=q.G;r++;cost+=q.cost;if(q.gates)addGates(gates,q.gates);else if(q.gate!==null)gates[q.gate]=(gates[q.gate]||0n)+1n;
  }
  return {G,r,cost,gates,stop:"limit"};
 }
@@ -44,7 +44,7 @@ function driveOdd(f,target,step,budget=1000000,maxEven=1000000){
   let r=oddPrefix(f,G,target-n,step,stats);
   G=r.G;n+=r.r;cost+=r.cost;addGates(gates,r.gates);if(r.r>maxOdd)maxOdd=r.r;
   if(r.stop==="budget"||r.stop==="limit")break;
-  const q=step(f,G);stats.calls++;cost+=q.cost;if(q.gate!==null)gates[q.gate]=(gates[q.gate]||0n)+1n;
+  const q=step(f,G);stats.calls++;cost+=q.cost;if(q.gates)addGates(gates,q.gates);else if(q.gate!==null)gates[q.gate]=(gates[q.gate]||0n)+1n;
   if(!q.G){halt=true;break}
   if(classify(q.G)!=="even")throw Error("expected even");
   G=q.G;n++;even++;
