@@ -2,6 +2,15 @@ name: Agent 50 Raw0 six-child rooted frontier
 on:
   workflow_dispatch:
     inputs:
+      target:
+        description: Join six earlier children or close the entire F1 cylinder
+        type: choice
+        options: [six, complete]
+        default: six
+      last_run_id:
+        description: Successful final 1RA and 1RB source gates (complete only)
+        type: string
+        default: '46923121993'
       parent_run_id:
         description: Successful Agent34 parent bridge source gate
         required: true
@@ -15,7 +24,7 @@ permissions:
   actions: read
 jobs:
   source:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.id == 46314120339 && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
+    if: (github.event_name == 'workflow_dispatch' && inputs.target != 'complete') || (github.event.workflow_run.id == 46314120339 && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
@@ -77,5 +86,74 @@ jobs:
             /tmp/a50-parent-six/output/audit.log
             /tmp/a50-parent-six/output/artifacts.txt
             /tmp/a50-parent-six/output/compiled/
+          retention-days: 60
+          if-no-files-found: warn
+  complete:
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'complete'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: agent50-f344-parent-complete
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LAST_RUN: ${{ inputs.last_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore accepted exact sibling closures
+        run: |
+          set -euo pipefail
+          [[ "$LAST_RUN" =~ ^[0-9]+$ ]]
+          root=/tmp/a50-parent-complete
+          mkdir -p "$root/inputs" "$root/output"
+          for run in 46921748802 46309669550 46310112196 46324365601 46325069824 "$LAST_RUN"; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+          fetch() {
+            local run="$1" name="$2" dest="$3" expected="${4:-}"
+            local id
+            id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq ".artifacts[] | select(.name == \"$name\" and .expired == false) | .id")"
+            [[ "$id" =~ ^[0-9]+$ ]]
+            if [[ -n "$expected" ]]; then test "$id" = "$expected"; fi
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "$root/inputs/$dest"
+            printf '%s %s %s\n' "$run" "$id" "$name" >> "$root/output/artifacts.txt"
+          }
+          fetch 46921748802 f344-parent-six-closure base 15627073728
+          fetch 46309669550 f344-f1-0LB 0LB 15330105942
+          fetch 46310112196 f344-f1-1LA 1LA 15329883197
+          fetch 46309669550 f344-f1-1LB 1LB 15330666101
+          fetch 46309669550 f344-f1-1LC 1LC 15329699772
+          fetch 46309669550 f344-f1-1LF 1LF 15330387777
+          fetch 46324365601 f344-f1-0RB 0RB 15337230607
+          fetch 46324365601 f344-f1-0RC 0RC 15336302479
+          fetch 46324365601 f344-f1-0RE 0RE 15335619197
+          fetch 46324365601 f344-f1-1RC 1RC 15337540218
+          fetch 46324365601 f344-f1-1RD 1RD 15336996314
+          fetch 46325069824 f344-f1-1RF 1RF 15337786183
+          fetch "$LAST_RUN" f344-f1-1RA 1RA
+          fetch "$LAST_RUN" f344-f1-1RB 1RB
+      - name: Compile the complete F1 cylinder and 32-residual canonical Raw0 cut
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-parent-complete
+          python3 im-results/agent50-f344-f1-siblings/compile_parent_complete.py "$root/inputs" "$root/output" 2>&1 | tee "$root/output/audit.log"
+          for t in f1_checked f1_no_residuals f1_complete raw0_count raw0_sound; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50F344F1.Complete.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-f1-complete-closure
+          path: |
+            /tmp/a50-parent-complete/output/manifest.json
+            /tmp/a50-parent-complete/output/audit.log
+            /tmp/a50-parent-complete/output/artifacts.txt
+            /tmp/a50-parent-complete/output/compiled/
           retention-days: 60
           if-no-files-found: warn
