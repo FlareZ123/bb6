@@ -20,7 +20,7 @@ theorem shard_join (eps : Nat)
   intro g hg
   rw [shard_split] at hg
   simp only [List.mem_append] at hg
-  rcases hg with h | h | h | h
+  rcases hg with ((h | h) | h) | h
   · exact List.all_eq_true.mp h0 g h
   · exact List.all_eq_true.mp h1 g h
   · exact List.all_eq_true.mp h2 g h
