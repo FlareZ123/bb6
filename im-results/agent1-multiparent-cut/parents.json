@@ -2912,7 +2912,22 @@
     "depth": 6,
     "limit": 1000,
     "bound": 1000,
-    "certified": [],
+    "certified": [
+      {
+        "table": "1RB0RF1RC0LB0RD1LA1LE1RD0RD1LC---1RA",
+        "module": "Raw133C1GapRD",
+        "kind": "static",
+        "import_module": "Raw133C1GapRD",
+        "safe": "BB6Generated.Raw133C1GapRD.safe"
+      },
+      {
+        "table": "1RB1RE1RC0RA0RD---1LE1RD0RD0LF1LA0LE",
+        "module": "Raw133OneRdCounter",
+        "kind": "static",
+        "import_module": "Raw133OneRdCounter",
+        "safe": "BB6Generated.Raw133OneRdCounter.safe"
+      }
+    ],
     "scan_depth_boundary": true,
     "native_late_state": true,
     "auto_late_state_far": true,
