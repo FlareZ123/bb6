@@ -63,3 +63,14 @@ Run `python macro.py --check` or `python macro.py 1500001`. The latter reproduce
 ## Kernel record
 
 Compiled locally with Lean 4.36.0-rc2, from the project-supplied binary. Exact source SHA-256 af282f111baa2ed81e431f884c6b081150ceba54e7c7abbd8e6e19c68739b406, Git blob 2598ff21740d085d0629dcba6b00d30eb05747a6. No sorry or unproved axioms in these declarations. `#print axioms` reported only propext and Quot.sound for halts_iff_stops, all four sweeps, and the three frontier rules; next_hazard depends only on propext. No repository CI acceptance or common-source consumer claim is made.
+
+## Terminal double and internal transfer (kernel checked)
+
+`Double.lean` imports the exact H023 primitive model. Write U(p,m)=(10)^p 1^m and C(j,p,m)=D((10)^j 1,0,U(p,m)), with implicit zero padding. For odd positive m, C always returns safely to a blank-left root in the family Good = {U(p,m): m>0} ∪ {00 U(p,m): m odd}. The proof is strong induction on j, not sampled iteration:
+
+- m>=3, j>=2: C(j,p,m) -> C(j-2,p+3,m-2), cost 6p+18.
+- m>=3, j=0: root(00 U(p+1,m-2)), cost 6p+10; j=1: root(U(p+3,m-2)), cost 6p+18.
+- m=1, j>=1: C(j,p,1) -> C(j-1,1,2p+3), cost 4p+12. j=0 finishes at root(U(1,2p+3)).
+- root(U(k,2)) enters the counter (or directly a Good root for k=0) in 2k+25 steps; all U(k,m), m>0, therefore progress safely to Good (unary_progress).
+
+The extra-zero root maps via root_zero and root_consume to root((10)^3 110 U(q,m)). A 14-step arbitrary-tail transfer removes two pairs on the right, adds two pairs on the left. internal_odd proves safe Good return for every odd q and positive m; internal_even_one covers even q with m=1. internal_even_reduce handles even q=2i by exact reduction to E(0^(m-1)(01)^(p+1+2i),1^6) in 2p+2+14i+3m+18 steps for initial prefix p. Thus the outstanding Good closure is the E zero-block branch with p=3, even q, odd m>=3; do not treat this as decided. The primitive model and this file compile with Lean 4.36.0-rc2; printed theorem axiom dependencies are only propext, Quot.sound and (for existential cases) Classical.choice. No sorry or unproved oracle. Standalone source only: shared repository semantics bridge remains open.
