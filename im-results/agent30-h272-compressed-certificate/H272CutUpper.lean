@@ -43,7 +43,7 @@ theorem raw_halt_terminal {k : Nat} (hk : HaltsAfter H272Frontier.machine k) :
   rcases prefix_or_terminal (k+1) with ⟨a,b,n,r,hr,hh⟩ | ⟨a,b,r,hr⟩
   · have he := terminal_eq hh
     exact ⟨a,n,r,he ▸ hr⟩
-  · have hi : H272RankBound.Inv 6 1 := by decide
+  · have hi : H272RankBound.Inv 6 1 := by unfold H272RankBound.Inv; decide
     obtain ⟨t,ht,hclock⟩ := H272MapSound.reach_sound hr hi
     have hc := H272PositiveClock.reach_clock_lower hi hr
     have hstart : H272Tape.Runs 35 H272Tape.blankCfg (H272MapSound.cfg 6 1) :=
@@ -62,7 +62,7 @@ theorem arbitrary_bounded_cost {a n r : Int} {t : Nat}
     (h : Reach 6 1 a (a+3) n r) (hm : a+(a+3)≤M)
     (clock : 6*(t:Int)=6*35+2*(a*a-36)+r+6*(a*a+7*a+41)) :
     t+2≤2^280 := by
-  have hi : H272RankBound.Inv 6 1 := by decide
+  have hi : H272RankBound.Inv 6 1 := by unfold H272RankBound.Inv; decide
   have ha := H272MapSound.reach_inv h hi
   unfold H272RankBound.Inv at ha
   have hn := reach_rank h
