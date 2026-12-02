@@ -2,6 +2,10 @@ name: Agent 34 F344 upstream E0=0RE complete sibling cuts
 on:
   workflow_dispatch:
     inputs:
+      upstream:
+        description: Work on six-hole E0 siblings rather than five-hole E1 children
+        type: boolean
+        default: false
       recover_parent:
         description: Recover pinned compiled artifacts from the prior manifest-only failure and join E0=0RE
         type: boolean
@@ -16,7 +20,7 @@ permissions:
   actions: read
 jobs:
   e1_siblings:
-    if: inputs.recover_parent != true
+    if: inputs.recover_parent != true && inputs.upstream != true
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:
