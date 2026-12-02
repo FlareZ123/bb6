@@ -146,12 +146,13 @@ theorem rule_sound (c : Cmd) (L R : List Bool) :
     run0 table (rule c).cost
       ⟨(rule c).src,decode (rule c).lIn++L,decode (rule c).rIn++R⟩ =
     some ⟨(rule c).dst,decode (rule c).lOut++L,decode (rule c).rOut++R⟩ := by
+  have bz : bits false 1 = [false] := rfl
   cases c with
-  | bulk t k => simpa only [rule,decode,List.append_nil,List.nil_append,List.append_assoc] using transferMany t k L R
+  | bulk t k => simpa only [rule,decode,List.append_nil,List.nil_append,List.append_assoc,bz,List.cons_append,O] using transferMany t k L R
   | even => exact evenRule L R
   | odd => exact oddRule L R
-  | positive k => simpa only [rule,decode,List.append_nil,List.nil_append,List.append_assoc] using cPositive k L R
-  | merge b => simpa only [rule,decode,List.append_nil,List.nil_append,List.append_assoc] using cMerge b L R
+  | positive k => simpa only [rule,decode,List.append_nil,List.nil_append,List.append_assoc,bz,List.cons_append,O] using cPositive k L R
+  | merge b => simpa only [rule,decode,List.append_nil,List.nil_append,List.append_assoc,bz,List.cons_append,O] using cMerge b L R
   | clear => exact clearRule L R
   | query => exact queryRule L R
 
@@ -214,7 +215,7 @@ theorem stepR_sound (z z' : RZ) (n : Nat)
     | some u =>
       have he : ((rule c).cost,u)=(n,z') := by simpa [stepR,hc,ha] using h
       cases he
-      exact apply_sound c z u ha
+      exact apply_sound c z _ ha
 
 def runR : Nat → RZ → Option (Nat × RZ)
   | 0,z => some (0,z)
@@ -242,7 +243,7 @@ theorem runR_sound (k : Nat) (z z' : RZ) (n : Nat)
         rcases p with ⟨b,v⟩
         have he : (a+b,v)=(n,z') := by simpa [runR,hs,ht] using h
         cases he
-        exact join0 (stepR_sound z u a hs) (ih u v b ht)
+        exact join0 (stepR_sound z u a hs) (ih u _ b ht)
 
 theorem entry (l r : Nat) :
     run0 table 12 ⟨0,bits false (l+2),bits false (r+3)⟩ =
