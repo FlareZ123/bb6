@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw133REDiscovery]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw133REDiscovery, raw133OneRdSharded]
         default: core
       branches:
         description: Catalogue keys for branchBatch (max 4); oneLA selects the Raw19 0LA/1LA mixedCut
@@ -36,7 +36,7 @@ permissions:
   contents: write
 jobs:
   check:
-    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw133REDiscovery'
+    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw133REDiscovery' && inputs.target != 'raw133OneRdSharded'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1340,3 +1340,110 @@ jobs:
             /tmp/${{ matrix.parent }}/late_state_far_summary.json
             /tmp/${{ matrix.parent }}/late_targets.json
           retention-days: 7
+
+  raw133-1rd-prepare:
+    if: inputs.target == 'raw133OneRdSharded'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - name: Generate the exact closed-cut source graph once
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          A1=im-results/agent1-multiparent-cut
+          python "$A1/run.py" raw133_0rd_1rd "$A1/run-raw133_0rd_1rd"
+          python im-results/agent17-raw133-1rd/sharded_cover.py plan
+          tar --exclude=discover -cf /tmp/raw133-1rd-prepared/source.tar -C "$A1" run-raw133_0rd_1rd
+          cd /tmp/raw133-1rd-prepared
+          sha256sum source.tar plan.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-1rd-prepared-source
+          path: /tmp/raw133-1rd-prepared
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
+          overwrite: true
+
+  raw133-1rd-shards:
+    if: inputs.target == 'raw133OneRdSharded'
+    needs: raw133-1rd-prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-1rd-prepared-source
+          path: /tmp/raw133-1rd-prepared
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check assigned exact source closure
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          (cd /tmp/raw133-1rd-prepared && sha256sum -c SHA256SUMS)
+          python im-results/agent13-coverage/unpack.py
+          tar -xf /tmp/raw133-1rd-prepared/source.tar -C im-results/agent1-multiparent-cut
+          python im-results/agent17-raw133-1rd/sharded_cover.py shard --index "$SHARD"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-1rd-shard-${{ matrix.shard }}
+          path: /tmp/raw133-1rd-shard
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
+          overwrite: true
+
+  raw133-1rd-join:
+    if: inputs.target == 'raw133OneRdSharded'
+    needs: raw133-1rd-shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-1rd-prepared-source
+          path: /tmp/raw133-1rd-prepared
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw133-1rd-shard-*
+          path: /tmp/raw133-1rd-shards
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Merge exact checked shards and compile literal receiving Cover
+        run: |
+          set -euo pipefail
+          (cd /tmp/raw133-1rd-prepared && sha256sum -c SHA256SUMS)
+          python im-results/agent13-coverage/unpack.py
+          tar -xf /tmp/raw133-1rd-prepared/source.tar -C im-results/agent1-multiparent-cut
+          python im-results/agent17-raw133-1rd/sharded_cover.py assemble
+          cp /tmp/raw133-1rd-prepared/plan.json /tmp/raw133-1rd-final/plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-1rd-closed-cover
+          path: /tmp/raw133-1rd-final
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
+          overwrite: true
