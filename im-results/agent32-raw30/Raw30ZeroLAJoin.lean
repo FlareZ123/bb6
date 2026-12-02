@@ -28,30 +28,29 @@ theorem parent_nohalt : weightedTNFNoAssignedHalt parent := by
   rcases hq with rfl|rfl|rfl|rfl|rfl|rfl
   all_goals cases a <;> decide
 
-/-- Nine immediate translated cycles and one six-hole unary growth
-    cylinder; ten canonical residual choices. -/
-def cut : Cut := .split 10 (0,true) (byCutMove [
-  .closed (.cycle 6 7 false (2)),
-  .bounded BB6.Agent32Raw30OneLCZeroLBGrowth.table 0 (fun m hm => weighted_never 0 m (BB6.Agent32Raw30OneLCZeroLBGrowth.never m hm)),
-  .closed (.cycle 7 7 false (1)),
-  .closed (.cycle 7 6 false (1)),
-  .unresolved,
-  .unresolved,
-  .unresolved,
-  .unresolved,
-  .closed (.cycle 15 10 true (1)),
-  .closed (.cycle 12 7 true (2)),
-  .unresolved,
-  .unresolved,
+/-- Nine immediate translated cycles; eleven canonical residual choices. -/
+def cut : Cut := .split 6 (0,true) (byCutMove [
+  .closed (.cycle 3 9 false (3)),
   .unresolved,
   .closed (.cycle 7 5 false (1)),
-  .closed (.cycle 9 2 true (-1)),
-  .closed (.cycle 7 6 false (1)),
+  .unresolved,
+  .unresolved,
+  .unresolved,
+  .closed (.cycle 0 7 true (0)),
+  .closed (.cycle 1 6 true (1)),
+  .closed (.cycle 2 5 true (2)),
+  .closed (.cycle 3 4 false (3)),
   .unresolved,
   .unresolved,
   .unresolved,
   .unresolved,
-  .closed (.cycle 7 4 false (1)),
+  .unresolved,
+  .unresolved,
+  .unresolved,
+  .unresolved,
+  .closed (.cycle 0 7 true (0)),
+  .closed (.cycle 1 6 true (1)),
+  .closed (.cycle 2 5 true (2)),
   .unresolved,
   .unresolved,
   .unresolved])
