@@ -147,7 +147,7 @@ theorem never_of_macro (P : Lang)
     (hs : ∀ L R, ¬ P false (false::L) (true::R))
     (hc : Closed P)
     (m : Machine) (hm : compatible table m) : NeverHalts m := by
-  have live : ∀ n : Nat, ∃ t (z : Z) q, n ≤ t ∧ run m t blank = some (embed z) ∧
+  have live : ∀ n : Nat, ∃ (t : Nat) (z : Z) (q : Bool), n ≤ t ∧ run m t blank = some (embed z) ∧
       z.q = ctl q ∧ P q z.l z.r := by
     intro n
     induction n with
