@@ -97,7 +97,7 @@ theorem ray_not_large {a b : Int} (h : Ray a b) : ¬ Large a b := by
   intro hl
   obtain ⟨c,d,n,r,hr,ht,_⟩ := hl
   exact H272BarrierObstruction.unbounded_no_terminal
-    (H272BarrierObstruction.ray_unbounded a ha hm) ht ⟨n,r,hr⟩
+    (t := (c,d)) (H272BarrierObstruction.ray_unbounded a ha hm) ht ⟨n,r,hr⟩
 
 /-- Paths to a known terminal or a divergent ray are incompatible with
     a larger reachable terminal. This uses determinism, not a converse
@@ -119,7 +119,7 @@ theorem safe_not_large {a b : Int} (h : Safe a b) : ¬ Large a b := by
     have hu := H272BarrierObstruction.unbounded_of_rch
       (s := (a,b)) (t := H272BarrierObstruction.ray c) ⟨n,r,hr⟩
       (H272BarrierObstruction.ray_unbounded c ha hmod)
-    exact H272BarrierObstruction.unbounded_no_terminal hu hh ⟨k,t,hlarge⟩
+    exact H272BarrierObstruction.unbounded_no_terminal (t := (u,v)) hu hh ⟨k,t,hlarge⟩
 
 /-- A pair chain retains actual arithmetic reachability as well as the
     relaxed affine digit relation used by the sieve. -/
@@ -257,7 +257,7 @@ theorem terminal_bound
     rw [←hx]
     simpa using hxinv
   have hgood : leaf eps (x+6)=true := by
-    apply offset_sound heps.1 (by unfold Inv at hxinv; omega)
+    apply offset_sound ⟨heps.1,heps.2.1⟩ (by unfold Inv at hxinv; omega)
       (by unfold Inv at ha0; omega) (by unfold Inv at ha1; omega)
       (by rw [←hx]; exact hback) (by rw [←hx]; exact hfor) hbacklen hforlen
     exact checks eps heps.1 heps.2.1 heps.2.2
