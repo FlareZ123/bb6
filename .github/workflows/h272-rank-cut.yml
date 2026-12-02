@@ -4,7 +4,52 @@ on:
 permissions:
   contents: read
 jobs:
+  preflight:
+    name: Exact generated shard and offset-join interface
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: im-results/agent30-h272-compressed-certificate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check actual producer join terms with explicit proof inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$BASE/generate_rank_cut_shards.py"
+          mkdir -p /tmp/h272-preflight/compiled
+          python tools/lean_compile_closure.py --jobs 2 \
+            --workdir /tmp/h272-preflight/compiled \
+            --manifest /tmp/h272-preflight/manifest.json \
+            --provenance-input "$BASE/generate_rank_cut_shards.py" \
+            --theorem H272CutJoinPreflight.all_checks_of_shards \
+            "$BASE/cut-shards-generated/H272CutJoinPreflight.lean" \
+            2>&1 | tee /tmp/h272-preflight/compile.log
+          python - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("/tmp/h272-preflight/compile.log").read_text()
+          matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name in ("shard_from_assumptions","all_checks_of_shards"):
+              full="H272CutJoinPreflight."+name
+              ax=[set(x.strip() for x in a.split(",") if x.strip()) for n,a in matches if n==full]
+              assert len(ax)==1 and ax[0]<=allowed,(full,ax)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h272-join-preflight
+          path: /tmp/h272-preflight/
+          retention-days: 14
   shard:
+    needs: preflight
     name: H272 cut eps=${{ matrix.eps }} group=${{ matrix.group }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -53,6 +98,7 @@ jobs:
           print(name, "kernel checked; axioms", sorted(axioms[0]))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: h272-shard-e${{ matrix.eps }}-g${{ matrix.group }}
           path: /tmp/h272-proof/
@@ -112,6 +158,7 @@ jobs:
               print(full,"kernel checked; axioms",sorted(ax[0]))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: h272-unconditional-cover
           path: /tmp/h272-full/
