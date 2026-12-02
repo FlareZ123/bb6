@@ -220,7 +220,7 @@ theorem epochTwoOdd (v : Variant) (n k : Nat) :
       rep P (k+1) ++ true::rep P (n+2) := by
     change rep P k ++ (P ++ true::rep P (n+2)) = _
     rw [pushRep]
-  rw [he] at h4 h5
+  rw [he] at h3 h4 h5
   have h6 := restoreBlock v 2 (by decide) [] (rep P k++true::rep P (n+2)) rfl
   have h7 := restoreZeros v k [true,false,false,true] (true::rep P (n+2))
   have h8 := finishK v 1 (n+1) (by decide)
