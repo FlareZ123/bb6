@@ -78,10 +78,10 @@ theorem arbitrary_bounded_cost {a n r : Int} {t : Nat}
   unfold M K at *
   omega
 
-theorem raw_halt_bound (checks : AllChecks) {k : Nat}
+theorem raw_halt_bound_of_windows (checks : WindowSafe) {k : Nat}
     (hk : HaltsAfter H272Frontier.machine k) : k+2≤2^280 := by
   obtain ⟨a,n,r,hr⟩ := raw_halt_terminal hk
-  have hm := terminal_bound checks hr (show aStep a (a+3)=none by simp [aStep])
+  have hm := terminal_bound_of_windows checks hr (show aStep a (a+3)=none by simp [aStep])
   obtain ⟨t,c,ht,hh,hclock⟩ := H272MapSound.halts_of_reach hr
   have hb := arbitrary_bounded_cost hr hm hclock
   obtain ⟨p,hp⟩ := H272Frontier.run_transport 0 ht
@@ -91,14 +91,14 @@ theorem raw_halt_bound (checks : AllChecks) {k : Nat}
   have he := halting_time_unique H272Frontier.machine k t hk hhalt
   omega
 
-theorem weighted (checks : AllChecks) (B : Nat) (hb : 2^280≤B) :
+theorem weighted_of_windows (checks : WindowSafe) (B : Nat) (hb : 2^280≤B) :
     WeightedBound B H272EndpointCover.h272 := by
   intro k d hk hd
-  have hbound := raw_halt_bound checks hk
+  have hbound := raw_halt_bound_of_windows checks hk
   have hdelay := H272EndpointCover.delay_bound d hd
   omega
 
-theorem cover (checks : AllChecks) (B : Nat) (hb : 2^280≤B) :
+theorem cover_of_windows (checks : WindowSafe) (B : Nat) (hb : 2^280≤B) :
     Cover (WeightedBound B) (forgetHaltRows H272EndpointCover.h272) := by
   apply Cover.leaf
   intro m hc
@@ -112,7 +112,7 @@ theorem cover (checks : AllChecks) (B : Nat) (hb : 2^280≤B) :
       · obtain ⟨mv,hv⟩ := H272EndpointCover.ordinary_rows s hs
         exact (hc s _ (by simp [forgetHaltRows,hv])).trans hv.symm
     rw [he]
-    exact weighted checks B hb
+    exact weighted_of_windows checks B hb
   | some mv =>
     apply weighted_never
     apply all_ordinary_never
@@ -122,6 +122,23 @@ theorem cover (checks : AllChecks) (B : Nat) (hb : 2^280≤B) :
       exact ⟨mv,hm⟩
     · obtain ⟨v,hv⟩ := H272EndpointCover.ordinary_rows s hs
       exact ⟨v,hc s _ (by simp [forgetHaltRows,hv])⟩
+
+theorem windows_of_checks (checks : AllChecks) : WindowSafe := by
+  intro eps a s0 a0 t b es fs he ha ha0 hb hback hfor hes hfs
+  exact offset_sound ⟨he.1,he.2.1⟩ ha ha0 hb hback hfor hes hfs
+    (checks eps he.1 he.2.1 he.2.2)
+
+theorem raw_halt_bound (checks : AllChecks) {k : Nat}
+    (hk : HaltsAfter H272Frontier.machine k) : k+2≤2^280 :=
+  raw_halt_bound_of_windows (windows_of_checks checks) hk
+
+theorem weighted (checks : AllChecks) (B : Nat) (hb : 2^280≤B) :
+    WeightedBound B H272EndpointCover.h272 :=
+  weighted_of_windows (windows_of_checks checks) B hb
+
+theorem cover (checks : AllChecks) (B : Nat) (hb : 2^280≤B) :
+    Cover (WeightedBound B) (forgetHaltRows H272EndpointCover.h272) :=
+  cover_of_windows (windows_of_checks checks) B hb
 
 #print axioms raw_halt_terminal
 #print axioms arbitrary_bounded_cost
