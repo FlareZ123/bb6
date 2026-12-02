@@ -42,3 +42,7 @@ The final three roots now have no unclassified leaves: A1=0LE has nine aligned-b
 ## 09:35 UTC: kernel-accepted nonhalting source theorems
 
 Run [46850378188](https://github.com/FlareZ123/bb6/actions/runs/46850378188) prints `BB6.Agent32Raw30ZeroLAZeroLECounter.V0.never` and `.V1.never` with axioms `[propext, Quot.sound]`, after successful compilation of the module. The overall run failed only on the following independent parent join's missing FastCut import. Both 0LD and 1LC root child gates are green and installed in zerola-accepted.tsv. Parent composition is still pending, not accepted; the first attempt failed on filename case, fixed in this revision.
+
+## 09:41 UTC: exact parent composition accepted
+
+Run [46852683757](https://github.com/FlareZ123/bb6/actions/runs/46852683757) successfully checked the exact first-query cut and the two installed child Covers. Its conditional theorem leaves nine canonical choices, representing 13 × 25^6 = 3,173,828,125 literal completions, 52% of the 0LA parent. This is a genuine checked residual partition, not a full closure. All nine missing child candidates are committed and their source gates have been dispatched. The two alternating-frame nonhalters, including the balanced-ternary arithmetic interpretation and exact epoch costs, are now described in [the research result](../../results/2026-12-02-raw30-alternating-frame-counter-agent32.md).
