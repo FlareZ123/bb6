@@ -91,8 +91,9 @@ theorem scan (k : Nat) (L R : List Bool) :
   have c : run0 table 4
       ⟨4,true::(Z k ++ false::(O 4 ++ L)),false::false::R⟩ =
       some (A (false::(Z k ++ false::(O 4 ++ L))) (true::false::R)) := rfl
-  rw [zs] at c
-  simpa only [show 3+k+4 = k+7 by omega] using join0 (join0 a b) c
+  have H := join0 (join0 a b) c
+  rw [zs] at H
+  simpa only [show 3+k+4 = k+7 by omega] using H
 
 theorem carry (L : List Bool) (h0 : L.headD false = false)
     (h1 : L.tail.headD false = false) :
@@ -125,9 +126,9 @@ theorem blockTransfer (n : Nat) (L R : List Bool) :
     sweepR table 0 [false] [false,false,false,true,true,true] P P 15
       (by intro L R; rfl) n L R
 
-/-- All rightward sweeps in a single unbounded macro: pop two left cells,
+/-- All rightward sweeps in a single unbounded sweepMacro: pop two left cells,
     transfer n blocks, write k zeros and four ones, return to section 111. -/
-theorem macro (k n : Nat) (L : List Bool) (b : Bool)
+theorem sweepMacro (k n : Nat) (L : List Bool) (b : Bool)
     (h0 : L.headD false = false) (h1 : L.tail.headD false = false) :
     Live (A L (right (k+4) n b))
          (A (Q n ++ Z k ++ O 4 ++ L.tail.tail) (right 3 0 false)) := by
@@ -141,7 +142,9 @@ theorem macro (k n : Nat) (L : List Bool) (b : Bool)
     have d := scan k L.tail.tail (tailPad b)
     have ad : Live (A L (right (k+4) 0 b))
         (A (Z (k+2) ++ O 4 ++ L.tail.tail) (true::false::tailPad b)) :=
-      compose ac (reach d)
+      compose ac (by
+        refine ⟨k+7,?_⟩
+        simpa only [O,Q,rep,List.append_assoc,List.cons_append,List.nil_append,pad,P] using d)
     have e := peel (Z (k+2) ++ O 4 ++ L.tail.tail) (false::tailPad b) rfl
     have f := blankFinish (Z k ++ O 4 ++ L.tail.tail) b
     exact compose (compose ad (reach e)) (reach f)
@@ -149,7 +152,9 @@ theorem macro (k n : Nat) (L : List Bool) (b : Bool)
     have d := scan k L.tail.tail (O 3 ++ Q n ++ pad b)
     have ad : Live (A L (right (k+4) (n+1) b))
         (A (Z (k+2) ++ O 4 ++ L.tail.tail) (true::false::(O 3 ++ Q n ++ pad b))) :=
-      compose ac (reach d)
+      compose ac (by
+        refine ⟨k+7,?_⟩
+        simpa only [O,Q,rep,List.append_assoc,List.cons_append,List.nil_append,pad,P] using d)
     have e := peel (Z (k+2) ++ O 4 ++ L.tail.tail) (false::(O 3 ++ Q n ++ pad b)) rfl
     have f := blockTransfer n (Z k ++ O 4 ++ L.tail.tail) (pad b)
     have g := blockFinish (Q n ++ Z k ++ O 4 ++ L.tail.tail) b
@@ -160,9 +165,12 @@ theorem popFour (w n : Nat) (L : List Bool) (b : Bool) :
          (A L (right w (n+1) b)) := by
   have h := peel (false::(O w ++ L)) (O 3 ++ Q n ++ pad b) rfl
   have g := sweepA w L (P ++ Q n ++ pad b)
-  exact ⟨3+w,by omega,join0 h g⟩
+  have h' : run0 table 3 (A (false::(O w ++ L)) (right 4 n b)) =
+      some (A (O w ++ L) (P ++ Q n ++ pad b)) := h
+  refine ⟨3+w,by omega,?_⟩
+  simpa only [right,Q,rep,List.append_assoc] using join0 h' g
 
--- The two stack modes are exactly the grammar preserved by macro.
+-- The two stack modes are exactly the grammar preserved by sweepMacro.
 -- false: two zeroes, or zero run 3 mod 4; true: zero run 1 mod 4.
 -- A four-one run has a true-mode suffix. A long (3 mod 4) run has a
 -- false-mode suffix. A two-zero block also has a false-mode suffix.
@@ -191,7 +199,12 @@ theorem largeStack (k : Nat) {L : List Bool} (h : Stack false L) :
   cases h with
   | empty => exact ⟨rfl,rfl,Stack.s4 k [] (Stack.empty true)⟩
   | pair j L h =>
-    exact ⟨rfl,rfl,Stack.sBig k j L h⟩
+    refine ⟨rfl,rfl,?_⟩
+    change Stack false (Z (4*k+3) ++ O 4 ++ O (4*j+3) ++ L)
+    rw [← List.append_assoc (O 4) (O (4*j+3)) L]
+    change Stack false (Z (4*k+3) ++ (rep [true] 4 ++ rep [true] (4*j+3)) ++ L)
+    rw [rep_cat,show 4+(4*j+3)=4*j+7 by omega]
+    exact Stack.sBig k j L h
   | s4 j L h =>
     exact ⟨rfl,rfl,Stack.s4 k _ (Stack.f4 j L h)⟩
   | sBig j t L h =>
@@ -217,7 +230,10 @@ theorem threeNext {L : List Bool} (h : Stack false L) :
     have s := sweepA (4*k+3) L (right 4 0 true)
     have H := join0 c s
     have hr : O (4*k+3) ++ right 4 0 true = right (4*k+7) 0 true := by
-      simp only [right,Q,rep,List.nil_append,← List.append_assoc, O,rep_cat]
+      change O (4*k+3) ++ (O 4 ++ pad true) = O (4*k+7) ++ pad true
+      rw [← List.append_assoc]
+      change (rep [true] (4*k+3) ++ rep [true] 4) ++ pad true = rep [true] (4*k+7) ++ pad true
+      rw [rep_cat]
       rfl
     rw [hr] at H
     exact ⟨_,⟨20+(4*k+3),by omega,H⟩,Inv.large L k 0 true h⟩
@@ -232,7 +248,7 @@ theorem expandFour (L : List Bool) (n : Nat) (b : Bool)
     (h0 : L.headD false = false) (h1 : L.tail.headD false = false)
     (h : Stack false L.tail.tail) :
     Continue (A L (right 4 n b)) := by
-  have H := macro 0 n L b h0 h1
+  have H := sweepMacro 0 n L b h0 h1
   cases n with
   | zero =>
     have s := sweepA 4 L.tail.tail (right 3 0 false)
@@ -268,7 +284,7 @@ theorem fourNext {L : List Bool} (h : Stack true L) (n : Nat) (b : Bool) :
 theorem largeNext {L : List Bool} (h : Stack false L) (k n : Nat) (b : Bool) :
     Continue (A L (right (4*k+7) n b)) := by
   obtain ⟨h0,h1,hs⟩ := largeStack k h
-  exact ⟨_,macro (4*k+3) n L b h0 h1,Inv.three _ (blocks n hs)⟩
+  exact ⟨_,sweepMacro (4*k+3) n L b h0 h1,Inv.three _ (blocks n hs)⟩
 
 theorem invNext {z : Z0} (h : Inv z) : Continue z := by
   cases h with
