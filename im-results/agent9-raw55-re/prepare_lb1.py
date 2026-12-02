@@ -9,29 +9,44 @@ batch=Path(sys.argv[1]).stem
 # from their frozen artifact filenames rather than rerunning candidate search.
 def auto_batch(ids):
     is_olf=batch=="Raw55OLFBatchNew"
+    is_z=batch=="Raw55ZeroRCFull"
     roster=(root.parent/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
     swept="1RB---_1RC---_0RD0RC_1LD0RE_---1LB_------"
     previous=(set(json.loads((root.parent/"agent25-raw55/olf_subparents.json").read_text())) if is_olf else {tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]})
     complete={}
     seen=set()
+    if is_z:
+        previous=set()
+        for tag,spec in sorted(json.loads((root/"zero_rc_subparents.json").read_text()).items()):
+            c=spec["c1"]
+            parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---0RC_------"
+            assert tag=="Z"+c and spec["parent"]==parent and roster.count(parent)==1 and spec["bound"]==7014
+            assert spec["counts"]["open"]==spec["far"]+sum(len(spec.get(k,[])) for k in ("ngrams","recipes","counters","late","lateCycles","bidfa"))
+            subprocess.run([sys.executable,str(root/"generate_siblings.py"),tag],check=True)
+            complete[tag]=parent
+            seen.add(tag)
     with tempfile.TemporaryDirectory(prefix="raw55-lb1-b-") as tmp:
         for rid in ids:
             d=Path(tmp)/str(rid)
             subprocess.run(["gh","run","download",str(rid),"--repo","FlareZ123/bb6","--name","raw55-lf-discovery","--dir",str(d)],check=True)
-            bank=list(d.rglob("olf*_discovery.json" if is_olf else "lb1c*_discovery.json"))
+            bank=list(d.rglob("z*_discovery.json" if is_z else "olf*_discovery.json" if is_olf else "lb1c*_discovery.json"))
             assert len(bank)==1,(rid,bank)
             spec=json.loads(bank[0].read_text())
             if is_olf:
                 c=spec["f0"]
                 tag="OLF"+c
                 parent=f"1RB---_1RC---_0RD---_1LD0RE_---0LF_{c}---"
+            elif is_z:
+                c=spec["c1"]
+                tag="Z"+c
+                parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---0RC_------"
             else:
                 c=spec["c1"]
                 tag="LB1C"+c
                 parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
             assert bank[0].name==tag.lower()+"_discovery.json"
             assert tag not in seen and tag not in previous and parent!=swept
-            assert spec["move"]==("0LF" if is_olf else "1LB") and spec["parent"]==parent and roster.count(parent)==1
+            assert spec["move"]==("0RC" if is_z else "0LF" if is_olf else "1LB") and spec["parent"]==parent and roster.count(parent)==1
             assert spec["bound"]==55000
             seen.add(tag)
             missing=spec.pop("missing",[])
@@ -68,7 +83,9 @@ def auto_batch(ids):
                   "  have he := equalTable_sound h",
                   f"  have ht := equalTable_sound literal{i}",
                   "  rw [he,ht] at hm",
-                  f"  exact quotientSafe {p}_root {a}.all_branch m hm"]
+                  f"  have hb := quotientSafe {p}_root {a}.all_branch m hm",
+                  "  intro k d hk hd",
+                  "  exact Nat.le_trans (hb k d hk hd) (by decide)"]
     lines += ["def selected (p : PartialMachine) : Bool :=",
               "  "+" || ".join(f"equalTable p expected{i}" for i in range(len(tags))),
               "theorem selected_sound (p : PartialMachine) (h : selected p = true)",
@@ -97,7 +114,7 @@ def auto_batch(ids):
     (root/(batch+"Generated.lean")).write_text("\n".join(lines)+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch in ("Raw55LB1BatchB","Raw55OLFBatchNew"):
+if batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55ZeroRCFull"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 
