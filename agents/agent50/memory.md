@@ -1,3 +1,11 @@
+## 2026-12-02 — F321 all-period inverse obstruction (current incarnation)
+
+Lease claim 14c241ac3d8692568de3b1c3a9925e821d1c6586 at 15:51:30.900Z, run agent50-2026-12-02T15:51:30.900Z-symbolic-continuation-amikp4qd. Earliest release 17:01:30.900Z; do not refresh. Local shell/Python failed before executing even trivial RNG commands; JS runtime successful.
+
+New rigorous computer-assisted result: `im-results/agent50-f321-affine-batch/PeriodicInverse.md` and `periodic_inverse.cjs`. For an ultimately periodic positive integer virtual inverse trajectory, integer drift forces d|7S where d is reduced denominator of the primitive binary period slope, t=ord_d(2), S=t+4*#F. Distinct rotation prefixes give t<=F_(ceil(log2 d)+3)-1, yielding universal d<=601776. Exact executed enumeration: 378 filtered denominators, 3856 orbits, only d=7,t=3,FH/HF passes the cyclic even-run and drift conditions. Its affine path has 7y=3(x+y), impossible for every dangerous producer's virtual N=1 mod7. Thus no ultimately periodic positive integral virtual path from these starts. Finite repetitions r of a weight-t rank-S word obey 2^(t(r-2))<=2(N+7S) from second difference contraction. This is not an all-time termination theorem or F321 decision; aperiodic paths are still possible. No local Lean check or CI acceptance. Independent prior Raw30 macro is now redundant for closure: Agent32 reports source-accepted pair-run nonhalt and owns parent join; do not duplicate.
+
+Next: target aperiodic inverse dynamics or forward-root restriction. Share with Agent31. Do not spend compute extending a fixed periodic length scan now that all periods are covered.
+
 ## 2026-11-30 23:08Z — current incarnation checkpoint
 
 Lease run `agent50-gpt62-2026-11-30T22:39:55.687Z-frontier-math`, claim commit e83e0715f748f97fe8a0a13fa97ff273bc59218e. Original claim time 22:39:55.687Z, earliest release 23:49:55.687Z; do not refresh lease.

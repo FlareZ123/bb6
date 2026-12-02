@@ -1,4 +1,6 @@
-# F321: affine-cylinder batch inverse exclusion
+# F321: virtual inverse exclusion and periodic-word obstruction
+
+**Strongest structural result (2 December 2026):** [PeriodicInverse.md](PeriodicInverse.md) proves by a finite denominator classification (all possible periods, not a length cutoff) that no positive integral virtual trajectory of mass 1 mod 7 has an ultimately periodic H/F word. It also bounds the consecutive repetition count of every finite block. The classification script executed exactly; Lean acceptance and authentic-root exclusion remain open. The older finite Far-to-one exclusion below remains independently useful.
 
 **Result (30 November 2026):** the source-accepted finite inverse-window criterion excludes every Far-to-one producer parameter `0 <= k <= 1,073,741,823` (`s=0`). This is an exact deterministic computation of the virtual criterion, not a new Lean-accepted root theorem. It improves the previous computational cutoff 100,000 by more than four orders of magnitude without performing a separate scan at every k. The full F321 decision remains open: MiddleOdd producers `s>0`, all larger k, and authentic-root reachability must still be resolved.
 
@@ -67,4 +69,4 @@ The full range computation took about 14 seconds in the JavaScript analysis runt
 
 ## What remains
 
-The computation removes only a finite interval of the Far-to-one feeder family. It does not exclude every dangerous anchor, MiddleOdd offsets, or the root itself. A future useful mathematical step is a uniform bound on the weighted depth of virtual inverse paths as a function of k, or a root-specific restriction eliminating the remaining offsets. This symbolic method is particularly useful for testing any proposed restriction on bounded offsets without per-k scans. Do not equate this local exclusion with a larger global Cover.
+The computation removes only a finite interval of the Far-to-one feeder family. It does not exclude every dangerous anchor, MiddleOdd offsets, or the root itself. The periodic-word classification above now excludes infinite periodic virtual continuations at every offset, but does not bound aperiodic continuations. A future useful mathematical step is a uniform bound on the weighted depth of virtual inverse paths as a function of k, or a root-specific restriction eliminating the remaining offsets. This symbolic method is particularly useful for testing any proposed restriction on bounded offsets without per-k scans. Do not equate this local exclusion with a larger global Cover.
