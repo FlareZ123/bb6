@@ -6,6 +6,10 @@ on:
         description: Work on six-hole E0 siblings rather than five-hole E1 children
         type: boolean
         default: false
+      far_upstream:
+        description: Resume pair-run results and search remaining exact leaves with FAR
+        type: boolean
+        default: false
       resume_upstream:
         description: Resume exact preserved six-hole discovery from run 46925641929
         type: boolean
@@ -163,6 +167,7 @@ jobs:
       NAME: ${{ matrix.name }}
       BOUND: 14413
       RESUME: ${{ inputs.resume_upstream }}
+      FAR: ${{ inputs.far_upstream }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -193,7 +198,11 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          if [[ "$RESUME" == true ]]; then
+          if [[ "$FAR" == true ]]; then
+            GH_TOKEN=${{ github.token }} gh run download 46926251473 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
+            cp -a "$root/prior/data" "$root/data"
+            python "$d/far_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
+          elif [[ "$RESUME" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download 46925641929 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
             python "$d/resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
@@ -214,6 +223,16 @@ jobs:
           done
           test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
           test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
+          if [[ -f "$root/generated/root.txt" ]] && [[ "$(cat "$root/generated/root.txt")" == *LeafBank ]]; then
+            bank="$(cat "$root/generated/root.txt")"
+            python tools/lean_compile_closure.py "${overrides[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/inputs/raw133" --manifest "$root/manifest.json" --label "raw0-e0-$MOVE-local-leaf-bank" --provenance-input "$d/far_resume.py" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
+            python - "$root/data/$MOVE.json" "$root/audit.log" <<'PY'
+          import json,subprocess,sys
+          for _,th,_ in json.load(open(sys.argv[1]))['direct'].values():
+              subprocess.run([sys.executable,'im-results/agent4-raw109/audit_axioms.py',sys.argv[2],th],check=True)
+          PY
+            exit 0
+          fi
           python tools/lean_compile_closure.py "${overrides[@]}" --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean --workdir "$root/compiled" --jobs 1 \
             --source-root "$root/inputs/raw133" --source-root "$root/generated" \
             --manifest "$root/manifest.json" --label raw0-e0-${{ matrix.move }} \
