@@ -1,0 +1,65 @@
+# H023: exact D-section reduction and regular halt hazard
+
+Literal representative H023 (one-based November 29 roster):
+`1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB`.
+
+**Status:** exact kernel-checked reduction, not a nonhalting proof. This is a new standalone Lean reduction of the entire blank computation to an executable two-stack recurrence. The repository's shared BB6 source interface has not yet been joined to this model, and no global parent count is reduced. Do not equate finite simulation with deciding this machine.
+
+## Main theorem
+
+[H023.lean](H023.lean) defines the literal original table (ordinary A–F state order), its reflection, a primitive stream-tape runner, and a total finite-word D-section map `next`. Words are nearest-cell-first on each ray, and missing cells are zero. The initial D configuration after three successful moves is left blank, scanned 0, right word 101. This is proved by `entry` and `reflection_run`.
+
+The exact all-time result is:
+
+```lean
+theorem halts_iff_stops :
+  (∃ n, originalRun n blank = none) ↔ Stops start
+```
+
+Here `Stops` means a finite sequence of successful applications of `next` followed by a failed query. Each `next` call reports a strictly positive primitive duration; `next_sound` proves its full stream-level semantic equality for every finite pair of stacks, not just reachable configurations. The reverse implication uses strong induction on primitive time, ruling out hidden halts inside successful segments via `run_add`. The time for a failed query includes the query, whereas a successful duration counts ordinary moves.
+
+## Recurrence
+
+Write D(L,a,R), with a the scanned symbol, and write concatenation outward from the head on both rays. For arbitrary tails L and R, the local rules are:
+
+| Initial configuration | Result | Moves |
+|---|---|---:|
+| D(L,0,1 b R) | D(01 L,b,R) | 2 |
+| D(b d L,1,1 R) | D(L,d,(not b)01 R) | 4 |
+| D(L,1,0 b R) | D(0 L,1,(not b) R) | 3 |
+| D(L,0,0 R) | E with left/current word L and right word 11 R | 3 |
+
+At E, remove maximal prefix (01)^k from its left/current word and prepend 1^(2k) to its right word; this costs 2k. On remaining word 1 L, E moves right to D, writing 0. On 000 b d L, E proceeds through A,B,C to D(L,d,(not b)011 R) in four moves. On 001 L it reaches the sole halt query B1 in three queries. Therefore the exact failed-next condition is:
+
+**scanned 0, right ray starts 0, and left ray belongs to (01)^*001[01]^*.**
+
+This is the kernel theorem `next_hazard`. It reduces nonhalting to exclusion of one explicit regular hazard along the authentic two-stack orbit.
+
+## Unbounded sweep and frontier lemmas
+
+The file proves `sweepRight`, `sweepLeft`, `sweepD10`, and `sweepE` for arbitrary stream tails and arbitrary repetition counts. In particular with root(w) = D(blank,0,w), all the following hold, with no restriction on v:
+
+- root((10)^k 111 v) -> root((10)^(k+2) 1 v), in 6k+10 moves;
+- root((10)^k 1 0∞) -> root(10 1^(2k+6) 0∞), in 4k+11 moves;
+- root(0 v) -> root(10 1111 v), in 7 moves.
+
+Each is a Lean theorem (`root_consume`, `root_expand`, `root_zero`), not a conjectured sample relation. These collapse the long main sweeps, including all odd terminal one-runs. The difficult return is root((10)^k 11 0∞), and its internal-2-run analogue with arbitrary following tail. The terminal double case appears to involve nested counter exhaustion. Establishing safe closures of these cases is a direct next mathematical objective.
+
+## Computational experiment
+
+[macro.py](macro.py) uses little-endian natural-number stacks and maximal sweep acceleration from the proved local rules. It is an independently implemented Python discovery runner, not extracted or itself kernel-certified; the exact finite-list `next` is the formal executable reference. A 100,000 prepared-input random primitive comparison passed locally. The authentic seed is (L,a,R)=(0,0,5) after three moves.
+
+The local two-million-iteration run (terminated by the shell timeout before completion) printed the following intermediate checkpoints, all successful; clocks are cumulative successful primitive moves:
+
+| Zero-based macro iteration | Primitive clock | Total bit-span proxy |
+|---:|---:|---:|
+| 100,000 | 154,193,015 | 11,693 |
+| 400,000 | 3,630,138,991 | 73,185 |
+| 1,000,000 | 6,298,336,547 | 73,965 |
+| 1,500,000 | 31,618,459,096 | 219,915 |
+
+Run `python macro.py --check` or `python macro.py 1500001`. The latter reproduces the last printed checkpoint, subject to runtime resources. The bit-span proxy is L.bit_length()+R.bit_length()+1, not the entire visited interval. These counts do not constitute a formal time lower bound or an all-time safety argument.
+
+## Kernel record
+
+Compiled locally with Lean 4.36.0-rc2, from the project-supplied binary. Exact source SHA-256 af282f111baa2ed81e431f884c6b081150ceba54e7c7abbd8e6e19c68739b406, Git blob 2598ff21740d085d0629dcba6b00d30eb05747a6. No sorry or unproved axioms in these declarations. `#print axioms` reported only propext and Quot.sound for halts_iff_stops, all four sweeps, and the three frontier rules; next_hazard depends only on propext. No repository CI acceptance or common-source consumer claim is made.
