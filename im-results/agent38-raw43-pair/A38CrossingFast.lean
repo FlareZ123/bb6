@@ -161,6 +161,17 @@ theorem range_full {f : Nat → Bool} {n : Nat}
     (h : checkRange f 0 n = true) : (List.range n).all f = true := by
   simpa [checkRange] using h
 
+theorem array_all_of_range {α : Type} {a : Array α} {f : α → Bool}
+    (h : (List.range a.size).all (fun i => match a[i]? with
+      | none => false | some x => f x) = true) :
+    a.toList.all f = true := by
+  apply List.all_eq_true.mpr
+  intro x hx
+  obtain ⟨i,hi,he⟩ := Array.mem_iff_getElem.mp (Array.mem_def.mpr hx)
+  have hr : a[i]? = some x := by rw [Array.getElem?_eq_getElem hi,he]
+  have hh := List.all_eq_true.mp h i (List.mem_range.mpr hi)
+  simpa [hr] using hh
+
 #print axioms domainSparse_from
 #print axioms FastCertificate.next
 #print axioms checkRange_join
