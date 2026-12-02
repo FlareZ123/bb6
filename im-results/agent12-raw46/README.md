@@ -1,6 +1,6 @@
 # Raw46 — Canonical37 residual Cover programme
 
-**Status (29 November 2026): Raw46 is not closed.** Raw46 is one of the 37 retained Canonical37 residual hypotheses. Its exact partial machine table is:
+**Status (2 December 2026): Raw46 is not closed.** Raw46 is one of the 37 retained Canonical37 residual hypotheses. Its exact partial machine table is:
 
 ```
 1RB---_1RC---_0RD---_1LD0LC_------_------
@@ -15,7 +15,7 @@ The exact first unresolved query is C1. `Raw46Root.lean` closes ten first-level 
 | 0LE | Partial computational decomposition only | Prior cut summary: 30,996 residuals, weighted mass 21,037,500 (8.617% of the six-hole total); the 91.383% eliminated fraction is not source accepted. Runs 46244970713 and 46297539064 ended with runner shutdown; the latter reached AutoLeaf module 511. Depth-six/3050 discovery with context quotient is diagnostic; run 46316078884 was cancelled. |
 | 0RA | **Full Cover accepted**, bound 7014 | Run [46285861665](https://github.com/FlareZ123/bb6/actions/runs/46285861665), pinned source `739f9b680eefad757c547043370bbd247caad089`; zero frontier count/mass, `parent_cover_emitted=true`, 24 declarations audited to standard Lean axioms. Artifact 15320786139, SHA-256 `bc46571a0b25dfdff36b05e8c26e7d9b7f8f44918dc5f1d2e3b78fdcbf659bf6`. |
 | 0RB | **Full Cover accepted**, bound 179 | Run 46249603122; 690 FAR/sweep-certified leaves and exact theorem axiom audit. Reuse Agent10's existing generator in `../agent10-raw46-c1rb/`. |
-| 0RE | **Residual refinement accepted**, not a full Cover | Run [46286707626](https://github.com/FlareZ123/bb6/actions/runs/46286707626), pinned source `739f9b6`. Lean proves `frontier_count = 10,638` and `frontier_mass = 6,648,750` (2.723% of its six-hole weighted mass); every residual element still requires a Cover. |
+| 0RE | **Residual refinement accepted**, not a full Cover | Run [46286707626](https://github.com/FlareZ123/bb6/actions/runs/46286707626), pinned source `739f9b6`. Lean proves `frontier_count = 10,638` and `frontier_mass = 6,648,750` (2.723% of its six-hole weighted mass); every residual element still requires a Cover. A deeper diagnostic cut now has 5,534 horizon leaves: 5,533 classified by finite automata and the last one proved nonhalting by a [restricted-digit counter invariant](ZeroREHexCounter.md). Lean integration is pending. |
 | 1LA | Complete diagnostic classification; no Lean Cover accepted | [C1OneLA.md](C1OneLA.md): 5,602 horizon leaves classified (5,585 base FAR and 17 finite block-RLE automata; largest abstract reachable set 1,998 states). Prior source run 46295557524 attempt 2 ended with runner shutdown during AutoLeaf compilation and uploaded no artifacts. A two-worker source retry, [46306360683](https://github.com/FlareZ123/bb6/actions/runs/46306360683), was cancelled. |
 | 1LB | **Full Cover accepted**, bound 2135 | Run 46241012064 passed exact-source validation, transitive compilation, axiom audit and claim receipt. Compiled closure artifact 15302543141; standalone closure 15302607535. Generator and census: `../agent12-raw46-oneLB/`. |
 | 1LE | Source adapter compiled; diagnostic frontier | 9,584 horizon leaves, four late one-hole arrivals at 115,248–115,674 and one unresolved candidate after extended discovery. Target bound 120000; see [diagnostic frontier](C1OneLEOneRE.md). |

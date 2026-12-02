@@ -20,5 +20,13 @@ for(let j=0;j<512;j++)for(const m of [2,3,7,19]){
  assert.equal(z.q,5);assert.equal(trim(z.l),trim([0,...bits(enc(j+1))]));assert.equal(trim(z.r),"1".repeat(m+3));checks++;
 }
 console.log("checked exact returns:",checks);
-// Optional diagnostic census: reuse the existing exhaustive scanner.
-// See classify_raw46.cjs for its exact command-line arguments and learner.
+// Optional full diagnostic census (potentially expensive).
+if(process.argv.includes("--census")){
+ const {classify}=require("./classify_raw46.cjs");
+ const report=classify("1RB---1RC---0RD0RE1LD0LC------------",1000,6,true);
+ assert.equal(report.stats.horizon,5534);
+ assert.equal(report.accepted,5533);
+ assert.equal(report.extraAccepted.length,35);
+ assert.deepEqual(report.failed.map(x=>x.table),[T.join("")]);
+ console.log(JSON.stringify(report,null,2));
+}
