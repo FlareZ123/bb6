@@ -31,7 +31,7 @@ theorem letter_at_sound {r : Poly} {l : Line} {off n : Nat} {a : Letter}
     obtain ⟨hs',hb'⟩ := line_mod l off
     have hc := cong_transfer (hs'.trans hs) (hb'.trans hb)
       (cong_check_sound (List.all_eq_true.mp hm g hg))
-    cases g <;> simpa [Cong.Holds,Cong.check,shift,decide_eq_true_eq] using hc
+    cases g <;> exact decide_eq_true hc
 
 def imageAtCheck (r t : Poly) (off : Nat) (tr : Tr) : Bool :=
   let z := tr.app r.residue
