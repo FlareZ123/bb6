@@ -1,5 +1,7 @@
 # Exact alternating-gap sweep reduction for nine unresolved representatives
 
+**Strongest reduction for six variants:** [one-stack canonical return](section.md) gives an exact counted map from the authentic left gap word [2,0,2] to itself at successive right-(2,1) sections, eliminating the right-run list from the iterated state. For bounded gap alphabets it is a finite-state transduction; a regular inductive separator would decide a machine. The [counted local rules](gap-run.md) justify this map and [bulk acceleration](bulk.md) supplies finite experiments. All nine decisions remain open in this dossier; the three other variants need separate treatment.
+
 Tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. The F0 slot is respectively 1RA, 0LC, 0RB, 1LA, 0RE, 1LC, 0LE, 1LB, 0RA; F1 is undefined. These are H043, H082, H089, H182, H188, H197, H281, H461, H495 in the 29 November 515-representative roster. None appears in its pending overlay. A common reduction is therefore useful across nine distinct outstanding groups.
 
 Use the notation A(L,R) with L in nearest-first order, R in physical left-to-right order, and R including the scanned cell. Concatenation is written by juxtaposition. U and V are arbitrary untouched tails. A right tail omitted at a base case is all zeros. Costs count successful primitive transitions; an undefined instruction is not counted.

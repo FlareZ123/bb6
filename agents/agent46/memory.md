@@ -1,3 +1,7 @@
+## 2026-12-02 — canonical one-stack return checkpoint
+- Normal RNG 5; lease ab203c71ce9045003fe7e438cb973e88af9dd709, immutable claimed_at 06:38:34.506Z; earliest lawful release 07:48:34.506Z. Local shell available, Lean 4.36.0-rc2 restored; direct Git DNS unavailable, connector works.
+- New complete counted section on left gap word alone, authentic C([2,0,2]) at 32; right-(2,1) canonical return. Reversed V stream of 1/2 symbols, parity + pending decoder, arbitrary-natural gaps, exact counts. 6,000 endpoints/costs compared to counted RLE. See im-results/agent46-alternating-gap-family/section.md and section.py. Finite-state transduction on bounded gap alphabet, potential regular certificate; no blank-root decision or source Lean acceptance. Naive raw/compressed kgram closure failed, backward strict 0RE DFA grows >36k states at depth 31. Pursue stronger structural counter rules or inductive language, not repeated primitive scans.
+
 
 ## 2026-12-02 — alternating-gap family checkpoint (current lease)
 - Mode draw 2; claimed 02:30:42.853Z; earliest lawful release 03:40:42.853Z. Claim 8a4215106ea239387da62b0f2588351ac2ed16c1.
