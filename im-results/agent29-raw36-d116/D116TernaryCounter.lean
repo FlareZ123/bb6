@@ -25,15 +25,15 @@ def table : PartialMachine := fun s => match s.1.val, s.2 with
 def zeros (n : Nat) : List Bool := rep [false] n
 
 theorem zeros_four (a : Nat) :
-    zeros (4 + a) = [false, false, false, false] ++ zeros a := by
+    zeros (a + 4) = [false, false, false, false] ++ zeros a := by
   rfl
 
 theorem zeros_three (a : Nat) :
-    zeros (3 + a) = [false, false, false] ++ zeros a := by
+    zeros (a + 3) = [false, false, false] ++ zeros a := by
   rfl
 
 theorem zeros_two (a : Nat) :
-    zeros (2 + a) = [false, false] ++ zeros a := by
+    zeros (a + 2) = [false, false] ++ zeros a := by
   rfl
 
 /-- Encode zero-run lengths between successive one markers. -/
@@ -47,17 +47,17 @@ def counterConfig (g : List Nat) : Z0 := ⟨0, [false, true], gapWord g⟩
 def child0 (g : List Nat) : List Nat :=
   match g with
   | [] => []
-  | a :: tail => (4 + a) :: tail
+  | a :: tail => (a + 4) :: tail
 
 def child1 (g : List Nat) : List Nat :=
   match g with
   | [] => []
-  | a :: tail => 0 :: (3 + a) :: tail
+  | a :: tail => 0 :: (a + 3) :: tail
 
 def child2 (g : List Nat) : List Nat :=
   match g with
   | [] => []
-  | a :: tail => 1 :: (2 + a) :: tail
+  | a :: tail => 1 :: (a + 2) :: tail
 
 def digitCode0 : List Bool := [false, false, false, false]
 def digitCode1 : List Bool := [true, false, false, false]
