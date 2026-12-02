@@ -1,0 +1,16 @@
+import H272ContData1604Part22
+
+namespace H272ContData1604
+open H272Region H272Continuation H272Guard3 H272ContApply H272ContDAG
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def m0 : Meta := ⟨⟨⟨1,19574889176,19574889184,19574889176,19574889184,1,1⟩,3,1,[⟨169,0,(-5380704604117425717248),5380704600809269445321⟩,⟨(-169),0,5380704604117425717248,(-5380704600809269445321)⟩,⟨1,0,(-20525759059722240),20525739484833060⟩,⟨1,0,(-626396454144),606821564967⟩,⟨(-46454366244975),46454366273536,(-2644711000582100353024),2644710720229888038577⟩,⟨46454366244975,(-46454366273536),2644711000582100353024,(-2644710720229888038577)⟩,⟨1,(-1),0,(-6)⟩,⟨(-1048575),1048576,(-20512564928577536),20512545359979810⟩,⟨(-31),32,(-626396442112),606821553125⟩]⟩,6,0,107,1,117072796,117072857,468291321⟩
+def det0 : ResetSummary := ⟨22,6,15032385448,20043180624,107⟩
+theorem det0Sound : det0.Sound := sweep_sound (w := [.ds 29,.one .U,.one .W]) (by decide +kernel)
+theorem root0 : Rch (resetPoint 6 19574889183) (resetPoint 6 20043180611) := by
+  have hd : Detour 6 19574889183 107 1 468291321 := detour_of_summary det0Sound (by decide +kernel)
+  exact env_root (i := 0) (m := m0) es22_sound (by decide +kernel) (by decide +kernel) (by decide +kernel) hd
+theorem checkedPath : Rch (resetPoint 6 19574889183) (resetPoint 6 20043180611) :=
+  root0
+#print axioms checkedPath
+end H272ContData1604
