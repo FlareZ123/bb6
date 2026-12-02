@@ -21,15 +21,34 @@ function recursiveBlocks(startZ,startS,target,opts={}){
   function box(p){let w=p.s*Q/p.g,bits=w.toString(2).length,unit=1n<<BigInt(Math.max(0,bits-12));let wl=w-w%unit,wh=wl+unit;let gm=1n<<BigInt(p.g.toString(2).length-1);return {wl,wh,gm};}
   function rankNonneg(f,bb){if(f[1]!==0n)throw Error("bad rank-only");let [a,_,c,k]=f;let w=a>=0n?bb.wl:bb.wh;let v=a*w+c*Q;if(v<0n)return false;return v*bb.gm+k*Q>=0n}
   function dominates(f,h,bb){if(f[1]*h[1]<=0n)return false;let u=f[1]>0n?f[1]:-f[1],v=h[1]>0n?h[1]:-h[1];return rankNonneg([u*h[0]-v*f[0],0n,u*h[2]-v*f[2],u*h[3]-v*f[3]],bb);}
+  // A rectangular normalized (S/g,b/g) box, with an explicit positive
+  // g interval, implies most pulled guards by exact corner arithmetic.
+  // Residual guards are retained verbatim; singleton fallback is exact.
   function prune(lines,p){
-    const bb=box(p);let out=[],seen=new Set();
-    for(let f0 of lines){let f=norm(f0),k=f.join(",");if(seen.has(k))continue;seen.add(k);if(lval(f,p)<0n)throw Error("unsound pulled guard");
-      if(f[1]===0n&&rankNonneg(f,bb)){stats.prunes++;continue}
-      if(out.some(h=>dominates(h,f,bb))){stats.prunes++;continue}
-      out=out.filter(h=>!dominates(f,h,bb));out.push(f);
+    const unique=[],seen=new Set();
+    for(let f0 of lines){let f=norm(f0),k=f.join(",");if(seen.has(k))continue;seen.add(k);if(lval(f,p)<0n)throw Error("unsound pulled guard");unique.push(f)}
+    let gm=1n<<BigInt(p.g.toString(2).length-1),gx=2n*gm-1n,best=null;
+    function implies(f,bx){
+      let [a,b,g,k]=f, v=a*(a>=0n?bx.wl:bx.wh)+b*(b>=0n?bx.bl:bx.bh)+g*bx.q;
+      return v*(v>=0n?bx.gm:bx.gx)+k*bx.q>=0n;
     }
-    out.push(norm([Q,0n,-bb.wl,0n]),norm([-Q,0n,bb.wh,0n]),[0n,0n,1n,-bb.gm]);
-    stats.guards+=out.length;stats.peakGuards=Math.max(stats.peakGuards,out.length);return out;
+    for(let bits of [0,4,8,12,16,20,24,32,48,64]){
+      let q=1n<<BigInt(bits),wl=p.s*q/p.g,bl=p.b*q/p.g;
+      let bx={q,wl,wh:wl+1n,bl,bh:bl+1n,gm,gx};
+      let residual=unique.filter(f=>!implies(f,bx));
+      if(!best||residual.length<best.residual.length)best={bx,residual};
+      if(residual.length<=8)break;
+    }
+    if(best.residual.length>32){
+      // Exact-ratio singleton: no discarded condition can become false.
+      let bx={q:p.g,wl:p.s,wh:p.s,bl:p.b,bh:p.b,gm:p.g,gx:p.g};
+      if(unique.some(f=>!implies(f,bx)))throw Error("invalid singleton box");
+      best={bx,residual:[]};stats.singleton=(stats.singleton??0)+1;
+    }
+    const b=best.bx;
+    let out=best.residual.concat([[b.q,0n,-b.wl,0n],[-b.q,0n,b.wh,0n],
+      [0n,b.q,-b.bl,0n],[0n,-b.q,b.bh,0n],[0n,0n,1n,-b.gm],[0n,0n,-1n,b.gx]].map(norm));
+    stats.prunes+=unique.length-best.residual.length;stats.guards+=out.length;stats.peakGuards=Math.max(stats.peakGuards,out.length);return out;
   }
   function sweep(z,s){let key=z+":"+mod(s,4n),old=sweepCache.get(key)??[];for(let q of old){if(q.lo<=s&&s<=q.hi)return q}
     let p={s,b:s-z,g:1n,c:0n},lo=0n,hi=BIG,w="";
