@@ -1,0 +1,3497 @@
+{
+  "counts": {
+    "nodes": 1173961,
+    "open": 50911,
+    "ngram": 47946,
+    "runs": 2644,
+    "hard": 321
+  },
+  "rows": [
+    {
+      "i": 0,
+      "table": "1RB0LA1RC0LA0RD0RE1LB1RF1LD1RE---1RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 7,
+        "ld": 3,
+        "rd": 3,
+        "joint": 1155,
+        "states": [
+          84,
+          135
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "table": "1RB0LA1RC0LA0RD0RE1LB0LA1LD0RF---0RB",
+      "query": 893,
+      "holes": 1
+    },
+    {
+      "i": 2,
+      "table": "1RB0LA1RC0LA0RD0RE1LB1LD1LD0RF---0RB",
+      "query": 596,
+      "holes": 1
+    },
+    {
+      "i": 3,
+      "table": "1RB0LA1RC0LA0RD0RE1LB---1LD1RF1RA1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1177,
+        "states": [
+          74,
+          196
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "table": "1RB0LA1RC0LA0RD0RE1LB---1LD1RF1RC1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 4,
+        "joint": 940,
+        "states": [
+          91,
+          247
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "table": "1RB0LA1RC0LA0RD0RE1LB---1LD1RF1LE1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1265,
+        "states": [
+          74,
+          212
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "table": "1RB0LA1RC0LA0RD0RE1LB---1LD1RF1RA0LC",
+      "query": 19353,
+      "holes": 1
+    },
+    {
+      "i": 7,
+      "table": "1RB0LA1RC0LA0RD0RE1LB---1LD1RF1RA0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1190,
+        "states": [
+          74,
+          198
+        ]
+      }
+    },
+    {
+      "i": 8,
+      "table": "1RB0LA1RC0LA0RD0RE1LB---1LD1RF1RA0RE",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 9,
+      "table": "1RB0LB1RC0LA0RD0RE1LB1RF1LD0LB1RA---",
+      "query": 766,
+      "holes": 1
+    },
+    {
+      "i": 10,
+      "table": "1RB0LB1RC0LA0RD0RE1LB1RF1LD1RE---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "rd": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "joint": 355,
+        "states": [
+          57,
+          153
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "table": "1RB0LB1RC0LA0RD0RE1LB---1LD1RF0LC1RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 3,
+        "joint": 285,
+        "states": [
+          42,
+          101
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "table": "1RB0LB1RC0LA0RD0RE1LB---1LD1RF1RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 3,
+        "rd": 4,
+        "joint": 3332,
+        "states": [
+          44,
+          123
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "table": "1RB0LB1RC0LA0RD0RE1LB---1LD1RF1RA1RF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "rd": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "joint": 328,
+        "states": [
+          57,
+          146
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---1LB",
+      "query": 4109,
+      "holes": 1
+    },
+    {
+      "i": 15,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---1RB",
+      "query": 807,
+      "holes": 1
+    },
+    {
+      "i": 16,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---0LC",
+      "query": 4249,
+      "holes": 1
+    },
+    {
+      "i": 17,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---0RC",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 18,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---1LD",
+      "query": 668,
+      "holes": 1
+    },
+    {
+      "i": 19,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---0LE",
+      "query": 1034,
+      "holes": 1
+    },
+    {
+      "i": 20,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD0RB---1RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 344,
+        "states": [
+          117,
+          58
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RF1LD0RB---1LA",
+      "query": 668,
+      "holes": 1
+    },
+    {
+      "i": 22,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RF1LD0RB---0RB",
+      "query": 648,
+      "holes": 1
+    },
+    {
+      "i": 23,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RF1LD0RB---1LB",
+      "query": 753,
+      "holes": 1
+    },
+    {
+      "i": 24,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RF1LD0RB---0LC",
+      "query": 684,
+      "holes": 1
+    },
+    {
+      "i": 25,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RF1LD0RB---0RE",
+      "query": 3969,
+      "holes": 1
+    },
+    {
+      "i": 26,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RF1LD1LC---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 4,
+        "joint": 287,
+        "states": [
+          52,
+          100
+        ]
+      }
+    },
+    {
+      "i": 27,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RA1LD0RF---0LA",
+      "query": 1084,
+      "holes": 1
+    },
+    {
+      "i": 28,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RC1LD0RF---0LA",
+      "query": 1052,
+      "holes": 1
+    },
+    {
+      "i": 29,
+      "table": "1RB1LB1RC0LA0RD0RE1LB---1LD0RF0LE0RC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 3,
+        "joint": 496,
+        "states": [
+          202,
+          31
+        ]
+      }
+    },
+    {
+      "i": 30,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RA1LD0RF---1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 4,
+        "joint": 293,
+        "states": [
+          52,
+          100
+        ]
+      }
+    },
+    {
+      "i": 31,
+      "table": "1RB1LB1RC0LA0RD0RE1LB0RA1LD1RF---1RC",
+      "query": 966,
+      "holes": 1
+    },
+    {
+      "i": 32,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1RC1LD1RF---1RC",
+      "query": 934,
+      "holes": 1
+    },
+    {
+      "i": 33,
+      "table": "1RB0LD1RC0LA0RD0RE1LB0LF1LD0RB0LE---",
+      "query": 792,
+      "holes": 1
+    },
+    {
+      "i": 34,
+      "table": "1RB0LD1RC0LA0RD0RE1LB0RF1LD0RB0RE---",
+      "query": 512,
+      "holes": 1
+    },
+    {
+      "i": 35,
+      "table": "1RB1LD1RC0LA0RD0RE1LB0RF1LD0LB---0LC",
+      "query": 582,
+      "holes": 1
+    },
+    {
+      "i": 36,
+      "table": "1RB1LD1RC0LA0RD0RE1LB1RF1LD1RA---0LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 3,
+        "joint": 1403,
+        "states": [
+          67,
+          315
+        ]
+      }
+    },
+    {
+      "i": 37,
+      "table": "1RB0LF1RC0LA0RD0RE1LB---1LD0RB1LB0LB",
+      "query": 517,
+      "holes": 1
+    },
+    {
+      "i": 38,
+      "table": "1RB0LF1RC0LA0RD0RE1LB---1LD1RA0RC0LB",
+      "query": 1149,
+      "holes": 1
+    },
+    {
+      "i": 39,
+      "table": "1RB0LF1RC0LA0RD0RE1LB---1LD0RB0RD0LB",
+      "query": 1793,
+      "holes": 1
+    },
+    {
+      "i": 40,
+      "table": "1RB0LF1RC0LA0RD0RE1LB---1LD0RA0RE0LB",
+      "query": 1291,
+      "holes": 1
+    },
+    {
+      "i": 41,
+      "table": "1RB1RF1RC0LA0RD0RE1LB---1LD1RF0LB0RC",
+      "query": 619,
+      "holes": 1
+    },
+    {
+      "i": 42,
+      "table": "1RB0LE1RC0RA0RD0RE1LB0RA1LD0RF0LB---",
+      "query": 768,
+      "holes": 1
+    },
+    {
+      "i": 43,
+      "table": "1RB0LE1RC0RA0RD0RE1LB0RA1LD1RF0RD---",
+      "query": 690,
+      "holes": 1
+    },
+    {
+      "i": 44,
+      "table": "1RB0LE1RC0RA0RD0RE1LB0LD1LD0RF0RB---",
+      "query": 1646,
+      "holes": 1
+    },
+    {
+      "i": 45,
+      "table": "1RB0LE1RC0RA0RD0RE1LB1LE1LD0LF0LB---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 302,
+        "states": [
+          57,
+          112
+        ]
+      }
+    },
+    {
+      "i": 46,
+      "table": "1RB1LE1RC0RA0RD0RE1LB0LA1LD0LF0RB---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 492,
+        "states": [
+          33,
+          18
+        ]
+      }
+    },
+    {
+      "i": 47,
+      "table": "1RB0LA1RC1LA0RD0RE1LB0RA1LD1RF---0LA",
+      "query": 760,
+      "holes": 1
+    },
+    {
+      "i": 48,
+      "table": "1RB0LA1RC1LA0RD0RE1LB1RA1LD0RF---1RD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 4,
+        "rd": 4,
+        "joint": 296,
+        "states": [
+          43,
+          115
+        ]
+      }
+    },
+    {
+      "i": 49,
+      "table": "1RB0LA1RC1LA0RD0RE1LB0LB1LD0RF---0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 3,
+        "rd": 4,
+        "joint": 393,
+        "states": [
+          34,
+          115
+        ]
+      }
+    },
+    {
+      "i": 50,
+      "table": "1RB0LA1RC1LA0RD0RE1LB1RF1LD0LD---0RA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 51,
+      "table": "1RB0RD1RC1LA0RD0RE1LB0LF1LD0RC1LD---",
+      "query": 605,
+      "holes": 1
+    },
+    {
+      "i": 52,
+      "table": "1RB1RD1RC1LA0RD0RE1LB0LF1LD0RA---0LB",
+      "query": 662,
+      "holes": 1
+    },
+    {
+      "i": 53,
+      "table": "1RB0LF1RC1LA0RD0RE1LB---1LD1RB0RD0LF",
+      "query": 669,
+      "holes": 1
+    },
+    {
+      "i": 54,
+      "table": "1RB0RF1RC1LA0RD0RE1LB0LD1LD0RA---0LE",
+      "query": 883,
+      "holes": 1
+    },
+    {
+      "i": 55,
+      "table": "1RB1LF1RC1LA0RD0RE1LB---1LD0RA1LB0LF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 3,
+        "joint": 443,
+        "states": [
+          57,
+          47
+        ]
+      }
+    },
+    {
+      "i": 56,
+      "table": "1RB1LF1RC1LA0RD0RE1LB---1LD0RA0LC0LF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 3,
+        "joint": 551,
+        "states": [
+          57,
+          63
+        ]
+      }
+    },
+    {
+      "i": 57,
+      "table": "1RB0LC1RC1RA0RD0RE1LB0LF1LD1RE---1LA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 58,
+      "table": "1RB0LD1RC1RA0RD0RE1LB0LF1LD---0RA1RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 1,
+        "rd": 2,
+        "joint": 89,
+        "states": [
+          3,
+          12
+        ]
+      }
+    },
+    {
+      "i": 59,
+      "table": "1RB0LB1RC0LB0RD0RE1LB1RF1LD0RA---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 2,
+        "rd": 2,
+        "joint": 601,
+        "states": [
+          58,
+          58
+        ]
+      }
+    },
+    {
+      "i": 60,
+      "table": "1RB0LB1RC0LB0RD0RE1LB1RF1LD0RA---1RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1076,
+        "states": [
+          56,
+          108
+        ]
+      }
+    },
+    {
+      "i": 61,
+      "table": "1RB1RE1RC0LB0RD0RE1LB0LF1LD0RA0LD---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 3,
+        "joint": 2648,
+        "states": [
+          106,
+          214
+        ]
+      }
+    },
+    {
+      "i": 62,
+      "table": "1RB1RE1RC0LB0RD0RE1LB1LF1LD0RA0LD---",
+      "query": 795,
+      "holes": 1
+    },
+    {
+      "i": 63,
+      "table": "1RB0RF1RC0LB0RD0RE1LB1RE1LD0RA---0LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "rd": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "joint": 148,
+        "states": [
+          38,
+          13
+        ]
+      }
+    },
+    {
+      "i": 64,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD0RA0LE1LF",
+      "query": 685,
+      "holes": 1
+    },
+    {
+      "i": 65,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD0RA1RA1RE",
+      "query": 676,
+      "holes": 1
+    },
+    {
+      "i": 66,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD0RA1RE---",
+      "query": 632,
+      "holes": 2
+    },
+    {
+      "i": 67,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD0RA1RF0RA",
+      "query": 632,
+      "holes": 1
+    },
+    {
+      "i": 68,
+      "table": "1RB1RF1RC0LB0RD0RE1LB1RE1LD0RA---0RD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "rd": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "joint": 148,
+        "states": [
+          38,
+          13
+        ]
+      }
+    },
+    {
+      "i": 69,
+      "table": "1RB0LC1RC0LB0RD0RE1LB---1LD1RA------",
+      "query": 1452,
+      "holes": 3
+    },
+    {
+      "i": 70,
+      "table": "1RB0RC1RC0LB0RD0RE1LB0RF1LD1RA---0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 7,
+        "ld": 2,
+        "rd": 2,
+        "joint": 381,
+        "states": [
+          69,
+          75
+        ]
+      }
+    },
+    {
+      "i": 71,
+      "table": "1RB0RC1RC0LB0RD0RE1LB1RF1LD1RA---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 7,
+        "ld": 3,
+        "rd": 3,
+        "joint": 387,
+        "states": [
+          190,
+          116
+        ]
+      }
+    },
+    {
+      "i": 72,
+      "table": "1RB1RC1RC0LB0RD0RE1LB0RF1LD1RA---0LB",
+      "query": 13540,
+      "holes": 1
+    },
+    {
+      "i": 73,
+      "table": "1RB1RC1RC0LB0RD0RE1LB1RF1LD1RA---0LA",
+      "query": 13540,
+      "holes": 1
+    },
+    {
+      "i": 74,
+      "table": "1RB1RC1RC0LB0RD0RE1LB1RF1LD1RA---0RB",
+      "query": 1368,
+      "holes": 1
+    },
+    {
+      "i": 75,
+      "table": "1RB1RC1RC0LB0RD0RE1LB1RF1LD1RA---0RD",
+      "query": 12758,
+      "holes": 1
+    },
+    {
+      "i": 76,
+      "table": "1RB1RC1RC0LB0RD0RE1LB1RF1LD1RA---1RD",
+      "query": 715,
+      "holes": 1
+    },
+    {
+      "i": 77,
+      "table": "1RB0LD1RC0LB0RD0RE1LB0RF1LD1RA1LD---",
+      "query": 1453,
+      "holes": 1
+    },
+    {
+      "i": 78,
+      "table": "1RB0LD1RC0LB0RD0RE1LB1RF1LD1RA0LC---",
+      "query": 1505,
+      "holes": 1
+    },
+    {
+      "i": 79,
+      "table": "1RB0RD1RC0LB0RD0RE1LB0RF1LD1RA---0LA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": [
+          0,
+          4,
+          2,
+          1
+        ],
+        "rd": [
+          0,
+          4,
+          2,
+          1
+        ],
+        "joint": 873,
+        "states": [
+          42,
+          111
+        ]
+      }
+    },
+    {
+      "i": 80,
+      "table": "1RB0RD1RC0LB0RD0RE1LB1RF1LD1RA---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 3,
+        "rd": 4,
+        "joint": 662,
+        "states": [
+          43,
+          82
+        ]
+      }
+    },
+    {
+      "i": 81,
+      "table": "1RB0RD1RC0LB0RD0RE1LB1RF1LD1RA---1RC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": [
+          0,
+          4,
+          2,
+          1
+        ],
+        "rd": [
+          0,
+          4,
+          2,
+          1
+        ],
+        "joint": 829,
+        "states": [
+          39,
+          111
+        ]
+      }
+    },
+    {
+      "i": 82,
+      "table": "1RB1RD1RC0LB0RD0RE1LB0LF1LD1RA---1RA",
+      "query": 1034,
+      "holes": 1
+    },
+    {
+      "i": 83,
+      "table": "1RB1RD1RC0LB0RD0RE1LB0LF1LD1RA---0LC",
+      "query": 1040,
+      "holes": 1
+    },
+    {
+      "i": 84,
+      "table": "1RB1RD1RC0LB0RD0RE1LB0LF1LD1RA---0RD",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 85,
+      "table": "1RB1RD1RC0LB0RD0RE1LB0LF1LD1RA---1RD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 613,
+        "states": [
+          38,
+          100
+        ]
+      }
+    },
+    {
+      "i": 86,
+      "table": "1RB1RD1RC0LB0RD0RE1LB0LF1LD1RA---1LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 619,
+        "states": [
+          38,
+          100
+        ]
+      }
+    },
+    {
+      "i": 87,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---0LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 611,
+        "states": [
+          38,
+          100
+        ]
+      }
+    },
+    {
+      "i": 88,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 564,
+        "states": [
+          59,
+          93
+        ]
+      }
+    },
+    {
+      "i": 89,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1139,
+        "states": [
+          94,
+          78
+        ]
+      }
+    },
+    {
+      "i": 90,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---1RC",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 91,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---0RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1591,
+        "states": [
+          98,
+          213
+        ]
+      }
+    },
+    {
+      "i": 92,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---1RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1225,
+        "states": [
+          56,
+          174
+        ]
+      }
+    },
+    {
+      "i": 93,
+      "table": "1RB0RE1RC0LB0RD0RE1LB1RF1LD1RA---1RD",
+      "query": 1056,
+      "holes": 1
+    },
+    {
+      "i": 94,
+      "table": "1RB1RE1RC0LB0RD0RE1LB0LF1LD1RA---0LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1215,
+        "states": [
+          56,
+          174
+        ]
+      }
+    },
+    {
+      "i": 95,
+      "table": "1RB1RE1RC0LB0RD0RE1LB0RF1LD1RA---1RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 3,
+        "rd": 4,
+        "joint": 597,
+        "states": [
+          37,
+          106
+        ]
+      }
+    },
+    {
+      "i": 96,
+      "table": "1RB1RE1RC0LB0RD0RE1LB0RF1LD1RA---1LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 3,
+        "joint": 740,
+        "states": [
+          27,
+          104
+        ]
+      }
+    },
+    {
+      "i": 97,
+      "table": "1RB1RE1RC0LB0RD0RE1LB1LF1LD1RA---1RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1233,
+        "states": [
+          56,
+          174
+        ]
+      }
+    },
+    {
+      "i": 98,
+      "table": "1RB1RE1RC0LB0RD0RE1LB1RF1LD1RA---1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1235,
+        "states": [
+          56,
+          174
+        ]
+      }
+    },
+    {
+      "i": 99,
+      "table": "1RB1RE1RC0LB0RD0RE1LB1RF1LD1RA---0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 3,
+        "joint": 756,
+        "states": [
+          28,
+          104
+        ]
+      }
+    },
+    {
+      "i": 100,
+      "table": "1RB0LF1RC0LB0RD0RE1LB1RF1LD1RA---1RC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": [
+          0,
+          4,
+          2,
+          1
+        ],
+        "rd": [
+          0,
+          4,
+          2,
+          1
+        ],
+        "joint": 903,
+        "states": [
+          39,
+          111
+        ]
+      }
+    },
+    {
+      "i": 101,
+      "table": "1RB0LF1RC0LB0RD0RE1LB---1LD1RA---0RE",
+      "query": 1452,
+      "holes": 2
+    },
+    {
+      "i": 102,
+      "table": "1RB0LF1RC0LB0RD0RE1LB---1LD1RA1LD0RF",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 103,
+      "table": "1RB0LF1RC0LB0RD0RE1LB---1LD1RA0RC1LF",
+      "query": 1504,
+      "holes": 1
+    },
+    {
+      "i": 104,
+      "table": "1RB0LF1RC0LB0RD0RE1LB---1LD1RA0LC1RF",
+      "query": 1504,
+      "holes": 1
+    },
+    {
+      "i": 105,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1RA1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 2880,
+        "states": [
+          161,
+          405
+        ]
+      }
+    },
+    {
+      "i": 106,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1RB1LB",
+      "query": 1037,
+      "holes": 1
+    },
+    {
+      "i": 107,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA0RF1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 4,
+        "rd": 4,
+        "joint": 2514,
+        "states": [
+          197,
+          353
+        ]
+      }
+    },
+    {
+      "i": 108,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1LF1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1112,
+        "states": [
+          20,
+          115
+        ]
+      }
+    },
+    {
+      "i": 109,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1RA1RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1066,
+        "states": [
+          72,
+          131
+        ]
+      }
+    },
+    {
+      "i": 110,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 2998,
+        "states": [
+          161,
+          407
+        ]
+      }
+    },
+    {
+      "i": 111,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1RB0LC",
+      "query": 1045,
+      "holes": 1
+    },
+    {
+      "i": 112,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA0RF0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 4,
+        "rd": 4,
+        "joint": 2760,
+        "states": [
+          197,
+          363
+        ]
+      }
+    },
+    {
+      "i": 113,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1LF0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1178,
+        "states": [
+          20,
+          115
+        ]
+      }
+    },
+    {
+      "i": 114,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RA1RB1RF",
+      "query": 581,
+      "holes": 1
+    },
+    {
+      "i": 115,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD1RA1LB0RA",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 116,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD1RA0LC0RA",
+      "query": 1504,
+      "holes": 1
+    },
+    {
+      "i": 117,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD1RA---1LB",
+      "query": 1400,
+      "holes": 2
+    },
+    {
+      "i": 118,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD1RA---0LC",
+      "query": 1452,
+      "holes": 2
+    },
+    {
+      "i": 119,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD1RA0RD0LF",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 120,
+      "table": "1RB1LF1RC0LB0RD0RE1LB---1LD1RA1RC1LF",
+      "query": 1400,
+      "holes": 1
+    },
+    {
+      "i": 121,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB0LA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 613,
+        "states": [
+          38,
+          100
+        ]
+      }
+    },
+    {
+      "i": 122,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LF0LA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 613,
+        "states": [
+          37,
+          99
+        ]
+      }
+    },
+    {
+      "i": 123,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1215,
+        "states": [
+          56,
+          174
+        ]
+      }
+    },
+    {
+      "i": 124,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1RA0RB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1505,
+        "states": [
+          85,
+          161
+        ]
+      }
+    },
+    {
+      "i": 125,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LA1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 611,
+        "states": [
+          38,
+          100
+        ]
+      }
+    },
+    {
+      "i": 126,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 611,
+        "states": [
+          38,
+          100
+        ]
+      }
+    },
+    {
+      "i": 127,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB1RB",
+      "query": 1025,
+      "holes": 1
+    },
+    {
+      "i": 128,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1591,
+        "states": [
+          98,
+          213
+        ]
+      }
+    },
+    {
+      "i": 129,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB0LE",
+      "query": 1033,
+      "holes": 1
+    },
+    {
+      "i": 130,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB0RE",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 131,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LC0RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 2858,
+        "states": [
+          152,
+          430
+        ]
+      }
+    },
+    {
+      "i": 132,
+      "table": "1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LF0RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 2858,
+        "states": [
+          152,
+          430
+        ]
+      }
+    },
+    {
+      "i": 133,
+      "table": "1RB1LD1RC0LB0RD0RE1LB1RF1LD0RB---0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 4,
+        "joint": 466,
+        "states": [
+          94,
+          88
+        ]
+      }
+    },
+    {
+      "i": 134,
+      "table": "1RB1LD1RC0LB0RD0RE1LB0LF1LD0RC0LA---",
+      "query": 656,
+      "holes": 1
+    },
+    {
+      "i": 135,
+      "table": "1RB---1RC0LB0RD0RE1LB0LF1LD0RC0LF1LA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 136,
+      "table": "1RB---1RC0LB0RD0RE1LB0RF1LD1LC1RA0LA",
+      "query": 1697,
+      "holes": 1
+    },
+    {
+      "i": 137,
+      "table": "1RB1RA1RC0LB0RD0RE1LB1RF1LD1RC---0RA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 138,
+      "table": "1RB1RE1RC0LB0RD0RE1LB1RF1LD0RD---0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "rd": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "joint": 148,
+        "states": [
+          38,
+          13
+        ]
+      }
+    },
+    {
+      "i": 139,
+      "table": "1RB0RB1RC0LB0RD0RE1LB0RF1LD1RE---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 4,
+        "rd": 3,
+        "joint": 426,
+        "states": [
+          164,
+          139
+        ]
+      }
+    },
+    {
+      "i": 140,
+      "table": "1RB0LC1RC0LB0RD0RE1LB1RF1LD1RE---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 495,
+        "states": [
+          37,
+          100
+        ]
+      }
+    },
+    {
+      "i": 141,
+      "table": "1RB1LC1RC0LB0RD0RE1LB1RF1LD1RE---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 7,
+        "ld": 2,
+        "rd": 2,
+        "joint": 815,
+        "states": [
+          75,
+          87
+        ]
+      }
+    },
+    {
+      "i": 142,
+      "table": "1RB---1RC0LB0RD0RE1LB0RB1LD0RF1RA0LA",
+      "query": 954,
+      "holes": 1
+    },
+    {
+      "i": 143,
+      "table": "1RB---1RC0LB0RD0RE1LB1LE1LD0RF1RA0LA",
+      "query": 2111,
+      "holes": 1
+    },
+    {
+      "i": 144,
+      "table": "1RB---1RC0LB0RD0RE1LB0RF1LD0RF1RA0LA",
+      "query": 1631,
+      "holes": 1
+    },
+    {
+      "i": 145,
+      "table": "1RB0LA1RC0LB0RD0RE1LB1RA1LD0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 3,
+        "joint": 1398,
+        "states": [
+          23,
+          38
+        ]
+      }
+    },
+    {
+      "i": 146,
+      "table": "1RB0LA1RC0LB0RD0RE1LB0LB1LD0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 1,
+        "rd": 1,
+        "joint": 2068,
+        "states": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "i": 147,
+      "table": "1RB0LA1RC0LB0RD0RE1LB1LD1LD0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 277,
+        "states": [
+          16,
+          12
+        ]
+      }
+    },
+    {
+      "i": 148,
+      "table": "1RB1LA1RC0LB0RD0RE1LB---1LD0RF1LE1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 3,
+        "joint": 659,
+        "states": [
+          43,
+          79
+        ]
+      }
+    },
+    {
+      "i": 149,
+      "table": "1RB1LB1RC0LB0RD0RE1LB1RA1LD0RF---1RA",
+      "query": 542,
+      "holes": 1
+    },
+    {
+      "i": 150,
+      "table": "1RB1LB1RC0LB0RD0RE1LB0LB1LD0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 1,
+        "rd": 1,
+        "joint": 2068,
+        "states": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "i": 151,
+      "table": "1RB1LD1RC0LB0RD0RE1LB0LB1LD0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 1,
+        "rd": 1,
+        "joint": 2068,
+        "states": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "i": 152,
+      "table": "1RB0LA1RC0LB0RD0RE1LB1RA1LD0RF---1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 3,
+        "joint": 1539,
+        "states": [
+          23,
+          38
+        ]
+      }
+    },
+    {
+      "i": 153,
+      "table": "1RB1LB1RC0LB0RD0RE1LB1RA1LD0RF---1LC",
+      "query": 570,
+      "holes": 1
+    },
+    {
+      "i": 154,
+      "table": "1RB0RB1RC0LB0RD0RE1LB1RA1LD0RF---1RD",
+      "query": 691,
+      "holes": 1
+    },
+    {
+      "i": 155,
+      "table": "1RB---1RC0LB0RD0RE1LB1LD1LD0RF1RA1RE",
+      "query": 527,
+      "holes": 1
+    },
+    {
+      "i": 156,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1LF1RA0RE",
+      "query": 643,
+      "holes": 1
+    },
+    {
+      "i": 157,
+      "table": "1RB0LC1RC0LB0RD0RE1LB---1LD1LF0RF1RA",
+      "query": 1642,
+      "holes": 1
+    },
+    {
+      "i": 158,
+      "table": "1RB1LC1RC0LB0RD0RE1LB1RD1LD1RF---0LA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 159,
+      "table": "1RB1RD1RC0LB0RD0RE1LB1RD1LD1RF---0LA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 160,
+      "table": "1RB0RE1RC0LB0RD0RE1LB---1LD1RF1RB0LA",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 161,
+      "table": "1RB0LA1RC0LB0RD0RE1LB---1LD1RF0RD0RA",
+      "query": 977,
+      "holes": 1
+    },
+    {
+      "i": 162,
+      "table": "1RB1LA1RC0LB0RD0RE1LB---1LD1RF0RD0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 2,
+        "rd": 2,
+        "joint": 2141,
+        "states": [
+          66,
+          132
+        ]
+      }
+    },
+    {
+      "i": 163,
+      "table": "1RB1RA1RC0LB0RD0RE1LB---1LD1RF0LA0RA",
+      "query": 605,
+      "holes": 1
+    },
+    {
+      "i": 164,
+      "table": "1RB1RA1RC0LB0RD0RE1LB---1LD1RF1RB0RA",
+      "query": 581,
+      "holes": 1
+    },
+    {
+      "i": 165,
+      "table": "1RB1RA1RC0LB0RD0RE1LB---1LD1RF0RD0RA",
+      "query": 530,
+      "holes": 1
+    },
+    {
+      "i": 166,
+      "table": "1RB1LB1RC0LB0RD0RE1LB---1LD1RF1RB0RA",
+      "query": 1037,
+      "holes": 1
+    },
+    {
+      "i": 167,
+      "table": "1RB1RB1RC0LB0RD0RE1LB---1LD1RF0LF0RA",
+      "query": 505,
+      "holes": 1
+    },
+    {
+      "i": 168,
+      "table": "1RB1RB1RC0LB0RD0RE1LB---1LD1RF1LF0RA",
+      "query": 505,
+      "holes": 1
+    },
+    {
+      "i": 169,
+      "table": "1RB0LC1RC0LB0RD0RE1LB---1LD1RF1RB0RA",
+      "query": 1045,
+      "holes": 1
+    },
+    {
+      "i": 170,
+      "table": "1RB0LB1RC0LB0RD0RE1LB1RD1LD1RF---1LA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 171,
+      "table": "1RB1LB1RC0LB0RD0RE1LB---1LD1RF1RB1LA",
+      "query": 1400,
+      "holes": 1
+    },
+    {
+      "i": 172,
+      "table": "1RB0LC1RC0LB0RD0RE1LB---1LD1RF1RB1LA",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 173,
+      "table": "1RB---1RC0LB0RD0RE1LB1RD1LD1RF---1LB",
+      "query": null,
+      "holes": 2
+    },
+    {
+      "i": 174,
+      "table": "1RB1RA1RC0LB0RD0RE1LB---1LD1RF0LA0LC",
+      "query": 1590,
+      "holes": 1
+    },
+    {
+      "i": 175,
+      "table": "1RB---1RC0LB0RD0RE1LB0LA1LD1RF0RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 582,
+        "states": [
+          42,
+          32
+        ]
+      }
+    },
+    {
+      "i": 176,
+      "table": "1RB---1RC0LB0RD0RE1LB1RB1LD1RF0RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 626,
+        "states": [
+          46,
+          32
+        ]
+      }
+    },
+    {
+      "i": 177,
+      "table": "1RB---1RC0LB0RD0RE1LB0RC1LD1RF0RA0LC",
+      "query": 554,
+      "holes": 1
+    },
+    {
+      "i": 178,
+      "table": "1RB---1RC0LB0RD0RE1LB0LF1LD1RF0RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 626,
+        "states": [
+          46,
+          32
+        ]
+      }
+    },
+    {
+      "i": 179,
+      "table": "1RB---1RC0LB0RD0RE1LB---1LD1RF1RB0LC",
+      "query": 1452,
+      "holes": 2
+    },
+    {
+      "i": 180,
+      "table": "1RB---1RC0LB0RD0RE1LB1RA1LD1RF0LD0LC",
+      "query": 1591,
+      "holes": 1
+    },
+    {
+      "i": 181,
+      "table": "1RB---1RC0LB0RD0RE1LB1LA1LD1RF0RA0RC",
+      "query": 501,
+      "holes": 1
+    },
+    {
+      "i": 182,
+      "table": "1RB1RA1RC0LB0RD0RE1LB---1LD1RF1LA1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 3,
+        "joint": 639,
+        "states": [
+          34,
+          66
+        ]
+      }
+    },
+    {
+      "i": 183,
+      "table": "1RB1RA1RC0LB0RD0RE1LB---1LD1RF1RA1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 3,
+        "joint": 587,
+        "states": [
+          34,
+          61
+        ]
+      }
+    },
+    {
+      "i": 184,
+      "table": "1RB1LB1RC0LB0RD0RE1LB---1LD1RF1RA1LC",
+      "query": 1645,
+      "holes": 1
+    },
+    {
+      "i": 185,
+      "table": "1RB0LE1RC0LB0RD0RE1LB---1LD1RF1RA1LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 3,
+        "joint": 589,
+        "states": [
+          34,
+          61
+        ]
+      }
+    },
+    {
+      "i": 186,
+      "table": "1RB---1RC0LB0RD0RE1LB0RB1LD1RF0RA1RC",
+      "query": 568,
+      "holes": 1
+    },
+    {
+      "i": 187,
+      "table": "1RB---1RC0LB0RD0RE1LB0RB1LD1RF1RA1RC",
+      "query": 753,
+      "holes": 1
+    },
+    {
+      "i": 188,
+      "table": "1RB---1RC0LB0RD0RE1LB0RD1LD1RF1RA1RC",
+      "query": 563,
+      "holes": 1
+    },
+    {
+      "i": 189,
+      "table": "1RB---1RC0LB0RD0RE1LB0RF1LD1RF1RA1RC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 259,
+        "states": [
+          65,
+          32
+        ]
+      }
+    },
+    {
+      "i": 190,
+      "table": "1RB---1RC0LB0RD0RE1LB1RD1LD1RF---0LD",
+      "query": null,
+      "holes": 2
+    },
+    {
+      "i": 191,
+      "table": "1RB---1RC0LB0RD0RE1LB1RD1LD1RF0RA1LD",
+      "query": 737,
+      "holes": 1
+    },
+    {
+      "i": 192,
+      "table": "1RB---1RC0LB0RD0RE1LB1LB1LD1RF0RA1RD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 289,
+        "states": [
+          19,
+          11
+        ]
+      }
+    },
+    {
+      "i": 193,
+      "table": "1RB---1RC0LB0RD0RE1LB0LC1LD1RF0RA1RD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 343,
+        "states": [
+          19,
+          11
+        ]
+      }
+    },
+    {
+      "i": 194,
+      "table": "1RB---1RC0LB0RD0RE1LB1RD1LD1RF0RA1RD",
+      "query": 711,
+      "holes": 1
+    },
+    {
+      "i": 195,
+      "table": "1RB---1RC0LB0RD0RE1LB1LE1LD1RF0RA1RD",
+      "query": 6275,
+      "holes": 1
+    },
+    {
+      "i": 196,
+      "table": "1RB---1RC0LB0RD0RE1LB1RE1LD1RF0RA1RD",
+      "query": 572,
+      "holes": 1
+    },
+    {
+      "i": 197,
+      "table": "1RB---1RC0LB0RD0RE1LB0LF1LD1RF0RA1RD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 455,
+        "states": [
+          46,
+          43
+        ]
+      }
+    },
+    {
+      "i": 198,
+      "table": "1RB---1RC0LB0RD0RE1LB1LD1LD1RF0RA0RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 360,
+        "states": [
+          20,
+          11
+        ]
+      }
+    },
+    {
+      "i": 199,
+      "table": "1RB---1RC0LB0RD0RE1LB0LC1LD1RF1RA1RE",
+      "query": 2113,
+      "holes": 1
+    },
+    {
+      "i": 200,
+      "table": "1RB---1RC0LB0RD0RE1LB1LE1LD1RF0RA1RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 341,
+        "states": [
+          19,
+          11
+        ]
+      }
+    },
+    {
+      "i": 201,
+      "table": "1RB---1RC0LB0RD0RE1LB0RB1LD1RF0RA0LF",
+      "query": 644,
+      "holes": 1
+    },
+    {
+      "i": 202,
+      "table": "1RB---1RC0LB0RD0RE1LB0RF1LD1RF0RA0LF",
+      "query": 941,
+      "holes": 1
+    },
+    {
+      "i": 203,
+      "table": "1RB0RC1RC0LB0RD0RE1LB---1LD1RF1RA0RF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 4,
+        "rd": 3,
+        "joint": 453,
+        "states": [
+          129,
+          42
+        ]
+      }
+    },
+    {
+      "i": 204,
+      "table": "1RB0RA1RC0LB0RD0RE1LB---1LD1RF0LA1RF",
+      "query": 634,
+      "holes": 1
+    },
+    {
+      "i": 205,
+      "table": "1RB0RE1RC0LB0RD0RE1LB---1LD1RF0RA1RF",
+      "query": 1003,
+      "holes": 1
+    },
+    {
+      "i": 206,
+      "table": "1RB0RF1RC0LB0RD0RE1LB---1LD1RF0RA1RF",
+      "query": 1003,
+      "holes": 1
+    },
+    {
+      "i": 207,
+      "table": "1RB---1RC0LB0RD0RE1LB1RA1LD1RF1LB1RF",
+      "query": 556,
+      "holes": 1
+    },
+    {
+      "i": 208,
+      "table": "1RB---1RC0LB0RD0RE1LB0RA1LD1RF0LD1RF",
+      "query": 635,
+      "holes": 1
+    },
+    {
+      "i": 209,
+      "table": "1RB0LA1RC1LB0RD0RE1LB1RD1LD1RF---0LA",
+      "query": 638,
+      "holes": 1
+    },
+    {
+      "i": 210,
+      "table": "1RB1RE1RC0LC0RD0RE1LB0LF1LD1RA---0LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "rd": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "joint": 362,
+        "states": [
+          51,
+          15
+        ]
+      }
+    },
+    {
+      "i": 211,
+      "table": "1RB0LA1RC0LC0RD0RE1LB1RD1LD1RF---0LA",
+      "query": 874,
+      "holes": 1
+    },
+    {
+      "i": 212,
+      "table": "1RB---1RC0LD0RD0RE1LB0LF1LD0RC1LC0LA",
+      "query": 698,
+      "holes": 1
+    },
+    {
+      "i": 213,
+      "table": "1RB0LC1RC0LD0RD0RE1LB1RF1LD0RC1LA---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "rd": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "joint": 338,
+        "states": [
+          83,
+          12
+        ]
+      }
+    },
+    {
+      "i": 214,
+      "table": "1RB1LE1RC1LD0RD0RE1LB0LA1LD0LF0RB---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 2,
+        "joint": 307,
+        "states": [
+          21,
+          18
+        ]
+      }
+    },
+    {
+      "i": 215,
+      "table": "1RB0RF1RC1LD0RD0RE1LB0LB1LD0RA---0LE",
+      "query": 1739,
+      "holes": 1
+    },
+    {
+      "i": 216,
+      "table": "1RB1RF1RC1LD0RD0RE1LB0LB1LD0RA---0LB",
+      "query": 1739,
+      "holes": 1
+    },
+    {
+      "i": 217,
+      "table": "1RB0RA1RC1LD0RD0RE1LB0LE1LD0LF0LA---",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 218,
+      "table": "1RB1RA1RC1LD0RD0RE1LB0RF1LD0RA---0LD",
+      "query": 702,
+      "holes": 1
+    },
+    {
+      "i": 219,
+      "table": "1RB0LC1RC1LD0RD0RE1LB1LF1LD1RA---0LA",
+      "query": 735,
+      "holes": 1
+    },
+    {
+      "i": 220,
+      "table": "1RB0LF1RC1RD0RD0RE1LB0LA1LD0RA---1LD",
+      "query": 506,
+      "holes": 1
+    },
+    {
+      "i": 221,
+      "table": "1RB0LC1RC0LE0RD0RE1LB1RF1LD0LA---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 245,
+        "states": [
+          44,
+          101
+        ]
+      }
+    },
+    {
+      "i": 222,
+      "table": "1RB0LC1RC0LE0RD0RE1LB1RF1LD0LA---1RB",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 223,
+      "table": "1RB---1RC0LE0RD0RE1LB0LF1LD0RC1LD---",
+      "query": null,
+      "holes": 2,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 423,
+        "states": [
+          184,
+          102
+        ]
+      }
+    },
+    {
+      "i": 224,
+      "table": "1RB0LE1RC0LE0RD0RE1LB1LF1LD0RC0RA---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 500,
+        "states": [
+          184,
+          102
+        ]
+      }
+    },
+    {
+      "i": 225,
+      "table": "1RB---1RC0LE0RD0RE1LB1LF1LD0RC0RB---",
+      "query": null,
+      "holes": 2,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 500,
+        "states": [
+          184,
+          102
+        ]
+      }
+    },
+    {
+      "i": 226,
+      "table": "1RB---1RC0LE0RD0RE1LB1RF1LD1RD1RA0LF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          4,
+          1,
+          3
+        ],
+        "rd": [
+          0,
+          4,
+          1,
+          3
+        ],
+        "joint": 634,
+        "states": [
+          26,
+          165
+        ]
+      }
+    },
+    {
+      "i": 227,
+      "table": "1RB0RF1RC0LE0RD0RE1LB0RA1LD0LE1RB---",
+      "query": 2009,
+      "holes": 1
+    },
+    {
+      "i": 228,
+      "table": "1RB1RF1RC0LE0RD0RE1LB0RA1LD0LE0LD---",
+      "query": 2345,
+      "holes": 1
+    },
+    {
+      "i": 229,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0LA0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1327,
+        "states": [
+          151,
+          105
+        ]
+      }
+    },
+    {
+      "i": 230,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0RA0RA",
+      "query": 837,
+      "holes": 1
+    },
+    {
+      "i": 231,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE1RA0RA",
+      "query": 2049,
+      "holes": 1
+    },
+    {
+      "i": 232,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0RB0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 7,
+        "ld": 2,
+        "rd": 1,
+        "joint": 92,
+        "states": [
+          35,
+          14
+        ]
+      }
+    },
+    {
+      "i": 233,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE1RB0RA",
+      "query": 2009,
+      "holes": 1
+    },
+    {
+      "i": 234,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE1RC0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 3,
+        "rd": 3,
+        "joint": 129,
+        "states": [
+          45,
+          26
+        ]
+      }
+    },
+    {
+      "i": 235,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0LD0RA",
+      "query": 840,
+      "holes": 1
+    },
+    {
+      "i": 236,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0RD0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 3,
+        "rd": 3,
+        "joint": 654,
+        "states": [
+          59,
+          78
+        ]
+      }
+    },
+    {
+      "i": 237,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE1LD0RA",
+      "query": 2161,
+      "holes": 1
+    },
+    {
+      "i": 238,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE1RD0RA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 239,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0RE0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1490,
+        "states": [
+          88,
+          135
+        ]
+      }
+    },
+    {
+      "i": 240,
+      "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE0LF0RA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 241,
+      "table": "1RB---1RC0LE0RD0RE1LB0RA1LD1LF1RD0LF",
+      "query": 564,
+      "holes": 1
+    },
+    {
+      "i": 242,
+      "table": "1RB0LD1RC0LE0RD0RE1LB0RB1LD1RF0RA---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 7,
+        "ld": 2,
+        "rd": 2,
+        "joint": 854,
+        "states": [
+          49,
+          197
+        ]
+      }
+    },
+    {
+      "i": 243,
+      "table": "1RB0LD1RC0LE0RD0RE1LB0LC1LD1RF1RA---",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 244,
+      "table": "1RB1LA1RC1LE0RD0RE1LB0RF1LD0LA---1LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 1,
+        "joint": 351,
+        "states": [
+          20,
+          6
+        ]
+      }
+    },
+    {
+      "i": 245,
+      "table": "1RB1LA1RC1LE0RD0RE1LB0RF1LD0LA---0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 2,
+        "rd": 1,
+        "joint": 351,
+        "states": [
+          20,
+          6
+        ]
+      }
+    },
+    {
+      "i": 246,
+      "table": "1RB0LC1RC1LE0RD0RE1LB0LF1LD0LA0RC---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 390,
+        "states": [
+          115,
+          57
+        ]
+      }
+    },
+    {
+      "i": 247,
+      "table": "1RB1LF1RC1LE0RD0RE1LB---1LD1RA0RD0LF",
+      "query": 714,
+      "holes": 1
+    },
+    {
+      "i": 248,
+      "table": "1RB---1RC1LE0RD0RE1LB0LD1LD1RF1RA0LC",
+      "query": 570,
+      "holes": 1
+    },
+    {
+      "i": 249,
+      "table": "1RB0LF1RC1RE0RD0RE1LB0LB1LD1LA---0LE",
+      "query": 1094,
+      "holes": 1
+    },
+    {
+      "i": 250,
+      "table": "1RB0LA1RC1RE0RD0RE1LB0LF1LD0RB1LA---",
+      "query": 1858,
+      "holes": 1
+    },
+    {
+      "i": 251,
+      "table": "1RB0RF1RC1RE0RD0RE1LB1RA1LD0LE0RB---",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 252,
+      "table": "1RB1RF1RC1RE0RD0RE1LB1RA1LD0LE0RC---",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 2172,
+        "states": [
+          97,
+          190
+        ]
+      }
+    },
+    {
+      "i": 253,
+      "table": "1RB0LC1RC0LF0RD0RE1LB---1LD0RA1LA0LB",
+      "query": 1412,
+      "holes": 1
+    },
+    {
+      "i": 254,
+      "table": "1RB---1RC0LF0RD0RE1LB0RF1LD0RB1RA0LB",
+      "query": 944,
+      "holes": 1
+    },
+    {
+      "i": 255,
+      "table": "1RB---1RC0LF0RD0RE1LB1RF1LD0RC1RA0LB",
+      "query": 642,
+      "holes": 1
+    },
+    {
+      "i": 256,
+      "table": "1RB0LC1RC0LF0RD0RE1LB---1LD1RA1RC0LB",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 257,
+      "table": "1RB0RA1RC0LF0RD0RE1LB---1LD1RA0RE0LB",
+      "query": 508,
+      "holes": 1
+    },
+    {
+      "i": 258,
+      "table": "1RB---1RC0LF0RD0RE1LB0LA1LD1RB0LA1LB",
+      "query": 574,
+      "holes": 1
+    },
+    {
+      "i": 259,
+      "table": "1RB0RD1RC0LF0RD0RE1LB1RA1LD---0LA1LB",
+      "query": 1538,
+      "holes": 1
+    },
+    {
+      "i": 260,
+      "table": "1RB0RA1RC0LF0RD0RE1LB---1LD0RA0LB0LC",
+      "query": 1114,
+      "holes": 1
+    },
+    {
+      "i": 261,
+      "table": "1RB0RC1RC0LF0RD0RE1LB---1LD0RA0LB0LC",
+      "query": 513,
+      "holes": 1
+    },
+    {
+      "i": 262,
+      "table": "1RB---1RC0LF0RD0RE1LB---1LD1RA1RA0LC",
+      "query": null,
+      "holes": 2,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 152,
+        "states": [
+          70,
+          40
+        ]
+      }
+    },
+    {
+      "i": 263,
+      "table": "1RB---1RC0LF0RD0RE1LB0LE1LD1RA0RC0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 150,
+        "states": [
+          69,
+          40
+        ]
+      }
+    },
+    {
+      "i": 264,
+      "table": "1RB---1RC0LF0RD0RE1LB1LA1LD1RA1RC0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 156,
+        "states": [
+          72,
+          40
+        ]
+      }
+    },
+    {
+      "i": 265,
+      "table": "1RB1RA1RC0LF0RD0RE1LB---1LD1RA0RD0LC",
+      "query": 1193,
+      "holes": 1
+    },
+    {
+      "i": 266,
+      "table": "1RB---1RC0LF0RD0RE1LB1RE1LD1RA1LD0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 168,
+        "states": [
+          75,
+          45
+        ]
+      }
+    },
+    {
+      "i": 267,
+      "table": "1RB---1RC0LF0RD0RE1LB0LF1LD1RA1LD0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 4,
+        "rd": 3,
+        "joint": 163,
+        "states": [
+          79,
+          37
+        ]
+      }
+    },
+    {
+      "i": 268,
+      "table": "1RB---1RC0LF0RD0RE1LB1RA1LD1LC1RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 178,
+        "states": [
+          70,
+          40
+        ]
+      }
+    },
+    {
+      "i": 269,
+      "table": "1RB1RA1RC0LF0RD0RE1LB---1LD0RF1RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 2,
+        "rd": 3,
+        "joint": 2351,
+        "states": [
+          88,
+          210
+        ]
+      }
+    },
+    {
+      "i": 270,
+      "table": "1RB0LC1RC0LF0RD0RE1LB0LA1LD1RA---0LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 3,
+        "joint": 411,
+        "states": [
+          108,
+          71
+        ]
+      }
+    },
+    {
+      "i": 271,
+      "table": "1RB---1RC0LF0RD0RE1LB1LA1LD0RC0LE0LD",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 272,
+      "table": "1RB1RF1RC0LF0RD0RE1LB1LA1LD0RA---1LD",
+      "query": 4445,
+      "holes": 1
+    },
+    {
+      "i": 273,
+      "table": "1RB---1RC0LF0RD0RE1LB1LA1LD0RC1LD1LD",
+      "query": 613,
+      "holes": 1
+    },
+    {
+      "i": 274,
+      "table": "1RB---1RC0LF0RD0RE1LB0LD1LD0RA1LD1LD",
+      "query": 716,
+      "holes": 1
+    },
+    {
+      "i": 275,
+      "table": "1RB---1RC0LF0RD0RE1LB0LE1LD0RC1LA1LD",
+      "query": 660,
+      "holes": 1
+    },
+    {
+      "i": 276,
+      "table": "1RB---1RC0LF0RD0RE1LB0LF1LD0RA0LE1LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 733,
+        "states": [
+          97,
+          119
+        ]
+      }
+    },
+    {
+      "i": 277,
+      "table": "1RB1LB1RC0LF0RD0RE1LB0RF1LD---0LA1RD",
+      "query": 580,
+      "holes": 1
+    },
+    {
+      "i": 278,
+      "table": "1RB0RC1RC0LF0RD0RE1LB---1LD1RA0LB1RD",
+      "query": 1929,
+      "holes": 1
+    },
+    {
+      "i": 279,
+      "table": "1RB0RB1RC0LF0RD0RE1LB---1LD0RA1LA0RE",
+      "query": 1073,
+      "holes": 1
+    },
+    {
+      "i": 280,
+      "table": "1RB---1RC0LF0RD0RE1LB0LA1LD0RB1LD0RE",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 281,
+      "table": "1RB0RA1RC0LF0RD0RE1LB0LE1LD1RA---1LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 3,
+        "joint": 672,
+        "states": [
+          70,
+          103
+        ]
+      }
+    },
+    {
+      "i": 282,
+      "table": "1RB0LC1RC0LF0RD0RE1LB---1LD1RA1RA1LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 181,
+        "states": [
+          70,
+          40
+        ]
+      }
+    },
+    {
+      "i": 283,
+      "table": "1RB0LC1RC0LF0RD0RE1LB---1LD1RA1RC0LF",
+      "query": 1452,
+      "holes": 1
+    },
+    {
+      "i": 284,
+      "table": "1RB---1RC0LF0RD0RE1LB0LA1LD0RB1LD0RF",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 285,
+      "table": "1RB---1RC0LF0RD0RE1LB0LF1LD0RA0LE0RF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1040,
+        "states": [
+          115,
+          119
+        ]
+      }
+    },
+    {
+      "i": 286,
+      "table": "1RB---1RC0LF0RD0RE1LB1LA1LD0RC1LD1LF",
+      "query": 1214,
+      "holes": 1
+    },
+    {
+      "i": 287,
+      "table": "1RB1LE1RC0RF0RD0RE1LB0LA1LD1RD---0RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 2,
+        "rd": 3,
+        "joint": 738,
+        "states": [
+          48,
+          61
+        ]
+      }
+    },
+    {
+      "i": 288,
+      "table": "1RB1RE1RC0RF0RD0RE1LB0LD1LD1RA---1LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "rd": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "joint": 435,
+        "states": [
+          57,
+          11
+        ]
+      }
+    },
+    {
+      "i": 289,
+      "table": "1RB1LB1RC0RF0RD0RE1LB0RA1LD0LB---0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 3,
+        "rd": 4,
+        "joint": 3028,
+        "states": [
+          85,
+          262
+        ]
+      }
+    },
+    {
+      "i": 290,
+      "table": "1RB0LC1RC0RF0RD0RE1LB0RA1LD0LB---0LE",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 291,
+      "table": "1RB---1RC0RF0RD0RE1LB0LD1LD0RA1RE0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 3,
+        "rd": 4,
+        "joint": 311,
+        "states": [
+          45,
+          149
+        ]
+      }
+    },
+    {
+      "i": 292,
+      "table": "1RB0LA1RC1LF0RD0RE1LB0RA1LD1RF---0LA",
+      "query": 760,
+      "holes": 1
+    },
+    {
+      "i": 293,
+      "table": "1RB0LF1RC1LF0RD0RE1LB---1LD1RB1RA0LA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 3,
+        "joint": 2323,
+        "states": [
+          54,
+          389
+        ]
+      }
+    },
+    {
+      "i": 294,
+      "table": "1RB0LA1RC1LF0RD0RE1LB---1LD1RF1RA1LA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1017,
+        "states": [
+          48,
+          291
+        ]
+      }
+    },
+    {
+      "i": 295,
+      "table": "1RB0LA1RC1LF0RD0RE1LB---1LD1RF1RA1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1299,
+        "states": [
+          74,
+          213
+        ]
+      }
+    },
+    {
+      "i": 296,
+      "table": "1RB0LA1RC1LF0RD0RE1LB---1LD1RF1RC1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 4,
+        "joint": 1045,
+        "states": [
+          91,
+          259
+        ]
+      }
+    },
+    {
+      "i": 297,
+      "table": "1RB0LA1RC1LF0RD0RE1LB---1LD1RF1LE1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1387,
+        "states": [
+          74,
+          227
+        ]
+      }
+    },
+    {
+      "i": 298,
+      "table": "1RB1LC1RC1LF0RD0RE1LB---1LD1RA0LC0LB",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 1,
+        "rd": 1,
+        "joint": 77,
+        "states": [
+          7,
+          5
+        ]
+      }
+    },
+    {
+      "i": 299,
+      "table": "1RB0LD1RC1LF0RD0RE1LB---1LD0RC0RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "rd": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "joint": 364,
+        "states": [
+          83,
+          12
+        ]
+      }
+    },
+    {
+      "i": 300,
+      "table": "1RB0LF1RC1LF0RD0RE1LB---1LD0RC1RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          4,
+          1,
+          3
+        ],
+        "rd": [
+          0,
+          4,
+          1,
+          3
+        ],
+        "joint": 1736,
+        "states": [
+          162,
+          21
+        ]
+      }
+    },
+    {
+      "i": 301,
+      "table": "1RB---1RC1LF0RD0RE1LB0LE1LD0RC1LA0RD",
+      "query": 1193,
+      "holes": 1
+    },
+    {
+      "i": 302,
+      "table": "1RB0RA1RC1LF0RD0RE1LB---1LD0RA0LC0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 1,
+        "rd": 1,
+        "joint": 63,
+        "states": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "i": 303,
+      "table": "1RB---1RC1LF0RD0RE1LB0LE1LD0RC1LA0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 2,
+        "joint": 123,
+        "states": [
+          41,
+          20
+        ]
+      }
+    },
+    {
+      "i": 304,
+      "table": "1RB0LA1RC1LF0RD0RE1LB---1LD1RF1RA0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1418,
+        "states": [
+          74,
+          231
+        ]
+      }
+    },
+    {
+      "i": 305,
+      "table": "1RB1RA1RC1LF0RD0RE1LB---1LD1RA0LB0LF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 3,
+        "joint": 903,
+        "states": [
+          47,
+          131
+        ]
+      }
+    },
+    {
+      "i": 306,
+      "table": "1RB1LD1RC1LF0RD0RE1LB---1LD0RA1LB0LF",
+      "query": 648,
+      "holes": 1
+    },
+    {
+      "i": 307,
+      "table": "1RB1LF1RC1LF0RD0RE1LB---1LD0RA1LB0LF",
+      "query": 648,
+      "holes": 1
+    },
+    {
+      "i": 308,
+      "table": "1RB1LD1RC1LF0RD0RE1LB---1LD0RA0LC0LF",
+      "query": 722,
+      "holes": 1
+    },
+    {
+      "i": 309,
+      "table": "1RB1LF1RC1LF0RD0RE1LB---1LD0RA0LC0LF",
+      "query": 816,
+      "holes": 1
+    },
+    {
+      "i": 310,
+      "table": "1RB1LC1RC1LF0RD0RE1LB---1LD1RA0LC0LF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 3,
+        "ld": 1,
+        "rd": 1,
+        "joint": 74,
+        "states": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "i": 311,
+      "table": "1RB0LE1RC1RF0RD0RE1LB0RA1LD0RC---0LA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "rd": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "joint": 2841,
+        "states": [
+          318,
+          77
+        ]
+      }
+    },
+    {
+      "i": 312,
+      "table": "1RB0LF1RC1RF0RD0RE1LB---1LD1RA0RC0LA",
+      "query": 1177,
+      "holes": 1
+    },
+    {
+      "i": 313,
+      "table": "1RB1LE1RC1RF0RD0RE1LB0LA1LD1RD---0RA",
+      "query": null,
+      "holes": 1
+    },
+    {
+      "i": 314,
+      "table": "1RB1RE1RC1RF0RD0RE1LB0LD1LD1RA---0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "rd": [
+          0,
+          3,
+          3,
+          1
+        ],
+        "joint": 657,
+        "states": [
+          57,
+          19
+        ]
+      }
+    },
+    {
+      "i": 315,
+      "table": "1RB0LC1RC1RF0RD0RE1LB0LA1LD0RA---0LD",
+      "query": 567,
+      "holes": 1
+    },
+    {
+      "i": 316,
+      "table": "1RB0LC1RC1RF0RD0RE1LB0LA1LD1RB---0LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1314,
+        "states": [
+          187,
+          155
+        ]
+      }
+    },
+    {
+      "i": 317,
+      "table": "1RB---1RC1RF0RD0RE1LB0LF1LD0RB1RA0LD",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 4,
+        "joint": 596,
+        "states": [
+          74,
+          276
+        ]
+      }
+    },
+    {
+      "i": 318,
+      "table": "1RB0LE1RC1RF0RD0RE1LB0RA1LD1RC---1LD",
+      "query": 505,
+      "holes": 1
+    },
+    {
+      "i": 319,
+      "table": "1RB---1RC1RF0RD0RE1LB0LF1LD0RA1LD0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 2,
+        "rd": 3,
+        "joint": 623,
+        "states": [
+          10,
+          38
+        ]
+      }
+    },
+    {
+      "i": 320,
+      "table": "1RB---1RC1RF0RD0RE1LB1RC1LD0RA0LE0LF",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 4,
+        "ld": 4,
+        "rd": 4,
+        "joint": 1034,
+        "states": [
+          62,
+          238
+        ]
+      }
+    }
+  ]
+}

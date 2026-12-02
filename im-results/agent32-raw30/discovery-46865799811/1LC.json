@@ -1,0 +1,147 @@
+{
+  "counts": {
+    "nodes": 392761,
+    "open": 12438,
+    "ngram": 12077,
+    "runs": 350,
+    "hard": 11
+  },
+  "rows": [
+    {
+      "i": 0,
+      "table": "1RB0LD1RC0LF0RD0RE1LB1LA1LC0RA---1LD",
+      "query": 804,
+      "holes": 1
+    },
+    {
+      "i": 1,
+      "table": "1RB0LA1RC0LA0RD0RE1LB1LD1LC0RF---0RB",
+      "query": 644,
+      "holes": 1
+    },
+    {
+      "i": 2,
+      "table": "1RB1LB1RC0LA0RD0RE1LB1LD1LC0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 4,
+        "joint": 313,
+        "states": [
+          52,
+          100
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "table": "1RB---1RC0LB0RD0RE1LB1LD1LC0RF1RA0LA",
+      "query": 539,
+      "holes": 1
+    },
+    {
+      "i": 4,
+      "table": "1RB0LA1RC0LB0RD0RE1LB1LD1LC0RF---1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 313,
+        "states": [
+          16,
+          12
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "table": "1RB---1RC0LB0RD0RE1LB1LD1LC1RF0RA0RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 379,
+        "states": [
+          20,
+          11
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "table": "1RB---1RC0LB0RD0RE1LB1LD1LC1RF0RA1RE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 2,
+        "ld": 3,
+        "rd": 2,
+        "joint": 421,
+        "states": [
+          20,
+          11
+        ]
+      }
+    },
+    {
+      "i": 7,
+      "table": "1RB---1RC0LB0RD0RE1LB1LD1LC1RF0RA0LF",
+      "query": 539,
+      "holes": 1
+    },
+    {
+      "i": 8,
+      "table": "1RB---1RC0LF0RD0RE1LB1LD1LC1RA1RA0LC",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 3,
+        "rd": 2,
+        "joint": 187,
+        "states": [
+          70,
+          40
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "table": "1RB---1RC1LD0RD0RE1LB0LF1LC0RA0LB0LE",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 5,
+        "ld": 3,
+        "rd": 4,
+        "joint": 245,
+        "states": [
+          37,
+          78
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "table": "1RB---1RC0LB0RD0RE1LB1RF1LC0LD1RD1RA",
+      "query": null,
+      "holes": 1,
+      "certificate": {
+        "w": 6,
+        "ld": 1,
+        "rd": 1,
+        "joint": 210,
+        "states": [
+          17,
+          18
+        ]
+      }
+    }
+  ]
+}
