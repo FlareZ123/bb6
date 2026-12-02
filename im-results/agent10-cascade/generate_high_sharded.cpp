@@ -58,13 +58,13 @@ struct Writer{
         fs::create_directories(out);topbody.open(out/"top.body");
         if(!topbody)throw std::runtime_error("cannot open top body");
     }
-    static void header(std::ostream& os){
+    static void header(std::ostream& os,const std::string& ns="BB6.Agent10.AffineSplit.Generated"){
         os<<"set_option maxHeartbeats 0\nset_option maxRecDepth 100000\n"
           <<"set_option exponentiation.threshold 8000000\n"
-          <<"namespace BB6.Agent10.AffineSplit.Generated\n"
+          <<"namespace "<<ns<<"\n"
           <<"open CascadePeriodic CascadePeriodic.HighSharded\n";
     }
-    static void footer(std::ostream& os){os<<"end BB6.Agent10.AffineSplit.Generated\n";}
+    static void footer(std::ostream& os,const std::string& ns="BB6.Agent10.AffineSplit.Generated"){os<<"end "<<ns<<"\n";}
     static void emit(std::ostream& os,u64 id,u64 first,u64 n,const HighState& start,
                      const HighState& end,const Aff& a,bool leaf,u64 l=0,u64 r=0){
         mpz_class seamcoef=a.c<<4;
@@ -104,17 +104,31 @@ struct Writer{
 
     // Materialize only shard-boundary heights. Each shard kernel-checks its
     // own exact equation and exports a Path; the final module only joins paths.
-    void finishEndpoints(u64 n,const Aff& target,const State& exact){
+    void finishEndpoints(u64 n,const Aff& target,const State& exact,u64 offset=0){
+        const bool extension=offset!=0;
+        const std::string ns=extension?"BB6.Agent10.AffineSplit.ExtensionMillion":"BB6.Agent10.AffineSplit.Generated";
+        const std::string stem=extension?"AffineExtension":"AffineGenerated";
         mpz_class x=9;
         HighState s;
-        u64 first=0;
+        if(extension){
+            // Recompute untrusted numerical data only. The new Lean root
+            // imports the accepted path and must unify its exact endpoint.
+            auto prefix=block(0,offset,s);
+            x=prefix.p*9+prefix.b+(prefix.c<<4);
+            if(!mpz_divisible_2exp_p(x.get_mpz_t(),prefix.h))
+                throw std::runtime_error("nonintegral extension start");
+            mpz_fdiv_q_2exp(x.get_mpz_t(),x.get_mpz_t(),prefix.h);
+            if(!mpz_odd_p(x.get_mpz_t())||s.k!=776018||level(x)!=s.k||!safe(s))
+                throw std::runtime_error("extension start mismatch");
+        }
+        u64 first=offset;
         while(first<n){
             u64 count=std::min(shard,n-first),i=modules.size();
-            std::string name="AffineGeneratedShard"+std::to_string(i);
+            std::string name=stem+"Shard"+std::to_string(i);
             modules.push_back(name);
             std::ofstream os(out/(name+".lean"));
             if(!os)throw std::runtime_error("cannot open endpoint shard");
-            os<<"import HighSharded\n";header(os);
+            os<<"import HighSharded\n";header(os,ns);
             const auto start_k=s.k;
             const mpz_class h0=(x-5)/2;
             auto nd=walk(first,count,s,&os);
@@ -137,7 +151,7 @@ struct Writer{
                 os<<"theorem lastEndpointBound : CascadeResetShield.fatal "<<s.k
                   <<" < endpointFinish"<<i<<" :=\n"
                   <<"  endpoint_bound_sound endpointFinish"<<i<<" "<<s.k<<" (by decide +kernel)\n";
-            footer(os);
+            footer(os,ns);
             if(!os)throw std::runtime_error("endpoint shard write failed");
             x=std::move(y);first+=count;
         }
@@ -148,9 +162,10 @@ struct Writer{
         if(x!=reference||s.k!=exact.k||!safe(s))
             throw std::runtime_error("exact endpoint / high interval disagreement");
         topbody.close();
-        std::ofstream top(out/"AffineGeneratedRoot.lean");
+        std::ofstream top(out/(stem+"Root.lean"));
+        if(extension)top<<"import AffineGeneratedRoot\n";
         for(const auto& m:modules)top<<"import "<<m<<"\n";
-        top<<"import HighSharded\n";header(top);
+        top<<"import HighSharded\n";header(top,ns);
         // Emit opaque intermediate path theorems in a balanced tree.
         // Definitional equality of adjacent literal endpoint definitions is
         // all the kernel needs; no root summary or root congruence is present.
@@ -166,20 +181,29 @@ struct Writer{
         };
         auto proof=joinPaths(joinPaths,0,modules.size());
         const auto last=modules.size()-1;
-        top<<"theorem endpoint_root_path : CascadeResetShield.Path CascadeResetShield.Edge 2 endpointFinish"
-           <<last<<" := "<<proof<<"\n"
-           <<"theorem sharded_root_cutoff_cert (j : Nat) (hj : j≤"<<s.k<<") :\n"
+        if(extension){
+            top<<"theorem suffix_root_path : CascadeResetShield.Path CascadeResetShield.Edge endpointStart0 endpointFinish"
+               <<last<<" := "<<proof<<"\n"
+               <<"theorem endpoint_root_path : CascadeResetShield.Path CascadeResetShield.Edge 2 endpointFinish"
+               <<last<<" := CascadeResetShield.path_trans BB6.Agent10.AffineSplit.Generated.endpoint_root_path suffix_root_path\n";
+        }else{
+            top<<"theorem endpoint_root_path : CascadeResetShield.Path CascadeResetShield.Edge 2 endpointFinish"
+               <<last<<" := "<<proof<<"\n";
+        }
+        top<<"theorem sharded_root_cutoff_cert (j : Nat) (hj : j≤"<<s.k<<") :\n"
            <<"  ¬ CascadeSweep.ReachC (2,0) (4*2^j-j-4,0) :=\n"
            <<"  source_fatal_exclusion_of_path endpointFinish"<<last<<" "<<s.k
            <<" endpoint_root_path lastEndpointBound j hj\n"
            <<"#print axioms sharded_root_cutoff_cert\n";
-        footer(top);
+        footer(top,ns);
         if(!top)throw std::runtime_error("endpoint root output failed");
         std::ofstream ml(out/"modules.txt");
         for(const auto& m:modules)ml<<m<<"\n";
-        ml<<"AffineGeneratedRoot\n";
+        ml<<stem<<"Root\n";
         std::ofstream meta(out/"manifest.txt");
-        meta<<"mode=endpoint-stitched\nsteps="<<n<<"\nlevel="<<s.k<<"\nmodules="<<modules.size()+1
+        meta<<"mode="<<(extension?"endpoint-extension":"endpoint-stitched")<<"\n";
+        if(extension)meta<<"offset="<<offset<<"\n";
+        meta<<"steps="<<n<<"\nlevel="<<s.k<<"\nmodules="<<modules.size()+1
             <<"\nnodes="<<next<<"\nchunk="<<chunk<<"\nshard="<<shard<<"\n";
         fs::remove(out/"top.body");
         std::cout<<"generated endpoint-stitched steps="<<n<<" level="<<s.k
@@ -210,8 +234,8 @@ struct Writer{
 };
 int main(int argc,char** argv){
     try{
-        if(argc!=5 && (argc!=6||std::string(argv[5])!="endpoint"))
-            throw std::runtime_error("usage: generate_high_sharded STEPS CHUNK SHARD OUTPUT [endpoint]");
+        if(argc!=5 && ((argc!=6&&argc!=7)||std::string(argv[5])!="endpoint"))
+            throw std::runtime_error("usage: generate_high_sharded STEPS CHUNK SHARD OUTPUT [endpoint [1000000]]");
         u64 n=std::stoull(argv[1]),c=std::stoull(argv[2]),b=std::stoull(argv[3]);
         if(!n||n>10000000||!c||c>8192||b<c||b>65536)throw std::runtime_error("invalid bounds");
         tokens.reserve(n);tokenObserver=capture;
@@ -219,7 +243,12 @@ int main(int argc,char** argv){
         tokenObserver=nullptr;
         if(tokens.size()!=n||exact.steps!=n)throw std::runtime_error("token count mismatch");
         Writer w(argv[4],c,b);
-        if(argc==6){w.finishEndpoints(n,target,exact);return 0;}
+        if(argc>=6){
+            u64 offset=argc==7?std::stoull(argv[6]):0;
+            if(argc==7&&(offset!=1000000||offset>=n))
+                throw std::runtime_error("unsupported accepted-prefix offset");
+            w.finishEndpoints(n,target,exact,offset);return 0;
+        }
         HighState s;auto root=w.walk(0,n,s);
         if(root.a.p!=target.p||root.a.b!=target.b||root.a.c!=target.c||
            root.a.h!=target.h||root.a.k0!=0||root.a.k1!=s.k||s.k!=exact.k)

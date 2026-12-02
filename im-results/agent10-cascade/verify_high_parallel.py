@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate untrusted trace, check independent shards, join in the kernel."""
-import argparse, concurrent.futures, json, os, pathlib, re, shutil, subprocess
+import argparse, concurrent.futures, hashlib, json, os, pathlib, re, shutil, subprocess, zipfile
 ROOTS=[pathlib.Path('im-results')/d for d in [
     'agent10-cascade','agent7-cascade-odd-fibers','agent7-cascade-forward',
     'agent44-746-fanin','agent44-746-rank','agent7-746-bitsweep']]
@@ -10,6 +10,9 @@ DEP=BASE/'deps'
 SHARDS=BASE/'shards'
 ALLOWED={'propext','Classical.choice','Quot.sound'}
 ROOT_THEOREM='BB6.Agent10.AffineSplit.Generated.sharded_root_cutoff_cert'
+EXTENSION_THEOREM='BB6.Agent10.AffineSplit.ExtensionMillion.sharded_root_cutoff_cert'
+PRIOR=BASE/'prior'
+ACCEPTED_DIGEST='fc2ad5127da5d8501bfe058e453bda5690ddb9e55e1ef5eb0ee020ff5bcfbc5b'
 
 def run(cmd,env=None):
     r=subprocess.run([str(x) for x in cmd],env=env,text=True,
@@ -22,28 +25,61 @@ def run(cmd,env=None):
 
 def manifest():
     info=dict(line.split('=',1) for line in (GEN/'manifest.txt').read_text().splitlines())
-    if info.get('mode') not in ('high-only','endpoint-stitched'):
+    if info.get('mode') not in ('high-only','endpoint-stitched','endpoint-extension'):
         raise RuntimeError('wrong certificate mode')
     return info
 
 def modules():
     names=(GEN/'modules.txt').read_text().splitlines()
-    if not names or names[-1]!='AffineGeneratedRoot' or len(names)!=len(set(names)):
+    stem='AffineExtension' if manifest()['mode']=='endpoint-extension' else 'AffineGenerated'
+    if not names or names[-1]!=stem+'Root' or len(names)!=len(set(names)):
         raise RuntimeError('bad generated module list')
     for i,name in enumerate(names[:-1]):
-        if name!='AffineGeneratedShard'+str(i):raise RuntimeError('noncanonical shard list')
+        if name!=stem+'Shard'+str(i):raise RuntimeError('noncanonical shard list')
     if len(names)!=int(manifest()['modules']):raise RuntimeError('module count mismatch')
     return names
 
+def restore_accepted_prefix():
+    # The previously accepted full proof artifact is an immutable, digest-
+    # pinned dependency, not an external numerical claim or a fresh oracle.
+    archive=pathlib.Path(os.environ['AGENT10_ACCEPTED_PREFIX_ZIP'])
+    with archive.open('rb') as f:
+        digest=hashlib.file_digest(f,'sha256').hexdigest()
+    if digest!=ACCEPTED_DIGEST:
+        raise RuntimeError('accepted prefix archive digest mismatch')
+    PRIOR.mkdir(parents=True,exist_ok=False)
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(PRIOR)
+    pg=PRIOR/'generated'
+    info=dict(line.split('=',1) for line in (pg/'manifest.txt').read_text().splitlines())
+    if any(info.get(k)!=v for k,v in {'mode':'endpoint-stitched','steps':'1000000',
+           'level':'776018','modules':'32','chunk':'512','shard':'32768'}.items()):
+        raise RuntimeError('accepted prefix manifest mismatch')
+    names=(pg/'modules.txt').read_text().splitlines()
+    if names!=['AffineGeneratedShard'+str(i) for i in range(31)]+['AffineGeneratedRoot']:
+        raise RuntimeError('accepted prefix inventory mismatch')
+    if any(not (pg/(name+ext)).is_file() for name in names for ext in ('.lean','.olean')):
+        raise RuntimeError('accepted prefix source/object missing')
+    if not (PRIOR/'deps'/'HighSharded.olean').is_file():
+        raise RuntimeError('accepted dependency closure missing')
+    # No need to keep a second copy of the shard objects. The generated
+    # directory is the exact accepted import closure from the joined run.
+    if (PRIOR/'shards').is_dir():
+        shutil.rmtree(PRIOR/'shards')
+    print('RESTORED accepted prefix run 46843859535 artifact 15585927686',flush=True)
+
 def prepare(steps,chunk_arg,expected):
     parts=str(chunk_arg).split(':')
-    if len(parts) not in (1,2):raise ValueError('chunk must be CHUNK or CHUNK:ENDPOINT_SHARD')
+    if len(parts) not in (1,2,3):raise ValueError('chunk must be CHUNK[:ENDPOINT_SHARD[:1000000]]')
     chunk=int(parts[0])
-    endpoint=len(parts)==2
+    endpoint=len(parts)>=2
     shard=int(parts[1]) if endpoint else max(8192,chunk)
-    if not 1<=steps<=10000000 or not 1<=chunk<=8192 or not chunk<=shard<=65536:
+    offset=int(parts[2]) if len(parts)==3 else 0
+    if len(parts)==3 and offset!=1000000:
+        raise ValueError('unsupported accepted-prefix offset')
+    if not offset<steps<=10000000 or not 1<=chunk<=8192 or not chunk<=shard<=65536:
         raise ValueError('invalid root step/chunk/shard bound')
-    if endpoint and (steps+shard-1)//shard<4:
+    if endpoint and (steps-offset+shard-1)//shard<4:
         raise ValueError('endpoint mode requires at least four shards for four-job workflow')
     GEN.mkdir(parents=True,exist_ok=True)
     DEP.mkdir(parents=True,exist_ok=True)
@@ -66,21 +102,27 @@ def prepare(steps,chunk_arg,expected):
         obj.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(path.with_suffix('.olean'),obj)
         active.remove(name);done.add(name)
-    build('HighSharded')
-    print('Dependency closure:',sorted(done),flush=True)
+    if offset:
+        restore_accepted_prefix()
+    else:
+        build('HighSharded')
+        print('Dependency closure:',sorted(done),flush=True)
     exe=BASE/'generator'
     run(['g++','-O3','-std=c++20',ROOTS[0]/'generate_high_sharded.cpp',
          '-lgmpxx','-lgmp','-o',exe])
-    run([exe,steps,chunk,shard,GEN]+(['endpoint'] if endpoint else []))
+    run([exe,steps,chunk,shard,GEN]+(['endpoint'] if endpoint else [])+([offset] if offset else []))
     exe.unlink()
     info=manifest()
-    if int(info['steps'])!=steps or (expected and int(info['level'])!=expected):
+    if int(info['steps'])!=steps or int(info.get('offset',0))!=offset or (expected and int(info['level'])!=expected):
         raise RuntimeError('generated manifest mismatch')
     modules()
     print('PREPARED',json.dumps(info,sort_keys=True),flush=True)
 
 def env():
-    return {**os.environ,'LEAN_PATH':str(GEN)+':'+str(DEP)}
+    paths=[GEN,DEP]
+    if manifest()['mode']=='endpoint-extension':
+        paths.extend([PRIOR/'generated',PRIOR/'deps'])
+    return {**os.environ,'LEAN_PATH':':'.join(map(str,paths))}
 
 def check(group,groups):
     if not 0<=group<groups<=8:raise ValueError('invalid parallel group')
@@ -102,7 +144,8 @@ def finish():
         if not (GEN/(name+'.olean')).is_file():raise RuntimeError('missing checked shard '+name)
     root=GEN/(names[-1]+'.lean')
     s=run(['lean','-o',root.with_suffix('.olean'),root],env())
-    tag="'"+ROOT_THEOREM+"' depends on axioms: ["
+    theorem=EXTENSION_THEOREM if manifest()['mode']=='endpoint-extension' else ROOT_THEOREM
+    tag="'"+theorem+"' depends on axioms: ["
     lines=[line for line in s.splitlines() if line.startswith(tag) and line.endswith(']')]
     if len(lines)!=1 or set(x.strip() for x in lines[0][len(tag):-1].split(',') if x.strip())-ALLOWED:
         raise RuntimeError('root axiom audit failed')

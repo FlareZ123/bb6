@@ -47,12 +47,13 @@ on:
         default: "0"
         type: string
       affine_chunk:
-        description: "Resets per equality; high: for high-only; parallel:CHUNK or parallel:CHUNK:ENDPOINT_SHARD"
+        description: "Resets per equality; high: for high-only; parallel:CHUNK[:ENDPOINT_SHARD[:1000000]]"
         required: false
         default: "256"
         type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   arithmetic:
     if: ${{ !startsWith(inputs.affine_chunk, 'parallel:') }}
@@ -308,8 +309,17 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan.sh
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download immutable accepted million-reset proof
+        if: ${{ endsWith(inputs.affine_chunk, ':1000000') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "/repos/${GITHUB_REPOSITORY}/actions/artifacts/15585927686/zip" > /tmp/accepted-million.zip
+          echo "fc2ad5127da5d8501bfe058e453bda5690ddb9e55e1ef5eb0ee020ff5bcfbc5b  /tmp/accepted-million.zip" | sha256sum -c -
       - name: Generate exact trace certificate and compile common dependencies
         env:
+          AGENT10_ACCEPTED_PREFIX_ZIP: /tmp/accepted-million.zip
           STEPS: ${{ inputs.affine_sharded_steps }}
           CHUNK: ${{ inputs.affine_chunk }}
           EXPECTED: ${{ inputs.affine_expected_level }}
