@@ -1,4 +1,4 @@
-import A38CrossingSparse
+import A38CrossingFast
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
