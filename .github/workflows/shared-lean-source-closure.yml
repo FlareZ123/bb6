@@ -2163,6 +2163,7 @@ jobs:
         env:
           PROOF_ROOT: ${{ inputs.root }}
           PREPARATION_PROFILE: ${{ inputs.preparation_profile }}
+          D104_SPLIT_BANKS: ${{ inputs.d104_split_banks }}
         run: |
           set -euo pipefail
           mkdir -p /tmp/lean-source-closure
@@ -2230,7 +2231,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent18-raw36-d104/prepare_source.sh)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/prepare_cover.py)
             provenance+=(--provenance-input im-results/agent18-raw36-d104/generate_d104.py)
-            jobs=4
+            if [[ -n "$D104_SPLIT_BANKS" ]]; then jobs=1; else jobs=4; fi
           fi
           if [[ "$PREPARATION_PROFILE" == "raw36-d104-run-grammar" ]]; then
             overrides+=(--source-root im-results/agent29-raw36)
