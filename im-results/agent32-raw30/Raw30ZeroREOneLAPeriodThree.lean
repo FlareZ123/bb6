@@ -61,6 +61,7 @@ theorem bounce (k : Nat) (R : List Bool) : Reach (B k R) (C (k+1) R) := by
   have h4 := sweepR table 1 [false] [] Q P 3 (by intro L R; rfl) k P R
   have H := join0 (join0 (join0 h1 h2) h3) h4
   have hp : rep P k ++ P = rep P (k+1) := by rw [rep_snoc]; rfl
+  simp only [List.append_assoc] at H
   rw [hp] at H
   exact reach H
 
@@ -73,7 +74,7 @@ theorem out1 (k : Nat) : Reach (C k [true]) (S k [true]) := reach (k:=3) rfl
 theorem end0 (k : Nat) : Reach (C k []) (A2 k) := reach (k:=6) rfl
 theorem sStart (k : Nat) (R : List Bool) : Reach (S k (true::R)) (B k (w "11"++R)) := reach (k:=5) rfl
 theorem sStartOdd (k : Nat) (R : List Bool) : Reach (S k (w "01111"++R)) (B k (w "111101"++R)) := reach (k:=11) rfl
-theorem specialStart (k : Nat) (R : List Bool) : Reach (A "010011111" k (true::R)) (B k (w "11111101"++R)) := reach (k:=16) rfl
+theorem specialStart (k : Nat) (R : List Bool) : Reach (A "010011111" k (true::R)) (B k (w "111111011"++R)) := reach (k:=16) rfl
 theorem a3Start (k : Nat) : Reach (A "0111" k [true]) (B k (w "1111")) := reach (k:=9) rfl
 theorem a3T2Start (k : Nat) : Reach (A "0111" k (w "0110111")) (B k (w "1111110110")) := reach (k:=21) rfl
 theorem outS0 (k : Nat) : Reach (S k [false]) (A4 k) := reach (k:=7) rfl
@@ -84,18 +85,33 @@ theorem oddT1 (k : Nat) : Reach (S k (w "00"++T1)) (A "010011111" k [true]) := r
 theorem oddT2 (k : Nat) : Reach (S k (w "00"++T2)) (A "0111" k (w "0110111")) := reach (k:=4) rfl
 theorem enter2 (k : Nat) : Reach (A2 (k+2)) (A "01101" k T1) := reach (k:=22) rfl
 theorem enter4 (k : Nat) : Reach (A4 (k+2)) (A "01101" k T2) := reach (k:=26) rfl
-theorem leftEndOdd (R : List Bool) : Reach (A "01101" 1 R) (A "011" 0 (W++R)) := reach (k:=32) rfl
-theorem boundaryEven (R : List Bool) : Reach (A "01101" 0 R) (S 2 (true::R)) := reach (k:=37) rfl
+theorem leftEndOdd (R : List Bool) (hr : R.headD false = true) : Reach (A "01101" 1 R) (A "011" 0 (W++R)) := by
+  cases R with
+  | nil => contradiction
+  | cons b R => cases b <;> first | contradiction | exact reach (k:=32) rfl
+theorem boundaryEven (R : List Bool) (hr : R.headD false = true) : Reach (A "01101" 0 R) (S 2 (true::R)) := by
+  cases R with
+  | nil => contradiction
+  | cons b R => cases b <;> first | contradiction | exact reach (k:=37) rfl
 theorem boundaryOdd (R : List Bool) : Reach (A "011" 0 (W++R)) (S 4 (w "00"++R)) := reach (k:=54) rfl
 
-theorem leftSweep (j k : Nat) (R : List Bool) :
+theorem startsW (j : Nat) (R : List Bool) (hr : R.headD false = true) :
+    (rep W j++R).headD false = true := by
+  cases j with
+  | zero => simpa only [rep,List.nil_append] using hr
+  | succ j => rfl
+
+theorem leftSweep (j k : Nat) (R : List Bool) (hr : R.headD false = true) :
     Reach (A "01101" (2*j+k) R) (A "01101" k (rep W j++R)) := by
   induction j generalizing R with
-  | zero => exact refl _
+  | zero => simpa only [Nat.mul_zero,Nat.zero_add,rep,List.nil_append] using refl (A "01101" k R)
   | succ j ih =>
     have h : run0 table 32 (A "01101" (2*j+k+2) R) =
-        some (A "01101" (2*j+k) (W++R)) := rfl
-    have H := join (reach h) (ih (W++R))
+        some (A "01101" (2*j+k) (W++R)) := by
+      cases R with
+      | nil => contradiction
+      | cons b R => cases b <;> first | contradiction | rfl
+    have H := join (reach h) (ih (W++R) rfl)
     rw [pushRep] at H
     simpa only [show 2*(j+1)+k=2*j+k+2 by omega] using H
 
@@ -112,10 +128,10 @@ theorem evenW (k : Nat) (R : List Bool) :
 theorem evenSweep (j k : Nat) (R : List Bool) :
     Reach (S k (true::(rep W j++R))) (S (k+4*j) (true::R)) := by
   induction j generalizing k with
-  | zero => simpa only [Nat.mul_zero,Nat.add_zero] using refl (S k (true::R))
+  | zero => simpa only [Nat.mul_zero,Nat.add_zero,rep,List.nil_append] using refl (S k (true::R))
   | succ j ih =>
     have H := join (evenW k (rep W j++R)) (ih (k+4))
-    simpa only [show k+4+4*j=k+4*(j+1) by omega] using H
+    simpa only [show k+4+4*j=k+4*(j+1) by omega,rep,List.append_assoc] using H
 
 theorem s1 (k : Nat) : Reach (S k [true]) (A2 (k+2)) := by
   have h1 := sStart k []
@@ -146,11 +162,11 @@ theorem special (k : Nat) (R : List Bool) :
     Reach (A "010011111" k (true::R)) (S (k+5) (w "01"++R)) := by
   have h1 := specialStart k R
   have h2 := bounce k (w "11111101"++R)
-  have h3 := turn111 (k+1) (w "11101"++R)
-  have h4 := bounce (k+2) (w "11101"++R)
-  have h5 := turn111 (k+3) (w "01"++R)
-  have h6 := bounce (k+4) (w "01"++R)
-  exact join (join (join (join (join (join h1 h2) h3) h4) h5) h6) (out01 (k+5) R)
+  have h3 := turn111 (k+1) (w "111011"++R)
+  have h4 := bounce (k+2) (w "111011"++R)
+  have h5 := turn111 (k+3) (w "011"++R)
+  have h6 := bounce (k+4) (w "011"++R)
+  exact join (join (join (join (join (join h1 h2) h3) h4) h5) h6) (out01 (k+5) (true::R))
 
 theorem a3 (k : Nat) : Reach (A "0111" k [true]) (S (k+3) [true]) := by
   have h1 := a3Start k
@@ -195,10 +211,10 @@ theorem oddPair (k : Nat) (R : List Bool) :
 theorem oddSweep (j k : Nat) (R : List Bool) :
     Reach (S k (w "00"++(rep W (2*j)++R))) (S (k+11*j) (w "00"++R)) := by
   induction j generalizing k with
-  | zero => simpa only [Nat.mul_zero,Nat.add_zero] using refl (S k (w "00"++R))
+  | zero => simpa only [Nat.mul_zero,Nat.add_zero,rep,List.nil_append] using refl (S k (w "00"++R))
   | succ j ih =>
     have H := join (oddPair k (rep W (2*j)++R)) (ih (k+11))
-    simpa only [show 2*(j+1)=2*j+2 by omega,show k+11+11*j=k+11*(j+1) by omega] using H
+    simpa only [show 2*(j+1)=2*j+2 by omega,show k+11+11*j=k+11*(j+1) by omega,rep,List.append_assoc] using H
 
 theorem oddEnd1 (k : Nat) : Reach (S k (w "00"++T1)) (A2 (k+10)) := by
   exact join (join (join (join (oddT1 k) (special k [])) (outS01 (k+5))) (a3 (k+5))) (s1 (k+8))
@@ -217,8 +233,8 @@ theorem oddEnd4 (k : Nat) : Reach (S k (w "00"++(W++T1))) (A4 (k+11)) := by
 theorem growEven (j : Nat) :
     Positive (A2 (2*j+2)) (A2 (4*j+8)) := by
   have h0 : run0 table 22 (A2 (2*j+2)) = some (A "01101" (2*j) T1) := rfl
-  have h1 := leftSweep j 0 T1
-  have h2 := boundaryEven (rep W j++T1)
+  have h1 := leftSweep j 0 T1 rfl
+  have h2 := boundaryEven (rep W j++T1) (startsW j T1 rfl)
   have h3 := evenSweep j 2 T1
   have h4 := evenT1 (2+4*j)
   have H := pj (pj (pj (pj (pos h0 (by decide)) h1) h2) h3) h4
@@ -226,33 +242,36 @@ theorem growEven (j : Nat) :
 
 theorem growEven4 (j : Nat) : Reach (A4 (2*j+2)) (A2 (4*j+8)) := by
   have h1 := enter4 (2*j)
-  have h2 := leftSweep j 0 T2
-  have h3 := boundaryEven (rep W j++T2)
+  have h2 := leftSweep j 0 T2 rfl
+  have h3 := boundaryEven (rep W j++T2) (startsW j T2 rfl)
   have h4 := evenSweep j 2 T2
   have H := join (join (join (join h1 h2) h3) h4) (evenT2 (2+4*j))
   simpa only [show 2+4*j+6=4*j+8 by omega] using H
 
-theorem oddEntry (j : Nat) (T : List Bool) :
+theorem oddEntry (j : Nat) (T : List Bool) (ht : T.headD false = true) :
     Reach (A "01101" (2*j+1) T) (S 4 (w "00"++(rep W j++T))) := by
-  exact join (join (leftSweep j 1 T) (leftEndOdd (rep W j++T))) (boundaryOdd (rep W j++T))
+  exact join (join (leftSweep j 1 T ht) (leftEndOdd (rep W j++T) (startsW j T ht))) (boundaryOdd (rep W j++T))
 
 theorem growOdd2 (j : Nat) : Reach (A2 (4*j+3)) (A2 (11*j+14)) := by
   have h1 := enter2 (4*j+1)
-  have h2 := oddEntry (2*j) T1
+  have h2 := oddEntry (2*j) T1 rfl
+  rw [show 2*(2*j)+1=4*j+1 by omega] at h2
   have h3 := oddSweep j 4 T1
   have H := join (join h1 h2) (join h3 (oddEnd1 (4+11*j)))
   simpa only [show 4+11*j+10=11*j+14 by omega] using H
 
 theorem growOdd4 (j : Nat) : Reach (A4 (4*j+3)) (A2 (11*j+14)) := by
   have h1 := enter4 (4*j+1)
-  have h2 := oddEntry (2*j) T2
+  have h2 := oddEntry (2*j) T2 rfl
+  rw [show 2*(2*j)+1=4*j+1 by omega] at h2
   have h3 := oddSweep j 4 T2
   have H := join (join h1 h2) (join h3 (oddEnd2 (4+11*j)))
   simpa only [show 4+11*j+10=11*j+14 by omega] using H
 
 theorem growOddTo4 (j : Nat) : Reach (A2 (4*j+5)) (A4 (11*j+15)) := by
   have h1 := enter2 (4*j+3)
-  have h2 := oddEntry (2*j+1) T1
+  have h2 := oddEntry (2*j+1) T1 rfl
+  rw [show 2*(2*j+1)+1=4*j+3 by omega] at h2
   have h3 := oddSweep j 4 (W++T1)
   have h2' : Reach (A "01101" (4*j+3) T1)
       (S 4 (w "00"++(rep W (2*j)++(W++T1)))) := by

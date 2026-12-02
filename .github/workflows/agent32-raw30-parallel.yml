@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep'
+    if: inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
