@@ -19,7 +19,15 @@ theorem support : TNFSupport p0 2 := by
   intro s t h
   rcases s with ⟨q,a⟩
   have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by omega
-  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases a <;> simp [p0,FAR.fromCodes] at h ⊢ <;> subst t <;> simp
+  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases a
+  all_goals first
+    | change none = some t at h; contradiction
+    | change some (some (⟨true,true,1⟩ : Move)) = some t at h
+      cases h
+      exact ⟨by decide, fun mv he => by cases he; decide⟩
+    | change some (some (⟨false,false,0⟩ : Move)) = some t at h
+      cases h
+      exact ⟨by decide, fun mv he => by cases he; decide⟩
 
 theorem nohalt : weightedTNFNoAssignedHalt p0 := by
   intro s
