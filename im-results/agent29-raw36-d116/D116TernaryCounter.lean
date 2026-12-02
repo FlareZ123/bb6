@@ -79,17 +79,13 @@ theorem gapWord_child2 (a : Nat) (tail : List Nat) :
 theorem child01 (a : Nat) (tail : List Nat) :
     run0 table 10 (counterConfig (child0 (a :: tail))) =
       some (counterConfig (child1 (a :: tail))) := by
-  simp [run0, step0, table, move0, counterConfig, child0, child1,
-    gapWord, zeros, rep, zeros_four, zeros_three, zeros_two,
-    List.append_assoc]
+  rfl
 
 /-- Second local digit transition in the ternary gap counter. -/
 theorem child12 (a : Nat) (tail : List Nat) :
     run0 table 12 (counterConfig (child1 (a :: tail))) =
       some (counterConfig (child2 (a :: tail))) := by
-  simp [run0, step0, table, move0, counterConfig, child1, child2,
-    gapWord, zeros, rep, zeros_four, zeros_three, zeros_two,
-    List.append_assoc]
+  rfl
 
 /-- The two fixed-cost child transitions, uniformly in the untouched suffix. -/
 theorem childTransitions (a : Nat) (tail : List Nat) :
