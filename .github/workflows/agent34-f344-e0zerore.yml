@@ -6,6 +6,10 @@ on:
         description: Work on six-hole E0 siblings rather than five-hole E1 children
         type: boolean
         default: false
+      modular_upstream:
+        description: Modular run lengths and asymmetric pair-run invariants
+        type: boolean
+        default: false
       deep_upstream:
         description: Target 15 remaining leaves, preserving accepted local bank
         type: boolean
@@ -173,6 +177,7 @@ jobs:
       RESUME: ${{ inputs.resume_upstream }}
       FAR: ${{ inputs.far_upstream }}
       DEEP: ${{ inputs.deep_upstream }}
+      MODULAR: ${{ inputs.modular_upstream }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -203,10 +208,14 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          if [[ "$DEEP" == true ]]; then
+          if [[ "$DEEP" == true || "$MODULAR" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download 46927791344 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
-            python "$d/far_deep.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
+            if [[ "$MODULAR" == true ]]; then
+              python "$d/modular_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
+            else
+              python "$d/far_deep.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
+            fi
           elif [[ "$FAR" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download 46926251473 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
@@ -232,7 +241,7 @@ jobs:
           done
           test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
           test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
-          if [[ "$DEEP" == true ]]; then
+          if [[ "$DEEP" == true || "$MODULAR" == true ]]; then
             precompiled=()
             while IFS= read -r -d '' f; do
               module="$(basename "$f" .lean)"
@@ -247,6 +256,12 @@ jobs:
             python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" --provenance-input "$d/far_deep.py" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
             if [[ "$bank" != *LeafBank ]]; then
               python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed"
+            else
+              python - "$root/data/$MOVE.json" "$root/audit.log" <<'PY'
+          import json,subprocess,sys
+          for _,th,_ in json.load(open(sys.argv[1]))['direct'].values():
+              subprocess.run([sys.executable,'im-results/agent4-raw109/audit_axioms.py',sys.argv[2],th],check=True)
+          PY
             fi
             exit 0
           fi
