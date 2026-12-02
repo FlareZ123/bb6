@@ -75,6 +75,11 @@ theorem gapWord_child2 (a : Nat) (tail : List Nat) :
     gapWord (child2 (a :: tail)) = digitCode2 ++ gapWord (a :: tail) := by
   simp [gapWord, child2, digitCode2, zeros, rep, zeros_two, List.append_assoc]
 
+#eval run0 table 10 (counterConfig [8])
+#eval counterConfig [0, 7]
+#eval run0 table 12 (counterConfig [0, 7])
+#eval counterConfig [1, 6]
+
 /-- First local digit transition in the ternary gap counter. -/
 theorem child01 (a : Nat) (tail : List Nat) :
     run0 table 10 (counterConfig (child0 (a :: tail))) =
