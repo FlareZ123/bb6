@@ -276,6 +276,10 @@ jobs:
           if [[ -f OneLCOneLEHalterTrace.lean ]]; then
             lean -o OneLCOneLEHalterTrace.olean OneLCOneLEHalterTrace.lean 2>&1 | tee -a check.log
           fi
+          if [[ -f OneLCOneLEHalterCover.lean ]]; then
+            lean -o OneLCOneLEHalterCover.olean OneLCOneLEHalterCover.lean 2>&1 | tee -a check.log
+            grep -F "'BB6.Agent50Raw30Halter.cover' depends on axioms:" check.log
+          fi
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
