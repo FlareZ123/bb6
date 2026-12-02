@@ -269,7 +269,7 @@ theorem close (v : Variant) (n : Nat) (V : List Bool) (h : Good V) :
     · let k := (a+1)/2-1
       have hk : a+1=2*(k+1) := by dsimp [k]; omega
       rw [hk,onesEven]
-      exact ⟨_,Good.pair 0 k true,epochTwoEven v n k [] rfl⟩
+      exact ⟨_,Good.pair 0 k true,by simpa only [List.append_nil] using epochTwoEven v n k [] rfl⟩
     · let k := (a+1)/2
       have hk : a+1=2*k+1 := by dsimp [k]; omega
       rw [hk,onesOdd]

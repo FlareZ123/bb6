@@ -331,10 +331,12 @@ jobs:
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
           if [[ "${{ inputs.branch }}" == ZeroREOneLASweep ]]; then
             cp "$d/Raw30ZeroREOneLASweep.lean" "$w/"
+            cd "$w"
+            export LEAN_PATH=.:deps
             lean -o SweepPumping.olean SweepPumping.lean
             lean -o Raw30ZeroREOneLASweep.olean Raw30ZeroREOneLASweep.lean 2>&1 | tee check.log
             for i in 21 22 24; do grep -F "'BB6.Agent32Raw30ZeroREOneLASweep.V$i.never' depends on axioms:" check.log; done
-            ! grep -Eq 'sorryAx|native_decide' check.log
+            if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
             exit 0
           fi
           if [[ "${{ inputs.branch }}" == ZeroREZeroLDCounter ]]; then
