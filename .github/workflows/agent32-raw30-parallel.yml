@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -83,6 +83,10 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == ZeroREOneRF ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp "$d/"{Raw30ZeroREOneRFStack,Raw30ZeroREOneRFPump,Raw30ZeroREOneRFCarry}.lean "$w/"
+          fi
           if [[ "$CHILD" == ZeroREZeroLE ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
             cp "$d/Raw30ZeroREZeroLEPump.lean" "$w/"
