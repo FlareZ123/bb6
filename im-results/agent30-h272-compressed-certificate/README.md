@@ -122,7 +122,7 @@ The untrusted [recursive_blocks.cjs](recursive_blocks.cjs) exact-integer search 
 ```sh
 node generate_cont_data.cjs contdata1604 3000 H272ContData1604
 ```
-(The committed source uses shard size 70; the CLI default is 100, which changes source partition but not the search.)
+(CLI default shard size 70 reproduces the committed partition.)
 
 Four independent, exact-arithmetic single-root discovery trials at published segment starts, each capped at 10,000 attempted nodes and 12 children per node, used wide boxes. The claimed rank advances below are unverified until a certificate is generated and checked; no direct BB(6) consequence follows from benchmarks.
 
@@ -134,3 +134,5 @@ Four independent, exact-arithmetic single-root discovery trials at published seg
 | 22 | 2166392322267356421105059804 | 328388646571700 | 489 | 9998 |
 
 The last segment remains difficult: a naive extrapolation is not a feasible full certificate. The scale dependence is highly nonuniform; a universal rank-bound shortcut is disproved above. Prioritize a stronger reusable region/cycle representation or a mathematically sound way of importing the upstream closed Rocq theorem, not another blind full replay. The backward basin already eliminates the need to hit a single terminal cut point; another larger basin alone does not close the forward gap.
+
+A final generalization [H272ContRepeat](H272ContRepeat.lean) (6a3eebbbea840e97f50febf141b7e70ba365d143) proposes arbitrary repetition of an entire certified continuation with only two endpoint region checks and a detour/prefix bound. Source run [46927270706](https://github.com/FlareZ123/bb6/actions/runs/46927270706) is pending; do not treat as accepted yet. If it passes, add repeat-child actions to the reflected checker and generator. With guard slope along each shift known exactly, maximal repetitions follow by integer division, avoiding one child edge per repeated block.
