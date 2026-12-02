@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneLASweep, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -305,7 +305,7 @@ jobs:
           retention-days: 30
 
   counter:
-    if: inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || inputs.branch == 'ZeroREOneLASweep'
+    if: inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -329,6 +329,16 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-counter/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          if [[ "${{ inputs.branch }}" == ZeroREOneLAPeriodThree ]]; then
+            cp "$d/Raw30ZeroREOneLAPeriodThree.lean" "$w/"
+            cd "$w"
+            export LEAN_PATH=.:deps
+            lean -o SweepPumping.olean SweepPumping.lean
+            lean -o Raw30ZeroREOneLAPeriodThree.olean Raw30ZeroREOneLAPeriodThree.lean 2>&1 | tee check.log
+            grep -F "'BB6.Agent32Raw30ZeroREOneLAPeriodThree.never' depends on axioms:" check.log
+            if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+            exit 0
+          fi
           if [[ "${{ inputs.branch }}" == ZeroREOneLASweep ]]; then
             cp "$d/Raw30ZeroREOneLASweep.lean" "$w/"
             cd "$w"
