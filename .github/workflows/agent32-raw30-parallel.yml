@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLEHalter]
+        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -83,6 +83,11 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == OneLCOneLE ]]; then
+            cp "$d/"{OneLCOneLEHalterCore,OneLCOneLEHalterChecker,OneLCOneLEHalterCover}.lean "$w/"
+            cp "$d/generate_oneLCOneLE_trace.cjs" "$w/"
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          fi
           cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
           cd "$w"
           python3 compact_packed.py
