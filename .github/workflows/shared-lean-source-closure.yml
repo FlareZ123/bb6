@@ -1171,6 +1171,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent42-raw40-crossing-splice/merge_e1_accepted.sh
+      - name: Merge accepted Raw55 54-child closures
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Accepted54.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent9-raw55-re/merge_accepted.sh 46406391086 46403999924 46405296905 46405305054 46405313678 46405323453 46615034712 46404024958 46755910548
       - name: Merge accepted Raw55 46-child closures
         if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Accepted46.lean' }}
         env:
@@ -2543,7 +2548,7 @@ jobs:
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Accepted46.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Accepted46.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Accepted54.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-accepted-merged/compiled)
             overrides+=(--override FastBiDFA=/tmp/raw55-accepted-merged/compiled/FastBiDFA.lean)
             precompiled+=(--precompiled-manifest /tmp/raw55-accepted-merged/manifest.json --precompiled-dir /tmp/raw55-accepted-merged/compiled)
