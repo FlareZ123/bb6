@@ -72,8 +72,19 @@ function zeroFront(l,r){
  l.pop(7n).pre(chunk(0,0,m-1n),chunk(0,1,2n*k));
  let s=E(l,new Word([chunk(1,0,6n)]));s.t+=t+3n*m+18n;s.rule="ZextraEven/"+s.rule;return s;
 }
+// Consume a complete 10-prefix ending before a zero, with arbitrary left suffix.
+function altFront(l,r){
+ const u=unary(r);
+ if(!u||!odd(u[1])||!l.first())return null;
+ const n=l.prefix(1,1,true)/2n;
+ if(n===0n||l.bit(2n*n)!==0)return null;
+ const s=counter(n-1n,u[0],u[1]);
+ l.pop(2n*n);
+ return {l,a:0,r:rootWord(s.g),t:s.t,rule:"altFront"};
+}
 function advance(l,a,r){
  if(!a){
+  if(l.ch.length&&l.ch[0].b===1){const s=altFront(l,r);if(s)return s}
   if(l.ch.length&&l.ch[0].b===0&&l.ch[0].s===0&&l.ch[0].n>=12n){let s=zeroFront(l,r);if(s)return s}
   // Exact D0 transfer: 101 (10)^(2n) v -> 101 v, pushing (01)^(2n) on the left.
  if(r.first()===1&&r.bit(1n)===0&&r.bit(2n)===1){
