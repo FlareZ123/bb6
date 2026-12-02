@@ -1,6 +1,6 @@
 # Alternating-gap family: exact one-stack dynamics for nine unresolved tables
 
-**Status (2026-12-02): all nine have complete counted canonical return maps, including the formerly open double-zero defects.** The new nested five-return identity makes very long exact trajectories possible without expanding homogeneous runs. No blank-root nonhalting proof, source Lean acceptance, or Canonical37 decrement is claimed.
+**Status (2026-12-02): all nine have complete counted canonical return maps, including the formerly open double-zero defects.** The signed borrowing extension now gives a complete arbitrary-depth clean-vector first-even event in its exact threshold regime and explicit unbounded-depth prepared halting cylinders. The new deficit-budget driver reduces direct calls by about 4–6× at the same exact root horizon. No blank-root nonhalting proof, source Lean acceptance, or Canonical37 decrement is claimed.
 
 The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixes are 1RA, 0LC, 0RB, 1LA, 0RE, 1LC, 0LE, 1LB, 0RA; F1 is undefined. They are H043, H082, H089, H182, H188, H197, H281, H461, H495 in the November 29 roster. All share authentic C([2,0,2]) after 32 successful primitive moves. C(G) is A1 with nearest-first left gap list G and right word 1101.
 
@@ -9,6 +9,7 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 - [Counted gap/run laws](gap-run.md), [canonical return](section.md): complete paper-level derivation for 1RA,0RB,1LA,0RE,1LB,0RA. [section-rle.js](section-rle.js) and [section-affine.js](section-affine.js) implement exact compressed arithmetic.
 - [1LC extended F/B scan](section-1LC.md): complete seventh map with right runs up to length3, generalized counted decoder. [section-1LC.js](section-1LC.js) contains the implementation and literal reference.
 - [Double-gap normalization](section-defect.md): complete eighth and ninth maps with separations of one or two zeros; absorbs the unique 0LE early A1 path into a terminating left scan. [section-defect.js](section-defect.js) implements both and includes literal references.
+- [Borrowed counters and forbidden halt cylinders](BorrowedCounters.md): sharp local borrowing condition, exact clean-vector clock, common prepared halting cylinders and an arbitrary-depth tower. [borrowed-counters.js](borrowed-counters.js) and [test-borrowed-counters.js](test-borrowed-counters.js) implement and test the stronger exact recursion.
 - [Nested five-return identity](nested-odd.md): arbitrary-parameter exact recurrence; valid for all nine by the extensions. [nested-odd.js](nested-odd.js) implements the recursive lift. [bulk.md](bulk.md) records earlier finite experiments.
 
 Run `node replay-nested.js test` for deterministic diagnostics; `node replay-nested.js 0RE 24` reproduces the 10^24-return 0RE trajectory; replace 0RE with any of the nine F0 suffixes and exponent 18 for the 10^18-return results. The third optional argument is the direct-call budget. The driver reports a partial exact prefix if the budget is reached, never a false completed horizon.
@@ -23,6 +24,6 @@ with successful primitive cost c(U)+50n+10m+254. Iterating r all-odd suffix step
 
 At 10^18 canonical returns all nine finite trajectories remain live. 0RE reached 10^24. The 0RE/1LB pair has equal canonical endpoints at every gate t>=2 (+2 steps per gate for 1LB); 1LA/0LE likewise at every gate t=3 (+20 for 0LE). Every encountered F0 gap in the reported finite runs was 3; that is not an all-time invariant.
 
-The unresolved mathematical task is the symbolic behavior of successive even-output checkpoints and the exclusion of future F1 queries. Raw and collapsed bounded-window closures and small raw-section affine rays have not yielded an inductive separator; do not mistake these failures for genuine halting evidence. An exact separator at the higher-level map could decide multiple machines together.
+The unresolved mathematical task is the counter-depletion behavior between successive clean even outputs and the exclusion of future F1 queries. In particular the prepared prefix 20 3^12 4 3^2 4 W forces F1 in all nine after 35 odd returns, so an invariant allowing arbitrary positive clean vectors is false. Raw and collapsed bounded-window closures and small raw-section affine rays have not yielded an inductive separator; do not mistake these failures for genuine halting evidence. An exact separator at the higher-level map could decide multiple machines together.
 
 All counts exclude a future undefined instruction. No local Lean check claimed for these reductions.
