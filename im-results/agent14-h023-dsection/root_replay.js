@@ -103,8 +103,8 @@ function episode(l,a,r,depth,limit=10000){
  }
  return {l:l.ch,a,r:r.ch,t,ops};
 }
-function cachedAdvance(l,a,r,depth=4){
- if(l.ch.length>=2&&r.len()<=1000000n){
+function cachedAdvance(l,a,r,depth=8){
+ if(l.ch.length>=2&&r.len()<=10n**BigInt(3+depth*3)){
   let n=0n,k=0;
   while(k<Math.min(3+depth*3,l.ch.length-1)&&n+l.ch[k].n<=10n**BigInt(3+depth*3)){n+=l.ch[k].n;k++}
   if(k){
