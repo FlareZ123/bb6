@@ -5,6 +5,19 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  OneLCOneLE)
+    "$LEAN" -o SweepPumping.olean SweepPumping.lean
+    "$LEAN" -o OneLCOneLEHalterCore.olean OneLCOneLEHalterCore.lean
+    "$LEAN" -o OneLCOneLEHalterChecker.olean OneLCOneLEHalterChecker.lean
+    node generate_oneLCOneLE_trace.cjs OneLCOneLEHalterTrace.lean
+    "$LEAN" -o OneLCOneLEHalterTrace.olean OneLCOneLEHalterTrace.lean
+    "$LEAN" -o OneLCOneLEHalterCover.olean OneLCOneLEHalterCover.lean
+    echo '1RB0LC1RC0RF0RD1LC1LB1LE1LA1RE---0RE OneLCOneLEHalterCover BB6.Agent50Raw30Halter safe' >> extra-child.manifest
+    cat > block-hard.manifest <<'EOF'
+1RB0RE1RC0LF0RD1LC1LB1LE1RA1LA---0LD 7 4 4
+1RB0LD1RC---0RD1LC1LB1LE1RF1RA0RC1RE 7 3 4
+EOF
+    late_count=12 ;;
   OneLCOneRE)
     "$LEAN" -o Raw30OneLCOneRDCounter.olean Raw30OneLCOneRDCounter.lean
     "$LEAN" -o Raw30OneLCOneREFAR.olean Raw30OneLCOneREFAR.lean
