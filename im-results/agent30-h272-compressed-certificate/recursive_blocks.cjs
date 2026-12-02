@@ -19,8 +19,6 @@ function recursiveBlocks(startZ,startS,target,opts={}){
   function norm(f){let k=f.reduce((a,b)=>gcd(a,b),0n);return k>1n?f.map(x=>x/k):f}
   const Q=256n;
   function box(p){let w=p.s*Q/p.g,bits=w.toString(2).length,unit=1n<<BigInt(Math.max(0,bits-12));let wl=w-w%unit,wh=wl+unit;let gm=1n<<BigInt(p.g.toString(2).length-1);return {wl,wh,gm};}
-  function rankNonneg(f,bb){if(f[1]!==0n)throw Error("bad rank-only");let [a,_,c,k]=f;let w=a>=0n?bb.wl:bb.wh;let v=a*w+c*Q;if(v<0n)return false;return v*bb.gm+k*Q>=0n}
-  function dominates(f,h,bb){if(f[1]*h[1]<=0n)return false;let u=f[1]>0n?f[1]:-f[1],v=h[1]>0n?h[1]:-h[1];return rankNonneg([u*h[0]-v*f[0],0n,u*h[2]-v*f[2],u*h[3]-v*f[3]],bb);}
   // A rectangular normalized (S/g,b/g) box, with an explicit positive
   // g interval, implies most pulled guards by exact corner arithmetic.
   // Residual guards are retained verbatim; singleton fallback is exact.
@@ -48,7 +46,7 @@ function recursiveBlocks(startZ,startS,target,opts={}){
     const b=best.bx;
     let out=best.residual.concat([[b.q,0n,-b.wl,0n],[-b.q,0n,b.wh,0n],
       [0n,b.q,-b.bl,0n],[0n,-b.q,b.bh,0n],[0n,0n,1n,-b.gm],[0n,0n,-1n,b.gx]].map(norm));
-    stats.prunes+=unique.length-best.residual.length;stats.guards+=out.length;stats.peakGuards=Math.max(stats.peakGuards,out.length);return out;
+    stats.prunes+=unique.length-best.residual.length;stats.guards+=out.length;stats.peakGuards=Math.max(stats.peakGuards,out.length);return {lines:out,box:b,extra:best.residual};
   }
   function sweep(z,s){let key=z+":"+mod(s,4n),old=sweepCache.get(key)??[];for(let q of old){if(q.lo<=s&&s<=q.hi)return q}
     let p={s,b:s-z,g:1n,c:0n},lo=0n,hi=BIG,w="";
@@ -93,11 +91,11 @@ function recursiveBlocks(startZ,startS,target,opts={}){
       lines.push(...r.lines.map(f=>shifted(f,offset)));
       lines.push(...[[1n,-1n,-6n],[0n,1n,-1n]].flatMap(f=>[atGuard(f,0n),atGuard(f,r.need)]).map(f=>shifted(f,offset)));
       actions.push({offset,...r.action});offset+=r.d;stats.ops++;
-      if(lines.length>256)lines=prune(lines,p);
+      // Retain every original obligation until the final prune, so direct parent-to-child checks suffice.
     }
     if(!offset)return null;
-    lines=prune(lines,p);
-    let r={id:seq++,z,c:p.c,rs:mod(p.s,4n),rb:mod(p.b,4n),d:offset,need,detlo,dethi,lines,actions};
+    const reg=prune(lines,p);
+    let r={id:seq++,z,c:p.c,rs:mod(p.s,4n),rb:mod(p.b,4n),d:offset,need,detlo,dethi,ds:env?.d??0n,res:z===22n?3n:1n,...reg,actions};
     if(!valid(r,p,cap,env))throw Error("invalid block");
     records.push(r);
     if(stats.cacheEntries<maxCache&&r.d>=16n){old.push(r);old.sort((a,b)=>a.d>b.d?-1:a.d<b.d?1:0);if(old.length>12)old.pop();cache.set(k,old);stats.cacheEntries++}
@@ -111,7 +109,7 @@ function recursiveBlocks(startZ,startS,target,opts={}){
     if(first.z!==z)env=detour(z,s+first.d);
     else {let t=s+mod((z===22n?3n:0n)-s,4n);env=detour(z,t);}
     let r=build(p,z,target-s,env,0);
-    if(r){route.push({z,s,d:r.d,id:r.id,env});s+=r.d;stats.rootBlocks++;}
+    if(r&&(r.detlo===null||(env&&s+r.res>=env.lo))){route.push({z,s,d:r.d,id:r.id,env});s+=r.d;stats.rootBlocks++;}
     else{route.push({z,s,d:first.d,w:first.w});s+=first.d;z=first.z;stats.rootBlocks++;}
   }
   return {stats:{...stats,z,s,startS,target,records:records.length,route:route.length},records,route};
