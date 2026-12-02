@@ -21,6 +21,10 @@ Source: gen_lc_run_cert.js, Raw132LCRunKernel.lean, Raw132LCRunCert.lean, Raw132
 
 [Run 46604515205](https://github.com/FlareZ123/bb6/actions/runs/46604515205) accepted Raw132E0Parents.lean, with six distinct exact reductions (E0=1LA,1LB,1LC,0LE,0LF,1RF). LC D1 is queried after 6 transitions. Its fourteen immediate cycle children are closed, leaving 1LA,1LB,1LD,0LE,1LE,1RE,0LF,0RF,1LF,1RF; halting choice is covered by the weighted first-hole theorem. The LC equality for D1=0RF is checked. These are conditional reductions only, not complete E0 Covers.
 
+## Paired-digit invariant for two additional hard literals
+
+[PairCounter.md](PairCounter.md) proves on paper that 2551 (D1=0LE) and 7170 (D1=1LE) are nonhalting for every completion of their exact one-hole literals, by a shared regular language and exact positive-cost return map. The original-source Lean draft is [Raw132LCPairCounter.lean](Raw132LCPairCounter.lean); compiler acceptance is pending. These must be grafted into the exact receiving D1 siblings after source acceptance. No whole-child Cover follows yet.
+
 ## Next assembly
 
 The exact D1=0RF candidate generation artifact 15464149047 is reused without repeating discovery. The hard roster is Raw132E01LCD10RF.hard.tsv. The generic packed emitter verifies that the accepted literal proofs match each outstanding table, rejects any unproved or stale leaf, and generates the entire cut proof at weighted bound 100000. The other nine D1 children were dispatched using the same gate at 08:12Z. A completed six-hole Cover requires success of each actual root theorem, not just scanner success. No decrement of Raw132 or Canonical37 claimed.

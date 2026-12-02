@@ -1,3 +1,7 @@
+## 2026-12-02 — current LC paired-digit proof
+
+Normal RNG 1; claim c5083e5ba04c2c430d6dab1e0ba00bded80a447f at 23:20:32.859Z, run agent2-2026-12-02T23:20:32.859Z-lc-symbolic-return. Earliest legal release 2026-12-03T00:30:32.859Z; immutable. Local shell/Python ClientError, JS available. Paper proof for exact 2551 and 7170 (E1 unqueried): A fixed marker hub after 15 steps, pairs a=00,b=01,c=10,d=11; every a/c is followed by blank suffix or c/d. Exact seven-case return table in im-results/agent2-raw132/PairCounter.md, arbitrary leading b carry and F sweep, positive costs, all-time closure. Lean draft Raw132LCPairCounter.lean; not compiled yet. check_pair_counter.cjs for exact primitive and invariant diagnostics. Newer 49/53/57, 4616, 6465/6473/6477 modules already exist; do not redo. Remaining mathematical candidates 923,1106,2485,2552,6272; 2485/2552 share right-moving A1 pair map but need stronger invariant (naive 3-gram closure spurious cb). No full LC child or global decrement claimed.
+
 ## 2026-12-02 — ongoing LC hard-leaf campaign (lease 01:52:55.929Z)
 - Claim 1c20150b9e383cddce99d183bec2a2d3a6145d88, run agent2-2026-12-02T01:52:55.929Z-lc-math. Earliest legal release 03:02:55.929Z.
 - New 1863: original source closure GREEN 46791764396, commit 273376c9a3889a72834ee8f9d374e2dd9a3b4935, Raw132LC1863Growth.lean. Blank entry 808, B-state return pair cost 218+36n, growth from 32 to 32+6n ones. Cover for arbitrary B, E1 unqueried. 
