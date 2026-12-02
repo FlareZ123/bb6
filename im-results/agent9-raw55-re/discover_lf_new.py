@@ -13,6 +13,14 @@ if tag in ("LF0LA","LF0LB","LF1LA","LF1LB"):
     parent=f"1RB---_1RC---_0RD---_1LD0RE_---1LF_{tag[2:]}---"
     move="1LF"
     key={"f0":tag[2:]}
+elif tag.startswith("OLF"):
+    f=tag[3:]
+    parent=f"1RB---_1RC---_0RD---_1LD0RE_---0LF_{f}---"
+    roster=set((IM/"agent25-raw55/Raw55-open.txt").read_text().splitlines())
+    accepted_or_inflight=json.loads((IM/"agent25-raw55/olf_subparents.json").read_text())
+    assert parent in roster and tag not in accepted_or_inflight,(tag,parent)
+    move="0LF"
+    key={"f0":f}
 elif tag.startswith("LB1C"):
     # Exact C1 canonical residuals of E1=1LB, distinct from E1=0LB.
     c=tag[4:]
