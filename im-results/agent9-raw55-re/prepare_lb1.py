@@ -4,6 +4,97 @@ import json, subprocess, sys, tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parent
 batch=Path(sys.argv[1]).stem
+
+# The six later discovery runs are already finished. Recover the exact tags
+# from their frozen artifact filenames rather than rerunning candidate search.
+def auto_batch(ids):
+    roster=(root.parent/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
+    swept="1RB---_1RC---_0RD0RC_1LD0RE_---1LB_------"
+    previous={tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]}
+    complete={}
+    seen=set()
+    with tempfile.TemporaryDirectory(prefix="raw55-lb1-b-") as tmp:
+        for rid in ids:
+            d=Path(tmp)/str(rid)
+            subprocess.run(["gh","run","download",str(rid),"--repo","FlareZ123/bb6","--name","raw55-lf-discovery","--dir",str(d)],check=True)
+            bank=list(d.rglob("lb1c*_discovery.json"))
+            assert len(bank)==1,(rid,bank)
+            spec=json.loads(bank[0].read_text())
+            c=spec["c1"]
+            tag="LB1C"+c
+            parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
+            assert bank[0].name==tag.lower()+"_discovery.json"
+            assert tag not in seen and tag not in previous and parent!=swept
+            assert spec["move"]=="1LB" and spec["parent"]==parent and roster.count(parent)==1
+            assert spec["bound"]==55000
+            seen.add(tag)
+            missing=spec.pop("missing",[])
+            if missing:
+                print("INCOMPLETE",tag,rid,json.dumps(missing),flush=True)
+                continue
+            assert spec["counts"]["open"]==spec["far"]+sum(len(spec[k]) for k in ("ngrams","recipes","counters","late","lateCycles","bidfa"))
+            dest=root/(tag.lower()+"_complete.json")
+            dest.write_text(json.dumps(spec,sort_keys=True,separators=(",",":"))+"\n")
+            print("FROZEN_BANK",tag,rid,dest.read_text().strip(),flush=True)
+            subprocess.run([sys.executable,str(root/"generate_siblings.py"),tag],check=True)
+            complete[tag]=parent
+    assert complete,"No complete new bank; do not claim a union"
+    tags=sorted(complete)
+    lines=["import Raw55"+tag+"Data" for tag in tags]
+    lines += ["set_option maxRecDepth 100000","set_option maxHeartbeats 0",
+              "namespace BB6.Agent9Raw55LB1BatchB",
+              "open BB6Coverage BB6.Agent13BlankDelay BB6.Agent19CanonicalPartial BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot",
+              "open BB6.Agent25Raw55Progress (equalTable equalTable_sound)"]
+    for i,tag in enumerate(tags):
+        literal=complete[tag].replace("_","")
+        lines += [f"def expected{i} : PartialMachine := fun s =>","  match s.1.val,s.2 with"]
+        for j in range(12):
+            m=literal[3*j:3*j+3]
+            if m!="---":
+                v="⟨"+",".join((str(m[0]=="1").lower(),str(m[1]=="R").lower(),str(ord(m[2])-65)))+"⟩"
+                lines.append(f"  | {j//2},{str(bool(j%2)).lower()} => some (some {v})")
+        lines.append("  | _,_ => none")
+        a="BB6.Agent9Raw55"+tag+"Audit"
+        p=a+"."+tag.lower()+"Parent"
+        lines += [f"theorem literal{i} : equalTable expected{i} {p} = true := by decide",
+                  f"theorem cover{i} (p : PartialMachine) (h : equalTable p expected{i} = true)",
+                  "    (m : Machine) (hm : TNFQuotientCompatible p m) : WeightedBound 55000 m := by",
+                  "  have he := equalTable_sound h",
+                  f"  have ht := equalTable_sound literal{i}",
+                  "  rw [he,ht] at hm",
+                  f"  exact quotientSafe {p}_root {a}.all_branch m hm"]
+    lines += ["def selected (p : PartialMachine) : Bool :=",
+              "  "+" || ".join(f"equalTable p expected{i}" for i in range(len(tags))),
+              "theorem selected_sound (p : PartialMachine) (h : selected p = true)",
+              "    (m : Machine) (hm : TNFQuotientCompatible p m) : WeightedBound 55000 m := by",
+              "  simp only [selected, Bool.or_eq_true] at h"]
+    pattern="h"
+    for _ in tags[1:]:
+        pattern="("+pattern+" | h)"
+    if len(tags)>1:
+        lines.append("  rcases h with "+pattern)
+        lines += [f"  · exact cover{i} p h m hm" for i in range(len(tags))]
+    else:
+        lines.append("  exact cover0 p h m hm")
+    lines += ["def remaining := BB6.Agent25Raw55Progress.remaining.filter (fun e => !selected e.2)",
+              f"theorem removed_count : (BB6.Agent25Raw55Progress.remaining.filter (fun e => selected e.2)).length = {len(tags)} := by decide",
+              f"theorem remaining_count : remaining.length = {271-len(tags)} := by decide",
+              "theorem refined (m : Machine) (hm : TNFQuotientCompatible BB6.Agent25Raw55Cut.parent m) :",
+              "    WeightedBound 55000 m ∨ ∃ e ∈ remaining, TNFQuotientCompatible e.2 m := by",
+              "  rcases BB6.Agent25Raw55Progress.refined m hm with h | ⟨e,he,hq⟩",
+              "  · exact Or.inl (by intro k d hk hd; exact Nat.le_trans (h k d hk hd) (by decide))",
+              "  · cases hh : selected e.2 with",
+              "    | false => exact Or.inr ⟨e,List.mem_filter.mpr ⟨he,by simp [hh]⟩,hq⟩",
+              "    | true => exact Or.inl (selected_sound e.2 hh m hq)"]
+    lines += [f"#print axioms literal{i}" for i in range(len(tags))]
+    lines += ["#print axioms selected_sound","#print axioms removed_count","#print axioms remaining_count","#print axioms refined","end BB6.Agent9Raw55LB1BatchB"]
+    (root/"Raw55LB1BatchBGenerated.lean").write_text("\n".join(lines)+"\n")
+    print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
+
+if batch=="Raw55LB1BatchB":
+    auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
+    sys.exit(0)
+
 groups=json.loads((root/"lb1_discovery_runs.json").read_text())[batch]
 with tempfile.TemporaryDirectory(prefix="raw55-lb1-banks-") as tmp:
     for tag,run_id in groups:
