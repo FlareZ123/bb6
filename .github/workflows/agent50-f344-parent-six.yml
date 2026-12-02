@@ -17,7 +17,7 @@ on:
         type: string
         default: '46314120339'
   workflow_run:
-    workflows: ['Agent 50 F344 finite suffix and prefix certificates']
+    workflows: ['Agent 50 F344 finite suffix and prefix certificates', 'Agent 34 F344 hard sibling joins']
     types: [completed]
 permissions:
   contents: read
@@ -89,7 +89,7 @@ jobs:
           retention-days: 60
           if-no-files-found: warn
   complete:
-    if: github.event_name == 'workflow_dispatch' && inputs.target == 'complete'
+    if: (github.event_name == 'workflow_dispatch' && inputs.target == 'complete') || (github.event.workflow_run.id == 46923121993 && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:
@@ -97,7 +97,7 @@ jobs:
       cancel-in-progress: false
     env:
       GH_TOKEN: ${{ github.token }}
-      LAST_RUN: ${{ inputs.last_run_id }}
+      LAST_RUN: ${{ inputs.last_run_id || github.event.workflow_run.id }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean 4.36.0-rc2
