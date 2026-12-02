@@ -25,3 +25,12 @@ Hard tables for other branches and bounded simulation observations will be recor
 ## 09:00–09:07 UTC: candidate hard-leaf closures
 
 All eight nontrivial hard leaves of A1=0LB,1LB,1LD,1RD and all eleven nonhalting residuals of A1=1LA have aligned-block pair certificates found by search_aligned_block.js. The first five 1LA late first queries occur at 1137,12454,1117,778,584 transitions; bound 20000 includes the blank-delay weight. The 1RE search finished separately: 430417 nodes, 9281 opens, 8719 NGram, 560 run, two aligned-block pair certificates. Exact parameter witnesses are in check_remaining_blocks.sh. Candidate coverage now eight of eleven retained canonical children, corresponding to nine literal children (9*25^6), leaving only 0LE,0RE,1LE. No kernel acceptance implied.
+
+## Alternating-frame counter (two remaining 0LE tables)
+
+Tables `1RB0LE1RC0RF0RD0LA1LB---1LA1LE0RA0LE` and `1RB0LE1RC0RF0RD0LA1LB---1LA1LE0RA1LF` differ only in F1. From blank the first epoch takes 16/18 steps respectively and enters state A at the leftmost blank of a frame of copies of 0101, followed by a finite word in 000,001,010 and blank tail. Write the tape starting at the head (scanned 0); for n>=1 and finite suffix T of three-bit digits the exact epoch is
+
+- (0101)^n (010)^k 001 T -> (0101)^(n+1) (001)^k 000 T;
+- (0101)^n (010)^k 000 T -> (0101)^(n+1) (001)^k 010 T.
+
+An all-010 finite suffix has a first implicit 000, so a turn always occurs. Right frame sweep transfers 0101 to 1100, 8 steps per block; right digit sweep transfers 010 to 100, 3 steps per digit. The two turn cases cost 6 and 10; the reverse sweeps transfer 100 into a 001 digit (7/9 steps), and 1100 into a 0101 frame block (8/10 steps); left-edge expansion costs 6/8. All local rules use arbitrary untouched tails. The frame grows by one every epoch and the digit language is preserved, proving unbounded live prefixes for every completion of D1. Lean source Raw30ZeroLAZeroLECounter.lean includes the two variants and the finite-digit induction (pending kernel gate).

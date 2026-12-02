@@ -148,7 +148,7 @@ theorem epoch (v : Bool) (n : Nat) (ds : List Digit) :
   obtain ⟨b,hb⟩ := back4All v (n+1) (rep D1 k++digits U)
   have H := join0 (join0 (join0 (join0 (rightFrame v n ds) ht) ha) hb)
     (finish v (rep R4 (n+1)++(rep D1 k++digits U)))
-  refine ⟨prependOnes k U,_,by omega,?_⟩
+  refine ⟨prependOnes k U,8+8*n+t+a+b+(if v then 8 else 6),by omega,?_⟩
   simpa only [edge,digits_prepend,rep,List.append_assoc] using H
 
 theorem first (v : Bool) :
