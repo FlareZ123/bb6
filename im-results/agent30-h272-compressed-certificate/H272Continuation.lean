@@ -158,7 +158,7 @@ theorem repeat_alternate {z B delta ds res alt : Int} {n d q : Nat}
     have h₁ := hd (delta+4*((i*d:Nat):Int)) (by omega) (by omega) (by omega)
     rw [show B+(delta+4*((i*d:Nat):Int))=B+delta+4*((i*d:Nat):Int) by omega] at h₁
     have h₂ := rch_trans h h₁
-    simp only [Nat.add_mul,one_mul,Int.natCast_add,Int.mul_add]
+    simp only [Nat.add_mul,Nat.one_mul,Int.natCast_add,Int.mul_add]
     rw [show B+delta+4*((i*d:Nat):Int)+ds=B+4*((i*d:Nat):Int)+4*(d:Int) by omega] at h₂
     simpa [Int.add_assoc] using h₂
   have all (i : Nat) (hi : i≤q) :
