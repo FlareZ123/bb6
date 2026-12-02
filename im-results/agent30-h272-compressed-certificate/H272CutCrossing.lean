@@ -219,7 +219,7 @@ theorem terminal_bound
   apply Classical.byContradiction
   intro hn
   have hm : M<c+d := by omega
-  have hroot : H272RankBound.Inv 6 1 := by decide
+  have hroot : H272RankBound.Inv 6 1 := by unfold H272RankBound.Inv; decide
   obtain ⟨a,b,k,t,hr,hi,hlo,hhi⟩ := reach_first_cross h hroot
     (x := cut-1000) (by decide) (by unfold cut M at *; omega)
   have hl : Large a b := ⟨c,d,k,t,hr,ht,hm⟩
@@ -255,21 +255,23 @@ theorem terminal_bound
   have ha0 := hfp.inv hi
   have ha1 := hgp.inv hxinv
   let eps := x+y-cut
+  have hpar : (x+y)%2=1 := by omega
+  have hcut : cut%2=0 := by decide
   have heps : 1≤eps ∧ eps≤13 ∧ eps%2=1 := by
-    unfold cut at *
     dsimp [eps]
     omega
   have hx : x+y=cut+eps := by dsimp [eps]; omega
   have hiA : H272RankBound.Inv (x+6-6) (cut+eps-(x+6)+6) := by
     rw [←hx]
-    simpa using hxinv
+    rw [show x+6-6=x by omega, show x+y-(x+6)+6=y by omega]
+    exact hxinv
   have hgood : leaf eps (x+6)=true := by
-    apply offset_sound ⟨heps.1,heps.2.1⟩ (by unfold H272RankBound.Inv at hxinv; omega)
+    apply offset_sound (s0 := a0+b0) (a0 := a0+6) (t := a1+b1) (b := a1+6) (es := fs.take 44) (fs := gs.drop (gs.length-44)) ⟨heps.1,heps.2.1⟩ (by unfold H272RankBound.Inv at hxinv; omega)
       (by unfold H272RankBound.Inv at ha0; omega) (by unfold H272RankBound.Inv at ha1; omega)
       (by rw [←hx]; exact hback) (by rw [←hx]; exact hfor) hbacklen hforlen
     exact checks eps heps.1 heps.2.1 heps.2.2
   have hs := leaf_sound hiA hgood
-  have hs' : Safe x y := by rw [←hx] at hs; simpa using hs
+  have hs' : Safe x y := by rw [←hx,show x+6-6=x by omega,show x+y-(x+6)+6=y by omega] at hs; exact hs
   exact safe_not_large hs' hxlarge
 
 #print axioms sixOddSweep_sound
