@@ -59,6 +59,7 @@ theorem backward_identity {es : List Bool} {s a t b : Int}
       rw [←Int.mul_assoc,Int.mul_comm Q 4,Int.mul_assoc]
     cases e <;> simp [pow4,cantor,backWeight,backTerm,bit,Int.mul_add,Int.mul_assoc] at *
     all_goals try rw [hmul]
+    all_goals simp [backDelta,backBias] at *
     all_goals simp only [cut,Q,P] at *
     all_goals omega
 
@@ -132,7 +133,7 @@ def both (f : Bool → Bool) : Bool := f false && f true
 
 theorem both_true {f : Bool → Bool} (h : both f=true) (e : Bool) : f e=true := by
   unfold both at h
-  obtain ⟨h0,h1⟩ := Bool.and_eq_true.mp h
+  obtain ⟨h0,h1⟩ := Bool.and_eq_true_iff.mp h
   cases e <;> assumption
 
 /-- The higher 14 forward digits are forced by the guessed Cantor integer.
