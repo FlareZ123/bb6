@@ -32,7 +32,7 @@ theorem backTerm_even (eps v : Int) (e : Bool) : (backTerm eps v e)%2=0 := by
 
 theorem backWeight_even (eps v : Int) (es : List Bool) : (backWeight eps v es)%2=0 := by
   cases es with
-  | nil => decide
+  | nil => rfl
   | cons e es =>
     have h := backTerm_even eps v e
     simp [backWeight]
@@ -59,7 +59,7 @@ theorem backward_identity {es : List Bool} {s a t b : Int}
       rw [←Int.mul_assoc,Int.mul_comm Q 4,Int.mul_assoc]
     cases e <;> simp [pow4,cantor,backWeight,backTerm,bit,Int.mul_add,Int.mul_assoc] at *
     all_goals try rw [hmul]
-    all_goals unfold cut Q P at *
+    all_goals simp only [cut,Q,P] at *
     all_goals omega
 
 theorem forward_center {fs : List Bool} {s a t b eps : Int}
@@ -90,7 +90,11 @@ theorem forward_center {fs : List Bool} {s a t b eps : Int}
     simp only [Int.mul_add,Int.mul_sub,Int.add_mul,Int.sub_mul,Int.mul_assoc] at hE ⊢
     unfold Q P at *
     omega
-  unfold Q P at *
+  have hb' : b<7*Q := by
+    rw [hlen] at ht
+    simp only [cut,Q] at *
+    omega
+  simp only [Q,P,cut] at *
   refine ⟨k,?_,?_,?_,?_⟩
   all_goals dsimp [k] at *
   all_goals omega
@@ -127,6 +131,7 @@ theorem digit_correct {x : Int} {f : Bool} (h : (x+14*bit f)%4=0) :
 def both (f : Bool → Bool) : Bool := f false && f true
 
 theorem both_true {f : Bool → Bool} (h : both f=true) (e : Bool) : f e=true := by
+  unfold both at h
   obtain ⟨h0,h1⟩ := Bool.and_eq_true.mp h
   cases e <;> assumption
 
@@ -220,7 +225,7 @@ theorem guesses_complete (es : List Bool) : cantor es ∈ guesses es.length := b
     refine ⟨cantor es,ih,?_⟩
     cases e <;> simp [cantor,bit] <;> omega
 
-def ks : List Int := (List.range 16).map fun i => 2*(i:Int)-10
+def ks : List Int := (List.range 16).map fun (i : Nat) => 2*(i:Int)-10
 
 theorem ks_complete {k : Int} (hl : -10≤k) (hh : k≤20) (hm : k%2=0) : k∈ks := by
   let i := ((k+10)/2).toNat
