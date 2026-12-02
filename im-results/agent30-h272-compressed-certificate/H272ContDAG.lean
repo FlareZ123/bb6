@@ -28,7 +28,7 @@ inductive Act where
   deriving Repr
 
 structure Node where
-  meta : Meta
+  info : Meta
   acts : List Act
   deriving Repr
 
@@ -138,20 +138,20 @@ theorem acts_sound {es : List Meta} {p : Meta} {as : List Act} {off : Nat}
       exact rch_trans (act_sound hs he hc hr hp hd) (ih ht)
 
 def checkNode (es : List Meta) (n : Node) : Bool :=
-  checkActs es n.meta 0 n.acts
+  checkActs es n.info 0 n.acts
 
 theorem node_sound {es : List Meta} {n : Node}
-    (hs : EnvSound es) (h : checkNode es n = true) : n.meta.Sound := by
+    (hs : EnvSound es) (h : checkNode es n = true) : n.info.Sound := by
   intro B l hc hr hp hd
   simpa using acts_sound hs h hc hr hp hd
 
 def extend (es : List Meta) : List Node → List Meta
   | [] => es
-  | n::ns => extend (n.meta::es) ns
+  | n::ns => extend (n.info::es) ns
 
 def checkNodes (es : List Meta) : List Node → Bool
   | [] => true
-  | n::ns => checkNode es n && checkNodes (n.meta::es) ns
+  | n::ns => checkNode es n && checkNodes (n.info::es) ns
 
 theorem check_nodes_sound {es : List Meta} {ns : List Node}
     (hs : EnvSound es) (h : checkNodes es ns = true) :
