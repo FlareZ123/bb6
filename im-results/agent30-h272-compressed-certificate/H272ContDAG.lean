@@ -33,7 +33,7 @@ structure Node where
   deriving Repr
 
 def EnvSound (es : List Meta) : Prop :=
-  ∀ i m, es[i]? = some m → m.Sound
+  ∀ (i : Nat) (m : Meta), es[i]? = some m → m.Sound
 
 theorem empty_sound : EnvSound [] := by
   intro i m h
