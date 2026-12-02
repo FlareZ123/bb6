@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import json
 import shutil
 from pathlib import Path
@@ -41,6 +42,7 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--expected-manifests", type=int, default=0)
+    parser.add_argument("--hardlink", action="store_true", help="link immutable inputs on the same filesystem instead of copying")
     args = parser.parse_args()
 
     manifest_paths = sorted(args.artifact_root.rglob("manifest.json"))
@@ -118,7 +120,10 @@ def main() -> None:
                 if sha256(destination) != actual_hash:
                     raise SystemExit(f"merged object collision for {module}: {destination}")
             else:
-                shutil.copy2(source_olean, destination)
+                if args.hardlink:
+                    os.link(source_olean, destination)
+                else:
+                    shutil.copy2(source_olean, destination)
                 if sha256(destination) != actual_hash:
                     raise SystemExit(f"copy hash mismatch for {module}: {destination}")
 

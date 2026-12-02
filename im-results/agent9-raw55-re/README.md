@@ -1,31 +1,37 @@
-# Raw55 E1 sibling coverage
+# Raw55 exact local frontier
 
-**Current mathematical status (2 December 2026).** Raw55 remains a representative in the source-accepted Canonical37 conditional maximality theorem. The seven-hole parent is `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its quotient-aware cut contains 274 canonical five-hole residuals; three explicit sweep proofs reduce that baseline to 271. Each five-hole literal cylinder has 25^5 = 9,765,625 completions before quotient. Local refinements do not alone remove a Canonical37 representative.
+**Mathematical status (2 December 2026).** Raw55 is an unresolved Canonical37 representative, parent `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its checked canonical cut has 274 five-hole residuals; three sweep certificates leave 271. The largest separately accepted group is the 93-child full E1 sibling refinement (271→178, weighted bound 100006). Other accepted groups below overlap neither it nor each other, except the already removed sweep in LB1A. Their simultaneous consumption is the new [exact join candidate](Raw55Union169.lean), not yet an accepted global decrement.
 
-## Accepted local coverage and exact union
+| Exact source group | New post-sweep rows | Source gate |
+|---|---:|---|
+| Nine whole E1 siblings | 93 | [46848739869](https://github.com/FlareZ123/bb6/actions/runs/46848739869), accepted |
+| All 1LA/1LF, plus 12 zero-LF children | 54 | [46848891232](https://github.com/FlareZ123/bb6/actions/runs/46848891232), accepted recovery |
+| 1LB Batch A | 3 | [46848439269](https://github.com/FlareZ123/bb6/actions/runs/46848439269), accepted recovery |
+| Zero-RC exact children | 11 | [46849819241](https://github.com/FlareZ123/bb6/actions/runs/46849819241), accepted |
+| 1LB Batch B | 6 | [46846442039](https://github.com/FlareZ123/bb6/actions/runs/46846442039), Lean compiled, reporting-count gate failed |
+| Zero-LF 0LB and 1LC | 2 | [46847943107](https://github.com/FlareZ123/bb6/actions/runs/46847943107), Lean compiled, reporting-count gate failed |
 
-The [46-child refinement](Raw55Accepted46.lean) passed [46406391086](https://github.com/FlareZ123/bb6/actions/runs/46406391086): 271→225 at weighted bound 55,000. It subsumes the earlier [41-child union](Raw55LAOLFLFUnion.lean) (271→230 at 13,000). Eight further exact child refinements independently passed:
+Both reporting-count failures printed the exact refined theorem with only propext, Classical.choice and Quot.sound. No standalone success is attributed to them. The new join reuses their exact compiled dependency closures, type-checks the combined theorem, and independently compares the selected predicate against an E1/C1/F0 roster selector. Its proposed weighted bound is 100006. A direct parse of the frozen 274 literal rows (omitting sweep indices 5,146,233) gives exactly 169 selected and 102 remaining; the Lean equality and count must pass before this is a source-accepted combined refinement.
 
-| Child | Source gate |
-|---|---|
-| LA11RF | [46403999924](https://github.com/FlareZ123/bb6/actions/runs/46403999924) |
-| LF0LE | [46405296905](https://github.com/FlareZ123/bb6/actions/runs/46405296905) |
-| LF0LA | [46405305054](https://github.com/FlareZ123/bb6/actions/runs/46405305054) |
-| LF0LB | [46405313678](https://github.com/FlareZ123/bb6/actions/runs/46405313678) |
-| LF1LA | [46405323453](https://github.com/FlareZ123/bb6/actions/runs/46405323453) |
-| LF1LB | [46615034712](https://github.com/FlareZ123/bb6/actions/runs/46615034712) |
-| LF1RE | [46404024958](https://github.com/FlareZ123/bb6/actions/runs/46404024958) |
-| OLF1RE | [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548) |
+### Remaining exact local obligations after the proposed join
 
-The [54-child union](Raw55Accepted54.lean) is committed and its gate [46847304819](https://github.com/FlareZ123/bb6/actions/runs/46847304819) is in progress. Target: 271→217 at 55,000. It also checks that no E1=1LA or E1=1LF cylinder remains (20 and 22 respective canonical children); 12 E1=0LF children supply the remainder. These joint conclusions remain candidates until the new source gate passes.
+| E1 | Rows |
+|---|---:|
+| 0LB | 8 |
+| 0LE | 14 |
+| 0LF | 7 |
+| 0RC | 1 |
+| 0RD | 6 |
+| 1LB | 10 |
+| 1LE | 16 |
+| 1RA | 13 |
+| 1RE | 10 |
+| 1RF | 17 |
+| **Total** | **102** |
 
-The two former LF1LB hard leaves have full exact nonhalting proofs: [2266 counter](Raw55LF1LB2266Counter.md), [156 affine epoch](Raw55LF1LB156Epoch.md), with [original-source hard-leaf gate 46753509787](https://github.com/FlareZ123/bb6/actions/runs/46753509787) and full child gate above. No unresolved discovery leaf remains in that child.
+Two almost-complete children are blocked by exactly one unclassified discovery leaf each: OLF1RA/874 (`1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`) and Z1LF/168 (`1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB`). The corresponding frozen discovery runs are 46846668610 and 46849265353. Do not repeat their complete discovery partitions. Solve the exact leaf or obtain a source certificate, then consume its exact parent.
 
-## Active exact E1=1LB work
-
-[Batch A](Raw55LB1BatchA.lean) originally failed only its cardinality assertions; four branch proofs compiled, but C1=0RC duplicates the existing viaB sweep. The corrected independent literal checks and 271→268 target (three new children) are under [46845697768](https://github.com/FlareZ123/bb6/actions/runs/46845697768). [Batch B](Raw55LB1BatchB.lean) consumes six already computed discovery artifacts via [prepare_lb1.py](prepare_lb1.py) and [lb1_discovery_runs.json](lb1_discovery_runs.json); incomplete, overlapping or mismatched tables cannot be silently counted. [46846442039](https://github.com/FlareZ123/bb6/actions/runs/46846442039) is pending.
-
-Three additional exact E1=0LF children (F0=0LB,1LC,1RA) are being investigated with the accumulated witness bank, using the existing discovery workflow. The new discovery is not a theorem.
+The previous 46-child result, complete LF1LB affine/counter proofs, and all prior discovery witnesses remain unchanged; see the historical ledger below. The join uses a single manual shared dispatcher and six pinned artifacts via [merge_union169.sh](merge_union169.sh). No local Lean executable was available in this invocation (container and Python returned ClientError before execution), so the join is uncompiled until the focused CI gate succeeds. No Raw55 Cover or universal BB(6) bound is claimed.
 
 ## Historical source and discovery ledger
 
