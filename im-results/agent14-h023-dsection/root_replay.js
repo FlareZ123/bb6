@@ -49,8 +49,32 @@ function E(l,r){let n=l.prefix(0,1,true)/2n;l.pop(2n*n);r.pre(chunk(1,0,2n*n));l
  if(l.bit(1n)===0&&l.bit(2n)===1)return {halt:true,t:t+3n,rule:"e001"};
  let b=l.bit(3n),d=l.bit(4n);l.pop(5n);r.pre(chunk(1-b,0,1n),chunk(0,0,1n),chunk(1,0,2n));return {l,a:d,r,t:t+4n,rule:"e000"}
 }
+// Z block rules: arbitrary left tail after at least twelve zeros.
+// These compose the same Double.lean sweeps, but retain the untouched left tail.
+function zeroFront(l,r){
+ const z=l.prefix(0,0);
+ if(z<12n)return null;
+ const g=good(r);
+ if(!g)return null;
+ const [e,p,m]=g;
+ if(!e){
+  if(m===1n){l.pop(5n);return {l,a:0,r:U(1n,2n*p+6n),t:4n*p+11n,rule:"Zsingle"}}
+  if(m===2n){const s=dbl(p);l.pop(1n);return {l,a:0,r:rootWord(s.g),t:2n*p+2n+s.t,rule:"Zdouble"}}
+  return null;
+ }
+ if(odd(p)){
+  let t=31n+14n*((p+1n)/2n);
+  if(m===1n){const s=dbl(p+4n);l.pop(8n);return {l,a:0,r:rootWord(s.g),t:t+s.t,rule:"ZextraOddDouble"}}
+  l.pop(9n);return {l,a:0,r:U(p+6n,m-1n),t:t+4n*(p+5n)+4n,rule:"ZextraOdd"};
+ }
+ let k=p+4n,t=31n+7n*p;
+ if(m===1n){l.pop(12n);return {l,a:0,r:U(1n,2n*k+8n),t:t+2n*k+25n,rule:"ZextraEvenOne"}}
+ l.pop(7n).pre(chunk(0,0,m-1n),chunk(0,1,2n*k));
+ let s=E(l,new Word([chunk(1,0,6n)]));s.t+=t+3n*m+18n;s.rule="ZextraEven/"+s.rule;return s;
+}
 function advance(l,a,r){
  if(!a){
+  if(l.ch.length&&l.ch[0].b===0&&l.ch[0].s===0&&l.ch[0].n>=12n){let s=zeroFront(l,r);if(s)return s}
   // Exact D0 transfer: 101 (10)^(2n) v -> 101 v, pushing (01)^(2n) on the left.
  if(r.first()===1&&r.bit(1n)===0&&r.bit(2n)===1){
   let n=r.clone().pop(3n).prefix(1,1,true)/4n;
