@@ -3,7 +3,8 @@ const min=(a,b)=>a<b?a:b
 const odd=n=>Number(n&1n)
 const chunk=(b,s,n)=>({b,s,n:BigInt(n)})
 const lastBit=c=>c.b^(c.s&&odd(c.n-1n))
-function normalize(ch){
+const BOUNDARY=Symbol('open tape boundary');
+function normalize(ch,trim=true){
  const out=[];
  for(const raw of ch){
   if(raw.n<=0n)continue;
@@ -16,24 +17,25 @@ function normalize(ch){
   }
   out.push(c);
  }
- while(out.length&&lastBit(out.at(-1))===0){
+ while(trim&&out.length&&lastBit(out.at(-1))===0){
   let c=out.at(-1);if(c.s===0||c.n===1n)out.pop();else{c.n--;break}
  }
  return out;
 }
 class Word {
- constructor(ch=[]){this.ch=normalize(ch)}
- clone(){return new Word(this.ch)}
+ constructor(ch=[],open=false){this.open=open;this.ch=normalize(ch,!open)}
+ clone(){return new Word(this.ch,this.open)}
  empty(){return this.ch.length===0}
  len(){return this.ch.reduce((s,c)=>s+c.n,0n)}
- first(){return this.ch[0]?.b??0}
- bit(i){i=BigInt(i);for(let c of this.ch){if(i<c.n)return c.b^(c.s&&odd(i));i-=c.n}return 0}
- pop(n){n=BigInt(n);while(n>0n&&this.ch.length){let c=this.ch[0];if(n>=c.n){n-=c.n;this.ch.shift()}else{c.b^=c.s&&odd(n);c.n-=n;n=0n}}return this}
- pre(...ch){this.ch=normalize([...ch,...this.ch]);return this}
+ first(){if(this.open&&!this.ch.length)throw BOUNDARY;return this.ch[0]?.b??0}
+ bit(i){i=BigInt(i);for(let c of this.ch){if(i<c.n)return c.b^(c.s&&odd(i));i-=c.n}if(this.open)throw BOUNDARY;return 0}
+ pop(n){n=BigInt(n);while(n>0n&&this.ch.length){let c=this.ch[0];if(n>=c.n){n-=c.n;this.ch.shift()}else{c.b^=c.s&&odd(n);c.n-=n;n=0n}}if(n&&this.open)throw BOUNDARY;return this}
+ pre(...ch){this.ch=normalize([...ch,...this.ch],!this.open);return this}
  read(){let b=this.first();this.pop(1n);return b}
  prefix(b,s,pad=false){
   let n=0n,exp=b;
   for(let c of this.ch){if(c.b!==exp)return n;if(c.n>1n&&c.s!==s)return n+1n;n+=c.n;exp^=s&&odd(c.n)}
+  if(this.open)throw BOUNDARY;
   if(pad&&exp===0){if(s===0)return null;n++}
   return n
  }
@@ -86,13 +88,49 @@ function advance(l,a,r){
  }
  r.pop(1n);let k=r.prefix(1,0);r.pop(k+1n).pre(chunk(1,0,1n));l.pre(chunk(0,0,k+1n));return {l,a:1,r,t:3n*(k+1n),rule:"zeroCross"}
 }
+const episodeCache=new Map();
+const cacheStats={hit:0,miss:0,skipped:0,ops:0};
+function wordKey(ch){return ch.map(c=>[c.b,c.s,c.n].join(':')).join(',')}
+function episode(l,a,r,limit=10000){
+ let t=0n,ops=0;
+ while(ops<limit&&!l.empty()){
+  let prevL=l.clone(),prevR=r.clone(),prevA=a;
+  let s;
+  try{s=advance(l,a,r)}catch(e){if(e!==BOUNDARY)throw e;return {l:prevL.ch,a:prevA,r:prevR.ch,t,ops}}
+  t+=s.t;ops++;
+  if(s.halt)return {halt:true,t,ops};
+  ({l,a,r}=s);
+ }
+ return {l:l.ch,a,r:r.ch,t,ops};
+}
+function cachedAdvance(l,a,r){
+ if(l.ch.length>=2&&r.len()<=100000n){
+  let n=0n,k=0;
+  while(k<Math.min(7,l.ch.length-1)&&n+l.ch[k].n<=1000000n){n+=l.ch[k].n;k++}
+  if(k){
+   let ch=l.ch.slice(0,k),tail=l.ch.slice(k),key=a+'|'+wordKey(ch)+'|'+wordKey(r.ch),ep=episodeCache.get(key);
+   if(ep)cacheStats.hit++;else{
+    cacheStats.miss++;
+    ep=episode(new Word(ch,true),a,r.clone());
+    if(episodeCache.size<200000)episodeCache.set(key,ep);
+   }
+   if(ep.ops){
+    cacheStats.ops+=ep.ops;
+    cacheStats.skipped+=ep.ops-1;
+    if(ep.halt)return {halt:true,t:ep.t,rule:"episode",ops:ep.ops};
+    return {l:new Word([...ep.l,...tail]),a:ep.a,r:new Word(ep.r),t:ep.t,rule:"episode",ops:ep.ops};
+   }
+  }
+ }
+ return advance(l,a,r);
+}
 function edge(z,k,cap=100000,trace=null){
  let s=E(new Word([chunk(0,0,z),chunk(0,1,2n*k)]),new Word([chunk(1,0,6n)])),t=s.t,i=1;
  while(!s.halt){
   if(trace)trace(i,s,t);
   if(!s.a&&s.l.empty()){let g=good(s.r);if(g)return {g,t,i}}
   if(i>=cap)return {cap:true,t,i,state:s};
-  s=advance(s.l,s.a,s.r);t+=s.t;i++;
+  s=cachedAdvance(s.l,s.a,s.r);t+=s.t;i++;
  }
  return {halt:true,t,i}
 }
