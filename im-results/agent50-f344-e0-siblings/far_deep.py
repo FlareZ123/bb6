@@ -2,7 +2,7 @@
 """Resume exact hard leaves without repeating pair-run discovery."""
 from itertools import product
 from pathlib import Path
-import hashlib,json,subprocess,sys,shutil
+import hashlib,json,subprocess,sys,shutil,os
 here=Path(__file__).resolve().parent
 data,out,tools=map(lambda p:Path(p).resolve(),sys.argv[1:4]);move=sys.argv[4]
 cfg=data/(move+".json");config=json.loads(cfg.read_text())
@@ -69,13 +69,20 @@ subprocess.run(["g++","-std=c++17","-O3",str(cpp),"-o",str(exe)],check=True)
 roster=data/"remaining_far_input.txt"
 roster.write_text("\n".join(remaining.values())+"\n")
 hits={}
+replay=json.loads((data/"replay_far_hits.json").read_text()) if (data/"replay_far_hits.json").exists() else None
 for j,(i,t) in enumerate(remaining.items(),1):
     try:
         line=None
-        for seed in ("193","829","2053"):
-            p=subprocess.run([str(exe),str(roster),str(j),"30000","21",seed],capture_output=True,text=True,timeout=90)
-            line=next((x for x in p.stdout.splitlines() if x.startswith("HIT ")),None)
-            if line:break
+        if replay is not None:
+            v=replay.get(i)
+            if v:
+                assert v["table"]==t
+                line=f"HIT {j} {t} {v['size']} {v['reverse']} DFA "+" ".join(map(str,v["dfa"]))
+        else:
+            for seed in ("193","829","2053"):
+                p=subprocess.run([str(exe),str(roster),str(j),"30000","21",seed],capture_output=True,text=True,timeout=90)
+                line=next((x for x in p.stdout.splitlines() if x.startswith("HIT ")),None)
+                if line:break
     except subprocess.TimeoutExpired:
         line=None
     if line is None:
@@ -109,7 +116,7 @@ remaining={i:t for i,t in remaining.items() if i not in hits}
 (data/"remaining_deep_far.json").write_text(json.dumps(remaining,indent=2)+"\n")
 print("FAR_TOTAL",move,len(hits),"remaining",len(remaining),remaining,flush=True)
 cfg.write_text(json.dumps(config,indent=2)+"\n")
-if remaining:
+if remaining or os.environ.get("BANK_ONLY")=="true":
     root=config["prefix"]+"DeepLeafBank"
     (out/(root+".lean")).write_text("".join("import "+v[0]+"\n" for v in config["direct"].values())+"\n"+"\n".join("#print axioms "+v[1] for v in config["direct"].values())+"\n")
     (out/"root.txt").write_text(root+"\n")

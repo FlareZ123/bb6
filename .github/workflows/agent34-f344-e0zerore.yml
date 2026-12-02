@@ -6,6 +6,14 @@ on:
         description: Work on six-hole E0 siblings rather than five-hole E1 children
         type: boolean
         default: false
+      replay_deep:
+        description: Reuse the exact deep FAR candidates preserved from 46928739816
+        type: boolean
+        default: false
+      bank_only:
+        description: Certify individual leaves without waiting for the large parent tree
+        type: boolean
+        default: false
       modular_upstream:
         description: Modular run lengths and asymmetric pair-run invariants
         type: boolean
@@ -178,6 +186,8 @@ jobs:
       FAR: ${{ inputs.far_upstream }}
       DEEP: ${{ inputs.deep_upstream }}
       MODULAR: ${{ inputs.modular_upstream }}
+      REPLAY_DEEP: ${{ inputs.replay_deep }}
+      BANK_ONLY: ${{ inputs.bank_only }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -214,6 +224,10 @@ jobs:
             if [[ "$MODULAR" == true ]]; then
               python "$d/modular_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
             else
+              if [[ "$REPLAY_DEEP" == true ]]; then
+                GH_TOKEN=${{ github.token }} gh run download 46928739816 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/deep"
+                cp "$root/deep/data/deep_far_hits.json" "$root/data/replay_far_hits.json"
+              fi
               python "$d/far_deep.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
             fi
           elif [[ "$FAR" == true ]]; then
@@ -251,6 +265,7 @@ jobs:
             if [[ "$bank" == *LeafBank ]]; then
               theorem_args=(--label "raw0-e0-$MOVE-deep-leaf-bank")
             else
+              precompiled+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean)
               theorem_args=(--label "raw0-e0-$MOVE-closed" --theorem "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed" --parent-table "1RB0RC_0LA---_1LD---_1LE---_${MOVE}---_------" --weighted-bound "$BOUND")
             fi
             python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" --provenance-input "$d/far_deep.py" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
