@@ -73,8 +73,8 @@ theorem transferMany (t k : Nat) (L R : List Bool) :
     have H := join0 h h2
     have hi : 2*(t+1)+k+2=2*t+k+4 := by omega
     have hb (S : List Bool) : O t++true::S=O (t+1)++S := by
-      rw [bits_add true t 1]
-      rfl
+      change bits true t ++ (bits true 1 ++ S) = bits true (t+1) ++ S
+      rw [bits_add true t 1,List.append_assoc]
     have hc : (t+1)*(2*k+2*(t+1)+9) =
         2*(2*t+k)+11+t*(2*k+2*t+9) := by
       rw [Nat.add_mul,show 2*k+2*(t+1)+9=(2*k+2*t+9)+2 by omega,
