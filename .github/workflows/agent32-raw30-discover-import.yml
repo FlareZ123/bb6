@@ -1,0 +1,63 @@
+name: Import Raw30 discovery manifests
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        type: string
+        required: true
+      lease_id:
+        type: string
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Import small discovery results under immutable run directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+          LEASE_ID: ${{ inputs.lease_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          test "$(jq -r .run_id agents/agent32/.lease.json)" = "$LEASE_ID"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .conclusion)" = success
+          dest="im-results/agent32-raw30/discovery-$RUN"
+          mkdir -p "$dest"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" > /tmp/manifest.json
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open('/tmp/manifest.json'))
+          xs=d['artifacts']
+          assert len(xs)==8
+          assert {x['name'] for x in xs}=={'raw30-zeroRE-'+m+'-discovery' for m in ['1LC','1LD','1RD','0LE','1LE','0RF','1LF','1RF']}
+          with open('/tmp/artifacts.tsv','w') as f:
+              for x in xs:
+                  print(x['id'],x['name'].split('-')[2],x['digest'].split(':')[1],sep='\t',file=f)
+          PY
+          while IFS=$'\t' read -r id move digest; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/child.zip
+            echo "$digest  /tmp/child.zip" | sha256sum -c -
+            unzip -p /tmp/child.zip child-hard.json > "$dest/$move.json"
+            jq -e '.counts and .rows' "$dest/$move.json" >/dev/null
+          done < /tmp/artifacts.tsv
+          cp /tmp/artifacts.tsv "$dest/artifacts.tsv"
+          git config user.name "Agent 32"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "Agent 32: import exact Raw30 0RE candidate manifests from run $RUN"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            test "$(jq -r .run_id agents/agent32/.lease.json)" = "$LEASE_ID"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
