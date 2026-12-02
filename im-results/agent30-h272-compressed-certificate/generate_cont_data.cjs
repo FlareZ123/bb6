@@ -67,7 +67,7 @@ function generate(v,name="H272ContData",shard=100) {
 if(require.main===module){
   const {recursiveBlocks}=require("./recursive_blocks.cjs"),fs=require("node:fs"),path=require("node:path");
   const out=process.argv[2]??".",nodes=Number(process.argv[3]??"3000"),name=process.argv[4]??"H272ContData",start=BigInt(process.argv[5]??"19574889183"),z=BigInt(process.argv[6]??"6"),target=BigInt(process.argv[7]??"1000000000000"),maxRoot=Number(process.argv[8]??"1");
-  const v=recursiveBlocks(z,start,target,{maxNodes:nodes,maxRoot,wide:true,maxChildren:12}),g=generate(v,name);
+  const v=recursiveBlocks(z,start,target,{maxNodes:nodes,maxRoot,wide:true,maxChildren:12}),g=generate(v,name,Number(process.argv[9]??"70"));
   fs.mkdirSync(out,{recursive:true});
   for(const [f,s] of Object.entries(g.files))fs.writeFileSync(path.join(out,f),s);
   console.log(JSON.stringify({stats:g.stats,mods:g.mods},(_,v)=>typeof v==="bigint"?v.toString():v,2));
