@@ -1,5 +1,5 @@
 import SweepPumping
-import WeightedBlankDelay
+import WeightedTNF
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
