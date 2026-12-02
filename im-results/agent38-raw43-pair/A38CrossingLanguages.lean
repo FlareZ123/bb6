@@ -237,7 +237,7 @@ def checkExc (p : PartialMachine) (q : Q) (x : Bool) (r : Q) (h : H) : Option (B
       | (a,b)::hs => if mv.next == a then checkExc p b mv.write r hs else none
     else if mv.next == r then some (mv.write,h) else none
   | _ => none
-termination_by h.length
+termination_by structural h
 
 theorem checkExc_sound {p q x r h y tail} (hc : checkExc p q x r h = some (y,tail)) :
     ∃ used, h = used++tail ∧ LocalExc p q x r y used := by
