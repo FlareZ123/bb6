@@ -6,6 +6,10 @@ on:
         description: Work on six-hole E0 siblings rather than five-hole E1 children
         type: boolean
         default: false
+      resume_upstream:
+        description: Resume exact preserved six-hole discovery from run 46925641929
+        type: boolean
+        default: false
       recover_parent:
         description: Recover pinned compiled artifacts from the prior manifest-only failure and join E0=0RE
         type: boolean
@@ -158,6 +162,7 @@ jobs:
       MOVE: ${{ matrix.move }}
       NAME: ${{ matrix.name }}
       BOUND: 14413
+      RESUME: ${{ inputs.resume_upstream }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -188,7 +193,13 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          python "$d/build.py" "$root/generated" "$root/data" "$root/tools" "$MOVE"
+          if [[ "$RESUME" == true ]]; then
+            GH_TOKEN=${{ github.token }} gh run download 46925641929 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
+            cp -a "$root/prior/data" "$root/data"
+            python "$d/resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
+          else
+            python "$d/build.py" "$root/generated" "$root/data" "$root/tools" "$MOVE"
+          fi
       - name: Compile source closure and audit full sibling bound
         run: |
           set -euo pipefail
