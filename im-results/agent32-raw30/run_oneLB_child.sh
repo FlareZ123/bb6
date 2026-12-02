@@ -3,6 +3,7 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  ZeroREOneLE) root="1RB---1RC---0RD0RE1LB---1LE---------"; nodes=822433; open=23427; ng=21738; runs=1638 ;;
   ZeroREOneRF) root="1RB---1RC---0RD0RE1LB---1RF---------"; nodes=567025; open=27035; ng=26024; runs=939 ;;
   ZeroREZeroLE) root="1RB---1RC---0RD0RE1LB---0LE---------"; nodes=430249; open=7648; ng=7154; runs=488 ;;
   ZeroREZeroRF) root="1RB---1RC---0RD0RE1LB---0RF---------"; nodes=304273; open=10279; ng=9855; runs=405 ;;
@@ -66,7 +67,7 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
-if [[ "$label" == ZeroREOneRF || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroREOneLA ]]; then bound=20000; fi
+if [[ "$label" == ZeroREOneLE || "$label" == ZeroREOneRF || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroREOneLA ]]; then bound=20000; fi
 if [[ "$label" == ZeroLAOneLA || "$label" == ZeroLAOneLE ]]; then bound=20000; fi
 if [[ "$label" == OneLCOneLE ]]; then bound=150000000000; fi
 if [[ "$label" == OneLCOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA || "$label" == OneLCOneRD ]]; then bound=20000; fi
@@ -228,7 +229,7 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == ZeroREOneRF || "$label" == ZeroREZeroLE || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREOneLA || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroLAZeroLE || "$label" == ZeroLAZeroRE || "$label" == ZeroLAOneLE || "$label" == ZeroLAZeroLB || "$label" == ZeroLAOneLB || "$label" == ZeroLAOneLD || "$label" == ZeroLAOneRD || "$label" == ZeroLAOneLA || "$label" == ZeroLAOneRE || "$label" == OneLCOneLE || "$label" == OneLCOneRE || "$label" == OneLCZeroLE || "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+elif [[ "$label" == ZeroREOneLE || "$label" == ZeroREOneRF || "$label" == ZeroREZeroLE || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREOneLA || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroLAZeroLE || "$label" == ZeroLAZeroRE || "$label" == ZeroLAOneLE || "$label" == ZeroLAZeroLB || "$label" == ZeroLAOneLB || "$label" == ZeroLAOneLD || "$label" == ZeroLAOneRD || "$label" == ZeroLAOneLA || "$label" == ZeroLAOneRE || "$label" == OneLCOneLE || "$label" == OneLCOneRE || "$label" == OneLCZeroLE || "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 specialize.py 2
