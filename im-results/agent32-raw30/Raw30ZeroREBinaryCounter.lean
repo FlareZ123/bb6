@@ -142,7 +142,8 @@ theorem zeroStep (v : Variant) (n : Nat) (R : List Bool) :
   have b := bSweep v (n+1) [] (false::true::true::R)
   have b' : run0 (table v) (n+1) ⟨1,O (n+1),false::true::true::R⟩ =
       some ⟨1,[],false::(Z (n+1) ++ true::true::R)⟩ := by
-    simpa only [List.append_nil,zs,Z,rep,List.cons_append,List.nil_append] using b
+    rw [List.append_nil, zs] at b
+    simpa only [Z,rep,List.cons_append,List.nil_append] using b
   have c : run0 (table v) 1 ⟨1,[],false::(Z (n+1) ++ true::true::R)⟩ =
       some (C 1 (Z (n+1) ++ true::true::R)) := by cases v <;> rfl
   exact comp a' (reach (join0 b' c))
