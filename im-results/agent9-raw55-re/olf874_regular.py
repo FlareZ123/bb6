@@ -36,7 +36,15 @@ def independent_check(L,R,edges,back):
     assert edges["L0"][0]&1 and edges["R0"][0]&1
     if back:
         assert edges["L1"][0]&1 and edges["R1"][0]&1
-        assert 0 in rel(BAD)[0] and 0 not in rel(INITIAL)[0]
+        assert 0 in rel(BAD)[0]
+        zl={0}
+        zr={0}
+        while True:
+            nl=zl|{j for i in zl for j in range(L) if edges["L0"][i]>>j&1}
+            nr=zr|{i for i in range(R) if any(edges["R0"][i]>>j&1 for j in zr)}
+            if nl==zl and nr==zr:break
+            zl,zr=nl,nr
+        assert all(not (rel(INITIAL)[i]&zr) for i in zl)
     else:
         assert 0 in rel(INITIAL)[0] and all(not row for row in rel(BAD))
     for u,v,_ in RULES:
@@ -79,7 +87,15 @@ def solve(L,R,timeout,back=False):
     s.add(bit(edge["L0"][0],0),bit(edge["R0"][0],0))
     if back:
         s.add(bit(edge["L1"][0],0),bit(edge["R1"][0],0))
-        s.add(bit(m(BAD)[0],0),~bit(m(INITIAL)[0],0))
+        s.add(bit(m(BAD)[0],0))
+        zl,zr=BitVec("zeroL",L),BitVec("zeroR",R)
+        s.add(bit(zl,0),bit(zr,0))
+        ini=m(INITIAL)
+        for i in range(L):
+            s.add(If(bit(zl,i),edge["L0"][i]&zl==edge["L0"][i],True))
+            s.add(If(bit(zl,i),ini[i]&zr==0,True))
+        for i in range(R):
+            s.add(If(edge["R0"][i]&zr!=0,bit(zr,i),True))
     else:
         s.add(bit(m(INITIAL)[0],0))
         for x in m(BAD):s.add(x==0)
