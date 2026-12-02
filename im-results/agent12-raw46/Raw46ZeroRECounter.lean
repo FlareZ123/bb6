@@ -142,8 +142,7 @@ theorem bankReturn (L : List Bool) (n : Nat) :
   have h := join0 (join0 (join0 (join0 h1 h2') h3) h4') h5
   rw [show 2*n+16 = 4+1*n+8+1*(n+1)+3 by omega]
   have hr : rep [true] (n+1)++[true,true,true] = rep [true] (n+4) := by
-    rw [show n+4=(n+1)+3 by omega,rep_add]
-    rfl
+    exact (rep_add [true] (n+1) 3).symm
   rw [hr] at h
   exact h
 
