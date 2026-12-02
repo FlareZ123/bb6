@@ -11,7 +11,10 @@ for line in Path(sys.argv[1]).read_text().splitlines():
     c,label,aid,digest,run,bound=line.split()
     c=int(c);assert c in labels and label==labels[c] and c not in accepted
     accepted[c]=(label,int(bound))
-    assert int(bound)<=20000
+    assert int(bound)>=0
+# Bound must dominate every installed child, including compressed long halters.
+# Retain the old floor for the immediate cycle/growth cut and compatibility.
+parent_bound=max([20000]+[b for _,b in accepted.values()])
 remaining=sorted(set(labels)-set(accepted))
 text=Path('Raw30OneLCJoin.lean').read_text()
 start=text.index('def cut : Cut :=')
@@ -35,15 +38,15 @@ o+=['set_option maxRecDepth 100000','set_option maxHeartbeats 0','namespace BB6.
     'def remainingFrontier := residuals parent 4 remainingCut',
     'def remainingMoves : List Move := ['+','.join(map(move,remaining))+']',
     'def remainingCodes : List Nat := ['+','.join(map(str,remaining))+']',
-    'theorem remaining_checked : check 20000 parent 4 remainingCut = true := by decide',
+    f'theorem remaining_checked : check {parent_bound} parent 4 remainingCut = true := by decide',
     'theorem remaining_exact : remainingFrontier = remainingMoves.map (fun mv => ([mv],refine parent (3,true) (some mv))) := rfl',
     'theorem remaining_codes_exact : remainingMoves.map moveCode = remainingCodes := rfl',
     f'theorem remaining_count : remainingFrontier.length = {len(remaining)} := by decide',
     f'theorem remaining_mass : openMass 7 4 remainingCut = {mass} := by decide',
-    'theorem cover_of_remaining (B : Nat) (hB : 20000 ≤ B)',
+    f'theorem cover_of_remaining (B : Nat) (hB : {parent_bound} ≤ B)',
     '    (hfront : ∀ c ∈ remainingCodes, ∀ m, compatible (child c) m → WeightedBound B m)',
     '    (m : Machine) (hm : compatible parent m) : WeightedBound B m := by',
-    '  rcases BB6.Agent46CanonicalCut.sound 20000 parent 4 remainingCut (by decide) parent_support parent_root parent_nohalt remaining_checked m (compatible_quotient parent m hm) with hb | ⟨e,he,hq⟩',
+    f'  rcases BB6.Agent46CanonicalCut.sound {parent_bound} parent 4 remainingCut (by decide) parent_support parent_root parent_nohalt remaining_checked m (compatible_quotient parent m hm) with hb | ⟨e,he,hq⟩',
     '  · intro k d hk hd',
     '    exact Nat.le_trans (hb k d hk hd) hB',
     '  · change e ∈ remainingFrontier at he',
@@ -57,11 +60,11 @@ o+=['set_option maxRecDepth 100000','set_option maxHeartbeats 0','namespace BB6.
     '      exact List.mem_map.mpr ⟨mv,hmem,rfl⟩',
     '#print axioms cover_of_remaining']
 if not remaining:
-    o += ['theorem cover (m : Machine) (hm : compatible parent m) : WeightedBound 20000 m := by',
-          '  apply cover_of_remaining 20000 (by decide) _ m hm',
+    o += [f'theorem cover (m : Machine) (hm : compatible parent m) : WeightedBound {parent_bound} m := by',
+          f'  apply cover_of_remaining {parent_bound} (by decide) _ m hm',
           '  intro c hc',
           '  simp [remainingCodes] at hc',
           '#print axioms cover']
 o+=['end BB6.Agent32Raw30OneLCJoin']
 Path('Raw30OneLCRemaining.lean').write_text('\n'.join(o)+'\n')
-print('remaining',remaining,'literal mass',mass)
+print('remaining',remaining,'literal mass',mass,'weighted bound',parent_bound)
