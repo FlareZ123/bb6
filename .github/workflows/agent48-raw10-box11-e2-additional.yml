@@ -5,7 +5,7 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover, e4b2partial, e4b24partial, e4replace, e4extrafar, e4b2counter, e4b2index8, e4b2join, e4b22, e4counterextend, e4b24split]
+        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover, e4b2partial, e4b24partial, e4replace, e4extrafar, e4b2counter, e4b2index8, e4b2join, e4b22, e4counterextend, e4b24split, e4b24extend]
         default: e2
       b1:
         description: 'B1 code for the E0=4 replay census'
@@ -17,7 +17,7 @@ permissions:
   actions: read
 jobs:
   branch:
-    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4replace' && inputs.target != 'e4counterextend' && inputs.target != 'e4b24split' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' }}
+    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4replace' && inputs.target != 'e4counterextend' && inputs.target != 'e4b24extend' && inputs.target != 'e4b24split' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -49,7 +49,7 @@ jobs:
           if-no-files-found: error
 
   e4cut:
-    if: ${{ inputs.target == 'e4cut' || inputs.target == 'e4extend' || inputs.target == 'e4replace' || inputs.target == 'e4counterextend' }}
+    if: ${{ inputs.target == 'e4cut' || inputs.target == 'e4extend' || inputs.target == 'e4replace' || inputs.target == 'e4counterextend' || inputs.target == 'e4b24extend' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -63,8 +63,9 @@ jobs:
       - name: Assemble and source-audit the E0=4 parent cut
         env:
           GH_TOKEN: ${{ github.token }}
-          E4_EXTENSION: ${{ (inputs.target == 'e4extend' || inputs.target == 'e4replace' || inputs.target == 'e4counterextend') && '1' || '0' }}
-          E4_COUNTER_EXTEND: ${{ inputs.target == 'e4counterextend' && '1' || '0' }}
+          E4_EXTENSION: ${{ (inputs.target == 'e4extend' || inputs.target == 'e4replace' || inputs.target == 'e4counterextend' || inputs.target == 'e4b24extend') && '1' || '0' }}
+          E4_COUNTER_EXTEND: ${{ (inputs.target == 'e4counterextend' || inputs.target == 'e4b24extend') && '1' || '0' }}
+          E4_B24_EXTEND: ${{ inputs.target == 'e4b24extend' && '1' || '0' }}
           E4_REPLACE: ${{ inputs.target == 'e4replace' && '1' || '0' }}
         run: bash im-results/agent48-raw10-box11/ci-e4-cut.sh
       - name: Commit the generated residual census
@@ -91,7 +92,7 @@ jobs:
           exit 1
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.target == 'e4counterextend' && 'box11-e4-counter-extension-checked' || inputs.target == 'e4replace' && 'box11-e4-replacement-checked' || inputs.target == 'e4extend' && 'box11-e4-extension-checked' || 'box11-e4-hosted-cut-checked' }}
+          name: ${{ inputs.target == 'e4b24extend' && 'box11-e4-b24-extension-checked' || inputs.target == 'e4counterextend' && 'box11-e4-counter-extension-checked' || inputs.target == 'e4replace' && 'box11-e4-replacement-checked' || inputs.target == 'e4extend' && 'box11-e4-extension-checked' || 'box11-e4-hosted-cut-checked' }}
           path: /tmp/box11-e4-output/
           retention-days: 90
           if-no-files-found: error
