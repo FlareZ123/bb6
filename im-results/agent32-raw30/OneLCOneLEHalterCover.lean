@@ -79,7 +79,7 @@ theorem halter_exact (m : Machine) (hm : compatible table m)
           simp [run,h,rawStep,hv]
     have h := hn (k+1)
     rw [hk.2] at h
-    contradiction
+    exact False.elim (Bool.noConfusion h)
 
 theorem bound (B : Nat) (hB : ticks+6 ≤ B)
     (m : Machine) (hm : compatible table m) : WeightedBound B m := by
@@ -92,7 +92,7 @@ theorem bound (B : Nat) (hB : ticks+6 ≤ B)
 theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 150000000000 m :=
   bound _ (by decide +kernel) m hm
 
-theorem cover : Cover (WeightedBound 150000000000) table := Cover.leaf safe
+theorem cover : Cover (WeightedBound 150000000000) table := Cover.leaf table safe
 
 #print axioms reached
 #print axioms halter_exact
