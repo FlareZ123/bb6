@@ -270,6 +270,9 @@ jobs:
           if [[ -f OneLCOneLEHalterChecker.lean ]]; then
             lean -o OneLCOneLEHalterChecker.olean OneLCOneLEHalterChecker.lean 2>&1 | tee -a check.log
           fi
+          if [[ -f "$GITHUB_WORKSPACE/$d/generate_oneLCOneLE_trace.cjs" ]]; then
+            node "$GITHUB_WORKSPACE/$d/generate_oneLCOneLE_trace.cjs" OneLCOneLEHalterTrace.lean
+          fi
           if [[ -f OneLCOneLEHalterTrace.lean ]]; then
             lean -o OneLCOneLEHalterTrace.olean OneLCOneLEHalterTrace.lean 2>&1 | tee -a check.log
           fi
