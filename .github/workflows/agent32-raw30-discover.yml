@@ -1,0 +1,59 @@
+name: Raw30 0RE residual discovery
+run-name: "Raw30 0RE frontier discovery source=${{ inputs.source_ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        type: string
+        required: true
+      branch:
+        description: "Exact E0 move, or all remaining eight"
+        type: choice
+        options: [all, 1LC, 1LD, 1RD, 0LE, 1LE, 0RF, 1LF, 1RF]
+        default: all
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: inputs.branch != ''
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        move: [1LC, 1LD, 1RD, 0LE, 1LE, 0RF, 1LF, 1RF]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.branch == 'all' || inputs.branch == matrix.move
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Discover and classify exact frontier
+        if: inputs.branch == 'all' || inputs.branch == matrix.move
+        env:
+          MOVE: ${{ matrix.move }}
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30-discover
+          mkdir -p "$w"
+          d=im-results/agent32-raw30
+          for f in zeroLD-tools packed-tools extension-tools; do tar -xJf "$d/$f.tar.xz" -C "$w"; done
+          cp "$d/"{run_fast.cpp,replay_run.py,block_pair_cert.py,discover_hard.py} "$w/"
+          cd "$w"
+          g++ -std=c++17 -O3 discover.cpp -o discover
+          g++ -std=c++17 -O3 ngram.cpp -o ngram
+          g++ -std=c++17 -O3 run_fast.cpp -o run_fast
+          root="1RB---1RC---0RD0RE1LB---${MOVE}---------"
+          ./discover "$root" 500 8 child
+          ./ngram 8 10000 < child.open > child.ngram 2> child.remaining
+          ./run_fast < child.remaining > child.params 2> child.final
+          python3 replay_run.py child.remaining child.params > child.run
+          python3 discover_hard.py child
+      - uses: actions/upload-artifact@v4
+        if: always() && (inputs.branch == 'all' || inputs.branch == matrix.move)
+        with:
+          name: raw30-zeroRE-${{ matrix.move }}-discovery
+          path: |
+            /tmp/raw30-discover/child-hard.json
+            /tmp/raw30-discover/child.final
+          retention-days: 30
