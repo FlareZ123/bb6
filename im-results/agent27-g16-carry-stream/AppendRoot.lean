@@ -11,6 +11,7 @@ theorem good_append (w : List Nat) (u : Nat) (hg : GoodWord w)
   | cons a as =>
     refine ⟨hg.1,?_⟩
     intro v hv
+    change v∈as++[u] at hv
     simp only [List.mem_append,List.mem_singleton] at hv
     rcases hv with hv|rfl
     · exact hg.2 v hv
@@ -49,7 +50,6 @@ theorem last_charge_lower (w : List Nat) (d : Nat)
     cases he : liftN d w with
     | nil => exact False.elim (hn he)
     | cons u us =>
-      rw [he] at hw ⊢
       have hu : u≠6 := by
         intro h
         exact hs ⟨d,by simp [he,h]⟩
@@ -71,12 +71,13 @@ theorem power_exponent_large (w : List Nat) (a D m : Nat)
     cases D with
     | zero => omega
     | succ d =>
-      by_contra hn
-      have hmd : m≤d := by omega
-      have hp := Nat.pow_le_pow_right (by decide : 0<(2:Nat)) hmd
-      have hc := last_charge_lower w d hg hs (hd.2 d (by omega))
-      have hpos : 0<(2:Nat)^d := Nat.pow_pos (by decide)
-      omega
+      by_cases hm : d+1≤m
+      · exact hm
+      · have hmd : m≤d := by omega
+        have hp := Nat.pow_le_pow_right (by decide : 0<(2:Nat)) hmd
+        have hc := last_charge_lower w d hg hs (hd.2 d (by omega))
+        have hpos : 0<(2:Nat)^d := Nat.pow_pos (by decide)
+        omega
   obtain ⟨e,he⟩ := Nat.exists_eq_add_of_le hDm
   have hB : a+weighted (charges D w)=2^D*2^e := by
     rw [h,he,Nat.pow_add]
@@ -85,9 +86,10 @@ theorem power_exponent_large (w : List Nat) (a D m : Nat)
   rw [hword,hd.1] at hgood
   have hmin : 5≤2^e+2 := hgood.1
   have he2 : 2≤e := by
-    by_contra hn
-    have hh : e=0 ∨ e=1 := by omega
-    rcases hh with rfl|rfl <;> decide at hmin
+    by_cases hn : 2≤e
+    · exact hn
+    · have hh : e=0 ∨ e=1 := by omega
+      rcases hh with rfl|rfl <;> omega
   omega
 
 /-- No side condition on the power exponent is needed for a good, safe
@@ -116,8 +118,9 @@ theorem boundedCharge_eq (w : List Nat) (D : Nat)
     boundedCharge w=weighted (charges D w) := by
   have he := safe_mass_bound_empty (w.sum/3) w hg hs (by omega)
   have hle : D≤w.sum/3 := by
-    by_contra hn
-    exact hd.2 _ (by omega) he
+    by_cases hn : D≤w.sum/3
+    · exact hn
+    · exact False.elim (hd.2 _ (by omega) he)
   exact weighted_stops w D _ hd.1 hle
 
 theorem append_hasSix_iff_bounded_power (w : List Nat) (a : Nat)
