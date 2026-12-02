@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
+    if: inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -83,6 +83,10 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == ZeroREOneLE ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp "$d/Raw30ZeroREBinaryCounter.lean" "$w/"
+          fi
           if [[ "$CHILD" == ZeroREOneRF ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
             cp "$d/"{Raw30ZeroREOneRFStack,Raw30ZeroREOneRFPump,Raw30ZeroREOneRFCarry}.lean "$w/"
@@ -317,7 +321,7 @@ jobs:
           retention-days: 30
 
   counter:
-    if: inputs.branch == 'ZeroREOneRFCarry' || inputs.branch == 'ZeroREOneRFStack' || inputs.branch == 'ZeroREOneRFPump' || inputs.branch == 'ZeroREZeroLEPump' || inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
+    if: inputs.branch == 'ZeroREBinaryCounter' || inputs.branch == 'ZeroREOneRFCarry' || inputs.branch == 'ZeroREOneRFStack' || inputs.branch == 'ZeroREOneRFPump' || inputs.branch == 'ZeroREZeroLEPump' || inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -341,6 +345,16 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-counter/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          if [[ "${{ inputs.branch }}" == ZeroREBinaryCounter ]]; then
+            cp "$d/Raw30ZeroREBinaryCounter.lean" "$w/"
+            cd "$w"
+            export LEAN_PATH=.:deps
+            lean -o SweepPumping.olean SweepPumping.lean
+            lean -o Raw30ZeroREBinaryCounter.olean Raw30ZeroREBinaryCounter.lean 2>&1 | tee check.log
+            for ns in LD158 LD159 LD170 LD173 LD190 LE45 LE47 LE48 LE49; do grep -F "'BB6.Agent32Raw30ZeroREBinaryCounter.$ns.never' depends on axioms:" check.log; done
+            if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+            exit 0
+          fi
           if [[ "${{ inputs.branch }}" == ZeroREOneRFCarry ]]; then
             cp "$d/Raw30ZeroREOneRFCarry.lean" "$w/"
             cd "$w"
